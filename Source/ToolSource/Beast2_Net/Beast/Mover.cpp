@@ -8,7 +8,7 @@
 #include "defineSound.h"
 #include "defineSkill.h"
 #include "lang.h"
-//#include "..\_DirectX\d3dfile.h"
+//#include "..\DirectX\d3dfile.h"
 #include "ModelObject.h"  
 #include "authorization.h"
 #include "CreateObj.h"

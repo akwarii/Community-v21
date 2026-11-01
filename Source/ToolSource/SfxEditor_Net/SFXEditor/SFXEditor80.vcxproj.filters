@@ -60,85 +60,85 @@
     <ClCompile Include="ValueChange.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Model.cpp">
+    <ClCompile Include="..\Common\Model.cpp">
       <Filter>Source Files\SFX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\sfxbase.cpp">
+    <ClCompile Include="..\Common\sfxbase.cpp">
       <Filter>Source Files\SFX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Bone.cpp">
+    <ClCompile Include="..\Common\Bone.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\graphic3d.cpp">
+    <ClCompile Include="..\Common\graphic3d.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Material.cpp">
+    <ClCompile Include="..\Common\Material.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\modelglobal.cpp">
+    <ClCompile Include="..\Common\modelglobal.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\modelobject.cpp">
+    <ClCompile Include="..\Common\modelobject.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\object3d.cpp">
+    <ClCompile Include="..\Common\object3d.cpp">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\2DRender.cpp">
+    <ClCompile Include="..\Common\2DRender.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\debug.cpp">
+    <ClCompile Include="..\Common\debug.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_UnhandledException\exceptionhandler.cpp">
+    <ClCompile Include="..\UnhandledException\exceptionhandler.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\File.cpp">
+    <ClCompile Include="..\Common\File.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\path.cpp">
+    <ClCompile Include="..\Common\path.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\scanner.cpp">
+    <ClCompile Include="..\Common\scanner.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Script.cpp">
+    <ClCompile Include="..\Common\Script.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\targa.cpp">
+    <ClCompile Include="..\Common\targa.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\timer.cpp">
+    <ClCompile Include="..\Common\timer.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\vUtil.cpp">
+    <ClCompile Include="..\Common\vUtil.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\xutil.cpp">
+    <ClCompile Include="..\Common\xutil.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\xutil3d.cpp">
+    <ClCompile Include="..\Common\xutil3d.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3dapp.cpp">
+    <ClCompile Include="..\DirectX\d3dapp.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3denumeration.cpp">
+    <ClCompile Include="..\DirectX\d3denumeration.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3dfont.cpp">
+    <ClCompile Include="..\DirectX\d3dfont.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3dsettings.cpp">
+    <ClCompile Include="..\DirectX\d3dsettings.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3dutil.cpp">
+    <ClCompile Include="..\DirectX\d3dutil.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\dsutil.cpp">
+    <ClCompile Include="..\DirectX\dsutil.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\dxutil.cpp">
+    <ClCompile Include="..\DirectX\dxutil.cpp">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClCompile>
     <ClCompile Include="DialogAddPart.cpp">
@@ -158,7 +158,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\_UnhandledException\neuzd.lib">
+    <Library Include="..\UnhandledException\neuzd.lib">
       <Filter>Source Files</Filter>
     </Library>
   </ItemGroup>
@@ -168,94 +168,94 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\_Common\Model.h">
+    <ClInclude Include="..\Common\Model.h">
       <Filter>Source Files\SFX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\sfxbase.h">
+    <ClInclude Include="..\Common\sfxbase.h">
       <Filter>Source Files\SFX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Bone.h">
+    <ClInclude Include="..\Common\Bone.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\graphic3d.h">
+    <ClInclude Include="..\Common\graphic3d.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Material.h">
+    <ClInclude Include="..\Common\Material.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\modelglobal.h">
+    <ClInclude Include="..\Common\modelglobal.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\modelobject.h">
+    <ClInclude Include="..\Common\modelobject.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\object3d.h">
+    <ClInclude Include="..\Common\object3d.h">
       <Filter>Source Files\SFX\aaa</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\2DRender.h">
+    <ClInclude Include="..\Common\2DRender.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\data.h">
+    <ClInclude Include="..\Common\data.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\debug.h">
+    <ClInclude Include="..\Common\debug.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_UnhandledException\ExceptionHandler.h">
+    <ClInclude Include="..\UnhandledException\ExceptionHandler.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\File.h">
+    <ClInclude Include="..\Common\File.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
     <ClInclude Include="..\..\RESOURCE\lang.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\path.h">
+    <ClInclude Include="..\Common\path.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\scanner.h">
+    <ClInclude Include="..\Common\scanner.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Script.h">
+    <ClInclude Include="..\Common\Script.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\targa.h">
+    <ClInclude Include="..\Common\targa.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\timer.h">
+    <ClInclude Include="..\Common\timer.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\vUtil.h">
+    <ClInclude Include="..\Common\vUtil.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\xutil.h">
+    <ClInclude Include="..\Common\xutil.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\xutil3d.h">
+    <ClInclude Include="..\Common\xutil3d.h">
       <Filter>Source Files\Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dapp.h">
+    <ClInclude Include="..\DirectX\d3dapp.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3denumeration.h">
+    <ClInclude Include="..\DirectX\d3denumeration.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dfont.h">
+    <ClInclude Include="..\DirectX\d3dfont.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dres.h">
+    <ClInclude Include="..\DirectX\d3dres.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dsettings.h">
+    <ClInclude Include="..\DirectX\d3dsettings.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dutil.h">
+    <ClInclude Include="..\DirectX\d3dutil.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\dsutil.h">
+    <ClInclude Include="..\DirectX\dsutil.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\dxutil.h">
+    <ClInclude Include="..\DirectX\dxutil.h">
       <Filter>Source Files\Common\DirectX</Filter>
     </ClInclude>
     <ClInclude Include="DialogAddPart.h">

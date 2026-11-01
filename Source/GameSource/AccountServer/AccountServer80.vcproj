@@ -49,7 +49,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="../../ThirdParty/include;../../Library/include;../../../Development/ThirdParty/include;../../Resource;../_network;../_Network/Misc/Include;../_DirectX;../_Common;../_database"
+				AdditionalIncludeDirectories="../../ThirdParty/include;../../Library/include;../../../Development/ThirdParty/include;../../Resource;../Network;../Network/Misc/Include;../DirectX;../Common;../Database"
 				PreprocessorDefinitions="WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
@@ -141,7 +141,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="../../ThirdParty/include;../../Library/include;../../../Development/ThirdParty/include;..\..\Data\Resource;..\_network;..\_Network\Misc\Include;..\_DirectX;..\_Common;..\_database"
+				AdditionalIncludeDirectories="../../ThirdParty/include;../../Library/include;../../../Development/ThirdParty/include;..\..\Data\Resource;..\Network;..\Network\Misc\Include;..\DirectX;..\Common;..\Database"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T"
 				StringPooling="true"
 				BasicRuntimeChecks="3"
@@ -319,18 +319,18 @@
 			Name="Network Files"
 			>
 			<File
-				RelativePath="..\_network\cmnhdr.h"
+				RelativePath="..\Network\cmnhdr.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_network\msghdr.h"
+				RelativePath="..\Network\msghdr.h"
 				>
 			</File>
 			<Filter
 				Name="Misc"
 				>
 				<File
-					RelativePath="..\_network\misc\include\misc.h"
+					RelativePath="..\Network\misc\include\misc.h"
 					>
 				</File>
 			</Filter>
@@ -339,18 +339,18 @@
 			Name="Neuz Files"
 			>
 			<File
-				RelativePath="..\_Common\DefineCommon.h"
+				RelativePath="..\Common\DefineCommon.h"
 				>
 			</File>
 			<Filter
 				Name="DX"
 				>
 				<File
-					RelativePath="..\_directx\dxutil.cpp"
+					RelativePath="..\DirectX\dxutil.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_directx\dxutil.h"
+					RelativePath="..\DirectX\dxutil.h"
 					>
 				</File>
 			</Filter>
@@ -358,51 +358,51 @@
 				Name="Cmn"
 				>
 				<File
-					RelativePath="..\_common\buyinginfo.h"
+					RelativePath="..\Common\buyinginfo.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\data.h"
+					RelativePath="..\Common\data.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\file.cpp"
+					RelativePath="..\Common\file.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\file.h"
+					RelativePath="..\Common\file.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\scanner.cpp"
+					RelativePath="..\Common\scanner.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\scanner.h"
+					RelativePath="..\Common\scanner.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\timer.cpp"
+					RelativePath="..\Common\timer.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\timer.h"
+					RelativePath="..\Common\timer.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\vutil.cpp"
+					RelativePath="..\Common\vutil.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\vutil.h"
+					RelativePath="..\Common\vutil.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\xutil.cpp"
+					RelativePath="..\Common\xutil.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\xutil.h"
+					RelativePath="..\Common\xutil.h"
 					>
 				</File>
 			</Filter>
@@ -411,11 +411,11 @@
 			Name="ODBC Files"
 			>
 			<File
-				RelativePath="..\_Database\Query.cpp"
+				RelativePath="..\Database\Query.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Database\Query.h"
+				RelativePath="..\Database\Query.h"
 				>
 			</File>
 		</Filter>
@@ -443,89 +443,89 @@
 			Name="__CommonDefine"
 			>
 			<File
-				RelativePath="..\_CommonDefine\FLCommonDumper.h"
+				RelativePath="..\CommonDefine\FLCommonDumper.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLCommonStruct.h"
+				RelativePath="..\CommonDefine\FLCommonStruct.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFileEncryption.cpp"
+				RelativePath="..\CommonDefine\FLFileEncryption.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFileEncryption.h"
+				RelativePath="..\CommonDefine\FLFileEncryption.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFlyffConfig.cpp"
+				RelativePath="..\CommonDefine\FLFlyffConfig.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFlyffConfig.h"
+				RelativePath="..\CommonDefine\FLFlyffConfig.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLGameTimer.cpp"
+				RelativePath="..\Common\FLGameTimer.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLGameTimer.h"
+				RelativePath="..\Common\FLGameTimer.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLPacketStruct.h"
+				RelativePath="..\CommonDefine\FLPacketStruct.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLReturnStateCode.h"
+				RelativePath="..\CommonDefine\FLReturnStateCode.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLServerDescription.cpp"
+				RelativePath="..\Common\FLServerDescription.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLServerDescription.h"
+				RelativePath="..\Common\FLServerDescription.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLTm.cpp"
+				RelativePath="..\CommonDefine\FLTm.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLTm.h"
+				RelativePath="..\CommonDefine\FLTm.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FlyffCommonDefine.h"
+				RelativePath="..\CommonDefine\FlyffCommonDefine.h"
 				>
 			</File>
 			<Filter
 				Name="Packet"
 				>
 				<File
-					RelativePath="..\_CommonDefine\Packet\FLPacket.cpp"
+					RelativePath="..\CommonDefine\Packet\FLPacket.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_CommonDefine\Packet\FLPacket.h"
+					RelativePath="..\CommonDefine\Packet\FLPacket.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_CommonDefine\Packet\FLPacketAllDefine.h"
+					RelativePath="..\CommonDefine\Packet\FLPacketAllDefine.h"
 					>
 				</File>
 				<Filter
 					Name="Server Description"
 					>
 					<File
-						RelativePath="..\_CommonDefine\Packet\FLPacketServerDescription.cpp"
+						RelativePath="..\CommonDefine\Packet\FLPacketServerDescription.cpp"
 						>
 					</File>
 					<File
-						RelativePath="..\_CommonDefine\Packet\FLPacketServerDescription.h"
+						RelativePath="..\CommonDefine\Packet\FLPacketServerDescription.h"
 						>
 					</File>
 				</Filter>
@@ -534,19 +534,19 @@
 				Name="Util"
 				>
 				<File
-					RelativePath="..\_CommonDefine\UTIL\FLFileKeyGenerator.cpp"
+					RelativePath="..\CommonDefine\UTIL\FLFileKeyGenerator.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_CommonDefine\UTIL\FLFileKeyGenerator.h"
+					RelativePath="..\CommonDefine\UTIL\FLFileKeyGenerator.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_CommonDefine\UTIL\FLKeyGenerator.cpp"
+					RelativePath="..\CommonDefine\UTIL\FLKeyGenerator.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_CommonDefine\UTIL\FLKeyGenerator.h"
+					RelativePath="..\CommonDefine\UTIL\FLKeyGenerator.h"
 					>
 				</File>
 			</Filter>
@@ -555,19 +555,19 @@
 			Name="__Common"
 			>
 			<File
-				RelativePath="..\_Common\FLContentSwitch.cpp"
+				RelativePath="..\Common\FLContentSwitch.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLContentSwitch.h"
+				RelativePath="..\Common\FLContentSwitch.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLShutdownRule.cpp"
+				RelativePath="..\Common\FLShutdownRule.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLShutdownRule.h"
+				RelativePath="..\Common\FLShutdownRule.h"
 				>
 			</File>
 		</Filter>

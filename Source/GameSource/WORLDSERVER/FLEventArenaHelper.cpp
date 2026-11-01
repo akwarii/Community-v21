@@ -2,8 +2,8 @@
 #include "stdafx.h"
 #include "FLEventArenaHelper.h"
 
-#include "../_Common/worldmng.h"
-#include "../_AIInterface/FLFSM.h"
+#include "../Common/worldmng.h"
+#include "../AIInterface/FLFSM.h"
 
 extern	CWorldMng	g_WorldMng;
 

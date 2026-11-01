@@ -32,7 +32,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 #include "FLEventArenaGlobal.h"
 
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 #include "FLShutdownRule_Mng.h"
 

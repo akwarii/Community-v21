@@ -5,7 +5,7 @@
 
 #include "user.h"
 #include "DBManager.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
 extern	CDPCertifier	g_dpCertifier;
 extern	CDbManager		g_DbManager;

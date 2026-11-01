@@ -4,11 +4,11 @@
 
 #include "ItemUpgrade.h"
 
-#include "../_Common/FunnyCoin.h"
-#include "../_Common/FLSkillSystem.h"
-#include "../_Common/ScriptHelper.h"
-#include "../_Common/Party.h"
-#include "../_Common/WorldMng.h"
+#include "../Common/FunnyCoin.h"
+#include "../Common/FLSkillSystem.h"
+#include "../Common/ScriptHelper.h"
+#include "../Common/Party.h"
+#include "../Common/WorldMng.h"
 #include "FLTeleportMapUserPointManager.h"
 #include "FLItemUsingActiveUI.h"
 

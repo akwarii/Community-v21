@@ -3,8 +3,8 @@
 #include "FLCC_Reward.h"
 
 #include "FLCooperativeContributions.h"
-#include "../_CommonDefine/FLPacketStruct.h"
-#include "../_Common/FLCooperativeContributions_Common.h"
+#include "../CommonDefine/FLPacketStruct.h"
+#include "../Common/FLCooperativeContributions_Common.h"
 
 namespace nsCooperativeContributions {
 

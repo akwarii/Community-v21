@@ -2,9 +2,9 @@
 #define __FLCONTRIBUTION_H__
 
 
-#include "../_CommonDefine/FLTm.h"
-#include "../_CommonDefine/FLStdContainer.h"
-#include "../_Common/post.h"
+#include "../CommonDefine/FLTm.h"
+#include "../CommonDefine/FLStdContainer.h"
+#include "../Common/post.h"
 #include "FLQuestInterface.h"
 
 #include <boost/noncopyable.hpp>

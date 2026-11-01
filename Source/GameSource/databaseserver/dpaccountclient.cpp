@@ -10,12 +10,12 @@ extern	APP_INFO	g_appInfo;
 
 #include "dpaccountclient.h"
 #include <serialnumber.h>
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
-#include "../_Database/FLDataBase.h"
-#include "../_Database/FLPlayer_Query.h"
+#include "../Database/FLDataBase.h"
+#include "../Database/FLPlayer_Query.h"
 
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
 
 #include "dptrans.h"
 

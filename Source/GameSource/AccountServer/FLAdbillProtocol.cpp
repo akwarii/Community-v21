@@ -2,7 +2,7 @@
 #include "stdafx.h"
 
 #include "FLAdbillProtocol.h"
-#include "../_Common/buyinginfo.h"
+#include "../Common/buyinginfo.h"
 
 
 #pragma pack( 1 )

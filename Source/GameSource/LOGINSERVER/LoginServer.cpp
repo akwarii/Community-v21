@@ -57,7 +57,7 @@ BOOL	Script(LPCSTR lpszFileName);
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 
@@ -65,7 +65,7 @@ BOOL	Script(LPCSTR lpszFileName);
 //	ENDTEST100111	FFL_DUMP
 //////////////////////////////////////////////////////////////////////////
 
-#include "../_Common/FLXTrap_Server.h"
+#include "../Common/FLXTrap_Server.h"
 
 int APIENTRY WinMain(HINSTANCE hInstance, [[maybe_unused]] HINSTANCE hPrevInstance, [[maybe_unused]] LPSTR lpCmdLine, int nCmdShow)
 {

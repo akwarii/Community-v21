@@ -8,7 +8,7 @@
 #include "defineobj.h"
 #include "defineSkill.h"
 #include "defineSound.h"
-#include "..\_Common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 
 #ifdef __ONLINE
 #include "dpclient.h"

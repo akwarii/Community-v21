@@ -12,7 +12,7 @@
 #include "DPClient.h"
 #include "dpCertified.h"
 #include "wndCredit.h"
-#include "..\_Common\Debug.h"
+#include "..\Common\Debug.h"
 #include "webbox.h"
 
 #include "WndManager.h"

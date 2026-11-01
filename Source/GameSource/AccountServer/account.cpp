@@ -4,7 +4,7 @@
 #include "dpdbsrvr.h"
 #include <MsgHdr.h>
 #include "FLASDBManager.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
 extern	CDPSrvr		g_dpSrvr;
 extern	CDPDBSrvr	g_dpDbSrvr;

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "ActionShip.h"
-#include "..\_Common\Ship.h"
+#include "..\Common\Ship.h"
 
 #ifdef __CLIENT
 #ifdef __ONLINE

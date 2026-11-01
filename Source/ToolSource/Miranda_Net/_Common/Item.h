@@ -6,7 +6,7 @@
 #endif // _MSC_VER > 1000
 
 #if defined(__DBSERVER) || defined(__CORESERVER)
-#include "..\_Network\Objects\Obj.h"
+#include "..\Network\Objects\Obj.h"
 #else
 #include "Ctrl.h"
 #endif

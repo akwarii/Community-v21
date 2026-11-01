@@ -4,7 +4,7 @@
 #include "mover.h"
 #include "defineItem.h"
 #	else	// __WORLDSERVER, __CLIENT
-#include "..\_network\objects\obj.h"
+#include "..\Network\objects\obj.h"
 #	endif	// __WORLDSERVER, __CLIENT
 
 #ifndef GETBLOCK

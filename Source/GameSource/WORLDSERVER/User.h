@@ -25,9 +25,9 @@ class CPCBangInfo;
 #include <GuildHouse.h>
 
 #include "CampusHelper.h"
-#include "../_Common/InstanceDungeonBase.h"
+#include "../Common/InstanceDungeonBase.h"
 
-#include "../_CommonDefine/FLPacketStruct.h"
+#include "../CommonDefine/FLPacketStruct.h"
 
 #define GETID( pCtrl )		( (pCtrl) ? (pCtrl)->GetId() : NULL_ID )
 

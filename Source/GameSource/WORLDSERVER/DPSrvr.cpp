@@ -6,11 +6,11 @@
 #include <lang.h>
 #include "npchecker.h"
 #include <guild.h>
-#include "..\_Common\Ship.h"
+#include "..\Common\Ship.h"
 #include <Party.h>
 #include <Chatting.h>
 #include <post.h>
-#include "..\_Network\ErrorCode.h"
+#include "..\Network\ErrorCode.h"
 #include "WantedListSnapshot.h"
 
 #include <pet.h>
@@ -37,21 +37,21 @@
 #include "FLItemUsing.h"
 #include "FLEventArenaGlobal.h"
 
-#include "../_Common/InstanceDungeonParty.h"
-#include "../_Common/FLSkillSystem.h"
+#include "../Common/InstanceDungeonParty.h"
+#include "../Common/FLSkillSystem.h"
 
 #include "GlobalGameValueCalculator.h"
 
-#include "../_CommonDefine/Packet/FLPacket_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
+#include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
 #include "FLChargeZoneTicket.h"
 #include "FLExchangeEvent.h"
 
 #include "FLItemAction.h"
 #include "FLItemExtract.h"
 
-#include "../_CommonDefine/Packet/FLPacketGuildBankUpdate.h"
+#include "../CommonDefine/Packet/FLPacketGuildBankUpdate.h"
 
 
 struct ItemCountSet{

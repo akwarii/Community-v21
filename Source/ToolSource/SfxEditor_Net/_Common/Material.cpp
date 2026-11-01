@@ -4,8 +4,8 @@
 
 #include <stdio.h>
 #include "material.h"
-#include "..\_DirectX\dxutil.h"
-//#include "..\_UnhandledException\ExceptionHandler.h"
+#include "..\DirectX\dxutil.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 #ifndef __XTOOL	
 #include "HwOption.h"
 #endif // XTOOL

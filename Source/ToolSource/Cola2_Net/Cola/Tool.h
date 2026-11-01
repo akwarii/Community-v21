@@ -1,7 +1,7 @@
 #ifndef		__TOOL_H__
 #define		__TOOL_H__
 
-#include "..\_Common\xUtil.h"
+#include "..\Common\xUtil.h"
 
 //extern CString		g_strASE;		// 읽어들인 ASE명
 extern CString		g_strModel;		// 읽어들인 Model명

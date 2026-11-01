@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLMadrigalGift.h"
-#include "../_CommonDefine/Packet/FLPacketMadrigalGift.h"
+#include "../CommonDefine/Packet/FLPacketMadrigalGift.h"
 
 
 FLMadrigalGift::FLMadrigalGift()

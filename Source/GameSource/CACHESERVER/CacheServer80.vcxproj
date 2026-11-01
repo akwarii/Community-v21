@@ -65,7 +65,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\_Network\Misc\Include;..\_network;..\_DirectX;..\_Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -106,7 +106,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\_Network\Misc\Include;..\_network;..\_DirectX;..\_Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -140,18 +140,18 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\_CommonDefine\FLFileEncryption.cpp" />
-    <ClCompile Include="..\_CommonDefine\FLFlyffConfig.cpp" />
-    <ClCompile Include="..\_CommonDefine\FLTm.cpp" />
-    <ClCompile Include="..\_common\file.cpp" />
-    <ClCompile Include="..\_Common\FLGameTimer.cpp" />
-    <ClCompile Include="..\_Common\rtmessenger.cpp" />
-    <ClCompile Include="..\_Common\scanner.cpp" />
-    <ClCompile Include="..\_Common\timer.cpp" />
-    <ClCompile Include="..\_common\vutil.cpp" />
-    <ClCompile Include="..\_common\xutil.cpp" />
-    <ClCompile Include="..\_DirectX\dxutil.cpp" />
-    <ClCompile Include="..\_network\misc\src\ServerDesc.cpp" />
+    <ClCompile Include="..\CommonDefine\FLFileEncryption.cpp" />
+    <ClCompile Include="..\CommonDefine\FLFlyffConfig.cpp" />
+    <ClCompile Include="..\CommonDefine\FLTm.cpp" />
+    <ClCompile Include="..\Common\file.cpp" />
+    <ClCompile Include="..\Common\FLGameTimer.cpp" />
+    <ClCompile Include="..\Common\rtmessenger.cpp" />
+    <ClCompile Include="..\Common\scanner.cpp" />
+    <ClCompile Include="..\Common\timer.cpp" />
+    <ClCompile Include="..\Common\vutil.cpp" />
+    <ClCompile Include="..\Common\xutil.cpp" />
+    <ClCompile Include="..\DirectX\dxutil.cpp" />
+    <ClCompile Include="..\Network\misc\src\ServerDesc.cpp" />
     <ClCompile Include="CacheServer.cpp" />
     <ClCompile Include="DPCacheSrvr.cpp" />
     <ClCompile Include="DPClient.cpp" />
@@ -166,28 +166,28 @@
     <ResourceCompile Include="CacheServer.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\_CommonDefine\FLCommonDumper.h" />
-    <ClInclude Include="..\_CommonDefine\FLFileEncryption.h" />
-    <ClInclude Include="..\_CommonDefine\FLFlyffConfig.h" />
-    <ClInclude Include="..\_CommonDefine\FLPacketStruct.h" />
-    <ClInclude Include="..\_CommonDefine\FLReturnStateCode.h" />
-    <ClInclude Include="..\_CommonDefine\FLTm.h" />
-    <ClInclude Include="..\_CommonDefine\FlyffCommonDefine.h" />
-    <ClInclude Include="..\_Common\data.h" />
-    <ClInclude Include="..\_Common\DefineCommon.h" />
-    <ClInclude Include="..\_common\file.h" />
-    <ClInclude Include="..\_Common\FLGameTimer.h" />
-    <ClInclude Include="..\_Common\landscape.h" />
-    <ClInclude Include="..\_Common\rtmessenger.h" />
-    <ClInclude Include="..\_Common\scanner.h" />
-    <ClInclude Include="..\_Common\timer.h" />
-    <ClInclude Include="..\_common\xutil.h" />
-    <ClInclude Include="..\_DirectX\dxutil.h" />
-    <ClInclude Include="..\_network\CmnHdr.h" />
-    <ClInclude Include="..\_network\misc\include\misc.h" />
-    <ClInclude Include="..\_network\misc\include\ObjMap.h" />
-    <ClInclude Include="..\_network\misc\include\ServerDesc.h" />
-    <ClInclude Include="..\_network\MsgHdr.h" />
+    <ClInclude Include="..\CommonDefine\FLCommonDumper.h" />
+    <ClInclude Include="..\CommonDefine\FLFileEncryption.h" />
+    <ClInclude Include="..\CommonDefine\FLFlyffConfig.h" />
+    <ClInclude Include="..\CommonDefine\FLPacketStruct.h" />
+    <ClInclude Include="..\CommonDefine\FLReturnStateCode.h" />
+    <ClInclude Include="..\CommonDefine\FLTm.h" />
+    <ClInclude Include="..\CommonDefine\FlyffCommonDefine.h" />
+    <ClInclude Include="..\Common\data.h" />
+    <ClInclude Include="..\Common\DefineCommon.h" />
+    <ClInclude Include="..\Common\file.h" />
+    <ClInclude Include="..\Common\FLGameTimer.h" />
+    <ClInclude Include="..\Common\landscape.h" />
+    <ClInclude Include="..\Common\rtmessenger.h" />
+    <ClInclude Include="..\Common\scanner.h" />
+    <ClInclude Include="..\Common\timer.h" />
+    <ClInclude Include="..\Common\xutil.h" />
+    <ClInclude Include="..\DirectX\dxutil.h" />
+    <ClInclude Include="..\Network\CmnHdr.h" />
+    <ClInclude Include="..\Network\misc\include\misc.h" />
+    <ClInclude Include="..\Network\misc\include\ObjMap.h" />
+    <ClInclude Include="..\Network\misc\include\ServerDesc.h" />
+    <ClInclude Include="..\Network\MsgHdr.h" />
     <ClInclude Include="DPCacheSrvr.h" />
     <ClInclude Include="DPClient.h" />
     <ClInclude Include="DPCoreClient.h" />

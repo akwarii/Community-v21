@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "model.h" 
 #include "sfxbase.h"
-#include "..\_Common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

@@ -61,9 +61,9 @@ extern	CDPLoginClient	g_dpLoginClient;
 #include "post.h"
 #include "spevent.h"
 
-#include "../_Common/FLSkillSystem.h"
+#include "../Common/FLSkillSystem.h"
 
-#include "../_Common/SeasonEffect.h"
+#include "../Common/SeasonEffect.h"
 
 
 extern DWORD IsValidPlayerName( CString& strName );
@@ -90,22 +90,22 @@ extern DWORD IsValidPlayerName( CString& strName );
 
 #include "CampusHelper.h"
 
-#include "../_Common/FLCooperativeContributions_Common.h"
-#include "../_CommonDefine/Packet/FLPacket_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
-#include "../_CommonDefine/Packet/FLPacketMadrigalGift.h"
-#include "../_CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
-#include "../_CommonDefine/Packet/FLPacketItemExchange.h"
+#include "../Common/FLCooperativeContributions_Common.h"
+#include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
+#include "../CommonDefine/Packet/FLPacketMadrigalGift.h"
+#include "../CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
+#include "../CommonDefine/Packet/FLPacketItemExchange.h"
 
 #include "WndFlyffPieceSystem.h"
 
 #include "WndField2.h"
 #include "WndField3.h"
 
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
-#include "../_CommonDefine/Packet/FLPacketItemOption.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemOption.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
 static const TCHAR	LOG_DISCONNECT[]	= _T( "DisconnectLog" );

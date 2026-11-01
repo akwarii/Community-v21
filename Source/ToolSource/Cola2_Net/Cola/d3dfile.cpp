@@ -15,7 +15,7 @@
 #include <rmxfguid.h>
 #include <rmxftmpl.h>
 #include "D3DFile.h"
-#include "..\NEUROSPACE\Program\_DirectX\DXUtil.h"
+#include "..\NEUROSPACE\Program\DirectX\DXUtil.h"
 
 
 

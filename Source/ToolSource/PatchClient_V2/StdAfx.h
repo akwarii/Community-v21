@@ -60,7 +60,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #include "VersionCommon.h"
 
-#include "..\_CommonDefine\FlyffCommonDefine.h"
+#include "..\CommonDefine\FlyffCommonDefine.h"
 
 #include "CmnHdr.h"
 #include "File.h"

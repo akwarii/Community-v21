@@ -2,7 +2,7 @@
 #define __SHIP_H__
 
 #include "Ctrl.h"
-#include "..\_AIInterface\ActionShip.h"
+#include "..\AIInterface\ActionShip.h"
 
 #define MAX_LINKCTRL	128
 

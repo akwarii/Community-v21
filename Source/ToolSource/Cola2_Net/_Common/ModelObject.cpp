@@ -11,10 +11,10 @@
 #include "Material.h"
 #include "ModelGlobal.h"
 #include "ModelObject.h"
-//#include "..\_UnhandledException\ExceptionHandler.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 
-//#include "..\_DirectX\dxutil.h"
-//#include "..\_DirectX\d3dutil.h"
+//#include "..\DirectX\dxutil.h"
+//#include "..\DirectX\d3dutil.h"
 
 #include "../Cola/Dlg.h"
 #include "../Cola/MainFrm.h"

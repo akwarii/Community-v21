@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "User.h"
 #include <WorldMng.h>
-#include "..\_Common\Ship.h"
+#include "..\Common\Ship.h"
 
-#include "..\_aiinterface\AIPet.h"
+#include "..\AIInterface\AIPet.h"
 
 #include <playerdata.h>
 
@@ -37,13 +37,13 @@ extern CGuildCombat g_GuildCombatMng;
 #include "couplehelper.h"
 
 #include <spevent.h>
-#include "../_Common/FLGameTimer.h"
+#include "../Common/FLGameTimer.h"
 
 #include "FLCooperativeContributions.h"
 #include "FLCC_Condition.h"
 #include "FLCC_Reward.h"
 
-#include "../_Common/InstanceDungeonParty.h"
+#include "../Common/InstanceDungeonParty.h"
 
 #include "FLItemUsing.h"
 #include "FLTeleportMapUserPointManager.h"
@@ -52,13 +52,13 @@ extern CGuildCombat g_GuildCombatMng;
 #include "FLEventArenaGlobal.h"
 #include "FLBarunaUpgradeNpc.h"
 
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/LinkMap.h"
 
 #include "FLMadrigalGift.h"
 #include "FLFlyffPieceDailyPayment.h"
-#include "../_CommonDefine/Packet/FLPacketItemOption.h"
+#include "../CommonDefine/Packet/FLPacketItemOption.h"
 
-#include "../_Common/SeasonEffect.h"
+#include "../Common/SeasonEffect.h"
 #include <FLSkillSystem.h>
 
 /*----------------------------------------------------------------------------------------------------------------------------------------------------------------*/

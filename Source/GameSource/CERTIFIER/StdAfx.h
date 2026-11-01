@@ -58,10 +58,10 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <DefineCommon.h>
 #include <CmnHdr.h>
 
-#include "..\_CommonDefine\FLCommonLength.h"
-#include "../_CommonDefine/RefectoringDefine.h"
-#include "..\_CommonDefine\FLFlyffConfig.h"
-#include "..\_CommonDefine\FLReturnStateCode.h"
+#include "..\CommonDefine\FLCommonLength.h"
+#include "../CommonDefine/RefectoringDefine.h"
+#include "..\CommonDefine\FLFlyffConfig.h"
+#include "..\CommonDefine\FLReturnStateCode.h"
 
 
 //#include <DXUtil.h>
@@ -74,10 +74,10 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <vutil.h>
 
 
-#include "../_Common/FLContentSwitch.h"
-#include "..\_CommonDefine\FlyffCommonDefine.h"
-#include "..\_CommonDefine\FLPacketStruct.h"
-#include "../_CommonDefine/Packet/FLPacketAllDefine.h"
+#include "../Common/FLContentSwitch.h"
+#include "..\CommonDefine\FlyffCommonDefine.h"
+#include "..\CommonDefine\FLPacketStruct.h"
+#include "../CommonDefine/Packet/FLPacketAllDefine.h"
 
 extern	BOOL	g_fInternal;
 

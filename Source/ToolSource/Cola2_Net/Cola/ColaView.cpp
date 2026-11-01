@@ -11,7 +11,7 @@
 
 #include "dlg.h"
 
-#include "..\_common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

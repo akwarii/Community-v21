@@ -49,7 +49,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #include "cmnhdr.h"
 
-#include "..\_CommonDefine\FLFlyffConfig.h"
+#include "..\CommonDefine\FLFlyffConfig.h"
 
 #include "XUtil.h"
 #include "data.h"

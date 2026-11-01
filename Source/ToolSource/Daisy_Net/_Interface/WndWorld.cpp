@@ -11,7 +11,7 @@
 #include "MsgHdr.h"
 #include "WndMessenger.h"
 #include "WndIndirectTalk.h"
-#include "..\_UnhandledException\ExceptionHandler.h"
+#include "..\UnhandledException\ExceptionHandler.h"
 #include "guild.h"
 extern	CGuildMng	g_GuildMng;
 

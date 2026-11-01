@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 
-#include "../_CommonDefine/FLPacketStruct.h"
+#include "../CommonDefine/FLPacketStruct.h"
 
 #include "User.h"
 #include <WorldMng.h>
@@ -36,7 +36,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "NetSerialNumberRequest.h"
 
 
-#include "../_Common/FLPeriodRepetitionAlarm.h"
+#include "../Common/FLPeriodRepetitionAlarm.h"
 #include "FLCooperativeContributions.h"
 
 #include "FLTeleportMapUserPointManager.h"
@@ -44,22 +44,22 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "FLEventArenaGlobal.h"
 
 #include <dump/FLDumpRunner.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
-//#include "../_CommonDefine/Packet/FLPacket_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
+//#include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
 
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 #include "FLCharacterServerTransform.h"
 
-#include "../_Common/FLShutdownRule.h"
+#include "../Common/FLShutdownRule.h"
 
 #include "FLShutdownRule_Mng.h"
 
 #include "FLMadrigalGift.h"
 
-#include "../_CommonDefine/Packet/FLPacketGuildBankUpdate.h"
+#include "../CommonDefine/Packet/FLPacketGuildBankUpdate.h"
 
 
 extern	BOOL CanAdd( DWORD dwGold, int nPlus );

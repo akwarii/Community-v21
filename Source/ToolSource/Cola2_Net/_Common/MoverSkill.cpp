@@ -9,7 +9,7 @@
 #include "defineobj.h"
 
 #ifdef __XPET
-#include "..\_aiinterface\AIPet.h"
+#include "..\AIInterface\AIPet.h"
 #endif
 
 #ifdef __GUILDCOMBAT

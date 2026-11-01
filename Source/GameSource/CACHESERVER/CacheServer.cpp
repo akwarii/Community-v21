@@ -49,7 +49,7 @@ BOOL				Script( LPCSTR lpszFileName );
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 

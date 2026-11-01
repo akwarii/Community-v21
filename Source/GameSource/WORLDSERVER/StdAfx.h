@@ -77,10 +77,10 @@ class	FLSpecManager;
 
 #include "VersionCommon.h"
 #include "../all/Dekane.hpp"
-#include "..\_CommonDefine\FLCommonLength.h"
-#include "../_CommonDefine/RefectoringDefine.h"
-#include "..\_CommonDefine\FLResourceDefines.h"
-#include "..\_CommonDefine\FLReturnStateCode.h"
+#include "..\CommonDefine\FLCommonLength.h"
+#include "../CommonDefine/RefectoringDefine.h"
+#include "..\CommonDefine\FLResourceDefines.h"
+#include "..\CommonDefine\FLReturnStateCode.h"
 
 #include <DefineCommon.h>
 #include <CmnHdr.h>
@@ -88,12 +88,12 @@ class	FLSpecManager;
 #include <File.h>
 #include <MoverMsg.h>
 
-#include "..\_CommonDefine\FLFlyffConfig.h"
-#include "..\_CommonDefine\FlyffCommonDefine.h"
-#include "..\_CommonDefine\FLPacketStruct.h"
-#include "../_CommonDefine/Packet/FLPacketAllDefine.h"
-#include "..\_Common\FLContentSwitch.h"
-#include "../_Common/FLCommonCheck.h"
+#include "..\CommonDefine\FLFlyffConfig.h"
+#include "..\CommonDefine\FlyffCommonDefine.h"
+#include "..\CommonDefine\FLPacketStruct.h"
+#include "../CommonDefine/Packet/FLPacketAllDefine.h"
+#include "..\Common\FLContentSwitch.h"
+#include "../Common/FLCommonCheck.h"
 
 #pragma	warning( push )
 #pragma warning( disable : 4819 )	
@@ -130,36 +130,36 @@ class	FLSpecManager;
 
 //////////////////////////////////////////////////////////////////////////
 // script file manager
-#include "../_CommonDefine/FLScriptFileManager.h"
+#include "../CommonDefine/FLScriptFileManager.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 //	spec
 //////////////////////////////////////////////////////////////////////////
-#include "../_CommonDefine/Spec/FLSpecStruct.h"
-#include "../_CommonDefine/Spec/FLSpecManager.h"
+#include "../CommonDefine/Spec/FLSpecStruct.h"
+#include "../CommonDefine/Spec/FLSpecManager.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 // item container
-#include "../_CommonDefine/FLItemContainer.h"
+#include "../CommonDefine/FLItemContainer.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 //	item effect
 //////////////////////////////////////////////////////////////////////////
-#include "../worldserver/FLUseActiveItem.h"
-#include "../worldserver/FLUseEffectItem.h"
-#include "../worldserver/FLApplyItemEffect.h"
+#include "../WorldServer/FLUseActiveItem.h"
+#include "../WorldServer/FLUseEffectItem.h"
+#include "../WorldServer/FLApplyItemEffect.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 // Item Log
-#include "../_CommonDefine/Log/FLItemLogStruct.h"
+#include "../CommonDefine/Log/FLItemLogStruct.h"
 //////////////////////////////////////////////////////////////////////////
 
 
@@ -183,10 +183,10 @@ class	FLSpecManager;
 #include "User.h"
 
 // ai
-#include "..\_AIInterface\AIInterface.h"
-#include "..\_AIInterface\AIMonster.h"
-#include "..\_AIInterface\Action.h"
-#include "..\_AIInterface\ActionMover.h"
+#include "..\AIInterface\AIInterface.h"
+#include "..\AIInterface\AIMonster.h"
+#include "..\AIInterface\Action.h"
+#include "..\AIInterface\ActionMover.h"
 
 #include <CreateObj.h>
 #include <common/FLTickCount.h>

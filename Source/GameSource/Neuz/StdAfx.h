@@ -62,10 +62,10 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "VersionCommon.h"
 #include "../all/Dekane.hpp"
 
-#include "../_CommonDefine/FLCommonLength.h"
-#include "../_CommonDefine/RefectoringDefine.h"
-#include "../_CommonDefine/FLResourceDefines.h"
-#include "../_CommonDefine/FLReturnStateCode.h"
+#include "../CommonDefine/FLCommonLength.h"
+#include "../CommonDefine/RefectoringDefine.h"
+#include "../CommonDefine/FLResourceDefines.h"
+#include "../CommonDefine/FLReturnStateCode.h"
 
 #include "DefineCommon.h"
 #include "Resource.h"    
@@ -97,8 +97,8 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #include "File.h"
 
-#include "../_Interface/AppDefine.h"
-#include "../_Network/Misc/Include/Misc.h"
+#include "../Interface/AppDefine.h"
+#include "../Network/Misc/Include/Misc.h"
 
 // Resource
 #include <define.h>
@@ -114,20 +114,20 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <WndStyle.h>
 #include <ResData.h>
 
-#include "../_CommonDefine/FLTm.h"
-#include "../_CommonDefine/FLFlyffConfig.h"
-#include "../_CommonDefine/FLFileCompare.h"
-#include "../_CommonDefine/FLCommonCount.h"
-#include "../_CommonDefine/FLMakeFileData.h"
-#include "../_CommonDefine/FLPacketStruct.h"
-#include "../_CommonDefine/FlyffCommonDefine.h"
+#include "../CommonDefine/FLTm.h"
+#include "../CommonDefine/FLFlyffConfig.h"
+#include "../CommonDefine/FLFileCompare.h"
+#include "../CommonDefine/FLCommonCount.h"
+#include "../CommonDefine/FLMakeFileData.h"
+#include "../CommonDefine/FLPacketStruct.h"
+#include "../CommonDefine/FlyffCommonDefine.h"
 
-#include "../_CommonDefine/UTIL/FLKeyGenerator.h"
+#include "../CommonDefine/UTIL/FLKeyGenerator.h"
 
-#include "../_CommonDefine/Packet/FLPacketAllDefine.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketAllDefine.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
-#include "../_UnhandledException/ExceptionHandler.h"
+#include "../UnhandledException/ExceptionHandler.h"
 #include "FLContentSwitch.h"
 // MultiMedia
 #include <atlbase.h> 
@@ -153,14 +153,14 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 //////////////////////////////////////////////////////////////////////////
 //	spec
 //////////////////////////////////////////////////////////////////////////
-#include "../_CommonDefine/Spec/FLSpecStruct.h"
-#include "../_CommonDefine/Spec/FLSpecManager.h"
+#include "../CommonDefine/Spec/FLSpecStruct.h"
+#include "../CommonDefine/Spec/FLSpecManager.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 // item container
-#include "../_CommonDefine/FLItemContainer.h"
+#include "../CommonDefine/FLItemContainer.h"
 //////////////////////////////////////////////////////////////////////////
 
 #include "../Neuz/FLApplyItemEffect.h"
@@ -247,7 +247,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #ifdef __BS_EFFECT_LUA
 //#include "BsCommon.h"
-#include "../_CommonDefine/FLDeleter.h"
+#include "../CommonDefine/FLDeleter.h"
 #endif
 
 #include "GlobalTickManager.h"		//gmpbigsun( 20100713 )

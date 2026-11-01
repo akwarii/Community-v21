@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "defineSound.h"
 #include "DefineObj.h"
-#include "..\_AIInterface\AIClockWorks.h"
-#include "..\_AIInterface\AIMonster.h"
-#include "..\_AIInterface\AIPet.h"
+#include "..\AIInterface\AIClockWorks.h"
+#include "..\AIInterface\AIMonster.h"
+#include "..\AIInterface\AIPet.h"
 #include "CommonCtrl.h"
 #include "Sfx.h"
 

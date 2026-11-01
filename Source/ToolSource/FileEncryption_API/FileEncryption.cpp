@@ -4,7 +4,7 @@
 #include "stdafx.h"
 #include <ShellAPI.h>
 #include "FileEncryption.h"
-#include "..\..\program\_CommonDefine\FLFileEncryption.h"
+#include "..\..\program\CommonDefine\FLFileEncryption.h"
 #define MAX_LOADSTRING 100
 
 // 전역 변수입니다.

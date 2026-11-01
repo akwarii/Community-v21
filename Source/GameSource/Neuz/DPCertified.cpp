@@ -8,8 +8,8 @@
 
 #include "WndHelperWebBox.h"
 
-#include "../_Network/tools.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Network/tools.h"
+#include "../Common/FLServerDescription.h"
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 static BOOL		g_bRecvSvrList	= FALSE;

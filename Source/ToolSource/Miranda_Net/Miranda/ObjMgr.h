@@ -1,9 +1,9 @@
 #pragma once
 
 #include <vector>
-#include "..\_Common\ModelObject.h"
+#include "..\Common\ModelObject.h"
 #include "ObjControl.h"
-#include "..\_Common\File.h"
+#include "..\Common\File.h"
 
 typedef struct stObjectUnit
 {

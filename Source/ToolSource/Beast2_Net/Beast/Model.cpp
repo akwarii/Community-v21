@@ -3,7 +3,7 @@
 
 #include "stdafx.h"
 #include "Model.h"
-#include "..\_DirectX\dxutil.h"
+#include "..\DirectX\dxutil.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

@@ -8,7 +8,7 @@
 #include "defineSound.h"
 #include "defineSkill.h"
 #include "lang.h"
-//#include "..\_DirectX\d3dfile.h"
+//#include "..\DirectX\d3dfile.h"
 #include "ModelObject.h"  
 #include "authorization.h"
 #include "CreateObj.h"
@@ -21,7 +21,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 #endif	// __SCHOOL0701
 
 #ifdef __DEADLOCK__
-#include "..\_UnhandledException\ExceptionHandler.h"
+#include "..\UnhandledException\ExceptionHandler.h"
 #endif	// __DEADLOCK__
 
 #ifdef __CLIENT

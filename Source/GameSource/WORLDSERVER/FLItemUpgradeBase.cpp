@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLItemUpgradeBase.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 #include <limits>
 #undef max
 

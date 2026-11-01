@@ -8,7 +8,7 @@
 #include "Picture.h"
 #include "BetaPatchClientDlg.h"
 #include "PatchManager.h"
-#include "..\_Common\HwOption.h"
+#include "..\Common\HwOption.h"
 #include "DlgOption.h"
 #include "DialogOptionFrame.h"
 

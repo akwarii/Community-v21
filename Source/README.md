@@ -10,12 +10,12 @@ Solutions actually used: `LibrarySource/library80.sln`, `GameSource/all/all80.sl
 ## GameSource — game code
 | Folder | Role |
 |---|---|
-| `AccountServer`, `CERTIFIER`, `databaseserver`, `CORESERVER`, `LOGINSERVER`, `CACHESERVER`, `WORLDSERVER` | Server executables, numbered 1–7 in start order |
+| `AccountServer`, `Certifier`, `DatabaseServer`, `CoreServer`, `LoginServer`, `CacheServer`, `WorldServer` | Server executables, numbered 1–7 in start order |
 | `Neuz` | Game client |
 | `WorldDialog` | DLL loaded by the World server (NPC dialog) |
-| `_Common`, `_CommonDefine`, `_AIInterface`, `_Database`, `_Network` | Code shared by servers and client |
-| `_Interface`, `_DirectX`, `_Multimedia` | Client-only UI, rendering, sound |
-| `_UnhandledException` | Crash handling |
+| `Common`, `CommonDefine`, `AIInterface`, `Database`, `Network` | Code shared by servers and client |
+| `Interface`, `DirectX`, `Multimedia` | Client-only UI, rendering, sound |
+| `UnhandledException` | Crash handling |
 | `all` | Aggregate solution and `Dekane.hpp` (global config/includes) |
 
 ## ToolSource — content and patch tools

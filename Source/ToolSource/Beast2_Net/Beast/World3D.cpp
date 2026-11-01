@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "Region.h"
 #include "ModelGlobal.h"
-#include "..\_Common\ParticleMng.h"
-#include "..\_Common\TailEffectMng.h"
+#include "..\Common\ParticleMng.h"
+#include "..\Common\TailEffectMng.h"
 
 #include "defineskill.h"
 

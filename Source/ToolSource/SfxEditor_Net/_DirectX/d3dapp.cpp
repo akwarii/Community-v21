@@ -85,7 +85,7 @@ void CD3DApplication::SetApp()
     g_pD3DApp           = this;
 }
 
-//#include "..\_UnhandledException\ExceptionHandler.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 
 CD3DApplication::CD3DApplication()
 {

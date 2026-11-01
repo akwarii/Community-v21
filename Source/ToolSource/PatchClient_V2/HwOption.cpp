@@ -9,7 +9,7 @@
 #include <D3D9.h>
 #pragma comment	(lib, "d3d9.lib")
 
-// chat style ( copy from \\_Interface\\WndManager.h )
+// chat style ( copy from \\Interface\\WndManager.h )
 	#define CHATSTY_GENERAL   0x0001
 	#define CHATSTY_WHISPER   0x0002
 	#define CHATSTY_SHOUT     0x0004

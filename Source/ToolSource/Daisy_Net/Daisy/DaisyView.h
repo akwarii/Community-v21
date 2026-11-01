@@ -7,7 +7,7 @@
 #endif 
 
 #include "properties.h"
-#include "../_Interface/WndControlFactory.h"
+#include "../Interface/WndControlFactory.h"
 
 
 class CDaisyView : public CView, public CD3DApplication

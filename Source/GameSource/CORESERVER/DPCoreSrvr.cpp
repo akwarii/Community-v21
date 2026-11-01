@@ -11,7 +11,7 @@
 #include <guild.h>
 #include <guildwar.h>
 #include "WantedList.h"
-#include "../_Common/SeasonEffect.h"
+#include "../Common/SeasonEffect.h"
 
 extern	CPlayerMng			g_PlayerMng;
 extern	CDPCacheSrvr		g_DPCacheSrvr;

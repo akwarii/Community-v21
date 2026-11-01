@@ -2,9 +2,9 @@
 #include "Material.h" 
 #include "DialogMsg.h"
 #include "party.h"
-#include "../_Common/ModelObject.h" 
-#include "../_Common/HwOption.h"
-#include "../_Common/ParticleMng.h"
+#include "../Common/ModelObject.h" 
+#include "../Common/HwOption.h"
+#include "../Common/ParticleMng.h"
 #include "TailEffectMng.h"
 #include "DPClient.h"
 #include "DPLoginClient.h"
@@ -657,7 +657,7 @@ HRESULT CNeuzApp::FinalCleanup()
 
 #ifdef __WRITEAVI
 
-#include "..\_multimedia\writeAvi.h"
+#include "..\Multimedia\writeAvi.h"
 #pragma comment( lib, "vfw32.lib" ) 
 CAVIFile avi( _T( "Capture\\test.avi" ) );
 

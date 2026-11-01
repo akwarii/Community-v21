@@ -1,7 +1,7 @@
 #include "stdafx.h"
 
 #include "xUtil3D.h"
-#include "..\_DirectX\d3dutil.h"
+#include "..\DirectX\d3dutil.h"
 
 
 // boundbox vMin, vMax°ªÀ» 8°³ÀÇ º¤ÅÍ ÁÂÇ¥·Î Ç®¾î³¿

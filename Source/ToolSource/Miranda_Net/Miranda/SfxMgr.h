@@ -1,8 +1,8 @@
 #pragma once
 
-#include "..\_Common\sfxbase.h"
+#include "..\Common\sfxbase.h"
 #include "ObjMgr.h"
-#include "..\_Common\File.h"
+#include "..\Common\File.h"
 
 #include <vector>
 

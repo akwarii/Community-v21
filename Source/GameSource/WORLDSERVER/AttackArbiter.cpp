@@ -17,10 +17,10 @@ extern	CPartyMng	g_PartyMng;
 
 #include "FLCC_Reward.h"
 
-#include "../_Common/FLSkillSystem.h"
+#include "../Common/FLSkillSystem.h"
 #include "FLEventArenaGlobal.h"
 
-#include "../_AIInterface/FLFSM.h"
+#include "../AIInterface/FLFSM.h"
 
 //////////////////////////////////////////////////////////////////////
 // ATTACK_INFO

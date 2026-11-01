@@ -2,7 +2,7 @@
 #include "dpaccountclient.h"
 #include "DPLoginSrvr.h"
 #include <logging/FLMyTrace.h>
-#include "..\_Network\Objects\Obj.h"
+#include "..\Network\Objects\Obj.h"
 #include <misc.h>
 #include <mmsystem.h>
 

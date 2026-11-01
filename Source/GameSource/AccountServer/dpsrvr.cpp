@@ -10,7 +10,7 @@ extern	CDPDBSrvr	g_dpDbSrvr;
 #include <logging/FLMyTrace.h>
 
 #include "FLASDBManager.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
 const int MAX_CONN = 50000;
 

@@ -10,14 +10,14 @@
 #include "FLItemMergeManager.h"
 #include "FLMadrigalGift.h"
 
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
-#include "../_CommonDefine/Packet/FLPacketItemOption.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemOption.h"
 
 #include "FLFlyffPieceEvent.h"
-#include "../_CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
+#include "../CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
 
 #include "FLExchangeEvent.h"
-#include "../_CommonDefine/Packet/FLPacketItemExchange.h"
+#include "../CommonDefine/Packet/FLPacketItemExchange.h"
 
 
 //////////////////////////////////////////////////////////////////////////

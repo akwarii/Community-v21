@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "FLSpec.h"
 
-#include "../_Common/file.h"
+#include "../Common/file.h"
 #include <MsgHdr.h>
 
 #include "dptrans.h"

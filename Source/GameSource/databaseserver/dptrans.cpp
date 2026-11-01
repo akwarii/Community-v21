@@ -6,7 +6,7 @@ extern	CDPCoreSrvr	g_dpCoreSrvr;
 extern	CDPAccountClient	g_dpAccountClient;
 #include "dptrans.h"
 
-#include "..\_network\objects\Obj.h"
+#include "..\Network\objects\Obj.h"
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;
 #include <guildwar.h>
@@ -29,12 +29,12 @@ extern	APP_INFO	g_appInfo;
 #include "GuildHouseDBCtrl.h"
 #include "CampusDBCtrl.h"
 #include "FLSpec.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 
 #include <FLDataBase.h>
 #include <FLConsignmentSale_Query.h>
-#include "../_CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
+#include "../CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
 #include <FLPlayer_Query.h>
 
 CDPTrans::CDPTrans()

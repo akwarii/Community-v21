@@ -4,7 +4,7 @@
 
 #include "FLCC_Condition.h"
 
-#include "../_Common/FLCooperativeContributions_Common.h"
+#include "../Common/FLCooperativeContributions_Common.h"
 
 namespace nsCooperativeContributions {
 

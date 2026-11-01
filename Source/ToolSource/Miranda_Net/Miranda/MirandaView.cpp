@@ -5,9 +5,9 @@
 #include "Miranda.h"
 #include "MirandaDoc.h"
 #include "MirandaView.h"
-#include "..\_Common\sfxbase.h"
+#include "..\Common\sfxbase.h"
 #include "MainFrm.h"
-#include "..\_Common\Camera.h"
+#include "..\Common\Camera.h"
 
 
 #ifdef _DEBUG

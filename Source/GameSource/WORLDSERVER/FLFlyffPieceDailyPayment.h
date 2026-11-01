@@ -2,7 +2,7 @@
 #ifndef __FLFLYFFPIECEDAILYPAYMENT_H__
 #define __FLFLYFFPIECEDAILYPAYMENT_H__
 
-#include "../_CommonDefine/FLTm.h"
+#include "../CommonDefine/FLTm.h"
 
 namespace nsFlyffPieceDailyPayment
 {

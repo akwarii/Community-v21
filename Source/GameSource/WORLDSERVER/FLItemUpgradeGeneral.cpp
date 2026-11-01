@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLItemUpgradeGeneral.h"
 #include "FLItemUsing.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
 FLItemUpgradeGeneral::FLItemUpgradeGeneral()

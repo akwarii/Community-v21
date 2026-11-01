@@ -5,22 +5,22 @@
       <UniqueIdentifier>{ecd65e83-3ed1-4cc1-a58a-1c651d41c0cb}</UniqueIdentifier>
       <Extensions>cpp;c;cxx;rc;def;r;odl;idl;hpj;bat</Extensions>
     </Filter>
-    <Filter Include="Source Files\_DirectX">
+    <Filter Include="Source Files\DirectX">
       <UniqueIdentifier>{baba7780-dd10-4382-84fa-06bb62497cd0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Common">
+    <Filter Include="Source Files\Common">
       <UniqueIdentifier>{d295dfd6-2fa2-4505-b8dc-b4ca1aec7eb3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Common\LOD">
+    <Filter Include="Source Files\Common\LOD">
       <UniqueIdentifier>{41872319-650e-496b-bf5b-42ed6127ee6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Common\Model">
+    <Filter Include="Source Files\Common\Model">
       <UniqueIdentifier>{addf8f4a-5299-46e7-89f6-dce1f7d88319}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Common\Object">
+    <Filter Include="Source Files\Common\Object">
       <UniqueIdentifier>{1bd34870-c336-4ea4-95c5-25e1a10b8fbb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Common\Script">
+    <Filter Include="Source Files\Common\Script">
       <UniqueIdentifier>{9b4123da-66b8-4ebf-92cc-343302f9c8d4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\_Menu">
@@ -35,13 +35,13 @@
     <Filter Include="Source Files\_Menu\Window">
       <UniqueIdentifier>{4489242b-baba-43e0-8ade-907da89e5688}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Network">
+    <Filter Include="Source Files\Network">
       <UniqueIdentifier>{491a29c3-d39a-4d5b-8ec7-87317f10ab08}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_Network\Mics">
+    <Filter Include="Source Files\Network\Mics">
       <UniqueIdentifier>{81c203fa-b34f-4025-865b-2b1381848c1c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\_AIInterface">
+    <Filter Include="Source Files\AIInterface">
       <UniqueIdentifier>{86a4457c-c0bc-4bb2-8a49-c25055909b37}</UniqueIdentifier>
     </Filter>
     <Filter Include="Header Files">
@@ -123,10 +123,10 @@
     <ClCompile Include="Camera.cpp">
       <Filter>Source Files\_Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Command.cpp">
+    <ClCompile Include="..\Common\Command.cpp">
       <Filter>Source Files\_Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\CommandBeast.cpp">
+    <ClCompile Include="..\Common\CommandBeast.cpp">
       <Filter>Source Files\_Common</Filter>
     </ClCompile>
     <ClCompile Include="debug.cpp">
@@ -190,94 +190,94 @@
       <Filter>Source Files\_Common</Filter>
     </ClCompile>
     <ClCompile Include="lod.cpp">
-      <Filter>Source Files\_Common\LOD</Filter>
+      <Filter>Source Files\Common\LOD</Filter>
     </ClCompile>
     <ClCompile Include="billboard.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="Bone.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="graphic3d.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="material.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="Model.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="modelglobal.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="ModelMng.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="modelobject.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="ModelSfx.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="object3d.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="Shader.cpp">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClCompile>
     <ClCompile Include="commonctrl.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="CreateObj.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="ctrl.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="Item.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="Light.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="Mover.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="moverequip.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="moverrender.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="NpcProperty.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="Obj.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="objserialize.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="objserializeopt.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="Region.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="respawn.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="sfxbase.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="sfxobj.cpp">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClCompile>
     <ClCompile Include="scanner.cpp">
-      <Filter>Source Files\_Common\Script</Filter>
+      <Filter>Source Files\Common\Script</Filter>
     </ClCompile>
     <ClCompile Include="Script.cpp">
-      <Filter>Source Files\_Common\Script</Filter>
+      <Filter>Source Files\Common\Script</Filter>
     </ClCompile>
     <ClCompile Include="CoolDialogBar.cpp">
       <Filter>Source Files\_Menu</Filter>
@@ -355,7 +355,7 @@
       <Filter>Source Files\_Menu\Window</Filter>
     </ClCompile>
     <ClCompile Include="ar.cpp">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClCompile>
     <ClCompile Include="action.cpp">
       <Filter>Source Files\_AIInterface</Filter>
@@ -424,7 +424,7 @@
     <ClInclude Include="2DRender.h">
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_interface\appdefine.h">
+    <ClInclude Include="..\Interface\appdefine.h">
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
     <ClInclude Include="authorization.h">
@@ -433,10 +433,10 @@
     <ClInclude Include="Camera.h">
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Command.h">
+    <ClInclude Include="..\Common\Command.h">
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\CommandBeast.h">
+    <ClInclude Include="..\Common\CommandBeast.h">
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
     <ClInclude Include="data.h">
@@ -488,88 +488,88 @@
       <Filter>Source Files\_Common</Filter>
     </ClInclude>
     <ClInclude Include="landscape.h">
-      <Filter>Source Files\_Common\LOD</Filter>
+      <Filter>Source Files\Common\LOD</Filter>
     </ClInclude>
     <ClInclude Include="patch.h">
-      <Filter>Source Files\_Common\LOD</Filter>
+      <Filter>Source Files\Common\LOD</Filter>
     </ClInclude>
     <ClInclude Include="billboard.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="Bone.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="graphic3d.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="material.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="Model.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="modelglobal.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="ModelMng.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="modelobject.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="ModelSfx.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="object3d.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="Shader.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="xuzhu.h">
-      <Filter>Source Files\_Common\Model</Filter>
+      <Filter>Source Files\Common\Model</Filter>
     </ClInclude>
     <ClInclude Include="commonctrl.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="CreateObj.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="ctrl.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="Item.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="Light.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="Mover.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="movermsg.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="NpcProperty.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="Obj.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="Region.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="respawn.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="sfxbase.h">
-      <Filter>Source Files\_Common\Object</Filter>
+      <Filter>Source Files\Common\Object</Filter>
     </ClInclude>
     <ClInclude Include="scanner.h">
-      <Filter>Source Files\_Common\Script</Filter>
+      <Filter>Source Files\Common\Script</Filter>
     </ClInclude>
     <ClInclude Include="Script.h">
-      <Filter>Source Files\_Common\Script</Filter>
+      <Filter>Source Files\Common\Script</Filter>
     </ClInclude>
     <ClInclude Include="CoolDialogBar.h">
       <Filter>Source Files\_Menu</Filter>
@@ -635,22 +635,22 @@
       <Filter>Source Files\_Network</Filter>
     </ClInclude>
     <ClInclude Include="ar.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="heapmng.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="mempooler.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="memspy.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="MyMap.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="ObjMap.h">
-      <Filter>Source Files\_Network\Mics</Filter>
+      <Filter>Source Files\Network\Mics</Filter>
     </ClInclude>
     <ClInclude Include="Action.h">
       <Filter>Source Files\_AIInterface</Filter>

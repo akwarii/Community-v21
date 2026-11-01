@@ -45,7 +45,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="../../ThirdParty/include;../../../Development/ThirdParty/include;../../Library/include;../../../Development/Library/include;..\_network;..\_network\misc\include;..\_DirectX;..\_Common;..\..\Data\Resource"
+				AdditionalIncludeDirectories="../../ThirdParty/include;../../../Development/ThirdParty/include;../../Library/include;../../../Development/Library/include;..\Network;..\Network\misc\include;..\DirectX;..\Common;..\..\Data\Resource"
 				PreprocessorDefinitions="WIN32;_DEBUG;_CONSOLE;_USE_32BIT_TIME_T"
 				MinimalRebuild="true"
 				BasicRuntimeChecks="3"
@@ -130,7 +130,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="2"
 				InlineFunctionExpansion="0"
-				AdditionalIncludeDirectories="../../ThirdParty/include;../../../Development/ThirdParty/include;../../Library/include;../../../Development/Library/include;..\_network;..\_network\misc\include;..\_DirectX;..\_Common;..\..\Data\Resource"
+				AdditionalIncludeDirectories="../../ThirdParty/include;../../../Development/ThirdParty/include;../../Library/include;../../../Development/Library/include;..\Network;..\Network\misc\include;..\DirectX;..\Common;..\..\Data\Resource"
 				PreprocessorDefinitions="WIN32;NDEBUG;_CONSOLE;_USE_32BIT_TIME_T"
 				StringPooling="true"
 				RuntimeLibrary="2"
@@ -271,47 +271,47 @@
 				Name="Cmn"
 				>
 				<File
-					RelativePath="..\_common\data.h"
+					RelativePath="..\Common\data.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\file.cpp"
+					RelativePath="..\Common\file.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\file.h"
+					RelativePath="..\Common\file.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\targa.cpp"
+					RelativePath="..\Common\targa.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\targa.h"
+					RelativePath="..\Common\targa.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\timer.cpp"
+					RelativePath="..\Common\timer.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\timer.h"
+					RelativePath="..\Common\timer.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_Common\vutil.cpp"
+					RelativePath="..\Common\vutil.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_common\vutil.h"
+					RelativePath="..\Common\vutil.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_Common\xUtil.cpp"
+					RelativePath="..\Common\xUtil.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\_Common\xUtil.h"
+					RelativePath="..\Common\xUtil.h"
 					>
 				</File>
 			</Filter>
@@ -320,51 +320,51 @@
 			Name="Network Files"
 			>
 			<File
-				RelativePath="..\_network\cmnhdr.h"
+				RelativePath="..\Network\cmnhdr.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_network\msghdr.h"
+				RelativePath="..\Network\msghdr.h"
 				>
 			</File>
 		</Filter>
 		<Filter
-			Name="_Common"
+			Name="Common"
 			>
 			<File
-				RelativePath="..\_CommonDefine\FLCommonDumper.h"
+				RelativePath="..\CommonDefine\FLCommonDumper.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFileEncryption.cpp"
+				RelativePath="..\CommonDefine\FLFileEncryption.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFileEncryption.h"
+				RelativePath="..\CommonDefine\FLFileEncryption.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFlyffConfig.cpp"
+				RelativePath="..\CommonDefine\FLFlyffConfig.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLFlyffConfig.h"
+				RelativePath="..\CommonDefine\FLFlyffConfig.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLGameTimer.cpp"
+				RelativePath="..\Common\FLGameTimer.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\FLGameTimer.h"
+				RelativePath="..\Common\FLGameTimer.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLTm.cpp"
+				RelativePath="..\CommonDefine\FLTm.cpp"
 				>
 			</File>
 			<File
-				RelativePath="..\_CommonDefine\FLTm.h"
+				RelativePath="..\CommonDefine\FLTm.h"
 				>
 			</File>
 		</Filter>

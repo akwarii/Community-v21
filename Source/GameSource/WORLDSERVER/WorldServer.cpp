@@ -25,7 +25,7 @@
 #include "WorldDialog.h"
 #include "FLTeleportMapUserPointManager.h"
 
-#include "../_CommonDefine/FLTm.h"
+#include "../CommonDefine/FLTm.h"
 
 #include "NetSerialNumberRequest.h"
 
@@ -39,7 +39,7 @@
 #include "FLEventArenaGlobal.h"
 
 
-#include "../_CommonDefine/FLLFH.h"
+#include "../CommonDefine/FLLFH.h"
 
 
 
@@ -84,7 +84,7 @@ FLLogPubLoggingDialog	g_cLogPubDialog;
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 
@@ -102,7 +102,7 @@ FLLogPubLoggingDialog	g_cLogPubDialog;
 
 
 
-#include "../_CommonDefine/Util/FLCSVParser.h"
+#include "../CommonDefine/Util/FLCSVParser.h"
 
 
 int APIENTRY WinMain(HINSTANCE hInstance,

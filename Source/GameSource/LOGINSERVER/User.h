@@ -16,7 +16,7 @@
 #endif
 //	mulcom	END100409	NPROTECT
 #ifdef _xtrap
-#include "../_Common/FLXTrap_Server.h"
+#include "../Common/FLXTrap_Server.h"
 #endif
 
 #define	AUTH_PERIOD		300		// 5 min

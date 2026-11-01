@@ -61,7 +61,7 @@ Step "MSBuild: $msbuild"
 Step "Toolset: $Toolset (installed: $($installed -join ', '))"
 
 # ---------------------------------------------------------------- sanity checks
-$logHeader = Join-Path $root 'Source\GameSource\_CommonDefine\Log\FLItemLogStruct.h'
+$logHeader = Join-Path $root 'Source\GameSource\CommonDefine\Log\FLItemLogStruct.h'
 if (-not (Test-Path $logHeader)) {
     throw "Missing $logHeader (the repo's .gitignore '[Ll]og/' rule drops it). DatabaseServer and WorldServer cannot build without it."
 }

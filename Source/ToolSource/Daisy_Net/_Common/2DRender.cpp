@@ -3,7 +3,7 @@
 #include "stdafx.h"
 #include "2DRender.h"
 #include "targa.h"
-//#include "..\_UnhandledException\ExceptionHandler.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 
 /////////////////////////////////////////////////////////////////////////////
 // Class Name : CLipRect : public CRect

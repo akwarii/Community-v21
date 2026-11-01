@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "DefineObj.h"
 #include "ActionMover.h"
-#include "..\_Common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 
 #ifdef __CLIENT
 #include "DialogMsg.h"

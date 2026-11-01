@@ -24,14 +24,14 @@ extern	CGuildWarMng	g_GuildWarMng;
 
 #include "WantedListSnapshot.h"
 
-#include "../_Common/InstanceDungeonParty.h"
+#include "../Common/InstanceDungeonParty.h"
 
 #include <dump/FLDumpRunner.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 #include "FLFlyffPieceDailyPayment.h"
 
-#include "../_Common/SeasonEffect.h"
+#include "../Common/SeasonEffect.h"
 
 
 #ifndef GETBLOCK

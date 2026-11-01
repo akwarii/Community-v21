@@ -6,9 +6,9 @@
 #include "AccountMgr.h"
 #include <..\Resource\Lang.h>
 
-//#include "../_CommonDefine/Spec/FLShutdownRule_Spec.h"
-#include "../_Common/FLShutdownRule.h"
-#include "../_Common/FLContentSwitch.h"
+//#include "../CommonDefine/Spec/FLShutdownRule_Spec.h"
+#include "../Common/FLShutdownRule.h"
+#include "../Common/FLContentSwitch.h"
 
 #include "user.h"
 

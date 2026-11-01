@@ -10,7 +10,7 @@
 #include <D3D9.h>
 #include <D3DX9Math.h>
 
-#include "../_CommonDefine\FlyffCommonDefine.h"
+#include "../CommonDefine\FlyffCommonDefine.h"
 
 BOOL IsFontInstalled( LPCTSTR pszFace );
 void RepairString( TCHAR* lpStr );

@@ -1,11 +1,11 @@
 #include "StdAfx.h"
 
-#include "../_Common/FLSkillSystem.h"
+#include "../Common/FLSkillSystem.h"
 
 #include "FLMapGrid.h"
 #include "LinkMap.h"
 
-#include "../_Common/Ctrl.h"
+#include "../Common/Ctrl.h"
 
 
 FLApplyItemEffect::FLApplyItemEffect()

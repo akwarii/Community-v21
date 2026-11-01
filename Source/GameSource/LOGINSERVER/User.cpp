@@ -5,7 +5,7 @@
 #include "dpcoreclient.h"
 #include "dploginsrvr.h"
 
-#include "../_Common/FLXTrap_Server.h"
+#include "../Common/FLXTrap_Server.h"
 
 extern	CDPLoginSrvr		g_dpLoginSrvr;
 extern	CDPDatabaseClient	g_dpDBClient;

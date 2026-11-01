@@ -15,8 +15,8 @@
 
 #include "Ctrl.h"
 #include "ModelObject.h"
-#include "..\_AIInterface\AIInterface.h"
-#include "..\_AIInterface\ActionMover.h"
+#include "..\AIInterface\AIInterface.h"
+#include "..\AIInterface\ActionMover.h"
 #include "MoverMsg.h"
 #include "SkillInfluence.h"
 #include "authorization.h" 

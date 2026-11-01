@@ -57,37 +57,37 @@
     <ClCompile Include="User.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\dxutil.cpp">
+    <ClCompile Include="..\DirectX\dxutil.cpp">
       <Filter>Neuz Files\DirectX Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\file.cpp">
+    <ClCompile Include="..\Common\file.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\timer.cpp">
+    <ClCompile Include="..\Common\timer.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\vUtil.cpp">
+    <ClCompile Include="..\Common\vUtil.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\xutil.cpp">
+    <ClCompile Include="..\Common\xutil.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\scanner.cpp">
+    <ClCompile Include="..\Common\scanner.cpp">
       <Filter>Neuz Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFileEncryption.cpp">
+    <ClCompile Include="..\CommonDefine\FLFileEncryption.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFlyffConfig.cpp">
+    <ClCompile Include="..\CommonDefine\FLFlyffConfig.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLGameTimer.cpp">
+    <ClCompile Include="..\Common\FLGameTimer.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLTm.cpp">
+    <ClCompile Include="..\CommonDefine\FLTm.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLXTrap_Server.cpp">
+    <ClCompile Include="..\Common\FLXTrap_Server.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
   </ItemGroup>
@@ -121,64 +121,64 @@
     <ClInclude Include="VersionCommon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\CmnHdr.h">
+    <ClInclude Include="..\Network\CmnHdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\MsgHdr.h">
+    <ClInclude Include="..\Network\MsgHdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\misc\include\ObjMap.h">
+    <ClInclude Include="..\Network\misc\include\ObjMap.h">
       <Filter>Network Files\Misc</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\DefineCommon.h">
+    <ClInclude Include="..\Common\DefineCommon.h">
       <Filter>Neuz Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\dxutil.h">
+    <ClInclude Include="..\DirectX\dxutil.h">
       <Filter>Neuz Files\DirectX Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\data.h">
+    <ClInclude Include="..\Common\data.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\file.h">
+    <ClInclude Include="..\Common\file.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\timer.h">
+    <ClInclude Include="..\Common\timer.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\vUtil.h">
+    <ClInclude Include="..\Common\vUtil.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\xutil.h">
+    <ClInclude Include="..\Common\xutil.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\scanner.h">
+    <ClInclude Include="..\Common\scanner.h">
       <Filter>Neuz Files\Common Files\Script</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonDumper.h">
+    <ClInclude Include="..\CommonDefine\FLCommonDumper.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFileEncryption.h">
+    <ClInclude Include="..\CommonDefine\FLFileEncryption.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFlyffConfig.h">
+    <ClInclude Include="..\CommonDefine\FLFlyffConfig.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLGameTimer.h">
+    <ClInclude Include="..\Common\FLGameTimer.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLPacketStruct.h">
+    <ClInclude Include="..\CommonDefine\FLPacketStruct.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLReturnStateCode.h">
+    <ClInclude Include="..\CommonDefine\FLReturnStateCode.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLTm.h">
+    <ClInclude Include="..\CommonDefine\FLTm.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLXTrap_Server.h">
+    <ClInclude Include="..\Common\FLXTrap_Server.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FlyffCommonDefine.h">
+    <ClInclude Include="..\CommonDefine\FlyffCommonDefine.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
   </ItemGroup>

@@ -2,8 +2,8 @@
 #ifndef __FLEXCHANGEEVENT_H__
 #define __FLEXCHANGEEVENT_H__
 
-#include "../_Common/FLExchange.h"
-#include "../_CommonDefine/Packet/FLPacketItemExchange.h"
+#include "../Common/FLExchange.h"
+#include "../CommonDefine/Packet/FLPacketItemExchange.h"
 
 class FLExchangeEvent
 {

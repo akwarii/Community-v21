@@ -48,7 +48,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="2"
 				InlineFunctionExpansion="1"
-				AdditionalIncludeDirectories="..\Resource,..\_common,..\_DirectX"
+				AdditionalIncludeDirectories="..\Resource,..\_common,..\DirectX"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_AFXDLL"
 				StringPooling="true"
 				RuntimeLibrary="2"
@@ -81,7 +81,7 @@
 				OutputFile=".\Release/Cola.exe"
 				LinkIncremental="1"
 				SuppressStartupBanner="true"
-				AdditionalLibraryDirectories="..\_UnhandledException"
+				AdditionalLibraryDirectories="..\UnhandledException"
 				IgnoreDefaultLibraryNames="libcp.lib"
 				DelayLoadDLLs="$(NOINHERIT)"
 				GenerateDebugInformation="true"
@@ -150,7 +150,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="..\Resource,..\_common,..\_DirectX"
+				AdditionalIncludeDirectories="..\Resource,..\_common,..\DirectX"
 				PreprocessorDefinitions="WIN32;_DEBUG;_WINDOWS"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="1"
@@ -695,7 +695,7 @@
 			Name="Link"
 			>
 			<File
-				RelativePath="..\_Common\Bone.cpp"
+				RelativePath="..\Common\Bone.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -721,27 +721,27 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\Bone.h"
+				RelativePath="..\Common\Bone.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\bugslayerutil.h"
+				RelativePath="..\UnhandledException\bugslayerutil.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\CrashHandler.h"
+				RelativePath="..\UnhandledException\CrashHandler.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\criticalsection.h"
+				RelativePath="..\UnhandledException\criticalsection.h"
 				>
 			</File>
 			<File
-				RelativePath="..\..\NeuroSpace\Program\_Common\data.h"
+				RelativePath="..\..\NeuroSpace\Program\Common\data.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\debug.cpp"
+				RelativePath="..\Common\debug.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -767,7 +767,7 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\debug.h"
+				RelativePath="..\Common\debug.h"
 				>
 			</File>
 			<File
@@ -775,41 +775,11 @@
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\DiagAssert.h"
+				RelativePath="..\UnhandledException\DiagAssert.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\exceptionhandler.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_UnhandledException\ExceptionHandler.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\File.cpp"
+				RelativePath="..\UnhandledException\exceptionhandler.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -835,49 +805,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\File.h"
+				RelativePath="..\UnhandledException\ExceptionHandler.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\Material.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\Material.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_UnhandledException\memdumpervalidator.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_UnhandledException\memstress.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\Model.cpp"
+				RelativePath="..\Common\File.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -903,41 +835,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\Model.h"
+				RelativePath="..\Common\File.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\ModelGlobal.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\ModelGlobal.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\ModelMng.cpp"
+				RelativePath="..\Common\Material.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -963,45 +865,19 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\ModelMng.h"
+				RelativePath="..\Common\Material.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\ModelObject.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\ModelObject.h"
+				RelativePath="..\UnhandledException\memdumpervalidator.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\msjdbg.h"
+				RelativePath="..\UnhandledException\memstress.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\Object3D.cpp"
+				RelativePath="..\Common\Model.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1027,45 +903,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\Object3D.h"
+				RelativePath="..\Common\Model.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\ParticleMng.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\ParticleMng.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\patch.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\path.cpp"
+				RelativePath="..\Common\ModelGlobal.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1091,15 +933,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\pch.h"
+				RelativePath="..\Common\ModelGlobal.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\psapi.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\scanner.cpp"
+				RelativePath="..\Common\ModelMng.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1125,45 +963,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\scanner.h"
+				RelativePath="..\Common\ModelMng.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\Script.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\Script.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_UnhandledException\SymbolEngine.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\targa.cpp"
+				RelativePath="..\Common\ModelObject.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1189,41 +993,15 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\targa.h"
+				RelativePath="..\Common\ModelObject.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\timer.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_Common\timer.h"
+				RelativePath="..\UnhandledException\msjdbg.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\vutil.cpp"
+				RelativePath="..\Common\Object3D.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1249,19 +1027,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\vutil.h"
+				RelativePath="..\Common\Object3D.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_UnhandledException\warningsoff.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_UnhandledException\warningson.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_Common\xUtil.cpp"
+				RelativePath="..\Common\ParticleMng.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1287,11 +1057,15 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\xUtil.h"
+				RelativePath="..\Common\ParticleMng.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\xUtil3D.cpp"
+				RelativePath="..\Common\patch.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\path.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1317,7 +1091,233 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\xUtil3D.h"
+				RelativePath="..\UnhandledException\pch.h"
+				>
+			</File>
+			<File
+				RelativePath="..\UnhandledException\psapi.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\scanner.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\scanner.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\Script.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\Script.h"
+				>
+			</File>
+			<File
+				RelativePath="..\UnhandledException\SymbolEngine.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\targa.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\targa.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\timer.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\timer.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\vutil.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\vutil.h"
+				>
+			</File>
+			<File
+				RelativePath="..\UnhandledException\warningsoff.h"
+				>
+			</File>
+			<File
+				RelativePath="..\UnhandledException\warningson.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\xUtil.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\xUtil.h"
+				>
+			</File>
+			<File
+				RelativePath="..\Common\xUtil3D.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\Common\xUtil3D.h"
 				>
 			</File>
 		</Filter>
@@ -1325,7 +1325,7 @@
 			Name="Common Link"
 			>
 			<File
-				RelativePath="..\_DirectX\d3dapp.cpp"
+				RelativePath="..\DirectX\d3dapp.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1351,41 +1351,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3dapp.h"
+				RelativePath="..\DirectX\d3dapp.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3denumeration.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_DirectX\d3denumeration.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_DirectX\d3dfont.cpp"
+				RelativePath="..\DirectX\d3denumeration.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1411,15 +1381,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3dfont.h"
+				RelativePath="..\DirectX\d3denumeration.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3dres.h"
-				>
-			</File>
-			<File
-				RelativePath="..\_DirectX\d3dsettings.cpp"
+				RelativePath="..\DirectX\d3dfont.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1445,41 +1411,15 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3dsettings.h"
+				RelativePath="..\DirectX\d3dfont.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_DirectX\d3dutil.cpp"
-				>
-				<FileConfiguration
-					Name="Release|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="2"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-					/>
-				</FileConfiguration>
-				<FileConfiguration
-					Name="Debug|Win32"
-					>
-					<Tool
-						Name="VCCLCompilerTool"
-						Optimization="0"
-						AdditionalIncludeDirectories=""
-						PreprocessorDefinitions=""
-						BasicRuntimeChecks="3"
-						BrowseInformation="1"
-					/>
-				</FileConfiguration>
-			</File>
-			<File
-				RelativePath="..\_DirectX\d3dutil.h"
+				RelativePath="..\DirectX\d3dres.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_DirectX\dsutil.cpp"
+				RelativePath="..\DirectX\d3dsettings.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1505,11 +1445,11 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_DirectX\dsutil.h"
+				RelativePath="..\DirectX\d3dsettings.h"
 				>
 			</File>
 			<File
-				RelativePath="..\_DirectX\dxutil.cpp"
+				RelativePath="..\DirectX\d3dutil.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -1535,7 +1475,67 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_DirectX\dxutil.h"
+				RelativePath="..\DirectX\d3dutil.h"
+				>
+			</File>
+			<File
+				RelativePath="..\DirectX\dsutil.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\DirectX\dsutil.h"
+				>
+			</File>
+			<File
+				RelativePath="..\DirectX\dxutil.cpp"
+				>
+				<FileConfiguration
+					Name="Release|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="2"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+					/>
+				</FileConfiguration>
+				<FileConfiguration
+					Name="Debug|Win32"
+					>
+					<Tool
+						Name="VCCLCompilerTool"
+						Optimization="0"
+						AdditionalIncludeDirectories=""
+						PreprocessorDefinitions=""
+						BasicRuntimeChecks="3"
+						BrowseInformation="1"
+					/>
+				</FileConfiguration>
+			</File>
+			<File
+				RelativePath="..\DirectX\dxutil.h"
 				>
 			</File>
 		</Filter>

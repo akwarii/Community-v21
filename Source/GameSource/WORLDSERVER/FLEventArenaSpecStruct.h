@@ -4,8 +4,8 @@
 
 
 #include <defineEventArena.h>
-#include "../_CommonDefine/Spec/FLSpecStruct.h"
-#include "../_CommonDefine/Packet/FLPacketEventArena.h"
+#include "../CommonDefine/Spec/FLSpecStruct.h"
+#include "../CommonDefine/Packet/FLPacketEventArena.h"
 
 
 struct	T_EVENT_ARENA_TEAM_MEMBER_SPEC

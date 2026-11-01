@@ -8,7 +8,7 @@
 #include "script.h"
 #if defined(__DBSERVER) || defined(__CORESERVER)
 #include "..\DatabaseServer\project.h"
-#include "..\_Network\Objects\obj.h"
+#include "..\Network\Objects\obj.h"
 #endif
 
 #include "guildquest.h"

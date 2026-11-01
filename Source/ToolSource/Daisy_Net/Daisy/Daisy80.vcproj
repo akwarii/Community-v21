@@ -50,7 +50,7 @@
 				Name="VCCLCompilerTool"
 				Optimization="2"
 				InlineFunctionExpansion="1"
-				AdditionalIncludeDirectories="../Resource;../_Common;../_DirectX;../_Interface;../_UnhandledException;../../../Library/Include;../../../../Development_Cartoon/ThirdParty/include\freetype"
+				AdditionalIncludeDirectories="../Resource;../Common;../DirectX;../Interface;../UnhandledException;../../../Library/Include;../../../../Development_Cartoon/ThirdParty/include\freetype"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;__DAISY"
 				StringPooling="true"
 				RuntimeLibrary="2"
@@ -149,7 +149,7 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
-				AdditionalIncludeDirectories="../Resource;../_Common;../_DirectX;../_Interface;../_UnhandledException;../../../Library/Include;&quot;D:\F15\Emergent\Gamebryo-2.6-Source\ThirdPartyCode\ZLib\Package&quot;;&quot;D:\F15\Emergent\Gamebryo-2.6-Source\ThirdPartyCode\LibPNG\Package&quot;;D:\Flyff\Development_Cartoon\ThirdParty\include\freetype"
+				AdditionalIncludeDirectories="../Resource;../Common;../DirectX;../Interface;../UnhandledException;../../../Library/Include;&quot;D:\F15\Emergent\Gamebryo-2.6-Source\ThirdPartyCode\ZLib\Package&quot;;&quot;D:\F15\Emergent\Gamebryo-2.6-Source\ThirdPartyCode\LibPNG\Package&quot;;D:\Flyff\Development_Cartoon\ThirdParty\include\freetype"
 				PreprocessorDefinitions="WIN32;_DEBUG;_WINDOWS;__DAISY"
 				BasicRuntimeChecks="3"
 				RuntimeLibrary="3"
@@ -480,7 +480,7 @@
 				>
 			</File>
 			<File
-				RelativePath="..\_Common\path.cpp"
+				RelativePath="..\Common\path.cpp"
 				>
 				<FileConfiguration
 					Name="Release|Win32"
@@ -507,7 +507,7 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath="..\_Common\path.h"
+				RelativePath="..\Common\path.h"
 				>
 			</File>
 			<File
@@ -719,10 +719,10 @@
 				>
 			</File>
 			<Filter
-				Name="_DirectX"
+				Name="DirectX"
 				>
 				<File
-					RelativePath="..\_DirectX\d3dapp.cpp"
+					RelativePath="..\DirectX\d3dapp.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -749,42 +749,11 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3dapp.h"
+					RelativePath="..\DirectX\d3dapp.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3denumeration.cpp"
-					>
-					<FileConfiguration
-						Name="Release|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="2"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-					<FileConfiguration
-						Name="Debug|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="0"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BasicRuntimeChecks="3"
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-				</File>
-				<File
-					RelativePath="..\_DirectX\d3denumeration.h"
-					>
-				</File>
-				<File
-					RelativePath="..\_DirectX\d3dfont.cpp"
+					RelativePath="..\DirectX\d3denumeration.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -811,15 +780,11 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3dfont.h"
+					RelativePath="..\DirectX\d3denumeration.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3dres.h"
-					>
-				</File>
-				<File
-					RelativePath="..\_DirectX\d3dsettings.cpp"
+					RelativePath="..\DirectX\d3dfont.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -846,42 +811,15 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3dsettings.h"
+					RelativePath="..\DirectX\d3dfont.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_DirectX\d3dutil.cpp"
-					>
-					<FileConfiguration
-						Name="Release|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="2"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-					<FileConfiguration
-						Name="Debug|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="0"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BasicRuntimeChecks="3"
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-				</File>
-				<File
-					RelativePath="..\_DirectX\d3dutil.h"
+					RelativePath="..\DirectX\d3dres.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_DirectX\dxutil.cpp"
+					RelativePath="..\DirectX\d3dsettings.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -908,15 +846,77 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_DirectX\dxutil.h"
+					RelativePath="..\DirectX\d3dsettings.h"
+					>
+				</File>
+				<File
+					RelativePath="..\DirectX\d3dutil.cpp"
+					>
+					<FileConfiguration
+						Name="Release|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="2"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+					<FileConfiguration
+						Name="Debug|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="0"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BasicRuntimeChecks="3"
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\DirectX\d3dutil.h"
+					>
+				</File>
+				<File
+					RelativePath="..\DirectX\dxutil.cpp"
+					>
+					<FileConfiguration
+						Name="Release|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="2"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+					<FileConfiguration
+						Name="Debug|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="0"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BasicRuntimeChecks="3"
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\DirectX\dxutil.h"
 					>
 				</File>
 			</Filter>
 			<Filter
-				Name="_Interface"
+				Name="Interface"
 				>
 				<File
-					RelativePath="..\_Interface\ITheme.cpp"
+					RelativePath="..\Interface\ITheme.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -943,42 +943,11 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_Interface\ITheme.h"
+					RelativePath="..\Interface\ITheme.h"
 					>
 				</File>
 				<File
-					RelativePath="..\_Interface\WndBase.cpp"
-					>
-					<FileConfiguration
-						Name="Release|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="2"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-					<FileConfiguration
-						Name="Debug|Win32"
-						>
-						<Tool
-							Name="VCCLCompilerTool"
-							Optimization="0"
-							AdditionalIncludeDirectories=""
-							PreprocessorDefinitions=""
-							BasicRuntimeChecks="3"
-							BrowseInformation="1"
-						/>
-					</FileConfiguration>
-				</File>
-				<File
-					RelativePath="..\_Interface\WndBase.h"
-					>
-				</File>
-				<File
-					RelativePath="..\_Interface\WndNeuz.cpp"
+					RelativePath="..\Interface\WndBase.cpp"
 					>
 					<FileConfiguration
 						Name="Release|Win32"
@@ -1005,14 +974,45 @@
 					</FileConfiguration>
 				</File>
 				<File
-					RelativePath="..\_Interface\WndNeuz.h"
+					RelativePath="..\Interface\WndBase.h"
+					>
+				</File>
+				<File
+					RelativePath="..\Interface\WndNeuz.cpp"
+					>
+					<FileConfiguration
+						Name="Release|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="2"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+					<FileConfiguration
+						Name="Debug|Win32"
+						>
+						<Tool
+							Name="VCCLCompilerTool"
+							Optimization="0"
+							AdditionalIncludeDirectories=""
+							PreprocessorDefinitions=""
+							BasicRuntimeChecks="3"
+							BrowseInformation="1"
+						/>
+					</FileConfiguration>
+				</File>
+				<File
+					RelativePath="..\Interface\WndNeuz.h"
 					>
 				</File>
 				<Filter
 					Name="컨트롤"
 					>
 					<File
-						RelativePath="..\_Common\EditString.cpp"
+						RelativePath="..\Common\EditString.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1039,58 +1039,11 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\EditString.h"
+						RelativePath="..\Common\EditString.h"
 						>
 					</File>
 					<File
-						RelativePath="..\_Interface\WndControl.cpp"
-						>
-						<FileConfiguration
-							Name="Release|Win32"
-							>
-							<Tool
-								Name="VCCLCompilerTool"
-								Optimization="2"
-								AdditionalIncludeDirectories=""
-								PreprocessorDefinitions=""
-								BrowseInformation="1"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Debug|Win32"
-							>
-							<Tool
-								Name="VCCLCompilerTool"
-								Optimization="0"
-								AdditionalIncludeDirectories=""
-								PreprocessorDefinitions=""
-								BasicRuntimeChecks="3"
-								BrowseInformation="1"
-							/>
-						</FileConfiguration>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndControl.h"
-						>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndControl_Tab.cpp"
-						>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndControl_Tab.h"
-						>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndControlInfo.cpp"
-						>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndControlInfo.h"
-						>
-					</File>
-					<File
-						RelativePath="..\_Interface\WndEditCtrl.cpp"
+						RelativePath="..\Interface\WndControl.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1117,18 +1070,65 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Interface\WndEditCtrl.h"
+						RelativePath="..\Interface\WndControl.h"
+						>
+					</File>
+					<File
+						RelativePath="..\Interface\WndControl_Tab.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\Interface\WndControl_Tab.h"
+						>
+					</File>
+					<File
+						RelativePath="..\Interface\WndControlInfo.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\Interface\WndControlInfo.h"
+						>
+					</File>
+					<File
+						RelativePath="..\Interface\WndEditCtrl.cpp"
+						>
+						<FileConfiguration
+							Name="Release|Win32"
+							>
+							<Tool
+								Name="VCCLCompilerTool"
+								Optimization="2"
+								AdditionalIncludeDirectories=""
+								PreprocessorDefinitions=""
+								BrowseInformation="1"
+							/>
+						</FileConfiguration>
+						<FileConfiguration
+							Name="Debug|Win32"
+							>
+							<Tool
+								Name="VCCLCompilerTool"
+								Optimization="0"
+								AdditionalIncludeDirectories=""
+								PreprocessorDefinitions=""
+								BasicRuntimeChecks="3"
+								BrowseInformation="1"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\Interface\WndEditCtrl.h"
 						>
 					</File>
 					<Filter
 						Name="버튼"
 						>
 						<File
-							RelativePath="..\_Interface\WndControl_Button.cpp"
+							RelativePath="..\Interface\WndControl_Button.cpp"
 							>
 						</File>
 						<File
-							RelativePath="..\_Interface\WndControl_Button.h"
+							RelativePath="..\Interface\WndControl_Button.h"
 							>
 						</File>
 					</Filter>
@@ -1136,11 +1136,11 @@
 						Name="메뉴"
 						>
 						<File
-							RelativePath="..\_Interface\WndControl_Menu.cpp"
+							RelativePath="..\Interface\WndControl_Menu.cpp"
 							>
 						</File>
 						<File
-							RelativePath="..\_Interface\WndControl_Menu.h"
+							RelativePath="..\Interface\WndControl_Menu.h"
 							>
 						</File>
 					</Filter>
@@ -1148,11 +1148,11 @@
 						Name="팩토리"
 						>
 						<File
-							RelativePath="..\_Interface\WndControlFactory.cpp"
+							RelativePath="..\Interface\WndControlFactory.cpp"
 							>
 						</File>
 						<File
-							RelativePath="..\_Interface\WndControlFactory.h"
+							RelativePath="..\Interface\WndControlFactory.h"
 							>
 						</File>
 					</Filter>
@@ -1160,11 +1160,11 @@
 						Name="스태틱"
 						>
 						<File
-							RelativePath="..\_Interface\WndControl_Static.cpp"
+							RelativePath="..\Interface\WndControl_Static.cpp"
 							>
 						</File>
 						<File
-							RelativePath="..\_Interface\WndControl_Static.h"
+							RelativePath="..\Interface\WndControl_Static.h"
 							>
 						</File>
 					</Filter>
@@ -1172,11 +1172,11 @@
 						Name="커스텀"
 						>
 						<File
-							RelativePath="..\_Interface\WndControl_Custom.cpp"
+							RelativePath="..\Interface\WndControl_Custom.cpp"
 							>
 						</File>
 						<File
-							RelativePath="..\_Interface\WndControl_Custom.h"
+							RelativePath="..\Interface\WndControl_Custom.h"
 							>
 						</File>
 					</Filter>
@@ -1185,7 +1185,7 @@
 					Name="클립보드"
 					>
 					<File
-						RelativePath="..\_Interface\Clipboard.cpp"
+						RelativePath="..\Interface\Clipboard.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1212,23 +1212,23 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Interface\Clipboard.h"
+						RelativePath="..\Interface\Clipboard.h"
 						>
 					</File>
 				</Filter>
 			</Filter>
 			<Filter
-				Name="_Common"
+				Name="Common"
 				>
 				<File
-					RelativePath="..\_Common\projectcmn.h"
+					RelativePath="..\Common\projectcmn.h"
 					>
 				</File>
 				<Filter
 					Name="파일"
 					>
 					<File
-						RelativePath="..\_Common\File.cpp"
+						RelativePath="..\Common\File.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1255,11 +1255,11 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\File.h"
+						RelativePath="..\Common\File.h"
 						>
 					</File>
 					<File
-						RelativePath="..\_Common\scanner.cpp"
+						RelativePath="..\Common\scanner.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1286,7 +1286,7 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\scanner.h"
+						RelativePath="..\Common\scanner.h"
 						>
 					</File>
 				</Filter>
@@ -1294,7 +1294,7 @@
 					Name="국가"
 					>
 					<File
-						RelativePath="..\_Common\lang.cpp"
+						RelativePath="..\Common\lang.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1325,7 +1325,7 @@
 					Name="스크립트"
 					>
 					<File
-						RelativePath="..\_Common\Script.cpp"
+						RelativePath="..\Common\Script.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1352,7 +1352,7 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\Script.h"
+						RelativePath="..\Common\Script.h"
 						>
 					</File>
 				</Filter>
@@ -1360,7 +1360,7 @@
 					Name="로그"
 					>
 					<File
-						RelativePath="..\_Common\debug.cpp"
+						RelativePath="..\Common\debug.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1387,7 +1387,7 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\debug.h"
+						RelativePath="..\Common\debug.h"
 						>
 					</File>
 				</Filter>
@@ -1395,7 +1395,7 @@
 					Name="2D렌더링"
 					>
 					<File
-						RelativePath="..\_Common\2DRender.cpp"
+						RelativePath="..\Common\2DRender.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1422,7 +1422,7 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\2DRender.h"
+						RelativePath="..\Common\2DRender.h"
 						>
 					</File>
 				</Filter>
@@ -1433,7 +1433,7 @@
 						Name="리소스"
 						>
 						<File
-							RelativePath="..\_Common\ResManager.cpp"
+							RelativePath="..\Common\ResManager.cpp"
 							>
 							<FileConfiguration
 								Name="Release|Win32"
@@ -1460,7 +1460,7 @@
 							</FileConfiguration>
 						</File>
 						<File
-							RelativePath="..\_Common\ResManager.h"
+							RelativePath="..\Common\ResManager.h"
 							>
 						</File>
 					</Filter>
@@ -1469,7 +1469,7 @@
 					Name="유틸"
 					>
 					<File
-						RelativePath="..\_Common\vUtil.cpp"
+						RelativePath="..\Common\vUtil.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1496,42 +1496,11 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\vUtil.h"
+						RelativePath="..\Common\vUtil.h"
 						>
 					</File>
 					<File
-						RelativePath="..\_Common\xutil.cpp"
-						>
-						<FileConfiguration
-							Name="Release|Win32"
-							>
-							<Tool
-								Name="VCCLCompilerTool"
-								Optimization="2"
-								AdditionalIncludeDirectories=""
-								PreprocessorDefinitions=""
-								BrowseInformation="1"
-							/>
-						</FileConfiguration>
-						<FileConfiguration
-							Name="Debug|Win32"
-							>
-							<Tool
-								Name="VCCLCompilerTool"
-								Optimization="0"
-								AdditionalIncludeDirectories=""
-								PreprocessorDefinitions=""
-								BasicRuntimeChecks="3"
-								BrowseInformation="1"
-							/>
-						</FileConfiguration>
-					</File>
-					<File
-						RelativePath="..\_Common\xutil.h"
-						>
-					</File>
-					<File
-						RelativePath="..\_Common\xutil3d.cpp"
+						RelativePath="..\Common\xutil.cpp"
 						>
 						<FileConfiguration
 							Name="Release|Win32"
@@ -1558,14 +1527,45 @@
 						</FileConfiguration>
 					</File>
 					<File
-						RelativePath="..\_Common\xutil3d.h"
+						RelativePath="..\Common\xutil.h"
+						>
+					</File>
+					<File
+						RelativePath="..\Common\xutil3d.cpp"
+						>
+						<FileConfiguration
+							Name="Release|Win32"
+							>
+							<Tool
+								Name="VCCLCompilerTool"
+								Optimization="2"
+								AdditionalIncludeDirectories=""
+								PreprocessorDefinitions=""
+								BrowseInformation="1"
+							/>
+						</FileConfiguration>
+						<FileConfiguration
+							Name="Debug|Win32"
+							>
+							<Tool
+								Name="VCCLCompilerTool"
+								Optimization="0"
+								AdditionalIncludeDirectories=""
+								PreprocessorDefinitions=""
+								BasicRuntimeChecks="3"
+								BrowseInformation="1"
+							/>
+						</FileConfiguration>
+					</File>
+					<File
+						RelativePath="..\Common\xutil3d.h"
 						>
 					</File>
 					<Filter
 						Name="타이머"
 						>
 						<File
-							RelativePath="..\_Common\timer.cpp"
+							RelativePath="..\Common\timer.cpp"
 							>
 							<FileConfiguration
 								Name="Release|Win32"
@@ -1592,7 +1592,7 @@
 							</FileConfiguration>
 						</File>
 						<File
-							RelativePath="..\_Common\timer.h"
+							RelativePath="..\Common\timer.h"
 							>
 						</File>
 					</Filter>
@@ -1600,7 +1600,7 @@
 						Name="폴더 브라우져"
 						>
 						<File
-							RelativePath="..\_Common\browsedirectory.cpp"
+							RelativePath="..\Common\browsedirectory.cpp"
 							>
 							<FileConfiguration
 								Name="Release|Win32"
@@ -1627,7 +1627,7 @@
 							</FileConfiguration>
 						</File>
 						<File
-							RelativePath="..\_Common\browsedirectory.h"
+							RelativePath="..\Common\browsedirectory.h"
 							>
 						</File>
 					</Filter>
@@ -1639,7 +1639,7 @@
 						Name="TGA"
 						>
 						<File
-							RelativePath="..\_Common\targa.cpp"
+							RelativePath="..\Common\targa.cpp"
 							>
 							<FileConfiguration
 								Name="Release|Win32"
@@ -1666,7 +1666,7 @@
 							</FileConfiguration>
 						</File>
 						<File
-							RelativePath="..\_Common\targa.h"
+							RelativePath="..\Common\targa.h"
 							>
 						</File>
 					</Filter>

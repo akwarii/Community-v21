@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "defineObj.h"
 #include "ActionMover.h"
-#include "..\_Common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 
 
 #ifdef _DEBUG

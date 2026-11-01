@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLCharacterServerTransform.h"
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 #include "slord.h"
 #include "couplehelper.h"
 #include "FLItemUsing.h"

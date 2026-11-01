@@ -1,7 +1,7 @@
 #include "stdafx.h"
 
 #if defined(__DBSERVER) || defined(__CORESERVER) || defined(__ACTIVEXPLAYER) || defined(__VPW)
-#include "..\_Network\Objects\Obj.h"
+#include "..\Network\Objects\Obj.h"
 #else
 #include "Mover.h"
 #endif

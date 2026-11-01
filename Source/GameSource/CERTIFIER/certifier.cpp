@@ -82,7 +82,7 @@ LRESULT	CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 

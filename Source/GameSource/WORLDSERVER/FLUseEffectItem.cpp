@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 
-#include "../_Common/party.h"
+#include "../Common/party.h"
 extern CPartyMng	g_PartyMng;
 
 

@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "FLItemUpgradeMaterial.h"
 #include "FLItemUsing.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 FLItemUpgradeMaterial::FLItemUpgradeMaterial(void)
 {

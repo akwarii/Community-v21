@@ -47,11 +47,11 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #include "VersionCommon.h"
 #include "../all/Dekane.hpp"
-#include "..\_CommonDefine\FLCommonLength.h"
-#include "..\_CommonDefine\FLFlyffConfig.h"
-#include "../_CommonDefine/RefectoringDefine.h"
-#include "..\_CommonDefine\FLResourceDefines.h"
-#include "..\_CommonDefine\FLReturnStateCode.h"
+#include "..\CommonDefine\FLCommonLength.h"
+#include "..\CommonDefine\FLFlyffConfig.h"
+#include "../CommonDefine/RefectoringDefine.h"
+#include "..\CommonDefine\FLResourceDefines.h"
+#include "..\CommonDefine\FLReturnStateCode.h"
 
 #include <DefineCommon.h>
 #include <CmnHdr.h>
@@ -72,9 +72,9 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <common/FLTickCount.h>
 #include <buyinginfo.h>
 
-#include "..\_CommonDefine\FlyffCommonDefine.h"
-#include "..\_CommonDefine\FLPacketStruct.h"
-#include "../_CommonDefine/Packet/FLPacketAllDefine.h"
+#include "..\CommonDefine\FlyffCommonDefine.h"
+#include "..\CommonDefine\FLPacketStruct.h"
+#include "../CommonDefine/Packet/FLPacketAllDefine.h"
 
 
 

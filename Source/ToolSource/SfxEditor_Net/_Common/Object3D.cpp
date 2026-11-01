@@ -4,10 +4,10 @@
 #include <dxerr9.h>
 #include "Object3D.h"
 #include "Material.h"
-//#include "..\_DirectX\dxutil.h"
+//#include "..\DirectX\dxutil.h"
 #include "xUtil3D.h"
 #include "ModelObject.h"
-//#include "..\_UnhandledException\ExceptionHandler.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

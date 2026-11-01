@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 
 #include "FLConsignmentSale.h"
-#include <../../_CommonDefine/util/FLIniFile.h>
+#include <../../CommonDefine/util/FLIniFile.h>
 
 //----------------------------------------------------------------------------------------------------------//
 

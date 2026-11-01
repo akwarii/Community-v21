@@ -17,7 +17,7 @@
 #include <logging/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
-#include "..\_Network\Objects\Obj.h"
+#include "..\Network\Objects\Obj.h"
 #include <xutil.h>
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;
@@ -50,7 +50,7 @@ extern	T_SLOT_ACTION_FLAG	g_tSlotActionFlag;
 #include "dpaccountclient.h"
 extern	CDPAccountClient	g_dpAccountClient;
 
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 #include <FLDataBase.h>
 
 
@@ -74,7 +74,7 @@ BOOL	s_bRemoveInvalidItem	= FALSE;
 #include "GuildHouseDBCtrl.h"
 #include "CampusDBCtrl.h"
 
-#include "../_Database/FLConsignmentSale_Query.h"
+#include "../Database/FLConsignmentSale_Query.h"
 
 //////////////////////////////////////////////////////////////////////////
 #include <FLDBDataConvert.h>
@@ -108,7 +108,7 @@ BOOL	Script( LPCSTR lpszFileName );
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 

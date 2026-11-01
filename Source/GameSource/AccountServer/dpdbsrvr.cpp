@@ -6,10 +6,10 @@
 #include <misc.h>
 
 #include "FLASDBManager.h"
-#include "../_Common/FLServerDescription.h"
-#include "../_Common/FLShutdownRule.h"
+#include "../Common/FLServerDescription.h"
+#include "../Common/FLShutdownRule.h"
 
-#include "../_CommonDefine/Packet/FLPacket_Certify.h"
+#include "../CommonDefine/Packet/FLPacket_Certify.h"
 
 #include <..\Resource\Lang.h>
 

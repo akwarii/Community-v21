@@ -1,10 +1,10 @@
 #ifndef __FLRANDOMRESPAWNNPC_H__
 #define __FLRANDOMRESPAWNNPC_H__
 
-#include "../_Common/FLAlarmClock.hpp"
-#include "../_Common/FLGameTimer.h"
+#include "../Common/FLAlarmClock.hpp"
+#include "../Common/FLGameTimer.h"
 
-#include "../_Common/FLPeriodRepetitionAlarm.h"
+#include "../Common/FLPeriodRepetitionAlarm.h"
 
 
 struct FLRandomRespawnNPC_Data			//template class 쓰기 위한 어쩔수 없는 분리

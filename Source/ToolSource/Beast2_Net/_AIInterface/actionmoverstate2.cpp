@@ -1,9 +1,9 @@
 #include "stdafx.h"
 #include "defineObj.h"
 #include "ActionMover.h"
-#include "..\_Common\ParticleMng.h"
+#include "..\Common\ParticleMng.h"
 #ifdef __CLIENT
-#include "..\_Common\TailEffectMng.h"
+#include "..\Common\TailEffectMng.h"
 #endif
 
 #ifdef __CLIENT

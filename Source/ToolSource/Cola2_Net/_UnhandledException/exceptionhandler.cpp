@@ -13,7 +13,7 @@ static DWORD	s_nErrorTick[ 16 ];
 #include "ExceptionHandler.h"
 
 #ifndef __XTOOL
-#include "..\_Common\HwOption.h"	// COLA에선 include되면 안됨.
+#include "..\Common\HwOption.h"	// COLA에선 include되면 안됨.
 #endif
 
 extern BYTE g_hdr, g_Prev;
@@ -30,7 +30,7 @@ extern	CDPClient	g_DPlay;
 #endif	// defined( __CLIENT ) && defined( __ONLINE )
 
 #ifdef __DBSERVER
-#include "..\_database\DbManager.h"
+#include "..\Database\DbManager.h"
 #endif	// __DBSERVER
 
 #ifdef __PATCHCLIENT
@@ -40,7 +40,7 @@ extern	CDPClient	g_DPlay;
 		#define	PACKETTYPE_ERROR_TEXT	0x0000000d
 		#define Message					printf
 	#else
-		#include "..\_Network\MsgHdr.h"
+		#include "..\Network\MsgHdr.h"
 	#endif
 #endif // __PATCHCLIENT
 

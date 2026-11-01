@@ -40,7 +40,7 @@ extern	BOOL	s_bTest;
 extern	DWORD	s_dwEvent;
 #include <flyffevent.h>
 
-#include "../_Common/SeasonEffect.h"
+#include "../Common/SeasonEffect.h"
 
 /////////////////////////////////////////////////////////////
 #define			MAX_LOADSTRING	100
@@ -85,7 +85,7 @@ void				OnTimer( WORD wTimerID );
 //////////////////////////////////////////////////////////////////////////
 //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 

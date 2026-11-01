@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 
 #include "FLCooperativeContributions.h"
-#include "../_CommonDefine/FLPacketStruct.h"
+#include "../CommonDefine/FLPacketStruct.h"
 
 #include "FLCC_Condition.h"
 #include "FLCC_Reward.h"

@@ -1,6 +1,6 @@
 #ifndef		__MODELOBJECT_H__
 #define		__MODELOBJECT_H__
-//#include "..\_DirectX\d3dfile.h"
+//#include "..\DirectX\d3dfile.h"
 
 #include "Object3D.h"
 #include "Bone.h"

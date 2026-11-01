@@ -7,7 +7,7 @@
 #include "data.h"
 #include "lang.h"
 
-#include "../_Interface/WndControlInfo.h"
+#include "../Interface/WndControlInfo.h"
 
 class CWndDialog;
 

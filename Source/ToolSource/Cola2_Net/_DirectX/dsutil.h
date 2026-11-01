@@ -14,8 +14,8 @@
 #include <dsound.h>
 #include <control.h>
 #include <strmif.h>
-#include "..\_Common\data.h"
-#include "..\_Common\path.h"
+#include "..\Common\data.h"
+#include "..\Common\path.h"
 
 
 
@@ -216,7 +216,7 @@ public:
 //#ifdef	__CLIENT
 #if	( defined(__CLIENT) || defined(__XTOOL) )
 extern CSoundManager g_SoundMng;
-#include "..\_common\Path.h"
+#include "..\Common\Path.h"
 inline BOOL PLAYSND( LPCTSTR pszFileName, D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE ) 
 { 
 	return g_SoundMng.Play( MakePath( DIR_SOUND, pszFileName ), pvPosition, NULL, TRUE, bIsVoice ); 

@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLItemMergeRandomOption.h"
-#include "../_CommonDefine/Packet/FLPacketItemOption.h"
+#include "../CommonDefine/Packet/FLPacketItemOption.h"
 
 
 FLItemMergeRandomOption::FLItemMergeRandomOption()

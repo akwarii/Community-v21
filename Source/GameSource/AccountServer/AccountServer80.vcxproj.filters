@@ -75,25 +75,25 @@
     <ClCompile Include="StdAfx.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_directx\dxutil.cpp">
+    <ClCompile Include="..\DirectX\dxutil.cpp">
       <Filter>Neuz Files\DX</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\file.cpp">
+    <ClCompile Include="..\Common\file.cpp">
       <Filter>Neuz Files\Cmn</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\scanner.cpp">
+    <ClCompile Include="..\Common\scanner.cpp">
       <Filter>Neuz Files\Cmn</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\timer.cpp">
+    <ClCompile Include="..\Common\timer.cpp">
       <Filter>Neuz Files\Cmn</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\vutil.cpp">
+    <ClCompile Include="..\Common\vutil.cpp">
       <Filter>Neuz Files\Cmn</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\xutil.cpp">
+    <ClCompile Include="..\Common\xutil.cpp">
       <Filter>Neuz Files\Cmn</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Database\Query.cpp">
+    <ClCompile Include="..\Database\Query.cpp">
       <Filter>ODBC Files</Filter>
     </ClCompile>
     <ClCompile Include="dpadbill.cpp">
@@ -102,37 +102,37 @@
     <ClCompile Include="FLAdbillProtocol.cpp">
       <Filter>Billing</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFileEncryption.cpp">
+    <ClCompile Include="..\CommonDefine\FLFileEncryption.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFlyffConfig.cpp">
+    <ClCompile Include="..\CommonDefine\FLFlyffConfig.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLGameTimer.cpp">
+    <ClCompile Include="..\Common\FLGameTimer.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLServerDescription.cpp">
+    <ClCompile Include="..\Common\FLServerDescription.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLTm.cpp">
+    <ClCompile Include="..\CommonDefine\FLTm.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacket.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacket.cpp">
       <Filter>__CommonDefine\Packet</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketServerDescription.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketServerDescription.cpp">
       <Filter>__CommonDefine\Packet\Server Description</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLFileKeyGenerator.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLFileKeyGenerator.cpp">
       <Filter>__CommonDefine\Util</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLKeyGenerator.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLKeyGenerator.cpp">
       <Filter>__CommonDefine\Util</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLContentSwitch.cpp">
+    <ClCompile Include="..\Common\FLContentSwitch.cpp">
       <Filter>__Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLShutdownRule.cpp">
+    <ClCompile Include="..\Common\FLShutdownRule.cpp">
       <Filter>__Common</Filter>
     </ClCompile>
   </ItemGroup>
@@ -166,43 +166,43 @@
     <ClInclude Include="VersionCommon.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\cmnhdr.h">
+    <ClInclude Include="..\Network\cmnhdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\msghdr.h">
+    <ClInclude Include="..\Network\msghdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\misc\include\misc.h">
+    <ClInclude Include="..\Network\misc\include\misc.h">
       <Filter>Network Files\Misc</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\DefineCommon.h">
+    <ClInclude Include="..\Common\DefineCommon.h">
       <Filter>Neuz Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_directx\dxutil.h">
+    <ClInclude Include="..\DirectX\dxutil.h">
       <Filter>Neuz Files\DX</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\buyinginfo.h">
+    <ClInclude Include="..\Common\buyinginfo.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\data.h">
+    <ClInclude Include="..\Common\data.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\file.h">
+    <ClInclude Include="..\Common\file.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\scanner.h">
+    <ClInclude Include="..\Common\scanner.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\timer.h">
+    <ClInclude Include="..\Common\timer.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\vutil.h">
+    <ClInclude Include="..\Common\vutil.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\xutil.h">
+    <ClInclude Include="..\Common\xutil.h">
       <Filter>Neuz Files\Cmn</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Database\Query.h">
+    <ClInclude Include="..\Database\Query.h">
       <Filter>ODBC Files</Filter>
     </ClInclude>
     <ClInclude Include="dpadbill.h">
@@ -211,55 +211,55 @@
     <ClInclude Include="FLAdbillProtocol.h">
       <Filter>Billing</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonDumper.h">
+    <ClInclude Include="..\CommonDefine\FLCommonDumper.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonStruct.h">
+    <ClInclude Include="..\CommonDefine\FLCommonStruct.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFileEncryption.h">
+    <ClInclude Include="..\CommonDefine\FLFileEncryption.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFlyffConfig.h">
+    <ClInclude Include="..\CommonDefine\FLFlyffConfig.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLGameTimer.h">
+    <ClInclude Include="..\Common\FLGameTimer.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLPacketStruct.h">
+    <ClInclude Include="..\CommonDefine\FLPacketStruct.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLReturnStateCode.h">
+    <ClInclude Include="..\CommonDefine\FLReturnStateCode.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLServerDescription.h">
+    <ClInclude Include="..\Common\FLServerDescription.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLTm.h">
+    <ClInclude Include="..\CommonDefine\FLTm.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FlyffCommonDefine.h">
+    <ClInclude Include="..\CommonDefine\FlyffCommonDefine.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacket.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacket.h">
       <Filter>__CommonDefine\Packet</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketAllDefine.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketAllDefine.h">
       <Filter>__CommonDefine\Packet</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketServerDescription.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketServerDescription.h">
       <Filter>__CommonDefine\Packet\Server Description</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLFileKeyGenerator.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLFileKeyGenerator.h">
       <Filter>__CommonDefine\Util</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLKeyGenerator.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLKeyGenerator.h">
       <Filter>__CommonDefine\Util</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLContentSwitch.h">
+    <ClInclude Include="..\Common\FLContentSwitch.h">
       <Filter>__Common</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLShutdownRule.h">
+    <ClInclude Include="..\Common\FLShutdownRule.h">
       <Filter>__Common</Filter>
     </ClInclude>
   </ItemGroup>

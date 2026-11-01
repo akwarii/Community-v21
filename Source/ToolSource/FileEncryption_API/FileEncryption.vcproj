@@ -116,7 +116,7 @@
 				RelativePath=".\FileEncryption.cpp">
 			</File>
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\UTIL\FLDes.cpp">
+				RelativePath="..\..\PROGRAM\CommonDefine\UTIL\FLDes.cpp">
 			</File>
 			<File
 				RelativePath=".\stdafx.cpp">
@@ -142,7 +142,7 @@
 				RelativePath=".\FileEncryption.h">
 			</File>
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\UTIL\FLDes.h">
+				RelativePath="..\..\PROGRAM\CommonDefine\UTIL\FLDes.h">
 			</File>
 			<File
 				RelativePath=".\Resource.h">
@@ -166,19 +166,19 @@
 			</File>
 		</Filter>
 		<Filter
-			Name="_CommonDefine"
+			Name="CommonDefine"
 			Filter="">
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\FLFileEncryption.cpp">
+				RelativePath="..\..\PROGRAM\CommonDefine\FLFileEncryption.cpp">
 			</File>
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\FLFileEncryption.h">
+				RelativePath="..\..\PROGRAM\CommonDefine\FLFileEncryption.h">
 			</File>
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\FLStringFunction.cpp">
+				RelativePath="..\..\PROGRAM\CommonDefine\FLStringFunction.cpp">
 			</File>
 			<File
-				RelativePath="..\..\PROGRAM\_CommonDefine\FLStringFunction.h">
+				RelativePath="..\..\PROGRAM\CommonDefine\FLStringFunction.h">
 			</File>
 		</Filter>
 		<File

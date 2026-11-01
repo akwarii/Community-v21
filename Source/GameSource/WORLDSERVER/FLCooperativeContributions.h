@@ -1,10 +1,10 @@
 #ifndef __FLCOOPERATIVE_CONTRIBUTIONS_H__
 #define __FLCOOPERATIVE_CONTRIBUTIONS_H__
 
-#include "../_Common/post.h"
-#include "../_CommonDefine/FLTm.h"
-#include "../_CommonDefine/FLSingleton.h"
-#include "../_CommonDefine/FLStdContainer.h"
+#include "../Common/post.h"
+#include "../CommonDefine/FLTm.h"
+#include "../CommonDefine/FLSingleton.h"
+#include "../CommonDefine/FLStdContainer.h"
 
 #include "FLQuestInterface.h"
 #include "FLCC_Contribution.h"

@@ -10,7 +10,7 @@
 #include "FLCC_Reward.h"
 #include "slord.h"
 
-#include "../_Common/party.h"
+#include "../Common/party.h"
 extern	CPartyMng	g_PartyMng;
 
 extern	BOOL CanAdd( DWORD dwGold, int nPlus );

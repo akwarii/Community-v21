@@ -3,7 +3,7 @@
 #include "FLItemUpgradeBaruna.h"
 #include "FLBarunaUpgradeNpc.h"
 #include "FLItemUsing.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
 FLItemUpgradeBaruna::FLItemUpgradeBaruna()

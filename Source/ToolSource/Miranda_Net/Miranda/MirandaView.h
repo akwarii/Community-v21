@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include "..\_Common\Camera.h"
+#include "..\Common\Camera.h"
 //#include "CtrlPanel.h"
 
 typedef std::vector< BsSfxUnit* >		BsSfxUnitContainer;

@@ -1,8 +1,8 @@
 
 #include "StdAfx.h"
 #include "FLItemUpgradeManager.h"
-#include "../_CommonDefine/Packet/FLPacketItemOption.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemOption.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 //////////////////////////////////////////////////////////////////////////
 #include "FLItemUpgradeAccessory.h"

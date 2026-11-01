@@ -23,7 +23,7 @@
 #include "FLASDBManager.h"
 #include "FLAdbillProtocol.h"
 
-#include "../_Common/FLServerDescription.h"
+#include "../Common/FLServerDescription.h"
 #include "ConnectionIPCheck.h"
 
 extern	CDPSrvr		g_dpSrvr;
@@ -61,7 +61,7 @@ BOOL	CALLBACK	SetTimeDlgProc( HWND hDlg, UINT iMessage, WPARAM wParam, LPARAM lP
 // //////////////////////////////////////////////////////////////////////////
 // //	BEGINTEST100111	FFL_DUMP
 #include <dump/FLDumpInstaller.h>
-#include "../_CommonDefine/FLCommonDumper.h"
+#include "../CommonDefine/FLCommonDumper.h"
 
 //#include <bugtrap/FLBugTrapper.h>
 

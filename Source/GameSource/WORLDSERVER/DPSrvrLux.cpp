@@ -8,16 +8,16 @@
 extern	CGuildMng	g_GuildMng;
 
 
-#include "..\_Common\Ship.h"
+#include "..\Common\Ship.h"
 
 
-#include "..\_aiinterface\AIPet.h"
+#include "..\AIInterface\AIPet.h"
 
 #include <Party.h>
 extern	CPartyMng			g_PartyMng;
 extern	CWorldMng			g_WorldMng;
 
-#include "..\_Network\ErrorCode.h"
+#include "..\Network\ErrorCode.h"
 
 
 void CDPSrvr::OnUseSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )

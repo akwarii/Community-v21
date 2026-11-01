@@ -1,6 +1,6 @@
 #include "FLRandomRespawnNPC.h"
 
-#include "../_CommonDefine/FLTm.h"
+#include "../CommonDefine/FLTm.h"
 
 #include <string>
 

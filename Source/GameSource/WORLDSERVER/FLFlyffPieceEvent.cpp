@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLFlyffPieceEvent.h"
-#include "../_CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
+#include "../CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
 
 
 FLFlyffPieceEvent::FLFlyffPieceEvent()

@@ -1,9 +1,9 @@
 #ifndef __AI_MOVER_H
 #define __AI_MOVER_H
 
-#include "..\_Common\MoverMsg.h"
-//#include "..\_AIInterface\FuSMclass.h"
-//#include "..\_AIInterface\FSMclass.h"
+#include "..\Common\MoverMsg.h"
+//#include "..\AIInterface\FuSMclass.h"
+//#include "..\AIInterface\FSMclass.h"
 /*
 enum
 {

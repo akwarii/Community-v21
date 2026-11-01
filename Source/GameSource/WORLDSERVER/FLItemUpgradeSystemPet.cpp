@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLItemUpgradeSystemPet.h"
 #include "FLItemUsing.h"
-#include "../_CommonDefine/Packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
 FLItemUpgradeSystemPet::FLItemUpgradeSystemPet()

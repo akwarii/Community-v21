@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLItemAction_PartyLevel.h"
 
-#include "../_Common/party.h"
+#include "../Common/party.h"
 extern CPartyMng g_PartyMng;
 
 

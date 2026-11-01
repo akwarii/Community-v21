@@ -216,13 +216,13 @@
     <ClCompile Include="FLItemShopping.cpp">
       <Filter>_Content\장바구니%28shopping basket%29</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Spec\FLSpecManager.cpp">
+    <ClCompile Include="..\CommonDefine\Spec\FLSpecManager.cpp">
       <Filter>_Content\스펙 관련</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Spec\FLSpecManager_Load.cpp">
+    <ClCompile Include="..\CommonDefine\Spec\FLSpecManager_Load.cpp">
       <Filter>_Content\스펙 관련</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Spec\FLSpecStruct.cpp">
+    <ClCompile Include="..\CommonDefine\Spec\FLSpecStruct.cpp">
       <Filter>_Content\스펙 관련</Filter>
     </ClCompile>
     <ClCompile Include="FLApplyItemEffect.cpp">
@@ -279,7 +279,7 @@
     <ClCompile Include="FLItemUpgradeSystemPet.cpp">
       <Filter>_Content\Item Upgrade</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLContentSwitch.cpp">
+    <ClCompile Include="..\Common\FLContentSwitch.cpp">
       <Filter>_Content\Contents 관리</Filter>
     </ClCompile>
     <ClCompile Include="FLItemMergeBase.cpp">
@@ -366,7 +366,7 @@
     <ClCompile Include="FLCharacterServerTransform.cpp">
       <Filter>_Content\캐릭터 서버군 이동</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLExchange.cpp">
+    <ClCompile Include="..\Common\FLExchange.cpp">
       <Filter>_Content\교환 이벤트</Filter>
     </ClCompile>
     <ClCompile Include="FLExchangeEvent.cpp">
@@ -486,502 +486,502 @@
     <ClCompile Include="WorldServer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Network\tools.cpp">
+    <ClCompile Include="..\Network\tools.cpp">
       <Filter>Network Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_network\misc\src\ServerDesc.cpp">
+    <ClCompile Include="..\Network\misc\src\ServerDesc.cpp">
       <Filter>Network Files\Misc</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLShutdownRule.cpp">
+    <ClCompile Include="..\Common\FLShutdownRule.cpp">
       <Filter>Neuz Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\d3dutil.cpp">
+    <ClCompile Include="..\DirectX\d3dutil.cpp">
       <Filter>Neuz Common Files\DirectX Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_DirectX\dxutil.cpp">
+    <ClCompile Include="..\DirectX\dxutil.cpp">
       <Filter>Neuz Common Files\DirectX Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\accessory.cpp">
+    <ClCompile Include="..\Common\accessory.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\auction.cpp">
+    <ClCompile Include="..\Common\auction.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\buff.cpp">
+    <ClCompile Include="..\Common\buff.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Campus.cpp">
+    <ClCompile Include="..\Common\Campus.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Chatting.cpp">
+    <ClCompile Include="..\Common\Chatting.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\collecting.cpp">
+    <ClCompile Include="..\Common\collecting.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Continent.cpp">
+    <ClCompile Include="..\Common\Continent.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\CooltimeMgr.cpp">
+    <ClCompile Include="..\Common\CooltimeMgr.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\couple.cpp">
+    <ClCompile Include="..\Common\couple.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\CreateMonster.cpp">
+    <ClCompile Include="..\Common\CreateMonster.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\DefineCommon.cpp">
+    <ClCompile Include="..\Common\DefineCommon.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\EventLua.cpp">
+    <ClCompile Include="..\Common\EventLua.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\EventMonster.cpp">
+    <ClCompile Include="..\Common\EventMonster.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\eveschool.cpp">
+    <ClCompile Include="..\Common\eveschool.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\file.cpp">
+    <ClCompile Include="..\Common\file.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLAggro.cpp">
+    <ClCompile Include="..\Common\FLAggro.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLCommonCheck.cpp">
+    <ClCompile Include="..\Common\FLCommonCheck.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLCooperativeContributions_Common.cpp">
+    <ClCompile Include="..\Common\FLCooperativeContributions_Common.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLPeriodRepetitionAlarm.cpp">
+    <ClCompile Include="..\Common\FLPeriodRepetitionAlarm.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLPiercingOption.cpp">
+    <ClCompile Include="..\Common\FLPiercingOption.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLRandomOption.cpp">
+    <ClCompile Include="..\Common\FLRandomOption.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLServerDescription.cpp">
+    <ClCompile Include="..\Common\FLServerDescription.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\flyffevent.cpp">
+    <ClCompile Include="..\Common\flyffevent.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Interface\FuncTextCmd.cpp">
+    <ClCompile Include="..\Interface\FuncTextCmd.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FunnyCoin.cpp">
+    <ClCompile Include="..\Common\FunnyCoin.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\guild.cpp">
+    <ClCompile Include="..\Common\guild.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\GuildCombat1to1.cpp">
+    <ClCompile Include="..\Common\GuildCombat1to1.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\GuildHouse.cpp">
+    <ClCompile Include="..\Common\GuildHouse.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\guildquest.cpp">
+    <ClCompile Include="..\Common\guildquest.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\guildwar.cpp">
+    <ClCompile Include="..\Common\guildwar.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\honor.cpp">
+    <ClCompile Include="..\Common\honor.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Housing.cpp">
+    <ClCompile Include="..\Common\Housing.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\InstanceDungeonBase.cpp">
+    <ClCompile Include="..\Common\InstanceDungeonBase.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\InstanceDungeonParty.cpp">
+    <ClCompile Include="..\Common\InstanceDungeonParty.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\langman.cpp">
+    <ClCompile Include="..\Common\langman.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\lord.cpp">
+    <ClCompile Include="..\Common\lord.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\lordskill.cpp">
+    <ClCompile Include="..\Common\lordskill.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\LuaBase.cpp">
+    <ClCompile Include="..\Common\LuaBase.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MiniGame.cpp">
+    <ClCompile Include="..\Common\MiniGame.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MiniGameBase.cpp">
+    <ClCompile Include="..\Common\MiniGameBase.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\NPCSummoner.cpp">
+    <ClCompile Include="..\Common\NPCSummoner.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\party.cpp">
+    <ClCompile Include="..\Common\party.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\partyquest.cpp">
+    <ClCompile Include="..\Common\partyquest.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\path.cpp">
+    <ClCompile Include="..\Common\path.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\PCBang.cpp">
+    <ClCompile Include="..\Common\PCBang.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\playerdata.cpp">
+    <ClCompile Include="..\Common\playerdata.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\pocket.cpp">
+    <ClCompile Include="..\Common\pocket.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\post.cpp">
+    <ClCompile Include="..\Common\post.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Project.cpp">
+    <ClCompile Include="..\Common\Project.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ProjectCmn.cpp">
+    <ClCompile Include="..\Common\ProjectCmn.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ProjectLux.cpp">
+    <ClCompile Include="..\Common\ProjectLux.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Quiz.cpp">
+    <ClCompile Include="..\Common\Quiz.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\RainbowRace.cpp">
+    <ClCompile Include="..\Common\RainbowRace.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Respawn.cpp">
+    <ClCompile Include="..\Common\Respawn.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\rtmessenger.cpp">
+    <ClCompile Include="..\Common\rtmessenger.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\SeasonEffect.cpp">
+    <ClCompile Include="..\Common\SeasonEffect.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\SecretRoom.cpp">
+    <ClCompile Include="..\Common\SecretRoom.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\serialnumber.cpp">
+    <ClCompile Include="..\Common\serialnumber.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\spevent.cpp">
+    <ClCompile Include="..\Common\spevent.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Tax.cpp">
+    <ClCompile Include="..\Common\Tax.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\testcase.cpp">
+    <ClCompile Include="..\Common\testcase.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\timer.cpp">
+    <ClCompile Include="..\Common\timer.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\UltimateWeapon.cpp">
+    <ClCompile Include="..\Common\UltimateWeapon.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Interface\UserTaskBar.cpp">
+    <ClCompile Include="..\Interface\UserTaskBar.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\vutil.cpp">
+    <ClCompile Include="..\Common\vutil.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\World.cpp">
+    <ClCompile Include="..\Common\World.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\worldfile.cpp">
+    <ClCompile Include="..\Common\worldfile.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\worldintersect.cpp">
+    <ClCompile Include="..\Common\worldintersect.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\worldmng.cpp">
+    <ClCompile Include="..\Common\worldmng.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\xUtil.cpp">
+    <ClCompile Include="..\Common\xUtil.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\xutil3d.cpp">
+    <ClCompile Include="..\Common\xutil3d.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Bone.cpp">
+    <ClCompile Include="..\Common\Bone.cpp">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Model.cpp">
+    <ClCompile Include="..\Common\Model.cpp">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ModelMng.cpp">
+    <ClCompile Include="..\Common\ModelMng.cpp">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\CommonCtrl.cpp">
+    <ClCompile Include="..\Common\CommonCtrl.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\CreateObj.cpp">
+    <ClCompile Include="..\Common\CreateObj.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ctrl.cpp">
+    <ClCompile Include="..\Common\ctrl.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\CtrlObjs.cpp">
+    <ClCompile Include="..\Common\CtrlObjs.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Item.cpp">
+    <ClCompile Include="..\Common\Item.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\modelobject.cpp">
+    <ClCompile Include="..\Common\modelobject.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\mover.cpp">
+    <ClCompile Include="..\Common\mover.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverActEvent.cpp">
+    <ClCompile Include="..\Common\MoverActEvent.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverAttack.cpp">
+    <ClCompile Include="..\Common\MoverAttack.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\moverbuff.cpp">
+    <ClCompile Include="..\Common\moverbuff.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\MoverEquip.cpp">
+    <ClCompile Include="..\Common\MoverEquip.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverItem.cpp">
+    <ClCompile Include="..\Common\MoverItem.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverMove.cpp">
+    <ClCompile Include="..\Common\MoverMove.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverMsg.cpp">
+    <ClCompile Include="..\Common\MoverMsg.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverParam.cpp">
+    <ClCompile Include="..\Common\MoverParam.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\MoverSkill.cpp">
+    <ClCompile Include="..\Common\MoverSkill.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\NpcProperty.cpp">
+    <ClCompile Include="..\Common\NpcProperty.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Obj.cpp">
+    <ClCompile Include="..\Common\Obj.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\object3d.cpp">
+    <ClCompile Include="..\Common\object3d.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ObjSerialize.cpp">
+    <ClCompile Include="..\Common\ObjSerialize.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_common\ObjSerializeOpt.cpp">
+    <ClCompile Include="..\Common\ObjSerializeOpt.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\PathObj.cpp">
+    <ClCompile Include="..\Common\PathObj.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\pet.cpp">
+    <ClCompile Include="..\Common\pet.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Ship.cpp">
+    <ClCompile Include="..\Common\Ship.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Stat.cpp">
+    <ClCompile Include="..\Common\Stat.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\Synchronizer.cpp">
+    <ClCompile Include="..\Common\Synchronizer.cpp">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\action.cpp">
+    <ClCompile Include="..\AIInterface\action.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\actionmover.cpp">
+    <ClCompile Include="..\AIInterface\actionmover.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\ActionMoverCollision.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverCollision.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\ActionMoverDmg.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverDmg.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\ActionMoverMsg.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverMsg.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\ActionMoverMsg2.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverMsg2.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\ActionMoverState.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverState.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\ActionMoverState2.cpp">
+    <ClCompile Include="..\AIInterface\ActionMoverState2.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\ActionShip.cpp">
+    <ClCompile Include="..\AIInterface\ActionShip.cpp">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\scanner.cpp">
+    <ClCompile Include="..\Common\scanner.cpp">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\script.cpp">
+    <ClCompile Include="..\Common\script.cpp">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\scriptdialog.cpp">
+    <ClCompile Include="..\Common\scriptdialog.cpp">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\ScriptHelper.cpp">
+    <ClCompile Include="..\Common\ScriptHelper.cpp">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\scriptlib.cpp">
+    <ClCompile Include="..\Common\scriptlib.cpp">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLGameTimer.cpp">
+    <ClCompile Include="..\Common\FLGameTimer.cpp">
       <Filter>Neuz Common Files\Common Files\Low</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLSkillSystem.cpp">
+    <ClCompile Include="..\Common\FLSkillSystem.cpp">
       <Filter>Neuz Common Files\Contents\Skill</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIAggroNormal.cpp">
+    <ClCompile Include="..\AIInterface\AIAggroNormal.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIBear.cpp">
+    <ClCompile Include="..\AIInterface\AIBear.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIBigMuscle.cpp">
+    <ClCompile Include="..\AIInterface\AIBigMuscle.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIClockWorks.cpp">
+    <ClCompile Include="..\AIInterface\AIClockWorks.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIGuard.cpp">
+    <ClCompile Include="..\AIInterface\AIGuard.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\aiinterface.cpp">
+    <ClCompile Include="..\AIInterface\aiinterface.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIKrrr.cpp">
+    <ClCompile Include="..\AIInterface\AIKrrr.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\aimeteonyker.cpp">
+    <ClCompile Include="..\AIInterface\aimeteonyker.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_aiinterface\aimonster.cpp">
+    <ClCompile Include="..\AIInterface\aimonster.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIMonster2.cpp">
+    <ClCompile Include="..\AIInterface\AIMonster2.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\AIPet.cpp">
+    <ClCompile Include="..\AIInterface\AIPet.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLAggroNormalFSM.cpp">
+    <ClCompile Include="..\AIInterface\FLAggroNormalFSM.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLArenaReaper.cpp">
+    <ClCompile Include="..\AIInterface\FLArenaReaper.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLBehaviorFunction.cpp">
+    <ClCompile Include="..\AIInterface\FLBehaviorFunction.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLFSM.cpp">
+    <ClCompile Include="..\AIInterface\FLFSM.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLPartyAggroFSM.cpp">
+    <ClCompile Include="..\AIInterface\FLPartyAggroFSM.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FLStalkerFSM.cpp">
+    <ClCompile Include="..\AIInterface\FLStalkerFSM.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FSM.cpp">
+    <ClCompile Include="..\AIInterface\FSM.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_AIInterface\FSMstate.cpp">
+    <ClCompile Include="..\AIInterface\FSMstate.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLCSVParser.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLCSVParser.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFileEncryption.cpp">
+    <ClCompile Include="..\CommonDefine\FLFileEncryption.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLFlyffConfig.cpp">
+    <ClCompile Include="..\CommonDefine\FLFlyffConfig.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLLFH.cpp">
+    <ClCompile Include="..\CommonDefine\FLLFH.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLScriptFileManager.cpp">
+    <ClCompile Include="..\CommonDefine\FLScriptFileManager.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\FLTm.cpp">
+    <ClCompile Include="..\CommonDefine\FLTm.cpp">
       <Filter>__CommonDefine</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacket.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacket.cpp">
       <Filter>__CommonDefine\Packet</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketTeleportMap.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketTeleportMap.cpp">
       <Filter>__CommonDefine\Packet\텔레포트지도</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketEventArena.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketEventArena.cpp">
       <Filter>__CommonDefine\Packet\이벤트용 아레나</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketItemUpgrade.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketItemUpgrade.cpp">
       <Filter>__CommonDefine\Packet\아이템 업그레이드</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketChargeZoneTicket.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketChargeZoneTicket.cpp">
       <Filter>__CommonDefine\Packet\유료지역입장권</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketTreasureChest.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketTreasureChest.cpp">
       <Filter>__CommonDefine\Packet\보물상자아이템</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketBroadCastMessage.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketBroadCastMessage.cpp">
       <Filter>__CommonDefine\Packet\전체알림메시</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacket_ConsignmentSale.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacket_ConsignmentSale.cpp">
       <Filter>__CommonDefine\Packet\거래 중개</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketWDB_ConsignmentSale.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketWDB_ConsignmentSale.cpp">
       <Filter>__CommonDefine\Packet\거래 중개</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketServerDescription.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketServerDescription.cpp">
       <Filter>__CommonDefine\Packet\Server Description</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketCharacterServerTransform.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketCharacterServerTransform.cpp">
       <Filter>__CommonDefine\Packet\캐릭터 서버군 이동</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketUserAuth.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketUserAuth.cpp">
       <Filter>__CommonDefine\Packet\캐릭터 권한 설정</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketMadrigalGift.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketMadrigalGift.cpp">
       <Filter>__CommonDefine\Packet\마드리갈의 선물</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketFlyffPieceEvent.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketFlyffPieceEvent.cpp">
       <Filter>__CommonDefine\Packet\프리프 조각 이벤트</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketItemOption.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketItemOption.cpp">
       <Filter>__CommonDefine\Packet\아이템 옵션</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketItemExchange.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketItemExchange.cpp">
       <Filter>__CommonDefine\Packet\아이템 교환</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\Packet\FLPacketGuildBankUpdate.cpp">
+    <ClCompile Include="..\CommonDefine\Packet\FLPacketGuildBankUpdate.cpp">
       <Filter>__CommonDefine\Packet\길드 뱅크 업데이트</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLFileKeyGenerator.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLFileKeyGenerator.cpp">
       <Filter>__CommonDefine\Util</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLIniFile.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLIniFile.cpp">
       <Filter>__CommonDefine\Util</Filter>
     </ClCompile>
-    <ClCompile Include="..\_CommonDefine\UTIL\FLKeyGenerator.cpp">
+    <ClCompile Include="..\CommonDefine\UTIL\FLKeyGenerator.cpp">
       <Filter>__CommonDefine\Util</Filter>
     </ClCompile>
     <ClCompile Include="FLItemAction.cpp">
@@ -996,16 +996,16 @@
     <ClCompile Include="FLItemAction_SavePotion.cpp">
       <Filter>Item</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLItemBase.cpp">
+    <ClCompile Include="..\Common\FLItemBase.cpp">
       <Filter>Item</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLItemElem.cpp">
+    <ClCompile Include="..\Common\FLItemElem.cpp">
       <Filter>Item</Filter>
     </ClCompile>
     <ClCompile Include="FLMapGrid.cpp">
       <Filter>World</Filter>
     </ClCompile>
-    <ClCompile Include="..\_Common\FLCommonFunction.cpp">
+    <ClCompile Include="..\Common\FLCommonFunction.cpp">
       <Filter>_CommonFunction</Filter>
     </ClCompile>
   </ItemGroup>
@@ -1013,10 +1013,10 @@
     <ClInclude Include="FLItemShopping.h">
       <Filter>_Content\장바구니%28shopping basket%29</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Spec\FLSpecManager.h">
+    <ClInclude Include="..\CommonDefine\Spec\FLSpecManager.h">
       <Filter>_Content\스펙 관련</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Spec\FLSpecStruct.h">
+    <ClInclude Include="..\CommonDefine\Spec\FLSpecStruct.h">
       <Filter>_Content\스펙 관련</Filter>
     </ClInclude>
     <ClInclude Include="FLApplyItemEffect.h">
@@ -1076,7 +1076,7 @@
     <ClInclude Include="FLItemUpgradeSystemPet.h">
       <Filter>_Content\Item Upgrade</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLContentSwitch.h">
+    <ClInclude Include="..\Common\FLContentSwitch.h">
       <Filter>_Content\Contents 관리</Filter>
     </ClInclude>
     <ClInclude Include="FLItemMergeBase.h">
@@ -1088,7 +1088,7 @@
     <ClInclude Include="FLItemMergeRandomOption.h">
       <Filter>_Content\ItemMerge</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLItemContainer.h">
+    <ClInclude Include="..\CommonDefine\FLItemContainer.h">
       <Filter>_Content\ItemMerge\ItemContainer</Filter>
     </ClInclude>
     <ClInclude Include="FLItemUsing.h">
@@ -1169,7 +1169,7 @@
     <ClInclude Include="FLCharacterServerTransform.h">
       <Filter>_Content\캐릭터 서버군 이동</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLExchange.h">
+    <ClInclude Include="..\Common\FLExchange.h">
       <Filter>_Content\교환 이벤트</Filter>
     </ClInclude>
     <ClInclude Include="FLExchangeEvent.h">
@@ -1319,553 +1319,553 @@
     <ClInclude Include="WorldServer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\CmnHdr.h">
+    <ClInclude Include="..\Network\CmnHdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Network\ErrorCode.h">
+    <ClInclude Include="..\Network\ErrorCode.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\MsgHdr.h">
+    <ClInclude Include="..\Network\MsgHdr.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Network\tools.h">
+    <ClInclude Include="..\Network\tools.h">
       <Filter>Network Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\misc\include\Misc.h">
+    <ClInclude Include="..\Network\misc\include\Misc.h">
       <Filter>Network Files\Misc</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\misc\include\ObjMap.h">
+    <ClInclude Include="..\Network\misc\include\ObjMap.h">
       <Filter>Network Files\Misc</Filter>
     </ClInclude>
-    <ClInclude Include="..\_network\misc\include\ServerDesc.h">
+    <ClInclude Include="..\Network\misc\include\ServerDesc.h">
       <Filter>Network Files\Misc</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLShutdownRule.h">
+    <ClInclude Include="..\Common\FLShutdownRule.h">
       <Filter>Neuz Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\d3dutil.h">
+    <ClInclude Include="..\DirectX\d3dutil.h">
       <Filter>Neuz Common Files\DirectX Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\dsutil.h">
+    <ClInclude Include="..\DirectX\dsutil.h">
       <Filter>Neuz Common Files\DirectX Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_DirectX\dxutil.h">
+    <ClInclude Include="..\DirectX\dxutil.h">
       <Filter>Neuz Common Files\DirectX Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\accessory.h">
+    <ClInclude Include="..\Common\accessory.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\auction.h">
+    <ClInclude Include="..\Common\auction.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\authorization.h">
+    <ClInclude Include="..\Common\authorization.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\buff.h">
+    <ClInclude Include="..\Common\buff.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\buyinginfo.h">
+    <ClInclude Include="..\Common\buyinginfo.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Campus.h">
+    <ClInclude Include="..\Common\Campus.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Chatting.h">
+    <ClInclude Include="..\Common\Chatting.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\collecting.h">
+    <ClInclude Include="..\Common\collecting.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Continent.h">
+    <ClInclude Include="..\Common\Continent.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\CooltimeMgr.h">
+    <ClInclude Include="..\Common\CooltimeMgr.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\couple.h">
+    <ClInclude Include="..\Common\couple.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\CreateMonster.h">
+    <ClInclude Include="..\Common\CreateMonster.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\data.h">
+    <ClInclude Include="..\Common\data.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\DefineCommon.h">
+    <ClInclude Include="..\Common\DefineCommon.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\dialogmsg.h">
+    <ClInclude Include="..\Common\dialogmsg.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\EventLua.h">
+    <ClInclude Include="..\Common\EventLua.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\EventMonster.h">
+    <ClInclude Include="..\Common\EventMonster.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\eveschool.h">
+    <ClInclude Include="..\Common\eveschool.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\file.h">
+    <ClInclude Include="..\Common\file.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLAggro.h">
+    <ClInclude Include="..\Common\FLAggro.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLAlarmClock.h">
+    <ClInclude Include="..\Common\FLAlarmClock.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLAlarmClock.hpp">
+    <ClInclude Include="..\Common\FLAlarmClock.hpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLCommonCheck.h">
+    <ClInclude Include="..\Common\FLCommonCheck.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLCooperativeContributions_Common.h">
+    <ClInclude Include="..\Common\FLCooperativeContributions_Common.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLPeriodRepetitionAlarm.h">
+    <ClInclude Include="..\Common\FLPeriodRepetitionAlarm.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLPiercingOption.h">
+    <ClInclude Include="..\Common\FLPiercingOption.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLRandomOption.h">
+    <ClInclude Include="..\Common\FLRandomOption.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLServerDescription.h">
+    <ClInclude Include="..\Common\FLServerDescription.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\flyffevent.h">
+    <ClInclude Include="..\Common\flyffevent.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_interface\FuncTextCmd.h">
+    <ClInclude Include="..\Interface\FuncTextCmd.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FunnyCoin.h">
+    <ClInclude Include="..\Common\FunnyCoin.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\guild.h">
+    <ClInclude Include="..\Common\guild.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\GuildCombat1to1.h">
+    <ClInclude Include="..\Common\GuildCombat1to1.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\GuildHouse.h">
+    <ClInclude Include="..\Common\GuildHouse.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\guildquest.h">
+    <ClInclude Include="..\Common\guildquest.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\guildwar.h">
+    <ClInclude Include="..\Common\guildwar.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Housing.h">
+    <ClInclude Include="..\Common\Housing.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\InstanceDungeonBase.h">
+    <ClInclude Include="..\Common\InstanceDungeonBase.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\InstanceDungeonParty.h">
+    <ClInclude Include="..\Common\InstanceDungeonParty.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\langman.h">
+    <ClInclude Include="..\Common\langman.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\lord.h">
+    <ClInclude Include="..\Common\lord.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\lordskill.h">
+    <ClInclude Include="..\Common\lordskill.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\LuaBase.h">
+    <ClInclude Include="..\Common\LuaBase.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\MiniGame.h">
+    <ClInclude Include="..\Common\MiniGame.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\MiniGameBase.h">
+    <ClInclude Include="..\Common\MiniGameBase.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Mover.h">
+    <ClInclude Include="..\Common\Mover.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\NPCSummoner.h">
+    <ClInclude Include="..\Common\NPCSummoner.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\party.h">
+    <ClInclude Include="..\Common\party.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\partyquest.h">
+    <ClInclude Include="..\Common\partyquest.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\path.h">
+    <ClInclude Include="..\Common\path.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\PCBang.h">
+    <ClInclude Include="..\Common\PCBang.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\playerdata.h">
+    <ClInclude Include="..\Common\playerdata.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\pocket.h">
+    <ClInclude Include="..\Common\pocket.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\post.h">
+    <ClInclude Include="..\Common\post.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Project.h">
+    <ClInclude Include="..\Common\Project.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\ProjectCmn.h">
+    <ClInclude Include="..\Common\ProjectCmn.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Quiz.h">
+    <ClInclude Include="..\Common\Quiz.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\RainbowRace.h">
+    <ClInclude Include="..\Common\RainbowRace.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Respawn.h">
+    <ClInclude Include="..\Common\Respawn.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\rtmessenger.h">
+    <ClInclude Include="..\Common\rtmessenger.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\SeasonEffect.h">
+    <ClInclude Include="..\Common\SeasonEffect.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\SecretRoom.h">
+    <ClInclude Include="..\Common\SecretRoom.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\serialnumber.h">
+    <ClInclude Include="..\Common\serialnumber.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\SkillInfluence.h">
+    <ClInclude Include="..\Common\SkillInfluence.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\spevent.h">
+    <ClInclude Include="..\Common\spevent.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Tax.h">
+    <ClInclude Include="..\Common\Tax.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\testcase.h">
+    <ClInclude Include="..\Common\testcase.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\timer.h">
+    <ClInclude Include="..\Common\timer.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\UltimateWeapon.h">
+    <ClInclude Include="..\Common\UltimateWeapon.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Interface\UserTaskBar.h">
+    <ClInclude Include="..\Interface\UserTaskBar.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\vutil.h">
+    <ClInclude Include="..\Common\vutil.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\weather.h">
+    <ClInclude Include="..\Common\weather.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\World.h">
+    <ClInclude Include="..\Common\World.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\worldmng.h">
+    <ClInclude Include="..\Common\worldmng.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\xUtil.h">
+    <ClInclude Include="..\Common\xUtil.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\xutil3d.h">
+    <ClInclude Include="..\Common\xutil3d.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\xuzhu.h">
+    <ClInclude Include="..\Common\xuzhu.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\landscape.h">
+    <ClInclude Include="..\Common\landscape.h">
       <Filter>Neuz Common Files\Common Files\LOD</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\patch.h">
+    <ClInclude Include="..\Common\patch.h">
       <Filter>Neuz Common Files\Common Files\LOD</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Bone.h">
+    <ClInclude Include="..\Common\Bone.h">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Model.h">
+    <ClInclude Include="..\Common\Model.h">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\ModelMng.h">
+    <ClInclude Include="..\Common\ModelMng.h">
       <Filter>Neuz Common Files\Common Files\Model</Filter>
     </ClInclude>
-    <ClInclude Include="..\_common\CommonCtrl.h">
+    <ClInclude Include="..\Common\CommonCtrl.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\CreateObj.h">
+    <ClInclude Include="..\Common\CreateObj.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\ctrl.h">
+    <ClInclude Include="..\Common\ctrl.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\CtrlObjs.h">
+    <ClInclude Include="..\Common\CtrlObjs.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Item.h">
+    <ClInclude Include="..\Common\Item.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\modelobject.h">
+    <ClInclude Include="..\Common\modelobject.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\MoverMsg.h">
+    <ClInclude Include="..\Common\MoverMsg.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\NpcProperty.h">
+    <ClInclude Include="..\Common\NpcProperty.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Obj.h">
+    <ClInclude Include="..\Common\Obj.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\object3d.h">
+    <ClInclude Include="..\Common\object3d.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\PathObj.h">
+    <ClInclude Include="..\Common\PathObj.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\pet.h">
+    <ClInclude Include="..\Common\pet.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\region.h">
+    <ClInclude Include="..\Common\region.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Ship.h">
+    <ClInclude Include="..\Common\Ship.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Stat.h">
+    <ClInclude Include="..\Common\Stat.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\Synchronizer.h">
+    <ClInclude Include="..\Common\Synchronizer.h">
       <Filter>Neuz Common Files\Common Files\Object</Filter>
     </ClInclude>
-    <ClInclude Include="..\_aiinterface\action.h">
+    <ClInclude Include="..\AIInterface\action.h">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClInclude>
-    <ClInclude Include="..\_aiinterface\actionmover.h">
+    <ClInclude Include="..\AIInterface\actionmover.h">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\ActionShip.h">
+    <ClInclude Include="..\AIInterface\ActionShip.h">
       <Filter>Neuz Common Files\Common Files\Object\Action</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\scanner.h">
+    <ClInclude Include="..\Common\scanner.h">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\script.h">
+    <ClInclude Include="..\Common\script.h">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\scriptdialog.h">
+    <ClInclude Include="..\Common\scriptdialog.h">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\ScriptHelper.h">
+    <ClInclude Include="..\Common\ScriptHelper.h">
       <Filter>Neuz Common Files\Common Files\Script</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLGameTimer.h">
+    <ClInclude Include="..\Common\FLGameTimer.h">
       <Filter>Neuz Common Files\Common Files\Low</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLSkillSystem.h">
+    <ClInclude Include="..\Common\FLSkillSystem.h">
       <Filter>Neuz Common Files\Contents\Skill</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIAggroNormal.h">
+    <ClInclude Include="..\AIInterface\AIAggroNormal.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIBear.h">
+    <ClInclude Include="..\AIInterface\AIBear.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIBigMuscle.h">
+    <ClInclude Include="..\AIInterface\AIBigMuscle.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIClockWorks.h">
+    <ClInclude Include="..\AIInterface\AIClockWorks.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIGuard.h">
+    <ClInclude Include="..\AIInterface\AIGuard.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_aiinterface\aiinterface.h">
+    <ClInclude Include="..\AIInterface\aiinterface.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIKrrr.h">
+    <ClInclude Include="..\AIInterface\AIKrrr.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\aimeteonyker.h">
+    <ClInclude Include="..\AIInterface\aimeteonyker.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_aiinterface\aimonster.h">
+    <ClInclude Include="..\AIInterface\aimonster.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIMonster2.h">
+    <ClInclude Include="..\AIInterface\AIMonster2.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\AIPet.h">
+    <ClInclude Include="..\AIInterface\AIPet.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLAggroNormalFSM.h">
+    <ClInclude Include="..\AIInterface\FLAggroNormalFSM.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLArenaReaper.h">
+    <ClInclude Include="..\AIInterface\FLArenaReaper.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLBehaviorFunction.h">
+    <ClInclude Include="..\AIInterface\FLBehaviorFunction.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLFSM.h">
+    <ClInclude Include="..\AIInterface\FLFSM.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLPartyAggroFSM.h">
+    <ClInclude Include="..\AIInterface\FLPartyAggroFSM.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FLStalkerFSM.h">
+    <ClInclude Include="..\AIInterface\FLStalkerFSM.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FSM.h">
+    <ClInclude Include="..\AIInterface\FSM.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_AIInterface\FSMstate.h">
+    <ClInclude Include="..\AIInterface\FSMstate.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonContentDefine.h">
+    <ClInclude Include="..\CommonDefine\FLCommonContentDefine.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonCount.h">
+    <ClInclude Include="..\CommonDefine\FLCommonCount.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonDumper.h">
+    <ClInclude Include="..\CommonDefine\FLCommonDumper.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLCommonLength.h">
+    <ClInclude Include="..\CommonDefine\FLCommonLength.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLCSVParser.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLCSVParser.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLDeleter.h">
+    <ClInclude Include="..\CommonDefine\FLDeleter.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFileEncryption.h">
+    <ClInclude Include="..\CommonDefine\FLFileEncryption.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLFlyffConfig.h">
+    <ClInclude Include="..\CommonDefine\FLFlyffConfig.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Log\FLItemLogStruct.h">
+    <ClInclude Include="..\CommonDefine\Log\FLItemLogStruct.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLLFH.h">
+    <ClInclude Include="..\CommonDefine\FLLFH.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLPacketStruct.h">
+    <ClInclude Include="..\CommonDefine\FLPacketStruct.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLPriorityQueue.h">
+    <ClInclude Include="..\CommonDefine\FLPriorityQueue.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLPriorityQueue.hpp">
+    <ClInclude Include="..\CommonDefine\FLPriorityQueue.hpp">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLResourceDefines.h">
+    <ClInclude Include="..\CommonDefine\FLResourceDefines.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLReturnStateCode.h">
+    <ClInclude Include="..\CommonDefine\FLReturnStateCode.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLRing.h">
+    <ClInclude Include="..\CommonDefine\FLRing.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLRing.hpp">
+    <ClInclude Include="..\CommonDefine\FLRing.hpp">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLScriptFileManager.h">
+    <ClInclude Include="..\CommonDefine\FLScriptFileManager.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Spec\FLShutDownRule_Spec.h">
+    <ClInclude Include="..\CommonDefine\Spec\FLShutDownRule_Spec.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLSingleton.h">
+    <ClInclude Include="..\CommonDefine\FLSingleton.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLStdContainer.h">
+    <ClInclude Include="..\CommonDefine\FLStdContainer.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLTm.h">
+    <ClInclude Include="..\CommonDefine\FLTm.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FLTypes.h">
+    <ClInclude Include="..\CommonDefine\FLTypes.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\FlyffCommonDefine.h">
+    <ClInclude Include="..\CommonDefine\FlyffCommonDefine.h">
       <Filter>__CommonDefine</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacket.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacket.h">
       <Filter>__CommonDefine\Packet</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketAllDefine.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketAllDefine.h">
       <Filter>__CommonDefine\Packet</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketCommon.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketCommon.h">
       <Filter>__CommonDefine\Packet</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketTeleportMap.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketTeleportMap.h">
       <Filter>__CommonDefine\Packet\텔레포트지도</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketEventArena.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketEventArena.h">
       <Filter>__CommonDefine\Packet\이벤트용 아레나</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketItemUpgrade.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketItemUpgrade.h">
       <Filter>__CommonDefine\Packet\아이템 업그레이드</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketChargeZoneTicket.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketChargeZoneTicket.h">
       <Filter>__CommonDefine\Packet\유료지역입장권</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketTreasureChest.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketTreasureChest.h">
       <Filter>__CommonDefine\Packet\보물상자아이템</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketBroadCastMessage.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketBroadCastMessage.h">
       <Filter>__CommonDefine\Packet\전체알림메시</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacket_ConsignmentSale.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacket_ConsignmentSale.h">
       <Filter>__CommonDefine\Packet\거래 중개</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketWDB_ConsignmentSale.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketWDB_ConsignmentSale.h">
       <Filter>__CommonDefine\Packet\거래 중개</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketServerDescription.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketServerDescription.h">
       <Filter>__CommonDefine\Packet\Server Description</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketCharacterServerTransform.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketCharacterServerTransform.h">
       <Filter>__CommonDefine\Packet\캐릭터 서버군 이동</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketUserAuth.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketUserAuth.h">
       <Filter>__CommonDefine\Packet\캐릭터 권한 설정</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketMadrigalGift.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketMadrigalGift.h">
       <Filter>__CommonDefine\Packet\마드리갈의 선물</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketFlyffPieceEvent.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketFlyffPieceEvent.h">
       <Filter>__CommonDefine\Packet\프리프 조각 이벤트</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketItemOption.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketItemOption.h">
       <Filter>__CommonDefine\Packet\아이템 옵션</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketItemExchange.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketItemExchange.h">
       <Filter>__CommonDefine\Packet\아이템 교환</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\Packet\FLPacketGuildBankUpdate.h">
+    <ClInclude Include="..\CommonDefine\Packet\FLPacketGuildBankUpdate.h">
       <Filter>__CommonDefine\Packet\길드 뱅크 업데이트</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLFileKeyGenerator.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLFileKeyGenerator.h">
       <Filter>__CommonDefine\Util</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLIniFile.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLIniFile.h">
       <Filter>__CommonDefine\Util</Filter>
     </ClInclude>
-    <ClInclude Include="..\_CommonDefine\UTIL\FLKeyGenerator.h">
+    <ClInclude Include="..\CommonDefine\UTIL\FLKeyGenerator.h">
       <Filter>__CommonDefine\Util</Filter>
     </ClInclude>
     <ClInclude Include="FLItemAction.h">
@@ -1880,16 +1880,16 @@
     <ClInclude Include="FLItemAction_SavePotion.h">
       <Filter>Item</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLItemBase.h">
+    <ClInclude Include="..\Common\FLItemBase.h">
       <Filter>Item</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLItemElem.h">
+    <ClInclude Include="..\Common\FLItemElem.h">
       <Filter>Item</Filter>
     </ClInclude>
     <ClInclude Include="FLMapGrid.h">
       <Filter>World</Filter>
     </ClInclude>
-    <ClInclude Include="..\_Common\FLCommonFunction.h">
+    <ClInclude Include="..\Common\FLCommonFunction.h">
       <Filter>_CommonFunction</Filter>
     </ClInclude>
   </ItemGroup>

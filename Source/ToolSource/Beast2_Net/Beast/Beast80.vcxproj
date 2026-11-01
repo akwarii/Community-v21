@@ -68,7 +68,7 @@
     <ClCompile>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>..\..\..\Data\RESOURCE;..\_DirectX;..\_Common;..\_network\misc\include;..\_network;..\_network\mcl\include;../../../ThirdParty/include;..\..\..\ThirdParty\directX\include;..\..\..\ThirdParty\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\..\Data\RESOURCE;..\DirectX;..\Common;..\Network\misc\include;..\Network;..\Network\mcl\include;../../../ThirdParty/include;..\..\..\ThirdParty\directX\include;..\..\..\ThirdParty\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_MFC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
@@ -112,7 +112,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\..\..\Data\RESOURCE;..\_DirectX;..\_Common;..\_network\misc\include;..\_network;..\_network\mcl\include;../../../ThirdParty/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\..\Data\RESOURCE;..\DirectX;..\Common;..\Network\misc\include;..\Network;..\Network\mcl\include;../../../ThirdParty/include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_MFC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>false</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -148,14 +148,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\_Common\Command.cpp">
+    <ClCompile Include="..\Common\Command.cpp">
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Disabled</Optimization>
       <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">EnableFastChecks</BasicRuntimeChecks>
       <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</BrowseInformation>
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">MaxSpeed</Optimization>
       <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</BrowseInformation>
     </ClCompile>
-    <ClCompile Include="..\_Common\CommandBeast.cpp">
+    <ClCompile Include="..\Common\CommandBeast.cpp">
       <Optimization Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Disabled</Optimization>
       <BasicRuntimeChecks Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">EnableFastChecks</BasicRuntimeChecks>
       <BrowseInformation Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</BrowseInformation>
@@ -889,9 +889,9 @@
     <ClInclude Include="..\..\..\RESOURCE\lang.h" />
     <ClInclude Include="..\..\..\RESOURCE\ResData.h" />
     <ClInclude Include="..\..\..\RESOURCE\WndStyle.h" />
-    <ClInclude Include="..\_Common\Command.h" />
-    <ClInclude Include="..\_Common\CommandBeast.h" />
-    <ClInclude Include="..\_interface\appdefine.h" />
+    <ClInclude Include="..\Common\Command.h" />
+    <ClInclude Include="..\Common\CommandBeast.h" />
+    <ClInclude Include="..\Interface\appdefine.h" />
     <ClInclude Include="2DRender.h" />
     <ClInclude Include="Action.h" />
     <ClInclude Include="ActionMover.h" />

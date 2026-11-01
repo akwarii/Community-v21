@@ -122,7 +122,7 @@ typedef CMapStrToObjId :: value_type MapStrToObjIdType;
 #include "ModelObject.h"
 #include "ModelGlobal.h"
 #include "ModelMng.h"
-//#include "..\_unhandledexception\ExceptionHandler.h"
+//#include "..\UnhandledException\ExceptionHandler.h"
 /*
 #include "Model.h"
 #include "ModelMng.h"
@@ -156,9 +156,9 @@ typedef CMapStrToObjId :: value_type MapStrToObjIdType;
 
 // AI
 
-#include "..\_AIInterface\AIInterface.h"
-//#include "..\_AIInterface\AIMover.h"
-//#include "..\_AIInterface\AIMonster.h"
+#include "..\AIInterface\AIInterface.h"
+//#include "..\AIInterface\AIMover.h"
+//#include "..\AIInterface\AIMonster.h"
 
 #include "xUtil.h"
 #include "xUtil3d.h"

@@ -54,20 +54,20 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 #include "VersionCommon.h"
 #include "../all/Dekane.hpp"
-#include "../_CommonDefine/RefectoringDefine.h"
-#include "..\_CommonDefine\FLResourceDefines.h"
+#include "../CommonDefine/RefectoringDefine.h"
+#include "..\CommonDefine\FLResourceDefines.h"
 
 #include <DefineCommon.h>
 #include <CmnHdr.h>
 
-#include "..\_CommonDefine\FLCommonLength.h"
-#include "..\_CommonDefine\FLFlyffConfig.h"
-#include "..\_CommonDefine\FlyffCommonDefine.h"
-#include "..\_CommonDefine\FLPacketStruct.h"
-#include "../_CommonDefine/Packet/FLPacketAllDefine.h"
-#include "..\_Common\FLContentSwitch.h"
-#include "../_Common/FLCommonCheck.h"
-#include "..\_CommonDefine\FLReturnStateCode.h"
+#include "..\CommonDefine\FLCommonLength.h"
+#include "..\CommonDefine\FLFlyffConfig.h"
+#include "..\CommonDefine\FlyffCommonDefine.h"
+#include "..\CommonDefine\FLPacketStruct.h"
+#include "../CommonDefine/Packet/FLPacketAllDefine.h"
+#include "..\Common\FLContentSwitch.h"
+#include "../Common/FLCommonCheck.h"
+#include "..\CommonDefine\FLReturnStateCode.h"
 
 #include <vutil.h>
 #include <DXUtil.h>
@@ -98,27 +98,27 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 //////////////////////////////////////////////////////////////////////////
 // script file manager
-#include "../_CommonDefine/FLScriptFileManager.h"
+#include "../CommonDefine/FLScriptFileManager.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 //	spec
 //////////////////////////////////////////////////////////////////////////
-#include "../_CommonDefine/Spec/FLSpecStruct.h"
-#include "../_CommonDefine/Spec/FLSpecManager.h"
+#include "../CommonDefine/Spec/FLSpecStruct.h"
+#include "../CommonDefine/Spec/FLSpecManager.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 // item container
-#include "../_CommonDefine/FLItemContainer.h"
+#include "../CommonDefine/FLItemContainer.h"
 //////////////////////////////////////////////////////////////////////////
 
 
 //////////////////////////////////////////////////////////////////////////
 // Item Log
-#include "../_CommonDefine/Log/FLItemLogStruct.h"
+#include "../CommonDefine/Log/FLItemLogStruct.h"
 //////////////////////////////////////////////////////////////////////////
 
 
