@@ -307,3 +307,6 @@ __pycache__/
 *.lock
 *.vc.db
 *.ipch
+# Local secrets (see .env.example) and the header generated from them by build.ps1
+.env
+Source/GameSource/all/DbSecrets.local.hpp
