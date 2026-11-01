@@ -9,8 +9,8 @@
 #include "DPClient.h"
 extern CDPClient g_DPlay;
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "RainbowRace.h"	//sun: 13, 레인보우 레이스
+#include "playerdata.h"		//sun: 11, Character info integration
+#include "RainbowRace.h"	//sun: 13, Rainbow Race
 
 #include "Continent.h"
 
@@ -26,7 +26,7 @@ CWorldMap::CWorldMap()
 
 	m_cPos.x = 0;
 	m_cPos.y = 0;
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	m_nSelMon = -1;
 	m_bShowMonsterInfo = FALSE;
 
@@ -44,8 +44,8 @@ CWorldMap::CWorldMap()
 
 CWorldMap::~CWorldMap()
 {
-	m_MonsterInfo.m_vecMonsterInfo.clear();		//sun: 13, WorldMap 몬스터 표시
-	m_RainbowNPC.m_vecRainbowNPC.clear();		//sun: 13, 레인보우 레이스
+	m_MonsterInfo.m_vecMonsterInfo.clear();		//sun: 13, WorldMap monster display
+	m_RainbowNPC.m_vecRainbowNPC.clear();		//sun: 13, Rainbow Race
 
 	DeleteDeviceObjects();
 }
@@ -92,7 +92,7 @@ void CWorldMap::Init()
 #endif // __IMPROVE_MAP_SYSTEM
 	m_texMapButton.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),_T( "texMapButton.inc" ) ) );	
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	m_strMonScript[0] = "texMapMonster_Darkon12.inc";
 	m_strMonScript[1] = "texMapMonster_Darkon3.inc";
 	m_strMonScript[2] = "texMapMonster_Ricis.inc";
@@ -125,7 +125,7 @@ void CWorldMap::Init()
 		m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;
 		break;
 	case 1280:
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 		if(g_Option.m_nResHeight == 720) //Wide
 		{
 			m_fRate = (FLOAT)1280 / (FLOAT)1280;
@@ -160,7 +160,7 @@ void CWorldMap::Init()
 		}
 
 		break;
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 	case 1360:
 		m_fRate = (FLOAT)1360 / (FLOAT)1280;
 		m_cpScreen.x = 1024;
@@ -203,7 +203,7 @@ void CWorldMap::Init()
 	m_cPos.y = (LONG)( 80.0f * m_fRate );
 	
 	FLOAT fGap = 0;
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 	int wideOffsetX = 0;
 	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
@@ -233,7 +233,7 @@ void CWorldMap::Init()
 	pTexture = m_texMapButton.GetAt(15);
 	m_cRect[5].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	cp.y	= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	pTexture = m_texMapButton.GetAt(18);
 	m_cRect[6].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
@@ -252,7 +252,7 @@ void CWorldMap::Init()
 	m_nDrawMenu[3] = 9;
 	m_nDrawMenu[4] = 12;
 	m_nDrawMenu[5] = 15;
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	m_nDrawMenu[6] = 18;
 	m_nDrawMenu[7] = 21;
 
@@ -269,7 +269,7 @@ void CWorldMap::Process()
 	m_nDrawMenu[3] = 9;
 	m_nDrawMenu[4] = 12;
 	m_nDrawMenu[5] = 15;
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	m_nDrawMenu[6] = 18;
 	m_nDrawMenu[7] = 21;
 
@@ -280,7 +280,7 @@ void CWorldMap::Process()
 	{
 		CPoint point = pWndWorld->GetMousePoint();
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		for( int i = 0 ; i < MAX_BUTTON ; ++i )
 		{
 			if( m_nMap != i && m_cRect[i].PtInRect( point ) )
@@ -289,7 +289,7 @@ void CWorldMap::Process()
 			}
 		}
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		if(m_bShowMonsterInfo && this->IsRender())
 		{
 			BOOL bSel = FALSE;
@@ -313,7 +313,7 @@ void CWorldMap::Process()
 							strEdit.AddString(strTemp, D3DCOLOR_XRGB(130, 130, 200));
 							strTemp.Format("%s", pMoverProp->szName);
 
-							if(j+1 == stMonsterInfo.m_nMonCnt) //거대만 빨간색으로 표시
+							if(j+1 == stMonsterInfo.m_nMonCnt) //Show only giants in red
 								strEdit.AddString(strTemp, D3DCOLOR_XRGB(255, 0, 0));
 							else
 								strEdit.AddString(strTemp);
@@ -361,9 +361,9 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 					
 	if( m_nMap !=0 && m_nMap != nMap )
 		return;
-	// 주인공 화살표 출력
-	// 화면 비율 때문에 임의로 정사각형 뷰포트를 지정해 놓는다. 안그러면 화살표 모양이 찌그러짐.
-//sun: Wide및 고해상도 추가
+	// Draw the player arrow
+	// Specify a square viewport arbitrarily because of the screen ratio. Otherwise the arrow shape gets distorted.
+//sun: Add Wide and high resolution support
 	D3DVIEWPORT9 viewport;
 	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
@@ -387,11 +387,11 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 
 	D3DDEVICE->SetViewport( &viewport );
 
-	// 프로젝션 
+	// Projection 
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	D3DDEVICE->SetTransform( D3DTS_PROJECTION, &matProj );
-	// 카메라 
+	// Camera 
 	D3DXMATRIX  matView;
 	D3DXMatrixIdentity( &matView );
 	D3DDEVICE->SetTransform( D3DTS_VIEW, &matView );
@@ -434,8 +434,8 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_X1 = 0.0f;
 		fMap_Y1 = 1298.0f;//0.0f;
 		fMap_X2 = 11800.0f;
-		fMap_Y2 = 9757.0f; //9000.0f;		// DDS 의 전체크기 1280,960을 실제 크기에 대한 사이길이 ( 상단 123, 하단 30 )를 구한후 실제크기에 해당하는 
-											// 월드 실제좌표를 구해서( 8662, 1770 ) 사이길이를 실제크기로 환산한후 각 좌표에 더하고( 상단 ) 빼준다( 하단 )
+		fMap_Y2 = 9757.0f; //9000.0f;		// Compute the gap lengths ( top 123, bottom 30 ) of the DDS total size 1280,960 relative to the actual size, then the one for the actual size 
+											// Get the actual world coordinates ( 8662, 1770 ), convert the gap length to actual size, then add to each coordinate ( top ) and subtract ( bottom )
 	}
 	else
 	if( m_nMap == 1 )
@@ -478,15 +478,15 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_Y2 = 5130.0f;
 	}
 	else
-	if( m_nMap == 6 ) // 하르모닌
+	if( m_nMap == 6 ) // Harmonin
 	{
-		fMap_X1 = 4795.0f;		// ui맵의 테두리 대 대륙사이즈 비율을 이용해 실제 월드대륙좌표에 적용시킨 ui의 테투리에 해당하는 월드 좌표
+		fMap_X1 = 4795.0f;		// World coordinates corresponding to the UI border, applied to the actual world continent coordinates using the ratio of the UI map border to the continent size
 		fMap_Y1 = 4587.0f;
 		fMap_X2 = 8391.0f;
 		fMap_Y2 = 7236.0f;
 	}
 	else 
-	if( m_nMap == 7 ) // 이스티아 캐니언
+	if( m_nMap == 7 ) // Istia Canyon
 	{
 		fMap_X1 = 5150.0f;
 		fMap_Y1 = 5573.0f;
@@ -517,7 +517,7 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
 	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
 
-	// 화살표 출력 
+	// Draw arrow 
 	if( bMyPlayer )
 		m_billArrow[0].Render( D3DDEVICE );
 	else
@@ -526,7 +526,7 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 	{
 		int nX;
 		int nY;
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
 	{
@@ -568,7 +568,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 {
 	if( m_bRender )
 	{	
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 		if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
 			(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Background Black
 			p2DRender->RenderFillRect( CRect( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight ), 0xff000000 );
@@ -590,7 +590,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 			if( g_pPlayer->m_idPlayer != g_Party.GetPlayerId( i ) )
 			{
 				if( !g_Party.m_aMember[ i ].m_bRemove )
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 					RenderPlayer( p2DRender, FALSE, g_Party.GetPos( i ), CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ) );	
 			}
 		}
@@ -602,7 +602,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 
 		CTexture *pTexture;
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		for( int i = 0; i < MAX_BUTTON; ++i )
 		{
 			pTexture = m_texMapButton.GetAt(m_nDrawMenu[i]);
@@ -615,7 +615,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 			}
 		}
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		if(m_bShowMonsterInfo && m_nMap > 0)
 		{
 			for(int i=0; i<(int)( m_MonsterInfo.GetNumber() ); i++)
@@ -639,7 +639,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 				g_toolTip.Paint(p2DRender);
 		}
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 		DWORD dwRainbowRaceTime = CRainbowRace::GetInstance()->m_dwRemainTime;
 		if(dwRainbowRaceTime > 0)
 		{
@@ -678,7 +678,7 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 
 BOOL CWorldMap::LoadWorldMap()
 {
-	// 전체 맵중에 내가 현재 어디에 있는지를 검사한다.
+	// Check where I currently am within the whole map.
 	int nMap = CContinent::GetInstance()->GetMapNo( g_pPlayer );
 
 	if( m_bTeleportMode )
@@ -692,14 +692,14 @@ BOOL CWorldMap::LoadWorldMap()
 		m_strViewMapString = m_strMapStringList[nMap];
 		m_pTexWorldMap = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), m_strViewMapString ), 0xff000000 );
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		if(nMap > 0 && nMap < MAX_BUTTON - 1 && m_MonsterInfo.m_nMap != nMap)
 		{
 			m_MonsterInfo.DeleteDeviceObjects();
 			m_MonsterInfo.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( m_strMonScript[nMap-1] ) ), nMap );	
 		}
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 		m_RainbowNPC.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "texMapRainbow_NPC.inc" ) ) );
 
 		if( m_pTexWorldMap )
@@ -712,7 +712,7 @@ BOOL CWorldMap::LoadWorldMap()
 	else
 	{
 		m_strViewMapString.Empty();
-//sun: 9, 스타트메뉴에 전체지도 메뉴 추가
+//sun: 9, Add full map menu to the start menu
 		g_WndMng.PutString( prj.GetText(TID_GAME_MAPMSG), NULL, prj.GetTextColor(TID_GAME_MAPMSG) );
 	}
 	return FALSE;
@@ -736,9 +736,9 @@ void CWorldMap::DeleteDeviceObjects()
 	m_billArrow[0].DeleteDeviceObjects();
 	m_billArrow[1].DeleteDeviceObjects();
 	m_texMapButton.DeleteDeviceObjects();
-	m_MonsterInfo.DeleteDeviceObjects();	//sun: 13, WorldMap 몬스터 표시
+	m_MonsterInfo.DeleteDeviceObjects();	//sun: 13, WorldMap monster display
 
-	m_RainbowNPC.DeleteDeviceObjects();		//sun: 13, 레인보우 레이스
+	m_RainbowNPC.DeleteDeviceObjects();		//sun: 13, Rainbow Race
 }
 
 void CWorldMap::RestoreDeviceObjects()
@@ -749,9 +749,9 @@ void CWorldMap::RestoreDeviceObjects()
 	m_texArrow[1].DeleteDeviceObjects();
 	m_billArrow[1].DeleteDeviceObjects();
 	m_texMapButton.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);
-	m_MonsterInfo.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);	//sun: 13, WorldMap 몬스터 표시
+	m_MonsterInfo.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);	//sun: 13, WorldMap monster display
 
-	m_RainbowNPC.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);		//sun: 13, 레인보우 레이스
+	m_RainbowNPC.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);		//sun: 13, Rainbow Race
 }
 
 void CWorldMap::InvalidateDeviceObjects()
@@ -759,9 +759,9 @@ void CWorldMap::InvalidateDeviceObjects()
 	m_billArrow[0].InvalidateDeviceObjects();
 	m_billArrow[1].InvalidateDeviceObjects();
 	m_texMapButton.InvalidateDeviceObjects();
-	m_MonsterInfo.InvalidateDeviceObjects();	//sun: 13, WorldMap 몬스터 표시
+	m_MonsterInfo.InvalidateDeviceObjects();	//sun: 13, WorldMap monster display
 
-	m_RainbowNPC.InvalidateDeviceObjects();		//sun: 13, 레인보우 레이스
+	m_RainbowNPC.InvalidateDeviceObjects();		//sun: 13, Rainbow Race
 }
 
 void CWorldMap::OnLButtonDown( )
@@ -780,7 +780,7 @@ void CWorldMap::OnLButtonDown( )
 			CRect& rect = kIcon._rect;
 			if( rect.PtInRect( pt ) )
 			{
-				// 해당 포지션 버튼을 눌렀다.
+				// The corresponding position button was pressed.
 				CMover* pMover = prj.GetMover( m_idTeleporter );
 				if( !pMover )
 					return;
@@ -797,12 +797,12 @@ void CWorldMap::OnLButtonDown( )
 	{
 		CPoint point = pWndWorld->GetMousePoint();
 		
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		for( int i = 0 ; i < MAX_BUTTON ; ++i )
 		{
 			if( m_cRect[i].PtInRect( point ) )
 			{
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 				if(i < MAX_BUTTON - 1)
 				{
 					m_nMap = i;
@@ -830,10 +830,10 @@ void CWorldMap::OnLButtonDown( )
 
 void CWorldMap::UpdateTeleportWorld( )
 {
-	//해당 텔레포터로부터 얻어온 월드포인트 자료를 대상으로 현재 보고있는 맵월드 아이디에 따라 
-	//좌표를 업데이트 시킨다.
+	//Based on the world point data obtained from the teleporter, according to the map world id currently being viewed 
+	//update the coordinates.
 
-	m_cTelPosRects.clear( ); //일단 날려버려 
+	m_cTelPosRects.clear( ); //Just throw it away for now 
 
 	CPoint pt;
 	CSize size( 16, 16 );
@@ -864,7 +864,7 @@ void CWorldMap::ProcessingTeleporter( CMover* pFocusMover )
 
 	if( m_idTeleporter != pFocusMover->GetId( ) )
 	{
-		//최초로 불렸거나 다른 텔레포터일경우 
+		//When called for the first time or for a different teleporter 
 		m_idTeleporter = pFocusMover->GetId( );
 		m_cWorldPos = pCharacter->m_vecTeleportPos;
 
@@ -893,7 +893,7 @@ void CWorldMap::RenderTelPos( C2DRender *p2DRender )
 		pt.y = rect.top;
 		if( rect.PtInRect( mousePt ) )
 		{
-			// 해당 구역에 마우스가 위치한 경우 선택됐다는 뭐 그런?
+			// Something like: selected when the mouse is over the area?
 			pt.x -= 2;
 			pt.y -= 2;
 			m_pTelPosTexture->Render( p2DRender, pt, CPoint( 20, 20 ) );
@@ -971,7 +971,7 @@ void CWorldMap::SetDestinationMode( BOOL bDestinationMode )
 
 BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 {
-	if( 0 != m_nMap )		// 전체맵이 아닐경우 해당 지역에 관한 자표만 표시할꺼임
+	if( 0 != m_nMap )		// If it is not the full map, only coordinates for that region will be displayed
 	{
 		
 		int nMap = CContinent::GetInstance()->GetMapNo( vPos );
@@ -1033,15 +1033,15 @@ BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 		fMap_Y2 = 5130.0f;
 	}
 	else
-	if( m_nMap == 6 ) // 하르모닌
+	if( m_nMap == 6 ) // Harmonin
 	{
-		fMap_X1 = 4795.0f;		// ui맵의 테두리 대 대륙사이즈 비율을 이용해 실제 월드대륙좌표에 적용시킨 ui의 테투리에 해당하는 월드 좌표
+		fMap_X1 = 4795.0f;		// World coordinates corresponding to the UI border, applied to the actual world continent coordinates using the ratio of the UI map border to the continent size
 		fMap_Y1 = 4587.0f;
 		fMap_X2 = 8391.0f;
 		fMap_Y2 = 7236.0f;
 	}
 	else
-	if( m_nMap == 7 ) // 이스티아 캐니언
+	if( m_nMap == 7 ) // Istia Canyon
 	{
 		fMap_X1 = 5150.0f;
 		fMap_Y1 = 5573.0f;
@@ -1087,7 +1087,7 @@ BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 
 //=====================================================================================================================================================
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 CMonsterInfoPack::CMonsterInfoPack()
 {
 	m_nMap = 0;
@@ -1131,7 +1131,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 			TCHAR strFileName[MAX_PATH]; 
 			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);	
 			D3DCOLOR d3dKeyColor = scanner.GetHex();
-			// 여기서 텍스춰 생성 (Create the texture using D3DX)
+			// Create the texture here (Create the texture using D3DX)
 			D3DXIMAGE_INFO imageInfo;
 
 			if( bMultiLang )
@@ -1239,7 +1239,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 
 
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName )
 {
 	CScript scanner;
@@ -1272,7 +1272,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 			TCHAR strFileName[MAX_PATH]; 
 			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);	
 			D3DCOLOR d3dKeyColor = scanner.GetHex();
-			// 여기서 텍스춰 생성 (Create the texture using D3DX)
+			// Create the texture here (Create the texture using D3DX)
 			D3DXIMAGE_INFO imageInfo;
 
 			if( bMultiLang )

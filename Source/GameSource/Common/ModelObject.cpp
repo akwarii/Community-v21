@@ -16,14 +16,14 @@ extern LPDIRECT3DVERTEXDECLARATION9 g_pSkinVertexDeclaration;
 extern LPDIRECT3DVERTEXSHADER9	g_pSkiningVS;
 #endif
 
-BOOL	g_bUsableVS = TRUE;		// 하드웨어 버텍스 쉐이더(1.1)를 쓸수 있는가.
+BOOL	g_bUsableVS = TRUE;		// Can hardware vertex shader (1.1) be used?
 DWORD	g_dwUsablePS_Level = 0;		
 
 extern float g_fHairLight;
 extern float s_fDiffuse[];
 extern float s_fAmbient[];
-extern D3DXVECTOR4 s_vLight;		// 라이트 벡터
-extern D3DXVECTOR4 s_vLightPos;		// 라이트 포지션
+extern D3DXVECTOR4 s_vLight;		// Light vector
+extern D3DXVECTOR4 s_vLightPos;		// Light position
 extern D3DXMATRIX s_mViewProj;		// 
 extern D3DXMATRIX s_mView;		// 
 extern D3DXMATRIX s_mProj;		// 
@@ -77,13 +77,13 @@ void CModelObject::Init( void )
 	m_vForce1.x = m_vForce1.y = m_vForce1.z = 0.0f;
 	m_vForce2.x = m_vForce2.y = m_vForce2.z = 0.0f;
 
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 	m_vForce3.x = m_vForce3.y = m_vForce3.z = 0.0f;
 	m_vForce4.x = m_vForce4.y = m_vForce4.z = 0.0f;
 
 	m_pCloakTexture = NULL;
 
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 	m_nEffectCount  = 0;
 	m_pPartsEffect1_Detail = NULL;
 	m_pPartsEffect2_Detail = NULL;
@@ -114,7 +114,7 @@ void CModelObject::Destroy( void )
 {
 	int		i;
 
-	// 메쉬 삭제
+	// Delete mesh
 	for( i = 0; i < MAX_ELEMENT; i ++ )
 	{
 		Destroy( i );
@@ -126,7 +126,7 @@ void CModelObject::Destroy( void )
 	SAFE_DELETE( m_pPartsEffect );
 	SAFE_DELETE( m_pPartsEffect2 );
 
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 	m_nEffectCount  = 0;
 	SAFE_DELETE( m_pPartsEffect1_Detail );
 	SAFE_DELETE( m_pPartsEffect2_Detail );
@@ -136,9 +136,9 @@ void CModelObject::Destroy( void )
 #endif
 
 	Init();
-	// m_pBone를 직접 삭제하면 안된다.
-	// m_pMotion을 직접 삭제하면 안된다.
-	// CObject3D::m_pObject3D를 직접 삭제하면 안된다.  CObject3DMng에서 삭제해 준다.
+	// m_pBone must not be deleted directly.
+	// m_pMotion must not be deleted directly.
+	// CObject3D::m_pObject3D must not be deleted directly.  CObject3DMng deletes it.
 
 #ifdef __ATTACH_MODEL
 	m_mapAttachModel.clear();
@@ -264,8 +264,8 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 	int		nNextFrame;
 	D3DXMATRIX	m1;
 
-#ifndef __CLIENT						// 게임클라이언트가 아닐때...
-	if( IsEmptyElement() == TRUE )		// 모델이 로드가 안되어 있으면 걍 리턴
+#ifndef __CLIENT						// When not the game client...
+	if( IsEmptyElement() == TRUE )		// If the model is not loaded, just return
 		return 1;
 #endif
 
@@ -276,10 +276,10 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : CModelObject::m_nLoop가 지정되지 않았다." ), m_pMotion->m_szName );
 #endif
 
-	if( m_pMotion )		// m_pMotion이 널이라면 m_mUpdateBone도 널이다.
-		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+	if( m_pMotion )		// If m_pMotion is null, m_mUpdateBone is also null.
+		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// If there is a skeleton, animate the skeleton first
 
-	if( m_pBone )		// m_pBone이 있다면 뼈대가 있다는 얘기. VS를 써야 한다.
+	if( m_pBone )		// If m_pBone exists, a skeleton exists. VS must be used.
 	{
 		D3DXMATRIX *pmBones;
 		D3DXMATRIX mWorldTranspose;
@@ -287,18 +287,18 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 		BONE	*pBoneList = m_pBone->m_pBones;
 		pmBones = m_mUpdateBone;
 
-		if( m_pBone->m_bSendVS )	// 뼈대개수가 MAX_VS_BONE이하라서 한번에 다 전송한다.
+		if( m_pBone->m_bSendVS )	// The bone count is MAX_VS_BONE or less, so everything is sent at once.
 		{
 			int		nMaxBone = m_pBone->m_nMaxBone;
 
 			if( nMaxBone > MAX_VS_BONE )	
 				FLERROR_LOG( PROGRAM_NAME, _T( "overflow bone count - %d" ), nMaxBone );
 
-			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE개 이하	
+			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer
 			{
 				mWorldTranspose = pmBonesInv[i] * pmBones[i];				
-				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// 매트릭스를 돌린다음.
-				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// 상수레지스터에 집어넣음.
+				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// After rotating the matrix.
+				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// Put it into the constant registers.
 			}
 		}
 		D3DXMATRIX	mView, mProj;
@@ -330,7 +330,7 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 	D3DXVECTOR3 vec3LightBackup = D3DXVECTOR3( s_vLight[0], s_vLight[1], s_vLight[2] );
 	D3DXVECTOR4 vec4Diffuse = D3DXVECTOR4( s_fDiffuse[0], s_fDiffuse[1], s_fDiffuse[2], s_fDiffuse[3] );;
 	
-	// 엘리먼트엔 스킨,일반,모핑 심지어는 파티클까지도 포함될수있다.
+	// An element can include skin, normal, morphing, even particles.
 	pElem = &m_Element[0];
 	pObject3D = pElem->m_pObject3D;
 
@@ -341,7 +341,7 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 		m1 = *mWorld;
 
 		if( m_pBone )
-			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// 외장본이 있다면 그것을 넘겨준다.
+			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// If there is an external bone, pass it on.
 		
 		if( m_SparkInfo.m_bUsed )
 		{
@@ -387,15 +387,15 @@ CString CModelObject::GetMotionFileName( const CString& rstrMotion ) const
 	return strBoneFileName;
 }
 
-// OBB와 line의 충돌테스트 
+// Collision test of OBB and line
 // BOOL bNeedCollObject = TRUE
 BOOL CModelObject::TestIntersectionOBB_Line( const Segment3& segment, const CObj* pObj, BOOL bNeedCollObject )
 { 
 	CObject3D *pObject3D = m_Element[0].m_pObject3D;
-	if( pObject3D->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// 충돌메시가 없으면 검사하지 않음.
+	if( pObject3D->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// No check if there is no collision mesh.
 		return FALSE;
-// 충돌 문제 수정
-	// 길드대전장이 너무 예외적인 모양이라 퍼포먼스 측면에서 예외처리함.. 보기 좋지는 않다.. 
+// Collision problem fix
+	// The guild battlefield has such an exceptional shape that it is special-cased for performance.. It does not look nice..
 	char* pString = ((CModelObject *)pObj->m_pModel)->GetObject3D()->m_szFileName;
 	if( strcmp("obj_guildcombatground.o3d", pString) == 0 )
 	{
@@ -437,9 +437,9 @@ BOOL CModelObject::Destroy( int nIdx )
 				SAFE_RELEASE( pElem->m_ppd3d_VB3[i] );
 			pElem->m_pObject3D->SetLOD(0);
 			
-			SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );		// 전체 메모리 풀을 한꺼번에 날림.
+			SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );		// Free the entire memory pool at once.
 		}
-		g_Object3DMng.DeleteObject3D( pElem->m_pObject3D );	// pObject3D가 공유된게 아니면 여기서 날려 버림.
+		g_Object3DMng.DeleteObject3D( pElem->m_pObject3D );	// If pObject3D is not shared, free it here.
 
 		Init( nIdx );
 		return TRUE;
@@ -448,19 +448,19 @@ BOOL CModelObject::Destroy( int nIdx )
 	return FALSE;
 }
 
-// 검광클래스 생성
+// Create sword-trail class
 #ifdef __CLIENT
 void	CModelObject::CreateForce( int nParts )
 {
 
 	if( nParts == PARTS_RWEAPON )
 	{
-		if( m_pForce )	return;		// 이미 할당되어 있으면 다시 할당하지 않음.
+		if( m_pForce )	return;		// If already allocated, do not allocate again.
 		m_pForce = new CSwordForce;
 	} else
 	if( nParts == PARTS_LWEAPON )
 	{
-		if( m_pForce2 )	return;		// 이미 할당되어 있으면 다시 할당하지 않음.
+		if( m_pForce2 )	return;		// If already allocated, do not allocate again.
 		m_pForce2 = new CSwordForce;
 	} else
 	{
@@ -480,7 +480,7 @@ void	CModelObject::TakeOffParts( int nParts )
 		FLERROR_LOG( PROGRAM_NAME, _T( "nParts = %d" ), nParts );
 
 
-	// 파츠를 제거했는데, 아래 부분을 안해주면 old 파츠에서 매모리 릭 발생 - vampyre
+	// The part was removed, but without the code below the old part leaks memory - vampyre
 	O3D_ELEMENT	*pElem;
 	int nIdx = GetPartsIdx(nParts);
 	pElem = GetParts(nParts);
@@ -496,12 +496,12 @@ void	CModelObject::TakeOffParts( int nParts )
 		for( int j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )
 			SAFE_RELEASE( pElem->m_ppd3d_VB3[j] );
 		pElem->m_pObject3D->SetLOD(0);
-		SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );		// 전체 메모리 풀을 한꺼번에 날림.
+		SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );		// Free the entire memory pool at once.
 	}
 
 	if(nIdx != -1)
 	{
-	//sun: 제련 이팩트 향상 버전
+	//sun: refine effect enhanced version
 		if( nParts == PARTS_LWEAPON || nParts == PARTS_RWEAPON )
 		{
 			m_nEffectCount  = 0;
@@ -527,31 +527,31 @@ int		CModelObject::LoadBone( LPCTSTR szFileName )
 	if( m_pBone )
 		FLERROR_LOG( PROGRAM_NAME, _T( "이미 본이 로딩되어 있다. 0x%08x" ), (int)m_pBone );
 
-	// Bone 관리자를 통해 본을 로딩한후 그 포인터를 받아온다.
+	// Load the bone through the Bone manager and get its pointer.
 	m_pBone = g_BonesMng.LoadBone( szFileName );
 
-	// 본을 못읽었다.
+	// Failed to read the bone.
 	if( m_pBone == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 찾을 수 없음" ), szFileName );
 		return FAIL;
 	}
 
-	m_bSkin = TRUE;		// 스키닝 오브젝트라는 플래그
+	m_bSkin = TRUE;		// Flag meaning this is a skinning object
 #ifdef _DEBUG
 	if( m_mUpdateBone )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s 이미 읽었는데 또 읽은것 같다." ), szFileName );
 #endif
 
-	// 오브젝트의 계층구조가 애니메이션되면서 실시간으로 변환되는 매트릭스 배열
-	m_mUpdateBone = new D3DXMATRIX[ m_pBone->m_nMaxBone * 2 ];	// Inv랑 같이 쓰려고 * 2로 잡는다,.
+	// Matrix array transformed in real time as the object's hierarchy is animated
+	m_mUpdateBone = new D3DXMATRIX[ m_pBone->m_nMaxBone * 2 ];	// Allocated as * 2 to be used together with Inv.
 	m_pBaseBoneInv = m_mUpdateBone + m_pBone->m_nMaxBone;
 	
 	int		i;
 	for( i = 0; i < m_pBone->m_nMaxBone; i ++ )
 	{
-		m_mUpdateBone[i] = m_pBone->m_pBones[i].m_mTM;		// 기본셋은 미리 카피해둠.
-		m_pBaseBoneInv[i] = m_pBone->m_pBones[i].m_mInverseTM;	// Inv도 미리 받아둠.
+		m_mUpdateBone[i] = m_pBone->m_pBones[i].m_mTM;		// The base set is copied in advance.
+		m_pBaseBoneInv[i] = m_pBone->m_pBones[i].m_mInverseTM;	// Inv is also received in advance.
 	}
 	return SUCCESS;
 }
@@ -559,50 +559,50 @@ int		CModelObject::LoadBone( LPCTSTR szFileName )
 
 //
 //	LoadMotion
-// 오브젝트를 로딩하지않고도 독립적으로 동작해야한다.
+// Must work independently without loading the object.
 // 
 int		CModelObject::LoadMotion( LPCTSTR szFileName )
 {
 	int		i;
-	// 본이 아직 할당 되어 있지 않으면 애니를 읽을수 없다.
+	// If the bone is not allocated yet, the animation cannot be read.
 	if( m_pBone == NULL )		
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 본을 로딩하지 않고 모션을 읽음" ), szFileName );
 		return FAIL;
 	}
-	m_pMotionOld = m_pMotion;		// 예전 모션받아둠.
+	m_pMotionOld = m_pMotion;		// Keep the previous motion.
 	m_nFrameOld = (int)m_fFrameCurrent;
-	// Motion관리자를 통해 동작을 로딩한후 그 포인터를 받아온다.
+	// Load the motion through the Motion manager and get its pointer.
 	m_pMotion = g_MotionMng.LoadMotion( szFileName );
-	if( m_pMotion == NULL )		// 모션을 못읽었다.
+	if( m_pMotion == NULL )		// Failed to read the motion.
 	{
 		InitAnimate();
 		return FAIL;
 	}
 	if( m_pMotionOld == NULL )
-		m_pMotionOld = m_pMotion;		// 이전프레임이 없으면 현재 프레임을 Old로 쓴다.  NULL이 되는상황이 없게 할것.
+		m_pMotionOld = m_pMotion;		// If there is no previous frame, use the current frame as Old.  Make sure it never becomes NULL.
 
 	InitAnimate();
 
 	m_nFrameMax = m_pMotion->GetMaxFrame();
-	m_fPerSlerp = (float)((int)(m_pMotion->m_fPerSlerp * 1000.0f)) / 1000.0f;		// 소숫점 3째 이하에서 오차가 생길수 있으므로 3째까지 에서 잘라버린다,.
+	m_fPerSlerp = (float)((int)(m_pMotion->m_fPerSlerp * 1000.0f)) / 1000.0f;		// Errors can occur below the 3rd decimal place, so cut it off at the 3rd.
 
-	if( m_pMotionOld->m_nMaxBone != m_pMotion->m_nMaxBone )		// 이전에 읽은 모션의 본개수와 다르면 에러냄.
+	if( m_pMotionOld->m_nMaxBone != m_pMotion->m_nMaxBone )		// Error if different from the bone count of the previously read motion.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s bone count(%d) - old count(%d)" ), szFileName, m_pMotion->m_nMaxBone, m_pMotionOld->m_nMaxBone );
 	}
 
-	// 이미 스킨 오브젝트가 로딩되어 있는 상태면 m_mUpdateBone을 그 오브젝트에 등록시킴.
+	// If a skin object is already loaded, register m_mUpdateBone to that object.
 	for( i = 0; i < MAX_ELEMENT; i ++ )
 	{
 		if( m_Element[i].m_pObject3D )
-			m_Element[i].m_pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// 함수내부에서 스킨인넘만 등록시킨다.
+			m_Element[i].m_pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// Only skin objects are registered inside the function.
 	}
 	return SUCCESS;
 }
 
-// 파츠를 옮김.
-// 왼손에 든걸 오른손에 옮기는등...
+// Move the part.
+// E.g. moving what is held in the left hand to the right hand...
 int	CModelObject::MovePart( int nDstPart, int nSrcPart )
 {
 	O3D_ELEMENT* pDestPart = GetParts( nDstPart );
@@ -611,7 +611,7 @@ int	CModelObject::MovePart( int nDstPart, int nSrcPart )
 	if( !pDestPart && pSrcPart )
 	{
 		LoadElement( pSrcPart->m_pObject3D->m_szFileName, nDstPart );
-		memset( pSrcPart, 0, sizeof(*pSrcPart) );		// 소스측은 클리어.	
+		memset( pSrcPart, 0, sizeof(*pSrcPart) );		// Clear the source side.
 		return 1;
 	}
 
@@ -621,13 +621,13 @@ int	CModelObject::MovePart( int nDstPart, int nSrcPart )
 	if( pDestPart->m_pObject3D )
 		FLERROR_LOG( PROGRAM_NAME, _T( "m_Element[%d].m_pObject3D == 0x%08x" ), nDstPart, (int)pDestPart->m_pObject3D );
 	
-	memcpy( pDestPart, pSrcPart, sizeof(O3D_ELEMENT) );	// 카피하고
-	memset( pSrcPart, 0, sizeof(*pSrcPart) );		// 소스측은 클리어.	
+	memcpy( pDestPart, pSrcPart, sizeof(O3D_ELEMENT) );	// Copy and
+	memset( pSrcPart, 0, sizeof(*pSrcPart) );		// Clear the source side.
 	return 1;
 }
 
 //
-//	오브젝트 로딩.  모션을 읽지 않은 상태에서도 독립적으로 동작한다.
+//	Object loading.  Works independently even when no motion has been read.
 //
 int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 {
@@ -651,8 +651,8 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 #ifdef __CLIENT
 	HRESULT hr;
-	// Object3D관리자를 통해 메쉬를 로딩한 후 그 포인터를 받아온다.
-	if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// 디바이스가 허접하면 에러남김.
+	// Load the mesh through the Object3D manager and get its pointer.
+	if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// If the device is poor, report an error.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s 디바이스실패 %08x" ), szFileName, (int)hr );
 	}
@@ -666,13 +666,13 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 	pObject3D->InitDeviceObjects( m_pd3dDevice );
 
-	// 스킨파츠의 경우 외부본을 읽었는지 검사.
-	if( pObject3D->IsUseExternBone() )		// 외장본을 사용하는 오브젝이다.
+	// For skin parts, check whether the external bone was read.
+	if( pObject3D->IsUseExternBone() )		// This is an object that uses an external bone.
 	{
-		if( m_pBone == NULL )			// 본을 아직 안읽은 상태다...
+		if( m_pBone == NULL )			// The bone has not been read yet...
 		{
 #ifdef __CLIENT
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s : bone not loaded." ), szFileName );		// 본을 로딩하지 않고 메쉬를 읽음
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s : bone not loaded." ), szFileName );		// Read the mesh without loading the bone
 #endif // __CLIENT
 			return FAIL;
 		}
@@ -714,7 +714,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 	m_bCollObj = pObject3D->IsHaveCollObj();
 	if( pObject3D->m_nHavePhysique )	m_bSkin = TRUE;
 
-	if( m_nFrameMax > 0 )	// 이미 모션이나 오브젝을 읽어서 maxframe이 있을때 이번에 읽은 오브젝틔 maxframe하고 비교. 틀리면 에러.
+	if( m_nFrameMax > 0 )	// If maxframe already exists from a previously read motion or object, compare with the maxframe of the object read now. Error if different.
 	{
 		if( pObject3D->GetMaxFrame() )
 			if( m_nFrameMax != pObject3D->GetMaxFrame() )
@@ -722,20 +722,20 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 MaxFrame(%d)과 이전에 읽은 MaxFrame(%d)이 다르다." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
 			}
 	}
-	if( m_nFrameMax == 0 )	// maxframe이 세팅된적이 없을때만 최초 세팅함.
+	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
 		m_nFrameMax = pObject3D->GetMaxFrame();
 
-	// 애니메이션 속도
-	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// 소숫점 3째 이하에서 오차가 생길수 있으므로 3째까지 에서 잘라버린다,.
+	// Animation speed
+	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// Errors can occur below the 3rd decimal place, so cut it off at the 3rd.
 
 
-	// 이미 본이 로딩되어 있는 상태면 m_pUpdateBone을 오브젝트의 외부뼈대로 등록함.
+	// If the bone is already loaded, register m_pUpdateBone as the object's external skeleton.
 	if( m_pBone )
 		pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );
 
-	// 새로 읽은 Mesh의  BB를 기준으로 CModelObject의 BB를 갱신
-	// 이부분계산은 현재 정확하지 않다.  Min,Max모두 Local기준인데다가
-	// 사람이 창을 쥐고 있을경우 창까지 바운딩 박스에 포함되고 있다.
+	// Update the BB of CModelObject based on the BB of the newly read Mesh
+	// This calculation is currently inaccurate.  Min and Max are both local, and
+	// when a person holds a spear, the spear is also included in the bounding box.
 	if( pObject3D->m_vBBMin.x < m_vMin.x )	m_vMin.x = pObject3D->m_vBBMin.x;
 	if( pObject3D->m_vBBMin.y < m_vMin.y )	m_vMin.y = pObject3D->m_vBBMin.y;
 	if( pObject3D->m_vBBMin.z < m_vMin.z )	m_vMin.z = pObject3D->m_vBBMin.z;
@@ -744,11 +744,11 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 	if( pObject3D->m_vBBMax.z > m_vMax.z )	m_vMax.z = pObject3D->m_vBBMax.z;
 	SetBB( m_BB.m_vPos, m_vMin, m_vMax );
 
-	// 읽어온 엘리먼트는 this의 뼈대에 부모지정이 안되어 있게 한다.
-	// 만약 칼을 읽어왔다면 수동으로 SetParent()하도록 한다.
+	// The element read is not assigned a parent in this's skeleton.
+	// If a sword was read, call SetParent() manually.
 	pElem->m_nParentIdx = -1;
 
-	if( pObject3D->m_nHavePhysique )	// 피지크를 가지고 있다면 스킨은 버텍스버퍼를 따로 가짐
+	if( pObject3D->m_nHavePhysique )	// If it has physique, the skin has its own separate vertex buffer
 	{
 		if( pElem->m_ppd3d_VB )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s pElem->m_ppd3d_VB is not NULL" ), szFileName );
@@ -772,7 +772,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 		pElem->m_ppd3d_VBSel = pElem->m_ppd3d_VB1;
 	}
 	
-	pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );		// 이걸 여기서 하면 안되는 이유가 있어서 안한건데 그 이유가 기억이 안난다 -_-;;;
+	pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );		// There was a reason not to do this here, but I cannot remember the reason -_-;;;
 
 	return SUCCESS;
 }
@@ -781,7 +781,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 {
-	//gmpbigsun: 완젼 복제 모델 생성( 독립 텍스쳐 ) .. 급조함.
+	//gmpbigsun: Create a fully cloned model (independent texture) .. hastily made.
 	CObject3D* pObject3D = NULL;
 	O3D_ELEMENT* pElem = NULL;
 
@@ -814,12 +814,12 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 	if( pObject3D->m_nHavePhysique )	
 		m_bSkin = TRUE;
 
-	if( m_nFrameMax == 0 )	// maxframe이 세팅된적이 없을때만 최초 세팅함.
+	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
 		m_nFrameMax = pObject3D->GetMaxFrame();
 
-	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// 소숫점 3째 이하에서 오차가 생길수 있으므로 3째까지 에서 잘라버린다,.
+	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// Errors can occur below the 3rd decimal place, so cut it off at the 3rd.
 
-	if( m_nFrameMax > 0 )	// 이미 모션이나 오브젝을 읽어서 maxframe이 있을때 이번에 읽은 오브젝틔 maxframe하고 비교. 틀리면 에러.
+	if( m_nFrameMax > 0 )	// If maxframe already exists from a previously read motion or object, compare with the maxframe of the object read now. Error if different.
 	{
 		if( pObject3D->GetMaxFrame() )
 			if( m_nFrameMax != pObject3D->GetMaxFrame() )
@@ -827,20 +827,20 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 MaxFrame(%d)과 이전에 읽은 MaxFrame(%d)이 다르다." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
 			}
 	}
-	if( m_nFrameMax == 0 )	// maxframe이 세팅된적이 없을때만 최초 세팅함.
+	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
 		m_nFrameMax = pObject3D->GetMaxFrame();
 
-	// 애니메이션 속도
-	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// 소숫점 3째 이하에서 오차가 생길수 있으므로 3째까지 에서 잘라버린다,.
+	// Animation speed
+	m_fPerSlerp = (float)((int)(pObject3D->m_fPerSlerp * 1000.0f)) / 1000.0f;		// Errors can occur below the 3rd decimal place, so cut it off at the 3rd.
 
 
-	// 이미 본이 로딩되어 있는 상태면 m_pUpdateBone을 오브젝트의 외부뼈대로 등록함.
+	// If the bone is already loaded, register m_pUpdateBone as the object's external skeleton.
 	if( m_pBone )
 		pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );
 
-	// 새로 읽은 Mesh의  BB를 기준으로 CModelObject의 BB를 갱신
-	// 이부분계산은 현재 정확하지 않다.  Min,Max모두 Local기준인데다가
-	// 사람이 창을 쥐고 있을경우 창까지 바운딩 박스에 포함되고 있다.
+	// Update the BB of CModelObject based on the BB of the newly read Mesh
+	// This calculation is currently inaccurate.  Min and Max are both local, and
+	// when a person holds a spear, the spear is also included in the bounding box.
 	if( pObject3D->m_vBBMin.x < m_vMin.x )	m_vMin.x = pObject3D->m_vBBMin.x;
 	if( pObject3D->m_vBBMin.y < m_vMin.y )	m_vMin.y = pObject3D->m_vBBMin.y;
 	if( pObject3D->m_vBBMin.z < m_vMin.z )	m_vMin.z = pObject3D->m_vBBMin.z;
@@ -849,11 +849,11 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 	if( pObject3D->m_vBBMax.z > m_vMax.z )	m_vMax.z = pObject3D->m_vBBMax.z;
 	SetBB( m_BB.m_vPos, m_vMin, m_vMax );
 
-	// 읽어온 엘리먼트는 this의 뼈대에 부모지정이 안되어 있게 한다.
-	// 만약 칼을 읽어왔다면 수동으로 SetParent()하도록 한다.
+	// The element read is not assigned a parent in this's skeleton.
+	// If a sword was read, call SetParent() manually.
 	pElem->m_nParentIdx = -1;
 
-	if( pObject3D->m_nHavePhysique )	// 피지크를 가지고 있다면 스킨은 버텍스버퍼를 따로 가짐
+	if( pObject3D->m_nHavePhysique )	// If it has physique, the skin has its own separate vertex buffer
 	{
 		if( pElem->m_ppd3d_VB )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s pElem->m_ppd3d_VB is not NULL" ), szFileName );
@@ -885,8 +885,8 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 #endif //__CLIENT
 
 // SetParent( PARTS_LWEAPON, BONE_RHAND );
-// nParts의 오브젝트의 부모를 nBoneIdx로 세팅
-// 부모를 바꿀때 쓴다.
+// Set the parent of the nParts object to nBoneIdx
+// Used when changing the parent.
 void	CModelObject::SetParent( int nParts, int nBoneIdx )
 {
 	O3D_ELEMENT	*pElem = GetParts( nParts );
@@ -897,8 +897,8 @@ void	CModelObject::SetParent( int nParts, int nBoneIdx )
 	pElem->m_nParentIdx = nBoneIdx;
 	pElem->m_mLocalTM = pElem->m_pObject3D->GetGMOBJECT()->m_mLocalTM;
 
-	// 만약 본의 개수가 바뀌었다면 BONE_RHAND의 인덱스도 바껴야 한다. 인간형모델은 본 개수를 통일 시켜야 한다.
-	// 본 인덱스를 쉽게 알수 있는 방법은 CModelObject->m_pMotion->m_pBoneInfo[]에 0~32까지를 입력시켜보면서 Bip01 R Hand를 찾는다,
+	// If the bone count changed, the index of BONE_RHAND must change too. Humanoid models must have a unified bone count.
+	// An easy way to find the bone index is to enter 0~32 into CModelObject->m_pMotion->m_pBoneInfo[] and look for Bip01 R Hand,
 	if( nBoneIdx == GetRHandIdx() )	
 		pElem->m_mLocalRH = m_pBone->m_mLocalRH;
 
@@ -913,9 +913,9 @@ void	CModelObject::SetParent( int nParts, int nBoneIdx )
 }
 
 //
-// nParts에 텍스쳐파일 szBitmap을 멀티텍스쳐로 등록
-// 기존 텍스쳐를 파괴할 필요는 없다.
-// 반드시 LoadMesh()이후에 되어야 한다.
+// Register texture file szBitmap as a multi-texture for nParts
+// There is no need to destroy the existing texture.
+// Must be done after LoadMesh().
 //
 #if !defined(__WORLDSERVER)
 void	CModelObject::SetTextureMulti( LPCTSTR szBitmap, int nParts )
@@ -967,15 +967,15 @@ void	CModelObject::ChangeTexture( int nParts, LPCTSTR szSrc, LPCTSTR szDest )
 #ifdef __CLIENT
 //---------------------------------------------------------------------------------------------
 //
-// Render()를 부를때 내부에서 SetTransform()을 해주고 외부에선 매트릭스만 넘기는것을 원칙으로 하자.
-// 넘겨주는 매트릭스는 오브젝트의 원점을 넘겨준다.
-// 가령 인간의 경우는 센터부분이다.
+// As a rule, Render() calls SetTransform() internally and the outside only passes the matrix.
+// The matrix passed in is the origin of the object.
+// For a human, for example, it is the center part.
 //
 FLOAT   g_fDiffuse[4];
 FLOAT   g_fAmbient[4];
 /*
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-만약에 Render했는데 화면에 안나온다!!! 그러면!
+If you Render and nothing shows on screen!!! Then!
 static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 SetTransformView( matView );
@@ -983,8 +983,8 @@ SetTransformProj( matProj );
 SetDiffuse( 1.0, 1.0, 1.0 );
 SetAmbient( 1.0, 1.0, 1.0 );
 
-이걸 렌더 하기전에 불러줬는지 확인해라!!!!!!!!!!!!!!!!!!!!! 크아아악!
-좆도 고생했네!
+Check whether you called these before rendering!!!!!!!!!!!!!!!!!!!!! Aaargh!
+What a damn ordeal!
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
  */
@@ -1003,10 +1003,10 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s : CModelObject::m_nLoop가 지정되지 않았다." ), m_pMotion->m_szName );
 #endif
 
-	if( m_pMotion )		// m_pMotion이 널이라면 m_mUpdateBone도 널이다.
-		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+	if( m_pMotion )		// If m_pMotion is null, m_mUpdateBone is also null.
+		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// If there is a skeleton, animate the skeleton first
 
-	if( m_pBone )		// m_pBone이 있다면 뼈대가 있다는 얘기. VS를 써야 한다.
+	if( m_pBone )		// If m_pBone exists, a skeleton exists. VS must be used.
 	{
 		D3DXMATRIX *pmBones;
 		D3DXMATRIX mWorldTranspose;
@@ -1014,14 +1014,14 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		BONE	*pBoneList = m_pBone->m_pBones;
 		pmBones = m_mUpdateBone;
 
-		if( m_pBone->m_bSendVS )	// 뼈대개수가 MAX_VS_BONE이하라서 한번에 다 전송한다.
+		if( m_pBone->m_bSendVS )	// The bone count is MAX_VS_BONE or less, so everything is sent at once.
 		{
 			int		nMaxBone = m_pBone->m_nMaxBone;
 
 			if( nMaxBone > MAX_VS_BONE )	
 				FLERROR_LOG( PROGRAM_NAME, _T( "overflow bone count - %d" ), nMaxBone );
 
-			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE개 이하	
+			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer
 			{
 				mWorldTranspose = pmBonesInv[i] * pmBones[i];				
 #ifdef	__YENV		
@@ -1029,8 +1029,8 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 				str.Format( "mBoneMatrix[%d]", i );
 				HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &mWorldTranspose );
 #else //__YENV
-				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// 매트릭스를 돌린다음.
-				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// 상수레지스터에 집어넣음.
+				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// After rotating the matrix.
+				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// Put it into the constant registers.
 #endif //__YENV		
 			}
 		}
@@ -1052,19 +1052,19 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 #ifdef __YENV
 		/*
-		// 투영 설정...
+		// Projection setup...
 		g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &mViewProjTranspose );
 		
-		// 라이트 위치 설정
+		// Light position setup
 		D3DXVECTOR4 v;
 		D3DXVECTOR4 vLight_Pos = s_vLight;
 		D3DXMATRIX mLocal;
 		D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );						
-		D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// 로컬좌표로 변환
-		D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// 정규화
-		v.w = -0.6f;														// 환경광의 밝기(Ambint) Def : -0.3f
+		D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// Convert to local coordinates
+		D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// Normalize
+		v.w = -0.6f;														// Ambient light brightness (Ambint) Def : -0.3f
 		
-		// 라이트 방향 설정
+		// Light direction setup
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 		
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
@@ -1086,7 +1086,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 	if( m_nNoEffect == 0 )
 	{
-		// 기본 설정 
+		// Default settings
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
@@ -1097,7 +1097,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		
 	}
 	DWORD dwBlendFactor = m_dwColor | ( m_dwBlendFactor << 24 );
-	// 오브젝트의 반투명 효과 세팅 
+	// Set the object's translucency effect
 	if( m_dwBlendFactor < 255 || m_dwColor )
 	{
 		pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, dwBlendFactor );
@@ -1114,7 +1114,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 	D3DXVECTOR3 vec3LightBackup = D3DXVECTOR3( s_vLight[0], s_vLight[1], s_vLight[2] );
 	D3DXVECTOR4 vec4Diffuse = D3DXVECTOR4( s_fDiffuse[0], s_fDiffuse[1], s_fDiffuse[2], s_fDiffuse[3] );;
 	
-	// 엘리먼트엔 스킨,일반,모핑 심지어는 파티클까지도 포함될수있다.
+	// An element can include skin, normal, morphing, even particles.
 	for( i = 0; i < MAX_ELEMENT; i ++ )
 	{
 		pElem = &m_Element[i];		
@@ -1128,11 +1128,11 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 		pObject3D->m_nNoTexture = 0; // m_nNoTexture;
 		pObject3D->m_nNoEffect = m_nNoEffect;
-		// 뼈대에 링크되어 있다.
-		if( pElem->m_nParentIdx != -1 )		// 본의 인덱스를 뜻한다.
+		// Linked to the skeleton.
+		if( pElem->m_nParentIdx != -1 )		// Means the bone index.
 		{
-			// 만약 본의 개수가 바뀌었다면 ParentIdx도 틀려졌기 때문에 바꿔줘야 한다.
-			m1 = m_mUpdateBone[ pElem->m_nParentIdx ] * *mWorld;		// 뼈대에 링크되어 있다면 뼈대위치가 센터가 된다.
+			// If the bone count changed, ParentIdx is also different and must be changed.
+			m1 = m_mUpdateBone[ pElem->m_nParentIdx ] * *mWorld;		// If linked to the skeleton, the bone position becomes the center.
 			if( pElem->m_nParentIdx == GetRHandIdx() )
 				m1 = pElem->m_mLocalRH * m1;
 			else if( pElem->m_nParentIdx == GetLHandIdx() )
@@ -1183,11 +1183,11 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		} else
 		if( pElem->m_nPartsIdx == PARTS_CLOAK )
 		{
-			g_ModelGlobal.SetTexture( m_pCloakTexture );		// 외부지정 망토텍스쳐가 있다면.
+			g_ModelGlobal.SetTexture( m_pCloakTexture );		// If there is an externally specified cloak texture.
 		}
 
 		if( m_pBone )
-			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// 외장본이 있다면 그것을 넘겨준다.
+			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// If there is an external bone, pass it on.
 		
 		if( m_SparkInfo.m_bUsed )
 		{
@@ -1224,7 +1224,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 	RenderAttachModel(pd3dDevice, mWorld);
 #endif //__ATTACH_MODEL
 
-	// 상태 해제
+	// Release state
 	if( m_dwBlendFactor < 255 || m_dwColor )
 	{
 		if( m_nNoEffect == 0 )
@@ -1246,7 +1246,7 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 {
 
 #ifdef _DEBUG
-//	RenderItemEffect_TEST( mWorld );		//해당기능이 개발완료되어 주석처리함, 테스트를 위해 코드는 살려둠
+//	RenderItemEffect_TEST( mWorld );		//Commented out because the feature is finished; code kept for testing
 #endif
 
 #ifdef __SFX_OPT
@@ -1258,7 +1258,7 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 	BOOL bYoYoAttakLEquip = FALSE;	//sun: 10, __CSC_ENCHANT_EFFECT_2
 	if( m_nNoEffect == 0 )
 	{
-		// 검광 렌더.
+		// Render sword trail.
 		if( m_pForce && m_pForce->m_nMaxSpline > 0 )	m_pForce->Draw( pd3dDevice, mWorld );
 		if( m_pForce2 && m_pForce2->m_nMaxSpline > 0 )	m_pForce2->Draw( pd3dDevice, mWorld );
 
@@ -1270,13 +1270,13 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 			pElem = GetParts( PARTS_RWEAPON );
 
 #ifdef __SFX_OPT
-			if( g_Option.m_nSfxLevel > 0 && pElem && (pElem->m_nEffect & XE_HIDE) == 0 )			// 하이드가 아닐때만 출력해야함
+			if( g_Option.m_nSfxLevel > 0 && pElem && (pElem->m_nEffect & XE_HIDE) == 0 )			// Must output only when not hidden
 #else //__SFX_OPT
-			if( pElem && (pElem->m_nEffect & XE_HIDE) == 0 )			// 하이드가 아닐때만 출력해야함
+			if( pElem && (pElem->m_nEffect & XE_HIDE) == 0 )			// Must output only when not hidden
 #endif //__SFX_OPT
 			{
-				nEffect = pElem->m_nEffect & 0x00FFFFFF;	// 하위 24비트, 속성의 종류
-				nLevel = (pElem->m_nEffect >> 24);			// 상위 8비트, 일반속성 레벨
+				nEffect = pElem->m_nEffect & 0x00FFFFFF;	// Lower 24 bits, attribute type
+				nLevel = (pElem->m_nEffect >> 24);			// Upper 8 bits, normal attribute level
 				if( nEffect & XE_ITEM_FIRE )
 				{
 					CreateParticleAndRender( PARTS_RWEAPON, mWorld, PE_FIRE, nLevel, nLevel2, dwItemKind3, nType );
@@ -1342,34 +1342,34 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 
 			if( dwItemKind3 != IK3_YOYO )
 				pElem = GetParts( PARTS_LWEAPON );
-			else //요요 일 경우 기본적으로 오른쪽 파츠에 정보를 사용 단 공격시는 다르게 설정
+			else //For a yoyo, the right part's info is used by default, but set differently when attacking
 			{				
 				O3D_ELEMENT	*pRweaponElem = GetParts( PARTS_RWEAPON );
 				O3D_ELEMENT	*pLweaponElem = GetParts( PARTS_LWEAPON );
-				if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) == 0 ) && //양쪽에 다 착용하고 있을 경우
+				if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) == 0 ) && //When equipped on both sides
 					(pLweaponElem && (pLweaponElem->m_nEffect & XE_HIDE) == 0 ) )
 					pElem = GetParts( PARTS_RWEAPON );
-				else if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) == 0 ) && //오른쪽만 착용하고 있을 경우
+				else if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) == 0 ) && //When equipped on the right side only
 					(pLweaponElem && (pLweaponElem->m_nEffect & XE_HIDE) != 0 ) )
 					pElem = GetParts( PARTS_LWEAPON );
-				else if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) != 0 ) && //왼쪽만 착용하고 있을 경우
+				else if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) != 0 ) && //When equipped on the left side only
 					(pLweaponElem && (pLweaponElem->m_nEffect & XE_HIDE) == 0 ) )
 				{
 					pElem = GetParts( PARTS_RWEAPON );
-					bYoYoAttakLEquip = TRUE; //정보는 오른쪽 파츠를 참고하되 아래 XE_HIDE를 패스하기 위해 임시로 사용
+					bYoYoAttakLEquip = TRUE; //Refer to the right part for the info, but temporarily used to pass XE_HIDE below
 				}
 			}
 #ifdef __SFX_OPT
-			if( g_Option.m_nSfxLevel > 0 && pElem && (bYoYoAttakLEquip || (pElem->m_nEffect & XE_HIDE) == 0) )			// 하이드가 아닐때만 출력해야함
+			if( g_Option.m_nSfxLevel > 0 && pElem && (bYoYoAttakLEquip || (pElem->m_nEffect & XE_HIDE) == 0) )			// Must output only when not hidden
 #else //__SFX_OPT
-			if( pElem && (bYoYoAttakLEquip || (pElem->m_nEffect & XE_HIDE) == 0) )			// 하이드가 아닐때만 출력해야함
+			if( pElem && (bYoYoAttakLEquip || (pElem->m_nEffect & XE_HIDE) == 0) )			// Must output only when not hidden
 #endif //__SFX_OPT
 			{
-				nEffect = pElem->m_nEffect & 0x00FFFFFF;	// 하위 24비트
-				nLevel = (pElem->m_nEffect >> 24);			// 상위 8비트
+				nEffect = pElem->m_nEffect & 0x00FFFFFF;	// Lower 24 bits
+				nLevel = (pElem->m_nEffect >> 24);			// Upper 8 bits
 				
 			//sun: 10, __CSC_ENCHANT_EFFECT_2
-				if( dwItemKind3 != IK3_YOYO ) //요요는 레벨 일치 시켜 줘야 이펙트가 동일하게 나옴.
+				if( dwItemKind3 != IK3_YOYO ) //Yoyo levels must match for the effect to look the same.
 					nLevel2 = nLevelL;
 		
 				if( nEffect & XE_ITEM_FIRE )
@@ -1440,7 +1440,7 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 		for( i = 0; i < MAX_ELEMENT; i ++ )
 		{
 			pElem = &m_Element[i];
-			pElem->m_nEffect = 0;		// 쓰고나면 초기화 해주자
+			pElem->m_nEffect = 0;		// Reset it after use
 		}
 	}
 }
@@ -1471,7 +1471,7 @@ HRESULT CModelObject::RestoreDeviceObjects()
 		pObject3D = pElem->m_pObject3D;
 		if( pObject3D )
 		{
-			// pElem이 스킨일땐 m_ppd3d_VB[]에 버텍스버퍼가 담겨서 돌아온다.
+			// When pElem is a skin, the vertex buffers come back in m_ppd3d_VB[].
 			pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );
 		}
 	}
@@ -1481,7 +1481,7 @@ HRESULT CModelObject::RestoreDeviceObjects()
 	if( m_pPartsEffect2 )
 		m_pPartsEffect2->RestoreDeviceObjects( m_pd3dDevice );
 
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 	if( m_pPartsEffect1_Detail )
 		m_pPartsEffect1_Detail->RestoreDeviceObjects( m_pd3dDevice );
 	if( m_pPartsEffect2_Detail )
@@ -1502,7 +1502,7 @@ HRESULT CModelObject::InvalidateDeviceObjects()
 	if( m_pPartsEffect2 )
 		m_pPartsEffect2->InvalidateDeviceObjects( m_pd3dDevice );
 
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 	if( m_pPartsEffect1_Detail )
 		m_pPartsEffect1_Detail->InvalidateDeviceObjects( m_pd3dDevice );
 	if( m_pPartsEffect2_Detail )
@@ -1534,7 +1534,7 @@ HRESULT CModelObject::DeleteDeviceObjects()
 				for( j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )
 					SAFE_RELEASE( pElem->m_ppd3d_VB3[j] );
 				pElem->m_pObject3D->SetLOD(0);
-	//				SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );	// 여기서 이걸 삭제하면 안된다. device 자원만 삭제.
+	//				SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );	// Must not delete this here. Only delete device resources.
 			}
 //			pObject3D->DeleteDeviceObjects();
 		}
@@ -1554,7 +1554,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 #endif
 
 #ifdef __CLIENT
-	if( m_pMotion )		// CModel::FrameMove에서 프레임이 증가되기전에 검사해봐야 한다.
+	if( m_pMotion )		// Must be checked in CModel::FrameMove before the frame advances.
 	{
 //sun: 9, //__AI_0509
 		MOTION_ATTR* pAttr	= IsAttrSound();
@@ -1656,7 +1656,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 			m_pForce->m_nMaxDraw += (int)((MAX_SF_SLERP*2+2) /** fSpeed*/);
 			if( m_pForce->m_nMaxDraw > m_pForce->m_nMaxSpline )
 			{
-				if( m_nLoop & ANILOOP_LOOP )	// 루핑되는 애니일경우는 첨부터 다시 그린다.
+				if( m_nLoop & ANILOOP_LOOP )	// For a looping animation, redraw from the beginning.
 					m_pForce->m_nMaxDraw = 0;
 				else
 					m_pForce->m_nMaxDraw = m_pForce->m_nMaxSpline;
@@ -1674,7 +1674,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 			m_pForce2->m_nMaxDraw += (int)((MAX_SF_SLERP*2+2) /** fSpeed*/);
 			if( m_pForce2->m_nMaxDraw > m_pForce2->m_nMaxSpline )
 			{
-				if( m_nLoop & ANILOOP_LOOP )	// 루핑되는 애니일경우는 첨부터 다시 그린다.
+				if( m_nLoop & ANILOOP_LOOP )	// For a looping animation, redraw from the beginning.
 					m_pForce2->m_nMaxDraw = 0;
 				else
 					m_pForce2->m_nMaxDraw = m_pForce2->m_nMaxSpline;
@@ -1688,7 +1688,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 	if( m_bMotionBlending )
 	{
 		m_fBlendWeight += 0.05f;
-		if( m_fBlendWeight >= 1.0f )		// 블렌딩이 1.0까지 다 진행됐으면 블렌딩 해제
+		if( m_fBlendWeight >= 1.0f )		// When blending has progressed all the way to 1.0, release blending
 			SetMotionBlending( FALSE );
 	}
 
@@ -1700,8 +1700,8 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 }
 
 //
-//	검광을 생성
-//	m_pMotion의 첫프레임~마지막프레임까지의 검광을 생성한다.
+//	Create sword trail
+//	Creates the sword trail from the first frame to the last frame of m_pMotion.
 #ifdef __CLIENT
 void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWORD dwColor, float fSpeed )
 {
@@ -1709,7 +1709,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	D3DXVECTOR3		v1( 0.0f, 0.0f, 0.0f ),
 					v2( 0.0f, 0.0f, 0.0f );
 
-	O3D_ELEMENT*	pElem = GetParts( nParts );		// 오른손 무기의 포인터
+	O3D_ELEMENT*	pElem = GetParts( nParts );		// Pointer to right-hand weapon
 	
 	if( NULL == pElem )
 		return ;
@@ -1725,14 +1725,14 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	
 		return;
 
-	// FrameCurrent를 0으로
+	// Set FrameCurrent to 0
 	m_fFrameCurrent =	0.0f;
 	m_nPause =			0;
 	m_bEndFrame =		FALSE;
 	int nLoop =			m_nLoop;
 	m_nLoop =			ANILOOP_1PLAY;
 	
-	CreateForce( nParts );	// 검광 오브젝트 생성
+	CreateForce( nParts );	// Create sword-trail object
 	CSwordForce* pForce = NULL;
 
 	if( nParts == PARTS_RWEAPON )
@@ -1761,12 +1761,12 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	while(1)
 	{
 		if( m_pMotion )
-			m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+			m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// If there is a skeleton, animate the skeleton first
 
-		// 무기 WorldTM = 무기LocalTM X 무기부모WorldTM  
+		// Weapon WorldTM = weapon LocalTM X weapon parent WorldTM
 		D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 		
-		// 칼끝 버텍스의 월드 좌표 계산
+		// Calculate world coordinates of the blade-tip vertex
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce1), &m1 );
 		D3DXVec3TransformCoord( &v2, &(pElem->m_pObject3D->m_vForce2), &m1 );
 		pForce->Add( v1, v2 );
@@ -1778,7 +1778,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 			break;
 	}
 
-	pForce->MakeSpline();		// 스플라인 생성
+	pForce->MakeSpline();		// Create spline
 	
 	// rewind
 	m_fFrameCurrent = 0.0f;
@@ -1799,7 +1799,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	int nEffLevel_2 = 0;
 	DWORD dwSfx_2 = 0;
 
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, refine expansion (element, normal)
 	if( nLevel2 >= 10 )
 		nLevel2 = 10;
 
@@ -1814,7 +1814,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	if(nType == PE_GEN && (nEffLevel_2 == 0 && nLevel < 6)) return;
 	if(nType <= PE_EARTH && (nEffLevel_2 == 0 && nLevel < 6)) return; 
 	
-	O3D_ELEMENT		*pElem = GetParts( nParts );		// 오른손 무기의 포인터
+	O3D_ELEMENT		*pElem = GetParts( nParts );		// Pointer to right-hand weapon
 
 	if( !pElem )
 		return;
@@ -1824,7 +1824,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
 
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 	BOOL IsSecondLine = FALSE;
 	D3DXVECTOR3 v2_1( 0.0F, 0.0F, 0.0F );
 	D3DXVECTOR3 v2_2( 0.0F, 0.0F, 0.0F );
@@ -1846,7 +1846,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	D3DXVECTOR3 v2( 0.0F, 0.0F, 0.0F );
 	D3DXVECTOR3 v3( 0.0F, 0.0F, 0.0F );
 
-	float		fTemp = 0.0f;		//sun:13, 제련 확장(속성, 일반)
+	float		fTemp = 0.0f;		//sun:13, refine expansion (element, normal)
 
 	D3DXMATRIX *pmLocal = NULL;
 	if( pElem->m_nParentIdx == GetRHandIdx() )
@@ -1865,7 +1865,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	v1 = pElem->m_pObject3D->m_vForce1;
 	v2 = pElem->m_pObject3D->m_vForce2;
 	
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 	D3DXVECTOR3 vScale( 0.0F, 0.0F, 0.0F );
 	int nEffCount = MAX_PARTS_FIRE;
 #ifdef __SFX_OPT
@@ -1894,7 +1894,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 		fTemp = (FLOAT)m_nEffectCount / (FLOAT)nEffCount;
 
 		D3DXVec3Lerp( &v3, &v1, &v2, fTemp );
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 		if(IsSecondLine)
 			D3DXVec3Lerp( &v2_3, &v2_1, &v2_2, fTemp );
 
@@ -1923,16 +1923,16 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	
 	if( nParts == PARTS_LWEAPON )
 	{
-		if( m_pPartsEffect2 && m_pPartsEffect2->m_nType != nType )	// 이펙트가 이미 지정되어 있고  같은게 아니라면
-			SAFE_DELETE( m_pPartsEffect2 );							// 이펙트 삭제하고 다시 할당.
+		if( m_pPartsEffect2 && m_pPartsEffect2->m_nType != nType )	// If an effect is already assigned and it is not the same
+			SAFE_DELETE( m_pPartsEffect2 );							// Delete the effect and reallocate.
 		if( m_pPartsEffect2 == NULL )
 			m_pPartsEffect2 = new CPartsFire( nType );
 		
 		pFire = (CPartsFire *)m_pPartsEffect2;
 	} else
 	{
-		if( m_pPartsEffect && m_pPartsEffect->m_nType != nType )	// 이펙트가 이미 지정되어 있고  같은게 아니라면
-			SAFE_DELETE( m_pPartsEffect );							// 이펙트 삭제하고 다시 할당.
+		if( m_pPartsEffect && m_pPartsEffect->m_nType != nType )	// If an effect is already assigned and it is not the same
+			SAFE_DELETE( m_pPartsEffect );							// Delete the effect and reallocate.
 		if( m_pPartsEffect == NULL )
 			m_pPartsEffect = new CPartsFire( nType );
 		
@@ -1945,14 +1945,14 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 		DWORD dwSfx = 0;
 		switch( nType )
 		{
-	//sun: 제련 이팩트 향상 버전
+	//sun: refine effect enhanced version
 			case PE_FIRE_AL : dwSfx = XI_INDEX( 1803, XI_NAT_FIRE01_ADV_AL ); break;
-			case PE_ELEC_AL : dwSfx = XI_INDEX( 1843, XI_NAT_ELEC01_ADV_AL ); break;	// 이경우 발생함...향상버전에서는
+			case PE_ELEC_AL : dwSfx = XI_INDEX( 1843, XI_NAT_ELEC01_ADV_AL ); break;	// This case occurs...in the enhanced version
 			case PE_WATER_AL: dwSfx = XI_INDEX( 1813, XI_NAT_WATER01_ADV_AL ); break;
 			case PE_WIND_AL : dwSfx = XI_INDEX( 1823, XI_NAT_WIND01_ADV_AL ); break;
 			case PE_EARTH_AL: dwSfx = XI_INDEX( 1833, XI_NAT_EARTH01_ADV_AL ); break;
 			case PE_FIRE : dwSfx = XI_INDEX( 1753, XI_NAT_FIRE01_ADV ); break;
-			case PE_ELEC : dwSfx = XI_INDEX( 1793, XI_NAT_ELEC01_ADV ); break;		// 이경우 발생함...향상버전에서는
+			case PE_ELEC : dwSfx = XI_INDEX( 1793, XI_NAT_ELEC01_ADV ); break;		// This case occurs...in the enhanced version
 			case PE_WATER: dwSfx = XI_INDEX( 1763, XI_NAT_WATER01_ADV ); break;
 			case PE_WIND : dwSfx = XI_INDEX( 1773, XI_NAT_WIND01_ADV ); break;
 			case PE_EARTH: dwSfx = XI_INDEX( 1783, XI_NAT_EARTH01_ADV ); break;
@@ -1961,7 +1961,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 			default: dwSfx = XI_INDEX( 1753, XI_NAT_FIRE01_ADV );
 		}
 
-	//sun: 제련 이팩트 향상 버전
+	//sun: refine effect enhanced version
 		if(nLevel > 0)
 		{
 			switch( nType )
@@ -1990,7 +1990,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 
 		dwSfx += (nLevel2-1);
 
-//sun: 제련 이팩트 향상 버전
+//sun: refine effect enhanced version
 //sun: 10, __CSC_ENCHANT_EFFECT_2
 		switch(nType)
 		{
@@ -2018,24 +2018,24 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 
 //sun: 10, __CSC_ENCHANT_EFFECT_2
 		if(nLevel > 0)
-			pFire->Create( m_pd3dDevice, v3, dwSfx, vScale * fScalLevel );	// 해당 sfx로 파티클 생성시킴.
+			pFire->Create( m_pd3dDevice, v3, dwSfx, vScale * fScalLevel );	// Create a particle with the corresponding sfx.
 
 		if(nEffLevel_2 > 0 && (nType == PE_FIRE || nType == PE_WATER || nType == PE_WIND || nType == PE_EARTH
 			|| nType == PE_FIRE_AL || nType == PE_WATER_AL || nType == PE_WIND_AL || nType == PE_EARTH_AL)
 			&& (fTemp > 0.1f && fTemp < 0.93f))
-			pFire->Create( m_pd3dDevice, v3, dwSfx_2 );	// 해당 sfx로 파티클 생성시킴.
+			pFire->Create( m_pd3dDevice, v3, dwSfx_2 );	// Create a particle with the corresponding sfx.
 	
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 		if(IsSecondLine)
 		{
 //sun: 10, __CSC_ENCHANT_EFFECT_2
 			if(nLevel > 0)
-				pFire->Create( m_pd3dDevice, v2_3, dwSfx, vScale * fScalLevel );	// 해당 sfx로 파티클 생성시킴.
+				pFire->Create( m_pd3dDevice, v2_3, dwSfx, vScale * fScalLevel );	// Create a particle with the corresponding sfx.
 //sun: 10, __CSC_ENCHANT_EFFECT_2
 		if(nEffLevel_2 > 0 && (nType == PE_FIRE || nType == PE_WATER || nType == PE_WIND || nType == PE_EARTH
 			|| nType == PE_FIRE_AL || nType == PE_WATER_AL || nType == PE_WIND_AL || nType == PE_EARTH_AL)
 			&& (fTemp > 0.1f && fTemp < 0.93f))
-				pFire->Create( m_pd3dDevice, v2_3, dwSfx_2 );	// 해당 sfx로 파티클 생성시킴.
+				pFire->Create( m_pd3dDevice, v2_3, dwSfx_2 );	// Create a particle with the corresponding sfx.
 		}
 
 	}
@@ -2077,7 +2077,7 @@ int	CModelObject::GetParticleIndex( int nParts, int nAttr )
 //--------------------------------------------------------------------------------------------------
 DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int nType )
 {
-	// define key문자열을 만들어서 value값을 찾아서 리턴
+	// Build a define key string, find the value, and return it
 	int nSfx = 0;
 
 	CString strTemp("XI_WEA_");
@@ -2127,13 +2127,13 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 		return 0;
 	}
 
-	//양손무기 합성의 경우 "_TH"
+	//For two-handed weapon synthesis, "_TH"
 	if( nType & IET_COMPOSE_TWOHAND )
 		strTemp += "_TH";
 
 	int nEffectLevel = GetEffectLevelByOrgLevel( nAttr, nLevel );
 
-	//0은 이펙트 없음 
+	//0 means no effect
 	if( nEffectLevel <= 0 )
 		return 0;
 
@@ -2143,8 +2143,8 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 
 	BOOL bFind = CScript::LookupDefine( strTemp.GetString(), nSfx );
 	
-	//gmpbigsun( 20120227 ) : log제거됨.
-	//못찾은 경우! write a log
+	//gmpbigsun( 20120227 ) : log removed.
+	//If not found! write a log
 	//if( FALSE == bFind )
 	//	FLERROR_LOG( PROGRAM_NAME, _T( "nAttr%d, nLevel%d, ik3_kind%d" ), nAttr, nLevel, ik3_kind ) ;
 
@@ -2154,12 +2154,12 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 //--------------------------------------------------------------------------------------------------
 int	CModelObject::GetEffectLevelByOrgLevel( int nAttr, int nLevel )
 {
-	//속성값과 레벨값을 토대로 보여줘야할 이펙트 레벨을 리턴
+	//Returns the effect level to show based on the attribute value and level value
 
 	int nEffectLevel = 0;
 	if( nAttr == PE_GEN || nAttr == PE_GEN_AL )
 	{
-		//일반 제련의 경우  max = 10 ( 3, 5, 7, 9, 10 )
+		//For normal refine, max = 10 ( 3, 5, 7, 9, 10 )
 		if( nLevel < 3 )
 			nEffectLevel = 0;
 		else if( nLevel < 5 )
@@ -2181,7 +2181,7 @@ int	CModelObject::GetEffectLevelByOrgLevel( int nAttr, int nLevel )
 	}
 	else 
 	{
-		//속성 및 바루나 일반 제련의 경우 max = 20 ( 3, 7, 11, 16, 20 )
+		//For element and Baruna normal refine, max = 20 ( 3, 7, 11, 16, 20 )
 		if( nLevel < 3 )
 			nEffectLevel = 0;
 		else if( nLevel < 7 )
@@ -2208,8 +2208,8 @@ int	CModelObject::GetEffectLevelByOrgLevel( int nAttr, int nLevel )
 //--------------------------------------------------------------------------------------------------
 void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorld, int nAttr, int nLevel, int nLevel2, DWORD ik3_kind, int nType )
 {
-	//구함수와 신함수 분리
-	//구함수의 특징은 nLevel, nLevel2에 해당하는 이펙트를 동시에 모두 생성하므로, 신함수 역시 동일하게 작동하게 한다.
+	//Old function and new function separated
+	//The old function creates the effects for both nLevel and nLevel2 at the same time, so make the new function work the same way.
 	switch( _GetContentState( CT_NEW_ENCHANTEFFECT ) )
 	{
 	case CS_VER1 : 
@@ -2218,7 +2218,7 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 
 	case CS_VER2:
 
-		//콜렉터도 업글이 되면 이펙트가 붇었나봄, 허나 최신버젼엔 콜렉터 이펙트 없음.
+		//It seems the collector also got effects attached when upgraded, but the latest version has no collector effect.
 		if( IK3_COLLECTER == ik3_kind )
 			break;
 
@@ -2232,7 +2232,7 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 		}
 
 		//2nd
-		//속성제련관련, nType은 현재 양손무기합성여부만 지원하므로 속성제련 sfx생성에만 인자 추가함.
+		//Element refine related; nType currently only supports two-handed weapon synthesis, so the argument was added only for element refine sfx creation.
 		if( nLevel2 > 0 )
 			CreateParticle_New( nParts, pmWorld, nAttr, nLevel2, ik3_kind, nType );
 
@@ -2249,11 +2249,11 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 //--------------------------------------------------------------------------------------------------
 void CModelObject::CreateParticle_New( int nParts, const D3DXMATRIX *pmWorld, int nAttr, int nLevel, DWORD ik3_kind, int nType )
 {
-	// nParts : PARTS_로 명명되는 부위
-	// nAttr : 일반, 속성의 타입
-	// nLevel : 일반제련의 레벨
-	// nLevel2 : 속성제련의 레벨
-	// ik3_kind : IK3타입
+	// nParts : part named PARTS_
+	// nAttr : type of normal or element
+	// nLevel : level of normal refine
+	// nLevel2 : level of element refine
+	// ik3_kind : IK3 type
 
 	CPartsWeaponEffect* pEffect = NULL;
 
@@ -2279,7 +2279,7 @@ CPartsWeaponEffect*	CModelObject::CreateParticle_Internal( int nParts, int nAttr
 	BOOL bOK = TRUE;
 	if( m_pPartsEffectNew[ nIndex ] )
 	{
-		//같은녀석은 패스
+		//Skip identical ones
 		CPartsWeaponEffect* pEffect = m_pPartsEffectNew[ nIndex ];
 		if( pEffect->m_nLevel == nLevel && pEffect->m_nType == nAttr && pEffect->m_dwIK3 == ik3_kind && pEffect->m_nTypeEX == nType )	
 			bOK = FALSE;
@@ -2292,13 +2292,13 @@ CPartsWeaponEffect*	CModelObject::CreateParticle_Internal( int nParts, int nAttr
 		BOOL bRst = FALSE;
 		if( filenameSFX != NULL )
 		{
-			//파일이름으로 직접 생성 ( test )
+			//Create directly by file name ( test )
 			m_pPartsEffectNew[ nIndex ] = new CPartsWeaponEffect;
 			bRst = m_pPartsEffectNew[ nIndex ]->Create( D3DDEVICE, D3DXVECTOR3( .0f, .0f, .0f ), filenameSFX, D3DXVECTOR3( 1.0f, 1.0f, 1.0f ) );
 		}
 		else 
 		{
-			//속성, 레벨, 아이템 종류에 따라 sfx id를 얻어서 생성
+			//Get the sfx id by attribute, level, and item kind and create it
 			DWORD dwSfx = GetSfxIDByAttr( nAttr, nLevel, ik3_kind, nType );
 			if( dwSfx > 0 )
 			{
@@ -2333,8 +2333,8 @@ void CModelObject::RenderParticle_New( CPartsWeaponEffect* pEffect, int nParts, 
 	if( !pElem )
 		return;
 
-	//흠 파츠는 오른손으로 지정되어 있지만 실제 모델은 왼손에 착용한경우에 문제가 있따. 
-	//실제 착용이 LHAND임에도 RWEAPON으로 해놓고 내부적으로 왼쪽손에 붙이도록 하드코딩 되어있따. -_-fuck
+	//Hmm, the part is set to the right hand but there is a problem when the actual model is worn in the left hand.
+	//Even though it is actually worn in LHAND, it is set as RWEAPON and hardcoded internally to attach to the left hand. -_-fuck
 	if( ik3_kind == IK3_BOW )
 		nParts = PARTS_LWEAPON;
 
@@ -2349,12 +2349,12 @@ void CModelObject::RenderParticle_New( CPartsWeaponEffect* pEffect, int nParts, 
 	D3DXMATRIX m1;
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 
-	//최종 matrix
+	//Final matrix
 	D3DXMATRIX mRst;
 	D3DXMatrixMultiply( &mRst, &m1, pmWorld );
 
-	//무기로컬 0,0,0 의 월드좌표
-	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );				//모든 무기의 원점( 0, 0, 0 )에 붙이기로 함
+	//World coordinates of weapon-local 0,0,0
+	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );				//Decided to attach to the origin ( 0, 0, 0 ) of every weapon
 	D3DXVec3TransformCoord( &vPos, &vPos, &mRst );
 
 	pEffect->Render( m_pd3dDevice, vPos, &mRst );
@@ -2370,10 +2370,10 @@ void CModelObject::RenderItemEffect_TEST( const D3DXMATRIX* pmWorld )
 	if( !pElem )
 		return;
 
-	//오른손 지역 matrix
+	//Right-hand local matrix
 	D3DXMATRIX* pmLocal = &pElem->m_mLocalRH;
 
-	//오른손 부모의 matrix와 multiply
+	//Multiply with the right-hand parent's matrix
 	D3DXMATRIX m1;
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 
@@ -2381,12 +2381,12 @@ void CModelObject::RenderItemEffect_TEST( const D3DXMATRIX* pmWorld )
 //	D3DXMatrixRotationY( &matRot, D3DXToRadian( 90 ) );
 //	m1 = m1 * matRot;
 
-	//최종 matrix
+	//Final matrix
 	D3DXMATRIX mRst;
 	D3DXMatrixMultiply( &mRst, &m1, pmWorld );
 
-	//무기로컬 0,0,0 의 월드좌표
-	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );				//모든 무기의 원점( 0, 0, 0 )에 붙이기로 함
+	//World coordinates of weapon-local 0,0,0
+	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );				//Decided to attach to the origin ( 0, 0, 0 ) of every weapon
 	D3DXVec3TransformCoord( &vPos, &vPos, &mRst );
 
 	if( m_pPartsEffectNew_Debug[0] )
@@ -2406,7 +2406,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	if( _GetContentState( CT_NEW_ENCHANTEFFECT ) == CS_VER2 )
 		return;
 
-	if( nLevel >= 10 )		nLevel = 5;		//sun:13, 제련 확장(속성, 일반)
+	if( nLevel >= 10 )		nLevel = 5;		//sun:13, refine expansion (element, normal)
 	else if( nLevel == 9 )	nLevel = 4;
 	else if( nLevel == 8 )	nLevel = 3;
 	else if( nLevel == 7 )	nLevel = 2;
@@ -2417,7 +2417,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	if(nLevel <= 0 || nLevel > 5)
 		return;
 
-	O3D_ELEMENT		*pElem = GetParts( nParts );		// 오른손 무기의 포인터
+	O3D_ELEMENT		*pElem = GetParts( nParts );		// Pointer to right-hand weapon
 
 	if( !pElem )
 		return;
@@ -2427,7 +2427,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
 
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 	BOOL IsSecondLine = FALSE;
 	D3DXVECTOR3 v2_1, v2_2;
 	if( pElem->m_pObject3D->m_vForce3.x != 0 && pElem->m_pObject3D->m_vForce4.x != 0 )
@@ -2455,7 +2455,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	m2 = m1 * *pmWorld;
 
-	v1 = pElem->m_pObject3D->m_vForce1;		// 로컬로 건네주고
+	v1 = pElem->m_pObject3D->m_vForce1;		// Pass it as local
 	v2 = pElem->m_pObject3D->m_vForce2;
 
 	CPartsBeam *pBeam;
@@ -2484,7 +2484,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	}
 	
 	pBeam->Render( m_pd3dDevice, &m2, g_ModelGlobal.m_vCameraPos, g_ModelGlobal.m_vCameraForward, v1, v2, nLevel );
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword-trail feature)
 	if(IsSecondLine)
 		pBeam->Render( m_pd3dDevice, &m2, g_ModelGlobal.m_vCameraPos, g_ModelGlobal.m_vCameraForward, v2_1, v2_2, nLevel );
 }
@@ -2506,7 +2506,7 @@ void	CModelObject::SetMotionBlending( BOOL bFlag )
 void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D3DXMATRIX &mWorld )
 {
 	D3DXMATRIX *pmLocal;
-	O3D_ELEMENT		*pElem = GetParts( nParts );		// 오른손 무기의 포인터
+	O3D_ELEMENT		*pElem = GetParts( nParts );		// Pointer to right-hand weapon
 	D3DXMATRIX	m1;
 	D3DXVECTOR3		v1;
 
@@ -2525,12 +2525,12 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 	else
 	{
 		D3DXMatrixIdentity( &m1 );
-		pmLocal = &m1;						// 일단 에러는 안나게 이렇게 한다.
+		pmLocal = &m1;						// For now, do this so that no error occurs.
 	}
 		
 	
 //	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
@@ -2547,7 +2547,7 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D3DXMATRIX &mWorld, float fScale)
 {
 	D3DXMATRIX mLocal;
-	O3D_ELEMENT		*pElem = GetParts( nParts );		// 오른손 무기의 포인터
+	O3D_ELEMENT		*pElem = GetParts( nParts );		// Pointer to right-hand weapon
 	D3DXMATRIX	m1;
 	D3DXVECTOR3		v1;
 
@@ -2572,12 +2572,12 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 	else
 	{
 		D3DXMatrixIdentity( &m1 );
-		mLocal = m1;						// 일단 에러는 안나게 이렇게 한다.
+		mLocal = m1;						// For now, do this so that no error occurs.
 	}
 		
 	
 //	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
 	D3DXMatrixMultiply( &m1, &mLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
@@ -2591,7 +2591,7 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 }
 
 
-// 주먹 중앙의 위치를 계산할때.
+// When calculating the position of the fist center.
 void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &mWorld )
 {
 	D3DXMATRIX *pmLocal;
@@ -2613,16 +2613,16 @@ void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &
 	else
 	{
 		D3DXMatrixIdentity( &m1 );
-		pmLocal = &m1;						// 일단 에러는 안나게 이렇게 한다.
+		pmLocal = &m1;						// For now, do this so that no error occurs.
 	}
 	
 	
 //	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// 일단 뼈대가 있다면 뼈대 애니메이션 시킴
+//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
-	// 애니메이션끝난 본의 매트릭스와 LocalR/LH를 곱해서 최종 매트릭스 구함.
+	// Multiply the matrix of the animated bone by LocalR/LH to get the final matrix.
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ nParentIdx ] );
-	v1.x = m1._41;		v1.y = m1._42;		v1.z = m1._43;		// 좌표만 필요함.
+	v1.x = m1._41;		v1.y = m1._42;		v1.z = m1._43;		// Only the coordinates are needed.
 	
 	D3DXVec3TransformCoord( &v1, &v1, &mWorld );
 	*vOut = v1;
@@ -2632,7 +2632,7 @@ void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &
 #ifdef __BS_EFFECT_LUA
 BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename )
 {
-	//gmpbigsun : 본이름으로 본좌표 추출 
+	//gmpbigsun : Extract bone coordinates by bone name
 	for( int i =0; i < m_pBone->m_nMaxBone; ++i )
 	{
 		BONE* pUnitBone = m_pBone->GetBone( i );
@@ -2714,8 +2714,8 @@ void	CSwordForce::Add( D3DXVECTOR3 v1, D3DXVECTOR3 v2 )
 	m_nMaxVertex ++;
 }
 
-// 등록된 키리스트를 스플라인 보간된 리스트로 바꾼다.
-// 이렇게 만들어진 리스트를 최종 그린다.
+// Convert the registered key list into a spline-interpolated list.
+// Finally draw the list made this way.
 void	CSwordForce::MakeSpline( void )
 {
 	FVF_SWDFORCE *pKey;
@@ -2727,7 +2727,7 @@ void	CSwordForce::MakeSpline( void )
 	m_nMaxSpline = 0;
 	for( i = 0; i < nMaxVertex-1; i ++ )
 	{
-		// i ~ i+1사이를 보간한다.  
+		// Interpolate between i ~ i+1.
 		a = i - 1;		if( a < 0 )	a = 0;
 		b = i;
 		c = i+1;
@@ -2816,7 +2816,7 @@ void	CSwordForce::Draw( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld )
 		nMaxDraw -= 2;
 		nShare = nMaxDraw / 64;
 		nRest  = nMaxDraw % 64;
-		for( i = 0; i < nShare; i ++ )			// 프리미티브 갯수에 제한이 있어서 이렇게 했다.
+		for( i = 0; i < nShare; i ++ )			// Done this way because the primitive count is limited.
 		{
 			pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 64, p, sizeof(FVF_SWDFORCE) );
 			p += 64;

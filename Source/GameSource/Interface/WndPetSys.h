@@ -1,10 +1,10 @@
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 
 #ifndef __WNDPETSYSTEM__H
 #define __WNDPETSYSTEM__H
 
 /*******************************
-	펫 시스템 관련 Window
+	Pet system related Window
 ********************************/
 struct PETCAMTABLE
 {
@@ -15,7 +15,7 @@ struct PETCAMTABLE
 
 #define MAX_PET_CLASS 7
 
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 class CWndPetAwakCancel : public CWndNeuz 
 { 
 public: 	
@@ -44,7 +44,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 펫 상태 윈도우
+// Pet status window
 //---------------------------------------------------------------------------------------------
 class CWndPetStatus : public CWndNeuz
 {
@@ -145,17 +145,17 @@ class CWndConfirmVis : public CWndNeuz
 public: 
 	enum ConfirmVisSection
 	{
-		CVS_EQUIP_VIS,				// 비스착용 
-		CVS_UNEQUIP_VIS,			// 비스 착용해제  
-		CVS_EQUIP_VISKEY,			// 비스키 사용 
-		CVS_PICKUP_TO_BUFF,			// 버프펫으로 변환
+		CVS_EQUIP_VIS,				// Equip Vis 
+		CVS_UNEQUIP_VIS,			// Unequip Vis  
+		CVS_EQUIP_VISKEY,			// Use Vis key 
+		CVS_PICKUP_TO_BUFF,			// Convert to buff pet
 
-		ETC_PROTECT_AWAKE,				// 각성 보호 
+		ETC_PROTECT_AWAKE,				// Awakening protection 
 		ETC_GAMEGUARD_ERR,
 
-		ETC_BARUNASMELT_NOTICE,		// 바루나 제련 +2부터 ( +3이 깨질수있음 ) 경고메세지
-		ETC_CASHITEM,				// 캐시 아이템 확인
-		ETC_BARUNAELEMENT_SMELT_NOTICE,// 바루나 속성제련 +3부터 ( +4이 깨질수있음 ) 경고메세지
+		ETC_BARUNASMELT_NOTICE,		// Varuna refinement warning message from +2 ( +3 can break )
+		ETC_CASHITEM,				// Check cash item
+		ETC_BARUNAELEMENT_SMELT_NOTICE,// Varuna attribute refinement warning message from +3 ( +4 can break )
 	};
 	CWndConfirmVis(); 
 	virtual ~CWndConfirmVis(); 
@@ -185,7 +185,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 버프 팻 상태 윈도우
+// Buff pet status window
 //---------------------------------------------------------------------------------------------
 class CWndBuffPetStatus : public CWndNeuz
 {
@@ -285,17 +285,17 @@ class CWndPetMiracle : public CWndNeuz
 public:
 	int m_nMiracleLv[2];
 	int m_nCount[2];
-	int m_nDelay[2];			//회전시키는 Delay값
-	int m_nStatus[2];			//현재의 상태 (Delay관련 적용 위해 사용)
+	int m_nDelay[2];			//Delay value for rotation
+	int m_nStatus[2];			//Current state (used to apply Delay)
 	int m_nPreLvCount;
 	int m_nCurLvCount;
 	int m_nResPreLevel;
 	int m_nResCurLevel;
-	int m_nPetLevel;		//펫 레벨
+	int m_nPetLevel;		//Pet level
 	
-	BOOL m_bReciveResult[2];	//서버로 부터 결과를 받았는지 확인
-	BOOL m_bEnd;				//회전이 끝난 시점
-	BOOL m_bLocked[2];			//상태창에 레벨고정을 하였었는지.
+	BOOL m_bReciveResult[2];	//Check whether the result was received from the server
+	BOOL m_bEnd;				//Time when the rotation ended
+	BOOL m_bLocked[2];			//Whether the level was locked in the status window.
 
 	DWORD m_dwObjId;
 	
@@ -315,7 +315,7 @@ public:
 	virtual	void OnInitialUpdate(); 
 	virtual BOOL Process ();
 	
-	void ReceiveResult(int nPreLevel, int nCurLevel);		//서버로 부터 결과 값을 받음
+	void ReceiveResult(int nPreLevel, int nCurLevel);		//Received result value from the server
 	void PreLevelImgProcess();
 	void CurLevelImgProcess();
 	void SetDescription(CHAR* szChar);
@@ -325,8 +325,8 @@ public:
 class CWndPetFoodMill : public CWndNeuz
 {
 public:
-	OBJID m_dwObjId;		//상용화 아이템 objid
-	FLItemElem* m_pItemElem;	//분쇄 되는 아이템
+	OBJID m_dwObjId;		//Commercial item objid
+	FLItemElem* m_pItemElem;	//Item to be crushed
 	CTexture*	m_pTexture;
 
 	CWndFoodConfirm* m_pWndFoodConfrim;
@@ -375,7 +375,7 @@ public:
 	void SetItem(int nId);
 }; 
 
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, Added pet egg conversion feature
 #define MAX_TRANS_EGG 10
 
 class CWndPetTransEggs : public CWndNeuz 

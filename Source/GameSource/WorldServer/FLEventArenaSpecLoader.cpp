@@ -236,7 +236,7 @@ bool	FLEventArenaSpecLoader::LoadTimeConfig( const TCHAR* pszTimeConfig, FLEvent
 	T_EVENT_ARENA_TIME_CONFIG_SPEC tTimeConfig = { 0 };
 	//::mem_set( &tTimeConfig, 0, sizeof( tTimeConfig ) );
 
-	// 이 데이터는 한 라인
+	// This data is one line
 	tTimeConfig.dwBattleTime = kScanner.GetNumber();
 	tTimeConfig.dwCallWaitTime = kScanner.GetNumber();
 	tTimeConfig.dwBattleStandbyTime = kScanner.GetNumber();
@@ -292,7 +292,7 @@ bool	FLEventArenaSpecLoader::LoadSummonList( const TCHAR* pszSummonList, FLEvent
 		return false;
 	}
 
-	// 이 데이터는 한 라인
+	// This data is one line
 	pSpec->SetDeathNPCID( kScanner.GetNumber() );
 	pSpec->SetWallCtrlID( kScanner.GetNumber() );
 	pSpec->SetTransformMoverID( kScanner.GetNumber() );

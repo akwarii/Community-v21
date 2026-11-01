@@ -7,7 +7,7 @@
 #endif
 
 /****************************************************
-  WndId : APP_TEXT_BOOK - 서적
+  WndId : APP_TEXT_BOOK - Book
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_BUTTON2 - Button
   CtrlId : WIDC_TEXT1 - Text
@@ -28,7 +28,7 @@ void CWndTextBook::OnDraw( C2DRender* p2DRender )
 void CWndTextBook::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 
 	CWndButton* pWndAccept = (CWndButton*)GetDlgItem( WIDC_ACCEPT );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -47,23 +47,23 @@ void CWndTextBook::OnInitialUpdate()
 		pWndText->SetString( pText );
 		SAFE_DELETE( pText );
 	}
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTextBook::Initialize( CWndBase* pWndParent, FLItemBase* pItemBase )
 { 
 	m_pItemBase = pItemBase;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TEXT_BOOK, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndTextBook::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -109,7 +109,7 @@ BOOL CWndTextBook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-  WndId : APP_TEXT_SCROLL - 스크롤
+  WndId : APP_TEXT_SCROLL - Scroll
   CtrlId : WIDC_TEXT1 - Text
   CtrlId : WIDC_ACCEPT - Button
   CtrlId : WIDC_CLOSE - Button
@@ -127,7 +127,7 @@ void CWndTextScroll::OnDraw( C2DRender* p2DRender )
 void CWndTextScroll::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	
 	CWndButton* pWndAccept = (CWndButton*)GetDlgItem( WIDC_ACCEPT );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -146,22 +146,22 @@ void CWndTextScroll::OnInitialUpdate()
 		pWndText->SetString( pText );
 		SAFE_DELETE( pText );
 	}
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTextScroll::Initialize( CWndBase* pWndParent, FLItemBase* pItemBase )
 { 
 	m_pItemBase = pItemBase;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TEXT_SCROLL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndTextScroll::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -207,7 +207,7 @@ BOOL CWndTextScroll::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-  WndId : APP_TEXT_LETTER - 편지
+  WndId : APP_TEXT_LETTER - Letter
   CtrlId : WIDC_TEXT1 - Text
   CtrlId : WIDC_ACCEPT - Button
   CtrlId : WIDC_CLOSE - Button
@@ -225,7 +225,7 @@ void CWndTextLetter::OnDraw( C2DRender* p2DRender )
 void CWndTextLetter::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 
 	CWndButton* pWndAccept = (CWndButton*)GetDlgItem( WIDC_ACCEPT );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -245,22 +245,22 @@ void CWndTextLetter::OnInitialUpdate()
 		pWndText->SetString( pText );
 		SAFE_DELETE( pText );
 	}
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTextLetter::Initialize( CWndBase* pWndParent, FLItemBase* pItemBase )
 { 
 	m_pItemBase = pItemBase;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TEXT_LETTER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndTextLetter::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -307,8 +307,8 @@ BOOL CWndTextLetter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 /****************************************************
-  WndId : APP_TEXT_QUEST - 퀘스트 확인
-  CtrlId : WIDC_STATIC1 - 퀘스트를 진행하시겠습니까?
+  WndId : APP_TEXT_QUEST - Quest confirmation
+  CtrlId : WIDC_STATIC1 - Do you want to proceed with the quest?
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_BUTTON2 - Button
   CtrlId : WIDC_STATIC2 - 

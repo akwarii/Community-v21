@@ -17,7 +17,7 @@ int StaticID[MAX_PARTY_MEMBER] = {	WIDC_STATIC_MEM1,
 									WIDC_STATIC_MEM8	};
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndPartyQuick::CWndPartyQuick() 
 :	m_pVBGauge( NULL )
@@ -33,7 +33,7 @@ CWndPartyQuick::CWndPartyQuick()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndPartyQuick::~CWndPartyQuick() 
 { 
@@ -42,7 +42,7 @@ CWndPartyQuick::~CWndPartyQuick()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 회복하기
+// Restore device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -58,7 +58,7 @@ HRESULT CWndPartyQuick::RestoreDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 무효화
+// Invalidate device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -72,7 +72,7 @@ HRESULT CWndPartyQuick::InvalidateDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 삭제
+// Delete device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -86,13 +86,13 @@ HRESULT CWndPartyQuick::DeleteDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 윈도우 아이디
+// Initialize
+// param	: parent window, window ID
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndPartyQuick::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	if( g_Party.GetSizeofMember() < 2 ) // 시작과 함께 열릴 경우 Quick창은 열지 않도록 한다. Party정보가 없어 세팅 불가.
+	if( g_Party.GetSizeofMember() < 2 ) // If opened at startup, do not open the Quick window. Cannot set up because there is no Party info.
 		return FALSE;
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY_QUICK, 0, CPoint( 0, 0 ), pWndParent );
@@ -100,7 +100,7 @@ BOOL CWndPartyQuick::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
+// Initialize update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -223,7 +223,7 @@ void CWndPartyQuick::OnDraw( C2DRender* p2DRender )
 		}
 		else
 		{
-			dwColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor(); // 디폴트는 주위에 없는놈
+			dwColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor(); // Default is one not nearby
 
 			if( g_Party.m_aMember[nIndex].m_bRemove ) 
 				dwColor = pColorPartyInfo->m_stStatusBoxFill_Disconnect.GetColor();
@@ -242,14 +242,14 @@ void CWndPartyQuick::OnDraw( C2DRender* p2DRender )
 			else 
 				strTemp2.Format( "%d", nLevel );
 
-			if(g_Party.IsLeader(nLeadMember)) //Leader Set 굵게 해야함...
+			if(g_Party.IsLeader(nLeadMember)) //Leader Set must be bold...
 				strMember.Format( "%s. %s", strTemp2,pszPlayer );
 			else
 				strMember.Format( "%s. %s", strTemp2,pszPlayer );
 
 		}
 		//Member - Level, Name Draw
-		//긴 이름은 ... 으로.
+		//Long names become ...
 		if( strMember.GetLength() > 13 ) 
 		{
 			int	nReduceCount = 0;
@@ -306,7 +306,7 @@ void CWndPartyQuick::OnLButtonUp( UINT nFlags, CPoint point )
 	LPWNDCTRL lpWndCtrl;
 	int nMax = g_Party.m_nSizeofMember;
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Change target display method
 	CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 	if(((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack || pTaskBar->m_nExecute != 0)
 		return;
@@ -317,7 +317,7 @@ void CWndPartyQuick::OnLButtonUp( UINT nFlags, CPoint point )
 		rect = lpWndCtrl->rect;
 		if( rect.PtInRect( point ) )
 		{
-			((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL; //마우스에 걸려 그려진놈을 지우고 타겟을 잡아야 안겹친다..
+			((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL; //Clear the one drawn due to mouse hover before setting the target so they don't overlap..
 			m_pFocusMember = prj.GetUserByID( g_Party.m_aMember[ i ].m_uPlayerId );
 			if( g_pPlayer != m_pFocusMember ) 
 			{

@@ -16,8 +16,8 @@
 struct REGIONELEM
 {
 	FLOAT         m_fTeleAngle;
-	D3DXVECTOR3   m_vTeleWorld;			//텔레포트할 대상 위치
-	D3DXVECTOR3   m_vPos;				//텔레포트가 설정된 위치
+	D3DXVECTOR3   m_vTeleWorld;			//Target position to teleport to
+	D3DXVECTOR3   m_vPos;				//Position where teleport is set
 	TCHAR         m_szName[ 32];
 	TCHAR         m_szKey[ 32];	
 	DWORD         m_dwIdTeleWorld; // 
@@ -33,7 +33,7 @@ struct REGIONELEM
 	union
 	{
 		bool          m_bDirectMusic;
-		bool          m_bUnit; // structure type에서 unit인가?
+		bool          m_bUnit; // Is it a unit in the structure type?
 	};
 
 	bool          m_bPlayDirectMusic;

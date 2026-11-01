@@ -94,7 +94,7 @@ public:
 
 		HRESULT PlayMusic( LPCTSTR pszFileName );
 
-		// 이하부터 사운드 프로퍼티를 위한 처리들 
+		// From here on, handling for sound properties 
 		struct MUSIC
 		{
 			TCHAR szMusicFileName[ 128 ];

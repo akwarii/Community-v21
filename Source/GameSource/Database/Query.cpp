@@ -81,7 +81,7 @@ BOOL GetPWDFromToken( const char* szToken, char* szPWD )
 	*/
 }
 
-// 생성자:각종 초기화를 담당한다.
+// Constructor: handles various initializations.
 CQuery::CQuery()
 {
 	hStmt	= NULL;
@@ -110,7 +110,7 @@ CQuery::CQuery()
 //////////////////////////////////////////////////////////////////////////
 }
 
-// 파괴자:연결 핸들을 해제한다.
+// Destructor: releases the connection handle.
 CQuery::~CQuery()
 {
 	if (hStmt)	SQLFreeHandle(SQL_HANDLE_STMT,hStmt);
@@ -218,11 +218,11 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 	//	END100616	Data Initialize
 	//////////////////////////////////////////////////////////////////////////
 
-	// 환경 핸들을 할당하고 버전 속성을 설정한다.
+	// Allocate the environment handle and set the version attribute.
 	SQLAllocHandle(SQL_HANDLE_ENV,SQL_NULL_HANDLE,&hEnv);
 	SQLSetEnvAttr(hEnv,SQL_ATTR_ODBC_VERSION,(SQLPOINTER)SQL_OV_ODBC3,SQL_IS_INTEGER);
 	
-	// 연결 타입에 따라 MDB 또는 SQL 서버, 또는 DSN에 연결한다.
+	// Connect to an MDB or SQL server, or a DSN, depending on the connection type.
 	SQLAllocHandle(SQL_HANDLE_DBC,hEnv,&hDbc);
 	switch (Type) 
 	{
@@ -248,7 +248,7 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 		return FALSE;
 	}
 
-	// 명령 핸들을 할당한다.
+	// Allocate the command handle.
 	ret=SQLAllocHandle(SQL_HANDLE_STMT,hDbc,&hStmt);
 	if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO)) 
 	{
@@ -257,7 +257,7 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 		return FALSE;
 	}
 
-//	::SQLSetStmtOption(hStmt, SQL_QUERY_TIMEOUT, 10);  // 10초 타임아웃 
+//	::SQLSetStmtOption(hStmt, SQL_QUERY_TIMEOUT, 10);  // 10 sec timeout 
 	return TRUE;
 }
 #endif
@@ -423,10 +423,10 @@ BOOL	CQuery::BindParameterVarChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize
 // 		return TRUE;
 // }
 
-// SQL문을 실행한다. 실패시 진단 정보를 출력하고 FALSE를 리턴한다.
+// Execute the SQL statement. On failure, print diagnostic info and return FALSE.
 BOOL CQuery::Exec(LPCTSTR szSQL)
 {
-	Clear();	// 실험적으로 항상 클리어 된 상태로 실행되게 한다.	
+	Clear();	// Experimentally, always run in a cleared state.	
 
 	SQLRETURN ret = SQLExecDirect( hStmt, (SQLCHAR*)szSQL, lstrlen( szSQL ) );
 	switch( ret )
@@ -435,7 +435,7 @@ BOOL CQuery::Exec(LPCTSTR szSQL)
 #ifdef _DEBUG
 		PrintDiag( szSQL, SQL_HANDLE_STMT );	
 #endif
-		// 아래 계속 실행 
+		// Continue execution below 
 	case SQL_SUCCESS:
 	case SQL_NO_DATA_FOUND:
 		break;
@@ -467,7 +467,7 @@ BOOL CQuery::Exec(LPCTSTR szSQL)
 
 BOOL CQuery::MoreResults()
 {
-//	Clear();	// 실험적으로 항상 클리어 된 상태로 실행되게 한다.
+//	Clear();	// Experimentally, always run in a cleared state.
 	
 	SQLRETURN ret = SQLMoreResults( hStmt );
 	switch( ret ) {
@@ -482,7 +482,7 @@ BOOL CQuery::MoreResults()
 	return PrepareFetch();
 }
 
-// 결과셋에서 한 행을 가져온다.
+// Fetch one row from the result set.
 BOOL CQuery::Fetch()
 {
 	SQLRETURN result = SQLFetch( hStmt );
@@ -508,7 +508,7 @@ BOOL CQuery::Fetch()
 	return FALSE;
 }
 
-// 커서를 닫고 바인딩 정보를 해제한다.
+// Close the cursor and release the binding info.
 void CQuery::Clear()
 {
 	SQLCloseCursor(hStmt);
@@ -523,7 +523,7 @@ void CQuery::ClearParam()
 	SQLFreeStmt( hStmt, SQL_RESET_PARAMS );
 }
 
-// 컬럼 이름으로부터 컬럼 인덱스를 찾는다. 없을 경우 -1을 리턴한다.
+// Find the column index from the column name. Returns -1 if not found.
 int CQuery::FindCol(char *name)
 {
 	int i;
@@ -546,7 +546,7 @@ bool	CQuery::IsValidColumn( char *szName )
 
 	return	true;
 }
-// nCol의 컬럼값을 정수로 읽어준다. NULL일 경우 CQUERYNULL을 리턴한다.
+// Read the value of column nCol as an integer. Returns CQUERYNULL if NULL.
 int CQuery::GetInt(int nCol)
 {
 	if (nCol > this->nCol)
@@ -561,7 +561,7 @@ int CQuery::GetInt(int nCol)
 	}
 }
 
-// sCol의 컬럼값을 정수로 읽어준다.
+// Read the value of column sCol as an integer.
 int CQuery::GetInt(char *sCol)
 {
 	int n;
@@ -575,7 +575,7 @@ int CQuery::GetInt(char *sCol)
 	}
 }
 
-// nCol의 컬럼값을 정수로 읽어준다. NULL일 경우 CQUERYNULL을 리턴한다.
+// Read the value of column nCol as an integer. Returns CQUERYNULL if NULL.
 __int64 CQuery::GetInt64(int nCol)
 {
 	if (nCol > this->nCol)
@@ -590,7 +590,7 @@ __int64 CQuery::GetInt64(int nCol)
 	}
 }
 
-// sCol의 컬럼값을 정수로 읽어준다.
+// Read the value of column sCol as an integer.
 __int64 CQuery::GetInt64(char *sCol )
 {
 	int n;
@@ -604,7 +604,7 @@ __int64 CQuery::GetInt64(char *sCol )
 	}
 }
 
-// nCol의 컬럼값을 실수로 읽어준다. NULL일 경우 CQUERYNULL을 리턴한다.
+// Read the value of column nCol as a real number. Returns CQUERYNULL if NULL.
 float CQuery::GetFloat(int nCol)
 {
 	if (nCol > this->nCol)
@@ -631,7 +631,7 @@ float CQuery::GetFloat(char *sCol)
 }
 
 
-char CQuery::GetChar(int nCol)					// 실수형 컬럼 읽기
+char CQuery::GetChar(int nCol)					// Read real-number column
 {
 	if (nCol > this->nCol)
 		return CQUERYNOCOL;
@@ -645,7 +645,7 @@ char CQuery::GetChar(int nCol)					// 실수형 컬럼 읽기
 	}
 }
 
-char CQuery::GetChar(char *sCol)				// 실수형 컬럼 읽기
+char CQuery::GetChar(char *sCol)				// Read real-number column
 {
 	int n;
 	n = FindCol(sCol);
@@ -655,8 +655,8 @@ char CQuery::GetChar(char *sCol)				// 실수형 컬럼 읽기
 		return GetChar(n);
 }
 
-// nCol의 컬럼값을 문자열로 읽어준다. NULL일 경우 문자열에 NULL을 채워준다. 
-// buf의 길이는 최소한 256이어야 하며 길이 점검은 하지 않는다.
+// Read the value of column nCol as a string. Fills the string with NULL if NULL. 
+// The length of buf must be at least 256 and the length is not checked.
 void CQuery::GetStr(int nCol, char *buf, size_t cchBuf)
 {
 	if (nCol > this->nCol) 
@@ -673,7 +673,7 @@ void CQuery::GetStr(int nCol, char *buf, size_t cchBuf)
 	}
 }
 
-// sCol의 컬럼값을 문자열로 읽어준다.
+// Read the value of column sCol as a string.
 void CQuery::GetStr(char *sCol, char *buf, size_t cchBuf)
 {
 	int n;
@@ -687,7 +687,7 @@ void CQuery::GetStr(char *sCol, char *buf, size_t cchBuf)
 	}
 }
 
-// 에러 발생시 진단 정보를 출력해 준다.
+// Print diagnostic info when an error occurs.
 void CQuery::PrintDiag( LPCTSTR szSQL, SQLSMALLINT type )
 {
 
@@ -733,9 +733,9 @@ void CQuery::PrintDiag( LPCTSTR szSQL, SQLSMALLINT type )
 	}
 }
 
-// BLOB 데이터를 buf에 채워준다. 이때 buf는 충분한 크기의 메모리를 미리 할당해 
-// 놓아야 한다. NULL일 경우 0을 리턴하고 에러 발생시 -1을 리턴한다. 성공시 읽은 
-// 총 바이트 수를 리턴한다. szSQL은 하나의 BLOB 필드를 읽는 Select SQL문이어야 한다.
+// Fill buf with BLOB data. buf must have enough memory allocated in advance. 
+// Returns 0 if NULL and -1 on error. On success returns the total number of bytes read. 
+// szSQL must be a Select SQL statement that reads one BLOB field.
 int CQuery::ReadBlob(LPCTSTR szSQL, void *buf)
 {
 	SQLCHAR BinaryPtr[BLOBBATCH];
@@ -773,8 +773,8 @@ int CQuery::ReadBlob(LPCTSTR szSQL, void *buf)
 	return TotalGet;
 }
 
-// buf의 BLOB 데이터를 저장한다. szSQL은 하나의 BLOB 데이터를 저장하는 Update, Insert
-// SQL문이어야 한다.
+// Save the BLOB data of buf. szSQL must be an Update or Insert
+// SQL statement that saves one BLOB data.
 void CQuery::WriteBlob(LPCTSTR szSQL, void *buf, int size)
 {
 	SQLINTEGER cbBlob;
@@ -826,8 +826,8 @@ BOOL CQuery::PrepareFetch()
 	if (nCol > MAXCOL)
 		return FALSE;
 	
-	// nCol이 0인 경우는 Select문 이외의 다른 명령을 실행한 경우이므로 
-	// 바인딩을 할 필요가 없다.
+	// If nCol is 0, a command other than a Select statement was run, so 
+	// there is no need to bind.
 	if (nCol == 0) 
 	{
 		Clear();
@@ -840,8 +840,8 @@ BOOL CQuery::PrepareFetch()
 	SWORD	m_nScale;
 	SWORD	m_nNullability;
  
-	// 모든 컬럼을 문자열로 바인딩해 놓는다. Col배열은 zero base, 
-	// 컬럼 번호는 one base임에 유의할 것
+	// Bind all columns as strings. Note that the Col array is zero based, 
+	// while column numbers are one based
 	for (SQLUSMALLINT c=0;c<nCol;c++) 
 	{
 		SQLBindCol( hStmt, c+1, SQL_C_CHAR, Col[c], 8192, &lCol[c] );

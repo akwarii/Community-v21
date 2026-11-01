@@ -56,7 +56,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <logging/FLLogFacade.h>
 #include <network/FLNetworkCommon.h>
 
-// exception handler관련 
+// exception handler related 
 
 #include "NeuzVersion.h"  
 #include "VersionCommon.h"
@@ -194,34 +194,34 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "authorization.h"
 
 // Interface
-#include "EditString.h"      // CString을 확장한 CEditString
-#include "ToolTip.h"         // 툴팁 
-#include "ITheme.h"          // 인터페이스의 색상, 스킨, 폰트 따위의 정의 클레스 
-#include "WndBase.h"         // 윈도의 기본 클래스, 기타 각종 콘트롤 (버튼, 스크롤바 등등) 
-#include "WndControl.h"      // 윈도 각종 콘트롤 (버튼, 스크롤바 등등)
-#include "wndEditCtrl.h"     // 에디트 콘트롤, IME, 문자 입력
-#include "WndItemCtrl.h"     // 윈도 각종 콘트롤 (버튼, 스크롤바 등등)
-#include "WndTradeCtrl.h"     // 윈도 각종 콘트롤 (버튼, 스크롤바 등등)
-#include "WndNeuz.h"         // Neuz 형태의 윈도 출력 기본 클래스 
-#include "WndMessageBox.h"   // 매시지 박스, 경고, 종료 등등 
+#include "EditString.h"      // CEditString extending CString
+#include "ToolTip.h"         // Tooltip 
+#include "ITheme.h"          // Class defining interface colors, skins, fonts, etc. 
+#include "WndBase.h"         // Base window class, and various other controls (buttons, scrollbars, etc.) 
+#include "WndControl.h"      // Various window controls (buttons, scrollbars, etc.)
+#include "wndEditCtrl.h"     // Edit control, IME, text input
+#include "WndItemCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
+#include "WndTradeCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
+#include "WndNeuz.h"         // Base class for Neuz-style window output 
+#include "WndMessageBox.h"   // Message box, warning, exit, etc. 
 #include "WndGuideSystem.h"
-#include "WndTitle.h"        // Title의 윈도 클래스 (Login, Character List 등등)
-#include "WndTaskBar.h"      // 태스크 바 클래스 관련, 매뉴 등등 
-#include "WndField.h"        // Field의 윈도 클래스 (상태, 인벤토리 등등)
-#include "WndCommunication.h"// Field의 윈도 클래스 (상태, 인벤토리 등등)
-#include "WndOption.h"       // Option 관련 
-#include "WndOptionGame.h"	 // 게임 옵션
-#include "WndDialog.h"       // 대화  
-#include "WndShop.h"         // 상점 
-#include "WndMessengerSearch.h" // 메신저 검색창
-#include "WndManager.h"      // 윈도 매니저 
-#include "WndWorld.h"        // 월드 윈도 
-#include "WndGuild.h"			// 길드 윈도
-#include "WndRankGuild.h"		// 길드 랭킹
+#include "WndTitle.h"        // Title window classes (Login, Character List, etc.)
+#include "WndTaskBar.h"      // Task bar class related, menu, etc. 
+#include "WndField.h"        // Field window classes (status, inventory, etc.)
+#include "WndCommunication.h"// Field window classes (status, inventory, etc.)
+#include "WndOption.h"       // Option related 
+#include "WndOptionGame.h"	 // Game options
+#include "WndDialog.h"       // Conversation  
+#include "WndShop.h"         // Shop 
+#include "WndMessengerSearch.h" // Messenger search window
+#include "WndManager.h"      // Window manager 
+#include "WndWorld.h"        // World window 
+#include "WndGuild.h"			// Guild window
+#include "WndRankGuild.h"		// Guild ranking
 #include "WndRankInfo.h"
 #include "WndRankWar.h"
-#include "WndGuildVote.h"         // 길드투표 윈도
-#include "WndUpgradeBase.h"         // 재련윈도 
+#include "WndGuildVote.h"         // Guild vote window
+#include "WndUpgradeBase.h"         // Refining window 
 
 #include "FLColorManager.h"
 #include "WndFontColorManager.h"
@@ -257,13 +257,13 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #define D3DDEVICE   g_Neuz.m_pd3dDevice
 
 
-extern BYTE             g_bKeyTable[256]; // 키 입력 테이블 
+extern BYTE             g_bKeyTable[256]; // Key input table 
 extern BOOL             g_bSlotSwitchAboutEquipItem[ MAX_SLOT_ITEM ];
-extern CNeuzApp         g_Neuz        ; // 어플리케이션 클래스, DX3D 프레임 워크 
-extern CToolTip         g_toolTip     ; // 툴팁 출력 
+extern CNeuzApp         g_Neuz        ; // Application class, DX3D framework 
+extern CToolTip         g_toolTip     ; // Tooltip output 
 extern CToolTip         g_toolTipSub1 ;
 extern CToolTip         g_toolTipSub2 ;
-extern CMover*          g_pPlayer     ; // 플레이어 객체 
+extern CMover*          g_pPlayer     ; // Player object 
 extern CWorldMng	    g_WorldMng    ;
 extern CProject         prj;
 extern CModelObject*    g_pBipedMesh;
@@ -281,11 +281,11 @@ extern CULLINFO     g_cullinfo;
 extern FLTickCount	g_TickCount;
 extern CFlyffEvent	g_eLocal; 
 extern ADDSMMODE	g_AddSMMode;
-extern DWORD		g_tmCurrent;	// 전역으로 사용할 현재 시간.
-extern int			g_nRenderCnt;	// 렌더화면때마다 하나씩 카운트 되는 변수
-extern int			g_nProcessCnt;	// 프로세스마다 하나씩 카운트 되는 변수.
+extern DWORD		g_tmCurrent;	// Current time for global use.
+extern int			g_nRenderCnt;	// Variable counted once per render frame
+extern int			g_nProcessCnt;	// Variable counted once per process.
 
-#include "GuildCombat1to1.h"						//sun: 11, 일대일 길드 대전
+#include "GuildCombat1to1.h"						//sun: 11, One-on-one guild war
 extern CGuildCombat1to1Mng g_GuildCombat1to1Mng;
 
 #ifdef __BS_CONSOLE

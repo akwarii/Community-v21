@@ -206,7 +206,7 @@ BOOL CDPCoreClient::Run( LPSTR lpszAddr, USHORT uPort, u_long uKey )
 void CDPCoreClient::MyRegister( u_long uKey )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_MYREG, DPID_UNKNOWN, DPID_UNKNOWN );
-	ar << uKey;	// uKey는 g_uKey와 동일한 값 
+	ar << uKey;	// uKey is the same value as g_uKey
 	ar << (DWORD)timeGetTime();
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
@@ -263,7 +263,7 @@ void CDPCoreClient::SendPartyLevel( FLWSUser* pUser, DWORD dwLevel, DWORD dwPoin
 
 void CDPCoreClient::SendAddPartyExp( u_long uPartyId, int nMonLv, BOOL bSuperLeader , BOOL bLeaderSMExpUp )
 {
-	//극단에 속해있으면 포인트를 올려줌( core에서는 포인터만 가지고 있고 월드에서는 포인터를 이용하여~ 극단레벨을 구함)
+	//If in a party, raise points (core only holds a pointer, and the world uses the pointer to get the party level)
 	BEFORESENDDUAL( ar, PACKETTYPE_ADDPARTYEXP, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << uPartyId << nMonLv << bSuperLeader << bLeaderSMExpUp;
 	PASS( ar );
@@ -273,7 +273,7 @@ void CDPCoreClient::SendRemovePartyPoint( u_long uPartyId, int nRemovePoint )
 {
 	if( nRemovePoint != 0 )
 	{
-		//극단에 속해있으면 포인트를 올려줌( core에서는 포인터만 가지고 있고 월드에서는 포인터를 이용하여~ 극단레벨을 구함)
+		//If in a party, raise points (core only holds a pointer, and the world uses the pointer to get the party level)
 		BEFORESENDDUAL( ar, PACKETTYPE_REMOVEPARTYPOINT, DPID_UNKNOWN, DPID_UNKNOWN );
 		ar << uPartyId << nRemovePoint;
 		PASS( ar );
@@ -405,7 +405,7 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 	WSASetEvent( m_hWait );
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100813 월드 정보를 받았으니 트랜스로부터 리스폰정보를 받자..
+	// mirchang_100813 World info has been received, so get respawn info from trans..
 	g_dpDBClient.SendBaseGameSettingReq();
 	//////////////////////////////////////////////////////////////////////////
 
@@ -415,7 +415,7 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 	//case CS_VER1:
 	//	{
 	//		COOPERATIVE_CONTRIBUTIONS().Query_GetContributedInfo();
-	//		COOPERATIVE_CONTRIBUTIONS().Query_TryWriteRewardInfo();				// db로 보상 item 리스트를 전송한다..( 보상은 db에서 하므로 )
+	//    COOPERATIVE_CONTRIBUTIONS().Query_TryWriteRewardInfo();  // Send the reward item list to db.. ( since rewards are given by db )
 	//	}
 	//	break;
 	//default:
@@ -838,7 +838,7 @@ void CDPCoreClient::OnRemovePartyMember( CAr & ar, DPID, DPID, OBJID )
 					pMember->AddPartyMember( NULL, 0, pszLeader, pszMember );
 					pMember->m_idparty	= 0;
 				}
-				pMember	= g_xWSUserManager->GetUserByPlayerID( idMember );	// 먼저 삭제됐던 넘의 포인터.
+				pMember	= g_xWSUserManager->GetUserByPlayerID( idMember );	// Pointer of the one that was deleted earlier.
 				if( IsValidObj( pMember ) && pMember->m_nDuel )
 				{
 					CParty* pDuelParty = g_PartyMng.GetParty( pParty->m_idDuelParty );
@@ -934,7 +934,7 @@ void CDPCoreClient::OnRemovePlayerParty( CAr & ar, DPID, DPID, OBJID )
 				pMember->AddSetPartyMemberParam( idPlayer,PP_REMOVE, 1 );
 		}
 
-//		if( i == 0 )		// 극단장이 나갈경우
+//    if( i == 0 )  // When the party leader leaves
 		if( pParty->IsLeader( idPlayer ) == TRUE )
 		{
 			if( pParty->m_idDuelParty > 0 )
@@ -1019,7 +1019,7 @@ void CDPCoreClient::OnSetPartyMode( CAr & ar, DPID, DPID, OBJID )
 		if( bOnOff == TRUE )
 			pParty->m_nPoint = nPoint;
 
-		// 090917 mirchang - 모드가 파스킬풀 이고 bOnOff가 FALSE 일땐 극단원중 파스킬풀 아이템 사용중인지 체크하여 사용중인 극단원이 있을땐 다시 모드 설정
+		// 090917 mirchang - If the mode is Party Skill Full and bOnOff is FALSE, check whether any party member is using a Party Skill Full item, and if so, set the mode again
 // 		if( nMode == PARTY_PARSKILL_MODE && !bOnOff )
 // 		{
 // 			for( int j = 0; j < pParty->m_nSizeofMember; ++j )
@@ -1204,7 +1204,7 @@ void CDPCoreClient::OnPartyChangeTroup( CAr & ar, DPID, DPID, OBJID )
 
 void CDPCoreClient::OnAddFriend( CAr & ar, DPID, DPID, OBJID )
 {
-	int bAdd = 0; // 0이면 추가를 아무도 안한것 1 Sender만 추가, 2 Friend만 추가, 3 : 두명다 추가됨
+	int bAdd = 0; // 0 means nobody added, 1 only Sender added, 2 only Friend added, 3: both added
 	u_long uidSend, uidFriend;
 	BYTE nSendSex, nFriendSex;
 	LONG nSendJob, nFriendJob;
@@ -1495,7 +1495,7 @@ void CDPCoreClient::OnDestroyGuild( CAr & ar, DPID, DPID, OBJID )
 			if( IsValidObj( pUsertmp ) )
 			{
 				//User :: OnDestroyGuild
-				//// 길드 인던 처리
+				//// Guild instance dungeon handling
 				//if( pUsertmp->GetWorld() == NULL )
 				//	continue;
 
@@ -1522,7 +1522,7 @@ void CDPCoreClient::OnDestroyGuild( CAr & ar, DPID, DPID, OBJID )
 				//if( pInfo->dwGuildID == 0 )			
 				//	continue; 
 
-				//CInstanceDungeonHelper::GetInstance()->GoOut( pUsertmp );			//튕겨냄
+				//CInstanceDungeonHelper::GetInstance()->GoOut( pUsertmp );  //Kick out
 				pUsertmp->OnRemoveGuildMember();
 				//g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, pUsertmp->m_idPlayer );
 				
@@ -1686,7 +1686,7 @@ void CDPCoreClient::OnRemoveGuildMember( CAr & ar, DPID, DPID, OBJID )
 			// 康
 			if( pUser->GetWorld() )
 			{
-				//// 길드 퀘스트 관련 처리
+				//// Guild quest related handling
 				PRegionElem pRgnElem	= NULL;
 				DWORD dwWorldID	= pUser->GetWorld()->GetID();
 				CGuildQuestProcessor* pProcessor	= CGuildQuestProcessor::GetInstance();
@@ -1721,7 +1721,7 @@ void CDPCoreClient::OnRemoveGuildMember( CAr & ar, DPID, DPID, OBJID )
 
 
 				pUser->OnRemoveGuildMember();
-	//			//// 길드 인던 처리  OnRemoveGuildMember
+	//   //// Guild instance dungeon handling  OnRemoveGuildMember
 	//			if( pUser->GetWorld() == NULL )
 	//				return;
 
@@ -1748,7 +1748,7 @@ void CDPCoreClient::OnRemoveGuildMember( CAr & ar, DPID, DPID, OBJID )
 	//			if( pInfo->dwGuildID == 0 )			
 	//				return; 
 
-	//			CInstanceDungeonHelper::GetInstance()->GoOut( pUser );			//튕겨냄
+	//   CInstanceDungeonHelper::GetInstance()->GoOut( pUser );  //Kick out
 				//pParty->DeleteMember( pUser->m_idPlayer );
 				//g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, pUser->m_idPlayer );
 			}
@@ -1980,7 +1980,7 @@ void CDPCoreClient::OnWarEnd( CAr & ar, DPID, DPID, OBJID )
 
 void CDPCoreClient::OnGuildLogoACK( CAr & ar, DPID, DPID, OBJID )
 {
-/*  // 시야안의 유저에게 로고가 변경됨을 알린다.
+/*  // Notify users in view that the logo has changed.
 	u_long idGuild;
 	DWORD dwLogo;
 
@@ -2008,7 +2008,7 @@ void CDPCoreClient::OnGuildLogoACK( CAr & ar, DPID, DPID, OBJID )
 	g_GuildMng.m_AddRemoveLock.Leave();	// unlock2
 	prj.m_AddRemoveLock.Leave();	// unlock1
 */
-	// 전체유저에게 로고가 변경됨을 알린다.
+	// Notify all users that the logo has changed.
 	u_long idGuild;
 	DWORD dwLogo;
 
@@ -2018,7 +2018,7 @@ void CDPCoreClient::OnGuildLogoACK( CAr & ar, DPID, DPID, OBJID )
 	CGuild* pGuild	= g_GuildMng.GetGuild( idGuild );
 	if( pGuild )
 		pGuild->SetLogo( dwLogo );
-	g_xWSUserManager->AddSetLogo( idGuild, dwLogo );	// g_UserMng와 교착 상태를 피하기 위해서 unlock된후에 한다.
+	g_xWSUserManager->AddSetLogo( idGuild, dwLogo );	// Do this after unlock to avoid deadlock with g_UserMng.
 }
 
 void CDPCoreClient::OnGuildContributionACK( CAr & ar, DPID, DPID, OBJID )
@@ -2037,7 +2037,7 @@ void CDPCoreClient::OnGuildContributionACK( CAr & ar, DPID, DPID, OBJID )
 	CGuild* pGuild	= g_GuildMng.GetGuild( info.idGuild );
 	if( pGuild )
 	{
-		if( uServerID != ::g_uKey )		// 이 메세지의 원본서버가 아닌 경우만 update
+		if( uServerID != ::g_uKey )		// Update only if this is not the origin server of this message
 			pGuild->SetContribution( info );	
 
 		FLWSUser* pUser;
@@ -2112,7 +2112,7 @@ void CDPCoreClient::OnAddVoteResultACk( CAr & ar, DPID, DPID, OBJID )
 		}
 		else
 		{
-			// 마스터에게 실패를 알린다.
+			// Notify the master of the failure.
 			pUser	= (FLWSUser*)prj.GetUserByID( pGuild->m_idMaster );
 			if( IsValidObj( pUser ) ) 
 				pUser->AddInsertedVote( info );
@@ -2224,7 +2224,7 @@ void CDPCoreClient::OnGuildRealPenya( CAr & ar, DPID, DPID, OBJID )
 	}
 }
 
-// raiders_test 유저가 아이템을 사용하고 나가면?
+// raiders_test What if a user uses an item and leaves?
 void CDPCoreClient::OnGuildSetName( CAr & ar, DPID, DPID, OBJID )
 {
 	u_long idGuild;
@@ -2288,7 +2288,7 @@ void CDPCoreClient::OnGuildMsgControl( CAr & ar, DPID, DPID, OBJID )
 
 		ar.Read( &Header, sizeof(GUILD_MSG_HEADER));
 		ar >> dwPenya;
-		ar >> cbCloak;		// 망토의 경우 
+		ar >> cbCloak;		// In the case of a cloak
 
 		CGuild* pGuild	= g_GuildMng.GetGuild( Header.HeadASub );
 		if( pGuild )
@@ -2301,7 +2301,7 @@ void CDPCoreClient::OnGuildMsgControl( CAr & ar, DPID, DPID, OBJID )
 				pUsertmp	= (FLWSUser*)prj.GetUserByID( pMember->m_idPlayer );
 				if( IsValidObj( pUsertmp ) ) 
 				{
-					pUsertmp->AddGetGoldGuildBank( dwPenya, 2, pMember->m_idPlayer, cbCloak );	// 2는 업데이트 해야할 클라이게
+					pUsertmp->AddGetGoldGuildBank( dwPenya, 2, pMember->m_idPlayer, cbCloak );	// 2 is for clients that need to be updated
 				}
 			}
 		}
@@ -2323,7 +2323,7 @@ BOOL CDPCoreClient::Contribute( FLWSUser* pUser, DWORD dwPxpCount, DWORD dwPenya
 		return FALSE;
 		
 
-	int nLastGuildLv = pGuild->m_nLevel;	// 길드 레벨업을 판단하기 위하여 저장
+	int nLastGuildLv = pGuild->m_nLevel;	// Saved to determine the guild level-up
 	if( pGuild->AddContribution( dwPxpCount, dwPenya, idPlayer ) == FALSE )
 		return FALSE;
 
@@ -2353,14 +2353,14 @@ BOOL CDPCoreClient::Contribute( FLWSUser* pUser, DWORD dwPxpCount, DWORD dwPenya
 	return TRUE;
 }
 
-// 길드 스탯변경 요청 
+// Guild stat change request
 BOOL CDPCoreClient::SendGuildStat( FLWSUser* pUser, GUILD_STAT stat, DWORD data )
 {
 	BOOL bResult = TRUE;
 
 	switch (stat)
 	{
-	case GUILD_STAT_LOGO:		// 로고 변경 
+	case GUILD_STAT_LOGO:		// Logo change
 		{
 			BEFORESENDDUAL( ar, PACKETTYPE_WC_GUILDLOGO, DPID_UNKNOWN, DPID_UNKNOWN );
 			ar << pUser->m_idGuild << pUser->m_idPlayer << data;	
@@ -2376,12 +2376,12 @@ BOOL CDPCoreClient::SendGuildStat( FLWSUser* pUser, GUILD_STAT stat, DWORD data 
 		bResult = Contribute( pUser, 0, data );
 		break;
 
-	case GUILD_STAT_NOTICE:		// 공지사항 변경 
+	case GUILD_STAT_NOTICE:		// Notice change
 		{
 			BEFORESENDDUAL( ar, PACKETTYPE_WC_GUILDNOTICE, DPID_UNKNOWN, DPID_UNKNOWN );
 			ar << pUser->m_idGuild << pUser->m_idPlayer;
 			
-			// 128바이트보다 큰 경우를 예방하기 위해서 버퍼에 복사한 후에 send
+			// To prevent cases larger than 128 bytes, copy into a buffer and then send
 			char szNotice[MAX_BYTE_NOTICE];
 			FLStrncpy(szNotice, _countof( szNotice ), (char *)data, MAX_BYTE_NOTICE);
 
@@ -2588,14 +2588,14 @@ void CDPCoreClient::OnSetMonsterRespawn( CAr & ar, DPID, DPID, OBJID )
 }
 
 
-// 코어서버로부터 리스트를 받을 때 
+// When receiving the list from the core server
 void CDPCoreClient::OnCWWantedList( CAr & ar, DPID, DPID, OBJID )
 {
 	CWantedListSnapshot& wantedListSnapshot = CWantedListSnapshot::GetInstance();
 	wantedListSnapshot.Read( ar );
 }
 
-// 코어서버로 부터 현상금을 받을 때 
+// When receiving the bounty from the core server
 void CDPCoreClient::OnCWWantedReward( CAr & ar, DPID, DPID, OBJID )
 {
 	u_long		idPlayer, idAttacker;
@@ -2628,8 +2628,8 @@ void CDPCoreClient::OnCWWantedReward( CAr & ar, DPID, DPID, OBJID )
 
 		FLItemElem* pItemElem	= new FLItemElem;
 		pItemElem->m_dwItemId	= ITEM_INDEX( 10382, II_GOLD_REWARD );
-		pItemElem->m_nItemNum	= 0;					// 보통 돈 계열에서 사용되는 변수지만 II_GOLD_REWARD는 사용하지 않는다.
-		pItemElem->m_nHitPoint  = nDrop;				// II_GOLD_REWARD는 여기서 사용한다. 
+		pItemElem->m_nItemNum	= 0;					// Usually a variable used for money types, but II_GOLD_REWARD is not used.
+		pItemElem->m_nHitPoint  = nDrop;				// II_GOLD_REWARD is used here.
 
 		CItem* pItem			= new CItem;
 		pItem->m_pItemBase		= pItemElem;
@@ -2643,7 +2643,7 @@ void CDPCoreClient::OnCWWantedReward( CAr & ar, DPID, DPID, OBJID )
 	}
 }
 
-// 코어서버에 현상금을 누적 요청
+// Request the core server to accumulate the bounty
 void CDPCoreClient::SendWCWantedGold( LPCTSTR szPlayer, u_long idPlayer, int nGold, LPCTSTR szMsg )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_WC_WANTED_GOLD, DPID_UNKNOWN, DPID_UNKNOWN );
@@ -2654,7 +2654,7 @@ void CDPCoreClient::SendWCWantedGold( LPCTSTR szPlayer, u_long idPlayer, int nGo
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 코어서버에 (현상금얻기 & 현상금 clear) 요청  
+// Request the core server to (get bounty & clear bounty)
 #ifdef __LAYER_1015
 void CDPCoreClient::SendWCWantedReward( u_long idPlayer, u_long idAttacker, LPCTSTR szFormat, DWORD dwWorldID, const D3DXVECTOR3& vPos, int nLayer )
 #else	// __LAYER_1015
@@ -2677,7 +2677,7 @@ void CDPCoreClient::SendSetPartyDuel( u_long idParty1, u_long idParty2, BOOL bDu
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// raiders_test 사용하고 나가면?
+// raiders_test What if it is used and the user leaves?
 void CDPCoreClient::OnSetPlayerName( CAr& ar, DPID, DPID, OBJID )
 {
 	u_long idPlayer;
@@ -2887,7 +2887,7 @@ void CDPCoreClient::OnGuildCombatState( CAr & ar, DPID, DPID, OBJID )
 void CDPCoreClient::OnRemoveUserFromCORE( CAr & ar, DPID, DPID, OBJID )
 {
 	DWORD dwSerial;
-	ar >> dwSerial;		// CACHE에서 생성된 serial한 값 
+	ar >> dwSerial;		// Serial value generated by CACHE
 
 	g_xWSUserManager->RemoveUser( dwSerial ); 
 }

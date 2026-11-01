@@ -9,7 +9,7 @@
 extern	CGuildMng	g_GuildMng;
 
 /****************************************************
-  WndId : APP_GUILD - 길드창
+  WndId : APP_GUILD - Guild window
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
 CWndGuild::CWndGuild() 
@@ -39,7 +39,7 @@ void CWndGuild::OnInitialUpdate()
 	FLINFO_LOG( PROGRAM_NAME, _T( "(CWndNeuz::OnInitialUpdate()) - IN" ) );
 	CWndNeuz::OnInitialUpdate(); 
 	FLINFO_LOG( PROGRAM_NAME, _T( "(CWndNeuz::OnInitialUpdate()) - OUT" ) );
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 
@@ -50,7 +50,7 @@ void CWndGuild::OnInitialUpdate()
 	
 	m_WndGuildTabInfo.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABINFO );
 	m_WndGuildTabApp.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABAPPELLATION );
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 	m_WndGuildTabMember.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABMEMBER_EX );
 
 	m_WndGuildTabWar.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABGUILDWAR );
@@ -88,7 +88,7 @@ void CWndGuild::OnInitialUpdate()
 		return;
 	}
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	{
@@ -98,13 +98,13 @@ void CWndGuild::OnInitialUpdate()
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuild::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
 	BOOL bFlag = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD, 0, CPoint( 0, 0 ), pWndParent );
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
@@ -112,7 +112,7 @@ BOOL CWndGuild::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	return bFlag;
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuild::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -162,7 +162,7 @@ void CWndGuild::SetCurTab( int index )
 
 
 //---------------------------------------------------------------------------------------------------------------------------
-// 길드 초청 확인창
+// Guild invite confirmation window
 //---------------------------------------------------------------------------------------------------------------------------
 CWndGuildConfirm::CWndGuildConfirm() 
 { 
@@ -182,7 +182,7 @@ void CWndGuildConfirm::OnDraw( C2DRender* p2DRender )
 void CWndGuildConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndEdit* pEdit = (CWndEdit*)GetDlgItem( WIDC_STATIC3 );
 	pEdit->SetTitle( strGuildName );
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -190,10 +190,10 @@ void CWndGuildConfirm::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );		
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_INVATE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndGuildConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 

@@ -176,12 +176,12 @@ void CGuildHouseBase::Setup( const HOUSING_ITEM& kInfo )
 	SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, kSendInfo, kInfo.m_nSlotIndex );
 	m_dwSelectedObjID = NULL_ID;
 	m_iMode = 0;
-	//m_nExtraExp = 0;		//gmpbigsun: 버블타임 게이지가 초기화되는 현상-_-;생각없이 초기화를 한것 같군...
+	//m_nExtraExp = 0;  //gmpbigsun: the bubble time gauge was being reset... it seems it was initialized without thinking...
 }
 
 void CGuildHouseBase::Reset( )
 {
-	// 가구 편집모드를 불러주는 함수 
+	// Function that calls the furniture edit mode
 	GH_Fntr_Info* pInfo = Find( m_dwSelectedObjID );
 	if( !pInfo )
 		return;
@@ -203,12 +203,12 @@ void CGuildHouseBase::Reset( )
 
 	GuildDeploy()->LoadToDeploy(pItemProp->dwLinkKind, kItem );
 
-	m_iMode = GUILDHOUSE_PCKTTYPE_RESET;		//패킷을 실제로 보내기전에 모드를 세팅 ( ACQ 후에는 아무 의미없는 값이다 )
+	m_iMode = GUILDHOUSE_PCKTTYPE_RESET;		//Set the mode before actually sending the packet (meaningless value after ACQ)
 }
 
 void CGuildHouseBase::Reset( const HOUSING_ITEM& kInfo )
 {
-	// 실제로 재설치 패킷을 전송하는 함수 
+	// Function that actually sends the reinstall packet
 	GH_Fntr_Info kSendInfo;
 	kSendInfo.dwItemId = kInfo.m_nIndex;
 	kSendInfo.bSetup = kInfo.m_bDeploy;	
@@ -248,7 +248,7 @@ void CGuildHouseBase::ApplyEFTexture( )
 	if( !pWorld->IsWorldGuildHouse() )
 		return;
 
-	// 벽지, 장판 해체시 복구flag
+	// Restore flag when removing wallpaper/flooring
 	BOOL bWallTex = FALSE;
 	BOOL bTileTex = FALSE;
 
@@ -286,7 +286,7 @@ void CGuildHouseBase::ApplyEFTexture( )
 		}
 	}
 
-		//장판, 벽지가 설치된게 없다면 default로 
+		//If no flooring or wallpaper is installed, use default
 	if( !bWallTex )
 		GuildDeploy()->ChangeWallTex( );
 
@@ -326,7 +326,7 @@ BOOL CGuildHouseBase::CreateGuildHouseRoom()
 			{
 				if( SetupFurnitureCtrl( i, m_vecFntInfo.at( i ) ) == TRUE )
 				{
-					SendWorldToClient( GUILDHOUSE_PCKTTYPE_REFRESH, m_vecFntInfo.at( i ), i );	// OBJID와 남은 시간을 갱신시킨다.
+					SendWorldToClient( GUILDHOUSE_PCKTTYPE_REFRESH, m_vecFntInfo.at( i ), i );	// Update OBJID and remaining time.
 				}
 				else
 				{
@@ -351,7 +351,7 @@ BOOL CGuildHouseBase::DestroyGuildHouseRoom()
 		if( m_vecFntInfo.at( i ).bSetup )
 		{
 			m_vecFntInfo.at( i ).objId = NULL_ID;
-			SendWorldToClient( GUILDHOUSE_PCKTTYPE_REFRESH, m_vecFntInfo.at( i ), i );	// OBJID를 초기화 시키고 남은 시간을 갱신시킨다.
+			SendWorldToClient( GUILDHOUSE_PCKTTYPE_REFRESH, m_vecFntInfo.at( i ), i );	// Reset OBJID and update remaining time.
 		}
 	}
 
@@ -361,7 +361,7 @@ BOOL CGuildHouseBase::DestroyGuildHouseRoom()
 
 BOOL CGuildHouseBase::IsEnteranceAble( FLWSUser* pUser )
 {
-	if( m_tUpkeepTime == 0 )	// 유지 기간이 만료되었다.
+	if( m_tUpkeepTime == 0 )	// The upkeep period has expired.
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDHOUSE_EXPIRATION );
 		return FALSE;
@@ -370,7 +370,7 @@ BOOL CGuildHouseBase::IsEnteranceAble( FLWSUser* pUser )
 	if( !IsValidObj( pUser ) || pUser->m_idGuild != m_dwGuildId )
 		return FALSE;
 
-	if( CreateGuildHouseRoom() )	// 입장자가 한명도 없어서 방이 생성되지 않은 경우 생성시킨다.
+	if( CreateGuildHouseRoom() )	// If the room was not created because nobody entered, create it.
 		return TRUE;
 
 	return FALSE;
@@ -406,7 +406,7 @@ void CGuildHouseBase::CheckDestroyRoom( FLWSUser* pUser )
 		CObj* pObj;
 		FOR_LINKMAP( pWorld, vPosCenter, pObj, nRange, CObj::linkPlayer, static_cast<int>( m_dwGuildId ) )
 		{
-			if( pObj->GetType() == OT_MOVER && static_cast<CMover*>( pObj )->IsPlayer() && pUser != pObj )	// 내가 아닌 다른 사람이 남아있는 경우다.
+			if( pObj->GetType() == OT_MOVER && static_cast<CMover*>( pObj )->IsPlayer() && pUser != pObj )	// Case where someone other than me remains.
 				return;
 		}
 		END_LINKMAP
@@ -414,7 +414,7 @@ void CGuildHouseBase::CheckDestroyRoom( FLWSUser* pUser )
 		if( g_xWSUserManager->HasUserSameWorldnLayer( pUser ) )
 			return;
 
-		DestroyGuildHouseRoom();	// 한명도 남아있지 않은 경우 - 방만 파괴시킨다.
+		DestroyGuildHouseRoom();	// If nobody is left - destroy only the room.
 	}
 }
 
@@ -424,7 +424,7 @@ BOOL CGuildHouseBase::IsAuthority( FLWSUser* pUser, int nPacketType )
 	CGuild* pGuild = g_GuildMng.GetGuild( m_dwGuildId );
 	if( !pGuild )	return FALSE;
 
-	if( nPacketType == GUILDHOUSE_PCKTTYPE_UPKEEP ) // 유지비는 권한만 있으면 OK!
+	if( nPacketType == GUILDHOUSE_PCKTTYPE_UPKEEP ) // Upkeep only needs permission!
 	{
 		if( !pGuild->IsAuthority( pUser->m_idPlayer, PF_GUILDHOUSE_UPKEEP ) )
 		{
@@ -434,12 +434,12 @@ BOOL CGuildHouseBase::IsAuthority( FLWSUser* pUser, int nPacketType )
 	}
 	else 
 	{
-		if( !pGuild->IsAuthority( pUser->m_idPlayer, PF_GUILDHOUSE_FURNITURE ) )	// 가구 제어 권한 검사(텔레포터 포함)
+		if( !pGuild->IsAuthority( pUser->m_idPlayer, PF_GUILDHOUSE_FURNITURE ) )	// Check furniture control permission (including teleporter)
 		{
 			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_LEVEL );
 			return FALSE;
 		}
-		else if( pUser->GetWorld()->GetID() != m_dwWorldId || static_cast< DWORD >( pUser->GetLayer() ) != m_dwGuildId )	// 현재 유저가 길드하우스 내에 있는가?
+		else if( pUser->GetWorld()->GetID() != m_dwWorldId || static_cast< DWORD >( pUser->GetLayer() ) != m_dwGuildId )	// Is the current user inside the guild house?
 			return FALSE;
 	}
 	
@@ -448,7 +448,7 @@ BOOL CGuildHouseBase::IsAuthority( FLWSUser* pUser, int nPacketType )
 
 BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_Info& gfi, int nIndex )
 {
-	// 길드하우스 관련 권한 검사
+	// Check guild house related permissions
 	if( !IsAuthority( pUser, nPacketType ) )
 		return FALSE;
 					
@@ -510,8 +510,8 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 	
 		case GUILDHOUSE_PCKTTYPE_UPKEEP:
 			{
-				gfi.tKeepTime = gfi.dwItemId * UPKEEP_DAY_TIME + ( GetUpkeepTime() ? GetUpkeepTime() : time_null() );	// 최종 설정될 유지기간(초) : 만료시간
-				time_t nTotalDays = ( gfi.tKeepTime - time_null() ) / UPKEEP_DAY_TIME;	// 총 남은 유지기간(일) : 현재 + 추가
+				gfi.tKeepTime = gfi.dwItemId * UPKEEP_DAY_TIME + ( GetUpkeepTime() ? GetUpkeepTime() : time_null() );	// Final upkeep period to be set (seconds): expiry time
+				time_t nTotalDays = ( gfi.tKeepTime - time_null() ) / UPKEEP_DAY_TIME;	// Total remaining upkeep period (days): current + added
 				if( nTotalDays >= MAX_UPKEEP_DAY || nTotalDays <= 0 )
 				{
 					pUser->AddDefinedText( TID_GAME_GUILDHOUSE_TAX_MAX, "%d", MAX_UPKEEP_DAY );
@@ -814,7 +814,7 @@ BOOL CGuildHouseBase::OnGuildHousePacket( int nPacketType, GuildHouse_Furniture_
 				if( pProp )
 				{
 					CString str;
-					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_INSTALL_SUCCESS ), pProp->szName );		//설치성공 
+					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_INSTALL_SUCCESS ), pProp->szName );		//Install succeeded
 					g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_GUILDHOUSE_FUR_INSTALL_SUCCESS ) );
 				}
 			}
@@ -832,7 +832,7 @@ BOOL CGuildHouseBase::OnGuildHousePacket( int nPacketType, GuildHouse_Furniture_
 				if( pProp )
 				{
 					CString str;
-					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_DISMANTLE_SUCCESS ), pProp->szName );	//해체 성공  
+					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_DISMANTLE_SUCCESS ), pProp->szName );	//Removal succeeded
 					g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_GUILDHOUSE_FUR_DISMANTLE_SUCCESS ) );
 				}
 			}
@@ -849,7 +849,7 @@ BOOL CGuildHouseBase::OnGuildHousePacket( int nPacketType, GuildHouse_Furniture_
 				if( pProp )
 				{
 					CString str;
-					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_REINSTALL_SUCCESS ), pProp->szName );	//재설치 성공 
+					str.Format( GETTEXT( TID_GAME_GUILDHOUSE_FUR_REINSTALL_SUCCESS ), pProp->szName );	//Reinstall succeeded
 					g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_GUILDHOUSE_FUR_REINSTALL_SUCCESS ) );
 				}
 			}
@@ -866,7 +866,7 @@ BOOL CGuildHouseBase::OnGuildHousePacket( int nPacketType, GuildHouse_Furniture_
 		case GUILDHOUSE_PCKTTYPE_UPKEEP:
 			SetUpkeeptime( gfi.tKeepTime );
 #ifdef __CLIENT
-			// 유지비 입금 완료 텍스트 ID.
+			// Text ID for upkeep payment complete.
 			g_WndMng.PutString( prj.GetText( TID_MMI_GUILDHOUSERENTALSUCCESS ), NULL, prj.GetTextColor( TID_MMI_GUILDHOUSERENTALSUCCESS ) );
 #endif // __CLIENT
 			return TRUE;
@@ -908,7 +908,7 @@ BOOL CGuildHouseBase::SetupFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info 
 	if( !pItemProp )	return FALSE;
 
 #ifdef __WORLDSERVER
-	// 레이어가 존재하는지 확인하고 가구 컨트롤 생성...
+	// Check that the layer exists and create the furniture control...
 	CWorld* pWorld = g_WorldMng.GetWorld( m_dwWorldId );
 	if( pWorld && pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwGuildId ) ) )
 	{
@@ -918,7 +918,7 @@ BOOL CGuildHouseBase::SetupFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info 
 		}
 
 		CCtrl* pCtrl = NULL;
-		if( pItemProp->dwItemKind2 == IK2_GUILDHOUSE_NPC )	// 텔레포터는 NPC이기 때문에 무버를 생성해야 한다.
+		if( pItemProp->dwItemKind2 == IK2_GUILDHOUSE_NPC )	// A teleporter is an NPC, so a mover must be created.
 		{
 			pCtrl = static_cast<CCtrl*>( CreateObj( D3DDEVICE, OT_MOVER, pItemProp->dwLinkKind ) );
 			CMover* pMover = static_cast<CMover*>( pCtrl );
@@ -951,8 +951,8 @@ BOOL CGuildHouseBase::SetupFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info 
 		}
 	}
 
-	if( !m_vecFntInfo.at( nIndex ).bSetup )	// 현재 해제되어 있던거만 능력치 설정
-		SetDSTFunriture( pItemProp );	// 가구 능력치 설정
+	if( !m_vecFntInfo.at( nIndex ).bSetup )	// Set stats only for items that were previously uninstalled
+		SetDSTFunriture( pItemProp );	// Set furniture stats
 #endif // __WORLDSERVER
 
 	m_vecFntInfo.at( nIndex ) = gfi;
@@ -969,14 +969,14 @@ BOOL CGuildHouseBase::RemoveFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info
 	CWorld* pWorld = g_WorldMng.GetWorld( m_dwWorldId );
 	if( pWorld && pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwGuildId ) ) )
 	{
-		// 가구 컨트롤을 찾아서 삭제
+		// Find and delete the furniture control
 		CCtrl* pCtrl = prj.GetCtrl( m_vecFntInfo.at( nIndex ).objId );
 		if( pCtrl )
 			pCtrl->Delete();
 	}
 	
-	if( m_vecFntInfo.at( nIndex ).bSetup )	// 현재 설치되어 있던거만 능력치 해제
-		ResetDSTFunriture( pItemProp );	// 가구 능력치 해제
+	if( m_vecFntInfo.at( nIndex ).bSetup )	// Remove stats only for items that were previously installed
+		ResetDSTFunriture( pItemProp );	// Remove furniture stats
 #endif // __WORLDSERVER
 	m_vecFntInfo.at( nIndex ) = gfi;
 	return TRUE;
@@ -993,12 +993,12 @@ BOOL CGuildHouseBase::ResetFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info 
 	CWorld* pWorld = g_WorldMng.GetWorld( m_dwWorldId );
 	if( pWorld && pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwGuildId ) ) )
 	{
-		// 일단 먼저 재배치할 가구를 삭제한다.
+		// First delete the furniture to be rearranged.
 		CCtrl* pCtrl	= prj.GetCtrl( m_vecFntInfo.at( nIndex ).objId );
 		if( pCtrl )
 		{
-			pCtrl->Delete();	// 삭제
-			// 그리고 다시 생성!!!
+			pCtrl->Delete();	// Delete
+			// And then create it again!!!
 			pCtrl = (CCtrl*)CreateObj( D3DDEVICE, OT_CTRL, pItemProp->dwLinkKind );
 			if( pCtrl )
 			{
@@ -1080,7 +1080,7 @@ int	CGuildHouseSmall::GetMaxListUpNum( PT_ITEM_SPEC pItemProp )
 	return MAX_LISTUP_NUM;
 }
 
-// 소형 길드하우스는 종류별 개수 제한만 있다.
+// Small guild houses only have a per-type count limit.
 BOOL CGuildHouseSmall::IsSetupAble( FLWSUser* pUser, int nIndex )
 {	
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_vecFntInfo.at( nIndex ).dwItemId );
@@ -1424,7 +1424,7 @@ void CGuildHouseMng::ReqBuyGuildHouse( FLWSUser* pUser )
 	if( IsBuyAble( pUser ) )
 	{
 		pUser->AddGold( -BUY_PENYA );
-		g_DPSrvr.PutPenyaLog( pUser, "f", "GUILDHOUSE_BUY", BUY_PENYA ); // 페냐 로그
+		g_DPSrvr.PutPenyaLog( pUser, "f", "GUILDHOUSE_BUY", BUY_PENYA ); // Penya log
 
 		BEFORESENDDUAL( ar, PACKETTYPE_GUILDHOUSE_BUY, DPID_UNKNOWN, DPID_UNKNOWN );
 		ar << pUser->m_idPlayer << pUser->m_idGuild;
@@ -1532,14 +1532,14 @@ BOOL CGuildHouseMng::IsGuildHouse( DWORD dwWorldId )
 
 BOOL CGuildHouseMng::IsLoginAble( FLWSUser* pUser, DWORD dwWorldId, int nLayer )
 {
-	if( !IsGuildHouse( dwWorldId ) )	// 접속할때 World가 길드하우스가 아니면 패스!!!
+	if( !IsGuildHouse( dwWorldId ) )	// On connect, skip if the World is not a guild house!!!
 		return TRUE;
 
-	if( pUser->m_idGuild != static_cast< DWORD >( nLayer ) )	// 일단 길드하우스라면 최종 접속 레이어가 캐릭터의 길드ID와 일치해야 한다.
+	if( pUser->m_idGuild != static_cast< DWORD >( nLayer ) )	// If it is a guild house, the last-connected layer must match the character's guild ID.
 		return FALSE;
 	
 	CGuildHouseBase* pGuildHouse = GetGuildHouse( pUser->m_idGuild );
-	if( pGuildHouse )	// 입장 가능한 캐릭터이면 휴식 포인트를 요청한다.
+	if( pGuildHouse )	// If the character may enter, request rest points.
 		return pGuildHouse->IsEnteranceAble( pUser );
 	
 	return FALSE;
@@ -1556,11 +1556,11 @@ BOOL CGuildHouseMng::EnteranceGuildHouse( FLWSUser* pUser, DWORD dwComebackItemI
 
 	switch( dwComebackItemId )
 	{
-		case NULL_ID :	// 길드하우스 귀환 주문서를 사용하지 않은 경우(NPC 입장 메뉴 선택)
+		case NULL_ID :	// When the guild house return scroll was not used (NPC entry menu selected)
 			{
 #ifdef __GUILD_HOUSE_MIDDLE
 
-				if( dwGHIndex != NULL_ID )	// 마을에 위치한 길드하우스 문을 통해 입장하는 경우
+				if( dwGHIndex != NULL_ID )	// When entering through the guild house door located in town
 				{
 					if( pGuildHouse->GetGuildHouseId() != dwGHIndex )
 					{
@@ -1685,8 +1685,8 @@ void CGuildHouseMng::ProcessExpired()
 {
 	for( MapGuildHouse::iterator it=m_mapGuildHouse.begin(); it!=m_mapGuildHouse.end(); it++ )
 	{
-		int nIndex = it->second->GetFirstExpiredFurnitureIndex();	// 기간이 만료된 가구 한개를 가져온다.
-		if( nIndex != NULL_ID )	// 기간이 만료된 가구가 있는 경우 리스트에서 제거한다.
+		int nIndex = it->second->GetFirstExpiredFurnitureIndex();	// Get one furniture item whose period has expired.
+		if( nIndex != NULL_ID )	// If there is an expired furniture item, remove it from the list.
 		{
 			CAr ar;
 			ar << it->first << GUILDHOUSE_PCKTTYPE_LISTDROP << nIndex;
@@ -1696,9 +1696,9 @@ void CGuildHouseMng::ProcessExpired()
 			GuildHouseDBMng->PostRequest( GUILDHOUSE_DEFAULT_PACKET, lpBuf, nBufSize );
 		}
 
-		if( it->second->GetUpkeepTime() <= time_null() )	// 길드하우스 유지 기간이 만료된 경우
+		if( it->second->GetUpkeepTime() <= time_null() )	// When the guild house upkeep period has expired
 		{
-			if( it->second->GetUpkeepTime() > 0 )	// 길드하우스가 활성화 되어있는 상태이면 비활성화 시킨다.
+			if( it->second->GetUpkeepTime() > 0 )	// If the guild house is active, deactivate it.
 			{
 #ifdef __GUILD_HOUSE_MIDDLE
 				CAr ar;
@@ -1716,8 +1716,8 @@ void CGuildHouseMng::ProcessExpired()
 				GuildHouseDBMng->PostRequest( GUILDHOUSE_DEFAULT_PACKET, lpBuf, nBufSize );
 #endif // __GUILD_HOUSE_MIDDLE
 			}
-		//	기능 제거(나중에 필요할지 몰라서... 남겨둠...
-		//	else if( it->second->GetFurnitureListSize() == 0 )	// 길드하우스가 비활성회 상태이고 가구 목록이 비어있는 경우는 길드하우스를 파괴한다.
+		//	Feature removed (left in case it is needed later...
+		//	else if( it->second->GetFurnitureListSize() == 0 )	// If the guild house is inactive and the furniture list is empty, destroy the guild house.
 		//		GuildHouseDBMng->PostRequest( GUILDHOUSE_REMOVE, NULL, 0, it->first );
 		}
 	}
@@ -2307,7 +2307,7 @@ const TCHAR* CGuildHouseMng::GetNoticeMessage( DWORD dwGHType, int nState )
 	{
 		switch( nState )
 		{
-		case GH_TENDER_OPEN:		// 입찰준비
+		case GH_TENDER_OPEN:		// Bid preparation
 			{
 				if( ptTenderData->nTenderArea == GH_AREA_FLARIS )
 				{
@@ -2324,13 +2324,13 @@ const TCHAR* CGuildHouseMng::GetNoticeMessage( DWORD dwGHType, int nState )
 			}
 			break;
 
-		case GH_TENDER_CANCEL:		// 입찰없음
+		case GH_TENDER_CANCEL:		// No bid
 			{
 				FLStrcpy( m_szNoticeMessage, _countof( m_szNoticeMessage ), prj.GetText( TID_MMI_GHOUSE_NOTWEEKBIDGUILDHOUSE ) );
 			}
 			break;
 
-		case GH_TENDER_TENDER:		// 입찰진행중
+		case GH_TENDER_TENDER:		// Bidding in progress
 			{
 				if( ptTenderData->nTenderArea == GH_AREA_FLARIS )
 				{
@@ -2347,7 +2347,7 @@ const TCHAR* CGuildHouseMng::GetNoticeMessage( DWORD dwGHType, int nState )
 			}
 			break;
 
-		case GH_TENDER_TENDER_RESULT:	// 입찰종료
+		case GH_TENDER_TENDER_RESULT:	// Bidding ended
 			{
 				FLStrcpy( m_szNoticeMessage, _countof( m_szNoticeMessage ), prj.GetText( TID_MMI_GHOUSE_GUILDBIDENDMASSAGE ) );
 			}
@@ -3005,7 +3005,7 @@ void CGuildHouseMng::RemoveGuildHouseDoor( CGuildHouseBase* pGuildHouse )
 
 CGuildHouseBase* CGuildHouseMng::ReMakeGuildHouse( DWORD dwGuildId, DWORD dwWorldId )
 {
-	// 해당 길드하우스 내에 있는 유저를 밖으로 보내고 보자..
+	// Send users inside that guild house outside first..
 	CGuildHouseBase* pGuildHouse = GetGuildHouse( dwGuildId );
 	CGuild* pGuild = g_GuildMng.GetGuild( dwGuildId );
 	if( pGuildHouse != NULL && pGuild != NULL )

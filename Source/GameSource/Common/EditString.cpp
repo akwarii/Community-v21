@@ -21,7 +21,7 @@ using namespace nsEditString;
 #pragma region Contruction
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString()
 :	CString()
@@ -44,7 +44,7 @@ CEditString::CEditString()
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( const CString& stringSrc )
 :	CString( stringSrc )
@@ -68,7 +68,7 @@ CEditString::CEditString( const CString& stringSrc )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( const CEditString& stringSrc )
 :	CString( stringSrc )
@@ -84,7 +84,7 @@ CEditString::CEditString( const CEditString& stringSrc )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( TCHAR ch, int nRepeat )
 :	CString( ch, nRepeat )
@@ -103,7 +103,7 @@ CEditString::CEditString( TCHAR ch, int nRepeat )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( LPCTSTR lpch, int nLength ) 
 :	CString( lpch, nLength )
@@ -122,7 +122,7 @@ CEditString::CEditString( LPCTSTR lpch, int nLength )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( const unsigned char* psz ) 
 :	CString( psz )
@@ -141,7 +141,7 @@ CEditString::CEditString( const unsigned char* psz )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( LPCWSTR lpsz )
 :	CString( lpsz )
@@ -160,7 +160,7 @@ CEditString::CEditString( LPCWSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CEditString::CEditString( LPCSTR lpsz ) 
 :	CString( lpsz )
@@ -181,7 +181,7 @@ CEditString::CEditString( LPCSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CEditString::~CEditString()
 {
@@ -189,7 +189,7 @@ CEditString::~CEditString()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
+// Initialize
 //---------------------------------------------------------------------------------------------
 void CEditString::Init( int nWidth, SIZE sizeFont )
 {
@@ -199,7 +199,7 @@ void CEditString::Init( int nWidth, SIZE sizeFont )
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
+// Initialize
 //---------------------------------------------------------------------------------------------
 void CEditString::Init( CD3DFont* pFont, CRect* pRect )
 {
@@ -209,7 +209,7 @@ void CEditString::Init( CD3DFont* pFont, CRect* pRect )
 	BOOL bAlign		= FALSE;
 
 	if( m_nWidth != pRect->Width() ||
-		m_pFont != pFont )	// 사이즈와 폰트 둘중에 하나라도 기존것과 다르다면 정렬을 해주어야한다.
+		m_pFont != pFont )	// If either the size or the font differs from the existing one, a re-sort is needed.
 		bAlign = TRUE;
 
 	m_pFont		= pFont;
@@ -223,7 +223,7 @@ void CEditString::Init( CD3DFont* pFont, CRect* pRect )
 #pragma region AddString
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -249,7 +249,7 @@ void CEditString::AddString( LPCTSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -275,7 +275,7 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -301,7 +301,7 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -327,7 +327,7 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wC
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -346,7 +346,7 @@ void CEditString::AddString( char ch )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -365,7 +365,7 @@ void CEditString::AddString( char ch,	DWORD dwColor, DWORD dwStyle )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String ( add a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -384,7 +384,7 @@ void CEditString::AddString( char ch, DWORD dwColor, DWORD dwStyle, WORD wCodePa
 
 
 //---------------------------------------------------------------------------------------------
-// Add EditString ( 편집 문자열 추가 )
+// Add EditString ( add an edit string )
 // param	: string
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -405,7 +405,7 @@ void CEditString::AddEditString( const CEditString& string )
 
 
 //---------------------------------------------------------------------------------------------
-// Add ParseString ( 분석 문자열 추가 )
+// Add ParseString ( add a parse string )
 // param	: lpsz
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -419,7 +419,7 @@ void CEditString::AddParsingString( LPCTSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// Add ParseString ( 분석 문자열 추가 )
+// Add ParseString ( add a parse string )
 // param	: lpsz
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -433,7 +433,7 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Add ParseString ( 분석 문자열 추가 )
+// Add ParseString ( add a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -447,7 +447,7 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 
 
 //---------------------------------------------------------------------------------------------
-// Add ParseString ( 분석 문자열 추가 )
+// Add ParseString ( add a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -467,7 +467,7 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: string
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -486,7 +486,7 @@ void CEditString::SetString( LPCTSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: string, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -505,7 +505,7 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: string, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -524,7 +524,7 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: string
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -543,7 +543,7 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wC
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: lpsz
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -562,7 +562,7 @@ void CEditString::SetString( char* lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String ( set a string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -581,7 +581,7 @@ void CEditString::SetString( char* lpsz, DWORD dwColor , DWORD dwStyle, WORD wCo
 
 
 //---------------------------------------------------------------------------------------------
-// Set ParseString ( 분석 문자열 설정 )
+// Set ParseString ( set a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -596,7 +596,7 @@ void CEditString::SetParsingString( LPCTSTR lpsz )
 
 
 //---------------------------------------------------------------------------------------------
-// Set ParseString ( 분석 문자열 설정 )
+// Set ParseString ( set a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -611,7 +611,7 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Set ParseString ( 분석 문자열 설정 )
+// Set ParseString ( set a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -627,7 +627,7 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 
 
 //---------------------------------------------------------------------------------------------
-// Set ParseString ( 분석 문자열 설정 )
+// Set ParseString ( set a parse string )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -643,7 +643,7 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 
 
 //---------------------------------------------------------------------------------------------
-// Set Edit String ( 편집 문자열 설정 )
+// Set Edit String ( set an edit string )
 // param	: string
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -822,7 +822,7 @@ void CEditString::GetTextFormat( CString& str )
 			}
 
 #ifdef __HYPERLINK_ITEM16
-			//gmpbigsun: 아래코드는 뭘 할려고 한걸까?? 하이퍼 스타일이 다르고 칼라가 다르면 무조건 아이템링크인가?
+			//gmpbigsun: What was the code below trying to do?? If the hyper style and the color differ, is it always an item link?
 			//if( dwStyleHI != dwOldStyleHI || dwColor != dwOldColor )
 			//{
 			//	if( nHIMarkCnt )
@@ -919,7 +919,7 @@ void CEditString::GetTextFormat( CString& str )
 void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage, CString& string, CDWordArray& adwColor, CByteArray& abyStyle, CWordArray& awCodePage, DWORD dwPStyle )
 {
 	FLASSERT( wCodePage );
-	// #cffffffff // 칼라 
+	// #cffffffff // color
 	// #u // underline
 	// #b // bold
 	DWORD dwCurColor = dwColor;
@@ -931,7 +931,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 	
 	for( int i = 0; i < nLen; i++ )
 	{
-		if( lpsz[ i ] == '#' ) // 인식 코드
+		if( lpsz[ i ] == '#' ) // Recognition code
 		{
 			if( ++i >= nLen )
 				break;
@@ -1017,15 +1017,15 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 					}
 				}
 				break;
-			default: // 명령코드를 발견 못했을 경우 
+			default: // When no command code was found
 				if( dwPStyle & PS_USE_MACRO )
 				{
-					// #코드를 넣어준다
+					// Insert the # code
 					strTemp += lpsz[ i - 1 ];
 					adwColor.Add( dwCurColor );
 					abyStyle.Add( (BYTE)( dwCurStyle ) );			
 					awCodePage.Add( (WORD)( wCurCodePage ) );
-					// 다음 문자를 넣어준다.
+					// Insert the next character.
 					strTemp += lpsz[ i ];
 					adwColor.Add( dwCurColor );
 					abyStyle.Add( (BYTE)( dwCurStyle ) );
@@ -1051,8 +1051,8 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 
 					if( dwPStyle & PS_USE_MACRO )
 					{
-						//gmpbigsun_WKG : 여기서 링크 아이템정보를 분석해서 Data로 남겨야 한다.
-						//masterid, itemOid, linenum, seq = 0( 한줄당 한개만 유효하다고 가정한다 )
+						//gmpbigsun_WKG : Here the link item info must be analyzed and left as Data.
+						//masterid, itemOid, linenum, seq = 0( assume only one is valid per line )
 
 						char szMasterID[9];
 						char szItemID[5];
@@ -1067,19 +1067,19 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 
 						if( dwPStyle & PS_REALADDING_CHATWND )
 						{
-							//실제로 채팅출력창에 들어가는 녀석만 데이터를 남긴다.
+							//Leave data only for those that actually go into the chat output window.
 							CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetApplet( 1014 ); //APP_COMMUNICATION_CHAT
 							if( !pWndChat )
 								break;
 
-							//일단 임시저장소에 보관
+							//For now, keep it in a temporary store
 							HLITEM_DATA& kReceData = pWndChat->m_kTempHLData_Receive;
 							kReceData._masterID = (DWORD)_atoi64( szMasterID );
 							kReceData._itemID = atoi( szItemID );
 							kReceData._wLine = pWndChat->GetLineCount( );
 
 							DWORD tmp = kReceData._wLine;
-							DWORD key = ( tmp << 16 ) | 0; // 한라인당 한개만 일단 ( 라인번호 | 순서 )
+							DWORD key = ( tmp << 16 ) | 0; // For now only one per line ( line number | order )
 							pWndChat->m_cHyperLinkItems.insert( HyperLinkItemContainer::value_type( key, kReceData ) );
 						}
 			
@@ -1269,7 +1269,7 @@ void CEditString::Adjust( CD3DFont* pFont, CRect* pRect )
 	TCHAR str[ 3 ] = _T( "가" );
 	m_sizeFont = pFont->GetTextExtent(str);
 	BOOL bAlign = FALSE;
-	// 사이즈와 폰트 둘중에 하나라도 기존것과 다르다면 정렬을 해주어야한다.
+	// If either the size or the font differs from the existing one, a re-sort is needed.
 	if( m_nWidth != pRect->Width() || m_pFont != pFont )
 		bAlign = TRUE;
 	m_nWidth = pRect->Width();
@@ -1298,7 +1298,7 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 	if( GetLineCount() )
 	{
 		nOffset = GetLineOffset( nBeginLine );
-		//  라인옵셋 값이 이상 값이라면 
+		//  If the line offset value is abnormal
 		if( nOffset < 0 || nOffset >= nLength ) 
 			FLERROR_LOG( PROGRAM_NAME, _T( "pos = %c, LineCount = %d, Length = %d" ), nOffset, GetLineCount(), nLength );
 	}
@@ -1311,7 +1311,7 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 	int nOffAdd = 0;
 
 	BOOL bWordAlign		= FALSE;
-	// g_xFlyffConfig->GetMainLanguage()를 constructor에서 호출 할 수 없기에 여기서 한다.
+	// g_xFlyffConfig->GetMainLanguage() cannot be called in the constructor, so it is done here.
 	int nLang	= g_xFlyffConfig->GetMainLanguage();
 	switch( nLang )
 	{

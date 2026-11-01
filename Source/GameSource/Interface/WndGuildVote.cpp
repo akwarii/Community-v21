@@ -9,7 +9,7 @@ extern	CGuildMng	g_GuildMng;
 
 
 /****************************************************
-  WndId : APP_GUILDVOTE - 길드투표창
+  WndId : APP_GUILDVOTE - Guild vote window
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
 CWndGuildVote::CWndGuildVote() 
@@ -31,7 +31,7 @@ void CWndGuildVote::UpdateDataAll()
 void CWndGuildVote::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndEdit* pEdit;
 	
@@ -82,17 +82,17 @@ void CWndGuildVote::OnInitialUpdate()
 	pWndButton[ 3 ] = (CWndButton*)GetDlgItem( WIDC_RADIO4 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_VOTE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndGuildVote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -127,7 +127,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				break;
 			}
-		// 길드 투표 설정
+		// Guild vote setup
 		case WIDC_VOTE_SETTING:
 			{
 				if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )
@@ -143,10 +143,10 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				m_pWndGuildVoteSeting->Initialize( this );
 				break;
 			}
-		// 길드 투표
+		// Guild vote
 		case WIDC_VOTE:
 			{
-				// 현재 투표할 메뉴가 완료된것이냐?
+				// Is the menu currently being voted on complete?
 				CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_COMBOBOX1);
 
 				if( pCombo->GetCurSel() == -1 )
@@ -260,7 +260,7 @@ void CWndGuildVoteSeting::OnDraw( C2DRender* p2DRender )
 void CWndGuildVoteSeting::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	if( m_nSelect != -1 )
 	{
@@ -291,14 +291,14 @@ void CWndGuildVoteSeting::OnInitialUpdate()
 		
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildVoteSeting::Initialize( CWndBase* pWndParent ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_VOTESETING );
@@ -325,7 +325,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 { 
 	switch( nID )
 	{
-	// 길드 설정창 클리어
+	// Clear the guild setup window
 	case WIDC_VOTE_CLEAR:
 		{
 			CWndEdit* pEdit;
@@ -346,14 +346,14 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			m_nSelect = -1;
 		}
 		break;
-	// 길드 투표 시작
+	// Start guild vote
 	case WIDC_VOTE_START:
 		{
 			CGuild* pGuild = g_pPlayer->GetGuild();
 
 			if( pGuild )
 			{
-				// 현재 투표할 메뉴가 완료된것이냐?
+				// Is the menu currently being voted on complete?
 				CWndComboBox* pCombo = (CWndComboBox*)GetParentWnd()->GetDlgItem(WIDC_COMBOBOX1);
 
 				if( m_nSelect != -1 )
@@ -383,7 +383,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				}
 				
 
-				// 입력사항 체크 부분...
+				// Input check part...
 				CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 				CWndEdit* pEdit2 = (CWndEdit*) GetDlgItem( WIDC_EDIT2 );
 
@@ -444,7 +444,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			Destroy();
 		}
 		break;
-	// 길드투표 끝내기
+	// End guild vote
 	case WIDC_VOTE_FINISH:
 		{
 			CWndComboBox* pCombo = (CWndComboBox*)GetParentWnd()->GetDlgItem(WIDC_COMBOBOX1);

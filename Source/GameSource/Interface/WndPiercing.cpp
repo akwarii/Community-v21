@@ -99,7 +99,7 @@ void CWndPiercing::OnDraw( C2DRender* p2DRender )
 		int nCost = 0;
 		PT_ITEM_SPEC pItemProp = m_pItemElem[0]->GetProp();
 		if( pItemProp )
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 			nCost = 100000;
 
 		char buff[10] = { 0 };
@@ -173,7 +173,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
 
-	// 아이템이 인벤토리에서 왔는가?
+	// Did the item come from the inventory?
 	if( !(pShortcut->m_dwShortcut == SHORTCUT_ITEM) && !(pWndFrame->GetWndId() == APP_INVENTORY) )
 		return FALSE;
 		
@@ -188,18 +188,18 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if(pItemElem == NULL)
 		return FALSE;
 
-	// 아이템( 방어구, 무기구 )
+	// Item ( armor, weapon )
 	if( PtInRect(&m_Rect[0], point) )
 	{
-// //sun: 9,10차 제련 __ULTIMATE
+// //sun: 9th,10th refinement __ULTIMATE
 // 		if( pItemElem->GetProp()->dwItemKind3 != IK3_SUIT )
 // 		{
 // 			g_WndMng.PutString( prj.GetText(TID_PIERCING_POSSIBLE_ITEM), NULL, prj.GetTextColor(TID_PIERCING_POSSIBLE_ITEM) );
 // 			return FALSE;
 // 		}
 		
-		// 4개 초과로 피어싱 할수 없음
-//sun: 12, 무기 피어싱
+		// Cannot pierce more than 4
+//sun: 12, Weapon piercing
 		if( pItemElem->GetProp()->IsBaruna() == TRUE 
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 			&& pItemElem->GetProp()->dwItemKind3 != IK3_SUIT
@@ -242,16 +242,16 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	else
 	if( PtInRect(&m_Rect[1], point) )
 	{
-		// 파워다이스 8, 10만 사용할수 있음
+		// Only Power Dice 8 and 10 can be used
 		if( m_pItemElem[0] )
 		{
-//sun: 8차 제련 아이템 변경
+//sun: 8th refinement item change
 			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) 
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 				&& pItemElem->GetProp()->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE)
 #endif
 				)
-//			if( pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_EIGHT && pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_TEN )	//sun: 8차 제련 아이템 변경( < 8 )
+//			if( pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_EIGHT && pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_TEN )	//sun: 8th refinement item change( < 8 )
 			{
 				g_WndMng.PutString( prj.GetText(TID_SBEVE_NOTUSEITEM), NULL, prj.GetTextColor(TID_SBEVE_NOTUSEITEM) );
 				return FALSE;
@@ -268,7 +268,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{
 		if( m_pItemElem[0] )
 		{
-			// 보조아이템은 상용화 아이템만 검사
+			// Only commercial items are checked for auxiliary items
 			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ) 
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 				&& pItemElem->GetProp()->dwID != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 )

@@ -42,7 +42,7 @@ void CWndBank::OnDraw( C2DRender* p2DRender )
 void CWndBank::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -74,7 +74,7 @@ void CWndBank::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"아이템";
+	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl[0];
 	pTabCtrl->InsertItem( 0, &tabTabItem );
 
@@ -151,13 +151,13 @@ void CWndBank::ReSetBank( )
 	}	
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	if( g_pPlayer == NULL )
 		return FALSE;
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 	CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 	if(pWndGuide && pWndGuide->IsVisible()) 
 	{
@@ -184,7 +184,7 @@ void CWndBank::OnLButtonDown( UINT nFlags, CPoint point )
 } 
 BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 {
-	// 인벤토리에서 Bank로 아이템이 Drop되었다. 어디서 왔는지 확인한후 적절히 대응하라.
+	// An item was dropped from the inventory into the Bank. Check where it came from and respond appropriately.
 	if( message == WIN_ITEMDROP )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT)pLResult;
@@ -217,7 +217,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -240,12 +240,12 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
-							//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+							//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
 							g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 							CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 							CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"몇개를 이동하시겠습니까?";
-							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " 갯수 : ";
+							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"How many do you want to move?";
+							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " Quantity : ";
 							pStatic->m_strTitle = strMain;
 							pStaticCount->m_strTitle = strCount;
 						}
@@ -258,7 +258,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				else
 				{
-					// 페냐 (돈)
+					// Penya (money)
 					g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 					memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 					g_WndMng.m_pWndTradeGold->m_dwGold = g_pPlayer->GetGold();
@@ -268,14 +268,14 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					
 					g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 					g_WndMng.m_pWndTradeGold->MoveParentCenter();
-					//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+					//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
 					g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
 
 					CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 					CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-					//CString strMain = "얼마를 이동하시겠습니까?";
+					//CString strMain = "How much do you want to move?";
 					//CString strCount = " SEED : ";
-					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"얼마를 이동하시겠습니까?";
+					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"How much do you want to move?";
 					CString strCount = prj.GetText(TID_GAME_PENYACOUNT );// " pennya : ";
 					pStatic->m_strTitle = strMain;
 					pStaticCount->m_strTitle = strCount;
@@ -305,7 +305,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -329,13 +329,13 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
-							//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+							//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
 							g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 
 							CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 							CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"몇개를 이동하시겠습니까?";
-							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " 갯수 : ";
+							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"How many do you want to move?";
+							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " Quantity : ";
 							pStatic->m_strTitle = strMain;
 							pStaticCount->m_strTitle = strCount;
 						}
@@ -376,7 +376,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						nPutSolt = 2;
 					}
 					
-					// 페냐 (돈)
+					// Penya (money)
 					g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 					memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 					g_WndMng.m_pWndTradeGold->m_dwGold = g_pPlayer->m_dwGoldBank[nPutSolt];
@@ -387,14 +387,14 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					
 					g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 					g_WndMng.m_pWndTradeGold->MoveParentCenter();
-					//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+					//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
 					g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
 
 					CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 					CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-					//CString strMain = "얼마를 이동하시겠습니까?";
+					//CString strMain = "How much do you want to move?";
 					//CString strCount = " SEED : ";
-					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"얼마를 이동하시겠습니까?";
+					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"How much do you want to move?";
 					CString strCount = prj.GetText(TID_GAME_PENYACOUNT );// " pennya : ";
 					pStatic->m_strTitle = strMain;
 					pStaticCount->m_strTitle = strCount;
@@ -411,7 +411,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				break;
 			case WTBID_REPORT:
 				break;
-			case WTBID_CLOSE: // 종료
+			case WTBID_CLOSE: // End
 				{
 //					g_DPlay.SendCloseBankWnd();
 				}
@@ -423,10 +423,10 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 선택 된 아이템 슬롯의 인덱스를 가져온다
+// Get the index of the currently selected item slot
 // param	: void
 // return	: void
-// 설명		: 꼭 이렇게 포인터로 비교해야 하나? 그지같다... 바꿀 시간 없음 패스.
+// Description		: Do we really have to compare by pointer like this? Ugly... no time to change it, skip.
 //---------------------------------------------------------------------------------------------
 BYTE CWndBank::GetCurrentItemSlotIndex()
 {
@@ -445,10 +445,10 @@ BYTE CWndBank::GetCurrentItemSlotIndex()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 선택 된 돈 슬롯의 인덱스를 가져온다
+// Get the index of the currently selected money slot
 // param	: void
 // return	: void
-// 설명		: 꼭 이렇게 포인터로 비교해야 하나? 그지같다... 바꿀 시간 없음 패스.
+// Description		: Do we really have to compare by pointer like this? Ugly... no time to change it, skip.
 //---------------------------------------------------------------------------------------------
 BYTE CWndBank::GetCurrentMoneySlotIndex()
 {
@@ -468,7 +468,7 @@ BYTE CWndBank::GetCurrentMoneySlotIndex()
 
 
 //---------------------------------------------------------------------------------------------------------------------------
-// 패스워드 확인창
+// Password confirmation window
 //---------------------------------------------------------------------------------------------------------------------------
 CWndConfirmBank::CWndConfirmBank() 
 { 
@@ -484,7 +484,7 @@ void CWndConfirmBank::OnDraw( C2DRender* p2DRender )
 void CWndConfirmBank::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	if( g_WndMng.m_pWndBarunaNPC )
 	{
@@ -498,21 +498,21 @@ void CWndConfirmBank::OnInitialUpdate()
 		m_pPass->AddWndStyle( EBS_PASSWORD );
 		m_pPass->SetFocus();
 	}
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_BANK, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -542,7 +542,7 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndEdit *m_pPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 		if( m_pPass )
 		{
-			// 여기서 공백이 있는지 혹은 숫자이외의 것이 오는지 확인
+			// Check here for spaces or anything other than digits
 			char szPass[10] ={0,};
 			FLStrncpy( szPass, _countof( szPass ), m_pPass->GetString(), 10 );
 			if( strlen( szPass ) == 4 )
@@ -564,14 +564,14 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					m_pPass->SetString( "" );
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//					g_WndMng.OpenMessageBox( "숫자 4자리로만 넣어야 합니다. 다시 입력해주세요" );
+//					g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 				}
 			}
 			else
 			{
 				m_pPass->SetString( "" );
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//				g_WndMng.OpenMessageBox( "숫자 4자리로만 넣어야 합니다. 다시 입력해주세요" );
+//				g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 			}
 		}
 	}
@@ -593,7 +593,7 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 //---------------------------------------------------------------------------------------------------------------------------
-// 패스워드 변경창
+// Password change window
 //---------------------------------------------------------------------------------------------------------------------------
 CWndBankPassword::CWndBankPassword() 
 { 
@@ -614,7 +614,7 @@ void CWndBankPassword::SetBankPassword( int nFlags )
 void CWndBankPassword::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndEdit *m_pLastPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	CWndEdit *m_pNewPass = (CWndEdit*)GetDlgItem( WIDC_EDIT2 );
 	CWndEdit *m_pConfirmPass = (CWndEdit*)GetDlgItem( WIDC_EDIT3 );
@@ -642,21 +642,21 @@ void CWndBankPassword::OnInitialUpdate()
 		}
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BANK_PASSWORD, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -688,7 +688,7 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		CWndEdit *m_pConfirmPass = (CWndEdit*)GetDlgItem( WIDC_EDIT3 );
 		if( m_pLastPass && m_pNewPass && m_pConfirmPass )
 		{
-			// 여기서 공백이 있는지 혹은 숫자이외의 것이 오는지 확인
+			// Check here for spaces or anything other than digits
 			char szLastPass[10] ={0,};
 			char szNewPass[10] ={0,};
 			char szConfirmPass[10] ={0,};
@@ -729,7 +729,7 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 						m_pNewPass->SetString( "" );
 						m_pConfirmPass->SetString( "" );
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//						g_WndMng.OpenMessageBox( "숫자 4자리로만 넣어야 합니다. 다시 입력해주세요" );
+//						g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 					}					
 				}
 				else
@@ -737,7 +737,7 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 					m_pNewPass->SetString( "" );
 					m_pConfirmPass->SetString( "" );
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0022) ) );
-//					g_WndMng.OpenMessageBox( "새암호와 암호확인이 다름니다. 다시 입력해주세요" );					
+//					g_WndMng.OpenMessageBox( "The new password and confirmation do not match. Please enter again" );					
 				}
 			}
 			else
@@ -753,7 +753,7 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				m_pNewPass->SetString( "" );
 				m_pConfirmPass->SetString( "" );
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//				g_WndMng.OpenMessageBox( "숫자 4자리로만 넣어야 합니다. 다시 입력해주세요" );
+//				g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 			}
 		}
 	}

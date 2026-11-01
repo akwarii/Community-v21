@@ -21,11 +21,11 @@ public:
 	void	DestroyGame();
 
 	void	Serialize( CAr & ar );
-	BOOL	IsCompletedGame( int nGameNum );	// nGameNum(RMG_...) 게임을 클리어 했는가?
-	BOOL	IsAllCompleted() { return ( m_wGameState == (0x7fff >> (15 - RMG_MAX)) ); } // 모든 미니게임을 클리어 했는가?
+	BOOL	IsCompletedGame( int nGameNum );	// nGameNum(RMG_...) Was the game cleared?
+	BOOL	IsAllCompleted() { return ( m_wGameState == (0x7fff >> (15 - RMG_MAX)) ); } // Have all mini-games been cleared?
 	
-	WORD	m_wGameState;		// 해당 미니게임의 완료여부(각 비트)
-	WORD	m_wNowGame;			// 현재 진행중인 미니게임(해당 비트)
+	WORD	m_wGameState;		// Completion status of that mini-game (each bit)
+	WORD	m_wNowGame;			// Mini-game currently in progress (corresponding bit)
 #ifdef __CLIENT
 	static CRainbowRace* GetInstance();
 	int		GetGameKey();
@@ -38,18 +38,18 @@ public:
 	BOOL	m_bCheckEnd;
 #endif // __CLIENT
 #ifdef __WORLDSERVER
-	void	SetNowGameComplete( FLWSUser* pUser );	// 이번 게임을 완료상태로 만들고 다음 게임을 셋팅한다.
-	void	SetNextMiniGame();	// 다음 게임 셋팅...
+	void	SetNowGameComplete( FLWSUser* pUser );	// Mark this game as completed and set up the next game.
+	void	SetNextMiniGame();	// Set up next game...
 	void	OnMiniGamePacket( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket );
 
-	void	SetFinish()	{ m_bFinished = TRUE; m_wGameState = 0x0000; }		// 완주 설정
-	BOOL	IsFinished() { return m_bFinished; }	// 이미 완주한 놈인가..
+	void	SetFinish()	{ m_bFinished = TRUE; m_wGameState = 0x0000; }		// Set finish
+	BOOL	IsFinished() { return m_bFinished; }	// Has already finished..
 private:
-	int		GetCompletedGameNum();		// 현재까지 완료한 미니게임 개수
+	int		GetCompletedGameNum();		// Number of mini-games completed so far
 	void	SetMiniGame( int nGameNum );
-	CMiniGameBase*	m_pMiniGame;		// 현재 진행중인 미니게임 포인터
+	CMiniGameBase*	m_pMiniGame;		// Pointer to the mini-game currently in progress
 
-	BOOL	m_bFinished;		// 레인보우 레이스 완주했는가..
+	BOOL	m_bFinished;		// Finished the Rainbow Race..
 #endif // __WORLDSERVER
 };
 
@@ -74,25 +74,25 @@ public:
 	static CRainbowRaceMng* GetInstance();
 	
 //	BOOL	LoadScript();
-	int		GetMiniGameSize()			{ return m_vecMiniGame.size(); }	// 미니게임 갯수
-	void	SetState( int nState )	{ m_nState = nState; }				// State 변경
-	int		GetState()				{ return m_nState; }				// 현재 State
+	int		GetMiniGameSize()			{ return m_vecMiniGame.size(); }	// Mini-game count
+	void	SetState( int nState )	{ m_nState = nState; }				// Change State
+	int		GetState()				{ return m_nState; }				// Current State
 
 	void	Process();
-	void	SetNextTime( DWORD dwTick )		{ m_dwNextTime = dwTick; }			// 다음 단계 시간 설정
+	void	SetNextTime( DWORD dwTick )		{ m_dwNextTime = dwTick; }			// Set next stage time
 	CMiniGameBase* GetMiniGame( int nGameNum ) { return m_vecMiniGame[nGameNum]; }
 
-	CRainbowRace*	GetRainbowRacerPtr( DWORD dwPlayerId );	// 해당 플레이어의 레이스 정보를 갖는 포인터를 얻는다.
-	BOOL			IsEntry( DWORD dwPlayerId );	// 해당 플레이어가 진행중인 선수인가?(블링크윙, 스킬, 아이템 막기위해...)
-	BOOL			IsApplicant( DWORD dwPlayerId ) { return GetRainbowRacerPtr( dwPlayerId ) ? TRUE : FALSE; }		// 신청한 유저인가?
-	int				GetApplicantNum() { return m_mapRainbowRace.size(); }	// 참가자 인원 수
-	void			SetApplicationUser( FLWSUser* pUser );		// 플레이어가 신청한 경우..
-	void			SetApplication( DWORD dwPlayerId );		// 신청 등록
-	BOOL			SetDropOut( DWORD dwPlayerId );			// 탈락
-	DWORD			GetNextTime()				{ return m_dwNextTime; }			// 다음 단계로 넘어가는 시간
-	void			OnMiniGamePacket( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket );	// 미니게임 패킷을 받은뒤 처리
-	void			SetRanking( FLWSUser* pUser );	// 레이스를 종료한 캐릭터를 순위에 등록
-	void			SetPrevRanking( std::vector<DWORD> & vecPrevRanking );	// 지난 순위 등록
+	CRainbowRace*	GetRainbowRacerPtr( DWORD dwPlayerId );	// Get the pointer holding that player's race info.
+	BOOL			IsEntry( DWORD dwPlayerId );	// Is that player an active participant? (to block Blinkwing, skills, items...)
+	BOOL			IsApplicant( DWORD dwPlayerId ) { return GetRainbowRacerPtr( dwPlayerId ) ? TRUE : FALSE; }		// Is it a user who applied?
+	int				GetApplicantNum() { return m_mapRainbowRace.size(); }	// Number of participants
+	void			SetApplicationUser( FLWSUser* pUser );		// When the player has applied..
+	void			SetApplication( DWORD dwPlayerId );		// Register application
+	BOOL			SetDropOut( DWORD dwPlayerId );			// Eliminated
+	DWORD			GetNextTime()				{ return m_dwNextTime; }			// Time to move to the next stage
+	void			OnMiniGamePacket( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket );	// Handling after receiving a mini-game packet
+	void			SetRanking( FLWSUser* pUser );	// Register the character that finished the race in the ranking
+	void			SetPrevRanking( std::vector<DWORD> & vecPrevRanking );	// Register past ranking
 	std::vector<DWORD>	GetPrevRanking();
 	
 private:
@@ -103,29 +103,29 @@ private:
 		: dwPlayerId( dwPI ), nCompletedNum( nCN ), dwCompletedTick( dwCT )	{}
 	};
 	std::vector<MINIGMAME_PRIZE_LIST>	m_vecMiniGamePrizeList;
-	void	SetMiniGamePrize( DWORD dwTick );	// 미니게임완료 상품지급예약된 상품을 지급
+	void	SetMiniGamePrize( DWORD dwTick );	// Pay out the reserved mini-game completion prizes
 public:
-	void	SetMiniGamePrizeList( DWORD dwPlayerId, int nCompletedNum, DWORD dwCompletedTick )// 미니게임완료 상품지급 예약
+	void	SetMiniGamePrizeList( DWORD dwPlayerId, int nCompletedNum, DWORD dwCompletedTick )// Reserve mini-game completion prize payout
 	{ m_vecMiniGamePrizeList.push_back( MINIGMAME_PRIZE_LIST( dwPlayerId, nCompletedNum, dwCompletedTick ) ); }
 	
 
 private:
-	BOOL	IsApplicationTime();		// 레인보우 레이스 신청 시간인가?
-	BOOL	IsOpenTime();				// 레인보우 레이스 오픈 시간인가?
-	void	BeginRainbowRace();			// 레인보우 레이스 시작을 클라에 알림(비접속자는 탈락)
-	bool	SetNPC();					// 진행 NPC를 세운다.
-	void	RemoveNPC();				// 레이스가 완료되면 진행 NPC를 제거한다.
-	void	SetPrize();					// 상품을 우편으로 전달한다.
+	BOOL	IsApplicationTime();		// Is it the Rainbow Race application time?
+	BOOL	IsOpenTime();				// Is it the Rainbow Race open time?
+	void	BeginRainbowRace();			// Notify clients of the Rainbow Race start (offline players are eliminated)
+	bool	SetNPC();					// Spawn the progress NPC.
+	void	RemoveNPC();				// Remove the progress NPC when the race is complete.
+	void	SetPrize();					// Deliver the prize by mail.
 	
-	MAPRR					m_mapRainbowRace;	// 각 플레이어에 대한 상태 목록
-	std::vector<CMiniGameBase*>	m_vecMiniGame;		// 미니게임 목록
+	MAPRR					m_mapRainbowRace;	// State list for each player
+	std::vector<CMiniGameBase*>	m_vecMiniGame;		// Mini-game list
 	CLuaBase				m_Lua;
 
-	int			m_nState;					// 현재 상태
-	DWORD		m_dwNextTime;				// 다음 상태로 넘어가는 시간
-	std::vector<OBJID> m_vecNPCId;				// 진행 NPC의 Id
-	std::vector<DWORD> m_vecdwRankingId;			// 순위별 PlayerId
-	std::vector<DWORD> m_vecPrevRanking;			// 지난 5위까지 순위
+	int			m_nState;					// Current state
+	DWORD		m_dwNextTime;				// Time to move to the next state
+	std::vector<OBJID> m_vecNPCId;				// Id of the progress NPC
+	std::vector<DWORD> m_vecdwRankingId;			// PlayerId by rank
+	std::vector<DWORD> m_vecPrevRanking;			// Past rankings up to 5th place
 
 
 

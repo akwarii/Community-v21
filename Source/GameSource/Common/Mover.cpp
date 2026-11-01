@@ -11,9 +11,9 @@
 extern	CGuildCombat	g_GuildCombatMng;
 #include "..\AIInterface\aipet.h"
 
-#include "pet.h"	//sun: 9, 9-10차 펫
+#include "pet.h"	//sun: 9, 9th-10th pet
 
-//sun: 12, 군주
+//sun: 12, Lord
 #ifdef __WORLDSERVER
 #include "../WorldServer/slord.h"
 #include "../WorldServer/FLMapGrid.h"
@@ -22,8 +22,8 @@ extern	CGuildCombat	g_GuildCombatMng;
 #endif	// __WORLDSERVER
 
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "honor.h"			//sun: 13, 달인
+#include "playerdata.h"		//sun: 11, character info integration
+#include "honor.h"			//sun: 13, Master
 #include "Quiz.h"
 
 #ifdef __CLIENT
@@ -73,7 +73,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "EventMonster.h"
 #endif // __EVENT_MONSTER
 
-#include "SecretRoom.h"		//sun: 12, 비밀의 방
+#include "SecretRoom.h"		//sun: 12, secret room
 #include "CreateMonster.h"	//sun: 12, // __NEW_ITEMCREATEMON_SERVER
 
 extern	BOOL CanAdd( DWORD dwGold, int nPlus );
@@ -96,19 +96,19 @@ MEMPOOLER_IMPLEMENT( CMover, 128 );
 const int	MAX_DIALOGFILENAME = 32;
 
 #ifdef __CLIENT
-// 퀘스트 아이콘 확축 프로세스 
+// Quest icon enlarge/shrink process
 BOOL CMover::m_bQuestEmoticonAdd = TRUE;
 FLOAT CMover::m_fQuestEmoticonScale = 1.0f;
 
-//sun: 눈깜박거리기... Neuz
+//sun: eye blinking... Neuz
 LPDIRECT3DTEXTURE9 CMover::m_pTextureEye[2][MAX_HEAD] = { 0, };
 LPDIRECT3DTEXTURE9 CMover::m_pTextureEyeFlash[2][MAX_HEAD] = { 0, };
 
 #endif
 
-#include "collecting.h"	//sun: 11, 채집 시스템
+#include "collecting.h"	//sun: 11, gathering system
 
-// 세트 아이템 이펙트 효과 레벨 단계
+// Set item effect level tier
 #pragma	warning( push )
 #pragma warning( disable : 4480 )
 
@@ -131,7 +131,7 @@ namespace CMover_SetItemSFX
 
 using namespace CMover_SetItemSFX;
 
-// 비스트일 때는 컴팔 안되게..
+// Disable compile when it is a Beast..
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -155,15 +155,15 @@ CMover::CMover()
 CMover::~CMover()  
 {
 #if defined __WORLDSERVER && defined __ENCHANT_BARUNA16		
-	if( IsPlayer() == TRUE )																							//순서 주의 m_bPlayer와 m_CalledNPCOBJID와 관련
+	if( IsPlayer() == TRUE )																							//Mind the order; related to m_bPlayer and m_CalledNPCOBJID
 		GetBarunaNPCSummoner().InactivateNPC( * static_cast< FLWSUser * >( this ) );
 #endif //__ENCHANT_BARUNA16
 
 #ifdef __CLIENT
-	SAFE_DELETE( m_pLadolf );		// g_Object3DMng가 파괴되기전에 부를것
-	SAFE_DELETE( m_pAngel );		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	SAFE_DELETE( m_pLadolf );		// Call before g_Object3DMng is destroyed
+	SAFE_DELETE( m_pAngel );		//sun: 8th Angel summon Neuz, World, Trans
 	SAFE_DELETE( m_pBalloon );		//sun:10, __EVE_BALLOON
-// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
+// Code that tried to attach wings to the cloak		2016.07.11
 //	SAFE_DELETE( m_pCloakWing );
 #endif //__CLIENT
 
@@ -228,7 +228,7 @@ void CMover::Init()
 	m_dwMotionOption    = 0;
 	m_dwType			= OT_MOVER;
 	m_vMarkingPos	    = D3DXVECTOR3( 0, 0, 0 );
-	m_nCount			= xRandom( 128 );		// 리스폰 되는 몹마다 시작카운터를 약간씩 틀리게 해서 좀더 다양한 반응이 나오게 했다.
+	m_nCount			= xRandom( 128 );		// Each respawned mob gets a slightly different start counter so more varied reactions occur.
 	m_bPlayer			= FALSE;
 	m_dwTypeFlag		= 0;
 	m_pRide				= NULL;  
@@ -263,21 +263,21 @@ void CMover::Init()
 	m_dwHairColor		= 0;
 	m_dwHeadMesh		= 0;
 
-	m_nTutorialState	= 0;	//sun: 12, 튜토리얼 개선
+	m_nTutorialState	= 0;	//sun: 12, tutorial improvement
 
 	m_nFxp				= 0;
 	m_szCharacterKey[ 0 ] = 0;
 	{
 		int i;
 		for( i = 0; i < MAX_ADJPARAMARY; i ++ )		m_adjParamAry[i] = 0;
-		for( i = 0; i < MAX_ADJPARAMARY; i ++ )		m_chgParamAry[i] = 0x7FFFFFFF;	// 이유가 있다.
+		for( i = 0; i < MAX_ADJPARAMARY; i ++ )		m_chgParamAry[i] = 0x7FFFFFFF;	// There is a reason.
 	}
 
 	ClearEquipInfo();
 
 	m_vtInfo.Init( this );
 
-	//sun: 11, 주머니
+	//sun: 11, pouch
 #ifdef __WORLDSERVER
 	m_Pocket.Init( this );
 #endif	// __WORLDSERVER
@@ -332,13 +332,13 @@ void CMover::Init()
 	m_dwPKExp			= 0;
 	m_wDarkCover        = 0;
 
-	m_idLastHitMover	= NULL_ID;			// this가 마지막으로 쳤던 무버아이디
-	m_nFame				= 0;				// 명성
-	m_nDuel				= 0;				// 듀얼중인가.
+	m_idLastHitMover	= NULL_ID;			// Mover id that this last hit
+	m_nFame				= 0;				// Fame
+	m_nDuel				= 0;				// Is in a duel.
 	m_idDuelOther		= NULL_ID;
 	m_idDuelParty		= 0;
-	m_nFuel				= -1;				// 초기값은 -1이다.
-	m_tmAccFuel			= 0;				// 0이면 가속 못하는 상태.
+	m_nFuel				= -1;				// Initial value is -1.
+	m_tmAccFuel			= 0;				// If 0, cannot accelerate.
 	m_fAniSpeed			= 1.0f;
 	m_idPoisonAttacker	= NULL_ID;
 	m_wPoisonCnt		= 0;
@@ -367,10 +367,10 @@ void CMover::Init()
 	m_nDefenseResist = (BYTE)0xff;
 
 #ifdef __WORLDSERVER
-	m_decreaseExperience	= true;		// 길드대전, 듀얼, 아레나 등 특정 상황 이외에는 사망 시 경험치 하락 체크.
+	m_decreaseExperience	= true;		// Check EXP loss on death except in specific situations such as guild war, duel, and arena.
 	m_tGuildMember	= CTime::GetCurrentTime();
 
-	m_nQuestKeeping	= 0;			// 길드퀘스트 클락워크 퀘스트와 관련 
+	m_nQuestKeeping	= 0;			// Related to guild quest and Clockworks quest
 	m_nPartyQuestKeeping	= 0;
 
 	//	m_idCollecter	= NULL_ID;
@@ -404,23 +404,23 @@ void CMover::Init()
 
 	m_bRegenItem		= TRUE;
 	m_bActiveAttack		= FALSE;
-	m_dwGold			= 0;		// 0으로 할것.  -xuzhu-
+	m_dwGold			= 0;		// Set to 0.  -xuzhu-
 
 	for( int i = 0; i < MAX_VENDOR_INVENTORY_TAB; i++ )
 		m_ShopInventory[ i ] = 0;
 
-	//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+	//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 	m_bPVPEnd	=	FALSE;
 
-	m_nLegend	=	LEGEND_CLASS_NORMAL;	//sun: 10차 전승시스템	Neuz, World, Trans
+	m_nLegend	=	LEGEND_CLASS_NORMAL;	//sun: 10th Succession system	Neuz, World, Trans
 
-	memset( dwRemoveSfxObj, 0, sizeof( dwRemoveSfxObj ) );		//sun, 11, 확율스킬 효과수정 world,neuz
+	memset( dwRemoveSfxObj, 0, sizeof( dwRemoveSfxObj ) );		//sun, 11, probability skill effect fix world,neuz
 
 #ifdef	__CLIENT
 	m_dwLadolfFlag = 0;
 	m_pLadolf = NULL;
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th Angel summon Neuz, World, Trans
 	m_pAngel = NULL;			
 	m_pAngelFlag = FALSE;
 	m_dwAngelKind = 0;
@@ -436,7 +436,7 @@ void CMover::Init()
 	m_eWingStateFlag = FLOATING;
 	m_fOldLengthSq = 0.0f;
 
-	// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
+	// Code that tried to attach wings to the cloak		2016.07.11
 	//m_pCloakWing = NULL;
 
 #endif //__CLIENT
@@ -467,11 +467,11 @@ void CMover::Init()
 
 	m_SkillTimerStop = FALSE;
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
-	m_nAngelExp = 0;				/// 엔젤 경험치
-	m_nAngelLevel = 0;				/// 엔젤 Level
+	//sun: 8th Angel summon Neuz, World, Trans
+	m_nAngelExp = 0;				/// Angel EXP
+	m_nAngelLevel = 0;				/// Angel Level
 
-	//sun: 눈깜박거리기... Neuz
+	//sun: eye blinking... Neuz
 #ifdef __CLIENT
 	m_tmEye[0].Set( SEC(6) );
 	m_tmEye[1].Set( 200 );
@@ -480,10 +480,10 @@ void CMover::Init()
 #endif //__CLIENT
 
 #ifdef __CLIENT
-	m_SkillTimer.Set(1500); //Function Key누르고 있을 경우 Skill Delay값.
+	m_SkillTimer.Set(1500); //Skill Delay value when the Function Key is held down.
 #endif //__CLIENT
 
-	//sun: 9, 9-10차 펫
+	//sun: 9, 9th-10th pet
 	m_dwPetId	= NULL_ID;
 	m_nHealCnt	= 0;
 
@@ -498,10 +498,10 @@ void CMover::Init()
 
 	m_dwMute	= 0;
 
-	//sun: 13, 달인
-	m_nHonor = -1;					// 달인선택 
-	m_dwHonorCheckTime = 0;			//달인 시간체크
-	memset( m_aHonorTitle, 0, sizeof( m_aHonorTitle ) );// 달인수치
+	//sun: 13, Master
+	m_nHonor = -1;					// Honor title selection
+	m_dwHonorCheckTime = 0;			//Master time check
+	memset( m_aHonorTitle, 0, sizeof( m_aHonorTitle ) );// Honor title values
 	m_strTitle.Empty();
 
 	m_nAccountPlayTime = -1;
@@ -522,7 +522,7 @@ void CMover::Init()
 	m_pFSM					= NULL;
 	m_IsReturnToBegin		= FALSE;
 
-	m_bDelete_IntoIdleMode	= FALSE;		// 전투가 끝나면 삭제되는 예약
+	m_bDelete_IntoIdleMode	= FALSE;		// Reservation deleted when combat ends
 #endif	// __WORLDSERVER
 
 #if defined __WORLDSERVER && defined __AGGRO16
@@ -541,7 +541,7 @@ void CMover::Init()
 #endif // PAT_LOOTOPTION
 }
 
-// AI 매시지 보냄 : 객체의 행동 패턴, 현재 상태를 매시지로 제어함 
+// Send AI message : controls the object's behavior pattern and current state through messages
 void CMover::SendAIMsg( DWORD dwMsg, DWORD dwParam1, DWORD dwParam2 )
 {
 	if( m_pAIInterface )
@@ -552,7 +552,7 @@ void CMover::SendAIMsg( DWORD dwMsg, DWORD dwParam1, DWORD dwParam2 )
 		m_pFSM->PostAIMsg( dwMsg, dwParam1, dwParam2 );
 #endif //__WORLDSERVER
 }
-// AI 매시지 보냄 : 객체의 행동 패턴, 현재 상태를 매시지로 제어함 
+// Send AI message : controls the object's behavior pattern and current state through messages
 void CMover::PostAIMsg( DWORD dwMsg, DWORD dwParam1, DWORD dwParam2 )
 {
 	if( m_pAIInterface )
@@ -564,7 +564,7 @@ void CMover::PostAIMsg( DWORD dwMsg, DWORD dwParam1, DWORD dwParam2 )
 #endif //#ifdef __WORLDSERVER
 }
 
-//raiders.2006.11.28	 trade돈을 계산에 포함하던 것을 제거
+//raiders.2006.11.28	 Removed the trade money that was included in the calculation
 BOOL CMover::AddGold( int nGold, BOOL bSend )
 {
 	__int64 n64Gold = (__int64)nGold;
@@ -608,17 +608,17 @@ BOOL CMover::AddGold( int nGold, BOOL bSend )
 	return TRUE;
 }
 
-// 이동패턴 설정.
+// Set movement pattern.
 void CMover::SetMovePattern( int nPattern )		
 {
 	m_nMovePattern = nPattern;
 	m_nMoveEvent = 0;
 	m_nMoveEventCnt = 0;
-	ClearDest();		// 목표는 없다.
+	ClearDest();		// There is no target.
 }
 
-// 새로운 머리색깔이 적용되기 전에 이함수를 사용해야함...
-// 원본 머리색깔을 참고하기 때문...
+// This function must be used before the new hair color is applied...
+// Because it refers to the original hair color...
 int	CMover::GetHairCost( CMover* pMover, BYTE nR, BYTE nG, BYTE nB, BYTE nHair )
 {
 	BYTE nOrignalR = (BYTE)( pMover->m_fHairColorR * 255 );
@@ -626,7 +626,7 @@ int	CMover::GetHairCost( CMover* pMover, BYTE nR, BYTE nG, BYTE nB, BYTE nHair )
 	BYTE nOrignalB = (BYTE)( pMover->m_fHairColorB * 255 );
 
 	int nHairCost = 0;
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related fix and plastic surgery feature added.
 	int nHairColorCost = 0;
 
 	if( nR != nOrignalR || nG != nOrignalG || nB != nOrignalB )
@@ -641,7 +641,7 @@ int	CMover::GetHairCost( CMover* pMover, BYTE nR, BYTE nG, BYTE nB, BYTE nHair )
 
 	return (nHairCost + nHairColorCost);
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가. ( < 8 )
+	// sun: 8th hair shop related fix and plastic surgery feature added. ( < 8 )
 	//int nHairColorCostR = 0;
 	//int nHairColorCostG = 0;
 	//int nHairColorCostB = 0;
@@ -689,14 +689,14 @@ void CMover::SubSMMode()
 	{
 		if( m_dwSMTime[i] > 0 )
 		{
-			if( g_AddSMMode.bSMModetime[i] )	// 절대시간
+			if( g_AddSMMode.bSMModetime[i] )	// Absolute time
 			{
 				if( m_dwSMTime[i] < (DWORD)( tmCur ) )
 				{
 					m_dwSMTime[i] = 0;
 				}
 			}
-			else								// 카운트
+			else								// Count
 			{
 				if( i != SM_REVIVAL && i != SM_REVIVAL2)
 					--m_dwSMTime[i];	
@@ -799,8 +799,8 @@ void CMover::SubSMMode()
 // 						if( pItemProp->dwDestParam3 != -1 )
 // 							ResetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3 );
 					}
-					//sun: 12, // 12차 극단유료아이템
-					// 090917 mirchang - 파스킬풀 아이템 사용 기간 종료
+					//sun: 12, // 12th party paid item
+					// 090917 mirchang - Party Skill item use period ended
 					else if( i == SM_PARTYSKILL30 || i == SM_PARTYSKILL15 || i == SM_PARTYSKILL1 )
 					{
 //						g_DPCoreClient.SendUserPartySkill( m_idPlayer, PARTY_PARSKILL_MODE, 0, 0, 1 );
@@ -934,8 +934,8 @@ void CMover::ClearAllSMMode()
 // 					if( pItemProp->dwDestParam3 != -1 )
 // 						ResetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3 );
 				}
-				//sun: 12, // 12차 극단유료아이템
-				// 090917 mirchang - 파스킬풀 아이템 사용 기간 종료
+				//sun: 12, // 12th party paid item
+				// 090917 mirchang - Party Skill item use period ended
 				else if( i == SM_PARTYSKILL30 || i == SM_PARTYSKILL15 || i == SM_PARTYSKILL1 )
 				{
 //					g_DPCoreClient.SendUserPartySkill( m_idPlayer, PARTY_PARSKILL_MODE, 0, 0, 1 );
@@ -957,14 +957,14 @@ void CMover::ClearAllSMMode()
 
 BOOL CMover::SetSMMode( int nType, DWORD dwTime )
 {
-	if( g_AddSMMode.bSMModetime[nType] )	// 절대시간
+	if( g_AddSMMode.bSMModetime[nType] )	// Absolute time
 	{
 		CTime tRealtime	= CTime::GetCurrentTime();
 		CTimeSpan ctp( 0, 0, 0, dwTime );
 		tRealtime += ctp;
 		m_dwSMTime[nType] = (time_t)( tRealtime.GetTime() );
 	}
-	else	// 카운트
+	else	// Count
 	{
 		m_dwSMTime[nType] = dwTime;
 	}
@@ -994,7 +994,7 @@ void CMover::SetMarkingPos()
 }
 #endif
 
-// NPC관련 프로퍼티를 초기화한다.
+// Initialize NPC related properties.
 void CMover::InitNPCProperty()
 {
 #ifdef __WORLDSERVER
@@ -1075,19 +1075,19 @@ void CMover::ProcessQuest()
 			if( pQuestProp )
 			{
 				D3DXVECTOR3 vPos = GetPos();
-				// 퀘스트 리전안으로 들어가면 페트롤 임무 성공 플렉 세팅 
+				// When entering a quest region, set the patrol mission success flag
 				if( pQuestProp->m_dwEndCondPatrolWorld == GetWorld()->m_dwWorldID && pQuestProp->m_rectEndCondPatrol.PtInRect( CPoint( (int) vPos.x, (int) vPos.z ) ) )
 				{
 					if( lpQuest->m_bPatrol == FALSE )
 					{
 						lpQuest->m_bPatrol = TRUE;
-						// 여기서 클라에 매시지도 하나 보내자. 
-						// 탐사를 완료했습니다.
-						// 20 마리중 2마리를 퇴치했습니다.
+						// Let's send a message to the client here too.
+						// Exploration completed.
+						// Defeated 2 of 20.
 						((FLWSUser*)this)->AddSetQuest( lpQuest ); 
 					}
 				}
-				// 시간 제한 퀘스트 시간 카운트 
+				// Time-limit quest time count
 				if( pQuestProp->m_nEndCondLimitTime && bTimer )
 				{
 					if( lpQuest->m_wTime && !(lpQuest->m_wTime & 0x8000) ) 
@@ -1099,14 +1099,14 @@ void CMover::ProcessQuest()
 			}
 			else
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : pQuestProp NULL이다." ) );
-				//FLTRACE_LOG( PROGRAM_NAME, _T( "%s의 Quest %d의 pQuestProp NULL이다." ), m_szName, lpQuest->m_wId );
+				//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : pQuestProp is NULL." ) );
+				//FLTRACE_LOG( PROGRAM_NAME, _T( "%s's Quest %d pQuestProp is NULL." ), m_szName, lpQuest->m_wId );
 			}
 		}
 		else
 		{
-			//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : lpQuest가 NULL이다." ) );
-			//FLTRACE_LOG( PROGRAM_NAME, _T( "%s의 lpQuest가 NULL이다." ), m_szName );
+			//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : lpQuest is NULL." ) );
+			//FLTRACE_LOG( PROGRAM_NAME, _T( "%s's lpQuest is NULL." ), m_szName );
 		}
 	}
 #else // __WORLDSERVER
@@ -1117,25 +1117,25 @@ void CMover::ProcessQuest()
 	{
 		CMover* pMover = GetActiveMover();
 		m_nQuestEmoticonIndex = -1;
-		// NPC 퀘스트 이모티콘 우선순위 변경 - 완료 > 신규 > 진행 > 근레벨
+		// Changed NPC quest emoticon priority - complete > new > in progress > near level
 		for( int i = 0; i < lpCharacter->m_awSrcQuest.GetSize() ; i++ )
 		{
 			int nQuest = lpCharacter->m_awSrcQuest.GetAt( i );
 			int nItem = lpCharacter->m_anSrcQuestItem.GetAt( i );
 			LPQUEST lpQuest = pMover->GetQuest( nQuest );
 
-			// 새로운 퀘스트일 경우
+			// If it is a new quest
 			if( lpQuest == NULL && pMover->IsCompleteQuest( nQuest ) == FALSE )
 			{
-				// 내가 퀘스트 시작 조건인가?
+				// Am I the quest start condition?
 				if( __IsBeginQuestCondition( pMover, nQuest ) && ( nItem == 0 || pMover->GetItemNum( nItem ) ) )
 					m_nQuestEmoticonIndex = (nQuest << 8) | 0x01;
-				// 새로운 퀘스트가 없고 근레벨에 받을 수 있는 퀘스트가 존재한다면..
-				// gmpbigsun( 20100502 ) : 우선순위 버그 수정 
+				// If there is no new quest and there is a quest obtainable at a near level..
+				// gmpbigsun( 20100502 ) : Priority bug fix
 				else if( (m_nQuestEmoticonIndex & 0xFF) != 0x01 && __IsNextLevelQuest( pMover, nQuest ) && ( nItem == 0 || pMover->GetItemNum( nItem ) ) )
 					m_nQuestEmoticonIndex = (nQuest << 8) | 0x04;
 			}
-			// 진행중인 퀘스트일 경우
+			// If it is a quest in progress
 			if( lpQuest && prj.m_aPropQuest.GetAt( lpQuest->m_wId ) && pMover->IsCompleteQuest( nQuest ) == FALSE && lpQuest->m_nState != QS_END )
 			{
 				if( (m_nQuestEmoticonIndex & 0xFF) != 0x01 && ( nItem == 0 || pMover->GetItemNum( nItem ) ) )
@@ -1148,13 +1148,13 @@ void CMover::ProcessQuest()
 			int nItem = lpCharacter->m_anDstQuestItem.GetAt( i );
 			LPQUEST lpQuest = pMover->GetQuest( nQuest );
 
-			// 퀘스트가 진행 중인 경우 
+			// If the quest is in progress
 			if( lpQuest && prj.m_aPropQuest.GetAt( lpQuest->m_wId ) && pMover->IsCompleteQuest( nQuest ) == FALSE && lpQuest->m_nState != QS_END )
 			{
-				// 내가 퀘스트 종료 조건인가?
+				// Am I the quest end condition?
 				if( __IsEndQuestCondition( pMover, nQuest ) && ( nItem == 0 || pMover->GetItemNum( nItem ) ) )
 					m_nQuestEmoticonIndex = (nQuest << 8) | 0x03;
-				// 내가 퀘스트 종료 조건이 아니고 새로운 퀘스트가 존재하지 않으면..
+				// If I am not the quest end condition and there is no new quest..
 				else if( (m_nQuestEmoticonIndex & 0xFF) != 0x03 && (m_nQuestEmoticonIndex & 0xFF) != 0x01 && ( nItem == 0 || pMover->GetItemNum( nItem ) ) )
 					m_nQuestEmoticonIndex = (nQuest << 8) | 0x02;
 			}
@@ -1169,20 +1169,20 @@ void CMover::ProcessAbnormalState()
 	if( m_wStunCnt > 0 )
 	{
 		if( --m_wStunCnt <= 0 )
-			SetStun( FALSE );	// 스턴 상태 해제.
+			SetStun( FALSE );	// Release stun state.
 	}
 
 	if( m_wDarkCover > 0 )
 	{
 		if( --m_wDarkCover <= 0 )
-			SetDarkCover( FALSE );	// 스턴 상태 해제.
+			SetDarkCover( FALSE );	// Release stun state.
 	}
 
 	if( m_dwSleepingDuration > 0 )
 	{
 		if( --m_dwSleepingDuration <= 0 )
 		{
-			SetSleeping( false );	// 슬리핑 상태 해제
+			SetSleeping( false );	// Release sleeping state
 		}
 	}
 
@@ -1198,7 +1198,7 @@ void CMover::ProcessAbnormalState()
 			} 
 			else
 			{
-				if( (m_nCount % nUnitCnt) == 0 )		// xx초마다 한번씩 데미지.
+				if( (m_nCount % nUnitCnt) == 0 )		// Damage once every xx seconds.
 				{
 					CCtrl *pAttacker = prj.GetCtrl( m_idPoisonAttacker );
 					if( IsValidObj( pAttacker ) && pAttacker->GetType() == OT_MOVER )
@@ -1209,15 +1209,15 @@ void CMover::ProcessAbnormalState()
 					}
 				}
 
-				if( m_wPoisonCnt > 0 )	// 독 지속 시간동안.. SkillInfluence로 돌때는 이게 0이다
-					if( --m_wPoisonCnt <= 0 )	// 독 시간 다되면
-						SetPoison( FALSE );		// 독상태 헤제.
+				if( m_wPoisonCnt > 0 )	// During poison duration.. This is 0 when running via SkillInfluence
+					if( --m_wPoisonCnt <= 0 )	// When poison time runs out
+						SetPoison( FALSE );		// Release poison state.
 
 			}
 		}
 	}
 
-	if( m_wDarkCnt > 0 )	// 암흑 지속시간동안...
+	if( m_wDarkCnt > 0 )	// During darkness duration...
 	{
 		if( --m_wDarkCnt <= 0 )
 			SetDark( FALSE );
@@ -1235,7 +1235,7 @@ void CMover::ProcessAbnormalState()
 			} 
 			else
 			{
-				if( (m_nCount % nUnitCnt) == 0 )		// xx초마다 한번씩 데미지.
+				if( (m_nCount % nUnitCnt) == 0 )		// Damage once every xx seconds.
 				{
 					CCtrl *pAttacker = prj.GetCtrl( m_idBleedingAttacker );
 					if( IsValidObj( pAttacker ) && pAttacker->GetType() == OT_MOVER )
@@ -1246,9 +1246,9 @@ void CMover::ProcessAbnormalState()
 					}
 				}
 
-				if( m_wBleedingCnt > 0 )	// 출혈 지속 시간동안..
-					if( --m_wBleedingCnt <= 0 )	// 독 시간 다되면
-						SetBleeding( FALSE );		// 독상태 해제.
+				if( m_wBleedingCnt > 0 )	// During bleeding duration..
+					if( --m_wBleedingCnt <= 0 )	// When poison time runs out
+						SetBleeding( FALSE );		// Release poison state.
 			}
 		}
 	}
@@ -1263,10 +1263,10 @@ void CMover::ProcessAbnormalState()
 		{
 			if( IsLive() )
 			{
-				m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// 쿨타임 2초
+				m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// Cooldown 2 seconds
 				SetDestParam( DST_HP, nHeal, NULL_CHGPARAM, TRUE );
 				//SetPointParam( DST_HP, nHeal );
-				// mirchang_100830 회생의 기도..
+				// mirchang_100830 Prayer of Revival..
 			}
 		}
 	}
@@ -1276,17 +1276,17 @@ void	CMover::ClearAbnormalState()
 {
 	if( GetAdjParam( DST_CHRSTATE ) & CHS_STUN )
 	{
-		SetStun( FALSE );	// 스턴 상태 해제.
+		SetStun( FALSE );	// Release stun state.
 	}
 
 	if( GetAdjParam( DST_CHRSTATE ) & CHS_INVISIBILITY )
 	{
-		SetDarkCover( FALSE );	// 스턴 상태 해제.
+		SetDarkCover( FALSE );	// Release stun state.
 	}
 
 	if( GetAdjParam( DST_CHRSTATE ) & CHS_SLEEPING )
 	{
-		SetSleeping( false );	// 슬리핑 상태 해제
+		SetSleeping( false );	// Release sleeping state
 	}
 
 	if( GetAdjParam( DST_CHRSTATE ) & CHS_POISON )
@@ -1305,7 +1305,7 @@ void	CMover::ClearAbnormalState()
 	}
 }
 
-// 몬스터의 경우 정기적으로 idAttacker, m_idTargeter를 검사해서 없어진놈이면 삭제함.
+// For monsters, periodically check idAttacker and m_idTargeter and delete them if they are gone.
 void CMover::ProcessTarget()
 {
 	if( m_idAttacker != NULL_ID || m_idTargeter != NULL_ID )		
@@ -1320,7 +1320,7 @@ void CMover::ProcessTarget()
 		} 
 		else
 		{
-			m_idAttacker = NULL_ID;		// 어태커가 아예 없어졌으면 
+			m_idAttacker = NULL_ID;		// If the attacker is gone entirely
 		}
 
 		CMover *pTargeter = GETMOVER( m_idTargeter );
@@ -1333,7 +1333,7 @@ void CMover::ProcessTarget()
 		} 
 		else
 		{
-			m_idTargeter = NULL_ID;		// 타게터가 아예 없어졌으면 초기화.
+			m_idTargeter = NULL_ID;		// If the targeter is gone entirely, reset.
 		}
 	}
 }
@@ -1359,9 +1359,9 @@ void CMover::ProcessRegenItem()
 
 			m_bRegenItem = FALSE;
 			//
-			// vender item 발생 
+			// Generate vender item
 			//
-			//#define VENDER_DELAY (60 * 5) // 5분 
+			//#define VENDER_DELAY (60 * 5) // 5 minutes
 			LPCHARACTER pCharacter = GetCharacter();
 			BOOL fShop	= FALSE;
 			if( !pCharacter )
@@ -1370,13 +1370,13 @@ void CMover::ProcessRegenItem()
 			LPVENDOR_ITEM pVendor;
 			for( int i = 0; i < MAX_VENDOR_INVENTORY_TAB; i ++ )
 			{
-				//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
-				if(pCharacter->m_nVenderType == VENDOR_TYPE_CHIP) // 칩으로 거래하는 vender일 경우
+				//sun: 11, use shops with chips (guild war related)
+				if(pCharacter->m_nVenderType == VENDOR_TYPE_CHIP) // If it is a vender that trades with chips
 				{
 					if(pCharacter->m_venderItemAry2[i].GetSize())
 					{
 						fShop	= TRUE;
-						m_ShopInventory[i]->Clear();		// m_pack을 다 없앤다.
+						m_ShopInventory[i]->Clear();		// Remove all of m_pack.
 						for( int j = 0; j < pCharacter->m_venderItemAry2[i].GetSize(); j++ )
 						{
 							pVendor	= (LPVENDOR_ITEM)pCharacter->m_venderItemAry2[i].GetAt(j);
@@ -1402,7 +1402,7 @@ void CMover::ProcessRegenItem()
 					{
 						fShop	= TRUE;
 						{
-							m_ShopInventory[i]->Clear();		// m_pack을 다 없앤다.
+							m_ShopInventory[i]->Clear();		// Remove all of m_pack.
 
 							PT_ITEM_SPEC apItemProp[MAX_VENDOR_INVENTORY];
 							int cbSize	= 0;
@@ -1440,7 +1440,7 @@ void CMover::ProcessRegenItem()
 							}
 						}
 					}
-					//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+					//sun: 11, use shops with chips (guild war related)
 				}
 
 			}
@@ -1463,7 +1463,7 @@ CModel* CMover::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwI
 
 
 
-// 이 함수를 실행하기 전에 인덱스와 타입이 먼저 세팅되어 있어야한다.
+// The index and type must be set before running this function.
 void CMover::InitProp( BOOL bInitAI )
 {
 	MoverProp* pProp = GetProp();
@@ -1508,7 +1508,7 @@ void CMover::InitProp( BOOL bInitAI )
 	ZeroMemory( m_aJobSkill, sizeof( m_aJobSkill ) );
 	ZeroMemory( m_tmReUseDelay, sizeof( m_tmReUseDelay ) );
 
-	// 잡스킬 초기화 
+	// Initialize job skills
 	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		m_aJobSkill[ i ].dwSkill = NULL_ID;
@@ -1528,7 +1528,7 @@ void CMover::InitProp( BOOL bInitAI )
 		}
 	}
 
-	// 기본 능력치 초기화 
+	// Initialize base stats
 	m_nLevel = pProp->dwLevel;
 	if( m_nLevel < 1 ) 
 		m_nLevel = 1;
@@ -1563,13 +1563,13 @@ void CMover::InitProp( BOOL bInitAI )
 	}
 
 	UpdateParam();
-	m_dwVirtItem = pProp->dwAtk1;	// dwVirtItem은 앞으로 dwAtk1으로 쓴다.
+	m_dwVirtItem = pProp->dwAtk1;	// dwVirtItem will be used as dwAtk1 from now on.
 
-	if( m_bPlayer == FALSE && pProp->dwFlying == 1 )	// 비행형 몬스터인가?
+	if( m_bPlayer == FALSE && pProp->dwFlying == 1 )	// Is it a flying monster?
 		m_dwTypeFlag |= OBJTYPE_FLYING;
 
 	//#ifdef __WORLDSERVER
-	//	m_nResource = pProp->dwMaterialAmount;		// 자원량.
+	//	m_nResource = pProp->dwMaterialAmount;		// Resource amount.
 	//#endif
 
 	if( IsPlayer() )
@@ -1583,11 +1583,11 @@ void CMover::InitProp( BOOL bInitAI )
 // void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 // {
 // #ifdef __WORLDSERVER
-// 	// 운영자 명령으로 레벨업 하는곳임
+// 	// This is where level-up happens via GM command
 // 	MoverProp* pProp = GetProp();
 // 	if( pProp )
 // 	{
-// 		// 방랑자 스킬 값 가지고 있기.
+// 		// Keep the Vagrant skill values.
 // 		int nJobSkillBuf[MAX_JOB_SKILL];
 // 		int nJobSkillLevelBuf[MAX_JOB_SKILL];
 // 		for( int i = 0 ; i < MAX_JOB_SKILL ; ++i )
@@ -1598,14 +1598,14 @@ void CMover::InitProp( BOOL bInitAI )
 // 		ZeroMemory( m_aJobSkill, sizeof( m_aJobSkill ) );
 // 
 // 		LPSKILL lpSkill;
-// 		// 잡스킬 초기화 
+// 		// Initialize job skills
 // 		for( int i = 0; i < MAX_SKILL_JOB; i++ )
 // 		{
 // 			m_aJobSkill[ i ].dwSkill = NULL_ID;
 // 			m_aJobSkill[ i ].dwLevel = 0;
 // 		}
 // 
-// 		// 1. 방랑자 스킬은 그냥 지급
+// 		// 1. Vagrant skills are simply granted
 // 		m_nJob	= JOB_VAGRANT;
 // 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 // 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
@@ -1615,14 +1615,14 @@ void CMover::InitProp( BOOL bInitAI )
 // 			lpSkill = &m_aJobSkill[ i ];
 // 			lpSkill->dwSkill = pSkillProp->dwID;
 // 		}
-// 		// 2. 기본 능력치 초기화 
+// 		// 2. Initialize base stats
 // 		m_nLevel	= 1;
 // 		m_nStr	= m_nSta	= m_nDex	= m_nInt	= 15;
 // 		m_nRemainGP = 0;
 // 		m_nSkillLevel = 0;
 // 		m_nSkillPoint = 0;	
 // 
-// 		// 3. LP, GP, 직업
+// 		// 3. LP, GP, job
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// stat point
 // 		for( int i = 1 ; i < nLevel ; i++ )
@@ -1630,7 +1630,7 @@ void CMover::InitProp( BOOL bInitAI )
 // 			m_nLevel	= i + 1;
 // 			m_nRemainGP += prj.m_aExpCharacter[ m_nLevel ].dwLPPoint;
 // 
-// 			//sun: 10차 전승시스템	Neuz, World, Trans
+// 			//sun: 10th Succession system	Neuz, World, Trans
 // 
 // 			if( MAX_PROFESSIONAL <= nJob && i > 59 )
 // 			{
@@ -1789,7 +1789,7 @@ void CMover::InitProp( BOOL bInitAI )
 // // 
 // // #ifdef __3RD_LEGEND16
 // // 
-// // 		// 테이블로 빼자...
+// // 		// Move it to a table...
 // // 		else
 // // 		{
 // // 			if( IsLegendHero() == TRUE )
@@ -1860,7 +1860,7 @@ void CMover::InitProp( BOOL bInitAI )
 // 
 // 		SetJobLevel( nLevel, nJob );
 // 		m_nDeathLevel = nLevel;
-// 		//sun: 10차 전승시스템	Neuz, World, Trans
+// 		//sun: 10th Succession system	Neuz, World, Trans
 // 		if(IsMaster())
 // 		{
 // 			int dwTmpSkLevel = 1;//60, 72, 84, 96, 108
@@ -1922,7 +1922,7 @@ void CMover::InitProp( BOOL bInitAI )
 // 		( (FLWSUser*)this )->AddSetChangeJob( nJob );
 // 		g_xWSUserManager->AddNearSetChangeJob( this, nJob, &((FLWSUser*)this)->m_aJobSkill[MAX_JOB_SKILL] );
 // 
-// 		//sun: 11, 캐릭터 정보 통합
+// 		//sun: 11, character info integration
 // 		g_dpDBClient.SendUpdatePlayerData( (FLWSUser*)this );
 // 
 // 		SetHitPoint( GetMaxHitPoint() );
@@ -1935,7 +1935,7 @@ void CMover::InitProp( BOOL bInitAI )
 // 		( (FLWSUser*)this )->m_playTaskBar.InitTaskBarShorcutKind( SHORTCUT_SKILL );
 // 		( (FLWSUser*)this )->AddTaskBar();
 // 		((FLWSUser*)this)->AddSetState( m_nStr, m_nSta, m_nDex, m_nInt, m_nRemainGP );
-// 		//sun: 13, 달인
+// 		//sun: 13, Master
 // 		((FLWSUser*)this)->CheckHonorStat();
 // 		((FLWSUser*)this)->AddHonorListAck();
 // 		g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -1954,7 +1954,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 		nLevel = 1;
 	}
 
-	// 운영자 명령으로 레벨업 하는곳임
+	// This is where level-up happens via GM command
 	const MoverProp* pMoverProp = GetProp();
 	if( pMoverProp == NULL )
 	{
@@ -1963,14 +1963,14 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 	{
 		ZeroMemory( m_aJobSkill, sizeof( m_aJobSkill ) );
 
-		// 잡스킬 초기화 
+		// Initialize job skills
 		for( int i = 0; i < MAX_SKILL_JOB; i++ )
 		{
 			m_aJobSkill[ i ].dwSkill = NULL_ID;
 			m_aJobSkill[ i ].dwLevel = 0;
 		}
 
-		// 스킬 셋팅
+		// Skill setting
 		DWORD dwSubLineJob	= nJob;
 		do 
 		{
@@ -1985,13 +1985,13 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 
 		AddChangeJob( nJob );
 
-		// 2. 기본 능력치 초기화 
+		// 2. Initialize base stats
 		m_nLevel	= 1;
 		m_Stat.InitializeOriginStat();
 		m_nSkillLevel = 0;
 		m_nSkillPoint = 0;	
 
-		// 3. LP, GP, 직업
+		// 3. LP, GP, job
 		//////////////////////////////////////////////////////////////////////////
 		// stat point
 		for( int i = 1 ; i < nLevel ; i++ )
@@ -1999,7 +1999,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 			m_nLevel	= i + 1;
 			m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + prj.m_aExpCharacter[ m_nLevel ].dwLPPoint );
 
-			//sun: 10차 전승시스템	Neuz, World, Trans
+			//sun: 10th Succession system	Neuz, World, Trans
 
 			if( MAX_PROFESSIONAL <= nJob && i > 59 )
 			{
@@ -2021,7 +2021,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 
 		SetJobLevel( nLevel, nJob );
 		m_nDeathLevel = nLevel;
-		//sun: 10차 전승시스템	Neuz, World, Trans
+		//sun: 10th Succession system	Neuz, World, Trans
 		if(IsMaster())
 		{
 			int dwTmpSkLevel = 1;//60, 72, 84, 96, 108
@@ -2079,7 +2079,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 		( (FLWSUser*)this )->AddSetChangeJob( nJob );
 		g_xWSUserManager->AddNearSetChangeJob( this, nJob, &((FLWSUser*)this)->m_aJobSkill[MAX_JOB_SKILL] );
 
-		//sun: 11, 캐릭터 정보 통합
+		//sun: 11, character info integration
 		g_dpDBClient.SendUpdatePlayerData( (FLWSUser*)this );
 
 		SetHitPoint( GetMaxHitPoint() );
@@ -2091,7 +2091,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 		( (FLWSUser*)this )->m_playTaskBar.InitTaskBarShorcutKind( SHORTCUT_SKILL );
 		( (FLWSUser*)this )->AddTaskBar();
 		g_xWSUserManager->AddSetState( this );
-		//sun: 13, 달인
+		//sun: 13, Master
 		((FLWSUser*)this)->CheckHonorStat();
 		((FLWSUser*)this)->AddHonorListAck();
 		g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -2110,7 +2110,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 // 	const int nTotalSkillPoint		= FLCommonFunction::GetTotalSkillPoint( m_nJob, dwLevel );
 // 	const int nUseSkillPoint		= GetUseSkillPoint();
 // 
-// 	// 캐릭터가 가지고 있는 총 스킬포인트와 원래 가지고 있어야 할 총 스킬포인트가 다르면 재분배..
+// 	// If the total skill points the character has differs from the total it should have, redistribute..
 // 	if( m_nSkillLevel != nTotalSkillPoint )
 // 	{
 // 		m_nSkillLevel = nTotalSkillPoint;
@@ -2120,7 +2120,7 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 // 		g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_GET_REWARD, nRewardPoint, this, NULL );
 // 	}
 // 
-// 	// 남은 스킬 포인트 업데이트
+// 	// Update remaining skill points
 // 	if( nTotalSkillPoint > nUseSkillPoint )
 // 	{
 // 		m_nSkillPoint = ( nTotalSkillPoint - nUseSkillPoint );
@@ -2159,14 +2159,14 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 int   CMover::SetLevel( int nSetLevel )
 {
 #ifdef __WORLDSERVER
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession system	Neuz, World, Trans
 	m_nLevel = nSetLevel;
 	m_nExp1 = 0;
 	m_nDeathExp = GetExp1();
 	m_nDeathLevel = nSetLevel - 1;
-	( (FLWSUser *)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel,  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, (WORD)m_nDeathLevel );		// 해당유저에게 exp1,exp2변경된 정보를 보냄.
+	( (FLWSUser *)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel,  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, (WORD)m_nDeathLevel );		// Send the changed exp1, exp2 info to the user.
 	g_xWSUserManager->AddSetLevel( this, (WORD)m_nLevel );
-	g_dpDBClient.SendLogLevelUp( this, 1 );	// 레벨업 로그
+	g_dpDBClient.SendLogLevelUp( this, 1 );	// Level-up log
 #endif
 	return 0; 
 }
@@ -2174,10 +2174,10 @@ int   CMover::SetLevel( int nSetLevel )
 int   CMover::AddGPPoint( int nAddGPPoint )
 {
 #ifdef __WORLDSERVER
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession system	Neuz, World, Trans
 	m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + nAddGPPoint );
-	( (FLWSUser*)this )->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// pUser에게 GP변동된것을 보냄.
-	g_dpDBClient.SendLogLevelUp( this, 1 );	// 레벨업 로그
+	( (FLWSUser*)this )->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// Send the GP change to pUser.
+	g_dpDBClient.SendLogLevelUp( this, 1 );	// Level-up log
 #endif
 	return 0; 
 }
@@ -2194,7 +2194,7 @@ BOOL CMover::InitSkillExp()
 			if( pSkillProp == NULL )
 				return FALSE;
 
-			//sun: 10차 전승시스템	Neuz, World, Trans
+			//sun: 10th Succession system	Neuz, World, Trans
 			if( 0 < pSkill->dwLevel && pSkillProp->dwSkillKind1 != JTYPE_MASTER && pSkillProp->dwSkillKind1 != JTYPE_HERO )
 			{
 				m_nSkillPoint += (  pSkill->dwLevel * prj.GetSkillPoint( pSkillProp ) ); 
@@ -2208,8 +2208,8 @@ BOOL CMover::InitSkillExp()
 		}			
 	}
 
-	//sun: 10차 전승시스템	Neuz, World, Trans
-// 	int nMaxPoint = SKILLPOINT_MAX;	// 최대인 JOB_ELEMENTOR 꺼로 설정함
+	//sun: 10th Succession system	Neuz, World, Trans
+// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
 // 	if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE || m_nJob == JOB_KNIGHT_MASTER || m_nJob == JOB_BLADE_MASTER || m_nJob == JOB_KNIGHT_HERO || m_nJob == JOB_BLADE_HERO )
 // 		nMaxPoint = SKILLPOINT_MAX_MERCENARY;
 // 	else if( m_nJob == JOB_JESTER || m_nJob == JOB_RANGER || m_nJob == JOB_JESTER_MASTER || m_nJob == JOB_RANGER_MASTER || m_nJob == JOB_JESTER_HERO || m_nJob == JOB_RANGER_HERO )
@@ -2247,7 +2247,7 @@ int CMover::GetCurrentMaxSkillPoint()
 		}			
 	}
 
-// 	int nMaxPoint = SKILLPOINT_MAX;	// 최대인 JOB_ELEMENTOR 꺼로 설정함
+// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
 // 	if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE || m_nJob == JOB_KNIGHT_MASTER || m_nJob == JOB_BLADE_MASTER || m_nJob == JOB_KNIGHT_HERO || m_nJob == JOB_BLADE_HERO )
 // 		nMaxPoint = SKILLPOINT_MAX_MERCENARY;
 // 	else if( m_nJob == JOB_JESTER || m_nJob == JOB_RANGER || m_nJob == JOB_JESTER_MASTER || m_nJob == JOB_RANGER_MASTER || m_nJob == JOB_JESTER_HERO || m_nJob == JOB_RANGER_HERO )
@@ -2263,7 +2263,7 @@ int CMover::GetCurrentMaxSkillPoint()
 	return nCurrentMaxSkillPoint;
 }
 
-//버프펫 이펙트 
+//Buff pet effect
 void CMover::SetSfxBuffPet( const DWORD idEffect )
 {
 	if( m_pSfxBuffPet )
@@ -2285,7 +2285,7 @@ void CMover::ReState()
 	int nLevelFor = m_nLevel;
 	if( m_nLevel < m_nDeathLevel )
 		nLevelFor = m_nDeathLevel;
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession system	Neuz, World, Trans
 	for( int i = 1 ; i < nLevelFor ; i++ )
 	{
 		m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + prj.m_aExpCharacter[ i + 1 ].dwLPPoint );
@@ -2305,7 +2305,7 @@ void CMover::ReState()
 	SetManaPoint( GetMaxManaPoint() );
 	SetFatiguePoint( GetMaxFatiguePoint() );
 	g_xWSUserManager->AddSetState( this );
-	//sun: 13, 달인
+	//sun: 13, Master
 	((FLWSUser*)this)->CheckHonorStat();
 	((FLWSUser*)this)->AddHonorListAck();
 	g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -2354,7 +2354,7 @@ void CMover::ReStateOne( int nKind )
 	SetManaPoint( GetMaxManaPoint() );
 	SetFatiguePoint( GetMaxFatiguePoint() );
 	g_xWSUserManager->AddSetState( this );
-	//sun: 13, 달인
+	//sun: 13, Master
 	((FLWSUser*)this)->CheckHonorStat();
 	((FLWSUser*)this)->AddHonorListAck();
 	g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -2435,7 +2435,7 @@ void CMover::ReStateOneLow( int nKind )
 	SetManaPoint( GetMaxManaPoint() );
 	SetFatiguePoint( GetMaxFatiguePoint() );
 	g_xWSUserManager->AddSetState( this );
-	//sun: 13, 달인
+	//sun: 13, Master
 	((FLWSUser*)this)->CheckHonorStat();
 	((FLWSUser*)this)->AddHonorListAck();
 	g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -2547,20 +2547,20 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 	}
 #endif	// __LAYER_1015
 
-	// 조건검사 
+	// Condition check
 	if( type == REPLACE_NORMAL )
 	{
 		if( IsAuthHigher( AUTH_GAMEMASTER ) == FALSE && IsFly() ) 
 			return FALSE;
 	}
 
-	// 이동을 멈춘다.
+	// Stop moving.
 	//ClearDest();
 	SendActMsg( OBJMSG_ACC_STOP );
 	SendActMsg( OBJMSG_STOP_TURN );
 	SendActMsg( OBJMSG_STAND );
 
-	//sun: 11, 채집 시스템
+	//sun: 11, gathering system
 	if( IsCollecting() )
 		StopCollecting();
 
@@ -2569,7 +2569,7 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// BEGIN110503 다른월드로 이동할때만 픽업펫 해제
+	// BEGIN110503 Release pickup pet only when moving to another world
 // 	if( HasActivatedEatPet() )
 //		InactivateEatPet();
 	// END110503
@@ -2612,12 +2612,12 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 
 	//if( IsPlayer() )
 	//{
-	//	// 던전에서 던전으로 이동한다면??
-	//	// 두번째 검사를 단순히 pWorld->GetID() != dwWorldID 체크하는게 나을 듯.
+	//	// What if moving from dungeon to dungeon??
+	//	// It would be better to simply check pWorld->GetID() != dwWorldID for the second check.
 	//	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() )
 	//		&& !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldID ) )
 	//	{
-	//		//입장 인원수를 감소시킨다.
+	//		//Decrease the entry head count.
 	//		CInstanceDungeonHelper::GetInstance()->LeaveDungeon( static_cast<FLWSUser*>( this ), pWorld->GetID() );
 	//	}
 	//}
@@ -2678,7 +2678,7 @@ BOOL CMover::CreateItem( FLItemBase* pItemBase, DWORD* pItemObjID, int* pQuantit
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100820 기간제 아이템 설정..
+	// mirchang_100820 Set time-limited item..
 	if( pItemElem->IsPeriod() == TRUE && pItemElem->m_dwKeepTime == 0 )
 	{
 		PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
@@ -2691,7 +2691,7 @@ BOOL CMover::CreateItem( FLItemBase* pItemBase, DWORD* pItemObjID, int* pQuantit
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_101126 획득 시 귀속 처리
+	// mirchang_101126 Bind on acquire
 	if( pItemElem->IsFlag( FLItemElem::reset_bind ) && pItemProp->nResetBindCondition == BIND_CONDITION_GET ) {
 		pItemElem->SetFlag( FLItemElem::binds );
 	}
@@ -2765,7 +2765,7 @@ void CMover::RemoveItem( DWORD dwItemObjID, int nNum )
 	}
 }
 
-// 리턴값이 0보다 클경우 다 지우지 못한 경우..
+// If the return value is greater than 0, not everything could be deleted..
 int		CMover::RemoveItemByItemID( const DWORD dwItemID, const int nRemoveQuantity, const TCHAR* pszLogAction, const TCHAR* pszLogContext )
 {
 	int nRemainQuantity	= nRemoveQuantity;
@@ -2831,7 +2831,7 @@ int		CMover::RemoveItemByItemID( const DWORD dwItemID, const int nRemoveQuantity
 	return nRemainQuantity;
 }
 
-// IK3로 삭제하기 예) IK3_CLOAK
+// Delete by IK3, e.g. IK3_CLOAK
 void CMover::RemoveItemIK3( DWORD dwItemKind3 )
 {
 	DWORD dwSize = m_Inventory.GetMax();
@@ -2852,7 +2852,7 @@ void CMover::RemoveItemIK3( DWORD dwItemKind3 )
 				}
 				else
 				{
-					// 인벤 full이고, 장착상태이면 제거할 수 없다. 
+					// If the inventory is full and it is equipped, it cannot be removed.
 					// FLERROR_LOG( PROGRAM_NAME, _T( "RemoveItemIK3->DoEquip : User = %s, Item = %d %d %d" ), 
 					// GetName(), pItemElem->m_dwObjId, pItemElem->GetProp()->dwItemKind3, dwItemKind3 );
 				}
@@ -2937,7 +2937,7 @@ void CMover::UpdateItemBank( int nSlot, DWORD dwItemObjID, CHAR cParam, DWORD dw
 }
 
 #ifdef __WORLDSERVER
-// 인벤토리내에서 1개 아이템을 떨어트린다.
+// Drop 1 item from the inventory.
 int	CMover::DoDropItemRandom( BOOL bExcludeEquip, CMover* pAttacker, BOOL bOnlyEquip )
 {
 	int nRealMax, nDropCnt;
@@ -2947,21 +2947,21 @@ int	CMover::DoDropItemRandom( BOOL bExcludeEquip, CMover* pAttacker, BOOL bOnlyE
 	nRealMax = nDropCnt = 0;
 
 	DWORD dwMax = m_Inventory.GetMax();
-	for( DWORD dwObjIndex = 0; dwObjIndex < dwMax; ++dwObjIndex ) 		// 인벤 갯수만큼 돌면서 아이템이 있는칸만 포인터를 뽑아놓는다.
+	for( DWORD dwObjIndex = 0; dwObjIndex < dwMax; ++dwObjIndex ) 		// Loop over the inventory count and collect pointers only for slots that have items.
 	{
 		pItemElem = m_Inventory.GetAt( dwObjIndex );
 		if( pItemElem == NULL )
 			continue;
 
-		if( pItemElem->IsQuest() )					// 퀘스트 아이템 제외 
+		if( pItemElem->IsQuest() )					// Exclude quest items
 			continue;
 
-		if( pItemElem->IsCharged() )	// 유료 상품아이템 제외
+		if( pItemElem->IsCharged() )	// Exclude paid cash-shop items
 			continue;
 
 		//sun: 8, // __S8_PK
 		if( pItemElem->IsEatPet()
-			|| IsUsing( pItemElem )	)	//sun: 9, 9-10차 펫
+			|| IsUsing( pItemElem )	)	//sun: 9, 9th-10th pet
 			continue;
 
 		if( pItemElem->IsOwnState() )
@@ -2969,22 +2969,22 @@ int	CMover::DoDropItemRandom( BOOL bExcludeEquip, CMover* pAttacker, BOOL bOnlyE
 
 		if( bOnlyEquip )
 		{
-			if( m_Inventory.IsEquip( pItemElem->m_dwObjId ) )		// 장착된 아이템 제외  
+			if( m_Inventory.IsEquip( pItemElem->m_dwObjId ) )		// Exclude equipped items
 				pElemBuff[ nRealMax++ ] = pItemElem;
 		}
 		else
 		{
-			if( bExcludeEquip && m_Inventory.IsEquip( pItemElem->m_dwObjId ) )		// 장착된 아이템 제외  
+			if( bExcludeEquip && m_Inventory.IsEquip( pItemElem->m_dwObjId ) )		// Exclude equipped items
 				continue;
 
 			pElemBuff[ nRealMax++ ] = pItemElem;
 		}
 	}
 
-	while( nRealMax )	// 검색대상 아이템이 더이상 없을경우 끝.
+	while( nRealMax )	// End when there are no more items to search.
 	{
 		int nIdx = xRandom( nRealMax );
-		pItemElem = pElemBuff[ nIdx ];		// 아이템 리스트에서 랜덤으로 하나를 뽑아옴
+		pItemElem = pElemBuff[ nIdx ];		// Pick one at random from the item list
 
 		int nPartBuf = -1;
 		//sun: 8, // __S8_PK
@@ -2995,7 +2995,7 @@ int	CMover::DoDropItemRandom( BOOL bExcludeEquip, CMover* pAttacker, BOOL bOnlyE
 		else if( pItemElem == pItemElemRWepon )
 			nPartBuf = PARTS_RWEAPON; 
 
-		if( m_Inventory.IsEquip( pItemElem->m_dwObjId ) )	// 장착하고 있으면 벗김 			
+		if( m_Inventory.IsEquip( pItemElem->m_dwObjId ) )	// If equipped, take it off
 		{
 			if( DoEquip( pItemElem, FALSE, nPartBuf ) )
 				g_xWSUserManager->AddDoEquip( this, nPartBuf, pItemElem, FALSE );
@@ -3008,10 +3008,10 @@ int	CMover::DoDropItemRandom( BOOL bExcludeEquip, CMover* pAttacker, BOOL bOnlyE
 			return 1;
 		}
 
-		// drop에 실패한 아이템이라도 리스트에서 빼주자.
-		for( int j = nIdx; j < nRealMax-1; j ++ )		// 앞으로 한칸씩 땡김.
+		// Remove it from the list even if the item failed to drop.
+		for( int j = nIdx; j < nRealMax-1; j ++ )		// Shift forward one slot at a time.
 			pElemBuff[j] = pElemBuff[j+1];
-		nRealMax --;	// 하나를 떨어트렸으니 버퍼의 크기를 하나 줄임
+		nRealMax --;	// One was dropped, so reduce the buffer size by one
 	}		
 
 	return 0;
@@ -3056,7 +3056,7 @@ CItem *CMover::_DropItemNPC( DWORD /*dwItemType*/, DWORD dwID, int nDropNum, con
 		v.y += ( pItem->m_pModel->m_vMax.y - pItem->m_pModel->m_vMin.y ) / 2.0f;
 		pItem->SetPos( v );
 		pItem->SetAngle( (float)( xRandom( 360 ) ) );
-		pItem->m_dwDropTime = timeGetTime();	// 떨어트렸을때의 시간.
+		pItem->m_dwDropTime = timeGetTime();	// Time when it was dropped.
 		if( pWorld->ADDOBJ( (CObj*)pItem, TRUE, GetLayer() ) == TRUE )
 		{
 			RemoveItem( dwID, nDropNum );
@@ -3075,7 +3075,7 @@ CItem *CMover::_DropItemNPC( DWORD /*dwItemType*/, DWORD dwID, int nDropNum, con
 	return NULL;
 }
 
-// 아이템을 떨굴 수 있는가? PK - PK를 당한 경우는 TRUE
+// Can the item be dropped? PK - TRUE if killed by PK
 BOOL CMover::IsDropableState( BOOL bPK )
 {
 	if( IsInvalidObj(this) )	
@@ -3086,16 +3086,16 @@ BOOL CMover::IsDropableState( BOOL bPK )
 	if( pWorld == NULL )	
 		return FALSE;
 
-	if( m_pActMover->m_bGround == 0 || m_pActMover->IsFly() )	// 날고있는 중이거나 공중에 떠있는상태에선 일단 못떨어트리게 하자.
+	if( m_pActMover->m_bGround == 0 || m_pActMover->IsFly() )	// Do not allow dropping for now while flying or airborne.
 	{
-		if( bPK == FALSE ) //  PK당한 경우가 아닐경우만 떨군다.
+		if( bPK == FALSE ) //  Drop only when not killed by PK.
 		{
 			((FLWSUser*)this)->AddDefinedText( TID_GAME_FLIGHTDROP, "" );
 			return FALSE;
 		}
 	}
 
-	if( m_vtInfo.GetOtherID() != NULL_ID )		// 트레이드중일땐 일단 못떨어트리게 하자
+	if( m_vtInfo.GetOtherID() != NULL_ID )		// Do not allow dropping for now while trading
 	{
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_TRADELIMITITEM, "" );
 		return FALSE;
@@ -3112,14 +3112,14 @@ BOOL CMover::IsDropableState( BOOL bPK )
 }	
 
 
-// 인벤의 아이템을 바닥에 내려놓을때 사용한다.
-// dwType, dwID의 아이템을 vPos에 떨어트린다.
-// bPK == YES면 플레이어가 PK당해서 떨어트린 아이템이다.
+// Used to put an inventory item on the ground.
+// Drops the item of dwType, dwID at vPos.
+// If bPK == YES, it is an item dropped because the player was PKed.
 CItem* CMover::DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL bPK )
 {
 #ifdef __WORLDSERVER
 	if( IsPlayer() == FALSE )	
-		return _DropItemNPC( 0, dwID, nDropNum, vPos );	// 몹이 떨어뜨릴땐 이걸사용.
+		return _DropItemNPC( 0, dwID, nDropNum, vPos );	// Use this when a mob drops it.
 
 	FLItemBase* pItemBase = GetItemId( dwID );
 
@@ -3183,7 +3183,7 @@ CItem* CMover::DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL
 		v.y += ( pItem->m_pModel->m_vMax.y - pItem->m_pModel->m_vMin.y ) / 2.0f;
 		pItem->SetPos( v );
 		pItem->SetAngle( (float)( xRandom( 360 ) ) );
-		pItem->m_dwDropTime = timeGetTime();	// 떨어트렸을때의 시간.
+		pItem->m_dwDropTime = timeGetTime();	// Time when it was dropped.
 		UNUSED_ALWAYS( bPK );
 		if( GetWorld()->ADDOBJ( (CObj*)pItem, TRUE, GetLayer() ) == TRUE )
 		{
@@ -3204,7 +3204,7 @@ CItem* CMover::DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL
 	return NULL;
 }
 
-// TODO_OPTIMIZE: 좌표가 변경될 때 호출되게한다. ( rect를 트리구조로 갖고 찾게 하는 것도 좋겠다.)
+// TODO_OPTIMIZE: Make it called when coordinates change. ( It would also be good to hold rects in a tree structure and search them.)
 REGIONELEM* CMover::UpdateRegionAttr()
 {
 	REGIONELEM* pPortkey = NULL;
@@ -3275,7 +3275,7 @@ REGIONELEM* CMover::UpdateRegionAttr()
 //	return pPortkey;
 //}
 
-//다른 지역으로 이동했는지 검사 ( 평화 지역, 페널티 피케이 지역, 프리 피케이 지역 )
+//Check whether moved to another area ( peace area, penalty PK area, free PK area )
 BOOL CMover::IsRegionMove( DWORD dwOldAttr, DWORD dwRegionAttr )
 {
 	if( ( dwOldAttr & RA_SAFETY ) == RA_SAFETY ) 
@@ -3358,14 +3358,14 @@ BOOL CMover::IsUseItemReadyTime( PT_ITEM_SPEC pItemProp, OBJID dwObjItemId )
 		if( pItemProp->dwID == ITEM_INDEX( 26514, II_RID_RID_STI_MAGIC01 ) )
 			nLimitLv = 0;
 
-		if( GetFlightLv() < nLimitLv ) // 비행레벨이 안되면 못탄다.
+		if( GetFlightLv() < nLimitLv ) // Cannot ride if flight level is not enough.
 		{
-			PrintString( this, TID_GAME_USEAIRCRAFT );	// 서있어야 사용할수 있습니다
+			PrintString( this, TID_GAME_USEAIRCRAFT );	// Can only be used while standing
 			return FALSE;
 		}
 
 		int nAttr = pWorld->GetHeightAttribute( GetPos().x, GetPos().z );
-		if( !pWorld->m_bFly || nAttr == HATTR_NOFLY ) // 비행금지구역입니다.
+		if( !pWorld->m_bFly || nAttr == HATTR_NOFLY ) // This is a no-fly zone.
 		{
 			PrintString( this, TID_ERROR_NOFLY );
 			return FALSE;
@@ -3375,18 +3375,18 @@ BOOL CMover::IsUseItemReadyTime( PT_ITEM_SPEC pItemProp, OBJID dwObjItemId )
 	if( pItemProp->dwSkillReadyType != 0 && 
 		pItemProp->dwSkillReadyType != 0xffffffff )
 	{
-		if( m_vtInfo.IsVendorOpen() )	// 개인상점 중에는 못탄다
+		if( m_vtInfo.IsVendorOpen() )	// Cannot ride during a private shop
 		{
 			return FALSE;
 		}
-		else if( IsStateMode( STATE_BASEMOTION_MODE ) )	// 이미 시전중이면 메세지 처리
+		else if( IsStateMode( STATE_BASEMOTION_MODE ) )	// If already casting, handle message
 		{
-			PrintString( this, TID_PK_BLINK_LIMIT );	// 시전중에는 사용할수 없습니다
+			PrintString( this, TID_PK_BLINK_LIMIT );	// Cannot be used while casting
 			return FALSE;		
 		}
-		else if( m_pActMover->IsState( OBJSTA_STAND ) == FALSE )	// 서있는 상태가 아니면 메세지 처리
+		else if( m_pActMover->IsState( OBJSTA_STAND ) == FALSE )	// If not in standing state, handle message
 		{
-			PrintString( this, TID_PK_STAND_LIMIT );	// 서있어야 사용할수 있습니다
+			PrintString( this, TID_PK_STAND_LIMIT );	// Can only be used while standing
 			return FALSE;		
 		}
 		else if( IsFly() )
@@ -3408,7 +3408,7 @@ void CMover::ProcessRegion()
 	REGIONELEM* pPortkey = NULL;
 	if( IsPosChanged() )
 	{
-		pPortkey = UpdateRegionAttr();			//가장 가까운 텔레포트 위치를 찾는다.
+		pPortkey = UpdateRegionAttr();			//Find the nearest teleport position.
 		SetPosChanged( FALSE );
 	}
 
@@ -3416,15 +3416,15 @@ void CMover::ProcessRegion()
 
 	if( pPortkey )
 	{
-		if( IsFly() )	// ReplaceInspection() 에 있는 것을 밖으로 꺼내왔다.
+		if( IsFly() )	// Taken out of ReplaceInspection().
 			return;
 
 		if(	CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pPortkey->m_dwIdTeleWorld ) )
 		{
-			// 짐 당장 인던이 아니라면
+			// If it is not an instance dungeon right now
 			if(	!CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( static_cast<FLWSUser*>( this )->GetWorld()->GetID() ) ) 
 			{
-				DWORD eDungeonLevel		= 0;		//@@@@@@@@@@이미 인던이 생성되었다는 판단.
+				DWORD eDungeonLevel		= 0;		//@@@@@@@@@@ Judged that the instance dungeon has already been created.
 				DWORD dwGuildID			= 0;
 				
 				const BOOL bRet			= CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( static_cast<FLWSUser*>( this ), pPortkey->m_dwIdTeleWorld, dwGuildID, eDungeonLevel );
@@ -3503,7 +3503,7 @@ PT_ITEM_SPEC CMover::GetActiveHandItemProp( int nParts )
 			}
 			return g_xSpecManager->GetSpecItem( ITEM_INDEX( 11, II_WEA_HAN_HAND ) );
 		}
-		else	// 클라이언트에서는 타 캐릭터는 m_adwEquipment에 dwObjId가 아닌 dwItemId를 가지고 있다.
+		else	// On the client, other characters hold dwItemId, not dwObjId, in m_adwEquipment.
 		{
 			DWORD dwWeaponId	= m_aEquipInfo[nParts].dwItemID;
 			if( dwWeaponId != 0 )
@@ -3522,9 +3522,9 @@ PT_ITEM_SPEC CMover::GetActiveHandItemProp( int nParts )
 #endif	// __CLIENT
 	}
 
-	// virt는 NPC들이 사용하는 가상 아이템 또는 플레이어가 무기를 장착하지 않았을 때 사용할 아이템이다. 
-	// 이것을 설정하여 몹의 사용할 아이템을 결정한다.
-	// 그 아이템은 주로 무기나, 스킬을 의미할 것이며, 주로 공격용으로 사용될 것이다.
+	// virt is a virtual item used by NPCs, or an item used when the player has no weapon equipped.
+	// Set this to decide the item a mob will use.
+	// That item mostly means a weapon or skill, and will mostly be used for attacking.
 	if( m_dwVirtItem != NULL_ID )
 	{
 		if( m_dwVirtType == VT_ITEM )
@@ -3576,7 +3576,7 @@ PT_ITEM_SPEC CMover::GetTransyItem( PT_ITEM_SPEC pItemProp, BOOL bCheck, LPCTSTR
 					if( CSetItemFinder::GetInstance()->GetSetItemByItemId( ptItemSpecOther->dwID ) )
 						bSetIteSecond = TRUE;
 
-					// 같은 종류 인지? ( 세트? 일반? )
+					// Same kind? ( set? normal? )
 					if( bSetIteFirst == bSetIteSecond )
 					{
 						pItemPropChange = ptItemSpecOther;
@@ -3632,8 +3632,8 @@ PT_ITEM_SPEC CMover::GetEquipItemProp( CItemContainer<FLItemElem>* pInventory, P
 	return pItemProp;
 }
 
-// 쌍칼모드 인가.
-// 양손에 쌍칼을 들고 있나.
+// Is it dual-blade mode.
+// Is holding dual blades in both hands.
 BOOL CMover::IsDualWeapon()
 {
 #ifdef __CLIENT
@@ -3682,7 +3682,7 @@ void CMover::ProcessAniSpeed()
 			break;
 		default:
 			{
-				m_fAniSpeed = 1.0f;		// 보통은 기본 속도.			
+				m_fAniSpeed = 1.0f;		// Normally the default speed.
 			}
 		}
 	} 
@@ -3695,7 +3695,7 @@ void CMover::ProcessAniSpeed()
 #ifdef __CLIENT
 void CMover::ProcessScaleSlerp()
 {
-	if( m_fDestScaleSlerp > 0 )		// 줄어 들어야 하는 상태다.
+	if( m_fDestScaleSlerp > 0 )		// It is a state that needs to decrease.
 	{
 		MoverProp* pMoverProp = GetProp();
 		if( pMoverProp )
@@ -3740,8 +3740,8 @@ void CMover::ProcessWaterCircle( const D3DXVECTOR3& vPosTemp, const D3DXVECTOR3&
 	}
 }
 
-// 플레이어들이 뛸때 사운드소리를 낸다...콜라에서 사운드지정으로 플레이하는것이 아님.
-// 임시적으로 히트포인트를 사운드 플레이 시점으로 사용함...
+// Plays a sound when players run... it is not played via sound assignment in the cola.
+// Temporarily uses hit points as the sound play timing...
 void CMover::ProcessWalkSound()
 {
 	if( IsPlayer() && !( IsMode( TRANSPARENT_MODE ) ) )
@@ -3763,11 +3763,11 @@ void CMover::ProcessWalkSound()
 
 void CMover::ProcessDustSFX()
 {
-	if( ! ( IsMode( TRANSPARENT_MODE ) ) )		// 투명상태가 아닐때만 렌더.
+	if( ! ( IsMode( TRANSPARENT_MODE ) ) )		// Render only when not invisible.
 	{
 		CModelObject*	pModel = (CModelObject*)m_pModel;
 		MOTION_ATTR* pAttr = pModel->IsAttrSound();
-		if( IsPlayer() && pAttr && pAttr->m_nSndID > 0 )  // 효과음 속성이 있다면 플레이, pause상태면 사운드 출력 안함
+		if( IsPlayer() && pAttr && pAttr->m_nSndID > 0 )  // Play if there is a sound effect attribute; no sound output when paused
 		{
 			if( m_pActMover->IsActJump() )
 				CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1010, XI_NAT_DUST_JUMP ), GetPos() );
@@ -3778,7 +3778,7 @@ void CMover::ProcessDustSFX()
 	}
 }
 
-// 기타 처리 
+// Other handling
 void CMover::ProcessETC()
 {
 	CreateAbilityOption_SetItemSFX( GetSetItemClient() );
@@ -3799,7 +3799,7 @@ void CMover::ProcessETC()
 		pModel->m_SparkInfo.m_nCnt++;
 	}
 
-	if( (m_nCount & 131071) == 0 ) // 30분마다
+	if( (m_nCount & 131071) == 0 ) // Every 30 minutes
 	{
 		if( xRandom(100) > 50 )
 		{
@@ -3846,7 +3846,7 @@ void CMover::ProcessETC()
 		}
 	}
 
-	// 길드컴뱃 맵이라면...부하를 줄이기 위해 상태에 따라 랜더링을 금지한다.
+	// If it is a guild combat map... to reduce load, rendering is disabled depending on state.
 	if( GetWorld() && GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 	{
 		CWndWorld *pWndWorld = (CWndWorld *)g_WndMng.m_pWndWorld;
@@ -3857,20 +3857,20 @@ void CMover::ProcessETC()
 			int nActivePlayer = pWndWorld->IsGCStatusPlayerWar( g_pPlayer->m_idPlayer );
 			int nPlayer = pWndWorld->IsGCStatusPlayerWar( m_idPlayer );
 
-			// 액티브(주인공)이 전쟁중이면
+			// If the active (protagonist) is at war
 			if( nActivePlayer == 1 )
 			{
-				// 전쟁중이 아닌애들은 랜더금지
+				// Disable rendering for those not at war
 				if( nPlayer != 1 )
 				{
 					bFlag = TRUE;
 				}
 			}
 			else
-				// 액티브(주인공)이 대기중이면
+				// If the active (protagonist) is waiting
 				if( nActivePlayer == 0 )
 				{
-					// 일반인들은 랜더금지
+					// Disable rendering for ordinary people
 					if( nPlayer == -1 )
 					{
 						bFlag = TRUE;
@@ -3925,7 +3925,7 @@ void CMover::ProcessIAObjLink( D3DXVECTOR3& vPos )
 		pmWorldIA = GetIAObjLink()->GetMatrixWorldPtr();
 		D3DXMatrixMultiply( &mWorld, &mWorld, &mRot );
 		D3DXMatrixMultiply( &mWorld, &mWorld, &mTrans );
-		D3DXMatrixMultiply( &mLocal, &mWorld, GetIAObjLink()->GetInvTM() );	// IA오브젝트로부터의 로컬 행렬.
+		D3DXMatrixMultiply( &mLocal, &mWorld, GetIAObjLink()->GetInvTM() );	// Local matrix from the IA object.
 		D3DXMatrixMultiply( &mWorld, &mLocal, pmWorldIA );
 
 		vPos.x = mWorld._41;
@@ -3948,11 +3948,11 @@ void CMover::ProcessActionPoint()
 		return;
 	}
 
-	// 3초마다 액션포인트 자동 상승.
+	// Action points rise automatically every 3 seconds.
 	if( (int)(g_tmCurrent - m_tmActionPoint) > (1000 * 3) )		
 	{
-		FLOAT fTime = (g_tmCurrent - m_tmActionPoint) / 1000.0f;	// 지나간 시간을 소수점 단위로 환산.
-		fTime /= 3.0f;		// 3초마다 갱신이므로.
+		FLOAT fTime = (g_tmCurrent - m_tmActionPoint) / 1000.0f;	// Convert the elapsed time into decimal units.
+		fTime /= 3.0f;		// Because it is updated every 3 seconds.
 		if( fTime < 0 )	fTime = 0;
 
 #ifdef __WORLDSERVER
@@ -3960,10 +3960,10 @@ void CMover::ProcessActionPoint()
 		if( ((FLWSUser*)this)->m_playTaskBar.m_nActionPoint > 100 )
 			((FLWSUser*)this)->m_playTaskBar.m_nActionPoint = 100;
 
-		if( m_nDuel == 1 )		// 플레이어가 / 듀얼중일때.
+		if( m_nDuel == 1 )		// When the player is / in a duel.
 		{
 			CMover *pDstDuel = prj.GetMover( m_idDuelOther );
-			if( IsInvalidObj(pDstDuel) )		// 듀얼상대가 없어졌으면.
+			if( IsInvalidObj(pDstDuel) )		// If the duel opponent is gone.
 			{
 				( (FLWSUser*)this )->AddDuelCancel( NULL_ID );
 				ClearDuel();
@@ -4023,7 +4023,7 @@ void CMover::Process()
 	BOOL			bCollision;	
 
 #ifdef __WORLDSERVER
-	//if( /*m_2pc.size() == 0 &&*/ m_dwAIInterface != AII_PET )		//주변에 pc가 없고 .. 팻도 아니면    //pc가 아니고(주변에 pc도 없고 ) 팻도 아니면 리턴
+	//if( /*m_2pc.size() == 0 &&*/ m_dwAIInterface != AII_PET )		//no pc nearby .. and not a pet either    //return if not a pc (and no pc nearby) and not a pet
 	//	return;
 
 
@@ -4034,7 +4034,7 @@ void CMover::Process()
 
 	//const DWORD UPDATE_TICK		= 1000;
 
-	//if( m_dwUpdateDestTick + UPDATE_TICK < ::GetTickCount() ) //공격 중인애는 안보내도 됨
+	//if( m_dwUpdateDestTick + UPDATE_TICK < ::GetTickCount() ) //no need to send for those attacking
 	//{
 	////	if( IsEmptyDest() == FALSE )
 	//	{
@@ -4051,7 +4051,7 @@ void CMover::Process()
 
 
 #ifdef __CLIENT
-	//sun: 12, 옵션창 개선
+	//sun: 12, option window improvement
 	//if(IsPlayer()) 
 	//{
 	O3D_ELEMENT* pMask = pModel->GetParts(PARTS_MASK);
@@ -4064,7 +4064,7 @@ void CMover::Process()
 	}
 	//}
 
-	// 변수 조정 
+	// Variable adjustment
 	if( m_nDmgCnt > 0 )		
 		--m_nDmgCnt;
 #else	
@@ -4074,7 +4074,7 @@ void CMover::Process()
 
 
 #ifdef __CLIENT
-	if( IsNPC() && IsFlyingNPC() )				// 비행몹은 파티클 생성
+	if( IsNPC() && IsFlyingNPC() )				// Flying mobs create particles
 		CreateFlyParticle( this, GetAngleX(), 0 );
 
 	ProcessScaleSlerp();
@@ -4091,11 +4091,11 @@ void CMover::Process()
 	if( m_pLadolf )
 		m_pLadolf->FrameMove();
 	
-	// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
+	// Code that tried to attach wings to the cloak		2016.07.11
 	//if( m_pCloakWing )
 	//	m_pCloakWing->FrameMove();
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th Angel summon Neuz, World, Trans
 	if( IsPlayer() && HasBuffByIk3( IK3_ANGEL_BUFF ) )
 	{
 		if( m_pAngel == NULL )
@@ -4232,7 +4232,7 @@ void CMover::Process()
 	}
 #endif // __CLIENT
 
-	// 1초 1회 사용자 처리
+	// Once-per-second user processing
 	if( IsPlayer() )
 	{
 #ifdef __CLIENT
@@ -4242,9 +4242,9 @@ void CMover::Process()
 
 		if( ( m_nCount & CF_SEC ) == 0 )
 		{
-			ProcessPet();	//sun: 9, 9-10차 펫
+			ProcessPet();	//sun: 9, 9th-10th pet
 
-			//sun: 11, 채집 시스템
+			//sun: 11, gathering system
 #ifdef __WORLDSERVER
 			ProcessCollecting();
 			( (FLWSUser*)this )->m_Pocket.ProcessExpiring();
@@ -4272,14 +4272,14 @@ void CMover::Process()
 	}
 
 	{
-		ProcessAI();							// 1회 이동하면 ProcessAI가 반드시 호출되어야 한다.
+		ProcessAI();							// ProcessAI must be called once whenever it moves.
 	}
 
 	vPosTemp = vPos	= GetPos();
 
 	{
-		m_pActMover->ProcessPreAction();		// 현재 행동 상태에 따라 적절한	 모션을 처리함
-		ProcessAniSpeed();						// 공속 애니메이션 속도 조절.
+		m_pActMover->ProcessPreAction();		// Handle the appropriate motion according to the current behavior state
+		ProcessAniSpeed();						// Adjust animation speed for attack speed.
 	}
 
 	{
@@ -4327,18 +4327,18 @@ void CMover::Process()
 					else
 						fFactor	= fSpeed * nMaxFrame / 2.2F;
 
-					if( fabs( pProp->fFrame - 0.0F ) < 0.000001F )		// 0이면 무시
+					if( fabs( pProp->fFrame - 0.0F ) < 0.000001F )		// Ignore if 0
 						fFactor		= 1.0F;
 					else if( pProp->dwFlying == 1 )
 						fFactor		= 1.0F;
 					else
 						fFactor		*= pProp->fFrame;
-					if( fabs( fFactor - 0.0F ) < 0.000001F )		// fFactor가 0이면 기본 값
+					if( fabs( fFactor - 0.0F ) < 0.000001F )		// If fFactor is 0, use the default value
 						fFactor		= 1.0F;
 				}
-				pModel->FrameMove( &vPos, m_fAniSpeed * fFactor );		// 애니메이션 프레임 증가
+				pModel->FrameMove( &vPos, m_fAniSpeed * fFactor );		// Advance animation frame
 
-				//!				pModel->FrameMove( &vPos, m_fAniSpeed );		// 애니메이션 프레임 증가
+				//!				pModel->FrameMove( &vPos, m_fAniSpeed );		// Advance animation frame
 
 #ifdef __CLIENT
 				ProcessDustSFX();
@@ -4346,7 +4346,7 @@ void CMover::Process()
 			}
 		}	// for( 4 )
 
-		if( m_nAtkCnt > 0 )		// 공격행위를 하고난 이후는 카운트가 계속 증가 한다.
+		if( m_nAtkCnt > 0 )		// After performing an attack, the count keeps increasing.
 			++m_nAtkCnt;
 	}
 	/*
@@ -4357,11 +4357,11 @@ void CMover::Process()
 	}
 	#endif*/
 	{
-		bCollision = m_pActMover->ProcessCollision( &vPos );	// 이동성분 더하기 & 충돌처리.
+		bCollision = m_pActMover->ProcessCollision( &vPos );	// Add movement component & collision handling.
 	}
 
 #ifdef __CLIENT
-	ProcessWaterCircle( vPosTemp, vPos );		// 수면 효과 - 투명이 아닐때만 출력
+	ProcessWaterCircle( vPosTemp, vPos );		// Sleep effect - output only when not invisible
 #endif
 
 	{
@@ -4420,7 +4420,7 @@ void CMover::Process()
 
 	{
 #ifdef __WORLDSERVER
-		ProcessRecovery();	// 히트포인트, 마나포인트, 피로포인트 회복 하기  일단은 플레이어만 자동으로 찬다.
+		ProcessRecovery();	// Recover hit points, mana points, and fatigue points.  For now only players fill up automatically.
 		ProcessAbnormalState();
 
 		if( IsNPC() )
@@ -4428,7 +4428,7 @@ void CMover::Process()
 			//			if( m_nCollectOwnCnt > 0 )
 			//				--m_nCollectOwnCnt;
 
-			if( (m_nCount & 127) == 0 )		// 약 8초만에 한번씩
+			if( (m_nCount & 127) == 0 )		// About once every 8 seconds
 			{
 				ProcessTarget();
 				ProcInstantBanker();
@@ -4453,13 +4453,13 @@ void CMover::Process()
 
 #endif //defined(__CLIENT) 
 
-	++m_nCount;		// 무버가 범용으로 쓰는 순차적 카운터. 생성자 외엔 0으로 초기화 하지 말것.
+	++m_nCount;		// Sequential counter the mover uses for general purposes. Do not reset to 0 anywhere except the constructor.
 
 }
 
 #ifdef __CLIENT
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 void CMover::AngelMoveProcess()
 {
 	if( m_pAngelFlag && m_pAngel != NULL )
@@ -4467,7 +4467,7 @@ void CMover::AngelMoveProcess()
 		D3DXVECTOR3 vDist = GetPos() - m_AngelPos;
 		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
 
-		if(fDistSq > 100.0f * 100.0f) //Teleport등 거리가 멀어질 경우 다시 생성하도록 함.
+		if(fDistSq > 100.0f * 100.0f) //Regenerate when the distance becomes large, such as from Teleport.
 		{
 			if(m_pAngel)
 				SAFE_DELETE(m_pAngel);
@@ -4521,7 +4521,7 @@ void CMover::BalloonMoveProcess()
 		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
 
 		D3DXMATRIX mScal, mRot;
-		if(fDistSq > 100.0f * 100.0f) //Teleport등 거리가 멀어질 경우 다시 생성하도록 함.
+		if(fDistSq > 100.0f * 100.0f) //Regenerate when the distance becomes large, such as from Teleport.
 		{
 			if(m_pBalloon)
 				SAFE_DELETE(m_pBalloon);
@@ -4622,10 +4622,10 @@ int CMover::GetSetItemSFX_EffectValue()
 
 
 //---------------------------------------------------------------------------------------------
-// 세트 아이템 이펙트의 인덱스 얻기 
-// param	: 렌더러
+// Get the index of the set item effect
+// param	: renderer
 // return	: void
-// 설명		: ( 시간이 다급하여 PD님과 의논결과 뜯어고칠 시간이 없었다... 죄송합니다... )
+// Description		: ( There was no time to overhaul it after discussing with the PD because of the tight schedule... Sorry... )
 //---------------------------------------------------------------------------------------------
 void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex, OUT DWORD& dwSFXHandsIndex )
 {
@@ -4650,7 +4650,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 
 	switch( GetSetItemSFX_EffectValue() )
 	{
-		case 1:	// 황금색
+		case 1:	// Gold
 			{
 				switch( nAbilityOption )
 				{
@@ -4669,7 +4669,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 				return ;
 			}
 			break;
-		case 2:	// 빨강
+		case 2:	// Red
 			{
 				switch( nAbilityOption )
 				{
@@ -4688,7 +4688,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 				return ;
 			}
 			break;
-		case 3:	// 검은색
+		case 3:	// Black
 			{
 				switch( nAbilityOption )
 				{
@@ -4707,7 +4707,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 				return ;
 			}
 			break;
-		case 4:	// 보라색
+		case 4:	// Purple
 			{
 				switch( nAbilityOption )
 				{
@@ -4726,7 +4726,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 				return ;
 			}
 			break;
-		case 5:	// 녹색
+		case 5:	// Green
 			{
 				switch( nAbilityOption )
 				{
@@ -4745,7 +4745,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 				return ;
 			}
 			break;
-		case 6:	// 하얀색
+		case 6:	// White
 			{
 				switch( nAbilityOption )
 				{
@@ -4775,8 +4775,8 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 
 
 //---------------------------------------------------------------------------------------------
-// 세트 아이템 이펙트 생성하기
-// param	: 렌더러
+// Create set item effect
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
@@ -4800,7 +4800,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 
 	if( nAbilityOption == 3 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4815,7 +4815,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 4 )
 	{
-		// 몸통
+		// Torso
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 6;
 		pSfx->SetScale(D3DXVECTOR3( 3.0f, 3.0f, 3.0f ));
@@ -4824,7 +4824,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 5 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4837,7 +4837,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4850,7 +4850,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 6 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4861,7 +4861,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4872,7 +4872,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 팔목
+		// Wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 2;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4888,7 +4888,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 7 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4900,7 +4900,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4911,7 +4911,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 팔목
+		// Wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 2;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4924,7 +4924,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 손	
+		// Hand
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 8;			
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4939,7 +4939,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 8 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4950,7 +4950,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -4961,7 +4961,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 팔목
+		// Wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 2;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4974,7 +4974,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 손	
+		// Hand
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 8;			
 		pSfx->m_v3Offset.y = 0.1f;
@@ -4995,7 +4995,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 9 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5006,7 +5006,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5017,7 +5017,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 팔목
+		// Wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 2;
 		pSfx->m_v3Offset.y = 0.1f;
@@ -5030,7 +5030,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 손	
+		// Hand
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 8;			
 		pSfx->m_v3Offset.y = 0.1f;
@@ -5043,7 +5043,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 발
+		// Foot
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 26;	
 		pSfx->SetScale(D3DXVECTOR3( 1.5f, 1.5f, 1.5f ));		
@@ -5064,7 +5064,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 	}
 	else if( nAbilityOption == 10 )
 	{
-		// 어깨
+		// Shoulder
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 0;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5075,7 +5075,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 어깨, 팔목 중간
+		// Between shoulder and wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 4;		
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5086,7 +5086,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 몸통
+		// Torso
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 6;
 		pSfx->SetScale(D3DXVECTOR3( 3.0f, 4.5f, 3.0f ));
@@ -5099,7 +5099,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 손	
+		// Hand
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 8;			
 		pSfx->m_v3Offset.y = 0.1f;
@@ -5112,7 +5112,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 팔목
+		// Wrist
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 2;
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5123,7 +5123,7 @@ void CMover::CreateAbilityOption_SetItemSFX( int nAbilityOption )
 		pSfx->m_nOldAbilityOption = nAbilityOption;
 		pSfx->m_nOldEffectValue = nEffectValue;
 
-		// 발
+		// Foot
 		pSfx = (CSfxPartsLinkShoulder*)CreateSfx( D3DDEVICE, dwSfx, GetPos(), GetId(), GetPos(), GetId(), -1 );
 		pSfx->m_nPartsLink = 26;			
 		pSfx->m_nOldAbilityOption = nAbilityOption;
@@ -5203,16 +5203,16 @@ void CMover::GenerateVendorItem( T_ITEM_SPEC** apItemProp, int* pcbSize, int nMa
 }
 
 
-// 목표 위치에 도착했을 경우 호출됨 
+// Called when arriving at the target position
 void CMover::OnArrive( DWORD dwParam1, DWORD dwParam2 )
 {
 #ifdef __WORLDSERVER
 	if( IsPlayer() )	{
-		((FLWSUser* )this)->OnMsgArrival( dwParam1 );    // dwParam1 - pickup대상
+		((FLWSUser* )this)->OnMsgArrival( dwParam1 );    // dwParam1 - pickup target
 	}
 	else	{
 		PostAIMsg( AIMSG_ARRIVAL, dwParam1, dwParam2 );
-		ClearDestObj();		// 목표에 도달하면 추적을 멈춤.
+		ClearDestObj();		// Stop chasing when the target is reached.
 		g_xWSUserManager->AddMoverBehavior( this );
 	}
 
@@ -5252,7 +5252,7 @@ FLItemBase* CMover::GetItemBankId( int nSlot, DWORD dwId )
 void CMover::RemoveItemId( DWORD dwId )
 {
 	if( m_Inventory.IsEquip( dwId ) )
-		DoEquip( (FLItemElem*)m_Inventory.GetAtId( dwId ), FALSE );		// 실패할 경우, 장착 해제 효과가 나타나지 않으므로 고려가 필요함.
+		DoEquip( (FLItemElem*)m_Inventory.GetAtId( dwId ), FALSE );		// On failure, the unequip effect does not appear, so this needs consideration.
 	m_Inventory.RemoveAtId( dwId );
 }
 
@@ -5300,21 +5300,21 @@ void CMover::DialogOut( LPCTSTR lpszText )
 }
 #endif
 
-// bSWDForce대신에 Option을 써서 비트로 사용하자.
-// 0x01 : 검광
-// 0x02 : 고정모션(+100안하는..)
-// 0x04 : Motion Transition 사용하지 않음.
+// Use Option as bits instead of bSWDForce.
+// 0x01 : sword trail
+// 0x02 : fixed motion (no +100..)
+// 0x04 : do not use Motion Transition.
 BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 {
 	//gmpbigsun( 20110322 ) --BEGIN
-	//#0012912 [전국가_정섭_16차,17차] 캐릭터가 앉았다 일어 날 때 무기아이템 변경시 이동 불가되는 현상
-	// 모션과 상태가 대략 꼬여있다. 
-	// 일어나기 동작중 방해를 받으면 결국 SIT상태가 변하지 못할수도 있다. 
-	// 한마디로 모션과 상태는 분리되어야 하는데 서로 영향을 끼치고있다. 
+	//#0012912 [All countries_official server_16th,17th] Character cannot move when changing weapon items while sitting down and standing up
+	// Motion and state are roughly tangled.
+	// If interrupted during the stand-up action, the SIT state may end up never changing.
+	// In short, motion and state should be separate but they affect each other.
 #ifdef __CLIENT
 	if( MTI_GETUP == m_dwMotion && MTI_GETUP != dwMotion )
 	{
-		//일어서기중 방해를 받으면 바로 리셋시킨다.
+		//If interrupted while standing up, reset immediately.
 		m_pActMover->ResetState( OBJSTA_MOVE_ALL );		
 	}
 #endif 
@@ -5341,8 +5341,8 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 		}
 #endif // __CLIENT
 
-		// 몹일 경우 dwItemKind3는 virtual 아이템이다.
-		// 플레이어는 무기 종류에 따라서 모션을 결정하지만, 몹은 virtual 아이템에서 모션을 결정한다.
+		// For mobs, dwItemKind3 is a virtual item.
+		// Players decide motion by weapon type, but mobs decide motion from the virtual item.
 		int nIndex = GetIndex();
 		if( !IsPlayer() || ( IsPlayer() && 
 			( nIndex == OBJECT_INDEX( 11, MI_MALE ) || 
@@ -5359,11 +5359,11 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 
 			if( IsDualWeapon() && !bMasterPlayer )
 			{
-				dwMotion += 900;		// 이도류는 무슨 무기를 들었든 간에 이도류 동작이 된다.
+				dwMotion += 900;		// Dual wield always uses the dual wield motion regardless of which weapon is held.
 			} 
 			else
 			{
-				BOOL bHanded = ( pItemProp->dwHanded == HD_TWO ) ? TRUE : FALSE;	// 투핸드냐 원핸드냐?
+				BOOL bHanded = ( pItemProp->dwHanded == HD_TWO ) ? TRUE : FALSE;	// Two-hand or one-hand?
 				switch( pItemProp->dwItemKind3 )
 				{
 				case IK3_YOYO: 
@@ -5373,8 +5373,8 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 
 				case IK3_BOW:
 #ifdef __ADDWEAPON_CROSSBOW16
-					//우리 스킬은 필요무기를 2개이상 등록할수 없다 해서 IK3_CROSSBOW->IK3_BOW로 바꿔서 다 쓸수있게 하고
-					//모션은 크로스보우 모션이 나오게 해야한다.
+					//Our skills cannot register two or more required weapons, so change IK3_CROSSBOW->IK3_BOW so all can be used,
+					//and the crossbow motion must be shown.
 					if( pItemProp->nDestData1[0] == 100 )	
 					{
 						if( !bMasterPlayer ) dwMotion += MTI_STAND_15;
@@ -5408,8 +5408,8 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 					break;               
 				case IK3_WAND:
 
-					//sun: 10차 전승시스템	Neuz, World, Trans
-					//gmpbigsun( 20101111 ) : 멘탈리스트 이동모션 수정
+					//sun: 10th Succession system	Neuz, World, Trans
+					//gmpbigsun( 20101111 ) : Mentalist movement motion fix
 					if( GetJob() == JOB_PSYCHIKEEPER
 						|| GetJob() == JOB_PSYCHIKEEPER_MASTER
 						|| GetJob() == JOB_PSYCHIKEEPER_HERO
@@ -5431,12 +5431,12 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 			}
 		}
 	}
-	if( m_dwMotion == dwOrigMotion && m_dwMotionOption == dwOption )	// 같은 모션을 하라고 했는데...
+	if( m_dwMotion == dwOrigMotion && m_dwMotionOption == dwOption )	// Told to do the same motion, but...
 	{
-		if( nLoop == ANILOOP_LOOP )		return FALSE;	// 루핑모드 이면 걍 리턴
-		if( pModel->m_bEndFrame == FALSE )		// 아직 애니메이션중일때는 
-			return FALSE;						// 취소.
-		if( pModel->m_bEndFrame && nLoop == ANILOOP_CONT )	// 애니메이션이 끝난상태고 지속모드면 마지막 프레임으로 지속
+		if( nLoop == ANILOOP_LOOP )		return FALSE;	// If in looping mode, just return
+		if( pModel->m_bEndFrame == FALSE )		// While still animating
+			return FALSE;						// Cancel.
+		if( pModel->m_bEndFrame && nLoop == ANILOOP_CONT )	// If the animation has ended and it is hold mode, hold on the last frame
 			return FALSE;
 	}
 #ifdef _DEBUG
@@ -5447,13 +5447,13 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 	}
 #endif
 	prj.m_modelMng.LoadMotion( m_pModel, m_dwType, m_dwIndex, dwMotion );
-	m_dwMotion = dwOrigMotion;		// +100 하지 않은 값을 저장하자.
+	m_dwMotion = dwOrigMotion;		// Let's store the value without +100.
 	m_dwMotionOption = dwOption;
 
 	pModel->m_bEndFrame = FALSE;
 	pModel->SetLoop( nLoop );
 
-	// 눈 사람 애니메이션 안하는 Mover에서 생기는 문제 때문에 예외처리.
+	// Exception handling due to a problem with Movers that do not animate, such as the snowman.
 	if(m_pModel && m_pModel->m_pModelElem && (m_pModel->m_pModelElem->m_dwIndex == OBJECT_INDEX( 1029, MI_NPC_SNOWMAN01 ) || m_pModel->m_pModelElem->m_dwIndex == OBJECT_INDEX( 1030, MI_NPC_SNOWMAN02 )))
 		dwOption |= MOP_NO_TRANS;
 
@@ -5473,7 +5473,7 @@ BOOL CMover::SetMotion( DWORD dwMotion, int nLoop, DWORD dwOption )
 			} 
 			else
 			{	
-				// 타 플레이어는 페이크아이템이므로 여기서에서 값을 빼온다.
+				// Other players use fake items, so take the value from here.
 				nOption		= m_aEquipInfo[PARTS_RWEAPON].nOption & 0xFF;
 			}
 
@@ -5515,7 +5515,7 @@ BOOL CMover::InitMotion(DWORD dwMotion)
 }
 
 
-//적의 숫자를 구한다.
+//Get the number of enemies.
 int CMover::GetEnemyCount()
 {
 	int nCount = 0;
@@ -5559,7 +5559,7 @@ int CMover::GetEnemyHit( OBJID objid, DWORD* pdwTick )
 	return nHit;
 }
 
-// 마지막으로 때린 시각을 리턴한다.
+// Returns the time of the last hit.
 DWORD CMover::AddEnemy( OBJID objid, int nHit )
 {
 	DWORD dwLast = 0;
@@ -5643,29 +5643,29 @@ void CMover::RemoveAllEnemies()
 }
 
 //
-// this를 죽게 만드는 명령. - 외부에서 직접 호출해서 죽이기만 할때도 쓸수있다.
-// Attacker는 NULL일 수도 있다.  어느지역가면 걍 뒤지는 경우.
+// Command that makes this die. - Can also be called directly from outside just to kill.
+// Attacker may be NULL.  E.g. just dying when going to some area.
 int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 {
 #ifdef __WORLDSERVER
 	if( IsPlayer() && m_nDead )
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T( "%s 죽은 후 5초이내 또죽었다. 두번죽은듯?" ), GetName() );		//또죽을 수 있는 코드 많다. 로그 조낸 찍힌다
+		//FLERROR_LOG( PROGRAM_NAME, _T( "%s died again within 5 seconds of dying. Seems to have died twice?" ), GetName() );		//There is a lot of code that can make it die again. Logs get printed like crazy
 		return 0;
 	}
 
-	// 클라이언트는 이쪽으로 오지 않음.
+	// The client does not come this way.
 	BOOL	bBehavior = FALSE;
 	CMover *pAttacker = NULL;
 
-	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		// 어태커가 무버라면 무버 포인터 만들어 둔다.
+	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		// If the attacker is a mover, keep a mover pointer.
 		pAttacker = (CMover *)pAttackCtrl;
 
-	if( pAttacker && pAttacker != this && pAttacker->IsPlayer() )		// 자살한게 아니고, 플레이어에게 죽었냐 아니냐.
+	if( pAttacker && pAttacker != this && pAttacker->IsPlayer() )		// Whether it was killed by a player rather than suicide.
 	{
 		PVP_MODE mode = GetPVPCase( pAttacker ); 
 		
-		if( mode == PVP_MODE_PK ) {		// PK경우
+		if( mode == PVP_MODE_PK ) {		// PK case
 			if( g_eLocal.GetState( EVE_PKCOST ) && GetWorld()->IsArena() == FALSE && g_pEventArenaGlobal->IsArenaChannel() == false ) {
 				SetDecreaseExperienceRevival( true );
 			}
@@ -5680,12 +5680,12 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 		if( GetWorld()->GetID() == WI_WORLD_GUILDWAR && g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE ) {
 			SetDecreaseExperienceRevival( false );
 		}
-		//sun: 11, 일대일 길드 대전
+		//sun: 11, one-on-one guild war
 		if( g_GuildCombat1to1Mng.IsPossibleUser( (FLWSUser*)this ) ) {
 			SetDecreaseExperienceRevival( false );
 		}
 
-		//sun: 13, 달인
+		//sun: 13, Master
 		if(IsNPC())
 		{
 			((FLWSUser*)pAttacker)->SetHonorAdd(GetIndex(),HI_HUNT_MONSTER);
@@ -5699,7 +5699,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 		}
 	}
 
-	m_nAtkCnt = 0;		// 죽고 난 후에는 어택카운트를 클리어 해서 빗자루를 탈 수 있게하자.
+	m_nAtkCnt = 0;		// After death, clear the attack count so the broom can be ridden.
 
 	if( IsPlayer() )
 	{
@@ -5710,7 +5710,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 			m_dwUseItemId = 0;
 		}
 
-		SetStun( FALSE );		// 플레이어만 부활후에 스턴 안걸려 있도록 풀어줌.
+		SetStun( FALSE );		// Only players are released from stun after revival.
 		SetPoison( FALSE );
 		SetDark( FALSE );
 		SetBleeding( FALSE );
@@ -5719,42 +5719,42 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 
 	BOOL fValid	= IsValidObj( this );
 
-	if( IsPlayer() && m_pActMover->IsFly() )	// 날고있는 중에 죽었으면
+	if( IsPlayer() && m_pActMover->IsFly() )	// If died while flying
 		UnequipRide();
 
 	SendActMsg( OBJMSG_STOP );
 	SendActMsg( OBJMSG_DIE, dwMsg, (int)pAttacker );
 
-	// 플레이어인 내가 죽었으면 내가 타겟으로 잡고있던넘을 풀어줌. 로그아웃 같은거 할때도 마찬가지 처리를 해야함.
+	// If I, a player, died, release the one I had targeted. Same handling is needed for things like logout.
 	if( IsPlayer() )
 	{
 		CMover *pLastHit = prj.GetMover( m_idLastHitMover );
 		if( IsValidObj( pLastHit ) )
 		{
-			if( pLastHit->m_idAttacker == GetId() )	// pLastHit의 공격자가 나로 설정되어 있을때만 풀어줌,.
+			if( pLastHit->m_idAttacker == GetId() )	// Release only when pLastHit's attacker is set to me,.
 				pLastHit->m_idAttacker = NULL_ID;	
 			if( pLastHit->m_idTargeter == GetId() )
 				pLastHit->m_idTargeter = NULL_ID;
 		}
 
-		// 유저가 죽었을때만 로그 남김
+		// Log only when a user died
 		if( fValid )
 		{
 			g_dpDBClient.SendLogPlayDeath( this, pAttacker );
-			//sun: 9, 9-10차 펫
-			// 캐릭터간의 전투로 인한 모든 캐릭터의 사망 시 펫은 사망하지 않는다.	// 0723
+			//sun: 9, 9th-10th pet
+			// Pets do not die when all characters die from combat between characters.	// 0723
 			if( IsValidObj( pAttacker ) == FALSE || pAttacker->IsNPC() )
 				//			if( m_bLastPK == FALSE && m_bGuildCombat == FALSE )
 			{
-				// 캐릭터 사망 시 소환중인 펫도 사망
+				// When a character dies, the summoned pet also dies
 				CPet* pPet	= GetPet();
-				if( pPet && pPet->GetLevel() != PL_EGG )	// 펫 '알'은 사망하지 않도록 설정	// 0723
+				if( pPet && pPet->GetLevel() != PL_EGG )	// Set so that pet 'eggs' do not die	// 0723
 				{
 					FLItemElem* pItemElem	= GetPetItem();
 					int nLife	= (int)pPet->GetLife();
 					if( --nLife >= 0 )
 					{
-						// 생명이 0 이상이면, 부활
+						// If life is 0 or more, revive
 						pPet->SetLife( static_cast< WORD >( nLife ) );
 						pPet->SetEnergy( CPetProperty::GetInstance()->GetMaxEnergy( pPet->GetLevel() ) );
 						//					pPet->SetExp( 0 );
@@ -5776,9 +5776,9 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 				}
 			}
 		}
-		// 듀얼중 플레이어의 경우 
-		// 리더인지 판단해서 듀얼을 취소시키고 
-		// 양 파티원들에게 결과를 통보함.
+		// For a player in a duel
+		// Determine whether he is the leader, cancel the duel, and
+		// notify both parties' members of the result.
 	}
 
 	if( bBehavior ) {
@@ -5795,13 +5795,13 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 	if( pAttacker )
 		pAttacker->m_pActMover->SetObjHit( NULL_ID );
 
-	// 타겟을 죽인후 AI에서 타겟을 클리어함.
+	// After killing the target, the AI clears the target.
 	if( IsValidObj(pAttacker) && pAttacker->IsNPC() )
 	{
-		pAttacker->SendAIMsg( AIMSG_INIT_TARGETCLEAR, m_objid );		// 공격자는 타겟을 클리어하고 대기모드로 돌아감.
+		pAttacker->SendAIMsg( AIMSG_INIT_TARGETCLEAR, m_objid );		// The attacker clears the target and returns to idle mode.
 	}
 
-	// 몬스터를 죽이면 몬스터가 퀘스트가 요구하는 것인지 판단해서 킬 카운트 증가 
+	// When a monster is killed, determine whether the monster is required by a quest and increase the kill count
 	if( IsPlayer() == FALSE && pAttacker && pAttacker->IsPlayer() )
 	{
 		//for( size_t i = 0; i < pAttacker->m_nQuestSize; i++ )
@@ -5813,14 +5813,14 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 
 		//	for( int j = 0; j < MAX_QUEST_KILL_NPC_COUNT; ++j )
 		//	{
-		//		// 진행 중인 퀘스트의 종료 조건과 같은 NPC인가?
+		//		// Is it the same NPC as the end condition of the quest in progress?
 		//		if( pQuestProp->m_nEndCondKillNPCIdx[ j ] != static_cast< int >( GetIndex() ) )	continue;
 
-		//		// 극단 퀘스트인 경우
+		//		// If it is a party quest
 		//		//if( pQuestProp->m_nBeginCondParty == 2 )
 		//		//{
 		//		CParty* pParty	= g_PartyMng.GetParty( pAttacker->m_idparty );
-		//		// 극단원중에 해당 퀘스트를 진행하고 있으면..
+		//		// If a party member is doing that quest..
 		//		if( pParty && pParty->IsMember( pAttacker->m_idPlayer ) )
 		//		{
 		//			for( int k = 0; k < pParty->GetSizeofMember(); ++k )
@@ -5850,7 +5850,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 
 
 		CParty* pParty	= g_PartyMng.GetParty( pAttacker->m_idparty );
-		// 극단원중에 해당 퀘스트를 진행하고 있으면..
+		// If a party member is doing that quest..
 		if( pParty && pParty->IsMember( pAttacker->m_idPlayer ) )
 		{
 			for( int k = 0; k < pParty->GetSizeofMember(); ++k )
@@ -5892,7 +5892,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 
 				for( int j = 0; j < MAX_QUEST_KILL_NPC_COUNT; ++j )
 				{
-					// 진행 중인 퀘스트의 종료 조건과 같은 NPC인가?
+					// Is it the same NPC as the end condition of the quest in progress?
 					if( pQuestProp->m_nEndCondKillNPCIdx[ j ] != static_cast< int >( GetIndex() ) )	continue;
 
 					if( lpQuest->m_nKillNPCNum[ j ]  < pQuestProp->m_nEndCondKillNPCNum[ j ] )
@@ -5918,7 +5918,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 #else // WORLDSERVER
 #ifndef __CLIENT
 	CMover *pAttacker = NULL;
-	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		// 어태커가 무버라면 무버 포인터 만들어 둔다.
+	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		// If the attacker is a mover, keep a mover pointer.
 		pAttacker = (CMover *)pAttackCtrl;
 	SendActMsg( OBJMSG_DIE, dwMsg, (int)pAttacker );
 #endif
@@ -5938,7 +5938,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 			GetWorld()->OnDie( this, pAttacker );
 	}
 
-	//sun: 12, 비밀의 방
+	//sun: 12, secret room
 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( this ) )
 	{
 		if( IsNPC() && IsValidObj( pAttacker ) == TRUE && pAttacker->IsPlayer() )
@@ -5964,7 +5964,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 #endif //__WORLDSERVER	
 
 #if defined __WORLDSERVER && defined __AGGRO16
-	//pMonster->SendAIMsg( AIMSG_DSTDIE, m_objid );				//안에서 m_AggroOwnerList.erase를 하기때문에.. vec에서 수집후 send
+	//pMonster->SendAIMsg( AIMSG_DSTDIE, m_objid );				//Because m_AggroOwnerList.erase happens inside.. collect in vec then send
 	typedef			std::vector< OBJID >		MonsterVec;
 	MonsterVec vecMonster;
 	vecMonster.reserve( m_AggroOwnerList.size() );
@@ -5982,7 +5982,7 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 		if( IsValidObj( pMonster ) == FALSE )					
 			continue;
 
-		pMonster->SendAIMsg( AIMSG_DSTDIE, m_objid );				//안에서 m_AggroOwnerList.erase를 하기때문에.. vec에서 수집후 send
+		pMonster->SendAIMsg( AIMSG_DSTDIE, m_objid );				//Because m_AggroOwnerList.erase happens inside.. collect in vec then send
 	}
 #endif //__WORLDSERVER && defined __AGGRO16
 
@@ -5990,25 +5990,25 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 }
 
 
-//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 
 void	CMover::EndPVP(int	nPVPHP)
 {
 	if(m_bPVPEnd)
 		m_bPVPEnd = FALSE;		
 	else
-		SetPointParam( DST_HP, nPVPHP );	// 2007/11 수정(HP 비동기 문제)
+		SetPointParam( DST_HP, nPVPHP );	// 2007/11 fix (HP async problem)
 	//m_nHitPoint = nPVPHP;
 }
 //
-// 듀얼끝난뒤 처리
+// Handling after the duel ends
 void	CMover::DoPVPEnd( CCtrl *pAttackCtrl, bool /*bWinner*/ , DWORD /*dwMsg*/ )
 {
 #ifdef __WORLDSERVER
 
 	CMover *pAttacker = NULL;
 
-	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		//  무버라면 무버 포인터 만들어 둔다.
+	if( pAttackCtrl && pAttackCtrl->GetType() == OT_MOVER )		//  If it is a mover, keep a mover pointer.
 		pAttacker = (CMover *)pAttackCtrl;
 	else
 		return;
@@ -6026,16 +6026,16 @@ void	CMover::DoPVPEnd( CCtrl *pAttackCtrl, bool /*bWinner*/ , DWORD /*dwMsg*/ )
 	SendActMsg( OBJMSG_STOP );
 	pAttacker->SendActMsg( OBJMSG_STOP );
 
-	m_nDead = PROCESS_COUNT * 3;		// 듀얼 후 3초간은 무적
-	pAttacker->m_nDead = PROCESS_COUNT * 3;		// 듀얼 후 3초간은 무적
+	m_nDead = PROCESS_COUNT * 3;		// Invincible for 3 seconds after a duel
+	pAttacker->m_nDead = PROCESS_COUNT * 3;		// Invincible for 3 seconds after a duel
 
-	// 플레이어인  내가 타겟으로 잡고있던넘을 풀어줌. 
+	// Release the one that I, a player, had targeted.
 	if( IsPlayer() )
 	{
 		CMover *pLastHit = prj.GetMover( m_idLastHitMover );
 		if( IsValidObj( pLastHit ) )
 		{
-			if( pLastHit->m_idAttacker == GetId() )	// pLastHit의 공격자가 나로 설정되어 있을때만 풀어줌,.
+			if( pLastHit->m_idAttacker == GetId() )	// Release only when pLastHit's attacker is set to me,.
 				pLastHit->m_idAttacker = NULL_ID;	
 			if( pLastHit->m_idTargeter == GetId() )
 				pLastHit->m_idTargeter = NULL_ID;
@@ -6071,7 +6071,7 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 	if( pAttacker->GetWorld()->GetID() == WI_WORLD_GUILDWAR && g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
 		return 1;
 
-	//sun: 11, 일대일 길드 대전
+	//sun: 11, one-on-one guild war
 	if( g_GuildCombat1to1Mng.IsPossibleUser( (FLWSUser*)this ) && g_GuildCombat1to1Mng.IsPossibleUser( (FLWSUser*)pAttacker ) )
 		return 1;
 
@@ -6085,8 +6085,8 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 			if( m_dwAuthorization < AUTH_HELPER )
 #endif
 			{
-				// 아이템 드롭 
-				// - 인벤 드롭( 장착부터 드롭하면 안됨 - 인벤공간이 부족하여 드롭할수 없음 )
+				// Item drop
+				// - Inventory drop ( must not drop equipped first - cannot drop because there is not enough inventory space )
 				CHAO_PROPENSITY Propensity = prj.GetPropensityPenalty( GetPKPropensity() );
 				int nInvenDrop = xRandom( Propensity.nInvenDorpMin, Propensity.nInvenDorpMax + 1 );
 				for( int i=0; i < nInvenDrop; ++i )
@@ -6095,7 +6095,7 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 						break;
 				}
 
-				// - 장착 드롭
+				// - Equipment drop
 				int nEquipDrop = xRandom( Propensity.nEquipDorpMin, Propensity.nEquipDorpMax + 1 );
 				for( int i=0; i < nEquipDrop; ++i )
 				{
@@ -6110,19 +6110,19 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 		return 1;
 
 	BOOL bAdd = FALSE;
-	if( pAttacker->IsChaotic() )	// 카오상태
+	if( pAttacker->IsChaotic() )	// Chaotic state
 	{
 		if( !IsChaotic() )
 			bAdd = TRUE;
 	}
-	else							// 핑크상태, 힌색상태
+	else							// Pink state, white state
 	{
 		if( !(IsChaotic() || IsPKPink()) )
 			bAdd = TRUE;
 	}
 
-	/// 카오수치, 성향을 올려줌
-	if( bAdd && nReflect == 0 && pAttacker != this ) // chipi_081119 지속형 데미지 스킬 받고 재접하면 자살되어 카오되는 문제 수정...
+	/// Raise the chaos value and disposition
+	if( bAdd && nReflect == 0 && pAttacker != this ) // chipi_081119 Fixed the issue where reconnecting after receiving a damage-over-time skill causes suicide and becomes chaotic...
 	{
 		if( IsPlayer() && pAttacker->IsPlayer() )
 		{
@@ -6173,7 +6173,7 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 		//////////////////////////////////////////////////////////////////////////
 
 		g_dpDBClient.SendLogPkPvp( pAttacker, this, 0, 'P' );
-		//sun: 13, 달인
+		//sun: 13, Master
 #ifndef __MAINSERVER
 		if(!pAttacker->IsPlayer())
 			FLERROR_LOG( PROGRAM_NAME, _T( "subpk()AddHonorListAck()" ) );
@@ -6188,22 +6188,22 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 int CMover::SubDuel( CMover *pAttacker )
 {
 	if( m_nDuel )
-		pAttacker->DuelResult( this );	// 듀얼후 결과 처리.
+		pAttacker->DuelResult( this );	// Result handling after the duel.
 
 	return 1;
 }
 
 int CMover::SubWar( CMover *pAttacker )
 {
-	// 길드전 가능한 서버인가.
+	// Is it a server where guild wars are possible.
 	if( g_eLocal.GetState( EVE_GUILDWAR ) == 0 )	
 		return 0;
 
-	// 나랑 다른길드인가(동맹인경우는 이걸로 안된다.)
+	// Is it a different guild from mine (this does not work for allies).
 	if( m_idGuild == pAttacker->m_idGuild )
 		return 0;
 
-	// 적대길드원에게 죽었다.
+	// Was killed by a hostile guild member.
 	g_DPCoreClient.SendWarDead( m_idPlayer );
 	return 1;
 }
@@ -6211,36 +6211,36 @@ int CMover::SubWar( CMover *pAttacker )
 PVP_MODE CMover::GetPVPCase( CMover *pAttacker )
 {
 	BOOL bPKEnable = FALSE;
-	if( g_eLocal.GetState( EVE_18 ) == 1 )			// 18세 서버 
+	if( g_eLocal.GetState( EVE_18 ) == 1 )			// 18+ server
 		bPKEnable = TRUE;
 
 	if( bPKEnable == FALSE || 
 		pAttacker == NULL  || 
-		pAttacker->IsNPC() || // 죽인놈이 NPC면 걍 리턴.
-		IsNPC() )			  // 죽은놈이 NPC면 걍리턴
+		pAttacker->IsNPC() || // If the killer is an NPC, just return.
+		IsNPC() )			  // If the one who died is an NPC, just return
 		return PVP_MODE_NONE;
 
-	// 이건 사람대 사람의 싸움이다!
-	if( m_idWar && pAttacker->m_idWar == m_idWar )	// 나랑 같은 전쟁에 참가중인 놈인가.
+	// This is a fight between people!
+	if( m_idWar && pAttacker->m_idWar == m_idWar )	// Is this someone participating in the same war as me.
 	{
 		return PVP_MODE_GUILDWAR;
 	}
 
 	if( m_nDuel == 0 || m_nDuelState == 300 )	// PK
 	{
-		/*		if( GetTickCount() < m_dwPKTargetLimit )		// PK선공불가시간동안에는 선공이 안됨  
+		/*		if( GetTickCount() < m_dwPKTargetLimit )		// No first strike during the PK first-strike prohibition time
 		{
 		return PVP_MODE_NONE;
-		}	*/	// mirchang 100114 듀얼중 타 유저에게 PK당한경우 경험치 하락이 되지 않는다. 내가 카오일 경우 카오수치만 떨어지기 때문에 악용의 소지가 있음..
+		}	*/	// mirchang 100114 If PKed by another user during a duel, EXP does not drop. If I am chaotic only the chaos value drops, so there is potential for abuse..
 		return PVP_MODE_PK;
 	} 
-	else				//듀얼 상황.	
+	else				//Duel situation.
 	{
 		return PVP_MODE_DUEL; 
 	}
 }
 
-// this가 죽고 난후 PVP(PK, 듀얼, 길드전)처리
+// PVP (PK, duel, guild war) handling after this dies
 void CMover::SubPVP( CMover *pAttacker, int nReflect )
 {
 	if( m_nDuel == 1 )
@@ -6255,7 +6255,7 @@ void CMover::SubPVP( CMover *pAttacker, int nReflect )
 			}
 			( (FLWSUser*)this )->AddDuelCancel( m_idDuelOther );
 			ClearDuel();
-			//return;	// mirchang 100114 듀얼 중 다른 유저에게 PK를 당한경우 SubPK() 로 가도록..
+			//return;	// mirchang 100114 If PKed by another user during a duel, go to SubPK()..
 		}
 	}
 	else if( m_nDuel == 2 )
@@ -6285,7 +6285,7 @@ void CMover::SubPVP( CMover *pAttacker, int nReflect )
 
 	case PVP_MODE_NONE:						//sun: 8, // __S8_PK
 	case PVP_MODE_PK:
-		SubPK( pAttacker, nReflect );		// PK의 서브루틴.
+		SubPK( pAttacker, nReflect );		// Subroutine of PK.
 		break;
 	case PVP_MODE_DUEL:
 		SubDuel( pAttacker );
@@ -6295,18 +6295,18 @@ void CMover::SubPVP( CMover *pAttacker, int nReflect )
 
 void CMover::AddPartyMemberExperience( FLWSUser * pUser, EXPINTEGER nExp, int nFxp )
 {
-	if( nFxp )	// 비행경험치가 0인경우는 아무 처리도 안해도 된다.
+	if( nFxp )	// If flight experience is 0, no handling is needed.
 	{
 		if( pUser->AddFxp( nFxp ) )
 		{
-			// 비행레벨업!
+			// Flight level up!
 			g_xWSUserManager->AddSetFlightLevel( pUser, pUser->GetFlightLv() );
 		} else
 		{
-			// 레벨업하지 않고 경험치만 올라감.
-			// 로그 남길것.
+			// No level up, only experience rises.
+			// Leave a log.
 		}
-		pUser->AddSetFxp( pUser->m_nFxp, pUser->GetFlightLv() );		// 당사자에게 비행경험치/레벨을 보냄.
+		pUser->AddSetFxp( pUser->m_nFxp, pUser->GetFlightLv() );		// Send flight experience/level to the person concerned.
 	}
 
 	if( nExp > prj.m_aExpCharacter[pUser->m_nLevel].nLimitExp )
@@ -6320,8 +6320,8 @@ void CMover::AddPartyMemberExperience( FLWSUser * pUser, EXPINTEGER nExp, int nF
 	pUser->AddSetExperience( pUser->GetExp1(), (WORD)pUser->m_nLevel, pUser->m_nSkillPoint, pUser->m_nSkillLevel );
 }
 
-// this가 죽은무버다.
-// this를 중심으로 반경 fRange 이내에 있는 사람들에게 경험치를 분배한다.
+// This is the dead mover.
+// Distribute experience to people within radius fRange centered on this.
 void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 {
 #define MAX_AROUND_USER		512
@@ -6335,18 +6335,18 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 	int		i;
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "보스몹 죽임 %s" ), pAttacker->GetName() );
-	fRange *= fRange;		// Sq 버전으로 바꿈.
+	fRange *= fRange;		// Changed to the Sq version.
 
 	memset( pList, 0, sizeof(pList) );
 	ptr = pList;
 
-	// 반경내에 있는 유저를 추려냄.
+	// Filter out users within the radius.
 	FOR_VISIBILITYRANGE( this )
 	{
 		pUser = USERPTR;
 		vDist = vPos - pUser->GetPos();
-		fDistSq = D3DXVec3LengthSq( &vDist );		// 죽은넘과 유저사이의 거리Sq를 구함 
-		if( fDistSq <= fRange )				// 반경 fRange 미터 이내에 있는 사람은
+		fDistSq = D3DXVec3LengthSq( &vDist );		// Get the distance Sq between the dead one and the user
+		if( fDistSq <= fRange )				// People within fRange meters of radius
 		{
 			*ptr++ = pUser;
 			nMaxList ++;
@@ -6361,8 +6361,8 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 		}
 
 
-		EXPINTEGER nExp		= GetProp()->nExpValue / (EXPINTEGER)nMaxList;	// 1인당 얼마씩 배분되야 하는가.
-		// 추려낸 유저들에게 경험치를 줌.
+		EXPINTEGER nExp		= GetProp()->nExpValue / (EXPINTEGER)nMaxList;	// How much should be distributed per person.
+		// Give experience to the filtered users.
 		ptr = pList;
 		for( i = 0; i < nMaxList; i ++ )
 		{
@@ -6373,19 +6373,19 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 
 			if( pUser->AddExperience( nExp, TRUE, TRUE, TRUE ) )
 			{
-				// 레벨업 됐다.
-				g_xWSUserManager->AddSetLevel( pUser, (WORD)pUser->m_nLevel );		// pUser의 주위사람에게 pUser가 레벨이 올랐다는걸 보냄.
-				((FLWSUser*)pUser)->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// pUser에게 GP변동된것을 보냄.
-				g_dpDBClient.SendLogLevelUp( pUser, 1 );	// 레벨업 로그
-				//sun: 11, 캐릭터 정보 통합
+				// Leveled up.
+				g_xWSUserManager->AddSetLevel( pUser, (WORD)pUser->m_nLevel );		// Send to people around pUser that pUser leveled up.
+				((FLWSUser*)pUser)->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// Send the GP change to pUser.
+				g_dpDBClient.SendLogLevelUp( pUser, 1 );	// Level-up log
+				//sun: 11, character info integration
 				g_dpDBClient.SendUpdatePlayerData( pUser );
 
 			}
 			else
 			{
-				// 레벨업 안되고 겸치만 올랐다.
-				// 레벨 5이상일때는 경험치 업을 로그_레벨업 테이블에 로그를 남긴다
-				// 경험치 20% 단위로 로그를 남김
+				// No level up, only experience rose.
+				// At level 5 or above, leave a log in the log_levelup table when experience goes up
+				// Leave a log in 20% experience steps
 				int nNextExpLog = (int)(pUser->m_nExpLog/20 + 1) * 20;	
 				int nExpPercent = (int)( GetExp1() * 100 / GetMaxExp1() );
 				if( nExpPercent >= nNextExpLog )
@@ -6394,14 +6394,14 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 					g_dpDBClient.SendLogLevelUp( this, 5 );
 				}
 			}
-			// pUser에게 경험치 바뀐걸 보냄
+			// Send the changed experience to pUser
 			((FLWSUser*)pUser)->AddSetExperience( pUser->GetExp1(), (WORD)pUser->m_nLevel, pUser->m_nSkillPoint, pUser->m_nSkillLevel );
 		}
 }
 
 void CMover::AddKillRecovery()
 {
-	if( IsPlayer() == FALSE )	return; // this(Attacker)가 몬스터면 처리안함.
+	if( IsPlayer() == FALSE )	return; // If this (Attacker) is a monster, do not handle.
 
 	int nHPPoint = GetParam( DST_KILL_HP, 0 );
 	int nMPPoint = GetParam( DST_KILL_MP, 0 );
@@ -6412,7 +6412,7 @@ void CMover::AddKillRecovery()
 	{
 		int nHP	   = GetPointParam( DST_HP );
 		int nHPMax = GetMaxPoint( DST_HP );
-		if( nHP + nHPPoint >= nHPMax )	// 포인트 더했을때 오바되는걸 처리.
+		if( nHP + nHPPoint >= nHPMax )	// Handle overflow when points are added.
 			nHP = nHPMax;
 		else
 			nHP = nHP + nHPPoint;
@@ -6424,7 +6424,7 @@ void CMover::AddKillRecovery()
 	{
 		int nMP	   = GetPointParam( DST_MP );
 		int nMPMax = GetMaxPoint( DST_MP );
-		if( nMP + nMPPoint >= nMPMax )	// 포인트 더했을때 오바되는걸 처리.
+		if( nMP + nMPPoint >= nMPMax )	// Handle overflow when points are added.
 			nMP = nMPMax;
 		else
 			nMP = nMP + nMPPoint;
@@ -6436,7 +6436,7 @@ void CMover::AddKillRecovery()
 	{
 		int nFP	   = GetPointParam( DST_FP );
 		int nFPMax = GetMaxPoint( DST_FP );
-		if( nFP + nFPPoint >= nFPMax )	// 포인트 더했을때 오바되는걸 처리.
+		if( nFP + nFPPoint >= nFPMax )	// Handle overflow when points are added.
 			nFP = nFPMax;
 		else
 			nFP = nFP + nFPPoint;
@@ -6448,11 +6448,11 @@ void CMover::AddKillRecovery()
 		g_xWSUserManager->AddCreateSfxObj( this, XI_INDEX( 1727, XI_KILL_RECOVERY ) );
 }
 
-// pDead를 죽인후 경험치 처리
+// Experience handling after killing pDead
 int CMover::SubExperience( CMover *pDead )
 {
-	if( IsPlayer() == FALSE )	return 0;	// this(Attacker)가 몬스터면 처리안함.
-	if( pDead->IsPlayer() )	return 0;			// 죽은넘이 플레이어면 경험치 처리할일이 없음.
+	if( IsPlayer() == FALSE )	return 0;	// If this (Attacker) is a monster, do not handle.
+	if( pDead->IsPlayer() )	return 0;			// If the dead one is a player, there is no experience to handle.
 
 	MoverProp* pMoverProp	= pDead->GetProp();
 	FLASSERT( pMoverProp );
@@ -6471,10 +6471,10 @@ int CMover::SubExperience( CMover *pDead )
 	fFxpValue	= pMoverProp->nFxpValue;
 #endif // __S1108_BACK_END_SYSTEM
 
-	if( IsAuthHigher( AUTH_ADMINISTRATOR ) )	// 운영자 계정일때
+	if( IsAuthHigher( AUTH_ADMINISTRATOR ) )	// When it is a GM account
 	{
-		if( IsMode( MODE_EXPUP_STOP ) )			// 경험치 상승 금지 상태면
-			fExpValue = 0;						// 경험치값 0
+		if( IsMode( MODE_EXPUP_STOP ) )			// If in an experience gain prohibited state
+			fExpValue = 0;						// Experience value 0
 	}
 
 	AddExperienceKillMember( pDead, fExpValue, pMoverProp, fFxpValue );
@@ -6485,9 +6485,9 @@ BOOL CMover::IsValidArea( CMover* pMover, float fLength )
 {
 	float fDist;
 	D3DXVECTOR3	vDist;
-	if( IsValidObj( (CObj*)this) && IsValidObj( (CObj*)pMover ) && GetWorld() == pMover->GetWorld()/*2008.04.11 동맵 검사 추가*/
+	if( IsValidObj( (CObj*)this) && IsValidObj( (CObj*)pMover ) && GetWorld() == pMover->GetWorld()/*2008.04.11 Same-map check added*/
 #ifdef __LAYER_1015
-		&& GetLayer() == pMover->GetLayer() // 2008.12.26 레이어 검사
+		&& GetLayer() == pMover->GetLayer() // 2008.12.26 Layer check
 #endif // __LAYER_1015
 		)
 	{
@@ -6559,10 +6559,10 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 
 	for( DWORD j = 0; j < adwEnemy.size(); j++ )
 	{
-		if( adwEnemy[j] == 0 )		// 무시
+		if( adwEnemy[j] == 0 )		// Ignore
 			continue;
 		CMover* pEnemy	= prj.GetMover( adwEnemy[j] );
-		if( IsValidObj( pEnemy ) && pDead->IsValidArea( pEnemy, 64.0f ) && pEnemy->IsPlayer() )		// 플레이어, 범위 검사
+		if( IsValidObj( pEnemy ) && pDead->IsValidArea( pEnemy, 64.0f ) && pEnemy->IsPlayer() )		// Player, range check
 		{
 			DWORD dwHitPointParty	= 0;
 			CParty* pParty	= g_PartyMng.GetParty( pEnemy->m_idparty );
@@ -6572,26 +6572,26 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 				for( DWORD k = j + 1 ; k < adwEnemy.size(); k++ )
 				{
 					if( adwEnemy[k] == 0 )
-						continue;	// 중복 처리 스킵
+						continue;	// Skip duplicate handling
 					CMover* pEnemy2	= prj.GetMover( adwEnemy[k] );
-					if( IsValidObj( pEnemy2 ) && pDead->IsValidArea( pEnemy2, 64.0f ) && pEnemy2->IsPlayer() )	// 플레이어, 범위 검사
+					if( IsValidObj( pEnemy2 ) && pDead->IsValidArea( pEnemy2, 64.0f ) && pEnemy2->IsPlayer() )	// Player, range check
 					{
-						if( pEnemy->m_idparty == pEnemy2->m_idparty && pParty->IsMember( pEnemy2->m_idPlayer ) )	// 같은 파티 삭제 대상
+						if( pEnemy->m_idparty == pEnemy2->m_idparty && pParty->IsMember( pEnemy2->m_idPlayer ) )	// Same party deletion target
 						{
 							dwHitPointParty		+= anHitPoint[k];
-							adwEnemy[k]	= 0;	// 중복 처리 방지
+							adwEnemy[k]	= 0;	// Prevent duplicate handling
 						}
 					}
 					else
 					{
-						adwEnemy[k]	= 0;		// 삭제 대상
+						adwEnemy[k]	= 0;		// Deletion target
 					}
 				}
 			}
 			if( dwHitPointParty > 0 )
 				anHitPoint[j]	= dwHitPointParty;
 			float fExpValuePerson = (float)( fExpValue * ( float( anHitPoint[j] ) / float( dwMaxEnemyHit ) ) );
-			if( dwHitPointParty )		// 극단 경험치 분배
+			if( dwHitPointParty )		// Party experience distribution
 			{	
 				int nTotalLevel		= 0;
 				int nMaxLevel10	= 0;
@@ -6599,14 +6599,14 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 				int nMemberSize		= 0;
 				FLWSUser* apMember[MAX_PTMEMBER_SIZE] = { 0 };
 				//mem_set( apMember, 0, sizeof(apMember) );
-				// 1. 주변 멤버 검사
+				// 1. Check nearby members
 				if( pEnemy->GetPartyMemberFind( pParty, apMember, &nTotalLevel, &nMaxLevel10, &nMaxLevel, &nMemberSize ) == FALSE )
 					break;
 
 				fExpValuePerson *= CPCBang::GetInstance()->GetPartyExpFactor( apMember, nMemberSize );
-				if( 1 < nMemberSize )	// 파티원가 같이 있음	// 파티원들 경험치 주기
+				if( 1 < nMemberSize )	// Party members are together	// Give experience to party members
 					pEnemy->AddExperienceParty( pDead, fExpValuePerson, pMoverProp, fFxpValue, pParty, apMember, &nTotalLevel, &nMaxLevel10, &nMaxLevel, &nMemberSize );
-				else	// 혼자서 싸운것으로 처리.
+				else	// Treated as having fought alone.
 					pEnemy->AddExperienceSolo( fExpValuePerson, pMoverProp, fFxpValue, TRUE );
 			}
 			else
@@ -6622,29 +6622,29 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 
 void CMover::AddExperienceSolo( EXPFLOAT fExpValue, MoverProp* pMoverProp, float fFxpValue, BOOL bParty )
 {
-	if( g_eLocal.GetState( EVE_EVENT0214 ) && !bParty )	// 발렌타인 이벤트 중 솔로 플레이 시 경험치 1.5배
+	if( g_eLocal.GetState( EVE_EVENT0214 ) && !bParty )	// During the Valentine event, 1.5x experience when playing solo
 		fExpValue	*= static_cast<EXPFLOAT>( 1.5f );
 
-	// 레벨에 따라 경험치를 준다. 렙이 나보다 낮을경우 70  %, 나보다 높을경우 130 %
+	// Give experience by level. 70% if the level is lower than mine, 130% if higher than mine
 	int dw_Level = GetLevel() - (int)pMoverProp->dwLevel;
 	if( dw_Level > 0 )
 	{
-		if( dw_Level >= 1 && dw_Level <= 5 )		// 1~5 차이
+		if( dw_Level >= 1 && dw_Level <= 5 )		// 1~5 difference
 		{
 			fExpValue	*= static_cast<EXPFLOAT>( 0.7f );
 			fFxpValue	*= 0.7f;
 		}
-		else if( dw_Level >= 6 && dw_Level <= 10 )	// 6~10 차이
+		else if( dw_Level >= 6 && dw_Level <= 10 )	// 6~10 difference
 		{
 			fExpValue	*= static_cast<EXPFLOAT>( 0.5f );
 			fFxpValue	*= 0.5f;
 		}
-		else if( dw_Level >= 10 && dw_Level <= 14 )	// 10~14 차이
+		else if( dw_Level >= 10 && dw_Level <= 14 )	// 10~14 difference
 		{
 			fExpValue	*= static_cast<EXPFLOAT>( 0.3f );
 			fFxpValue	*= 0.3f;
 		}
-		else										// 5이상 차이
+		else										// 5 or more difference
 		{
 			fExpValue	*= static_cast<EXPFLOAT>( 0.1f );
 			fFxpValue	*= 0.1f;
@@ -6657,7 +6657,7 @@ void CMover::AddExperienceSolo( EXPFLOAT fExpValue, MoverProp* pMoverProp, float
 	if( fExpValue > static_cast<EXPFLOAT>( prj.m_aExpCharacter[m_nLevel].nLimitExp ) )
 		fExpValue	= static_cast<EXPFLOAT>( prj.m_aExpCharacter[m_nLevel].nLimitExp );
 
-	// 올릴 비행경험치가 없다면 실행안해도 된다.
+	// No need to run if there is no flight experience to add
 	if( fFxpValue )
 	{
 		if( AddFxp( (int)fFxpValue ) )
@@ -6666,7 +6666,7 @@ void CMover::AddExperienceSolo( EXPFLOAT fExpValue, MoverProp* pMoverProp, float
 		}
 		else
 		{
-			// 비행경험치 획득 로그 넣을것!
+			// Add a flight experience gain log!
 		}
 		( (FLWSUser*)this )->AddSetFxp( m_nFxp, GetFlightLv() );
 	}
@@ -6684,47 +6684,47 @@ void CMover::AddExperienceSolo( EXPFLOAT fExpValue, MoverProp* pMoverProp, float
 
 void CMover::AddExperienceParty( CMover *pDead, EXPFLOAT fExpValue, MoverProp* pMoverProp, float fFxpValue, CParty* pParty, FLWSUser* apMember[], int* nTotalLevel, int* nMaxLevel10, int* nMaxLevel, int* nMemberSize )
 {
-	// 죽이넘 주변의 파티원들중 최고 레벨 파티원으로 경험치를 감소 시킴
+	// Reduce experience by the highest-level party member among those around the killed one
 	float fFactor = GetExperienceReduceFactor( (int)pMoverProp->dwLevel, *nMaxLevel );
 	fExpValue *= static_cast<EXPFLOAT>( fFactor );
 	fFxpValue *= fFactor;
 
-	// 몬스터 레벨과 극단총레벨이 5이상 몬스터레벨이 적으면 경험치와 포인트가 안올라감 - 20으로 변경합니다(2016.05.03.)
+	// If the monster level is lower than the party's total level by 5 or more, experience and points do not rise - changed to 20 (2016.05.03.)
 	pParty->GetPoint( (*nTotalLevel), (*nMemberSize), pDead->GetLevel() );
 
-	if( pParty->GetKind() == PARTY_KIND_EXTEND ) // 순회극단
+	if( pParty->GetKind() == PARTY_KIND_EXTEND ) // Touring party
 	{
-		switch( pParty->m_nTroupsShareExp ) // 경험치 분배 방식
+		switch( pParty->m_nTroupsShareExp ) // Experience distribution method
 		{
-		case 1 :	// 기여분배
+		case 1 :	// Contribution distribution
 			{
 				AddExperiencePartyContribution( pDead, apMember, pParty, fExpValue, fFxpValue, (*nMemberSize), (*nMaxLevel10) );
 			}
 			break;
-		case 2 :	// 동일분배
+		case 2 :	// Equal distribution
 			{
-				// 아직 기획이 미정 적용안됨
+				// Design not decided yet, not applied
 			}
 			break;
-		default:	// 기본 분배(레벨분배)
+		default:	// Basic distribution (level distribution)
 			{
 				AddExperiencePartyLevel( apMember, pParty, fExpValue, fFxpValue, (*nMemberSize), (*nMaxLevel10) );
 			}
 			break;
 		}
 	}
-	else // 단막극단
+	else // Normal Party
 	{
-		// 단막극단은 순회극단의 레벨 분배와 같다
+		// Normal Party is the same as the Advanced Party's level distribution
 		AddExperiencePartyLevel( apMember, pParty, fExpValue, fFxpValue, (*nMemberSize), (*nMaxLevel10) );
 	}
 }
 
-// 극단시 기여분배
+// Contribution distribution in a party
 void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[], CParty* pParty, EXPFLOAT fExpValue, float /*fFxpValue*/, int nMemberSize, int nMaxLevel10 )
 {
-	// 획득한 경험치 = 자신의 타격에 의한 경험치 + 보너스 경험치 + 옵션 (몬스터경험치 * 파티원중 때린놈들 / 100 )
-	// 보너스 경험치 = ( 몬스터 경험치 * 0.15) *( 극단 인원 -1 ) * ((자신의레벨의 제곱)/( 파티원 각각의 레벨의 제곱의 합))
+	// Experience gained = experience from own hits + bonus experience + option ( monster experience * those among party members who hit / 100 )
+	// Bonus experience = ( monster experience * 0.15) *( party size -1 ) * ((own level squared)/( sum of squares of each party member's level))
 	EXPINTEGER	nMemberExp;
 	int nAttackMember = 0;
 	float fMaxMemberLevel = 0.0f;
@@ -6738,20 +6738,20 @@ void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[]
 		}
 		fMaxMemberLevel += ((float)apMember[i]->GetLevel() * (float)apMember[i]->GetLevel());
 	}
-	float fAddExp = 0.0f;		// 보너스 경험치
+	float fAddExp = 0.0f;		// Bonus experience
 	fAddExp = (float)( ( fExpValue * 0.2f ) * ( pParty->m_nSizeofMember - 1 ) );
-	float fFullParty = 0.0f;	// 풀파티 보너스 경험치
+	float fFullParty = 0.0f;	// Full party bonus experience
 	if( nMemberSize == MAX_PTMEMBER_SIZE )
 	{
 		fFullParty = (float)( ( fExpValue * 0.1f ) );
 	}
-	float fOptionExp = 0.0f;	// 옵션 경험치
+	float fOptionExp = 0.0f;	// Option experience
 	if( 1 < nAttackMember )
 	{
 		fOptionExp = (float)( (fExpValue * (float)nAttackMember / 100.0f ) );
 	}
 
-	float fAddEventExp = 0.0f;	// 극단 경험치 이벤트
+	float fAddEventExp = 0.0f;	// Party experience event
 	
 	fAddEventExp = static_cast<float>( static_cast<float>( fExpValue ) * ( prj.m_EventLua.GetTroupeExpUpFactor( static_cast<DWORD>( nMemberSize ) ) - 1.0f ) );
 
@@ -6781,7 +6781,7 @@ void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[]
 				AddPartyMemberExperience( apMember[i], nMemberExp, 0 );
 			}
 		}
-		else	// 한대도 안때렸으면 보너스 경치와 옵션 경치와 풀파티보너스경치 만 준다
+		else	// If never hit, give only bonus experience, option experience, and full party bonus experience
 		{
 			if( nMaxLevel10 < apMember[i]->GetLevel() )
 			{
@@ -6811,7 +6811,7 @@ void CMover::AddExperiencePartyLevel( FLWSUser* apMember[], CParty* pParty, EXPF
 	{
 		if( nMaxLevel10 < apMember[i]->GetLevel() )
 		{
-			//[ 몬스터의 경험치 + {(몬스터 경험치 * 0.15) * (극단 인원 - 1)} * (자신의 레벨의 제곱/모든 파티원 레벨 제곱의 합) ]
+			//[ monster experience + {(monster experience * 0.15) * (party size - 1)} * (own level squared/sum of squares of all party member levels) ]
 			nMemberExp = static_cast<EXPINTEGER>( ( ( fExpValue + fAddExp ) * ( ((float)apMember[i]->GetLevel() * (float)apMember[i]->GetLevel()) / fMaxMemberLevel ) ) ); //+ fFullAddExp );
 
 			AddPartyMemberExperience( apMember[i], nMemberExp, 0 );
@@ -6820,14 +6820,14 @@ void CMover::AddExperiencePartyLevel( FLWSUser* apMember[], CParty* pParty, EXPF
 	}
 }
 
-// 경험치 감소값을 리턴: 대상과 주변의 파티원들중 최고 레벨 파티원의 차이를 바탕으로 ...
+// Returns the experience reduction value: based on the difference between the target and the highest-level party member around...
 float CMover::GetExperienceReduceFactor( int nLevel, int nMaxLevel ) 
 {
 	float fFactor = 1.0f;
 	int nDelta = nMaxLevel - nLevel;
 	if( nDelta > 0 )
 	{
-		nDelta = min( nDelta, 9 );	// 최대 9
+		nDelta = min( nDelta, 9 );	// Max 9
 
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 		{
@@ -6848,10 +6848,10 @@ float CMover::GetExperienceReduceFactor( int nLevel, int nMaxLevel )
 
 
 
-// 서버에서도 사용되는 신버전.
+// New version also used on the server.
 BOOL CMover::IsAttackAble( CObj *pObj )
 {
-	//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+	//sun: pet, transformation item toggle buff applied... Neuz, World
 	if( HasBuffByIk3(IK3_TEXT_DISGUISE) )
 		return FALSE;
 
@@ -6903,7 +6903,7 @@ BOOL CMover::IsAttackAble( CObj *pObj )
 					}
 				}
 
-				//sun: 8, // 8차 듀얼 061226 ma
+				//sun: 8, // 8th duel 061226 ma
 				if( IsPVPTarget( pMover ) )			// pvp
 				{
 					if( m_nDuelState == 1 && !IsFly() && !pMover->IsFly() )
@@ -6918,7 +6918,7 @@ BOOL CMover::IsAttackAble( CObj *pObj )
 							bAble = TRUE;
 					}
 				}
-				//sun: 11, 일대일 길드 대전
+				//sun: 11, one-on-one guild war
 				if( g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 				{
 					if( g_GuildCombat1to1Mng.IsPossibleMover( pMover ) && IsGuildCombatTarget( pMover ) )
@@ -6953,12 +6953,12 @@ BOOL CMover::IsAttackAble( CObj *pObj )
 
 BOOL CMover::IsAttackAbleNPC( CMover* pNPC )
 {
-	//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+	//sun: pet, transformation item toggle buff applied... Neuz, World
 	if( HasBuffByIk3(IK3_TEXT_DISGUISE) )
 		return FALSE;
 
 	BOOL bAble = TRUE;
-	if( pNPC->IsDie() )	// 이미 죽은넘은 포커스 해제시키고 더이상 실행하지 않음.
+	if( pNPC->IsDie() )	// Release focus on one that is already dead and do not run any more.
 	{
 #ifdef __CLIENT
 		g_WorldMng()->SetObjFocus( NULL );
@@ -6973,33 +6973,33 @@ BOOL CMover::IsAttackAbleNPC( CMover* pNPC )
 		MoverProp *pMoverProp = pNPC->GetProp();	
 
 		if( pMoverProp->bKillable == 0 )	
-			return FALSE;		// 공격이불가능한 NPC는 무조건 공격못함.
+			return FALSE;		// An NPC that cannot attack can never be attacked.
 
-		// 평화적이면 못때림.
-		if( pNPC->IsPeaceful() == TRUE )	// 평화적인넘은 공격 안됨
+		// If peaceful, cannot hit.
+		if( pNPC->IsPeaceful() == TRUE )	// Peaceful ones cannot be attacked
 		{
 			bAble = FALSE;
 		}
 		else
 		{
-			if( pMoverProp->dwClass == RANK_GUARD )					// 가드일때만 성향을 비교한다.  
+			if( pMoverProp->dwClass == RANK_GUARD )					// Compare disposition only for guards.
 			{
-				if( pMoverProp->nChaotic < 0 && IsChaotic() == TRUE )			// 성향이 서로 같으면 공격못함.
+				if( pMoverProp->nChaotic < 0 && IsChaotic() == TRUE )			// If dispositions are the same, cannot attack.
 					bAble = FALSE;
-				else if( pMoverProp->nChaotic > 0 && IsChaotic() == FALSE )		// 성향이 서로 같으면 공격못함.
+				else if( pMoverProp->nChaotic > 0 && IsChaotic() == FALSE )		// If dispositions are the same, cannot attack.
 					bAble = FALSE;
 			}
 
-			if( m_pActMover->IsFly() && pMoverProp->dwFlying == 0 )	// 공격자가 비행중이고 타겟이 비행몹이 아니면
+			if( m_pActMover->IsFly() && pMoverProp->dwFlying == 0 )	// If the attacker is flying and the target is not a flying mob
 				bAble = FALSE;
-			else if( m_pActMover->IsFly() == FALSE && pMoverProp->dwFlying == 1 )	// 공격자 지상 / 타겟 비행몹
+			else if( m_pActMover->IsFly() == FALSE && pMoverProp->dwFlying == 1 )	// Attacker on the ground / target is a flying mob
 				bAble = FALSE;
 		}
 	}
 
 #ifdef __CLIENT
 	if( bAble == TRUE )
-		if( GetAsyncKeyState(VK_CONTROL) & 0x8000 )	// NPC에게 공격키를 누르고 있을때 클릭하면 자동공격.
+		if( GetAsyncKeyState(VK_CONTROL) & 0x8000 )	// Clicking an NPC while holding the attack key auto-attacks.
 			((CWndWorld *)g_WndMng.m_pWndWorld)->m_bAutoAttack = TRUE;
 #endif // Client
 
@@ -7035,9 +7035,9 @@ BOOL CMover::IsPKInspection( CMover* pOther )
 	//sun: 8, // __S8_PK
 	if( bAble == FALSE && ( pOther->IsChaotic() || (GetAsyncKeyState(VK_CONTROL) & 0x8000)) )
 	{
-		if(GetWorld() && GetWorld()->GetID() == WI_WORLD_GUILDWAR && IsGuildCombatTarget( pOther ) )	// 길드대전 중인 유저에게는 메세지가 안나오게 하자
+		if(GetWorld() && GetWorld()->GetID() == WI_WORLD_GUILDWAR && IsGuildCombatTarget( pOther ) )	// Do not show messages to users in a guild war
 			nAttackerPK = nDefenderPK = 9;
-		//sun: 11, 일대일 길드 대전
+		//sun: 11, one-on-one guild war
 		else if( g_GuildCombat1to1Mng.IsPossibleMover( this ) )
 			nAttackerPK = nDefenderPK = 9;
 		else if(!IsFly() && !pOther->IsFly())
@@ -7093,7 +7093,7 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 	//int nError	= 0;
 
 	DWORD dwAttr	= GetPKPVPRegionAttr();
-	//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+	//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 	DWORD dwWorldIDtmp = 0;
 	DWORD dwDestWorldIDtmp = 1;
 
@@ -7105,17 +7105,17 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 
 	switch( nFlag )
 	{
-	case 1:		// 개인 PVP
+	case 1:		// Individual PVP
 		{
 			//				1
-			if( abs( GetLevel() - pMover->GetLevel() ) >= 30 )	// 레벨 30이상 나는것
+			if( abs( GetLevel() - pMover->GetLevel() ) >= 30 )	// Level difference of 30 or more
 			{
-				((FLWSUser*)this)->AddDefinedText( TID_PK_LEVEL_GAP, "" );	// 레벨이 30이상 차이가 나면 PVP를 할수 없습니다
+				((FLWSUser*)this)->AddDefinedText( TID_PK_LEVEL_GAP, "" );	// If the level difference is 30 or more, PVP is not possible
 				return FALSE;
 			}
 			//				1	// 2	// 3	// 4	// 5
 
-			//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+			//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 			int nError	= IsPVPInspectionBase( dwAttr,dwDestWorldIDtmp );
 			if( nError == 0 )
 			{
@@ -7126,20 +7126,20 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 				switch( nError )
 				{
 				case 1:
-					((FLWSUser*)this)->AddDefinedText( TID_PK_SAFETY_NO, "" );	// 안전영역에서는 PVP할수 없습니다
+					((FLWSUser*)this)->AddDefinedText( TID_PK_SAFETY_NO, "" );	// PVP is not possible in a safe zone
 					break;
 				case 2:
-					((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// 같은영역에 있어야 PVP를 할수 있습니다
+					((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// You must be in the same area to PVP
 					break;
 				case 3:
-					((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// 1차전직 이후에 PVP를 할수 있습니다
+					((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// PVP is possible only after the 1st job change
 					break;
 				}
 				return FALSE;
 			}
 			return TRUE;
 		}
-	case 2:		// 극단 PVP
+	case 2:		// Party PVP
 		{
 			CParty* pSrc	= g_PartyMng.GetParty( m_idparty );
 			CParty* pDest	= g_PartyMng.GetParty( pMover->m_idparty );
@@ -7159,7 +7159,7 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 				{
 					if( abs( pLeaderSrc->GetLevel() - pLeaderDest->GetLevel() ) >= 30 )
 					{
-						((FLWSUser*)this)->AddDefinedText( TID_PK_LEVEL_GAP, "" );	// 레벨이 30이상 차이가 나면 PVP를 할수 없습니다
+						((FLWSUser*)this)->AddDefinedText( TID_PK_LEVEL_GAP, "" );	// If the level difference is 30 or more, PVP is not possible
 						return FALSE;
 					}
 				}
@@ -7174,7 +7174,7 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 					FLWSUser* pPlayer	= g_xWSUserManager->GetUserByPlayerID( anPlayer[i] );
 					if( IsValidObj( (CObj*)pPlayer ) )
 					{
-						//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+						//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 						int nError  = pPlayer->IsPVPInspectionBase( dwAttr,dwWorldIDtmp );
 						if( ( nError ) )
 							//!							if( ( nError = pPlayer->IsPKPVPInspectionBase( dwAttr ) ) )
@@ -7184,13 +7184,13 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 								switch( nError )
 								{
 								case 1:
-									((FLWSUser*)this)->AddDefinedText( TID_PK_SAFETY_NO, "" );	// 안전영역에서는 PVP할수 없습니다
+									((FLWSUser*)this)->AddDefinedText( TID_PK_SAFETY_NO, "" );	// PVP is not possible in a safe zone
 									break;
 								case 2:
-									((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// 같은영역에 있어야 PVP를 할수 있습니다
+									((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// You must be in the same area to PVP
 									break;
 								case 3:
-									((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// 1차전직 이후에 PVP를 할수 있습니다
+									((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// PVP is possible only after the 1st job change
 									break;
 								}
 								return FALSE;
@@ -7213,9 +7213,9 @@ int CMover::IsPKPVPInspectionBase( DWORD dwRegionAttr, BOOL bPVP )
 {
 	DWORD dwAttr = GetPKPVPRegionAttr();
 
-	if( dwRegionAttr == RA_SAFETY )		// 안전지역 검사
+	if( dwRegionAttr == RA_SAFETY )		// Safe zone check
 		return 1;
-	if( dwRegionAttr != dwAttr )		// 같은지역에 있는지 검사
+	if( dwRegionAttr != dwAttr )		// Check whether in the same area
 		return 2;
 
 #ifdef __CLIENT
@@ -7223,7 +7223,7 @@ int CMover::IsPKPVPInspectionBase( DWORD dwRegionAttr, BOOL bPVP )
 		return 9;
 #endif	// __CLIENT
 
-	if( bPVP && (dwAttr == RA_FIGHT || dwAttr != RA_PK) )	// PVP나 Penalty 지역이면 검사
+	if( bPVP && (dwAttr == RA_FIGHT || dwAttr != RA_PK) )	// Check if it is a PVP or Penalty area
 	{
 		if( IsBaseJob() )
 			return 3;
@@ -7247,8 +7247,8 @@ int CMover::IsPKPVPInspectionBase( DWORD dwRegionAttr, BOOL bPVP )
 	return 0;
 }
 
-//8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
-//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+//8th: allow PVP regardless of duel zone   Neuz, World
+//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
 int CMover::IsPVPInspectionBase( DWORD /*dwRegionAttr*/,DWORD dwWorldID, BOOL bPVP )
 {
 
@@ -7288,39 +7288,39 @@ int CMover::IsPVPInspectionBase( DWORD /*dwRegionAttr*/,DWORD dwWorldID, BOOL bP
 
 BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPKAttr, int /*nFlag*/ )
 {
-	if( IsBaseJob() ) // 전직을 안햇음
+	if( IsBaseJob() ) // Has not changed jobs
 	{
 #ifdef __CLIENT
 		g_WndMng.PutString( prj.GetText( TID_PK_CHANGEJOB_NO ), NULL, prj.GetTextColor( TID_PK_CHANGEJOB_NO ) );
 #endif // __CLIENT
 #ifdef __WORLDSERVER
-		((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// 1차전직 이후에 PVP를 할수 있습니다
+		((FLWSUser*)this)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// PVP is possible only after the 1st job change
 		if( IsValidObj( pMover ) )
-			((FLWSUser*)pMover)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// 1차전직 이후에 PVP를 할수 있습니다
+			((FLWSUser*)pMover)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// PVP is possible only after the 1st job change
 #endif // __WORLDSERVER
 		//		pMover->PrintString( pMover1, TID_GAME_PVP_LOWLEVEL2 );
 		return FALSE;
 	}
-	if( IsFly() )	// 날고 있음
+	if( IsFly() )	// Is flying
 	{
 #ifdef __CLIENT
-		g_WndMng.PutString( prj.GetText( TID_PK_NOFLIGHT_DURING ), NULL, prj.GetTextColor( TID_PK_NOFLIGHT_DURING ) ); // 비행중이면 듀얼을 할수 없습니다
+		g_WndMng.PutString( prj.GetText( TID_PK_NOFLIGHT_DURING ), NULL, prj.GetTextColor( TID_PK_NOFLIGHT_DURING ) ); // Cannot duel while flying
 #endif // __CLIENT
 #ifdef __WORLDSERVER
-		((FLWSUser*)this)->AddDefinedText( TID_PK_NOFLIGHT_DURING, "" );	// 비행중이면 듀얼을 할수 없습니다
+		((FLWSUser*)this)->AddDefinedText( TID_PK_NOFLIGHT_DURING, "" );	// Cannot duel while flying
 		if( IsValidObj( pMover ) )
-			((FLWSUser*)pMover)->AddDefinedText( TID_PK_NOFLIGHT_DURING, "" );	// 비행중이면 듀얼을 할수 없습니다
+			((FLWSUser*)pMover)->AddDefinedText( TID_PK_NOFLIGHT_DURING, "" );	// Cannot duel while flying
 #endif // __WORLDSERVER		
 		//		pMover->PrintString( pMover1, TID_GAME_PVP_LOWLEVEL2 );
 		return FALSE;
 	}
 
 #ifdef __WORLDSERVER
-	if( m_idWar )	// 전쟁중엔 듀얼, PK 못함.
+	if( m_idWar )	// Cannot duel or PK during war.
 	{
 		if( g_eLocal.GetState( EVE_GUILDWAR ) )
 		{
-			pMover->PrintString( pMover1, TID_GAME_GUILDWARERRORDUEL );	// 전쟁중엔 듀얼 못함다.
+			pMover->PrintString( pMover1, TID_GAME_GUILDWARERRORDUEL );	// Cannot duel during war.
 			return FALSE;
 		}
 	} 
@@ -7333,15 +7333,15 @@ BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPK
 	}
 #endif __WORLDSERVER
 
-	if( IsRegionAttr( dwPKAttr ) == FALSE )	// 같은 지역에 있는지 확인
+	if( IsRegionAttr( dwPKAttr ) == FALSE )	// Check whether in the same area
 	{
 #ifdef __CLIENT
 		g_WndMng.PutString( prj.GetText( TID_PK_SAME_NO ), NULL, prj.GetTextColor( TID_PK_SAME_NO ) );
 #endif // __CLIENT
 #ifdef __WORLDSERVER
-		((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// 같은영역에 있어야 PVP를 할수 있습니다
+		((FLWSUser*)this)->AddDefinedText( TID_PK_SAME_NO, "" );	// You must be in the same area to PVP
 		if( IsValidObj( pMover ) )
-			((FLWSUser*)pMover)->AddDefinedText( TID_PK_SAME_NO, "" );	// 같은영역에 있어야 PVP를 할수 있습니다
+			((FLWSUser*)pMover)->AddDefinedText( TID_PK_SAME_NO, "" );	// You must be in the same area to PVP
 #endif // __WORLDSERVER	
 		//		pMover->PrintString( pMover1, TID_GAME_PVP_SAFEZONENOATTACK );	//g_WndMng.PutString( prj.GetText( TID_GAME_PVP_SAFEZONENOATTACK ), NULL, prj.GetTextColor( TID_GAME_PVP_SAFEZONENOATTACK ) );
 		return FALSE;
@@ -7360,67 +7360,67 @@ void CMover::PrintString( CMover* pMover, DWORD dwId )
 		((FLWSUser*)pMover)->AddDefinedText( dwId, "" );
 #endif // __WORLDSERVER
 }
-// this는 공격자
-// this가 pTarget을 스틸하려는지 검사.
-// pTarget은 반드시 IsValid 체크를 하고 넘어와야 한다.
+// this is the attacker
+// Checks whether this is trying to steal pTarget.
+// pTarget must be IsValid-checked before being passed in.
 #ifdef __WORLDSERVER
 int CMover::IsSteal( CMover *pTarget )
 {
 	if( IsNPC() || g_xFlyffConfig->GetMainLanguage() == LANG_JAP )	
-		return 0;		// 공격자가 NPC면 스틸 체크대상 아님.
+		return 0;		// If the attacker is an NPC, not a steal check target.
 
-	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pTarget->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// 태국의 경우 괴수 미스터펌킨은 스틸이 허용됨.
+	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pTarget->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// In Thailand, the monster Mr. Pumpkin is allowed to be stolen.
 		return 0;												
 
 	if( pTarget->GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || pTarget->GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || pTarget->GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-		return 0;		// 얘들은 이벤트몹이므로 아무나 스틸 가능
+		return 0;		// These are event mobs, so anyone can steal
 
-	// 플레이어만 여기로 들어온다.
+	// Only players come in here.
 	//sun: 8, // __S8_PK
-	if( pTarget->IsNPC() )	// 공격자:플레이어, 맞는자:NPC 
-		//!	if( pTarget->IsNPC() || (pTarget->IsPlayer() && pTarget->IsChaotic() == FALSE) )	// 공격자:플레이어, 맞는자:NPC 혹은 착한사람. (슬로터는 다구리당해도 된다).
+	if( pTarget->IsNPC() )	// Attacker: player, victim: NPC
+		//!	if( pTarget->IsNPC() || (pTarget->IsPlayer() && pTarget->IsChaotic() == FALSE) )	// Attacker: player, victim: NPC or a good person. (Slaughterers can be ganged up on).
 	{
 		BOOL bStealCheck = TRUE;
 		if( pTarget->m_idTargeter == NULL_ID )	
 		{
-			return 0;	//타겟을를 누군가가 찜한 흔적이 없으면 스틸아님.
+			return 0;	//If there is no trace of someone having claimed the target, it is not a steal.
 		}
-		CMover *pOtherPlayer = prj.GetMover( pTarget->m_idTargeter );		// pTarget를 찜한 다른 유저.
+		CMover *pOtherPlayer = prj.GetMover( pTarget->m_idTargeter );		// Another user who claimed pTarget.
 		if( IsValidObj(pOtherPlayer) )
 		{
-			// 공격자가 파티가 있고 pTarget를 때렸던 사람이 같은 파티면 스틸이 아니다.
+			// If the attacker has a party and the one who hit pTarget is in the same party, it is not a steal.
 			if( m_idparty && (pOtherPlayer->m_idparty == m_idparty) )
 				bStealCheck = FALSE;
-			if( m_idWar && m_idGuild && (pOtherPlayer->m_idGuild == m_idGuild) ) // 전쟁중에 나랑같은 길드끼리 치는건 스틸이 아니다.
+			if( m_idWar && m_idGuild && (pOtherPlayer->m_idGuild == m_idGuild) ) // Hitting someone from the same guild during war is not a steal.
 				bStealCheck = FALSE;
 			if( g_eLocal.GetState( EVE_SCHOOL ) )
 				bStealCheck	= FALSE;
-			if( pTarget->GetProp()->dwClass == RANK_SUPER )		// 보스몹은 스틸없음.
+			if( pTarget->GetProp()->dwClass == RANK_SUPER )		// Boss mobs have no stealing.
 				bStealCheck = FALSE;
 		} else
-			bStealCheck = FALSE;	// pTarget를 때렸던 유저가 유효하지 않으면 스틸이 아니다.
+			bStealCheck = FALSE;	// If the user who hit pTarget is not valid, it is not a steal.
 
 		if( bStealCheck && 
-			pTarget->m_idTargeter != NULL_ID && pTarget->m_idTargeter != GetId()) // pTarget를 찜한놈이 있고 그게 현재공격자가 아니라면 스틸.
+			pTarget->m_idTargeter != NULL_ID && pTarget->m_idTargeter != GetId()) // If someone claimed pTarget and it is not the current attacker, it is a steal.
 		{
-			((FLWSUser*)this)->AddDefinedText( TID_GAME_PRIORITYMOB, "" );	// 몬스터가 다른캐릭터랑 전투중임다.
-			return 1;		// 스틸.
+			((FLWSUser*)this)->AddDefinedText( TID_GAME_PRIORITYMOB, "" );	// The monster is fighting another character.
+			return 1;		// Steal.
 		}
 	}
 
-	return 0;	// 스틸이 아님.
+	return 0;	// Not a steal.
 }
 
 
 // 
-// 죽었을때 경험치 깎는 부분.
+// The part that reduces experience on death.
 //
 // void  CMover::GetDieDecExp( int nLevel, FLOAT& fRate, FLOAT& fDecExp, BOOL& bPxpClear, BOOL& bLvDown )
 // {
 // 	//sun: 8,  
 // 	bPxpClear = FALSE;
 // 
-// 	// HP회복수치(%)
+// 	// HP recovery rate (%)
 // 	DWORD	veci = 0;
 // 	for( veci = 0 ; veci < prj.m_vecRevivalPenalty.size() ; ++veci )
 // 	{
@@ -7435,7 +7435,7 @@ int CMover::IsSteal( CMover *pTarget )
 // 	}
 // 	fRate = (float)prj.m_vecRevivalPenalty[veci].nValue / 10000.0f;
 // 
-// 	// 경험치다운(%)
+// 	// Experience down (%)
 // 	for( veci = 0 ; veci < prj.m_vecDecExpPenalty.size() ; ++veci )
 // 	{
 // 		if( veci == 0 && nLevel <= prj.m_vecDecExpPenalty[veci].nLevel )
@@ -7449,7 +7449,7 @@ int CMover::IsSteal( CMover *pTarget )
 // 	}
 // 	fDecExp = (float)prj.m_vecDecExpPenalty[veci].nValue / 10000.0f;
 // 
-// 	// 레벨다운(유/무)
+// 	// Level down (yes/no)
 // 	for( veci = 0 ; veci < prj.m_vecLevelDownPenalty.size() ; ++veci )
 // 	{
 // 		if( veci == 0 && nLevel <= prj.m_vecLevelDownPenalty[veci].nLevel )
@@ -7467,7 +7467,7 @@ int CMover::IsSteal( CMover *pTarget )
 // 
 // void CMover::GetDieDecExpRate( FLOAT& fDecExp, DWORD dwDestParam, BOOL bResurrection )
 // {
-// 	// 로드스타/라이트로 부활한것은 경험치 하락.
+// 	// Reviving with Lodestar/Light reduces experience.
 // 	if( dwDestParam != 0 )
 // 	{
 // 		FLOAT fAddDec = (float)(100 - dwDestParam) / 100.0f;
@@ -7491,7 +7491,7 @@ int CMover::IsSteal( CMover *pTarget )
 // 
 // 	GetDieDecExp( nLevel, fRate, fDecExp, bPxpClear, bLvDown );
 // 
-// 	if( m_bLastPK )		// 무조건 경험치 안깍는다...
+// 	if( m_bLastPK )		// Never reduce experience...
 // 		return fRate;
 // 
 // 	if( m_bGuildCombat )
@@ -7507,8 +7507,8 @@ int CMover::IsSteal( CMover *pTarget )
 // 	{
 // 		if( IsAfterDeath() == FALSE ) 
 // 		{
-// 			m_nDeathExp = m_nExp1;		// 현재 경험치를 죽었을 때 경험치에 기록 
-// 			m_nDeathLevel = m_nLevel;	// 현재 레벨 기록 
+// 			m_nDeathExp = m_nExp1;		// Record the current experience as the experience at death
+// 			m_nDeathLevel = m_nLevel;	// Record the current level
 // 		}
 // 
 // 		GetDieDecExpRate( fDecExp, dwDestParam, bResurrection );
@@ -7520,21 +7520,21 @@ int CMover::IsSteal( CMover *pTarget )
 // 
 // 		if( bTransfer )
 // 		{
-// 			if( bLvDown )	// 레벨 다운이 되었는가?
+// 			if( bLvDown )	// Did the level go down?
 // 			{
-// 				g_xWSUserManager->AddSetLevel( this, (WORD)m_nLevel );		// this이외의 주변에 레벨변경정보를 보냄.
-// 				((FLWSUser *)this)->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// 해당유저에게 GP변경정보를 보냄.
+// 				g_xWSUserManager->AddSetLevel( this, (WORD)m_nLevel );		// Send level change info to those around, other than this.
+// 				((FLWSUser *)this)->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// Send GP change info to the user concerned.
 // 
-// 				g_dpDBClient.SendUpdatePlayerData( static_cast<FLWSUser*>( this ) );		// 플레이어 데이터 갱신
+// 				g_dpDBClient.SendUpdatePlayerData( static_cast<FLWSUser*>( this ) );		// Update player data
 // 			}
 // 
-// 			( (FLWSUser *)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel,  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, (WORD)m_nDeathLevel );		// 해당유저에게 exp1,exp2변경된 정보를 보냄.
+// 			( (FLWSUser *)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel,  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, (WORD)m_nDeathLevel );		// Send the changed exp1, exp2 info to the user concerned.
 // 
 // 			g_pMadrigalGift->OnLevel( static_cast<FLWSUser*>( this ) );
 // 		}
 // 	}
 // 
-// 	return fRate;	// 부활할때 얼마의 HP를 회복할꺼냐.
+// 	return fRate;	// How much HP to recover on revival.
 // }
 
 #endif // WORLDSERVER
@@ -7580,7 +7580,7 @@ BOOL CMover::OnDie( CMover & kAttacker )
 
 #ifdef __WORLDSERVER
 
-	// 베트남 시간 제한
+	// Vietnam time limit
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
 		if( pMaxHiter->m_nAccountPlayTime > MIN( 300 ) )
@@ -7607,7 +7607,7 @@ BOOL CMover::OnDie( CMover & kAttacker )
 		}
 	}
 
-	if( m_nPartyQuestKeeping > 0 ) //파티퀘스트 진행중일때? 파티퀘스트를 키핑해야할때?
+	if( m_nPartyQuestKeeping > 0 ) //During a party quest? When the party quest must be kept?
 	{
 		CPartyQuestProcessor* pProcessor	= CPartyQuestProcessor::GetInstance();
 		PARTYQUESTELEM* pElem			= pProcessor->GetPartyQuest( m_nPartyQuestKeeping );
@@ -7675,9 +7675,9 @@ BOOL CMover::DropItem( CMover & kAttacker )
 	}
 
 
-	// NPC가 룻한 아이템을 밷는다.
+	// Spit out the item the NPC looted.
 //	MoverProp* pMoverProp	= GetProp();
-	if( GetProp()->m_nLoot == 2 )	// 2아 d옵션.  아이템 먹고 뱉기까지 하는 옵션.
+	if( GetProp()->m_nLoot == 2 )	// 2nd d option.  An option where it eats an item and even spits it out.
 	{
 		DWORD dwStart = m_Inventory.GetMax() - m_Inventory.GetSize();
 		const DWORD dwSize = m_Inventory.GetMax();
@@ -7706,7 +7706,7 @@ bool	CMover::IsForceItemDropMonster( CMover* pAttacker )
 {
 	if( IsPlayer() == FALSE && pAttacker != NULL && pAttacker->IsPlayer() != FALSE )
 	{
-// 		// mirchang_110628 콜로세움에서 죽인 몬스터는 레벨차이에 의한 드롭율 저하가 없도록 땜빵처리..
+// 		// mirchang_110628 Patch job so monsters killed in the Colosseum have no drop-rate reduction due to level difference..
 // 		if( CInstanceDungeonHelper::GetInstance()->GetDungeonKind( static_cast<FLWSUser*>( pAttacker ) ) == IDKIND_COLOSSEUM )
 // 		{
 // 			return true;
@@ -7775,16 +7775,16 @@ bool	CMover::IsForceItemDropMonster( CMover* pAttacker )
 #endif // __WORLDSERVER
 
 
-// 몹이 죽어서 아이템을 드랍할때 사용
-// 클라는 이쪽으로 안들어온다.
-// 죽어서 물건을 떨어트리는넘이 this다.
+// Used when a mob dies and drops items
+// The client does not come in here.
+// The one that dies and drops things is this.
 BOOL CMover::DropItem( CMover* pAttacker )
 {
 	MoverProp* lpMoverProp	= GetProp();
 #ifdef __WORLDSERVER
 	if( pAttacker->IsPlayer() && IsNPC() )
 	{
-		//	mulcom	BEGIN100315	베트남 시간 제한
+		//	mulcom	BEGIN100315	Vietnam time limit
  		if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
  		{
 			if( pAttacker->m_nAccountPlayTime > MIN( 300 ) )
@@ -7792,7 +7792,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 				return	TRUE;
 			}
 		}
-		//	mulcom	END100315	베트남 시간 제한
+		//	mulcom	END100315	Vietnam time limit
 
 		if( !lpMoverProp )
 			return FALSE;
@@ -7817,7 +7817,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 			}
 		}
 
-		if( m_nPartyQuestKeeping > 0 ) //파티퀘스트 진행중일때? 파티퀘스트를 키핑해야할때?
+		if( m_nPartyQuestKeeping > 0 ) //During a party quest? When the party quest must be kept?
 		{
 			CPartyQuestProcessor* pProcessor	= CPartyQuestProcessor::GetInstance();
 			PARTYQUESTELEM* pElem	= pProcessor->GetPartyQuest( m_nPartyQuestKeeping );
@@ -7882,7 +7882,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 				}
 				pEventItem	= CEventGeneric::GetInstance()->GetItem( &nNum );
 			}
-			//sun: 9, 이벤트 (루아 스크립트 적용)
+			//sun: 9, event (Lua script applied)
 			std::map<DWORD, int> mapItemList = prj.m_EventLua.GetItem( lpMoverProp->dwLevel );
 
 			for( std::map<DWORD, int>::iterator it=mapItemList.begin(); it!=mapItemList.end(); it++ )
@@ -7926,7 +7926,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 			}
 		}
 
-		// 퀘스트 아이템 드랍
+		// Quest item drop
 		QUESTITEM* pQuestItem;
 		int nNum;
 		u_long uSizeOfQuestItem	= lpMoverProp->m_QuestItemGenerator.GetSize();
@@ -8089,17 +8089,17 @@ BOOL CMover::DropItem( CMover* pAttacker )
 
 		int nloop = 1;
 		BOOL bUnique = FALSE;
-		if( pAttacker->m_idparty ) // 내가 파티에 참여 여부
+		if( pAttacker->m_idparty ) // Whether I am in a party
 		{
 			CParty* pParty = g_PartyMng.GetParty( pAttacker->m_idparty );
 			if( pParty )
 			{
-				// 순회극단이며 링크어택중이며 단장만 데미지를 높여준다
+				// For an Advanced Party in link attack, only the leader gets increased damage
 				if( pParty->GetKind() == PARTY_KIND_EXTEND )
 				{
 					if( pParty->m_dwModeTime[PARTY_GIFTBOX_MODE] || pParty->m_dwModeTime[PARTY_FORTUNECIRCLE_MODE] )
 					{
-						//sun: 12, 파스킬 아이템 수정
+						//sun: 12, Party Skill item fix
 //						if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
 						if( pParty->IsActivatedEffect( PARTY_EFFECT_PARSKILLFULL ) == true )
 						{
@@ -8134,10 +8134,10 @@ BOOL CMover::DropItem( CMover* pAttacker )
 			nloop += 2;
 
 		nloop += pAttacker->GetAdjParam( DST_GIFTBOX );
-		D3DXVECTOR3 vPos;		// 드랍될 위치.
+		D3DXVECTOR3 vPos;		// Position to be dropped.
 
 #ifdef __EVENT_MONSTER
-		// 이벤트 몬스터는 설정에 따라 한번만 드랍한다.
+		// Event monsters drop only once depending on settings.
 		if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 			if( !CEventMonster::GetInstance()->IsGiftBoxAble() )
 				nloop = 1;
@@ -8145,9 +8145,9 @@ BOOL CMover::DropItem( CMover* pAttacker )
 
 		for( int k = 0 ; k < nloop ; k++ )
 		{
-			// 아이템 드롭 확률		
+			// Item drop probability
 			int nProbability	= 100, nPenyaRate	= 100;
-			BOOL bAdjDropRate = TRUE;	// 일반적으론 레벨차에 의한 드랍률저하가 이뤄진다.
+			BOOL bAdjDropRate = TRUE;	// Normally the drop rate is reduced by level difference.
 
 			if( IsForceItemDropMonster( pAttacker ) != false )
 			{
@@ -8174,7 +8174,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 
 			FLOAT fItemDropRate		= nProbability * GetItemDropRateFactor( pAttacker );
 
-			if( xRandom( 100 ) < fItemDropRate )	// 아이템을 드롭할지 말지 결정. 레벨차가 많이 나면 아예 떨어트리지 않는다.
+			if( xRandom( 100 ) < fItemDropRate )	// Decide whether to drop an item. If the level difference is large, do not drop at all.
 			{
 				int nSize	= lpMoverProp->m_DropItemGenerator.GetSize();
 				int nNumber	= 0;
@@ -8198,7 +8198,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								itemElem.m_dwItemId	= lpDropItem->dwIndex;
 								//itemElem.m_nItemNum	= (int)( xRandom( dwNumMax ) + 1 );
 								itemElem.m_nItemNum	= (int)( xRandom( dwNumMax - dwNumMin ) + dwNumMin );
-								itemElem.m_nItemNum	= max( 1, itemElem.m_nItemNum );	// 최소 하나는 떨궈야하나 봄 ㅋ
+								itemElem.m_nItemNum	= max( 1, itemElem.m_nItemNum );	// Seems it has to drop at least one lol
 
 								itemElem.SetAbilityOption( lpDropItem->dwLevel );
 
@@ -8229,7 +8229,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							pItemElem->m_dwItemId	= lpDropItem->dwIndex;
 							//pItemElem->m_nItemNum	= (int)( xRandom( dwNumMax ) + 1 );
 							pItemElem->m_nItemNum	= (int)( xRandom( dwNumMax - dwNumMin ) + dwNumMin );
-							pItemElem->m_nItemNum	= max( 1, pItemElem->m_nItemNum );	// 최소 하나는 떨궈야하나 봄 ㅋ
+							pItemElem->m_nItemNum	= max( 1, pItemElem->m_nItemNum );	// Seems it has to drop at least one lol
 
 							
 							PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
@@ -8239,21 +8239,21 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								const WORD wOriginID = static_cast< WORD >( CRandomOptItemGen::GetInstance()->GenRandomOptItem( lpMoverProp->dwLevel, (FLOAT)nProbability / 100.0f, pItemProp, lpMoverProp->dwClass ) );
 								pItemElem->SetRandomOptionOriginID( wOriginID );
 							}
-							pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// 추가 능력치 +1, +2 같은거.
+							pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// Additional stats like +1, +2.
 							pItemElem->SetSerialNumber();
 							CItem* pItem	= new CItem;
 							pItem->m_pItemBase	= pItemElem;
-							BOOL bJJim = TRUE;		// 주인이 있다는걸 표시해야하는 템인가.
-							if( lpMoverProp->dwClass == RANK_SUPER )		// 보스몹이 드롭한 아이템은 아무나 먹을수 있다.
+							BOOL bJJim = TRUE;		// Is this an item that must show it has an owner.
+							if( lpMoverProp->dwClass == RANK_SUPER )		// Items dropped by boss mobs can be picked up by anyone.
 								bJJim = FALSE;
 							if( GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-								bJJim = FALSE;		// 얘들은 이벤트몹이므로 찜안해놔도 된다. 아무나 먹을수 있음
+								bJJim = FALSE;		// These are event mobs, so no need to claim them. Anyone can pick them up
 							if( bJJim )
 							{
-								pItem->m_idOwn = pAttacker->GetId();	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-								pItem->m_dwDropTime = timeGetTime();	// 드랍 했을당시의 시간을 기록함.
+								pItem->m_idOwn = pAttacker->GetId();	// Mark that this item's ownership belongs to pAttacker (attacker).
+								pItem->m_dwDropTime = timeGetTime();	// Record the time when it was dropped.
 							}
-							pItem->m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+							pItem->m_bDropMob = TRUE;		// Mark money dropped by a dead mob.
 							if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "DropItem:2nd %s" ), GetName() );
 							pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 
@@ -8262,10 +8262,10 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							vPos.z += ( xRandomF(2.0f) - 1.0f );
 							vPos.y = GetPos().y;
 #ifdef __EVENT_MONSTER
-							// 이벤트 몬스터가 드랍한 아이템은 몬스터의 ID를 기억한다(펫이 못 줍게...)
+							// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
 							if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 							{
-								// 이벤트 몬스터는 무조건 선점권을 갖는다.
+								// Event monsters always have first-claim rights.
 								pItem->m_idOwn	= pAttacker->GetId();
 								pItem->m_dwDropTime		= timeGetTime();
 
@@ -8286,11 +8286,11 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								{
 									switch( pItemProp->nLog )
 									{
-									case 1:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );	// 일반 아이템 +아이템
+									case 1:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );	// Normal item + item
 										break;
-									case 2:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );	// 이펙트 아이템
+									case 2:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );	// Effect item
 										break;
-									case 3:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );	// 유니크 아이템
+									case 3:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );	// Unique item
 										break;
 									}
 								}
@@ -8310,11 +8310,11 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								SAFE_DELETE( pItem );
 							}
 						}
-						// 돈은 무조건떨어져야 한다.
+						// Money must always drop.
 						else if( lpDropItem->dtType == DROPTYPE_SEED && k == 0 )
 						{
 							int	nSeedID = 0;
-							int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Number ~ Number2 사이의 랜덤값.
+							int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Random value between Number ~ Number2.
 							nNumGold	= nNumGold * nPenyaRate / 100;
 #ifdef __S1108_BACK_END_SYSTEM
 							nNumGold	= (int)( nNumGold * prj.m_fGoldDropRate * lpMoverProp->m_fPenya_Rate );
@@ -8324,7 +8324,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							nNumGold	*= prj.m_fGoldDropRate;
 #endif // __S1108_BACK_END_SYSTEM
 
-							nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, 이벤트 (루아 스크립트 적용)
+							nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, event (Lua script applied)
 
 							if( lpMoverProp->dwFlying )
 							{
@@ -8336,7 +8336,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							}
 							else
 							{
-								// 돈액수에 따라 어떤모양의 시드를 사용할지 결정한다.
+								// Decide which shape of seed to use depending on the money amount.
 								if( nNumGold <= (int)( g_xSpecManager->GetSpecItem( ITEM_INDEX( 12, II_GOLD_SEED1 ) )->dwAbilityMax ) )
 									nSeedID = ITEM_INDEX( 12, II_GOLD_SEED1 );
 								else if( nNumGold <= (int)( g_xSpecManager->GetSpecItem( ITEM_INDEX( 13, II_GOLD_SEED2 ) )->dwAbilityMax ) )
@@ -8348,21 +8348,21 @@ BOOL CMover::DropItem( CMover* pAttacker )
 
 								FLItemElem* pItemElem	= new FLItemElem;
 								pItemElem->m_dwItemId	= nSeedID;
-								pItemElem->m_nItemNum	= nNumGold;	// 돈액수
+								pItemElem->m_nItemNum	= nNumGold;	// Money amount
 								pItemElem->m_nHitPoint	= nNumGold;
 								CItem* pItem	= new CItem;
 								pItem->m_pItemBase	= pItemElem;
 								BOOL bJJim = TRUE;
-								if( lpMoverProp->dwClass == RANK_SUPER )		// 보스몹이 드롭한 아이템은 아무나 먹을수 있다.
+								if( lpMoverProp->dwClass == RANK_SUPER )		// Items dropped by boss mobs can be picked up by anyone.
 									bJJim = FALSE;
 								if( GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-									bJJim = FALSE;		// 얘들은 이벤트몹이므로 찜안해놔도 된다. 아무나 먹을수 있음
+									bJJim = FALSE;		// These are event mobs, so no need to claim them. Anyone can pick them up
 								if( bJJim )
 								{
-									pItem->m_idOwn = pAttacker->GetId();	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-									pItem->m_dwDropTime = timeGetTime();	// 드랍 했을당시의 시간을 기록함.
+									pItem->m_idOwn = pAttacker->GetId();	// Mark that this item's ownership belongs to pAttacker (attacker).
+									pItem->m_dwDropTime = timeGetTime();	// Record the time when it was dropped.
 								}
-								pItem->m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+								pItem->m_bDropMob = TRUE;		// Mark money dropped by a dead mob.
 								if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "DropItem: 3rd %s" ), GetName() );
 								pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 
@@ -8370,10 +8370,10 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								vPos.x += ( xRandomF(2.0f) - 1.0f );
 								vPos.z += ( xRandomF(2.0f) - 1.0f );
 #ifdef __EVENT_MONSTER
-								// 이벤트 몬스터가 드랍한 아이템은 몬스터의 ID를 기억한다(펫이 못 줍게...)
+								// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
 								if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 								{
-									// 이벤트 몬스터는 무조건 선점권을 갖는다.
+									// Event monsters always have first-claim rights.
 									pItem->m_idOwn	= pAttacker->GetId();
 									pItem->m_dwDropTime		= timeGetTime();
 
@@ -8393,7 +8393,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 						} // DROPTYPE_SEED
 					} // if
 					//////////////
-					//  여기까지 for-loop안내려오고 continue하는 수도 있으니까 여기다 코드 넣지 말것.
+					//  The for-loop may not reach down here and continue instead, so do not put code here.
 					///////////
 				} // for nSize
 
@@ -8488,10 +8488,10 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							pItem->m_pItemBase	= pItemElem;
 							BOOL bJJim = TRUE;
 
-							if( lpMoverProp->dwClass == RANK_SUPER )		// 보스몹이 드롭한 아이템은 아무나 먹을수 있다.
+							if( lpMoverProp->dwClass == RANK_SUPER )		// Items dropped by boss mobs can be picked up by anyone.
 								bJJim = FALSE;
 							if( GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-								bJJim = FALSE;		// 얘들은 이벤트몹이므로 찜안해놔도 된다. 아무나 먹을수 있음
+								bJJim = FALSE;		// These are event mobs, so no need to claim them. Anyone can pick them up
 							if( bJJim )
 							{
 								pItem->m_idOwn	= pAttacker->GetId();
@@ -8501,7 +8501,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 #ifdef __EVENT_MONSTER
 							if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 							{
-								// 이벤트 몬스터는 무조건 선점권을 갖는다.
+								// Event monsters always have first-claim rights.
 								pItem->m_idOwn	= pAttacker->GetId();
 								pItem->m_dwDropTime		= timeGetTime();
 
@@ -8537,18 +8537,18 @@ BOOL CMover::DropItem( CMover* pAttacker )
 
 					if( GetProp()->dwClass == RANK_SUPER )
 					{
-						if( bDrop )		// KIND아이템을 하나 떨어트렸다면 
-							break;		// 더이상 떨어트리지 않고 종료.
+						if( bDrop )		// If one KIND item was dropped
+							break;		// Do not drop any more and finish.
 					}
 				} // for( i = 0; i < nSize; i++ )
 			}	// if( xRandom( 100 ) < fItemDropRate )
 		}	// for( int k = 0 ; k < nloop ; k++ )
 	}
 
-	if( IsNPC() )	// 몹이 죽었을때.. // 주은 아이템 밷기 인듯??????
+	if( IsNPC() )	// When a mob dies.. // Seems to be spitting out picked-up items??????
 	{
 		MoverProp* pMoverProp	= GetProp();
-		if( pMoverProp->m_nLoot == 2 )	// 2아 d옵션.  아이템 먹고 뱉기까지 하는 옵션.
+		if( pMoverProp->m_nLoot == 2 )	// 2nd d option.  An option where it eats an item and even spits it out.
 		{
 			DWORD dwStart = m_Inventory.GetMax() - m_Inventory.GetSize();
 			DWORD dwSize = m_Inventory.GetMax();
@@ -8576,25 +8576,25 @@ BOOL CMover::DropItem( CMover* pAttacker )
 	return TRUE;
 }
 
-// this오브젝트에다 찜한사람(JJimer -_-;;;) 의 아이디를 박아둬서 
-// this가 찜당했다는걸 표시.
+// Stamp the ID of the claimer (JJimer -_-;;;) onto this object to
+// mark that this has been claimed.
 void CMover::SetJJim( CMover *pJJimer )
 {
-	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )	// 태국의 경우
-		if( GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// 괴수 미스터펌킨은
-			return;													// 스틸이 허용됨.
+	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )	// In Thailand's case
+		if( GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// The monster Mr. Pumpkin
+			return;													// Stealing is allowed.
 
-	if( GetProp()->dwClass == RANK_SUPER )		// 슈퍼몹은 스틸 허용.
+	if( GetProp()->dwClass == RANK_SUPER )		// Stealing is allowed for super mobs.
 		return;
 
 #ifdef __EVENT_MONSTER
-	// 이벤트 몬스터는 스틸 허용
+	// Stealing is allowed for event monsters
 	if( CEventMonster::GetInstance()->IsEventMonster( GetProp()->dwID ) )
 		return;
 #endif // __EVENT_MONSTER
 
-	// 찜한넘은 사람 / 찜당한넘은 NPC일때만.
-	if( pJJimer->IsPlayer() && IsNPC() ) //this != pJJimer )		// 찜한사람이 사람일경우만 적용./ 자기자신을 찜할순 없다.
+	// Only when the claimer is a person / the claimed one is an NPC.
+	if( pJJimer->IsPlayer() && IsNPC() ) //this != pJJimer )		// Applies only when the claimer is a person./ cannot claim oneself.
 	{
 		m_idTargeter = pJJimer->GetId();
 	}
@@ -8633,7 +8633,7 @@ CGuildWar* CMover::GetWar()
 }
 
 #ifdef  __WORLDSERVER
-// HP, MP, FP회복을 처리한다.
+// Handle HP, MP, FP recovery.
 void CMover::ProcessRecovery()
 {
 	if( IsPlayer() == FALSE || IsDie() )
@@ -8641,14 +8641,14 @@ void CMover::ProcessRecovery()
 
 	DWORD dwCurTick = g_tmCurrent;
 
-	if( dwCurTick > m_dwTickDuel )	// 두얼 시작후 1초에 3, 2, 1, Fight
+	if( dwCurTick > m_dwTickDuel )	// 3, 2, 1, Fight per second after duel start
 	{
-		if( 100 <= m_nDuelState && m_nDuelState < 200 )		// 100 ~ 200 은 듀얼 시작후 시작 타임
+		if( 100 <= m_nDuelState && m_nDuelState < 200 )		// 100 ~ 200 is the start time after duel start
 		{
 			--m_nDuelState;
-			if( 100 == m_nDuelState )	// 마지막 Fight 메세지를 보냄
+			if( 100 == m_nDuelState )	// Send the last Fight message
 			{
-				m_nDuelState = 1;		// 듀얼 중이라고 세팅
+				m_nDuelState = 1;		// Set as in a duel
 				if( m_nDuel == 1 )
 				{
 					CMover *pDuelOther = prj.GetMover( m_idDuelOther );
@@ -8660,14 +8660,14 @@ void CMover::ProcessRecovery()
 				}
 				else if( m_nDuel == 2 )
 				{
-					CParty* pParty = g_PartyMng.GetParty( m_idDuelParty );		// 신청자의 파티꺼냄
+					CParty* pParty = g_PartyMng.GetParty( m_idDuelParty );		// Get the applicant's party
 					if( pParty )
 					{
 						LPCSTR pszPartyName;
-						if( pParty->GetKind() == PARTY_KIND_EXTEND ) // 순회극단
+						if( pParty->GetKind() == PARTY_KIND_EXTEND ) // Touring party
 							pszPartyName = pParty->m_sParty;
-						else // 단막극단
-							//sun: 11, 캐릭터 정보 통합
+						else // Normal Party
+							//sun: 11, character info integration
 							pszPartyName = CPlayerDataCenter::GetInstance()->GetPlayerString( pParty->GetPlayerId( 0 ) );
 
 						if( !pszPartyName )
@@ -8687,8 +8687,8 @@ void CMover::ProcessRecovery()
 								if( IsValidObj(pMember2) )
 									pDstMember[j] = pMember2->GetId();
 							}
-							// 상대 파티에 대한 정보를 우리멤버들에게 보냄
-							((FLWSUser *)this)->AddDuelPartyStart( pszPartyName, pParty->m_nSizeofMember, pDstMember, pParty->m_uPartyId, 1 );		// 상대방 멤버의 ID를 다보낸다. 2값으로
+							// Send info about the opposing party to our members
+							((FLWSUser *)this)->AddDuelPartyStart( pszPartyName, pParty->m_nSizeofMember, pDstMember, pParty->m_uPartyId, 1 );		// Send all the opposing members' IDs. As 2 values
 							((FLWSUser*)this)->AddDuelCount( 0 );
 						}
 					}
@@ -8704,7 +8704,7 @@ void CMover::ProcessRecovery()
 
 	if( m_nDuel != 0 && dwCurTick > m_dwTickEndDuel )
 	{
-		// 듀얼취소 3분동안 교전이 없었음
+		// Duel canceled, no combat for 3 minutes
 		if( m_nDuel == 1 )
 		{
 			CMover *pDuelOther = prj.GetMover( m_idDuelOther );
@@ -8758,19 +8758,19 @@ void CMover::ProcessRecovery()
 
 	if( m_pActMover->IsSit() )		
 	{
-		// 앉아있을 때
+		// When sitting
 		float fRecovery = 1.0f;
 		if( dwCurTick <= m_dwTickRecovery )	
 			return;
 		m_dwTickRecovery = dwCurTick + NEXT_TICK_RECOVERY;
 
-		// 파티 PARTY_STRETCHING_MODE일 때 
+		// When party is in PARTY_STRETCHING_MODE
 		CParty* pParty = g_PartyMng.GetParty( m_idparty );
 		if( pParty && pParty->IsMember( m_idPlayer ) )
 		{
 // 			if( pParty->m_nKindTroup == PARTY_KIND_EXTEND && pParty->m_nModeTime[PARTY_STRETCHING_MODE] )
 // 			{
-// 				//sun: 12, 파스킬 아이템 수정
+// 				//sun: 12, Party Skill item fix
 // 				BOOL nMItem = FALSE;
 // 				FLWSUser* pLeader = g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[0].m_uPlayerId );
 // 				if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
@@ -8812,16 +8812,16 @@ void CMover::ProcessRecovery()
 	} 
 	else	
 	{
-		// 서있을 때
-		m_dwTickRecovery = dwCurTick + NEXT_TICK_RECOVERY; // 앉아있기 회복을 막는다.
+		// When standing
+		m_dwTickRecovery = dwCurTick + NEXT_TICK_RECOVERY; // Prevent sitting recovery.
 		//if( m_pActMover->IsActAttack() == FALSE )	
-		if( IsAttackMode() == FALSE )	// IsActAttack은 공격동작일 때만, IsAttackMode는 전투중
+		if( IsAttackMode() == FALSE )	// IsActAttack is only during an attack action, IsAttackMode is during combat
 		{
-			// 어택상태가 아닐때만 일정시간마다 피찬다.
+			// Only when not in attack state, HP fills at regular intervals.
 			if( dwCurTick > m_dwTickRecoveryStand )	
 			{
 				m_dwTickRecoveryStand = dwCurTick + NEXT_TICK_RECOVERYSTAND;
-				//sun: 10차 전승시스템	Neuz, World, Trans
+				//sun: 10th Succession system	Neuz, World, Trans
 				if( ! (GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE) )
 				{
 					IncHitPoint( GetHPRecovery() );
@@ -8832,7 +8832,7 @@ void CMover::ProcessRecovery()
 		} 
 		else
 		{
-			// 어택 상태일 때는 계속 시간을 리셋한다.
+			// While in attack state, keep resetting the time.
 			m_dwTickRecoveryStand = dwCurTick + NEXT_TICK_RECOVERYSTAND;	
 		}
 	}
@@ -8860,7 +8860,7 @@ BOOL CMover::IsVendorNPC()
 		if( pCharacter->m_venderItemAry[i].GetSize() )
 			return TRUE;
 	}
-	//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+	//sun: 11, use shops with chips (guild war related)
 	if(pCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
 		for( int i = 0; i < MAX_VENDOR_INVENTORY_TAB; i++ )
 		{
@@ -8880,7 +8880,7 @@ BOOL CMover::EndMotion()
 		!m_pActMover->IsDie() && 
 		!m_pActMover->IsSit() )
 	{
-		SetAngle( GetDegree(GetWorld()->GetCamera()->m_vPos, GetPos()) );		// 목표쪽으로 몸을 돌림.
+		SetAngle( GetDegree(GetWorld()->GetCamera()->m_vPos, GetPos()) );		// Turn the body toward the target.
 		SetMotion( MTI_LOGOUT, ANILOOP_CONT, MOP_FIXED );
 		return TRUE;
 	}
@@ -8890,7 +8890,7 @@ BOOL CMover::EndMotion()
 
 BOOL CMover::IsBullet( PT_ITEM_SPEC pItemProp )
 {
-	// 필요총알종류가 지정되어 있다면
+	// If the required bullet type is specified
 	if( pItemProp->dwLinkKindBullet != NULL_ID )
 	{
 		DWORD dwTip = TID_TIP_NEEDSKILLITEM;
@@ -8908,7 +8908,7 @@ BOOL CMover::IsBullet( PT_ITEM_SPEC pItemProp )
 		PT_ITEM_SPEC pProp = GetActiveHandItemProp( PARTS_BULLET );
 		if( pProp )
 		{
-			if( pProp->dwItemKind2 != pItemProp->dwLinkKindBullet )		// 필요총알종류랑 다른걸 장착하고 있으면 에러
+			if( pProp->dwItemKind2 != pItemProp->dwLinkKindBullet )		// Error if equipped with something different from the required bullet type
 			{
 #ifdef __CLIENT
 				g_WndMng.PutString( prj.GetText( dwTip ), NULL, prj.GetTextColor( dwTip ) );
@@ -8920,7 +8920,7 @@ BOOL CMover::IsBullet( PT_ITEM_SPEC pItemProp )
 				return FALSE;
 			}
 		} else
-		{	// 총알(?)이 없어도 에러
+		{	// Error if there are no bullets(?) either
 #ifdef __CLIENT
 			g_WndMng.PutString( prj.GetText( dwTip ), NULL, prj.GetTextColor( dwTip ) );
 #endif // __CLIENT
@@ -8935,7 +8935,7 @@ BOOL CMover::IsBullet( PT_ITEM_SPEC pItemProp )
 
 BOOL CMover::IsBullet( SkillProp* pSkillProp )
 {
-	// 필요총알종류가 지정되어 있다면
+	// If the required bullet type is specified
 	if( pSkillProp->dwNeedItemBulletKind2 != NULL_ID )
 	{
 		DWORD dwTip = TID_TIP_NEEDSKILLITEM;
@@ -8953,7 +8953,7 @@ BOOL CMover::IsBullet( SkillProp* pSkillProp )
 		PT_ITEM_SPEC pProp = GetActiveHandItemProp( PARTS_BULLET );
 		if( pProp )
 		{
-			if( pProp->dwItemKind2 != pSkillProp->dwNeedItemBulletKind2 )		// 필요총알종류랑 다른걸 장착하고 있으면 에러
+			if( pProp->dwItemKind2 != pSkillProp->dwNeedItemBulletKind2 )		// Error if equipped with something different from the required bullet type
 			{
 #ifdef __CLIENT
 				g_WndMng.PutString( prj.GetText( dwTip ), NULL, prj.GetTextColor( dwTip ) );
@@ -8965,7 +8965,7 @@ BOOL CMover::IsBullet( SkillProp* pSkillProp )
 				return FALSE;
 			}
 		} else
-		{	// 총알(?)이 없어도 에러
+		{	// Error if there are no bullets(?) either
 #ifdef __CLIENT
 			g_WndMng.PutString( prj.GetText( dwTip ), NULL, prj.GetTextColor( dwTip ) );
 #endif // __CLIENT
@@ -8979,16 +8979,16 @@ BOOL CMover::IsBullet( SkillProp* pSkillProp )
 }
 
 #ifdef __WORLDSERVER
-// 화살을 nCount대로 삭제
-// 화살을 장착되어 있는것을 소모했을시 자동으로 같은 화살을 장착
-// 같은 화살인지 체크
+// Delete arrows by nCount
+// When equipped arrows are consumed, automatically equip the same arrows
+// Check whether they are the same arrows
 void CMover::ArrowDown( int nCount )
 {
 	if( IsNPC() )
 	{
 		return;
 	}
-	FLItemElem* pItemElem = m_Inventory.GetEquip( PARTS_BULLET );	// 장착되어 있는 화살 아이템 꺼냄
+	FLItemElem* pItemElem = m_Inventory.GetEquip( PARTS_BULLET );	// Take out the equipped arrow item
 	if( pItemElem != NULL )
 	{
 		DWORD dwItemId = pItemElem->m_dwItemId;
@@ -9051,7 +9051,7 @@ void CMover::ClearDuel()
 	m_idDuelOther	= NULL_ID;
 	m_nDuelState	= 0;
 	m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL; // 3 min
-	SetPKTargetLimit( 10 );								   // PK선공을 못하게 막게함	
+	SetPKTargetLimit( 10 );								   // Prevent PK first strike
 }
 
 void CMover::ClearDuelParty()
@@ -9060,7 +9060,7 @@ void CMover::ClearDuelParty()
 	m_idDuelParty	= 0;
 	m_nDuelState	= 0;
 	m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;	// 3 min
-	SetPKTargetLimit( 10 );									// PK선공을 못하게 막게함
+	SetPKTargetLimit( 10 );									// Prevent PK first strike
 }
 
 void CMover::SetPKTargetLimit( int nSec )
@@ -9084,7 +9084,7 @@ BOOL CMover::IsItemRedyTime( PT_ITEM_SPEC pItemProp, OBJID dwObjid, BOOL bItemFi
 				m_nReadyTime = 0;
 				m_dwUseItemId = 0;
 				m_bItemFind = FALSE;
-				SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// 셑팅 빼기
+				SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// Remove setting
 				return FALSE;
 			}
 
@@ -9094,20 +9094,20 @@ BOOL CMover::IsItemRedyTime( PT_ITEM_SPEC pItemProp, OBJID dwObjid, BOOL bItemFi
 			}
 		}
 
-		// 라이드를 장착을 하려면 프로퍼티에 있는값을 참조하여 시전을 해야함
+		// To equip a ride, casting must be done by referring to the value in the property
 		if( IsStateMode( STATE_BASEMOTION_MODE ) ) 
 		{
-			if( m_nReadyTime != 0 )	// 시전중
+			if( m_nReadyTime != 0 )	// Casting
 			{
-				( (FLWSUser*)this )->AddDefinedText(TID_PK_BLINK_LIMIT, "" );	// 시전중에는 사용할수 없습니다
+				( (FLWSUser*)this )->AddDefinedText(TID_PK_BLINK_LIMIT, "" );	// Cannot be used while casting
 				return FALSE;
 			}
-			else	// 시전이 완료된 시점
+			else	// The point when casting is complete
 			{
 				SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_OFF );
 			}
 		}
-		else	// 시전 셑팅
+		else	// Cast setting
 		{
 			//sun: 9, // __S_9_ADD
 			if( pItemProp->dwItemKind2 == IK2_BLINKWING && m_pActMover->IsSit() )
@@ -9132,10 +9132,10 @@ CSfx* CMover::CreateSfxArrow( DWORD dwSfxObjArrow, DWORD dwSfxObjHit, D3DXVECTOR
 {
 	CSfx* pSfx = NULL;
 
-	// 화살은 왼손에 연결...
+	// The arrow is connected to the left hand...
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)m_pModel;
-	pModel->GetHandPos( &vPos, PARTS_LWEAPON, GetMatrixWorld() );		// 주먹 월드좌표 구함	
+	pModel->GetHandPos( &vPos, PARTS_LWEAPON, GetMatrixWorld() );		// Get the fist world coordinates
 
 	pSfx = CreateSfx( D3DDEVICE, dwSfxObjArrow, vPos, GetId(), vPosDest , idTarget );
 
@@ -9321,7 +9321,7 @@ void CMover::DestParamPiercingAvail( FLItemElem* pItemElem, BOOL bSET )
 		return;
 	}
 
-	if( pItemElem->IsPierceAble() == FALSE )	// TODO : 왜 이걸로 체크를 하는가?
+	if( pItemElem->IsPierceAble() == FALSE )	// TODO : Why is this used for checking?
 	{
 		return;
 	}
@@ -9462,10 +9462,10 @@ BOOL CMover::NoDisguise( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_dwDisguiseID = 0;
 #endif
 #ifdef __CLIENT
-	// 이미 사람 모양이므로 해제 처리 할 필요 없음. 
+	// Already human-shaped, so no need to release.
 	if( GetIndex() == OBJECT_INDEX( 11, MI_MALE ) || GetIndex() == OBJECT_INDEX( 12, MI_FEMALE ) )
 		return FALSE;
-	// 기존 모델 파괴 
+	// Destroy the existing model
 	DWORD dwIndex = (GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
 	SetIndex( pd3dDevice, dwIndex, FALSE, FALSE );
 #endif  //__CLIENT
@@ -9480,17 +9480,17 @@ BOOL CMover::SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwMoverIndex, BOOL bI
 		FLERROR_LOG( PROGRAM_NAME, _T( "property not found: %d" ), dwMoverIndex );
 		return FALSE;
 	}
-	// 기존 모델 파괴 
+	// Destroy the existing model
 	if( m_pModel && m_pModel->IsAniable() )
 		SAFE_DELETE( m_pModel );
 	SetTypeIndex( pd3dDevice, OT_MOVER, dwMoverIndex, bInitProp );//
 	m_dwMotion = static_cast< DWORD >( -1 );
 	SetMotion( MTI_STAND );
-	// 이런건 프로퍼티를 이용하는게 좋다.
+	// It is better to use properties for this kind of thing.
 	if( m_bPlayer )
-		// 플레이어일 경우에만 장착을 적용. 일반 npc에 장착을 적용하면 여러가지 조건 검사 끝에 직업, 
-		// 능력 등등에 따라서 오히려 장비가 탈착될 수도 있기 때문에, 아예 적용을 하지 않는다.
-		// 어차피 RedoEquip는 시각적인 것이므로, 구지 안해도 Inventory 차원에서 장착은 되어 있다.
+		// Apply equipping only for players. Applying equipping to a regular npc could actually cause gear to be removed depending on job,
+		// abilities, etc. after various condition checks, so it is not applied at all.
+		// RedoEquip is visual anyway, so even if not done, it is already equipped at the Inventory level.
 	{
 		if( dwMoverIndex == OBJECT_INDEX( 11, MI_MALE ) || dwMoverIndex == OBJECT_INDEX( 12, MI_FEMALE ) )
 		{
@@ -9758,13 +9758,13 @@ void CMover::ResetDestParamRandomOpt( FLItemElem* pItemElem )
 }
 
 #ifdef __CLIENT
-// pModel를 인자로 받은 이유는....글로벌모델을 사용하는 넘들이 있어서...
+// The reason pModel is taken as an argument is... some use a global model...
 void CMover::OverCoatItemRenderCheck( CModelObject* pModel )
 {
 	if( !pModel )
 		return;
 
-	// 외투의상을 입었다면 주방어구 의상은 숨긴다...			
+	// If outer clothing is worn, hide the main armor clothing...
 	int nArryEquip1[5] = { PARTS_CAP, PARTS_UPPER_BODY, PARTS_HAND, PARTS_FOOT, PARTS_CLOAK };
 	int nArryEquip2[5] = { PARTS_HAT, PARTS_CLOTH, PARTS_GLOVE, PARTS_BOOTS, PARTS_CLOAK2 };
 
@@ -9806,7 +9806,7 @@ void CMover::OverCoatItemRenderCheck( CModelObject* pModel )
 		{
 			if( !pItemElem->IsFlag( FLItemElem::expired ) )
 			{
-				//외형변경 처리
+				//Appearance change handling
 				if( pItemElem->GetLooksChangeItemID( ) != 0 )
 					pItemProp	= g_xSpecManager->GetSpecItem( pItemElem->GetLooksChangeItemID( ) );
 				else
@@ -9950,7 +9950,7 @@ FLItemBase*	CMover::GetVendorItem()
 
 void CMover::AddSkillPoint( int nPoint )
 {
-// 	int nMaxPoint = SKILLPOINT_MAX;	// 최대인 JOB_ELEMENTOR 꺼로 설정함
+// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
 // 	if( IsPro() )
 // 	{
 // 		if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE )
@@ -9966,19 +9966,19 @@ void CMover::AddSkillPoint( int nPoint )
 // 	if( m_nSkillLevel >= nMaxPoint )
 // 		return;
 // 
-// 	if( nMaxPoint < m_nSkillLevel + nPoint )	// 더 해지면 넘는 경우(현재 넘지 않음)
-// 		nPoint = nMaxPoint - m_nSkillLevel;	// 맥스치에 모자른 만큼만 포인트 지급
+// 	if( nMaxPoint < m_nSkillLevel + nPoint )	// If adding more would exceed (currently does not exceed)
+// 		nPoint = nMaxPoint - m_nSkillLevel;	// Grant only the points short of the max
 
 	m_nSkillPoint += nPoint;
 	m_nSkillLevel += nPoint;
 }
 
-// 전투중인가?
+// Is in combat?
 BOOL CMover::IsAttackMode()
 {
-	// 9차 추가 (타격, 피격 10초 후 자동 회복)
+	// 9th addition (auto recovery 10 seconds after hit or being hit)
 	return ( m_nAtkCnt && m_nAtkCnt < (SEC1 * 10) );
-	//	return ( m_nAtkCnt && m_nAtkCnt < (SEC1 * 5) );		// 9차 추가 (타격, 피격 10초 후 자동 회복)( < 9 )
+	//	return ( m_nAtkCnt && m_nAtkCnt < (SEC1 * 5) );		// 9th addition (auto recovery 10 seconds after hit or being hit)( < 9 )
 }
 
 BOOL CMover::IsDropable( FLItemElem* pItemElem, BOOL bPK )
@@ -9991,9 +9991,9 @@ BOOL CMover::IsDropable( FLItemElem* pItemElem, BOOL bPK )
 		&& !IsUsing( pItemElem )
 		&& !( pItemElem->GetProp()->dwParts == PARTS_RIDE && pItemElem->GetProp()->dwItemJob == JOB_VAGRANT )
 		&& !pItemElem->IsCharged()
-		&& pItemElem->GetProp()->dwItemKind3 != IK3_EGG	//sun: 9, 9-10차 펫
+		&& pItemElem->GetProp()->dwItemKind3 != IK3_EGG	//sun: 9, 9th-10th pet
 		&& pItemElem->m_dwItemId != ITEM_INDEX( 26460, II_CHP_RED )
-		//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+		//sun, 11 character seal trade feature world,database,neuz
 		&& pItemElem->m_dwItemId != ITEM_INDEX( 26476,II_SYS_SYS_SCR_SEALCHARACTER )
 
 		);
@@ -10024,19 +10024,19 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 		LPQUEST pCurQuest = pMover->GetQuest( nQuestId );
 		if( pCurQuest == NULL || pCurQuest->m_nState == QS_END ) 
 			return false;
-		// 시간 제한 체크 1
+		// Time limit check 1
 		if( pQuestProp->m_nEndCondLimitTime == 0 || pCurQuest->m_wTime )
 			nResult++;
-		// 정찰 임무  2
+		// Recon mission  2
 		if( pQuestProp->m_dwEndCondPatrolWorld == 0 || pCurQuest->m_bPatrol )
 			nResult++;
-		// NPC 퇴치 갯수  3,4
+		// NPC defeat count  3,4
 		for( int i = 0; i < MAX_QUEST_KILL_NPC_COUNT; i++ )
 		{
 			if( pQuestProp->m_nEndCondKillNPCIdx[ i ] == 0 || pCurQuest->m_nKillNPCNum[ i ] >= pQuestProp->m_nEndCondKillNPCNum[ i ] ) 
 				nResult++;
 		}
-		// 스킬 5
+		// Skill 5
 		if( pQuestProp->m_nEndCondSkillIdx == 0 )
 			nResult++;
 		else
@@ -10060,15 +10060,15 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 				nResult++;
 			}
 		}
-		// 레벨 7
+		// Level 7
 		if( pQuestProp->m_nEndCondLevelMin == 0 || ( pMover->GetLevel() >= pQuestProp->m_nEndCondLevelMin && pMover->GetLevel() <= pQuestProp->m_nEndCondLevelMax ) )
 			nResult++;
-		//sun: 10차 전승시스템	Neuz, World, Trans
+		//sun: 10th Succession system	Neuz, World, Trans
 		// 8
 		if( pQuestProp->m_nEndCondExpPercentMin == 0 || ( pMover->GetExpPercent() >= pQuestProp->m_nEndCondExpPercentMin && pMover->GetExpPercent() <= pQuestProp->m_nEndCondExpPercentMax ) )
 			nResult++;
 
-		//sun: 9, 9-10차 펫
+		//sun: 9, 9th-10th pet
 		// 9
 		if( pQuestProp->m_nEndCondPetExp == 0 )
 			nResult++;
@@ -10088,7 +10088,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 				nResult++;
 		}
 
-		// 변신 8 11
+		// Transformation 8 11
 		if( pQuestProp->m_nEndCondDisguiseMoverIndex == 0 )
 			nResult++;
 		else
@@ -10099,7 +10099,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 				if( pQuestProp->m_nEndCondDisguiseMoverIndex == static_cast< int >( pMover->GetIndex() ) )
 					nResult++;
 		}
-		// 스테이트 체크 9  12
+		// State check 9  12
 		if( pQuestProp->m_nEndCondState == 0 )
 		{
 			int i = QS_BEGIN + 1;
@@ -10114,7 +10114,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 		else
 			if( pQuestProp->m_nEndCondState == pCurQuest->m_nState )
 				nResult++;
-		// 완료 퀘스트 체크 10,11,12,13,14, 15  18
+		// Completed quest check 10,11,12,13,14, 15  18
 		if( pQuestProp->m_nEndCondCompleteQuestOper == 0 ) // 
 			nResult += 6;
 		else
@@ -10139,7 +10139,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 					}
 				}
 				//		else
-				// 파티 여부 16 19
+				// Party status 16 19
 				if( pQuestProp->m_nEndCondParty == 0 )
 					nResult++;
 				else
@@ -10190,7 +10190,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 							}
 						}
 				}
-				// 길드 여부 17  20
+				// Guild status 17  20
 				if( pQuestProp->m_nEndCondGuild == 0 )
 					nResult++;
 				else
@@ -10246,7 +10246,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 				}
 
 				//sun: 8, // __S8_PK
-				// 설정 아이템이 설정한 갯수가 있으면 충족
+				// Satisfied if the set item has the set count
 				int nBufResult = nResult + MAX_QUESTCONDITEM;
 				if( pQuestProp->m_nEndCondOneItemNum == 0 )
 					nResult += MAX_QUESTCONDITEM;
@@ -10291,7 +10291,7 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 							nResult++;
 					}
 
-					// 수집 아이템 갯수  17 + MAX_QUESTCONDITEM
+					// Collected item count  17 + MAX_QUESTCONDITEM
 					if( pQuestProp->m_nEndCondItemNum == 0 )
 						nResult += MAX_QUESTCONDITEM;
 					else
@@ -10348,23 +10348,23 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 							CGuild* pGuild = g_GuildMng.GetGuild( pMover->m_idGuild );
 							if( pGuild != NULL )
 							{
-								if( pGuild->m_nWin >= pQuestProp->m_nEndCondGuildWarWin )		// 길드워 승수..
+								if( pGuild->m_nWin >= pQuestProp->m_nEndCondGuildWarWin )		// Guild war win count..
 								{
 									++nResult;
 								}
 							}
 						}
 
-						// 총합이 17 + MAX_QUESTCONDITEM면 퀘스트 조건 성립 
+						// If the total is 17 + MAX_QUESTCONDITEM, the quest condition is met
 						//sun: 8, // __S8_PK
-						//sun: 9, 9-10차 펫
-						//sun: 10차 전승시스템	Neuz, World, Trans
+						//sun: 9, 9th-10th pet
+						//sun: 10th Succession system	Neuz, World, Trans
 
 
 						if( nResult == 20 + MAX_QUEST_KILL_NPC_COUNT + MAX_QUESTCONDITEM + MAX_QUESTCONDITEM ) 
 						{
-							// 모든 조건 달성 순간에 타이머 카운트 중지 시키기 
-							// 이후에 인벤토리가 부족해서 퀘스트를 완료 못시키더라도 시간은 정지된다.
+							// Stop the timer count at the moment all conditions are met
+							// Even if the quest cannot be completed later due to insufficient inventory, the time is stopped.
 							if( pCurQuest->m_wTime )
 								pCurQuest->m_wTime |= 0x8000;
 							return true;
@@ -10390,12 +10390,12 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 		int nResult = 0;
 		LPQUEST pCurQuest = pMover->GetQuest( nQuestId );
 		BOOL bComplete = pMover->IsCompleteQuest( nQuestId );
-		// 퀘스트가 존재하거나, 이미 완료된 적이 있는 퀘스트는 조건 성립 안됨. 반복하기 위해서는 완전히 제거하여 완료 배열에 없어여 한다.
+		// A quest that exists or has already been completed does not satisfy the condition. To repeat it, it must be completely removed so it is not in the completed array.
 		if( pCurQuest || bComplete ) 
 			return false;
 
 #ifdef __WORLDSERVER
-		// 시작 아이템이 존재할 때 인벤토리에 빈칸이 있는지 검사
+		// When a start item exists, check whether the inventory has an empty slot
 		std::vector<T_ADDITEM_INFO> vecAddItemInfo;
 		vecAddItemInfo.clear();
 
@@ -10418,7 +10418,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 			return false;
 		}
 #endif // __WORLDSERVER
-		// 이전 퀘스트 1,2,3,4,5,6
+		// Previous quests 1,2,3,4,5,6
 		for( int i = 0; i < 6; i++ )
 		{
 			if( pQuestProp->m_anBeginCondPreviousQuest[ i ] == 0 ) 
@@ -10446,7 +10446,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						}
 			}
 		}
-		// 이전 퀘스트 7,8,9,10,11,12
+		// Previous quests 7,8,9,10,11,12
 		for( int i = 0; i < 6; i++ )
 		{
 			if( pQuestProp->m_anBeginCondExclusiveQuest[ i ] == 0 ) 
@@ -10459,7 +10459,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 					nResult++;
 			}
 		}
-		// 직업 13
+		// Job 13
 		if( pQuestProp->m_nBeginCondJobNum == 0 )
 			nResult++;
 		else
@@ -10471,10 +10471,10 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 					break;
 				}
 			}
-			// 레벨 14
+			// Level 14
 			if( pQuestProp->m_nBeginCondLevelMin == 0 || ( pMover->GetLevel() >= pQuestProp->m_nBeginCondLevelMin && pMover->GetLevel() <= pQuestProp->m_nBeginCondLevelMax ) )
 				nResult++;
-			// 파티 여부 15
+			// Party status 15
 			if( pQuestProp->m_nBeginCondParty == 0 )
 				nResult++;
 			else
@@ -10524,7 +10524,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						}
 					}
 			}
-			// 길드 여부 16
+			// Guild status 16
 			if( pQuestProp->m_nBeginCondGuild == 0 )
 				nResult++;
 			else
@@ -10578,10 +10578,10 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						}
 					}
 			}
-			// 성별 17
+			// Gender 17
 			if( pQuestProp->m_nBeginCondSex == -1 || pQuestProp->m_nBeginCondSex == pMover->GetSex() )
 				nResult++;
-			// 스킬 18
+			// Skill 18
 			if( pQuestProp->m_nBeginCondSkillIdx == 0 )
 				nResult++;
 			else
@@ -10602,7 +10602,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 				if( pQuestProp->m_nBeginCondPKValue <= pMover->GetPKValue() )			
 					nResult++;
 			}
-			// 아이템이 없는것 검사 MAX_QUESTCONDITEM
+			// Check for items not owned MAX_QUESTCONDITEM
 			if( pQuestProp->m_nBeginCondNotItemNum == 0 )
 				nResult += MAX_QUESTCONDITEM;
 			else
@@ -10640,7 +10640,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						nResult++;
 				}
 
-				// 변신 21 
+				// Transformation 21
 				if( pQuestProp->m_nBeginCondDisguiseMoverIndex == 0 )
 					nResult++;
 				else
@@ -10651,7 +10651,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						if( pQuestProp->m_nBeginCondDisguiseMoverIndex == static_cast< int >( pMover->GetIndex() ) )
 							nResult++;
 				}
-				//sun: 9, 9-10차 펫
+				//sun: 9, 9th-10th pet
 				if( pQuestProp->m_nBeginCondPetExp == 0 )
 					nResult++;
 				else
@@ -10669,12 +10669,12 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						nResult++;
 				}
 
-				//sun: 12, 튜토리얼 개선
+				//sun: 12, tutorial improvement
 				if( pQuestProp->m_nBeginCondTutorialState == -1
 					|| pMover->GetTutorialState() >= pQuestProp->m_nBeginCondTutorialState )
 					nResult++;
 
-				// 수집 아이템 갯수  21 + MAX_QUESTCONDITEM
+				// Collected item count  21 + MAX_QUESTCONDITEM
 				if( pQuestProp->m_nBeginCondItemNum == 0 )
 					nResult += MAX_QUESTCONDITEM;
 				else
@@ -10730,7 +10730,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 						CGuild* pGuild = g_GuildMng.GetGuild( pMover->m_idGuild );
 						if( pGuild != NULL )
 						{
-							if( pGuild->m_nWin >= pQuestProp->m_nBeginCondGuildWarWin )		// 길드워 승수..
+							if( pGuild->m_nWin >= pQuestProp->m_nBeginCondGuildWarWin )		// Guild war win count..
 							{
 								++nResult;
 							}
@@ -10739,7 +10739,7 @@ bool __IsBeginQuestCondition( CMover* pMover, int nQuestId )
 
 #endif // __GUILD_HOUSE_MIDDLE
 
-					//sun: 12, 튜토리얼 개선
+					//sun: 12, tutorial improvement
 
 #ifdef __GUILD_HOUSE_MIDDLE
 
@@ -10764,11 +10764,11 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 		int nResult = 0;
 		LPQUEST pCurQuest = pMover->GetQuest( nQuestId );
 		BOOL bComplete = pMover->IsCompleteQuest( nQuestId );
-		// 퀘스트가 존재하거나, 이미 완료된 적이 있는 퀘스트는 조건 성립 안됨. 반복하기 위해서는 완전히 제거하여 완료 배열에 없어여 한다.
+		// A quest that exists or has already been completed does not satisfy the condition. To repeat it, it must be completely removed so it is not in the completed array.
 		if( pCurQuest || bComplete ) 
 			return false;
 
-		// 이전 퀘스트 1,2,3,4,5,6
+		// Previous quests 1,2,3,4,5,6
 		for( int i = 0; i < 6; i++ )
 		{
 			if( pQuestProp->m_anBeginCondPreviousQuest[ i ] == 0 ) 
@@ -10796,7 +10796,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 						}
 			}
 		}
-		// 이전 퀘스트 7,8,9,10,11,12
+		// Previous quests 7,8,9,10,11,12
 		for( int i = 0; i < 6; i++ )
 		{
 			if( pQuestProp->m_anBeginCondExclusiveQuest[ i ] == 0 ) 
@@ -10809,7 +10809,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 					nResult++;
 			}
 		}
-		// 직업 13
+		// Job 13
 		if( pQuestProp->m_nBeginCondJobNum == 0 )
 			nResult++;
 		else
@@ -10821,10 +10821,10 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 					break;
 				}
 			}
-			// 레벨 14
+			// Level 14
 			if( pMover->GetLevel() < pQuestProp->m_nBeginCondLevelMin && pMover->GetLevel() + 5 >= pQuestProp->m_nBeginCondLevelMin )
 				nResult++;
-			// 파티 여부 15
+			// Party status 15
 			if( pQuestProp->m_nBeginCondParty == 0 )
 				nResult++;
 			else
@@ -10874,7 +10874,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 						}
 					}
 			}
-			// 길드 여부 16
+			// Guild status 16
 			if( pQuestProp->m_nBeginCondGuild == 0 )
 				nResult++;
 			else
@@ -10928,10 +10928,10 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 						}
 					}
 			}
-			// 성별 17
+			// Gender 17
 			if( pQuestProp->m_nBeginCondSex == -1 || pQuestProp->m_nBeginCondSex == pMover->GetSex() )
 				nResult++;
-			// 스킬 18
+			// Skill 18
 			if( pQuestProp->m_nBeginCondSkillIdx == 0 )
 				nResult++;
 			else
@@ -10952,7 +10952,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 				if( pQuestProp->m_nBeginCondPKValue <= pMover->GetPKValue() )			
 					nResult++;
 			}
-			// 아이템이 없는것 검사 MAX_QUESTCONDITEM
+			// Check for items not owned MAX_QUESTCONDITEM
 			if( pQuestProp->m_nBeginCondNotItemNum == 0 )
 				nResult += MAX_QUESTCONDITEM;
 			else
@@ -10990,7 +10990,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 						nResult++;
 				}
 
-				// 변신 21 
+				// Transformation 21
 				if( pQuestProp->m_nBeginCondDisguiseMoverIndex == 0 )
 					nResult++;
 				else
@@ -11002,7 +11002,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 							nResult++;
 				}
 
-				//sun: 9, 9-10차 펫
+				//sun: 9, 9th-10th pet
 				if( pQuestProp->m_nBeginCondPetExp == 0 )
 					nResult++;
 				else
@@ -11019,12 +11019,12 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 					if( pPet && pPet->GetLevel() == pQuestProp->m_nBeginCondPetLevel )
 						nResult++;
 				}
-				//sun: 12, 튜토리얼 개선
+				//sun: 12, tutorial improvement
 				if( pQuestProp->m_nBeginCondTutorialState == -1
 					|| pMover->GetTutorialState() >= pQuestProp->m_nBeginCondTutorialState )
 					nResult++;
 
-				// 수집 아이템 갯수  21 + MAX_QUESTCONDITEM
+				// Collected item count  21 + MAX_QUESTCONDITEM
 				if( pQuestProp->m_nBeginCondItemNum == 0 )
 					nResult += MAX_QUESTCONDITEM;
 				else
@@ -11079,7 +11079,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 						CGuild* pGuild = g_GuildMng.GetGuild( pMover->m_idGuild );
 						if( pGuild != NULL )
 						{
-							if( pGuild->m_nWin >= pQuestProp->m_nBeginCondGuildWarWin )		// 길드워 승수..
+							if( pGuild->m_nWin >= pQuestProp->m_nBeginCondGuildWarWin )		// Guild war win count..
 							{
 								++nResult;
 							}
@@ -11088,7 +11088,7 @@ bool __IsNextLevelQuest( CMover* pMover, int nQuestId )
 
 #endif // __GUILD_HOUSE_MIDDLE
 
-					//sun: 12, 튜토리얼 개선
+					//sun: 12, tutorial improvement
 #ifdef __GUILD_HOUSE_MIDDLE
 
 					if( nResult == 25 + MAX_QUESTCONDITEM + MAX_QUESTCONDITEM )
@@ -11153,7 +11153,7 @@ void CMover::ProcessSFXDamage( void )
 			SFXHIT_COUNT &sc	= qCount.front();
 			if( si.dwSkill == sc.dwSkill )
 			{
-				if( AttackBySFX( this, si ) == FALSE )	// 데미지 처리
+				if( AttackBySFX( this, si ) == FALSE )	// Damage handling
 				{
 					m_mapSFXInfo.erase( idTarget );
 					m_mapSFXCount.erase( idTarget );
@@ -11212,9 +11212,9 @@ void CMover::ProcessSFXExpire( void )
 		while( q.size() > 0 )
 		{
 			SFXHIT_INFO &si	= q.front();
-			if( si.dwTickCount + SEC( 10 ) < dwTickCount )	// 만료 시간 경과
+			if( si.dwTickCount + SEC( 10 ) < dwTickCount )	// Expiry time elapsed
 			{
-				q.pop();	// 만료 정보 제거
+				q.pop();	// Remove expiry info
 				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, INFO 만료정보 제거 됨" ), idTarget );
 				continue;
 			}
@@ -11239,9 +11239,9 @@ void CMover::ProcessSFXExpire( void )
 		while( q.size() > 0 )
 		{
 			SFXHIT_COUNT &sc	= q.front();
-			if( sc.dwTickCount + SEC( 10 ) < dwTickCount )	// 만료 시간 경과
+			if( sc.dwTickCount + SEC( 10 ) < dwTickCount )	// Expiry time elapsed
 			{
-				q.pop();	// 만료 정보 제거
+				q.pop();	// Remove expiry info
 				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, COUNT 만료정보 제거 됨" ), idTarget );
 				continue;
 			}
@@ -11260,7 +11260,7 @@ void CMover::ProcessSFXExpire( void )
 #ifdef __CLIENT
 void CMover::ProcessEyeFlash()
 {
-	//sun: 눈깜박거리기... Neuz
+	//sun: eye blinking... Neuz
 	if( IsPlayer() && m_pModel && HasBuffByIk3(IK3_TEXT_DISGUISE) == FALSE && IsDisguise() == FALSE )
 	{
 		CModelObject* pModelObj = (CModelObject*)m_pModel;
@@ -11284,7 +11284,7 @@ void CMover::ProcessEyeFlash()
 					{
 						if( m_tmEye[0].IsTimeOut() )
 						{
-							FLOAT fSec = 50;  // 깜박거리는 시간...
+							FLOAT fSec = 50;  // Blinking time...
 							(*pGmObj->m_pMtrlBlkTexture) = CMover::m_pTextureEyeFlash[m_bySex][m_dwHeadMesh];
 							m_tmEye[0].Set( fSec+1000 );
 							m_tmEye[1].Set( fSec );
@@ -11292,7 +11292,7 @@ void CMover::ProcessEyeFlash()
 
 						if( m_tmEye[1].IsTimeOut() )
 						{
-							// 눈떠있는 시간...
+							// Eyes-open time...
 							FLOAT fSec = xRandomF( 2 ) + 5;
 							fSec *= 1000.0f;
 
@@ -11323,8 +11323,8 @@ void CMover::WingMotionSetting( const CModelObject* pModel )
 		return;
 
 ///>_SUN_RIDER_ANIMATION --BEGIN
-	//STAND나 ACC상태에서 LTURN, RTURN상태가 중복되므로
-	//else if로 처리하기위해선 L,RTURN을 먼져 처리해야 한다.
+	//LTURN and RTURN states overlap with the STAND or ACC state,
+	//so L and RTURN must be handled first in order to use else if.
 	if( m_pActMover->GetTurnState() & OBJSTA_LTURN ) 
 	{
 		if( m_eWingStateFlag != TURNING_L )
@@ -11389,7 +11389,7 @@ float CMover::GetRideFrameSpeed( void )
 		//_SUN_RIDER_ANIMATION
 		if( m_pActMover->GetTurnState() == OBJSTA_LTURN || m_pActMover->GetTurnState() == OBJSTA_RTURN )
 			fFrameSpeed = 1.0f;
-		else if( ( m_pActMover->GetStateFlag() & OBJSTAF_ACC ) && ( m_pActMover->GetStateFlag() & OBJSTAF_TURBO ) )// 가속 상태이고 터보 상태일 때
+		else if( ( m_pActMover->GetStateFlag() & OBJSTAF_ACC ) && ( m_pActMover->GetStateFlag() & OBJSTAF_TURBO ) )// When in accelerating state and turbo state
 			fFrameSpeed += 1.2f;
 
 		if( fFrameSpeed < 1.0f )
@@ -11403,7 +11403,7 @@ float CMover::GetRideFrameSpeed( void )
 #endif //__CLIENT
 
 #ifdef __CLIENT
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 void CMover::CreateAngelParticle( D3DXVECTOR3 vPos )
 {
 	FLOAT fAngXZ, fAngH, fDist, fSpeed;
@@ -11440,7 +11440,7 @@ void CMover::CreateAngelParticle( D3DXVECTOR3 vPos )
 }
 
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 void CMover::CreatePetParticle( D3DXVECTOR3 vPos )
 {
 	FLOAT fAngXZ, fAngH, fDist, fSpeed;
@@ -11520,12 +11520,12 @@ CModelObject* CMover::DeleteEnchantEffect_NEW( const int nKind )
 
 #endif //__CLIENT
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 void CMover::ProcessPet( void )
 {
 #ifdef __CLIENT
-	// m_dwPetId 가 존재하는데, m_pPet이 없으면, 생성한다.
-	// 생성시, ActiveMover인 경우와, 아닌경우를 분리해서 처리한다.
+	// If m_dwPetId exists but m_pPet does not, create it.
+	// On creation, handle the ActiveMover case and the other case separately.
 
 	if( HasActivatedSystemPet() )
 	{
@@ -11641,7 +11641,7 @@ CPet* CMover::GetPet( void )
 void CMover::PetLevelup( void )
 {
 #ifdef __CLIENT
-	if( m_pet.GetObj() )	// 제거 하면, 프로세스에서 재생
+	if( m_pet.GetObj() )	// If removed, it is regenerated in the process
 	{
 		m_pet.SetLevelup( PF_PET_LEVEL_UP );
 		m_pet.GetObj()->Delete();
@@ -11651,12 +11651,12 @@ void CMover::PetLevelup( void )
 	FLItemElem* pItemElem	= GetPetItem();
 	CPet* pPet	= pItemElem->m_pPet;
 
-	if( pPet->GetLevel() == PL_EGG )	// 부화
+	if( pPet->GetLevel() == PL_EGG )	// Hatch
 	{
 		pPet->SetKind( CPetProperty::GetInstance()->Hatch() );
 		pPet->SetLife( 1 );
 
-		((FLWSUser*)this)->SetHonorAdd(HS_HATCHING_EGG,HI_COUNT_CHECK);	//sun: 13, 달인
+		((FLWSUser*)this)->SetHonorAdd(HS_HATCHING_EGG,HI_COUNT_CHECK);	//sun: 13, Master
 	}
 
 	pPet->IncLevel();
@@ -11695,7 +11695,7 @@ void CMover::ProcessPetAvail( void )
 				AddBuff( BUFF_PET, (WORD)( pItemElem->m_dwItemId ), MAKELONG( (WORD)nParam, (WORD)dwDestParam ), 0, 0, BT_TICK );	// TODO
 				SetDestParam( dwDestParam, nParam, NULL_CHGPARAM, TRUE );
 			}
-			//sun: 12, 펫 각성
+			//sun: 12, pet awakening
 			SetDestParamRandomOptExtension( pItemElem );
 		}
 	}
@@ -11708,9 +11708,9 @@ void CMover::ProcessPetAvail( void )
 void CMover::ProcessPetEnergy( void )
 {
 	//#ifdef __INTERNALSERVER
-	//	if( ( m_nCount & 3 ) != 0 )	// 기력이 0.2초에 1p 감소
+	//	if( ( m_nCount & 3 ) != 0 )	// Energy decreases by 1p every 0.2 seconds
 	//#else	// __INTERNALSERVER
-	if( ( m_nCount & 15 ) != 0 )	// 기력이 1초에 1p 감소
+	if( ( m_nCount & 15 ) != 0 )	// Energy decreases by 1p every 1 second
 		//#endif	// __INTERNALSERVER
 		return;
 
@@ -11723,28 +11723,28 @@ void CMover::ProcessPetEnergy( void )
 
 	if( HasBuff( BUFF_ITEM, ITEM_INDEX( 21032, II_SYS_SYS_SCR_PET_TONIC_A ) )
 		|| HasBuff( BUFF_ITEM, ITEM_INDEX( 21033, II_SYS_SYS_SCR_PET_TONIC_B ) )
-		)	// 펫 전용 영양제(A)	// 펫 전용 영양제(B)	사용시 기력 감소 없음.
+		)	// Pet-only nutrient (A)	// Pet-only nutrient (B)	No energy decrease when used.
 		return;
-	//sun: 12, 극단유료아이템
+	//sun: 12, party paid item
 	if( HasBuff( BUFF_ITEM, ITEM_INDEX( 26573, II_SYS_SYS_SCR_SPETGOOD ) )
 		&& pPet->GetLevel() == PL_S 
-		)	// S급 펫 전용 먹이	
+		)	// S-grade pet-only feed
 		return;
 
-	// 자동 먹이 가방
+	// Auto feed bag
 	if( HasBuff( BUFF_ITEM, ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )
 		|| HasBuff( BUFF_ITEM, ITEM_INDEX( 26531, II_SYS_SYS_SCR_PET_FEED_POCKET02 ) )
 		)
 	{
-		// 먹이를 검색해서 개수를 감소시킨다.
+		// Search for feed and decrease its count.
 		FLItemElem* ptr;
 		DWORD dwMax	= m_Inventory.GetMax();
 		for( DWORD i = 0 ; i < dwMax; i++ )
 		{
 			ptr	= m_Inventory.GetAtId( i );
-			if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) )	// 사용 가능한 먹이면
+			if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) )	// If it is usable feed
 			{
-				if( ( m_nCount & 0X1F ) == 0 )	// 2초당 먹이 1소모		// 0723
+				if( ( m_nCount & 0X1F ) == 0 )	// 1 feed consumed per 2 seconds		// 0723
 					UpdateItem( (BYTE)( ptr->m_dwObjId ), UI_NUM, ptr->m_nItemNum - 1 );
 				return;
 			}
@@ -11752,14 +11752,14 @@ void CMover::ProcessPetEnergy( void )
 	}
 
 	FLItemElem* pItemElem	= GetPetItem();
-	// 기력이 0이하면, 생명 1 감소
+	// If energy is 0 or below, life decreases by 1
 	int nEnergy		= (int)pPet->GetEnergy();
 	if( --nEnergy <= 0 )
 	{
 		int nLife	= (int)pPet->GetLife();
 		if( --nLife >= 0 )
 		{
-			// 생명이 0 이상이면, 부활
+			// If life is 0 or more, revive
 			pPet->SetLife( static_cast< WORD >( nLife ) );
 			pPet->SetEnergy( CPetProperty::GetInstance()->GetMaxEnergy( pPet->GetLevel() ) );
 			//			pPet->SetExp( 0 );
@@ -11768,17 +11768,17 @@ void CMover::ProcessPetEnergy( void )
 		}
 		else
 		{
-			// 생명이 0 미만이면, 완전 소멸
+			// If life is below 0, completely vanish
 			pPet->SetLife( 0 );
 			pPet->SetEnergy( 0 );
 			pPet->SetExp( 0 );
-			// 만료 아이템의 경우, 알이면 사망이라고 표시
+			// For an expiring item, mark it as dead if it is an egg
 			pItemElem->SetFlag( FLItemElem::expired );
 			UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_FLAG, MAKELONG( pItemElem->m_dwObjIndex, pItemElem->m_byFlag ) );
 
 			g_dpDBClient.CalluspPetLog( m_idPlayer, pItemElem->GetSerialNumber(), 0, PETLOGTYPE_DEATH, pPet );
 
-			// 펫 소환 해제
+			// Release pet summon
 			PetRelease();
 		}
 	}
@@ -11792,17 +11792,17 @@ void CMover::ProcessPetEnergy( void )
 void CMover::ProcessPetExp( void )
 {
 	//#ifdef __INTERNALSERVER
-	//	if( ( m_nCount & 3 ) != 0 )	// 0.2초
+	//	if( ( m_nCount & 3 ) != 0 )	// 0.2 seconds
 	//#else	// __INTERNALSERVER
-	if( ( m_nCount & 1023 ) != 0 )	// // 경험치가 1분에 1회 상승
-		//#endif	// // 경험치가 1분에 1회 상승
+	if( ( m_nCount & 1023 ) != 0 )	// // Experience rises once per minute
+		//#endif	// // Experience rises once per minute
 		return;
 
 	CPet* pPet	= GetPet();
 	if( pPet == NULL )
 		return;
 
-	// 등급이 알이거나, S가 아니면, 
+	// If the grade is egg, or not S,
 	if( pPet->GetLevel() != PL_EGG && pPet->GetLevel() != PL_S )
 	{
 		if( pPet->GetExp() == MAX_PET_EXP )
@@ -11835,10 +11835,10 @@ void	CMover::CreatePetSfx( void )
 		PLAYSND( "PCSkillCastCheer.wav" );
 		//level up Effect
 		break;
-	case PF_PET_LEVEL_DOWN:	// 신찬 : 펫 테이머의 실수 사용 직후
-		// 공통 효과
+	case PF_PET_LEVEL_DOWN:	// Sinchan : right after using Pet Tamer's Mistake
+		// Common effect
 		break;
-	case PF_PET_GET_AVAIL:	// 신찬 : 펫 테이머의 기적 사용 직후
+	case PF_PET_GET_AVAIL:	// Sinchan : right after using Pet Tamer's Miracle
 		if( IsActiveMover() )
 		{
 			CWndPetMiracle* pWndMiracle = (CWndPetMiracle*)g_WndMng.GetWndBase( APP_PET_MIRACLE );
@@ -11903,8 +11903,8 @@ void CMover::PetRelease( void )
 	{
 		if( pPenalty->fExp > 0.0f )
 		{
-			//Pet 소환 후 해제 시 D~A레벨에선 경험치를 잃게 되며,
-			// 최소 0%에서는 더 이상 감소하지 않는다. 
+			//After a Pet is summoned and released, at levels D~A experience is lost,
+			// and it no longer decreases below a minimum of 0%.
 			DWORD dwExp	= (DWORD)( 100000 * pPenalty->fExp / 100.0F );
 			if( dwExp > pPet->GetExp() )
 				dwExp	= pPet->GetExp();
@@ -11912,7 +11912,7 @@ void CMover::PetRelease( void )
 		}
 		if( pPenalty->wEnergy > 0 )
 		{
-			// S레벨에선 HP가 감소하며, 최소 5P 이하로는 더 이상 감소하지 않는다. 
+			// At level S, HP decreases, and it no longer decreases below a minimum of 5P.
 			int nHP	= (int)pPet->GetEnergy();
 			int nPenalty	= (int)pPenalty->wEnergy;
 			if( nHP < 5 )
@@ -11933,17 +11933,17 @@ void CMover::PetRelease( void )
 #endif	// __CLIENT
 }
 
-//sun: 12, 펫 각성
-// 11차 이전까지 현재 소환중인 먹펫 확인 불가
-// 이를 가능하게 하기 위해 먹펫 객체에 아이템 식별자를 추가함
+//sun: 12, pet awakening
+// Until the 11th update, the currently summoned feed pet could not be identified
+// To make this possible, an item identifier was added to the feed pet object
 BOOL CMover::IsUsingEatPet( FLItemElem* pItemElem ) const
 {
-	if( HasActivatedEatPet() )	// 소환중인 먹펫이 있으면
+	if( HasActivatedEatPet() )	// If there is a summoned feed pet
 	{
-		CMover* pEatPet		= prj.GetMover( GetEatPetId() );	// 먹펫 객체를 찾아서
+		CMover* pEatPet		= prj.GetMover( GetEatPetId() );	// Find the feed pet object and
 		if( IsValidObj( pEatPet ) )
 		{
-			// 아이템 식별자가 같으면 소환중인 먹펫이다
+			// If the item identifiers match, it is the summoned feed pet
 			CAIPet* pAIPet	= static_cast<CAIPet*>( pEatPet->m_pAIInterface );
 			if( pAIPet && pAIPet->GetPetItemId() == pItemElem->m_dwObjId )
 				return TRUE;
@@ -11953,14 +11953,14 @@ BOOL CMover::IsUsingEatPet( FLItemElem* pItemElem ) const
 }
 
 BOOL CMover::IsUsing( FLItemElem* pItemElem )
-{	// 사용중인 아이템인가?
-	//sun: 12, 펫 각성
-	if( IsUsingEatPet( pItemElem ) )	// 소환중인 먹펫이면
+{	// Is it an item in use?
+	//sun: 12, pet awakening
+	if( IsUsingEatPet( pItemElem ) )	// If it is the summoned feed pet
 		return TRUE;
 
-	if ( pItemElem->m_dwObjId == m_objIdVisPet )	// 2018.02.27 유프레시아 강에서 버프펫 소환 후 사라지게 하고 사라진 버프펫을 가방이나 교환을 통해 이동하고 다른 펫 소환후 다시 소환하면 중첩오류 발생
+	if ( pItemElem->m_dwObjId == m_objIdVisPet )	// 2018.02.27 Stacking error occurs if you summon a buff pet at Eufresia River, make it disappear, move the vanished buff pet via bag or trade, summon another pet, and then summon it again
 		return TRUE;
-	//sun: 9, 9-10차 펫
+	//sun: 9, 9th-10th pet
 	if( GetPetId() == pItemElem->m_dwObjId )
 		return TRUE;
 
@@ -11972,13 +11972,13 @@ BOOL CMover::IsUsing( FLItemElem* pItemElem )
 		return TRUE;
 
 #if defined __WORLDSERVER && defined __ENCHANT_BARUNA16	
-	if( GetBarunaNPCSummoner().GetNPCItemOBJID() == pItemElem->m_dwObjId )		//@제너릭하게 빼야할듯.
+	if( GetBarunaNPCSummoner().GetNPCItemOBJID() == pItemElem->m_dwObjId )		//@ Probably should be pulled out generically.
 		return TRUE;
 #endif //__ENCHANT_BARUNA16
 	return FALSE;
 }
 
-//sun: 13, 달인
+//sun: 13, Master
 
 void	CMover::SetHonorCount(int nIdx , int nCount )
 {	
@@ -12061,16 +12061,16 @@ void	CMover::CheckHonorStat()
 	nIdx = CTitleManager::Instance()->GetIdx(HS_INT,HI_COUNT_CHECK);
 	SetHonorCount(nIdx,m_Stat.GetOriginInt());
 
-	//10	HI_COUNT_CHECK	HS_PVP_POINT01	10	IDS_TITLE_TXT_0011	//초보 파이터			//	초보 파이터
-	//11	HI_COUNT_CHECK	HS_PVP_POINT02	100	IDS_TITLE_TXT_0012	//견습 파이터			//	견습 파이터
-	//12	HI_COUNT_CHECK	HS_PVP_POINT03	1000	IDS_TITLE_TXT_0013	//노력하는 파이터			//	노력하는 파이터
-	//1/3	HI_COUNT_CHECK	HS_PVP_POINT04	4000	IDS_TITLE_TXT_0014	//패기있는 파이터			//	패기있는 파이터
-	//14	HI_COUNT_CHECK	HS_PVP_POINT05	10000	IDS_TITLE_TXT_0015	//알려진 파이터			//	알려진 파이터
-	//15	HI_COUNT_CHECK	HS_PVP_POINT06	20000	IDS_TITLE_TXT_0016	//강한 파이터			//	강한 파이터
-	//16	HI_COUNT_CHECK	HS_PVP_POINT07	50000	IDS_TITLE_TXT_0017	//유명한 파이터			//	유명한 파이터
-	//17	HI_COUNT_CHECK	HS_PVP_POINT08	1000000	IDS_TITLE_TXT_0018	//훌륭한 파이터			//	훌륭한 파이터
-	//18	HI_COUNT_CHECK	HS_PVP_POINT09	5000000	IDS_TITLE_TXT_0019	//인기많은 파이터			//	인기많은 파이터
-	//19	HI_COUNT_CHECK	HS_PVP_POINT10	100000000	IDS_TITLE_TXT_0020	//최강의 파이터			//
+	//10	HI_COUNT_CHECK	HS_PVP_POINT01	10	IDS_TITLE_TXT_0011	//Novice Fighter			//	Novice Fighter
+	//11	HI_COUNT_CHECK	HS_PVP_POINT02	100	IDS_TITLE_TXT_0012	//Apprentice Fighter			//	Apprentice Fighter
+	//12	HI_COUNT_CHECK	HS_PVP_POINT03	1000	IDS_TITLE_TXT_0013	//Hardworking Fighter			//	Hardworking Fighter
+	//1/3	HI_COUNT_CHECK	HS_PVP_POINT04	4000	IDS_TITLE_TXT_0014	//Spirited Fighter			//	Spirited Fighter
+	//14	HI_COUNT_CHECK	HS_PVP_POINT05	10000	IDS_TITLE_TXT_0015	//Known Fighter			//	Known Fighter
+	//15	HI_COUNT_CHECK	HS_PVP_POINT06	20000	IDS_TITLE_TXT_0016	//Strong Fighter			//	Strong Fighter
+	//16	HI_COUNT_CHECK	HS_PVP_POINT07	50000	IDS_TITLE_TXT_0017	//Famous Fighter			//	Famous Fighter
+	//17	HI_COUNT_CHECK	HS_PVP_POINT08	1000000	IDS_TITLE_TXT_0018	//Excellent Fighter			//	Excellent Fighter
+	//18	HI_COUNT_CHECK	HS_PVP_POINT09	5000000	IDS_TITLE_TXT_0019	//Popular Fighter			//	Popular Fighter
+	//19	HI_COUNT_CHECK	HS_PVP_POINT10	100000000	IDS_TITLE_TXT_0020	//Strongest Fighter			//
 	nIdx = CTitleManager::Instance()->GetIdx(HS_PVP_POINT01,HI_COUNT_CHECK);
 	SetHonorCount(nIdx,m_nFame);
 
@@ -12127,7 +12127,7 @@ void	CMover::CheckHonorTime()
 {
 #ifdef __WORLDSERVER
 	// m_dwHonorCheckTime
-	if( m_pActMover->GetActionState() == OBJSTA_COLLECT )	//채집중
+	if( m_pActMover->GetActionState() == OBJSTA_COLLECT )	//Gathering
 	{
 		DWORD dwTick = GetTickCount();
 		if( ( m_dwHonorCheckTime + 3600000 ) < dwTick )
@@ -12137,7 +12137,7 @@ void	CMover::CheckHonorTime()
 		}
 	}
 
-	if( m_vtInfo.VendorIsVendor() || m_vtInfo.IsVendorOpen() )	//개인상점중
+	if( m_vtInfo.VendorIsVendor() || m_vtInfo.IsVendorOpen() )	//In a private shop
 	{
 		DWORD dwTick = GetTickCount();
 		if( ( m_dwHonorCheckTime + 3600000 ) < dwTick )
@@ -12179,15 +12179,15 @@ void	CMover::ProcessCollecting( void )
 {
 #ifdef __CLIENT
 	FLItemElem* pCol		= GetCollector();
-	// pCol	= 채집기
+	// pCol	= collector
 	if( pCol == NULL )	
 	{
-		// 통상 상태A
+		// Normal state A
 		g_WndMng.CloseCollecting();
 	}
 	else if( m_pActMover->GetActionState() == OBJSTA_COLLECT )
 	{
-		// 채집 상태
+		// Gathering state
 		// SFX
 		if( ( m_dwFlag & MVRF_COLLECT ) == 0 )
 		{
@@ -12213,7 +12213,7 @@ void	CMover::ProcessCollecting( void )
 	}
 	else
 	{
-		// 채집 대기 상태
+		// Gathering standby state
 		g_WndMng.OpenCollecting();
 		g_WndMng.m_pWndCollecting->SetButtonCaption(false);
 		g_WndMng.m_pWndCollecting->Update();
@@ -12255,7 +12255,7 @@ FLItemElem* CMover::GetCollector( void )
 }
 
 
-//sun: 11, 주머니
+//sun: 11, pouch
 FLItemElem*	CMover::GetItemId2( int nPocket, DWORD dwItemObjID, BOOL bExpiration )
 {
 	if( nPocket < 0 )
@@ -12322,13 +12322,13 @@ const char* CMover::GetNameO3D( )
 	return pObj->m_szFileName;
 }
 
-//이름규칙 : 무버의 UV Texture animation을 위한 무버이름 끝에 붙는 이름규칙이다.
+//Naming rule : the naming rule appended to the end of the mover name for the mover's UV Texture animation.
 static const char* STR_EFF_MOVERALPHATEX_TAIL = "-ef01.tga";
 
 BOOL CMover::SetDataMTE( const char* alphaTex, const char* eff2ndTex )
 {
-	// 진짜 써야할때 호출된다.
-	// 이때 비로소 m_pMteData가 할당된다.
+	// Called when it is really needed.
+	// Only then is m_pMteData allocated.
 
 	CObject3D* pObj = ((CModelObject*)m_pModel)->GetObject3D( );
 	if( !pObj )
@@ -12361,7 +12361,7 @@ BOOL CMover::SetDataMTE( const char* alphaTex, const char* eff2ndTex )
 
 #endif //__BS_EFFECT_LUA
 
-//sun: 12, 군주
+//sun: 12, Lord
 int CMover::GetPerinNum( void )
 {
 	int nPerin	= 0;
@@ -12374,7 +12374,7 @@ int CMover::GetPerinNum( void )
 	return nPerin;
 }
 
-// 소유하고있는 페린과 페냐의 합을 반환한다.
+// Returns the sum of owned Perin and Penya.
 __int64 CMover::GetTotalGold( void )
 {
 	return static_cast<__int64>( GetPerinNum() ) * PERIN_VALUE + static_cast<__int64>( GetGold() );
@@ -12403,7 +12403,7 @@ void CMover::SetAngle( FLOAT fAngle )
 	{
 		if( pProp->nBodyState != NULL_ID )
 		{
-			if( pProp->nBodyState & 1 )		//방향전환 금지
+			if( pProp->nBodyState & 1 )		//Prevent direction change
 				return; 
 		}
 	}
@@ -12430,17 +12430,17 @@ int CMover::RemovePerin( int nPerin )
 	return nPerin - nRest;
 }
 
-// iGold만큼의 페린과 페냐를 소모하고 이를 클라이언트 통보한다.
-// 康 2008-10-08: 수정
+// Consumes iGold worth of Perin and Penya and notifies the client.
+// Kang 2008-10-08: fix
 int CMover::RemoveTotalGold( __int64 iGold )
 {
 	FLASSERT( iGold <= GetTotalGold() );
 	int nPerin	= (int)( RemovePerin( (int)( iGold / PERIN_VALUE ) ) );
 	__int64 iRest	= iGold - ( static_cast<__int64>( nPerin ) * PERIN_VALUE );
-	if( iRest > GetGold() )		// 페냐가 모자르면
+	if( iRest > GetGold() )		// If Penya is insufficient
 	{
-		RemovePerin( 1 );	// 1억 페냐를 추가 삭제하고,
-		iRest	=  -( PERIN_VALUE - iRest );	// '1억 - 나머지' 페냐를 더하도록 부호를 바꾼다.
+		RemovePerin( 1 );	// Delete an additional 100 million Penya,
+		iRest	=  -( PERIN_VALUE - iRest );	// and flip the sign so that '100 million - remainder' Penya is added.
 	}
 	AddGold( static_cast<int>( -iRest ), TRUE );
 	return nPerin;
@@ -12682,8 +12682,8 @@ bool	CMover::CheckAttackDistance( CObj* pTarget, const DWORD AttackRangeType )
 {
 	/************************************************************************/
 	/*
-	공격 거리 검사. this - Attacker, pTarget - Defender
-	*/
+		Attack range check. this - Attacker, pTarget - Defender
+		*/
 	/************************************************************************/
 #ifdef __WORLDSERVER
 	if( IsPlayer() == FALSE )
@@ -12765,13 +12765,13 @@ void	CMover::DecreaseExperience( const bool Transfer, const bool Resurrection )
 
 	if( Transfer == true ) {
 		if( downLevel == true ) {
-			g_xWSUserManager->AddSetLevel( this, static_cast<WORD>( m_nLevel ) );						// this이외의 주변에 레벨변경정보를 보냄.
-			static_cast<FLWSUser*>( this )->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );	// 해당유저에게 GP변경정보를 보냄.
-			g_dpDBClient.SendUpdatePlayerData( static_cast<FLWSUser*>( this ) );						// 플레이어 데이터 갱신
+			g_xWSUserManager->AddSetLevel( this, static_cast<WORD>( m_nLevel ) );						// Send level change info to those around, other than this.
+			static_cast<FLWSUser*>( this )->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );	// Send GP change info to the user concerned.
+			g_dpDBClient.SendUpdatePlayerData( static_cast<FLWSUser*>( this ) );						// Update player data
 			g_pMadrigalGift->OnLevel( static_cast<FLWSUser*>( this ) );
 		}
 
-		static_cast<FLWSUser*>( this )->AddSetExperience( GetExp1(), static_cast<WORD>( m_nLevel ),  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, static_cast<WORD>( m_nDeathLevel ) );		// 해당유저에게 exp1,exp2변경된 정보를 보냄.
+		static_cast<FLWSUser*>( this )->AddSetExperience( GetExp1(), static_cast<WORD>( m_nLevel ),  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, static_cast<WORD>( m_nDeathLevel ) );		// Send the changed exp1, exp2 info to the user concerned.
 	}
 }
 
@@ -12825,14 +12825,14 @@ bool CMover::EnterInstanceDungeon( DWORD dwTeleWorld, int nX, int nY, int nZ )
 
 	if( FALSE == IsPlayer() )
 		return FALSE;
-	if( IsFly() )	// ReplaceInspection() 에 있는 것을 밖으로 꺼내왔다.
+	if( IsFly() )	// Taken out of ReplaceInspection().
 		return FALSE;
 	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwTeleWorld ) )
 	{
-		// 짐 당장 인던이 아니라면
+		// If it is not an instance dungeon right now
 		if( !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( static_cast<FLWSUser*>( this )->GetWorld()->GetID() ) ) 	
 		{
-			DWORD eDungeonLevel		= 0;		//@@@@@@@@@@이미 인던이 생성되었다는 판단.
+			DWORD eDungeonLevel		= 0;		//@@@@@@@@@@ Judged that the instance dungeon has already been created.
 			DWORD dwGuildID			= 0;
 				
 			bRet			= CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( static_cast<FLWSUser*>( this ), dwTeleWorld, dwGuildID, eDungeonLevel );

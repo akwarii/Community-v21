@@ -67,7 +67,7 @@ BOOL CNpcProperty::RunDialog( LPCTSTR szKey, int* pResult, int nValue, int nDstI
 #if! defined(__REMOVE_SCIRPT_060712)
 	return m_Dialog.Run( szKey, pResult, nValue, nDstId, nSrcId, nQuestId );
 #else
-	if( m_szName[0] == 0 )		// character.inc에서 dialog 이름을 등록하지 않은 경우 대사가 없다고 간주.
+	if( m_szName[0] == 0 )		// if the dialog name is not registered in character.inc, it is considered to have no dialogue.
 		return TRUE;
 
 	if( pResult )

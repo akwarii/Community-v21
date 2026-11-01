@@ -30,17 +30,17 @@ void CWndFriendConFirm::OnDraw( C2DRender* p2DRender )
 	//	CWndStatic* pWndStatic;
 	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
-	strTemp.Format(_T( prj.GetText(TID_DIAG_0071) ),m_szLeaderName); // 메시지 바꾸려면 이걸 바꾸시오
-//	strTemp.Format(_T("%s 님이 친구 추가 요청이 들어왔습니다. 승낙하시겠습니까?"),m_szLeaderName); // 메시지 바꾸려면 이걸 바꾸시오
+	strTemp.Format(_T( prj.GetText(TID_DIAG_0071) ),m_szLeaderName); // Change this to change the message
+//	strTemp.Format(_T("%s has sent a friend request. Accept?"),m_szLeaderName); // Change this to change the message
 	pWndText->SetString( strTemp );
 } 
 void CWndFriendConFirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -53,14 +53,14 @@ void CWndFriendConFirm::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_FRIEND_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -87,28 +87,28 @@ BOOL CWndFriendConFirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 { 
 	if( nID == WIDC_YES ) 
 	{
-		// 여기다가 승락하는 처리 추가하시오
+		// Add accept handling here
 		g_DPlay.SendAddFriend( m_uLeader, m_nLeaderJob, m_nLeaderSex );
-		Destroy();	// 수동파괴로 바꿈. -xuzhu- 09/16
+		Destroy();	// Changed to manual destruction. -xuzhu- 09/16
 	}
 	else 
 	if( nID == WIDC_NO )
 	{
-		// 여기다가 거부하는 처리 추가하시오
+		// Add reject handling here
 		g_DPlay.SendFriendCancel( m_uLeader, m_uMember );
-		Destroy();	// 수동파괴로 바꿈. -xuzhu- 09/16
+		Destroy();	// Changed to manual destruction. -xuzhu- 09/16
 	}
 	
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
 /****************************************************
-  WndId : APP_ADDFRIEND - 친구 추가
-  CtrlId : WIDC_STATIC1 - 추가할 이름을 입력하세요
+  WndId : APP_ADDFRIEND - Add friend
+  CtrlId : WIDC_STATIC1 - Enter the name to add
   CtrlId : WIDC_EDIT1 - 
-  CtrlId : WIDC_STATIC2 - 이  름 :
-  CtrlId : WIDC_OK - 확인
-  CtrlId : WIDC_CANCEL - 취소
+  CtrlId : WIDC_STATIC2 - Name:
+  CtrlId : WIDC_OK - OK
+  CtrlId : WIDC_CANCEL - Cancel
 ****************************************************/
 
 CWndAddFriend::CWndAddFriend() 
@@ -123,26 +123,26 @@ void CWndAddFriend::OnDraw( C2DRender* p2DRender )
 void CWndAddFriend::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pWndEdit->SetFocus();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADDFRIEND, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -178,12 +178,12 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				if( g_pPlayer->GetWorld() && g_pPlayer->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_CANNOT_FRIENDADD ) );	// "수정해야함 : 길드대전장에는 친구추가를 할수 없습니다" );
+					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_CANNOT_FRIENDADD ) );	// "Needs fixing: cannot add friends in the guild battle arena" );
 				}
 				else
 				{
 					g_DPlay.SendAddFriendNameReqest( szAddName );
-					//g_WndMng.PutString( "메신저 추가 요청중입니다. 잠시만 기다려주세요", NULL, 0xffff0000 );
+					//g_WndMng.PutString( "Messenger add request in progress. Please wait a moment", NULL, 0xffff0000 );
 					CString str;
 					str.Format( prj.GetText(TID_GAME_MSGINVATE), szAddName );
 					g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_GAME_MSGINVATE) );
@@ -194,22 +194,22 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				pWndEdit->SetString("");
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0056) ) );
-//				g_WndMng.OpenMessageBox( "자기 자신은 추가할수 없습니다. 다시 입력해주세요." );
+//				g_WndMng.OpenMessageBox( "You cannot add yourself. Please enter again." );
 			}			
 		}
 		else
 		{
 			pWndEdit->SetString("");
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0057) ) );
-//			g_WndMng.OpenMessageBox( "이름이 너무 깁니다. 다시 입력해주세요." );
+//			g_WndMng.OpenMessageBox( "The name is too long. Please enter again." );
 		}
-		// 여기다가 승락하는 처리 추가하시오
+		// Add accept handling here
 //		g_DPlay.SendAddFriend( m_uLeader, m_nLeaderSex );
 	}
 	else 
 	if( nID == WIDC_CANCEL )
 	{
-		// 여기다가 거부하는 처리 추가하시오
+		// Add reject handling here
 //		g_DPlay.SendFriendCancel( m_uLeader, m_uMember );
 		Destroy( );
 	}

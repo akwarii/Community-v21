@@ -19,7 +19,7 @@ DWORD FLConsignmentSale::GetExtendRegistCountMax( FLWSUser & kUser )
 
 int FLConsignmentSale::GetTax( FLWSUser* kUser, const int nTotPrice )
 {
-	//버프와 이벤트는 기획서 나오면 여따 적용
+	//Apply buffs and events here once the design document comes out
 	UINT64 u64Tax	= 0;
 	u64Tax	= ( static_cast< UINT64 >( nTotPrice ) * CONSIGNMENT_SALE_SPEC().m().nTaxRate ) / FLConsignmentSale_Spec::TAX_RATE_MAX;
 
@@ -126,9 +126,9 @@ void FLConsignmentSale_Spec::loadConfig()
 
 void FLConsignmentSale_Spec::loadVendibleWorldList()
 {
-	//const char * szFileName	= "/ConsignmentMarket/VendibleWorldList.txt";		//실행 폴더 기준
+	//const char * szFileName\t= "/ConsignmentMarket/VendibleWorldList.txt";\t\t//Relative to the execution folder
 
-	const char * szFileName	= "\\ConsignmentMarket\\VendibleWorldList.txt";		//실행 폴더 기준
+	const char * szFileName	= "\\ConsignmentMarket\\VendibleWorldList.txt";		//Relative to the execution folder
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

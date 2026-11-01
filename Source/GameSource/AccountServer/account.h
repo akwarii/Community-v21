@@ -8,7 +8,7 @@
 #define	MAX_CERTIFIER			32
 const int LEFTIME_NOTIFIED		= 1;
 
-//빌링의 결과값 
+//Billing result value 
 enum BILLING_RETURN
 {
 	SUCCESS				= 0,
@@ -22,9 +22,9 @@ enum BILLING_RETURN
 //{
 //	const char*		szAccount;
 //	DWORD			dwKey;
-//	long			lResult;				// 빌링의 결과값 
+//	long			lResult;				// Billing result value 
 //	const CTime*	pTimeOverDays; 
-//	char			cbLastOneLogon;			// 대만에서 사용하는 플래그 'Y'일 경우만 30분통지를 한다. 
+//	char			cbLastOneLogon;			// Flag used in Taiwan; the 30-minute notice is given only if 'Y'. 
 //
 //	BILLING_INFO() : 
 //		szAccount( NULL ), 
@@ -37,9 +37,9 @@ enum BILLING_RETURN
 
 enum ACCOUNT_STATUS
 {
-	ACCOUNT_STATUS_INITIAL,			// 초기상태 
-	ACCOUNT_STATUS_NOTIFIED,		// 남은 시간을 알려준 상태 
-	ACCOUNT_STATUS_SECONDQUERY,		// 2번째 쿼리결과를 기다리는 상태   
+	ACCOUNT_STATUS_INITIAL,			// Initial state 
+	ACCOUNT_STATUS_NOTIFIED,		// State where the remaining time was reported 
+	ACCOUNT_STATUS_SECONDQUERY,		// State waiting for the 2nd query result   
 };
 
 class CAccount
@@ -71,7 +71,7 @@ public:
 	int				m_cbRef;
 	int				m_fCheck;
 	ACCOUNT_STATUS	m_nStatus;				// ACCOUNT_STATUS_INITIAL, ...
-	char			m_cbLastOneLogon;		// 대만에서 사용하는 플래그 'Y'일 경우만 30분통지를 한다. 
+	char			m_cbLastOneLogon;		// Flag used in Taiwan; the 30-minute notice is given only if 'Y'. 
 	u_long			m_uIdofMulti;
 	BOOL			m_bCertify;
 

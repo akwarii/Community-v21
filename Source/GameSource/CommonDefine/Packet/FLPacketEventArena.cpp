@@ -524,10 +524,10 @@ FLSnapshotEventArenaManageWindowNoti::FLSnapshotEventArenaManageWindowNoti() :
 
 bool	FLSnapshotEventArenaManageWindowNoti::BodySerialize( CAr& kAr )	const
 {
-	// 설정된 데이터
-	kAr << tGameInfo;		// 게임 설정 정보
+	// Configured data
+	kAr << tGameInfo;		// Game setting info
 
-	// 스펙
+	// Spec
 	{
 		BYTE byCount = 0;
 		ptrdiff_t nCountPos = kAr.ReserveSpace( sizeof( byCount ) );
@@ -615,7 +615,7 @@ FLSnapshotEventArenaManageGameInfoSyncNoti::FLSnapshotEventArenaManageGameInfoSy
 
 bool	FLSnapshotEventArenaManageGameInfoSyncNoti::BodySerialize( CAr& kAr )	const
 {
-	kAr << tGameInfo;		// 게임 설정 정보
+	kAr << tGameInfo;		// Game setting info
 	return true;
 }
 

@@ -12,8 +12,8 @@ int				g_nMaxTri = 0;
 static BOOL		g_bShowMsgBox	= TRUE;
 LARGE_INTEGER	g_llFreq;
 DWORD			g_next;
-char			g_szWorkDir[256];		// 워킹폴더
-char			g_szExeDir[256];		// 실행파일 경로
+char			g_szWorkDir[256];		// Working folder
+char			g_szExeDir[256];		// Executable path
 OSTYPE			g_osVersion = WINDOWS_UNKNOWN;
 
 static BOOL		g_b2ndPassWord = FALSE;
@@ -44,16 +44,16 @@ void	xSRand( DWORD seed )
 void	GetFileName( LPCTSTR szSrc, LPTSTR szFileName, size_t cchFileName )
 {
 	int	len, i;
-	// 파일명만 추출.
-	i	= len	= strlen( szSrc );		// 풀네임 길이 읽음
+	// Extract only the file name.
+	i	= len	= strlen( szSrc );		// Read the full name length
 	while( i-- )
-	{	// 스트링 뒤에서 부터 훑으며 \가 나오는곳을 찾는다.
+	{	// Scan the string from the end to find where \ appears.
 		if( szSrc[i] == '\\' )
 		{
-			FLStrcpy( szFileName, cchFileName, szSrc + i + 1 );	// \가 나온 다음 칸부터 파일명으로 씀
+			FLStrcpy( szFileName, cchFileName, szSrc + i + 1 );	// Use from the cell after \ as the file name
 			break;
 		}
-		if( i == 0 )		// 끝까지 검색했는데도 \가 나오지 않았으면 그대로 씀
+		if( i == 0 )		// If \ did not appear even after searching to the end, use it as is
 			FLStrcpy( szFileName, cchFileName, szSrc );
 	}
 }
@@ -61,10 +61,10 @@ void	GetFileName( LPCTSTR szSrc, LPTSTR szFileName, size_t cchFileName )
 void	GetFileTitle( LPCTSTR szSrc, LPTSTR szFileTitle, size_t cchFileTitle )
 {
 	int		len, i;
-	GetFileName( szSrc, szFileTitle, cchFileTitle );		// 패스 분리
+	GetFileName( szSrc, szFileTitle, cchFileTitle );		// Separate the path
 
-	// 파일명 추출.
-	len	= strlen( szFileTitle );	// 풀네임 길이 읽음
+	// Extract the file name.
+	len	= strlen( szFileTitle );	// Read the full name length
 	for( i = 0; i < len; i ++ )
 	{
 		if( szFileTitle[i] == '.' )
@@ -77,13 +77,13 @@ void	GetFileTitle( LPCTSTR szSrc, LPTSTR szFileTitle, size_t cchFileTitle )
 void	GetFileExt( LPCTSTR szSrc, LPTSTR szFileExt, size_t cchFileExt )
 {
 	int		len, i;
-	len	= strlen( szSrc );		// 풀네임 길이 읽음
+	len	= strlen( szSrc );		// Read the full name length
 	i	= len;
 	while( i-- )
-	{	// 스트링 뒤에서 부터 훑으며 .이 나오는곳을 찾는다.
+	{	// Scan the string from the end to find where . appears.
 		if( szSrc[i] == '.' )
 		{
-			FLStrcpy( szFileExt, cchFileExt, szSrc + i + 1 );	// .가 나온 다음 칸부터 확장자로 씀
+			FLStrcpy( szFileExt, cchFileExt, szSrc + i + 1 );	// Use from the cell after . as the extension
 			break;
 		}
 	}
@@ -91,19 +91,19 @@ void	GetFileExt( LPCTSTR szSrc, LPTSTR szFileExt, size_t cchFileExt )
 
 void	GetFilePath( LPCTSTR szSrc, LPTSTR szFilePath, size_t cchFilePath )
 {
-	int len	= strlen( szSrc );	// 풀네임 길이구함
-	// 마지막 \찾음
+	int len	= strlen( szSrc );	// Get the full name length
+	// Found the last \ (backslash)
 	int i = len-1;
 	for( ; i >= 0; i -- )
 	{
 		if( szSrc[i] == '\\' )
 			break;
 	}
-	FLStrncpy( szFilePath, cchFilePath, szSrc, i+1 );		// 패스 부분만 카피
+	FLStrncpy( szFilePath, cchFilePath, szSrc, i+1 );		// Copy only the path part
 }
 
 
-//CPU 정보를 나타낸다.
+//Display CPU information.
 #ifdef __CLIENT
 static	char	_szTempBuff[256];
 LPCTSTR GetCPUInfo( void ) 

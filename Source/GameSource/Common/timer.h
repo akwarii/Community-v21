@@ -37,7 +37,7 @@ public:
 	void	operator()( double val );
 };
 
-#define SKIPPING_PARAM 6 // 2이상 부터 설정되며, 높을 수록 부드러운 스키핑이된다.
+#define SKIPPING_PARAM 6 // Set from 2 and up; the higher it is, the smoother the skipping.
 class CSkipTimer : public CTimer
 { 
 protected:
@@ -83,8 +83,8 @@ public:
 	void SetFixed( BOOL bFixed ) { m_bFixed = bFixed; }
 	BOOL IsFixed( ) { return m_bFixed; }
 
-	int GetSunPercent(); // 해가 뜨는 상황을 퍼센트로. 100에 가까우면 만땅, 0에 가까우면 나타나는 중임
-	int GetMoonPercent(); // 달 혹은 별이 뜨는 상황을 퍼센트로. 100에 가까우면 만땅, 0에 가까우면 나타나는 중임
+	int GetSunPercent(); // Sunrise progress as a percentage. Near 100 means full, near 0 means just starting to appear
+	int GetMoonPercent(); // Moon or star rising progress as a percentage. Near 100 means full, near 0 means just starting to appear
 
 	void Compute();
 };
@@ -134,7 +134,7 @@ void	InitTimerThread( void );
 void	DestroyTimerThread( void );
 
 #define		FRAME_PER_SEC		60
-#define		MAX_SKIP_FRAME		4		// 배속?
+#define		MAX_SKIP_FRAME		4		// Speed multiplier?
 #define		SEC1				PROCESS_COUNT
 
 #ifdef __WORLDSERVER

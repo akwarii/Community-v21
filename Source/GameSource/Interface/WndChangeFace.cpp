@@ -7,8 +7,8 @@ extern CDPClient	g_DPlay;
 
 
 /****************************************************
-  WndId : APP_CHANGEFACE - 얼굴변경
-  CtrlId : WIDC_STATIC1 - 얼굴을 선택하세요. 총 2회 변경이 가능합니다.
+  WndId : APP_CHANGEFACE - Change Face
+  CtrlId : WIDC_STATIC1 - Select a face. You can change it a total of 2 times.
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
@@ -42,24 +42,24 @@ void CWndChangeFace::OnDraw( C2DRender* p2DRender )
 void CWndChangeFace::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGEFACE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -150,16 +150,16 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setup 
 	D3DVIEWPORT9 viewport;
 
-	// 월드 
+	// World 
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera 
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
@@ -168,7 +168,7 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 	
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
-	// 왼쪽 원본 모델 랜더링
+	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_STATIC1 );
 
@@ -211,7 +211,7 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering 
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
 		
@@ -242,11 +242,11 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 void CWndChangeSex::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	SAFE_DELETE( m_pModel );
 	
-	// 성전환이니깐 반대로 하자~
+	// This is a sex change, so do the opposite~
 	int nMover = (g_pPlayer->GetSex() == SEX_MALE ? OBJECT_INDEX( 12, MI_FEMALE ) : OBJECT_INDEX( 11, MI_MALE ));
 	m_pModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND2 );
@@ -263,17 +263,17 @@ void CWndChangeSex::OnInitialUpdate()
 
 	m_pModel->InitDeviceObjects( g_Neuz.GetDevice() );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndChangeSex::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGESEX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndChangeSex::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -353,10 +353,10 @@ BOOL CWndChangeSex::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-  WndId : APP_ITEM_TRANSY - 아이템 트랜지(ITM)
+  WndId : APP_ITEM_TRANSY - Item Transy(ITM)
   CtrlId : WIDC_STATIC1 - 
-  CtrlId : WIDC_STATIC2 - 아이템 트랜지(ITM)
-  CtrlId : WIDC_STATIC3 - 아이템 : 
+  CtrlId : WIDC_STATIC2 - Item Transy(ITM)
+  CtrlId : WIDC_STATIC3 - Item : 
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
@@ -433,19 +433,19 @@ void CWndItemTransy::OnDraw( C2DRender* p2DRender )
 void CWndItemTransy::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndItemTransy::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ITEM_TRANSY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndItemTransy::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -503,11 +503,11 @@ BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame = pShortcut->m_pFromWnd->GetFrameWnd();
 	
-	// 인벤토리에서 온것인지 검사
+	// Check whether it came from the inventory
 	if( !(pShortcut->m_dwShortcut == SHORTCUT_ITEM) && !(pWndFrame->GetWndId() == APP_INVENTORY) )
 		return FALSE;
 
-	// 장착되어있는지 검사
+	// Check whether it is equipped
 	if( g_pPlayer->m_Inventory.IsEquip( pShortcut->m_dwId ) )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor(TID_GAME_EQUIPPUT) );
@@ -525,7 +525,7 @@ BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( PtInRect( &m_Rect[0], point ) )
 	{
 		PT_ITEM_SPEC pItemPropChange = NULL;
-		// 성별이 있는 아이템 인지 검사
+		// Check whether it is an item with a gender
 		PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 		
 		pItemPropChange = g_pPlayer->GetTransyItem( pItemProp );

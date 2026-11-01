@@ -65,7 +65,7 @@ void CRainbowRaceDBCtrl::LoadRainbowRace( DPID dpId )
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// m_nTimes 정보 가져오기.. 없으면 0
+	// Get m_nTimes info.. 0 if none
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'S1', '%02d', 0, '0000000', 0", g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -78,7 +78,7 @@ void CRainbowRaceDBCtrl::LoadRainbowRace( DPID dpId )
 		return;
 	}
 
-	// 신청자 목록
+	// Applicant list
 	std::vector<DWORD> vec_dwNowPlayerId;
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'S2', '%02d', %d, '0000000', 0", g_appInfo.dwSys, m_nTimes );
 	if( pQuery->Exec( szQuery ) == FALSE )
@@ -87,12 +87,12 @@ void CRainbowRaceDBCtrl::LoadRainbowRace( DPID dpId )
 	while( pQuery->Fetch() )
 		vec_dwNowPlayerId.push_back( static_cast<DWORD>( pQuery->GetInt( "m_idPlayer" ) ) );
 	
-	if( vec_dwNowPlayerId.empty() == true ) 		// 현재 신청자가 없으면 다음 회 진행...
+	if( vec_dwNowPlayerId.empty() == true ) 		// If there are currently no applicants, proceed to the next round...
 		m_nTimes++;
 
-	// 이전 대회 랭킹
+	// Previous tournament ranking
 	std::vector<DWORD> vec_dwPrevRanking;
-	if( m_nTimes > 1 )	// 현재가 2회 이상일때만..( 1회 이상 진행했을 경우 )
+	if( m_nTimes > 1 )	// Only when the current round is 2 or more.. ( if it has run 1 or more times )
 	{
 		FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'S3', '%02d', %d, '0000000', 0", g_appInfo.dwSys, m_nTimes );
 		if( pQuery->Exec( szQuery ) == FALSE )
@@ -110,7 +110,7 @@ void CRainbowRaceDBCtrl::Application( DWORD dwPlayerId )
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 등록한 신청자를 DB에 저장한다.
+	// Save the registered applicants to the DB.
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'I1', '%02d', %d, '%07d', 0", g_appInfo.dwSys, m_nTimes, dwPlayerId );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -121,7 +121,7 @@ void CRainbowRaceDBCtrl::FailedUser( DWORD dwPlayerId )
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 레인보우레이스 시작시 접속안한 유저 실패처리
+	// Treat users who were not connected at Rainbow Race start as failed
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'U3', '%02d', %d, '%07d', 0", g_appInfo.dwSys, m_nTimes, dwPlayerId );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -133,7 +133,7 @@ void CRainbowRaceDBCtrl::UpdateRanking( DWORD dwPlayerId, int nRanking )
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 완주한 유저를 랭킹 예약한다.
+	// Reserve ranking for users who finished the race.
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'U1', '%02d', %d, '%07d', %d", g_appInfo.dwSys, m_nTimes, dwPlayerId, nRanking );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -144,7 +144,7 @@ void CRainbowRaceDBCtrl::UpdateWinnersLosers()
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 랭킹예약자와 완주실패자를 저장한다.
+	// Save the ranking reservations and the users who failed to finish.
 	FLSPrintf( szQuery, _countof( szQuery ), "RAINBOWRACE_STR 'U2', '%02d', %d, '0000000', 0", g_appInfo.dwSys, m_nTimes );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }

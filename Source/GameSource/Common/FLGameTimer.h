@@ -55,7 +55,7 @@
 //inline static	FLGameTimer &		GAME_TIMER()		{		return FLGameTimer::GetInstance();	}
 
 
-//neodeath comment :  template으로 하는게 나을려나
+//neodeath comment :  would a template be better
 //class FLGameTimerCommon
 //{
 //public:
@@ -110,7 +110,7 @@
 //	FLTm					ToRealTime( const FLGameTime & gameTime );
 //
 //private:
-//	__time64_t				m_tStart;					// ToRealTime 용		OnlyServer;
+//\t__time64_t\t\t\t\tm_tStart;\t\t\t\t\t// For ToRealTime\t\tOnlyServer;
 //};
 //
 //inline static	FLGameTimer_Server &		GAME_TIMER()		{		return FLGameTimer_Server::GetInstance();	}
@@ -133,7 +133,7 @@
 class FLGameTimerCommon //: public FLSingleton< FLGameTimerCommon >
 {
 public:
-	enum					{ TIME_SPEED_MULTIPLE	= 6,		};				//6배속 시간
+	enum					{ TIME_SPEED_MULTIPLE	= 6,		};				//6x speed time
 
 	struct FLGameTime
 	{
@@ -181,8 +181,8 @@ protected:
 protected:
 	//WORD					m_wMultiple;
 
-	FLTm					m_tmStart;					// ToRealTime 용	// 리얼 시간 진행 계산용.
-	FLGameTime				m_StartGameTime;			// ToRealTime 용	// 게임 시간 진행 계산용.
+	FLTm					m_tmStart;					// For ToRealTime\t// For real time progress calculation.
+	FLGameTime				m_StartGameTime;			// For ToRealTime\t// For game time progress calculation.
 	DWORD					m_dwStartTick;
 };
 

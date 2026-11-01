@@ -14,15 +14,15 @@
 // Maker      : Vampyre
 // Date       : 
 // Remarks    :
-//   장치 독립적인 비트맵 클레스 
+//   Device-independent bitmap class
 //
 class CDibBitmap : public CBitmap
 {
 protected:
 	BITMAPINFOHEADER m_infoHeader;
-	LPBYTE m_pData; // 메모리 포인터 
-	int m_nWidth ; // 비트맵 사이즈는 정렬 방식에 따라서 4의 배수로 세팅된다. 
-	int m_nHeight; // 비트맵 사이즈는 정렬 방식에 따라서 4의 배수로 세팅된다. 
+	LPBYTE m_pData; // Memory pointer
+	int m_nWidth ; // The bitmap size is set to a multiple of 4 depending on the alignment method.
+	int m_nHeight; // The bitmap size is set to a multiple of 4 depending on the alignment method.
 
 public:
 	CDibBitmap() { m_pData = 0; }
@@ -30,10 +30,10 @@ public:
 	void   CreateDIBSection(CDC* pDC, CDibPalette* pPal,int nWidth,int nHeight,WORD nBitCount = 8);
 	CSize  GetSize      () { return CSize(m_infoHeader.biWidth,-m_infoHeader.biHeight); }
 	LPBYTE GetData      () { return m_pData; }
-	int    GetWidth     () { return m_infoHeader.biWidth      ; } // 4배수의 진짜 이미지 사이즈 
-	int    GetHeight    () { return abs(m_infoHeader.biHeight); } // 진짜 이미지 사이즈 
-	int    GetPgWidth   () { return m_nWidth ; } // 실제 입력한 사이즈 
-	int    GetPgHeight  () { return m_nHeight; } // 실제 입력한 사이즈 
+	int    GetWidth     () { return m_infoHeader.biWidth      ; } // Real image size rounded to a multiple of 4
+	int    GetHeight    () { return abs(m_infoHeader.biHeight); } // Real image size
+	int    GetPgWidth   () { return m_nWidth ; } // Size actually entered
+	int    GetPgHeight  () { return m_nHeight; } // Size actually entered
 	WORD   GetBitCount  () { return m_infoHeader.biBitCount; }
 virtual	BOOL Load(LPCSTR lpszFileName) { return TRUE; }
 virtual void CreateDib(CDC* pDc,CDibPalette* pPal) { };

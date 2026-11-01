@@ -99,7 +99,7 @@ bool FLMapGrid::enterCollision(CObj* pObj, const D3DXVECTOR3& vPixelPos)
 
 	const FLTilePos kPos = getPos(vPixelPos);
 
-	// 엔터되는 타일 리브되는 타일
+	// Tile being entered, tile being left
 	if (validPos(kPos) == false)
 	{
 		DEBUG_BREAK;
@@ -130,7 +130,7 @@ bool FLMapGrid::leaveCollision(CObj* pObj, const D3DXVECTOR3& vPixelPos)
 
 	const FLTilePos kPos = getPos(vPixelPos);
 
-	// 엔터되는 타일 리브되는 타일
+	// Tile being entered, tile being left
 	if (validPos(kPos) == false)
 	{
 		DEBUG_BREAK;
@@ -294,7 +294,7 @@ bool FLMapGrid::tryMoveCollision(CObj* pObj, const D3DXVECTOR3& vOldPixelPos, co
 
 
 
-	//@@@@@@@@@@@@@@@ 나중에 최적화 하도록 하자
+	//@@@@@@@@@@@@@@@ Let's optimize this later
 	//LeaveCollision( pObj, vOldPixelPos );
 	//EnterCollision( pObj, vPixelPos );
 	return true;
@@ -313,7 +313,7 @@ bool FLMapGrid::enterSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 
 	const FLTilePos kPos = getPos(vPixelPos);
 
-	// 엔터되는 타일 리브되는 타일
+	// Tile being entered, tile being left
 	if (validPos(kPos) == false)
 	{
 		DEBUG_BREAK;
@@ -352,7 +352,7 @@ bool FLMapGrid::leaveSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 
 	const FLTilePos kPos = getPos(vPixelPos);
 
-	// 엔터되는 타일 리브되는 타일
+	// Tile being entered, tile being left
 
 	if (validPos(kPos) == false)
 	{
@@ -660,7 +660,7 @@ void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)
 			}
 
 
-			//내가 Player라면		// 주변 정보를 보냄
+			//If I am a Player\t\t// Send surrounding info
 			if (bSrcPlayer == true)
 			{
 				static_cast<FLWSUser*>(pSrcCtrl)->AddAddObj(pDestCtrl);
@@ -668,7 +668,7 @@ void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)
 					++static_cast<CMover*>(pDestCtrl)->m_nNearPCCount;
 			}
 
-			//상대방이 Player라면
+			//If the other party is a Player
 			const bool bDestPlayer = (pDestCtrl->GetType() == OT_MOVER && static_cast<CMover*>(pDestCtrl)->IsPlayer() == TRUE);
 			if (bDestPlayer == true)
 			{
@@ -709,7 +709,7 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 				continue;
 			}
 
-			//내가 Player라면		// 주변 정보를 보냄
+			//If I am a Player\t\t// Send surrounding info
 			if (bSrcPlayer == true)
 			{
 				static_cast<FLWSUser*>(pSrcCtrl)->AddRemoveObj(pDestCtrl->GetId());
@@ -717,7 +717,7 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 					--static_cast<CMover*>(pDestCtrl)->m_nNearPCCount;
 			}
 
-			//상대방이 Player라면
+			//If the other party is a Player
 			const bool bDestPlayer = (pDestCtrl->GetType() == OT_MOVER && static_cast<CMover*>(pDestCtrl)->IsPlayer() == TRUE);
 			if (bDestPlayer == true)
 			{
@@ -730,12 +730,12 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 			//{
 			//	CMover * pSrcMover		= static_cast< CMover * >( pSrcCtrl );
 			//	if( pSrcMover->IsPlayer() == TRUE )
-			//		static_cast< FLWSUser * >( pSrcMover )->AddRemoveObj( pDestCtrl->GetId() );							//남의 정보를 얻음
+			//\t\tstatic_cast< FLWSUser * >( pSrcMover )->AddRemoveObj( pDestCtrl->GetId() );\t\t\t\t\t\t\t//Get others' info
 
 			//	if( pDestCtrl->GetType() == OT_MOVER ) 
 			//	{
 			//		CMover * pDestMover	= static_cast< CMover * >( pDestCtrl );
-			//		if( pDestMover->IsPlayer() == TRUE )		// 내정보를 보내줌
+			//\t\tif( pDestMover->IsPlayer() == TRUE )\t\t// Send my info
 			//		{
 			//			static_cast< FLWSUser * >( pDestMover )->AddRemoveObj( pSrcCtrl->GetId() );
 			//			--pSrcMover->m_nNearPCCount;

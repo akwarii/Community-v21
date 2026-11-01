@@ -88,7 +88,7 @@ void	FLEventArenaHelper::ClearInven( FLWSUser* pUser )
 {
 	if( IsValidObj( pUser ) )
 	{
-		// 장착 아이템과 팻인벤토리를 제외하고 모든 아이템 삭제
+		// Delete all items except equipped items and the pet inventory
 		DWORD dwSize = pUser->m_Inventory.GetMax();
 		for( DWORD i = 0 ; i < dwSize; ++i )
 		{
@@ -106,10 +106,10 @@ void	FLEventArenaHelper::ClearInven( FLWSUser* pUser )
 			}
 		}
 
-		// 포켓 삭제
+		// Delete pocket
 		pUser->m_Pocket.RemoveAllItem();
 
-		// 비행체 아이템 삭제
+		// Delete flying vehicle items
 		FLItemElem* pFlyItem = pUser->GetEquipItem( PARTS_RIDE );
 		if( pFlyItem )
 		{
@@ -210,7 +210,7 @@ void	FLEventArenaHelper::BroadCastChat( const std::vector< DWORD >& vecWorldIDs,
 {
 	TCHAR szBuffer[1024] = _T( "" );
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO think more about whether it is okay to split and send to the user
 	va_list args;
 	va_start( args, pszChat );
 	int nBuf = FLVSPrintf( szBuffer, _countof( szBuffer ), pszChat, args );
@@ -236,7 +236,7 @@ void	FLEventArenaHelper::BroadCastNotice( const std::vector< DWORD >& vecWorldID
 {
 	TCHAR szBuffer[1024] = _T( "" );
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO think more about whether it is okay to split and send to the user
 	va_list args;
 	va_start( args, pszNotice );
 	int nBuf = FLVSPrintf( szBuffer, _countof( szBuffer ), pszNotice, args );

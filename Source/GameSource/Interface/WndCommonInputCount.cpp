@@ -4,7 +4,7 @@
 #include "WndCommonInputCount.h"
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndCommonInputCount::CWndCommonInputCount()
 :	m_pWndEditCount( NULL )
@@ -15,7 +15,7 @@ CWndCommonInputCount::CWndCommonInputCount()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndCommonInputCount::~CWndCommonInputCount()
 {
@@ -23,10 +23,10 @@ CWndCommonInputCount::~CWndCommonInputCount()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
-// 설명		: 돈 교환창을 베이스로 쓴다. 새로 UI를 만들기에 리소스 낭비 및 기존에 이렇게 쓰고 있더라... (ㅠ_ ㅠ)a
+// Description		: Uses the money exchange window as a base. Making a new UI would waste resources, and it was already being done this way... (T_T)a
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
@@ -36,8 +36,8 @@ BOOL CWndCommonInputCount::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommonInputCount::OnInitialUpdate() 
@@ -60,9 +60,9 @@ void CWndCommonInputCount::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 유효한 단축 아이콘 정보인가 ?
-// param	: 선택 아이템 정보
-// return	: 예 / 아니요
+// Is this valid shortcut icon info ?
+// param	: selected item info
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndCommonInputCount::IsValidShortCutInfo()
 {
@@ -81,8 +81,8 @@ bool CWndCommonInputCount::IsValidShortCutInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리 ( 은행으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Handling ( came from the bank )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::ProcessPrivateBank()
@@ -99,7 +99,7 @@ BOOL CWndCommonInputCount::ProcessPrivateBank()
 	CString strCount( m_pWndEditCount->GetString() );
 	m_nCount = _ttoi( strCount );
 
-	if( m_stShortcut.m_dwData == 0 ) // 돈
+	if( m_stShortcut.m_dwData == 0 ) // Money
 	{
 		if( m_nCount > static_cast<int>( g_pPlayer->m_dwGoldBank[m_bySlot] ) ) 
 			m_nCount = g_pPlayer->m_dwGoldBank[m_bySlot];
@@ -125,8 +125,8 @@ BOOL CWndCommonInputCount::ProcessPrivateBank()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리 ( 길드 은행으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Handling ( came from the guild bank )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::ProcessGuildBank()
@@ -143,7 +143,7 @@ BOOL CWndCommonInputCount::ProcessGuildBank()
 	CString strCount( m_pWndEditCount->GetString() );
 	m_nCount = _ttoi( strCount );
 
-	if( m_stShortcut.m_dwData == 0 ) // 돈
+	if( m_stShortcut.m_dwData == 0 ) // Money
 	{
 		if( m_nCount > static_cast<int>( g_pPlayer->GetGuild()->m_nGoldGuild ) )
 			m_nCount = g_pPlayer->GetGuild()->m_nGoldGuild;
@@ -169,8 +169,8 @@ BOOL CWndCommonInputCount::ProcessGuildBank()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리 ( 휴대 가방으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Handling ( came from the portable bag )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::ProcessMobileBag()
@@ -187,7 +187,7 @@ BOOL CWndCommonInputCount::ProcessMobileBag()
 	CString strCount( m_pWndEditCount->GetString() );
 	m_nCount = _ttoi( strCount );
 
-	if( m_stShortcut.m_dwData == 0 ) // 돈
+	if( m_stShortcut.m_dwData == 0 ) // Money
 		return FALSE;
 
 	FLItemBase* pItemBase( g_pPlayer->GetGuild()->m_GuildBank.GetAtId( m_stShortcut.m_dwId ) );
@@ -205,8 +205,8 @@ BOOL CWndCommonInputCount::ProcessMobileBag()
 
 
 //---------------------------------------------------------------------------------------------
-// 메시지 처리 ( 은행으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Message handling ( came from the bank )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
@@ -223,12 +223,12 @@ bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
 	if( APP_INVENTORY_ITEM != m_pParentWnd->GetWndId() )
 		return false;
 
-	if( m_stShortcut.m_dwData == 0 )	// 돈
+	if( m_stShortcut.m_dwData == 0 )	// Money
 	{
 		if( m_nCount > 0 )
 			g_DPlay.SendGetGoldBank( m_bySlot, m_nCount );
 	}
-	else								// 아이템
+	else								// Item
 	{
 		if( ITYPE_ITEM != m_stShortcut.m_dwType )
 			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 단축 아이템 정보에 아이템 타입 정보가 유효하지 않습니다.") );
@@ -241,8 +241,8 @@ bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
 
 
 //---------------------------------------------------------------------------------------------
-// 메시지 처리 ( 길드 은행으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Message handling ( came from the guild bank )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 bool CWndCommonInputCount::ProcessChildNotifyFromGuildBank()
@@ -256,12 +256,12 @@ bool CWndCommonInputCount::ProcessChildNotifyFromGuildBank()
 	if( APP_INVENTORY_ITEM != m_pParentWnd->GetWndId() )
 		return false;
 
-	if( m_stShortcut.m_dwData == 0 )	// 돈
+	if( m_stShortcut.m_dwData == 0 )	// Money
 	{
 		if( m_nCount > 0 )
 			g_DPlay.SendGetItemGuildBank( static_cast<BYTE>( m_stShortcut.m_dwId ), m_nCount, NULL );
 	}
-	else								// 아이템
+	else								// Item
 	{
 		if( ITYPE_ITEM != m_stShortcut.m_dwType )
 			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 단축 아이템 정보에 아이템 타입 정보가 유효하지 않습니다.") );
@@ -274,8 +274,8 @@ bool CWndCommonInputCount::ProcessChildNotifyFromGuildBank()
 
 
 //---------------------------------------------------------------------------------------------
-// 메시지 처리 ( 휴대 가방으로 부터 왔음 )
-// param	: 메시지, 아이디, 결과
+// Message handling ( came from the portable bag )
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 bool CWndCommonInputCount::ProcessChildNotifyFromMobileBag()
@@ -302,8 +302,8 @@ bool CWndCommonInputCount::ProcessChildNotifyFromMobileBag()
 
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passed from child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
@@ -342,9 +342,9 @@ BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 
 //---------------------------------------------------------------------------------------------
-// 출력 할 정보 설정하기
+// Set the info to output
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 void CWndCommonInputCount::SetInputCountInfo( const SHORTCUT* const pShortcut, const BYTE bySlot /*= 0*/ )
 {
@@ -353,7 +353,7 @@ void CWndCommonInputCount::SetInputCountInfo( const SHORTCUT* const pShortcut, c
 	m_stShortcut	= (*pShortcut);
 	m_bySlot		= bySlot;
 
-	if( m_stShortcut.m_dwData == 0 ) // 돈
+	if( m_stShortcut.m_dwData == 0 ) // Money
 	{
 		SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
 

@@ -23,7 +23,7 @@ void CFLWndCancellation::OnInitialUpdate()
 	
 	m_rcSlot = pWndSlotItem->GetWndRect();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -40,7 +40,7 @@ void CFLWndCancellation::OnInitialUpdate()
 
 BOOL CFLWndCancellation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CANCELLATION, 0, CPoint( 0, 0 ), pWndParent );
 } 
 void CFLWndCancellation::ItemClear()
@@ -61,12 +61,12 @@ void CFLWndCancellation::ReceivedPacket(PT_PACKET_RESET_BIND  ptBind)
 		FLItemElem*  pItem = g_pPlayer->m_Inventory.GetAtId(ptBind->dwDestObjid);
 		if(pItem->GetProp()->dwParts == NULL_ID)
 		{
-			//사용시 귀속
+			//Bound on use
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_USE) ) );		
 		}
 		else
 		{
-			//착용시귀속
+			//Bound on equip
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_EQUIP) ) );		
 		}
 		CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BT_CLEAR );
@@ -114,7 +114,7 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		AfxMessageBox( "No inventory item" );
@@ -139,7 +139,7 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		{
 			if( m_pSlotItem->IsOwnState() )
 			{
-				//귀속상태이면
+				//If in bound state
 				CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BT_CLEAR );
 				if( pBtn )
 					pBtn->EnableWindow( TRUE );
@@ -148,14 +148,14 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}	
 			else
 			{
-				//현재 귀속상태가 아님
+				//Currently not in bound state
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR1) ) );	
 			}
 		}
 	}
 	else
 	{
-		//slot에 이미 아이템이 있음
+		//An item is already in the slot
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR3) ) );	
 	}
 

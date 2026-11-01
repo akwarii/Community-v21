@@ -7,7 +7,7 @@
 	file ext:	h
 	author:		Kim, pan-young
 	
-	purpose:	데이타 베이스 처리 클래스
+	purpose:	Database processing class
 *********************************************************************/
 
 #ifndef _DB_MANAGER_H_
@@ -170,9 +170,9 @@ enum QUERYMODE
 	, QM_QUERY_COUPON_NUMBER
 
 
-	, QM_QUERY_SERIALNUMBER		// 시리얼넘버 얻기
+	, QM_QUERY_SERIALNUMBER		// Get serial number
 
-	// 협동 기부
+	// Cooperative donation
 	//, QM_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED
 	, QM_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE
 	, QM_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED
@@ -180,14 +180,14 @@ enum QUERYMODE
 //	, QM_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM
 	, QM_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO
 
-	// 협동 기부
+	// Cooperative donation
 	//, QM_REWARD_ITEM
 	, QM_RECORD_DUNGEON_BEST_COMPLETE_TIME
 	, QM_RECORD_GET_DUNGEON_RANKING
 
-	, QM_TELEPORT_MAP_ADD_POINT			// 텔레포트맵 등록 지점 추가
-	, QM_TELEPORT_MAP_CHG_POINT_NAME	// 텔레포트맵 등록 지점 이름 변경
-	, QM_TELEPORT_MAP_DEL_POINT			// 텔레포트맵 등록 지점 삭제
+	, QM_TELEPORT_MAP_ADD_POINT			// Add teleport map registration point
+	, QM_TELEPORT_MAP_CHG_POINT_NAME	// Rename teleport map registration point
+	, QM_TELEPORT_MAP_DEL_POINT			// Delete teleport map registration point
 
 
 	//, QM_CONSIGNMENT_SALE_GET_REGISTED_COUNT
@@ -232,10 +232,10 @@ typedef struct tagDB_OVERLAPPED_PLUS
 {
 	OVERLAPPED	Overlapped;
 	int		nQueryMode;
-	//	mulcom	BEGIN100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+	//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	BYTE*	lpBuf;
 	//BYTE	lpBuf[CAr::nGrowSize * 2];
-	//	mulcom	END100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+	//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	u_long	uBufSize;
 	ACCOUNT_INFO	AccountInfo;
 	DPID	dpid;
@@ -244,16 +244,16 @@ typedef struct tagDB_OVERLAPPED_PLUS
 	DWORD	dwAuthKey;
 	tagDB_OVERLAPPED_PLUS()
 	{
-		//	mulcom	BEGIN100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+		//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		lpBuf	= NULL;
 		//mem_set( lpBuf, 0, sizeof(lpBuf) );
-		//	mulcom	END100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+		//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		
 		uBufSize = 0;
 	}
 }	DB_OVERLAPPED_PLUS,	*LPDB_OVERLAPPED_PLUS;
 
-// 길드쿼리문장을 만든다.
+// Build the guild query statement.
 struct GUILD_QUERYINFO
 {
 	LPCTSTR	pszType;
@@ -293,7 +293,7 @@ struct GUILD_QUERYINFO
 	};
 };
 
-// 길드 투표 쿼리문장을 만든다.
+// Build the guild vote query statement.
 struct VOTE_QUERYINFO
 {
 	LPCTSTR		pszType;
@@ -318,23 +318,23 @@ struct VOTE_QUERYINFO
 	};
 }; 
 
-// 길드 Log 쿼리문장을 만든다.
+// Build the guild log query statement.
 struct GUILDLOG_QUERYINFO
 {
-	LPCTSTR		pszType;			// 로그 타입
-	u_long		idGuild;			// 길드 아이디
-	u_long		idPlayer;			// 당한자
-	u_long		idDoPlayer;			// 시킨자
-	int			nGuildGold;			// 길드 골드
-	int			nGuildPxp;			// 길드 Pxp
-	int			nGuildLv;			// 길드 레벨
-	int			nLevel;				// 당한자 레벨
-	int 		nItem;				// 아이템 아이디 / 거래 페냐량
-	int			nAbilityOption;		// 아이템 옵션
-	int			nItem_count;		// 거래 갯수
-	SERIALNUMBER	iUniqueNo;			// 유니크 넘버
-	LPCTSTR		pszTime;			// 시각
-	LPCTSTR		pszGuildBank;		// 길드 뱅크
+	LPCTSTR		pszType;			// Log type
+	u_long		idGuild;			// Guild ID
+	u_long		idPlayer;			// Target (victim)
+	u_long		idDoPlayer;			// Instigator
+	int			nGuildGold;			// Guild gold
+	int			nGuildPxp;			// Guild Pxp
+	int			nGuildLv;			// Guild level
+	int			nLevel;				// Target level
+	int 		nItem;				// Item ID / trade Penya amount
+	int			nAbilityOption;		// Item option
+	int			nItem_count;		// Trade count
+	SERIALNUMBER	iUniqueNo;			// Unique number
+	LPCTSTR		pszTime;			// Time
+	LPCTSTR		pszGuildBank;		// Guild bank
 	LPCTSTR		pszState;
 	
 	GUILDLOG_QUERYINFO(LPCTSTR pszQueryType)
@@ -439,7 +439,7 @@ struct WAR_QUERYINFO
 // WANTED_QUERYINFO
 ///////////////////////////////////////////////////////////////////////
 
-// 길드 투표 쿼리문장을 만든다.
+// Build the guild vote query statement.
 struct WANTED_QUERYINFO
 {
 	LPCTSTR		pszType;
@@ -1463,17 +1463,17 @@ private:
 	};
 	struct __GCRESULTVALUEGUILD
 	{
-		int	nCombatID;			// 길드대전 아이디
-		u_long uidGuild;		// 길드 아이디
-		__int64 nReturnCombatFee;	// 돌려받을 참여금
-		__int64 nReward;				// 보상금
+		int	nCombatID;			// Guild war ID
+		u_long uidGuild;		// Guild ID
+		__int64 nReturnCombatFee;	// Entry fee to be returned
+		__int64 nReward;				// Reward money
 	};
 	struct __GCRESULTVALUEPLAYER
 	{
-		int nCombatID;			// 길드대전 아이디
-		u_long uidGuild;		// 길드 아이디
-		u_long uidPlayer;		// 플레이어 아이디
-		__int64 nReward;			// 보상금
+		int nCombatID;			// Guild war ID
+		u_long uidGuild;		// Guild ID
+		u_long uidPlayer;		// Player ID
+		__int64 nReward;			// Reward money
 	};
 	struct __GCPLAYERPOINT
 	{
@@ -1503,11 +1503,11 @@ public:
 	CMclCritSec		m_AddRemoveLock;
 	ULONG2STRING	m_2PartyNamePtr;
 
-	//################# neodeath : 뭐에 쓰는 물건 ? 사용처가 없다.
+	//################# neodeath : What is this used for? It has no usage.
 	CMclCritSec		m_joinLock;
 	char			m_aszJoin[MAX_JOIN_SIZE][MAX_PLAYER];
 	int				m_nJoin;
-	//################# neodeath : 뭐에 쓰는 물건 ? 사용처가 없다.
+	//################# neodeath : What is this used for? It has no usage.
 
 
 	CMclCritSec		m_csMapSavePlayer;
@@ -1520,7 +1520,7 @@ public:
 	HANDLE			m_hIOCPUpdate;
 #endif
 
-	HANDLE			m_hIOCPGuild;			// 길드 업뎃용 
+	HANDLE			m_hIOCPGuild;			// For guild update 
 #ifdef __S1108_BACK_END_SYSTEM
 	HANDLE			m_hWorker;
 	HANDLE			m_hCloseWorker;
@@ -1535,8 +1535,8 @@ public:
 
 	FLMemPooler<DB_OVERLAPPED_PLUS>*	m_pDbIOData;
 
-	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// 길드대전 결과값
-	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// 길드대전 결과값
+	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// Guild war result value
+	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// Guild war result value
 	std::vector<__GCPLAYERPOINT> m_vecGCPlayerPoint;
 
 	std::vector<__GUILDCOMBATJOIN>	m_vecGuildCombat;	
@@ -1600,7 +1600,7 @@ public:
 						  DWORD dwBillingClass, LPCTSTR szPartyName, LPCTSTR szBankPass, 
 						  DWORD dwPlayTime, DWORD dwFlyTime, int nMaximumLevel, int nTags, TAG_ENTRY* tags,
 						  LPCTSTR szTimeGuild, const CTime & tmBirthDate );
-	void	Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );		//@@@@@@@@@ 안쓸꺼여
+	void	Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );		//@@@@@@@@@ Won't be used
 	static void	SelectTeleportMapPointList( CQuery* pQuery, DWORD dwPlayerID, LPDB_OVERLAPPED_PLUS pDbOverlappedPlus );
 
 	void	CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
@@ -1970,14 +1970,14 @@ private:
 	// mirchang_100723 give coupon item event
 	//////////////////////////////////////////////////////////////////////////
 
-	// 협동 기부
+	// Cooperative donation
 	void	ExecCooperativeContributions_Contribute( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	ExecCooperativeContributions_GetContributed( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	ExecCooperativeContributions_GetRanking( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	ExecCooperativeContributions_TryRewardItem( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	ExecCooperativeContributions_TryWriteItemRewardInfo( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
-	// 협동 기부
+	// Cooperative donation
 	void	ExecRecord_DungeonBestCompleteTime( CQuery* pQuery, CQuery * pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
@@ -2032,7 +2032,7 @@ private:
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//// 거래 중개
+	//// Trade brokerage
 	//
 	//void	ConsignmentSale_GetRegistedCount( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	//void	ConsignmentSale_Regist( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus ); 

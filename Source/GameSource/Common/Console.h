@@ -125,7 +125,7 @@ public:
 	int _nPasswordFigure[ 4 ];
 
 	//
-	BOOL _bRandomMoving;		//무작위 이동
+	BOOL _bRandomMoving;		//Random movement
 	BOOL _bTestToggle;
 	BOOL _bTestMTE;
 	float _fTestMTE;

@@ -40,7 +40,7 @@ INT APIENTRY RunDialog( LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo )
 
 	//CNpcScript obj;
 	//obj.m_pInfo = pInfo;
-	//obj.DoExec( szNpc, szKey );			//@@@@@@@@@@ 여기서 내가 만든 스크립트 호출.
+	//obj.DoExec( szNpc, szKey );  //@@@@@@@@@@ Call the script I made here.
 	//obj.m_pInfo = NULL;
 	
 	//CNpcScript::GetInstance().m_pInfo = pInfo;

@@ -36,27 +36,27 @@ public:
 
 private:
 	void InitializeAddPointInformation();
-	void SendPacket();// 텔레포트 이동을 요청함 
+	void SendPacket();// Request teleport move 
 	void Req_DelPoint();
 	void Req_DelAllPoint();
 
 private:
 	DWORD					m_dwItemObjID;
 	CTexture*				m_pTexTeleport_User;
-	CWndMenu				m_menuUsePosition;				//팝업메뉴 
-	int						m_nTelID;						// 텔레포트 인덱스 	
+	CWndMenu				m_menuUsePosition;				//Popup menu 
+	int						m_nTelID;						// Teleport index 	
 	int						m_nChangeId;
-	CRect					m_rectIconPT;					// 아이콘 좌표
+	CRect					m_rectIconPT;					// Icon coordinates
 	T_TELEPORTMAP_POINT		m_tUserPoint;
 	BOOL					m_bIsChangeName;
 	CString					m_strChangeName;
-	FLPacketTeleportMapToPointReq		m_kTeleporter;		//텔레포트 요청 
-	FLPacketTeleportMapAddMyPointReq	m_kAddMyPoint;		//유저 위치 등록 요청
-	FLPacketTeleportMapDelPointReq		m_kDelPoint;		//삭제요청
-	FLPacketTeleportMapDelAllPointReq	m_kDelAllPoint;		//모두 삭제 요청
-	FLPacketTeleportMapChgPointNameReq	m_kChangePointName;	//이름 수정 요청
+	FLPacketTeleportMapToPointReq		m_kTeleporter;		//Teleport request 
+	FLPacketTeleportMapAddMyPointReq	m_kAddMyPoint;		//User position registration request
+	FLPacketTeleportMapDelPointReq		m_kDelPoint;		//Delete request
+	FLPacketTeleportMapDelAllPointReq	m_kDelAllPoint;		//Delete all request
+	FLPacketTeleportMapChgPointNameReq	m_kChangePointName;	//Rename request
 
-	TeleportationIconInfo*				m_pTeleportIconInfo;	//띄울때 툴팁에 필요한 정보
+	TeleportationIconInfo*				m_pTeleportIconInfo;	//Info needed for the tooltip when displayed
 
 	std::vector< TeleportationIconInfo* >	m_vecTeleportationPositionRect_User;
 	std::vector< T_TELEPORTMAP_POINT >		m_vecUserPoints;

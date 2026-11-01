@@ -267,7 +267,7 @@ void	FLDumpLog::SystemInformationLog( FLTextFile* pFile, T_DUMP_PARAM* /*pParam*
 	FLDumpPrint( pFile, _T( "[System Information]\r\n" ) );
 
 	//////////////////////////////////////////////////////////////////////////
-	// windows 버전 정보
+	// windows version info
 	TCHAR szWinVersion[50] = { 0, };
 	TCHAR szBuild[50] = { 0, };
 	FLGetWinVersion( szWinVersion, _countof( szWinVersion ), szBuild, _countof( szBuild ) );
@@ -275,7 +275,7 @@ void	FLDumpLog::SystemInformationLog( FLTextFile* pFile, T_DUMP_PARAM* /*pParam*
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// cpu 정보
+	// cpu info
 	TCHAR szCpuString[MAX_PATH] = _T( "" );
 	HKEY hKey = NULL;
 	if( ::RegOpenKeyEx( HKEY_LOCAL_MACHINE, _T( "Hardware\\Description\\System\\CentralProcessor\\0" ), 0, KEY_READ, &hKey ) == ERROR_SUCCESS )
@@ -299,7 +299,7 @@ void	FLDumpLog::SystemInformationLog( FLTextFile* pFile, T_DUMP_PARAM* /*pParam*
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// 메모리 정보
+	// memory info
 	MEMORYSTATUSEX tMemoryInfo;
 	::memset( &tMemoryInfo, 0, sizeof( tMemoryInfo ) );
 	tMemoryInfo.dwLength = sizeof( tMemoryInfo );
@@ -346,7 +346,7 @@ void	FLDumpLog::ThreadsCallStackLog( FLTextFile* pFile, T_DUMP_PARAM* pParam )
 {
 	FLDumpPrint( pFile, _T( "[Threads Call Stack]\r\n" ) );
 
-	// Crash thread는 반드시 출력한다.
+	// The Crash thread must always be output.
 	FLDumpPrint( pFile, _T( "(Crash Thread(%u))\r\n" ), pParam->dwThreadID );
 	FLPrintThreadCallStack( pFile, pParam->pException, pParam->hProcess, pParam->hThread );
 	FLDumpPrint( pFile, _T( "\r\n" ) );

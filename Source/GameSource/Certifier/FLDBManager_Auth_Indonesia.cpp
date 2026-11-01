@@ -57,9 +57,9 @@ u_int __stdcall		IndonesiaAuthWorker( LPVOID pParam )
 	while( 1 )
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// 인증 패킷 처리
+		// Authentication packet processing
 		cIDNAuth.Process();
-		// 로그인 타임아웃 처리
+		// Login timeout processing
 		cAuthWait.TimeoutProcess( IndonesiaAuthTimeout, &cIDNAuth );
 
 		// 
@@ -131,7 +131,7 @@ void	CDbManager::CertifyAck_Indonesia( BYTE byResult, CQuery & query, LPDB_OVERL
 {
 	if( cAuthWait.Unregister( pov->AuthInfo.AccountInfo.szAccount, &pov->AuthInfo ) == false )
 	{
-		// 타임아웃되었다.
+		// Timed out.
 		if( byResult == IDN_AUTH_ERROR_OK )
 		{
 			cIDNAuth.SendLogoutNTY( pov->AuthInfo.AccountInfo.szAccount );
@@ -152,10 +152,10 @@ void	CDbManager::CertifyAck_Indonesia( BYTE byResult, CQuery & query, LPDB_OVERL
 
 			lError = ERROR_OK;
 			break;
-		case IDN_AUTH_ERROR_DUPLICATED_LOGIN:	// 다른 게임에 로그인 되어 있습니다. 5분후 다시 접속요망
+		case IDN_AUTH_ERROR_DUPLICATED_LOGIN:	// Logged in to another game. Please reconnect in 5 minutes
 			lError = ERROR_INDONESIA_AUTH_DUPLICATED_LOGIN;
 			break;
-		case IDN_AUTH_ERROR_ID_PASSWORD_WRONG:	// ID 혹은 Password가 잘못되었습니다.
+		case IDN_AUTH_ERROR_ID_PASSWORD_WRONG:	// ID or Password is incorrect.
 			lError = ERROR_INDONESIA_AUTH_ID_PASSWORD_WRONG;
 			break;
 		}
@@ -169,8 +169,8 @@ void	CDbManager::CertifyAck_Indonesia( BYTE byResult, CQuery & query, LPDB_OVERL
 
 void	CDbManager::CloseExistingConnection_Indonesia( CQuery & /*query*/, LPDB_OVERLAPPED_PLUS pov )
 {
-	// Flyff 자체 중복 로그인으로 인한 접속 종료.
-	// 인도네시아 인증 서버에서 온 중복 로그인 접속 종료.
+	// Connection closed due to Flyff's own duplicate login.
+	// Duplicate login connection closed, from the Indonesia authentication server.
 	g_dpAccountClient.SendCloseExistingConnection( pov->AuthInfo.AccountInfo.szAccount );
 }
 

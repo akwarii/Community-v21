@@ -10,8 +10,8 @@
 //extern	CDPClient	g_DPlay;
 
 
-// pc, npc의 분리 
-// m_nCost삭제 
+// separation of pc and npc 
+// m_nCost removed 
 
 CVTInfo::CVTInfo()
 {
@@ -28,7 +28,7 @@ void CVTInfo::Clear()
 }
 
 
-// 거래 상대방을 얻는다.
+// Get the trade counterpart.
 CMover* CVTInfo::GetOther() const
 {
 //	return m_pOther;
@@ -38,7 +38,7 @@ CMover* CVTInfo::GetOther() const
 	return prj.GetMover( m_objId );
 }
 
-// 거래 상대방을 정한다.
+// Set the trade counterpart.
 void CVTInfo::SetOther( CMover* pMover )
 {
 //	m_pOther = pMover;
@@ -101,7 +101,7 @@ void CVTInfo::TradeClear()
 		}
 	}
 #ifdef __WORLDSERVER	
-	// raiders.2006.11.28	인벤돈 = 인벤돈 + 내 거래창 돈
+	// raiders.2006.11.28	inventory gold = inventory gold + my trade window gold
 	int nGold = TradeGetGold();
 	if( nGold > 0 && m_pOwner )
 		m_pOwner->AddGold( nGold );
@@ -155,7 +155,7 @@ BOOL CVTInfo::TradeClearItem( BYTE byNth )
 		return FALSE;
 }
 
-//raiders.2006.11.28  계산과정 변경 ( 인벤돈 = 인벤돈 + 상대방 거래창 돈 )
+//raiders.2006.11.28  calculation changed ( inventory gold = inventory gold + counterpart trade window gold )
 BOOL CVTInfo::TradeConsent( CAr & ar )
 {
 	int nGold = 0;
@@ -194,12 +194,12 @@ BOOL CVTInfo::TradeConsent( CAr & ar )
 	CMover* pTrader	= GetOther();
 	if( pTrader != NULL )
 	{
-		pTrader->m_vtInfo.TradeSetGold( 0 );	// 원복 안되게 
+		pTrader->m_vtInfo.TradeSetGold( 0 );	// so it is not restored 
 		pTrader->m_vtInfo.TradeClear();
 	}
 
-	// step2. m_dwTradeGold를 clear
-	TradeSetGold( 0 );						// 원복 안되게 
+	// step2. clear m_dwTradeGold
+	TradeSetGold( 0 );						// so it is not restored 
 	TradeClear();
 
 	return TRUE;
@@ -244,8 +244,8 @@ DWORD CVTInfo::TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum )
 	return 0;
 }
 
-// nMinus - 나갈 돈 
-// nPlus  - 들어올 돈 
+// nMinus - gold going out 
+// nPlus  - gold coming in 
 BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 {
 	if( nMinus >= 0 )
@@ -257,12 +257,12 @@ BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 			int nResult = nGold + nPlus;
 			if( nPlus >= 0 )
 			{
-				if( nResult >= nGold )	// overflow가 아니면?
+				if( nResult >= nGold )	// If not overflow?
 					return TRUE;
 			}
 			else
 			{
-				if( nResult >= 0 )		// underflow가 아니면?
+				if( nResult >= 0 )		// If not underflow?
 					return TRUE;
 			}
 
@@ -272,24 +272,24 @@ BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 	return FALSE;
 }
 
-//raiders.2006.11.28  계산과정 변경 
-//로그와 체크를 때어내면 클라와 같다. 통합해서 refactoring하자.
+//raiders.2006.11.28  calculation changed 
+//Without the log and checks this is the same as the client. Let us merge and refactor.
 TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr & logar )
 {
-	// 트레이드 메시지 포맷
-	// 현재 골드, 삭제 카운트 삭제 아이템 데이터(삭제할 아이템 인덱스, 갯수(0이면 완전 삭제)), 추가 카운트(추가할 아이템 정보)
+	// Trade message format
+	// current gold, delete count, items-to-delete data (index of item to delete, count (0 = delete completely)), add count (info of items to add)
 	TRADE_CONFIRM_TYPE		result = TRADE_CONFIRM_ERROR;
 	CMover*					pTrader	= GetOther();
 
-	// gold_step1. GetGold(), AddGold() 함수가 원하는데로 동작되도록 보관 후에 clear해둔다.
+	// gold_step1. Store, then clear, so that GetGold() and AddGold() work as intended.
 	int nTraderGold        = pTrader->m_vtInfo.TradeGetGold();
 	int nUserGold          = TradeGetGold();
 	
-	// gold_step2. 줄돈과 뺄돈을 구해둔다.
+	// gold_step2. Work out the gold to give and the gold to take.
 	int nThisAdd   = nTraderGold;
 	int nTraderAdd = nUserGold;
 
-	// gold_step3. overflow를 검사 
+	// gold_step3. Check for overflow 
 	if( CheckTradeGold( m_pOwner, 0, nTraderGold ) == FALSE ||
 		CheckTradeGold( pTrader, 0, nUserGold ) == FALSE )
 	{
@@ -298,7 +298,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		return result;
 	}
 
-	// 교환 할 만큼 양쪽의 인벤토리 슬롯이 여유가 있는 지를 검사한다.
+	// Check whether both inventories have enough free slots for the exchange.
 	std::vector<T_ADDITEM_INFO> vecAddItemInfo;
 	std::vector<T_ADDITEM_INFO> vecTraderAddItemInfo;
 	vecAddItemInfo.clear();
@@ -351,15 +351,15 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		CItemContainer<FLItemElem> tempContainer;
 		tempContainer.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_TRADE, MAX_TRADE );
 
-		// gold_step4. 돈을 더한다.
+		// gold_step4. Add the gold.
 		m_pOwner->AddGold( nThisAdd, FALSE );
 		pTrader->AddGold( nTraderAdd, FALSE );
-		// TradeClear에서 원복이 안되기 위해서 
+		// So that TradeClear does not restore it 
 		pTrader->m_vtInfo.TradeSetGold( 0 );
 		TradeSetGold( 0 );
 
 		//////////////////////////////////////////////////////////////////////////
-		// 돈 보내기
+		// Send gold
 		ownerar << m_pOwner->GetGold();
 		traderar << pTrader->GetGold();
 
@@ -368,7 +368,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 //  	logar.WriteString( m_pOwner->GetName() );
 // 
 // 		//////////////////////////////////////////////////////////////////////////
-// 		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // #ifdef __WORLDSERVER
 // 		u_long idSendPlayer, idRecvPlayer;
 // 		idSendPlayer = idRecvPlayer = 0;
@@ -403,7 +403,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 // 		ptrdiff_t nSizeTag2 = logar.ReserveSpace( sizeof( uSize1 ) );
 
 		//////////////////////////////////////////////////////////////////////////
-		// 삭제할 아이템 개수
+		// Number of items to delete
 		int nUserCount = 0;
 		ptrdiff_t nUserTag = ownerar.ReserveSpace( sizeof( nUserCount ) );
 
@@ -411,7 +411,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		ptrdiff_t nTraderTag = traderar.ReserveSpace( sizeof( nTraderCount ) );
 
 		//////////////////////////////////////////////////////////////////////////
-		// item_step1. m_pOwner->임시 
+		// item_step1. m_pOwner->temp 
 		FLItemBase* pItemBase;
 		for( int i = 0; i < MAX_TRADE; i++ )
 		{
@@ -424,7 +424,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			if ( pItemElem->GetProp() == NULL )
 				continue;
 
-			// 카운트 증가
+			// Increase count
 			++nUserCount;
 
 			m_apItem_VT[i] = NULL;
@@ -450,7 +450,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
-			// 일부만 가져 오는 것이라면 
+			// If only taking part of it 
 // 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 			{
 // 				itemElem.SetSerialNumber();
@@ -459,12 +459,12 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
 
-			// Owner 아이템 삭제
+			// Delete Owner item
 			ownerar << pItemElem->m_dwObjId << pItemElem->m_nItemNum;
 
 			if( pItemElem->m_nItemNum <= 0 )
 			{
-				m_pOwner->m_Inventory.RemoveAtId( pItemBase->m_dwObjId );	// 제거
+				m_pOwner->m_Inventory.RemoveAtId( pItemBase->m_dwObjId );	// Remove
 			}
 
 			tempContainer.Add( &itemElem );
@@ -473,7 +473,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 
 
 		//////////////////////////////////////////////////////////////////////////
-		// Owner 아이템 추가
+		// Add Owner item
 
 		//////////////////////////////////////////////////////////////////////////
 		// trader -> owner
@@ -529,7 +529,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 // 			FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemBase->GetProp()->dwID );
 // 			logar.WriteString( szItemId );
 
-			// 카운트 증가
+			// Increase count
 			++nUserCount;
 			++nTraderCount;
 
@@ -562,7 +562,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
-			// 일부만 가져 오는 것이라면 
+			// If only taking part of it 
 // 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 			{
 // 				itemElem.SetSerialNumber();
@@ -571,7 +571,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
 
-			// 트래이더 아이템 삭제
+			// Delete Trader item
 			traderar << pItemElem->m_dwObjId << pItemElem->m_nItemNum;
 
 			if( pItemElem->m_nItemNum <= 0 )
@@ -581,16 +581,16 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 
 			m_pOwner->m_Inventory.Add( &itemElem );
 
-			// Owner 아이템 생성
+			// Create Owner item
 			itemElem.Serialize( ownerar );
 		}
 
-		// Owner 생성 아이템 갯수
+		// Number of items created for Owner
 		ownerar.WriteReservedSpace( nUserTag, &nUserCount, sizeof( nUserCount ) );
 		nUserCount = 0;
-		// Owner 끝
+		// End of Owner
 
-		// 트레이더 삭제 아이템 갯수
+		// Number of items deleted for Trader
 		traderar.WriteReservedSpace( nTraderTag, &nTraderCount, sizeof( nTraderCount ) );
 		nTraderCount = 0;
 
@@ -598,7 +598,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 
 
 		//////////////////////////////////////////////////////////////////////////
-		// item_step3. 임시 -> pTrader
+		// item_step3. temp -> pTrader
 
 		//////////////////////////////////////////////////////////////////////////
 		// owner -> trader
@@ -647,7 +647,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 // 
 				pTrader->m_Inventory.Add( pItemElem );
 
-				// 트레이더 아이템 생성
+				// Create Trader item
 				++nTraderCount;
 				pItemElem->Serialize( traderar );
 
@@ -655,10 +655,10 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			}
 		}
 
-		// 트레이더 생성 아이템 갯수
+		// Number of items created for Trader
 		traderar.WriteReservedSpace( nTraderTag, &nTraderCount, sizeof( nTraderCount ) );
 		nTraderCount = 0;
-		// 트레이더 끝
+		// End of Trader
 
 // 		logar.WriteReservedSpace( nSizeTag1, &uSize1, sizeof( uSize1 ) );
 // 		logar.WriteReservedSpace( nSizeTag2, &uSize2, sizeof( uSize2 ) );
@@ -722,7 +722,7 @@ void CVTInfo::TradeSetState( TRADE_STATE state )
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// 개인상점 
+// Personal shop 
 ///////////////////////////////////////////////////////////////////////////////
 
 //void CDPClient::OnUnregisterPVendorItem( OBJID objid, CAr & ar )
@@ -755,7 +755,7 @@ void CVTInfo::VendorSetItem( DWORD dwItemObjID, BYTE byNth, int nNum, int nCost 
 }
 
 //void CDPClient::OnPVendorItemNum( OBJID objid, CAr & ar )
-// nNum - 남은 갯수 
+// nNum - remaining count 
 void CVTInfo::VendorItemNum( BYTE byNth, int nNum )
 {
 	FLItemBase* pItemBase = m_apItem_VT[byNth];
@@ -773,7 +773,7 @@ void CVTInfo::VendorItemNum( BYTE byNth, int nNum )
 	}
 }
 
-// 데이타 카피를 해서 보관?
+// Copy the data and keep it?
 // void CDPClient::OnPVendorItem( OBJID objid, CAr & ar )
 void CVTInfo::VendorCopyItems( FLItemBase** ppItemVd )
 {
@@ -804,12 +804,12 @@ void CVTInfo::VendorClose( BOOL bClearTitle )
 }
 
 
-// 나는 판매자 인가? 
+// Am I the seller? 
 BOOL CVTInfo::VendorIsVendor() 
 {
 	for( int i=0; i<MAX_VENDITEM; ++i )
 	{
-		if( m_apItem_VT[i] )	// 등록한 아이템이 있는가?
+		if( m_apItem_VT[i] )	// Is there a registered item?
 			return TRUE;
 	}
 
@@ -886,7 +886,7 @@ BOOL CVTInfo::VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nN
 		return FALSE;
 	}
 
-	// FLItemElem의 복사 연산자에 m_nCost는 제외되어 있다.
+	// m_nCost is excluded from the copy operator of FLItemElem.
 	int nCost	= pItemBase->m_nCost;
 	pBuyer->AddGold( -( pItemBase->m_nCost * nNum ) );
 	m_pOwner->AddGold( pItemBase->m_nCost * nNum );
@@ -896,7 +896,7 @@ BOOL CVTInfo::VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nN
 	if( nRemain <= 0 )
 		m_apItem_VT[byNth] = NULL;
 
-//sun: 11, 개인상점 개선
+//sun: 11, personal shop improvements
 #ifdef __WORLDSERVER
 	g_xWSUserManager->AddPVendorItemNum( (FLWSUser*)m_pOwner, byNth, nRemain, pBuyer->GetName() );
 #endif	// __WORLDSERVER

@@ -57,7 +57,7 @@ void FLCooperativeContributions::TryReward_LoginUser( FLWSUser & User )
 		if( contribution.IsComplete() == FALSE || contribution.IsEventPeriod() == FALSE )
 			continue;
 		
-		//글로벌 보상 정보 통보
+		//Notify global reward info
 		typedef		FLContribution::GlobalRewardVec		GlobalVec;
 		for( GlobalVec::const_iterator itGlobal = contribution.m_vecReward_Global.begin(); itGlobal != contribution.m_vecReward_Global.end(); ++itGlobal )
 		{
@@ -65,7 +65,7 @@ void FLCooperativeContributions::TryReward_LoginUser( FLWSUser & User )
 			//p->RewardNotify( User );
 		}
 		
-		//개인 보상
+		//Personal reward
 		for( FLContribution::UserRewardVec::iterator itUserReward = contribution.m_vecReward_User.begin(); itUserReward != contribution.m_vecReward_User.end(); ++itUserReward )
 		{
 			IUserReward * p = *itUserReward;
@@ -216,7 +216,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 		FLContribution * pContribution  = new FLContribution( dwContributionID );
         for( ;; )
 		{
-			//완료 }
+			//Done }
 			script.GetToken();		//skip next
 			if( script.Token == "}" )
 				break;
@@ -279,7 +279,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == ";" );
 			}
 
-			//		//기간
+			//\t\t//Period
 			else if( script.Token == "SetPeriod" )			//::GetLanguage() 
 			{
 				script.GetToken();											//"("
@@ -311,7 +311,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 					RELEASE_BREAK;
 				}
 
-				if( strEndDate.size() == ( FLTm::DATE_STRING_MAX - 1 ) )		// 날짜만 입력의 경우 하루를 더해준다 //해당 날짜 까지 이벤트가 되어야 하므로 1 DAY를 더해준다.
+				if( strEndDate.size() == ( FLTm::DATE_STRING_MAX - 1 ) )		// If only a date is entered, add one day //The event must last until that date, so add 1 DAY.
 				{
 					if( FLAddDateTime( eDate, FLTm::ONE_DAY_SECOND ) == FALSE )							
 					{
@@ -348,7 +348,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 					pContribution->m_tmStartDate	= sDate;
 					pContribution->m_tmEndDate		= eDate;
 
-					//--------------------------------------------- 검증 ---------------------------------------//
+					//--------------------------------------------- Validation ---------------------------------------//
 					if( pContribution->m_tmStartDate >= pContribution->m_tmEndDate/*pContribution->IsValid_EndCond() == FALSE*/ )
 					{
 //						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID CONTRIBUTION INFO (%u) ]" ), pContribution->m_dwID );
@@ -358,7 +358,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				}
 			}
 
-			//---------------------------------------- 유저 기부 조건 ---------------------------------------//
+			//---------------------------------------- User donation conditions ---------------------------------------//
 			else if( script.Token == "SetUserCondLevel" )
 			{
 				script.GetToken();												//"("
@@ -394,7 +394,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				pContribution->m_vecBeginCondition_User.push_back( pCondition );
 			}
 
-			//---------------------------------------- 글로벌 조건 ---------------------------------------//
+			//---------------------------------------- Global conditions ---------------------------------------//
 			else if( script.Token == "SetEndCondItem" )
 			{
 				script.GetToken();												//"("
@@ -445,7 +445,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				pContribution->m_vecGlobalCondition.push_back( new FLGoldEndCondition_Global( dwTextID, nGoldMax, nContributionUnit ) );
 			}
 
-			//-------------------------------------- 보상 설정 -------------------------------------//
+			//-------------------------------------- Reward settings -------------------------------------//
 			else if( script.Token == "SetRewardItem" )
 			{
 				script.GetToken();												//"("
@@ -529,7 +529,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 			}
 		}
 
-		//--------------------------------------------- 검증 ---------------------------------------//
+		//--------------------------------------------- Validation ---------------------------------------//
 // 		if( pContribution->m_tmStartDate >= pContribution->m_tmEndDate/*pContribution->IsValid_EndCond() == FALSE*/ )
 // 		{
 // 			//VMessageBox( MB_OK, _T( "[ INVALID CONTRIBUTION INFO (%u) ]" ), pContribution->m_dwID );
@@ -539,8 +539,8 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 		//////////////////////////////////////////////////////////////////////////
 		/*
-		국가설정에 대한 정보는 저장되지 않고있다.
-		국가설정이 일치하면 시작시간과 종료시간이 셋팅되므로 시작시간과 종료시간이 디폴트면 국가설정이 불일치 이므로 삭제해도 무방할듯..
+		Country setting information is not saved.
+		If the country setting matches, the start and end times are set, so if they are default the country setting does not match and it can probably be deleted..
 		*/
 		if( pContribution->m_tmStartDate == INVALID_DATETIME || pContribution->m_tmEndDate == INVALID_DATETIME )
 		{

@@ -15,8 +15,8 @@ private:
 
 	enum	Time
 	{
-		TEAM_MONITER		= 3*1000,	// 팀원 정보 갱신 주기
-		NO_ENEMY_TEAM_CHECK	= 5 * 1000,	// 5초
+		TEAM_MONITER		= 3*1000,	// Team member info refresh interval
+		NO_ENEMY_TEAM_CHECK	= 5 * 1000,	// 5 seconds
 	};
 
 public:
@@ -108,9 +108,9 @@ private:
 	const FLEventArenaSpec*			m_pSpec;
 
 	FLWSUser*						m_pManager;
-	CTimer							m_kTeamMoniter;		// 팀원 정보 갱신 타이머
+	CTimer							m_kTeamMoniter;		// Team member info refresh timer
 
-	int								m_nState;			// 상태
+	int								m_nState;			// State
 	FLEventArenaAlarm				m_kAlarm;
 	FLEventArenaAlarm				m_kNoEnemyCheckAlarm;
 	FLEventArenaTeam*				m_pRedTeam;
@@ -118,13 +118,13 @@ private:
 
 	const T_EVENT_ARENA_TONEMENT*	m_pTonement;
 
-	SYSTEMTIME						m_tGameStart;		// 현재 진행 중인 게임 시작 시간
+	SYSTEMTIME						m_tGameStart;		// Start time of the game currently in progress
 
-	int								m_nBattleNumber;	// 현재 진행 중인 전투 넘버(1부터 시작)
-	SYSTEMTIME						m_tBattleStart;		// 현재 진행 중인 전투 시작 시간
+	int								m_nBattleNumber;	// Number of the battle currently in progress (starts from 1)
+	SYSTEMTIME						m_tBattleStart;		// Start time of the battle currently in progress
 
-	BYTE							m_byRedWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// 레드팀 승리 플래그
-	BYTE							m_byBlueWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// 블루팀 승리 플래그
+	BYTE							m_byRedWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// Red team victory flag
+	BYTE							m_byBlueWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// Blue team victory flag
 
 	BATTLE_LOG_LIST					m_vecBattleLog;
 

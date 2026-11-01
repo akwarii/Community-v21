@@ -29,14 +29,14 @@ public:
 		TCHAR szKey[ 64 ];
 		DWORD dwParam;
 		DWORD dwParam2;
-		int nLinkIndex; // 줄바꿈으로 단어가 끊어진 경우 연결하기 위한 인덱스 
+		int nLinkIndex; // Index used to join words that were split by a line break
 	};
 	WORDBUTTON m_aWordButton[ 32 ];
 	WORDBUTTON m_aKeyButton[ 32 ];
 	WORDBUTTON m_aContextButton[ 32 ];
 	CEditString m_string;
 
-	DWORD m_dwQuest;// context 버튼에서 사용함 
+	DWORD m_dwQuest;// Used by the context button
 	BOOL m_bSay;
 	int m_nCurArray;
 	CPtrArray m_strArray;

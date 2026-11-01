@@ -4,14 +4,14 @@
 #include "WndManager.h"
 
 /****************************************************
-  WndId : APP_AWAKENING - 아이템 각성 창
+  WndId : APP_AWAKENING - Item awakening window
   CtrlId : WIDC_TEXT1 - 
   CtrlId : WIDC_STATIC1 - 
   CtrlId : WIDC_BUTTON1 - Button
 ****************************************************/
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, blessing
 
-// gmpbigsun ( 10_04_05 ) : CWndAwakening class는 현재 쓰이지 않음
+// gmpbigsun ( 10_04_05 ) : CWndAwakening class is not currently used
 CWndAwakening::CWndAwakening() 
 {
 	m_pItemElem  = NULL;
@@ -55,7 +55,7 @@ void CWndAwakening::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 여기에 코딩하세요
+	// Code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -69,21 +69,21 @@ void CWndAwakening::OnInitialUpdate()
 
 	SetDescription();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndAwakening::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_AWAKENING, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWnd::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -125,14 +125,14 @@ BOOL CWndAwakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 	if( nID == WIDC_BUTTON1 )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL)
 		{
 			CWndButton* pButton;
 			pButton = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
 			pButton->EnableWindow(FALSE);
 
-			// 서버에 처리 요청하는 함수 호출해야함
+			// Must call the function that requests processing from the server
 			if(m_pItemElem)
 			{
 				g_DPlay.SendAwakening(m_pItemElem->m_dwObjId);
@@ -171,7 +171,7 @@ BOOL CWndAwakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 // 	int nRandomOptionKind	= g_xRandomOptionProperty->GetRandomOptionKind( pTempElem );
 // 	if( nRandomOptionKind  != CRandomOptionProperty::eAwakening )
 	{
-		// 적절한 대상이 아닙니다.
+		// Not a suitable target.
 		//g_WndMng.PutString( prj.GetText( TID_GAME_INVALID_TARGET_ITEM ), NULL, prj.GetTextColor( TID_GAME_INVALID_TARGET_ITEM  ) );
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_INVALID_TARGET_ITEM ) );
 		return FALSE;
@@ -180,7 +180,7 @@ BOOL CWndAwakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pTempElem->IsSetRandomOptionExtension() == true )
 //	if( g_xRandomOptionProperty->GetRandomOptionSize( pTempElem->GetRandomOptItemId() ) > 0 )
 	{
-		// 이미 각성된 아이템입니다.
+		// Item is already awakened.
 		//g_WndMng.PutString( prj.GetText( TID_GAME_AWAKE_OR_BLESSEDNESS01 ), NULL, prj.GetTextColor( TID_GAME_AWAKE_OR_BLESSEDNESS01  ) );
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_AWAKE_OR_BLESSEDNESS01 ) );
 		return FALSE;
@@ -241,10 +241,10 @@ CWndSelectAwakeCase::~CWndSelectAwakeCase( )
 	}
 	DeleteDeviceObjects();
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSelectAwakeCase::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_AWAKE_SELECTCASE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -252,9 +252,9 @@ void CWndSelectAwakeCase::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 여기에 코딩하세요
+	// Code here
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -281,27 +281,27 @@ BOOL CWndSelectAwakeCase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	if( nID == WIDC_BUTTON1 || nID == WIDC_BUTTON2 ) {
 		const BYTE selectFlag = nID == WIDC_BUTTON1 ? _AWAKE_OLD_VALUE : _AWAKE_NEW_VALUE;
 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, selectFlag );
-		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//선택됨
+		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//Selected
 		m_dwTargetObjId = m_iSerialNum = 0;
 		Destroy();
 	}
 // 	if( nID == WIDC_BUTTON1 )
 // 	{
 // 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_OLD_VALUE );
-// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//선택됨
+// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//Selected
 // 		Destroy();
 // 	}
 // 	else if( nID == WIDC_BUTTON2 )
 // 	{
 // 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_NEW_VALUE );
-// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//선택됨
+// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//Selected
 // 		Destroy();
 // 	}
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
-const static DWORD AWAKE_KEEP_TIME = 60000;	//60초
+const static DWORD AWAKE_KEEP_TIME = 60000;	//60 seconds
 
 BOOL CWndSelectAwakeCase::process()
 {
@@ -324,10 +324,10 @@ void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
 
 	if( m_dwDeltaTime > AWAKE_KEEP_TIME )
 	{
-		//제한시간이 지나면 현재옵션으로 요청 
+		//When the time limit passes, request with the current option 
 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_OLD_VALUE );
 
-		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE02 ) );	//선택시간 초과
+		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE02 ) );	//Selection time exceeded
 		
 		m_dwDeltaTime = 0;
 		Destroy();
@@ -344,8 +344,8 @@ void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
 	rect.left += 14;
 	rect.top += 254;
 
-	// 시간 / 100 * 360(총길이) / 600 (총시간)
-	rect.right = LONG(( rect.left + (AWAKE_KEEP_TIME - m_dwDeltaTime) / 100 ) * 0.6f) ;		//귀찮으니 걍 바의 길이를 최대초로...
+	// time / 100 * 360(total length) / 600 (total time)
+	rect.right = LONG(( rect.left + (AWAKE_KEEP_TIME - m_dwDeltaTime) / 100 ) * 0.6f) ;		//Too much trouble, so just make the bar length the max seconds...
 	rect.bottom = rect.top + 20;
 
 //	if( m_pTexGuage )
@@ -365,7 +365,7 @@ extern BOOL IsDst_Rate( int nDstParam );
 extern char *FindDstString( int nDstParam );
 void CWndSelectAwakeCase::OutputOptionString( C2DRender* p2DRender, FLItemElem* pItemElem, BOOL bNew )
 {
-	// 옵션 문자열 그리기
+	// Draw option string
 	if( !pItemElem )
 		return;
 
@@ -437,7 +437,7 @@ void CWndSelectAwakeCase::OutputOptionString( C2DRender* p2DRender, FLItemElem* 
 
 void CWndSelectAwakeCase::SetData( DWORD dwObjId, SERIALNUMBER iSerialNum )
 { 
-	//server로 전송할 데이터를 유지하고, 아이템 Index를 뽑아서 아이콘을 그려줄 준비
+	//Keep the data to send to the server, and extract the item Index to prepare to draw the icon
 	m_dwTargetObjId = dwObjId;
 	m_iSerialNum = iSerialNum;
 

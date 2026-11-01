@@ -1,4 +1,4 @@
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #ifndef __WNDQUITROOM__H
 #define __WNDQUITROOM__H
 

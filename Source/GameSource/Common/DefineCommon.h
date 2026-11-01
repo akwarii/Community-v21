@@ -5,19 +5,19 @@
 #include <algorithm>
 
 //////////////////////////////////////////////////////////////////////////////
-// 클라이언트 와 서버에서 공용으로 사용하는 값(constant), 형을 정의하는 파일
+// File that defines constants and types shared by the client and server
 //////////////////////////////////////////////////////////////////////////////
 const int MAX_SHORTCUT_STRING = 128;
 const int MAX_GOLD_COIN = 32767;
 const int MAX_GOLD_REWARD = INT_MAX;
 const int MAX_INPUT_REWARD = 200000000;
 const int MIN_INPUT_REWARD = 1000;
-const int REQ_WANTED_GOLD = 1000;			// 현상범 위치정보 보기 돈 
+const int REQ_WANTED_GOLD = 1000;			// View bounty location info money
 
-const unsigned char	REMOVE_VOTE	= 0;		// 투표제거 
-const unsigned char	CLOSE_VOTE	= 1;		// 투표종료 
-const unsigned char	CAST_VOTE	= 2;		// 투표하기 
-const int			TIMEWAIT_CLOSE = 10;	// 비 평화지역 종료대기 시간  
+const unsigned char	REMOVE_VOTE	= 0;		// Remove vote
+const unsigned char	CLOSE_VOTE	= 1;		// End vote
+const unsigned char	CAST_VOTE	= 2;		// Vote
+const int			TIMEWAIT_CLOSE = 10;	// Wait time to end in a non-peaceful zone
 const	int		TIMEWAIT_RELEASE	= 3600;
 const	int		TIMEWAIT_INSTANT_BANKER		= 180000;
 
@@ -29,23 +29,23 @@ extern int g_MPU;
 
 enum ATK_TYPE 
 {
-	ATK_FORCE,					// 미리계산된 데미지를 강제로 줄 경우 
-	ATK_MELEESKILL,				// 밀리스킬 
-	ATK_MAGICSKILL,				// 매직 스킬 
-	ATK_MAGIC,					// 완드 공격 
-	ATK_GENERIC,				// 일반 공격 
+	ATK_FORCE,					// When forcibly applying pre-calculated damage
+	ATK_MELEESKILL,				// Melee skill
+	ATK_MAGICSKILL,				// Magic skill
+	ATK_MAGIC,					// Wand attack
+	ATK_GENERIC,				// Normal attack
 };
 
 class CMover;
 
 struct ATTACK_INFO 
 {
-	CMover*		pAttacker;			// 공격자 
-	CMover*		pDefender;			// 방어자 
-	DWORD		dwAtkFlags;			// 공격 플래그
-	int			nParam;				// 공격 추가 플래그 
-	int			nParts;				// 오른손인가 왼손인가 
-	int			nDEFFactor;			// 방어력 팩터 
+	CMover*		pAttacker;			// Attacker
+	CMover*		pDefender;			// Defender
+	DWORD		dwAtkFlags;			// Attack flag
+	int			nParam;				// Additional attack flag
+	int			nParts;				// Right hand or left hand
+	int			nDEFFactor;			// Defense factor
 
 	ATK_TYPE	GetAtkType() const;
 	BOOL		CanIgnoreDEF() const;
@@ -63,10 +63,10 @@ struct ATTACK_INFO
 	}
 #endif
 
-//gmpbigsun( 20120221 ) : 무기별 기본공격동작 maxframe 
-// frame 증가수치는 0.5이므로 maxframe * 2 * ( 1 / attackspeed ) 가 최종 공격간 시간이다.
-// 쌍수의 경우 쌍수타입은 없기때문에 양손에 무기를 든경우 TYPE2_USERTYPE1으로 찾아야한다.
-// usage : int nMaxFrame = _GetAniFrameNAT( 무기타입 );
+//gmpbigsun( 20120221 ) : maxframe of the default attack motion per weapon
+// The frame increment is 0.5, so maxframe * 2 * ( 1 / attackspeed ) is the final time between attacks.
+// For dual wielding there is no dual-wield type, so when weapons are held in both hands it must be looked up with TYPE2_USERTYPE1.
+// usage : int nMaxFrame = _GetAniFrameNAT( weapon type );
 #include <defineItemType.h>
 struct ANI_FRAME_NORMALATTACK
 {
@@ -76,7 +76,7 @@ struct ANI_FRAME_NORMALATTACK
 
 	enum
 	{
-		TYPE2_USERTYPE1 = 100,	//쌍수
+		TYPE2_USERTYPE1 = 100,	//Dual wield
 	};
 
 	int GetMaxFrame( int nWeaponType ) 

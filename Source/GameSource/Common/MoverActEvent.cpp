@@ -52,13 +52,13 @@ BOOL IsLootSendText( PT_ITEM_SPEC pItemProp )
 
 											Action Event Handler
 										   ----------------------
-						CActionMover내에서 동작에 관련된 이벤트가 발생하면 호출되는 함수군
+						Group of functions called when an action-related event occurs in CActionMover
 
 
 ----------------------------------------------------------------------------------------------------------*/
 
 
-// RT_TIME을 쓰는 스킬들의 스킬 시간을 계산.
+// Calculate the skill time for skills that use RT_TIME.
 void	CMover::SubReferTime( DWORD *pTime1, DWORD *pTime2, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp )
 {
 	DWORD dwTime1 = 0, dwTime2 = 0;
@@ -100,21 +100,21 @@ BOOL	CMover::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillPro
 }
 
 
-// 쿨타임 시작!
-//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+// Cooldown start!
+//sun: 9, add and apply AddSkillProp column for PvP
 void	CMover::SetCoolTime( AddSkillProp* pAddSkillProp, LPCTSTR /*szCall*/ )
 {
-	int nIdx	= GetSkillIdx( pAddSkillProp->dwSkillPropID );		// 스킬리스트 인덱스를 찾음.
+	int nIdx	= GetSkillIdx( pAddSkillProp->dwSkillPropID );		// Find the skill list index.
 	
 	if( nIdx < 0 || nIdx >= MAX_SKILL_JOB )
 		FLERROR_LOG( PROGRAM_NAME, _T( "szCall SetCoolTime : %d %d스킬을 찾을 수 없음 %s" ), nIdx, pAddSkillProp->dwSkillPropID, GetName() );
 	else
-		m_tmReUseDelay[ nIdx ] = pAddSkillProp->dwCooldown + timeGetTime();		// 1/1000단위
+		m_tmReUseDelay[ nIdx ] = pAddSkillProp->dwCooldown + timeGetTime();		// In 1/1000 units
 }
 
 
 //
-//	장거리무기가 발사되는 시점에 발생하는 이벤트
+//	Event that occurs when a ranged weapon is fired
 //
 BOOL	CMover::OnAttackRange()
 {
@@ -123,25 +123,25 @@ BOOL	CMover::OnAttackRange()
 //  	}
 
 	int		idTarget = GetActParam( 0 );
-	DWORD	dwItemID = GetActParam( 1 );		// 사용할 아이템 아이디 (player이면 충전레벨)
-	int		idSfxHit = GetActParam( 2 );		// 몬스터가 사용한것이면 여기에 서버로부터 받은값이 들어있다.
+	DWORD	dwItemID = GetActParam( 1 );		// Item id to use (charge level if player)
+	int		idSfxHit = GetActParam( 2 );		// If used by a monster, the value received from the server is stored here.
 	UNREFERENCED_PARAMETER( idSfxHit );
 
 	BOOL	bControl = FALSE;					//sun: 8, // __S8_PK
 
-	CMover* pHit = prj.GetMover( idTarget );	// 타겟의 포인터를 얻어냄.
+	CMover* pHit = prj.GetMover( idTarget );	// Get the target's pointer.
 	if( IsInvalidObj(pHit) )	
-		return FALSE;							// 클릭했을당시는 있었으나 발사되기전에 삭제되었다.
+		return FALSE;							// It existed when clicked but was deleted before firing.
 	
 	PT_ITEM_SPEC pItemProp = NULL;
 	if( IsPlayer() )
-		pItemProp = GetActiveHandItemProp();		// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+		pItemProp = GetActiveHandItemProp();		// In this case, just the weapon in hand (or the default item)
 	else 
 	{
 		if( dwItemID == NULL_ID || dwItemID == 0 )	
-			pItemProp = GetActiveHandItemProp();		// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+			pItemProp = GetActiveHandItemProp();		// In this case, just the weapon in hand (or the default item)
 		else
-			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// 직접 아이템을 지정한 경우는 그걸로 공격함(몬스터가 주로 사용함)
+			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item was specified directly, attack with that (mainly used by monsters)
 	}
 
 	if( pItemProp == NULL )
@@ -155,16 +155,16 @@ BOOL	CMover::OnAttackRange()
 
 	DWORD dwSfxObj = pItemProp->dwSfxObj2;
 	
-	D3DXVECTOR3 vPosDest = pHit->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
-	D3DXVECTOR3 vPosSrc  = GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
+	D3DXVECTOR3 vPosDest = pHit->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the firing point. A stopgap hack
+	D3DXVECTOR3 vPosSrc  = GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the firing point. A stopgap hack
 
 #ifdef __CLIENT		
 	CSfx* pSfx = NULL;
 #endif
-	// 아크로뱃은 이펙트 출력이 항상 왼손에...
+	// Acrobat's effect is always output at the left hand...
 	if( IsPlayer() )		
 	{
-		PT_ITEM_SPEC pItemElem = GetActiveHandItemProp( PARTS_BULLET );  // 화살아이템을 참조로 화살이펙트 생성
+		PT_ITEM_SPEC pItemElem = GetActiveHandItemProp( PARTS_BULLET );  // Create an arrow effect by referencing the arrow item
 		if( pItemElem && pItemElem->dwSfxObj2 != NULL_ID )
 		{
 		#ifdef __CLIENT
@@ -200,14 +200,14 @@ BOOL	CMover::OnAttackRange()
 	{
 		if( IsActiveMover() )		
 		{
-			idSfxHit = ++m_idSfxHit; 	// 클라에서 발사체가 생성된 즉시 ID를 만들고 그것을 서버로 보냄.
+			idSfxHit = ++m_idSfxHit; 	// As soon as the projectile is created on the client, make an ID and send it to the server.
 			g_DPlay.SendSfxID( idTarget, idSfxHit, dwAtkFlags );
 			pSfx->m_idSfxHit	= idSfxHit;
-			pSfx->m_nMagicPower = IsPlayer() ? dwItemID : 0;		// 충전레벨도 넣어준다.
+			pSfx->m_nMagicPower = IsPlayer() ? dwItemID : 0;		// Also set the charge level.
 		}
-		// 쏜놈이 g_pPlayer거나 / 쏜놈은 몹이고 맞는놈이 g_pPlayer면
+		// If the shooter is g_pPlayer / or the shooter is a mob and the one hit is g_pPlayer
 		if( IsActiveMover() || (IsNPC() && pHit->IsActiveMover()) )
-			pSfx->m_idSfxHit	= idSfxHit;		// id를 등록함
+			pSfx->m_idSfxHit	= idSfxHit;		// Register the id
 	}
 #endif //__CLIENT
 	return TRUE;
@@ -215,7 +215,7 @@ BOOL	CMover::OnAttackRange()
 
 
 //
-//	완드(매직)어택이 발사되는 시점에 발생하는 이벤트.
+//	Event that occurs when a wand (magic) attack is fired.
 //	
 BOOL	CMover::OnAttackMagic()
 {
@@ -228,10 +228,10 @@ BOOL	CMover::OnAttackMagic()
 
 	BOOL	bControl = GetActParam( 4 );		//sun: 8, // __S8_PK
 
-	CMover* pHit = prj.GetMover( idTarget );	// 타겟의 포인터를 얻어냄.
+	CMover* pHit = prj.GetMover( idTarget );	// Get the target's pointer.
 
 	if( IsInvalidObj(pHit) )	
-		return FALSE;		// 클릭했을당시는 있었으나 발사되기전에 삭제되었다.
+		return FALSE;		// It existed when clicked but was deleted before firing.
 
 #ifdef __WORLDSERVER
 	const DWORD attackFlag = GetAct() == OBJACT_MAGIC_ATTACK ? GetActParam( 3 ) : AF_MISS;
@@ -253,12 +253,12 @@ BOOL	CMover::OnAttackMagic()
 	}
 
 	D3DXVECTOR3 vPosDest = pHit->GetPos(); 
-	// 발사 목표지점은 상대의 중앙.
-	float fHeight = fabs(pHit->m_pModel->m_vMax.y) / 2.0f;	// 아이바트같은넘은 공중에 떠있기땜에 순수 높이인 Max값만 취했다.
+	// The firing target point is the center of the opponent.
+	float fHeight = fabs(pHit->m_pModel->m_vMax.y) / 2.0f;	// Things like Aibatt float in the air, so only the Max value, which is the pure height, is taken.
 	fHeight *= pHit->GetScale().x;
 	vPosDest.y += fHeight;	
 
-	D3DXVECTOR3 vPosSrc = GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
+	D3DXVECTOR3 vPosSrc = GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the firing point. A stopgap hack
 
 	PT_ITEM_SPEC pHandItemProp = GetActiveHandItemProp( PARTS_RWEAPON );
 	CSfx* pSfx = NULL;
@@ -290,12 +290,12 @@ BOOL	CMover::OnAttackMagic()
 
 	if( pSfx )
 	{
-		if( IsActiveMover() )		// g_pPlayer만 아래짓을 하게 한다.
+		if( IsActiveMover() )		// Only g_pPlayer does the following.
 		{
-			int idSfxHit = ++m_idSfxHit;			// 클라에서 발사체가 생성된 즉시 ID를 만들고 그것을 서버로 보냄.
+			int idSfxHit = ++m_idSfxHit;			// As soon as the projectile is created on the client, make an ID and send it to the server.
 			g_DPlay.SendSfxID( idTarget, idSfxHit, AF_MAGIC );
 			pSfx->m_idSfxHit	= idSfxHit;
-			pSfx->m_nMagicPower = nMagicPower;		// 충전레벨도 넣어준다.
+			pSfx->m_nMagicPower = nMagicPower;		// Also set the charge level.
 		}
 	}
 
@@ -318,40 +318,40 @@ BOOL	CMover::OnAttackMagic()
 
 void	CMover::OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
 #ifdef __WORLDSERVER
-	UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
+	UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
 	CModelObject *pModel = (CModelObject *)m_pModel;
-	pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+	pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 #endif // WorldServer
 	
 	switch( dwState )
 	{
-	case OBJSTA_ATK1:		// 칼로 내려치기
+	case OBJSTA_ATK1:		// Strike down with a sword
 		{
 			D3DXVECTOR3 vPos;
 			CModelObject *pModel = (CModelObject *)m_pModel;
 			pModel->GetEventPos( &vPos, 0 );
 			D3DXVec3TransformCoord( &vPos, &vPos, GetMatrixWorldPtr() );
 
-			OnDamage( nItemID, dwState, NULL, &vPos );		// 이펙트가 발생하는 위치에 데미지를 주고
+			OnDamage( nItemID, dwState, NULL, &vPos );		// Deal damage at the position where the effect occurs, and
 #ifdef __CLIENT
 			GetWorld()->m_pCamera->SetQuake( 15, 0.5f );
-			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1615, XI_NPCSP1DIRFIRESP ), vPos );	// 이펙트를 발생 - 서버에선 생성 안됨.
+			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1615, XI_NPCSP1DIRFIRESP ), vPos );	// Generate the effect - not created on the server.
 			if( pSfx )
 				pSfx->SetAngle( -GetAngle() );
 #endif 
 		}
 		break;
-	case OBJSTA_ATK2:		// 포쏘기
+	case OBJSTA_ATK2:		// Fire the cannon
 		{
 			D3DXVECTOR3 vPos;
 			CModelObject *pModel = (CModelObject *)m_pModel;
-			pModel->GetEventPos( &vPos, 1 );	// 왼손 집게발 위치.
+			pModel->GetEventPos( &vPos, 1 );	// Left hand claw position.
 			D3DXVec3TransformCoord( &vPos, &vPos, GetMatrixWorldPtr() );
 #ifdef __CLIENT
-			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1613, XI_NPCSP1DIRCANNON ), vPos, GetId() );	// 발사이펙트.
+			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1613, XI_NPCSP1DIRCANNON ), vPos, GetId() );	// Firing effect.
 			if( pSfx )
 			{
 				pSfx->SetAngle( -GetAngle() );
@@ -361,17 +361,17 @@ void	CMover::OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj )
 			CMover *pTarget = pHitObj;
 			if( IsValidObj(pTarget) )
 			{
-				OnDamage( nItemID, dwState, NULL, &pTarget->GetPos() );		// 타겟의 좌표를 중심으로 데미지를 줌.
+				OnDamage( nItemID, dwState, NULL, &pTarget->GetPos() );		// Deal damage centered on the target's coordinates.
 #ifdef __CLIENT
-				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1616, XI_NPCSP1RANBALL ), vPos, GetId(), pTarget->GetPos(), pTarget->GetId(), -1 );		// 포탄
+				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1616, XI_NPCSP1RANBALL ), vPos, GetId(), pTarget->GetPos(), pTarget->GetId(), -1 );		// Cannonball
 				if( pSfx )
 				{
 					pSfx->SetScale( D3DXVECTOR3(4.0f, 4.0f, 4.0f) );
 					{
 						FLOAT fAngXZ, fAngH;
 						D3DXVECTOR3 vDist = pTarget->GetPos() - vPos;
-						xGetDegree( &fAngXZ, &fAngH, vDist );		// 목표와의 각도구함.
-						((CSfxAtkStraight *)pSfx)->ShootSfx( fAngXZ, -fAngH, 2.0f, XI_INDEX( 1617, XI_NPCSP1RANBOOM ) );		// 날아가는 방향 설정.
+						xGetDegree( &fAngXZ, &fAngH, vDist );		// Calculate the angle to the target.
+						((CSfxAtkStraight *)pSfx)->ShootSfx( fAngXZ, -fAngH, 2.0f, XI_INDEX( 1617, XI_NPCSP1RANBOOM ) );		// Set the flight direction.
 					}
 				}
 #endif
@@ -383,7 +383,7 @@ void	CMover::OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj )
 		GetWorld()->m_pCamera->SetQuake( 30, 0.7f );
 #endif
 		break;
-	case OBJSTA_ATK4:	// 발로 밟기.
+	case OBJSTA_ATK4:	// Stomp with the foot.
 		{
 			D3DXVECTOR3 vPos;
 
@@ -391,7 +391,7 @@ void	CMover::OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj )
 			DWORD dwFlag = AF_GENERIC;
 			if( xRandom(100) < 15 )
 				dwFlag |= AF_FLYING;
-			OnDamage( nItemID, dwState, NULL, &vPos, dwFlag );		// 데미지는 몸중심을 기준으로 한다.
+			OnDamage( nItemID, dwState, NULL, &vPos, dwFlag );		// Damage is based on the body center.
 
 			CModelObject *pModel = (CModelObject *)m_pModel;
 			pModel->GetEventPos( &vPos, 3 );
@@ -417,12 +417,12 @@ void	CMover::OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj )
 
 void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 	CModelObject *pModel = (CModelObject *)m_pModel;
 	
 #ifdef __WORLDSERVER
-	UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
-	pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+	UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
+	pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 #endif // WorldServer
 	
 	switch( dwState )
@@ -436,7 +436,7 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 			}
 		}
 		break;
-	case OBJSTA_ATK3:		// 땅치기 스킬 - 두손
+	case OBJSTA_ATK3:		// Ground-pound skill - two hands
 		{
 			D3DXMATRIX mMatrix;
 			
@@ -450,7 +450,7 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 			v2.y -= 5.0f;
 			
 		#ifdef __CLIENT
-			// 땅치고 끝날때 이펙트 왼손
+			// Effect at the end of the ground pound, left hand
 			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1743, XI_SKILL_CIRCLE_DUST ), v2 );			
 			if( pSfx )
 				pSfx->SetScale( D3DXVECTOR3( 12.0f, 12.0f, 12.0f ) );
@@ -467,7 +467,7 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 			v3.y -= 5.0f;
 			
 		#ifdef __CLIENT
-			// 땅치고 끝날때 이펙트 오른손
+			// Effect at the end of the ground pound, right hand
 			pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1743, XI_INDEX( 1743, XI_SKILL_CIRCLE_DUST ) ), v3 );			
 			if( pSfx )
 				pSfx->SetScale( D3DXVECTOR3( 12.0f, 12.0f, 12.0f ) );
@@ -501,7 +501,7 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 			}
 		}
 		break;
-	case OBJSTA_ATK4:   // 땅치기 스킬 - 한손
+	case OBJSTA_ATK4:   // Ground-pound skill - one hand
 		{
 			static D3DXVECTOR3 v3OldPos;
 
@@ -524,7 +524,7 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 				v2.y -= 5.0f;
 				
 			#ifdef __CLIENT
-				// 땅치고 끝날때 이펙트 왼손
+				// Effect at the end of the ground pound, left hand
 				CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1743, XI_SKILL_CIRCLE_DUST ), v2 );
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3( 9.0f, 9.0f, 9.0f ) );
@@ -556,13 +556,13 @@ void	CMover::OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj )
 
 void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
 	CModelObject *pModel = (CModelObject *)m_pModel;
 	
 #ifdef __WORLDSERVER
-	UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
-	pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+	UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
+	pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 #endif // WorldServer
 	
 	switch( dwState )
@@ -595,10 +595,10 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 	#endif // WorldServer
 		}
 		break;
-	case OBJSTA_ATK3:		// 두손으로 도끼 내려치기
+	case OBJSTA_ATK3:		// Strike down with an axe in both hands
 		{
 		#ifdef __CLIENT
-			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1615, XI_NPCSP1DIRFIRESP ), pHitObj->GetPos() );	// 이펙트를 발생 - 서버에선 생성 안됨.
+			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1615, XI_NPCSP1DIRFIRESP ), pHitObj->GetPos() );	// Generate the effect - not created on the server.
 			if( pSfx )
 				pSfx->SetAngle( -GetAngle() );
 
@@ -616,7 +616,7 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 		#endif //__WORLDSERVER
 		}
 		break;
-	case OBJSTA_ATK4:		// 주문을 외우고 플레이어들 한곳에 모인후 광역데미지 줌
+	case OBJSTA_ATK4:		// Chant a spell, gather the players in one place, then deal area damage
 		{
 			static D3DXVECTOR3	  vLocal;
 			if( m_pActMover->m_nMotionHitCount == 0 )
@@ -625,7 +625,7 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 				PLAYSND( SND_PC_BOSS_SUMMONS );
 		#endif //__CLIENT
 				
-				AngleToVectorXZ( &vLocal, GetAngle(), 5.0f );	// 때리는방향 5미터앞.
+				AngleToVectorXZ( &vLocal, GetAngle(), 5.0f );	// 5 meters ahead in the strike direction.
 				vLocal += GetPos();
 
 				FLOAT fHeight = GetWorld()->GetLandHeight( vLocal.x, vLocal.z );
@@ -652,7 +652,7 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 		#endif //__WORLDSERVER
 			}
 			else
-			if( m_pActMover->m_nMotionHitCount == 1 )		// 약 5초후에 스턴
+			if( m_pActMover->m_nMotionHitCount == 1 )		// Stun after about 5 seconds
 			{	
 		#ifdef __CLIENT
 				PLAYSND( SND_PC_BOSS_STUN );
@@ -671,18 +671,18 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 			{	
 #ifdef __CLIENT
 				D3DXVECTOR3 v3Pos = vLocal;
-				CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// 이펙트를 발생 - 서버에선 생성 안됨.
+				CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// Generate the effect - not created on the server.
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3( 0.8f, 0.8f, 0.8f ) );
 				
 				v3Pos.x += ( xRandomF( 12.0f ) + -6.0f );
-				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// 이펙트를 발생 - 서버에선 생성 안됨.
+				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// Generate the effect - not created on the server.
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3( 0.8f, 0.8f, 0.8f ) );
 				
 				v3Pos = vLocal;
 				v3Pos.z += ( xRandomF( 12.0f ) + -6.0f );
-				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// 이펙트를 발생 - 서버에선 생성 안됨.
+				pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), v3Pos );	// Generate the effect - not created on the server.
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3( 0.8f, 0.8f, 0.8f ) );
 				
@@ -702,16 +702,16 @@ void	CMover::OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj )
 	}
 }
 
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteonyker fire shot!!!
 void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
 	CModelObject *pModel = (CModelObject *)m_pModel;
 	
 #ifdef __WORLDSERVER
-	UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
-	pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+	UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
+	pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 #endif // WorldServer
 	
 	switch( dwState )
@@ -724,7 +724,7 @@ void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 			}
 		}
 		break;
-	case OBJSTA_ATK3:		// 파이어볼 발사
+	case OBJSTA_ATK3:		// Fire a fireball
 		{
 			if( m_pActMover->m_nMotionHitCount == 0 )
 			{
@@ -732,12 +732,12 @@ void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 
 				D3DXVECTOR3 vPos;
 				CModelObject *pModel = (CModelObject *)m_pModel;
-				pModel->GetEventPos( &vPos, 0 );	// 용의 입 좌표.
+				pModel->GetEventPos( &vPos, 0 );	// Dragon's mouth coordinates.
 				D3DXVec3TransformCoord( &vPos, &vPos, GetMatrixWorldPtr() );
 
 				if( IsValidObj(pTarget) )
 				{
-					OnDamage( nItemID, dwState, pTarget, &pTarget->GetPos() );		// 타겟의 좌표를 중심으로 데미지를 줌.
+					OnDamage( nItemID, dwState, pTarget, &pTarget->GetPos() );		// Deal damage centered on the target's coordinates.
 					SkillProp *pSkillProp;
 					AddSkillProp *pAddSkillProp;
 					BOOL bFind	= GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 189, SI_GEN_STUNSINGLE ), 5, "SI_GEN_STUNSINGLE" );
@@ -748,15 +748,15 @@ void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 					}
 
 	#ifdef __CLIENT
-					CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1616, XI_NPCSP1RANBALL ), vPos, GetId(), pTarget->GetPos(), pTarget->GetId(), -1 );		// 포탄
+					CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1616, XI_NPCSP1RANBALL ), vPos, GetId(), pTarget->GetPos(), pTarget->GetId(), -1 );		// Cannonball
 					if( pSfx )
 					{
 						pSfx->SetScale( D3DXVECTOR3(4.0f, 4.0f, 4.0f) );
 						{
 							FLOAT fAngXZ, fAngH;
 							D3DXVECTOR3 vDist = pTarget->GetPos() - vPos;
-							xGetDegree( &fAngXZ, &fAngH, vDist );		// 목표와의 각도구함.
-							((CSfxAtkStraight *)pSfx)->ShootSfx( fAngXZ, -fAngH, 2.0f, XI_INDEX( 1617, XI_NPCSP1RANBOOM ) );		// 날아가는 방향 설정.
+							xGetDegree( &fAngXZ, &fAngH, vDist );		// Calculate the angle to the target.
+							((CSfxAtkStraight *)pSfx)->ShootSfx( fAngXZ, -fAngH, 2.0f, XI_INDEX( 1617, XI_NPCSP1RANBOOM ) );		// Set the flight direction.
 						}
 					}
 	#endif	// __CLIENT
@@ -764,11 +764,11 @@ void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 			}
 		}
 		break;
-	case OBJSTA_ATK4:   // 날개 접었다가 펼치기
+	case OBJSTA_ATK4:   // Fold and unfold the wings
 		{
 			if( m_pActMover->m_nMotionHitCount == 0 )
 			{
-				// 광역 효과
+				// Area effect
 				SkillProp *pSkillProp;
 				AddSkillProp *pAddSkillProp;
 				BOOL bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 308, SI_GEN_BURN ), 1, "OnAttackMelee_Meteonyker" );
@@ -790,13 +790,13 @@ void	CMover::OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj )
 
 void	CMover::OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
 	CModelObject *pModel = (CModelObject *)m_pModel;
 	
 #ifdef __WORLDSERVER
-	UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
-	pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+	UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
+	pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 #endif // WorldServer
 	
 	switch( dwState )
@@ -865,59 +865,59 @@ void	CMover::OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj )
 			AddSkillProp *pAddSkillProp;
 			BOOL bSuccess;
 	
-			// 자신 힐링
+			// Heal self
 			bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ), 1, "OnAttackMelee_BigMuscle" );
 			if( bSuccess )
 				g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			//버서크
+			//Berserk
 			bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 303, SI_MUSHMOOT_BERSERK ), 1, "OnAttackMelee_Bear" );
 			if( bSuccess )
 				g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			// 우든스킨 
+			// Wooden Skin
 			bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 304, SI_MUSHMOOT_WOODENSKIN ), 1, "OnAttackMelee_Bear" );
 			if( bSuccess )
 				g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			
-			//// 힘업
+			//// Strength up
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 49, SI_ASS_CHEER_HEAPUP ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			////캐논볼
+			////Cannon Ball
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 50, SI_ASS_CHEER_CANNONBALL ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			////멘탈사인
+			////Mental Sign
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 52, SI_ASS_CHEER_MENTALSIGN ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			////비프업
+			////Beef Up
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 53, SI_ASS_CHEER_BEEFUP ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			//
 			//
-			////캐츠플렉스
+			////Cats Reflex
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 115, SI_ASS_CHEER_CATSREFLEX ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			////어큐러시
+			////Accuracy
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 116, SI_ASS_CHEER_ACCURACY ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
-			////해이스트
+			////Haste
 			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 20, SI_ASS_CHEER_HASTE ), 1, "OnAttackMelee_BigMuscle" );
 			//if( bSuccess )
 			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			
 
-			// 보스몬스터가 점점 커진다.
+			// The boss monster gradually grows larger.
 			D3DXVECTOR3 vScale = GetScale();
 
 			vScale *= 1.3f;
@@ -933,23 +933,23 @@ void	CMover::OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj )
 		break;
 	}
 }
-// 데미지를 적용하는 부분. - 공격방식에 따라서 타점한번에 어러번 호출될 수도 있다.
-// pHitObj : 데미지를 먹을 대상. NULL이면 vDamagePos의 좌표를 중심으로 데미지를 준다.
+// Part that applies damage. - Depending on the attack type, it may be called several times per hit point.
+// pHitObj: target to receive damage. If NULL, deal damage centered on the vDamagePos coordinates.
 BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVECTOR3 *pvDamagePos, DWORD dwAtkFlag )
 {
 	int nParam = 0x01;		//sun
 
-	if( IsPlayer() && IsDualWeapon() )		// 쌍칼모드냐?
+	if( IsPlayer() && IsDualWeapon() )		// Dual-wield mode?
 	{
-		if( dwAtkFlag & AF_GENERIC )	// 평타면
+		if( dwAtkFlag & AF_GENERIC )	// If a basic attack
 		{
 			switch( dwState )
 			{
-			case OBJSTA_ATK1:	nParam |= 0x01;		break; // 오른손
-			case OBJSTA_ATK2:	nParam |= 0x02;		break; // 왼손
-			case OBJSTA_ATK3:	nParam |= 0x01;		break; // 오른손
-			case OBJSTA_ATK4:	nParam |= 0x03;		break; // 양손
-			case OBJSTA_ATK5:	nParam |= 0x03;		break; // 양손
+			case OBJSTA_ATK1:	nParam |= 0x01;		break; // Right hand
+			case OBJSTA_ATK2:	nParam |= 0x02;		break; // Left hand
+			case OBJSTA_ATK3:	nParam |= 0x01;		break; // Right hand
+			case OBJSTA_ATK4:	nParam |= 0x03;		break; // Both hands
+			case OBJSTA_ATK5:	nParam |= 0x03;		break; // Both hands
 			}
 		}
 	}
@@ -978,18 +978,18 @@ BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVE
 	int	nDamage = 0;
 	if( IsPlayer() )
 	{
-		// 플레이어
+		// Player
 		nDamage = pHitObj->m_pActMover->SendDamage( dwAtkFlag, GetId(), nParam );
 	}
 	else
 	{
-		// 몬스터
+		// Monster
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItemID );
 		if( pItemProp )
 		{
 			if( pItemProp->dwSpellRegion == SRO_AROUND )
 			{
-				int nType = OBJTYPE_PLAYER;		// 플레이어들만 데미지.
+				int nType = OBJTYPE_PLAYER;		// Damage players only.
 				if( pHitObj )
 				{
 					if( dwAtkFlag == AF_MAGICSKILL )
@@ -1030,28 +1030,28 @@ BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVE
 
 
  #ifdef __WORLDSERVER
-	if( nDamage > 0 )		// THIS가 공격했는데 데미지 먹이는데 성공했다
+	if( nDamage > 0 )		// THIS attacked and succeeded in dealing damage
 	{
-		if( pHitObj->m_pActMover->GetState() & OBJSTA_ATK_MELEESKILL )	// 맞는놈이 스킬 모션중이었다.
+		if( pHitObj->m_pActMover->GetState() & OBJSTA_ATK_MELEESKILL )	// The one being hit was in a skill motion.
 		{
-			DWORD dwSkill = pHitObj->GetActParam(0);		// 현재 사용하고 있는 스킬. dwSkill
-			if( dwSkill == SKILL_INDEX( 14, SI_MER_ONE_REFLEXHIT ) )			// 리플렉히트 스킬을 쓰고 있는 중에 맞았다.
+			DWORD dwSkill = pHitObj->GetActParam(0);		// Skill currently in use. dwSkill
+			if( dwSkill == SKILL_INDEX( 14, SI_MER_ONE_REFLEXHIT ) )			// Was hit while using the Reflex Hit skill.
 			{
-				pHitObj->m_nReflexDmg += nDamage;			// 리플렉데미지는 쌓임.
+				pHitObj->m_nReflexDmg += nDamage;			// Reflex damage accumulates.
 			}
 		}
 
-		////< 어그로 추가 >
-		////몬스터가 PC를 처음 때릴경우
+		////< Add aggro >
+		////When a monster hits a PC for the first time
 		//if( IsMonster() == TRUE && m_nFirstHitObjID == NULL_ID )	
 		//{
 		//	FLAggro::SumFirstTargetAggro( *this, pHitObj->GetId() );	
 		//	m_nFirstHitObjID			= pHitObj->GetId();			
 		//}
-		////PC가 Monster 때릴 경우
+		////When a PC hits a Monster
 		//else if( IsPlayer() == TRUE && pHitObj->IsMonster() )					
 		//{
-		//	if( m_nFirstAttackerObjID == NULL_ID )						//PC가 Monster를 최초로 때린 경우
+		//	if( m_nFirstAttackerObjID == NULL_ID )						//PC first hits a Monster
 		//	{
 		//		FLAggro::SumFirstAttackerAggro( *pHitObj, GetId() );
 		//		m_nFirstHitObjID		= pHitObj->GetId();					
@@ -1067,7 +1067,7 @@ BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVE
 }
 
 //
-// 일반 공격의 타점때 호출되는 핸들러.
+// Handler called at the hit point of a normal attack.
 BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 {
 //  	if( GetAct() != OBJACT_MELEE_ATTACK ) {
@@ -1075,40 +1075,40 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 //  	}
 
 //	CModelObject	*pModel = (CModelObject *)m_pModel;
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
 #ifdef __WORLDSERVER
 	PostAIMsg( AIMSG_ATTACK_MELEE );
 #endif
 	
- 	if( m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) )	// 클락워크의 경우 때릴때 이펙트.
+ 	if( m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) )	// Effect when hitting, in the case of Clockworks.
 	{
 		OnAttackMelee_ClockWorks( dwState, pHitObj );
 		return TRUE;
 	}
 	
-	if( m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) )	// 빅머슬의 경우 때릴때 이펙트.
+	if( m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) )	// Effect when hitting, in the case of Big Muscle.
 	{
 		OnAttackMelee_BigMuscle( dwState, pHitObj );
 		m_pActMover->m_nMotionHitCount++;		
 		return TRUE;
 	}
 
-	if( m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) || m_dwIndex == OBJECT_INDEX( 1554, MI_KRRR2 ) )	// 크르릉의 경우 때릴때 이펙트.
+	if( m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) || m_dwIndex == OBJECT_INDEX( 1554, MI_KRRR2 ) )	// Effect when hitting, in the case of Krrr.
 	{
 		OnAttackMelee_Krrr( dwState, pHitObj );
 		m_pActMover->m_nMotionHitCount++;		
 		return TRUE;
 	}	
 
-	if( m_dwIndex == OBJECT_INDEX( 167, MI_MUSHMOOT ) || m_dwIndex == OBJECT_INDEX( 1552, MI_MUSHMOOT2 ) || m_dwIndex == OBJECT_INDEX( 1565, MI_GIANTTREEK1 ))	// 머쉬무트의 경우 때릴때 이펙트.
+	if( m_dwIndex == OBJECT_INDEX( 167, MI_MUSHMOOT ) || m_dwIndex == OBJECT_INDEX( 1552, MI_MUSHMOOT2 ) || m_dwIndex == OBJECT_INDEX( 1565, MI_GIANTTREEK1 ))	// Effect when hitting, in the case of Mushmoot.
 	{
 		OnAttackMelee_Bear( dwState, pHitObj );
 		m_pActMover->m_nMotionHitCount++;		
 		return TRUE;
 	}	
 
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteonyker fire shot!!!
 	if( m_dwIndex == OBJECT_INDEX( 715, MI_DU_METEONYKER ) || m_dwIndex == OBJECT_INDEX( 753, MI_DU_METEONYKER2 ) || m_dwIndex == OBJECT_INDEX( 754, MI_DU_METEONYKER3 ) ||
 		m_dwIndex == OBJECT_INDEX( 755, MI_DU_METEONYKER4 ) || m_dwIndex == OBJECT_INDEX( 1548, MI_DU_METEONYKER5 ) )
 	{
@@ -1130,19 +1130,19 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 	BOOL bDamage = TRUE;
 
 #ifdef __WORLDSERVER
-	if( IsNPC() && pHitObj->IsPlayer() && pHitObj->IsRangeObj( this, 10.0f ) == FALSE )		// 두번죽는 경우땜에 넣어봤다. 몹->유저 10미터 이상 떨어져있을때는 안맞게.
+	if( IsNPC() && pHitObj->IsPlayer() && pHitObj->IsRangeObj( this, 10.0f ) == FALSE )		// Added because of cases of dying twice. Mob->user: no hit when 10 meters or more away.
 		bDamage = FALSE;
 #endif
 	if( bDamage )
 	{
 		const DWORD attackFlag = GetAct() == OBJACT_MELEE_ATTACK ? GetActParam( 3 ) : AF_MISS;
-		bSuccess = OnDamage( nItemID, dwState, pHitObj, NULL, attackFlag );	// 데미지를 준다.
+		bSuccess = OnDamage( nItemID, dwState, pHitObj, NULL, attackFlag );	// Deal damage.
 	}
 
 #ifdef __WORLDSERVER
 	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && IsPlayer() == TRUE && bSuccess == TRUE )
 	{
-		if( dwState == OBJSTA_ATK1 && ((FLWSUser*)this)->m_playTaskBar.m_nActionPoint < 100 )	// 2타째 치는건 액션포인트 올라감.
+		if( dwState == OBJSTA_ATK1 && ((FLWSUser*)this)->m_playTaskBar.m_nActionPoint < 100 )	// On the 2nd hit, action points go up.
 		{
 			((FLWSUser*)this)->m_playTaskBar.m_nActionPoint++;
 		}
@@ -1151,16 +1151,16 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 
 #ifdef __CLIENT
 	CModelObject	*pModel = (CModelObject *)m_pModel;
-	if( bSuccess )		// 타격에 성공했다면 타격음을 플레이.
+	if( bSuccess )		// If the hit succeeded, play the hit sound.
 	{
 		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && CMover::GetActiveMover() == this )
 		{
-			if( dwState == OBJSTA_ATK1 && g_WndMng.m_pWndTaskBar->m_nActionPoint < 100 )	// 2타째 치는건 액션포인트 올라감.
+			if( dwState == OBJSTA_ATK1 && g_WndMng.m_pWndTaskBar->m_nActionPoint < 100 )	// On the 2nd hit, action points go up.
 			{
 				g_WndMng.m_pWndTaskBar->m_nActionPoint++;
 			}
 		}
-		//  플레이어는 들고 있는 무기에 따라 타격 음이 다르다.
+		//  Players have a different hit sound depending on the weapon held.
 		PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
 		if( pItemProp )
 		{
@@ -1169,11 +1169,11 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 		
 		if( IsPlayer() )
 		{
-			pModel->m_nPause = 5;	// frame 멈춤
+			pModel->m_nPause = 5;	// Freeze frame
 		}
 		else
 		{
-			pModel->m_nPause = 0;	// 몬스터는 멈추지 않음
+			pModel->m_nPause = 0;	// Monsters do not stop
 			pHitObj->m_pModel->m_nPause = 0;
 		}
 
@@ -1204,17 +1204,17 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 
 //
 //
-// 타점 이후부터 끝날때까지 계속 호출.
+// Called continuously from after the hit point until the end.
 BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 {
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 
-	if( m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) )	// 클락워크의 경우 때릴때 이펙트.
+	if( m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) )	// Effect when hitting, in the case of Clockworks.
 	{
 	#ifdef __WORLDSERVER
-		UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
+		UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
 		CModelObject *pModel = (CModelObject *)m_pModel;
-		pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+		pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 	#endif // WorldServer
 
 		switch( dwState )
@@ -1223,12 +1223,12 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 			{
 				D3DXVECTOR3 v1, v2;
 				CModelObject *pModel = (CModelObject *)m_pModel;
-				pModel->GetEventPos( &v1, 2 );		// 레이저 나가는 부분.
-				D3DXVec3TransformCoord( &v1, &v1, GetMatrixWorldPtr() );	// 월드공간으로 변환.
+				pModel->GetEventPos( &v1, 2 );		// Where the laser comes out.
+				D3DXVec3TransformCoord( &v1, &v1, GetMatrixWorldPtr() );	// Convert to world space.
 				
 				v2 = D3DXVECTOR3( 0, 0, 40.0f );
-				D3DXVec3TransformCoord( &v2, &v2, pModel->GetMatrixBone(6) );	// 6이 머리.  머리에서 v2지점의 위치를 계산.
-				D3DXVec3TransformCoord( &v2, &v2, GetMatrixWorldPtr() );	// 월드 공간으로 변환.
+				D3DXVec3TransformCoord( &v2, &v2, pModel->GetMatrixBone(6) );	// 6 is the head.  Calculate the position of point v2 from the head.
+				D3DXVec3TransformCoord( &v2, &v2, GetMatrixWorldPtr() );	// Convert to world space.
 				
 		#ifdef __CLIENT
 				extern CPartsLaser g_Laser;
@@ -1245,7 +1245,7 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 					D3DXVECTOR3 vOut;
 					if( pWorld->IntersectObjLine( &vOut, v1, v2, FALSE, TRUE, FALSE ) )
 					{
-						OnDamage( nItemID, dwState, NULL, &vOut );		// 이펙트가 터지는 위치에 데미지를 줌.
+						OnDamage( nItemID, dwState, NULL, &vOut );		// Deal damage at the position where the effect bursts.
 
 					#ifdef __CLIENT
 						CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1618, XI_NPCSP1RANSPARK ), vOut );
@@ -1259,15 +1259,15 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 			break;
 		}
 	}
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteonyker fire shot!!!
 	else
 	if( m_dwIndex == OBJECT_INDEX( 715, MI_DU_METEONYKER ) || m_dwIndex == OBJECT_INDEX( 753, MI_DU_METEONYKER2 ) || m_dwIndex == OBJECT_INDEX( 754, MI_DU_METEONYKER3 ) ||
 		m_dwIndex == OBJECT_INDEX( 755, MI_DU_METEONYKER4 ) || m_dwIndex == OBJECT_INDEX( 1548, MI_DU_METEONYKER5 ) )
 	{
 	#ifdef __WORLDSERVER
-		UpdateMatrix();		// 몸체의 특정부위에서 나는 데미지를 처리하기 위해선 서버에서도 매트릭스를 갱신해야한다.
+		UpdateMatrix();		// To handle damage from a specific part of the body, the matrix must also be updated on the server.
 		CModelObject *pModel = (CModelObject *)m_pModel;
-		pModel->UpdateMatrixBone();		// 서버에서는 본애니메이션을 하지 않으므로 GetEventPos()를 사용할 일이 있을땐 업데이트를 해줘야 한다.
+		pModel->UpdateMatrixBone();		// The server does not do bone animation, so when GetEventPos() is needed, an update must be done.
 	#endif // WorldServer
 
 		switch( dwState )
@@ -1278,14 +1278,14 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 				{
 					D3DXVECTOR3 v1, v2, v3;
 					CModelObject *pModel = (CModelObject *)m_pModel;
-					pModel->GetEventPos( &v1, 0 );		// 레이저 나가는 부분.
-					pModel->GetEventPos( &v3, 1 );		// 레이저 나가는 부분.
-					D3DXVec3TransformCoord( &v1, &v1, GetMatrixWorldPtr() );	// 월드공간으로 변환.
-					D3DXVec3TransformCoord( &v3, &v3, GetMatrixWorldPtr() );	// 월드공간으로 변환.
+					pModel->GetEventPos( &v1, 0 );		// Where the laser comes out.
+					pModel->GetEventPos( &v3, 1 );		// Where the laser comes out.
+					D3DXVec3TransformCoord( &v1, &v1, GetMatrixWorldPtr() );	// Convert to world space.
+					D3DXVec3TransformCoord( &v3, &v3, GetMatrixWorldPtr() );	// Convert to world space.
 
 					v2 = D3DXVECTOR3( 0, 0, 40.0f );
-					D3DXVec3TransformCoord( &v2, &v2, pModel->GetMatrixBone(6) );	// 6이 머리.  머리에서 v2지점의 위치를 계산.
-					D3DXVec3TransformCoord( &v2, &v2, GetMatrixWorldPtr() );	// 월드 공간으로 변환.
+					D3DXVec3TransformCoord( &v2, &v2, pModel->GetMatrixBone(6) );	// 6 is the head.  Calculate the position of point v2 from the head.
+					D3DXVec3TransformCoord( &v2, &v2, GetMatrixWorldPtr() );	// Convert to world space.
 					
 			#ifdef __CLIENT
 					D3DXVECTOR3 vDir = v3 - v1;
@@ -1320,7 +1320,7 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 						D3DXVECTOR3 vOut	= GetPos();
 //						if( pWorld->IntersectObjLine( &vOut, v1, v2, FALSE, TRUE, FALSE ) )
 						{
-							OnDamage( nItemID, dwState, NULL, &vOut );		// 이펙트가 터지는 위치에 데미지를 줌.
+							OnDamage( nItemID, dwState, NULL, &vOut );		// Deal damage at the position where the effect bursts.
 	/*
 						#ifdef __CLIENT
 							CSfx *pSfx = CreateSfx( D3DDEVICE,  XI_NPCSP1RANSPARK, vOut );
@@ -1340,20 +1340,20 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 	return TRUE;
 }
 
-// 몬스터의 특수공격 타격부분에 호출
+// Called at the hit part of a monster's special attack
 BOOL	CMover::OnAttackSP()
 {
 	int		idTarget = GetActParam( 0 );		
-	int		nItemID = GetActParam( 1 );	// 사용할 아이템 아이디
+	int		nItemID = GetActParam( 1 );	// Item id to use
 	
-	CMover* pHit = prj.GetMover( idTarget );	// 타겟의 포인터를 얻어냄.
-	if( IsInvalidObj(pHit) )	return FALSE;		// 클릭했을당시는 있었으나 발사되기전에 삭제되었다.
+	CMover* pHit = prj.GetMover( idTarget );	// Get the target's pointer.
+	if( IsInvalidObj(pHit) )	return FALSE;		// It existed when clicked but was deleted before firing.
 
 	PT_ITEM_SPEC pItemProp;
 	if( nItemID == NULL_ID || nItemID == 0 )	
-		pItemProp = GetActiveHandItemProp();	// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+		pItemProp = GetActiveHandItemProp();	// In this case, just the weapon in hand (or the default item)
 	else
-		pItemProp = g_xSpecManager->GetSpecItem( nItemID );	// 직접 아이템을 지정한 경우는 그걸로 공격함(몬스터가 주로 사용함)
+		pItemProp = g_xSpecManager->GetSpecItem( nItemID );	// If an item was specified directly, attack with that (mainly used by monsters)
 
 	if( pItemProp == NULL )
 	{
@@ -1371,10 +1371,10 @@ BOOL	CMover::OnAttackSP()
 	{
 #ifdef __CLIENT
 		if( pHit->IsLive() )
-			pHit->m_pActMover->SendDamage( AF_MONSTER_SP_CLIENT, GetId(), (nItemID << 16) );	// 09_12_21 몬스터 스페셜 공격
+			pHit->m_pActMover->SendDamage( AF_MONSTER_SP_CLIENT, GetId(), (nItemID << 16) );	// 09_12_21 Monster special attack
 #else
 		if( pHit->IsLive() )
-			pHit->m_pActMover->SendDamage( AF_GENERIC, GetId(), (nItemID << 16) );	// 직접 공격 스따일.
+			pHit->m_pActMover->SendDamage( AF_GENERIC, GetId(), (nItemID << 16) );	// Direct attack style.
 #endif
 	}
 
@@ -1382,12 +1382,12 @@ BOOL	CMover::OnAttackSP()
 }                                                         
 
 //
-//	캐릭터가 높은곳에서 떨어진 시점에 호출
+//	Called when the character has fallen from a high place
 //
 void	CMover::OnActDrop()
 {
 #ifdef __WORLDSERVER
-	if( m_pActMover->GetDmgState() & OBJSTA_DMG_FLY_ALL )		// 데미지 플라이땐 이거 안하는게 좋다.
+	if( m_pActMover->GetDmgState() & OBJSTA_DMG_FLY_ALL )		// Better not to do this during damage flying.
 		return;
 
 	if( FALSE == IsPlayer() )
@@ -1438,7 +1438,7 @@ void	CMover::OnActCollision()
 			pWndWorld->m_bLButtonDown	= FALSE;
 		}
 
-		//gmpbigsun( 20120116 ) : 장애물에 걸렸을경우 cancel action slot
+		//gmpbigsun( 20120116 ): cancel action slot when stuck on an obstacle
 		/*
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
@@ -1450,10 +1450,10 @@ void	CMover::OnActCollision()
 #endif	// __WORLDSERVER
 }
 
-// 근접스킬 동작 끝났을때.
+// When the melee skill motion ends.
 void	CMover::OnActEndMeleeSkill()
 {
-	ClearActParam();			// 행동상태 클리어
+	ClearActParam();			// Clear action state
 	m_dwFlag &= (~MVRF_SKILL);
 #ifdef __WORLDSERVER
 	if( IsPlayer() )
@@ -1467,10 +1467,10 @@ void	CMover::OnActEndMeleeSkill()
 
 }
 
-// 마법스킬 동작 끝났을때.
+// When the magic skill motion ends.
 void	CMover::OnActEndMagicSkill()
 {
-	ClearActParam();			// 행동상태 클리어
+	ClearActParam();			// Clear action state
 	m_dwFlag &= (~MVRF_SKILL);
  #ifdef __WORLDSERVER
 	if( IsPlayer() )
@@ -1483,7 +1483,7 @@ void	CMover::OnActEndMagicSkill()
  #endif 
 }
 
-// 착지(JUMP4)플래그가 사라지는 순간.
+// The moment the landing (JUMP4) flag disappears.
 void	CMover::OnActEndJump4()
 {
 	if( FALSE == IsEmptyDestPos() )
@@ -1495,18 +1495,18 @@ void	CMover::OnActEndJump4()
 	}
 }
 
-// 착지 하는 순간에 발생.
+// Occurs at the moment of landing.
 void	CMover::OnActLanding()
 {
 #ifdef __CLIENT	
 	if( m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) )
 	{
-		GetWorld()->m_pCamera->SetQuake( 60, 1.0f );		// 보스가 떨어지면 땅이 흔들림.
+		GetWorld()->m_pCamera->SetQuake( 60, 1.0f );		// When the boss lands, the ground shakes.
 	}
 #endif
 }
 
-// 전진 하는 순간에 발생.
+// Occurs at the moment of moving forward.
 void	CMover::OnActFMove()
 {
 #ifdef __WORLDSERVER
@@ -1514,9 +1514,9 @@ void	CMover::OnActFMove()
 #endif
 }
 
-// Interact 오브젝트에 착지 했을때.
-// pIAObj : 어떤 IA오브젝트에 착지했는가.
-// vPos : 착지한 this의 좌표.
+// When landing on an Interact object.
+// pIAObj: which IA object was landed on.
+// vPos: coordinates of this that landed.
 void	CMover::OnActIALanding( CObj *pIAObj, const D3DXVECTOR3 &/*vPos*/ )
 {
 	if( pIAObj->GetType() != OT_SHIP )	
@@ -1528,11 +1528,11 @@ void	CMover::OnActIALanding( CObj *pIAObj, const D3DXVECTOR3 &/*vPos*/ )
 	
 	if( IsActiveMover() )
 	{
-		if( pIA != pOldIA )	// 걸어다닐때도 계속 갱신되기땜에 매번 보낼필요는 없다.
+		if( pIA != pOldIA )	// It is updated continuously even while walking, so it need not be sent every time.
 		{
 #ifdef __CLIENT			
-			D3DXVECTOR3 vLocal = GetPos() - pIA->GetPos();		// IA오브젝트로부터의 상대 좌표를 뽑음.
-			g_DPlay.SendLocalPosFromIA( vLocal, pIA->GetId() );				// 상대좌표 서버로 전송
+			D3DXVECTOR3 vLocal = GetPos() - pIA->GetPos();		// Extract the relative coordinates from the IA object.
+			g_DPlay.SendLocalPosFromIA( vLocal, pIA->GetId() );				// Send relative coordinates to the server
 			FLTRACE_LOG( PROGRAM_NAME, _T( "SendLocalPosFromIA" ) );
 #endif //__CLIENT
 		}
@@ -1556,7 +1556,7 @@ int		CMover::OnActCollecting()
 			if( pSfx )
 			{
 				pSfx->SetAngle( -GetAngle() + 90.0f );
-				m_dwFlag |= MVRF_COLLECT;		// SFX가 생성됐음.
+				m_dwFlag |= MVRF_COLLECT;		// SFX was created.
 			}
 		}
 	}
@@ -1565,26 +1565,26 @@ int		CMover::OnActCollecting()
 }				
 */
 
-// 공격을 막 시작했을때(일반/스킬/완드 등)
+// When an attack has just started (normal/skill/wand, etc.)
 void	CMover::OnAttackStart( CMover * /*pTarget*/, OBJMSG /*dwMsg*/ )
 {
 }
 
-// this가 투명화 상태 걸려있으면 해제시킴.
+// If this has invisibility applied, release it.
 void	CMover::RemoveInvisible()
 {
 #ifdef __WORLDSERVER
-	if( GetAdjParam( DST_CHRSTATE ) & CHS_INVISIBILITY )		// 투명화 상태다.
+	if( GetAdjParam( DST_CHRSTATE ) & CHS_INVISIBILITY )		// Invisible state.
 	{
 		ResetDestParam( DST_CHRSTATE, CHS_INVISIBILITY, TRUE );
 	}
 
-	RemoveBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) );		// 해제.
+	RemoveBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) );		// Release.
 #endif // __WORLDSERVER
 }
 
 
-// pItem이 루팅가능한가를 판별.
+// Determine whether pItem can be looted.
 #ifdef __WORLDSERVER
 BOOL CMover::IsLoot( CItem *pItem, BOOL bPet )
 {
@@ -1595,22 +1595,22 @@ BOOL CMover::IsLoot( CItem *pItem, BOOL bPet )
 		return bTake;
 	}
 
-	if( pItem->m_idOwn != NULL_ID )		// 아이템에 주인이 있을때
+	if( pItem->m_idOwn != NULL_ID )		// When the item has an owner
 	{
-		// 일반적으로 떨어진 아이템.
-		CMover *pOther = prj.GetMover( pItem->m_idOwn );		// pItem을 집을 권한이 있는사람.(가령...막타)
+		// Item that fell normally.
+		CMover *pOther = prj.GetMover( pItem->m_idOwn );		// Person with authority to pick up pItem. (e.g. the last hit)
 		if( IsValidObj(pOther) )
 		{
-			if( m_idparty && (pOther->m_idparty == m_idparty) )		// 파티가 있고 나랑 같은 파티원이면 줏을수 있어요~~~ ㅋㅋㅋ
+			if( m_idparty && (pOther->m_idparty == m_idparty) )		// If there is a party and they are in the same party as me, they can pick it up~~~ lol
 				bTake = TRUE;
 		} else
-			bTake = TRUE;		// idOwn이 Invalid상태면 아무나 줏을 수 있음.
+			bTake = TRUE;		// If idOwn is Invalid, anyone can pick it up.
 		
-		if( pItem->m_idOwn == GetId() )		// 아이템의 소유권자면 집을 수 있다.
+		if( pItem->m_idOwn == GetId() )		// The item's owner can pick it up.
 			bTake = TRUE;
 		
 	} else
-		bTake = TRUE;	// 주인이 없는거면 아무나 줏을수 있다.
+		bTake = TRUE;	// If there is no owner, anyone can pick it up.
 
 	DWORD dwTime	= g_tmCurrent;
 #ifdef __EVENT_MONSTER
@@ -1626,16 +1626,16 @@ BOOL CMover::IsLoot( CItem *pItem, BOOL bPet )
 	}
 	else
 #endif // __EVENT_MONSTER
-//sun: 9차 추가분
-	if( (dwTime - pItem->m_dwDropTime) >= SEC(7) )	// 7초가 지난건 아무나 줏을 수 있다.
+//sun: 9th addition
+	if( (dwTime - pItem->m_dwDropTime) >= SEC(7) )	// After 7 seconds, anyone can pick it up.
 		bTake = TRUE;
 
-	// 펫은 리스폰된 아이템을 집을수 없음.
+	// Pets cannot pick up respawned items.
 	if( bPet && bTake )
 	{
 		if( 0 < ((CCtrl*)pItem)->m_lRespawn )
 			bTake = FALSE;
-		// 소지품이 가득 차서 해당 아이템을 획득할 수 없다
+		// Inventory is full, so the item cannot be acquired
 		FLItemElem* pItemElem	= (FLItemElem*)pItem->m_pItemBase;
 		PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
 		if( pItemProp->dwItemKind3 != IK3_GOLD && m_Inventory.IsFull( pItemElem, pItemElem->m_nItemNum ) )
@@ -1646,7 +1646,7 @@ BOOL CMover::IsLoot( CItem *pItem, BOOL bPet )
 }
 #endif // WorldServer
 
-// DoLoot의 하위 - 몹이 떨어트린 아이템을 솔로잉일때 집으려 할때 처리부
+// Sub of DoLoot - handling when picking up an item dropped by a mob while solo
 BOOL CMover::SubLootDropMobSingle( CItem *pItem )
 {
 	BOOL bSuccess = TRUE;
@@ -1715,7 +1715,7 @@ BOOL CMover::SubLootDropMobSingle( CItem *pItem )
 	return bSuccess;
 } // SubLootDropMobSingle
 
-// DoLoot의 하위 - 몹이 떨어트린 아이템을 파티가 있을때 집으려 할때 처리부
+// Sub of DoLoot - handling when picking up an item dropped by a mob when there is a party
 BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 {
 	BOOL bSuccess = TRUE;;
@@ -1728,25 +1728,25 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 	D3DXVECTOR3	vDist;
 	FLItemBase* pItemBase = pItem->m_pItemBase;
 	
-	// 아이템줍는사람 반경안에 드는 멤버들만 추려낸다.
+	// Select only the members within the radius of the item picker.
 	//mem_set( pListMember, 0, sizeof(pListMember) );
 	FLWSUser *pListMember[ 8 ] = { 0 };
 	for( int i = 0; i < pParty->m_nSizeofMember; i++ )
 	{
 		pMember		= g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[i].m_uPlayerId );
 //		if( IsValidObj( (CObj*)pMember ) )
-		// 12-3 康: 아이템 획득은 같은 맵 일정 반경에 속한 사용자로 제한해야한다.
+		// 12-3 (Kang): Item acquisition must be limited to users in the same map within a certain radius.
 		/*  
 		if( IsValidObj( (CObj*)pMember ) && GetWorld() == pMember->GetWorld() )
 		{
 			vDist = pMember->GetPos() - GetPos();
-			fDist = D3DXVec3LengthSq( &vDist );		// 아이템 줍는사람과 멤버간의 거리.
-			if( fDist < 32.0f * 32.0f )		// xx미터보다 작으면
+			fDist = D3DXVec3LengthSq( &vDist );		// Distance between the item picker and the member.
+			if( fDist < 32.0f * 32.0f )		// If less than xx meters
 			{
 				pListMember[ nMaxListMember++ ] = pMember;
 			}
 		}
-		*/ //2009.01.21 // 반경 검사에 레이어 추가
+		*/ //2009.01.21 // Added layer to the radius check
 		if( IsValidArea( pMember, 32.0f ) )
 			pListMember[ nMaxListMember++ ] = pMember;
 	}
@@ -1759,7 +1759,7 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 	{
 		switch( pParty->m_nTroupeShareItem )
 		{
-		case 1 :	// 순서분배
+		case 1 :	// Round-robin distribution
 
 			{
 				for( int i = 0 ; i < nMaxListMember ; i++ )
@@ -1785,7 +1785,7 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 				}
 			}
 			break;
-		case 2 :	// 수동분배 : 단장에게 다 들어감
+		case 2 :	// Manual distribution: everything goes to the leader
 			{
 				if( pParty->IsLeader( pListMember[0]->m_idPlayer ) )
 				{
@@ -1797,13 +1797,13 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 				}
 			}
 			break;
-		case 3 :	// 랜덤분배 : 랜덤하게 들어감
+		case 3 :	// Random distribution: goes to a random member
 			{
 				DWORD dwRand = xRandom( nMaxListMember );
 				pGetUser = pListMember[dwRand];
 			}
 			break;
-		default:	// 기본 개임분배
+		default:	// Default game distribution
 
 			{
 				pGetUser = (FLWSUser*)this; 
@@ -1841,7 +1841,7 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 			}
 			else
 			{
-				// CreateItem을 실패함 Full
+				// CreateItem failed: Full
 				if( pGetUser == pMember )
 					( (FLWSUser*)pGetUser )->AddDefinedText( TID_GAME_LACKSPACE );
 			}
@@ -1894,18 +1894,18 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 
 //
 //
-// DoLoot의 하위 - 몹이 떨어트린 아이템 루팅부...
+// Sub of DoLoot - looting of items dropped by a mob...
 BOOL CMover::SubLootDropMob( CItem *pItem )
 {
 	BOOL bSuccess = TRUE;
 #ifdef __WORLDSERVER
 	CParty *pParty	= g_PartyMng.GetParty( m_idparty );
-	if( pParty && pParty->IsMember( m_idPlayer )  )	// 파티가 있으므로 경험치 분배대로 해야함
+	if( pParty && pParty->IsMember( m_idPlayer )  )	// There is a party, so it must follow the experience distribution
 	{
-		// 파티가 있을경우 루팅 처리.
+		// Looting handling when there is a party.
 		bSuccess = SubLootDropMobParty( pItem, pParty );
 	}
-	else // 파티가 없을때~
+	else // When there is no party~
 	{
 		bSuccess = SubLootDropMobSingle( pItem );
 	}
@@ -1914,7 +1914,7 @@ BOOL CMover::SubLootDropMob( CItem *pItem )
 	return bSuccess;
 }
 
-// DoLoot의 하위 - 몹이 떨어트린게 아닌! 아이템루팅부...
+// Sub of DoLoot - looting of items NOT dropped by a mob!
 BOOL CMover::SubLootDropNotMob( CItem *pItem )
 {
 	BOOL bSuccess = TRUE;
@@ -1982,7 +1982,7 @@ BOOL CMover::SubLootDropNotMob( CItem *pItem )
 
 //////////////////////////////////////////////////////////////////////////
 //
-// 바닥에 떨어진 pItem을 갖는다.
+// Take the pItem lying on the ground.
 //
 //////////////////////////////////////////////////////////////////////////
 BOOL CMover::DoLoot( CItem *pItem )
@@ -2003,16 +2003,16 @@ BOOL CMover::DoLoot( CItem *pItem )
 	}
 	else 
 	{
-		// <아이템 로그 - 획득>
+		// <Item log - acquired>
 #ifdef __WORLDSERVER
-		if( pItem->m_bDropMob == TRUE ) // 몬스터가 떨어뜨린것만
+		if( pItem->m_bDropMob == TRUE ) // Only those dropped by monsters
 		{
-			// 몹이 떨어트린 아이템에 대한 루팅 처리
+			// Looting handling for items dropped by a mob
 			bSuccess = SubLootDropMob( pItem );
 		}
-		else	// 어떤유저가 떨어뜨린것은 줏은넘이 임자~
+		else	// For something dropped by a user, whoever picks it up is the owner~
 		{
-			// 몹이 떨어트린게 아닌 아이템의 루팅에 대한 처리
+			// Handling for looting items not dropped by a mob
 			bSuccess = SubLootDropNotMob( pItem );
 
 		}
@@ -2024,7 +2024,7 @@ BOOL CMover::DoLoot( CItem *pItem )
 		pItem->Delete();
 #ifdef __WORLDSERVER
 //		g_xWSUserManager->AddMotion( this, OBJMSG_PICKUP );
-		RemoveInvisible();		// 아이템 줏으면 투명 해제.
+		RemoveInvisible();		// Picking up an item releases invisibility.
 #endif	// __WORLDSERVER
 	}
 

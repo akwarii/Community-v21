@@ -151,7 +151,7 @@ private:
 		DWORD	dwId, dwInterval, dwTimeOut;
 
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_101012 타입에 따른 셋팅 추가
+		// mirchang_101012 Added setup according to type
 		BYTE	byFlag;
 
 		__SPAWNINFO( int nT, DWORD dwI, DWORD dwIT, BYTE byFl ) : nType( nT ), dwId( dwI ), dwInterval( dwIT ), byFlag( byFl ), dwTimeOut( 0 ) {}
@@ -170,18 +170,18 @@ private:
 
 	struct __SPAWNREGION
 	{
-		DWORD	dwWorldId;		// 월드 번호
-		CRect	rect;	// 참조 영역
+		DWORD	dwWorldId;		// World number
+		CRect	rect;	// Reference area
 		__SPAWNREGION( DWORD dwWI, CRect & r ) : dwWorldId( dwWI ), rect( r ) {}
 		D3DXVECTOR3 GetPos() { return D3DXVECTOR3( (float)( xRandom( rect.left, rect.right ) ), 0.0f, (float)( xRandom( rect.top, rect.bottom ) ) ); }
 	};
 
-	std::vector<__SPAWNREGION>	m_vecSpawnRegion;		// spawn 이벤트 진행시 아이템 및 몬스터의 생성위치(월드 및 좌표) 정보
+	std::vector<__SPAWNREGION>	m_vecSpawnRegion;		// Creation position (world and coordinates) info of items and monsters during a spawn event
 
-	std::map<BYTE, VECSPAWNINFO>	m_mapSpawnList;			// spawn 이벤트 진행시 생성될 아이템 및 몬스터 정보
-	std::map<DWORD, BYTE>		m_mapMonsterId;			// spawn 이벤트 진행시 생성된 몬스터가 이벤트용 인지 검사하기 위해 필요
-	std::map<OBJID, BYTE>		m_mapSpawnedMonster;	// spawn 이벤트 진행시 실제로 생성된 몬스터들의 목록 저장(이벤트 종료시 삭제하기 위해 필요)
-	std::vector<BYTE>			m_vecEndSpawnEvent;			// 종료된 이벤트 ID 목록( 남아있는 spawn 몬스터가 있으면 다 삭제한 후 ID를 제거한다
+	std::map<BYTE, VECSPAWNINFO>	m_mapSpawnList;			// Item and monster info to be created during a spawn event
+	std::map<DWORD, BYTE>		m_mapMonsterId;			// Needed to check whether a monster created during a spawn event is for the event
+	std::map<OBJID, BYTE>		m_mapSpawnedMonster;	// Stores the list of monsters actually created during a spawn event (needed to delete them when the event ends)
+	std::vector<BYTE>			m_vecEndSpawnEvent;			// List of ended event IDs ( if spawn monsters remain, delete them all and then remove the ID )
 
 	void	SetSpawnEvent( BYTE nId, BOOL bState );
 	__SPAWNREGION GetSpawnRegion() { return m_vecSpawnRegion.at( xRandom( m_vecSpawnRegion.size() ) ); }

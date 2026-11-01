@@ -135,8 +135,8 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 			m_fFogDensity    = script.GetFloat();
 			
 			#ifdef __YENV			
-			s_fFogStart      = m_fFogStartValue;	// 셰이더 넘기기용
-			s_fFogEnd        = m_fFogEndValue;		// 셰이더 넘기기용
+			s_fFogStart      = m_fFogStartValue;	// For passing to the shader
+			s_fFogEnd        = m_fFogEndValue;		// For passing to the shader
 			#endif //__YENV
 		#endif //__CLIENT
 		}			
@@ -219,10 +219,10 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 	m_nVisibilityLand	= (int)( m_fFarPlane / ( MAP_SIZE * MPU ) );
 #endif
 
-	// gmpbigsun:여기서 최초 MPU를 변경, 이곳에서 MPU값을 OLD_MPU로 설정하면 4로 고정되어 예전과 같음.
-	m_iMPU = g_MPU;						// __DYNAMIC_MPU가 설정된 경우 ".wld"파일에서 읽은 MPU값을 사용한다.!!!!!!!!!!!!!!!!!!!!!!!!
+	// gmpbigsun: The initial MPU is changed here; setting the MPU value to OLD_MPU here fixes it to 4 as before.
+	m_iMPU = g_MPU;						// If __DYNAMIC_MPU is set, use the MPU value read from the ".wld" file.!!!!!!!!!!!!!!!!!!!!!!!!
 
-	// 파일명 보관 
+	// Keep the file name
 	FLSplitPath( szPathName, drive, _countof( drive ), dir, _countof( dir ), name, _countof( name ), ext, _countof( ext ) );
 	FLStrcpy( m_szFilePath, _countof( m_szFilePath ), dir );
 	FLStrcpy( m_szFileName, _countof( m_szFileName ), name );
@@ -231,8 +231,8 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 #ifdef __WORLDSERVER
 	FLStrcpy( m_lpszWorld, _countof( m_lpszWorld ), m_szFileName );
 
-	int nView = 1;								// 시야 1 = 64미터 
-	if( m_dwWorldID == WI_WORLD_GUILDWAR )	// 길드대전 맵은 시야 2배 
+	int nView = 1;								// View range 1 = 64 meters
+	if( m_dwWorldID == WI_WORLD_GUILDWAR )	// Guild war map has double the view range
 		nView = 2;
 
 	nView = nView + ( OLD_MPU - m_iMPU );
@@ -287,7 +287,7 @@ void CWorld::DeleteLayerControls( int nLayer )
 
 #endif	// __LAYER_1021
 
-// 동적 오브젝트 스크립트 로드
+// Load dynamic object script
 #ifdef __LAYER_1021
 BOOL CWorld::LoadObject( int nLayer )
 #else	// __LAYER_1021
@@ -322,7 +322,7 @@ BOOL CWorld::LoadObject()
 		if( IsUsableDYO( pObj ) )
 		{
 			ADDOBJ( pObj, TRUE, nLayer );
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notification
 			if (pObj->GetType() == OT_MOVER)
 			{
 				if (tagCHARACTER* lpChar = static_cast<CMover*>(pObj)->GetCharacter())
@@ -345,7 +345,7 @@ BOOL CWorld::LoadObject()
 	
 	// __XSHIPBUS
 #ifdef __IAOBJ0622	
-	if( GetID() == WI_WORLD_MADRIGAL )	// 마드리갈 읽을때 테스트비공정띄우기
+	if( GetID() == WI_WORLD_MADRIGAL )	// Spawn a test airship when loading Madrigal
 	{
 		CObj *pObj	= CreateObj( D3DDEVICE, OT_SHIP, 4 );
 		D3DXVECTOR3 vPos = D3DXVECTOR3( 6997.2f, 124.2f, 3243.7f );
@@ -399,7 +399,7 @@ BOOL CWorld::LoadObject()
 }
 #endif // __WORLDSERVER
 
-// 저장 포맷을 실제 스트링으로 변환 
+// Convert the storage format to an actual string
 void RegionDesc_SaveFormatToString( wchar_t* pwszDesc )
 {
 	wchar_t* pwszSrc = pwszDesc;
@@ -413,7 +413,7 @@ void RegionDesc_SaveFormatToString( wchar_t* pwszDesc )
 		pwszSrc++;
 	}
 }
-// 실제 스트링을 저장 포맷으로 변경 
+// Convert an actual string to the storage format
 void RegionDesc_StringToSaveFormat( wchar_t* pwszDesc )
 {
 	wchar_t* pwszSrc = pwszDesc;
@@ -576,7 +576,7 @@ BOOL CWorld::ReadRespawn( CScript& s )
 		nVersion = 5;	
 	if( s.Token == _T( "respawn6" ) )
 		nVersion = 6;
-	if( s.Token == _T( "respawn7" ) )		//sun: 10차 전승시스템	Neuz, World, Trans
+	if( s.Token == _T( "respawn7" ) )		//sun: 10th Succession (Transcendence) system	Neuz, World, Trans
 		nVersion = 7;
 	if( s.Token == _T( "respawn8" ) )
 		nVersion = 8;
@@ -620,8 +620,8 @@ BOOL CWorld::ReadRespawn( CScript& s )
 #ifdef __WORLDSERVER
 		if( pMoverProp )
 		{
-			// PK서버가 아니면 가드를 skip한다.
-			if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )	// 한국의 경우 skip하지 않는다.
+			// Skip guards if not a PK server.
+			if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )	// Not skipped in Korea.
 				if( pMoverProp->dwClass == RANK_GUARD && g_eLocal.GetState( EVE_PK ) == FALSE ) 
 					return TRUE;
 			
@@ -722,7 +722,7 @@ BOOL CWorld::ReadRespawn( CScript& s )
 			}
 			pInfo->m_CtrlElem.m_dwSetGender = s.GetNumber();
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession (Transcendence) system	Neuz, World, Trans
 			int maxjob = 0;
 			if(nVersion <= 6)
 				maxjob = 16;
@@ -940,9 +940,9 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 
 BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 {
-	//gmpbigsun : CWorld::Process중 지워야 할 포인터를 가지고있는 m_apDeleteObjs가 landscape를 새로 읽을 경우 
-	//			  초기화 되지 않는 문제로 인해 자주 crash되었는데 개발초기부터 201006까지 수년간 이런문제를 안고 있었던거 같다.
-	//            m_nDeleteObjs는 어떠한 이유로든 지워지는 Landsacpe가 있다면 0으로 초기화 되어야 한다. 그 안에 오브젝트는 삭제되므로...
+	//gmpbigsun : m_apDeleteObjs, which holds pointers to be deleted during CWorld::Process, was not initialized when a landscape is newly loaded,
+	//			  which caused frequent crashes; this problem seems to have existed for years from early development until 201006.
+	//            m_nDeleteObjs must be reset to 0 whenever any Landscape is deleted for any reason, since the objects inside are deleted...
 	DeleteObjects();
 
 	CString strFileName;
@@ -954,7 +954,7 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 	int x, z;
 	WorldPosToLand( vPos, x, z );
 
-	// 랜드 이동이 없다. 리턴. 
+	// No land movement. Return.
 	if( x == m_nCharLandPosX && z == m_nCharLandPosZ )
 		return FALSE;
 
@@ -970,7 +970,7 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 				CLandscape* pLand = m_apLand[ i * m_nLandWidth + j];
 				if( pLand == NULL )
 				{
-					//! gmpbigsun : pLand는 할당이 이미 끝난 녀석이다 왜 지우지 않았나;;;
+					//! gmpbigsun : pLand has already been allocated; why was it not deleted;;;
 					// delete pLand;
 
 					strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName, j , i );
@@ -995,11 +995,11 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 
 	if( bEraseOldLand )
 	{
-		// 현재 보이지 않는 랜드는 파괴 읽을 때는 3*3을 읽고, 파괴는 현재 위치에서 4*4를 벗어난 것들.
-		// 만약 파괴할 때 3*3를 벗어난 것을 파괴하면 캐릭터는 조금만 움직여도 재로딩을 하게 될지 모르기 때문이다.
-		// 즉, 3*3을 벗어난 것을 파괴하게 되면 늘 3*3 정도가 로딩을 유지하게 되는데, 
-		// 그렇게 되면 로딩 빈도가 잦아져 속도가 느려지게 되는 것이다. 로딩 데이타를 유지하는 것은
-		// 4*4로 하여 로딩 빈도를 낮춘다.
+		// Destroy lands that are not currently visible. When reading, 3*3 is read, and destruction applies to those outside 4*4 from the current position.
+		// Because if things outside 3*3 were destroyed, the character might trigger reloading after only a small move.
+		// That is, if things outside 3*3 are destroyed, about 3*3 is always kept loaded,
+		// which increases loading frequency and slows things down. To keep loaded data,
+		// use 4*4 to lower the loading frequency.
 		CRect rect( x - m_nVisibilityLand - 1, z - m_nVisibilityLand - 1, x + m_nVisibilityLand + 2, z + m_nVisibilityLand + 2 );
 		for( int i = 0; i < m_nLandHeight; i++ )
 		{
@@ -1022,8 +1022,8 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 				
 			}			
 		}
-		// 사용하지 않는 모델을 파괴한다.
-		// 정적인것만 이리로 들어와야 한다. 동적인것(스키닝을 쓰는것)이 여기서 파괴되면 안된다.
+		// Destroy unused models.
+		// Only static ones should come in here. Dynamic ones (using skinning) must not be destroyed here.
 		for( MapStrToPtrItor itor = prj.m_modelMng.m_mapFileToMesh.begin(); itor != prj.m_modelMng.m_mapFileToMesh.end(); /*itor++*/ )
 		{
 			CModel* pModel = ( CModel* )(*itor).second;
@@ -1058,7 +1058,7 @@ void	CWorld::DeleteObjects()
 		if( m_pObjFocus == pObj )
 			SetObjFocus( NULL );
 
-		//sun: 9, 9-10차 펫
+		//sun: 9, 9-10th pet
 		CWndWorld* pWndWorld	= (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		if( pWndWorld )
 		{
@@ -1070,10 +1070,10 @@ void	CWorld::DeleteObjects()
 
 		if( CObj::m_pObjHighlight == pObj )
 			CObj::m_pObjHighlight = NULL;
-		// 화면에 출력되고 있는 오브젝트인가.
-		if( pObj->m_ppViewPtr )					//sun : (가끔)pObj->m_ppViewPtr이 이미 지워진 상태다 문제가 많군 제길
-		{										//오브젝트 삭제과정에 문제가 있다. 어디선가 꼬이고 있다 추적하기에 시간과 의욕이 없다.
-			// 그렇다면 화면 출력 배열에서 자신을 삭제 
+		// Is it an object being output on screen.
+		if( pObj->m_ppViewPtr )					//sun : (Sometimes) pObj->m_ppViewPtr is already deleted. Lots of problems, damn it
+		{										//There is a problem in the object deletion process. Something is tangled somewhere; I have no time or motivation to trace it.
+			// If so, delete itself from the screen output array
 			*pObj->m_ppViewPtr = NULL;	
 			pObj->m_ppViewPtr = NULL;
 		}
@@ -1093,7 +1093,7 @@ void	CWorld::DeleteObjects()
 
 /*
 #ifdef __IVERSION_NODARKON
-				// x가 11 이하면 완전히 갈 수 없도록 하자.
+				// If x is 11 or less, make it completely inaccessible.
 				if( x <= 11 || ( x == 12 && y == 9 ) || ( x == 12 && y == 8 ) )
 				{
 					for( int i = 0; i < ( MAP_SIZE + 1 ) * ( MAP_SIZE + 1 ); i++ )
@@ -1113,7 +1113,7 @@ void	CWorld::DeleteObjects()
 						aHeightMap[ i ] += HGT_NOMOVE;
 					}
 				}
-				if( x == 12 && y == 7 ) // 대각선 
+				if( x == 12 && y == 7 ) // diagonal 
 				{
 					int x2max = 0;
 					for( int y2  = 0; y2 < ( MAP_SIZE + 1 ); y2++ )
@@ -1158,14 +1158,14 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 				if( g_eLocal.GetState( EVE_PK ) == FALSE )
 					return FALSE;
 			}
-			// 길드 대전
+			// Guild war
 			if( _stricmp( pCharacter->m_szKey, "MaFl_GuildWar" ) == 0
 					|| _stricmp( pCharacter->m_szKey, "MaFl_Donaris" ) == 0 )
 			{
 				if( g_eLocal.GetState( EVE_GUILDCOMBAT ) == FALSE )
 					return FALSE;
 			}
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild war
  			if( _stricmp( pCharacter->m_szKey, "MaFl_Annie" ) == 0
  					|| _stricmp( pCharacter->m_szKey, "MaFl_Amos" ) == 0 )
  			{
@@ -1187,7 +1187,7 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 			}
 
 // 			// don't load designer & artist in taiwan & japan
-// 			// 일본, 대만에서 제외
+// 			// Excluded in Japan and Taiwan
 // 			if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_HK )// || g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 // 			{
 // 				if( _stricmp( pCharacter->m_szKey, "MaFl_HairShop" ) == 0
@@ -1195,7 +1195,7 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 // 					return FALSE;
 // 			}
 
-			// 13차 레인보우 레이스 - 진행 채널에서만 표시하게...
+			// 13th Rainbow Race - display only on the channel in progress...
 			if( _stricmp( pCharacter->m_szKey, "MaFl_RainbowStart" ) == 0 )
 			{
 				if( g_eLocal.GetState( EVE_RAINBOWRACE ) == FALSE )
@@ -1208,7 +1208,7 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 	return TRUE;
 }
 
-// 특정 국가만 출력하도록 스크립트에서 설정[character.inc - SetLang(LANG_...)]
+// Set in the script so it is output only for specific countries [character.inc - SetLang(LANG_...)]
 BOOL CWorld::IsUsableDYO2( LPCHARACTER pCharacter )
 {
 	if( pCharacter->m_vecdwLanguage.empty() )
@@ -1297,7 +1297,7 @@ void CWorld::DriveOut( int nLayer )
 			FLWSUser* pUser	= static_cast<FLWSUser*>( m_apObject[i] );
 			switch( GetID() )
 			{
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 				case WI_WORLD_MINIROOM : CHousingMng::GetInstance()->GoOut( pUser ); break;
 				default :
 					if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( GetID() ) )

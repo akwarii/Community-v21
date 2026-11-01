@@ -8,17 +8,17 @@
 #include "../../../CommonDefine/FLTypes.h"
 
 
-// 쪽지 기능관련 스트럭쳐 
+// Structure for the memo (note) feature
 struct TAG_ENTRY
 {
-	u_long		idFrom;				// 누가 
-	DWORD		dwDate;				// 언제 
-	char		szString[256];		// 쪽지 내용 
+	u_long		idFrom;				// Who
+	DWORD		dwDate;				// When
+	char		szString[256];		// Memo content
 };
 
-const int MAX_TAGS = 20;			// 최대 쪽지 저장치 
+const int MAX_TAGS = 20;			// Maximum memo storage
 
-// 길드 스탯 enum
+// Guild stat enum
 enum GUILD_STAT
 {
 	GUILD_STAT_LOGO,
@@ -29,26 +29,26 @@ enum GUILD_STAT
 
 const int WANTED_MSG_MAX = 20;
 
-// 포상금 항목 
+// Bounty item
 struct WANTED_ENTRY
 {
-	char		szPlayer[64];						// 현상범 이름 
-	long		nEnd;								// 마감일 
-	__int64		nGold;								// 현상금액 
-	char		szMsg[WANTED_MSG_MAX + 1];			// 십자평 
+	char		szPlayer[64];						// Wanted player name
+	long		nEnd;								// Deadline
+	__int64		nGold;								// Bounty amount
+	char		szMsg[WANTED_MSG_MAX + 1];			// Cross-shaped comment
 };
 
 
-// 길드 창고 로그 기능 world,database,neuz
+// Guild bank log feature world,database,neuz
 const int GUILDBANKLOGVIEW_MAX = 100;
 
 struct __GUILDBANKLOG_ENTRY
 {
-	char		szPlayer[42];						// 케릭터 이름 
-	long		nDate;								// 날짜 
-	long		nItemID;								// 아이템아이디,돈
-	long		nItemAbilityOption;								// 아이템아이디,돈
-	long		nItemCount;								// 아이템숫자
+	char		szPlayer[42];						// Character name
+	long		nDate;								// Date
+	long		nItemID;								// Item ID, money
+	long		nItemAbilityOption;								// Item ID, money
+	long		nItemCount;								// Item count
 	__GUILDBANKLOG_ENTRY()
 	{
 		szPlayer[0]	= '\0';
@@ -59,12 +59,12 @@ struct __GUILDBANKLOG_ENTRY
 	};
 };
 
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character sealing trade feature world,database,neuz
 const int SEALCHAR_MAX = 3;
 
 struct __SEALCHAR_ENTRY
 {
-	char		szPlayer[42];						// 케릭터 이름 
+	char		szPlayer[42];						// Character name
 	u_long		idPlayer;							//  
 	long		nPlayerSlot;								//
 	__SEALCHAR_ENTRY()

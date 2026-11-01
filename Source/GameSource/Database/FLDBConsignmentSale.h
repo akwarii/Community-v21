@@ -112,7 +112,7 @@ public:
 
 	static FLDBConsignmentSale & GetInstance();
 
-	bool					_AddItem_AndSendRegistedCount( const DPID dpid, const FLSaleInfo & kSaleInfo );				//Send와 같이 묶은건 순서 동기화 때문
+	bool					_AddItem_AndSendRegistedCount( const DPID dpid, const FLSaleInfo & kSaleInfo );				//Bundled together with Send because of order synchronization
 	bool					_PopItem_AndSendRegistedCount( FLSaleInfo & o_kSaleInfo, const DPID dpid, const UINT64 u64SaleInfoSRL );
 
 private:
@@ -161,10 +161,10 @@ private:
 	std::map< FLOnePriceKey , UINT64/*SaleSRL*/ >				m_mapSorted_OnePrice;
 	std::map< FLIntKey/*nAbilityOption*/ , UINT64/*SaleSRL*/ >	m_mapSorted_AbilityOption;
 
-	// 만료된 등록 아이템
+	// Expired registered items
 	std::map< UINT64/*SaleSRL*/, FLSaleInfo >					m_mapExpiredSaleInfo;	
 
-	// 유저 등록 카운트
+	// User registration count
 	std::map< u_long/*PlayerID*/, FLRegistCount >				m_mapUserRegistCount;
 
 protected:		//no lock
@@ -178,7 +178,7 @@ inline FLDBConsignmentSale & DB_CONSIGNMENT_SALE()	{	return FLDBConsignmentSale:
 
 
 
-//----------------------------------------------------- template 펑션 구현 시작 ---------------------------------------------------------//
+//----------------------------------------------------- template function implementation start ---------------------------------------------------------//
 
 
 template < class _Map >
@@ -253,7 +253,7 @@ void FLDBConsignmentSale::getList_FromMap( std::vector< UINT64 > & o_vec
 		}
 	}
 
-	// 시간 만료 아이템 정리
+	// Clean up time-expired items
 	for( std::vector< UINT64 >::iterator it = vecExpired.begin(); it != vecExpired.end(); ++it )
 	{
 		const UINT64 u64SRL	= *it;

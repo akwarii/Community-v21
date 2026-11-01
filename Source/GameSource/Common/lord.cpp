@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-//sun: 12, 군주
+//sun: 12, Lord
 
 #include "lord.h"
 
@@ -181,10 +181,10 @@ void IElection::SetNextBegin( void )
 
 time_t IElection::GetNextBegin( void )
 {
-	// 간격 설정
+	// Set interval
 	CTime timeNext	= CTime( GetBegin() ) + CTimeSpan( property.nDays, 0, 0, 0 );
-	if( !GetBegin() )	// 최초 선거라면
-	{	// 현재 시간 이 후 가장 가까운 시작 시간을 계산
+	if( !GetBegin() )	// If this is the first election
+	{	// Calculate the nearest start time after the current time
 		CTime timeCur	= CTime::GetCurrentTime();
 		int nDayOfWeek	= timeCur.GetDayOfWeek();
 		int d	= property.nDayOfWeek - nDayOfWeek;
@@ -243,15 +243,15 @@ void IElection::EndVote( u_long idPlayer )
 	SortVote();
 
 	if( idPlayer == 0 )
-		idPlayer	= GetResult();	// 투표 결과 반환
+		idPlayer	= GetResult();	// Return vote result
 	if( DoTestEndVote( idPlayer ) )
 	{
-		m_pLord->Set( idPlayer );	// 군주 설정
-		m_pLord->ResetSkill();	// 군주 스킬 대기 시간 초기화
-		PrepareNext();	// 선거 준비 상태로 변경
-									// 입후보자 목록 초기화
-									// 개시 시간 설정
-									// 선거 식별자 증가
+		m_pLord->Set( idPlayer );	// Set lord
+		m_pLord->ResetSkill();	// Reset lord skill cooldown
+		PrepareNext();	// Change to election preparation state
+									// Reset candidate list
+									// Set start time
+									// Increase election identifier
 	}
 	DoEndVoteComplete();
 }
@@ -499,7 +499,7 @@ float ILordEvent::GetEFactor( int iEEvent )
 {
 	if( iEEvent >= (int)( m_vEFactor.size() ) )
 		return 1.0F;
-	// second로 되있이서 수정했습니다~ 
+	// It was in seconds, so I fixed it~
 	return m_vEFactor.at( iEEvent ).first;
 }
 

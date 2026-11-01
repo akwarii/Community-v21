@@ -44,7 +44,7 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem, 
 
 	switch( nResult )
 	{
-	case ERR_MISMATCH_USE_LEVEL:		// 사용할수 없습니다. 이 아이템은 %s레벨에서만 사용할수 있습니다.
+	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
 			//mem_set( szMessage, 0, sizeof( szMessage ) );
@@ -53,19 +53,19 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem, 
 		}
 		break;
 
-	case ERR_MISMATCH_ENCHANT_LEVEL:	// 제련 재료의 레벨이 맞지 않습니다.
+	case ERR_MISMATCH_ENCHANT_LEVEL:	// The refining material's level does not match.
 		{
 			pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL );
 		}
 		break;
 
-	case ERR_DONOT_RESET_BIND:			// 해당 아이템의 속성은 귀속 해제가 불가능한 속성입니다.
+	case ERR_DONOT_RESET_BIND:			// The attribute of that item cannot have its binding released.
 		{
 			pUser->AddDefinedText( TID_ITEM_CANCEL_ERROR2 );
 		}
 		break;
 
-	case ERR_NOT_BIND_ITEM:				// 귀속 상태가 아닌 아이템은 귀속 해제를 할 수 없습니다.
+	case ERR_NOT_BIND_ITEM:				// An item that is not bound cannot have its binding released.
 		{
 			pUser->AddDefinedText( TID_ITEM_CANCEL_ERROR1 );
 		}
@@ -80,7 +80,7 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem, 
 	case ERR_SUCCESS_BARUNA_PIERCING_PROB:
 		break;
 
-	default:							// 아이템을 사용할 수 없습니다.
+	default:							// The item cannot be used.
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );
 		}
@@ -112,7 +112,7 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem )
 
 	switch( nResult )
 	{
-	case ERR_MISMATCH_USE_LEVEL:		// 사용할수 없습니다. 이 아이템은 %s레벨에서만 사용할수 있습니다.
+	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
 			//mem_set( szMessage, 0, sizeof( szMessage ) );
@@ -129,7 +129,7 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem )
 		pUser->AddText( "파티가 없거나 파티장이 아니거나 해서 사용 못했다는 텍스트 아이디 필요" );
 		break;
 
-	default:							// 아이템을 사용할 수 없습니다.
+	default:							// The item cannot be used.
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );
 		}
@@ -292,7 +292,7 @@ int		FLUseActiveItem::CheckActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem, FL
 		return ERR_MISMATCH_USE_LEVEL;
 	}
 
-	if( pSrcItemProp->nUseLimitGroup > 0 )		// 사용 제한 등급이 있는 경우
+	if( pSrcItemProp->nUseLimitGroup > 0 )		// If there is a use restriction grade
 	{
 		if( pUser->HasUseLimitGroupItemBuff( pSrcItemProp->nUseLimitGroup ) == true )
 		{
@@ -336,7 +336,7 @@ int		FLUseActiveItem::CheckActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem )
 		return ERR_MISMATCH_USE_LEVEL;
 	}
 
-	if( pSrcItemProp->nUseLimitGroup > 0 )		// 사용 제한 등급이 있는 경우
+	if( pSrcItemProp->nUseLimitGroup > 0 )		// If there is a use restriction grade
 	{
 		if( pUser->HasUseLimitGroupItemBuff( pSrcItemProp->nUseLimitGroup ) == true )
 		{
@@ -409,7 +409,7 @@ int		FLUseActiveItem::UseColosseumBossRate( FLWSUser* pUser, FLItemElem* pSrcIte
 			if( CInstanceDungeonHelper::GetInstance()->SetAdditinalRealMonsterRate( pUser, pSrcItemProp->nEffectValue ) == TRUE )
 			{
 				//////////////////////////////////////////////////////////////////////////
-				// BEGIN110502 진보스 출현 확률 증가 주문서 버프를 띄워줍시다.. 같은 콜로세움 안에 있는 단원들에게만..
+				// BEGIN110502 Let's show the true-boss appearance probability increase scroll buff.. only to the members inside the same Colosseum..
 				for( int nTh = 0; nTh < pParty->GetSizeofMember(); ++nTh )
 				{
 					u_long uPartyMemberId	= pParty->GetPlayerId( nTh );

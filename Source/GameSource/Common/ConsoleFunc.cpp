@@ -225,10 +225,10 @@ void _sfx_link( std::vector< string >& arg )
 
 	if( g_pPlayer )
 	{
-		CSfx *pSfx = CreateSfx( D3DDEVICE, index, g_pPlayer->GetPos(), g_pPlayer->GetId() );  // 시전동작이기때문에 무조건 자기에게 나타난다.
+		CSfx *pSfx = CreateSfx( D3DDEVICE, index, g_pPlayer->GetPos(), g_pPlayer->GetId() );  // Since this is a cast motion, it always appears on the caster.
 		if( pSfx )
 		{
-			pSfx->SetPartLink( 0 );		// 오른손에 링크.
+			pSfx->SetPartLink( 0 );		// Link to the right hand.
 			pSfx->SetPartLink( 1 );
 		}
 
@@ -259,7 +259,7 @@ void _test_func( std::vector< string >& arg )
 	if( pGuild )
 		bAuthority = pGuild->IsAuthority( g_pPlayer->m_idPlayer, PF_GUILDHOUSE_UPKEEP );
 
-	if( !bAuthority )		//유지비 권한이 없으면 
+	if( !bAuthority )		//If there is no upkeep authority
 	{
 		g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_TAX_LEVEL ) );
 		return;
@@ -436,7 +436,7 @@ void RandomMoving( DWORD dt )
 
 void ConsoleRegister( )
 {	
-	// 여기서 명령 문자열 과 함수를 등록합니다.
+	// Register command strings and functions here.
 	CONSOLE_REGISTER( string("help"), CON_DATA::VT_FUNCTION, _help_commend, string("도움말") );	
 	CONSOLE_REGISTER( string("?"), CON_DATA::VT_FUNCTION, _help_commend, string("도움말") );
 	CONSOLE_REGISTER( string("pos"), CON_DATA::VT_FUNCTION, _show_mypos, string("내좌표 출력") );
@@ -531,7 +531,7 @@ void _update_console( )
 			g_bKeyTable[ 'L' ] = FALSE;
 			if( !g_WndMng.m_pWndProxyMarket )
 			{
-				//유저정보 요청
+				//User info request
 				FLPacket_UserInfoReq kPacket;
 				g_DPlay.SendPacket( &kPacket );
 				
@@ -629,7 +629,7 @@ void _update_console( )
 			}
 			else
 			{
-				//원래는 mdldyna.inc에 등록이 된걸 만들어야 하지만 테스트이기때문에 파일이름으로 불러들임
+				//Normally one registered in mdldyna.inc should be created, but since this is a test it loads by file name
 				g_pPlayer->CreateEnchantEffect_NEW( 1, "fly_sfx_fire_level5" );
 				g_Console._bTestMTE = FALSE;
 			}
@@ -645,7 +645,7 @@ void _update_console( )
 			else
 				SAFE_DELETE( g_WndMng.m_pWndColosseumReadyToStart );
 
-			g_WndMng.OpenMessageBox( prj.GetText(TID_COLOSSEUM_JINBOSS01), MB_OKCANCEL, g_WndMng.m_pWndColosseumReadyToStart );	//진보스 확률 업이다 진짜 사용할래?
+			g_WndMng.OpenMessageBox( prj.GetText(TID_COLOSSEUM_JINBOSS01), MB_OKCANCEL, g_WndMng.m_pWndColosseumReadyToStart );	//Real boss probability up. Do you really want to use this?
 		}
 		else if( GetAsyncKeyState( VK_ADD ) & 0x80000 )
 		{

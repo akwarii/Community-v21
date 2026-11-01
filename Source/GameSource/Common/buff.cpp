@@ -46,9 +46,9 @@ IBuff::~IBuff( )
 //_SUN_SKILLSFX_TO_LUA
 void IBuff::TerminateWorking( )
 {
-	//gmpbigsun : Mover에 지워져야할 인덱스를 유지하고 CSfx객체 내부에서 Index비교검사후 제거 했었음.
-	// XI_*** 제거함 (IBuff가 생성소멸을 담당)
-	//소멸자에서 호출되며, 즉각 생성했던 sfx를 제거한다.
+	//gmpbigsun : Kept in Mover the index to be removed, and removed it after an index comparison check inside the CSfx object.
+	// Removed XI_*** (IBuff handles creation and destruction)
+	//Called from the destructor, and immediately removes the sfx that was created.
 	SAFE_DELETE( m_pSfx );
 }
 #endif
@@ -119,9 +119,9 @@ DWORD IBuff::GetRemain()
 	}
 	
 	DWORD dwElapsedTime = ::timeGetTime() - GetInst();
-	if( dwElapsedTime >= GetTotal() )	// 남은 시간은 총 버프 시간보다 클 수 없다.
+	if( dwElapsedTime >= GetTotal() )	// Remaining time cannot be greater than the total buff time.
 	{
-		return 0;						// 실제로 버프 제거는 시간 만료 후 다음 프로세스에서 하기 때문에 발생 가능하다.
+		return 0;						// This can occur because buff removal actually happens in the next process after time expiry.
 	}
 
 	return GetTotal() - dwElapsedTime;
@@ -397,8 +397,8 @@ BOOL IBuff::Process( CMover* pMover, DWORD tmCurrent )
 #ifdef __CLIENT
 void IBuff::CreateSFX( CMover* pMover )
 {
-	//gmpbigsun: 이제는 sfx를 월드에 등록하지 않고 무버가 관리한다.
-	//CreateSfx의 마지막 인자를 주목하라. 월드에 관리를 맞길것인가에 대한 BOOL값
+	//gmpbigsun: Now the sfx is not registered in the world but managed by the mover.
+	//Note the last argument of CreateSfx: a BOOL for whether to leave management to the world
 
 	if( GetType() == BUFF_SKILL )
 	{
@@ -406,9 +406,9 @@ void IBuff::CreateSFX( CMover* pMover )
 
 		if( pSkillProp && !HasSFX() )
 		{
-			FLOAT fSkillTime	= (float)GetTotal() / 1000.0F;	// 초단위
+			FLOAT fSkillTime	= (float)GetTotal() / 1000.0F;	// In seconds
 			SetSFX();
-			// 지속 효과: dwSfxObj4
+			// Persistent effect: dwSfxObj4
 			if( pSkillProp->dwSfxObj4 != NULL_ID )
 			{
 				if( GetTotal() == 0 )
@@ -416,8 +416,8 @@ void IBuff::CreateSFX( CMover* pMover )
 				else
 				{
 					//gmpbigsun( 20100908 ) : #10212
-					//버프사용도중 같은버프를 사용했을때 sfx의 frame을 초기화 해줘야 하는데 해당 루틴도 없고, 방법도 전무하다.
-					//고로 무한으로 설정해서 버프가 끝나지 않는한 sfx가 계속 유지되게 함
+					//When the same buff is used while a buff is active, the sfx frame should be reset, but there is no such routine and no way to do it.
+					//So set it to infinite so the sfx persists until the buff ends
 					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(), 
 						D3DXVECTOR3( 0, 0, 0), pMover->GetId(), -1, FALSE ); //(int)( fSkillTime ) );
 				}
@@ -430,9 +430,9 @@ void IBuff::CreateSFX( CMover* pMover )
 
 		if( pItemProp && !HasSFX() )
 		{
-			FLOAT fSkillTime	= (float)GetTotal() / 1000.0F;	// 초단위
+			FLOAT fSkillTime	= (float)GetTotal() / 1000.0F;	// In seconds
 			SetSFX();
-			// 지속 효과: dwSfxObj4
+			// Persistent effect: dwSfxObj4
 			if( pItemProp->dwSfxObj4 != NULL_ID )
 			{
 				if( GetTotal() == 0 )
@@ -440,8 +440,8 @@ void IBuff::CreateSFX( CMover* pMover )
 				else
 				{
 					//gmpbigsun( 20100908 ) : #10212
-					//버프사용도중 같은버프를 사용했을때 sfx의 frame을 초기화 해줘야 하는데 해당 루틴도 없고, 방법도 전무하다.
-					//고로 무한으로 설정해서 버프가 끝나지 않는한 sfx가 계속 유지되게 함
+					//When the same buff is used while a buff is active, the sfx frame should be reset, but there is no such routine and no way to do it.
+					//So set it to infinite so the sfx persists until the buff ends
 					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pItemProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(), 
 						D3DXVECTOR3( 0, 0, 0), pMover->GetId(), -1, FALSE ); //(int)( fSkillTime ) );
 				}
@@ -493,7 +493,7 @@ void IBuffItemBase::Release( CBuffMgr* pBuffMgr )
 				ParsingCommand( szCommand, pBuffMgr->GetMover(), TRUE );
 			}
 		}
-		if( pProp->dwItemKind2 == IK2_BUFF_TOGIFT )	// 버프 시간 만료되면 아이템 지급하는 시스템(IK2_BUFF_TOGIFT)
+		if( pProp->dwItemKind2 == IK2_BUFF_TOGIFT )	// System that gives an item when buff time expires (IK2_BUFF_TOGIFT)
 		{
 			FLWSUser* pUser = static_cast<FLWSUser*>( pBuffMgr->GetMover() );
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pProp->dwReferTarget1 );
@@ -516,7 +516,7 @@ void IBuffItemBase::Release( CBuffMgr* pBuffMgr )
 			}
 		}
 
-		// TODO : 거래중계 추가등록 가능 개수 아이템 만료 통보 @@@@@@
+		// TODO : trade brokerage - expiry notification for items with additional registrable count @@@@@@
 		if( pProp->dwItemKind3 == IK3_TRADEREGISTERITEM && _GetContentState( CT_CONSIGNMENT_MARKET ) != CS_NOT_SUPPORTED )
 		{
 			using namespace nsConsignmentSale;
@@ -901,7 +901,7 @@ BOOL CBuffSkill::HasDstParam( CMover* pMover, DWORD dwDstParam )
 	pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, GetId(), GetLevel(), "CBuffSkill.HasDstParam" );
 	for( int i = 0; i < MAX_SKILL_PARAM; i++ )
 	{
-		if( pAddSkillProp->dwDestParam[i] == dwDstParam )	// 악행스킬인지 왜 체크를 하는가...
+		if( pAddSkillProp->dwDestParam[i] == dwDstParam )	// Why check whether it is a harmful skill...
 		{
 			return TRUE;
 		}
@@ -961,7 +961,7 @@ bool	CBuffSkill::IsValidBuff( CMover* /*pMover*/ )
 
 void CBuffSkill::OnExpire( CMover* pMover )
 {
-	if( GetId() == SKILL_INDEX( 308, SI_GEN_BURN ) )	// 화상 스킬
+	if( GetId() == SKILL_INDEX( 308, SI_GEN_BURN ) )	// Burn skill
 	{
 		SkillProp* pSkillProp	= prj.GetSkillProp( GetId() );
 		int nMin	= pSkillProp->dwAbilityMin;
@@ -1133,7 +1133,7 @@ BOOL CBuffMgr::HasBuff( WORD wType, WORD wId )
 	//return GetBuff( wType, wId ) != NULL;
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100806 삭제 예정 버프 검사 추가
+	// mirchang_100806 Added check for buffs scheduled for deletion
 	IBuff* pBuff = GetBuff( wType, wId );
 
 	if( pBuff != NULL )
@@ -1191,7 +1191,7 @@ BOOL CBuffMgr::HasBuffByIk3( DWORD dwIk3 )
 	//return GetBuffByIk3( dwIk3 ) != NULL;
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100806 삭제 예정 버프 검사 추가
+	// mirchang_100806 Added check for buffs scheduled for deletion
 	IBuff* pBuff = GetBuffByIk3( dwIk3 );
 
 	if( pBuff != NULL )
@@ -1428,7 +1428,7 @@ void CBuffMgr::RemoveBuff( IBuff* pBuff, BOOL bFake )
 		return;
 	}
 
-	if( pBuff->GetRemove() == FALSE )	// pBuff에 대하여 RemoveBuff의 최초 호출 시 Release 호출
+	if( pBuff->GetRemove() == FALSE )	// Call Release on the first call of RemoveBuff for pBuff
 	{
 		pBuff->Release( this );
 
@@ -1546,7 +1546,7 @@ void CBuffMgr::Process()
 			/************************************************************************/
 			/*
 			2012.09.04
-			모든 버프의 삭제는 서버의 통보를 받고 삭제하도록 변경.
+			All buff deletion changed to occur upon notification from the server.
 			*/
 			/************************************************************************/
 #ifdef __WORLDSERVER
@@ -1574,8 +1574,8 @@ void CBuffMgr::RemoveBuffs( DWORD dwFlags, DWORD dwParam )
 		}
 		if(
 			( ( dwFlags & RBF_UNCONDITIONAL )
-//sun: 13, 하우징 시스템
-				&& !pBuff->IsIk1( IK1_HOUSING )	// 하우징 버프는 "버프해제" 명령으로 삭제 안됨.
+//sun: 13, Housing system
+				&& !pBuff->IsIk1( IK1_HOUSING )	// Housing buffs are not removed by the "remove buffs" command.
 			)
 			|| ( ( dwFlags & RBF_COMMON ) && GetMover() && pBuff->IsCommon() )
 			|| ( ( dwFlags & RBF_IK3 ) && pBuff->IsIk3( dwParam ) )
@@ -1684,7 +1684,7 @@ void CBuffMgr::Serialize( CAr & ar )
 				pBuff->Serialize( ar, GetMover() );
 
 				//////////////////////////////////////////////////////////////////////////
-				// DB에 저장된 버프 남은 시간이 속성에 들어가 있는 시간보다 넘을 경우 날려버린다.
+				// If the buff remaining time saved in DB exceeds the time in the attributes, discard it.
 #ifdef __WORLDSERVER
 				if( pBuff->IsValidBuff( GetMover() ) == true )
 				{
@@ -1790,7 +1790,7 @@ void CBuffMgr::ToString( char* szString, size_t cchString )
 		}
 		if( pBuff->GetType() == BUFF_EQUIP )
 			continue;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 		if( pBuff->GetType() == BUFF_ITEM )
 		{
 			PT_ITEM_SPEC pProp	= g_xSpecManager->GetSpecItem( pBuff->GetId() );

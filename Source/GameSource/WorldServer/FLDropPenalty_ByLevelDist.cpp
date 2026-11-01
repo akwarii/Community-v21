@@ -23,7 +23,7 @@ FLDropPenalty_ByLevelDist & FLDropPenalty_ByLevelDist::GetInstance()
 
 void FLDropPenalty_ByLevelDist::Load()
 {
-	//아이템이 로드된 후
+	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropLevelPenalty.csv" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
@@ -52,7 +52,7 @@ void FLDropPenalty_ByLevelDist::Load()
 		const float fItemRate	= kScript.GetFloat( TRUE );
 		const float fGoldRate	= kScript.GetFloat( TRUE );
 
-		//if( line == 1 )					// 제목 스킵
+		//if( line == 1 )\t\t\t\t\t// Skip title
 		//	continue;
 
 		//2. insert
@@ -65,7 +65,7 @@ void FLDropPenalty_ByLevelDist::Load()
 		m_vecPenaltyRate.push_back( FLPenaltyRate_Data( nLevelMax, fItemRate, fGoldRate ) );
 	}
 
-	//검증
+	//Validation
 	int nOldLevel				= 0;
 	for( FLPenaltyRateVec::const_iterator it = m_vecPenaltyRate.begin(); it != m_vecPenaltyRate.end(); ++it )
 	{

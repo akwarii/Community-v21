@@ -4,16 +4,16 @@
 #include "WndFontColorInfo.h"
 
 //---------------------------------------------------------------------------------------------
-// 되도록 구조체 이름은 폰트 칼라를 쓰는 클레스와 동일하게 해주세요 :)
+// Please give struct names the same name as the class that uses the font color :)
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 베이스
+// Window base
 //---------------------------------------------------------------------------------------------
 typedef struct stWndBase
 {
-	CWndFontColorInfo	m_stDefault;					// 기본 폰트색상
+	CWndFontColorInfo	m_stDefault;					// Default font color
 
 	stWndBase()
 	{
@@ -32,13 +32,13 @@ typedef struct stWndBase
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 트리 컨트롤
+// Window tree control
 //---------------------------------------------------------------------------------------------
 typedef struct stWndTreeCtrl
 {
 
-	CWndFontColorInfo	m_stDefault;					// 기본 폰트색상
-	CWndFontColorInfo	m_stSelect;						// 선택 된 트리 아이템 폰트색상
+	CWndFontColorInfo	m_stDefault;					// Default font color
+	CWndFontColorInfo	m_stSelect;						// Selected tree item font color
 
 	stWndTreeCtrl()
 	{
@@ -59,13 +59,13 @@ typedef struct stWndTreeCtrl
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 탭 컨트롤
+// Window tab control
 //---------------------------------------------------------------------------------------------
 typedef struct stWndTabCtrl
 {
 
-	CWndFontColorInfo	m_stDefault;					// 기본 폰트색상
-	CWndFontColorInfo	m_stSelectTab;					// 선택 된 탭 폰트색상
+	CWndFontColorInfo	m_stDefault;					// Default font color
+	CWndFontColorInfo	m_stSelectTab;					// Selected tab font color
 
 	stWndTabCtrl()
 	{
@@ -86,18 +86,18 @@ typedef struct stWndTabCtrl
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 버튼 컨트롤
+// Window button control
 //---------------------------------------------------------------------------------------------
 typedef struct stWndButton
 {
 
-	CWndFontColorInfo	m_stMainMenuDesc;					// 메인 메뉴 설명 폰트색상
-	CWndFontColorInfo	m_stMainMenuShortcut;				// 메인 메뉴 단축키 폰트색상
+	CWndFontColorInfo	m_stMainMenuDesc;					// Main menu description font color
+	CWndFontColorInfo	m_stMainMenuShortcut;				// Main menu shortcut font color
 
-	CWndFontColorInfo	m_stPush;							// 버튼 눌렀을 때 폰트색상
-	CWndFontColorInfo	m_stHighLight;						// 버튼 하이라이트 일 때 폰트색상
-	CWndFontColorInfo	m_stDisable;						// 버튼 비 활성화 일 때 폰트색상
-	CWndFontColorInfo	m_stShadow;							// 버튼 글씨 그림자 폰트 색상
+	CWndFontColorInfo	m_stPush;							// Font color when button is pressed
+	CWndFontColorInfo	m_stHighLight;						// Font color when button is highlighted
+	CWndFontColorInfo	m_stDisable;						// Font color when button is disabled
+	CWndFontColorInfo	m_stShadow;							// Button text shadow font color
 
 	stWndButton()
 	{
@@ -128,12 +128,12 @@ typedef struct stWndButton
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 텍스트
+// Window text
 //---------------------------------------------------------------------------------------------
 typedef struct stWndText
 {
 
-	CWndFontColorInfo	m_stDefault;					// 기본 폰트색상
+	CWndFontColorInfo	m_stDefault;					// Default font color
 
 	stWndText()
 	{
@@ -152,14 +152,14 @@ typedef struct stWndText
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 리스트 박스
+// Window list box
 //---------------------------------------------------------------------------------------------
 typedef struct stWndListBox
 {
 
-	CWndFontColorInfo	m_stSelectColor;			// 선택 폰트색상
-	CWndFontColorInfo	m_stMouseOverColor;			// 마우스 오버 폰트색상
-	CWndFontColorInfo	m_stInvalidColor;			// 유효하지 않은 폰트색상
+	CWndFontColorInfo	m_stSelectColor;			// Selected font color
+	CWndFontColorInfo	m_stMouseOverColor;			// Mouse-over font color
+	CWndFontColorInfo	m_stInvalidColor;			// Invalid font color
 
 	stWndListBox()
 	{
@@ -182,15 +182,15 @@ typedef struct stWndListBox
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 다이얼로그
+// Window dialog
 //---------------------------------------------------------------------------------------------
 typedef struct stWndDialog
 {
-	CWndFontColorInfo	m_stGroupBoxTitle;				// 그룹박스 타이틀 폰트 색상
+	CWndFontColorInfo	m_stGroupBoxTitle;				// Group box title font color
 
-	CWndFontColorInfo	m_stKeyButtonDetault;			// 키 버튼 기본 폰트 색상
-	CWndFontColorInfo	m_stKeyButtonSelect;			// 키 버튼 선택 폰트 색상
-	CWndFontColorInfo	m_stKeyButtonRollOver;			// 키 버튼 마우스 롤 오버 폰트 색상
+	CWndFontColorInfo	m_stKeyButtonDetault;			// Key button default font color
+	CWndFontColorInfo	m_stKeyButtonSelect;			// Key button selected font color
+	CWndFontColorInfo	m_stKeyButtonRollOver;			// Key button mouse roll-over font color
 
 	stWndDialog()
 	{
@@ -217,12 +217,12 @@ typedef struct stWndDialog
 
 
 //---------------------------------------------------------------------------------------------
-// 편집 문자열
+// Edit string
 //---------------------------------------------------------------------------------------------
 typedef struct stEditSring
 {
 
-	CWndFontColorInfo	m_stDefault;					// 기본 폰트색상
+	CWndFontColorInfo	m_stDefault;					// Default font color
 
 	stEditSring()
 	{
@@ -241,17 +241,17 @@ typedef struct stEditSring
 
 
 //---------------------------------------------------------------------------------------------
-// 서버 선택
+// Server selection
 //---------------------------------------------------------------------------------------------
 typedef struct stWndSelectServer
 {
 
-	CWndFontColorInfo	m_stServerListSelect;			// 서버 리스트 선택
-	CWndFontColorInfo	m_stServerListMouseOver;		// 서버 리스트 마우스 오버
- 	CWndFontColorInfo	m_stServerListInvalid;			// 서버 리스트 선택 불가
-	CWndFontColorInfo	m_stMultiListSelect;			// 채널 리스트 선택
-	CWndFontColorInfo	m_stMultiListMouseOver;			// 채널 리스트 마우스 오버
-	CWndFontColorInfo	m_stMultiListInvalid;			// 채널 리스트 선택 불가
+	CWndFontColorInfo	m_stServerListSelect;			// Server list selection
+	CWndFontColorInfo	m_stServerListMouseOver;		// Server list mouse over
+ 	CWndFontColorInfo	m_stServerListInvalid;			// Server list unselectable
+	CWndFontColorInfo	m_stMultiListSelect;			// Channel list selection
+	CWndFontColorInfo	m_stMultiListMouseOver;			// Channel list mouse over
+	CWndFontColorInfo	m_stMultiListInvalid;			// Channel list unselectable
 
 	stWndSelectServer()
 	{
@@ -281,14 +281,14 @@ typedef struct stWndSelectServer
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트
+// Quest
 //---------------------------------------------------------------------------------------------
 typedef struct stWndQuestDetail
 {
 
-	CWndFontColorInfo	m_stQuestCondition;				// 퀘스트 완료조건	
-	CWndFontColorInfo	m_stQuestConditionSelect;		// 퀘스트 완료조건 선택
-	CWndFontColorInfo	m_stQuestConditionComplete;		// 퀘스트 완료조건 완료
+	CWndFontColorInfo	m_stQuestCondition;				// Quest completion condition	
+	CWndFontColorInfo	m_stQuestConditionSelect;		// Quest completion condition selected
+	CWndFontColorInfo	m_stQuestConditionComplete;		// Quest completion condition completed
 
 	stWndQuestDetail()
 	{
@@ -311,13 +311,13 @@ typedef struct stWndQuestDetail
 
 
 //---------------------------------------------------------------------------------------------
-// 작업 바
+// Taskbar
 //---------------------------------------------------------------------------------------------
 typedef struct stWndTaskBar
 {
-	CWndFontColorInfo	m_stToolTip_ShortCutApplet;		// 작업 바에 윈도우
-	CWndFontColorInfo	m_stToolTip_ShortCutHotKey;		// 작업 바에 단축키
-	CWndFontColorInfo	m_stToolTip_ShortCutMotion;		// 작업 바에 행동
+	CWndFontColorInfo	m_stToolTip_ShortCutApplet;		// Window on the taskbar
+	CWndFontColorInfo	m_stToolTip_ShortCutHotKey;		// Shortcut on the taskbar
+	CWndFontColorInfo	m_stToolTip_ShortCutMotion;		// Action on the taskbar
 	
 	stWndTaskBar()
 	{
@@ -341,12 +341,12 @@ typedef struct stWndTaskBar
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁
+// Tooltip
 //---------------------------------------------------------------------------------------------
 typedef struct stToolTip
 {
-	CWndFontColorInfo	m_stToolTip;					// 일반적인 툴팁
-	CWndFontColorInfo	m_stPutEquipItemText;			// [ 착용 중인 아이템 ] 이란 툴팁 폰트 색상
+	CWndFontColorInfo	m_stToolTip;					// General tooltip
+	CWndFontColorInfo	m_stPutEquipItemText;			// Font color of the "[ Equipped item ]" tooltip
 
 	stToolTip()
 	{
@@ -367,16 +367,16 @@ typedef struct stToolTip
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 캐릭터 정보 
+// Window character info
 //---------------------------------------------------------------------------------------------
 typedef struct stWndCharInfo
 {
-	CWndFontColorInfo	m_stPropertyNameColor;					// 캐릭터 정보 속성 이름 폰트색상
-	CWndFontColorInfo	m_stPropertyNumberColor;				// 캐릭터 정보 속성 숫자 폰트색상
-	CWndFontColorInfo	m_stIncreasePropertyNumberColor;		// 캐릭터 정보 속성 숫자 증가 폰트색상
+	CWndFontColorInfo	m_stPropertyNameColor;					// Character info attribute name font color
+	CWndFontColorInfo	m_stPropertyNumberColor;				// Character info attribute number font color
+	CWndFontColorInfo	m_stIncreasePropertyNumberColor;		// Character info attribute number increase font color
 
-	CWndFontColorInfo	m_stIncreaseAbilityNumberColor;			// 캐릭터 능력치 숫자 증가 폰트색상
-	CWndFontColorInfo	m_stDecreaseAbilityNumberColor;			// 캐릭터 능력치 숫자 감소 폰트색상
+	CWndFontColorInfo	m_stIncreaseAbilityNumberColor;			// Character stat number increase font color
+	CWndFontColorInfo	m_stDecreaseAbilityNumberColor;			// Character stat number decrease font color
 
 	stWndCharInfo()
 	{
@@ -404,14 +404,14 @@ typedef struct stWndCharInfo
 
 
 //---------------------------------------------------------------------------------------------
-// 펫 상태 창
+// Pet status window
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPetStatus
 {
-	CWndFontColorInfo	m_stPropertyNameColor;				// 펫 정보 속성 이름 폰트색상
-	CWndFontColorInfo	m_stPropertyNameShadowColor;		// 펫 정보 속성 이름 그림자 폰트색상
-	CWndFontColorInfo	m_stPropertyValueColor;				// 펫 정보 속성 숫자 폰트색상
-	CWndFontColorInfo	m_stGaugeValueColor;				// 펫 정보 게이지 숫자 폰트색상
+	CWndFontColorInfo	m_stPropertyNameColor;				// Pet info attribute name font color
+	CWndFontColorInfo	m_stPropertyNameShadowColor;		// Pet info attribute name shadow font color
+	CWndFontColorInfo	m_stPropertyValueColor;				// Pet info attribute number font color
+	CWndFontColorInfo	m_stGaugeValueColor;				// Pet info gauge number font color
 
 	stWndPetStatus()
 	{
@@ -436,11 +436,11 @@ typedef struct stWndPetStatus
 
 
 //---------------------------------------------------------------------------------------------
-// 파티 정보 창
+// Party info window
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPartyInfo
 {
-	CWndFontColorInfo	m_stLeader;						// 파티 리더 정보 폰트색상
+	CWndFontColorInfo	m_stLeader;						// Party leader info font color
 
 	stWndPartyInfo()
 	{
@@ -459,12 +459,12 @@ typedef struct stWndPartyInfo
 
 
 //---------------------------------------------------------------------------------------------
-// 파티 스킬 창
+// Party skill window
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPartySkill
 {
-	CWndFontColorInfo	m_stlessPoint;						// 스킬을 배웠으나 포인트 부족 폰트색상
-	CWndFontColorInfo	m_stNoLearnSkill;					// 스킬을 안 배웠음 폰트색상
+	CWndFontColorInfo	m_stlessPoint;						// Font color for a skill that was learned but lacks points
+	CWndFontColorInfo	m_stNoLearnSkill;					// Font color for a skill that was not learned
 
 	stWndPartySkill()
 	{
@@ -485,16 +485,16 @@ typedef struct stWndPartySkill
 
 
 //---------------------------------------------------------------------------------------------
-// 메신져
+// Messenger
 //---------------------------------------------------------------------------------------------
 typedef struct stWndMessengerEx
 {
-	CWndFontColorInfo	m_stName;					// 이름 폰트색상
-	CWndFontColorInfo	m_stNameShadow;				// 이름 그림자 폰트색상
-	CWndFontColorInfo	m_stState;					// 상태 폰트색상
-	CWndFontColorInfo	m_stCampusPoint;			// 캠퍼스 포인트 폰트색상
-	CWndFontColorInfo	m_stServer;					// 서버 폰트색상
-	CWndFontColorInfo	m_stChannel;				// 채널 폰트색상
+	CWndFontColorInfo	m_stName;					// Name font color
+	CWndFontColorInfo	m_stNameShadow;				// Name shadow font color
+	CWndFontColorInfo	m_stState;					// State font color
+	CWndFontColorInfo	m_stCampusPoint;			// Campus point font color
+	CWndFontColorInfo	m_stServer;					// Server font color
+	CWndFontColorInfo	m_stChannel;				// Channel font color
 
 	stWndMessengerEx()
 	{
@@ -523,13 +523,13 @@ typedef struct stWndMessengerEx
 
 
 //---------------------------------------------------------------------------------------------
-// 친구 창 ( In 메신져 )
+// Friend window ( In Messenger )
 //---------------------------------------------------------------------------------------------
 typedef struct stWndFriendCtrlEx
 {
-	CWndFontColorInfo	m_stVisitAllow;					// 미니룸 입장 허가
-	CWndFontColorInfo	m_stSelect;						// 선택 폰트색상
-	CWndFontColorInfo	m_stBlock;						// 차단 폰트색상
+	CWndFontColorInfo	m_stVisitAllow;					// Miniroom entry permission
+	CWndFontColorInfo	m_stSelect;						// Selected font color
+	CWndFontColorInfo	m_stBlock;						// Blocked font color
 
 	stWndFriendCtrlEx()
 	{
@@ -553,11 +553,11 @@ typedef struct stWndFriendCtrlEx
 
 
 //---------------------------------------------------------------------------------------------
-// 길드 창 ( In 메신져 )
+// Guild window ( In Messenger )
 //---------------------------------------------------------------------------------------------
 typedef struct stWndGuildCtrlEx
 {
-	CWndFontColorInfo	m_stSelect;						// 선택 폰트색상
+	CWndFontColorInfo	m_stSelect;						// Selected font color
 
 	stWndGuildCtrlEx()
 	{
@@ -576,11 +576,11 @@ typedef struct stWndGuildCtrlEx
 
 
 //---------------------------------------------------------------------------------------------
-// 사제 창 ( In 메신져 )
+// Master-disciple window ( In Messenger )
 //---------------------------------------------------------------------------------------------
 typedef struct stWndCampus
 {
-	CWndFontColorInfo	m_stSelect;						// 선택 폰트색상
+	CWndFontColorInfo	m_stSelect;						// Selected font color
 
 	stWndCampus()
 	{
@@ -599,11 +599,11 @@ typedef struct stWndCampus
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 하우징
+// Window housing
 //---------------------------------------------------------------------------------------------
 typedef struct stWndHousing
 {
-	CWndFontColorInfo	m_stSelect;						// 선택 폰트색상
+	CWndFontColorInfo	m_stSelect;						// Selected font color
 
 	stWndHousing()
 	{
@@ -622,11 +622,11 @@ typedef struct stWndHousing
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 하우징
+// Window guild housing
 //---------------------------------------------------------------------------------------------
 typedef struct stWndGuildHousing
 {
-	CWndFontColorInfo	m_stDeploy;						// 입장허가 폰트색상
+	CWndFontColorInfo	m_stDeploy;						// Entry permission font color
 
 	stWndGuildHousing()
 	{
@@ -645,12 +645,12 @@ typedef struct stWndGuildHousing
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 공헌창
+// Window guild contribution
 //---------------------------------------------------------------------------------------------
 typedef struct stWndGuildMetricCtrl
 {
-	CWndFontColorInfo	m_stItemCount;				// 각각의 개수 폰트 색상
-	CWndFontColorInfo	m_stItemCountShadow;		// 각각의 개수의 그림자 폰트 색상
+	CWndFontColorInfo	m_stItemCount;				// Font color of each count
+	CWndFontColorInfo	m_stItemCountShadow;		// Shadow font color of each count
 
 	stWndGuildMetricCtrl()
 	{
@@ -671,12 +671,12 @@ typedef struct stWndGuildMetricCtrl
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 대전 개인 순위
+// Window guild war individual ranking
 //---------------------------------------------------------------------------------------------
 typedef struct stWndGuildCombatRank_Class
 {
-	CWndFontColorInfo	m_st1stPlayer;			// 1등 유져 폰트 색상
-	CWndFontColorInfo	m_stSelfPlayer;			// 플레어어 자신 폰트 색상
+	CWndFontColorInfo	m_st1stPlayer;			// 1st place user font color
+	CWndFontColorInfo	m_stSelfPlayer;			// Player's own font color
 
 	stWndGuildCombatRank_Class()
 	{
@@ -697,17 +697,17 @@ typedef struct stWndGuildCombatRank_Class
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 상점 
+// Window shop
 //---------------------------------------------------------------------------------------------
 typedef struct stWndShop_Cart
 {
-	CWndFontColorInfo	m_stlessUserMoney;						// 돈이 적을 때의 구입 예상 가격 폰트색상
-	CWndFontColorInfo	m_stEnoughUserMoney;					// 돈이 충분 할 때의 구입 예상 가격 폰트색상
+	CWndFontColorInfo	m_stlessUserMoney;						// Font color of the expected purchase price when money is low
+	CWndFontColorInfo	m_stEnoughUserMoney;					// Font color of the expected purchase price when money is sufficient
 
-	CWndFontColorInfo	m_stShoppingBagItemCount;				// 쇼핑 백에 담겨져 있는 아이템 각각의 개수 폰트 색상
-	CWndFontColorInfo	m_stShoppingBagItemCountShadow;			// 쇼핑 백에 담겨져 있는 아이템 각각의 개수의 그림자 폰트 색상
+	CWndFontColorInfo	m_stShoppingBagItemCount;				// Font color of the count of each item in the shopping bag
+	CWndFontColorInfo	m_stShoppingBagItemCountShadow;			// Shadow font color of the count of each item in the shopping bag
 
-	CWndFontColorInfo	m_stTotalShoppingBagItemCount;			// 쇼핑 백에 담겨져 있는 아이템의 총 개수 폰트 색상
+	CWndFontColorInfo	m_stTotalShoppingBagItemCount;			// Font color of the total item count in the shopping bag
 
 	stWndShop_Cart()
 	{
@@ -739,12 +739,12 @@ typedef struct stWndShop_Cart
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 엘딘의 항아리
+// Window Eldin's Jar
 //---------------------------------------------------------------------------------------------
 typedef struct stWndElldinsJar
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndElldinsJar()
 	{
@@ -765,12 +765,12 @@ typedef struct stWndElldinsJar
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 인벤토리 ( 인벤토리 위에 있는 장비들... 네이밍 내가 안했음 )
+// Window inventory ( the equipment above the inventory... I didn't do the naming )
 //---------------------------------------------------------------------------------------------
 typedef struct stWndInventory
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndInventory()
 	{
@@ -791,12 +791,12 @@ typedef struct stWndInventory
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 아이템 컨트롤 ( 인벤토리 밑에 아이템들... 네이밍 내가 안했음 )
+// Window item control ( the items below the inventory... I didn't do the naming )
 //---------------------------------------------------------------------------------------------
 typedef struct stWndItemCtrl
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndItemCtrl()
 	{
@@ -817,12 +817,12 @@ typedef struct stWndItemCtrl
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 편지 보내기
+// Window send letter
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPostSend
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndPostSend()
 	{
@@ -843,12 +843,12 @@ typedef struct stWndPostSend
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 편지 받기
+// Window receive letter
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPostReceive
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndPostReceive()
 	{
@@ -869,12 +869,12 @@ typedef struct stWndPostReceive
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 편지 읽기
+// Window read letter
 //---------------------------------------------------------------------------------------------
 typedef struct stWndPostRead
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
 
 	stWndPostRead()
 	{
@@ -895,12 +895,12 @@ typedef struct stWndPostRead
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 멤버 탭
+// Window guild member tab
 //---------------------------------------------------------------------------------------------
 typedef struct stWndGuildTabMember
 {
-	CWndFontColorInfo	m_stSelect;								// 선택 폰트색상
-	CWndFontColorInfo	m_stOffLine;							// 오프라인 폰트색상
+	CWndFontColorInfo	m_stSelect;								// Selected font color
+	CWndFontColorInfo	m_stOffLine;							// Offline font color
 
 	stWndGuildTabMember()
 	{
@@ -922,12 +922,12 @@ typedef struct stWndGuildTabMember
 
 
 //---------------------------------------------------------------------------------------------
-// 버프
+// Buff
 //---------------------------------------------------------------------------------------------
 typedef struct stWndBuffStatus
 {
-	CWndFontColorInfo	m_stBuffSkillTime;						// 스킬 버프 지속 시간 폰트색상
-	CWndFontColorInfo	m_stBuffSkillTimeShadow;				// 스킬 버프 지속 시간 그림자 폰트색상
+	CWndFontColorInfo	m_stBuffSkillTime;						// Skill buff duration font color
+	CWndFontColorInfo	m_stBuffSkillTimeShadow;				// Skill buff duration shadow font color
 
 	stWndBuffStatus()
 	{
@@ -948,11 +948,11 @@ typedef struct stWndBuffStatus
 
 
 //---------------------------------------------------------------------------------------------
-// 버프
+// Buff
 //---------------------------------------------------------------------------------------------
 typedef struct stWndMgr
 {
-	CWndFontColorInfo	m_stBuffSkillToolTipAbility;						// 스킬 버프 툴팁에 능력치 옵션 폰트색상
+	CWndFontColorInfo	m_stBuffSkillToolTipAbility;						// Font color of the stat option in the skill buff tooltip
 
 	stWndMgr()
 	{
@@ -971,11 +971,11 @@ typedef struct stWndMgr
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물
+// Madrigal's gift
 //---------------------------------------------------------------------------------------------
 typedef struct stWndMadrigalGift
 {
-	CWndFontColorInfo	m_stToolTip;							// 툴팁 폰트색상
+	CWndFontColorInfo	m_stToolTip;							// Tooltip font color
 
 	stWndMadrigalGift()
 	{
@@ -986,13 +986,13 @@ typedef struct stWndMadrigalGift
 
 
 //---------------------------------------------------------------------------------------------
-// 프리프 조각 시스템
+// Flyff Piece system
 //---------------------------------------------------------------------------------------------
 typedef struct stWndFlyffPieceSystem
 {
-	CWndFontColorInfo	m_stGuildText;							// 안내 문구 폰트색상
-	CWndFontColorInfo	m_stLoadingText;						// 로딩 문구 폰트색상
-	CWndFontColorInfo	m_stItemListEmptyText;					// 아이템 리스트가 비어있다는 문구 폰트색상
+	CWndFontColorInfo	m_stGuildText;							// Guide text font color
+	CWndFontColorInfo	m_stLoadingText;						// Loading text font color
+	CWndFontColorInfo	m_stItemListEmptyText;					// Font color of the text saying the item list is empty
 
 
 	stWndFlyffPieceSystem()
@@ -1006,11 +1006,11 @@ typedef struct stWndFlyffPieceSystem
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 월드
+// Window world
 //---------------------------------------------------------------------------------------------
 typedef struct stWndWorld
 {
-	CWndFontColorInfo	m_stExpBuffIconToolTipItemName;			// 경험치 버프 아이콘 툴팁 아이템 이름 색상
+	CWndFontColorInfo	m_stExpBuffIconToolTipItemName;			// EXP buff icon tooltip item name color
 
 	stWndWorld()
 	{
@@ -1028,12 +1028,12 @@ typedef struct stWndWorld
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 아이템 지속일자 컨트롤
+// Window item duration control
 //---------------------------------------------------------------------------------------------
 typedef struct stWndCommItemCtrl
 {
-	CWndFontColorInfo	m_stItemName;						// 아이템 이름 색상
-	CWndFontColorInfo	m_stToolTipItemName;				// 툴팁 아이템 이름 색상
+	CWndFontColorInfo	m_stItemName;						// Item name color
+	CWndFontColorInfo	m_stToolTipItemName;				// Tooltip item name color
 	
 	stWndCommItemCtrl()
 	{
@@ -1054,11 +1054,11 @@ typedef struct stWndCommItemCtrl
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 인스턴스 메시지
+// Window instance message
 //---------------------------------------------------------------------------------------------
 typedef struct stWndInstantMsg
 {
-	CWndFontColorInfo	m_stMessage;						// 메시지 색상
+	CWndFontColorInfo	m_stMessage;						// Message color
 	
 	stWndInstantMsg()
 	{
@@ -1077,13 +1077,13 @@ typedef struct stWndInstantMsg
 
 
 //---------------------------------------------------------------------------------------------
-// 범용 아이템 교환 창
+// General item exchange window
 //---------------------------------------------------------------------------------------------
 typedef struct stWndCommonItemExchange
 {
-	CWndFontColorInfo	m_stItemCount;							// 아이템 개수 폰트색상
-	CWndFontColorInfo	m_stItemCountShadow;					// 아이템 개수 그림자 폰트색상
-	CWndFontColorInfo	m_stNotEnoughItemCount;					// 아이템 개수 부족할 때의 폰트색상
+	CWndFontColorInfo	m_stItemCount;							// Item count font color
+	CWndFontColorInfo	m_stItemCountShadow;					// Item count shadow font color
+	CWndFontColorInfo	m_stNotEnoughItemCount;					// Item count font color when insufficient
 
 	stWndCommonItemExchange()
 	{

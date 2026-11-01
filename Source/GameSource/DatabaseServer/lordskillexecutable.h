@@ -3,11 +3,11 @@
 
 #include <lordskill.h>
 
-// 군주 스킬
-// 트랜스 서버에서 사용
-// 효과 적용 처리 아님
-// 재사용 대기 시간에 따라 성공 여부 판단
-// 선 쿼리 후 적용
+// Lord skill
+// Used on the trans server
+// Not effect application processing
+// Determine success based on cooldown
+// Query first, then apply
 class CLordSkillComponentODBC
 	: public CLordSkillComponentExecutable
 {

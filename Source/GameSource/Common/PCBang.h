@@ -60,25 +60,25 @@ public:
 	
 	BOOL	LoadScript();		
 
-	void	SetPCBangPlayer( FLWSUser* pUser, DWORD dwPCBangClass );	// PC방 유저를 목록에 추가한다.
-	void	DestroyPCBangPlayer( DWORD dwPlayerId );	// 접속해제 시간을 저장한다.
+	void	SetPCBangPlayer( FLWSUser* pUser, DWORD dwPCBangClass );	// add the PC cafe user to the list.
+	void	DestroyPCBangPlayer( DWORD dwPlayerId );	// save the disconnect time.
 	DWORD	GetPCBangClass( DWORD dwPlayerId );
-	void	ProcessPCBang();							// 접속 해제 후 10분이 경과된 유저를 초기화 한다.
+	void	ProcessPCBang();							// reset users whose 10 minutes have elapsed since disconnecting.
 	float	GetExpInfo( DWORD dwHour );
-	float	GetExpFactor( FLWSUser* pUser );				// 증가될 경험치를 얻어온다.
+	float	GetExpFactor( FLWSUser* pUser );				// get the experience to be increased.
 	float	GetPartyExpFactor( FLWSUser* apUser[], int nMemberSize );
 	float	GetPieceItemDropInfo( DWORD dwHour );
-	float	GetPieceItemDropFactor( FLWSUser* pUser );		// 증가될 아이템 드롭률을 가져온다.
+	float	GetPieceItemDropFactor( FLWSUser* pUser );		// get the item drop rate to be increased.
 	void	SetApply( BOOL bApply );
 	BOOL	IsApply()				{ return m_bApply; }
 	
 private:
-	CPCBangInfo*	GetPCBangInfo( DWORD dwPlayerId );			// PC방 유저인가?
-	int		GetPlayTime( DWORD dwConnectTime ) { return ( g_tmCurrent - dwConnectTime ) / MIN(60); }	// 접속이후 총 플레이 시간
+	CPCBangInfo*	GetPCBangInfo( DWORD dwPlayerId );			// is it a PC cafe user?
+	int		GetPlayTime( DWORD dwConnectTime ) { return ( g_tmCurrent - dwConnectTime ) / MIN(60); }	// total play time since connecting
 	
-	MAPPBI m_mapPCBang;	// PC방 사용자 정보
-	std::vector<float>	m_vecfExp;			// 시간대별 경험치
-	std::vector<float>	m_vecfDropRate;		// 시간대별 아이템 드롭률
+	MAPPBI m_mapPCBang;	// PC cafe user info
+	std::vector<float>	m_vecfExp;			// experience by time period
+	std::vector<float>	m_vecfDropRate;		// item drop rate by time period
 	BOOL	m_bApply;
 };
 #endif // __WORLDSERVER

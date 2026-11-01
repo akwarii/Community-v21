@@ -38,11 +38,11 @@ ATK_TYPE ATTACK_INFO::GetAtkType() const
 	{
 		type = ATK_MAGICSKILL;
 	}	
-	else if( dwAtkFlags & AF_MAGIC )		// 일반 완드 공격
+	else if( dwAtkFlags & AF_MAGIC )		// Normal wand attack
 	{
 		type = ATK_MAGIC;
 	}
-	else if( dwAtkFlags & AF_FORCE )		// 반사 데미지같은 경우 
+	else if( dwAtkFlags & AF_FORCE )		// In case of reflected damage, etc.
 	{
 		type = ATK_FORCE;
 	}
@@ -50,7 +50,7 @@ ATK_TYPE ATTACK_INFO::GetAtkType() const
 	return type;
 }
 
-// 방어력 무시의 경우인가?
+// Is this a case of ignoring defense?
 BOOL ATTACK_INFO::CanIgnoreDEF() const		
 {
 	int nSkill = GetSkill();
@@ -62,7 +62,7 @@ BOOL ATTACK_INFO::CanIgnoreDEF() const
 		return TRUE;
 	}
 
-	if( dwAtkFlags & AF_FORCE )		// 미리계산 된 데미지의 경우, 방어력 무시 (예: 반사, 사이킥 월)  
+	if( dwAtkFlags & AF_FORCE )		// Pre-calculated damage ignores defense (e.g. reflect, Psychic Wall)
 		return TRUE;
 	return FALSE;
 }
@@ -72,7 +72,7 @@ int ATTACK_INFO::GetChargeLevel() const
 	if( IsSkillAttack( dwAtkFlags ) )
 		return 0;
 	
-	return ( nParam & 0xFF);			// 완드충전량
+	return ( nParam & 0xFF);			// Wand charge amount
 }
 
 int ATTACK_INFO::GetSkillLevel() const 
@@ -83,13 +83,13 @@ int ATTACK_INFO::GetSkillLevel() const
 
 int ATTACK_INFO::GetAttackCount() const 
 {
-	return ( nParam >> 8) & 0xFF;		// 일반 0, 지속데미지 1이상 
+	return ( nParam >> 8) & 0xFF;		// Normal 0, damage over time 1 or more
 }
 
 int ATTACK_INFO::GetSkill() const
 {
 	if( IsSkillAttack( dwAtkFlags ) )
-		return ( nParam >> 16) & 0xFFFF;	// 스킬이었다면 스킬ID
+		return ( nParam >> 16) & 0xFFFF;	// Skill ID if it was a skill
 	else
 		return 0;
 }
@@ -151,21 +151,21 @@ int CAttackArbiter::OnDamageMsgW()
 				continue;
 			}
 #endif // __EVENTLUA_SPAWN
-			int n = CalcDamage( &info );					// 데미지를 구한다. (m_dwAtkFlags도 변경될 수 있다) 
+			int n = CalcDamage( &info );					// Calculate the damage. (m_dwAtkFlags may also change)
 			if( n > 0 )
 			{
 				if( m_pAttacker->IsPlayer() == TRUE && m_pDefender->IsPlayer() == TRUE )
 				{
 					if( m_pDefender->GetAdjParam( DST_IGNORE_DMG_PVP ) == 0 )
 					{
-						ProcessAbnormal( n, &info );			// 스턴, 암흑, 독, 반사 상태처리
-						StealHP( n, info.GetAtkType() );		// 흡혈
+						ProcessAbnormal( n, &info );			// Handle stun, blind, poison, reflect states
+						StealHP( n, info.GetAtkType() );		// Life steal
 					}
 				}
 				else
 				{
-					ProcessAbnormal( n, &info );			// 스턴, 암흑, 독, 반사 상태처리
-					StealHP( n, info.GetAtkType() );		// 흡혈
+					ProcessAbnormal( n, &info );			// Handle stun, blind, poison, reflect states
+					StealHP( n, info.GetAtkType() );		// Life steal
 				}
 
 				nDamage += n;
@@ -219,38 +219,38 @@ int CAttackArbiter::OnDamageMsgW()
 
 
 	nDamage = max( nDamage, 1 );
-	int nHP = MinusHP( &nDamage );							// HP 감소 시킴 
+	int nHP = MinusHP( &nDamage );							// Reduce HP
 
 	if( CMonsterSkill::GetInstance()->MonsterTransform( m_pDefender, nHP ) )
 		return 0;
 
-	if( m_pDefender->m_pActMover->IsSit() )					// 앉기해제 & 이동을 멈춤 
+	if( m_pDefender->m_pActMover->IsSit() )					// Release sitting & stop moving
 		m_pDefender->m_pActMover->ResetState( OBJSTA_MOVE_ALL );
 
-	// 이동중일땐 세우지 않는다.
+	// Do not stop if moving.
 	if( m_pDefender->m_pActMover->IsMove() == FALSE )
 	{
 		m_pDefender->m_pActMover->SendActMsg( OBJMSG_STAND );
 	}
 
-	m_pDefender->OnAttacked( m_pAttacker, nDamage, m_bTarget, m_nReflect );		// 공격자 피격자 저장, 경험치 지급율 변경	
+	m_pDefender->OnAttacked( m_pAttacker, nDamage, m_bTarget, m_nReflect );		// Store attacker and victim, change EXP distribution rate
 	if( nHP > 0 )
 	{
 		OnDamaged( nDamage, dwFakeDamage );
 
-		// MinusHP()에서 가져옴 - 데미지 이후 회복시켜야 한다.
-		int nActionHPRate = m_pDefender->GetAdjParam( DST_AUTOHP );							// 발동 HP율
+		// Taken from MinusHP() - must be recovered after the damage.
+		int nActionHPRate = m_pDefender->GetAdjParam( DST_AUTOHP );							// Trigger HP rate
 		if( nActionHPRate > 0 )
 		{
-			float fHPPercent = (float)nHP / m_pDefender->GetMaxHitPoint();					// 현재 HP의 퍼센트 율
-			if( fHPPercent <= (nActionHPRate / 100.0f) )									// 현재 HP가 발동HP이하가 되면
+			float fHPPercent = (float)nHP / m_pDefender->GetMaxHitPoint();					// Current HP percentage
+			if( fHPPercent <= (nActionHPRate / 100.0f) )									// When current HP drops to the trigger HP or below
 			{
-				float fAddHP = m_pDefender->GetChgParam( DST_AUTOHP ) / 100.0f;				// 회복시킬 HP율
-				int nAddHP = (int)( m_pDefender->GetMaxHitPoint() * fAddHP );				// MaxHP의 일정비율을 취함.
+				float fAddHP = m_pDefender->GetChgParam( DST_AUTOHP ) / 100.0f;				// HP rate to recover
+				int nAddHP = (int)( m_pDefender->GetMaxHitPoint() * fAddHP );				// Take a fixed ratio of MaxHP.
 				nHP += nAddHP;
-				m_pDefender->SetPointParam( DST_HP, nHP, TRUE );									// HP증가.
-				g_xWSUserManager->AddCreateSfxObj( m_pDefender, XI_INDEX( 62, XI_GEN_CURE01 ) );					// 회복 효과 발생.
-				m_pDefender->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 48, SI_ASS_HEAL_PREVENTION ) );	// 해제.
+				m_pDefender->SetPointParam( DST_HP, nHP, TRUE );									// Increase HP.
+				g_xWSUserManager->AddCreateSfxObj( m_pDefender, XI_INDEX( 62, XI_GEN_CURE01 ) );					// Play recovery effect.
+				m_pDefender->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 48, SI_ASS_HEAL_PREVENTION ) );	// Release.
 			}
 		}
 
@@ -261,7 +261,7 @@ int CAttackArbiter::OnDamageMsgW()
 		}
 	}
 	else	
-		OnDied();											// 경험치, 아이템 드랍 
+		OnDied();											// EXP, item drop
 	
 
 	m_pDefender->EndPVP(nHP);
@@ -269,11 +269,11 @@ int CAttackArbiter::OnDamageMsgW()
 	return nDamage;
 }
 
-// 데미지를 입기 위한 조건을 충족하는가? TRUE - 충족 
+// Are the conditions for taking damage met? TRUE - met
 BOOL CAttackArbiter::CheckValidDamageMsg()
 {
 #ifdef __EVENT_MONSTER
-	// 이벤트 몬스터이고 레벨이 15넘게 차이나면 MISS
+	// MISS if it is an event monster and the level difference exceeds 15
 	if( m_pAttacker->IsPlayer() && !m_pDefender->IsPlayer() )
 	{
 		MoverProp* lpMoverProp = m_pDefender->GetProp();
@@ -299,12 +299,12 @@ BOOL CAttackArbiter::CheckValidDamageMsg()
 		return FALSE;
 	}
 
-	// 맞는시점에도 스틸체크를 해야한다.
-	// 동시에 스킬을 썼을때 발동하는시점에 스킬을 사용하기땜에 둘다 스틸상태가 아닌채로 들어오기 때문이다.
-	// 발동하는 시점에도 역시 스틸체크를 해야하는것은 내몹을 딴놈이 공격하는 모션이 아예 나오지 않기 위해서 미리 체크 해야하기때문.
+	// A steal check must also be done at the moment of being hit.
+	// Because when skills are used simultaneously, they are used at activation time, so both come in without being in a steal state.
+	// A steal check is also needed at activation time, to check in advance so that another player's attack motion on my mob does not appear at all.
 	if( !g_eLocal.GetState( EVE_STEAL ) )
 	{
-		if( m_pAttacker->IsSteal( m_pDefender ) )	// m_pAttacker가 스틸하려 하는가?
+		if( m_pAttacker->IsSteal( m_pDefender ) )	// Is m_pAttacker trying to steal?
 			return FALSE;					
 	}
 
@@ -314,30 +314,30 @@ BOOL CAttackArbiter::CheckValidDamageMsg()
 int CAttackArbiter::CalcATK( ATTACK_INFO* pInfo )
 {
 	int nATK = 0;
-	int nCount = pInfo->GetAttackCount();		// 일반 0, 지속데미지 1이상 
+	int nCount = pInfo->GetAttackCount();		// Normal 0, damage over time 1 or more
 
 	switch( pInfo->GetAtkType() )
 	{
-	case ATK_FORCE:								// 미리계산된 데미지 (반사, 사이킥 월)
+	case ATK_FORCE:								// Pre-calculated damage (reflect, Psychic Wall)
 		nATK = m_nParam;						
 		nCount = 0;		
 		break;
-	case ATK_MELEESKILL:						// 밀리스킬 
+	case ATK_MELEESKILL:						// Melee skill
 		nATK = m_pAttacker->GetMeleeSkillPower( pInfo );
 		break;
-	case ATK_MAGICSKILL:						// 매직 스킬 
+	case ATK_MAGICSKILL:						// Magic skill
 		nATK = m_pAttacker->GetMagicSkillPower( pInfo );
 		break;
-	case ATK_MAGIC:								// 완드 공격 
+	case ATK_MAGIC:								// Wand attack
 		nATK = m_pAttacker->GetMagicHitPower( pInfo->GetChargeLevel() );
 		break;
-	case ATK_GENERIC:							// 일반 공격 
+	case ATK_GENERIC:							// Normal attack
 		nATK = m_pAttacker->GetHitPower( pInfo );
 		break;
 	}
 
-	nATK	= (int)( nATK * m_pAttacker->GetATKMultiplier( m_pDefender, pInfo->dwAtkFlags ) );	// 순수공격력을 증폭한다. 	
-	if( nCount > 0 )															// 지속데미지는 계산된 ATK 10%
+	nATK	= (int)( nATK * m_pAttacker->GetATKMultiplier( m_pDefender, pInfo->dwAtkFlags ) );	// Amplify the pure attack power.
+	if( nCount > 0 )															// Damage over time is 10% of the calculated ATK
 		nATK	= (int)( nATK * 0.1f );
 
 	nATK	= static_cast<int>( static_cast<float>( nATK ) * GetAdjustDamageFactor( *pInfo ) );
@@ -365,10 +365,10 @@ int CAttackArbiter::CalcATK( ATTACK_INFO* pInfo )
 }
 
 
-// 데미지를 구한다. (m_dwAtkFlags도 변경될 수 있다)
+// Calculate the damage. (m_dwAtkFlags may also change)
 int CAttackArbiter::CalcDamage( ATTACK_INFO* pInfo )
 {
-	if( m_pAttacker->m_dwMode & ONEKILL_MODE )	// 원킬 모드
+	if( m_pAttacker->m_dwMode & ONEKILL_MODE )	// One-kill mode
 		return m_pDefender->GetHitPoint();	
 
 	if( m_pAttacker->m_pFSM != NULL && m_pAttacker->m_pFSM->GetOptionalFlags().bOneKillMode == TRUE )
@@ -387,11 +387,11 @@ int CAttackArbiter::OnAfterDamage( ATTACK_INFO* pInfo, int nDamage )
 
 	if( pAttacker->IsPlayer() && nDamage > 0 )
 	{
-		if( pDefender->GetAdjParam( DST_CHRSTATE ) & CHS_DOUBLE )	// 더블데미지 상태 걸렸다
+		if( pDefender->GetAdjParam( DST_CHRSTATE ) & CHS_DOUBLE )	// Double damage state applied
 			pDefender->RemoveChrStateBuffs( CHS_DOUBLE );
 	}
 
-	if( pDefender->GetAdjParam( DST_CHRSTATE) & CHS_ATK_COUNTERATTACK  ) // 공격당했을때 : 데미지 없음
+	if( pDefender->GetAdjParam( DST_CHRSTATE) & CHS_ATK_COUNTERATTACK  ) // When attacked: no damage
 	{
 		if( pDefender->IsRangeObj( pAttacker->GetPos(), 3.0f ) )
 		{
@@ -416,7 +416,7 @@ int CAttackArbiter::OnAfterDamage( ATTACK_INFO* pInfo, int nDamage )
 			pInfo->dwAtkFlags = AF_MISS;
 		}
 	}
-	else if( pDefender->GetAdjParam( DST_CHRSTATE) & CHS_DMG_COUNTERATTACK  ) // 공격당했을때 : 데미지 있음
+	else if( pDefender->GetAdjParam( DST_CHRSTATE) & CHS_DMG_COUNTERATTACK  ) // When attacked: has damage
 	{
 		if( pDefender->IsRangeObj( pAttacker->GetPos(), 3.0f ) )
 		{
@@ -442,18 +442,18 @@ int CAttackArbiter::OnAfterDamage( ATTACK_INFO* pInfo, int nDamage )
 
 enum POSTCALC_TYPE
 {
-	POSTCALC_DPC,				// Defense, Parry, Critical 적용
-	POSTCALC_MAGICSKILL,		// 속성공격 포함 매직 스킬  
-	POSTCALC_GENERIC,			// 근접공격  
+	POSTCALC_DPC,				// Apply Defense, Parry, Critical
+	POSTCALC_MAGICSKILL,		// Magic skill including elemental attack
+	POSTCALC_GENERIC,			// Melee attack
 };
 
-// 공격계산 타입
+// Attack calculation type
 POSTCALC_TYPE GetPostCalcType( DWORD dwAtkFlags )
 {
-	if ( dwAtkFlags & AF_MAGICSKILL )		// 매직 스킬
+	if ( dwAtkFlags & AF_MAGICSKILL )		// Magic skill
 		return POSTCALC_MAGICSKILL;
 
-	if ( dwAtkFlags & AF_GENERIC )			// 일반 공격
+	if ( dwAtkFlags & AF_GENERIC )			// Normal attack
 		return POSTCALC_GENERIC;
 	
 	return POSTCALC_DPC;
@@ -467,7 +467,7 @@ int CAttackArbiter::PostCalcDamage( int nATK, ATTACK_INFO* pInfo )
 	CMover* pAttacker = pInfo->pAttacker;
 	CMover* pDefender = pInfo->pDefender;
 
-	// 예외처리: 매직스킬이 아니면, 몬스터가 플레이어를 공격할 때 레벨차에 따른 공격력UP
+	// Exception: if not a magic skill, attack power goes up according to level difference when a monster attacks a player
 	if( ((pInfo->dwAtkFlags & AF_MAGICSKILL) == 0) && pAttacker->IsNPC() && pDefender->IsPlayer() )	
 	{
 		int nDelta = pAttacker->GetLevel() - pDefender->GetLevel();
@@ -482,7 +482,7 @@ int CAttackArbiter::PostCalcDamage( int nATK, ATTACK_INFO* pInfo )
 	switch( GetPostCalcType( pInfo->dwAtkFlags ) )
 	{
 	case POSTCALC_DPC:
-		nDamage = pDefender->ApplyDPC( nATK, pInfo );	// Defense, Parry, Critical 적용
+		nDamage = pDefender->ApplyDPC( nATK, pInfo );	// Apply Defense, Parry, Critical
 		break;
 	case POSTCALC_MAGICSKILL:
 		nDamage = pAttacker->PostCalcMagicSkill( nATK, pInfo );
@@ -495,11 +495,11 @@ int CAttackArbiter::PostCalcDamage( int nATK, ATTACK_INFO* pInfo )
 	if( nDamage <= 0 )
 		return 0;
 
-	nDamage += pAttacker->CalcLinkAttackDamage( nDamage );						// 링크어택 스킬을 적용한다.
+	nDamage += pAttacker->CalcLinkAttackDamage( nDamage );						// Apply the link attack skill.
 	if( pInfo->GetSkill() == SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ) )
 		nDamage += PostAsalraalaikum();
 
-	nDamage	= (int)( nDamage * pAttacker->GetDamageMultiplier( pInfo ) );		// 데미지증폭 
+	nDamage	= (int)( nDamage * pAttacker->GetDamageMultiplier( pInfo ) );		// Damage amplification
 	nDamage = OnAfterDamage( pInfo, nDamage );
 	return nDamage;
 }	
@@ -533,9 +533,9 @@ int CAttackArbiter::PostAsalraalaikum()
 		case 10:	nAddDmg = 150;	break;
 	}
 
-	int nMP = m_pAttacker->GetManaPoint();						// 일단 받아놓고
-	if( m_pAttacker->IsPlayer() && m_pAttacker->IsSMMode( SM_MAINTAIN_MP ) == FALSE )		// MP 유료아이템 먹었을때는 MP닳면 안된다.
-		m_pAttacker->SetPointParam( DST_MP, 0 );				// 0으로 만듬.
+	int nMP = m_pAttacker->GetManaPoint();						// Receive it first
+	if( m_pAttacker->IsPlayer() && m_pAttacker->IsSMMode( SM_MAINTAIN_MP ) == FALSE )		// MP must not be consumed when a paid MP item was taken.
+		m_pAttacker->SetPointParam( DST_MP, 0 );				// Set to 0.
 	return ( ( ( m_pAttacker->GetStr() / 10 ) * dwSkillLevel ) * ( 5 + nMP / 10 ) + nAddDmg );
 }
 
@@ -557,16 +557,16 @@ void CAttackArbiter::ChanceSkill( int nDestParam, CCtrl *pAttackCtrl, CCtrl *pDe
 	CMover *pDefender = (CMover *)pDefendCtrl;
 
 	int nRate = pAttacker->GetAdjParam( nDestParam );
-	if( nRate > 0 )	// 공격자가 스킬발동상태
+	if( nRate > 0 )	// Attacker is in skill activation state
 	{
 		if( (int)( xRandom(100) ) <= nRate )
 		{
-			DWORD dwAddSkill = pAttacker->GetChgParam( nDestParam );		// 타격시 발동될 애드스킬
+			DWORD dwAddSkill = pAttacker->GetChgParam( nDestParam );		// Add skill triggered on hit
 			
 			AddSkillProp *pAddSkillProp;
 			pAddSkillProp = prj.GetAddSkillProp( dwAddSkill );
 			if( pAddSkillProp )
-				g_cSkillSystem->DoActiveSkill( pAttacker, pAddSkillProp->dwSkillPropID, pAddSkillProp->dwSkillLvl, pDefender );		// dwActiveSkill Lv1이 발동됨.
+				g_cSkillSystem->DoActiveSkill( pAttacker, pAddSkillProp->dwSkillPropID, pAddSkillProp->dwSkillLvl, pDefender );		// dwActiveSkill Lv1 is activated.
 			//				m_pDefender->SetPoison( TRUE, m_pAttacker->GetId(), m_pAttacker->GetChgParam( DST_CHR_CHANCEPOISON ), m_pAttacker->m_tmPoisonUnit, m_pAttacker->m_wPoisonDamage );
 		}
 		
@@ -574,21 +574,21 @@ void CAttackArbiter::ChanceSkill( int nDestParam, CCtrl *pAttackCtrl, CCtrl *pDe
 }
 
 
-// 상태이상(반사, 스턴, 암흑, 독)처리
+// Handle status effects (reflect, stun, blind, poison)
 void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 {
 	int	nSkill = pInfo->GetSkill();
 
-	//방어자가 반사상태이면?  공격자도 데미지를 입는다.
+	//If the defender is in reflect state? The attacker also takes damage.
 	int nReflectDmgRate = m_pDefender->GetAdjParam( DST_REFLECT_DAMAGE );
 	if( nReflectDmgRate > 0 )
 	{
 		int nReflectRate = m_pDefender->GetChgParam( DST_REFLECT_DAMAGE );	
 
 		BOOL bAble = TRUE;
-		if( nReflectRate > 0 )			// 반사시킬 확률이 있을땐 확률검사 함
+		if( nReflectRate > 0 )			// If there is a reflect chance, do the probability check
 		{
-			if( (int)( xRandom(100) ) > nReflectRate )	// 확률 실패냐?
+			if( (int)( xRandom(100) ) > nReflectRate )	// Did the probability check fail?
 				bAble = FALSE;
 		}
 
@@ -597,10 +597,10 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 		{
 		case ATK_MELEESKILL:
 		case ATK_MAGICSKILL:
-			if( m_pDefender->HasBuff( BUFF_SKILL, SKILL_INDEX( 165, SI_PSY_NLG_CRUCIOSPELL ) ) )		// 방어자가 크루시오 스펠일 경우
+			if( m_pDefender->HasBuff( BUFF_SKILL, SKILL_INDEX( 165, SI_PSY_NLG_CRUCIOSPELL ) ) )		// If the defender is under Crucio Spell
 				bAble = FALSE;
 			break;
-		case ATK_FORCE:															// 미리계산된 데미지
+		case ATK_FORCE:															// Pre-calculated damage
 			bAble = FALSE;
 			break;
 		}
@@ -615,7 +615,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 		}
 	}
 
-	// chipi_080325 - AF_MAGICSKILL 인경우 특정 스킬에 한해 상태이상 처리
+	// chipi_080325 - For AF_MAGICSKILL, handle status effects only for specific skills
 	if( (m_dwAtkFlags & AF_MAGICSKILL) && m_pAttacker->IsPlayer() )
 	{
 		switch( nSkill )
@@ -627,7 +627,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 		}
 	}
 		
-	if( m_dwAtkFlags & (AF_GENERIC | AF_MELEESKILL) )		// 근접평타/근접스킬에 맞았다.
+	if( m_dwAtkFlags & (AF_GENERIC | AF_MELEESKILL) )		// Hit by melee normal attack / melee skill.
 	{
 		if( m_pAttacker->IsPlayer() )
 		{
@@ -638,7 +638,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 			ChanceSkill( DST_CHR_CHANCESTEALHP, m_pAttacker, m_pDefender );
 		}
 		
-		// Active Skill(마법 발동)
+		// Active Skill (magic activation)
 		{
 			PT_ITEM_SPEC pAttackerHandItemProp = m_pAttacker->GetActiveHandItemProp();
 			if( pAttackerHandItemProp )
@@ -647,12 +647,12 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 				DWORD dwActiveSkillLevel = pAttackerHandItemProp->dwActiveSkillLv;
 				if( dwActiveSkillLevel == NULL_ID )
 					dwActiveSkillLevel = 1;
-				if(  dwActiveSkill != NULL_ID )	// 공격자의 무기에 발동마법이 있다.
+				if(  dwActiveSkill != NULL_ID )	// The attacker's weapon has an activation magic.
 				{
-					if( pAttackerHandItemProp->dwActiveSkillRate == NULL_ID ||		// = 면 100%
-						(DWORD)( random(100) ) < pAttackerHandItemProp->dwActiveSkillRate )	// 발동확률에 걸렸는가.
+					if( pAttackerHandItemProp->dwActiveSkillRate == NULL_ID ||		// If = then 100%
+						(DWORD)( random(100) ) < pAttackerHandItemProp->dwActiveSkillRate )	// Did it pass the activation probability?
 					{
-						g_cSkillSystem->DoActiveSkill( m_pAttacker, dwActiveSkill, dwActiveSkillLevel, m_pDefender, true );		// dwActiveSkill Lv1이 발동됨. true를 준건. 여기서 확률계산 햇으므로 내부에서는 하지마라는뜻.
+						g_cSkillSystem->DoActiveSkill( m_pAttacker, dwActiveSkill, dwActiveSkillLevel, m_pDefender, true );		// dwActiveSkill Lv1 is activated. Passing true means the probability was calculated here, so do not do it inside.
 						FLTRACE_LOG( PROGRAM_NAME, _T( "%s의 ActiveSkill 발동, " ), m_pAttacker->GetName() );
 					}
 				}
@@ -660,21 +660,21 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 		}
 	} // AF_GENERIC
 
-	if( m_dwAtkFlags & ( AF_MELEESKILL | AF_MAGICSKILL ) )	// 스킬공격이 시도될때
+	if( m_dwAtkFlags & ( AF_MELEESKILL | AF_MAGICSKILL ) )	// When a skill attack is attempted
 	{
 		SkillProp* pSkillProp;
 		AddSkillProp *pAddSkillProp;
 		m_pAttacker->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, pInfo->GetSkillLevel(), "ProcessAbnormal" );
 		DWORD dwActiveSkill = pAddSkillProp->dwActiveSkill;
-		if( dwActiveSkill != NULL_ID )		// 추가 발동 스킬이 있다.
+		if( dwActiveSkill != NULL_ID )		// There is an additional activation skill.
 		{
 			DWORD dwActiveSkillRate	= pAddSkillProp->dwActiveSkillRate;
 			if( m_pAttacker->IsPlayer() && m_pDefender->IsPlayer() )
 				dwActiveSkillRate	= pAddSkillProp->dwActiveSkillRatePVP;
 
-			// 발동확률에 걸렸는가.
+			// Did it pass the activation probability?
 			if( dwActiveSkillRate == NULL_ID || xRandom(100) < dwActiveSkillRate )
-				g_cSkillSystem->DoActiveSkill( m_pAttacker, dwActiveSkill, pAddSkillProp->dwSkillLvl, m_pDefender );	// 발동
+				g_cSkillSystem->DoActiveSkill( m_pAttacker, dwActiveSkill, pAddSkillProp->dwSkillLvl, m_pDefender );	// Activate
 		}
 	}
 
@@ -682,19 +682,19 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 	const DWORD dwProb = xRandom( 10000 );
 
 	//////////////////////////////////////////////////////////////////////////
-	// 착용 한 장비에 발동 되는 스킬이 있는지 체크
+	// Check whether the equipped gear has a skill that activates
 	g_xApplyItemEffect->DoApplyHitActiveSkill( m_pAttacker, m_pDefender, dwProb );
 	g_xApplyItemEffect->DoApplyDamageActiveSkill( m_pDefender, m_pAttacker, dwProb );
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 적용중인 버프에 발동 되는 스킬이 있는지 체크
+	// Check whether an applied buff has a skill that activates
 	m_pAttacker->DoApplyHitActiveSkill( m_pDefender, dwProb );
 	m_pDefender->DoApplyDamageActiveSkill( m_pAttacker, dwProb );
 	//////////////////////////////////////////////////////////////////////////
 }
 
-// HP 감소 시킴 
+// Reduce HP
 int CAttackArbiter::MinusHP( int *pnDamage )
 {
 	if( m_pAttacker->IsPlayer() == TRUE && m_pDefender->IsPlayer() == TRUE && m_pDefender->GetAdjParam( DST_IGNORE_DMG_PVP ) > 0 )
@@ -703,39 +703,39 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 		return m_pDefender->GetHitPoint();
 	}
 
-	int nHP = m_pDefender->GetHitPoint() - *pnDamage;	// HP를 깎는다.
+	int nHP = m_pDefender->GetHitPoint() - *pnDamage;	// Cut HP.
 	if( nHP <= 0 )
 	{
 		nHP				= 0;
 
-		// 반무적 체크
+		// Semi-invincible check
 		if( ( m_pAttacker->m_pFSM == NULL )		
 			|| ( ( m_pAttacker->m_pFSM != NULL && m_pAttacker->m_pFSM->GetOptionalFlags().bIgnoreMatchless == FALSE ) ) 
 			)
 		{
-			if( m_pDefender->m_dwMode & MATCHLESS2_MODE )	// HP가 0미만으로 떨어졌는데 반무적 상태냐
-				nHP = 1;									// hp를 1로 복구해줌
+			if( m_pDefender->m_dwMode & MATCHLESS2_MODE )	// HP dropped below 0 and in semi-invincible state?
+				nHP = 1;									// Restore hp to 1
 		}
 
 	//	else
-	//		nHP = 0;									// 반무적 아니면 걍 죽는게 맞다.
+	//    nHP = 0;  // If not semi-invincible, just dying is correct.
 		*pnDamage = m_pDefender->GetHitPoint() - nHP;
 	}
 	/*
 	else	
 	{
-		int nActionHPRate = m_pDefender->GetAdjParam( DST_AUTOHP );							// 발동 HP율
+		int nActionHPRate = m_pDefender->GetAdjParam( DST_AUTOHP );							// Trigger HP rate
 		if( nActionHPRate > 0 )
 		{
-			float fHPPercent = (float)nHP / m_pDefender->GetMaxHitPoint();					// 현재 HP의 퍼센트 율
-			if( fHPPercent <= (nActionHPRate / 100.0f) )									// 현재 HP가 발동HP이하가 되면
+			float fHPPercent = (float)nHP / m_pDefender->GetMaxHitPoint();					// Current HP percentage
+			if( fHPPercent <= (nActionHPRate / 100.0f) )									// When current HP drops to trigger HP or below
 			{
-				float fAddHP = m_pDefender->GetChgParam( DST_AUTOHP ) / 100.0f;				// 회복시킬 HP율
-				int nAddHP = m_pDefender->GetMaxHitPoint() * fAddHP;						// MaxHP의 일정비율을 취함.
+				float fAddHP = m_pDefender->GetChgParam( DST_AUTOHP ) / 100.0f;				// HP rate to recover
+				int nAddHP = m_pDefender->GetMaxHitPoint() * fAddHP;						// Take a fixed ratio of MaxHP.
 				nHP += nAddHP;
-				m_pDefender->SetPointParam( DST_HP, nHP );									// HP증가.
-				g_xWSUserManager->AddCreateSfxObj( m_pDefender, XI_INDEX( 62, XI_GEN_CURE01 ) );					// 회복 효과 발생.
-				m_pDefender->RemoveBuff( BUFF_SKILL, SI_ASS_HEAL_PREVENTION );	// 해제.				
+				m_pDefender->SetPointParam( DST_HP, nHP );									// Increase HP.
+				g_xWSUserManager->AddCreateSfxObj( m_pDefender, XI_INDEX( 62, XI_GEN_CURE01 ) );					// Play recovery effect.
+				m_pDefender->RemoveBuff( BUFF_SKILL, SI_ASS_HEAL_PREVENTION );	// Release.				
 			}
 		}
 	}
@@ -744,17 +744,17 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 	return nHP;
 }
 
-// 흡혈 
+// Life steal
 void CAttackArbiter::StealHP( int nDamage, ATK_TYPE type )
 {
 	PT_ITEM_SPEC pHandItem = m_pAttacker->GetActiveHandItemProp();
 	if( pHandItem )
 	{
 		// TODO : ??????????????????????????
-		if( pHandItem->dwDestParam[0] == DST_CHR_STEALHP )					// 들고 있던 무기에 흡혈 옵션이 있으면
+		if( pHandItem->dwDestParam[0] == DST_CHR_STEALHP )					// If the weapon being held has a life steal option
 		{
-			int nStealHP = (int)( nDamage * (pHandItem->nAdjParamVal[0] / 100.0f) );	// 실제가격한 데미지의 %를 취함.
-			m_pAttacker->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );				// 공격자에게 흡혈HP를 줌.
+			int nStealHP = (int)( nDamage * (pHandItem->nAdjParamVal[0] / 100.0f) );	// Take a % of the damage actually dealt.
+			m_pAttacker->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );				// Give the stolen HP to the attacker.
 		}
 	}
 
@@ -763,14 +763,14 @@ void CAttackArbiter::StealHP( int nDamage, ATK_TYPE type )
 		int nDstHP = m_pAttacker->GetParam( DST_MELEE_STEALHP, 0 );
 		int nStealHP = (int)( nDamage * (nDstHP / 100.0f) );
 		if( 0 < nDstHP )
-			m_pAttacker->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );				// 공격자에게 흡혈HP를 줌.
+			m_pAttacker->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );				// Give the stolen HP to the attacker.
 	}
 }
 
 
 
 
-// 공격당하고 데미지를 입을 경우 처리 
+// Handling when attacked and taking damage
 void CAttackArbiter::OnDamaged( int nDamage, DWORD dwFakeDamage )
 {
 	m_pDefender->m_nAtkCnt = 1;
@@ -779,7 +779,7 @@ void CAttackArbiter::OnDamaged( int nDamage, DWORD dwFakeDamage )
 	g_xWSUserManager->AddDamage( m_pDefender, GETID( m_pAttacker ), nDamage, m_dwAtkFlags, dwFakeDamage );
 }
 
-// 공격당하고 죽는 경우 처리 
+// Handling when attacked and dying
 void CAttackArbiter::OnDied()
 {
 	if( m_pDefender == NULL )
@@ -800,7 +800,7 @@ void CAttackArbiter::OnDied()
 		return;
 	}
 
-	m_pDefender->SubPVP( m_pAttacker, m_nReflect );					// m_pDefender가 죽고난 후 슬로터관련 처리.
+	m_pDefender->SubPVP( m_pAttacker, m_nReflect );					// Slaughter-related handling after m_pDefender dies.
 
 	m_pAttacker->AddKillRecovery();
 
@@ -808,14 +808,14 @@ void CAttackArbiter::OnDied()
 
 	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )	 
 	{
-		m_pDefender->Delete();							// 일단 땜빵... 이런경우는 걍 없애자.
+		m_pDefender->Delete();							// A temporary patch for now... just remove this case.
 		return;
 	}
 
 	if( m_pDefender->m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) || m_pDefender->m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) || m_pDefender->m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) )
-		m_pDefender->SubAroundExp( m_pAttacker, 50.0f );		// 반경50미터 이내에는 다 경험치 나눠가짐.
+		m_pDefender->SubAroundExp( m_pAttacker, 50.0f );		// EXP is shared among everyone within a 50 meter radius.
 	else
-		m_pAttacker->SubExperience( m_pDefender );		// m_pDefender를 죽이고 난후의 m_pAttacker 경험치 처리.
+		m_pAttacker->SubExperience( m_pDefender );		// EXP handling for m_pAttacker after killing m_pDefender.
 	
 	switch( _GetContentState( CT_DROP_ITEM_REFORM  ) )
 	{
@@ -825,7 +825,7 @@ void CAttackArbiter::OnDied()
 		}
 		break;
 	default:
-		m_pDefender->DropItemByDied( m_pAttacker );				// 몬스터였다면 아이템 드랍.
+		m_pDefender->DropItemByDied( m_pAttacker );				// If it was a monster, drop items.
 		break;
 	}
 
@@ -842,22 +842,22 @@ void CAttackArbiter::OnDied()
 		g_dpDBClient.SendLogPkPvp( m_pDefender, m_pAttacker, 0, 'P' );
 	}	
 
-	m_pAttacker->m_nAtkCnt = 0;							// 타겟을 죽였으면 공격자의 어택카운트 클리어
-	m_pDefender->DoDie( m_pAttacker, m_dwMsg );			// m_pDefender야 죽어라. 
+	m_pAttacker->m_nAtkCnt = 0;							// If the target was killed, clear the attacker's attack count
+	m_pDefender->DoDie( m_pAttacker, m_dwMsg );			// m_pDefender, die.
 
-	m_pAttacker->ClearDestObj();						// 목표를 죽였으면 이동목표도 클리어.
+	m_pAttacker->ClearDestObj();						// If the target was killed, also clear the movement target.
 }
 
-// PVP공격당하고 죽는 경우 처리 
+// Handling when attacked in PVP and dying
 void CAttackArbiter::OnDiedPVP()
 {
 	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )	 
 	{
-		m_pDefender->Delete();							// 일단 땜빵... 이런경우는 걍 없애자.
+		m_pDefender->Delete();							// A temporary patch for now... just remove this case.
 		return;
 	}
 
-	m_pDefender->SubDuel( m_pAttacker );//듀얼결과 보내기
+	m_pDefender->SubDuel( m_pAttacker );//Send duel result
 	
 	m_pDefender->SetPosChanged( TRUE );
 	m_pAttacker->SetPosChanged( TRUE );
@@ -870,24 +870,24 @@ void CAttackArbiter::OnDiedPVP()
 	m_pDefender->AddKillRecovery();
 	m_pAttacker->AddKillRecovery();
 
-	m_pAttacker->m_nAtkCnt = 0;							//  공격자의 어택카운트 클리어
-	m_pDefender->m_nAtkCnt = 0;							//  방어자의 어택카운트 클리어
+	m_pAttacker->m_nAtkCnt = 0;							// Clear the attacker's attack count
+	m_pDefender->m_nAtkCnt = 0;							// Clear the defender's attack count
 
 	m_pDefender->DoPVPEnd( m_pAttacker, false ,m_dwMsg );			//
 
-	( (FLWSUser*)m_pAttacker )->AddDuelStart( m_pDefender->m_idPlayer , 3 );	// 서로 상대방에 대한 아이디만 보내주면 된다. 3:이김, 4 : 짐
+	( (FLWSUser*)m_pAttacker )->AddDuelStart( m_pDefender->m_idPlayer , 3 );	// Just send each side the other's ID. 3: win, 4: lose
 	( (FLWSUser*)m_pDefender )->AddDuelStart( m_pAttacker->m_idPlayer , 4 );
 
 
-	m_pAttacker->ClearDestObj();						// 이동목표도 클리어.
-	m_pDefender->ClearDestObj();						// 이동목표도 클리어.
+	m_pAttacker->ClearDestObj();						// Also clear the movement target.
+	m_pDefender->ClearDestObj();						// Also clear the movement target.
 }
 
 
-// 스쿨이벤트 처리 
+// School event handling
 void CAttackArbiter::OnDiedSchoolEvent()
 {
-	if( g_eLocal.GetState( EVE_SCHOOL_BATTLE ) == SBS_START2 )	// '/sbstart2'에서만 피격
+	if( g_eLocal.GetState( EVE_SCHOOL_BATTLE ) == SBS_START2 )	// Hit only in '/sbstart2'
 	{
 		if( m_pDefender->m_dwAuthorization < AUTH_GAMEMASTER )
 		{
@@ -931,16 +931,16 @@ void CAttackArbiter::OnDiedSchoolEvent()
 
 BYTE CAttackArbiter::GetHandFlag()
 {
-	BYTE cbHandFlag = 0x01;				// 디폴트는 오른손이다 .
+	BYTE cbHandFlag = 0x01;				// Default is the right hand.
 
-	if( m_dwAtkFlags & AF_RANGE )		// 활의 경우 무조건 오른손 
+	if( m_dwAtkFlags & AF_RANGE )		// For bows, always the right hand
 		return cbHandFlag;
 
-	if( m_dwAtkFlags & AF_GENERIC )		// 평타일땐
+	if( m_dwAtkFlags & AF_GENERIC )		// For normal attacks
 	{
-		cbHandFlag = static_cast< BYTE >( m_nParam & 0x03 );	// 하위 2비트를 빼오면 오른손으로 친건지 왼손으로친건지 나온다.
+		cbHandFlag = static_cast< BYTE >( m_nParam & 0x03 );	// Extracting the lower 2 bits tells whether the right or left hand was used.
 		if( cbHandFlag == 0 )	
-			cbHandFlag = 0x01;			// 값이 없으면 디폴트는 오른손
+			cbHandFlag = 0x01;			// If there is no value, default is the right hand
 	}
 
 	return cbHandFlag;

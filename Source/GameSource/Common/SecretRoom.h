@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 #include "Continent.h"
 ////////////////////////////////////////////////////////////////
 
@@ -79,52 +79,52 @@ public:
 
 	std::map<BYTE, CSecretRoomContinent*>	m_mapSecretRoomContinent;
 	
-	int	m_nMinGuildLevel;			// 참여 가능 최소 길드 레벨
-	int m_nMinGuildMemberLevel;		// 참여 길드원의 최소 레벨
-	int m_nMinPenya;				// 최소 입찰 페냐
-	int m_nMinGuildNum;				// 참여 가능 길드 수
-	int m_nMaxGuildNum;				// 참여 가능 길드 수
-	int m_nMinGuildMemberNum;		// 최소 참여 길드원 수
-	int m_nMaxGuildMemberNum;		// 최대 참여 길드원 수
-	int m_nCancelReturnRate;		// 입찰 취소 페냐 반환률
-	int m_nDropoutReturnRate;		// 입찰 실패 페냐 반환률
+	int	m_nMinGuildLevel;			// Min guild level to participate
+	int m_nMinGuildMemberLevel;		// Min level of participating guild members
+	int m_nMinPenya;				// Min bid Penya
+	int m_nMinGuildNum;				// Number of guilds that can participate
+	int m_nMaxGuildNum;				// Number of guilds that can participate
+	int m_nMinGuildMemberNum;		// Min number of participating guild members
+	int m_nMaxGuildMemberNum;		// Max number of participating guild members
+	int m_nCancelReturnRate;		// Bid cancellation Penya refund rate
+	int m_nDropoutReturnRate;		// Bid failure Penya refund rate
 
-	int m_nMonsterGenNum;			// 중간 보스 출현 조건 몬스터 수
+	int m_nMonsterGenNum;			// Monster count condition for mid-boss appearance
 
-	int		m_nState;				// 현재 state
-	DWORD	m_dwRemainTime;			// 현재 state의 남은 시간
+	int		m_nState;				// Current state
+	DWORD	m_dwRemainTime;			// Remaining time of the current state
 
-	std::map<int, int>	m_mapMonsterNum;	// 각 몬스터의 종 개체수(지정된 개체수씩 생성하기 때문에 필요하다.)
+	std::map<int, int>	m_mapMonsterNum;	// Count per monster species (needed because they are created in the specified counts.)
 #ifdef __CLIENT
 	CSecretRoomContinent* m_pSRCont;
 #endif // __CLIENT
 #ifdef __WORLDSERVER	
 	BOOL LoadScript();
-	void Process();			//  진행 순서가 정의되어 있으니까 코드 수정할때 어려우면 필요하면 여기부터 확인하자!!!
-	BOOL CheckOpenTime();	// 비밀의 방 오픈시간인지 검사
+	void Process();			//  The progress order is defined here, so if modifying the code is hard, check from here!!!
+	BOOL CheckOpenTime();	// Check whether it is Secret Room open time
 	void SendNowState( FLWSUser* pUser, int nState, DWORD dwRemainTime );
 	void SendNowStateAllMember( BYTE nCont = CONT_NODATA, int nState = 0, DWORD dwRemainTime = 0 );
-	void GetAllInfo( FLWSUser* pUser );				// 접속시 현재 진행중인 구성원이면 비밀의 방 현재 정보를 전송
-	BOOL IsPossibleGuild( FLWSUser* pUser );			// 입찰 가능한 길드인가?
-	BOOL IsGuildMaster( FLWSUser* pUser );				// 길드 마스터 인가?
-	BOOL IsOtherTenderGuild( FLWSUser* pUser );		// 다른 대륙에 입찰한 길드인가?
-	void SetTenderOpenWnd( FLWSUser* pUser );			// 비밀의 방 신청창을 열때 필요한 정보 전송
-	void SetTender( FLWSUser* pUser, int nPenya );		// 입찰
-	void SetTenderCancelReturn( FLWSUser* pUser );		// 입찰 취소시 수수료를 제외한 신청금을 반환한다.
-	void SetLineUpOpenWnd( FLWSUser* pUser );			// 참가자 구성 창을 열때 필요한 정보 전송
-	void SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMember );	// 참가자 구성
-	void GetTenderView( FLWSUser* pUser );				// 입찰현황 창을 열때 
-	void SecretRoomOpen();							// 금주 비밀의 방을 오픈한다.
-	void SetTeleportSecretRoom( FLWSUser* pUser );		// 비밀의 방으로 텔레포트...
-	void SetSecretRoomKill( DWORD dwWorldId, DWORD dwMonsterId );	// 비밀의 방에서 몬스터를 kill했을때 처리
-	void SetFailGuild( FLWSUser* pUser );				// 길마가 죽거나 로그 아웃시 패배 처리
-	D3DXVECTOR3 GetRevivalPos( FLWSUser* pUser );		// 캐릭터 사망시, 종료시, 로그 아웃시 각 캐릭터 부활위치
+	void GetAllInfo( FLWSUser* pUser );				// On login, if the member is currently in progress, send the current Secret Room info
+	BOOL IsPossibleGuild( FLWSUser* pUser );			// Is it a guild that can bid?
+	BOOL IsGuildMaster( FLWSUser* pUser );				// Is it the guild master?
+	BOOL IsOtherTenderGuild( FLWSUser* pUser );		// Is it a guild that bid on another continent?
+	void SetTenderOpenWnd( FLWSUser* pUser );			// Send info needed when opening the Secret Room application window
+	void SetTender( FLWSUser* pUser, int nPenya );		// Bid
+	void SetTenderCancelReturn( FLWSUser* pUser );		// On bid cancellation, refund the application fee minus the commission.
+	void SetLineUpOpenWnd( FLWSUser* pUser );			// Send info needed when opening the participant composition window
+	void SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMember );	// Participant composition
+	void GetTenderView( FLWSUser* pUser );				// When opening the bid status window 
+	void SecretRoomOpen();							// Open this week's Secret Room.
+	void SetTeleportSecretRoom( FLWSUser* pUser );		// Teleport to the Secret Room...
+	void SetSecretRoomKill( DWORD dwWorldId, DWORD dwMonsterId );	// Handling when a monster is killed in the Secret Room
+	void SetFailGuild( FLWSUser* pUser );				// Treat as defeat when the guild master dies or logs out
+	D3DXVECTOR3 GetRevivalPos( FLWSUser* pUser );		// Revive position of each character on death, end, or logout
 
 	CLuaBase m_Lua;
 
-	std::vector<__SECRETROOM_MONSTER> m_vecNormalMonster;	// 일반 몬스터 종류, 위치, 개체수, 선공 속성
-	std::vector<__SECRETROOM_MONSTER> m_vecMidBossMonster;	// 중간보스 몬스터 종류, 위치, 개체수, 선공 속성
-	std::vector<__SECRETROOM_MONSTER> m_vecBossMonster;		// 최종보스 몬스터 종류, 위치, 개체수, 선공 속성
+	std::vector<__SECRETROOM_MONSTER> m_vecNormalMonster;	// Normal monster type, position, count, aggressive attribute
+	std::vector<__SECRETROOM_MONSTER> m_vecMidBossMonster;	// Mid-boss monster type, position, count, aggressive attribute
+	std::vector<__SECRETROOM_MONSTER> m_vecBossMonster;		// Final boss monster type, position, count, aggressive attribute
 #endif // __WORLDSERVER
 };
 
@@ -135,38 +135,38 @@ public:
 	CSecretRoomContinent( BYTE nCont );
 	virtual ~CSecretRoomContinent();
 
-	// CSecretRoomMng를 통해 들어오는 함수가 거의 대부분이다.
+	// Most functions come in through CSecretRoomMng.
 
 	int		m_nState;
 	DWORD	m_dwRemainTime;
-	BYTE	m_nContinent;	// 현재 진행되는 비밀의 방이 해당하는 대륙(동부, 서부)
-	std::vector<__SECRETROOM_TENDER> m_vecSecretRoomTender;		// 신청 길드 목록
+	BYTE	m_nContinent;	// Continent the currently active Secret Room belongs to (east, west)
+	std::vector<__SECRETROOM_TENDER> m_vecSecretRoomTender;		// Applied guild list
 
-	int		GetTenderGuild( DWORD dwGuildId );			// 신청한 길드이면 m_vecSecretRoomTender의 index를 반환한다.
+	int		GetTenderGuild( DWORD dwGuildId );			// If it is a guild that applied, return its index in m_vecSecretRoomTender.
 #ifdef __WORLDSERVER
 	void	Process( DWORD dwTick );	
-	BOOL	IsLineUpMember( FLWSUser* pUser );				// 구성된 참가자 인가?
-	void	SetContTender( FLWSUser* pUser, int nPenya );	// 실제 해당 대륙에 입찰
-	void	SortTenderGuild();							// 입찰금 순으로 정렬
-	void	SetContTenderCancelReturn( FLWSUser* pUser );	// 입찰 취소시 반환
-	void	SetContLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMember );	// 참가자 구성
-	void	SecretRoomContOpen();							// 실제 대륙별 비밀의 방 오픈
-	void	SetSecretRoomWorld( int nContNum );				// 각 길드를 비밀의 방 16개중에 지정해 준다.
-	void	SetTeleportSecretRoomCont( FLWSUser* pUser );		// 해당 비밀의 방으로 텔레포트...
-	void	SetTeleportNormalRoom( FLWSUser* pUser, int nIndex );		// 일반 몬스터 위치로 텔레포트...
-	void	SetTeleportBossRoom( FLWSUser* pUser, int nIndex );		// 최종보스인 경우 텔레포트 위치가 다르다.
-	void	CreateMonster();			// 몬스터를 지정한 갯수(스크립트)만큼씩 단계적으로 생성한다.
-	void	RemoveAllSecretRoomObj( DWORD dwWorldId );		// 비밀의 방에서 패배하거나 승리길드가 나오면 모든 몬스터 제거
-	void	SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonsterId, BOOL bKill = TRUE );	// 몬스터 kill시 처리(승리 길드, 보스단계 도 처리한다.)
-	BOOL	IsSecretRoomMonster( DWORD dwMonsterId, int nWarState );	// 몬스터 kill시 해당 몬스터가 비밀의 방 몬스터인가?
-	void	UpdateInfoToMember( FLWSUser* pUser, BYTE nType, int nIndex = NULL_ID );	// kill count를 client에 알려준다.
-	void	UpdateInfoToAllMember( BYTE nType, int nIndex = NULL_ID );		// 위 정보를 구성된 모든 client에 전송(해당 대륙만)
-	void	ProcessInGuildMaster();	// 길마가 해당 비밀의 방에 존재하는 검사
-	void	SetContFailGuild( DWORD dwGuildId );			// 길마가 죽거나 로그 아웃시 패배 처리
-	void	SetContCloseWait();								// 비밀의 방이 종료되고 대기시간...
-	void	SetContClose();									// 비밀의 방 최종 종료
+	BOOL	IsLineUpMember( FLWSUser* pUser );				// Is it a composed participant?
+	void	SetContTender( FLWSUser* pUser, int nPenya );	// Actually bid on that continent
+	void	SortTenderGuild();							// Sort by bid amount
+	void	SetContTenderCancelReturn( FLWSUser* pUser );	// Refund on bid cancellation
+	void	SetContLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMember );	// Participant composition
+	void	SecretRoomContOpen();							// Actually open the Secret Room per continent
+	void	SetSecretRoomWorld( int nContNum );				// Assign each guild to one of the 16 Secret Rooms.
+	void	SetTeleportSecretRoomCont( FLWSUser* pUser );		// Teleport to that Secret Room...
+	void	SetTeleportNormalRoom( FLWSUser* pUser, int nIndex );		// Teleport to the normal monster position...
+	void	SetTeleportBossRoom( FLWSUser* pUser, int nIndex );		// For the final boss, the teleport position is different.
+	void	CreateMonster();			// Create monsters in stages, in the count specified (script).
+	void	RemoveAllSecretRoomObj( DWORD dwWorldId );		// Remove all monsters when a guild is defeated or a winning guild emerges in the Secret Room
+	void	SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonsterId, BOOL bKill = TRUE );	// Handling on monster kill (also handles the winning guild and boss stage.)
+	BOOL	IsSecretRoomMonster( DWORD dwMonsterId, int nWarState );	// On monster kill, is that monster a Secret Room monster?
+	void	UpdateInfoToMember( FLWSUser* pUser, BYTE nType, int nIndex = NULL_ID );	// Notify the client of the kill count.
+	void	UpdateInfoToAllMember( BYTE nType, int nIndex = NULL_ID );		// Send the above info to all composed clients (that continent only)
+	void	ProcessInGuildMaster();	// Check whether the guild master is in that Secret Room
+	void	SetContFailGuild( DWORD dwGuildId );			// Treat as defeat when the guild master dies or logs out
+	void	SetContCloseWait();								// The Secret Room ended, waiting time...
+	void	SetContClose();									// Final end of the Secret Room
 
-	int		m_nFailedGuild;	 //패배한 길드 수(신청길드 수와 같으면 승리 길드 없이 종료)
+	int		m_nFailedGuild;	 //Number of defeated guilds (if equal to the number of applied guilds, ends with no winning guild)
 #endif // __WORLDSERVER
 
 };

@@ -262,7 +262,7 @@ public:
 	char					m_szPlayerName[ MAX_NAME ];
 	DWORD					m_dwItemID;
 	int						m_nGold;
-	E_REGIST_MODE			m_eRegistMode;				//기본 등록 아이템인지. 아이템 사용에 의한 버프 등록인지 구별
+	E_REGIST_MODE			m_eRegistMode;				//Distinguish whether it is a default-registered item or a buff registered by item use
 };
 
 struct FLSnapshot_SellItemNoti : public FLPacket_SellItemNoti
@@ -353,7 +353,7 @@ protected:
 
 public:
 	E_OEDERING_OPTION		m_eOrderingOption;
-	BOOL					m_bASC;					//TRUE : 순차
+	BOOL					m_bASC;					//TRUE : sequential
 
 	DWORD					m_dwPage;
 

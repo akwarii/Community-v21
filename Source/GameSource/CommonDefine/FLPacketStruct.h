@@ -23,10 +23,10 @@ typedef	struct	_T_PACKET_COUPON_NUMBER
 
 typedef struct	_T_PACKET_ITEM_LINK
 {
-	DWORD	dwPlayerId;		// 아이템을 가지고 있는 플레이어 아이디
-	DWORD	dwObjId;		// 아이템 ObjId
-	DWORD	dwItemId;		// 아이템 아이디
-	DWORD	dwStringId;		// 스트링 아이디
+	DWORD	dwPlayerId;		// Player ID that has the item
+	DWORD	dwObjId;		// Item ObjId
+	DWORD	dwItemId;		// Item ID
+	DWORD	dwStringId;		// String ID
 
 } T_PACKET_ITEM_LINK, *PT_PACKET_ITEM_LINK;
 
@@ -34,22 +34,22 @@ typedef struct	_T_PACKET_ITEM_LINK
 
 typedef	struct	_T_PACKET_SERIALNUMBER_REQ
 {
-	DWORD	dwCount;		// 요청 갯수
+	DWORD	dwCount;		// Requested count
 
 } T_PACKET_SERIALNUMBER_REQ, * PT_PACKET_SERIALNUMBER_REQ;
 
 
 typedef	struct	_T_PACKET_SERIALNUMBER_ACK
 {
-	SERIALNUMBER	iStartNumber;		// 시작 넘버
-	SERIALNUMBER	iEndNumber;		// 끝 넘버
+	SERIALNUMBER	iStartNumber;		// Start number
+	SERIALNUMBER	iEndNumber;		// End number
 
 } T_PACKET_SERIALNUMBER_ACK, * PT_PACKET_SERIALNUMBER_ACK;
 
 
 typedef struct	_T_PACKET_OPER_EXTRACT
 {
-	DWORD	dwMaterialObjid;	// 오퍼를 추출할 아이템
+	DWORD	dwMaterialObjid;	// Item to extract the offer from
 	bool	bResult;
 
 } T_PACKET_OPER_EXTRACT, *PT_PACKET_OPER_EXTRACT;
@@ -57,8 +57,8 @@ typedef struct	_T_PACKET_OPER_EXTRACT
 
 typedef struct	_T_PACKET_OPER_CREATE
 {
-	DWORD	dwOperPieceObjid;			// 오퍼 결정체
-	DWORD	dwOperPieceCombineObjid;	// 오퍼 융합제
+	DWORD	dwOperPieceObjid;			// Offer crystal
+	DWORD	dwOperPieceCombineObjid;	// Offer fusion agent
 	bool	bResult;
 
 } T_PACKET_OPER_CREATE, *PT_PACKET_OPER_CREATE;
@@ -66,8 +66,8 @@ typedef struct	_T_PACKET_OPER_CREATE
 
 typedef struct	_T_PACKET_CID_CREATE
 {
-	DWORD	dwCidObjid;				// 최상급 시드
-	DWORD	dwCidCombineObjid;		// 최상급 시드 융합제
+	DWORD	dwCidObjid;				// Highest-grade seed
+	DWORD	dwCidCombineObjid;		// Highest-grade seed fusion agent
 	bool	bResult;
 
 } T_PACKET_CID_CREATE, *PT_PACKET_CID_CREATE;
@@ -75,8 +75,8 @@ typedef struct	_T_PACKET_CID_CREATE
 
 typedef struct	_T_PACKET_CIDPIECE_UPGRADE
 {
-	DWORD	dwCidPieceObjid;			// 시드 결정체
-	DWORD	dwCidPieceCombineObjid;		// 시드 융합제
+	DWORD	dwCidPieceObjid;			// Seed crystal
+	DWORD	dwCidPieceCombineObjid;		// Seed fusion agent
 	bool	bResult;
 
 } T_PACKET_CIDPIECE_UPGRADE, *PT_PACKET_CIDPIECE_UPGRADE;
@@ -84,9 +84,9 @@ typedef struct	_T_PACKET_CIDPIECE_UPGRADE
 
 typedef struct	_T_PACKET_OPERCID_CREATE
 {
-	DWORD	dwOperObjid;			// 오퍼
-	DWORD	dwCidObjid;				// 최상급 시드
-	DWORD	dwBaryummealObjid;		// 바륨의 가루
+	DWORD	dwOperObjid;			// Offer
+	DWORD	dwCidObjid;				// Highest-grade seed
+	DWORD	dwBaryummealObjid;		// Barium powder
 	bool	bResult;
 
 } T_PACKET_OPERCID_CREATE, *PT_PACKET_OPERCID_CREATE;
@@ -102,10 +102,10 @@ typedef struct _T_PACKET_GUILDHOUSE_TENDER_STATE
 
 typedef struct _T_PACKET_GUILDHOUSE_INFO
 {
-	DWORD	dwGuildHouseNpcIndex;		// 길드하우스 NPC 인덱스
-	DWORD	dwGuildId;					// 소유 길드 아이디
-	DWORD	dwGuildHouseTitleIndex;		// 길드하우스 이름
-	TCHAR	szGuildHouseComment[64];	// 길드하우스 설명
+	DWORD	dwGuildHouseNpcIndex;		// Guild house NPC index
+	DWORD	dwGuildId;					// Owning guild ID
+	DWORD	dwGuildHouseTitleIndex;		// Guild house name
+	TCHAR	szGuildHouseComment[64];	// Guild house description
 
 } T_PACKET_GUILDHOUSE_INFO, *PT_PACKET_GUILDHOUSE_INFO;
 
@@ -126,10 +126,10 @@ typedef struct _T_BUY_ITEM_INFO
 
 typedef struct _T_PACKET_SHOPPING_BASKET
 {
-	DWORD	dwVendorId;					// 판매자의 플레이어일 때 플레이어 아이디
+	DWORD	dwVendorId;					// Player ID when the seller is a player
 	int		nVendorKind;				// PC or NPC
 	int		nVendorNPCType;				// Penya or Chip
-	bool	bResult;					// 구매 성공 여부
+	bool	bResult;					// Whether the purchase succeeded
 
 	T_BUY_ITEM_INFO tBuyItemInfo[_MAX_SHOPPING_BASKET];
 
@@ -141,15 +141,15 @@ typedef struct _T_PACKET_SHOPPING_BASKET
 //////////////////////////////////////////////////////////////////////////
 typedef struct _T_PACKET_RESET_BIND
 {
-	DWORD	dwSrcObjid;			// 귀속 해제 스크롤
-	DWORD	dwDestObjid;		// 귀속 해제 할 아이템
-	bool	bResult;			// 귀속 해제 성공 여부
+	DWORD	dwSrcObjid;			// Unbind scroll
+	DWORD	dwDestObjid;		// Item to unbind
+	bool	bResult;			// Whether the unbinding succeeded
 
 } T_PACKET_RESET_BIND, *PT_PACKET_RESET_BIND;
 
 
 //------------------------------------------------------------------------------------------------------------------------------------------//
-//----------------------------------- 협동 기부 start --------------------------------------------//
+//----------------------------------- Cooperative donation start --------------------------------------------//
 
 
 struct T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_REQ
@@ -159,15 +159,15 @@ struct T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_REQ
 
 struct T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_HEADER_ACK
 {
-	// 기부 Text
+	// Donation Text
 	__time64_t				tRemainSecond;
 
-	DWORD					dwDescription_TextID;		//목표 
-	DWORD					dwEndCond_TextID;			//기부 조건
+	DWORD					dwDescription_TextID;		//Goal
+	DWORD					dwEndCond_TextID;			//Donation condition
 	size_t					nEndConditionCount;
 	//body
-	//조건 정보 : [ ConditionCount | ConditionKind ( | IndexOfKind ) | ConditionCountMax | ContributedCount ]
-	//보상 정보 : [ RewardCount | RewardTextID1 | RewardTestID2 ... ]
+	//Condition info : [ ConditionCount | ConditionKind ( | IndexOfKind ) | ConditionCountMax | ContributedCount ]
+	//Reward info : [ RewardCount | RewardTextID1 | RewardTestID2 ... ]
 };
 
 
@@ -185,8 +185,8 @@ struct T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK
 		RESULT_SUCCESS				= 0,
 		INVALID_BEGIN_CONDITION,
 		ALREADY_COMPLETE,
-		INVALID_PERIOD,						//이벤트 기간이 아니다
-		NOT_ENOUGH,							//아이템이 사용중이거나 모자랍니다.
+		INVALID_PERIOD,						//It is not the event period
+		NOT_ENOUGH,							//The item is in use or insufficient.
 	};
 
 	E_RESULT				eResult;
@@ -204,7 +204,7 @@ struct T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK
 	enum E_RESULT
 	{
 		RESULT_SUCCESS				= 0,
-		INVALID_PERIOD,						//이벤트 기간이 아닙니다.
+		INVALID_PERIOD,						//It is not the event period.
 	};
 
 	TCHAR					arrNameString[ RANKING_MAX ][ MAX_NAME ];
@@ -326,12 +326,12 @@ struct T_W2DB_PACKET_TRY_REWARD_ITEM_REQ
 //};
 
 
-//----------------------------------- 협동 기부 end --------------------------------------------//
+//----------------------------------- Cooperative donation end --------------------------------------------//
 
 
-//************************************ 콜로세움 start *****************************************//
+//************************************ Colosseum start *****************************************//
 
-struct T_PACKET_COLOSSEUM_ENTER_REQ				//던전 입장
+struct T_PACKET_COLOSSEUM_ENTER_REQ				//Enter dungeon
 {
 //	DWORD	dwWorldID;
 	DWORD	dwDungeonLevel;
@@ -339,7 +339,7 @@ struct T_PACKET_COLOSSEUM_ENTER_REQ				//던전 입장
 };
 
 
-struct T_PACKET_COLOSSEUM_ENTER_ACK				//던전 입장
+struct T_PACKET_COLOSSEUM_ENTER_ACK				//Enter dungeon
 {
 	enum E_RESULT
 	{
@@ -365,49 +365,49 @@ struct T_PACKET_COLOSSEUM_RETRY_ACK
 
 
 
-//struct T_PACKET_COLOSSEUM_AUTO_INVITE_REQ	//던전 초대
+//struct T_PACKET_COLOSSEUM_AUTO_INVITE_REQ	//Dungeon invitation
 //{
 //	TCHAR	szInvitePlayerName[ _MAX_LOGSTR_PLAYERNAME_LEN ];
 //};
 
-struct T_PACKET_COLOSSEUM_AUTO_INVITE_ACK	//던전 초대에 대한 응답
+struct T_PACKET_COLOSSEUM_AUTO_INVITE_ACK	//Response to dungeon invitation
 {
 	DWORD	dwWorldID;
 	BOOL	bYes;
 };
 
 
-struct T_PACKET_COLOSSEUM_STARTED_STAGE			//스테이지 시작됨
+struct T_PACKET_COLOSSEUM_STARTED_STAGE			//Stage started
 {
 	int				nStage;
 	DWORD			dwTimeLimitRemainTick;
 };
-struct T_PACKET_COLOSSEUM_CLEARED_STAGE				//스테이지 완료됨
+struct T_PACKET_COLOSSEUM_CLEARED_STAGE				//Stage completed
 {
 	int				nStage;
 };
-struct T_PACKET_COLOSSEUM_STAGE_TIME_LIMIT			//스테이지 시간 만료
+struct T_PACKET_COLOSSEUM_STAGE_TIME_LIMIT			//Stage time expired
 {
 	int				nStage;
 	DWORD			dwRetryRemainTick;
 };
 
-typedef		T_PACKET_COLOSSEUM_STAGE_TIME_LIMIT			T_PACKET_COLOSSEUM_ALL_DIE;		//모든 파티원 사망
+typedef		T_PACKET_COLOSSEUM_STAGE_TIME_LIMIT			T_PACKET_COLOSSEUM_ALL_DIE;		//All party members dead
 
-//이벤트 관련
+//Event related
 struct FLRewardItem
 {
 	DWORD		dwItemID;
 	short		nCount;
 };
 
-struct T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER												//던전 완료 정보
+struct T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER												//Dungeon completion info
 {
-	DWORD			dwRemainTick;						//남은 시간
-	DWORD			dwCompleteTimeTick;					//시간 기록
+	DWORD			dwRemainTick;						//Remaining time
+	DWORD			dwCompleteTimeTick;					//Time record
 
-	bool			bDisplayRank;						// 랭킹 정보 표시 여부
-	int				nWeeklyRank;						// 주간 랭킹
+	bool			bDisplayRank;						// Whether to display ranking info
+	int				nWeeklyRank;						// Weekly ranking
 
 	T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER() : dwRemainTick( 0 ), dwCompleteTimeTick( 0 ), bDisplayRank( false ), nWeeklyRank( 0 )
 	{
@@ -451,15 +451,15 @@ struct T_PACKET_COLOSSEUM_GET_RANKING_INFO
 };
 
 
-//시간 관련
-//struct T_PACKET_REMAIN_TICK			//남은 시간 구조체
+//Time related
+//struct T_PACKET_REMAIN_TICK			//Remaining time struct
 //{
 //	DWORD	dwRemainTime;
 //};
 //
-//struct T_PACKET_COLOSSEUM_AUTO_START_WAITING_TICK : public T_PACKET_REMAIN_TICK	{};		//던전 자동 시작 남은 시간
-//struct T_PACKET_COLOSSEUM_START_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//던전 시작 대기 남은 시간 
-//struct T_PACKET_COLOSSEUM_RETRY_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//던전 재시도 시간 남은 시간 ( time limit인 경우 )
+//struct T_PACKET_COLOSSEUM_AUTO_START_WAITING_TICK : public T_PACKET_REMAIN_TICK	{};		//Dungeon auto-start remaining time
+//struct T_PACKET_COLOSSEUM_START_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//Dungeon start wait remaining time
+//struct T_PACKET_COLOSSEUM_RETRY_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//Dungeon retry remaining time ( for time limit )
 //
 
 //
@@ -469,9 +469,9 @@ struct T_PACKET_COLOSSEUM_GET_RANKING_INFO
 //};
 
 
-//------------------------------------ 콜로세움 end -------------------------------------------//
+//------------------------------------ Colosseum end -------------------------------------------//
 
-//- 콜로세움
+//- Colosseum
 
 typedef struct _T_W2DB_PACKET_REWARD_ITEM_NOTI
 {

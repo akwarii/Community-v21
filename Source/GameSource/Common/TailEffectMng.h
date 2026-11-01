@@ -14,8 +14,8 @@ struct TAILVERTEX
 
 struct TAIL
 {
-    D3DXVECTOR3 m_vPos1;       // 꼬리 좌표 1
-    D3DXVECTOR3 m_vPos2;       // 꼬리 좌표 2
+    D3DXVECTOR3 m_vPos1;       // Tail coordinate 1
+    D3DXVECTOR3 m_vPos2;       // Tail coordinate 2
 	
     D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
     D3DXCOLOR   m_clrFade;    // Faded diffuse color
@@ -83,8 +83,8 @@ protected:
 	DWORD	m_dwFlush;
     DWORD	m_dwDiscard;
 	
-    TAIL* m_pTails;			// 리스트의 현재 포인터.
-    TAIL* m_pTailsFree;		// 비어있는 포인터
+    TAIL* m_pTails;			// Current pointer of the list.
+    TAIL* m_pTailsFree;		// Empty pointer
 	
     LPDIRECT3DVERTEXBUFFER9 m_pVB;
 	
@@ -146,7 +146,7 @@ public:
 };
 
 
-#define		MAX_TAILEFFECT	32		// 최대 파티클 종류.
+#define		MAX_TAILEFFECT	32		// Maximum particle types.
 
 class CTailEffectMng
 {

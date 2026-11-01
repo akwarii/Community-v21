@@ -30,7 +30,7 @@ class CWorldMng : public std::map<std::string, CWorld*>
 private:
 	CWorld*		m_pFirstActive;
 public:
-	LONG		m_lCount;		// 월드의 갯수 
+	LONG		m_lCount;		// Number of worlds
 
 	void		Free();
 	CWorld*		GetWorld( DWORD dwWorldID );
@@ -96,7 +96,7 @@ private:
 	std::vector<std::string> m_vecstrFileName;
 public:
 	void	CheckMapKey();
-	BOOL    CheckWorldData( CWorld* pWorld );			//gmpbigsun: 월드 데이터 유효성 검사
+	BOOL    CheckWorldData( CWorld* pWorld );			//gmpbigsun: World data validity check
 #endif // __CLIENT
 
 #ifdef __WORLDSERVER

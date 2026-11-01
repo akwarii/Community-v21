@@ -14,7 +14,7 @@
 
 extern BOOL s_bOutDoor;
 
-// 오래전부터 써오던 게임내 시간단위 Light color values, 이 녀석을 default로 쓴다.
+// In-game time-unit Light color values used for a long time; use this as the default.
 static const LIGHTCOLOR gs_kLight[24] = // diffuse, ambient
 {
 	0.4f,  0.4f,  0.5f,    0.3f, 0.3f, 0.4f,  // 0 12
@@ -52,17 +52,17 @@ BOOL CWorld::InitWorldEnvir( )
 
 void CWorld::InProcessing( )
 {
-	//진입시 한번 호출 
-	if( IsWorldGuildHouse() )		//길드 하우스 입장이면 
+	//Called once on entry
+	if( IsWorldGuildHouse() )		//If entering a guild house
 	{
-		//메인메뉴창 띄우고;;등등 
+		//Bring up the main menu window;; etc
 		if( !g_WndMng.m_pWndGHMain )
 		{
 			g_WndMng.m_pWndGHMain = new CWndGHMainMenu;
 			g_WndMng.m_pWndGHMain->Initialize( );
 		}
 		
-		GuildDeploy()->Init();		//입장시 초기화 
+		GuildDeploy()->Init();		//Initialize on entry
 		GuildHouse->ApplyEFTexture( );
 
 	}else
@@ -76,10 +76,10 @@ void CWorld::InProcessing( )
 
 void CWorld::OutProcessing( )
 {
-	//퇴장시 한번 호출 
+	//Called once on exit
 	if( IsWorldGuildHouse() )		
 	{
-		//메인메뉴창 닫기 등등 
+		//Close the main menu window, etc
 		if( g_WndMng.m_pWndGHMain )
 			SAFE_DELETE( g_WndMng.m_pWndGHMain );
 
@@ -93,7 +93,7 @@ void CWorld::OutProcessing( )
 
 	SAFE_DELETE( g_WndMng.m_pWndBuffPetStatus );
 
-	//gmpbigsun(20100419): 개인하우징에서 빠져나오면 물가 텍스쳐가 하우징 바닥이다?
+	//gmpbigsun(20100419): After leaving personal housing, the waterside texture is the housing floor?
 	if( GetID() == WI_WORLD_MINIROOM )
 		ForceTexture( NULL );
 
@@ -105,7 +105,7 @@ void CWorld::OutProcessing( )
 		SAFE_DELETE( g_WndMng.m_pWndColosseumReadyToStart );
 		SAFE_DELETE( g_WndMng.m_pWndColosseumRetry );
 
-		//콜로세움 퇴장후 죽어있는경우는 없으므로 부활창도 제거한다.
+		//After leaving the Colosseum nobody is dead, so the resurrection window is also removed.
 		SAFE_DELETE( g_WndMng.m_pWndRevival );
 	}
 }
@@ -173,14 +173,14 @@ void CWorld::InitWorldEnvir( const char* filename )
 	//24 hours light
 	if( m_bUsing24Light )
 	{
-		//ok 24시간 Light정보를 외부에서 가져오겠다!, 만약 읽기에 실패했다면 default값을 ! 
+		//ok, we will fetch the 24-hour Light info externally! If reading failed, use the default values!
 		m_bUsing24Light = ReadFile24Light( filename );
 		FLASSERT( m_bUsing24Light );
 	}
 
 	if( !m_bUsing24Light )
 	{
-		//hm.. 미리 정의되어 있는 값을 쓰자!
+		//hm.. let us use the predefined values!
 		memcpy( m_k24Light, gs_kLight, sizeof( LIGHTCOLOR ) * 24 );
 	}
 
@@ -215,7 +215,7 @@ BOOL CWorld::ReadFile24Light( const char* filename )
 
 void CWorld::InitContinent( const char* filename )
 {
-	// 월드 생성시 초기화 
+	// Initialize on world creation
 	m_strCurContName = "";
 	m_cContinents.clear( );
 	ReadFileContinent( filename );
@@ -227,12 +227,12 @@ void CWorld::InitContinent( const char* filename )
 
 void CWorld::InitAfterCreatedPlayer( )
 {
-	// g_pPlayer가 생성된 직후 딱한번 초기화 
-	// 최초 player가 속한 곳에 따라 적절한 값으로 초기화 된다.
+	// Initialize only once right after g_pPlayer is created
+	// Initialized to an appropriate value depending on where the player initially belongs.
 	DWORD dwAmbient = m_dwAmbient;
 	DWORD dwDiffuse = GetDiffuseColor( );
 
-	// player가 생성되면 world 이거나 continent 인데 continent인경우는 MoveIn이 호출된다 이경우 월드정보를 미리 입력해놔야만 제대로된 변화를 볼수있다.
+	// When a player is created it is in a world or a continent; in the continent case MoveIn is called. In this case world info must be entered in advance to see proper changes.
 	m_kCurContinent._fAmbient[ 0 ] = ( (dwAmbient>>16) & 0xff ) / 255.0f;
 	m_kCurContinent._fAmbient[ 1 ] = ( (dwAmbient>>8) & 0xff ) / 255.0f;
 	m_kCurContinent._fAmbient[ 2 ] = ( (dwAmbient) & 0xff ) / 255.0f;
@@ -244,12 +244,12 @@ void CWorld::InitAfterCreatedPlayer( )
 	ENVIR_INFO* pInfo = GetInContinent( g_pPlayer->GetPos() );
 	if( !pInfo )
 	{
-		// 처음 시작지점이 월드 
+		// Starting point is a world
 		m_strCurContName = m_szFileName;
 		
 	}else
 	{
-		// 처음 시작지점이 대륙이다, 대륙정보로 환경을 재구성해야 하기때문에 MoveIn....함수를 호출한다.
+		// Starting point is a continent; the environment must be rebuilt from continent info, so call the MoveIn.... function.
 		MoveInContinent( *pInfo );
 	}
 }
@@ -258,23 +258,23 @@ BOOL CWorld::CheckInOutContinent( )
 {
 	//called every frame 
 
-	if( m_strCurContName.empty() )		//처음 월드가 생성되고 g_pPlayer가 생성된 시기 
-		InitAfterCreatedPlayer( );		// g_pPlayer위치를 기준으로 초기화 
+	if( m_strCurContName.empty() )		//When the world was first created and g_pPlayer was created
+		InitAfterCreatedPlayer( );		// Initialize based on the g_pPlayer position
 
 	ENVIR_INFO* pInfo = GetInContinent( g_pPlayer->GetPos( ) );
-	if( !pInfo )	// 월드에 있음
+	if( !pInfo )	// In the world
 	{
-		if(std::string::npos == m_strCurContName.find( ".wld" ) )// 찾을수 없다! 이전에 대륙 
-			MoveOutContinent( m_szFileName );	// 대륙 탈출!
+		if(std::string::npos == m_strCurContName.find( ".wld" ) )// Cannot find it! Previously a continent
+			MoveOutContinent( m_szFileName );	// Left the continent!
 	
 		return TRUE;
 	}
 
-	// 이후는 대륙에 있음이 보장됨 
-	if( pInfo->_strName != m_strCurContName )	// 이전과 틀리다면 
+	// From here on, being in a continent is guaranteed
+	if( pInfo->_strName != m_strCurContName )	// If different from before
 	{
-	//	if( string::npos != m_strCurContName.find( ".wld" ) ) //  이전에 월드였다.
-			MoveInContinent( *pInfo );	// 대륙 입장!
+	//	if( string::npos != m_strCurContName.find( ".wld" ) ) //  Was a world before.
+			MoveInContinent( *pInfo );	// Entered a continent!
 	}
 
 	return TRUE;
@@ -283,7 +283,7 @@ BOOL CWorld::CheckInOutContinent( )
 
 void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
 {	
-	// 월드 -> 대륙진입 
+	// World -> continent entry
 	m_strCurContName = kInfo._strName;		
 
 	//use
@@ -309,10 +309,10 @@ void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
 	m_kCurContinent._iBGM = kInfo._iBGM;
 	if( kInfo._iBGM > 0 )
 	{
-		//트리거와의 규약이 있어야 함
+		//A convention with triggers is required
 		//m_dwIdMusic = kInfo._iBGM;
 		//PlayBGM( m_dwIdMusic );
-		//g_WndMng.m_pWndWorld->m_dwIdBgmMusic = m_dwIdMusic;	// 이걸 왜 wndWorld에서 제어하고 자빠졌나..어우
+		//g_WndMng.m_pWndWorld->m_dwIdBgmMusic = m_dwIdMusic;	// Why the heck is this controlled in wndWorld.. ugh
 	}
 
 	//skybox
@@ -331,8 +331,8 @@ void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
 
 void CWorld::MoveOutContinent( const std::string& worldname )
 {
-	// 대륙 -> 월드 
-	ENVIR_INFO* pOldContInfo = GetContinentInfo( m_strCurContName );		//미리 받아놓고.
+	// Continent -> world
+	ENVIR_INFO* pOldContInfo = GetContinentInfo( m_strCurContName );		//Receive it in advance.
 	if( !pOldContInfo )
 	{
 		FLASSERT( pOldContInfo );
@@ -348,7 +348,7 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 	m_fFogStartValue = m_fOldFogStart[ 0 ];
 	m_fFogEndValue = m_fOldFogEnd[ 0 ];
 
-	// 시작과 끝을 뒤집는다.
+	// Swap start and end.
 	m_fOldFogStart[ 0 ] = m_fOldFogStart[ 1 ];
 	m_fOldFogStart[ 1 ] = m_fFogStartValue;
 
@@ -361,7 +361,7 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 	m_skyBox.m_bLockWeather = FALSE;
 	m_skyBox.SetWeather( m_iOldWorldWeather, g_pSeasonEffect->getEffect() );
 
-	// 대륙 sky정보 남김 ( sky변화에 이용 )
+	// Keep continent sky info ( used for sky change )
 	m_kCurContinent._kCloud = pOldContInfo->_kCloud;			
 	m_kCurContinent._kSky = pOldContInfo->_kSky;
 
@@ -369,7 +369,7 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 	
 	StartEV( m_kCurContinent );
 
-	//트리거와의 규약이 있어야 함
+	//A convention with triggers is required
 	//m_dwIdMusic = 0;
 	//g_WndMng.m_pWndWorld->m_dwIdBgmMusic = 0;
 }
@@ -379,7 +379,7 @@ inline float LerpValueToValue( const float oldVal_, const float newVal_, const f
 	return oldVal_ -  (oldVal_ - newVal_) * dt_;			// oldVal * ( 1.0f - dt_ ) + newVal * dt_ 
 }
 
-const float fCON_DUR = 2.0f;	//변화할 총 시간.
+const float fCON_DUR = 2.0f;	//Total time to change.
 const float fINV_CON_DUR = 1.0f / fCON_DUR;
 
 void CWorld::HookUpdateLight( CLight* pLight )
@@ -402,7 +402,7 @@ void CWorld::HookUpdateLight( CLight* pLight )
 	
 	float fTime = m_dwAddedTime * 0.001f * ( fINV_CON_DUR );
 
-	// 목표 값은 현재 라이트값!
+	// Target value is the current light value!
 	//set light here!!
 
 	m_kCurContinent._fAmbient[ 0 ] = pLight->Ambient.r = LerpValueToValue( m_kOldContinent._fAmbient[ 0 ], pLight->Ambient.r, fTime );
@@ -492,31 +492,31 @@ int	CWorld::GetDiffuseAvg( )
 
 BOOL CWorld::HookRenderSky( CSkyBox::SKY_TYPE eType, int numRender, float& fAlpha )
 {
-	//working: 대륙 in out과정이라면 과정을 그려준다.
-	//working: 과정이 끝나고 in이라면 대륙 스카이로 그려준다.
+	//working: If in the continent in/out process, draw the process.
+	//working: If the process is over and it is "in", draw the continent sky.
 
 	if( !m_kCurContinent._bUseEnvir )
 		return FALSE;
 
 	ENVIR_INFO* pInfo = GetInContinent( g_pPlayer->GetPos( ) );
-	if( !m_bProcessingEnvir && !pInfo )		// 변화 과정도 아니고 대륙안도 아니면 할일없음.
+	if( !m_bProcessingEnvir && !pInfo )		// If neither in a transition nor inside a continent, there is nothing to do.
 		return FALSE;
 
-	// 여기서부턴 대륙안이거나 변화과정중임.
+	// From here on, inside a continent or in the middle of a transition.
 	switch( eType )
 	{
 	case CSkyBox::SKY_SIDE : return HookRenderSky_Side( numRender, pInfo, fAlpha );
 	case CSkyBox::SKY_CLOUD : return HookRenderSky_Cloud( numRender, pInfo, fAlpha );
 	}
 
-	return TRUE;		// 뭔가 hooking해서 처리했다.
+	return TRUE;		// Hooked something and handled it.
 }
 
 BOOL CWorld::HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha )
 {
 	if( m_bProcessingEnvir )
 	{
-		//변화 과정중 : lerp alpha org to target 
+		//During transition : lerp alpha org to target
 		float fTime = m_dwAddedTime * 0.001f * ( fINV_CON_DUR );
 		int grow = (int)( LerpValueToValue( 1, 255, fTime ) );
 		int degrow = 255 - grow;
@@ -531,14 +531,14 @@ BOOL CWorld::HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha
 				m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, numRender );
 			}
 
-			// 월드 스카이 alpha값을 넘겨준다. 
-			fAlpha = (float)grow / 255.0f;		//점점 나타나는 
+			// Pass the world sky alpha value.
+			fAlpha = (float)grow / 255.0f;		//Gradually appearing
 			return FALSE;
 
 		}else 
 		if( CHANGING_TO_CONTINENT == m_bProcessingEnvir )
 		{
-			fAlpha = (float)degrow / 255.0f;	//점점 사라지는 
+			fAlpha = (float)degrow / 255.0f;	//Gradually disappearing
 
 			TextureSet* pSet = &pInfo->_kSky;
 			if( pSet->_bUse && pSet->_pTexture )
@@ -552,14 +552,14 @@ BOOL CWorld::HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha
 		}
 
 	}
-	else //변화가 끝나고 대륙안 
+	else //Transition finished, inside the continent
 	{
 		TextureSet* pSet = &pInfo->_kSky;
 
-		if( !pSet->_bUse )		//사용하지 않을경우 월드로 넘김 
+		if( !pSet->_bUse )		//If not used, pass to world
 			return FALSE;
 
-		if( pSet->_bUse && !pSet->_pTexture )		//사용하겠다고 해놓고 텍스쳐 없을경우 아무것도 그리지 않음.
+		if( pSet->_bUse && !pSet->_pTexture )		//Said it would use it but there is no texture, so draw nothing.
 			return TRUE;
 
 		m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
@@ -574,14 +574,14 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 {
 	if( m_bProcessingEnvir )
 	{
-		//변화 과정중 : lerp alpha org to target 
+		//During transition : lerp alpha org to target
 		float fTime = m_dwAddedTime * 0.001f * ( fINV_CON_DUR );
 		int grow = (int)( LerpValueToValue( 1, 255, fTime ) );
 		int degrow = 255 - grow;
 
 		if( CHANGING_TO_WORLD == m_bProcessingEnvir )
 		{
-			// 대륙 스카이는 점점 사라지고 
+			// Continent sky gradually disappears
 			TextureSet* pSet = &m_kOldContinent._kCloud;
 			if( pSet->_bUse && pSet->_pTexture )
 			{
@@ -590,14 +590,14 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 				m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, numRender );
 			}
 
-			// 월드 스카이는 점점 나타나고
+			// World sky gradually appears
 			fAlpha = (float)grow / 255.0f;
 			return FALSE;
 
 		}else 
 		if( CHANGING_TO_CONTINENT == m_bProcessingEnvir )
 		{
-			// 대륙 스카이는 점점 나타나고
+			// Continent sky gradually appears
 			TextureSet* pSet = &pInfo->_kCloud;
 			if( pSet->_bUse &&  pSet->_pTexture )
 			{
@@ -606,20 +606,20 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 				m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, numRender );
 			}
 
-			// 월드 스카이는 점점 사라지고
+			// World sky gradually disappears
 			fAlpha = (float)degrow / 255.0f;	
 			return FALSE;
 		}
 
 	}
-	else //변화가 끝나고 대륙안 
+	else //Transition finished, inside the continent
 	{
 		TextureSet* pSet = &pInfo->_kCloud;
 
-		if( !pSet->_bUse )		// 사용하지 않을경우 그냥 월드껄 그려라~
+		if( !pSet->_bUse )		// If not used, just draw the world one~
 			return FALSE;
 
-		if( pSet->_bUse && !pSet->_pTexture )		//사용하겠다고 해놓고 텍스쳐 없을경우 아무것도 그리지 않음.
+		if( pSet->_bUse && !pSet->_pTexture )		//Said it would use it but there is no texture, so draw nothing.
 			return TRUE;
 	
 		m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
@@ -678,7 +678,7 @@ void CWorld::ReadFileContinent( const char* filename )
 				if( !kInfo._cVertices.empty() )
 					kInfo._cVertices.push_back( kInfo._cVertices[ 0 ] );
 
-				if( kInfo._bUseEnvir )		//환경값을 이용할 경우만 저장 ( 환경값 구역끼리는 겹치면 안된다 )
+				if( kInfo._bUseEnvir )		//Save only when using environment values ( environment value zones must not overlap )
 					m_cContinents.push_back( kInfo );
 			}
 		}
@@ -695,7 +695,7 @@ void CWorld::ReadFileContinent( const char* filename )
 		else 
 		if( script.Token == _T( "C_name" ) )
 		{
-			//대륙 이름
+			//Continent name
 			script.GetToken();
 			kInfo._strName = script.token;
 		}

@@ -37,7 +37,7 @@ void CDbManager::ItemUpdateThread( void )
 	HANDLE hHandle	= m_hItemUpdateCloseWorker;
 	int nItemYes = 0;
 
-	while( WaitForSingleObject( hHandle, 5000 ) == WAIT_TIMEOUT )	// 10초	= 1000 * 10 //1000 * 60 * 5
+	while( WaitForSingleObject( hHandle, 5000 ) == WAIT_TIMEOUT )	// 10 sec	= 1000 * 10 //1000 * 60 * 5
 	{
 		if( nItemYes < m_nItemUpdate )
 		{
@@ -183,14 +183,14 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 		MoverProp* pMoverProp	= prj.m_pPropMover + i;
 		if( pMoverProp->dwID != 0 && pMoverProp->dwAI != AII_NONE && pMoverProp->dwAI != AII_MOVER	)
 		{
-			//	mulcom	BEGIN100406	ITEM_STR I3 MoverName quotation mark 제거
+			//	mulcom	BEGIN100406	ITEM_STR I3 MoverName quotation mark removed
 			TCHAR szMoverName[64];
 			FLStrcpy( szMoverName, _countof( szMoverName ), pMoverProp->szName );
 			FLStrConvertChars( szMoverName, "'", " " );
 
 			FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'I3', %d,'%s','',%d",
 				pMoverProp->dwID, szMoverName, pMoverProp->dwLevel );
-			//	mulcom	END100406	ITEM_STR I3 MoverName quotation mark 제거
+			//	mulcom	END100406	ITEM_STR I3 MoverName quotation mark removed
 
 			
 			if( FALSE == pQuery->Exec( szSQL ) )

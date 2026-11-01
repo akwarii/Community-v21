@@ -265,7 +265,7 @@ HWND CWebBox::Begin(BOOL StaticContent)
 	if( m_hDlgBox == NULL)
 		return NULL;
 
-	//gmpbigsun:웹 페이지 스크롤 없앰
+	//gmpbigsun: Web page scroll removed
 	CWebCtrl *pthis = (CWebCtrl *) GetProp( m_hDlgBox, "this" );
 	if( pthis )
 		pthis->ShowScroll( FALSE );
@@ -1042,7 +1042,7 @@ void CWebBox::AutoPosition( void )
 	int xLeft = (rcCenter.left + rcCenter.right) / 2 - WEB_DEFAULT_X / 2;
 	int yTop = (rcCenter.top + rcCenter.bottom) / 2 - WEB_DEFAULT_Y / 2;
 
-	//부모윈도
+	//Parent window
 	if( pWndWebBox )
 	{
 		CRect rect = pWndWebBox->GetWndRect();	

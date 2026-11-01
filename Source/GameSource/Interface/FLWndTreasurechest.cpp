@@ -2,7 +2,7 @@
 #include "FLWndTreasurechest.h"
 
 //-------------------------------------------------------------------------------------------
-//					 보물 상자 아이템 [키 등록]
+//					 Treasure chest item [Key registration]
 //						2011/06/27
 //-------------------------------------------------------------------------------------------
 CFLWndTreasurechest_Open::CFLWndTreasurechest_Open()
@@ -67,7 +67,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 		return;
 	}
 
-	//------------- 딜레이 게이지 세팅 ----------------
+	//------------- Delay gauge setup ----------------
 	m_pTexGauge = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
 	m_pTexGauge_Bg = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar03.tga"   ), 0xffff00ff );
 	if( !m_pTexGauge && ! m_pTexGauge_Bg)
@@ -84,17 +84,17 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	//--------------------------------------------------
 
 
-	// ------------ UI컨트롤 세팅 ----------------------
-	// 슬롯의 아이템은 비운다.
+	// ------------ UI control setup ----------------------
+	// Empty the slot's item.
 	memset( m_objID_TreasureChest, NULL_ID, sizeof( m_objID_TreasureChest ) );
 
 	m_objID_TreasureChest[0] = m_dwItemId;
 
-	m_pWndNoticeItem = (CWndStatic*)GetDlgItem( WIDC_LB_NOTICE );	// 아이템 슬롯
-	m_pWndKeyItem = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN );	// 열쇠 아이템 슬롯
+	m_pWndNoticeItem = (CWndStatic*)GetDlgItem( WIDC_LB_NOTICE );	// Item slot
+	m_pWndKeyItem = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN );	// Key item slot
 	m_pWndGauge = (CWndStatic*)GetDlgItem( WIDC_PC_DELAY );
 
-	//하나라도 세팅이 안되있으면 에러로그!
+	//Error log if any one is not set!
 	if( !( m_pWndNoticeItem 
 		   && m_pWndGauge
 		   && m_pWndKeyItem ) )
@@ -108,7 +108,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	m_rectSlot_TreasureChest[1] = m_pWndKeyItem->GetWndRect( );
 
 	
-	// UI창을 인벤토리 옆에 붙이기 -> 요청 
+	// Attach the UI window next to the inventory -> request
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
 	if(pWndInventory)
 	{
@@ -136,7 +136,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	}
 
 	m_pWndGauge->SetVisible(FALSE);
-	// 버튼은 비활성화 
+	// Disable the button 
 	CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 	if( !pBtnOK )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
@@ -184,7 +184,7 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -208,7 +208,7 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	PT_TREASURE_CHEST pChest	= g_xSpecManager->GetSpecTreasureChest( pChestItem->m_dwItemId );
 	
-	if( PtInRect( &m_rectSlot_TreasureChest[1], point ) )// 열쇠 아이템
+	if( PtInRect( &m_rectSlot_TreasureChest[1], point ) )// Key item
 	{
 		if(m_objID_TreasureChest[1] == NULL_ID)
 		{
@@ -257,7 +257,7 @@ void CFLWndTreasurechest_Open::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	if( m_bGaugeBarState == FALSE )
 	{
-		if( PtInRect( &m_rectSlot_TreasureChest[1], point ) )// 각성 취소할 아이템
+		if( PtInRect( &m_rectSlot_TreasureChest[1], point ) )// Item to cancel awakening
 		{
 			m_objID_TreasureChest[1] = NULL_ID;
 			InitCtrl();
@@ -343,7 +343,7 @@ void CFLWndTreasurechest_Open::OnDraw( C2DRender* p2DRender )
 
 
 //-------------------------------------------------------------------------------------------
-//					 보물 상자 아이템 [결과창]
+//					 Treasure chest item [Result window]
 //						2011/07/12
 //-------------------------------------------------------------------------------------------
 
@@ -361,12 +361,12 @@ void CFLWndTreasurechest_Result::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate(); 
 
-	// ------------ UI컨트롤 세팅 ----------------------
-	CWndStatic* pWndResultItem_01 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN03 );	// 열쇠 아이템 슬롯
+	// ------------ UI control setup ----------------------
+	CWndStatic* pWndResultItem_01 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN03 );	// Key item slot
 	CWndStatic* pWndResultItem_02 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN02 );
 	CWndStatic* pWndResultItem_03 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN );
 
-	//하나라도 세팅이 안되있으면 에러로그!
+	//Error log if any one is not set!
 	if( !( pWndResultItem_01 
 		&& pWndResultItem_02
 		&& pWndResultItem_03 ) )
@@ -383,7 +383,7 @@ void CFLWndTreasurechest_Result::OnInitialUpdate()
 	memset( m_objID_TreasureChest_Result, NULL_ID, sizeof( m_objID_TreasureChest_Result ) );
 
 	//--------------------------------------------------
-	// UI창을 화면 중앙에 놓음
+	// Place the UI window at screen center
 	//--------------------------------------------------
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();

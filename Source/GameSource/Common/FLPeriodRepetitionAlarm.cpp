@@ -71,13 +71,13 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Initialize( const FLTm startDate, con
 		return FALSE;
 	}
 
-	if( m_bStartProcess == TRUE )		//중복 알람 방지
+	if( m_bStartProcess == TRUE )		//Prevent duplicate alarms
 	{
 		OnError();
 		return FALSE;
 	}
 
-	// start time과 end time 간격 계산
+	// Calculate the interval between start time and end time
 	const long startSecond	= FLTimeToSecond( startTime.hour, startTime.minute, startTime.second );
 	long endSecond			= FLTimeToSecond( endTime.hour, endTime.minute, endTime.second );
 	if( endTime < startTime )
@@ -109,7 +109,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Start()
 		return FALSE;
 	}
 
-	// 기간 만료 체크
+	// Check period expiry
 	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 	if( isExpired( tmCurr ) == TRUE )
 	{
@@ -117,7 +117,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Start()
 		return FALSE;
 	}
 
-	// 실제 시작 시간 얻기
+	// Get the actual start time
 	const FLTm tmStart		= getStartAlarm_RealTime( tmCurr );
 	if( tmStart == INVALID_DATETIME )
 	{
@@ -125,7 +125,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Start()
 		return FALSE;
 	}
 
-	// 등록
+	// Register
 	m_bStartProcess		= TRUE;
 	m_checkTime			= tmStart;
 	//DATETIME_ALARMCLOCK().Regist( m_realAlarmStartDateTime, this );
@@ -144,7 +144,7 @@ void FLPeriodRepetitionAlarm_RealDateTime::OnAlarm()
 			return;
 		}
 
-		// 종료 알람 등록
+		// Register end alarm
 		m_bStartProcess		= FALSE;
 		FLTm endDateTime	= m_checkTime;
 		if( FLAddDateTime( endDateTime, m_tTimeDistSecond ) == FALSE )
@@ -167,7 +167,7 @@ void FLPeriodRepetitionAlarm_RealDateTime::OnAlarm()
 			return;
 		}
 
-		// 만료 체크
+		// Expiry check
 		const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 		if( isExpired( tmCurr ) == TRUE )
 		{
@@ -175,7 +175,7 @@ void FLPeriodRepetitionAlarm_RealDateTime::OnAlarm()
 			return;
 		}
 
-		// 시작 알람 등록
+		// Register start alarm
 		if( FLAddDateTime( m_checkTime, FLTm::ONE_DAY_SECOND - m_tTimeDistSecond ) == FALSE )
 		{
 			OnError();
@@ -186,12 +186,12 @@ void FLPeriodRepetitionAlarm_RealDateTime::OnAlarm()
 	}
 }
 
-FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & tmCurr ) /*시작될 datetime이나 시작된 datetime?가져옴. */
+FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & tmCurr ) /*Gets the datetime to be started or the datetime that has started. */
 {
 	const FLTm tmCurrDate		= FLExtractDate( tmCurr );
 	const FLTm tmCurrTime		= FLExtractTime( tmCurr );
 
-	//만료 체크
+	//Expiry check
 	if( isExpired( tmCurr ) == TRUE )
 	{
 		return INVALID_DATETIME;
@@ -203,16 +203,16 @@ FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & 
 	}
 
 	FLTm realStartDateTime;
-	if( m_startTime < m_endTime )					//시간 세팅이 하루를 넘어가지 않으면 ex) 09:00:00 ~ 13:00:00
+	if( m_startTime < m_endTime )					//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
 	{
-		if( tmCurrTime < m_endTime )						//오늘 Alarm 울릴 조건
+		if( tmCurrTime < m_endTime )						//Condition to ring the Alarm today
 		{
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 		}
-		else// if( startTime >= tmCurrTime )		//내일 Alarm 울릴 조건
+		else// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
 		{
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 			FLAddDateTime( realStartDateTime, FLTm::ONE_DAY_SECOND );
@@ -221,9 +221,9 @@ FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & 
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  2 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 		}
 	}
-	else //if( startTime > endTime )			//시간 세팅이 하루를 넘어가면 ex) 18:00:00 ~ 03:00:00
+	else //if( startTime > endTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 	{
-		//원래 시간 다음날 시작됨
+		//Starts the day after the original time
 		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmCurrTime <= m_endTime )
 		{
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
@@ -232,7 +232,7 @@ FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & 
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 3 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  3 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 		}
-		else	//원래 시작 시간 당일이라면
+		else	//If it is the day of the original start time
 		{
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 
@@ -261,7 +261,7 @@ BOOL					FLPeriodRepetitionAlarm_RealDateTime::isExpired( const FLTm & tmCurr )
 
 
 
-FLPeriodRepetitionAlarm_RealDateGameTime::FLPeriodRepetitionAlarm_RealDateGameTime() /*기존과 거의 같다. */
+FLPeriodRepetitionAlarm_RealDateGameTime::FLPeriodRepetitionAlarm_RealDateGameTime() /*Almost the same as before. */
 {
 	m_bStartProcess			= FALSE;
 	//m_AlarmStartGameTime = INVALID_DATETIME;
@@ -279,7 +279,7 @@ FLPeriodRepetitionAlarm_RealDateGameTime::~FLPeriodRepetitionAlarm_RealDateGameT
 
 }
 
-BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime ) /*기존과 같다. */
+BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime ) /*Same as before. */
 {
 	// check arg
 	if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME || startGameTime == INVALID_DATETIME || endGameTime == INVALID_DATETIME )
@@ -294,13 +294,13 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate,
 		return FALSE;
 	}
 
-	if( m_bStartProcess == TRUE )		//중복 알람 방지
+	if( m_bStartProcess == TRUE )		//Prevent duplicate alarms
 	{
 		OnError();
 		return FALSE;
 	}
 
-	// start time과 end time 간격 계산
+	// Calculate the interval between start time and end time
 	const long startGameSecond	= FLTimeToSecond( startGameTime.hour, startGameTime.minute, startGameTime.second );
 	long endGameSecond			= FLTimeToSecond( endGameTime.hour, endGameTime.minute, endGameTime.second );
 	if( endGameTime < startGameTime )
@@ -332,7 +332,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 		return FALSE;
 	}
 
-	// 기간 만료 체크
+	// Check period expiry
 	const FLGameTimerCommon::FLGameTime gtmCurr	= GAME_TIMER().GetCurrentGameTime();
 	const FLTm tmCurr						= GAME_TIMER().ToRealTime( gtmCurr );
 	if( tmCurr == INVALID_DATETIME )
@@ -347,7 +347,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 		return FALSE;
 	}
 
-	// 실제 시작 시간 얻기
+	// Get the actual start time
 	//FLGameTimerCommon::FLGameTime	m_AlarmStartGameTime;
 	const BOOL bRet = getStartAlarm_GameDateTime( m_AlarmStartGameTime, gtmCurr );
 	if( bRet == FALSE )
@@ -356,7 +356,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 		return FALSE;
 	}
 
-	// 실시간으로 변환
+	// Convert to real time
 	const FLTm tmStart	= GAME_TIMER().ToRealTime( m_AlarmStartGameTime );
 	if( tmStart == INVALID_DATETIME )
 	{
@@ -370,7 +370,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 		return FALSE;
 	}
 
-	//end 시간이 만료시간을 지나나?
+	//Does the end time pass the expiry time?
 	FLGameTimerCommon::FLGameTime gtmEnd	= m_AlarmStartGameTime;
 	GAME_TIMER().AddSecond( gtmEnd, m_tTimeDistGameSecond );
 	const FLTm endDateTime		= GAME_TIMER().ToRealTime( gtmEnd );
@@ -387,7 +387,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 		return FALSE;
 	}
 
-	// 등록
+	// Register
 	m_bStartProcess			= TRUE;
 	m_checkTime				= tmStart;
 	//DATETIME_ALARMCLOCK().Regist( tmStart, this );
@@ -404,7 +404,7 @@ void FLPeriodRepetitionAlarm_RealDateGameTime::OnAlarm()
 			return;
 		}
 
-		// 종료 알람 등록
+		// Register end alarm
 		m_bStartProcess				= FALSE;
 
 		FLGameTimerCommon::FLGameTime gtmEnd	= m_AlarmStartGameTime;
@@ -437,7 +437,7 @@ void FLPeriodRepetitionAlarm_RealDateGameTime::OnAlarm()
 			return;
 		}
 
-		// 만료 체크
+		// Expiry check
 		const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 		if( isExpired( tmCurr ) == TRUE )
 		{
@@ -445,7 +445,7 @@ void FLPeriodRepetitionAlarm_RealDateGameTime::OnAlarm()
 			return;
 		}
 
-		//end 시간이 만료시간을 지나나?
+		//Does the end time pass the expiry time?
 		++m_AlarmStartGameTime.wAccumulatedDay;
 
 		FLGameTimerCommon::FLGameTime gtmEnd	= m_AlarmStartGameTime;
@@ -477,7 +477,7 @@ void FLPeriodRepetitionAlarm_RealDateGameTime::OnAlarm()
 BOOL					FLPeriodRepetitionAlarm_RealDateGameTime::isExpired( const FLTm & tmRealCurr )
 {
 	const FLTm tmRealCurrDate		= FLExtractDate( tmRealCurr );
-	if( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )	//마지막날 마지막 게임날짜 마지막 게임 시간
+	if( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )	//Last day, last game date, last game time
 	{
 		return TRUE;
 	}
@@ -488,7 +488,7 @@ BOOL					FLPeriodRepetitionAlarm_RealDateGameTime::isExpired( const FLTm & tmRea
 BOOL
 FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTimerCommon::FLGameTime & o_AlarmStartGameTime, const FLGameTimerCommon::FLGameTime & tmGameCurr )
 {
-	////1 만료 날짜를 넘어가지 않았으면
+	////1 If the expiry date has not been passed
 	const FLTm tmCurr		= GAME_TIMER().ToRealTime( tmGameCurr );
 
 #ifdef _DEBUG
@@ -513,9 +513,9 @@ FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTime
 	}
 
 	o_AlarmStartGameTime	= tmGameCurr;
-	if( m_startTime < m_endTime )					//시간 세팅이 하루를 넘어가지 않으면 ex) 09:00:00 ~ 13:00:00
+	if( m_startTime < m_endTime )					//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
 	{
-		if( tmGameCurr.time < m_endTime )						//오늘 Alarm 울릴 조건
+		if( tmGameCurr.time < m_endTime )						//Condition to ring the Alarm today
 		{
 			o_AlarmStartGameTime.time		= m_startTime;
 
@@ -525,7 +525,7 @@ FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTime
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 
 		}
-		else// if( startTime >= tmCurrTime )		//내일 Alarm 울릴 조건
+		else// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
 		{
 			++o_AlarmStartGameTime.wAccumulatedDay;
 			o_AlarmStartGameTime.time		= m_startTime;
@@ -536,12 +536,12 @@ FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTime
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 		}
 	}
-	else //if( m_AlarmStartGameTime > m_endGameTime )			//시간 세팅이 하루를 넘어가면 ex) 18:00:00 ~ 03:00:00
+	else //if( m_AlarmStartGameTime > m_endGameTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 	{
-		//원래 시간 다음날 시작됨
-		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )			//@@@@@ 6으로 나뉘니 같을수도 있다
+		//Starts the day after the original time
+		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )			//@@@@@ It is divided by 6, so it may be equal
 		{
-			--o_AlarmStartGameTime.wAccumulatedDay;		//@@@@@@@@ 위험.
+			--o_AlarmStartGameTime.wAccumulatedDay;		//@@@@@@@@ Dangerous.
 			o_AlarmStartGameTime.time		= m_startTime;
 
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
@@ -549,7 +549,7 @@ FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTime
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  3 : (%u) day(%u) hour(%u) minute(%u) second(%u) ]" ), (DWORD)this, o_AlarmStartGameTime.wAccumulatedDay, o_AlarmStartGameTime.time.hour, o_AlarmStartGameTime.time.minute, o_AlarmStartGameTime.time.second ) );
 			//DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 		}
-		else	//원래 시작 시간 당일이라면
+		else	//If it is the day of the original start time
 		{
 			o_AlarmStartGameTime.time		= m_startTime;
 
@@ -574,7 +574,7 @@ FLPeriodRepetitionAlarm_Mng::FLPeriodRepetitionAlarm_Mng()
 
 namespace 
 {
-	// NPC 파일 읽는데 필요한 자료형
+	// Data types needed to read the NPC file
 	struct MonsterData
 	{
 		BOOL				bGameTime;
@@ -597,7 +597,7 @@ namespace
 
 void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 {
-	const char * szFileName	= "NPC/PeriodRepetitionEvent.txt";		//실행 폴더 기준
+	const char * szFileName	= "NPC/PeriodRepetitionEvent.txt";		//Relative to the execution folder
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
@@ -611,7 +611,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 
 	while( script.tok != FINISHED )
 	{
-		// 시작 : title
+		// Start : title
 		script.GetToken();		//skip next
 		const std::string strTitle	= script.Token;
 
@@ -636,17 +636,17 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		VecMonsterData vecMonsterData;
 		VecDialogNPCData vecDialogNPCData;
 
-		// 랜덤 위치 list
+		// Random position list
 		FLRandomRespawnNPC_Data::VecRandomPos vecPos;
 
 		for( ;; )
 		{
-			//완료 }
+			//Done }
 			script.GetToken();		//skip next
 			if( script.Token == "}" )
 				break;
 
-			//기간
+			//Period
 			if( script.Token == "Period" )			//g_xFlyffConfig->GetMainLanguage() 
 			{
 				script.GetToken();											//"("
@@ -674,12 +674,12 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				// set period
 				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 				{
-					RELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //중복 설정 체크
+					RELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //Duplicate setting check
 					startDate		= sDate;
 					endDate			= eDate;
 				}
 			}
-			//시간 외 data
+			//Data outside of time
 			else if( script.Token == "AddMonster_RealTime" || script.Token == "AddMonster_GameTime" )
 			{
 				MonsterData data;
@@ -694,7 +694,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				data.dwMoverIndex	= script.GetNumber();					// MI
 
 				script.GetToken();	script.Token;								//","
-				data.bActiveAttack	= ( script.GetNumber() != 0 );			//선공 여부
+				data.bActiveAttack	= ( script.GetNumber() != 0 );			//Aggressive or not
 
 				script.GetToken();	script.Token;								//","
 				script.GetToken();	
@@ -756,11 +756,11 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				//add 	
 				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 				{
-					// 대화형 NPC DATA
+					// Dialogue NPC DATA
 					vecDialogNPCData.push_back( data );
 				}
 			}
-			//위치
+			//Position
 			else if( script.Token == "AddRandomPos" )
 			{
 				//read
@@ -793,8 +793,8 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 			}
 		}
 
-		// 알람 등록
-		if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )			//등록된 기간이 없음
+		// Register alarm
+		if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )			//No registered period
 			continue;
 
 		typedef		FLRandomRespawnNPCAlarm< FLPeriodRepetitionAlarm_RealDateGameTime >		GameTimeAlarm;
@@ -920,13 +920,13 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	if( m_bStartProcess == TRUE )		//중복 알람 방지
+//\tif( m_bStartProcess == TRUE )\t\t//Prevent duplicate alarms
 //	{
 //		OnError();
 //		return FALSE;
 //	}
 //
-//	// start time과 end time 간격 계산
+//\t// Calculate the interval between start time and end time
 //	const long startSecond	= FLTimeToSecond( startTime.hour, startTime.minute, startTime.second );
 //	long endSecond			= FLTimeToSecond( endTime.hour, endTime.minute, endTime.second );
 //	if( endTime < startTime )
@@ -958,7 +958,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 기간 만료 체크
+//\t// Check period expiry
 //	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 //	if( isExpired( tmCurr ) == TRUE )
 //	{
@@ -966,7 +966,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 실제 시작 시간 얻기
+//\t// Get the actual start time
 //	m_realAlarmStartDateTime		= getStartAlarm_RealTime( tmCurr );
 //	if( m_realAlarmStartDateTime == INVALID_DATETIME )
 //	{
@@ -974,7 +974,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 등록
+//\t// Register
 //	m_bStartProcess		= TRUE;
 //	DATETIME_ALARMCLOCK().Regist( m_realAlarmStartDateTime, this );
 //	return TRUE;
@@ -990,7 +990,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 종료 알람 등록
+//\t\t// Register end alarm
 //		m_bStartProcess		= FALSE;
 //		FLTm endDateTime	= m_realAlarmStartDateTime;
 //		if( FLAddDateTime( endDateTime, m_tTimeDistSecond ) == FALSE )
@@ -1012,7 +1012,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 만료 체크
+//\t\t// Expiry check
 //		const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 //		if( isExpired( tmCurr ) == TRUE )
 //		{
@@ -1020,17 +1020,17 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 시작 알람 등록
+//\t\t// Register start alarm
 //		Start();
 //	}
 //}
 //
-//FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & tmCurr ) /*시작될 datetime이나 시작된 datetime?가져옴. */
+//FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & tmCurr ) /*Gets the datetime to be started or the datetime that has started. */
 //{
 //	const FLTm tmCurrDate		= FLExtractDate( tmCurr );
 //	const FLTm tmCurrTime		= FLExtractTime( tmCurr );
 //
-//	//만료 체크
+//\t//Expiry check
 //	if( isExpired( tmCurr ) == TRUE )
 //	{
 //		return INVALID_DATETIME;
@@ -1042,16 +1042,16 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //	}
 //
 //	FLTm realStartDateTime;
-//	if( m_startTime < m_endTime )					//시간 세팅이 하루를 넘어가지 않으면 ex) 09:00:00 ~ 13:00:00
+//\tif( m_startTime < m_endTime )\t\t\t\t\t//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
 //	{
-//		if( tmCurrTime < m_endTime )						//오늘 Alarm 울릴 조건
+//\t\tif( tmCurrTime < m_endTime )\t\t\t\t\t\t//Condition to ring the Alarm today
 //		{
 //			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 //
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 //		}
-//		else// if( startTime >= tmCurrTime )		//내일 Alarm 울릴 조건
+//\t\telse// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
 //		{
 //			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 //			FLAddDateTime( realStartDateTime, FLTm::ONE_DAY_SECOND );
@@ -1060,9 +1060,9 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  2 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 //		}
 //	}
-//	else //if( startTime > endTime )			//시간 세팅이 하루를 넘어가면 ex) 18:00:00 ~ 03:00:00
+//\telse //if( startTime > endTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 //	{
-//		//원래 시간 다음날 시작됨
+//\t\t//Starts the day after the original time
 //		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmCurrTime <= m_endTime )
 //		{
 //			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
@@ -1071,7 +1071,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 3 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  3 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, realStartDateTime.year, realStartDateTime.month, realStartDateTime.day, realStartDateTime.hour, realStartDateTime.minute, realStartDateTime.second ) );
 //		}
-//		else	//원래 시작 시간 당일이라면
+//\t\telse\t//If it is the day of the original start time
 //		{
 //			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 //
@@ -1100,7 +1100,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //
-//FLPeriodRepetitionAlarm_RealDateGameTime::FLPeriodRepetitionAlarm_RealDateGameTime() /*기존과 거의 같다. */
+//FLPeriodRepetitionAlarm_RealDateGameTime::FLPeriodRepetitionAlarm_RealDateGameTime() /*Almost the same as before. */
 //{
 //	m_bStartProcess			= FALSE;
 //	//m_AlarmStartGameTime = INVALID_DATETIME;
@@ -1118,7 +1118,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //}
 //
-//BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime ) /*기존과 같다. */
+//BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime ) /*Same as before. */
 //{
 //	// check arg
 //	if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME || startGameTime == INVALID_DATETIME || endGameTime == INVALID_DATETIME )
@@ -1133,13 +1133,13 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	if( m_bStartProcess == TRUE )		//중복 알람 방지
+//\tif( m_bStartProcess == TRUE )\t\t//Prevent duplicate alarms
 //	{
 //		OnError();
 //		return FALSE;
 //	}
 //
-//	// start time과 end time 간격 계산
+//\t// Calculate the interval between start time and end time
 //	const long startGameSecond	= FLTimeToSecond( startGameTime.hour, startGameTime.minute, startGameTime.second );
 //	long endGameSecond			= FLTimeToSecond( endGameTime.hour, endGameTime.minute, endGameTime.second );
 //	if( endGameTime < startGameTime )
@@ -1171,7 +1171,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 기간 만료 체크
+//\t// Check period expiry
 //	const FLGameTimerCommon::FLGameTime gtmCurr	= GAME_TIMER().GetCurrentGameTime();
 //	const FLTm tmCurr						= GAME_TIMER().ToRealTime( gtmCurr );
 //	if( tmCurr == INVALID_DATETIME )
@@ -1186,7 +1186,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 실제 시작 시간 얻기
+//\t// Get the actual start time
 //	const BOOL bRet = getStartAlarm_GameDateTime( m_AlarmStartGameTime, gtmCurr );
 //	if( bRet == FALSE )
 //	{
@@ -1194,7 +1194,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 실시간으로 변환
+//\t// Convert to real time
 //	const FLTm tmStart	= GAME_TIMER().ToRealTime( m_AlarmStartGameTime );
 //	if( tmStart == INVALID_DATETIME )
 //	{
@@ -1208,7 +1208,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	//end 시간이 만료시간을 지나나?
+//\t//Does the end time pass the expiry time?
 //	FLGameTimerCommon::FLGameTime gtmEnd	= m_AlarmStartGameTime;
 //	GAME_TIMER().AddSecond( gtmEnd, m_tTimeDistGameSecond );
 //	const FLTm endDateTime		= GAME_TIMER().ToRealTime( gtmEnd );
@@ -1225,7 +1225,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		return FALSE;
 //	}
 //
-//	// 등록
+//\t// Register
 //	m_bStartProcess			= TRUE;
 //	DATETIME_ALARMCLOCK().Regist( tmStart, this );
 //	return TRUE;
@@ -1241,7 +1241,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 종료 알람 등록
+//\t\t// Register end alarm
 //		m_bStartProcess				= FALSE;
 //
 //		FLGameTimerCommon::FLGameTime gtmEnd	= m_AlarmStartGameTime;
@@ -1273,7 +1273,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 만료 체크
+//\t\t// Expiry check
 //		const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 //		if( isExpired( tmCurr ) == TRUE )
 //		{
@@ -1281,7 +1281,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			return;
 //		}
 //
-//		// 시작 알람 등록
+//\t\t// Register start alarm
 //		Start();
 //	}
 //}
@@ -1289,7 +1289,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //BOOL					FLPeriodRepetitionAlarm_RealDateGameTime::isExpired( const FLTm & tmRealCurr )
 //{
 //	const FLTm tmRealCurrDate		= FLExtractDate( tmRealCurr );
-//	if( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )	//마지막날 마지막 게임날짜 마지막 게임 시간
+//\tif( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )\t//Last day, last game date, last game time
 //	{
 //		return TRUE;
 //	}
@@ -1300,7 +1300,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //BOOL
 //FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTimerCommon::FLGameTime & o_AlarmStartGameTime, const FLGameTimerCommon::FLGameTime & tmGameCurr )
 //{
-//	////1 만료 날짜를 넘어가지 않았으면
+//\t////1 If the expiry date has not been passed
 //	const FLTm tmCurr		= GAME_TIMER().ToRealTime( tmGameCurr );
 //
 //#ifdef _DEBUG
@@ -1325,9 +1325,9 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //	}
 //
 //	o_AlarmStartGameTime	= tmGameCurr;
-//	if( m_startTime < m_endTime )					//시간 세팅이 하루를 넘어가지 않으면 ex) 09:00:00 ~ 13:00:00
+//\tif( m_startTime < m_endTime )\t\t\t\t\t//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
 //	{
-//		if( tmGameCurr.time < m_endTime )						//오늘 Alarm 울릴 조건
+//\t\tif( tmGameCurr.time < m_endTime )\t\t\t\t\t\t//Condition to ring the Alarm today
 //		{
 //			o_AlarmStartGameTime.time		= m_startTime;
 //
@@ -1337,7 +1337,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 //
 //		}
-//		else// if( startTime >= tmCurrTime )		//내일 Alarm 울릴 조건
+//\t\telse// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
 //		{
 //			++o_AlarmStartGameTime.wAccumulatedDay;
 //			o_AlarmStartGameTime.time		= m_startTime;
@@ -1348,12 +1348,12 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 //		}
 //	}
-//	else //if( m_AlarmStartGameTime > m_endGameTime )			//시간 세팅이 하루를 넘어가면 ex) 18:00:00 ~ 03:00:00
+//\telse //if( m_AlarmStartGameTime > m_endGameTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 //	{
-//		//원래 시간 다음날 시작됨
-//		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )			//@@@@@ 6으로 나뉘니 같을수도 있다
+//\t\t//Starts the day after the original time
+//\t\tif( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )\t\t\t//@@@@@ It is divided by 6, so it may be equal
 //		{
-//			--o_AlarmStartGameTime.wAccumulatedDay;		//@@@@@@@@ 위험.
+//\t\t\t--o_AlarmStartGameTime.wAccumulatedDay;\t\t//@@@@@@@@ Dangerous.
 //			o_AlarmStartGameTime.time		= m_startTime;
 //
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Starting rcurr 1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, tmCurr.year, tmCurr.month, tmCurr.day, tmCurr.hour, tmCurr.minute, tmCurr.second ) );
@@ -1361,7 +1361,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  3 : (%u) day(%u) hour(%u) minute(%u) second(%u) ]" ), (DWORD)this, o_AlarmStartGameTime.wAccumulatedDay, o_AlarmStartGameTime.time.hour, o_AlarmStartGameTime.time.minute, o_AlarmStartGameTime.time.second ) );
 //			DEBUG_EXCUTE( FLTRACE_LOG( PROGRAM_NAME, _T( "[ Started calc  1 : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).year, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).month, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).day, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).hour, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).minute, GAME_TIMER().ToRealTime( o_AlarmStartGameTime ).second ) );
 //		}
-//		else	//원래 시작 시간 당일이라면
+//\t\telse\t//If it is the day of the original start time
 //		{
 //			o_AlarmStartGameTime.time		= m_startTime;
 //
@@ -1386,7 +1386,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //namespace 
 //{
-//	// NPC 파일 읽는데 필요한 자료형
+//\t// Data types needed to read the NPC file
 //	struct MonsterData
 //	{
 //		BOOL				bGameTime;
@@ -1409,7 +1409,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 //{
-//	const char * szFileName	= "NPC/PeriodRepetitionEvent.txt";		//실행 폴더 기준
+//\tconst char * szFileName\t= "NPC/PeriodRepetitionEvent.txt";\t\t//Relative to the execution folder
 //	CScript script;
 //	if( script.Load( szFileName ) == FALSE )
 //	{
@@ -1419,7 +1419,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //	while( script.tok != FINISHED )
 //	{
-//		// 시작 : title
+//\t\t// Start : title
 //		script.GetToken();		//skip next
 //		const std::string strTitle	= script.Token;
 //
@@ -1444,17 +1444,17 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		VecMonsterData vecMonsterData;
 //		VecDialogNPCData vecDialogNPCData;
 //
-//		// 랜덤 위치 list
+//\t\t// Random position list
 //		FLRandomRespawnNPC_Data::VecRandomPos vecPos;
 //
 //		for( ;; )
 //		{
-//			//완료 }
+//\t\t\t//Done }
 //			script.GetToken();		//skip next
 //			if( script.Token == "}" )
 //				break;
 //
-//			//기간
+//\t\t\t//Period
 //			if( script.Token == "Period" )			//g_xFlyffConfig->GetMainLanguage() 
 //			{
 //				script.GetToken();											//"("
@@ -1482,12 +1482,12 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //				// set period
 //				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 //				{
-//					RELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //중복 설정 체크
+//\t\t\t\t\tRELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //Duplicate setting check
 //					startDate		= sDate;
 //					endDate			= eDate;
 //				}
 //			}
-//			//시간 외 data
+//\t\t\t//Data outside of time
 //			else if( script.Token == "AddMonster_RealTime" || script.Token == "AddMonster_GameTime" )
 //			{
 //				MonsterData data;
@@ -1502,7 +1502,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //				data.dwMoverIndex	= script.GetNumber();					// MI
 //
 //				script.GetToken();	script.Token;								//","
-//				data.bActiveAttack	= ( script.GetNumber() != 0 );			//선공 여부
+//\t\t\t\tdata.bActiveAttack\t= ( script.GetNumber() != 0 );\t\t\t//Aggressive or not
 //
 //				script.GetToken();	script.Token;								//","
 //				script.GetToken();	
@@ -1564,11 +1564,11 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //				//add 	
 //				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 //				{
-//					// 대화형 NPC DATA
+//\t\t\t\t\t// Dialogue NPC DATA
 //					vecDialogNPCData.push_back( data );
 //				}
 //			}
-//			//위치
+//\t\t\t//Position
 //			else if( script.Token == "AddRandomPos" )
 //			{
 //				//read
@@ -1601,8 +1601,8 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //			}
 //		}
 //
-//		// 알람 등록
-//		if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )			//등록된 기간이 없음
+//\t\t// Register alarm
+//\t\tif( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )\t\t\t//No registered period
 //			continue;
 //
 //		typedef		FLRandomRespawnNPCAlarm< FLPeriodRepetitionAlarm_RealDateGameTime >		GameTimeAlarm;

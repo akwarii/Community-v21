@@ -3,7 +3,7 @@
 #include "defineWorld.h"
 #include "commonctrl.h"
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 #ifdef __CLIENT
 #include "resdata.h"
 #endif	// __CLIENT
@@ -77,7 +77,7 @@ m_cbRunnableObject( 0 )
 	ZeroMemory( m_szKeyRevival, sizeof( m_szKeyRevival ) );	
 	m_nDeleteObjs	= 0;
 	m_szFileName[0]	= '\0';
-	m_fMaxHeight = 200.0f;		//091209 기획요청으로 200
+	m_fMaxHeight = 200.0f;		//091209 200 at the planning team's request
 	m_fMinHeight = 85.0f;
 	m_bFly = TRUE;
 	m_bIsIndoor  = FALSE;
@@ -221,7 +221,7 @@ void CWorld::Free()
 //		SAFE_DELETE( pCtrlRegion );
 //	}
 #else	// __WORLDSERVER
-	// Light 파괴 
+	// Destroy Light
 	POSITION pos 
 		= m_mapLight.GetStartPosition();
 	CLight* pLight;
@@ -259,7 +259,7 @@ bool	CWorld::CanCreateParty() const
 	return bCan;
 }
 
-// CPU를 사용율 줄이기 위해서 이렇게...
+// Done this way to reduce CPU usage...
 void CWorld::CalcBound()
 {
 	WORLD_WIDTH = MAP_SIZE * m_nLandWidth;
@@ -278,10 +278,10 @@ void CWorld::LoadAllMoverDialog()
 }
 
 #ifdef __CLIENT
-// pObj는 CItem도 들어온다.
+// CItem also comes in as pObj.
 void CWorld::SetObjFocus( CObj* pObj, BOOL bSend ) 
 {
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	CtrlProp* pProp = NULL;
 	CCtrl* pCtrl = NULL;
 	if( pObj && OT_CTRL == pObj->GetType( ) )
@@ -295,17 +295,17 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 			return;
 	}
 
-	//gmpbigsun : 현재 콘트롤들은 클릭->서버처리(작동)->타겟제거 방식으로 작동되고, 수정되지 않는한 콘트롤에 대해 다른기능를 부여하는것이 일반적이지 않다.
-	//			  그러나 길드하우징 오브젝트는 팝업메뉴로 다른기능을 하게끔 해야 하는 상황이고, 아래와 같이 우회한다.
-	//			  팝업메뉴를 설정한뒤, 현재 선택할려는 대상이 길드하우징 오브젝트이면 현재 타겟을 바꾸지 않고 PASS한다.
-	//            팝업메뉴는 서버와 비동기로 작동하며 메뉴를 선택할경우 현재 선택대상과는 별개로 작동한다. ( CWndWorld::OnCommand를 발생시키지 않는다 )
-	//            팝업메뉴는 바로 CGuildHouseBase의 해당 함수를 불러주고 끝나는 형태이다.
-	//            CGuildHouseBases는 선택대상이 길드하우징 오브젝트일경우 해당 아이디를 보존한다.
+	//gmpbigsun : Currently controls work by click -> server processing (operation) -> target removal, and giving a control a different function is not usual unless modified.
+	//			  However, guild housing objects need to perform other functions through a popup menu, so it is worked around as below.
+	//			  After setting the popup menu, if the object about to be selected is a guild housing object, do not change the current target and just PASS.
+	//            The popup menu works asynchronously from the server, and when a menu item is selected it works independently of the current selection. ( It does not trigger CWndWorld::OnCommand )
+	//            The popup menu simply calls the corresponding function of CGuildHouseBase directly and ends.
+	//            CGuildHouseBases keeps the corresponding ID when the selected object is a guild housing object.
 	if( pObj && OT_CTRL == pObj->GetType( ) )
 	{
 		if( pProp->IsGuildHousingObj( ) )
 		{
-			GuildHouse->m_dwSelectedObjID = pCtrl->GetId( );			// 길드하우징 이라면 id저장하고 pass!
+			GuildHouse->m_dwSelectedObjID = pCtrl->GetId( );			// If it is guild housing, save the id and pass!
 
 			CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 			if( pWnd )
@@ -329,7 +329,7 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 	}
 
 
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notice
 	CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
 	if(pWndWorld)
 	{
@@ -340,18 +340,18 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 	CObj *pOldFocus = m_pObjFocus;
 	
 	if( m_pObjFocus && m_pObjFocus->GetType() == OT_MOVER )
-		m_idObjFocusOld = ((CMover *)m_pObjFocus)->GetId();		// 한번 잡았던 오브젝트의 ID를 기억해둔다. 이오브젝트가 다시 Add되었을때 자동으로 다시 잡아준다.
-	if( pOldFocus )	// 기존에 뭔가 잡혀있었는가.
+		m_idObjFocusOld = ((CMover *)m_pObjFocus)->GetId();		// Remember the ID of the object once targeted. When this object is Added again, it is targeted again automatically.
+	if( pOldFocus )	// Was something already targeted before.
 	{
-		if( pOldFocus->GetType() == OT_MOVER )		// 타겟이 Mover일때만 처리하자
+		if( pOldFocus->GetType() == OT_MOVER )		// Only handle when the target is a Mover
 		{
 			CMover *pMoverTarget = (CMover *)pOldFocus;
 			OBJID idTarget = pMoverTarget->GetId();
-			if( pOldFocus != pObj && pMoverTarget->IsLive() )		// 기존타겟과 다른타겟(널포함)을 잡으려 하면 서버에 알림
+			if( pOldFocus != pObj && pMoverTarget->IsLive() )		// Notify the server when trying to target something different from the previous target (including null)
 			{
 				if( bSend )
-					g_DPlay.SendSetTarget( idTarget, 1 );	// idTarget에게 g_pPlayer가 타겟을 해제했다는것을 알림.
-				pMoverTarget->m_idTargeter = NULL_ID;	// 클라에도 클리어 시켜줘야 한다.
+					g_DPlay.SendSetTarget( idTarget, 1 );	// Notify idTarget that g_pPlayer has released the target.
+				pMoverTarget->m_idTargeter = NULL_ID;	// It must also be cleared on the client.
 			}
 		}
 	}
@@ -365,14 +365,14 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 				CMover *pMoverTarget = (CMover *)pObj;
 				OBJID idTarget = pMoverTarget->GetId();
 				if( bSend )
-					g_DPlay.SendSetTarget( idTarget, 2 );	// g_pPlayer가 idTarget을 포커스했다는걸(2) 알림.
+					g_DPlay.SendSetTarget( idTarget, 2 );	// Notify that g_pPlayer has focused on idTarget (2).
 			}
 		}
 		else
 		{
 			if( bSend )
-				g_DPlay.SendSetTarget( NULL_ID, 2 );	// 타겟 클리어.
-//sun: 11, 타겟 표시 방법 변경
+				g_DPlay.SendSetTarget( NULL_ID, 2 );	// Clear target.
+//sun: 11, Change target display method
 			CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
 			if(pWndWorld)
 			{
@@ -391,7 +391,7 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 			if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 			{
 				if( bSend )
-					g_DPlay.SendMoverFocus( ((CMover*)pObj)->m_idPlayer );	// 겜마가 유저를 클릭한경우 그 유저의 정보를 달라는 신호를 보냄.
+					g_DPlay.SendMoverFocus( ((CMover*)pObj)->m_idPlayer );	// If a GM clicks a user, send a signal asking for that user's information.
 			}
 		}
 	}
@@ -454,14 +454,14 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 	if( pObj->IsDynamicObj() )
 	{
 #ifndef __WORLDSERVER
-		// 이 코드는 데드락을 유발하므로(내부적 prj lock), _add에서 실행한다.
+		// This code causes a deadlock (internal prj lock), so run it in _add.
 		if( bAddItToGlobalId ) 
 			( (CCtrl*)pObj )->AddItToGlobalId();
 #endif	// __WORLDSERVER
 		FLOAT fHeight	= GetLandHeight( v );
 		v.y		= ( v.y < fHeight ? fHeight : v.y );
 		
-		// 예외 처리...Door컨트롤은 땅에 묻혀두 됨
+		// Exception handling...Door controls may be buried in the ground
 		if( pObj->m_dwType == OT_CTRL )
 		{
 			CCommonCtrl* pCCtrl = (CCommonCtrl*)pObj;
@@ -520,7 +520,7 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 
 #ifdef __BS_EFFECT_LUA
 	
-	// 생성시점에서 생성관련 Effect 처리( NPC only!! )
+	// At creation time, handle creation-related Effect ( NPC only!! )
 	if( OT_MOVER == pObj->GetType() )
 	{
 		CMover* pMover = static_cast< CMover* > ( pObj );
@@ -545,11 +545,11 @@ void CWorld::RemoveObj( CObj* pObj )
 	RemoveObjArray( pObj );
 }
 
-// 모든 루프가 끝나고 메모리에서 delete 된다.
+// After all loops finish, it is deleted from memory.
 void CWorld::DeleteObj( CObj* pObj )
 {
 #ifdef __WORLDSERVER
-	// AddObj를 한후 _proceess에서 아직 add 되지 않은 경우
+	// When it has not been added yet in _proceess after AddObj
 	if( pObj->m_nAddObjsArrayIndex >= 0 )
 	{
 		removeObjectAtProcessArray( pObj );
@@ -827,7 +827,7 @@ void CWorld::Process()
 #else	// __WORLDSERVER
 void CWorld::Process()
 {	
-	// 처리 프로세스 
+	// Processing
 	int i, j, k, l, x, y;
 	WorldPosToLand( m_pCamera->m_vPos, x, y );
 	CLandscape* pLand = NULL;
@@ -846,7 +846,7 @@ void CWorld::Process()
 	int _nCnt = 0;
 #endif
 
-	// 정적 오브젝트의 반투명 처리를 위한 프로세스 처리 
+	// Process handling for semi-transparency of static objects
 	int nNonCullNum = 0;
 	for( i = 0; i < m_nObjCullSize; i++ )
 	{
@@ -857,7 +857,7 @@ void CWorld::Process()
 		}
 	}
 
-	// OT_SHIP이 OT_ITEM이나 OT_MOVER보다 먼저 프로세스 되어야 해서 어쩔수 없이 이 방법을 씀.
+	// OT_SHIP must be processed before OT_ITEM or OT_MOVER, so this method is unavoidably used.
 	static int idx[ MAX_OBJARRAY ] = { 0, 1, 2, 7, 3, 4, 5, 6 };	
 	for( i = y - m_nVisibilityLand; i <= y + m_nVisibilityLand; i++ )
 	{
@@ -891,17 +891,17 @@ void CWorld::Process()
 		}
 	}
 	
-	// 자, 여기서 랜드에 속한 배열에서 바로 프로세싱하지 않고  apObjTemp 배열에 추가한 후에
-	// Process한 것에 주목해야한다. Process 과정에서 오브제트가 삭제되거나 추가될 수 있는데
-	// 랜드에 속한 배열을 루핑하면서 동일 배열에 추가되거나 삭제되게 되면  버그의  가능성이
-	// 높아진다. 따라서 약간의 오버해드를 감수하면서 apObjTemp를 활용한다.
+	// Note that here, rather than processing directly from the array belonging to the land, they are added to the apObjTemp array and then
+	// processed. During Process, objects can be deleted or added, and
+	// if objects are added or deleted in the same array while looping over the array belonging to the land, the possibility of bugs
+	// increases. So apObjTemp is used, accepting a bit of overhead.
 
 	g_DialogMsg.RemoveDeleteObjMsg();
 	CWndTaskBar* pWndTaskBar = g_WndMng.m_pWndTaskBar;
 	if( pWndTaskBar )
 		pWndTaskBar->RemoveDeleteObj();
 
-	// 오브젝트 Delete ( DeleteObj가 호출된 오브젝트들)
+	// Object Delete ( objects for which DeleteObj was called)
 	DeleteObjects();
 
 	if( m_pCamera )
@@ -927,7 +927,7 @@ void CWorld::Process()
 		CheckInOutContinent( );
 	}
 
-	// 물 애니메이션
+	// Water animation
 	for(i=0; i<prj.m_terrainMng.m_nWaterFrame; i++)
     {
 		if(i<MAX_WATER)
@@ -948,8 +948,8 @@ void CWorld::Process()
 
 // 
 // GetHeight(D3DXVECTOR vecPos)
-// vecPos의 해당하는 필드의 높이를 정교하게 계산해서 돌려 준다. 
-// return 값은 y 좌표에 해당된다.
+// Precisely calculates and returns the height of the field corresponding to vecPos.
+// The return value corresponds to the y coordinate.
 //
 FLOAT CWorld::GetLandHeight( float x, float z )
 {
@@ -977,22 +977,22 @@ FLOAT CWorld::GetLandHeight( float x, float z )
 
 	FLOAT y3 = m_apHeightMap[ px + ( pz + 1 ) * WORLD_WIDTH ];
 	FLOAT y4 = m_apHeightMap[ px + 1 + ( pz + 1 ) * WORLD_WIDTH ];
-	if( y1 >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y1 >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y1 / HGT_NOWALK);
 		y1 -= (float)(HGT_NOWALK * n);
 	}
-	if( y2 >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y2 >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y2 / HGT_NOWALK);
 		y2 -= (float)(HGT_NOWALK * n);
 	}
-	if( y3 >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y3 >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y3 / HGT_NOWALK);
 		y3 -= (float)(HGT_NOWALK * n);
 	}
-	if( y4 >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y4 >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y4 / HGT_NOWALK);
 		y4 -= (float)(HGT_NOWALK * n);
@@ -1023,8 +1023,8 @@ FLOAT CWorld::GetLandHeight( const D3DXVECTOR3& vPos )
 #ifdef __CLIENT
 // 
 // GetHeight(D3DXVECTOR vecPos)
-// vecPos의 해당하는 필드의 높이를 정교하게 계산해서 돌려 준다. 
-// return 값은 y 좌표에 해당된다.
+// Precisely calculates and returns the height of the field corresponding to vecPos.
+// The return value corresponds to the y coordinate.
 //
 FLOAT CWorld::GetLandHeight_Fast( float x, float z )
 {
@@ -1125,37 +1125,37 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 		}
 	}
 	float y = pTri[0].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[0].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[1].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[1].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[2].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[2].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[3].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[3].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[4].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[4].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[5].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[5].y -= (float)(HGT_NOWALK * n);
@@ -1263,19 +1263,19 @@ void CWorld::GetLandTri( float x, float z, D3DXVECTOR3* pTri )
 	}
 
 	float y = pTri[0].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[0].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[1].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[1].y -= (float)(HGT_NOWALK * n);
 	}
 	y = pTri[2].y;
-	if( y >= HGT_NOWALK )		// 1000이상 값이면 그이상값을 잘라버린다.
+	if( y >= HGT_NOWALK )		// If the value is 1000 or more, cut off anything above that.
 	{
 		int n = (int)(y / HGT_NOWALK);
 		pTri[2].y -= (float)(HGT_NOWALK * n);
@@ -1409,7 +1409,7 @@ void CWorld::_add( void )
 				if( pCtrl != NULL )
 				{
 					if( m_bAddItToGlobalId[i] )
-						pCtrl->AddItToGlobalId();	// prj.m_objmap 와 prj.m_idPlayerToUserPtr에 넣는다.
+						pCtrl->AddItToGlobalId();	// Put into prj.m_objmap and prj.m_idPlayerToUserPtr.
 					//AddItToView( pCtrl );
 				}
 				else
@@ -1423,11 +1423,11 @@ void CWorld::_add( void )
 		if( !pObj->IsVirtual() )
 #endif	// __WORLDSERVER
 		{
-			if( !InsertObjLink( pObj ))			// 링크맵에 넣는다 ( 에러가 날 수 있다 )
+			if( !InsertObjLink( pObj ))			// Put into the link map ( an error may occur )
 				continue;
 		}
 
-		if( !AddObjArray( pObj ))			// m_apObject 에 넣는다.
+		if( !AddObjArray( pObj ))			// Put into m_apObject.
 		{
 			RemoveObjLink( pObj );
 			continue;
@@ -1582,7 +1582,7 @@ void CWorld::_replace( void )
 		int nLayer	= m_aReplaceObj[i].nLayer;
 #endif	// __LAYER_1015
 
-		if( uIdofMulti != g_uIdofMulti )		// 현재구현에서는 보류 
+		if( uIdofMulti != g_uIdofMulti )		// On hold in the current implementation
 			continue;
 
 #ifdef __LAYER_1015
@@ -1594,10 +1594,10 @@ void CWorld::_replace( void )
 			if( vPos.y == 0.0f )
 			{
 				vPos.y = 100.0f;
-				vPos.y = GetFullHeight( vPos );  // 검사 
+				vPos.y = GetFullHeight( vPos );  // Check
 			}
 			g_xWSUserManager->AddSetPos( pMover, vPos );
-			//vPos.y = GetFullHeight( vPos );  // 검사 
+			//vPos.y = GetFullHeight( vPos );  // Check
 			pMover->SetPos( vPos );
 			if( pMover->IsPlayer() )
 				( (FLWSUser*)pMover )->Notify();	
@@ -1624,14 +1624,14 @@ void CWorld::_replace( void )
 
 				//pUser->RemoveItFromView( TRUE );		// pc
 				//pUser->RemoveItFromView2( TRUE );		// npc
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 				if( pUser->HasPet() )
 				{
 					pUser->RemovePet();
 				}
 
 				//////////////////////////////////////////////////////////////////////////
-				// BEGIN110503 다른월드로 이동할때만 픽업펫 해제
+				// BEGIN110503 Release pickup pet only when moving to another world
 				if( pUser->HasActivatedEatPet() == TRUE )
 				{
 					pUser->InactivateEatPet();
@@ -1639,12 +1639,12 @@ void CWorld::_replace( void )
 				// END110503
 				//////////////////////////////////////////////////////////////////////////
 
-//버그 수정
+//Bug fix
 #ifdef __WORLDSERVER
 				if( pUser->GetWorld() != NULL && CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pUser->GetWorld()->GetID() ) == TRUE )
 				{
 					//////////////////////////////////////////////////////////////////////////
-					// BEGIN110502 콜로세움에서 나갔다면 진보스확률 버프 삭제
+					// BEGIN110502 If left the Colosseum, remove the true boss probability buff
 					if( CInstanceDungeonHelper::GetInstance()->GetDungeonKind( pUser ) == IDKIND_COLOSSEUM )
 					{
 						pUser->RemoveIk3Buffs( IK3_COLOSSEUM_BOSS_RATE );
@@ -1661,7 +1661,7 @@ void CWorld::_replace( void )
 #endif //__WORLDSERVER
 
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild war
 				if( dwWorldID == WI_WORLD_MADRIGAL && pUser->GetWorld() &&
 					(pUser->GetWorld()->GetID() >= WI_WORLD_GUILDWAR1TO1_0 &&
 					pUser->GetWorld()->GetID() <= WI_WORLD_GUILDWAR1TO1_L) )
@@ -1683,16 +1683,16 @@ void CWorld::_replace( void )
 
 
 				pUser->AddSMModeAll();
-				pUser->AddSeasonEffect(); // 현재 날씨 세팅
+				pUser->AddSeasonEffect(); // Set current weather
 				GuildHouseMng->SetApplyDST( pUser );
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 				if( dwWorldID == WI_WORLD_MINIROOM )
 				{
 					CHousing* pHousing = CHousingMng::GetInstance()->GetHousing( static_cast<DWORD>( nLayer ) );
 					if( pHousing )
 					{
-						pUser->AddHousingPaperingInfo( NULL_ID, FALSE );	// 벽지 및 장판 초기화
+						pUser->AddHousingPaperingInfo( NULL_ID, FALSE );	// Initialize wallpaper and flooring
 						std::vector<DWORD> vecTemp = pHousing->GetAllPaperingInfo();
 						for( DWORD i=0; i<vecTemp.size(); i++ )
 						{
@@ -1811,18 +1811,18 @@ LPWATERHEIGHT CWorld::GetWaterHeight(int x, int z )
 #endif // WORLDSERVER
 
 
-// pvPos의 좌표를 중심으로 범위 데미지를 준다.
+// Deal area damage centered on the coordinates of pvPos.
 // ------------------------------------------
-// nDmgType : 데미지 타입 ex) AF_MAGICSKILL
-// pAttacker : 공격자(시전자) - 앞으로 CCtrl*로 바꿔야 한다
-// nApplyType : 적용대상. ex) OBJTYPE_PLAYER | OBJTYPE_MONSTER
-// nSkill : 사용한 스킬종류
-// fRange : 타겟을 중심으로한 데미지 범위(미터)
+// nDmgType : damage type ex) AF_MAGICSKILL
+// pAttacker : attacker (caster) - should be changed to CCtrl* in the future
+// nApplyType : application target. ex) OBJTYPE_PLAYER | OBJTYPE_MONSTER
+// nSkill : type of skill used
+// fRange : damage range centered on the target (meters)
 // (&vPos, AF_MAGICSKILL, this, nSkill, 5.0f, 0.0, 1.0f )
 void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *pAttacker, int nApplyType, int nAttackID, float fRange )
 {
 #ifdef __WORLDSERVER
-	int nRange	= 4;	// 4, 8, 16 단위로 넣자.
+	int nRange	= 4;	// Use units of 4, 8, 16.
 	float fDistSq;
 	CObj* pObj;
 	CMover *pTarget;
@@ -1838,13 +1838,13 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 	else
 		nRange = 32;
 
-	if( fRange <= 0 )	// 범위가 0이거나 음수일수는 없다.
+	if( fRange <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "D:%d,%d,%d A:%s %d %f" ), pvPos->x, pvPos->y, pvPos->z, pAttacker->GetName(), nAttackID, fRange );
 
 	SkillProp* pProp;
 	if( nDmgType == AF_MAGICSKILL )
 	{
-		pProp = prj.GetSkillProp( nAttackID );		// UseSkill에서 사용한 스킬의 프로퍼티 꺼냄
+		pProp = prj.GetSkillProp( nAttackID );		// Get the property of the skill used in UseSkill
 		if( pProp == NULL )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 없다." ), pAttacker->GetName(), nAttackID );
@@ -1859,7 +1859,7 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 	
 	BOOL	bDamage = FALSE;
 
-	if( nApplyType & OBJTYPE_PLAYER )	// 적용대상이 플레이어인가 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the application target a player
 	{
 		FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkPlayer, pAttacker->GetLayer() )
 		{
@@ -1869,18 +1869,18 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 				{
 					bDamage = TRUE;
 				} else
-				// 공격자가 몬스터
+				// Attacker is a monster
 				{
 					bDamage = TRUE;
 				}
 
 				if( bDamage )
 				{
-					vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+					vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 					fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+					if( fDistSq < fRange * fRange )		// Target those within fRange meters of the target.
 					{
-						if( pObj != pAttacker )		// 어태커는 검색대상에서 제외.
+						if( pObj != pAttacker )		// The attacker is excluded from the search targets.
 						{
 							pTarget = (CMover *)pObj;
 							if( IsValidObj( (CObj*)pTarget ) && pTarget->IsLive() )
@@ -1893,25 +1893,25 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 						}
 					}
 					
-					bDamage = FALSE;	// 다음 루프를 위해서 초기화.
+					bDamage = FALSE;	// Reset for the next loop.
 				} // bDamage
 			}
 		}
 		END_LINKMAP
 	}
 
-	// 적용대상이 몬스터인가.
+	// Is the application target a monster.
 	if( nApplyType & OBJTYPE_MONSTER )
 	{
 		FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, pAttacker->GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER && ((CMover *)pObj)->IsPeaceful() == FALSE )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Target those within fRange meters of the target.
 				{
-					if( pObj != pAttacker )		// 공격자는 검사대상에서 제외.
+					if( pObj != pAttacker )		// The attacker is excluded from the check targets.
 					{
 						pTarget = (CMover *)pObj;
 						if( IsValidObj( (CObj*)pTarget ) && pTarget->IsLive() )
@@ -1976,7 +1976,7 @@ void CWorld::_OnDie( void )
 	{
 		g_GuildCombatMng.OutWar( m_aOnDie[i].pDie, NULL );
 		g_GuildCombatMng.GetPoint( m_aOnDie[i].pAttacker, m_aOnDie[i].pDie );
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild war
 		int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( m_aOnDie[i].pDie );
 		if( nIndex != NULL_ID )
 		{

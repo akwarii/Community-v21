@@ -79,7 +79,7 @@ public:
 
 	void	OnEveRecommend( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	// 나중에 USES_PFNENTRIES; 밑으로 옮기자 
+	// Let's move this below USES_PFNENTRIES; later 
 	void	OnSaveConcurrentUserNumber( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	
 	USES_PFNENTRIES( CDPTrans, ( CAr & ar, DPID, DPID, DPID, LPBYTE lpBuf, u_long uBufSize ) );
@@ -107,7 +107,7 @@ public:
 	void	OnLogSchool( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnPing( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnLogSkillPoint( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// WorldServer에게 길드창고를 쿼리하라는 패킷을 받고 쿼리를 진행하는 함수
+	// Function that receives a packet from WorldServer telling it to query the guild bank and performs the query
 	void	OnQueryGuildBank( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnGuildBankUpdate( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnGuildRealPay( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
@@ -164,51 +164,51 @@ public:
 	void	SendQueryRemoveGuildBankTbl( int nNo, u_long idGuild, DWORD dwItemId, SERIALNUMBER iSerialNumber, DWORD dwItemNum );
 
 public:
-	// 월드 서버에 군주입찰 결과 전송
+	// Send lord bid result to the world server
 	void	SendElectionAddDeposit( u_long idPlayer, __int64 iDeposit, time_t tCreate, BOOL bRet );
-	// 월드 서버에 공약 설정 결과 전송
+	// Send pledge setting result to the world server
 	void	SendElectionSetPledge( u_long idPlayer, const char* szPledge, BOOL bRet );
-	// 월드 서버에 투표 결과 전송
+	// Send vote result to the world server
 	void	SendElectionIncVote( u_long idPlayer, u_long idElector, BOOL bRet );
-	// 월드 서버에 입후보 시작 상태 전송
+	// Send candidacy start state to the world server
 	void	SendElectionBeginCandidacy( void );
-	// 월드 서버에 투표 시작 상태 전송
+	// Send vote start state to the world server
 	void	SendElectionBeginVote( int nRequirement );
-	// 월드 서버에 투표 종료 상태 전송
+	// Send vote end state to the world server
 	void	SendElectionEndVote( u_long idPlayer );
-	// 모든 군주 시스템 정보를 월드 서버에 전송
+	// Send all lord system info to the world server
 	void	SendLord( DPID dpid );
-	// 월드 서버에 군주 이벤트 현재 상태를 전송
+	// Send the current lord event state to the world server
 	void	SendLEventCreate( CLEComponent* pComponent, BOOL bResult );
-	// 월드 서버에 군주 이벤트 초기화를 전송
+	// Send the lord event reset to the world server
 	void	SendLEventInitialize( void );
-	// 월드 서버에 군주 스킬 사용 결과를 전송
-	// 결과가 참이면 월드 서버는 실제 군주 스킬 효과를 적용
+	// Send the lord skill use result to the world server
+	// If the result is true, the world server applies the actual lord skill effect
 	void	SendLordSkillUse( u_long idPlayer, u_long idTarget, int nSkill, int nRet );
-	// 해당 군주 스킬의 재사용 대기 시간을 전송
+	// Send the cooldown of that lord skill
 	void	SendLordSkillTick( CLordSkill* pSkills );
-	// 해당 군주 이벤트의 남아있는 틱을 전송
+	// Send the remaining ticks of that lord event
 	void	SendLEventTick( ILordEvent* pEvent ); 
 private:
-	// /군주입찰
+	// /lordbid
 	void	OnElectionAddDeposit( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /공약설정
+	// /setpledge
 	void	OnElectionSetPledge( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /군주투표
+	// /lordvote
 	void	OnElectionIncVote( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /군주이벤트시작
+	// /startlordevent
 	void	OnLEventCreate( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /군주스킬
+	// /lordskill
 	void	OnLordSkillUse( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /군주프로세스
+	// /lordprocess
 	void	OnElectionProcess( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /입후보시작
+	// /startcandidacy
 	void	OnElectionBeginCandidacy( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /투표시작
+	// /startvote
 	void	OnElectionBeginVote( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /투표종료
+	// /endvote
 	void	OnElectionEndVote( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// /군주이벤트초기화
+	// /resetlordevent
 	void	OnLEventInitialize( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
 public:
@@ -337,7 +337,7 @@ private:
 	void	OnBaseGameSettingReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	//////////////////////////////////////////////////////////////////////////
 
-	// 협동 기부
+	// Cooperative donation
 private:		
 	//void	OnCooperativeContributions_GetContributionInfo_N_ClearExpired( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnCooperativeContributions_Contribute( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
@@ -347,7 +347,7 @@ private:
 	void	OnCooperativeContributions_TryWirteItemRewardInfo( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
 	//void	OnCooperativeContributions_RewardItem( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	// 협동 기부
+	// Cooperative donation
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	// COLOSSEUM
@@ -366,7 +366,7 @@ private:
 
 	void	OnCharacterServerTransformNoti( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	// 거래 중개
+	// Trade brokerage
 	void	OnConsignmentSale_RegistReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnConsignmentSale_CancelRegistedReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnConsignmentSale_RegistedInfoListReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );

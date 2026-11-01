@@ -9,7 +9,7 @@ extern	CDPDatabaseClient	g_dpDatabaseClient;
 // file global
 //////////////////////////////////////////////////////////////////////
 
-// 30일후의 날짜를 구한다. 
+// Get the date 30 days later. 
 static long CalcEnd()
 {
 	CTime t = CTime::GetCurrentTime();
@@ -136,7 +136,7 @@ BOOL CWantedList::SetEntry( u_long idPlayer, LPCTSTR szPlayer, int nGold, LPCTST
 		pEntry->nEnd = nEnd;
 		
 		if( nGold >= (0.30f * pEntry->nGold) )	
-			FLStrcpy( pEntry->szMsg, _countof( pEntry->szMsg ), szMsg );		// 총 누적 금액의 30%이상을 건 유저의 10자평이 남게 된다.
+			FLStrcpy( pEntry->szMsg, _countof( pEntry->szMsg ), szMsg );		// The 10-character comment of the user who bet 30% or more of the total accumulated amount is kept.
 			
 		pEntry->nGold += nGold;
 	}
@@ -152,7 +152,7 @@ BOOL CWantedList::SetEntry( u_long idPlayer, LPCTSTR szPlayer, int nGold, LPCTST
 		m_wantedList.insert(std::make_pair(idPlayer, pEntry) );
 	}
 	nResult = pEntry->nGold;
-	g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, nGold, nEnd, szMsg );	// DB처리 
+	g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, nGold, nEnd, szMsg );	// DB processing 
 
 	return IsUpdatable( nResult );
 }
@@ -168,7 +168,7 @@ __int64	CWantedList::GetReward( u_long idPlayer, LPTSTR lpszReward, size_t cchRe
 	{
 		WANTED_ENTRY* pEntry = it->second; 
 		long lCurrent = time( NULL );
-		if( pEntry->nEnd > lCurrent )		// 만료되지 않았으면, 해당 상금을 리턴 
+		if( pEntry->nEnd > lCurrent )		// If not expired, return that prize money 
 		{
 			nGold = pEntry->nGold;
 			FLStrcpy( lpszReward, cchReward, pEntry->szPlayer );
@@ -177,7 +177,7 @@ __int64	CWantedList::GetReward( u_long idPlayer, LPTSTR lpszReward, size_t cchRe
 		SAFE_DELETE( pEntry );
 		m_wantedList.erase( it );
 
-		g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, 0, 0, "" );			// DB처리
+		g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, 0, 0, "" );			// DB processing
 	}
 
 	bUpdatable = IsUpdatable( nGold );

@@ -208,8 +208,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	if (!hWnd)
 	  return FALSE;
 
-	// Item 시리얼 번호 생성 랜덤값 초기화
-	xSRand( timeGetTime()  );	// 속도를 요하는 랜덤은 xRandom()을 쓰도록...
+	// Initialize the random value for Item serial number generation
+	xSRand( timeGetTime()  );	// For speed-critical randomness, use xRandom()...
 
 	FLLOG_ADD_NETWORK( NETWORK_LOG_NAME );
 	if( InitializeNetLib() == FALSE )
@@ -287,7 +287,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		FLASSERT( 0 );
 	}
 
-	// 군주 시스템을 구성하는 협력 객체들을 생성한다
+	// Create the collaborating objects that make up the lord system
 	CTLord::Instance()->CreateColleagues();
 
 	CDbControllerTimer::GetInstance()->Create();
@@ -367,7 +367,7 @@ void ExitInstance( void )
 	MEMPOOLER_DESTROY( CMover );
 
 	CDbControllerTimer::GetInstance()->Destroy();
-	// 군주 시스템 협력 객체들을 제거한다
+	// Remove the lord system collaborating objects
 	CTLord::Instance()->DestroyColleagues();
 
 	UninitializeNetLib();

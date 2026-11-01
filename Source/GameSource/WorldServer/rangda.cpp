@@ -38,21 +38,21 @@ CRangda::~CRangda()
 }
 
 void CRangda::AddPos( const RANGDA_POS & vPos )
-{	// 좌표 추가
+{	// Add coordinates
 	m_vvPos.push_back( vPos );
 }
 
 RANGDA_POS CRangda::GetRandomPos( void )
-{	// 추가된 좌표 중 하나를 임의로 반환
+{	// Return one of the added coordinates at random
 	FLASSERT( !m_vvPos.empty() );
 	
-	// 추가된 좌표가 하나라면 아래의 규칙을
-	// 따를 수 없으므로 그대로 반환
+	// If only one coordinate was added, the rule below
+	// cannot be followed, so return it as is
 	if( m_vvPos.size() == 1 )
 		return m_vvPos[0];
 	
 	int nPos;
-	do	{	// 출력 좌표는 기존 좌표와 달라야 한다
+	do	{	// The output coordinate must differ from the existing coordinate
 		nPos	= xRandom( 0, m_vvPos.size() );
 	}	while( nPos == m_nOldPos );
 
@@ -61,7 +61,7 @@ RANGDA_POS CRangda::GetRandomPos( void )
 }
 
 void CRangda::SetObj( OBJID objid )
-{	// 현재 생성된 실 객체를 설정
+{	// Set the currently created real object
 	m_objid		= objid;
 	m_nGenerateCountdown	= m_nInterval;
 	m_nReplaceCountdown		= m_nReplace;
@@ -71,14 +71,14 @@ void CRangda::SetObj( OBJID objid )
 void CRangda::OnTimer( void )
 {
 	CMover* pMonster	= GetMonster();
-	if( IsValidObj( pMonster ) )	// 객체가 존재하면
-		ProcessReplace( pMonster );		// 조건을 만족하면 임의의 좌표로 이동시킨다
-	else	// 객체가 존재하지 않으면 재생
+	if( IsValidObj( pMonster ) )	// If the object exists
+		ProcessReplace( pMonster );		// If the condition is met, move it to a random coordinate
+	else	// If the object does not exist, respawn
 		ProcessGenerate();
 }
 
 CMover* CRangda::GetMonster( void )
-{	// 실 객체의 포인터를 반환
+{	// Return the pointer of the real object
 	if( m_objid != NULL_ID )
 	{
 		CMover* pMonster	= prj.GetMover( m_objid );
@@ -90,49 +90,49 @@ CMover* CRangda::GetMonster( void )
 }
 
 void CRangda::ProcessReplace( CMover* pMonster )
-{	// 임의의 좌표로 이동
+{	// Move to a random coordinate
 	if( m_bReplaceable )
 	{
-		if( IsDamaged( pMonster ) )		// 상처 입었으면
-			m_bReplaceable	= FALSE;	// 이동시키지 않는다
-		else if( HavetoReplace() )	// 이동할 조건을 만족하면
+		if( IsDamaged( pMonster ) )		// If wounded
+			m_bReplaceable	= FALSE;	// Do not move it
+		else if( HavetoReplace() )	// If the move condition is met
 		{
 			FLTRACE_LOG( PROGRAM_NAME, _T( "CRangda.ProcessReplace:" ) );
-			pMonster->Delete();		// 제거하고
-			CreateMonster();	// 새로 생성한다
+			pMonster->Delete();		// Remove it and
+			CreateMonster();	// Create a new one
 		}
 	}
 }
 
 void CRangda::ProcessGenerate( void )
 {
-	if( HavetoGenerate() )	// 재생 조건을 만족하면
+	if( HavetoGenerate() )	// If the respawn condition is met
 	{
-		CreateMonster();	// 새로 생성한다
+		CreateMonster();	// Create a new one
 	}
 }
 
 BOOL CRangda::IsDamaged( CMover* pMonster )
-{	// 상처 입었나?
+{	// Is it wounded?
 	return ( pMonster->GetHitPoint() < pMonster->GetMaxHitPoint() );
 }
 
 BOOL CRangda::HavetoReplace( void )
-{	// 좌표를 바꿀 시간이 되었나?
+{	// Is it time to change coordinates?
 	if( m_nReplaceCountdown > 0 )
 		m_nReplaceCountdown--;
 	return ( m_nReplaceCountdown == 0 );
 }
 
 BOOL CRangda::HavetoGenerate( void )
-{	// 재생 시간이 되었나?
+{	// Is it time to respawn?
 	if( m_nGenerateCountdown > 0 )
 		m_nGenerateCountdown--;
 	return ( m_nGenerateCountdown == 0 );
 }
 
 void CRangda::CreateMonster( void )
-{	// 몬스터 생성
+{	// Create monster
 	RANGDA_POS pos	= GetRandomPos();
 	CWorld* pWorld	= g_WorldMng.GetWorld( pos.dwWorldId );
 	if( !pWorld )
@@ -159,7 +159,7 @@ void CRangda::CreateMonster( void )
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// 랜덤 이벤트 몬스터 제어 클래스
+// Random event monster control class
 CRangdaController::CRangdaController()
 {
 }

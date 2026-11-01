@@ -709,7 +709,7 @@ void	CDPSrvr::OnTeleportToNPC( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 	
 	ar >> dwNPC_ObjID >> nMMI_ID;
 
-	//pUser->AddGold(-10000);		// 텔레포트시 페냐 소비
+	//pUser->AddGold(-10000);\t\t// Penya consumed on teleport
 
 	pUser->TeleportToNPC( dwNPC_ObjID, nMMI_ID );
 }

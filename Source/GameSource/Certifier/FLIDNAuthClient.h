@@ -16,9 +16,9 @@ public:
 
 	enum
 	{
-		DISCONNECTED,	// 접속 종료 상태
-		CONNECTING,		// 접속 중
-		CONNECTED,		// 접속 완료
+		DISCONNECTED,	// Disconnected state
+		CONNECTING,		// Connecting
+		CONNECTED,		// Connected
 	};
 
 	explicit FLIDNAuthClient( BYTE byWorldSN );

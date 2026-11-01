@@ -129,7 +129,7 @@ bool	FLTreasureChest::GetTreasureItem( const DWORD dwKeyItemID, TreasureItemVec 
 			break;
 		}
 		
-		// 루프는 최대 2배 까지만 돌자..
+		// Let the loop run at most 2 times..
 		++dwLoopCount;
 
 	} while ( dwGetCount < dwMaxLoopCount && dwLoopCount < ( dwMaxLoopCount * 2 ) );

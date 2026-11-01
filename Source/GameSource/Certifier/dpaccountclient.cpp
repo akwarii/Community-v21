@@ -142,10 +142,10 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 
 	switch( cbResult )
 	{
-		case ACCOUNT_DUPLIACTE:					// 중복 에러
+		case ACCOUNT_DUPLIACTE:					// Duplicate error
 			g_dpCertifier.SendError( ERROR_DUPLICATE_ACCOUNT, dpid );
 			break;
-		case ACCOUNT_CHECK_OK:					// 성공
+		case ACCOUNT_CHECK_OK:					// Success
 			{
 
 					CMclAutoLock Lock( CUserMng::GetInstance()->m_AddRemoveLock );
@@ -177,22 +177,22 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 				g_dpCertifier.SendPacket( dpid, &kPacket );
 				break;
 			}
-		case ACCOUNT_EXTERNAL_ADDR:				// 허용되지 않는 주소 
+		case ACCOUNT_EXTERNAL_ADDR:				// Disallowed address 
 			g_dpCertifier.SendError( ERROR_EXTERNAL_ADDR, dpid );
 			break;
-		case ACCOUNT_OVERFLOW:					// 인원초과
+		case ACCOUNT_OVERFLOW:					// Over capacity
 			g_dpCertifier.SendError( ERROR_OVERFLOW, dpid );
 			break;
-		case ACCOUNT_BILLING_INFO_FAILED:		// 빌링 정보 없음
+		case ACCOUNT_BILLING_INFO_FAILED:		// No billing info
 			g_dpCertifier.SendError( ERROR_BILLING_INFO_FAILED, dpid );
 			break;
-		case ACCOUNT_BILLING_DATABASE_ERROR:	// 빌링 DB 에러 
+		case ACCOUNT_BILLING_DATABASE_ERROR:	// Billing DB error 
 			g_dpCertifier.SendError( ERROR_BILLING_DATABASE_ERROR, dpid );
 			break;
-		case ACCOUNT_BILLING_TIME_OVER:			// 빌링 사용시간 만료 
+		case ACCOUNT_BILLING_TIME_OVER:			// Billing usage time expired 
 			g_dpCertifier.SendError( ERROR_BILLING_TIME_OVER, dpid );
 			break;
-		case ACCOUNT_BILLING_OTHER_ERROR:		// 빌링 기타 다른 에러 
+		case ACCOUNT_BILLING_OTHER_ERROR:		// Other billing error 
 			g_dpCertifier.SendError( ERROR_BILLING_OTHER_ERROR, dpid );
 			break;
 		case ACCOUNT_BILLING_DISCONNECTED:
@@ -212,7 +212,7 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 			}
 	}
 
-	// AccountServer에서 인증이 실패하면 빌링에도 로그아웃을 알린다.
+	// If authentication fails in AccountServer, also notify billing of logout.
 	if( cbResult != ACCOUNT_CHECK_OK )
 	{
 		CMclAutoLock Lock( CUserMng::GetInstance()->m_AddRemoveLock );

@@ -5,7 +5,7 @@
 #include "FLAlarmClock.hpp"
 #include "FLGameTimer.h"
 
-//단점 : 상속 받은 객체가 m_startDate 등 맴버를 함부로 건드려서는 안된다.
+//Downside : an inheriting object must not carelessly touch members such as m_startDate.
 
 //class IPeriodRepetitionAlarm : public FLDateTimeAlarmClock::IAlarm
 //{
@@ -14,8 +14,8 @@
 //
 //	virtual BOOL			Start() = 0;
 //
-//	virtual BOOL			OnStart() = 0;			//return FALSE면 다음 End를 호출하지 않음
-//	virtual BOOL			OnEnd() = 0;			//return FALSE면 다음 Start를 호출하지 않음
+//\tvirtual BOOL\t\t\tOnStart() = 0;\t\t\t//If return is FALSE, the next End is not called
+//\tvirtual BOOL\t\t\tOnEnd() = 0;\t\t\t//If return is FALSE, the next Start is not called
 //	virtual void			OnExpired() = 0;
 //	virtual void			OnError() = 0;
 //
@@ -39,8 +39,8 @@ public:
 
 	virtual BOOL			Start() = 0;
 
-	virtual BOOL			OnStart() = 0;			//return FALSE면 다음 End를 호출하지 않음
-	virtual BOOL			OnEnd() = 0;			//return FALSE면 다음 Start를 호출하지 않음
+	virtual BOOL			OnStart() = 0;			//If return is FALSE, the next End is not called
+	virtual BOOL			OnEnd() = 0;			//If return is FALSE, the next Start is not called
 	virtual void			OnExpired() = 0;
 	virtual void			OnError() = 0;
 
@@ -66,7 +66,7 @@ protected:
 
 
 
-class FLPeriodRepetitionAlarm_RealDateTime : public IPeriodRepetitionAlarm			//기간제 알람
+class FLPeriodRepetitionAlarm_RealDateTime : public IPeriodRepetitionAlarm			//Periodic alarm
 {
 public:
 	FLPeriodRepetitionAlarm_RealDateTime();
@@ -77,7 +77,7 @@ public:
 	virtual void			OnAlarm();
 
 private:
-	FLTm					getStartAlarm_RealTime( const FLTm & tmCurr );		//시작될 datetime이나 시작된 datetime을 가져옴.;
+	FLTm					getStartAlarm_RealTime( const FLTm & tmCurr );		//Gets the datetime to be started or the datetime that has started.;
 	BOOL					isExpired( const FLTm & tmCurr );
 
 private:
@@ -89,26 +89,26 @@ private:
 
 
 
-class FLPeriodRepetitionAlarm_RealDateGameTime : public IPeriodRepetitionAlarm			//기간제 알람
+class FLPeriodRepetitionAlarm_RealDateGameTime : public IPeriodRepetitionAlarm			//Periodic alarm
 {
 public:
-	FLPeriodRepetitionAlarm_RealDateGameTime();				//기존과 거의 같다.;
+	FLPeriodRepetitionAlarm_RealDateGameTime();				//Almost the same as before.;
 	virtual ~FLPeriodRepetitionAlarm_RealDateGameTime();
 
-	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime );		//기존과 같다.;
+	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startGameTime, const FLTm endGameTime );		//Same as before.;
 
 
 	virtual BOOL			Start();
 	virtual void			OnAlarm();
 
-	virtual BOOL			OnStart() = 0;			//return FALSE면 다음 End를 호출하지 않음
-	virtual BOOL			OnEnd() = 0;			//return FALSE면 다음 Start를 호출하지 않음
+	virtual BOOL			OnStart() = 0;			//If return is FALSE, the next End is not called
+	virtual BOOL			OnEnd() = 0;			//If return is FALSE, the next Start is not called
 	virtual void			OnExpired() = 0;
 	virtual void			OnError() = 0;
 
 private:
 	BOOL					isExpired( const FLTm & tmRealCurr );
-	BOOL					getStartAlarm_GameDateTime( FLGameTimerCommon::FLGameTime & o_realStartGameTime, const FLGameTimerCommon::FLGameTime & tmGameCurr );	//시작될 game datetime이나 시작된 game datetime을 가져옴.;
+	BOOL					getStartAlarm_GameDateTime( FLGameTimerCommon::FLGameTime & o_realStartGameTime, const FLGameTimerCommon::FLGameTime & tmGameCurr );	//Gets the game datetime to be started or the game datetime that has started.;
 
 private:
 	BOOL					m_bStartProcess;

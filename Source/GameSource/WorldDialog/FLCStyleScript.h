@@ -3,20 +3,20 @@
 
 #include "FLCStyleParser.h"
 
-// < 문제점 >
-// 함수 리턴값을 체크 못하는 문제점.. 
-// 함수 인자의 다양성을 제공하지 못하는 문제점 
-//		( boost::any로 해결되긴 하지만 함수 호출시 래핑된 함수를 호출 해줘야함 )
+// < Problems >
+// Cannot check function return value.. 
+// Cannot provide variety of function arguments 
+//		( Solvable with boost::any, but the wrapped function must be called when calling the function )
 
 //class CNpcScript;
 
 enum E_OPERATION_TYPE
 {
 	NONE_OPERATION		= 0,
-	LOGIC_CALC_OPERATION,				//논리 연산		
-	ARITHMETIC_COMPARE_OPERATION,		//비교 연산		
+	LOGIC_CALC_OPERATION,				//Logical operation		
+	ARITHMETIC_COMPARE_OPERATION,		//Comparison operation		
 	CALC_ADD_SUB_OPERATION, 
-	CALC_MUL_DIV_OPERATION,				//사칙 연산		
+	CALC_MUL_DIV_OPERATION,				//Arithmetic operation		
 };
 
 class FLExecuter_Sequence;
@@ -52,9 +52,9 @@ public:
 private:
 	static FLExecuter_Sequence *		compileProcess(	vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 
-	//문장
+	//Statement
 	static FLExecuter_Sentence *		new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
-	//한 문장 단위( 괄호단위도 한문장으로 인식 )
+	//One statement unit ( a parenthesized unit is also recognized as one statement )
 	static FLExecuter_Sentence *		new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 
 	//
@@ -62,7 +62,7 @@ private:
 	//static IExecuter_BinaryOperation *	new_Operation( const size_t line, IExecuter & l, const string & op, IExecuter & r );
 	static FLExecuter_Function *		new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 
-	//연산 
+	//Operation 
 	static FLExecuter_CalcSequence *	new_TryLogicCmpSentence( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 	static FLExecuter_CalcSequence *	new_TryArithmeticCmpSentence( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 	static FLExecuter_CalcSequence *	new_TryCalcAddSub( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
@@ -102,7 +102,7 @@ public:
 	IExecuter *				m_r;
 };
 
-//// 아무것도 하지 않는
+//// Does nothing
 //class FLExecuter_Noop : public IExecuter
 //{
 //public:
@@ -110,7 +110,7 @@ public:
 //	virtual size_t			GetLine()	{			return 0;		}
 //};
 
-// 숫자
+// Number
 class FLExecuter_Number : public IExecuter
 {
 public:
@@ -123,8 +123,8 @@ private:
 	const int				m_num;
 };
 
-// 함수
-class FLExecuter_Function : public IExecuter			//arg도 될수 있다.
+// Function
+class FLExecuter_Function : public IExecuter			//Can also be an arg.
 {
 public:
 	FLExecuter_Function( const size_t line, const string & str );
@@ -160,12 +160,12 @@ public:
 private:
 	const size_t						m_line;
 
-	vector< FLExecuter_Sentence * >		m_vecConditions;		//조건 리스트
-	vector< FLExecuter_Sequence * >		m_vecProcess;			//조건에 해당하는 처리 리스트.
-	FLExecuter_Sequence	*				m_pLastElseProcess;		//조건에 해당하는 처리 리스트.
+	vector< FLExecuter_Sentence * >		m_vecConditions;		//Condition list
+	vector< FLExecuter_Sequence * >		m_vecProcess;			//Processing list corresponding to the condition.
+	FLExecuter_Sequence	*				m_pLastElseProcess;		//Processing list corresponding to the condition.
 };
 
-//동일 연산 혹은 차례대로 수행되는 연속된 문장 한단위 //ex 1) 1 + 2 * 3		ex 2) GetVal(); GetCount()
+//One unit of identical operations or consecutive statements executed in order //ex 1) 1 + 2 * 3		ex 2) GetVal(); GetCount()
 
 class FLExecuter_Sentence : public IExecuter			
 {
@@ -183,7 +183,7 @@ private:
 	vector< IExecuter * >	m_vec;
 };
 
-// 차례대로 수행되는 문장
+// Statements executed in order
 class FLExecuter_Sequence : public IExecuter
 {
 public:
@@ -200,7 +200,7 @@ private:
 };
 
 
-//---------------------------------------------- 제일 복잡한 연산 쪽 -----------------------------------------------//
+//---------------------------------------------- Most complex operation side -----------------------------------------------//
 
 
 class FLExecuter_LogicCmp	: public IExecuter_BinaryOperation

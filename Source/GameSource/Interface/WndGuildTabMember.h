@@ -3,19 +3,19 @@
 
 struct MEMBERLIST
 {
-	DWORD	idPlayer;	// 플레이어 아이디.
-	int nMemberLv;		// 호칭
-	int nJob;			// 직업 
-	int nSex;			// 상
-	int	nLevel;			// 캐릭레벨
-	BOOL bIsOnLine;     // 온라인, 오프라인
-	int		nGiveGold;					// 길드에 기부한 페냐
-	DWORD	dwGivePxpCount;				// 길드에 기부한 PXP횟수( 스킬 경험치 )
-	short	nWin;							// 무엇을 이겼지?
-	short	nLose;						// 무엇을 졌을까나?
-	char szName[ MAX_NAME ];	// 이름.
-	char szAlias[ MAX_GM_ALIAS ];	// 별칭
-	int nClass;				// 등급
+	DWORD	idPlayer;	// Player ID.
+	int nMemberLv;		// Title
+	int nJob;			// Job 
+	int nSex;			// Prize
+	int	nLevel;			// Character level
+	BOOL bIsOnLine;     // Online, offline
+	int		nGiveGold;					// Penya donated to the guild
+	DWORD	dwGivePxpCount;				// Number of PXP donations to the guild ( skill experience )
+	short	nWin;							// What did we win?
+	short	nLose;						// What did we lose?
+	char szName[ MAX_NAME ];	// Name.
+	char szAlias[ MAX_GM_ALIAS ];	// Nickname
+	int nClass;				// Rank
 };
 
 #define MAX_MEMBER	128
@@ -23,14 +23,14 @@ struct MEMBERLIST
 class CWndGuildTabMember : public CWndNeuz 
 { 
 //	CWndListCtrl *m_pListCtrl;
-	int		m_nCurrentList;			// 출력될 멤버리스트의 시작 인덱스.
+	int		m_nCurrentList;			// Start index of the member list to be drawn.
 	int		m_nSelect;
 
-	int		m_nMxOld, m_nMyOld;			// 과거 좌표.
-	CWndMenu	m_wndMenu;			// 팝업 메뉴.
+	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
+	CWndMenu	m_wndMenu;			// Popup menu.
 	CWndScrollBar m_wndScrollBar;
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 	BOOL m_bSortbyMemberLevel;
 	BOOL m_bSortbyLevel;
 	BOOL m_bSortbyJob;
@@ -45,7 +45,7 @@ public:
 	CWndGuildTabMember(); 
 	~CWndGuildTabMember(); 
 
-	CRect	m_rectParent;			// 길드창의 좌상귀 좌표.
+	CRect	m_rectParent;			// Top-left corner coordinates of the guild window.
 	
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
@@ -61,7 +61,7 @@ public:
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void OnMouseWndSurface( CPoint point );
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 	void SortbyMemberLevel();
 	void SortbyJob();
 	void SortbyLevel();

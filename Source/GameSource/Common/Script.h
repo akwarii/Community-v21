@@ -51,7 +51,7 @@ struct FuncType
 
 ////////////////////////////////////////////////////////////////////////////////
 // 
-// Parsor : 계산기
+// Parsor : calculator
 //
 class CParser : public CScanner
 {
@@ -106,7 +106,7 @@ struct FuncInfo
 class CTimer;
 ////////////////////////////////////////////////////////////////////////////////
 //
-// CScript : 인터프리터
+// CScript : interpreter
 //
 class CScript : public CParser
 {
@@ -117,7 +117,7 @@ public:
 	enum  { INTERPRITER, COMPILER };
 
 protected:
-	BOOL		process;					// 0 : 인터프리트, 1 : 컴파일 
+	BOOL		process;					// 0 : interpret, 1 : compile 
 	BOOL		m_bMarkInDefine;
 	CHAR*		m_pOldProg; 
 
@@ -132,7 +132,7 @@ protected:
 	LblType     labelTable   [45			 ];
 	FuncInfo    callStack    [NUM_FUNC	     ];
 	int			functos   ; // index to top of function call stack
-	int			answerCnt ; // answer 카운터
+	int			answerCnt ; // answer counter
 	int			lvartos   ; // index into local variable stack
 	int			labeltos  ; // index into local label table
 	int			retValue  ; // function return value

@@ -110,7 +110,7 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 	std::vector<DWORD> vec_dwGuildId;
 	std::vector<int>	vec_nPenya;
 
-   	// m_nTimes 가져오기 없으면 0
+   	// Get m_nTimes, 0 if none
 	FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'S1', '%02d', 0, 0, '0', 0, 'T', 0, 0, 0", g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -123,7 +123,7 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 		return;
 	}
 		
-	// 입찰 정보 가져오기('T')
+	// Get bid info ('T')
 	FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'S2', '%02d', %d, 0, '0', 0, 'T', 0, 0, 0", g_appInfo.dwSys, m_nTimes );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -139,7 +139,7 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 	if( nCount == 0 )
 		m_nTimes++;
 
-	// 구성원 목록 가져와서 WorldServer로 전송
+	// Get the member list and send to WorldServer
 	for( DWORD i=0; i<vec_nContinent.size(); i++ )
 	{
 		std::vector<DWORD> vec_dwMemberId;
@@ -160,7 +160,7 @@ void CSecretRoomDbController::InsertTenderToDB( BYTE nContinent, DWORD dwGuildId
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 입찰 정보 Insert
+	// Insert bid info
 	FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'I1', '%02d', %d, %d, '%06d', %d, 'T', 0, 0, 0",
 						g_appInfo.dwSys, m_nTimes, nContinent, dwGuildId, nPenya );
 	if( pQuery->Exec( szQuery ) == FALSE )
@@ -172,11 +172,11 @@ void CSecretRoomDbController::UpdateTenderToDB( BYTE nContinent, DWORD dwGuildId
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 입찰 정보 Update
-	if( chState == 'W' || chState == 'L' )		// 승리, 패배 판정
+	// Update bid info
+	if( chState == 'W' || chState == 'L' )		// Win/loss determination
 		FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'U2', '%02d', %d, %d, '%06d', %d, '%c', %d, %d, %d",
 				g_appInfo.dwSys, m_nTimes, nContinent, dwGuildId, nPenya, chState, dwWorldId, nWarState, nKillCount );
-	else	// 일반적인 Update( 신청금 추가 및 취소 )
+	else	// General Update ( adding to and canceling the application fee )
 		FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'U1', '%02d', %d, %d, '%06d', %d, '%c', 0, 0, 0",
 				g_appInfo.dwSys, m_nTimes, nContinent, dwGuildId, nPenya, chState );
 	
@@ -189,13 +189,13 @@ void CSecretRoomDbController::InsertLineUpMemberToDB( BYTE nContinent, DWORD dwG
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-	// 우선 기존 참가자 목록 삭제하고...
+	// First delete the existing participant list...
 	FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_MEMBER_STR 'D1', '%02d', %d, %d, '%06d', '0'",
 		g_appInfo.dwSys, m_nTimes, nContinent, dwGuildId );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 
-	// 새 참가자 목록 Insert
+	// Insert the new participant list
 	for( DWORD i=0; i<vecMemberId.size(); i++ )
 	{
 		FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_MEMBER_STR 'I1', '%02d', %d, %d, '%06d', '%07d'",

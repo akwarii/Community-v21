@@ -7,7 +7,7 @@
 typedef std::map<u_long, WANTED_ENTRY *>	WANTED_ENTRY_LIST;
 
 
-// 포상금 리스트객체 
+// Reward list object 
 class CWantedList  
 {
 public:
@@ -16,7 +16,7 @@ public:
 protected:
 	WANTED_ENTRY_LIST		m_wantedList;
 	CMclCritSec				m_AccessLock;
-	__int64					m_nMinGold;			// 표시 리스트의 최소 현상금 
+	__int64					m_nMinGold;			// Minimum bounty of the displayed list 
 
 public:
 	static CWantedList&		GetInstance();

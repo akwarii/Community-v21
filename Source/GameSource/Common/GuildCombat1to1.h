@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild combat
 
 #include "LuaBase.h"
 
@@ -39,12 +39,12 @@ public:
 	CGuildCombat1to1Mng();
 	virtual ~CGuildCombat1to1Mng();
 
-	int m_nState;				// 현재 state
+	int m_nState;				// Current state
 
-	int	m_nJoinPenya;			// 최소 입찰 페냐
-	int	m_nMaxJoinPlayer;		// 최대 구성원 수
-	int	m_nMinJoinPlayer;		// 최소 구성원 수
-	int	m_nMinJoinPlayerLevel;	// 최소 참가 레벨
+	int	m_nJoinPenya;			// Minimum bid Penya
+	int	m_nMaxJoinPlayer;		// Maximum number of members
+	int	m_nMinJoinPlayer;		// Minimum number of members
+	int	m_nMinJoinPlayerLevel;	// Minimum participation level
 
 	int m_nWaitTime;
 	DWORD m_dwTime;
@@ -54,12 +54,12 @@ public:
 	CLuaBase	m_Lua;
 	BOOL	LoadScript();
 	
-	int	m_nGuildLevel;			// 최소 입찰 길드 레벨
-	int	m_nPlayerLife;			// 길드원 생명수
-	int	m_nMaxJoinGuild;		// 최대 전쟁 길드 수
-	int	m_nMinJoinGuild;		// 최소 전쟁 길드 수
-	int	m_nCancelReturnRate;	// 입찰 취소시 반환율(%)
-	int	m_nFailReturnRate;		// 입찰 실패시 반환률(%)
+	int	m_nGuildLevel;			// Minimum bidding guild level
+	int	m_nPlayerLife;			// Guild member life count
+	int	m_nMaxJoinGuild;		// Maximum number of war guilds
+	int	m_nMinJoinGuild;		// Minimum number of war guilds
+	int	m_nCancelReturnRate;	// Refund rate on bid cancellation (%)
+	int	m_nFailReturnRate;		// Refund rate on bid failure (%)
 
 	struct __GC1TO1TENDER
 	{
@@ -86,7 +86,7 @@ public:
 	};
 
 //////////////////////////////////////////////////////////////////////////
-// 20120716_MIRCHANG - 길드전 보상 아이템 임시 설정 추가
+// 20120716_MIRCHANG - Added temporary setting for guild war reward items
 private:
 	DWORD	m_dwRewardItemID;
 
@@ -103,8 +103,8 @@ public:
 #endif // __DBSERVER
 
 #ifdef __CLIENT
-	std::vector < __GC1TO1_PLAYER_INFO > m_vecGuildCombat1to1_Players;		// 일대일 길드대전에 참여하는 길드원 리스트
-	u_long m_nGuildCombat1to1Guild;										// 일대일 길드대전시 상대 길드
+	std::vector < __GC1TO1_PLAYER_INFO > m_vecGuildCombat1to1_Players;		// List of guild members participating in 1:1 guild combat
+	u_long m_nGuildCombat1to1Guild;										// Opposing guild in 1:1 guild combat
 	int m_nMyGuildCount;
 	int m_nVsGuildCount;
 
@@ -145,8 +145,8 @@ public:
 	void	SetTeleportToStage( FLWSUser* pUser );
 	
 	std::vector<CGuildCombat1to1>	m_vecGuilCombat1to1;	
-	std::vector<__GC1TO1TENDER>		m_vecTenderGuild;		// 입찰 길드
-	std::vector<__GC1TO1TENDER>		m_vecTenderFailGuild;	// 입찰 실패 길드
+	std::vector<__GC1TO1TENDER>		m_vecTenderGuild;		// Bidding guilds
+	std::vector<__GC1TO1TENDER>		m_vecTenderFailGuild;	// Guilds that failed the bid
 
 #endif // __WORLDSERVER
 };
@@ -161,7 +161,7 @@ public:
 class CGuildCombat1to1  
 {
 public:
-	// 변경시 CGuildCombat1to1Mng Class의 값도 같이 변경하여야 한다.
+	// When changing this, the value in the CGuildCombat1to1Mng class must be changed too.
 	enum {	GC1TO1WAR_CLOSE=100, GC1TO1WAR_WAIT, GC1TO1WAR_WAR,	GC1TO1WAR_FINISH, GC1TO1WAR_CLOSEWAIT };
 
 	CGuildCombat1to1( std::vector<CGuildCombat1to1Mng::__GC1TO1TENDER>& vecTenderGuild, int nStageId );

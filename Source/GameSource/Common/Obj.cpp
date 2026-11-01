@@ -59,13 +59,13 @@ m_nLayer( nDefaultLayer )
 	m_pModel		= NULL;
 	m_fAngle		= 0.0f;
 	m_fAngX			= 0.0f;
-	m_fAngZ			= 0.0f;				// Z축 각도
+	m_fAngZ			= 0.0f;				// Z-axis angle
 	
 	m_vPos			= D3DXVECTOR3(0.0f,0.0f,0.0f);
 	m_vScale		= D3DXVECTOR3(1.0f,1.0f,1.0f);
 #ifndef __WORLDSERVER
-	m_pPrev			= NULL; // 이전 노드 
-	m_pNext			= NULL; // 다음 노드 
+	m_pPrev			= NULL; // previous node 
+	m_pNext			= NULL; // next node 
 #endif //__WORLDSERVER
 	m_pWorld		= NULL;
 	
@@ -79,8 +79,8 @@ m_nLayer( nDefaultLayer )
 
 	m_dwPatrolIndex      = NULL_ID;
 	m_nPatrolIndexCount	 = 0;
-	m_bPatrolCycle		 = 0;			// 전체 순환이냐? 끝->처음->끝 방향이냐
-	m_bPatrolReverse	 = 0;		// 현재 진행방향	
+	m_bPatrolCycle		 = 0;			// full loop? or end->start->end direction?
+	m_bPatrolReverse	 = 0;		// current direction of travel	
 #endif	
 
 	SetUpdateMatrix( TRUE );
@@ -114,8 +114,8 @@ m_nLayer( nDefaultLayer )
 
 CObj::~CObj()
 {
-	// 애니메이션이 가능한 것만 여기서 파괴가 가능하다.
-	// 애니메이션이 불가능한 것은 CModelMng에서 관리하고 파괴한다.
+	// only animatable objects can be destroyed here.
+	// non-animatable ones are managed and destroyed by CModelMng.
 	if( m_pModel && m_pModel->IsAniable() )
 		SAFE_DELETE( m_pModel );
 
@@ -141,7 +141,7 @@ ObjProp* CObj::GetProp()
 void CObj::UpdateLocalMatrix(void)
 {
 	D3DXMatrixScaling( &m_matScale, m_vScale.x, m_vScale.y, m_vScale.z );
-//sun: 11, 비스트에서 발견된 오류 수정
+//sun: 11, fix for a bug found in Beast
 	D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( m_fAngZ ) );
 	
 	D3DXMatrixTranslation( &m_matTrans, m_vPos.x, m_vPos.y, m_vPos.z );
@@ -160,7 +160,7 @@ void CObj::UpdateMatrix()
 
 	if( m_pModel )
 	{
-		// OBB의 중점과 축을 재계산한다.
+		// recalculate the center and axes of the OBB.
 		m_OBB.UpdateMartix( m_pModel->m_vMin, m_pModel->m_vMax, m_matScale, m_matRotation, m_matWorld );
 	}
 
@@ -190,10 +190,10 @@ void CObj::UpdateMatrix()
 
 #ifndef __WORLDSERVER
 // Parameters 
-//   pObj : 추가할 오브젝트 포인터
+//   pObj : pointer to the object to add
 //  
 // Remarks  
-//   현재 this 이전에 오브젝트를 추가한다.
+//   add the object before the current this.
 //
 void CObj::InsPrevNode(CObj* pObj)
 {
@@ -208,10 +208,10 @@ void CObj::InsPrevNode(CObj* pObj)
 }
 //
 // Parameters 
-//   pObj : 추가할 오브젝트 포인터
+//   pObj : pointer to the object to add
 //  
 // Remarks  
-//   현재 this 다음에 오브젝트를 추가한다.
+//   add the object after the current this.
 //
 void CObj::InsNextNode(CObj* pObj)
 {
@@ -226,7 +226,7 @@ void CObj::InsNextNode(CObj* pObj)
 }
 //
 // Remarks   
-//   오브젝트를 노드 연결에서 삭제한다. 
+//   remove the object from the node chain. 
 //
 void CObj::DelNode()
 {
@@ -255,7 +255,7 @@ void CObj::Process()
 #ifdef __CLIENT
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	if( lpModelElem == NULL )
-		return;					// Model이 없으면 출력하지 않음 
+		return;					// do not render if there is no Model 
 
 	if( lpModelElem->m_dwModelType == MODELTYPE_SFX )
 	{
@@ -265,7 +265,7 @@ void CObj::Process()
 	else
 	{
 		D3DXVECTOR3 vPos = GetPos();
-		m_pModel->FrameMove( &vPos );		// 월드서버에선 CObj::m_pModel의 FrameMove를 돌릴필요 없다.
+		m_pModel->FrameMove( &vPos );		// the world server does not need to run FrameMove of CObj::m_pModel.
 	}
 
 	if( m_pModel->m_pModelElem->m_bTrans )
@@ -277,13 +277,13 @@ void CObj::Process()
 			vPosCam = m_pWorld->m_pCamera->m_vPos;
 			vPosObj = GetPos() - vPosCam;
 			vPosAct = GetActiveObj()->GetPos() - vPosCam;
-			fLengthObj = D3DXVec3LengthSq( &vPosObj );	// Length를 LengthSq로 바꿈. xuzhu
+			fLengthObj = D3DXVec3LengthSq( &vPosObj );	// changed Length to LengthSq. xuzhu
 			fLengthAct = D3DXVec3LengthSq( &vPosAct );
 		}		
-		// 카메라와 졸라 근접한 경우  
+		// when extremely close to the camera  
 		if( fLengthObj < fLengthAct )
 		{
-			// 나와 카메라 사이에 있는 오브젝트를 레이체크하여 걸리면 사라지게 한다.
+			// ray-check the objects between me and the camera and make them disappear if hit.
 			FLOAT fDist;
 			D3DXVECTOR3 vIntersect;
 			D3DXVECTOR3 vPickRayDir = vPosAct;
@@ -354,7 +354,7 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
 
-	// Model이 없으면 출력하지 않음 
+	// do not render if there is no Model 
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	if( lpModelElem == NULL )
 		return;
@@ -411,12 +411,12 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	} 
 	else
 	{	
-		pModel->SetGroup( 2 );		// 그림자 찍을땐 가장 낮은 단계로 찍는다.
+		pModel->SetGroup( 2 );		// when rendering shadows, use the lowest level.
 	}
 
 	if( pModel->GetType() == MODELTYPE_MESH || pModel->GetType() == MODELTYPE_ANIMATED_MESH )
 	{
-		if( ((CModelObject*)pModel)->m_pModelElem->m_nTextureEx > 0 )		// 확장텍스쳐 쓰는넘인가?
+		if( ((CModelObject*)pModel)->m_pModelElem->m_nTextureEx > 0 )		// does it use an extended texture?
 			((CModelObject*)pModel)->SetTextureEx( ((CModelObject*)pModel)->m_pModelElem->m_nTextureEx );
 		else
 			((CModelObject*)pModel)->SetTextureEx( 0 );
@@ -454,7 +454,7 @@ BOOL CObj::SetTypeIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwInd
 		else
 		{
 #ifdef __WORLDSERVER
-//sun: 11, 충돌 문제 수정
+//sun: 11, collision issue fix
 			if(dwType != OT_OBJ)
 				ResetScale();
 #endif //__WORLDSERVER
@@ -505,16 +505,16 @@ BOOL CObj::UpdateBoundBox()
 
 
 #ifdef __BS_ADDOBJATTR_INVISIBLE
-enum FD_OBJ_ATTR	 // data의 저장 읽기에서 관여하는 속성들
+enum FD_OBJ_ATTR	 // attributes involved in saving/loading data
 {
-	FOA_Invisible_Collision = 0x00010000,		// 충돌 0, 렌더 x
-	FOA_Invisible = 0x00020000,					// 충돌 x, 렌더 x
+	FOA_Invisible_Collision = 0x00010000,		// collision 0, render x
+	FOA_Invisible = 0x00020000,					// collision x, render x
 };
 #endif
 
 BOOL CObj::Read( CFileIO* pFile )
 {
-	D3DXVECTOR3		vAxis;  // 사용하지 않는다.
+	D3DXVECTOR3		vAxis;  // not used.
 	DWORD			dwMotion;			
 	DWORD			dwAIIntreface;
 	DWORD			dwAI2;
@@ -525,10 +525,10 @@ BOOL CObj::Read( CFileIO* pFile )
 	pFile->Read( &m_vScale,      sizeof( m_vScale ) );
 	pFile->Read( &m_dwType,      sizeof( m_dwType ) ); 
 
-	//gmpbigsun: m_dwType에 추가적으로 Invisible collision 속성이 추가됐다 ( since 2009_08_13 ), 기존데이터와 호환 
+	//gmpbigsun: an Invisible collision attribute was added to m_dwType ( since 2009_08_13 ), compatible with existing data 
 
 #ifdef __BS_ADDOBJATTR_INVISIBLE
-	if( m_dwType & FOA_Invisible_Collision )		// 속성이 추가된 경우만!!
+	if( m_dwType & FOA_Invisible_Collision )		// only when the attribute has been added!!
 	{
 		m_dwType &= ~FOA_Invisible_Collision;
 		SetVisible( FALSE );
@@ -549,7 +549,7 @@ BOOL CObj::Read( CFileIO* pFile )
 	m_fAngX = vAxis.x;
 	m_fAngZ = vAxis.z;
 	
-	InitProp( FALSE );		// FALSE - AI설정안함  SetAIInterface( pProp->dwAI );
+	InitProp( FALSE );		// FALSE - do not set AI  SetAIInterface( pProp->dwAI );
 	if( m_dwType == OT_MOVER )
 	{
 		((CMover* )this)->m_dwMotion = dwMotion;
@@ -558,11 +558,11 @@ BOOL CObj::Read( CFileIO* pFile )
 	#endif 
 	}
 
-	// 비율 적용을 위해서 읽을 때 복원한다. 이는 MPU를 바꿔을 때 오브젝트들이
-	// 바뀐 맵이 좌표 비율이 재조정되게 하기 위한 것이다. 오즉 디스크 저장시에만 필요하다.
+	// Restored on load for applying the ratio. This is so that when the MPU is changed, the objects'
+	// coordinate ratio is readjusted for the changed map. Only needed when saving to disk.
 
-	// gmpbigsun : 이미만들어진 맵에 대해서 비율적용의 꿈을 접자 위에서 말한대로 원본스케일까지 제대로 구현하지 않을꺼면 ...말이다.
-	//				이제 툴에서 절대상수 OLD_MPU로 나눈값을 단순히 원본으로 복구한다.
+	// gmpbigsun : let's give up on applying ratios to already-made maps, unless we implement the original scale properly as mentioned above...
+	//				now the tool simply restores the value divided by the absolute constant OLD_MPU back to the original.
 	m_vPos.x	*= FLOAT( OLD_MPU );
 	m_vPos.z	*= FLOAT( OLD_MPU );
 
@@ -578,7 +578,7 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 	if( m_vPos == vPos )
 		return;
 
-	SetPosChanged( TRUE );		// 좌표가 변경되었음을 세팅 
+	SetPosChanged( TRUE );		// set that the coordinates have changed 
 
 	CWorld* pWorld = GetWorld();
 #ifdef __WORLDSERVER
@@ -668,7 +668,7 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 			}
 			else
 			{
-				// 같은 Landscape 안에서의 이동 
+				// movement within the same Landscape 
 				int nWidth = 0;
 				if(m_pModel) 
 					nWidth	= (int)( m_pModel->GetMaxWidth() );
@@ -726,7 +726,7 @@ void CObj::SetAngle( FLOAT fAngle )
 	SetUpdateMatrix( TRUE );
 #else	// not __CLIENT
 	
-	// OT_MOVER는 interpolate에서 
+	// OT_MOVER is handled in interpolate 
 	if( GetType() != OT_MOVER )
 	{
 		D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( fAngZ ) );
@@ -769,7 +769,7 @@ void CObj::SetScale( const D3DXVECTOR3& vScale )
 }
 
 #ifdef __WORLDSERVER
-// TODO_raiders: dwState제거, 함수를 mover로 옮기자 
+// TODO_raiders: remove dwState, move the function to mover 
 void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 {
 	if( m_dwAIInterface == dwAIInterface && m_dwAIInterfaceState == dwState )
@@ -850,34 +850,34 @@ BOOL CObj::Pick( D3DXVECTOR3* pvPickRayOrig, D3DXVECTOR3* pvPickRayDir, D3DXVECT
 #endif
 
 
-// this의 반지름을 계산함 - XZ평면의 크기만.
+// calculate the radius of this - XZ plane size only.
 FLOAT	CObj::GetRadiusXZ( void )
 {
 	float	fLenX = fabs(m_pModel->m_vMax.x - m_pModel->m_vMin.x);
 	float	fLenZ = fabs(m_pModel->m_vMax.z - m_pModel->m_vMin.z);
 	
-	float	fRadius = ((fLenX + fLenZ) / 2.0f) / 2.0f;		// this(Dest)모델의 평균(!) 반지름.
-	fRadius *= m_vScale.x;		// 스케일 조정.
+	float	fRadius = ((fLenX + fLenZ) / 2.0f) / 2.0f;		// average(!) radius of the this(Dest) model.
+	fRadius *= m_vScale.x;		// scale adjustment.
 	
 	return fRadius;
 }
 
 const float INV_6 = 1.0f / 6.0f;
 
-// this의 반지름을 계산함. = 삼면 평균을 반지름으로 선택 
+// calculate the radius of this. = use the three-axis average as the radius 
 FLOAT	CObj::GetRadius( void )
 {
 	float fRadius = fabs(m_pModel->m_vMax.x - m_pModel->m_vMin.x);
 	fRadius      += fabs(m_pModel->m_vMax.y - m_pModel->m_vMin.y);
 	fRadius      += fabs(m_pModel->m_vMax.z - m_pModel->m_vMin.z);
 	
-	fRadius *= INV_6;			// 3면 평균의 반이 반지름 = ((x + y + z) / 3.0f) / 2.0f 
-	fRadius *= m_vScale.x;		// 스케일 조정.
+	fRadius *= INV_6;			// half of the three-axis average is the radius = ((x + y + z) / 3.0f) / 2.0f 
+	fRadius *= m_vScale.x;		// scale adjustment.
 
 	return fRadius;
 }
 
-// this의 반경 + m_nArrivalRange 내에 pObj의 중심점이 들어와있는가?
+// is the center point of pObj within the radius of this + m_nArrivalRange?
 BOOL	CObj::IsRangeObj( CObj *pOther, float fRange )
 {
 	if( m_pModel == NULL )	
@@ -887,42 +887,42 @@ BOOL	CObj::IsRangeObj( CObj *pOther, float fRange )
 		fRange = 1.0f;		
 
 	float fRadius = GetRadius();
-	fRadius *= 0.8f;							// 삼면 평균으로만 하니까 넘 커서 조금 줄였다.
+	fRadius *= 0.8f;							// using only the three-axis average was too large, so it was reduced a bit.
 
 	float fOther = pOther->GetRadius();
-	fOther *= 0.8f;								// 삼면 평균으로만 하니까 넘 커서 조금 줄였다.
+	fOther *= 0.8f;								// using only the three-axis average was too large, so it was reduced a bit.
 
 	fRadius += (fOther + fRange);
 
-	D3DXVECTOR3 vDist = GetPos() - pOther->GetPos();	// 두좌표간 벡터
-	float fDistSq = D3DXVec3LengthSq( &vDist );			// 두오브젝트간의 거리Sq
+	D3DXVECTOR3 vDist = GetPos() - pOther->GetPos();	// vector between the two coordinates
+	float fDistSq = D3DXVec3LengthSq( &vDist );			// squared distance between the two objects
 	
-	if( fDistSq < (fRadius * fRadius) )					// 두점간의 거리가 범위보다 작으면 충돌
+	if( fDistSq < (fRadius * fRadius) )					// if the distance between the two points is less than the range, collision
 		return TRUE;
 	
 	return FALSE;
 }
 
 //
-// this(src) + m_nArrivalRange 의 반경 내에 vDest의 중심점이 들어와있는가?
+// is the center point of vDest within the radius of this(src) + m_nArrivalRange?
 //
 BOOL	CObj::IsRangeObj( const D3DXVECTOR3 &vDest, float fRange )
 {
 	if( m_pModel == NULL )	return FALSE;
 
 	float	fRadius = 1.0f;
-	fRadius *= 0.8f;							// 삼면 평균으로만 하니까 넘 커서 조금 줄였다.
+	fRadius *= 0.8f;							// using only the three-axis average was too large, so it was reduced a bit.
 
 	float fRadiusSrc = GetRadius();
 	fRadiusSrc *= 0.8f;	
 
-	fRadiusSrc += fRange;						// pSrc측반지름에다 m_nArrivalRange를 더함.
+	fRadiusSrc += fRange;						// add m_nArrivalRange to the pSrc-side radius.
 	fRadius += fRadiusSrc;
 	
-	D3DXVECTOR3 vDist = vDest - GetPos();				// 두좌표간 벡터
-	float fDistSq = D3DXVec3LengthSq( &vDist );			// 두오브젝트간의 거리Sq
+	D3DXVECTOR3 vDist = vDest - GetPos();				// vector between the two coordinates
+	float fDistSq = D3DXVec3LengthSq( &vDist );			// squared distance between the two objects
 	
-	if( fDistSq < fRadius * fRadius )					// 두점간의 거리가 범위보다 작으면 충돌
+	if( fDistSq < fRadius * fRadius )					// if the distance between the two points is less than the range, collision
 		return TRUE;
 	
 	return FALSE;
@@ -930,7 +930,7 @@ BOOL	CObj::IsRangeObj( const D3DXVECTOR3 &vDest, float fRange )
 
 
 //
-//	비행선
+//	airship
 //
 void	CObj::ProcessAirShip( void )
 {
@@ -939,7 +939,7 @@ void	CObj::ProcessAirShip( void )
 
 	switch( m_nEvent )
 	{
-	case 0:		// 대기 상태
+	case 0:		// idle state
 		if( g_ShipExp == TRUE )
 		{
 			g_vPosShip = m_vPos;
@@ -947,7 +947,7 @@ void	CObj::ProcessAirShip( void )
 			m_nCnt = 0;
 		}
 		break;
-	case 1:		// 폭발 시작
+	case 1:		// explosion starts
 		{
 			int		i;
 			D3DXVECTOR3 vPos = GetPos();
@@ -965,22 +965,22 @@ void	CObj::ProcessAirShip( void )
 				pObj->UpdateLocalMatrix();
 				m_pWorld->AddObj( pObj );
 			}
-			PLAYSND( "CtrlCraftCrash.wav" , NULL );// 맞으면 사운드 플레이
+			PLAYSND( "CtrlCraftCrash.wav" , NULL );// play sound on hit
 		}
 		m_nEvent ++;
 		break;
-	case 2:	// 떨어짐.
+	case 2:	// falling.
 		{
 			float	h = m_pWorld->GetLandHeight( vPos.x, vPos.z );
 			m_fAngX += 0.1f;
 			SetAngleX( m_fAngX );
 			if( m_dy > -2.0f )	m_dy -= 0.001f;
 			vPos.y += m_dy;
-			if( vPos.y - 10.0f < h )		// 바닥에 처박힘
+			if( vPos.y - 10.0f < h )		// crashed into the ground
 			{
 				m_nEvent ++;
 				m_pWorld->m_pCamera->SetQuake( 60 );
-				PLAYSND( "CtrlCraftCrash.wav" );	// 맞으면 사운드 플레이
+				PLAYSND( "CtrlCraftCrash.wav" );	// play sound on hit
 			}
 			SetPos( vPos );
 			if( (m_nCnt & 7) == 0 )
@@ -999,12 +999,12 @@ void	CObj::ProcessAirShip( void )
 			}
 			if( (m_nCnt & 15) == 0 && m_nCnt < 100 )
 			{
-				PLAYSND( "CtrlAirmine.wav", NULL );// 맞으면 사운드 플레이
+				PLAYSND( "CtrlAirmine.wav", NULL );// play sound on hit
 			}
 
 		}
 		break;
-	case 3:	// 바닥에 처박힘
+	case 3:	// crashed into the ground
 		if( g_ShipExp == 0 )
 		{
 			m_nEvent = 0;
@@ -1057,10 +1057,10 @@ void CObj::SetWorld( CWorld* pWorld )
 #endif //  __WORLDSERVER	
 }
 
-// 링크레벨을 설정한다.
+// set the link level.
 void CObj::CalcLinkLevel()
 {
-	if( m_pModel == NULL )		// 스킬에서 쓰는 가상오브젝트때문에 모델이 없는 오브젝트도 생겼다.
+	if( m_pModel == NULL )		// objects without a model now exist because of virtual objects used by skills.
 	{
 		m_dwLinkLevel = 0;
 		return;
@@ -1115,7 +1115,7 @@ bool CObj::IsCCtrl() const
 
 float CObj::GetModelMaxSize() const
 {
-	if( m_pModel == NULL || m_pModel->IsNullBoundBox() == TRUE )		// 스킬에서 쓰는 가상오브젝트때문에 모델이 없는 오브젝트도 생겼다.
+	if( m_pModel == NULL || m_pModel->IsNullBoundBox() == TRUE )		// objects without a model now exist because of virtual objects used by skills.
 		return 0.0f;
 
 	const D3DXMATRIX mWorld = GetMatrixWorld();

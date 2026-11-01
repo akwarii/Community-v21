@@ -354,9 +354,9 @@ bool	FLSpecManager::IsTreasureKey( DWORD dwItemID )
 
 
 /************************************************************************/
-// 일  자 : 2012. 05. 17
-// 작업자 : imParkth
-// 설  명 : ItemID를 이용해 확인 Group를 얻는 함수
+// Date    : 2012. 05. 17
+// Author  : imParkth
+// Description : Function that gets the confirmation Group using ItemID
 /************************************************************************/
 PT_VIS_CHECK_LIST	FLSpecManager::GetVisCheckList( DWORD _dwItemID )
 {
@@ -371,9 +371,9 @@ PT_VIS_CHECK_LIST	FLSpecManager::GetVisCheckList( DWORD _dwItemID )
 }
 
 /************************************************************************/
-// 일  자 : 2012. 05. 17
-// 작업자 : imParkth
-// 설  명 : ItemID를 이용해 Group를 얻는 함수
+// Date    : 2012. 05. 17
+// Author  : imParkth
+// Description : Function that gets the Group using ItemID
 /************************************************************************/
 DWORD	FLSpecManager::GetVisGroupID( DWORD _dwItemID )
 {
@@ -389,9 +389,9 @@ DWORD	FLSpecManager::GetVisGroupID( DWORD _dwItemID )
 
 
 /************************************************************************/
-// 일  자 : 2012. 05. 18
-// 작업자 : imParkth
-// 설  명 : GroupID를 이용해 정보를 얻는 함수
+// Date    : 2012. 05. 18
+// Author  : imParkth
+// Description : Function that gets info using GroupID
 /************************************************************************/
 PT_VIS_GROUP_LIST	FLSpecManager::GetVisGroupInfo( DWORD _dwGroupID )
 {

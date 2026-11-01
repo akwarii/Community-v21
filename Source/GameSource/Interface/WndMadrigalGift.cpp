@@ -3,15 +3,15 @@
 
 #include "WndMadrigalGift.h"
 
-// 18차 때문에 어쩔 수 없이 포함 시킨다.
+// Included because it is unavoidable due to the 18th.
 #include "../Neuz/DPClient.h"
 #include "../CommonDefine/Packet/FLPacketMadrigalGift.h"
 extern CDPClient				g_DPlay;
 
-#define NEXT_INCREASELEVEL		10		//  다음 보상 레벨 (기획 의도 상 무조건 10증가다)
+#define NEXT_INCREASELEVEL		10		//  Next reward level (by design intent, always +10)
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndMadrigalGift::CWndMadrigalGift()
 :	m_pWndButtonGiftBox( NULL )
@@ -36,7 +36,7 @@ CWndMadrigalGift::CWndMadrigalGift()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndMadrigalGift::~CWndMadrigalGift()
 {
@@ -44,8 +44,8 @@ CWndMadrigalGift::~CWndMadrigalGift()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndMadrigalGift::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -64,8 +64,8 @@ BOOL CWndMadrigalGift::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMadrigalGift::OnInitialUpdate() 
@@ -99,8 +99,8 @@ void CWndMadrigalGift::OnInitialUpdate()
 	m_ptRoundGaugeCenter.x = m_rtRoundGauge.left + m_rtRoundGauge.Width() / 2;
 	m_ptRoundGaugeCenter.y = m_rtRoundGauge.top + m_rtRoundGauge.Height() / 2;
 
-	/// +1은 테스트
-	// 정사각형이라는 가정하예 반지름은 그냥 구한다.
+	/// +1 is for testing
+	// Assuming a square, the radius is simply computed.
 	m_wRoundGaugeRadius = (m_rtRoundGauge.Width() / 2) + 1;
 
 	for( BYTE byCount = 0; byCount < eStep_Max; byCount++ )
@@ -120,9 +120,9 @@ void CWndMadrigalGift::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 단계의 선물 박스 텍스쳐 설정하기
-// param	: 단계
-// return	: 색상
+// Set the gift box texture for the current stage
+// param	: stage
+// return	: color
 //---------------------------------------------------------------------------------------------
 void CWndMadrigalGift::SetGiftBoxTexture()
 {
@@ -175,9 +175,9 @@ void CWndMadrigalGift::SetGiftBoxTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 단계의 원 게이지 색상얻기
-// param	: 단계
-// return	: 색상
+// Get the circle gauge color for the current stage
+// param	: stage
+// return	: color
 //---------------------------------------------------------------------------------------------
 DWORD CWndMadrigalGift::GetRoundGaugeColor()
 {
@@ -205,9 +205,9 @@ DWORD CWndMadrigalGift::GetRoundGaugeColor()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리
+// Processing
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndMadrigalGift::Process()
 {
@@ -228,8 +228,8 @@ BOOL CWndMadrigalGift::Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMadrigalGift::OnDraw( C2DRender* p2DRender )
@@ -244,7 +244,7 @@ void CWndMadrigalGift::OnDraw( C2DRender* p2DRender )
 	D3DXVECTOR2		vCenterPos( static_cast<float>(m_ptRoundGaugeCenter.x), static_cast<float>(m_ptRoundGaugeCenter.y) );
 	D3DXVECTOR2		vStandardPos( static_cast<float>(m_ptRoundGaugeCenter.x), static_cast<float>(m_ptRoundGaugeCenter.y - m_wRoundGaugeRadius) );
 
-	float fRadian( D3DXToRadian( 3.6f ) );	// 360의 1%는 3.6 이므로 ( Degree를 Radian으로 변경 )
+	float fRadian( D3DXToRadian( 3.6f ) );	// 1% of 360 is 3.6, so ( convert Degree to Radian )
 
 	for( BYTE byCount = 0; byCount < m_byPointPercent; byCount++ )
 	{
@@ -277,9 +277,9 @@ void CWndMadrigalGift::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 픽킹 공간인가?
-// param	: 마우스 위치
-// return	: 예 / 아니요
+// Is it a picking space?
+// param	: mouse position
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 BOOL CWndMadrigalGift::IsPickupSpace( CPoint point )
 {
@@ -294,9 +294,9 @@ BOOL CWndMadrigalGift::IsPickupSpace( CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 텍스트 얻기
+// Get tooltip text
 // param	: void
-// return	: 문자열 포인터
+// return	: string pointer
 //---------------------------------------------------------------------------------------------
 CEditString CWndMadrigalGift::GetToolTipText()
 {
@@ -377,8 +377,8 @@ CEditString CWndMadrigalGift::GetToolTipText()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 단계의 레벨 보상 툴팁 텍스트 얻기
-// param	: 렌더러
+// Get the level reward tooltip text for the current stage
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 CString CWndMadrigalGift::GetCurrentLevelForCompensationToolTipText()
@@ -405,8 +405,8 @@ CString CWndMadrigalGift::GetCurrentLevelForCompensationToolTipText()
 
 
 //---------------------------------------------------------------------------------------------
-// 다음 단계의 레벨 보상 툴팁 텍스트 얻기
-// param	: 렌더러
+// Get the level reward tooltip text for the next stage
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 CString CWndMadrigalGift::GetNextLevelForCompensationToolTipText()
@@ -432,8 +432,8 @@ CString CWndMadrigalGift::GetNextLevelForCompensationToolTipText()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 툴팁 그리기
-// param	: 렌더러
+// Draw item tooltip
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndMadrigalGift::DrawTooltip( C2DRender* p2DRender  )
@@ -468,8 +468,8 @@ bool CWndMadrigalGift::DrawTooltip( C2DRender* p2DRender  )
 
 
 //---------------------------------------------------------------------------------------------
-// 원 모양의 화살표 배경 그리기
-// param	: 렌더러
+// Draw the circular arrow background
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndMadrigalGift::DrawRoundArrow( C2DRender* p2DRender  )
@@ -488,16 +488,16 @@ bool CWndMadrigalGift::DrawRoundArrow( C2DRender* p2DRender  )
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Event handling when a command arrives
+// param	: window ID, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndMadrigalGift::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	if( WIDC_BUTTON1 == nID )			// 선물버튼 
+	if( WIDC_BUTTON1 == nID )			// Gift button
 	{
-		if( false == m_bSendPacket &&	// 패킷을 보내지 않았고
-			IsGiftBoxEnable() )			// 박스 버튼이 활성화 되어 있디마녀
+		if( false == m_bSendPacket &&	// The packet has not been sent, and
+			IsGiftBoxEnable() )			// the box button is active, then
 		{
 			FLPacketMadrigalGiftItemReceiveReq kPacket;
 			g_DPlay.SendPacket( &kPacket );
@@ -511,8 +511,8 @@ BOOL CWndMadrigalGift::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 
 
 //---------------------------------------------------------------------------------------------
-// 선물 상자 버튼 활성화 / 비 활성화
-// param	: 활성 / 비 활성
+// Enable / disable the gift box button
+// param	: enable / disable
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMadrigalGift::SetGiftBoxButtonEnable( bool bEnable )
@@ -523,9 +523,9 @@ void CWndMadrigalGift::SetGiftBoxButtonEnable( bool bEnable )
 
 
 //---------------------------------------------------------------------------------------------
-// 선물 상자 버튼이 활성화 되어 있나? 
+// Is the gift box button enabled?
 // param	: void
-// return	: 활성 / 비 활성
+// return	: enabled / disabled
 //---------------------------------------------------------------------------------------------
 bool CWndMadrigalGift::IsGiftBoxEnable()
 {

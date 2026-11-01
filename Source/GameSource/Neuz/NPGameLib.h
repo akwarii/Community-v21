@@ -387,12 +387,12 @@ class CNPDword {
 public:
 	CNPDword(DWORD dwOption) : m_dwData(0)
 	{
-		// 옵션 설정 기능 추가 (0 디폴트)
+		// Added option setting feature (0 default)
 		m_bFlag = RegisterToMgr(this, dwOption);
 	}
 	CNPDword() : m_dwData(0)
 	{
-		// 따로 옵션 설정이 없다면 100이 기본
+		// 100 is the default if there is no separate option setting
 		m_bFlag = RegisterToMgr(this, 100);
 	}
 

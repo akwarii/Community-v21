@@ -61,7 +61,7 @@ void CWndCommand::OnInitialUpdate()
 	while( m_textCmdFunc[ nCount ].m_pFunc )
 	{
 		TextCmdFunc* pTextCmdFunc = &m_textCmdFunc[nCount];
-		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )			// 한국이외에서는 사용제한 
+		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )			// Use restricted outside Korea 
 		{
 			if( memcmp( pTextCmdFunc->m_pCommand, "open", 4 ) == 0 )
 				break;
@@ -102,7 +102,7 @@ void CWndCommand::OnInitialUpdate()
 	m_pWndEdit->SetFocus();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCommand::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
@@ -116,7 +116,7 @@ BOOL CWndCommand::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	return TRUE;
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndCommand::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

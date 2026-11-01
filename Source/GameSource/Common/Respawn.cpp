@@ -261,7 +261,7 @@ int CRespawner::Add( CRespawnInfo & ri, int nType )
 	return m_vRespawnInfo[nType].size() - 1;
 }
 
-// 실제 삭제 
+// Actual deletion 
 BOOL CRespawner::DoRemove( int nRespawnNo, int nType )
 {
 	if( nRespawnNo < 0 )	
@@ -292,7 +292,7 @@ BOOL CRespawner::DoRemove( int nRespawnNo, int nType )
 	}
 	return bResult;
 }
-// 여기서는 Remove 상태만 세팅 
+// Here only the Remove state is set 
 BOOL CRespawner::Remove( int nRespawnNo, int nType )
 {
 	if( nRespawnNo < 0 )	
@@ -401,14 +401,14 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 	for( int nType = 0; nType < 3; nType++ )
 	{
 		int nSize	= m_vRespawnInfo[nType].size();
-		for( int i = 0; i < nSize; i++ )			// 04.10.11 - 480개 정도 이다.
+		for( int i = 0; i < nSize; i++ )			// 04.10.11 - about 480.
 		{
 			pi	= &m_vRespawnInfo[nType][i];
 
 			if( pi->m_dwIndex == 0 )
 				continue;
 
-			// 삭제 명령이 내려졌고, 리스폰된 오브젝트가 없다면?
+			// If a delete command was issued and there are no respawned objects?
 			if( pi->m_bRemove )
 			{
 				if( pi->m_cb == 0 )
@@ -446,36 +446,36 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 					continue;
 			}
 
-			pi->m_cbTime--;									// 리스폰 타이머 시간 감소 
-			if( pi->m_cbTime < 0 )							// 0 이면 리스폰 시작
+			pi->m_cbTime--;									// Decrease respawn timer 
+			if( pi->m_cbTime < 0 )							// Start respawn if 0
 			{
 				short nTime = (short)( ( pi->m_uTime * xRandom( 50, 150 ) ) / 100 );
 			#ifdef __S1108_BACK_END_SYSTEM
 				cb = 0;
 				if( pi->m_nGMIndex != 0 )
 				{
-					pi->m_cbTime = nTime;					// 타이머 reset	
+					pi->m_cbTime = nTime;					// Reset timer	
 					if( pi->m_nMaxcb - pi->m_cb > 0 )
-						cb	= (short)( pi->m_nMaxcb - pi->m_cb );		// cb = 죽은 갯수
+						cb	= (short)( pi->m_nMaxcb - pi->m_cb );		// cb = dead count
 				}
 				else
 				{
 					if( pWorld->GetID() == WI_WORLD_MADRIGAL )
 					{
-						pi->m_cbTime = (short)(nTime * prj.m_fMonsterRebirthRate);			// 타이머 reset
+						pi->m_cbTime = (short)(nTime * prj.m_fMonsterRebirthRate);			// Reset timer
 						if( (pi->m_nMaxcb * prj.m_fMonsterRespawnRate) - pi->m_cb > 0 )
-							cb	= (short)( (pi->m_nMaxcb * prj.m_fMonsterRespawnRate) - pi->m_cb );	// cb = 죽은 갯수
+							cb	= (short)( (pi->m_nMaxcb * prj.m_fMonsterRespawnRate) - pi->m_cb );	// cb = dead count
 					}
 					else
 					{
-						pi->m_cbTime = nTime;							// 타이머 reset
+						pi->m_cbTime = nTime;							// Reset timer
 						if( pi->m_nMaxcb - pi->m_cb > 0 )
-							cb	= (short)( pi->m_nMaxcb - pi->m_cb );				// cb = 죽은 갯수
+							cb	= (short)( pi->m_nMaxcb - pi->m_cb );				// cb = dead count
 					}
 				}
 			#else // __S1108_BACK_END_SYSTEM
-				pi->m_cbTime = nTime;				// 타이머 reset
-				cb = pi->m_cb;						// cb = 죽은 갯수
+				pi->m_cbTime = nTime;				// Reset timer
+				cb = pi->m_cb;						// cb = dead count
 			#endif // __S1108_BACK_END_SYSTEM
 				
 				if( pi->m_bHalf )
@@ -550,7 +550,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 					}
 					else if( pi->m_dwType == OT_MOVER )
 					{
-						((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // 몬스터 생성시 기본 페냐를 설정
+						((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // Set the base Penya when creating a monster
 					}
 
 					pObj->m_dwAIInterfaceState = pi->m_dwAiState;
@@ -558,8 +558,8 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 					pObj->m_bPatrolCycle       = pi->m_bPatrolCycle;
 
 					//_SUN_RESPWANINFO_VER8
-					if( pi->m_dwIndex != 0 ) // 구역정보를 쓴다면
-						pObj->m_dwAIInterface = pi->m_dwAI;  //구역 AI로 설정 
+					if( pi->m_dwIndex != 0 ) // If area info is used
+						pObj->m_dwAIInterface = pi->m_dwAI;  //Set as area AI 
 						
 					if( ( pObj->m_dwAIInterfaceState == 9 || pObj->m_dwAIInterfaceState == 8 ) && pi->m_nMaxcb == 1 )
 						pObj->SetAngle( pi->m_fAngle );					
@@ -569,7 +569,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 #else	// __RES0807
 					nRetry	= 0;
 lbl_retry:
-					pi->GetPos( v ); // v에 랜덤 좌표를 얻는다.
+					pi->GetPos( v ); // Get a random coordinate into v.
 					nAttr	= pWorld->GetHeightAttribute( v.x, v.z );
 
 					if( nAttr == -1 || nAttr == HATTR_NOMOVE || nAttr == nCheckAttr ) 
@@ -609,7 +609,7 @@ lbl_retry:
 					}
 					else
 					{
-						v.y = pi->m_fY + 1.0f;	// 약간 더해주자. 안그러면 뚫고 들어갈 수 있음 
+						v.y = pi->m_fY + 1.0f;	// Add a little. Otherwise it may clip through 
 						v.y	= pWorld->GetUnderHeight( v );
 					}
 
@@ -617,13 +617,13 @@ lbl_retry:
 					( (CCtrl*)pObj )->SetRespawn( pi->m_nGMIndex, static_cast< BYTE >( nType ) );
 					#ifdef __S1108_BACK_END_SYSTEM
 						int nMaxAttckNum = 0;
-						if( nType == RESPAWNTYPE_BACKEND )	// 운영자가 설정을 해놓은것은 적용을 안시킴(선공갯수를 적용시킬수 없음)
+						if( nType == RESPAWNTYPE_BACKEND )	// Settings made by the operator are not applied (aggressive count cannot be applied)
 						{
 							nMaxAttckNum = int( float( pi->m_nMaxcb * prj.m_fMonsterRespawnRate ) * float((float)pi->m_nMaxAttackNum / 100.0f) );
 						}
 						else
 						{
-							if( pi->m_nMaxAttackNum == 1 && pi->m_nMaxcb == 1 ) // 거대 몬스터? 몬스터 마리수가 1명이고 선공 몬스터시 무조건 선공 몬스터 임
+							if( pi->m_nMaxAttackNum == 1 && pi->m_nMaxcb == 1 ) // Giant monster? If the monster count is 1 and it is an aggressive monster, it is always aggressive
 							{
 								nMaxAttckNum = pi->m_nActiveAttackNum + 1;
 							}
@@ -643,14 +643,14 @@ lbl_retry:
 						if( pObj->GetType() == OT_MOVER && ( pi->m_nActiveAttackNum < nMaxAttckNum ) )
 						{
 							InterlockedIncrement( &pi->m_nActiveAttackNum );
-							if( pMoverProp->dwLevel >= 7 )	// 레벨이 7 이상인것만 선공으로 리스폰됨.
+							if( pMoverProp->dwLevel >= 7 )	// Only level 7 or higher respawn as aggressive.
 								((CMover*)pObj)->m_bActiveAttack	= TRUE;
 						}
 					#else // __S1108_BACK_END_SYSTEM
 						if( pObj->GetType() == OT_MOVER && pi->m_nActiveAttackNum > 0 )
 						{
 							InterlockedDecrement( &pi->m_nActiveAttackNum );
-							if( pMoverProp->dwLevel >= 7 )	// 레벨이 7 이상인것만 선공으로 리스폰됨.
+							if( pMoverProp->dwLevel >= 7 )	// Only level 7 or higher respawn as aggressive.
 								((CMover*)pObj)->m_bActiveAttack	= TRUE;
 						}
 					#endif // __S1108_BACK_END_SYSTEM

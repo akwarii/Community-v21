@@ -10,18 +10,18 @@
 #endif
 
 
-#define		__SERVER				// 클라이언트 전용코드를 빌드하지 않기 위한 define
+#define		__SERVER				// define to avoid building client-only code
 
-// 네트워크 설정
+// Network settings
 #define		__NETWORK_DOS
 
 
 
-#if	  defined(__INTERNALSERVER)		// 내부 사무실 테스트서버
+#if	  defined(__INTERNALSERVER)		// Internal office test server
 
 
-#elif defined(__MAINSERVER)			// 외부 본섭
+#elif defined(__MAINSERVER)			// External live server
 
-#endif	// end - 서버종류별 define 
+#endif	// end - define per server type 
 
 #endif	// __VERSION_COMMON_H__

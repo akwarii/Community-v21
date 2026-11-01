@@ -3,10 +3,10 @@
 #include "WndGuildWarGiveUp.h"
 
 /****************************************************
-  WndId : APP_GUILD_WARGIVEUP - 항복창
+  WndId : APP_GUILD_WARGIVEUP - Surrender window
   CtrlId : WIDC_YES - Button
   CtrlId : WIDC_NO - Button
-  CtrlId : WIDC_STATIC1 - 길드전에서 항복을 하겠습니까?
+  CtrlId : WIDC_STATIC1 - Surrender in the guild war?
 ****************************************************/
 
 CWndGuildWarGiveUp::CWndGuildWarGiveUp() 
@@ -21,24 +21,24 @@ void CWndGuildWarGiveUp::OnDraw( C2DRender* p2DRender )
 void CWndGuildWarGiveUp::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildWarGiveUp::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_WARGIVEUP, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuildWarGiveUp::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -66,7 +66,7 @@ BOOL CWndGuildWarGiveUp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 	switch( nID )
 	{
 	case WIDC_YES:
-		// 항복했다는걸 서버로 보냄.
+		// Send the surrender to the server.
 		if( g_pPlayer )
 			g_DPlay.SendSurrender( g_pPlayer->m_idPlayer );
 		Destroy();

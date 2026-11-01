@@ -6,7 +6,7 @@
 #include "FLBehaviorFunction.h"
 
 
-// 이동만 새로 작성.
+// Only movement is newly written.
 class FLPartyAggroSubMonsterFSM : public FLAggroNormalFSM
 {
 public:

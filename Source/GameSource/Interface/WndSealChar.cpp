@@ -19,7 +19,7 @@ void CWndSealChar::OnDraw( C2DRender* p2DRender )
 void CWndSealChar::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
@@ -27,11 +27,11 @@ void CWndSealChar::OnInitialUpdate()
 	CString strTemp;
 
 
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_TEXT01) ) ); // 메시지 바꾸려면 이걸 바꾸시오
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_TEXT01) ) ); // Change this to change the message
 	
 	pWndText->SetString( strTemp );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -44,10 +44,10 @@ void CWndSealChar::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSealChar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
@@ -72,10 +72,10 @@ BOOL CWndSealChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	BOOL bResult = FALSE;
 	if( nID == WIDC_OK ) 
 	{
-		g_DPlay.SendSealChar(  );		// 케릭봉인신청
+		g_DPlay.SendSealChar(  );		// Character seal request
 		bResult = TRUE;
 	}
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -137,10 +137,10 @@ void CWndSealCharSelect::OnInitialUpdate()
 } 
 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSealCharSelect::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SELECT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
@@ -190,11 +190,11 @@ BOOL CWndSealCharSelect::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			else if(i == 1)
 				pWndCWndSealCharSend->SetData(m_idSrc2,m_szSrc2);
 
-	//		g_DPlay.SendSealChar(  );		// 케릭봉인신청
+	//		g_DPlay.SendSealChar(  );		// Character seal request
 			bResult = TRUE;
 		}
 	}
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -235,18 +235,18 @@ void CWndSealCharSend::OnDraw( C2DRender* p2DRender )
 void CWndSealCharSend::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SEND_TEXT01) ), m_szSrc1); // 메시지 바꾸려면 이걸 바꾸시오
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SEND_TEXT01) ), m_szSrc1); // Change this to change the message
 	pWndText->SetString( strTemp );
 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -259,10 +259,10 @@ void CWndSealCharSend::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSealCharSend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SEND, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
@@ -288,12 +288,12 @@ BOOL CWndSealCharSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	if( nID == WIDC_YES ) 
 	{
 
-		g_DPlay.SendSealCharConm( m_idSrc1 );		// 케릭봉인신청
+		g_DPlay.SendSealCharConm( m_idSrc1 );		// Character seal request
 		bResult = TRUE;
-//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//서버로부터 접속이 해제되었습니다.		  
+//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//Disconnected from the server.		  
 
 	}
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -308,7 +308,7 @@ void CWndSealCharSend::SetData( u_long uPlayerID1, char* szName1 )
 
 	CString strTemp;
 
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SEND_TEXT01) ), m_szSrc1); // 메시지 바꾸려면 이걸 바꾸시오
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SEND_TEXT01) ), m_szSrc1); // Change this to change the message
 	pWndText->SetString( strTemp );
 
 }
@@ -329,19 +329,19 @@ void CWndSealCharSet::OnDraw( C2DRender* p2DRender )
 void CWndSealCharSet::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SET_TEXT01) ), m_szSrc1); // 메시지 바꾸려면 이걸 바꾸시오
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SET_TEXT01) ), m_szSrc1); // Change this to change the message
 	pWndText->SetString( strTemp );
 
 	m_dwData	= 0;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -354,10 +354,10 @@ void CWndSealCharSet::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSealCharSet::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SET, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
@@ -384,10 +384,10 @@ BOOL CWndSealCharSet::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		g_DPlay.SendSealCharSet(m_dwData);
 	
-//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//서버로부터 접속이 해제되었습니다.		
+//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//Disconnected from the server.		
 
 	}
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 

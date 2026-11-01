@@ -114,7 +114,7 @@ void	CActionMover::Init( void )
 	m_objidHit		= NULL_ID;
 	m_fTurnAngle	= 0.0f;
 	m_fAccPower		= 0;
-	m_fSpeed		= 0;		// 이것은 뛸때 this의 스피드를 말한다.  공중에선 적용되지 않음. 몬스터도 기본 뛰는게 된다,.
+	m_fSpeed		= 0;		// This is this's speed when running. Not applied in the air. Monsters also run by default.
 	m_vDelta.x		= m_vDelta.y = m_vDelta.z = 0;
 	m_vDeltaE.x		= m_vDeltaE.y = m_vDeltaE.z = 0;
 	m_nMotionEx		= -1;
@@ -122,7 +122,7 @@ void	CActionMover::Init( void )
 	m_bMove			= 0;
 	m_nCastingTime	= 0;
 
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession System	Neuz, World, Trans
 	m_dwCastingEndTick	= 0;
 	m_nCastingTick	= 0;
 	m_nCastingSKillID = 0;
@@ -169,13 +169,13 @@ BOOL	CActionMover::ProcessCollision( D3DXVECTOR3 *vPos )
 		f	= ProcessCollisionFly( vPos );
 	else
 		f	= ProcessCollisionGround( vPos );
-	m_vPosLast = *vPos;		// 마지막 좌표값을 받아둠
+	m_vPosLast = *vPos;		// Store the last coordinate values
 
 	return( f );
 }
 
 //
-// ProcessAction()처리전 한번 들르는 곳, ProcessAction()이 네번 돌더라도 이곳은 한번만 들른다
+// A place visited once before ProcessAction() processing; even if ProcessAction() runs four times, this is visited only once
 //
 void	CActionMover :: ProcessPreAction( void )
 {
@@ -183,8 +183,8 @@ void	CActionMover :: ProcessPreAction( void )
 }
 
 //
-//		무버 액션 처리
-//		현재 지정된 동작상태에 따라 적절한 모션을 플레이 해줌
+//		Mover action processing
+//		Plays the appropriate motion according to the currently designated motion state
 //	vPos : pMover->m_vPos.  
 //
 int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
@@ -196,10 +196,10 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 //	m_vDelta.x	= m_vDelta.z = m_vDelta.y	= 0.0f;		
 	
 	BOOL bFly = FALSE;
-	if( pMover->IsFlyingNPC() )		// 비행형 무버인가.
+	if( pMover->IsFlyingNPC() )		// Is it a flying-type mover.
 		bFly = TRUE;
 
-	// 아무것도 아닌상태
+	// Nothing state
 	if( GetState() == 0 ) 
 	{
 		SendActMsg( OBJMSG_STAND );
@@ -215,9 +215,9 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 	{
 		float fSpeed = pMover->GetSpeed( m_fSpeed );
 
-		//--------- 상태 처리 ----------------------------
-		// 기본적으로 여러가지 상태가 섞일 수 있다.
-		// 대기상태와 / 이동중상태를 처리
+		//--------- State processing ----------------------------
+		// Basically, several states can be mixed.
+		// Handle idle state / moving state
 		if( GetState() & OBJSTA_MOVE_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_MOVE_ALL, fSpeed );
@@ -255,21 +255,21 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 	}
 
 	m_bMove = 1;
-	if( m_vDelta.x == 0 && m_vDelta.z == 0 )	// x,z좌표 이동이 없다. 움직이지 않았음
+	if( m_vDelta.x == 0 && m_vDelta.z == 0 )	// No x,z coordinate movement. Did not move
 		if( m_vDeltaE.x == 0 && m_vDeltaE.y == 0 && m_vDeltaE.z == 0 )
 			m_bMove = 0;
 	
-	if( m_vDelta.y != 0 || m_bMove )			// delta x, y, z값에 변경이 있었다면 "서있다" 해제
+	if( m_vDelta.y != 0 || m_bMove )			// If delta x, y, z values changed, release "standing"
 		m_bGround = 0;	
 	else if( fabs(vPos->y - m_vPosLast.y) > 0.001f )
 		m_bGround = 0;
 	
 	if( IsFly() == FALSE )	
 	{
-		// 지상모드 - 중력벡터 더함
-		if( !bFly && GetDmgState() != OBJSTA_DISAPPEAR )		// 죽어 사라져가는 중엔 중력처리 안함
+		// Ground mode - add gravity vector
+		if( !bFly && GetDmgState() != OBJSTA_DISAPPEAR )		// No gravity processing while dying and fading away
 		{
-			if( m_bGround != 1 )		// 땅에 서있는 경우가 아닐때만, 중력 처리
+			if( m_bGround != 1 )		// Gravity is processed only when not standing on the ground
 			{
 				m_vDelta.y -= 0.005f;
 				if( m_vDelta.y < -0.50f )		
@@ -286,7 +286,7 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 #ifdef __CLIENT
 	if( m_vDeltaE.x >= 0.025f || m_vDeltaE.z >= 0.025f ) 
 	{
-		if( m_bGround )		// 땅에서 미끄러질때 먼지.
+		if( m_bGround )		// Dust when sliding on the ground.
 		{
 			if( g_nProcessCnt & 1 )
 				CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1005, XI_NAT_DUST_RUN ), pMover->GetPos() );
@@ -294,18 +294,18 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 	}
 #endif
 	
-	m_vDelta += m_vDeltaE;		// 외부힘을 더함.
+	m_vDelta += m_vDeltaE;		// Add external force.
 	m_vDeltaAccu += m_vDelta;
 
 	if( (GetState() & OBJSTA_DMG_FLY) == 0 )
 	{
-	//sun: 11, 충돌 문제 수정
+	//sun: 11, collision issue fix
 		if(D3DXVec3LengthSq(&m_vDeltaE) < 0.01f) 
 		{
 			m_vDeltaE.x = 0.0f; m_vDeltaE.y = 0.0f; m_vDeltaE.z = 0.0f;
 		}
 	
-		m_vDeltaE *= 0.9f;			// 외부힘은 마찰때문에 계속 감소.
+		m_vDeltaE *= 0.9f;			// External force keeps decreasing due to friction.
 	}
 
 	m_nCount++;
@@ -340,8 +340,8 @@ void CActionMover::ProcessState( DWORD dwState, float fSpeed )
 
 
 //
-// XZ평면 각도와 Y(높이쪽)각도 그리고 힘을 넘겨받아 벡터를 생성
-// 6시방향 0도 시계반대로 돌아가며 3시방향이 90도
+// Receives the XZ plane angle, Y (height) angle and force, and creates a vector
+// 6 o'clock direction is 0 degrees, goes counterclockwise, 3 o'clock is 90 degrees
 void	CActionMover::DoDamageFly( float fAngleXZ, float fAngleY, float fPower )
 {
 	float fTheta = D3DXToRadian( fAngleXZ );
@@ -352,10 +352,10 @@ void	CActionMover::DoDamageFly( float fAngleXZ, float fAngleY, float fPower )
 	m_vDeltaE.z += -cosf( fTheta ) * fDist;
 }
 
-int	CActionMover::SendDamageForce( DWORD dwAtkFlags, OBJID idSender, int nParam, BOOL bTarget )	// 강공격
+int	CActionMover::SendDamageForce( DWORD dwAtkFlags, OBJID idSender, int nParam, BOOL bTarget )	// Strong attack
 {
-//sun: 10, 메테오니커 AI 수정
-	// 준보스 몬스터는 강공 면역
+//sun: 10, Meteonyker AI fix
+	// Semi-boss monsters are immune to strong attacks
 	if( m_pMover->IsRank( RANK_MIDBOSS ) )
 		return SendActMsg( OBJMSG_DAMAGE, dwAtkFlags, idSender, nParam, bTarget );
 	return SendActMsg( OBJMSG_DAMAGE_FORCE, dwAtkFlags, idSender, nParam, bTarget );

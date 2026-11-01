@@ -4,7 +4,7 @@
 #include "WndInventoryItem.h"
 #include "WndVendor.h"
 
-/// 맵이동전에 열려있는 인벤토리 윈도우 다 닫고 시작하자 응 알갔지? 아마 코딩되어 있을거 같긴 하다만...
+/// Let's close all open inventory windows before a map move, got it? It's probably already coded, though...
 
 namespace WndInventoryItem
 {
@@ -17,7 +17,7 @@ using namespace WndInventoryItem;
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndInventoryItem::CWndInventoryItem()
 :	m_eCurrentItemType( eItemType_Normal )
@@ -33,7 +33,7 @@ CWndInventoryItem::CWndInventoryItem()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndInventoryItem::~CWndInventoryItem()
 {
@@ -42,8 +42,8 @@ CWndInventoryItem::~CWndInventoryItem()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -56,8 +56,8 @@ BOOL CWndInventoryItem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 컨트롤 영역 얻어오기
-// param	: 없음
+// Get the window control area
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 CRect CWndInventoryItem::GetWndCtrlRect( DWORD dwWndId )
@@ -72,8 +72,8 @@ CRect CWndInventoryItem::GetWndCtrlRect( DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnInitialUpdate() 
@@ -100,8 +100,8 @@ void CWndInventoryItem::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 사각형 영역을 계산한다.
-// param	: 없음
+// Calculates the item rectangle area.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::CalculationItemRect()
@@ -138,8 +138,8 @@ void CWndInventoryItem::CalculationItemRect()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 아이템 타입에 따라 버튼을 설정한다.
-// param	: 없음
+// Sets the buttons according to the current item type.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::SetSelectedButtonFromItemType()
@@ -157,8 +157,8 @@ void CWndInventoryItem::SetSelectedButtonFromItemType()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 아이템 슬롯 번호에 따라 버튼을 설정한다.
-// param	: 없음
+// Sets the buttons according to the current item slot number.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::SetSelectedButtonFromItemSlot()
@@ -175,11 +175,11 @@ void CWndInventoryItem::SetSelectedButtonFromItemSlot()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트를 갱신한다 ( 일반 )
+// Refreshes the item list ( general )
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 아이템은 현재 일차원 배열에 생성되어있다... 젠장.. 그래서 맞는 배열의 인덱스 접근하여
-//			  아이템을 가져와서 넣어야 한다.
+// return	: success / failure
+// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+//			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Normal()
 {
@@ -206,11 +206,11 @@ bool CWndInventoryItem::UpdateItemList_Normal()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트를 갱신한다 ( 펫 )
+// Refreshes the item list ( pet )
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 아이템은 현재 일차원 배열에 생성되어있다... 젠장.. 그래서 맞는 배열의 인덱스 접근하여
-//			  아이템을 가져와서 넣어야 한다.
+// return	: success / failure
+// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+//			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Pet()
 {
@@ -237,11 +237,11 @@ bool CWndInventoryItem::UpdateItemList_Pet()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트를 갱신한다 ( 코스튬 )
+// Refreshes the item list ( costume )
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 아이템은 현재 일차원 배열에 생성되어있다... 젠장.. 그래서 맞는 배열의 인덱스 접근하여
-//			  아이템을 가져와서 넣어야 한다.
+// return	: success / failure
+// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+//			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Costume()
 {
@@ -268,11 +268,11 @@ bool CWndInventoryItem::UpdateItemList_Costume()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트를 갱신한다 ( 퀘스트 )
+// Refreshes the item list ( quest )
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 아이템은 현재 일차원 배열에 생성되어있다... 젠장.. 그래서 맞는 배열의 인덱스 접근하여
-//			  아이템을 가져와서 넣어야 한다.
+// return	: success / failure
+// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+//			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Quest()
 {
@@ -299,10 +299,10 @@ bool CWndInventoryItem::UpdateItemList_Quest()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트를 초기화 한다.
+// Initializes the item list.
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 아이템 영역은 바뀌지 않으므로 아이템 포인터만 초기화 시킨다.
+// return	: success / failure
+// Description		: The item area does not change, so only the item pointers are initialized.
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::ClearItemList()
 {
@@ -312,9 +312,9 @@ void CWndInventoryItem::ClearItemList()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리
+// Processing
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::Process()
 {
@@ -332,8 +332,8 @@ BOOL CWndInventoryItem::Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Event handling when a command arrives
+// param	: window ID, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -343,8 +343,8 @@ BOOL CWndInventoryItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
  
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passed from a child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
@@ -395,8 +395,8 @@ BOOL CWndInventoryItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 아이콘 그리기
-// param	: 렌더러
+// Draw item icon
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::DrawItemIcon( C2DRender* const p2DRender )
@@ -453,8 +453,8 @@ bool CWndInventoryItem::DrawItemIcon( C2DRender* const p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnDraw( C2DRender* p2DRender )
@@ -467,8 +467,8 @@ void CWndInventoryItem::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 마우스가 윈도우 위에 올라갔을 때 
-// param	: 마우스 위치
+// When the mouse hovers over the window
+// param	: mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnMouseWndSurface(  CPoint point  )
@@ -501,8 +501,8 @@ void CWndInventoryItem::OnMouseWndSurface(  CPoint point  )
 }
 
 //---------------------------------------------------------------------------------------------
-// 마우스 왼쪽 버튼 눌렀을 때
-// param	: 플레그, 마우스 위치
+// When the left mouse button is pressed
+// param	: flags, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnLButtonDown( UINT nFlags, CPoint point )
@@ -511,8 +511,8 @@ void CWndInventoryItem::OnLButtonDown( UINT nFlags, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 마우스 왼쪽 버튼 더블 클릭 했을 때 ( 아이템 장착 )
-// param	: 플레그, 마우스 위치
+// When the left mouse button is double-clicked ( equip item )
+// param	: flags, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnLButtonDblClk( UINT nFlags, CPoint point )
@@ -521,8 +521,8 @@ void CWndInventoryItem::OnLButtonDblClk( UINT nFlags, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템을 집는다.
-// param	: 플레그, 마우스 위치
+// Pick up the item.
+// param	: flags, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::PickItem( const CPoint point )
@@ -547,9 +547,9 @@ void CWndInventoryItem::PickItem( const CPoint point )
 			if( FALSE == IsUsableItem( pItemElem ) )
 				return ;
 			
-			///& m_useDieFlag 이거 뭐꼬? 아이템 락과 관련되어 있다는데 아이템을 사용할 수 있는 상황을 체크 하는거 같다.
-			/// !pWndInventory->m_bRemoveJewel 이건 또 뭐꼬....
-			/// if( ((pItemElem != NULL && m_useDieFlag) || IsUsableItem( pItemElem )) && !pWndInventory->m_bRemoveJewel) ( 원래코드 )
+			///& What is this m_useDieFlag? Supposedly related to item lock; it seems to check situations where an item can be used.
+			/// What is this !pWndInventory->m_bRemoveJewel now....
+			/// if( ((pItemElem != NULL && m_useDieFlag) || IsUsableItem( pItemElem )) && !pWndInventory->m_bRemoveJewel) ( original code )
 
 			m_GlobalShortcut.Empty();
 			m_GlobalShortcut.m_pFromWnd   = this;
@@ -568,8 +568,8 @@ void CWndInventoryItem::PickItem( const CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 마우스 움직였을 때
-// param	: 플레그, 마우스 위치
+// When the mouse moves
+// param	: flags, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::OnMouseMove( UINT nFlags, CPoint point )
@@ -579,9 +579,9 @@ void CWndInventoryItem::OnMouseMove( UINT nFlags, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 유효한 단축 아이콘 정보인가 ?
-// param	: 선택 아이템 정보
-// return	: 예 / 아니요
+// Is it valid shortcut icon info?
+// param	: selected item info
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 {
@@ -590,7 +590,7 @@ bool CWndInventoryItem::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 	if( SHORTCUT_ITEM != pShortcut->m_dwShortcut )
 		return false;
 
-	if( ITYPE_ITEM != pShortcut->m_dwType )	/// 카드 , 펫 , 큐브 일 수도 있지 않냐?
+	if( ITYPE_ITEM != pShortcut->m_dwType )	/// Couldn't it also be a card, a pet, or a cube?
 		return false;
 
 	if( NULL == pShortcut->m_pFromWnd )
@@ -605,13 +605,13 @@ bool CWndInventoryItem::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이콘 올려놨을 때
-// param	: 선택 아이템 정보, 마우스 위치
+// When an icon is dropped on it
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	/// 거래중 또는 은행 거래 중 이럴때 막아야 하나 생각해 보자
+	/// Let's think about whether to block this during a trade or bank transaction
 
 	if( false == IsValidShortCutInfo( pShortcut ) )
 		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[윈도우 인벤토리(아이템)] 선택 한 아이템 정보가 유효하지 않습니다.") );
@@ -629,8 +629,8 @@ BOOL CWndInventoryItem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 아이템 인벤토리로 부터 왔을 때 [자기 자신])
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the item inventory [itself] )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromInventoryItem( const SHORTCUT* const pShortcut, const CPoint point )
@@ -642,7 +642,7 @@ bool CWndInventoryItem::ProcessItemMove_FromInventoryItem( const SHORTCUT* const
 	if( APP_INVENTORY_ITEM != pWndFrame->GetWndId() )
 		return false;
 
-	/// 돈인지 아닌지 판단해서 처리해야 하지 않을까?
+	/// Shouldn't we judge whether it is money or not and handle it accordingly?
 
 	for( UINT nCount = 0; nCount < m_vecItemInfo.size(); nCount++ )
 	{
@@ -671,8 +671,8 @@ bool CWndInventoryItem::ProcessItemMove_FromInventoryItem( const SHORTCUT* const
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 개인 은행으로 부터 왔을 때 )
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the personal bank )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const pShortcut, const CPoint point )
@@ -691,7 +691,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 
 	DWORD dwItemElem( pShortcut->m_dwData );
 	FLItemElem* pItemElem = (FLItemElem*)(dwItemElem );
-	if( pItemElem )	// 아이템 
+	if( pItemElem )	// Item
 	{
 		if( pItemElem->m_nItemNum > 1 )
 		{
@@ -706,7 +706,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 		return true;
 	
 	}
-	else // 돈
+	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
@@ -720,8 +720,8 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 길드 은행으로 부터 왔을 때 )
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the guild bank )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pShortcut, const CPoint point )
@@ -743,7 +743,7 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 
 	DWORD dwItemElem( pShortcut->m_dwData );
 	FLItemElem* pItemElem = (FLItemElem*)(dwItemElem );
-	if( pItemElem )	// 아이템 
+	if( pItemElem )	// Item
 	{
 		if( pItemElem->m_nItemNum > 1 )
 		{
@@ -758,7 +758,7 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 		return true;
 	
 	}
-	else // 돈
+	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
@@ -772,8 +772,8 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 우편으로 부터 왔을 때 )
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the mail )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromPost( const SHORTCUT* const pShortcut, const CPoint point )
@@ -798,8 +798,8 @@ bool CWndInventoryItem::ProcessItemMove_FromPost( const SHORTCUT* const pShortcu
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 휴대가방으로 부터 왔을 때 )
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the portable bag )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pShortcut, const CPoint point )
@@ -855,8 +855,8 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 이동 처리 ( 개인상점으로 부터 왔을 때 )
-// param	: 선택 아이템 정보, 마우스 위치
+// Item move handling ( when it came from the personal shop )
+// param	: selected item info, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::ProcessItemMove_FromVendor( const SHORTCUT* const pShortcut, const CPoint point )

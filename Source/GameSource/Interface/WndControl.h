@@ -24,7 +24,7 @@ class C2DRender;
 #define WNM_SETFOCUS            4 
 #define WNM_KILLFOCUS           5
 #define WNM_CLICKED             6   
-#define WNM_ONITEM				7		//added by gmpbigsun( 20110907 ) : 커서가 아이템위에 위치함.
+#define WNM_ONITEM				7		//added by gmpbigsun( 20110907 ) : Cursor is positioned over an item.
 ///////
 #define WNM_ITEMCHANGING        10
 #define WNM_ITEMCHANGED         11
@@ -59,7 +59,7 @@ class C2DRender;
 //HDN_TRACK
 
 /**
- 윈도 매시지 박스에서 사용하는 버튼 종류 
+ Button types used in the window message box 
  MB_OK                 
  MB_OKCANCEL           
  MB_ABORTRETRYIGNORE   
@@ -67,7 +67,7 @@ class C2DRender;
  MB_YESNO              
  MB_RETRYCANCEL        
 **/
-// 이것은 추가된 것
+// This was added
 #define MB_CANCEL           0x00000006L
 
 //////////////////////////////////////////////////////////////////////////////
@@ -90,7 +90,7 @@ public:
 	int GetOffsetMax() {return m_nMaxOffset;}
 	void SetTextSpeed(int nSpeed){m_nTextSpeed = nSpeed;}
 	void SetOffset(int nOffset) {m_nOffsetX = nOffset;}
-	//by gmpbigsun(20110624): x축으로 이동하는 효과
+	//by gmpbigsun(20110624): Effect of moving along the x axis
 private:
 	int m_nOffsetX;
 	int m_nMaxOffset;

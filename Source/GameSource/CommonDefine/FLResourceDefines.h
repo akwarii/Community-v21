@@ -18,7 +18,7 @@
 #define	REGION_INDEX_VERIFY
 #endif
 
-// 퀘스트의 define은 전부 빠지지 않았다.
+// Not all quest defines have been removed.
 //#include <definequest.h>
 #include "..\..\Data\Resource\definequest.h"
 

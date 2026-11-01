@@ -97,10 +97,10 @@ BOOL CInstanceDungeonParty::SetPartyLeaveTime( DWORD dwPlayerId )
 
 void CInstanceDungeonParty::Process()
 {
-	CInstanceDungeonBase::UpdateState_OnlyColosseum();			//neodeath 상태 처리
+	CInstanceDungeonBase::UpdateState_OnlyColosseum();			//neodeath state handling
 
 	DWORD dwTickCount = GetTickCount();
-	for( MAP_PLTIME::iterator it=m_mapPLTime.begin(); it!=m_mapPLTime.end(); )		//party leave 시간
+	for( MAP_PLTIME::iterator it=m_mapPLTime.begin(); it!=m_mapPLTime.end(); )		//party leave time
 	{
 		if( it->second < dwTickCount )
 		{

@@ -30,9 +30,9 @@ bool	FLIDNAuthProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 	while( 1 )
 	{
-		if( nRemnant < sizeof( T_IDN_AUTH_HEADER ) )	// 해더를 완전히 다 받지 못했다.
+		if( nRemnant < sizeof( T_IDN_AUTH_HEADER ) )	// The header was not fully received.
 		{
-			if( (*pBuffer)->GetBlockCount() > 0 )	// 다 받은 메시지가 있다면
+			if( (*pBuffer)->GetBlockCount() > 0 )	// If there is a fully received message
 			{
 				CBuffer* pOld	= (*pBuffer);
 
@@ -52,7 +52,7 @@ bool	FLIDNAuthProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 			return true;
 		}
-		else	// 해더 이상 받았다.
+		else	// Received at least the header.
 		{
 			T_IDN_AUTH_HEADER* pHeader = reinterpret_cast< T_IDN_AUTH_HEADER* >( ptr );
 			if( pHeader->byMark != IDN_AUTH_FIXED_MARK )
@@ -63,9 +63,9 @@ bool	FLIDNAuthProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 			uPacketSize	= pHeader->GetSize();
 
-			if( nRemnant < uPacketSize )	// 데이터를 완전히 다 받지 않았다.
+			if( nRemnant < uPacketSize )	// The data was not fully received.
 			{
-				if( uPacketSize > (*pBuffer)->GetSize() || (*pBuffer)->GetBlockCount() > 0 )	// 버퍼가 부족하거나 받은 데이터가 있다면
+				if( uPacketSize > (*pBuffer)->GetSize() || (*pBuffer)->GetBlockCount() > 0 )	// If the buffer is insufficient or there is received data
 				{
 					CBuffer* pOld	= (*pBuffer);
 

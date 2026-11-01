@@ -25,17 +25,17 @@ public:
 
 private:
 	
-	void InitializeTeleportInformation();								//텔레포트 지도 정보
+	void InitializeTeleportInformation();								//Teleport map info
 
 private:
 	CTexture*		m_pTexTeleport_General;
 	FLPacketTeleportMapToPointReq m_kTeleporter;
 
 	std::vector< TeleportationIconInfo* > m_vecTeleportationPositionRect;
-	TeleportationIconInfo*				m_pTeleportIconInfo;	//띄울때 툴팁에 필요한 정보
+	TeleportationIconInfo*				m_pTeleportIconInfo;	//Info needed for the tooltip when displayed
 
 	DWORD			m_dwItemObjID;	
-	CRect			m_rectIconPT;	// 아이콘 좌표
-	BYTE			m_byItemType;	// 일반형 or 유저등록형 
-	int				m_nTelID;		// 텔레포트 인덱스 	
+	CRect			m_rectIconPT;	// Icon coordinates
+	BYTE			m_byItemType;	// Normal type or user-registered type 
+	int				m_nTelID;		// Teleport index 	
 };

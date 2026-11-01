@@ -13,19 +13,19 @@ CWndWidget3::~CWndWidget3( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndWidget3::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndWidget3::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -99,19 +99,19 @@ CWndReawakening::~CWndReawakening( )
 		pMaterialItem->SetExtra( 0 );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndReawakening::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANDOMOPTIONRETRY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndReawakening::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	Reset( );
@@ -123,7 +123,7 @@ BOOL CWndReawakening::Process( void )
 	if( m_queVirtualSlotData.empty() )
 		return TRUE;
 
-	//frame 대비 일정한 수치로!
+	//Use a constant value relative to the frame!
 	float fFrameUP = ( g_Neuz.m_fFPS / 60.0f  );
 	if( fFrameUP > 1.0f )
 		fFrameUP = 1.0f;
@@ -132,16 +132,16 @@ BOOL CWndReawakening::Process( void )
 	if( m_fKeepingTime >= 0.0f )
 		m_fKeepingTime -= ( _GetDeltaTimeSec( ) ); 
 
-	// 최저 속도 보정
+	// Minimum speed correction
 	if( m_bAnimationEnd )
 		m_fKeepingTime = 0.0f;
 	else if( m_fKeepingTime < 0.4f )
 		m_fKeepingTime = 0.4f;
 	
-	// 룰렛 속도가 0에 가까워져서 정지해야 하는경우 가운데 슬롯이 골이면 스탑
+	// When the roulette speed approaches 0 and it must stop, stop if the center slot is the goal
 	if( TRUE == m_bStopForGoal )
 	{
-		// ( 가운데 보이는 ) 2번 인덱스가 Goal이면 정지
+		// Stop if index 2 ( visible in the center ) is Goal
 		DATA& kData = m_queVirtualSlotData[MID_SLOTITEM_NUM];
 		if( m_fOffset == 0.0f && kData._kData.byIndex == m_kSavedPacket.byDummyIndex )
 		{
@@ -152,13 +152,13 @@ BOOL CWndReawakening::Process( void )
 
 //	g_Console.Log( " m_fKeepingTime %f", m_fKeepingTime );
 
-	//룰렛 스피드
+	//Roulette speed
 	//m_fOffset += ( fFrameUP * m_fKeepingTime * 0.2f ); 
 	m_fOffset += ( fFrameUP * m_fKeepingTime * 1.0f ); 
 	
 	BOOL bFinishColor = FALSE;
 
-	//멈춘후 사용자 확인을 위해 수초간 보여준다.
+	//After stopping, show for a few seconds for the user to confirm.
 	if( m_fKeepingTime2 > 0.0f && TRUE == m_bAnimationEnd )
 	{
 		bFinishColor = TRUE;
@@ -171,19 +171,19 @@ BOOL CWndReawakening::Process( void )
 		}
 	}
 	
-	//하나의 줄이 넘어갔다면.
+	//If one row has passed.
 	if( m_fOffset > 20.0f )
 	{
 		if( m_fKeepingTime <= 0.8f && m_bStopForGoal == FALSE )
 		{
-			// 당첨 데이터를 너어준다.
+			// Insert the winning data.
 			CWndReawakening::DATA kData( m_kSavedPacket.vecDummyRandomOption[ m_kSavedPacket.byDummyIndex ] );
 			m_queVirtualSlotData.push_front( kData );
 			m_bStopForGoal = TRUE;
 		}
 		else 
 		{
-			// 서버로부터 받은 데이터에서 랜덤으로 뽑아서 젤 위에 삽입
+			// Randomly pick from the data received from the server and insert it at the top
 			size_t nSize = m_kSavedPacket.vecDummyRandomOption.size();
 			int nR = rand() % nSize;
 			CWndReawakening::DATA kData( m_kSavedPacket.vecDummyRandomOption[ nR ] );
@@ -243,7 +243,7 @@ BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_RADIO4:
 	case WIDC_RADIO5:
 	case WIDC_RADIO6:
-		// Start버튼 활성
+		// Enable the Start button
 		{
 			CWndButton* pWndStart = ( CWndButton* )GetDlgItem( WIDC_START );
 			if( pWndStart )
@@ -364,7 +364,7 @@ BOOL CWndReawakening::CheckItem( DWORD dwItemId )
 	FLItemElem* pMaterialItem = g_pPlayer->m_Inventory.GetAtId( m_dwMaterialItem );
 	if( NULL == pMaterialItem )
 	{
-		//g_WndMng.OpenMessageBox( "두루마리 아이템이 없어서 더이상 진행할수없습니다" );
+		//g_WndMng.OpenMessageBox( "Cannot proceed any further because there are no scroll items" );
 		Destroy( );
 		return FALSE;
 	}
@@ -379,27 +379,27 @@ BOOL CWndReawakening::CheckItem( DWORD dwItemId )
 
 	if( pSpec->dwRandomOptionMode != 1 )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 ) );	// 각성 불가능 아이템
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 ) );	// Item that cannot be awakened
 		return FALSE;
 	}
 
 	if( pItem->GetRandomOptionExtensionSize( ) < 2 )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 ) );	// 옵션이 2개이하
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 ) );	// 2 or fewer options
 		return FALSE;
 	}
 
-	//각성 보호된 옵션이면 pass
+	//Pass if it is an awakening-protected option
 	if( pItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 ) );	//각성보호된 아이템
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 ) );	//Awakening-protected item
 		return FALSE;
 	}
 
-	//코스튬이면 불가능
+	//Not possible if it is a costume
 	if( CFLWndCostume_Mix::ERROR_SLOT != CFLWndCostume_Mix::IsCostume( pSpec ) )
 	{	
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 ) );	// 각성 불가능 아이템
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 ) );	// Item that cannot be awakened
 		return FALSE;
 	}
 
@@ -408,7 +408,7 @@ BOOL CWndReawakening::CheckItem( DWORD dwItemId )
 
 void CWndReawakening::EnableRadioGroup( BOOL bEnable, BOOL bResetCheck )
 {
-	//Radio 비활성
+	//Disable Radio
 	DWORD dwRadioIds[] = { WIDC_RADIO1, WIDC_RADIO2, WIDC_RADIO3, WIDC_RADIO4, WIDC_RADIO5, WIDC_RADIO6 };
 	CWndButton* pWndRadio = NULL;
 	for( int i = 0; i < MAX_RANDOMOPTION_RETRY_SIZE; ++i )
@@ -452,12 +452,12 @@ void CWndReawakening::SendPacket_Start( )
 	FLPacketItemUpgradeRandomOptionGenerateRetryReq kPacket;
 	kPacket.byIndex = nIndex;
 	kPacket.dwMainItemObjID = m_dwSlotItem;
-	kPacket.dwMaterialItemObjID = m_dwMaterialItem;		//두루마리 id
-	kPacket.dwUpgradeNpcObjID = NULL_ID;		//바루나 대비용?
+	kPacket.dwMaterialItemObjID = m_dwMaterialItem;		//Scroll id
+	kPacket.dwUpgradeNpcObjID = NULL_ID;		//For Varuna?
 
 	g_DPlay.SendPacket( &kPacket );
 
-	//완료후 메시지 박스용 ( 선택한 옵션 문자열 )
+	//For the message box after completion ( selected option string )
 	m_strSelectedOption = pWndRadio->GetTitle( );
 }
 
@@ -471,7 +471,7 @@ void CWndReawakening::SendPacket_Sync( )
 
 void CWndReawakening::ReceivedPacket_Start( const FLSnapshotItemUpgradeRandomOptionGenerateRetryResultAck& kData )
 {
-	//데이터를 세팅하고 돌린다.
+	//Set the data and spin it.
 	m_kSavedPacket = kData;
 
 	//CHECK
@@ -507,7 +507,7 @@ void CWndReawakening::ReceivedPacket_Sync( )
 	CString strNotice;
 
 	strNotice.Format( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ), m_strSelectedOption, kTempData._strOption );
-	g_WndMng.OpenMessageBox( strNotice.GetString() ); //prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ) );	//변경완료
+	g_WndMng.OpenMessageBox( strNotice.GetString() ); //prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ) );	//Change complete
 
 	DWORD dwKeepingSlotItem = m_dwSlotItem;
 	EnableWindow( TRUE );
@@ -524,7 +524,7 @@ void CWndReawakening::SetSlotItem( DWORD dwItemId )
 	{
 		Reset( );
 
-		//슬롯 아이템 빼냄
+		//Remove slot item
 		UpdateRadioButton( );
 	}
 	else
@@ -532,23 +532,23 @@ void CWndReawakening::SetSlotItem( DWORD dwItemId )
 		if( FALSE == CheckItem( dwItemId ) )
 			return;
 
-		//기존 등록된 아이템이 있다면, unlock
+		//If there is an existing registered item, unlock
 		FLItemElem* pOldItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem );
 		if( pOldItem )
 			pOldItem->SetExtra( 0 );
 
 		m_dwSlotItem = dwItemId;
 
-		//새로이 등록된 아이템 lock
+		//Lock the newly registered item
 		FLItemElem* pNewItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem );
 		if( pNewItem )
 			pNewItem->SetExtra( pNewItem->GetExtra() - 1 );
 
-		//슬롯 아이템 삽입
+		//Insert slot item
 		UpdateRadioButton( );
 
 		//TODO: send packet 
-		//가상 옵션 데이터 요청
+		//Request virtual option data
 	}
 }
 
@@ -581,7 +581,7 @@ void CWndReawakening::UpdateRadioButton( )
 	if( NULL == pItem )
 		return;
 
-	//4. 각성옵션
+	//4. Awakening option
 	PT_ITEM_SPEC pItemProp = pItem->GetProp( );
 	if( NULL == pItemProp )
 		return;
@@ -600,7 +600,7 @@ void CWndReawakening::UpdateRadioButton( )
 		WORD wDstID = pItem->GetRandomOptionExtensionDstID( Nth );
 		short shAdjValue = pItem->GetRandomOptionExtensionAdjValue( Nth );
 
-	//각성 보호된 옵션이면 pass
+	//Pass if it is an awakening-protected option
 	//	if( pItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	//		continue;
 		
@@ -694,7 +694,7 @@ void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )
 	if( m_queVirtualSlotData.empty() )
 		return;
 
-	// 옵션이 위에서 아래로 이동하는 ( 슬롯머신 ) animation
+	// Animation where options move from top to bottom ( slot machine )
 	WNDCTRL* pWndSlot2 = GetWndCtrl( WIDC_PICTURE2 );
 	if( NULL == pWndSlot2 )
 		return;
@@ -708,7 +708,7 @@ void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )
 	kViewRect.bottom = kViewRect.top + kRect.Height() - 20;
 	p2DRender->SetViewport( kViewRect );
 	
-	//룰렛 render
+	//Roulette render
 	DWORD dwColor = 0xff000000;
 	if( CS_VER2 == _GetContentState( CT_REAWAKENING ) )
 		dwColor = 0xffffffff;
@@ -724,7 +724,7 @@ void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )
 
 CWndReawakening::DATA::DATA( const T_RANDOMOPTION_EXT& kData)
 {
-	//옵션 데이터를 문자열로 대체한다.
+	//Replace the option data with strings.
 	_kData = kData;
 
 	WORD wDstID = _kData.wDstID;
@@ -758,19 +758,19 @@ CWndPartyUpgradeScroll::~CWndPartyUpgradeScroll( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndPartyUpgradeScroll::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTYCHANGENAME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndPartyUpgradeScroll::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	CWndEdit* pWndEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );

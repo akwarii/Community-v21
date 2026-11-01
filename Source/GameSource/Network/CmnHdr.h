@@ -18,7 +18,7 @@ extern	time_t	g_tCurrent;
 #include <network/FLAr.h>
 
 
-// ',', '/', '\0' 을 만날때까지 값을 리턴하고 커서는 다음...
+// Returns the value until ',', '/', '\0' is met, and the cursor moves to the next...
 inline int GetIntFromStr(char *pBuf, int *pLocation)
 {
 	char strTemp[50];
@@ -41,7 +41,7 @@ inline void GetStrFromStr(char *pBuf, char *strReturn, int *pLocation)
 	strReturn[count]=0;(*pLocation)++;
 }
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 inline	__int64 GetInt64PaFromStr( char *pBuf, int *pLocation )
 {
 	char strTemp[50];
@@ -71,8 +71,8 @@ inline	__int64 GetInt64PaFromStr( char *pBuf, int *pLocation )
 }
 
 
-// ',', '\0' 을 만날때까지 값을 리턴하고 커서는 다음...
-// '/' 를 만나면 값을 리턴하고 커서는 현재('/')...
+// Returns the value until ',', '\0' is met, and the cursor moves to the next...
+// When '/' is met, returns the value and the cursor stays at the current ('/')...
 inline int GetIntPaFromStr(char *pBuf, int *pLocation )
 {
 	char strTemp[50];
@@ -176,7 +176,7 @@ inline BOOL IsAcValid( const TCHAR* lpszAccount, int nLang )
 	{
 		CHAR c	= strAccount.GetAt( 0 );
 		int nMaxLength = 20;
-		//if ( nLang == 13 )	// 필리핀일때 계정 최대 길이 변경을 합니다.
+		//if ( nLang == 13 )	// For the Philippines, change the maximum account length.
 		{
 			nMaxLength = 40;
 		}
@@ -282,8 +282,8 @@ const UINT	MAX_ADDRESS_LEN			=	16;
 
 
 #if defined (__WORLDSERVER) || defined(__CLIENT) || defined(__CORESERVER) || defined(__DBSERVER)
-// SM약자 :: ㅋㅋ 쑈 미더 머니~ ㅋㄷㅋㄷ
-// 적용할 시간을 정해야함, 추가되면 _ADDSMMODE 도 추가되야함
+// SM abbreviation :: lol, show me the money~ lol
+// The time to apply must be set; if added, _ADDSMMODE must also be added
 enum 
 {	
 	SM_BANK15
@@ -320,7 +320,7 @@ enum
 
 
 #if defined (__WORLDSERVER) || defined(__CLIENT)
-// 절대시간 : TRUE, 카운트 : FALSE
+// Absolute time : TRUE, count : FALSE
 typedef struct _ADDSMMODE
 {
 	BOOL bSMModetime[SM_MAX];

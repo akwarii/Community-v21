@@ -24,7 +24,7 @@ void CWndChattingBlockingList::OnInitialUpdate( void )
 	if( g_pPlayer )
 	{
 		CString strTitle = _T( "" );
-		// [ %s ] 님의 차단 목록
+		// [ %s ]'s block list
 		strTitle.Format( prj.GetText( TID_GAME_CHATTING_BLOCKING_LIST_TITLE ), g_pPlayer->GetName() );
 		SetTitle( strTitle );
 	}
@@ -40,7 +40,7 @@ void CWndChattingBlockingList::UpdateInformation( void )
 	if( pWndGroupBox )
 	{
 		CString strBlockedUsersTotalNumber = _T( "" );
-		// 차단된 총 인원 %d명
+		// Total blocked: %d
 		strBlockedUsersTotalNumber.Format( prj.GetText( TID_GAME_CHATTING_BLOCKING_USERS_TOTAL_NUMBER ), static_cast< int >( prj.m_setBlockedUserID.size() ) );
 		pWndGroupBox->SetTitle( strBlockedUsersTotalNumber );
 	}

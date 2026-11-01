@@ -47,7 +47,7 @@ public:
 
 private:
 
-	// 토너먼트
+	// Tournament
 	typedef	std::vector< T_EVENT_ARENA_TONEMENT >		TONEMENT_LIST;
 	typedef	TONEMENT_LIST::iterator						TONEMENT_ITER;
 

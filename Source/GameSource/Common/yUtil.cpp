@@ -31,16 +31,16 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 {
 	if( m_bAction )
 	{
-		// 흰색으로 만든다.
+		// Make it white.
 		if( m_bFade == FALSE )
 		{
 			m_nAlphaCount+=m_nAlphaAcc;
 			m_nAlphaAcc+=20;
 		}
-		// 페이드 아웃함( 정지시간, 지속시간 )
+		// Fade out ( stop time, duration )
 		else
 		{
-			// 처음에 한번만 정지 유지시간 입력
+			// Enter the stop hold time only once at the start
 			if( !m_bStopTime )
 			{
 				m_dwStopTime = timeGetTime()+m_dwStopTime;
@@ -49,7 +49,7 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 
 			if( timeGetTime() > m_dwStopTime )
 			{
-				//처음에 한번만 지속유지시간 입력
+				//Enter the duration hold time only once at the start
 				DWORD dwSaveTime = timeGetTime();
 				
 				BOOL bBackup = m_bRunTime;
@@ -66,7 +66,7 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 				D3DXCOLOR dwStartColor = D3DCOLOR_RGBA( 255, 255, 255, 0 );
 				D3DXCOLOR dwEndColor   = D3DCOLOR_RGBA( 255, 255, 255, 255  );
 				
-				// 지나온시간과 완료시간사이의 보간
+				// Interpolation between elapsed time and completion time
 				D3DXColorLerp( &dwColor, &dwStartColor, &dwEndColor, fLerp );
 				
 				m_nAlphaCount = (int)( dwColor.a * 255 );
@@ -79,7 +79,7 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 			}
 		}
 		
-		// 가장 밝은 색이 되면 페이드 아웃을 실시함
+		// When it reaches the brightest color, perform the fade out
 		if( m_nAlphaCount > MAX_ALPHA )
 		{
 			m_bFade = TRUE;

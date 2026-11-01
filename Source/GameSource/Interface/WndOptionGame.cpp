@@ -10,7 +10,7 @@
 
 CWndOptionGame::CWndOptionGame() 
 { 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
 	
@@ -22,7 +22,7 @@ CWndOptionGame::~CWndOptionGame()
 } 
 void CWndOptionGame::OnDraw( C2DRender* p2DRender ) 
 {
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	CPoint pt;
 
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
@@ -46,7 +46,7 @@ void CWndOptionGame::OnDraw( C2DRender* p2DRender )
 void CWndOptionGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pWndButton[ 2 ];
 	
@@ -64,7 +64,7 @@ void CWndOptionGame::OnInitialUpdate()
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO6 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ !(g_Option.m_bParty) ]->SetCheck( TRUE );
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndVolumeBar.tga" ), 0xffff00ff, TRUE );
 	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );	
 	m_nStep[0] = (int)( g_Option.m_fEffectVolume * 10 );
@@ -112,10 +112,10 @@ void CWndOptionGame::OnInitialUpdate()
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ !(g_Option.m_bMessenger) ]->SetCheck( TRUE );
 
-//sun: 옵션 설정 창에서 PK설정 제거
+//sun: Removed PK setting from the options window
 	CRect rect;
 	LPWNDCTRL lpWndCtrl;
-	// 자동 PK 모드 옵션 제거
+	// Removed auto PK mode option
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_AUTOPK_ON );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_AUTOPK_OFF );
 	pWndButton[ 0 ]->EnableWindow(FALSE);
@@ -126,7 +126,7 @@ void CWndOptionGame::OnInitialUpdate()
 	pStatic->EnableWindow(FALSE);
 	pStatic->SetVisible(FALSE);
 
-	// 옵션 위치 제조정
+	// Readjust option positions
 	lpWndCtrl = GetWndCtrl( WIDC_STATIC8 );
 	rect = lpWndCtrl->rect;
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC9 );
@@ -165,21 +165,21 @@ void CWndOptionGame::OnInitialUpdate()
 	else
 		pWndButton[ 1 ]->SetCheck( TRUE );		
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_GAME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -198,7 +198,7 @@ void CWndOptionGame::OnSize( UINT nType, int cx, int cy ) \
 } 
 void CWndOptionGame::OnLButtonUp( UINT nFlags, CPoint point ) 
 { 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	PLAYSND(SND_NONE);
 	ReleaseCapture();
 	m_bLButtonClick = FALSE;
@@ -206,7 +206,7 @@ void CWndOptionGame::OnLButtonUp( UINT nFlags, CPoint point )
 } 
 void CWndOptionGame::OnLButtonDown( UINT nFlags, CPoint point ) 
 { 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	SetCapture();
 
 	int nResult = 0;
@@ -267,8 +267,8 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_RADIO6:
 		g_Option.m_bParty = 0;
 		break;
-//sun: 12, 옵션창 개선
-	case WIDC_CHECK1: // 초보자 도움말 옵션 
+//sun: 12, Option window improvement
+	case WIDC_CHECK1: // Beginner help option
 		if( pWndHelp->GetCheck() )
 			g_Option.m_nInstantHelp = TRUE;
 		else
@@ -286,13 +286,13 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			*g_Option.m_pGuide = 2;
 		}
 		break;
-	case WIDC_CHECK3: // 윈도 반투명 옵션 
+	case WIDC_CHECK3: // Window translucency option
 		if( pWndAlpha->GetCheck() )
 			CWndBase::m_nAlpha = g_Option.m_nWindowAlpha = 128;
 		else
 			CWndBase::m_nAlpha = g_Option.m_nWindowAlpha = 255;
 		break;
-	case WIDC_CHECK_BATTLE_BGM: // 전투 음악
+	case WIDC_CHECK_BATTLE_BGM: // Battle music
 		{
 			g_Option.m_bBattleBGM = ( pWndCheckBattleBGM->GetCheck() == TRUE ) ? TRUE: FALSE;
 			break;
@@ -304,7 +304,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 		}
 #endif	// KEYBOARD_SET 
-	case WIDC_CHECK_GAME_GRADE: // 게임물 등급 표시
+	case WIDC_CHECK_GAME_GRADE: // Game rating display
 		{
 			BOOL bGameGradeChecked = pWndCheckGameGrade->GetCheck();
 			g_Option.m_bGameGradeRendering = ( bGameGradeChecked == TRUE ) ? TRUE: FALSE;
@@ -326,7 +326,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_MESSENGER_OFF:
 		g_Option.m_bMessenger = 0;
 		break;
-//sun: 옵션 설정 창에서 PK설정 제거
+//sun: Removed PK setting from the options window
 	case WIDC_AUTOPK_ON:
 		g_DPlay.SendChangePKPVPMode( FREEPK_MODE, 0 );
 		break;
@@ -355,7 +355,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 
 void CWndOptionGame::OnMouseMove(UINT nFlags, CPoint point)
 {
@@ -460,7 +460,7 @@ void CWndOptionGame::UpdateData( )
 	pWndButton[ 0 ]->SetCheck( FALSE );
 	pWndButton[ 1 ]->SetCheck( FALSE );
 	pWndButton[ !(g_Option.m_bParty) ]->SetCheck( TRUE );
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndVolumeBar.tga" ), 0xffff00ff, TRUE );
 	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtSpin.tga" ), 0xffffffff, TRUE );	
 	m_nStep[0] = (int)( g_Option.m_fEffectVolume * 10 );
@@ -508,10 +508,10 @@ void CWndOptionGame::UpdateData( )
 	pWndButton[ 1 ]->SetCheck( FALSE );
 	pWndButton[ !(g_Option.m_bMessenger) ]->SetCheck( TRUE );
 
-//sun: 옵션 설정 창에서 PK설정 제거
+//sun: Removed PK setting from the options window
 	CRect rect;
 	LPWNDCTRL lpWndCtrl;
-	// 자동 PK 모드 옵션 제거
+	// Removed auto PK mode option
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_AUTOPK_ON );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_AUTOPK_OFF );
 	pWndButton[ 0 ]->EnableWindow(FALSE);
@@ -522,7 +522,7 @@ void CWndOptionGame::UpdateData( )
 	pStatic->EnableWindow(FALSE);
 	pStatic->SetVisible(FALSE);
 
-	// 옵션 위치 제조정
+	// Readjust option positions
 	lpWndCtrl = GetWndCtrl( WIDC_STATIC8 );
 	rect = lpWndCtrl->rect;
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC9 );

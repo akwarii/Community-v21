@@ -3,7 +3,7 @@
 
 #if defined( __CLIENT )
 //-----------------------------------------------------------------------------
-class CTreeInformation // 트리의 정보( 아이디, 체킹 여부 )
+class CTreeInformation // Tree info ( ID, checking status )
 {
 public:
 	CTreeInformation( void );
@@ -22,7 +22,7 @@ private:
 //-----------------------------------------------------------------------------
 typedef std::list< CTreeInformation* > TreeInformationList;
 
-class CTreeInformationManager // 트리의 정보를 리스트로 구성해 전역으로 관리하는 관리자 클래스
+class CTreeInformationManager // Manager class that organizes tree info into a list and manages it globally
 {
 public:
 	CTreeInformationManager( void );

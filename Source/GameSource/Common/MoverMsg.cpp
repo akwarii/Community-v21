@@ -31,13 +31,13 @@ extern	CWorldMng	g_WorldMng;
 void	CMover::SetCmd( OBJACT cmd, int nParam1, int nParam2, int nParam3 )
 {
 	m_oaCmd = cmd;
-	m_nCParam[0] = nParam1;		// 명령 파라메터.
+	m_nCParam[0] = nParam1;		// Command parameter.
 	m_nCParam[1] = nParam2;
 	m_nCParam[2] = nParam3;
 }
 
 //
-// fRange = 도달범위.  디폴트는 0.0f은 상대방의 반경까지 붙는거다.
+// fRange = reach range.  Default 0.0f means get as close as the other party radius.
 void CMover::SetDestObj( OBJID objid, float fRange, BOOL bSend )
 {
 #ifndef __WORLDSERVER
@@ -47,14 +47,14 @@ void CMover::SetDestObj( OBJID objid, float fRange, BOOL bSend )
 		if( pTarget )
 		{
 			if( pTarget->IsPlayer( ) )
-				g_DPlay.SendPlayerBehavior();	// 새로운 Obj로 이동할경우 동기화 한번 맞춰주고....
+				g_DPlay.SendPlayerBehavior();	// When moving to a new Obj, sync once....
 		}
 		g_DPlay.SendPlayerDestObj( objid, fRange );
 	}
 #endif	// not __WORLDSERVER
 
 #ifdef __WORLDSERVER
-	// 서버에서 SetDestObj를 실행하면 클라들에게 보내주는게 없어서 이걸 넣음.
+	// Added this because nothing is sent to clients when the server runs SetDestObj.
 	if( bSend )
 	{
 		if( m_idDest != objid || m_fArrivalRange != fRange )
@@ -70,7 +70,7 @@ void CMover::SetDestObj( OBJID objid, float fRange, BOOL bSend )
 
 
 #ifdef __CLIENT
-	m_oaCmd = OBJACT_NONE;		// CMD_ 시리즈를 거치지 않고 이것만 호출되는 경우는 Cmd를 해제시키자.
+	m_oaCmd = OBJACT_NONE;		// If only this is called without going through the CMD_ series, release the Cmd.
 #endif // Client
 
 //	if( IsPlayer() )
@@ -87,7 +87,7 @@ void CMover::SetDestPos( const D3DXVECTOR3 & vDestPos, bool bForward, BOOL fTran
 
 	m_vDestPos	= vDestPos;
 
-#ifdef __CLIENT	//mover간 동기화 개선
+#ifdef __CLIENT	//improved sync between movers
 	m_bForward	= true;				//sun
 #else //__CLIENT
 	m_bForward	= bForward;
@@ -108,7 +108,7 @@ void CMover::SetDestPos( const D3DXVECTOR3 & vDestPos, bool bForward, BOOL fTran
 #endif
 }
 
-// IA오브젝트 위로 이동클릭을 했을때....
+// When a move click is made on an IA object....
 #ifdef __IAOBJ0622
 void CMover::SetDestPos( CShip *pIAObj, const D3DXVECTOR3 &vDestPos )
 {
@@ -118,9 +118,9 @@ void CMover::SetDestPos( CShip *pIAObj, const D3DXVECTOR3 &vDestPos )
 	m_pIADestPos = pIAObj;
 	
 	D3DXMATRIX mTrans, mInvIA, mLocal;
-	D3DXMatrixTranslation( &mTrans, vDestPos.x, vDestPos.y, vDestPos.z );		// 월드좌표를 매트릭스로 변환
-	D3DXMatrixInverse( &mInvIA, NULL, pIAObj->GetMatrixWorldPtr() );			// IAObj의 역행렬.
-	D3DXMatrixMultiply( &mLocal, &mTrans, GetIAObjLink()->GetInvTM() );	// IA오브젝트로부터의 로컬 행렬.
+	D3DXMatrixTranslation( &mTrans, vDestPos.x, vDestPos.y, vDestPos.z );		// Convert world coordinates to a matrix
+	D3DXMatrixInverse( &mInvIA, NULL, pIAObj->GetMatrixWorldPtr() );			// Inverse matrix of IAObj.
+	D3DXMatrixMultiply( &mLocal, &mTrans, GetIAObjLink()->GetInvTM() );	// Local matrix from the IA object.
 
 	D3DXVECTOR3 vLocal;
 	vLocal.x = mLocal._41;
@@ -149,10 +149,10 @@ FLOAT	CMover::GetAttackRange( DWORD dwAttackRange )
 	case AR_RANGE:	fAttRange = 10.0f;		break;
 	case AR_WAND:	fAttRange = 15.0f;		break;
 	case AR_HRANGE: fAttRange = 6.0f;	break;
-	case AR_HWAND:	fAttRange = 18.0f;		break;	//sun: 10차 전승시스템	Neuz, World, Trans
+	case AR_HWAND:	fAttRange = 18.0f;		break;	//sun: 10th succession system	Neuz, World, Trans
 	default:		fAttRange = 0.0f;		break;
 	}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 	int  nTmpATR = GetParam( DST_HAWKEYE_RATE, 0 );
 	if( nTmpATR > 0 )
 	{
@@ -164,20 +164,20 @@ FLOAT	CMover::GetAttackRange( DWORD dwAttackRange )
 }
 
 //
-// 외부에서 UseSkill을 명령할땐 이것으로 호출하자.
-// sutType : 스킬을 사용할때 스킬큐에서 연타로 사용한건가 일반적인 사용을 한건가.c
+// When commanding UseSkill from outside, call it through this.
+// sutType : whether the skill was used in rapid succession from the skill queue or used normally.c
 //
 int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType )
 {
 	m_oaCmd = OBJACT_NONE;
 	//FLTRACE_LOG( PROGRAM_NAME, _T( "CMD_SetUseSkill( " ) );
-	if( m_pActMover->IsFly() )	return 0;				// 비행중엔 스킬사용 금지.
+	if( m_pActMover->IsFly() )	return 0;				// Skill use prohibited while flying.
 	if( m_pActMover->IsActAttack() )	return 0;
-	if( m_pActMover->IsActJump() )	return 0;			// 점프중엔 사용금지.
-	if( m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL )		return 0;	// 데미지 플라이중엔 스킬사용금지.
-	if( IsDie() )	return 0;		// 죽었을때 사용금지.
+	if( m_pActMover->IsActJump() )	return 0;			// Prohibited while jumping.
+	if( m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL )		return 0;	// Skill use prohibited during damage fly.
+	if( IsDie() )	return 0;		// Prohibited when dead.
 
-	LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// this가 가진 스킬중 nIdx에 해당하는 스킬을 꺼낸다.
+	LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// Get the skill matching nIdx from the skills this has.
 	if( pSkill == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s skill(%d) not found" ), m_szName, nSkillIdx );
@@ -185,13 +185,13 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 	}
 
 	SkillProp* pSkillProp = pSkill->GetProp();
-	if( pSkillProp == NULL )		// JobSkill 리스트에서 꺼낸 스킬의 프로퍼티를 꺼냄.
+	if( pSkillProp == NULL )		// Get the property of the skill taken from the JobSkill list.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s. skill(%d) property not found" ), m_szName, pSkill->dwSkill );
 		return 0;	// 
 	}
 	
-	if( IsPlayer() && IsStateMode( STATE_BASEMOTION_MODE ) )	// 시전중(준비시간)일땐 사용금지.
+	if( IsPlayer() && IsStateMode( STATE_BASEMOTION_MODE ) )	// Prohibited while casting (preparation time).
 	{
 	#ifdef __CLIENT
 		g_DPlay.SendStateModeCancel( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );
@@ -199,16 +199,16 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 		return 0;		
 	}
 
-	// 도달범위 - 얼마나 가까이 근접해야하는가. 미터단위
+	// Reach range - how close one must get. In meters
 	float	fArrivalRange = 0.0f;		
 	fArrivalRange = GetAttackRange( pSkillProp->dwAttackRange );
 	
 	switch( pSkillProp->dwUseChance )
 	{
-	case WUI_NOW:	// 타겟팅과 상관없이 자기자신에게 쓰는 방식.
+	case WUI_NOW:	// Used on oneself regardless of targeting.
 		idTarget = GetId();
 		break;
-	case WUI_TARGETINGOBJ:	// 셀렉트 되어 있는 타겟에게 사용.
+	case WUI_TARGETINGOBJ:	// Use on the selected target.
 		{
 #ifdef __CLIENT
 		CObj *pFocusObj = GetWorld()->GetObjFocus();
@@ -237,9 +237,9 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 			if( GetWorld()->ClientPointToVector( NULL, rect, pWndWorld->GetMousePoint(), &GetWorld()->m_matProj, &GetWorld()->GetCamera()->m_matView, &vPos, TRUE ) )
 			{
 #ifdef __SKILL0517
-				AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, GetSkillLevel( pSkill ) );		// UseSkill에서 사용한 스킬의 프로퍼티 꺼냄
+				AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, GetSkillLevel( pSkill ) );		// Get the property of the skill used in UseSkill
 #else	// __SKILL0517
-				AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, pSkill->dwLevel );		// UseSkill에서 사용한 스킬의 프로퍼티 꺼냄
+				AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, pSkill->dwLevel );		// Get the property of the skill used in UseSkill
 #endif	// __SKILL0517
 				if( pAddSkillProp == NULL )
 				{
@@ -255,9 +255,9 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 				vDist = vPos - GetPos();
 				fDist = D3DXVec3LengthSq( &vDist );	
 
-				SetAngle( GetDegree(vPos, GetPos()) );		// 목표쪽으로 몸을 돌림.
+				SetAngle( GetDegree(vPos, GetPos()) );		// Turn toward the target.
 				
-				// 텔레포트 할 위치가 멀경우 현제 스킬에 해당하는 거리로 바꿔준다
+				// If the teleport destination is far, change it to the distance for the current skill
 				if( fDist > fMaxDistSq )
 				{
 					FLOAT fLength;
@@ -268,7 +268,7 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 					vPos = GetPos() + (vDirNor * fLength);
 					vPos.y	= y;
 
-					// 스킬에 해당하는 거리로 바꾼곳이 못가는 지역이라면 갈수 있는 지역을 검사한다.
+					// If the spot changed to the skill distance is unreachable, look for a reachable area.
 					int nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
 					if( nAttr != HATTR_NONE ) 
@@ -278,12 +278,12 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 							if( nAttr == HATTR_NOFLY )
 								break;
 							
-							fLength -= 1.0f; // 1미터씩 줄여가며 계산한다.
+							fLength -= 1.0f; // Calculate while shrinking by 1 meter at a time.
 							vPos  = GetPos() + (vDirNor * fLength);
 							nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
-							// 캐릭터의 앞 뒤로 이동불가 일 경우 뒷쪽이 이동불가 해제 될때 까지 계속 계산하여 이동시킴
-							// 그러므로 텔레포트 스킬 범위를 넘어설 경우 원래 자리로 텔레포트 하도록 처리
+							// If movement is blocked both in front of and behind the character, keep calculating and moving until the rear is no longer blocked
+							// Therefore, if it exceeds the teleport skill range, teleport back to the original position
 							D3DXVECTOR3 vTemp = vPos - GetPos();
 							float fTemp = D3DXVec3LengthSq( &vTemp );
 							if(fTemp > fMaxDistSq)
@@ -293,11 +293,11 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 							}
 						}
 						
-						// 한번더 줄여줌
+						// Shrink once more
 						fLength -= 1.0f; 
 						vPos = GetPos() + (vDirNor * fLength);
 
-						// 줄인 곳이 이동불가 지역일 수 있다.
+						// The shrunk spot may be an unreachable area.
 						nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 						if( nAttr != HATTR_NONE )
 						{
@@ -305,7 +305,7 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 						}
 					}
 				}
-				else // 텔레포트 할 위치가 해당스킬 거리보다 작을경우
+				else // If the teleport destination is shorter than the skill distance
 				{
 					int nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
@@ -324,8 +324,8 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 						
 						nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
-						// 캐릭터의 앞 뒤로 이동불가 일 경우 뒷쪽이 이동불가 해제 될때 까지 계속 계산하여 이동시킴
-						// 그러므로 텔레포트 스킬 범위를 넘어설 경우 원래 자리로 텔레포트 하도록 처리
+						// If movement is blocked both in front of and behind the character, keep calculating and moving until the rear is no longer blocked
+						// Therefore, if it exceeds the teleport skill range, teleport back to the original position
 						D3DXVECTOR3 vTemp = vPos - GetPos();
 						float fTemp = D3DXVec3LengthSq( &vTemp );
 						if(fTemp > fMaxDistSq)
@@ -336,12 +336,12 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 					}
 				}
 
-				if( IsActiveMover() && g_eLocal.GetState( EVE_SCHOOL ) )	// 학교이벤섭이면.
+				if( IsActiveMover() && g_eLocal.GetState( EVE_SCHOOL ) )	// If it is the school event server.
 				{
 					D3DXVECTOR3 v1, v2;
 					v1 = GetPos();	v1.y += 0.1f;
 					v2 = vPos;		v2.y += 0.1f;
-					if( GetWorld()->IntersectObjLine( NULL, v1, v2, FALSE, FALSE ) )	// 텔레포트는 라인체크함.
+					if( GetWorld()->IntersectObjLine( NULL, v1, v2, FALSE, FALSE ) )	// Teleport does a line check.
 					{
 						g_WndMng.PutString( prj.GetText(TID_GAME_NOMOVING), NULL, prj.GetTextColor(TID_GAME_NOMOVING) );
 						g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );
@@ -362,74 +362,74 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 #endif // __CLIENT
 	}
 
-	// 타인에게 쓰는경우에만 검사...
+	// Check only when used on others...
 	if( idTarget != GetId() )		
 	{
 		CMover *pTarget = prj.GetMover( idTarget );
 		if( IsValidObj(pTarget) )
 		{
-			if( pSkillProp->IsDebuff() == TRUE )	// 나쁜 스킬은 
-				if( IsAttackAble(pTarget) == FALSE )	// 공격허용이 되지 않으면 사용할 수 없음.
+			if( pSkillProp->IsDebuff() == TRUE )	// A harmful skill 
+				if( IsAttackAble(pTarget) == FALSE )	// Cannot be used if attacking is not allowed.
 					return 0;
 				
-			if( pSkill->dwSkill == SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ) )	// 부활을 사용했을때
+			if( pSkill->dwSkill == SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ) )	// When resurrection is used
 			{
-				if( pTarget->IsNPC() || pTarget->IsDie() == FALSE )		// 상대가 NPC거나 상대가 죽어있지 않다면 취소
+				if( pTarget->IsNPC() || pTarget->IsDie() == FALSE )		// Cancel if the target is an NPC or is not dead
 					return 0;
 			} else
 			{
-				if( pTarget->IsDie() )		// 부활이 아닌 스킬을 사용했을때 상대가 죽어있으면 사용안됨.
+				if( pTarget->IsDie() )		// When a non-resurrection skill is used, it cannot be used if the target is dead.
 					return 0;
 			}
 		}
 	}
 
-	// 타겟 근접 방식.
+	// Close in on target.
 	bool bSetDestObj = false;
 	switch( pSkillProp->dwExeTarget )
 	{
-	case EXT_SELFCHGPARAMET:	// 시전자 자신에게 사용하는 종류
-		idTarget = GetId();		// 타겟을 자기자신으로 설정.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정. << 이게 왜 필요하지? ㅡ.ㅡ?
+	case EXT_SELFCHGPARAMET:	// Type used on the caster itself
+		idTarget = GetId();		// Set the target to oneself.
+		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target. << why is this needed? -.-?
 		bSetDestObj = true;
 		break;
 	case EXT_MAGICATKSHOT:
-	case EXT_MAGICATK:			// 원거리에서 마법으로 타겟을 공격
+	case EXT_MAGICATK:			// Attack the target with magic from a distance
 	case EXT_MAGICSHOT:
-		if( idTarget == NULL_ID )	return 0;			// 타겟이 없거나 유효하지 않으면 실패.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정. 다가가는 범위는 fArrivalRange값으로..
+		if( idTarget == NULL_ID )	return 0;			// Fail if there is no target or it is invalid.
+		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target. The approach range is the fArrivalRange value..
 		bSetDestObj = true;
 		break;
-	case EXT_ANOTHERWITH:		// 나 혹은 다른사람에게 시전
-		if( idTarget == NULL_ID )	// 타겟이 잡혀있지 않으면
-			idTarget = GetId();		// 자신을 타겟으로 잡음
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정.
+	case EXT_ANOTHERWITH:		// Cast on myself or another person
+		if( idTarget == NULL_ID )	// If no target is selected
+			idTarget = GetId();		// Target oneself
+		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
-	case EXT_AROUNDATK:			// 내 주위적들을 대상.
-		idTarget = GetId();		// 타겟을 자기자신으로 설정.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정.
+	case EXT_AROUNDATK:			// Target the enemies around me.
+		idTarget = GetId();		// Set the target to oneself.
+		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
-	case EXT_OBJCHGPARAMET:		// 타인에게 사용
-	default:	// 그외는 모두 근접하자.
-		if( idTarget == NULL_ID )	return 0;			// 타겟이 없거나 유효하지 않으면 실패.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정.
+	case EXT_OBJCHGPARAMET:		// Use on others
+	default:	// Otherwise, close in on all.
+		if( idTarget == NULL_ID )	return 0;			// Fail if there is no target or it is invalid.
+		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
 	}
 
 	if( bSetDestObj ) {
 #ifdef __WORLDSERVER
-		SetDestObj( idTarget, fArrivalRange, FALSE );		// 이동할 목표물을 idTarget으로 설정.
+		SetDestObj( idTarget, fArrivalRange, FALSE );		// Set idTarget as the move target.
 		g_xWSUserManager->AddMoverSetDestObj( this, idTarget, fArrivalRange, TRUE );
 #else // __WORLDSERVER
-		SetDestObj( idTarget, fArrivalRange, TRUE );		// 이동할 목표물을 idTarget으로 설정.
+		SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 #endif // __WORLDSERVER
 	}
 	
 	ClearActParam();
-	SetCmd( OBJACT_USESKILL, nSkillIdx, idTarget, sutType );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetCmd( OBJACT_USESKILL, nSkillIdx, idTarget, sutType );		// Set the command to run when in range.
 	FLTRACE_LOG( PROGRAM_NAME, _T( ") CMD_SetUseSkill" ) );
 
 	return 1;
@@ -440,27 +440,27 @@ class CWndWorld;
 void	CMover::CMD_SetMeleeAttack( OBJID idTarget, FLOAT fRange )
 {
 	PT_ITEM_SPEC pProp = GetActiveHandItemProp();
-	if( pProp->dwItemKind2 == IK2_TOOLS )			// 툴을 들고선 공격못한다,.
+	if( pProp->dwItemKind2 == IK2_TOOLS )			// Cannot attack while holding a tool.
 		return;
 
 	if( m_pActMover->IsActAttack() )	
 		return;
 	if( IsDie() )	
-		return;										// 죽었을때 사용금지.
+		return;										// Prohibited when dead.
 
-	// 요요는 밀리어택이긴 하나 약간 거리를 두고 공격한다.( 프로퍼티 참조함 )
+	// The yoyo is a melee attack but attacks from a slight distance. ( refers to property )
 	if( pProp->dwItemKind3 == IK3_YOYO )
 		fRange = GetAttackRange( pProp->dwAttackRange );
 	
 #ifdef __CLIENT
 	ClearActParam();
-	SetDestObj( idTarget, fRange );		// 이동할 목표물을 idTarget으로 설정.
-	SetCmd( OBJACT_MELEE_ATTACK, idTarget );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetDestObj( idTarget, fRange );		// Set idTarget as the move target.
+	SetCmd( OBJACT_MELEE_ATTACK, idTarget );		// Set the command to run when in range.
 #elif defined(__WORLDSERVER)
-	if( GetDestId() == idTarget )	// 중복 패킷 전송 막기
+	if( GetDestId() == idTarget )	// Prevent duplicate packet transmission
 		return;
 
-	SetDestObj( idTarget, fRange, TRUE );		// 이동할 목표물을 idTarget으로 설정.
+	SetDestObj( idTarget, fRange, TRUE );		// Set idTarget as the move target.
 //	g_xWSUserManager->AddMoverSetDestObj( this, idTarget, fRange );
 #endif // WORLDSERVER
 }
@@ -473,12 +473,12 @@ void	CMover::CMD_SetCollect( CObj *pObj )
 	if( m_pActMover->IsActAttack() )	return;
 	if( m_pActMover->IsActJump() )		return;
 	if( m_pActMover->IsActDamage() )		return;
-	if( IsDie() )	return;		// 죽었을때 사용금지.
+	if( IsDie() )	return;		// Prohibited when dead.
 	
 	CMover *pTarget = (CMover *)pObj;
 	ClearActParam();
-	SetDestObj( pTarget->GetId(), 3.0f );		// 이동할 목표물을 idTarget으로 설정.
-	SetCmd( OBJACT_COLLECT, pTarget->GetId() );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetDestObj( pTarget->GetId(), 3.0f );		// Set idTarget as the move target.
+	SetCmd( OBJACT_COLLECT, pTarget->GetId() );		// Set the command to run when in range.
 }
 */
 //
@@ -488,19 +488,19 @@ void	CMover::CMD_SetRangeAttack( OBJID idTarget, int nPower )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CMD_SetRangeAttack(%d, %d)" ), idTarget, nPower );
 
-	if( m_pActMover->IsActAttack() )		// 이미 어택중이면 취소.
+	if( m_pActMover->IsActAttack() )		// Cancel if already attacking.
 		return;
 
 	if( IsDie() )	
-		return;								// 죽었을때 사용금지.
+		return;								// Prohibited when dead.
 	
 	PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
 	if( pItemProp == NULL )		
 		return;
 	
-	if( pItemProp->dwItemKind3 != IK3_BOW )	// 들고있는 무기가 보우가 아니면 에러
+	if( pItemProp->dwItemKind3 != IK3_BOW )	// Error if the held weapon is not a bow
 #ifdef __ADDWEAPON_CROSSBOW16
-		if( pItemProp->dwItemKind3 != IK3_CROSSBOW )	// 크로수 보우도 아니면 에러 
+		if( pItemProp->dwItemKind3 != IK3_CROSSBOW )	// Error if it is not a crossbow either 
 #endif //__ADDWEAPON_CROSSBOW16
 		return;
 	
@@ -508,41 +508,41 @@ void	CMover::CMD_SetRangeAttack( OBJID idTarget, int nPower )
 		return;
 	
 	ClearActParam();
-	SetDestObj( idTarget, GetAttackRange( pItemProp->dwAttackRange ), TRUE );		// 이동할 목표물(idTarget)과 그 거리를 설정 
-	SetCmd( OBJACT_RANGE_ATTACK, idTarget, nPower, 0 );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetDestObj( idTarget, GetAttackRange( pItemProp->dwAttackRange ), TRUE );		// Set the move target (idTarget) and its distance 
+	SetCmd( OBJACT_RANGE_ATTACK, idTarget, nPower, 0 );		// Set the command to run when in range.
 }
 
 void	CMover::CMD_SetMagicAttack( OBJID idTarget, int nMagicPower )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CMD_SetMagicAttack(%d, %d)" ), idTarget, nMagicPower );
 
-	if( m_pActMover->IsActAttack() )		// 이미 어택중이면 취소.
+	if( m_pActMover->IsActAttack() )		// Cancel if already attacking.
 		return;
-	if( IsDie() )	return;		// 죽었을때 사용금지.
+	if( IsDie() )	return;		// Prohibited when dead.
 	
-	// 손에 들고 있는 완드의 프로퍼티 꺼냄
-	// 사정거리 계산함
+	// Get the property of the wand in hand
+	// Calculate range
 	PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
 	if( pItemProp == NULL )		return;
 
-	if( pItemProp->dwItemKind3 != IK3_WAND /*&& pItemProp->dwItemKind3 != IK3_STAFF*/ )	//Staff->ata2k	// 들고있는 무기가 완드가 아니면 취소
+	if( pItemProp->dwItemKind3 != IK3_WAND /*&& pItemProp->dwItemKind3 != IK3_STAFF*/ )	//Staff->ata2k	// Cancel if the held weapon is not a wand
 		return;
 	
-	// 도달범위 - 얼마나 가까이 근접해야하는가. 미터단위
+	// Reach range - how close one must get. In meters
 	float	fArrivalRange = GetAttackRange( AR_WAND );
 	
 	ClearActParam();
-	SetDestObj( idTarget, fArrivalRange );		// 이동할 목표물을 idTarget으로 설정.
-	SetCmd( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetDestObj( idTarget, fArrivalRange );		// Set idTarget as the move target.
+	SetCmd( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower );		// Set the command to run when in range.
 }
 
-// vPos위치로 이동명령
+// Move command to position vPos
 void	CMover::CMD_SetMoveToPos( const D3DXVECTOR3 &vPos )
 {
 	SetDestPos( vPos );
 }
 
-// idObj위치로 이동
+// Move to position of idObj
 void	CMover::CMD_SetMoveToObj( OBJID idObj )
 {
 	SetDestObj( idObj );
@@ -556,7 +556,7 @@ void	CMover::CMD_SetUseItem( CCtrl *pCtrl )
 	
 	ClearActParam();
 	SetDestObj( pCtrl );
-	SetCmd( OBJACT_USEITEM );		// 사정거리가 되었을때 실행할 명령 셋팅.
+	SetCmd( OBJACT_USEITEM );		// Set the command to run when in range.
 }
 
 
@@ -572,10 +572,10 @@ void	CMover::CMD_SetUseItem( CCtrl *pCtrl )
 void	CMover::SetActParam( OBJACT act, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5 )
 {
 	m_oaAct = act;				
-	m_nAParam[0] = nParam1;		// 명령 파라메터.
+	m_nAParam[0] = nParam1;		// Command parameter.
 	m_nAParam[1] = nParam2;
 	m_nAParam[2] = nParam3;
-	m_nAParam[3] = nParam4;		// 스킬이 아닌경우 공격 판정( dwAtkFlag(AF_GENERIC, AF_MAGIC, AF_MISS, ... ) : CActionMover::m_dwAtkFlags 대체
+	m_nAParam[3] = nParam4;		// Attack determination when not a skill( dwAtkFlag(AF_GENERIC, AF_MAGIC, AF_MISS, ... ) : replaces CActionMover::m_dwAtkFlags
 	m_nAParam[4] = nParam5;
 }
 

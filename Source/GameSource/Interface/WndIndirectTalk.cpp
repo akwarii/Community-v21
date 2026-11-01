@@ -3,7 +3,7 @@
 #include "WndIndirectTalk.h"
 
 /****************************************************
-  WndId : APP_ADMIN_INDIRECT_TALK - 간접 대화
+  WndId : APP_ADMIN_INDIRECT_TALK - >Indirect Talk
   CtrlId : WIDC_EDIT1 - Edit
   CtrlId : WIDC_STATIC1 - Mover ID
   CtrlId : WIDC_EDIT2 - Edit
@@ -31,25 +31,25 @@ void CWndIndirectTalk::OnDraw( C2DRender* p2DRender )
 void CWndIndirectTalk::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT2);
 	pWndEdit->AddWndStyle( EBS_AUTOVSCROLL );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADMIN_INDIRECT_TALK, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -80,7 +80,7 @@ BOOL CWndIndirectTalk::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	{
 		switch( nID )
 		{
-		case WIDC_EDIT2: // 본문 
+		case WIDC_EDIT2: // Body
 			if( message != EN_RETURN )
 				break;
 		case WIDC_BUTTON1:

@@ -155,9 +155,9 @@ typedef struct tagQuest
 	BYTE		m_nState;
 	WORD		m_wTime;
 	WORD		m_wId;
-	// 추가 
-	//BYTE		m_nKillNPCNum[ 2 ];	// chipi_091015 - NPC Kill Quest 갯수 확장( BYTE -> WORD )
-	WORD		m_nKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ];	// chipi_091015 - NPC Kill Quest 갯수 확장( BYTE -> WORD )
+	// Add
+	//BYTE		m_nKillNPCNum[ 2 ];	// chipi_091015 - Expand NPC Kill Quest count ( BYTE -> WORD )
+	WORD		m_nKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ];	// chipi_091015 - Expand NPC Kill Quest count ( BYTE -> WORD )
 	BYTE		m_bPatrol   : 1;
 	BYTE		m_bReserve2 : 1;
 	BYTE		m_bReserve3 : 1;
@@ -212,13 +212,13 @@ private:
 public:
 
 #ifdef __DBSERVER
-	LONG			m_adjParamAry[ MAX_ADJPARAMARY ];		/// 수정 파라미터( 예: hp + 수정hp )
-	LONG			m_chgParamAry[ MAX_ADJPARAMARY ];		/// 교체 파라미터( 예: 교체 hp )
+	LONG			m_adjParamAry[ MAX_ADJPARAMARY ];		/// Modification parameter ( e.g.: hp + modified hp )
+	LONG			m_chgParamAry[ MAX_ADJPARAMARY ];		/// Replacement parameter ( e.g.: replacement hp )
 #endif // __DBSERVER
 
 	T_CONNECTION_POINT	m_kMadrigalGiftPoint;
 
-/// 몬스터에 해당되는 것 
+/// Applies to monsters
 	TCHAR			m_szCharacterKey[ 32 ];
 	BOOL			m_bActiveAttack;
 	DWORD			m_dwBelligerence;
@@ -226,7 +226,7 @@ public:
 	int				m_nMovePattern;
 	int				m_nMoveEvent;
 	int				m_nMoveEventCnt;
-/// 몬스터에 해당되는 것 
+/// Applies to monsters
 
 	TCHAR			m_szName[32];
 	BOOL			m_bPlayer;
@@ -280,20 +280,20 @@ public:
 	u_long			m_idGuild;
 	u_long			m_idWar;
 
-	DWORD			m_dwPKTime;					/// 핑크 상태 시간
-	int				m_nPKValue;					/// PK 수치
-	DWORD			m_dwPKPropensity;			/// PK 성향
-	DWORD			m_dwPKExp;					/// PK 성향 습득 경험치
+	DWORD			m_dwPKTime;					/// Pink state time
+	int				m_nPKValue;					/// PK value
+	DWORD			m_dwPKPropensity;			/// PK disposition
+	DWORD			m_dwPKExp;					/// PK disposition acquired experience
 
-	EXPINTEGER		m_nAngelExp;				/// 엔젤 경험치
-	LONG			m_nAngelLevel;				/// 엔젤 Level
+	EXPINTEGER		m_nAngelExp;				/// Angel experience
+	LONG			m_nAngelLevel;				/// Angel Level
 
 	int				m_nFame;
 	u_long			m_idMurderer;
-	int				m_nDuel;			// 듀얼중인가.( 0:없음 1:개인듀얼중 2:파티듀얼중.
-	u_long			m_idDuelParty;		// 파티듀얼중이면 상대방 파티의 id
+	int				m_nDuel;			// Is dueling. ( 0:none 1:personal duel 2:party duel.
+	u_long			m_idDuelParty;		// If in a party duel, the id of the opposing party
 	int				m_nGuildCombatState;
-	int				m_nSkillLevel;						// 지금까지 올린 스킬레벨
+	int				m_nSkillLevel;						// Skill level raised so far
 	int				m_nSkillPoint;						// SP
 
 	CActionMover*					m_pActMover; 
@@ -302,7 +302,7 @@ public:
 	
 	DWORD							m_dwGoldBank[ MAX_CHARACTER_SLOT ];
 
-	D3DXVECTOR3		m_vReturnPos;						//'귀환 두루마리'관련 
+	D3DXVECTOR3		m_vReturnPos;						//Related to 'Return Scroll'
 	DWORD			m_dwReturnWorldID;
 	DWORD			m_tmAccFuel;
 #ifdef __DBSERVER
@@ -315,19 +315,19 @@ public:
 	DWORD	m_dwMute;
 	DWORD			m_dwWorldID;
 	CMclCritSec		m_AccessLock;
-	__int64 m_nEventFlag; // 64비트 경과 일 번째 비트
-	DWORD	m_dwEventTime;	// 분 단위 계수
-	DWORD	m_dwEventElapsed;	// 경과 일
+	__int64 m_nEventFlag; // 64-bit elapsed-day-th bit
+	DWORD	m_dwEventTime;	// Minute-unit counter
+	DWORD	m_dwEventElapsed;	// Elapsed days
 	FLItemElem*	GetPetItem( void );
 #endif // __DBSERVER
 
 
 private:
-	OBJID	m_objIdVisPet;	// 소환중인 비스펫의 인벤토리 위치
-	DWORD	m_dwMoverSfxId; // 무버에 붙는 이펙트
+	OBJID	m_objIdVisPet;	// Inventory position of the summoned Bi-pet
+	DWORD	m_dwMoverSfxId; // Effect attached to the mover
 
 private:
-	DWORD	m_dwPetId;	// 소환중이 펫의 인벤토리 위치(自), 소환중인 펫 인덱스(他)
+	DWORD	m_dwPetId;	// Inventory position of the summoned pet (self), summoned pet index (others)
 public:
 	DWORD	GetPetId( void ) const	{	return m_dwPetId;	}
 	void	SetPetId( DWORD dwPetId )		{	m_dwPetId	= dwPetId;	}
@@ -340,8 +340,8 @@ public:
 
 	int		m_nCoupon;
 
-	int				m_nHonor;					// 달인선택 
-	int				m_aHonorTitle[MAX_HONOR_TITLE];			// 달인수치
+	int				m_nHonor;					// Master selection
+	int				m_aHonorTitle[MAX_HONOR_TITLE];			// Master value
 	void			SetHonorCount(int nIdx , int nCount )	{	m_aHonorTitle[nIdx] = nCount;	}
 
 	LONG			m_nPlusMaxHitPoint;
@@ -363,7 +363,7 @@ public:
 #endif // __DBSERVER
 	
 	DWORD			m_dwStateMode;
-	OBJID			m_dwUseItemId;					// 비행 시전 시간
+	OBJID			m_dwUseItemId;					// Flight casting time
 	LPQUEST			m_aQuest;
 	LPWORD			m_aCompleteQuest; 
 	size_t			m_nQuestSize;

@@ -1,8 +1,8 @@
 /*************************************************************
  *													         *	
- *  정수만이 가능한 Recursive descent parser		         *	
- *  변수의 사용이 가능하고 함수를 호출할 수 있으며,			 *
- *  goto 명령 등 Little C에서 제공하지 않는 기능을 제공한다. *
+ *  Integer-only recursive descent parser		         *	
+ *  Supports variables and function calls,			 *
+ *  goto command etc.: provides features Little C does not. *
  *                            								 *			        
  *  by Travis nam			                       			 *
  *												             *			
@@ -44,7 +44,7 @@ Command _table[] =
 	"#include",INCLUDE , 
 	"enum"	  ,ENUM    , 
 	" "       ,FINISHED,
-	0         ,END      // 테이블의 끝을 표시
+	0         ,END      // Mark the end of the table
 };
 
 
@@ -170,7 +170,7 @@ int CScript::GetTkn( BOOL bComma )
 
 	if( tokenType == DELIMITER ) 
 	{
-		if( *token == '{' || *token == '}' ) // 블럭 처리
+		if( *token == '{' || *token == '}' ) // Block handling
 			tokenType = BLOCK;
 	}
 	else
@@ -190,7 +190,7 @@ int CScript::GetToken( BOOL bComma )
 
 	if( tokenType == IDENTIFIER ) 
 	{
-		// 인터프리터 모드에서만 실행 
+		// Run only in interpreter mode 
 		if( IsInterpriterMode() )
 		{
 			std::map<std::string, std::string>::iterator i = CScript::m_mapString.find( m_mszToken );
@@ -213,7 +213,7 @@ int CScript::GetToken( BOOL bComma )
 				{
 					if( m_dwDef == 1 )
 					{
-						// 프로퍼티 때문에. =을 -1로 사용하는 것은 잠정적으로 문제가 있음.
+						// Because of properties. Using = as -1 is a potential problem.
 						if( *token != '\0' && *token != '=' && *token != '-' && *token != '+' ) 
 						{
 							CString string;
@@ -223,7 +223,7 @@ int CScript::GetToken( BOOL bComma )
 					}
 					else if( m_dwDef == 2 )
 					{
-						// 키워드도 아니고, 내장함수도 아니고, 유저함수도 아니라면 도대체 뭐지?
+						// If it's not a keyword, built-in function, or user function, what on earth is it?
 						tok			= LookUp( token );
 						if( !( tok ) && InternalFunc( token ) == -1 && FindFunc( token ) == FALSE && *token != '#' )
 						{
@@ -436,7 +436,7 @@ void CScript::ExecDefine()
 
 char CScript::LookUp(const char *s)
 {
-	if(!process) // 인터프리터 
+	if(!process) // Interpreter 
 	{
 	#ifdef __REMOVE_SCIRPT_060712
 		if( memcmp( s, "#define", 7 ) == 0 )
@@ -447,20 +447,20 @@ char CScript::LookUp(const char *s)
 				return cmd = static_cast< char >( _table[i].tok );
 	#endif // __REMOVE_SCIRPT_060712
 	}
-	else if(s[0]=='@')  // 컴파일
+	else if(s[0]=='@')  // Compile
 		return static_cast< char >( _table[atoi(&s[1])].tok );
 	return 0;
 }
 
 int CScript::InternalFunc(char *s)
 {
-	if(!process) // 인터프리터
+	if(!process) // Interpreter
 	{
 		for(int i = 0; interFunc[i].p; i++)
 			if(!strcmp(interFunc[i].name,s))
 				return i;
 	}
-	else // 컴파일 
+	else // Compile 
 	if(s[0]=='$') 
 		return atoi(&s[1]);
 	return -1;
@@ -555,10 +555,10 @@ BOOL CScript::LookupDefine( LPCTSTR lpszString, int& rValue )
 
 //
 // remark 
-//   lpId라는 define의 내용이 숫자라면 숫자를 돌려준다.
+//   If the content of the define lpId is a number, return the number.
 // 
 // return 
-//   그 Define에 Number를 돌려준다. 다른 경우 -1
+//   Return the Number for that Define. Otherwise -1
 //  
 int CScript::GetDefineNum(LPCTSTR lpId)
 {
@@ -569,7 +569,7 @@ int CScript::GetDefineNum(LPCTSTR lpId)
 }
 
 //
-// XX_로 시작하는 것을 찾아준다.
+// Find those starting with XX_.
 //
 void CScript::GetFindIdToArray(LPCTSTR lpStrDef,CStringArray* pStrArray)
 {
@@ -579,7 +579,7 @@ void CScript::GetFindIdToArray(LPCTSTR lpStrDef,CStringArray* pStrArray)
 	for( it = m_defines.begin(); it != m_defines.end(); ++it )
 	{
 		strValue = it->first;
-		if( strValue.find( lpStrDef ) == 0 )	// 인덱스 0에서 찾았으면 결과배열에 넣는다.
+		if( strValue.find( lpStrDef ) == 0 )	// If found at index 0, put it in the result array.
 			pStrArray->Add( strValue.c_str() );
 	}
 }
@@ -611,7 +611,7 @@ void CScript::Compile()
 				Write(&cplProg,"\"");
 				break;
 			case IDENTIFIER:
-				// 인터널 펑션만 컴파일한다.
+				// Compile internal functions only.
 				if((r=IsFunc(token))!=-1) 
 				{
 					str[0] = '$';	
@@ -880,12 +880,12 @@ void CScript::EvalExp0(int *value)
 				{
 					switch( op )
 					{
-					case '+': *pnValue += *value; break; // += 처리 
-					case '-': *pnValue -= *value; break; // -= 처리 
-					case '*': *pnValue *= *value; break; // *= 처리 
-					case '/': *pnValue /= *value; break; // /= 처리 
-					case '|': *pnValue |= *value; break; // |= 처리 
-					case '&': *pnValue &= *value; break; // &= 처리 
+					case '+': *pnValue += *value; break; // += handling 
+					case '-': *pnValue -= *value; break; // -= handling 
+					case '*': *pnValue *= *value; break; // *= handling 
+					case '/': *pnValue /= *value; break; // /= handling 
+					case '|': *pnValue |= *value; break; // |= handling 
+					case '&': *pnValue &= *value; break; // &= handling 
 					}
 				}
 			}
@@ -1054,11 +1054,11 @@ int CScript::InterpBlock(int aaa)
 		}
 		if( retSign ) 
 		{
-			// retSign은 블럭으로 리커시브 된 상태를 계속 리턴하게 해준다.
-			// 리커시브 상태의 서브 함수에서 return한다. 코드 3
+			// retSign makes the recursed-by-block state keep being returned.
+			// Return from a sub function in the recursive state. Code 3
 			if( blocktos-- != 1 )	
 				return 3;
-			// 모든 블럭의 재귀 호출이 리턴되면 retSign을 0으로 리셋한다.
+			// When all block recursive calls have returned, reset retSign to 0.
 			retSign = 0; 
 			return 0;
 		}
@@ -1156,7 +1156,7 @@ void CScript::Call()
 		fi.label  = labeltos;
 		fi.answer = answerCnt;
 		fi.block  = blocktos;
-		retValue  = TRUE; // 펑션의 디폴트 리턴값은 1이다.
+		retValue  = TRUE; // The default return value of a function is 1.
 		FuncPush(fi);          // save local var stack index
 		m_pProg      = loc; 	   // reset m_pProg to start of function
 		GetParams(); 		   // load the functuon's parameters with the values of the arguments
@@ -1444,7 +1444,7 @@ void CScript::ExecFor()
 	m_pProg++; // get past the ; 
 	temp = m_pProg;
 	for(;;) {
-		cond = 1; // 다음 Compute에서 비교대상이 없으면 (;;) cond = 1을 유지하여 무한루프를 돌게 한다. 
+		cond = 1; // If there is nothing to compare in the next Compute (;;), keep cond = 1 to loop infinitely. 
 		Compute(&cond); // check the condition 
 		if(*token!=';') SntxErr( NULL, SEMI_EXPECTED);
 		m_pProg++; // get past the ; 

@@ -10,7 +10,7 @@ extern CParty g_Party;
 
 #include "WndManager.h"
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"		//sun: 11, Character info integration
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndPartyCtrl
@@ -88,13 +88,13 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 
 //	pt.y -= ( m_nFontHeight + 3 ) * m_wndScrollBar.GetScrollPos();
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessenger* pWndMessenger = (CWndMessenger*)GetWndBase( APP_MESSENGER_ );
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	
 	int nMax = g_Party.m_nSizeofMember;
-	// 눈에 보이는 갯수가 페이지라인수 보다 크면 보이는 갯수를 페이지라인수로 조정 
+	// If the visible count exceeds the page line count, adjust the visible count to the page line count 
 	if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
 		nMax = m_wndScrollBar.GetScrollPage() + m_wndScrollBar.GetScrollPos();
 	if( nMax < m_wndScrollBar.GetScrollPos() )
@@ -107,29 +107,29 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 	{
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[i].m_uPlayerId );
 		CString strMember;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( g_Party.m_aMember[i].m_uPlayerId );
 		int nJob	= pPlayerData->data.nJob;
 		int nSex	= pPlayerData->data.nSex;
 		
-		// 상태에 따라 색 변경
+		// Change color depending on state
 		DWORD dwColor = 0xff000000;
 		if( IsValidObj(pObjMember) )
 		{
 			if( pObjMember->GetHitPoint() == 0 ) 
-				dwColor = 0xffff0000; // 죽은놈
+				dwColor = 0xffff0000; // Dead one
 			else 
 				if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) < 0.1f ) 
-					dwColor = 0xffffff00; // HP 10% 이하인 놈
+					dwColor = 0xffffff00; // One with HP at or below 10%
 			strMember.Format( "%d %s", pObjMember->GetLevel(), pObjMember->GetName() );
 		}
 		else
 		{
-			dwColor = 0xff878787; // 디폴트는 주위에 없는 놈
+			dwColor = 0xff878787; // Default is one not nearby
 			if( g_Party.m_aMember[ i ].m_bRemove ) 
-				dwColor = 0xff000000; // 서버에 없는 놈
+				dwColor = 0xff000000; // One not on the server
 
-			strMember.Format( "?? %s", pPlayerData->szPlayer );				//sun: 11, 캐릭터 정보 통합
+			strMember.Format( "?? %s", pPlayerData->szPlayer );				//sun: 11, Character info integration
 		}
 		if( i == m_nCurSelect )
 			dwColor = 0xff6060ff; 
@@ -154,7 +154,7 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 
 		if( MAX_EXPERT <= nJob )
 		{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 			if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 				pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * nSex ), &pVertices, 0xffffffff );
 			else if( MAX_MASTER <= nJob )
@@ -191,7 +191,7 @@ void CWndPartyCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 			if( g_pPlayer != pObjMember ) 
 			{
 				if( IsValidObj(pObjMember ) ) 
-				{ // 화면에 없는놈은 패스...
+				{ // Skip those not on screen...
 					g_WorldMng()->SetObjFocus( pObjMember );
 					return;
 				}
@@ -210,7 +210,7 @@ void CWndPartyCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 	CRect rect;
 	
 	int nMax = g_Party.m_nSizeofMember;
-	// 눈에 보이는 갯수가 페이지라인수 보다 크면 보이는 갯수를 페이지라인수로 조정 
+	// If the visible count exceeds the page line count, adjust the visible count to the page line count 
 	if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
 		nMax = m_wndScrollBar.GetScrollPage();
 	
@@ -224,7 +224,7 @@ void CWndPartyCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 			m_nCurSelect = i;
 			if( g_pPlayer != pObjMember ) 
 			{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				CWndMessage* pWndMessage	= g_WndMng.OpenMessage( CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ) );
 			}
 		}

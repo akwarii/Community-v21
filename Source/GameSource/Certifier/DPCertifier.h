@@ -7,7 +7,7 @@
 #include <map>
 
 
-// 초당 접속자를 제한한다.
+// Limit connections per second.
 class CLoginLimit
 {
 private:

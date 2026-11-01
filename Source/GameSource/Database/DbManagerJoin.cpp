@@ -56,7 +56,7 @@ void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dw
 	ar.WriteString( szBankPass );
 	ar << dwPlayTime;
 	ar << nMaximumLevel;
-	WriteTag(ar, nTags, tags);	// 쪽지 쓰기 
+	WriteTag(ar, nTags, tags);	// Write note 
 	ar.WriteString( szTimeGuild );
 	ar << pMover->m_dwReturnWorldID;
 	ar << pMover->m_vReturnPos;
@@ -86,16 +86,16 @@ void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dw
 }
 
 /*
-캐릭터 복구시 - 뱅크가 사라지는 문제 
+When restoring a character - problem of the bank disappearing 
 
-캐릭터 생성
-해당 캐릭의 뱅크슬롯에 아이템 넣음
-캐릭터 삭제
-캐릭터 복구
-로그인 
+Create character
+Put an item in that character's bank slot
+Delete character
+Restore character
+Log in 
 S8
-result set의 뱅크 정보를 읽지 않음 ( 캐쉬 hit 이기 때문에 )
-캐릭터를 새로 읽어도 뱅크는 새로 읽지 않음( 캐쉬에 있기 때문에 )
+The bank info of the result set is not read ( because of a cache hit )
+Even if the character is re-read, the bank is not re-read ( because it is in the cache )
 */
 
 void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPED_PLUS lpDBOP )
@@ -157,12 +157,12 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( byDBDataSlot );
 	// END110520
 
-	// 임시 변수에 쿼리 결과를 저장한다
+	// Store the query result in temporary variables
 	CMover	mover;
 
 	// BEGIN110520
 //	mover.m_nSlot	= nSlot;
-	mover.m_nDBDataSlot				= byDBDataSlot;		// 캐릭터 고유의 슬롯넘버를 저장
+	mover.m_nDBDataSlot				= byDBDataSlot;		// Store the character's own slot number
 	// END110520
 
 	mover.m_dwPCBangClass			= dwPCBangClass;
@@ -390,7 +390,7 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 		{
 			if( pCache->pMover[byProgramDataSlot]->m_idPlayer == mover.m_idPlayer )
 			{
-				bExists		= TRUE;		// 캐시에 남아있는 캐릭터면 캐시 정보를 사용한다
+				bExists		= TRUE;		// If the character remains in the cache, use the cache info
 			}
  			else
  			{
@@ -416,8 +416,8 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 		bRefresh = TRUE;
 	}
 
-	// 처음 접속하는 계정이거나 새로고침이 설정되어 있는
-	// 캐릭터의 경우 어카운트 캐시에 은행을 복사한다
+	// For a character of an account connecting for the first time or with refresh set,
+	// copy the bank to the account cache
 	if( bCacheHit == FALSE || bRefresh == TRUE )
 	{
 		for( int j = 0 ; j < MAX_CHARACTER_SLOT ; j++ )
@@ -430,10 +430,10 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	}
 
 	pMover->Lock();
-	// 캐릭터가 캐시에 없거나 새로고침이 설정되어 있으면
-	// 모든 정보를 복사한다
+	// If the character is not in the cache or refresh is set,
+	// copy all info
 	pMover->Copy( &mover, !bExists || bRefresh );
-	// 캐릭터에 은행을 복사한다
+	// Copy the bank to the character
 	for( int j = 0; j < MAX_CHARACTER_SLOT; j++ )
 	{
 		pMover->m_Bank[j].Copy( pCache->m_Bank[j] );
@@ -443,15 +443,15 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	memcpy( pMover->m_dwGoldBank, pCache->m_dwGoldBank, sizeof(DWORD) * MAX_CHARACTER_SLOT );
 
 	pMover->PeriodTick();
-	// 임시 변수에 모든 정보를 복사한다.
-	// 이것은 락이 없는 상태에서 쿼리를 실행하기 위해서이다
+	// Copy all info to temporary variables.
+	// This is to run the query without holding a lock
 	mover.Copy( pMover, TRUE );
 	pMover->Unlock();
 
 	m_AccountCacheMgr.AddAccount( pMover->m_idPlayer, lpDBOP->AccountInfo.szAccount, bCacheHit, pCache );
 	m_AddRemoveLock.Leave();
 
-	// 지급, 삭제
+	// Give, delete
 	BOOL bResult	= FALSE;
 	bResult
 		= SendItemtoCharacter( &mover, qry, qry1, qrylog, lpDBOP );
@@ -462,15 +462,15 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	bResult	= mover.RemoveItemIK3()
 		|| bResult;
 	/*
-		- 문제 -
-			임시 변수에서 지급 삭제가 이루어졌기 때문에,
-			해당 사용자의 월드 서버로의 진입이 실패할 경우 자료가
-			유실 될 수 있다. 따라서 이에 대한 처리가 필요하다.
-		- 해결 -
-			1. 지급, 삭제로 인하여 변경이 있을 경우 캐시에 재 복사한다.
-			2. 지급과 삭제에 대한 쿼리부분에 대한 결과를 임의의 자료에
-				저장하고 이를 메모리에서 처리한다.
-			- 현재 1, 추후 2로 수정 예정
+		- Problem -
+			Since give/delete was performed on temporary variables,
+			if that user fails to enter the world server, data
+			can be lost. So this needs to be handled.
+		- Solution -
+			1. If there is a change due to give/delete, copy to the cache again.
+			2. Store the results of the give and delete queries in separate data
+				and process them in memory.
+			- Currently 1, to be changed to 2 later
 	*/
 	if( bResult )
 	{
@@ -496,7 +496,7 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	g_dpCoreSrvr.SendMemberTime( mover.m_idPlayer, szTimeGuild );
 
 	//////////////////////////////////////////////////////////////////////////
-	// TODO 텔레포트 지도 등록지점 데이터 전송
+	// TODO Send teleport map registration point data
 	SelectTeleportMapPointList( qry, idPlayer, lpDBOP );
 	//////////////////////////////////////////////////////////////////////////
 }

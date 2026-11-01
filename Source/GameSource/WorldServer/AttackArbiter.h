@@ -17,12 +17,12 @@ public:
 
 private:
 	DWORD			m_dwMsg;
-	CMover*			m_pAttacker;		// 공격자 
-	CMover*			m_pDefender;		// 피격자 
+	CMover*			m_pAttacker;		// Attacker
+	CMover*			m_pDefender;		// Victim
 	DWORD			m_dwAtkFlags; 
 	int				m_nParam;
-	BOOL			m_bTarget;			// 타켓팅되었는가? - 광역일 경우 m_bTarget가 FALSE이면 주변에 있는 넘
-	int				m_nReflect;			// 반사데미지 0 일반, 1 : 당한넘(공격한넘), 2 : 준넘(방어한넘)
+	BOOL			m_bTarget;			// Was it targeted? - For area attacks, if m_bTarget is FALSE it is a nearby unit
+	int				m_nReflect;			// Reflect damage: 0 normal, 1: the victim (attacker), 2: the giver (defender)
 	int m_nReflectDmg;
 
 public:

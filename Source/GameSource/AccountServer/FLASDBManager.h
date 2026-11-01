@@ -8,10 +8,10 @@
 
 enum QUERYMODE
 {	
-	ACCOUNT_ON			// 유저로그인 
-	, ACCOUNT_OFF		// 유저로그아웃  
-	, LOG_SM_ITEM		// 유료화아이템 관련 
-	, QUERY_BILLINGINFO	// 빌링정보를 쿼리 
+	ACCOUNT_ON			// User login 
+	, ACCOUNT_OFF		// User logout  
+	, LOG_SM_ITEM		// Paid item related 
+	, QUERY_BILLINGINFO	// Query billing info 
 	, RELOAD_PROJECT
 };
 
@@ -23,7 +23,7 @@ typedef	struct _T_AS_DBOVERLAPPED
 	int				nQueryMode;
 	char			szQuery[4096];
 	char			szAccount[MAX_ACCOUNT];
-	DWORD			dwKey;		// 요청, 로그아웃, 로그인, 응답의 케이스에 account를 구분하기 위해서 사용한다.
+	DWORD			dwKey;		// Used to distinguish the account in the request, logout, login, and response cases.
 	int				nExtra;
 	BYTE			lpBuf[2048];
 	DWORD			dwBufSize;

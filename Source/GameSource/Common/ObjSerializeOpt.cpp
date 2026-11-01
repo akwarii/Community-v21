@@ -12,7 +12,7 @@
 	LPBYTE lpBuf	= ar.GetBuffer( &nBufSize );
 #endif	// __GETBLOCK
 
-#include "honor.h"		//sun: 13, 달인
+#include "honor.h"		//sun: 13, Master
 
 void CObj::Serialize( CAr & ar, int nMethod )	// 21
 {
@@ -60,7 +60,7 @@ void CObj::Serialize( CAr & ar, int nMethod )	// 21
 }
 
 #if defined(__WORLDSERVER) || defined(__CLIENT)
-// 장어구이, 신속의 두루마리 등의 예외처리
+// exception handling for grilled eel, scroll of speed, etc.
 void CMover::OnApplySM()
 {
 #ifdef __WORLDSERVER
@@ -185,7 +185,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 			ar << m_dwPKExp;
 			ar << m_nFame;
 			ar << (u_char)m_nDuel;
-			ar << m_nHonor;		//sun: 13, 달인 
+			ar << m_nHonor;		//sun: 13, Master 
 			{
 				for( DWORD dwObjIndex = 0; dwObjIndex < MAX_HUMAN_PARTS; ++dwObjIndex )
 				{
@@ -213,7 +213,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar << (u_short)m_nManaPoint;
 				ar << (u_short)m_nFatiguePoint;
 
-				ar << m_nTutorialState;			//sun: 12, 튜토리얼 개선
+				ar << m_nTutorialState;			//sun: 12, tutorial improvement
 
 				ar << m_nFxp;
 				
@@ -258,17 +258,17 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar << m_nAttackResistLeft;
 				ar << m_nAttackResistRight;
 				ar << m_nDefenseResist;
-				ar << m_nAngelExp;			//sun: 8차 엔젤 소환 Neuz, World, Trans
-				ar << m_nAngelLevel;		//sun: 8차 엔젤 소환 Neuz, World, Trans
+				ar << m_nAngelExp;			//sun: 8th Angel summon Neuz, World, Trans
+				ar << m_nAngelLevel;		//sun: 8th Angel summon Neuz, World, Trans
 				m_Inventory.Serialize( ar );
 				for( int k = 0 ; k < MAX_CHARACTER_SLOT ; ++k )
 				{
 					m_Bank[k].Serialize( ar );
 				}
-				ar << GetPetId();			//sun: 9, 9-10차 펫 // 소환 중인 펫 인벤토리 위치
-				m_Pocket.Serialize( ar );	//sun: 11, 주머니
+				ar << GetPetId();			//sun: 9, 9th-10th pets // inventory position of the summoned pet
+				m_Pocket.Serialize( ar );	//sun: 11, pouch
 				ar << m_dwMute;
-//sun: 13, 달인
+//sun: 13, Master
 				for( int i = 0 ; i < MAX_HONOR_TITLE ; ++i )
 				{
 					ar << m_aHonorTitle[i];
@@ -297,7 +297,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 // 					}
 // 				}
 // 				ar.WriteReservedSpace( nSizeTag, &uSize, sizeof( uSize ) );
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pets
 				DWORD dwPetId	= NULL_ID;
 
 				char* pszPetName	= "";		//sun: ?, __PET_1024
@@ -364,7 +364,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 		ar >> nMotion;							// m_dwMotion
 
 		#if defined(__WORLDSERVER) || defined(__CLIENT)
-				m_dwMotion = (DWORD)nMotion;	// 성별도 정해지지 않는 상태에서는 SetMotion호출하지 않는다.
+				m_dwMotion = (DWORD)nMotion;	// do not call SetMotion while gender is not yet determined.
 		#else	// defined(__WORLDSERVER) || defined(__CLIENT)
 			m_dwMotion = (DWORD)nMotion;
 		#endif
@@ -465,11 +465,11 @@ void CMover::Serialize( CAr & ar, int nMethod )
 			ar >> m_dwPKExp;
 			ar >> m_nFame;
 			ar >> (u_char&)m_nDuel;
-//sun: 13, 달인
+//sun: 13, Master
 			int nTemp = -1;
 			ar >> nTemp;
 #ifdef __CLIENT
-			if(m_nHonor != nTemp)// 달인선택 
+			if(m_nHonor != nTemp)// Master selection 
 			{
 				m_nHonor = nTemp;
 				SetTitle(CTitleManager::Instance()->GetTitle(m_nHonor));
@@ -488,7 +488,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 			
 			for( int j = 0 ; j < SM_MAX ; ++j )
 				ar >> m_dwSMTime[j];
-			// 장어구이, 신속의 두루마리 등의 예외처리는 m_nPlusMaxHitPoint등이 세트되고 OnApplySM() 실행한다.
+			// for exception handling of grilled eel, scroll of speed, etc., m_nPlusMaxHitPoint etc. are set and then OnApplySM() is executed.
 
 			if( nMethod == METHOD_NONE )
 			{
@@ -497,7 +497,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 				ar >> (u_short&)m_nManaPoint;
 				ar >> (u_short&)m_nFatiguePoint;
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvement
 				ar >> m_nTutorialState;
 #ifdef __CLIENT
 				g_Option.m_nTutorialLv	= m_nTutorialState;
@@ -513,7 +513,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar >> m_nSkillPoint;
 				ar >> m_nDeathExp;
 				ar >> m_nDeathLevel; 
-				DWORD dwJobLv[MAX_JOB];		// 사용하지 않음 
+				DWORD dwJobLv[MAX_JOB];		// not used 
 				ar.Read( (void*)dwJobLv, sizeof(DWORD) * MAX_JOB );
 				ar >> m_idMarkingWorld;
 				ar >> m_vMarkingPos;
@@ -535,7 +535,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 				/************************************************************************/
 				/* 
-				변경된 유저의 스킬데이터만 DB 저장하기 위해 사용된 방법. 현재는 모두 다시 저장하므로 사용하지 않음.
+				method used to save only the changed user skill data to DB. Not used now since everything is saved again.
 				*/
 				/************************************************************************/
 
@@ -565,8 +565,8 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar >> m_nAttackResistRight;
 				ar >> m_nDefenseResist;
 
-				ar >> m_nAngelExp;		//sun: 8차 엔젤 소환 Neuz, World, Trans
-				ar >> m_nAngelLevel;	//sun: 8차 엔젤 소환 Neuz, World, Trans
+				ar >> m_nAngelExp;		//sun: 8th Angel summon Neuz, World, Trans
+				ar >> m_nAngelLevel;	//sun: 8th Angel summon Neuz, World, Trans
 
 				m_Inventory.Deserialize( ar );
 				for( int k = 0 ; k < MAX_CHARACTER_SLOT ; ++k )
@@ -578,7 +578,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				if( pItemElem )
 					m_dwRideItemIdx		= pItemElem->m_dwItemId;
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pets
 				DWORD dwPetId;
 				ar >> dwPetId;
 				SetPetId( dwPetId );
@@ -589,10 +589,10 @@ void CMover::Serialize( CAr & ar, int nMethod )
 					m_pet.SetName( const_cast<char*>( pPet->GetName() ) );
 	#endif	// __CLIENT
 
-				m_Pocket.Serialize( ar );		//sun: 11, 주머니
+				m_Pocket.Serialize( ar );		//sun: 11, pouch
 
 				ar >> m_dwMute;
-//sun: 13, 달인
+//sun: 13, Master
 #ifdef __CLIENT
 				CTitleManager::Instance()->InitEarned();
 #endif	// __CLIENT
@@ -607,7 +607,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 					}
 					else
 					{
-						// 획득된 타이틀이지만 요구사항을 충족못하게 될때
+						// when an acquired title no longer meets its requirements
 						if(CTitleManager::Instance()->IsEarned(l))
 						{
 							CTitleManager::Instance()->RemoveEarned(l);
@@ -643,7 +643,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 				if( m_aEquipInfo[PARTS_RIDE].dwItemID != 0 )
 					m_dwRideItemIdx		= m_aEquipInfo[PARTS_RIDE].dwItemID;
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pets
 				DWORD dwPetId;
 				ar >> dwPetId;
 				SetPetId( dwPetId );

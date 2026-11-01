@@ -67,7 +67,7 @@ BOOL FLAggroProp::Load()
         FLAggroProp::FLData * pData		= new FLAggroProp::FLData( s_dwAggroID, strAggroName.c_str() );
 		for( ;; )
 		{
-			//완료 }
+			//Done }
 			script.GetToken();		//skip next
 			if( script.Token == "}" )
 				break;
@@ -225,7 +225,7 @@ FLAggro::~FLAggro()
 
 void		FLAggro::Initialize( const OBJID ownerOBJID )
 {
-	FLASSERT( ownerOBJID != NULL_ID && ownerOBJID != 0 );	///이상한 ID들어오면 안됨.		//&& m_OwnerOBJID == NULL_ID ); //이상한 ID들어오면 안됨. 한번만 초기화 되어야함.
+	FLASSERT( ownerOBJID != NULL_ID && ownerOBJID != 0 );	///Strange IDs must not come in.\t\t//&& m_OwnerOBJID == NULL_ID ); //Strange IDs must not come in. Must be initialized only once.
 	Clear();
 
 	m_OwnerOBJID				= ownerOBJID;
@@ -288,12 +288,12 @@ void  FLAggro::SumHealAggro( CMover & Healer, CMover & Target, const int nOverHe
 
 	for( FLAggro::MapAggroOwner::iterator it = Target.m_AggroOwnerList.begin(); it != Target.m_AggroOwnerList.end(); ++it )
 	{
-		// 몬스터 체크
+		// Monster check
 		CMover * pMonster	= prj.GetMover( it->first );		
 		if( IsValidObj( pMonster ) == FALSE )									
 			continue;
 
-		// AggroMng 찾기
+		// Find AggroMng
 		FLAggro * pAggro		= pMonster->GetAggroMng();
 		if( pAggro == NULL )
 			return;
@@ -308,14 +308,14 @@ void  FLAggro::SumHealAggro( CMover & Healer, CMover & Target, const int nOverHe
 		UINT64 u64Aggro				= 0;
 		switch( dwExeTarget )
 		{
-			// 단일 힐
+			// Single heal
 		case EXT_SELFCHGPARAMET:	case EXT_ANOTHER:		case EXT_ANOTHERWITH:
 			{
 				if( ( int )xRandom( 100 ) < ( pPropData->nSingleHealDice + nAggroRate ) )
 					u64Aggro		= ( UINT64 )( pAggro->getMaxAggro() + ( pMonster->GetMaxOriginHitPoint() * ( pPropData->nHealRate / 100.0f  ) * AGGRO_UNIT_VALUE ) );
 			}
 			break;
-			// 그룹 힐
+			// Group heal
 		case EXT_TROUPE:			case EXT_TROUPEWITH:
 			{
 				if( ( int )xRandom( 100 ) < ( pPropData->nGroupHealDice + nAggroRate ) )
@@ -347,7 +347,7 @@ BOOL FLAggro::SumAttackAggro( CMover & Monster, const OBJID nAttackerObjid, cons
 
 BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObjid )
 {
-	//// 몬스터 체크
+	//// Monster check
 	if( IsValidObj( & Monster ) == FALSE || nAttackerObjid == NULL_ID )		
 	{
 		return FALSE;
@@ -363,7 +363,7 @@ BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObji
 		return FALSE;
 
 
-	// aggro 찾기
+	// Find aggro
 	FLAggro * pAggro		= Monster.GetAggroMng();
 	if( pAggro == NULL )
 		return FALSE;
@@ -392,7 +392,7 @@ BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObji
 
 BOOL FLAggro::SumFirstTargetAggro( CMover & Monster, const OBJID nTargetObjid )
 {
-	// 몬스터 체크
+	// Monster check
 	if( IsValidObj( & Monster ) == FALSE || nTargetObjid == NULL_ID )		
 		return FALSE;
 
@@ -404,7 +404,7 @@ BOOL FLAggro::SumFirstTargetAggro( CMover & Monster, const OBJID nTargetObjid )
 		return FALSE;
 
 
-	// aggro manager 찾기
+	// Find aggro manager
 	FLAggro * pAggro		= Monster.GetAggroMng();
 	if( pAggro == NULL)
 		return FALSE;
@@ -460,7 +460,7 @@ BOOL FLAggro::SumNextTagerAggro( CMover & Monster, CMover & ValidTarget )
 
 BOOL FLAggro::SumAggro( CMover & Monster, CMover & Player, const UINT64 u64Aggro )
 {
-	// 몬스터 체크
+	// Monster check
 	if( IsValidObj( & Monster ) == FALSE || IsValidObj( & Player ) == FALSE )		
 		return FALSE;
 
@@ -536,7 +536,7 @@ void FLAggro::Clear()
 	}
 
 
-	// 어그로 관련 AI인가 확인.
+	// Check whether it is an aggro-related AI.
 	FLAggro * pAggro		= pOwner->GetAggroMng();
 	if( pAggro == NULL )
 		return;
@@ -660,13 +660,13 @@ BOOL FLAggro::sumAggro_autoInsert( const OBJID objid, const UINT64 u64Aggro )
 
 	UINT64 & u64Tot				= it->second;
 
-	if( ( u64Tot + u64Aggro ) < u64Tot	)		//overflow인지 검사
+	if( ( u64Tot + u64Aggro ) < u64Tot	)		//Check for overflow
 		u64Tot					= std::numeric_limits< UINT64 >::max();
 	else
 		u64Tot					= u64Tot + u64Aggro;
 
 
-	//어그로 모니터링 GM 명령
+	//Aggro monitoring GM command
 	CMover * pMover			= prj.GetMover( objid );
 	if( IsValidObj( pMover ) == TRUE || pMover->IsPlayer() == TRUE )
 	{

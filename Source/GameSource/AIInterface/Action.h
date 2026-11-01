@@ -142,8 +142,8 @@ public:
 
 protected:
 
-	DWORD			m_dwState;			// 동작 상태 - 외부에서 직접 건드리지 말것.
-	DWORD			m_dwStateFlag;		// 동작 상태 플래그
+	DWORD			m_dwState;			// Motion state - do not touch directly from outside.
+	DWORD			m_dwStateFlag;		// Motion state flag
 	CMover*			m_pMover;
 	
 public:
@@ -159,7 +159,7 @@ public:
 
 	void			Init();
 
-	void			__ForceSetState( DWORD dwState );		// dwState값으로 강제로 세팅. 서버와 동기화때 외엔 사용하지 말것.
+	void			__ForceSetState( DWORD dwState );		// Force set to the dwState value. Do not use except when syncing with the server.
 	void			ClearStateFlag() { m_dwStateFlag = 0; }
 
 	void			AddStateFlag( DWORD dwFlag );
@@ -167,7 +167,7 @@ public:
 
 	DWORD			GetStateFlag() { return m_dwStateFlag; }
 
-	// 동작 설정/참조
+	// Motion set/reference
 	void			SetState( DWORD dwType, DWORD dwState );
 	void			SetMoveState( DWORD dwState );
 	void			SetTurnState( DWORD dwState ) { ResetState(OBJSTA_TURN_ALL);	m_dwState |= dwState; }

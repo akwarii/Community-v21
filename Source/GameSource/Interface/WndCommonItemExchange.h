@@ -27,7 +27,7 @@ namespace WndCommonItemExchange
 using namespace WndCommonItemExchange;
 
 //---------------------------------------------------------------------------------------------
-// 범용 아이템 교환 윈도우
+// General-purpose item exchange window
 //---------------------------------------------------------------------------------------------
 class CWndCommonItemExchange	:	public CWndNeuz
 {
@@ -46,20 +46,20 @@ private:
 	ExchangeItemListMap							m_mapExchangeItem;
 
 	typedef std::vector< ICONDRAWINFO >				vecIconDrawRect;	
-	vecIconDrawRect								m_vecIconDrawRect;					// 아이콘 그리기 영역 리스트
+	vecIconDrawRect								m_vecIconDrawRect;					// Icon drawing region list
 
-	BYTE										m_byConditionItemMaxCount;			// 필요 아이템 중 가장 많은 개수를 저장한다. ( 줄 맞춰 그리기 위해 )
-	BYTE										m_byPaymentItemMaxCount;			// 보상 아이템 중 가장 많은 개수를 저장한다. ( 줄 맞춰 그리기 위해 )
+	BYTE										m_byConditionItemMaxCount;			// Stores the largest count among required items. ( to draw aligned in rows )
+	BYTE										m_byPaymentItemMaxCount;			// Stores the largest count among reward items. ( to draw aligned in rows )
 
 	bool										m_bSendPacket;		
 
-	BYTE										m_byPaymentItemColorChangeCount;	// 보상 아이템 색상을 변경을 위한 카운트
-	CTimer										m_PaymentItemColorChangeTimer;		// 보상 아이템 색상 변경용 타이머
+	BYTE										m_byPaymentItemColorChangeCount;	// Count for changing the reward item color
+	CTimer										m_PaymentItemColorChangeTimer;		// Timer for changing the reward item color
 
-	ICONDRAWINFO								m_stCurrentOnMouseItemDrawInfo;		// 현재 마우스가 올라가 있는 아이템의 그리기 정보
+	ICONDRAWINFO								m_stCurrentOnMouseItemDrawInfo;		// Drawing info of the item the mouse is currently over
 
-	CWndCommonItemExchangeConfirm*				m_pWndCommonItemExchangeConfirm;	// 교환 개수 입력 창
-	DWORD										m_dwPossibleMaxExchangeCount;		// 교환 가능 한 최대 개수
+	CWndCommonItemExchangeConfirm*				m_pWndCommonItemExchangeConfirm;	// Exchange quantity input window
+	DWORD										m_dwPossibleMaxExchangeCount;		// Maximum exchangeable quantity
 
 
 public:

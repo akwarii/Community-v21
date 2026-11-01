@@ -49,7 +49,7 @@ void CItemUpgrade::LoadScript()
 		FLASSERT(0);
 	}
 
-	// 방어구 피어싱
+	// Armor piercing
 	lua.GetGloabal( "tSuitProb" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -60,7 +60,7 @@ void CItemUpgrade::LoadScript()
 	lua.Pop(0);
 
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
-	// 바루나 방어구 피어싱
+	// Varuna armor piercing
 	lua.GetGloabal( "tBarunaSuitProb" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -70,7 +70,7 @@ void CItemUpgrade::LoadScript()
 	}
 	lua.Pop(0);
 #endif
-	// 무기 피어싱
+	// Weapon piercing
 	lua.GetGloabal( "tWeaponProb" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -80,7 +80,7 @@ void CItemUpgrade::LoadScript()
 	}
 	lua.Pop(0);
 	
-	// 일반제련
+	// Normal refine
 	lua.GetGloabal( "tGeneral" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -90,7 +90,7 @@ void CItemUpgrade::LoadScript()
 	}
 	lua.Pop(0);
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-	// 코스튬 제련
+	// Costume refine
 	lua.GetGloabal( "tCostumeEnhance" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -100,7 +100,7 @@ void CItemUpgrade::LoadScript()
 	}
 	lua.Pop(0);
 #endif
- 	// 속성제련
+ 	// Attribute refine
 	lua.GetGloabal( "tAttribute" );
  	lua.PushNil();
  	while( lua.TableLoop( -2 ) )
@@ -115,7 +115,7 @@ void CItemUpgrade::LoadScript()
   	}
 	lua.Pop(0);
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
-	// 바루나 제련
+	// Varuna refine
 	lua.GetGloabal( "tBarunaNPCLevel" );
  	lua.PushNil();
  	while( lua.TableLoop( -2 ) )
@@ -198,7 +198,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		return;
 	}
 
-	if( pUser->m_vtInfo.GetOther() || pUser->m_vtInfo.VendorIsVendor() ) // 거래 중이면...
+	if( pUser->m_vtInfo.GetOther() || pUser->m_vtInfo.VendorIsVendor() ) // If trading...
 		return;	
 	
 	if( pUser->m_Inventory.IsEquip( pItemElem0->m_dwObjId ) )
@@ -207,7 +207,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		return;
 	}	
 
-	//////////////// 첫번째 아이템 //////////////// 
+	//////////////// First item ////////////////
 	if( !pItemElem0->IsPierceAble( NULL_ID, TRUE ) )
 	{
 		pUser->AddDefinedText( TID_PIERCING_POSSIBLE_ITEM );
@@ -219,13 +219,13 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	{
 		if( pMaterialProp->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE ) )
 		{
-			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 피어싱에 필요한 주사위가 아니면 불가능
+			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a die needed for piercing
 			return;
 		}
 		
 		if( IsUsableItem( pItemElem2 ) && pItemElem2->m_dwItemId != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 ))
 		{
-			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 상용아이템이 아니면 불가능
+			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
 			return;
 		}
 	}
@@ -235,13 +235,13 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) 
 			&& pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 		{
-			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 피어싱에 필요한 주사위가 아니면 불가능
+			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a die needed for piercing
 			return;
 		}
 		
 		if( IsUsableItem( pItemElem2 ) && pItemElem2->m_dwItemId != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemElem2->m_dwItemId != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))
 		{
-			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 상용아이템이 아니면 불가능
+			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
 			return;
 		}
 	}
@@ -291,8 +291,8 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		nPersent = GetSizeProb( pItemElem0 );
 
 	if( nPersent < (int)( xRandom( 10000 ) ) )
-	{	// 실패
-		if( pItemElem2 )								// 상용화 아이템을 사용하였으면...
+	{	// Failure
+		if( pItemElem2 )								// If a commercial item was used...
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING_PROTECTED" );
 //			aLogItem.RecvName = "PIERCING_PROTECTED";
 		//aLogItem.Action = "!";
@@ -305,11 +305,11 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 		pUser->AddDefinedText( TID_MMI_PIERCINGFAIL , "" );
 		
-		if( pItemElem2 == NULL )								// 상용화 아이템을 사용하지 않았다면 
-			pUser->RemoveItem( dwId1, 1 );	// 피어싱 대상 아이템은 삭제된다.			
+		if( pItemElem2 == NULL )								// If a commercial item was not used
+			pUser->RemoveItem( dwId1, 1 );	// The piercing target item is deleted.\t\t\t
 	}
 	else
-	{	// 성공			
+	{	// Success\t\t\t
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
 		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
 		pUser->UpdateItem( pItemElem0->m_dwObjId, UI_PIERCING_SIZE, pItemElem0->GetGeneralPiercingSize() + 1 );
@@ -323,7 +323,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
-	// 다이스와 유료아이템 삭제한다.
+	// Delete the dice and the paid item.
 	pUser->RemoveItem( dwId2, 1 );
 
 	if( dwId3 != NULL_ID )
@@ -345,7 +345,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 
 int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 {
-	// 편법으로...IK3_SOCKETCARD가 정상이면 슈트...
+	// As a workaround... if IK3_SOCKETCARD is valid, suit...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD ) )
 	{
 		//return m_vecSuitProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecSuitProb[pItemElem->GetGeneralPiercingSize()] : 0;
@@ -354,7 +354,7 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 			return it->second;
 	}
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
-	// IK3_SOCKETCARD가 정상이면 슈트...
+	// If IK3_SOCKETCARD is valid, suit...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD3 ) )
 	{
 		//return m_vecSuitProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecSuitProb[pItemElem->GetGeneralPiercingSize()] : 0;
@@ -364,7 +364,7 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 	}
 #endif
 	
-	// 편법으로...IK3_SOCKETCARD2가 정상이면 무기쪽...
+	// As a workaround... if IK3_SOCKETCARD2 is valid, weapon side...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD2 ) )
 	{
 		//return m_vecWeaponProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecWeaponProb[pItemElem->GetGeneralPiercingSize()] : 0;
@@ -378,7 +378,7 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 
 void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCard )
 {
-	// 인벤토리에 있는지 장착되어 있는지 확인을 해야 함
+	// Must check whether it is in the inventory or equipped
 	FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId );
 	FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwSocketCard );
 	if( IsUsableItem( pItemElem0 ) == FALSE || IsUsableItem( pItemElem1 ) == FALSE )
@@ -407,28 +407,28 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 		return;
 	}
 
-	// 장착되어 있는 아이템은 피어싱 못함
+	// Equipped items cannot be pierced
 	if( pUser->m_Inventory.IsEquip( pItemElem0->m_dwObjId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 		return;
 	}			
 
-	// 카드가 들어갈 아이템이 피어싱 가능한지 검사
+	// Check whether the item the card goes into can be pierced
 	if( !pItemElem0->IsPierceAble() )
 	{
 		pUser->AddDefinedText(  TID_PIERCING_POSSIBLE_ITEM, "" );
 		return;
 	}
 
-	//  IK3_SOCKETCARD?가 아니면 피어싱 못함
+	//  Cannot pierce if not IK3_SOCKETCARD?
 	if( !pItemElem0->IsPierceAble( pMaterialProp->dwItemKind3 ) )
 	{
 		pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL , "" );			
 		return;					
 	}
 
-	// 총 피어싱된수와 전체 수를 비교한다.
+	// Compare the total pierced count with the total count.
 	size_t nSize = pItemElem0->GetGeneralPiercingSize();
 
 	size_t nCount = 0;
@@ -438,7 +438,7 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 			nCount++;
 	}
 
-	// 빈곳이 없으면 중단
+	// Stop if there is no empty slot
 	if( nCount == nSize )
 	{
 		pUser->AddDefinedText( TID_PIERCING_ERROR_NOPIERCING, "" );
@@ -446,9 +446,9 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 	}
 
 	// 康
-	if( pUser->m_vtInfo.GetOther() )	// 거래중인 대상이 있으면?
+	if( pUser->m_vtInfo.GetOther() )	// If there is a trading partner?
 		return;
-	if( pUser->m_vtInfo.VendorIsVendor() )		// 내가 팔고 있으면?
+	if( pUser->m_vtInfo.VendorIsVendor() )		// If I am selling?
 		return;
 
 	LogItemInfo aLogItem;
@@ -468,10 +468,10 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
-		// 아이템 박기 성공~
+		// Item socketing succeeded~
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
-		// 재료 아이템 삭제
+		// Delete material item
 		pUser->RemoveItem( dwSocketCard, 1 );
 	}
 
@@ -531,20 +531,20 @@ void CItemUpgrade::OnPiercingRemove( FLWSUser* pUser, DWORD objId1, DWORD objId2
 		aLogItem.Gold2 = pUser->GetGold();
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem2, 1 );
 
-		// 재료 아이템 삭제
+		// Delete material item
 		pUser->RemoveItem( objId2, 1 );
 	}
 #endif
 
-	// 피어싱 옵션이 없는 경우
+	// When there is no piercing option
 	if( pItemElem->GetGeneralPiercingSize() == 0 || pItemElem->GetGeneralPiercingItemID( 0 ) == 0 )
 	{
 		pUser->AddDefinedText( TID_GAME_REMOVE_PIERCING_ERROR );
 		return;
 	}
 
-	int nPayPenya = 1000000; // 지불할 페냐
-//	if( pUser->GetGold() < nPayPenya )	// 페냐가 부족하다.
+	int nPayPenya = 1000000; // Penya to pay
+//\tif( pUser->GetGold() < nPayPenya )\t// Not enough Penya.
 	if( pUser->CheckUserGold( nPayPenya, false ) == false )
 	{
 		pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -557,7 +557,7 @@ void CItemUpgrade::OnPiercingRemove( FLWSUser* pUser, DWORD objId1, DWORD objId2
 	{
 		if( pItemElem->GetGeneralPiercingItemID( i ) != 0 )
 		{
-			pUser->AddGold( -nPayPenya );	// 페냐 지불
+			pUser->AddGold( -nPayPenya );	// Pay Penya
 			pUser->AddDefinedText( TID_GAME_REMOVE_PIERCING_SUCCESS );
 			pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_PIERCING, MAKELONG( i, 0 ) );
 
@@ -585,7 +585,7 @@ void	CItemUpgrade::OnEnchant( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem
 		return;
 	}
 
-	// 대상이 장착중인가?
+	// Is the target equipped?
 	if( pUser->m_Inventory.IsEquip( pItemMain->m_dwObjId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
@@ -604,7 +604,7 @@ void	CItemUpgrade::OnEnchant( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem
 		return;
 	}
 
-	if( pItemMain->m_nResistSMItemId != 0 ) // 상용화 아이템 적용중이면 불가능
+	if( pItemMain->m_nResistSMItemId != 0 ) // Not possible if a commercial item is being applied
 	{
 		pUser->AddDefinedText( TID_GAME_NOTUPGRADE );
 		return;
@@ -655,30 +655,30 @@ BYTE	CItemUpgrade::OnSmeltSafety( FLWSUser* pUser, FLItemElem* pItemMain, FLItem
 		return 0;
 	}
 
-	// 재료에 따라 분기
+	// Branch by material
 	switch( pMaterialProp->dwItemKind3 )
 	{
-		//	오리칼쿰일때
+		//\tWhen Orichalcum
 //		case IK3_ENCHANT:
 		case IK3_SMELT_ULTIMATE_MATERIAL:
 		case IK3_SMELT_GENERAL_MATERIAL:
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
 		case IK3_OPERCID:
 #endif
-			//	일반제련(일반 or 얼터멋웨폰인지 재검사)
+			//\tNormal refine (re-check whether normal or Ultimate Weapon)
 			return SmeltSafetyNormal( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
 
-		//	문스톤일때
+		//\tWhen Moonstone
 //		case IK3_PIERDICE:
 		case IK3_SMELT_ACCESSORY_MATERIAL:
-			//	악세서리인가
+			//\tIs it an accessory
 			if( pItemMain->IsAccessory() || pMainProp->IsAccessory() )
 				return SmeltSafetyAccessory( pUser, pItemMain, pItemMaterial, pItemProtScr );
-			//	피어싱인가
+			//\tIs it piercing
 			else if( pItemMain->IsPierceAble( NULL_ID, TRUE ) )
 				return SmeltSafetyPiercingSize( pUser, pItemMain, pItemMaterial, pItemProtScr );
 
-		// 속성카드 일때
+		// When it is an attribute card
 		case IK3_ELECARD:
 			return SmeltSafetyAttribute( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
 		
@@ -707,15 +707,15 @@ BYTE	CItemUpgrade::SmeltSafetyNormal( FLWSUser* pUser, FLItemElem* pItemMain, FL
 		return 0;
 	}
 
-	//	오리칼쿰인가, 빛나는 오리칼쿰인가
+	//\tIs it Orichalcum, or Shining Orichalcum
 	switch( pItemMaterial->GetProp()->dwID )
 	{
-		//	오리칼쿰일때 일반제련
+		//\tNormal refine when Orichalcum
 		case ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ):
 		case ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ):
 			return SmeltSafetyGeneral( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
 
-		//	빛나는 오리칼쿰일때 얼터멋웨폰 제련
+		//\tUltimate Weapon refine when Shining Orichalcum
 		case ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 ):
 			return prj.m_UltimateWeapon.SmeltSafetyUltimate( pUser, pItemMain, pItemMaterial, pItemProtScr );
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
@@ -748,14 +748,14 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 		return 0;
 	}
 
-	//	제련가능한 아이템이 아닐경우 리턴
+	//\tReturn if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	
-	//	얼터멋웨폰 이거나 일반보호의 두루마리가 아닐경우 리턴
+	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || pProtScrProp->dwID != ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) )
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -771,23 +771,23 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 
 #endif // __ENCHANT_BARUNA16
 	
-	//	제련수치가 max치를 넘었을때 리턴
+	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxGeneralEnchantSize() )
 	{
 		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return 3;
 	}
 	
-	// 1000단위의 성공 퍼센트
+	// Success percent in units of 1000
 	int nPercent = GetGeneralEnchantProb( pItemMain->GetAbilityOption() );
 	
-	//	제련의 두루마리를 사용했다면
+	//\tIf a refining scroll was used
 	if( pItemSmeltScr != NULL )
 	{
-		//	제련의 두루마리가 맞는지 확인
+		//\tCheck that it is a refining scroll
 		if( IsUsableItem( pItemSmeltScr ) && pItemSmeltScr->GetProp()->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) )
 		{
-			//	제련의 두루마리 사용가능 수치인가
+			//\tIs it a usable value for the refining scroll
 			if( pItemMain->GetAbilityOption() < 7 )
 			{
 				nPercent += 1000;
@@ -800,7 +800,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 				pUser->RemoveItem( pItemSmeltScr->m_dwObjId, 1 );
 			}
 		}
-		//	제련의 두루마리가 아닐때
+		//\tWhen it is not a refining scroll
 		else
 			return 0;
 	}
@@ -817,19 +817,19 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	aLogItem.Gold2 = pUser->GetGold();
 
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
-	// 제련아템 삭제 - 성공이던, 실패던...
+	// Delete refining item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 
-	//	보호의 두루마리 로그남길것
+	//\tLeave a log for the protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
@@ -844,7 +844,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	}
 	else
 	{
-		// 성공
+		// Success
 		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
@@ -870,7 +870,7 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 		return 0;
 	}
 
-	if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+	if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit is not summoned.
 	{
 		return 0;
 	}
@@ -888,14 +888,14 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 		return 0;
 	}
 
-	//	제련가능한 아이템이 아닐경우 리턴
+	//\tReturn if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	
-	//	얼터멋웨폰 이거나 일반보호의 두루마리가 아닐경우 리턴
+	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || (pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION && pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION_KEEP))
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -903,7 +903,7 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	}
 
 	
-	//	제련수치가 max치를 넘었을때 리턴
+	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxBarunaGeneralEnchantSize(pMainProp->dwItemKind1) )
 	{
 		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
@@ -935,10 +935,10 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 
 	const DWORD dwRandomProb					= ::xRandom( 10000 );
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
-	if( dwRandomProb < barunaEnchant.dwSuccessProb + dwAddSuccessProb )		// 성공
+	// Get the probability from that item's attribute and normal level.
+	if( dwRandomProb < barunaEnchant.dwSuccessProb + dwAddSuccessProb )		// Success
 	{
-		// 성공
+		// Success
 		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
@@ -957,9 +957,9 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 
 		dwResult = 1;
 	}
-	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb )	// 실패
+	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb )	// Failure
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
@@ -970,9 +970,9 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 
 		dwResult = 2;
 	}
-	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb + barunaEnchant.dwMinusProb)	// 하락
+	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb + barunaEnchant.dwMinusProb)	// Decrease
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
@@ -1039,19 +1039,19 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 		return 0;
 	}
 
-	// 재료가 문스톤인가?
+	// Is the material a moonstone?
 	if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
-	//	악세서리 보호의 두루마리가 아닐경우 리턴
+	//\tReturn if it is not an accessory protection scroll
 	if( pProtScrProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) && pProtScrProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
-	//	제련수치가 max치를 넘었을때 리턴
+	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= _MAX_ENCHANT_LEVEL_ACCESSORY )	// 20
 	{
 		//pUser->AddDefinedText( TID_GAME_ACCESSORY_MAX_AAO );
@@ -1081,16 +1081,16 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
-	// 액세서리 보호의 두루마리 로그 남길것
+	// Leave a log for the accessory protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
 
-	// 제련 확률
+	// Refine probability
 	DWORD dwProbability = CAccessoryProperty::GetInstance()->GetProbability( pItemMain->GetAbilityOption() );
 
-	if( xRandom( 10000 ) > dwProbability )	// 실패
+	if( xRandom( 10000 ) > dwProbability )	// Failure
 	{
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0 )
@@ -1102,7 +1102,7 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 
 		return 2;
 	}
-	else	// 성공
+	else	// Success
 	{
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 			
@@ -1155,32 +1155,32 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 	if( pMainProp->IsBaruna() == TRUE && pMainProp->dwItemKind3 == IK3_SUIT)
 	{
-		// 재료가 코스모스톤인가?
+		// Is the material a Cosmostone?
 		if( pMaterialProp->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE ))
 		{
 			//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 			return 0;
 		}
-		//	피어싱 보호의 두루마리인가
+		//\tIs it a piercing protection scroll
 		if( pItemProtScr->m_dwItemId != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 ))
 		{
-			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 상용아이템이 아니면 불가능
+			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );\t\t\t// Not possible unless it is a commercial item
 			return 0;
 		}
 	}
 	else
 #endif
 	{
-		// 재료가 문스톤인가?
+		// Is the material a moonstone?
 		if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 		{
 			//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 			return 0;
 		}
-		//	피어싱 보호의 두루마리인가
+		//\tIs it a piercing protection scroll
 		if( pItemProtScr->m_dwItemId != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemProtScr->m_dwItemId != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))
 		{
-			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// 상용아이템이 아니면 불가능
+			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );\t\t\t// Not possible unless it is a commercial item
 			return 0;
 		}
 	}
@@ -1221,12 +1221,12 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	}
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 
-	// 재료와 두루마리 삭제.
+	// Delete the material and scroll.
 	//aLogItem.Action = "!";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
-	//	피어싱 보호의 두루마리 로그 남길것
+	//\tLeave a log for the piercing protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
@@ -1235,7 +1235,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	int nPercent = GetSizeProb( pItemMain );
 
 	if( nPercent < (int)( xRandom( 10000 ) ) )
-	{	// 실패
+	{	// Failure
 		//pUser->AddDefinedText( TID_MMI_PIERCINGFAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
@@ -1248,7 +1248,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		return 2;
 	}
 	else
-	{	// 성공
+	{	// Success
 		//pUser->AddDefinedText( TID_MMI_PIERCINGSUCCESS );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
@@ -1285,7 +1285,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 		return 0;
 	}
 
-	//	코스튬이 아닌경우
+	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1306,7 +1306,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 
 #endif // __ENCHANT_BARUNA16
 	
-	//	제련수치가 max치를 넘었을때 리턴
+	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxCostumeEnchantSize() )
 	{
 		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
@@ -1319,7 +1319,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	}
 
 	
-	// 1000단위의 성공 퍼센트
+	// Success percent in units of 1000
 	int nPercent = GetCostumeEnchantProb( pItemMain->GetAbilityOption() );
 
 	LogItemInfo aLogItem;
@@ -1334,19 +1334,19 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	aLogItem.Gold2 = pUser->GetGold();
 
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
-	// 제련아템 삭제 - 성공이던, 실패던...
+	// Delete refining item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 
-	//	보호의 두루마리 로그남길것
+	//\tLeave a log for the protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
@@ -1361,7 +1361,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	}
 	else
 	{
-		// 성공
+		// Success
 		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
@@ -1405,7 +1405,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		return;
 	}
 
-	// 재료가 문스톤인가?
+	// Is the material a moonstone?
 	if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 	{
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1428,7 +1428,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 	aLogItem.Gold2	= pUser->GetGold();
 
 	DWORD dwProbability		= CAccessoryProperty::GetInstance()->GetProbability( pItemMain->GetAbilityOption() );
-	// 액세서리 보호의 두루마리
+	// Accessory protection scroll
 	BOOL bSmelprot	= FALSE;
 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) ) )
 	{
@@ -1442,7 +1442,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) );
 	}
 
-	if( xRandom( 10000 ) < dwProbability )	// 성공
+	if( xRandom( 10000 ) < dwProbability )	// Success
 	{
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
@@ -1456,7 +1456,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
-	else	// 실패
+	else	// Failure
 	{
 		pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
@@ -1469,7 +1469,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 
-		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )		// 삭제
+		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )		// Delete
 		{
 			bDestroy	= true;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "L" );
@@ -1509,7 +1509,7 @@ void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		return;
 	}
 
-	// 재료가 문스톤인가?
+	// Is the material a moonstone?
 	if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 	{
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1590,39 +1590,39 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 		return 0;
 	}
 
-	// 속성 제련이 가능한가
+	// Can attribute refining be done
 	if( !FLItemElem::IsEleRefineryAble( pMainProp ) )
 		return 0;
 
-	// 속성은 한가지만
+	// Only one attribute
 	if( pItemMain->m_byItemResist != SAI79::NO_PROP )
 	{
 		if( pItemMain->m_byItemResist != pMaterialProp->eItemType )
 			return 0;
 	}
 
-	// 속성 당 하나의 속성 제련 카드를 사용하도록 수정
+	// Changed so that one attribute refining card is used per attribute
 	if( pMaterialProp->dwID != WhatEleCard( pMaterialProp->eItemType ) )
 		return 0;
 
-	// 최대 값을 넘는 경우 중단
+	// Stop if it exceeds the max value
 	if( pItemMain->m_nResistAbilityOption >= GetMaxAttributeEnchantSize() )
 		return 3;
 
-	// 10000단위의 성공 퍼센트
+	// Success percent in units of 10000
 	int nPercent = GetAttributeEnchantProb( pItemMain->m_nResistAbilityOption );
 
-	//	속성 제련의 두루마리를 사용했다면
+	//\tIf an attribute refining scroll was used
 	if( pItemSmeltScr != NULL )
 	{
-		//	속성 제련의 두루마리가 맞는지 확인
+		//\tCheck that it is an attribute refining scroll
 		if( IsUsableItem( pItemSmeltScr ) && pItemSmeltScr->GetProp()->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) )
 		{
-			//	속성 제련의 두루마리 사용가능 수치인가
+			//\tIs it a usable value for the attribute refining scroll
 			if( pItemMain->m_nResistAbilityOption < 10 )
 			{
 				nPercent	+= 1000;
-				//	속성 제련의 두루마리 로그 남길것
+				//\tLeave a log for the attribute refining scroll
 				PT_ITEM_SPEC pItemProp = pItemSmeltScr->GetProp();
 				if( pItemProp )
 				{
@@ -1632,7 +1632,7 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 				pUser->RemoveItem( pItemSmeltScr->m_dwObjId, 1 );
 			}
 		}
-		//	속성 제련의 두루마리가 아닐때
+		//\tWhen it is not an attribute refining scroll
 		else
 			return 0;
 	}
@@ -1657,10 +1657,10 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패
+		// Failure
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 
 		if( !pUser->IsMode( TRANSPARENT_MODE ) )
@@ -1674,7 +1674,7 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 	}
 	else
 	{
-		// 성공
+		// Success
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 
 		if( !pUser->IsMode( TRANSPARENT_MODE ) )
@@ -1715,7 +1715,7 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	if( pAbilityOption == NULL )
 		return;
 
-	// 일반제련은 방어구, 무기
+	// Normal refine is for armor and weapons
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE )
 	{
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1776,7 +1776,7 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		return;
 	}
 
-	// 1000단위의 성공 퍼센트 
+	// Success percent in units of 1000
 	int nPercent = GetGeneralEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
@@ -1796,15 +1796,15 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 	}
 
-	// 일반 제련
+	// Normal refine
 	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_ENCHANT_RATE, true );
 	
-	// 일반 + 속성 제련
+	// Normal + attribute refine
 	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
 	
 	if( pMainProp->dwItemKind1 == IK1_WEAPON )
 	{
-		// 일반 무기 제련
+		// Normal weapon refine
 		nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_WEAPON_ENCHANT_RATE, true );
 	}
 	
@@ -1813,8 +1813,8 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	if( pMaterialProp->dwID >= ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) && pMaterialProp->dwID <= ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 ))
 	{
 		nPercent = 10000;
-		// 재료아이템 아이디 - 절대강화스크롤 아이템 시작 ItemID + 6
-		// 예) 재료아이템이 +7 절대 강화 스크롤 경우 -> 25434 - 25433 + 6 = 7 
+		// Material item ID - start of absolute enhancement scroll items ItemID + 6
+		// Ex) If the material item is a +7 absolute enhancement scroll -> 25434 - 25433 + 6 = 7
 		nEnchantAbsoluteOption = pMaterialProp->dwID - ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) + 6;
 	}
 	
@@ -1847,10 +1847,10 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 // 		}				
 // 	}
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 
@@ -1860,8 +1860,8 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		bool bDestroy	= false;
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 
-		// 실패하면 3이상이면 아이템 삭제
-		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// 삭제
+		// On failure, if 3 or more, the item is deleted
+		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// Delete
 		{
 			bDestroy	= true;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "L" );
@@ -1875,7 +1875,7 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	}
 	else
 	{
-		// 성공
+		// Success
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 
@@ -1894,7 +1894,7 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
-	// 재료 아템 삭제 - 성공이던, 실패던...
+	// Delete material item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 }
 
@@ -1906,7 +1906,7 @@ int		CItemUpgrade::GetGeneralEnchantProb( int nAbilityOption )
 	if( it != m_mapGeneralEnchant.end() )
 		nProb = it->second;
 
-	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && nAbilityOption >= 3 )	// 제련 4부터 10% 확률 감소(해외만)
+	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && nAbilityOption >= 3 )	// From refine 4, probability reduced by 10% (overseas only)
 		nProb = static_cast<int>(static_cast<float>(nProb) * 0.9f);
 	
 	return nProb;
@@ -1949,7 +1949,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		return;
 	}
 
-	//	코스튬이 아닌경우
+	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1961,7 +1961,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		return;
 	}
 
-	// 1000단위의 성공 퍼센트 
+	// Success percent in units of 1000
 	int nPercent = GetCostumeEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
@@ -1981,15 +1981,15 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 	}
 
-	// 일반 제련
+	// Normal refine
 	//nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_ENCHANT_RATE, true );
 	//
-	//// 일반 + 속성 제련
+	//// Normal + attribute refine
 	//nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
 	//
 	//if( pMainProp->dwItemKind1 == IK1_WEAPON )
 	//{
-	//	// 일반 무기 제련
+	//\t// Normal weapon refine
 	//	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_WEAPON_ENCHANT_RATE, true );
 	//}
 
@@ -2019,10 +2019,10 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 // 		}				
 // 	}
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 
@@ -2032,8 +2032,8 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		bool bDestroy	= false;
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 
-		// 실패하면 3이상이면 아이템 삭제
-		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// 삭제
+		// On failure, if 3 or more, the item is deleted
+		if( bSmelprot == FALSE && pItemMain->GetAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// Delete
 		{
 			bDestroy	= true;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "L" );
@@ -2047,7 +2047,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	}
 	else
 	{
-		// 성공
+		// Success
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 
@@ -2057,7 +2057,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
 
 		
-		// 보석 합성
+		// Jewel combination
 		if( pItemMain->GetAbilityOption() > 6 )
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 6 );
 
@@ -2069,7 +2069,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
-	// 재료 아템 삭제 - 성공이던, 실패던...
+	// Delete material item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 }
 
@@ -2110,7 +2110,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	if( pAbilityOption == NULL )
 		return;
 
-	// 2가지 속성은 제련할수 없음
+	// Two attributes cannot be refined
 	if( pItemMain->m_byItemResist != SAI79::NO_PROP )
 	{
 		if( pItemMain->m_byItemResist != pMaterialProp->eItemType )
@@ -2132,7 +2132,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 		return;
 	}
 
-	// 속성 당 하나의 속성 제련 카드를 사용하도록 수정
+	// Changed so that one attribute refining card is used per attribute
 	DWORD dwReqCard	= WhatEleCard( pMaterialProp->eItemType );
 
 	if( pMaterialProp->dwID != dwReqCard )
@@ -2141,13 +2141,13 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 		return;					
 	}
 
-	// 최대 값을 넘는 경우 중단
+	// Stop if it exceeds the max value
 	if( *pAbilityOption >= GetMaxAttributeEnchantSize() )
 	{
 		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );			
 		return;
 	}
-	// 10000단위의 성공 퍼센트 
+	// Success percent in units of 10000
 	int nPercent = GetAttributeEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
@@ -2170,7 +2170,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 
 	nPercent += g_xApplyItemEffect->GetAdjValueAttributeEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
 	
-	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) ) )	// 속성 제련의 두루마리
+	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) ) )	// Attribute refining scroll
 	{
 		if( *pAbilityOption < 10 )
 		{
@@ -2192,10 +2192,10 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 // 		}				
 // 	}
 
-	// 해당 아이템의 속성, 일반 레벨을 얻어 확율을 꺼낸다.
+	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 
@@ -2205,8 +2205,8 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 		bool bDestroy	= false;
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "J" );
 
-		// 실패하면 nLevDown이상이면 아이템 삭제
-		if( bSmelprot == FALSE && pItemMain->GetResistAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// 삭제
+		// On failure, if nLevDown or more, the item is deleted
+		if( bSmelprot == FALSE && pItemMain->GetResistAbilityOption() > MAX_SAFE_LEVEL_GENERAL_ENCHANT )	// Delete
 		{
 			bDestroy	= true;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "L" );
@@ -2220,7 +2220,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	}
 	else
 	{
-		// 성공
+		// Success
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 
@@ -2237,7 +2237,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
-	// 제련아템 삭제 - 성공이던, 실패던...
+	// Delete refining item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 }
 
@@ -2247,15 +2247,15 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 	FLItemElem* pTargetItemElem	= pUser->m_Inventory.GetAtId( dwTargetItem );
 	FLItemElem* pUseItemElem = pUser->m_Inventory.GetAtId( dwUseItem );		
 
-	if( pUser->m_vtInfo.GetOther() )	// 거래중인 대상이 있으면?
+	if( pUser->m_vtInfo.GetOther() )	// If there is a trading partner?
 		return;
-	if( pUser->m_vtInfo.VendorIsVendor() )		// 내가 팔고 있으면?
+	if( pUser->m_vtInfo.VendorIsVendor() )		// If I am selling?
 		return;
 
 	if( !IsUsableItem( pTargetItemElem ) || !IsUsableItem( pUseItemElem ) )
 		return;
 
-	// 대상이 장착중인가?
+	// Is the target equipped?
 	if( pUser->m_Inventory.IsEquip( dwTargetItem ) )
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
@@ -2274,13 +2274,13 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		return;
 	}
 
-	if( pUseItemElem->m_dwItemId != ITEM_INDEX( 20037, II_SYS_SYS_SCR_SOKCHANG ) )	// 속성변경 아이템이 아니네...
+	if( pUseItemElem->m_dwItemId != ITEM_INDEX( 20037, II_SYS_SYS_SCR_SOKCHANG ) )	// This is not an attribute change item...
 		return;
 
 	if( nAttribute >= SAI79::END_PROP || nAttribute <= SAI79::NO_PROP )
 		return;
 
-	if( pTargetItemElem->m_byItemResist == nAttribute )	// 같은 속성인 경우 속성변경 불가!!
+	if( pTargetItemElem->m_byItemResist == nAttribute )	// Attribute change is not allowed if the attribute is the same!!
 	{
 		pUser->AddDefinedText( TID_GAME_NOCHANGE_SAME_ATTRIBUTE );
 		return;
@@ -2291,9 +2291,9 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if( ( pUser->IsMode( TRANSPARENT_MODE ) ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
-		pUser->UpdateItem( (BYTE)pTargetItemElem->m_dwObjId, UI_IR,  nAttribute );	// 속성 변경
+		pUser->UpdateItem( (BYTE)pTargetItemElem->m_dwObjId, UI_IR,  nAttribute );	// Attribute change
 
-		// 속성제련 변경 성공 로그
+		// Attribute refine change success log
 		LogItemInfo aLogItem;
 		//aLogItem.SendName = pUser->GetName();
 		//aLogItem.RecvName = "CHANGE_ATTRIBUTE_TARGET";
@@ -2309,7 +2309,7 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		//aLogItem.RecvName = "CHANGE_ATTRIBUTE_MATERIAL";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "CHANGE_ATTRIBUTE_MATERIAL" );
 		g_DPSrvr.OnLogItem( aLogItem, pUseItemElem );
-		pUser->RemoveItem( dwUseItem, 1 );	// 유료 아이템 삭제
+		pUser->RemoveItem( dwUseItem, 1 );	// Delete paid item
 	}
 	else
 		pUser->AddDefinedText( TID_GAME_NOTELEMENT );
@@ -2406,8 +2406,8 @@ int		CItemUpgrade::GetMaxBarunaGeneralEnchantSize( DWORD dwItemKind1 )
 #endif
 
 DWORD CItemUpgrade::WhatEleCard( DWORD dwItemType )
-{	// 속성 제련 용 카드의 종류가 
-	// 속성 당 하나로 통합됨
+{	// The kinds of attribute refining cards were
+	// unified to one per attribute
 	switch( dwItemType )
 	{
 	case SAI79::FIRE:
@@ -2431,14 +2431,14 @@ void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objid
 	if( !IsUsableItem( pItemElemTarget ) )
 		return;
 
-	// 장착되어 있는 아이템이면 리턴( 오라이~~~ ㅋㅋ )
+	// Return if it is an equipped item ( ha ha )
 	if( pUser->m_Inventory.IsEquip( objidTarget ) )
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 		return;
 	}
 
-	// 외형변경이 되어있으면 불가.
+	// Not possible if appearance has been changed.
 	if( pItemElemTarget->GetLooksChangeItemID() > 0 ) {
 		pUser->AddDefinedText( TID_MMI_NOT_USE_TRANGE );
 		return;
@@ -2450,11 +2450,11 @@ void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objid
 		if( !IsUsableItem( pItemElemTransy ) )
 			return;
 
-		// 재료가 트랜지(ITM)인지 검사
+		// Check whether the material is a transy (ITM)
 		if( pItemElemTransy->GetProp()->dwID != ITEM_INDEX( 26204, II_CHR_SYS_SCR_ITEMTRANSY_A ) && pItemElemTransy->GetProp()->dwID != ITEM_INDEX( 26218, II_CHR_SYS_SCR_ITEMTRANSY_B ) )
 			return;
 		
-		// 레벨 검사
+		// Level check
 		if( pItemElemTransy->GetProp()->dwID == ITEM_INDEX( 26204, II_CHR_SYS_SCR_ITEMTRANSY_A ) )
 		{
 			if( pItemElemTarget->GetProp()->nMinLimitLevel > 60 )
@@ -2469,7 +2469,7 @@ void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objid
 		if( RunItemTransy( pUser, pItemElemTarget, dwChangeId ) )
 		{
 			g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTransy, pItemElemTransy->GetProp(), "RemoveItem" );	
-			pUser->RemoveItem( objidTransy, 1 );		// 기존 아이템 재료 삭제
+			pUser->RemoveItem( objidTransy, 1 );		// Delete existing item material
 		}
 	}
 }
@@ -2508,7 +2508,7 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 	PT_ITEM_SPEC pItemProp = pItemElemTarget->GetProp();
 	PT_ITEM_SPEC pItemPropChange = g_xSpecManager->GetSpecItem( dwChangeId );
 	
-	// 변경될 아이템의 조건이 맞는지 검사.
+	// Check whether the conditions of the item to be changed are met.
 	if( !pItemProp || !pItemPropChange || pItemProp->dwID == pItemPropChange->dwID 
 		|| ( pItemProp->dwItemKind2 != IK2_ARMOR && pItemProp->dwItemKind2 != IK2_ARMORETC )
 		|| ( pItemProp->dwItemSex != SEX_MALE && pItemProp->dwItemSex != SEX_FEMALE )
@@ -2524,24 +2524,24 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 		return FALSE;
 
 
-	// 아이템 트랜지 성공
+	// Item transy succeeded
 	pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
 	g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
 
-	// 기존 아이템의 Elem 정보를 저장 하고 잇음...
+	// Saving the Elem info of the existing item...
 	FLItemElem ItemElemSend;
 	ItemElemSend = *pItemElemTarget;
 	ItemElemSend.m_dwItemId = pItemPropChange->dwID;
-	ItemElemSend.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;		// 내구력 100%
+	ItemElemSend.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;\t\t// Durability 100%
 
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTarget, pItemElemTarget->GetProp(), "RemoveItem" );	
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, &ItemElemSend, ItemElemSend.GetProp(), "CreateItem" );	
 	pUser->AddDefinedText( TID_GAME_ITEM_TRANSY_SUCCESS, "\"%s\" \"%s\"", pItemElemTarget->GetProp()->szName, ItemElemSend.GetProp()->szName );
 
-	// 기존 아이템 재료 삭제
+	// Delete existing item material
 	pUser->RemoveItem( pItemElemTarget->m_dwObjId, 1 );
 	
-	// 새로운 아이템 지급
+	// Give new item
 	pUser->CreateItem( &ItemElemSend );
 	
 	return TRUE;
@@ -2568,7 +2568,7 @@ void CItemUpgrade::PetVisSize( FLWSUser* pUser, OBJID objIdMaterial )
 		return;
 
 
-	if( !pItemElemPet->IsPierceAble( NULL_ID, TRUE ) ) // 비스 슬롯 확장 가능 검사
+	if( !pItemElemPet->IsPierceAble( NULL_ID, TRUE ) ) // Check whether Vis slot can be expanded
 	{
 		pUser->AddDefinedText( TID_GAME_BUFFPET_EXPANSION );
 		return;
@@ -2603,14 +2603,14 @@ void CItemUpgrade::SetPetVisItem( FLWSUser* pUser, OBJID objIdVis )
 	if( !pVisProp )
 		return;
 
-	if( !pItemElemPet->IsPierceAble( pVisProp->dwItemKind3 ) )	// 비스 장착 가능 검사.
+	if( !pItemElemPet->IsPierceAble( pVisProp->dwItemKind3 ) )	// Check whether Vis can be equipped.
 		return;
 
 	int nFirstEmptySlot = NULL_ID;
 	for( size_t i=0; i<pItemElemPet->GetGeneralPiercingSize(); i++ )
 	{
 		DWORD dwVisId = pItemElemPet->GetGeneralPiercingItemID( i );
-		if( dwVisId == pVisProp->dwID )	// 이미 같은 종류의 비스가 장착되어 있다.
+		if( dwVisId == pVisProp->dwID )	// A Vis of the same kind is already equipped.
 		{
 			pUser->AddDefinedText( TID_GAME_BUFFPET_EQUIPVIS );
 			return;
@@ -2620,7 +2620,7 @@ void CItemUpgrade::SetPetVisItem( FLWSUser* pUser, OBJID objIdVis )
 			nFirstEmptySlot = i;
 	}
 
-	if( nFirstEmptySlot == NULL_ID )	// 비어있는 비스 슬롯이 없다.
+	if( nFirstEmptySlot == NULL_ID )	// There is no empty Vis slot.
 	{
 		pUser->AddDefinedText( TID_GAME_BUFFPET_LACKSLOT );
 		return;
@@ -2636,7 +2636,7 @@ void CItemUpgrade::SetPetVisItem( FLWSUser* pUser, OBJID objIdVis )
 	pUser->ResetPetVisDST( pItemElemPet );
 	pUser->UpdateItem( pItemElemPet->m_dwObjId, UI_PETVIS_ITEM, MAKELONG( nFirstEmptySlot, pItemElemVis->m_dwItemId ), pVisProp->dwAbilityMin );
 	PutPetVisItemLog( pUser, "!", "VIS_MATERIAL", pItemElemPet, nFirstEmptySlot );
-	if( pItemElemVis->m_bCharged )		// 상용화 아이템 로그
+	if( pItemElemVis->m_bCharged )		// Commercial item log
 		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemVis, pVisProp );		
 	g_DPSrvr.PutItemLog( pUser, "$", "VIS_PIERCING", pItemElemPet );
 	pUser->RemoveItem( objIdVis, 1 );
@@ -2654,7 +2654,7 @@ void CItemUpgrade::RemovePetVisItem( FLWSUser* pUser, int nPosition, BOOL bExpir
 		return;
 
 	DWORD dwItemId = pItemElemPet->GetGeneralPiercingItemID( nPosition );
-	if( dwItemId  == 0 )	// 이미 비어있는 슬롯
+	if( dwItemId  == 0 )	// Slot already empty
 		return;
 
 	pUser->ResetPetVisDST( pItemElemPet );
@@ -2662,7 +2662,7 @@ void CItemUpgrade::RemovePetVisItem( FLWSUser* pUser, int nPosition, BOOL bExpir
 		PutPetVisItemLog( pUser, "$", "VIS_REMOVE_EXPIRED", pItemElemPet, nPosition );
 	else
 		PutPetVisItemLog( pUser, "$", "VIS_REMOVE_BYUSER", pItemElemPet, nPosition );
-	pUser->UpdateItem( pItemElemPet->m_dwObjId, UI_PETVIS_ITEM, MAKELONG( nPosition, 0 ), 0 ); // 해당 슬롯을 비운다.
+	pUser->UpdateItem( pItemElemPet->m_dwObjId, UI_PETVIS_ITEM, MAKELONG( nPosition, 0 ), 0 ); // Empty that slot.
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
 	if( pItemProp )
 		pUser->AddDefinedText( TID_GAME_BUFFPET_REMOVEVIS, "\"%s\"", pItemProp->szName );
@@ -2671,7 +2671,7 @@ void CItemUpgrade::RemovePetVisItem( FLWSUser* pUser, int nPosition, BOOL bExpir
 }
 
 void CItemUpgrade::PutPetVisItemLog( FLWSUser* pUser, const char* szAction, const char* szContext, FLItemElem* pItem, int nPosition )
-{	// 아이템이 제거된 이후에 호출되지 않도록 주의해야 함
+{	// Must be careful not to call this after the item has been removed
 	LogItemInfo	log;
 	//log.Action	=  szAction;
 	//log.SendName	= pUser->GetName();
@@ -2681,7 +2681,7 @@ void CItemUpgrade::PutPetVisItemLog( FLWSUser* pUser, const char* szAction, cons
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );
 
 
-	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 수정 - 첫 접속시 만료된 버프인 경우 월드가 없는 상태로 들어온다. 
+	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 fix - On first login, for an expired buff, it enters with no world.
 	log.Gold	= nPosition;
 	log.Gold2	= pItem->GetVisPetPiercingItemKeepTime( nPosition ) - time_null();
 	g_DPSrvr.OnLogItem( log, pItem, pItem->m_nItemNum );
@@ -2699,7 +2699,7 @@ void CItemUpgrade::SwapVis( FLWSUser* pUser, int nPos1, int nPos2 )
 	pUser->UpdateItem( (BYTE)( pItemElemPet->m_dwObjId ), UI_PETVIS_ITEMSWAP, MAKELONG( nPos1, nPos2 ) );
 }
 
-// 최고레벨 비스에 변화가 생긴 경우 SFX를 변화시킨다.
+// Change the SFX when the highest-level Vis changes.
 void CItemUpgrade::ChangeVisPetSfx( FLWSUser* pUser, FLItemElem* pItemElemPet )
 {
 	CMover* pVisPet = prj.GetMover( pUser->GetEatPetId() );
@@ -2732,7 +2732,7 @@ void CItemUpgrade::TransFormVisPet( FLWSUser* pUser, OBJID objIdMaterial )
 					return;
 				}
 								
-				if( pItemMaterial->m_bCharged )		// 상용화 아이템 로그
+				if( pItemMaterial->m_bCharged )		// Commercial item log
 					g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemMaterial, pItemMaterial->GetProp() );
 				pUser->RemoveItem( objIdMaterial, 1 );
 				pUser->UpdateItem( pItemEatPet->m_dwObjId, UI_TRANSFORM_VISPET, TRUE );

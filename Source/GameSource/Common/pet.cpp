@@ -3,12 +3,12 @@
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/user.h"
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 #endif	// __WORLDSERVER
 
 #include "xutil.h"
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 
 const	int		nDefaultLife	= 1;
 
@@ -94,7 +94,7 @@ WORD CPetProperty::GetMaxEnergy( BYTE nLevel )
 {
 	if( nLevel >= PL_D && nLevel <= PL_S )
 		return m_awMaxEnergy[nLevel-1];
-	return 1;	// 0 나누기 방지
+	return 1;	// Prevent division by zero
 }
 
 WORD CPetProperty::GetAddLife( void )
@@ -185,7 +185,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "IncrementExp" ) )
 		{
-			//	100	// 0.1%	// 100000분의 1 기준
+			//\t100\t// 0.1%\t// based on 1/100000
 			int	nLevel	= 0;
 			s.GetToken();	// {
 			DWORD	dwIncrementExp	= s.GetNumber();
@@ -198,7 +198,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "MaxEnergy" ) )
 		{
-			//	250	// D	// 최대 기력
+			//\t250\t// D\t// Max energy
 			int	nLevel	= 0;
 			s.GetToken();	// {
 			DWORD	dwMaxEnergy	= s.GetNumber();
@@ -211,7 +211,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "AddLifeProbability" ) )
 		{
-			// 수명 회복액 확률	// 추가 될 경우 합이 100이 되도록 확장
+			// Lifespan recovery amount chance\t// When added, extend so the sum is 100
 			// 	50	// +1
 			s.GetToken();	// {
 			WORD wProbability	= static_cast< WORD >( s.GetNumber() );
@@ -223,9 +223,9 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "Penalty" ) )
 		{
-			// Pet 소환 후 해제 시 D~A레벨에선 경험치를 잃게 되며,
-			// 최소 0%에서는 더 이상 감소하지 않는다. 
-			// S레벨에선 HP가 감소하며, 최소 5P 이하로는 더 이상 감소하지 않는다. 
+			// When a Pet is dismissed after summoning, it loses experience at levels D~A,
+			// and it no longer decreases below a minimum of 0%.
+			// At level S, HP decreases, and it no longer decreases below a minimum of 5P.
 			s.GetToken();	// {
 			FLOAT fExp	= s.GetFloat();
 			int nLevel	= PL_D;
@@ -249,7 +249,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		FLTRACE_LOG( PROGRAM_NAME, _T( "dwDstParam=%d, nBase=%d, nParam=%d" ), pPetAvailParam->dwDstParam, pPetAvailParam->nBase, pPetAvailParam->nParam );
 	}
 	FLTRACE_LOG( PROGRAM_NAME, _T( "GetLevelupAvailLevel" ) );
-	// 0은 모두 0이어야 한다.
+	// 0 must be all 0.
 	for( i = PL_EGG; i < PL_MAX; i++ )
 	{
 		for( int j = 0; j < 100; j++ )
@@ -331,7 +331,7 @@ void CPet::Serialize( CAr & ar )
 void CPet::SetEnergy( WORD wEnergy )
 {
 #ifdef __DBSERVER
-	m_wEnergy	= wEnergy;		// trans서버에서는 pet.inc를 읽지 않는다.
+	m_wEnergy	= wEnergy;		// The trans server does not read pet.inc.
 #else	// __DBSERVER
 	WORD wMaxEnergy		= GetMaxEnergy();
 	m_wEnergy	= wEnergy > wMaxEnergy? wMaxEnergy: wEnergy;
@@ -433,10 +433,10 @@ void		CPet::InitNPC()
 	m_nKind			= PK_NPC;	
 	m_nLevel			= 1;
 	m_dwExp			= 0;
-	m_wEnergy		= 0;					//안씀
-	m_wLife				= 0;					//안씀
-	//m_anAvailLevel	= 안씀
-	//m_szName								//주인 이름 + npc이름?
+	m_wEnergy		= 0;					//Not used
+	m_wLife				= 0;					//Not used
+	//m_anAvailLevel\t= Not used
+	//m_szName\t\t\t\t\t\t\t\t//Owner name + npc name?
 }
 #endif //__ENCHANT_BARUNA16
 
@@ -537,11 +537,11 @@ BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 	CWorld *pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
-	// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+	// Do not perform movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
-	// 주인님과의 거리가 멀어지면 주인님쪽으로 달려간다.
+	// When the distance from the master grows, it runs toward the master.
 	if( m_nState == PETSTATE_IDLE )
 	{
 		FLOAT fAngXZ	= pOwner->GetAngle();
@@ -589,14 +589,14 @@ BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 	/*
 	else if( m_nState == PETSTATE_TRACE )
 	{
-//		if( pOwner->IsRangeObj( pMover, 0 ) == TRUE )	// 주인님 곁으로 다가갔다.
+//		if( pOwner->IsRangeObj( pMover, 0 ) == TRUE )	// Approached the master.
 //		if( pMover->IsEmptyDestPos() )
 //		if( tmTrace.Over() )
 //		{
 //			tmTrace.Reset();
-			m_nState = PETSTATE_IDLE;	// 대기상태로 전환
-//			pMover->SendActMsg( OBJMSG_STOP );	// 모션 정지
-//			pMover->ClearDest();	// 이동목표 클리어.
+			m_nState = PETSTATE_IDLE;	// Switch to idle state
+//			pMover->SendActMsg( OBJMSG_STOP );	// Stop motion
+//			pMover->ClearDest();	// Clear movement target.
 //		}
 	}
 	*/
@@ -655,7 +655,7 @@ BOOL CAIEgg::MoveProcessRage( const AIMSG & msg )
 	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 	
-	// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+	// Do not perform movement processing when in damage state or dead
 	if( pMover->IsDie() || ( pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 		return FALSE;
 	return TRUE;
@@ -675,7 +675,7 @@ BOOL CAIEgg::StateRage( const AIMSG & msg )
 	OnMessage( AIMSG_INIT ) 
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT_TARGETCLEAR )		// 타겟을 클리어하고 대기모드로 돌아감.
+	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_PROCESS ) 
@@ -708,9 +708,9 @@ BOOL CAIEgg::StateRage( const AIMSG & msg )
 }
 #endif	// __CLIENT
 
-//sun: 12, 펫 각성
-// 알변환 일반적인 아이템 변환에 이용할 수 있도록 확장을 고려하여 만들었으나 아직 구체적이지 않다.
-// 비슷한 변환이 추가될 때, 나머지 작업을 하자
+//sun: 12, Pet awakening
+// Egg conversion was designed with extension in mind so it can be used for general item conversion, but it is not concrete yet.
+// Let's do the remaining work when a similar conversion is added
 CTransformStuff::CTransformStuff()
 :
 m_nTransform( 0 )
@@ -761,7 +761,7 @@ void CTransformStuff::Serialize( CAr & ar )
 }
 
 #ifdef __WORLDSERVER
-// 변환 객체
+// Conversion object
 ITransformer::~ITransformer()
 {
 }
@@ -819,12 +819,12 @@ bool ITransformer::CreateItem( FLWSUser* pUser, CTransformStuff &stuff )
 
 BOOL ITransformer::IsValidStuff( FLWSUser* pUser, CTransformStuff & stuff )
 {
-	// 사용자가 보내온 재료와 실제 필요한 재료 개수가 다르면 부적합 재료
+	// If the materials the user sent differ in count from the actually required materials, they are invalid materials
 	if( stuff.GetSize() != CTransformItemProperty::Instance()->GetStuffSize( stuff.GetTransform() ) )
 		return FALSE;
 
-	// 사용자가 보내온 재료를 사용자가 가지고 있고
-	// 사용가능한 상태인지를 검사한다
+	// Whether the user owns the materials the user sent, and
+	// check whether they are in a usable state
 	for( DWORD i = 0; i < stuff.GetSize(); i++ )
 	{
 		TransformStuffComponent* pComponent		= stuff.GetComponent( i );
@@ -851,7 +851,7 @@ CTransformerEgg*	CTransformerEgg::Instance( void )
 
 BOOL CTransformerEgg::IsValidStuff( FLWSUser* pUser, CTransformStuff & stuff )
 {
-	// 기본 재료 조건을 만족하지 않으면 부적합 재료
+	// If the basic material conditions are not met, they are invalid materials
 	if( !ITransformer::IsValidStuff( pUser, stuff ) )
 		return FALSE;
 
@@ -859,12 +859,12 @@ BOOL CTransformerEgg::IsValidStuff( FLWSUser* pUser, CTransformStuff & stuff )
 	for( DWORD i = 0; i < stuff.GetSize(); i++ )
 	{
 		TransformStuffComponent* pComponent		= stuff.GetComponent( i );
-		// 중복된 재료를 가지고 있다면 조작된 것이다
+		// If there are duplicate materials, it was tampered with
 		if( setItems.insert( pComponent->dwItemObjID ).second == false )
 			return FALSE;
 		FLItemElem* pItem	= static_cast<FLItemElem*>( pUser->GetItemId( pComponent->dwItemObjID ) );
 		FLASSERT( pItem );
-		// 알이 아니면 부적합 재료
+		// If it is not an egg, it is an invalid material
 		if( !pItem->IsEgg() )
 			return FALSE;
 	}

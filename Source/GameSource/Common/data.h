@@ -252,7 +252,7 @@ inline CIndexArray<T>::~CIndexArray( )
 template <class T>
 inline int CIndexArray<T>::GetSize()	const
 {
-	// 호환을 위해 int로 리턴
+	// Returns int for compatibility
 	if( m_nIndexCount <= INT_MAX )
 	{
 		return static_cast< int >( m_nIndexCount );
@@ -304,7 +304,7 @@ void CIndexArray<T>::SetAt( int nIndex, const T* pData )
 	{
 		if( GetSize() <= 0 || nIndex >= GetSize() )
 		{
-			Grow( nIndex*2 );	// 두배 확장
+			Grow( nIndex*2 );	// Double the size
 		}
 
 		if( m_pIndexData[nIndex] == NULL )
@@ -331,7 +331,7 @@ void CIndexArray<T>::Optimize()
 	{
 		T** pTemp = new T*[m_nEndIndex+1];
 
-		// 복사(m_nEndIndex를 0으로 초기화 하기 때문에 비어 있어도 1개는 복사된다.)
+		// Copy (since m_nEndIndex is initialized to 0, even if empty, 1 is copied.)
 		memcpy( pTemp, m_pIndexData, sizeof( T* ) * (m_nEndIndex+1) );
 
 		SAFE_DELETE_ARRAY( m_pIndexData );
@@ -351,10 +351,10 @@ inline void CIndexArray<T>::RemoveAll()
 }
 
 #if defined(__WORLDSERVER ) || defined(__CLIENT)
-struct NaviPoint //	네비게이션에 클릭으로 위치를 표시하는 기능을 위한 구조체
+struct NaviPoint //	Structure for the feature that marks a position on the navigation by clicking
 {
-	D3DXVECTOR3 Pos;		//	이 위치는 네이게이터상의 위치가 아닌 월드상의 위치임을 강조한다.
-	short		Time;			//	포인트의 남아있는 시간
+	D3DXVECTOR3 Pos;		//	Note that this position is a world position, not a position on the navigator.
+	short		Time;			//	Remaining time of the point
 	DWORD		objid;		
 	std::string      Name;
 	NaviPoint()
@@ -382,13 +382,13 @@ typedef std::vector<NaviPoint> V_NaviPoint;
 namespace SAI79
 {
 	// ************************************
-	// * 타입 없음.	: 0
-	// * 불   속성	: 1
-	// * 물   속성	: 2
-	// * 전기 속성	: 3
-	// * 바람 속성	: 4
-	// * 땅   속성	: 5
-	// * 이   속성 타입을 ePropType로 설정
+	// * No type	: 0
+	// * Fire attribute	: 1
+	// * Water attribute	: 2
+	// * Electric attribute	: 3
+	// * Wind attribute	: 4
+	// * Earth attribute	: 5
+	// * Set this attribute type as ePropType
 	// ************************************
 	enum	ePropType 	{ NO_PROP = 0, FIRE, WATER, ELECTRICITY, WIND, EARTH, END_PROP };
 
@@ -396,12 +396,12 @@ namespace SAI79
 
 	const BYTE RelationTable[ END_PROP ][ END_PROP ] = 
 	{
-		{ RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE },					// 속성 없음
-		{ RELATION_NONE, RELATION_EQUAL, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_NONE },	// 불   속성
-		{ RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_EQUAL, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_NONE },	// 물   속성
-		{ RELATION_NONE, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_EQUAL, RELATION_NONE, RELATION_DEF_DOMINANT },	// 전기 속성
-		{ RELATION_NONE, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_NONE, RELATION_EQUAL, RELATION_ATK_DOMINANT },	// 바람 속성
-		{ RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_DEF_DOMINANT, RELATION_EQUAL }	// 땅   속성
+		{ RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE },					// No attribute
+		{ RELATION_NONE, RELATION_EQUAL, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_NONE },	// Fire attribute
+		{ RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_EQUAL, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_NONE },	// Water attribute
+		{ RELATION_NONE, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_EQUAL, RELATION_NONE, RELATION_DEF_DOMINANT },	// Electric attribute
+		{ RELATION_NONE, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_NONE, RELATION_EQUAL, RELATION_ATK_DOMINANT },	// Wind attribute
+		{ RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_DEF_DOMINANT, RELATION_EQUAL }	// Earth attribute
 	};
 
 	const BYTE	GetRelationType( const BYTE byAtkPropType, const BYTE byDefPropType );

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 
 #include "pocket.h"
 
@@ -282,7 +282,7 @@ int		CPocketController::GetEmptyCount( void )
 	return nCount;
 }
 
-//	포켓이 완전히 비어있는지 검사
+//\tCheck whether the pocket is completely empty
 BOOL	CPocketController::IsAllClean( void )
 {
 	for( int nPocket = 0; nPocket < MAX_CHARACTER_POCKET; ++nPocket )

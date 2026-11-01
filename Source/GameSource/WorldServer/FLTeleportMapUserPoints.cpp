@@ -24,7 +24,7 @@ void	FLTeleportMapUserPoints::Create( OBJID dwUserID, const std::vector< T_TELEP
 
 	if( pUserPoints != NULL )
 	{
-		// 인덱스가 중복되면 먼저 들어간 데이터를 우선한다.
+		// If an index is duplicated, the data inserted first takes priority.
 		std::vector< T_TELEPORTMAP_POINT >::const_iterator pos = pUserPoints->begin();
 		std::vector< T_TELEPORTMAP_POINT >::const_iterator end = pUserPoints->end();
 
@@ -94,7 +94,7 @@ bool	FLTeleportMapUserPoints::IsNearPos( const T_WORLD_POSITION* pPos, float fNe
 {
 	if( pPos )
 	{
-		// 유저 등록 지점 검색
+		// Search user-registered points
 		for( int i = 0; i < _countof( m_tUserPoints ); ++i )
 		{
 			if( m_tUserPoints[i].dwIndex != 0 )

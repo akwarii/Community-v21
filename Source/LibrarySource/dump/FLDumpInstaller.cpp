@@ -72,7 +72,7 @@ bool	FLDumpInstaller::Install( FLDumper* pDumper, int nLevel )
 	::_set_security_error_handler( FLDumpInstaller::CRTSecurityErrorHandler );
 #endif
 
-	// 이전과 호환을 위해
+	// For compatibility with the previous version
 	InstallThreadExceptionHandler();
 
 	FLDumpRunner* pRunner = FLDumpRunner::GetInstance();

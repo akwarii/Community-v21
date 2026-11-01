@@ -89,7 +89,7 @@ BOOL CAccount::IsAdult()
 //		time_t lTimeSpan = 0;
 //		if( pResult->lResult == SUCCESS )
 //		{
-//			// 결재가 1일 미만 남은경우, 유저가 로그인 할때 '몇시간 몇분 남았습니다' 메세지처리 
+//			// If less than 1 day of payment remains, show an 'X hours Y minutes left' message when the user logs in 
 //			time_t tm = (time_t)( m_TimeOverDays.GetTime() );
 //			time_t cur = time( NULL );
 //			if( tm > cur )
@@ -201,30 +201,30 @@ BYTE CAccountMng::AddAccount( LPCTSTR lpszAccount, DWORD dpid1, DWORD dpid2, DWO
 	}
 }
 
-// 빌링서버에게 유저가 나갔음을 알리는 경우는 태국의 경우만 그러하다.
-// 이는 빌링업체(페이레터)의 편의성을 봐주기 위해서이다.
-// 게임서버가 능동적으로 게임 플레이 가능시간을 차감하지 않기 때문에, 
-// 주기적 시간 차감을 함에도 불구하고, 로그아웃을  빌링서버에게 이를 알려줘야 하는 경우가 생겼다. 
+// Notifying the billing server that the user has left applies only to Thailand.
+// This is for the convenience of the billing company (Payletter).
+// Because the game server does not actively deduct the available play time, 
+// even with periodic time deduction, there are cases where logout must be reported to the billing server. 
 //
 
-// 예: 
-// step1: 유저A가 로그인 ( 2분 플레이 시간이 남은 유저 )
-// step2: 빌링서버에게 남은 시간을 물어봄 2분으로 응답 
-// step3: 게임 플레이 
-// step4: 게임 시간 만료, 끊어냄
-// step5: 빌링서버에서 A유저가 플레이 하는 지 물어봄 
-// step6: 플레이중이지 않음으로 응답 -> 빌링서버는 유저 A에 대해서 시간을 차감하지 않음 -> 플레이 시간은 그대로 2분 
-// step7: 유저A가 로그인 -> 로그인 가능상태 
+// Example: 
+// step1: User A logs in ( a user with 2 minutes of play time left )
+// step2: Ask the billing server for the remaining time; it answers 2 minutes 
+// step3: Play the game 
+// step4: Game time expires, disconnect
+// step5: The billing server asks whether user A is playing 
+// step6: Answer not playing -> the billing server does not deduct time for user A -> play time remains 2 minutes 
+// step7: User A logs in -> login allowed state 
 
-// 해결책A: 주기적으로 물어볼 때 남은 시간을 받아서 끊어냄. 
-//		단점: 주기가 20분이라면 18분동안 무료 플레이를 할 수 있음  
-// 해결책B: 게임서버가 시간을 차감하고, 빌링서버는 이를 받아서 저장만 한다.
-//		단점: ?
+// Solution A: Receive the remaining time when asking periodically and disconnect. 
+//		Downside: if the period is 20 minutes, one can play for free for 18 minutes  
+// Solution B: The game server deducts the time, and the billing server only receives and stores it.
+//		Downside: ?
 
-// 페이레터는 해결책 A를 주로 사용했기에 이를 수용해서 로그아웃을 빌링서버에 알려줌. 
+// Payletter mainly used Solution A, so we accept this and report logout to the billing server. 
 
-// 넵... 게임 시작에서 게임가능한 티켓이 없다고 요청이 갔는데 그다음에 바로 게임 종료 요청이 오거든요.
-// 아.. 넵, 그때는 안보내 주실수는 없는지요? ^^; 별상관은 없지만 일단 빌링에서는 한번더 확인을 해야 하니까요.. 
+// Yes... a request saying there is no playable ticket is sent at game start, and then a game exit request comes right after.
+// Ah.. yes, could you not send it in that case? ^^; It doesn't matter much, but billing has to check once more anyway.. 
 
 void CAccountMng::RemoveAccount( LPCTSTR lpszAccount )
 {
@@ -246,8 +246,8 @@ void CAccountMng::RemoveAccount( LPCTSTR lpszAccount )
 			g_dpSrvr.SendPlayerCount( pAccount->m_dwIdofServer, pAccount->m_uIdofMulti, lConnectionCount );
 		}
 
-		g_xASDBManager->UpdateTracking( FALSE, lpszAccount );	// 유저가 logoff했음을 디비에 쓴다.
-		g_dpSrvr.SendAccountLogout( lpszAccount );				// 유저가 logoff했음을 Certifier에 알린다.
+		g_xASDBManager->UpdateTracking( FALSE, lpszAccount );	// Write to the DB that the user logged off.
+		g_dpSrvr.SendAccountLogout( lpszAccount );				// Notify the Certifier that the user logged off.
 
 		SAFE_DELETE( pAccount );
 		m_stringToPAccount.erase( i );
@@ -373,7 +373,7 @@ void CAccountMng::RemoveIdofServer( DWORD dpid, BOOL bRemoveConnection )
 
 
 
-// 오후 10시에 미성년자와 미등록 성인들의 접속을 종료시킨다.
+// At 10 PM, disconnect minors and unregistered adults.
 void CAccountMng::PreventExcess()
 {
 	CTime cur = CTime::GetCurrentTime();
@@ -388,7 +388,7 @@ void CAccountMng::PreventExcess()
 			pAccount	= i->second;
 			++i;
 
-			if( pAccount->IsAdult() )	// 성인이면 skip
+			if( pAccount->IsAdult() )	// Skip if adult
 				continue;
 
 			g_dpSrvr.CloseExistingConnection( pAccount->m_lpszAccount, 0 );
@@ -406,13 +406,13 @@ CAccount* CAccountMng::GetAccount( LPCTSTR lpszAccount, DWORD dwKey )
 	if( pAccount == NULL )
 		return NULL;		// may be logout
 
-	if( dwKey && pAccount->m_dwAuthKey != dwKey )		// dwKey가 0이면 검사하지 않는다.
+	if( dwKey && pAccount->m_dwAuthKey != dwKey )		// If dwKey is 0, do not check.
 		return NULL;		// may be different account
 	
 	return pAccount;
 }
 
-//// szAccount에게 빌링체크 결과(lResult)를 전송 
+//// Send the billing check result (lResult) to szAccount 
 //void CAccountMng::SendBillingResult( BILLING_INFO* pResult )
 //{
 //	CMclAutoLock	Lock( m_AddRemoveLock );
@@ -424,7 +424,7 @@ CAccount* CAccountMng::GetAccount( LPCTSTR lpszAccount, DWORD dwKey )
 //	pAccount->SendBillingResult( pResult );
 //}
 
-// 날짜를 체크해서 계정들을 풀건지 검사
+// Check the date to decide whether to release the accounts
 BOOL CAccountMng::IsTimeCheckAddr()
 {
 	CTime tTime = CTime::GetCurrentTime();

@@ -24,7 +24,7 @@ char*			FLStrncat( char* szDest, size_t cchDest, const char* szSrc, size_t cchAp
 
 size_t			FLStrlen( const char* szString, size_t cchString );
 
-int				FLStrConvertChars( char* szString, const char* szOld, const char* szNew );	// szOld[i]¸¦ szNew[i]·Î ¹Ù²Û´Ù.
+int				FLStrConvertChars( char* szString, const char* szOld, const char* szNew );	// Replace szOld[i] with szNew[i].
 
 void			FLStrLowercase( char* szString, size_t cchString );
 void			FLStrUppercase( char* szString, size_t cchString );
@@ -68,7 +68,7 @@ wchar_t*		FLStrncat( wchar_t* szDest, size_t cchDest, const wchar_t* szSrc, size
 
 size_t			FLStrlen( const wchar_t* szString, size_t cchString );
 
-int				FLStrConvertChars( wchar_t* szString, const wchar_t* szOld, const wchar_t* szNew );	// szOld[i]¸¦ szNew[i]·Î ¹Ù²Û´Ù.
+int				FLStrConvertChars( wchar_t* szString, const wchar_t* szOld, const wchar_t* szNew );	// Replace szOld[i] with szNew[i].
 
 void			FLStrLowercase( wchar_t* szString, size_t cchString );
 void			FLStrUppercase( wchar_t* szString, size_t cchString );

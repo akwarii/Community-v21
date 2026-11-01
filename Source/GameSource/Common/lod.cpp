@@ -236,7 +236,7 @@ CLandscape::CLandscape()
 	m_nWaterVertexNum = 0;
 	m_bVisible=TRUE;
 
-	//	버텍스버퍼를 그림의 종류마다 만들어준다. WATERVERTEXBUFFER, * LPWATERVB new를 하라는 말이다.
+	//\tCreate a vertex buffer for each kind of drawing. It means you should new WATERVERTEXBUFFER, * LPWATERVB.
 	m_pWaterVB = new WATERVERTEXBUFFER[ prj.m_terrainMng.m_nWaterFrame ];
 	for ( int loop = 0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 		ZeroMemory( &m_pWaterVB[ loop ], sizeof( WATERVERTEXBUFFER ) );
@@ -271,7 +271,7 @@ CLandscape::~CLandscape()
 {
 	FreeTerrain();
 	SAFE_DELETE_ARRAY( m_pWaterVB );
-	// 오브젝트 파괴 
+	// Destroy object
 	for( int i = 0; i < MAX_OBJARRAY; i++)
 	{
 		CObj** apObject = m_apObject[ i ];
@@ -297,7 +297,7 @@ CLandscape::~CLandscape()
 }
 
 //
-// 디바이스 관련
+// Device related
 //
 HRESULT CLandscape::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 {
@@ -343,7 +343,7 @@ HRESULT CLandscape::RestoreDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 				apObject[ j ]->m_pModel->RestoreDeviceObjects();
 		}
 	}
-	// 물 버텍스 버퍼 만들기 
+	// Create water vertex buffer
 	MakeWaterVertexBuffer();
 	MakeHgtAttrVertexBuffer();
 	MakeLandAttrVertexBuffer();
@@ -354,7 +354,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 {
 	SAFE_RELEASE( m_pWaterVertexBuffer );
 	SAFE_RELEASE( m_pCloudVertexBuffer );
-	// 물 버텍스 버퍼 만들기 
+	// Create water vertex buffer
 	WATERVERTEX* pVerticesCloud;
 	m_nWaterVertexNum = 0;
 	m_nCloudVertexNum = 0;
@@ -597,8 +597,8 @@ HRESULT CLandscape::InvalidateDeviceObjects()
 		SAFE_RELEASE( m_pWaterVB[ loop ].pVB );
 
 	
-	// 매모리풀이 default이므로 비디오메모리에 잡힌다. 따라서 
-	// InvalidateDeviceObjects에서 파괴해야한다.
+	// The memory pool is default, so it is allocated in video memory. Therefore it
+	// must be destroyed in InvalidateDeviceObjects.
 	//SAFE_RELEASE( m_texMiniMap.m_pTexture );
 	for( int i = 0; i < MAX_OBJARRAY; i++)
 	{
@@ -632,7 +632,7 @@ HRESULT CLandscape::DeleteDeviceObjects()
 }
 
 //
-// 높이 맵 초기화 등
+// Height map initialization, etc.
 //
 void CLandscape::FreeTerrain()
 {
@@ -669,7 +669,7 @@ void CLandscape::ResetTerrain(DWORD dwInitHeight, BYTE* pHeightMap)
 
 
 //
-// 렌더 관련
+// Render related
 //
 void CLandscape::SetVertices()
 {
@@ -767,7 +767,7 @@ void CLandscape::SetVertices()
 	m_bDirty=FALSE;
 }
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 BOOL CLandscape::ForceTexture(LPDIRECT3DTEXTURE9 pNewTex)
 {
 
@@ -932,7 +932,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 	m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 */
-	// 랜더 워터 
+	// Render water
 /*
 	int nDivWater1 = m_nWaterFrame / 4;
 	int nDivWater2 = m_nWaterFrame % 4;
@@ -958,7 +958,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	m_pd3dDevice->SetVertexShader( NULL );
 	m_pd3dDevice->SetFVF ( D3DFVF_WATERVERTEX ); 
-	//	이 버텍스 버퍼를 여러개를 만들어서 뿌릴수 있도록 만들어 주어야 한다.
+	//\tMultiple of these vertex buffers must be created so they can be drawn.
 
 	for ( int i = 0 ; i < prj.m_terrainMng.m_nWaterFrame ; i++)
     {
@@ -972,7 +972,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 		if(prj.m_terrainMng.m_fWaterFrame[i] >= static_cast<FLOAT>(prj.m_terrainMng.m_pWaterIndexList[i].ListCnt))
 			prj.m_terrainMng.m_fWaterFrame[i] = static_cast<FLOAT>(prj.m_terrainMng.m_pWaterIndexList[i].ListCnt - 1);
 
-		//gmpbigsun : 함수분해함, 배열 인덱스가 0보다 작은경우가 발생할 경우 안전조치 
+		//gmpbigsun : Split the function, safety measure for when the array index is less than 0
 		int a = static_cast<int>(prj.m_terrainMng.m_fWaterFrame[i]);
 		if( a > -1 )
 		{
@@ -993,7 +993,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 /*
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
-	// 시간에 따라 하늘 텍스쳐를 자연스럽게 바꿔치기한다.
+	// Naturally swap the sky texture according to time.
 	if(g_GameTimer.m_nHour<6) {
 		pd3dDevice->SetTexture( 0, m_pSkyBoxTexture3);
 		pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, 0, 56);
@@ -1009,7 +1009,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2 );
 	if( m_nCloudVertexNum )
 	{
-		// 랜더 구름 
+		// Render clouds
 		m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 
@@ -1050,7 +1050,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 //
-// 컬링 관련
+// Culling related
 //
 void CLandscape::CalculateBound()
 {
@@ -1250,7 +1250,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 
 	int xLand, yLand;
 	file.Read( &m_dwVersion, sizeof( DWORD) );
-	// 1 버젼일 때는 사이즈 읽어야함
+	// For version 1, the size must be read
 	if( m_dwVersion >= 1 )
 	{
 		file.Read( &xLand, sizeof( xLand ) );
@@ -1259,7 +1259,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	file.Read( m_pHeightMap, sizeof( FLOAT ), ( MAP_SIZE + 1 ) * ( MAP_SIZE + 1 ) );
 
 	file.Read( m_aWaterHeight, sizeof( WATERHEIGHT ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
-	// 2 버젼일 때는 지역맵 읽어야함
+	// For version 2, the regional map must be read
 	if( m_dwVersion >= 2 )
 	{
 		file.Read( m_aLandAttr, sizeof( BYTE ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
@@ -1278,10 +1278,10 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	{
 		file.Read( &( nTex ), sizeof(WORD), 1 );
 
-		//gmpbigsun( 20100913 ) : 4버젼은 이상은 중복레이어를 허용한다.
+		//gmpbigsun( 20100913 ) : Version 4 and above allow duplicate layers.
 		if( m_dwVersion >= 4 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "m_dwVersion >= 4 " ) );	//아직 지원안함
+			FLERROR_LOG( PROGRAM_NAME, _T( "m_dwVersion >= 4 " ) );	//Not supported yet
 			pLayer = NewLayer( nTex, TRUE );
 		}
 		else 
@@ -1309,7 +1309,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 #endif	//!__16BITLIGHT
 		pLayer->m_pLightMap->UnlockRect(0);
 	}
-	// 해당 레이어에 존재하는 텍스춰가 없을 시에는 삭제 
+	// Delete if there is no texture in the layer
 	int nMaxLayer = m_aLayer.GetSize();
 	for( int j = 0; j < nMaxLayer; j++ )  
 	{
@@ -1404,7 +1404,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 			}
 		}
 	}
-	// MiniMap 만들기 
+	// Create MiniMap
 	CString strDDSName = lpszFileName;
 	strDDSName = strDDSName.Left( strDDSName.GetLength() - 3 );
 	strDDSName += "dds";
@@ -1586,7 +1586,7 @@ CLandLayer* CLandscape::NewLayer( WORD nTex, BOOL bOverlap )
 {
 	CLandLayer* pLayer = NULL;
 	
-	//gmpbigsun( 20100913 ) : 중복레이어가 아닐경우만 기존의 레이어에서 찾는다.
+	//gmpbigsun( 20100913 ) : Search existing layers only when the layer is not a duplicate layer.
 	if( FALSE == bOverlap )
 	{
 		for(int i = 0; i < m_aLayer.GetSize(); ++i) 

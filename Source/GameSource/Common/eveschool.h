@@ -81,13 +81,13 @@ public:
 	};
 	struct __JOINPLAYER
 	{
-		u_long	uidPlayer;		// 캐릭터 아이디
-		int		nlife;			// 남은 생명
-//		BOOL	bEntry;			// 참가 유/무
-		int		nPoint;			// 포인트
-		int		uKillidGuild;	// 전에 죽인 길드
-		int		nMap;			// 대전 텔레포트 맵
-		DWORD	dwTelTime;		// 대전 텔레포트 시간
+		u_long	uidPlayer;		// Character ID
+		int		nlife;			// Remaining lives
+//		BOOL	bEntry;			// Participating or not
+		int		nPoint;			// Points
+		int		uKillidGuild;	// Guild killed previously
+		int		nMap;			// War teleport map
+		DWORD	dwTelTime;		// War teleport time
 		__JOINPLAYER()
 		{
 			uidPlayer	= 0;
@@ -114,16 +114,16 @@ public:
 	{
 		u_long	uGuildId;		//sun: 10, __S_BUG_GC
 
-		std::vector<__JOINPLAYER*> vecGCSelectMember;	// 대전에 선택된 멤버 정보
-//		set<u_long> GuildCombatJoinMember;		// 길드전에 참가한멤버
-//		set<u_long> GuildCombatOutMember;		// 참가했는데 죽었던가 나간 멤버
-//		FLOAT fAvgLevel;		// 평균 레벨
-		DWORD dwPenya;			// 참가비
-		BOOL  bRequest;			// 참가 유/무
-		u_long	m_uidDefender;	// 디펜더
-		int	  nJoinCount;		// 참가 카운터
-		int	  nWarCount;		// 전투 인원수
-		int   nGuildPoint;		// 길드 포인트
+		std::vector<__JOINPLAYER*> vecGCSelectMember;	// Info of members selected for the war
+//		set<u_long> GuildCombatJoinMember;		// Members who joined the guild war
+//		set<u_long> GuildCombatOutMember;		// Members who joined but died or left
+//		FLOAT fAvgLevel;		// Average level
+		DWORD dwPenya;			// Participation fee
+		BOOL  bRequest;			// Participating or not
+		u_long	m_uidDefender;	// Defender
+		int	  nJoinCount;		// Participation counter
+		int	  nWarCount;		// Number of combatants
+		int   nGuildPoint;		// Guild points
 		std::list<__JOINPLAYER*>	lspFifo;
 
 		void Clear()
@@ -158,17 +158,17 @@ public:
 	};
 	struct __GCRESULTVALUEGUILD
 	{
-		int	nCombatID;			// 길드대전 아이디
-		u_long uidGuild;		// 길드 아이디
-		__int64 nReturnCombatFee;	// 돌려받을 참여금
-		__int64 nReward;				// 보상금
+		int	nCombatID;			// Guild war ID
+		u_long uidGuild;		// Guild ID
+		__int64 nReturnCombatFee;	// Participation fee to be refunded
+		__int64 nReward;				// Prize money
 	};
 	struct __GCRESULTVALUEPLAYER
 	{
-		int nCombatID;			// 길드대전 아이디
-		u_long uidGuild;		// 길드 아이디
-		u_long uidPlayer;		// 플레이어 아이디
-		__int64 nReward;			// 보상금
+		int nCombatID;			// Guild war ID
+		u_long uidGuild;		// Guild ID
+		u_long uidPlayer;		// Player ID
+		__int64 nReward;			// Prize money
 	};
 	struct __GCGETPOINT
 	{
@@ -213,39 +213,39 @@ public:
 	int		m_nProcessGo;
 	int	 	m_nProcessCount[ 25 ];
 	__GuildCombatProcess GuildCombatProcess[250];
-	int		m_nStopWar;	// 1이면 중간에 종료, 2이면 운영자가 종료
+	int		m_nStopWar;	// 1 means ended midway, 2 means ended by an operator
 
-	int		m_nJoinPanya;		// 대전에 참가할수 있는 기본 Penya
-	int		m_nGuildLevel;		// 대전에 참가할수 있는 최소 길드레벨
+	int		m_nJoinPanya;		// Base Penya for participating in the war
+	int		m_nGuildLevel;		// Minimum guild level for participating in the war
 //sun: 8, // __GUILDCOMBAT_85
-	int		m_nMinGuild;		// 최소 전쟁을 할수 있는 길드 개수(최소 참여 길드 조건이 되야 길드 대전이 시작함)
+	int		m_nMinGuild;		// Minimum number of guilds that can fight (the minimum participating-guild condition must be met for the guild war to start)
 	int		m_nMaxGCSendItem;
 
-	int		m_nMaxGuild;		// 대전에 참가할수 있는 길드
-	int		m_nMaxJoinMember;	// 대전에 참가할수 있는 최대 유저
-	int		m_nMaxPlayerLife;	// 대전에 참가한 유저의 최대 생명
-	int		m_nMaxWarPlayer;	// 최대 선발대 유저
-	int		m_nMaxMapTime;		// 대전 위치 설정 시간
-	int		m_nMaxGuildPercent;	// 대전길드 상금 퍼센트
-	int		m_nMaxPlayerPercent;// 베스트 플레이어 퍼센트 
-	int		m_nRequestCanclePercent;	// 참가신청시 취소한 길드에게 돌려줄 퍼센트
-	int		m_nNotRequestPercent;		// 참가시 입찰이 안된길드에게 돌려줄 퍼센트
-	int		m_nItemPenya;				// 대전 상품 아이템 가격(용망토?)
-	BOOL    m_bMutex;					// 길드대전 오픈 한번만...
-	BOOL    m_bMutexMsg;					// 길드대전 오픈 한번만...
+	int		m_nMaxGuild;		// Guilds that can participate in the war
+	int		m_nMaxJoinMember;	// Maximum users that can participate in the war
+	int		m_nMaxPlayerLife;	// Maximum lives of users participating in the war
+	int		m_nMaxWarPlayer;	// Maximum vanguard users
+	int		m_nMaxMapTime;		// War position setting time
+	int		m_nMaxGuildPercent;	// War guild prize percentage
+	int		m_nMaxPlayerPercent;// Best player percentage
+	int		m_nRequestCanclePercent;	// Percentage to return to guilds that canceled at application
+	int		m_nNotRequestPercent;		// Percentage to return to guilds that lost the bid on participation
+	int		m_nItemPenya;				// War prize item price (dragon cloak?)
+	BOOL    m_bMutex;					// Open the guild war only once...
+	BOOL    m_bMutexMsg;					// Open the guild war only once...
 	CTimer   m_ctrMutexOut;
 //sun: 8, // __GUILDCOMBAT_85
 	std::vector< CString > m_vecstrGuildMsg;
 	std::vector<__GCSENDITEM>	vecGCSendItem;
 	
-	std::vector<__REQUESTGUILD>	vecRequestRanking;	// 참가 순위
-	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// 길드대전 결과값
-	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// 길드대전 결과값
+	std::vector<__REQUESTGUILD>	vecRequestRanking;	// Participation rank
+	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// Guild war result value
+	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// Guild war result value
 #endif // __WORLDSERVER
-	int		m_nState;		// 길드워 상태
-	int		m_nGCState;	// 전투 중일 때의 상태
+	int		m_nState;		// Guild war state
+	int		m_nGCState;	// State during combat
 #ifdef __CLIENT
-	BOOL	m_bRequest;	// 신청 유무
+	BOOL	m_bRequest;	// Whether applied
 	BOOL	IsRequest( void ) { return m_bRequest; };
 #endif // __CLIENT
 public:
@@ -301,7 +301,7 @@ public:
 	void	SendGCLog( void );
 	void	SerializeGCWarPlayerList( CAr & ar );
 
-	void	GuildCombatResultRanking();		//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+	void	GuildCombatResultRanking();		//sun: 11, Guild war chip rewards and shop use via chips
 
 	CTime	GetNextGuildCobmatTime(void);
 	int		m_nDay;
@@ -311,7 +311,7 @@ public:
 	bool	DeleteGuildCombatTender( const u_long idGuild );
 
 //////////////////////////////////////////////////////////////////////////
-// 20120716_MIRCHANG - 길드전 보상 아이템 임시 설정 추가
+// 20120716_MIRCHANG - Added temporary setting for guild war reward items
 private:
 
 	struct __GCREWARDITEM

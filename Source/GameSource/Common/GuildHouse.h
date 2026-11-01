@@ -28,20 +28,20 @@ enum FURNITURE_LEVEL
 	, GH_FURNITURE_LEVEL_LARGE
 };
 
-static const int	BUY_MIN_MEMBERSIZE		= 12;			// 길드하우스 구입 최소 길드원 수 
-static const int	BUY_MIN_LEVEL			= 3;			// 길드하우스 구입 최소 길드 레벨
-static const int	BUY_PENYA				= 100000000;	// 길드하우스 구입 페냐
-static const int	MAX_LISTUP_NUM			= 200;			// 최대 ListUp 개수
+static const int	BUY_MIN_MEMBERSIZE		= 12;			// Minimum number of guild members to buy a guild house
+static const int	BUY_MIN_LEVEL			= 3;			// Minimum guild level to buy a guild house
+static const int	BUY_PENYA				= 100000000;	// Guild house purchase Penya
+static const int	MAX_LISTUP_NUM			= 200;			// Maximum ListUp count
 
-static const int	UPKEEP_DAY_TIME			= 60 * 60 * 24;	// 1일 유지 시간
-static const int	MAX_UPKEEP_DAY			= 35;			// 최대 유지 기간
-static const int	UPKEEP_DAY_PENYA_SMALL	= 2400000;		// 소형길드하우스 1일 유지비
-static const int	UPKEEP_DAY_PENYA_MIDDLE	= 4800000;		// 중형길드하우스 1일 유지비
+static const int	UPKEEP_DAY_TIME			= 60 * 60 * 24;	// Upkeep time per day
+static const int	MAX_UPKEEP_DAY			= 35;			// Maximum upkeep period
+static const int	UPKEEP_DAY_PENYA_SMALL	= 2400000;		// Daily upkeep cost of small guild house
+static const int	UPKEEP_DAY_PENYA_MIDDLE	= 4800000;		// Daily upkeep cost of medium guild house
 
-static const int	MAX_REST_POINT			= 1000000;		// 휴식게이지의 최대값
-static const int	REST_POINT_INC			= 10000;		// 휴식게이지의 Tick 당 증가값(로그인 상태)
-static const int	REST_POINT_LOGOUT_INC	= 2500;			// 휴식게이지의 Tick 당 증가값(로그아웃 상태)
-static const int	REST_POINT_TICK			= 60 * 4;		// 휴식게이지 증가 Tick(sec)
+static const int	MAX_REST_POINT			= 1000000;		// Maximum value of the rest gauge
+static const int	REST_POINT_INC			= 10000;		// Rest gauge increase per Tick (logged-in state)
+static const int	REST_POINT_LOGOUT_INC	= 2500;			// Rest gauge increase per Tick (logged-out state)
+static const int	REST_POINT_TICK			= 60 * 4;		// Rest gauge increase Tick (sec)
 
 
 const DWORD			BUBBLEPOINT_BUFF_ID		= ITEM_INDEX( 24301, II_SYS_SYS_BUBBLEPOINT );
@@ -73,12 +73,12 @@ class CGuildHouseBase
 public:
 	struct GuildHouse_Furniture_Info
 	{
-		DWORD		dwItemId;		// 아이템 ID
-		BOOL		bSetup;			// 설치여부
-		D3DXVECTOR3	vPos;			// 설치위치
-		float		fAngle;			// 설치각도
-		OBJID		objId;			// 설치된 가구의 컨트롤ID(제거시 필요)
-		time_t		tKeepTime;		// 기간(지속시간)
+		DWORD		dwItemId;		// Item ID
+		BOOL		bSetup;			// Whether installed
+		D3DXVECTOR3	vPos;			// Install position
+		float		fAngle;			// Install angle
+		OBJID		objId;			// Control ID of the installed furniture (needed for removal)
+		time_t		tKeepTime;		// Period (duration)
 		int			nSeqNum;
 
 		GuildHouse_Furniture_Info( DWORD dwII = NULL_ID, BOOL bS = FALSE, D3DXVECTOR3 v = D3DXVECTOR3( 0.0f, 0.0f, 0.0f ), float fA = 0.0f, time_t tK = 0 );
@@ -138,17 +138,17 @@ public:
 	int		FindIndex( OBJID objID_ );
 	void	ApplyEFTexture( );
 
-	//gmpbigsun: 아래함수들은 콘트롤을 선택함에 있어서 팝업메뉴를 띄울수 없는 ( 자동으로 서버에서 타겟을 클리어시킴 ) 이유로 존재함 
+	//gmpbigsun: the functions below exist because a popup menu cannot be shown when selecting a control (the server automatically clears the target)
 	void	Setup( const HOUSING_ITEM& kInfo );
 	void	Reset( const HOUSING_ITEM& kInfo );
 	void	Remove( );
-	void	Reset( );	// 편집기 요청 -> 모드저장 -> 실제 패킷전송 Reset호출 
-	int		GetMode( )	{ return m_iMode; }				// 선택된 Obj에게 예약된 행동 ( 설치, 재설치, 해제 )
+	void	Reset( );	// Editor request -> save mode -> call Reset to actually send the packet
+	int		GetMode( )	{ return m_iMode; }				// Action reserved for the selected Obj (install, reinstall, remove)
 
-	DWORD	m_dwSelectedObjID;		//선택된 CCtrl ObjID
+	DWORD	m_dwSelectedObjID;		//Selected CCtrl ObjID
 	int		m_iMode;
-	int		m_nExtraExp;			//휴식경험치 ( 클라 보관용 )
-	int		m_nWndDeployingIndex;	//클라 현재 설치, 재설치중인 녀석의 Index
+	int		m_nExtraExp;			//Rest experience (kept on the client)
+	int		m_nWndDeployingIndex;	//Index of the item the client is currently installing/reinstalling
 
 public :
 	void	SetFurnitureChannel( BOOL bSetFurnitureChannel )	{ m_bSetFurnitureChannel = bSetFurnitureChannel; }
@@ -273,9 +273,9 @@ private:
 
 
 
-/*	15차 현재 - 기획이 전혀 없어서 사전 작업도 못한다.
-				이후 작업자는 CGuildHouseMiddle을 참고하기 바란다. 
-				CGuildHouseMng::MakeGuildHouse() 함수도 변경 바람.
+/*	As of the 15th - there is no design at all, so no preliminary work can be done.
+				Later workers should refer to CGuildHouseMiddle. 
+				CGuildHouseMng::MakeGuildHouse() function also needs to be changed.
 				- chipi -
 //////////////////////////////////////////////////////////////////////
 // CGuildHouseBig : CGuildBase
@@ -406,7 +406,7 @@ public:
 		: dwGHIndex( 0 ), dwNpcIndex( 0 ), dwGHType( 0 ), dwGHTitleIndex( 0 ), nTenderArea( 0 ), nState( 0 )	{}
 	
 	} T_GUILDHOUSE_DATA, *PT_GUILDHOUSE_DATA;
-	typedef std::map<DWORD, T_GUILDHOUSE_DATA>		MAP_T_GUILDHOUSE_DATA;	// <길드하우스 인덱스, >
+	typedef std::map<DWORD, T_GUILDHOUSE_DATA>		MAP_T_GUILDHOUSE_DATA;	// <Guild house index, >
 
 	typedef struct _T_GUILDHOUSE_QUEST
 	{

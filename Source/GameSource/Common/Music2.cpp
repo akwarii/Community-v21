@@ -38,7 +38,7 @@ static float g_fMusicVolume = 1.0f;
 static float g_fCurrVolume = 1.0f;
 
 //BEGIN=================================================================================================
-//아래 4개의 CALLBACK함수는 packing된 음원을 읽기위한 함수임.
+//The 4 CALLBACK functions below are for reading packed audio sources.
 #if 0 
 CResFile g_kResfile_music; 
 
@@ -132,13 +132,13 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	if( !g_Dig )
 		return FALSE;
 
-	if( g_bEnableMusic == FALSE )		// 사운드 카드가 없거나 껐을때
+	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
 		return FALSE;
 
 	if( _tcscmp( lpszFileName, g_filename ) == 0 && IsPlayingMusic() )
 		return FALSE;
 
-	// 아직 음악이 연주중이라면, 볼륨을 서서히 낮춰줄 세팅을 한다.
+	// if music is still playing, set it up to fade the volume down gradually.
 // 	if( IsPlayingMusic() )
 // 	{
 // 		_tcscpy( g_szFileName, lpszFileName );
@@ -148,20 +148,20 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 // 		return TRUE;
 // 	}
 
-	// 제거 !
+	// remove!
 	if( g_Stream )
 		AIL_close_stream( g_Stream );
 
 	FLStrcpy( g_filename, _countof( g_filename ), lpszFileName );
 	
-	// 새로운 스트림으로!
+	// switch to the new stream!
 	g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
 
 #if 0 //suntodo : working
 	if( !g_Stream )
 	{
 
-		//packing된 경우는...
+		//when packed...
 		AIL_set_file_callbacks( Miles_File_Open, Miles_File_Close, Miles_File_Seek, Miles_File_Read );
 
 		g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
@@ -182,7 +182,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	AIL_start_stream( g_Stream );
 	AIL_service_stream( g_Stream, 0 );
 	
-	// 볼륨은 원래대로
+	// volume back to original
 	SetVolume( g_fMusicVolume );
 
 	return TRUE;
@@ -312,7 +312,7 @@ void UnInitCustomSound()
 
 //------------------------------------------------------------------------------------------------------------------------------
 // FMOD here 
-// gmpbigsun : FMOD , 기존의 Sound Interface를 그대로 유지 
+// gmpbigsun : FMOD , keep the existing Sound Interface as is 
 //------------------------------------------------------------------------------------------------------------------------------
 
 #include <fmod/fmod.h>
@@ -336,12 +336,12 @@ struct FModData
 	int _iChannel;
 };
 
-FModData g_FModData;		// bgm을 2곡이상 동시에 플레이시킬일이 없으므로...
+FModData g_FModData;		// since there is no need to play 2 or more BGM tracks at the same time...
 
 
 void ProcessFadeMusic()
 {
-	// 이기능이 필요한가?
+	// is this feature needed?
 /*	static CTime kOldTime;
 	static bool bFirst = true;
 	if( g_bFadeOutMusic )
@@ -369,20 +369,20 @@ void ProcessFadeMusic()
 
 BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
-	if( g_bEnableMusic == FALSE )		// 사운드 카드가 없거나 껐을때
+	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
 		return FALSE;
 
-	// 이미 로드된 Stream이 있다면..
+	// if a Stream is already loaded..
 	if( g_FModData._stream )
 	{
 		if( g_FModData._filename == string( lpszFileName ) && IsPlayingMusic( ) )
 			return FALSE;
 	}
 
-	// 제거 !
+	// remove!
 	FSOUND_Stream_Close( g_FModData._stream );
 
-	// 새로운 스트림으로!
+	// switch to the new stream!
 	g_FModData._stream = FSOUND_Stream_Open( lpszFileName,  FSOUND_NORMAL | FSOUND_MPEGACCURATE, 0, 0);
 	if( !g_FModData._stream )
 	{
@@ -399,7 +399,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 	g_FModData._iChannel = FSOUND_Stream_Play( FSOUND_FREE, g_FModData._stream );
 
-	// 볼륨은 원래대로
+	// volume back to original
 	SetVolume( g_fMusicVolume );
 	
 	return FALSE;
@@ -452,7 +452,7 @@ void StopMusic()
 
 void SetVolume( FLOAT fVolume )
 {
-	g_fMusicVolume = fVolume;	//Miles는 0.0 ~ 1.0f 를 쓰는관계로 이값을 255로 곱해줘야 실제 FMOD volum 수치가 된다.
+	g_fMusicVolume = fVolume;	//Miles uses 0.0 ~ 1.0f, so this value must be multiplied by 255 to get the actual FMOD volume value.
 	int iFModVolum = int( g_fMusicVolume * 255.0f );
 	FSOUND_SetVolume( g_FModData._iChannel, iFModVolum );
 }

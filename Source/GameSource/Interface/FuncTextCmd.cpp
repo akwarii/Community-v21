@@ -16,7 +16,7 @@
 #include "../WorldServer/UserMacro.h"
 #include "eveschool.h"
 #include "../WorldServer/WorldDialog.h"
-#include "../WorldServer/ItemUpgrade.h"	//sun:13, 제련 확장(속성, 일반)
+#include "../WorldServer/ItemUpgrade.h"	//sun:13, Refine expansion (attribute, normal)
 
 #include "../AIInterface/FLFSM.h"
 #include "../WorldServer/FLCC_Reward.h"
@@ -32,18 +32,18 @@
 
 
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "SecretRoom.h"		//sun: 12, 비밀의 방
+#include "playerdata.h"		//sun: 11, Character info integration
+#include "SecretRoom.h"		//sun: 12, Secret room
 
-//sun: 12, 군주
+//sun: 12, Lord
 #ifdef __CLIENT
 #include "../Neuz/clord.h"
 #endif	// __CLIENT
 
-#include "Tax.h"	//sun: 12, 세금
-#include "honor.h"	//sun: 13, 달인
+#include "Tax.h"	//sun: 12, Tax
+#include "honor.h"	//sun: 13, Master
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 #ifdef __WORLDSERVER
 #include "RainbowRace.h"
 #endif // __WORLDSERVER
@@ -52,7 +52,7 @@
 #include "party.h"
 #include "post.h"
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 #ifdef	__CLIENT
 #include "../Neuz/couplehelper.h"
 #endif
@@ -323,19 +323,19 @@ BOOL TextCmd_ChangeFace( CScanner & scanner )
 		{
 			pUser->m_dwMode &= ~NOTFRESH_MODE;
 			pUser->AddDefinedText( TID_CHANGEFACE_ONE, "" );
-//			pUser->AddText( "얼굴변경을 한번 사용하였습니다" );
+//			pUser->AddText( "Face change has been used once" );
 		}
 		else
 		{
 			pUser->m_dwMode &= ~NOTFRESH_MODE2;
 			pUser->AddDefinedText( TID_CHANGEFACE_TWO, "" );
-//			pUser->AddText( "얼굴변경을 2번 사용하였습니다" );
+//			pUser->AddText( "Face change has been used 2 times" );
 		}
 	}
 	else
 	{
 		pUser->AddDefinedText( TID_CHANGEFACE_THREE, "" );
-//		pUser->AddText( "얼굴변경을 2번 모두 사용하여 사용할수 없습니다" );
+//		pUser->AddText( "Face change was used both times, so it cannot be used" );
 	}
 #else // __WORLDSERVER
 	CWndChangeSex* pWndChangeSex	= (CWndChangeSex*)g_WndMng.GetWndBase( APP_CHANGESEX );
@@ -364,7 +364,7 @@ BOOL TextCmd_AroundKill( CScanner & scanner )
 	return TRUE;
 }
 
-//sun: 9, 9-10차 펫
+//sun: 9, Round 9-10 Pet
 BOOL	TextCmd_PetLevel( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -412,7 +412,7 @@ BOOL TextCmd_Pet( CScanner & s )
 	s.GetToken();
 	if( s.tok == FINISHED )
 		return TRUE;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	DWORD idPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );
 
 	if( idPlayer == 0 )	//
@@ -493,7 +493,7 @@ BOOL TextCmd_Pet( CScanner & s )
 	return TRUE;
 }
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 BOOL	TextCmd_MoveItem_Pocket( CScanner & 
 #ifdef __CLIENT
 								s 
@@ -542,10 +542,10 @@ BOOL TextCmd_PocketView( CScanner & s )
 	return TRUE;
 }
 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 BOOL TextCmd_RefineCollector( CScanner & s )
 {
-// 0번째
+// 0th
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	if( IsValidObj( pUser ) == FALSE )
@@ -610,7 +610,7 @@ BOOL TextCmd_DoUseItemBattery( CScanner & s )
 
 BOOL TextCmd_RefineAccessory( CScanner & s )
 {
-	// 0번째
+	// 0th
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	if( IsValidObj( pUser ) == FALSE )
@@ -651,7 +651,7 @@ BOOL TextCmd_RefineAccessory( CScanner & s )
 	return TRUE;
 }
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, blessing
 BOOL TextCmd_SetRandomOption( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -844,10 +844,10 @@ BOOL TextCmd_Level( CScanner & scanner )
 	if( nLevel == 0 )
 		nLevel = 1;
 
-	//	BEGIN100806	레벨업 명령어 사용시 클래스 코드도 적용
+	//	BEGIN100806	Apply class code as well when using the level-up command
 	int	nJobCode	= 0;
 	nJobCode	= _ttoi( strJob.GetString() );
-	//	END100806	레벨업 명령어 사용시 클래스 코드도 적용
+	//	END100806	Apply class code as well when using the level-up command
 
 	if( nJobCode != 0 && nJobCode < MAX_JOB )
 	{
@@ -873,7 +873,7 @@ BOOL TextCmd_Level( CScanner & scanner )
 		return TRUE;
 	}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: Round 10 Succession system	Neuz, World, Trans
 	LONG	nLegend = scanner.GetNumber();
 
 	if( ( nLegend > 0 ) && ( nLegend < 4 ) )
@@ -1004,7 +1004,7 @@ BOOL TextCmd_ChangeJob( CScanner & scanner )
 		( (FLWSUser*)pUser )->AddSetChangeJob( nJob );
 		g_xWSUserManager->AddNearSetChangeJob( (CMover*)pUser, nJob, &pUser->m_aJobSkill[MAX_JOB_SKILL] );
 		g_dpDBClient.SendLogLevelUp( (FLWSUser*)pUser, 4 );
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		g_dpDBClient.SendUpdatePlayerData( pUser );
 		return TRUE;
 	}
@@ -1088,7 +1088,7 @@ BOOL TextCmd_stat( CScanner & scanner )
 	}
 
 	g_xWSUserManager->AddSetState( pUser );
-//sun: 13, 달인
+//sun: 13, Master
 	pUser->CheckHonorStat();
 	pUser->AddHonorListAck();
 	g_xWSUserManager->AddHonorTitleChange( pUser, pUser->m_nHonor);
@@ -1106,7 +1106,7 @@ BOOL TextCmd_SetSnoop( CScanner & s )
 	{
 		if( lstrcmp( pUser->GetName(), s.Token ) )
 		{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			u_long idPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );
 
 			if( idPlayer > 0 )
@@ -1215,7 +1215,7 @@ BOOL TextCmd_RemoveGuildMember( CScanner & scanner )
 	char lpszPlayer[MAX_PLAYER]	= { 0, };
 	FLStrcpy( lpszPlayer, _countof( lpszPlayer ), scanner.Token );
 
-	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( lpszPlayer );		//sun: 11, 캐릭터 정보 통합
+	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( lpszPlayer );		//sun: 11, Character info integration
 
 	if( idPlayer != 0 )
 		g_DPlay.SendRemoveGuildMember( g_pPlayer->m_idPlayer, idPlayer );
@@ -1231,7 +1231,7 @@ BOOL TextCmd_GuildChat( CScanner & scanner )
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 
-//sun: 12, 군주
+//sun: 12, Lord
 	int nText	= pUser->GetMuteText();
 	if(  nText )
 	{
@@ -1288,22 +1288,22 @@ BOOL TextCmd_DeclWar( CScanner & /*scanner*/ )			{		return FALSE; }
 #endif	// __CLIENT
 
 
-// 길드 랭킹정보를 업데이트 시키는 명령어이다.
+// Command that updates guild ranking info.
 BOOL TextCmd_GuildRanking( CScanner & /*scanner*/ )
 {
 #ifdef __WORLDSERVER
-	// TRANS 서버에게 길드 랭킹 정보가 업데이트 되야함을 알린다.
+	// Notify the TRANS server that guild ranking info must be updated.
 	g_dpDBClient.UpdateGuildRanking();
 #endif
 
 	return TRUE;
 }
 
-// 길드 랭킹정보 DB를 업데이트 시키는 명령어이다.
+// Command that updates the guild ranking info DB.
 BOOL TextCmd_GuildRankingDBUpdate( CScanner & /*scanner*/ )
 {
 #ifdef __WORLDSERVER
-	// TRANS 서버에게 길드 랭킹 정보가 업데이트 되야함을 알린다.
+	// Notify the TRANS server that guild ranking info must be updated.
 	g_dpDBClient.UpdateGuildRankingUpdate();
 #endif
 	
@@ -1455,14 +1455,14 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		if( nIndex == -1 )
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-			//g_WndMng.PutString( "스킬창에 있는 스킬을 선택하여 주십시요", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 			return FALSE;
 		}
 		LPSKILL pSkillbuf = pSkill->GetSkill( nIndex );
 		if( pSkillbuf == NULL ) 
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-			//g_WndMng.PutString( "스킬창에 있는 스킬을 선택하여 주십시요", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 			return FALSE;
 		}
 
@@ -1472,7 +1472,7 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		{
 			char szMessage[MAX_PATH];
 			FLSPrintf( szMessage, _countof( szMessage ), prj.GetText(TID_GAME_SKILLLEVELLIMIT), pSkillProp->szName, pSkillProp->dwExpertMax );
-//			FLSPrintf( szMessage, _countof( szMessage ), "%s' 스킬은 1 ~ %d 로만 레벨을 올릴수 있습니다", pSkillProp->szName, pSkillProp->dwExpertMax );
+//			FLSPrintf( szMessage, _countof( szMessage ), "%s' skill can only be leveled up from 1 to %d", pSkillProp->szName, pSkillProp->dwExpertMax );
 
 			g_WndMng.PutString( szMessage, NULL, 0xffff0000 );
 			return FALSE;
@@ -1480,12 +1480,12 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		char szSkillLevel[MAX_PATH];
 		FLSPrintf( szSkillLevel, _countof( szSkillLevel ), prj.GetText(TID_GAME_GAMETEXT001), pSkillbuf->dwSkill, dwSkillLevel );
 		scanner.SetProg( szSkillLevel );		
-		//sprintf( scanner.pBuf, "/스렙 %d %d", pSkillbuf->dwSkill, dwSkillLevel );
+		//sprintf( scanner.pBuf, "/skilllv %d %d", pSkillbuf->dwSkill, dwSkillLevel );
 	}
 	else
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-//		g_WndMng.PutString( "스킬창에 있는 스킬을 선택하여 주십시요", NULL, 0xffff0000 );
+//		g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 		return FALSE;
 	}
 #endif // __CLIENT
@@ -1535,7 +1535,7 @@ BOOL TextCmd_whisper( CScanner& scanner )
 	if( pUser->IsMode( SAYTALK_MODE ) )
 		return TRUE;
 
-//sun: 12, 군주
+//sun: 12, Lord
 	int nText	= pUser->GetMuteText();
 	if(  nText )
 	{
@@ -1547,7 +1547,7 @@ BOOL TextCmd_whisper( CScanner& scanner )
 
 	if( strcmp( pUser->GetName(), scanner.Token ) )
 	{
-		u_long idPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, Character info integration
 
 		if( idPlayer > 0 ) 
 		{
@@ -1569,13 +1569,13 @@ BOOL TextCmd_whisper( CScanner& scanner )
 		}
 		else 
 		{
-			//scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+			//scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
 	else
 	{
-		pUser->AddReturnSay( 2, " " );  	// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );  	// Issued the command to oneself.
 	}
 #endif	// __WORLDSERVER
 
@@ -1591,7 +1591,7 @@ BOOL TextCmd_say( CScanner& scanner )
 	if( pUser->IsMode( SAYTALK_MODE ) )
 		return TRUE;
 
-//sun: 12, 군주
+//sun: 12, Lord
 	int nText	= pUser->GetMuteText();
 	if(  nText )
 	{
@@ -1602,7 +1602,7 @@ BOOL TextCmd_say( CScanner& scanner )
 	scanner.GetToken();
 	if( strcmp( pUser->GetName(), scanner.Token ) )
 	{
-		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
 
 		if( idPlayer > 0 ) 
 		{
@@ -1624,13 +1624,13 @@ BOOL TextCmd_say( CScanner& scanner )
 		}
 		else 
 		{
-			//scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+			//scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
 	else
 	{
-		pUser->AddReturnSay( 2, " " );  	// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );  	// Issued the command to oneself.
 	}
 	
 #endif	// __WORLDSERVER
@@ -1652,7 +1652,7 @@ BOOL TextCmd_ResistItem( CScanner& scanner )
 // 	{
 // 		return FALSE;
 // 	}
-// //sun:13, 제련 확장(속성, 일반)
+// //sun:13, Refine expansion (attribute, normal)
 // 	if( nResistAbilityOption < 0 || CItemUpgrade::GetInstance()->GetMaxAttributeEnchantSize() < nResistAbilityOption 
 // 		|| nAbilityOption < 0 || CItemUpgrade::GetInstance()->GetMaxGeneralEnchantSize() < nAbilityOption )
 // 	{
@@ -1700,8 +1700,8 @@ BOOL TextCmd_ResistItem( CScanner& scanner )
 	pUser->UpdateItem( (BYTE)( pItemElem0->m_dwObjId ), UI_RAO,  nResistAbilityOption );
 	pUser->UpdateItem( (BYTE)( pItemElem0->m_dwObjId ), UI_AO,  nAbilityOption );
 
-	if( pItemElem0->GetProp()->dwReferStat1 == WEAPON_ULTIMATE )		//sun: 9,10차 제련 __ULTIMATE
-//sun: 12, 무기 피어싱
+	if( pItemElem0->GetProp()->dwReferStat1 == WEAPON_ULTIMATE )		//sun: 9, 10th refining __ULTIMATE
+//sun: 12, Weapon piercing
 		pUser->UpdateItem( (BYTE)pItemElem0->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, nAbilityOption - 5 );
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 	if( pItemElem0->GetProp()->IsBarunaWeapon() )
@@ -1732,7 +1732,7 @@ BOOL TextCmd_ResistItem( CScanner& scanner )
 // 	{
 // 		return FALSE;
 // 	}
-// //sun:13, 제련 확장(속성, 일반)
+// //sun:13, Refine expansion (attribute, normal)
 // 	if( nResistAbilityOption < 0 || 20 < nResistAbilityOption || nAbilityOption < 0 || 10 < nAbilityOption )
 // 	{
 // 		return FALSE;
@@ -1820,7 +1820,7 @@ BOOL TextCmd_Piercing( CScanner& scanner )
 
 	for( int i=1; i<=bPierNum; i++ )
 	{
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 		if( pItemElem0->IsPierceAble( NULL_ID, TRUE ) )
 			pUser->UpdateItem( pItemElem0->m_dwObjId, UI_PIERCING_SIZE, i );
 	}
@@ -1894,7 +1894,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 	if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_WORLD_QUIZ )
 		return FALSE;
 
-//sun: 12, 군주
+//sun: 12, Lord
 	int nText	= pUser->GetMuteText();
 	if(  nText )
 	{
@@ -1902,7 +1902,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 		return FALSE;
 	}
 
-	if( ( // 미국 & 유럽
+	if( ( // US & Europe
 		g_xFlyffConfig->GetMainLanguage() == LANG_USA
 		|| g_xFlyffConfig->GetMainLanguage() == LANG_ID
 		|| g_xFlyffConfig->GetMainLanguage() == LANG_GER
@@ -1943,7 +1943,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 	arBlock << GETID( pUser );
 	arBlock.WriteString(pUser->GetName());
 	arBlock.WriteString( szString );
-//sun: 12, 군주
+//sun: 12, Lord
 	DWORD dwColor	= 0xffff99cc;
 	if( pUser->HasBuff(  BUFF_ITEM, ITEM_INDEX( 20022, II_SYS_SYS_LS_SHOUT ) ) )
 		dwColor		= 0xff00ff00;
@@ -1981,7 +1981,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 			int nMinute = static_cast< int >( nOriginalSecond / 60 );
 			int nSecond = static_cast< int >( nOriginalSecond % 60 );
 			CString strMessage = _T( "" );
-			// 현재 채팅 금지 페널티를 받고 있습니다. (남은 시간: %d분 %d초)
+			// You are currently under a chat ban penalty. (Remaining time: %d min %d sec)
 			strMessage.Format( prj.GetText( TID_GAME_ERROR_CHATTING_3 ), nMinute, nSecond );
 			pWndChat->PutString( strMessage, 0xffff0000 );
 			return FALSE;
@@ -2002,9 +2002,9 @@ BOOL TextCmd_shout( CScanner& scanner )
 				|| g_xFlyffConfig->GetMainLanguage() == LANG_RUS
 				)
 			{
-				if( g_xFlyffConfig->GetShoutLimitCount() > 0 && timeLimit.Check() == TRUE ) // 제한을 넘었다.
+				if( g_xFlyffConfig->GetShoutLimitCount() > 0 && timeLimit.Check() == TRUE ) // Limit exceeded.
 				{
-					//외치기는 %n초안에 %d번만 허용됩니다.
+					//Within %n seconds, shouting is allowed only %d times.
 					char szMsg[256];
 					FLSPrintf( szMsg, _countof( szMsg ), prj.GetText( TID_GAME_LIMIT_SHOUT ), g_xFlyffConfig->GetShoutLimitSecond() / 1000, g_xFlyffConfig->GetShoutLimitCount() );
 					g_WndMng.PutString( szMsg, NULL, prj.GetTextColor( TID_GAME_LIMIT_SHOUT ) );
@@ -2026,7 +2026,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 					{
 						if( g_WndMng.GetWarningCounter() >= CWndMgr::BANNING_POINT )
 						{
-							// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+							// You received a chat ban penalty for %d minutes due to excessive chatting.
 							CString strChattingError1 = _T( "" );
 							strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), CWndMgr::BANNING_MILLISECOND / 1000 / 60 );
 							pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2035,7 +2035,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 						}
 						else
 						{
-							// 연속 채팅으로 인하여 메시지가 출력되지 않았습니다.
+							// The message was not displayed due to consecutive chatting.
 							pWndChat->PutString( prj.GetText( TID_GAME_ERROR_CHATTING_1 ), 0xffff0000 );
 						}
 					}
@@ -2058,7 +2058,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 					{
 						if( g_WndMng.GetWarningCounter() >= CWndMgr::BANNING_POINT )
 						{
-							// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+							// You received a chat ban penalty for %d minutes due to excessive chatting.
 							CString strChattingError1 = _T( "" );
 							strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), CWndMgr::BANNING_MILLISECOND / 1000 / 60 );
 							pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2067,7 +2067,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 						}
 						else
 						{
-							// 연속 채팅으로 인하여 메시지가 출력되지 않았습니다.
+							// The message was not displayed due to consecutive chatting.
 							pWndChat->PutString( prj.GetText( TID_GAME_ERROR_CHATTING_1 ), 0xffff0000 );
 						}
 					}
@@ -2082,7 +2082,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 						{
 							if( g_WndMng.GetWarning2Counter() >= CWndMgr::BANNING_2_POINT )
 							{
-								// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+								// You received a chat ban penalty for %d minutes due to excessive chatting.
 								CString strChattingError1 = _T( "" );
 								strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), CWndMgr::BANNING_MILLISECOND / 1000 / 60 );
 								pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2137,7 +2137,7 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 		return TRUE;
 	}
 
-//sun: 12, 군주
+//sun: 12, Lord
 	int nText	= pUser->GetMuteText();
 	if(  nText )
 	{
@@ -2164,16 +2164,16 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 	pParty	= g_PartyMng.GetParty( pUser->GetPartyId() );
 	if( pParty && pParty->IsMember( pUser->m_idPlayer ))
 	{
-		// 파티가 있어서 파티원들에게 보냄
+		// Has a party, so send to party members
 		g_DPCoreClient.SendPartyChat( pUser, lpString );
 	}
 	else
 	{
-		// 월드서버에서 파티가 없는경우
+		// When there is no party on the world server
 		pUser->AddSendErrorParty( ERROR_NOPARTY );
 	}
 
-	// 클라이언트에서 극단참여중이니즐 먼저 검색함
+	// On the client, first check whether the player is participating in a party
 #else // __WORLDSERVER
 #ifdef __CLIENT
 
@@ -2182,7 +2182,7 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 
 	BOOL bParty = g_Party.GetSizeofMember() >= 2;
 
-	//Event arena 에서는 파티챗 사용가능
+	//Party chat is usable in the Event arena
 	if( FALSE == bParty )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld();
@@ -2203,9 +2203,9 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 	}
 	else
 	{
-		// 극단원이 아니므로 
-		// 극단에 포함되지 않아 극단채팅을 할수 없습니다.
-		//g_WndMng.PutString( "극단에 포함되지 않아 극단채팅을 할수 없습니다", NULL, 0xff99cc00 );
+		// Not a party member, so 
+		// Party chat is not possible because you are not in a party.
+		//g_WndMng.PutString( "Cannot party chat because you are not in a party", NULL, 0xff99cc00 );
 		g_WndMng.PutString( prj.GetText( TID_GAME_PARTYNOTCHAT ), NULL, prj.GetTextColor( TID_GAME_PARTYNOTCHAT ) );
 		
 	}
@@ -2241,10 +2241,10 @@ BOOL TextCmd_Summon( CScanner& scanner )
 	scanner.GetToken();
 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 
-	const u_long idSummonPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, 캐릭터 정보 통합
+	const u_long idSummonPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
 	if( pUser->m_idPlayer == idSummonPlayer )
 	{
-		pUser->AddReturnSay( 2, " " );  		// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );  		// Issued the command to oneself.
 		return TRUE;
 	}
 
@@ -2349,8 +2349,8 @@ BOOL TextCmd_Layer( CScanner & s )
 }
 
 
-//sun: 13, 커플 시스템
-//sun: 13, 커플 보상
+//sun: 13, Couple system
+//sun: 13, Couple reward
 BOOL TextCmd_NextCoupleLevel( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -2441,7 +2441,7 @@ BOOL TextCmd_CoupleState( CScanner & s )
 */
 
 #ifdef	__INTERNALSERVER
-BOOL	TextCmd_SetAdmin( CScanner& kScanner )		// 관리자 & 일반 모드 토글 기능
+BOOL	TextCmd_SetAdmin( CScanner& kScanner )		// Admin & normal mode toggle feature
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser = reinterpret_cast< FLWSUser* >( kScanner.dwValue );
@@ -2494,12 +2494,12 @@ BOOL TextCmd_Teleport( CScanner& scanner )
 	int x, z, y = 0;
 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 
-	// 플레이어에게 바로 텔레포트 
+	// Teleport directly to the player 
 	int nTok = scanner.GetToken();
 	if( nTok != NUMBER )
 	{
 		// player
-		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
 
 		FLWSUser* pUserTarget = static_cast<FLWSUser*>( prj.GetUserByID( idPlayer ) );
 		if( IsValidObj( pUserTarget ) )
@@ -2516,7 +2516,7 @@ BOOL TextCmd_Teleport( CScanner& scanner )
 		}
 		else 
 		{
-			// 플레이어를 못찾으면 NPC로 찾는다.
+			// If the player is not found, search by NPC.
 			CWorld* pWorld	= pUser->GetWorld();
 			CMover* pMover = pWorld->FindMover( scanner.Token );
 			if( pMover )
@@ -2527,7 +2527,7 @@ BOOL TextCmd_Teleport( CScanner& scanner )
 			pUser->AddReturnSay( 3, scanner.m_mszToken );
 		}
 	}
-	// 첫번째 파라메타는 월드 번호.
+	// The first parameter is the world number.
 	DWORD dwWorldId = atoi( scanner.token );
 
 	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldId ) )
@@ -2538,14 +2538,14 @@ BOOL TextCmd_Teleport( CScanner& scanner )
 
 	if( g_WorldMng.GetWorldStruct( dwWorldId ) )
 	{
-		// 두번째 파라메타가 스트링이면 리젼 키
+		// If the second parameter is a string, it is a region key
 		if( scanner.GetToken() != NUMBER )
 		{
 			PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( dwWorldId, scanner.token );
 			if( NULL != pRgnElem )
 				pUser->REPLACE( g_uIdofMulti, pRgnElem->m_dwWorldId, pRgnElem->m_vPos, REPLACE_NORMAL, nRevivalLayer );
 		}
-		// 스트링이 아니면 좌표 
+		// If not a string, coordinates 
 		else
 		{
 			x = atoi( scanner.token );
@@ -2572,19 +2572,19 @@ BOOL TextCmd_Out( CScanner& scanner )
 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 	if( strcmp( pUser->GetName(), scanner.Token) )
 	{	
-		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, Character info integration
 
 		if( idPlayer > 0 ) {
 			g_DPCoreClient.SendKillPlayer( pUser->m_idPlayer, idPlayer );
 		}
 		else {
-//			scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+//			scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
 	else
 	{
-		pUser->AddReturnSay( 2, " " );  		// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );  		// Issued the command to oneself.
 	}
 #endif	// __WORLDSERVER
 	return TRUE;
@@ -2638,7 +2638,7 @@ BOOL TextCmd_CreateItem( CScanner& scanner )
 	scanner.GetToken();
 
 #ifdef __CLIENT
-	// 클라이언트에서
+	// On the client
 	if( scanner.tok == FINISHED )
 	{
 		if( g_WndMng.GetWndBase( APP_ADMIN_CREATEITEM ) == NULL )
@@ -2668,7 +2668,7 @@ BOOL TextCmd_CreateItem( CScanner& scanner )
 
 	if( pProp && pProp->dwItemKind3 != IK3_VIRTUAL )
 	{
-		if( pProp->dwItemKind3 == IK3_EGG && pProp->dwID != ITEM_INDEX( 21029, II_PET_EGG ) )	// 리어펫을 생성하려고 할 경우 "알"인 경우만 생성 가능하다.
+		if( pProp->dwItemKind3 == IK3_EGG && pProp->dwID != ITEM_INDEX( 21029, II_PET_EGG ) )	// When trying to create a rear pet, only an "egg" can be created.
 			return TRUE;
 
 		dwNum	= scanner.GetNumber();
@@ -2683,7 +2683,7 @@ BOOL TextCmd_CreateItem( CScanner& scanner )
 		itemElem.m_bCharged		= dwCharged;
 
 		if( pProp->dwItemKind3 == IK3_EGG && pProp->dwID == ITEM_INDEX( 21039, II_PET_WHITETIGER01 ) )
-		{	// 여기는 안들어옵니다. 위에 주석처리해야함.
+		{	// Execution does not reach here. The above must be commented out.
 			SAFE_DELETE( itemElem.m_pPet );
 			itemElem.m_pPet= new CPet;
 			int nPetLevel = 3;
@@ -2713,7 +2713,7 @@ BOOL TextCmd_LocalEvent( CScanner & s )
 {
 #ifdef __WORLDSERVER
 	int id	= s.GetNumber();
-	if( id != EVE_18 )	// 이 식별자는 18세 서버를 나타내는 식별자므로 운영자의 명령에 의한 설정 불가
+	if( id != EVE_18 )	// This identifier represents the age-18 server, so it cannot be set by GM command
 	{
 		BYTE nState		= static_cast< BYTE >( s.GetNumber() );
 		if( g_eLocal.SetState( id, nState ) )		g_xWSUserManager->AddSetLocalEvent( static_cast< short >( id ), nState );
@@ -2722,7 +2722,7 @@ BOOL TextCmd_LocalEvent( CScanner & s )
 	return TRUE;
 }
 
-// 무버이름 캐릭터키 갯수 선공 
+// Mover name, character key count, aggressive 
 BOOL TextCmd_CreateChar( CScanner& scanner )       
 { 
 #ifdef __WORLDSERVER
@@ -2865,7 +2865,7 @@ BOOL TextCmd_GetMailGold( CScanner & s )
 BOOL TextCmd_GetMailGold( CScanner & /*s*/ )		{	return TRUE; }
 #endif	// __CLIENT
 
-//sun: 9, 이벤트 (루아 스크립트 적용)
+//sun: 9, Event (Lua script applied)
 BOOL TextCmd_Lua( CScanner& s )
 {
 #ifdef __WORLDSERVER
@@ -2910,7 +2910,7 @@ BOOL TextCmd_Mute( CScanner & s )
 	if( s.tok == FINISHED )
 		return TRUE;
 
-	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, 캐릭터 정보 통합
+	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, Character info integration
 
 	if( idPlayer == 0 )
 	{
@@ -2929,7 +2929,7 @@ BOOL TextCmd_Mute( CScanner & s )
 	return TRUE;
 }
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: Round 8 Angel summon Neuz, World, Trans
 BOOL TextCmd_AngelExp( CScanner& s )
 {
 #ifdef __WORLDSERVER
@@ -3066,7 +3066,7 @@ BOOL TextCmd_CreateNPC( CScanner& scanner )
 
 	CString strName = scanner.Token;
 
-	//@@@@@@@@@@@@@@@@@@ MOVER 속성으로 구분해서 몬스터인것만 생성 해야할 듯.
+	//@@@@@@@@@@@@@@@@@@ Should probably distinguish by MOVER attribute and create only monsters.
 	if( pMoverProp && pMoverProp->dwID != 0 )
 	{
 		if( pMoverProp->dwAI != AII_MONSTER
@@ -3101,7 +3101,7 @@ BOOL TextCmd_CreateNPC( CScanner& scanner )
 			if( bActiveAttack )
 				((CMover*)pObj)->m_bActiveAttack = bActiveAttack;
 			
-			((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // 몬스터 생성시 기본 페냐를 설정
+			((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // Set default Penya when creating monster
 			if( pWorld->ADDOBJ( pObj, TRUE, pUser->GetLayer() ) == FALSE )
 			{
 				SAFE_DELETE( pObj );
@@ -3141,7 +3141,7 @@ BOOL TextCmd_NoUndying( CScanner& scanner )
 	return TRUE;
 }
 
-// exp상승 금지 명령. 토글방식으로 동작.
+// Command to prohibit exp gain. Works as a toggle.
 BOOL TextCmd_ExpUpStop( CScanner& scanner )
 {
 #ifdef __WORLDSERVER
@@ -3163,7 +3163,7 @@ BOOL TextCmd_PartyInvite( CScanner& scanner )
 //	MoverProp* pMoverProp = NULL;
 	scanner.GetToken();
 
-	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, 캐릭터 정보 통합
+	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, Character info integration
 
 	if( 0 < uidPlayer )
 	{
@@ -3171,7 +3171,7 @@ BOOL TextCmd_PartyInvite( CScanner& scanner )
 		if( IsValidObj( pUser2 ) )
 		{
 			CParty* pParty = g_PartyMng.GetParty( pUser->m_idparty );
-			if( pParty != NULL )	// 기존 극단이 있으면 극단장인지 체크..
+			if( pParty != NULL )	// If an existing party exists, check whether they are the party leader..
 			{
 				if( pParty->IsLeader( pUser->m_idPlayer ) == TRUE )
 				{
@@ -3182,7 +3182,7 @@ BOOL TextCmd_PartyInvite( CScanner& scanner )
 					pUser->AddDefinedText( TID_DIAG_0007 );
 				}
 			}
-			else	// 최초 극단결성 시..
+			else	// When first forming a party..
 			{
 				g_DPSrvr.InviteParty( pUser->m_idPlayer, pUser2->m_idPlayer, FALSE );
 			}
@@ -3207,7 +3207,7 @@ BOOL TextCmd_GuildInvite( CScanner& scanner )
 //	MoverProp* pMoverProp = NULL;
 	scanner.GetToken();
 
-	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, 캐릭터 정보 통합
+	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
 
 	if( 0 < uidPlayer )
 	{
@@ -3356,24 +3356,24 @@ BOOL TextCmd_Freeze( CScanner& scanner )
 	if( strcmp( pUser->GetName(), scanner.Token) )
 	{
 		u_long idFrom, idTo;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		idFrom	= CPlayerDataCenter::GetInstance()->GetPlayerId( (char*)pUser->GetName() );
 		idTo	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );
 
 		if( idFrom > 0 && idTo > 0 ) 
 		{
-			// 1 : 추가 m_dwMode
+			// 1 : add m_dwMode
 			g_DPCoreClient.SendModifyMode( DONMOVE_MODE, (BYTE)1, idFrom, idTo );					
 		}
 		else 
 		{
-//			scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+//			scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
 	else
 	{
-		pUser->AddReturnSay( 2, " " );		// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );		// Issued the command to oneself.
 	}
 #endif	// __WORLDSERVER	
 	return TRUE;
@@ -3388,23 +3388,23 @@ BOOL TextCmd_NoFreeze( CScanner& scanner )
 	if( strcmp( pUser->GetName(), scanner.Token) )
 	{
 		u_long idFrom, idTo;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		idFrom	= CPlayerDataCenter::GetInstance()->GetPlayerId( (char*)pUser->GetName() );
 		idTo	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );
 
 		if( idFrom > 0 && idTo > 0 ) 
 		{
-			g_DPCoreClient.SendModifyMode( DONMOVE_MODE, (BYTE)0, idFrom, idTo );	// 0 : 뺌 m_dwMode
+			g_DPCoreClient.SendModifyMode( DONMOVE_MODE, (BYTE)0, idFrom, idTo );	// 0 : remove m_dwMode
 		}
 		else 
 		{
-			//scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+			//scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
 	else
 	{
-		pUser->AddReturnSay( 2, " " );		// 자기 자신에게 명령했다.
+		pUser->AddReturnSay( 2, " " );		// Issued the command to oneself.
 	}
 #endif	// __WORLDSERVER	
 	return TRUE;
@@ -3418,17 +3418,17 @@ BOOL TextCmd_Talk( CScanner& scanner )
 	scanner.GetToken();
 
 	u_long idFrom, idTo;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	idFrom	= CPlayerDataCenter::GetInstance()->GetPlayerId( (char*)pUser->GetName() );
 	idTo	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );
 
 	if( idFrom > 0 && idTo > 0 ) 
 	{
-		g_DPCoreClient.SendModifyMode( DONTALK_MODE, (BYTE)0, idFrom, idTo );	// 0 : 뺌 m_dwMode
+		g_DPCoreClient.SendModifyMode( DONTALK_MODE, (BYTE)0, idFrom, idTo );	// 0 : remove m_dwMode
 	}
 	else 
 	{
-		//scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+		//scanner.Token: no user with this name exists in this game.
 		pUser->AddReturnSay( 3, scanner.Token );
 	}
 #endif	// __WORLDSERVER	
@@ -3445,17 +3445,17 @@ BOOL TextCmd_NoTalk( CScanner& scanner )
 
 	{
 		u_long idFrom, idTo;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		idFrom	= CPlayerDataCenter::GetInstance()->GetPlayerId( (char*)pUser->GetName() );
 		idTo	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );
 
 		if( idFrom > 0 && idTo > 0 ) 
 		{
-			g_DPCoreClient.SendModifyMode( DONTALK_MODE, (BYTE)1, idFrom, idTo );	// 1 : 추가
+			g_DPCoreClient.SendModifyMode( DONTALK_MODE, (BYTE)1, idFrom, idTo );	// 1 : add
 		}
 		else 
 		{
-			//scanner.Token라는 이름을 가진 사용자는 이 게임에 존재하지 않는다.
+			//scanner.Token: no user with this name exists in this game.
 			pUser->AddReturnSay( 3, scanner.Token );
 		}
 	}
@@ -3473,7 +3473,7 @@ BOOL TextCmd_GetGold( CScanner& scanner )
 	return TRUE;
 }
 
-// /간접 npcId "대사"
+// /indirect npcId "dialogue"
 BOOL TextCmd_indirect( CScanner& scanner )         
 { 
 #ifdef __WORLDSERVER
@@ -3647,7 +3647,7 @@ BOOL TextCmd_Position( CScanner& /*scanner*/ )
 #ifdef __CLIENT
 	CString string;
 	D3DXVECTOR3 vPos = g_pPlayer->GetPos();
-	//string.Format( "현재좌표 : x = %f, y = %f, z = %f", vPos.x, vPos.y, vPos.z );
+	//string.Format( "Current coordinates : x = %f, y = %f, z = %f", vPos.x, vPos.y, vPos.z );
 	string.Format( prj.GetText(TID_GAME_NOWPOSITION), vPos.x, vPos.y, vPos.z );
 	g_WndMng.PutString( string, NULL, prj.GetTextColor( TID_GAME_NOWPOSITION ) );
 #endif // __CLIENT
@@ -3675,7 +3675,7 @@ BOOL TextCmd_ip( CScanner& scanner )
 
 	FLWSUser* pUser = (FLWSUser*)scanner.dwValue;
 
-	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, 캐릭터 정보 통합
+	u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
 
 	if( idPlayer > 0 )
 		g_DPCoreClient.SendGetPlayerAddr( pUser->m_idPlayer, idPlayer );
@@ -3900,7 +3900,7 @@ BOOL TextCmd_BlockUser( CScanner & scanner )
 {
 	if( prj.m_setBlockedUserID.size() >= CProject::BLOCKING_NUMBER_MAX )
 	{
-		// 차단 가능한 유저 수를 초과하였습니다. 차단 목록을 정리한 후에 다시 사용해 주십시오.
+		// Exceeded the number of users that can be blocked. Please clean up the block list and try again.
 		g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_FULL_BLOCKED_USER_LIST ), NULL, prj.GetTextColor( TID_GAME_ERROR_FULL_BLOCKED_USER_LIST ) );
 		return FALSE;
 	}
@@ -3908,20 +3908,20 @@ BOOL TextCmd_BlockUser( CScanner & scanner )
 	CString strUserName = scanner.token;
 	if( strUserName == _T( "" ) )
 	{
-		// 존재하지 않은 아이디입니다. 아이디를 확인해 주십시오.
+		// Nonexistent ID. Please check the ID.
 		g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_INVALID_USER_ID ), NULL, prj.GetTextColor( TID_GAME_ERROR_INVALID_USER_ID ) );
 		return FALSE;
 	}
 	if( g_pPlayer && g_pPlayer->GetName( TRUE ) == strUserName )
 	{
-		// 자기 캐릭터는 차단할 수 없습니다. 아이디를 확인해 주십시오.
+		// You cannot block your own character. Please check the ID.
 		g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_MY_CHARACTER_CANT_BLOCKING ), NULL, prj.GetTextColor( TID_GAME_ERROR_MY_CHARACTER_CANT_BLOCKING ) );
 		return FALSE;
 	}
 	std::set< CString >::iterator BlockedUserIterator = prj.m_setBlockedUserID.find( strUserName );
 	if( BlockedUserIterator != prj.m_setBlockedUserID.end() )
 	{
-		// 이미 채팅 차단되어 있는 대상입니다.
+		// This target is already chat-blocked.
 		g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_ALREADY_BLOCKED ), NULL, prj.GetTextColor( TID_GAME_ERROR_ALREADY_BLOCKED ) );
 	}
 	else
@@ -3934,7 +3934,7 @@ BOOL TextCmd_BlockUser( CScanner & scanner )
 		}
 
 		CString strMessage = _T( "" );
-		// %s 님의 채팅을 차단하였습니다.
+		// Blocked chat from %s.
 		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_BLOCKING ), strUserName );
 		g_WndMng.PutString( strMessage, NULL, prj.GetTextColor( TID_GAME_USER_CHATTING_BLOCKING ) );
 	}
@@ -3956,13 +3956,13 @@ BOOL TextCmd_CancelBlockedUser( CScanner & scanner )
 		}
 
 		CString strMessage = _T( "" );
-		// %s 님의 채팅 차단을 해제하였습니다.
+		// Unblocked chat from %s.
 		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_UNBLOCKING ), strUserName );
 		g_WndMng.PutString( strMessage, NULL, prj.GetTextColor( TID_GAME_USER_CHATTING_UNBLOCKING ) );
 	}
 	else
 	{
-		// 채팅 차단 목록에 없는 대상입니다.
+		// Target is not in the chat block list.
 		g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_THERE_IS_NO_BLOCKED_TARGET ), NULL, prj.GetTextColor( TID_GAME_ERROR_THERE_IS_NO_BLOCKED_TARGET ) );
 	}
 	return TRUE;
@@ -3996,7 +3996,7 @@ BOOL TextCmd_QuestState( CScanner & s )
 	s.GetToken();
 	if( s.tok != FINISHED )
 	{
-		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, Character info integration
 
 		if( idPlayer )
 			pUser	= g_xWSUserManager->GetUserByPlayerID( idPlayer );
@@ -4053,7 +4053,7 @@ BOOL TextCmd_EndQuest( CScanner & s )
 #endif
 	return TRUE;
 }
-// 지정한 것, 현재와 완료 다 뒤져서 삭제 
+// Search both current and completed and delete the specified one 
 BOOL TextCmd_RemoveQuest( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -4063,7 +4063,7 @@ BOOL TextCmd_RemoveQuest( CScanner & s )
 	s.GetToken();
 	if( s.tok != FINISHED )
 	{
-		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, 캐릭터 정보 통합
+		u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );		//sun: 11, Character info integration
 
 		if( idPlayer )
 			pUser	= g_xWSUserManager->GetUserByPlayerID( idPlayer );
@@ -4088,7 +4088,7 @@ BOOL TextCmd_RemoveQuest( CScanner & s )
 #endif	// __WORLDSERVER
 	return TRUE;
 }
-// 현재, 완료 모두 삭제 
+// Delete all current and completed 
 BOOL TextCmd_RemoveAllQuest( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -4101,7 +4101,7 @@ BOOL TextCmd_RemoveAllQuest( CScanner & s )
 #endif
 	return TRUE;
 }
-// 완료만 삭제 
+// Delete completed only 
 BOOL TextCmd_RemoveCompleteQuest( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -4141,7 +4141,7 @@ BOOL TextCmd_PKParam( CScanner& scanner )
 	{
 		pUser->SetPKValue( nPKValue );
 		pUser->AddPKValue();
-//sun: 13, 달인
+//sun: 13, Master
 		pUser->CheckHonorStat();
 		pUser->AddHonorListAck();
 		g_xWSUserManager->AddHonorTitleChange( pUser, pUser->m_nHonor);
@@ -4311,7 +4311,7 @@ BOOL TextCmd_GuildCombatNext( CScanner& scanner )
 	return TRUE;
 }
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, Attribute refining removal (changed to 10th)
 BOOL TextCmd_RemoveAttribute( CScanner& /*scanner*/ )
 {
 #ifdef __CLIENT
@@ -4343,7 +4343,7 @@ BOOL TextCmd_RemoveAttribute( CScanner& /*scanner*/ )
 	return TRUE;	
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 BOOL	TextCmd_GC1to1Open( CScanner& scanner )
 {
 #ifdef __WORLDSERVER
@@ -4416,7 +4416,7 @@ BOOL TextCmd_RemoveAllBuff( CScanner& s )
 	return TRUE;
 }
 
-//sun: 12, 심연의 탑
+//sun: 12, Abyss Tower
 BOOL TextCmd_HeavenTower( CScanner& /*s*/ )
 {
 #ifdef __CLIENT
@@ -4431,7 +4431,7 @@ BOOL TextCmd_HeavenTower( CScanner& /*s*/ )
 	return TRUE;
 }
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
 BOOL TextCmd_RemoveJewel( CScanner& /*s*/ )
 {
 #ifdef __CLIENT
@@ -4446,7 +4446,7 @@ BOOL TextCmd_RemoveJewel( CScanner& /*s*/ )
 	return TRUE;
 }
 
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, Pet egg conversion feature added
 BOOL TextCmd_TransEggs( CScanner& /*s*/ )
 {
 #ifdef __CLIENT
@@ -4586,7 +4586,7 @@ BOOL TextCmd_SecretRoomTenderCancelReturn( CScanner& /*s*/ )
 }
 
 
-//sun: 12, 군주
+//sun: 12, Lord
 BOOL TextCmd_ElectionRequirement( CScanner& /*s*/ )
 {
 #ifdef __CLIENT
@@ -4744,7 +4744,7 @@ BOOL TextCmd_LSkill( CScanner & s )
 }
 #endif	// __INTERNALSERVER
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 BOOL TextCmd_SetTutorialState( CScanner & s )
 {
 #ifdef __WORLDSERVER
@@ -4756,7 +4756,7 @@ BOOL TextCmd_SetTutorialState( CScanner & s )
 	return TRUE;
 }
 
-//sun: 12, 세금
+//sun: 12, Tax
 BOOL TextCmd_TaxApplyNow( CScanner& /*s*/ )
 {
 #ifdef __WORLDSERVER
@@ -4819,7 +4819,7 @@ BOOL TextCmd_Mirchang_Test( CScanner& scanner )
 }
 #endif // __INTERNALSERVER
 
-//sun: 13, 달인
+//sun: 13, Master
 BOOL TextCmd_HonorTitleSet( CScanner& s )
 {
 #ifdef __WORLDSERVER
@@ -4849,9 +4849,9 @@ BOOL TextCmd_HonorTitleSet( CScanner& s )
 	return TRUE;
 }
 
-//sun: 13, 달인
+//sun: 13, Master
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 BOOL TextCmd_RainbowRaceDay( CScanner & _scanner )
 {
 #ifdef __WORLDSERVER
@@ -5037,7 +5037,7 @@ BOOL TextCmd_RainbowRaceReqFininsh( CScanner& /*s*/ )
 }
 
 
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, Refine expansion (attribute, normal)
 BOOL TextCmd_ChangeAttribute( CScanner& /*s*/ )
 {
 #ifdef __CLIENT
@@ -5052,7 +5052,7 @@ BOOL TextCmd_ChangeAttribute( CScanner& /*s*/ )
 	return TRUE;
 }
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 BOOL TextCmd_HousingVisitRoom( CScanner& s )
 {
 #ifndef __CLIENT
@@ -5061,9 +5061,9 @@ BOOL TextCmd_HousingVisitRoom( CScanner& s )
 
 #ifdef __CLIENT
 	s.GetToken();
-	if( s.Token == "" )	// 아무 값 없으면 내방으로...
+	if( s.Token == "" )	// If no value, to my room...
 		g_DPlay.SendHousingVisitRoom( g_pPlayer->m_idPlayer );
-	else	// 캐릭터명이 있으면 해당 캐릭터의 방으로...
+	else	// If there is a character name, to that character's room...
 	{
 		DWORD dwPlayerId = CPlayerDataCenter::GetInstance()->GetPlayerId( s.token );
 		if( dwPlayerId )
@@ -5676,7 +5676,7 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 
 	CString strName = scanner.Token;
 
-	//@@@@@@@@@@@@@@@@@@ MOVER 속성으로 구분해서 몬스터인것만 생성 해야할 듯.
+	//@@@@@@@@@@@@@@@@@@ Should probably distinguish by MOVER attribute and create only monsters.
 	if( pMoverProp && pMoverProp->dwID != 0 )
 	{
 		if( pMoverProp->dwAI != AII_MONSTER
@@ -5716,7 +5716,7 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 			//if( bActiveAttack )
 			//	((CMover*)pObj)->m_bActiveAttack = bActiveAttack;
 			
-			//((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // 몬스터 생성시 기본 페냐를 설정
+			//((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // Set default Penya when creating monster
 
 			if( pWorld->ADDOBJ( pObj, TRUE, pUser->GetLayer() ) == FALSE )
 			{
@@ -5765,7 +5765,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_shout,                 "shout",             "s",              "외치기",         "외",      TCM_BOTH  , AUTH_GENERAL      , "외치기 [/명령 아이디 내용]" )
 	ON_TEXTCMDFUNC( TextCmd_PartyChat,             "partychat",         "p",              "극단말",         "극",      TCM_BOTH  , AUTH_GENERAL      , "파티 채팅 [/명령 내용]" )
 	ON_TEXTCMDFUNC( TextCmd_Time,                  "Time",              "ti",             "시간",           "시",      TCM_CLIENT, AUTH_GENERAL      , "시간 보기 [/시간]" )
-//	ON_TEXTCMDFUNC( TextCmd_ChangeFace,            "ChangeFace",        "cf",             "얼굴변경",       "얼변",    TCM_BOTH  , AUTH_GENERAL      , "얼굴 변경" )
+//	ON_TEXTCMDFUNC( TextCmd_ChangeFace,            "ChangeFace",        "cf",             "FaceChange",       "FaceChg",    TCM_BOTH  , AUTH_GENERAL      , "Face change" )
 	ON_TEXTCMDFUNC( TextCmd_GuildChat,             "GuildChat",         "g",              "길드말",         "길말",    TCM_BOTH, AUTH_GENERAL      , "길드말" )
 	ON_TEXTCMDFUNC( TextCmd_PartyInvite,           "PartyInvite",       "partyinvite",    "극단초청",       "극초",    TCM_SERVER, AUTH_GENERAL      , "극단 초청" )
 	ON_TEXTCMDFUNC( TextCmd_GuildInvite,           "GuildInvite",       "guildinvite",    "길드초청",       "길초",    TCM_SERVER, AUTH_GENERAL      , "길드 초청" )
@@ -5850,7 +5850,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_GuildCombatNext,       "GCNext",             "gcNext",         "길드워다음",     "길워다",  TCM_BOTH  , AUTH_GAMEMASTER3, "길드대전 다음" )	
 	ON_TEXTCMDFUNC( TextCmd_indirect,              "indirect",           "id",             "간접",           "간접",    TCM_BOTH  , AUTH_GAMEMASTER3   , "상대에게 간접으로 말하게 하기" )
 	ON_TEXTCMDFUNC( TextCmd_CreateNPC,             "createnpc",          "cn",             "엔피씨생성",     "엔생",    TCM_SERVER, AUTH_GAMEMASTER3   , "npc생성" )
-//sun: 9, 이벤트 (루아 스크립트 적용)
+//sun: 9, Event (Lua script applied)
 	ON_TEXTCMDFUNC( TextCmd_LuaEventList,     "EVENTLIST",         "eventlist",          "이벤트목록",     "이벤트목록",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
 	ON_TEXTCMDFUNC( TextCmd_LuaEventInfo,     "EVENTINFO",         "eventinfo",          "이벤트정보",     "이벤트정보",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )	
 
@@ -5870,16 +5870,16 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_ReloadConstant,			"ReloadConstant",     "rec",            "리로드콘스탄트", "리콘",    TCM_SERVER, AUTH_ADMINISTRATOR, "리로드 콘스탄트파일" )
 	ON_TEXTCMDFUNC( TextCmd_CTD,					"ctd",				 "ctd",            "이벤트듀얼존",   "이듀",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "이벤트 듀얼존 설정" )
 	ON_TEXTCMDFUNC( TextCmd_Piercing,				"Piercing",           "pier",           "피어싱",         "피싱",    TCM_BOTH  , AUTH_ADMINISTRATOR, "피어싱(소켓)" )
-//sun: 9, 9-10차 펫
+//sun: 9, Round 9-10 Pet
 	ON_TEXTCMDFUNC( TextCmd_PetLevel,				"petlevel",         "pl",          "펫레벨",     "펫레",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_PetExp,					"petexp",         "pe",          "펫경험치",     "펫경",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_MakePetFeed,			"makepetfeed",         "mpf",          "먹이만들기",     "먹이",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_Pet,					"Pet",         "pet",          "펫",     "펫",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 
-//sun: 9, 이벤트 (루아 스크립트 적용)
+//sun: 9, Event (Lua script applied)
 	ON_TEXTCMDFUNC( TextCmd_Lua,					"Lua",         "lua",          "루아",     "루아",    TCM_SERVER,  AUTH_ADMINISTRATOR, "" )
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 	ON_TEXTCMDFUNC( TextCmd_GC1to1Open,				"GC1TO1OPEN",		"gc1to1open",			"일대일대전오픈", "일오",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_GC1to1Close,			"GC1TO1CLOSE",		"gc1to1close",			"일대일대전닫기", "일닫",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_GC1to1Next,				"GC1TO1NEXT",		"gc1to1next",			"일대일대전다음", "일다",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
@@ -5892,30 +5892,30 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_SetPetName,             "SetPetName",           "setpetname",             "펫작명",       "펫작",    TCM_SERVER, AUTH_ADMINISTRATOR , "펫작명" )
 	ON_TEXTCMDFUNC( TextCmd_ClearPetName,           "ClearPetName",           "cpn",             "펫작명취소",       "펫작취",    TCM_CLIENT, AUTH_ADMINISTRATOR , "펫작명취소" )
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 	ON_TEXTCMDFUNC( TextCmd_Propose,				"Propose",           "propose",             "프러포즈",       "프러포즈",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈" )
 	ON_TEXTCMDFUNC( TextCmd_Refuse,					"Refuse",           "refuse",             "프러포즈거절",       "프거",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈거절" )
 	ON_TEXTCMDFUNC( TextCmd_Couple,					"Couple",           "couple",             "커플",       "커플",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플" )
 	ON_TEXTCMDFUNC( TextCmd_Decouple,				"Decouple",           "decouple",             "커플해지",       "커해",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플해지" )
 	ON_TEXTCMDFUNC( TextCmd_ClearPropose,           "ClearPropose",           "clearpropose",             "프러포즈초기화",       "프초",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈초기화" )
-//	ON_TEXTCMDFUNC( TextCmd_CoupleState,            "CoupleState",           "couplestate",             "커플상태",       "커상",    TCM_CLIENT, AUTH_ADMINISTRATOR , "커플상태" )
-//sun: 13, 커플 보상
+//	ON_TEXTCMDFUNC( TextCmd_CoupleState,            "CoupleState",           "couplestate",             "CoupleStatus",       "CplStat",    TCM_CLIENT, AUTH_ADMINISTRATOR , "CoupleStatus" )
+//sun: 13, Couple reward
 	ON_TEXTCMDFUNC( TextCmd_NextCoupleLevel,        "NextCoupleLevel",           "ncl",             "커플레벨업",       "커레",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플레벨업" )
 
 	ON_TEXTCMDFUNC( TextCmd_RemoveAllBuff,			"RemoveBuff",		"rb",			"버프해제", "버해",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
-	//sun: 13, 달인
+	//sun: 13, Master
 	ON_TEXTCMDFUNC( TextCmd_HonorTitleSet,			"HonorTitleSet", "hts", "달인세팅", "달세", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 
-	//	mulcom	BEGIN100819	QA팀 요청으로 GM 명령어 제한 해제
+	//	mulcom	BEGIN100819	GM command restrictions lifted at QA team request
 	ON_TEXTCMDFUNC( TextCmd_InvenClear,            "InvenClear",         "icr",            "인벤청소",       "인청",    TCM_SERVER, AUTH_ADMINISTRATOR, "인벤토리의 내용을 모두 삭제" )
 	ON_TEXTCMDFUNC( TextCmd_InvenRemove,            "InvenRemove",         "irm",       "인벤삭제",       "인삭",    TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_HousingGMRemoveAll,		"HousingGMRemoveAll",	"hgmra",	"가구삭제", "가삭",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_CallTheRoll,			"CallTheRoll",        "ctr",            "출석설정",       "출석",  TCM_BOTH,	AUTH_ADMINISTRATOR, "출석 조작 명령어" )
 
-	//sun: 12, 튜토리얼 개선
+	//sun: 12, Tutorial improvement
 	ON_TEXTCMDFUNC( TextCmd_SetTutorialState,		"SetTutorialState", "sts", "튜토리얼레벨", "튜레", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderOpen,	"GuildHouseTenderOpen",	"gto",	"길드하우스입찰오픈",	"길입오", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
@@ -5932,20 +5932,20 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_SetGiftPoint,			"SetGiftPoint", "setgp", "마드리갈선물포인트설정", "마포설정", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_ViewGiftPoint,			"ViewGiftPoint", "viewgp", "마드리갈선물포인트보기", "마포보기", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-// 	ON_TEXTCMDFUNC( TextCmd_StartFlyffPieceBurningMode,			"StartFlyffPieceBurningMode", "bms", "프리프조각버닝시작", "버닝시작", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-// 	ON_TEXTCMDFUNC( TextCmd_EndFlyffPieceBurningMode,			"EndFlyffPieceBurningMode", "bme", "프리프조각버닝종료", "버닝종료", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+// 	ON_TEXTCMDFUNC( TextCmd_StartFlyffPieceBurningMode,			"StartFlyffPieceBurningMode", "bms", "StartFlyffPieceBurning", "StartBurning", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+// 	ON_TEXTCMDFUNC( TextCmd_EndFlyffPieceBurningMode,			"EndFlyffPieceBurningMode", "bme", "EndFlyffPieceBurning", "EndBurning", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	//sun: 13, 레인보우 레이스
+	//sun: 13, Rainbow Race
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDay,			"RRDay",	"rrday",	"레인보우요일", "레요",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceApp,			"RRApp",	"rrapp",	"레인보우신청", "레신",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceOpen,		"RROpen",	"rropen",	"레인보우오픈", "레오",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceNext,		"RRNext",	"rrnext",	"레인보우다음", "레다",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_RainbowRacePass,		"RRPass",	"rrpass",	"레인보우패스", "레패",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
 
-//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceInfo,		"RRinfo",	"rrinfo",	"레인보우정보", "레정",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRule,		"RRRule",	"rrrule",	"레인보우규칙", "레규",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRanking,		"RRRanking","rrranking","레인보우랭킹", "레랭",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-//	ON_TEXTCMDFUNC( TextCmd_RainbowRacePrize,		"RRPrize",	"rrprize",	"레인보우상품", "레상",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceInfo,		"RRinfo",	"rrinfo",	"RainbowInfo", "RInfo",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRule,		"RRRule",	"rrrule",	"RainbowRule", "RRule",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+//	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRanking,		"RRRanking","rrranking","RainbowRanking", "RRank",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+//	ON_TEXTCMDFUNC( TextCmd_RainbowRacePrize,		"RRPrize",	"rrprize",	"RainbowPrize", "RPrize",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceKawiBawiBo,	"RRKawiBawiBo",	"rrkawibawibo",	"레인보우가위바위보", "레가",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDice,		"RRDice",	"rrdice",	"레인보우주사위", "레주",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
@@ -5961,7 +5961,7 @@ BEGINE_TEXTCMDFUNC_MAP
 
 	ON_TEXTCMDFUNC( TextCmd_DisplayAggro,		"DisplayAggro",			"aggro",		"어그로보기",	"어그로",	TCM_SERVER, AUTH_ADMINISTRATOR, "어그로보기" )
 
-	//sun: 12, 비밀의 방
+	//sun: 12, Secret room
 	ON_TEXTCMDFUNC( TextCmd_SecretRoomOpen,			"SROPEN",		"sropen",			"비밀의방오픈", "비오",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_SecretRoomNext,			"SRNEXT",		"srnext",			"비밀의방다음", "비다",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_SecretRoomEntrance,		"SRENTRANCE",		"srentrance",			"비밀의방입장", "비입장",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
@@ -5974,10 +5974,10 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_ShowKeepTime,		"ShowKeepTime",			"st",		"접속시간보기",	"접속시간",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 
-	//	mulcom	END100819	QA팀 요청으로 GM 명령어 제한 해제
+	//	mulcom	END100819	GM command restrictions lifted at QA team request
 
 
-// 여기부터 국내만 
+// From here, domestic only 
 	ON_TEXTCMDFUNC( TextCmd_Open,                  "open",               "open",           "열기",           "열기",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
 	ON_TEXTCMDFUNC( TextCmd_Close,                 "close",              "close",          "닫기",           "닫기",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
 	ON_TEXTCMDFUNC( TextCmd_Music,                 "music",              "mu",             "음악",           "음악",    TCM_SERVER, AUTH_ADMINISTRATOR   , "배경음악" )
@@ -5998,7 +5998,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_ObserveMode,           "gmobserve",          "gmobserve",      "관전모드",       "관모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "아이템, 커뮤니티, 말못하게, 어텍 모드 합한것" )
 	ON_TEXTCMDFUNC( TextCmd_ObserveNotMode,        "gmnotobserve",       "gmnotobserve",   "관전해제",       "관모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "관전 모드 해제" )
 	ON_TEXTCMDFUNC( TextCmd_EscapeReset,           "EscapeReset",        "EscapeReset",    "탈출초기화",     "탈초",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "탈출(귀환석) 시간 초기화" )
-//	ON_TEXTCMDFUNC( TextCmd_userlist,              "userlist",           "ul",             "사용자리스트",   "사용자리",TCM_SERVER, AUTH_ADMINISTRATOR, "사용자 리스트" )
+//	ON_TEXTCMDFUNC( TextCmd_userlist,              "userlist",           "ul",             "UserList",   "UserLi",TCM_SERVER, AUTH_ADMINISTRATOR, "User list" )
 //	ON_TEXTCMDFUNC( TextCmd_sbready,               "sbready",            "sbready",        "sbready",        "sbready", TCM_SERVER, AUTH_ADMINISTRATOR   , "sbready" )
 //	ON_TEXTCMDFUNC( TextCmd_sbstart,               "sbstart",            "sbstart",        "sbstart",        "sbstart", TCM_SERVER, AUTH_ADMINISTRATOR   , "sbstart" )
 //	ON_TEXTCMDFUNC( TextCmd_sbstart2,              "sbstart2",           "sbstart2",       "sbstart2",       "sbstart2",TCM_SERVER, AUTH_ADMINISTRATOR   , "sbstart2" )
@@ -6012,10 +6012,10 @@ BEGINE_TEXTCMDFUNC_MAP
 
 	ON_TEXTCMDFUNC( TextCmd_GuildCombatRequest,    "GCRequest",          "gcrquest",       "길드워신청",     "길워신",  TCM_BOTH  , AUTH_ADMINISTRATOR, "길드대전 신청" )
 	ON_TEXTCMDFUNC( TextCmd_GuildCombatCancel,     "GCCancel",           "gccancel",       "길드워탈퇴",     "길워탈",  TCM_BOTH  , AUTH_ADMINISTRATOR, "길드대전 탈퇴" )
-//	ON_TEXTCMDFUNC( TextCmd_PostMail,              "PostMail",           "pm",             "편지발송",       "발송",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "편지 발송" )
-//	ON_TEXTCMDFUNC( TextCmd_RemoveMail,            "RemoveMail",         "rm",             "편지삭제",       "편삭",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "편지 삭제" )
-//	ON_TEXTCMDFUNC( TextCmd_GetMailItem,           "GetMailItem",        "gm",             "소포받기",       "소포",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "소포 받기" )
-//	ON_TEXTCMDFUNC( TextCmd_GetMailGold,           "GetMailgOLD",        "gmg",            "수금",           "수금",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "수금" )
+//	ON_TEXTCMDFUNC( TextCmd_PostMail,              "PostMail",           "pm",             "SendMail",       "Send",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Send mail" )
+//	ON_TEXTCMDFUNC( TextCmd_RemoveMail,            "RemoveMail",         "rm",             "DeleteMail",       "DelM",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Delete mail" )
+//	ON_TEXTCMDFUNC( TextCmd_GetMailItem,           "GetMailItem",        "gm",             "ReceivePackage",       "Pkg",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Receive package" )
+//	ON_TEXTCMDFUNC( TextCmd_GetMailGold,           "GetMailgOLD",        "gmg",            "Collect",           "Collect",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Collect" )
 	ON_TEXTCMDFUNC( TextCmd_ExpUpStop,             "ExpUpStop",          "es",             "경험치금지",     "경금",    TCM_SERVER, AUTH_ADMINISTRATOR, "사냥으로 오르는 경험치 상승을 금지" )
 
 #ifdef _DEBUG
@@ -6036,23 +6036,23 @@ BEGINE_TEXTCMDFUNC_MAP
 #endif // __S1108_BACK_END_SYSTEM
 
 	
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: Round 8 Angel summon Neuz, World, Trans
 	ON_TEXTCMDFUNC( TextCmd_AngelExp,				"AExp",		"aexp",			"엔젤경험치", "엔경",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 	
-	//sun: 10, 속성제련 제거(10차로 변경)
+	//sun: 10, Attribute refining removal (changed to 10th)
 	ON_TEXTCMDFUNC( TextCmd_RemoveAttribute,		"RemAttr",		"remattr",			"속성제거", "속제",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	ON_TEXTCMDFUNC( TextCmd_StartCollecting,		"StartCollecting",	"col1",	"채집시작", "채시",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_StopCollecting,			"StopCollecting",	"col2",	"채집끝", "채끝",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_DoUseItemBattery,		"Battery",	"battery",	"채집기충전", "채충",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	ON_TEXTCMDFUNC( TextCmd_AvailPocket,			"AvailPocket",	"ap",	"주머니사용", "주사",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_PocketView,				"PocketView",	"pv",	"주머니보기", "주보",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_MoveItem_Pocket,		"MoveItemPocket",	"mip",	"아이템이동", "아이",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, blessing
 	ON_TEXTCMDFUNC( TextCmd_ItemLevel,				"ItemLevel",	"il",	"하락", "하락",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_Coupon,					"COUPON",		"coupon",			"쿠폰설정", "쿠폰",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
@@ -6064,7 +6064,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_SfxLv,					"SfxLevel",		"sl",			"sl", "sl",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 #endif	
 
-//sun: 12, 군주
+//sun: 12, Lord
 	ON_TEXTCMDFUNC( TextCmd_ElectionRequirement,	"ElectionRequirement", "er", "군주투표현황", "군투현", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 #ifdef __INTERNALSERVER
 	ON_TEXTCMDFUNC( TextCmd_ElectionAddDeposit,		"ElectionAddDeposit", "ead", "군주입찰", "군입", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
@@ -6082,7 +6082,7 @@ BEGINE_TEXTCMDFUNC_MAP
 #endif	// __INTERNALSERVER
 
 
-//sun: 12, 세금
+//sun: 12, Tax
 	ON_TEXTCMDFUNC( TextCmd_TaxApplyNow,			"TaxApplyNow", "tan", "세율적용", "세적", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 #ifdef __INTERNALSERVER
@@ -6091,13 +6091,13 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_Mirchang_Test,			"mirchangtest", "mir", "미르창", "미르창", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 #endif // __INTERNALSERVER
 
-//sun: 12, 심연의 탑
+//sun: 12, Abyss Tower
 	ON_TEXTCMDFUNC( TextCmd_HeavenTower,			"HeavenTower", "HTower", "심연의탑", "심탑", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
 	ON_TEXTCMDFUNC( TextCmd_RemoveJewel,			"RemoveJewel", "RJewel", "보석제거", "보제", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, Pet egg conversion feature added
 	ON_TEXTCMDFUNC( TextCmd_TransEggs,				"TransEggs", "TEggs", "알변환", "알변", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_PickupPetAwakeningCancel,	"PickupPetAwakeningCancel",	"ppac",	"픽업펫각성취소", "픽소",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
@@ -6108,12 +6108,12 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_Layer,					"Layer",           "lay",             "레이어이동",       "레이",    TCM_SERVER, AUTH_ADMINISTRATOR , "레이어이동" )
 
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	ON_TEXTCMDFUNC( TextCmd_HousingVisitRoom,		"HousingVisit",	"hv",	"방문", "방문",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 /*
-	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyNormal,		"SmeltSafetyNormal",	"ssn",	"안전제련일반", "안제일",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyAccessary,	"SmeltSafetyAccessary",	"ssa",	"안전제련악세", "안제악",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyPiercing,	"SmeltSafetyPiercing",	"ssp",	"안전제련피어싱", "안제피",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyNormal,		"SmeltSafetyNormal",	"ssn",	"SafeRefineNormal", "SRN",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyAccessary,	"SmeltSafetyAccessary",	"ssa",	"SafeRefineAccessory", "SRA",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyPiercing,	"SmeltSafetyPiercing",	"ssp",	"SafeRefinePiercing", "SRP",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 */
 
 	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyElement,		"SmeltSafetyElement",	"sse",	"안전제련속성", "안제속",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
@@ -6129,7 +6129,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_RemoveCampusMember,		"RemoveCampusMember",	"rcm",		"사제해지",		"사해",		TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_UpdateCampusPoint,		"UpdateCampusPoint",	"ucp",		"사제포인트업",	"사포업",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-//	ON_TEXTCMDFUNC( TextCmd_TimerSpeedUp,		"TimerSpeedUp",			"tsu",		"타이머스피드업",	"타이머스피드",	TCM_SERVER, AUTH_ADMINISTRATOR, "타이머스피드업" )
+//	ON_TEXTCMDFUNC( TextCmd_TimerSpeedUp,		"TimerSpeedUp",			"tsu",		"TimerSpeedUp",	"TimerSpeed",	TCM_SERVER, AUTH_ADMINISTRATOR, "TimerSpeedUp" )
 
 	ON_TEXTCMDFUNC( TextCmd_DonationBuffInfo, "DonationBuffInfo", "dbi", "협동기부버프정보", "협버정", TCM_SERVER, AUTH_GAMEMASTER, "협동 기부 버프 정보" )
 #ifdef COMMAND_NPC_OUTPUT
@@ -6149,7 +6149,7 @@ int ParsingCommand( LPCTSTR lpszString, CMover* pMover, BOOL bItem )
 	int nCount = 0;
 	while( m_textCmdFunc[ nCount ].m_pFunc )
 	{
-		TextCmdFunc* pTextCmdFunc = &m_textCmdFunc[nCount];			// 해외 명령어 제한 
+		TextCmdFunc* pTextCmdFunc = &m_textCmdFunc[nCount];			// Overseas command restrictions 
 		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 		{
 			if( memcmp( pTextCmdFunc->m_pCommand, "open", 4 ) == 0 )
@@ -6216,7 +6216,7 @@ int ParsingCommand( LPCTSTR lpszString, CMover* pMover, BOOL bItem )
 			szText[MAX_EMOTICON_STR-1] = NULL;
 		}
 
-		// 이모티콘 명령
+		// Emoticon command
 		for( int j=0; j < MAX_EMOTICON_NUM; j++ )
 		{
 			if( _stricmp( &(szText[1]), g_DialogMsg.m_EmiticonCmd[ j ].m_szCommand ) == 0 )			
@@ -6245,7 +6245,7 @@ void ParsingEffect( TCHAR* pChar, size_t cchChar, int nLen )
 	
 	for( int i = 0; i < nLen; i++ )
 	{
-		if( pChar[ i ] == '#' ) // 인식 코드
+		if( pChar[ i ] == '#' ) // Recognition code
 		{
 			if( ++i >= nLen )
 				break;
@@ -6294,9 +6294,9 @@ void ParsingEffect( TCHAR* pChar, size_t cchChar, int nLen )
 					}
 				}
 				break;
-			default: // 명령코드를 발견 못했을 경우 
+			default: // When the command code is not found 
 				{
-					// #코드를 넣어준다
+					// Insert the # code
 					strTemp += pChar[ i - 1 ];
 					strTemp += pChar[ i ];
 				}
@@ -6304,7 +6304,7 @@ void ParsingEffect( TCHAR* pChar, size_t cchChar, int nLen )
 			}
 		}
 		//////////////////////////////////////////////////////////////////////////
-// 		else if( pChar[ i ] == '$' )	// 아이템 링크에 쓰이는 명령코드 : "$i%x%0.8d%0.4d<%s>$ni"
+// 		else if( pChar[ i ] == '$' )	// Command code used for item links : "$i%x%0.8d%0.4d<%s>$ni"
 // 		{
 // 			if( ++i >= nLen )
 // 			{

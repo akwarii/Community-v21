@@ -145,7 +145,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
 
-	// 아이템이 인벤토리에서 왔는가?
+	// Did the item come from the inventory?
 	if( pShortcut->m_dwShortcut == SHORTCUT_ITEM && pWndFrame->GetWndId() == APP_INVENTORY )
 	{
 		if( g_pPlayer->m_Inventory.IsEquip( pShortcut->m_dwId ) )
@@ -163,7 +163,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if(pItemElem == NULL)
 			return FALSE;
 		
-		// 아이템( 방어구, 무기구 )
+		// Item (armor, weapon)
 		if( PtInRect(&m_Rect[0], point) )
 		{
 			if( m_pItemElem[0] )
@@ -175,13 +175,13 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //				return FALSE;
 //			}
 			
-			if( pItemElem->m_nResistSMItemId != 0 ) // 상용화 아이템 적용중이면 불가능
+			if( pItemElem->m_nResistSMItemId != 0 ) // Not possible while a commercial (cash) item is applied
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_NOTUPGRADE), MB_OK, this );
 				return FALSE;
 			}
 		
-			// 방어구나 무기류가 아니면 제련불가능
+			// Only armor or weapons can be refined
 			if( pItemElem->GetProp()->dwItemKind2 == IK2_ARMOR ||
 				pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 				pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ||
@@ -196,21 +196,21 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 		}
 		else
-		// 아이템( 카드, 주사위 )
+		// Item (card, dice)
 		if( PtInRect(&m_Rect[1], point) )
 		{
 			if( m_pItemElem[1] )
 				return FALSE;
 
-			// 재련할 아이템이 없는경우 리턴
+			// Return if there is no item to refine
 			if( m_pItemElem[0] == NULL )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_ITEMFIRST), MB_OK, this );
 				return FALSE;
 			}
 			
-			// 카드, 주사위 아이템이 아니면 리턴
-		//sun: 8차 제련 아이템 변경
+			// Return if not a card or dice item
+		//sun: 8th refine item change
 //			if( pItemElem->GetProp()->dwItemKind3 != IK3_ELECARD && pItemElem->GetProp()->dwItemKind3 != IK3_ENCHANT )
 			if( pItemElem->GetProp()->dwItemKind3 != IK3_ELECARD
 				&& pItemElem->GetProp()->dwItemKind3 != IK3_SMELT_ULTIMATE_MATERIAL
@@ -231,7 +231,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 				
 	
-			// 카드이고, 제련할 아이템의 속성이 카드의 속성과 다를경우 리턴
+			// Return if it is a card and the attribute of the item to refine differs from the card's attribute
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_ELECARD && m_pItemElem[0]->m_byItemResist != SAI79::NO_PROP && m_pItemElem[0]->m_byItemResist != pItemElem->GetProp()->eItemType )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_TWOELEMENT), MB_OK, this );
@@ -243,12 +243,12 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				pAbilityOption = &(m_pItemElem[0]->m_nResistAbilityOption);
 			}
 
-		//sun: 8차 제련 아이템 변경
+		//sun: 8th refine item change
 //			if( pItemElem->GetProp()->dwItemKind3 == IK3_ENCHANT )
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_SMELT_ULTIMATE_MATERIAL || pItemElem->GetProp()->dwItemKind3 == IK3_SMELT_GENERAL_MATERIAL )
 			{
 				//*
-				// 속성레벨이 10 이상이면 제련 불가능
+				// Cannot refine if the attribute level is 10 or higher
 				if( m_pItemElem[0]->GetAbilityOption() >= 10 )
 				{
 					CString str;
@@ -269,7 +269,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			// 제련시 필요 보조석 설정(카드인경우와 주사위인경우)
+			// Set the supporting stones required for refining (for card and for dice)
 			m_dwReqItem[0] = 0;
 			m_dwReqItem[1] = 0;
 			
@@ -309,7 +309,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			pItemElem->SetExtra( 1 );
 			m_pItemElem[1]	= pItemElem;
 			
-			//필요한 보조석 갯수 표시
+			//Display the number of supporting stones needed
 			CString str;
 			CWndStatic* pWndStatic;
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC6);
@@ -320,7 +320,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			str.Format( prj.GetText(TID_UPGRADE_SUPPORTM), nNeedRes[0][*pAbilityOption] );
 			pWndStatic->SetTitle(str);
 
-			//필요한 보조석 이름 표시
+			//Display the name of the supporting stone needed
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC10);
 			str.Format( "%s", g_xSpecManager->GetSpecItem(m_dwReqItem[0])->szName );
 			pWndStatic->SetTitle(str);
@@ -331,7 +331,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			
 
 
-			// 필요 금액 설정
+			// Set the required amount of money
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC5);
 			str.Format( prj.GetText(TID_UPGRADE_COST), nNeedRes[2][*pAbilityOption] );
 			pWndStatic->SetTitle(str);
@@ -341,7 +341,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 			m_nMaxCount = nNeedRes[0][*pAbilityOption];
 			
-			// 성공확률 표시
+			// Display the success rate
 			/*
 			float fResult = fSucessPersent[m_pItemElem[1]->GetProp()->dwItemLV-1][m_pItemElem[0]->m_nAbilityOption];
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC7);
@@ -350,7 +350,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			*/
 		}
 		else
-		// 보조석
+		// Supporting stone
 		if( PtInRect(&m_Rect[2], point) )
 		{
 			if( m_pItemElem[1] == NULL )
@@ -364,7 +364,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_dwReqItem[0] != pItemElem->m_dwItemId )
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_WRONGSUPITEM), MB_OK, this );
-					//g_WndMng.OpenMessageBox( "필요한 보조석이 아닙니다.", MB_OK, this );
+					//g_WndMng.OpenMessageBox( "This is not the required supporting stone.", MB_OK, this );
 					return FALSE;
 				}
 
@@ -405,7 +405,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_dwReqItem[0] != pItemElem->m_dwItemId )
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_WRONGSUPITEM), MB_OK, this );
-					//g_WndMng.OpenMessageBox( "필요한 보조석이 아닙니다.", MB_OK, this );
+					//g_WndMng.OpenMessageBox( "This is not the required supporting stone.", MB_OK, this );
 					return FALSE;
 				}
 

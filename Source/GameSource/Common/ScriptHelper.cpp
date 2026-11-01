@@ -29,7 +29,7 @@ enum QUEST_ENUM
 
 static std::map< string, QUEST_ENUM > g_mapQuestKey;
 
-// 미리 정의된 키들을 위한 table을 만든다.
+// Create a table for predefined keys.
 void InitPredefineKey()
 {
 	g_mapQuestKey[ "QUEST_END" ]          = QE_QUEST_END;
@@ -151,7 +151,7 @@ int __RemoveQuest( int nPcId, int nQuest )
 			pUser->AddDefinedText( TID_EVE_CANCELQUEST, "\"%s\"", pQuestProp->m_szTitle );
 		pUser->RemoveQuest( nQuest );
 		pUser->AddRemoveQuest( nQuest );
-		// 시작시 변신을 했으면 퀘스트 삭제시 변신 해제시킨다.
+		// If transformed at start, release the transformation when the quest is deleted.
 		if( pQuest && pQuestProp->m_nBeginSetDisguiseMoverIndex )
 		{
 			FLWSUser* pUser = prj.GetUser( nPcId );
@@ -209,7 +209,7 @@ int __RunQuest( int nPcId, int /*nNpcId*/, int nQuestId )
 			__AddGold( nPcId, pQuestProp->m_nBeginSetAddGold );
 		}
 
-		// 퀘스트 시작시 변신함 
+		// Transformed at quest start 
 		if( pQuestProp->m_nBeginSetDisguiseMoverIndex )
 		{
 			FLWSUser* pUser = prj.GetUser( nPcId );
@@ -237,7 +237,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		}
 
 		////////////////////////////
-		// 삭제 될 아이템이 사용중이거나 착용 중인가?
+		// Is the item to be deleted in use or equipped?
 		////////////////////////////
 		for( size_t idx = 0; idx < _countof( pQuestProp->m_dwEndRemoveItemIdx ); ++idx )
 		{
@@ -262,7 +262,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		}
 
 
-		// 보상 아이템 갯수 만큼, 인벤토리 여유가 있는가?
+		// Is there enough inventory space for the number of reward items?
 		std::vector<T_ADDITEM_INFO> vecAddItemInfo;
 		vecAddItemInfo.clear();
 
@@ -307,7 +307,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 
 		if( pUser->m_Inventory.IsEnoughEmptySpace( vecAddItemInfo ) == false ) 
 		{
-			pUser->AddDefinedText( TID_QUEST_NOINVENTORYSPACE ); // 인벤토리 공간이 없어서 퀘스트를 완료할 수 없습니다.
+			pUser->AddDefinedText( TID_QUEST_NOINVENTORYSPACE ); // The quest cannot be completed because there is no inventory space.
 			RunScriptFunc rsf;
 			rsf.wFuncType		= FUNCTYPE_EXIT;
 			pUser->AddRunScriptFunc( rsf );
@@ -317,7 +317,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 
 
 		////////////////////////////
-		// 보상 지급 
+		// Give reward 
 		////////////////////////////
 		for( int i = 0; i < pQuestProp->m_nEndRewardItemNum; i++ )
 		{
@@ -400,7 +400,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		if( pQuestProp->m_nEndRewardTeleport != 0 )
 			pUser->REPLACE( g_uIdofMulti, pQuestProp->m_nEndRewardTeleport, pQuestProp->m_nEndRewardTeleportPos, REPLACE_NORMAL, nTempLayer );
 
-		// 시작시 변신을 했으면 종료시 변신 해제시킨다.
+		// If transformed at start, release the transformation at end.
 		if( pQuestProp->m_nBeginSetDisguiseMoverIndex )
 		{
 			FLWSUser* pUser = prj.GetUser( nPcId );
@@ -432,7 +432,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 			g_xWSUserManager->AddDoApplySkill( pUser, pUser->GetId(), pQuestProp->m_kEndRewardSkillBuff[ Nth ].dwSkillID, pQuestProp->m_kEndRewardSkillBuff[ Nth ].dwSkillLevel );
 		}
 #ifdef DAILY_QUEST
-		// 아이템 버프
+		// Item buff
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pQuestProp->m_nRewardBuffIndex );
 		if( pItemProp )
 		{
@@ -444,7 +444,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		
 		CTime timeCur	= CTime::GetCurrentTime();
 		CTime timeNext = timeCur;
-		if ( !pQuestProp->m_nRewardBuffTime )	// 일일퀘스트 버프일때
+		if ( !pQuestProp->m_nRewardBuffTime )	// When it is a daily quest buff
 		{
 			if ( timeCur.GetHour() < 6 )
 			{
@@ -464,11 +464,11 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		time_t t	= (time_t)( timeNext.GetTime() );
 		// wID: dwItemId
 		// dwLevel
-		// t 값이 왜 level로 들어가지? 올바른건가?
+		// Why does the t value go in as level? Is this correct?
 		pUser->AddBuff( BUFF_ITEM, (WORD)( pQuestProp->m_nRewardBuffIndex ), t, 0, 0, BT_TICK );	// TODO
 #endif // DAILY_QUEST
 		////////////////////////////
-		// 아이템 제거 
+		// Remove item 
 		////////////////////////////
 		for( int i = 0; i < 8; i++ )
 		{
@@ -481,7 +481,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		if( pQuestProp->m_nEndRemoveGold )
 			__RemoveGold( nPcId, pQuestProp->m_nEndRemoveGold );
 		////////////////////////////
-		// 퀘스트 제거 (완료,진행 모두 제거함)
+		// Remove quest (removes both completed and in-progress)
 		////////////////////////////
 		for( int i = 0; i < MAX_QUESTREMOVE; i++ )
 		{
@@ -490,7 +490,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 				__RemoveQuest( nPcId, pQuestProp->m_anEndRemoveQuest[ i ] );
 			}
 		}
-		// 퀘스트 종료 
+		// End quest 
 		__SetQuestState( nPcId, nQuestId, QS_END );
 	}
 	return 1;
@@ -533,14 +533,14 @@ void __QuestBegin( int nPcId, int nNpcId, int nQuestId )
 	__AddAnswer( nPcId, "__YES__", "QUEST_BEGIN_YES", 0, nQuestId );
 	__AddAnswer( nPcId, "__NO__", "QUEST_BEGIN_NO", 0, nQuestId  );
 
-	// 기타 대화를 위한 키를 추가한다.
+	// Add keys for other dialogue.
 	CMover* pMover = prj.GetMover( nNpcId );
 	pMover->m_pNpcProperty->RunDialog( "#questBegin", NULL, 0, nNpcId, nPcId, nQuestId );
 }
 
 void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bButtOK )
 {
-	// 현재 진행 중인 퀘스트 중에서 현재 NPC가 처리해야될 퀘스트를 실행(자신일 수도 있음)
+	// Run the quest, among those in progress, that the current NPC must handle (may be itself)
 	CMover* pMover = prj.GetMover( nNpcId );
 	FLWSUser* pUser = prj.GetUser( nPcId );
 
@@ -550,7 +550,7 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 	__RemoveAllKey( nPcId );
 	pMover->m_pNpcProperty->RunDialog( "#addKey", NULL, 0, nNpcId, nPcId, 0 );
 	
-	// 퀘스트 리스트 send
+	// Send quest list
 	std::vector<int> vecNewQuest;
 	std::vector<int> vecNextQuest;
 	std::vector<int> vecEndQuest;
@@ -612,10 +612,10 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 	{
 		lpQuest = pUser->GetQuest( nQuestId );
 		QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( nQuestId );
-		if( lpQuest && lpQuest->m_nState != QS_END && pQuestProp )	// 진행중인 퀘스트 선택 시
+		if( lpQuest && lpQuest->m_nState != QS_END && pQuestProp )	// When an in-progress quest is selected
 		{
 			bCompleteCheck = FALSE;
-			if( !bButtOK ) // 퀘스트 목록을 선택하고 들어온 경우
+			if( !bButtOK ) // When entered after selecting from the quest list
 			{
 				if( _strcmpi( pQuestProp->m_szEndCondCharacter, pMover->m_szCharacterKey ) == 0 && __IsEndQuestCondition( pUser, nQuestId ) )
 				{
@@ -637,7 +637,7 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 		}
 	}
 	
-	// 완료 가능한 퀘스트가 있는지 검사
+	// Check whether there is a completable quest
 	if( bCompleteCheck )
 	{
 		for( size_t i = 0; i < pUser->m_nQuestSize; ++i )
@@ -670,20 +670,20 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 	{
 		if( bNewQuest )
 		{
-			if( vecNewQuest.size() == 1 && bCompleteCheck )	// 진행가능한 퀘스트가 하나면 바로 퀘스트 수락창 표시
+			if( vecNewQuest.size() == 1 && bCompleteCheck )	// If there is only one available quest, show the quest accept window immediately
 				__QuestBegin( nPcId, nNpcId, vecNewQuest[ 0 ] );
 			else
-				pMover->m_pNpcProperty->RunDialog( "#yesQuest", NULL, 0, nNpcId, nPcId, 0 ); // 준비된 퀘스트가 있을 때의 인사말
+				pMover->m_pNpcProperty->RunDialog( "#yesQuest", NULL, 0, nNpcId, nPcId, 0 ); // Greeting when there are prepared quests
 		}
 		else
-			pMover->m_pNpcProperty->RunDialog( "#noQuest", NULL, 0, nNpcId, nPcId, 0 );	// 준비된 퀘스트가 없을 때의 인사말
+			pMover->m_pNpcProperty->RunDialog( "#noQuest", NULL, 0, nNpcId, nPcId, 0 );	// Greeting when there are no prepared quests
 	}
 }
 void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 {
 	FLWSUser* pUser	= prj.GetUser( nPcId );
 
-	//	mulcom	BEGIN100315	베트남 시간 제한
+	//	mulcom	BEGIN100315	Vietnam time limit
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
 		if( pUser->IsPlayer() == TRUE )
@@ -696,7 +696,7 @@ void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 			}
 		}
 	}
-	//	mulcom	END100315	베트남 시간 제한
+	//	mulcom	END100315	Vietnam time limit
 
 #ifdef DAILY_QUEST
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( nQuestId );
@@ -728,7 +728,7 @@ void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 		__RemoveAllKey( nPcId );
 		pMover->m_pNpcProperty->RunDialog( "#addKey", NULL, 0, nNpcId, nPcId, 0 );
 		LPQUEST lpQuestList;
-		// 퀘스트 리스트 send
+		// Send quest list
 		std::vector<int> vecNewQuest;
 		std::vector<int> vecNextQuest;
 		std::vector<int> vecEndQuest;
@@ -795,7 +795,7 @@ void __QuestEndComplete( int nPcId, int nNpcId, int& nGlobal, int /*nVal*/, int 
 	FLWSUser* pUser	= prj.GetUser( nPcId );
 	LPQUEST lpQuest		= pUser->GetQuest( nQuestId );
 
-	//	mulcom	BEGIN100315	베트남 시간 제한
+	//	mulcom	BEGIN100315	Vietnam time limit
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
 		if( pUser->IsPlayer() == TRUE )
@@ -807,9 +807,9 @@ void __QuestEndComplete( int nPcId, int nNpcId, int& nGlobal, int /*nVal*/, int 
 			}
 		}
 	}
-	//	mulcom	END100315	베트남 시간 제한
+	//	mulcom	END100315	Vietnam time limit
 
-	// 퀘스트가 진행 중인 경우 
+	// When the quest is in progress 
 	if( lpQuest && pUser->IsCompleteQuest( nQuestId ) == FALSE
 		&& __IsEndQuestCondition( pUser, nQuestId ) )
 	{

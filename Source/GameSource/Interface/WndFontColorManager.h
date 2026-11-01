@@ -7,7 +7,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 폰트 색상 메니져 클레스
+// Window font color manager class
 //---------------------------------------------------------------------------------------------
 class CWndFontColorManager 
 {
@@ -19,7 +19,7 @@ public:
 
 	static	CWndFontColorManager*				GetInstance( void );
 
-	// 윈도우 컨트롤	
+	// Window control	
 	PFONTCOLOR_WNDBASE							GetWndBase( void )						{	return &m_stWndBase;					}
 	PFONTCOLOR_WNDTEXT							GetWndText( void )						{	return &m_stWndText;					}
 	PFONTCOLOR_WNDBUTTON						GetWndButton( void )					{	return &m_stWndButton;					}
@@ -29,7 +29,7 @@ public:
 	PFONTCOLOR_WNDTREECTRL						GetWndTreeCtrl( void )					{	return &m_stWndTreeCtrl;				}
 	PFONTCOLOR_EDITSTRING						GetEditString( void	)					{	return &m_stEditString;					}
 
-	// 컨텐츠
+	// Contents
 	PFONTCOLOR_WNDSELECTSERVER					GetWndSelectServer( void )				{	return &m_stWndSelectServer;			}
 	PFONTCOLOR_WNDQUESTDETAIL					GetWndQuestDetail( void )				{	return &m_stWndQuestDetail;				}
 	PFONTCOLOR_WNDTASKBAR						GetWndTaskBar( void )					{	return &m_stWndTaskBar;					}	
@@ -77,38 +77,38 @@ protected:
 	FONTCOLOR_EDITSTRING						m_stEditString;		
 
 
-	FONTCOLOR_WNDSELECTSERVER					m_stWndSelectServer;			// 서버 선택
-	FONTCOLOR_WNDQUESTDETAIL					m_stWndQuestDetail;				// 퀘스트
-	FONTCOLOR_WNDTOOLTIP						m_stWndToolTip;					// 툴팁
-	FONTCOLOR_WNDTASKBAR						m_stWndTaskBar;					// 작업 바
-	FONTCOLOR_WNDCHARINFO						m_stWndCharInfo;				// 캐릭터 정보
-	FONTCOLOR_WNDPETSTATUS						m_stWndPetStatus;				// 펫 정보
-	FONTCOLOR_WNDPARTYINFO						m_stWndPartyInfo;				// 극단
-	FONTCOLOR_WNDPARTYSKILL						m_stWndPartySkill;				// 극단 스킬
-	FONTCOLOR_WNDMESSENGEREX					m_stWndMessengerEx;				// 메신져
-	FONTCOLOR_WNDFRIENDCTRLEX					m_stWndFriendCtrlEx;			// 메신져 (친구)
-	FONTCOLOR_WNDGUILDCTRLEX					m_stWndGuildCtrlEx;				// 메신져 (길드)
-	FONTCOLOR_WNDCAMPUS							m_stWndCampus;					// 메신져 (사제)
-	FONTCOLOR_WNDHOUSING						m_stWndHousing;					// 하우징 (미니룸)
-	FONTCOLOR_WNDGUILDHOUSING					m_stWndGuildHousing;			// 하우징 (길드)
-	FONTCOLOR_WNDGUILDMETRICCTRL				m_stWndGuildMetricCtrl;			// 길드 공헌
-	FONTCOLOR_WNDGUILDCOMBATRANK_CLASS			m_stWndGuildCombatRank_Class;	// 길드 대전 개인 순위
-	FONTCOLOR_WNDSHOP_CART						m_stWndShop_Cart;				// 상점 (장바구니 포함)
-	FONTCOLOR_WNDELLDINSJAR						m_stWndElldinsJar;				// 엘딘의 항아리
-	FONTCOLOR_WNDINVENTORY						m_stWndInventory;				// 인벤토리 (장비)
-	FONTCOLOR_WNDITEMCTRL						m_stWndItemCtrl;				// 인벤토리 (아이템)
-	FONTCOLOR_WNDPOSTSEND						m_stWndPostSend;				// 우편 (보내기)
-	FONTCOLOR_WNDPOSTRECEIVE					m_stWndPostReceive;				// 우편 (받기)
-	FONTCOLOR_WNDPOSTREAD						m_stWndPostRead;				// 우편 (읽기)
-	FONTCOLOR_WNDGUILDTABMEMBER					m_stWndGuildTabMember;			// 길드 (멤버)
-	FONTCOLOR_WNDBUFFSTATUS						m_stWndBuffStatus;				// 버프 
-	FONTCOLOR_WNDMGR							m_stWndMgr;						// 윈도우 메니져
-	FONTCOLOR_WNDMADRIGALGIFT					m_stWndMadrigalGift;			// 마드리갈의 선물
-	FONTCOLOR_WNDFLYFFPIECESYSTEM				m_stWndFlyffPieceSystem;		// 프리프 조각 시스템
-	FONTCOLOR_WNDWORLD							m_stWndWorld;					// 월드
-	FONTCOLOR_WNDCOMMITEMCTRL					m_stWndCommItemCtrl;			// 아이템 지속일자 컨트롤
-	FONTCOLOR_WNDINSTANTMSG						m_stWndInstantMsg;				// 인스턴트 메시지 ( 알림 창 )
-	FONTCOLOR_WNDCOMMONITEMEXCHANGE				m_stWndCommonItemExchange;		// 범용 아이템 교환 창
+	FONTCOLOR_WNDSELECTSERVER					m_stWndSelectServer;			// Server selection
+	FONTCOLOR_WNDQUESTDETAIL					m_stWndQuestDetail;				// Quest
+	FONTCOLOR_WNDTOOLTIP						m_stWndToolTip;					// Tooltip
+	FONTCOLOR_WNDTASKBAR						m_stWndTaskBar;					// Task bar
+	FONTCOLOR_WNDCHARINFO						m_stWndCharInfo;				// Character info
+	FONTCOLOR_WNDPETSTATUS						m_stWndPetStatus;				// Pet info
+	FONTCOLOR_WNDPARTYINFO						m_stWndPartyInfo;				// Party
+	FONTCOLOR_WNDPARTYSKILL						m_stWndPartySkill;				// Party skill
+	FONTCOLOR_WNDMESSENGEREX					m_stWndMessengerEx;				// Messenger
+	FONTCOLOR_WNDFRIENDCTRLEX					m_stWndFriendCtrlEx;			// Messenger (Friend)
+	FONTCOLOR_WNDGUILDCTRLEX					m_stWndGuildCtrlEx;				// Messenger (Guild)
+	FONTCOLOR_WNDCAMPUS							m_stWndCampus;					// Messenger (Master/Disciple)
+	FONTCOLOR_WNDHOUSING						m_stWndHousing;					// Housing (mini room)
+	FONTCOLOR_WNDGUILDHOUSING					m_stWndGuildHousing;			// Housing (Guild)
+	FONTCOLOR_WNDGUILDMETRICCTRL				m_stWndGuildMetricCtrl;			// Guild contribution
+	FONTCOLOR_WNDGUILDCOMBATRANK_CLASS			m_stWndGuildCombatRank_Class;	// Guild battle individual ranking
+	FONTCOLOR_WNDSHOP_CART						m_stWndShop_Cart;				// Shop (including shopping cart)
+	FONTCOLOR_WNDELLDINSJAR						m_stWndElldinsJar;				// Eldin's Jar
+	FONTCOLOR_WNDINVENTORY						m_stWndInventory;				// Inventory (Equipment)
+	FONTCOLOR_WNDITEMCTRL						m_stWndItemCtrl;				// Inventory (Item)
+	FONTCOLOR_WNDPOSTSEND						m_stWndPostSend;				// Mail (Send)
+	FONTCOLOR_WNDPOSTRECEIVE					m_stWndPostReceive;				// Mail (Receive)
+	FONTCOLOR_WNDPOSTREAD						m_stWndPostRead;				// Mail (Read)
+	FONTCOLOR_WNDGUILDTABMEMBER					m_stWndGuildTabMember;			// Guild (Member)
+	FONTCOLOR_WNDBUFFSTATUS						m_stWndBuffStatus;				// Buff 
+	FONTCOLOR_WNDMGR							m_stWndMgr;						// Window manager
+	FONTCOLOR_WNDMADRIGALGIFT					m_stWndMadrigalGift;			// Madrigal's Gift
+	FONTCOLOR_WNDFLYFFPIECESYSTEM				m_stWndFlyffPieceSystem;		// Freep piece system
+	FONTCOLOR_WNDWORLD							m_stWndWorld;					// World
+	FONTCOLOR_WNDCOMMITEMCTRL					m_stWndCommItemCtrl;			// Item duration date control
+	FONTCOLOR_WNDINSTANTMSG						m_stWndInstantMsg;				// Instant message ( notification window )
+	FONTCOLOR_WNDCOMMONITEMEXCHANGE				m_stWndCommonItemExchange;		// Generic item exchange window
 
 };
 

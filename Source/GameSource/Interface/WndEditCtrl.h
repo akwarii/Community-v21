@@ -23,7 +23,7 @@
 
 #define CANDWND_CLASS	"HanjaCandidate"
 
-/* 기존 Edit Control의 Notify
+/* Notify of the original Edit Control
 #define EN_SETFOCUS         0x0100
 #define EN_KILLFOCUS        0x0200
 #define EN_CHANGE           0x0300
@@ -33,9 +33,9 @@
 #define EN_HSCROLL          0x0601
 #define EN_VSCROLL          0x0602
 */
-#define EN_RETURN           0x0603 // WndEdit에서만 사용하는 추가된 Notify
-#define EN_UP				0x0604 // WndEdit에서만 사용하는 추가된 Notify
-#define EN_DOWN				0x0605 // WndEdit에서만 사용하는 추가된 Notify
+#define EN_RETURN           0x0603 // Notify added for use only in WndEdit
+#define EN_UP				0x0604 // Notify added for use only in WndEdit
+#define EN_DOWN				0x0605 // Notify added for use only in WndEdit
 
 class CWndListBox;
 
@@ -270,8 +270,8 @@ private:
 	DWORD				m_dwMaxStringNumber;
 
 public:
-	//gmpbigsun(20110714) : 부모의 텍스쳐가 지정이 안되어있을때는 프레임이 그려지지않는버그가있음 
-	BOOL				m_bForceDrawFrame; // 어쨓든 강제로 그린다.
+	//gmpbigsun(20110714) : There is a bug where the frame is not drawn when the parent's texture is not specified
+	BOOL				m_bForceDrawFrame; // Anyway, draw it by force.
 };
 /////////////////////////////////////////////////////////////////////////////
 

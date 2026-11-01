@@ -20,7 +20,7 @@ namespace WndCommonItemExchange
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndCommonItemExchange::CWndCommonItemExchange()
 :	m_pWndDescription( NULL )
@@ -40,7 +40,7 @@ CWndCommonItemExchange::CWndCommonItemExchange()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndCommonItemExchange::~CWndCommonItemExchange()
 {
@@ -50,8 +50,8 @@ CWndCommonItemExchange::~CWndCommonItemExchange()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchange::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -62,8 +62,8 @@ BOOL CWndCommonItemExchange::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::OnInitialUpdate() 
@@ -96,9 +96,9 @@ void CWndCommonItemExchange::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 교환 정보 설정
-// param	: MMI 정의 인덱스
-// return	: 예 / 아니요
+// Set item exchange info
+// param	: MMI definition index
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 {
@@ -118,9 +118,9 @@ bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 
 
 //---------------------------------------------------------------------------------------------
-// 설명 문자열을을 설정한다.
+// Set the description string.
 // param	: void 
-// return	: 예 / 아니요
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::SetDescriptionString()
 {
@@ -133,7 +133,7 @@ bool CWndCommonItemExchange::SetDescriptionString()
 
 	m_nTotalDescPageCount = vecDescTextID.size();
 	
-	// 리스트의 개수가 1개라면 다음 페이지 버튼을 비 활성화 한다.
+	// If the list count is 1, disable the next page button.
 	if( 1 == m_nTotalDescPageCount )
 	{
 		CWndButton* pNextPage( static_cast<CWndButton*>( GetDlgItem( WIDC_BUTTON1 ) ) );
@@ -158,11 +158,11 @@ bool CWndCommonItemExchange::SetDescriptionString()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 생성하기
-// param	: 아이템 리스트
+// Create item list
+// param	: item list
 // return	: void
-// 설명		: 교환 아이템의 정보는 OnDraw에서 그릴것이고 이 클레스가 들고 있음으로 스크롤 바 때문에 ListBox에 
-//			: 더미 데이터를 삽입한다.
+// Description		: The exchange item info will be drawn in OnDraw and held by this class, so because of the scroll bar 
+//			: dummy data is inserted into the ListBox.
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CreateExchangeItemList()
 {
@@ -203,10 +203,10 @@ bool CWndCommonItemExchange::CreateExchangeItemList()
 
 
 //---------------------------------------------------------------------------------------------
-// 뷰 포트 설정
-// param	: 렌더러
+// Set viewport
+// param	: renderer
 // return	: void
-// 추가설명	: 리스트 박스 안에만 그림을 아이템을 그리기 위해서 뷰 포트와 클리핑 영역을 새로 설정한다.
+// Extra note	: To draw items only inside the list box, a new viewport and clipping region are set.
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::SetViewPort( C2DRender* const p2DRender )
 {
@@ -224,7 +224,7 @@ void CWndCommonItemExchange::SetViewPort( C2DRender* const p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 보상 아이템 색상 바꾸기 갱신
+// Update reward item color change
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -243,8 +243,8 @@ void CWndCommonItemExchange::UpdatePaymentItemColorChange()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::OnDraw( C2DRender* p2DRender )
@@ -258,8 +258,8 @@ void CWndCommonItemExchange::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 교환 아이템 목록 그리기
-// param	: 렌더러
+// Draw exchange item list
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItemList( C2DRender* const p2DRender )
@@ -298,9 +298,9 @@ bool CWndCommonItemExchange::DrawExchangeItemList( C2DRender* const p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 교환을 위해 필요한 아이템을 몇개나 가지고 있는지 체크한다
-// param	: 교환 아이템 정보
-// return	: 아이템이 부족합니다 ( true ) / 아이템이 부족하지 않습니다 ( false )
+// Check how many of the items needed for the exchange the player has
+// param	: exchange item info
+// return	: items are insufficient ( true ) / items are not insufficient ( false )
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CheckExchangeConditionItemHaveCount( const T_EXCHANGE_ITEM& stData )
 {
@@ -323,7 +323,7 @@ bool CWndCommonItemExchange::CheckExchangeConditionItemHaveCount( const T_EXCHAN
 			{
 				DWORD dwGeneralEnchantLevel( pItemElem->GetAbilityOption() );
 			
-				if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&		// 일반 제련 수치가 스크립트 수치 안에 존재한다면
+				if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&		// If the normal refine value exists within the script value
 					dwGeneralEnchantLevel <= stData.dwMaxGeneralEnchant )
 				{
 					nItemCount += pItemElem->m_nItemNum;
@@ -345,8 +345,8 @@ bool CWndCommonItemExchange::CheckExchangeConditionItemHaveCount( const T_EXCHAN
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (필요 아이템)
-// param	: 렌더러, 아이템 리스트, 위치, 영역
+// Draw items (required items)
+// param	: renderer, item list, position, region
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* const p2DRender, const ExchangeItemMap& mapConditionItem, CPoint ptItem, const CRect rtItem )
@@ -371,7 +371,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 		if( pTexture )
 		{
 			CPoint ptIcon( ptItem );
-			ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// 처음에 OFFSET 만큼 띄고 그린다
+			ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// Initially draw offset by OFFSET
 
 			ptIcon.x += (nCount * EXCHANGE_ITEM_ICON_DRAWOFFSET_X) + (nCount * pTexture->m_size.cx);
 			ptIcon.y += static_cast<long>( ( rtItem.Height() - pTexture->m_size.cy) * 0.5f );
@@ -383,7 +383,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 			else
 				p2DRender->RenderTexture( ptIcon, pTexture );
 
-			// 그리는 영역 정보 저장
+			// Save the drawing region info
 			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy ); 
 			
 			ICONDRAWINFO stIconDrawRect;
@@ -398,7 +398,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 			if( NULL == stData.nItemQuantity )
 				continue;
 
-			// 아이템 개수 그리기
+			// Draw item quantity
 			PFONTCOLOR_WNDCOMMONITEMEXCHANGE pFontColorWndItemExchange = g_WndFontColorManager->GetWndCommonItemExchange();
 
 			TCHAR szCount[ 32 ] = { NULL, };
@@ -421,8 +421,8 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (화살표)
-// param	: 렌더러, 위치 영역
+// Draw item (arrow)
+// param	: renderer, position, region
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItem_ExchangeArrow( C2DRender* const p2DRender, CPoint ptItem, const CRect rtItem )
@@ -431,7 +431,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_ExchangeArrow( C2DRender* const p2
 		return false;
 
 	CPoint ptIcon( ptItem );
-	ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// 처음에 OFFSET 만큼 띄고 그린다
+	ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// Initially draw offset by OFFSET
 
 	ptIcon.x += ( m_byConditionItemMaxCount * EXCHANGE_ITEM_ICON_DRAWOFFSET_X ) +
 				( m_byConditionItemMaxCount * m_pTexExchangeArrow->m_size.cx );
@@ -445,8 +445,8 @@ bool CWndCommonItemExchange::DrawExchangeItem_ExchangeArrow( C2DRender* const p2
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (보상 아이템)
-// param	: 렌더러, 아이템 리스트, 위치, 영역
+// Draw item (reward items)
+// param	: renderer, item list, position, region
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const p2DRender, const ExchangeItemMap& mapPaymentItem, CPoint ptItem, const CRect rtItem )
@@ -468,14 +468,14 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 		if( pTexture )
 		{
 			CPoint ptIcon( ptItem );
-			ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// 처음에 OFFSET 만큼 띄고 그린다
+			ptIcon.x += EXCHANGE_ITEM_ICON_DRAWOFFSET_X;	// Initially draw offset by OFFSET
 
 			ptIcon.x += ( ( nCount + m_byConditionItemMaxCount + EXCHANGE_ARROW_COUNT ) * EXCHANGE_ITEM_ICON_DRAWOFFSET_X ) +
 						( ( nCount + m_byConditionItemMaxCount + EXCHANGE_ARROW_COUNT ) * pTexture->m_size.cx );
 			
 			ptIcon.y += static_cast<long>( ( rtItem.Height() - pTexture->m_size.cy) * 0.5f );
 
-			// 보상 아이템이 여러개인 경우 그 중 하나만 교환해 줌 때문에 표현해주기
+			// If there are multiple reward items, only one of them is exchanged, so show that
 			
 			if( nDrawItemCount > 1 )
 			{
@@ -499,7 +499,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 			else
 				p2DRender->RenderTexture( ptIcon, pTexture );
 
-			// 아이콘 그리는 영역 정보 저장
+			// Save icon drawing region info
 			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy ); 
 			
 			ICONDRAWINFO stIconDrawRect;
@@ -513,7 +513,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 			if( NULL == stData.nItemQuantity )
 				continue;
 
-			// 아이템 개수 그리기
+			// Draw item quantity
 			PFONTCOLOR_WNDCOMMONITEMEXCHANGE pFontColorWndItemExchange = g_WndFontColorManager->GetWndCommonItemExchange();
 
 			TCHAR szCount[ 32 ] = { NULL, };
@@ -536,9 +536,9 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (가로 줄)
-// param	: 렌더러
-// return	: 성공 / 실패
+// Draw item (horizontal line)
+// param	: renderer
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItem_WidthLine( C2DRender* p2DRender, const UINT& nCount, const CRect& rtItem )
 {
@@ -557,9 +557,9 @@ bool CWndCommonItemExchange::DrawExchangeItem_WidthLine( C2DRender* p2DRender, c
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (선택박스)
-// param	: 렌더러
-// return	: 성공 / 실패
+// Draw item (selection box)
+// param	: renderer
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawExchangeItem_SelectBox(C2DRender *p2DRender, const UINT &nCount, CPoint ptItem, const CRect &rtItem)
 {
@@ -576,7 +576,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_SelectBox(C2DRender *p2DRender, co
 	DWORD dwRectColor( pFLColorWndCommonItemExchange->m_stListBoxSelectRect.GetColor() );
 	DWORD dwFillRectColor( pFLColorWndCommonItemExchange->m_stListBoxSelectFillRect.GetColor() );
 
-	CRect rtRound( ptItem.x - WndListBox::TEXTOUT_OFFSET, ptItem.y, ptItem.x - WndListBox::TEXTOUT_OFFSET + rtItem.Width() - EXCHANGE_ITEM_VIEWPORT_OFFSET_RIGHT + 2, ptItem.y + rtItem.Height()+ 1 );	// 왜 1픽셀, 2픽셀이 모질르지 ㅡㅡ;;
+	CRect rtRound( ptItem.x - WndListBox::TEXTOUT_OFFSET, ptItem.y, ptItem.x - WndListBox::TEXTOUT_OFFSET + rtItem.Width() - EXCHANGE_ITEM_VIEWPORT_OFFSET_RIGHT + 2, ptItem.y + rtItem.Height()+ 1 );	// Why are 1 pixel, 2 pixels short -_-;;
 	rtRound.DeflateRect( 2, 2 );
 
 	p2DRender->RenderRect( rtRound, dwRectColor );
@@ -589,8 +589,8 @@ bool CWndCommonItemExchange::DrawExchangeItem_SelectBox(C2DRender *p2DRender, co
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 마우스가 올려져 있는 아이템의 그리는 정보를 얻어온다.
-// param	: 메시지, 아이디, 결과
+// Get the drawing info of the item the mouse is currently over.
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 ICONDRAWINFO CWndCommonItemExchange::GetCurrentOnMouseItemDrawInfo()
@@ -600,8 +600,8 @@ ICONDRAWINFO CWndCommonItemExchange::GetCurrentOnMouseItemDrawInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 그리기
-// param	: 메시지, 아이디, 결과
+// Draw tooltip
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::DrawToolTip()
@@ -649,8 +649,8 @@ bool CWndCommonItemExchange::DrawToolTip()
 
 
 //---------------------------------------------------------------------------------------------
-// 서버에게 패킷 전송
-// param	: 메시지, 아이디, 결과
+// Send packet to the server
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::SetSendPacket()
@@ -660,11 +660,11 @@ void CWndCommonItemExchange::SetSendPacket()
 
 
 //---------------------------------------------------------------------------------------------
-// 서버로 부터 패킷 전송 결과 받기
-// param	: 메시지, 아이디, 결과
+// Receive packet result from the server
+// param	: message, ID, result
 // return	: BOOL
-// 설명		: 예전에는 결과값을 받아서 클라이언트에서 결과 메시지를 출력하였으나 지금은 
-//			  서버에서 모든 메시지를 출력하고 있음.
+// Description		: Previously the result value was received and the client printed the result message, but now 
+//			  the server prints all messages.
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::SetReceivedPacket()
 {
@@ -673,13 +673,13 @@ void CWndCommonItemExchange::SetReceivedPacket()
 
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passed from child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	if( WIDC_OK == nID )		// 확인
+	if( WIDC_OK == nID )		// OK
 	{
 		if( m_bSendPacket )
 			return FALSE;
@@ -693,7 +693,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 		}
 	}
 
-	if( WIDC_BUTTON1 == nID )	// 설명 다음 페이지 버튼
+	if( WIDC_BUTTON1 == nID )	// Description: next page button
 	{
 		if( m_dwCurrentDescPageIndex < m_nTotalDescPageCount - 1 )
 		{
@@ -720,7 +720,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 		}
 	}
 
-	if( WIDC_CANCEL == nID )	// 취소
+	if( WIDC_CANCEL == nID )	// Cancel
 		Destroy();
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -728,10 +728,10 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 
 
 //---------------------------------------------------------------------------------------------
-// 교환 가능 한 최대 아이템 개수가 몇 개 인지 체크 해 보기
+// Check the maximum number of items that can be exchanged
 // param	: void
-// return	: 성공 / 실패
-// 설명		: 함수화 시켜야 되지만.. 지금 할 일이 태산이라.. 나중에 바꾸자
+// return	: success / failure
+// Description		: Should be made into a function.. but there is a mountain of work right now.. change it later
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 {
@@ -759,7 +759,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 	{
 		const T_EXCHANGE_ITEM stData( pos->second );
 
-		// 일반 제련 수치 교환 스크립트 일 때
+		// When it is a normal refine value exchange script
 		if( NULL != stData.dwMinGeneralEnchant &&
 			NULL != stData.dwMaxGeneralEnchant )
 		{
@@ -777,7 +777,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 				{
 					DWORD dwGeneralEnchantLevel( pItemElem->GetAbilityOption() );
 				
-					// 일반 제련 수치가 스크립트 수치 안에 존재한다면
+					// If the normal refine value exists within the script value
 					if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&		
 						dwGeneralEnchantLevel <= stData.dwMaxGeneralEnchant )
 					{
@@ -790,7 +790,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 				return false;
 			else
 			{
-				// 소수점 오차를 피해기 위해서 처음부터 딱 나누어 지게 계산한다.
+				// To avoid floating point error, calculate so that it divides evenly from the start.
 				int nRemainCount( nItemCount % stData.nItemQuantity );
 				int nPossibleExchangeCount( ( nItemCount - nRemainCount ) / stData.nItemQuantity );	
 		
@@ -803,7 +803,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 				}
 			}
 		}
-		else	// 일반 교환 스크립트 일 때
+		else	// When it is a normal exchange script
 		{
 			int nItemCountFromInventory( g_pPlayer->m_Inventory.GetItemNumByItemId( stData.dwItemID ) );
 			
@@ -811,7 +811,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 				return false;
 			else
 			{
-				// 소수점 오차를 피해기 위해서 처음부터 딱 나누어 지게 계산한다.
+				// To avoid floating point error, calculate so that it divides evenly from the start.
 				int nRemainCount( nItemCountFromInventory % stData.nItemQuantity );
 				int nPossibleExchangeCount( ( nItemCountFromInventory - nRemainCount ) / stData.nItemQuantity );	
 		

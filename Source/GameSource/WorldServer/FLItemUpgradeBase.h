@@ -7,7 +7,7 @@
 
 
 //////////////////////////////////////////////////////////////////////////
-// TODO : RTTI을 이용. 아규먼트는 베이스 클래스로.. 사용 코드에서는 다운캐스팅 후 사용..?
+// TODO : Use RTTI. Make the argument a base class.. and downcast in the calling code..?
 class FLPacketItemUpgradeGeneralEnchantReq;
 class FLPacketItemUpgradeAttributeEnchantReq;
 class FLPacketItemUpgradeAttributeChangeReq;

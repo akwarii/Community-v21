@@ -43,13 +43,13 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 	u_long uPacketSize = 0;
 
 #pragma	warning( push )
-#pragma warning( disable : 4127 )	// 조건식이 상수입니다.
+#pragma warning( disable : 4127 )	// The conditional expression is constant.
 	while( 1 )
 #pragma	warning( pop )
 	{
-		if( nRemnant < sizeof( T_NORMAL_HEADER ) )	// 해더를 완전히 다 받지 못했다.
+		if( nRemnant < sizeof( T_NORMAL_HEADER ) )	// The header has not been fully received.
 		{
-			if( (*pBuffer)->GetBlockCount() > 0 )	// 다 받은 메시지가 있다면
+			if( (*pBuffer)->GetBlockCount() > 0 )	// If there is a fully received message
 			{
 				CBuffer* pOld	= (*pBuffer);
 
@@ -69,7 +69,7 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 			return true;
 		}
-		else	// 해더 이상 받았다.
+		else	// Received more than the header.
 		{
 			T_NORMAL_HEADER* pHeader = reinterpret_cast< T_NORMAL_HEADER* >( ptr );
 
@@ -81,9 +81,9 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			}
 
 			uPacketSize	= sizeof( *pHeader ) + pHeader->dwSize;
-			if( nRemnant < uPacketSize )	// 데이터를 완전히 다 받지 않았다.
+			if( nRemnant < uPacketSize )	// The data has not been fully received.
 			{
-				if( uPacketSize > (*pBuffer)->GetSize() || (*pBuffer)->GetBlockCount() > 0 )	// 버퍼가 부족하거나 받은 데이터가 있다면
+				if( uPacketSize > (*pBuffer)->GetSize() || (*pBuffer)->GetBlockCount() > 0 )	// If the buffer is insufficient or there is received data
 				{
 					CBuffer* pOld	= (*pBuffer);
 
@@ -261,11 +261,11 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 	byte digest[4];
 
 #pragma	warning( push )
-#pragma warning( disable : 4127 )	// 조건식이 상수입니다.
+#pragma warning( disable : 4127 )	// The conditional expression is constant.
 	while( 1 )
 #pragma	warning( pop )
 	{
-		if( nRemnant < sizeof( T_XOR_HEADER ) )	// 해더를 완전히 다 받지 못했다.
+		if( nRemnant < sizeof( T_XOR_HEADER ) )	// The header has not been fully received.
 		{
 			if( (*pBuffer)->GetBlockCount() > 0 )
 			{
@@ -287,7 +287,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 			return true;
 		}
-		else	// 최소 해더 이상 받았다.
+		else	// Received at least the minimum header.
 		{
 			T_XOR_HEADER* pHeader = reinterpret_cast< T_XOR_HEADER* >( ptr );
 
@@ -310,7 +310,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			}
 
 			uPacketSize		= sizeof( T_XOR_HEADER ) + pHeader->dwSize;
-			if( nRemnant < uPacketSize )	// 모든 데이터를 다 받지 못했다.
+			if( nRemnant < uPacketSize )	// Not all data has been received.
 			{
 				if( uPacketSize > (*pBuffer)->GetSize() || (*pBuffer)->GetBlockCount() > 0 )
 				{
@@ -342,7 +342,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			}
 			else	// completion
 			{
-				// 암호화 풀기
+				// Decrypt
 				FLXOR( m_byRecvIndex, ptr+sizeof( T_XOR_HEADER ), ptr+sizeof( T_XOR_HEADER ), pHeader->dwSize, FLXORPROTOCOL_KEY_TABLE );
 
 				// data crc check
@@ -460,7 +460,7 @@ bool	FLXORProtocol::SendStream( CBufferQueue* pQueue, LPBYTE lpData, u_long uDat
 	//	data
 	cb	= ( cb < (int)uRemnant? cb: uRemnant );
 
-	// 암호화
+	// Encrypt
 	FLXOR( m_bySendIndex, &ptr[sizeof( T_XOR_HEADER )], lpData, cb, FLXORPROTOCOL_KEY_TABLE );
 
 	pBuffer->UseTail( cb );
@@ -480,7 +480,7 @@ bool	FLXORProtocol::SendStream( CBufferQueue* pQueue, LPBYTE lpData, u_long uDat
 		ptr	= pBuffer->GetWritableBuffer( &cb );
 		cb	= ( cb < (int)( uRemnant ) ? cb: uRemnant );
 
-		// 암호화
+		// Encrypt
 		FLXOR( m_bySendIndex, ptr, &lpData[uDataSize - uRemnant], cb, FLXORPROTOCOL_KEY_TABLE );
 
 		pBuffer->UseTail( cb );

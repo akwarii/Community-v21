@@ -9,13 +9,13 @@ static char THIS_FILE[] = __FILE__;
 #endif
 
 /****************************************************
-  WndId : APP_PET_LOOT_OPTION - 줍기펫
-  CtrlId : WIDC_BT_APPLY - 적용
-  CtrlId : WIDC_BT_CANCEL - 취소
-  CtrlId : WIDC_CHECK1 - 물약
-  CtrlId : WIDC_CHECK2 - 장비
-  CtrlId : WIDC_CHECK3 - 기타
-  CtrlId : WIDC_STATIC1 - 줍기 옵션
+  WndId : APP_PET_LOOT_OPTION - Pickup pet
+  CtrlId : WIDC_BT_APPLY - Apply
+  CtrlId : WIDC_BT_CANCEL - Cancel
+  CtrlId : WIDC_CHECK1 - Potion
+  CtrlId : WIDC_CHECK2 - Equipment
+  CtrlId : WIDC_CHECK3 - Misc
+  CtrlId : WIDC_STATIC1 - Pickup options
 ****************************************************/
 
 #ifdef PAT_LOOTOPTION
@@ -31,7 +31,7 @@ void CWndPetLootOption::OnDraw( C2DRender* p2DRender )
 void CWndPetLootOption::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndButton* pWndOption1 = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndOption2 = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
@@ -64,21 +64,21 @@ void CWndPetLootOption::OnInitialUpdate()
 	if (m_nLootType & 0x1000) pWndOption13->SetCheck(TRUE);
 	if (m_nLootType & 0x2000) pWndOption14->SetCheck(TRUE);
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_LOOT_OPTION, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-  //직접 윈도를 열때 사용 
+  //Used when opening the window directly 
 /*BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

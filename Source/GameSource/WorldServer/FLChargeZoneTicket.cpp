@@ -107,7 +107,7 @@ void	FLChargeZoneTicket::LeaveChargeZoneWorld( FLWSUser* pUser, FLPacketChargeZo
 	}
 
 	FLItemElem* pItemElem	= pUser->m_Inventory.GetAtId( pMsg->dwTicketObjID );
-	if( pItemElem->IsFlag( FLItemElem::is_using ) == FALSE )		// 유료 지역 입장 시 사용했던 티켓이 아님.
+	if( pItemElem->IsFlag( FLItemElem::is_using ) == FALSE )		// This is not the ticket used when entering a paid area.
 	{
 		return;
 	}

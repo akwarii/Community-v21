@@ -71,10 +71,10 @@ CDPCoreSrvr::CDPCoreSrvr()
 
 	ON_MSG( PACKETTYPE_ADDFRIENDNAMEREQEST, OnAddFriendNameReqest );
 	ON_MSG( PACKETTYPE_BLOCK, OnBlock );
-	ON_MSG( PACKETTYPE_WC_GUILDLOGO, OnGuildLogo );				// 로고 변경 
-	ON_MSG( PACKETTYPE_WC_GUILDCONTRIBUTION, OnGuildContribution );	// 공헌도 
-	ON_MSG( PACKETTYPE_WC_GUILDNOTICE, OnGuildNotice );			// 공지사항  
-	ON_MSG( PACKETTYPE_GUILD_DB_REALPENYA, OnGuildRealPenya );	// 월급을 주었다는것을 코어와 유저에게 알려줌
+	ON_MSG( PACKETTYPE_WC_GUILDLOGO, OnGuildLogo );				// Change logo 
+	ON_MSG( PACKETTYPE_WC_GUILDCONTRIBUTION, OnGuildContribution );	// Contribution 
+	ON_MSG( PACKETTYPE_WC_GUILDNOTICE, OnGuildNotice );			// Notice  
+	ON_MSG( PACKETTYPE_GUILD_DB_REALPENYA, OnGuildRealPenya );	// Notify core and user that the salary was paid
 	ON_MSG( PACKETTYPE_WAR_DEAD, OnWarDead );
 	ON_MSG( PACKETTYPE_WAR_MASTER_ABSENT, OnWarMasterAbsent );
 	ON_MSG( PACKETTYPE_WAR_TIMEOUT, OnWarTimeout );
@@ -341,8 +341,8 @@ void CDPCoreSrvr::OnWhisper( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache*/, DP
 
 	if( pFrom && pTo )
 	{
-		g_DPCacheSrvr.SendWhisper( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pTo );		// 상대방에게 귓말 보내기
-		g_DPCacheSrvr.SendWhisper( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pFrom );	// 나에게 보냄
+		g_DPCacheSrvr.SendWhisper( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pTo );		// Send whisper to the other party
+		g_DPCacheSrvr.SendWhisper( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pFrom );	// Send to myself
 
 		CPlayer* pSnoop;
 		if( pFrom->m_idSnoop > 0 )
@@ -367,7 +367,7 @@ void CDPCoreSrvr::OnWhisper( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache*/, DP
 	else
 	{
 		// player not found
-		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // 플레이어가 접속중이지 않습니다. 
+		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // The player is not connected. 
 	}
 }
 
@@ -387,12 +387,12 @@ void CDPCoreSrvr::OnSay( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache*/, DPID /
 
 	if( pFrom && pTo )
 	{
-		g_DPCacheSrvr.SendSay( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pTo );		// 상대방에게 귓말 보내기
-		g_DPCacheSrvr.SendSay( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pFrom );	// 나에게 보냄
+		g_DPCacheSrvr.SendSay( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pTo );		// Send whisper to the other party
+		g_DPCacheSrvr.SendSay( pFrom->lpszPlayer, pTo->lpszPlayer, idFrom, idTo, lpString, pFrom );	// Send to myself
 	}
 	else
 	{
-		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // 플레이어가 접속중이지 않습니다. 
+		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // The player is not connected. 
 		// player not found
 	}
 }
@@ -415,7 +415,7 @@ void CDPCoreSrvr::OnModifyMode( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache*/,
 	}
 	else
 	{
-		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // 플레이어가 접속중이지 않습니다. 
+		g_DPCacheSrvr.SendSay( "", "", idFrom, idTo, "", pFrom, 1 ); // The player is not connected. 
 	}
 }
 
@@ -453,7 +453,7 @@ void CDPCoreSrvr::OnGMSay( CAr& ar, DPID, DPID, DPID, u_long /*uBufSize*/ )
 		}
 	}
 	if( pFrom && pTo )
-		g_DPCacheSrvr.SendGMSay( "건의", pTo->lpszPlayer, lpString, pFrom );	// 나에게 보냄
+		g_DPCacheSrvr.SendGMSay( "건의", pTo->lpszPlayer, lpString, pFrom );	// Send to myself
 }
 
 void CDPCoreSrvr::OnPlayMusic( CAr & ar, DPID, DPID, DPID, u_long )
@@ -529,7 +529,7 @@ void CDPCoreSrvr::OnPlaySound( CAr & ar, DPID, DPID, DPID, u_long )
 // 	}
 // 	else
 // 	{
-// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // 플레이어가 접속중이지 않습니다. 
+// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
 // 		// player not found
 // 	}
 // }
@@ -549,7 +549,7 @@ void CDPCoreSrvr::OnPlaySound( CAr & ar, DPID, DPID, DPID, u_long )
 // 	}
 // 	else
 // 	{
-// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // 플레이어가 접속중이지 않습니다. 
+// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
 // 	}
 // }
 
@@ -568,7 +568,7 @@ void CDPCoreSrvr::OnKillPlayer( CAr & ar, DPID, DPID, DPID, u_long )
 	}
 	else
 	{
-		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // 플레이어가 접속중이지 않습니다. 
+		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
 	}
 }
 
@@ -587,7 +587,7 @@ void CDPCoreSrvr::OnGetPlayerAddr( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache
 	}
 	else
 	{
-		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // 플레이어가 접속중이지 않습니다. 
+		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
 	}
 }
 
@@ -747,7 +747,7 @@ void CDPCoreSrvr::OnPartyLevel( CAr & ar, DPID, DPID, DPID, u_long )
 	if( pParty )
 	{
 		pParty->m_nLevel = dwLevel;
-		pParty->m_nPoint = dwPoint;				// 극단 레벨, 경험치, 포인트
+		pParty->m_nPoint = dwPoint;				// Party level, experience, points
 		pParty->m_nExp = dwExp;
 
 		if( pParty->m_nLevel < MAX_PARTYLEVEL )
@@ -878,7 +878,7 @@ void CDPCoreSrvr::OnPartySkillUse( CAr & ar, DPID, DPID, DPID, u_long /*uBufSize
 	
 	if( !pSender )
 	{
-		// 사용자 찾기 실패
+		// User lookup failed
 		return;		
 	}
 	
@@ -909,12 +909,12 @@ void CDPCoreSrvr::OnPartySkillUse( CAr & ar, DPID, DPID, DPID, u_long /*uBufSize
 		}
 		else
 		{
-			// 극단이 없거나 극단에 소속되어 있지 않다.
+			// There is no party or not a member of a party.
 		}
 	}
 	else
 	{
-		//극단에 소속되어 있지 않다
+		//Not a member of a party
 	}
 }
 
@@ -936,7 +936,7 @@ void CDPCoreSrvr::OnPartyChat( CAr & ar, DPID, DPID, DPID, u_long /*uBufSize*/ )
 
 	if( !pSender )
 	{
-		// 사용자 찾기 실패
+		// User lookup failed
 		return;		
 	}
 
@@ -953,12 +953,12 @@ void CDPCoreSrvr::OnPartyChat( CAr & ar, DPID, DPID, DPID, u_long /*uBufSize*/ )
 		}
 		else
 		{
-			// 극단이 없거나 극단에 소속되어 있지 않다.
+			// There is no party or not a member of a party.
 		}
 	}
 	else
 	{
-		//극단에 소속되어 있지 않다
+		//Not a member of a party
 	}
 }
 
@@ -1564,12 +1564,12 @@ void CDPCoreSrvr::OnAddFriendNameReqest( CAr & ar, DPID, DPID, DPID, u_long )
 	CPlayer* pMember = g_PlayerMng.GetPlayer( uMember );
 	if( pLeader && pMember )
 	{
-		// 물어봄 친구등록을 할껀지
+		// Ask whether to register as a friend
 		g_DPCacheSrvr.SendAddFriend( uLeader, uMember, nLeaderJob, nLeaderSex, szLeaderName, pMember );
 	}
 	else
 	{
-		// 접속되어 있지 않습니다.
+		// Not connected.
 		if( pLeader )
 			g_DPCacheSrvr.SendAddFriendNotFound( szMemberName, pLeader );
 	}
@@ -1631,7 +1631,7 @@ void CDPCoreSrvr::SendAddCastVote( u_long idGuild, u_long idVote, BYTE cbSelecti
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
-// 길드로고 변경 
+// Change guild logo 
 void CDPCoreSrvr::OnGuildLogo( CAr & ar, DPID, DPID, DPID, u_long )
 {
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
@@ -1647,10 +1647,10 @@ void CDPCoreSrvr::OnGuildLogo( CAr & ar, DPID, DPID, DPID, u_long )
 	if( pGuild == NULL )
 		return;
 
-	if( pGuild->m_nLevel < 2 )						// 2미만?
+	if( pGuild->m_nLevel < 2 )						// Less than 2?
 		return;
 
-	if( pGuild->IsMaster( idPlayer ) == FALSE )		// 길마?
+	if( pGuild->IsMaster( idPlayer ) == FALSE )		// Guild master?
 		return;
 
 	if( pGuild->GetWar() )
@@ -1673,7 +1673,7 @@ void CDPCoreSrvr::OnGuildLogo( CAr & ar, DPID, DPID, DPID, u_long )
 	}
 }
 
-// 길드공헌도
+// Guild contribution
 void CDPCoreSrvr::OnGuildContribution( CAr & ar, DPID, DPID, DPID, u_long )
 {
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
@@ -1689,7 +1689,7 @@ void CDPCoreSrvr::OnGuildContribution( CAr & ar, DPID, DPID, DPID, u_long )
 	if( pGuild == NULL )
 		return;
 
-	if( pGuild->m_szGuild[0] == '\0' )	// 이름이 없으면 공헌할 수 없다.
+	if( pGuild->m_szGuild[0] == '\0' )	// Cannot contribute without a name.
 		return;
 	
 	pGuild->SetContribution( info );
@@ -1702,7 +1702,7 @@ void CDPCoreSrvr::OnGuildContribution( CAr & ar, DPID, DPID, DPID, u_long )
 	}
 }
 
-// 길드 공지사항 변경 
+// Change guild notice 
 void CDPCoreSrvr::OnGuildNotice( CAr & ar, DPID, DPID, DPID, u_long )
 {
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
@@ -1753,7 +1753,7 @@ void CDPCoreSrvr::UpdateWantedList()
 #endif
 }
 
-// 현상금을 누적 요청
+// Request accumulating bounty
 void CDPCoreSrvr::OnWCWantedGold( CAr & ar, DPID, DPID, DPID, u_long )
 {
 	u_long	idPlayer;
@@ -1781,12 +1781,12 @@ void CDPCoreSrvr::OnWCWantedGold( CAr & ar, DPID, DPID, DPID, u_long )
 		UpdateWantedList();
 }
 
-// 코어서버에 (현상금얻기 & 현상금 clear) 요청  
+// Request (get bounty & clear bounty) from the core server  
 void CDPCoreSrvr::OnWCWantedReward( CAr & ar, DPID dpid, DPID, DPID, u_long )
 {
 	u_long	idPlayer, idAttacker;
-	DWORD	dwWorldID;		// 월드아이디 
-	D3DXVECTOR3 vPos;		// 아이템을 떨굴 위치  
+	DWORD	dwWorldID;		// World ID 
+	D3DXVECTOR3 vPos;		// Location to drop the item  
 	char szFormat[256];
 	char szReward[64];
 
@@ -1815,7 +1815,7 @@ void CDPCoreSrvr::OnWCWantedReward( CAr & ar, DPID dpid, DPID, DPID, u_long )
 		FLSPrintf( szGold, _countof( szGold ), "%I64d", nGold );
 
 		CString strGold = GetNumberFormatEx( szGold );
-		//sprintf( szMsg, "%s님이 현상범 %s를 잡아 현상금 %s페냐를 얻었습니다.", szAttacker, szReward, strGold );
+		//sprintf( szMsg, "%s caught the wanted criminal %s and obtained a bounty of %s Penya.", szAttacker, szReward, strGold );
 		FLSPrintf( szMsg, _countof( szMsg ), szFormat, szReward, strGold );
 		g_DPCacheSrvr.SendSystem( szMsg );
 
@@ -1824,7 +1824,7 @@ void CDPCoreSrvr::OnWCWantedReward( CAr & ar, DPID dpid, DPID, DPID, u_long )
 	}
 }
 
-// 현상금 리스트를 월드서버들에 보낸다.
+// Send the bounty list to the world servers.
 void CDPCoreSrvr::SendCWWantedList( DPID dpid )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_CW_WANTED_LIST, DPID_UNKNOWN, DPID_UNKNOWN );

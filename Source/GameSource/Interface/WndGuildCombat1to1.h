@@ -1,4 +1,4 @@
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild battle
 
 #ifndef __WNDGUILDCOMBAT1TO1__H
 #define __WNDGUILDCOMBAT1TO1__H
@@ -10,10 +10,10 @@
 class CWndGuildCombat1to1Selection : public CWndNeuz
 {
 protected:	
-	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // 정렬된 길드원 리스트
+	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // Sorted guild member list
 
-	std::vector<u_long>					m_vecGuildList   ;   // 길드원 리스트
-	std::vector<u_long>					m_vecSelectPlayer;   // 참가자 리스트
+	std::vector<u_long>					m_vecGuildList   ;   // Guild member list
+	std::vector<u_long>					m_vecSelectPlayer;   // Participant list
 
 //	u_long							m_uidDefender;
 //	CTexture						m_TexDefender;
@@ -60,7 +60,7 @@ protected:
 	DWORD			m_dwBackupGold;
 	
 public:
-	int				m_nCombatType; // 0 : 길드대전 , 1 : 1:1길드대전
+	int				m_nCombatType; // 0 : guild battle , 1 : 1:1 guild battle
 
 public: 
 	CWndGuildCombat1to1Offer(int nCombatType);

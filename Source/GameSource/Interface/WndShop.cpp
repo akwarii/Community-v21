@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "WndManager.h"
-#include "Tax.h"		//sun: 12, 세금
+#include "Tax.h"		//sun: 12, Tax
 
 #define PARTSMESH_HAIR( nSex )  ( nSex == SEX_MALE ? _T( "Part_maleHair%02d.o3d" ) : _T( "Part_femaleHair%02d.o3d" ) )
 #define PARTSMESH_HEAD( nSex )  ( nSex == SEX_MALE ? _T( "Part_maleHead%02d.o3d" ) : _T( "Part_femaleHead%02d.o3d" ) )
@@ -127,7 +127,7 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 			char szNumberbuf[8] = {0, };
 			FLStrncpy( szNumberbuf, _countof( szNumberbuf ), szNumber, 8 );
 			
-			// 0 : 공백, 48 : 숫자 0, 57 : 숫자 9
+			// 0 : blank, 48 : digit 0, 57 : digit 9
 			if( 47 >= szNumberbuf[i] || szNumberbuf[i] >= 58 )
 			{
 				if( szNumberbuf[i] != 0 )
@@ -143,7 +143,7 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 	DWORD dwCost = m_pItemElem->GetCost();
 	DWORD BuyGold = dwCost / 4;
 	BuyGold = static_cast< DWORD >( static_cast< float >( BuyGold ) * prj.m_fShopSellRate );
-//sun: 12, 세금
+//sun: 12, Tax
 	if( CTax::GetInstance()->IsApplySalesTaxRate( g_pPlayer, m_pItemElem ) )
 		BuyGold -= ( static_cast<DWORD>(BuyGold * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
 //	TCHAR szNumberGold[ 64 ];
@@ -198,7 +198,7 @@ BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	DWORD dwCost = m_pItemElem->GetCost();
 	DWORD BuyGold = dwCost / 4;
 	BuyGold = static_cast< DWORD >( static_cast< float >( BuyGold ) * prj.m_fShopSellRate );
-//sun: 12, 세금
+//sun: 12, Tax
 	BuyGold -= ( static_cast<DWORD>(BuyGold * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
 
 	if( BuyGold < 1 )
@@ -262,7 +262,7 @@ CWndConfirmBuy::CWndConfirmBuy()
 	m_pEdit = NULL;
 	m_pStatic = NULL;
 
-	m_nBuyType = 0;		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+	m_nBuyType = 0;		//sun: 11, Using shops with chips (guild war related)
 } 
 CWndConfirmBuy::~CWndConfirmBuy() 
 { 
@@ -291,7 +291,7 @@ void CWndConfirmBuy::OnLButtonDown( UINT nFlags, CPoint point )
 { 
 } 
 
-// 살려는 수량이 바뀌면, 가격표시도 변경시킨다.
+// When the quantity to buy changes, the displayed price is changed too.
 void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 {
 //	TCHAR szString[ 64 ];
@@ -307,12 +307,12 @@ void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 	DWORD dwTotalBuy = 0;
 	DWORD dwCost = 0;
 //sun: 8, // __S8_PK
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using shops with chips (guild war related)
 	if(m_nBuyType == 0)
 	{
 		dwCost = m_pItemElem->GetCost();
 		dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
-//sun: 12, 세금
+//sun: 12, Tax
 		if( CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, m_pItemElem ) )
 			dwCost += ( static_cast<DWORD>(dwCost * CTax::GetInstance()->GetPurchaseTaxRate( m_pMover )) );
 	}
@@ -320,7 +320,7 @@ void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 		dwCost = m_pItemElem->GetChipCost();
 
 	dwTotalBuy = (DWORD)( dwBuy * dwCost * prj.m_fShopCost );
-//sun: 수표 기능 페린 관련
+//sun: Check feature, Perin related
 	if( m_pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 	{
 		dwCost = PERIN_VALUE;
@@ -357,13 +357,13 @@ BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //	m_pStatic->m_dwColor = m_pStaticGold->m_dwColor = 0xff000000;
 	m_pStaticGold->AddWndStyle(WSS_MONEY);
 	
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using shops with chips (guild war related)
 	DWORD dwCost;
 	if(m_nBuyType == 0)
 	{
 		dwCost = m_pItemElem->GetCost();
 		dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
-//sun: 12, 세금
+//sun: 12, Tax
 		if( CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, m_pItemElem ) )
 			dwCost += ( static_cast<DWORD>(dwCost * CTax::GetInstance()->GetPurchaseTaxRate( m_pMover )) );
 	}
@@ -372,7 +372,7 @@ BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	if( dwCost == 0 )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) ); // "다른 사용자에게 팔렸습니다."
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) ); // "Sold to another user."
 		Destroy();
 		return TRUE;
 	}
@@ -385,12 +385,12 @@ void CWndConfirmBuy::OnDraw( C2DRender* p2DRender )
 { 
 	DWORD dwCost = m_pItemElem->GetCost();
 	dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
-//sun: 12, 세금
+//sun: 12, Tax
 	if( CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, m_pItemElem ) )
 		dwCost += ( static_cast<DWORD>(dwCost * CTax::GetInstance()->GetPurchaseTaxRate( m_pMover )) );
 	if( dwCost == 0 )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );  // 다른 사용자에게 팔렸습니다.
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );  // Sold to another user.
 		Destroy();
 		return;
 	}
@@ -410,7 +410,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		nBuyNum = atoi(m_pEdit->GetString());
 		++nBuyNum;
 
-//sun: 13, 화살포스터구입갯수9999개
+//sun: 13, Arrow poster purchase count 9999
 		if( m_pItemElem->GetProp()->dwItemKind3 == IK3_BCHARM ||
 			m_pItemElem->GetProp()->dwItemKind3 == IK3_RCHARM ||
 			m_pItemElem->GetProp()->dwItemKind3 == IK3_ARROW ||
@@ -440,7 +440,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_MAX:
 		{
 
-//sun: 13, 화살포스터구입갯수9999개
+//sun: 13, Arrow poster purchase count 9999
 			if( m_pItemElem->GetProp()->dwItemKind3 == IK3_BCHARM ||
 				m_pItemElem->GetProp()->dwItemKind3 == IK3_RCHARM ||
 				m_pItemElem->GetProp()->dwItemKind3 == IK3_ARROW ||
@@ -448,7 +448,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				)
 				OnChangeBuyCount( 9999 );
 
-//sun: 수표 기능 페린 관련
+//sun: Check feature, Perin related
 			else if( m_pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 				OnChangeBuyCount( 21 );
 			else
@@ -471,7 +471,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 			nBuyNum = max( nBuyNum, 0 );
 			DWORD dwMAXCount = MAX_BUY_ITEMCOUNT;
-//sun: 13, 화살포스터구입갯수9999개
+//sun: 13, Arrow poster purchase count 9999
 			if( m_pItemElem->GetProp()->dwItemKind3 == IK3_BCHARM ||
 				m_pItemElem->GetProp()->dwItemKind3 == IK3_RCHARM ||
 				m_pItemElem->GetProp()->dwItemKind3 == IK3_ARROW ||
@@ -479,7 +479,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				)
 				dwMAXCount = 9999;
 
-//sun: 수표 기능 페린 관련
+//sun: Check feature, Perin related
 			else if( m_pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 				dwMAXCount = 21;
 
@@ -504,8 +504,8 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 void CWndConfirmBuy::OnOK()
 {
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
-	//아래 메세지 처리 할 것
+//sun: 11, Using shops with chips (guild war related)
+	//Handle the message below
 	DWORD dwCost;
 	int nBuy;
 
@@ -514,14 +514,14 @@ void CWndConfirmBuy::OnOK()
 		dwCost = m_pItemElem->GetChipCost();
 		if( m_pItemElem->m_nItemNum < 1 || dwCost == 0 )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );	// 다른 사용자에게 팔렸습니다.
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );	// Sold to another user.
 			return;
 		}
 
 		nBuy = atoi( m_pEdit->GetString() );
 		if( (int)( (nBuy * dwCost) ) > g_pPlayer->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) ) )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CANNTBUY_REDCHIP) ) );	// 칩이 부족합니다.	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CANNTBUY_REDCHIP) ) );	// Not enough chips.	
 			return;
 		}
 		
@@ -529,7 +529,7 @@ void CWndConfirmBuy::OnOK()
 	else if(m_nBuyType == 0)
 	{
 		dwCost = m_pItemElem->GetCost();
-//sun: 12, 세금
+//sun: 12, Tax
 		if( m_pItemElem->m_dwItemId != ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 		{
 			if( CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, m_pItemElem ) )
@@ -537,21 +537,21 @@ void CWndConfirmBuy::OnOK()
 		}
 		if( m_pItemElem->m_nItemNum < 1 || dwCost == 0 )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );	// 다른 사용자에게 팔렸습니다.
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0006) ) );	// Sold to another user.
 			return;
 		}
 
 		nBuy = atoi( m_pEdit->GetString() );
 		if( (int)( (nBuy * dwCost) ) > g_pPlayer->GetGold() )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0009) ) );	// 돈이 부족합니다.	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0009) ) );	// Not enough money.	
 			return;
 		}
 	}
 
 
 	DWORD dwMAXCount = MAX_BUY_ITEMCOUNT;
-//sun: 13, 화살포스터구입갯수9999개
+//sun: 13, Arrow poster purchase count 9999
 	if( m_pItemElem->GetProp()->dwItemKind3 == IK3_BCHARM ||
 		m_pItemElem->GetProp()->dwItemKind3 == IK3_RCHARM ||
 		m_pItemElem->GetProp()->dwItemKind3 == IK3_ARROW ||
@@ -561,12 +561,12 @@ void CWndConfirmBuy::OnOK()
 
 	if( nBuy < 1 || nBuy > (int)( dwMAXCount ) )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0086) ) );	// 상점 거래 중 구입 / 판매 개수가 1 ~ 99 사이가 아닌 수를 입력	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0086) ) );	// During shop trade, a purchase / sale quantity outside the range 1 ~ 99 was entered	
 		return;
 	}
 	if( nBuy > m_pItemElem->m_nItemNum )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0087) ) );	// 개인 상점 거래 중 구입 하려는 개수가 상점에 판매하는 개수 보다 많거나, 이미 품절	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0087) ) );	// During private shop trade, the quantity to buy is greater than the quantity the shop is selling, or it is already sold out	
 		return;
 	}
 
@@ -588,7 +588,7 @@ void CWndConfirmBuy::OnOK()
 	}
 
 	CHAR cTab	= (CHAR)pTabCtrl->GetCurSel();
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using shops with chips (guild war related)
 	if(m_nBuyType == VENDOR_TYPE_PENYA)
 	{
 		g_DPlay.SendBuyItem( cTab, m_pItemElem->m_dwObjId, nBuy, m_dwItemId );
@@ -658,7 +658,7 @@ void CWndShop::OnDraw( C2DRender* p2DRender )
 	if( nIndex >= 0 )
 	{
 		FLItemBase* pItemBase	= pItemCtrl->GetItemFromArr(nIndex);
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using shops with chips (guild war related)
 		if( pItemBase && m_pMover )
 		{
 			LPCHARACTER lpCharacter = m_pMover->GetCharacter();
@@ -668,7 +668,7 @@ void CWndShop::OnDraw( C2DRender* p2DRender )
 				{
 					dwCost += pItemBase->GetCost();
 					dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
-				//sun: 12, 세금
+				//sun: 12, Tax
 					if(CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, (FLItemElem*)pItemBase ))
 						dwCost += ( static_cast<DWORD>(dwCost * CTax::GetInstance()->GetPurchaseTaxRate( m_pMover )) );
 				}
@@ -681,7 +681,7 @@ void CWndShop::OnDraw( C2DRender* p2DRender )
 
 	dwCost = (int)((float)dwCost * prj.m_fShopCost );
 
-//sun: 수표 기능 페린 관련
+//sun: Check feature, Perin related
 	if( nIndex >= 0 )
 	{
 		FLItemBase* pItemBase	= pItemCtrl->GetItemFromArr( nIndex );
@@ -696,7 +696,7 @@ void CWndShop::OnDraw( C2DRender* p2DRender )
 void CWndShop::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -810,7 +810,7 @@ BOOL CWndShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							{
 								if( pItemElem->IsCharged() )
 								{
-									// 090527 김창섭 - 유료지역입장권 사용 후 사용기간이 남아있는 상태에서 NPC를 통해 상점에 팔 경우 경고창이 뜨지않는 현상 수정
+									// 090527 Kim Chang-seop - Fixed the issue where no warning window appeared when selling to a shop via NPC while the paid-area entry ticket still had usage time remaining after use
 									//if( !pItemElem->m_dwKeepTime )
 									bWarning	= TRUE;
 								}
@@ -950,7 +950,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 	if( nIndex >= 0 )
 	{
 		FLItemBase* pItemBase	= m_pItemCtrl->GetItemFromArr( nIndex );
-		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		//sun: 11, Using shops with chips (guild war related)
 		if( pItemBase && m_pMover )
 
 		{
@@ -961,7 +961,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 				{
 					dwCost += pItemBase->GetCost();
 					dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
-					//sun: 12, 세금
+					//sun: 12, Tax
 					if(CTax::GetInstance()->IsApplyPurchaseTaxRate( m_pMover, (FLItemElem*)pItemBase ))
 						dwCost += ( static_cast<DWORD>(dwCost * CTax::GetInstance()->GetPurchaseTaxRate( m_pMover )) );
 				}
@@ -974,7 +974,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 
 	dwCost = (int)((float)dwCost * prj.m_fShopCost );
 
-	//sun: 수표 기능 페린 관련
+	//sun: Check feature, Perin related
 	if( nIndex >= 0 )
 	{
 		FLItemBase* pItemBase	= m_pItemCtrl->GetItemFromArr( nIndex );
@@ -982,7 +982,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 			dwCost = PERIN_VALUE;
 	}
 
-	//소지한 금액
+	//Money held
 	CString strPlayerGold;
 	CString strBuyGold;
 	ULONGLONG ulUserCost = 0;
@@ -1012,8 +1012,8 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 	}
 
 
-	//장바구니
-	//added by gmpbigsun( 20120315 ) : 장바구니에 물건이 있을때만 사기버튼 활성화.
+	//Shopping cart
+	//added by gmpbigsun( 20120315 ) : Enable the buy button only when there are items in the cart.
 	CWndButton* pWndBuy = ( CWndButton* )GetDlgItem( WIDC_BT_BUY );
 	if( pWndBuy )
 	{
@@ -1051,7 +1051,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 					nYValue = (m_nCartIcon_PosY*(nY+1));
 				}
 				m_pItemCtrl->RanderIcon( p2DRender, pItemElem, (m_nCartIcon_PosX*(nX+1))-20, nYValue,APP_SHOP_CART_);				
-				//갯수를 찍어주자!!!
+				//Show the count!!!
 				PT_T_SHOPCART pCart = m_vecCart[nItem];
 				int nItemCnt = pCart->m_nItemCnt;
 				int nTextX = 0;
@@ -1069,7 +1069,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 				}
 				p2DRender->TextOut(nTextX, nYValue+20, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCountShadow.GetFontColor());			
 				p2DRender->TextOut(nTextX-1, nYValue+19, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCount.GetFontColor());			
-				//strTemp.Format(" x[%d] y[%d], 실제 Y값 [%d] Height[%d] %s",nX,nY,(m_nCartIcon_PosY*(nY+1)),nYValue);
+				//strTemp.Format(" x[%d] y[%d], actual Y value [%d] Height[%d] %s",nX,nY,(m_nCartIcon_PosY*(nY+1)),nYValue);
 			}
 		}
 		
@@ -1091,7 +1091,7 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우의 생성 될 위치를 계산한다.
+// Calculate the position where the window will be created.
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -1106,7 +1106,7 @@ void CFLWndShop_Cart::CalculationWindowPosition()
 	CRect	rtCart( GetWindowRect( TRUE ) );
 	CPoint	ptMove( 0, 0 );
 
-	// 오른쪽 부터 검사하자
+	// Check from the right
 	if( ptInventory.x + rectInventory.Width() + rtCart.Width() < g_Option.m_nResWidth )
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
 	else
@@ -1120,7 +1120,7 @@ void CFLWndShop_Cart::CalculationWindowPosition()
 void CFLWndShop_Cart::OnInitialUpdate() 
  { 
  	CWndNeuz::OnInitialUpdate(); 
-	//sun: 11, 주머니
+	//sun: 11, Pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -1138,7 +1138,7 @@ void CFLWndShop_Cart::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 
-	//상점 아이템 세팅
+	//Shop item setting
 	LPCHARACTER lpCharacter = m_pMover->GetCharacter();
 	if( lpCharacter )
 	{
@@ -1386,7 +1386,7 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 			string = m_pCost->GetTitle();
 			ULONGLONG ulTempCost = _ttoi(string);
 
-			//미리 최소수량 금액을 계산해서 구입금액이 넘지 않도록한다!
+			//Calculate the minimum quantity price in advance so the purchase amount does not exceed the money!
 			ULONGLONG ulTestCost = ulTempCost + GetCostofOneItem( pItemElem );
 			if( ulTestCost > INT_MAX || ulTempCost < 0 )
 			{
@@ -1395,7 +1395,7 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 			}
 			else
 			{
-				if(pItemElem->GetProp()->dwPackMax > 1)			//수량확인 단품인지 묶음인지 
+				if(pItemElem->GetProp()->dwPackMax > 1)			//Check quantity: single item or bundle
 				{	
 					if(m_pWndCart != NULL) return;
 					m_pWndCart	= new FLWndCart;
@@ -1404,7 +1404,7 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 					m_pWndCart->m_pItemCtrl = m_pItemCtrl;
 					m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );		
 				}
-				else//단품이면 
+				else//If single item
 				{
 					std::vector<PT_T_SHOPCART>	vecTem;
 					ULONGLONG ulCost = GetCostofOneItem( pItemElem );
@@ -1439,10 +1439,10 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 	}
 	else
 	{
-		//구입수량이 많아 장바구니의 여유 공간이 부족합니다.
+		//There is not enough room in the cart because the purchase quantity is large.
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
 	}
-	//카트 기본위치 정해줌 
+	//Set the default cart position
 	m_nCart_Width = m_rectHittest.Width()/8;
 	m_nCart_nHeight = m_rectHittest.top;
 
@@ -1485,7 +1485,7 @@ void CFLWndShop_Cart::Item_DROP(UINT nID, LRESULT* pLResult, BOOL bWarning)
 					{
 						if( pItemElem->IsCharged() )
 						{
-							// 090527 김창섭 - 유료지역입장권 사용 후 사용기간이 남아있는 상태에서 NPC를 통해 상점에 팔 경우 경고창이 뜨지않는 현상 수정
+							// 090527 Kim Chang-seop - Fixed the issue where no warning window appeared when selling to a shop via NPC while the paid-area entry ticket still had usage time remaining after use
 							//if( !pItemElem->m_dwKeepTime )
 							bWarning	= TRUE;
 						}
@@ -1604,7 +1604,7 @@ BOOL		CFLWndShop_Cart::OnOK()
 	strCartGold = m_pCost->GetTitle();
 	ulCartGold = _ttoi( strCartGold );
 
-	//돈없어서 떨거지
+	//Not enough money, so drop it
 	if( ulCartGold > nUserGold )
 	{
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_3) ) );	
@@ -1716,7 +1716,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{
 		return FALSE;
 	}
-    // 드롭아이템이 장바구니안에서 움직였으면
+    // If the dropped item was moved within the cart
 	if(pShortcut->m_pFromWnd->GetWndId() == m_pWndStatic_Cart->GetWndId())
 	{
 	}
@@ -1745,7 +1745,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					string = m_pCost->GetTitle();
 					ULONGLONG ulTempCost = _ttoi(string);
 
-					//미리 최소수량 금액을 계산해서 구입금액이 넘지 않도록한다!
+					//Calculate the minimum quantity price in advance so the purchase amount does not exceed the money!
 					ULONGLONG ulTestCost = ulTempCost + GetCostofOneItem( pItemElem );
 					if( ulTestCost > INT_MAX || ulTempCost < 0 )
 					{
@@ -1754,7 +1754,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					}
 					else
 					{
-						if(pItemElem->GetProp()->dwPackMax > 1)			//수량확인 단품인지 묶음인지 
+						if(pItemElem->GetProp()->dwPackMax > 1)			//Check quantity: single item or bundle
 						{	
 							if(m_pWndCart != NULL) return FALSE;
 							m_pWndCart	= new FLWndCart;
@@ -1765,7 +1765,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							m_pWndCart->m_pItemCtrl = m_pItemCtrl;
 							m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );		
 						}
-						else//단품이면 
+						else//If single item
 						{
 							std::vector<PT_T_SHOPCART> vecTemp;
 							CString string;
@@ -1802,7 +1802,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else
 			{
-				//구입수량이 많아 장바구니의 여유 공간이 부족합니다.
+				//There is not enough room in the cart because the purchase quantity is large.
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
 			}
 		}
@@ -1811,7 +1811,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			SetForbid(TRUE);
 		}
 
-		//카트 기본위치 정해줌 
+		//Set the default cart position
 		m_nCart_Width = m_rectHittest.Width()/8;
 		m_nCart_nHeight = m_rectHittest.top;
 
@@ -1825,7 +1825,7 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CFLWndShop_Cart::OnMouseWndSurface( CPoint point )
 {
-	//장바구니 아이템 툴팁을 위해서 
+	//For the cart item tooltip
 
 	for(unsigned int n = 0 ; n < m_vecCart.size(); n++)
 	{
@@ -1878,9 +1878,9 @@ void CFLWndShop_Cart::ReceivedPacket(PT_PACKET_SHOPPING_BASKET  ptShop)
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 하냐의 가격 구하기
+// Get the price of one item
 // param	: void
-// return	: 가격 
+// return	: price
 //---------------------------------------------------------------------------------------------
 UINT CFLWndShop_Cart::GetCostofOneItem( FLItemElem* pItemElem )
 {
@@ -1912,16 +1912,16 @@ CWndBeautyShop::CWndBeautyShop()
 	m_bLButtonClick   = FALSE;
 	m_nHairCost       = 0;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related changes and added plastic surgery feature.
 	m_pApplyModel = NULL;
 	m_nHairColorCost  = 0;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	//m_nHairColorCostR  = 0;
 	//m_nHairColorCostG  = 0;
 	//m_nHairColorCostB  = 0;
 	
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	for(int i=0; i<4; i++)
 	{
 		m_nHairNum[i] = 0;
@@ -1941,7 +1941,7 @@ CWndBeautyShop::~CWndBeautyShop()
 	SAFE_DELETE( m_pModel );
 	SAFE_DELETE( m_pWndConfirmSell );
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	SAFE_DELETE(m_pApplyModel);
 	SAFE_DELETE(m_pHairModel);
 	SAFE_DELETE(m_pWndBeautyShopConfirm);
@@ -1981,9 +1981,9 @@ HRESULT CWndBeautyShop::RestoreDeviceObjects()
 
 void CWndBeautyShop::OnDraw( C2DRender* p2DRender ) 
 { 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	if( g_pPlayer == NULL || m_pModel == NULL || m_pApplyModel == NULL )
-//	if( g_pPlayer == NULL || m_pModel == NULL )		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가. ( < 8 )
+//	if( g_pPlayer == NULL || m_pModel == NULL )		// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 		return;
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
@@ -2006,16 +2006,16 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
@@ -2029,7 +2029,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	SetLightVec( vDir );
 #endif //__YENV
 	
-	// 왼쪽 원본 모델 랜더링
+	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM5 );
 
@@ -2071,7 +2071,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
 		
@@ -2102,8 +2102,8 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 			nVisibleParts = PARTS_CAP;
 			nInVisibleParts = 0;
 		}	
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 있는 경우 
+// sun: 8th hair shop related changes and added plastic surgery feature.
+		// Should the helmet hide the hair?  // When there is an inventory
 		FLItemElem* pItemElem	= g_pPlayer->GetEquipItem( nInVisibleParts );
 		O3D_ELEMENT* pElement = NULL;
 		pElement = m_pModel->GetParts(PARTS_HAIR);
@@ -2121,7 +2121,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 				//	pElement->m_nEffect |= XE_HIDE;
 			}
 
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 			
 			if( pItemElemOvercoat )
@@ -2147,7 +2147,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		}
 		else
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 			
 			if( pItemElemOvercoat )
@@ -2168,7 +2168,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 
 		m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 	}
-	// 오른쪽 색입힌 모델 랜더링
+	// Render the colored model on the right
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM6 );
 
@@ -2214,12 +2214,12 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		
 		::SetLight( FALSE );
 		::SetFog( FALSE );
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = m_fColor[0];
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = m_fColor[1];
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = m_fColor[2];
 
-		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = m_fColor[0];
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = m_fColor[1];
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = m_fColor[2];
@@ -2231,7 +2231,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		if( g_pPlayer )
 			g_pPlayer->OverCoatItemRenderCheck(m_pApplyModel);
 		int nVisibleParts = PARTS_HAT;
@@ -2244,8 +2244,8 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 있는 경우 
+// sun: 8th hair shop related changes and added plastic surgery feature.
+		// Should the helmet hide the hair?  // When there is an inventory
 		FLItemElem* pItemElem	= g_pPlayer->GetEquipItem( nInVisibleParts );
 		O3D_ELEMENT* pElement = NULL;
 		pElement = m_pModel->GetParts(PARTS_HAIR);
@@ -2282,14 +2282,14 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		}
 
 		
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		m_pApplyModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 		
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = 1.0f;
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = 1.0f;
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = 1.0f;
 
-		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 		//m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = 1.0f;
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = 1.0f;
@@ -2297,7 +2297,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 
 	}
 
-	DrawHairKind(p2DRender, matView);	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	DrawHairKind(p2DRender, matView);	// sun: 8th hair shop related changes and added plastic surgery feature.
 
 	viewport.X      = p2DRender->m_ptOrigin.x;// + 5;
 	viewport.Y      = p2DRender->m_ptOrigin.y;// + 5;
@@ -2323,7 +2323,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
-	// 가격 계산
+	// Price calculation
 
 	BYTE nColorR = (BYTE)( (m_fColor[0] * 255) );
 	BYTE nColorG = (BYTE)( (m_fColor[1] * 255) );
@@ -2333,13 +2333,13 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	BYTE nOrignalG = (BYTE)( g_pPlayer->m_fHairColorG * 255 );
 	BYTE nOrignalB = (BYTE)( g_pPlayer->m_fHairColorB * 255 );
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	if( (nColorR != nOrignalR || nColorG != nOrignalG || nColorB != nOrignalB) && !m_bUseCoupon )
 		m_nHairColorCost = HAIRCOLOR_COST;
 	else
 		m_nHairColorCost = 0;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	//if( nColorR >= nOrignalR  )
 	//	m_nHairColorCostR = (nColorR - nOrignalR)*13;
 	//else
@@ -2364,9 +2364,9 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	}
 	else
 	{
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		string.Format( _T( "%d" ), m_nHairCost + m_nHairColorCost );
-//		string.Format( _T( "%d" ), m_nHairCost + m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+//		string.Format( _T( "%d" ), m_nHairCost + m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	}
 
 	pCost->SetTitle( string );
@@ -2392,22 +2392,22 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	}
 	else
 	{
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		string.Format( _T( "%d" ), m_nHairColorCost );
-//		string.Format( _T( "%d" ), m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가. ( < 8 )
+//		string.Format( _T( "%d" ), m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 	}
 	
 	pCost->SetTitle( string );
 	
 } 
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 void CWndBeautyShop::DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView)
 {
-	// 뷰포트 세팅 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 	
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matTrans;
@@ -2545,7 +2545,7 @@ void CWndBeautyShop::OnInitialUpdate()
 
 	Move( ptMove );
 	
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	LPWNDCTRL lpWndCtrl;
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM_R );
 	rect = lpWndCtrl->rect;
@@ -2617,7 +2617,7 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 		&g_pPlayer->m_Inventory );
 
 	m_pModel->InitDeviceObjects( g_Neuz.GetDevice() );
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related changes and added plastic surgery feature.
 	SAFE_DELETE( m_pApplyModel );
 	m_pApplyModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pApplyModel,  OT_MOVER, nMover, MTI_STAND2 );
@@ -2635,7 +2635,7 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	m_fColor[1] = g_pPlayer->m_fHairColorG;
 	m_fColor[2] = g_pPlayer->m_fHairColorB;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related changes and added plastic surgery feature.
 	m_dwSelectHairMesh = m_dwHairMesh;
 
 	SAFE_DELETE(m_pHairModel);
@@ -2648,7 +2648,7 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	m_nHairCost = 0;
 	m_nHairColorCost = 0;	
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	///
 	//m_ColorRect[0].left   = 44;
 	//m_ColorRect[0].top    = 251;
@@ -2678,12 +2678,12 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"yellowbuttten.tga" ), 0xffff00ff, TRUE );
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX, 0, 0, pWndParent );
-//	return InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP, 0, 0, pWndParent );		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+//	return InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP, 0, 0, pWndParent );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 }
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 void CWndBeautyShop::SetRGBToEdit(float color, int editnum)
 {
 	char szNumberbuf[8] = {0, };
@@ -2759,7 +2759,7 @@ void CWndBeautyShop::ReSetBar( FLOAT r, FLOAT g, FLOAT b )
 	FLOAT fB = ((b-0.3f)/(1.0f - 0.3f)) * 100.0f;
 #endif //__Y_HAIR_BUG_FIX
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	m_ColorScrollBar[0].x = (LONG)( (((m_ColorRect[0].right-m_ColorRect[0].left) * fR) / 100.0f) + m_ColorRect[0].left );
 	m_ColorScrollBar[0].y = m_ColorRect[0].top;
 	m_ColorScrollBar[1].x = (LONG)( (((m_ColorRect[1].right-m_ColorRect[1].left) * fG) / 100.0f) + m_ColorRect[1].left );
@@ -2767,7 +2767,7 @@ void CWndBeautyShop::ReSetBar( FLOAT r, FLOAT g, FLOAT b )
 	m_ColorScrollBar[2].x = (LONG)( (((m_ColorRect[2].right-m_ColorRect[2].left) * fB) / 100.0f) + m_ColorRect[2].left );
 	m_ColorScrollBar[2].y = m_ColorRect[2].top;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	//m_ColorScrollBar[0].x = (LONG)( (((m_ColorRect[0].right-m_ColorRect[0].left) * fR) / 100.0f) + m_ColorRect[0].left );
 	//m_ColorScrollBar[0].y = m_ColorRect[0].top - 20;
 	//m_ColorScrollBar[1].x = (LONG)( (((m_ColorRect[1].right-m_ColorRect[1].left) * fG) / 100.0f) + m_ColorRect[1].left );
@@ -2780,14 +2780,14 @@ void CWndBeautyShop::OnMouseWndSurface( CPoint point )
 {
 	if( g_pPlayer == NULL )
 		return;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	CRect rect = CRect( 44, 198, 186, 398 );
-//	CRect rect = CRect( 22, 198, 186, 298 );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+//	CRect rect = CRect( 22, 198, 186, 298 );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 	if( !rect.PtInRect( point ) )
 		m_bLButtonClick = FALSE;
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	if( m_ChoiceBar != -1 && m_bLButtonClick )
 	{
 		CRect DrawRect = m_ColorRect[m_ChoiceBar];
@@ -2829,13 +2829,13 @@ void CWndBeautyShop::OnSize( UINT nType, int cx, int cy )
 
 void CWndBeautyShop::OnLButtonUp( UINT nFlags, CPoint point ) 
 { 
-	m_ChoiceBar = -1;		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	m_ChoiceBar = -1;		// sun: 8th hair shop related changes and added plastic surgery feature.
 	m_bLButtonClick = FALSE;
 } 
 
 void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point ) 
 { 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	int i;
 	int custom[4] = {WIDC_CUSTOM1, WIDC_CUSTOM2, WIDC_CUSTOM3, WIDC_CUSTOM4};
 	LPWNDCTRL lpWndCtrl;
@@ -2852,7 +2852,7 @@ void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point )
 		CRect DrawRect = lpWndCtrl->rect;
 		if(DrawRect.PtInRect( point ))
 		{
-			//Hair 선택..
+			//Hair selection..
 			m_dwSelectHairMesh = m_nHairNum[i];
 	
 			CMover::UpdateParts( g_pPlayer->GetSex(), 
@@ -2864,7 +2864,7 @@ void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point )
 									m_pApplyModel, 
 									&g_pPlayer->m_Inventory );
 				
-			//요금 계산..
+			//Fee calculation..
 			if( g_pPlayer->m_dwHairMesh != m_dwSelectHairMesh-1 && !m_bUseCoupon)
 			{
 				m_nHairCost = HAIR_COST;
@@ -2888,12 +2888,12 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			case WIDC_BUTTON1: 
 				{
-					//ResetButto임
+					//This is ResetButton
 					//m_pModel->DeleteDeviceObjects();
 
 					m_dwHairMesh = g_pPlayer->m_dwHairMesh+1;
 
-					// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+					// sun: 8th hair shop related changes and added plastic surgery feature.
 					CMover::UpdateParts( g_pPlayer->GetSex(), 
 											g_pPlayer->m_dwSkinSet, 
 											g_pPlayer->m_dwFace, 
@@ -2904,7 +2904,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 											&g_pPlayer->m_Inventory );
 		
 
-					// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+					// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 //					CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, m_dwHairMesh-1, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pModel, &g_pPlayer->m_Inventory );
 					
 					m_fColor[0] = g_pPlayer->m_fHairColorR;
@@ -2914,7 +2914,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					m_nHairCost = 0;
 					
 					ReSetBar( m_fColor[0], m_fColor[1], m_fColor[2] );
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 					m_nHairColorCost = 0;
 					m_dwSelectHairMesh = m_dwHairMesh;
 					SetRGBToEdit(m_fColor[0], 0);
@@ -2926,7 +2926,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					m_dwHairMesh--;
 					( m_dwHairMesh < 1 ) ? m_dwHairMesh = MAX_HAIR: m_dwHairMesh;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	
 					CMover::UpdateParts( g_pPlayer->GetSex(), 
 										g_pPlayer->m_dwSkinSet, 
@@ -2939,7 +2939,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
-						//gmpbigsun( 20100913, #0010464 ) : 페이지 버튼 클릭시 이상한 금액으로 보여지는 문제, 주석처리함
+						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
 						//switch( m_dwHairMesh )
 						//{
 						//	case 1:
@@ -2963,7 +2963,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						//}
 					}
 					//flyingjin 201001
-					//버튼을 누를때마다 가격이 0되는 문제 주석처리함
+					//Commented out the problem where the price became 0 every time the button was pressed
 					//else
 					//	m_nHairCost = 0;
 				}
@@ -2972,7 +2972,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					m_dwHairMesh++;
 					( m_dwHairMesh > MAX_HAIR ) ? m_dwHairMesh = 1: m_dwHairMesh;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 
 					CMover::UpdateParts( g_pPlayer->GetSex(), 
 											g_pPlayer->m_dwSkinSet, 
@@ -2985,7 +2985,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
-						//gmpbigsun( 20100913, #0010464 ) : 페이지 버튼 클릭시 이상한 금액으로 보여지는 문제, 주석처리함
+						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
 						//switch( m_dwHairMesh )
 						//{
 						//case 1:
@@ -3009,7 +3009,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						//}
 					}
 					//flyingjin 201001
-					//버튼을 누를때마다 가격이 0되는 문제 주석처리함
+					//Commented out the problem where the price became 0 every time the button was pressed
 					//else
 					//	m_nHairCost = 0;
 				}
@@ -3032,11 +3032,11 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 					if( g_pPlayer )
 					{
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 						int nCost = m_nHairCost + m_nHairColorCost;							
 						if( nCost < 0 )
 							nCost = 0;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 						if(m_bUseCoupon && !noChange)
 						{
 							if(m_pWndUseCouponConfirm == NULL)
@@ -3055,7 +3055,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 						}
 					}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 					int nCost = m_nHairCost + m_nHairColorCost;
 					if(nCost < 0 && (!m_bUseCoupon || noChange))
 						Destroy();
@@ -3068,7 +3068,7 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				break;
 		}
 	}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	if(nID == WIDC_EDIT1 || nID == WIDC_EDIT2 || nID == WIDC_EDIT3)
 		SetRGBToBar(nID);
 
@@ -3077,11 +3077,11 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 void CWndBeautyShop::OnDestroyChildWnd( CWndBase* pWndChild )
 {
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	if( pWndChild == m_pWndConfirmSell )
 		SAFE_DELETE( m_pWndConfirmSell );
 
-	//gmpbigsun( 20100913, #0010488 ) : 확인창이 자식으로 등록되어 있어 확인창에서 No를선택해도 모델을 지우지 않게
+	//gmpbigsun( 20100913, #0010488 ) : The confirm window was registered as a child, so the model is not deleted even if No is selected in the confirm window
 	//SAFE_DELETE( m_pModel );
 }
 
@@ -3090,7 +3090,7 @@ void CWndBeautyShop::OnDestroy( void )
 	SAFE_DELETE( m_pModel );
 	SAFE_DELETE( m_pWndConfirmSell );
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related changes and added plastic surgery feature.
 	SAFE_DELETE(m_pApplyModel);
 	SAFE_DELETE(m_pHairModel);
 	SAFE_DELETE(m_pWndBeautyShopConfirm);
@@ -3148,7 +3148,7 @@ void CWndUseCouponConfirm::OnDraw( C2DRender* p2DRender )
 void CWndUseCouponConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 /*	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	pStatic->SetVisible(FALSE);
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
@@ -3179,10 +3179,10 @@ void CWndUseCouponConfirm::OnInitialUpdate()
 	
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndUseCouponConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndUseCouponConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -3271,7 +3271,7 @@ void CWndBeautyShopConfirm::OnDraw( C2DRender* p2DRender )
 void CWndBeautyShopConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 /*	char szNumberbuf[16] = {0, };
 	int TotalCost;
 	CWndStatic* pCostStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
@@ -3324,10 +3324,10 @@ void CWndBeautyShopConfirm::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndBeautyShopConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndBeautyShopConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -3453,16 +3453,16 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
@@ -3476,7 +3476,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 	SetLightVec( vDir );
 #endif //__YENV
 	
-	// 왼쪽 원본 모델 랜더링
+	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM5 );
 
@@ -3515,7 +3515,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 		
@@ -3538,7 +3538,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		
 		m_pMainModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 	}
-	// 오른쪽 얼굴변경 모델 랜더링
+	// Render the face-changed model on the right
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM6 );
 
@@ -3613,10 +3613,10 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 
 void CWndFaceShop::DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX matView)
 {
-	// 뷰포트 세팅 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 	
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matTrans;
@@ -3763,7 +3763,7 @@ void CWndFaceShop::OnInitialUpdate()
 
 	Move( ptMove );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	if( g_pPlayer == NULL )
@@ -3802,7 +3802,7 @@ BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pNewFace, &g_pPlayer->m_Inventory );
 	m_pNewFace->InitDeviceObjects( g_Neuz.GetDevice() );
 	
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_SKIN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -3833,7 +3833,7 @@ void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point )
 		CRect DrawRect = lpWndCtrl->rect;
 		if(DrawRect.PtInRect( point ))
 		{
-			//Face 선택..
+			//Face selection..
 			if(i>=0 && i<4)
 				m_nSelectedFace = m_nFriendshipFaceNum[i];
 			else if(i>=4 && i<8)
@@ -3841,7 +3841,7 @@ void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point )
 			
 			CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, m_nSelectedFace-1, g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );
 			
-			//요금 계산..
+			//Fee calculation..
 			if( g_pPlayer->m_dwHeadMesh != m_nSelectedFace-1 && !m_bUseCoupon)
 				m_nCost = CHANGE_FACE_COST;
 			else
@@ -3945,7 +3945,7 @@ BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 //------------------------------------------------------------------------------
-//				17차 : CartProcess
+//				17th : CartProcess
 //				flyingjin
 //------------------------------------------------------------------------------
 FLWndCart::FLWndCart()
@@ -3972,9 +3972,9 @@ FLWndCart::~FLWndCart()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 하냐의 가격 구하기
+// Get the price of one item
 // param	: void
-// return	: 가격 
+// return	: price
 //---------------------------------------------------------------------------------------------
 UINT FLWndCart::GetCostofOneItem()
 {
@@ -4025,14 +4025,14 @@ void FLWndCart::InsertNumber( int nNumber )
 	if( m_pWndEdit == NULL ) 
 		return;
 
-	//최대 4자리수 9999개까지 입력가능
+	//Up to 4 digits, max 9999 can be entered
 	if( strlen( m_pWndEdit->GetString() ) < 4 )
 	{
 		CString strNumber = _T( "" );
 		strNumber.Format( _T( "%d" ), nNumber );
 		if(m_bBlockState)
 		{
-			//한번이라도 숫자입력했음
+			//A number has been entered at least once
 			m_pWndEdit->SetString( strNumber );
 			m_bBlockState = FALSE;
 		}
@@ -4053,7 +4053,7 @@ void FLWndCart::InsertNumber( int nNumber )
 //------------------------------------------------------------------------------
 void FLWndCart::DeleteNumber_Init( void )
 {
-	//한꺼번에 다 지워줌
+	//Clear everything at once
 	if( m_pWndEdit )
 		m_pWndEdit->Empty();
 	ViewItemCount("0", 0);
@@ -4064,7 +4064,7 @@ void FLWndCart::DeleteNumber_Back( void )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEdit, _T("[윈도우 장바구니] 편집 창 포인터가 유효하지 않음") );
 	
-	//뒤에서 부터 한칸씩 지워줌
+	//Delete one character at a time from the end
 	CString strBack = m_pWndEdit->GetString();
 	
 	int nStrlen = strlen( m_pWndEdit->GetString() );
@@ -4093,7 +4093,7 @@ void FLWndCart::ViewItemCount( const char* strString,int nItemCost)
 	lCost     = nItemCost;
 	lCost_Sum = nItemCnt * lCost;
 
-	//구입예상가격과 수량가격을 미리 계산해주는것 
+	//Pre-calculates the expected purchase price and quantity price
 	CString  strSaveCost = CFLWndShop_Cart::WndShop_Cart()->GetStaticCost()->GetTitle();
 	ULONGLONG	ulSaveCost = _ttoi( strSaveCost );
 	ULONGLONG	ulSum = ulSaveCost + lCost_Sum;
@@ -4128,7 +4128,7 @@ void  FLWndCart::OnBTOK()
 
 	CString string = ""; 
 	string = pWndEdit->GetString();
-	//입력된 아이템 갯수 
+	//Number of entered items
 	int nItemCnt = _ttoi( string );
 	if(nItemCnt == 0)
 	{
@@ -4139,12 +4139,12 @@ void  FLWndCart::OnBTOK()
 
 	std::vector<PT_T_SHOPCART> vecTem = CFLWndShop_Cart::WndShop_Cart()->GetVecCart();
 	std::vector<PT_T_SHOPCART> vecInsert;
-	int nSlot = nItemCnt/ m_pItemElem->m_nItemNum;	//필요한슬롯갯수
+	int nSlot = nItemCnt/ m_pItemElem->m_nItemNum;	//Number of slots needed
 	int nTotalItemCount = nItemCnt;	
 	int nSpITemCnt = nItemCnt;
 	std::vector<PT_T_SHOPCART>::iterator itr;
 	int nSlot_Temp = 0;
-	int nCartCnt = CFLWndShop_Cart::WndShop_Cart()->GetCartCnt();// 쓰고있는 카트갯수 
+	int nCartCnt = CFLWndShop_Cart::WndShop_Cart()->GetCartCnt();// Number of carts in use
 	int nSameID = 0;
 	CString str;
 	if((nCartCnt + nSlot) == MAX_CART_SLOT)
@@ -4155,20 +4155,20 @@ void  FLWndCart::OnBTOK()
 			return;
 		}
 	}
-	//아이템 중복 검사
+	//Duplicate item check
     if( (nCartCnt + nSlot) <= MAX_CART_SLOT )
 	{
 		if(vecTem.size() != 0)
 		{
-			//Slot에 하나라도 아이템이 있다!					
+			//There is at least one item in the Slot!					
 			for(nSameID = 0; nSameID <= nCartCnt; nSameID++)
 			{
 				if ((int)( vecTem.size() ) > nSameID)
 				{
-					//아이템이 같은게 있다면!
+					//If there is an identical item!
 					if(vecTem[nSameID]->m_pItemElem->GetItemIndex() == m_pItemElem->GetItemIndex())
 					{
-						//갯수가 최대묶음값과 똑같다면 
+						//If the count equals the max stack value
 						if(vecTem[nSameID]->m_nItemCnt == m_pItemElem->m_nItemNum)
 						{
 							continue;
@@ -4179,7 +4179,7 @@ void  FLWndCart::OnBTOK()
 							PT_T_SHOPCART pST[MAX_CART_SLOT] = {0,};
 							pST[nSameID] =  vecTem[nSameID];
 
-							//갯수가 최대묶음갯수보다 작다면
+							//If the count is less than the max stack count
 							int nResult = vecTem[nSameID]->m_nItemCnt + nItemCnt;
 							if(nSameID+1 == MAX_CART_SLOT)
 							{
@@ -4188,24 +4188,24 @@ void  FLWndCart::OnBTOK()
 									nSlot_Temp = nResult / m_pItemElem->m_nItemNum;
 									if(nSlot_Temp > 0)
 									{
-										//구입수량이 많아 장바구니의 여유 공간이 부족합니다.
+										//There is not enough room in the cart because the purchase quantity is large.
 										g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
 										return;
 									}
 								}							
 							}
-							// 현재 갯수와 입력갯수값이 최대 묶음갯수보다 적으면 그냥 넣어줌 
+							// If the current count and the entered count are less than the max stack count, just put it in
 							if( nResult <= m_pItemElem->m_nItemNum )
 							{
 								vecTem[nSameID]->m_nItemCnt = nResult;	
 							}
-							else//99가 넘는다면!!
+							else//If it exceeds 99!!
 							{								
-								//현재 갯수 - 최대 묶음값 = nResult_2으로
+								//Current count - max stack value = nResult_2
 								int nResult_2 = m_pItemElem->m_nItemNum - vecTem[nSameID]->m_nItemCnt;
-								vecTem[nSameID]->m_nItemCnt = m_pItemElem->m_nItemNum;// 현재 갯수에 최대 묶음 값 넣어주고
-								int nResult_3 = nItemCnt - nResult_2; // 그 나머지의 값으로 
-								int nResult_Slot = nResult_3/m_pItemElem->m_nItemNum;//slot을 다시 계산하고 갯수도 계산해서 넣어준다.
+								vecTem[nSameID]->m_nItemCnt = m_pItemElem->m_nItemNum;// Put the max stack value into the current count,
+								int nResult_3 = nItemCnt - nResult_2; // and with the remainder
+								int nResult_Slot = nResult_3/m_pItemElem->m_nItemNum;//recalculate the slot and the count and put them in.
 								for(int nS = nCartCnt; nS <= (nCartCnt + nResult_Slot); nS++)
 								{
 									PT_T_SHOPCART ptCart = new _T_SHOPCART;
@@ -4255,7 +4255,7 @@ void  FLWndCart::OnBTOK()
 			{
 				if(nItemCnt != -1)
 				{
-					//슬롯이 1개만 필요할때 
+					//When only 1 slot is needed
 					if(nSlot == 0)
 					{
 						PT_T_SHOPCART ptCart = new _T_SHOPCART;
@@ -4268,9 +4268,9 @@ void  FLWndCart::OnBTOK()
 						CFLWndShop_Cart::WndShop_Cart()->SetVecCart(vecInsert);
 						CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());
 					}
-					else //Slot롯이 1개 이상이면 
+					else //When more than 1 slot is needed
 					{
-						//Slot0부터 필요 슬롯까지 
+						//From Slot0 up to the needed slot
 						for(int nSlotCnt = nCartCnt; nSlotCnt <= nSlot+nCartCnt; nSlotCnt++)
 						{	
 							PT_T_SHOPCART ptCart = new _T_SHOPCART;
@@ -4305,7 +4305,7 @@ void  FLWndCart::OnBTOK()
 		}
 		else
 		{
-			//슬롯이 1개만 필요할때 
+			//When only 1 slot is needed
 			if(nSlot == 0)
 			{
 				PT_T_SHOPCART ptCart = new _T_SHOPCART;
@@ -4318,9 +4318,9 @@ void  FLWndCart::OnBTOK()
 				CFLWndShop_Cart::WndShop_Cart()->SetVecCart(vecInsert);
 				CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());
 			}
-			else //Slot롯이 1개 이상이면 
+			else //When more than 1 slot is needed
 			{
-				//Slot0부터 필요 슬롯까지 
+				//From Slot0 up to the needed slot
 				for(int nSlotCnt = 0; nSlotCnt <= nSlot; nSlotCnt++)
 				{	
 					PT_T_SHOPCART ptCart = new _T_SHOPCART;
@@ -4365,7 +4365,7 @@ void  FLWndCart::OnBTOK()
 			m_ulCostSum = ulCost * nSpITemCnt;
 		}
 
-		//금액
+		//Amount
 		CString strCost = CFLWndShop_Cart::WndShop_Cart()->GetStaticCost()->GetTitle();
 		ULONGLONG ulOldCost = _ttoi( strCost );
 		ulOldCost += m_ulCostSum;
@@ -4374,7 +4374,7 @@ void  FLWndCart::OnBTOK()
 	}
 	else
 	{
-		//구입수량이 많아 장바구니의 여유 공간이 부족합니다.
+		//There is not enough room in the cart because the purchase quantity is large.
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
 	} 		
 	CFLWndShop_Cart::WndShop_Cart()->m_pWndCart = NULL;
@@ -4384,7 +4384,7 @@ void  FLWndCart::OnBTOK()
 //------------------------------------------------------------------------------
 BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	//APP_SHOPBASKET에서 진행되는Control
+	//Control handled in APP_SHOPBASKET
 	switch(nID)
 	{
 	case WIDC_ET_AMOUNT:
@@ -4401,7 +4401,7 @@ BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					ViewItemCount(m_pWndEdit->GetString(), GetCostofOneItem() );
 				}
-				//0만입력된경우 0하나만 입력하게함
+				//If only 0 was entered, allow just a single 0
 				if(!strcmp(m_pWndEdit->GetString(),"00"))
 				{
 					m_pWndEdit->SetString("0");

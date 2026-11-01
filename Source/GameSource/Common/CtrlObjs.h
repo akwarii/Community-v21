@@ -4,7 +4,7 @@
 #ifdef __WORLDSERVER
 #include "Ctrl.h"
 
-/// 일정지역에 지속적 데미지를 주는 가상오브젝트
+/// Virtual object that continuously deals damage over a certain area
 class CContDamageCtrl : public CCtrl
 {
 private:
@@ -19,7 +19,7 @@ public:
 	OBJID m_idSrc;
 	OBJID m_idTarget;
 	BOOL m_bControl;
-	// chipi - 범위 ctrl 생성 스킬로 인해 듀얼 종료 후 카오되는 현상 수정
+	// chipi - Fixed the issue of becoming chaotic after a duel ends due to the area ctrl creation skill
 	BOOL m_bDuelTarget;
 
 	void	ApplyDamage( void );

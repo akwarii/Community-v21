@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "TimeLimit.h"
 
-static int g_nLimit = INT_MAX;		// 제한 횟수 
-static DWORD g_dwPeriod  = 5000;		// 제한 기간 
+static int g_nLimit = INT_MAX;		// Limit count 
+static DWORD g_dwPeriod  = 5000;		// Limit period 
 
 CTimeLimit::CTimeLimit()
 {
@@ -17,7 +17,7 @@ CTimeLimit::CTimeLimit( int nLimit, DWORD dwPeriod )
 	SetLimitation( nLimit, dwPeriod );
 }
 
-// 시도가 시간 제한을 넘는지 검사  ( TRUE - 제한을 넘었다 )
+// Check whether the attempts exceed the time limit  ( TRUE - limit exceeded )
 BOOL CTimeLimit::Check()
 {
 	m_nRequest++;

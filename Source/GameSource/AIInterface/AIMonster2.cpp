@@ -1,4 +1,4 @@
-// TODO: 대상에 대한 비행형 검사를 다른 코드에서도 일치시킨다.
+// TODO: Make the flying-type check for the target consistent in other code too.
 // g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_EVADE );
 // AIMSG_INIT_TARGETCLEAR
 
@@ -11,10 +11,10 @@
 #include <common/FLStdFile.h>
 
 #define		CAT_NONE					0
-#define		CAT_NORMAL					1		// 기본공격
+#define		CAT_NORMAL					1		// Basic attack
 #define		CAT_NORMAL2					2
-#define		CAT_QUAKE_ONE				3		// 한손으로 땅을 내려침
-#define		CAT_QUAKEDOUBLE				4		// 두손으로 땅을 내려침 - 스턴
+#define		CAT_QUAKE_ONE				3		// Strike the ground with one hand
+#define		CAT_QUAKEDOUBLE				4		// Strike the ground with both hands - stun
 
 /////////////////////////////////////////////////////////////////////////
 // AI script related
@@ -263,17 +263,17 @@ BOOL CAIMonster2::IsIdleMode()
 	return ( GetState() == AI2_IDLE ) ? TRUE : FALSE;
 }
 
-// AI가 제어할 수 있는가?
+// Can the AI control it?
 BOOL CAIMonster2::IsControllable()
 {
 	CMover* pMover = GetMover();
-	// 죽었을 경우 or 데미지 플라이 상태?
+	// If dead or in damage fly state?
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 	return TRUE;
 }
 
-// nInput이 발생했는가?
+// Did nInput occur?
 BOOL CAIMonster2::Check( int nInput, DWORD dwCurTick, DWORD dwValue )
 {
 	switch( nInput )
@@ -283,14 +283,14 @@ BOOL CAIMonster2::Check( int nInput, DWORD dwCurTick, DWORD dwValue )
 			return TRUE;
 		break;
 	case AIMSG_TARGET_FIND:
-		if( Search() )					// m_idTarget에 target을 세팅 
+		if( Search() )					// Set target in m_idTarget
 			return TRUE;
 		break;
-	case AIMSG_REATTACK_TIMEOUT:		// 리어택 시간이 됐는가?
+	case AIMSG_REATTACK_TIMEOUT:		// Is it time to re-attack?
 		if( dwCurTick > m_dwReattack )
 			return TRUE;
 		break;
-	case AIMSG_INVALID_TARGET:			// 타겟이 공격하기에 부적절?
+	case AIMSG_INVALID_TARGET:			// Is the target unsuitable to attack?
 		if( IsInValidTarget() )
 			return TRUE;
 		break;
@@ -298,7 +298,7 @@ BOOL CAIMonster2::Check( int nInput, DWORD dwCurTick, DWORD dwValue )
 	return FALSE;
 }
 
-// nInput이 발생했다. 처리하고 nOutput으로 전이 
+// nInput occurred. Handle it and transition to nOutput
 void CAIMonster2::ProcessAIMsg( int nInput, int nOutput, DWORD dwParam1, DWORD dwParam2 )
 {
 	OnEndState( nInput, dwParam1, dwParam2 );
@@ -327,7 +327,7 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 			vPos.x += (float)(x - 10);
 			vPos.z += (float)(z - 10);
 
-			MoveToDst( vPos );		// y는 어떻게 되나?
+			MoveToDst( vPos );		// What happens with y?
 		}
 		break;
 	case AI2_IDLE:
@@ -343,8 +343,8 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 		break;
 
 	case AI2_ATTACK:
-		if( BeginAttack() == FALSE )						// 공격 
-			SendAIMsg( AIMSG_END_MELEEATTACK, 0, 0 );			// 실패할 경우 공격완료 메세지는 오지 않는다.
+		if( BeginAttack() == FALSE )						// Attack
+			SendAIMsg( AIMSG_END_MELEEATTACK, 0, 0 );			// If it fails, no attack-complete message arrives.
 		break;
 
 	case AI2_TRACKING:
@@ -354,10 +354,10 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 			FLASSERT( m_idTarget != NULL_ID );
 		}
 
-		if( pMover->GetDestId() == m_idTarget )	// 중복 패킷 전송 막기
+		if( pMover->GetDestId() == m_idTarget )	// Prevent duplicate packet sending
 			break;
 
-		// 이동할 목표물을 idTarget으로 설정.
+		// Set the target to move to as idTarget.
 		pMover->SetDestObj( m_idTarget, m_fAttackRange, TRUE );
 		//g_xWSUserManager->AddMoverSetDestObj( pMover, m_idTarget, m_fAttackRange );
 		break;
@@ -374,7 +374,7 @@ void CAIMonster2::RouteMessage()
 	DWORD dwCurTick = ::GetTickCount();
 	CFSMstate* pState = GetFSM( m_dwFsmType )->GetState( m_nState );
 	if( pState == NULL )
-		return;				// 해당 상태에 대한 주기적 검사가 없다.
+		return;				// There is no periodic check for that state.
 
 	for( int i=0; i<pState->GetPolling(); ++i )
 	{
@@ -388,13 +388,13 @@ void CAIMonster2::RouteMessage()
 	}
 }
 
-// FSM의 입력 
+// FSM input
 void CAIMonster2::PostAIMsg( DWORD dwMessage, DWORD dwParam1, DWORD dwParam2 )
 {
 	SendAIMsg( dwMessage, dwParam1, dwParam2 );
 }
 
-// FSM의 입력 
+// FSM input
 void CAIMonster2::SendAIMsg( DWORD dwMessage, DWORD dwParam1, DWORD dwParam2 )
 {
 	if( dwMessage == AIMSG_DAMAGE )
@@ -407,7 +407,7 @@ void CAIMonster2::SendAIMsg( DWORD dwMessage, DWORD dwParam1, DWORD dwParam2 )
 	nInput = (int)dwMessage;
 
 	BOOL bResult = GetFSM( m_dwFsmType )->GetTransition( m_nState, nInput, nOutput );
-	if( bResult == FALSE )		// 전이가 발생하지 않았나?
+	if( bResult == FALSE )		// Did no transition occur?
 		return;					
 
 	ProcessAIMsg( nInput, nOutput, dwParam1, dwParam2 );
@@ -430,8 +430,8 @@ BOOL CAIMonster2::SelectTarget()
 //	CWorld	*pWorld = GetWorld();
 	int		nAttackFirstRange = pMover->GetProp()->m_nAttackFirstRange;
 
-	FLOAT fRadius = pMover->GetRadiusXZ();		// this의 반지름
-	FLOAT fRadiusSq = fRadius * fRadius;		// 반지름Sq버전.
+	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
+	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
 	
 	CMover *pLastAttacker = prj.GetMover( m_idLastAttacker );
 	if( IsValidObj( pLastAttacker ) && pLastAttacker->IsDie() )
@@ -440,32 +440,32 @@ BOOL CAIMonster2::SelectTarget()
 		pLastAttacker = NULL;
 	}
 	
-	if( pLastAttacker == NULL )			// LastAttacker가 없어졌으면 타겟 다시 잡을 수 있도록 하자.
+	if( pLastAttacker == NULL )			// If the LastAttacker is gone, allow re-acquiring a target.
 	{
 		m_idLastAttacker = NULL_ID;
 	} 
 	else
 	{		
 		D3DXVECTOR3 vDist = pLastAttacker->GetPos() - pMover->GetPos();
-		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// 목표지점까지의 거리.
-		if( fDistSq >= fRadiusSq * 10.0f )				// 라스트어태커가 내 반지름의 10배이상 떨어져있으면
+		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
+		if( fDistSq >= fRadiusSq * 10.0f )				// If the last attacker is more than 10 times my radius away
 		{
-			// 타겟 포기
+			// Give up target
 			m_idLastAttacker = NULL_ID;
 			pLastAttacker = NULL;
 		}
 	}
 
 	m_idTarget = NULL_ID;
-	m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;	// 일단 이건 안쓰는걸로 하자.
+	m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;	// For now, let's not use this.
 
-	if( m_idLastAttacker == NULL_ID )		// 아직 날 때린쉐리가 없다.
+	if( m_idLastAttacker == NULL_ID )		// No one has hit me yet.
 	{
 		CMover* pTarget = NULL;
 		pTarget = ScanTarget( pMover, nAttackFirstRange, JOB_ALL );		
 		if( pTarget )
 		{
-			if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	// 위상이 같으면 OK
+			if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	// OK if the layer is the same
 				m_idTarget = pTarget->GetId();
 			else
 				return FALSE;		
@@ -475,128 +475,128 @@ BOOL CAIMonster2::SelectTarget()
 	} 
 	else
 	{
-		// 날 때린 쉐리가 있다.
-		DWORD dwNum = xRandom( 100 );		// 0 ~ 99까지으 난수.
+		// There is someone who hit me.
+		DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
 		DWORD dwAggroRate = 50;
 		
 		if( IsValidObj( pLastAttacker ) )
 		{
-			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// 마지막으로 날때린 쉐리가 머서면 어그로 좀더 주자.
+			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// If the one who last hit me is tough, give a bit more aggro.
 				dwAggroRate = 70;
 		}
 
 		if( dwNum < dwAggroRate )		
 		{
-			// dwAggroRate% 확률로 마지막으로 날 때린넘 공격.
-			m_idTarget = m_idLastAttacker;		// 날 공격한 쉐리를 타겟으로 지정하자.
+			// Attack the one who last hit me with dwAggroRate% probability.
+			m_idTarget = m_idLastAttacker;		// Designate the one who attacked me as the target.
 		} 
 		else if( dwNum < 75 )
 		{
-			// 50미터 반경내에서 가장 쎈넘을 잡자.
+			// Catch the strongest one within a 50 meter radius.
 			CMover *pTarget = ScanTargetStrong( pMover, (float)( nAttackFirstRange ) );
 			if( pTarget )
 			{
-				// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+				// Attack only if this is a flying monster || the target is not flying.
 				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	
 					m_idTarget = pTarget->GetId();
 				else
-					m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+					m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
 			} 
 			else
-				m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+				m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
 		} 
 		else if( dwNum < 100 )
 		{
-			// 오버힐하는 어시를 죽이자.
+			// Kill the assist who is overhealing.
 			CMover *pTarget = ScanTargetOverHealer( pMover, (float)( nAttackFirstRange ) );
 			if( pTarget )
 			{
-				// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+				// Attack only if this is a flying monster || the target is not flying.
 				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	
 					m_idTarget = pTarget->GetId();
 				else
-					m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+					m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
 			} 
 			else
-				m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+				m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
 		}
 	}
 
 	return TRUE;
 }
 
-// 공격 대상을 찾아서 m_idTarget에 세팅한다.
+// Find an attack target and set it in m_idTarget.
 BOOL CAIMonster2::Search()
 {
 	CMover	*pMover = GetMover();
 //	CWorld	*pWorld = GetWorld();
 //	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
-	FLOAT fRadius = pMover->GetRadiusXZ();		// this의 반지름
-	FLOAT fRadiusSq = fRadius * fRadius;		// 반지름Sq버전.
+	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
+	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
 	
-	if( m_idTarget == NULL_ID &&										// 공격대상이 정해지지 않았고
-		(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// 공격위치도 정해지지 않았다.
+	if( m_idTarget == NULL_ID &&										// The attack target has not been decided and
+		(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// the attack position has not been decided either.
 	{
-		// 어떤 쉐리를 공격할까....? 를 선정함.
+		// Select which guy to attack....?
 		if( SelectTarget() == FALSE )
 			return FALSE;
 	}
 
 	D3DXVECTOR3	vTarget;
-	FLOAT	fDistSq = 0;					// 공격지점과 this의 거리.
+	FLOAT	fDistSq = 0;					// Distance between the attack point and this.
 	CMover *pTarget = NULL;
 
-	if( m_idTarget != NULL_ID )					// 타겟오브젝이 있을때
+	if( m_idTarget != NULL_ID )					// When there is a target object
 	{
 		pTarget = prj.GetMover( m_idTarget );
 		if( IsValidObj(pTarget) )
-			vTarget = pTarget->GetPos();		// 공격좌표는 타겟무버의 좌표
+			vTarget = pTarget->GetPos();		// The attack coordinates are the target mover's coordinates
 		else
 		{
 			m_idTarget = NULL_ID;
-			return FALSE;						// 타겟이 거시기 하면 걍리턴.
+			return FALSE;						// If something is wrong with the target, just return.
 		}
 	} 
-	else if( m_vTarget.x && m_vTarget.y && m_vTarget.z )		// 공격 좌표로 설정되어 있을때.
+	else if( m_vTarget.x && m_vTarget.y && m_vTarget.z )		// When set to attack coordinates.
 	{
 		vTarget = m_vTarget;
 	} 
 	else
 	{
-		return FALSE;						// 타겟이 거시기 하면 걍리턴.
+		return FALSE;						// If something is wrong with the target, just return.
 	}
 
 	D3DXVECTOR3 vDist = vTarget - pMover->GetPos();
-	fDistSq = D3DXVec3LengthSq( &vDist );		// 목표지점까지는 거리.
-	m_fAttackRange = fRadius;					// 얼마나 근접해야하는가? 디폴트로 반지름 길이.
+	fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
+	m_fAttackRange = fRadius;					// How close must it get? Defaults to the radius length.
 
-	if( fDistSq < fRadiusSq * 4.0f )			// 근거리면.
+	if( fDistSq < fRadiusSq * 4.0f )			// If melee.
 	{
-		DWORD dwNum = xRandom( 100 );			// 0 ~ 99까지으 난수.
+		DWORD dwNum = xRandom( 100 );			// Random number from 0 to 99.
 		
 		if( dwNum < 85 )
 		{
 			if( xRandom( 2 ) )
-				m_nAttackType = CAT_NORMAL;		// 앞발로 밟기.
+				m_nAttackType = CAT_NORMAL;		// Stomp with front foot.
 			else
 				m_nAttackType = CAT_NORMAL2;
 
-			m_fAttackRange = 5.0f;				// 딱붙어서 밟아야 한다.	??
+			m_fAttackRange = 5.0f;				// Must stick close to stomp.  ??
 		}
 		else
 		{
-			m_nAttackType = CAT_QUAKEDOUBLE;	// 두손으로 내려치기 - 스턴
+			m_nAttackType = CAT_QUAKEDOUBLE;	// Strike down with both hands - stun
 		}
 	} 
-	else if( fDistSq < fRadiusSq * 6.0f )		// 반지름의 x배 이하는 쏘기.
+	else if( fDistSq < fRadiusSq * 6.0f )		// Fire at x times the radius or less.
 	{								
-		DWORD dwNum = xRandom( 100 );			// 0 ~ 99까지으 난수.
-		// 반지름 3배거리 이상이면 원거리.
+		DWORD dwNum = xRandom( 100 );			// Random number from 0 to 99.
+		// If farther than 3 times the radius, ranged.
 		if( dwNum < 60 )
 		{						
-			m_nAttackType = CAT_QUAKE_ONE;		// 하늘에서 돌 떨어뜨리기
-			m_fAttackRange = 15.0f;				// xx미터 까지 접근하자.  ??
+			m_nAttackType = CAT_QUAKE_ONE;		// Drop rocks from the sky
+			m_fAttackRange = 15.0f;				// Approach to xx meters.  ??
 		}
 		else
 		{
@@ -606,7 +606,7 @@ BOOL CAIMonster2::Search()
 	} 
 	else
 	{
-		m_nAttackType = CAT_NORMAL;		// 앞발로 밟기.
+		m_nAttackType = CAT_NORMAL;		// Stomp with front foot.
 		m_fAttackRange = fRadius;		//10.0f;
 	}
 
@@ -622,7 +622,7 @@ BOOL CAIMonster2::BeginAttack()
 	DWORD		dwItemID = 0;
 	MoverProp	*pProp = pMover->GetProp();
 
-	// 추격하여 도착하면 선택되었던 공격방식을 적용시킨다.
+	// After chasing and arriving, apply the selected attack method.
 	switch( m_nAttackType )
 	{
 	case CAT_NORMAL:		dwMsg = OBJMSG_ATK1;	dwItemID = pProp->dwAtk1;	break;
@@ -649,8 +649,8 @@ BOOL CAIMonster2::BeginAttack()
 	if( nResult )
 	{
 		CMover *pTarget = prj.GetMover( m_idTarget );			
-		// 이벤트 메세지
-		// 보스몬스터가 유저에게 말을 한다.
+		// Event message
+		// Boss monster speaks to the user.
 		switch( m_nAttackType )
 		{
 		case CAT_QUAKEDOUBLE:

@@ -153,7 +153,7 @@ BOOL CPlayerMng::RegisterPlayerInfo( CPlayer* pPlayer )
 	g_GuildMng.AddConnection( pPlayer );
 
 	std::vector< u_long > vecIdFriend;
-	// 여기 루틴은 나를 등록한 사람에게 내가 들어왔다는 메세지를 날려주는 것임
+	// This routine sends a message to the people who registered me that I have logged in
 	pPlayer->Lock();
 	
 	for( std::map<u_long, Friend>::iterator i = pPlayer->m_RTMessenger.begin(); i != pPlayer->m_RTMessenger.end(); ++i )
@@ -177,13 +177,13 @@ BOOL CPlayerMng::RegisterPlayerInfo( CPlayer* pPlayer )
 	return TRUE;
 }
 
-// bNotify - CACHE서버에게 플레이러 제거를 알릴 것인가?
+// bNotify - Should the CACHE server be notified of the player removal?
 void CPlayerMng::RemovePlayer( CPlayer* pPlayer, BOOL bNotify )
 {
-	UnregisterPlayerInfo( pPlayer, bNotify );				// m_players에서 제거 
+	UnregisterPlayerInfo( pPlayer, bNotify );				// Remove from m_players 
 
 	m_ulong2.erase( pPlayer->uKey );
-	g_dpCoreSrvr.SendRemoveUser( pPlayer->m_dwSerial );		// 월드 서버에서도 제거하게 한다.
+	g_dpCoreSrvr.SendRemoveUser( pPlayer->m_dwSerial );		// Have the world server remove it as well.
 
 	m_set.erase( pPlayer->uKey );				
 	SAFE_DELETE( pPlayer );

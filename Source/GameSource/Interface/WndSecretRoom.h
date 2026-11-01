@@ -1,5 +1,5 @@
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 
 #ifndef __WNDGUILDSECRETROOM__H
 #define __WNDGUILDSECRETROOM__H
@@ -11,10 +11,10 @@
 class CWndSecretRoomSelection : public CWndNeuz
 {
 protected:	
-	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // 정렬된 길드원 리스트
+	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // Sorted guild member list
 
-	std::vector<u_long>					m_vecGuildList   ;   // 길드원 리스트
-	std::vector<u_long>					m_vecSelectPlayer;   // 참가자 리스트
+	std::vector<u_long>					m_vecGuildList   ;   // Guild member list
+	std::vector<u_long>					m_vecSelectPlayer;   // Participant list
 	
 public: 
 	void Reset();

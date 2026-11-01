@@ -81,7 +81,7 @@ CGuildVote::~CGuildVote()
 {
 }
 
-// VOTE_INSERTED_INFO 구조체를 이용해서 초기화하기 
+// Initialize using the VOTE_INSERTED_INFO struct
 void CGuildVote::Init( const VOTE_INSERTED_INFO& info, bool bCompleted, BYTE* cbCounts )
 {
 	m_idVote = info.idVote;						
@@ -98,7 +98,7 @@ void CGuildVote::Init( const VOTE_INSERTED_INFO& info, bool bCompleted, BYTE* cb
 	}
 }
 
-// 투표하기 
+// Vote
 void CGuildVote::Cast( BYTE cbSelect )
 {
 	FLASSERT( cbSelect < MAX_VOTE_SELECT );
@@ -155,7 +155,7 @@ CGuildTable::~CGuildTable()
 {
 }
 
-// ar에 읽기, 쓰기 - database서버에서 core서버에 socket을 통해서 보내기 위해서 
+// Read/write to ar - to send from the database server to the core server through a socket
 void CGuildTable::Serialize( CAr & ar )
 {
 	if( ar.IsStoring() )
@@ -180,7 +180,7 @@ void CGuildTable::Serialize( CAr & ar )
 	}
 }
 
-// 스크립트 파일에서 읽기 
+// Read from script file
 BOOL CGuildTable::ReadBlock( CScript & script )
 {
 	script.GetToken(); // { 
@@ -201,7 +201,7 @@ BOOL CGuildTable::ReadBlock( CScript & script )
 	return TRUE;
 }
 
-// 레벨업에 필요한 PXP공헌횟수  
+// Number of PXP contributions needed to level up
 DWORD CGuildTable::GetPxpCount(int nLevel) const
 {
 	FLASSERT( 1 <= nLevel && nLevel <= m_nCount );
@@ -213,7 +213,7 @@ DWORD CGuildTable::GetPxpCount(int nLevel) const
 	return NULL_ID;
 }
 
-// 레벨업에 필요한 페냐 
+// Penya needed to level up
 DWORD CGuildTable::GetPenya(int nLevel) const 
 {
 	FLASSERT( 1 <= nLevel && nLevel <= m_nCount );
@@ -225,7 +225,7 @@ DWORD CGuildTable::GetPenya(int nLevel) const
 	return NULL_ID;
 }
 
-// 최대인원수 
+// Max number of members
 WORD CGuildTable::GetMaxMemeber( int nLevel) const
 {
 	FLASSERT( 1 <= nLevel && nLevel <= m_nCount );
@@ -403,9 +403,9 @@ void CGuild::Serialize( CAr & ar, BOOL bDesc )
 		{
 			ar.Write( m_adwPower, sizeof(m_adwPower) );
 			ar.Write( m_adwPenya, sizeof(m_adwPenya) );
-			ar.WriteString( m_szNotice );	// 공지사항 
-			ar << m_dwContributionPxp;		// 공헌된 PXP
-			ar << m_nLevel;					// 레벨 
+			ar.WriteString( m_szNotice );	// Notice
+			ar << m_dwContributionPxp;		// Contributed PXP
+			ar << m_nLevel;					// Level
 			ar << m_idEnemyGuild;
 			ar << (short)GetSize();
 			for( std::map<u_long, CGuildMember*>::iterator i = m_mapPMember.begin(); i != m_mapPMember.end(); ++i )
@@ -432,9 +432,9 @@ void CGuild::Serialize( CAr & ar, BOOL bDesc )
 		{
 			ar.Read( m_adwPower, sizeof(m_adwPower) );
 			ar.Read( m_adwPenya, sizeof(m_adwPenya) );
-			ar.ReadString( m_szNotice, _countof( m_szNotice ) );	// 공지사항 
-			ar >> m_dwContributionPxp;		// 공헌된 PXP
-			ar >> m_nLevel;					// 레벨 
+			ar.ReadString( m_szNotice, _countof( m_szNotice ) );	// Notice
+			ar >> m_dwContributionPxp;		// Contributed PXP
+			ar >> m_nLevel;					// Level
 			ar >> m_idEnemyGuild;
 
 			short i, nSize	= 0;
@@ -503,7 +503,7 @@ int	CGuild::GetMaxMemberSize( void )
 
 BOOL CGuild::SetLogo( DWORD dwLogo )
 {
-	if( m_dwLogo )		// 로고는 한번만 setting가능 
+	if( m_dwLogo )		// Logo can be set only once
 		return FALSE;
 
 	m_dwLogo = dwLogo;
@@ -517,7 +517,7 @@ void CGuild::SetContribution( CONTRIBUTION_CHANGED_INFO& info )
 	m_dwContributionPxp	= info.dwGuildPxpCount;
 
 	CGuildMember* pMember = GetMember( info.idPlayer );
-	if( pMember == NULL )	// 멤버 탈퇴?
+	if( pMember == NULL )	// Member withdrawal?
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild[%d] idPlayer[%d] not found" ), m_idGuild, info.idPlayer );
 		return;
@@ -529,7 +529,7 @@ void CGuild::SetContribution( CONTRIBUTION_CHANGED_INFO& info )
 void CGuild::DecrementMemberContribution( u_long idPlayer, DWORD dwPenya, DWORD dwPxpCount )
 {
 	CGuildMember* pMember = GetMember( idPlayer );
-	if( pMember == NULL )	// 멤버 탈퇴?
+	if( pMember == NULL )	// Member withdrawal?
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild[%d] idPlayer[%d] not found" ), m_idGuild, idPlayer );
 		return;
@@ -538,10 +538,10 @@ void CGuild::DecrementMemberContribution( u_long idPlayer, DWORD dwPenya, DWORD 
 	pMember->m_nGiveGold -= (int)dwPenya;
 }
 
-//공헌가능한가?
+//Can contribute?
 CONTRIBUTION_RESULT CGuild::CanContribute( DWORD dwPxp, DWORD dwPenya, u_long idPlayer )
 {
-	if( dwPxp > 0 && m_nLevel >= CGuildTable::GetInstance().GetMaxLevel() )  // pxp만 최대레벨에서 체크 
+	if( dwPxp > 0 && m_nLevel >= CGuildTable::GetInstance().GetMaxLevel() )  // Check pxp only at max level
 		return CONTRIBUTION_FAIL_MAXLEVEL;
 
 	if( m_dwContributionPxp + dwPxp < m_dwContributionPxp )  
@@ -566,7 +566,7 @@ CONTRIBUTION_RESULT CGuild::CanContribute( DWORD dwPxp, DWORD dwPenya, u_long id
 	return CONTRIBUTION_OK;
 }
 
-// 공헌하기 (CORE서버만 사용한다.)
+// Contribute (used only by the CORE server.)
 BOOL CGuild::AddContribution( DWORD dwPxp, DWORD dwPenya, u_long idPlayer )
 {
 	if( CanContribute( dwPxp, dwPenya, idPlayer) != CONTRIBUTION_OK )
@@ -600,7 +600,7 @@ void CGuild::SetNotice( const char* szNotice )
 	FLStrncpy(m_szNotice, _countof( m_szNotice ), szNotice, MAX_BYTE_NOTICE);
 }
 
-// 투표삽입 
+// Insert vote
 void CGuild::AddVote( const VOTE_INSERTED_INFO& info, bool bCompleted, BYTE* cbCounts )
 {
 	if( m_votes.size() >= MAX_VOTE_ENTRY )
@@ -614,7 +614,7 @@ void CGuild::AddVote( const VOTE_INSERTED_INFO& info, bool bCompleted, BYTE* cbC
 	m_votes.push_back( pVote );
 }
 
-// 투표 찾기 
+// Find vote
 CGuildVote* CGuild::FindVote( u_long idVote )
 {
 	std::list <CGuildVote*>::iterator it = m_votes.begin();
@@ -626,7 +626,7 @@ CGuildVote* CGuild::FindVote( u_long idVote )
 	return NULL;
 }
 
-// idVote투표의 데이타를 변경하기 
+// Change the data of the idVote vote
 bool CGuild::ModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra )
 {
 	CGuildVote* pVote = FindVote( idVote );
@@ -805,7 +805,7 @@ void CGuildMng::Serialize( CAr & ar, BOOL bDesc )
 		for( std::map<u_long, CGuild*>::iterator i = m_mapPGuild.begin(); i != m_mapPGuild.end(); ++i )
 			( i->second )->Serialize( ar, bDesc );
 		
-		// 길드랭크 정보 로드
+		// Load guild rank info
 		CGuildRank::Instance()->Serialize( ar );
 	}
 	else
@@ -834,7 +834,7 @@ void CGuildMng::Serialize( CAr & ar, BOOL bDesc )
 			}
 		}
 
-		// 길드랭크 정보  쓰기
+		// Write guild rank info
 		CGuildRank::Instance()->Serialize( ar );
 	}
 }
@@ -847,16 +847,16 @@ void CGuildMng::AddConnection( CPlayer* pPlayer )
 	CGuild* pGuild	= GetGuild( pPlayer->m_idGuild );
 	if( !pGuild || !pGuild->IsMember( pPlayer->uKey ) )
 	{
-		// 길드에 추가 되어 있지 않다
+		// Not added to a guild
 		pPlayer->m_idGuild	= 0;
 	}
 	else
 	{
 		if( pGuild->GetSize() > MAX_GM_SIZE )
 			return;
-		// 길드에 추가 되어 있음
-		// 내가 들어왔으므로 길드원들에게 로그인 상태와 나의 멀티번호를 주어야 한다
-		// 나에게는 길드원들의 로그인 상태와 멀티번호를 주어야 한다.
+		// Added to a guild
+		// Since I have joined, I must give the guild members my login state and my multi number
+		// I must be given the guild members' login state and multi numbers.
 		int nMaxLogin = 0;
 		u_long uLoginPlayerId[MAX_GM_SIZE];
 		u_long uLoginGuildMulti[MAX_GM_SIZE];
@@ -888,7 +888,7 @@ void CGuildMng::RemoveConnection( CPlayer* pPlayer )
 	CGuild* pGuild	= GetGuild( pPlayer->m_idGuild );
 	if( pGuild )
 	{
-		// 내가 나가므로 길드원들에게 로그아웃 상태
+		// Since I am leaving, logout state to the guild members
 		CGuildMember* pMember;
 		CPlayer* pSendPlayer;
 		for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
@@ -898,7 +898,7 @@ void CGuildMng::RemoveConnection( CPlayer* pPlayer )
 			if( pMember->m_idPlayer != pPlayer->uKey )
 			{
 				pSendPlayer	= g_PlayerMng.GetPlayer( pMember->m_idPlayer );
-				// 클라들에게 통보
+				// Notify clients
 				if( pSendPlayer )
 					g_DPCacheSrvr.SendGuildMemberLogin( pSendPlayer, 0, pPlayer->uKey, 100 );
 			}
@@ -1034,7 +1034,7 @@ void CGuild::Replace( DWORD dwWorldId, D3DXVECTOR3 & vPos, BOOL bMasterAround )
 			if( pMaster && !pMaster->IsNearPC( pUser/*->GetId()*/ ) )
 				continue;
 
-			if( GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL ) // 클락워크 퀘스트면 비행 해제
+			if( GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL ) // If it is a Clockworks quest, release flying
 				pUser->UnequipRide();
 			pUser->REPLACE( g_uIdofMulti, dwWorldId, vPos, REPLACE_NORMAL, nTempLayer );
 		}

@@ -25,9 +25,9 @@ namespace WndInventoryItem
 
 	typedef struct stItemInfo
 	{
-		DWORD			dwOrgArrayIndex;	// 원래의 아이템 배열에서의 인덱스
-		FLItemElem*		pItemElem;			// 아이템 포인터
-		CRect			rtDrawItemSpace;	// 인벤토리에 그려지는 사각형 공간 정보
+		DWORD			dwOrgArrayIndex;	// Index in the original item array
+		FLItemElem*		pItemElem;			// Item pointer
+		CRect			rtDrawItemSpace;	// Rectangle space info drawn in the inventory
 
 		stItemInfo()
 		:	dwOrgArrayIndex( NULL_ID )
@@ -41,7 +41,7 @@ namespace WndInventoryItem
 using namespace WndInventoryItem;
 
 //---------------------------------------------------------------------------------------------
-// 인벤토리 아이템 윈도우 
+// Inventory item window
 //---------------------------------------------------------------------------------------------
 class CWndInventoryItem		:	public CWndNeuz
 {

@@ -15,7 +15,7 @@ public:
 	FLEventArena( const FLEventArenaSpec* pSpec, FLEventArenaTeamManager* pTeamManager );
 	~FLEventArena();
 
-	// 시스템 동작
+	// System operation
 	void	OnJoinHook( FLWSUser* pUser, DWORD* pWorldID, int* pLayer )	const;
 
 	void	OnLogin( FLWSUser* pUser );
@@ -29,9 +29,9 @@ public:
 	bool	IsEnemy( CMover* pSrc, CMover* pTarget )	const;
 	bool	IsPlaying()	const;
 
-	// 패킷 핸들링
+	// Packet handling
 	void	SendTeamChat( FLWSUser* pPlayer, const TCHAR* pszChat );
-	void	AcceptCallPlayer( FLWSUser* pPlayer );	// 선수의 대기지역 진입
+	void	AcceptCallPlayer( FLWSUser* pPlayer );	// Player enters the waiting area
 
 	void	StartManage( FLWSUser* pManager );
 	void	StopManage( FLWSUser* pManager, const TCHAR* szWhere );

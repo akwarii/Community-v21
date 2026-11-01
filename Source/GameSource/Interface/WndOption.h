@@ -1,7 +1,7 @@
 
 #pragma once
 
-#include "WndOptionGame.h"	 // 게임 옵션
+#include "WndOptionGame.h"	 // Game options
 
 class CWndOption : public CWndNeuz 
 { 
@@ -64,7 +64,7 @@ public:
 	CWndOptVideo(); 
 	~CWndOptVideo(); 
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	int				 m_nStep[5];
 	int				 m_nBrightTable[11];
 
@@ -91,7 +91,7 @@ public:
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
 	
-	//gmpbigsun(20101208) : 디폴트 기능 추가
+	//gmpbigsun(20101208) : Added default feature
 	void UpdateData( );
 }; 
 
@@ -133,7 +133,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 ( 설정 윈도우 )
+// Menu ( settings window )
 //---------------------------------------------------------------------------------------------
 class CWndTotalOption : public CWndNeuz
 {

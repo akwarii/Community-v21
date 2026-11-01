@@ -78,9 +78,9 @@ LPMODELELEM CModelMng::GetModelElem( DWORD dwType, DWORD dwIndex )
 	LPMODELELEM pElem = m_aaModelElem[ dwType ].GetAt( dwIndex );
 	if( pElem == NULL )
 	{
-		if( dwType == OT_ITEM )	// 아이템인 경우, 돈 모델을 사용   
+		if( dwType == OT_ITEM )	// If it is an item, use the money model
 //			return m_aaModelElem[ OT_ITEM ].GetAt( ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-			return m_aaModelElem[ OT_ITEM ].GetAt( ITEM_INDEX( 500, II_ARM_M_VAG_HELMET02 ) );	// 일반 방어구 모양으로 교체
+			return m_aaModelElem[ OT_ITEM ].GetAt( ITEM_INDEX( 500, II_ARM_M_VAG_HELMET02 ) );	// Replace with the normal armor appearance
 		else
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "out of range: type=%d, size=%d, index=%d" ), (int)dwType, m_aaModelElem[ dwType ].GetSize(), (int)dwIndex );
@@ -164,7 +164,7 @@ void CModelMng::MakeMotionName( TCHAR* pszMotionName, size_t cchMotionName, DWOR
 	if( lpModelElem == NULL )
 		FLERROR_LOG( PROGRAM_NAME, _T( "GetModelElem dwType:%d dwIndex:%d, dwMotion:%d" ), dwType, dwIndex, dwMotion );
 
-	// 초과됐을 경우 MTI_STAND(정지상태)로 강제 세팅 
+	// If exceeded, force-set to MTI_STAND (idle state)
 	if( (int)( dwMotion ) >= lpModelElem->m_nMax || dwMotion == NULL_ID )
 	{
 		dwMotion = MTI_STAND;
@@ -180,7 +180,7 @@ void CModelMng::MakeMotionName( TCHAR* pszMotionName, size_t cchMotionName, DWOR
 		FLStrcat( pszMotionName, cchMotionName, "_" );
 	}
 
-	// 공란일 경우 MTI_STAND(정지상태)로 강제 세팅 
+	// If blank, force-set to MTI_STAND (idle state)
 	if( lpszMotion[0] == 0 )
 	{
 		dwMotion = MTI_STAND;
@@ -197,7 +197,7 @@ BOOL CModelMng::LoadMotion( CModel* pModel, DWORD dwType, DWORD dwIndex, DWORD d
 	TCHAR szMotionName[ MAX_PATH ];
 	MakeMotionName( szMotionName, _countof( szMotionName ), dwType, dwIndex, dwMotion );
 
-	((CModelObject*)pModel)->LoadMotion( szMotionName );		// bone animation 읽음
+	((CModelObject*)pModel)->LoadMotion( szMotionName );		// Read bone animation
 	return TRUE;
 }
 CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nIndex, BOOL bParts )
@@ -232,7 +232,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 	switch( nModelType )
 	{
 		case MODELTYPE_SFX: 
-		#ifndef __WORLDSERVER		// 새버전에선 월드에서 sfx를 new하지 않는다.
+		#ifndef __WORLDSERVER		// In the new version, sfx is not newed in the world.
 			pModel = new CSfxModel;		
 			pModel->SetModelType( nModelType );
 			((CSfxModel*)pModel)->SetSfx( lpszFileName );
@@ -294,11 +294,11 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 			pModel->m_pModelElem->m_bUsed = TRUE;
 			//mem_set( szFileName, 0, sizeof(szFileName) );
 			TCHAR szFileName[MAX_PATH]= { 0 };
-			FLStrncpy( szFileName, _countof( szFileName ), lpszFileName, _tcslen( lpszFileName ) - 4 );	// .o3d를 떼고 파일명부분만 카피
+			FLStrncpy( szFileName, _countof( szFileName ), lpszFileName, _tcslen( lpszFileName ) - 4 );	// Strip .o3d and copy only the file name part
 			FLStrcat( szFileName, _countof( szFileName ), _T(".chr") );
 			switch( nType )
 			{
-			case OT_ITEM:	// 아이템일 경우, 외장본(.chr)이 있다면 로딩한다 (예: 날개)
+			case OT_ITEM:	// For items, load the external bone (.chr) if there is one (e.g. wings)
 				{
 					CResFile resFp;
 					BOOL bResult = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );
@@ -306,7 +306,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 						((CModelObject*)pModel)->LoadBone( szFileName );
 					break;
 				}
-			case OT_MOVER:	// 무버일 경우 외장본(.chr)을 로딩한다
+			case OT_MOVER:	// For movers, load the external bone (.chr)
 				{
 					((CModelObject*)pModel)->LoadBone( szFileName );
 					break;
@@ -315,7 +315,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 
 			if( bParts == FALSE )
 			{
-				if( ((CModelObject*)pModel)->LoadModel( lpszFileName ) == SUCCESS )  // skin 읽음
+				if( ((CModelObject*)pModel)->LoadModel( lpszFileName ) == SUCCESS )  // Read skin
 				{
 					((CModelObject*)pModel)->RestoreDeviceObjects();
 				}
@@ -378,7 +378,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 		script.GetToken(); // {
 		script.GetToken(); // object name or }
 		int nBrace = 1;
-		// 여기부터 오브젝트 단위 obj, ctrl, item, sfx, mover
+		// From here, per-object units: obj, ctrl, item, sfx, mover
 		while( nBrace )
 		{
 			ZeroMemory( &modelElem, sizeof( modelElem ) );
@@ -398,10 +398,10 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
 		#endif
 
-			FLStrcpy( szObject, _countof( szObject ), script.token ); // folder 또는 object name
+			FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
 
 			script.SetMark();
-			// 스크립트 실수 검출 루틴 필요. - xuzhu -
+			// Script mistake detection routine needed. - xuzhu -
 			script.GetToken(); // {
 			if( *script.token == '{' )
 			{
@@ -412,7 +412,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 					FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
 			#endif
 
-				FLStrcpy( szObject, _countof( szObject ), script.token ); // folder 또는 object name
+				FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
 				continue;
 			}
 			else
@@ -449,13 +449,13 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 			modelElem.m_bRenderFlag = script.GetNumber();
 
 			script.GetToken(); // object name or { or }
-			// 여기부터 애니메이션 
+			// From here, animation
 			if( *script.token == '{' )
 			{
 				script.SetMark();
 				script.GetToken(); // motion name or }
 				int nMax = 0;
-				// 모션 리스트 카운트 
+				// Motion list count
 				while( *script.token != '}' )
 				{
 					if( _countof(szMotion) <= strlen(script.token) + 1 )
@@ -468,7 +468,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				}
 				nMax++;
 				script.GoMark();
-				// 실제 모션 리스트 세팅 
+				// Set the actual motion list
 				script.GetToken(); // motion name or }
 				modelElem.m_apszMotion = new TCHAR[ nMax * 32 ];
 				modelElem.m_nMax = nMax;
@@ -504,7 +504,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 //////////////////////////////////////////////////////////
 			
 #ifdef __WORLDSERVER
-			if( iType != OT_SFX )	// sfx는 서버에서 skip
+			if( iType != OT_SFX )	// sfx is skipped on the server
 				apModelElem->SetAt( iObject, &modelElem );
 #else
 			apModelElem->SetAt( iObject, &modelElem );

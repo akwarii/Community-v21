@@ -51,7 +51,7 @@ BOOL CMiniGamePairgame::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 				m_nCorrectCount++;
 				m_strCardStream[nPos_1] = m_strCardStream[nPos_2] = 'x';
 				MP.nState = MP_TRUE;
-				if( m_nCorrectCount == 9 )	// 9쌍을 성공하면 완료!!
+				if( m_nCorrectCount == 9 )	// Complete when 9 pairs are matched!!
 				{
 					MP.nState = MP_FINISH;
 					bReturn = TRUE;
@@ -76,7 +76,7 @@ struct PAIR
 string CMiniGamePairgame::MakeGame()
 {
 	std::vector<PAIR> vecTemp;
-	for( char c=1; c<10; c++ )			// 9종류 카드 생성
+	for( char c=1; c<10; c++ )			// Create 9 kinds of cards
 		vecTemp.push_back( PAIR(c) );
 
 	m_strCardStream.clear();

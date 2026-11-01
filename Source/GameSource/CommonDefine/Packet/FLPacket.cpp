@@ -30,7 +30,7 @@ bool	FLPacket::Deserialize( CAr& kAr )
 {
 	FLASSERT( kAr.IsLoading() );
 
-	//Packet Id는 이미 뺐다.
+	//Packet Id has already been removed.
 
 	if( BodyDeserialize( kAr ) == false )
 	{

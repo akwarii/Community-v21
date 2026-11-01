@@ -246,7 +246,7 @@ void CCoupleHelper::PostItem( u_long idPlayer, const COUPLE_ITEM& ci, int nLevel
 	kItemElem.m_nItemNum	= ci.nNum;
 	if( ci.nLife > 0 )
 	{
-		kItemElem.m_dwKeepTime	= ::time_null() + ci.nLife * 60;	// ci.nLife(단위: 분)
+		kItemElem.m_dwKeepTime	= ::time_null() + ci.nLife * 60;	// ci.nLife (unit: minutes)
 	}
 	kItemElem.m_byFlag	= static_cast<BYTE>( ci.nFlags );
 	kItemElem.SetSerialNumber();
@@ -295,11 +295,11 @@ void CCoupleHelper::OnPropose( CAr & ar, DPID dpid )
 			t	= 1;
 	}
 	if( nResult == 0 && m_pMgr->GetCouple( idProposer ) )
-		nResult		= TID_GAME_COUPLE_E06;	// 커플이 아닌 캐릭터만 가능합니다.
+		nResult		= TID_GAME_COUPLE_E06;	// Only possible for characters who are not a couple.
 	if( nResult == 0 && m_pMgr->GetCouple( idTarget ) )
-		nResult		= TID_GAME_COUPLE_E01;	// 대상이 부적합 합니다. 커플이 아닌 이성 캐릭터에게만 가능합니다.
+		nResult		= TID_GAME_COUPLE_E01;	// Invalid target. Only possible for opposite-sex characters who are not a couple.
 	if( nResult == 0 && !SetPropose( idProposer, time( NULL ) + 86400 ) )
-		nResult		= TID_GAME_COUPLE_E10;	// 데이터베이스 오류입니다.
+		nResult		= TID_GAME_COUPLE_E10;	// Database error.
 	CDPTrans::GetInstance()->SendProposeResult( idProposer, idTarget, nResult, t, dpid );
 }
 
@@ -310,11 +310,11 @@ void CCoupleHelper::OnCouple( CAr & ar )
 	ar >> idProposer >> idTarget;
 	FLTRACE_LOG( PROGRAM_NAME, _T( "T: CCoupleHelper.OnCouple: %d, %d" ), idProposer, idTarget );
 	if( m_pMgr->GetCouple( idProposer ) )
-		nResult		= TID_GAME_COUPLE_E06;	// 커플이 아닌 캐릭터만 가능합니다.
+		nResult		= TID_GAME_COUPLE_E06;	// Only possible for characters who are not a couple.
 	if( nResult == 0 && m_pMgr->GetCouple( idTarget ) )
-		nResult		= TID_GAME_COUPLE_E01;	// 대상이 부적합 합니다. 커플이 아닌 이성 캐릭터에게만 가능합니다.
+		nResult		= TID_GAME_COUPLE_E01;	// Invalid target. Only possible for opposite-sex characters who are not a couple.
 	if( nResult == 0 && !m_pController->Couple( idProposer, idTarget ) )
-		nResult		= TID_GAME_COUPLE_E10;	// 데이터베이스 오류입니다.
+		nResult		= TID_GAME_COUPLE_E10;	// Database error.
 	if( nResult == 0 )
 		m_pMgr->Couple( idProposer, idTarget );
 	CDPTrans::GetInstance()->SendCoupleResult( idProposer, idTarget, nResult );
@@ -332,7 +332,7 @@ void CCoupleHelper::OnDecouple( CAr & ar )
 	if( !pCouple )
 		nResult		= TID_GAME_COUPLE_E05;
 	if( nResult == 0 && !m_pController->Decouple( idPlayer ) )
-		nResult		= TID_GAME_COUPLE_E10;	// 데이터베이스 오류입니다.
+		nResult		= TID_GAME_COUPLE_E10;	// Database error.
 	if( nResult == 0 && !m_pMgr->Decouple( idPlayer ) )
 		nResult		= TID_GAME_COUPLE_E11;
 	CDPTrans::GetInstance()->SendDecoupleResult( idPlayer, nResult );

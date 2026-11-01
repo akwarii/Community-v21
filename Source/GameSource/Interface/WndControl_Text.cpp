@@ -6,7 +6,7 @@
 #include "ClipBoard.h"
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndText::CWndText()
 :	m_string( _T("") )
@@ -37,7 +37,7 @@ CWndText::CWndText()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndText::~CWndText()
 {
@@ -45,7 +45,7 @@ CWndText::~CWndText()
 
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT 
 }
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT 
 
 
 //---------------------------------------------------------------------------------------------
-// On Initialize Update ( 초기화 )
+// On Initialize Update ( initialize )
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ void CWndText::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// Reset String ( 문자열 리셋 )
+// Reset String
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -119,7 +119,7 @@ void CWndText::ResetString()
 
 
 //---------------------------------------------------------------------------------------------
-// Update Scroll Bar ( 스크롤 바 갱신 )
+// Update Scroll Bar
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -146,7 +146,7 @@ void CWndText::UpdateScrollBar()
 
 
 //---------------------------------------------------------------------------------------------
-// Insert ( 삽입 )
+// Insert
 // param	: nIndex, pstr
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ void CWndText::Insert( int nIndex, LPCTSTR pstr )
 
 
 //---------------------------------------------------------------------------------------------
-// Delete ( 삭제 )
+// Delete
 // param	: nIndex, nLen
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -182,7 +182,7 @@ void CWndText::Delete( int nIndex, int nLen )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String
 // param	: pszString
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -206,7 +206,7 @@ void CWndText::SetString( LPCTSTR pszString )
 
 
 //---------------------------------------------------------------------------------------------
-// Set String ( 문자열 설정 )
+// Set String
 // param	: pszString, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -230,7 +230,7 @@ void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String
 // param	: pszString
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -249,7 +249,7 @@ void CWndText::AddString( LPCTSTR pszString )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String
 // param	: pszString, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -268,7 +268,7 @@ void CWndText::AddString(LPCTSTR pszString, DWORD dwColor )
 
 
 //---------------------------------------------------------------------------------------------
-// Add String ( 문자열 추가 )
+// Add String
 // param	: pszString, dwColor, dwPStyle
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -412,7 +412,7 @@ void CWndText::OnDraw( C2DRender* p2DRender )
 					p2DRender->RenderLine( CPoint( dwBegin, y * dwMaxHeight + size.cy ), CPoint( dwBegin + size.cx, y * dwMaxHeight + size.cy ), dwColor );
 				
 
-				// 문장 내에서 캐럿과 위치가 같다면 출력 위치다.
+				// If the position within the sentence equals the caret, it is the output position.
 				if(dwCurOffset == m_dwOffset)
 				{
 					FLStrcpy( m_szCaret, _countof( m_szCaret ), strHan );
@@ -537,7 +537,7 @@ CPoint CWndText::OffsetToPoint( DWORD dwSetOffset, TCHAR* pszStr, size_t cchStr 
 
 			dwCurOffset = dwOffset + (iter-begin);
 
-			// 문장 내에서 캐럿과 위치가 같다면 출력 위치다.
+			// If the position within the sentence equals the caret, it is the output position.
 			if( dwCurOffset == dwSetOffset )
 			{
 				if( pszStr )
@@ -548,7 +548,7 @@ CPoint CWndText::OffsetToPoint( DWORD dwSetOffset, TCHAR* pszStr, size_t cchStr 
 			iter = next;
 		}
 
-		// 캐럿이 문장 내에 있지 않고 문장의 끝에 새로운 입력을 기다려야하는 위치이다.
+		// The caret is not inside the sentence; it is the position at the end of the sentence, waiting for new input.
 		if( dwSetOffset == m_string.GetLength() )
 		{
 			if( !m_dwOffset || m_string.GetAt( m_dwOffset - 1 ) != '\n' )
@@ -611,8 +611,8 @@ LONG CWndText::GetOffset(CPoint point)
 
 		if( (int)( dwBegin+size.cx ) > pt.x)
 		{
-			//gmpbigsun( 20100818 ) : pt.x가 음수가 되다면 마우스가 보다 앞에있음에도 불구하고 next-begin으로 계산되어진다.
-			// 절대값으로 바꺼서 계산해야만 올바른 결과가 도출된다.
+			//gmpbigsun( 20100818 ) : If pt.x is negative, it is calculated as next-begin even though the mouse is actually further ahead.
+			// It must be converted to an absolute value to get the correct result.
 			 int absX = abs( pt.x );
 			//if(pt.x-dwBegin < (dwBegin+size.cx)-pt.x)
 			if(absX-dwBegin < (dwBegin+size.cx)-absX)		//#9849

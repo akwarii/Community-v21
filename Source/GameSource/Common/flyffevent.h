@@ -8,9 +8,9 @@ enum
 	EVE_0401A, EVE_18, ENABLE_GUILD_INVENTORY,
 	EVE_GUILDWAR,
 	EVE_SCHOOL, EVE_SCHOOL_BATTLE,
-	EVE_NOFLYMONSTER, // 비행 몬스터 제거 
-	EVE_NODARKON, // 다콘 제거 
-	EVE_NOGUILD, // 길드 제거 
+	EVE_NOFLYMONSTER, // Remove flying monsters
+	EVE_NODARKON, // Remove Dakon
+	EVE_NOGUILD, // Remove guild
 	EVE_WORMON,
 	EVE_RESPAWN,
 	EVE_PK,
@@ -23,11 +23,11 @@ enum
 	EVE_EVENT0127,
 	EVE_EVENT0214,
 	EVE_RECOMMEND,				//sun: 10, __S_RECOMMEND_EVE
-	EVE_GUILDCOMBAT1TO1,		//sun: 11, 일대일 길드 대전
+	EVE_GUILDCOMBAT1TO1,		//sun: 11, One-on-one guild war
 
 	EVE_ARENA, 
 
-	EVE_SECRETROOM,	// 12차 비밀의 방
+	EVE_SECRETROOM,	// 12th Secret Room
 	EVE_RAINBOWRACE,
 };
 

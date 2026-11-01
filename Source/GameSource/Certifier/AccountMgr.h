@@ -12,9 +12,9 @@
 #include "FLDBOverlappedPlus.h"
 
 enum ACCOUNT_CHECK {
-	CHECK_OK,				// 틀린 적이 없거나, 처음 
-	CHECK_1TIMES_ERROR,		// 1회 틀림
-	CHECK_3TIMES_ERROR,		// 3회 틀림 
+	CHECK_OK,				// Never wrong, or first time 
+	CHECK_1TIMES_ERROR,		// Wrong once
+	CHECK_3TIMES_ERROR,		// Wrong 3 times 
 };
 
 struct ACCOUNT_CACHE 
@@ -34,17 +34,17 @@ struct ACCOUNT_CACHE
 };
 
 //////////////////////////////////////////////////////////////////////////
-// 특정 횟수 이상 비밀번호 오류를 관리하는 클래스
-// 클라이언트의 공인 IP만 기준으로 하기 때문에 미묘한 오류가 있다.
-// 만일 공유기 내에 존재하는 여러개의 클라이언트들이 비밀번호 오류를 낸다면,
-// 같은 공인 IP이므로 오류 횟수 값을 공유한다.
-// (물론 Account명으로 DB스레드를 분리하므로 같은 스레드에서 실행되어야 한다는 조건이 있다.)
-// 오류 검출이 각 Account별인지 각 머신별인지 정확히 명시되어야 정확한 로직을 구성할 수 있을 것 같다.
+// Class that manages password errors above a certain count
+// Since it is based only on the client's public IP, there is a subtle error.
+// If multiple clients behind a router make password errors,
+// they share the error count since they have the same public IP.
+// (Of course, DB threads are split by Account name, so there is a condition that they must run on the same thread.)
+// Whether error detection is per Account or per machine must be specified exactly to build correct logic.
 class CAccountMgr
 {
 public:
 
-	std::list< ACCOUNT_CACHE* >	m_cache;		// LRU로 유지되는 캐쉬 정보 
+	std::list< ACCOUNT_CACHE* >	m_cache;		// Cache info maintained as LRU 
 
 public:
 

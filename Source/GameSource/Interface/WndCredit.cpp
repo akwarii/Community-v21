@@ -291,9 +291,9 @@ void CWndCredit::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 모래시계로 커서 변경
+	// Change cursor to hourglass
 	SetMouseCursor( CUR_DELAY );
-	// 여기에 코딩하세요
+	// Code here
 	{
 		CResFile file; 
 
@@ -324,7 +324,7 @@ void CWndCredit::OnInitialUpdate()
 					*temp++ = *prog++;
 				if( *prog == '\r')
 					prog++; // skim comma
-				// white space를 스킵
+				// Skip white space
 				if( temp != szString )
 				{
 					temp--;
@@ -373,7 +373,7 @@ void CWndCredit::OnInitialUpdate()
 
 	//m_pFont->RestoreDeviceObjects();//>InvalidateDeviceObjects();
 	//m_mapFont.SetAt( _T( "Arial Black9"), pFont );
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -402,14 +402,14 @@ void CWndCredit::LoadScreenShot()
 	//string.Format( "shotCredit%02d.dds", xRandom( 18 ) );
 	//m_texScreenShot.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, string ), 0xffff00ff );
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CREDIT, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -459,7 +459,7 @@ void CWndCredit::SetWndRect( CRect rectWnd, BOOL bOnSize )
 }
 
 /****************************************************
-  WndId : APP_ABOUT - 프리프에 관해서
+  WndId : APP_ABOUT - About Flyff
 ****************************************************/
 
 CWndAbout::CWndAbout() 
@@ -484,7 +484,7 @@ void CWndAbout::OnInitialUpdate()
 	CString strName = "WndAboutFlyff.tga";//lpWndApplet->strTexture;
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	if( lpWndApplet )
 	{
@@ -492,17 +492,17 @@ void CWndAbout::OnInitialUpdate()
 	}
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndAbout::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ABOUT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndAbout::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 

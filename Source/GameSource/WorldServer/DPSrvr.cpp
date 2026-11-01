@@ -74,10 +74,10 @@ extern	CGuildCombat		g_GuildCombatMng;
 CCommonCtrl* CreateExpBox( FLWSUser* pUser );
 CDPSrvr		g_DPSrvr;
 
-// dwGold과 nPlus을 더 할 수 있는가?
+// Can dwGold and nPlus be added?
 BOOL CanAdd( DWORD dwGold, int nPlus )
 {
-	if( nPlus <= 0 )		// 더하려는 값이 0이하이면 넌센스 
+	if( nPlus <= 0 )		// If the value to add is 0 or less, it is nonsense
 	{
 		return FALSE;
 	}
@@ -182,7 +182,7 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_RANGE_ATTACK, OnRangeAttack );
 	ON_MSG( PACKETTYPE_SFX_HIT, OnSfxHit );
 	ON_MSG( PACKETTYPE_USESKILL, OnUseSkill );
-	ON_MSG( PACKETTYPE_SETTARGET, OnSetTarget );	// Core에 보내야 하는지 확인해 줄것.
+	ON_MSG( PACKETTYPE_SETTARGET, OnSetTarget );	// Check whether it needs to be sent to Core.
 	ON_MSG( PACKETTYPE_TELESKILL, OnTeleSkill );	
 	ON_MSG( PACKETTYPE_SKILLTASKBAR, OnSkillTaskBar );
 	ON_MSG( PACKETTYPE_ADDAPPLETTASKBAR, OnAddAppletTaskBar );
@@ -212,9 +212,9 @@ CDPSrvr::CDPSrvr()
 
 	ON_MSG( PACKETTYPE_GUILD_INVITE, OnGuildInvite );
 	ON_MSG( PACKETTYPE_IGNORE_GUILD_INVITE, OnIgnoreGuildInvite );
-	ON_MSG( PACKETTYPE_NW_GUILDLOGO, OnGuildLogo );			// 로고 변경 
-	ON_MSG( PACKETTYPE_NW_GUILDCONTRIBUTION, OnGuildContribution );		// 공헌도 
-	ON_MSG( PACKETTYPE_NW_GUILDNOTICE, OnGuildNotice );		// 공지사항  
+	ON_MSG( PACKETTYPE_NW_GUILDLOGO, OnGuildLogo );			// Logo change
+	ON_MSG( PACKETTYPE_NW_GUILDCONTRIBUTION, OnGuildContribution );		// Contribution
+	ON_MSG( PACKETTYPE_NW_GUILDNOTICE, OnGuildNotice );		// Notice
 	ON_MSG( PACKETTYPE_REQUEST_GUILD_RANKING, OnRequestGuildRank );
 	ON_MSG( PACKETTYPE_PVENDOR_OPEN, OnPVendorOpen );
 	ON_MSG( PACKETTYPE_PVENDOR_CLOSE, OnPVendorClose );
@@ -369,7 +369,7 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_ELECTION_INC_VOTE, OnElectionIncVote );
 	ON_MSG( PACKETTYPE_L_EVENT_CREATE, OnLEventCreate );
 	ON_MSG( PACKETTYPE_LORD_SKILL_USE, OnLordSkillUse );
-	// 알변환 핸들러
+	// Egg conversion handler
 	ON_MSG( PACKETTYPE_TRANSFORM_ITEM, OnTransformItem );
 
 	ON_MSG( PACKETTYPE_TAX_SET_TAXRATE, OnSetTaxRate );
@@ -426,9 +426,9 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_CAMPUS_REMOVE_MEMBER, OnRemoveCampusMember );
 
 
-	//	mulcom	BEGIN100405	각성 보호의 두루마리
+	//  mulcom  BEGIN100405  Scroll of Awakening Protection
 	ON_MSG( PACKETTYPE_ITEM_SELECT_AWAKENING_VALUE, OnItemSelectAwakeningValue );
-	//	mulcom	END100405	각성 보호의 두루마리
+	//  mulcom  END100405  Scroll of Awakening Protection
 
 #ifdef __GUILD_HOUSE_MIDDLE
 	ON_MSG( PACKETTYPE_GUILDHOUSE_TENDER_MAINWND, OnReqGuildHouseTenderMainWnd );
@@ -473,14 +473,14 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_RESET_BIND, OnReqResetBind );
 	//////////////////////////////////////////////////////////////////////////
 
-	// 협동 기부
+	// Cooperative donation
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_INFO_REQ, OnCooperativeContributions_GetInfoReq );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, OnCooperativeContributions_ContributeReq );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_REQ, OnCooperativeContributions_GetRanking );
 
 	//	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_REQ, OnCooperativeContributions_ContributeItemReq );
 	//	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_REQ, OnCooperativeContributions_ContributeGoldReq );
-	// 협동 기부
+	// Cooperative donation
 
 	ON_MSG( PACKETTYPE_COLOSSEUM_ENTER_REQ, OnColosseum_Enter );
 	ON_MSG( PACKETTYPE_COLOSSEUM_LEAVE_NOTI, OnColosseum_Leave );
@@ -488,8 +488,8 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_COLOSSEUM_AUTO_INVITE_ACK, OnColosseum_InviteAck );
 	ON_MSG( PACKETTYPE_COLOSSEUM_FORCE_START, OnColosseum_ForceStart );
 
-	ON_MSG( PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_RegistAdditionalRealMonsterRateItem );	//CS 리얼 몬스터 출연 확률 올려주는 아이템 등록
-	ON_MSG( PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_UnRegistAdditionalRealMonsterRateItem );	//CS 리얼 몬스터 출연 확률 올려주는 아이템 등록해제
+	ON_MSG( PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_RegistAdditionalRealMonsterRateItem );	//CS Register item that raises the appearance probability of real monsters
+	ON_MSG( PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_UnRegistAdditionalRealMonsterRateItem );	//CS Unregister item that raises the appearance probability of real monsters
 	ON_MSG( PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, OnColosseum_RankingInfo );		
 
 	//////////////////////////////////////////////////////////////////////////
@@ -521,26 +521,26 @@ CDPSrvr::CDPSrvr()
 	//////////////////////////////////////////////////////////////////////////
 	// teleportmap
 	ON_MSG( PACKETTYPE_TELEPORT_MAP_TO_POINT_REQ, OnReqTeleportMapToPoint );
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_ADD_MY_POINT_REQ, OnReqTeleportMapAddMyPoint );		// 텔레포트 지도 아이템 현재 위치 등록 요청
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_REQ, OnReqTeleportMapChgPointName );	// 텔레포트 지도 아이템 등록 위치 이름 수정 요청
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_POINT_REQ, OnReqTeleportMapDelPoint );			// 텔레포트 지도 아이템 등록 위치 삭제 요청
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_ALL_POINT_REQ, OnReqTeleportMapDelAllPoint );		// 텔레포트 지도 아이템 등록 위치 모두 삭제 요청
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_ADD_MY_POINT_REQ, OnReqTeleportMapAddMyPoint );		// Request to register current location on Teleport Map item
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_REQ, OnReqTeleportMapChgPointName );	// Request to rename registered location on Teleport Map item
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_POINT_REQ, OnReqTeleportMapDelPoint );			// Request to delete registered location on Teleport Map item
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_ALL_POINT_REQ, OnReqTeleportMapDelAllPoint );		// Request to delete all registered locations on Teleport Map item
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 이벤트용 아레나
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI, OnNotiEventArenaMoveBattleWait );	// NPC 이용 선수대기 지역 이동 요청
+	// Event arena
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI, OnNotiEventArenaMoveBattleWait );	// Request to move to the player waiting area via NPC
 
 
-	// 이벤트용 아레나(관리자)
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI, OnNotiEventArenaManageSetTonement );		// 토너먼트 설정 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI, OnNotiEventArenaManageSetRedTeam );		// 레드팀 설정 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI, OnNotiEventArenaManageSetBlueTeam );		// 블루팀 설정 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI, OnNotiEventArenaManageCallPlayers );		// 선수소환 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI, OnNotiEventArenaManageJoinPlayers );		// 선수입장 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI, OnNotiEventArenaManageBattleStart );		// 전투 시작 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI, OnNotiEventArenaManageGameEnd );			// 게임 종료 통지
-	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI, OnNotiEventArenaManageGameStop );			// 게임 중지 통지
+	// Event arena (admin)
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI, OnNotiEventArenaManageSetTonement );		// Tournament setting notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI, OnNotiEventArenaManageSetRedTeam );		// Red team setting notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI, OnNotiEventArenaManageSetBlueTeam );		// Blue team setting notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI, OnNotiEventArenaManageCallPlayers );		// Player summon notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI, OnNotiEventArenaManageJoinPlayers );		// Player entry notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI, OnNotiEventArenaManageBattleStart );		// Battle start notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI, OnNotiEventArenaManageGameEnd );			// Game end notification
+	ON_MSG( PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI, OnNotiEventArenaManageGameStop );			// Game stop notification
 
 	ON_MSG( PACKETTYPE_CHARGE_ZONE_TICKET_ENTERANCE_REQ, OnReqChargeZoneEnterance );
 	ON_MSG( PACKETTYPE_CHARGE_ZONE_TICKET_LEAVE_REQ, OnReqChargeZoneLeave );
@@ -591,7 +591,7 @@ CDPSrvr::CDPSrvr()
 
 CDPSrvr::~CDPSrvr()
 {
-	m_dpidCache = DPID_UNKNOWN;			// 캐쉬서버 DPID
+	m_dpidCache = DPID_UNKNOWN;			// Cache server DPID
 }
 
 void CDPSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, DPID /*idFrom*/ )
@@ -637,10 +637,10 @@ void CDPSrvr::OnAddConnection( DPID /*dpid*/ )
 
 void CDPSrvr::OnRemoveConnection( DPID dpid )
 {
-	// 실제 캐쉬 서버가 붙을 경우도 있고, 테스트 용으로 telnet이 붙을 경우도 있다.
-	// 캐쉬서버와 연결이 끊기면, 캐쉬 서버와 연계된 유저들을 끊어야 한다.
-	// 위 2가지를 고려해서, 유저가 등록된 연결만을 실제 캐쉬서버로 간주하고
-	// 등록하게 한다.
+	// Sometimes a real cache server connects, and sometimes telnet connects for testing.
+	// If the connection to the cache server is lost, users linked to the cache server must be disconnected.
+	// Considering the above two, only connections for which a user is registered are regarded as the real cache server
+	// and allowed to register.
 	if( dpid == m_dpidCache )
 	{
 		g_xWSUserManager->RemoveAllUsers();		
@@ -650,7 +650,7 @@ void CDPSrvr::OnRemoveConnection( DPID dpid )
 
 void CDPSrvr::OnAddUser( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
-	m_dpidCache = dpidCache;		// 캐쉬서버의 DPID를 보관한다.
+	m_dpidCache = dpidCache;		// Store the DPID of the cache server.
 
 	TCHAR	lpszAccount[MAX_ACCOUNT] = { 0, };
 	TCHAR	lpszpw[MAX_ENCRYPT_PWD] = { 0, };
@@ -677,8 +677,8 @@ void CDPSrvr::OnAddUser( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long
 	{
 		FLINFO_LOG( PROGRAM_NAME, _T( "[ Exist User. account(%s), idPlayer(%07d), DPID(%d) ]" ), lpszAccount, idPlayer, dpidUser );
 
-		// 캐쉬서버에는 socket번호를 보내야 한다. ( pUser->m_Snapshot.dpidUser는 소켓번호 )
-		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser에는 소켓번호가 들어가 있다.
+		// The socket number must be sent to the cache server. ( pUser->m_Snapshot.dpidUser is the socket number )
+		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 		QueryDestroyPlayer( dpidCache, dpidSocket, dpidUser, idPlayer );	
 		return;
 	}
@@ -712,7 +712,7 @@ void CDPSrvr::OnAddUser( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long
 
 void CDPSrvr::OnRemoveUser( CAr & /*ar*/, DPID /*dpidCache*/, DPID dpidUser, LPBYTE, u_long )
 {
-	g_xWSUserManager->RemoveUser( (DWORD)dpidUser ); // dpidUser는 CACHE에서 사용되는 serial한 값 
+	g_xWSUserManager->RemoveUser( (DWORD)dpidUser ); // dpidUser is a serial value used in CACHE
 }
 
 void CDPSrvr::OnChat( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long uBufSize )
@@ -728,7 +728,7 @@ void CDPSrvr::OnChat( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/,
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) ) 
 	{
-		if( pUser->m_dwAuthorization >= AUTH_LOGCHATTING )		// 일반유저가 아니면 로그남김 모든 로그남김
+		if( pUser->m_dwAuthorization >= AUTH_LOGCHATTING )		// If not a normal user, log it; log everything
 		{
 			g_dpDBClient.SendLogGamemaChat( pUser, strChat );
 		}
@@ -864,9 +864,9 @@ void CDPSrvr::OnMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 
 	FLItemElem* pItemSrc = pUser->m_Inventory.GetAt( dwSrcObjIndex );
 	FLItemElem* pItemDst = pUser->m_Inventory.GetAt( dwDestObjIndex );
-	if( pItemDst == NULL || IsUsableItem( pItemDst ) ) // 빈 공간 or 거래중이지 않는 아이템 ?			
+	if( pItemDst == NULL || IsUsableItem( pItemDst ) ) // Empty space or item not being traded?
 	{
-		if( IsUsableItem( pItemSrc ) )					// 거래중이지 않는 아이템 ?
+		if( IsUsableItem( pItemSrc ) )					// Item not being traded?
 		{
 			if( pUser->m_Inventory.Swap( dwSrcObjIndex, dwDestObjIndex ) == true )
 			{
@@ -897,7 +897,7 @@ void CDPSrvr::OnAlignItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf
 #endif	// INVENTORY_ITEM_ALIGN
 void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	// 유럽 아이템 복제 이슈로 인해 드랍불가 코드 추가
+	// Added no-drop code due to the Europe item duplication issue
 	//	return;
 	
 	
@@ -947,7 +947,7 @@ void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 	if( IsValidObj(pUser) )
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// 이벤트 아레나 아이템 드랍 금지
+		// Item drop prohibited in event arena
 		if( g_pEventArenaGlobal->IsArenaChannel() )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 아이템 드랍 금지 User: %s" ), pUser->GetName() );
@@ -975,7 +975,7 @@ void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 
 void CDPSrvr::OnDropGold( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	//8차게임내돈드롭금지
+	//8th: in-game money drop prohibited
 	return;
 }
 
@@ -1047,7 +1047,7 @@ void CDPSrvr::OnScriptDialogReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 				pMover->m_pNpcProperty->RunDialog( lpKey, NULL, nGlobal1, (int)pMover->GetId(), (int)pUser->GetId(), nGlobal2 );
 
 
-				// 퀘스트 조건 대화에 맞는 키일 경우는 대화 성공 플렉을 세팅하고 퀘스트 정보를 클라이언트에 보내준다.
+				// If the key matches the quest condition dialog, set the dialog success flag and send the quest info to the client.
 				for( size_t i = 0; i < pUser->m_nQuestSize; i++ )
 				{
 					LPQUEST lpQuest = &pUser->m_aQuest[ i ];
@@ -1071,7 +1071,7 @@ void CDPSrvr::OnScriptDialogReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	}
 }
 
-// 사용자가 OK하면 부활을 쓰게 한다
+// If the user says OK, let them use resurrection
 void CDPSrvr::OnRevivalBySkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	bool allowRevival = false;
@@ -1087,7 +1087,7 @@ void CDPSrvr::OnRevivalBySkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		return;
 	}
 
-	// 부활 스킬 체크
+	// Resurrection skill check
 	if( g_pEventArenaGlobal->IsArenaChannel() == true && g_pEventArena->IsPlaying() == false ) {
 		pUser->m_Resurrection_Data.bUseing = FALSE;
 		pUser->AddDefinedText( TID_MMI_EVENTARENA_REINSTATEERROR );
@@ -1096,10 +1096,10 @@ void CDPSrvr::OnRevivalBySkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 
 	pUser->Revival();
 
-	// 부활 SFX효과
+	// Resurrection SFX effect
 	g_xWSUserManager->AddCreateSfxObj( pUser, XI_INDEX( 283, XI_SKILL_ASS_HEAL_RESURRECTION01 ) );
 
-	// 부활하기
+	// Resurrect
 	g_xWSUserManager->AddHdr( pUser, SNAPSHOTTYPE_REVIVAL_BY_SKILL );
 	pUser->m_pActMover->SendActMsg( OBJMSG_RESURRECTION );
 }
@@ -1137,7 +1137,7 @@ void CDPSrvr::OnRevivalCurrentPos( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, 
 			g_xWSUserManager->AddCreateSfxObj( pUser, pItemProp->dwSfxObj3 );
 		}
 
-		// 상용화 아이템 사용 로그 삽입
+		// Insert paid item use log
 		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
 		g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
 		pUser->RemoveItem( pItemElem->m_dwObjId, 1 );
@@ -1157,7 +1157,7 @@ void CDPSrvr::OnRevivalLodestar( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 
 	pUser->Revival();
 
-	g_dpDBClient.SendLogLevelUp( pUser, 9 );	// 로드스타로 부활 로그
+	g_dpDBClient.SendLogLevelUp( pUser, 9 );	// Lodestar resurrection log
 
 	CWorld* pWorld = pUser->GetWorld();
 	if( pWorld == NULL ) {
@@ -1209,7 +1209,7 @@ void CDPSrvr::OnCorrReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 	OBJID idObj;
 	ar >> idObj;
 
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );		// 어느유저로부터 날아온거냐.
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );		// Which user did this come from?
 	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDie() == TRUE )
@@ -1217,10 +1217,10 @@ void CDPSrvr::OnCorrReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			return;
 		}
 
-		CMover *pMover = prj.GetMover( idObj );	// 선택된 오브젝트의 포인터
+		CMover *pMover = prj.GetMover( idObj );	// Pointer of the selected object
 		if( IsValidObj( pMover ) )
 		{
-			pUser->AddCorrReq( pMover );	// 요청한 클라에게 선택된 오브젝트의 정보를 보냄.
+			pUser->AddCorrReq( pMover );	// Send the selected object's info to the requesting client.
 		}
 	}
 }
@@ -1230,7 +1230,7 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
 		return;
 
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );		// 어느유저로부터 날아온거냐.
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );		// Which user did this come from?
 	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDie() == TRUE )
@@ -1241,54 +1241,54 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 		CGuild *pGuild = pUser->GetGuild();
 		if( pGuild == NULL )
 			return;
-		if( pGuild->m_dwLogo == 0 ||							//  로고가 지정되어 있지 않거나
-			pGuild->IsMaster( pUser->m_idPlayer ) == FALSE )	// 마스터가 아니거나
+		if( pGuild->m_dwLogo == 0 ||							//  The logo is not specified, or
+			pGuild->IsMaster( pUser->m_idPlayer ) == FALSE )	// Not the master, or
 		{
 			if( pGuild->m_dwLogo == 0 )
 			{
-				// 로그가 지정되지 않아서 못만듬
+				// Cannot create because the logo is not specified
 				pUser->AddDefinedText( TID_GAME_GUILDSETTINGLOGO, "" );
 			}
 			else
 			{
-				// 마스터가 아니므로 만들수가 없음.
+				// Cannot create because not the master.
 				pUser->AddDefinedText( TID_GAME_GUILDONLYMASTERLOGO, "" );
 			}
 			return;
 		}
 
-		// 길드창고가 망토를 넣을 공간이 충분한지 체크한다. 물론 길드 망토를 길드 창고에 넣을때이다. 아니라면 주석처리 해주세용
+		// Check whether the guild bank has enough space to hold the cloak. Of course, this is for putting a guild cloak into the guild bank. If not, comment it out.
 		if ( pGuild->m_GuildBank.GetEmptyCountByInventoryType( INVEN_TYPE_NONE ) <= 0 )
 		{
-			pUser->AddDefinedText( TID_GAME_GUILDBANKFULL, "" );		// 길드창고가 꽉찼시유~
+			pUser->AddDefinedText( TID_GAME_GUILDBANKFULL, "" );		// The guild bank is full!
 			return;
 		}
 
-		if ( pGuild->m_nGoldGuild >= 10000 )	 // 길드창고에 돈이 충분하냐?
+		if ( pGuild->m_nGoldGuild >= 10000 )	 // Does the guild bank have enough money?
 		{
 			pGuild->m_nGoldGuild -= 10000;
 
-			// 길드창고에서 돈 지불하고, 길드 망토를 길드창고에 생성시킴.
+			// Pay money from the guild bank and create the guild cloak in the guild bank.
 			//			BYTE nId;
 			FLItemElem itemElem;
-			if( pGuild->m_dwLogo == 999 )	// 커스텀 로고로 설정되어 있을때.
-				itemElem.m_dwItemId	= ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK );		// 커스텀용 민짜 망토생성.
+			if( pGuild->m_dwLogo == 999 )	// When set to a custom logo.
+				itemElem.m_dwItemId	= ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK );		// Create a plain cloak for customization.
 			else
 			{
-				if(pUser->IsAuthHigher(AUTH_GAMEMASTER) && pGuild->m_dwLogo > CUSTOM_LOGO_MAX - 7) // GM Guild Logo사용 시 임의로 망토 생성
+				if(pUser->IsAuthHigher(AUTH_GAMEMASTER) && pGuild->m_dwLogo > CUSTOM_LOGO_MAX - 7) // Arbitrarily create a cloak when using the GM Guild Logo
 					itemElem.m_dwItemId	= ITEM_INDEX( 4602, II_ARM_S_CLO_CLO_SYSCLOAK01 );
 				else
 					itemElem.m_dwItemId	= ITEM_INDEX( 4602, II_ARM_S_CLO_CLO_SYSCLOAK01 ) + (pGuild->m_dwLogo - 1);
 			}
 			itemElem.m_nItemNum		= 1;
-			// 길드 아이디를 망토에 박음. 클라에선 숫자를 기반으로 커스텀 망토를 읽는다.
-			// 커스텀 망토가 아닌경우는 이번호로 길드이름을 보여준다.
+			// Put the guild ID into the cloak. The client reads the custom cloak based on the number.
+			// For non-custom cloaks, this number is used to show the guild name.
 			itemElem.m_idGuild	= pGuild->m_idGuild;			
 
 
-			// a. 요청한 클라에게 길드창고 페냐가 소모되었음을 알린다.
-			// b. 현재 같은 서버에 있는 같은 길드원인 클라이언트에게 페냐가 소모되었음을 알린다.
-			// c. 다른 멀티서버셋에 있는 같은 길드원인 클라이언트에게 페냐가 소모되었을을 알린다.
+			// a. Notify the requesting client that the guild bank Penya was spent.
+			// b. Notify clients that are guild members on the same server that Penya was spent.
+			// c. Notify clients that are guild members on other multi-server sets that Penya was spent.
 			itemElem.SetSerialNumber();
 			PT_ITEM_SPEC pItemProp		= itemElem.GetProp();
 			if( pItemProp )
@@ -1300,8 +1300,8 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 			pGuild->m_GuildBank.Add( &itemElem );
 			g_xWSUserManager->AddPutItemElem( pUser, &itemElem );
 
-			// 자신의 길드원들의 루프를 돌면서 길드망토를 사서 10000페냐가 소모되었다고 알려준다.
-			// 물론 루프에서 요청한 클라이언트에게도 메시지를 함께 보낸다.
+			// Loop over your guild members and notify them that a guild cloak was bought and 10000 Penya was spent.
+			// Of course, also send the message to the requesting client in the loop.
 			CGuildMember*	pMember;
 			FLWSUser*			pUsertmp;
 			CGuild*			pGuild = pUser->GetGuild();
@@ -1312,18 +1312,18 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 				pUsertmp	= (FLWSUser*)prj.GetUserByID( pMember->m_idPlayer );
 				if( IsValidObj( pUsertmp ) )
 				{
-					pUsertmp->AddGetGoldGuildBank( 10000, 2, pMember->m_idPlayer, 1 );	// 2는 업데이트 해야할 클라이게
+					pUsertmp->AddGetGoldGuildBank( 10000, 2, pMember->m_idPlayer, 1 );	// 2 is for clients that need to be updated
 				}
 			}
-			// 현 멀티셋 서버에는 위 루틴이 모두 10000페냐가 소모됨을 알렸으므로 DPCoreClient로 캐시서버에 요청하여 
-			// 모든 멀티셋에 10000페냐가 소모되었다고 알린다. 물론 보내는 이 멀티셋 서버는 이 메시지를 무시해야 한다. ( 무시하게 해놨지만 잘 될런지 -_- )
-			g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, 10000, 2, 1 ); 	// 2는 업데이트 해야할 다른 월드서버의 클라이언트
-			UpdateGuildBank(pGuild, GUILD_CLOAK, 0, pUser->m_idPlayer, &itemElem, 10000, 1 ); // 0은 길드 페냐를 업데이트 한다는 것이다.(실은 모든것을 업데이트하지만 -_-)
+			// The above routines have notified this multi-set server that 10000 Penya was spent, so request the cache server via DPCoreClient to
+			// notify all multi-sets that 10000 Penya was spent. Of course, the sending multi-set server must ignore this message. ( I made it ignore, but I wonder if it will work -_- )
+			g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, 10000, 2, 1 ); 	// 2 is for clients of other world servers that need to be updated
+			UpdateGuildBank(pGuild, GUILD_CLOAK, 0, pUser->m_idPlayer, &itemElem, 10000, 1 ); // 0 means update the guild Penya. (actually everything is updated -_-)
 			pUser->AddDefinedText( TID_GAME_GUILDCREATECLOAK, "" );
 		} 
 		else
 		{
-			pUser->AddDefinedText( TID_GAME_GUILDNEEDGOLD, "" );		// 길드창고에 돈이 엄떵!
+			pUser->AddDefinedText( TID_GAME_GUILDNEEDGOLD, "" );		// No money in the guild bank!
 		}
 	}
 }
@@ -1391,7 +1391,7 @@ void CDPSrvr::OnGetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 //  			return;
 //  		}
 //  
-//  		CMover* pMover	= prj.GetMover( objid );	// 상대방
+//    CMover* pMover = prj.GetMover( objid );  // The other party
 //  		if( IsValidObj( pMover ) )
 //  		{
 //  			if( FALSE == pMover->IsPlayer() )
@@ -1591,7 +1591,7 @@ void CDPSrvr::OnAddFriendReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/
 			return;
 		}
 
-		// 길드대전장에는 친구추가를 할수 없습니다
+		// Cannot add friends in the guild war arena
 		CWorld* pWorldLeader = pLeader->GetWorld();
 		CWorld* pWorldMember = pMember->GetWorld();
 		if( ( pWorldLeader && pWorldLeader->GetID() == WI_WORLD_GUILDWAR ) ||
@@ -1612,13 +1612,13 @@ void CDPSrvr::OnAddFriendReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/
 			if( pMember->IsAttackMode() )
 				pLeader->AddDefinedText( TID_GAME_BATTLE_NOTFRIEND, "" );
 			else
-				pMember->AddFriendReqest( uLeaderid, pLeader->m_nJob, (BYTE)pLeader->GetSex(), pLeader->GetName() );	// 친구 등록 여부 질의
+				pMember->AddFriendReqest( uLeaderid, pLeader->m_nJob, (BYTE)pLeader->GetSex(), pLeader->GetName() );	// Query whether to register as a friend
 		}
 	}
 }
 
-// 다른 멀티서버에 있는 캐릭을 추가 시키려면 코어로 보내야 한다.
-// 이름으로 오므로 월드에서 idPlayer로 바꿔서 보냄
+// To add a character on another multi-server, it must be sent to the core.
+// It comes by name, so the world converts it to idPlayer and sends it
 void CDPSrvr::OnAddFriendNameReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uLeaderid, uMember;
@@ -1646,7 +1646,7 @@ void CDPSrvr::OnAddFriendNameReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUs
 		}
 		else
 		{
-			// 이 이름을 가지고 잇는 캐릭은 없음.
+			// There is no character with this name.
 			pLeader->AddFriendError( 2, szMemberName );
 		}
 	}
@@ -1718,7 +1718,7 @@ void CDPSrvr::OnRemoveQuest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 					pUser->RemoveQuest( dwQuestCancelID );
 					pUser->AddCancelQuest( dwQuestCancelID );
 					g_dpDBClient.CalluspLoggingQuest( pUser->m_idPlayer, dwQuestCancelID, 30 );
-					// 시작시 변신을 했으면 퀘스트 삭제시 변신 해제시킨다.
+					// If transformed at start, release the transformation when the quest is deleted.
 					if( pQuestProp->m_nBeginSetDisguiseMoverIndex )
 					{
 						pUser->NoDisguise();
@@ -1815,7 +1815,7 @@ void CDPSrvr::OnIgnoreGuildInvite( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 	}
 }
 
-// 로고 변경 
+// Logo change
 void CDPSrvr::OnGuildLogo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	DWORD dwLogo;
@@ -1839,7 +1839,7 @@ void CDPSrvr::OnGuildLogo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 	g_DPCoreClient.SendGuildStat( pUser, GUILD_STAT_LOGO, dwLogo );
 }
 
-// 공헌도 
+// Contribution
 void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	BYTE cbPxpCount, cbItemFlag;
@@ -1888,7 +1888,7 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		} 
 		else
 		{
-			pUser->AddDefinedText( TID_GAME_GUILDNOTENGGOLD, "" );	// 인벤에 돈이부족
+			pUser->AddDefinedText( TID_GAME_GUILDNOTENGGOLD, "" );	// Not enough money in inventory
 		}
 	}
 	else if( cbItemFlag )
@@ -1906,7 +1906,7 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 			if( pItemElem->m_nItemNum > 0 )
 			{
-				// 아이템 레벨에 따라서 공헌도를 다르게 한다.
+				// Contribution differs according to item level.
 				nValue = (pItemElem->GetProp()->dwItemLV + 1) / 2;	
 				nValue *= pItemElem->m_nItemNum;					
 			}
@@ -1942,7 +1942,7 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 	}
 }
 
-// 공지사항
+// Notice
 void CDPSrvr::OnGuildNotice( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	char szNotice[MAX_BYTE_NOTICE];
@@ -1979,22 +1979,22 @@ void CDPSrvr::OnDuelRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( 0 < pUser->m_idparty && pUser->m_idparty == pDstUser->m_idparty )
 		{
-			pUser->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// 같은파티원
+			pUser->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// Same party member
 			return;
 		}
 
 		if( 0 < pUser->m_idparty ||  0 < pDstUser->m_idparty )
 			return;
 
-		if( g_pEventArenaGlobal->IsArenaChannel() )	// 이벤트 아레나 듀얼 불가
+		if( g_pEventArenaGlobal->IsArenaChannel() )	// Duel not allowed in event arena
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 듀얼이 불가능 합니다. User: %s" ), pUser->GetName() );
 			return;
 		}
 
-		if( pUser->m_vtInfo.GetOther() )	// 거래중 이면 듀얼 불가 
+		if( pUser->m_vtInfo.GetOther() )	// Duel not allowed while trading
 			return;
-		if( pDstUser->m_vtInfo.GetOther() )	// 거래중 이면 듀얼 불가 
+		if( pDstUser->m_vtInfo.GetOther() )	// Duel not allowed while trading
 			return;
 
 		int	nState = pUser->GetSummonState();
@@ -2008,7 +2008,7 @@ void CDPSrvr::OnDuelRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		{
 			if( pDstUser->IsMode( PVPCONFIRM_MODE ) )
 			{
-				pUser->AddDefinedText( TID_PK_MODE_REJECT, "" );	// PVP거절 모드입니다
+				pUser->AddDefinedText( TID_PK_MODE_REJECT, "" );	// PVP refuse mode is on
 			}
 			else
 			{
@@ -2019,7 +2019,7 @@ void CDPSrvr::OnDuelRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	}
 }
 
-// 듀얼승락을 받음.  두캐릭터에게 시작하라고 보내줘야 함.
+// Duel accepted. Must tell both characters to start.
 void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uidSrc, uidDst;
@@ -2037,8 +2037,8 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		if( 0 < pSrc->m_idparty && pSrc->m_idparty == pDst->m_idparty )
 		{
-			pSrc->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// 같은파티원
-			pDst->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// 같은파티원
+			pSrc->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// Same party member
+			pDst->AddDefinedText( TID_PK_PARTY_LIMIT, "" );	// Same party member
 			return;
 		}
 
@@ -2047,13 +2047,13 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			return;
 		}
 
-		if( g_pEventArenaGlobal->IsArenaChannel() )	// 이벤트 아레나 듀얼 불가
+		if( g_pEventArenaGlobal->IsArenaChannel() )	// Duel not allowed in event arena
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 듀얼이 불가능 합니다. User: %s" ), pSrc->GetName() );
 			return;
 		}
 
-		//개인상점 중에는 듀얼 불가 
+		//Duel not allowed during a private shop
 		if( pSrc->m_vtInfo.VendorIsVendor() || pSrc->m_vtInfo.IsVendorOpen() ||
 			pDst->m_vtInfo.VendorIsVendor() || pDst->m_vtInfo.IsVendorOpen() )
 		{
@@ -2063,7 +2063,7 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		if( pSrc->IsPVPInspection( pDst, 1 ) )
 		{
-			if( pSrc->m_tmDuelRequest + SEC( 10 ) < GetTickCount() )	// 듀얼 신청 시간을 10초 초과하면
+			if( pSrc->m_tmDuelRequest + SEC( 10 ) < GetTickCount() )	// If the duel request time exceeds 10 seconds
 			{
 				pSrc->m_tmDuelRequest	= 0;
 				return;
@@ -2074,7 +2074,7 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			pDst->m_nDuel = 1;
 			pDst->m_nDuelState = 104;
 			pDst->m_idDuelOther = pSrc->GetId();
-			pSrc->AddDuelStart( uidDst );	// 서로 상대방에 대한 아이디만 보내주면 된다.
+			pSrc->AddDuelStart( uidDst );	// Just send each side the other's ID.
 			pDst->AddDuelStart( uidSrc );
 			pSrc->m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;
 			pDst->m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;
@@ -2084,7 +2084,7 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 	}
 }
 
-// pUser가 듀얼 신청을 거부했다. pSrc에게 알려야 한다.
+// pUser refused the duel request. Must notify pSrc.
 void CDPSrvr::OnDuelNo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uidSrc; //, uidDst;
@@ -2095,19 +2095,19 @@ void CDPSrvr::OnDuelNo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 	{
 		FLWSUser* pSrc = g_xWSUserManager->GetUserByPlayerID( uidSrc );
 		if( IsValidObj(pSrc) )
-			pSrc->AddDuelNo( pUser->GetId() );	// pSrc에게 pUser가 거부했다는걸 알림.
+			pSrc->AddDuelNo( pUser->GetId() );	// Notify pSrc that pUser refused.
 	}
 }
 
-// 파티듀얼 ----------------------------------------------------------------
-// Src가 Dst에게 한판 붙자고 신청해왔다.
+// Party duel ----------------------------------------------------------------
+// Src has challenged Dst to a fight.
 void CDPSrvr::OnDuelPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
 
-	FLWSUser* pSrcUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	// 신청자 유저.
-	FLWSUser* pDstUser	= g_xWSUserManager->GetUserByPlayerID( uidDst );	// 상대 유저
+	FLWSUser* pSrcUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	// Requesting user.
+	FLWSUser* pDstUser	= g_xWSUserManager->GetUserByPlayerID( uidDst );	// Opponent user
 	if( IsValidObj( pDstUser ) && IsValidObj( pSrcUser ) )
 	{
 		if( pSrcUser->IsDie() == TRUE || pDstUser->IsDie() == TRUE )
@@ -2117,23 +2117,23 @@ void CDPSrvr::OnDuelPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 		if( pDstUser->IsMode( PVPCONFIRM_MODE ) )
 		{
-			pSrcUser->AddDefinedText( TID_PK_MODE_REJECT, "" );	// PVP거절 모드입니다
+			pSrcUser->AddDefinedText( TID_PK_MODE_REJECT, "" );	// PVP refuse mode is on
 		}
 		else
 		{
 
 			if( pSrcUser->IsPVPInspection( pDstUser, 2 ) )
 			{
-				CParty* pSrcParty = g_PartyMng.GetParty( pSrcUser->m_idparty );		// 신청자의 파티꺼냄
+				CParty* pSrcParty = g_PartyMng.GetParty( pSrcUser->m_idparty );		// Get the requester's party
 				if( pSrcParty == NULL || pSrcParty->IsLeader( pSrcUser->m_idPlayer ) == FALSE )
 				{
-					pSrcUser->AddDefinedText( TID_PK_NO_IPARTYLEADER, "" );	// 파티장이 아닙니다
+					pSrcUser->AddDefinedText( TID_PK_NO_IPARTYLEADER, "" );	// Not the party leader
 					return;
 				}
-				CParty *pDstParty = g_PartyMng.GetParty( pDstUser->m_idparty );		// 도전받는자의 파티꺼냄.
+				CParty *pDstParty = g_PartyMng.GetParty( pDstUser->m_idparty );		// Get the challenged player's party.
 				if( pDstParty == NULL || pDstParty->IsLeader( pDstUser->m_idPlayer ) == FALSE )
 				{
-					pSrcUser->AddDefinedText( TID_PK_NO_UPARTYLEADER, "" );		// 상대방이 파티장이 아닙니다
+					pSrcUser->AddDefinedText( TID_PK_NO_UPARTYLEADER, "" );		// The opponent is not the party leader
 					return;
 				}
 				pDstUser->AddDuelPartyRequest( uidSrc, uidDst );
@@ -2143,7 +2143,7 @@ void CDPSrvr::OnDuelPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	}
 }
 
-// 파티듀얼승락을 받음.  모든 양측 파티원들에게 듀얼이 시작됨을 알림.
+// Party duel accepted. Notify all members of both parties that the duel starts.
 void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uidSrc, uidDst;
@@ -2160,13 +2160,13 @@ void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, L
 
 		if( pSrc->IsPVPInspection( pDst, 2 ) )
 		{
-			CParty* pSrcParty = g_PartyMng.GetParty( pSrc->m_idparty );		// 신청자의 파티꺼냄
+			CParty* pSrcParty = g_PartyMng.GetParty( pSrc->m_idparty );		// Get the requester's party
 			if( pSrcParty == NULL || pSrcParty->IsLeader( pSrc->m_idPlayer ) == FALSE )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "신청자 파티 읽기 실패 %d %s" ), pSrc->m_idparty, pSrc->GetName() );
 				return;
 			}
-			CParty *pDstParty = g_PartyMng.GetParty( pDst->m_idparty );		// 도전받는자의 파티꺼냄.
+			CParty *pDstParty = g_PartyMng.GetParty( pDst->m_idparty );		// Get the challenged player's party.
 			//			if( pDstParty == NULL || pDstParty->IsMember( pDst->m_idPlayer ) == FALSE )
 			if( pDstParty == NULL || pDstParty->IsLeader( pDst->m_idPlayer ) == FALSE )
 			{
@@ -2181,13 +2181,13 @@ void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, L
 
 			g_DPCoreClient.SendSetPartyDuel( pSrcParty->m_uPartyId, pDstParty->m_uPartyId, TRUE );
 
-			pSrcParty->DoDuelPartyStart( pDstParty );		// 상대파티와 결투가 시작됐다는걸 세팅.
-			pDstParty->DoDuelPartyStart( pSrcParty );		// 상대파티와 결투가 시작됐다는걸 세팅.
+			pSrcParty->DoDuelPartyStart( pDstParty );		// Set that a duel with the opposing party has started.
+			pDstParty->DoDuelPartyStart( pSrcParty );		// Set that a duel with the opposing party has started.
 		}
 	}
 }
 
-// pUser가 듀얼 신청을 거부했다. pSrc에게 알려야 한다.
+// pUser refused the duel request. Must notify pSrc.
 void CDPSrvr::OnDuelPartyNo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	u_long uidSrc; //, uidDst;
@@ -2198,7 +2198,7 @@ void CDPSrvr::OnDuelPartyNo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	{
 		FLWSUser* pSrc = g_xWSUserManager->GetUserByPlayerID( uidSrc );
 		if( IsValidObj(pSrc) )
-			pSrc->AddDuelPartyNo( pUser->GetId() );		// pSrc에게 pUser가 거부했다는걸 알림.
+			pSrc->AddDuelPartyNo( pUser->GetId() );		// Notify pSrc that pUser refused.
 	}
 }
 
@@ -2333,7 +2333,7 @@ void CDPSrvr::OnAddItemTaskBar( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		DWORD dwShortCut;
 		ar >> dwShortCut;
 
-		// Chat Shortcut 10개로 제한
+		// Chat Shortcut limited to 10
 		if(dwShortCut == SHORTCUT_CHAT)
 		{
 			int nchatshortcut = 0;
@@ -2436,7 +2436,7 @@ void CDPSrvr::OnPlayerSetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		pCtrl	= prj.GetCtrl( objid );
 		if( IsValidObj( pCtrl ) )
 		{
-			if( pUser->GetDestId() == objid )	// 중복 패킷 전송 막기
+			if( pUser->GetDestId() == objid )	// Prevent duplicate packet sending
 				return;
 
 			pUser->SetDestObj( objid, fRange, TRUE );
@@ -2448,7 +2448,7 @@ void CDPSrvr::OnPlayerSetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 }
 
 
-// raider_test 없는 아이템을 사용했다고 하면?
+// raider_test What if they claim to have used an item they do not have?
 void CDPSrvr::OnDoUseItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser * pUser		= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -2463,12 +2463,12 @@ void CDPSrvr::OnDoUseItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 
 
 
-	// 개선된 아이템 Use 처리를 시도
+	// Try the improved item Use handling
 	CAr kCloneAr( ar );
 	if( FLItemAction::GetInstance().ItemUseHandler( *pUser, kCloneAr ) == TRUE )
 		return;
 
-	// 실패시 기존 아이템 Use 시도
+	// On failure, try the existing item Use
 	g_pItemUsing->HandleDoUseItem( pUser, ar );
 	//g_pItemUsing->HandleDoUseItem( g_xWSUserManager->GetUser( dpidCache, dpidUser ), ar );
 }
@@ -2499,7 +2499,7 @@ void CDPSrvr::OnOpenShopWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				return;
 			}
 
-			if( pVendor->IsNPC() == FALSE )		// 대상이 NPC가 아니면?
+			if( pVendor->IsNPC() == FALSE )		// What if the target is not an NPC?
 				return;
 
 			if( pUser->IsChaotic() )
@@ -2565,10 +2565,10 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		CMover* pVendor = pUser->m_vtInfo.GetOther();
 		LPCHARACTER lpChar = prj.GetCharacter( pVendor->m_szCharacterKey );
-		if( lpChar && lpChar->m_nVenderType != VENDOR_TYPE_PENYA )	// 0 - 페냐 상인
+		if( lpChar && lpChar->m_nVenderType != VENDOR_TYPE_PENYA )	// 0 - Penya merchant
 			return;
 
-		if( pVendor->IsNPC() == FALSE )		// 판매할 대상이 NPC가 아니면?
+		if( pVendor->IsNPC() == FALSE )		// What if the sale target is not an NPC?
 			return;
 
 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_TRADE, pUser->GetWorld(), pUser->GetPos() ) )
@@ -2635,7 +2635,7 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 		if( pUser->CheckUserGold( nGold, false ) == true )
 		{
 #ifdef __PERIN_BUY_BUG
-			if( pUser->m_dwLastBuyItemTick + 500 > GetTickCount() ) // 아이템 구입시도 후 0.5초이내에 다시 구입시도한 경우
+			if( pUser->m_dwLastBuyItemTick + 500 > GetTickCount() ) // When another purchase is attempted within 0.5 seconds after an item purchase attempt
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "__PERIN_BUY_BUG -> [PlayerId:%07d(%s)], [LastTick:%d], [CurTick:%d], [LastTryItem:%d], [Packet:%d,%d,%d,%d]" ),
 					pUser->m_idPlayer, pUser->GetName(), pUser->m_dwLastBuyItemTick, GetTickCount(), pUser->m_dwLastTryBuyItem, cTab, dwItemObjID, nNum, dwItemId );
@@ -2679,7 +2679,7 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 	}
 }
 
-// 칩으로 아이템 구매
+// Buy item with chips
 void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	CHAR cTab;
@@ -2701,10 +2701,10 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		CMover* pVendor = pUser->m_vtInfo.GetOther();
 		LPCHARACTER lpChar = prj.GetCharacter( pVendor->m_szCharacterKey );
-		if( lpChar && lpChar->m_nVenderType != VENDOR_TYPE_CHIP )	// 1 - 칩 상인
+		if( lpChar && lpChar->m_nVenderType != VENDOR_TYPE_CHIP )	// 1 - Chip merchant
 			return;
 
-		if( pVendor->IsNPC() == FALSE )		// 판매할 대상이 NPC가 아니면?
+		if( pVendor->IsNPC() == FALSE )		// What if the sale target is not an NPC?
 			return;
 
 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_TRADE, pUser->GetWorld(), pUser->GetPos() ) )
@@ -2726,15 +2726,15 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		if( nNum > pItemElem->m_nItemNum )
 			nNum = pItemElem->m_nItemNum;
 
-		// 소지한 칩의 개수가 부족할 때
+		// When the number of chips held is insufficient
 		if( pUser->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) ) < (int)( pItemElem->GetChipCost() * nNum ) )
 		{
-			// 칩 개수 부족 텍스트 출력
+			// Output the text for insufficient chips
 			pUser->AddDefinedText( TID_GAME_LACKCHIP );
 			return;
 		}
 
-		// 인벤토리가 꽉 찼을 때 
+		// When the inventory is full
 		if( pUser->m_Inventory.IsFull( pItemElem, nNum ) )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKSPACE );
@@ -2758,24 +2758,24 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			// 				}
 			// 				if( !bEmpty )
 			// 				{
-			// 					// 인벤이 꽉찼다는 텍스트 출력
+			//     // Output the text saying the inventory is full
 			// 					
 			// 				}
 			// 			}
 		}
 
-		// 구매 가격 만큼의 칩 삭제
+		// Delete chips equal to the purchase price
 		DWORD dwChipCost = pItemElem->GetChipCost() * nNum;
 		pUser->RemoveItemA( ITEM_INDEX( 26460, II_CHP_RED ), dwChipCost );
 
-		// 구매 아이템 생성
+		// Create the purchased item
 		FLItemElem itemElem;
 		itemElem	= *pItemElem;
 		itemElem.m_nItemNum = nNum;
 		itemElem.SetSerialNumber();
 		if( pUser->CreateItem( &itemElem ) )
 		{
-			// 로그 남김
+			// Leave a log
 			LogItemInfo aLogItem;
 			//aLogItem.Action = "B";
 			//aLogItem.SendName = pUser->GetName();
@@ -2818,7 +2818,7 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	}
 }
 
-//NPC에게 파는 경우
+//When selling to an NPC
 void CDPSrvr::OnSellItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	DWORD dwItemObjID	= NULL_ID;
@@ -2932,7 +2932,7 @@ void CDPSrvr::OnSellItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 // 			return;
 // 		}
 // 
-// 		if( pUser->m_vtInfo.GetOther()->IsNPC() == FALSE )		// 판매할 대상이 NPC가 아니면?
+//    if( pUser->m_vtInfo.GetOther()->IsNPC() == FALSE )  // What if the sale target is not an NPC?
 // 			return;
 // 
 // 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_TRADE, pUser->GetWorld(), pUser->GetPos() ) )
@@ -3033,7 +3033,7 @@ void CDPSrvr::OnSellItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 // 	}
 }
 
-// 패스워드 변경창을 띄울것인지 패스워드 확인창을 띄을것인지를 알려준다
+// Tell whether to show the password change window or the password confirmation window
 void CDPSrvr::OnOpenBankWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	DWORD	dwId, dwItemId;
@@ -3059,12 +3059,12 @@ void CDPSrvr::OnOpenBankWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( 0 == strcmp( pUser->m_szBankPass, "0000") )
 		{
-			// 변경창을 띄우라고 함
+			// Told to show the change window
 			pUser->AddBankWindow( 0, dwId, dwItemId );
 		}
 		else
 		{
-			// 확인창을 띄우라고 함
+			// Told to show the confirmation window
 			pUser->AddBankWindow( 1, dwId, dwItemId );
 		}
 	}
@@ -3083,11 +3083,11 @@ void CDPSrvr::OnOpenGuildBankWnd(CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 			return;
 		}
 
-		if( pUser->m_vtInfo.GetOther() )	// 거래중인 대상이 있으면?
+		if( pUser->m_vtInfo.GetOther() )	// If there is a trade partner?
 			return;
-		if( pUser->m_vtInfo.VendorIsVendor() )		// 내가 팔고 있으면?
+		if( pUser->m_vtInfo.VendorIsVendor() )		// If I am selling?
 			return;
-		if( pUser->m_bBank )				// 창고를 열고 있으면?
+		if( pUser->m_bBank )				// If the bank is open?
 			return;
 		if( pUser->m_bAllAction == FALSE )
 			return;
@@ -3124,7 +3124,7 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			return;
 		}
 
-		// 바꿀수 있을지?  확인
+		// Check whether it can be changed?
 		int nChangePoint = 0;
 		for( int i = 0; i < MAX_SKILL_JOB; ++i )
 		{
@@ -3157,10 +3157,10 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			}
 
 			//////////////////////////////////////////////////////////////////////////
-			// 레벨 체크
+			// Level check
 			if( pSkillProp->dwReqDisLV != NULL_ID )
 			{
-				if( pUser->IsMaster() == FALSE && pUser->IsHero() == FALSE )	// 전승하지 않은 1-120 캐릭터와 3차 전직 캐릭터
+				if( pUser->IsMaster() == FALSE && pUser->IsHero() == FALSE )	// Level 1-120 characters who have not done Succession (Transcendence) and 3rd job characters
 				{
 					if( pUser->GetLevel() < (int)( pSkillProp->dwReqDisLV ) )
 					{
@@ -3170,14 +3170,14 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			}
 
 			//////////////////////////////////////////////////////////////////////////
-			// 선행 스킬 레벨 체크
+			// Prerequisite skill level check
 			if( pSkillProp->dwReqSkill1 != NULL_ID )
 			{
 				LPSKILL pReqSkill1 = NULL;
 				pReqSkill1 = pUser->GetSkill( pSkillProp->dwReqSkill1 );
 				if( pReqSkill1 == NULL || (pReqSkill1->dwLevel < pSkillProp->dwReqSkillLevel1) )
 				{
-					// 배울 것인지 확인
+					// Confirm whether to learn
 					for( int j = 0; j < MAX_SKILL_JOB; ++j )
 					{
 						if( aJobSkill[j].dwSkill == pSkillProp->dwReqSkill1 )
@@ -3205,7 +3205,7 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 				pReSkill2 = pUser->GetSkill( pSkillProp->dwReqSkill2 );
 				if( pReSkill2 == NULL || (pReSkill2->dwLevel < pSkillProp->dwReqSkillLevel2) )
 				{
-					// 배울 것인지 확인
+					// Confirm whether to learn
 					for( int j = 0; j < MAX_SKILL_JOB; ++j )
 					{
 						if( aJobSkill[j].dwSkill == pSkillProp->dwReqSkill2 )
@@ -3236,7 +3236,7 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			}
 		}
 
-		// 변한게 없다.
+		// Nothing changed.
 		if( nChangePoint <= 0 )
 			return;
 
@@ -3246,7 +3246,7 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			return;
 		}
 
-		// 스킬별 재분배 하기 // 스킬 레벨 셋팅
+		// Redistribute per skill // Set skill level
 		pUser->m_nSkillPoint -= nChangePoint;
 		for( int i = 0; i < MAX_SKILL_JOB; ++i )
 		{
@@ -3329,7 +3329,7 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 					itemElem.m_nItemNum		= nItemNum;
 					pUser->AddPutItemBank( nSlot, &itemElem );
 					pUser->m_Bank[nSlot].Add( &itemElem );
-					pUser->UpdateItemBank( nPutSlot, dwItemObjID, UI_NUM, pItemElem->m_nItemNum - nItemNum );		// 은행에 빼기및 전송
+					pUser->UpdateItemBank( nPutSlot, dwItemObjID, UI_NUM, pItemElem->m_nItemNum - nItemNum );		// Withdraw from bank and send
 
 					LogItemInfo aLogItem;
 					//aLogItem.Action = "A";
@@ -3349,7 +3349,7 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 				}
 				else
 				{
-					// 꽉차서 넣을수 가 없음. 메세지 처리
+					// Cannot put it in because it is full. Message handling
 					pUser->AddBankIsFull();
 				}
 			}
@@ -3474,7 +3474,7 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			//			if( MAX_BANK > pUser->m_Bank[nSlot].GetCount() )
 			if( pUser->m_Bank[nSlot].IsFull( pItemElem, nItemNum ) == TRUE )
 			{
-				// 꽉차서 넣을수 가 없음. 메세지 처리
+				// Cannot put it in because it is full. Message handling
 				pUser->AddBankIsFull();
 
 				return;
@@ -3485,7 +3485,7 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				itemElem	= *pItemElem;
 				itemElem.m_nItemNum		= nItemNum;
 
-				// 일부만 가져 오는 것이라면 
+				// If only part is taken
 // 				if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 				{
 // 					itemElem.SetSerialNumber();
@@ -3539,7 +3539,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_GUILDBANKING, pUser->GetWorld(), pUser->GetPos() ) )
 				return;
 
-		if( mode == 0 ) // 길드창고에는 Gold를 넣을수 없습니다.
+		if( mode == 0 ) // Gold cannot be put into the guild bank.
 			return;
 
 		FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwItemObjID );		
@@ -3583,8 +3583,8 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			nItemNum = 1;
 
 		//	GUILD_BANK_STR 'S1','000000','01' 
-		//	GUILD BANK 전체 불러오기 ex ) GUILD_BANK_STR 'S1',@im_idGuild,@iserverindex GUILD_BANK_STR 'S1','000000','01'  
-		//	GUILD BANK 저장하기 ex ) GUILD_BANK_STR 'U1',@im_idGuild,@iserverindex,@im_nGoldGuild,@im_apIndex,@im_dwObjIndex,@im_GuildBank GUILD_BANK_STR 'U1','000001','01',0,'$','$','$' 			
+		//  Load the entire GUILD BANK ex ) GUILD_BANK_STR 'S1',@im_idGuild,@iserverindex GUILD_BANK_STR 'S1','000000','01'
+		//  Save the GUILD BANK ex ) GUILD_BANK_STR 'U1',@im_idGuild,@iserverindex,@im_nGoldGuild,@im_apIndex,@im_dwObjIndex,@im_GuildBank GUILD_BANK_STR 'U1','000001','01',0,'$','$','$'
 
 		CGuild*	pGuild = pUser->GetGuild();
 		if( pGuild )
@@ -3596,10 +3596,10 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			}
 
 			//////////////////////////////////////////////////////////////////////////
-			// 조건 검사 및 데이터 설정
+			// Condition check and data setting
 			if( pGuild->m_GuildBank.IsFull( pItemElem, nItemNum ) )
 			{
-				pUser->AddDefinedText( TID_GAME_GUILDBANKFULL, "" );		// 길드창고가 꽉찼시유~
+				pUser->AddDefinedText( TID_GAME_GUILDBANKFULL, "" );		// The guild bank is full!
 				return;
 			}
 
@@ -3607,7 +3607,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum	= nItemNum;
 
-			// 일부만 가져 오는 것이라면 
+			// If only part is taken
 // 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 			{
 // 				itemElem.SetSerialNumber();
@@ -3615,14 +3615,14 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			//////////////////////////////////////////////////////////////////////////
 
 			//////////////////////////////////////////////////////////////////////////
-			// 교환
+			// Exchange
 			pUser->RemoveItem( dwItemObjID, nItemNum );
 			pGuild->m_GuildBank.Add( &itemElem );
 			//////////////////////////////////////////////////////////////////////////
 
 
 			//////////////////////////////////////////////////////////////////////////
-			// 저장
+			// Save
 			UpdateGuildBank( pGuild, GUILD_PUT_ITEM, 0, pUser->m_idPlayer, &itemElem, 0, nItemNum );
 			CWorld * pWorld = pUser->GetWorld();
 			if( pWorld != NULL )
@@ -3636,7 +3636,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			//////////////////////////////////////////////////////////////////////////
 
 			//////////////////////////////////////////////////////////////////////////
-			// 로그
+			// Log
 			LogItemInfo aLogItem;
 			//aLogItem.Action = "W";
 			//aLogItem.SendName = pUser->GetName();
@@ -3650,7 +3650,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			//////////////////////////////////////////////////////////////////////////
 
 			//////////////////////////////////////////////////////////////////////////
-			// 알림
+			// Notify
 			g_xWSUserManager->AddPutItemElem( pUser, &itemElem );
 			pUser->AddPutItemGuildBank( &itemElem );
 			//////////////////////////////////////////////////////////////////////////
@@ -3681,7 +3681,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 			if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_GUILDBANKING, pUser->GetWorld(), pUser->GetPos() ) )
 // 				return;
 // 
-// 		if (mode == 0) // Gold를 길드창고에서 빼낼때
+//    if (mode == 0) // When taking Gold out of the guild bank
 // 		{
 // 			// DOWRD -> int
 // 			int nGetGold = nItemNum;
@@ -3711,7 +3711,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 
 // 				pUser->AddGold( nGetGold, FALSE );
 // 				pGuild->m_nGoldGuild -= nGetGold;
-// 				pUser->AddGetGoldGuildBank( nGetGold, 0, pUser->m_idPlayer, 0 );	// 0은 업데이트 시킨 클라에게 
+//        pUser->AddGetGoldGuildBank( nGetGold, 0, pUser->m_idPlayer, 0 );  // 0 is for the client that triggered the update
 // 				pGuild->DecrementMemberContribution( pUser->m_idPlayer, nGetGold, 0 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
@@ -3753,22 +3753,22 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 					pUsertmp	= (FLWSUser*)prj.GetUserByID( pMember->m_idPlayer );
 // 					if( IsValidObj( pUsertmp ) && pUsertmp != pUser )
 // 					{
-// 						pUsertmp->AddGetGoldGuildBank( nGetGold, 2, pUser->m_idPlayer, 0 );	// 2는 업데이트 해야할 클라이게
+//            pUsertmp->AddGetGoldGuildBank( nGetGold, 2, pUser->m_idPlayer, 0 );  // 2 is for clients that need to be updated
 // 					}
 // 				}
 // 
-// 				g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, nGetGold, 2, 0 ); 	// 2는 업데이트 해야할 다른 월드서버의 클라이언트
+//        g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, nGetGold, 2, 0 );   // 2 is for clients of other world servers that need to be updated
 // 			}
-// 			//	Core 서버에 전 서버에 업데이트 되야함을 알린다.
+//     //  Notify the Core server that all servers must be updated.
 // 		}
-// 		else if (mode == 1) // 아이템을 길드창고에서 빼낼때
+//    else if (mode == 1) // When taking an item out of the guild bank
 // 		{
 // 			CGuild*			pGuild = pUser->GetGuild();
 // 			if (pGuild && pGuild->IsGetItem(pUser->m_idPlayer))
 // 			{
 // 				if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 // 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "길드 은행 아이템 시리얼넘버가 초기화 되어있지 않습니다" ) );
+//          FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
 // 					return;
 // 				}
 // 
@@ -3792,7 +3792,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 
 // 				if( pUser->m_Inventory.IsFull( pItemElem, nItemNum ) )
 // 				{
-// 					// 꽉차서 넣을수 가 없음. 메세지 처리
+//          // Cannot put it in because it is full. Message handling
 // 					pUser->AddBankIsFull();
 // 					return;
 // 				}
@@ -3802,7 +3802,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 				itemElem.m_nItemNum		= nItemNum;
 // 				itemElem.m_dwObjId		= pItemElem->m_dwObjId;
 // 
-// 				// 일부만 가져 오는 것이라면 
+//        // If only part is taken
 // 				if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 				{
 // 					itemElem.SetSerialNumber();
@@ -3816,7 +3816,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 				pUser->m_Inventory.Add( &itemElem );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// 저장
+//        // Save
 // 				UpdateGuildBank(pGuild, GUILD_GET_ITEM, 0, pUser->m_idPlayer, &itemElem, 0, nItemNum );
 // 				//////////////////////////////////////////////////////////////////////////
 // 				CWorld * pWorld = pUser->GetWorld();
@@ -3843,9 +3843,9 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // 				aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 // 				OnLogItem( aLogItem, &itemElem, nItemNum );
 // 
-// 				// 클라이언트에게 아이템이 인벤토리에 추가됨을 알린다.
+//        // Notify the client that the item was added to the inventory.
 // 				pUser->AddGetItemGuildBank( &itemElem );
-// 				// 자신을 제외한 모든 클라이언트에게 알려준다.
+//        // Notify all clients except oneself.
 // 				g_xWSUserManager->AddGetItemElem( pUser, &itemElem );
 // 			}
 // 		}
@@ -3898,16 +3898,16 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		return;
 	}
 
-	if( byMode < 0 || byMode > 1 )	// mode == 0 : 골드를 뺀다. mode == 1 : 아이템을 뺀다.
+	if( byMode < 0 || byMode > 1 )	// mode == 0 : take out gold. mode == 1 : take out item.
 	{
 		return;
 	}
 
-	if( byMode == 0 )			// 골드를 뺀다.
+	if( byMode == 0 )			// Take out gold.
 	{
 		if( pGuild->IsGetPenya( pUser->m_idPlayer ) == FALSE )
 		{
-			// 권한이 없어 골드를 꺼내지 못함.
+			// No permission, so gold cannot be taken out.
 			return;
 		}
 
@@ -3931,14 +3931,14 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		pGuild->m_nGoldGuild -= nGetGold;
 		pGuild->DecrementMemberContribution( pUser->m_idPlayer, nGetGold, 0 );
 
-		// 길드뱅크 업데이트 Ack 후 유저에게 골드 지급
+		// After the guild bank update Ack, give gold to the user
 		SendGuildBankOutputGoldReq( pGuild, pUser->m_idPlayer, nGetGold, true );
 	}
-	else if( byMode == 1 )		// 아이템을 뺀다.
+	else if( byMode == 1 )		// Take out the item.
 	{
 		if( pGuild->IsGetItem(pUser->m_idPlayer) == FALSE )
 		{
-			// 권한이 없어 아이테을 꺼내지 못함.
+			// No permission, so the item cannot be taken out.
 			return;
 		}
 
@@ -3967,7 +3967,7 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 		if( pUser->m_Inventory.IsFull( pItemElem, nGetItemQuantity ) == TRUE )
 		{
-			// 꽉차서 넣을수 가 없음. 메세지 처리
+			// Cannot put it in because it is full. Message handling
 			pUser->AddBankIsFull();
 			return;
 		}
@@ -3976,7 +3976,7 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		kOutputItemElem					= *pItemElem;
 		kOutputItemElem.m_nItemNum		= nGetItemQuantity;
 
-		// 일부만 가져 오는 것이라면 
+		// If only part is taken
 		if( kOutputItemElem.m_nItemNum < pItemElem->m_nItemNum )
 		{
 //			kOutputItemElem.SetSerialNumber();
@@ -3989,7 +3989,7 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			pGuild->m_GuildBank.RemoveAtId( dwItemObjID );
 		}
 
-		// 길드뱅크 업데이트 Ack 후 유저에게 아이템 지급
+		// After the guild bank update Ack, give the item to the user
 		SendGuildBankOutputItemReq( pGuild, pUser->m_idPlayer, kOutputItemElem );
 	}
 	else
@@ -4019,7 +4019,7 @@ void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 		ar >> nSrcIndex >> nDestIndex;
 
-		// 길드 창고의 아이템을 스왑한다.
+		// Swap items in the guild bank.
 		CGuild* pGuild = pUser->GetGuild();
 		if ( pGuild )
 		{
@@ -4029,11 +4029,11 @@ void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 				return;
 			}
 
-			// 모든 클라이언트에게 길드창고에서 아이템이 이동했음을 알려준다.
-			// 길드창고를 업데이트한다.
+			// Notify all clients that an item was moved in the guild bank.
+			// Update the guild bank.
 			if( pGuild->m_GuildBank.Swap( nSrcIndex, nDestIndex ) == true )
 			{
-				UpdateGuildBank(pGuild, 4); // 4번은 아이템이 스왑된것임
+				UpdateGuildBank(pGuild, 4); // 4 means the items were swapped
 			}
 		}
 	}
@@ -4048,7 +4048,7 @@ void CDPSrvr::UpdateGuildBank(CGuild* p_GuildBank, int p_Mode, BYTE cbUpdate, u_
 		ar << p_GuildBank->m_idGuild;
 		ar << p_GuildBank->m_nGoldGuild;
 		p_GuildBank->m_GuildBank.Serialize(ar);
-		ar << cbUpdate;	// 멤버의 공헌페냐를 업뎃해야하는가? 
+		ar << cbUpdate;	// Should the member's contribution Penya be updated?
 		ar << idPlayer;
 		ar << p_Mode;
 		if( pItemElem == NULL )
@@ -4120,7 +4120,7 @@ void CDPSrvr::OnGetItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 			if( pUser->m_Inventory.IsFull( pItemElem, nItemNum ) )
 			{
-				// 꽉차서 넣을수 가 없음. 메세지 처리
+				// Cannot put it in because it is full. Message handling
 				pUser->AddBankIsFull();
 				return;
 			}
@@ -4129,7 +4129,7 @@ void CDPSrvr::OnGetItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum		= nItemNum;
 
-			// 일부만 가져 오는 것이라면 
+			// If only part is taken
 // 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
 // 			{
 // 				itemElem.SetSerialNumber();
@@ -4150,10 +4150,10 @@ void CDPSrvr::OnGetItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			aLogItem.nSlot = nSlot;
 			OnLogItem( aLogItem, pItemElem, nItemNum );
 
-			pUser->UpdateItemBank( nSlot, dwItemObjID, UI_NUM, pItemElem->m_nItemNum - nItemNum );		// 은행에 빼기및 전송
-			pUser->m_Inventory.Add( &itemElem );		// 인벤에 넣기
+			pUser->UpdateItemBank( nSlot, dwItemObjID, UI_NUM, pItemElem->m_nItemNum - nItemNum );		// Withdraw from bank and send
+			pUser->m_Inventory.Add( &itemElem );		// Put into inventory
 
-			pUser->AddGetItemBank( &itemElem );			// 유저에게 전송
+			pUser->AddGetItemBank( &itemElem );			// Send to user
 		}		
 	}
 }
@@ -4193,7 +4193,7 @@ void CDPSrvr::OnPutGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				return;
 			}
 
-			// 은행돈이 overflow되지 않게 한다.
+			// Prevent bank money from overflowing.
 			if( CanAdd( pUser->m_dwGoldBank[nSlot], nGold ) == TRUE )
 			{
 				LogItemInfo aLogItem;
@@ -4244,7 +4244,7 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	if( nMoveGold <= 0 )
 		return;
 
-	// slot 체크
+	// slot check
 	if( nSlot >= MAX_CHARACTER_SLOT )
 		return;
 
@@ -4270,11 +4270,11 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		if( nBankGold < 0 )
 			return;
 
-		// 이동시킬 GOLD 보정.
+		// Adjust the GOLD to move.
 #undef min
 		nMoveGold		= std::min( nBankGold, nMoveGold );
 
-		// 체크
+		// Check
 		if( pUser->CheckUserGold( nMoveGold, true ) == false )
 		{
 			return;
@@ -4299,8 +4299,8 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		aLogItem.nSlot = nSlot;
 		OnLogItem( aLogItem );
 
-		pUser->AddGold( nMoveGold, FALSE );						// CheckUserGold에서 검증됨
-		pUser->m_dwGoldBank[nSlot] -= nMoveGold;				// if( safety_substitution( pUser->m_dwGoldBank[nSlot], nBankGold ) == false )에서 검증됨
+		pUser->AddGold( nMoveGold, FALSE );						// Verified in CheckUserGold
+		pUser->m_dwGoldBank[nSlot] -= nMoveGold;				// Verified in if( safety_substitution( pUser->m_dwGoldBank[nSlot], nBankGold ) == false )
 		pUser->AddPutGoldBank( nSlot, pUser->GetGold(), pUser->m_dwGoldBank[nSlot] );		
 	}		
 }
@@ -4333,18 +4333,18 @@ void CDPSrvr::OnChangeBankPass( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		DWORD dwId, dwItemId;
 		ar >> dwId >> dwItemId;
 
-		// 여기서 비밀번호 확인작업
+		// Password check here
 		if( 0 == strcmp( szLastPass, pUser->m_szBankPass ) )
 		{
-			// 패스워드가 바꿨으므로 DB와 클라이언트에 게 바뀠다고 보내줌
+			// The password was changed, so send DB and client the notice of the change
 			FLStrcpy( pUser->m_szBankPass, _countof( pUser->m_szBankPass ), szNewPass );
 			g_dpDBClient.SendChangeBankPass( pUser->GetName(), szNewPass, pUser->m_idPlayer );
 			pUser->AddChangeBankPass( 1, dwId, dwItemId );
 		}
 		else
 		{
-			// 다시 입력하라고 알려줌
-			// 패스워드가 틀렸음
+			// Tell them to enter it again
+			// The password is wrong
 			pUser->AddChangeBankPass( 0, dwId, dwItemId );
 		}
 	}
@@ -4370,7 +4370,7 @@ void CDPSrvr::OnConfirmBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		if( pUser->m_bAllAction == FALSE )
 			return;
 
-		// 여기서 비밀번호 확인작업
+		// Password check here
 		ar.ReadString( szPass, _countof( szPass ) );
 
 		DWORD dwId, dwItemId;
@@ -4381,7 +4381,7 @@ void CDPSrvr::OnConfirmBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( 0 == strcmp( szPass, pUser->m_szBankPass ) )
 		{
-			// 비밀번호를 확인 하였으므로 은행을 열수 잇게 해줌
+			// The password was confirmed, so allow the bank to be opened
 			if( dwId != NULL_ID )
 			{
 				FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwId );
@@ -4400,8 +4400,8 @@ void CDPSrvr::OnConfirmBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		}
 		else
 		{
-			// 다시 입력하라고 알려줌
-			// 패스워드가 틀렸음
+			// Tell them to enter it again
+			// The password is wrong
 			pUser->AddconfirmBankPass( 0, dwId, dwItemId );
 		}
 	}
@@ -4413,14 +4413,14 @@ void CDPSrvr::OnSfxHit( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 	int nMagicPower;
 	DWORD dwSkill;
 	OBJID idAttacker;
-	int	nDmgCnt;	// 일반적으론 0, 지속데미지의 경우 첫빵이후는 1이상이 넘어온다. 이경우는 데미지의 10%만 준다.
+	int	nDmgCnt;	// Normally 0; for damage over time, 1 or more comes in after the first hit. In this case only 10% of the damage is dealt.
 	float fDmgAngle, fDmgPower;
 	PSfxHit pSfxHit		= NULL;
 	CMover* pAttacker	= NULL;
 
 	ar >> idSfxHit >> nMagicPower >> dwSkill >> idAttacker >> nDmgCnt >> fDmgAngle >> fDmgPower;		
 
-	// idAttacker가 NULL_ID면 어태커를 dpidUser로 한다.
+	// If idAttacker is NULL_ID, use dpidUser as the attacker
 	if( idAttacker == NULL_ID )
 		pAttacker = g_xWSUserManager->GetUser( dpidCache, dpidUser );	
 	else
@@ -4455,10 +4455,10 @@ void CDPSrvr::OnSfxHit( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 	*/
 
 	pAttacker->RemoveSFX( pSfxHit->objid, idSfxHit, ( IsInvalidObj( pTarget ) || pTarget->IsDie() ), dwSkill );
-	pAttacker->m_sfxHitArray.RemoveSfxHit( idSfxHit, TRUE );	// 무조건 제거
+	pAttacker->m_sfxHitArray.RemoveSfxHit( idSfxHit, TRUE );	// Remove unconditionally
 }
 
-// 클라로부터 받은 idSfx를 어레이에 추가시켜둠
+// Add the idSfx received from the client to the array
 void CDPSrvr::OnSfxID( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -4479,7 +4479,7 @@ void CDPSrvr::OnSfxID( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 	}
 }
 
-// 공격이 빗나가서 저절로 없어졌을때 삭제 명령.
+// Delete command for when the attack missed and disappeared by itself.
 void CDPSrvr::OnSfxClear( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	OBJID	idMover;
@@ -4542,7 +4542,7 @@ void CDPSrvr::OnMeleeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	if( nRet == 0 && pUser->IsFly() == FALSE )
 		pUser->m_pActMover->m_qMeleeAtkMsg.AddTail( new ACTMSG( dwAtkMsg, objid, nParam2, nParam3 ) );
 
-	if( nRet != -2 )	// -2는 명령 완전 무시.
+	if( nRet != -2 )	// -2 means the command is completely ignored.
 	{
 		g_xWSUserManager->AddMeleeAttack( pUser, dwAtkMsg, objid, nParam2, nParam3 );
 //		pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
@@ -4574,7 +4574,7 @@ void CDPSrvr::OnMeleeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 // 			}
 // 
 // 			//////////////////////////////////////////////////////////////////////////
-// 			//	공격 거리 검사
+//     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
 // 			FLOAT fDistance	= 0.0F;
 // 			D3DXVECTOR3 vDist = pUser->GetPos() - pTargetObj->GetPos();
@@ -4669,7 +4669,7 @@ void CDPSrvr::OnMeleeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 // 			if( nRet == 0 && pUser->IsFly() == FALSE )
 // 				pUser->m_pActMover->m_qMeleeAtkMsg.AddTail( new ACTMSG( dwAtkMsg, objid, nParam2, nParam3 ) );
 // 
-// 			if( nRet != -2 )	// -2는 명령 완전 무시.
+//     if( nRet != -2 )  // -2 means the command is completely ignored.
 // 			{
 // 				g_xWSUserManager->AddMeleeAttack( pUser, dwAtkMsg, objid, nParam2, nParam3 );
 // 				pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
@@ -4706,7 +4706,7 @@ void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			if( nRet == 0 )
 				pUser->m_pActMover->m_qMeleeAtkMsg.AddTail( new ACTMSG( dwAtkMsg, objid, nParam2, nParam3 ) );
 
-			if( nRet != -2 )	// -2는 명령 완전 무시.
+			if( nRet != -2 )	// -2 means the command is completely ignored.
 				g_xWSUserManager->AddMeleeAttack2( pUser, dwAtkMsg, objid, nParam2, nParam3 );
 		}
 	}
@@ -4720,7 +4720,7 @@ void CDPSrvr::OnMagicAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	int nParam2, nParam3, nMagicPower, idSfxHit;
 	ar >> dwAtkMsg >> objid >> nParam2 >> nParam3 >> nMagicPower >> idSfxHit;
 
-	nParam2 = 0;		//  m_qMagicAtkMsg에서 nParam2가 0이면 range attack으로 간주된다.
+	nParam2 = 0;		//  In m_qMagicAtkMsg, if nParam2 is 0 it is regarded as a range attack.
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
@@ -4813,7 +4813,7 @@ void CDPSrvr::OnRangeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 // 			}
 // 
 // 			//////////////////////////////////////////////////////////////////////////
-// 			//	공격 거리 검사
+//     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
 // 			FLOAT fDistance	= 0.0F;
 // 			D3DXVECTOR3 vDist = pUser->GetPos() - pTargetObj->GetPos();
@@ -4938,14 +4938,14 @@ void CDPSrvr::OnTeleSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 			return;
 		}
 
-		// vPos 좌표를 검증해야 할 것 같다.
-		// 근대 어떻게 검증해야 할지 모르겠다.
+		// It seems the vPos coordinates need to be verified.
+		// But I do not know how to verify them.
 
-		// 현재 위치 - 클락워크 지역 x, 대상 위치 - 클락워크 지역 o = 불가
+		// Current position - not Clockworks area, target position - Clockworks area = not allowed
 		D3DXVECTOR3 v	= pUser->GetPos();
-		if( prj.IsGuildQuestRegion( pWorld->GetID(), v ) == TRUE || prj.IsGuildQuestRegion( pWorld->GetID(), vPos ) == TRUE )		// 현 좌표, 혹은 대상 좌표가 클락워크 지역이다.
+		if( prj.IsGuildQuestRegion( pWorld->GetID(), v ) == TRUE || prj.IsGuildQuestRegion( pWorld->GetID(), vPos ) == TRUE )		// The current coordinates or the target coordinates are in the Clockworks area.
 		{
-			// 무슨 의미인지 모르겠다.
+			// I do not know what this means.
 			if( fabs( pWorld->GetLandHeight( v ) - v.y ) > 1.0F || fabs( pWorld->GetLandHeight( vPos ) - vPos.y ) > 1.0F )
 			{
 				return;
@@ -4965,13 +4965,13 @@ void CDPSrvr::OnSetTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 		OBJID idTarget;
 		BYTE bClear;
 
-		ar >> idTarget >> bClear;	// idTarget은 MOVER라고 가정하자.
+		ar >> idTarget >> bClear;	// Assume idTarget is a MOVER.
 
-		if( bClear == 2 )		// 2 : 타겟잡은놈을 기억.
+		if( bClear == 2 )		// 2 : remember who targeted
 			pUser->m_idSetTarget = idTarget;
-		if( bClear < 2 )		// 0 / 1 : 타겟잡은놈에게 나를 기록 / 타겟잡은놈에게서 나를 지움.
+		if( bClear < 2 )		// 0 / 1 : record myself on the one who targeted / erase myself from the one who targeted.
 		{
-			CMover *pTarget = prj.GetMover( idTarget );		// 타겟의 포인터
+			CMover *pTarget = prj.GetMover( idTarget );		// Pointer of the target
 			if( IsValidObj( pTarget ) )
 			{
 				if( pUser->IsDie() == TRUE || pTarget->IsDie() == TRUE )
@@ -4979,9 +4979,9 @@ void CDPSrvr::OnSetTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 					return;
 				}
 
-				if( bClear )	// 타겟이 해제됬다.
+				if( bClear )	// The target has been released.
 				{
-					if( pTarget->m_idTargeter == pUser->GetId() )	// 자기가 잡았던 타겟만 자기가 풀수있다.
+					if( pTarget->m_idTargeter == pUser->GetId() )	// Only the one who targeted can release it.
 					{
 						pTarget->m_idTargeter = NULL_ID;
 						DWORD	dwTmpTick = GetTickCount();
@@ -4989,14 +4989,14 @@ void CDPSrvr::OnSetTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 						if( pUser->m_pActMover->GetCastingEndTick() > dwTmpTick && ( nTmpSkillID == SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) || nTmpSkillID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) ) )
 						{
 							pUser->m_pActMover->SetCastingEndTick(0);
-							pUser->m_pActMover->ClearState();				// 상태 클리어하고 다시 맞춤.
+							pUser->m_pActMover->ClearState();				// Clear the state and set it again.
 						}
 					}
 				}
 				else
 				{
-					if( pTarget->m_idTargeter == NULL_ID )			// 타겟잡은 사람이 없을때만 타게터를 박을 수 있다. 0819
-						pTarget->m_idTargeter = pUser->GetId();		// pUser가 타겟을 잡았다.
+					if( pTarget->m_idTargeter == NULL_ID )			// A targeter can be set only when nobody has targeted. 0819
+						pTarget->m_idTargeter = pUser->GetId();		// pUser has targeted.
 				}
 			}
 		}
@@ -5105,7 +5105,7 @@ void CDPSrvr::OnModifyMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	}
 }
 
-// 운영자의 소환 명령어 
+// GM summon command
 // void CDPSrvr::OnSummonPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 // {
 // 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -5194,7 +5194,7 @@ void CDPSrvr::OnChangeFace( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{	
-		if(dwFaceNum == pUser->m_dwHeadMesh ) return;	// 헤어 바꾸기 오류 수정
+		if(dwFaceNum == pUser->m_dwHeadMesh ) return;	// Fix hair change bug
 
 		if( pUser->IsDie() == TRUE )
 		{
@@ -5267,11 +5267,11 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	{
 	if( bGamma )
 	{			
-	if( pUser->IsBaseJob() )	// 1차 전직
+	if( pUser->IsBaseJob() )	// First job change
 	{
 	if( pUser->GetLevel() != MAX_JOB_LEVEL )
 	{
-	pUser->AddDefinedText( TID_GAME_CHGJOBLEVEL15 ); // "레벨 15가 되야 전직할수 있습니다"
+	pUser->AddDefinedText( TID_GAME_CHGJOBLEVEL15 ); // "You must be level 15 to change jobs"
 	return;
 	}			
 
@@ -5291,7 +5291,7 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	{
 	if( pUser->GetLevel() < MAX_JOB_LEVEL + MAX_EXP_LEVEL )
 	{
-	pUser->AddDefinedText( TID_LIMIT_CHANGEJOBLEVEL, "" );	// 60레벨이 되야 전직을 할수 있습니다
+	pUser->AddDefinedText( TID_LIMIT_CHANGEJOBLEVEL, "" );	// You must be level 60 to change jobs
 	return;
 	}
 
@@ -5309,18 +5309,18 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	{
 	FLItemElem* pItemElem = pUser->m_Inventory.GetAtByItemId( ITEM_INDEX( 10425, II_SYS_SYS_SCR_CHACLA ) );
 	if( IsUsableItem( pItemElem ) == FALSE || pUser->IsBaseJob() || pUser->GetJob() == nJob ) 
-	{	// 인벤토리에 아이템이 없거나 방랑자거나 같은 직업을 바구려면 리턴
+	{	// Return if the item is not in the inventory, the user is a Vagrant, or the job is unchanged
 	return;
 	}
 
 	if( pUser->IsExpert() )
 	{
-	if( JOB_VAGRANT == nJob || MAX_EXPERT <= nJob)	// Expert 계열이 아니면 리턴
+	if( JOB_VAGRANT == nJob || MAX_EXPERT <= nJob)	// Return if not an Expert class
 	return;
 	}
 	else
 	{
-	if( nJob < MAX_EXPERT || MAX_PROFESSIONAL <= nJob )	// Pro 계열이 아니면 리턴
+	if( nJob < MAX_EXPERT || MAX_PROFESSIONAL <= nJob )	// Return if not a Pro class
 	return;
 	}
 
@@ -5339,7 +5339,7 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, pItemElem->GetProp()->dwSfxObj3, pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	pUser->AddDefinedText( TID_GAME_CHANGECLASS, "%s", prj.m_aJob[pUser->GetJob()].szName );
 
-	// 상용화 아이템 사용 로그 삽입
+	// Insert paid-item use log
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
 	pUser->RemoveItem( pItemElem->m_dwObjId, 1 );
 	}
@@ -5433,7 +5433,7 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 	ar.WriteString( info.RecvName );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+//   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
 // 	if( info.SendName != NULL && _tcslen( info.SendName ) > 0 )
 // 	{
 // 		TCHAR szSendName[MAX_NAME] = { 0, };
@@ -5454,9 +5454,9 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 	ar << info.WorldId;
 // 	ar << info.Gold;
 // 	ar << info.Gold2;
-// 	ar << info.ItemNo; // 아이템 고유번호
-// 	ar << info.Negudo; // 내구도 
-// 	ar << info.MaxNegudo; // 내구도 
+//   ar << info.ItemNo; // Item unique number
+//   ar << info.Negudo; // Durability
+//   ar << info.MaxNegudo; // Durability
 // 	if( _tcslen( info.szItemName ) == 0 )
 // 	{
 // 		FLSPrintf( info.szItemName, _countof( info.szItemName ), "%d", -1 );
@@ -5675,8 +5675,8 @@ void CDPSrvr::OnBlock( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /
 }
 
 DWORD WhatEleCard( DWORD dwItemType )
-{	// 속성 제련 용 카드의 종류가 
-	// 속성 당 하나로 통합됨
+{	// The types of cards for elemental smelting
+	// were unified into one per element
 	switch( dwItemType )
 	{
 	case SAI79::FIRE:
@@ -5779,7 +5779,7 @@ void CDPSrvr::OnPiercing( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 	}
 }
 
-// 피어싱 옵션 제거(카드 제거)
+// Remove piercing option (remove card)
 void CDPSrvr::OnPiercingRemove( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
 	OBJID objId1, objId2;
@@ -5826,15 +5826,15 @@ void CDPSrvr::OnCreateSfxObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	}
 }
 
-// 1000 단위의 퍼센트를 넘긴다.
-// dwID - 제련 아이템 아이디, n - 제련 단계 
+// Pass a percentage in units of 1000.
+// dwID - smelting item ID, n - smelting level
 int GetEnchantPercent( DWORD dwID, int n )
 {
 	static int nPersent1[10] = { 1000, 1000, 700, 500, 400, 300, 200, 100, 50, 20 };
 	static int nPersent2[10] = { 1000, 1000, 900, 750, 550, 400, 250, 150, 80, 40 };
 
 	float fFactor = 1.0f;
-	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && n >= 3 )	// 제련 4부터 10% 확률 감소 
+	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && n >= 3 )	// From smelting 4, the probability decreases by 10%
 		fFactor = 0.9f;
 
 	if( dwID == ITEM_INDEX( 3233, II_GEN_MAT_DIE_TWELVE ) )
@@ -5875,12 +5875,12 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	if( IsValidObj( pUser ) == FALSE )
 		return;
 
-	// 1. 개선된 handler에 실행해보고 성공하면 리턴
+	// 1. Try it on the improved handler and return if it succeeds
 	CAr kCloneAr( ar );
 	if( FLItemAction::GetInstance().ItemApplyHandler( *pUser, kCloneAr ) == true )
 		return;
 
-	// 2. 기존 handler에 실행
+	// 2. Run it on the existing handler
 	DWORD dwMaterial, dwTarget;
 	ar >> dwMaterial >> dwTarget;
 	if( pUser->IsDie() == TRUE )
@@ -5959,17 +5959,17 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		// 				0, TID_GAME_USE_BLESSEDNESS_INFO, TID_GAME_BLESSEDNESS_INVALID_ITEM,
 		// 				"r", "::Blessedness" );
 		// 			break;
-		// 		case ITEM_INDEX( 26614, II_SYS_SYS_SCR_EATPETAWAKE ):	// 먹펫 각성
+		//     case ITEM_INDEX( 26614, II_SYS_SYS_SCR_EATPETAWAKE ):  // Eat Pet awakening
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eEatPet,
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "EATPETAWAKE" );
 		// 			break;
-		// 		case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ):	// 시스템 펫 각성
+		//     case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ):  // System pet awakening
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet, 
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "PETAWAKE" );
 		// 			break;
-		// 		case ITEM_INDEX( 20025, II_SYS_SYS_SCR_PETAWAKECANCEL ):		// 시스템 펫 각성 취소
+		//     case ITEM_INDEX( 20025, II_SYS_SYS_SCR_PETAWAKECANCEL ):  // System pet awakening cancel
 		// 			b	= DoUseItemTarget_InitializeRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet,
 		// 				TID_GAME_PETAWAKECANCEL_S00, TID_GAME_PETAWAKECANCEL_E00,
 		// 				"r", "PETAWAKECANCEL" );
@@ -5997,7 +5997,7 @@ void CDPSrvr::OnSmeltSafety( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 {
 	OBJID dwItemId, dwItemMaterialId, dwItemProtScrId, dwItemSmeltScrId;
 
-	//	pItemSmeltScrId - 일반제련시의 제련두루마리(사용안할시엔 Client에서 NULL_ID를 입력)
+	// pItemSmeltScrId - smelting scroll for normal smelting (when unused, the Client passes NULL_ID)
 	ar >> dwItemId >> dwItemMaterialId >> dwItemProtScrId >> dwItemSmeltScrId;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -6015,13 +6015,13 @@ void CDPSrvr::OnSmeltSafety( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			return;
 		}
 		// 康
-		if( pUser->m_vtInfo.GetOther() || pUser->m_vtInfo.VendorIsVendor() )	// 거래중인 대상이 있으면?
+		if( pUser->m_vtInfo.GetOther() || pUser->m_vtInfo.VendorIsVendor() )	// If there is a trade partner?
 		{
 			pUser->AddSmeltSafety( 0 );
 			return;
 		}
 
-		// 인벤토리에 있는지 장착되어 있는지 확인을 해야 함
+		// Must check whether it is in the inventory or equipped
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId );
 		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemMaterialId );
 		FLItemElem* pItemElem2	= pUser->m_Inventory.GetAtId( dwItemProtScrId );
@@ -6039,14 +6039,14 @@ void CDPSrvr::OnSmeltSafety( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			return;
 		}
 
-		// 장착되어 있는 아이템은 제련 못함
+		// Equipped items cannot be smelted
 		if( pUser->m_Inventory.IsEquip( dwItemId ) )
 		{
 			pUser->AddSmeltSafety( 0 );
 			return;
 		}
 
-		if( pItemElem0->m_nResistSMItemId != 0 ) // 상용화 아이템 적용중이면 불가능
+		if( pItemElem0->m_nResistSMItemId != 0 ) // Not possible while a paid item is applied
 		{
 			pUser->AddSmeltSafety( 0 );
 			return;
@@ -6077,12 +6077,12 @@ void CDPSrvr::OnEnchant( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			return;
 
 		// 康
-		if( pUser->m_vtInfo.GetOther() )	// 거래중인 대상이 있으면?
+		if( pUser->m_vtInfo.GetOther() )	// If there is a trade partner?
 			return;
-		if( pUser->m_vtInfo.VendorIsVendor() )		// 내가 팔고 있으면?
+		if( pUser->m_vtInfo.VendorIsVendor() )		// If I am selling?
 			return;
 
-		// 인벤토리에 있는지 장착되어 있는지 확인을 해야 함
+		// Must check whether it is in the inventory or equipped
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId );
 		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemMaterialId );		
 
@@ -6097,7 +6097,7 @@ void CDPSrvr::OnEnchant( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
-	int nPayPenya = 100000; //속성제련 제거시 필요한 페냐
+	int nPayPenya = 100000; //Penya required to remove elemental smelting
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( !IsValidObj( pUser ) )
@@ -6118,27 +6118,27 @@ void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		pUser->AddRemoveAttribute( FALSE );
 		return;
 	}
-	// 무기나 방어구만 가능
+	// Only weapons or armor allowed
 	if( !FLItemElem::IsEleRefineryAble(pItemElem->GetProp()) )
 	{
 		pUser->AddRemoveAttribute( FALSE );
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM , "" );
 		return;
 	}
-	if( pItemElem->m_nResistSMItemId != 0 ) // 상용화 아이템 적용중이면 불가능
+	if( pItemElem->m_nResistSMItemId != 0 ) // Not possible while a paid item is applied
 	{
 		pUser->AddRemoveAttribute( FALSE );
 		pUser->AddDefinedText( TID_GAME_NOTUPGRADE , "" );
 		return;
 	}
-	// 장착되어 있는지 확인을 해야 함.
+	// Must check whether it is equipped.
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
 		pUser->AddRemoveAttribute( FALSE );
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 		return;
 	}
-	// 10만 페냐 이상을 소지해야만 속성 제거 가능.
+	// You must hold at least 100,000 Penya to remove the element.
 	//	if( pUser->GetGold() < nPayPenya )
 	if( pUser->CheckUserGold( nPayPenya, false ) == false )
 	{
@@ -6147,7 +6147,7 @@ void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 
-	// 현재 무기에 속성이 적용되어 있어야 가능.
+	// Possible only if an element is applied to the current weapon.
 	if( (pItemElem->m_byItemResist != SAI79::NO_PROP) && (pItemElem->m_nResistAbilityOption > 0) )
 	{
 		pUser->AddGold( -nPayPenya );
@@ -6159,7 +6159,7 @@ void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		pUser->UpdateItem( (BYTE)pItemElem->m_dwObjId, UI_RAO,  0 );
 		pUser->AddRemoveAttribute( TRUE );
 
-		// 속성제련 제거 성공 로그
+		// Elemental smelting removal success log
 		LogItemInfo aLogItem;
 		//aLogItem.Action = "O";
 		//aLogItem.SendName = pUser->GetName();
@@ -6214,7 +6214,7 @@ void CDPSrvr::OnRandomScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			return;
 		}
 
-		// 인벤토리에 있는지 장착되어 있는지 확인을 해야 함
+		// Must check whether it is in the inventory or equipped
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwId1 );
 		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwId2 );
 		if( IsUsableItem( pItemElem0 ) == FALSE || IsUsableItem( pItemElem1 ) == FALSE )
@@ -6299,7 +6299,7 @@ void CDPSrvr::OnRandomScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 			pUser->RemoveItem( dwId2, 1 );		
 
-			// 아이템 박기 성공~
+			// Item socketing succeeded~
 			pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
 			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
 
@@ -6344,8 +6344,8 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			return;
 		}
 
-		// 인벤토리에 있는지 장착되어 있는지 확인을 해야 함
-		// 인벤토리에 있는지 검사
+		// Must check whether it is in the inventory or equipped
+		// Check whether it is in the inventory
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId0 );
 		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemId1 );
 
@@ -6363,7 +6363,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			return;
 		}
 
-		// 방어구(슈트만), 무기류가 아니면 제련불가능
+		// Smelting is impossible unless it is armor (suit only) or a weapon
 		if( !( ( pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 			pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ) ||
 			( ( pItemElem0->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem0->GetProp()->dwItemKind2 == IK2_ARMORETC ) 
@@ -6373,7 +6373,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			return;			
 		}
 
-		if( pItemElem0->m_nResistSMItemId != 0 ) // 이미적용한 아이템이면 불가능
+		if( pItemElem0->m_nResistSMItemId != 0 ) // Not possible if the item is already applied
 		{
 			return;	
 		}
@@ -6382,7 +6382,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 
 		if( pItemElem1->GetProp()->dwItemKind2 == IK2_SYSTEM )
 		{
-			// 속성 공격력 추가
+			// Add elemental attack power
 			if( pItemElem1->m_dwItemId == ITEM_INDEX( 10277, II_CHR_SYS_SCR_FIREASTONE ) ||
 				pItemElem1->m_dwItemId == ITEM_INDEX( 10278, II_CHR_SYS_SCR_WATEILSTONE ) ||
 				pItemElem1->m_dwItemId == ITEM_INDEX( 10279, II_CHR_SYS_SCR_WINDYOSTONE ) ||
@@ -6396,7 +6396,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					return;	
 				}
 			}
-			else // 속성 방어력 추가
+			else // Add elemental defense
 				if(	pItemElem1->m_dwItemId == ITEM_INDEX( 10282, II_CHR_SYS_SCR_DEFIREASTONE ) ||
 					pItemElem1->m_dwItemId == ITEM_INDEX( 10283, II_CHR_SYS_SCR_DEWATEILSTONE ) ||
 					pItemElem1->m_dwItemId == ITEM_INDEX( 10284, II_CHR_SYS_SCR_DEWINDYOSTONE ) ||
@@ -6409,7 +6409,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 						return;	
 					}
 				}
-				else // 속성 제거
+				else // Remove element
 					if( pItemElem1->m_dwItemId == ITEM_INDEX( 10276, II_CHR_SYS_SCR_TINEINEDSTONE ) )
 					{
 						if( pItemElem0->m_byItemResist == SAI79::NO_PROP )
@@ -6430,7 +6430,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			return;	
 		}
 
-		// 성공
+		// Success
 
 		if( bResistDelete )
 		{
@@ -6441,7 +6441,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			pItemElem0->m_nResistSMItemId = pItemElem1->m_dwItemId;
 		}
 
-		// 로그
+		// Log
 		g_dpDBClient.SendLogSMItemUse( "5", pUser, pItemElem1, pItemElem1->GetProp() );
 		LogItemInfo aLogItem;
 		//aLogItem.Action = "5";
@@ -6478,21 +6478,21 @@ void CDPSrvr::OnRequestGuildRank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 	DWORD	ver;
 
-	//	버젼 정보를 받는다.
+	//  Receive version info.
 	ar >> ver;
 
-	// 갱신된지 하루가 지났는지 체크
+	// Check whether a day has passed since the last update
 	if ( tm_update.GetHours() >= 24 )
 	{
-		// TRANS 서버에게 다시 랭크 정보를 갱신할 것을 요청한다.
+		// Request the TRANS server to update the rank info again.
 		g_dpDBClient.UpdateGuildRanking();
 	}
 	else
 	{
-		// 랭크 정보 버젼이 다를 경우엔 랭크 정보를 보내게 된다.
+		// If the rank info version differs, the rank info will be sent.
 		if ( CGuildRank::Instance()->m_Version != ver )
 		{
-			// 랭킹 정보를 보낸다.
+			// Send the ranking info.
 			FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 			if( IsValidObj( pUser ) )
 			{
@@ -6633,14 +6633,14 @@ void CDPSrvr::OnChatting( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			}
 			else
 			{
-				// 채팅멤버가 아님
+				// Not a chat member
 				pUser->m_idChatting = 0;
 				pUser->AddDeleteChatting();
 			}
 		}
 		else
 		{
-			// 채팅방이 없음.
+			// There is no chat room.
 			pUser->m_idChatting = 0;
 			pUser->AddDeleteChatting();
 		}
@@ -6784,7 +6784,7 @@ void CDPSrvr::OnGameMasterWhisper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 	}
 }
 
-// 현상금 걸기 패킷 
+// Bounty placement packet
 void CDPSrvr::OnNWWantedGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	int		nGold;
@@ -6802,7 +6802,7 @@ void CDPSrvr::OnNWWantedGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 		return;
 	}
 
-	if( pUser->m_idMurderer == 0 )		// 나를 죽인자가 없었으면 현상금을 걸 수 없다.
+	if( pUser->m_idMurderer == 0 )		// A bounty cannot be placed if nobody killed me.
 		return;
 
 	if( szMsg[0] == '\0' )
@@ -6811,10 +6811,10 @@ void CDPSrvr::OnNWWantedGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	if( strlen(szMsg) > WANTED_MSG_MAX )
 		return;
 
-	if( nGold < MIN_INPUT_REWARD || nGold > MAX_INPUT_REWARD )			// 현상금은 최소 1000패냐에서 최대 2억 패냐까지 걸 수 있다. 
+	if( nGold < MIN_INPUT_REWARD || nGold > MAX_INPUT_REWARD )			// A bounty can be placed from a minimum of 1000 Penya to a maximum of 200 million Penya.
 		return;
 
-	int nTax = MulDiv( nGold, 10, 100 );					// 건 현상금의 10%는 수수료로 지급된다. 
+	int nTax = MulDiv( nGold, 10, 100 );					// 10% of the placed bounty is paid as a fee.
 
 	//	if( pUser->GetGold() >= (nGold + nTax) ) 
 	if( pUser->CheckUserGold( ( nGold + nTax ), false ) == true )
@@ -6833,7 +6833,7 @@ void CDPSrvr::OnNWWantedGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 }
 
 
-// 현상금 리스트 요청 패킷
+// Bounty list request packet
 void CDPSrvr::OnNWWantedList( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -6882,7 +6882,7 @@ void CDPSrvr::OnNWWantedName( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 }
 
 
-// 현상범 자세한정보 요청 패킷 
+// Detailed wanted-criminal info request packet
 void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	char szPlayer[64];
@@ -6907,8 +6907,8 @@ void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 		//		if( pUser->GetGold() >= nGold ) 
 		if( pUser->CheckUserGold( nGold, false ) == true )
 		{
-			D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );		// 현상범의 위치 
-			BYTE		byOnline = 0;					// 1 이면 online
+			D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );		// Location of the wanted criminal
+			BYTE		byOnline = 0;					// 1 means online
 			DWORD		dwWorldID = 0;
 			LPCTSTR		lpszWorld = "";
 
@@ -6928,7 +6928,7 @@ void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 		} 
 		else
 		{
-			pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );	// 인벤에 돈이부족
+			pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );	// Not enough money in inventory
 		}
 	}
 }
@@ -6939,8 +6939,8 @@ void CDPSrvr::OnReqLeave( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	if( !IsValidObj( pUser ) )
 		return;
 
-	if( pUser->m_dwLeavePenatyTime == 0 )	// 페널티 타임을 세팅한 적이 없는가?
-		pUser->m_dwLeavePenatyTime = ::timeGetTime() + TIMEWAIT_CLOSE * 1000;	//  세팅 
+	if( pUser->m_dwLeavePenatyTime == 0 )	// Has the penalty time never been set?
+		pUser->m_dwLeavePenatyTime = ::timeGetTime() + TIMEWAIT_CLOSE * 1000;	//  Set
 }
 
 void CDPSrvr::OnStateMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -6983,16 +6983,16 @@ void CDPSrvr::OnChangeMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	{	
 		switch( nFlag )
 		{
-		case 0:	// 자동 PK ON
+		case 0:	// Auto PK ON
 			pUser->SetMode( FREEPK_MODE );
 			break;
-		case 1:	// 자동 PK OFF
+		case 1:	// Auto PK OFF
 			pUser->SetNotMode( FREEPK_MODE );
 			break;
-		case 2:	// 자동 PVP ON
+		case 2:	// Auto PVP ON
 			pUser->SetMode( PVPCONFIRM_MODE );
 			break;
-		case 3:	// 자동 PVP OFF
+		case 3:	// Auto PVP OFF
 			pUser->SetNotMode( PVPCONFIRM_MODE );
 			break;
 		}
@@ -7104,7 +7104,7 @@ void CDPSrvr::PutCreateItemLog( FLWSUser* pUser, FLItemElem* pItemElem, const ch
 	OnLogItem( logitem );
 }
 
-// 클라로부터 탈출요청이 들어옴
+// Escape request came from the client
 void CDPSrvr::OnDoEscape( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -7181,7 +7181,7 @@ void CDPSrvr::OnCheering( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			//	pSrc->GetAngle(), pSrc->m_pActMover->GetState(), pSrc->m_pActMover->GetStateFlag(), 
 			//	pSrc->m_dwMotion, pSrc->m_pActMover->m_nMotionEx, pSrc->m_pModel->m_nLoop, pSrc->m_dwMotionOption, g_TickCount.GetTickCount(), TRUE );
 
-			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10445, II_CHEERUP ) ); // 응원 아이템
+			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10445, II_CHEERUP ) ); // Cheer item
 			if( pItemProp )
 			{
 				g_xApplyItemEffect->DoApplyEffect( pTarget, pTarget, pItemProp );
@@ -7312,11 +7312,11 @@ void CDPSrvr::OnReturnScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	{
 		static char* szPos[] = { "flaris",	"saintmorning",	"darkon" };
 		pUser->m_lpszVillage = szPos[nSelect];
-		pUser->AddReturnScroll();	//응답을 보내면 '귀환의 두루마리'아이템을 사용한다.	
+		pUser->AddReturnScroll();	//If a response is sent, the 'Scroll of Return' item is used.
 	}
 	else
 	{
-		// 저장된 위치로 돌아가기 
+		// Return to the saved location
 		if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) ) )
 			pUser->DoUseItemVirtual( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), TRUE );
 	}
@@ -7366,11 +7366,11 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 		}
 
 		//raiders.2006.11.27
-		if( pUser->m_vtInfo.GetOther() )	// 거래중인 대상이 있으면?
+		if( pUser->m_vtInfo.GetOther() )	// If there is a trade partner?
 			return;
-		if( pUser->m_vtInfo.VendorIsVendor() )		// 내가 팔고 있으면?
+		if( pUser->m_vtInfo.VendorIsVendor() )		// If I am selling?
 			return;
-		if( pUser->m_bBank )				// 창고를 열고 있으면?
+		if( pUser->m_bBank )				// If the bank is open?
 			return;
 		if( pUser->m_bAllAction == FALSE )
 			return;
@@ -7458,7 +7458,7 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 				return;
 			}
 
-			pUser->AddGold( -nTotGold, TRUE );	// 사용료 지급
+			pUser->AddGold( -nTotGold, TRUE );	// Pay the usage fee
 
 			FLItemElem	itemElem;
 			if( pItemElem )
@@ -7569,12 +7569,12 @@ void CDPSrvr::OnQueryGetMailItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 				}
 
 
-				// 기본 보관일수 지났는지를 검사하여 보관료 부과한다.
+				// Check whether the basic storage days have passed and charge the storage fee.
 				int nDay = 0;
 				DWORD dwTime = 0;
 				pMail->GetMailInfo( &nDay, &dwTime );
 
-				// 기본 보관일수가 지났다!!!
+				// The basic storage days have passed!!!
 				if( (MAX_KEEP_MAX_DAY*24) - dwTime > (MAX_KEEP_BASIC_DAY*24) )
 				{
 					FLOAT fCustody = 0.0f;
@@ -7703,7 +7703,7 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 		{
 			switch( pMailBox->m_nStatus )
 			{
-			case CMailBox::data:	// 데이터가 들어있는 메일 박스면 바로 사용자 전송
+			case CMailBox::data:	// If the mailbox already holds data, send it to the user right away
 				{
 					if( nClientReqCount <= 1 )
 					{
@@ -7718,7 +7718,7 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 					// 						FLERROR_LOG( PROGRAM_NAME, _T( "CMailBox::data [%d]" ), dpidUser );
 				}
 				break;
-			case CMailBox::nodata:	// 데이터가 없는 메일 박스면 트랜스 서버에 정보 요청, 상태는 읽는 중
+			case CMailBox::nodata:	// If the mailbox has no data, request the info from the trans server; state is reading
 				{
 					if( nClientReqCount >= 2 )
 					{
@@ -7732,7 +7732,7 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 					pMailBox->m_nStatus		= CMailBox::read;
 				}
 				break;
-			case CMailBox::read:	// 데이터를 요청하고 대기하는 상태면 무시
+			case CMailBox::read:	// If data has been requested and it is waiting, ignore
 				{
 					if( nClientReqCount >= 2 )
 					{
@@ -7750,7 +7750,7 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 				break;
 			}
 		}
-		else // 월드서버에 유저의 메일박스가 없다. 트랜스에 요청
+		else // The user's mailbox is not on the world server. Request it from trans
 		{
 			if( pUser->GetCheckTransMailBox() == FALSE )
 			{
@@ -7793,7 +7793,7 @@ void CDPSrvr::OnGCApp( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 #endif
 		CGuild *pGuild = pUser->GetGuild();
 
-		// 길드가 없거나 길드장이 아니면 신청 불가
+		// Cannot apply if there is no guild or you are not the guild leader
 		if( pGuild == NULL || pGuild->IsMaster( pUser->m_idPlayer ) == FALSE )
 		{
 			pUser->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_GUILD_LEADER ) );
@@ -7805,7 +7805,7 @@ void CDPSrvr::OnGCApp( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 			CGuild* pGuild	= g_GuildMng.GetGuild( pUser->m_idGuild );
 			if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 			{
-				// 1:1길드대전에 입찰한 길드는 입찰 불가능하다.
+				// A guild that bid on the 1:1 guild war cannot bid.
 				int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( pUser );
 				if( nIndex != NULL_ID )
 				{
@@ -7877,22 +7877,22 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			return;
 		}
 
-		// 캐릭터를 선택할수 있는 시간인지 검사
+		// Check whether it is time when characters can be selected
 		if( g_GuildCombatMng.m_nGCState != CGuildCombat::NOTENTER_COUNT_STATE ) 
 		{
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.		
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //You cannot write the roster right now.
 			return;
 		}
 
-		// 캐릭터를 선택할수 있는 길드 인지 검사
+		// Check whether it is a guild that can select characters
 		if( g_GuildCombatMng.IsRequestWarGuild( pUser->m_idGuild, FALSE ) == FALSE )
 		{
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP_FAIL) );	//길드대전 입찰을 하지 않았거나 최종 선발 길드순위에 들지 못했습니다.		
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP_FAIL) );	//You did not bid on the guild war or did not make the final selected guild ranking.
 			return;
 		}
 
 		CGuild* pGuild	= g_GuildMng.GetGuild( pUser->m_idGuild );
-		// 캐릭터를 선택할수 잇는것은 마스터와 킹핀급이다.
+		// Only the Master and Kingpin rank can select characters.
 		BOOL bMK = FALSE;
 		if( pGuild )
 		{
@@ -7909,7 +7909,7 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		{
 			if( bWindow == FALSE )
 			{
-				// 윈도우 메세지가 아니므로 Settting
+				// Not a window message, so Set
 				int nSize = 0;
 				u_long uidPlayer = NULL_PLAYER_ID, uidDefender = NULL_PLAYER_ID;
 				std::vector< u_long > vecSelectPlayer;
@@ -7933,22 +7933,22 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					if( IsValidObj( pUsertmp ) )
 					{
 						CGuildMember* pGuildMember = pGuild->GetMember( uidPlayer );
-						// 길드의 맴버
+						// Guild members
 						if( pGuildMember )
 						{
-							// 마스터가 리스트에 있는지?
+							// Is the master in the list?
 							if( pGuild->IsMaster( pUsertmp->m_idPlayer ) )
 								bMasterOrKinpin = TRUE;
-							// 킹핀이 리스트에 있는지?
+							// Is the kingpin in the list?
 							if( pGuildMember->m_nMemberLv == GUD_KINGPIN )
 								bMasterOrKinpin = TRUE;
-							// 디펜더가 리스트에 있는지?
+							// Is the defender in the list?
 							if( pUsertmp->m_idPlayer == uidDefender )
 								bDefender = TRUE;
 						}
 					}
 				}
-				// 마스터는 디펜더가 될수 없음.
+				// The master cannot be a defender.
 				if( 1 < nSize && pGuild->IsMaster( uidDefender ) )
 					bMastertoDefender = TRUE;
 
@@ -7961,7 +7961,7 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					g_GuildCombatMng.SelectPlayerClear( pUser->m_idGuild );
 					for( int veci = 0 ; veci < (int)( vecSelectPlayer.size() ) ; ++veci )
 					{
-						// 최대 인원수 이상은 안들어가짐.
+						// Cannot enter more than the maximum number of people.
 						if( veci >= g_GuildCombatMng.m_nMaxJoinMember )
 							break;
 
@@ -7971,10 +7971,10 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 							if( IsValidObj( pUsertmp ) )
 							{
 								CGuildMember* pGuildMember = pGuild->GetMember( uidPlayer );
-								// 길드의 맴버
+								// Guild members
 								if( pGuildMember )
 								{
-									// 레벨이 30이상만 참여가능
+									// Only level 30 or higher can participate
 									if( 30 <= pUsertmp->GetLevel() )
 									{
 										g_GuildCombatMng.AddSelectPlayer( pUser->m_idGuild, uidSelectPlayer );
@@ -8060,7 +8060,7 @@ void CDPSrvr::OnGCGetPenyaGuild( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		CGuild *pGuild = pUser->GetGuild();		
 		if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 		{
-			// 신청금액 및 보상이 있는가?
+			// Is there an application fee and reward?
 			__int64 nGetPenya = 0;
 			BOOL bFind = FALSE;
 			CGuildCombat::__GCRESULTVALUEGUILD ResultValueGuild = { 0 };
@@ -8108,7 +8108,7 @@ void CDPSrvr::OnGCGetPenyaPlayer( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 			return;
 		}
 
-		// 보상이 있는가?
+		// Is there a reward?
 		__int64 nGetPenya = 0;
 		BOOL bFind = FALSE;
 		CGuildCombat::__GCRESULTVALUEPLAYER ResultValuePlayer = { 0 };
@@ -8192,17 +8192,17 @@ void CDPSrvr::OnSummonFriend( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 		if( nState != 0 )
 		{
 			DWORD dwMsgId = 0;
-			if( nState == 1 )	// 거래중
+			if( nState == 1 )	// Trading
 				dwMsgId = TID_GAME_TRADE_NOTUSE;
-			else if( nState == 2 ) // 죽음
+			else if( nState == 2 ) // Dead
 				dwMsgId = TID_GAME_DIE_NOTUSE;
-			else if( nState == 3 ) // 개인상점 중
+			else if( nState == 3 ) // In a private shop
 				dwMsgId = TID_GAME_VENDOR_NOTUSE;
-			else if( nState == 4 ) // 전투중
+			else if( nState == 4 ) // In combat
 				dwMsgId = TID_GAME_ATTACK_NOTUSE;
-			else if( nState == 5 ) // 비행중
+			else if( nState == 5 ) // Flying
 				dwMsgId = TID_GAME_FLY_NOTUSE;
-			else if( nState == 6 ) // 듀얼중
+			else if( nState == 6 ) // In a duel
 				dwMsgId = TID_GAME_ATTACK_NOTUSE;
 
 			pUser->AddDefinedText( TID_GAME_STATE_NOTUSE, "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8228,17 +8228,17 @@ void CDPSrvr::OnSummonFriend( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 				if( nState != 0 )
 				{
 					DWORD dwMsgId = 0;
-					if( nState == 1 )	// 거래중
+					if( nState == 1 )	// Trading
 						dwMsgId = TID_GAME_TRADE_NOTUSE1;
-					else if( nState == 2 ) // 죽음
+					else if( nState == 2 ) // Dead
 						dwMsgId = TID_GAME_DIE_NOTUSE1;
-					else if( nState == 3 ) // 개인상점 중
+					else if( nState == 3 ) // In a private shop
 						dwMsgId = TID_GAME_VENDOR_NOTUSE1;
-					else if( nState == 4 ) // 전투중
+					else if( nState == 4 ) // In combat
 						dwMsgId = TID_GAME_ATTACK_NOTUSE1;
-					else if( nState == 5 ) // 비행중
+					else if( nState == 5 ) // Flying
 						dwMsgId = TID_GAME_FLY_NOTUSE1;
-					else if( nState == 6 ) // 듀얼중
+					else if( nState == 6 ) // In a duel
 						dwMsgId = TID_GAME_ATTACK_NOTUSE1;
 
 					pUser->AddDefinedText( TID_GAME_STATE_NOTUSE, "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8313,17 +8313,17 @@ void CDPSrvr::OnSummonFriendConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 			if( nState != 0 )
 			{
 				DWORD dwMsgId = 0;
-				if( nState == 1 )	// 거래중
+				if( nState == 1 )	// Trading
 					dwMsgId = TID_GAME_TRADE_NOTUSE;
-				else if( nState == 2 ) // 죽음
+				else if( nState == 2 ) // Dead
 					dwMsgId = TID_GAME_DIE_NOTUSE;
-				else if( nState == 3 ) // 개인상점 중
+				else if( nState == 3 ) // In a private shop
 					dwMsgId = TID_GAME_VENDOR_NOTUSE;
-				else if( nState == 4 ) // 전투중
+				else if( nState == 4 ) // In combat
 					dwMsgId = TID_GAME_ATTACK_NOTUSE;
-				else if( nState == 5 ) // 비행중
+				else if( nState == 5 ) // Flying
 					dwMsgId = TID_GAME_FLY_NOTUSE;
-				else if( nState == 6 ) // 듀얼중
+				else if( nState == 6 ) // In a duel
 					dwMsgId = TID_GAME_ATTACK_NOTUSE;
 
 				pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8335,17 +8335,17 @@ void CDPSrvr::OnSummonFriendConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 			if( nState != 0 )
 			{
 				DWORD dwMsgId = 0;
-				if( nState == 1 )	// 거래중
+				if( nState == 1 )	// Trading
 					dwMsgId = TID_GAME_TRADE_NOTUSE1;
-				else if( nState == 2 ) // 죽음
+				else if( nState == 2 ) // Dead
 					dwMsgId = TID_GAME_DIE_NOTUSE1;
-				else if( nState == 3 ) // 개인상점 중
+				else if( nState == 3 ) // In a private shop
 					dwMsgId = TID_GAME_VENDOR_NOTUSE1;
-				else if( nState == 4 ) // 전투중
+				else if( nState == 4 ) // In combat
 					dwMsgId = TID_GAME_ATTACK_NOTUSE1;
-				else if( nState == 5 ) // 비행중
+				else if( nState == 5 ) // Flying
 					dwMsgId = TID_GAME_FLY_NOTUSE1;
-				else if( nState == 6 ) // 듀얼중
+				else if( nState == 6 ) // In a duel
 					dwMsgId = TID_GAME_ATTACK_NOTUSE1;
 
 				pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK , "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8441,17 +8441,17 @@ void CDPSrvr::OnSummonParty( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		if( nState != 0 )
 		{
 			DWORD dwMsgId = 0;
-			if( nState == 1 )	// 거래중
+			if( nState == 1 )	// Trading
 				dwMsgId = TID_GAME_TRADE_NOTUSE;
-			else if( nState == 2 ) // 죽음
+			else if( nState == 2 ) // Dead
 				dwMsgId = TID_GAME_DIE_NOTUSE;
-			else if( nState == 3 ) // 개인상점 중
+			else if( nState == 3 ) // In a private shop
 				dwMsgId = TID_GAME_VENDOR_NOTUSE;
-			else if( nState == 4 ) // 전투중
+			else if( nState == 4 ) // In combat
 				dwMsgId = TID_GAME_ATTACK_NOTUSE;
-			else if( nState == 5 ) // 비행중
+			else if( nState == 5 ) // Flying
 				dwMsgId = TID_GAME_FLY_NOTUSE;
-			else if( nState == 6 ) // 듀얼중
+			else if( nState == 6 ) // In a duel
 				dwMsgId = TID_GAME_ATTACK_NOTUSE;
 
 			pUser->AddDefinedText( TID_GAME_STATE_NOTUSE, "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8546,15 +8546,15 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 				if( nState != 0 && nState != 5 )
 				{
 					DWORD dwMsgId = 0;
-					if( nState == 1 )	// 거래중
+					if( nState == 1 )	// Trading
 						dwMsgId = TID_GAME_TRADE_NOTUSE;
-					else if( nState == 2 ) // 죽음
+					else if( nState == 2 ) // Dead
 						dwMsgId = TID_GAME_DIE_NOTUSE;
-					else if( nState == 3 ) // 개인상점 중
+					else if( nState == 3 ) // In a private shop
 						dwMsgId = TID_GAME_VENDOR_NOTUSE;
-					else if( nState == 4 ) // 전투중
+					else if( nState == 4 ) // In combat
 						dwMsgId = TID_GAME_ATTACK_NOTUSE;
-					else if( nState == 6 ) // 듀얼중
+					else if( nState == 6 ) // In a duel
 						dwMsgId = TID_GAME_ATTACK_NOTUSE;
 
 					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK , "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8565,17 +8565,17 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 				if( nState != 0 )
 				{
 					DWORD dwMsgId = 0;
-					if( nState == 1 )	// 거래중
+					if( nState == 1 )	// Trading
 						dwMsgId = TID_GAME_TRADE_NOTUSE1;
-					else if( nState == 2 ) // 죽음
+					else if( nState == 2 ) // Dead
 						dwMsgId = TID_GAME_DIE_NOTUSE1;
-					else if( nState == 3 ) // 개인상점 중
+					else if( nState == 3 ) // In a private shop
 						dwMsgId = TID_GAME_VENDOR_NOTUSE1;
-					else if( nState == 4 ) // 전투중
+					else if( nState == 4 ) // In combat
 						dwMsgId = TID_GAME_ATTACK_NOTUSE1;
-					else if( nState == 5 ) // 비행중
+					else if( nState == 5 ) // Flying
 						dwMsgId = TID_GAME_FLY_NOTUSE1;
-					else if( nState == 6 ) // 듀얼중
+					else if( nState == 6 ) // In a duel
 						dwMsgId = TID_GAME_ATTACK_NOTUSE1;
 
 					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK , "\"%s\"", prj.GetText( dwMsgId ) );
@@ -8775,7 +8775,7 @@ void CDPSrvr::OnTrade( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 				}
 
 
-				//개인상점 중에는 거래 불가 
+				//Trading not allowed during a private shop
 				if( pUser->m_vtInfo.VendorIsVendor() || pUser->m_vtInfo.IsVendorOpen() ||
 					pTrader->m_vtInfo.VendorIsVendor() || pTrader->m_vtInfo.IsVendorOpen() )
 				{
@@ -8825,15 +8825,15 @@ void CDPSrvr::OnConfirmTrade( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 	if( pUser->m_vtInfo.GetOther() == NULL )
 	{
-		// 대전장에서는 거래를 할수 없습니다.
+		// You cannot trade in the arena.
 		if( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
 		{			
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //길드대전장 에서는 거래에 관한 모든것들을 이용 할 수 없습니다.
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
 		if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 		{
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //길드대전장 에서는 거래에 관한 모든것들을 이용 할 수 없습니다.
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
 
@@ -8859,7 +8859,7 @@ void CDPSrvr::OnConfirmTrade( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 				((FLWSUser*)pTrader)->AddComfirmTrade( pUser->GetId() );
 		}
 
-		pUser->RemoveInvisible();		// 거래를 하면 투명은 풀린다.
+		pUser->RemoveInvisible();		// Invisibility is released when trading.
 	}
 
 	return;
@@ -8952,7 +8952,7 @@ void CDPSrvr::OnTradePut( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 void CDPSrvr::OnTradePull( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_20100708 독일, 프랑스, 미국 기능 제한
+	// mirchang_20100708 Feature restriction for Germany, France, USA
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_USA )
 	{
 		return;
@@ -9053,7 +9053,7 @@ void CDPSrvr::OnTradePutGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			}
 
 			pUser->m_vtInfo.TradeSetGold( nGold );
-			pUser->AddGold( -nGold, FALSE );	// raiders.2006.11.28  인벤돈 = 인벤돈 - 거래창 돈 
+			pUser->AddGold( -nGold, FALSE );	// raiders.2006.11.28  Inventory money = inventory money - trade window money
 
 			pUser->AddTradePutGold( pUser->GetId(), nGold );
 			( (FLWSUser*)pTrader )->AddTradePutGold( pUser->GetId(), nGold );
@@ -9095,7 +9095,7 @@ void CDPSrvr::OnTradeCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 }
 
 
-// pPlayer는 지금 ok를 누른 사용자이고 pTrdaer는 먼저 ok를 누른 사용자이다.	
+// pPlayer is the user who just pressed ok and pTrdaer is the user who pressed ok first.
 void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -9131,8 +9131,8 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 		case TRADE_STEP_OK:
 			pUser->m_vtInfo.TradeSetState( TRADE_STEP_CONFIRM );	
 
-			pUser->AddTradelastConfirmOk( pUser->GetId() );					// ok를 눌렀음을 표시하게 한다.
-			( (FLWSUser*)pTrader )->AddTradelastConfirmOk( pUser->GetId() );	// ok를 눌렀음을 표시하게 한다.
+			pUser->AddTradelastConfirmOk( pUser->GetId() );					// Make it show that ok was pressed.
+			( (FLWSUser*)pTrader )->AddTradelastConfirmOk( pUser->GetId() );	// Make it show that ok was pressed.
 			break;
 
 		case TRADE_STEP_CONFIRM:
@@ -9142,7 +9142,7 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 				CAr traderar;
 				traderar << (OBJID)NULL_ID << (int)SNAPSHOTTYPE_TRADECONSENT;
 
-				BEFORESENDDUAL( logar, PACKETTYPE_LOG_TRADE, DPID_UNKNOWN, DPID_UNKNOWN );		// log용 ar
+				BEFORESENDDUAL( logar, PACKETTYPE_LOG_TRADE, DPID_UNKNOWN, DPID_UNKNOWN );		// ar for logging
 				TRADE_CONFIRM_TYPE type = pUser->m_vtInfo.TradeLastConfirm( ownerar, traderar, logar );
 				switch( type )
 				{
@@ -9185,7 +9185,7 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 	}
 }
 
-// 사용자가 ok 버튼을 눌렀을 때
+// When the user pressed the ok button
 void CDPSrvr::OnTradeOk( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -9217,15 +9217,15 @@ void CDPSrvr::OnTradeOk( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		{
 			pUser->m_vtInfo.TradeSetState( TRADE_STEP_OK ); 
 
-			if( pTrader->m_vtInfo.TradeGetState() == TRADE_STEP_OK )	// 상대가 먼저 ok를 눌러서 교환이 성립되는 경우
+			if( pTrader->m_vtInfo.TradeGetState() == TRADE_STEP_OK )	// When the other party pressed ok first and the exchange is established
 			{
 				( (FLWSUser*)pUser )->AddTradelastConfirm();
 				( (FLWSUser*)pTrader )->AddTradelastConfirm();
 			}
-			else	// 내가 먼저 ok 버튼을 누른 경우
+			else	// When I pressed the ok button first
 			{
-				pUser->AddTradeOk( pUser->GetId() );				// 클라에 전송해 ok를 눌렀음을 표시하게 한다.
-				( (FLWSUser*)pTrader )->AddTradeOk( pUser->GetId() );	// 클라에 전송해 ok를 눌렀음을 표시하게 한다.
+				pUser->AddTradeOk( pUser->GetId() );				// Send to the client to show that ok was pressed.
+				( (FLWSUser*)pTrader )->AddTradeOk( pUser->GetId() );	// Send to the client to show that ok was pressed.
 			}
 		}
 	}
@@ -9236,7 +9236,7 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	if( uBufSize > 55 )	// 4 + 4 + 48 - 1		= 55
 		return;
 
-	char szPVendor[MAX_VENDORNAME];	// 개인 상점 이름( 48 )
+	char szPVendor[MAX_VENDORNAME];	// Private shop name ( 48 )
 	ar.ReadString( szPVendor, _countof( szPVendor ) );	
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -9272,21 +9272,21 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			return;
 		}
 
-		// 대전장에서는 개인상점을 열수 없습니다.
+		// You cannot open a private shop in the arena.
 		CWorld* pWorld = pUser->GetWorld();
 		if( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
 		{			
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //길드대전장 에서는 거래에 관한 모든것들을 이용 할 수 없습니다.
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
 		if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 		{
-			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //길드대전장 에서는 거래에 관한 모든것들을 이용 할 수 없습니다.
+			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
 		if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )
 			return;
-		if( pUser->m_vtInfo.GetOther() )	// 거래중 이면 개인상점 불가 
+		if( pUser->m_vtInfo.GetOther() )	// Private shop not allowed while trading
 			return;
 		if( 0 < pUser->m_nDuel )
 		{
@@ -9377,7 +9377,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 				FLWSUser* pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
 				if( IsValidObj( pUserBuf ) )
 				{
-					// 채팅방이 없어짐
+					// The chat room is gone
 					pUserBuf->AddDeleteChatting();
 					pUserBuf->m_idChatting	= 0;
 				}
@@ -9399,7 +9399,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 				for( int i = 0 ; i < pChatting->GetChattingMember() ; ++i )
 				{
 					FLWSUser* pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
-					if( IsValidObj( pUserBuf ) )		// 채팅에서 나감
+					if( IsValidObj( pUserBuf ) )		// Left the chat
 					{							
 						pUserBuf->AddRemoveChatting( pUser->m_idPlayer );
 					}
@@ -9409,7 +9409,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 			}
 		}
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_100817 거래중인 상대방이 로그아웃 했을 경우..
+		// mirchang_100817 When the trade partner logged out..
 		else
 		{
 			pUser->m_vtInfo.SetOther( NULL );
@@ -9419,7 +9419,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 				for( int i = 0 ; i < pChatting->GetChattingMember() ; ++i )
 				{
 					FLWSUser* pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
-					if( IsValidObj( pUserBuf ) )		// 채팅에서 나감
+					if( IsValidObj( pUserBuf ) )		// Left the chat
 					{							
 						pUserBuf->AddRemoveChatting( pUser->m_idPlayer );
 					}
@@ -9615,7 +9615,7 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 
 		if( CNpcChecker::GetInstance()->IsCloseNpc( pUser->GetWorld(), pUser->GetPos() ) )
 		{
-			// NPC근처 개인 상점 불가(3m) - 시도 시 확인창이 생성 되도록 처리
+			// No private shop near an NPC (3m) - a confirmation window is shown when attempted
 			pUser->AddDiagText( prj.GetText( TID_GAME_NPC_RADIUS ) );
 			//			pUser->AddDefinedText( TID_GAME_NPC_RADIUS );
 			return;
@@ -9656,7 +9656,7 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 			if( pItemElem->IsFlag( FLItemElem::expired ) )
 				return;
 			/*
-			if(pProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //사망한 펫은 거래 불가
+			if(pProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //Dead pets cannot be traded
 			{
 			if(pItemElem->m_pPet->GetLife() <= 0)
 			return;
@@ -9798,7 +9798,7 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 void CDPSrvr::OnAngleBuff( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	// 엘젤을 없애고 아이템화 인벤 자리가 없다면 메세지 처리
+	// Remove Eldin and turn it into an item; if there is no inventory space, handle with a message
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 
 	if( IsValidObj( pUser ) )
@@ -9880,7 +9880,7 @@ void CDPSrvr::OnKawibawiboStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	// chipi_130709 character.inc 파일 조작으로 비사용 교환 메뉴 사용 가능 문제 수정
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_KAWIBAWIBO, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -9921,7 +9921,7 @@ void CDPSrvr::OnReassembleStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 
-	// chipi_130709 character.inc 파일 조작으로 비사용 교환 메뉴 사용 가능 문제 수정
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_REASSEMBLE, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -9978,7 +9978,7 @@ void CDPSrvr::OnAlphabetStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 		return;
 	}
 
-	// chipi_130709 character.inc 파일 조작으로 비사용 교환 메뉴 사용 가능 문제 수정
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_FINDWORD, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -10057,7 +10057,7 @@ void CDPSrvr::OnFiveSystemStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	// chipi_130709 character.inc 파일 조작으로 비사용 교환 메뉴 사용 가능 문제 수정
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_FIVESYSTEM, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -10186,7 +10186,7 @@ void CDPSrvr::OnUltimateRemoveGem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 	if(nResult == CUltimateWeapon::ULTIMATE_SUCCESS)
 	{
-		//성공 메세지 출력
+		//Output success message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -10194,7 +10194,7 @@ void CDPSrvr::OnUltimateRemoveGem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 	}
 	else if(nResult == CUltimateWeapon::ULTIMATE_FAILED)
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -10225,7 +10225,7 @@ void CDPSrvr::OnUltimateEnchantWeapon( CAr & ar, DPID dpidCache, DPID dpidUser, 
 
 	if(nResult == CUltimateWeapon::ULTIMATE_SUCCESS)
 	{
-		//성공 메세지 출력
+		//Output success message
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -10233,7 +10233,7 @@ void CDPSrvr::OnUltimateEnchantWeapon( CAr & ar, DPID dpidCache, DPID dpidUser, 
 	}
 	else if(nResult == CUltimateWeapon::ULTIMATE_FAILED)
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_UPGRADE_FAIL, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -10335,17 +10335,17 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 // 
 // 	if( IsValidObj( pLeaderUser ) && IsValidObj( pUser ) )
 // 	{
-// 		// 대전장에서는 파티를 할수 없습니다.
+//    // You cannot form a party in the arena.
 // 		CWorld* pWorld = pUser->GetWorld();
 // 		if( ( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR ) || pLeaderUser->GetWorld() && pLeaderUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 // 		{			
-// 			pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "수정해야함 : 길드대전장에는 파티를 할수 없습니다" );
+//       pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "To be fixed: You cannot form a party in the guild war arena" );
 // 			return;
 // 		}
 // 
 // 		if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 // 		{
-// 			pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "수정해야함 : 길드대전장에는 파티를 할수 없습니다" );
+//       pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "To be fixed: You cannot form a party in the guild war arena" );
 // 			return;
 // 		}
 // 
@@ -10355,21 +10355,21 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 // 		}
 // 
 // 		//////////////////////////////////////////////////////////////////////////
-// 		// 이벤트 아레나 극단 초대 불가
+//    // Party invitation not allowed in event arena
 // 		if( g_pEventArenaGlobal->IsArenaChannel() )
 // 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 극단 초대 불가 User: %s" ), pLeaderUser->GetName() );
+//       FLERROR_LOG( PROGRAM_NAME, _T( "Party invitation not allowed in event arena User: %s" ), pLeaderUser->GetName() );
 // 			return;
 // 		}
 // 		//////////////////////////////////////////////////////////////////////////
 // 
 // 		if( pLeaderUser->m_nDuel == 2 )
 // 		{			
-// 			pLeaderUser->AddDefinedText( TID_GAME_PPVP_ADDPARTY, "" );		// 극단 듀얼중엔 초청 못함다.
+//       pLeaderUser->AddDefinedText( TID_GAME_PPVP_ADDPARTY, "" );  // Cannot invite during a party duel.
 // 		} 
 // 		else
 // 		{
-// 			if( 0 < (CMover*)pUser->GetPartyId() )	// 이미 파티가 있을때
+//       if( 0 < (CMover*)pUser->GetPartyId() )  // When a party already exists
 // 			{
 // 				pLeaderUser->AddPartyRequestCancel( uLeaderid, uMemberid, 1 );
 // 			}
@@ -10459,7 +10459,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 	if( !pGuild )
 		return FALSE;
 
-	// 길드대전
+	// Guild war
 	if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
 	{
 		if( g_GuildCombatMng.FindGuildCombatMember( pUser->m_idGuild ) &&
@@ -10470,7 +10470,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 		}
 	}
 
-	// 1:1 길드대전
+	// 1:1 guild war
 	if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_CLOSE )
 	{
 		if( g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( pUser ) != NULL_ID )
@@ -10480,7 +10480,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 		}
 	}
 
-	// 비밀의 방
+	// Secret room
 	if( CSecretRoomMng::GetInstance()->m_nState != SRMNG_CLOSE )
 	{
 		std::map<BYTE, CSecretRoomContinent*>::iterator it = CSecretRoomMng::GetInstance()->m_mapSecretRoomContinent.begin();
@@ -10515,7 +10515,7 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 	//	return NULL;
 
 	/////////////////////////////////////////////////////////////////////////
-	//// 경험치가 깎이지 않으면 드랍을 안함!!!
+	//// If EXP is not deducted, do not drop!!!
 	//CMover* pMover = (CMover*)pUser;
 
 	//float fRate = 0.1f, fDecExp = 0.0f;
@@ -10527,7 +10527,7 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 	//	pMover->GetDieDecExpRate( fDecExp, 0, FALSE );
 	//}
 
-	//// 축복의 두루마리 사용시에는 경험치 상자 만들지 않는다...
+	//// Do not create an EXP box when using a Scroll of Blessing...
 
 	//if( pMover->IsSMMode( SM_REVIVAL ) )
 	//	fDecExp = 0.0f;
@@ -10535,7 +10535,7 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 	//if( pMover->GetExp1() == 0 )
 	//fDecExp = 0.0f;	
 	//*/	
-	//if( pMover->m_bLastPK || pMover->m_bGuildCombat || pMover->m_bLastDuelParty )		// 무조건 경험치 안깍는다...
+	//if( pMover->m_bLastPK || pMover->m_bGuildCombat || pMover->m_bLastDuelParty )  // EXP is never deducted...
 	//	fDecExp = 0.0f;			
 
 	//if( fDecExp == 0.0f )
@@ -10550,7 +10550,7 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 	//pCtrl->m_CtrlElem.m_dwSet    = UA_PLAYER_ID;
 	//pCtrl->m_idExpPlayer = pUser->m_idPlayer;
 
-	//EXPINTEGER	nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[pUser->m_nLevel+1].nExp1 * fDecExp );	// 현재레벨의 최대경험치 * 퍼센트
+	//EXPINTEGER nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[pUser->m_nLevel+1].nExp1 * fDecExp );  // Max EXP of current level * percent
 
 	//if( nDecExp > pMover->GetExp1() )
 	//	nDecExp = pMover->GetExp1();
@@ -10604,7 +10604,7 @@ void CDPSrvr::OnUsePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 			pUser->AddDefinedText( TID_GAME_PET_NOT_FOUND );
 			return;
 		}
-		DWORD dwFeedId;		// 먹이 식별자
+		DWORD dwFeedId;		// Feed identifier
 		int nNum;
 		ar >> dwFeedId;
 		FLItemElem* pFeed	= static_cast<FLItemElem*>( pUser->GetItemId( dwFeedId ) );
@@ -10623,7 +10623,7 @@ void CDPSrvr::OnUsePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 		else
 		{
 			nMaxNum	= pPet->GetMaxEnergy() - pPet->GetEnergy();
-			nMaxNum	/= 2;	// 먹이 1당 기력 2회복	// 0723
+			nMaxNum	/= 2;	// Each feed restores 2 energy  // 0723
 		}
 
 		if( nNum > nMaxNum )
@@ -10638,7 +10638,7 @@ void CDPSrvr::OnUsePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 		}
 		else
 		{
-			pPet->SetEnergy( static_cast< WORD >( pPet->GetEnergy() + nNum * 2 ) );	// 먹이 1당 기력 2회복	// 0723
+			pPet->SetEnergy( static_cast< WORD >( pPet->GetEnergy() + nNum * 2 ) );	// Each feed restores 2 energy  // 0723
 			g_xWSUserManager->AddPetFeed( pUser, pPet->GetEnergy() );
 		}
 		pUser->UpdateItem( (BYTE)( pFeed->m_dwObjId ), UI_NUM, pFeed->m_nItemNum - nNum );
@@ -10679,7 +10679,7 @@ void CDPSrvr::OnMakePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				return;
 		}
 
-		// 펫 테이머에 의한 먹이 제조 시, 펫 테이머와 인접해 있지 않으면 무시
+		// When making feed via a Pet Tamer, ignore if not adjacent to the Pet Tamer
 		if( bTool == FALSE && CNpcChecker::GetInstance()->IsCloseNpc( MMI_PET_FOODMILL, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 			return;
 
@@ -10739,7 +10739,7 @@ void CDPSrvr::OnMakePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		int nResult = pUser->CreateItem( &itemElem );
 		if( nResult )
 		{
-			//먹이 만들기 로그 : pMaterial이 없어질 먹이 재료, itemElem.m_nItemNum이 새로 생성된 먹이 량
+			//Feed making log: pMaterial is the feed material to be removed, itemElem.m_nItemNum is the amount of newly created feed
 			LogItemInfo aLogItem;
 			//aLogItem.Action = "~";
 			//aLogItem.SendName = pUser->GetName();
@@ -10785,12 +10785,12 @@ void CDPSrvr::OnPetTamerMistake( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			{
 				if( pPet->GetLevel() >= PL_C && pPet->GetLevel() <= PL_S )
 				{
-					// 현재 레벨에서 얻은 능력치가 취소되며,
-					// 전 단계 레벨, 경험치 100%로 돌아간다.
-					pPet->SetAvailLevel( pPet->GetLevel(), 0 );		// 능력치 취소
+					// The stats gained at the current level are cancelled,
+					// and it returns to the previous level with 100% EXP.
+					pPet->SetAvailLevel( pPet->GetLevel(), 0 );		// Cancel stats
 					pPet->SetLevel( pPet->GetLevel() - 1 );
 					pPet->SetExp( MAX_PET_EXP );
-					// 기존 버프 제거
+					// Remove existing buff
 					if( pUser->HasPet() )
 						pUser->RemovePet();
 					pUser->AddPet( pPet, PF_PET_LEVEL_DOWN );	// 自
@@ -10839,11 +10839,11 @@ void CDPSrvr::OnPetTamerMiracle( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			{
 				if( pPet->GetLevel() >= PL_B && pPet->GetLevel() <= PL_S )
 				{
-					// 현재 레벨과 그 전 레벨에서 얻은 능력치가 취소되며,
-					// 다시 랜덤하게 얻게 된다.
-					pPet->SetAvailLevel( pPet->GetLevel() - 1, 0 );		// 능력치 취소
-					pPet->SetAvailLevel( pPet->GetLevel(), 0 );		// 능력치 취소
-					// 임의 능력치 상승
+					// The stats gained at the current level and the previous level are cancelled,
+					// and are obtained again at random.
+					pPet->SetAvailLevel( pPet->GetLevel() - 1, 0 );		// Cancel stats
+					pPet->SetAvailLevel( pPet->GetLevel(), 0 );		// Cancel stats
+					// Random stat increase
 					BYTE nAvailLevel	= CPetProperty::GetInstance()->GetLevelupAvailLevel( pPet->GetLevel() - 1 );
 					pPet->SetAvailLevel( pPet->GetLevel() - 1, nAvailLevel );
 					nAvailLevel	= CPetProperty::GetInstance()->GetLevelupAvailLevel( pPet->GetLevel() );
@@ -10905,7 +10905,7 @@ void CDPSrvr::OnModifyStatus( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 	if( ( nStrCount < 0 || nStaCount < 0 || nDexCount < 0 || nIntCount < 0 )
 	|| ( remainStatPoint < nStrCount || remainStatPoint < nStaCount || remainStatPoint < nDexCount || remainStatPoint < nIntCount ) ) {
-//	|| (nStrCount + nStaCount + nDexCount + nIntCount <= 0)) //양수 검사 및 합이 0이하일 경우 중단.
+//  || (nStrCount + nStaCount + nDexCount + nIntCount <= 0)) //Positive check; stop if the sum is 0 or less.
 		return;
 	}
 
@@ -10964,7 +10964,7 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			if( pSkillProp->dwSkillKind1 != JTYPE_HERO )
 				continue;
 
-			if( lpSkill->dwLevel > 4 )	// 뭐야?
+			if( lpSkill->dwLevel > 4 )	// What?
 			{
 				pUser->AddLegendSkillResult( -1 );
 				return;
@@ -10973,7 +10973,7 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	}
 
 	FLItemElem* pItemElem[5] = { NULL, };
-	// 일치하는지 검사 (인벤토리에서 검사)
+	// Check for a match (check in the inventory)
 	for( int i = 0; i < 5; ++i )
 	{
 		pItemElem[i]	= (FLItemElem*)pUser->m_Inventory.GetAtId( objItemId[i] );
@@ -10990,7 +10990,7 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		return;
 	}
 
-	// 모두 일치하면 보석 아이템 삭제
+	// If everything matches, delete the gem item
 	for( int i = 0; i < 5 ; ++i )
 	{
 		//////////////////////////////////////////////////////////////////////////
@@ -11231,7 +11231,7 @@ void CDPSrvr::OnQueryGuildBankLogList( CAr & ar, DPID dpidCache, DPID dpidUser, 
 					g_dpDBClient.SendQueryGetGuildBankLogList( pUser->m_idPlayer, pGuild->m_idGuild,byListType );
 			}
 		}
-		// 길드가 없거나 길드장이 아니면 신청 불가
+		// Cannot apply if there is no guild or you are not the guild leader
 	}
 }
 
@@ -11260,7 +11260,7 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 				pUser->m_nHonor = nChange;
 					
 	
-// 명성 버프 테스트
+// Fame buff test
 //				pUser->AddBuff( BUFF_EQUIP, ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ), 1, 999999999, 0, BT_TICK );
 //				//pDest->AddBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ), 0, dwSkillTime, 0, BT_TICK, pSrc->GetId() );
 //				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ) );
@@ -11271,7 +11271,7 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		else if(nChange == -1)
 		{
 			pUser->m_nHonor = nChange;
-// 명성 버프 테스트
+// Fame buff test
 //			pUser->RemoveBuff( BUFF_EQUIP, ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ) );
 			g_xWSUserManager->AddHonorTitleChange( pUser, nChange );
 		}
@@ -11489,7 +11489,7 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		//		g_xWSUserManager->DestroyPlayer( pUser );
 		//		g_xWSUserManager->RemoveUser( pUser->m_dwSerial );
 		//		g_DPCoreClient.SendKillPlayer( pUser->m_idPlayer, pUser->m_idPlayer );
-		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser에는 소켓번호가 들어가 있다.
+		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 	}
 }
 void CDPSrvr::OnSealCharGetReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -11551,8 +11551,8 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		if( nPocket1 == nPocket2 )
 			return;
 
-		// mirchang 091214 - 착용중인 아이템인지 체크
-		if( nPocket1 == -1 )	// 원본이 인벤토리인지 검사!
+		// mirchang 091214 - Check whether the item is equipped
+		if( nPocket1 == -1 )	// Check whether the original is in the inventory!
 		{
 			if( pUser->m_Inventory.IsEquip( dwItemObjID ) )
 				return;
@@ -11563,7 +11563,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		if ( nPocket1 >= 0 && nPocket2 < 0 ) 
 			nExpiration = FALSE;
 
-		FLItemElem* pItem	= pUser->GetItemId2( nPocket1, dwItemObjID, nExpiration );	// 여기서 휴대가방 만료검사 같이함.
+		FLItemElem* pItem	= pUser->GetItemId2( nPocket1, dwItemObjID, nExpiration );	// The portable bag expiration check is done here as well.
 		if( IsUsableItem( pItem ) )
 		{
 			if( nPocket1 < 0 && pUser->IsUsing( pItem ) )
@@ -11615,7 +11615,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 				}
 			}
 
-			// 일부만 가져 오는 것이라면 
+			// If only part is taken
 // 			if( item.m_nItemNum < pItem->m_nItemNum )
 // 			{
 // 				item.SetSerialNumber();
@@ -11639,7 +11639,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			int nReMainItemNum = pItem->m_nItemNum - nNum ;
 
 			pUser->RemoveItem2( dwItemObjID, nNum, nPocket1, nExpiration );
-			FLItemElem* pItem2	= pUser->GetItemId2( nPocket1, dwItemObjID, nExpiration );	// 여기서 휴대가방 만료검사 같이함.
+			FLItemElem* pItem2	= pUser->GetItemId2( nPocket1, dwItemObjID, nExpiration );	// The portable bag expiration check is done here as well.
 			if( pProp->dwPackMax > 1 )
 			{
 				if( nReMainItemNum == 0 && pItem2 == NULL )
@@ -11838,8 +11838,8 @@ void	CDPSrvr::OnNPCBuff( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 						AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine + vecNPCBuff[i].dwSkillLV - 1 );
 						if( pAddSkillProp )
 						{
-							// skill property를 수정하기 때문에 백업해두었다가
-							// 스킬 시전후 restore시킨다.
+							// Because the skill property is modified, back it up
+							// and restore it after the skill is cast.
 							DWORD dwReferTarget1Backup = pSkillProp->dwReferTarget1;
 							pSkillProp->dwReferTarget1 = NULL_ID;
 							DWORD dwReferTarget2Backup = pSkillProp->dwReferTarget2;
@@ -11869,11 +11869,11 @@ void	CDPSrvr::OnNPCBuff( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 void	CDPSrvr::OnArenaEnter( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	// 아레나 지역 입장
+	// Enter the arena area
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
-		if( pUser->IsBaseJob() )	// 1차 전직을 완료한 유저만 가능
+		if( pUser->IsBaseJob() )	// Only users who have completed the 1st job change are allowed
 			return;
 		pUser->SetMarkingPos();
 		pUser->REPLACE( g_uIdofMulti, WI_WORLD_ARENA, D3DXVECTOR3( 540.0F, 140.0F, 485.0F ), REPLACE_NORMAL, nDefaultLayer );
@@ -11887,7 +11887,7 @@ void	CDPSrvr::OnArenaExit( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /
 		pUser->REPLACE( g_uIdofMulti, pUser->m_idMarkingWorld, pUser->m_vMarkingPos, REPLACE_NORMAL, nTempLayer );
 }
 
-// 펫을 조각으로 교환
+// Exchange pet for pieces
 void	CDPSrvr::OnQuePetResurrection( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -12010,12 +12010,12 @@ void	CDPSrvr::OnSecretRoomLineUpMember( CAr & ar, DPID dpidCache, DPID dpidUser,
 		DWORD dwIdPlayer;
 		ar >> dwIdPlayer;
 
-		// 유효한 Player ID 인가?
+		// Is it a valid Player ID?
 		PlayerData* pData	= CPlayerDataCenter::GetInstance()->GetPlayerData( dwIdPlayer );
 		if( !pData )
 			return;
 
-		// ID 중복체크		
+		// ID duplicate check
 		if( !checker.insert( dwIdPlayer ).second )
 			return;
 
@@ -12112,7 +12112,7 @@ void CDPSrvr::PutItemLog( FLWSUser* pUser, const char* szAction, const char* szC
 	FLStrcpy( log.Action, _countof( log.Action ), szAction );
 	FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );
-	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 수정 - 첫 접속시 만료된 버프인 경우 월드가 없는 상태로 들어온다. 
+	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 fix - For a buff that expired on first login, it comes in without a world.
 	log.Gold		= pUser->GetGold();
 	log.Gold2		= pUser->GetGold();
 
@@ -12131,7 +12131,7 @@ void CDPSrvr::PutPenyaLog( FLWSUser* pUser, const char* szAction, const char* sz
 		return;
 	}
 
-	// 모든 결과 처리 후 호출되어야 함
+	// Must be called after all results are processed
 	LogItemInfo	log;
 	//log.Action		= szAction;
 	//log.SendName	= pUser->GetName();
@@ -12139,7 +12139,7 @@ void CDPSrvr::PutPenyaLog( FLWSUser* pUser, const char* szAction, const char* sz
 	FLStrcpy( log.Action, _countof( log.Action ), szAction );
 	FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );
-	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 수정 - 첫 접속시 만료된 버프인 경우 월드가 없는 상태로 들어온다. 
+	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 fix - For a buff that expired on first login, it comes in without a world.
 	//log.ItemName	= "SEED";
 	FLSPrintf( log.kLogItem.szItemName, _countof( log.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	log.Gold		= pUser->GetGold() + nCost;
@@ -12319,19 +12319,19 @@ void CDPSrvr::OnTeleportToHeavenTower( CAr & ar, DPID dpidCache, DPID dpidUser, 
 
 	switch( nFloor )
 	{
-	case 1 :	// 1층
+	case 1 :	// 1st floor
 		nCost = 10000;	dwWorldId = WI_WORLD_HEAVEN01; vPos = D3DXVECTOR3( 253, 102, 78 ); fAngle = 183.0f;
 		break;
-	case 2 :	// 2층
+	case 2 :	// 2nd floor
 		nCost = 30000;	dwWorldId = WI_WORLD_HEAVEN02; vPos = D3DXVECTOR3( 251, 102, 95 ); fAngle = 183.0f;
 		break;
-	case 3 :	// 3층
+	case 3 :	// 3rd floor
 		nCost = 50000;	dwWorldId = WI_WORLD_HEAVEN03; vPos = D3DXVECTOR3( 264, 102, 227 ); fAngle = 183.0f;
 		break;
-	case 4 :	// 4층
+	case 4 :	// 4th floor
 		nCost = 70000;	dwWorldId = WI_WORLD_HEAVEN04; vPos = D3DXVECTOR3( 253, 102, 86 ); fAngle = 174.0f;
 		break;
-	case 5 :	// 5층
+	case 5 :	// 5th floor
 		nCost = 100000;	dwWorldId = WI_WORLD_HEAVEN05; vPos = D3DXVECTOR3( 218, 102, 101); fAngle = 176.0f;
 		break;
 
@@ -12348,7 +12348,7 @@ void CDPSrvr::OnTeleportToHeavenTower( CAr & ar, DPID dpidCache, DPID dpidUser, 
 	}
 
 	BYTE nCont = CTax::GetInstance()->GetContinent( pUser );
-	// 해당 층으로 텔레포트 -> 실패시 그냥 리턴...
+	// Teleport to that floor -> on failure just return...
 	if( pUser->REPLACE( g_uIdofMulti, dwWorldId, vPos, REPLACE_NORMAL, nDefaultLayer ) )
 	{
 		pUser->AddGold( -nCost );
@@ -12365,15 +12365,15 @@ void CDPSrvr::OnTeleportToHeavenTower( CAr & ar, DPID dpidCache, DPID dpidUser, 
 }
 
 void CDPSrvr::OnTransformItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-{	// 알변환
+{	// Egg conversion
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( !IsValidObj( pUser ) )
 		return;
 
 	CTransformStuff stuff;
-	stuff.Serialize( ar );	// 재료를 수신
+	stuff.Serialize( ar );	// Receive materials
 
-	// 변환 번호로부터 변환 함수를 결정한다.
+	// Determine the conversion function from the conversion number
 	ITransformer* pTransformer	= ITransformer::Transformer( stuff.GetTransform() );
 
 	//////////////////////////////////////////////////////////////////////////
@@ -12385,7 +12385,7 @@ void CDPSrvr::OnTransformItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 	//	END100708
 	//////////////////////////////////////////////////////////////////////////
 
-	pTransformer->Transform( pUser, stuff );	// 변환
+	pTransformer->Transform( pUser, stuff );	// Convert
 }
 
 void CDPSrvr::OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
@@ -12407,7 +12407,7 @@ void CDPSrvr::OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 	}
 }
 
-// 픽업펫 각성 취소 메뉴 선택 핸들러
+// Pickup pet awakening cancel menu selection handler
 // void CDPSrvr::OnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 // {
 // 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -12525,7 +12525,7 @@ void CDPSrvr::OnHousingSetupFurniture( CAr & ar, DPID dpidCache, DPID dpidUser, 
 	HOUSINGINFO housingInfo;
 	housingInfo.Serialize( ar );
 
-	// 플레이어가 방에 있어야 하고 자신의 레이어에 들어가 있는 경우만 가능...
+	// The player must be in a room and in their own layer...
 	CHousingMng::GetInstance()->ReqSetupFurniture( pUser, housingInfo );
 }
 
@@ -12874,7 +12874,7 @@ void CDPSrvr::OnRemoveCampusMember( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 
 
 
-//	mulcom	BEGIN100405	각성 보호의 두루마리
+//  mulcom  BEGIN100405  Scroll of Awakening Protection
 void	CDPSrvr::OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pRequest = g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -12896,7 +12896,7 @@ void	CDPSrvr::OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUse
 		FLERROR_LOG( PROGRAM_NAME, _T( "pUser is invalid in OnItemSelectAwakeningValue function." ) );
 	}
 }
-//	mulcom	END100405	각성 보호의 두루마리
+//  mulcom  END100405  Scroll of Awakening Protection
 
 #ifdef __GUILD_HOUSE_MIDDLE
 void CDPSrvr::OnReqGuildHouseTenderMainWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
@@ -13046,7 +13046,7 @@ void	CDPSrvr::OnReqExtractOper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE,
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == TRUE )
 	{
-		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit has not been summoned.
 		{
 			pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
 			return;
@@ -13095,7 +13095,7 @@ void	CDPSrvr::OnReqCreateOper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == TRUE )
 	{
-		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit has not been summoned.
 		{
 			pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
 			return;
@@ -13127,7 +13127,7 @@ void	CDPSrvr::OnReqCreateCid( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == TRUE )
 	{
-		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit has not been summoned.
 		{
 			pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
 			return;
@@ -13159,7 +13159,7 @@ void	CDPSrvr::OnReqUpgradeCidPiece( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == TRUE )
 	{
-		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit has not been summoned.
 		{
 			pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
 			return;
@@ -13191,7 +13191,7 @@ void	CDPSrvr::OnReqCreateOperCid( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == TRUE )
 	{
-		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//바루나 정령이 호출 되어 있지 않다면.
+		if( pUser->GetBarunaNPCSummoner().GetNPCOBJID() == NULL_ID )			//If the Varuna spirit has not been summoned.
 		{
 			pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
 			return;
@@ -13221,7 +13221,7 @@ void	CDPSrvr::OnReqCreateOperCid( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 #endif // __ENCHANT_BARUNA16
 
-//협동기부
+//Cooperative donation
 void	CDPSrvr::OnCooperativeContributions_GetInfoReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	using namespace nsCooperativeContributions;
@@ -13339,13 +13339,13 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 
 
 
-	// 실제 기부
+	// Actual donation
 	//if( pUser->TryRemoveNotUsingItem( req.dwItemID, pGlobalEndCondition->GetContributionUnit() ) == FALSE )
 	//{
 	//	pUser->AddCooperativeContributions_Contribute( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::NOT_ENOUGH );
 	//	return;
 	//}
-	//	COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );	//db 다녀와서 보내줌
+	//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );  //Send after returning from db
 
 }
 
@@ -13381,7 +13381,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //	if( pContribution == NULL )
 //		return;
 //
-//	////조건이 여러개 이거나 없으면
+//  ////If there are multiple conditions or none
 //	//if( pContribution->IsValid_EndCondition() == false )
 //	//{
 //	//	Error( "[ MISSING END CONDITION INFO (%u) ]", dwContributionID );
@@ -13413,7 +13413,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //		return;
 //	}
 //
-//	// 실제 기부
+// Actual donation
 //	if( pUser->TryRemoveNotUsingItem( req.dwItemID, pGlobalEndCondition->GetContributionUnit() ) == FALSE )
 //	{
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::NOT_ENOUGH
@@ -13421,7 +13421,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //		return;
 //	}
 //	
-//	COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );	//db 다녀와서 보내줌
+//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );  //Send after returning from db
 //}
 //
 //void	CDPSrvr::OnCooperativeContributions_ContributeGoldReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
@@ -13454,14 +13454,14 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //	if( pContribution == NULL )
 //		return;
 //
-//	////조건이 여러개 이거나 없으면
+//  ////If there are multiple conditions or none
 //	//if( pContribution->IsValid_EndCondition() == false )
 //	//{
 //	//	Error( "[ MISSING END CONDITION INFO (%u) ]", dwContributionID );
 //	//	return;
 //	//}
 //
-//	//조건이 없으면 에러
+//Error if there is no condition
 //	IGlobalEndCondition * pGlobalEndCondition = pContribution->GetGlobalEndCondition( CONTRIBUTION_GOLD, 0 );
 //	if( pGlobalEndCondition == NULL )
 //		return;
@@ -13484,7 +13484,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //		return;
 //	}
 //
-//	// 실제 기부
+// Actual donation
 //	if( pUser->GetGold() < static_cast< int >( pGlobalEndCondition->GetContributionUnit() ) )
 //	{
 //		pUser->AddCooperativeContributions_ContributeGold( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK::NOT_ENOUGH, pContribution->m_dwID, 0 );
@@ -13493,7 +13493,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //
 //	pUser->AddGold( -( int )pGlobalEndCondition->GetContributionUnit() );
 //	
-//	COOPERATIVE_CONTRIBUTIONS().Query_ContributeGold( pUser->GetId(), pContribution->m_dwID, pGlobalEndCondition->GetContributionUnit() );		//DB다녀와서 기부 정보 보내줌.
+//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeGold( pUser->GetId(), pContribution->m_dwID, pGlobalEndCondition->GetContributionUnit() );  //Send donation info after returning from DB.
 //}
 
 void CDPSrvr::OnCooperativeContributions_GetRanking( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
@@ -13542,7 +13542,7 @@ void CDPSrvr::OnCooperativeContributions_GetRanking( CAr & ar, DPID dpidCache, D
 }
 
 /////////////////////////////////////////////////////////////////////////
-// 콜로세움
+// Colosseum
 void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	T_PACKET_COLOSSEUM_ENTER_REQ req;
@@ -13562,19 +13562,19 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		pUser->AddDefinedText( TID_COLOSSEUM_COLONOWPLAYING01 );
 		return;
 	}
-	////파티 장인지.
+	////Whether party leader.
 	//if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
 	//	return;
 
-	//if( req.bGuild == TRUE && pParty->IsGuildParty() == FALSE )		//길드 파티인지.
+	//if( req.bGuild == TRUE && pParty->IsGuildParty() == FALSE )  //Whether guild party.
 	//{
 	//	pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
-	//	//@@@@@  길드 파티가 아닙니다.
+	//  //@@@@@  Not a guild party.
 	//	return;
 	//}
 
 
-	//파티인지 자동 체크 됨.
+	//Automatically checked whether it is a party.
 //	BOOL DoEnter			= FALSE;
 	const DWORD dwDungeonID = nPartyID;
 
@@ -13605,13 +13605,13 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	//const DWORD 
 
 
-	//인던 있을때
+	//When an instance dungeon exists
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, WI_WORLD_COLOSSEUM );
-	if( pInfo == NULL )		//새로 생성
+	if( pInfo == NULL )		//Create new
 	{
 		if( pParty->IsLeader( pUser->m_idPlayer ) == TRUE )
 		{
-			if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, /*WI_INSTANCE_OMINOUS*/WI_WORLD_COLOSSEUM, dwGuildID, req.dwDungeonLevel ) == FALSE ) //길드 던전인지 인자에 알려줘야함.
+			if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, /*WI_INSTANCE_OMINOUS*/WI_WORLD_COLOSSEUM, dwGuildID, req.dwDungeonLevel ) == FALSE ) //Must tell the argument whether it is a guild dungeon.
 			{
 				pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
 				return;
@@ -13632,7 +13632,7 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	}
 
 
-	//인던 있을때
+	//When an instance dungeon exists
 	if( pParty->IsLeader( pUser->m_idPlayer ) == TRUE )
 	{
 		pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
@@ -13640,7 +13640,7 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 
-	if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, WI_WORLD_COLOSSEUM, dwGuildID, req.dwDungeonLevel ) == FALSE ) //길드 던전인지 인자에 알려줘야함.
+	if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, WI_WORLD_COLOSSEUM, dwGuildID, req.dwDungeonLevel ) == FALSE ) //Must tell the argument whether it is a guild dungeon.
 	{
 		pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
 		return;
@@ -13665,12 +13665,12 @@ void CDPSrvr::OnColosseum_Leave( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 	CParty* pParty = g_PartyMng.GetParty( nPartyID );
 	if( pParty == NULL )
 		return;
-	//파티 장인지.
+	//Whether party leader.
 	//if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
 	//	return;
 
 	const DWORD dwDungeonID = nPartyID;
-	//파티인지 자동 체크 됨.
+	//Automatically checked whether it is a party.
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, pUser->GetWorld()->GetID() );
 	if( pInfo == NULL )
 		return;
@@ -13682,7 +13682,7 @@ void CDPSrvr::OnColosseum_Leave( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 	if( pData->bColosseumStyle == FALSE )
 		return;
 
-	// Retry 상태 이면
+	// If in Retry state
 	if( pInfo->m_pState == &pInfo->CompleteAllWaitingState || pInfo->m_pState == &pInfo->AllDieWaitingState || pInfo->m_pState == &pInfo->ExpiredTimeWaitingState )
 	{
 		CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
@@ -13710,12 +13710,12 @@ void CDPSrvr::OnColosseum_Retry( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	CParty* pParty = g_PartyMng.GetParty( nPartyID );
 	if( pParty == NULL )
 		return;
-	//파티 장인지.
+	//Whether party leader.
 	if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
 		return;
 
 	const DWORD dwDungeonID = nPartyID;
-	//파티인지 자동 체크 됨.
+	//Automatically checked whether it is a party.
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, pUser->GetWorld()->GetID() );
 	if( pInfo == NULL )
 		return;
@@ -13727,7 +13727,7 @@ void CDPSrvr::OnColosseum_Retry( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	if( pData->bColosseumStyle == FALSE )
 		return;
 
-	// Retry 상태 이면
+	// If in Retry state
 	if( pInfo->m_pState == &pInfo->ExpiredTimeWaitingState || pInfo->m_pState == &pInfo->AllDieWaitingState )
 	{
 		if( g_xUseActiveItem->OnDoUseActiveItem( pUser, pRetryItem ) == FLUseActiveItem::ERR_SUCCESS_COLOSSEUM_RETRY )
@@ -13757,12 +13757,12 @@ void CDPSrvr::OnColosseum_ForceStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUse
 	CParty* pParty = g_PartyMng.GetParty( nPartyID );
 	if( pParty == NULL )
 		return;
-	//파티 장인지.
+	//Whether party leader.
 	if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
 		return;
 
 	const DWORD dwDungeonID = nPartyID;
-	//파티인지 자동 체크 됨.
+	//Automatically checked whether it is a party.
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, pUser->GetWorld()->GetID() );
 	if( pInfo == NULL )
 		return;
@@ -13774,7 +13774,7 @@ void CDPSrvr::OnColosseum_ForceStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUse
 	if( pData->bColosseumStyle == FALSE )
 		return;
 
-	// AutoStart 상태이면
+	// If in AutoStart state
 	if( pInfo->m_pState == &pInfo->AutoStartState )
 	{
 		pInfo->SetState( & pInfo->StageWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwStartStage_WaitingTick );			// 
@@ -13804,7 +13804,7 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	////파티 장이 아니여야함
+	////Must not be the party leader
 	if( pParty->IsLeader( pUser->m_idPlayer ) == TRUE )
 	{
 		pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERMATCH01 );	
@@ -13814,7 +13814,7 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 	const DWORD dwDungeonID		= nPartyID;
 	const DWORD dwGuildID		= pUser->GetGuild() == NULL ? 0 : pUser->GetGuild()->GetGuildId();
 
-	//파티인지 자동 체크 됨.
+	//Automatically checked whether it is a party.
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, req.dwWorldID );
 	if( pInfo == NULL )
 	{
@@ -13828,8 +13828,8 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	// 입던 시도
-	if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, WI_WORLD_COLOSSEUM, dwGuildID, pInfo->eDungeonLevel  ) == TRUE ) //길드 던전인지 인자에 알려줘야함.
+	// Attempt to enter the dungeon
+	if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, WI_WORLD_COLOSSEUM, dwGuildID, pInfo->eDungeonLevel  ) == TRUE ) //Must tell the argument whether it is a guild dungeon.
 	{
 		pUser->AddDefinedText( TID_COLOSSEUM_COLOENTER01 );	
 	}
@@ -13912,7 +13912,7 @@ void CDPSrvr::OnColosseum_RankingInfo( CAr & /*ar*/, DPID dpidCache, DPID dpidUs
 	//
 	//				PT_ITEM_SPEC pSpec		= pItem->GetProp();
 	//
-	//				//				2. 보내준다.
+	//        //        2. Send it.
 	//				FLPacketWDB_RegistReq kReqDB;
 	//				kReqDB.m_uPlayerID			= pUser->m_idPlayer;
 	//				kReqDB.m_nPrice				= ::xRand() % 1000 + 100;
@@ -14088,7 +14088,7 @@ void CDPSrvr::OnConsignmentSale_RegistReq( CAr & ar, DPID dpidCache, DPID dpidUs
 	if( IsValidObj( pUser ) == FALSE )
 		return;
 
-	if( pUser->m_kConsignmentSaleData.bRegisting == TRUE ) //이미 다른 것을 등록 중이라면 
+	if( pUser->m_kConsignmentSaleData.bRegisting == TRUE ) //If already registering something else
 	{
 		return;
 	}

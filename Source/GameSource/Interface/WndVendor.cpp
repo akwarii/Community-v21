@@ -8,13 +8,13 @@ extern	CChatting g_Chatting;
 
 
 /*
-	WndId : APP_VENDOR - 개인상점
+	WndId : APP_VENDOR - Personal shop
 	CtrlId : WIDC_EDIT1 - 
-	CtrlId : WIDC_STATIC1 - 상점이름
+	CtrlId : WIDC_STATIC1 - Shop name
 	CtrlId : WIDC_EDIT2 - 
-	CtrlId : WIDC_STATIC2 - 판매목록
-	CtrlId : WIDC_OK - 확인
-	CtrlId : WIDC_CANCEL - 취소
+	CtrlId : WIDC_STATIC2 - Sale list
+	CtrlId : WIDC_OK - OK
+	CtrlId : WIDC_CANCEL - Cancel
 */
 
 
@@ -84,7 +84,7 @@ void CWndVendor::OnInitialUpdate()
 			Destroy();
 		}
 	}
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -136,8 +136,8 @@ void CWndVendor::OnInitialUpdate()
 
 void CWndVendor::ReloadItemList()
 {
-//sun: 11, 개인상점 개선
-	// 백업해 둔 리스트를 로드한다 	
+//sun: 11, Personal shop improvements
+	// Load the backed-up list 	
 	if( !g_pPlayer->m_vtInfo.IsVendorOpen() )
 	{
 		for( int i = 0; i < MAX_VENDITEM; i++ )
@@ -152,7 +152,7 @@ void CWndVendor::ReloadItemList()
 					if( g_Neuz.m_aSavedInven[i].m_dwObjId == pItemElem->m_dwObjId 
 						&& g_Neuz.m_aSavedInven[i].m_dwItemId == pItemElem->m_dwItemId )
 					{
-						// 갯수가 다르면 갯수를 조정한다 	
+						// If the counts differ, adjust the count 	
 						if(g_Neuz.m_aSavedInven[i].m_nExtra > pItemElem->m_nItemNum)
 						{
 							//g_Neuz.m_aSavedInven[i].m_nExtra = pItemElem->m_nItemNum;
@@ -175,8 +175,8 @@ void CWndVendor::ReloadItemList()
 
 BOOL CWndVendor::Process()
 {
-//sun: 11, 개인상점 개선
-	// 장사를 시작하면 리셋버튼은 보이지 않게 함 
+//sun: 11, Personal shop improvements
+	// Hide the reset button once trading starts 
 	CWndButton* pButton	= (CWndButton*)GetDlgItem( WIDC_RESET );
 	if(g_pPlayer->m_vtInfo.IsVendorOpen())
 		pButton->SetVisible( FALSE );
@@ -199,7 +199,7 @@ BOOL CWndVendor::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	{
 		return FALSE;
 	}
-//sun: 8, // 8차 듀얼 061226 ma
+//sun: 8, // 8th Duel 061226 ma
 	if( g_pPlayer->m_nDuel )
 	{
 		return FALSE;
@@ -250,13 +250,13 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						return FALSE;
 
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 //					PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
 					FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 					if( pItemElem->IsFlag( FLItemElem::expired ) )
 						return TRUE;
 					/*
-					if(pItemProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //사망한 펫은 거래 불가
+					if(pItemProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //Dead pets cannot be traded
 					{
 						if(pItemElem->m_pPet->GetLife() <= 0)
 							return FALSE;
@@ -302,8 +302,8 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			strVendor.TrimLeft();
 			strVendor.TrimRight();
 
-		//sun: 11, 개인상점 개선
-			// 매물 액수 총합 + 현재 소지금이 2억1천이 넘으면 경고띄우고 리턴시킴.
+		//sun: 11, Personal shop improvements
+			// If total price of listed items + current money reaches 2.1 billion (2100000000), show a warning and return.
 			int nGold = g_pPlayer->GetGold();
 
 			for( int iv = 0 ; iv < MAX_VENDITEM ; ++iv )
@@ -322,8 +322,8 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 
 			//Mantis[9439],BugBigsun(20100802):
-			//bug : IsInvalidName함수내부에 64바이트짜리 버퍼를 쓰는데 그이상이 들어오면?? crash!
-			//fixed : 문자열의 길이를 먼저 체크하도록 라인위치 바꿈.
+			//bug : IsInvalidName uses a 64-byte buffer internally, so what if more than that comes in?? crash!
+			//fixed : Moved the line so the string length is checked first.
 
 			//BEGIN bugfixed--------------
 			// name
@@ -392,7 +392,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 			if( bChattingRoom )
 			{
-			//sun: 11, 개인상점 개선
+			//sun: 11, Personal shop improvements
 				if(!m_pwndVenderMessage) 
 				{
 					m_pwndVenderMessage = new CWndVendorMessage;
@@ -410,7 +410,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 			}
 		}
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 		else if(nID == WIDC_RESET)
 		{
 			
@@ -421,7 +421,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			//{
 				for( int i = 0; i < MAX_VENDITEM; i++ )
 				{
-					// 리스트를 클리어 한다. 
+					// Clear the list. 
 					FLItemBase* pItemBase = g_pPlayer->m_vtInfo.GetItem(i);
 					if( pItemBase != NULL )
 					{
@@ -430,7 +430,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 				}
 
-				// 저장버퍼도 클리어
+				// Also clear the save buffer
 				memset(g_Neuz.m_aSavedInven, 0, sizeof(g_Neuz.m_aSavedInven));
 			//}
 		}
@@ -457,8 +457,8 @@ void CWndVendor::OnDestroyChildWnd( CWndBase* pWndChild )
 
 void CWndVendor::OnDestroy( void )
 {
-//sun: 11, 개인상점 개선
-	// 리스트를 백업해둔다
+//sun: 11, Personal shop improvements
+	// Back up the list
 	for( int i = 0; i < MAX_VENDITEM; i++ )
 	{
 		FLItemBase* pItemBase = g_pPlayer->m_vtInfo.GetItem(i);
@@ -482,12 +482,12 @@ void CWndVendor::OnDestroy( void )
 
 CWndVendorMessage::CWndVendorMessage() 
 {
-	m_nIsOwner = FALSE;		//sun: 11, 개인상점 개선
+	m_nIsOwner = FALSE;		//sun: 11, Personal shop improvements
 } 
 
 CWndVendorMessage::~CWndVendorMessage() 
 { 
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	m_wndChat.Destroy();
 	if( m_nIsOwner )
 	{
@@ -518,7 +518,7 @@ void CWndVendorMessage::OnInitialUpdate()
 
 	pWndEdit->SetFocus();
 
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	WTCITEM tabTabItem;
 
@@ -526,7 +526,7 @@ void CWndVendorMessage::OnInitialUpdate()
 	m_wndChat.AddWndStyle(WBS_VSCROLL);
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_DIALOG); //"대화"
+	tabTabItem.pszText = prj.GetText(TID_APP_DIALOG); //"Talk"
 	tabTabItem.pWndBase = &m_wndChat;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 
@@ -535,7 +535,7 @@ void CWndVendorMessage::OnInitialUpdate()
 		m_wndInfo.Create(WBS_NODRAWFRAME, CRect( 0, 0, 300, 220 ), pWndTabCtrl, 11 );
 		m_wndInfo.AddWndStyle(WBS_VSCROLL);
 		tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-		tabTabItem.pszText = prj.GetText(TID_APP_INFOMATION); //"정보"
+		tabTabItem.pszText = prj.GetText(TID_APP_INFOMATION); //"Info"
 		tabTabItem.pWndBase = &m_wndInfo;
 		pWndTabCtrl->InsertItem( 1, &tabTabItem );
 	}
@@ -554,10 +554,10 @@ void CWndVendorMessage::InitSize( void )
 	Move( point );
 	MoveParentCenter();
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndVendorMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_VENDOREX_CHAT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndVendorMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -584,7 +584,7 @@ BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	CWndEdit* pWndText = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	switch(nID)
 	{
-		case WIDC_EDIT1: // 본문 
+		case WIDC_EDIT1: // Body 
 			if( message == EN_RETURN)
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
@@ -604,7 +604,7 @@ BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				}
 			}
 			break;
-		case WIDC_BUTTON1: // 본문 
+		case WIDC_BUTTON1: // Body 
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
 				{
@@ -634,14 +634,14 @@ BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 } 
 void CWndVendorMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 {
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	CString strMessage;
 
 	if( !strcmp( lpszFrom, g_pPlayer->GetName() ) )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cff0000ff%s님의 말 :#nc\n  %s\n", lpszFrom, lpszMessage );
+	//  	strMessage.Format( "#cff0000ff%s's words :#nc\n  %s\n", lpszFrom, lpszMessage );
 	
 	m_wndChat.AddString( strMessage );
 	m_wndChat.m_wndScrollBar.SetMaxScrollPos();
@@ -650,7 +650,7 @@ void CWndVendorMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 
 void CWndVendorMessage::AddChattingMemver(LPCTSTR lpszName)
 {
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	if( m_nIsOwner )
 	{
 		CString str;
@@ -665,7 +665,7 @@ void CWndVendorMessage::AddChattingMemver(LPCTSTR lpszName)
 
 }
 
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 void CWndVendorMessage::WriteBuyInfo(char *pBuyerName, CString strItem, int nItemNum, int nTotalCost)
 {
 	if( m_nIsOwner )
@@ -683,7 +683,7 @@ void CWndVendorMessage::WriteBuyInfo(char *pBuyerName, CString strItem, int nIte
 
 void CWndVendorMessage::RemoveChattingMemver(LPCTSTR lpszName)
 {
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	if( m_nIsOwner )
 	{
 		CString str;

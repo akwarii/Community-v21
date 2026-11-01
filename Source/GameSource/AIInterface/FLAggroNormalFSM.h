@@ -16,7 +16,7 @@ private:
 
 
 private:
-	class FLIdleState : public FLAggroNormalFSM::FLState			//재활용 할라면 template화 해서 밖으로 빼시던가하셈.
+	class FLIdleState : public FLAggroNormalFSM::FLState			//If you want to reuse it, make it a template and move it out.
 	{
 	public:
 		virtual	void			OnEnter( FLAggroNormalFSM & FSM );
@@ -86,11 +86,11 @@ public:
 	OBJID					m_OwnerObjid;
 	FLAggro *				m_pAggro;
 
-	// 파티 관련.
+	// Party related.
 	FLPartyAggroLeaderBehavior	m_LeaderBehavior;
 	
 
-	//neodeath : 한눈에 필요한 것들을 보게 상태가 아니라 FSM에 때려 박음 (초기화 코드도 한곳에 몰음, 변수 설정 함수 만들기 귀찮음. -_-)
+	//neodeath : Dumped into the FSM instead of states so everything needed is visible at a glance (init code is also in one place; too lazy to write variable setter functions. -_-)
 	//IDLE
 	FLPatrolBehavior			m_Patrol;
 	D3DXVECTOR3					m_vPosBegin;			
@@ -98,13 +98,13 @@ public:
 	
 	//RAGE 
 	FLAttackBehavior			m_Attack;
-	D3DXVECTOR3					m_vOldPos;				//케릭터가 갖혔나 체크하는 위치
+	D3DXVECTOR3					m_vOldPos;				//Position for checking whether the character is trapped
 
 
 	FLSummonMonsterBehavior		m_TrySummonMonster;
 	DWORD						m_tmRageTimeOutInterval;
 
-	FLCallHelperBehavior		m_CallHelper;			//주변 몬스터 부름.
+	FLCallHelperBehavior		m_CallHelper;			//Call nearby monsters.
 	
 	//RUNAWAY
 	FLRunawayNSelfHealBehavior	m_RunawayNSelfHeal;

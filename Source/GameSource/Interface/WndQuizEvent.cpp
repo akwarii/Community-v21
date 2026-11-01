@@ -292,7 +292,7 @@ HRESULT CWndQuizEventButton::InvalidateDeviceObjects()
 void CWndQuizEventButton::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	this->DelWndStyle(WBS_CAPTION);
 	m_wndTitleBar.SetVisible( FALSE );
 
@@ -409,7 +409,7 @@ BOOL CWndQuizEventButton::Process()
 
 BOOL CWndQuizEventButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUIZ_BUTTON, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
 }
 

@@ -52,7 +52,7 @@ void CDPDatabaseClient::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgS
 	{
 		case DPSYS_CREATEPLAYERORGROUP:
 			#if !defined(__INTERNALSERVER )
-				SendCTWanted( CT_WANTED_REQ_LIST, 0, 0, time(NULL), "" );  // 리스트 요청 
+				SendCTWanted( CT_WANTED_REQ_LIST, 0, 0, time(NULL), "" );  // List request 
 			#endif 
 			break;
 		case DPSYS_DESTROYPLAYERORGROUP:
@@ -253,7 +253,7 @@ void CDPDatabaseClient::OnGlobalData( CAr & ar )
 	ar.Read( (void*)g_PartyMng.m_aExpParty, sizeof(g_PartyMng.m_aExpParty) );
 	
 #if defined(__INTERNALSERVER )	
-	OnTCList( ar );		//현상금 리스트를 얻는다.
+	OnTCList( ar );		//Get the bounty list.
 #endif // __INTERNALSERVER
 	
 	extern DWORD   g_dwId;
@@ -304,7 +304,7 @@ void CDPDatabaseClient::OnAddVoteResult( CAr & ar )
 			pGuild->AddVote( info );
 	}
 
-	g_dpCoreSrvr.SendAddVoteResult( info );		// 모든 월드서버에 알린다.
+	g_dpCoreSrvr.SendAddVoteResult( info );		// Notify all world servers.
 }
 
 void CDPDatabaseClient::SendAddVote( u_long idGuild, const char* szTitle, const char* szQuestion, char szSelections[4][MAX_BYTE_VOTESELECT] )
@@ -347,7 +347,7 @@ void CDPDatabaseClient::SendCastVote( u_long idVote, BYTE cbSelection )
 
 void CDPDatabaseClient::OnUpdateGuildRankFinish( CAr & ar )
 {
-	// 길드 랭크 정보를 시리얼라이즈 한다.
+	// Serialize the guild rank info.
 	CGuildRank* pGuildRank = CGuildRank::Instance();
 	pGuildRank->Serialize( ar );
 
@@ -508,12 +508,12 @@ void CDPDatabaseClient::OnBuyingInfo( CAr & ar )
 	}
 	else
 	{
-		// 해당 캐릭터가 접속되어있지 않다.. 트랜스로 결과 전송
+		// That character is not connected.. send the result via trans
 		SendBuyingInfo( &bi2 );
 	}
 }
 
-// 현상금시스템 관련 요청 
+// Requests related to the bounty system 
 void CDPDatabaseClient::SendCTWanted( BYTE byReqType, u_long idPlayer, int nGold, long nEnd, LPCTSTR szMsg )
 {
 	BEFORESEND( ar, PACKETTYPE_CT_WANTED );
@@ -532,7 +532,7 @@ void CDPDatabaseClient::SendBuyingInfo( PBUYING_INFO2 pbi2 )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 현상금 리스트 
+// Bounty list 
 void CDPDatabaseClient::OnTCList( CAr & ar )
 {
 	CWantedList& wantedList = CWantedList::GetInstance();

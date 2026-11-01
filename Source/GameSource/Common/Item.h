@@ -13,8 +13,8 @@
 #include "ProjectCmn.h"
 #include "lang.h"
 
-#include "pet.h"		//sun: 9, 9-10차 펫
-#include "accessory.h"	//sun: 11, 채집 시스템
+#include "pet.h"		//sun: 9, 9-10th Pet
+#include "accessory.h"	//sun: 11, Gathering system
 #include "FLPiercingOption.h"
 
 #include "serialnumber.h"
@@ -41,23 +41,23 @@ typedef struct tagSkill
 //////////////////////////////////////////////////////////////////////////
 #include <memory/FLMemPooler.h>
 
-/// 지형위에 존재하는 아이템 
+/// Item existing on the terrain
 class CItem  : public CCtrl
 {
 private:
 #ifdef __CLIENT
-	float	m_fGroundY;		// 아이템이 생성될당시 그 위치의 Y좌표를 미리 구해놓자.
+	float	m_fGroundY;		// Precompute the Y coordinate of the position when the item is created.
 	D3DXVECTOR3	 m_vDelta;	// 
 #endif // __CLIENT
 	
 public:
 	FLItemBase* m_pItemBase;
 	u_long	m_idHolder;
-	OBJID	m_idOwn;		// 누가 이아이템을 가질 권리가 있는가.
-	DWORD	m_dwDropTime;	// 드랍했을때의 시간.
-	BOOL	m_bDropMob;		// 몬스터가 죽어서 드랍한것이냐?.
+	OBJID	m_idOwn;		// Who has the right to take this item.
+	DWORD	m_dwDropTime;	// Time of drop.
+	BOOL	m_bDropMob;		// Was it dropped by a dead monster?
 #ifdef __EVENT_MONSTER
-	BOOL	m_IdEventMonster;	// 이벤트 몬스터가 드랍한 아이템인가?
+	BOOL	m_IdEventMonster;	// Is it an item dropped by an event monster?
 #endif // __EVENT_MONSTER
 
 

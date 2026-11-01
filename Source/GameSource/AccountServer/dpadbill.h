@@ -108,12 +108,12 @@ class CBuyingInfoManager
 					{
 						FLTRACE_LOG( PROGRAM_NAME, _T( "ACCOUNTSERVER.EXE\t// timeout\t// dwPlayerId = %07d\t// dwItemId = %d" ), ptr->dwPlayerId, ptr->dwItemId );
 						/*
-						ptr->szBxaid		// 구매 번호
-						ptr->dwItemId	// 아이템 인덱스
-						ptr->dwItemNum	// 아이템 개수
-						ptr->dwServerIndex	// 서버 인덱스
-						ptr->dwPlayerId		// 플레이어 식별자
-						ptr->dwRetVal	// 지급 성공 여부, 성공 : 1, 실패 : 0
+						ptr->szBxaid		// Purchase number
+						ptr->dwItemId	// Item index
+						ptr->dwItemNum	// Item count
+						ptr->dwServerIndex	// Server index
+						ptr->dwPlayerId		// Player identifier
+						ptr->dwRetVal	// Whether the delivery succeeded, success: 1, failure: 0
 						*/
 						BUYING_INFO2	bi2;
 						DWORD sn = 0;

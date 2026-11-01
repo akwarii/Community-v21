@@ -5,7 +5,7 @@
 extern	CDPClient	g_DPlay;
 #endif	// __CLIENT
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 CPlayerDataCenter::CPlayerDataCenter()
 {
 }
@@ -70,7 +70,7 @@ PlayerData*	CPlayerDataCenter::AddPlayerData( u_long idPlayer, PlayerData & pd )
 	CMclAutoLock	Lock( m_Access );
 	PlayerData* ptr	= GetPlayerData( idPlayer );
 
-// __CHIPI_080109 - 캐릭터 삭제 후 동일 이름으로 캐릭터 생성시 문제
+// __CHIPI_080109 - Problem when creating a character with the same name after character deletion
 	m_mapPlayerStringToId.erase( pd.szPlayer );
 // __CHIPI_080109
 	bool b	= m_mapPlayerStringToId.insert( std::map<std::string, u_long>::value_type( pd.szPlayer, idPlayer ) ).second;

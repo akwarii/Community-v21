@@ -11,7 +11,7 @@ extern	AppInfo		g_appInfo;
 
 
 ////////////////////////////////////////////////////////////////////////////////
-// 트랜스 서버용 군주
+// Lord for trans server
 CTLord::CTLord()
 : CLord(),
 m_pController( 0 )
@@ -23,8 +23,8 @@ CTLord::~CTLord()
 }
 
 void CTLord::CreateColleagues( void )
-{	// 협력 객체의 생성 및 초기화
-	// 생성
+{	// Create and initialize collaborating objects
+	// Create
 	m_pController	= new CLController( this );
 	m_pController->CreateDbHandler( MIN( 1 ) );
 
@@ -37,7 +37,7 @@ void CTLord::CreateColleagues( void )
 		pElection	= new CTElection( this );
 		pEvent		= new CLEvent( this );
 		pSkills		= new CTLordSkill( this );
-		// 스크립트
+		// Script
 
 		const TCHAR szFileName[]	= _T( "election.inc" );
 
@@ -47,7 +47,7 @@ void CTLord::CreateColleagues( void )
 		pElection->Initialize( szFullPath );
 		pEvent->Initialize( "lordevent.inc" );
 		pSkills->Initialize( "lordskill.txt" );
-		// 설정
+		// Setting
 		m_pElection		= pElection;
 		m_pEvent	= pEvent;
 		m_pSkills	= pSkills;
@@ -58,7 +58,7 @@ void CTLord::CreateColleagues( void )
 		SAFE_DELETE( pEvent );
 		SAFE_DELETE( pSkills );
 	}
-	// 데이터베이스로부터 이전 상태 복원
+	// Restore previous state from the database
 	if( !RestoreAll() )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "CTLord.CreateColleagues" ) );
@@ -66,7 +66,7 @@ void CTLord::CreateColleagues( void )
 }
 
 void CTLord::DestroyColleagues( void )
-{	// 협력 객체의 제거
+{	// Remove collaborating objects
 	if( m_pController )
 		m_pController->CloseDbHandler();
 
@@ -83,25 +83,25 @@ CTLord* CTLord::Instance( void )
 }
 
 BOOL CTLord::PostRequest( int nQuery, BYTE* lpBuf, int nBufSize, ULONG_PTR dwCompletionKey )
-{	// 군주 스레드에 작업을 요청
+{	// Request work from the lord thread
 	return m_pController->PostRequest( nQuery, lpBuf, nBufSize, dwCompletionKey );
 }
 
 void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
-{	// 군주 스레드가 수신한 요청을 처리한다
+{	// Process the requests received by the lord thread
 	switch( pov->nQueryMode )
 	{
-		case eBeginCandidacy:	// 입후보 시작
+		case eBeginCandidacy:	// Start candidacy
 			GetElection()->BeginCandidacy();
 			break;
-		case eBeginVote:	// 투표 시작
+		case eBeginVote:	// Start vote
 			GetElection()->BeginVote( 0 );
 			break;
-		case eEndVote:	// 투표 종료
+		case eEndVote:	// End vote
 			GetElection()->EndVote( 0 );
 			break;
 		//--------------------------------------------------------------------------------
-		case eAddDeposit:	// 군주 입찰
+		case eAddDeposit:	// Lord bid
 			{
 				u_long idPlayer;
 				__int64 iDeposit;
@@ -110,7 +110,7 @@ void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 				GetElection()->AddDeposit( idPlayer, iDeposit, time( NULL ) );
 				break;
 			}
-		case eSetPledge:	// 공약 설정
+		case eSetPledge:	// Set pledge
 			{
 				u_long idPlayer;
 				char szPledge[CCandidate::nMaxPledgeLen]	= {0, };
@@ -120,7 +120,7 @@ void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 				GetElection()->SetPledge( idPlayer, szPledge );
 				break;
 			}
-		case eIncVote:	// 투표
+		case eIncVote:	// Vote
 			{
 				u_long idPlayer, idElector;
 				CAr ar( pov->lpBuf, pov->uBufSize );
@@ -129,12 +129,12 @@ void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 				break;
 			}
 		//--------------------------------------------------------------------------------
-		case eInit:		// 군주 정보 전송
-								// dwCompletionKey	수신 월드 서버 dpid
+		case eInit:		// Send lord info
+								// dwCompletionKey	receiving world server dpid
 			CDPTrans::GetInstance()->SendLord( dwCompletionKey );
 			break;
 		//--------------------------------------------------------------------------------
-		case eLEventCreate:		// 군주 이벤트 시작
+		case eLEventCreate:		// Start lord event
 			{
 				u_long idPlayer;
 				int iEEvent, iIEvent;
@@ -143,19 +143,19 @@ void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 				GetEvent()->AddComponent( idPlayer, iEEvent, iIEvent );
 				break;
 			}
-		case eLEventInitialize:		// 군주 이벤트 초기화
+		case eLEventInitialize:		// Reset lord event
 			{
 				GetEvent()->Initialize();
 				break;
 			}
-		case eLordSkillUse:		// 군주 스킬 사용
+		case eLordSkillUse:		// Use lord skill
 			{
 				u_long idPlayer, idTarget;
 				int nSkill;
 				CAr ar( pov->lpBuf, pov->uBufSize );
 				ar >> idPlayer >> idTarget >>  nSkill;
 				CLordSkillComponentExecutable* pComponent	= GetSkills()->GetSkill( nSkill );
-				if( pComponent )	// 실 클래스는 CLordSkillComponentODBC
+				if( pComponent )	// The actual class is CLordSkillComponentODBC
 					pComponent->Execute( idPlayer, idTarget, static_cast<LPVOID>( GetController() ) );
 				break;
 			}
@@ -163,7 +163,7 @@ void CTLord::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 }
 
 void CTLord::OnTimer()
-{	// 틱	// 초당 1회		// m_pController가 호출
+{	// Tick	// once per second		// called by m_pController
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), time( NULL ) );
 	CTElection* pElection	= static_cast<CTElection*>( GetElection() );
 	pElection->OnTimer();
@@ -174,12 +174,12 @@ void CTLord::OnTimer()
 }
 
 BOOL CTLord::RestoreAll( void )
-{	// 데이터베이스로부터 모든 상태 복원
+{	// Restore all state from the database
 	return GetController()->Restore();
 };
 
 BOOL CTLord::Restore( CQuery* pQuery )
-{	// 군주 복원
+{	// Restore lord
 	if( !pQuery->Execute( "uspRestoreLord %d", g_appInfo.dwSys ) )
 		return FALSE;
 	if( pQuery->Fetch() )
@@ -188,12 +188,12 @@ BOOL CTLord::Restore( CQuery* pQuery )
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// 트랜스 서버용 선거 클래스
+// Election class for trans server
 CTElection::CTElection( CLord* pLord )
 :
 IElection( pLord ),
 #ifdef __INTERNALSERVER
-m_bRun( FALSE )	// 내부 서버는 군주 프로세스 비활성
+m_bRun( FALSE )	// Lord process is disabled on internal servers
 #else	// __INTERNALSERVER
 m_bRun( TRUE )
 #endif	// __INTERNALSERVER
@@ -205,8 +205,8 @@ CTElection::~CTElection()
 }
 
 BOOL CTElection::Initialize( const char* szFile )
-{	// 초기화
-	if( !ReadIni( szFile ) )	// 스크립트 로드
+{	// Initialize
+	if( !ReadIni( szFile ) )	// Load script
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "LoadScript(): file not found: %s" ), szFile );
 		return FALSE;
@@ -215,7 +215,7 @@ BOOL CTElection::Initialize( const char* szFile )
 }
 
 BOOL CTElection::ReadIni( const char* szFile )
-{	// 스크립트 로드
+{	// Load script
 	CScript s;
 	if( s.Load( szFile ) == FALSE )
 		return FALSE;
@@ -327,7 +327,7 @@ time_t CTElection::stot( const char* sz )
 }
 
 BOOL CTElection::Restore( CQuery* pQuery )
-{	// 데이터베이스로부터 선거 상태 복원
+{	// Restore election state from the database
 	if( !pQuery->Execute( "uspRestoreElection %d", g_appInfo.dwSys ) )
 		return FALSE;
 	if( pQuery->Fetch() )
@@ -355,12 +355,12 @@ BOOL CTElection::Restore( CQuery* pQuery )
 		time_t tCreate	= pQuery->GetInt( "tCreate" );
 		AddCandidate( idPlayer, iDeposit, szPledge, nVote, tCreate );
 	}
-	if( GetState() == eVote )	// 투표 상태면
-		SortVote();		// 득표수로 정렬
-	else	// 그 밖의 상태라면
-		SortDeposit();	// 입찰금으로 정렬
+	if( GetState() == eVote )	// If in the voting state
+		SortVote();		// Sort by votes received
+	else	// If in any other state
+		SortDeposit();	// Sort by bid amount
 	
-	if( !GetBegin() || GetState() == eExpired )	// 최초 실행이거나 만료된 선거라면
+	if( !GetBegin() || GetState() == eExpired )	// If it is the first run or an expired election
 	{
 		PrepareNext();
 		if( !pQuery->Execute( "uspElectionInitialize %d, %d, %s", g_appInfo.dwSys, GetId(), CTElection::ttos( GetBegin() ) ) )
@@ -373,7 +373,7 @@ BOOL CTElection::Restore( CQuery* pQuery )
 }
 
 float CTElection::GetRetRate( u_long idPlayer )
-{	// 입찰금 반환율
+{	// Bid refund rate
 	int nOrder	= GetOrder( idPlayer );
 	nOrder	= min( nOrder, IElection::nMaxCandidates );
 	if( nOrder < 0 )
@@ -382,7 +382,7 @@ float CTElection::GetRetRate( u_long idPlayer )
 }
 
 BOOL CTElection::DoTestBeginCandidacy( void )
-{	// 입후보 개시 상태의 저장 및 월드 서버 전송
+{	// Save the candidacy start state and send it to the world server
 	// IElection::BeginCandidacy
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestBeginCandidacy" ) );
 	CLController* pController	= m_pLord->GetController();
@@ -393,19 +393,19 @@ BOOL CTElection::DoTestBeginCandidacy( void )
 }
 /*
 void PostDeposit::operator ()( const SPC & lhs )	const
-{	// 입찰금 우편 반환 함수자
+{	// Bid deposit mail refund functor
 	const u_long idReceiver	= lhs->GetIdPlayer();
 	CTElection* pElection	= static_cast<CTElection*>( CTLord::Instance()->GetElection() );
 
-	// 후보자 순위에 따른 반환금 구하기
+	// Get the refund amount by candidate rank
 	float fRate		= pElection->GetRetRate( idReceiver );
 	if( fRate == 0.0F )
 		return;
-	// 2008/10/31 - 정밀도 오류가 발생하여 수정 - 康
+	// 2008/10/31 - Fixed because of a precision error - Kang
 //	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 	__int64 iDeposit	= (__int64)( lhs->GetDeposit() / 100 * ( fRate * 100 ) );
 
-	// 후보자의 순위에 따라 편지 내용을 작성
+	// Compose the letter content according to the candidate's rank
 	TCHAR szMailTitle[MAX_MAILTITLE]	= { 0, };
 	TCHAR szMailText[MAX_MAILTEXT]		= { 0, };
 	FLItemElem kItemElem;
@@ -433,7 +433,7 @@ void PostDeposit::operator ()( const SPC & lhs )	const
 			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionLeaveOut" ) );
 	}
 
-	// 반환금을 페린과 페냐로 분리하여 첨부
+	// Attach the refund split into Perin and Penya
 	const int nPerin	= max( static_cast<int>( iDeposit / static_cast<__int64>(PERIN_VALUE ) ), 0 );
 	const int nPenya	= max( static_cast<int>( iDeposit - static_cast<__int64>( PERIN_VALUE ) * static_cast<__int64>( nPerin ) ), 0 );
 
@@ -448,7 +448,7 @@ void PostDeposit::operator ()( const SPC & lhs )	const
 }*/
 
 void CTElection::DoReturnDeposit( void )
-{	// 모든 후보에 대한 우편을 통한 입찰금 반환
+{	// Refund bids by mail for all candidates
 	// IElection::BeginVote
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoReturnDeposit" ) );
 	CLController* pController	= m_pLord->GetController();
@@ -459,15 +459,15 @@ void CTElection::DoReturnDeposit( void )
 			const u_long idReceiver = lhs->GetIdPlayer();
 			CTElection* pElection = static_cast<CTElection*>(CTLord::Instance()->GetElection());
 
-			// 후보자 순위에 따른 반환금 구하기
+			// Get the refund amount by candidate rank
 			float fRate = pElection->GetRetRate(idReceiver);
 			if (fRate == 0.0F)
 				return;
-			// 2008/10/31 - 정밀도 오류가 발생하여 수정 - 康
+			// 2008/10/31 - Fixed because of a precision error - Kang
 		//	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 			__int64 iDeposit = (__int64)(lhs->GetDeposit() / 100 * (fRate * 100));
 
-			// 후보자의 순위에 따라 편지 내용을 작성
+			// Compose the letter content according to the candidate's rank
 			TCHAR szMailTitle[MAX_MAILTITLE] = { 0, };
 			TCHAR szMailText[MAX_MAILTEXT] = { 0, };
 			FLItemElem kItemElem;
@@ -495,7 +495,7 @@ void CTElection::DoReturnDeposit( void )
 					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut"));
 			}
 
-			// 반환금을 페린과 페냐로 분리하여 첨부
+			// Attach the refund split into Perin and Penya
 			const int nPerin = max(static_cast<int>(iDeposit / static_cast<__int64>(PERIN_VALUE)), 0);
 			const int nPenya = max(static_cast<int>(iDeposit - static_cast<__int64>(PERIN_VALUE) * static_cast<__int64>(nPerin)), 0);
 
@@ -511,7 +511,7 @@ void CTElection::DoReturnDeposit( void )
 }
 
 BOOL CTElection::DoTestBeginVote( int & nRequirement )
-{	// 투표 시작 상태의 저장 및 전송
+{	// Save and send the vote start state
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestBeginVote" ) );
 	CLController* pController	= m_pLord->GetController();
 	int nTotal	= pController->BeginVote();
@@ -525,22 +525,22 @@ BOOL CTElection::DoTestBeginVote( int & nRequirement )
 }
 
 BOOL CTElection::DoTestEndVote( u_long idPlayer )
-{	// 투표 종료 상태 처리및 전송
+{	// Handle and send the vote end state
 	// IElection::EndVote
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestEndVote" ) );
 	CLController* pController	= m_pLord->GetController();
-	if( pController->EndVote( idPlayer ) )	// 상태 저장
+	if( pController->EndVote( idPlayer ) )	// Save state
 	{
-		CDPTrans::GetInstance()->SendElectionEndVote( idPlayer );		// 전송
-		PostDepositToAllCandidate();	// 입찰금 반환
-		PostLordItems( idPlayer );		// 군주 아이템 지급
+		CDPTrans::GetInstance()->SendElectionEndVote( idPlayer );		// Send
+		PostDepositToAllCandidate();	// Refund bids
+		PostLordItems( idPlayer );		// Give lord item
 		return TRUE;
 	}
 	return FALSE;
 }
 
 void CTElection::PostDepositToAllCandidate( void )
-{	// 모든 후보자 입찰금 반환
+{	// Refund bids of all candidates
 	CLController* pController	= m_pLord->GetController();
 	CQuery* m_pQuery = pController->GetQueryObject();
 
@@ -549,15 +549,15 @@ void CTElection::PostDepositToAllCandidate( void )
 			const u_long idReceiver = lhs->GetIdPlayer();
 			CTElection* pElection = static_cast<CTElection*>(CTLord::Instance()->GetElection());
 
-			// 후보자 순위에 따른 반환금 구하기
+			// Get the refund amount by candidate rank
 			float fRate = pElection->GetRetRate(idReceiver);
 			if (fRate == 0.0F)
 				return;
-			// 2008/10/31 - 정밀도 오류가 발생하여 수정 - 康
+			// 2008/10/31 - Fixed because of a precision error - Kang
 		//	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 			__int64 iDeposit = (__int64)(lhs->GetDeposit() / 100 * (fRate * 100));
 
-			// 후보자의 순위에 따라 편지 내용을 작성
+			// Compose the letter content according to the candidate's rank
 			TCHAR szMailTitle[MAX_MAILTITLE] = { 0, };
 			TCHAR szMailText[MAX_MAILTEXT] = { 0, };
 			FLItemElem kItemElem;
@@ -585,7 +585,7 @@ void CTElection::PostDepositToAllCandidate( void )
 					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut"));
 			}
 
-			// 반환금을 페린과 페냐로 분리하여 첨부
+			// Attach the refund split into Perin and Penya
 			const int nPerin = max(static_cast<int>(iDeposit / static_cast<__int64>(PERIN_VALUE)), 0);
 			const int nPenya = max(static_cast<int>(iDeposit - static_cast<__int64>(PERIN_VALUE) * static_cast<__int64>(nPerin)), 0);
 
@@ -601,7 +601,7 @@ void CTElection::PostDepositToAllCandidate( void )
 }
 
 BOOL CTElection::DoTestAddDeposit( u_long idPlayer, __int64 iDeposit, time_t tCreate )
-{	// 군주 입찰 저장 및 결과 전송
+{	// Save lord bid and send result
 	// IElection::AddDeposit
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestAddDeposit: %07d, %I64d, %d" ), idPlayer, iDeposit, tCreate );
 	CLController* pController	= m_pLord->GetController();
@@ -615,7 +615,7 @@ void CTElection::DoAddDepositComplete( u_long /*idPlayer*/, __int64 /*iDeposit*/
 }
 
 BOOL CTElection::DoTestSetPledge( u_long idPlayer, const char* szPledge )
-{	// 공약 설정 저장 및 결과 전송
+{	// Save pledge setting and send result
 	// IElection::SetPledge
 	BOOL bRet	= FALSE;
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestSetPledge: %07d, %s" ), idPlayer, szPledge );
@@ -629,7 +629,7 @@ BOOL CTElection::DoTestSetPledge( u_long idPlayer, const char* szPledge )
 }
 
 BOOL CTElection::DoTestIncVote( u_long idPlayer, u_long idElector )
-{	// 투표 저장 및 결과 전송
+{	// Save vote and send result
 	// IElection::IncVote
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CTElection.DoTestIncVote: %07d, %07d" ), idPlayer, idElector );
 	CLController* pController	= m_pLord->GetController();
@@ -639,7 +639,7 @@ BOOL CTElection::DoTestIncVote( u_long idPlayer, u_long idElector )
 }
 
 void CTElection::PostLordItems( u_long idLord )
-{	// 군주 아이템 우편 지급
+{	// Give lord item by mail
 	if( idLord != NULL_ID )
 	{
 		BYTE iIndex		= SEX_MALE;
@@ -656,15 +656,15 @@ void CTElection::PostLordItems( u_long idLord )
 		{
 			PostItemStruct pi;
 			pi.nItem	= *i;
-			pi.dwKeepTime	= time( NULL ) + 1209600;	// 14일
+			pi.dwKeepTime	= time( NULL ) + 1209600;	// 14 days
 			PostItem( idLord, pi );
 		}
 	}
 }
 
 void CTElection::PostItem( u_long idPlayer, PostItemStruct & pi )
-{	// 우편을 통한 아이템 지급
-	// 일반화 대상
+{	// Give item by mail
+	// Target for generalization
 
 	TCHAR szMailTitle[MAX_MAILTITLE]	= { 0, };
 	TCHAR szMailText[MAX_MAILTEXT]		= { 0, };
@@ -682,13 +682,13 @@ void CTElection::PostItem( u_long idPlayer, PostItemStruct & pi )
 }
 
 void CTElection::OnTimer( void )
-{	// 선거 틱
-	if( !IsRunable() )		// 군주 프로세스가 실행중이 아니면
+{	// Election tick
+	if( !IsRunable() )		// If the lord process is not running
 		return;
 	
-	// 현재의 선거 상태와
-	// 현재 시간 기준 선거 상태가 다르면
-	// 다음 단계로 진행 시킨다
+	// If the current election state
+	// differs from the election state based on the current time
+	// advance it to the next stage
 	if( GetState() != GetPropertyState() )
 	{
 		if( GetState() == eReady )
@@ -701,7 +701,7 @@ void CTElection::OnTimer( void )
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// 트랜스 서버용 군주 이벤트
+// Lord event for trans server
 CLEvent::CLEvent( CLord* pLord )
 :
 ILordEvent( pLord )
@@ -713,7 +713,7 @@ CLEvent::~CLEvent()
 }
 
 BOOL CLEvent::Restore( CQuery* pQuery )
-{	// 데이터베이스로부터 복원
+{	// Restore from the database
 	if( !pQuery->Execute( "uspRestoreLEvent %d", g_appInfo.dwSys ) )
 		return FALSE;
 	while( pQuery->Fetch() )
@@ -729,18 +729,18 @@ BOOL CLEvent::Restore( CQuery* pQuery )
 }
 
 void CLEvent::OnTimer( void )
-{	// 틱
-	// 모든 군주 이벤트의 시간을 감소시킨다
+{	// Tick
+	// Decrease the time of all lord events
 	BOOL bExpired	= DecrementAllComponentTick();
 	CDPTrans::GetInstance()->SendLEventTick( this );
-	// 시간 만료된 이벤트가 있다면 제거한다
+	// Remove time-expired events if any
 	if( bExpired )	
 		EraseExpiredComponents();
 }
 
 BOOL CLEvent::DecrementAllComponentTick( void )
-{	// 모든 군주 이벤트의 남은 시간을 감소시키고 저장한 후
-	// 남은 시간이 0인 이벤트가 있다면 TRUE를 반환한다
+{	// Decrease the remaining time of all lord events and save,
+	// then return TRUE if any event has 0 time remaining
 	BOOL bExpired	= FALSE;
 	for( VLEC::iterator i = m_vComponents.begin(); i != m_vComponents.end(); ++i )
 	{
@@ -752,7 +752,7 @@ BOOL CLEvent::DecrementAllComponentTick( void )
 }
 
 BOOL CLEvent::DoTestAddComponent( CLEComponent* pComponent )
-{	// 추가된 군주 이벤트를 저장하고 전송한다
+{	// Save and send the added lord event
 	// ILordEvent::AddComponent
 	CLController* pController	= m_pLord->GetController();
 	BOOL bResult	= pController->AddLEComponent( pComponent );
@@ -761,7 +761,7 @@ BOOL CLEvent::DoTestAddComponent( CLEComponent* pComponent )
 }
 
 BOOL CLEvent::DoTestInitialize( void )
-{	// 군주 이벤트를 초기화하고 저장, 전송
+{	// Reset the lord event, then save and send
 	// ILordEvent::Initialize
 	CLController* pController	= m_pLord->GetController();
 	if( !pController->InitializeLEvent() )
@@ -771,7 +771,7 @@ BOOL CLEvent::DoTestInitialize( void )
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-// 트랜스서버에서 군주와 관련된 모든 처리를 직렬화한다(군주 스레드 생성)
+// Serialize all lord-related processing on the trans server (creates the lord thread)
 CLController::CLController( CTLord* pLord ) 
 :
 m_pLord( pLord ), 
@@ -784,17 +784,17 @@ CLController::~CLController()
 }
 
 void CLController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
-{	// 모든 요청을 m_pLord에 위임한다
+{	// Delegate all requests to m_pLord
 	m_pLord->Handler( pov, dwCompletionKey );
 }
 
 void CLController::OnTimer( void )
-{	// 틱이 발생하면 m_pLord에 알려준다
+{	// Notify m_pLord when a tick occurs
 	m_pLord->OnTimer();
 }
 
 BOOL CLController::Restore( void )
-{	// 모든 군주 시스템 협력 객체들의 복원
+{	// Restore all lord system collaborating objects
 	CQuery* pQuery	= CreateQuery();
 	if( !pQuery )
 		return FALSE;
@@ -813,7 +813,7 @@ BOOL CLController::Restore( void )
 }
 
 BOOL CLController::BeginCandidacy( void )
-{	// 입후보 시작 상태 저장
+{	// Save candidacy start state
 	char szQuery[255]	= { 0,};
 	IElection* pElection	= m_pLord->GetElection();
 	FLSPrintf( szQuery, _countof( szQuery ), "uspElectionBeginCandidacy %d, %d", g_appInfo.dwSys, pElection->GetId() );
@@ -821,7 +821,7 @@ BOOL CLController::BeginCandidacy( void )
 }
 
 int CLController::BeginVote( void )
-{	// 투표 시작 상태 저장
+{	// Save vote start state
 	int nRequirement	= -1;
 	char szQuery[255]	= { 0,};
 	IElection* pElection	= m_pLord->GetElection();
@@ -832,14 +832,14 @@ int CLController::BeginVote( void )
 }
 
 BOOL CLController::EndVote( u_long idPlayer )
-{	// 투표 종료 상태 저장
+{	// Save vote end state
 	IElection* pElection	= m_pLord->GetElection();
 	return GetQueryObject()->Execute( "uspElectionEndVote %d, %d, %d, %s", g_appInfo.dwSys, pElection->GetId(), idPlayer,
 		(LPCSTR)CTElection::ttos( pElection->GetNextBegin() ) );
 }
 
 BOOL CLController::AddDeposit( u_long idPlayer, __int64 iDeposit, time_t tCreate )
-{	// 군주 입찰 저장
+{	// Save lord bid
 	char szQuery[255]	= { 0,};
 	IElection* pElection	= m_pLord->GetElection();
 	FLSPrintf( szQuery, _countof( szQuery ), "uspElectionAddDeposit %d, %d, %d, %I64d, %d", g_appInfo.dwSys, pElection->GetId(), idPlayer, iDeposit, tCreate );
@@ -847,7 +847,7 @@ BOOL CLController::AddDeposit( u_long idPlayer, __int64 iDeposit, time_t tCreate
 }
 
 BOOL CLController::SetPledge( u_long idPlayer, const char* szPledge )
-{	// 공약 설정 저장
+{	// Save pledge setting
 	char szQuery[255]	= { 0,};
 	IElection* pElection	= m_pLord->GetElection();
 	FLSPrintf( szQuery, _countof( szQuery ), "{call uspElectionSetPledge( %d, %d, %d, ? )}", g_appInfo.dwSys, pElection->GetId(), idPlayer );
@@ -858,8 +858,8 @@ BOOL CLController::SetPledge( u_long idPlayer, const char* szPledge )
 }
 
 BOOL CLController::IncVote( u_long idPlayer, u_long idElector )
-{	// 투표 저장
-	// 이미 투표한 사용자면 FALSE 반환
+{	// Save vote
+	// Return FALSE if the user has already voted
 	char szQuery[255]	= { 0,};
 	IElection* pElection	= m_pLord->GetElection();
 	FLSPrintf( szQuery, _countof( szQuery ), "uspElectionIncVote %d, %d, %d, %d", g_appInfo.dwSys, pElection->GetId(), idPlayer, idElector );
@@ -871,7 +871,7 @@ BOOL CLController::IncVote( u_long idPlayer, u_long idElector )
 }
 
 BOOL CLController::AddLEComponent( CLEComponent* pComponent )
-{	// 군주 이벤트 생성 저장
+{	// Save lord event creation
 	if( GetQueryObject()->Execute( "uspAddLEComponent %d, %d, %d, %3.2f, %3.2f", g_appInfo.dwSys, pComponent->GetIdPlayer(), pComponent->GetTick(), pComponent->GetEFactor(), pComponent->GetIFactor() ) 
 		&& GetQueryObject()->Fetch() )
 		return static_cast<BOOL>( GetQueryObject()->GetInt( "bResult" ) );
@@ -879,21 +879,21 @@ BOOL CLController::AddLEComponent( CLEComponent* pComponent )
 }
 
 BOOL CLController::InitializeLEvent( void )
-{	// 군주 이벤트 초기화 저장
+{	// Save lord event reset
 	return GetQueryObject()->Execute( "uspInitializeLEvent %d", g_appInfo.dwSys );
 }
 
 BOOL CLController::UpdateLordSkillTick( CLordSkillComponent* pSkill, int nTick )
-{	// 군주 스킬 재사용 대기 시간 저장
+{	// Save lord skill cooldown
 	return GetQueryObject()->Execute( "uspLordSkillTick %d, %d, %d", g_appInfo.dwSys, pSkill->GetId(), nTick );
 }
 
 BOOL CLController::UpdateLordEventTick( CLEComponent* pComponent )
-{	// 군주 이벤트 남은 시간 저장
+{	// Save lord event remaining time
 	return GetQueryObject()->Execute( "uspLordEventTick %d, %d, %d", g_appInfo.dwSys, pComponent->GetIdPlayer(), pComponent->GetTick() );
 }
 ////////////////////////////////////////////////////////////////////////////////
-// 트랜스 서버용 군주 스킬 제어 클래스
+// Lord skill control class for trans server
 CTLordSkill::CTLordSkill( CLord* pLord )
 : CLordSkill( pLord )
 {
@@ -904,13 +904,13 @@ CTLordSkill::~CTLordSkill()
 }
 
 CLordSkillComponentExecutable* CTLordSkill::CreateSkillComponent( int /*nType*/ )
-{	// 트랜스 서버에서의 모든 군주 스킬은
+{	// All lord skills on the trans server
 	// CLordSkillComponentODBC
 	return new CLordSkillComponentODBC;
 }
 
 BOOL CTLordSkill::Restore( CQuery* pQuery )
-{	// 데이터베이스로부터 군주 스킬 복원
+{	// Restore lord skills from the database
 	if( !pQuery->Execute( "uspRestoreLordSkill %d", g_appInfo.dwSys ) )
 		return FALSE;
 	while( pQuery->Fetch() )
@@ -922,16 +922,16 @@ BOOL CTLordSkill::Restore( CQuery* pQuery )
 }
 
 void CTLordSkill::OnTimer( void )
-{	// 틱
+{	// Tick
 	CLController* pController	= m_pLord->GetController();
 	for( VLSC::iterator i = m_vComponents.begin(); i != m_vComponents.end(); ++i )
 	{
 		CLordSkillComponentExecutable* pSkill	= *i ;
 		if( pSkill->GetTick() > 0 )
 		{
-			// 재사용 대기 시간을 감소시킨다
+			// Decrease the cooldown
 			pSkill->SetTick( pSkill->GetTick() - 1 );
-			// 저장
+			// Save
 			pController->UpdateLordSkillTick( pSkill, pSkill->GetTick() );
 		}
 	}

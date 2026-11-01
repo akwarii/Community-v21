@@ -17,7 +17,7 @@ public:
 	void	OnProposeResult( CAr & ar );
 	void	OnCoupleResult( CAr & ar );
 	void	OnDecoupleResult();
-	void	OnAddCoupleExperience( CAr & ar );		//sun: 13, 커플 보상
+	void	OnAddCoupleExperience( CAr & ar );		//sun: 13, Couple rewards
 
 	CCouple*	GetCouple()		{	return m_pCouple;	}
 private:

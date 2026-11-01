@@ -64,7 +64,7 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
 
-//	일본 접속 오류로 인해 ReadCount Check후 많은 패킷을 날리는 유저 disconnect
+//	Due to a Japan connection error, disconnect users who send many packets after the ReadCount check
 	time_t current_sec;
 	time(&current_sec);
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayer( idFrom );
@@ -104,7 +104,7 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	//{	pPlayer->m_nPenalty =0;
 	////	DestroyPlayer( idFrom );
 	//}
-//	일본 접속 오류로 인해 ReadCount Check후 많은 패킷을 날리는 유저 disconnect
+//	Due to a Japan connection error, disconnect users who send many packets after the ReadCount check
 
 	if( pfn ) {
 		( this->*( pfn ) )( ar, idFrom, (BYTE*)lpMsg + sizeof(DPID), dwMsgSize - sizeof(DPID) );
@@ -133,19 +133,19 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 			case PACKETTYPE_GUILD_SETNAME:
 			case PACKETTYPE_GUILD_CLASS:
 			case PACKETTYPE_GUILD_NICKNAME:
-			case PACKETTYPE_DECL_GUILD_WAR:		// 선전 포고
-			case PACKETTYPE_ACPT_GUILD_WAR:		// 개전
-			case PACKETTYPE_SURRENDER:	// 항복
-			case PACKETTYPE_QUERY_TRUCE:	// 휴전
-			case PACKETTYPE_ACPT_TRUCE:		// 휴전
+			case PACKETTYPE_DECL_GUILD_WAR:		// Declaration of war
+			case PACKETTYPE_ACPT_GUILD_WAR:		// Outbreak of war
+			case PACKETTYPE_SURRENDER:	// Surrender
+			case PACKETTYPE_QUERY_TRUCE:	// Truce
+			case PACKETTYPE_ACPT_TRUCE:		// Truce
 
 #ifdef __GUILDVOTE
-			case PACKETTYPE_NC_ADDVOTE:	   // 투표 입력 
-			case PACKETTYPE_NC_REMOVEVOTE: // 투표 취소 
-			case PACKETTYPE_NC_CLOSEVOTE:  // 투표 종료 
-			case PACKETTYPE_NC_CASTVOTE:   // 투표하기 
+			case PACKETTYPE_NC_ADDVOTE:	   // Vote input 
+			case PACKETTYPE_NC_REMOVEVOTE: // Vote cancel 
+			case PACKETTYPE_NC_CLOSEVOTE:  // Vote end 
+			case PACKETTYPE_NC_CASTVOTE:   // Cast vote 
 #endif  // __GUILDVOTE
-			case PACKETTYPE_CHG_MASTER:   // 길드 마스터 변경 
+			case PACKETTYPE_CHG_MASTER:   // Change guild master 
 			case PACKETTYPE_SENDTAG:
 				g_DPCoreClient.SendToServer( idFrom, lpMsg, dwMsgSize );
 				break;
@@ -187,7 +187,7 @@ void CDPCacheSrvr::OnRemoveConnection( DPID dpid )
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayer( dpid );
 	if( pPlayer )
 	{
-		if( pPlayer->GetClient() )	// JOIN패킷을 보낸 플레이어만 LEAVE패킷을 보낸다.
+		if( pPlayer->GetClient() )	// Only players who sent a JOIN packet send a LEAVE packet.
 		{
 			BEFORESENDSOLE( ar, PACKETTYPE_LEAVE, DPID_UNKNOWN );
 			ar << pPlayer->GetPlayerId();

@@ -12,7 +12,7 @@ CString GetLangFileName( int nLang, int nType )
 		{ "Filter", "InvalidName", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6" 
 			,"Letter"	//sun: 10, __RULE_0615
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild battle
 			,"GuildCombat1to1_TEXT1", "GuildCombat1to1_TEXT2", "GuildCombat1to1_TEXT3", "GuildCombat1to1_TEXT4", "GuildCombat1to1_TEXT5"
 
 #ifdef __VENDOR_1106
@@ -100,13 +100,13 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		if( i == 0 )
 			continue;
 
-		if( i<0 || i>=MAX_PROPMOVER )		// 범위체크 
+		if( i<0 || i>=MAX_PROPMOVER )		// Range check 
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "too many mover property or invalid id:%d FILE:%s" ), i, lpszFileName );
 			return FALSE;
 		}
 
-		if( !checker.insert( i ).second )	// id중복체크 
+		if( !checker.insert( i ).second )	// ID duplicate check 
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Last read:%s, ID:%d is duplicated. 컬럼이 밀려도 이런에러가 난다. FILE:%s" ), szLastName, i, lpszFileName );
 			return FALSE;
@@ -156,7 +156,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->dwAtk3				= scanner.GetNumber();
 		pProperty->dwAtk4				= scanner.GetNumber();
 //sun: 9,	//__AI_0509
-		pProperty->fFrame	= scanner.GetFloat();	// -1이면 가중치 영향 없음. 1.0 기본 값
+		pProperty->fFrame	= scanner.GetFloat();	// If -1, no weight effect. Default value is 1.0
 		if( abs( -1.0F  - pProperty->fFrame ) < 0.000001F )
 			pProperty->fFrame	= 1.0F;
 		pProperty->dwOrthograde	= scanner.GetNumber();
@@ -176,8 +176,8 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->nHardness			= scanner.GetNumber();
 		pProperty->dwAdjAtkDelay		= scanner.GetNumber();
 		
-		pProperty->eElementType			= static_cast<SAI79::ePropType>(scanner.GetNumber());	// 정수타입과 enum	타입이 틀려서 타입 변환을 허용함.
-		pProperty->wElementAtk			= static_cast<short>(scanner.GetNumber());				// 정수타입과 short	타입이 틀려서 타입 변환을 허용함.
+		pProperty->eElementType			= static_cast<SAI79::ePropType>(scanner.GetNumber());	// Integer type and enum type differ, so type conversion is allowed.
+		pProperty->wElementAtk			= static_cast<short>(scanner.GetNumber());				// Integer type and short type differ, so type conversion is allowed.
 
 		pProperty->dwHideLevel			= scanner.GetNumber();
 		pProperty->fSpeed				= scanner.GetFloat();
@@ -450,9 +450,9 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 		prop.szCommand[ _countof(prop.szCommand)-1 ] = 0;
 	#endif // __CLIENT
 
-		prop.byBuffTickType			= static_cast< BYTE >( scanner.GetNumber() );	// 버프 타입
+		prop.byBuffTickType			= static_cast< BYTE >( scanner.GetNumber() );	// Buff type
 
-		prop.dwAdjMonsterGrade		= static_cast<DWORD>( scanner.GetNumber() );	// 적용 가능 몬스터 등급
+		prop.dwAdjMonsterGrade		= static_cast<DWORD>( scanner.GetNumber() );	// Applicable monster grade
 
 		prop.dwEquipItemKeepSkill	= static_cast<DWORD>( scanner.GetNumber() );
 
@@ -615,7 +615,7 @@ bool CProject::LoadStrings()
 // 		"Client\\InstantHelp.txt.txt",
 // 		"Client\\help.txt.txt",
 // 		"Client\\Guide.txt.txt",
-// 		"Client\\tutorial.txt.txt",		//sun: 12, 튜토리얼 개선
+// 		"Client\\tutorial.txt.txt",		//sun: 12, tutorial improvements
 // 
 // //		"Client\\GameGuard.txt.txt",
 // 		"Client\\faq.txt.txt",
@@ -640,9 +640,9 @@ bool CProject::LoadStrings()
 // 		,"World\\WdArena\\WdArena.txt.txt"
 // #endif	// __DBSERVER
 // 
-// 		,"lordskill.txt.txt"	//sun: 12, 군주
+// 		,"lordskill.txt.txt"	//sun: 12, lord
 // 
-// //sun: 12, 비밀의 방
+// //sun: 12, Secret Room
 // 		,"World\\WdHeaven01\\wdheaven01.txt.txt"
 // 		,"World\\WdHeaven02\\wdheaven02.txt.txt"
 // 		,"World\\WdHeaven03\\wdheaven03.txt.txt"
@@ -650,7 +650,7 @@ bool CProject::LoadStrings()
 // 		,"World\\WdHeaven05\\wdheaven05.txt.txt"
 // 		,"World\\WdHeaven06\\wdheaven06.txt.txt"
 // 		,"World\\WdHeaven06_1\\wdheaven06_1.txt.txt"
-// 		, "honorList.txt.txt"	//sun: 13, 달인
+// 		, "honorList.txt.txt"	//sun: 13, master
 // 
 // #if !defined(__DBSERVER)
 // 		, "World\\WdCisland\\WdCisland.txt.txt"
@@ -659,23 +659,23 @@ bool CProject::LoadStrings()
 // 		, "World\\DuOminous\\duominous.txt.txt"
 // 		, "World\\DuOminous_1\\duominous_1.txt.txt"
 // 
-// 		, "World\\WdGuildhousesmall\\WdGuildhousesmall.txt.txt"		// 소형 길드하우스
-// 		, "World\\WdGuildhousemiddle\\WdGuildhousemiddle.txt.txt"	// 중형 길드하우스
-// 		, "World\\WdGuildhouselarge\\WdGuildhouselarge.txt.txt"		// 대형 길드하우스
-// 		, "World\\DuDreadfulCave\\DuDreadfulCave.txt.txt"			// 추가 인던(드래드풀 케이브)
-// 		, "World\\DuRustia\\DuRustia.txt.txt"						// 추가 인던(러스티아 일반)
-// 		, "World\\DuRustia_1\\DuRustia_1.txt.txt"					// 추가 인던(러스티아 마스터)
+// 		, "World\\WdGuildhousesmall\\WdGuildhousesmall.txt.txt"		// Small guild house
+// 		, "World\\WdGuildhousemiddle\\WdGuildhousemiddle.txt.txt"	// Medium guild house
+// 		, "World\\WdGuildhouselarge\\WdGuildhouselarge.txt.txt"		// Large guild house
+// 		, "World\\DuDreadfulCave\\DuDreadfulCave.txt.txt"			// Additional instance dungeon (Dreadful Cave)
+// 		, "World\\DuRustia\\DuRustia.txt.txt"						// Additional instance dungeon (Rustia normal)
+// 		, "World\\DuRustia_1\\DuRustia_1.txt.txt"					// Additional instance dungeon (Rustia master)
 // 
 // #ifdef __IMPROVE_MAP_SYSTEM
 // 		, "propMapComboBoxData.txt.txt"
 // #endif // __IMPROVE_MAP_SYSTEM
 // 
 // #ifdef __SKILL_UI16
-// 		, "World\\WdRartesia\\WdRartesia.txt.txt"			// 16차 라르테시아
-// 		, "World\\DuBehamah\\DuBehamah.txt.txt"				// 16차 베히모스 신전
+// 		, "World\\WdRartesia\\WdRartesia.txt.txt"			// 16th Rartesia
+// 		, "World\\DuBehamah\\DuBehamah.txt.txt"				// 16th Behemoth Temple
 // #endif // __SKILL_UI16
-// 		, "World\\DuKalgas\\DuKalgas.txt.txt"				// 17차 칼가스
-// 		, "World\\WdColosseum\\WdColosseum.txt.txt"			// 17차 콜로세움
+// 		, "World\\DuKalgas\\DuKalgas.txt.txt"				// 17th Kalgas
+// 		, "World\\WdColosseum\\WdColosseum.txt.txt"			// 17th Colosseum
 // 		, "World\\DuUpresia\\DuUpresia.txt.txt"
 // 		, "World\\DuUpresia_1\\DuUpresia_1.txt.txt"
 // 		, "World\\DuSanpres\\DuSanpres.txt.txt"
@@ -764,8 +764,8 @@ bool	CProject::LoadDefines()
 // 		"defineSound.h",
 // 		"resdata.h",
 // 		"WndStyle.h", 
-// 		"definelordskill.h"	//sun: 12, 군주
-// 		, "defineHonor.h"	//sun: 13, 달인
+// 		"definelordskill.h"	//sun: 12, lord
+// 		, "defineHonor.h"	//sun: 13, master
 // 
 // #ifdef __IMPROVE_MAP_SYSTEM
 // 		, "ContinentDef.h"
@@ -906,7 +906,7 @@ BOOL	CProject::IsAllowedLetter( LPCSTR szName, BOOL bVendor )
 	std::set<char>* ptr		= &m_sAllowedLetter;
 #endif	// __VENDOR_1106
 
-	if( !ptr->size() )	// 규칙이 없으면 무시
+	if( !ptr->size() )	// Ignore if there is no rule
 		return TRUE;
 
 	int nLen	= lstrlen( szName );
@@ -938,7 +938,7 @@ void	CProject::Formalize( LPSTR szName, size_t cchName )
 		case LANG_GER:
 		case LANG_FRE:
 			{
-				FLStrLowercase( szName, cchName );	// 소문자로 변경
+				FLStrLowercase( szName, cchName );	// Convert to lowercase
 				char szBuffer[2];
 				szBuffer[0]	= szName[0];
 				szBuffer[1]	= '\0';

@@ -3,7 +3,7 @@
 #include "..\DirectX\d3dutil.h"
 
 
-// QuaternionRotationToYPW -> 쿼터니온에서 Yaw, Pitch, Roll을 갖고 온다
+// QuaternionRotationToYPW -> Get Yaw, Pitch, Roll from a quaternion
 void QuaternionRotationToYPW( const D3DXQUATERNION& qRot, D3DXVECTOR3& vYPW )
 {
 	FLOAT pitch, yaw, roll;
@@ -22,7 +22,7 @@ void QuaternionRotationToYPW( const D3DXQUATERNION& qRot, D3DXVECTOR3& vYPW )
 }
 
 
-// boundbox vMin, vMax값을 8개의 벡터 좌표로 풀어냄
+// Expand the boundbox vMin, vMax values into 8 vector coordinates
 void	SetBB( D3DXVECTOR3 *pBBVList, const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax )
 {
 	pBBVList[0].x = vMin.x;
@@ -61,16 +61,16 @@ void	SetBB( D3DXVECTOR3 *pBBVList, const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &v
 
 //
 //
-// Axis Aligned Bounding Boxes(AABB) 방식 충돌 검출
+// Axis Aligned Bounding Boxes(AABB) collision detection
 int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,  
 					 const D3DXVECTOR3 &vMin2, const D3DXVECTOR3 &vMax2 )
 {
-	if( vMin2.x > vMax1.x )		return 0;		// v2가 x축 오른쪽으로 벗어났다.
-	if( vMax2.x < vMin1.x )		return 0;		// v2가 x축 왼쪽으로 벗어났다.
-	if( vMin2.z > vMax1.z )		return 0;		// v2가 z축 앞으로 벗어났다.
-	if( vMax2.z < vMin1.z )		return 0;		// v2가 z축 뒤로으로 벗어났다.
-	if( vMin2.y > vMax1.y )		return 0;		// v2가 y축 위로 벗어났다.
-	if( vMax2.y < vMin1.y )		return 0;		// v2가 y축 아래로 벗어났다.
+	if( vMin2.x > vMax1.x )		return 0;		// v2 is out of range to the right on the x axis.
+	if( vMax2.x < vMin1.x )		return 0;		// v2 is out of range to the left on the x axis.
+	if( vMin2.z > vMax1.z )		return 0;		// v2 is out of range to the front on the z axis.
+	if( vMax2.z < vMin1.z )		return 0;		// v2 is out of range to the back on the z axis.
+	if( vMin2.y > vMax1.y )		return 0;		// v2 is out of range above on the y axis.
+	if( vMax2.y < vMin1.y )		return 0;		// v2 is out of range below on the y axis.
 
 	return 1;
 }
@@ -116,13 +116,13 @@ static int CalcOutCode( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const 
 }
 
 //
-// 코헨 서더랜드 라인클리핑 알고리즘
+// Cohen-Sutherland line clipping algorithm
 //
 // vMin:	AABB min
 // vMax:	AABB max
-// v1:		라인 시작점
-// v2:		라인 끝점
-// pvIntercept(OUT):	실제 교차점
+// v1:		Line start point
+// v2:		Line end point
+// pvIntercept(OUT):	Actual intersection point
 //
 BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, 
 						  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, 
@@ -203,23 +203,23 @@ BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax,
 }
 
 //
-//	OBB - Line 충돌 검사
-//	vMin, vMax : Local좌표
-//	m : 월드매트릭스
-//	v1, v2 : 월드 좌표
+//	OBB - Line collision check
+//	vMin, vMax : Local coordinates
+//	m : World matrix
+//	v1, v2 : World coordinates
 //
 BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3DXMATRIX &m, 
 						 const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, D3DXVECTOR3 *pvIntersect )
 {
 
 	D3DXMATRIX	mInv;
-	D3DXMatrixInverse( &mInv, NULL, &m );	// AABB의 회전 매트릭스인 m을 역회전 시키기 위해 역행렬을 만든다.
+	D3DXMatrixInverse( &mInv, NULL, &m );	// Build the inverse matrix to reverse-rotate m, the AABB's rotation matrix.
 
 	D3DXVECTOR3	rv1, rv2;
-	D3DXVec3TransformCoord( &rv1, &v1, &mInv );		// 선의 양 끝점을 역회전 시킨다.
+	D3DXVec3TransformCoord( &rv1, &v1, &mInv );		// Reverse-rotate both end points of the line.
 	D3DXVec3TransformCoord( &rv2, &v2, &mInv );
 
-	BOOL bResult = IsTouchAABB_Line( vMin, vMax, rv1, rv2, pvIntersect );	// AABB - Line 교차를 테스트
+	BOOL bResult = IsTouchAABB_Line( vMin, vMax, rv1, rv2, pvIntersect );	// Test AABB - Line intersection
 	if( bResult) 
 		D3DXVec3TransformCoord( pvIntersect, pvIntersect, &m );
 
@@ -247,7 +247,7 @@ BOOL	IsTouchRayTri( const D3DXVECTOR3 *v0, const D3DXVECTOR3 *v1, const D3DXVECT
     if( det > 0 )
         tvec = *vOrig - *v0;
     else
-		return FALSE;	// 면이 반대다.
+		return FALSE;	// The face is opposite.
 
     if( det < 0.0001f )
         return FALSE;
@@ -279,15 +279,15 @@ BOOL	IsTouchRayTri( const D3DXVECTOR3 *v0, const D3DXVECTOR3 *v1, const D3DXVECT
 }
 
 //
-//	vN을 법선벡터로 갖는 면에 vDir벡터가 부딪혔을 때 Slide벡터를 계산해서 pOut으로 돌려준다. 
-//	vN은 단위벡터.
+//	When the vDir vector hits a face that has vN as its normal vector, compute the slide vector and return it in pOut.
+//	vN is a unit vector.
 //
 
 void	CalcSlideVec( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vDir, const D3DXVECTOR3 &vN )
 {
 	D3DXVECTOR3 vInvN;
-	vInvN.x = -vN.x;	vInvN.y = -vN.y;	vInvN.z = -vN.z;	// 노말을 뒤집음.
-	FLOAT	b = D3DXVec3Dot( &vDir, &vInvN );		// (V dot -N)	직각삼각형의 밑변의 길이.
+	vInvN.x = -vN.x;	vInvN.y = -vN.y;	vInvN.z = -vN.z;	// Flip the normal.
+	FLOAT	b = D3DXVec3Dot( &vDir, &vInvN );		// (V dot -N)	Length of the base of the right triangle.
 	*pOut = vDir - (vInvN * b);		// slide vector
 }
 
@@ -301,7 +301,7 @@ Segment3::Segment3( const D3DXVECTOR3& v1, const D3DXVECTOR3& v2 )
 	D3DXVec3Normalize( &Direction, &Direction );
 } 
 
-// vMin, vMax - AABB 로컬좌표 
+// vMin, vMax - AABB local coordinates
 void BBOX::UpdateMartix( const D3DXVECTOR3& vMin, const D3DXVECTOR3& vMax, 
 						 const D3DXMATRIX& matScale, const D3DXMATRIX& matRotation, const D3DXMATRIX& matWorld )
 {

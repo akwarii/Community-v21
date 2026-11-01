@@ -2,10 +2,10 @@
 #include "WndInvenRemoveItem.h"
 
 /****************************************************
-  WndId : APP_INVEN_REMOVE_ITEM - 아이템 삭제 확인
-  CtrlId : WIDC_STATIC1 - 아이템을 삭제하시겠습니까?
+  WndId : APP_INVEN_REMOVE_ITEM - >Confirm Item Deletion
+  CtrlId : WIDC_STATIC1 - >Delete the item?
   CtrlId : WIDC_CUSTOM1 - Custom
-  CtrlId : WIDC_STATIC2 - 개 수
+  CtrlId : WIDC_STATIC2 - >Quantity
   CtrlId : WIDC_EDIT1 - Edit
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
@@ -45,25 +45,25 @@ void CWndInvenRemoveItem::OnDraw( C2DRender* p2DRender )
 void CWndInvenRemoveItem::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	m_pWndItemCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	m_pWndEditNum = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INVEN_REMOVE_ITEM, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -138,7 +138,7 @@ BOOL CWndInvenRemoveItem::OnButtonOK( void )
 	LPCTSTR szNumber = m_pWndEditNum->GetString();
 	BOOL bOK = TRUE;
 
-	// 숫자 검사
+	// Number check
 	int nlen = strlen(szNumber);
 	for( int i = 0 ; i < nlen ; i++ )
 	{
@@ -149,7 +149,7 @@ BOOL CWndInvenRemoveItem::OnButtonOK( void )
 		}
 	}
 	
-	// 삭제할수 개수 인지 검사
+	// Check whether it is a deletable quantity
 	if( bOK )
 	{
 		int nNum = atoi( m_pWndEditNum->GetString() );

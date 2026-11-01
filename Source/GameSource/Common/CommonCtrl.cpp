@@ -27,8 +27,8 @@ CCommonCtrl::CCommonCtrl()
 	ZeroMemory( &m_CtrlElem, sizeof( m_CtrlElem ) );
 	/////////////////////////////////////////////////////////////////////////////////////////
 /*
-	m_CtrlElem.m_dwMinItemNum			= 1;			//-최소 발생 아이템 수 
-	m_CtrlElem.m_dwMaxiItemNum			= 3;			//-최대 발생 아이템 수 
+	m_CtrlElem.m_dwMinItemNum			= 1;			//-Min number of items generated 
+	m_CtrlElem.m_dwMaxiItemNum			= 3;			//-Max number of items generated 
 
 	m_CtrlElem.m_dwInsideItemKind[0] = II_WEA_SWO_FLOWER;
 	m_CtrlElem.m_dwInsideItemPer [0] = 1500000000;
@@ -98,13 +98,13 @@ BOOL CCommonCtrl::Read( CFileIO* pFile )
 	else
 	if( dwVersion == 0x90000000 )
 	{
-//sun: 10차 전승시스템	Neuz, World, Trans
-		// 예전 : 368
-		// 현재 : 432
+//sun: 10th Succession system\tNeuz, World, Trans
+		// Previous: 368
+		// Current: 432
 		pFile->Read( pCtrlElem, 88 );
 		pFile->Read( ((BYTE*)pCtrlElem + 152), sizeof(CCtrlElem) - 152 );	// 432 - 64 = 368
 
-//		pFile->Read( pCtrlElem, sizeof( CCtrlElem ) );	//sun: 10차 전승시스템	Neuz, World, Trans
+//\t\tpFile->Read( pCtrlElem, sizeof( CCtrlElem ) );\t//sun: 10th Succession system\tNeuz, World, Trans
 	}
 	else
 	{
@@ -117,7 +117,7 @@ BOOL CCommonCtrl::Read( CFileIO* pFile )
 void CCommonCtrl::DestroyWall( void )
 {
 #ifdef __WORLDSERVER
-	// 시전자의 사이킥월 생성정보에서 지워줌.
+	// Remove from the caster's Psychic Wall creation info.
 	CMover *pAttacker = prj.GetMover( m_idAttacker );
 	if( IsValidObj(pAttacker) )
 	{
@@ -135,7 +135,7 @@ void CCommonCtrl::DestroyWall( void )
 #endif // WorldServer
 }
 
-// 싸이킥 월
+// Psychic Wall
 void CCommonCtrl::_ProcessWall( void )
 {
 	if( m_nCount == 0 )
@@ -156,7 +156,7 @@ void CCommonCtrl::_ProcessWall( void )
 #endif //__CLIENT
 
 	int nRange = 4;
-	// 일반적으로 fDepth가 가장 길기때문에 검사 영역은 fDepth로 했다. 
+	// Since fDepth is generally the longest, the check area uses fDepth.
 	float fDepth = 3;
 	
 	if( fDepth <= 4.0f )		nRange = 4;
@@ -167,7 +167,7 @@ void CCommonCtrl::_ProcessWall( void )
 #ifdef __WORLDSERVER
 	CMover *pAttacker = prj.GetMover( m_idAttacker );
 	
-	if( IsInvalidObj( pAttacker ) )		// 일단 어태커가 사라지면 컨트롤도 사라지게 하자.
+	if( IsInvalidObj( pAttacker ) )		// For now, let the control disappear when the attacker disappears.
 	{
 		DestroyWall();
 		return;
@@ -175,7 +175,7 @@ void CCommonCtrl::_ProcessWall( void )
 	int nMin = m_pAddSkillProp->dwAbilityMin + (pAttacker->GetLevel() + (pAttacker->GetInt() / 10) * (int)m_pAddSkillProp->dwSkillLvl);
 	int nMax = m_pAddSkillProp->dwAbilityMax + (pAttacker->GetLevel() + (pAttacker->GetInt() / 10) * (int)m_pAddSkillProp->dwSkillLvl);
 	int nDamage = xRandom( nMin, nMax );
-//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+//sun: 9, Added and applied the AddSkillProp column for PvP
 	int nMinPVP	= m_pAddSkillProp->dwAbilityMinPVP + ( pAttacker->GetLevel() + ( pAttacker->GetInt() / 10 ) * (int)m_pAddSkillProp->dwSkillLvl );
 	int nMaxPVP		= m_pAddSkillProp->dwAbilityMaxPVP + ( pAttacker->GetLevel() + ( pAttacker->GetInt() / 10 ) * (int)m_pAddSkillProp->dwSkillLvl );
 	int nDamagePVP	= xRandom( nMinPVP, nMaxPVP );
@@ -186,16 +186,16 @@ void CCommonCtrl::_ProcessWall( void )
 	FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, GetLayer() )
 	{
 		bApply = FALSE;
-		if( pObj->GetType() == OT_MOVER )				// 대상이 무버일때만.
+		if( pObj->GetType() == OT_MOVER )				// Only when the target is a mover.
 		{
 			CMover *pTarget = (CMover *)pObj;
-			if( pTarget->IsPeaceful() == FALSE )		// NPC가 아닌경우만 적용
+			if( pTarget->IsPeaceful() == FALSE )		// Applies only if not an NPC
 				bApply = TRUE;
-//sun: 8, 8.5차 경비병 범위스킬 공격효과 불가로 수정 World
+//sun: 8, 8.5th: Changed so guard area skills cannot apply attack effects World
 			if( pAttacker->IsPlayer() && pAttacker->IsChaotic() == FALSE && pTarget->GetProp()->dwClass == RANK_GUARD )
 				bApply = FALSE;
 
-			if( pTarget->m_dwMode & MATCHLESS_MODE )	//무적이면 스킵
+			if( pTarget->m_dwMode & MATCHLESS_MODE )	//Skip if invincible
 				bApply = FALSE;
 
 			if( bApply )
@@ -204,7 +204,7 @@ void CCommonCtrl::_ProcessWall( void )
 				{
 					if( pObj->IsRangeObj( vPos, 1.0f ) )
 					{
-						if( IsValidObj(pAttacker) == TRUE )	//무적이 아니면
+						if( IsValidObj(pAttacker) == TRUE )	//If not invincible
 						{
 							nTargetHP = pTarget->GetHitPoint();
 							nHitPoint = nTargetHP - nDamage;
@@ -216,7 +216,7 @@ void CCommonCtrl::_ProcessWall( void )
 							}
 							else
 							{
-								pAttacker->SubExperience( pTarget );		// pTarget를 죽이고 난후의 m_pAttacker 경험치 처리.
+								pAttacker->SubExperience( pTarget );		// Experience processing for m_pAttacker after killing pTarget.
 
 								switch( _GetContentState( CT_DROP_ITEM_REFORM ) )
 								{
@@ -226,22 +226,22 @@ void CCommonCtrl::_ProcessWall( void )
 									}
 									break;
 								default:
-									pTarget->DropItemByDied( pAttacker );				// 몬스터였다면 아이템 드랍.
+									pTarget->DropItemByDied( pAttacker );				// If it was a monster, drop items.
 									break;
 								}
 
 								
-								pAttacker->m_nAtkCnt = 0;					// 타겟을 죽였으면 공격자의 어택카운트 클리어
-								pTarget->DoDie( pAttacker );				// pTarget 죽어라. 
+								pAttacker->m_nAtkCnt = 0;					// If the target was killed, clear the attacker's attack count
+								pTarget->DoDie( pAttacker );				// pTarget, die.
 								pTarget->m_nHitPoint = 0;
 							}
 						}
-						m_nLife ++;		// 부딪힐때마다 카운트 올라감
+						m_nLife ++;		// Count increases on every collision
 						if( m_nLife >= (int)(m_pAddSkillProp->dwSkillLvl / 2) )
 							DestroyWall();
 						
-						// 뒤로 밀리기 처리.
-//sun: 10, 메테오니커 AI 수정
+						// Knockback processing.
+//sun: 10, Meteonyker AI fix
 						if( pTarget->IsRank( RANK_MIDBOSS ) == FALSE )
 						{
 							pTarget->pushedByAnotherPower( pTarget->GetAngle() + 180.0f, 0.825f );
@@ -253,37 +253,37 @@ void CCommonCtrl::_ProcessWall( void )
 	}
 	END_LINKMAP
 
-	// 플레이어 링크맵이므로 공격자가 플레이어면 PVP이다.
+	// This is the player link map, so if the attacker is a player it is PVP.
 	BOOL bPVP	= pAttacker->IsPlayer();
 	FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, GetLayer() )
 	{
-		if( pObj->GetType() == OT_MOVER )				// 대상이 무버일때만.
+		if( pObj->GetType() == OT_MOVER )				// Only when the target is a mover.
 		{
 			CMover *pTarget = (CMover *)pObj;
 			if( pTarget->IsLive() && pAttacker != pTarget )
 			{
-				if( pTarget->m_dwMode & MATCHLESS_MODE )	//무적이면 스킵
+				if( pTarget->m_dwMode & MATCHLESS_MODE )	//Skip if invincible
 					bApply = FALSE;
 
 				if( pObj->IsRangeObj( vPos, 1.0f ) )
 				{
-//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+//sun: 9, Added and applied the AddSkillProp column for PvP
 					int n = 0;
 					if( bPVP && pAttacker->IsPVPTarget( pTarget ) )
 						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamagePVP, FALSE );	
 					else if( bPVP && (m_bControl || pAttacker->IsGuildCombatTarget( pTarget )
-								/*아레나 추가*/ || pAttacker->IsArenaTarget( pTarget )
+								/*Arena added*/ || pAttacker->IsArenaTarget( pTarget )
 												 || pAttacker->IsEventArenaTarget( pTarget )
 						) )
 						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamage, FALSE );	
 
 					if( n > 0 )
 					{
-						m_nLife ++;		// 부딪힐때마다 카운트 올라감
+						m_nLife ++;		// Count increases on every collision
 						if( m_nLife >= (int)( m_pAddSkillProp->dwSkillLvl / 2 ) )
 							DestroyWall();
 
-						// 뒤로 밀리기 처리.
+						// Knockback processing.
 						pTarget->pushedByAnotherPower( pTarget->GetAngle() + 180.0f, 0.825f );
 					}
 				}
@@ -296,22 +296,22 @@ void CCommonCtrl::_ProcessWall( void )
 #ifdef __CLIENT				
 	if( m_pSfxModel )
 	{
-		if( m_pSfxModel->Process() )		// 시작이펙트가 끝까지 돌아가면
+		if( m_pSfxModel->Process() )		// When the start effect has played to the end
 		{
 			if( m_nEvent == 0 )
 			{
-				m_pSfxModel->SetSfx( "sfx_sklpsypsychicwall03" );		// 유지 이펙트로 바뀜 
+				m_pSfxModel->SetSfx( "sfx_sklpsypsychicwall03" );		// Switches to the sustain effect
 				m_nEvent = 1;
 			} else
 			{
-				m_pSfxModel->m_nCurFrame = 0;		// 유지 이펙트는 반복
+				m_pSfxModel->m_nCurFrame = 0;		// The sustain effect repeats
 			}
 		}
 	}
 #endif
 
 #ifdef __WORLDSERVER
-	// 시간 다되면 끝.
+	// Ends when time runs out.
 	if( (int)(g_tmCurrent - m_tmStart) > (int)m_pAddSkillProp->dwSkillTime )
 	{
 		DestroyWall();
@@ -322,7 +322,7 @@ void CCommonCtrl::_ProcessWall( void )
 
 void CCommonCtrl::Process()
 {
-	if( GetIndex() == CTRL_INDEX( 29, CI_PSYCHICWALL ) )		// 싸이킥월일 경우 따로 예외처리
+	if( GetIndex() == CTRL_INDEX( 29, CI_PSYCHICWALL ) )		// Separate exception handling for Psychic Wall
 	{
 		_ProcessWall();
 		m_nCount ++;
@@ -384,7 +384,7 @@ void CCommonCtrl::Process()
 
 	for( int i = 0; i < 4; i++ )
 	{
-		// 속성검사하여 적절한 처리
+		// Check the attribute and handle appropriately
 		if( ((CModelObject*)m_pModel)->IsAttrHit() )
 			_ProcessAction();
 
@@ -410,7 +410,7 @@ void CCommonCtrl::Process()
 		else
 			m_fFrameCount = m_pModel->m_fFrameCurrent;
 
-		// 사라지는 컨트롤
+		// Control that disappears
 		if( pProp->dwCtrlKind2 == CK2_FADE )
 		{			
 			if( m_bAlpha )
@@ -428,14 +428,14 @@ void CCommonCtrl::Process()
 			}
 		}
 		else
-		// 사라지지 않는 컨트럴은 다시 작동가능하게 설정  (예)트리거
+		// Controls that do not disappear are set to be operable again  (e.g.) trigger
 		if( pProp->dwCtrlKind2 == CK2_KEEP )
 		{
 			if( m_pModel->m_bEndFrame )
 			{
 				Init();
 
-				if( pProp->IsGuildHousingObj( ) )		//gmpbigsun : 길드 하우스 오브젝트는 애니메이션 돌림 
+				if( pProp->IsGuildHousingObj( ) )		//gmpbigsun : Guild house objects run animations
 				{
 					CModel* pModel = (CModel*)GetModel();
 					FLASSERT( pModel );
@@ -452,14 +452,14 @@ void CCommonCtrl::Process()
 		
 		if( pProp->dwCtrlKind3 == CK3_HALF )
 		{
-			// 풀에니메이션이 아니라면...현재 프레임이 전체의 50%일때 멈춘다.
+			// If it is not a full animation... stop when the current frame is at 50% of the total.
 			if( m_bAniPlay && m_pModel->m_fFrameCurrent == m_pModel->GetMaxFrame()/2 ) 
 			{
 				m_bAniPlay = FALSE;
-				m_dwAniDelay = g_tmCurrent+SEC(20);  //일정 시간뒤에 나머지 에니메이션 동작함
+				m_dwAniDelay = g_tmCurrent+SEC(20);  //After a certain time the rest of the animation plays
 			}
 			
-			// 일정 시간이 지났으면 나머지 에니메이션 동작
+			// Once a certain time has passed, the rest of the animation plays
 			if( !m_bAniPlay && m_dwAniDelay < g_tmCurrent )
 			{	
 				m_dwAniDelay = 0xffffffff;
@@ -477,14 +477,14 @@ void CCommonCtrl::Process()
 void CCommonCtrl::_ProcessAction()
 {
 #ifdef __WORLDSERVER
-	// 트랩설정 
+	// Trap setup
 	if( m_bTrap )
 		return;
 
 	m_dwTrapProcessTime = g_tmCurrent + m_CtrlElem.m_dwTrapDelay;
 
 	
-	// 아이템, 몬스터 드롭
+	// Item, monster drop
 	//if( m_CtrlElem.m_dwMinItemNum > 0 && m_CtrlElem.m_dwMaxiItemNum > m_CtrlElem.m_dwMinItemNum )
 	if( m_CtrlElem.m_dwMinItemNum > 0 && m_CtrlElem.m_dwMaxiItemNum >= m_CtrlElem.m_dwMinItemNum )
 	{
@@ -499,14 +499,14 @@ void CCommonCtrl::_ProcessTrap()
 {
 #ifdef __WORLDSERVER
 
-	// 트랩발동시간을 체크하여 발생함
+	// Triggers by checking the trap activation time
 	if( m_dwTrapProcessTime < g_tmCurrent )
 	{
 		CtrlProp* pProp = GetProp();
 		if( pProp == NULL )
 			return;
 		
-		// 사라지는 컨트롤만 클라에게 전송
+		// Send only disappearing controls to the client
 		if( pProp->dwCtrlKind2 == CK2_FADE )
 			g_xWSUserManager->AddCommonPlace( this, COMMONPLACE_ALPHA );
 
@@ -514,8 +514,8 @@ void CCommonCtrl::_ProcessTrap()
 		m_dwTrapProcessTime = 0xffffffff;
 
 		
-		// 발생 방식에 따라...
-		if( m_CtrlElem.m_dwTrapOperType == TOT_RANDOM )    // 랜덤 생성 방식
+		// Depending on the spawn method...
+		if( m_CtrlElem.m_dwTrapOperType == TOT_RANDOM )    // Random spawn method
 		{
 			if( m_CtrlElem.m_dwTrapRandomPer >= xRandom( 3000000000 ) )
 			{
@@ -523,7 +523,7 @@ void CCommonCtrl::_ProcessTrap()
 			}
 		}
 		else
-		if( m_CtrlElem.m_dwTrapOperType == TOT_NOENDU )  // 내구도 0일경우
+		if( m_CtrlElem.m_dwTrapOperType == TOT_NOENDU )  // If durability is 0
 		{
 			if( m_CtrlElem.m_dwSetEndu <= 0 )
 			{
@@ -531,7 +531,7 @@ void CCommonCtrl::_ProcessTrap()
 			}
 		}
 
-		// 링크된 오브젝트(컨트롤) 발동
+		// Activate the linked object (control)
 		if( m_CtrlElem.m_strLinkCtrlKey[0] != '\0' )
 		{
 			std::map<string, DWORD>::iterator i = g_MapStrToObjId.find(m_CtrlElem.m_strLinkCtrlKey);
@@ -600,7 +600,7 @@ void CCommonCtrl::_CreateTrapSkill()
 #ifdef __CLIENT
 void CCommonCtrl::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
-	if( GetIndex() == CTRL_INDEX( 29, CI_PSYCHICWALL ) )		// 싸이킥월일경우 따로 처리 - 일단 땜빵.
+	if( GetIndex() == CTRL_INDEX( 29, CI_PSYCHICWALL ) )		// Handle separately for Psychic Wall - quick hack for now.
 	{
 		m_pSfxModel->m_vPos = GetPos();
 		m_pSfxModel->m_vRotate.y = GetAngle();
@@ -613,7 +613,7 @@ void CCommonCtrl::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		
 	CtrlProp *pCtrlProp = GetProp();
 
-	if( GetIndex() == CTRL_INDEX( 46, CI_EXPBOX ) )		// 싸이킥월일경우 따로 처리 - 일단 땜빵.
+	if( GetIndex() == CTRL_INDEX( 46, CI_EXPBOX ) )		// Handle separately for Psychic Wall - quick hack for now.
 	{
 		AddAngle( 1.0f );
 	}
@@ -630,7 +630,7 @@ void CCommonCtrl::Render( LPDIRECT3DDEVICE9 /*pd3dDevice*/ )
 #ifndef __WORLDSERVER
 void CCommonCtrl::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dwColor )
 {
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetPos(), vPosHeight;
     D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -724,7 +724,7 @@ void CCommonCtrl::DropItem()
 			pItemElem->m_dwItemId	= pItemProp->dwID;
 			pItemElem->m_nItemNum	= 1;
 
-			// 마지막 슬롯은 레어아이템용슬롯 레어아이템은 1개를 초과할수 없다.
+			// The last slot is for the rare item. A rare item cannot exceed 1.
 			if( i == MAX_CTRLDROPITEM-1 )
 			{
 				if( pItemElem->m_nItemNum > 1 )
@@ -781,7 +781,7 @@ void CCommonCtrl::DropNPC()
 			return;
 		}
 
-		// 일반 몹 생성
+		// Spawn normal mobs
 		DWORD dwBaseMob = m_CtrlElem.m_dwMonResNum[i]-m_CtrlElem.m_dwMonActAttack[i];
 
 		for( j=0; j<(int)( dwBaseMob ); j++ )
@@ -813,7 +813,7 @@ void CCommonCtrl::DropNPC()
 			}
 		}
 
-		// 선공 몹 생성
+		// Spawn aggressive mobs
 		for( j=0; j<(int)( m_CtrlElem.m_dwMonActAttack[i] ); j++ )
 		{
 			CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );

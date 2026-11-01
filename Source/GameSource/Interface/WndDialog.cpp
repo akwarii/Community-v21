@@ -295,7 +295,7 @@ void CWndDialog::OnInitialUpdate()
 	m_bSay = FALSE;
 
 	UpdateButtonEnable();
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rect = GetWindowRect();
 	int nWidth  = rect.Width(); 
@@ -312,10 +312,10 @@ void CWndDialog::OnInitialUpdate()
 	CWndQuest* pWndQuest = (CWndQuest*)g_WndMng.GetWndBase( APP_QUEST_EX_LIST );
 	if( pWndQuest ) pWndQuest->Update();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndDialog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DIALOG_EX, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -415,10 +415,10 @@ void CWndDialog::Say( LPCTSTR lpszString, DWORD dwQuest )
 	{
 		if( string[ i ] == '\\' && string[ i + 1 ] == 'n' )
 		{
-			// 중간의 두개의 코드를 \n와 ' '로 대체.
+			// Replace the two codes in the middle with \n and ' '.
 			string.SetAt( i, '\n' );
 			string.SetAt( i + 1, ' ' );
-			// 그리고 스페이스 한개 삽입.
+			// And insert one space.
 			string.Insert( i + 1, " " );
 		}
 	}
@@ -448,7 +448,7 @@ void CWndDialog::ParsingString( LPCTSTR lpszString )
 
 	int nLength = editString.GetLength();
 	
-	// 왼쪽이 strWord, 오른쪽이 strOrigital
+	// Left is strWord, right is strOrigital
 	for( int i = 0; i < nLength; i++ )
 	{
 		if( editString[ i ] == '['  )
@@ -644,7 +644,7 @@ void CWndDialog::MakeContextButton()
 		}	
 		y += dwMaxHeight;
 		
-		// 중간에 끊어진 경우 
+		// When it is cut off in the middle
 		if( dwMark == 1 || dwMark == 2 ) //bKeyButton == TRUE )
 		{
 			//bKeyButton = FALSE;
@@ -664,7 +664,7 @@ void CWndDialog::MakeContextButton()
 void CWndDialog::AddKeyButton( LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam, DWORD dwQuest )
 {
 	WORDBUTTON* lpKeyButton;// = &m_aKeyButton[ m_nKeyButtonNum ];
-	// 같은 워드가 발견되면 무시한다. 키는 같아도 되지만 워드는 같으면 하나는 무시함.
+	// If the same word is found, it is ignored. Keys may be the same, but if the words are the same one of them is ignored.
 	for( int i = 0; i < m_nKeyButtonNum; i++ )
 	{
 		lpKeyButton = &m_aKeyButton[ i ];
@@ -711,7 +711,7 @@ void CWndDialog::RemoveKeyButton( LPCTSTR lpszKey )
 	}
 	EndSay();
 }
-// 하얀색 대화영역에 나오는 버튼 
+// Button that appears in the white dialog area
 void CWndDialog::AddAnswerButton( LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam, DWORD dwQuest )
 {
 	WORDBUTTON* lpWordButton = &m_aWordButton[ m_nWordButtonNum ];
@@ -763,8 +763,8 @@ void CWndDialog::MakeKeyButton()
 		x += size.cx;
 	}
 }
-// 하얀색 대화영역에 나오는 버튼 
-// AddAnswer로 추가 
+// Button that appears in the white dialog area
+// Added via AddAnswer
 void CWndDialog::MakeAnswerButton()
 {
 	m_bWordButtonEnable = FALSE;

@@ -15,8 +15,8 @@
 
 enum LOGIN_CHECK
 {
-	LOGIN_OK,				// 틀린 적이 없거나, 처음 
-	LOGIN_3TIMES_ERROR,		// 3회 틀림 
+	LOGIN_OK,				// Never wrong, or the first time
+	LOGIN_3TIMES_ERROR,		// Wrong 3 times
 };
 
 class CLoginProtect

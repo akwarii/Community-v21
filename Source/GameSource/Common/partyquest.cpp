@@ -40,7 +40,7 @@ void CPartyQuestProcessor::Process()
 			if( !pProp )
 				continue;
 
-			// 제한 시간 지났다...
+			// Time limit has passed...
 			if( pElem->dwEndTime < dwTickCount )
 			{
 				switch( pElem->nProcess )
@@ -101,7 +101,7 @@ void CPartyQuestProcessor::Process()
 				}
 			}
 			else
-			// 아직 열시미 잡고있는중이다~
+			// Still working hard on it~
 			{
 				switch( pElem->nProcess )
 				{
@@ -323,10 +323,10 @@ void CPartyQuestProcessor::SetPartyQuest( int nQuestId, int nState, int ns, int 
 	pElem->objidWormon	= objidWormon;
 	pElem->nCount	= 0;
 
-	// 유저에게 공략시간을 넘겨준다...
+	// Hand the clear time over to the user...
 	SendQuestLimitTime( PQP_WORMON, MIN( 60 ), idParty );
 
-	// 파티퀘스트시작시 정보를 파일에 기록한다.
+	// Record info to a file when a party quest starts.
 	CString strQuestInfo;
 	CString strMemberName;
 	CString strDateTime;

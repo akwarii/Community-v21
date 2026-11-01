@@ -7,15 +7,15 @@
 
 namespace WndMenu
 {
-	static const BYTE		BUTTON_HEIGHT_SIZE( WndButton::ICONIMAGE_SIZE );					// 버튼 높이
-	static const BYTE		BUTTON_BETWEEN_SIZE( 2 );											// 버튼 간의 거리
+	static const BYTE		BUTTON_HEIGHT_SIZE( WndButton::ICONIMAGE_SIZE );					// Button height
+	static const BYTE		BUTTON_BETWEEN_SIZE( 2 );											// Distance between buttons
 
-	static const BYTE		BUTTON_TOP_OFFSET( 10 );											// 버튼 위 오프셋
-	static const BYTE		BUTTON_BOTTOM_OFFSET( BUTTON_TOP_OFFSET + BUTTON_BETWEEN_SIZE );	// 버튼 아래 오프셋
-	static const BYTE		BUTTON_LEFT_OFFSET( 10 );											// 버튼 왼쪽 오프셋
+	static const BYTE		BUTTON_TOP_OFFSET( 10 );											// Offset above button
+	static const BYTE		BUTTON_BOTTOM_OFFSET( BUTTON_TOP_OFFSET + BUTTON_BETWEEN_SIZE );	// Offset below button
+	static const BYTE		BUTTON_LEFT_OFFSET( 10 );											// Button left offset
 
-	static const BYTE		BUTTONWIDTH_ADDSIZE( 10 );											// 버튼 가로 추가 길이
-	static const BYTE		WNDWIDTH_ADDSIZE( 8 );												// 버튼 가로 추가 길이
+	static const BYTE		BUTTONWIDTH_ADDSIZE( 10 );											// Extra button width
+	static const BYTE		WNDWIDTH_ADDSIZE( 8 );												// Extra button width
 }
 
 
@@ -24,9 +24,9 @@ using namespace WndButton;
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
-// ##	매뉴는 생성시 m_wndAray에 들어가지만 화면 좌표는 전역 좌표다. 
-//		따라서 m_rectWindow, m_rectClient는 화면 상에서의 좌표이므로 바로 사용해두 된다.
+// Constructor
+// ##	A menu is put into m_wndAray on creation, but its screen coordinates are global. 
+//		So m_rectWindow and m_rectClient are coordinates on the screen and can be used directly.
 //---------------------------------------------------------------------------------------------
 CWndMenu::CWndMenu()
 :	m_nLargeWidth( NULL )
@@ -38,7 +38,7 @@ CWndMenu::CWndMenu()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndMenu::~CWndMenu()
 {
@@ -48,8 +48,8 @@ CWndMenu::~CWndMenu()
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 생성하기
-// param	: 부모 윈도우
+// Create menu
+// param	: parent window
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::CreateMenu( CWndBase* pWndParent )
@@ -62,7 +62,7 @@ BOOL CWndMenu::CreateMenu( CWndBase* pWndParent )
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 삭제하기
+// Delete menu
 // param	: nPosition, nFlags
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -92,7 +92,7 @@ BOOL CWndMenu::DeleteMenu(UINT nPosition, UINT nFlags)
 
 
 //---------------------------------------------------------------------------------------------
-// 모든 메뉴 삭제하기
+// Delete all menus
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -108,8 +108,8 @@ void CWndMenu::DeleteAllMenu()
 
 
 //---------------------------------------------------------------------------------------------
-// 서브 메뉴 보이기 설정하기
-// param	: 보이기
+// Set submenu visibility
+// param	: visibility
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndMenu::SetVisibleSub( BOOL bVisible )
@@ -124,8 +124,8 @@ void CWndMenu::SetVisibleSub( BOOL bVisible )
 
 
 //---------------------------------------------------------------------------------------------
-// 모든 서브 메뉴 보이기 설정하기
-// param	: 보이기
+// Set all submenu visibility
+// param	: visibility
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndMenu::SetVisibleAllMenu( BOOL bVisible )
@@ -150,8 +150,8 @@ void CWndMenu::SetVisibleAllMenu( BOOL bVisible )
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 추가하기
-// param	: 보이기
+// Add menu
+// param	: visibility
 // return	: void 
 //---------------------------------------------------------------------------------------------
 CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewItem )
@@ -190,11 +190,11 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		WORD	wCurrentMenuItemCount( m_awndMenuItem.GetSize() );
 		WORD	wButtonWidth( static_cast<WORD>( ICONIMAGE_SIZE + StringSize.cx + HOTKEY_OFFSET + BUTTONWIDTH_ADDSIZE ) );
 
-		// 버튼 가로길이 체크
+		// Check button width
 		if( wButtonWidth > m_wButtonWidth )	
 			m_wButtonWidth = wButtonWidth;
 
-		// 다른 버튼에 바뀐 가로길이 적용
+		// Apply the changed width to other buttons
 		for( int i = 0; i < m_awndMenuItem.GetSize(); i++ )
 		{
 			CWndButton* pWndButton = (CWndButton*)m_awndMenuItem.GetAt( i );
@@ -215,13 +215,13 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 
 		CRect	rtButtonRect( wLeft, wTop, wRight, wBottton );
 
-		// 버튼 생성
+		// Create button
 		pWndButton->Create(lpszNewItem, WBS_MENUITEM | WBS_HIGHLIGHT, rtButtonRect, this, nIDNewItem );
 		pWndButton->DelWndStyle( WBS_NODRAWFRAME );
 		m_awndMenuItem.Add( pWndButton );
 
-		// 윈도우 생성
-		// 배경 텍스쳐 높이가 윈도우 높이와 나누어 딱 떨어지는지 확인
+		// Create window
+		// Check whether the background texture height divides evenly into the window height
 		WORD	wWndAddSize( NULL );
 		WORD	wWndWidth( BUTTON_LEFT_OFFSET + m_wButtonWidth + WNDWIDTH_ADDSIZE );
 
@@ -245,8 +245,8 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 삽입하기
-// param	: 보이기
+// Insert menu
+// param	: visibility
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewItem )
@@ -311,12 +311,12 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 			pWndMenuItem->SetWndRect( rtRect );  
 		}
 
-		// 윈도우 생성
+		// Create window
 		WORD	wCurrentMenuItemCount( m_awndMenuItem.GetSize() );
 		WORD	wTotalButtonHeightSize( wCurrentMenuItemCount * BUTTON_HEIGHT_SIZE );
 		WORD	wTotalButtonBetweenSize( ((wCurrentMenuItemCount * 2) + 1) * BUTTON_BETWEEN_SIZE );
 
-		// 배경 텍스쳐 높이가 윈도우 높이와 나누어 딱 떨어지는지 확인
+		// Check whether the background texture height divides evenly into the window height
 		WORD	wWndAddSize( NULL );
 		WORD	wWndWidth( BUTTON_LEFT_OFFSET + m_wButtonWidth + WNDWIDTH_ADDSIZE  );
 
@@ -341,7 +341,7 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
+// Initialization
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -353,7 +353,7 @@ void CWndMenu::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 텍스쳐 로딩하기
+// Load background texture
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -373,8 +373,8 @@ void CWndMenu::LoadBackgroundTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndMenu::PaintFrame( C2DRender* p2DRender )
@@ -388,8 +388,8 @@ void CWndMenu::PaintFrame( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 지울 때
-// param	: 렌더러
+// When erasing the background
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::OnEraseBkgnd( C2DRender* p2DRender )
@@ -402,8 +402,8 @@ BOOL CWndMenu::OnEraseBkgnd( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 그리기 
-// param	: 렌더러
+// Draw background 
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndMenu::DrawBackground( C2DRender* p2DRender )
@@ -425,7 +425,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 	{
 		for( int nWidth = 0; nWidth < nWidthCount; nWidth++ )
 		{
-			if( nHeight == 0 )							// 맨 위에 줄 그리기
+			if( nHeight == 0 )							// Draw top line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 0 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -435,7 +435,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			
 			}
-			else if( nHeight == (nHeightCount - 1) )	// 마지막 줄 그리기
+			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 9 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -445,10 +445,10 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 10 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// 마지막 바로 위에 줄 그리기	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
 			{
-				// 윈도우 사이즈가 배경 텍스쳐 사이즈로 나누어서 떨어지지 않을 경우 
-				// 맨 밑에줄과 그 바로 위에줄을 위로 올려 배경 텍스쳐의 사이즈를 맞춘다
+				// When the window size is not evenly divisible by the background texture size 
+				// Move the bottom line and the line just above it up to match the background texture size
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
@@ -544,10 +544,10 @@ BOOL CWndMenu::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 }
 BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {	
-	//gmpbigsun: 길드하우징 콘트롤 오브젝트에 대해 메세지전파를 차단, 새로운방식으로 작동해야 하기때문에...
+	//gmpbigsun: Block message propagation for guild housing control objects, because they must work in a new way...
 	if( MMI_GHOUSE_INFO == nID )
 	{
-		// sgook : 길드가구창을 열어주면 댄다고 함. 2009_11_18
+		// sgook : Said it works if the guild furniture window is opened. 2009_11_18
 		CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 		if( !pWnd )
 		{
@@ -559,12 +559,12 @@ BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		}
 
 	}
-	else if( MMI_GHOUSE_REINSTALL == nID )		//재설치
+	else if( MMI_GHOUSE_REINSTALL == nID )		//Reinstall
 	{
 		GuildHouse->Reset( );
 		return TRUE;
 	}
-	else if( MMI_GHOUSE_RECALL == nID )		//회수 
+	else if( MMI_GHOUSE_RECALL == nID )		//Retrieve 
 	{
 		GuildHouse->Remove( );
 		return TRUE;
@@ -583,13 +583,13 @@ BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {	
 	//gmpbigsun( 20110322 ) --BEGIN
-	//#0012525: [국내_정섭_17차] 상대방(PC)에게 우클릭 했을시 뜨는 UI(거래하기,극단초청 등등..) 가 짤려서 나오는 현상.
+	//#0012525: [Domestic_Test server_17th] The UI (trade, party invite, etc.) shown when right-clicking another player (PC) appears cut off.
 	CWndBase* pWndWorld = g_WndMng.GetWndBase( APP_WORLD );
 	if( pWndWorld )
 	{
 		CRect rectWorld = pWndWorld->GetWndRect( );
 
-		if( rectWnd.right > rectWorld.right )	//우측으로 넘어간경우
+		if( rectWnd.right > rectWorld.right )	//Went off to the right
 		{
 			CRect rectCorrect = rectWnd;
 			rectCorrect.left = rectWnd.left - rectWnd.Width();
@@ -597,7 +597,7 @@ void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 			rectWnd = rectCorrect;
 		}
-		else if( rectWnd.left < rectWorld.left )	//좌측으로 넘어간 경우
+		else if( rectWnd.left < rectWorld.left )	//Went off to the left
 		{
 			CRect rectCorrect = rectWnd;
 			rectCorrect.left = rectWnd.left + rectWnd.Width();
@@ -611,7 +611,7 @@ void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
 	CRect rectOld = m_rectClient;
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
-	/// 꼭 확인
+	/// Must check
 	//m_rectClient.DeflateRect( 3, 3 );
 	m_rectLayout = m_rectClient;
 	if( bOnSize && ( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() ) )

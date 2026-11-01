@@ -212,7 +212,7 @@ public:
 
 	E_REGIST_MODE			m_eRegistMode;
 
-	//Itemlog Á¤º¸
+	//Itemlog info
 	DWORD					m_dwWorldID;
 //	int						m_nGold;
 };

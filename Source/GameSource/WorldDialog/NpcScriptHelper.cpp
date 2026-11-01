@@ -4503,7 +4503,7 @@ void CNpcScript::AddKey( DWORD szWord )
 //	}
 //}
 
-void CNpcScript::RemoveKey(DWORD szKey )  // RemoveKey( "데카네스" );
+void CNpcScript::RemoveKey(DWORD szKey )  // RemoveKey( "Decanes" );
 {
 	if( m_pInfo != NULL )
 	{
@@ -4841,7 +4841,7 @@ void CNpcScript::PrintSystemMessage( int nID )
 //	return 0;
 //}
 
-// AddCondKey( "아버지의 짐","CARGO" );
+// AddCondKey( "Father's Burden","CARGO" );
 void CNpcScript::AddCondKey( DWORD szWord, DWORD szKey )  
 {
 	if( m_pInfo != NULL )

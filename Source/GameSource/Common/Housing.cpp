@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "resData.h"
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #include ".\housing.h"
 
 #ifdef __WORLDSERVER
@@ -34,7 +34,7 @@ m_dwMasterId( dwPlayerId )
 CHousing::~CHousing(void)
 {
 #ifdef __WORLDSERVER
-	// 방에 있는 놈들을 다 쫓아낸 후 레이어를 파괴한다.
+	// Kick out everyone in the room, then destroy the layer.
 	CWorld* pWorld = g_WorldMng.GetWorld( WI_WORLD_MINIROOM );
 	if( pWorld )
 		pWorld->Invalidate( static_cast<int>( m_dwMasterId ) );
@@ -68,10 +68,10 @@ void CHousing::Serialize( CAr & ar )
 {
 	if( ar.IsStoring() )
 	{
-		ar << m_vecHousingInfo.size();	// 하우징 가구 정보..
+		ar << m_vecHousingInfo.size();	// Housing furniture info..
 		for( DWORD i=0; i<m_vecHousingInfo.size(); i++ )
 			m_vecHousingInfo.at( i ).Serialize( ar );
-		ar << m_vecIdVisitAllow.size(); // 방문 허용 목록...
+		ar << m_vecIdVisitAllow.size(); // Visit allow list...
 		for( DWORD i=0; i<m_vecIdVisitAllow.size(); i++ )
 			ar << m_vecIdVisitAllow.at( i );
 	}
@@ -122,7 +122,7 @@ int CHousing::GetIndexFromList( DWORD dwItemId )
 
 void CHousing::SetFurnitureList( HOUSINGINFO& housingInfo, BOOL bAdd )
 {
-	if( bAdd )	// 리스트에 추가하는 거...
+	if( bAdd )	// Adding to the list...
 		m_vecHousingInfo.push_back( housingInfo );
 	else
 		RemoveFurnitureList( housingInfo.dwItemId );
@@ -242,17 +242,17 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 	if( m_bSetting )
 		return FALSE;
 
-	// 플레이어가 방에 있어야 하고 자신의 레이어에 들어가 있는 경우만 가능...
+	// Only possible if the player is in the room and inside their own layer...
 	CWorld* pWorld = pUser->GetWorld();
 	if( !pWorld || ( pWorld->GetID() != WI_WORLD_MINIROOM ) 
 		|| ( pUser->GetLayer() != static_cast<int>( pUser->m_idPlayer ) ) )
 		return FALSE;
 	
-	// 해당 가구가 목록에 있고 이미 설치되어 있는지 확인...
+	// Check whether that furniture is in the list and already installed...
 	int nIndex = GetIndexFromList( housingInfo.dwItemId );
 	if( nIndex == NULL_ID )
 		return FALSE;
-	// 동일한 아이템은 설치할 수 없다.( 이 경우는 발생하지 않음.. )
+	// The same item cannot be installed. (This case does not occur..)
 	if( m_vecHousingInfo.at( nIndex ).bSetup == housingInfo.bSetup )
 		return FALSE;
 	
@@ -260,7 +260,7 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 	if( !pItemPropReq )
 		return FALSE;
 
-	// 같은 종류의 가구가 몇개 설치되어 있는지 확인...
+	// Check how many furniture items of the same type are installed...
 	int nCount = 0;	
 	for( DWORD i=0; i<m_vecHousingInfo.size(); i++ )
 	{
@@ -272,17 +272,17 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 		}
 	}
 	
-	// 최대 몇개 설치 가능한가?
+	// What is the maximum number that can be installed?
 	switch( pItemPropReq->dwItemKind3 )
 	{
-		case IK3_PROPS :	// 소품은 최대 2
+		case IK3_PROPS :	// Up to 2 accessories
 			if( nCount >= 2 )
 			{
 				pUser->AddDefinedText( TID_GAME_HOUSING_INSTALL_FAIL02 );
 				return FALSE;	
 			}
 
-		default :	// 그외는 1개만 설치 가능
+		default :	// Only 1 of anything else can be installed
 			if( nCount >= 1 )
 			{
 				pUser->AddDefinedText( TID_GAME_HOUSING_INSTALL_FAIL02 );
@@ -295,11 +295,11 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 
 BOOL CHousing::IsAllowVisit( DWORD dwPlayerId )
 {
-	// 자기 방이면 입장 가능
+	// Can enter if it is their own room
 	if( m_dwMasterId == dwPlayerId )
 		return TRUE;
 
-	// 허용 목록에 있으면 입장 가능
+	// Can enter if on the allow list
 	for( DWORD i=0; i<m_vecIdVisitAllow.size(); i++ )
 	{
 		if( m_vecIdVisitAllow.at( i ) == dwPlayerId )
@@ -316,10 +316,10 @@ BOOL CHousing::AddFurnitureControl( int nIndex )
 
 	if( pWorld && pItemProp )
 	{
-		// 레이어가 존재하는지 확인하고 가구 컨트롤 생성...
+		// Check that the layer exists and create the furniture control...
 		if( pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwMasterId ) ) )
 		{
-			if( pItemProp->dwItemKind2 == IK2_PAPERING )	// 벽지, 장판(컨트롤을 생성하지 않고 정보를 클라에 전달)
+			if( pItemProp->dwItemKind2 == IK2_PAPERING )	// Wallpaper, flooring (send info to the client without creating a control)
 			{
 				g_xWSUserManager->AddHousingPaperingInfo( pItemProp->dwID, TRUE, m_dwMasterId );
 			}
@@ -359,7 +359,7 @@ void CHousing::RemoveFurnitureControl( int nIndex )
 	{
 		if( pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwMasterId ) ) )
 		{
-			if( pItemProp->dwItemKind2 == IK2_PAPERING )	// 벽지, 장판(컨트롤을 생성하지 않고 정보를 클라에 전달)
+			if( pItemProp->dwItemKind2 == IK2_PAPERING )	// Wallpaper, flooring (send info to the client without creating a control)
 			{
 				g_xWSUserManager->AddHousingPaperingInfo( pItemProp->dwID, FALSE, m_dwMasterId );
 			}
@@ -564,14 +564,14 @@ void CHousingMng::SetVisitRoom( FLWSUser* pUser, DWORD dwPlayerId )
 	CHousing* pHousing = GetHousing( dwPlayerId );
 	if( IsValidObj( pUser ) && pHousing )
 	{
-		// GM이거나 방문 허용된 사람만 입장 가능...
-		if( !pUser->IsAuthHigher( AUTH_GAMEMASTER ) )	// GM이 아니라면...
+		// Only GMs or allowed visitors can enter...
+		if( !pUser->IsAuthHigher( AUTH_GAMEMASTER ) )	// If not a GM...
 		{
-			if( !pHousing->IsAllowVisit( pUser->m_idPlayer )	// 방문 허용 검사...
-				|| !CNpcChecker::GetInstance()->IsCloseNpc( MMI_VISIT_FRIEND, pUser->GetWorld(), pUser->GetPos() ) ) // NPC 근처에 있는지 검사..
+			if( !pHousing->IsAllowVisit( pUser->m_idPlayer )	// Check visit permission...
+				|| !CNpcChecker::GetInstance()->IsCloseNpc( MMI_VISIT_FRIEND, pUser->GetWorld(), pUser->GetPos() ) ) // Check whether near the NPC..
 				return;
 		}
-		// 레이어가 존재하는지 확인하고 입장...
+		// Check that the layer exists and enter...
 		if( pWorld->m_linkMap.GetLinkMap( static_cast<int>( dwPlayerId ) ) )
 		{
 			pUser->SetMarkingPos();
@@ -711,7 +711,7 @@ void CHousingMng::ProcessRemoveExpiredFurniture()
 // CDeployManager
 CDeployManager::CDeployManager(void)
 {
-	if( g_Neuz.m_pd3dDevice )	//gmpbigsun(20100421) : 사운드 초기화등이 실패등으로 메시지가 발생할때  CNeuzApp에서 이놈의 생성자를 호출하고있다. 아직 디바이스는 노생성 
+	if( g_Neuz.m_pd3dDevice )	//gmpbigsun(20100421): this constructor is called from CNeuzApp when a message occurs due to failures such as sound initialization. The device has not been created yet
 	{
 		m_pRed		  = ((CTexture*)CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_MODELTEX, _T("red.tga")), 0xffff00ff ))->m_pTexture;
 		m_pOriginWall = ((CTexture*)CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_MODELTEX, _T("Obj_MiniWall01.dds")), 0xffff00ff ))->m_pTexture;
@@ -896,8 +896,8 @@ BOOL	CDeployManager::IsCollide()
 BOOL	CDeployManager::CheckCollision()
 {
 	 /*
-	 이 충돌검출방식은 마이룸의 특성에 따라서 최소한의 계산만 하도록 작성된 것이므로
-	 다른 오브젝트에는 사용이 부적절하다
+	 This collision detection method is written to do only minimal calculation according to My Room characteristics, so
+	 it is unsuitable for use with other objects
 	 */
 	if(m_pWallObj && m_pTargetObj)
 	{
@@ -913,10 +913,10 @@ BOOL	CDeployManager::ChangeWallTex(TCHAR* pTexName)
 	CWorld* pWorld	= g_WorldMng.Get();
 	CObj*	pObj	= NULL;
 
-	// 미니룸 벽에 해당하는 특정 오브젝트를 이름으로 찾아서 바꿈
+	// Find and replace a specific object corresponding to the mini room wall by name
 	if(pWorld)
 	{
-		pObj = pWorld->GetObjByName("obj_miniwall01.o3d"); //->> 확정오브젝트 나오면 이름 바꿔서 너줘야 됨
+		pObj = pWorld->GetObjByName("obj_miniwall01.o3d"); //->> When the finalized object comes out, rename it and put it in
 
 		if(pObj)
 		{
@@ -934,7 +934,7 @@ BOOL	CDeployManager::ChangeWallTex(TCHAR* pTexName)
 
 BOOL	CDeployManager::ChangeTileTex(TCHAR* pTexName)
 {
-	// 주의 : 맵내의 모든지형 텍스쳐가 요놈으로 싹바뀌니 마이룸에서만 호출할 것!
+	// Caution: all terrain textures in the map get replaced with this one, so call it only from My Room!
 	CWorld* pWorld	= g_WorldMng.Get();
 	
 	if(pWorld)
@@ -1183,15 +1183,15 @@ void	CGuildDeployManager::Process()
 
 BOOL	CGuildDeployManager::CheckCollision()
 {
-	//재설치의 경우 같은 아이디의 오브젝트는 충돌검출에서 제외한다.
+	//When reinstalling, objects with the same ID are excluded from collision detection.
 	if(m_pWallObj && m_pTargetObj)
 	{
 		CWorld* pWorld	= g_WorldMng.Get();
 
-		// 못가는 지역 검사 
-		// gmpbigsun : 중형일경우 설치하려는 오브젝트의 각 바운딩 박스 꼭지점검사까지 해줘야 한다.( 통짜이기 때문에 )
-		// if( 중형이면 )
-		//   8개의 꼭지점 검사 
+		// Check for unreachable areas
+		// gmpbigsun: for the medium size, we must also check each bounding box corner of the object being installed (because it is a single solid piece)
+		// if( medium size )
+		//   Check the 8 corner points
 		D3DXVECTOR3 vPos = m_pTargetObj->GetPos( );
 		int nAttr = pWorld->GetHeightAttribute( vPos.x, vPos.z );
 		if( HATTR_NOWALK == nAttr || HATTR_NOMOVE == nAttr || HATTR_NOFLY == nAttr )		
@@ -1219,11 +1219,11 @@ BOOL	CGuildDeployManager::ChangeWallTex(TCHAR* pTexName)
 		FLASSERT( m_pOriginWall );
 	}
 
-	// 미니룸 벽에 해당하는 특정 오브젝트를 이름으로 찾아서 바꿈
+	// Find and replace a specific object corresponding to the mini room wall by name
 	if( pWorld && m_pOriginWall )
 	{
 		std::string strNameHouseObj = GetNameHouseObj( );
-		pObj = pWorld->GetObjByName( (TCHAR*)strNameHouseObj.c_str() ); //->> 확정오브젝트 나오면 이름 바꿔서 너줘야 됨
+		pObj = pWorld->GetObjByName( (TCHAR*)strNameHouseObj.c_str() ); //->> When the finalized object comes out, rename it and put it in
 
 		if(pObj)
 		{
@@ -1330,7 +1330,7 @@ BOOL CGuildDeployManager::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 	{
 	case WM_KEYDOWN:
 		{
-			if( g_WndMng.m_pLogOutWaitting ) // 종료중이면 키보드 입력 불가
+			if( g_WndMng.m_pLogOutWaitting ) // No keyboard input while shutting down
 				break;
 		
 			int nVirtKey = (int) wParam;    // virtual-key code

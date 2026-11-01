@@ -190,13 +190,13 @@ HRESULT CParticles::Update( void )
 
         pParticle->m_vPos	+= pParticle->m_vVel;
 		if( m_bGravity )
-			pParticle->m_vVel.y	-= 0.005f;		// 중력.
+			pParticle->m_vVel.y	-= 0.005f;		// gravity.
 
         if( pParticle->m_fFade < 0.0f )
             pParticle->m_fFade = 0;
 
         // Kill old particles
-		// 희미해져 사라졌을때나 바닥에 떨어졌을때는 삭제됨.
+		// deleted when it fades away or falls to the ground.
         if( pParticle->m_fFade <= 0 || (m_bGravity && pParticle->m_vPos.y < pParticle->m_fGroundY) )
         {
             // Kill particle
@@ -263,9 +263,9 @@ HRESULT CParticles::Update2( void )
 }
 
 
-// 파티클 객체 하나를 생성한다.
-// vPos : 생성되는 시작위치
-// vVel : 날아갈 방향.
+// create one particle object.
+// vPos : start position of creation
+// vVel : direction to fly.
 HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vVel, FLOAT fGroundY )
 {
 	if( m_bActive == FALSE )	return S_OK;
@@ -277,34 +277,34 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
 //    static float fTime = 0.0f;
     //fTime += fSecsPerFrame;
 	
-    // Emit new particles - 새로운 파티클을 뿜어내다.
+    // Emit new particles - emit new particles.
 //    DWORD dwParticlesEmit = m_dwParticles + dwNumParticlesToEmit;
-	// 파티클 갯수가 맥스치를 넘치 않게.
+	// make sure the particle count does not exceed the max.
 	if( m_dwParticles >= m_dwParticlesLim )		return E_FAIL;
     
-    if( m_pParticlesFree )		// 비어있는 파티클 포인터가 있는가.
+    if( m_pParticlesFree )		// is there an empty particle pointer.
     {
-        pParticle = m_pParticlesFree;		// 생성될 파티클을 비어있는 포인터로 설정.
-        m_pParticlesFree = pParticle->m_pNext;	// 파티클 리스트에 추가.
+        pParticle = m_pParticlesFree;		// set the particle to be created to the empty pointer.
+        m_pParticlesFree = pParticle->m_pNext;	// add to the particle list.
     }
     else
     {
-//        if( NULL == ( pParticle = new PARTICLE ) )		// 나중에 메모리 풀로 바꾸자.,
+//        if( NULL == ( pParticle = new PARTICLE ) )		// let's change to a memory pool later.
   //          return E_OUTOFMEMORY;
 		pParticle = &m_pPool[ m_nPoolPtr++ ];
 		if( m_nPoolPtr >= (int)m_dwParticlesLim )
 			m_nPoolPtr = 0;
     }
 	
-    pParticle->m_pNext = m_pParticles;	// 새로 생성된 파티클의 다음노드에 현재 파티클 설정.
-    m_pParticles = pParticle;			// 새로 생성된 파티클을 현재 노드에 설정.
-    m_dwParticles++;					// 파티클 개수 증가.
+    pParticle->m_pNext = m_pParticles;	// set the current particle as the next node of the newly created particle.
+    m_pParticles = pParticle;			// set the newly created particle as the current node.
+    m_dwParticles++;					// increase particle count.
 	
     // Emit new particle
 	
-	// 최초 위치 세팅
+	// initial position setup
     pParticle->m_vPos = vPos;
-	// 속도벡터 생성.
+	// generate velocity vector.
 	pParticle->m_vVel = vVel;
 	
 	if( m_nType == 0 )
@@ -411,13 +411,13 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXVECTOR3 vPos;
 	D3DXVECTOR3 vVel;
 	
-    // 파티클 리스트를 따라 파티클을 렌더링한다.
+    // render particles following the particle list.
     while( pParticle )
     {
         vPos = pParticle->m_vPos;
         vVel = pParticle->m_vVel;
 /*
-		// 파티클의 잔상을 보여주기 위한 부분.
+		// part for showing particle afterimages.
         FLOAT       fLengthSq = D3DXVec3LengthSq(&vVel);
         UINT        dwSteps;
 
@@ -470,7 +470,7 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
                 dwNumParticlesToRender = 0;
             }
 
-//            vPos += vVel;		// 잔상처리를 위한 부분.
+//            vPos += vVel;		// part for afterimage handling.
         } // for dwSteps
 
         pParticle = pParticle->m_pNext;
@@ -480,7 +480,7 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
     m_pVB->Unlock();
 
     // Render any remaining particles
-    if( dwNumParticlesToRender )		// 위에서 512개씩 출력해주고 남은 파티클을 여기서 마저 다 그려줌.
+    if( dwNumParticlesToRender )		// above renders 512 at a time, and the remaining particles are all drawn here.
     {
         if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_POINTLIST, m_dwBase, dwNumParticlesToRender )))
 			return hr;
@@ -525,7 +525,7 @@ void CParticleMng::Init( void )
 
 void CParticleMng::Destroy( void )
 {
-	// 이곳에 파괴 코드를 넣으셈.
+	// put destruction code here.
 
 	Init();
 }
@@ -549,7 +549,7 @@ HRESULT CParticleMng::InvalidateDeviceObjects( void )
 }
 
 //
-// 파티클 하나 생성.
+// create one particle.
 //
 CParticles *CParticleMng::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vVel, FLOAT fGroundY )
 {
@@ -557,7 +557,7 @@ CParticles *CParticleMng::CreateParticle( int nType, const D3DXVECTOR3 &vPos, co
 		return NULL;
 	CParticles	*pParticles = &m_Particles[ nType ];
 
-	if( pParticles->m_bActive == FALSE )		// 생성시킨적이 없는 파티클이면 최초 생성.
+	if( pParticles->m_bActive == FALSE )		// if the particle has never been created, create it initially.
 	{
 		pParticles->Create( 512, 512, nType );
 		char szFileName[32];
@@ -601,13 +601,13 @@ CParticles *CParticleMng::CreateParticle( int nType, const D3DXVECTOR3 &vPos, co
 				FLStrcpy( szFileName, _countof( szFileName ), "etc_Particle2.bmp" );	break;
 		}
 
-		pParticles->InitDeviceObjects( m_pd3dDevice, szFileName );		// 파티클 텍스쳐 로딩.
+		pParticles->InitDeviceObjects( m_pd3dDevice, szFileName );		// load particle texture.
 		pParticles->RestoreDeviceObjects( m_pd3dDevice );
 		m_nMaxType ++;
 
 	}
 
-	pParticles->CreateParticle( nType, vPos, vVel, fGroundY );		// nType의 파티클 하나 생성.
+	pParticles->CreateParticle( nType, vPos, vVel, fGroundY );		// create one particle of nType.
 
 	return pParticles;
 }

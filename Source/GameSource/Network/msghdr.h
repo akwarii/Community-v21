@@ -676,8 +676,8 @@ enum FL_PACKETTYPE {
 	, PACKETTYPE_BARUNA16_CID_CREATE
 	, PACKETTYPE_BARUNA16_CIDPIECE_UPGRADE
 	, PACKETTYPE_BARUNA16_OPERCID_CREATE
-	, PACKETTYPE_SERIALNUMBER_REQ				// 할당 가능한 시리얼넘버 요청
-	, PACKETTYPE_SERIALNUMBER_ACK				// 할당 가능한 시리얼넘버
+	, PACKETTYPE_SERIALNUMBER_REQ				// Request for an assignable serial number
+	, PACKETTYPE_SERIALNUMBER_ACK				// Assignable serial number
 	, PACKETTYPE_BASEGAMESETTING_REQ
 	, PACKETTYPE_GUILDHOUSE_INFOWND
 	, PACKETTYPE_GUILDHOUSE_COMMENT
@@ -707,45 +707,45 @@ enum FL_PACKETTYPE {
 	//, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_ACK		//DB->W->C
 
 	// CS
-	, PACKETTYPE_COLOSSEUM_ENTER_REQ				//CS 콜로세움 입장
-	, PACKETTYPE_COLOSSEUM_LEAVE_NOTI				//CS 콜로세움 나가기
-	, PACKETTYPE_COLOSSEUM_RETRY_REQ				//CS 재시도
+	, PACKETTYPE_COLOSSEUM_ENTER_REQ				//CS Enter Colosseum
+	, PACKETTYPE_COLOSSEUM_LEAVE_NOTI				//CS Leave Colosseum
+	, PACKETTYPE_COLOSSEUM_RETRY_REQ				//CS Retry
 
-	, PACKETTYPE_COLOSSEUM_AUTO_INVITE_ACK			//CS 자동 초대 응답
-	, PACKETTYPE_COLOSSEUM_FORCE_START				//CS 시작 버튼 눌러 시작
-	, PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM	//CS 리얼 몬스터 출연 확률 올려주는 아이템 등록
-	, PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM	//CS 리얼 몬스터 출연 확률 올려주는 아이템 등록해제
-	, PACKETTYPE_COLOSSEUM_GET_RANKING_INFO			//CS WDB 콜로세움 랭킹 정보 가져오기
+	, PACKETTYPE_COLOSSEUM_AUTO_INVITE_ACK			//CS Auto-invite response
+	, PACKETTYPE_COLOSSEUM_FORCE_START				//CS Press the start button to start
+	, PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM	//CS Register item that raises the real monster appearance chance
+	, PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM	//CS Unregister item that raises the real monster appearance chance
+	, PACKETTYPE_COLOSSEUM_GET_RANKING_INFO			//CS WDB Get Colosseum ranking info
 
 	// W->DB
-	, PACKETTYPE_RECORD_DUNGEON_PLAY_INFO			//던전 플레이정보 DB 기록
+	, PACKETTYPE_RECORD_DUNGEON_PLAY_INFO			//Record dungeon play info in DB
 	
 
-	, PACKETTYPE_TELEPORT_MAP_TO_POINT_REQ			// 텔레포트 요청
-	, PACKETTYPE_TELEPORT_MAP_ADD_MY_POINT_REQ		// 텔레포트 지도 아이템 현재 위치 등록 요청
-	, PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_REQ	// 텔레포트 지도 아이템 등록 위치 이름 수정 요청
-	, PACKETTYPE_TELEPORT_MAP_DEL_POINT_REQ			// 텔레포트 지도 아이템 등록 위치 삭제 요청
-	, PACKETTYPE_TELEPORT_MAP_DEL_ALL_POINT_REQ		// 텔레포트 지도 아이템 등록 위치 모두 삭제 요청
+	, PACKETTYPE_TELEPORT_MAP_TO_POINT_REQ			// Teleport request
+	, PACKETTYPE_TELEPORT_MAP_ADD_MY_POINT_REQ		// Teleport map item: request to register the current location
+	, PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_REQ	// Teleport map item: request to modify a registered location name
+	, PACKETTYPE_TELEPORT_MAP_DEL_POINT_REQ			// Teleport map item: request to delete a registered location
+	, PACKETTYPE_TELEPORT_MAP_DEL_ALL_POINT_REQ		// Teleport map item: request to delete all registered locations
 
-	, PACKETTYPE_TELEPORT_MAP_POINT_LIST_NOTI		// 텔레포트 지도 유저 등록 리스트(DatabaseServer->WorldServer)
-	, PACKETTYPE_TELEPORT_MAP_ADD_POINT_NOTI		// 텔레포트 지도 유저 등록 통보(WorldServer->DatabaseServer)
-	, PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_NOTI	// 텔레포트 지도 유저 등록 위치 이름 수정 통보(WorldServer->DatabaseServer)
-	, PACKETTYPE_TELEPORT_MAP_DEL_POINT_NOTI		// 텔레포트 지도 유저 등록 위치 삭제 통보(WorldServer->DatabaseServer)
-
-
-	// 이벤트용 아레나(참가 선수)
-	, PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI			// NPC 이용 선수대기 지역 이동 요청
+	, PACKETTYPE_TELEPORT_MAP_POINT_LIST_NOTI		// Teleport map user registration list (DatabaseServer->WorldServer)
+	, PACKETTYPE_TELEPORT_MAP_ADD_POINT_NOTI		// Teleport map user registration notice (WorldServer->DatabaseServer)
+	, PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_NOTI	// Teleport map user registered location name modification notice (WorldServer->DatabaseServer)
+	, PACKETTYPE_TELEPORT_MAP_DEL_POINT_NOTI		// Teleport map user registered location deletion notice (WorldServer->DatabaseServer)
 
 
-	// 이벤트용 아레나(관리자)
-	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI		// 토너먼트 설정 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI		// 레드팀 설정 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI		// 블루팀 설정 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI		// 선수소환 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI		// 선수입장 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI		// 전투 시작 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI			// 게임 종료 통지
-	, PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI			// 게임 중지 통지
+	// Event arena (participating players)
+	, PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI			// Request to move to the player waiting area via NPC
+
+
+	// Event arena (administrator)
+	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI		// Tournament setting notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI		// Red team setting notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI		// Blue team setting notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI		// Player summon notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI		// Player entry notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI		// Battle start notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI			// Game end notice
+	, PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI			// Game stop notice
 
 
 	// XTRAP
@@ -753,49 +753,49 @@ enum FL_PACKETTYPE {
 	, PACKETTYPE_XTRAP_COMMAND_RESPONSE
 
 
-	// 아이템 업그레이드
-	, PACKETTYPE_ITEM_UPGRADE_GENERAL_ENCHANT_REQ				// 일반 제련 요청
-	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_ENCHANT_REQ				// 속성 제련 요청
-	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_CHANGE_REQ				// 속성 변경 요청
-	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_REMOVE_REQ				// 속성 제거 요청
-	, PACKETTYPE_ITEM_UPGRADE_PIERCING_INCREASE_SIZE_REQ		// 피어싱 소켓 사이즈 증가 요청
-	, PACKETTYPE_ITEM_UPGRADE_PIERCING_INSERT_ITEM_REQ			// 피어싱 아이템 넣기 요청
-	, PACKETTYPE_ITEM_UPGRADE_PIERCING_REMOVE_ITEM_REQ			// 피어싱 아이템 빼기 요청
-	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_REQ		// 각성 옵션 부여 요청
-	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_INITIALIZE_REQ		// 각성 옵션 제거 요청
-	, PACKETTYPE_ITEM_UPGRADE_EQUIP_LEVEL_DECREASE_REQ			// 착용 레벨 하락 요청
-	, PACKETTYPE_ITEM_UPGRADE_EQUIP_LEVEL_INITIALIZE_REQ		// 착용 레벨 하락 제거 요청
-	, PACKETTYPE_ITEM_UPGRADE_COMBINE_REQ						// 아이템 합성 요청
-	, PACKETTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_DATA_REQ		// 아이템 합성 취소 데이터 요청
-	, PACKETTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_REQ			// 아이템 합성 취소 요청
-	, PACKETTYPE_ITEM_UPGRADE_LOOKS_CHANGE_REQ					// 아이템 외형 변경 요청
-	, PACKETTYPE_ITEM_UPGRADE_LOOKS_INITIALIZE_REQ				// 아이템 외형 변경 취소 요청
+	// Item upgrade
+	, PACKETTYPE_ITEM_UPGRADE_GENERAL_ENCHANT_REQ				// Normal refine request
+	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_ENCHANT_REQ				// Attribute refine request
+	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_CHANGE_REQ				// Attribute change request
+	, PACKETTYPE_ITEM_UPGRADE_ATTRIBUTE_REMOVE_REQ				// Attribute removal request
+	, PACKETTYPE_ITEM_UPGRADE_PIERCING_INCREASE_SIZE_REQ		// Piercing socket size increase request
+	, PACKETTYPE_ITEM_UPGRADE_PIERCING_INSERT_ITEM_REQ			// Piercing item insert request
+	, PACKETTYPE_ITEM_UPGRADE_PIERCING_REMOVE_ITEM_REQ			// Piercing item remove request
+	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_REQ		// Awakening option grant request
+	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_INITIALIZE_REQ		// Awakening option removal request
+	, PACKETTYPE_ITEM_UPGRADE_EQUIP_LEVEL_DECREASE_REQ			// Equip level reduction request
+	, PACKETTYPE_ITEM_UPGRADE_EQUIP_LEVEL_INITIALIZE_REQ		// Equip level reduction removal request
+	, PACKETTYPE_ITEM_UPGRADE_COMBINE_REQ						// Item synthesis request
+	, PACKETTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_DATA_REQ		// Item synthesis cancel data request
+	, PACKETTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_REQ			// Item synthesis cancel request
+	, PACKETTYPE_ITEM_UPGRADE_LOOKS_CHANGE_REQ					// Item appearance change request
+	, PACKETTYPE_ITEM_UPGRADE_LOOKS_INITIALIZE_REQ				// Item appearance change cancel request
 
 
-	, PACKETTYPE_ITEM_MERGE_REQ					// 아이템 합성 요청
+	, PACKETTYPE_ITEM_MERGE_REQ					// Item synthesis request
 
 
-	, PACKETTYPE_CHARGE_ZONE_TICKET_ENTERANCE_REQ				// 유료 지역 입장 요청
-	, PACKETTYPE_CHARGE_ZONE_TICKET_LEAVE_REQ					// 유료 지역 퇴장 요청
+	, PACKETTYPE_CHARGE_ZONE_TICKET_ENTERANCE_REQ				// Paid area entry request
+	, PACKETTYPE_CHARGE_ZONE_TICKET_LEAVE_REQ					// Paid area exit request
 
-	, PACKETTYPE_TREASURE_CHEST_OPEN_BY_KEY_REQ					// 보물 상자 오픈 요청
+	, PACKETTYPE_TREASURE_CHEST_OPEN_BY_KEY_REQ					// Treasure chest open request
 
-	, PACKETTYPE_BROADCAST_MESSAGE				// 전체 알림 메시지
-
-
-	// 거래 중개 C <-> S
-	, PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_REQ						// 유저 정보
-	, PACKETTYPE_CONSIGNMENT_SALE_REGIST_REQ						// 등록
-	, PACKETTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_REQ				// 등록 취소
-	, PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_REQ			// 등록 리스트
-	, PACKETTYPE_CONSIGNMENT_SALE_BUY_ITEM_REQ						// 구매
-	, PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_REQ				// 정산 판매 골드
-	, PACKETTYPE_CONSIGNMENT_SALE_SEARCH_REQ						// 검색
-	, PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_INFO_LIST_REQ	// 정산 판매 골드 정보
-	, PACKETTYPE_CONSIGNMENT_SALE_CALC_TAX_REQ						// 세금 정보 얻기
+	, PACKETTYPE_BROADCAST_MESSAGE				// Global notification message
 
 
-	, PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_ACK						// 유저 정보
+	// Trade brokerage C <-> S
+	, PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_REQ						// User info
+	, PACKETTYPE_CONSIGNMENT_SALE_REGIST_REQ						// Register
+	, PACKETTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_REQ				// Cancel registration
+	, PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_REQ			// Registration list
+	, PACKETTYPE_CONSIGNMENT_SALE_BUY_ITEM_REQ						// Purchase
+	, PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_REQ				// Settle sales gold
+	, PACKETTYPE_CONSIGNMENT_SALE_SEARCH_REQ						// Search
+	, PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_INFO_LIST_REQ	// Settled sales gold info
+	, PACKETTYPE_CONSIGNMENT_SALE_CALC_TAX_REQ						// Get tax info
+
+
+	, PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_ACK						// User info
 	, PACKETTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI					
 	, PACKETTYPE_CONSIGNMENT_SALE_REGIST_ACK
 	, PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK					
@@ -805,31 +805,31 @@ enum FL_PACKETTYPE {
 	, PACKETTYPE_CONSIGNMENT_SALE_SEARCH_ACK
 	, PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_INFO_LIST_ACK
 
-	// 거래 중개 W <-> DB
+	// Trade brokerage W <-> DB
 	, PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_REQ
 	, PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_ACK
 	, PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ
 	, PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_ACK
-	, PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_REQ						// 가격 가져오기 
-	, PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_ACK						// 가격 가져오기
-	, PACKETTYPE_CONSIGNMENT_SALE_CLEAR_RESERVE_INFO_NOTI				// 예약 정보 초기화
+	, PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_REQ						// Get price
+	, PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_ACK						// Get price
+	, PACKETTYPE_CONSIGNMENT_SALE_CLEAR_RESERVE_INFO_NOTI				// Reset reservation info
 
-	, PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHER_SERVER_REQ		// 캐릭터 서버군 이동 요청
+	, PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHER_SERVER_REQ		// Character server group transfer request
 	, PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHSER_SERVER_NOTI
 	, PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHSER_SERVER_ACK
-	, PACKETTYPE_JOIN_IN_SHUTDOWN_RULE									//셧다운 룰에 의한 종료
+	, PACKETTYPE_JOIN_IN_SHUTDOWN_RULE									//Termination due to the shutdown rule
 
-	//, PACKETTYPE_DO_APPLY_TARGET_ITEM										//아이템 적용
+	//, PACKETTYPE_DO_APPLY_TARGET_ITEM										//Apply item
 
-	, PACKETTYPE_LOG_TRADE											// 개인간 거래 로그
-	, PACKETTYPE_LOG_ITEM											// 일반적인 아이템 로그
-	, PACKETTYPE_TELEPORT_TO_NPC									// NPC 메뉴를 통한 텔레포트
+	, PACKETTYPE_LOG_TRADE											// Player-to-player trade log
+	, PACKETTYPE_LOG_ITEM											// General item log
+	, PACKETTYPE_TELEPORT_TO_NPC									// Teleport via NPC menu
 
-	, PACKETTYPE_UPDATE_TAX_RATE									// GM명령어를 통한 세율 변경
+	, PACKETTYPE_UPDATE_TAX_RATE									// Tax rate change via GM command
 
-	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RETRY_REQ		// 각성 옵션 부여 재시도 요청
+	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RETRY_REQ		// Awakening option grant retry request
 
-	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_SYNC_REQ				// 각성 옵션 싱크 요청
+	, PACKETTYPE_ITEM_UPGRADE_RANDOM_OPTION_SYNC_REQ				// Awakening option sync request
 	
 	, PACKETTYPE_SET_PARTY_EFFECT_MODE_NOTI
 
@@ -1214,7 +1214,7 @@ enum	FL_SNAPSHOTTYPE {
 	, SNAPSHOTTYPE_CAMPUS_UPDATE
 	, SNAPSHOTTYPE_CAMPUS_REMOVE
 	, SNAPSHOTTYPE_CAMPUS_UPDATE_POINT
-	, SNAPSHOTTYPE_ITEM_SELECT_AWAKENING_VALUE		// 사용 안함
+	, SNAPSHOTTYPE_ITEM_SELECT_AWAKENING_VALUE		// Not used
 	, SNAPSHOTTYPE_GUILDHOUSE_TENDER_MAINWND
 	, SNAPSHOTTYPE_GUILDHOUSE_TENDER_INFOWND
 	, SNAPSHOTTYPE_GUILDHOUSE_TENDER_RESULT
@@ -1261,7 +1261,7 @@ enum	FL_SNAPSHOTTYPE {
 	, SNAPSHOTTYPE_RESET_BIND
 	, SNAPSHOTTYPE_BUY_SHOPPING_BASKET
 
-	/////////////////////// 협동 기부 ///////////////////////////
+	/////////////////////// Cooperative Donation ///////////////////////////
 	//, SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_INFO_REQ
 	, SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_INFO_ACK
 	, SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK
@@ -1274,130 +1274,130 @@ enum	FL_SNAPSHOTTYPE {
 
 	//, SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_GLOBAL_REWARD_INFO_FLOAT
 	//, SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_GLOBAL_REWARD_INFO_INT
-	/////////////////////// 협동 기부 ///////////////////////////
+	/////////////////////// Cooperative Donation ///////////////////////////
 
 
-	//콜로세움
-	, SNAPSHOTTYPE_COLOSSEUM_ENTER_ACK					//SC 콜로세움 입장 응답
-	, SNAPSHOTTYPE_COLOSSEUM_RETRY_ACK					//SC 재시도 응답
+	//Colosseum
+	, SNAPSHOTTYPE_COLOSSEUM_ENTER_ACK					//SC Colosseum entry response
+	, SNAPSHOTTYPE_COLOSSEUM_RETRY_ACK					//SC Retry response
 
-	, SNAPSHOTTYPE_COLOSSEUM_AUTO_INVITE_REQ			//SC 자동 초대
+	, SNAPSHOTTYPE_COLOSSEUM_AUTO_INVITE_REQ			//SC Auto invite
 
-	, SNAPSHOTTYPE_COLOSSEUM_AUTO_START_WAITING_TICK	//SC 자동 시작 대기 시간
-	, SNAPSHOTTYPE_COLOSSEUM_STAGE_WAITING_TICK			//SC 스테이지 준비 대기 시간
+	, SNAPSHOTTYPE_COLOSSEUM_AUTO_START_WAITING_TICK	//SC Auto start wait time
+	, SNAPSHOTTYPE_COLOSSEUM_STAGE_WAITING_TICK			//SC Stage preparation wait time
 
-	, SNAPSHOTTYPE_COLOSSEUM_STARTED_STAGE				//SC 스테이지 시작됨 & 몬스터 제한시간
-	, SNAPSHOTTYPE_COLOSSEUM_CLEARED_STAGE				//SC 스테이지 완료됨
-	, SNAPSHOTTYPE_COLOSSEUM_STAGE_TIME_LIMIT			//SC 스테이지 시간 만료 & 재시도 대기 시간
-	, SNAPSHOTTYPE_COLOSSEUM_ALL_DIE					//SC 파티원 모두 사망 & 재시도 대기 시간
+	, SNAPSHOTTYPE_COLOSSEUM_STARTED_STAGE				//SC Stage started & monster time limit
+	, SNAPSHOTTYPE_COLOSSEUM_CLEARED_STAGE				//SC Stage completed
+	, SNAPSHOTTYPE_COLOSSEUM_STAGE_TIME_LIMIT			//SC Stage time expired & retry wait time
+	, SNAPSHOTTYPE_COLOSSEUM_ALL_DIE					//SC All party members dead & retry wait time
 
-	, SNAPSHOTTYPE_COLOSSEUM_RETRIED					//SC 재시도 됨 & 재시도 스테이지 시작 시간
-	, SNAPSHOTTYPE_COLOSSEUM_ALL_CLEAR					//SC 모든 스테이지 클리어 & 완료 대기시간 & 보상 정보
-
-
-	, SNAPSHOTTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM_ACK		//SC 리얼 몬스터 출연 확률 올려주는 아이템 등록
-	, SNAPSHOTTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM_ACK		//SC 리얼 몬스터 출연 확률 올려주는 아이템 등록해제
-	, SNAPSHOTTYPE_COLOSSEUM_REGISTED_ADDITIONAL_REAL_MONSTER_RATE_ITEM_NOTI		//SC 리얼 몬스터 출연 확률 올려주는 아이템 등록
-
-	, SNAPSHOTTYPE_COLOSSEUM_RANKING_INFO					// 랭킹
+	, SNAPSHOTTYPE_COLOSSEUM_RETRIED					//SC Retried & retry stage start time
+	, SNAPSHOTTYPE_COLOSSEUM_ALL_CLEAR					//SC All stages cleared & completion wait time & reward info
 
 
-	//, SNAPSHOTTYPE_COLOSSEUM_KICK						//SC 인던에서 쫒겨남
+	, SNAPSHOTTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM_ACK		//SC Register item that raises the real monster appearance chance
+	, SNAPSHOTTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM_ACK		//SC Unregister item that raises the real monster appearance chance
+	, SNAPSHOTTYPE_COLOSSEUM_REGISTED_ADDITIONAL_REAL_MONSTER_RATE_ITEM_NOTI		//SC Register item that raises the real monster appearance chance
 
-	//, SNAPSHOTTYPE_COLOSSEUM_REWARD_GOLD_INFO			//콜로세움 보상 골드 보상 정보
-	//, SNAPSHOTTYPE_COLOSSEUM_REWARD_ITEM_LIST_INFO		//콜로세움 보상 아이템 리스트 정보
-	//-콜로세움
+	, SNAPSHOTTYPE_COLOSSEUM_RANKING_INFO					// Ranking
 
-	, SNAPSHOTTYPE_TELEPORT_MAP_OPEN_NOTI				// 텔레포트 지도 오픈
-	, SNAPSHOTTYPE_TELEPORT_MAP_TO_POINT_ACK			// 텔레포트 요청 응답
-	, SNAPSHOTTYPE_TELEPORT_MAP_ADD_MY_POINT_ACK		// 텔레포트 지도 아이템 현재 위치 등록 응답
-	, SNAPSHOTTYPE_TELEPORT_MAP_CHG_POINT_NAME_ACK		// 텔레포트 지도 아이템 등록 위치 이름 수정 응답
-	, SNAPSHOTTYPE_TELEPORT_MAP_DEL_POINT_ACK			// 텔레포트 지도 아이템 등록 위치 삭제 응답
-	, SNAPSHOTTYPE_TELEPORT_MAP_DEL_ALL_POINT_ACK		// 텔레포트 지도 아이템 등록 위치 모두 삭제 응답
+
+	//, SNAPSHOTTYPE_COLOSSEUM_KICK						//SC Kicked out of the instance dungeon
+
+	//, SNAPSHOTTYPE_COLOSSEUM_REWARD_GOLD_INFO			//Colosseum reward gold info
+	//, SNAPSHOTTYPE_COLOSSEUM_REWARD_ITEM_LIST_INFO		//Colosseum reward item list info
+	//-Colosseum
+
+	, SNAPSHOTTYPE_TELEPORT_MAP_OPEN_NOTI				// Open teleport map
+	, SNAPSHOTTYPE_TELEPORT_MAP_TO_POINT_ACK			// Teleport request response
+	, SNAPSHOTTYPE_TELEPORT_MAP_ADD_MY_POINT_ACK		// Teleport map item: response to registering the current location
+	, SNAPSHOTTYPE_TELEPORT_MAP_CHG_POINT_NAME_ACK		// Teleport map item: response to modifying a registered location name
+	, SNAPSHOTTYPE_TELEPORT_MAP_DEL_POINT_ACK			// Teleport map item: response to deleting a registered location
+	, SNAPSHOTTYPE_TELEPORT_MAP_DEL_ALL_POINT_ACK		// Teleport map item: response to deleting all registered locations
 
 	
-	// 이벤트용 아레나(참가 선수)
-	, SNAPSHOTTYPE_EVENT_ARENA_TEAM_INFO_NOTI			// 팀 정보 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_TEAM_MEMBER_UPDATE_NOTI	// 팀원 정보 갱신(변경된 팀원만)
-	, SNAPSHOTTYPE_EVENT_ARENA_CALL_PLAYER_NOTI			// 선수소환 대기 통보
+	// Event arena (participating players)
+	, SNAPSHOTTYPE_EVENT_ARENA_TEAM_INFO_NOTI			// Team info notice
+	, SNAPSHOTTYPE_EVENT_ARENA_TEAM_MEMBER_UPDATE_NOTI	// Team member info update (changed members only)
+	, SNAPSHOTTYPE_EVENT_ARENA_CALL_PLAYER_NOTI			// Player summon wait notice
 
 
-	// 이벤트용 아레나(공용)
-	, SNAPSHOTTYPE_EVENT_ARENA_GAME_JOIN_TEAM_INFO_NOTI	// 게임에 참여하는 레드, 블루팀 정보
-	, SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_NOTI		// 전투 결과 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_GAME_RESULT_NOTI			// 게임 결과(최종 승리) 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_GAME_SCOREBOARD_NOTI		// 게임 전광판 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_LOG_NOTI	// 전투 결과 로그 통보
+	// Event arena (common)
+	, SNAPSHOTTYPE_EVENT_ARENA_GAME_JOIN_TEAM_INFO_NOTI	// Red and blue team info participating in the game
+	, SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_NOTI		// Battle result notice
+	, SNAPSHOTTYPE_EVENT_ARENA_GAME_RESULT_NOTI			// Game result (final victory) notice
+	, SNAPSHOTTYPE_EVENT_ARENA_GAME_SCOREBOARD_NOTI		// Game scoreboard notice
+	, SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_LOG_NOTI	// Battle result log notice
 
 
-	// 이벤트용 아레나(관리자)
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_OPEN_NOTI				// 관리창 오픈 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_CLOSE_NOTI				// 관리창 닫기 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_GAME_INFO_SYNC_NOTI			// 게임 정보 동기 요청
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_CALL_PLAYERS_NOTI		// 선수소환 대기 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_NOTI		// 레드, 블루 팀 정보 통보(주기적으로 전송)
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_CLOSE_NOTI	// 레드, 블루 팀 정보 창 닫기 통보
-	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_JOIN_PLAYERS_NOTI		// 선수입장 대기 통보
+	// Event arena (administrator)
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_OPEN_NOTI				// Admin window open notice
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_CLOSE_NOTI				// Admin window close notice
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_GAME_INFO_SYNC_NOTI			// Game info sync request
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_CALL_PLAYERS_NOTI		// Player summon wait notice
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_NOTI		// Red and blue team info notice (sent periodically)
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_CLOSE_NOTI	// Red and blue team info window close notice
+	, SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_JOIN_PLAYERS_NOTI		// Player entry wait notice
 
 	////X TRAP
 	//, SNAPSHOTTYPE_XTRAP_COMMAND_REQUEST
 
-	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_ACK							// 각성 옵션 정보
+	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_ACK							// Awakening option info
 
-	// 아이템 업그레이드
-	, SNAPSHOTTYPE_ITEM_UPGRADE_GENERAL_ENCHANT_RESULT_ACK					// 일반 제련 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_ENCHANT_RESULT_ACK				// 속성 제련 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_CHANGE_RESULT_ACK					// 속성 변경 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_REMOVE_RESULT_ACK					// 속성 제거 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_SIZE_INCREASE_RESULT_ACK			// 피어싱 소켓 사이즈 증가 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_ITEM_INSERT_RESULT_ACK				// 피어싱 아이템 넣기 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_ITEM_REMOVE_RESULT_ACK				// 피어싱 아이템 빼기 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RESULT_ACK			// 각성 옵션 부여 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_INITIALIZE_RESULT_ACK			// 각성 옵션 제거 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_EQUIP_LEVEL_DECREASE_RESULT_ACK				// 착용 레벨 하락 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_EQUIP_LEVEL_INITIALIZE_RESULT_ACK			// 착용 레벨 하락 제거 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_RESULT_ACK							// 아이템 합성 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_DATA_ACK					// 아이템 합성 취소 데이터 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_RESULT_ACK				// 아이템 합성 취소 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_LOOKS_CHANGE_RESULT_ACK						// 아이템 외형 변경 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_LOOKS_INITIALIZE_RESULT_ACK					// 아이템 외형 변경 취소 결과 통보
-	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINED_OPTION_ACK							// 합성 옵션 정보
-
-
-	, SNAPSHOTTYPE_ITEM_MERGE_RESULT_ACK		// 아이템 합성 결과 통보
+	// Item upgrade
+	, SNAPSHOTTYPE_ITEM_UPGRADE_GENERAL_ENCHANT_RESULT_ACK					// Normal refine result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_ENCHANT_RESULT_ACK				// Attribute refine result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_CHANGE_RESULT_ACK					// Attribute change result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_REMOVE_RESULT_ACK					// Attribute removal result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_SIZE_INCREASE_RESULT_ACK			// Piercing socket size increase result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_ITEM_INSERT_RESULT_ACK				// Piercing item insert result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_PIERCING_ITEM_REMOVE_RESULT_ACK				// Piercing item remove result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RESULT_ACK			// Awakening option grant result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_INITIALIZE_RESULT_ACK			// Awakening option removal result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_EQUIP_LEVEL_DECREASE_RESULT_ACK				// Equip level reduction result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_EQUIP_LEVEL_INITIALIZE_RESULT_ACK			// Equip level reduction removal result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_RESULT_ACK							// Item synthesis result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_DATA_ACK					// Item synthesis cancel data notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINE_INITIALIZE_RESULT_ACK				// Item synthesis cancel result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_LOOKS_CHANGE_RESULT_ACK						// Item appearance change result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_LOOKS_INITIALIZE_RESULT_ACK					// Item appearance change cancel result notice
+	, SNAPSHOTTYPE_ITEM_UPGRADE_COMBINED_OPTION_ACK							// Synthesis option info
 
 
-	, SNAPSHOTTYPE_CHARGE_ZONE_TICKET_ENTERANCE_NOTI			// 유료 지역 입장 오픈
-	, SNAPSHOTTYPE_CHARGE_ZONE_TICKET_LEAVE_NOTI				// 유료 지역 퇴장 오픈
-
-	, SNAPSHOTTYPE_TREASURE_CHEST_OPEN_NOTI						// 보물 상자 UI 오픈
-	, SNAPSHOTTYPE_TREASURE_CHEST_OPEN_BY_KEY_ACK				// 보물 상자 오픈
-
-	// 거래 중개 
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_USER_INFO_ACK					// 유저 개인 정보
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_REGIST_ACK						// 등록
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_ACK				// 등록 취소
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK				// 등록 리스트 
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_BUY_ITEM_ACK					// 구매
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI					// 실시간 판매 정보 ( 판매자용 )
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_COLLECT_GOLD_ACK				// 정산 판매 골드
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SEARCH_ACK						// 검색
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SALE_GOLD_INFO_LIST_ACK			// 정산 판매 골드 정보
-	, SNAPSHOTTYPE_CONSIGNMENT_SALE_CALC_TAX_ACK					// 세금 계산해서 얻기
+	, SNAPSHOTTYPE_ITEM_MERGE_RESULT_ACK		// Item synthesis result notice
 
 
-	, SNAPSHOTTYPE_CHARACTER_SERVER_TRANSFORM_OPEN_NOTI				// 캐릭터 서버군 이동 UI오픈
+	, SNAPSHOTTYPE_CHARGE_ZONE_TICKET_ENTERANCE_NOTI			// Paid area entry open
+	, SNAPSHOTTYPE_CHARGE_ZONE_TICKET_LEAVE_NOTI				// Paid area exit open
+
+	, SNAPSHOTTYPE_TREASURE_CHEST_OPEN_NOTI						// Open treasure chest UI
+	, SNAPSHOTTYPE_TREASURE_CHEST_OPEN_BY_KEY_ACK				// Open treasure chest
+
+	// Trade brokerage
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_USER_INFO_ACK					// User personal info
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_REGIST_ACK						// Register
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_ACK				// Cancel registration
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK				// Registration list
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_BUY_ITEM_ACK					// Purchase
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI					// Real-time sales info ( for sellers )
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_COLLECT_GOLD_ACK				// Settle sales gold
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SEARCH_ACK						// Search
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_SALE_GOLD_INFO_LIST_ACK			// Settled sales gold info
+	, SNAPSHOTTYPE_CONSIGNMENT_SALE_CALC_TAX_ACK					// Calculate and get tax
 
 
-	, SNAPSHOTTYPE_SET_AUTHORIZATION_NOTI							// 캐릭터 권한 설정
+	, SNAPSHOTTYPE_CHARACTER_SERVER_TRANSFORM_OPEN_NOTI				// Open character server group transfer UI
 
-	//, SNAPSHOTTYPE_JOIN												// 로그인 관련
-	, SNAPSHOTTYPE_USE_ACTION_SLOT_NOTI								// 액션 슬롯 사용 가능 통보
 
-	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RETRY_RESULT_ACK	// 각성 옵션 부여 재시도 결과 통보
+	, SNAPSHOTTYPE_SET_AUTHORIZATION_NOTI							// Set character authority
 
-	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_SYNC_ACK				// 각성 옵션 싱크 응답
-	, SNAPSHOTTYPE_CHANGE_PARTY_KIND_NOTI							// 극단 종류 변경
+	//, SNAPSHOTTYPE_JOIN														// Login related
+	, SNAPSHOTTYPE_USE_ACTION_SLOT_NOTI								// Action slot available notice
+
+	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_GENERATE_RETRY_RESULT_ACK	// Awakening option grant retry result notice
+
+	, SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_SYNC_ACK				// Awakening option sync response
+	, SNAPSHOTTYPE_CHANGE_PARTY_KIND_NOTI							// Party type change
 
 	, SNAPSHOTTYPE_SET_PARTY_EFFECT_MODE_NOTI
 
@@ -1452,8 +1452,8 @@ enum	FL_SNAPSHOTTYPE {
 
 enum	FLMONITOR_PACKET
 {
-	PACKETTYPE_DEBUG_EXTERN_DUMP_OPTION_NOTI	= PACKETTYPE_TERMINATE_PROCESS+100,	// 프로세스 닫을때 외부 덤프 옵션
-	PACKETTYPE_DEBUG_DUMP_PROCESS_NOTI,												// 현재 프로세스의 덤프를 남김
+	PACKETTYPE_DEBUG_EXTERN_DUMP_OPTION_NOTI	= PACKETTYPE_TERMINATE_PROCESS+100,	// External dump option when closing the process
+	PACKETTYPE_DEBUG_DUMP_PROCESS_NOTI,												// Leave a dump of the current process
 };
 
 
@@ -1477,43 +1477,43 @@ enum	FLMONITOR_PACKET
 #define ERROR_INVALID_NAME_CHARACTER		111L
 #define	ERROR_WARTIME						112L
 #define ERROR_BLOCKGOLD_ACCOUNT				119L
-#define ERROR_FLYFF_PASSWORD				120L	// 비밀 번호가 틀립니다.
-#define ERROR_FLYFF_ACCOUNT					121L	// 잘못된 계정입니다.
-#define ERROR_FLYFF_AUTH					122L	// 실명인증후 게임접속이 가능합니다
-#define ERROR_FLYFF_PERMIT					123L    // 프리프는 12세 이상 이용가 이므로 게임접속을 할수 없습니다.
-#define ERROR_FLYFF_NEED_AGREEMENT			124L	// 14세 미만 가입자 분들은 부모님 동의서를 보내주셔야
-#define ERROR_FLYFF_NO_MEMBERSHIP			125L	// 웹에서 탈퇴한 계정입니다
-#define ERROR_BILLING_INFO_FAILED			126L	// 빌링 정보 없음
-#define ERROR_BILLING_DATABASE_ERROR		127L	// 빌링 DB 에러 
-#define ERROR_BILLING_TIME_OVER				128L	// 빌링 사용시간 만료 
-#define ERROR_BILLING_OTHER_ERROR			129L	// 빌링 기타 다른 에러 
-#define ERROR_BILLING_DISCONNECTED			130L	// 서버 접속 해제
-#define ERROR_TOO_LATE_PLAY					131L	// 태국 22시에서 06시까지만 플레이 가능합니다.
-#define ERROR_IP_CUT						132L	// 해외에서 국내로 못들어옴
-#define ERROR_FLYFF_DB_JOB_ING				133L	// 실시간 데이터 작업 유저		
-#define ERROR_15SEC_PREVENT					134L	// 15초간 로그인 금지 
-#define ERROR_15MIN_PREVENT					135L	// 15분간 로그인 금지 
-#define ERROR_CERT_GENERAL					136L	// CERT 일반 오류 	
-#define	ERROR_FLYFF_EXPIRED_SESSION_PASSWORD	137L	// 세션 패스워드 만료
-#define	ERROR_USER_OVERFLOW					138L	// 캐릭터 생성 수 초과
-#define	ERROR_SLOT_DONOT_CREATE				139L	// 해당 서버에서는 캐릭터를 생성할 수 없습니다.
-#define	ERROR_SLOT_DONOT_DELETE				140L	// 해당 서버에서는 캐릭터를 삭제할 수 없습니다.
-#define ERROR_SHUTDOWN_RULE					141L	// SHUTDOWN제도에 걸립니다.
+#define ERROR_FLYFF_PASSWORD				120L	// The password is wrong.
+#define ERROR_FLYFF_ACCOUNT					121L	// Invalid account.
+#define ERROR_FLYFF_AUTH					122L	// You can connect to the game after real-name verification
+#define ERROR_FLYFF_PERMIT					123L    // Flyff is rated 12 and over, so you cannot connect to the game.
+#define ERROR_FLYFF_NEED_AGREEMENT			124L	// Subscribers under 14 must send a parental consent form
+#define ERROR_FLYFF_NO_MEMBERSHIP			125L	// Account withdrawn on the web
+#define ERROR_BILLING_INFO_FAILED			126L	// No billing info
+#define ERROR_BILLING_DATABASE_ERROR		127L	// Billing DB error
+#define ERROR_BILLING_TIME_OVER				128L	// Billing usage time expired
+#define ERROR_BILLING_OTHER_ERROR			129L	// Other billing error
+#define ERROR_BILLING_DISCONNECTED			130L	// Server disconnected
+#define ERROR_TOO_LATE_PLAY					131L	// In Thailand, play is only allowed from 22:00 to 06:00.
+#define ERROR_IP_CUT						132L	// Cannot enter the home country from overseas
+#define ERROR_FLYFF_DB_JOB_ING				133L	// User with real-time data work in progress
+#define ERROR_15SEC_PREVENT					134L	// Login prohibited for 15 seconds
+#define ERROR_15MIN_PREVENT					135L	// Login prohibited for 15 minutes
+#define ERROR_CERT_GENERAL					136L	// CERT general error	
+#define	ERROR_FLYFF_EXPIRED_SESSION_PASSWORD	137L	// Session password expired
+#define	ERROR_USER_OVERFLOW					138L	// Character creation count exceeded
+#define	ERROR_SLOT_DONOT_CREATE				139L	// Characters cannot be created on this server.
+#define	ERROR_SLOT_DONOT_DELETE				140L	// Characters cannot be deleted on this server.
+#define ERROR_SHUTDOWN_RULE					141L	// Caught by the SHUTDOWN system.
 
 #define ERROR_JAPAN_AUTH_BASEVALUE			150L
-#define	ERROR_JAPAN_AUTH_CONVERTED_USER		150L	// 일본 인증 결과 :변환한 flyff 유저 
-#define	ERROR_JAPAN_AUTH_NEED_AGREEMENT		151L	// 일본 인증 결과 :Web 페이지 호출
-#define	ERROR_JAPAN_AUTH_ID_ERROR			152L	// 일본 인증 결과 :DATA NOT FOUND
-#define	ERROR_JAPAN_AUTH_PASSWORD_ERROR		153L	// 일본 인증 결과 :패스워드 맞지 않음
-#define	ERROR_JAPAN_AUTH_BLOCK				154L	// 일본 인증 결과 :block user
-#define	ERROR_JAPAN_AUTH_AGREE				155L	// 일본 인증 결과 :ok
-#define	ERROR_JAPAN_AUTH_PARAMETER_ERROR	156L	// 일본 인증 결과 :Parameter Error
-#define	ERROR_JAPAN_AUTH_REJECT				157L	// 일본 인증 결과 :로그인 실패 횟수 초과로 인한 로그인 금지 상태
-#define	ERROR_JAPAN_AUTH_HANGAME_ERROR		158L	// 일본 인증 결과 :한게임으로부터의 리턴값이 없음
-#define	ERROR_JAPAN_AUTH_FAIL				159L	// 일본 인증 결과 :시스템 에러
+#define	ERROR_JAPAN_AUTH_CONVERTED_USER		150L	// Japan authentication result: converted flyff user
+#define	ERROR_JAPAN_AUTH_NEED_AGREEMENT		151L	// Japan authentication result: Web page call
+#define	ERROR_JAPAN_AUTH_ID_ERROR			152L	// Japan authentication result: DATA NOT FOUND
+#define	ERROR_JAPAN_AUTH_PASSWORD_ERROR		153L	// Japan authentication result: password mismatch
+#define	ERROR_JAPAN_AUTH_BLOCK				154L	// Japan authentication result: block user
+#define	ERROR_JAPAN_AUTH_AGREE				155L	// Japan authentication result: ok
+#define	ERROR_JAPAN_AUTH_PARAMETER_ERROR	156L	// Japan authentication result: Parameter Error
+#define	ERROR_JAPAN_AUTH_REJECT				157L	// Japan authentication result: login prohibited due to exceeding the failed login count
+#define	ERROR_JAPAN_AUTH_HANGAME_ERROR		158L	// Japan authentication result: no return value from Hangame
+#define	ERROR_JAPAN_AUTH_FAIL				159L	// Japan authentication result: system error
 
-#define	ERROR_INDONESIA_AUTH_DUPLICATED_LOGIN	160L	// 인도네시아 인증 결과: 다른 게임에 로그인 되어 있습니다. 5분후 다시 접속요망
-#define	ERROR_INDONESIA_AUTH_ID_PASSWORD_WRONG	161L	// 인도네시아 인증 결과: ID 혹은 Password가 잘못되었습니다.
+#define	ERROR_INDONESIA_AUTH_DUPLICATED_LOGIN	160L	// Indonesia authentication result: logged in to another game. Please reconnect after 5 minutes
+#define	ERROR_INDONESIA_AUTH_ID_PASSWORD_WRONG	161L	// Indonesia authentication result: wrong ID or Password.
 
 #define ERROR_WEBZEN_ACCOUNT_ID_CONVERTING_FAIL	162L
 #define ERROR_WEBZEN_TERMS_AGREEMENT			163L
@@ -1533,7 +1533,7 @@ enum	FLMONITOR_PACKET
 #define ERROR_SAMLEADER						209L
 #define ERROR_INVITE_SUCCESS				210L
 
-// NOERR_XXX 와 ERROR_XXX 는 중복되면 안된다.
+// NOERR_XXX and ERROR_XXX must not overlap.
 #define	NOERR_REGISTER_ACCOUNT				500L		
 #define NOERR_LOGIN							501L
 
@@ -1608,9 +1608,9 @@ typedef	struct	_runscriptfunc
 #define	PN_PATCH_DISTRIBUTOR_0	9000
 #define	PN_PATCH_DISTRIBUTOR_1	9100
 
-#define	PN_MONITOR_0	11000		// 사용안함
-#define	PN_MONITOR_1	11001		// 터미널
-#define	PN_MONITOR_2	11002		// 런처
+#define	PN_MONITOR_0	11000		// Not used
+#define	PN_MONITOR_1	11001		// Terminal
+#define	PN_MONITOR_2	11002		// Launcher
 
 #define	PN_ACCOUNTSRVR_0	12000
 #define	PN_ACCOUNTSRVR_1	12001
@@ -1623,27 +1623,27 @@ typedef	struct	_runscriptfunc
 #define PN_COLLECTION	26000
 
 
-// PACKETTYPE_ADD_ACCOUNT의 리턴 코드
-const BYTE ACCOUNT_DUPLIACTE     = 0;			// 중복 에러 
-const BYTE ACCOUNT_CHECK_OK      = 1;			// 성공
-const BYTE ACCOUNT_EXTERNAL_ADDR = 2;			// 허용되지 않는 주소 
-const BYTE ACCOUNT_OVERFLOW      = 3;			// 인원초과
-const BYTE ACCOUNT_BILLING_INFO_FAILED    = 4;	// 빌링 정보 없음 
-const BYTE ACCOUNT_BILLING_DATABASE_ERROR = 5;	// 빌링 DB 에러 
-const BYTE ACCOUNT_BILLING_TIME_OVER      = 6;	// 빌링 사용시간 만료 
-const BYTE ACCOUNT_BILLING_OTHER_ERROR    = 7;	// 빌링 기타 다른 에러 
-const BYTE ACCOUNT_BILLING_DISCONNECTED	  = 8;  // 빌링 서버가 끊겨 있는 경우
-const BYTE ACCOUNT_IPCUT_ADDR	  = 9;  // 빌링 서버가 끊겨 있는 경우
+// Return code of PACKETTYPE_ADD_ACCOUNT
+const BYTE ACCOUNT_DUPLIACTE     = 0;			// Duplicate error
+const BYTE ACCOUNT_CHECK_OK      = 1;			// Success
+const BYTE ACCOUNT_EXTERNAL_ADDR = 2;			// Disallowed address
+const BYTE ACCOUNT_OVERFLOW      = 3;			// Capacity exceeded
+const BYTE ACCOUNT_BILLING_INFO_FAILED    = 4;	// No billing info
+const BYTE ACCOUNT_BILLING_DATABASE_ERROR = 5;	// Billing DB error
+const BYTE ACCOUNT_BILLING_TIME_OVER      = 6;	// Billing usage time expired
+const BYTE ACCOUNT_BILLING_OTHER_ERROR    = 7;	// Other billing error
+const BYTE ACCOUNT_BILLING_DISCONNECTED	  = 8;  // When the billing server is disconnected
+const BYTE ACCOUNT_IPCUT_ADDR	  = 9;  // When the billing server is disconnected
 
-const BYTE ACCOUNT_BILLING_WAIT_ACK	      = 128;  // 빌링응답을 기다리는 경우 
+const BYTE ACCOUNT_BILLING_WAIT_ACK	      = 128;  // When waiting for the billing response
 
 //
-// m_cbAccountFlag의 의미 
+// Meaning of m_cbAccountFlag
 //
-const BYTE ACCOUNT_FLAG_18           = 0x01;		// 18세이상 
-const BYTE ACCOUNT_FLAG_SCHOOLEVENT  = 0x02;		// 학교대항전 이벤트 참가가능자?
-const BYTE ACCOUNT_FLAG_UNREGISTER18 = 0x04;		// 미등록 성인 
-const BYTE ACCOUNT_FLAG_HANGAME		 = 0x08;		// 한게임 사용자
+const BYTE ACCOUNT_FLAG_18           = 0x01;		// 18 or older
+const BYTE ACCOUNT_FLAG_SCHOOLEVENT  = 0x02;		// Eligible for the school competition event?
+const BYTE ACCOUNT_FLAG_UNREGISTER18 = 0x04;		// Unregistered adult
+const BYTE ACCOUNT_FLAG_HANGAME		 = 0x08;		// Hangame user
 
 
 
@@ -1682,76 +1682,76 @@ const BYTE COMMONPLACE_QUAKE	= 0x02;
 //const BYTE COMMONPLACE_ERROR	= 0x03;
 
 
-//현상금 처리관련 
-const BYTE CT_WANTED_REQ_LIST   = 0x00;		// Core->Trans 리스트 요청 
-const BYTE CT_WANTED_SET		= 0x01;		// Core->Trans 현상금 설정 
+//Bounty handling related
+const BYTE CT_WANTED_REQ_LIST   = 0x00;		// Core->Trans list request
+const BYTE CT_WANTED_SET		= 0x01;		// Core->Trans bounty setting
 
-const BYTE GC_WINGUILD			= 0x00;		// 이긴 길드 정보
-const BYTE GC_IN_WINDOW			= 0x01;		// 대전 신청 창 띄움
-const BYTE GC_IN_APP			= 0x02;		// 대전 신청
-const BYTE GC_IN_COMPLETE		= 0x03;		// 길드대전 신청 완료
-const BYTE GC_REQUEST_STATUS	= 0x04;		// 대전 신청 현황
-const BYTE GC_SELECTPLAYER		= 0x05;		// 길드대전 선택 캐릭터 창 띄움
-const BYTE GC_SELECTWARPOS		= 0x06;		// 대전위치 윈도우 띄움
-const BYTE GC_BESTPLAYER		= 0x07;		// BEST Player 정보
-const BYTE GC_ISREQUEST			= 0x08;		// 신청중인지?
-const BYTE GC_USERSTATE			= 0x10;		// 유저상태
-const BYTE GC_WARPLAYERLIST		= 0x11;		// 전쟁유저 정보
-const BYTE GC_GUILDSTATUS		= 0x20;		// 자신의 길드 상황
-const BYTE GC_GUILDPRECEDENCE	= 0x21;		// 길드 순위
-const BYTE GC_PLAYERPRECEDENCE	= 0x22;		// 개인 순위
-const BYTE GC_GCSTATE			= 0x30;		// 대전 상황	
-const BYTE GC_NEXTTIMESTATE		= 0x31;		// 대전시 다음 시간과 상태 넘겨주기
-const BYTE GC_ENTERTIME			= 0x32;		// 대전시 들어갈수 있는 시간
-const BYTE GC_DIAGMESSAGE		= 0x33;		// 다이얼 로그 메세지
-const BYTE GC_TELE				= 0x34;		// 텔레포트
-const BYTE GC_LOG				= 0x35;		// 대전 로그( 대전이 끝나면 나오게~ )
-const BYTE GC_LOG_REALTIME		= 0x36;		// 대전 로그( 실시간으로 채팅창에 나오게~ )
-const BYTE GC_GETPENYAGUILD		= 0x40;		// 길드 신청금액 및 보상
-const BYTE GC_GETPENYAPLAYER	= 0x41;		// 베스트 플레이어 보상
-const BYTE GC_PLAYERPOINT		= 0x42;		// 길드대전 플레이어 포인트
+const BYTE GC_WINGUILD			= 0x00;		// Winning guild info
+const BYTE GC_IN_WINDOW			= 0x01;		// Open the battle application window
+const BYTE GC_IN_APP			= 0x02;		// Battle application
+const BYTE GC_IN_COMPLETE		= 0x03;		// Guild war application complete
+const BYTE GC_REQUEST_STATUS	= 0x04;		// Battle application status
+const BYTE GC_SELECTPLAYER		= 0x05;		// Open the guild war character selection window
+const BYTE GC_SELECTWARPOS		= 0x06;		// Open the battle location window
+const BYTE GC_BESTPLAYER		= 0x07;		// BEST Player info
+const BYTE GC_ISREQUEST			= 0x08;		// Is applying?
+const BYTE GC_USERSTATE			= 0x10;		// User state
+const BYTE GC_WARPLAYERLIST		= 0x11;		// War user info
+const BYTE GC_GUILDSTATUS		= 0x20;		// Own guild status
+const BYTE GC_GUILDPRECEDENCE	= 0x21;		// Guild ranking
+const BYTE GC_PLAYERPRECEDENCE	= 0x22;		// Personal ranking
+const BYTE GC_GCSTATE			= 0x30;		// Battle status
+const BYTE GC_NEXTTIMESTATE		= 0x31;		// Pass the next time and state during the battle
+const BYTE GC_ENTERTIME			= 0x32;		// Time when entry is allowed during the battle
+const BYTE GC_DIAGMESSAGE		= 0x33;		// Dialog message
+const BYTE GC_TELE				= 0x34;		// Teleport
+const BYTE GC_LOG				= 0x35;		// Battle log ( shown when the battle ends~ )
+const BYTE GC_LOG_REALTIME		= 0x36;		// Battle log ( shown in the chat window in real time~ )
+const BYTE GC_GETPENYAGUILD		= 0x40;		// Guild application fee and reward
+const BYTE GC_GETPENYAPLAYER	= 0x41;		// Best player reward
+const BYTE GC_PLAYERPOINT		= 0x42;		// Guild war player points
 
-const BYTE SOMMON_FRIEND			= 0x00;		// 친구 소환
-const BYTE SOMMON_FRIEND_CONFIRM	= 0x01;		// 친구 소환 확인
-const BYTE SOMMON_PARTY_CONFIRM		= 0x10;		// 파티 소환
+const BYTE SOMMON_FRIEND			= 0x00;		// Friend summon
+const BYTE SOMMON_FRIEND_CONFIRM	= 0x01;		// Friend summon confirmation
+const BYTE SOMMON_PARTY_CONFIRM		= 0x10;		// Party summon
 
-const BYTE LOG_SKILLPOINT_GET_QUEST		= 0x00;		// 스킬포인트 얻기 - 퀘스트
-const BYTE LOG_SKILLPOINT_GET_HUNT		= 0x01;		// 스킬포인트 얻기 - 몬스터
-const BYTE LOG_SKILLPOINT_GET_REWARD	= 0x02;		// 스킬포인트 얻기 - 스킬포인트 맥스 제한 풀리면서 보상
-const BYTE LOG_SKILLPOINT_USE			= 0x10;		// 스킬포인트 쓰기 - 스킬레벨업
+const BYTE LOG_SKILLPOINT_GET_QUEST		= 0x00;		// Get skill points - quest
+const BYTE LOG_SKILLPOINT_GET_HUNT		= 0x01;		// Get skill points - monster
+const BYTE LOG_SKILLPOINT_GET_REWARD	= 0x02;		// Get skill points - reward when the skill point max limit is lifted
+const BYTE LOG_SKILLPOINT_USE			= 0x10;		// Spend skill points - skill level up
 
-const BYTE PK_PINK					= 0x00;		// 핑크상태 전송
-const BYTE PK_PROPENSITY			= 0x01;		// 카오성향 전송
-const BYTE PK_PKVALUE				= 0x02;		// 카오수치 전송
+const BYTE PK_PINK					= 0x00;		// Send pink state
+const BYTE PK_PROPENSITY			= 0x01;		// Send chaotic disposition
+const BYTE PK_PKVALUE				= 0x02;		// Send chaotic value
 
-//const BYTE ANGEL_WNDCREATE			= 0x00;		// 엔젤창
-const BYTE ANGEL_INFO				= 0x01;		// 엔젤 정보 주기(경험치, 레벨)
+//const BYTE ANGEL_WNDCREATE			= 0x00;		// Angel window
+const BYTE ANGEL_INFO				= 0x01;		// Give Angel info (experience, level)
 
 const BYTE TEXT_GENERAL				= 0x01;		// OnText
 const BYTE TEXT_DIAG				= 0x02;		// OnDiagText
 
-const BYTE MINIGAME_KAWIBAWIBO_RESUTLT		= 0x01;		// 가위바위보 결과값
-const BYTE MINIGAME_REASSEMBLE_RESULT		= 0x02;		// 퍼즐 결과
-const BYTE MINIGAME_REASSEMBLE_OPENWND		= 0x03;		// 퍼즐창 열때 카드아이템 값들을 얻기위해...
-const BYTE MINIGAME_ALPHABET_OPENWND		= 0x04;		// 알파벳 창 열때 공개 글자와 위치
-const BYTE MINIGAME_ALPHABET_RESULT			= 0x05;		// 알파벳 맞추기 결과
-const BYTE MINIGAME_FIVESYSTEM_OPENWND		= 0x06;		// 오곱 창 열때 최소, 최대, 배수
-const BYTE MINIGAME_FIVESYSTEM_RESULT		= 0x07;		// 오곱 결과
+const BYTE MINIGAME_KAWIBAWIBO_RESUTLT		= 0x01;		// Rock-paper-scissors result value
+const BYTE MINIGAME_REASSEMBLE_RESULT		= 0x02;		// Puzzle result
+const BYTE MINIGAME_REASSEMBLE_OPENWND		= 0x03;		// To get the card item values when opening the puzzle window...
+const BYTE MINIGAME_ALPHABET_OPENWND		= 0x04;		// Revealed letters and positions when opening the alphabet window
+const BYTE MINIGAME_ALPHABET_RESULT			= 0x05;		// Alphabet guessing result
+const BYTE MINIGAME_FIVESYSTEM_OPENWND		= 0x06;		// Minimum, maximum, multiplier when opening the Five Bet window
+const BYTE MINIGAME_FIVESYSTEM_RESULT		= 0x07;		// Five Bet result
 
 
-const BYTE ULTIMATE_MAKEITEM				= 0x01;		// 빛나는 오리칼쿰 생성
-const BYTE ULTIMATE_TRANSWEAPON				= 0x02;		// 무기 변환(일반->유니크, 유니크->얼터멋)
-const BYTE ULTIMATE_MAKEGEM					= 0x03;		// 보석 생성(아이템 쪼개기)
-const BYTE ULTIMATE_SETGEM					= 0x04;		// 보석 합성
-const BYTE ULTIMATE_REMOVEGEM				= 0x05;		// 보석 제거
-const BYTE ULTIMATE_ENCHANTWEAPON			= 0x06;		// 얼터멋 웨폰 제련
+const BYTE ULTIMATE_MAKEITEM				= 0x01;		// Create Shining Orichalcum
+const BYTE ULTIMATE_TRANSWEAPON				= 0x02;		// Weapon conversion (normal->unique, unique->ultimate)
+const BYTE ULTIMATE_MAKEGEM					= 0x03;		// Gem creation (item splitting)
+const BYTE ULTIMATE_SETGEM					= 0x04;		// Gem synthesis
+const BYTE ULTIMATE_REMOVEGEM				= 0x05;		// Gem removal
+const BYTE ULTIMATE_ENCHANTWEAPON			= 0x06;		// Ultimate weapon refine
 
-const BYTE LEGENDSKILL_RESULT					= 0x01;		// legend 스킬 결과
+const BYTE LEGENDSKILL_RESULT					= 0x01;		// legend skill result
 
-const BYTE GI_LOG_VIEW_ITEM_ADD					= 0x01;		// 길드창고 아이템추가 로그
-const BYTE GI_LOG_VIEW_ITEM_REMOVE					= 0x02;		// 길드창고 아이템제거 로그
-const BYTE GI_LOG_VIEW_MONEY_ADD					= 0x03;		// 길드창고 돈추가 로그
-const BYTE GI_LOG_VIEW_MONEY_REMOVE					= 0x04;		// 길드창고 돈추가 로그
+const BYTE GI_LOG_VIEW_ITEM_ADD					= 0x01;		// Guild bank item add log
+const BYTE GI_LOG_VIEW_ITEM_REMOVE					= 0x02;		// Guild bank item remove log
+const BYTE GI_LOG_VIEW_MONEY_ADD					= 0x03;		// Guild bank money add log
+const BYTE GI_LOG_VIEW_MONEY_REMOVE					= 0x04;		// Guild bank money add log
 
 const BYTE SECRETROOM_GUILDLIST		= 0x01;
 const BYTE SECRETROOM_KILLCOUNT		= 0x02;

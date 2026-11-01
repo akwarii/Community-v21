@@ -7,18 +7,18 @@
 #include <boost/noncopyable.hpp>
 
 //neodeath comment:
-// const_iterator 만들어야함.
-// 단점 : 한 컨테이너에 동일한 객체를 한 객체만 담을 수 있다.
-//		: static_cast의 남용 ( 기준 노드[m_stHeadNode]가 FLNode Type이여서 발생 )
-// 장점 : O(1)의 복잡도로 Pop 가능.
+// const_iterator needs to be made.
+// Drawback: a container can hold only one instance of the same object.
+//		: Overuse of static_cast ( occurs because the base node [m_stHeadNode] is of FLNode type )
+// Advantage: Pop is possible with O(1) complexity.
 
 template < class _Type >
-class FLRing : boost::noncopyable			//컨테이너 복사 방지
+class FLRing : boost::noncopyable			//Prevent container copy
 {
 	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Type >::value == false ) );
 
 public:
-	struct FLNode : boost::noncopyable		//삽입된 노드의 복사 방지
+	struct FLNode : boost::noncopyable		//Prevent copy of inserted nodes
 	{
 		//BOOST_STATIC_ASSERT( ( boost::is_base_and_derived< FLRing< _Type >::FLNode, _Type >::value == true ) );
 		friend				FLRing< _Type >;
@@ -74,7 +74,7 @@ public:
 
 		// return node pointer
 		FLNode * _MyNode() const							{		return m_pNode;						}
-		// return node pointer	//@ 보완 해야함 : m_stHeadNode( == End() )로 호출했을 경우 낭패 
+		// return node pointer	//@ Needs improvement: trouble if called with m_stHeadNode( == End() )
 		_Type * _MyType() const								{		return static_cast< _Type * >( m_pNode );		}
 
 	private:

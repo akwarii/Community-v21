@@ -77,11 +77,11 @@ public:
 extern CCapTime g_CapTime;
 extern CCaption g_Caption1;
 //////////////////////////////////////////////////////////////////////////////////////
-// 월드 
+// World 
 //
-#define NEXTSKILL_NONE				0xffffffff	// 다음스킬 사용하지 않음
-#define NEXTSKILL_ACTIONSLOT		0x7fffffff	// 다음스킬 액션슬롯으로 사용
-// 그외는 스킬인덱스.
+#define NEXTSKILL_NONE				0xffffffff	// Do not use next skill
+#define NEXTSKILL_ACTIONSLOT		0x7fffffff	// Use next skill as action slot
+// Otherwise, it is the skill index.
 
 typedef struct BUFFSKILL
 {
@@ -104,9 +104,9 @@ SET_NAVIGATOR;
 
 struct BUFFICON_INFO
 {
-	CPoint	pt;			// render위치 
-	int		nCount;		// 그려진 갯수 
-	int		nDelta;		// 이동할 좌표 
+	CPoint	pt;			// render position 
+	int		nCount;		// Number drawn 
+	int		nDelta;		// Coordinates to move to 
 };
 
 struct BUFFICONRECT_INFO
@@ -115,7 +115,7 @@ struct BUFFICONRECT_INFO
 	DWORD	dwID;
 };
 
-// 버튼형식의 도움말( 클릭시 지정된 창 실행 )
+// Button-style help ( opens the designated window on click )
 #define MAX_ADVBUTTON	10
 
 typedef struct BUTTON_INFO
@@ -173,7 +173,7 @@ typedef struct __PGUEST_TIME_TEXT
 	DWORD dwQuestTime;
 } __PGUEST_TIME_TEXT;
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 typedef struct __SRGUILDINFO
 {
 	DWORD dwGuildId;
@@ -226,22 +226,22 @@ public:
 	BOOL	m_bCtrlPushed;
 	BOOL	m_bRenderFPS;
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
-	BOOL	m_bShiftPushed; //다이스 옮길 때 한번에 넣기.
-	BOOL	m_bAngelFinish; //Angel 경험치 완료 유무.
+	//sun: 8th Angel summon Neuz, World, Trans
+	BOOL	m_bShiftPushed; //Put in all at once when moving dice.
+	BOOL	m_bAngelFinish; //Whether Angel experience is complete.
 
-	BOOL	m_bTabPushed;	// tab키 down일때 TRUE(alt+tab문제로 타겟팅을 키업에서 키다운으로 변경)
+	BOOL	m_bTabPushed;	// TRUE on tab key down (targeting changed from key up to key down due to the alt+tab issue)
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	CObj*	m_pNextTargetObj;
 	CObj*	m_pRenderTargetObj;
 
 	DWORD m_dwIdBgmMusic;
 
-	CTexturePack m_texTarget;		// 지상에서의 4귀퉁이 타겟그림		//sun!
-	CTexturePack m_texTargetFly;	// 비행중에서의 4귀퉁이 타겟그림.
-	CTexturePack m_texTargetArrow;	// 타겟이 화면을 벗어났을때 화살표방향표시.
-	CTexturePack m_texGauFlight;	// 비행 게이지 인터페이스.
+	CTexturePack m_texTarget;		// Ground 4-corner target graphic		//sun!
+	CTexturePack m_texTargetFly;	// 4-corner target graphic while flying.
+	CTexturePack m_texTargetArrow;	// Arrow direction indicator when the target leaves the screen.
+	CTexturePack m_texGauFlight;	// Flight gauge interface.
 
 	BOOL s_bUped, s_bDowned, s_bLefted, s_bRighted;
 	BOOL s_bCombatKeyed, s_bFlyKeyed, s_bAccKeyed, s_bSitKeyed;
@@ -252,7 +252,7 @@ public:
 	CTimer m_timerLButtonDown;
 	CTimer m_timerRButtonDown;
 	//CTimer m_timerSpell;
-	DWORD  m_dwPowerTick;				// 마우스를 누른 상태로 힘을 모아 공격하는 패턴에 사용하는 시작시각 
+	DWORD  m_dwPowerTick;				// Start time used for the pattern of holding the mouse button to charge an attack 
 	CTimer m_timerAutoRun;
 	CTimer m_timerAutoRunPush;
 	CTimer m_timerAutoRunBlock;
@@ -278,7 +278,7 @@ public:
 	LPDIRECT3DVERTEXBUFFER9 m_pVBGauge;
 
 	//CWndTradeGold* m_pWndTradeGold;
-	int		m_nMouseMode;		// 비행중일때. 0:우버튼+드래그 빗자루회전   1:걍드래그 빗자루회전.
+	int		m_nMouseMode;		// While flying. 0: right button + drag rotates the broom   1: plain drag rotates the broom.
 	
 	int		ControlPlayer( DWORD dwMessage, CPoint point );
 	int		ControlGround( DWORD dwMessage, CPoint point );
@@ -286,9 +286,9 @@ public:
 	int		ControlShip( DWORD dwMessage, CPoint point );
 	
 	//CTexture m_texTargetGauge;
-	CModelObject m_meshArrow; // 타겟의 방향을 알려주는 화살표 오브젝트이다.
+	CModelObject m_meshArrow; // Arrow object that indicates the direction of the target.
 	
-	CModelObject	m_meshArrowWanted; // 타겟의 방향을 알려주는 화살표 오브젝트이다.
+	CModelObject	m_meshArrowWanted; // Arrow object that indicates the direction of the target.
 	BOOL			m_bRenderArrowWanted;
 	DWORD			m_dwRenderArrowTime;
 	D3DXVECTOR3		m_v3Dest;
@@ -302,7 +302,7 @@ public:
 	
 	CDWordArray		m_aFlyTarget;
 
-	DWORD	m_dwNextSkill;		// 치고있는중에 스킬치기 예약.
+	DWORD	m_dwNextSkill;		// Reserve a skill while attacking.
 	std::vector <BUFFICONRECT_INFO> m_rcCheck;
 
 	CTexture		m_TexGuildWinner;
@@ -315,7 +315,7 @@ public:
 	std::vector  < __GUILDRATE >		m_vecGuildCombat_GuildStatus;
 	std::map< u_long, std::vector<__GCWARSTATE> >  m_mapGC_GuildStatus;	
 
-	CWndBase* m_pWndBuffStatus;		// sun 8차 버프창 관련 적용
+	CWndBase* m_pWndBuffStatus;		// sun 8th buff window related application
 
 public:
 	void InitEyeFlash();
@@ -344,7 +344,7 @@ public:
 	SET_NAVIGATOR	m_stnv;
 	CTexturePack	m_texAttrIcon;
 
-	CTexturePack	m_texPlayerDataIcon;		//sun: 11, 메신저창 개선
+	CTexturePack	m_texPlayerDataIcon;		//sun: 11, Messenger window improvements
 
 	CTexture			m_pTextureLogo[CUSTOM_LOGO_MAX];
 	DWORD				m_dwOneSecCount;
@@ -357,7 +357,7 @@ public:
 
 	void UseSkill();
 	DWORD m_dwDropTime;
-	CTexturePack m_texFontDigital;	// 디지탈 모양의 폰트(비행속도에 사용)
+	CTexturePack m_texFontDigital;	// Digital-style font (used for flight speed)
 	
 	static D3DXVECTOR3 m_vTerrainPoint;
 	
@@ -376,7 +376,7 @@ public:
 
 	int		GetGMLogoIndex();
 
-	float	m_fRollAng;		// 롤링 앵글.
+	float	m_fRollAng;		// Rolling angle.
 
 	int		n_nMoverSelectCount;
 	DWORD	m_dwGuildCombatTime;
@@ -402,7 +402,7 @@ public:
 	{
 		m_nMouseMode = nMode;
 		if( nMode == 0 )
-			ClipCursor( NULL ); // 커서가 다시 윈도우를 벗어나게 한다.
+			ClipCursor( NULL ); // Make the cursor leave the window again.
 	}
 	int	GetMouseMode( void ) { return m_nMouseMode; }
 
@@ -412,7 +412,7 @@ public:
 	CObj* SelectObj( POINT point );
 	CObj* HighlightObj( POINT point );
 
-	int		m_nSelect;		// 현재 선택된 타겟 인덱스.
+	int		m_nSelect;		// Currently selected target index.
 	void	ClearFlyTarget( void )
 	{
 		m_aFlyTarget.RemoveAll();
@@ -429,12 +429,12 @@ public:
 	CWndWorld();
 	virtual ~CWndWorld();
 	void RenderAltimeter();
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	void RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dwColor2 );
 	void SetNextTarget();
 
 	void RenderFocusArrow( CPoint pt );
-	void RenderGauFlight( C2DRender* p2DRender );		// 비행모드시 게이지 인터페이스 Draw
+	void RenderGauFlight( C2DRender* p2DRender );		// Draw gauge interface in fly mode
 
 	BOOL						m_bFirstFlying;
 	int                         m_nLimitBuffCount;
@@ -458,24 +458,24 @@ public:
 	void	RenderSMBuff( C2DRender *p2DRender, BUFFICON_INFO* pInfo, CPoint ptMouse );
 	void	RenderCasting(C2DRender *p2DRender);
 
-	void RenderEventIcon( C2DRender* p2DRender, BUFFICON_INFO* pInfo, CPoint ptMouse );	//sun: 12, 군주
+	void RenderEventIcon( C2DRender* p2DRender, BUFFICON_INFO* pInfo, CPoint ptMouse );	//sun: 12, Lord
 
-	void PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit );	//sun: 9차 전승관련 Clienet
+	void PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit );	//sun: 9th Succession system related Client
 	void PutRemainPKPenaltyCount( PT_ITEM_SPEC pItemProp, IBuff* pBuff, CEditString* pEdit );
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 	void DrawGuildCombat1to1Info(C2DRender *p2DRender);
 	void DrawGuildCombat1to1PlayerInfo(C2DRender *p2DRender);
 	void DrawGuildCombat1ot1GuildInfo(C2DRender *p2DRender);
 	BOOL m_bGuildCombat1to1Wait;
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 	char m_szSecretRoomStr[256];
 	std::vector<__SRGUILDINFO> m_vecGuildList;
 	__KILLCOUNTCIPHERS m_stKillCountCiphers[MAX_KILLCOUNT_CIPHERS];
 	BOOL m_bFlashBackground;
 
-	//gmpbigsun(20110217): 텍스쳐 효과
+	//gmpbigsun(20110217): Texture effect
 	void RenderEffect_StageStart( C2DRender* p2DRender );
 	float m_fEffectTime_StateStart;
 	CTexture* m_pTextureStageStart;
@@ -533,7 +533,7 @@ private:
 	int		GetGaugePower( int* pnValue );
 
 	void	ShowCCtrlMenu( CCtrl* pCCtrl );		
-	BOOL MenuException( CPoint point );	// 메뉴를 띄우기 전에 처리해 줘야 할 예외 사항들
+	BOOL MenuException( CPoint point );	// Exceptions that must be handled before showing the menu
 
 	bool	CheckOpenedUI( UINT nUIID );
 	void	CloseUIWhenCharacterMove( void );

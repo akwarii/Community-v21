@@ -61,7 +61,7 @@ BOOL FLSpec::Load_CooperativeContributions()
 
 void FLSpec::TrySend_CooperativeContributions( const DPID dpid )
 {
-	//OnBaseGameSettingReq 시점에서
+	//At the time of OnBaseGameSettingReq
 	if( _GetContentState( CT_DONATION ) != CS_VER1 )
 		return;
 

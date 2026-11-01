@@ -30,20 +30,20 @@ extern CDamageNumMng g_DamageNumMng;
 #define	AF_MAGIC			(DWORD)0x00000008
 #define AF_MELEESKILL		(DWORD)0x00000010
 #define AF_MAGICSKILL		(DWORD)0x00000020
-#define AF_CRITICAL1		(DWORD)0x00000040	// 2.3배 크리티컬
-#define AF_CRITICAL2		(DWORD)0x00000080	// 2.6배 크리티컬
-#define AF_CRITICAL			(DWORD)0x000000c0	// 위에 두개 합한거.
-#define AF_PUSH				(DWORD)0x00000100	// 맞으면 밀림.
-#define AF_PARRY			(DWORD)0x00000200	// 회피...
-#define AF_RESIST			(DWORD)0x00000400	// 회피...
-#define AF_STUN				(DWORD)0x00000800	// 스턴 - 기절
-#define AF_BLOCKING			(DWORD)0x00001000	// 블록킹 
-#define AF_FORCE			(DWORD)0x00002000	// 계산된 데미지를 줄 경우 사용 (예: 반사데미지, 사이킥 월) 
-#define AF_RANGE			(DWORD)0x00004000	// 장거리 공격 데미지 
-#define AF_MONSTER_SP_CLIENT (DWORD)0x00008000	// gmpbigsun: 몬스터 스페셜공격처리용 클라전용!! 서버는 AF_GENERIC으로 처리함 CMover::OnAttackSP()
-#define AF_FLYING			(DWORD)0x10000000	// 강공격으로 날아감.
+#define AF_CRITICAL1		(DWORD)0x00000040	// 2.3x critical
+#define AF_CRITICAL2		(DWORD)0x00000080	// 2.6x critical
+#define AF_CRITICAL			(DWORD)0x000000c0	// The sum of the above two.
+#define AF_PUSH				(DWORD)0x00000100	// Pushed back when hit.
+#define AF_PARRY			(DWORD)0x00000200	// Evade...
+#define AF_RESIST			(DWORD)0x00000400	// Evade...
+#define AF_STUN				(DWORD)0x00000800	// Stun - faint
+#define AF_BLOCKING			(DWORD)0x00001000	// Blocking
+#define AF_FORCE			(DWORD)0x00002000	// Used when giving calculated damage (e.g. reflect damage, Psychic Wall)
+#define AF_RANGE			(DWORD)0x00004000	// Long-range attack damage
+#define AF_MONSTER_SP_CLIENT (DWORD)0x00008000	// gmpbigsun: for monster special attack processing, client only!! The server handles it with AF_GENERIC CMover::OnAttackSP()
+#define AF_FLYING			(DWORD)0x10000000	// Sent flying by a strong attack.
 
-// 스킬류인가?
+// Is it a skill type?
 inline BOOL IsSkillAttack( DWORD dwAtkFlags )
 {
 	return (dwAtkFlags & (AF_MELEESKILL|AF_MAGICSKILL) );
@@ -71,23 +71,23 @@ public:
 
 public:
 	int				m_nCount;
-	int				m_bGround;		// 바닥에 닿아있다.
-	float			m_fSpeed;		// 뛰기 스피드
+	int				m_bGround;		// Touching the ground.
+	float			m_fSpeed;		// Running speed
 
-	float			m_fAccPower;	// 오브젝트에 가해지는 힘
+	float			m_fAccPower;	// Force applied to the object
 	D3DXVECTOR3		m_vDelta;
-	D3DXVECTOR3		m_vDeltaE;		// 외부에서 가해지는 힘 m_vDelta와 같이 쓰는게 정석이지만 우리시스템은 걸을때 마찰력이라는 개념이 없어서 따로 준비했다.
-	D3DXVECTOR3		m_vDeltaAccu;	// delta값 누적
-	D3DXVECTOR3		m_vPosLast;		// 이번 좌표값
-	float			m_fCurrentHeight;	// 현재 서있는곳의 Height좌표
+	D3DXVECTOR3		m_vDeltaE;		// It is standard to use it together with m_vDelta as an external force, but our system has no concept of friction when walking, so it was prepared separately.
+	D3DXVECTOR3		m_vDeltaAccu;	// Accumulated delta value
+	D3DXVECTOR3		m_vPosLast;		// This time's coordinate value
+	float			m_fCurrentHeight;	// Height coordinate of where currently standing
 	FLOAT			m_fTurnAngle;
-	DWORD			m_idTarget;		// 타겟의 아이디(다용도 타겟)
+	DWORD			m_idTarget;		// Target ID (multipurpose target)
 	int				m_nMotionEx;		
 	float			m_fDistance;
-	int				m_nShootCnt;	// 발사체 개수.  ??프레임에 한번씩 발사된다.
+	int				m_nShootCnt;	// Number of projectiles.  Fired once every ?? frames.
 	int				m_nMotionHitCount;	
 #ifdef __CLIENT
-	DWORD			m_dwCtrlMsg;	// 컨트롤 메시지
+	DWORD			m_dwCtrlMsg;	// Control message
 #endif
 #ifdef __WORLDSERVER
 	int				m_nDeadCnt;		
@@ -97,15 +97,15 @@ private:
 	OBJID			m_objidHit;
 	int				m_nCastingTime;
 
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession System	Neuz, World, Trans
 	DWORD			m_dwCastingEndTick;
 	int				m_nCastingSKillID;
 	int				m_nCastingTick;
 
-	int				m_bMove;		// 이번턴에 움직인적 있는가?
+	int				m_bMove;		// Has it moved this turn?
 
 #ifdef __CLIENT
-	CTailEffectBelt*	m_pTail;		// 보드탔을때 꼬랑지 이펙트
+	CTailEffectBelt*	m_pTail;		// Tail effect when riding a board
 #endif
 
 public:
@@ -113,28 +113,28 @@ public:
 	virtual	void	ProcessState( DWORD dwState, float fSpeed );	
 
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession System	Neuz, World, Trans
 	int				GetCastingSKillID() { return m_nCastingSKillID;}
 	DWORD			GetCastingEndTick() { return m_dwCastingEndTick;}
 	void			SetCastingEndTick(DWORD dwCastingEnd) { m_dwCastingEndTick = dwCastingEnd;}
 	int				GetCastingTick() { return m_nCastingTick;}
 
 	void			DoDamageFly( float fAngleXZ, float fAngleY, float fPower );		
-	void			SetExternalForce( const D3DXVECTOR3 &vForce ) { m_vDeltaE = vForce; }		// 외부에서 가해지는 힘.
+	void			SetExternalForce( const D3DXVECTOR3 &vForce ) { m_vDeltaE = vForce; }		// Force applied from outside.
 	int				MakeParamDamage( int nMagicPower, int nSkill, int nDmgCnt = 0 );
 	int				SendDamage( DWORD dwAtkFlags, OBJID idSender, int nParam = 0, BOOL bTarget = TRUE, int nReflect = 0 )	{	return SendActMsg( OBJMSG_DAMAGE, dwAtkFlags, idSender, nParam, bTarget, nReflect );	}
-	int				SendDamageForce( DWORD dwAtkFlags, OBJID idSender, int nParam = 0, BOOL bTarget = TRUE );// { return SendActMsg( OBJMSG_DAMAGE_FORCE, dwAtkFlags, idSender, nParam, bTarget ); }	// 강공격
+	int				SendDamageForce( DWORD dwAtkFlags, OBJID idSender, int nParam = 0, BOOL bTarget = TRUE );// { return SendActMsg( OBJMSG_DAMAGE_FORCE, dwAtkFlags, idSender, nParam, bTarget ); }	// Strong attack
 
-	// 언더라인(_) 붙은함수는 XuZhu이외엔 직접 Call하지 말것
+	// Functions with an underscore (_) must not be called directly by anyone except XuZhu
 	DWORD			_ProcessMsgDmg( DWORD dwMsg, CMover* pSender, DWORD dwAtkFlags, int nParam = 0, BOOL bTarget = TRUE, int nReflect = 0 );
-	void			ProcessStateAttackMelee( DWORD dwState, int nParam = 0 );	// 공격부분은 코드가 길어서 따로 빼냄
+	void			ProcessStateAttackMelee( DWORD dwState, int nParam = 0 );	// The attack part is long, so it was split out separately
 	void			ProcessStateAttackMeleeFly( DWORD dwState, int nParam = 0 );
 
 	void			ProcessStateAttackSP( DWORD dwState, int nParam = 0 );
-	void			ProcessStateAttackMagic( DWORD dwState, int nParam = 0 );		// 완드공격
-	void			ProcessStateAttackRange( DWORD dwState, int nParam = 0 );		// 레인지공격
-	void			ProcessStateMeleeSkill( DWORD dwState, int nParam );	// 스킬동작 처리
-	void			ProcessStateMagicSkill( DWORD dwState, int nParam );	// 마법스킬동작 처리
+	void			ProcessStateAttackMagic( DWORD dwState, int nParam = 0 );		// Wand attack
+	void			ProcessStateAttackRange( DWORD dwState, int nParam = 0 );		// Range attack
+	void			ProcessStateMeleeSkill( DWORD dwState, int nParam );	// Skill motion processing
+	void			ProcessStateMagicSkill( DWORD dwState, int nParam );	// Magic skill motion processing
 	void			ProcessStateMagicCasting( DWORD dwState, int nParam );
 	void			ProcessPreAction();
 	int				ProcessAction( const D3DXVECTOR3 *vPos );

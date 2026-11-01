@@ -3,10 +3,10 @@
 #include "WndVendorBuy.h"
 
 /*
-  WndId : APP_VENDOR_BUY - 구입 확인
-  CtrlId : WIDC_EDIT1 - 개수 입력 창
-  CtrlId : WIDC_STATIC4 - 사는 가격
-  CtrlId : WIDC_STATIC6 - 단가
+  WndId : APP_VENDOR_BUY - Purchase confirmation
+  CtrlId : WIDC_EDIT1 - Quantity input window
+  CtrlId : WIDC_STATIC4 - Purchase price
+  CtrlId : WIDC_STATIC6 - Unit price
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 */
@@ -186,7 +186,7 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_BUYNUM );
 		CWndVendor* pWndVendor	= (CWndVendor*)GetParentWnd();
 		int nNum	= atoi( pWndStatic->GetTitle() );
-		if( nNum < 1 )	return TRUE;	// 개수가 너무 작습니다.
+		if( nNum < 1 )	return TRUE;	// The quantity is too small.
 //sun: 8, // __S8_VENDOR_REVISION
 		int nBufNum = nNum;
 		if( nNum > m_pItemBase->GetExtra() )

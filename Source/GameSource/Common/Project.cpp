@@ -6,13 +6,13 @@
 #include "spevent.h"
 #include <common/FLStdFile.h>
 #include "couple.h"
-#include "pet.h"			//sun: 9, 9-10차 펫
-#include "collecting.h"		//sun: 11, 채집 시스템
-#include "SecretRoom.h"		//sun: 12, 비밀의 방
-#include "Tax.h"			//sun: 12, 세금
+#include "pet.h"			//sun: 9, 9th-10th pets
+#include "collecting.h"		//sun: 11, collecting system
+#include "SecretRoom.h"		//sun: 12, secret room
+#include "Tax.h"			//sun: 12, tax
 #include "CreateMonster.h"	//sun: 12, // __NEW_ITEMCREATEMON_SERVER
 #include "langman.h"
-#include "honor.h"			//sun: 13, 달인
+#include "honor.h"			//sun: 13, Master
 
 #include "../Common/SeasonEffect.h"
 
@@ -44,7 +44,7 @@
 #include "MsgHdr.h"
 #include "partyquest.h"
 #include "../WorldServer/slord.h"
-#include "RainbowRace.h"	//sun: 13, 레인보우 레이스
+#include "RainbowRace.h"	//sun: 13, Rainbow Race
 #include "Quiz.h"
 #include "../WorldServer/CampusHelper.h"
 #include "GuildHouse.h"
@@ -63,16 +63,16 @@
 
 extern	CWorldMng	g_WorldMng;
 
-FLOAT	CProject::m_fItemDropRate = 1.0f;		// 몬스터 아이템 드롭률
-FLOAT	CProject::m_fGoldDropRate = 1.0f;		// 몬스터 페냐 드롭률
-FLOAT	CProject::m_fMonsterExpRate = 1.0f;		// 몬스터 경험치룰
-FLOAT	CProject::m_fMonsterHitRate = 1.0f;		// 몬스터 공격률
-FLOAT	CProject::m_fShopCost = 1.0f;			// 상점가격
+FLOAT	CProject::m_fItemDropRate = 1.0f;		// monster item drop rate
+FLOAT	CProject::m_fGoldDropRate = 1.0f;		// monster Penya drop rate
+FLOAT	CProject::m_fMonsterExpRate = 1.0f;		// monster experience rate
+FLOAT	CProject::m_fMonsterHitRate = 1.0f;		// monster attack rate
+FLOAT	CProject::m_fShopCost = 1.0f;			// shop price
 FLOAT	CProject::m_fSkillExpRate = 1.0f;		
-DWORD	CProject::m_dwVagSP = 1;				// 방랑자 스킬의 레벨업때 필요한 SP포인트
-DWORD	CProject::m_dwExpertSP = 2;				// 1차직업 스킬의 레벨업때 필요한 SP포인트
-DWORD	CProject::m_dwProSP = 3;				// 2차직업 스킬의 레벨업때 필요한 SP포인트
-DWORD	CProject::m_dwLegendSP = 4;				// 3차직업 스킬의 레벨업때 필요한 SP포인트
+DWORD	CProject::m_dwVagSP = 1;				// SP points needed to level up Vagrant skills
+DWORD	CProject::m_dwExpertSP = 2;				// SP points needed to level up 1st-job skills
+DWORD	CProject::m_dwProSP = 3;				// SP points needed to level up 2nd-job skills
+DWORD	CProject::m_dwLegendSP = 4;				// SP points needed to level up 3rd-job skills
 
 
 QuestGoalData::QuestGoalData( void ) : 
@@ -91,7 +91,7 @@ m_dwGoalTextID( 0 )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자  
+// constructor  
 //---------------------------------------------------------------------------------------------
 tagCHARACTER::tagCHARACTER()
 :	m_strName( _T("") )
@@ -124,7 +124,7 @@ tagCHARACTER::tagCHARACTER()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화  
+// initialization  
 //---------------------------------------------------------------------------------------------
 void CHARACTER::Clear()
 {
@@ -217,7 +217,7 @@ DROPITEM* CDropItemGenerator::GetAt( int nIndex, BOOL /*bUniqueMode*/, float fPr
 		{
 		dwRand /= 2;
 		}
-		// 레벨(유니크)이 있나 검사
+		// check whether there is a level (unique)
 		if( lpDropItem->dwLevel != 0 )
 		{
 		PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpDropItem->dwIndex );
@@ -273,7 +273,7 @@ LPDROPKIND CDropKindGenerator::GetAt( int nIndex )
 
 CProject::CProject()
 #ifdef __WORLDSERVER
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvement
 :
 m_nMaxSequence( 0 )
 #endif	// __WORLDSERVER
@@ -342,7 +342,7 @@ CProject::~CProject()
 				SAFE_DELETE_CONST( (LPVENDOR_ITEM)lpCharacter->m_venderItemAry[ j ].GetAt(i) );
 		}
 
-		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		//sun: 11, using shops with chips (guild war related)
 		for( j = 0; j < MAX_VENDOR_INVENTORY_TAB; j++ )
 		{
 			for( i = 0; i < lpCharacter->m_venderItemAry2[ j ].GetSize(); i++)
@@ -408,7 +408,7 @@ void CProject::LoadSkill()
 {
 	LoadPropSkill( "propSkill.txt", &m_aPropSkill );
 	ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
-	// 각각의 스킬을 정렬해서 배열에 담자 
+	// sort each skill and put them in the array 
 	for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
 	{
 		SkillProp* pSkillProp = m_aPropSkill.GetAt( i );
@@ -423,7 +423,7 @@ void CProject::LoadSkill()
 		}
 	}
 
-	// 소트하기 
+	// sorting 
 	for( int i = 0; i < MAX_JOB; i++ )
 	{
 		SkillProp** apJobSkill = m_aJobSkill[ i ];
@@ -436,7 +436,7 @@ BOOL CProject::LoadMiniGame()
 {
 	if( m_MiniGame.Load_Alphabet() == FALSE )
 	{
-		// 메세지 처리
+		// message handling
 	}
 
 	if( m_MiniGame.Load_KawiBawiBo() == FALSE )
@@ -458,7 +458,7 @@ BOOL CProject::LoadMiniGame()
 
 }
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9th,10th refine __ULTIMATE
 BOOL CProject::LoadUltimateWeapon()
 {
 #ifdef __WORLDSERVER
@@ -491,7 +491,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif
 
 #if defined __WORLDSERVER && defined __ENCHANT_BARUNA16
-	CItemUpgrade::GetInstance();		//preloading 미리 읽어 data 검증.
+	CItemUpgrade::GetInstance();		//preloading: read ahead to validate data.
 #endif //__ENCHANT_BARUNA16
 
 #if defined __WORLDSERVER && defined __AGGRO16
@@ -617,7 +617,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadJobItem( "jobItem.inc" );
 	LoadEtc( "etc.inc" );
 
-	//sun: 제련 이팩트 향상 버전
+	//sun: refine effect improvement version
 	LoadPropEnchant( "propEnchant.inc" );
 
 #ifdef __WORLDSERVER
@@ -651,7 +651,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __WORLDSERVER
 #endif	// __EVENT_0117
 
-#ifdef __CLIENT	// 클라이언트만 로드
+#ifdef __CLIENT	// load on client only
 	CEventGeneric::GetInstance()->LoadScript( "propEvent.inc" );
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
@@ -663,9 +663,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "pet.inc" );		//sun: 9, 9-10차 펫
+	CPetProperty::GetInstance()->LoadScript( "pet.inc" );		//sun: 9, 9th-10th pets
 
-	//sun: 11, 채집 시스템
+	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->LoadScript( "collecting.inc" );
 	CAccessoryProperty::GetInstance()->LoadScript( "accessory.inc" );
 
@@ -676,7 +676,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadMiniGame();
 #endif // __WORLDSERVER
 
-	LoadUltimateWeapon();		//sun: 9,10차 제련 __ULTIMATE
+	LoadUltimateWeapon();		//sun: 9th,10th refine __ULTIMATE
 
 	if( g_pExchangeEvent->LoadScript() == false )
 	{
@@ -687,7 +687,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	prj.m_EventLua.LoadScript();
 #endif // __WORLDSERVER
 
-	//sun: 11, 일대일 길드 대전
+	//sun: 11, one-on-one guild war
 #ifdef __WORLDSERVER
 	g_GuildCombat1to1Mng.LoadScript();
 #endif // __WORLDSERVER
@@ -701,7 +701,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __EVENT_MONSTER
 
 #ifdef __WORLDSERVER
-	CSecretRoomMng::GetInstance()->LoadScript();		//sun: 12, 비밀의 방
+	CSecretRoomMng::GetInstance()->LoadScript();		//sun: 12, secret room
 	CMonsterSkill::GetInstance()->LoadScript();			//sun: 12, // __MONSTER_SKILL
 	CCreateMonster::GetInstance()->LoadScript();		//sun: 12, // __NEW_ITEMCREATEMON_SERVER
 
@@ -724,7 +724,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	CPartsItem::GetInstance()->Init();
 #endif	// __PERF_0226
 
-	//sun: 12, 군주
+	//sun: 12, Lord
 #ifdef __WORLDSERVER
 	CSLord::Instance()->CreateColleagues();
 #else	// __WORLDSERVER
@@ -738,9 +738,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-	LoadGuideMaxSeq();	//sun: 12, 튜토리얼 개선
+	LoadGuideMaxSeq();	//sun: 12, tutorial improvement
 
-//	CRainbowRaceMng::GetInstance()->LoadScript();	//sun: 13, 레인보우 레이스
+//	CRainbowRaceMng::GetInstance()->LoadScript();	//sun: 13, Rainbow Race
 	CRainbowRaceMng::GetInstance()->Load();
 
 #endif	// __WORLDSERVER
@@ -750,14 +750,14 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	//	CCoupleTestCase ctc;
 	//	CTestCaseMgr::Instance()->Test();
 
-	//sun: 13, 커플 시스템
+	//sun: 13, couple system
 #ifdef __WORLDSERVER
 	CCoupleHelper::Instance()->Initialize( &g_dpDBClient, &g_DPSrvr );
 #else	// __WORLDSERVER
 	CCoupleHelper::Instance()->Initialize();
 #endif	// __WORLDSERVER
 
-	//sun: 13, 달인
+	//sun: 13, Master
 	CTitleManager::Instance()->LoadTitle("honorList.txt");
 
 #if defined( __CLIENT )
@@ -767,8 +767,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __IMPROVE_MAP_SYSTEM
 #ifdef __CLIENT
-//gmpbigsun( 20120703 ) : LoadMapInformationData가 불리면 캐릭터 모델에 이상현상이 발생한다. 최후 월드진입 직전에 로드
-//						  왜 그런지 나중에 찾아보자..
+//gmpbigsun( 20120703 ) : when LoadMapInformationData is called, an anomaly occurs on the character model. Load it right before the final world entry
+//						  let's find out why later..
 //	m_MapInformationManager.LoadMapInformationData();
 #endif // __CLIENT
 #endif // __IMPROVE_MAP_SYSTEM
@@ -994,7 +994,7 @@ BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
 
 BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 {
-	// 버전  모션 인덱스  요구Lv  요구경험치  표시단어 루트명 연결단어 
+	// version  motion index  required Lv  required exp  display word  root name  linked word 
 	CScript script;
 	if( script.Load( lpszFileName, FALSE ) == FALSE )
 		return FALSE;
@@ -1002,7 +1002,7 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 	ZeroMemory( &MotionProp, sizeof( MotionProp ) );
 
 
-	int nVer = script.GetNumber();  // version		061206 ma	8차에 들어갈 모션관리를 위해 버전 추가	propMotion.txt
+	int nVer = script.GetNumber();  // version		061206 ma	version added for managing motions to be included in the 8th	propMotion.txt
 
 	while( script.tok != FINISHED )
 	{
@@ -1041,7 +1041,7 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 }
 
 #ifdef __WORLDSERVER
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvement
 BOOL CProject::LoadGuideMaxSeq()
 {
 
@@ -1461,11 +1461,11 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 		ZeroMemory( propQuest.m_apQuestDialog, sizeof( propQuest.m_apQuestDialog ) );
 #endif
 
-		//sun: 9, 9-10차 펫
-		propQuest.m_nBeginCondPetLevel	= -1;	// PL_EGG가 0이므로 기본값은 -1
-		propQuest.m_nEndCondPetLevel	= -1;	// PL_EGG가 0이므로 기본값은 -1
+		//sun: 9, 9th-10th pets
+		propQuest.m_nBeginCondPetLevel	= -1;	// PL_EGG is 0, so the default value is -1
+		propQuest.m_nEndCondPetLevel	= -1;	// PL_EGG is 0, so the default value is -1
 
-		propQuest.m_nBeginCondTutorialState		= -1;		//sun: 12, 튜토리얼 개선
+		propQuest.m_nBeginCondTutorialState		= -1;		//sun: 12, tutorial improvement
 
 		script.GetToken();
 		int nBlock = 1;
@@ -1501,7 +1501,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 			{
 				script.GetToken(); // (
 				script.GetToken(); // key
-				//sun: 13, // chipi_090702 : 국가 코드 추가
+				//sun: 13, // chipi_090702 : added country code
 				char szKey[512] = {0,};
 				FLStrcpy( szKey, _countof( szKey ), script.token );
 				FLStrcpy( propQuest.m_szCharacterKey, _countof( propQuest.m_szCharacterKey ), script.token );	
@@ -1552,7 +1552,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				} while( *script.token != ')' && szLinkCharNum < 10 );
 			}
 			else
-				// 시작 - 조건 
+				// start - conditions 
 				if( script.Token == "SetBeginCondSex" )
 				{
 					script.GetToken(); // (
@@ -1639,7 +1639,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				else if( script.Token == "SetBeginCondPreviousQuest" )
 				{
 					script.GetToken(); // (
-					propQuest.m_nBeginCondPreviousQuestType = static_cast< char >( script.GetNumber() ); // 0 시작중, 1 이전 퀘스트 완료
+					propQuest.m_nBeginCondPreviousQuestType = static_cast< char >( script.GetNumber() ); // 0 in progress, 1 previous quest completed
 					script.GetToken(); // ,
 					int nCnt = 0;
 					do
@@ -1692,7 +1692,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 				//////////////////////////////////////////////////////////////////
-				// 시작 - 추가 및 변경 
+				// start - additions and changes 
 				//////////////////////////////////////////////////////////////////
 				else if( script.Token == "SetBeginSetDisguise" )
 				{
@@ -1718,7 +1718,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nBeginSetAddItemNum[nIdx] = script.GetNumber();
 				}
-				//sun: 9, 9-10차 펫
+				//sun: 9, 9th-10th pets
 				else if( script.Token == "SetBeginCondPetExp" )
 				{
 					script.GetToken();	// (
@@ -1730,7 +1730,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nBeginCondPetLevel	= script.GetNumber();
 				}
 
-				//sun: 12, 튜토리얼 개선
+				//sun: 12, tutorial improvement
 				else if( script.Token == "SetBeginCondTutorialState" )
 				{
 					script.GetToken();	// (
@@ -1751,7 +1751,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 #endif // __GUILD_HOUSE_MIDDLE
-				////////////////////////// 종료 - 조건 	
+				////////////////////////// end - conditions 	
 				else if( script.Token == "SetEndCondParty" ) 
 				{
 					script.GetToken(); // (
@@ -1806,7 +1806,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nEndCondLevelMax = static_cast< BYTE >( script.GetNumber() );
 				}
-				//sun: 10차 전승시스템	Neuz, World, Trans
+				//sun: 10th Succession system	Neuz, World, Trans
 				else if( script.Token == "SetEndCondExpPercent" )
 				{
 					script.GetToken(); // (
@@ -1885,7 +1885,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
 						script.GetToken(); // , or )
 						if( script.Token == "," )
-							aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_nOwnMonster = script.GetNumber();	// 아이템 소유 몬스터 Index
+							aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_nOwnMonster = script.GetNumber();	// item-owning monster Index
 					}
 
 					if( ++nEndCondItemNum >= MAX_QUESTCONDITEM )
@@ -1952,7 +1952,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				else if( script.Token == "SetBeginCondCharacter" )		//gmpbigsun(20110413) : added 
 				{
 					script.GetToken(); // (
-					script.GetToken(); // "key"	-> 안쓰임, 위에 SetCharacter에서 이미 저장함.
+					script.GetToken(); // "key"	-> unused, already saved in SetCharacter above.
 					script.GetToken(); // , or )
 					if( script.Token ==  "," )
 					{
@@ -1972,7 +1972,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				{
 					script.GetToken(); // (
 					script.GetToken(); // "key"
-					// 스트링이 없으면 szLinkChar에 세팅된 것으로 대체한다. 즉 자기 자신이다.
+					// if there is no string, substitute what is set in szLinkChar. i.e. itself.
 					if( strlen( script.token ) == 0 )
 						FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), szLinkChar[ 0 ] );
 					else
@@ -2052,7 +2052,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						propQuest.m_DialogCharacterGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
 					}
 				}
-				//sun: 9, 9-10차 펫
+				//sun: 9, 9th-10th pets
 				else if( script.Token == "SetEndCondPetLevel" )
 				{	// SetEndCondPetLevel( 0 );
 					script.GetToken();	// (
@@ -2097,7 +2097,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 #endif // __GUILD_HOUSE_MIDDLE
-				////////////////////////// 대화 - 보상 
+				////////////////////////// dialogue - reward 
 				else if( script.Token == "SetDlgRewardItem" )
 				{
 					script.GetToken(); // (
@@ -2122,7 +2122,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					int nType = script.GetNumber();
 					script.GetToken(); // ,
 					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_JOB )	// Job 검사인데 왜 MAX_QUESTCONDITEM 으로 검사를 했을까..
+					if( nType == 0 && nJobOrItem >= MAX_JOB )	// this is a Job check, so why was it checked with MAX_QUESTCONDITEM..
 					{
 						TCHAR szErrorMsg[128] = { 0, };
 						FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "[FileName:%s][Line:%d] Job Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
@@ -2148,7 +2148,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					aEndRewardItem[ nEndRewardItemNum ].m_nItemNum = script.GetNumber();
 					//sun: 13, __CHIPI_QUESTITEM_FLAG
 					script.GetToken();
-					if( script.Token == "," )	// , (귀속설정)
+					if( script.Token == "," )	// , (binding setting)
 						aEndRewardItem[ nEndRewardItemNum ].m_byFlag = static_cast<BYTE>( script.GetNumber() );
 
 					if( ++nEndRewardItemNum >= MAX_QUESTCONDITEM )
@@ -2165,7 +2165,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					int nType	= script.GetNumber();
 					script.GetToken();	// ,
 					int nJobOrItem	= script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_JOB )	// Job 검사인데 왜 MAX_QUESTCONDITEM 으로 검사를 했을까..
+					if( nType == 0 && nJobOrItem >= MAX_JOB )	// this is a Job check, so why was it checked with MAX_QUESTCONDITEM..
 					{
 						TCHAR szErrorMsg[128] = { 0, };
 						FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "%s(%d) Job Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
@@ -2192,7 +2192,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					aEndRewardItem[nEndRewardItemNum].m_nAbilityOption	= script.GetNumber();
 					//sun: 13, __CHIPI_QUESTITEM_FLAG
 					script.GetToken();
-					if( script.Token == "," )	// , (귀속설정)
+					if( script.Token == "," )	// , (binding setting)
 						aEndRewardItem[ nEndRewardItemNum ].m_byFlag = static_cast<BYTE>( script.GetNumber() );
 
 					nEndRewardItemNum++;
@@ -2218,7 +2218,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nRewardBuffTime = script.GetNumber();
 				}
 #endif // DAILY_QUEST
-				//sun: 9, 9-10차 펫
+				//sun: 9, 9th-10th pets
 				else if( script.Token == "SetEndRewardPetLevelup" )
 				{
 					propQuest.m_bEndRewardPetLevelup	= TRUE;
@@ -2243,7 +2243,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nEndRewardPKValueMax = script.GetNumber();
 				}
-				//sun: 9차 추가분
+				//sun: 9th additions
 				else if( script.Token == "SetEndRewardTeleport" )
 				{
 					script.GetToken(); // (
@@ -2295,7 +2295,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						return FALSE;
 					}
 				}
-				// 종료 퀘스트 제거 
+				// remove end quest 
 				else if( script.Token == "SetEndRemoveQuest" )
 				{
 					script.GetToken(); // (
@@ -2306,7 +2306,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						script.GetToken(); // , or )
 					} while( *script.token != ')' && nRemoveQuestIdx < MAX_QUESTREMOVE );
 				}
-				// 종료 아이템 제거 
+				// remove end item 
 				else if( script.Token == "SetEndRemoveItem" )
 				{
 					script.GetToken(); // (
@@ -2487,7 +2487,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						{
 							script.GetToken(); // (
 							CString string = GetLangScript( script );
-							if( string.GetLength() < 512 ) // null 때문에 255
+							if( string.GetLength() < 512 ) // 255 because of null
 								FLStrcpy( pQuestState->m_szDesc, _countof( pQuestState->m_szDesc ), string );
 							else
 								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) LoadPropQuest의 SetDesc 길이 초과" ), lpszFileName, script.GetLineNum() ); 
@@ -2507,10 +2507,10 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					}
 				}
 		}
-		// EndCondCharacter세팅이 안됐다면 LinkChar로 대체한다.
+		// if EndCondCharacter is not set, substitute LinkChar.
 		if( bEndCondCharacter == FALSE )
 		{
-			// 스트링이 없으면 szLinkChar에 세팅된 것으로 대체한다. 즉 자기 자신이다.
+			// if there is no string, substitute what is set in szLinkChar. i.e. itself.
 			if( szLinkCharNum == 1 )
 			{
 				LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ 0 ] );
@@ -2572,7 +2572,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 		}
 
 		BOOL bAdd	= TRUE;
-		// 가위 바위 보 퀘스트는 대만에 한함	// 퀘스트 삭제
+		// the rock-paper-scissors quest is for Taiwan only	// delete quest
 		if( //g_xFlyffConfig->GetMainLanguage() != LANG_TWN && 
 			nQuest == QUEST_INDEX( 5015, QUEST_KAWIBAWIBO01 ) )
 			bAdd	= FALSE;
@@ -2611,7 +2611,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 }
 
 const DWORD	dwDefault	= (DWORD)0xFFFFFFFF;
-// propSkill.txt 로딩 이후에 해야한다.
+// must be done after loading propSkill.txt.
 BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
 	CScript script;
@@ -2622,7 +2622,7 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 	int i = script.GetNumber( TRUE ); // id
 	while ( script.tok != FINISHED )
 	{
-		if( i == 0 )			// 이거 없으니까 파일뒤에 공백있는것도 줄줄히 읽더라
+		if( i == 0 )			// without this, even blanks at the end of the file were read one after another
 			break;
 
 		pAddSkillProp.dwID = i;
@@ -2631,8 +2631,8 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 		pAddSkillProp.dwAbilityMin = script.GetNumber( TRUE );
 		pAddSkillProp.dwAbilityMax = script.GetNumber( TRUE );
 
-		pAddSkillProp.dwAbilityMinPVP	= script.GetNumber( TRUE );		// 대인 효과 최소
-		pAddSkillProp.dwAbilityMaxPVP	= script.GetNumber( TRUE );		// 대인 효과 최대
+		pAddSkillProp.dwAbilityMinPVP	= script.GetNumber( TRUE );		// PvP effect minimum
+		pAddSkillProp.dwAbilityMaxPVP	= script.GetNumber( TRUE );		// PvP effect maximum
 
 		pAddSkillProp.dwAttackSpeed_ = script.GetNumber( TRUE );
 		pAddSkillProp.dwDmgShift = script.GetNumber( TRUE );
@@ -2725,7 +2725,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			continue;
 		}
 
-		// 초기화
+		// initialization
 		pProp->m_nEvasionHP        = 0;
 		pProp->m_nEvasionSec       = 0;
 		pProp->m_nRunawayHP        = -1;
@@ -2753,7 +2753,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				script.GetToken(); 
 				continue; 
 			} 
-			if( _strcmpi( script.Token, "AI" ) == 0 )		// AI블럭
+			if( _strcmpi( script.Token, "AI" ) == 0 )		// AI block
 			{
 				BOOL bRet = LoadPropMoverEx_AI( szFileName, script, nVal );
 				if ( bRet == FALSE )
@@ -2766,11 +2766,11 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			if( script.Token == "AddSummonMonster" )
 			{
 				script.GetToken();			//"("
-				//@@@@@@@@@@@@@@@@@		다 로드 한후 
+				//@@@@@@@@@@@@@@@@@		after loading everything 
 				const DWORD dwMoverIndex		= script.GetNumber();
 				const MoverProp * pSubProp		= GetMoverProp( dwMoverIndex );
 
-				//검증.
+				//verification.
 				if( pProp->dwAI != AII_PARTY_AGGRO_LEADER )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID LEADER AI : NOT AII_PARTY_AGGRO_LEADER ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );
@@ -2792,7 +2792,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 
 				if( pSubProp->m_mapSummonMonsters.size() != 0 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ SUB MONSTER HAS SUMMON MONSTER LIST : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );	//재귀적
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ SUB MONSTER HAS SUMMON MONSTER LIST : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );	//recursive
 					RELEASE_BREAK;
 				}
 
@@ -2801,7 +2801,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				key.dwSequence			= dwSubMonsterSequence;
 
 				pProp->m_mapSummonMonsters.insert
-					( MoverProp::SummonMonstersMap::value_type( key, dwMoverIndex ) );		//@ 나중에 검증 해야함.
+					( MoverProp::SummonMonstersMap::value_type( key, dwMoverIndex ) );		//@ must be verified later.
 				script.GetToken();			//")"
 				script.GetToken();			//";"
 
@@ -2952,7 +2952,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				}
 				
 #ifdef __WORLDSERVER
-			//	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )	// 스크립트에서 Drop아이템이 셋팅될 수 있도록 수정
+			//	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )	// modified so that Drop items can be set from the script
 				{
 					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
 				}
@@ -2970,7 +2970,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				script.GetToken();	// ,
 				int b = script.GetNumber();
 				UNREFERENCED_PARAMETER( b );
-				dropKind.nMinUniq = (short)( pProp->dwLevel - 5 );		// 자기레벨보다 2~5레벨 낮은 템이 드랍되도록.
+				dropKind.nMinUniq = (short)( pProp->dwLevel - 5 );		// so that items 2~5 levels lower than own level drop.
 				dropKind.nMaxUniq = (short)( pProp->dwLevel - 2 );
 				if( dropKind.nMinUniq < 1 )		
 					dropKind.nMinUniq = 1;
@@ -2990,7 +2990,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			{
 				DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
 				di.dtType = DROPTYPE_SEED;
-				di.dwProbability = 0xFFFFFFFF;	// 무조건 나오게.
+				di.dwProbability = 0xFFFFFFFF;	// force it to always drop.
 				script.GetToken();	// (
 				di.dwNumber = script.GetNumber();	// gold min
 				script.GetToken();	// ,
@@ -3053,13 +3053,13 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 	{
 		lpCharacter = new CHARACTER;
 		//	lpCharacter->Clear();
-		// 맵에 추가되는 것은 lowercase다. 그런데, 유일한 key 스트링이 lowercase로 맵에 추가되면
-		// 원본 자체가 손상되는 결과구 그 리스트를 뽑아낼 때도 모두 lowercase가 되므로 원본을 m_szKey에
-		// 보관해두는 것이다.
+		// What is added to the map is lowercase. However, if the unique key string is added to the map as lowercase,
+		// the original itself gets damaged, and the list also becomes all lowercase when extracted, so the original is
+		// kept in m_szKey.
 		FLStrcpy( lpCharacter->m_szKey, _countof( lpCharacter->m_szKey ), strName );
 		strName.MakeLower();
 
-		lpCharacter->m_nVenderType = VENDOR_TYPE_PENYA;		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		lpCharacter->m_nVenderType = VENDOR_TYPE_PENYA;		//sun: 11, using shops with chips (guild war related)
 
 		lpCharacter->bOutput = TRUE;
 
@@ -3135,7 +3135,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				script.GetToken();
 				lpCharacter->m_nStructure = script.GetNumber();
 			}
-			else if(script.Token == "m_szChar") // "SetImage"랑 같다 차후 삭제 예정 
+			else if(script.Token == "m_szChar") // "SetImage"is the same; to be deleted later 
 			{ 
 				script.GetToken();
 				CString filename = GetLangScript( script );
@@ -3187,14 +3187,14 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				}
 				script.GetToken(); // ) 
 
-				// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+				// sun: 8th hair shop related fixes and added plastic surgery feature.
 				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
-					//				if( g_xFlyffConfig->GetMainLanguage() != LANG_TWN || nMMI != MMI_BEAUTYSHOP )		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+					//				if( g_xFlyffConfig->GetMainLanguage() != LANG_TWN || nMMI != MMI_BEAUTYSHOP )		// sun: 8th hair shop related fixes and added plastic surgery feature.( < 8 )
 					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
 			}
 			else if( script.Token == CString( "SetForceMenu" ) )
 			{
-				//강제로 메뉴 보이기.
+				//force the menu to show.
 				lpCharacter->m_bForcedMenu = TRUE;
 
 				script.GetToken();		//(
@@ -3235,7 +3235,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 					}
 				}
 			}
-			else if(script.Token == "AddVenderSlot" ) // "AddVendorSlot"랑 같다 삭제 예정 
+			else if(script.Token == "AddVenderSlot" ) // "AddVendorSlot"is the same; to be deleted 
 			{
 				script.GetToken(); // (
 				int nSlot = script.GetNumber(); script.GetToken(); // 
@@ -3251,7 +3251,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				lpCharacter->m_venderSlot[ nSlot ] = GetLangScript( script );
 			}
 			//sun: 10, __RULE_0615
-			// 국가별 판매 아이템 등록
+			// register items for sale per country
 			else if( script.Token == "AddVendorSlotLang" )
 			{
 				script.GetToken(); // (
@@ -3304,7 +3304,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				pVendorItem->m_nTotalNum  = nTotalNum;
 				lpCharacter->m_venderItemAry[ nSlot ].Add( pVendorItem );
 			}
-			//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+			//sun: 11, using shops with chips (guild war related)
 			else if( script.Token == "AddVenderItem2" || script.Token == "AddVendorItem2")
 			{
 				script.GetToken(); // (
@@ -3660,10 +3660,10 @@ ObjProp* CProject::GetProp( int nType, int nIndex )
 	return NULL;
 }
 
-// 프로퍼티 메모리를 읽기전용으로 변경한다.
+// change the property memory to read-only.
 void CProject::ProtectPropMover()
 {
-	// 백엔드 시스템을 위해서 막아둔다.
+	// blocked for the backend system.
 	//	DWORD dwOld;
 	//	::VirtualProtect( m_pPropMover, sizeof(MoverProp) * MAX_PROPMOVER, PAGE_READONLY, &dwOld );
 }
@@ -3761,7 +3761,7 @@ BOOL CProject::LoadDropEvent( LPCTSTR lpszFileName )
 
 BOOL CProject::SortDropItem( void )
 {
-	// DROPITEM의 dwProbability 내림차순으로 Sortting 
+	// Sort DROPITEM by dwProbability in descending order 
 	for( int i = 0; i < m_nMoverPropSize; i++ )
 	{
 		MoverProp* pProp	= m_pPropMover + i;
@@ -3995,7 +3995,7 @@ BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 				dwProbability	= s.GetNumber();
 				nNum	= s.GetNumber();
 				nFlag	= static_cast< BYTE >( s.GetNumber() );
-				nSpan	= s.GetNumber();	// 기간
+				nSpan	= s.GetNumber();	// period
 
 				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * dwPrecision, nNum, nFlag, nSpan ) )
 					return FALSE;
@@ -4012,7 +4012,7 @@ BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 				dwProbability	= s.GetNumber();
 				nNum	= s.GetNumber();
 				nFlag	= static_cast< BYTE >( s.GetNumber() );
-				nSpan	= s.GetNumber();	// 기간
+				nSpan	= s.GetNumber();	// period
 				nAbilityOption	= s.GetNumber();	// +
 
 				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * 10, nNum, nFlag, nSpan, nAbilityOption ) )
@@ -4625,8 +4625,8 @@ void CRandomOptItemGen::Arrange( void )
 		nPrevious	= i;
 	}
 
-	//sun: 10차 전승시스템	Neuz, World, Trans
-	// 15차 히어로 레벨확장
+	//sun: 10th Succession system	Neuz, World, Trans
+	// 15th Hero level expansion
 	for( int i = nLevel; i <= MAX_MONSTER_LEVEL; i++ )
 		m_anIndex[i-1]	= nPrevious;
 
@@ -4652,7 +4652,7 @@ int CRandomOptItemGen::GenRandomOptItem( int nLevel, FLOAT fPenalty, PT_ITEM_SPE
 		int nIndex	= xRandom( i + 1 );
 		DWORD dwRandom	= xRandom( 3000000000 );
 		if( dwClass == RANK_MIDBOSS )
-			dwRandom	/= 5;	// 준 보스 몬스터 랜덤 옵션 확률 500%
+			dwRandom	/= 5;	// semi-boss monster random option probability 500%
 		DWORD dwProbability	= (DWORD)(m_aRandomOptItem[nIndex].dwProbability * fPenalty);
 		if( dwRandom < dwProbability )
 			return m_aRandomOptItem[nIndex].nId;
@@ -4704,7 +4704,7 @@ BOOL CProject::IsGuildQuestRegion( DWORD dwWorldID, const D3DXVECTOR3 & vPos )
 }
 
 
-//LoadPropItem를 호출하고 후처리를 한다.
+//LoadPropItemis called and post-processing is done.
 void CProject::OnAfterLoadPropItem()
 {
 	for( SpecItemIdItr it = g_xSpecManager->m_SpecItemIdMap.begin(); it != g_xSpecManager->m_SpecItemIdMap.end(); ++it )
@@ -4716,7 +4716,7 @@ void CProject::OnAfterLoadPropItem()
 
 			switch( ptItemSpec->dwItemKind3 )
 			{
-				// 스크립트에서 삭제하자...
+				// let's remove it from the script...
 			case IK3_EVENTMAIN:
 			case IK3_BINDS:
 				//ptItemSpec->dwFlag |= IP_FLAG_BINDS;
@@ -4778,7 +4778,7 @@ BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 	while( s.tok != FINISHED )
 	{
 		int nLang	= atoi( s.token );
-		//	BEGIN110324	확인 해봐야... -_-;;;
+		//	BEGIN110324	needs checking... -_-;;;
 		//		int nSubLang	= s.GetNumber();	//
 
 		s.GetToken();	// {
@@ -4833,7 +4833,7 @@ BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 							s.GetToken();	// ;
 						}
 						else if( s.Token == "dwSkillReadyType" )
-						{	// 금란지교
+						{	// Geumranjigyo
 							s.GetToken();	// =
 							pItemProp->dwSkillReadyType		= s.GetNumber();
 							s.GetToken();	// ;
@@ -4868,7 +4868,7 @@ JobProp* CProject::GetJobProp( int nIndex )
 	return &m_aPropJob[nIndex];
 }
 
-//sun:9, 제련 이팩트 향상 버전
+//sun:9, refine effect improvement version
 BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 {
 	CScript scanner;
@@ -4930,7 +4930,7 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 	return TRUE;
 }
 
-// propJob.inc를 읽어들인다.
+// propJob.incis loaded.
 BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 {
 	CScript scanner;
@@ -4968,7 +4968,7 @@ BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 		pProperty->fMeleeYOYO        = scanner.GetFloat();	
 		pProperty->fCritical         = scanner.GetFloat();	
 		
-		//gmpbigsun( 20111223 ) : 클래스 마크 파일명 추가됨.
+		//gmpbigsun( 20111223 ) : class mark file name added.
 		scanner.GetToken();
 		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), scanner.token );
 	}
@@ -5009,7 +5009,7 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 		ctrlProp.dwSfxCtrl = scanner.GetNumber();
 		ctrlProp.dwSndDamage = scanner.GetNumber();
 
-		scanner.GetToken();		// skip szCommand (사용하지 않는다. )
+		scanner.GetToken();		// skip szCommand (not used.)
 		apObjProp->SetAt( i, &ctrlProp);
 		i = scanner.GetNumber(); 
 	}
@@ -5309,7 +5309,7 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 	case IK3_STAFF:
 	case IK3_YOYO: 
 	case IK3_BOW:
-	case IK3_COLLECTER:	//sun: 11, 채집 시스템
+	case IK3_COLLECTER:	//sun: 11, collecting system
 
 #ifdef __ADDWEAPON_CROSSBOW16
 	case IK3_CROSSBOW:
@@ -5360,7 +5360,7 @@ BOOL	CProject::LoadServerScript( const char* sFile )
 	s.GetToken();	// subject or FINISHED
 	while( s.tok != FINISHED )
 	{
-		if( s.Token == _T( "Accessory_Probability" ) )	// 아이템 각성
+		if( s.Token == _T( "Accessory_Probability" ) )	// item awakening
 		{
 			CAccessoryProperty* pProperty	= CAccessoryProperty::GetInstance();
 			LPDWORD ptr	= pProperty->GetProbabilityPtr();
@@ -5449,7 +5449,7 @@ BOOL	CProject::LoadServerScript( const char* sFile )
 		{
 			CPetProperty* pProperty		= CPetProperty::GetInstance();
 			std::vector<WORD>* ptr	= pProperty->GetAddLifeProbabilityPtr();
-			// 수명 회복액 확률	// 추가 될 경우 합이 100이 되도록 확장
+			// lifespan recovery potion probability	// when adding, extend so that the sum is 100
 			// 	50	// +1
 			s.GetToken();	// {
 			WORD wProbability	= static_cast< WORD >( s.GetNumber() );

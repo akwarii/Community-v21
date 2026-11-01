@@ -125,17 +125,17 @@ typedef std::map< T_PLAYER_INDEX_KEY, DWORD /*Tick*/ >		ConnectionPlayerMap;
 
 
 //////////////////////////////////////////////////////////////////////////
-// 아래는 기획팀의 요청으로 설정한 제한 수치.
+// Below are limit values set at the request of the design team.
 const DWORD ONE_HOUR					= 60;
-const DWORD DECREASE_CONNECTION_TICK	= MIN( 10 );					// 버닝 모드일때 줄어드는 접속 유지 시간
+const DWORD DECREASE_CONNECTION_TICK	= MIN( 10 );					// Connection time reduced while in burning mode
 
-const DWORD MAX_BURNING_MINUTE			= ONE_HOUR * 6;					// 최대 버닝 타임 유지 시간
+const DWORD MAX_BURNING_MINUTE			= ONE_HOUR * 6;					// Maximum burning time retention
 
-const DWORD MIN_KEEP_CONNECTION_TICK	= MIN( 30 );					// 접속 유지 시간 최소치
-const DWORD MAX_KEEP_CONNECTION_TICK	= MIN( ONE_HOUR * 24 );			// 접속 유지 시간 최대치
+const DWORD MIN_KEEP_CONNECTION_TICK	= MIN( 30 );					// Minimum connection time
+const DWORD MAX_KEEP_CONNECTION_TICK	= MIN( ONE_HOUR * 24 );			// Maximum connection time
 
-const DWORD LIMIT_MIN_QUANTITY			= 2;							// 최소 지급 개수 제한 수치
-const DWORD LIMIT_MAX_QUANTITY			= 3;							// 최대 지급 개수 제한 수치
+const DWORD LIMIT_MIN_QUANTITY			= 2;							// Minimum give count limit
+const DWORD LIMIT_MAX_QUANTITY			= 3;							// Maximum give count limit
 //////////////////////////////////////////////////////////////////////////
 
 

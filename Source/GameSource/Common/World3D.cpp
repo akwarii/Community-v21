@@ -6,15 +6,15 @@
 
 #include "../Neuz/WorldMap.h"
 
-#include "housing.h"		//sun: 13, 하우징 시스템
+#include "housing.h"		//sun: 13, Housing system
 
 
 //
-// 오브젝트 타입(OT_OBJ, OT_MOVER.. )을 오브젝트 필터로 변환한다.(OF_OBJ, OF_MOVER... )
-// 오브젝트 타입으니 enum형식의 열거값이고, 오브젝트 필터는 비트 연산을 위한 값이다.
-// 필드에서 오브젝트를 추출하기 위해서는 열거값인 오브젝트 타입을 사용할 수 없어
+// Converts an object type (OT_OBJ, OT_MOVER.. ) into an object filter (OF_OBJ, OF_MOVER... ).
+// An object type is an enum value, while an object filter is a value for bit operations.
+// The enum object type cannot be used to extract objects from the field,
 
-// 대안으로 오브젝트 필터 정의를 한 것이다. ( OF_OBJ | OBJ_CTRL | OF_MOVER )
+// so object filter definitions were made as an alternative. ( OF_OBJ | OBJ_CTRL | OF_MOVER )
 //
 inline DWORD ObjTypeToObjFilter( DWORD dwType )
 {  
@@ -45,7 +45,7 @@ D3DCOLOR   CWorld::m_dwBgColor = D3DCOLOR_XRGB(0xe0,0xe0,0xff);
 D3DXMATRIX CWorld::m_matProj;   
 D3DLIGHT9  CWorld::m_light;
 D3DLIGHT9  CWorld::m_lightFogSky;
-FLOAT CWorld::m_fFarPlane  = 512.0f;//768.0f; 512가 미니멈 
+FLOAT CWorld::m_fFarPlane  = 512.0f;//768.0f; 512 is the minimum
 FLOAT CWorld::m_fNearPlane = 0.5f;
 
 
@@ -57,7 +57,7 @@ float fDiv = 4.0f;
 
 void CWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight )
 { 
-	// Frame Window와 관려된 Projection
+	// Projection related to Frame Window
 	FLOAT fAspect = (FLOAT)nWidth / (FLOAT)nHeight;
 	float fFov = D3DX_PI / fDiv;
 	extern int g_nFlySpeed;
@@ -106,11 +106,11 @@ void CWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight )
 }
 
 
-// 지형과 오브젝트만 렌더링.
+// Render only terrain and objects.
 void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 {
 #ifdef __CLIENT
-	// 기본 랜더 세팅 
+	// Default render settings
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
@@ -123,12 +123,12 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	
-	// 기본 매트릭스 
+	// Default matrix
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity( &matWorld );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 	
-	// 출력을 와이어 프레임으로. 
+	// Output as wireframe.
 	if( m_bViewWireframe)
 	{
 		m_pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_WIREFRAME );
@@ -137,7 +137,7 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	}
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_NONE );
 #ifdef __CLIENT
-	// 하늘 랜더링
+	// Render sky
 	if( m_bViewSkybox )
 	{
 		m_skyBox.Render( this, pd3dDevice );
@@ -145,9 +145,9 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	}
 
 #endif
-	// 카메라 트랜스폼 ( View 트랜스폼 ) 
+	// Camera transform ( View transform )
 	m_pCamera->Transform( pd3dDevice, this );
-	// 밉맵 세팅 
+	// Mipmap settings
 	//pd3dDevice->SetSamplerState( 0, D3DSAMP_MAXMIPLEVEL, 0 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 	float fBias=-0.0f;
@@ -156,19 +156,19 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , FtoDW(fBias));
 	//m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , 0 );
 
-	SetLight( TRUE ); // 지형은 반드시 조명을 받게 한다.
+	SetLight( TRUE ); // Terrain must always be lit.
 
 	SetFogEnable( m_pd3dDevice, m_bViewFog );
 	
-	// 지형 랜더링  
+	// Render terrain
 	if( g_Option.m_nShadow < 2 ) SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 	RenderTerrain();
 	if( g_Option.m_nShadow < 2 ) ResetStateShadowMap( m_pd3dDevice, 2 );
 	
 	if( m_bViewLight != TRUE )
-		SetLight( m_bViewLight );		//cpu잡아먹는 일은 하지 말자 
+		SetLight( m_bViewLight );		//Do not do anything that eats CPU
 	
-	// 오브젝트 랜더링 
+	// Render objects
 	RenderObject( pFont );
 #endif //	
 }
@@ -180,15 +180,15 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 
 	if( g_Option.m_nBloom && !pWorldMap->IsRender() )
 	{
-		//	RenderBase로 다른 렌더타겟에 렌더링한 텍스쳐를 this에 렌더함.
-		// RenderBase( pd3dDevice, pFont );		// 이건 외부에서 미리 실행되어야 한다.
+		//	Uses RenderBase to render the texture rendered on another render target onto this.
+		// RenderBase( pd3dDevice, pFont );		// This must be run beforehand from outside.
 		
-			g_Glare.m_Src.RenderNormal( pd3dDevice );	// 게임화면 원본을 스크린에 박음
-			g_Glare.RenderGlareEffect( pd3dDevice );	// 그위에 블러된 화면을 덧씌움.
+			g_Glare.m_Src.RenderNormal( pd3dDevice );	// Paste the original game screen onto the screen
+			g_Glare.RenderGlareEffect( pd3dDevice );	// Overlay the blurred screen on top of it.
 	} 
 	else
 	{
-		// 기본 랜더 세팅 
+		// Default render settings
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
@@ -201,12 +201,12 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 		
-		// 기본 매트릭스 
+		// Default matrix
 		D3DXMATRIX matWorld;
 		D3DXMatrixIdentity( &matWorld );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 		
-		// 출력을 와이어 프레임으로. 
+		// Output as wireframe.
 		if( m_bViewWireframe)
 		{
 			m_pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_WIREFRAME );
@@ -215,16 +215,16 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		}
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_NONE );
  #ifdef __CLIENT
-		// 하늘 랜더링
+		// Render sky
 		if( m_bViewSkybox )
 		{
 			m_skyBox.Render( this, pd3dDevice );
 			pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 		}
  #endif
-		// 카메라 트랜스폼 ( View 트랜스폼 ) 
+		// Camera transform ( View transform )
 		m_pCamera->Transform( pd3dDevice, this );
-		// 밉맵 세팅 
+		// Mipmap settings
 		//pd3dDevice->SetSamplerState( 0, D3DSAMP_MAXMIPLEVEL, 0 );
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 		float fBias=-0.0f;
@@ -233,10 +233,10 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , FtoDW(fBias));
 		//m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , 0 );
 		
-		SetLight( TRUE ); // 지형은 반드시 조명을 받게 한다.
+		SetLight( TRUE ); // Terrain must always be lit.
 		SetFogEnable( m_pd3dDevice, m_bViewFog );
 		
-		// 지형 랜더링  
+		// Render terrain
 		//m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, D3DCOLOR_ARGB( 255,0,0,0) ); 
 		if( g_Option.m_nShadow < 2 ) SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 		RenderTerrain();
@@ -245,10 +245,10 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		if( TRUE != m_bViewLight )
 			SetLight( m_bViewLight );	
 		
-		// 그리드 랜더링
+		// Render grid
 		RenderGrid();
 		
-		// 오브젝트 랜더링 
+		// Render objects
 		RenderObject( pFont );
 
 #ifdef __BS_EFFECT_LUA
@@ -262,7 +262,7 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	
 	g_GameTimer.GetMoonPercent();
 	
-	// 스카이 박스 랜더링 
+	// Render sky box
 	int nType = ( IsEventArena( ) ? 1 : 0 );
 	m_skyBox.RenderFall( pd3dDevice, nType );
 	if( m_bViewSkybox ) //&& g_GameTimer.GetSunPercent() )
@@ -273,15 +273,15 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 #else
 	//RenderWater();
 
-	// 바운드 박스 랜더링 
+	// Render bound box
 	RenderBoundBox();
 
-	// 기즈모 랜더링 
+	// Render gizmo
 //	RenderGizmo();
 	RenderAxis();
 #endif
 	
-	// 랜더 스테이트 복구 
+	// Restore render state
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_NONE );
 	SetFogEnable( pd3dDevice, FALSE );
@@ -291,7 +291,7 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 // Desc: Callback function for sorting trees in back-to-front order
 //-----------------------------------------------------------------------------
 
-// 가까운데서 먼거리로 소팅 (이게 빠르데요)
+// Sort from near to far (reportedly this is faster)
 int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 )
 {
     D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
@@ -311,7 +311,7 @@ int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 )
 
     return -1;
 }
-// 먼데서 가까운 순으로 소팅 
+// Sort from far to near
 int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 {
 #ifndef __CSC_UPDATE_WORLD3D
@@ -324,9 +324,9 @@ int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 
 //	FLOAT d1 =  sqrt( (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z ) );
 //	FLOAT d2 =  sqrt( (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z ) );
-	// 실제 거리가 필요한게 아니므로 sqrt를 씌울필요는 없을거 같습니다.
-	// sqrt가 무지 느린함수거든요.
-	// 문제생기면 얘기해주세요. xuzhu.
+	// The actual distance is not needed, so there seems to be no need to apply sqrt.
+	// sqrt is a very slow function.
+	// Tell me if problems occur. xuzhu.
 	FLOAT d1 =  (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z );
 	FLOAT d2 =  (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z );
 
@@ -349,7 +349,7 @@ int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 #endif //__CSC_UPDATE_WORLD3D
 }
 
-// 먼데서 가까운 순으로 소팅 - 미리 계산해둔 거리값으로 비교하는 버전.
+// Sort from far to near - version that compares using precomputed distance values.
 int ObjSortFarToNear2( const VOID* arg1, const VOID* arg2 )
 {
 	float	fDist1 = (*(CObj**)arg1)->m_fDistCamera;
@@ -484,7 +484,7 @@ void CWorld::RenderTerrain()
 extern DWORD LODLEVELRANGE3;
 void CWorld::RenderWater()
 {
-//	SetLight( m_bViewLight );		//!!gmpbigsun: Light를 계산하는 함수인데 .. 물의경우라고 다시 계산해야할 이유는?
+//	SetLight( m_bViewLight );		//!!gmpbigsun: This function calculates lighting.. why does it need recalculating for water?
 //	SetFogEnable( m_pd3dDevice, m_bViewFog );
 
 	if( FALSE == m_bViewWater )
@@ -502,8 +502,8 @@ void CWorld::RenderWater()
 			int nOffset = i * m_nLandWidth + j;
 			if( LandInWorld( (int)j, (int)i ) && m_apLand[ nOffset ] )
 			{
-				//gmpbigsun( 20110120, #11199 ) : 물은 바닥에서부터 위에 있기때문에 바닥이 안보이더래도 물은 보여야 하므로, 
-				//물의 높이를 기준으로 랜더여부설정
+				//gmpbigsun( 20110120, #11199 ) : Water sits above the ground, so it must be visible even if the ground is not visible,
+				//so decide whether to render based on the water height
 				CLandscape* pLS = m_apLand[ nOffset ];
 				LPWATERHEIGHT pWH = pLS->GetWaterHeight( x, z );
 				D3DXVECTOR3 kPos = g_pPlayer->GetPos();
@@ -527,11 +527,11 @@ void CWorld::RenderObj(CObj* pObj)
 {
 	if( m_bViewFog )
 	{
-		if( pObj->m_pModel->m_bSkin )	// 스키닝인것
+		if( pObj->m_pModel->m_bSkin )	// Skinned ones
 		{
 			D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 			m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-			// 버텍스 쉐이더를 쓰는넘들은 수동으로 포그를 넣어야 하기땜에 이렇게 함.
+			// Those using a vertex shader need fog applied manually, hence this.
 			vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
 			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
@@ -539,12 +539,12 @@ void CWorld::RenderObj(CObj* pObj)
 #else //__YENV						
 			m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
-			// 스키닝되는 배경
+			// Skinned background
 			SetLightVec( m_light.Direction );
 		}
 		else 			
 		{     
-			// 스키닝이아닌것
+			// Non-skinned ones
 			SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );
 		}		
 	}
@@ -558,21 +558,21 @@ void CWorld::RenderObj(CObj* pObj)
 }
 #endif //__CSC_UPDATE_WORLD3D
 //////////////////////////////////////////////////////////////////
-// 오브젝트 랜더링 
+// Render objects
 //
-// 출력 순서
+// Output order
 //
-// 1.오브젝트 출력 
-// 2.물 출력 (오브젝트가 먼저 있어야 오브젝트가 물속에 비치게 할 수 있다.
-// 3.이펙트 출력 ( 이펙트를 맨 마지막에 출력해야, 오브젝트와 물이 배경으로 보일 수 있다. )
-// 4.반투명하게 사라지는 오브젝트를 맨 마지막에 출력한다.(반투명 오브젝트는 물 이후에 출력하기 때문에 물 속에 비치게 할 수 없다.)
+// 1. Output objects
+// 2. Output water (objects must come first so that they can be reflected in the water.
+// 3. Output effects ( effects must be output last so objects and water can be seen as the background. )
+// 4. Output fading semi-transparent objects last. (Semi-transparent objects are output after water, so they cannot be reflected in the water.)
 //
 void CWorld::RenderObject( CD3DFont* pFont )
 {
 	int i = 0, nObjRegion = 0;
 	static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 	
-	// 화면 출력용 포인트 삭제 
+	// Delete points used for screen output
 	for( i = 0; i < m_nObjCullSize; i++ )
 		if( m_aobjCull[ i ] )
 			m_aobjCull[ i ]->m_ppViewPtr = NULL;
@@ -585,8 +585,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 
 	
 #ifdef __CLIENT
-	// 반경에 있는 케릭터들을 배열에 넣는다.
-	// 자동 타겟팅  TAB키
+	// Put characters within the radius into an array.
+	// Auto-targeting, TAB key
 	int	 nCount = 0;
 	BOOL bScan = FALSE;
 	memset( CWorld::m_amvrSelect, 0, sizeof(CWorld::m_amvrSelect) );
@@ -594,7 +594,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	{
 		bScan = TRUE;
 	}
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(CDeployManager::GetInstance()->IsReady())
 	{
 		CDeployManager::GetInstance()->Process();
@@ -609,11 +609,11 @@ void CWorld::RenderObject( CD3DFont* pFont )
 
 	if( m_bViewAllObjects )
 	{
-		// 컬링을 하자. 화면에 보이는 놈들만 추려내기
-		// 추려내는 것과 동시에 컬링 플렉도 세팅하자.
+		// Let us do culling. Pick out only those visible on screen
+		// Set the culling flag at the same time as picking out.
 		CObj* pObj;
 		CLandscape* pLand;// m_nVisibilityLand
-		// 정적 오브젝트 컬링 및 컬렉션 
+		// Static object culling and collection
 		m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, m_bViewLight );
 		int _nCount = 0, _nCount2 = 0;
 
@@ -625,14 +625,14 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		{
 			FOR_OBJARRAY( pLand, pObj )
 			{
-				// 거리를 계산하고, 거리에 따라 출력할 것과 안할 것을 구분한다.
-				pvCamera = &(m_pCamera->GetPos());//;m_vPos2);	// 카메라 좌표
-				pv = &(pObj->GetPos());	// CObj좌표
+				// Calculate distance, and separate what to output from what not to based on distance.
+				pvCamera = &(m_pCamera->GetPos());//;m_vPos2);	// camera coordinates
+				pv = &(pObj->GetPos());	// CObj coordinates
 				xDist = (pv->x - pvCamera->x);
 				yDist = (pv->y - pvCamera->y);
 				zDist = (pv->z - pvCamera->z);
 
-				//gmpbigsun( 20110713 ) : 환경이펙트 옵션을 OT_SFX만 적용
+				//gmpbigsun( 20110713 ) : Apply the environment effect option only to OT_SFX
 				LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( pObj->m_dwType, pObj->m_dwIndex );
 				if( lpModelElem )
 				{
@@ -644,7 +644,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				}
 				
 		#if defined(__CLIENT)
-				// 길드컴뱃 랜더링 옵션...
+				// Guild combat render options...
 				if( pObj->GetType() == OT_MOVER )
 				{
 					CMover* pMover = (CMover*)pObj;
@@ -652,7 +652,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					{
 						continue;
 					}
-					// 퀴즈이벤트 지역에서의 랜더링 스킵
+					// Skip rendering in the quiz event area
 					if( !pObj->IsActiveObj() && ( pMover->m_dwMode & QUIZ_RENDER_SKIP_MODE ) )
 						continue;
 				}
@@ -674,13 +674,13 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					pObj->m_fDistCamera = 0;
 
 				
-				////gmpbigsun( 20100916 ) : 공간분할 방식이 아니기 때문에 y축으로 크기가 큰 오브젝일 경우 
-				//랜드스케이프별 컬링방식은 약간 미흡한 면이 있다. 허나 굉장히 빠른편이긴 하다.
-				//카메라의 방향에 의해 랜드스케이프가 culling되었다 하더래도 크기 선별법으로 culling 여부를 판단한다.
+				////gmpbigsun( 20100916 ) : Because this is not a spatial partitioning method, for objects with a large y-axis size
+				//per-landscape culling is somewhat lacking. However, it is quite fast.
+				//Even if the landscape was culled due to camera direction, culling is decided by a size-based criterion.
 				BOOL bInside = FALSE;
 				
 #ifdef __CLIENT
-				//gmpbigsun( 20111114 ) : 주인공은 항상 보이게 #20426
+				//gmpbigsun( 20111114 ) : Always show the main character #20426
 				if( pObj == g_pPlayer )
 					bInside = TRUE;
 #endif //__CLIENT
@@ -702,10 +702,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				{
 					if( !( m_bMiniMapRender == TRUE && pObj->GetType() != OT_OBJ ) )
 					{
-						// 행렬과 바운드 박스 업데이트 
+						// Update matrix and bound box
 						if( pObj->IsUpdateMatrix() )
 							pObj->UpdateMatrix();
-						// cull 상태 초기화 
+						// Initialize cull state
 						pObj->SetCullState( CS_UNKNOWN );
 
 						if( m_nObjCullSize < MAX_DISPLAYOBJ )
@@ -750,23 +750,23 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		END_LAND
 		//END_LINKMAP
 
-		// 모두 추려냈으면 추려낸 것을 소팅하자. 
+		// Once everything is picked out, sort the picked ones.
 	    qsort( m_aobjCull, m_nObjCullSize, sizeof(CObj*), ObjSortFarToNear2 ); 
 
 		for( i = 0; i < m_nObjCullSize; i++ )
-			m_aobjCull[ i ]->m_ppViewPtr = &m_aobjCull[ i ];			//sun! 아니이런 무책임한 코딩을.. 객체를 삭제할때 이넘이 문제되는듯하다.
+			m_aobjCull[ i ]->m_ppViewPtr = &m_aobjCull[ i ];			//sun! What irresponsible coding.. This one seems to be the problem when deleting objects.
 
 		m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 	//	SetLight( m_bViewLight );
 		::SetLight( m_bViewLight );
 		::SetFog( m_bViewFog );
 
-		// 이제 오브젝트 출력 
+		// Now output objects
 		m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		{
 			//static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 			//SetFogEnable( m_pd3dDevice, FALSE );
-			::SetTransformView( m_pCamera->m_matView );		// CModelObject::Render()를 부르기전에 이것을 호출해주자. 내부에서 pd3dDevice->GetTransform()을 안하기 위해서다.
+			::SetTransformView( m_pCamera->m_matView );		// Call this before CModelObject::Render(). This is so it does not call pd3dDevice->GetTransform() internally.
 			::SetTransformProj( m_matProj );
 
 			SetDiffuse( m_light.Diffuse.r, m_light.Diffuse.g, m_light.Diffuse.b );
@@ -781,22 +781,22 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
 			}				
 			g_nMaxTri = 0;
-			// OT_OBJ인것과 아닌것을 구분해서 찍자.
-			// OT_OBJ가 아닌것들.
+			// Draw OT_OBJ ones and non-OT_OBJ ones separately.
+			// Those that are not OT_OBJ.
 			for( i = 0; i < m_nObjCullSize; i++)
 			{
 				pObj = m_aobjCull[ i ];
 
 				if( g_Option.m_nShadow < 2 )	
-					if( pObj->GetType() == OT_OBJ )	continue;		// OT_OBJ 인건 걍 다음. - 비스트에선 이 루프에서 다 찍는다.
-				// 반투명 오브젝트는 스킵 (맨 마지막에 출력)
+					if( pObj->GetType() == OT_OBJ )	continue;		// Just skip those that are OT_OBJ. - In Beast, everything is drawn in this loop.
+				// Skip semi-transparent objects (output last)
 				if( pObj->m_wBlendFactor < 255 )	
 					continue;
 				if( pObj->IsActiveObj() && m_nZoomLevel != 0 )
 					continue;
 
 #ifdef __CLIENT
-				// TAB키로 타켓 설정 - 리스트를 담고있는다...
+				// Set target with TAB key - keep the list...
 				if( !pObj->IsActiveObj() )
 				{
 					if( bScan )
@@ -814,7 +814,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 
 									if( pGuild1 && pGuild2 )
 									{
-										// 다른길드들만 타겟팅리스트에 넣자
+										// Put only other guilds into the targeting list
 										if( pGuild1->GetGuildId() != pGuild2->GetGuildId() )
 										{
 											if( pObj->IsRangeObj( g_pPlayer->GetPos(), 20.0f ) )
@@ -858,7 +858,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					//m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
 					//m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
 					//m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
-					if( pObj->m_pModel->m_bSkin )	// 스키닝인것
+					if( pObj->m_pModel->m_bSkin )	// Skinned ones
 					{
 //						m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 						vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
@@ -868,17 +868,17 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		#else //__YENV						
 						m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 		#endif //__YENV
-						if( 0 )//pObj->GetType() == OT_MOVER )	// 스키닝 캐릭터
+						if( 0 )//pObj->GetType() == OT_MOVER )	// skinned character
 						{
 							SetDiffuse( 0, 0, 0 );
 							SetAmbient( m_light.Ambient.r * 2.0f, m_light.Ambient.g * 2.0f, m_light.Ambient.b * 2.0f );
 //							SetAmbient( 1.0f, 1.0f, 1.0f );
 						} else
-						{	// 스키닝되는 배경
+						{	// Skinned background
 							SetLightVec( m_light.Direction );
 						}
 					} else
-					{	// 스키닝이 아닌것
+					{	// Non-skinned ones
 //						m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
 //						m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
 //						m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
@@ -891,19 +891,19 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					pObj->Render( m_pd3dDevice );
 				}
 #endif //__CSC_UPDATE_WORLD3D
-				// 오브젝트 이름은 마지막에 찍는쪽으로 옮김.
+				// Moved object names to be drawn last.
 				if( m_bViewBoundBox )
 				{
 					SetBoundBoxVertex( pObj );
 					RenderBoundBoxVertex( pObj );
 				}
 			}
-			// OT_OBJ인것
+			// OT_OBJ ones
 			if( g_Option.m_nShadow < 2 )	
 			{
 
 				bool bRenderedShadow = false;
-				D3DXVECTOR3 kMyPos = g_pPlayer->GetPos( );			//주인공은 항상 유효하다고 가정한다.
+				D3DXVECTOR3 kMyPos = g_pPlayer->GetPos( );			//Assume the main character is always valid.
 
 				//m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
 				//m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
@@ -913,8 +913,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				{
 					pObj = m_aobjCull[ i ];
 					if( pObj == NULL )	continue;
-					if( pObj->GetType() != OT_OBJ )	continue;		// OT_OBJ가 아닌건 걍 다음.
-						// 반투명 오브젝트는 스킵 (맨 마지막에 출력)
+					if( pObj->GetType() != OT_OBJ )	continue;		// Just skip those that are not OT_OBJ.
+						// Skip semi-transparent objects (output last)
 
 					if( pObj->m_wBlendFactor < 255 )	
 						continue;
@@ -923,7 +923,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					{
 						if( pObj->GetPos().y < ( kMyPos.y + 0.5f ) )
 						{
-							if( !IsWorldGuildHouse() )			//길드하우스 안에서는 오브젝트 위에 그림자 받지 않게..
+							if( !IsWorldGuildHouse() )			//Inside the guild house, do not receive shadows on top of objects..
 							{
 								SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 								bRenderedShadow = true;
@@ -935,10 +935,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					{
 						//SetDiffuse( 0, 0, 0 );
 						//SetAmbient( m_light.Ambient.r, m_light.Ambient.g, m_light.Ambient.b );
-						if( pObj->m_pModel->m_bSkin )	// 스키닝인것
+						if( pObj->m_pModel->m_bSkin )	// Skinned ones
 						{
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-							// 버텍스 쉐이더를 쓰는넘들은 수동으로 포그를 넣어야 하기땜에 이렇게 함.
+							// Those using a vertex shader need fog applied manually, hence this.
 							vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
 							g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
@@ -946,11 +946,11 @@ void CWorld::RenderObject( CD3DFont* pFont )
 #else //__YENV						
 							m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
-							{	// 스키닝되는 배경
+							{	// Skinned background
 								SetLightVec( m_light.Direction );
 							}
 						} else
-						{	// 스키닝이 아닌것
+						{	// Non-skinned ones
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
@@ -990,7 +990,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					continue;
 
 				if( pObj->GetType() != OT_MOVER )	
-					continue;		// OT_MOVER가 아닌건 걍 다음.
+					continue;		// Just skip those that are not OT_MOVER.
 
 				CMover* pMover = (CMover*) pObj;
 				pMover->RenderPartsEffect( m_pd3dDevice );
@@ -1000,7 +1000,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			g_ParticleMng.Render( m_pd3dDevice );
 #endif
 			
-			// 단순그림자
+			// Simple shadow
 			if( g_Option.m_nShadow == 2 )
 			{
 				extern CModelObject g_Shadow;
@@ -1038,11 +1038,11 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							continue;
 						if( pMoverShadow->IsMode( TRANSPARENT_MODE ) )
 							continue;						
-						if( pMoverShadow->m_pActMover->m_fCurrentHeight < GetWaterHeight( pMoverShadow->GetPos() )->byWaterHeight )	// 수면높이 보다도 낮으면 찍지 않음.
+						if( pMoverShadow->m_pActMover->m_fCurrentHeight < GetWaterHeight( pMoverShadow->GetPos() )->byWaterHeight )	// Do not draw if lower than the water surface height.
 							continue;
-						if( pMoverShadow->GetPos().y - pMoverShadow->m_pActMover->m_fCurrentHeight > 10.0f )	// 실체와 그림자의 높이차가 일정이상이면 안찍음
+						if( pMoverShadow->GetPos().y - pMoverShadow->m_pActMover->m_fCurrentHeight > 10.0f )	// Do not draw if the height difference between the real body and the shadow is above a certain amount
 							continue;
-						if( pMoverShadow->GetPos().y - pMoverShadow->m_pActMover->m_fCurrentHeight < 0 )	// 그림자가 오히려 위에 찍혀야 하는상황이면 안찍음
+						if( pMoverShadow->GetPos().y - pMoverShadow->m_pActMover->m_fCurrentHeight < 0 )	// Do not draw if the shadow would have to be drawn above
 							continue;
 
 					//////////////////////////////////////////
@@ -1055,7 +1055,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						
 						D3DXVECTOR3 vPos;
 						
-						//소환수만 GetScrPos로 하자.
+						//Only use GetScrPos for summoned creatures.
 						MoverProp* pMoverProp = pMoverShadow->GetProp();
 						if( pMoverProp && ( pMoverProp->dwAI == AII_PET || pMoverProp->dwAI == AII_EGG ) )
 							vPos = pMoverShadow->GetScrPos();
@@ -1114,7 +1114,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	//			g_Tail.Render( m_pd3dDevice );
 #endif
 	
-	// 수면 막 처리 (카메라가 물 밑으로 들어가면 화면 전면에 물텍스춰를 그려 물속에 들어간 것 처럼 보이게 하기)
+	// Water surface curtain processing (when the camera goes under water, draw the water texture across the whole screen so it looks like being submerged)
 	D3DXMATRIX matWorld;
 	D3DXMATRIX mat, matView;
 	m_pd3dDevice->GetTransform( D3DTS_VIEW, &matView );
@@ -1123,11 +1123,11 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	
 	if( m_pCamera ) 
 	{
-		//수중 효과 테스트
+		//Underwater effect test
 		static LPDIRECT3DTEXTURE9 pWaterTexture = NULL;
 		if( !pWaterTexture )
 		{
-			// 그런 텍스쳐 원래 없음 에러 로그만 자꾸 남길래 주석 처리 - lenahyang
+			// That texture does not exist, and it kept leaving error logs, so commented out - lenahyang
 			//HRESULT hr = LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_SFXTEX, _T( "Test_underwater.dds" ) ), &pWaterTexture );
 			//if( hr != D3D_OK ) 
 			//{
@@ -1193,13 +1193,13 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 	CObj* pObj;
 	//
-	// 3.이펙트 출력 
+	// 3. Output effects
 	// 
 	for( i = 0; i < m_nSfxCullSize; i++)
 	{
 		pObj = m_asfxCull[ i ]; 
 
-//sun: 10, 메테오니커 AI 수정
+//sun: 10, Meteonyker AI fix
 	#ifdef __SFX_OPT
 		if( pObj->GetType() == OT_SFX && (g_Option.m_nSfxLevel <= 0) && ( (CSfx*)pObj )->GetSkill() == FALSE)
 		{
@@ -1221,8 +1221,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		pObj->Render( m_pd3dDevice );
 	}
 	//
-	// 4.반투명 오브젝트 출력 
-	//   반투명 밑으로 이펙트가 보여야하기 때문에 반투명해지는 오브젝트는 맨 마지막에 출력한다.
+	// 4. Output semi-transparent objects
+	//   Effects must be visible beneath semi-transparent objects, so objects turning semi-transparent are output last.
 //	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, TRUE );
 //	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 #ifdef __CSC_UPDATE_WORLD3D
@@ -1240,16 +1240,16 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		{
 			if( m_bViewFog )
 			{
-				if( pObj->m_pModel->m_bSkin )	// 스키닝인것
+				if( pObj->m_pModel->m_bSkin )	// Skinned ones
 				{
-					// 버텍스 쉐이더를 쓰는넘들은 수동으로 포그를 넣어야 하기땜에 이렇게 함.
+					// Those using a vertex shader need fog applied manually, hence this.
 					vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
 #else //__YENV						
 					m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
-					{	// 스키닝되는 배경
+					{	// Skinned background
 						SetLightVec( m_light.Direction );
 					}
 				}
@@ -1266,7 +1266,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 //	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 //	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 	//
-	// 5. 이름은 맨 마지막에 찍음 
+	// 5. Names are drawn last
 	// 
 	for( i = 0; i < m_nObjCullSize; i++)
 	{
@@ -1281,17 +1281,17 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					continue;
 				DWORD dwColor = 0xffffffff;
 				float fDistLimit = 40.0f;
-				if( pMover->IsPlayer() || (pMover->IsNPC() && pMover->IsPeaceful()) )		// 평화적 npc이면
-					fDistLimit = 100.0f;								// 더 멀리서부터 이름이 보인다.
+				if( pMover->IsPlayer() || (pMover->IsNPC() && pMover->IsPeaceful()) )		// If it is a peaceful NPC
+					fDistLimit = 100.0f;								// The name becomes visible from farther away.
 				if( pObj->m_fDistCamera < fDistLimit ) 
 				{
 					CMover* pMover = (CMover*) pObj;
-					if( pMover->IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+					if( pMover->IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not in transparent state.
 					{
-						// 나와 상대가 게임 마스터이거나 그보다 높은 신분이라면?
+						// If both I and the other are game masters or of higher rank?
 						if( pMover->IsAuthHigher( AUTH_GAMEMASTER ) && CMover::GetActiveMover()->IsAuthHigher( AUTH_GAMEMASTER ) ) //> IsAuthHigher( AUTH_GAMEMASTER ) )
 						{
-							// 높은 레벨의 신분은 낮은 레벨의 신분을 구별할 수 있지만 낮은 신분은 높은 신분을 볼 수 없다.
+							// A higher-rank identity can distinguish a lower one, but a lower one cannot see a higher one.
 							if( pMover->m_dwAuthorization <= CMover::GetActiveMover()->m_dwAuthorization )
 							{
 								if( pMover->IsAuthorization( AUTH_GAMEMASTER    ) ) dwColor = 0xffffff90; else
@@ -1300,15 +1300,15 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							}
 						}
 						else
-							// 일반 유저는 게임 마스터일 경우만 노란색으로.
+							// For regular users, yellow only if the target is a game master.
 							if( pMover->IsAuthorization( AUTH_GAMEMASTER ) ) //> IsAuthHigher( AUTH_GAMEMASTER ) )
-								dwColor = 0xffffff00; // 노란색 
+								dwColor = 0xffffff00; // Yellow
 						pMover->RenderName( m_pd3dDevice, pFont, dwColor );
 							
 					}
 				}
-				// 스턴등 상태이상 이모티콘을 표시한다(기존은 g_DialogMsg에서 처리했는데 중간에 상태이상 풀려도 
-				// 안그려야하는데 건들면 지저분 해져서 따로 일단 빼보았음 )
+				// Display abnormal-status emoticons such as stun (previously handled in g_DialogMsg, but even if the status wears off midway
+				// it must not be drawn, and touching that would get messy, so I separated it out for now )
 				pMover->RenderChrState( m_pd3dDevice );
 			}
 		}
@@ -1414,7 +1414,7 @@ void	_DrawRect( LPDIRECT3DDEVICE9 pd3dDevice, int x, int y, int w, int h, DWORD 
 	
 }
 
-// 쉐도우 맵에 오브젝트들을 렌더함.
+// Render objects to the shadow map.
 void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 {
 	if( !g_pRenderToSurface )
@@ -1433,14 +1433,14 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	
 	g_pRenderToSurface->BeginScene( g_pShadowSurface, NULL );
 	pd3dDevice->Clear( 0, NULL, D3DCLEAR_TARGET , D3DCOLOR_ARGB(0,255,255,255), 0, 0 );
-	// 여기까지 실행하면 안멈춤
+	// Running up to here does not freeze
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );	//
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	
-	// 여기까진 안 멈춤
-	// 단색 렌더링.
+	// Does not freeze up to here
+	// Solid color rendering.
 	pd3dDevice->SetTexture( 0, NULL );
 	pd3dDevice->SetTexture( 1, NULL );
 
@@ -1448,25 +1448,25 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 
-	D3DXVECTOR3 vLightDir( 0.5f, 1.0f, -0.5f );		// 빛 방향.
+	D3DXVECTOR3 vLightDir( 0.5f, 1.0f, -0.5f );		// Light direction.
 
-	D3DXVec3Normalize( &vLightDir, &vLightDir );	// 빛방향 노말라이즈
+	D3DXVec3Normalize( &vLightDir, &vLightDir );	// Normalize light direction
 
 	float fDistLight = -100.0f;
 //	if( g_pPlayer->m_fDistCamera < 9.0f )
 //		fDistLight = -30.0;
 	fDistLight = 20.0f + (g_pPlayer->m_fDistCamera - 4.0f) * 5.375f;
 
-	D3DXVECTOR3 vLightPos = vLightDir * -fDistLight;		// 빛방향으로 28m 떨어진곳에서 빛이 비추도록 한다. 28이 적정값.
+	D3DXVECTOR3 vLightPos = vLightDir * -fDistLight;		// Make the light shine from 28m away in the light direction. 28 is the appropriate value.
 	D3DXVECTOR3 v1 = g_pPlayer->GetPos();
 	D3DXVECTOR3 v2 = CWorld::m_pCamera->m_vPos;
-	v2.y = v1.y;	// g_pPlayer높이와 맞춘다.
+	v2.y = v1.y;	// Match the height of g_pPlayer.
 	v2 = v1 - v2;
 	v2 *= 1.5f;
-	D3DXVECTOR3 vLookAt = v1 + v2;	// 빛이 향하는지점.
-	vLightPos += vLookAt;				// 플레이어로부터 빛방향으로 28m떨어진곳.
+	D3DXVECTOR3 vLookAt = v1 + v2;	// Point the light is aimed at.
+	vLightPos += vLookAt;				// A point 28m from the player in the light direction.
 
-	// 빛에서 바라보는 쪽의 뷰/프로젝션 매트릭스 설정.
+	// Set the view/projection matrices as seen from the light.
 	D3DXMatrixLookAtLH( &g_mViewLight, &vLightPos, &vLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	D3DXMatrixPerspectiveFovLH( &g_mShadowProj, D3DX_PI/4, 1.0f, 1.0f, 1000.0f );		// gmpbigsun: 0.5f, 128.0f -> 1.0f, 1000.0f
 
@@ -1479,14 +1479,14 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 		pObj = *pList++;
 		if( pObj )
 		{
-			if( g_Option.m_nShadow == 1 && pObj->GetType() != OT_MOVER )	continue;	// 무버만 찍는 옵션일땐 무버가 아닌건 스킵
+			if( g_Option.m_nShadow == 1 && pObj->GetType() != OT_MOVER )	continue;	// When the option draws only movers, skip non-movers
 
 			if( pObj->GetType() == OT_MOVER && ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) )
 				continue;
-			if( pObj->m_pModel && pObj->m_pModel->m_pModelElem->m_bShadow )		// 그림자를 드리워야 하는것만 한다.
+			if( pObj->m_pModel && pObj->m_pModel->m_pModelElem->m_bShadow )		// Only do those that need to cast shadows.
 			{
 //				pObj->m_pModel->m_nNoTexture = 1;
-				pObj->m_pModel->m_nNoEffect = 2;	// 키값만 빠지게 하는 스테이트만 사용.
+				pObj->m_pModel->m_nNoEffect = 2;	// Use only the state that drops just the key value.
 				pObj->Render( pd3dDevice );
 				pObj->m_pModel->m_nNoEffect = 0;
 //				pObj->m_pModel->m_nNoTexture = 0;
@@ -1509,7 +1509,7 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	
-	_DrawRect( pd3dDevice, 0, 0, 2048, 2048, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );		// 외곽에 흰색 테두리를 씌우자.
+	_DrawRect( pd3dDevice, 0, 0, 2048, 2048, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );		// Put a white border around the outline.
 
 	extern BOOL s_bLight;
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );	//
@@ -1645,7 +1645,7 @@ void CWorld::SetBoundBoxVertex( CObj* pObj )
 	m_pBoundBoxVertexBuffer->Unlock();
 }
 
-// 카메라 충돌체크 시에만 쓰는듯.. 
+// Seems to be used only for camera collision checks..
 BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, FLOAT* fLength )
 {
 	D3DXVECTOR3 tempVec=(*(vPos)-*(vDest));// /10.0f;
@@ -1657,7 +1657,7 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 	float tempheight;
 	BOOL	b1, b2;
 	b1 = FALSE;	b2 = FALSE;
-	tempVec2 += (tempVec * 10);		// 카메라가 자꾸 지형에 껴들어가서 좀 뺐다.
+	tempVec2 += (tempVec * 10);		// The camera kept getting stuck in the terrain, so I removed some.
 	
 	BOOL  bWaterChkDn = FALSE;
 	BOOL  bWaterChkUp = FALSE;
@@ -1684,18 +1684,18 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		tempVec2+=tempVec;
 		tempheight=GetLandHeight( tempVec2.x, tempVec2.z );
 		
-		// 카메라를 약간 더 들어주기 위해서 수정 - 07.10.24 - micky
-		if(tempVec2.y<tempheight+0.6f)		//sun: 11, 피킹 문제 수정
+		// Modified to raise the camera slightly more - 07.10.24 - micky
+		if(tempVec2.y<tempheight+0.6f)		//sun: 11, Picking issue fix
 		{
 			b1 = TRUE;
-			vDist1 = tempVec2 - *vDest;		// 사람에서 교차점까지의 방향벡터
+			vDist1 = tempVec2 - *vDest;		// Direction vector from the person to the intersection point
 //			*(vOut)=tempVec2;
 //			vOut->y+=1.1f;
 //			return TRUE;
 			break;
 		}
 
-		// 케릭터가 물위에 있고, 잠기지 않았다면 수면 충돌체크하여 카메라가 물속으로 안들어가게 처리함.
+		// If the character is on water and not submerged, check collision with the water surface so the camera does not go underwater.
 		D3DXVECTOR3 vWaterVec = tempVec2;
 		//vWaterVec.y+=0.5f;
 		if( bWaterChkDn )
@@ -1714,20 +1714,20 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 	{
 		b2 = TRUE;
 
-		//gmpbigsun( 20100817 ) : 오브젝트와의 충돌 지점 강제로 높임, 카메라가 오브젝트를 뚫는현상을 어느정도 완화, 나중에 제대로 고치자.
+		//gmpbigsun( 20100817 ) : Forcibly raised the collision point with objects, somewhat mitigating the camera clipping through objects; fix properly later.
 		if( vIntersect.y < vPos->y )
 			vIntersect.y -= .6f;			
 		else vIntersect.y += .6f;			
 
-		vDist2 = vIntersect - *vDest;		// 사람에서 교차점까지의 방향벡터
+		vDist2 = vIntersect - *vDest;		// Direction vector from the person to the intersection point
 //		*vOut = vIntersect;
 	}
 	FLOAT	fDist1, fDist2;
-	if( b1 == TRUE && b2 == TRUE )	// 지형이랑 오브젝트 모두 교차했다
+	if( b1 == TRUE && b2 == TRUE )	// Intersected with both terrain and objects
 	{
 		fDist1 = D3DXVec3LengthSq( &vDist1 );
 		fDist2 = D3DXVec3LengthSq( &vDist2 );
-		if( fDist1 < fDist2 )		// 그중 가까운놈으로 씀
+		if( fDist1 < fDist2 )		// Use the closer one of them
 		{
 			*fLength = D3DXVec3Length( &vDist1 );
 			*vOut = tempVec2;
@@ -1739,20 +1739,20 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		}
 		return TRUE;
 	} else
-	if( b1 )	// 지형에만 부딪혔다.
+	if( b1 )	// Hit only terrain.
 	{
 		*fLength = D3DXVec3Length( &vDist1 );		
 		*vOut = tempVec2;
 		return TRUE;
 	} else
-	if( b2 )	// 오브젝트에만 부딪혔다
+	if( b2 )	// Hit only objects
 	{
 		*fLength = D3DXVec3Length( &vDist2 );		
 		*vOut = vIntersect;
 		return TRUE;
 	}
 
-	// 아무데도 부딪히지 않았다.
+	// Hit nothing.
 	*fLength = length;
 	return FALSE;
 }
@@ -1769,7 +1769,7 @@ void CWorld::SetLight( BOOL bLight )
 	pLight = GetLight( "direction" );
 
 	ENVIR_INFO* pInfo = GetInContinent( g_pPlayer->GetPos( ) );
-	if( pInfo && m_kCurContinent._bUseEnvir )		// 대륙 안이고 대륙정보를 이용할 경우만 !!
+	if( pInfo && m_kCurContinent._bUseEnvir )		// Only when inside a continent and using continent info !!
 	{
 		if( pLight )
 		{
@@ -1816,21 +1816,21 @@ void CWorld::SetLight( BOOL bLight )
 	{
 		if( pLight )
 		{		
-			// 음영 변화 
+			// Shade change
 			pLight->Diffuse.r = ((m_dwDiffuse>>16) & 0xff) / 255.f;
 			pLight->Diffuse.g = ((m_dwDiffuse>>8) & 0xff)  / 255.f;
 			pLight->Diffuse.b = ((m_dwDiffuse) & 0xff)     / 255.f;
 
-			// 변화 없음 
+			// No change
 			pLight->Specular.r = 1.0f;
 			pLight->Specular.g = 1.0f;
 			pLight->Specular.b = 1.0f;
-			// 전체 변화 
+			// Full change
 			pLight->Ambient.r  = ((m_dwAmbient>>16) & 0xff) / 255.f;
 			pLight->Ambient.g  = ((m_dwAmbient>>8) & 0xff)  / 255.f;
 			pLight->Ambient.b  = ((m_dwAmbient) & 0xff)     / 255.f;
 
-			if( g_Option.m_nBloom )		// 뽀샤시 옵션이 켜져있을땐 조명을 좀 낮춰줘야 한다. 안그러면 너무 밝아.
+			if( g_Option.m_nBloom )		// When the glow (bloom) option is on, lighting must be lowered a bit. Otherwise it is too bright.
 			{
 				pLight->Diffuse.r *= 0.6f;
 				pLight->Diffuse.g *= 0.6f;
@@ -1846,11 +1846,11 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Diffuse.r  += 0.1f;
 			pLight->Diffuse.g  += 0.1f;
 			pLight->Diffuse.b  += 0.1f;
-			// 변화 없음 
+			// No change
 			pLight->Specular.r = 2.0f;
 			pLight->Specular.g = 2.0f;
 			pLight->Specular.b = 2.0f;
-			// 주변 
+			// Ambient
 			pLight->Ambient.r  *= 0.6f;
 			pLight->Ambient.g  *= 0.6f;
 			pLight->Ambient.b  *= 0.6f;
@@ -1874,11 +1874,11 @@ void CWorld::SetLight( BOOL bLight )
 		
 			int nHour = 8, nMin = 0;
 	#ifdef __CLIENT
-			// 클라이언트는 시간을 g_GameTimer에서 가져온다. 
+			// The client gets the time from g_GameTimer.
 			nHour = g_GameTimer.m_nHour;
 			nMin  = g_GameTimer.m_nMin ;
 	#else
-			// 비스트는 시간을 m_nLightHour에서 가져온다.
+			// Beast gets the time from m_nLightHour.
 			if( m_nLightType == 1 )
 				nHour = m_nLightHour;
 	#endif
@@ -1900,20 +1900,20 @@ void CWorld::SetLight( BOOL bLight )
 			lightColorPrv.b2 += ( lightColor.b2 - lightColorPrv.b2) * nMin / 60;
 			// 60(minMax) : 15(curMin) = 0.5(colorDistant) : x(curCol)
 
-			// 음영 변화 
+			// Shade change
 			pLight->Diffuse.r  = lightColorPrv.r1;
 			pLight->Diffuse.g  = lightColorPrv.g1;
 			pLight->Diffuse.b  = lightColorPrv.b1;
-			// 변화 없음 
+			// No change
 			pLight->Specular.r = 1.0f;
 			pLight->Specular.g = 1.0f;
 			pLight->Specular.b = 1.0f;
-			// 전체 변화 
+			// Full change
 			pLight->Ambient.r  = lightColorPrv.r2;
 			pLight->Ambient.g  = lightColorPrv.g2;
 			pLight->Ambient.b  = lightColorPrv.b2;
 
-			if( g_Option.m_nBloom )		// 뽀샤시 옵션이 켜져있을땐 조명을 좀 낮춰줘야 한다. 안그러면 너무 밝아.
+			if( g_Option.m_nBloom )		// When the glow (bloom) option is on, lighting must be lowered a bit. Otherwise it is too bright.
 			{
 				pLight->Diffuse.r *= 0.6f;
 				pLight->Diffuse.g *= 0.6f;
@@ -1930,11 +1930,11 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Diffuse.r  *= 1.1f;
 			pLight->Diffuse.g  *= 1.1f;
 			pLight->Diffuse.b  *= 1.1f;
-			// 변화 없음 
+			// No change
 			pLight->Specular.r = 2.0f;
 			pLight->Specular.g = 2.0f;
 			pLight->Specular.b = 2.0f;
-			// 주변 
+			// Ambient
 			pLight->Ambient.r  *= 1.0f;
 			pLight->Ambient.g  *= 1.0f;
 			pLight->Ambient.b  *= 1.0f;
@@ -1942,11 +1942,11 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Diffuse.r  *= 1.1f;
 			pLight->Diffuse.g  *= 1.1f;
 			pLight->Diffuse.b  *= 1.1f;
-			// 변화 없음 
+			// No change
 			pLight->Specular.r = 2.0f;
 			pLight->Specular.g = 2.0f;
 			pLight->Specular.b = 2.0f;
-			// 주변 
+			// Ambient
 			pLight->Ambient.r  *= 0.7f;
 			pLight->Ambient.g  *= 0.7f;
 			pLight->Ambient.b  *= 0.7f;
@@ -1979,7 +1979,7 @@ void CWorld::SetLight( BOOL bLight )
 	m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, dwAmbient );//D3DCOLOR_ARGB( 0,0,0,0) ); //m_dwAmbient );//D3DCOLOR_ARGB( 255,128,128,128) );//D3DCOLOR_ARGB( 255,50,50,70) );
 	::SetLight( bLight );
 
-	// 기본 패터리얼 정의 
+	// Define default material
 	m_pd3dDevice->SetMaterial( &m_baseMaterial );
 	
 #endif // not WORLDSERVER
@@ -2053,8 +2053,8 @@ HRESULT CWorld::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		if( m_apLand[ i ] )
 			m_apLand[ i ]->RestoreDeviceObjects( pd3dDevice );
 	}
-	// 바운드 박스 버텍스 버퍼 만들기 
-	m_nBoundBoxVertexNum = 12 * 2; // 라인수 * 점 ( 하나의 라인은 점 두쌍 )
+	// Create bound box vertex buffer
+	m_nBoundBoxVertexNum = 12 * 2; // number of lines * points ( one line is a pair of points )
 	hr = m_pd3dDevice->CreateVertexBuffer( 
 		m_nBoundBoxVertexNum * sizeof( BOUNDBOXVERTEX ),
 		D3DUSAGE_WRITEONLY, D3DFVF_BOUNDBOXVERTEX,
@@ -2150,70 +2150,70 @@ HRESULT CWorld::StaticRestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		g_pIB->Lock( 0, 0, (void**)&pIB, 0 );
 
 		WORD tempTriList[]={
-			// LOD level 0 아래쪽 삼각형 32개의 index
+			// Indices of the 32 bottom triangles of LOD level 0
 			0,10,1, 1,10,2, 2,10,11, 2,11,12, 2,12,3, 3,12,4, 4,12,13, 4,13,14, 4,14,5, 5,14,6, 6,14,15, 6,15,16, 6,16,7, 7,16,8,
 			10,20,11, 11,20,12, 12,20,21, 12,21,22, 12,22,13, 13,22,14, 14,22,23, 14,23,24, 14,24,15, 15,24,16,
 			20,30,21, 21,30,22, 22,30,31, 22,31,32, 22,32,23, 23,32,24, 30,40,31, 31,40,32,
-			// LOD level 0 왼쪽 삼각형 32개의 index
+			// Indices of the 32 left triangles of LOD level 0
 			8,16,17, 16,24,25, 16,25,26, 16,26,17, 24,32,33, 24,33,34, 24,34,25, 25,34,26, 26,34,35,
 			32,40,41, 32,41,42, 32,42,33, 33,42,34, 34,42,43, 34,43,44, 34,44,35, 40,50,41, 41,50,42, 42,50,51, 42,51,52, 42,52,43, 43,52,44, 44,52,53,
 			50,60,51, 51,60,52, 52,60,61, 52,61,62, 52,62,53, 60,70,61, 61,70,62, 62,70,71, 70,80,71,
-			// LOD level 0 오른쪽 삼각형 32개의 index
+			// Indices of the 32 right triangles of LOD level 0
 			0,9,10, 9,18,10, 10,18,19, 10,19,20, 18,27,28, 18,28,19, 19,28,20, 20,28,29, 20,29,30,
 			27,36,28, 28,36,37, 28,37,38, 28,38,29, 29,38,30, 30,38,39, 30,39,40, 36,45,46, 36,46,37, 37,46,38, 38,46,47, 38,47,48, 38,48,39, 39,48,40,
 			45,54,46, 46,54,55, 46,55,56, 46,56,47, 47,56,48, 54,63,64, 54,64,55, 55,64,56, 63,72,64,
-			// LOD level 0 윗쪽 삼각형 32개의 index
+			// Indices of the 32 top triangles of LOD level 0
 			48,49,40, 40,49,50, 48,56,57, 48,57,58, 48,58,49, 49,58,50, 50,58,59, 50,59,60,
 			56,64,65, 56,65,66, 56,66,57, 57,66,58, 58,66,67, 58,67,68, 58,68,59, 59,68,60, 60,68,69, 60,69,70,
 			64,72,73, 64,73,74, 64,74,65, 65,74,66, 66,74,75, 66,75,76, 66,76,67, 67,76,68, 68,76,77, 68,77,78, 68,78,69, 69,78,70, 70,78,79, 70,79,80,
-			// LOD level 0에서 LOD level 1에 연결시키는 아래쪽 삼각형 12개의 index
+			// Indices of the 12 bottom triangles connecting LOD level 0 to LOD level 1
 			0,10,2, 2,10,20, 2,20,4, 4,20,22, 4,22,24, 4,24,6, 6,24,16, 6,16,8,
 			20,30,22, 22,30,40, 22,40,32, 22,32,24,
-			// LOD level 0에서 LOD level 1에 연결시키는 왼쪽 삼각형 12개의 index
+			// Indices of the 12 left triangles connecting LOD level 0 to LOD level 1
 			8,16,26, 16,24,26, 32,40,42, 32,42,24, 24,42,44, 24,44,26,
 			40,50,42, 42,50,60, 42,60,44, 44,60,62, 60,70,62, 62,70,80,
-			// LOD level 0에서 LOD level 1에 연결시키는 오른쪽 삼각형 12개의 index
+			// Indices of the 12 right triangles connecting LOD level 0 to LOD level 1
 			0,18,10, 10,18,20, 20,18,36, 20,36,38, 20,38,30, 30,38,40,
 			36,54,56, 36,56,38, 38,56,48, 38,48,40, 54,72,64, 54,64,56,
-			// LOD level 0에서 LOD level 1에 연결시키는 윗쪽 삼각형 12개의 index
+			// Indices of the 12 top triangles connecting LOD level 0 to LOD level 1
 			48,56,58, 48,58,40, 50,40,58, 50,58,60,
 			64,72,74, 64,74,56, 56,74,76, 58,56,76, 58,76,60, 60,76,78, 60,78,70, 70,78,80,
 
-			// LOD level 1 아래쪽 삼각형 8개의 index
+			// Indices of the 8 bottom triangles of LOD level 1
 			0,20,2, 2,20,4, 4,20,22, 4,22,24, 4,24,6, 6,24,8, 20,40,22, 22,40,24,
-			// LOD level 1 왼쪽 삼각형 8개의 index
+			// Indices of the 8 left triangles of LOD level 1
 			8,24,26, 24,40,42, 24,42,44, 24,44,26, 40,60,42, 42,60,44, 44,60,62, 60,80,62,
-			// LOD level 1 오른쪽 삼각형 8개의 index
+			// Indices of the 8 right triangles of LOD level 1
 			0,18,20, 18,36,20, 20,36,38, 20,38,40, 36,54,56, 36,56,38, 38,56,40, 54,72,56,
-			// LOD level 1 윗쪽 삼각형 8개의 index
+			// Indices of the 8 top triangles of LOD level 1
 			40,56,58, 40,58,60, 56,72,74, 56,74,76, 56,76,58, 58,76,60, 60,76,78, 60,78,80,
-			// LOD level 1에서 LOD level 2에 연결시키는 아래쪽 삼각형 4개의 index
+			// Indices of the 4 bottom triangles connecting LOD level 1 to LOD level 2
 			4,0,20, 4,20,40, 4,40,24, 4,24,8,
-			// LOD level 1에서 LOD level 2에 연결시키는 왼쪽 삼각형 4개의 index
+			// Indices of the 4 left triangles connecting LOD level 1 to LOD level 2
 			44,8,24, 44,24,40, 44,40,60, 44,60,80,
-			// LOD level 1에서 LOD level 2에 연결시키는 오른쪽 삼각형 4개의 index
+			// Indices of the 4 right triangles connecting LOD level 1 to LOD level 2
 			36,72,56, 36,56,40, 36,40,20, 36,20,0,
-			// LOD level 1에서 LOD level 2에 연결시키는 윗쪽 삼각형 4개의 index
+			// Indices of the 4 top triangles connecting LOD level 1 to LOD level 2
 			76,80,60, 76,60,40, 76,40,56, 76,56,72,
 
-			// LOD level 2 아래쪽 삼각형 2개의 index
+			// Indices of the 2 bottom triangles of LOD level 2
 			4,0,40, 4,40,8,
-			// LOD level 2 왼쪽 삼각형 2개의 index
+			// Indices of the 2 left triangles of LOD level 2
 			44,8,40, 44,40,80,
-			// LOD level 2 오른쪽 삼각형 2개의 index
+			// Indices of the 2 right triangles of LOD level 2
 			36,72,40, 36,40,0,
-			// LOD level 2 윗쪽 삼각형 2개의 index
+			// Indices of the 2 top triangles of LOD level 2
 			76,80,40, 76,40,72,
-			// LOD level 2에서 LOD level 3에 연결시키는 아래쪽 삼각형 1개의 index
+			// Index of the 1 bottom triangle connecting LOD level 2 to LOD level 3
 			0,40,8,
-			// LOD level 2에서 LOD level 3에 연결시키는 왼쪽 삼각형 1개의 index
+			// Index of the 1 left triangle connecting LOD level 2 to LOD level 3
 			8,40,80,
-			// LOD level 2에서 LOD level 3에 연결시키는 오른쪽 삼각형 1개의 index
+			// Index of the 1 right triangle connecting LOD level 2 to LOD level 3
 			0,72,40,
-			// LOD level 2에서 LOD level 3에 연결시키는 윗쪽 삼각형 1개의 index
+			// Index of the 1 top triangle connecting LOD level 2 to LOD level 3
 			40,72,80,
 
-			// LOD level 3의 삼각형 2개의 index
+			// Indices of the 2 triangles of LOD level 3
 			0,72,8, 8,72,80
 		};
 		memcpy( pIB, tempTriList, (128+48+32+16+8+4+2)*3 * sizeof( WORD ) );
@@ -2290,10 +2290,10 @@ CObj *GetLastPickObj( void )
 }
 
 //
-// 필드의 클릭한 지점을 얻기
-// [in] point는 클라이언트 화면의 좌표 
-// [out] pVector는 목표 좌표 
-// pOut : 피킹한곳의 삼각형 버텍스 3개의 시작 포인터
+// Get the clicked point on the field
+// [in] point is client screen coordinates
+// [out] pVector is the target coordinates
+// pOut : start pointer of the 3 triangle vertices at the picked location
 BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMATRIX* pmatView, D3DXVECTOR3* pVector, BOOL bObject )
 {
 	if( m_pCamera == NULL )
@@ -2310,7 +2310,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
 	FLOAT fNearDist = m_fFarPlane;                    
 	CObj* pObj = NULL;
-	D3DXVECTOR3 vPickObj = D3DXVECTOR3( 0, 0, 0 );	// 오브젝트에 피킹된좌표.
+	D3DXVECTOR3 vPickObj = D3DXVECTOR3( 0, 0, 0 );	// Coordinates picked on the object.
 
 
 	GetPickRay( rect, point, pmatProj, pmatView, &vPickRayOrig, &vPickRayDir );
@@ -2320,7 +2320,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 		pObj = CWorld::PickObject( rect, point, pmatProj, pmatView, 0xffffffff, CMover::GetActiveObj(), pVector, TRUE );
 		if( pObj ) 
 		{
-			vPickObj = *pVector;		// 오브젝트에 피킹되었으면 받아둠.
+			vPickObj = *pVector;		// If picked on an object, save it.
 //			bTriangle1 = TRUE;
 //			return TRUE;
 		}
@@ -2360,7 +2360,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 						{
 							if( fDist < fNearDist ) 
 							{ 
-								//sun: 11, 피킹 문제 수정( 071025 )
+								//sun: 11, Picking issue fix ( 071025 )
 								D3DXVECTOR3 vNormal;
 								D3DXVECTOR3	vRay;
 								D3DXVECTOR3	vLine1 = v1 - v3;
@@ -2378,7 +2378,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 						{
 							if( fDist < fNearDist ) 
 							{
-								//sun: 11, 피킹 문제 수정
+								//sun: 11, Picking issue fix
 								D3DXVECTOR3 vNormal;
 								D3DXVECTOR3	vRay;
 								D3DXVECTOR3	vLine1 = v2 - v3;
@@ -2400,16 +2400,16 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 	
 	if( bTriangle1 || pObj )
 	{
-		// 오브젝트에 피킹되었을 수도 있고 땅에 피킹되었을 수도 있다. 가까운놈을 써야한다.
+		// It may have been picked on an object or on the ground. Use the closer one.
 		if( pObj )
 		{
 			D3DXVECTOR3 vDist = vPickObj - vPickRayOrig;
-			FLOAT fDistSq1 = D3DXVec3LengthSq( &vDist );	// 레이와 오브젝트 피킹 지점까지의 거리
+			FLOAT fDistSq1 = D3DXVec3LengthSq( &vDist );	// Distance from the ray to the object pick point
 			vDist = *pVector - vPickRayOrig;
-			FLOAT fDistSq2 = D3DXVec3LengthSq( &vDist );	// 레이와 지형 피킹지점까지의 거리.
-			if( fDistSq1 < fDistSq2 )	// 오브젝트 피킹이 더 가까우면.
+			FLOAT fDistSq2 = D3DXVec3LengthSq( &vDist );	// Distance from the ray to the terrain pick point.
+			if( fDistSq1 < fDistSq2 )	// If the object pick is closer.
 			{
-				*pVector = vPickObj;	// 바꾼다.
+				*pVector = vPickObj;	// Swap.
 				D3DXVECTOR3 *pTri = ::GetLastPickTri();
 				if( pOut )
 				{
@@ -2417,17 +2417,17 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 					D3DXVec3TransformCoord( &pOut[1], &pTri[1], pObj->GetMatrixWorldPtr() );
 					D3DXVec3TransformCoord( &pOut[2], &pTri[2], pObj->GetMatrixWorldPtr() );
 				}
-				s_pLastPickObj = pObj;		// 마지막으로 피킹된 오브젝트.
+				s_pLastPickObj = pObj;		// Last picked object.
 			} else
 			{
 				if( pOut )
-					GetLandTri( pVector->x, pVector->z, pOut );		// 지형에 피킹됐으면 지형삼각형 꺼냄.
+					GetLandTri( pVector->x, pVector->z, pOut );		// If picked on terrain, take out the terrain triangle.
 				s_pLastPickObj = NULL;
 			}
 		} else
 		{
 			if( pOut )
-				GetLandTri( pVector->x, pVector->z, pOut );		// 지형에 피킹됐으면 지형삼각형 꺼냄.
+				GetLandTri( pVector->x, pVector->z, pOut );		// If picked on terrain, take out the terrain triangle.
 			s_pLastPickObj = NULL;
 		}
 		return TRUE;
@@ -2474,7 +2474,7 @@ BOOL CWorld::IsPickTerrain( RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMA
 				int tempx = (int)( vPickRayCur.x );//( (int)vPickRayCur.x / MPU ) * MPU;//(pLand->m_nWorldX+x*PATCH_SIZE+px)*MPU;
 				int tempy = (int)( vPickRayCur.z );//( (int)vPickRayCur.z / MPU ) * MPU;//(pLand->m_nWorldY+y*PATCH_SIZE+py)*MPU;
 
-				//gmpbigsun : MPU -> m_iMPU로 수정됨
+				//gmpbigsun : MPU changed to m_iMPU
 				v1=D3DXVECTOR3( (FLOAT)( tempx			), GetLandHeight( ( FLOAT ) tempx		  , ( FLOAT ) tempy )		  , (FLOAT)( tempy ) );
 				v2=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy )		  , (FLOAT)( tempy ) );
 				v3=D3DXVECTOR3( (FLOAT)( tempx			), GetLandHeight( ( FLOAT ) tempx		  , ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
@@ -2491,13 +2491,13 @@ BOOL CWorld::IsPickTerrain( RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMA
 			}
 		}
 		vLength = vPickRayOrig - vPickRayCur;
-	} while( D3DXVec3LengthSq( &vLength ) < fFarPlaneSq );	// Sq버전으로 바꿈. -xuzhu-
+	} while( D3DXVec3LengthSq( &vLength ) < fFarPlaneSq );	// Changed to Sq version. -xuzhu-
 	if( bTriangle1 )
 		return TRUE;
 	return FALSE;
 }
 
-// 주어진 레이와 충돌하는 바닥을 체크.
+// Check the floor colliding with the given ray.
 FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVECTOR3 &vPickRayDir )
 {
 	if( m_pCamera == NULL )
@@ -2546,7 +2546,7 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 			}
 		}
 		vLength = vPickRayOrig - vPickRayCur;
-	} while( D3DXVec3LengthSq( &vLength ) < fFarPlaneSq );	// Sq버전으로 바꿈. -xuzhu-
+	} while( D3DXVec3LengthSq( &vLength ) < fFarPlaneSq );	// Changed to Sq version. -xuzhu-
 	if( bTriangle1 )
 		return fNearDist;
 	return 0;
@@ -2555,9 +2555,9 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 
 
 //
-// 필드의 클릭한 지점을 얻기
-// [in] point는 클라이언트 화면의 좌표 
-// [out] pVector는 목표 좌표 
+// Get the clicked point on the field
+// [in] point is client screen coordinates
+// [out] pVector is the target coordinates
 //
 CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj, D3DXMATRIX* pmatView, DWORD dwObjectFilter, CObj* pExceptionObj, D3DXVECTOR3* pVector, BOOL bOnlyTopPick, BOOL bOnlyNPC )
 {
@@ -2598,8 +2598,8 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 			{
 				if( pObj != pExceptionObj && ( ObjTypeToObjFilter( pObj->GetType() ) & dwObjectFilter ) ) 
 				{
-					if( bOnlyNPC && pObj->GetType() == OT_MOVER )	// bOnlyNPC옵션이 켜져있을때
-						if( ((CMover*)pObj)->IsPlayer() )	continue;	// 플레이어는 스킵.
+					if( bOnlyNPC && pObj->GetType() == OT_MOVER )	// When the bOnlyNPC option is on
+						if( ((CMover*)pObj)->IsPlayer() )	continue;	// Skip players.
 
 					pNonCullObjs[ nNonCullNum++ ] = pObj;
 				}
@@ -2612,10 +2612,10 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 	{
 		CObj* pObj = (CObj*)pNonCullObjs[ i ];
 		nCount++;
-		if( pObj->GetType() == OT_MOVER && ((CMover*)pObj)->IsDie() )	// 죽은사람은 바운딩박스로 검사하지 않음.(바운딩박스랑 맞지 않는다).
+		if( pObj->GetType() == OT_MOVER && ((CMover*)pObj)->IsDie() )	// Dead people are not checked with the bounding box. (It does not match the bounding box).
 			bPick = pObj->m_pModel->Intersect( vPickRayOrig, vPickRayDir, pObj->GetMatrixWorld(), &vIntersect, &fDist );
 		else
-			bPick = pObj->Pick( &vPickRayOrig, &vPickRayDir, &vIntersect, &fDist ); // 그외는 바운딩박스 먼저 검사후, 세밀검사.
+			bPick = pObj->Pick( &vPickRayOrig, &vPickRayDir, &vIntersect, &fDist ); // Others: check the bounding box first, then do a detailed check.
 		if( bPick )
 		{
 			if( fDist < fNearDist )
@@ -2677,8 +2677,8 @@ CObj* CWorld::PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmat
 						{
 							if( ((CMover*)pObj)->IsDie() )
 								continue;
-//sun: 9, 9-10차 펫
-							// 다른 사람이 소환한 펫이면,
+//sun: 9, 9-10th pet
+							// If it is a pet summoned by another person,
 							if( ( (CMover*)pObj )->GetId() == NULL_ID && pObj != g_pPlayer->m_pet.GetObj() )
 								continue;
 
@@ -2695,7 +2695,7 @@ CObj* CWorld::PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmat
 	{
 		CObj* pObj = (CObj*)pNonCullObjs[ i ];
 		bAABB = bBoundBox;
-		if( pObj->GetType() == OT_CTRL )		// 컨트롤은 바운딩박스로만 체크하면 안됨.
+		if( pObj->GetType() == OT_CTRL )		// Controls must not be checked with the bounding box only.
 			bAABB = FALSE;
 		if( pObj->Pick( &vPickRayOrig, &vPickRayDir, &vIntersect, &fDist, bAABB ) )
 		{
@@ -2759,8 +2759,8 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 						{
 							if( ((CMover*)pObj)->IsDie() )
 								continue;
-//sun: 9, 9-10차 펫
-							// 다른 사람이 소환한 펫이면,
+//sun: 9, 9-10th pet
+							// If it is a pet summoned by another person,
 							if( ( (CMover*)pObj )->GetId() == NULL_ID && pObj != g_pPlayer->m_pet.GetObj() )
 								continue;
 

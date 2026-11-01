@@ -97,7 +97,7 @@ void FLContribution::TryRewardAllUser()
 		if( pUser == NULL )
 			continue;
 
-		//개인 보상
+		//Personal reward
 		for( FLContribution::UserRewardVec::iterator itUserReward = m_vecReward_User.begin(); itUserReward != m_vecReward_User.end(); ++itUserReward )
 		{
 			IUserReward * p = *itUserReward;

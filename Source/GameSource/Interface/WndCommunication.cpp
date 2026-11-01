@@ -84,7 +84,7 @@ void CWndEditChat::OnKillFocus(CWndBase* pNewWnd)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 채팅 윈도 
+// Chat window 
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -171,14 +171,14 @@ CWndChat::CWndChat()
 {
 	m_pWndCommand = NULL;
 //	m_timerInsMsg.Set( MIN( 1 ) );
-	m_timerInsMsg.Set( MIN( 2 ) );  // 도움말 표시 간격 증가
+	m_timerInsMsg.Set( MIN( 2 ) );  // Increase help display interval
 	m_timerAlertGGrade.Set( MIN(60) );	//sun: 10, __CSC_GAME_GRADE
 	m_nInsMsgCnt = 0;
 	m_bChatLock = FALSE;
 	m_bMoveLock = FALSE;
 	m_pWndChatFilter = NULL;
 	m_nHistoryIndex = 0;
-	m_bChatLog = FALSE;		//sun: 8차, 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off Neuz
+	m_bChatLog = FALSE;		//sun: 8th, use 'T' key, hide other player's level, toggle all windows on/off Neuz
 	g_WndMng.m_pWndChatNotice = NULL;
 	m_nMode = MODE_NORMAL;
 }
@@ -207,7 +207,7 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 		if( m_strArray.GetSize() && m_timerInsMsg.TimeOut() )
 		{
 			m_timerInsMsg.Reset();
-			//string = "[도움말] ";
+			//string = "[Help] ";
 			string  = prj.GetText(TID_SYS_HELP);
 			string += " ";
 			string += m_strArray.GetAt( m_nInsMsgCnt );
@@ -222,7 +222,7 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 	if(m_timerAlertGGrade.TimeOut())
 	{
 		m_timerAlertGGrade.Reset();
-		//PK서버 구분  12세 or 15세
+		//PK server distinction 12 years or 15 years
 		if(g_eLocal.GetState( EVE_PK ))
 			g_WndMng.PutString( prj.GetText(TID_SYS_ALERTGGRADE_PK), NULL, 0xffffff00, CHATSTY_HELP );
 		else
@@ -234,7 +234,7 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 
 	BOOL bCanPartyChat = g_Party.IsMember( g_pPlayer->m_idPlayer );
 
-	//Event arena 에서는 파티챗 사용가능
+	//Party chat is available in the Event arena
 	if( FALSE == bCanPartyChat )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld();
@@ -247,7 +247,7 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR || g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_HK )
 	{
 		//static TCHAR text[12] = { 0 };
-		TCHAR text[12] = { 0, };	//gmpbigsun(20100809) : text가 static해서 항상 초기화되지 않는 문제가 있다.
+		TCHAR text[12] = { 0, };	//gmpbigsun(20100809) : There is a problem that text is static so it is not always initialized.
 		static wchar_t* wText = g_imeMgr.GetStringIndicator();
 
 		if( wText )
@@ -338,7 +338,7 @@ void CWndChat::OnInitialUpdate()
 	}
 	pWndEdit->SetNativeMode();
 
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, Removed <Level??>, chat window modification, removed Penya trade cancel button
 	CRect rectEdit = m_wndEdit.GetWndRect();
 	rectEdit.left = rectEdit.left - 90;
 	m_wndEdit.SetWndRect( rectEdit );
@@ -459,9 +459,9 @@ void CWndChat::OnInitialUpdate()
 */
 	//LPBYTE m_wndChatEdit[3];
 	//CSize sizeWndChatEdit[3];
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, Removed <Level??>, chat window modification, removed Penya trade cancel button
 
-	//flyingjin : Default 폴더를 없애고 국가별 폴더로 넣어준다
+	//flyingjin : Remove the Default folder and put in per-country folders
 	LoadTGA( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndChatEdit00_1.tga" ), &m_wndChatEdit[0] );
 //	LoadTGA( MakePath( DIR_THEME, "WndChatEdit00.tga" ), &m_wndChatEdit[0] );	
 
@@ -494,7 +494,7 @@ void CWndChat::OnInitialUpdate()
 
 	m_timerInputTimeOut.Set( SEC( 300 ) );
 
-	//sun: 시스템 메세지 윈도우화... Neuz
+	//sun: System message windowing... Neuz
 	if( g_WndMng.m_pWndChatLog == NULL )
 	{
 		g_WndMng.m_pWndChatLog = new CWndChatLog;
@@ -529,7 +529,7 @@ void CWndChat::OnInitialUpdate()
 			pWndCheck3->SetCheck(g_WndMng.m_pWndChatLog->m_bVisible);
 	}
 
-	//19차부로 보물상자 텍스트창은 제거되고 시스템 메세지로 분류됨.
+	//As of the 19th update, the treasure chest text window was removed and classified as a system message.
 	if(_GetContentState(CT_TREASURE_CHEST) == CS_VER1 && CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		if(g_WndMng.m_pWndChatNotice == NULL)
@@ -662,7 +662,7 @@ void CWndChat::SetChannel( BOOL bForced )
 		case CHATSTY_ALL	: nChannel = 5;	break;
 	}
 
-	//gmpbigsun: #16358, 필터 버튼을 누름과 동시에 해당채털의 필터를 강제로 활성화 시킨다.
+	//gmpbigsun: #16358, Forcibly enable the filter of the corresponding chat channel as soon as the filter button is pressed.
 	if( bForced )
 		g_Option.m_dwChatFilter[ nChannel ] |= CWndChat::m_nChatChannel;
 
@@ -721,7 +721,7 @@ void CWndChat::OnDestroyChildWnd( CWndBase* pWndChild )
 	if( m_pWndChatFilter == pWndChild )
 	{
 		SAFE_DELETE( m_pWndChatFilter );
-		//ChatFilter Wnd Destroy후 Focus가 World로 되어있지 않아 이동키가 먹지 않기 때문에 SetFocus해줌.
+		//After the ChatFilter Wnd is destroyed, focus is not on World so movement keys do not work, so SetFocus is called.
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
 		if( pWndWorld ) 
 			pWndWorld->SetFocus();
@@ -778,16 +778,16 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-		case WIDC_CHECK1: // 채팅 입력창 잠구기 
+		case WIDC_CHECK1: // Lock chat input window 
 			{
 				CWndButton* pWndCheck = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 				m_bChatLock = pWndCheck->GetCheck();
 			}
 			break;
-		//sun: 시스템 메세지 윈도우화... Neuz
-		case WIDC_CHECK3: // 시스탐창
+		//sun: System message windowing... Neuz
+		case WIDC_CHECK3: // System window
 			{
-				m_bChatLog = !m_bChatLog;		//sun: 8차, 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off Neuz
+				m_bChatLog = !m_bChatLog;		//sun: 8th, use 'T' key, hide other player's level, toggle all windows on/off Neuz
 
 				if( g_WndMng.m_pWndChatLog )
 				{
@@ -815,7 +815,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_MOVELOCK: // 이동 잠그기
+		case WIDC_MOVELOCK: // Lock movement
 			{
 				CWndButton* pWndCheck = (CWndButton*)GetDlgItem( WIDC_MOVELOCK );
 				m_bMoveLock = pWndCheck->GetCheck();
@@ -877,13 +877,13 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				SetFocus();
 			}
-		case WIDC_HEAD: // 말머리
+		case WIDC_HEAD: // Prefix tag
 			if( message == EN_RETURN )
 			{
 				g_WndMng.SetFocus();
 			}
 			break;
-		case WIDC_EDIT: // 본문
+		case WIDC_EDIT: // Body
 			if( message == EN_UP )		
 			{
 				if( m_strHistory.size() == 0 )
@@ -901,7 +901,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				return TRUE;
 			}		
-			//flyingjin : 채팅창 히스토리 뒷부분 검색 추가 
+			//flyingjin : Added backward search of chat window history 
 			if( message == EN_DOWN )
 			{
 				if( m_strHistory.size() == 0 )
@@ -941,12 +941,12 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				BOOL bHistory = TRUE;
 #ifdef __HYPERLINK_ITEM16
-				//gmpbigsun_WKG : 채팅창에서 엔터입력을 받았다.
+				//gmpbigsun_WKG : Enter input was received in the chat window.
 				//gmpbigsun(100719) : reset temp HLITEM_DATA
 				if( 0 != m_kTempHLData_Send._masterID )
 				{
-					//링크아이템이 입력한 채팅 문자열 안에 있다.
-					//링크아이템 관련 문자열( < ... > ) 를 찾아서 원본과 교체해줘야 한다.
+					//A link item is in the entered chat string.
+					//The link-item related string ( < ... > ) must be found and replaced with the original.
 					CEditString& strOrg = m_wndEdit.m_string;
 					int start = strOrg.Find( "<", 0 );
 					int end = 0;
@@ -1041,7 +1041,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( !m_wndEdit.m_string.IsEmpty() )
 						m_wndEdit.m_string.GetTextFormat(string);
 					
-					g_WndMng.ParsingChat( string );		//gmpbigsun: ParsingChat함수안에서 SendChat
+					g_WndMng.ParsingChat( string );		//gmpbigsun: SendChat inside the ParsingChat function
 					CScanner scanner;
 					scanner.SetProg( m_wndEdit.m_string.LockBuffer() );
 					scanner.GetToken(); // 
@@ -1086,7 +1086,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			else if( message == EN_CHANGE )
 			{
 #ifdef __HYPERLINK_ITEM16
-				//gmpbigsun(100729) : 링크아이템이 있는데 "<", ">" 가 없다면 데이터소멸(유저가 지웠다거나 한 경우)
+				//gmpbigsun(100729) : If there is a link item but no "<", ">", the data is gone (e.g. the user deleted it)
 				if( 0 != m_kTempHLData_Send._masterID )
 				{
 					int lb = m_wndEdit.m_string.Find( "<", 0 );
@@ -1113,7 +1113,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					{
 						CString string; 
 						string = m_wndEdit.m_string.Right( m_wndEdit.m_string.GetLength() - 1 );
-						// 중간에 스페이스가 껴 있으면 닫아버린다.
+						// If a space is in the middle, close it.
 						if( string.Find( ' ' ) == -1 )
 							m_pWndCommand->SelectString( 0, string );
 						else
@@ -1133,7 +1133,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							{
 								m_wndEdit.SetString( "/s " );
 							}
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, Removed <Level??>, chat window modification, removed Penya trade cancel button
 							else if( m_wndEdit.m_string == "/ㅈ " )
 							{
 								m_wndEdit.SetString( "/w " );
@@ -1147,16 +1147,16 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-		case 10000: // 최소화 
+		case 10000: // Minimize 
 			break;
-		case 10001: // 최대화 
+		case 10001: // Maximize 
 			break;
-		case 10002: // 종료
+		case 10002: // End
 			Destroy();
 			break;
 	}
 	
-	//아래 특정 버튼 누를 경우 Focus가 World로 되어있지 않아 이동키가 먹지 않기 때문에 SetFocus해줌.
+	//When the specific buttons below are pressed, focus is not on World so movement keys do not work, so SetFocus is called.
 	if(nID == WIDC_CHECK1 || nID == WIDC_CHECK3 || nID == WIDC_MOVELOCK)
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
@@ -1206,7 +1206,7 @@ void CWndChat::PutString( LPCTSTR lpszString )
 
 	pWndText->AddString( lpszString, m_dwColor, dwPStyle );
 	pWndText->AddString( "\n", m_dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -1245,7 +1245,7 @@ void CWndChat::PutString( LPCTSTR lpszString, DWORD dwColor )
 
 	pWndText->AddString( lpszString, dwColor, dwPStyle );
 	pWndText->AddString( "\n", dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -1282,7 +1282,7 @@ void CWndChat::PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle )
 
 	pWndText->AddString( lpszString, dwColor, dwPStyle );
 	pWndText->AddString( "\n", dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -1572,20 +1572,20 @@ BOOL CWndChat::IsUserMarkHyperlinkParsingValid(
 	int nAdded1stCharacterCounter = nParsing1stCharacterCounter + 1;
 	int nAdded2ndCharacterCounter = nParsing2ndCharacterCounter + 1;
 
-	// 어느 한 문자라도 없으면 안 되고, 각 문자들은 적어도 1칸씩은 띄워져 있어야 함
+	// No character may be missing, and each character must be separated by at least one space
 	if( ( nParsing1stCharacterCounter == -1 || nParsing2ndCharacterCounter == -1 || nParsing3rdCharacterCounter == -1 ) || 
 		!( nAdded1stCharacterCounter < nParsing2ndCharacterCounter && nAdded1stCharacterCounter < nParsing3rdCharacterCounter && nAdded2ndCharacterCounter < nParsing3rdCharacterCounter ) )
 	{
 		return FALSE;
 	}
 
-	// '['와 ':' 사이에 한 글자라도 없다면(타이틀이 없는 것이므로) 무효함
+	// Invalid if there is not even one character between '[' and ':' (no title)
 	if( nParsing1stCharacterCounter == 1 )
 	{
 		return FALSE;
 	}
 
-	// '['와 ':' 사이에 글자가 있더라도 모두 공백(' ')으로 되어 있다면 무효함
+	// Invalid if there are characters between '[' and ':' but all are spaces (' ')
 	int nSubtracted2ndCharacterCounter = nParsing1stCharacterCounter - 1;
 	CString strSpaceAllChecking = strParsing.Mid( 1, nSubtracted2ndCharacterCounter );
 	const char* szSpaceAllChecking = strSpaceAllChecking;
@@ -1605,7 +1605,7 @@ BOOL CWndChat::IsUserMarkHyperlinkParsingValid(
 	}
 	strParsingTitle = strSpaceAllChecking;
 
-	// ':'와 ',' 사이의 문자가 숫자로 되어 있지 않다면 무효함
+	// Invalid if the characters between ':' and ',' are not digits
 	CString strFirstLocation = strParsing.Mid( nAdded1stCharacterCounter, nParsing2ndCharacterCounter - nAdded1stCharacterCounter );
 	BOOL bIntegerFirstLocation = IsInteger( strFirstLocation );
 	if( bIntegerFirstLocation == FALSE )
@@ -1614,7 +1614,7 @@ BOOL CWndChat::IsUserMarkHyperlinkParsingValid(
 	}
 	fParsingPositionX = static_cast< FLOAT >( atoi( strFirstLocation ) );
 
-	// ','와 ']' 사이의 문자가 숫자로 되어 있지 않다면 무효함
+	// Invalid if the characters between ',' and ']' are not digits
 	CString strSecondLocation = strParsing.Mid( nAdded2ndCharacterCounter, nParsing3rdCharacterCounter - nAdded2ndCharacterCounter );
 	BOOL bIntegerSecondLocation = IsInteger( strSecondLocation );
 	int nIntegerSecondLocation = atoi( strSecondLocation );
@@ -1634,7 +1634,7 @@ void CWndChat::OnDestroy()
 }
 void CWndChat::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
-	//sun: 시스템 메세지 윈도우화... Neuz
+	//sun: System message windowing... Neuz
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		AdjustMinRect( &rectWnd, 16 * 29, 16 * 3 );
 	else if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -1680,7 +1680,7 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 	CWndButton* pWndButton2 = (CWndButton*)GetDlgItem( WIDC_HELP   );
 	CWndButton* pWndButton3 = (CWndButton*)GetDlgItem( WIDC_CLOSE  );
 
-	//sun: 시스템 메세지 윈도우화... Neuz
+	//sun: System message windowing... Neuz
 	CWndButton* pWndCheck3  = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 
 	CRect rectEdit;
@@ -1730,7 +1730,7 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		pWndRadio4->Move( rectEdit.TopLeft()  ); 
 		rectEdit.left = 200;
 		pWndRadio5->Move( rectEdit.TopLeft()  ); 
-		//sun: 시스템 메세지 윈도우화... Neuz
+		//sun: System message windowing... Neuz
 		rectEdit.left = rect.right - 200;
 		pWndCheck->Move( rectEdit.TopLeft()  ); 
 		rectEdit.left = rect.right - 150;
@@ -1837,7 +1837,7 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		
 	}
 
-	//flyingjin : 채팅창의 명령어 박스가 따로 그려지는 현상을 방지하기 위해,,, 
+	//flyingjin : To prevent the chat window's command box from being drawn separately,,, 
 	if(m_pWndCommand)
 	{
 		m_pWndCommand->SetVisible(FALSE);
@@ -1874,9 +1874,9 @@ void CWndChat::OnLButtonDown(UINT nFlags, CPoint point)
 #ifdef __HYPERLINK_ITEM16
 	if( 0 != m_nSelectedLineForHLITEM )
 	{
-		//링크 아이템 문자열 범위안에서 클릭댐
-		//서버로 masterID, itemOID를 찾아서 요청한다.
-		if( m_nSelectedLineForHLITEM < 1000 )		//1000라인 이상은 지원하지 않는다.
+		//Clicked within the link item string range
+		//Find masterID, itemOID and request them from the server.
+		if( m_nSelectedLineForHLITEM < 1000 )		//More than 1000 lines are not supported.
 		{
 			DWORD lKey = m_nSelectedLineForHLITEM;
 			DWORD rKey = 0;
@@ -1888,10 +1888,10 @@ void CWndChat::OnLButtonDown(UINT nFlags, CPoint point)
 			{
 				HLITEM_DATA& kData = iter->second;
 
-				//한번도 요청하지 않아서 아이템이 생성되지 않은 경우만 요청한다.
+				//Request only if the item has not been created because it was never requested.
 				if( NULL == kData.pItem )
 				{
-					//서버로 key, masterID, ItemOID 로 아이템 데이터 요청
+					//Request item data from the server using key, masterID, ItemOID
 					T_PACKET_ITEM_LINK kPacketData = { 0 };
 					//mem_set( &kPacketData, 0, sizeof( kPacketData ) );
 					kPacketData.dwStringId = iter->first;
@@ -1980,7 +1980,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 			
 			BOOL bChat = FALSE;
 			
-			// 일반 채팅 검색
+			// Search normal chat
 			int nFindName = str.Find( " :" );
 			if( 0 < nFindName && nFindName < MAX_NAME )
 			{
@@ -1993,7 +1993,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 				}
 			}
 			
-			// 귓속말 검색
+			// Search whispers
 			if( bChat == FALSE )
 			{
 				int nFindName1 = str.Find( "<- [" );
@@ -2018,7 +2018,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 				}
 			}
 			
-			// 외치기 검색( 알림은 빠짐 )
+			// Search shouts ( notices excluded )
 			if( bChat == FALSE )
 			{
 				int nFindName1 = str.Find( "[" );
@@ -2209,7 +2209,7 @@ void CWndChat::AdditionalSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFor
 #ifdef __HYPERLINK_ITEM16
 int CWndChat::GetLineCount( )
 {
-	//현재 문자열로 채워진 마지막 라인을 리턴
+	//Return the last line filled with the current string
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	if( !pWndText )
 		FLERROR_LOG( PROGRAM_NAME, _T( "pWndText is NULL" ) );
@@ -2219,7 +2219,7 @@ int CWndChat::GetLineCount( )
 
 BOOL CWndChat::UpdateLineForHLItems( const int nBegin, const int nCount )
 {
-	//채팅창의 라인이 삭제됐다. 하이퍼링크 아이템 데이터도 재구축 되어야 한다.
+	//A line in the chat window was deleted. The hyperlink item data must be rebuilt too.
 
 	for( HyperLinkItemIter iter = m_cHyperLinkItems.begin(); iter != m_cHyperLinkItems.end(); /*none*/ )
 	{
@@ -2227,12 +2227,12 @@ BOOL CWndChat::UpdateLineForHLItems( const int nBegin, const int nCount )
 		key = key >> 16;
 		if( key >= nBegin && key <= ( nBegin + nCount ) )
 		{
-			//지워진 라인이다, 데이터 삭제
+			//This is a deleted line, delete the data
 			m_cHyperLinkItems.erase( iter++ );
 		}
 		else if( key > ( nBegin + nCount ) )
 		{
-			//라인변경, 키가 바껴야 한다.
+			//Line changed, the key must change.
 
 			DWORD newKey = ( ( nCount - nBegin ) << 16 ) | 0 ;
 			HLITEM_DATA kData = iter->second;
@@ -2250,7 +2250,7 @@ BOOL CWndChat::UpdateLineForHLItems( const int nBegin, const int nCount )
 }
 #endif //__HYPERLINK_ITEM16
 
-//sun: 시스템 메세지 윈도우화... Neuz
+//sun: System message windowing... Neuz
 CWndChatLog::CWndChatLog()
 {
 }
@@ -2363,7 +2363,7 @@ void CWndChatLog::PutString( LPCTSTR lpszString )
 
 	pWndText->AddString( lpszString, m_dwColor, 0x00000001 );
 	pWndText->AddString( "\n", m_dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -2383,7 +2383,7 @@ void CWndChatLog::PutString( LPCTSTR lpszString, DWORD dwColor )
 
 	pWndText->AddString( lpszString, dwColor, 0x00000001 );
 	pWndText->AddString( "\n", dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -2404,7 +2404,7 @@ void CWndChatLog::PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle )
 
 	pWndText->AddString( lpszString, dwColor, dwPStyle );
 	pWndText->AddString( "\n", dwColor );// += '\n';
-	// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+	// If the text exceeds 1000 lines, cut off 500 lines.
 	if( pWndText->m_string.GetLineCount() >= 1000 )
 	{
 		pWndText->m_string.DeleteLine( 0, 500 );
@@ -2534,8 +2534,8 @@ BOOL CFLWndChatNotice::Process()
 {
 	//========================================================================================================
 	//gmpbigsun(20120117 ) : #21485  
-	//v19이후로 없어질 class 
-	//CWndChat의 visible상태와 같게 행동한다.
+	//Class that will disappear after v19 
+	//Behaves the same as the visible state of CWndChat.
 
 	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );	
 	if( pWndChat )
@@ -2545,7 +2545,7 @@ BOOL CFLWndChatNotice::Process()
 	CString str;
 	if(m_pNotice->GetOffsetMax() == m_pNotice->GetOffset())
 	{
-		//내용이 다 지나갔을때
+		//When the content has all passed
 		if(m_vecNotice.size() > 0)
 		{
 			m_vecNotice.erase(m_vecNotice.begin());
@@ -2555,7 +2555,7 @@ BOOL CFLWndChatNotice::Process()
 	}
 	else if(m_vecNotice.size() == 0)
 	{
-		//가지고 있던 알림을 다 지웠거나 받은 알림이 하나도 없을때
+		//When all held notices have been cleared or no notice was received
 		str.Format("");
 		if(m_vecTempNotice.size() > 0)
 		{
@@ -2565,7 +2565,7 @@ BOOL CFLWndChatNotice::Process()
 	}
 	else
 	{
-		//현재 보여주고있는 알림 
+		//Notice currently being shown 
 		if(m_vecNotice.size() > 0)
 		{
 			if(m_vecNotice.size() > 0)

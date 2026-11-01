@@ -1,7 +1,7 @@
 #ifndef __TIMELIMIT_H__
 #define __TIMELIMIT_H__
 
-// '5초 내에 3회만 허용'과 같은 시도제한을 처리하는 클래스  
+// Class that handles attempt limits such as 'only 3 times allowed within 5 seconds'  
 class CTimeLimit
 {
 private:
@@ -12,7 +12,7 @@ public:
 	CTimeLimit();
 	CTimeLimit( int nLimit, DWORD dwPeriod );
 
-	BOOL Check();  // 제한을 넘는지 검사  ( TRUE - 제한을 넘었다 )
+	BOOL Check();  // Check whether the limit is exceeded  ( TRUE - limit exceeded )
 	static void	SetLimitation( int nLimit, DWORD dwPeriod );
 };
 

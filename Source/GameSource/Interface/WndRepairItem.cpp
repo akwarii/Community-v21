@@ -4,13 +4,13 @@
 
 
 /****************************************************
-  WndId : APP_REPAIR - 수리창
+  WndId : APP_REPAIR - Repair window
   CtrlId : WIDC_EDIT1 - 
-  CtrlId : WIDC_STATIC1 - 총수리가격
+  CtrlId : WIDC_STATIC1 - Total repair price
   CtrlId : WIDC_EDIT2 - 
-  CtrlId : WIDC_OK - 수리확인
-  CtrlId : WIDC_CANCEL - 수리취소
-  CtrlId : WIDC_STATIC2 - 수리목록
+  CtrlId : WIDC_OK - Confirm repair
+  CtrlId : WIDC_CANCEL - Cancel repair
+  CtrlId : WIDC_STATIC2 - Repair list
 ****************************************************/
 
 CWndRepairItem::CWndRepairItem() 
@@ -43,7 +43,7 @@ void CWndRepairItem::OnDraw( C2DRender* p2DRender )
 void CWndRepairItem::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	memset( m_adwIdRepair, 0xff, sizeof(m_adwIdRepair) );
 	m_dwCost = 0;
@@ -62,7 +62,7 @@ void CWndRepairItem::OnInitialUpdate()
 //	m_wndItemCtrl.InitItem( &pRepairItem, APP_REPAIR );
 //	WTCITEM tabTabItem;
 //	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-//	tabTabItem.pszText = "아이템";
+//	tabTabItem.pszText = "Item";
 //	tabTabItem.pWndBase = &m_wndItemCtrl;
 //	pTabCtrl->InsertItem( 0, &tabTabItem );
 
@@ -121,9 +121,9 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					if( g_pPlayer->m_Inventory.IsEquip( pItemBase->m_dwObjId ) == FALSE )
 					{
-						// 아이템인가?
-						// 방어구 혹은 무기인가?
-						// 수리할 필요가 있는가?
+						// Is it an item?
+						// Is it armor or a weapon?
+						// Does it need repair?
 						PT_ITEM_SPEC pItemProp	= pItemBase->GetProp();
 						if( pItemProp )
 						{
@@ -149,26 +149,26 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 									}
 									else
 									{
-										// 페냐가 부족하여 수리를 할수 없습니다.
+										// Cannot repair due to insufficient Penya.
 										g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTENOUGHPENYA), NULL, prj.GetTextColor( TID_GAME_REPAIR_NOTENOUGHPENYA ) );
 									}									
 								}
 								else
 								{
-									// 수리할 필요가 없는 아이템
+									// Item that does not need repair
 									g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_FULLENDURANCE), NULL, prj.GetTextColor( TID_GAME_REPAIR_FULLENDURANCE ) );
 								}
 							}
 							else
 							{
-								// 수리할수 없는 아이템
+								// Item that cannot be repaired
 								g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_DONOT), NULL, prj.GetTextColor( TID_GAME_REPAIR_DONOT ) );
 							}
 						}
 					}
 					else
 					{
-						// 장착되어 있음.
+						// Equipped.
 						g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_EQUIP), NULL, prj.GetTextColor( TID_GAME_REPAIR_EQUIP ) );
 					}
 				}
@@ -182,7 +182,7 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 				if( SelectCount != 1)
 				{
-					//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 					
 				}

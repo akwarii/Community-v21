@@ -33,7 +33,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 	int		nAdjParam, nChgParam;
 	int		nDestData[3];	// TODO : ????????????
 
-	//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+	//sun: 9, Add and apply AddSkillProp column for PvP
 	BOOL bPVP	= pSrc->GetType() == OT_MOVER && pSrc->IsPlayer() && pDest->IsPlayer();
 
 	for( i = 0; i < MAX_ITEM_PARAM; i ++ )
@@ -53,8 +53,8 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 		case NULL_ID:
 			break;
 
-		case DST_CHRSTATE:		// 상태 변경
-			if( nAdjParam & CHS_INVISIBILITY )	// 다크일루션상태로...
+		case DST_CHRSTATE:		// State change
+			if( nAdjParam & CHS_INVISIBILITY )	// To Dark Illusion state...
 			{
 				if( pDest->SetDarkCover( TRUE, dwSkillTime ) == FALSE )
 				{
@@ -62,7 +62,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				}
 				pDest->m_wDarkCover = 0;		
 			}
-			else if( nAdjParam & CHS_STUN )	// 스턴상태로...
+			else if( nAdjParam & CHS_STUN )	// To stun state...
 			{
 				if( pDest->SetStun( TRUE, dwSkillTime ) == FALSE )
 				{
@@ -70,23 +70,23 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				}
 				pDest->m_wStunCnt = 0;		
 			}
-			else if( nAdjParam & CHS_POISON )	// 독상태로..
+			else if( nAdjParam & CHS_POISON )	// To poison state..
 			{
-				if( pDest->SetPoison( TRUE, pSrc->GetId(), dwSkillTime, dwPainTime, nDestData[0] ) == FALSE )	// nDestData[0] 틱당 들어가는 데미지
+				if( pDest->SetPoison( TRUE, pSrc->GetId(), dwSkillTime, dwPainTime, nDestData[0] ) == FALSE )	// nDestData[0] damage per tick
 				{
 					return FALSE;
 				}
-				pDest->m_wPoisonCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wPoisonCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_DARK )	// 암흑상태
+			else if( nAdjParam & CHS_DARK )	// Darkness state
 			{
-				if( pDest->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : 명중률 수정치.
+				if( pDest->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : accuracy modifier.
 				{
 					return FALSE;
 				}
-				pDest->m_wDarkCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wDarkCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_BLEEDING )	// 출혈상태로..
+			else if( nAdjParam & CHS_BLEEDING )	// To bleeding state..
 			{
 				if( nDestData[0] < 0 )
 				{
@@ -96,9 +96,9 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wBleedingCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wBleedingCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_SLEEPING )	// 슬리핑상태로...
+			else if( nAdjParam & CHS_SLEEPING )	// To sleeping state...
 			{
 				if( pDest->SetSleeping( true, dwSkillTime ) == false )
 				{
@@ -112,41 +112,41 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_STEALHP: 			// HP흡수.  흡혈은 DST_로 하기가 좀 안좋다.
+		case DST_CHR_STEALHP: 			// HP absorption.  Vampiric drain is not a good fit for DST_.
 			{
-				int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// 실제가격한 데미지에서 흡수할양을 정함.
+				int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// Determine the amount to absorb from the actual damage dealt.
 				if( pSrc->GetType() == OT_MOVER )
 				{
-					pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// 시전자 HP로 흡수.
+					pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// Absorb into the caster's HP.
 				}
 			}
 			break;
 
-		case DST_CHR_STEALHP_IMM: 			// 지정된양의 HP흡수.  
+		case DST_CHR_STEALHP_IMM: 			// Absorb a specified amount of HP.  
 			{
 				if( pDest->GetType() == OT_MOVER )
 				{
-					int nHP = pDest->GetHitPoint();		// 방어자의 hp
-					int nStealHP = nAdjParam;	// 흡수해야할 hp
-					if( nHP < nStealHP )	// 피를 뽑아와야하는데 남은피가 더 적으면.
+					int nHP = pDest->GetHitPoint();		// Defender's hp
+					int nStealHP = nAdjParam;	// HP to absorb
+					if( nHP < nStealHP )	// If the blood to be drawn is more than what remains.
 					{
-						nStealHP = nHP;		// 남은피만큼 뽑아옴
+						nStealHP = nHP;		// Draw only as much as remains
 					}
 
 					if( pSrc->GetType() == OT_MOVER )
 					{
 						pDest->m_pActMover->SendDamage( AF_FORCE,	((CMover*)pSrc)->GetId(), nStealHP );
-						pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// 공격자 HP로 흡수.
+						pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// Absorb into the attacker's HP.
 					}
 				}
 			}
 			break;
 
-		case DST_CURECHR:		// 상태 해제
+		case DST_CURECHR:		// Status removal
 			pDest->RemoveDebuff( nAdjParam );
 			break;
 
-		case DST_CLEARBUFF:		// 대상의 버프를 파괴.
+		case DST_CLEARBUFF:		// Destroy the target's buffs.
 			if( nAdjParam == NULL_ID )
 			{
 				pDest->RemoveBuffAll();
@@ -158,16 +158,16 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_CHANCESTUN:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEPOISON:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEDARK:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEBLEEDING:// adj:확률		data1:스킬
-		case DST_CHR_CHANCESTEALHP:	// adj:확률		data1:스킬
+		case DST_CHR_CHANCESTUN:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEPOISON:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEDARK:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEBLEEDING:// adj:probability		data1:skill
+		case DST_CHR_CHANCESTEALHP:	// adj:probability		data1:skill
 			pDest->SetDestParam( dwDestParam, nAdjParam, nChgParam, TRUE );
 			break;
 
-		default: // 그외 DST_는 일반적인 루틴을 탄다.
-			// 일반 DST_처리
+		default: // Other DST_ go through the normal routine.
+			// Normal DST_ handling
 			pDest->SetDestParam( dwDestParam, nAdjParam, nChgParam, bSend );
 			break;
 		}

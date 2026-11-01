@@ -20,7 +20,7 @@
 //	return ret_tm;
 //}
 
-BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ DateTime뿐이 쓸수 없음
+BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ Only DateTime can be used
 {
 	__time64_t t;		//= ::_time64( NULL ) + nSecond;	
 	if( FLDateTimeToTimeT( t, o_fltm ) == FALSE )
@@ -32,7 +32,7 @@ BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ DateTime뿐
 
 //BOOL					FLGetDistance( __time64_t o_t, const FLTm & left, const FLTm & right )
 //{
-//	// mktime에서 년월일 각각 0이 될 수 없으므로 1년 1월 1일을 더해줘야 정상 계산이 됨
+//	// In mktime, year, month and day cannot each be 0, so 1 year 1 month 1 day must be added for correct calculation
 //	const __time64_t SECOND_1YEAR_1MONTH_1DAY = ONE_YEAR_SECOND + 31 * ONE_DAY_SECOND + ONE_DAY_SECOND;
 //	
 //
@@ -158,7 +158,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 		|| ret_tm.hour >= 24 || ret_tm.minute >= 60 || ret_tm.second >= 60 )
 		return INVALID_DATETIME;
 
-	//오류 검사.
+	//Error check.
 	//__time64_t t;
 	//if( FLDateTimeToTimeT( t, ret_tm ) == FALSE )
 	//	return INVALID_DATETIME;
@@ -172,7 +172,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 
 
 
-tstring				FLTmToString( const FLTm & tm, const FLTm::E_FORMAT::E eFormat ) /*"2000-09-10 16:00:00" 포맷만 지원 */
+tstring				FLTmToString( const FLTm & tm, const FLTm::E_FORMAT::E eFormat ) /*"2000-09-10 16:00:00" format only supported */
 {
 	//tstring str;
 	switch( eFormat )
@@ -340,9 +340,9 @@ WORD FLDateTimer::GetTimeSpeed_DebugMode() const
 	return m_wMultiple;
 }
 
-void FLDateTimer::SetTimeSpeed_DebugMode( const WORD wMultiple )			//갑자기 시간이 뻥튀기된다.
+void FLDateTimer::SetTimeSpeed_DebugMode( const WORD wMultiple )			//Time suddenly gets inflated.
 {
-	//시작 시간 갱신.
+	//Update start time.
 	m_wMultiple						= ( wMultiple < 1 ) ? 1 : wMultiple;
 }
 

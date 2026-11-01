@@ -82,7 +82,7 @@ public:
 	static bool				HasSameGroup( const int nItemGroup, const int nUseLimitGroup, CItemContainer< FLItemElem > & kInven, CPocketController & kPocket );
 
 
-	//@@@@@@@@@@@@ Use에 일반화 시켜야함 : Item 객체를 받지 않고 InvenIndex를 받는 것을 생각해봄.
+	//@@@@@@@@@@@@ Needs to be generalized in Use : consider taking InvenIndex instead of an Item object.
 	//static void				DoPermanence( FLWSUser & kUser, FLItemElem & io_kUseItem, const BOOL bPermanence, const int nNum )
 	//{
 	//	if( bPermanence != TRUE )

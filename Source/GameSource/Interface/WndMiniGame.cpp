@@ -46,7 +46,7 @@ BOOL CWndKawiBawiBoGame::Process()
 {
 	int nCom = -1;
 	
-	if(m_nStatus == 1) //Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+	if(m_nStatus == 1) //When the Start button is pressed, make the computer's selection rotate.
 	{
 		if(m_nCount > m_nDelay)
 		{
@@ -78,7 +78,7 @@ BOOL CWndKawiBawiBoGame::Process()
 		}
 		m_nCount++;
 	}
-	else if(m_nStatus == 2) //Com의 결과가 보여지고 바로 사라지거나 하기 때문에 약간의 Delay를 줌
+	else if(m_nStatus == 2) //Add a slight delay because the Com's result would be shown and disappear immediately
 	{
 		if(m_nCount > m_nDelay)
 		{
@@ -172,7 +172,7 @@ void CWndKawiBawiBoGame::OnDraw( C2DRender* p2DRender )
 void CWndKawiBawiBoGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pStWinningCount = (CWndStatic*)GetDlgItem( WIDC_WINNING_COUNT );
 	m_pStMyChoice = (CWndStatic*)GetDlgItem( WIDC_MY_CHOICE );
 	m_pStComChoice = (CWndStatic*)GetDlgItem( WIDC_COM_CHOICE );
@@ -184,7 +184,7 @@ void CWndKawiBawiBoGame::OnInitialUpdate()
 
 BOOL CWndKawiBawiBoGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIGAME_KAWIBAWIBO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -232,8 +232,8 @@ BOOL CWndKawiBawiBoGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 					}
 				
 					DisableAllBtn();				
-					m_nStatus = 1;						//컴퓨터의 선택을 화면상에 돌리기 위함.
-					g_DPlay.SendKawibawiboStart();		//DpClient에 정보를 넘겨 가위바위보 결과를 기다림.
+					m_nStatus = 1;						//To rotate the computer's selection on screen.
+					g_DPlay.SendKawibawiboStart();		//Pass the info to DpClient and wait for the rock-paper-scissors result.
 				}
 				break;
 			case WTBID_CLOSE:
@@ -410,7 +410,7 @@ void CWndKawiBawiBoGameWin::OnMouseWndSurface(CPoint point)
 void CWndKawiBawiBoGameWin::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndKawiBawiBoGame* pWndGame = (CWndKawiBawiBoGame*)GetWndBase( APP_MINIGAME_KAWIBAWIBO );
 	if(pWndGame != NULL)
@@ -452,7 +452,7 @@ void CWndKawiBawiBoGameWin::OnInitialUpdate()
 BOOL CWndKawiBawiBoGameWin::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	m_pWndGame  = (CWndKawiBawiBoGame*)pWndParent;	
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIGAME_KAWIBAWIBO_WIN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -480,7 +480,7 @@ BOOL CWndKawiBawiBoGameWin::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 	{
 		switch(nID) 
 		{
-			case WIDC_BTN_END: //End일 경우 상품을 받는다.
+			case WIDC_BTN_END: //On End, receive the prize.
 				g_DPlay.SendKawibawiboGetItem();
 				if(m_pWndGame != NULL)
 				{
@@ -489,7 +489,7 @@ BOOL CWndKawiBawiBoGameWin::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 				}
 				Destroy();
 				break;
-			case WIDC_BTN_NEXT: //Next일 경우 승수를 증가시키고 다시 게임을 진행한다.
+			case WIDC_BTN_NEXT: //On Next, increase the win count and continue the game again.
 				if(m_pWndGame != NULL)
 				{
 					//m_pWndGame->m_nWinningCount++;
@@ -542,7 +542,7 @@ void CWndKawiBawiBoGameConfirm::OnDraw( C2DRender* p2DRender )
 void CWndKawiBawiBoGameConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	CRect rect = GetClientRect();
 	int x = m_rectClient.Width() / 2;
 	int y = m_rectClient.Height() - 30;
@@ -578,10 +578,10 @@ void CWndKawiBawiBoGameConfirm::OnInitialUpdate()
 	MoveParentCenter();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndKawiBawiBoGameConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndKawiBawiBoGameConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -608,7 +608,7 @@ BOOL CWndKawiBawiBoGameConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* 
 	}
 	else if( nID == IDCANCEL )
 	{
-		//그냥 종료
+		//Just exit
 	}
 	Destroy();
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -699,11 +699,11 @@ void CWndFindWordGame::OnDraw( C2DRender* p2DRender )
 	PT_ITEM_SPEC pItemProp;
 	CTexture* pTexture;
 	
-	//현재 선택된 Ctrl 기억하기.
+	//Remember the currently selected Ctrl.
 	CPoint point = GetMousePoint();
 	m_nSelectCtrl = HitTest( point );
 			
-	//Server로 부터 받은 힌트 단어는 흐리게 그리기.
+	//Draw the hint word received from the server faintly.
 	if(m_bGetFirst)
 	{
 		pItemProp = g_xSpecManager->GetSpecItem( m_firstwordID );
@@ -715,7 +715,7 @@ void CWndFindWordGame::OnDraw( C2DRender* p2DRender )
 		}
 	}
 	
-	//나머지 올려진 단어 그리기.
+	//Draw the remaining placed words.
 	for(int i=0; i<5; i++)
 	{
 		if(m_pItemElem[i] != NULL)
@@ -787,7 +787,7 @@ void CWndFindWordGame::SetWord(FLItemElem* pItemElem)
 void CWndFindWordGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT_DESC );
 
 	m_nQuestionID = 0;
@@ -809,7 +809,7 @@ void CWndFindWordGame::OnInitialUpdate()
 
 BOOL CWndFindWordGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIGAME_WORD, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -851,10 +851,10 @@ BOOL CWndFindWordGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				pButton = (CWndButton*)GetDlgItem( WIDC_BTN_START );
 				pButton->EnableWindow(FALSE);
 				
-				g_DPlay.SendAlphabetStart(m_itemID , 5, m_nQuestionID); //서버로 해당 글자들의 ID를 묶어서 보낸다.
+				g_DPlay.SendAlphabetStart(m_itemID , 5, m_nQuestionID); //Bundle the IDs of those characters and send them to the server.
 			}
 			else	
-				g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_MINIGAME_EMPTY_ERROR ) ); //글자가 빠져있다면 Error Message를 띄운다.
+				g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_MINIGAME_EMPTY_ERROR ) ); //If a character is missing, show an Error Message.
 		}
 	}
 	
@@ -1035,7 +1035,7 @@ void CWndDiceGame::OnDraw( C2DRender* p2DRender )
 		}
 	}
 
-	//선택된 숫자에 대한 표시.
+	//Display for the selected number.
 	if(m_bEnd)
 	{
 		if(m_nDiceChoiceNum > -1)
@@ -1077,7 +1077,7 @@ void CWndDiceGame::OnDraw( C2DRender* p2DRender )
 
 			lpWndCtrl = GetWndCtrl( m_pStaticNum[m_nDiceChoiceNum] );
 			rect = lpWndCtrl->rect;
-			rect.bottom -= 3; //실제 이미지가 rect보다 공간이 남으므로 조정
+			rect.bottom -= 3; //Adjust because the actual image has more space than rect
 			rect.right -= 3;
 			p2DRender->RenderFillRect( rect, color );
 		}
@@ -1087,7 +1087,7 @@ void CWndDiceGame::OnDraw( C2DRender* p2DRender )
 void CWndDiceGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pCost[0] = (CWndText*)GetDlgItem( WIDC_COST_NUM1 );
 	m_pCost[1] = (CWndText*)GetDlgItem( WIDC_COST_NUM2 );
 	m_pCost[2] = (CWndText*)GetDlgItem( WIDC_COST_NUM3 );
@@ -1117,7 +1117,7 @@ void CWndDiceGame::OnInitialUpdate()
 
 	RefreshInfo();
 
-	//서버로 창이 열렸음을 보낸다.
+	//Notify the server that the window has opened.
 	g_DPlay.SendFiveSystemOpenWnd();
 	
 	MoveParentCenter();
@@ -1125,7 +1125,7 @@ void CWndDiceGame::OnInitialUpdate()
 
 BOOL CWndDiceGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIGAME_DICE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1194,7 +1194,7 @@ BOOL CWndDiceGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						pButton->EnableWindow(FALSE);		
 					}
 					
-					m_nStatus = 0;		//컴퓨터의 선택을 화면상에 돌리기 위함.
+					m_nStatus = 0;		//To rotate the computer's selection on screen.
 				}
 				else
 					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_DICEGAME_ERROR ) );
@@ -1203,7 +1203,7 @@ BOOL CWndDiceGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		
 		if(m_nSelectCtrl >= 0 && m_nSelectCtrl < 6)
 		{
-			//금액 임력 창을 띄운다.
+			//Open the amount input window.
 			if(m_pWndDiceTender != NULL)
 				SAFE_DELETE(m_pWndDiceTender);
 				
@@ -1250,7 +1250,7 @@ void CWndDiceGame::RefreshCtrl()
 
 void CWndDiceGame::CheckPenyaUsuable(int nPenya, int nSelect)
 {
-	//서버로 해당 금액을 전송하여 유효성 여부를 검사 받는다.	
+	//Send that amount to the server to be validated.
 	g_DPlay.SendFiveSystemBet(nSelect, nPenya);
 }
 
@@ -1261,7 +1261,7 @@ void CWndDiceGame::SetTenderPenya(int nSelect, int nPenya)
 		m_nPenya[nSelect] = nPenya;
 		RefreshInfo();	
 	}
-	//나머지 값이 올경우 Error값임.
+	//Any other value is an Error value.
 }
 
 void CWndDiceGame::ReceiveResult(int nDiceNum, int nPenya)
@@ -1277,7 +1277,7 @@ void CWndDiceGame::ReceiveResult(int nDiceNum, int nPenya)
 
 BOOL CWndDiceGame::Process()
 {
-	//Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+	//When the Start button is pressed, make the computer's selection rotate.
 	if(m_nStatus == 0)
 	{
 		if(m_nCount%4 == 0)
@@ -1331,7 +1331,7 @@ BOOL CWndDiceGame::Process()
 		}
 		m_nCount++;
 	}
-	else if(m_nStatus == 2) //Com의 결과가 보여지고 바로 사라지거나 하기 때문에 약간의 Delay를 줌
+	else if(m_nStatus == 2) //Add a slight delay because the Com's result would be shown and disappear immediately
 	{
 		if(m_nCount > m_nDelay)
 		{
@@ -1361,7 +1361,7 @@ BOOL CWndDiceGame::Process()
 			}
 			else
 			{
-				if(!m_bSendStart) //서버로 주사위 게임의 시작을 알린다.
+				if(!m_bSendStart) //Notify the server of the start of the dice game.
 				{
 					g_DPlay.SendFiveSystemStart();
 					m_bSendStart = TRUE;
@@ -1419,7 +1419,7 @@ void CWndDiceGameTender::OnDraw( C2DRender* p2DRender )
 void CWndDiceGameTender::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT );
 	pWndEdit->SetFocus();
 	MoveParentCenter();
@@ -1434,7 +1434,7 @@ void CWndDiceGameTender::SetMinMaxPenya(int nMinPenya, int nMaxPenya)
 BOOL CWndDiceGameTender::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	m_pDiceGame = (CWndDiceGame*)pWndParent;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_GOLD, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1491,7 +1491,7 @@ BOOL CWndDiceGameTender::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		CString string = pWndEdit->GetString();
 		int m_nTenderPenya = _ttoi( string );
 
-		if(m_nTenderPenya > m_nMaxPenya) //입찰 금액이 최대 입찰 금액을 초과할 경우
+		if(m_nTenderPenya > m_nMaxPenya) //When the bid amount exceeds the maximum bid amount
 			m_nTenderPenya = m_nMaxPenya;			
 
 		string.Format("%d", m_nTenderPenya);
@@ -1535,7 +1535,7 @@ void CWndDiceGameMessage::OnDraw( C2DRender* p2DRender )
 void CWndDiceGameMessage::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	CRect rect = GetClientRect();
 	int x = m_rectClient.Width() / 2;
 	int y = m_rectClient.Height() - 30;
@@ -1572,10 +1572,10 @@ void CWndDiceGameMessage::OnInitialUpdate()
 		Move( ptMove );
 	}
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndDiceGameMessage::Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent, DWORD nType ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	m_strText = lpszMessage;
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX, 0, CPoint( 0, 0 ), pWndParent );
 } 
@@ -1698,11 +1698,11 @@ BOOL CWndPuzzleGame::Process()
 
 void CWndPuzzleGame::OnDraw( C2DRender* p2DRender ) 
 { 
-	//현재 선택된 Ctrl 기억하기.
+	//Remember the currently selected Ctrl.
 	CPoint point = GetMousePoint();
 	m_nSelectCtrl = HitTest( point );
 	
-	//나머지 올려진 퍼즐 그리기.
+	//Draw the remaining placed puzzles.
 	PT_ITEM_SPEC pItemProp;
 	CTexture* pTexture;
 	
@@ -1713,7 +1713,7 @@ void CWndPuzzleGame::OnDraw( C2DRender* p2DRender )
 			pItemProp = g_xSpecManager->GetSpecItem( m_itemID[i] );
 			if(pItemProp != NULL)
 			{
-				//아이템 아이콘이 아닌 큰 크기의 그림이 따로 들어갈 경우 여기를 수정.
+				//Modify here if a large picture other than the item icon is to be inserted separately.
 				pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pItemProp->szIcon), 0xffff00ff );
 				if(pTexture != NULL)
 					pTexture->Render( p2DRender, CPoint( GetWndCtrl( m_pStaticID[i] )->rect.left, GetWndCtrl( m_pStaticID[i] )->rect.top ) );
@@ -1859,7 +1859,7 @@ void CWndPuzzleGame::SetPicture(FLItemElem* pItemElem)
 void CWndPuzzleGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT_DESC );
 	
 	CWndButton* pButton;
@@ -1874,7 +1874,7 @@ void CWndPuzzleGame::OnInitialUpdate()
 
 BOOL CWndPuzzleGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIGAME_PUZZLE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1914,7 +1914,7 @@ BOOL CWndPuzzleGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				pButton = (CWndButton*)GetDlgItem( WIDC_BTN_START );
 				pButton->EnableWindow(FALSE);
 				
-				//서버로 해당 글자들의 ID를 묶어서 보낸다.
+				//Bundle the IDs of those characters and send them to the server.
 				for(int i=0; i<9; i++)
 				{
 					m_objItemID[i] = m_pItemElem[i]->m_dwObjId;
@@ -1923,7 +1923,7 @@ BOOL CWndPuzzleGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			else
 			{
-				//글자가 빠져있다면 Error Message를 띄운다.
+				//If a character is missing, show an Error Message.
 				g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_MINIGAME_EMPTY_ERROR ) );
 			}
 		}

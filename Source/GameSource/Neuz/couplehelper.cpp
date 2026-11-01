@@ -51,7 +51,7 @@ void CCoupleHelper::OnProposeResult( CAr & ar )
 	CPlayerDataCenter::GetInstance()->GetPlayerString( idProposer );
 	FLTRACE_LOG( PROGRAM_NAME, szText );
 
-	// 프러포즈 받은 메세지 창 출력
+	// Show the proposal-received message window
 	if(g_WndMng.m_pWndCoupleMessage)
 		SAFE_DELETE(g_WndMng.m_pWndCoupleMessage);
 
@@ -76,7 +76,7 @@ void CCoupleHelper::OnCoupleResult( CAr & ar )
 	CPlayerDataCenter::GetInstance()->GetPlayerString( idPartner );		//
 	char szText[200]	= { 0,};
 	FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_COUPLE_S02 ), szPartner );
-	g_WndMng.PutString( szText, NULL, prj.GetTextColor( TID_GAME_COUPLE_S02 ) );		// %s님과 커플이 되었습니다.
+	g_WndMng.PutString( szText, NULL, prj.GetTextColor( TID_GAME_COUPLE_S02 ) );		// You are now a couple with %s.
 }
 
 void CCoupleHelper::OnDecoupleResult()
@@ -86,11 +86,11 @@ void CCoupleHelper::OnDecoupleResult()
 	if( pCouple )
 	{
 		Clear();
-		g_WndMng.PutString( prj.GetText( TID_GAME_COUPLE_S03 ), NULL, prj.GetTextColor( TID_GAME_COUPLE_S03 ) );		// %s님과 커플이 되었습니다.
+		g_WndMng.PutString( prj.GetText( TID_GAME_COUPLE_S03 ), NULL, prj.GetTextColor( TID_GAME_COUPLE_S03 ) );		// You are now a couple with %s.
 	}
 }
 
-//sun: 13, 커플 보상
+//sun: 13, Couple rewards
 void CCoupleHelper::OnAddCoupleExperience( CAr & ar )
 {
 	int nExperience;
@@ -103,7 +103,7 @@ void CCoupleHelper::OnAddCoupleExperience( CAr & ar )
 		{
 			char szString[200]	= { 0,};
 			FLSPrintf( szString, _countof( szString ), prj.GetText( TID_GAME_COUPLE_LEVELUP ), pCouple->GetLevel() );
-			g_WndMng.PutString( szString, NULL, prj.GetTextColor( TID_GAME_COUPLE_LEVELUP ) );		// 커플이 %d레벨이 되었습니다.
+			g_WndMng.PutString( szString, NULL, prj.GetTextColor( TID_GAME_COUPLE_LEVELUP ) );		// The couple has reached level %d.
 		}
 	}
 }

@@ -24,8 +24,8 @@ public:
 
 protected:
 	BOOL InitTexture( );
-	BOOL UpdateData( FLItemBase* pItemBase );			//창 크기 및 위치 재조정
-	void CheckExtraInfo( FLItemBase* pItemBase );		//울티메이트 및 피어싱등을 체크한다.
+	BOOL UpdateData( FLItemBase* pItemBase );			//Readjust window size and position
+	void CheckExtraInfo( FLItemBase* pItemBase );		//Check Ultimate, piercing, etc.
 	void ResetData( );
 
 protected:

@@ -2,7 +2,7 @@
 #include "FLWndCostume.h"
 
 //-------------------------------------------------------------------------------------------------
-//				코스튬메뉴 
+//				Costume menu 
 //-------------------------------------------------------------------------------------------------
 CFLWndCostume_NPC::CFLWndCostume_NPC()
 {
@@ -56,7 +56,7 @@ void CFLWndCostume_NPC::ReceivedPacket( COSTUME_WND  eWnd , BOOL bResult )
 
 
 //-------------------------------------------------------------------------------------------------
-//       18차 : 코스튬 합성 
+//       Round 18: Costume synthesis 
 //-------------------------------------------------------------------------------------------------
 CFLWndCostume_Mix::CFLWndCostume_Mix()
 {
@@ -74,7 +74,7 @@ CFLWndCostume_Mix::~CFLWndCostume_Mix()
 //-------------------------------------------------------------------------------------------------
 BOOL CFLWndCostume_Mix::Initialize		( CWndBase* pWndParent, DWORD nType)
 {
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COSTUME_MIXMENU, 0, CPoint( 0, 0 ), pWndParent );
 }
 //-------------------------------------------------------------------------------------------------
@@ -95,15 +95,15 @@ BOOL CFLWndCostume_Mix::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 //-------------------------------------------------------------------------------------------------
 void CFLWndCostume_Mix::OnStart()
 {
-	//코스튬 합성 파괴 방지 주문서를 사용하고 있지 않으면 경고 메세지 출력 
+	//If not using the costume synthesis destruction prevention scroll, show a warning message 
 	if(g_pPlayer->HasBuffByIk3( IK3_COSTUME_DEFENDER ) == FALSE)
 	{
-		//아이템 체크 확인 메세지
+		//Item check confirmation message
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_COSTUME_SAFEMIXITEM01) ) ,MB_OKCANCEL, this);
 	}
 	else
 	{
-		// 합성 진행
+		// Proceed with synthesis
 		SendPacket();
 	}
 }
@@ -113,7 +113,7 @@ BOOL CFLWndCostume_Mix::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 {
 	switch(nID)
 	{
-	case IDOK:// 합성 진행
+	case IDOK:// Proceed with synthesis
 		SendPacket();
 		break;
 	case IDCANCEL:
@@ -138,7 +138,7 @@ BOOL CFLWndCostume_Mix::SendPacket( )
 
 	g_DPlay.SendReqItemMerge( &tCostume_Merge );
 	
-	//gmpbigsun(20111208) 연타금지
+	//gmpbigsun(20111208) prevent rapid clicking
 	EnableChildWnd( WIDC_BUTTON1, FALSE );		
 
 	return	TRUE;
@@ -148,12 +148,12 @@ void CFLWndCostume_Mix::ReceivedPacket(BOOL bResult)
 {
 	if(bResult)//Result is TRUE
 	{
-		//합성성공시 ASlot에 있는것을을 ResultSlot에 옮긴다.
+		//On synthesis success, move the item in ASlot to ResultSlot.
 		for(int nSlot = 0; nSlot < N_MAX; nSlot++)
 		{
 			m_objID_Slot_Result[nSlot] = m_objID_Slot_A[nSlot]; 
 		}
-		//BSlot은 지워준다.
+		//Clear BSlot.
 		memset( m_objID_Slot_B, NULL_ID, sizeof( m_objID_Slot_B ) );
 		memset( m_nSlotInput, ERROR_SLOT, sizeof( m_nSlotInput ) );
 		CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -162,7 +162,7 @@ void CFLWndCostume_Mix::ReceivedPacket(BOOL bResult)
 	}
 	else
 	{
-		//실패하면 슬롯을 비워줌 
+		//On failure, empty the slots 
 		memset( m_objID_Slot_A, NULL_ID, sizeof( m_objID_Slot_A ) );
 		memset( m_objID_Slot_B, NULL_ID, sizeof( m_objID_Slot_B ) );
 		memset( m_objID_Slot_Result, NULL_ID, sizeof( m_objID_Slot_Result ) );
@@ -172,7 +172,7 @@ void CFLWndCostume_Mix::ReceivedPacket(BOOL bResult)
 			pBtn->EnableWindow( FALSE );
 	}
 
-	//gmpbigsun(20111208) 연타금지
+	//gmpbigsun(20111208) prevent rapid clicking
 	EnableChildWnd( WIDC_BUTTON1, TRUE );
 }
 void CFLWndCostume_Mix::EnableChildWnd( DWORD dwWndId, BOOL bEnable )
@@ -303,12 +303,12 @@ void CFLWndCostume_Mix::OnMouseWndSurface( CPoint point )
 {
 	FLItemElem* pItemElem = NULL;
 
-	//슬롯에 툴팁 띄우기
+	//Show tooltip on slot
 	for( int i = 0; i < N_MAX; ++i )
 	{
 		if(m_objID_Slot_Result[i] != NULL_ID)
 		{
-			//코스튬합성이 완성되면 결과슬롯에만 툴팁을 보여준다.
+			//When costume synthesis completes, show the tooltip only on the result slot.
 			if(m_rect_Slot_Result[i].PtInRect(point))
 			{
 				CPoint pointResult = point;
@@ -417,12 +417,12 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 		return;
 	}
 
-	if( APP_INVENTORY != pWndFrame->GetWndId() )// 인벤토리 아이템만 등록가능하도록!
+	if( APP_INVENTORY != pWndFrame->GetWndId() )// Allow registering inventory items only!
 	{
 		return;
 	}
 
-	if( APP_BAG_EX == pWndFrame->GetWndId() )// 인벤토리 아이템만 등록가능하도록!
+	if( APP_BAG_EX == pWndFrame->GetWndId() )// Allow registering inventory items only!
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return;
@@ -451,13 +451,13 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 	DWORD dwPARTS = IsCostume(pProp);
 	if(dwPARTS  == ERROR_SLOT)
 	{
-		//등록할 수 없는 아이템입니다.
+		//This item cannot be registered.
 		g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_REGISTERNOTITEM)));
 		return;
 	}
 	FLItemElem* pItem_NextSlot = NULL;
 
-	// 여신의 축복 옵션이 없으면 슬롯등록이 되지 않게 처리함 
+	// Slot registration is blocked if there is no Goddess's Blessing option 
 	if( pItem->IsSetRandomOptionExtension() == true )
 	{
 		FLItemElem* pItem_SlotA = NULL;
@@ -471,16 +471,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[0] = B_SLOT;
 									}
 									else
@@ -490,7 +490,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -504,16 +504,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[0] = B_SLOT;
 									}
 									else
@@ -523,7 +523,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -537,16 +537,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[0] = B_SLOT;
 									}
 									else
@@ -556,7 +556,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -569,9 +569,9 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					}
 					else 
 					{
-						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_A[0] = m_pItemElem->m_dwObjId;	//Register in slot
 							m_nSlotInput[0] = B_SLOT;
 						}
 						else
@@ -582,7 +582,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[0] == B_SLOT)//B_Slot
 				{
-					//옵션 갯수 추출 
+					//Extract option count 
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
 					if(pItem_NextSlot == NULL) 
 					{
@@ -590,14 +590,14 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						return;
 					}
 
-					//옵션 갯수가 ASlot과 같아야함,,, 
+					//Option count must equal ASlot's,,, 
 					if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 						{
-							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[0])// B슬롯과 동일한 아이템이 아니라면
+							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[0])// If it is not the same item as the B slot
 							{
-								m_objID_Slot_B[0] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+								m_objID_Slot_B[0] = m_pItemElem->m_dwObjId;	//Register in slot
 								m_nSlotInput[0] = A_SLOT;
 							}
 							else
@@ -607,7 +607,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 						else
 						{
-							// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+							// Handle overflow message for the size of the combined awakening options..
 							g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							return;
 						}
@@ -626,16 +626,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[1] = B_SLOT;
 									}
 									else
@@ -645,7 +645,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -660,17 +660,17 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
-								//gmpbigsun( 20111018, #19908 ) : pItem_SlotA => pItem_NextSlot ( 맞나 -_- )
+								//gmpbigsun( 20111018, #19908 ) : pItem_SlotA => pItem_NextSlot ( is that right? -_- )
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[1] = B_SLOT;
 									}
 									else
@@ -680,7 +680,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -695,16 +695,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[1] = B_SLOT;
 									}
 									else
@@ -714,7 +714,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -728,9 +728,9 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					}
 					else 
 					{				
-						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//Register in slot
 							m_nSlotInput[1] = B_SLOT;
 						}
 						else
@@ -741,21 +741,21 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[1] == B_SLOT)//B_Slot
 				{
-					//옵션 갯수 추출 
+					//Extract option count 
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
 					if(pItem_SlotA == NULL) 
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//옵션 갯수가 ASlot과 같아야함,,, 
+					//Option count must equal ASlot's,,, 
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 						{
-							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[1])// B슬롯과 동일한 아이템이 아니라면
+							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[1])// If it is not the same item as the B slot
 							{
-								m_objID_Slot_B[1] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+								m_objID_Slot_B[1] = m_pItemElem->m_dwObjId;	//Register in slot
 								m_nSlotInput[1] = A_SLOT;
 							}
 							else
@@ -765,7 +765,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 						else
 						{
-							// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+							// Handle overflow message for the size of the combined awakening options..
 							g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							return;
 						}
@@ -784,16 +784,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[2] = B_SLOT;
 									}
 									else
@@ -803,7 +803,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -818,16 +818,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[2] = B_SLOT;
 									}
 									else
@@ -837,7 +837,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..7
+									// Handle overflow message for the size of the combined awakening options..7
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -852,16 +852,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[2] = B_SLOT;
 									}
 									else
@@ -871,7 +871,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -885,9 +885,9 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					}
 					else 
 					{
-						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_A[2] = m_pItemElem->m_dwObjId;	//Register in slot
 							m_nSlotInput[2] = B_SLOT;
 						}
 						else
@@ -898,21 +898,21 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[2] == B_SLOT)//B_Slot
 				{
-					//옵션 갯수 추출 
+					//Extract option count 
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
 					if(pItem_SlotA == NULL) 
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//옵션 갯수가 ASlot과 같아야함,,, 
+					//Option count must equal ASlot's,,, 
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 						{
-							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[2])// B슬롯과 동일한 아이템이 아니라면
+							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[2])// If it is not the same item as the B slot
 							{
-								m_objID_Slot_B[2] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+								m_objID_Slot_B[2] = m_pItemElem->m_dwObjId;	//Register in slot
 								m_nSlotInput[2] = A_SLOT;
 							}
 							else
@@ -922,7 +922,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 						else
 						{
-							// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+							// Handle overflow message for the size of the combined awakening options..
 							g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							return;
 						}
@@ -941,16 +941,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[3] = B_SLOT;
 									}
 									else
@@ -960,7 +960,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -974,16 +974,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[3] = B_SLOT;
 									}
 									else
@@ -993,7 +993,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -1007,16 +1007,16 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//옵션 갯수 추출 
+						//Extract option count 
 						if(pItem_NextSlot != NULL) 
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
-									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+									if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 									{
-										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+										m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//Register in slot
 										m_nSlotInput[3] = B_SLOT;
 									}
 									else
@@ -1026,7 +1026,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 								}
 								else
 								{
-									// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+									// Handle overflow message for the size of the combined awakening options..
 									g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 									return;
 								}
@@ -1039,9 +1039,9 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					}
 					else 
 					{
-						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_A[3] = m_pItemElem->m_dwObjId;	//Register in slot
 							m_nSlotInput[3] = B_SLOT;
 						}
 						else
@@ -1052,21 +1052,21 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[3] == B_SLOT)//B_Slot
 				{
-					//옵션 갯수 추출 
+					//Extract option count 
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
 					if(pItem_SlotA == NULL) 
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//옵션 갯수가 ASlot과 같아야함,,, 
+					//Option count must equal ASlot's,,, 
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 						{
-							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[3])// B슬롯과 동일한 아이템이 아니라면
+							if( m_pItemElem->m_dwObjId != m_objID_Slot_A[3])// If it is not the same item as the B slot
 							{
-								m_objID_Slot_B[3] = m_pItemElem->m_dwObjId;	//슬롯에 등록
+								m_objID_Slot_B[3] = m_pItemElem->m_dwObjId;	//Register in slot
 								m_nSlotInput[3] = A_SLOT;
 							}
 							else
@@ -1076,7 +1076,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 						else
 						{
-							// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+							// Handle overflow message for the size of the combined awakening options..
 							g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							return;
 						}
@@ -1125,7 +1125,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -1147,43 +1147,43 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 	DWORD dwPARTS = IsCostume(pProp);
 	if(dwPARTS == ERROR_SLOT)
 	{
-		//등록할 수 없는 아이템입니다.
+		//This item cannot be registered.
 		g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_REGISTERNOTITEM)));
 		return FALSE;
 	}
 	FLItemElem* pItem_NextSlot = NULL;
 
-	// 여신의 축복 옵션이 없으면 슬롯등록이 되지 않게 처리함
+	// Slot registration is blocked if there is no Goddess's Blessing option
 	if( pItem->IsSetRandomOptionExtension() == true )
 	{
 		//Group_A-----------------------------------------------------------------------------------
-		if( PtInRect( &m_rect_Slot_A[0], point ) ) //모자_A
+		if( PtInRect( &m_rect_Slot_A[0], point ) ) //Hat_A
 		{
 			if(dwPARTS == PARTS_HAT)
 			{
 				if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 								{ 
-									m_objID_Slot_A[0] = pShortcut->m_dwId;	//슬롯에 등록
+									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1198,26 +1198,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
 
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 								{ 
-									m_objID_Slot_A[0] = pShortcut->m_dwId;	//슬롯에 등록
+									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1230,26 +1230,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 								{ 
-									m_objID_Slot_A[0] = pShortcut->m_dwId;	//슬롯에 등록
+									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1261,50 +1261,50 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				}			
 				else
 				{
-					if( pShortcut->m_dwId != m_objID_Slot_B[0])// B슬롯과 동일한 아이템이 아니라면
+					if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 					{ 
-						m_objID_Slot_A[0] = pShortcut->m_dwId;	//슬롯에 등록
+						m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
 					{
-						//이미 등록되어 있어 중복 등록이 불가능 합니다.
+						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
 				}
 			}
 			else 
 			{
-				//등록 가능한 슬롯이 아닙니다.
+				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_A[1], point ) )//의상_A
+		else if( PtInRect( &m_rect_Slot_A[1], point ) )//Outfit_A
 		{
 			if(dwPARTS == PARTS_CLOTH)
 			{
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[1] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[1] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1317,26 +1317,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[2] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[1] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[1] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1349,26 +1349,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[1] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[1] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1380,50 +1380,50 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				}
 				else
 				{
-					if( pShortcut->m_dwId != m_objID_Slot_B[1])// B슬롯과 동일한 아이템이 아니라면
+					if( pShortcut->m_dwId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 					{ 
-						m_objID_Slot_A[1] = pShortcut->m_dwId;	//슬롯에 등록
+						m_objID_Slot_A[1] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
 					{
-						//이미 등록되어 있어 중복 등록이 불가능 합니다.
+						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
 				}
 			}
 			else 
 			{
-				//등록 가능한 슬롯이 아닙니다.
+				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_A[2], point ) )//장갑_A
+		else if( PtInRect( &m_rect_Slot_A[2], point ) )//Gloves_A
 		{
 			if(dwPARTS == PARTS_GLOVE)
 			{
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[2] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[2] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1436,26 +1436,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[2] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[2] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1468,26 +1468,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[2] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[2] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1499,50 +1499,50 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				}
 				else 
 				{
-					if( pShortcut->m_dwId != m_objID_Slot_B[2])// B슬롯과 동일한 아이템이 아니라면
+					if( pShortcut->m_dwId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 					{ 
-						m_objID_Slot_A[2] = pShortcut->m_dwId;	//슬롯에 등록
+						m_objID_Slot_A[2] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
 					{
-						//이미 등록되어 있어 중복 등록이 불가능 합니다.
+						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
 				}				
 			}
 			else
 			{
-				//등록 가능한 슬롯이 아닙니다.
+				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_A[3], point ) )//신발_A
+		else if( PtInRect( &m_rect_Slot_A[3], point ) )//Shoes_A
 		{
 			if(dwPARTS == PARTS_BOOTS)
 			{
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[3] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[3] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1555,26 +1555,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[3] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[3] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}							
 						}
@@ -1587,26 +1587,26 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[2] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-					//옵션 갯수 추출 
+					//Extract option count 
 					if(pItem_NextSlot != NULL) 
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//1번 슬롯의 옵션 갯수와 비교함 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
-								if( pShortcut->m_dwId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+								if( pShortcut->m_dwId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 								{
-									m_objID_Slot_A[3] = pShortcut->m_dwId; //슬롯에 등록
+									m_objID_Slot_A[3] = pShortcut->m_dwId; //Register in slot
 								}
 								else
 								{
-									//이미 등록되어 있어 중복 등록이 불가능 합니다.
+									//Already registered, so duplicate registration is not possible.
 									g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 								}
 							}
 							else
 							{
-								// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 							}
 						}
@@ -1618,20 +1618,20 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				}
 				else 
 				{
-					if( pShortcut->m_dwId != m_objID_Slot_B[3])// B슬롯과 동일한 아이템이 아니라면
+					if( pShortcut->m_dwId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 					{
-						m_objID_Slot_A[3] = pShortcut->m_dwId; //슬롯에 등록
+						m_objID_Slot_A[3] = pShortcut->m_dwId; //Register in slot
 					}
 					else
 					{
-						//이미 등록되어 있어 중복 등록이 불가능 합니다.
+						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
 				}				
 			}
 			else
 			{
-				//등록 가능한 슬롯이 아닙니다.
+				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 			}
 		}
@@ -1641,9 +1641,9 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		int nSize_SlotA,nSize_SlotB;
 
 		//Group_B-----------------------------------------------------------------------------------
-		if( PtInRect( &m_rect_Slot_B[0], point ) ) //모자_B
+		if( PtInRect( &m_rect_Slot_B[0], point ) ) //Hat_B
 		{
-			//옵션 갯수 추출 
+			//Extract option count 
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
 			pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
@@ -1652,33 +1652,33 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 				return FALSE;
 			}
-			//옵션 갯수가 ASlot과 같아야함,,, 
+			//Option count must equal ASlot's,,, 
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_HAT)
 				{
 					if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 					{
-						if( pItem->m_dwObjId != m_objID_Slot_A[0])// B슬롯과 동일한 아이템이 아니라면
+						if( pItem->m_dwObjId != m_objID_Slot_A[0])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_B[0] = pItem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_B[0] = pItem->m_dwObjId;	//Register in slot
 							m_nSlotInput[0] = A_SLOT;
 						}
 						else
 						{
-							//이미 등록되어 있어 중복 등록이 불가능 합니다.
+							//Already registered, so duplicate registration is not possible.
 							g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_ITEMOVERLAP)));
 						}
 					}
 					else
 					{
-						// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+						// Handle overflow message for the size of the combined awakening options..
 						g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 					}
 				}
 				else
 				{
-					//등록 가능한 슬롯이 아닙니다.
+					//This slot cannot be registered.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 				}
 			}	
@@ -1687,7 +1687,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_B[1], point ) )//의상_B
+		else if( PtInRect( &m_rect_Slot_B[1], point ) )//Outfit_B
 		{
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
@@ -1698,33 +1698,33 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			//옵션 갯수가 ASlot과 같아야함,,, 
+			//Option count must equal ASlot's,,, 
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_CLOTH)
 				{
 					if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 					{
-						if( pItem->m_dwObjId != m_objID_Slot_A[1])// B슬롯과 동일한 아이템이 아니라면
+						if( pItem->m_dwObjId != m_objID_Slot_A[1])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_B[1] = pItem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_B[1] = pItem->m_dwObjId;	//Register in slot
 							m_nSlotInput[1] = A_SLOT;
 						}
 						else
 						{
-							//이미 등록되어 있어 중복 등록이 불가능 합니다.
+							//Already registered, so duplicate registration is not possible.
 							g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_ITEMOVERLAP)));
 						}
 					}
 					else
 					{
-						// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+						// Handle overflow message for the size of the combined awakening options..
 						g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 					}
 				}
 				else
 				{
-					//등록 가능한 슬롯이 아닙니다.
+					//This slot cannot be registered.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 				}
 			}
@@ -1733,7 +1733,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_B[2], point ) )//장갑_B
+		else if( PtInRect( &m_rect_Slot_B[2], point ) )//Gloves_B
 		{
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
@@ -1744,33 +1744,33 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			//옵션 갯수가 ASlot과 같아야함,,, 
+			//Option count must equal ASlot's,,, 
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_GLOVE)
 				{
 					if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 					{
-						if( pItem->m_dwObjId != m_objID_Slot_A[2])// B슬롯과 동일한 아이템이 아니라면
+						if( pItem->m_dwObjId != m_objID_Slot_A[2])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_B[2] = pItem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_B[2] = pItem->m_dwObjId;	//Register in slot
 							m_nSlotInput[2] = A_SLOT;
 						}
 						else
 						{
-							//이미 등록되어 있어 중복 등록이 불가능 합니다.
+							//Already registered, so duplicate registration is not possible.
 							g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_ITEMOVERLAP)));
 						}
 					}
 					else
 					{
-						// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+						// Handle overflow message for the size of the combined awakening options..
 						g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 					}
 				}
 				else
 				{
-					//등록 가능한 슬롯이 아닙니다.
+					//This slot cannot be registered.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 				}
 			}
@@ -1779,7 +1779,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 			}
 		}
-		else if( PtInRect( &m_rect_Slot_B[3], point ) )//신발_B
+		else if( PtInRect( &m_rect_Slot_B[3], point ) )//Shoes_B
 		{
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
@@ -1789,33 +1789,33 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 				return FALSE;
 			}
-			//옵션 갯수가 ASlot과 같아야함,,, 
+			//Option count must equal ASlot's,,, 
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_BOOTS)
 				{
 					if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 					{
-						if( pItem->m_dwObjId != m_objID_Slot_A[3])// B슬롯과 동일한 아이템이 아니라면
+						if( pItem->m_dwObjId != m_objID_Slot_A[3])// If it is not the same item as the B slot
 						{
-							m_objID_Slot_B[3] = pItem->m_dwObjId;	//슬롯에 등록
+							m_objID_Slot_B[3] = pItem->m_dwObjId;	//Register in slot
 							m_nSlotInput[3] = A_SLOT;
 						}
 						else
 						{
-							//이미 등록되어 있어 중복 등록이 불가능 합니다.
+							//Already registered, so duplicate registration is not possible.
 							g_WndMng.OpenMessageBox( _T(prj.GetText(TID_COSTUME_ITEMOVERLAP)));
 						}
 					}
 					else
 					{
-						// 합처진 각성옵션 사이즈 오버플로우 메세지 처리..
+						// Handle overflow message for the size of the combined awakening options..
 						g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
 					}
 				}
 				else
 				{
-					//등록 가능한 슬롯이 아닙니다.
+					//This slot cannot be registered.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 				}
 			}

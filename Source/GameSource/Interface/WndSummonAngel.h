@@ -1,4 +1,4 @@
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 
 #ifndef __WNDSUMMONANGEL__H
 #define __WNDSUMMONANGEL__H

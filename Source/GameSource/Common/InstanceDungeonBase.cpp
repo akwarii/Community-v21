@@ -37,7 +37,7 @@ INDUN_INFO::INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID
 #ifdef __WORLDSERVER
 , dwCreatedTick( 0 )
 , nCurrStage( ID_NORMAL ), dwTimeLimitTick( 0 ), dwTurnaroundTime( 0 ), dwStartStageTick( 0 ), nPlayerCount( 0 ), nKillCount( 0 )
-, m_pState( NULL ), bCreateAndEntered( FALSE ), bCallRealMonster( FALSE ), dw10000AdditionalRealMonsterRate( 0 )		//---- 콜로세움
+, m_pState( NULL ), bCreateAndEntered( FALSE ), bCallRealMonster( FALSE ), dw10000AdditionalRealMonsterRate( 0 )		//---- Colosseum
 , idLeaderPlayer( 0 )
 , dwAddRealBossRate_ItemID( NULL_ID )
 , dwAddRealBossRate_ItemObjID( NULL_ID )
@@ -153,7 +153,7 @@ void CInstanceDungeonBase::SerializeAllInfo( CAr & ar )
 {
 	if( ar.IsStoring() )
 	{
-		// 던전 정보
+		// Dungeon info
 		ar << m_mapID.size();
 		for( MAP_IDBASE::iterator itMap=m_mapID.begin(); itMap!=m_mapID.end(); itMap++ )
 		{
@@ -170,7 +170,7 @@ void CInstanceDungeonBase::SerializeAllInfo( CAr & ar )
 			}
 		}
 
-		// 플레이어 쿨타임 정보
+		// Player cooldown info
 		ar << m_mapCTInfo.size();
 		for( MAP_CTINFO::iterator it=m_mapCTInfo.begin(); it!=m_mapCTInfo.end(); it++)
 		{
@@ -187,7 +187,7 @@ void CInstanceDungeonBase::SerializeAllInfo( CAr & ar )
 	else
 	{
 		DWORD	i = 0;
-		// 던전 정보
+		// Dungeon info
 		m_mapID.clear();
 		size_t nSizeMap;
 		ar >> nSizeMap;
@@ -209,7 +209,7 @@ void CInstanceDungeonBase::SerializeAllInfo( CAr & ar )
 			}
 		}
 
-		// 플레이어 쿨타임 정보
+		// Player cooldown info
 		m_mapCTInfo.clear();
 		ar >> nSizeMap;
 		for( i=0; i<nSizeMap; i++ )
@@ -280,7 +280,7 @@ BOOL CInstanceDungeonBase::CreateDungeonLayer( INDUN_INFO & ID_Info, DWORD dwLay
 	const DUNGEON_DATA::FLLevelProp & levelProp = dungeonData.arrLevelProp[ pInfo->eDungeonLevel ];
 	pInfo->vec2DPairMonsterList	= levelProp.vec2DPairMonster;						//copy
 		
-	for( PairMonsterVec::const_iterator it = levelProp.vecRandomMonster.begin()	//random 적용
+	for( PairMonsterVec::const_iterator it = levelProp.vecRandomMonster.begin()	//Apply random
 		; it != levelProp.vecRandomMonster.end()
 		; ++it )
 	{
@@ -303,11 +303,11 @@ BOOL CInstanceDungeonBase::CreateDungeonLayer( INDUN_INFO & ID_Info, DWORD dwLay
 	
 	if( dungeonData.bColosseumStyle == TRUE )
 	{
-		//ID_Info.AutoStartState.SetAlarmInterval( dungeonData.arrLevelProp[ ID_Info.eDungeonLevel ].dwAutoStart_WaitingTick );	//바로 시작
+		//ID_Info.AutoStartState.SetAlarmInterval( dungeonData.arrLevelProp[ ID_Info.eDungeonLevel ].dwAutoStart_WaitingTick );	//Start immediately
 		ID_Info.SetState( &ID_Info.AutoStartState, dungeonData.arrLevelProp[ ID_Info.eDungeonLevel ].dwAutoStart_WaitingTick/*, dwLayer*/ );
 	}
 	else
-	{		//처음 시작되는 스테이지까지 스킵
+	{		//Skip to the first starting stage
 		while( GetObjCount_CurrStage( pInfo->dwWorldId, dwLayer ) <= 0 && pInfo->nCurrStage < ( dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )  )//&& pInfo->nStage < ID_BOSS )		
 			pInfo->nCurrStage++;
 
@@ -393,7 +393,7 @@ BOOL	CInstanceDungeonBase::GetDungeonLevel( const DWORD dwWorldID, const DWORD d
 
 INDUN_INFO * CInstanceDungeonBase::CreateDungeon( const DWORD dwDungeonId, const DWORD dwWorldId, const ULONG uMultiKey, const DWORD dwGuildID, const int eDungeonLevel )
 {
-	//해당 파티에 귀속된 던전인가?
+	//Is this a dungeon bound to that party?
 	VEC_IDINFO* pVecInfo = GetDungeonVector( dwDungeonId );
 	if( pVecInfo )
 	{
@@ -464,7 +464,7 @@ BOOL CInstanceDungeonBase::DestroyDungeon( INDUN_INFO & ID_Info, DWORD dwDungeon
 	MAP_IDBASE::iterator it = m_mapID.find( dwDungeonId );
 	if( it != m_mapID.end() )
 	{
-		//인던 리스트
+		//Instance dungeon list
 		for( VEC_IDINFO::iterator itVec=it->second.begin(); itVec!=it->second.end(); itVec++ )
 		{
 			INDUN_INFO * pInfo = *itVec;
@@ -504,7 +504,7 @@ void CInstanceDungeonBase::DestroyAllDungeonByDungeonID( DWORD dwDungeonId )
 		{
 			INDUN_INFO* pInfo	= *itVec;
 #ifdef __CORESERVER
-			DestroyDungeon( *pInfo, dwDungeonId );		// 090525 현재까지 사용할 일 없다^^
+			DestroyDungeon( *pInfo, dwDungeonId );		// 090525 Not used so far ^^
 			ResetDungeonCoolTimeInfo( pInfo->dwWorldId, dwDungeonId );
 #endif // __CORESERVER
 #ifdef __WORLDSERVER
@@ -533,7 +533,7 @@ void CInstanceDungeonBase::DestroyAllDungeonByMultiKey( ULONG uMultiKey )
 		ResetDungeonCoolTimeInfo( vecpairTemp.at( i ).first->dwWorldId, vecpairTemp.at( i ).second );
 #endif // __CORESERVER
 #ifdef __WORLDSERVER
-		// 090525 현재까지 사용할 일 없다^^
+		// 090525 Not used so far ^^
 		CInstanceDungeonHelper::GetInstance()->SendInstanceDungeonDestroy( GetType(), vecpairTemp.at( i ).second, *vecpairTemp.at( i ).first );
 #endif // __WORLDSERVER
 	}
@@ -743,7 +743,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 			realData.mapTeleportPos.insert( std::map<int, D3DXVECTOR3>::value_type( nStage, vPos ) );
 			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // tTeleport 스택에서 제거
+		Lua.Pop( 1 ); // Remove tTeleport from the stack
 
 		//-------------------------- start Monster --------------------------------------//
 		Lua.GetField( -1, "tMonster" );
@@ -780,7 +780,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 
 			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // tMonster 스택에서 제거
+		Lua.Pop( 1 ); // Remove tMonster from the stack
 		//-------------------------- end Monster --------------------------------------//
 
 		Lua.GetField( -1, "tPairMonster" );
@@ -820,7 +820,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 
 			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // tPairMonster 스택에서 제거
+		Lua.Pop( 1 ); // Remove tPairMonster from the stack
 
 
 
@@ -848,9 +848,9 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 
 			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // tRandomMonster 스택에서 제거
+		Lua.Pop( 1 ); // Remove tRandomMonster from the stack
 
-		//---------------------------------- 보상 -----------------------------------------------------------//
+		//---------------------------------- Reward -----------------------------------------------------------//
 
 		//Lua.GetField( -1, "tRewardItem" );
 		//Lua.PushNil();
@@ -863,7 +863,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 		//	realData.arrLevelProp[ eDungeonLevel ].vecReward.push_back( new FLReward_Item( dwItemID, wCount ) );
 		//	Lua.Pop( 1 );
 		//}
-		//Lua.Pop( 1 ); // tMonster 스택에서 제거
+		//Lua.Pop( 1 ); // Remove tMonster from the stack
 
 		//const int nRewardGold			= static_cast<int>( Lua.GetFieldToNumber( -1, "nRewardGold" ) );	
 		//if( nRewardGold > 0 )
@@ -873,7 +873,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 
 		Lua.Pop( 1 );
 
-		//------- 스테이지 갯수 설정 -------//
+		//------- Set number of stages -------//
 		realData.arrLevelProp[ eDungeonLevel ].nMaxStage	
 			= realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() + realData.arrLevelProp[ eDungeonLevel ].vecRandomMonster.size();
 
@@ -900,7 +900,7 @@ int	CInstanceDungeonBase::GetCurrStage( DWORD dwWorldId, DWORD dwDungeonId )
 
 void CInstanceDungeonBase::TeleportToNextStage( INDUN_INFO & o_Info, const DWORD dwDungeonID )
 {
-	//텔레포트 시키고
+	//Teleport them and
 	D3DXVECTOR3 vPrevPos = GetTeleportPosByStage( o_Info.dwWorldId, dwDungeonID, o_Info.nCurrStage );
 	D3DXVECTOR3 vNextPos = GetTeleportPosByStage( o_Info.dwWorldId, dwDungeonID, o_Info.nCurrStage + 1 );
 
@@ -954,7 +954,7 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 
 		for( VEC_IDINFO::iterator infoIt = vecInfo.begin(); infoIt != vecInfo.end(); ++infoIt )
 		{
-			// 몬스터 킬은 이벤트로 온다.	NextStage
+			// Monster kills arrive as events.	NextStage
 
 			INDUN_INFO * pInfo		= *infoIt;
 			if( pInfo == NULL )
@@ -964,7 +964,7 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 			if( pData == NULL )
 				continue;
 
-			// 상태 Update
+			// Update state
 			if( pData->bColosseumStyle == FALSE )
 				continue;
 
@@ -984,7 +984,7 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 				if( IsValidObj( pLeader ) == FALSE )
 					continue;
 
-				//처음 들어온사람이 Creater냐?
+				//Is the first person to enter the Creator?
 				if( pLeader->GetWorld() == NULL )
 					continue;
 
@@ -1014,13 +1014,13 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 						pInfo->SetState( &pInfo->AllDieWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwRetry_WaitingTick/*, dwDungeonID*/ );		
 				}
 
-				if( HasLeader( *pInfo ) == FALSE )	//자동 시작 시간에 파장이 나가면 인던 파괴
+				if( HasLeader( *pInfo ) == FALSE )	//Destroy the instance dungeon if the auto-start time elapses with no party
 				{
 					CInstanceDungeonHelper::GetInstance()->OnColosseumFail( *pInfo );
 					pInfo->SetState( NULL, 0 );	
 				}
 			}
-			//CInstanceDungeonParty::Process();		//파티가 없는 인원을 쫒아냄
+			//CInstanceDungeonParty::Process();  //Kick out members who have no party
 		}
 	}
 }
@@ -1044,7 +1044,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 	}
 
 	const CInstanceDungeonBase::DUNGEON_DATA & dungeonData = it->second;
-	// 마지막 스테이지가 아니라면
+	// If it is not the last stage
 	if( pInfo && pInfo->nCurrStage < dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )//pInfo->nStage < ID_BOSS )	
 	{
 		TeleportToNextStage( *pInfo, dwDungeonId );
@@ -1054,7 +1054,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 		if( dungeonData.bColosseumStyle == TRUE )
 		{
 			if( pInfo->IsRandomMonsterStage( pInfo->nCurrStage ) == FALSE  )
-				pInfo->dwTurnaroundTime = pInfo->dwTurnaroundTime + ( ::GetTickCount() - pInfo->dwStartStageTick );	//소요 시간 기록
+				pInfo->dwTurnaroundTime = pInfo->dwTurnaroundTime + ( ::GetTickCount() - pInfo->dwStartStageTick );	//Record elapsed time
 
 			//set next
 			++pInfo->nCurrStage;
@@ -1082,7 +1082,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 			RespawnMonster_AndTrySwitchToStageLimit( dwDungeonId, pInfo->dwWorldId );
 		}
 	}
-	else if( pInfo )	// 던전 클리어 로그(추후 삭제 예정)
+	else if( pInfo )	// Dungeon clear log (to be deleted later)
 	{
 		g_dpDBClient.SendLogInstanceDungeon( dwDungeonId, pInfo->dwWorldId, g_uIdofMulti, GetType(), 'C' );
 		//FLTRACE_LOG( PROGRAM_NAME, _T( "Instance Dungeon Clear - Party : %07d,\tWorld : %d" ), dwDungeonId, pInfo->dwWorldId );
@@ -1210,7 +1210,7 @@ void CInstanceDungeonBase::RespawnMonster_AndTrySwitchToStageLimit( DWORD dwDung
 	if( pInfo->eDungeonLevel >= DUNGEON_LEVEL_MAX )
 		return;
 
-	CInstanceDungeonBase::DUNGEON_DATA * pData = GetDuneonData( *pInfo );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = GetDuneonData( *pInfo );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), pInfo->dwWorldId );
@@ -1238,7 +1238,7 @@ void CInstanceDungeonBase::RespawnMonster_AndTrySwitchToStageLimit( DWORD dwDung
 		dwTimeLimit			= std::min( monster.dwLimitTime, dwTimeLimit );	
 	}
 
-	//상태 전환
+	//State transition
 	if( pData->bColosseumStyle == TRUE )
 	{
 		pInfo->dwTimeLimitTick	= dwTimeLimit;
@@ -1314,7 +1314,7 @@ void CInstanceDungeonBase::ClearCalledMonster( DWORD dwDungeonId, DWORD dwWorldI
 			&& pMover->GetCharacter() == NULL 
 			&& pMover->m_dwAIInterface != AII_NONE 
 			&& pMover->m_dwAIInterface != AII_PET
-			)	//몬스터 라면
+			)	//If it is a monster
 		{
 			pMover->Delete();
 		}
@@ -1350,7 +1350,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 	COOLTIME_INFO* pCT_Info = GetCoolTimeInfo( pUser->m_idPlayer, dwWorldId );
 	if( pCT_Info )
 	{
-		if( pCT_Info->dwDungeonId != dwDungeonId )//월드는 같은데 다른 인스턴스 던전 이라면. 입장 불가.
+		if( pCT_Info->dwDungeonId != dwDungeonId )//Same world but a different instance dungeon. Cannot enter.
 		{
 			DWORD dwRemainCoolTime = pCT_Info->dwCoolTime - GetTickCount();
 			if( static_cast<int>( dwRemainCoolTime ) > 0 )
@@ -1366,16 +1366,16 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 
 
 	INDUN_INFO* pInfo = GetDungeonInfo( dwDungeonId, dwWorldId );
-	if( pInfo )	// 해당 던전이 존재하면 채널 검사...
+	if( pInfo )	// If that dungeon exists, check the channel...
 	{
-		if( pInfo->uMultiKey != g_uKey )	// 해당 채널에 생성된 던전이 아니면 입장 불가
+		if( pInfo->uMultiKey != g_uKey )	// Cannot enter if the dungeon was not created on that channel
 		{
 			pUser->AddDefinedText( TID_GAME_INSTANCE_CHANNEL );
 			return FALSE;
 		}
 
 
-		//콜로세움 타입  관련
+		//Colosseum type related
 		DUNGEON_DATA * pData	= GetDuneonData( *pInfo );
 		if( pData == NULL )
 			return FALSE;
@@ -1411,7 +1411,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 			}
 		}
 
-		//텔레포트 위치 찾기
+		//Find teleport position
 		D3DXVECTOR3 vPos		= D3DXVECTOR3( 0, 0, 0 );
 
 		if( pData->bColosseumStyle == TRUE 
@@ -1454,11 +1454,11 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 
 					if( IsValidObj( pMember ) )
 					{
-						SetLeaveMarkingPos( pMember, dwWorldId, vPos );		//@@@@ 콜로세움에서는 Leave 마킹이 안됨
+						SetLeaveMarkingPos( pMember, dwWorldId, vPos );		//@@@@ Leave marking is not done in the Colosseum
 						int nRandx = xRandom(4) - 2;
 						int nRandz = xRandom(4) - 2;
 						vPos += D3DXVECTOR3( (float)( nRandx ), (float)( 0 ), (float)( nRandz ) );
-						if ( pMember->GetWorld() != NULL && pMember->GetWorld()->GetID() == dwWorldId )		// 지금 이동하려는 지역에 있으면 이동시키지 않습니다.
+						if ( pMember->GetWorld() != NULL && pMember->GetWorld()->GetID() == dwWorldId )		// Will not be moved if already in the area being moved to.
 							continue;
 		
 						if( pMember->REPLACE( g_uIdofMulti, dwWorldId, vPos, REPLACE_NORMAL, static_cast<int>( dwDungeonId ) ) == FALSE )
@@ -1467,7 +1467,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 							return FALSE;
 						}
 						//IncreasePlayerCount( static_cast<DWORD>( pMember->m_idparty ), dwWorldId );
-						if( !pCT_Info || pCT_Info->dwDungeonId != dwDungeonId )	// 090813 던전이 유지되고 있는 상태에서의 재입장은 set하지 않음 
+						if( !pCT_Info || pCT_Info->dwDungeonId != dwDungeonId )	// 090813 Do not set on re-entry while the dungeon is being maintained
 						{
 							COOLTIME_INFO cooltime( dwWorldId, dwDungeonId, ( GetCoolTime( dwWorldId ) + GetTickCount() ) );
 							CInstanceDungeonHelper::GetInstance()->SendInstanceDungeonSetCoolTimeInfo( g_uKey, GetType(), pMember->m_idPlayer, cooltime );
@@ -1478,7 +1478,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 			else
 #endif // PARTY_WARP
 			{
-				SetLeaveMarkingPos( pUser, dwWorldId, vPos );		//@@@@ 콜로세움에서는 Leave 마킹이 안됨
+				SetLeaveMarkingPos( pUser, dwWorldId, vPos );		//@@@@ Leave marking is not done in the Colosseum
 				int nRandx = xRandom(4) - 2;
 				int nRandz = xRandom(4) - 2;
 				vPos += D3DXVECTOR3( (float)( nRandx ), (float)( 0 ), (float)( nRandz ) );
@@ -1488,7 +1488,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 					return FALSE;
 				}
 				//IncreasePlayerCount( static_cast<DWORD>( pUser->m_idparty ), dwWorldId );
-				if( !pCT_Info || pCT_Info->dwDungeonId != dwDungeonId )	// 090813 던전이 유지되고 있는 상태에서의 재입장은 set하지 않음 
+				if( !pCT_Info || pCT_Info->dwDungeonId != dwDungeonId )	// 090813 Do not set on re-entry while the dungeon is being maintained
 				{
 					COOLTIME_INFO cooltime( dwWorldId, dwDungeonId, ( GetCoolTime( dwWorldId ) + GetTickCount() ) );
 					CInstanceDungeonHelper::GetInstance()->SendInstanceDungeonSetCoolTimeInfo( g_uKey, GetType(), pUser->m_idPlayer, cooltime );
@@ -1517,7 +1517,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 			return FALSE;
 		}
 	}
-	else	// 해당 던전이 존재하지 않으면 CoreServer로 생성 할 것을 요청 한다.
+	else	// If that dungeon does not exist, request creation from the CoreServer.
 	{
 		if( !CheckClassLevel( pUser, dwWorldId, eDungeonLevel ) )
 			return FALSE;
@@ -1731,7 +1731,7 @@ BOOL CInstanceDungeonBase::HasLeader( INDUN_INFO & io_info )
 	if( pParty == NULL )
 		return FALSE;
 
-	CMover * pLeader		= pParty->GetLeader();				//오프라인하고 리더 이전 타이밍이 혹시 비동기인가?
+	CMover * pLeader		= pParty->GetLeader();				//Is the offline and leader-transfer timing possibly asynchronous?
 	if( IsValidObj( pLeader ) == FALSE )
 		return FALSE;
 
@@ -1895,7 +1895,7 @@ void CInstanceDungeonHelper::OnCreateDungeon( int nType, DWORD dwDungeonId, cons
 
 
 #ifdef __WORLDSERVER
-	// 텔레포트 ( 지역으로 입장하지 않고 NPC등으로 간접 입장하는 경우
+	// Teleport (when entering indirectly via an NPC, etc., rather than entering the area)
 	FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( dwPlayerID );	
 	if( IsValidObj( pUser ) == FALSE )
 	{
@@ -2119,20 +2119,20 @@ BOOL	CInstanceDungeonHelper::SetAdditinalRealMonsterRate( FLWSUser* pUser, const
 	if( pID == NULL )
 		return FALSE;
 
-	INDUN_INFO * pInfo		= pID->GetDungeonInfo( dwDungeonID, dwWorldID );	//인던이 없음
+	INDUN_INFO * pInfo		= pID->GetDungeonInfo( dwDungeonID, dwWorldID );	//No instance dungeon
 	if( pInfo == NULL )
 		return FALSE;
 
-	if( pInfo->dw10000AdditionalRealMonsterRate != 0 )				//중복 사용
+	if( pInfo->dw10000AdditionalRealMonsterRate != 0 )				//Duplicate use
 		return FALSE;
 
-	CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );					//인던 DATA가 없음
+	CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );					//No instance dungeon DATA
 	if( pData == NULL )
 	{
 		return FALSE;
 	}
 
-	if( pData->bColosseumStyle == FALSE )							//콜로세움 스타일이 아님.
+	if( pData->bColosseumStyle == FALSE )							//Not a Colosseum style.
 	{
 		return FALSE;
 	}
@@ -2160,25 +2160,25 @@ BOOL	CInstanceDungeonHelper::RetryCurrStage( FLWSUser & User )
 	CParty* pParty = g_PartyMng.GetParty( nPartyID );
 	if( pParty == NULL )
 		return FALSE;
-	//파티 장인지.
-	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//리더가 아니면 사용할수 없음
+	//Is the party leader?
+	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//Cannot be used if not the leader
 		return FALSE;
 
 	//	const DWORD dwDungeonID = nPartyID;
-	//파티인지 자동 체크 됨.
-	INDUN_INFO * pInfo			= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//인던이 없음
+	//Automatically checked whether in a party.
+	INDUN_INFO * pInfo			= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//No instance dungeon
 	if( pInfo == NULL )
 		return FALSE;
 
-	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//인던 정보가 없음
+	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//No instance dungeon info
 	if( pData == NULL )
 		return FALSE;
 
-	if( pData->bColosseumStyle == FALSE )																	//콜로세움 인던이 아님
+	if( pData->bColosseumStyle == FALSE )																	//Not a Colosseum instance dungeon
 		return FALSE;
 
-	// Retry 상태 이면
-	if( pInfo->m_pState != &pInfo->RetriedStageWaitingState && pInfo->m_pState != &pInfo->AllDieWaitingState )		//RETRY할 수 있는 상태가 아님
+	// If in Retry state
+	if( pInfo->m_pState != &pInfo->RetriedStageWaitingState && pInfo->m_pState != &pInfo->AllDieWaitingState )		//Not in a state where RETRY is possible
 		return FALSE;
 
 	//pUser->AddColosseum_Retry( T_PACKET_COLOSSEUM_RETRY_ACK::RST_SUCESS );
@@ -2206,12 +2206,12 @@ BOOL CInstanceDungeonHelper::RegistAdditionalRealMonsterRateItem( FLWSUser & Use
 	if( pParty == NULL )
 		return FALSE;
 
-	//파티 장인지.
-	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//리더가 아니면 사용할수 없음
+	//Is the party leader?
+	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//Cannot be used if not the leader
 		return FALSE;
 
-	//파티인지 자동 체크 됨.
-	INDUN_INFO * pInfo				= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//인던이 없음
+	//Automatically checked whether in a party.
+	INDUN_INFO * pInfo				= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//No instance dungeon
 	if( pInfo == NULL )
 		return FALSE;
 
@@ -2221,11 +2221,11 @@ BOOL CInstanceDungeonHelper::RegistAdditionalRealMonsterRateItem( FLWSUser & Use
 		return FALSE;
 	}
 
-	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//인던 정보가 없음
+	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//No instance dungeon info
 	if( pData == NULL )
 		return FALSE;
 
-	if( pData->bColosseumStyle == FALSE )																	//콜로세움 인던이 아님
+	if( pData->bColosseumStyle == FALSE )																	//Not a Colosseum instance dungeon
 		return FALSE;
 
 	FLItemElem* pItem	= User.m_Inventory.GetAtId( dwAddRealBossRate_ItemObjID );
@@ -2274,20 +2274,20 @@ BOOL CInstanceDungeonHelper::UnRegistAdditionalRealMonsterRateItem( FLWSUser & U
 	if( pParty == NULL )
 		return FALSE;
 
-	//파티 장인지.
-	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//리더가 아니면 사용할수 없음
+	//Is the party leader?
+	if( pParty->IsLeader( User.m_idPlayer ) == FALSE )											//Cannot be used if not the leader
 		return FALSE;
 
-	//파티인지 자동 체크 됨.
-	INDUN_INFO * pInfo			= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//인던이 없음
+	//Automatically checked whether in a party.
+	INDUN_INFO * pInfo			= pID->GetDungeonInfo( dwDungeonID, User.GetWorld()->GetID() );		//No instance dungeon
 	if( pInfo == NULL )
 		return FALSE;
 
-	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//인던 정보가 없음
+	const CInstanceDungeonBase::DUNGEON_DATA * pData = pID->GetDuneonData( *pInfo );			//No instance dungeon info
 	if( pData == NULL )
 		return FALSE;
 
-	if( pData->bColosseumStyle == FALSE )																	//콜로세움 인던이 아님
+	if( pData->bColosseumStyle == FALSE )																	//Not a Colosseum instance dungeon
 		return FALSE;
 
 	pInfo->dwAddRealBossRate_ItemID				= NULL_ID;
@@ -2326,8 +2326,8 @@ BOOL CInstanceDungeonHelper::UnRegistAdditionalRealMonsterRateItem( FLWSUser & U
 //	if( pParty == NULL )
 //		return FALSE;*/
 //
-//	//파티인지 자동 체크 됨.
-//	INDUN_INFO * pInfo			= pID->GetDungeonInfo( dwDungeonID, pUser->GetWorld()->GetID() );		//인던이 없음
+//	//Automatically checked whether in a party.
+//	INDUN_INFO * pInfo = pID->GetDungeonInfo( dwDungeonID, pUser->GetWorld()->GetID() );  //No instance dungeon
 //	if( pInfo == NULL )
 //		return FALSE;
 //
@@ -2360,7 +2360,7 @@ BOOL CInstanceDungeonHelper::LeaveDungeon( FLWSUser* pUser, DWORD dwWorldId )
 	return FALSE;
 }
 
-// OnJoin()에서만 dwWorldId 에 값이 존재한다. 해당 던전에서 입장 캐릭터수를 증가시키지 않고 강퇴시키기위해 입장 캐릭터수를 미리 증가시킨다.
+// dwWorldId only has a value in OnJoin(). To kick the player without increasing the entered character count of that dungeon, the entered character count is increased in advance.
 void CInstanceDungeonHelper::GoOut( FLWSUser* pUser )
 {
 	if( pUser->GetWorld() == NULL )
@@ -2433,7 +2433,7 @@ int	CInstanceDungeonHelper::GetDungeonKind( FLWSUser* pUser )
 #ifdef __WORLDSERVER
 void		CInstanceDungeonHelper::DungeonFailLogQuery( const INDUN_INFO & info )
 {
-	//콜로세움 실패 로그
+	//Colosseum failure log
 	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	
 	if( pData == NULL )
 	{
@@ -2517,7 +2517,7 @@ void	CInstanceDungeonHelper::OnDungeonBestCompleteTimeAck( const T_W2DB_PACKET_R
 #endif __WORLDSERVER
 
 
-//-------------------------------------------------- 상태 ------------------------------------------------------------------//
+//-------------------------------------------------- State ------------------------------------------------------------------//
 void ITimeAlarmState::OnUpdate( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
 	if( m_bEnable == TRUE && m_dwAlarmTick < ::GetTickCount() )
@@ -2537,7 +2537,7 @@ void ITimeAlarmState::SetAlarmInterval( const DWORD dwAlarmInterval )
 
 void FLAutoStartState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2566,12 +2566,12 @@ void FLAutoStartState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 		if( pParty->IsLeader( pMember->m_idPlayer ) == FALSE )
 		{
 			if( info.dwGuildID == 0 )
-				pMember->AddColosseum_AutoInviteReq( pLeader->GetName(), info.dwWorldId );		//초대
+				pMember->AddColosseum_AutoInviteReq( pLeader->GetName(), info.dwWorldId );		//Invite
 			else 
 			{
 				if( pMember->GetGuild() != NULL && info.dwGuildID == pMember->GetGuild()->GetGuildId() )
 				{
-					pMember->AddColosseum_AutoInviteReq( pLeader->GetName(), info.dwWorldId );		//초대
+					pMember->AddColosseum_AutoInviteReq( pLeader->GetName(), info.dwWorldId );		//Invite
 				}
 			}
 			//pMember->AddColosseum_AutoStartWaitingTick( pData->arrLevelProp[ info.eDungeonLevel ].dwAutoStart_WaitingTick );
@@ -2587,7 +2587,7 @@ void FLAutoStartState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDungeonID
 
 void FLAutoStartState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2606,7 +2606,7 @@ void FLAutoStartState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 
 void FLStageWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2652,7 +2652,7 @@ void FLStageWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDungeo
 
 void FLStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2660,7 +2660,7 @@ void FLStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*
 		return;
 	}
 
-	// 진 몬스터 확률 증가 아이템 자동 사용
+	// Automatically use the Jin monster probability increase item
 	FLWSUser* pUser	= g_xWSUserManager->GetUserByPlayerID( info.idPlayer_UseAddRealBossRateItem );
 	if( IsValidObj( pUser ) == TRUE )
 	{
@@ -2678,7 +2678,7 @@ void FLStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*
 		}
 	}
 
-	// 몬스터 젠
+	// Monster gen
 	CInstanceDungeonParty::GetInstance()->RespawnMonster_AndTrySwitchToStageLimit( info.dwDungeonID, info.dwWorldId );
 }
 
@@ -2687,7 +2687,7 @@ void FLStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*
 
 void FLStageLimitState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2702,7 +2702,7 @@ void FLStageLimitState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ 
 		return;
 
 
-	//스테이지 시작 메세지 보내기
+	//Send stage start message
 	CParty* pParty = g_PartyMng.GetParty( info.dwDungeonID );
 	if( pParty == NULL )
 		return;
@@ -2732,7 +2732,7 @@ void FLStageLimitState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDungeonI
 
 void FLStageLimitState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2775,7 +2775,7 @@ void FLRetriedStageWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDun
 {
 	CInstanceDungeonParty::GetInstance()->ClearCalledMonster( info.dwDungeonID, info.dwWorldId );
 
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2821,7 +2821,7 @@ void FLRetriedStageWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD d
 
 void FLRetriedStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2843,7 +2843,7 @@ void FLAllDieWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID
 {	
 	CInstanceDungeonParty::GetInstance()->ClearCalledMonster( info.dwDungeonID, info.dwWorldId );
 
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2883,7 +2883,7 @@ void FLAllDieWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDunge
 
 void FLAllDieWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2906,7 +2906,7 @@ void FLExpiredTimeWaitingState::OnEnter( INDUN_INFO & info )
 {
 	CInstanceDungeonParty::GetInstance()->ClearCalledMonster( info.dwDungeonID, info.dwWorldId );
 
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2952,7 +2952,7 @@ void FLExpiredTimeWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDung
 //------------------------------------------------------------------------------------------------------//
 void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2993,11 +2993,11 @@ void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDung
 // 		}
 // 	}
 
-	//기록 갱신 시도
+	//Attempt to update record
 	// W->DB
 	info.bSuccess			= TRUE;
 
-	if( info.dwGuildID != 0 )		// 길드 모드로 완료했을시엔 DB에 랭킹 정보 등록 후 ack
+	if( info.dwGuildID != 0 )		// When completed in guild mode, register ranking info in the DB, then ack
 	{
 		BEFORESENDDUAL( ar, PACKETTYPE_RECORD_DUNGEON_PLAY_INFO, DPID_UNKNOWN, DPID_UNKNOWN );
 		T_W2DB_PACKET_RECORD_DUNGEON_PLAY_INFO noti = { 0, };
@@ -3055,7 +3055,7 @@ void FLCompleteAllWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dw
 
 void FLCompleteAllWaitingState::OnAlarm( INDUN_INFO & info )
 {
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -3091,7 +3091,7 @@ void FLCompleteAllWaitingState::OnAlarm( INDUN_INFO & info )
 //
 //BOOL FLReward_Item::Reward( INDUN_INFO & info, FLWSUser & User )
 //{
-//	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ 상위 객체 참조 -_-;
+//	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );  //@@@@@@@ Referencing upper object -_-;
 //	if( pData == NULL )
 //	{
 //		Error( "[ ItemReward : INVALID WORLDID(%u) ]", info.dwWorldId );

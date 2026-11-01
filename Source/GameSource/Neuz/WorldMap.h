@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 typedef struct __MONSTER_INFO
 {
 	int		m_nMonCnt;
@@ -29,7 +29,7 @@ public:
 	BOOL LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, int nMap );
 };
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 typedef struct __RAINBOW_NPC
 {
 	int		m_nMap;
@@ -73,7 +73,7 @@ class CWorldMap
 	
 	CPoint			m_cPos;
 	CTexturePack	m_texMapButton;
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	CString				m_strMonScript[MAX_BUTTON - 2];
 	CMonsterInfoPack	m_MonsterInfo;
 	int					m_nSelMon;
@@ -81,7 +81,7 @@ class CWorldMap
 	CRect				m_cRect[MAX_BUTTON];
 	int					m_nDrawMenu[MAX_BUTTON];
 
-	CRainbowNPCPack		m_RainbowNPC;	//sun: 13, 레인보우 레이스
+	CRainbowNPCPack		m_RainbowNPC;	//sun: 13, Rainbow Race
 
 	FLOAT			m_fRate;
 	CPoint			m_cpScreen;
@@ -104,7 +104,7 @@ public:
 	std::vector< D3DXVECTOR3 > m_cWorldPos;
 	CTexture* m_pTelPosTexture;
 
-	void ProcessingTeleporter( CMover* pFocusMover );			// 월드맵을 열고, 좌표에 대한 버튼 생성/업데이트
+	void ProcessingTeleporter( CMover* pFocusMover );			// Open the world map and create/update buttons for coordinates
 	void RenderTelPos( C2DRender *p2DRender );
 	void SetTelMode( BOOL bMode );
 	BOOL WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos );
@@ -138,7 +138,7 @@ public:
 	BOOL IsRender() { return m_bRender; }
 	void OnLButtonDown();
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	CPoint GetCpScreen() {return m_cpScreen;}
 	CPoint GetCpOffset() {return m_cOffset;}
 };

@@ -3,9 +3,9 @@
 #include "WndManager.h"
 
 /****************************************************
-  WndId : APP_GUILDNAME - 길드명설정창
+  WndId : APP_GUILDNAME - Guild name setting window
   CtrlId : WIDC_EDIT1 - 
-  CtrlId : WIDC_STATIC1 - 길드명칭을 입력해주세요.
+  CtrlId : WIDC_STATIC1 - Please enter the guild name.
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
@@ -32,29 +32,29 @@ void CWndGuildName::OnDraw( C2DRender* p2DRender )
 void CWndGuildName::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
 		CWndEdit *pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
-		pWndEdit->SetString( pGuild->m_szGuild );		// 디폴트 이름을 에디트 박스에 입력함.
+		pWndEdit->SetString( pGuild->m_szGuild );		// Put the default name in the edit box.
 	}
 	else
 	{
 		Destroy();
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDNAME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -79,7 +79,7 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndEdit *pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
 		LPCTSTR szName = pWndEdit->GetString();
 
-		// 이곳에다 szName을 서버로 보내는 코드를 넣으시오.
+		// Put the code that sends szName to the server here.
 		CString strGuild = szName;
 		strGuild.TrimLeft();
 		strGuild.TrimRight();
@@ -89,21 +89,21 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if( nLength < 3 || nLength > 32 )
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0011) ) );
-			//				g_WndMng.OpenMessageBox( _T( "명칭에 3글자 이상, 16글자 이하로 입력 입력하십시오." ) );
+			//				g_WndMng.OpenMessageBox( _T( "Enter a name of 3 to 16 characters." ) );
 			return TRUE;
 		}
 		else
 		if( isdigit2( c ) && !IsDBCSLeadByte( strGuild.GetAt( 0 ) ) )
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-			//				g_WndMng.OpenMessageBox( _T( "명칭에 첫글자를 숫자로 사용할 수 없습니다." ) );
+			//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a digit." ) );
 			return TRUE;
 		}
 		else
 		for( int i = 0; i < strGuild.GetLength(); i++ )
 		{
 			c = strGuild.GetAt( i );
-			// 숫자나 알파벳이 아닐 경우는 의심하자.
+			// Be suspicious if it is not a digit or alphabet.
 			if( IsDBCSLeadByte( c ) == TRUE ) 
 			{
 				CHAR c2 = strGuild.GetAt( ++i );
@@ -120,7 +120,7 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			else
 			if( !IsCyrillic( c ) && ( isalnum( c ) == FALSE || iscntrl( c ) )  )
 			{
-				// 특수 문자도 아니다 (즉 콘트롤 또는 !@#$%^&**()... 문자임)
+				// It is not a special character either (i.e. a control or !@#$%^&**()... character)
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0013) ) );
 				return TRUE;
 			}
@@ -153,10 +153,10 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 /****************************************************
-  WndId : APP_GUILD_NICKNAME - 길드별칭지정
+  WndId : APP_GUILD_NICKNAME - Guild nickname assignment
   CtrlId : WIDC_OK - OK
   CtrlId : WIDC_CANCEL - Cancel
-  CtrlId : WIDC_STATIC1 - 지정해 줄 별칭을 입력해주세요.
+  CtrlId : WIDC_STATIC1 - Please enter the nickname to assign.
   CtrlId : WIDC_EDIT1 - 
 ****************************************************/
 
@@ -173,20 +173,20 @@ void CWndGuildNickName::OnDraw( C2DRender* p2DRender )
 void CWndGuildNickName::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildNickName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_NICKNAME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -223,7 +223,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			int nMaxLen = 0;
 			int nMinLen = 0;
 
-			// 한글은 별칭 3~12자 가능...
+			// Korean nicknames can be 3~12 characters...
 			{
 				nMinLen = 2;
 				nMaxLen = 12;
@@ -232,14 +232,14 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			if( nLength < nMinLen || nLength > nMaxLen )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0011_01) ) );
-//				g_WndMng.OpenMessageBox( _T( "명칭에 3글자 이상, 16글자 이하로 입력 입력하십시오." ) );
+//				g_WndMng.OpenMessageBox( _T( "Enter a name of 3 to 16 characters." ) );
 				return TRUE;
 			}
 			else
 			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) ) 
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-//				g_WndMng.OpenMessageBox( _T( "명칭에 첫글자를 숫자로 사용할 수 없습니다." ) );
+//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a digit." ) );
 				return TRUE;
 			}
 			else
@@ -247,7 +247,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				for( int i = 0; i < strNickName.GetLength(); i++ )
 				{
 					c = strNickName[ i ];
-					// 숫자나 알파벳이 아닐 경우는 의심하자.
+					// Be suspicious if it is not a digit or alphabet.
 					if( IsDBCSLeadByte( c ) == TRUE ) 
 					{
 						CHAR c2 = strNickName[ ++i ];
@@ -264,7 +264,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					else
 						if( !IsCyrillic( c ) && ( isalnum( c ) == FALSE || iscntrl( c ) )  )
 						{
-							// 특수 문자도 아니다 (즉 콘트롤 또는 !@#$%^&**()... 문자임)
+							// It is not a special character either (i.e. a control or !@#$%^&**()... character)
 							g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0013) ) );
 							return TRUE;
 						}
@@ -277,7 +277,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				)
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0020) ) );
-				//				g_WndMng.OpenMessageBox( _T( "사용할수 없는 이름입니다" ) );
+				//				g_WndMng.OpenMessageBox( _T( "This name cannot be used" ) );
 				return TRUE;
 			}
 			CGuild* pGuild = g_pPlayer->GetGuild();
@@ -302,7 +302,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	else if( nID == WIDC_CANCEL )
 	{
 		Destroy();
-		//		g_WndMng.OpenMessageBox( _T( "순회극단 명칭을 정해야 합니다." ) );
+		//		g_WndMng.OpenMessageBox( _T( "You must set the Advanced Party name." ) );
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }

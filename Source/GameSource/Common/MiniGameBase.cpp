@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 
 #ifdef __WORLDSERVER
 #include ".\minigamebase.h"

@@ -5,20 +5,20 @@
 
 class CAIClockWorks : public CAIInterface
 {
-	D3DXVECTOR3 m_vPosBegin;		// 최초 생성된 좌표.
-	int		m_nEvent;				// 현재 패턴 상태.
-	int		m_nAttackType;			// 공격 방식.
-	DWORD	m_tmReattack;			// 재공격 타이머.
-	DWORD	m_tmAddReattack;		// 재공격 타이머의 랜덤변위값.(이 랜덤값으로 더 빨리 쏘는 경우도 생김)
-	DWORD	m_tmTrace;				// 추적시간.
-	DWORD	m_tmTimeOver;			// 예상치 못한 상황으로 더이상 공격을 안하던가 하는경우를 감별
-	OBJID	m_idTarget;				// 공격 대상
-	D3DXVECTOR3	m_vTarget;			// 공격 위치.
-	int		m_nAppearCnt;			// 등장 카운터.
+	D3DXVECTOR3 m_vPosBegin;		// Initially created coordinates.
+	int		m_nEvent;				// Current pattern state.
+	int		m_nAttackType;			// Attack method.
+	DWORD	m_tmReattack;			// Re-attack timer.
+	DWORD	m_tmAddReattack;		// Random offset of the re-attack timer. (this random value can sometimes make it fire sooner)
+	DWORD	m_tmTrace;				// Chase time.
+	DWORD	m_tmTimeOver;			// Detect cases where it stops attacking due to unexpected circumstances
+	OBJID	m_idTarget;				// Attack target
+	D3DXVECTOR3	m_vTarget;			// Attack position.
+	int		m_nAppearCnt;			// Appearance counter.
 	
-	OBJID	m_idLastAttacker;		// 날 마지막으로 공격한 쉐리.
+	OBJID	m_idLastAttacker;		// The one who last attacked me.
 
-	BOOL	m_bDefenseMode;			// 방어태세 모드.
+	BOOL	m_bDefenseMode;			// Defense stance mode.
 	
 	BOOL	MoveProcessIdle();
 	BOOL	MoveProcessRage();
@@ -26,7 +26,7 @@ class CAIClockWorks : public CAIInterface
 	
 	BOOL	StopProcessIdle();
 
-	BOOL	SelectTarget( void );		// 리어택 타이밍이 됬을때 타겟을 선정함.
+	BOOL	SelectTarget( void );		// Select a target when it is re-attack timing.
 		
 	void Init( void );
 	void Destroy( void );

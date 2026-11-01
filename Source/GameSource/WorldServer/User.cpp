@@ -263,15 +263,15 @@ void FLWSUser::LevelUpSetting( void )
 {
 	g_xWSUserManager->AddSetLevel( this, (short)GetLevel() );
 	AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );
-	g_dpDBClient.SendLogLevelUp( this, 1 );	// 레벨업 로그
+	g_dpDBClient.SendLogLevelUp( this, 1 );	// Level-up log
 	g_dpDBClient.SendUpdatePlayerData( this );
 }
 
 void FLWSUser::ExpUpSetting( void )
 {
-	// 레벨 5이상 로그_레벨업 테이블에 로그를 남긴다
-	// 20% 단위로 로그를 남김
-	if( GetLevel() > 5 ) // 레벨 5이상
+	// For level 5 and above, leave a log in the log_levelup table
+	// Leave a log at every 20%
+	if( GetLevel() > 5 ) // Level 5 or above
 	{
 		int nNextExpLog = (int)(m_nExpLog/20 + 1) * 20;	
 		int nExpPercent = (int)( GetExp1() * 100 / GetMaxExp1() );
@@ -306,7 +306,7 @@ void FLWSUser::Open( DWORD dwWorldId )
 	AddSeasonInfo();
 	AddSeasonEffect();
 	AddWorldReadInfo( dwWorldId, GetPos() );
-	AddAddObj( (CCtrl*)this );		//@@@@ 정보를 주는 개념
+	AddAddObj( (CCtrl*)this );		//@@@@ Concept of providing information
 	AddGameTimer( g_GameTimer.GetCurrentTime() );
 	AddTaskBar();
 	AddPlayerData();
@@ -321,7 +321,7 @@ void FLWSUser::Open( DWORD dwWorldId )
 	AddCouple();
 }
 
-// 유저의 주기적 처리 
+// Periodic processing of the user
 // 200ms   Notify
 // 10000ms SubSMMode
 // 3Min    CheckFiniteItem, SavePlayer
@@ -360,11 +360,11 @@ void FLWSUser::Process()
 				}
 				else
 				{
-					AddDefinedText(TID_PK_BLINK_LIMIT, "" );	// 시전중에는 사용할수 없습니다
+					AddDefinedText(TID_PK_BLINK_LIMIT, "" );	// Cannot be used while casting
 					m_nReadyTime = 0;
 					m_dwUseItemId = 0;
 					m_bItemFind = FALSE;
-					SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// 셑팅 빼기
+					SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// Remove setting
 				}
 			}
 			else
@@ -417,7 +417,7 @@ void FLWSUser::Process()
 		}
 
 
-		// 비행연료 자동 소모
+		// Automatic flight fuel consumption
 		if( m_nFuel > 0 )
 		{
 			if( (m_nCount & 15) == 0 )
@@ -426,7 +426,7 @@ void FLWSUser::Process()
 				{
 					PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_dwRideItemIdx );
 					if( pItemProp )
-						AddSetFuel( m_nFuel, m_tmAccFuel );	// 클라에 변화된 양을 전송
+						AddSetFuel( m_nFuel, m_tmAccFuel );	// Send the changed amount to the client
 				}
 			}
 		}
@@ -435,16 +435,16 @@ void FLWSUser::Process()
 			--m_nOverHeal;
 	}
 
-	if( dwTick > m_dwTickNotify )				// 200ms마다 
+	if( dwTick > m_dwTickNotify )				// Every 200ms
 	{
 		m_dwTickNotify = dwTick + 200;
 		Notify();
 	}
 
-	if( dwTick > m_dwTickSFS )					// 1초마다 
+	if( dwTick > m_dwTickSFS )					// Every 1 second
 	{
 //		m_dwTickSFS = dwTick + 1000;
-		m_dwTickSFS	+= 1000;	// 초당 오차가 평균 33 ms	- 康
+		m_dwTickSFS	+= 1000;	// Error per second is 33 ms on average	- Kang
 		CheckFiniteItem();
 
 		prj.m_EventLua.SetCoupon( this, dwTick );
@@ -462,7 +462,7 @@ void FLWSUser::Process()
 		if( pWorld )
 		{
 			SubSMMode();
-			if( --m_dwTimeout4Save == 0 )		// 180초마다 
+			if( --m_dwTimeout4Save == 0 )		// Every 180 seconds
 			{
 				CheckHonorTime();
 
@@ -526,7 +526,7 @@ void FLWSUser::Process()
 		}
 	}
 
-#ifdef __ENCHANT_BARUNA16						//User에 대한 컨텐츠를 SetDestPos에 코드를 넣으면 안된다.
+#ifdef __ENCHANT_BARUNA16						// Do not put User-related content code in SetDestPos.
 	const OBJID	BarunaNPCOBJIDSaved		= GetBarunaNPCSummoner().GetNPCOBJID();
 	if( GetBarunaNPCSummoner().TryInactivateNPCByRange( *this, 150.0f ) == FLNPCSummoner::E_OPERATION::INACTIVE )
 		AddReleaseBarunaNPC( BarunaNPCOBJIDSaved );
@@ -540,7 +540,7 @@ int	FLWSUser::Notify( void )
 	if( IsValid() == FALSE )
 		return	0;
 
-	if( m_dwDestroyTime )		// 종료예약 유저는 Notify하지 않는다.
+	if( m_dwDestroyTime )		// Do not Notify users reserved for termination.
 		return 0;
 
 	static u_int uOffset	= sizeof(DPID)+sizeof(DWORD)+sizeof(OBJID)+sizeof(short);
@@ -581,18 +581,18 @@ int	FLWSUser::Notify( void )
 
 void FLWSUser::SetAllAction()
 {
-	// 캐릭 이름이 첫글자가 숫자로 사용하면 못움직이게 하고 이름을 바꾸게 하자
+	// If a character name starts with a digit, prevent movement and make them change the name
 	CString strName = GetName();
 	LPCTSTR lpszString = strName;
 	char c = strName[ 0 ];
 	BOOL bCharacter = FALSE;
 	m_bAllAction = TRUE;
-	if( ( c >= '0' && c <= '9' ) && !IsMultiByte( lpszString ) ) // "명칭에 첫글자를 숫자로 사용할 수 없습니다."
+	if( ( c >= '0' && c <= '9' ) && !IsMultiByte( lpszString ) ) // "The first character of a name cannot be a digit."
 	{
 		m_bAllAction = FALSE;
 		bCharacter = TRUE;
 	}
-	// 길드 이름이 첫글자가 숫자로 사용하면 못움직이게 하고 이름을 바꾸게 하자
+	// If a guild name starts with a digit, prevent movement and make them change the name
 	else if( m_idGuild != 0 )
 	{
 		CGuild* pGuild	= g_GuildMng.GetGuild( m_idGuild );
@@ -605,7 +605,7 @@ void FLWSUser::SetAllAction()
 #endif // _DEBUG
 			{
 				c = strGuildName[ 0 ];
-				if( ( c >= '0' && c <= '9' ) && !IsMultiByte( lpszGuildString ) ) // "명칭에 첫글자를 숫자로 사용할 수 없습니다."
+				if( ( c >= '0' && c <= '9' ) && !IsMultiByte( lpszGuildString ) ) // "The first character of a name cannot be a digit."
 					m_bAllAction = FALSE;
 			}
 		}
@@ -933,7 +933,7 @@ void FLWSUser::AddPutItemGuildBank( FLItemElem* pItemElem )
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PUTITEMGUILDBANK;
-	m_Snapshot.ar << (BYTE)1; // 아이템을 받는 헤더
+	m_Snapshot.ar << (BYTE)1; // Header for receiving items
 	pItemElem->Serialize( m_Snapshot.ar );
 }
 
@@ -943,7 +943,7 @@ void FLWSUser::AddGetItemGuildBank( FLItemElem* pItemElem )
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GETITEMGUILDBANK;
-	m_Snapshot.ar << (BYTE)1; // 아이템을 보내는 헤더
+	m_Snapshot.ar << (BYTE)1; // Header for sending items
 	pItemElem->Serialize( m_Snapshot.ar );
 }
 
@@ -953,10 +953,10 @@ void FLWSUser::AddGetGoldGuildBank( DWORD p_Gold, BYTE p_Mode, u_long playerID, 
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GETITEMGUILDBANK;
-	m_Snapshot.ar << (BYTE)p_Mode; // Gold를 보내는 헤더(0, 2가 들어온다.)
+	m_Snapshot.ar << (BYTE)p_Mode; // Header for sending Gold (0 and 2 come in.)
 	m_Snapshot.ar << p_Gold;
-	m_Snapshot.ar << playerID;	   // 길드돈을 빼내간 길원
-	m_Snapshot.ar << cbCloak;	   // 망토를 산경우 (= 1)
+	m_Snapshot.ar << playerID;	   // Guild member who withdrew guild money
+	m_Snapshot.ar << cbCloak;	   // When a cloak was purchased (= 1)
 }
 
 
@@ -1044,7 +1044,7 @@ void FLWSUser::AddGuildBankWindow( int nMode )
 		{
 			pGuild->m_GuildBank.ReallocSerialNumber();
 			pGuild->m_GuildBank.InsertAllItem();
-			g_DPSrvr.UpdateGuildBank( pGuild, GUILD_PUT_ITEM );	// GUILD_PUT_ITEM 임시
+			g_DPSrvr.UpdateGuildBank( pGuild, GUILD_PUT_ITEM );	// GUILD_PUT_ITEM temporary
 		}
 		//////////////////////////////////////////////////////////////////////////
 
@@ -1188,7 +1188,7 @@ void FLWSUser::AddGameTimer( double dCurrentTime )
 	m_Snapshot.ar << SNAPSHOTTYPE_GAMETIMER;
 	m_Snapshot.ar << dCurrentTime;
 //#ifdef _DEBUG
-	m_Snapshot.ar << DATE_TIMER().GetMultiple();			// 서버 시간 배속 세팅
+	m_Snapshot.ar << DATE_TIMER().GetMultiple();			// Server time speed-up setting
 //#endif //_DEBUG
 }
 
@@ -1355,8 +1355,8 @@ void FLWSUser::AddPartyRequest( FLWSUser * pLeader, FLWSUser * pMember, BOOL bTr
 void FLWSUser::AddPartyRequestCancel( u_long uLeaderid, u_long uMemberid, int nMode )
 {
 	// nMode
-	// 0 : 실제로 캔슬
-	// 1 : 이미 극단에 포함되어 있음
+	// 0 : actually cancel
+	// 1 : already included in the party
 	if( IsDelete() )	return;
 	
 	m_Snapshot.cb++;
@@ -1378,8 +1378,8 @@ void FLWSUser::AddPartyName()
 	
 }
 
-// nSkill : 파티스킬 ID
-// vLeader : 리더의 좌표.
+// nSkill : party skill ID
+// vLeader : leader's coordinates.
 void FLWSUser::AddPartySkillCall( const D3DXVECTOR3 &vLeader )
 {
 	if( IsDelete() )	return;
@@ -1629,7 +1629,7 @@ void FLWSUser::AddDuelCancel( OBJID idTarget )
 	m_Snapshot.ar << idTarget;
 	
 }
-// 파티듀얼--------------------------------------------------------------------
+// Party duel--------------------------------------------------------------------
 void FLWSUser::AddDuelPartyRequest( u_long uidSrc, u_long uidDst )
 {
 	if( IsDelete() )	return;
@@ -1678,11 +1678,11 @@ void FLWSUser::AddDuelPartyCancel( CParty *pDuelOther )
 
 	if( pDuelOther )
 	{
-		int		i, nSize = pDuelOther->GetSizeofMember();	// 상대 파티멤버수
+		int		i, nSize = pDuelOther->GetSizeofMember();	// Number of opposing party members
 		m_Snapshot.ar << nSize;
 		for( i = 0; i < nSize; i ++ )	
 		{
-			m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// 상대 파티원 유저아이디.
+			m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// User IDs of opposing party members.
 		}
 	}
 	else
@@ -1702,11 +1702,11 @@ void FLWSUser::AddDuelPartyResult( CParty *pDuelOther, BOOL bWin )
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYRESULT;
 	m_Snapshot.ar << bWin;
 
-	int		i, nSize = pDuelOther->GetSizeofMember();	// 상대 파티멤버수
+	int		i, nSize = pDuelOther->GetSizeofMember();	// Number of opposing party members
 	m_Snapshot.ar << nSize;
 	for( i = 0; i < nSize; i ++ )	
 	{
-		m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// 상대 파티원 유저아이디.
+		m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// User IDs of opposing party members.
 	}
 	
 	
@@ -2049,7 +2049,7 @@ void FLWSUser::AddDefinedText( int dwText, LPCSTR lpszFormat, ... )
 
 	TCHAR szBuffer[1024];
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO Think more about whether it is OK to split this up when sending to the user
 	va_list args;
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
@@ -2073,7 +2073,7 @@ void FLWSUser::AddChatText( int dwText, LPCSTR lpszFormat, ... )
 	
 	TCHAR szBuffer[1024];
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO Think more about whether it is OK to split this up when sending to the user
 	va_list args;
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
@@ -2124,7 +2124,7 @@ void FLWSUser::AddDefinedCaption( BOOL bSmall, int dwText, LPCSTR lpszFormat, ..
 	
 	TCHAR szBuffer[1024];
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO Think more about whether it is OK to split this up when sending to the user
 	va_list args;
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
@@ -2232,7 +2232,7 @@ void FLWSUser::AddRevivalBySkillMessage()
 	
 }
 
-// 디버깅용으로 쓰인다.  선택된 무버의 좌표등의 값들을 클라로 보낸다.
+// Used for debugging.  Sends values such as the selected mover's coordinates to the client.
 void FLWSUser::AddCorrReq( CMover *pMover )
 {
 	if( IsDelete() )	return;
@@ -2282,7 +2282,7 @@ void FLWSUser::AddMotionError( void )
 
 
 
-// 클라이언트에게 쪽지를 보낸다.
+// Send a memo to the client.
 void FLWSUser::AddTag( short nTagCount, const TAG_ENTRY* tags )
 {
 	if( IsDelete() )	return;
@@ -2301,9 +2301,9 @@ void FLWSUser::AddTag( short nTagCount, const TAG_ENTRY* tags )
 		{
 			FLTRACE_LOG( PROGRAM_NAME, _T( "TAG:%s %d %s" ), lpszName, tags[i].dwDate, tags[i].szString);
 
-			m_Snapshot.ar.WriteString( lpszName );				// 누구에게서 
-			m_Snapshot.ar << tags[i].dwDate;					// 언제 
-			m_Snapshot.ar.WriteString( tags[i].szString );		// 쪽지 내용 
+			m_Snapshot.ar.WriteString( lpszName );				// From whom
+			m_Snapshot.ar << tags[i].dwDate;					// When
+			m_Snapshot.ar.WriteString( tags[i].szString );		// Memo content
 
 			nReal++;
 		}
@@ -2312,7 +2312,7 @@ void FLWSUser::AddTag( short nTagCount, const TAG_ENTRY* tags )
 }
 
 
-// 버프스킬 적용상태를 클라에 전송
+// Send the buff skill application state to the client
 void FLWSUser::AddSetSkillState( CMover *pMover, DWORD dwSkill, DWORD dwLevel, DWORD dwTime )
 {
 	if( IsDelete() )	return;
@@ -2541,7 +2541,7 @@ D3DXVECTOR3& FLWSUser::GetReturnPos( DWORD* pdwWorldID )
 }
 
 
-// 아이템을 사용할 수 있는 상태입니까?
+// Is it a state in which the item can be used?
 BOOL FLWSUser::IsUsableState( DWORD dwId )
 {
 	FLItemElem* pItemElem = m_Inventory.GetAtId( dwId );
@@ -2562,8 +2562,8 @@ BOOL FLWSUser::IsUsableState( DWORD dwId )
 
 	if( m_Inventory.IsEquip( dwId ) == FALSE )
 	{
-		// 장비가 장착되어 있지 않은 상태에서는 거래상태를 체크한다.
-		// 장비가 장착되어 있는 상태에서는 거래중에도 벗을 수 있어야 하기 때문에 검사하지 않는다. 
+		// When equipment is not equipped, check the trade state.
+		// When equipment is equipped, it must be removable even during a trade, so do not check.
 		if( m_vtInfo.GetOtherID() != NULL_ID )
 		{
 			AddDefinedText( TID_GAME_TRADELIMITUSING, "" );
@@ -2628,7 +2628,7 @@ void	FLWSUser::ProcessCollecting( void )
 	FLItemElem* pCol		= GetCollector();
 	if( pCol == NULL )	
 	{
-		// 1. 통상 상태
+		// 1. Normal state
 		if( m_pActMover->GetActionState() == OBJSTA_COLLECT )
 			StopCollecting();
 	}
@@ -2639,8 +2639,8 @@ void	FLWSUser::ProcessCollecting( void )
 	}
 	else if( m_pActMover->GetActionState() == OBJSTA_COLLECT )
 	{
-		// 3. 채집 상태
-		// 3.1. 배터리 소모
+		// 3. Gathering state
+		// 3.1. Battery consumption
 		if( !HasBuff( BUFF_ITEM, ITEM_INDEX( 26454, II_GEN_TOO_COL_SILVERBATTERY ) )
 			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26455, II_GEN_TOO_COL_GOLDBATTERY ) ) 
 			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26560, II_GEN_TOO_COL_BATTERY001 ) ) 
@@ -2663,7 +2663,7 @@ void	FLWSUser::ProcessCollecting( void )
 			}
 		}
 
-		// 3.2. 채집
+		// 3.2. Gathering
 		CCollectingProperty* pProperty	= CCollectingProperty::GetInstance();
 		if( ++m_nCollecting >= pProperty->GetCool( pCol->GetAbilityOption() ) )
 		{
@@ -2672,7 +2672,7 @@ void	FLWSUser::ProcessCollecting( void )
 			DWORD dwItemId	= pProperty->GetItem();
 
 #ifdef BATTERY_PREMIUM
-			// 프리미엄 배터리
+			// Premium battery
 			if( HasBuff( BUFF_ITEM, ITEM_INDEX( 25455, II_GEN_TOO_COL_SILVERBATTERY_P ) )
 			|| HasBuff( BUFF_ITEM, ITEM_INDEX( 25456, II_GEN_TOO_COL_GOLDBATTERY_P ) ) 
 			|| HasBuff( BUFF_ITEM, ITEM_INDEX( 25457, II_GEN_TOO_COL_BATTERY001_P ) ) )
@@ -2708,7 +2708,7 @@ void	FLWSUser::ProcessCollecting( void )
 	}
 	else
 	{
-		// 2. 채집 대기 상태
+		// 2. Gathering standby state
 	}
 }
 
@@ -2793,7 +2793,7 @@ BOOL FLWSUser::DoUseItemBattery( void )
 
 void	FLWSUser::SummonPlayer( FLWSUser* pDestUser )
 {
-	// this가 소환하는 주체
+	// The entity that this summons
 	if( IsDie() == TRUE )
 	{
 		return;
@@ -2855,13 +2855,13 @@ void FLWSUser::AddGC1to1NowState( int nState, int nTime, int nProgCount )
 
 	if( nState == g_GuildCombat1to1Mng.GC1TO1_ENTRANCE )
 	{
-		// 구성된 멤버 ID목록
+		// List of member IDs that make up the group
 		int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( this );
 		int nSize = g_GuildCombat1to1Mng.m_vecTenderGuild.at( nIndex ).vecMemberId.size();
 		m_Snapshot.ar << nSize;
 		for( int i=0; i<nSize; i++ )
 			m_Snapshot.ar << g_GuildCombat1to1Mng.m_vecTenderGuild.at( nIndex ).vecMemberId.at( i );
-		// 상대편 길드 ID
+		// Opposing guild ID
 		nIndex = g_GuildCombat1to1Mng.GetTargetTenderGuildIndexByUser( this );
 		m_Snapshot.ar << g_GuildCombat1to1Mng.m_vecTenderGuild.at( nIndex ).ulGuildId;
 	}
@@ -3107,7 +3107,7 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	BEGIN100302	러시아 GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	BEGIN100302	Restrict Russia GM permissions to specific IPs
 // 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_RUS )
 // 	{
 // 		CString strIp	= m_playAccount.lpAddr;
@@ -3117,8 +3117,8 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	END100302	러시아 GM 권한 특정 IP로 제한 설정
-// 	//	mulcom	BEGIN100304	대만 GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	END100302	Restrict Russia GM permissions to specific IPs
+// 	//	mulcom	BEGIN100304	Restrict Taiwan GM permissions to specific IPs
 // 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN )
 // 	{
 // 		CString strIp	= m_playAccount.lpAddr;
@@ -3128,8 +3128,8 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	END100304	대만 GM 권한 특정 IP로 제한 설정
-// 	//	mulcom	BEGIN100305	일본 GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	END100304	Restrict Taiwan GM permissions to specific IPs
+// 	//	mulcom	BEGIN100305	Restrict Japan GM permissions to specific IPs
 // 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 // 	{
 // 		CString strIp	= m_playAccount.lpAddr;
@@ -3145,8 +3145,8 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	END100305	일본 GM 권한 특정 IP로 제한 설정
-// 	//	mulcom	BEGIN100309	유럽(독일/프랑스) GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	END100305	Restrict Japan GM permissions to specific IPs
+// 	//	mulcom	BEGIN100309	Restrict Europe (Germany/France) GM permissions to specific IPs
 // 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_FRE )
 // 	{
 // 		CString strIp	= m_playAccount.lpAddr;
@@ -3156,8 +3156,8 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	END100309	유럽(독일/프랑스) GM 권한 특정 IP로 제한 설정
-// 	//	mulcom	BEGIN100309	태국 GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	END100309	Restrict Europe (Germany/France) GM permissions to specific IPs
+// 	//	mulcom	BEGIN100309	Restrict Thailand GM permissions to specific IPs
 // 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 // 	{
 // 		CString strIp	= m_playAccount.lpAddr;
@@ -3171,7 +3171,7 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			m_dwAuthorization	= AUTH_GENERAL;
 // 		}
 // 	}
-// 	//	mulcom	END100309	태국 GM 권한 특정 IP로 제한 설정
+// 	//	mulcom	END100309	Restrict Thailand GM permissions to specific IPs
 // 
 // #ifdef __INTERNALSERVER
 // 	m_dwAuthorization	= AUTH_ADMINISTRATOR;
@@ -3219,7 +3219,7 @@ void FLWSUser::AddDecoupleResult()
 	m_Snapshot.ar << SNAPSHOTTYPE_DECOUPLE_RESULT;
 }
 
-// 1회/1초 
+// Once per 1 second
 void FLWSUser::ProcessCouple()
 {
 	BOOL bTick	= FALSE;
@@ -3234,7 +3234,7 @@ void FLWSUser::ProcessCouple()
 		FLWSUser* pPartner	= static_cast<FLWSUser*>( prj.GetUserByID( pCouple->GetPartner( m_idPlayer ) ) );
 		if( IsValidObj( pPartner ) )
 		{
-			if( bTick && m_idPlayer > pPartner->m_idPlayer && pCouple->GetLevel() < CCouple::eMaxLevel )	// 1 커플 1회 요청
+			if( bTick && m_idPlayer > pPartner->m_idPlayer && pCouple->GetLevel() < CCouple::eMaxLevel )	// 1 request per couple
 				g_dpDBClient.SendQueryAddCoupleExperience( m_idPlayer, 1 );
 
 			if( HasBuffByIk3( IK3_COUPLE_BUFF ) == FALSE )
@@ -3293,8 +3293,8 @@ FLWSUserManager::~FLWSUserManager()
 }
 
 
-// 캐쉬서버와 연결이 끊길 경우, 모든 유저를 삭제한다.
-// 월드서버에서 소켓과 접속이 끊길 경우 호출된다.
+// If the connection to the cache server is lost, delete all users.
+// Called when the connection to the socket is lost on the world server.
 void FLWSUserManager::RemoveAllUsers()
 {
 	std::map<DWORD, FLWSUser*>::iterator it;
@@ -3350,11 +3350,11 @@ void FLWSUserManager::RemoveUser( DWORD dwSerial )
 }
 
 
-// 캐쉬서버로 부터 PACKETTYPE_LEAVE를 받은 경우에만  
+// Only when PACKETTYPE_LEAVE is received from the cache server
 void FLWSUserManager::RemoveUserFromCacheMsg( FLWSUser *pUser )
 {
-	// 안전지역이면 즉시 종료 
-	if( pUser->m_pWorld == NULL || pUser->IsRegionAttr(RA_SAFETY) || pUser->IsAuthHigher( AUTH_GAMEMASTER ) )   // 안전지역?		
+	// If in a safe zone, terminate immediately
+	if( pUser->m_pWorld == NULL || pUser->IsRegionAttr(RA_SAFETY) || pUser->IsAuthHigher( AUTH_GAMEMASTER ) )   // Safe zone?		
 	{
 		DestroyPlayer( pUser );
 		return;
@@ -3366,7 +3366,7 @@ void FLWSUserManager::RemoveUserFromCacheMsg( FLWSUser *pUser )
 		return;
 	}
 
-	// 이벤트 아레나 채널은 즉시 종료
+	// Event arena channel terminates immediately
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
 		DestroyPlayer( pUser );
@@ -3375,19 +3375,19 @@ void FLWSUserManager::RemoveUserFromCacheMsg( FLWSUser *pUser )
 
 	FLASSERT( pUser->m_dwDestroyTime == 0 );
 
-	// 반대의 경우는 종료예약 
-	if( pUser->m_dwLeavePenatyTime == 0 )						// 페널티 시간이 설정 안되었으면 
+	// Otherwise, reserve termination
+	if( pUser->m_dwLeavePenatyTime == 0 )						// If the penalty time is not set
 	{
-		pUser->ScheduleDestory( ::timeGetTime() + TIMEWAIT_CLOSE * 1000 );	//  종료예약 
+		pUser->ScheduleDestory( ::timeGetTime() + TIMEWAIT_CLOSE * 1000 );	//  Reserve termination
 		g_dpDBClient.SendPreventLogin( pUser->m_playAccount.lpszAccount, TIMEWAIT_CLOSE + 5 );
 	}
-	else if( ::timeGetTime() > pUser->m_dwLeavePenatyTime )		// 페널티 시간을 견디었으면 
+	else if( ::timeGetTime() > pUser->m_dwLeavePenatyTime )		// If the penalty time has been endured
 	{
-		DestroyPlayer( pUser );												// 종료 
+		DestroyPlayer( pUser );												// Terminate
 	}
-	else														// 페널티 시간을 견디지 못했으면
+	else														// If the penalty time was not endured
 	{
-		pUser->ScheduleDestory( pUser->m_dwLeavePenatyTime );				//  종료예약 
+		pUser->ScheduleDestory( pUser->m_dwLeavePenatyTime );				//  Reserve termination
 		g_dpDBClient.SendPreventLogin( pUser->m_playAccount.lpszAccount, TIMEWAIT_CLOSE );
 	}
 }
@@ -3481,7 +3481,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	g_pFlyffPieceDailyPayment->OnLogOut( pUser->m_idPlayer );
 	//////////////////////////////////////////////////////////////////////////
 
-	// 로그 아웃시 길드대전 맵에 있으면 모두 flaris로 이동
+	// On logout, if on the guild war map, move everyone to flaris
 	if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 	{
 		PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( WI_WORLD_MADRIGAL, "flaris" );
@@ -3562,7 +3562,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 #ifdef __LAYER_1015
 			nLayer	= pUser->GetLayer();
 #endif	// __LAYER_1015
-			if( pUser->IsFly() )	// 비행중이었으면 스탑시킴.
+			if( pUser->IsFly() )	// If flying, stop them.
 				pUser->SendActMsg( OBJMSG_STOP );
 
 			pUser->RemoveAllEnemies();
@@ -3578,7 +3578,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 			pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
 			if( ::IsValidObj( pUserBuf ) )
 			{
-				// 채팅에서 나감
+				// Leave the chat
 				pUserBuf->AddRemoveChatting( pUser->m_idPlayer );
 			}
 		}
@@ -3586,7 +3586,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 		pUser->m_idChatting = 0;
 	}	
 
-	// 비밀의 방 - 길마이면 패배 처리하고 아니면 밖으로 쫓아냄
+	// Secret room - if guild master, treat as defeat; otherwise kick them out
 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( pUser ) )
 	{
 		//if( CSecretRoomMng::GetInstance()->IsGuildMaster( pUser ) )
@@ -3599,7 +3599,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 #endif	// __LAYER_1015
 	}
 	
-	// 사냥터용 비밀의 방안에 있으면...
+	// If inside the secret room for hunting grounds...
 	if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_DUNGEON_SECRET_0 )
 	{
 #ifdef __LAYER_1015
@@ -3627,13 +3627,13 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	}
 	CHousingMng::GetInstance()->DestroyHousing( pUser->m_idPlayer );
 
-	// 접속종료시 탈락 처리로 변경 chipi_090317
+	// Changed to elimination handling on disconnect chipi_090317
 	CRainbowRaceMng::GetInstance()->SetDropOut( pUser->m_idPlayer );
 
 	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pUser->GetWorld()->GetID() ) )
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// BEGIN110502 콜로세움에서 나갔다면 진보스확률 버프 삭제
+		// BEGIN110502 If left the Colosseum, remove the true boss probability buff
 		if( CInstanceDungeonHelper::GetInstance()->GetDungeonKind( pUser ) == IDKIND_COLOSSEUM )
 		{
 			pUser->RemoveIk3Buffs( IK3_COLOSSEUM_BOSS_RATE );
@@ -3693,15 +3693,15 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//if( pWorld->DoNotAdd( pUser ) )		// pUser가 m_apAddObjs중에 있으면 LINKMAP에는 없다. 
+	//if( pWorld->DoNotAdd( pUser ) )		// If pUser is in m_apAddObjs, it is not in the LINKMAP. 
 	if( pUser->m_nAddObjsArrayIndex >= 0 )
 	{
 		pWorld->removeObjectAtProcessArray( pUser );
-		SAFE_DELETE( pUser );			// 메모리에서 삭제 
+		SAFE_DELETE( pUser );			// Delete from memory
 	}
 	else
 	{
-		pUser->Delete();				// 링크맵에서도 삭제하게 한다.
+		pUser->Delete();				// Also have it deleted from the link map.
 	}
 	if( pUser )
 	{
@@ -3875,7 +3875,7 @@ void FLWSUserManager::AddDefinedText( CMover* pMover, int dwText, LPCSTR lpszFor
 
 	TCHAR szBuffer[1024];
 
-	// TODO 유저에게 잘라서 보내도 되는지 좀더 생각해보자
+	// TODO Think more about whether it is OK to split this up when sending to the user
 	va_list args;
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
@@ -4675,7 +4675,7 @@ void FLWSUserManager::AddMoverBehavior( CMover* pMover, BOOL bTransferToMe )
 	NEXT_VISIBILITYRANGE( pMover )
 }
 
-// x, y, z ; 절대좌표에 오브젝트 생성.
+// x, y, z ; create an object at absolute coordinates.
 void FLWSUserManager::AddCreateSfxObj( CCtrl* pCtrl, DWORD dwSfxObj, float x, float y, float z, BOOL bFlag )
 {
 	if( pCtrl == NULL )
@@ -5094,7 +5094,7 @@ void FLWSUserManager::AddSetWar( FLWSUser* pUser, u_long idWar )
 	NEXT_VISIBILITYRANGE( pUser )
 }
 
-//모든 유저에게 알리는 버젼 
+//Version that notifies all users
 void FLWSUserManager::AddSetLogo( u_long idGuild, DWORD dwLogo )
 {
 	CAr ar;
@@ -5421,10 +5421,10 @@ void FLWSUserManager::AddWorldMsg( const CRect* pRect, LPCTSTR lpszString )
 }
 
 
-// pMover를 fScalePercent로 줄인다.
+// Shrink pMover by fScalePercent.
 // ex)
-// pMover가 클라에서 2.0f 2.0f 2.0f 스케일 상태였는데 fScalePercent가 0.5가 넘어갔다면
-// 2.0 * 0.5 = 1.0f     1.0, 1.0, 1.0으로 스케일 조정된다
+// If pMover was at 2.0f 2.0f 2.0f scale on the client and fScalePercent of 0.5 is passed
+// 2.0 * 0.5 = 1.0f     the scale is adjusted to 1.0, 1.0, 1.0
 void FLWSUserManager::AddSetScale( CMover* pMover, float fScalePercent )
 {
 	if( pMover == NULL )
@@ -5453,8 +5453,8 @@ void FLWSUserManager::AddSetScale( CMover* pMover, float fScalePercent )
 	NEXT_VISIBILITYRANGE( pMover )
 }
 
-// pCenter : 이놈을 중심으로 한 유저들에게 보낸다
-// pTarget : SkillState를 적용할 실제 대상무버.
+// pCenter : send to users centered on this one
+// pTarget : the actual target mover to apply the SkillState to.
 void FLWSUserManager::AddSetSkillState( CMover* pCenter, CMover *pTarget, WORD wType, WORD wID, DWORD dwLevel, DWORD dwTime  )
 {
 	if( pCenter == NULL || pTarget == NULL )
@@ -5869,23 +5869,23 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 	CGuildCombat::__GuildCombatMember* pGCMember = g_GuildCombatMng.FindGuildCombatMember( uidGuild );
 	if( pGCMember != NULL )
 	{
-		// 순서에 맞게 vecPlayerList에 넣기 : 선수 -> 대기자(들어갈수 있음) -> 대기자(못들어감)
+		// Put into vecPlayerList in order: player -> waiting (can enter) -> waiting (cannot enter)
 		list<CGuildCombat::__JOINPLAYER*> lspPlyaerList;
 		lspPlyaerList.clear();
 
 		CGuildCombat::__JOINPLAYER* pJoinPlayer;
-		// 대기자(들어갈수 잇음) 넣음
+		// Add waiting (can enter)
 		for( list<CGuildCombat::__JOINPLAYER*>::iterator i1 = pGCMember->lspFifo.begin(); i1 != pGCMember->lspFifo.end(); ++i1 )
 		{
 			pJoinPlayer = *i1;
 			lspPlyaerList.push_back( pJoinPlayer );
 		}
 
-		// 선수 및 대기자(못들어감) 넣음
+		// Add players and waiting (cannot enter)
 		for( int veci = pGCMember->vecGCSelectMember.size()-1 ; veci >= 0 ; --veci )
 		{
 			pJoinPlayer = pGCMember->vecGCSelectMember.at( veci );
-			if( 0 < pJoinPlayer->nlife )	// 선수
+			if( 0 < pJoinPlayer->nlife )	// Player
 			{
 				BOOL bFind = FALSE;
 				for( list<CGuildCombat::__JOINPLAYER*>::iterator i1 = pGCMember->lspFifo.begin(); i1 != pGCMember->lspFifo.end(); ++i1 )
@@ -5901,13 +5901,13 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 					lspPlyaerList.push_front( pJoinPlayer );
 				}
 			}
-			else // 대기자(못들어감)
+			else // Waiting (cannot enter)
 			{
 				lspPlyaerList.push_back( pJoinPlayer );
 			}
 		}
 
-		// 보내기
+		// Send
 		if( 0 < pGCMember->lspFifo.size() )
 			arBlock << g_GuildCombatMng.m_nMaxWarPlayer;
 		else
@@ -6470,7 +6470,7 @@ int FLWSUser::GetCountClientReq()
 	return m_nCountFromClient;
 }
 
-// 신청 윈도우 띄움
+// Show the application window
 void FLWSUser::AddGCWindow( __int64 nPrizePenya, DWORD dwRequstPenya, DWORD dwMinRequestPenya )
 {
 	if( IsDelete() )	return;
@@ -6506,7 +6506,7 @@ void FLWSUser::AddGCRequestStatus( __int64 nPrizePenya, std::vector<CGuildCombat
 		if( pGuild )
 		{
 			m_Snapshot.ar.WriteString( pGuild->m_szGuild );
-//			길드전 참가 인원 구성 시 참가인원 표시
+//			Show participants when composing the guild war participant list
 			CGuildCombat::__GuildCombatMember* pGCMember = g_GuildCombatMng.FindGuildCombatMember( RequestGuild.uidGuild );
 			if( pGCMember != NULL )
 			{
@@ -6528,7 +6528,7 @@ void FLWSUser::AddGCRequestStatus( __int64 nPrizePenya, std::vector<CGuildCombat
 	m_Snapshot.ar << dwRequstPenya;
 	
 }
-// 선택 캐릭터 윈도우 띄움
+// Show the character selection window
 void FLWSUser::AddGCSelectPlayerWindow( std::vector<CGuildCombat::__JOINPLAYER> &vecSelectPlayer, u_long uidDefender, BOOL bWindow, BOOL bRequestWar )
 {
 	if( IsDelete() )	return;
@@ -6558,7 +6558,7 @@ void FLWSUser::AddGCSelectPlayerWindow( std::vector<CGuildCombat::__JOINPLAYER> 
 	}
 	
 }
-// 전투위치 윈도우 띄움
+// Show the battle position window
 void FLWSUser::AddGCJoinWarWindow( int nMap, int nTelTime )
 {
 	if( IsDelete() )	return;
@@ -6790,18 +6790,18 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 
 		CItem* pItem = (CItem*)pObj;
 
-		//pItem이 집을수 있는 아이템인가 검사.
-		if( IsLoot( pItem ) == FALSE )	// 집을 수 없는 경우
+		//Check whether pItem is an item that can be picked up.
+		if( IsLoot( pItem ) == FALSE )	// If it cannot be picked up
 		{
-			AddDefinedText( TID_GAME_PRIORITYITEMPER, "\"%s\"", pItem->GetProp()->szName );	// %는 다른사람 아이템임다.
+			AddDefinedText( TID_GAME_PRIORITYITEMPER, "\"%s\"", pItem->GetProp()->szName );	// % is another person's item.
 			return;
 		}
-		//pItem을 줏음.
+		//Picked up pItem.
 		if( DoLoot( pItem ) == FALSE )
 		{
 			return;
 		}
-		g_xWSUserManager->AddMotion( this, OBJMSG_PICKUP );		// 줍는 모션
+		g_xWSUserManager->AddMotion( this, OBJMSG_PICKUP );		// Pickup motion
 	}
 	else
 	if( pObj->GetType() == OT_MOVER )
@@ -6817,25 +6817,25 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 
 			FLItemElem* pKey = NULL;
 
-			// 오브젝트 동작 조건 검사
+			// Check object action conditions
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_PLAYER_ID )
 			{
 				if( m_idPlayer != pCommonCtrl->m_idExpPlayer )
 				{
 					AddDefinedText( TID_GAME_NOT_EXPBOX );
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
 
 				if( pCommonCtrl->m_bAction == TRUE )
 				{
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}		
 				
 				if( pCommonCtrl->m_dwCtrlReadyTime != 0xffffffff )
 				{
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
 				
@@ -6848,12 +6848,12 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_ITEM )
 			{
-				// 아이템과 아이템 개수와 내구력이 둘중 있어야 열수 있음
+				// Can be opened only if the item, item count, and durability are present (either one)
 				BOOL bResult = FALSE;
 				pKey = m_Inventory.GetAtByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );
 				if( IsUsableItem( pKey ) )
 				{
-					int nItemCount = m_Inventory.GetItemNumByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );	// 아이템 갯수 꺼내기						
+					int nItemCount = m_Inventory.GetItemNumByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );	// Take out item count						
 					if( nItemCount < (int)( pCommonCtrl->m_CtrlElem.m_dwSetItemCount ) && pCommonCtrl->m_CtrlElem.m_dwSetEndu == 0 )	
 						bResult = TRUE;
 				}
@@ -6866,7 +6866,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				if( bResult )
 				{
 					AddDefinedText( TID_ITEMBOX_MESSAGE1, "\"%s\"", g_xSpecManager->GetSpecItem(pCommonCtrl->m_CtrlElem.m_dwSetItem)->szName );
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}							
 			}
@@ -6875,7 +6875,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				if( GetLevel() < (int)( pCommonCtrl->m_CtrlElem.m_dwSetLevel ) )
 				{
 					AddDefinedText( TID_ITEMBOX_MESSAGE2 );
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
 			}
@@ -6891,7 +6891,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 						if( pQuestPorp )
 							AddDefinedText( TID_ITEMBOX_MESSAGE4, "\"%s\"", pQuestPorp->m_szTitle );
 
-						AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+						AddClearTarget(); //Send to release the focused Ctrl.
 						return;
 					}
 				}
@@ -6901,7 +6901,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 						if( pQuestPorp )
 							AddDefinedText( TID_ITEMBOX_MESSAGE4, "\"%s\"", pQuestPorp->m_szTitle );
 
-						AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+						AddClearTarget(); //Send to release the focused Ctrl.
 						return;
 				}
 			}
@@ -6910,7 +6910,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				if( GetJob() != pCommonCtrl->m_CtrlElem.m_bSetJob[GetJob()] )
 				{
 					AddDefinedText( TID_ITEMBOX_MESSAGE5 );
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
 			}
@@ -6919,7 +6919,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				if( GetSex() != pCommonCtrl->m_CtrlElem.m_dwSetGender )
 				{
 					AddDefinedText( TID_ITEMBOX_MESSAGE3 );
-					AddClearTarget(); //Focus된 Ctrl을 해제하도록 전송.
+					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
 			}
@@ -6939,7 +6939,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 					AddDefinedText( TID_PK_NO_FLIGHTAREA );
 				}
 			}
-			// 퀘스트
+			// Quest
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_QUEST_END )
 			{
 				if( pCommonCtrl->m_CtrlElem.m_dwSetQuestNum1 != 0 )
@@ -6968,7 +6968,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				}
 			}
 
-			// 아이템 삭제
+			// Delete item
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_ITEM )
 			{
 				int nItemCount = pCommonCtrl->m_CtrlElem.m_dwSetItemCount;
@@ -7019,7 +7019,7 @@ void FLWSUser::CheckFiniteItem()
 				pItemElem->SetFlag( FLItemElem::expired );
 				pItemElem->ResetFlag( FLItemElem::is_using );
 				UpdateItem( pItemElem->m_dwObjId, UI_FLAG, MAKELONG( pItemElem->m_dwObjIndex, pItemElem->m_byFlag ) );
-				// 먹이 주머니 기간 만료이고, 활성화 되어있는 경우에는 비 활성화 처리한다.
+				// If the feed pouch has expired and is active, deactivate it.
 				if( pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime > 0 && HasBuff( BUFF_ITEM, (WORD)( pItemElem->m_dwItemId ) ) )
 					RemoveBuff( BUFF_ITEM, (WORD)( pItemElem->m_dwItemId ) );
 			}
@@ -7255,7 +7255,7 @@ void FLWSUserManager::CallTheRoll( int nBit )
 
 				std::vector<CEventGeneric::T_CALLTHEROLL_ITEM> vecCallTheRollItem;
 
-				bool bItem = CEventGeneric::GetInstance()->GetCallTheRollItem( 0, vecCallTheRollItem );		// 매일 지급
+				bool bItem = CEventGeneric::GetInstance()->GetCallTheRollItem( 0, vecCallTheRollItem );		// Daily payout
 				if( bItem == true )
 				{
 					
@@ -7275,7 +7275,7 @@ void FLWSUserManager::CallTheRoll( int nBit )
 				}
 
 				vecCallTheRollItem.clear();
-				bItem = CEventGeneric::GetInstance()->GetCallTheRollItem( nCount, vecCallTheRollItem );		// 해당 일수 지급
+				bItem = CEventGeneric::GetInstance()->GetCallTheRollItem( nCount, vecCallTheRollItem );		// Payout for the given number of days
 				if( bItem == true )
 				{
 					for( DWORD i = 0; i < vecCallTheRollItem.size(); ++i )
@@ -7698,8 +7698,8 @@ void FLWSUser::AddGuildBankLogView( BYTE byListType, short nLogCount, const __GU
 	for( short i=0; i<nLogCount; ++i )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "%s %d %d %d %d" ), logs[i].szPlayer, logs[i].nDate,logs[i].nItemID,logs[i].nItemAbilityOption,logs[i].nItemCount);
-		m_Snapshot.ar.WriteString( logs[i].szPlayer );				// 누구 
-		m_Snapshot.ar << logs[i].nDate;					// 언제 
+		m_Snapshot.ar.WriteString( logs[i].szPlayer );				// Who
+		m_Snapshot.ar << logs[i].nDate;					// When
 		m_Snapshot.ar << logs[i].nItemID;					//  nItemAbilityOption
 		if( byListType == GI_LOG_VIEW_ITEM_ADD || byListType == GI_LOG_VIEW_ITEM_REMOVE )
 		{
@@ -7737,7 +7737,7 @@ void FLWSUser::AddSealChar( short nLogCount, const __SEALCHAR_ENTRY* seals )
 		FLTRACE_LOG( PROGRAM_NAME, _T( "AddSealChar:%s %d %d" ), seals[i].szPlayer, seals[i].nPlayerSlot,seals[i].idPlayer);
 		m_Snapshot.ar << seals[i].nPlayerSlot;					// 
 		m_Snapshot.ar << seals[i].idPlayer;					//  
-		m_Snapshot.ar.WriteString( seals[i].szPlayer );				// 누구 
+		m_Snapshot.ar.WriteString( seals[i].szPlayer );				// Who
 	}
 }
 
@@ -7907,7 +7907,7 @@ BOOL FLWSUser::IsTeleportable( void )
 		|| ( dwWorld == WI_WORLD_MADRIGAL && prj.IsGuildQuestRegion( dwWorld, GetPos() ) )
 		|| dwWorld == WI_DUNGEON_SECRET_0
 		|| ( dwWorld >= WI_DUNGEON_SECRET_1 && dwWorld <= WI_DUNGEON_SECRET_L )
-		|| dwWorld == WI_WORLD_CISLAND	// 2008.01.21 코랄 아일랜드 검사 추가
+		|| dwWorld == WI_WORLD_CISLAND	// 2008.01.21 Added Coral Island check
 //		|| ( dwWorld >= WI_WORLD_HEAVEN01 && dwWorld <= WI_WORLD_HEAVEN05 )
 		|| CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorld )
 		|| dwWorld == WI_WORLD_QUIZ
@@ -8382,7 +8382,7 @@ void FLWSUser::SetRestPoint( const int nRestPoint )
 	m_nRestPoint = nRestPoint;
 
 	//////////////////////////////////////////////////////////////////////////
-	// 버블 포인트 버프화
+	// Convert Bubble Points into a buff
 	if( m_nRestPoint > 0 )
 	{
 		if( HasBuffByIk3( IK3_BUBBLEPOINT ) == FALSE )
@@ -8412,15 +8412,15 @@ EXPINTEGER FLWSUser::GetAddExpAfterApplyRestPoint( EXPINTEGER nExp )
 {
 	if( m_nRestPoint > 0 )
 	{
-		EXPINTEGER nAddExp = (EXPINTEGER)( nExp * GuildHouseMng->GetRestExpFactor( m_nLevel ) );	// 추가 경험치를 구한다.
+		EXPINTEGER nAddExp = (EXPINTEGER)( nExp * GuildHouseMng->GetRestExpFactor( m_nLevel ) );	// Get the additional experience.
 		EXPFLOAT fTemp = static_cast<EXPFLOAT>( nExp * min( m_nLevel / 5, 1 ) ) / static_cast<EXPFLOAT>( prj.m_aExpCharacter[m_nLevel + 1].nExp1 );
-		int nSubRestPoint = (int)( fTemp * static_cast<EXPFLOAT>( MAX_REST_POINT * GuildHouseMng->GetRestPointFactor(  this ) ) );	// 차감될 휴식포인트
-		if( nSubRestPoint > 0 )	// 차감되는 포인트가 있어야 추가 경험치를 적용할 수 있다.
+		int nSubRestPoint = (int)( fTemp * static_cast<EXPFLOAT>( MAX_REST_POINT * GuildHouseMng->GetRestPointFactor(  this ) ) );	// Rest points to be deducted
+		if( nSubRestPoint > 0 )	// There must be points to deduct to apply additional experience.
 		{
-			int nRemainPoint = SetDecRestPoint( nSubRestPoint );	// 휴식포인트를 차감하고 남은 포인트를 반환한다.
-			if( nRemainPoint < 0 )	// 남은 포인트가 부족하면 남은 포인트만큼의 추가 경험치를 반환한다.
+			int nRemainPoint = SetDecRestPoint( nSubRestPoint );	// Deduct rest points and return the remaining points.
+			if( nRemainPoint < 0 )	// If the remaining points are insufficient, return additional experience equal to the remaining points.
 				return nAddExp * ( nSubRestPoint + nRemainPoint ) / nSubRestPoint;
-			else	// 포인트가 부족하지 않으면 추가 경험치를 반환한다.
+			else	// If points are not insufficient, return the additional experience.
 				return nAddExp;
 		}
 	}
@@ -8570,7 +8570,7 @@ int FLWSUser::GetPointByType( int nType )
 	return nPoint;
 }
 
-//	mulcom	BEGIN100405	각성 보호의 두루마리
+//	mulcom	BEGIN100405	Awakening Protection Scroll
 void	FLWSUser::SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumber, BYTE bySelectFlag )
 {
 	FLItemElem *	pItem = NULL;
@@ -8614,7 +8614,7 @@ void	FLWSUser::SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumb
 
 //		UpdateItemEx( (BYTE)( pItem->m_dwObjId ), UI_RANDOMOPTITEMID, pItem->GetRandomOptItemId() );
 
-		//	mulcom	BEGIN100426	각성 보호의 두루마리 로그.
+		//	mulcom	BEGIN100426	Awakening Protection Scroll log.
 		//FLERROR_LOG( PROGRAM_NAME, _T( "UserID [%d] : ItemSerialNumber[%d] SelectAwakeningValue bySelectFlag[%d]" ), (int)( GetId() ), pItem->GetSerialNumber(), (int)( bySelectFlag ) );
 
 		TCHAR	szSelectValue[128] = { 0 };
@@ -8634,7 +8634,7 @@ void	FLWSUser::SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumb
 		}
 
  		g_DPSrvr.PutItemLog( this, "z", szSelectValue, pItem, 1 );
-		//	mulcom	END100426	각성 보호의 두루마리 로그.
+		//	mulcom	END100426	Awakening Protection Scroll log.
 
 	}
 
@@ -8719,7 +8719,7 @@ BOOL	FLWSUser::ReallocSerialNumber()
 {
 	BOOL bNeedUpdate = FALSE;
 
-	// 시리얼 넘버 할당
+	// Assign serial number
 	if( m_Inventory.GetAllocedSerialNumber() == FALSE )
 	{
 		m_Inventory.ReallocSerialNumber();
@@ -9015,7 +9015,7 @@ void	FLWSUser::AddPacket( const FLPacket* pPacket )
 //////////////////////////////////////////////////////////////////////////
 
 
-// 협동 기부
+// Cooperative donation
 void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLContribution & contribution )
 {
 	using namespace nsCooperativeContributions;
@@ -9049,7 +9049,7 @@ void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLC
 	m_Snapshot.ar << SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_INFO_ACK;
 
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_HEADER_ACK ack;
-//	ack.dwContributionID	= dwContributionID;							//NPC가 다 가지고 있으므로 필요가 없다.
+//	ack.dwContributionID	= dwContributionID;							//Not needed because the NPC holds all of it.
 	ack.dwDescription_TextID = contribution.m_dwDescription_TextID;
 	ack.dwEndCond_TextID	= contribution.m_dwEndCond_TextID;
 
@@ -9071,14 +9071,14 @@ void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLC
 	ack.nEndConditionCount	= contribution.m_vecGlobalCondition.size();
 	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
 
-	// 기부 정보
+	// Donation info
 	for( FLContribution::GlobalConditionVec::iterator it = contribution.m_vecGlobalCondition.begin(); it != contribution.m_vecGlobalCondition.end(); ++it )
 	{
 		IGlobalEndCondition * p = *it;
 		p->SerializeOut_Info( m_Snapshot.ar );
 	}
 
-	// 보상 정보
+	// Reward info
 	const size_t nRewardCount	= contribution.m_vecReward_User.size() + contribution.m_vecReward_Global.size();
 	m_Snapshot.ar << nRewardCount;
 
@@ -9213,7 +9213,7 @@ void	FLWSUser::AddCooperativeContributions_SetGlobalBuffReward( const E_REWARD_T
 
 
 
-//콜로세움
+//Colosseum
 void	FLWSUser::AddColosseum_Enter( const T_PACKET_COLOSSEUM_ENTER_ACK::E_RESULT eResult )
 {
 	m_Snapshot.cb++;
@@ -9331,7 +9331,7 @@ void	FLWSUser::AddColosseum_Retried( const int nStage, const DWORD dwRetryStageW
 // 	ack.nRewardCount		= vecReward.size();
 // 	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
 // 
-// 	//가변 인자
+// 	//Variable arguments
 // 	for( CInstanceDungeonBase::DUNGEON_DATA::FLLevelProp::RewardVec::iterator it = vecReward.begin(); it != vecReward.end(); ++it )
 // 	{
 // 		IDungeonReward * p	= *it;
@@ -9410,7 +9410,7 @@ void FLWSUser::TryRevival( const float fHPMPFPRate )
 
 void FLWSUser::OnRemoveGuildMember()
 {
-	//// 길드 인던 처리  OnRemoveGuildMember
+	//// Guild instance dungeon handling  OnRemoveGuildMember
 	if( IsValidObj( this ) == FALSE )
 		return;
 
@@ -9437,8 +9437,8 @@ void FLWSUser::OnRemoveGuildMember()
 	if( pInfo->dwGuildID == 0 )			
 		return; 
 
-	CInstanceDungeonHelper::GetInstance()->GoOut( this );			//튕겨냄
-	g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, m_idPlayer );	//파티 탈퇴 요청
+	CInstanceDungeonHelper::GetInstance()->GoOut( this );			//Kick out
+	g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, m_idPlayer );	//Party leave request
 }
 
 void	FLWSUser::AddCombinedOption( FLItemElem* pItemElem )
@@ -9486,7 +9486,7 @@ void	FLWSUser::AddPetLootOption()
 //	m_Snapshot.ar << SNAPSHOTTYPE_COLOSSEUM_KICK;
 //}
 
-//-콜로세움
+//-Colosseum
 
 bool	FLWSUser::CanTeleportState( const T_WORLD_POSITION & kPos )
 {
@@ -9551,7 +9551,7 @@ void FLWSUser::AddRemoveObj( OBJID objid )
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 20120516 - mirchang : 액션 슬롯 사용 시 쿨타임 체크 후 사용 못할 시 보내는 패킷..리팩토링 후 제거 예정.
+// 20120516 - mirchang : Packet sent when an action slot is used but cannot be used after the cooldown check.. to be removed after refactoring.
 void	FLWSUser::AddActionSlotSkillSkip_HardCording( const int nSkillUseType )
 {
 	m_Snapshot.cb++;
@@ -9666,8 +9666,8 @@ bool	FLWSUser::DoDecreaseExperience( const nsRevival::DECREASE_EXP_DATA& decreas
 	}
 
 	if( IsAfterDeath() == FALSE ) {
-		m_nDeathExp		= m_nExp1;			// 현재 경험치를 죽었을 때 경험치에 기록 
-		m_nDeathLevel	= originalLevel;	// 현재 레벨 기록 
+		m_nDeathExp		= m_nExp1;			// Record the current experience as the experience at death
+		m_nDeathLevel	= originalLevel;	// Record the current level
 	}
 
 	m_nExp1		-= decreaseExp;
@@ -9679,13 +9679,13 @@ bool	FLWSUser::DoDecreaseExperience( const nsRevival::DECREASE_EXP_DATA& decreas
 			m_nLevel			= originalLevel - 1;
 			m_nExp1				= static_cast<EXPINTEGER>( prj.m_aExpCharacter[ originalLevel ].nExp1 + m_nExp1 );
 			downLevel			= true;
-			logLevelUpAction	= 6;	// 경험치 하락 후 레벨 다운.
+			logLevelUpAction	= 6;	// Level down after experience loss.
 		}
 		else
 		{
 			m_nExp1				= 0;
 			downLevel			= false;
-			logLevelUpAction	= 7;	// 경험치 하락.
+			logLevelUpAction	= 7;	// Experience loss.
 		}
 
 		g_dpDBClient.SendLogLevelUp( this, logLevelUpAction );

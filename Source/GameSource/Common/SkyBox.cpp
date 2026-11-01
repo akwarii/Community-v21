@@ -59,10 +59,10 @@ CSkyBox* CSkyBox::GetInstance()
 
 void CSkyBox::SetWeather( int nWeather, BOOL bOnOff )
 {
-	//운영자일경우 날씨가 잠겨있더라도 변경가능
+	//For GMs, the weather can be changed even if it is locked
 	if( g_pPlayer && FALSE == g_pPlayer->IsAuthHigher( AUTH_ADMINISTRATOR ) )
 	{
-		if( m_bLockWeather )		//gmpbigsun(100112) : 현재 대륙날씨쪽에서 락을 시키고 풀어줌 
+		if( m_bLockWeather )		//gmpbigsun(100112) : Currently locked and unlocked by the continent weather side
 			return;
 	}
 
@@ -171,7 +171,7 @@ void CSkyBox::Process()
 							D3DXVECTOR3 vYPW;
 							QuaternionRotationToYPW( qDirMap, vYPW );
 							
-							// 물이 있으면 물효과
+							// If there is water, apply the water effect
 							LPWATERHEIGHT pWaterHeight = m_pWorld->GetWaterHeight( m_vFall[ i ] );
 
 							if( pWaterHeight && 
@@ -210,11 +210,11 @@ void CSkyBox::Process()
 					bFall = TRUE;
 				}
 				else
-				// 타임 아웃 되었음. 끝.
+				// Timed out. Done.
 				if( fheight < m_vFall[ i ].y ) 
 				{
 					bFall = TRUE;
-					m_vFall[ i ] += m_vVelocity[ i ] * 1.5; // 눈보다 빠르게 
+					m_vFall[ i ] += m_vVelocity[ i ] * 1.5; // Faster than snow
 				}
 			}
 		}
@@ -239,7 +239,7 @@ void CSkyBox::Process()
 					bFall = TRUE;
 				}
 				else
-				// 타임 아웃 되었음. 끝.
+				// Timed out. Done.
 				if( fheight < m_vFall[ i ].y ) 
 				{
 					bFall = TRUE;
@@ -262,7 +262,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	float angle1=(float)(atan(vecLookAt.x/vecLookAt.z)*180/3.1415926f);
 	if(vecLookAt.z<0) angle1+=180;
 	
-	// 하늘 출력 
+	// Render sky
 	D3DXMATRIX mat, matWorld;
 	float fTemp=-angle1/360.0f;
 
@@ -316,7 +316,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTransform( D3DTS_VIEW, &mat);
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj2 );
 
-	// 병풍 하늘 출력 
+	// Render backdrop sky
 /*
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, TRUE );
@@ -327,12 +327,12 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 */	
 	pd3dDevice->SetStreamSource( 0, m_pSideSkyBoxVB, 0, sizeof( D3DSKYBOXVERTEX ) );
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
-	// 시간에 따라 하늘 텍스쳐를 자연스럽게 바꿔치기한다.
+	// Naturally swap the sky texture over time.
 
 	float fAlphaEX = 1.0f;			//added 
 	int rstA = 255;				//added
-	//gmpbigsun: Hook은 리턴값으로 기존 루틴을 타거나 타지 않는다 
-	// FALSE인 경우( 루틴을 타야 하는경우 ) 곱해질 알파가 계산되어져 나오게 댐.
+	//gmpbigsun: Hook takes or skips the existing routine depending on its return value
+	// If FALSE ( the routine must be run ), the alpha to be multiplied is computed and output.
 	if( !m_pWorld->HookRenderSky( SKY_SIDE, 348/3, fAlphaEX ) )
 	{
 		IDirect3DTexture9* pSky1 = m_pSkyBoxTexture;
@@ -427,14 +427,14 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 	}
 
-	// 자붕 하늘 출력 
+	// Render roof sky
 //	pd3dDevice->SetTexture( 0, m_pSkyBoxTexture);
 //	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, 0, 56);
 ///	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 58, 28);
 //	pWorld->SetFogEnable(pd3dDevice,FALSE); 
 //	pd3dDevice->SetRenderState( D3DRS_FOGSTART,   FtoDW(50.0f) );
 //	pd3dDevice->SetRenderState( D3DRS_FOGEND,     FtoDW(100.0f) );
-	// 높은 구름 UV 스크롤 
+	// High cloud UV scroll
 	D3DXMatrixIdentity( &mat );
 	static float m_fCloud_u1 = 0;
 	static float m_fCloud_v1 = 0;
@@ -546,7 +546,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 	}
 	
-	//태양 & 달 
+	//Sun & Moon
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
 //	pd3dDevice->SetTexture( 0, m_pCloudTexture);
 //	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
@@ -694,7 +694,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);	
 			
 			//////////////////////////////////////////////////////////////////////////
-			// 태양 출력 2
+			// Render sun 2
 			//////////////////////////////////////////////////////////////////////////
 			
 			pd3dDevice->GetTransform( D3DTS_VIEW, &matView );
@@ -759,7 +759,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 
 	}
 	//////////////////////////////////////////////////////////////////////////
-	// 상태 초기화 
+	// Reset state
 	//////////////////////////////////////////////////////////////////////////
 		
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
@@ -842,7 +842,7 @@ void CSkyBox::DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice)
 	vecLookAt -= m_pWorld->m_pCamera->GetPos();//m_vPos2;
 	float angle1=(float)(atan(vecLookAt.x/vecLookAt.z)*180/3.1415926f);
 	if(vecLookAt.z<0) angle1+=180;
-	// 하늘 출력 
+	// Render sky
 	D3DXMATRIX mat, matWorld;
 	float fTemp=-angle1/360.0f;
 

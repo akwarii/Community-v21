@@ -12,7 +12,7 @@ class CWndGHTeleporter;
 class CWndGHUpkeep;
 class CWndGHMainMenu : public CWndNeuz			//GH : Guild House 
 {
-	// 길드하우스 메인메뉴 윈도우
+	// Guild house main menu window
 public:
 	CWndGHMainMenu( );
 	virtual ~CWndGHMainMenu( );
@@ -41,8 +41,8 @@ protected:
 
 class CWndGHTeleporter : public CWndNeuz
 {
-	// 텔레포터 , 
-	// 2009_11_17 개발도중 길드가구창으로 편입댐 , 현재 쓰이지 않음 
+	// Teleporter , 
+	// 2009_11_17 merged into the guild furniture window during development, currently unused 
 public:
 	CWndGHTeleporter( );
 	virtual ~CWndGHTeleporter( );
@@ -64,14 +64,14 @@ public:
 
 	
 	int GetSlotIndexByPoint( const CPoint& point );
-	void RefreshItems( );		// 서버정보를 기반으로 텔레포터정보만을 빼와서 클라데이터로 재구성 
-	void UpdateButtons( );		// 현재 선택한 슬롯에 의거 버튼 활성화 상태 갱신 
+	void RefreshItems( );		// Extract only teleporter info from server info and rebuild it as client data 
+	void UpdateButtons( );		// Update button enable state based on the currently selected slot 
 
 protected:
 	void DrawSlotItems( C2DRender* p2DRender );
-	GH_Fntr_Info* GetInstalledItem( OUT int& serverSlot );		//골때린다.정말  서버데이터에서 찾은 설치된 텔레포터 얻기 out:서버데이터 인덱스 
+	GH_Fntr_Info* GetInstalledItem( OUT int& serverSlot );		//Absurd. Really. Get the installed teleporter found in the server data. out: server data index 
 
-	int GetCountListUp( );	//리스트업댄  총 갯수얻기 
+	int GetCountListUp( );	//Get total count of listed-up items 
 
 protected:
 	CWndButton* m_pOK;
@@ -109,6 +109,6 @@ public:
 	CWndStatic*		m_pStatic;
 	CWndStatic*		m_pStaticGold;
 
-	int				m_nBuyType;		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+	int				m_nBuyType;		//sun: 11, use the shop with chips (guild battle related)
 };
 

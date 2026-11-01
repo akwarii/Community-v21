@@ -418,7 +418,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 						IDispatch * pDisp = NULL;
 						HRESULT hr = pthis->m_pweb->get_Document(&pDisp);;
 						bool bResult = false;
-						char buff[100]; // 여기다 소스를 담는다
+						char buff[100]; // Put the source here
 
 						 
 						hr = pDisp->QueryInterface(IID_IHTMLDocument2, (LPVOID*)&pDoc);

@@ -23,7 +23,7 @@ private:
 
 };
 
-void  NOOP_FUNC( ... );		//C4100 warning을 없애기 위한 몸부림
+void  NOOP_FUNC( ... );		//Struggle to get rid of the C4100 warning
 
 
 

@@ -99,12 +99,12 @@ LRESULT CALLBACK EditSubProc(HWND hWnd,UINT iMessage,WPARAM wParam,LPARAM lParam
 	case WM_KEYDOWN:
 		if (wParam==VK_RETURN)
 		{   
-			GetWindowText(hWnd,str,256);//에디터 박스에서 문자열을 가져옴
+			GetWindowText(hWnd,str,256);//Get the string from the editor box
 			if( strlen( str ) == 0 )
 				gConsole()->Hide( );
 
 			gConsole()->AddString( str );
-			SetWindowText(hWnd,"");//에디터 박스 문자열을 지움
+			SetWindowText(hWnd,"");//Clear the editor box string
 			gConsole()->Parsing( str );
 		}
 
@@ -203,13 +203,13 @@ int DlgConsole::Log( char* fmt, ... )
 //	_strtime( time );
 	FLVSPrintf( buff, _countof(buff), fmt, (char *)(&fmt+1) );
 /*
-	// Console에 출력할 경우 
+	// When outputting to Console 
 	if( m_nTarget & ZF_LOG_TARGET_CONSOLE )
 	{
 		printf( "(date[%s] time[%s]) : %s\n", date, time, buff );
 	}
 
-	// Log File에 출력할 경우
+	// When outputting to Log File
 	if( m_nTarget & ZF_LOG_TARGET_FILE )
 	{
 		FILE*	fp = NULL;
@@ -221,7 +221,7 @@ int DlgConsole::Log( char* fmt, ... )
 		}
 	} */
 
-	// Log Window에 출력할 경우 
+	// When outputting to Log Window
 //	if( m_nTarget & ZF_LOG_TARGET_WINDOW )
 //	{
 		HWND hList = ::GetDlgItem( _hWnd, IDC_CONSOLE_LIST );
@@ -241,7 +241,7 @@ int DlgConsole::Log( char* fmt, ... )
 
 void DlgConsole::Parsing( const char* str )
 {
-	//TODO : 명령 문자열 파싱해서 해당 함수 불러주기 
+	//TODO : parse the command string and call the corresponding function
 	char key[ 64 ] = "";
 	char val[ 64 ] = "";
 #if	defined(_MSC_VER) && (_MSC_VER >= 1400)

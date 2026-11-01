@@ -135,13 +135,13 @@ void	CMover::Init()
 	m_idparty = 0;
 	m_idGuild	= 0;
 	m_idWar	= 0;
-	m_dwPKTime			= 0;			/// 핑크 상태 시간
-	m_nPKValue			= 0;			/// PK 수치
-	m_dwPKPropensity	= 0;			/// PK 성향
-	m_dwPKExp			= 0;			/// PK 성향 습득 경험치
+	m_dwPKTime			= 0;			/// Pink state time
+	m_nPKValue			= 0;			/// PK value
+	m_dwPKPropensity	= 0;			/// PK disposition
+	m_dwPKExp			= 0;			/// PK disposition acquired experience
 
-	m_nAngelExp			= 0;			/// 엔젤 경험치
-	m_nAngelLevel		= 0;			/// 엔젤 Level
+	m_nAngelExp			= 0;			/// Angel experience
+	m_nAngelLevel		= 0;			/// Angel Level
 
 	m_nFame		= 0;
 	m_idMurderer	= 0;
@@ -172,7 +172,7 @@ void	CMover::Init()
 #endif	// __DBSERVER
 
 #ifdef __SKILL_0205
-	memset( m_abUpdateSkill, 0, sizeof(m_abUpdateSkill)  );		// 쿼리 실행해야하는가?
+	memset( m_abUpdateSkill, 0, sizeof(m_abUpdateSkill)  );		// Should the query be executed?
 #endif	// __SKILL_0205
 
 	m_dwPetId	= NULL_ID;
@@ -185,8 +185,8 @@ void	CMover::Init()
 
 	m_dwMute	= 0;
 
-	m_nHonor = -1;					// 달인선택 
-	memset( m_aHonorTitle, 0, sizeof( m_aHonorTitle ) );// 달인수치
+	m_nHonor = -1;					// Master selection
+	memset( m_aHonorTitle, 0, sizeof( m_aHonorTitle ) );// Master value
 
 	m_dwPCBangClass = 0;
 
@@ -449,7 +449,7 @@ BOOL CMover::RemoveQuest( int nQuestId )
 }
 
 #if !defined(__CORESERVER)
-// IK3로 삭제하기 예) IK3_CLOAK
+// Delete by IK3, e.g. IK3_CLOAK
 BOOL CMover::RemoveItemIK3()
 {
 	FLItemElem* pItemElem;
@@ -495,7 +495,7 @@ BOOL CMover::RemoveItemIK3()
 						{
 							if( (*it) == &m_Inventory && (*it)->IsEquip( pItemElem->m_dwObjId ) )		
 							{
-								if( (*it)->UnEquip( pItemProp->dwParts ) ) // 장비 해제
+								if( (*it)->UnEquip( pItemProp->dwParts ) ) // Unequip
 								{
 									m_aEquipInfo[pItemProp->dwParts].dwItemID	= 0;
 									(*it)->RemoveAt( pItemElem->m_dwObjIndex );
@@ -517,7 +517,7 @@ BOOL CMover::RemoveItemIK3()
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "Not ItemProp RemoveItemIK3  : %s, %d" ), m_szName, pItemElem->m_dwObjId );
 					if( (*it) == &m_Inventory && (*it)->IsEquip( pItemElem->m_dwObjId ) )	{
-						if( (*it)->UnEquip( pItemElem->m_dwObjIndex ) )	{ // 장비 해제
+						if( (*it)->UnEquip( pItemElem->m_dwObjIndex ) )	{ // Unequip
 							m_aEquipInfo[pItemElem->m_dwObjIndex].dwItemID	= 0;
 						}
 						else	{
@@ -746,7 +746,7 @@ bool	CMover::CheckPlayerSkill() const
 	vecSubLineSkill.reserve( MAX_SKILL_JOB );
 	vecSubLineSkill.clear();
 
-	// 습득한 스킬 중 선행 스킬이 필요한 스킬의 정보를 따로 분리
+	// Separate the info of acquired skills that require a prerequisite skill
 	for( DWORD Nth = 0; Nth < MAX_SKILL_JOB; ++Nth )
 	{
 		const SKILL kLearnSkill			= m_aJobSkill[ Nth ];
@@ -788,7 +788,7 @@ bool	CMover::CheckPlayerSkill() const
 		return true;
 	}
 
-	// 선행 스킬을 필요로 하는 스킬들.. 습득한 스킬들에 대해 선행 스킬 충족 조건을 체크.
+	// Skills that require a prerequisite skill.. Check the prerequisite conditions for the acquired skills.
 	for( std::vector< SKILL >::const_iterator pos = vecSubLineSkill.begin(); pos != vecSubLineSkill.end(); ++pos )
 	{
 		const SKILL kSubLineSkill		= *pos;
@@ -829,14 +829,14 @@ void	CMover::CorrectErrorsSkillPoint()
 
 	/************************************************************************/
 	/*
-	2012.08.20 수정
-	이전에는 캐릭터가 가지고 있는 총 스킬포인트와 원래 가지고 있어야 할 총 스킬포인트가 다를 시 재분배.
-	기존 스킬 숙련도 시스템을 이용하여 원래 가질 수 있는 스킬포인트보다 더 많이 가지고 있는 유저들이 존재 한다.
-	포인트가 모자라면 보정을 해주고 넘칠땐 보정을 하지 않는다. 기존 데이터 유지.
+	Modified 2012.08.20
+	Previously, if the character's total skill points differed from the total it should have, they were redistributed.
+	Some users have more skill points than they should be able to have, by exploiting the old skill proficiency system.
+	If points are short, they are corrected; if there is a surplus, no correction is made. Existing data is kept.
 	*/
 	/************************************************************************/
 	
-	// 스킬 레벨(총 스킬 포인트)이 모자랄 경우 보정.
+	// Correct when the skill level (total skill points) is insufficient.
 	if( m_nSkillLevel < nCurrentSkillLevel )
 	{
 		m_nSkillLevel					= nCurrentSkillLevel;
@@ -845,7 +845,7 @@ void	CMover::CorrectErrorsSkillPoint()
 //		g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_GET_REWARD, nRewardPoint, this, NULL );
 	}
 
-	// 남은 스킬 포인트는 스킬 레벨에서 사용한 스킬 포인트를 뺀 나머지.
+	// The remaining skill points are what is left after subtracting the skill points used by skill levels.
 	const int nRemainSkillPoint			= m_nSkillLevel - nUseSkillPoint;
 	m_nSkillPoint						= ( nRemainSkillPoint > 0 ) ? nRemainSkillPoint : 0;
 }
@@ -875,7 +875,7 @@ int		CMover::GetUseSkillPoint() const
 
 bool	CMover::CheckPlayerOriginStat()
 {
-	// 게임마스터 이상 권한인 경우는 스탯체크를 하지 않는다.
+	// No stat check for game master or higher authority.
 	if( m_dwAuthorization >= AUTH_GAMEMASTER )
 	{
 		return true;

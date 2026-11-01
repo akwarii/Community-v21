@@ -11,7 +11,7 @@ typedef Texture_Container::iterator					Texture_Iter;
 
 class TexturePool 
 {
-	// 모든 IDirect3DTexture9*를 관리하는 pool로 쓰기위해 만들어으나 기존의 데이터를 만지긴 싫다 -_-;
+	// Made to be used as a pool managing all IDirect3DTexture9*, but I do not want to touch the existing data -_-;
 public:
 	TexturePool( );
 	~TexturePool( );

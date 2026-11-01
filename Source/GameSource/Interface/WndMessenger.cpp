@@ -40,7 +40,7 @@ void CWndMessenger::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 
 void CWndMessenger::OnMouseWndSurface( CPoint point )
 {
-	// 직업 아이콘 위치에 커서를 가져가면 접속한 서버의 정보(서버이름과 멀티서버 번호)를 보여준다.
+	// Hovering the cursor over the job icon shows the connected server info (server name and multi-server number).
 	CRect rectHittest( 2, 2, 35, 27 );	
 	if( rectHittest.PtInRect( point ) )
 	{
@@ -70,7 +70,7 @@ void CWndMessenger::OnDraw( C2DRender* p2DRender )
 		{
 			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 5, 0 ),  ( 54 + g_pPlayer->GetJob() - 6 ) + ( 8 * g_pPlayer->GetSex() ), &pVertices, 0xffff6464 );
 		}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th: Succession (Transcendence) system	Neuz, World, Trans
 		else if( g_pPlayer->IsMaster() )
 		{
 			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 5, 0 ),  ( 54 + g_pPlayer->GetJob() - 16 ) + ( 8 * g_pPlayer->GetSex() ), &pVertices, 0xffff6464 );
@@ -90,7 +90,7 @@ void CWndMessenger::OnDraw( C2DRender* p2DRender )
 		{
 			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 5, 0 ),  ( 54 + g_pPlayer->GetJob() - 6 ) + ( 8 * g_pPlayer->GetSex() ), &pVertices, 0xffffffff );
 		}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th: Succession (Transcendence) system	Neuz, World, Trans
 		else if( g_pPlayer->IsMaster() )
 		{
 			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 5, 0 ),  ( 54 + g_pPlayer->GetJob() - 16 ) + ( 8 * g_pPlayer->GetSex() ), &pVertices, 0xffffffff );
@@ -162,9 +162,9 @@ BOOL CWndMessenger::Process()
 void CWndMessenger::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
-	LPCTSTR lpszFormat = prj.GetText(TID_GAME_TOOLTIP_MESS); //접속 서버 -  %s / 멀티 %d 서버 -
+	LPCTSTR lpszFormat = prj.GetText(TID_GAME_TOOLTIP_MESS); //Connected server -  %s / Multi %d server -
 
 	const T_SERVER_DESC* pServerDesc = g_pServerDescription->FindByNth( NULL_ID, g_Option.m_nSer );
 	if( pServerDesc != NULL )
@@ -193,17 +193,17 @@ void CWndMessenger::OnInitialUpdate()
 	m_wndGuild.AddWndStyle( WBS_NODRAWFRAME );
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"친구";
+	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"Friend";
 	tabTabItem.pWndBase = &m_wndFriend;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_PARTY);//"극단";
+	tabTabItem.pszText = prj.GetText(TID_APP_PARTY);//"Party";
 	tabTabItem.pWndBase = &m_wndParty;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMPANY);//"극단";;	// GetText 추가해야함
+	tabTabItem.pszText = prj.GetText(TID_APP_COMPANY);//"Party";;	// GetText needs to be added
 	tabTabItem.pWndBase = &m_wndGuild;
 	pWndTabCtrl->InsertItem( 2, &tabTabItem );
 
@@ -216,27 +216,27 @@ void CWndMessenger::OnInitialUpdate()
 	m_menuState.AppendMenu( 0, FRS_REST     , prj.GetText( TID_FRS_REST     ) );
 	m_menuState.AppendMenu( 0, FRS_MOVE     , prj.GetText( TID_FRS_MOVE     ) );
 	
-	//flyingjin : Default 폴더를 없애고 국가별 폴더로 넣어준다
+	//flyingjin : Remove the Default folder and put into per-country folders
 	m_TexMail.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage() , "WndMail.dds" ), 0xffff00ff );
 	m_nFlashCounter = 0;
 	m_nSwitch       = 1;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), rectRoot.bottom - rectWindow.Height() );
 	Move( point );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_, WBS_THICKFRAME, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -267,7 +267,7 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			
 /*			g_DPlay.SendAddFriendReqest( pFocusMover->m_idPlayer );
 			char szMessage[256];
-			sprintf( szMessage, "%s님에게 메신저 요청을 하였습니다", pFocusMover->GetName());
+			sprintf( szMessage, "Sent a messenger request to %s", pFocusMover->GetName());
 			g_WndMng.PutString( szMessage, NULL, 0xffffff00 );
 */
 		}
@@ -304,7 +304,7 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( FRS_ONLINE <= nID && nID < MAX_FRIENDSTAT )
 		{
-			// 내 상태가 바뀌었따~ 코어로 보내어 모두 알려주자~
+			// My status changed~ send it to the core to let everyone know~
 			g_DPlay.SendSetState( nID );
 		}
 	}
@@ -349,7 +349,7 @@ void CWndMessenger::OnSize(UINT nType, int cx, int cy)
 	CWndNeuz::OnSize( nType, cx, cy );
 }
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 //////////////////////////////////////////////////////////////////////////
 // New Messenger Window
 //////////////////////////////////////////////////////////////////////////
@@ -490,7 +490,7 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 			if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 				p2DRender->TextOut( 170, 11, 1, 1, strServerName, pFontColorWndMessengerEx->m_stServer.GetFontColor() );
 
-			// 채널 정보
+			// Channel info
 			const T_SERVER_DESC* pChannelDesc = g_pServerDescription->FindByNth( pServerDesc->dwMyID, g_Option.m_nMSer );
 			if( pChannelDesc != NULL )
 			{
@@ -558,7 +558,7 @@ BOOL CWndMessengerEx::Process()
 void CWndMessengerEx::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );	
 
@@ -579,17 +579,17 @@ void CWndMessengerEx::OnInitialUpdate()
 	m_WndCampus.Create( WBS_CHILD | WBS_NODRAWFRAME, GetClientRect(), pWndTabCtrl, APP_MESSENGER_TAB_CAMPUS );
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND); //"친구"
+	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND); //"Friend"
 	tabTabItem.pWndBase = &m_wndFriend;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMPANY); //"극단"
+	tabTabItem.pszText = prj.GetText(TID_APP_COMPANY); //"Party"
 	tabTabItem.pWndBase = &m_wndGuild;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_CAMPUS); //"사제"
+	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_CAMPUS); //"Master"
 	tabTabItem.pWndBase = &m_WndCampus;
 	pWndTabCtrl->InsertItem( 2, &tabTabItem );
 
@@ -605,7 +605,7 @@ void CWndMessengerEx::OnInitialUpdate()
 	m_menuState.AppendMenu( 0, FRS_MOVE     , prj.GetText( TID_FRS_MOVE     ) );
 	m_menuState.AppendMenu( 0, FRS_OFFLINE  , prj.GetText( TID_FRS_OFFLINE_STATUS  ) );
 	
-	//flyingjin : Default 폴더를 없애고 국가별 폴더로 넣어준다
+	//flyingjin : Remove the Default folder and put into per-country folders
 
 	m_TexMail.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndMail.dds" ), 0xffff00ff );
 	m_nFlashCounter = 0;
@@ -613,7 +613,7 @@ void CWndMessengerEx::OnInitialUpdate()
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		// 버튼 이미지 세팅
+		// Set button images
 		CWndButton* pWndButton = (CWndButton*)GetDlgItem(WIDC_CHANNEL);
 		if(pWndButton)
 			pWndButton->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "ButtMessengerChannel.bmp" ), 0xffff00ff );
@@ -633,19 +633,19 @@ void CWndMessengerEx::OnInitialUpdate()
 
 	}
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), rectRoot.bottom - rectWindow.Height() );
 	Move( point );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessengerEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_EX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -706,7 +706,7 @@ BOOL CWndMessengerEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( FRS_ONLINE <= nID && nID < MAX_FRIENDSTAT )
 		{
-			// 내 상태가 바뀌었따~ 코어로 보내어 모두 알려주자~
+			// My status changed~ send it to the core to let everyone know~
 			g_DPlay.SendSetState( nID );
 		}
 	}
@@ -852,7 +852,7 @@ void CWndInstantMsg::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	m_timer.Set( SEC( 10 ) ); // 열리거나, 매시지를 받은 이후 10초 후에 사라진다.
+	m_timer.Set( SEC( 10 ) ); // Disappears 10 seconds after being opened or receiving a message.
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -860,14 +860,14 @@ void CWndInstantMsg::OnInitialUpdate()
 	Move( point );
 	//MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INSTANTMSG, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -918,8 +918,8 @@ BOOL CWndInstantMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 //---------------------------------------------------------------------------------------------
-// 메시지 추가 ( "님의 말 : " )
-// param	: 없음
+// Add message ( "'s words: " )
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInstantMsg::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
@@ -942,8 +942,8 @@ void CWndInstantMsg::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 
 
 //---------------------------------------------------------------------------------------------
-// 접속 메시지 추가 ( "님이 로그인하였습니다" )
-// param	: 없음
+// Add login message ( "has logged in" )
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInstantMsg::AddMessageJoin( LPCTSTR lpszJoinName )
@@ -964,8 +964,8 @@ void CWndInstantMsg::AddMessageJoin( LPCTSTR lpszJoinName )
 
 
 //---------------------------------------------------------------------------------------------
-// 우편 메시지
-// param	: 없음
+// Mail message
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInstantMsg::AddPostMessage( LPCTSTR lpszSendName )
@@ -1015,14 +1015,14 @@ void CWndMessage::InitSize( void )
 	Move( point );
 	MoveParentCenter();
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGE, WBS_THICKFRAME, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -1090,7 +1090,7 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CWndEdit* pWndText = (CWndEdit*)GetDlgItem( WIDC_EDIT );
 	switch(nID)
 	{
-		case WIDC_EDIT: // 본문 
+		case WIDC_EDIT: // Body
 			if( message == EN_RETURN)
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
@@ -1106,7 +1106,7 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				//				pWndText->ResetString();
 			}
 			break;
-		case WIDC_SEND: // 본문 
+		case WIDC_SEND: // Body
 			{
 				CString str = pWndText->m_string;
 				if( str.IsEmpty() == FALSE )
@@ -1135,10 +1135,10 @@ void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 
 	if( !strcmp( lpszFrom, g_pPlayer->GetName() ) )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cffff0000%s님의 말 :#nc\n  %s\n", lpszFrom, lpszMessage );
+	//  	strMessage.Format( "#cffff0000%s's words:#nc\n  %s\n", lpszFrom, lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cff0000ff%s님의 말 :#nc\n  %s\n", lpszFrom, lpszMessage );
+	//  	strMessage.Format( "#cff0000ff%s's words:#nc\n  %s\n", lpszFrom, lpszMessage );
 	
 	pWndText->AddString( strMessage );
 	pWndText->m_wndScrollBar.SetMaxScrollPos();
@@ -1146,11 +1146,11 @@ void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-//		쪽지창
+//		Note window
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /****************************************************
-WndId : APP_MESSAGE_NOTE - 쪽지보내기창
+WndId : APP_MESSAGE_NOTE - Send note window
 CtrlId : WIDC_EDIT1 - 
 CtrlId : WIDC_BUTTON1 - Button
 CtrlId : WIDC_TEXT1 - 
@@ -1168,7 +1168,7 @@ void CWndMessageNote::OnDraw( C2DRender* p2DRender )
 void CWndMessageNote::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 //	m_pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	m_pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	m_pEdit->AddWndStyle( EBS_WANTRETURN );//| WBS_VSCROLL  );
@@ -1177,21 +1177,21 @@ void CWndMessageNote::OnInitialUpdate()
 	CString strTitle;
 	strTitle.Format( "%s - %s", GetTitle(), m_szName );
 	SetTitle( strTitle );
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGE_NOTE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-직접 윈도를 열때 사용 
+Used when opening the window directly 
 BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -1226,7 +1226,7 @@ BOOL CWndMessageNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		else
 		{
-			// 에러 메세지 
+			// Error message
 			g_WndMng.PutString( prj.GetText( TID_GAME_MESSFULLMSG ), NULL, prj.GetTextColor( TID_GAME_MESSFULLMSG ) );
 		}
 		Destroy();
@@ -1235,7 +1235,7 @@ BOOL CWndMessageNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-WndId : APP_MESSENGER_NOTE - 쪽지창
+WndId : APP_MESSENGER_NOTE - Note window
 CtrlId : WIDC_TEXT1 - 
 ****************************************************/
 
@@ -1251,7 +1251,7 @@ void CWndMessengerNote::OnDraw( C2DRender* p2DRender )
 void CWndMessengerNote::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	for( int i = 0 ; i < g_Neuz.m_nTagCount ; i++ )
 	{
@@ -1268,21 +1268,21 @@ void CWndMessengerNote::OnInitialUpdate()
 //		g_Neuz.m_strTagMessage[ i ]
 	}
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_NOTE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-직접 윈도를 열때 사용 
+Used when opening the window directly 
 BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 CRect rectWindow = m_pWndRoot->GetWindowRect(); 

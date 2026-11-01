@@ -8,20 +8,20 @@
 #include "guildwar.h"
 
 /****************************************************
-  WndId : APP_GUILD_TABGUILDWAR - 길드전
-  CtrlId : WIDC_STATIC1 - 전쟁길드명칭 :
-  CtrlId : WIDC_STATIC2 - 전쟁길드로고 :
-  CtrlId : WIDC_STATIC3 - 길드전승리횟수 :
-  CtrlId : WIDC_STATIC4 - 길드전패배횟수 :
-  CtrlId : WIDC_STATIC5 - 길드전항복횟수 :
+  WndId : APP_GUILD_TABGUILDWAR - Guild war
+  CtrlId : WIDC_STATIC1 - War guild name:
+  CtrlId : WIDC_STATIC2 - War guild logo:
+  CtrlId : WIDC_STATIC3 - Guild war wins:
+  CtrlId : WIDC_STATIC4 - Guild war losses:
+  CtrlId : WIDC_STATIC5 - Guild war surrenders:
   CtrlId : WIDC_CUSTOM1 - Custom
   CtrlId : WIDC_GUILDWARGUILDNAME - 
   CtrlId : WIDC_GUILDWARWIN - 
   CtrlId : WIDC_GUILDWARLOSE - 
   CtrlId : WIDC_GUILDWARGIVEUP - 
-  CtrlId : WIDC_BUTTON1 - 길드전선언
-  CtrlId : WIDC_BUTTON2 - 휴전요청
-  CtrlId : WIDC_BUTTON3 - 길드전항복
+  CtrlId : WIDC_BUTTON1 - Declare guild war
+  CtrlId : WIDC_BUTTON2 - Request truce
+  CtrlId : WIDC_BUTTON3 - Surrender guild war
 ****************************************************/
 
 CWndGuildTabWar::CWndGuildTabWar() 
@@ -56,7 +56,7 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 	DWORD dwEnemyLogo = 0;
 	u_long	idEnemyGuild = NULL_ID;
 
-	if( pWar->m_Acpt.idGuild != pGuild->m_idGuild )		// Acpt와 Decl측 둘중하나는 적길드다.
+	if( pWar->m_Acpt.idGuild != pGuild->m_idGuild )		// One of the Acpt and Decl sides is the enemy guild.
 		idEnemyGuild = pWar->m_Acpt.idGuild;
 	else
 	if( pWar->m_Decl.idGuild != pGuild->m_idGuild )
@@ -66,7 +66,7 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 	{
 		CGuild *pEnemyGuild = g_GuildMng.GetGuild( idEnemyGuild );
 		if( pEnemyGuild )
-			dwEnemyLogo = pEnemyGuild->m_dwLogo;		// 적길드의 로고 읽어냄.
+			dwEnemyLogo = pEnemyGuild->m_dwLogo;		// Read the enemy guild's logo.
 		else
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "적길드를 찾을수 없음." ) );
@@ -98,10 +98,10 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 void CWndGuildTabWar::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	UpdateData();
 
-	// 미국 버튼 이미지 변경
+	// Change button image for the US
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	if(pWndButton)
 	{
@@ -109,21 +109,21 @@ void CWndGuildTabWar::OnInitialUpdate()
 			pWndButton->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "ButtGuildDuel.bmp" ), 0xffff00ff );
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABGUILDWAR, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -154,21 +154,21 @@ BOOL CWndGuildTabWar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 	switch( nID )
 	{
-	case WIDC_BUTTON1:		// 길드전 선언
+	case WIDC_BUTTON1:		// Declare guild war
 		if( !pGuild->IsMaster(g_pPlayer->m_idPlayer) )
 			return FALSE;
 		SAFE_DELETE(m_pWndGuildWarDecl);
 		m_pWndGuildWarDecl = new CWndGuildWarDecl;
 		m_pWndGuildWarDecl->Initialize( this );
 		break;
-	case WIDC_BUTTON2:		// 길드전 휴전
+	case WIDC_BUTTON2:		// Guild war truce
 		if( !pGuild->IsMaster(g_pPlayer->m_idPlayer) )
 			return FALSE;
 		SAFE_DELETE(m_pWndGuildWarPeace);
 		m_pWndGuildWarPeace = new CWndGuildWarPeace;
 		m_pWndGuildWarPeace->Initialize( this );
 		break;
-	case WIDC_BUTTON3:		// 길드전 항복
+	case WIDC_BUTTON3:		// Guild war surrender
 		SAFE_DELETE(m_pWndGuildWarGiveUp);
 		m_pWndGuildWarGiveUp = new CWndGuildWarGiveUp;
 		m_pWndGuildWarGiveUp->Initialize( this );
@@ -190,7 +190,7 @@ void CWndGuildTabWar::UpdateData( void )
 		
 		pWndText = GetDlgItem( WIDC_GUILDWARGUILDNAME );
 		if( pEnemyGuild )
-			pWndText->SetTitle( pEnemyGuild->m_szGuild );		// 길드명
+			pWndText->SetTitle( pEnemyGuild->m_szGuild );		// Guild name
 		else
 			pWndText->SetTitle( "" );
 
@@ -199,13 +199,13 @@ void CWndGuildTabWar::UpdateData( void )
 
 		pWndText = GetDlgItem( WIDC_GUILDWARWIN );
 		strText.Format( prj.GetText( TID_GAME_GUILD_WAR_DATA_WIN ), pGuild->m_nWin );
-		pWndText->SetTitle( strText );		// x 승
+		pWndText->SetTitle( strText );		// x wins
 		pWndText = GetDlgItem( WIDC_GUILDWARLOSE );
 		strText.Format( prj.GetText( TID_GAME_GUILD_WAR_DATA_LOSE ), pGuild->m_nLose );
-		pWndText->SetTitle( strText );		// x 패
+		pWndText->SetTitle( strText );		// x losses
 		pWndText = GetDlgItem( WIDC_GUILDWARGIVEUP );
 		strText.Format( prj.GetText( TID_GAME_GUILD_WAR_DATA_SURRENDER ), pGuild->m_nSurrender );
-		pWndText->SetTitle( strText );		// x 회
+		pWndText->SetTitle( strText );		// x times
 	}
 }
 

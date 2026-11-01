@@ -37,9 +37,9 @@ static int g_nEffect = 0;
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// 일반 효과들 
+// General effects
 
-// 일반 공격으로 데미지 입을 때 효과 
+// Effect when taking damage from a normal attack
 CSfxGenNormalDmg01::CSfxGenNormalDmg01()
 {
 }
@@ -48,12 +48,12 @@ CSfxGenNormalDmg01::~CSfxGenNormalDmg01()
 }
 void CSfxGenNormalDmg01::Process()
 {
-	m_nFrame++; // 한 프레임 진행시키고
-	if(m_pSfxObj->Process()) // SFX의 애니메이션을 처리해서 SFX의 재생이 끝났으면
+	m_nFrame++; // Advance one frame, and
+	if(m_pSfxObj->Process()) // process the SFX animation; if the SFX playback has finished
 	{
-		Delete(); // 자신을 지운다
+		Delete(); // delete itself
 	}
-	// 이것이 Process의 기본. 단순 재생 SFX는 대부분 이 형태를 취한다.
+	// This is the basic form of Process. Most simple-playback SFX take this form.
 }
 void CSfxGenNormalDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -62,7 +62,7 @@ void CSfxGenNormalDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
 }
-// 일반 공격으로 데미지 입을 때 효과 
+// Effect when taking damage from a normal attack
 CSfxGenSuperDmg01::CSfxGenSuperDmg01()
 {
 }
@@ -76,7 +76,7 @@ void CSfxGenSuperDmg01::Process()
 	{
 		Delete();
 	}
-	// 역시 단순 재생 Process이다.
+	// Also a simple-playback Process.
 }
 void CSfxGenSuperDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -85,7 +85,7 @@ void CSfxGenSuperDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 스킬로 데미지 입을 때 효과 
+// Effect when taking damage from a skill
 CSfxGenSkillDmg01::CSfxGenSkillDmg01()
 {
 }
@@ -107,7 +107,7 @@ void CSfxGenSkillDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 몬스터가 데미지 입을 때 효과 
+// Effect when a monster takes damage
 CSfxGenMonsterDmg01::CSfxGenMonsterDmg01()
 {
 }
@@ -116,14 +116,14 @@ CSfxGenMonsterDmg01::~CSfxGenMonsterDmg01()
 }
 void CSfxGenMonsterDmg01::Process()
 {
-	m_nFrame++; // 한프레임 진행시키고
-	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc ); // 붙어다닐 놈 ID로 Mover의 포인터를 갖고온다.
-	if(pObjSrc) SetPos(pObjSrc->GetPos()); // 그놈이 있으면 그놈의 위치로 이동시키고
-	if(m_pSfxObj->Process()) // SFX의 애니메이션을 처리해서 SFX의 재생이 끝났으면
+	m_nFrame++; // Advance one frame, and
+	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc ); // Get the Mover pointer using the ID of the one to follow.
+	if(pObjSrc) SetPos(pObjSrc->GetPos()); // If it exists, move to its position, and
+	if(m_pSfxObj->Process()) // process the SFX animation; if the SFX playback has finished
 	{
-		Delete(); // 자신을 지운다.
+		Delete(); // delete itself.
 	}
-	// 이것이 특정 Mover에 붙어다니는 SFX의 Process 기본형이다.
+	// This is the basic form of a Process for an SFX that follows a specific Mover.
 }
 void CSfxGenMonsterDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -132,7 +132,7 @@ void CSfxGenMonsterDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 부활 효과 
+// Resurrection effect
 CSfxGenRestoration01::CSfxGenRestoration01()
 {
 }
@@ -148,7 +148,7 @@ void CSfxGenRestoration01::Process()
 	{
 		Delete();
 	}
-	// 역시 m_idSrc를 따라다니는 Process이다.
+	// Also a Process that follows m_idSrc.
 }
 void CSfxGenRestoration01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -158,7 +158,7 @@ void CSfxGenRestoration01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 치료 효과 
+// Healing effect
 CSfxGenCure::CSfxGenCure()
 {
 }
@@ -183,7 +183,7 @@ void CSfxGenCure::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 효력 증대 효과 
+// Potency increase effect
 CSfxGenIncrease01::CSfxGenIncrease01()
 {
 }
@@ -209,7 +209,7 @@ void CSfxGenIncrease01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 레벨 업 효과 
+// Level up effect
 CSfxGenLevelUp::CSfxGenLevelUp()
 {
 }
@@ -222,7 +222,7 @@ void CSfxGenLevelUp::Process()
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	if(pObjSrc) {
 		SetPos(pObjSrc->GetPos()+D3DXVECTOR3(.0f,.1f,.0f));
-		SetAngle(-pObjSrc->GetAngle()); // 따라다니는 Process에 각도까지 일치시키는 부분이 추가되었다.
+		SetAngle(-pObjSrc->GetAngle()); // Added a part to the following Process that also matches the angle.
 	}
 	if(m_pSfxObj->Process())
 	{
@@ -237,7 +237,7 @@ void CSfxGenLevelUp::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 극단스킬 이펙트 : 스트레칭 01
+// Troupe skill effect : Stretching 01
 CSfxTroStretching01::CSfxTroStretching01()
 {
 }
@@ -250,7 +250,7 @@ void CSfxTroStretching01::Process()
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	if(pObjSrc) {
 		SetPos(pObjSrc->GetPos()+D3DXVECTOR3(.0f,.1f,.0f));
-		SetAngle(-pObjSrc->GetAngle()); // 따라다니는 Process에 각도까지 일치시키는 부분이 추가되었다.
+		SetAngle(-pObjSrc->GetAngle()); // Added a part to the following Process that also matches the angle.
 	}
 	if(m_pSfxObj->Process())
 	{
@@ -262,7 +262,7 @@ void CSfxTroStretching01::Process()
 			
 			SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
 			
-			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pObjSrc->GetId(), D3DXVECTOR3( 0.0f, 0.0f, 0.0f ), NULL_ID, -1 );	// 머리위에 sfx생성.
+			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pObjSrc->GetId(), D3DXVECTOR3( 0.0f, 0.0f, 0.0f ), NULL_ID, -1 );	// Create sfx above the head.
 		}
 		
 	}
@@ -276,7 +276,7 @@ void CSfxTroStretching01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 극단스킬 이펙트 : 스트레칭 02
+// Troupe skill effect : Stretching 02
 CSfxTroStretching02::CSfxTroStretching02()
 {
 }
@@ -313,7 +313,7 @@ void CSfxTroStretching02::Process()
 		else
 		{
 			SetPos(pObjSrc->GetPos()+D3DXVECTOR3(.0f,.1f,.0f));
-			SetAngle(-pObjSrc->GetAngle()); // 따라다니는 Process에 각도까지 일치시키는 부분이 추가되었다.
+			SetAngle(-pObjSrc->GetAngle()); // Added a part to the following Process that also matches the angle.
 		}
 	}
 	else
@@ -328,7 +328,7 @@ void CSfxTroStretching02::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 극단스킬 이펙트 : 블릿츠~
+// Troupe skill effect : Blitz~
 CSfxTroBlitz::CSfxTroBlitz()
 {
 }
@@ -371,7 +371,7 @@ void CSfxTroBlitz::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 로그인 효과 
+// Login effect
 CSfxGenLogin::CSfxGenLogin()
 {
 }
@@ -396,7 +396,7 @@ void CSfxGenLogin::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 워프 효과 
+// Warp effect
 CSfxGenWarp::CSfxGenWarp()
 {
 }
@@ -421,7 +421,7 @@ void CSfxGenWarp::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 플레이어 죽을 때 효과 
+// Effect when a player dies
 CSfxGenPcDie::CSfxGenPcDie()
 {
 }
@@ -446,7 +446,7 @@ void CSfxGenPcDie::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 몬스터 스폰 할 때 효과 
+// Effect when a monster spawns
 CSfxGenMonsterSpawn::CSfxGenMonsterSpawn()
 {
 }
@@ -507,7 +507,7 @@ void CSfxGenMoveMark::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render2( pd3dDevice );
 }
 
-// 일반 공격으로 데미지 입을 때 효과 
+// Effect when taking damage from a normal attack
 CSfxGenWaterCircle::CSfxGenWaterCircle()
 {
 }
@@ -552,7 +552,7 @@ void CSfxGenRainCircle::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 일반 공격으로 데미지 입을 때 효과 
+// Effect when taking damage from a normal attack
 CSfxGenWaterCrown::CSfxGenWaterCrown()
 {
 }
@@ -581,13 +581,13 @@ void CSfxGenWaterCrown::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// 아이템 효과들 
+// Item effects
 
-// 공중전에서 발사하는 완드의 발사체.
+// Projectile of the wand fired in aerial combat.
 CSfxItemWandAtkAir::CSfxItemWandAtkAir()
 {
-	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // 맞는 순간의 SFX를 따로 로딩한다.
-	m_bHit = FALSE; // 아직 안맞았다.
+	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // Load the SFX for the moment of impact separately.
+	m_bHit = FALSE; // Not hit yet.
 }
 CSfxItemWandAtkAir::~CSfxItemWandAtkAir()
 {
@@ -596,17 +596,17 @@ CSfxItemWandAtkAir::~CSfxItemWandAtkAir()
 int CSfxItemWandAtkAir::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, 
 								 D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
 {
-	CSfx::SetSfx( pd3dDevice, nIndex, vPosSrc, idSrc, vPosDest, idDest, nSec );		// 기본초기화 먼저하고.
+	CSfx::SetSfx( pd3dDevice, nIndex, vPosSrc, idSrc, vPosDest, idDest, nSec );		// Do the basic initialization first.
 
-	CMover* pObjSrc = prj.GetMover( m_idSrc );		// 발사측.
-	if( IsInvalidObj(pObjSrc) )		return 0;		// 실패.
-	CMover* pObjDest = prj.GetMover( m_idDest );	// 타겟측의 포인터.
-	if( IsInvalidObj(pObjDest) )	return 0;		// 실패.
+	CMover* pObjSrc = prj.GetMover( m_idSrc );		// Shooter side.
+	if( IsInvalidObj(pObjSrc) )		return 0;		// Failed.
+	CMover* pObjDest = prj.GetMover( m_idDest );	// Pointer of the target side.
+	if( IsInvalidObj(pObjDest) )	return 0;		// Failed.
 	
-	// !!!!!!!!!!!! SFX를 SetPos할때 복잡한 처리 하지 않도록 바꾸자.
-	SetPos( pObjSrc->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 ) );		// 발사측의 좌표에서 약간 위에서 발사됨.
+	// !!!!!!!!!!!!! Let's change it so no complex processing is done when calling SetPos on the SFX.
+	SetPos( pObjSrc->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 ) );		// Fired from slightly above the shooter's coordinates.
 	m_pSfxObj->m_vPos = GetPos();
-	m_vPosDest = pObjDest->GetPos();		// 타겟측 포지션.
+	m_vPosDest = pObjDest->GetPos();		// Target side position.
 
 	return 1;
 }
@@ -616,67 +616,67 @@ int CSfxItemWandAtkAir::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 //
 void CSfxItemWandAtkAir::ShootSfx( float fAngXZ, float fAngY, float fSpeed )
 {
-	AngleToVector( &m_vDelta, fAngXZ, fAngY, fSpeed );		// 초기 발사힘.	- 완드가 향하고 있는 방향으로 쎄게 방출.
+	AngleToVector( &m_vDelta, fAngXZ, fAngY, fSpeed );		// Initial launch force.	- Released strongly in the direction the wand is facing.
 }
 
 	
 void CSfxItemWandAtkAir::Process()
 {
-	FLOAT	fRadius = 0.6f;		// 타겟의 반경.
-	CMover* pObjDest = prj.GetMover( m_idDest );		// 타겟측의 포인터.
-	if( IsValidObj(pObjDest) )		// 만약 발사체가 날아가는 중에 타겟이 없어졌다면 마지막 있었던 좌표로 날아가서 파괴된다.
+	FLOAT	fRadius = 0.6f;		// Target radius.
+	CMover* pObjDest = prj.GetMover( m_idDest );		// Pointer of the target side.
+	if( IsValidObj(pObjDest) )		// If the target disappears while the projectile is flying, it flies to the last known coordinates and is destroyed.
 	{
 		m_vPosDest = pObjDest->GetPos();
 		m_vPosDest.y += 1.0f;
-		if( pObjDest->IsNPC() )		// 몹의경우 타겟의 크기를 좀더 크게 하자.
+		if( pObjDest->IsNPC() )		// For mobs, make the target size a bit larger.
 			fRadius = 3.0f;
 	}
 	
-	if( m_bHit == FALSE )	// 아직 안맞은 상태이면
+	if( m_bHit == FALSE )	// If not hit yet
 	{ 
-		m_pSfxObj->Process(); // SFX 애니메이션을 처리하고
-		if( m_pSfxObj->m_nCurFrame == 20 ) // 현재 20프레임까지 진행했으면
+		m_pSfxObj->Process(); // process the SFX animation, and
+		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
-			m_pSfxObj->m_nCurFrame = 0; // 목표점에 맞을때까지 루프시키기 위해 다시 0프레임으로 돌려놓는다.
+			m_pSfxObj->m_nCurFrame = 0; // reset to frame 0 to loop until it hits the target point.
 		}
 
-		// 현재 위치에서 목표방향쪽으로의 벡터 구함.
+		// Get the vector from the current position toward the target direction.
 		D3DXVECTOR3 vDist = m_vPosDest - GetPos();
 		D3DXVECTOR3 vDistXZ = vDist;
-		vDistXZ.y = 0;		// XZ평면의 순수 길이를 구하기 위해.
+		vDistXZ.y = 0;		// To get the pure length on the XZ plane.
 
-		FLOAT fAngXZ = D3DXToDegree( atan2( vDist.x, -vDist.z ) );		// 목표방향쪽으로의 XZ각도 구함.
-		FLOAT fDistXZ = D3DXVec3Length( &vDistXZ );				// 목표방향쪽으로의 XZ평면에서의 길이.
-		FLOAT fAngH  = D3DXToDegree( atan2( fDistXZ, vDist.y ) );		// 목표방향쪽으로의 높이 각도.
+		FLOAT fAngXZ = D3DXToDegree( atan2( vDist.x, -vDist.z ) );		// Get the XZ angle toward the target direction.
+		FLOAT fDistXZ = D3DXVec3Length( &vDistXZ );				// Length on the XZ plane toward the target direction.
+		FLOAT fAngH  = D3DXToDegree( atan2( fDistXZ, vDist.y ) );		// Elevation angle toward the target direction.
 
 		fAngH -= 90.0f;
 		fAngH = -fAngH;
 		D3DXVECTOR3	vAcc;
-		AngleToVector( &vAcc, fAngXZ, fAngH, 0.007f );		// 실시간으로 목표쪽으로 향하는 힘.
+		AngleToVector( &vAcc, fAngXZ, fAngH, 0.007f );		// Force toward the target in real time.
 		
-		FLOAT fSpeedSq = D3DXVec3LengthSq( &m_vDelta );		// 디버깅용.  현재 발사체의 속도를 산출.
+		FLOAT fSpeedSq = D3DXVec3LengthSq( &m_vDelta );		// For debugging.  Compute the current projectile speed.
 		if( fSpeedSq < (0.45f * 0.45f) )
 		{
-			m_vDelta += vAcc;		// 기존 관성에 새로운 힘을 더함.
+			m_vDelta += vAcc;		// Add the new force to the existing inertia.
 		}
-		m_vDelta *= 0.985f;		// 마찰을 줘서 일정이상 속도가 빨라지지 않도록 하자.
-		//m_vDelta *= 0.965f;		// 마찰을 줘서 일정이상 속도가 빨라지지 않도록 하자.
+		m_vDelta *= 0.985f;		// Apply friction so the speed does not increase beyond a certain level.
+		//m_vDelta *= 0.965f;		// Apply friction so the speed does not increase beyond a certain level.
 		D3DXVECTOR3 vPos = GetPos();
 		vPos += m_vDelta;
-		SetPos( vPos );		// 현재 위치 갱신.
+		SetPos( vPos );		// Update the current position.
 
-		m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = fAngXZ;	// sfx model의 각도도 변화 시켜줌.
+		m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = fAngXZ;	// Also change the angle of the sfx model.
 		
-		if( D3DXVec3LengthSq( &vDist ) < (fRadius * fRadius) )  // 목표점의 거리와 xx cm이하인 경우에는...
+		if( D3DXVec3LengthSq( &vDist ) < (fRadius * fRadius) )  // If the distance to the target point is xx cm or less...
 		{			
-			m_bHit = TRUE; // 맞은 걸로 판단한다.
-			m_SfxObj2.m_vPos = GetPos();		// 현재 위치에서 폭발.
-			DamageToTarget(); // 여기서 맞는순간처리
+			m_bHit = TRUE; // Judge it as hit.
+			m_SfxObj2.m_vPos = GetPos();		// Explode at the current position.
+			DamageToTarget(); // Handle the moment of impact here
 		}
 
 		if( IsValidObj(pObjDest) )
 		{
-			if( pObjDest == CMover::GetActiveMover() )	// 날 타겟으로 잡고 날아오는 놈은 빨간색
+			if( pObjDest == CMover::GetActiveMover() )	// One that targets me and flies toward me is red
 				g_ParticleMng.CreateParticle( 0, GetPos(), D3DXVECTOR3(0,0,0), pObjDest->GetPos().y );
 			else
 				g_ParticleMng.CreateParticle( 1, GetPos(), D3DXVECTOR3(0,0,0), pObjDest->GetPos().y );
@@ -686,9 +686,9 @@ void CSfxItemWandAtkAir::Process()
 	}
 	else 
 	{
-		if( m_SfxObj2.Process() )		// 마지막으로 맞는 순간 출력되는 SFX의 재생이 끝나면
+		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
 		{ 
-			Delete(); // 자신을 지운다.
+			Delete(); // delete itself.
 		}
 	}
 	m_pSfxObj->m_vPos = GetPos();
@@ -697,9 +697,9 @@ void CSfxItemWandAtkAir::Process()
 	if( m_nFrame >= 60 * 8 )	
 	{
 		m_bHit = TRUE;
-		m_SfxObj2.m_vPos = GetPos();		// 현재 위치에서 폭발.
+		m_SfxObj2.m_vPos = GetPos();		// Explode at the current position.
 		if( g_pPlayer->IsActiveMover() )
-			g_DPlay.SendSfxClear( m_idSfxHit );		// 이것이 삭제되었다는걸 서버에 알림.
+			g_DPlay.SendSfxClear( m_idSfxHit );		// Notify the server that this has been deleted.
 	}
 }
 
@@ -721,10 +721,10 @@ void CSfxItemWandAtkAir::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 CSfxMagicMiAtk1::CSfxMagicMiAtk1()
 {
-	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // 맞는 순간의 SFX를 따로 로딩한다.
-	m_bHit = FALSE; // 아직 안맞았다.
+	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // Load the SFX for the moment of impact separately.
+	m_bHit = FALSE; // Not hit yet.
 	m_fCenter = 0;
-	m_fRadiusXZ = 0.2f;		// 디폴트 20센치.
+	m_fRadiusXZ = 0.2f;		// Default 20 cm.
 }
 CSfxMagicMiAtk1::~CSfxMagicMiAtk1()
 {
@@ -733,7 +733,7 @@ CSfxMagicMiAtk1::~CSfxMagicMiAtk1()
 
 void CSfxMagicMiAtk1::Process()
 {
-	// 이것은 목표점까지 날라가서 맞는 SFX의 일반적인 Process이다.
+	// This is the general Process for an SFX that flies to the target point and hits.
 	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
 	if( pObjDest ) 
 	{
@@ -743,21 +743,21 @@ void CSfxMagicMiAtk1::Process()
 			return;
 		}
 
-		// 발사 목표지점은 상대의 중앙.
-		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// 아이바트같은넘은 공중에 떠있기땜에 순수 높이인 Max값만 취했다.
+		// The launch target point is the center of the opponent.
+		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// Things like Ibat float in the air, so only the Max value, the pure height, is taken.
 		fHeight *= pObjDest->GetScale().x;
 		m_fCenter = fHeight;	
 		
-		m_vPosDest = pObjDest->GetPos();		// 타겟의 위치 갱신 - 타겟이 계속 움직이므로...
+		m_vPosDest = pObjDest->GetPos();		// Update the target position - since the target keeps moving...
 		m_vPosDest.y += m_fCenter;
 		if( m_nFrame == 0 )
 		{
-			// 맨 첫프레임에서 계산.
+			// Calculated on the very first frame.
 			FLOAT fLenX = fabs(pObjDest->m_pModel->m_vMax.x - pObjDest->m_pModel->m_vMin.x);
 			FLOAT fLenZ = fabs(pObjDest->m_pModel->m_vMax.z - pObjDest->m_pModel->m_vMin.z);
-			m_fRadiusXZ = ((fLenX + fLenZ) / 2.0f);		// X크기 Z크기 평균을 냄
+			m_fRadiusXZ = ((fLenX + fLenZ) / 2.0f);		// Average the X size and Z size
 			m_fRadiusXZ *= pObjDest->GetScale().x;
-			m_fRadiusXZ /= 3.0f;	// 정확히 반지름을 쓰짐라고 반지름(/2)보다 조금 크게 쓰자 3을 나눔.
+			m_fRadiusXZ /= 3.0f;	// Rather than using exactly the radius, use a slightly larger value than the radius (/2), so divide by 3.
 		}
 	} else
 	{
@@ -766,21 +766,21 @@ void CSfxMagicMiAtk1::Process()
 	}
 
 		
-	if( m_bHit == FALSE )		// 아직 안맞은 상태이면
+	if( m_bHit == FALSE )		// If not hit yet
 	{ 
-		m_pSfxObj->Process(); // SFX 애니메이션을 처리하고
-		if( m_pSfxObj->m_nCurFrame == 20 ) // 현재 20프레임까지 진행했으면
+		m_pSfxObj->Process(); // process the SFX animation, and
+		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
-			m_pSfxObj->m_nCurFrame=0; // 목표점에 맞을때까지 루프시키기 위해 다시 0프레임으로 돌려놓는다.
+			m_pSfxObj->m_nCurFrame=0; // reset to frame 0 to loop until it hits the target point.
 		}
 
 		D3DXVECTOR3 vPos = GetPos();
-		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// 현재 위치에서 타겟방향으로의 벡터.
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 유닛벡터화 - 1미터화.
-		vPos += (vDelta * 0.4f);					// 20센치로 줄여서 현재위치에 더함.
+		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// Vector from the current position toward the target.
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Normalize to a unit vector - 1 meter.
+		vPos += (vDelta * 0.4f);					// Reduce to 20 cm and add to the current position.
 		
-		SetPos( vPos );				// 현재 위치 갱신.
-		m_pSfxObj->m_vPos = vPos;	// SFXModel의 위치도 갱신.
+		SetPos( vPos );				// Update the current position.
+		m_pSfxObj->m_vPos = vPos;	// Also update the SFXModel position.
 
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_vPosDest - vPos;
@@ -801,26 +801,26 @@ void CSfxMagicMiAtk1::Process()
 		m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 
 		vDelta = GetPos() - m_vPosDest;
-		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// 목표점의 거리와 20cm이하인 경우에는...
+		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// If the distance to the target point is 20cm or less...
 		{ 
-			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// 타겟의 위치에 폭발 이펙트 좌표.
+			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// Explosion effect coordinates at the target's position.
 			m_SfxObj2.m_vPos.y+=1.0f;
-			m_bHit = TRUE; // 맞은 걸로 판단한다.
+			m_bHit = TRUE; // Judge it as hit.
 		}
 	}
 	else 
 	{
-		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2는 맞는 순간 출력되는 SFX이다.
+		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2 is the SFX output at the moment of impact.
 		{ 
-			DamageToTarget(); // 여기서 맞는순간처리
+			DamageToTarget(); // Handle the moment of impact here
 		}
-		if( m_SfxObj2.Process() )		// 마지막으로 맞는 순간 출력되는 SFX의 재생이 끝나면
+		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
 		{ 
-			Delete(); // 자신을 지운다.
+			Delete(); // delete itself.
 		}
 	}
 	m_nFrame++;
-	if( m_nFrame >= SEC1 * 10 )		// 너무오래 쫒아가지 않게 10초지나면 소멸
+	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
 		Delete();
 }
 void CSfxMagicMiAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -841,10 +841,10 @@ void CSfxMagicMiAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 CSfxItemWandAtk1::CSfxItemWandAtk1()
 {
-	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // 맞는 순간의 SFX를 따로 로딩한다.
-	m_bHit = FALSE; // 아직 안맞았다.
+	m_SfxObj2.SetSfx( "sfx_HitWand01" ); // Load the SFX for the moment of impact separately.
+	m_bHit = FALSE; // Not hit yet.
 	m_fCenter = 0;
-	m_fRadiusXZ = 0.2f;		// 디폴트 20센치.
+	m_fRadiusXZ = 0.2f;		// Default 20 cm.
 }
 CSfxItemWandAtk1::~CSfxItemWandAtk1()
 {
@@ -862,21 +862,21 @@ void CSfxItemWandAtk1::Process()
 			return;
 		}
 
-		// 발사 목표지점은 상대의 중앙.
-		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// 아이바트같은넘은 공중에 떠있기땜에 순수 높이인 Max값만 취했다.
+		// The launch target point is the center of the opponent.
+		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// Things like Ibat float in the air, so only the Max value, the pure height, is taken.
 		fHeight *= pObjDest->GetScale().x;
 		m_fCenter = fHeight;	
 		
-		m_vPosDest = pObjDest->GetPos();		// 타겟의 위치 갱신 - 타겟이 계속 움직이므로...
+		m_vPosDest = pObjDest->GetPos();		// Update the target position - since the target keeps moving...
 		m_vPosDest.y += m_fCenter;
 		if( m_nFrame == 0 )
 		{
-			// 맨 첫프레임에서 계산.
+			// Calculated on the very first frame.
 			FLOAT fLenX = fabs(pObjDest->m_pModel->m_vMax.x - pObjDest->m_pModel->m_vMin.x);
 			FLOAT fLenZ = fabs(pObjDest->m_pModel->m_vMax.z - pObjDest->m_pModel->m_vMin.z);
-			m_fRadiusXZ = ((fLenX + fLenZ) / 2.0f);		// X크기 Z크기 평균을 냄
+			m_fRadiusXZ = ((fLenX + fLenZ) / 2.0f);		// Average the X size and Z size
 			m_fRadiusXZ *= pObjDest->GetScale().x;
-			m_fRadiusXZ /= 3.0f;	// 정확히 반지름을 쓰짐라고 반지름(/2)보다 조금 크게 쓰자 3을 나눔.
+			m_fRadiusXZ /= 3.0f;	// Rather than using exactly the radius, use a slightly larger value than the radius (/2), so divide by 3.
 		}
 	} else
 	{
@@ -885,21 +885,21 @@ void CSfxItemWandAtk1::Process()
 	}
 
 		
-	if( m_bHit == FALSE )		// 아직 안맞은 상태이면
+	if( m_bHit == FALSE )		// If not hit yet
 	{ 
-		m_pSfxObj->Process(); // SFX 애니메이션을 처리하고
-		if( m_pSfxObj->m_nCurFrame == 20 ) // 현재 20프레임까지 진행했으면
+		m_pSfxObj->Process(); // process the SFX animation, and
+		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
-			m_pSfxObj->m_nCurFrame=0; // 목표점에 맞을때까지 루프시키기 위해 다시 0프레임으로 돌려놓는다.
+			m_pSfxObj->m_nCurFrame=0; // reset to frame 0 to loop until it hits the target point.
 		}
 
 		D3DXVECTOR3 vPos = GetPos();
-		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// 현재 위치에서 타겟방향으로의 벡터.
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 유닛벡터화 - 1미터화.
-		vPos += (vDelta * 0.2f);					// 20센치로 줄여서 현재위치에 더함.
+		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// Vector from the current position toward the target.
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Normalize to a unit vector - 1 meter.
+		vPos += (vDelta * 0.2f);					// Reduce to 20 cm and add to the current position.
 		
-		SetPos( vPos );				// 현재 위치 갱신.
-		m_pSfxObj->m_vPos = vPos;	// SFXModel의 위치도 갱신.
+		SetPos( vPos );				// Update the current position.
+		m_pSfxObj->m_vPos = vPos;	// Also update the SFXModel position.
 
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_vPosDest - vPos;
@@ -920,26 +920,26 @@ void CSfxItemWandAtk1::Process()
 		m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 
 		vDelta = GetPos() - m_vPosDest;
-		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// 목표점의 거리와 20cm이하인 경우에는...
+		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// If the distance to the target point is 20cm or less...
 		{ 
-			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// 타겟의 위치에 폭발 이펙트 좌표.
+			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// Explosion effect coordinates at the target's position.
 			m_SfxObj2.m_vPos.y+=1.0f;
-			m_bHit = TRUE; // 맞은 걸로 판단한다.
+			m_bHit = TRUE; // Judge it as hit.
 		}
 	}
 	else 
 	{
-		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2는 맞는 순간 출력되는 SFX이다.
+		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2 is the SFX output at the moment of impact.
 		{ 
-			DamageToTarget(); // 여기서 맞는순간처리
+			DamageToTarget(); // Handle the moment of impact here
 		}
-		if( m_SfxObj2.Process() )		// 마지막으로 맞는 순간 출력되는 SFX의 재생이 끝나면
+		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
 		{ 
-			Delete(); // 자신을 지운다.
+			Delete(); // delete itself.
 		}
 	}
 	m_nFrame++;
-	if( m_nFrame >= SEC1 * 10 )		// 너무오래 쫒아가지 않게 10초지나면 소멸
+	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
 		Delete();
 }
 void CSfxItemWandAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -970,32 +970,32 @@ CSfxItemRangeAtk1::~CSfxItemRangeAtk1()
 
 void CSfxItemRangeAtk1::Process()
 {
-	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// 유도탄 형이기때문에 타겟은 항상 읽어봐야 한다.
+	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// Since it is a homing type, the target must always be checked.
 	if( IsValidObj(pObjDest) )
 	{
 		m_vPosDest = pObjDest->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 );
 	} else
 	{
-		// 날아가다 타겟이 없어졌으면 마지막좌표로 날아가서 터지게.
-		Delete();	// this는 삭제.
+		// If the target disappears while flying, fly to the last coordinates and explode.
+		Delete();	// Delete this.
 		int a = 0;
 	}
 	
 	if( m_bHit == FALSE ) 
 	{
-		if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+		if( m_pSfxObj->Process() )		// Animation loops.
 		{
 			m_pSfxObj->m_nCurFrame = 0;
 		}
 		D3DXVECTOR3 vPos = GetPos();
 		D3DXVECTOR3 vDelta = m_vPosDest - vPos;
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
-		vPos += vDelta * 0.7f;			// 그 벡터로 속도를 결정해서 좌표 이동.
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
+		vPos += vDelta * 0.7f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
 		
 		{
-			// 마법객체 방향벡터로 모델 방향 돌리기~~~
+			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
@@ -1018,10 +1018,10 @@ void CSfxItemRangeAtk1::Process()
 		
 		if( m_pTail )
 		{
-			if( m_pTail->GetType() != 2 )	// 생성되었던 꼬리고 일반보드용이 아니면 
-				m_pTail->ChangeTexture( D3DDEVICE, "etc_Tail2.bmp", 2 );	// 일반보드용으로 텍스쳐 교체.
+			if( m_pTail->GetType() != 2 )	// If it is a tail that was created and is not for the normal board
+				m_pTail->ChangeTexture( D3DDEVICE, "etc_Tail2.bmp", 2 );	// replace the texture with the one for the normal board.
 		}
-		if( m_pTail == NULL )	// 아직 할당 안됐으면 할당하고.
+		if( m_pTail == NULL )	// If not yet allocated, allocate it.
 		{
 			m_pTail = (CTailEffectBelt*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, "etc_Tail2.bmp", 2, 0.35f );
 		}
@@ -1048,13 +1048,13 @@ void CSfxItemRangeAtk1::Process()
 		if( m_pTail )
 			m_pTail->CreateTail( vPos1, vPos2 );
 		
-		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// 대상과의 거리
-		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// 폭발 거리까지 다가가면 충돌.
+		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
+		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
 			if( m_dwSndHit != NULL_ID )
-				PLAYSND( m_dwSndHit, &GetPos() );		// 사운드 플레이.
+				PLAYSND( m_dwSndHit, &GetPos() );		// Play sound.
 			DamageToTarget();
-			// 폭발 오브젝트 생성.
+			// Create explosion object.
 			if( m_dwSfxHit != NULL_ID )
 			{
 				CSfx *pSfx = CreateSfx( D3DDEVICE, m_dwSfxHit, GetPos(), m_idSrc, m_vPosDest, m_idDest, 0 );
@@ -1063,12 +1063,12 @@ void CSfxItemRangeAtk1::Process()
 					pSfx->SetAngle( m_pSfxObj->m_vRotate.y );
 				}
 			}
-			Delete();	// this는 삭제.
+			Delete();	// Delete this.
 		}
 	}
 	m_nFrame ++;
 
-	if( m_nFrame >= SEC1 * 10 )		// 너무오래 쫒아가지 않게 10초지나면 소멸
+	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
 		Delete();	
 }
 void CSfxItemRangeAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1077,7 +1077,7 @@ void CSfxItemRangeAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render2( pd3dDevice );
 }
 
-// 요요생성
+// Create yo-yo
 D3DXVECTOR3	CSfxItemYoyoAtk::SplineSlerp( D3DXVECTOR3 *v1, D3DXVECTOR3 *v2, D3DXVECTOR3 *v3, D3DXVECTOR3 *v4, float fSlerp )
 {
 	D3DXVECTOR3		vResult;
@@ -1123,14 +1123,14 @@ CSfxItemYoyoAtk::~CSfxItemYoyoAtk()
 
 void CSfxItemYoyoAtk::MakePath(int nType)
 {
-	// 길이 5미터
+	// Length 5 meters
 	m_fMaxLength = 50.0f;
 	
 	CMover* pObj = (CMover*)prj.GetCtrl( m_idSrc );	
 
 	if( !IsValidObj(pObj) )
 	{
-		Delete();	// this는 삭제.
+		Delete();	// Delete this.
 		return;
 	}
 
@@ -1138,10 +1138,10 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	
 	fLength = D3DXVec3LengthSq( &D3DXVECTOR3(m_vPosDest - GetPos()) );
 
-	if( fLength > 7.0f * 7.0f )  // 7미터 이상 못 날라감
+	if( fLength > 7.0f * 7.0f )  // Cannot fly 7 meters or more
 		fLength = 49.0f;
 
-	if( fLength < 3.0f * 3.0f )  // 3미터보다 작으면 2미터
+	if( fLength < 3.0f * 3.0f )  // If less than 3 meters, make it 2 meters
 		fLength = 12.0f;
 
 	fLength /= 5.0f;
@@ -1154,7 +1154,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	m_v3SrcPos = GetPos();
 	D3DXVECTOR3 vLocal;
 	
-	// 5미터 앞 위치구함
+	// Get the position 5 meters ahead
 	AngleToVectorXZ( &vLocal, 0, fLength );
 	aNewPos[0] = vLocal;
 	aNewPos[0].y -= 0.2f;
@@ -1167,11 +1167,11 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	aNewPos[2] = vLocal;
 	aNewPos[2].y -= 0.1f;
 
-	// 끝점
+	// End point
 	AngleToVectorXZ( &vLocal, 0, fLength+1.2f );
 	aNewPos[3] = vLocal;
 
-	// 뒤돌아가기
+	// Turn back
 	AngleToVectorXZ( &vLocal, 0, fLength+1.0f );
 	aNewPos[4] = vLocal;
 	aNewPos[4].y += 0.1f;
@@ -1191,7 +1191,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	m_nMaxSpline = 0;
 	for( int i = 0; i < nMaxVertex-1; i ++ )
 	{
-		// i ~ i+1사이를 보간한다.  
+		// Interpolate between i and i+1.
 		a = i - 1;		if( a < 0 )	a = 0;
 		b = i;
 		c = i+1;
@@ -1225,7 +1225,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	D3DXMatrixRotationQuaternion( &mRot, &qRot );
 	///////////////////////////////////////////////////////////////////////////////////////////////
 				
-	// 스플라인 보간된 점들 월드 변환
+	// World transform of the spline-interpolated points
 	D3DXVECTOR3 vPosPos    = m_v3SrcPos;
 	D3DXMATRIX mScal;
 	D3DXMatrixScaling( &mScal, 1.0f, 1.0f, 1.0f );
@@ -1244,7 +1244,7 @@ void CSfxItemYoyoAtk::Process()
 
 	if( !IsValidObj(pObjSrc) )
 	{
-		Delete();	// this는 삭제.
+		Delete();	// Delete this.
 		return;
 	}
 	
@@ -1261,7 +1261,7 @@ void CSfxItemYoyoAtk::Process()
 			return;
 		}
 
-		// 날아가는 단계
+		// Flying phase
 		if( m_nStep == 0 )
 		{
 			D3DXVECTOR3 vPos   = GetPos();
@@ -1279,7 +1279,7 @@ void CSfxItemYoyoAtk::Process()
 			}
 		}
 		else
-		// 회전하는 단계
+		// Rotating phase
 		if( m_nStep == 1 )
 		{
 			D3DXVECTOR3 vPosPos    = m_aSpline[m_nCount];
@@ -1295,7 +1295,7 @@ void CSfxItemYoyoAtk::Process()
 			}
 		}
 		else
-		// 되돌아 오는 단계
+		// Returning phase
 		if( m_nStep == 2 )
 		{
 			D3DXVECTOR3 v3SrcPos;
@@ -1304,8 +1304,8 @@ void CSfxItemYoyoAtk::Process()
 			
 			D3DXVECTOR3 vPos   = GetPos();
 			D3DXVECTOR3 vDelta = v3SrcPos - vPos;
-			D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
-			vPos += vDelta * 0.4f;			// 그 벡터로 속도를 결정해서 좌표 이동.
+			D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
+			vPos += vDelta * 0.4f;			// determine the speed from that vector and move the coordinates.
 			m_pSfxObj->m_vPos = vPos;
 			SetPos( vPos );
 
@@ -1313,9 +1313,9 @@ void CSfxItemYoyoAtk::Process()
 			if( fLen <= 0.1f )
 			{
 				if( m_dwSndHit != NULL_ID )
-					PLAYSND( m_dwSndHit, &GetPos() );		// 사운드 플레이.
+					PLAYSND( m_dwSndHit, &GetPos() );		// Play sound.
 
-				// 폭발 오브젝트 생성.
+				// Create explosion object.
 				if( m_dwSfxHit != NULL_ID )
 				{
 					CSfx *pSfx = CreateSfx( D3DDEVICE, m_dwSfxHit, GetPos(), m_idSrc, m_vPosDest, m_idDest, 0 );
@@ -1324,16 +1324,16 @@ void CSfxItemYoyoAtk::Process()
 						pSfx->SetAngle( m_pSfxObj->m_vRotate.y );
 					}
 				}
-				Delete();	// this는 삭제.
+				Delete();	// Delete this.
 				return;
 			}
 		}
 
-		if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+		if( m_pSfxObj->Process() )		// Animation loops.
 		{
 			m_pSfxObj->m_nCurFrame = 0;
 		}
-		if( m_pTail == NULL )	// 아직 할당 안됐으면 할당하고.
+		if( m_pTail == NULL )	// If not yet allocated, allocate it.
 		{
 			if( m_pSfxObj->m_pSfxBase->Part(0) )
 				m_pTail = (CTailEffectModel*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, m_pSfxObj->m_pSfxBase->Part(0)->m_strTex, 100, 30.0f );
@@ -1348,7 +1348,7 @@ void CSfxItemYoyoAtk::Process()
 	}
 	m_nFrame ++;
 
-	if( m_nFrame >= SEC1 * 5 )		// 너무오래 쫒아가지 않게 5초지나면 소멸
+	if( m_nFrame >= SEC1 * 5 )		// Disappear after 5 seconds so it does not chase too long
 		Delete();	
 }
 
@@ -1360,7 +1360,7 @@ void CSfxItemYoyoAtk::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 
-// 엉터리 화살 생성한다. 하나는 진짜~
+// Create fake arrows. One is real~
 CSfxItemRangeAtk_JunkBow::CSfxItemRangeAtk_JunkBow() : CSfxShoot()
 {
 	m_pTail[0]			 = NULL;
@@ -1380,33 +1380,33 @@ CSfxItemRangeAtk_JunkBow::~CSfxItemRangeAtk_JunkBow()
 
 void CSfxItemRangeAtk_JunkBow::Process()
 {
-	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// 유도탄 형이기때문에 타겟은 항상 읽어봐야 한다.
+	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// Since it is a homing type, the target must always be checked.
 	if( IsValidObj(pObjDest) )
 	{
 		m_vPosDest = pObjDest->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 );
 	} else
 	{
-		// 날아가다 타겟이 없어졌으면 마지막좌표로 날아가서 터지게.
-		Delete();	// this는 삭제.
+		// If the target disappears while flying, fly to the last coordinates and explode.
+		Delete();	// Delete this.
 		int a = 0;
 	}
 	
 	if( m_bHit == FALSE ) 
 	{
-		if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+		if( m_pSfxObj->Process() )		// Animation loops.
 		{
 			m_pSfxObj->m_nCurFrame = 0;
 		}
 		D3DXVECTOR3 vPos = GetPos();
 		D3DXVECTOR3 vDelta = m_vPosDest - vPos;
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
-		vPos += vDelta * 0.7f;			// 그 벡터로 속도를 결정해서 좌표 이동.
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
+		vPos += vDelta * 0.7f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
 		
 		//if( m_bDir )
 		{
-			// 마법객체 방향벡터로 모델 방향 돌리기~~~
+			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
@@ -1431,10 +1431,10 @@ void CSfxItemRangeAtk_JunkBow::Process()
 		{
 			if( m_pTail[i] )
 			{
-				if( m_pTail[i]->GetType() != 2 )	// 생성되었던 꼬리고 일반보드용이 아니면 
-					m_pTail[i]->ChangeTexture( D3DDEVICE, "etc_Tail2.bmp", 2 );	// 일반보드용으로 텍스쳐 교체.
+				if( m_pTail[i]->GetType() != 2 )	// If it is a tail that was created and is not for the normal board
+					m_pTail[i]->ChangeTexture( D3DDEVICE, "etc_Tail2.bmp", 2 );	// replace the texture with the one for the normal board.
 			}
-			if( m_pTail[i] == NULL )	// 아직 할당 안됐으면 할당하고.
+			if( m_pTail[i] == NULL )	// If not yet allocated, allocate it.
 			{
 				m_pTail[i] = (CTailEffectBelt*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, "etc_Tail2.bmp", 2, 0.35f );
 			}
@@ -1473,13 +1473,13 @@ void CSfxItemRangeAtk_JunkBow::Process()
 			vPos2.y += 0.5f;
 		}
 		
-		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// 대상과의 거리
-		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// 폭발 거리까지 다가가면 충돌.
+		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
+		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
 			if( m_dwSndHit != NULL_ID )
-				PLAYSND( m_dwSndHit, &GetPos() );		// 사운드 플레이.
+				PLAYSND( m_dwSndHit, &GetPos() );		// Play sound.
 			DamageToTarget();
-			// 폭발 오브젝트 생성.
+			// Create explosion object.
 			if( m_dwSfxHit != NULL_ID )
 			{
 				CSfx *pSfx = CreateSfx( D3DDEVICE, m_dwSfxHit, GetPos(), m_idSrc, m_vPosDest, m_idDest, 0 );
@@ -1488,40 +1488,40 @@ void CSfxItemRangeAtk_JunkBow::Process()
 					pSfx->SetAngle( m_pSfxObj->m_vRotate.y );
 				}
 			}
-			Delete();	// this는 삭제.
+			Delete();	// Delete this.
 		}
 	}
 	m_nFrame ++;
 
-	if( m_nFrame >= SEC1 * 10 )		// 너무오래 쫒아가지 않게 10초지나면 소멸
+	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
 		Delete();	
 }
 void CSfxItemRangeAtk_JunkBow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
 
-	// 좌표 백업
+	// Back up coordinates
 	D3DXVECTOR3 vPosBackup = m_pSfxObj->m_vPos;
-	// 진짜 화살
+	// Real arrow
 	m_pSfxObj->Render2( pd3dDevice );
 	
-	// 가짜 1
+	// Fake 1
 	m_pSfxObj->m_vPos.y += 0.5f;
 	m_pSfxObj->Render2( pd3dDevice );
 
-	// 가짜 2
+	// Fake 2
 	m_pSfxObj->m_vPos = vPosBackup;
 	m_pSfxObj->m_vPos.y -= 0.5f;
 	m_pSfxObj->Render2( pd3dDevice );
 
 
-	// 좌표복구
+	// Restore coordinates
 	m_pSfxObj->m_vPos = vPosBackup;
 	
 }
 
 
-// 아래로 떨어지는 화살 이펙트
+// Arrow effect falling downward
 CSfxItemRangeAtk1_Allow::CSfxItemRangeAtk1_Allow() : CSfxShoot()
 {
 	m_nFrame = 0;
@@ -1534,21 +1534,21 @@ CSfxItemRangeAtk1_Allow::~CSfxItemRangeAtk1_Allow()
 
 void CSfxItemRangeAtk1_Allow::Process()
 {
-	if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+	if( m_pSfxObj->Process() )		// Animation loops.
 	{
 		m_pSfxObj->m_nCurFrame = 0;
 	}
 
 	D3DXVECTOR3 vPos = GetPos();
 	D3DXVECTOR3 vDelta = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
-	D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
+	D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
 
-	vPos += vDelta * m_fSpeed;			// 그 벡터로 속도를 결정해서 좌표 이동.
+	vPos += vDelta * m_fSpeed;			// determine the speed from that vector and move the coordinates.
 
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
 
-	// 땅 높이보다 낮으면 안됨
+	// Must not go below ground height
 	if( vPos.y < fHeight )
 	{
 		m_nFrame++;
@@ -1570,7 +1570,7 @@ void CSfxItemRangeAtk1_Allow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 #define MAX_ALLOW		50
 
-// CSfxItemRangeAtk1_Allow생성 관리 - 실제 사용되어지는 부분
+// CSfxItemRangeAtk1_Allow creation management - the part actually used
 CSfxItemRangeAtk1_AllowRain::CSfxItemRangeAtk1_AllowRain() : CSfxShoot()
 {
 	m_nFrame = 0;
@@ -1588,7 +1588,7 @@ void CSfxItemRangeAtk1_AllowRain::Process()
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
 	
-	// 10미터위에서 떨어뜨림
+	// Dropped from 10 meters above
 	vPos.y = fHeight + xRandomF(2.0f) + 9.0f;
 
 	m_nFrame++;
@@ -1629,21 +1629,21 @@ CSfxItemRangeAtk1_Stone::~CSfxItemRangeAtk1_Stone()
 
 void CSfxItemRangeAtk1_Stone::Process()
 {
-	if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+	if( m_pSfxObj->Process() )		// Animation loops.
 	{
 		m_pSfxObj->m_nCurFrame = 0;
 	}
 	
 	D3DXVECTOR3 vPos = GetPos();
 	D3DXVECTOR3 vDelta = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
-	D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
+	D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
 	
-	vPos += vDelta * m_fSpeed;			// 그 벡터로 속도를 결정해서 좌표 이동.
+	vPos += vDelta * m_fSpeed;			// determine the speed from that vector and move the coordinates.
 	
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
 	
-	// 땅 높이보다 낮으면 안됨
+	// Must not go below ground height
 	if( vPos.y < fHeight+2.5f )
 	{
 		m_nFrame++;
@@ -1669,7 +1669,7 @@ void CSfxItemRangeAtk1_Stone::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 #define MAX_STONE		50
 
-// CSfxItemRangeAtk1_Allow생성 관리 - 실제 사용되어지는 부분
+// CSfxItemRangeAtk1_Allow creation management - the part actually used
 CSfxItemRangeAtk1_StoneRain::CSfxItemRangeAtk1_StoneRain() : CSfxShoot()
 {
 	m_nFrame = 0;
@@ -1687,7 +1687,7 @@ void CSfxItemRangeAtk1_StoneRain::Process()
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
 	
-	// 10미터위에서 떨어뜨림
+	// Dropped from 10 meters above
 	vPos.y = fHeight + xRandomF(2.0f) + 40.0f;
 	
 	m_nFrame++;
@@ -1716,7 +1716,7 @@ void CSfxItemRangeAtk1_StoneRain::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 //
-// 일직선으로 뻗어나가는 형태의 장거리 공격
+// Long-range attack that extends in a straight line
 //
 CSfxAtkStraight::CSfxAtkStraight()
 {
@@ -1726,15 +1726,15 @@ CSfxAtkStraight::~CSfxAtkStraight()
 {
 }
 
-// 발사체의 이동증가량을 선계산함. 
+// Pre-calculate the projectile's movement increment.
 void CSfxAtkStraight::ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD dwExplosion )
 {
-	m_pSfxObj->m_vPos = GetPos();		// sfx모델의 위치를 세팅.
+	m_pSfxObj->m_vPos = GetPos();		// Set the position of the sfx model.
 	m_dwExplosion = dwExplosion;
 
-	AngleToVector( &m_vDelta, fAngXZ, fAngH, fSpeed );		// 이동량 vDelta를 구함.
+	AngleToVector( &m_vDelta, fAngXZ, fAngH, fSpeed );		// Get the movement amount vDelta.
 
-	// 마법객체 방향벡터로 모델 방향 돌리기~~~
+	// Rotate the model direction using the magic object's direction vector~~~
 	D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 	D3DXVECTOR3 vDestNor  = m_vDelta;//m_vPosDest - GetPos();
 	D3DXVECTOR3 vAxis;
@@ -1757,13 +1757,13 @@ void CSfxAtkStraight::ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD d
 				  
 void CSfxAtkStraight::Process()
 {
-	if( m_pSfxObj->Process() )			// SFX 애니메이션을 처리하고
-		m_pSfxObj->m_nCurFrame = 0;		// 목표점에 맞을때까지 루프시키기 위해 다시 0프레임으로 돌려놓는다.
+	if( m_pSfxObj->Process() )			// process the SFX animation, and
+		m_pSfxObj->m_nCurFrame = 0;		// reset to frame 0 to loop until it hits the target point.
 	
-	m_pSfxObj->m_vPos += m_vDelta;		// 좌표 이동.
-	SetPos( m_pSfxObj->m_vPos );		// this도 좌표 같이 이동.
+	m_pSfxObj->m_vPos += m_vDelta;		// Move coordinates.
+	SetPos( m_pSfxObj->m_vPos );		// this also moves its coordinates along with it.
 	
-//sun: 메테오니커 파이어 발사!!!
+//sun: Fire Meteonyker!!!
 	#ifdef __CLIENT
 		//D3DXVECTOR3 vDir = v3 - v1;
 		//D3DXVec3Normalize( &vDir, &vDir );
@@ -1786,10 +1786,10 @@ void CSfxAtkStraight::Process()
 		}
 	#endif
 
-	if( IsRangeObj( m_vPosDest, 0 ) )							// 목표좌표에 다다르면
+	if( IsRangeObj( m_vPosDest, 0 ) )							// When it reaches the target coordinates
 	{
-		CreateSfx( D3DDEVICE, m_dwExplosion, m_vPosDest );		// 폭발 이펙트
-		Delete();												// 난 삭제.
+		CreateSfx( D3DDEVICE, m_dwExplosion, m_vPosDest );		// Explosion effect
+		Delete();												// I delete myself.
 		return;
 	}
 
@@ -1807,7 +1807,7 @@ void CSfxAtkStraight::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -1821,7 +1821,7 @@ void CSfxAtkStraight::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 CSfxItemWandAtk2::CSfxItemWandAtk2()
 {
-	m_SfxObj2.SetSfx("sfx_HitWand01"); // 맞는 순간의 SFX를 따로 로딩한다.
+	m_SfxObj2.SetSfx("sfx_HitWand01"); // Load the SFX for the moment of impact separately.
 	m_bHit=FALSE;
 }
 CSfxItemWandAtk2::~CSfxItemWandAtk2()
@@ -1861,7 +1861,7 @@ void CSfxItemWandAtk2::Process()
 	}
 	else {
 		if(m_SfxObj2.m_nCurFrame==0) {
-			// 여기다가 맞는순간처리
+			// Handle the moment of impact here
 			DamageToTarget();
 		}
 		if(m_SfxObj2.Process()) {
@@ -1885,7 +1885,7 @@ void CSfxItemWandAtk2::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 CSfxItemWandAtk3::CSfxItemWandAtk3()
 {
-	m_SfxObj2.SetSfx("sfx_HitWand01"); // 맞는 순간의 SFX를 따로 로딩한다.
+	m_SfxObj2.SetSfx("sfx_HitWand01"); // Load the SFX for the moment of impact separately.
 	m_bHit=FALSE;
 }
 CSfxItemWandAtk3::~CSfxItemWandAtk3()
@@ -1925,7 +1925,7 @@ void CSfxItemWandAtk3::Process()
 	}
 	else {
 		if(m_SfxObj2.m_nCurFrame==0) {
-			// 여기다가 맞는순간처리
+			// Handle the moment of impact here
 			DamageToTarget();
 		}
 		if(m_SfxObj2.Process()) {
@@ -1949,7 +1949,7 @@ void CSfxItemWandAtk3::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 CSfxItemWandAtk4::CSfxItemWandAtk4()
 {
-	m_SfxObj2.SetSfx("sfx_HitWand01"); // 맞는 순간의 SFX를 따로 로딩한다.
+	m_SfxObj2.SetSfx("sfx_HitWand01"); // Load the SFX for the moment of impact separately.
 	m_bHit=FALSE;
 }
 CSfxItemWandAtk4::~CSfxItemWandAtk4()
@@ -1989,7 +1989,7 @@ void CSfxItemWandAtk4::Process()
 	}
 	else {
 		if(m_SfxObj2.m_nCurFrame==0) {
-			// 여기다가 맞는순간처리
+			// Handle the moment of impact here
 			DamageToTarget();
 		}
 		if(m_SfxObj2.Process()) {
@@ -2019,9 +2019,9 @@ void CSfxItemWandAtk4::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// 스킬 효과들
+// Skill effects
 
-// 방랑자 기본 스킬 1
+// Vagrant basic skill 1
 CSfxSkillVagOverCutter::CSfxSkillVagOverCutter()
 {
 }
@@ -2037,7 +2037,7 @@ void CSfxSkillVagOverCutter::Process()
 		if( pObjDst && pObjSrc ) 
 		{
 			SetPos( pObjDst->GetPos() + D3DXVECTOR3( .0f, 1.0f, .0f) );
-			SetAngle( 180.0f - pObjSrc->GetAngle() ); // 시전자의 방향과 일치시킨다.
+			SetAngle( 180.0f - pObjSrc->GetAngle() ); // Match the caster's direction.
 		}
 		if( m_pSfxObj->Process() )
 			Delete();
@@ -2050,7 +2050,7 @@ void CSfxSkillVagOverCutter::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
 }
-// 방랑자 기본 스킬 2
+// Vagrant basic skill 2
 CSfxSkillVagCleanHit::CSfxSkillVagCleanHit()
 {
 }
@@ -2062,10 +2062,10 @@ void CSfxSkillVagCleanHit::Process()
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	if( IsValidObj(pObjSrc) ) 
 	{
-		SetPos( m_vPosDest );		// 목표지점에 항상 발생되어 있음.
-		SetAngle( 180.0f - pObjSrc->GetAngle() ); // 시전자의 방향과 일치시킨다.
+		SetPos( m_vPosDest );		// Always spawned at the target point.
+		SetAngle( 180.0f - pObjSrc->GetAngle() ); // Match the caster's direction.
 	}
-	if( m_pSfxObj->Process() )		// 애니메이션이 끝나면 끝.
+	if( m_pSfxObj->Process() )		// It ends when the animation ends.
 		Delete();
 
 	m_nFrame++;
@@ -2080,7 +2080,7 @@ void CSfxSkillVagCleanHit::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 고정좌표 기준 sfx
+// sfx based on fixed coordinates
 CSfxFixed::CSfxFixed()
 {
 }
@@ -2092,21 +2092,21 @@ void CSfxFixed::Process()
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	if( IsValidObj(pObjSrc) ) 
 	{
-		SetPos( m_vPosDest );		// 목표지점에 항상 발생되어 있음.
+		SetPos( m_vPosDest );		// Always spawned at the target point.
 	}
-	if( m_nSec == 0 )	// 0은 1회 플레이후 종료.
+	if( m_nSec == 0 )	// 0 means end after playing once.
 	{
-		if( m_pSfxObj->Process() )		// return true는 애니메이션 끝.
+		if( m_pSfxObj->Process() )		// return true means the animation has ended.
 			Delete();
 	}
 	else
 	{
-		// 반복 애니메이션
+		// Repeating animation
 		if( m_pSfxObj->Process() )		
 			m_pSfxObj->m_nCurFrame = 0;
-		if( m_nSec != -1 )		// 무한반복(-1)이 아니면
+		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
-			if( m_nFrame > ( m_nSec * 60 ) )	// 시간 체크를 한다.
+			if( m_nFrame > ( m_nSec * 60 ) )	// check the time.
 				Delete();
 		}
 	}
@@ -2122,7 +2122,7 @@ void CSfxFixed::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 방랑자 기본 스킬 3
+// Vagrant basic skill 3
 CSfxSkillVagBrandish::CSfxSkillVagBrandish()
 {
 }
@@ -2151,7 +2151,7 @@ void CSfxSkillVagBrandish::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 머셔너리 기본 스킬 1
+// Mercenary basic skill 1
 CSfxSkillMerKeenWheel::CSfxSkillMerKeenWheel()
 {
 }
@@ -2173,7 +2173,7 @@ void CSfxSkillMerKeenWheel::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
 }
-// 머셔너리 기본 스킬 2
+// Mercenary basic skill 2
 CSfxSkillMerSplmash::CSfxSkillMerSplmash()
 {
 	m_SfxObj2.SetSfx(XI_INDEX( 215, XI_SKILL_MER_ONE_SPLMASH02));
@@ -2214,7 +2214,7 @@ void CSfxSkillMerSplmash::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_SfxObj2.Render( pd3dDevice );
 	}
 }
-// 머셔너리 기본 스킬 3
+// Mercenary basic skill 3
 CSfxSkillMerBlindSide::CSfxSkillMerBlindSide()
 {
 }
@@ -2237,7 +2237,7 @@ void CSfxSkillMerBlindSide::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 어시 너클스킬
+// Assist knuckle skill
 CSfxSkillAssBurstcrack::CSfxSkillAssBurstcrack()
 {
 }
@@ -2400,7 +2400,7 @@ void CSfxNpcDirSteam::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 매지션 불 주문 외기
+// Magician fire spell chanting
 CSfxSkillMagFireCasting::CSfxSkillMagFireCasting()
 {
 }
@@ -2426,7 +2426,7 @@ void CSfxSkillMagFireCasting::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pSfxObj->Render( pd3dDevice );
 	}
 }
-// 매지션 바람 주문 외기
+// Magician wind spell chanting
 CSfxSkillMagWindCasting::CSfxSkillMagWindCasting()
 {
 }
@@ -2449,10 +2449,10 @@ void CSfxSkillMagWindCasting::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice );
 }
 
-// 매지션 기본 스킬 1
+// Magician basic skill 1
 CSfxSkillMagStrongWind::CSfxSkillMagStrongWind()
 {
-	m_SfxObj2.SetSfx(XI_INDEX( 1736, XI_SKILL_MAG_WIND_STRONGWIND01_01));		// 맞았을때 효과.
+	m_SfxObj2.SetSfx(XI_INDEX( 1736, XI_SKILL_MAG_WIND_STRONGWIND01_01));		// Effect when hit.
 	m_bHit = FALSE;
 	m_fAngle = 0;
 }
@@ -2493,7 +2493,7 @@ void CSfxSkillMagStrongWind::Process()
 			PLAYSND( SND_PC_SKILLM_STRONGWIND2, &GetPos() );     
 			m_bHit = TRUE;
 		} else
-			m_fAngle = fAngle;	// else에다 넣은이유는 너무 가까이 붙었을때의 각도는 오차가 있을수 있기때문에..
+			m_fAngle = fAngle;	// The reason for putting it in the else is that the angle may be inaccurate when too close..
 	}
 	else {
 		if(m_SfxObj2.m_nCurFrame==0)
@@ -2501,9 +2501,9 @@ void CSfxSkillMagStrongWind::Process()
 			float fDmgPower = 0;
 			SkillProp *pSkillProp = prj.GetSkillProp( m_dwSkill );
 			if( pSkillProp && pSkillProp->dwDmgShift != NULL_ID )
-				fDmgPower = (int)pSkillProp->dwDmgShift * 0.2f;		// 적당한값으로 변환해서 사용.
+				fDmgPower = (int)pSkillProp->dwDmgShift * 0.2f;		// Convert to an appropriate value and use it.
 			int fAngle = (int)( m_fAngle );
-			if( IsValidObj(pObjDest) )	// 보스몹은 밀리지 않음.
+			if( IsValidObj(pObjDest) )	// Boss mobs are not pushed back.
 			{
 				if( pObjDest->GetProp()->dwClass == RANK_SUPER || pObjDest->GetProp()->dwClass == RANK_MIDBOSS )
 				{
@@ -2512,10 +2512,10 @@ void CSfxSkillMagStrongWind::Process()
 			}
 			
 			DamageToTarget( 0, (float)( fAngle ), fDmgPower );
-			// 타겟에 맞은순간 맞은 각도로 외부힘 0.x를 가함.
+			// At the moment of hitting the target, apply an external force of 0.x at the angle of impact.
 			if( IsValidObj(pObjDest) )
 			{
-				// 데미지플라이 중엔 
+				// During damage fly
 					if( (pObjDest->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) == 0 )
 						AngleToVectorXZ( &pObjDest->m_pActMover->m_vDeltaE, m_fAngle, fDmgPower );	
 			}
@@ -2539,7 +2539,7 @@ void CSfxSkillMagStrongWind::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_SfxObj2.Render( pd3dDevice );
 	}
 }
-// 매지션 기본 스킬 2
+// Magician basic skill 2
 CSfxSkillMagSwordWind::CSfxSkillMagSwordWind()
 {
 	m_SfxObj2.SetSfx(XI_INDEX( 1737, XI_SKILL_MAG_WIND_SWORDWIND01_01));
@@ -2609,7 +2609,7 @@ void CSfxSkillMagSwordWind::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_SfxObj2.Render( pd3dDevice );
 	}
 }
-// 매지션 기본 스킬 3
+// Magician basic skill 3
 CSfxSkillMagFireBoomerang::CSfxSkillMagFireBoomerang()
 {
 	m_SfxObj2.SetSfx( XI_INDEX( 1738, XI_SKILL_MAG_FIRE_BOOMERANG01_01 ) );
@@ -2692,7 +2692,7 @@ void CSfxSkillMagFireBoomerang::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_SfxObj2.Render( pd3dDevice );
 	}
 }
-// 매지션 기본 스킬 4
+// Magician basic skill 4
 CSfxSkillMagFireBomb::CSfxSkillMagFireBomb()
 {
 }
@@ -2714,10 +2714,10 @@ void CSfxSkillMagFireBomb::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
 }
-// 매지션 기본 스킬 5
+// Magician basic skill 5
 CSfxSkillMagHotAir::CSfxSkillMagHotAir()
 {
-	m_SfxObj2.SetSfx(XI_INDEX( 1739, XI_SKILL_MAG_FIRE_HOTAIR01_01 ));		// 타겟측에서 펑 터지며 회전하는 효과
+	m_SfxObj2.SetSfx(XI_INDEX( 1739, XI_SKILL_MAG_FIRE_HOTAIR01_01 ));		// Effect that pops and rotates on the target side
 	m_nDmgCnt = 0;
 }
 CSfxSkillMagHotAir::~CSfxSkillMagHotAir()
@@ -2732,7 +2732,7 @@ void CSfxSkillMagHotAir::Process()
 		return;
 	}
 	{
-		m_pSfxObj->m_vPos = pObjSrc->GetPos();		// 발사측에서 타겟측으로 나타나는 효과
+		m_pSfxObj->m_vPos = pObjSrc->GetPos();		// Effect that appears from the shooter side toward the target side
 		m_pSfxObj->m_vRotate = D3DXVECTOR3(.0f,-pObjSrc->GetAngle(),.0f);
 	}
 	BOOL res1 = m_pSfxObj->Process();
@@ -2743,7 +2743,7 @@ void CSfxSkillMagHotAir::Process()
 		return;
 	}
 #ifdef __CLIENT
-//sun, 11, 확율스킬 효과수정 world,neuz
+//sun, 11, Probability skill effect fix world,neuz
 	else
 	{
 		DWORD dwTmpID =  pObjDest->GetRemoveSfxObj(XI_INDEX( 265, XI_SKILL_MAG_FIRE_HOTAIR01 ) );
@@ -2758,13 +2758,13 @@ void CSfxSkillMagHotAir::Process()
 	m_SfxObj2.m_vPos = pObjDest->GetPos();
 
 	SkillProp *pSkillProp = prj.GetSkillProp( m_dwSkill );
-	if( pSkillProp == NULL )		// 실패하면 걍리턴.
+	if( pSkillProp == NULL )		// If it fails, just return.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "스킬(%d)의 프로퍼티가 없다." ), m_dwSkill );
 		Delete();
 		return;
 	}
-	AddSkillProp *pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, m_nMagicPower );	// MagicPower가 레벨 
+	AddSkillProp *pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, m_nMagicPower );	// MagicPower is the level
 	if( pAddSkillProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "스킬(%d)의 애드 프로퍼티가 없다." ), m_dwSkill );
@@ -2774,10 +2774,10 @@ void CSfxSkillMagHotAir::Process()
 	
 	BOOL bHitFrame = FALSE;
 	int	nPainFrame = (int)((pAddSkillProp->dwPainTime / 1000.0f) * SEC1);
-	if( (m_nFrame % nPainFrame) == 0 )	// nPainFrame 마다 한번씩 데미지 줌.
+	if( (m_nFrame % nPainFrame) == 0 )	// Deal damage once every nPainFrame.
 	{
-		int	nMaxDmgCnt = (pAddSkillProp->dwSkillTime / pAddSkillProp->dwPainTime) + 1;		// 몇번 데미지를 먹냐.
-		// 康	2006/11/9	// 첫번째만 전송, 이 후 지속 피해 처리
+		int	nMaxDmgCnt = (pAddSkillProp->dwSkillTime / pAddSkillProp->dwPainTime) + 1;		// How many times damage is taken.
+		// Kang	2006/11/9	// Send only the first one, then handle persistent damage afterwards
 //		DamageToTarget( m_nDmgCnt++, 0, 0, nMaxDmgCnt );
 		if( m_nDmgCnt++ == 0 )
 			DamageToTarget( m_nDmgCnt, 0, 0, nMaxDmgCnt );
@@ -2788,7 +2788,7 @@ void CSfxSkillMagHotAir::Process()
 	BOOL res2 = m_SfxObj2.Process();
 	if( res2 )
 		m_SfxObj2.m_nCurFrame = 0;
-	int nFrameMax = (int)((pAddSkillProp->dwSkillTime / 1000.0f) * SEC1);	// 최대 지속시간(프레임단위).
+	int nFrameMax = (int)((pAddSkillProp->dwSkillTime / 1000.0f) * SEC1);	// Maximum duration (in frames).
 	if( m_nFrame >= nFrameMax )
 	{
 		Delete();
@@ -2810,7 +2810,7 @@ void CSfxDuelParty::Process()
 {
 	CSfx::Process();
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -2820,7 +2820,7 @@ void CSfxDuelParty::Process()
 	{
 	case ENEMY_PVP_PARTY:
 		{
-			// process중 src무버의 극단듀얼이 끝났으면 삭제.
+			// If the src mover's troupe duel ended during process, delete.
 			if( pMover->m_nDuel != 2 || ( pMover->m_nDuel == 2 && ( pMover->m_nDuelState == 300 || pMover->m_nDuelState == 0 ) ) )		
 			{
 				DeleteSfx( pMover );
@@ -2829,7 +2829,7 @@ void CSfxDuelParty::Process()
 		}
 	case ENEMY_WAR:
 		{
-			if( pMover->m_idWar == 0 )		// process중 src무버의 전쟁이 끝났으면 해제.
+			if( pMover->m_idWar == 0 )		// If the src mover's war ended during process, release.
 			{
 				DeleteSfx( pMover );
 			}
@@ -2863,7 +2863,7 @@ void CSfxDuelParty::DeleteSfx( CMover* pEnemy )
 void	CSfxDuelParty::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 		return;
 			
 	if( pMover->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) || pMover->IsMode( TRANSPARENT_MODE ) )
@@ -2888,7 +2888,7 @@ void CSfxSetItem::Process()
 {
 	CSfx::Process();
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -2906,7 +2906,7 @@ void CSfxSetItem::Process()
 void	CSfxSetItem::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 		return;
 	
 	if( ((pMover->IsMode( TRANSPARENT_MODE ) ) == 0) )
@@ -2919,7 +2919,7 @@ void CSfxCollect::Process()
 	m_nFrame++;
 
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -2934,14 +2934,14 @@ void CSfxCollect::Process()
 		m_pSfxObj->m_nCurFrame = 0;
 
 
-	if( m_pSfxObj->m_nCurFrame >= 145 ) // 구간 반복.
-		m_pSfxObj->m_nCurFrame = 30; // 목표점에 맞을때까지 루프시키기 위해 다시 0프레임으로 돌려놓는다.
+	if( m_pSfxObj->m_nCurFrame >= 145 ) // Section repeat.
+		m_pSfxObj->m_nCurFrame = 30; // reset to frame 0 to loop until it hits the target point.
 	
-	// 플레이어의 상태가 채집이 끝났으면 
+	// If the player's state is that gathering has ended
 	if( pMover->m_pActMover->GetActionState() != OBJSTA_COLLECT )
 	{
-		pMover->m_dwFlag &= (~MVRF_COLLECT);		// SFX해제.
-		Delete();		// sfx 삭제.
+		pMover->m_dwFlag &= (~MVRF_COLLECT);		// Release the SFX.
+		Delete();		// Delete sfx.
 	}
 }
 
@@ -2953,7 +2953,7 @@ void CSfxCollect::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -2971,12 +2971,12 @@ void CSfxMushmootCharge::Process()
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	if( pMover->m_dwFlag & MVRF_HITCONT )		// 보스가 레이저를 쏘기 시작하면 삭제함.
+	if( pMover->m_dwFlag & MVRF_HITCONT )		// Delete when the boss starts firing the laser.
 	{
 		Delete();
 		return;
@@ -2984,8 +2984,8 @@ void CSfxMushmootCharge::Process()
 	
 	D3DXVECTOR3 vPos;
 	
-	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, m_nEventPos );			// 마빡 좌표.
-	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// 월드공간으로 변환.
+	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, m_nEventPos );			// Forehead coordinates.
+	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
 	
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
@@ -3002,7 +3002,7 @@ void CSfxMushmootCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -3019,12 +3019,12 @@ void CSfxClockWorksCharge::Process()
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	if( pMover->m_dwFlag & MVRF_HITCONT )		// 보스가 레이저를 쏘기 시작하면 삭제함.
+	if( pMover->m_dwFlag & MVRF_HITCONT )		// Delete when the boss starts firing the laser.
 	{
 		Delete();
 		return;
@@ -3032,8 +3032,8 @@ void CSfxClockWorksCharge::Process()
 	
 	D3DXVECTOR3 vPos;
 
-	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, 2 );			// 마빡 좌표.
-	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// 월드공간으로 변환.
+	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, 2 );			// Forehead coordinates.
+	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
 	
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
@@ -3050,7 +3050,7 @@ void CSfxClockWorksCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -3062,13 +3062,13 @@ void CSfxClockWorksCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 ////////////////////////////////////////////////////////////////
-// 클락워크 보스 왼팔에서 발사할때 나오는 이펙트.
+// Effect that appears when firing from the Clockworks boss's left arm.
 void CSfxClockWorksCannon::Process()
 {
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -3077,15 +3077,15 @@ void CSfxClockWorksCannon::Process()
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 	
-	pModel->GetEventPos( &vPos, 1 );			// 왼손 좌표.
-	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// 월드공간으로 변환.
+	pModel->GetEventPos( &vPos, 1 );			// Left hand coordinates.
+	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
 	
-	D3DXMATRIX mLArm = *(pModel->GetMatrixBone( 9 ));		// 9가 L ForeArm
+	D3DXMATRIX mLArm = *(pModel->GetMatrixBone( 9 ));		// 9 is L ForeArm
 	D3DXMatrixMultiply( &mLArm, pMover->GetMatrixWorldPtr(), &mLArm );
 	D3DXQUATERNION qLArm;
 	D3DXVECTOR3 vYPW;
 	
-	D3DXQuaternionRotationMatrix( &qLArm, &mLArm );			// 왼팔 매트릭스를 쿼터니언으로 바꿈.
+	D3DXQuaternionRotationMatrix( &qLArm, &mLArm );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qLArm, vYPW );
 	vYPW.y += D3DXToRadian( -90.0f );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
@@ -3106,7 +3106,7 @@ void CSfxClockWorksCannon::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -3122,7 +3122,7 @@ void CSfxClockWorksCannon::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 
-// 매지션 Ice Missile
+// Magician Ice Missile
 CSfxSkillMagIceMissile::CSfxSkillMagIceMissile()
 {
 	m_SfxObj2.SetSfx( XI_INDEX( 1740, XI_SKILL_MAG_WATER_ICEMISSILE01_01 ) );
@@ -3156,7 +3156,7 @@ void CSfxSkillMagIceMissile::Process()
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
 		
-	    // 마법객체 방향벡터로 모델 방향 돌리기~~~
+	    // Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
@@ -3206,7 +3206,7 @@ void CSfxSkillMagIceMissile::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 매지션 Lightning Ball
+// Magician Lightning Ball
 CSfxSkillMagLightningBall::CSfxSkillMagLightningBall()
 {
 	m_SfxObj2.SetSfx( XI_INDEX( 1741, XI_SKILL_MAG_ELECTRICITY_LIGHTINGBALL01_01 ) );
@@ -3240,7 +3240,7 @@ void CSfxSkillMagLightningBall::Process()
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
 		
-		// 마법객체 방향벡터로 모델 방향 돌리기~~~
+		// Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
@@ -3289,7 +3289,7 @@ void CSfxSkillMagLightningBall::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 }
 
-// 매지션 Spike Stone
+// Magician Spike Stone
 CSfxSkillMagSpikeStone::CSfxSkillMagSpikeStone()
 {
 	m_SfxObj2.SetSfx( XI_INDEX( 1742, XI_SKILL_MAG_EARTH_SPIKESTONE01_01 ) );
@@ -3323,7 +3323,7 @@ void CSfxSkillMagSpikeStone::Process()
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
 		
-		// 마법객체 방향벡터로 모델 방향 돌리기~~~
+		// Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
@@ -3378,7 +3378,7 @@ void CSfxRotate::Process()
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -3386,7 +3386,7 @@ void CSfxRotate::Process()
 	
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	pModel->GetEventPos( &vPos, 0 );	// 등드리 좌표
+	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 	
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
 
@@ -3396,7 +3396,7 @@ void CSfxRotate::Process()
 	if( m_pSfxObj->Process() )
 		m_pSfxObj->m_nCurFrame = 0;
 	
-	if( m_nSec != -1 )		// 무한반복(-1)이 아니면
+	if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 	{
 		if( m_nFrame > ( m_nSec * 60 ) )
 			Delete();
@@ -3411,7 +3411,7 @@ void CSfxRotate::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -3421,7 +3421,7 @@ void CSfxRotate::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	pModel->GetEventPos( &vPos, 0 );	// 등드리 좌표
+	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 	
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
 	
@@ -3435,7 +3435,7 @@ void CSfxRotate::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 날아가서 맞고 터지는 일반적인 이펙트.
+// General effect that flies, hits and explodes.
 CSfxShoot::CSfxShoot()
 {
 	m_bHit = FALSE;
@@ -3453,7 +3453,7 @@ CSfxShoot::~CSfxShoot()
 	m_dwSfxHit = NULL_ID;
 }
 
-// 맞았을때 이펙트 등록
+// Register effect for when hit
 void CSfxShoot::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
 { 
 }
@@ -3462,7 +3462,7 @@ void CSfxShoot::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale
 }
 
 
-// 방향성 있는 sfx 인가.
+// Is it a directional sfx.
 void CSfxShoot::SetDir( BOOL bDir )
 {
 	m_bDir = bDir;
@@ -3472,7 +3472,7 @@ void CSfxShoot::SetDir( BOOL bDir )
 
 void CSfxShoot::Process()
 {
-	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// 유도탄 형이기때문에 타겟은 항상 읽어봐야 한다.
+	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );	// Since it is a homing type, the target must always be checked.
 	if( IsValidObj(pObjDest) )
 	{
 		m_vPosDest = pObjDest->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 );
@@ -3480,20 +3480,20 @@ void CSfxShoot::Process()
 
 	if( m_bHit == FALSE ) 
 	{
-		if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+		if( m_pSfxObj->Process() )		// Animation loops.
 		{
 			m_pSfxObj->m_nCurFrame = 0;
 		}
 		D3DXVECTOR3 vDelta = m_vPosDest - m_pSfxObj->m_vPos;
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
 		D3DXVECTOR3 vPos = GetPos();
-		vPos += vDelta * 0.2f;			// 그 벡터로 속도를 결정해서 좌표 이동.
+		vPos += vDelta * 0.2f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
 		
 		if( m_bDir )
 		{
-			// 마법객체 방향벡터로 모델 방향 돌리기~~~
+			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
@@ -3513,13 +3513,13 @@ void CSfxShoot::Process()
 			m_pSfxObj->m_vRotate.z = /*m_SfxObj2.m_vRotate.z = */D3DXToDegree(vYPW.z);
 		}
 		
-		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// 대상과의 거리
-		if( D3DXVec3LengthSq( &vDelta ) < 0.2f * 0.2f )		// 폭발 거리까지 다가가면 충돌.
+		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
+		if( D3DXVec3LengthSq( &vDelta ) < 0.2f * 0.2f )		// Collide when it gets within the explosion distance.
 		{
 			if( m_dwSndHit != NULL_ID )
-				PLAYSND( m_dwSndHit, &GetPos() );		// 사운드 플레이.
+				PLAYSND( m_dwSndHit, &GetPos() );		// Play sound.
 			DamageToTarget();
-			// 폭발 오브젝트 생성.
+			// Create explosion object.
 			if( m_dwSfxHit != NULL_ID )
 			{
 				CSfx *pSfx = CreateSfx( D3DDEVICE, m_dwSfxHit, GetPos(), m_idSrc, m_vPosDest, m_idDest, 0 );
@@ -3528,7 +3528,7 @@ void CSfxShoot::Process()
 					pSfx->SetAngle( m_pSfxObj->m_vRotate.y );
 				}
 			}
-			Delete();	// this는 삭제.
+			Delete();	// Delete this.
 		}
 	}
 	m_nFrame ++;
@@ -3540,7 +3540,7 @@ void CSfxShoot::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 
-// 땅바닥에 붙어서 날아가는 이펙트.
+// Effect that flies hugging the ground.
 CSfxShootWave::CSfxShootWave()
 {
 	m_bHit = FALSE;
@@ -3560,21 +3560,21 @@ CSfxShootWave::~CSfxShootWave()
 	memset( m_nTailFrame, 0, sizeof(m_nTailFrame) );
 }
 
-// 맞았을때 이펙트 등록
+// Register effect for when hit
 void CSfxShootWave::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
 { 
-	m_SfxObj2.SetSfx( szFileName );		// 맞고 터질때 이펙트 로딩.
+	m_SfxObj2.SetSfx( szFileName );		// Load the effect for when it hits and explodes.
 
 	m_fHitScale = fScale;
 }
 void CSfxShootWave::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
 { 
-	m_SfxObj2.SetSfx( dwIndex );		// 맞고 터질때 이펙트 로딩.
+	m_SfxObj2.SetSfx( dwIndex );		// Load the effect for when it hits and explodes.
 	
 	m_fHitScale = fScale;
 }
 
-// 방향성 있는 sfx 인가.
+// Is it a directional sfx.
 void CSfxShootWave::SetDir( BOOL bDir )
 {
 	m_bDir = bDir;
@@ -3588,17 +3588,17 @@ void CSfxShootWave::Process()
 	if( IsValidObj(pObjDest) )
 	{
 		m_SfxObj2.m_vPos = pObjDest->GetPos();
-		m_SfxObj2.m_vScale = D3DXVECTOR3( m_fHitScale, m_fHitScale, m_fHitScale );			// 크기는 fHitScale배
+		m_SfxObj2.m_vScale = D3DXVECTOR3( m_fHitScale, m_fHitScale, m_fHitScale );			// Size is fHitScale times
 	} else
 	{
-		// 날아가다 타겟이 없어졌으면 마지막좌표로 날아가서 터지게.
+		// If the target disappears while flying, fly to the last coordinates and explode.
 	}
 
 	if( (m_nFrame & 3) == 0 )
 	{
 		for( int i = MAX_SHOOTWAVE_TAIL-1; i > 0; i -- )
 		{
-			m_vTail[i] = m_vTail[i-1];	// 뒤로 한칸씩 민다.
+			m_vTail[i] = m_vTail[i-1];	// Push back one slot at a time.
 			m_nTailFrame[i] = m_nTailFrame[i-1];
 			m_nTailFrame[i]++;
 			if( m_nTailFrame[i] >= 56 )
@@ -3611,7 +3611,7 @@ void CSfxShootWave::Process()
 		m_nTailFrame[0] = 0;
 	}
 
-	if( m_pSfxObj->Process() )		// 애니메이션은 루프.
+	if( m_pSfxObj->Process() )		// Animation loops.
 	{
 		m_pSfxObj->m_nCurFrame = 0;
 	}
@@ -3619,7 +3619,7 @@ void CSfxShootWave::Process()
 	if( m_bHit == FALSE ) 
 	{
 		D3DXVECTOR3 vDelta = m_SfxObj2.m_vPos - m_pSfxObj->m_vPos;
-		D3DXVec3Normalize( &vDelta, &vDelta );		// 타겟쪽 단위벡터 구해서
+		D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
 		D3DXVECTOR3 vPos = GetPos(), vTemp;
 
 		CWorld *pWorld = GetWorld();
@@ -3628,10 +3628,10 @@ void CSfxShootWave::Process()
 			Delete();
 			return;
 		}
-		vPos += vDelta * 0.25f;			// 그 벡터로 속도를 결정해서 좌표 이동.
+		vPos += vDelta * 0.25f;			// determine the speed from that vector and move the coordinates.
 		vTemp = vPos;
 		vTemp.y += 1.5f;
-		FLOAT y = pWorld->GetUnderHeight( vTemp );	// 바닥을 따라서 가게,...
+		FLOAT y = pWorld->GetUnderHeight( vTemp );	// Follow the ground...
 		vPos.y = y;
 		vPos.y	= m_SfxObj2.m_vPos.y;		// 康
 		m_pSfxObj->m_vPos = vPos;
@@ -3639,7 +3639,7 @@ void CSfxShootWave::Process()
 		
 		if( m_bDir )
 		{
-			// 마법객체 방향벡터로 모델 방향 돌리기~~~
+			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
 			D3DXVECTOR3 vAxis;
@@ -3659,18 +3659,18 @@ void CSfxShootWave::Process()
 			m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 		}
 		
-		vDelta = m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;		// 대상과의 거리
-		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// 폭발 거리까지 다가가면 충돌.
+		vDelta = m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;		// Distance to the target
+		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
 			if( m_dwSndHit != NULL_ID )
-				PLAYSND( m_dwSndHit, &GetPos() );		// 사운드 플레이.
+				PLAYSND( m_dwSndHit, &GetPos() );		// Play sound.
 			m_bHit = TRUE;
 			DamageToTarget();
 		}
 	}
 	else 
 	{
-		if( m_SfxObj2.Process() )		// 애니메이션 다 끝났으면 종료.
+		if( m_SfxObj2.Process() )		// End when the animation is all finished.
 			Delete();
 	}
 	m_nFrame ++;
@@ -3702,13 +3702,13 @@ void CSfxShootWave::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 ////////////////////////////////////////////////////////////////
-// 무버의 특정 파츠에 링크되는 Sfx
+// Sfx linked to a specific part of a mover
 void CSfxPartsLink::Process()
 {
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -3717,9 +3717,9 @@ void CSfxPartsLink::Process()
 	D3DXVECTOR3 vPos;
 
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	if( m_nPartsLink == 0 )		// 오른손
+	if( m_nPartsLink == 0 )		// Right hand
 	{
-		pModel->GetHandPos( &vPos, PARTS_RWEAPON, pMover->GetMatrixWorld() );		// 오른손 주먹 월드좌표 구함.
+		pModel->GetHandPos( &vPos, PARTS_RWEAPON, pMover->GetMatrixWorld() );		// Get the world coordinates of the right fist.
 	} else
 	{
 		pModel->GetHandPos( &vPos, PARTS_LWEAPON, pMover->GetMatrixWorld() );
@@ -3741,7 +3741,7 @@ void CSfxPartsLink::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -3754,37 +3754,37 @@ void CSfxPartsLink::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 
-void CSfxPartsLinkBlade::Process() // 블레이드 파츠이펙트는 밀리 스킬끝나면 소멸
+void CSfxPartsLinkBlade::Process() // Blade part effect disappears when the melee skill ends
 {
 	CSfxPartsLink::Process();
 
 	CMover *pMover = prj.GetMover( m_idSrc );
 	
-	// 밀리스킬 동작 끝나면 해제.
+	// Release when the melee skill motion ends.
 	if( pMover && (pMover->m_pActMover->GetState() & OBJSTA_ATK_ALL) != OBJSTA_ATK_MELEESKILL )
 	{
-		Delete();		// sfx 삭제.
+		Delete();		// Delete sfx.
 	}
 }
 
-void CSfxPartsLinkJst::Process() // 제스터 파츠이펙트는 끝프레임이면 소멸
+void CSfxPartsLinkJst::Process() // Jester part effect disappears at the end frame
 {
 	CSfxPartsLink::Process();
 	
 	if( m_bEndFrame )
 	{
-		Delete();		// sfx 삭제.
+		Delete();		// Delete sfx.
 	}
 }
 
 ////////////////////////////////////////////////////////////////
-// 아크로뱃 무버의 특정 파츠에 링크되는 Sfx
+// Sfx linked to a specific part of an Acrobat mover
 void CSfxAllowPartsLink::Process()
 {
 	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -3793,9 +3793,9 @@ void CSfxAllowPartsLink::Process()
 	D3DXVECTOR3 vPos;
 	
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	if( m_nPartsLink == 0 )		// 오른손
+	if( m_nPartsLink == 0 )		// Right hand
 	{
-		pModel->GetHandPos( &vPos, PARTS_RWEAPON, pMover->GetMatrixWorld() );		// 오른손 주먹 월드좌표 구함.
+		pModel->GetHandPos( &vPos, PARTS_RWEAPON, pMover->GetMatrixWorld() );		// Get the world coordinates of the right fist.
 	} else
 	{
 		pModel->GetHandPos( &vPos, PARTS_LWEAPON, pMover->GetMatrixWorld() );
@@ -3815,7 +3815,7 @@ void CSfxAllowPartsLink::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 
@@ -3830,13 +3830,13 @@ void CSfxReady::Process()
 {
 	CSfx::Process();
 
-	CMover *pSrc = prj.GetMover( m_idSrc );		// 시전자에게 발동.
+	CMover *pSrc = prj.GetMover( m_idSrc );		// Activates on the caster.
 	if( IsValidObj( pSrc ) )
 	{
-		if( pSrc->IsStateMode( STATE_BASEMOTION_MODE ) == FALSE )	// 시전동작 끝났으면 
-			Delete();		// 삭제.
+		if( pSrc->IsStateMode( STATE_BASEMOTION_MODE ) == FALSE )	// When the cast motion has ended
+			Delete();		// Delete.
 	} else
-		Delete();		// 시전자가 사라져도 삭제.
+		Delete();		// Also delete if the caster disappears.
 }
 
 
@@ -3860,7 +3860,7 @@ void CSfxPartsLinkShoulder::Process()
 	CSfx::Process();
 
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -3902,27 +3902,27 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 
-	if( m_nPartsLink == 0 )		// 오른 어깨
+	if( m_nPartsLink == 0 )		// Right shoulder
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(15)), &(pMover->GetMatrixWorld()) );
 	} 
 	else
-	if( m_nPartsLink == 1 )		// 왼 어깨
+	if( m_nPartsLink == 1 )		// Left shoulder
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(11)), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 2 )    // 오른 팔꿈치
+	if( m_nPartsLink == 2 )    // Right elbow
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(16)), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 3 )	   // 왼 팔꿈치
+	if( m_nPartsLink == 3 )	   // Left elbow
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(12)), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 4 )   // 오른쪽어깨 + 팔꿈치 보간
+	if( m_nPartsLink == 4 )   // Right shoulder + elbow interpolation
 	{
 		D3DXMATRIX  mMatrix1;
 		D3DXMATRIX  mMatrix2;
@@ -3942,7 +3942,7 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		mPartMatrix._43 = vPos3.z; 
 	}
 	else
-	if( m_nPartsLink == 5 )   // 왼쪽어깨 + 팔꿈치 보간
+	if( m_nPartsLink == 5 )   // Left shoulder + elbow interpolation
 	{
 		D3DXMATRIX  mMatrix1;
 		D3DXMATRIX  mMatrix2;
@@ -3962,32 +3962,32 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		mPartMatrix._43 = vPos3.z; 
 	}
 	else
-	if( m_nPartsLink == 6 )    // 몸 중간
+	if( m_nPartsLink == 6 )    // Middle of the body
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 7 )	   // 몸 아래
+	if( m_nPartsLink == 7 )	   // Lower body
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(3)), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 8 )    // 오른손
+	if( m_nPartsLink == 8 )    // Right hand
 	{
 		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetRHandIdx()), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 9 )	   // 왼손
+	if( m_nPartsLink == 9 )	   // Left hand
 	{
 		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetLHandIdx()), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 26 )	   // 왼손
+	if( m_nPartsLink == 26 )	   // Left hand
 	{
 		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), &(pMover->GetMatrixWorld()) );
 	}
 	else
-	if( m_nPartsLink == 29 )	   // 왼손
+	if( m_nPartsLink == 29 )	   // Left hand
 	{
 		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), &(pMover->GetMatrixWorld()) );
 	}
@@ -4001,13 +4001,13 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	SetPos( vPos );
 
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 		return;
 	if( ((pMover->IsMode( TRANSPARENT_MODE ) ) == 0) )
 		CSfx::Render(pd3dDevice);
 }
 
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster creation Neuz, World
 CSfxCursor::CSfxCursor()
 {
 }
@@ -4016,12 +4016,12 @@ CSfxCursor::~CSfxCursor()
 }
 void CSfxCursor::Process()
 {
-	SetPos( g_Neuz.m_vCursorPos );		// 마우스 좌표
+	SetPos( g_Neuz.m_vCursorPos );		// Mouse coordinates
 	m_pSfxObj->Process();
 
-	if( m_nSec != 0 )	// 0은 1회 플레이후 종료.
+	if( m_nSec != 0 )	// 0 means end after playing once.
 	{
-		// 반복 애니메이션
+		// Repeating animation
 		if( m_pSfxObj->Process() )		
 			m_pSfxObj->m_nCurFrame = 0;
 	}
@@ -4044,7 +4044,7 @@ void CSfxLinkMover::Process( )
 	m_nFrame++;
 	
 	CMover* pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -4068,7 +4068,7 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 
@@ -4078,7 +4078,7 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
 //	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// 등드리 좌표
+//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 	
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
 	
@@ -4106,7 +4106,7 @@ void CSfxHitParts::Process( )
 	m_nFrame++;
 	
 	CMover* pMover = prj.GetMover( m_idDest );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -4131,7 +4131,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 
@@ -4141,7 +4141,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
 //	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// 등드리 좌표
+//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 
 	CModelObject* pModel = (CModelObject *)pMover->m_pModel;
 	if( !pModel )
@@ -4173,7 +4173,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXQUATERNION qRst;
 	D3DXVECTOR3 vYPW;
 	
-	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// 왼팔 매트릭스를 쿼터니언으로 바꿈.
+	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
 	vYPW.y += D3DXToRadian( -90.0f );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
@@ -4202,7 +4202,7 @@ void CSfxAttackParts::Process( )
 	m_nFrame++;
 	
 	CMover* pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -4225,7 +4225,7 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 
@@ -4235,7 +4235,7 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
 //	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// 등드리 좌표
+//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 
 	CModelObject* pModel = (CModelObject *)pMover->m_pModel;
 	if( !pModel )
@@ -4269,7 +4269,7 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXQUATERNION qRst;
 	D3DXVECTOR3 vYPW;
 	
-	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// 왼팔 매트릭스를 쿼터니언으로 바꿈.
+	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
 //	vYPW.y += D3DXToRadian( -90.0f );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
@@ -4289,7 +4289,7 @@ void CSfxRotate_New::Process()
 //	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
-	if( IsInvalidObj( pMover ) )	// process중 src 무버가 없어졌으면 자동 삭제
+	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
@@ -4312,7 +4312,7 @@ void CSfxRotate_New::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 	
@@ -4349,19 +4349,19 @@ void CSfxUnion::Process( )
 {
 	//old codes BEGIN --->
 	++m_nFrame;
-	if( m_nSec == 0 )	// 0은 1회 플레이후 종료.
+	if( m_nSec == 0 )	// 0 means end after playing once.
 	{
-		if( m_pSfxObj->Process() )		// return true는 애니메이션 끝.
+		if( m_pSfxObj->Process() )		// return true means the animation has ended.
 			Delete();
 	}
 	else
 	{
-		// 반복 애니메이션
+		// Repeating animation
 		if( m_pSfxObj->Process() )		
 			m_pSfxObj->m_nCurFrame = 0;
-		if( m_nSec != -1 )		// 무한반복(-1)이 아니면
+		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
-			if( m_nFrame > ( m_nSec * 60 ) )	// 시간 체크를 한다.
+			if( m_nFrame > ( m_nSec * 60 ) )	// check the time.
 				Delete();
 		}
 	}
@@ -4386,7 +4386,7 @@ void CSfxUnion::Process( )
 	if( IsInvalidObj( pMover ) )
 		return;
 
-	//만약 Bone이 설정되어 있다면 그 위치를 찾는다.
+	//If a Bone is set, find its position.
 	D3DXVECTOR3 kPos;
 	if( !m_strBone.IsEmpty() )
 	{

@@ -35,7 +35,7 @@
 //
 //FLCSVParser::FLCSVParser( const char * pMemory, const size_t nMemorySize ) : m_g( m_vecData ), m_nIndex( 0 ), m_pBuff( NULL ), m_nBuffSize( 0 ), m_nReadBuff( 0 )
 //{
-//	//메모리 로드
+//	//Load memory
 //	m_pBuff			= new char[ nMemorySize ];
 //	::memcpy( m_pBuff, pMemory, nMemorySize );
 //}

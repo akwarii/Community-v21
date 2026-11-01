@@ -49,22 +49,22 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 	if( !bValid || IsState( OBJSTA_DIE_ALL ) )
 		return 0;
 
-	if( IsSit() )										// 앉아있다가 맞으면 앉기해제 한다.
+	if( IsSit() )										// If hit while sitting, release sitting.
 		ResetState( OBJSTA_MOVE_ALL );
 	
-	// 이동중에 데미지를 받으면 멈추지 않고 계속 이동.
+	// If damaged while moving, keep moving without stopping.
 	if( IsMove() == FALSE )
 	{
 		SendActMsg( OBJMSG_STAND );
 	}
 
-	// 날때린놈에 대한 정보를 기록함.
-	if( pMover->IsNPC() && pAttacker->IsPlayer() )		// 맞은놈은 NPC , 어태커가 플레이어 일때만 적용됨
+	// Record information about the one who hit me.
+	if( pMover->IsNPC() && pAttacker->IsPlayer() )		// Applied only when the one hit is an NPC and the attacker is a player
 	{
-		pMover->m_idAttacker = pAttacker->GetId();		// 날 때린넘이 어떤놈인가를 기록함.
+		pMover->m_idAttacker = pAttacker->GetId();		// Record who the one that hit me is.
 		pMover->m_idTargeter = pAttacker->GetId();	
 	}
-	pAttacker->m_idLastHitMover = pMover->GetId();		// 어태커가 마지막으로 때렸던넘이 나란걸 기록함.
+	pAttacker->m_idLastHitMover = pMover->GetId();		// Record that the one the attacker last hit is me.
 
 	if( (dwAtkFlags & AF_GENERIC) )	
 	{
@@ -79,7 +79,7 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 		else
 		{
 			AngleToVectorXZ( &vLocal, pAttacker->GetAngle(), 1.0f );
-			vLocal += pMover->GetPos();		//gmpbigsun : 피격자 일반 effect 09_12_17
+			vLocal += pMover->GetPos();		//gmpbigsun : Victim general effect 09_12_17
 			vLocal.y += 1.0f;			// 2006/6/20 xuzhu
 		}
 
@@ -87,7 +87,7 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 			CreateSfx( g_Neuz.m_pd3dDevice, pAttackerProp->dwSfxObj3, vLocal );
 
 		
-		if( pAttackerProp && pAttackerProp->dwSfxObj5 != NULL_ID ) //gmpbigsun: 공격자 일반 effect 09_12_17
+		if( pAttackerProp && pAttackerProp->dwSfxObj5 != NULL_ID ) //gmpbigsun: Attacker general effect 09_12_17
 		{
 			vLocal = pAttacker->GetPos( );		
 			CreateSfx( g_Neuz.m_pd3dDevice, pAttackerProp->dwSfxObj5, vLocal );
@@ -99,7 +99,7 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 		// hitter
 		PT_ITEM_SPEC pAttackerProp = g_xSpecManager->GetSpecItem( nParam >> 16 );
 		FLASSERT( pAttackerProp );
-		DWORD dwSfxObj = pAttackerProp->dwSfxObj3;		// gmpbigsun:특수공격에 이펙트가 있다면 3번사용.
+		DWORD dwSfxObj = pAttackerProp->dwSfxObj3;		// gmpbigsun: If the special attack has an effect, use number 3.
 		if( dwSfxObj != NULL_ID )
 			CreateSfx( D3DDEVICE, dwSfxObj, pMover->GetPos() );
 
@@ -109,7 +109,7 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 			CreateSfx( D3DDEVICE, dwSfxObj, pAttacker->GetPos() );
 	}
 
-	pMover->m_nDmgCnt = 10;								// 흔들리는 시간이다.
+	pMover->m_nDmgCnt = 10;								// This is the shaking time.
 
 	pMover->SetDamagedMotion( pAttacker, dwAtkFlags );
 	return 1;

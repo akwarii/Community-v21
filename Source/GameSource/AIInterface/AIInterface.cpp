@@ -41,7 +41,7 @@ FUNCAISTATE CAIInterface::GetAIStateFunc( DWORD dwState)
 {
 	const STATEMAP* lpCurrentStateMap = GetStateMap();
 	const STATEMAP_ENTRIES* lpEntries = lpCurrentStateMap->lpStateMapEntries;
-	// 하부 객체부터 일치하는 매시지를 찾는다. 
+	// Find the matching message starting from the lower object. 
 	while( lpCurrentStateMap->lpBaseStateMap->lpStateMapEntries != lpEntries )
 	{
 		int i = 0;
@@ -53,7 +53,7 @@ FUNCAISTATE CAIInterface::GetAIStateFunc( DWORD dwState)
 			}
 			i++;
 		}
-		// 발견되지 않았다! 상위 객체로 포인터를 바꾼다.
+		// Not found! Change the pointer to the parent object.
 		lpCurrentStateMap = lpCurrentStateMap->lpBaseStateMap;
 		lpEntries = lpCurrentStateMap->lpStateMapEntries;
 	}
@@ -123,8 +123,8 @@ void CAIInterface::PostAIMsg( DWORD dwMessage, DWORD dwParam1, DWORD dwParam2 )
 //sun: 9,	//__AI_0509
 CMover* CAIInterface::ScanTargetNext( CObj* pObjCenter, int nRange, OBJID dwIdTarget, u_long uParty )
 {
-	// 타겟이 없어졌을 때, 공격 조건을 만족하는 주변에 같은 파티원을 검색한다.
-	// 기존 타겟이 파티가 없었거나, 가드면 무시
+	// When the target is gone, search for party members nearby satisfying the attack condition.
+	// Ignore if the previous target had no party, or is a guard
 	if( uParty == 0 || nRange <= 0 || GetMover()->GetProp()->dwClass == RANK_GUARD )
 		return NULL;
 
@@ -159,8 +159,8 @@ CMover* CAIInterface::ScanTargetNext( CObj* pObjCenter, int nRange, OBJID dwIdTa
 }
 
 
-// pObjCenter를 중심으로 nRangeMeter반경내에 들어오는넘들중 가장먼저 걸리는 넘 골라냄/
-// nJobCond : 해당 직업만 감시함. 직업검사 안함.
+// Among those entering within nRangeMeter radius around pObjCenter, pick the first one caught/
+// nJobCond : monitor only that job. No job check.
 CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCond, DWORD dwQuest, DWORD dwItem, int nChao )
 {
 	CObj* pObj;
@@ -175,39 +175,39 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 	BOOL bGuard = ( GetMover()->GetProp()->dwClass == RANK_GUARD );
 	BOOL bFlyMob = GetMover()->IsFlyingNPC();
 
-	float fRadius = (float)( nRangeMeter * nRangeMeter );	// 거리 
+	float fRadius = (float)( nRangeMeter * nRangeMeter );	// Distance 
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, nRangeMeter, CObj::linkPlayer, GetMover()->GetLayer() )
 	{
 		FLASSERT( pObj->GetType() == OT_MOVER && ((CMover *)pObj)->IsPlayer() );
 		pTarget = (CMover *)pObj;
 
-		// 조건 스켄이 아니라면 늘 가능하다.
+		// If it is not a condition scan, always possible.
 		nAble = 0;
-		// 조건 스켄이라면 프랍과 일치하는 놈만 가능하다.
+		// If it is a condition scan, only those matching the prop are possible.
 		if( bCondScan == TRUE && pTarget->IsLive() ) 
 		{
-			// 1. 직업 조건 체크    
+			// 1. Check job condition    
 			if( nJobCond == 0 )
 				nAble++;
-			else if( nJobCond == JOB_ALL || pTarget->GetJob() == nJobCond )		// JOB_ALL : 모든직업
+			else if( nJobCond == JOB_ALL || pTarget->GetJob() == nJobCond )		// JOB_ALL : all jobs
 				nAble++;
-			// 2. 아이템 조건 체크  
+			// 2. Check item condition  
 			if( dwItem == 0 )
 				nAble++;
 			else if( pTarget->GetItemNum( dwItem ) != 0 )	
 				nAble++;
-			// 3. 퀘스트 조건 체크 
+			// 3. Check quest condition 
 			if( dwQuest == 0 )
 				nAble++;
 			else if( pTarget->GetQuest( dwQuest ) != NULL )
 				nAble++;	
-			//4. 카오 조건 체크  
+			//4. Check chaotic (PK) condition  
 			if( nChao == 0 )
 				nAble++;
 			else
 			{
-				// 100 = 카오유저, 101 = 비카오
+				// 100 = chaotic user, 101 = non-chaotic
 				if( nChao == 100 )
 				{
 					//sun: 8, // __S8_PK
@@ -226,19 +226,19 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 		}
 		if( nAble == 4 )
 		{
-			// 가드는 무조건 공격			
-			// 비행몹은 비행플레이어만 공격, 지상몹은 지상플레이어만만 공격 - 1. true true  2. false false
+			// Guards always attack			
+			// Flying mobs attack only flying players, ground mobs attack only ground players - 1. true true  2. false false
 
 			if( bGuard || bFlyMob == pTarget->IsFly() )		
 			{
 				vDist = pTarget->GetPos() - vPos;				
-				if( D3DXVec3LengthSq( &vDist ) < fRadius )	// 두 객체간의 거리가 범위 이내이면 
+				if( D3DXVec3LengthSq( &vDist ) < fRadius )	// If the distance between two objects is within range 
 				{
 					if( pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )
 					{
 						if( pTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == FALSE )
 						{
-							if( pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == FALSE )				//@ 하드 코딩이다... 은신 상태를 표시할수 있는 무언가가 필요?
+							if( pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == FALSE )				//@ This is hard coding... is something needed to indicate stealth status?
 								return pTarget;
 						}
 					}
@@ -250,28 +250,28 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 		return NULL;
 }
 
-// 반경내에서 가장 강한넘(레벨로)을 골라냄.
+// Pick the strongest (by level) within the radius.
 CMover* CAIInterface::ScanTargetStrong( CObj* pObjCenter, FLOAT fRangeMeter  )
 {
 	CObj *pObj;
-	CObj *pObjMax = NULL;	// 가장쎈넘 포인터.
+	CObj *pObjMax = NULL;	// Pointer to the strongest.
 	D3DXVECTOR3 vPos = pObjCenter->GetPos();
 	D3DXVECTOR3 vDist;
 
-	// 지름 
+	// Diameter 
 	FLOAT fRadius = fRangeMeter * fRangeMeter;
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, (int)( fRangeMeter / MPU ), CObj::linkPlayer, GetMover()->GetLayer() )
 	{
-		vDist = pObj->GetPos() - vPos;	// 두좌표간 벡터
-		float fDistSq = D3DXVec3LengthSq( &vDist );		// 두오브젝트간의 거리Sq
+		vDist = pObj->GetPos() - vPos;	// Vector between the two coordinates
+		float fDistSq = D3DXVec3LengthSq( &vDist );		// Distance Sq between the two objects
 		if( fDistSq < fRadius )	
 		{
 			if(  !( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) ) )
 			{
 				if( pObjMax )
 				{
-					if( ((CMover *)pObj)->GetLevel() > ((CMover *)pObjMax)->GetLevel() )		// 더 쎈넘을 찾았다.
+					if( ((CMover *)pObj)->GetLevel() > ((CMover *)pObjMax)->GetLevel() )		// Found a stronger one.
 						pObjMax = pObj;
 				} else
 					pObjMax = pObj;
@@ -284,7 +284,7 @@ CMover* CAIInterface::ScanTargetStrong( CObj* pObjCenter, FLOAT fRangeMeter  )
 		return (CMover *)pObjMax;
 }
 
-// 반경내에서 오버힐 하는 어시 찾아서 죽이자.
+// Find and kill the overhealing assist within the radius.
 CMover* CAIInterface::ScanTargetOverHealer( CObj* pObjCenter, FLOAT fRangeMeter  )
 {
 #ifndef __CLIENT
@@ -292,13 +292,13 @@ CMover* CAIInterface::ScanTargetOverHealer( CObj* pObjCenter, FLOAT fRangeMeter 
 	D3DXVECTOR3 vPos = pObjCenter->GetPos();
 	D3DXVECTOR3 vDist;
 
-	// 지름 
+	// Diameter 
 	FLOAT fRadius = fRangeMeter * fRangeMeter;
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, (int)( fRangeMeter / MPU ), CObj::linkPlayer, GetMover()->GetLayer() )
 	{
-		vDist = pObj->GetPos() - vPos;	// 두좌표간 벡터
-		float fDistSq = D3DXVec3LengthSq( &vDist );		// 두오브젝트간의 거리Sq
+		vDist = pObj->GetPos() - vPos;	// Vector between the two coordinates
+		float fDistSq = D3DXVec3LengthSq( &vDist );		// Distance Sq between the two objects
 		if( fDistSq < fRadius )	
 		{
 			if(  !( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) ) )
@@ -306,7 +306,7 @@ CMover* CAIInterface::ScanTargetOverHealer( CObj* pObjCenter, FLOAT fRangeMeter 
 				CMover *pMover = (CMover *)pObj;
 
 				if( pMover->IsPlayer() )
-					if( ((FLWSUser *)pMover)->m_nOverHeal > 0 )		// 오버힐러를 찾았다.
+					if( ((FLWSUser *)pMover)->m_nOverHeal > 0 )		// Found the overhealer.
 						return pMover;
 			}
 		}
@@ -387,7 +387,7 @@ CMover * CAIAggroInterface::ScanTargetByContidion( const int nRangeMeter, const 
 
 void CAIAggroInterface::SendAIMsg( DWORD dwMessage, DWORD dwParam1 /*= 0*/, DWORD dwParam2 /*= 0 */ )
 {
-	///aggro 관련 행동 처리. STATE_ 와의 관련은 없다.
+	///Handles aggro-related behavior. Unrelated to STATE_.
 	if( GetAggroMng() != NULL )
 	{
 		switch( dwMessage )
@@ -431,7 +431,7 @@ void CAIAggroInterface::SendAIMsg( DWORD dwMessage, DWORD dwParam1 /*= 0*/, DWOR
 			}
 			break;
 		default:
-			int i = 0;		//breakpoint 용
+			int i = 0;		//for breakpoint
 			UNREFERENCED_PARAMETER( i );
 			__noop;
 			break;

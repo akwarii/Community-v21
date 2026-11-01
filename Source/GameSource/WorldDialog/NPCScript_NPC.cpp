@@ -9,7 +9,7 @@ void CNpcScript::dudk_drian_0()
 }
 void CNpcScript::dudk_drian_1()
 {
-	if(GetQuestState(QUEST_DUDK_VOL1) == QS_END)	//조건 성공{ }		실패{ }	//선행 퀘스트로 대체// else시 
+	if(GetQuestState(QUEST_DUDK_VOL1) == QS_END)	//Condition success{ }		failure{ }	//Replaced by prerequisite quest// on else 
 	{ 
 		LaunchQuest();
 	}
@@ -34,7 +34,7 @@ void CNpcScript::dudk_drian_3()
 }
 void CNpcScript::dudk_drian_4()
 {
-	if(IsSetQuest(QUEST_DUDK_VOL3) == TRUE)				//멀티 조건.
+	if(IsSetQuest(QUEST_DUDK_VOL3) == TRUE)				//Multi condition.
 	{
 		if(IsSetQuest(QUEST_DUDK_VOL4) == TRUE)
 		{
@@ -235,7 +235,7 @@ void CNpcScript::kepe_heron_1()
 }
 void CNpcScript::kepe_heron_2()
 {
-	//AddKey( "죄 사함" );
+	//AddKey( "Forgiveness of sins" );
 	AddKey( 9 );
 	AddKey( 10 );
 	AddKey( 13 );
@@ -2240,7 +2240,7 @@ void CNpcScript::mada_hent_0()
 
 void CNpcScript::mada_hent_1()
 {
-	//추가(20051018)
+	//Added(20051018)
 	if( GetQuestState( QUEST_VOCMER_BFTRN ) >= 0 || GetQuestState( QUEST_VOCASS_BFTRN ) >= 0 || GetQuestState( QUEST_VOCMAG_BFTRN ) >= 0)
 	{
 		if( GetQuestState( QUEST_SCE_MDRIGALTEACHER4 ) >= 0 )
@@ -2284,8 +2284,8 @@ void CNpcScript::mada_hent_5()
 
 void CNpcScript::mada_hent_6()
 {
-	//새로번역(20060104)
-	//Say( "아쉽게도, 이제 내가 가지고 있는 블링크윙은 모두 소진되었다 제군. 대신 시간을 더 늘렸지. 블링크윙은 구입하여 쓰도록, 이상!" );
+	//Retranslated(20060104)
+	//Say( "Unfortunately, I have run out of the Blinkwings I had, gentlemen. Instead, I extended the time. Buy Blinkwings to use them, dismissed!" );
 	if( GetQuestState(QUEST_VOCACR_BFTRN) == QS_BEGIN )
 	{
 		Replace( WI_WORLD_MADRIGAL, 7161, 100, 3264 );
@@ -3452,7 +3452,7 @@ void CNpcScript::mada_ollien_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	//AddKey( "스탯초기화" );		
+	//AddKey( "Stat reset" );		
 }
 
 void CNpcScript::mada_ollien_3()
@@ -12559,7 +12559,7 @@ void CNpcScript::masa_wingyei_5()
 
 void CNpcScript::masa_wingyei_6()
 {
-	//Say( "아쉽게도, 이제 내가 가지고 있는 블링크윙은 모두 소진되었다 제군. 대신 시간이 늘어났으니 블링크윙은 구입하여 쓰도록." );
+	//Say( "Unfortunately, I have run out of the Blinkwings I had, gentlemen. Instead, the time has increased, so buy Blinkwings to use them." );
 	if( GetQuestState(QUEST_VOCMAG_BFTRN) == QS_BEGIN )
 	{
 		Replace( WI_WORLD_MADRIGAL, 7161, 100, 3264 );
@@ -14064,7 +14064,7 @@ void CNpcScript::mafl_pang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 2007년 6월 로또 보다 즐거운 가위 바위 보 게임(대만)
+// Title		: June 2007 Rock-Paper-Scissors game more fun than the lottery (Taiwan)
 // File			: mafl_Pang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14127,7 +14127,7 @@ void CNpcScript::mafl_kawibawibo01_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: kyk1236
-// Title		: 의문의 로브 사내
+// Title		: Mysterious Robed Man
 // File			: mada_redrobeman.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14190,7 +14190,7 @@ void CNpcScript::mada_redrobeman_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: kyk1236
-// Title		: 의문의 로브 소녀
+// Title		: Mysterious Robed Girl
 // File			: mada_redrobegirl.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14361,7 +14361,7 @@ void CNpcScript::mada_redrobegirl_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 펫 테이머
+// Title		: Pet Tamer
 // File			: mafl_pettamer.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14423,7 +14423,7 @@ void CNpcScript::mafl_pettamer_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: kyk1236
-// Title		: 게이트 키퍼
+// Title		: Gate Keeper
 // File			: mada_gatekeeper.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14486,7 +14486,7 @@ void CNpcScript::mada_gatekeeper_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 칠석이벤트01
+// Title		: Chilseok Event 01
 // File			: MaFl_July01.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14549,7 +14549,7 @@ void CNpcScript::mafl_july01_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 칠석이벤트02
+// Title		: Chilseok Event 02
 // File			: MaFl_July02.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14611,7 +14611,7 @@ void CNpcScript::mafl_july02_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 보보찬
+// Title		: Bobochan
 // File			: MaFl_Bobochan.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14797,7 +14797,7 @@ void CNpcScript::mafl_nestle03_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 모기 퇴치 대 작전
+// Title		: Mosquito Extermination Operation
 // File			: Mafl_KAWIBAWIBO03.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -14859,7 +14859,7 @@ void CNpcScript::mafl_kawibawibo03_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 비공정 재료를 사수하라!
+// Title		: Defend the Airship Materials!
 // File			: Mafl_StrangeCollector.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16510,7 +16510,7 @@ void CNpcScript::mafl_charlie_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 신년 이벤트
+// Title		: New Year Event
 // File			: Mafl_Snowman01.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16579,7 +16579,7 @@ void CNpcScript::mafl_snowman01_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 신년 이벤트
+// Title		: New Year Event
 // File			: Mafl_Snowman02.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16648,7 +16648,7 @@ void CNpcScript::mafl_snowman02_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 09년 발렌타인 이벤트
+// Title		: '09 Valentine Event
 // File			: Mafl_Grahoo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16717,7 +16717,7 @@ void CNpcScript::mafl_grahoo_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 09년 화이트 데이 이벤트
+// Title		: '09 White Day Event
 // File			: Mafl_Aberoo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16786,7 +16786,7 @@ void CNpcScript::mafl_aberoo_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 09년 궁중 요리사를 도와라 이벤트
+// Title		: '09 Help the Royal Chef Event
 // File			: Mafl_Cook01.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16855,7 +16855,7 @@ void CNpcScript::mafl_cook01_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 국내 활성화 이벤트
+// Title		: Domestic Activation Event
 // File			: Mafl_Alice.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16924,7 +16924,7 @@ void CNpcScript::mafl_alice_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 달려라 운동회
+// Title		: Run! Sports Day
 // File			: Mafl_Oasis.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -16993,7 +16993,7 @@ void CNpcScript::mafl_oasis_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaHa_Jano.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17063,7 +17063,7 @@ void CNpcScript::maha_jano_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaHa_luca.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17130,7 +17130,7 @@ void CNpcScript::maha_luca_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaHa_vespu.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17198,7 +17198,7 @@ void CNpcScript::maha_vespu_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaDa_esof.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17266,7 +17266,7 @@ void CNpcScript::mada_esof_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaHa_ryan.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17334,7 +17334,7 @@ void CNpcScript::maha_ryan_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 하르모닌 NPC
+// Title		: Harmonin NPC
 // File			: MaHa_lasa.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17402,7 +17402,7 @@ void CNpcScript::maha_lasa_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 플라리스 NPC
+// Title		: Flaris NPC
 // File			: MaFl_Meron.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17470,7 +17470,7 @@ void CNpcScript::mafl_meron_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 플라리스 NPC
+// Title		: Flaris NPC
 // File			: MaFl_August.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17539,7 +17539,7 @@ void CNpcScript::mafl_august_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 플라리스 NPC
+// Title		: Flaris NPC
 // File			: MaFl_picksirose.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17608,7 +17608,7 @@ void CNpcScript::mafl_picksirose_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 플라리스 NPC
+// Title		: Flaris NPC
 // File			: MaFl_heroevent01.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17677,8 +17677,8 @@ void CNpcScript::mafl_heroevent01_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_Vanharlen.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17746,8 +17746,8 @@ void CNpcScript::mafl_vanharlen_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_ete.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17816,8 +17816,8 @@ void CNpcScript::mafl_ete_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_tonge.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17886,8 +17886,8 @@ void CNpcScript::mafl_tonge_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_missvtn.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -17956,8 +17956,8 @@ void CNpcScript::mafl_missvtn_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_teleporter_03nomal.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18026,8 +18026,8 @@ void CNpcScript::mafl_teleporter_03nomal_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_guildhousesale.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18096,8 +18096,8 @@ void CNpcScript::mafl_guildhousesale_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_Christmas_Romeo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18166,8 +18166,8 @@ void CNpcScript::mafl_christmas_romeo_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_Christmas_Juliet.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18235,7 +18235,7 @@ void CNpcScript::mafl_christmas_juliet_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 다콘 스승 NPC
+// Title		: Dacon Master NPC
 // File			: MaDa_Icinis.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18303,8 +18303,8 @@ void CNpcScript::mada_icinis_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_commoner03.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18372,8 +18372,8 @@ void CNpcScript::mafl_commoner03_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 안성국
-// Title		: 플라리스 NPC
+// Author		: An Seong-guk
+// Title		: Flaris NPC
 // File			: MaFl_teleporter_03veteran.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18441,8 +18441,8 @@ void CNpcScript::mafl_teleporter_03veteran_10()
 
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
-// Author		: 김민정
-// Title		: 플라리스 NPC
+// Author		: Kim Min-jeong
+// Title		: Flaris NPC
 // File			: MaFl_teleporter_2.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18510,7 +18510,7 @@ void CNpcScript::mafl_teleporter_2_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 다콘 제련 전문가 npc
+// Title		: Dacon Refining Expert npc
 // File			: MaDa_Laydian.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18578,7 +18578,7 @@ void CNpcScript::mada_laydian_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 큐피드 신 npc
+// Title		: Cupid God npc
 // File			: MaFl_Cupid.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18646,7 +18646,7 @@ void CNpcScript::mafl_cupid_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 신년 특파원 npc
+// Title		: New Year Correspondent npc
 // File			: MaFl_Correspondent.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18713,7 +18713,7 @@ void CNpcScript::mafl_correspondent_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 완소뉴비 지원 담당관
+// Title		: Awesome Newbie Support Officer
 // File			: MaFl_Newbie.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18781,7 +18781,7 @@ void CNpcScript::mafl_newbie_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 버블의 사제 npc
+// Title		: Bubble Priest npc
 // File			: MaFl_Bubble.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18849,7 +18849,7 @@ void CNpcScript::mafl_bubble_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 레프러콘 npc
+// Title		: Leprechaun npc
 // File			: MaFl_Leprechaun.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18917,7 +18917,7 @@ void CNpcScript::mafl_leprechaun_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: uri110
-// Title		: 큐피드
+// Title		: Cupid
 // File			: MaFl_Cupid02.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -18985,7 +18985,7 @@ void CNpcScript::mafl_cupid02_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: piyopiyo20
-// Title		: 큐피드
+// Title		: Cupid
 // File			: MaFl_Babario.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19053,7 +19053,7 @@ void CNpcScript::mafl_Babario_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: piyopiyo20
-// Title		: 큐피드
+// Title		: Cupid
 // File			: MaFl_Bullsfestival.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19124,7 +19124,7 @@ void CNpcScript::mafl_bullsfestival_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 플라리스 NPC
+// Title		: Flaris NPC
 // File			: MaFl_Romina.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19197,7 +19197,7 @@ void CNpcScript::mafl_romina_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Karl.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19278,7 +19278,7 @@ void CNpcScript::maew_karl_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Isilis.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19358,7 +19358,7 @@ void CNpcScript::maew_isilis_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Branka.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19440,7 +19440,7 @@ void CNpcScript::maew_branka_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Romain.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19521,7 +19521,7 @@ void CNpcScript::maew_romain_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Cheirang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19592,7 +19592,7 @@ void CNpcScript::maew_cheirang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Huntrang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19663,7 +19663,7 @@ void CNpcScript::maew_huntrang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Miorang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19735,7 +19735,7 @@ void CNpcScript::maew_miorang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Kanrang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19806,7 +19806,7 @@ void CNpcScript::maew_kanrang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Karang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19881,7 +19881,7 @@ void CNpcScript::maew_karang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Kurang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -19952,7 +19952,7 @@ void CNpcScript::maew_kurang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Mawrang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20023,7 +20023,7 @@ void CNpcScript::maew_mawrang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Maurang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20095,7 +20095,7 @@ void CNpcScript::maew_maurang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Arang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20167,7 +20167,7 @@ void CNpcScript::maew_arang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Bato.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20246,7 +20246,7 @@ void CNpcScript::maew_bato_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Meialune.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20326,7 +20326,7 @@ void CNpcScript::maew_meialune_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Hawrang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20406,7 +20406,7 @@ void CNpcScript::maew_hawrang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Heirang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20478,7 +20478,7 @@ void CNpcScript::maew_heirang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Ralbadan.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20550,7 +20550,7 @@ void CNpcScript::maew_ralbadan_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Rutam.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20621,7 +20621,7 @@ void CNpcScript::maew_rutam_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Raya.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20692,7 +20692,7 @@ void CNpcScript::maew_raya_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Harlie.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20763,7 +20763,7 @@ void CNpcScript::maew_harlie_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Rodella.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20834,7 +20834,7 @@ void CNpcScript::maew_rodella_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Gelga.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20905,7 +20905,7 @@ void CNpcScript::maew_gelga_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Huri.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -20976,7 +20976,7 @@ void CNpcScript::maew_huri_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Epie.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21046,7 +21046,7 @@ void CNpcScript::maew_epie_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Ruoboru.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21117,7 +21117,7 @@ void CNpcScript::maew_ruoboru_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Ruidan.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21187,7 +21187,7 @@ void CNpcScript::maew_ruidan_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Miriun.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21260,7 +21260,7 @@ void CNpcScript::maew_miriun_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Relgantus.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21333,7 +21333,7 @@ void CNpcScript::maew_relgantus_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Emblum.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21419,7 +21419,7 @@ void CNpcScript::maew_emblum_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 엘리운 NPC
+// Title		: Elliun NPC
 // File			: MaEw_Mewrang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21498,7 +21498,7 @@ void CNpcScript::maew_mewrang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 프로페시 이벤트 다크
+// Title		: Prophecy Event Dark
 // File			: MaDa_Dark.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21580,7 +21580,7 @@ void CNpcScript::mada_dark_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 프로페시 이벤트 라이트
+// Title		: Prophecy Event Light
 // File			: MaSa_Light.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21653,7 +21653,7 @@ void CNpcScript::masa_light_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 할로윈 이벤트 로메로
+// Title		: Halloween Event Romero
 // File			: MaFl_Romero.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21727,7 +21727,7 @@ void CNpcScript::mafl_romero_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 할로윈 이벤트 프랑케슈타인
+// Title		: Halloween Event Frankenstein
 // File			: MaFl_Frankenstein.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21801,7 +21801,7 @@ void CNpcScript::mafl_frankenstein_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 세인트모닝 NPC
+// Title		: Saint Morning NPC
 // File			: MaSa_Roa.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21870,7 +21870,7 @@ void CNpcScript::masa_roa_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 엘리움 NPC
+// Title		: Elium NPC
 // File			: MaEw_Troy.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -21939,7 +21939,7 @@ void CNpcScript::maew_troy_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 할로윈 NPC
+// Title		: Halloween NPC
 // File			: MaFl_Brooks.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22008,7 +22008,7 @@ void CNpcScript::mafl_brooks_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 할로윈 NPC
+// Title		: Halloween NPC
 // File			: mafl_demian.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22077,7 +22077,7 @@ void CNpcScript::mafl_demian_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 자신에 대한 도전 이벤트 NPC
+// Title		: Challenge Yourself Event NPC
 // File			: MaFl_Atma.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22146,7 +22146,7 @@ void CNpcScript::mafl_atma_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ych1028
-// Title		: 일본 교환 NPC
+// Title		: Japan Exchange NPC
 // File			: MaFl_Chance.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22215,7 +22215,7 @@ void CNpcScript::mafl_chance_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 유럽 홀덤 이벤트 NPC
+// Title		: Europe Hold'em Event NPC
 // File			: masa_jacklin_pott.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22283,7 +22283,7 @@ void CNpcScript::masa_jacklin_pott_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 17차 시나리오 NPC 루카스
+// Title		: 17th Scenario NPC Lucas
 // File			: MaEw_Rukas.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22351,7 +22351,7 @@ void CNpcScript::maew_rukas_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 17차 시나리오 NPC 라운다스
+// Title		: 17th Scenario NPC Raundas
 // File			: MaEw_Raundas.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22419,7 +22419,7 @@ void CNpcScript::maew_raundas_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 17차 시나리오 NPC 피나노코
+// Title		: 17th Scenario NPC Pinanoko
 // File			: MaFl_KAWIBAWIBO03.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22487,7 +22487,7 @@ void CNpcScript::maew_pinanoco_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 국내 가위바위보NPC
+// Title		: Domestic Rock-Paper-Scissors NPC
 // File			: masa_christmasrubi.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22555,7 +22555,7 @@ void CNpcScript::mafl_kawibawibo04_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 17차 시나리오 NPC 아이델루나
+// Title		: 17th Scenario NPC Ideluna
 // File			: MaEw_Idelruna.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22623,7 +22623,7 @@ void CNpcScript::maew_idelruna_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 17차 시나리오 NPC 지자카
+// Title		: 17th Scenario NPC Jizaka
 // File			: MaEw_Gigaka.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22691,7 +22691,7 @@ void CNpcScript::maew_gigaka_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 미국 크리스마스 이벤트 NPC
+// Title		: US Christmas Event NPC
 // File			: masa_christmasrubi.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22759,7 +22759,7 @@ void CNpcScript::masa_christmasrubi_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 미국 크리스마스 이벤트 NPC
+// Title		: US Christmas Event NPC
 // File			: MaDa_christmassnow.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22830,7 +22830,7 @@ void CNpcScript::mada_christmassnow_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Zandark.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -22930,7 +22930,7 @@ void CNpcScript::mafl_zandark_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Asis.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23029,7 +23029,7 @@ void CNpcScript::mafl_asis_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Ssunder.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23130,7 +23130,7 @@ void CNpcScript::mafl_ssunder_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Masics.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23230,7 +23230,7 @@ void CNpcScript::mafl_masics_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Ringda.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23302,7 +23302,7 @@ void CNpcScript::mafl_ringda_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Ria.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23374,7 +23374,7 @@ void CNpcScript::mafl_ria_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Ruks.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23446,7 +23446,7 @@ void CNpcScript::mafl_ruks_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: MaFl_Pire.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23519,7 +23519,7 @@ void CNpcScript::mafl_pire_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: lovelyminu
-// Title		: 1차 전직 npc
+// Title		: 1st Job Change npc
 // File			: NPC_FLYFFKIMPD.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23589,7 +23589,7 @@ void CNpcScript::npc_flyffkimpd_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: ysiwar
-// Title		: 콜로세움 npc
+// Title		: Colosseum npc
 // File			: MaFl_ColoNpc.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23657,7 +23657,7 @@ void CNpcScript::mafl_colonpc_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 천사 npc
+// Title		: Angel npc
 // File			: mafl_angel.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23725,7 +23725,7 @@ void CNpcScript::mafl_angel_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 악마 npc
+// Title		: Demon npc
 // File			: mafl_devil.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23793,7 +23793,7 @@ void CNpcScript::mafl_devil_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: 봉보야주
+// Title		: Bongboyaju
 // File			: mafl_bongbo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23861,7 +23861,7 @@ void CNpcScript::mafl_bongbo_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [나무꾼] 스테이크
+// Title		: [Woodcutter] Steak
 // File			: mafl_stake.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23929,7 +23929,7 @@ void CNpcScript::mafl_stake_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [카드의 달인] 작귀
+// Title		: [Card Master] Jakgwi
 // File			: mafl_jakgui.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -23997,7 +23997,7 @@ void CNpcScript::mafl_jakgui_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [이벤트 무기 상인] 라이어
+// Title		: [Event Weapon Merchant] Liar
 // File			: mafl_ryar.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24065,7 +24065,7 @@ void CNpcScript::mafl_ryar_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: [협동기부] 엔젤링
+// Title		: [Cooperative Donation] Angeling
 // File			: mafl_donation.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24134,7 +24134,7 @@ void CNpcScript::mafl_donation_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [가위바위보 NPC] 고니
+// Title		: [Rock-Paper-Scissors NPC] Goni
 // File			: mafl_goni.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24203,7 +24203,7 @@ void CNpcScript::mafl_goni_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [축제담당자 NPC] 페스티벌
+// Title		: [Festival Manager NPC] Festival
 // File			: mafl_festival.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24273,7 +24273,7 @@ void CNpcScript::mafl_festival_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [축제담당자 NPC] 페스티벌
+// Title		: [Festival Manager NPC] Festival
 // File			: Mafl_CostumeNerupa.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24344,7 +24344,7 @@ void CNpcScript::mafl_costumenerupa_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [수줍은] 플라미
+// Title		: [Shy] Flami
 // File			: Mafl_Flame.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24414,7 +24414,7 @@ void CNpcScript::mafl_flame_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [선장] 산프레스
+// Title		: [Captain] Sanpres
 // File			: masp_sanpres.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24484,7 +24484,7 @@ void CNpcScript::masp_sanpres_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [마을처녀]라엘라
+// Title		: [Village Girl] Raela
 // File			: mahe_raelra.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24554,7 +24554,7 @@ void CNpcScript::mahe_raelra_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [선장]산체르코
+// Title		: [Captain] Sancherco
 // File			: masp_sancherco.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24624,7 +24624,7 @@ void CNpcScript::masp_sancherco_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [마을처녀]라일라
+// Title		: [Village Girl] Raila
 // File			: mahe_raila.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24694,7 +24694,7 @@ void CNpcScript::mahe_raila_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [선원] 토마스
+// Title		: [Sailor] Thomas
 // File			: masp_tomas.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24764,7 +24764,7 @@ void CNpcScript::masp_tomas_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [마을청년]레오
+// Title		: [Village Youth] Leo
 // File			: mahe_reo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24834,7 +24834,7 @@ void CNpcScript::mahe_reo_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [선원] 스미스
+// Title		: [Sailor] Smith
 // File			: masp_smith.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24904,7 +24904,7 @@ void CNpcScript::masp_smith_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: [마을청년] 리오
+// Title		: [Village Youth] Rio
 // File			: mahe_rio.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -24976,7 +24976,7 @@ void CNpcScript::mahe_rio_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [의문의 사내] 레오난
+// Title		: [Mysterious Man] Leonan
 // File			: mafl_reonan.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25048,7 +25048,7 @@ void CNpcScript::mafl_reonan_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [말썽쟁이] 네르코
+// Title		: [Troublemaker] Nerco
 // File			: mafl_nerco.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25119,7 +25119,7 @@ void CNpcScript::mafl_nerco_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [음침한 사내] 하엘
+// Title		: [Gloomy Man] Hael
 // File			: mafl_hael.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25190,7 +25190,7 @@ void CNpcScript::mafl_hael_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [엄마] 루지나
+// Title		: [Mother] Lujina
 // File			: masa_luzina.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25263,7 +25263,7 @@ void CNpcScript::masa_luzina_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [새침데기] 네르샤
+// Title		: [Prim Girl] Nersha
 // File			: masa_nercha.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25335,7 +25335,7 @@ void CNpcScript::masa_nercha_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [저주에 걸린] 레오도스
+// Title		: [Cursed] Leodos
 // File			: mafl_reodos.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25406,7 +25406,7 @@ void CNpcScript::mafl_reodos_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [진실을 밝히는] 헨델
+// Title		: [Truth Revealer] Handel
 // File			: mafl_hendel.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25477,7 +25477,7 @@ void CNpcScript::mafl_hendel_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [해결사] 조로
+// Title		: [Fixer] Zoro
 // File			: mafl_zoro.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25548,7 +25548,7 @@ void CNpcScript::mafl_zoro_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [자연친화적 농부] 엘라인
+// Title		: [Nature-Friendly Farmer] Elaine
 // File			: mafl_ellain.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25619,7 +25619,7 @@ void CNpcScript::mafl_ellain_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [지식을 갈망하는] 아인헤르
+// Title		: [Knowledge-Seeking] Einher
 // File			: mafl_ainher.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25689,7 +25689,7 @@ void CNpcScript::mafl_ainher_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: [도 닦는] 슈리
+// Title		: [Ascetic] Shuri
 // File			: mafl_sury.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25760,7 +25760,7 @@ void CNpcScript::mafl_sury_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa44
-// Title		: 드리코
+// Title		: Drico
 // File			: dudk_drico.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25828,7 +25828,7 @@ void CNpcScript::dudk_drico_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: 아레나 입장 관리인
+// Title		: Arena Entrance Manager
 // File			: mafl_fwcenter.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25899,7 +25899,7 @@ void CNpcScript::mafl_fwcenter_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [시장 이동 관리인] 샤인
+// Title		: [Market Transfer Manager] Shine
 // File			: mafl_shain.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -25969,7 +25969,7 @@ void CNpcScript::mafl_shain_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 랑팡
+// Title		: [Trade Broker] Langpang
 // File			: mafl_rangpang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26039,7 +26039,7 @@ void CNpcScript::mafl_rangpang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 포냥
+// Title		: [Trade Broker] Ponyang
 // File			: mafl_poneang.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26109,7 +26109,7 @@ void CNpcScript::mafl_poneang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 레옹
+// Title		: [Trade Broker] Leon
 // File			: mafl_reong.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26179,7 +26179,7 @@ void CNpcScript::mafl_reong_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 탐탐
+// Title		: [Trade Broker] Tamtam
 // File			: mafl_tamtam.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26249,7 +26249,7 @@ void CNpcScript::mafl_tamtam_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 랭고
+// Title		: [Trade Broker] Rango
 // File			: mafl_ranggo.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26319,7 +26319,7 @@ void CNpcScript::mafl_ranggo_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [거래 중개인] 토토
+// Title		: [Trade Broker] Toto
 // File			: mafl_toto.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26389,7 +26389,7 @@ void CNpcScript::mafl_toto_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 세브란스
+// Title		: [Perin Exchanger] Severance
 // File			: mafl_sebrance.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26459,7 +26459,7 @@ void CNpcScript::mafl_sebrance_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 돈조반니
+// Title		: [Perin Exchanger] Don Giovanni
 // File			: mafl_donjobanni.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26529,7 +26529,7 @@ void CNpcScript::mafl_donjobanni_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 모르돌린
+// Title		: [Perin Exchanger] Mordoline
 // File			: mafl_mordolrin.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26599,7 +26599,7 @@ void CNpcScript::mafl_mordolrin_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 자르코바
+// Title		: [Perin Exchanger] Zarkova
 // File			: mafl_jarcoba.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26669,7 +26669,7 @@ void CNpcScript::mafl_jarcoba_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 머니조바
+// Title		: [Perin Exchanger] Moneyzova
 // File			: mafl_moneyjoba.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26739,7 +26739,7 @@ void CNpcScript::mafl_moneyjoba_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [페린 교환원] 기브머니
+// Title		: [Perin Exchanger] Givemoney
 // File			: mafl_givemoney.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26809,7 +26809,7 @@ void CNpcScript::mafl_givemoney_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: coa33
-// Title		: [청소부 NPC] 쿨브리즈
+// Title		: [Cleaner NPC] Coolbreeze
 // File			: mafl_maple.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26880,7 +26880,7 @@ void CNpcScript::mafl_maple_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: cialy
-// Title		: [유카타 장사꾼] 티파
+// Title		: [Yukata Merchant] Tipa
 // File			: mafl_tifa.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -26951,7 +26951,7 @@ void CNpcScript::mafl_tifa_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: vrdine
-// Title		: 좀비 사냥꾼 NPC 스네이크닥
+// Title		: Zombie Hunter NPC Snakedoc
 // File			: mafl_snakedak.txt
 // Save Type		: ANSI
 // Country Code		: KR

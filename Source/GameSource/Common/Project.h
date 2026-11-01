@@ -19,7 +19,7 @@
 
 #include "MiniGame.h"		//sun: 10, __EVE_MINIGAME
 
-#include "UltimateWeapon.h"	//sun: 9,10차 제련 __ULTIMATE
+#include "UltimateWeapon.h"	//sun: 9th/10th refining __ULTIMATE
 
 #if defined(__WORLDSERVER) // __WORLDSERVER
 #include "EventLua.h"
@@ -103,9 +103,9 @@ struct QuestProp
 	TCHAR	m_szNpcName[ 32 ];
 	WORD	m_nHeadQuest;
 	CHAR	m_nQuestType;
-	bool	m_bNoRemove; // TRUE일 경우 삭제 불가 
+	bool	m_bNoRemove; // If TRUE, cannot be deleted 
 
-	// 시작 - 조건 
+	// Start - conditions 
 	int		m_nParam[ 4 ];
 	char    m_nBeginCondPreviousQuestType;
 	WORD	m_anBeginCondPreviousQuest[ 6 ];
@@ -132,22 +132,22 @@ struct QuestProp
 	char	m_nBeginCondNotItemNum;
 	int		m_nBeginCondPKValue;
 	int		m_nBeginCondDisguiseMoverIndex;
-	// 시작 - 추가 
+	// Start - additions 
 	int  	m_nBeginSetAddItemIdx[ 4 ];
 	int		m_nBeginSetAddItemNum[ 4 ];
 	int		m_nBeginSetAddGold;
 	int     m_nBeginSetDisguiseMoverIndex;
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 	int		m_nBeginCondPetLevel;
 	int		m_nBeginCondPetExp;
 
-	int		m_nBeginCondTutorialState;		//sun: 12, 튜토리얼 개선
+	int		m_nBeginCondTutorialState;		//sun: 12, tutorial improvements
 
 	int		m_nBeginCondTSP;
 
 #ifdef __GUILD_HOUSE_MIDDLE
 
-	int		m_nBeginCondGuildWarWin;		// 길드워 승수..
+	int		m_nBeginCondGuildWarWin;		// Guild war win count..
 
 #endif // __GUILD_HOUSE_MIDDLE
 
@@ -155,19 +155,19 @@ struct QuestProp
 	QuestGoalData m_kBeginNpcData;
 	char m_szCharacterKey[64];
 
-	// 종료 - 조건  
-	int     m_nEndCondLimitTime; //  퀘스트 수행 제한 시간 
+	// End - conditions  
+	int     m_nEndCondLimitTime; //  Quest time limit 
 	QuestPropItem* m_paEndCondItem; 
 	char	m_nEndCondItemNum;
-	int     m_nEndCondKillNPCIdx[ MAX_QUEST_KILL_NPC_COUNT ]; // 죽여야할 NPC 인덱스 - 총 2개 
-	int     m_nEndCondKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ]; // 죽여야할 NPC 갯수 - 총 2개    
-	QuestGoalData m_KillNPCGoalData[ MAX_QUEST_KILL_NPC_COUNT ]; // 죽여야 할 NPC 목표 데이터
-	DWORD   m_dwEndCondPatrolWorld; // 정찰해야될 맵 
-	DWORD	m_dwPatrolDestinationID;	// 정찰 목적지 이름을 찾기 위한 ID
-	QuestGoalData m_PatrolWorldGoalData; // 정찰해야 할 지역 목표 데이터
-	CRect   m_rectEndCondPatrol; // 정찰해야될 장소 영역 
-	CHAR    m_szEndCondCharacter[64]; // 퀘스트를 완수를 판단할 캐릭터 키(NULL이면 자신)
-	QuestGoalData m_MeetCharacterGoalData; // 퀘스트 완수를 판단할 캐릭터 목표 데이터
+	int     m_nEndCondKillNPCIdx[ MAX_QUEST_KILL_NPC_COUNT ]; // Index of NPCs to kill - 2 total 
+	int     m_nEndCondKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ]; // Count of NPCs to kill - 2 total    
+	QuestGoalData m_KillNPCGoalData[ MAX_QUEST_KILL_NPC_COUNT ]; // Target data for NPCs to kill
+	DWORD   m_dwEndCondPatrolWorld; // Map to scout 
+	DWORD	m_dwPatrolDestinationID;	// ID used to look up the scouting destination name
+	QuestGoalData m_PatrolWorldGoalData; // Target data for areas to scout
+	CRect   m_rectEndCondPatrol; // Area of the place to scout 
+	CHAR    m_szEndCondCharacter[64]; // Character key used to judge quest completion (self if NULL)
+	QuestGoalData m_MeetCharacterGoalData; // Character target data used to judge quest completion
 	CHAR*   m_lpszEndCondMultiCharacter; 
 	int		m_nEndCondSkillIdx;
 	char	m_nEndCondSkillLvl;
@@ -177,16 +177,16 @@ struct QuestProp
 	int		m_nEndCondGold;
 	BYTE	m_nEndCondLevelMin;	
 	BYTE	m_nEndCondLevelMax;
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession system	Neuz, World, Trans
 	int		m_nEndCondExpPercentMin;	
 	int		m_nEndCondExpPercentMax;
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 	int		m_nEndCondPetLevel;
 	int		m_nEndCondPetExp;
 
-	int		m_nEndCondDisguiseMoverIndex; // 변신 
-	char	m_nEndCondParty; // 파티 여부 (솔로,파티,길드)  
+	int		m_nEndCondDisguiseMoverIndex; // Transformation 
+	char	m_nEndCondParty; // Party status (solo, party, guild)  
 	char 	m_nEndCondPartyNumComp; 
 	WORD 	m_nEndCondPartyNum; 
 	char	m_nEndCondPartyLeader;
@@ -194,31 +194,31 @@ struct QuestProp
 	char 	m_nEndCondGuildNumComp; 
 	WORD	m_nEndCondGuildNum; 
 	char	m_nEndCondGuildLeader; 
-	BYTE	m_nEndCondState; // 스테이트 여부  
+	BYTE	m_nEndCondState; // State status  
 	BYTE    m_nEndCondCompleteQuestOper; // 0 = or, 1 = and
-	WORD	m_nEndCondCompleteQuest[ 6 ]; // 완료 퀘스트 여부. 시나리오 퀘스트에 필요 
+	WORD	m_nEndCondCompleteQuest[ 6 ]; // Whether quest is completed. Needed for scenario quests 
 	CHAR    m_szEndCondDlgCharKey[ 64 ];
-	QuestGoalData m_DialogCharacterGoalData; // 대화해야 할 캐릭터 목표 데이터
+	QuestGoalData m_DialogCharacterGoalData; // Target data for characters to talk to
 	CHAR    m_szEndCondDlgAddKey[ 64 ];
 	CHAR    m_szPatrolZoneName[ 64 ];
 	int		m_nEndCondTSP;
 
 #ifdef __GUILD_HOUSE_MIDDLE
 
-	int		m_nEndCondGuildWarWin;		// 길드워 승수..
+	int		m_nEndCondGuildWarWin;		// Guild war win count..
 
 #endif // __GUILD_HOUSE_MIDDLE
 
-	// EndDialog 대화시 지급할 아이템(일종의 보상)
+	// Item to give at EndDialog conversation (a kind of reward)
 	int		m_nDlgRewardItemIdx[ 4 ];
 	int		m_nDlgRewardItemNum[ 4 ];
-	// 종료 - 제거 
+	// End - removal 
 	DWORD		m_dwEndRemoveItemIdx[ 8 ];
 	int		m_nEndRemoveItemNum[ 8 ];
 	int		m_nEndRemoveGold;
 	int		m_anEndRemoveQuest[ MAX_QUESTREMOVE ];
 	int		m_nEndRemoveTSP;
-	// 보상 
+	// Reward 
 	QuestPropItem* m_paEndRewardItem; 
 	int		m_nEndRewardItemNum;
 	int		m_nEndRewardGoldMin;
@@ -228,14 +228,14 @@ struct QuestProp
 //sun: 8, // __S8_PK
 	int		m_nEndRewardPKValueMin;
 	int		m_nEndRewardPKValueMax;
-//sun: 9차 추가분
+//sun: 9th addition
 	int		m_nEndRewardTeleport;
 	D3DXVECTOR3		m_nEndRewardTeleportPos;
 
-	BOOL	m_bEndRewardPetLevelup;	//sun: 9, 9-10차 펫
+	BOOL	m_bEndRewardPetLevelup;	//sun: 9, 9th-10th pet
 
 	int		m_nEndRewardSkillPoint;
-	bool    m_bEndRewardHide; // 보상 목록을 보일지 여부
+	bool    m_bEndRewardHide; // Whether to show the reward list
 	bool    m_bRepeat;
 	int		m_nEndRewardTSP;
 
@@ -246,9 +246,9 @@ struct QuestProp
 #endif
 	QuestState*	m_questState[ 16 ];
 #ifdef DAILY_QUEST
-	int		m_nCheckBuffIndex;		// 퀘스트 진행 시 중복 버프 인덱스(해당 버프가 있으면 퀘스트 진행 불가)
-	int		m_nRewardBuffIndex;			// 퀘스트 보상 버프 인덱스
-	int		m_nRewardBuffTime;			// 퀘스트 보상 버프 유지시간
+	int		m_nCheckBuffIndex;		// Duplicate buff index during quest progress (quest cannot proceed if that buff is present)
+	int		m_nRewardBuffIndex;			// Quest reward buff index
+	int		m_nRewardBuffTime;			// Quest reward buff duration
 #endif // DAILY_QUEST
 };
 
@@ -298,7 +298,7 @@ typedef struct tagATKSTYLE
 
 typedef struct tagADDEXPPARTY
 {
-	DWORD	Exp, Level;	//  협동 추가 경험치 / 제공레벨
+	DWORD	Exp, Level;	//  Cooperative bonus EXP / provided level
 } ADDEXPPARTY,* LPADDEXPPARTY;
 
 
@@ -309,19 +309,19 @@ struct MotionProp
 	DWORD	dwAction;
 	DWORD	dwMotion;
 	DWORD	dwPlay;				// 0:1play    1:cont		2:loop
-	DWORD	dwRequireLv;		// 여구 레벨 
-	DWORD	dwRequireExp;		// 요구 경험치 
-	TCHAR	szName[ 32 ];		// 표시 단어 
-	TCHAR	szRoot[ 32 ];		// 루트 명칭 
-	TCHAR	szLink[ 128];		// 링크 단어 
-	TCHAR	szIconName[ 32 ];	// 아이콘 파일 네임 
-	TCHAR	szDesc[ 128 ];		// 설명 
+	DWORD	dwRequireLv;		// Required level 
+	DWORD	dwRequireExp;		// Required EXP 
+	TCHAR	szName[ 32 ];		// Display word 
+	TCHAR	szRoot[ 32 ];		// Root name 
+	TCHAR	szLink[ 128];		// Link word 
+	TCHAR	szIconName[ 32 ];	// Icon file name 
+	TCHAR	szDesc[ 128 ];		// Description 
 	CTexture*	pTexture;
 };
 
 typedef struct _VENDOR_ITEM 
 {
-	DWORD	m_dwItemId;		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+	DWORD	m_dwItemId;		//sun: 11, use shop with chips (guild battle related)
 
 	int		m_nItemkind3;
 	int		m_nItemJob;
@@ -351,7 +351,7 @@ typedef struct _NPC_BUFF_SKILL
 //	CString			m_strName;
 //	CHAR			m_szChar[ 64 ];
 //	CHAR			m_szDialog[ 64 ];
-//	CHAR			m_szDlgQuest[ 64 ];		// TODO_raiders: 사용하지 않는다. 제거 
+//	CHAR			m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove 
 //	int				m_nStructure;
 //	int				m_nEquipNum;
 //	DWORD			m_dwMoverIdx;
@@ -365,18 +365,18 @@ typedef struct _NPC_BUFF_SKILL
 //	CString			m_venderSlot[ 4 ];
 //	CPtrArray		m_venderItemAry[ 4 ];
 //
-//	CWordArray		m_awSrcQuest; // 이 캐릭터가 소유한 퀘스트 아이디 목록 
-//	CWordArray		m_awDstQuest; // 이 캐릭터가 소유한 퀘스트 아이디 목록 
+//	CWordArray		m_awSrcQuest; // List of quest IDs owned by this character 
+//	CWordArray		m_awDstQuest; // List of quest IDs owned by this character 
 //	CUIntArray		m_anSrcQuestItem; 
 //	CUIntArray		m_anDstQuestItem; 
 //	void Clear();
 //
-//	DWORD			m_dwContributionID;				//협동 기부 ID : 
+//	DWORD			m_dwContributionID;				//Cooperative contribution ID : 
 //
 ////	typedef			std::vector< DWORD >		DWORDArray;
 ////	DWORDArray		m_anContributionIDList;
 //
-////sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+////sun: 11, use shop with chips (guild battle related)
 //	int				m_nVenderType;
 //	CPtrArray		m_venderItemAry2[ 4 ];
 //
@@ -384,7 +384,7 @@ typedef struct _NPC_BUFF_SKILL
 //
 //	std::vector<DWORD>	m_vecdwLanguage;
 //	BOOL			bOutput;
-////sun: 13, 퀘스트 NPC위치 알림
+////sun: 13, quest NPC location notification
 //	DWORD			m_dwWorldId;
 //	D3DXVECTOR3		m_vPos;
 //
@@ -414,7 +414,7 @@ typedef struct tagCHARACTER
 	CHAR												m_szKey[ 64 ];
 	CHAR												m_szChar[ 64 ];
 	CHAR												m_szDialog[ 64 ];
-	CHAR												m_szDlgQuest[ 64 ];		// TODO_raiders: 사용하지 않는다. 제거 
+	CHAR												m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove 
 	CString												m_venderSlot[ 4 ];
 
 	D3DXVECTOR3											m_vPos;
@@ -433,15 +433,15 @@ typedef struct tagCHARACTER
 	DWORD												m_dwHairMesh;
 	DWORD												m_dwHeadMesh;
 	DWORD												m_dwHairColor;
-	DWORD												m_dwContributionID;				//협동 기부 ID : 
+	DWORD												m_dwContributionID;				//Cooperative contribution ID : 
 
 	DWORD												m_adwEquip[ MAX_HUMAN_PARTS ];
 	BOOL												m_abMoverMenu[ MAX_MOVER_MENU ];
 
 	RANDOM_ITEM											m_randomItem;
 
-	CWordArray											m_awSrcQuest; // 이 캐릭터가 소유한 퀘스트 아이디 목록 
-	CWordArray											m_awDstQuest; // 이 캐릭터가 소유한 퀘스트 아이디 목록 
+	CWordArray											m_awSrcQuest; // List of quest IDs owned by this character 
+	CWordArray											m_awDstQuest; // List of quest IDs owned by this character 
 	CUIntArray											m_anSrcQuestItem; 
 	CUIntArray											m_anDstQuestItem; 
 	CPtrArray											m_venderItemAry[ 4 ];
@@ -525,17 +525,17 @@ typedef struct _DIE_PENALTY
 //sun: 8, // __S8_PK
 typedef struct _CHAO_PROPENSITY
 {
-	DWORD	dwPropensityMin;		/// 성향 수치 Min
-	DWORD	dwPropensityMax;		/// 성향 수치 Max
-	int		nEquipDorpMin;			/// 착용아이템 드롭 개수 Min
-	int		nEquipDorpMax;			/// 착용아이템 드롭 개수 Max
-	int		nInvenDorpMin;			/// 인벤아이템 드롭 개수 Min
-	int		nInvenDorpMax;			/// 인벤아이템 드롭 개수 Max
-	int		nShop;					/// 상점 이용 유/무
-	int		nBank;					/// 창고 이용 유/무
-	int		nFly;					/// 비행 이용 유/무
-	int		nGuardAttack;			/// 경비병 공격 유/무
-	int		nVendor;				/// 개인상점 이용 및 개설 유/무
+	DWORD	dwPropensityMin;		/// Disposition value Min
+	DWORD	dwPropensityMax;		/// Disposition value Max
+	int		nEquipDorpMin;			/// Equipped item drop count Min
+	int		nEquipDorpMax;			/// Equipped item drop count Max
+	int		nInvenDorpMin;			/// Inventory item drop count Min
+	int		nInvenDorpMax;			/// Inventory item drop count Max
+	int		nShop;					/// Shop use allowed/not allowed
+	int		nBank;					/// Storage use allowed/not allowed
+	int		nFly;					/// Flying allowed/not allowed
+	int		nGuardAttack;			/// Guard attack yes/no
+	int		nVendor;				/// Private shop use and opening allowed/not allowed
 	_CHAO_PROPENSITY()
 	{
 		dwPropensityMin = 0;
@@ -553,16 +553,16 @@ typedef struct _CHAO_PROPENSITY
 } CHAO_PROPENSITY, *PCHAO_PROPENSITY;
 typedef struct _PK_SETTING
 {
-	DWORD	dwGeneralColor;			/// 색 : 일반(흰색)
-	DWORD	dwReadyColor;			/// 색 : 준카오(핑크색)
-	DWORD	dwChaoColor;			/// 색 : 카오(레드색)
-	int		nGeneralAttack;			/// 일반인을 공격했을시 준카오가 되는 시간
-	int		nReadyAttack;			/// 준카오를 공격했을시 준카오가 되는 시간
-	int     nLimitLevel;			/// 카오를 할수 있는 레벨
-	int		nDiePropensityMin;		/// 죽으면 성향치 깍이는 Min
-	int		nDiePropensityMax;		/// 죽으면 성향치 깍이는 Max
-	std::map<int, CHAO_PROPENSITY> mapPropensityPenalty;	/// 성향수치 단계별 Penalty
-	std::map<int, DWORD> mapLevelExp;					/// 레벨에 따른 경험치
+	DWORD	dwGeneralColor;			/// Color: normal (white)
+	DWORD	dwReadyColor;			/// Color: semi-chaos (pink)
+	DWORD	dwChaoColor;			/// Color: chaos (red)
+	int		nGeneralAttack;			/// Time to become semi-chaos after attacking a normal player
+	int		nReadyAttack;			/// Time to become semi-chaos after attacking a semi-chaos player
+	int     nLimitLevel;			/// Level at which one can become chaos
+	int		nDiePropensityMin;		/// Disposition lost on death Min
+	int		nDiePropensityMax;		/// Disposition lost on death Max
+	std::map<int, CHAO_PROPENSITY> mapPropensityPenalty;	/// Penalty per disposition level
+	std::map<int, DWORD> mapLevelExp;					/// EXP by level
 	_PK_SETTING()
 	{
 		dwGeneralColor = 0;
@@ -599,7 +599,7 @@ inline void LOG_CALLSTACK()
 
 #if defined(__INTERNALSERVER)
 	__asm int 3
-	//int *p = NULL;		// 콜스택을 추적하기 위해 죽인다
+	//int *p = NULL;		// Crash on purpose to trace the call stack
 	//*p = 1;
 #endif
 }
@@ -712,7 +712,7 @@ public:
 //	PPACKITEMELEM	Open( DWORD dwPackItem );
 //};
 
-//"PPACKITEMELEM" "CPackItem" 테스트 끝난후 두개의 키워드 지우기
+//"PPACKITEMELEM" "CPackItem" After testing is done, delete the two keywords
 class FLPackItemProp
 {
 public:
@@ -862,7 +862,7 @@ typedef	struct	_RANDOMOPTITEM
 		{	nId	= 0;	nLevel	= 0;	*pszString	= '\0';	dwProbability	= 0;	}
 }	RANDOMOPTITEM, *PRANDOMOPTITEM;
 
-//sun: 11, 각성, 축복
+//sun: 11, awakening, blessing
 #define	MAX_RANDOMOPTITEM		256
 
 class CRandomOptItemGen
@@ -871,8 +871,8 @@ class CRandomOptItemGen
 	RANDOMOPTITEM	m_aRandomOptItem[MAX_RANDOMOPTITEM];
 	std::map<int, int>	m_mapid;
 
-//sun: 10차 전승시스템	Neuz, World, Trans
-	int		m_anIndex[MAX_MONSTER_LEVEL];	// 15차 히어로 레벨확장
+//sun: 10th Succession system	Neuz, World, Trans
+	int		m_anIndex[MAX_MONSTER_LEVEL];	// 15th hero level expansion
 
 public:
 //	Constructions
@@ -948,30 +948,30 @@ private:
 	std::map<std::string, DWORD>			m_mapMVI;
 	std::map<std::string, DWORD>			m_mapCtrl;
 #ifdef __CLIENT
-	CDWordArray					m_aStateQuest; // 스테이트 사용 여부를 체크할 배열 
+	CDWordArray					m_aStateQuest; // Array to check whether states are in use 
 #endif
 
-	std::map< int, CString >			m_mapQuestDestination;		// 퀘스트 목적지 설명
-	std::map< int, CString >			m_mapPatrolDestination;		// 정찰 목적지 이름
+	std::map< int, CString >			m_mapQuestDestination;		// Quest destination description
+	std::map< int, CString >			m_mapPatrolDestination;		// Scouting destination name
 
 public:
-	static FLOAT				m_fItemDropRate;			// 몬스터 아이템 드롭률
-	static FLOAT				m_fGoldDropRate;			// 몬스터 페냐 드롭률
-	static FLOAT				m_fMonsterExpRate;			// 몬스터 경험치룰
-	static FLOAT				m_fMonsterHitRate;			// 몬스터 공격률
-	static FLOAT				m_fShopCost;				// 상점가격
+	static FLOAT				m_fItemDropRate;			// Monster item drop rate
+	static FLOAT				m_fGoldDropRate;			// Monster Penya drop rate
+	static FLOAT				m_fMonsterExpRate;			// Monster EXP rate
+	static FLOAT				m_fMonsterHitRate;			// Monster attack rate
+	static FLOAT				m_fShopCost;				// Shop price
 	static FLOAT				m_fSkillExpRate;
 
-	static DWORD				m_dwVagSP;					// 방랑자 스킬의 레벨업때 필요한 SP포인트
-	static DWORD				m_dwExpertSP;				// 1차직업 스킬의 레벨업때 필요한 SP포인트
-	static DWORD				m_dwProSP;					// 2차직업 스킬의 레벨업때 필요한 SP포인트
-	static DWORD				m_dwLegendSP;				// 3차직업 스킬의 레벨업때 필요한 SP포인트
+	static DWORD				m_dwVagSP;					// SP points needed to level up a Vagrant skill
+	static DWORD				m_dwExpertSP;				// SP points needed to level up a 1st-class skill
+	static DWORD				m_dwProSP;					// SP points needed to level up a 2nd-class skill
+	static DWORD				m_dwLegendSP;				// SP points needed to level up a 3rd-class skill
 
 	std::map<u_long, CMover*>		m_idPlayerToUserPtr;
 	CObjMap						m_objmap;
 	CModelMng					m_modelMng;
 	int							m_nMoverPropSize;
-	MoverProp*					m_pPropMover;				// m_aPropMover배열에 메모리 침범이 있어서 수정함.04.10.14
+	MoverProp*					m_pPropMover;				// m_aPropMover array had a memory overrun, so it was fixed.04.10.14
 	CIndexArray< SkillProp >	m_aPartySkill;
 	CIndexArray< CtrlProp >		m_aPropCtrl;
 	CIndexArray< MotionProp >	m_aPropMotion;
@@ -1001,9 +1001,9 @@ public:
 	ADDEXPPARTY					m_aAddExpParty[ MAX_ADDEXPPARTY ];
 	CPtrArray					m_itemKindAry[ MAX_ITEM_KIND3 ];
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-	int							m_aExpUpItem[7][_MAX_ENCHANT_LEVEL+1];	// +0 ~ +10까지의 추가능력치.
+	int							m_aExpUpItem[7][_MAX_ENCHANT_LEVEL+1];	// Additional stats from +0 to +10.
 #else
-	int							m_aExpUpItem[6][_MAX_ENCHANT_LEVEL+1];	// +0 ~ +10까지의 추가능력치.
+	int							m_aExpUpItem[6][_MAX_ENCHANT_LEVEL+1];	// Additional stats from +0 to +10.
 #endif
 	DWORD						m_adwExpDropLuck[122][11];
 	SETITEMAVAIL				m_aSetItemAvail[11];
@@ -1026,10 +1026,10 @@ public:
 #endif
 	
 #ifdef __S1108_BACK_END_SYSTEM
-	FLOAT						m_fMonsterRebirthRate;	// 몬스터 리스폰률(시간)
-	FLOAT						m_fMonsterHitpointRate;	// 몬스터 생명력률
-	FLOAT						m_fMonsterAggressiveRate;	// 선공몬스터률
-	FLOAT						m_fMonsterRespawnRate;	// 몬스터 리스폰률(몬스터숫자)
+	FLOAT						m_fMonsterRebirthRate;	// Monster respawn rate (time)
+	FLOAT						m_fMonsterHitpointRate;	// Monster HP rate
+	FLOAT						m_fMonsterAggressiveRate;	// Aggressive monster rate
+	FLOAT						m_fMonsterRespawnRate;	// Monster respawn rate (monster count)
 	MONSTER_PROP				m_aMonsterProp[MAX_MONSTER_PROP];	// Monster Prop
 	MONSTER_PROP				m_aAddProp[MAX_MONSTER_PROP];	// Monster Prop
 	char						m_aRemoveProp[MAX_MONSTER_PROP][32];	// Monster Prop
@@ -1039,13 +1039,13 @@ public:
 	char						m_chGMChat[10][256];
 #endif // __S1108_BACK_END_SYSTEM
 	
-//sun: 제련 이팩트 향상 버전
+//sun: improved refining effect version
 	int				m_nEnchantLimitLevel[3];
 	float			m_fEnchantLevelScal[2][10];
 
-	CMiniGame		m_MiniGame;			//sun: 10, __EVE_MINIGAME 미니게임
+	CMiniGame		m_MiniGame;			//sun: 10, __EVE_MINIGAME mini-game
 
-	CUltimateWeapon	m_UltimateWeapon;	//sun: 9,10차 제련 __ULTIMATE
+	CUltimateWeapon	m_UltimateWeapon;	//sun: 9th/10th refining __ULTIMATE
 
 #if defined(__WORLDSERVER) // __WORLDSERVER
 	CEventLua m_EventLua;
@@ -1070,7 +1070,7 @@ public:
 #endif // __IMPROVE_MAP_SYSTEM
 
 public:
-	BOOL			LoadPropEnchant( LPCTSTR lpszFileName );		//sun: 제련 이팩트 향상 버전
+	BOOL			LoadPropEnchant( LPCTSTR lpszFileName );		//sun: improved refining effect version
 	static void		ReadConstant( CScript& script );
 	static BOOL		LoadConstant( LPCTSTR lpszFileName );
 	static void		SetGlobal( UINT type, float fValue );
@@ -1152,7 +1152,7 @@ public:
 	void			LoadSkill();
 
 	BOOL			LoadMiniGame();				//sun: 10, __EVE_MINIGAME
-	BOOL			LoadUltimateWeapon();		//sun: 9,10차 제련 __ULTIMATE
+	BOOL			LoadUltimateWeapon();		//sun: 9th/10th refining __ULTIMATE
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	BOOL			Load_GemAbility();
@@ -1161,7 +1161,7 @@ public:
 #ifdef __WORLDSERVER
 	FLWSUser*			GetUser( OBJID objid );
 	BOOL			SortDropItem( void );
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 private:
 	int			m_nMaxSequence;
 public:
@@ -1215,7 +1215,7 @@ public:
 	BOOL LoadPropMapComboBoxData( const CString& strFileName );
 #endif // __IMPROVE_MAP_SYSTEM
 
-	BOOL m_bLoadedMoverProp;		//gmbpigsun( 20120719 ) : 캐릭터 선택창을 위한 필수로딩 요소, for __CLIENT
+	BOOL m_bLoadedMoverProp;		//gmbpigsun( 20120719 ) : Required loading element for the character selection window, for __CLIENT
 #endif // __CLIENT
 
 	
@@ -1239,7 +1239,7 @@ inline CHAO_PROPENSITY CProject::GetPropensityPenalty( DWORD dwPropensity )
 			return Propensity;
 	}
 	
-	it = m_PKSetting.mapPropensityPenalty.find( 8 );	// 못찾으면 마지막 8단계로 보냄 // 꼭 있어야함
+	it = m_PKSetting.mapPropensityPenalty.find( 8 );	// If not found, send to the last stage 8 // must exist
 	if( it != m_PKSetting.mapPropensityPenalty.end() )
 		return it->second;
 

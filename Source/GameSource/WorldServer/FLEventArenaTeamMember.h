@@ -54,7 +54,7 @@ private:
 	T_EVENT_ARENA_TEAM_MEMBER_INFO	m_tInfo;
 	T_EVENT_ARENA_TEAM_MEMBER_INFO	m_tOldInfo;
 
-	FLWSUser*						m_pUser;					// 유저 포인터
+	FLWSUser*						m_pUser;					// User pointer
 
 };
 

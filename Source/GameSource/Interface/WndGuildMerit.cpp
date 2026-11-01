@@ -11,11 +11,11 @@ extern	CDPClient	g_DPlay;
 #endif 
 
 /****************************************************
-  WndId : APP_GUILD_MERIT - 길드공헌창
+  WndId : APP_GUILD_MERIT - Guild contribution window
   CtrlId : WIDC_EDIT1 - 
-  CtrlId : WIDC_STATIC1 - PXP지원 :
+  CtrlId : WIDC_STATIC1 - PXP support:
   CtrlId : WIDC_CHECK1 - 
-  CtrlId : WIDC_STATIC2 - 지 원 금   :
+  CtrlId : WIDC_STATIC2 - Support fund:
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_BUTTON2 - Button
 ****************************************************/
@@ -36,13 +36,13 @@ void CWndGuildMerit::OnDraw( C2DRender* p2DRender )
 void CWndGuildMerit::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_LISTBOX1 );
 	
 	m_wndctrlMerit.Create( WLVS_ICON | WBS_NODRAWFRAME, lpWndCtrl->rect, this, 100 );
 	
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -56,7 +56,7 @@ void CWndGuildMerit::OnInitialUpdate()
 	pWndEdit->SetString( szNumber );
 	pWndEdit->SetFocus();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildMerit::Initialize( CWndBase* pWndParent, DWORD ) 
 { 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_MERIT1, 0, CPoint( 0, 0 ), pWndParent );
@@ -77,39 +77,39 @@ void CWndGuildMerit::OnLButtonDown( UINT nFlags, CPoint point )
 } 
 
 /*
-TID_GAME_GUILDNEEDGOLD 길드창고에 페냐가 부족하여 망토를 생성할 수 없습니다. 
-TID_GAME_GUILDMERITSTUFF 길드에 페냐와 경험치를 공헌했습니다. 
-TID_GAME_GUILDMERITMAXLEVEL 길드의 레벨이 상승하지 않는 단계이므로 공헌이 되지 않습니다. 
-TID_GAME_GUILDMERITLOWPXP PXP가 100% 되지 않아 공헌도가 올라지 않았습니다. 
-TID_GAME_GUILDMERITMAXGOLD 공헌할 수 있는 최대를 넘었습니다. 
-TID_GAME_GUILDMAXBANKGOLD 길드창고에 42억페냐가 넘는 금액이 있습니다. 
-TID_GAME_GUILDNOTENGGOLD 인벤토리에 가진 페냐가 부족하여 창고에 페냐를 넣지 못했습니다. 
-TID_GAME_GUILDMERITSYSERROR 시스템 영향으로 공헌이 되지않았습니다.  
+TID_GAME_GUILDNEEDGOLD Cannot create the cloak because the guild bank lacks Penya. 
+TID_GAME_GUILDMERITSTUFF Contributed Penya and experience to the guild. 
+TID_GAME_GUILDMERITMAXLEVEL The guild level can no longer rise, so no contribution was made. 
+TID_GAME_GUILDMERITLOWPXP PXP is not at 100%, so contribution did not increase. 
+TID_GAME_GUILDMERITMAXGOLD Exceeded the maximum contribution. 
+TID_GAME_GUILDMAXBANKGOLD The guild bank holds more than 4.2 billion Penya. 
+TID_GAME_GUILDNOTENGGOLD Could not deposit Penya because the inventory has insufficient Penya. 
+TID_GAME_GUILDMERITSYSERROR Contribution failed due to a system error.  
 */
-// 에러 메시지들.
+// Error messages.
 void CGuild::MeritResultMsg( CONTRIBUTION_RESULT cbResult )
 {
 	switch( cbResult )
 	{
-	case CONTRIBUTION_OK:	// 공헌 성공 - 이건 서버에서 검사해보고 됐을때 보내주자.
+	case CONTRIBUTION_OK:	// Contribution success - send this after the server has checked it.
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITSTUFF ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITSTUFF ) );
 		break;
-	case CONTRIBUTION_FAIL_MAXLEVEL:	// 길드가 이미 최고레벨에 올랐을때.
+	case CONTRIBUTION_FAIL_MAXLEVEL:	// When the guild has already reached max level.
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
 		break;
-//	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP:	// 길드PXP가 한계치(42억)를 넘었을때.
+//	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP:	// When guild PXP exceeds the limit (4.2 billion).
 //		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
 //		break;
-	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA:// 길드페냐가 한계치(42억)를 넘었을때.
+	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA:// When guild Penya exceeds the limit (4.2 billion).
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMAXBANKGOLD ), NULL, prj.GetTextColor( TID_GAME_GUILDMAXBANKGOLD ) );
 		break;
-	case CONTRIBUTION_FAIL_INVALID_CONDITION:	// 서버이상으로 공헌이 실패.
+	case CONTRIBUTION_FAIL_INVALID_CONDITION:	// Contribution failed due to a server error.
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITSYSERROR ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITSYSERROR ) );
 		break;
-//	case CONTRIBUTION_FAIL_OVERFLOW_PXP:	// 개인PXP가 한계치(42억)를 넘었을때.
+//	case CONTRIBUTION_FAIL_OVERFLOW_PXP:	// When personal PXP exceeds the limit (4.2 billion).
 //		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
 //		break;
-	case CONTRIBUTION_FAIL_OVERFLOW_PENYA:	// 개인페냐가 한계치(42억)를 넘었을때.
+	case CONTRIBUTION_FAIL_OVERFLOW_PENYA:	// When personal Penya exceeds the limit (4.2 billion).
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXGOLD ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXGOLD ) );
 		break;
 	}
@@ -163,30 +163,30 @@ BOOL CWndGuildMerit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BUTTON1:		// OK
 		{
 			CWndEdit *pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
-			m_nPenya = atoi( pWndEdit->GetString() );		// 문자열을 숫자로 변환.
+			m_nPenya = atoi( pWndEdit->GetString() );		// Convert string to number.
 			if( m_nPenya < 0 )
 				m_nPenya = 0;
 			CGuild* pGuild = g_pPlayer->GetGuild();
 			if( pGuild )
 			{
-				// 페냐가 공헌가능한지 검사.
+				// Check whether Penya can be contributed.
 				if( m_nPenya )
 				{
 					CONTRIBUTION_RESULT cbResult = pGuild->CanContribute( 0, (DWORD)m_nPenya, g_pPlayer->m_idPlayer );
-					if( cbResult == CONTRIBUTION_OK )	// 페냐 공헌가능.
+					if( cbResult == CONTRIBUTION_OK )	// Penya can be contributed.
 						g_DPlay.SendGuildContribution( 0, m_nPenya );
-					pGuild->MeritResultMsg( cbResult );	// 안내메시지.
+					pGuild->MeritResultMsg( cbResult );	// Notice message.
 				}
 				
 				//*
-				// 공헌아이템
+				// Contribution item
 				if( m_nItem )
 				{
 					CONTRIBUTION_RESULT cbResult = pGuild->CanContribute( m_wndctrlMerit.GetTotalCount(), 0, g_pPlayer->m_idPlayer );
-					if( cbResult == CONTRIBUTION_OK )	// 아이템 공헌가능
+					if( cbResult == CONTRIBUTION_OK )	// Item can be contributed
 						g_DPlay.SendGuildContribution( 0, 0,  1);
 
-					pGuild->MeritResultMsg( cbResult );	// 안내메시지.
+					pGuild->MeritResultMsg( cbResult );	// Notice message.
 				}
 				
 				/**/
@@ -199,7 +199,7 @@ BOOL CWndGuildMerit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case 10000:
 	case WIDC_BUTTON2:		// NO
 		m_wndctrlMerit.RestoreItem();
-		Destroy();			// 걍 창 닫고 나감.
+		Destroy();			// Just close the window and leave.
 		break;
 	}
 
@@ -247,7 +247,7 @@ void CWndGuildMeritCtrl::OnDraw( C2DRender* p2DRender )
 	int nWidth	= rect.Width() / 32;
 	int nHeight		= rect.Height() / 32;
 
-	// 스크롤바 관련   
+	// Scroll bar related   
 	CPoint pt( 0, 0 );
 
 	nWidth = 6;

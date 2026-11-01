@@ -141,7 +141,7 @@ BOOL CDPMng::ReceiveMessage()
 		return FALSE;
 
 #pragma	warning( push )
-#pragma warning( disable : 4127 )	// 조건식이 상수입니다.
+#pragma warning( disable : 4127 )	// The conditional expression is constant.
 	while( 1 )
 #pragma	warning( pop )
 	{

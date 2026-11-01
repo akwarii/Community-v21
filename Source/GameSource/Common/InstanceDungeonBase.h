@@ -41,7 +41,7 @@ enum {	IDKIND_GENERAL = 0, IDKIND_COLOSSEUM	};
 const int COOLTIMECOUNT = 10;
 
 
-//-----------------------------------------------------상태 ----------------------------------------------------------------------//
+//-----------------------------------------------------State ----------------------------------------------------------------------//
 
 struct INDUN_INFO;
 
@@ -69,14 +69,14 @@ protected:
 
 
 
-struct FLAutoStartState : public ITimeAlarmState						//처음 Teleport되면. 
+struct FLAutoStartState : public ITimeAlarmState						//On first Teleport.
 {
 	virtual void		OnEnter( INDUN_INFO & info );
 	virtual void		OnLeave( INDUN_INFO & info );
 	virtual	void		OnAlarm( INDUN_INFO & info );
 };
 
-struct FLStageWaitingState : public ITimeAlarmState		//정상으로 깼을때. NextStage하고 
+struct FLStageWaitingState : public ITimeAlarmState		//When cleared normally. Do NextStage and
 {
 	virtual void		OnEnter( INDUN_INFO & info );
 	virtual void		OnLeave( INDUN_INFO & info );
@@ -164,14 +164,14 @@ typedef					std::vector< PairMonsterVec >	PairMonsterVec2D;
 
 //#include <boost/noncopyable.hpp>
 
-//진행 정보
+//Progress info
 struct INDUN_INFO //: boost::noncopyable
 {
 	INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID, const DWORD guildID = 0, const DWORD dwDungeonLevel = DUNGEON_LEVEL_NORMAL );
 	void	Serialize( CAr & ar );
 	
 
-#ifdef __WORLDSERVER		//---- 콜로세움
+#ifdef __WORLDSERVER		//---- Colosseum
 	BOOL					IsValidState_( ITimeAlarmState * pState );
 
 	void					SetState( ITimeAlarmState * pState, const DWORD dwAlarmIntervalTick );
@@ -182,11 +182,11 @@ public:
 
 	ITimeAlarmState *		m_pState;
 	//BOOL					bNotEnter;		
-	BOOL					bCreateAndEntered;				//비동기 텔레포트로 인해 입던한 사람이 있나 감지
+	BOOL					bCreateAndEntered;				//Detect whether someone entered the dungeon due to asynchronous teleport
 	BOOL					bCallRealMonster;
 	DWORD					dw10000AdditionalRealMonsterRate;
 
-	PairMonsterVec2D		vec2DPairMonsterList;			//Stage별 몬스터 리스트
+	PairMonsterVec2D		vec2DPairMonsterList;			//Monster list per Stage
 	CalledMonsterVec		vecCalledMonster;
 
 	FLAutoStartState			AutoStartState;	
@@ -197,7 +197,7 @@ public:
 
 	FLAllDieWaitingState		AllDieWaitingState;
 	FLExpiredTimeWaitingState	ExpiredTimeWaitingState;
-#endif // __WORLDSERVER		//---- 콜로세움
+#endif // __WORLDSERVER		//---- Colosseum
 
 
 
@@ -299,7 +299,7 @@ public:
 	INDUN_INFO *	CreateDungeon( const DWORD dwDungeonId, const DWORD dwWorldId, const ULONG uMultiKey, const DWORD dwGuildID, const int eDungeonLevel );
 	BOOL	DestroyDungeon( INDUN_INFO & ID_Info, DWORD dwDungeonId );
 	void	DestroyAllDungeonByDungeonID( DWORD dwDungeonId );
-	void	DestroyAllDungeonByMultiKey( ULONG uMultiKey );		//현재까지는 CoreServer만 사용.
+	void	DestroyAllDungeonByMultiKey( ULONG uMultiKey );		//Only CoreServer uses it so far.
 
 	void	SetDungeonCoolTimeInfo( COOLTIME_INFO CT_Info, DWORD dwPlayerId );
 	void	ResetDungeonCoolTimeInfo( DWORD dwWorldId, DWORD dwDungeonId );
@@ -331,7 +331,7 @@ private:
 
 
 	int				m_nIDType;
-	MAP_IDBASE		m_mapID;						//파티 던전 정보 리스트
+	MAP_IDBASE		m_mapID;						//Party dungeon info list
 	MAP_CTINFO		m_mapCTInfo;
 
 #ifdef __CORESERVER
@@ -367,7 +367,7 @@ public:
 				dwMailTitleTID( 0 ), dwMailTextTID( 0 )
 				{}
 
-			//---- 콜로세움
+			//---- Colosseum
 			//typedef					std::vector< DWORD /*TimeLimitTick */>	TimeLimitVec;
 			typedef					FLVector_autoDelete< IDungeonReward * >	RewardVec;
 
@@ -376,10 +376,10 @@ public:
 			int						nMinLevel;
 			int						nMaxLevel;
 			
-			//정보
+			//Info
 			int						nMaxStage;
 
-			//시간 간격
+			//Time interval
 			DWORD					dwAutoStart_WaitingTick;
 			DWORD					dwStartStage_WaitingTick;
 			DWORD					dwComplete_WaitingTick;
@@ -400,13 +400,13 @@ public:
 
 		DWORD					dwClass;
 		DWORD					dwCoolTime;
-		BOOL					bColosseumStyle;			//콜로세움 스타일
+		BOOL					bColosseumStyle;			//Colosseum style
 		
 		FLLevelProp				arrLevelProp[ DUNGEON_LEVEL_MAX ];
 
 		std::map<int/*Stage*/, D3DXVECTOR3>	mapTeleportPos;
 #ifdef PARTY_WARP
-		BOOL					bPartyWarp;					// 파티워프 여부
+		BOOL					bPartyWarp;					// Whether party warp
 		int						nTicketIndex;
 #endif // PARTY_WARP
 	};
@@ -416,7 +416,7 @@ private:
 	typedef std::map<DWORD/*WorldID*/, DUNGEON_DATA> MAP_IDDATA;			//WorldID -> FLWorldID
 	MAP_IDDATA m_mapDungeonData;
 
-	// 난이도 들어가야함.
+	// Difficulty needs to be added.
 	BOOL		CheckClassLevel( FLWSUser* pUser, DWORD dwWorldId, DWORD eDungeonLevel );
 
 	int			GetCurrStage( DWORD dwWorldId, DWORD dwDungeonId );
@@ -432,7 +432,7 @@ private:
 protected:
 	BOOL		respawnOneMonster( CWorld & World, const PAIR_MONSTER & Monster, const int nStage, INDUN_INFO & io_info );
 
-	BOOL	TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, DWORD dwDungeonId, const DWORD dwGuildID, DWORD eDungeonLevel );	//없으면 던전 생성
+	BOOL	TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, DWORD dwDungeonId, const DWORD dwGuildID, DWORD eDungeonLevel );	//Create the dungeon if none exists
 	void	SetLeaveMarkingPos( FLWSUser* pUser, DWORD dwWorldId, D3DXVECTOR3 vPos );
 public:
 	BOOL	LeaveToOutside( FLWSUser* pUser, DWORD dwWorldId, DWORD dwDungeonId );

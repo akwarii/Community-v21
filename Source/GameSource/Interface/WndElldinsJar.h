@@ -19,7 +19,7 @@ namespace WndElldinsJar
 using namespace WndElldinsJar;
 
 //---------------------------------------------------------------------------------------------
-// 엘딘의 항아리
+// Eldin's Jar
 //---------------------------------------------------------------------------------------------
 class CWndElldinsJar		:	public CWndNeuz
 {
@@ -66,18 +66,18 @@ private:
 
 	CTexture*				m_pFillTexture;
 
-	FLItemElem*				m_pUnSealedElldinsJar;		// 봉인 해제 된 엘딘의 항아리
-	FLItemElem*				m_p1stPotion;				// 1번째 슬롯 포션 아이템
-	FLItemElem*				m_p2ndPotion;				// 2번째 슬롯 포션 아이템
+	FLItemElem*				m_pUnSealedElldinsJar;		// Unsealed Eldin's Jar
+	FLItemElem*				m_p1stPotion;				// 1st slot potion item
+	FLItemElem*				m_p2ndPotion;				// 2nd slot potion item
 
-	OBJID					m_dwUnSealElldinsJarID;		// 봉인 해제 된 엘딘의 항이리 아이템 아이디
-	OBJID					m_dw1stPostionID;			// 1번째 슬롯 포션 아이템 아이디
-	OBJID					m_dw2ndPostionID;			// 1번째 슬롯 포션 아이템 아이디
+	OBJID					m_dwUnSealElldinsJarID;		// Unsealed Eldin's Jar item id
+	OBJID					m_dw1stPostionID;			// 1st slot potion item id
+	OBJID					m_dw2ndPostionID;			// 1st slot potion item id
 
 	CWndButton*				m_pWndButtonOK;
 
-	CWndStatic*				m_pWndCurrentSavedHP;		// 현재 저장 된 체력
-	CWndStatic*				m_pWndCanBeMaximumSaveHP;	// 저장 가능한 최대 체력
+	CWndStatic*				m_pWndCurrentSavedHP;		// Currently stored HP
+	CWndStatic*				m_pWndCanBeMaximumSaveHP;	// Maximum storable HP
 
 	CRect					m_Rect[eSlot::eSlot_Max];
 

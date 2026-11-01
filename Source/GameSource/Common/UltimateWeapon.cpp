@@ -13,7 +13,7 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refine __ULTIMATE
 CUltimateWeapon::CUltimateWeapon()
 {
 #ifdef __WORLDSERVER
@@ -86,7 +86,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 	return TRUE;
 }
 
-// 아이템 착용 레벨에 따른 보석 종류
+// Gem type according to the item's equip level
 DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 {
 	for( DWORD i=0; i<m_vecMakeGemItem.size(); i++ )
@@ -163,7 +163,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 	return TRUE;
 }
 
-// 보석 합성시 부여 되는 능력(능력)
+// Ability granted when combining gems (ability)
 DWORD CUltimateWeapon::GetGemAbilityKindRandom( DWORD dwGemItemid )
 {
 	if( m_vecGemAbilityKind.empty() == TRUE )
@@ -179,13 +179,13 @@ DWORD CUltimateWeapon::GetGemAbilityKindRandom( DWORD dwGemItemid )
 	return NULL_ID;
 }
 
-// 보석 생성 - 무기 아이템 파괴
+// Create gem - destroys weapon item
 int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 {
 	FLItemElem* pItemElem	= pUser->m_Inventory.GetAtId( objItemId );
 	if( !IsUsableItem( pItemElem ) )
 		return ULTIMATE_CANCEL;
-	// 무기가 아닐 때
+	// When it is not a weapon
 	if( pItemElem->GetProp()->dwItemKind1 != IK1_WEAPON )
 	{
 #ifdef __INTERNALSERVER
@@ -193,7 +193,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}
-	// 일반무기나 유니크 아이템이 아닐 때
+	// When it is not a normal weapon or unique item
 	if(	pItemElem->GetProp()->dwReferStat1 != WEAPON_GENERAL &&
 		pItemElem->GetProp()->dwReferStat1 != WEAPON_UNIQUE )
 	{
@@ -203,13 +203,13 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 		return ULTIMATE_CANCEL;
 	}
 	
-	// 장착되어 있으면 취소
+	// Cancel if equipped
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}
-	// 레벨에 해당하는 보석 
+	// Gem corresponding to the level
 	DWORD dwItemId = GetGemKind( static_cast<DWORD>( pItemElem->GetProp()->nMinLimitLevel ) );
 	if( dwItemId == NULL_ID )
 		return ULTIMATE_CANCEL;
@@ -227,7 +227,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 		dwProb = it->second.dwUniqueProb;
 		nItemNum = it->second.nUniqueNum;
 	}
-	// 인벤토리가 부족할 때 - 취소
+	// When inventory is insufficient - cancel
 	FLItemElem itemElemTemp;
 	itemElemTemp.m_dwItemId = dwItemId;
 	itemElemTemp.m_nItemNum = nItemNum;
@@ -276,7 +276,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 	return ULTIMATE_FAILED;
 }
 
-// 무기에 보석 합성
+// Combine gem into weapon
 int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemId )
 {
 	FLItemElem* pItemElem	= pUser->m_Inventory.GetAtId( objItemId );
@@ -284,7 +284,7 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	if( !IsUsableItem( pItemElem ) || !IsUsableItem( pGemItemElem ) )
 		return ULTIMATE_CANCEL;
 
-	// 얼터멋 웨폰이 아닐 때
+	// When it is not an Ultimate weapon
 	if( pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE 
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 		&& !pItemElem->GetProp()->IsBarunaWeapon() 
@@ -293,21 +293,21 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 		return ULTIMATE_ISNOTULTIMATE;
 
 
-	// 장착되어 있으면 중단
+	// Stop if equipped
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}
 		
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 	size_t nCount=0;
 	for( ; nCount < pItemElem->GetUltimatePiercingSize(); nCount++ )
 		if( pItemElem->GetUltimatePiercingItemID( nCount ) == 0 )
 			break;
 		
-	// 빈곳이 없으면 중단
-//sun: 12, 무기 피어싱
+	// Stop if there is no empty slot
+//sun: 12, Weapon piercing
 	if( nCount == pItemElem->GetUltimatePiercingSize() )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_GEMSPACE, "" );
@@ -318,7 +318,7 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	if( dwSetItemId == NULL_ID )
 		return ULTIMATE_CANCEL;
 	
-	// 보석 삭제
+	// Delete gem
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "-";
 	//aLogItem.SendName = pUser->GetName();
@@ -334,8 +334,8 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	int nRandom = xRandom( 1000000 );
 	if( nRandom < m_nSetGemProb )
 	{
-		// 보석 합성
-//sun: 12, 무기 피어싱
+		// Gem combination
+//sun: 12, Weapon piercing
 		pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( nCount, dwSetItemId ) );
 
 		//aLogItem.RecvName = "ULTIMATE_PIERCING_SUCCESS";
@@ -349,7 +349,7 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	return ULTIMATE_FAILED;
 }
 
-// 무기에 마지막으로 합성된 보석 제거
+// Remove the gem last combined into the weapon
 int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemGem )
 {
 	FLItemElem* pItemElem	= pUser->m_Inventory.GetAtId( objItemId );
@@ -364,8 +364,8 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 		)
 		return ULTIMATE_ISNOTULTIMATE;
 	
-	// 합성된 보석이 없을 때 X
-//sun: 12, 무기 피어싱
+	// X when there is no combined gem
+//sun: 12, Weapon piercing
 	if( pItemElem->GetUltimatePiercingItemID( 0 ) == 0 )
 		return ULTIMATE_CANCEL;
 
@@ -380,14 +380,14 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 	if ( pItemElem->GetProp()->IsBarunaWeapon() && pItemElemGem->m_dwItemId != ITEM_INDEX( 25584, II_GEN_MAT_BARUNA_CANCEL ) )
 		return ULTIMATE_CANCEL;
  
-	// 장착 되어 있을 때 X
+	// X when equipped
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}	
 
-	// 문스톤 삭제
+	// Delete Moonstone
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "-";
 	//aLogItem.SendName = pUser->GetName();
@@ -403,8 +403,8 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 	int nRandom = xRandom( 1000000 );
 	if( nRandom < m_nRemoveGemProb )
 	{
-		// 성공시 - 보석 제거
-//sun: 12, 무기 피어싱
+		// On success - remove gem
+//sun: 12, Weapon piercing
 		for( int i=pItemElem->GetUltimatePiercingSize()-1; i>=0; i-- )
 		{
 			if( pItemElem->GetUltimatePiercingItemID( i ) != 0 )
@@ -424,9 +424,9 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 	return ULTIMATE_FAILED;
 }
 
-// 빛나는 오리칼쿰 생성 - 오리칼쿰 5개, 문스톤 5개 합성
+// Create Shining Orichalcum - combine 5 Orichalcum and 5 Moonstone
 
-//############# neodeath : 레알 문딩이 코드니 유지보수하지말고 새로 만들 것 
+//############# neodeath : This is real crazy code, so do not maintain it and rewrite it from scratch
 int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 {
 	std::map<OBJID, int> mapObjId1;
@@ -486,7 +486,7 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	if( nItemCount != 5 )
 		return ULTIMATE_CANCEL;
 	
-	//인벤토리가 부족할 때 - 취소
+	//When inventory is insufficient - cancel
 	FLItemElem itemElemTemp;
 	itemElemTemp.m_dwItemId = ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 );
 	itemElemTemp.m_nItemNum = 1;
@@ -533,7 +533,7 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	return ULTIMATE_SUCCESS;
 }
 
-// 무기변환(일반->유니크, 유니크->얼터멋)
+// Weapon conversion (normal->unique, unique->ultimate)
 int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1, OBJID objGem2 )
 {
 	FLItemElem* pItemElemWeapon	= pUser->m_Inventory.GetAtId( objItem );
@@ -550,14 +550,14 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		return ULTIMATE_CANCEL;
 	}
 	
-	// 장착하고 있으면 취소
+	// Cancel if equipped
 	if( pUser->m_Inventory.IsEquip( objItem ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}
 		
-	// 무기가 아니면 취소
+	// Cancel if not a weapon
 	if( pItemElemWeapon->GetProp()->dwItemKind1 != IK1_WEAPON )
 	{
 #ifdef __INTERNALSERVER
@@ -566,7 +566,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		return ULTIMATE_CANCEL;
 	}
 
-	// 타겟 ID 가 없을 때
+	// When there is no target ID
 	if( pItemElemWeapon->GetProp()->dwReferTarget1 == NULL_ID )
 	{
 #ifdef __INTERNALSERVER
@@ -575,7 +575,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		return ULTIMATE_CANCEL;	
 	}
 	
-	// 일반, 유니크 아이템이 아닐 때
+	// When it is not a normal or unique item
 	if( pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_GENERAL &&
 		  pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_UNIQUE )
 	{
@@ -599,8 +599,8 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		nProb = m_nUni2UltiProb;
 		strTemp = "ULTIMATE_";
 	}
-	// propItem.txt -> dwReferTarget2(참조타겟2)에 값이 변환 확률이 된다.
-	// 값이 없으면 Ultimate_UltimateWeapon.txt에 정의된 값이 변환 확률이 된다.
+	// The value in propItem.txt -> dwReferTarget2 (reference target 2) becomes the conversion probability.
+	// If there is no value, the value defined in Ultimate_UltimateWeapon.txt becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
 	
@@ -661,7 +661,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 			return ULTIMATE_SUCCESS;
 		}
 	}
-	else //실패
+	else //Failure
 	{
 		if( !bSmelprot3 )
 		{
@@ -685,7 +685,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	return ULTIMATE_FAILED;
 }
 
-// 얼터멋 웨폰 제련
+// Ultimate weapon refine
 int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objItemGem )
 {
 	FLItemElem* pItemElemWeapon	= pUser->m_Inventory.GetAtId( objItem );
@@ -693,12 +693,12 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	if( IsUsableItem( pItemElemWeapon ) == FALSE || IsUsableItem( pItemElemGem ) == FALSE )
 		return ULTIMATE_CANCEL;
 
-	//얼터멋 웨폰이 아니거나 빛나는 오리칼쿰이 아니면 취소
+	//Cancel if it is not an Ultimate weapon or not Shining Orichalcum
 	if( pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_ULTIMATE ||
 		pItemElemGem->m_dwItemId != ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 ) )
 		return ULTIMATE_ISNOTULTIMATE;
 
-	// 장착하고 있으면 취소
+	// Cancel if equipped
 	if( pUser->m_Inventory.IsEquip( objItem ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
@@ -720,7 +720,7 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 		
 	}
 	
-	//보석 소진
+	//Gem exhausted
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "-";
 	//aLogItem.SendName = pUser->GetName();
@@ -742,7 +742,7 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	{
 		pUser->UpdateItem( (BYTE)pItemElemWeapon->m_dwObjId, UI_AO, ++pAbilityOpt );
 		if( pAbilityOpt > 5 )
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 			pUser->UpdateItem( (BYTE)pItemElemWeapon->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pAbilityOpt - 5 );
 
 		//aLogItem.RecvName = "ULTIMATE_ENCHANT_SUCCESS";
@@ -752,13 +752,13 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	}
 	else
 	{
-		if( bSmelprot3 )	// 보호의 두루마리(최상급) 사용시
+		if( bSmelprot3 )	// When using Scroll of Protection (highest grade)
 		{
 			//aLogItem.RecvName = "ULTIMATE_ENCHANT_PROTECT";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT_PROTECT" );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon );
 		}
-		else	// 얼터멋 웨폰 파괴
+		else	// Ultimate weapon destroyed
 		{
 			//aLogItem.RecvName = "ULTIMATE_ENCHANT_FAILED";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT_FAILED" );
@@ -790,21 +790,21 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 		return 0;
 	}
 
-	//	얼터멋웨폰이 아니면 리턴
+	//	Return if not an Ultimate weapon
 	if( pMainProp->dwReferStat1 != WEAPON_ULTIMATE )
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
-	//	최상급 보호의 두루마리가 아니면 리턴
+	//	Return if not a highest-grade Scroll of Protection
 	if( pProtScrProp->dwID != ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ))
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
-	//	제련수치가 max치를 넘었을때 리턴
+	//	Return if the refine value exceeds the max value
 	if( pItemMain->GetAbilityOption() >= 10 )
 	{
 		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
@@ -832,23 +832,23 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	aLogItem.Gold = pUser->GetGold();
 	aLogItem.Gold2 = pUser->GetGold();
 	
-	// 제련아템 삭제 - 성공이던, 실패던...
+	// Delete the refine item - whether success or failure...
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
-	//	두루마리 로그남길것
+	//	Leave a scroll log
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
 
-	// 제련 확률
+	// Refine probability
 	std::map<int, int>::iterator it = m_mapUltimateProb.find( pItemMain->GetAbilityOption() + 1 );
 	if( it == m_mapUltimateProb.end() )
 		return 0;
 	
 	if( (int)( xRandom( 1000000 ) ) > it->second )
 	{
-		// 실패
+		// Failure
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if( ( pUser->IsMode( TRANSPARENT_MODE ) ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( ( CMover * )pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
@@ -861,7 +861,7 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	}
 	else
 	{
-		// 성공
+		// Success
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( ( CMover * )pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
@@ -880,7 +880,7 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 }
 #endif // __WORLDSERVER
 
-// 보석 합성 후 능력치 적용
+// Apply stats after gem combination
 void CUltimateWeapon::SetDestParamUltimate( CMover* pMover, FLItemElem* pItemElem, BOOL bEquip, DWORD dwParts )
 {
 	
@@ -897,7 +897,7 @@ void CUltimateWeapon::SetDestParamUltimate( CMover* pMover, FLItemElem* pItemEle
 	}
 }
 
-// 합성된 보석들의 종류 및 능력
+// Types and abilities of the combined gems
 std::map<int, int> CUltimateWeapon::GetDestParamUltimate( FLItemElem* pItemElem )
 {
 	std::map<int, int> mapDst;  
@@ -909,7 +909,7 @@ std::map<int, int> CUltimateWeapon::GetDestParamUltimate( FLItemElem* pItemElem 
 		return mapDst;
 	
 	std::map<DWORD, int> mapItem;		
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 	for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )
 	{
 		if( pItemElem->GetUltimatePiercingItemID( i ) == 0 )
@@ -936,7 +936,7 @@ std::map<int, int> CUltimateWeapon::GetDestParamUltimate( FLItemElem* pItemElem 
 	return mapDst;
 }
 
-// 합성된 보석의 종류와 갯수에 따른 능력치
+// Stats according to the type and number of combined gems
 int CUltimateWeapon::GetDST( DWORD dwItemId, int nItemNum, int nDSTInfo )
 {
 	int nResultDST = 0;

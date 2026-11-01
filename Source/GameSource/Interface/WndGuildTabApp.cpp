@@ -46,11 +46,11 @@ void CWndGuildTabApp::OnDraw( C2DRender* p2DRender )
 void CWndGuildTabApp::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	UpdateData();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -229,43 +229,43 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		pWndCheck->GetCheck() ? m_adwPower[GUD_ROOKIE] |= PF_ITEM : m_adwPower[GUD_ROOKIE] &= (~PF_ITEM);
 	}
 
-	// 설절버튼 눌렀을때 실행 클라에서 먼저 가지고 있는권한이 다르면 서버로 전송
-	if( nID == WIDC_BUTTON1 )	// 마스트
+	// Runs when the settings button is pressed; if the permissions differ from what the client already holds, send to the server
+	if( nID == WIDC_BUTTON1 )	// Master
 	{
 		SAFE_DELETE(m_pWndGuildPayConfirm);
 		m_pWndGuildPayConfirm = new CWndGuildPayConfirm;
 		m_pWndGuildPayConfirm->Initialize( this );
 		m_pWndGuildPayConfirm->m_dwAppellation = GUD_MASTER;
 	}
-	else if( nID == WIDC_BUTTON2 )  // 킹 핀
+	else if( nID == WIDC_BUTTON2 )  // King Pin
 	{
 		SAFE_DELETE(m_pWndGuildPayConfirm);
 		m_pWndGuildPayConfirm = new CWndGuildPayConfirm;
 		m_pWndGuildPayConfirm->Initialize( this );
 		m_pWndGuildPayConfirm->m_dwAppellation = GUD_KINGPIN;
 	}
-	else if( nID == WIDC_BUTTON3 )  // 캡 틴
+	else if( nID == WIDC_BUTTON3 )  // Captain
 	{
 		SAFE_DELETE(m_pWndGuildPayConfirm);
 		m_pWndGuildPayConfirm = new CWndGuildPayConfirm;
 		m_pWndGuildPayConfirm->Initialize( this );
 		m_pWndGuildPayConfirm->m_dwAppellation = GUD_CAPTAIN;
 	}
-	else if( nID == WIDC_BUTTON4 )  // 서포터
+	else if( nID == WIDC_BUTTON4 )  // Supporter
 	{
 		SAFE_DELETE(m_pWndGuildPayConfirm);
 		m_pWndGuildPayConfirm = new CWndGuildPayConfirm;
 		m_pWndGuildPayConfirm->Initialize( this );
 		m_pWndGuildPayConfirm->m_dwAppellation = GUD_SUPPORTER;
 	}
-	else if( nID == WIDC_BUTTON5 )  // 루 키
+	else if( nID == WIDC_BUTTON5 )  // Rookie
 	{
 		SAFE_DELETE(m_pWndGuildPayConfirm);
 		m_pWndGuildPayConfirm = new CWndGuildPayConfirm;
 		m_pWndGuildPayConfirm->Initialize( this );
 		m_pWndGuildPayConfirm->m_dwAppellation = GUD_ROOKIE;
 	}
-	else if( nID == WIDC_OK )	// 보내기
+	else if( nID == WIDC_OK )	// Send
 	{
 		g_DPlay.SendGuildAuthority( pGuild->GetGuildId(), m_adwPower );
 	}
@@ -470,16 +470,16 @@ void CWndGuildPayConfirm::OnDraw( C2DRender* p2DRender )
 void CWndGuildPayConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildPayConfirm::Initialize( CWndBase* pWndParent ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_PAYCONFIRM );
@@ -531,7 +531,7 @@ BOOL CWndGuildPayConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 				if( pGuild )
 				{
-					// Send보냄
+					// Send executed
 					g_DPlay.SendGuilPenya( pGuild->GetGuildId(), m_dwAppellation, dwSendPenya );
 				}
 				Destroy();
@@ -615,7 +615,7 @@ void CWndGuildTabApp::EnableButton(BOOL bEnable)
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK25);
 	pWndCheck->EnableWindow(bEnable);
 	
-	// 버튼 부분
+	// Button part
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
@@ -689,7 +689,7 @@ void CWndGuildTabApp::UpdateData()
 		}
 	}
 	
-	// 마스터 부분의 버튼은 누룰수 없다
+	// The master's buttons cannot be pressed
 	CWndButton* pWndCheck = NULL;
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK1);
 	pWndCheck->EnableWindow(FALSE);

@@ -14,7 +14,7 @@ extern	DWORD	g_next;
 inline DWORD	xRand( void )
 {
 	g_next = g_next * 1103515245 + 12345;// + nRandomSeed[ i++ ];
-	return g_next;	// 억단위 확률이 필요해서바꿈.
+	return g_next;	// Changed because probabilities in the hundred-million range are needed.
 }
 
 inline DWORD xRandom( DWORD num )
@@ -26,7 +26,7 @@ inline DWORD xRandom( DWORD num )
 	return  xRand() % num;
 }
 
-DWORD		xRandom( DWORD min, DWORD max );	// min에서 max까지  
+DWORD		xRandom( DWORD min, DWORD max );	// From min to max
 float		xRandomF( float num );
 void		xSRand( DWORD seed );
 inline int	random( int nNum ) { return rand() % nNum; }

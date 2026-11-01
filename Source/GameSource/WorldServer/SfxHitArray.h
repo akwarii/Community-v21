@@ -22,7 +22,7 @@ public:
 	CSfxHitArray();
 	~CSfxHitArray();
 //	Operations
-	int		Add( int id, OBJID objid, DWORD dwAtkFlags, DWORD dwSkill = 0xffffffff, int nMaxDmgCnt = 1 );	// return id, 스킬일경우 dwSkill에 값 넣을것.
+	int		Add( int id, OBJID objid, DWORD dwAtkFlags, DWORD dwSkill = 0xffffffff, int nMaxDmgCnt = 1 );	// return id; for skills, put the value in dwSkill.
 	PSfxHit		GetSfxHit( int id );
 	BOOL	RemoveSfxHit( int id, BOOL bForce = FALSE );
 

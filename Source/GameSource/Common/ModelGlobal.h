@@ -8,40 +8,40 @@
 #define XE_SELF_ILLUMINATE	(0x00000008)
 #define XE_SPECULAR			(0x00000010)
 #define XE_BUMP				(0x00000020)
-#define XE_HIDE				(0x00000040)			// 렌더링 금지. 잠시 꺼두셔도 좋습니다.
-//#define XE_NO_OPTION_EFFECT	(0x10000000)		// CreateParticle()을 실행안하는 옵션.
-#define XE_ITEM_FIRE		(0x00000080)		// 불 파티클을 생성하는 옵션
-#define XE_ITEM_ELEC		(0x00000100)		// 전기 이펙트를 생성하는 옵션.
-#define XE_ITEM_WATER		(0x00000200)		// 물 이펙트를 생성하는 옵션.
-#define XE_ITEM_WIND		(0x00000400)		// 바람 이펙트를 생성하는 옵션.
-#define XE_ITEM_EARTH		(0x00000800)		// 땅 이펙트를 생성하는 옵션.
-#define XE_NOBUMP			(0x00001000)		// 범프사용않음
-#define XE_HIGHLIGHT_OBJ	(0x00002000)		// 하이라이트 오브젝트(선택시)
-#define XE_ITEM_GEN			(0x00004000)		// 일반속성
+#define XE_HIDE				(0x00000040)			// Rendering prohibited. Feel free to turn it off for a while.
+//#define XE_NO_OPTION_EFFECT	(0x10000000)	// Option that does not execute CreateParticle().
+#define XE_ITEM_FIRE		(0x00000080)		// Option to create fire particles
+#define XE_ITEM_ELEC		(0x00000100)		// Option to create electric effect.
+#define XE_ITEM_WATER		(0x00000200)		// Option to create water effect.
+#define XE_ITEM_WIND		(0x00000400)		// Option to create wind effect.
+#define XE_ITEM_EARTH		(0x00000800)		// Option to create earth effect.
+#define XE_NOBUMP			(0x00001000)		// No bump used
+#define XE_HIGHLIGHT_OBJ	(0x00002000)		// Highlight object (when selected)
+#define XE_ITEM_GEN			(0x00004000)		// Normal element
 
-//sun: 제련 이팩트 향상 버전
-#define XE_ITEM_FIRE_AL		(0x00008000)		// Ultimate용
-#define XE_ITEM_ELEC_AL		(0x00010000)		// Ultimate용
-#define XE_ITEM_WATER_AL	(0x00020000)		// Ultimate용
-#define XE_ITEM_WIND_AL		(0x00040000)		// Ultimate용
-#define XE_ITEM_EARTH_AL	(0x00080000)		// Ultimate용
-#define XE_ITEM_GEN_AL		(0x00100000)		// Ultimate용
+//sun: Upgraded refine effect version
+#define XE_ITEM_FIRE_AL		(0x00008000)		// For Ultimate
+#define XE_ITEM_ELEC_AL		(0x00010000)		// For Ultimate
+#define XE_ITEM_WATER_AL	(0x00020000)		// For Ultimate
+#define XE_ITEM_WIND_AL		(0x00040000)		// For Ultimate
+#define XE_ITEM_EARTH_AL	(0x00080000)		// For Ultimate
+#define XE_ITEM_GEN_AL		(0x00100000)		// For Ultimate
 
 #ifdef __BS_EFFECT_LUA
 #define XE_MTE				(0x00200000)		// multi texturing effect
 #define XE_MTE_NOSKIN		(0x00400000)		
 #endif //__BS_EFFECT_LUA
 
-// 상위 8비트는 쓰지 말것.  속성레벨로 쓸꺼다. 0 ~ 5범위.
+// Do not use the upper 8 bits.  They will be used for element level. Range 0 ~ 5.
 
-extern double		g_dUps;		// update per sec - 화면 갱신 시간
-extern double		g_dKps;		// key per sec - 한 애니메이션 키가 넘어가는데 기다리는 시간
-extern DWORD	g_tmCurrent;		// 전역으로 사용할 현재 시간.
+extern double		g_dUps;		// update per sec - screen refresh time
+extern double		g_dKps;		// key per sec - time to wait for one animation key to advance
+extern DWORD	g_tmCurrent;		// Current time to use globally.
 
 void	InitUPS( void );
 void	CalcUPS( void );
 
-// 스키닝 오브젝트들은 SetRenderState()등에 영향받지 않으므로 외부에서 직접 값을 넣어줘야 한다.
+// Skinning objects are not affected by SetRenderState(), etc., so values must be put in directly from outside.
 void	SetDiffuse( float r, float g, float b );
 void	SetAmbient( float r, float g, float b );
 void	SetLightVec( const D3DVECTOR &vLight );
@@ -62,10 +62,10 @@ extern LPD3DXRENDERTOSURFACE   g_pRenderToSurface;
 extern LPDIRECT3DSURFACE9      g_pShadowSurface;
 extern LPDIRECT3DTEXTURE9      g_pShadowTexture; 
 
-extern D3DXMATRIX g_mViewLight;		// 빛으로부터 플레이어쪽으로 보는 뷰 매트릭스.
-extern D3DXMATRIX g_mShadowProj;		// 쉐도우 프로젝션
+extern D3DXMATRIX g_mViewLight;		// View matrix looking from the light toward the player.
+extern D3DXMATRIX g_mShadowProj;		// Shadow projection
 
-// 쉐도우맵 텍스쳐 생성.
+// Create the shadow map texture.
 BOOL CreateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat );
 void DeleteShadowMap( LPDIRECT3DDEVICE9 pd3dDevice );
 void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -74,7 +74,7 @@ void ResetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage );
 
 class CModelGlobal
 {
-	LPDIRECT3DTEXTURE9	m_pExtTexture;		// 외부 지정 텍스쳐.
+	LPDIRECT3DTEXTURE9	m_pExtTexture;		// Externally specified texture.
 	
 public:
 	D3DXVECTOR3		m_vCameraPos, m_vCameraDest, m_vCameraForward;
@@ -90,10 +90,10 @@ public:
 	
 	void	SetCamera( const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDest );
 	
-	// 외부 지정 텍스쳐
-	// 이것을 지정한 후 CObject3D::Render()를 하면 지정된 텍스쳐로 나온다.
+	// Externally specified texture
+	// After specifying this, calling CObject3D::Render() renders with the specified texture.
 	LPDIRECT3DTEXTURE9	GetTexture( void ) { return m_pExtTexture; }
-	void	SetTexture( LPDIRECT3DTEXTURE9 pTexture ) { m_pExtTexture = pTexture; }		// 외부지정 텍스쳐.
+	void	SetTexture( LPDIRECT3DTEXTURE9 pTexture ) { m_pExtTexture = pTexture; }		// Externally specified texture.
 		
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -101,8 +101,8 @@ public:
 
 extern CModelGlobal g_ModelGlobal;
 
-extern int		g_nRenderCnt;	// 렌더화면때마다 하나씩 카운트 되는 변수
-extern int		g_nProcessCnt;	// 프로세스마다 하나씩 카운트 되는 변수.
+extern int		g_nRenderCnt;	// Variable counted up once per render frame
+extern int		g_nProcessCnt;	// Variable counted up once per process.
 
 
 #define		PE_FIRE		1
@@ -112,7 +112,7 @@ extern int		g_nProcessCnt;	// 프로세스마다 하나씩 카운트 되는 변수.
 #define		PE_WIND		5
 #define		PE_EARTH	6
 
-//sun: 제련 이팩트 향상 버전
+//sun: Upgraded refine effect version
 #define		PE_FIRE_AL	7
 #define		PE_ELEC_AL	8
 #define		PE_LASER_AL	9
@@ -122,13 +122,13 @@ extern int		g_nProcessCnt;	// 프로세스마다 하나씩 카운트 되는 변수.
 #define		PE_GEN		13
 #define		PE_GEN_AL	14
 
-#define		PE_GEN_BR	15	//gmpbigsun: 바루나 일반
+#define		PE_GEN_BR	15	//gmpbigsun: Varuna normal
 
-enum INCHANT_EFFECT_TYPE	//신제련 이펙트 타입
+enum INCHANT_EFFECT_TYPE	//New refine effect type
 {
 	IET_NONE = 0,
-	IET_BARUNA = 1,					//바루나아이템..
-	IET_COMPOSE_TWOHAND = 2,		//양손무기합성된...
+	IET_BARUNA = 1,					//Varuna item..
+	IET_COMPOSE_TWOHAND = 2,		//Two-handed weapon combined...
 };
 
 class CPartsEffect
@@ -148,7 +148,7 @@ public:
 /////////////////////////////////////////////////////////////////////////////////////
 #ifdef __CLIENT
 
-//sun: 제련 이팩트 향상 버전
+//sun: Upgraded refine effect version
 #define MAX_PARTS_FIRE		28
 #define MAX_PARTS_FIRE_2	16			//sun: 10, __CSC_ENCHANT_EFFECT_2
 
@@ -169,14 +169,14 @@ public:
 		memset( m_pList, 0, sizeof(m_pList) );
 		memset( m_pList_2, 0, sizeof(m_pList_2) );	//sun: 10, __CSC_ENCHANT_EFFECT_2
 	}
-	CPartsFire( int nType )		// PE_ 시리즈.
+	CPartsFire( int nType )		// PE_ series.
 	{
 		m_nType = nType;
 		memset( m_pList, 0, sizeof(m_pList) );
 		memset( m_pList_2, 0, sizeof(m_pList_2) );	//sun: 10, __CSC_ENCHANT_EFFECT_2
 	}
 	virtual	~CPartsFire();
-//sun: 제련 이팩트 향상 버전
+//sun: Upgraded refine effect version
 	void	Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, DWORD dwSfx, const D3DXVECTOR3 &vScale );
 	void	Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, DWORD dwSfx );	//sun: 10, __CSC_ENCHANT_EFFECT_2
 
@@ -202,14 +202,14 @@ public:
 public:
 	int m_nLevel;
 	int m_dwIK3;
-	int m_nTypeEX;		//기타속성
+	int m_nTypeEX;		//Other elements
 
 protected:
 	CSfxModel* m_pSfx;
 	
 };
 
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteoniker fire launch!!!
 
 #define MAX_PARTS_FIRE_DRAGON		256
 
@@ -269,15 +269,15 @@ struct FVF_BEAM
 class CPartsBeam : public CPartsEffect
 {
 	BOOL	m_bActive;
-	D3DXVECTOR3 m_vBeam[MAX_BEAM * 2];		// 빔의 시작과 끝점.
-	D3DXVECTOR3 m_vCenter[MAX_BEAM];		// 빔의 중심.
+	D3DXVECTOR3 m_vBeam[MAX_BEAM * 2];		// Start and end points of the beam.
+	D3DXVECTOR3 m_vCenter[MAX_BEAM];		// Center of the beam.
 //	float		m_fScale[MAX_BEAM];
 	float		m_fSize[MAX_BEAM];
-	FVF_BEAM m_vList[MAX_BEAM * 2 * 2];		// 카메라 뷰에 따라 변환되는 실제 빔버텍스들..
+	FVF_BEAM m_vList[MAX_BEAM * 2 * 2];		// Actual beam vertices transformed according to the camera view..
 	int			m_nLevel[ MAX_BEAM ];
 	
 public:
-	int		m_nMax;		// 빔 개수(버텍스2개가 한세트)
+	int		m_nMax;		// Number of beams (2 vertices make one set)
 	D3DXVECTOR3 m_vLast;
 	
 	CPartsBeam() 
@@ -304,12 +304,12 @@ public:
 //
 class CPartsLaser : public CPartsEffect
 {
-	D3DXVECTOR3 m_vBeam[2];				// 레이저의 시작과 끝점.
-//	D3DXVECTOR3 m_vCenter;				// 레이저의 중심
+	D3DXVECTOR3 m_vBeam[2];				// Start and end points of the laser.
+//	D3DXVECTOR3 m_vCenter;	// Center of the laser
 	float		m_fSize;
-	FVF_BEAM m_vList[2 * 2];		// 카메라 뷰에 따라 변환되는 실제 빔버텍스들..
+	FVF_BEAM m_vList[2 * 2];		// Actual beam vertices transformed according to the camera view..
 	int		m_nCount;	
-	FLOAT	m_fRadian;				// 커졌다 작아졌다에 쓰이는 sin 라디안값.
+	FLOAT	m_fRadian;				// sin radian value used for growing/shrinking.
 	LPDIRECT3DTEXTURE9	m_pTexture;
 	
 public:

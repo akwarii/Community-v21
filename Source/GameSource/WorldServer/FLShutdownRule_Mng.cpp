@@ -30,7 +30,7 @@ void FLShutdownRule_Mng::TryShutdown()
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 		return;
 
-	//셧다운 시간인가?
+	//Is it shutdown time?
 	if( FLShutdownRule::IsShutDownTime() == false )
 		return;
 

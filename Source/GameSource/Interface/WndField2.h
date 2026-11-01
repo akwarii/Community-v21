@@ -1,10 +1,10 @@
 
 #pragma  once
 
-// 17차 이후 UI class 모음
-// 특별한 이유가 없는한 17차 이후 들어가는 CWndNeuz를 상속하는 클래스는 여기에 정의합니다.
+// Collection of UI classes from the 17th update onward
+// Unless there is a special reason, classes inheriting CWndNeuz added from the 17th update onward are defined here.
 
-//중개거래
+//Brokerage trade
 #include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
 using namespace nsConsignmentSale;
 
@@ -24,7 +24,7 @@ struct BsMinMax
 void MakeMoneyStyle( CString& str );
 
 
-// CWnd 의 기본모델
+// Basic model of CWnd
 class CWndWidget : public CWndNeuz
 {
 public:
@@ -42,7 +42,7 @@ public:
 };
 
 
-// 공통 수량입력윈도( EditBox )
+// Common quantity input window( EditBox )
 class CWndInputNumCommon : public CWndNeuz
 {
 public:
@@ -56,14 +56,14 @@ public:
 	//message
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
-	//에디트박스의 문자를 숫자로 가져온다, 숫자가 아닐경우 -1
+	//Gets the edit box text as a number, -1 if it is not a number
 	int GetNumeric();
 
 	void OnOK( );
 };
 
 
-// 협동기부중 아이템 기부 
+// Item donation during cooperative donation
 class CWndDoanationItem : public CWndNeuz
 {
 public:
@@ -84,11 +84,11 @@ public:
 protected:
 	CTexture*  m_pTexture;
 
-	int m_nCount; //수량
+	int m_nCount; //Quantity
 	DWORD m_dwItemIndex;
 };
 
-// 협동기부중 페냐 기부 
+// Penya donation during cooperative donation
 class CWndDoanationPenya : public CWndNeuz
 {
 public:
@@ -106,10 +106,10 @@ public:
 	void SetData( const int nCount );
 
 protected:
-	int m_nCount;	//수량
+	int m_nCount;	//Quantity
 };
 
-// 협동기부
+// Cooperative donation
 class CWndDonation : public CWndNeuz
 {
 public:
@@ -167,7 +167,7 @@ protected:
 };
 
 
-//협동기부 랭킹
+//Cooperative donation ranking
 class CWndDonationRanking : public CWndNeuz
 {
 public:
@@ -185,7 +185,7 @@ public:
 	void SetData( int arrCount, TCHAR szData[][MAX_NAME] );
 };
 
-//콜로세움 입장
+//Colosseum entry
 class CWndColosseumJoin : public CWndNeuz
 {
 public:
@@ -200,19 +200,19 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 
-	//네개의 버튼중 한개를 선택, radio버튼처럼 동작한다.
+	//Select one of the four buttons; it behaves like a radio button.
 	void SetSelectedButton( int nID );
-	void SendPacket( const int kind );	// 0 : 일반, 1 : 길드
+	void SendPacket( const int kind );	// 0 : Normal, 1 : Guild
 
 	void SetEnableButton( const DWORD id, const BOOL bEnable );
 	void SetEnableButtonAll( const BOOL bEnable );
 	void ResetButtonAll( );
 
 protected:
-	int m_nSelectedID;		//선택된 버튼 ID
+	int m_nSelectedID;		//Selected button ID
 };
 
-//콜로세움 최초 시작대기
+//Colosseum initial start wait
 class CWndColosseumReadyToStart : public CWndNeuz
 {
 public:
@@ -229,22 +229,22 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
-	void DropedIcon( const DWORD itemid );		//어디론가 드랍됨, 캐쉬아이템 해제
+	void DropedIcon( const DWORD itemid );		//Dropped somewhere, release cash item
 	void SetTimer( const float seconds );
 	void SendPacket( );
 	void SetItemID( const OBJID objid );
-	void ReceivedPacketNoti( const DWORD itemindex );		//서버로부터 등록실패의 경우 사용할라고 만듬
+	void ReceivedPacketNoti( const DWORD itemindex );		//Made for use in case of registration failure from the server
 
 protected:
 	float	m_fSec;
-	OBJID	m_itemID;			//등록된 아이템 (등록자)
-	DWORD	m_itemIndex;		//서버 수신용 index, 실제로 이것이 등록되면 아이콘을 그린다.
+	OBJID	m_itemID;			//Registered item (registrant)
+	DWORD	m_itemIndex;		//Index for server reception; when this is actually registered the icon is drawn.
 
 	CTexture*  m_pTexture;
 	CWndMessageBox* m_pWndMsgBox;
 };
 
-//콜로세움 타임오버, 재도전
+//Colosseum time over, retry
 class CWndColosseumRetry : public CWndNeuz
 {
 public:
@@ -266,14 +266,14 @@ protected:
 	float m_fSec;
 };
 
-//콜로세움 메세지 ( not modal )
+//Colosseum message ( not modal )
 class CWndColosseumModelessBox : public CWndNeuz
 {
 public:
 	enum BOX_TYPE
 	{
-		BT_STAGE_READY,		//스테이지 준비 
-		BT_STAGE_COUNTDOWN,	//보스출현후 카운트 다운
+		BT_STAGE_READY,		//Stage preparation
+		BT_STAGE_COUNTDOWN,	//Countdown after the boss appears
 		BT_RETRY_READY,	
 	};
 	CWndColosseumModelessBox();
@@ -294,22 +294,22 @@ public:
 
 protected:
 	BOX_TYPE m_eType;
-	float m_fSec; //유지시간
-	CRect m_kRect; //최초 사이즈
+	float m_fSec; //Duration
+	CRect m_kRect; //Initial size
 	BOOL m_bTimeOver; 
-	int m_nCountDown;		//10...9...8 효과음
-	float m_fEffectSound;	//환호성
+	int m_nCountDown;		//10...9...8 sound effect
+	float m_fEffectSound;	//Cheer
 
-	int m_nStage; //스테이지 번호
+	int m_nStage; //Stage number
 };
 
-//콜로세움 MessageBox( modal )
+//Colosseum MessageBox( modal )
 class CWndColosseumModalBox : public CWndNeuz
 {
 public:
 	enum BOX_TYPE
 	{
-		BT_INVITE,				//초대응대
+		BT_INVITE,				//Invitation response
 	};
 	CWndColosseumModalBox( );
 	virtual ~CWndColosseumModalBox( );
@@ -323,8 +323,8 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 
-	void DoAction_Type1( );	//첫번째버튼 처리( 버튼 문자열은 다를수있음 )
-	void DoAction_Type2( );	//두번째버튼 처리( 버튼 문자열은 다를수있음 )
+	void DoAction_Type1( );	//First button handling ( the button string may differ )
+	void DoAction_Type2( );	//Second button handling ( the button string may differ )
 
 	void SetType( BOX_TYPE eType );
 	void SetDataWorldID( DWORD dwWorldID );
@@ -339,7 +339,7 @@ protected:
 //typedef for CDPClient::OnColosseum_AllClear
 //typedef		 T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER::FLRewardItem		FLRewardItem;
 
-//콜로세움 종료( 보상 )
+//Colosseum end ( reward )
 class CWndColosseumCleared : public CWndNeuz
 {
 public:
@@ -368,8 +368,8 @@ protected:
 	void MakeGaugeRect( );
 
 protected:
-	std::vector< FLRewardItem > m_kDatas;	//보상아이템들
-	float m_fClearTime;		//총 걸린시간
+	std::vector< FLRewardItem > m_kDatas;	//Reward items
+	float m_fClearTime;		//Total time taken
 	float m_fSec;
 	float m_fMaxSec;
 
@@ -378,7 +378,7 @@ protected:
 	CRect m_rectGauge;
 };
 
-//콜로세움 랭킹탭
+//Colosseum ranking tab
 class CWndColosseumRankingTab : public CWndNeuz 
 { 
 public: 
@@ -397,7 +397,7 @@ public:
 protected:
 }; 
 
-//콜로세움 랭킹 
+//Colosseum ranking
 class CWndColosseumRanking : public CWndNeuz
 {
 public:
@@ -434,7 +434,7 @@ protected:
 //EVENT ARENA
 //----------------------------------------------------------------------------------------------------------------------------------------
 
-//개인정보
+//Personal info
 class CWndEArenaCharInfo : public CWndNeuz
 {
 public:
@@ -476,7 +476,7 @@ public:
 typedef std::vector< CWndEArenaCharInfo* >	WndEACharInfo_Container;
 typedef WndEACharInfo_Container::iterator	WndEACharInfo_Iter;
 
-//하나의 그룹( max 8 )
+//One group( max 8 )
 class CWndEArenaGroup : public CWndNeuz
 {
 public:
@@ -561,13 +561,13 @@ public:
 	void AutoPosition( );
 	void InitPosition( );
 
-	void SelectedUser( const DWORD dwSelectedID );			//내부에서 선택된경우
-	void DoSelectedUser( const DWORD dwSelectedID );		//외부에서 선택된경우
+	void SelectedUser( const DWORD dwSelectedID );			//When selected from inside
+	void DoSelectedUser( const DWORD dwSelectedID );		//When selected from outside
 
 	void Reset( );
 	
 protected:
-	//개별이동 잠금
+	//Individual move lock
 	void SetLock( BOOL bLock );
 	int FindGroupIndex( DWORD dwPartyID );
 
@@ -628,15 +628,15 @@ public:
 };
 
 //message window
-//운영자 : 소환대기
+//GM : summon wait
 //APP_EVENTARENA_CALLADMIN
 class CWndEArenaAdminMessage : public CWndNeuz
 {
 public:
 	enum 
 	{
-		MSG_DOING_SUMMONS,		//소환진행중
-		MSG_DOING_ENTRANCE,		//입장진행중
+		MSG_DOING_SUMMONS,		//Summon in progress
+		MSG_DOING_ENTRANCE,		//Entry in progress
 	};
 
 	CWndEArenaAdminMessage(); 
@@ -663,8 +663,8 @@ protected:
 	void MakeGaugeRect( );
 
 protected:
-	float m_fMaxSec;			//최대시간
-	float m_fRemainSec;			//남은시간
+	float m_fMaxSec;			//Maximum time
+	float m_fRemainSec;			//Remaining time
 	int m_nType;
 
 	//gauge
@@ -673,7 +673,7 @@ protected:
 	CRect m_rectGauge;
 };
 
-//유저 : 소환메세지
+//User : summon message
 class CWndEArenaUserMessage_Summons : public CWndNeuz
 {
 public:
@@ -699,8 +699,8 @@ protected:
 	void MakeGaugeRect( );
 
 protected:
-	float m_fMaxSec;			//최대시간
-	float m_fRemainSec;			//남은시간
+	float m_fMaxSec;			//Maximum time
+	float m_fRemainSec;			//Remaining time
 
 	//gauge
 	CTexture m_texGauge;
@@ -738,16 +738,16 @@ public:
 	void UpdateData( const T_EVENT_ARENA_GAME_INFO& kData );
 	void UpdateState( const T_EVENT_ARENA_GAME_INFO& kData  );
 
-	//선수소환 완료됨, 해야할일 처리
+	//Player summon completed, handle what needs to be done
 	void CompletedSummonsPlayer( );
 
-	//선수입장 완료됨
+	//Player entry completed
 	void CompletedJoinPlayer( );
 
-	//한경기 끝남
+	//One match ended
 	void CompletedOneGame( );
 
-	//게임끝남
+	//Game ended
 	void CompletedFullGame( );
 
 	void SwitchingTimer( BOOL bOnOff )	{ m_bStarted = bOnOff; }
@@ -758,7 +758,7 @@ protected:
 	void UpdateWinCount( const BYTE* byRedWins, const BYTE* byBlueWins );		//MAX : MAX_EVENT_ARENA_WIN_COUNT
 
 protected:
-	float m_fBattleTime;	//전투 남은시간
+	float m_fBattleTime;	//Remaining battle time
 	BOOL m_bStarted;
 
 	CWndEArenaStopBattle* m_pWndStopBattle;
@@ -794,7 +794,7 @@ public:
 	//data
 	void SetData_BattleResult( const FLSnapshotEventArenaBattleResultNoti& kData );
 	void SetData_GameResult( const FLSnapshotEventArenaGameResultNoti& kData );
-	void SetData_BattleInfo( const std::vector< T_BATTLE_RESULT_LOG >& kData );		//자식윈도우 정보창 데이터
+	void SetData_BattleInfo( const std::vector< T_BATTLE_RESULT_LOG >& kData );		//Child window info window data
 
 	void SetMode( const int nMode );
 	void SetTimer( float fTime ) { m_fTime = fTime; }
@@ -920,7 +920,7 @@ protected:
 };
 
 //----------------------------------------------------------------------------------------------------------------------------------------
-//거래 중개 시스템
+//Trade brokerage system
 //----------------------------------------------------------------------------------------------------------------------------------------
 
 class CWndConsignmentMarket;
@@ -983,15 +983,15 @@ public:
 	void SendPacket_Refresh( );	
 
 protected:
-	int InitSearch( );		    //검색 초기화 
+	int InitSearch( );		    //Reset search
 	BOOL ReadTreeFile( const char* szFileName );
 	void MakeTreeItem( );
 	void MakeListItem( );
 	void UpdatePageButton( );
-	void UpdateCheckButton_Grade( );		//업데이트 등급 체크박스 버튼 
+	void UpdateCheckButton_Grade( );		//Update grade check box buttons
 	
 	int GetLastPageSet( );
-	int PageIdToIndex( );		//Button ID 로 0부터시작하는 인덱스얻기
+	int PageIdToIndex( );		//Get a 0-based index from the Button ID
 	void SetPage( const int nPage );
 	
 	void CreateMessageBox_Buy( );
@@ -1003,7 +1003,7 @@ protected:
 	void MakePacketData( FLPacket_SearchReq& kPacket );
 	BOOL SendPacket_Buy( );
 	BOOL SendPacket_Page( const DWORD dwPage );
-	void SendPacket_MovePageSet( const int nType );	//nType :  -2 맨앞, -1한페이지셑앞, 1 한페이지셑뒤, 2맨뒤
+	void SendPacket_MovePageSet( const int nType );	//nType :  -2 first, -1 back one page set, 1 forward one page set, 2 last
 
 protected:
 	enum 
@@ -1011,18 +1011,18 @@ protected:
 		MAX_PAGE = 10,
 		MAX_PAGE_SET = 19,
 
-		NEXT_PAGE_SET = 100,		//다음페이지셑
+		NEXT_PAGE_SET = 100,		//Next page set
 		LAST_PAGE_SET,
 		PREVIOUS_PAGE_SET,
 		FIRST_PAGE_SET,
 	};
 	static const int m_snButtonID[ MAX_PAGE ];
 	int m_nCurPageButtonID;	
-	int m_nPageSet;				//페이지셑 번호 ( 한개의페이지 = 0~9 )
+	int m_nPageSet;				//Page set number ( one page = 0~9 )
 	
-	int m_nCurrPage;			//현재데이터 페이지( 서버데이터 )
-	int m_nPageMax;				//실제아이템갯수에 따른 페이지( 서버데이터 )
-	DWORD m_dwSearchGrade;		//등급 : 일반, 유니크, 얼터멋, 바루나
+	int m_nCurrPage;			//Current data page( server data )
+	int m_nPageMax;				//Pages according to the actual item count( server data )
+	DWORD m_dwSearchGrade;		//Grade : Normal, Unique, Ultimate, Varuna
 
 	int m_nSearchMinLevel;
 	int m_nSearchMaxLevel;
@@ -1030,16 +1030,16 @@ protected:
 	int m_nSearchMaxEnchantLevel;
 	CString m_strSearchString;
 
-	BOOL m_bItem;		// FALSE : 내림차순, TRUE : 올림차순
-	BOOL m_bLevel;		// FALSE : 내림차순, TRUE : 올림차순
-	BOOL m_bPrice;		// FALSE : 내림차순, TRUE : 올림차순
-	BOOL m_bEachPrice;	// FALSE : 내림차순, TRUE : 올림차순
+	BOOL m_bItem;		// FALSE : descending, TRUE : ascending
+	BOOL m_bLevel;		// FALSE : descending, TRUE : ascending
+	BOOL m_bPrice;		// FALSE : descending, TRUE : ascending
+	BOOL m_bEachPrice;	// FALSE : descending, TRUE : ascending
 	BOOL m_bSeller;		// FUCK
 
 	int m_nSelected;
-	BOOL m_bReceivedData; //검색요청후 데이터를 받았따.
+	BOOL m_bReceivedData; //Data was received after the search request.
 	
-	FLPacket_SearchReq m_kOldPacket;			//정렬을 하거나 페이지 넘김일경우 예전 검색정보를 써야함.
+	FLPacket_SearchReq m_kOldPacket;			//When sorting or turning pages, the previous search info must be used.
 	FLPacket_SearchAck::SaleInfoVec m_vecListData;
 	mapTreeDataContainer m_mapTreeData;
 
@@ -1091,8 +1091,8 @@ public:
 	void OnPacket_Tax( const int nTax );
 
 protected:
-	CWndMessageBox* m_pWndMsgBox_CancelReg;			//등록해제 물음
-	CWndMessageBox* m_pWndMsgBox_ConfirmReg;		//등록 물음
+	CWndMessageBox* m_pWndMsgBox_CancelReg;			//Ask to unregister
+	CWndMessageBox* m_pWndMsgBox_ConfirmReg;		//Ask to register
 	CWndInputNumCommon2* m_pWndInput;
 	FLPacket_RegistedInfoListAck::SaleInfoVec m_vecListData;
 
@@ -1129,15 +1129,15 @@ public:
 	void SetListData( const FLPacket_SaleGoldInfoListAck::SaleGoldInfoVec& vecData );
 
 	//packet
-	void SendPacket_OneItem( );		//한개의 아이템 정산요청
-	void SendPacket_AllItem( );		//모두 정산요청
+	void SendPacket_OneItem( );		//Request to settle one item
+	void SendPacket_AllItem( );		//Request to settle all
 
 protected:
 	CWndMessageBox* m_pWndMsgBox_OneItem;
 	FLPacket_SaleGoldInfoListAck::SaleGoldInfoVec m_vecListData;
 };
 
-//frame : 중개거래소
+//frame : Brokerage exchange
 class CWndConsignmentMarket : public CWndNeuz
 {
 public:
@@ -1166,8 +1166,8 @@ public:
 
 	void UpdateVisablePage( );
 	BOOL IsShowWndId( DWORD dwWndId );
-	void DoModalRegister( DWORD dwItemId );					//등록창의 입력기 띄워라!
-	void SetRegistCount( DWORD dwCurr, DWORD dwMax );		//사용한갯수, 최대갯수
+	void DoModalRegister( DWORD dwItemId );					//Bring up the input device of the registration window!
+	void SetRegistCount( DWORD dwCurr, DWORD dwMax );		//Used count, max count
 	void InitCustom( );
 
 public:
@@ -1181,7 +1181,7 @@ protected:
 };
 typedef CWndConsignmentMarket CWndCM;
 
-// 수량 입력기
+// Quantity input device
 class CWndInputNumCommon2 : public CWndNeuz
 {
 public:
@@ -1197,26 +1197,26 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 
-	int GetCount( );			//수량
-	__int64 GetEachPrice( );	//개당 판매가격
+	int GetCount( );			//Quantity
+	__int64 GetEachPrice( );	//Sale price per unit
 	__int64 GetTotalPrice( );
 
 	void SetItem( DWORD dwItemID );						
-	void SetPriceMAX( const __int64 n64MaxPrice )		{ m_n64MaxPrice = n64MaxPrice; }	//가격 최대수치 지정
+	void SetPriceMAX( const __int64 n64MaxPrice )		{ m_n64MaxPrice = n64MaxPrice; }	//Set the maximum price value
 
 protected:
 	void SetCount( const int nCount );
-	void AddCount( const int nCount );			//수량 수치조정( 현재값에 더함 )
-	void AddString( const char* szString );		//맨뒤에 삽입
-	void SubString( );							//맨뒤 한글자 삭제
+	void AddCount( const int nCount );			//Adjust the quantity value ( added to the current value )
+	void AddString( const char* szString );		//Insert at the end
+	void SubString( );							//Delete the last character
 	void ResetString( const DWORD dwWndId );
 	void UpdateTotalMoney( );
 	BOOL CheckCount( int nCount );
 	BOOL GetMaxCount( );
 
-	void SetTargetWnd( const DWORD dwWndId );	//숫자버튼 클릭시 적용될 Editbox
+	void SetTargetWnd( const DWORD dwWndId );	//Sale price per unit
 
-	void Process_All( );		//all버튼 
+	void Process_All( );		//all button
 	void EnableChildWnd( DWORD dwWndId, BOOL bEnable );
 
 protected:
@@ -1226,7 +1226,7 @@ protected:
 
 };
 
-//양손무기 합성
+//Two-handed weapon merge
 class CWndComposeTwohandWeapon : public CWndNeuz
 {
 public:
@@ -1258,35 +1258,35 @@ public:
 
 	CRect GetSlotRect( int nSlot );
 	void DropedIcon( DWORD dwItemId );
-	void ResetSlot( int nSlot );		//해당 슬롯을 초기화 시킵니다.
+	void ResetSlot( int nSlot );		//Resets the corresponding slot.
 
-	//아이템등록에 관한것은 RegItem으로만 접근가능
-	BOOL RegItem( DWORD dwItemId, int nSlot = -1 );		//-1 : 자동등록
+	//Item registration can only be accessed through RegItem
+	BOOL RegItem( DWORD dwItemId, int nSlot = -1 );		//-1 : auto registration
 
 protected:
 	BOOL PutItem( int nSlot, DWORD dwItemId );
 	void UpdateButton( );
 	void UpdateSlot( );
-	void UpdateOptionTip( FLItemElem* pItem );		//우측 옵션정보출력창 update!
+	void UpdateOptionTip( FLItemElem* pItem );		//Update the option info output window on the right!
 	BOOL MakeTipTex( FLItemElem* pItem, CEditString* pEdit );
 	void SendPacket( );
-	void DoDirection( );			//연출시작
+	void DoDirection( );			//Start cutscene
 	void Reset( );
 
 protected:
-	DWORD m_dwSlotItem[SLOT_MAX];		//1: 무기슬롯1, 2:무기슬롯2, 3: 캐시슬롯
+	DWORD m_dwSlotItem[SLOT_MAX];		//1: weapon slot 1, 2: weapon slot 2, 3: cash slot
 	CItem* m_pItem;
 	float m_fDTime;
-	float m_fDirectTime; //연출시간
+	float m_fDirectTime; //Cutscene time
 	BOOL m_bOnDirection;
 	static const float m_sfDirectTimeMAX;
 
-	CWndMessageBox* m_pMsgBoxStart;		//시작할때의 안내 메세지
-	CWndMessageBox* m_pMsgBoxClose;		//닫을때의 안내 메세지
+	CWndMessageBox* m_pMsgBoxStart;		//Guide message at start
+	CWndMessageBox* m_pMsgBoxClose;		//Guide message at close
 	CEditString m_strEditString;
 };
 
-//양손무기 합성 취소
+//Cancel two-handed weapon merge
 class CWndCancel_ComposeWeapon : public CWndNeuz
 {
 public:
@@ -1322,7 +1322,7 @@ public:
 protected:
 	void MakeGaugeRect( );
 	void UpdateButton( );
-	void DoDirection( );			//연출시작
+	void DoDirection( );			//Start cutscene
 
 protected:
 	DWORD m_dwSlotItem;
@@ -1364,8 +1364,8 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
-	void ResetSlot( int nSlot );		//해당 슬롯을 초기화 시킵니다.
-	BOOL RegItem( DWORD dwItemId, int nSlot = -1 );		//-1 : 자동등록
+	void ResetSlot( int nSlot );		//Resets the corresponding slot.
+	BOOL RegItem( DWORD dwItemId, int nSlot = -1 );		//-1 : auto registration
 	void DropedIcon( DWORD dwItemId );
 
 	void ReceivedPacket( );
@@ -1374,7 +1374,7 @@ protected:
 	BOOL PutItem( int nSlot, DWORD dwItemId );
 	CRect GetSlotRect( int nSlot );
 
-	//1,2번 슬롯에 아이템으로 가상의 결과물을 보여줌.
+	//Show a virtual result using the items in slots 1 and 2.
 	void UpdateSlot3( );
 	void UpdateButton( );
 
@@ -1385,7 +1385,7 @@ protected:
 
 	CWndMessageBox* m_pMsgBoxConfirm;
 
-	FLItemElem* m_pVirtualRstItem;		//가상의 결과아이템.
+	FLItemElem* m_pVirtualRstItem;		//Virtual result item.
 
 };
 
@@ -1403,9 +1403,9 @@ public:
 	enum COLOR
 	{
 		C_NORMAL = 0xffffffff,
-		C_ATTACK = 0xffff0000,	//선제공격형
-		C_DIE = 0xffa8a49e,		//죽음
-		C_CAO = 0xffff0000,		//카오틱
+		C_ATTACK = 0xffff0000,	//Aggressive type
+		C_DIE = 0xffa8a49e,		//Death
+		C_CAO = 0xffff0000,		//Chaotic
 	};
 
 	CWndTargetInfo_HUD();
@@ -1429,13 +1429,13 @@ protected:
 	void DrawMonsterMark( C2DRender* p2DRender, CMover* pMover );
 	void DrawCitizenMark( C2DRender* p2DRender,CMover* pMover );
 	void DrawPlayerMark( C2DRender* p2DRender, CMover* pMover );
-	void DrawMoverBuff( C2DRender* p2DRender, CMover* pMover );		//not used, wndWorld에서 하고있음. 여기서 할려면 버프영역을 daisy에서 늘려줘야함.
+	void DrawMoverBuff( C2DRender* p2DRender, CMover* pMover );		//not used, it is done in wndWorld. To do it here the buff area must be extended in daisy.
 
 	void DrawNoMover( C2DRender* p2DRender, CObj* pObj );
 	void DrawObjectName( C2DRender* p2DRender, const CString strName, const DWORD dwFontColor = C_NORMAL ); 
 
 protected:
-	CTexture m_texAttrCircle[ELEMENT_KIND_NUM];		//속성표현구슬
+	CTexture m_texAttrCircle[ELEMENT_KIND_NUM];		//Attribute indicator orb
 	CTexture m_texRank[RANK_KIND_NUM][RANK_EACH_NUM];
 	CTexture* m_pTexMark;
 

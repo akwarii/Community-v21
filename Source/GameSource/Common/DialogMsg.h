@@ -34,8 +34,8 @@ typedef struct tagCUSTOMTEXT
 #define CHAT_GUILD		2
 #define CHAT_SHOUT		3
 
-#define MAX_EMOTICON_STR		32		// 이모티콘 명령글자 최대길이
-#define MAX_EMOTICON_NUM		100		// 이모티콘 갯수
+#define MAX_EMOTICON_STR		32		// Max length of an emoticon command string
+#define MAX_EMOTICON_NUM		100		// Emoticon count
 
 struct EmticonCmd
 {

@@ -120,8 +120,8 @@ FLNPCSummoner::activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*,*/ /*const
 		return E_OPERATION::NO_OPERATION;
 	}
 
-	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pProp->szTextFileName, /*szCharacterName,*/ Owner.GetPos(), ItemElem.GetProp()->dwLinkKind, 1		//1 == 호전성
-	//CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), "MaFl_Snowman01", Owner.GetPos(), MI_NPC_SNOWMAN01, 1		//1 == 호전성
+	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pProp->szTextFileName, /*szCharacterName,*/ Owner.GetPos(), ItemElem.GetProp()->dwLinkKind, 1		//1 == aggressiveness
+	//CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), "MaFl_Snowman01", Owner.GetPos(), MI_NPC_SNOWMAN01, 1		//1 == aggressiveness
 #ifdef __LAYER_1015
 		, Owner.GetLayer() 
 #endif	// __LAYER_1015
@@ -139,7 +139,7 @@ FLNPCSummoner::activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*,*/ /*const
 		return E_OPERATION::NO_OPERATION;
 	}
 
-	if( ItemElem.m_pPet == NULL )				//처음 호출에 만들어줘야함.
+	if( ItemElem.m_pPet == NULL )				//must be created on the first call.
 	{
 		ItemElem.m_pPet		= new CPet;
 		ItemElem.m_pPet->InitNPC();
@@ -242,7 +242,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //	//ItemObjID_ItemIDBimap::left_const_iterator it = bimapUsedItem.left.find( ItemElem.m_dwObjId );
 //	//if( bimapUsedItem.end() == it )
 //	//{
-//	//	//Owner.AddDefinedText( 중복 실행이 불가능 합니다. );
+//	//	//Owner.AddDefinedText( cannot be executed more than once at the same time. );
 //	//	return FALSE;
 //	//}
 //
@@ -291,7 +291,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //		return FALSE;
 //	}
 ////
-////	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pSpec->szTextFileName, Owner.GetPos(), pSpec->dwLinkKind, 1		//1 == 호전성
+////	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pSpec->szTextFileName, Owner.GetPos(), pSpec->dwLinkKind, 1		//1 == aggressiveness
 ////#ifdef __LAYER_1015
 ////		, Owner.GetLayer() 
 ////#endif	// __LAYER_1015
@@ -309,7 +309,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 ////		return E_OPERATION::NO_OPERATION;
 ////	}
 ////
-////	if( ItemElem.m_pPet == NULL )				//처음 호출에 만들어줘야함.
+////	if( ItemElem.m_pPet == NULL )				//must be created on the first call.
 ////	{
 ////		ItemElem.m_pPet		= new CPet;
 ////		ItemElem.m_pPet->InitNPC();

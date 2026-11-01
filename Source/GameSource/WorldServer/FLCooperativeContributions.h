@@ -15,7 +15,7 @@ class FLWUser;
 
 #include <boost/noncopyable.hpp>
 
-//------------------------------------------------- 협동 기부 객체 --------------------------------------------------//
+//------------------------------------------------- Cooperative donation object --------------------------------------------------//
 namespace nsCooperativeContributions {
 
 class FLCooperativeContributions : boost::noncopyable//, public FLSingleton< FLCooperativeContributions >
@@ -27,10 +27,10 @@ public:
 	static FLCooperativeContributions & GetInstance();
 
 	void					Load( const BYTE * pBuffer, const int nBufferSize );
-	FLContribution *		FindContribution( const DWORD nContributionID );	//기부에 대한 정보와 기부된 정보관련 객체
+	FLContribution *		FindContribution( const DWORD nContributionID );	//Object for donation info and donated info
 
-	void					TryReward_LoginUser( FLWSUser & User );				//한 유저에게 보상 : Login시 쓰임
-	void					TryClean_ExpiredGlobalReward();						//보상 기간 만료 체크 및 삭제
+	void					TryReward_LoginUser( FLWSUser & User );				//Reward a single user : used at Login
+	void					TryClean_ExpiredGlobalReward();						//Check reward period expiry and delete
 
 	void					Send_ContributionInfo( FLWSUser & User );
 
@@ -42,7 +42,7 @@ public:
 private:
 	typedef					FLMap_DeleteSecond< DWORD/* ContributionID */, FLContribution * >	ContributionMap;
 
-	ContributionMap			m_mapContribution;			// 기부 조건 & 보상 & 기부 정보 리스트
+	ContributionMap			m_mapContribution;			// Donation condition & reward & donation info list
 };
 
 } //nsCooperativeContributions

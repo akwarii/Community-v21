@@ -130,8 +130,8 @@ void CResFile::AddResource( TCHAR* lpszResName )
 	file.Read( &nFileHeaderSize, sizeof( int ) );
 	
 	char *pHeader = new char[ nFileHeaderSize ];
-	// 해더는 암호 기본 
-	//if( m_bEncryption ) // 암호화 되었다면
+	// The header is encrypted by default
+	//if( m_bEncryption ) // If encrypted
 	{
 		char *pCryptHeader = new char[ nFileHeaderSize ];
 		file.Read( pCryptHeader, nFileHeaderSize );
@@ -143,7 +143,7 @@ void CResFile::AddResource( TCHAR* lpszResName )
 		
 		SAFE_DELETE_ARRAY( pCryptHeader );
 	}
-	//else // 암호화 안되었다면
+	//else // If not encrypted
 	//{
 	//	m_File.Read( pHeader, nFileHeaderSize );
 	//}
@@ -177,7 +177,7 @@ void CResFile::AddResource( TCHAR* lpszResName )
 		m_mapResource.SetAt( szFullFileName, lpRes );
 
 		/*
-		// 찾았다면
+		// If found
 		if( 0 == strcmpi( lpszFileName, szFileName ) )
 		{
 			bFind = TRUE;
@@ -354,11 +354,11 @@ BOOL CResFile::FindFile(char *szSerchPath, LPCTSTR lpszFileName, TCHAR *mode, in
 			} 
 			else 
 			{
-				// .Res 파일을 찾았다면
+				// If a .Res file was found
 				if( 0 == strcmpi( ext, ".res" ) )
 				{
 					wsprintf( filepath, "%s%s%s", drive, dir, wfd.cFileName);
-					// .Res 파일 안에서 원하는 파일을 찾았다면
+					// If the desired file was found inside the .Res file
 					if( TRUE == FindFileFromResource( filepath, szFileName ) )
 					{
 						return TRUE;
@@ -369,7 +369,7 @@ BOOL CResFile::FindFile(char *szSerchPath, LPCTSTR lpszFileName, TCHAR *mode, in
 		}
 		FindClose( hSrch );
 	}
-	// 찾는 파일이 외부에 있다면
+	// If the file being looked for is external
 	//if( 0 == strcmpi( szFileName, wfd.cFileName ) )
 	//{
 	m_bResouceInFile = FALSE;
@@ -392,8 +392,8 @@ BOOL CResFile::FindFileFromResource( char *filepath, LPCTSTR lpszFileName )
 	m_File.Read( &nFileHeaderSize, sizeof( int ) );
 
 	char *pHeader = new char[ nFileHeaderSize ];
-	// 해더는 암호 기본 
-	//if( m_bEncryption ) // 암호화 되었다면
+	// The header is encrypted by default 
+	//if( m_bEncryption ) // If encrypted
 	{
 		char *pCryptHeader = new char[ nFileHeaderSize ];
 		m_File.Read( pCryptHeader, nFileHeaderSize );
@@ -405,7 +405,7 @@ BOOL CResFile::FindFileFromResource( char *filepath, LPCTSTR lpszFileName )
  
 		delete [] pCryptHeader;
 	}
-	//else // 암호화 안되었다면
+	//else // If not encrypted
 	//{
 	//	m_File.Read( pHeader, nFileHeaderSize );
 	//}
@@ -430,7 +430,7 @@ BOOL CResFile::FindFileFromResource( char *filepath, LPCTSTR lpszFileName )
 		//FLTRACE_LOG( PROGRAM_NAME, _T( "5 %s %s" ), lpszFileName, szFileName );
 		memcpy( &nFilePosition, &pHeader[ nHeaderPosition ], sizeof( int ) ); nHeaderPosition += sizeof( int );
 		//FLTRACE_LOG( PROGRAM_NAME, _T( "6 %s %s" ), lpszFileName, szFileName );
-		// 찾았다면
+		// If found
 		if( 0 == strcmpi( lpszFileName, szFileName ) )
 		{
 			m_bResouceInFile = TRUE;
@@ -469,7 +469,7 @@ LPVOID CResFile::Read( void )
 		//m_nFileCurrentPosition 
 		m_File.Read( ptr, size );
 		m_nFileCurrentPosition += size;
-		// 암호화일 경우 암호를 푼다.
+		// If encrypted, decrypt.
 		if( IsEncryption() )
 		{
 			for( int i = 0; i < size;  i++ )
@@ -488,7 +488,7 @@ size_t CResFile::Read( void *ptr, size_t size, size_t n /* = 1  */ )
 		//m_File.Seek( m_nFileCurrentPosition, CFile::begin );
 		size_t size_  = m_File.Read( ptr, size * n );
 		m_nFileCurrentPosition += size_;
-		// 암호화일 경우 암호를 푼다.
+		// If encrypted, decrypt.
 		if( IsEncryption() )
 		{
 			for( int i = 0; i < (int)( size_ );  i++ )
@@ -555,7 +555,7 @@ char CResFile::GetC( void )
 		char c;
 		m_File.Read( &c, 1 );
 		m_nFileCurrentPosition += sizeof( c );
-		// 암호화일 경우 암호를 푼다.
+		// If encrypted, decrypt.
 		if( IsEncryption() )
 			c = Decryption( m_byEncryptionKey, c );
 		return c;
@@ -688,12 +688,12 @@ BOOL CFileFinder::FindFirst( LPCTSTR lpFilespec, struct _finddata_t *fileinfo )
 	TCHAR drive[_MAX_DRIVE], dir[_MAX_DIR], name[ _MAX_FNAME ], ext[_MAX_EXT];
 	FLSplitPath( lpFilespec, drive, _countof( drive ), dir, _countof( dir ), name, _countof( name ), ext, _countof( ext ) );
 
-	// 드라이브명이 들어 있으면 완전한 path다. 그러므로 그냥 카피 
+	// If a drive name is included it is a complete path. So just copy
 	if( drive[ 0 ] )
 	{
 		FLStrcpy( m_szFilespec, _countof( m_szFilespec ), lpFilespec );
 	}
-	// 드리이브명이 없으면 현재 path의 연장이다. 
+	// If there is no drive name it is an extension of the current path.
 	else
 	{
 		::GetCurrentDirectory( MAX_PATH, szPath );

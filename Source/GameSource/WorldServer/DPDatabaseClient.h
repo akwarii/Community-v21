@@ -60,12 +60,12 @@ public:
 	void	CalluspXXXMultiServer( u_long uKey, FLWSUser* pUser );
 
 	void	SendLogExpBox( u_long idPlayer, OBJID objid, EXPINTEGER iExp, BOOL bGet=FALSE );
-	void	UpdateGuildRanking(); // TRANS서버에게 길드랭킹을 업데잇하라는 패킷을 보내는 함수
+	void	UpdateGuildRanking(); // Function that sends a packet telling the TRANS server to update the guild ranking
 	void	UpdateGuildRankingUpdate();
 	void	SendQueryGuildQuest( void );
 	void	SendInsertGuildQuest( u_long idGuild, int nId );
 	void	SendUpdateGuildQuest( u_long idGuild, int nId, int nState );
-	void	SendQueryGuildBank( DWORD dwWorldServerKey ); // TRANS서버에게 길드창고를 쿼리하라는 패킷을 보내는 함수
+	void	SendQueryGuildBank( DWORD dwWorldServerKey ); // Function that sends a packet telling the TRANS server to query the guild bank
 	void	SendGuildContribution( CONTRIBUTION_CHANGED_INFO & info, BYTE nLevelUp, LONG nMemberLevel );
 	void	SendGuildGetPay( u_long uGuildId, DWORD nGoldGuild, DWORD dwPay );
 	void	SendQuerySetPlayerName( u_long idPlayer, const char* lpszPlayer, DWORD dwData );
@@ -241,8 +241,8 @@ public:
 
 	void	SendLogGetHonorTime(CMover* pMover, int nGetHonor );
 
-	void	SendFunnyCoinReqUse( DWORD dwPlayerId, FLItemElem* pItemElem );	// 퍼니코인을 사용했음을 TransServer에 알린다.
-	void	OnFunnyCoinAckUse( CAr & ar, DPID, DPID );		// 퍼니코인 사용에 대한 응답을 TranServer로 부터 받았다.
+	void	SendFunnyCoinReqUse( DWORD dwPlayerId, FLItemElem* pItemElem );	// Notify TransServer that Funny Coins were used.
+	void	OnFunnyCoinAckUse( CAr & ar, DPID, DPID );		// Received the response about Funny Coin use from TransServer.
 
 	void	OnPCBangToggle( CAr & ar, DPID, DPID );
 
@@ -317,7 +317,7 @@ public:
 	void	SendBaseGameSettingReq();
 	//////////////////////////////////////////////////////////////////////////
 
-	// 협동 기부
+	// Cooperative donation
 private:
 	//void	OnCooperativeContributions_ContributionInfo( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_Contribute( CAr & ar, DPID, DPID );
@@ -327,12 +327,12 @@ private:
 //	void	OnCooperativeContributions_TryRewardItem( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_TryWriteItemRewardInfo( CAr & ar, DPID, DPID );
 	//void	OnCooperativeContributions_RewardItem( CAr & ar, DPID, DPID );
-	// 협동 기부
+	// Cooperative donation
 
-	//콜로세움
+	//Colosseum
 	void	OnColosseum_GetDungeonRankingInfo( CAr & ar, DPID, DPID );
 
-	// 텔레포트 지도
+	// Teleport map
 	void	OnTeleportMapPointListNoti( CAr & ar, DPID, DPID );
 
 	void	OnConsignmentSale_GetRegistedCountAck( CAr & ar, DPID, DPID );

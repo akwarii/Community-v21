@@ -29,8 +29,8 @@ D3DXMATRIX	g_mReflect = D3DXMATRIX(  0.50f, 0.00f, 0.00f, 0.00f,
 
 extern float s_fDiffuse[];
 extern float s_fAmbient[];
-extern D3DXVECTOR4 s_vLight;		// 라이트 벡터
-extern D3DXVECTOR4 s_vLightPos;		// 라이트 포지션
+extern D3DXVECTOR4 s_vLight;		// light vector
+extern D3DXVECTOR4 s_vLightPos;		// light position
 extern D3DXMATRIX s_mViewProj;		// 
 extern D3DXMATRIX s_mView;		// 
 extern D3DXMATRIX s_mProj;		// 
@@ -239,7 +239,7 @@ void	CObject3DMng :: Init( void )
 	m_mapObject3D.clear();
 }
 
-// 디바이스 자원과 메모리 모두를 날림.
+// discard both device resources and memory.
 void	CObject3DMng :: Destroy( void )
 {
 	for( std::map<std::string, CObject3D*>::iterator i = m_mapObject3D.begin(); i != m_mapObject3D.end(); ++i )
@@ -257,7 +257,7 @@ HRESULT CObject3DMng :: InvalidateDeviceObjects()
 	return  S_OK;
 }
 
-// 디바이스 자원만 날림.
+// discard device resources only.
 HRESULT CObject3DMng :: DeleteDeviceObjects()
 {
 	for( std::map<std::string, CObject3D*>::iterator i = m_mapObject3D.begin(); i != m_mapObject3D.end(); ++i )
@@ -266,8 +266,8 @@ HRESULT CObject3DMng :: DeleteDeviceObjects()
 	return S_OK;
 }
 
-// pTexture를 사용하는 매터리얼을 찾아 삭제한다.
-// 공유되어 있는 텍스쳐라면 사용카운터를 보고 1인것만 삭제한다..
+// find and delete the material that uses pTexture.
+// if the texture is shared, check the use counter and delete only when it is 1..
 int CObject3DMng::DeleteObject3D( CObject3D *pObject3D )
 {
 	if( !pObject3D )
@@ -316,8 +316,8 @@ CObject3D		*CObject3DMng :: LoadObject3D( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR 
 	return pObject3D;
 }
 
-// 주기적으로 검사해서 사용한지 오래된놈은 메모리에서 날림.
-// 서버에서는 사용하지 말자.
+// check periodically and drop from memory those not used for a long time.
+// do not use this on the server.
 void CObject3DMng :: Process( void )
 {
 }
@@ -368,7 +368,7 @@ void	CObject3D :: Init( void )
 	m_vForce1.x = m_vForce1.y = m_vForce1.z = 0;
 	m_vForce2.x = m_vForce2.y = m_vForce2.z = 0;
 
-	m_vForce3.x = m_vForce3.y = m_vForce3.z = 0;	// 9차 제련관련 (추가 검광 기능)
+	m_vForce3.x = m_vForce3.y = m_vForce3.z = 0;	// 9th refine related (additional sword glow feature)
 	m_vForce4.x = m_vForce4.y = m_vForce4.z = 0;
 
 	m_vBBMin.x = m_vBBMin.y = m_vBBMin.z = 65535.0;
@@ -382,7 +382,7 @@ void	CObject3D :: Init( void )
 
 	m_fScrlU = m_fScrlV = 0.0f;
 
-	m_nUseCnt = 0;	// 일단 초기화는 0
+	m_nUseCnt = 0;	// initialize to 0 for now
 	
 	m_fAmbient[0] = 1.0f;
 	m_fAmbient[1] = 1.0f;
@@ -415,7 +415,7 @@ void	CObject3D :: Destroy( void )
 			for( k = 0; k < pObject[i].m_nMaxMtrlBlk; k ++ )
 			{
 			#if !defined(__WORLDSERVER) 
-				g_TextureMng.DeleteMaterial( pObject[i].m_pMtrlBlkTexture[k] );	// 사용하던 텍스쳐는 삭제한다. 공유하는것이면 삭제 안함.
+				g_TextureMng.DeleteMaterial( pObject[i].m_pMtrlBlkTexture[k] );	// delete the texture that was in use. Do not delete if shared.
 			#endif // !__WORLDSERVER
 
 #ifdef __YENV
@@ -437,7 +437,7 @@ void	CObject3D :: Destroy( void )
 
 			SAFE_DELETE_ARRAY( pObject[i].m_pVB );
 			SAFE_DELETE_ARRAY( pObject[i].m_pIB );
-			pObject[i].m_pIIB = NULL;		// IIB는 IB와 같은 블럭을 사용하므로 delete하면 안된다.
+			pObject[i].m_pIIB = NULL;		// IIB uses the same block as IB, so do not delete it.
 		}
 	}
 	
@@ -452,10 +452,10 @@ void	CObject3D :: Destroy( void )
 	
 	SAFE_DELETE_ARRAY( m_CollObject.m_pVB );
 	SAFE_DELETE_ARRAY( m_CollObject.m_pIB );
-	m_CollObject.m_pIIB = NULL;		// IIB는 IB와 같은 블럭을 사용하므로 delete하면 안된다.
+	m_CollObject.m_pIIB = NULL;		// IIB uses the same block as IB, so do not delete it.
 
 	DeleteDeviceObjects();	// m_pObject[].m_pd3d_VB
-	// m_pObject를 삭제하려면 DeleteDeviceObjets()를 먼저하고 해야한다.
+	// to delete m_pObject, DeleteDeviceObjets() must be called first.
 
 #ifdef __YENV
 	SAFE_DELETE_ARRAY( m_CollObject.m_pNormalTexture );		
@@ -463,13 +463,13 @@ void	CObject3D :: Destroy( void )
 #endif //__YENV
 	
 	
-	SAFE_DELETE_ARRAY( m_Group[0].m_pObject );		// 통짜 메모리 풀이므로 [0]만 지우면 된다.
+	SAFE_DELETE_ARRAY( m_Group[0].m_pObject );		// it is a single contiguous memory pool, so deleting only [0] is enough.
 	m_Group[1].m_pObject = NULL;
 	m_Group[2].m_pObject = NULL;
-	SAFE_DELETE_ARRAY( m_Group[0]._mUpdate );		// 통짜 메모리 풀이므로 [0]만 지우면 된다.
+	SAFE_DELETE_ARRAY( m_Group[0]._mUpdate );		// it is a single contiguous memory pool, so deleting only [0] is enough.
 	m_Group[1]._mUpdate = NULL;
 	m_Group[2]._mUpdate = NULL;
-	// 충돌용 메시는 d3d_VB를 생성하지 않기때문에 DeleteDevice를 안해도 된다.
+	// the collision mesh does not create d3d_VB, so DeleteDevice is not needed.
 	SAFE_DELETE_ARRAY( m_pBaseBone );
 	SAFE_DELETE( m_pMotion );
 
@@ -508,7 +508,7 @@ int		CObject3D :: GetMaxMtrlBlk( void )
 
 
 //
-//	버텍스 버퍼를 생성/재생성.
+//	create/recreate the vertex buffer.
 //
 HRESULT CObject3D::RestoreDeviceObjects( LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DPOOL pool )
 {
@@ -532,7 +532,7 @@ HRESULT CObject3D::RestoreDeviceObjects( LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DP
 				}
 				#endif //__YENV
 
-				// 스킨은 버텍스버퍼를 따로 써야 하므로 지정된 외부포인터에다 버텍스 버퍼를 받음.
+				// skin needs a separate vertex buffer, so receive the vertex buffer into the specified external pointer.
 				CreateDeviceBuffer( pObj, &ppd3d_VB[i], pool );
 
 			} else
@@ -592,12 +592,12 @@ HRESULT CObject3D::DeleteDeviceObjects()
 #endif //__YENV
 			
 			
-			// MtrlBlk의 m_pTexture는 여기서 지우지 않는다.
+			// m_pTexture of MtrlBlk is not deleted here.
 		}
 	}
 
 #ifdef __YENV	
-	SAFE_RELEASE( m_pNormalDecl );		// 정점선언
+	SAFE_RELEASE( m_pNormalDecl );		// vertex declaration
 #endif //__YENV
 
 	return  S_OK;
@@ -605,7 +605,7 @@ HRESULT CObject3D::DeleteDeviceObjects()
 
 int		g_MaxVB = 0;
 //
-//	버텍스 버퍼 & 인덱스 버퍼생성.
+//	create vertex buffer & index buffer.
 //
 HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DPOOL pool )
 {
@@ -620,13 +620,13 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 	DWORD		dwFVF;
 	DWORD		dwUsage = D3DUSAGE_WRITEONLY;
 
-	if( g_bUsableVS == FALSE && pObject->m_pPhysiqueVertex )	// 버텍스쉐이더 지원안되고 스키닝을 해야하는 오브젝트면
-		dwUsage |= D3DUSAGE_SOFTWAREPROCESSING;		// 소프트웨어 버텍스버퍼로 생성.
+	if( g_bUsableVS == FALSE && pObject->m_pPhysiqueVertex )	// if the vertex shader is not supported and the object needs skinning
+		dwUsage |= D3DUSAGE_SOFTWAREPROCESSING;		// create as a software vertex buffer.
 
 	nVertexSize = pObject->m_nVertexSize;
 	dwFVF		= pObject->m_dwFVF;
 
-	if( ppd3d_VB == NULL )		// ppd3d_VB가 널이면 내부... this->m_pd3d_VB를 써야 한다.
+	if( ppd3d_VB == NULL )		// if ppd3d_VB is null, use the internal... this->m_pd3d_VB.
 	{
 		// create vertexbuffer
 		if( pObject->m_pd3d_VB == NULL )
@@ -650,8 +650,8 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB, 
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
-				// Object3D관리자를 통해 메쉬를 로딩한 후 그 포인터를 받아온다.
-				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// 디바이스가 허접하면 에러남김.
+				// load the mesh through the Object3D manager and get its pointer.
+				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// log an error if the device is poor.
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D 디바이스실패 %08x" ), m_szFileName, (int)hr );
 				}
@@ -663,7 +663,7 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 		}
 	} else
 	{
-		if( *ppd3d_VB == NULL )		// 아직 할당 되지 않았음
+		if( *ppd3d_VB == NULL )		// not allocated yet
 		{
 			// for Indexed Primitive
 			g_MaxVB += (pObject->m_nMaxVB * nVertexSize);
@@ -684,7 +684,7 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB, 
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
-				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// 디바이스가 허접하면 에러남김.
+				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// log an error if the device is poor.
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D 디바이스실패 %08x" ), m_szFileName, (int)hr );
 				}
@@ -720,7 +720,7 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 #endif // !__WORLDSERVER
 }
 
-// szFileName이 애니메이션 파일인가?
+// is szFileName an animation file?
 int CObject3D::IsAnimateFile( LPCTSTR szFileName )
 {
 	CResFile resFp;
@@ -737,24 +737,24 @@ int CObject3D::IsAnimateFile( LPCTSTR szFileName )
 	D3DXVECTOR3 v;
 	float f0;
 
-	resFp.Read( &c0, 1, 1 );		// 파일명 스트링 길이 일음.
-	resFp.Read( buff, c0, 1 );	// 파일명 읽음.
-	resFp.Read( &d0, 4, 1 );		// 버전
+	resFp.Read( &c0, 1, 1 );		// read file name string length.
+	resFp.Read( buff, c0, 1 );	// read file name.
+	resFp.Read( &d0, 4, 1 );		// version
 	
 	resFp.Read( &d0, 4, 1 );		// Serial ID
-	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );		// 검광1,2의 좌표인데 일단 이렇게 하자.
+	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );		// coordinates of sword glow 1,2; let's do it this way for now.
 	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );
 	resFp.Read( &f0, sizeof(float), 1 );
 	resFp.Read( &f0, sizeof(float), 1 );
 	resFp.Seek( 16, SEEK_CUR );		// reserved
 	
-	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );		// 대표 바운딩 박스
+	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );		// representative bounding box
 	resFp.Read( &v, sizeof(D3DXVECTOR3), 1 );
 	resFp.Read( &f0, sizeof(float), 1 );		// per slerp
-	resFp.Read( &d0, 4, 1 );					// ani frame 수.  애니가 없으면 0이되도록 저장할것.
+	resFp.Read( &d0, 4, 1 );					// number of ani frames. Save so that it is 0 if there is no animation.
 
 	BOOL bAnimate = FALSE;
-	if( d0 > 0 )			// MaxFrame이 있냐?
+	if( d0 > 0 )			// is there a MaxFrame?
 		bAnimate = TRUE;
 	else
 		bAnimate = FALSE;
@@ -784,7 +784,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	}
 	Init();
 
-	// 파일명 카피
+	// copy file name
 	char szName[MAX_PATH] = { 0, };
 	FLStrcpy( m_szFileName, _countof( m_szFileName ), szFileName );
 	FLStrLowercase( m_szFileName, _countof( m_szFileName ) );
@@ -793,10 +793,10 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 
 	TCHAR buff[MAX_PATH] = { 0, };
 	int cLen = 0;
-	resFp.Read( &cLen, 1, 1 );		// 파일명 스트링 길이 일음.
-	resFp.Read( buff, cLen, 1 );	// 파일명 읽음.
+	resFp.Read( &cLen, 1, 1 );		// read file name string length.
+	resFp.Read( buff, cLen, 1 );	// read file name.
 	for( int j = 0; j < cLen; j ++ )
-		buff[j] = buff[j] ^ '\xcd';//(char)0xcd;	// 암호화 해제
+		buff[j] = buff[j] ^ '\xcd';//(char)0xcd;	// decrypt
 
 	if( cLen >= 64 )
 	{
@@ -804,15 +804,15 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 		return 0;
 	}
 
-	buff[cLen] = 0;	// 끝에 널 붙임.
-	if( _strcmpi( szName, buff ) != 0 )	// 헤더의 파일명과 비교해보고 틀리면 에러.
+	buff[cLen] = 0;	// append null at the end.
+	if( _strcmpi( szName, buff ) != 0 )	// compare with the file name in the header and raise an error if different.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "잘못된 파일 : %s, %s, %s" ), szFileName, szName, buff );
 		return 0;
 	}
 
-	//--- 공통 헤더부
-	resFp.Read( &nVer, 4, 1 );		// 버전
+	//--- common header section
+	resFp.Read( &nVer, 4, 1 );		// version
 	if( nVer < VER_MESH )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 버전은 %d.  최신버전은 %d" ), szFileName, nVer, VER_MESH );
@@ -821,12 +821,12 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	}
 		
 	resFp.Read( &m_nID, 4, 1 );		// Serial ID
-	resFp.Read( &m_vForce1, sizeof(D3DXVECTOR3), 1 );		// 검광1,2의 좌표인데 일단 이렇게 하자.
+	resFp.Read( &m_vForce1, sizeof(D3DXVECTOR3), 1 );		// coordinates of sword glow 1,2; let's do it this way for now.
 	resFp.Read( &m_vForce2, sizeof(D3DXVECTOR3), 1 );
-//sun: 9차 제련관련 (추가 검광 기능)
+//sun: 9th refine related (additional sword glow feature)
 	if(nVer >= 22)
 	{
-		resFp.Read( &m_vForce3, sizeof(D3DXVECTOR3), 1 );		// 검광3,4의 좌표인데 일단 이렇게 하자.
+		resFp.Read( &m_vForce3, sizeof(D3DXVECTOR3), 1 );		// coordinates of sword glow 3,4; let's do it this way for now.
 		resFp.Read( &m_vForce4, sizeof(D3DXVECTOR3), 1 );
 	}
 
@@ -834,12 +834,12 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	resFp.Read( &m_fScrlV, sizeof(float), 1 );
 	resFp.Seek( 16, SEEK_CUR );		// reserved
 
-	resFp.Read( &m_vBBMin, sizeof(D3DXVECTOR3), 1 );		// 대표 바운딩 박스
+	resFp.Read( &m_vBBMin, sizeof(D3DXVECTOR3), 1 );		// representative bounding box
 	resFp.Read( &m_vBBMax, sizeof(D3DXVECTOR3), 1 );
 	resFp.Read( &m_fPerSlerp, sizeof(float), 1 );		// per slerp
-	resFp.Read( &m_nMaxFrame, 4, 1 );					// ani frame 수.  애니가 없으면 0이되도록 저장할것.
+	resFp.Read( &m_nMaxFrame, 4, 1 );					// number of ani frames. Save so that it is 0 if there is no animation.
 
-	resFp.Read( &m_nMaxEvent, 4, 1 );	// 이벤트 좌표
+	resFp.Read( &m_nMaxEvent, 4, 1 );	// event coordinates
 	if( m_nMaxEvent > 0 )
 		resFp.Read( m_vEvent, sizeof(D3DXVECTOR3) * m_nMaxEvent, 1 );
 
@@ -847,42 +847,42 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	if( nTemp )
 	{
 		m_CollObject.m_Type = GMT_NORMAL;
-		LoadGMObject( &resFp, &m_CollObject );		// 충돌용 메시
+		LoadGMObject( &resFp, &m_CollObject );		// collision mesh
 	}
-	resFp.Read( &m_bLOD, 4, 1 );					// LOD가 있는가?
+	resFp.Read( &m_bLOD, 4, 1 );					// is there LOD?
 
-	//--- 자체내장 본 애니메이션이 있다면 본 개수가 있을것이다.  ex) Obj_풍선.o3d    parts_female.o3d, mvr_타조.o3d는 본파일이 따로 있음.
+	//--- if there is a built-in bone animation, there will be a bone count.  ex) Obj_balloon.o3d    parts_female.o3d, mvr_ostrich.o3d have separate bone files.
 	resFp.Read( &m_nMaxBone, 4, 1 );
 
 	if( m_nMaxBone > 0 )
 	{
 		m_pBaseBone = new D3DXMATRIX[ m_nMaxBone * 2 ];
-		m_pBaseBoneInv = m_pBaseBone + m_nMaxBone;		// InverseTM은 뒤쪽에 붙는다.
-		resFp.Read( m_pBaseBone,	   sizeof(D3DXMATRIX) * m_nMaxBone, 1 );		// 디폴트 뼈대 셋트 
-		resFp.Read( m_pBaseBoneInv, sizeof(D3DXMATRIX) * m_nMaxBone, 1 );		// InverseTM 세트
-		if( m_nMaxFrame > 0 )	// 본이 있고 MaxFrame이 있으면 애니메이션이 있다는걸로 간주.
+		m_pBaseBoneInv = m_pBaseBone + m_nMaxBone;		// InverseTM is attached at the back.
+		resFp.Read( m_pBaseBone,	   sizeof(D3DXMATRIX) * m_nMaxBone, 1 );		// default skeleton set 
+		resFp.Read( m_pBaseBoneInv, sizeof(D3DXMATRIX) * m_nMaxBone, 1 );		// InverseTM set
+		if( m_nMaxFrame > 0 )	// if there are bones and MaxFrame, it is considered to have animation.
 		{
 			m_pMotion = new CMotion;
-			m_pMotion->ReadTM( &resFp, m_nMaxBone, m_nMaxFrame );		// 본 애니메이션 읽음.
+			m_pMotion->ReadTM( &resFp, m_nMaxBone, m_nMaxFrame );		// read bone animation.
 		}
-		resFp.Read( &m_bSendVS, 4, 1 );		// 본개수가 MAX_VS_BONE보다 적어 VS로 한번에 전송가능한 것인가?
+		resFp.Read( &m_bSendVS, 4, 1 );		// is the bone count less than MAX_VS_BONE so it can be sent to the VS at once?
 	}
 
-	int nMaxGroup = (m_bLOD) ? MAX_GROUP : 1;	// LOD가 있으면 3개다 읽음. 없으면 1개만 읽음.
+	int nMaxGroup = (m_bLOD) ? MAX_GROUP : 1;	// if there is LOD, read all 3. Otherwise read only 1.
 	LOD_GROUP *pGroup;
 	int nPoolSize = 0;
 	int nDebugSize = 0;
-	resFp.Read( &nPoolSize, 4, 1 );		// 메모리 풀 사이즈.
-	GMOBJECT *pPool = new GMOBJECT[ nPoolSize ];	// 메모리 풀.
+	resFp.Read( &nPoolSize, 4, 1 );		// memory pool size.
+	GMOBJECT *pPool = new GMOBJECT[ nPoolSize ];	// memory pool.
 	if( pPool == NULL )
 		FLERROR_LOG( PROGRAM_NAME, _T( "메모리 할당 실패:( %s ) %d" ), m_szFileName, nPoolSize );
 	memset( pPool, 0, sizeof(GMOBJECT) * nPoolSize );
 	for( int i = 0; i < nMaxGroup; i ++ )
 	{
 		pGroup = &m_Group[i];
-		resFp.Read( &pGroup->m_nMaxObject, 4, 1 );		// geometry 갯수
+		resFp.Read( &pGroup->m_nMaxObject, 4, 1 );		// geometry count
 
-		pGroup->m_pObject = pPool;		// 메모리 포인터 할당.
+		pGroup->m_pObject = pPool;		// allocate memory pointers.
 		pPool += pGroup->m_nMaxObject;
 
 		nDebugSize += pGroup->m_nMaxObject;
@@ -911,7 +911,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 
 			resFp.Read( &pObject->m_nMaxUseBone, 4, 1 );
 			if( pObject->m_nMaxUseBone > 0 )
-				resFp.Read( pObject->m_UseBone, sizeof(int) * pObject->m_nMaxUseBone, 1 );	// 오브젝트가 사용하는 본리스트
+				resFp.Read( pObject->m_UseBone, sizeof(int) * pObject->m_nMaxUseBone, 1 );	// bone list used by the object
 			
 #if !defined(__YENV)
 			if( pObject->m_Type == GMT_SKIN )
@@ -927,30 +927,30 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 
 			resFp.Read( &pObject->m_nID, 4, 1 );	// Object ID
 			resFp.Read( &nParentIdx, 4, 1 );			// parent idx
-			pObject->m_nParentIdx = nParentIdx;		// save를 위해 백업 받아둠
+			pObject->m_nParentIdx = nParentIdx;		// backed up for save
 			
-			// 부모가 있다면 부모 포인터 지정
+			// if there is a parent, assign the parent pointer
 			if( nParentIdx != -1 )
 			{
-				resFp.Read( &pObject->m_ParentType, 4, 1 );		// 부모의 타입 읽음.
-				// 부모의 포인터를 세팅
+				resFp.Read( &pObject->m_ParentType, 4, 1 );		// read parent type.
+				// set the parent pointer
 				switch( pObject->m_ParentType )
 				{
-				case GMT_BONE:		pObject->m_pParent = NULL;	break;		// 부모가 본이면 m_pParent를 사용하지 않음.
-				case GMT_NORMAL:	pObject->m_pParent = &pGroup->m_pObject[ nParentIdx ];		break;	// 부모가 일반오브젝이라면 그 포인터 지정.
+				case GMT_BONE:		pObject->m_pParent = NULL;	break;		// if the parent is a bone, m_pParent is not used.
+				case GMT_NORMAL:	pObject->m_pParent = &pGroup->m_pObject[ nParentIdx ];		break;	// if the parent is a normal object, assign its pointer.
 					break;
 				}
 			}
 
-			// 원점기준의 LocalTM.  부모가 있다면 원점은 부모가 된다.
+			// LocalTM relative to the origin. If there is a parent, the origin becomes the parent.
 			resFp.Read( &pObject->m_mLocalTM, sizeof(D3DXMATRIX), 1 );
 
 			// load geometry
-			LoadGMObject( &resFp, pObject );			// Mesh부 읽음
+			LoadGMObject( &resFp, pObject );			// read Mesh section
 
 #ifdef __YENV
-			// 버택스 버퍼 타입을 일반으로..
-			// 범프용 버퍼는 ExtractBuffers함수 호출함으로써 사이즈가 바뀐다
+			// set vertex buffer type to normal..
+			// the size of the bump buffer changes when the ExtractBuffers function is called
 			if( g_Option.m_bSpecBump )
 				pObject->m_VBType = VBT_NORMAL;
 #endif //__YENV
@@ -995,21 +995,21 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 				}
 			}
 			
-			if( pObject->m_pPhysiqueVertex == NULL )	bNormalObj = TRUE;	// 일반형오브젝트가 하나라도 있을때.
-			else										m_nHavePhysique = TRUE;		// 피지크 오브젝트가 하나라도 있으면 TRUE가 된다.
+			if( pObject->m_pPhysiqueVertex == NULL )	bNormalObj = TRUE;	// when there is at least one normal-type object.
+			else										m_nHavePhysique = TRUE;		// becomes TRUE if there is at least one physique object.
 
 			// load TM animation - 
-			if( pObject->m_Type == GMT_NORMAL )	// 스킨에는 m_pFrame이 아예 없다.
+			if( pObject->m_Type == GMT_NORMAL )	// skin has no m_pFrame at all.
 			{
-				if( m_nMaxFrame > 0 )	LoadTMAni( &resFp, pObject );			// TM Animation 데이타 부분.  maxframe이0이면 아예 읽지 않음.
+				if( m_nMaxFrame > 0 )	LoadTMAni( &resFp, pObject );			// TM Animation data section. If maxframe is 0, do not read at all.
 			}
 
 		}
 	} // LOD_GROUP
-	// boudbox vMin, vMax값을 이용해 8개의 벡터로 풀어냄
+	// expand into 8 vectors using the bounding box vMin, vMax values
 //	SetBB( m_vBBVList, m_vBBMin, m_vBBMax );
 
-	// 갱신용 매트릭스 리스트 생성. - 일반형오브젝트가 하나라도 잇으면 생성.
+	// create the matrix list for updates. - created if there is at least one normal-type object.
 	if( bNormalObj == TRUE )
 	{
 		D3DXMATRIX *pmPool = new D3DXMATRIX[ nPoolSize ];
@@ -1022,15 +1022,15 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 		}
 	}
 
-	// version 21이상부터는 프레임속성 저장됨.
+	// from version 21 onward, frame attributes are saved.
 	if( nVer >= 21 )
 	{
 		int nAttr = 0;
 		
 		resFp.Read( &nAttr, 4, 1 );
-		if( nAttr == m_nMaxFrame )		// 프레임 속성 있는지 검사
+		if( nAttr == m_nMaxFrame )		// check whether frame attributes exist
 		{
-			// 프레임 속성 읽음.
+			// read frame attributes.
 			if(m_nMaxFrame > 0)
 				m_pAttr	= new MOTION_ATTR[ m_nMaxFrame ];
 			else
@@ -1060,7 +1060,7 @@ int		CObject3D::SaveObject( LPCTSTR /*szFileName*/ )
 
 	if( fp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%를 찾을 수 없다. 혹은 파일을 Check Out했는지 확인할 것!." ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "% not found. Or check whether the file has been checked out!." ), szFileName );
 		return FAIL;
 	}
 	// common header
@@ -1076,9 +1076,9 @@ int		CObject3D::SaveObject( LPCTSTR /*szFileName*/ )
 	fwrite( &m_vBBMax, sizeof(D3DXVECTOR3), 1, fp );
 	fwrite( &m_fPerSlerp, sizeof(float), 1, fp );	// 
 
-	fwrite( &m_nMaxFrame,	4, 1, fp );					// ani frame 수 애니가 없으면 0
+	fwrite( &m_nMaxFrame,	4, 1, fp );					// ani frame count, 0 if there is no animation
 
-	fwrite( &m_nMaxObject, 4, 1, fp );	// geometry 개수
+	fwrite( &m_nMaxObject, 4, 1, fp );	// geometry count
 
 	GMOBJECT		*pObject;
 	//------  Geometry Object
@@ -1095,7 +1095,7 @@ int		CObject3D::SaveObject( LPCTSTR /*szFileName*/ )
 		// save geometry
 		SaveGMObject( fp, pObject );
 
-		// save TM animation - 일반형메쉬만 TMAni를 저장
+		// save TM animation - save TMAni only for normal-type meshes
 		SaveTMAni( fp, pObject );
 	}
 
@@ -1105,7 +1105,7 @@ int		CObject3D::SaveObject( LPCTSTR /*szFileName*/ )
 }
 
 //
-//  GMOBJECT리스트에서 nID를 찾아 그놈의 배열인덱스를 리턴
+//  find nID in the GMOBJECT list and return its array index
 /*int		CObject3D::Find( int nID )
 {
 	int		i;
@@ -1117,12 +1117,12 @@ int		CObject3D::SaveObject( LPCTSTR /*szFileName*/ )
 			return i;
 	}
 
-	return -1;	// 못찾으면 -1;
+	return -1;	// -1 if not found;
 }*/
 
 
 //
-//		GMOBJECT 부 읽가
+//		read GMOBJECT section
 //
 int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 {
@@ -1142,16 +1142,16 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 #endif //__YENV_WITHOUT_BUMP
 
 	// size of list
-	file->Read( &pObject->m_nMaxVertexList,	4, 1 );		// 버텍스 개수
-	file->Read( &pObject->m_nMaxVB,			4, 1 );		// 버텍스 버퍼 크기
-	file->Read( &pObject->m_nMaxFaceList,	4, 1 );		// 페이스 개수
-	file->Read( &pObject->m_nMaxIB,		4, 1 );		// indexed 인덱스 버퍼개수
+	file->Read( &pObject->m_nMaxVertexList,	4, 1 );		// vertex count
+	file->Read( &pObject->m_nMaxVB,			4, 1 );		// vertex buffer size
+	file->Read( &pObject->m_nMaxFaceList,	4, 1 );		// face count
+	file->Read( &pObject->m_nMaxIB,		4, 1 );		// indexed index buffer count
 
 	m_nMaxFace += pObject->m_nMaxFaceList;
 
-	// 버텍스 리스트를 할당하고 버텍스개수만큼 통째로 읽음
+	// allocate the vertex list and read it all at once for the vertex count
 	// Vertex list
-	if( pObject->m_Type == GMT_SKIN )	// 이런 LoadObject()에서 이미 읽어서 온것이다.
+	if( pObject->m_Type == GMT_SKIN )	// this was already read in LoadObject().
 	{
 		pObject->m_pVertexList	= new D3DXVECTOR3[ pObject->m_nMaxVertexList ];
 		SKINVERTEX *pVB			= new SKINVERTEX[ pObject->m_nMaxVB ];	// Indexed Vertex buffer -
@@ -1164,29 +1164,29 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 
 		pObject->m_pVB = pVB;
 	}
-	pObject->m_pIB  = new WORD[ pObject->m_nMaxIB + pObject->m_nMaxVB ];		// m_pIIB도 WORD형을  쓰므로 같이 할당해서 씀.
+	pObject->m_pIB  = new WORD[ pObject->m_nMaxIB + pObject->m_nMaxVB ];		// m_pIIB also uses WORD type, so allocate and use it together.
 	pObject->m_pIIB = pObject->m_pIB + pObject->m_nMaxIB;
 
 	file->Read( pObject->m_pVertexList, sizeof(D3DXVECTOR3) * pObject->m_nMaxVertexList, 1 );
 	if( pObject->m_Type == GMT_SKIN )
-		file->Read( pObject->m_pVB,  sizeof(SKINVERTEX) * pObject->m_nMaxVB, 1 );		// 버텍스 버퍼 읽음
+		file->Read( pObject->m_pVB,  sizeof(SKINVERTEX) * pObject->m_nMaxVB, 1 );		// read vertex buffer
 	else
-		file->Read( pObject->m_pVB,  sizeof(NORMALVERTEX) * pObject->m_nMaxVB, 1 );		// 버텍스 버퍼 읽음
+		file->Read( pObject->m_pVB,  sizeof(NORMALVERTEX) * pObject->m_nMaxVB, 1 );		// read vertex buffer
 
 
-	file->Read( pObject->m_pIB,  sizeof(WORD) * pObject->m_nMaxIB, 1 );			// 인덱스 버퍼 읽음
+	file->Read( pObject->m_pIB,  sizeof(WORD) * pObject->m_nMaxIB, 1 );			// read index buffer
 	file->Read( pObject->m_pIIB, sizeof(WORD) * pObject->m_nMaxVB, 1 );
 
-	file->Read( &dwTemp, 4, 1 );			// 피지크가 있는가 없는가
+	file->Read( &dwTemp, 4, 1 );			// whether physique exists or not
 	if( dwTemp )
 	{
 		// Physique
 		pObject->m_pPhysiqueVertex = new int[ pObject->m_nMaxVertexList ];
-		file->Read( pObject->m_pPhysiqueVertex, sizeof(int) * pObject->m_nMaxVertexList, 1 );	// 버텍스개수와 같은 피지크데이타 읽음
+		file->Read( pObject->m_pPhysiqueVertex, sizeof(int) * pObject->m_nMaxVertexList, 1 );	// read physique data equal to the vertex count
 
-		// m_pVB에는 world로 변환된 버텍스들이 들어가있게 되고
-		// _pVB에는 뼈대 기준 로컬로 들어있게 된다.
-		// 스키닝 오브젝트의 intersect등을 처리하려면 m_pVB를 써야 한다.
+		// m_pVB holds the vertices transformed to world,
+		// and _pVB holds them in bone-relative local space.
+		// to handle intersect etc. of skinning objects, m_pVB must be used.
 	}
 
 
@@ -1201,26 +1201,26 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 	MATERIAL		*mMaterialAry[16] = { 0 };
 #endif
 
-	file->Read( &bIsMaterial, 4, 1 );		// ASE의 Main MaxMaterial을 저장했다.  이게 0이면 매터리얼이 없다는 것.
-	pObject->m_bMaterial = bIsMaterial;				// 나중에 저장을 위해서 백업받아둔다.
+	file->Read( &bIsMaterial, 4, 1 );		// saved the Main MaxMaterial of the ASE. If this is 0, there is no material.
+	pObject->m_bMaterial = bIsMaterial;				// back it up for saving later.
 	if( bIsMaterial )
 	{
 		
 		//mem_set( mMaterialAry, 0, sizeof(mMaterialAry) );
 //		for( i = 0; i < 16; i ++ )	mMaterialAry[i] = NULL;
 		
-		file->Read( &pObject->m_nMaxMaterial, 4, 1 );				// 사용하는 매트리얼 개수 읽음
+		file->Read( &pObject->m_nMaxMaterial, 4, 1 );				// read the number of materials used
 
-		if( pObject->m_nMaxMaterial == 0 )	pObject->m_nMaxMaterial = 1;	// CASEMesh의 Save부분을 참고할것.
+		if( pObject->m_nMaxMaterial == 0 )	pObject->m_nMaxMaterial = 1;	// refer to the Save part of CASEMesh.
 
 		for( i = 0; i < pObject->m_nMaxMaterial; i ++ )
 		{
 			file->Read( &mMaterial, sizeof(D3DMATERIAL9), 1 );
-			file->Read( &nLen, 4, 1 );		// bitmap filename length;  null 포함
+			file->Read( &nLen, 4, 1 );		// bitmap filename length; includes null
 			if( nLen > sizeof(szBitmap) )		
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s 텍스쳐 파일명이 너무길다 : 길이 = %d" ), m_szFileName, nLen );
 			file->Read( szBitmap, nLen, 1 );
-			FLStrLowercase( szBitmap, _countof( szBitmap ) );		// 소문자로 변환
+			FLStrLowercase( szBitmap, _countof( szBitmap ) );		// convert to lowercase
 			
 			pObject->m_MaterialAry[i].m_Material = mMaterial;
 
@@ -1245,8 +1245,8 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 	}
 	if( pObject->m_nMaxMtrlBlk > 0 )
 	{
-		pObject->m_pMtrlBlk = new MATERIAL_BLOCK[ pObject->m_nMaxMtrlBlk ];		// 매터리얼 블럭을 할당하고 읽음
-		pObject->m_pMtrlBlkTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk * 8 ];	// 확장텍스쳐(최대8개)랑 같이 쓴다. 없으면 걍 널이다.
+		pObject->m_pMtrlBlk = new MATERIAL_BLOCK[ pObject->m_nMaxMtrlBlk ];		// allocate and read the material block
+		pObject->m_pMtrlBlkTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk * 8 ];	// used together with extended textures (max 8). If none, it is just null.
 		memset( pObject->m_pMtrlBlkTexture, 0, sizeof(LPDIRECT3DTEXTURE9) * (pObject->m_nMaxMtrlBlk * 8) );
 
 		file->Read( pObject->m_pMtrlBlk, sizeof(MATERIAL_BLOCK) * pObject->m_nMaxMtrlBlk, 1 );
@@ -1255,11 +1255,11 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 #ifdef __YENV
 		if( g_Option.m_bSpecBump )
 		{
-			// 노말맵	
+			// normal map	
 			pObject->m_pNormalTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk ];
 			memset( pObject->m_pNormalTexture, 0, sizeof(LPDIRECT3DTEXTURE9) * (pObject->m_nMaxMtrlBlk) );
 
-			// 노스팩큘러맵	
+			// no-specular map	
 			pObject->m_pNoSpecTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk ];
 			memset( pObject->m_pNoSpecTexture, 0, sizeof(LPDIRECT3DTEXTURE9) * (pObject->m_nMaxMtrlBlk) );
 		}
@@ -1300,7 +1300,7 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 				#ifdef __YENV_WITHOUT_BUMP
 					if( g_Option.m_bSpecBump )
 				#else //__YENV_WITHOUT_BUMP
-					// 노스팩큘러맵
+					// no-specular map
 					if( pObject->m_pMtrlBlk[i].m_dwEffect & XE_BUMP && g_Option.m_bSpecBump )
 				#endif //__YENV_WITHOUT_BUMP
 					{
@@ -1340,12 +1340,12 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 					
 			#endif //__YENV
 				}
-//				if( (pObject->m_pMtrlBlk[i].m_nReflect & 0xfffffffe) == 0 )	// 마지막 1비트를 뺀 나머지에 아무값도 없으면 옛날버전일 가능성이있다.
+//				if( (pObject->m_pMtrlBlk[i].m_nReflect & 0xfffffffe) == 0 )	// if there is no value in anything except the last 1 bit, it may be an old version.
 //				{
-//					// 이럴땐 컨버트.
+//					// convert in this case.
 //					if( pObject->m_pMtrlBlk[i].m_n2Side )			pObject->m_pMtrlBlk[i].m_nReflect |= XE_2SIDE;
 //					if( pObject->m_pMtrlBlk[i].m_nOpacity )			pObject->m_pMtrlBlk[i].m_nReflect |= XE_OPACITY;
-//					// XE_REFLECT는 m_nReflect에 값이 들어있는 상태이므로 따로 넣어줄필요 없다.
+//					// XE_REFLECT already has its value in m_nReflect, so no need to set it separately.
 //				}
 
 
@@ -1364,7 +1364,7 @@ int		CObject3D::LoadTMAni( CResFile *file, GMOBJECT *pObject )
 {
 	int	bFrame;
 	file->Read( &bFrame, 4, 1 );
-	if( bFrame == 0 )	return FAIL;	// 프레임 없으면 읽지 않음.
+	if( bFrame == 0 )	return FAIL;	// do not read if there is no frame.
 
 	pObject->m_pFrame = new TM_ANIMATION[ m_nMaxFrame ];
 	file->Read( pObject->m_pFrame, sizeof(TM_ANIMATION) * m_nMaxFrame, 1 );
@@ -1373,7 +1373,7 @@ int		CObject3D::LoadTMAni( CResFile *file, GMOBJECT *pObject )
 } 
 
 //
-// 메쉬내에서 szSrc텍스쳐를 szDest텍스쳐로 바꾼다.
+// replace the szSrc texture with the szDest texture in the mesh.
 //
 //
 void	CObject3D::ChangeTexture( LPCTSTR szSrc, LPCTSTR szDest )
@@ -1395,24 +1395,24 @@ void	CObject3D::ChangeTexture( LPCTSTR szSrc, LPCTSTR szDest )
 		{
 			pObject = &m_Group[k].m_pObject[i];
 
-			// 파일명 비교를 위해서 복사해 놓는다. 교체 처리후 
-			// pObject->m_MaterialAry[ nID ].strBitMapFileName의 내용이 변경되기 때문에 오리지날 스트링을
-			// 비교를 위해 임시 저장해둘 필요가 있다.
-			for( j = 0; j < pObject->m_nMaxMtrlBlk; j ++ )		// 매터리얼 블럭을 돌면서
+			// copy the file name for comparison. After the replacement, 
+			// pObject->m_MaterialAry[ nID ].strBitMapFileNameits contents change, so the original string
+			// needs to be saved temporarily for comparison.
+			for( j = 0; j < pObject->m_nMaxMtrlBlk; j ++ )		// iterating over the material blocks
 			{
 				int nID = pObject->m_pMtrlBlk[j].m_nTextureID;
 				FLStrcpy( szBitMapFileName[ j ], _countof( szBitMapFileName[ j ] ), pObject->m_MaterialAry[ nID ].strBitMapFileName );
 			}
-			for( j = 0; j < pObject->m_nMaxMtrlBlk; j ++ )		// 매터리얼 블럭을 돌면서
+			for( j = 0; j < pObject->m_nMaxMtrlBlk; j ++ )		// iterating over the material blocks
 			{
 				int nID = pObject->m_pMtrlBlk[j].m_nTextureID;
-				if( strcmp( szBitMapFileName[j], szBuff ) == 0 )	// szSrc랑 같은 파일명이 있으면
+				if( strcmp( szBitMapFileName[j], szBuff ) == 0 )	// if there is a file name equal to szSrc
 				{
 					MATERIAL	*pMtrl;
 					D3DMATERIAL9	mMtrl;
-					pMtrl = g_TextureMng.AddMaterial( m_pd3dDevice, &mMtrl, szDest );		// szDest로 읽어서
-					pObject->m_pMtrlBlkTexture[j] = pMtrl->m_pTexture;	// 그놈으로 대체시키고
-					FLStrcpy( pObject->m_MaterialAry[ nID ].strBitMapFileName, _countof( pObject->m_MaterialAry[ nID ].strBitMapFileName ), szDest );	// 파일명 바꿔놓는다.
+					pMtrl = g_TextureMng.AddMaterial( m_pd3dDevice, &mMtrl, szDest );		// load it as szDest
+					pObject->m_pMtrlBlkTexture[j] = pMtrl->m_pTexture;	// replace it with that
+					FLStrcpy( pObject->m_MaterialAry[ nID ].strBitMapFileName, _countof( pObject->m_MaterialAry[ nID ].strBitMapFileName ), szDest );	// change the file name.
 				}
 			}
 		}
@@ -1421,7 +1421,7 @@ void	CObject3D::ChangeTexture( LPCTSTR szSrc, LPCTSTR szDest )
 }
 
 //
-//	GMOBJECT부 저장
+//	save GMOBJECT section
 //
 int		CObject3D::SaveGMObject( FILE * /*fp*/, GMOBJECT * /*pObject*/ )
 {
@@ -1439,7 +1439,7 @@ int		CObject3D::SaveTMAni( FILE *fp, GMOBJECT *pObject )
 	if( pObject->m_pFrame )	bFrame = 1;
 	else					bFrame = 0;
 	fwrite( &bFrame, 4, 1, fp );
-	if( bFrame == 0 )	return FAIL;	// 프레임 없으면 쓰지 않음.
+	if( bFrame == 0 )	return FAIL;	// do not write if there is no frame.
 
 	if( m_nMaxFrame > 0 )
 	{
@@ -1452,10 +1452,10 @@ int		CObject3D::SaveTMAni( FILE *fp, GMOBJECT *pObject )
 //static int	_nSlideCnt = 0;
 
 //
-// Line과 교차하는 삼각형을 찾아 Slide벡터를 계산.
-// 주의 : SlideVectorXZ는 스키닝 오브젝트에는 사용금지다.
-// XZ방향으로 이동하는 벡터에만 사용하는 것으로 일반적인 상황엔 SlideVector()를 써야 한다.
-// bCollObj : 충돌메시로 검사하는가? (디폴트)
+// find the triangle intersecting the Line and calculate the Slide vector.
+// Note: SlideVectorXZ must not be used on skinning objects.
+// it is only for vectors moving in the XZ direction; in general situations use SlideVector().
+// bCollObj : check with the collision mesh? (default)
 //
 int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, BOOL bCollObj, int nSlideCnt )
 {
@@ -1464,7 +1464,7 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	D3DXVECTOR3 vA, vB, vN, vTemp;
 	D3DXMATRIX	mTM, mInv;
 	int		nMaxFace;
-	GMOBJECT* pObject = &m_CollObject;		// 충돌메시로 충돌검사.
+	GMOBJECT* pObject = &m_CollObject;		// collision check using the collision mesh.
 //	GMOBJECT* pObject = m_Group[0].m_pObject;
 	NORMALVERTEX *pVB;
 	WORD		*pIB;
@@ -1475,7 +1475,7 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	int i;
 	LOD_GROUP *pGroup = &m_Group[0];
 	int		nMaxObj = 1;
-	if( bCollObj == FALSE )		// 충돌메시로 충돌검사 하지마라.
+	if( bCollObj == FALSE )		// do not do the collision check with the collision mesh.
 	{
 		pObject = pGroup->m_pObject;
 		nMaxObj = pGroup->m_nMaxObject;
@@ -1500,8 +1500,8 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 		pObject++;
 		D3DXMatrixInverse( &mInv, NULL, &mTM );
-		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// Line시작점을 Geometry기준으로 변환
-		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// Line끝점을 역시 변환
+		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
+		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// transform the Line end point as well
 		vInvDir = vInvEnd - vInvPos;
 		for( j = 0; j < nMaxFace; j++ )
 		{
@@ -1513,32 +1513,32 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 //			bRet = D3DXIntersectTri( v1, v2, v3, &vInvPos, &vInvDir, &fU, &fV, &fDist );
 			bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, &fDist );
 
-			if( bRet && fDist >= 0.0f )	// 반대방향 면은 검사하지 않음.
+			if( bRet && fDist >= 0.0f )	// do not check back-facing faces.
 			{
-				// 정확하게 하려면 모든 면을 다 검사해서 가장 가까운것을 골라야 하나
-				// S자 형태로 구부러진 면이 없다는 가정하에 간략화 시킨다.
+				// to be exact, all faces should be checked and the closest one chosen, but
+				// simplified under the assumption that there are no S-shaped curved faces.
 				if( fDist < 1.0f )
 				{
-					// Line과 닿은 삼각형을 찾아냈다.
+					// found a triangle touching the Line.
 					vDir = vEnd - vPos;
 					fDist *= 0.5f;
-					vIntersect = vPos + fDist * vDir;	// 교차점을 계산.
+					vIntersect = vPos + fDist * vDir;	// calculate the intersection point.
 
 					vA = *v2 - *v1;
 					vB = *v3 - *v1;
-					D3DXVec3Cross( &vN, &vA, &vB );		// 충돌한 면의 노말 구함. 이건 나중에 미리 계산해두자.
+					D3DXVec3Cross( &vN, &vA, &vB );		// get the normal of the collided face. Let's precompute this later.
 					mInv = mTM;
 					mInv._41 = mInv._42 = mInv._43 = 0;
-					D3DXVec3TransformCoord( &vN, &vN, &mInv );	// 충돌한면의 노말을 원래대로(mWorld)돌림.
+					D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 					if( vN.x == 0 && vN.z == 0 )
 						FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
 
-					vN.y = 0;	// y성분을 없애서 수직면의 법선인것처럼 변환
-					D3DXVec3Normalize( &vN, &vN );		// 최종 단위벡터로 변환
+					vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
+					D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
 					
-					// 자, 이제 vIntersect와 vN은 월드좌표계로 준비가 되었다.
-					vTemp = vEnd - vIntersect;		// 교차점 - 라인끝 vector V라고 칭함
+					// Now vIntersect and vN are ready in world coordinates.
+					vTemp = vEnd - vIntersect;		// intersection point - line end vector, called V
 					CalcSlideVec( &vTemp, vTemp, vN );
 //					vTemp += vIntersect;
 //					*pOut = vTemp - vPos;
@@ -1546,8 +1546,8 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 					vTemp += vPos;
 					
-					if( ++nSlideCnt < 3 )  // 무한 리커전 방지
-						SlideVectorXZ( pOut, vPos, vTemp, mWorld, bCollObj, nSlideCnt );		// 이거왜 시작점이 vPos일까나 -.-;;;
+					if( ++nSlideCnt < 3 )  // prevent infinite recursion
+						SlideVectorXZ( pOut, vPos, vTemp, mWorld, bCollObj, nSlideCnt );		// why is the start point vPos here -.-;;;
 					
 //					nSlideCnt = 0;
 					return 1;
@@ -1560,7 +1560,7 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 }
 
 //
-// 이 함수 자체로 리커시브콜을 하지 않는 버전.
+// version that does not make a recursive call in this function itself.
 //
 int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, BOOL bCollObj )
 {
@@ -1569,7 +1569,7 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 	D3DXVECTOR3 vA, vB, vN, vTemp;
 	D3DXMATRIX	mTM, mInv;
 	int		nMaxFace;
-	GMOBJECT* pObject = &m_CollObject;		// 충돌메시로 충돌검사.
+	GMOBJECT* pObject = &m_CollObject;		// collision check using the collision mesh.
 	NORMALVERTEX *pVB;
 	WORD		*pIB;
 	int		j;
@@ -1579,7 +1579,7 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 	int i;
 	LOD_GROUP *pGroup = &m_Group[0];
 	int		nMaxObj = 1;
-	if( bCollObj == FALSE )		// 충돌메시로 충돌검사 하지마라.
+	if( bCollObj == FALSE )		// do not do the collision check with the collision mesh.
 	{
 		pObject = pGroup->m_pObject;
 		nMaxObj = pGroup->m_nMaxObject;
@@ -1604,8 +1604,8 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 
 		pObject++;
 		D3DXMatrixInverse( &mInv, NULL, &mTM );
-		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// Line시작점을 Geometry기준으로 변환
-		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// Line끝점을 역시 변환
+		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
+		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// transform the Line end point as well
 		vInvDir = vInvEnd - vInvPos;
 		for( j = 0; j < nMaxFace; j++ )
 		{
@@ -1614,48 +1614,48 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 			v3 = &pVB[ *pIB++ ].position;
 
 			bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, &fDist );
-//sun: 11, 충돌 문제 수정
+//sun: 11, collision issue fix
 			if(bRet)
 			{
 				vDir = vEnd - vPos;
 				float fDirLength = D3DXVec3Length(&vDir);
-				// 정확하게 하려면 모든 면을 다 검사해서 가장 가까운것을 골라야 하나
-				// S자 형태로 구부러진 면이 없다는 가정하에 간략화 시킨다.
+				// to be exact, all faces should be checked and the closest one chosen, but
+				// simplified under the assumption that there are no S-shaped curved faces.
 				if(fDirLength > 3.0f)
 				{
 					if( fabs(fDist) < fDirLength)
 					{
-						// Line과 닿은 삼각형을 찾아냈다.
+						// found a triangle touching the Line.
 						
 	//					fDist *= 0.5f;
 						if(fDist < 0.0f)
-							vIntersect = vPos - fDist * vDir;	// 교차점을 계산.
+							vIntersect = vPos - fDist * vDir;	// calculate the intersection point.
 						else 
-							vIntersect = vPos + fDist * vDir;	// 교차점을 계산.
+							vIntersect = vPos + fDist * vDir;	// calculate the intersection point.
 						vA = *v2 - *v1;
 						vB = *v3 - *v1;
-						D3DXVec3Cross( &vN, &vA, &vB );		// 충돌한 면의 노말 구함. 이건 나중에 미리 계산해두자.
+						D3DXVec3Cross( &vN, &vA, &vB );		// get the normal of the collided face. Let's precompute this later.
 						mInv = mTM;
 						mInv._41 = mInv._42 = mInv._43 = 0;
-						D3DXVec3TransformCoord( &vN, &vN, &mInv );	// 충돌한면의 노말을 원래대로(mWorld)돌림.
+						D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 						if( vN.x == 0 && vN.z == 0 )
 							FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
 
-						vN.y = 0;	// y성분을 없애서 수직면의 법선인것처럼 변환
-						D3DXVec3Normalize( &vN, &vN );		// 최종 단위벡터로 변환
+						vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
+						D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
 						
-						// 자, 이제 vIntersect와 vN은 월드좌표계로 준비가 되었다.
-						vTemp = vEnd - vIntersect;		// 교차점 - 라인끝 vector V라고 칭함
-						*pIntersect = vIntersect;		// 교차점을 받아둠
+						// Now vIntersect and vN are ready in world coordinates.
+						vTemp = vEnd - vIntersect;		// intersection point - line end vector, called V
+						*pIntersect = vIntersect;		// store the intersection point
 					
 						vInvDir.x = -vDir.x;	vInvDir.y = -vDir.y;	vInvDir.z = -vDir.z;	// -D
 						FLOAT fLenN = D3DXVec3Dot( &vInvDir, &vN );		// -D dot N
-						vN *= (fLenN * 2.0f);							// (-D dot N) * 2  이때 N는 단위벡터 상태여야한다.
-						vTemp = vDir + vN;								// 최종 반사벡터.
+						vN *= (fLenN * 2.0f);							// (-D dot N) * 2  N must be a unit vector here.
+						vTemp = vDir + vN;								// final reflection vector.
 						D3DXVec3Scale(&vTemp, &vTemp, 0.2f);					
 						
-						*pOut = vTemp;		// 미끄러진 벡터를 결과로 받도록 바꿔보자.
+						*pOut = vTemp;		// let's change it to receive the slid vector as the result.
 						
 						return 1;
 					}
@@ -1666,29 +1666,29 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 					{
 						if( fDist < 1.0f )
 						{
-							// Line과 닿은 삼각형을 찾아냈다.
+							// found a triangle touching the Line.
 							vDir = vEnd - vPos;
-							vIntersect = vPos + fDist * vDir;	// 교차점을 계산.
+							vIntersect = vPos + fDist * vDir;	// calculate the intersection point.
 
 							vA = *v2 - *v1;
 							vB = *v3 - *v1;
-							D3DXVec3Cross( &vN, &vA, &vB );		// 충돌한 면의 노말 구함. 이건 나중에 미리 계산해두자.
+							D3DXVec3Cross( &vN, &vA, &vB );		// get the normal of the collided face. Let's precompute this later.
 							mInv = mTM;
 							mInv._41 = mInv._42 = mInv._43 = 0;
-							D3DXVec3TransformCoord( &vN, &vN, &mInv );	// 충돌한면의 노말을 원래대로(mWorld)돌림.
+							D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 							if( vN.x == 0 && vN.z == 0 )
 								FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
 
-							vN.y = 0;	// y성분을 없애서 수직면의 법선인것처럼 변환
-							D3DXVec3Normalize( &vN, &vN );		// 최종 단위벡터로 변환
+							vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
+							D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
 							
-							// 자, 이제 vIntersect와 vN은 월드좌표계로 준비가 되었다.
-							vTemp = vEnd - vIntersect;		// 교차점 - 라인끝 vector V라고 칭함
-							*pIntersect = vIntersect;		// 교차점을 받아둠
+							// Now vIntersect and vN are ready in world coordinates.
+							vTemp = vEnd - vIntersect;		// intersection point - line end vector, called V
+							*pIntersect = vIntersect;		// store the intersection point
 							CalcSlideVec( &vTemp, vTemp, vN );
 							
-							*pOut = vTemp;		// 미끄러진 벡터를 결과로 받도록 바꿔보자.
+							*pOut = vTemp;		// let's change it to receive the slid vector as the result.
 							
 							return 1;
 						}
@@ -1703,10 +1703,10 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 
 
 //
-// Line과 교차하는 삼각형을 찾아 Slide벡터를 계산.
-// 주의 : SlideVector는 스키닝 오브젝트에는 사용금지다.
-// 중력벡터의 바닥 미끄러짐계산시 사용하는 전용함수.
-// 리커전을 하지 않는다.  - 속도땜에 -
+// find the triangle intersecting the Line and calculate the Slide vector.
+// Note: SlideVector must not be used on skinning objects.
+// dedicated function used when calculating floor sliding of the gravity vector.
+// no recursion. - for speed -
 //
 #if defined( __SLIDE_060502 )
 
@@ -1731,8 +1731,8 @@ int	CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, con
 	pVB = (NORMALVERTEX*)(pObject->m_pVB);
 
 	D3DXMatrixInverse( &mInv, NULL, &mWorld );
-	D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// Line시작점을 Geometry기준으로 변환
-	D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// Line끝점을 역시 변환
+	D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
+	D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// transform the Line end point as well
 	vInvDir = vInvEnd - vInvPos;
 
 	for( int j = 0; j < pObject->m_nMaxFaceList; ++j )
@@ -1742,17 +1742,17 @@ int	CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, con
 		v3 = &pVB[ *pIB++ ].position;
 
 		bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, &fDist );
-		if( bRet && fDist >= 0.0f )	// 반대방향 면은 검사하지 않음.
+		if( bRet && fDist >= 0.0f )	// do not check back-facing faces.
 		{
-			// 정확하게 하려면 모든 면을 다 검사해서 가장 가까운것을 골라야 하나
-			// S자 형태로 구부러진 면이 없다는 가정하에 간략화 시킨다.
+			// to be exact, all faces should be checked and the closest one chosen, but
+			// simplified under the assumption that there are no S-shaped curved faces.
 			if( fDist < 1.0f )
 			{
-				// Line과 닿은 삼각형을 찾아냈다.
+				// found a triangle touching the Line.
 				D3DXVECTOR3 vDir = vEnd - vPos;
-				*pIntersect = vPos + fDist * vDir;	// 교차점을 계산.
+				*pIntersect = vPos + fDist * vDir;	// calculate the intersection point.
 
-				// 101도 이상의 경사면만 미끄러진다.
+				// only slopes of 101 degrees or more slide.
 				D3DXVECTOR3 vSlide;
 				if( CanSlide( *v1, *v2, *v3, -0.19080f, &vSlide ) == FALSE )	// -0.19080f = cos(101)
 				{
@@ -1760,7 +1760,7 @@ int	CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, con
 					return 1;
 				}
 				
-				// 미끄러진 좌표를 얻는다.
+				// get the slid coordinates.
 				D3DXVec3TransformNormal( &vSlide, &vSlide, &mWorld );
 				*pOut = *pIntersect + vSlide;
 				return 1;
@@ -1800,12 +1800,12 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 		pIB = pObject->m_pIB;
 		pVB = (NORMALVERTEX*)(pObject->m_pVB);
 		pObject++;
-		mTM = mWorld;		// 툴에선 LocalTM을 쓰지 않는다.
+		mTM = mWorld;		// the tool does not use LocalTM.
 //		mTM = m_Group[0].m_pObject[0].m_mLocalTM * mWorld;
 
 		D3DXMatrixInverse( &mInv, NULL, &mTM );
-		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// Line시작점을 Geometry기준으로 변환
-		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// Line끝점을 역시 변환
+		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
+		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// transform the Line end point as well
 		vInvDir = vInvEnd - vInvPos;
 		for( j = 0; j < nMaxFace; j++ )
 		{
@@ -1815,35 +1815,35 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 
 			bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, &fDist );
 
-			if( bRet && fDist >= 0.0f )	// 반대방향 면은 검사하지 않음.
+			if( bRet && fDist >= 0.0f )	// do not check back-facing faces.
 			{
-				// 정확하게 하려면 모든 면을 다 검사해서 가장 가까운것을 골라야 하나
-				// S자 형태로 구부러진 면이 없다는 가정하에 간략화 시킨다.
+				// to be exact, all faces should be checked and the closest one chosen, but
+				// simplified under the assumption that there are no S-shaped curved faces.
 				if( fDist < 1.0f )
 				{
-					// Line과 닿은 삼각형을 찾아냈다.
+					// found a triangle touching the Line.
 					vDir = vEnd - vPos;
-					*pIntersect = vPos + fDist * vDir;	// 교차점을 계산.
+					*pIntersect = vPos + fDist * vDir;	// calculate the intersection point.
 	
-					vA = *v2 - *v1;		// 노말 계산 시작.
+					vA = *v2 - *v1;		// start normal calculation.
 					vB = *v3 - *v1;
-					D3DXVec3Cross( &vTemp, &vA, &vB );		// 충돌한 면의 노말 구함. 이건 나중에 미리 계산해두자.
-					D3DXVec3Normalize( &vN, &vTemp );		// 단위벡터로 변환
+					D3DXVec3Cross( &vTemp, &vA, &vB );		// get the normal of the collided face. Let's precompute this later.
+					D3DXVec3Normalize( &vN, &vTemp );		// convert to unit vector
 
 					mInv = mTM;
 					mInv._41 = mInv._42 = mInv._43 = 0;
-					D3DXVec3TransformCoord( &vTemp, &vN, &mInv );	// 충돌한면의 노말을 원래대로(mWorld)돌림.
-					vN = vTemp;		// 충돌면 노말.
+					D3DXVec3TransformCoord( &vTemp, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
+					vN = vTemp;		// collision face normal.
 
 					vDir.x = vDir.z = 0;	vDir.y = -1.0f;
 					
-					// 일정각 이상 기울어진 면만 슬라이드를 적용시킨다. 두벡터다 노말이어야 한다.
+					// apply slide only to faces tilted by more than a certain angle. Both vectors must be normalized.
 					if( D3DXVec3Dot( &vN, &vDir ) < -0.19080f )		// -0.19080f = cos(101)
 						return 1;
 					vDir.y = -0.01f;
 
-					// 자, 이제 vIntersect와 vN은 월드좌표계로 준비가 되었다.
-					CalcSlideVec( &vTemp, vDir, vN );	// 충돌점에서 미끄러진부분까지의 벡터
+					// Now vIntersect and vN are ready in world coordinates.
+					CalcSlideVec( &vTemp, vDir, vN );	// vector from the collision point to the slid part
 					*pOut = *pIntersect + vTemp;
 					return 1;
 				}
@@ -1855,9 +1855,9 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 #endif // not __SLIDE_060502
 
 //
-// Line과 교차하는 삼각형을 찾아 리턴
-// pTriOut : D3DXVECTOR3 *pTri[3]; 의 시작 포인터.
-// 주의 : 스키닝 오브젝트에는 사용 금지.
+// find and return the triangle intersecting the Line
+// pTriOut : D3DXVECTOR3 *pTri[3]; start pointer.
+// Note: do not use on skinning objects.
 //
 void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, FLOAT *pDist, BOOL bCollObj )
 {
@@ -1872,7 +1872,7 @@ void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos
 	int i;
 	LOD_GROUP *pGroup = &m_Group[0];
 	int		nMaxObj = 1;
-	if( bCollObj == FALSE )		// 충돌메시로 충돌검사 하지마라.
+	if( bCollObj == FALSE )		// do not do the collision check with the collision mesh.
 	{
 		pObject = pGroup->m_pObject;
 		nMaxObj = pGroup->m_nMaxObject;
@@ -1902,11 +1902,11 @@ void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos
 		if( bCollObj == FALSE )
 			mTM = pGroup->_mUpdate[i] * mWorld;
 		else
-			mTM = mWorld;		// 충돌용 메시에는 LocalTM이 없다.
+			mTM = mWorld;		// the collision mesh has no LocalTM.
 
 		D3DXMatrixInverse( &mInv, NULL, &mTM );
-		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// Line시작점을 Geometry기준으로 변환
-		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// Line끝점을 역시 변환
+		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
+		D3DXVec3TransformCoord( &vInvEnd, &vEnd, &mInv );	// transform the Line end point as well
 		vInvDir = vInvEnd - vInvPos;
 		for( j = 0; j < nMaxFace; j++ )
 		{
@@ -1916,14 +1916,14 @@ void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos
 
 			bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, pDist );
 
-			if( bRet && *pDist >= 0.0f )	// 반대방향 면은 검사하지 않음.
+			if( bRet && *pDist >= 0.0f )	// do not check back-facing faces.
 			{
-				// 정확하게 하려면 모든 면을 다 검사해서 가장 가까운것을 골라야 하나
-				// S자 형태로 구부러진 면이 없다는 가정하에 간략화 시킨다.
+				// to be exact, all faces should be checked and the closest one chosen, but
+				// simplified under the assumption that there are no S-shaped curved faces.
 				if( *pDist < 1.0f )
 				{
-					// Line과 닿은 삼각형을 찾아냈다.
-					// 이 좌표들 mTM으로 곱해서 넘겨야 하는거 아닌가?.
+					// found a triangle touching the Line.
+					// shouldn't these coordinates be multiplied by mTM before passing?
 					pTriOut[0] = v1;
 					pTriOut[1] = v2;
 					pTriOut[2] = v3;
@@ -1938,7 +1938,7 @@ void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos
 
 
 #ifdef __CLIENT
-// intersectRayTri에서 교차한 삼각형 데이타가 이곳으로 임시로 들어온다.
+// the triangle data intersected in intersectRayTri temporarily comes in here.
 static D3DXVECTOR3	s_vLastPickTri[3];
 D3DXVECTOR3 *GetLastPickTri( void )
 {
@@ -1946,11 +1946,11 @@ D3DXVECTOR3 *GetLastPickTri( void )
 }
 #endif // __CLIENT
 
-// 용량이 큰 이유는 스킨오브젝트는 뼈대변환된 버텍스를 다시 계산 해야하므로 그 변환된 버텍스가 vPool로 들어온다.
+// the capacity is large because skin objects need to recalculate bone-transformed vertices, and those transformed vertices go into vPool.
 //static D3DXVECTOR3	_vPool[4096];
-static D3DXVECTOR3	_vPool[5120];		//바실리스크 
+static D3DXVECTOR3	_vPool[5120];		//Basilisk 
 
-//sun: 13, 하우징 시스템
+//sun: 13, housing system
 
 void	CObject3D::ComputeInterval(float fVV0,float fVV1,float fVV2,float fD0,float fD1,float fD2,float fD0D1,float fD0D2,float &fA,float &fB,float &fC,float &fX0,float &fX1)
 {
@@ -1981,9 +1981,9 @@ void	CObject3D::ComputeInterval(float fVV0,float fVV1,float fVV2,float fD0,float
 
 }
 
-//gmpbigsun(20101021): SimpleTriIntersect 대응버젼 ( 너무 느리고, 다 삐꾸다 )
-// 대상의 BBOX와 this의 각 삼각형에 대해 충돌검사를 실시한다.
-// this 는 충돌메시를 이용해야 하고, 각 삼각형당 3개의 라인을 생성해서 타겟의 BBOX와 충돌검사를 실시한다.
+//gmpbigsun(20101021): version corresponding to SimpleTriIntersect ( too slow, and all broken )
+// perform collision checks between the target's BBOX and each triangle of this.
+// this must use the collision mesh; for each triangle, create 3 lines and check collision against the target's BBOX.
 BOOL	CObject3D::TriIntersect_BBOX( D3DXMATRIX mWorld, CObj* pTargetObj, D3DXMATRIX /*mTargetWorld*/)
 {
 	if( !pTargetObj )
@@ -1997,13 +1997,13 @@ BOOL	CObject3D::TriIntersect_BBOX( D3DXMATRIX mWorld, CObj* pTargetObj, D3DXMATR
 	WORD* pIB = NULL;
 	NORMALVERTEX* pVB = NULL;
 
-	//대상의 충돌 메시
+	//collision mesh of the target
 	GMOBJECT* pObj = &m_Group[0].m_pObject[0];
 
-	if( m_CollObject.m_Type != GMT_ERROR )	// 충돌메시가 없으면 걍 함.
+	if( m_CollObject.m_Type != GMT_ERROR )	// if there is no collision mesh, just proceed.
 	{
 		pObj = &m_CollObject;
-		nMaxObj = 1;	// 충돌메시는 무조건 1개다.
+		nMaxObj = 1;	// there is always exactly 1 collision mesh.
 	}
 
 	for( int i = 0; i < nMaxObj; ++i )
@@ -2016,7 +2016,7 @@ BOOL	CObject3D::TriIntersect_BBOX( D3DXMATRIX mWorld, CObj* pTargetObj, D3DXMATR
 
 		for( int j = 0; j < nMax; ++j )
 		{
-		 //로컬좌표계에서 월드좌표로 변환..
+		 //transform from local coordinates to world coordinates..
 			D3DXVec3TransformCoord( &v1, &pVB[ *pIB++ ].position, &mTM );
 			D3DXVec3TransformCoord( &v2, &pVB[ *pIB++ ].position, &mTM );
 			D3DXVec3TransformCoord( &v3, &pVB[ *pIB++ ].position, &mTM );
@@ -2050,13 +2050,13 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 	int			i, j, k;
 	NORMALVERTEX *pVB, *pVB2;
 	
-	if( m_CollObject.m_Type != GMT_ERROR )	// 충돌메시가 없으면 걍 함.
+	if( m_CollObject.m_Type != GMT_ERROR )	// if there is no collision mesh, just proceed.
 	{
 		pObj = &m_CollObject;
-		nMaxObj = 1;	// 충돌메시는 무조건 1개다.
+		nMaxObj = 1;	// there is always exactly 1 collision mesh.
 	}
 
-	// 스킨 오브젝트는 없을테니까 제끼고 하자...시간상
+	// there should be no skin objects, so skip them... due to time constraints
 	for( i = 0; i < nMaxObj; i++ )
 	{
 		
@@ -2067,39 +2067,39 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 		pIB	= pObj->m_pIB;
 		for( j = 0; j < nMax; j++ )
 		{
-			// 로컬좌표계에서 월드좌표로 변환..
+			// transform from local coordinates to world coordinates..
 			D3DXVec3TransformCoord( &v1, &pVB[ *pIB++ ].position, &mTM );
 			D3DXVec3TransformCoord( &v2, &pVB[ *pIB++ ].position, &mTM );
 			D3DXVec3TransformCoord( &v3, &pVB[ *pIB++ ].position, &mTM );
 			
 			D3DXVECTOR3	vw1, vw2, vNormal;
 			float		fD;
-			// 첫번째 폴리곤의 노멀을 구한다
+			// get the normal of the first polygon
 			D3DXVec3Subtract(&vw1, &v2, &v1);
 			D3DXVec3Subtract(&vw2, &v3, &v1);
 			D3DXVec3Cross(&vNormal, &vw1, &vw2);
-			// 평면의 방정식 1: N1.X+d1=0 
-			fD = -D3DXVec3Dot(&vNormal, &v1);	// 평면의 방정식 D값 구함
+			// plane equation 1: N1.X+d1=0 
+			fD = -D3DXVec3Dot(&vNormal, &v1);	// get the D value of the plane equation
 			
-			// 타겟오브젝트도 폴리곤 뽑자..
+			// extract polygons of the target object too..
 			nMax2 = pTargetObj->m_nMaxFaceList;
 			pVB2  = (NORMALVERTEX*)(pTargetObj->m_pVB);
 			pIB2  = pTargetObj->m_pIB;
 			for( k = 0; k < nMax2; k++ )
 			{
-				// 주의! 오브젝트가 하나인 경우로 가정하고 했다..아니라면 다시 오브젝트수만큼 루프돌리고 매개변수 바꿔서 다시 짜야된다
-				// 로컬좌표계에서 월드좌표로 변환..
+				// Note! This assumes there is only one object.. otherwise it must be rewritten to loop over the object count and change the parameters
+				// transform from local coordinates to world coordinates..
 				float fdu0, fdu1, fdu2, ftdu0, ftdu1, ftdu2, fdu01, fdu02, ftdu01, ftdu02; 
 				D3DXVECTOR3	vtw1, vtw2, vtNormal, vCross;
 				float		fD2;
-				// 축관련
+				// axis related
 				float		fXLen, fYLen, fZLen, fCood1, fCood2, fCood3, ftCood1, ftCood2, ftCood3;
 
 				D3DXVec3TransformCoord( &tv1, &pVB2[ *pIB2++ ].position, &mTargetWorld );
 				D3DXVec3TransformCoord( &tv2, &pVB2[ *pIB2++ ].position, &mTargetWorld );
 				D3DXVec3TransformCoord( &tv3, &pVB2[ *pIB2++ ].position, &mTargetWorld );
 				
-				// 다른 폴리곤의 각 정점에 대해서 계산해서 어느쪽에 있는지 판단
+				// calculate for each vertex of the other polygon to determine which side it is on
 				fdu0 = D3DXVec3Dot(&vNormal, &tv1) + fD;
 				fdu1 = D3DXVec3Dot(&vNormal, &tv2) + fD;
 				fdu2 = D3DXVec3Dot(&vNormal, &tv3) + fD;
@@ -2107,15 +2107,15 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 				fdu01 = fdu0*fdu1;
 				fdu02 = fdu0*fdu2;
 				if(fdu01  > 0.0f && fdu02 > 0.0f) 
-					continue;                    // 모두 부호가 같으면 같은쪽에 있는것이므로 교차없음
+					continue;                    // if all signs are the same they are on the same side, so no intersection
 
 				D3DXVec3Subtract(&vtw1, &tv2, &tv1);
 				D3DXVec3Subtract(&vtw2, &tv3, &tv1);
 				D3DXVec3Cross(&vtNormal, &vtw1, &vtw2);
-				// 평면의 방정식 1: N1.X+d1=0 
-				fD2 = -D3DXVec3Dot(&vtNormal, &tv1);	// 평면의 방정식 D값 구함
+				// plane equation 1: N1.X+d1=0 
+				fD2 = -D3DXVec3Dot(&vtNormal, &tv1);	// get the D value of the plane equation
 
-				// 다른 폴리곤의 각 정점에 대해서 계산해서 어느쪽에 있는지 판단
+				// calculate for each vertex of the other polygon to determine which side it is on
 				ftdu0 = D3DXVec3Dot(&vtNormal, &v1) + fD2;
 				ftdu1 = D3DXVec3Dot(&vtNormal, &v2) + fD2;
 				ftdu2 = D3DXVec3Dot(&vtNormal, &v3) + fD2;
@@ -2123,17 +2123,17 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 				ftdu01 = ftdu0*ftdu1;
 				ftdu02 = ftdu0*ftdu2;
 				if(ftdu01  > 0.0f && ftdu02 > 0.0f) 
-					continue;                    // 모두 부호가 같으면 같은쪽에 있는것이므로 교차없음
+					continue;                    // if all signs are the same they are on the same side, so no intersection
 
-				// 교차선의 방향을 구함 
+				// get the direction of the intersection line 
 				D3DXVec3Cross(&vCross,&vNormal,&vtNormal);
 
-				// 교차선의 성분중 가장 긴 축을 구함
+				// get the longest axis among the components of the intersection line
 				fXLen = fabs(vCross.x);
 				fYLen = fabs(vCross.y);
 				fZLen = fabs(vCross.z);
 
-				// 그축에 두개의 삼각형을 투영함
+				// project the two triangles onto that axis
 				if(fYLen > fXLen && fYLen > fZLen) // y
 				{
 					fCood1 = v1.y;
@@ -2166,10 +2166,10 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 				float xx,yy,xxyy,tmp;
 				float isect1[2], isect2[2];
 
-				// 폴리곤1의 간격 계산
+				// calculate the interval of polygon 1
 				ComputeInterval(fCood1,fCood2,fCood3,fdu0,fdu1,fdu2,fdu01,fdu02,a,b,c,x0,x1);
 
-				// 폴리곤2의 간격 계산
+				// calculate the interval of polygon 2
 				ComputeInterval(ftCood1,ftCood2,ftCood3,ftdu0,ftdu1,ftdu2,ftdu01,ftdu02,d,e,f,y0,y1);
 
 				xx = x0 * x1;
@@ -2206,7 +2206,7 @@ BOOL	CObject3D::SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* pTargetObj, D3DX
 }
 
 //
-// 레이와 교차한 삼각형의 시작포인터를 리턴.
+// return the start pointer of the triangle intersected by the ray.
 //
 D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, 
 											  D3DXVECTOR3* pvIntersect, FLOAT* /*pfDist*/, BOOL bColl )
@@ -2222,12 +2222,12 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 	FLOAT	fDist, fMinDist = 65535.0f;
 	BOOL	bRet, bFlag = FALSE;
 
-	if( bColl )		// 충돌메시로 검사하게 하는 옵션
+	if( bColl )		// option to check with the collision mesh
 	{
-		if( m_CollObject.m_Type != GMT_ERROR )	// 충돌메시가 없으면 걍 함.
+		if( m_CollObject.m_Type != GMT_ERROR )	// if there is no collision mesh, just proceed.
 		{
 			pObj = &m_CollObject;
-			nMaxObj = 1;	// 충돌메시는 무조건 1개다.
+			nMaxObj = 1;	// there is always exactly 1 collision mesh.
 		}
 	}
 
@@ -2240,7 +2240,7 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			D3DXMatrixInverse( &mInv, NULL, &mTM );
 			D3DXVec3TransformCoord( &vInvRayOrig, &vRayOrig, &mInv );
 			
-			mInv._41 = 0;	mInv._42 = 0;	mInv._43 = 0;	// vRayDir은 방향벡터만 있기땀시 위치는 없애준다.
+			mInv._41 = 0;	mInv._42 = 0;	mInv._43 = 0;	// vRayDir has only a direction vector, so remove the position.
 			D3DXVec3TransformCoord( &vInvRayDir, &vRayDir, &mInv );
 			int *pPhysique = pObj->m_pPhysiqueVertex;
 //			D3DXVECTOR3	*pVList = pObj->m_pVertexList;
@@ -2249,12 +2249,12 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			pVB = (SKINVERTEX *)pObj->m_pVB;
 			if( m_pmExternBone )	
 			{
-				pBone = m_pmExternBone;		// 외부지정 뼈대가 있다면 그걸 쓰고
+				pBone = m_pmExternBone;		// if there is an externally specified skeleton, use it
 				pBoneInv = m_pmExternBoneInv;
 			}
 			else					
 			{
-				pBone = m_pBaseBone;		// 없다면 디폴트를 쓴다.
+				pBone = m_pBaseBone;		// otherwise use the default.
 				pBoneInv = m_pBaseBoneInv;
 			}
 			nMax = pObj->m_nMaxVB;
@@ -2268,7 +2268,7 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			{
 				nVIdx = *pIIB++;
 //				D3DXVec3TransformCoord( v4, &pVList[nVIdx], &pBone[ pPhysique[nVIdx] ] );
-				matIdx = pPhysique[ nVIdx ];	// 2link는 무시하고 그중 하나만 쓴다. 그래서 계산이 정확하지 않을 수 있다,.
+				matIdx = pPhysique[ nVIdx ];	// 2link is ignored and only one of them is used, so the calculation may not be exact.
 				mTM = pBoneInv[ matIdx ] * pBone[ matIdx ];
 				D3DXVec3TransformCoord( v4, &pVB[j].position, &mTM );
 				v4 ++;
@@ -2282,9 +2282,9 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 				v3 = &v4[ *pIB++ ];
 
 				bRet = IsTouchRayTri( v1, v2, v3, &vInvRayOrig, &vInvRayDir, &fDist );
-				if( bRet && fDist >= 0.0f )	// 반대방향 면(-)은 검사하지 않음.
+				if( bRet && fDist >= 0.0f )	// do not check back-facing faces (-).
 				{
-					if( fDist < fMinDist )	// 레이원점으로부터 가장 가까운 거리를 찾음.
+					if( fDist < fMinDist )	// find the closest distance from the ray origin.
 					{
 						fMinDist = fDist;
 						bFlag = TRUE;
@@ -2301,7 +2301,7 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			D3DXMatrixInverse( &mInv, NULL, &mTM );
 			D3DXVec3TransformCoord( &vInvRayOrig, &vRayOrig, &mInv );
 			
-			mInv._41 = 0;	mInv._42 = 0;	mInv._43 = 0;	// vRayDir은 방향벡터만 있기땀시 위치는 없애준다.
+			mInv._41 = 0;	mInv._42 = 0;	mInv._43 = 0;	// vRayDir has only a direction vector, so remove the position.
 			D3DXVec3TransformCoord( &vInvRayDir, &vRayDir, &mInv );
 			nMax = pObj->m_nMaxFaceList;
 			pVB	= (NORMALVERTEX*)(pObj->m_pVB);
@@ -2314,9 +2314,9 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 
 				bRet = IsTouchRayTri( v1, v2, v3, &vInvRayOrig, &vInvRayDir, &fDist );
 
-				if( bRet && fDist >= 0.0f )	// 반대방향 면(-)은 검사하지 않음.
+				if( bRet && fDist >= 0.0f )	// do not check back-facing faces (-).
 				{
-					if( fDist < fMinDist )	// 레이원점으로부터 가장 가까운 거리를 찾음.
+					if( fDist < fMinDist )	// find the closest distance from the ray origin.
 					{
 						fMinDist = fDist;
 						bFlag = TRUE;
@@ -2332,10 +2332,10 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 		pObj++;
 
 	}
-	if( bFlag )	// 한번이라도 교차된 삼각형을 찾았다면.
+	if( bFlag )	// if a triangle was intersected at least once.
 	{
-		*pvIntersect = vRayOrig + fMinDist * vRayDir;		// 교차했던 가장 가까운거리로 충돌지점 계산.
-		return _vPool;		// 그 삼각형 좌표 리턴
+		*pvIntersect = vRayOrig + fMinDist * vRayDir;		// calculate the collision point using the closest intersected distance.
+		return _vPool;		// return that triangle's coordinates
 	}
 	
 	return NULL;
@@ -2375,14 +2375,14 @@ void	CObject3D::LoadTextureEx( int nNumEx, GMOBJECT *pObj, MATERIAL *pmMaterial[
 
 	//memset( &mMaterial, 0, sizeof(mMaterial) );
 
-	// 사용하는 텍스쳐에 -et를 붙여서 확장 텍스쳐를 읽어들임.
+	// load the extended texture by appending -et to the texture in use.
 	for( i = 0; i < pObj->m_nMaxMaterial; i ++ )
 	{
 		if( IsEmpty( pObj->m_MaterialAry[i].strBitMapFileName ) )	continue;
 		FLStrcpy( szTexture, _countof( szTexture ), pObj->m_MaterialAry[i].strBitMapFileName );		// mvr_bang.dds
 //		strcpy( szTexture, ::GetFileTitle( pObj->m_MaterialAry[i].strBitMapFileName ) );	// mvr_bang
 		GetFileTitle( pObj->m_MaterialAry[i].strBitMapFileName, szTexture, _countof( szTexture ) );	// mvr_bang
-		FLStrcat( szTexture, _countof( szTexture ), "-et" );		// -et. 를 붙임.  mvr_bang-et.
+		FLStrcat( szTexture, _countof( szTexture ), "-et" );		// append -et.  mvr_bang-et.
 		FLSPrintf( szNum, _countof( szNum ), "%02d.", nNumEx );	
 		FLStrcat( szTexture, _countof( szTexture ), szNum );			// -et01 ~ 07
 //		strcat( szTexture, ::GetFileExt( pObj->m_MaterialAry[i].strBitMapFileName ) );		// mvr_bang-et.dds
@@ -2398,14 +2398,14 @@ void	CObject3D::LoadTextureEx( int nNumEx, GMOBJECT *pObj, MATERIAL *pmMaterial[
 void	CObject3D::LoadTextureEx( int /*nNumEx*/, GMOBJECT * /*pObj*/, MATERIAL * []/*pmMaterial[16]*/ )	{}
 #endif // !__WORLDSERVER
 
-// 텍스쳐를 확장텍스쳐로 지정한다.
-// 기본은 확작텍스쳐를 로딩하지 않지만 요청이 들어오면
-// 텍스쳐를 로딩하고 그포인트로 기본포인터로 바꾼다.
+// set the texture as the extended texture.
+// by default the extended texture is not loaded, but when requested
+// load the texture and replace the default pointer with that one.
 #if !defined(__WORLDSERVER)
 void	CObject3D::SetTextureEx( GMOBJECT *pObj, int nNumEx )
 {
 
-	LPDIRECT3DTEXTURE9	*pTextureEx;		// 매터리얼 블럭내 텍스쳐포인터
+	LPDIRECT3DTEXTURE9	*pTextureEx;		// texture pointer in the material block
 	int		i;
 	
 	int		nID;
@@ -2415,7 +2415,7 @@ void	CObject3D::SetTextureEx( GMOBJECT *pObj, int nNumEx )
 		FLERROR_LOG( PROGRAM_NAME, _T( "nNumEx = %d" ), nNumEx );
 		return;
 	}
-	pTextureEx = pObj->m_pMtrlBlkTexture + (pObj->m_nMaxMtrlBlk * nNumEx);		// 확장부분 포인터.
+	pTextureEx = pObj->m_pMtrlBlkTexture + (pObj->m_nMaxMtrlBlk * nNumEx);		// extension pointer.
 	
 //	if( bUse )
 	if( 1 )
@@ -2423,14 +2423,14 @@ void	CObject3D::SetTextureEx( GMOBJECT *pObj, int nNumEx )
 		MATERIAL	*mMaterial[16] = { 0 };
 		//mem_set( mMaterial, 0, sizeof(mMaterial) );
 		
-		if( pTextureEx[0] == NULL )		// 확장 텍스쳐가 로딩된적이 없다.
+		if( pTextureEx[0] == NULL )		// the extended texture has never been loaded.
 		{
-			LoadTextureEx( nNumEx, pObj, mMaterial );		// 확장텍스쳐를 로딩함.
+			LoadTextureEx( nNumEx, pObj, mMaterial );		// load the extended texture.
 			for( i = 0; i < pObj->m_nMaxMtrlBlk; i ++ )
 			{
 				nID = pObj->m_pMtrlBlk[i].m_nTextureID;
 				if( mMaterial[ nID ] )
-					pTextureEx[i] = mMaterial[ nID ]->m_pTexture;		// 확장텍스쳐를 로딩함.
+					pTextureEx[i] = mMaterial[ nID ]->m_pTexture;		// load the extended texture.
 			}
 		}
 	}
@@ -2471,18 +2471,18 @@ void	CObject3D :: ClearNormal( void )
 }
 
 //
-// Animate()수행후 곧바로 Render를 호출해야 한다.
-// 임시버퍼가 손상될 수 있기 때문이다.
+// Render must be called right after Animate().
+// because the temporary buffer may be corrupted.
 //
-// 스킨 
+// skin 
 //
 #if !defined(__WORLDSERVER)
 void	CObject3D::Animate( FLOAT fFrameCurrent, int nNextFrame )
 {
 
 	int		i;
-	TM_ANIMATION	*pFrame = NULL;					// 현재 프레임
-	TM_ANIMATION	*pNext = NULL;					// 다음 프레임
+	TM_ANIMATION	*pFrame = NULL;					// current frame
+	TM_ANIMATION	*pNext = NULL;					// next frame
 	D3DXQUATERNION	qSlerp;
 	D3DXVECTOR3		vSlerp;
 	int		nCurrFrame;
@@ -2502,53 +2502,53 @@ void	CObject3D::Animate( FLOAT fFrameCurrent, int nNextFrame )
 			else					mParent = m_pBaseBone;
 		} else
 			mParent = m_pGroup->_mUpdate;
-		if( m_nMaxFrame > 0 )	// 프레임이 있을때
+		if( m_nMaxFrame > 0 )	// when there are frames
 		{
 			if( pObj->m_pFrame )
 			{
-				// 보간을 위한 Slerp 계산.
-				nCurrFrame = (int)fFrameCurrent;			// 소숫점 떼내고 정수부만..
-				fSlp = fFrameCurrent - (float)nCurrFrame;	// 소숫점 부분만 가져옴
+				// Slerp calculation for interpolation.
+				nCurrFrame = (int)fFrameCurrent;			// drop the decimal part, integer part only..
+				fSlp = fFrameCurrent - (float)nCurrFrame;	// take only the decimal part
 
-				pFrame = &pObj->m_pFrame[ nCurrFrame ];		// 현재 프레임 포인터 받음
-				pNext  = &pObj->m_pFrame[ nNextFrame ];		// 다음 프레임 포인터 받음
+				pFrame = &pObj->m_pFrame[ nCurrFrame ];		// get current frame pointer
+				pNext  = &pObj->m_pFrame[ nNextFrame ];		// get next frame pointer
 
-				D3DXQuaternionSlerp( &qSlerp, &pFrame->m_qRot, &pNext->m_qRot, fSlp );		// 회전 보간
-				D3DXVec3Lerp( &vSlerp, &pFrame->m_vPos, &pNext->m_vPos, fSlp );					// 벡터 보간
+				D3DXQuaternionSlerp( &qSlerp, &pFrame->m_qRot, &pNext->m_qRot, fSlp );		// rotation interpolation
+				D3DXVec3Lerp( &vSlerp, &pFrame->m_vPos, &pNext->m_vPos, fSlp );					// vector interpolation
 
-				// matAniTM계산
-				// 이동행렬 만듦
+				// calculate matAniTM
+				// build translation matrix
 				D3DXMatrixTranslation( &m1,	 vSlerp.x,  vSlerp.y,  vSlerp.z );
 			
-				// 쿼터니온 보간된 회전키값을 회전행렬로 만듦
+				// convert the quaternion-interpolated rotation key into a rotation matrix
 				D3DXMatrixRotationQuaternion( &m2, &qSlerp );
-				mUpdate[i] = m2 * m1;		// 이동행렬 X 회전행렬 = 애니행렬
+				mUpdate[i] = m2 * m1;		// translation matrix X rotation matrix = anim matrix
 
 				if( pObj->m_nParentIdx != -1 )
 					mUpdate[i] *= mParent[ pObj->m_nParentIdx ];
 //				else
-//					mUpdate[i] *= *mCenter;		// 루트는 센터랑 최초 곱함.
+//					mUpdate[i] *= *mCenter;		// the root is multiplied with center first.
 					
 			} else
-			// 이 오브젝트에 프레임이 없을때
+			// when this object has no frames
 			{
-				if( pObj->m_nParentIdx != -1 )	// 부모가 있는 경우
+				if( pObj->m_nParentIdx != -1 )	// when there is a parent
 					mUpdate[i] = pObj->m_mLocalTM * mParent[ pObj->m_nParentIdx ];
 				else
-					mUpdate[i] = pObj->m_mLocalTM;					// 부모가 없다면 루트다.
-//					mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// 부모가 없다면 루트다. 루트는 센터랑 최초 곱함.
+					mUpdate[i] = pObj->m_mLocalTM;					// if there is no parent, it is the root.
+//					mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// if there is no parent, it is the root. the root is multiplied with center first.
 			}
 		} else
-		// 프레임이 없을때.
+		// when there are no frames.
 		{
 			if( pObj->m_nParentIdx != -1 )
 				mUpdate[i] = pObj->m_mLocalTM * mParent[ pObj->m_nParentIdx ];
 			else
-				mUpdate[i] = pObj->m_mLocalTM;		// 부모가 없다면 루트다. 
-//				mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// 부모가 없다면 루트다. 루트는 센터랑 최초 곱함.
+				mUpdate[i] = pObj->m_mLocalTM;		// if there is no parent, it is the root. 
+//				mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// if there is no parent, it is the root. the root is multiplied with center first.
 		}
 
-		// mUpdate[i]  최종 WorldTM
+		// mUpdate[i]  final WorldTM
 	}
 }
 #else
@@ -2559,9 +2559,9 @@ void	CObject3D::Animate( FLOAT /*fFrameCurrent*/, int /*nNextFrame*/ )
 #endif // __WORLDSERVER
 
 //
-// 스키닝.
-// 본의 애니메이션이 끝난후 뼈대와 로컬버텍스를 곱하여 최종 버텍스좌표를 계산한다.
-// mBones : 계산이 끝난 뼈대들의 매트릭스 
+// skinning.
+// after the bone animation finishes, multiply the skeleton with the local vertices to calculate the final vertex coordinates.
+// mBones : matrices of the bones whose calculation is finished 
 //
 void	CObject3D::Skining( GMOBJECT * /*pObj*/, const D3DXMATRIX * /*mBones*/ )
 {
@@ -2570,17 +2570,17 @@ void	CObject3D::Skining( GMOBJECT * /*pObj*/, const D3DXMATRIX * /*mBones*/ )
 	int			*pPhysique;
 	int			nMax;
 
-	// 버텍스 갯수만큼 돈다.
-	// 스킨의 각 버텍스들은 자기가 소속된 BONE의 최종결과 매트릭스와 자기로컬 좌표를 곱해서
-	// 최종 좌표를 생성해낸다.
+	// loop for the vertex count.
+	// each vertex of the skin multiplies its own local coordinates by the final result matrix of the BONE it belongs to
+	// to produce the final coordinates.
 	vLocal	  = pObj->m_pVertexList;
 	pPhysique = pObj->m_pPhysiqueVertex;
 	nMax	  = pObj->m_nMaxVertexList;
 	vWorld	  = pObj->_pVertexUpdate;
 	while( nMax-- )
 	{
-		D3DXVec3TransformCoord( vWorld, vLocal, &mBones[ *pPhysique ] );		// 일단은 영향받는 bone을 한개만 쓴다.
-		// 여기서 노말도 같이 돌려야 한다.
+		D3DXVec3TransformCoord( vWorld, vLocal, &mBones[ *pPhysique ] );		// for now only one affecting bone is used.
+		// the normal must also be rotated here.
 		vLocal ++;
 		vWorld ++;
 		pPhysique ++;
@@ -2588,19 +2588,19 @@ void	CObject3D::Skining( GMOBJECT * /*pObj*/, const D3DXMATRIX * /*mBones*/ )
 */
 }
 
-// 본의 변환이 모두 끝난후 실행된다.
-// 피지크 버텍스들을 본에 맞춰 다시 계산해서 월드 좌표로 생성
-// 월드좌표로 생성된 버텍스들을 버텍스 버퍼에 카피
+// executed after all bone transformations are done.
+// recalculate physique vertices according to the bones and generate world coordinates
+// copy the vertices generated in world coordinates into the vertex buffer
 HRESULT		CObject3D::SetVertexBuffer( GMOBJECT * /*pObj*/ )
 {
 /*
-	CUSTOMVERTEX	*_pVB = pObj->_pVB;			// 스키닝을 위한 임시버퍼
+	CUSTOMVERTEX	*_pVB = pObj->_pVB;			// temporary buffer for skinning
 	WORD			*pIB;
 	D3DXVECTOR3		*pVList;
 	int				nMax = pObj->m_nMaxVB;		// 
 
-	// WorldPos값만 갱신되면 되므로 
-	// Skining()에서 계산된 WorldPos값만 카피시켜 준다.
+	// only the WorldPos value needs to be updated, so 
+	// copy only the WorldPos value calculated in Skining().
 	pIB    = pObj->m_pIIB;
 	pVList = pObj->_pVertexUpdate;
 	while( nMax-- )
@@ -2613,7 +2613,7 @@ HRESULT		CObject3D::SetVertexBuffer( GMOBJECT * /*pObj*/ )
 	return S_OK;
 }
 
-// 스키닝으로 갱신된 버텍스버퍼를 d3d버텍스 버퍼로 전송.
+// send the vertex buffer updated by skinning to the d3d vertex buffer.
 //
 HRESULT CObject3D::SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3d_VB )
 {
@@ -2625,7 +2625,7 @@ HRESULT CObject3D::SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3
 	
 	nVertexSize = pObj->m_nVertexSize;
 	
-	// 버텍스 버퍼 전송
+	// send vertex buffer
 	nMax = pObj->m_nMaxVB * nVertexSize;
 /*
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s\t%d,%d : TYPE : %d" ), m_szFileName, pObj->m_nMaxVB, pObj->m_nVertexSize, pObj->m_VBType );
@@ -2649,7 +2649,7 @@ HRESULT CObject3D::SendIndexBuffer( GMOBJECT *pObj )
 	VOID*	pVertices;
 	int		nMax;
 
-	// 인덱스 버퍼 전송
+	// send index buffer
 	nMax = pObj->m_nMaxIB * sizeof(WORD);
 	if( FAILED(	pObj->m_pd3d_IB->Lock( 0, nMax, (void**)&pVertices, 0 ) ) )	// send index buffer
 		return FAIL;
@@ -2677,7 +2677,7 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		if( m_nNoEffect )	return;
 		DWORD dwBlendF =  dwBlendFactor;
 		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// 특정 알파키값 뺌.
+		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// exclude a specific alpha key value.
 		//m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0xb0 );
 		//pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA  );
@@ -2689,14 +2689,14 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		//pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR );
 		//pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
-		m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// 특정 알파키값 뺌.
+		m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// exclude a specific alpha key value.
 		
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
 	}
 	else
-	if( (pBlock->m_dwEffect & XE_OPACITY)  )	// 알파채널
+	if( (pBlock->m_dwEffect & XE_OPACITY)  )	// alpha channel
 	{
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0xb0 );
@@ -2714,7 +2714,7 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
-			m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// 특정 알파키값 뺌.
+			m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// exclude a specific alpha key value.
 			
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
@@ -2738,7 +2738,7 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
         m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 		
-		//D3DRS_ALPHATESTENABLE꺼줘야 블렌딩 효과를 기대할수있다.
+		//D3DRS_ALPHATESTENABLE must be turned off to expect the blending effect.
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	    
@@ -2757,10 +2757,10 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_SUBTRACT );
 
 		// 20sec : 1.0f
-		// 아래는 tool에서 구현된 것과 다른데, 실제게임에서는 시간으로 그 수치를 정하고 있기 때문이다. 
-		// tool에서는 여러 개체수를 띄울필요가 없기에 시간대신 상수를 사용하였다.
+		// The below differs from what is implemented in the tool, because the actual game decides that value by time. 
+		// the tool does not need to show multiple instances, so a constant was used instead of time.
 		
-		extern DWORD g_timeMTE;	// 20초 갱신용 타이머
+		extern DWORD g_timeMTE;	// timer for 20-second refresh
 		float fUV = (float)(g_timeMTE * 0.00005f);
 		m_pMteData->_kUV[0].x = fUV;
 		m_pMteData->_kUV[0].y = fUV;
@@ -2770,7 +2770,7 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		m_pd3dDevice->SetVertexShaderConstantF( 91, (float*)&m_pMteData->_kUV[0], 1 );		//texture uv ( skinning2.vsh )
 
 
-		if( g_timeMTE < 11000 ) // 서서히 밝아지게 하자
+		if( g_timeMTE < 11000 ) // let it brighten gradually
 		{
 			float v = (float)(g_timeMTE * 0.0001f);
 			m_pMteData->_kUV[1] = D3DXVECTOR3( v, v, v );
@@ -2793,7 +2793,7 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
         m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-		//D3DRS_ALPHATESTENABLE꺼줘야 블렌딩 효과를 기대할수있다.
+		//D3DRS_ALPHATESTENABLE must be turned off to expect the blending effect.
 //		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
 //		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
@@ -2970,14 +2970,14 @@ void CObject3D::ResetState( MATERIAL_BLOCK* pBlock,  int nEffect, DWORD dwBlendF
 	m_pd3dDevice->SetTexture( 0, NULL );
 }
 //
-//	스킨형태의 오브젝트 렌더러
-//  단독으로는 동작하지 못한다.
+//	skin-type object renderer
+//  cannot work on its own.
 //
 void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 pd3d_VB, GMOBJECT *pObj, const D3DXMATRIX *mWorld, int nEffect, DWORD dwBlendFactor )
 {
-	//---- 그대! 스킨오브젝트만 화면에 안나오는가! 그러면 CModelObject::Render()의 설명을 읽어보고 확인해보아라!
-	if( g_bUsableVS == FALSE )		// 버텍스쉐이더 1.1을 지원못하면
-		pd3dDevice->SetSoftwareVertexProcessing(TRUE);		// 소프트웨어 모드로 바꿈
+	//---- Hey you! Are only the skin objects not showing on screen? Then read the description of CModelObject::Render() and check!
+	if( g_bUsableVS == FALSE )		// if vertex shader 1.1 is not supported
+		pd3dDevice->SetSoftwareVertexProcessing(TRUE);		// switch to software mode
 	
 	MATERIAL_BLOCK	*pBlock;
 	int		nMaxMtrl, nMaxVB, nMaxBone;
@@ -2996,16 +2996,16 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 
 	if( m_pmExternBone )	
 	{
-		pBone = m_pmExternBone;		// 외부지정 뼈대가 있다면 그걸 쓰고
+		pBone = m_pmExternBone;		// if there is an externally specified skeleton, use it
 		pmBonesInv = m_pmExternBoneInv;
 	}
 	else					
 	{
-		pBone = m_pBaseBone;		// 없다면 디폴트를 쓴다.
+		pBone = m_pBaseBone;		// otherwise use the default.
 		pmBonesInv = m_pBaseBoneInv;
 	}
 
-	if( pObj->m_nMaxUseBone )		// 뼈대개수가 많아서 따로 전송해야함.
+	if( pObj->m_nMaxUseBone )		// the bone count is large, so it must be sent separately.
 	{
 		nMaxBone = pObj->m_nMaxUseBone;
 		for( i = 0; i < nMaxBone; i ++ )	// 
@@ -3018,8 +3018,8 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 			str.Format( "mBoneMatrix[%d]", i );
 			HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &m1 );
 #else //__YENV
-			D3DXMatrixTranspose( &m1, &m1 );		// 매트릭스를 돌린다음.
-			pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// 상수레지스터에 집어넣음.
+			D3DXMatrixTranspose( &m1, &m1 );		// after transposing/rotating the matrix.
+			pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// put into the constant registers.
 #endif //__YENV
 
 		}
@@ -3062,7 +3062,7 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 	nMaxVB	 = pObj->m_nMaxVB;
 	while( nMaxMtrl-- )
 	{
-		if( pBlock->m_nMaxUseBone )		// 뼈대개수가 많아서 따로 전송해야함.
+		if( pBlock->m_nMaxUseBone )		// the bone count is large, so it must be sent separately.
 		{
 			nMaxBone = pBlock->m_nMaxUseBone;
 			for( i = 0; i < nMaxBone; i ++ )	// 
@@ -3075,20 +3075,20 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				str.Format( "mBoneMatrix[%d]", i );
 				HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &m1 );
 	#else //__YENV
-				D3DXMatrixTranspose( &m1, &m1 );		// 매트릭스를 돌린다음.
-				pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// 상수레지스터에 집어넣음.
+				D3DXMatrixTranspose( &m1, &m1 );		// after transposing/rotating the matrix.
+				pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// put into the constant registers.
 	#endif //__YENV
 
 			}
 		}
-		// 상태 세팅 
+		// state setup 
 		SetState( pBlock, nEffect, dwBlendFactor );
 #ifdef __BS_EFFECT_LUA
 		if( XE_MTE != nEffect)
 #endif //__BS_EFFECT_LUA
 		{
 			LPDIRECT3DTEXTURE9 pCloakTexture = g_ModelGlobal.GetTexture();
-			if( pCloakTexture )		// 외부 지정 텍스쳐가 있을때.
+			if( pCloakTexture )		// when there is an externally specified texture.
 				pd3dDevice->SetTexture( 0, pCloakTexture );
 			else
 			if( m_nNoTexture && pObj->m_bOpacity == 0 )
@@ -3142,7 +3142,7 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				D3DXMATRIX m;
 				m = mWorld2 * s_mView * s_mProj;
 				
-				// 투영 설정...
+				// projection setup...
 				g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
 				
 				if( m_nNoTexture )
@@ -3159,20 +3159,20 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
 					
 					
-					// 라이트 위치 설정
+					// set light position
 					D3DXVECTOR4 v;
 					D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
 					D3DXMATRIX mLocal;
 					D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// 로컬좌표로 변환
-					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// 정규화
+					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
+					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
 					
-					// 라이트 방향 설정
+					// set light direction
 
 //					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &D3DXVECTOR4( 0.0f, -1.0f, 0.0f, 1.0f) );
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 					
-					// 포그
+					// fog
 					D3DXVECTOR4 vFog;
 					vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
 					vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
@@ -3186,20 +3186,20 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 					
-					// 카메라 위치
+					// camera position
 					m = mWorld2 * s_mView ;
 					D3DXMatrixInverse( &m, NULL, &m );						
 					v = D3DXVECTOR4( 0, 0, 0, 1 );
 					D3DXVec4Transform( &v, &v, &m );
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvEyePos, &v );
 					
-					// 법선맵
+					// normal map
 			#ifndef __YENV_WITHOUT_BUMP			
 					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, pNormalTexture );
 			#endif //__YENV_WITHOUT_BUMP
 				}
 				
-				// 정점선언
+				// vertex declaration
 				m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
 			}
 			else
@@ -3211,7 +3211,7 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				D3DXMATRIX m;
 				m = mWorld2 * s_mView * s_mProj;
 				
-				// 투영 설정...
+				// projection setup...
 				g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
 				g_Neuz.m_pEffect->SetMatrix( "mView", &s_mView );
 				g_Neuz.m_pEffect->SetMatrix( "mProj", &s_mProj );
@@ -3221,21 +3221,21 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				else
 					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
 				
-				// 라이트 위치 설정
+				// set light position
 				D3DXVECTOR4 v;
 				D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
 				D3DXMATRIX mLocal;
 				D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-				D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// 로컬좌표로 변환
-				D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// 정규화
+				D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
+				D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
 				
-				// 라이트 방향 설정
+				// set light direction
 				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 			
 				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
 				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 				
-				// 포그
+				// fog
 				D3DXVECTOR4 vFog;
 				vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
 				vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
@@ -3275,23 +3275,23 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 		pBlkTexture ++;
 	}
 
-	// 버텍스쉐이더 쓰는넘은 포그를 꺼야 제대로 나오더라.
+	// for things using vertex shaders, fog must be turned off to render properly.
 //	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, s_bFog );
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	
 #ifdef __CLIENT
-	if( g_Neuz.m_d3dSettings.GetVertexProcessingType() != SOFTWARE_VP && g_bUsableVS == FALSE )		// 버텍스쉐이더 1.1을 지원못하면
-		pd3dDevice->SetSoftwareVertexProcessing(FALSE);		// 다시 하드웨어처리로 돌림.
+	if( g_Neuz.m_d3dSettings.GetVertexProcessingType() != SOFTWARE_VP && g_bUsableVS == FALSE )		// if vertex shader 1.1 is not supported
+		pd3dDevice->SetSoftwareVertexProcessing(FALSE);		// switch back to hardware processing.
 #endif	
 	
 }
 
 //
-// 단독으로는 동작하지 못한다. 사전에 SetRender등을 해줘야 한다.
-// 일반형태의 렌더러
-// mUpdate : 각 오브젝트가 Animate되고난 후, 최종 매트릭스의 리스트.
-// mWorld : 기준 매트릭스.
+// cannot work on its own. SetRender etc. must be done beforehand.
+// normal-type renderer
+// mUpdate : list of final matrices after each object has been animated.
+// mWorld : base matrix.
 //
 void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, const D3DXMATRIX *mWorld, int nEffect, int nBlendFactor )
 {
@@ -3347,7 +3347,7 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 	
 	pd3dDevice->SetIndices( pObj->m_pd3d_IB );
 	
-//	m1 = mUpdate[i] * mWorld;		// mUpdate에 미리 mWorld를 곱한상태로 와도 될것 같다.
+//	m1 = mUpdate[i] * mWorld;		// it seems fine for mUpdate to arrive already multiplied by mWorld.
 	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );
 
 	pBlock   = pObj->m_pMtrlBlk;
@@ -3356,12 +3356,12 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 	
 	while( nMaxMtrl-- )
 	{
-		// 상태 세팅 
+		// state setup 
 		if( pObj->m_bLight )
 		{
 			if( m_nNoEffect == 0 )
 			{
-				//gmpbigsun( 20101001 ) : 라이트 오브젝트랑 포그 혼합금지.
+				//gmpbigsun( 20101001 ) : do not mix light objects and fog.
 				pd3dDevice->SetRenderState(D3DRS_FOGENABLE, FALSE);
 
 				pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
@@ -3414,23 +3414,23 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					D3DXMATRIX m;
 					m = mWorld2 * s_mView * s_mProj;
 					
-					// 투영 설정...
+					// projection setup...
 					g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
 					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
 					
-					// 라이트 위치 설정
+					// set light position
 					D3DXVECTOR4 v;
 					D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
 					D3DXMATRIX mLocal;
 					D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// 로컬좌표로 변환
-					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// 정규화
-					v.w = -0.6f;														// 환경광의 밝기(Ambint) Def : -0.3f
+					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
+					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
+					v.w = -0.6f;														// ambient light brightness (Ambint) Def : -0.3f
 					
-					// 라이트 방향 설정
+					// set light direction
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 					
-					// 포그
+					// fog
 					D3DXVECTOR4 vFog;
 					vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
 					vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
@@ -3445,14 +3445,14 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 					
-					// 카메라 위치
+					// camera position
 					m = mWorld2 * s_mView ;
 					D3DXMatrixInverse( &m, NULL, &m );						
 					v = D3DXVECTOR4( 0, 0, 0, 1 );
 					D3DXVec4Transform( &v, &v, &m );
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvEyePos, &v );
 					
-					// 버택스쉐이더가 1.1 지원하고 픽셀쉐이더가 2.0이상이어야 한다...
+					// the vertex shader must support 1.1 and the pixel shader must be 2.0 or higher...
 					if( nEffect & XE_NOBUMP )
 						g_Neuz.m_pEffect->BeginPass(0);		
 					//	g_Neuz.m_pEffect->Pass(0);		
@@ -3481,10 +3481,10 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 							g_Neuz.m_pEffect->BeginPass(1);
 						//	g_Neuz.m_pEffect->Pass(1);
 						
-						// 법선맵
+						// normal map
 						g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, pNormalTexture );				
 						
-						// 정점선언
+						// vertex declaration
 						m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
 					}
 					else
@@ -3513,12 +3513,12 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 		pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
 #endif //__YENV
 
-		// 상태 복원 
+		// state restore 
 		if( pObj->m_bLight )
 		{
 			if( m_nNoEffect == 0 )
 			{
-				//gmpbigsun( 20101001 ) : 라이트 오브젝트랑 포그 혼합금지.
+				//gmpbigsun( 20101001 ) : do not mix light objects and fog.
 				pd3dDevice->SetRenderState(D3DRS_FOGENABLE, TRUE);
 
 				pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
@@ -3537,24 +3537,24 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 }
 
 //
-// 자체 본애니메이션을 쓰는 배경오브젝트들은 이 함수로 본 매트릭스를 쉐이더에 보낸다.
+// background objects using their own bone animation send the bone matrices to the shader with this function.
 //
 void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 {
 	int		i;
 	if( m_pBaseBone == NULL )	return;
 
-	D3DXMATRIX *pmBones = m_pBaseBone;		// 뼈대모션이 로딩된게 없으면 디폴트를 쓴다.
+	D3DXMATRIX *pmBones = m_pBaseBone;		// if no skeleton motion is loaded, use the default.
 	D3DXMATRIX *pmBonesInv = m_pBaseBoneInv ;
 	D3DXMATRIX mWorldTranspose;
 	
-	if( m_bSendVS )	// 뼈대개수가 MAX_VS_BONE이하라서 한번에 다 전송한다.
+	if( m_bSendVS )	// the bone count is MAX_VS_BONE or less, so send everything at once.
 	{
 		int		nMaxBone = m_nMaxBone;
 		if( nMaxBone > MAX_VS_BONE )	
 			FLERROR_LOG( PROGRAM_NAME, _T( "뼈대개수가 최대치를 초과했다. %d" ), nMaxBone );
 
-		for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE개 이하	
+		for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer	
 		{
 			mWorldTranspose = pmBonesInv[i] * pmBones[i];
 
@@ -3563,8 +3563,8 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 			str.Format( "mBoneMatrix[%d]", i );
 			HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &mWorldTranspose );
 #else //__YENV
-			D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// 매트릭스를 돌린다음.
-			m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// 상수레지스터에 집어넣음.
+			D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// after transposing/rotating the matrix.
+			m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// put into the constant registers.
 #endif //__YENV
 
 		}
@@ -3599,19 +3599,19 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 	
 #ifdef __YENV	
 	/*
-	// 투영 설정...
+	// projection setup...
 	g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &mViewProjTranspose );
 	
-	// 라이트 위치 설정
+	// set light position
 	D3DXVECTOR4 v;
 	D3DXVECTOR4 vLight_Pos = s_vLight;
 	D3DXMATRIX mLocal;
 	D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );						
-	D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// 로컬좌표로 변환
-	D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// 정규화
-	v.w = -0.6f;														// 환경광의 밝기(Ambint) Def : -0.3f
+	D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// convert to local coordinates
+	D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
+	v.w = -0.6f;														// ambient light brightness (Ambint) Def : -0.3f
 	
-	// 라이트 방향 설정
+	// set light direction
 	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 	
 	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
@@ -3642,11 +3642,11 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 	D3DXMATRIX	m1;
 	D3DXMATRIX	*pBone = NULL;
 
-//	m_tmCreate = g_tmCurrent;	// 한번이라도 렌더링 되고 있다면 계속 사용하고 있는것으로 봐야 한다,.
+//	m_tmCreate = g_tmCurrent;	// if it has been rendered even once, it must be regarded as still in use.
 
-	// 애니메이션이 있거나 외부지정뼈대가 있다면 애니메이트 돌아야 한다.
-	if( m_pGroup->_mUpdate )		// maxframe이 있다면 외부본이건 내장본이건 Animate는 돌아야 한다.
-		Animate( fFrameCurrent, nNextFrame );	// mUpdate 애니메이션 계산후 갱신된 매트릭스
+	// if there is an animation or an externally specified skeleton, Animate must run.
+	if( m_pGroup->_mUpdate )		// if there is maxframe, Animate must run whether the bones are external or built-in.
+		Animate( fFrameCurrent, nNextFrame );	// mUpdate matrix updated after animation calculation
 	if( m_nMaxFrame > 0 )
 	{
 		if( m_pmExternBone == NULL )
@@ -3656,7 +3656,7 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 		}
 	}
 
-	if( m_pBaseBone )	// 모션은 없고 본만 있더라도 쉐이더에 전송해야함.
+	if( m_pBaseBone )	// even if there is no motion and only bones, it must be sent to the shader.
 		SetShader( mWorld );
 	
 	for( i = 0; i < nMax; i ++ )
@@ -3697,7 +3697,7 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 #endif //__BS_TEST_MTE
 
 			m1 = m_pGroup->_mUpdate[i] * *mWorld;
-			if( pObj->m_bLight && s_bNight == FALSE && s_bOutDoor )	// 라이트 오브젝트는 낮엔 렌더링 되지 않음.
+			if( pObj->m_bLight && s_bNight == FALSE && s_bOutDoor )	// light objects are not rendered during the day.
 				continue;
 #ifdef __BS_TEST_MTE
 			//test

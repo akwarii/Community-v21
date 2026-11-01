@@ -22,8 +22,8 @@ extern	UINT				_HashKey( const char* key );
 // global
 CDbManager	g_DbManager;
 HANDLE		s_hHandle	= (HANDLE)NULL;
-extern std::string		g_strWebCertURL_NotGPotato;	//	일본 웹 인증 관련
-extern std::string		g_strWebCertURL_GPotato;	//	일본 웹 인증 관련
+extern std::string		g_strWebCertURL_NotGPotato;	//	Japan web authentication related
+extern std::string		g_strWebCertURL_GPotato;	//	Japan web authentication related
 
 extern	char	USA_AUTH_WEB_URL[64];
 extern	char	USA_AUTH_WEB_PAGE[64];
@@ -171,7 +171,7 @@ void CDbManager::SQLAddAccount( CQuery & query, char* szAccount, char* /*szPassw
 	char chAuth	= ( bGM? 'P': 'F' );
 
 	TCHAR szPW[5]	= { 0, };
-	FLStrcpy( szPW, _countof( szPW ), "0000" );		// 통계자료에서만 쓰인다.. 패스워드 정보는 굳이 남길 필요 없어서..
+	FLStrcpy( szPW, _countof( szPW ), "0000" );		// Used only for statistics.. no need to keep password info..
 
 //	FLSPrintf( szSQL, _countof( szSQL ), "uspAddAccount '%s', '%s', '%c'", szAccount, szPassword, chAuth );
 	FLSPrintf( szSQL, _countof( szSQL ), "uspAddAccount '%s', '%s', '%c'", szAccount, szPW, chAuth );
@@ -275,10 +275,10 @@ bool CDbManager::Query_Account( CQuery & query, LPDB_OVERLAPPED_PLUS pData )
 // END110119
 //////////////////////////////////////////////////////////////////////////
 
-// AccountFlag를 얻는다.
-// f18 - 디비에서 얻는 데이타 
-//       태국: 2 - 미성년자, 4 - 미등록 성인, 8 - 등록된 성인 
-//       그외: 0 - 미성년자, 1 - 성인 
+// Get the AccountFlag.
+// f18 - data obtained from the DB 
+//       Thailand: 2 - minor, 4 - unregistered adult, 8 - registered adult 
+//       Others: 0 - minor, 1 - adult 
 
 BYTE CDbManager::GetAccountFlag( int f18, LPCTSTR szAccount )
 {
@@ -288,7 +288,7 @@ BYTE CDbManager::GetAccountFlag( int f18, LPCTSTR szAccount )
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 	{
 		if( cb18 & 0x04 )
-			cbAccountFlag |= ACCOUNT_FLAG_UNREGISTER18;		// 미등록 성인
+			cbAccountFlag |= ACCOUNT_FLAG_UNREGISTER18;		// Unregistered adult
 		else if( cb18 & 0x08 )
 			cbAccountFlag |= ACCOUNT_FLAG_18;
 	}
@@ -312,7 +312,7 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 	CUser* pUser = CUserMng::GetInstance()->GetUser( pData->AuthInfo.dpId );
 	if( pUser == NULL )
 	{
-		// 접속이 끊어졌다.
+		// The connection was cut.
 		return false;
 	}
 
@@ -415,7 +415,7 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 
 	int nCode = ERROR_CERT_GENERAL;
 
-	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//한국만 셧다운제 쿼리
+	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
 		? ( Query_Account( query, pData ) == true ) 
 		: ( DBQryAccount( &query, pData ) == true ) )
 //	if( DBQryAccount( &query, pData ) == true )
@@ -435,28 +435,28 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 
 				OnCertifyQueryOK( query, pData );
 				return;
-			case 1:	// 암호틀림
+			case 1:	// Wrong password
 				if( pData->AuthInfo.dwIP )
 					accountMgr.IncErrorCount();
 
 				nCode = ERROR_FLYFF_PASSWORD;
 				break;
-			case 3:	// 계정블럭이거나 유료화 초과
+			case 3:	// Account blocked or paid usage exceeded
 				nCode = ERROR_BLOCKGOLD_ACCOUNT;				
 				break;
-			case 4:	// 실명인증후 게임접속이 가능합니다 www.flyff.com으로 접속해주십시오
+			case 4:	// Game access is possible after real-name verification. Please visit www.flyff.com
 				nCode = ERROR_FLYFF_AUTH;
 				break;
-			case 5: // 프리프는 12세 이상 이용가 이므로 게임접속을 할수 없습니다.
+			case 5: // Flyff is rated 12+, so game access is not possible.
 				nCode = ERROR_FLYFF_PERMIT;
 				break;
-			case 6: // 14세 미만 가입자 분들은 부모님 동의서를 보내주셔야 게임 접속이 가능합니다. www.flyff.com 으로 접속하셔서 확인해 주세요.
+			case 6: // Members under 14 must submit parental consent to access the game. Please check at www.flyff.com
 				nCode = ERROR_FLYFF_NEED_AGREEMENT;
 				break;
-			case 7:	// Web탈퇴자 회원
+			case 7:	// Member who withdrew via Web
 				nCode = ERROR_FLYFF_NO_MEMBERSHIP;
 				break;
-			case 9:	// 실시간 데이터 작업 유저
+			case 9:	// User under real-time data work
 				nCode = ERROR_FLYFF_DB_JOB_ING;
 				break;
 			case 11:
@@ -485,7 +485,7 @@ void CDbManager::CloseExistingConnection( CQuery & query, LPDB_OVERLAPPED_PLUS p
 	query.Clear();
 	query.ClearParam();
 
-	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//한국만 셧다운제 쿼리
+	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
 		? ( Query_Account( query, pData ) == true ) 
 		: ( DBQryAccount( &query, pData ) == true ) )
 //	if( DBQryAccount( &query, pData ) == true )

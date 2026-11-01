@@ -29,10 +29,10 @@ void CAction::Init( void )
 void	CAction::AddStateFlag( DWORD dwFlag ) 
 {
 #ifdef __BS_EFFECT_LUA
-	//상태가 추가될 경우 최초인경우에 효과를 발생시킨다.
+	//When a state is added, trigger the effect the first time.
 	if( dwFlag & OBJSTAF_COMBAT && !IsStateFlag( OBJSTAF_COMBAT ) )	
 	{
-		// 만약 전투상태로 처음 돌입하는거라면 상태별 효과를 호출한다. 일단 npc류만 
+		// If entering combat state for the first time, call per-state effects. Only NPC types for now
 		if( m_pMover->IsNPC( ) )
 			run_lua_sfx( OBJSTAF_COMBAT, m_pMover->GetId(), m_pMover->GetNameO3D() );
 	}
@@ -43,10 +43,10 @@ void	CAction::AddStateFlag( DWORD dwFlag )
 void	CAction::RemoveStateFlag( DWORD dwFlag )
 {
 #ifdef __BS_EFFECT_LUA
-	// 상태가 해제될경우 lua에서 호출한 모든 상태효과를 해제한다.
+	// When the state is released, release all state effects called from lua.
 	if( dwFlag & OBJSTAF_COMBAT )
 	{
-		//전투 상태효과 해제
+		//Release combat state effects
 		CSfxModelMng::GetThis()->SubData( m_pMover->GetId(), OBJSTAF_COMBAT );
 	}
 #endif //__BS_EFFECT_LUA
@@ -65,13 +65,13 @@ CWorld* CAction::GetWorld( )
 	return m_pMover->GetWorld(); 
 }
 
-// OBJSTA_MOVE_ALL 스테이트가 클리어되는 순간 발생.
+// Occurs the moment the OBJSTA_MOVE_ALL state is cleared.
 void	CAction::OnEndMoveState( void )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 	switch( m_dwState & OBJSTA_MOVE_ALL )
 	{
-	case OBJSTA_SIT:		// 착지 동작 중.
+	case OBJSTA_SIT:		// During landing motion.
 		m_dwStateFlag &= (~OBJSTAF_SIT);
 		break;
 	}	
@@ -79,20 +79,20 @@ void	CAction::OnEndMoveState( void )
 
 void	CAction::OnEndTurnState( void )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 }
 
 void	CAction::OnEndLookState( void )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 }
 
 void	CAction::OnEndJumpState( DWORD dwState )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 	switch( dwState & OBJSTA_JUMP_ALL )
 	{
-	case OBJSTA_SJUMP4:		// 착지 동작 중.
+	case OBJSTA_SJUMP4:		// During landing motion.
 		m_pMover->OnActEndJump4();
 		break;
 	}
@@ -100,7 +100,7 @@ void	CAction::OnEndJumpState( DWORD dwState )
 
 void	CAction::OnEndAttackState( DWORD dwState )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 	switch( dwState & OBJSTA_ATK_ALL )
 	{
 	case OBJSTA_ATK1:
@@ -127,28 +127,28 @@ void	CAction::OnEndAttackState( DWORD dwState )
 #endif // not worldserver
 		break;
 	case OBJSTA_ATK_MELEESKILL:
-		m_pMover->OnActEndMeleeSkill();		// 근접스킬 동작 끝남.
+		m_pMover->OnActEndMeleeSkill();		// Melee skill motion ended.
 		break;
 	case OBJSTA_ATK_MAGICSKILL:
-		m_pMover->OnActEndMagicSkill();		// 마법스킬 동작 끝남.
+		m_pMover->OnActEndMagicSkill();		// Magic skill motion ended.
 		break;
 	}
 }
 
 void	CAction::OnEndDamageState( void )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 }
 
 void	CAction::OnEndActionState( void )
 {
-	// 이곳에 그외 필요한 코드를 넣으셈.
+	// Put any other needed code here.
 }
 
 void	CAction::ClearState( void )
 {
 	DWORD dwState = m_dwState;
-	// 0xFFFFFFFF 로 한꺼번에 리셋 시키지 말것.
+	// Do not reset everything at once with 0xFFFFFFFF.
 //	ResetState( OBJSTA_MOVE_ALL | OBJSTA_TURN_ALL | OBJSTA_LOOK_ALL | OBJSTA_JUMP_ALL | OBJSTA_ATK_ALL | OBJSTA_DMG_ALL );
 	ResetState( OBJSTA_ALL );
 	
@@ -159,45 +159,45 @@ void	CAction::ClearState( void )
 	}
 }
 
-// dwState에는 OBJSTA들이 섞여서 올 수 있다.
-// 리셋하고자 하는 스테이트만 클리어시키면서 해당 핸들러 불러줌.
+// dwState may contain a mix of OBJSTAs.
+// Clears only the states to be reset while calling the corresponding handler.
 void	CAction::ResetState( DWORD dwState )
 { 
 	DWORD dw	= m_dwState;
 	if( dwState & OBJSTA_MOVE_ALL )
 	{
-		OnEndMoveState();				// 핸들러 호출
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		OnEndMoveState();				// Call handler
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
 	
 	if( dwState & OBJSTA_TURN_ALL )
 	{
 		OnEndTurnState();
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
 	
 	if( dwState & OBJSTA_LOOK_ALL )
 	{
 		OnEndLookState();
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
 	
 	if( dwState & OBJSTA_JUMP_ALL )
 	{
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 		OnEndJumpState( dw );
 	}
 	
 	if( dwState &	OBJSTA_ATK_ALL )
 	{
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 		OnEndAttackState(dw);
 	}
 	
 	if( dwState &	OBJSTA_DMG_ALL )
 	{
 		OnEndDamageState();
-		m_dwState &= (~dwState);		// 해당 비트값 클리어.
+		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
 	
 	if( dwState & OBJSTA_ACTION_ALL )

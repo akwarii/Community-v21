@@ -4,7 +4,7 @@
 namespace WndFlyffPieceSystem
 {
 	//---------------------------------------------------------------------------------------------
-	// 트리 아이템 데이터
+	// Tree item data
 	//---------------------------------------------------------------------------------------------
 	typedef struct stTREEDATA
 	{
@@ -27,7 +27,7 @@ namespace WndFlyffPieceSystem
 using namespace WndFlyffPieceSystem;
 
 //---------------------------------------------------------------------------------------------
-// 프리프 조각 시스템
+// Flyff Piece system
 //---------------------------------------------------------------------------------------------
 class CWndFlyffPieceSystem		:	public CWndNeuz
 {
@@ -51,30 +51,30 @@ private:
 	CRect										m_rtButtonLevel;
 	CRect										m_rtButtonCoupon;
 
-	CTexture*									m_pTexGuildImage;						// 안내 배경 이미지		
-	CTexture*									m_pTexLoadingImage;						// 로딩 배경 이미지	
+	CTexture*									m_pTexGuildImage;						// Guide background image		
+	CTexture*									m_pTexLoadingImage;						// Loading background image	
 
-	CWndListBox::LPLISTITEM						m_pFocusItem;							// 현재 선택 된 아이템
+	CWndListBox::LPLISTITEM						m_pFocusItem;							// Currently selected item
 
-	bool										m_bClickedExchangeItemKind_Type1;		// 아이템 종류 트리 리스트 중에서 대분류를 클릭하였는가 ?
+	bool										m_bClickedExchangeItemKind_Type1;		// Was a major category clicked in the item type tree list ?
 
-	bool										m_bSendItemListPacket;					// 패킷 Send 했으면 true, Ack 받았다면 false ( 아이템 리스트 요청 )
-	bool										m_bSendItemExchangePacket;				// 패킷 Send 했으면 true, Ack 받았다면 false ( 아이템 교환 요청 )
+	bool										m_bSendItemListPacket;					// true if the packet was sent, false if Ack was received ( item list request )
+	bool										m_bSendItemExchangePacket;				// true if the packet was sent, false if Ack was received ( item exchange request )
 
-	BOOL										m_bAscendingOrderByName;				// 오름차순 정렬인가 (아이템 이름)
-	BOOL										m_bAscendingOrderByLevel;				// 오름차순 정렬인가 (필요 레벨)
-	BOOL										m_bAscendingOrderByNeedCouponCound;		// 오름차순 정렬인가 (필요 쿠폰 개수)
+	BOOL										m_bAscendingOrderByName;				// Is it sorted ascending (item name)
+	BOOL										m_bAscendingOrderByLevel;				// Is it sorted ascending (required level)
+	BOOL										m_bAscendingOrderByNeedCouponCound;		// Is it sorted ascending (required coupon count)
 
 	typedef std::map< DWORD, TREEDATA* >				mapTreeDataContainer;
 	typedef mapTreeDataContainer::iterator		mapTreeDataIter;						
 
-	mapTreeDataContainer						m_mapTreeData;							// 스크립트에서 읽어드린 아이템 종류 리스트
+	mapTreeDataContainer						m_mapTreeData;							// Item type list read from the script
 
 	typedef std::vector< T_EXCHANGE_ITEM_DATA >		vecExchangeItem;					
-	vecExchangeItem								m_vecExchangeItem;						// 교환 아이템 리스트
+	vecExchangeItem								m_vecExchangeItem;						// Exchange item list
 
 	typedef std::vector< CRect >						vecIconRect;	
-	vecIconRect									m_vecIconRect;							// 아이콘 영역 리스트
+	vecIconRect									m_vecIconRect;							// Icon area list
 
 public:
 

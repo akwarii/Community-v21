@@ -11,9 +11,9 @@
 #define	MODELTYPE_ANIMATED_MESH		 2
 #define MODELTYPE_BILLBOARD          3 
 #define MODELTYPE_SFX                4		// ANIMATED_BILLBOARD 4 
-#define MODELTYPE_ASE				 5		// ASE모델
+#define MODELTYPE_ASE				 5		// ASE model
 
-// BoundBox의 Vertex순서 
+// Vertex order of the BoundBox
 //     - z
 //   3 | 2
 // - --+-- + x
@@ -45,11 +45,11 @@ struct BOUND_BOX
 #define		COL_DARKGRAY	D3DCOLOR_ARGB(255,  96,  96,  96)
 #define		COL_LIGHTGRAY	D3DCOLOR_ARGB(255, 192, 192, 192)
 
-// 뼈대를 VS에 전송하는 방식에 대한 타입(bone send)
+// Type for how bones are sent to the VS (bone send)
 #define		BS_NONE			0
-#define		BS_MODEL		1		// 모델단위 렌더링전에 뼈대를 전송하는 방식 
-#define		BS_OBJECT		2		// GEOMOBJECT단위 렌더링전에 뼈대를 전송하는 방식
-#define		BS_MTRLBLK		3		// 매터리얼 블럭단위 렌더링전에 뼈대를 전송하는 방식 - 느림.
+#define		BS_MODEL		1		// Method of sending bones before per-model rendering
+#define		BS_OBJECT		2		// Method of sending bones before per-GEOMOBJECT rendering
+#define		BS_MTRLBLK		3		// Method of sending bones before per-material-block rendering - slow.
 
 class CObj;
 class Segment3;
@@ -81,17 +81,17 @@ public:
 	D3DXVECTOR3			m_vMin, m_vMax;
 	LPMODELELEM			m_pModelElem;
 
-	int					m_nPause;			// Pause대기 시간.  0이면 Pause상태 아님 1이상이면 포즈상태고 숫자는 대기시간
-	int					m_bSlow;			// 슬로우 모드.
-	BOOL				m_bEndFrame;		// 마지막 프레임까지 왔는가?
+	int					m_nPause;			// Pause wait time.  0 means not paused, 1 or more means paused and the number is the wait time
+	int					m_bSlow;			// Slow mode.
+	BOOL				m_bEndFrame;		// Has it reached the last frame?
 	float				m_fFrameCurrent;
-	float				m_fFrameOld;		// 바로 이전의 m_fFrameCurrent
+	float				m_fFrameOld;		// The immediately previous m_fFrameCurrent
 	int					m_nFrameMax;
-	float				m_fPerSlerp;		// 애니메이션 프레임 증가량
-	float				m_fSlp;				// 프레임사이의 보간량
-	int					m_nLoop;			// 애니메이션 루핑 방법
-	BOOL				m_bSkin;			// 스키닝 오브젝트냐.
-	int					m_nNoEffect;		// 내부에서 알파효과에 관한 어떠한 렌더스테이트도 변화시키지 않는다.
+	float				m_fPerSlerp;		// Animation frame increment
+	float				m_fSlp;				// Interpolation amount between frames
+	int					m_nLoop;			// Animation looping method
+	BOOL				m_bSkin;			// Is it a skinning object?
+	int					m_nNoEffect;		// Does not change any render state related to alpha effects internally.
 
 #ifdef __CLIENT
 	_SPARKINFO			m_SparkInfo;
@@ -129,7 +129,7 @@ public:
 		m_bEndFrame = FALSE;
 		m_nLoop = ANILOOP_LOOP;
 		m_fSlp = 0.0f;
-		m_fPerSlerp = 0.5f;						// 프레임수의 정확도땜에 0.5로 했다
+		m_fPerSlerp = 0.5f;						// Set to 0.5 because of frame count accuracy
 		m_bSlow = FALSE;
 	}
 
@@ -142,8 +142,8 @@ public:
 	int		GetType() { return m_nModelType; }
 	void	SetModelType(int nModelType) { m_nModelType = nModelType; }
 	void	SetLoop( int nLoop ) { m_nLoop = nLoop; }
-	void	SetSpeed( float fPerSlerp ) { m_fPerSlerp = fPerSlerp; }	// 일반 0.5
-	const BOUND_BOX*	GetBBVector( void ) { return &m_BB; } // 바운딩박스의 8귀퉁이 좌표를 리턴
+	void	SetSpeed( float fPerSlerp ) { m_fPerSlerp = fPerSlerp; }	// Normal 0.5
+	const BOUND_BOX*	GetBBVector( void ) { return &m_BB; } // Returns the coordinates of the 8 corners of the bounding box
 	float	GetRadius( void );
 
 	DWORD	GetRenderEffect() { return m_dwRenderEffect; }
@@ -152,12 +152,12 @@ public:
 
 	virtual int		LoadModel( LPCTSTR /*szFileName*/ ) { return 1; }
 	virtual int		SaveModel( LPCTSTR /*szFileName*/ ) { return 1; }
-	virtual void	ClearNormal( void ) {}		// 모든 노말을 초기화시킨다.
+	virtual void	ClearNormal( void ) {}		// Reset all normals.
 
 	virtual void	AddFrame( FLOAT fAddFrame );
 	virtual void	SetFrame( FLOAT fFrame );
 
-	// Animation - 일단여기 넣었는데 깝깝하다.....
+	// Animation - put it here for now but it is awkward.....
 	virtual BOOL	IsLoadAttr( void ) { return FALSE; }
 	virtual MOTION_ATTR *GetMotionAttr( int /*nNumFrm*/ ) { return NULL; }
 	virtual DWORD	GetAttr( int /*nNumFrm*/ ) { return 0; }

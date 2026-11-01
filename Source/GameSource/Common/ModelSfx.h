@@ -31,9 +31,9 @@
 class CSfxObj 
 {
 public:
-	D3DXVECTOR3		m_vPos  ; // 오브젝트 좌표 
-	FLOAT			m_fAngle; // 오브젝트 각도 
-	D3DXVECTOR3		m_vScale; // 오브젝트 사이즈 
+	D3DXVECTOR3		m_vPos  ; // Object coordinates
+	FLOAT			m_fAngle; // Object angle
+	D3DXVECTOR3		m_vScale; // Object size
 	CModel*         m_pModel;
 	BOOL            m_bDelete;
 	//DWORD           m_dwIndex;
@@ -53,7 +53,7 @@ enum PARTICLEACCELTYPE
 	PARTICLEACCELTYPE_FACTOR,
 	PARTICLEACCELTYPE_VECTOR,
 };
-// 파티클 낱개 
+// Single particle
 class CSfxParticle: public CSfxObj
 {
 public:
@@ -61,15 +61,15 @@ public:
 
 	WORD m_nFrame;
 
-	WORD m_nAppear; // 나타나는 시간(프레임)
-	WORD m_nKeep; // 유지시간(프레임)
-	WORD m_nDisappear; // 사라지는 시간(프레임)
+	WORD m_nAppear; // Appear time (frames)
+	WORD m_nKeep; // Duration (frames)
+	WORD m_nDisappear; // Disappear time (frames)
 
-	D3DXVECTOR3 m_vDirection; // 움직이는 방향
+	D3DXVECTOR3 m_vDirection; // Movement direction
 
-	PARTICLEACCELTYPE m_nAccelType; // 가속도 타입
-	D3DXVECTOR3 m_vAccel;  // 가속도 벡터
-	FLOAT m_fAccel;  // 현재속도에 곱하는 가속도
+	PARTICLEACCELTYPE m_nAccelType; // Acceleration type
+	D3DXVECTOR3 m_vAccel;  // Acceleration vector
+	FLOAT m_fAccel;  // Acceleration multiplied to the current speed
 
 	CSfxParticle(WORD nAppear,WORD nKeep,WORD nDisappear,D3DXVECTOR3 vPos,D3DXVECTOR3 vDirection,PARTICLEACCELTYPE nAccelType,D3DXVECTOR3 vAccel,FLOAT fAccel);
 	virtual ~CSfxParticle();
@@ -78,7 +78,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
 };
-// 파티클 매니져 오브젝트 
+// Particle manager object
 class CSfxParticleMng : public CSfxObj
 {
 public:
@@ -97,9 +97,9 @@ public:
 class CSfxJetParticleMng: public CSfxParticleMng
 {
 public:
-	WORD m_nAppear; // 나타나는 시간(프레임)
-	WORD m_nKeep; // 유지시간(프레임)
-	WORD m_nDisappear; // 사라지는 시간(프레임)
+	WORD m_nAppear; // Appear time (frames)
+	WORD m_nKeep; // Duration (frames)
+	WORD m_nDisappear; // Disappear time (frames)
 	DWORD m_nMinSpeed;
 	DWORD m_nMaxSpeed;
 	DWORD m_nMinYSpeed;
@@ -116,12 +116,12 @@ public:
 };
 
 
-// 빌보드 
+// Billboard
 class CSfxBill : public CSfxObj
 {
 
 };
-// 매쉬 
+// Mesh
 class CSfxMesh : public CSfxObj
 {
 public:
@@ -132,7 +132,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif
 };
-// 전체 관리자 모델 
+// Overall manager model
 class CModelSfx : public CModel
 {
 public:

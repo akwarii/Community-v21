@@ -77,7 +77,7 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 // 	char SkillTaskBar[1024] = { 0, };
 // 	CDbManager::SaveTaskBar( &m_kMover, AppletTaskBar, _countof( AppletTaskBar ), ItemTaskBar, _countof( ItemTaskBar ), SkillTaskBar, _countof( SkillTaskBar ) );
 // 
-// 	///////// SM 상용화 아이템
+// 	///////// SM commercial items
 // 	char szSMTime[3072] = { 0, };
 // 	CDbManager::SaveSMCode( &m_kMover, szSMTime, _countof( szSMTime ) );
 // 
@@ -272,7 +272,7 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 		}
 	}
 
-//-------------------------------------------------------------------character가 필요 없는---------------------------------------------------//
+//-------------------------------------------------------------------no character needed---------------------------------------------------//
 
 	TCHAR szQuery[ MAX_QUERY_SIZE ] = { 0 };
 	CDbManager::SaveHonor( &query, m_kMover.m_idPlayer, m_kMover.m_aHonorTitle, szQuery, _countof( szQuery ) );
@@ -303,7 +303,7 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 		CDbManager::SaveCharacterPocket( &m_kMover, &query, nPocket );
 	}
 
-	// 다른 캐릭터의 bank 저장
+	// Save another character's bank
 	for( int i = 0; i < MAX_CHARACTER_SLOT; ++i )
 	{
 		if( m_kMover.m_idPlayerBank[i] != 0 && i != byProgramDataSlot )
@@ -434,12 +434,12 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( byDBDataSlot );
 	// END110520
 
-	// 임시 변수에 쿼리 결과를 저장한다
+	// Store the query result in temporary variables
 	CMover	mover;
 
 	// BEGIN110520
 	//	mover.m_nSlot	= nSlot;
-	mover.m_nDBDataSlot				= byDBDataSlot;		// 캐릭터 고유의 슬롯넘버를 저장
+	mover.m_nDBDataSlot				= byDBDataSlot;		// Store the character's own slot number
 	// END110520
 
 	mover.m_dwPCBangClass			= fromA.m_dwPCBangClass;
@@ -684,7 +684,7 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 //----------------------------------------------------------------------------------------------------------------------------//
 
 
-	// 지급, 삭제
+	// Give, delete
 	BOOL bResult	= FALSE;
 	bResult
 		= CDbManager::SendItemtoCharacter( &mover, &query, &query, NULL, &m_kDBOverlappedPlus );
@@ -695,15 +695,15 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	bResult	= mover.RemoveItemIK3()
 		|| bResult;
 	/*
-	- 문제 -
-	임시 변수에서 지급 삭제가 이루어졌기 때문에,
-	해당 사용자의 월드 서버로의 진입이 실패할 경우 자료가
-	유실 될 수 있다. 따라서 이에 대한 처리가 필요하다.
-	- 해결 -
-	1. 지급, 삭제로 인하여 변경이 있을 경우 캐시에 재 복사한다.
-	2. 지급과 삭제에 대한 쿼리부분에 대한 결과를 임의의 자료에
-	저장하고 이를 메모리에서 처리한다.
-	- 현재 1, 추후 2로 수정 예정
+	- Problem -
+	Since give/delete was performed on temporary variables,
+	if that user fails to enter the world server, data
+	can be lost. So this needs to be handled.
+	- Solution -
+	1. If there is a change due to give/delete, copy to the cache again.
+	2. Store the results of the give and delete queries in separate data
+	and process them in memory.
+	- Currently 1, to be changed to 2 later
 	*/
 	if( bResult )
 	{
@@ -721,7 +721,7 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	g_dpCoreSrvr.SendMemberTime( mover.m_idPlayer, szTimeGuild );
 
 	//////////////////////////////////////////////////////////////////////////
-	// TODO 텔레포트 지도 등록지점 데이터 전송
+	// TODO Send teleport map registration point data
 	CDbManager::SelectTeleportMapPointList( &query, fromA.m_kAccount.uPlayerID, &m_kDBOverlappedPlus );
 	//////////////////////////////////////////////////////////////////////////
 

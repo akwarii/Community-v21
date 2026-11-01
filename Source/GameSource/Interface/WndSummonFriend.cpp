@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "WndSummonFriend.h"
 #include "party.h"
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, Character info integration
 
 /****************************************************
-  WndId : APP_MESSAGEBOX_SUMMONFRINED - 소환
+  WndId : APP_MESSAGEBOX_SUMMONFRINED - Summon
   CtrlId : WIDC_STATIC1 - Static
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
@@ -23,21 +23,21 @@ void CWndSummonFriendMsg::OnDraw( C2DRender* p2DRender )
 void CWndSummonFriendMsg::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	m_objid = 0;
 	m_dwData = 0;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonFriendMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX_SUMMONFRINED, 0, CPoint( 0, 0 ), pWndParent );
 } 
 void CWndSummonFriendMsg::SetData( OBJID objid, DWORD dwData, char* szName, char* szWorldName )
@@ -85,10 +85,10 @@ BOOL CWndSummonFriendMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 } 
 
 /****************************************************
-  WndId : APP_SUMMON_FRIEND - 소환
+  WndId : APP_SUMMON_FRIEND - Summon
   CtrlId : WIDC_EDIT1 - Edit
-  CtrlId : WIDC_STATIC1 - 이 름 :
-  CtrlId : WIDC_STATIC2 - 소환할 캐릭터 이름을 입력하세요
+  CtrlId : WIDC_STATIC1 - Name :
+  CtrlId : WIDC_STATIC2 - Enter the name of the character to summon
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
@@ -105,7 +105,7 @@ void CWndSummonFriend::OnDraw( C2DRender* p2DRender )
 void CWndSummonFriend::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	m_dwData	= 0;
 
 	CWndComboBox* pWndCombo		= (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX1 );
@@ -118,17 +118,17 @@ void CWndSummonFriend::OnInitialUpdate()
 	}
 	pWndCombo->SetFocus();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_FRIEND, 0, CPoint( 0, 0 ), pWndParent );
 } 
 void CWndSummonFriend::SetData( WORD wId, WORD wReset )
@@ -197,7 +197,7 @@ BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 } 
 
 /****************************************************
-  WndId : APP_MESSAGEBOX_SUMMONPARTY - 극단소환
+  WndId : APP_MESSAGEBOX_SUMMONPARTY - Party summon
   CtrlId : WIDC_TEXT1 - 
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
@@ -225,22 +225,22 @@ void CWndSummonPartyMsg::OnDraw( C2DRender* p2DRender )
 void CWndSummonPartyMsg::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 	if( pItemProp )
 		m_Texture.LoadTexture(g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pItemProp->szIcon ), 0xffff00ff );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonPartyMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX_SUMMONPARTY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndSummonPartyMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -306,20 +306,20 @@ void CWndSummonParty::OnDraw( C2DRender* p2DRender )
 void CWndSummonParty::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	m_dwData	= 0;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_PARTY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndSummonParty::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -382,7 +382,7 @@ void CWndSummonParty::SetData( WORD wId, WORD wReset )
 }
 
 /****************************************************
-WndId : APP_SUMMON_PARTY_USE - 극단소환
+WndId : APP_SUMMON_PARTY_USE - Party summon
 CtrlId : WIDC_TEXT1 - 
 CtrlId : WIDC_OK - Button
 CtrlId : WIDC_CANCEL - Button
@@ -400,27 +400,27 @@ void CWndSummonPartyUse::OnDraw( C2DRender* p2DRender )
 void CWndSummonPartyUse::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CString strMsg;
 	strMsg.Format( prj.GetText(TID_DIAG_SUMMONPARTY_USE) , g_Neuz.m_szSummonPartyWorldName );
 	pWndText->SetString( strMsg );		
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_PARTY_USE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-직접 윈도를 열때 사용 
+Used when opening the window directly 
 BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 CRect rectWindow = m_pWndRoot->GetWindowRect(); 

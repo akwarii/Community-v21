@@ -18,21 +18,21 @@ void CWndMap::OnDraw( C2DRender* p2DRender )
 void CWndMap::OnInitialUpdate() 
 { 
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMap::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-//sun: 9, 스타트메뉴에 전체지도 메뉴 추가
+//sun: 9, Added full map menu to the Start menu
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 
 
-	// 렌더링중이면 끄고 아니면 켠다
+	// If rendering, turn it off; otherwise turn it on
 	if(pWorldMap->IsRender())	pWorldMap->DeleteWorldMap();
 	else						pWorldMap->LoadWorldMap();
 
 	return FALSE;
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndMap::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

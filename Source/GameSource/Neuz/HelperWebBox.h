@@ -37,7 +37,7 @@ public:
 	const HWND& GetDialogHandle( void ) const;
 	const HWND& GetDialogBoxHandle( void ) const;
 
-	void AutoPostion( );	//gmpbigsun : 웹 시작좌표 자동조정
+	void AutoPostion( );	//gmpbigsun : Auto-adjust web start coordinates
 	void SetSize( int cx, int cy );
 	void OnSize( int cx, int cy );
 

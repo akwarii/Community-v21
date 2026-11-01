@@ -1,7 +1,7 @@
 #ifndef __LORD_H__
 #define	__LORD_H__
 
-//sun: 12, 군주
+//sun: 12, Lord
 
 #include <string>
 #include <vector>
@@ -124,23 +124,23 @@ protected:
 	VSPC	m_vCandidates;
 	time_t	m_tBegin;
 
-	// 스크립트
+	// Script
 	struct	sProperty
 		{	
-			int		nDayOfWeek;		// 시작 요일
-			int		nHour;		// 시작 시간
-			time_t	tCandidacy;		// 입후보 기간
-			time_t	tVote;	// 투표 기간
-			int		nDays;	// 군주 투표 간격
-			std::vector<float>	m_vReturnDepositRates;	// 입찰금 반환 비율
-			std::vector<int>	m_vItems[2];	// 군주 아이템
-			float	fRequirementFactor;		// 최소 군주 득표 비율
+			int		nDayOfWeek;		// Start day of week
+			int		nHour;		// Start time
+			time_t	tCandidacy;		// Candidacy period
+			time_t	tVote;	// Voting period
+			int		nDays;	// Lord vote interval
+			std::vector<float>	m_vReturnDepositRates;	// Bid refund ratio
+			std::vector<int>	m_vItems[2];	// Lord item
+			float	fRequirementFactor;		// Minimum lord vote ratio
 			sProperty()	: nDayOfWeek( 0 ), nHour( 0 ), tCandidacy( 0 ), tVote( 0 ), fRequirementFactor( 0.0f ), nDays( 0 )	{}
 			void	Serialize( CAr & ar );
 		}	property;
 };
 
-// 후보간 입찰금 비교 함수자
+// Functor for comparing bids between candidates
 /* C++ 17 
 struct	DepositCompare:
 	public binary_function<SPC, SPC, bool>	{

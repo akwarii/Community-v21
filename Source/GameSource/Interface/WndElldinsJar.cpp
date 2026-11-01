@@ -5,11 +5,11 @@
 
 #define ITEMNUMBER_POS_OFFSET	11
 
-// 세부 로그를 출력하려면 활성화 시키세요.
+// Enable this to output detailed logs.
 //#define WNDELLDINSJAR_SHOW_DETAIL_LOG
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndElldinsJar::CWndElldinsJar()
 :	m_pFillTexture( NULL )
@@ -33,7 +33,7 @@ CWndElldinsJar::CWndElldinsJar()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndElldinsJar::~CWndElldinsJar()
 {
@@ -41,8 +41,8 @@ CWndElldinsJar::~CWndElldinsJar()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialize
+// param	: parent window, created window id
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndElldinsJar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -55,8 +55,8 @@ BOOL CWndElldinsJar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::OnInitialUpdate() 
@@ -99,9 +99,9 @@ void CWndElldinsJar::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 봉인이 해제 된 엘딘의 항아리 아이템 인가?
-// param	: 아이템 아이디
-// return	: 찾았다(true) / 못 찾았다(false)
+// Is it an unsealed Eldin's Jar item?
+// param	: item id
+// return	: found(true) / not found(false)
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 {
@@ -117,10 +117,10 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 		pItemSpec->dwItemKind3 != IK3_SAVEPOTION )
 		return false;
 
-	if( pItemElem->m_dwKeepTime == NULL )			// 봉인되어 있음	
+	if( pItemElem->m_dwKeepTime == NULL )			// Sealed	
 		return false;
 
-	if( pItemElem->IsFlag( FLItemElem::expired ) )	// 기간 만료 됨
+	if( pItemElem->IsFlag( FLItemElem::expired ) )	// Period expired
 		return false;
 
 	m_pUnSealedElldinsJar	= pItemElem;
@@ -137,13 +137,13 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 
 
 //---------------------------------------------------------------------------------------------
-// 엘딘의 항아리에 사용 가능한 포션인가?
-// param	: 아이템 아이디
-// return	: 가능(true) / 불 가능(false)
+// Is it a potion usable in Eldin's Jar?
+// param	: item id
+// return	: possible(true) / impossible(false)
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot eSlotIndex )
 {
-	if( NULL == m_pUnSealedElldinsJar )	// 항아리가 먼져 등록되어 있어야 함
+	if( NULL == m_pUnSealedElldinsJar )	// The jar must be registered first
 	{
 		g_WndMng.PutString( prj.GetText(TID_MMI_ELLDINPOTION_TEXT12), NULL, prj.GetTextColor(TID_MMI_ELLDINPOTION_TEXT12) );
 		return true;
@@ -199,8 +199,8 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템이 인벤토리에 존재하는지 체크한다.
-// param	: 슬롯 인덱스
+// Check whether the item exists in the inventory.
+// param	: slot index
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::CheckItemFromInventory( eSlot eSlotIndex )
@@ -251,8 +251,8 @@ void CWndElldinsJar::CheckItemFromInventory( eSlot eSlotIndex )
 
 
 //---------------------------------------------------------------------------------------------
-// 등록 된 봉인이 해제 된 엘딘의 항아리를 찾는다
-// param	: 아이템 아이디
+// Find the registered unsealed Eldin's Jar
+// param	: item id
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::FindRegisterUnSealElldinsJar( OBJID dwItemID )
@@ -272,8 +272,8 @@ bool CWndElldinsJar::FindRegisterUnSealElldinsJar( OBJID dwItemID )
 }
 
 //---------------------------------------------------------------------------------------------
-// 등록 된 첫번째 물약을 찾는다
-// param	: 아이템 아이디
+// Find the first registered potion
+// param	: item id
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::FindRegister1stPostion( OBJID dwItemID )
@@ -293,8 +293,8 @@ bool CWndElldinsJar::FindRegister1stPostion( OBJID dwItemID )
 }
 
 //---------------------------------------------------------------------------------------------
-// 등록 된 두번째 물약을 찾는다
-// param	: 아이템 아이디
+// Find the second registered potion
+// param	: item id
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::FindRegister2ndPostion( OBJID dwItemID )
@@ -317,8 +317,8 @@ bool CWndElldinsJar::FindRegister2ndPostion( OBJID dwItemID )
 
 
 //---------------------------------------------------------------------------------------------
-// 슬롯에 아이콘 그리기
-// param	: 렌더러, 아이템, 슬롯 인덱스
+// Draw icon in slot
+// param	: renderer, item, slot index
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eSlot eSlotIndex )
@@ -357,8 +357,8 @@ bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eS
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 툴팁 그리기
-// param	: 렌더러, 아이템, 슬롯 인덱스
+// Draw item tooltip
+// param	: renderer, item, slot index
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawTooltip( C2DRender* p2DRender, FLItemElem* pItem, eSlot eSlotIndex )
@@ -383,8 +383,8 @@ bool CWndElldinsJar::DrawTooltip( C2DRender* p2DRender, FLItemElem* pItem, eSlot
 
 
 //---------------------------------------------------------------------------------------------
-// HP 글씨 그리기
-// param	: 렌더러
+// Draw HP text
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
@@ -413,8 +413,8 @@ bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 항아리 채우는 물 그리기
-// param	: 렌더러
+// Draw the water filling the jar
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
@@ -422,12 +422,12 @@ bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 	FLERROR_ASSERT_LOG_RETURN( m_pFillTexture, false, _T("[엘딘의 항아리] 현재 저장 된 체력 윈도우 포인터가 유효하지 않습니다.") );
 	
 	//-------------------------------------------------------------------------------
-	// UV 계산 공식
-	// 항아리 물 Texture에서 위와 아래 빈 공간을 제외한 순수한 공간을 계산하여 ( 계산값 : 63 Pixel )
-	// 그 값을 100%로 하여 실제 항아리의 최대값에서 저장되어 있는 값으로 채워진 양을 계산하여 ( 예 : 10% )
-	// 그만큼의 Texture만 UV를 조정하여 그린다. 단 항아리 밑 부분에 남는 공간이 있음으로 
-	// 계산 시 밑에 빈 공간만큼의 UV를 더해서 그린다.
-	// 간단하게 말해서 텍스쳐에서 빈 공간을 제외한 순수한 그림 높이를 계산하여 그린다.
+	// UV calculation formula
+	// Calculate the pure space of the jar water texture excluding the empty space at the top and bottom ( calculated value : 63 Pixel )
+	// Take that as 100%, and calculate the filled amount from the stored value against the jar's actual maximum ( e.g. : 10% )
+	// and draw by adjusting the UV for only that much of the texture. However, since there is leftover empty space at the bottom of the jar,
+	// add the UV for the bottom empty space when calculating.
+	// Simply put, calculate and draw the pure picture height of the texture excluding the empty space.
 	//-------------------------------------------------------------------------------
 
 	#define FURE_JARIMAGE_HEIGHT_PIXEL				63.0f
@@ -466,8 +466,8 @@ bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// OK 버튼을 활성화 할 것인가 체크한다.
-// param	: 렌더러
+// Check whether to enable the OK button.
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::CheckEnableOKButton()
@@ -491,8 +491,8 @@ void CWndElldinsJar::CheckEnableOKButton()
 
 
 //---------------------------------------------------------------------------------------------
-// OK 버튼 클릭 시 이벤트 처리
-// param	: 렌더러
+// Handle the event when the OK button is clicked
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::ButtonOK_Process()
@@ -514,8 +514,8 @@ bool CWndElldinsJar::ButtonOK_Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::OnDraw(C2DRender* p2DRender)
@@ -552,13 +552,13 @@ void CWndElldinsJar::OnDraw(C2DRender* p2DRender)
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Handle the event when a command arrives
+// param	: window id, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndElldinsJar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	if( WIDC_BUTTON1 == nID )	// OK 버튼
+	if( WIDC_BUTTON1 == nID )	// OK button
 		ButtonOK_Process();
 
 	return CWndBase::OnCommand( nID, dwMessage, pWndBase );
@@ -566,8 +566,8 @@ BOOL CWndElldinsJar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이콘이 드롭 됬을 때의 이벤트 처리
-// param	: pShortcut, 마우스 위치
+// Handle the event when an icon is dropped
+// param	: pShortcut, mouse position
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndElldinsJar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )

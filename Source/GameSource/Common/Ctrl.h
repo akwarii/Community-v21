@@ -18,7 +18,7 @@ class		CWorld;
 class       CSfx;
 class		CShip;
 
-/// 배경 오브젝트를 제외한 모든 오브젝트의 base class
+/// Base class of all objects except background objects
 class CCtrl : public CObj
 {
 public:
@@ -26,24 +26,24 @@ public:
 	virtual ~CCtrl();
 
 protected:
-	OBJID			m_objid;			/// 객체 아이디
-	CShip*			m_pIAObjLink;		/// 비공정 관련 - this가 어느IA오브젝트에 연결이 되었는가. 나중에 CShip*은 CIAObj* 형으로 대체되어야 한다.
-	D3DXMATRIX		m_mInvTM;			/// 비공정 관련 - m_matWorld의 역행렬. pIAObjLink와 곱해서 로컬행렬을 얻음.
+	OBJID			m_objid;			/// Object ID
+	CShip*			m_pIAObjLink;		/// Airship related - which IA object this is attached to. Later CShip* should be replaced with the CIAObj* type.
+	D3DXMATRIX		m_mInvTM;			/// Airship related - inverse matrix of m_matWorld. Multiply with pIAObjLink to get the local matrix.
 
 public:
 
 #ifdef __WORLDSERVER
-	LONG			m_lRespawn;			/// 리스폰 번호
-	int	            m_nRespawnType;		/// 리스폰 타입 
-	//std::map< DWORD, FLWSUser* > m_2pc;			/// 주변 플레이어 맵 
-	//int				m_nOldCenter[MAX_LINKLEVEL];	/// 링크맵 계산용 
+	LONG			m_lRespawn;			/// Respawn number
+	int	            m_nRespawnType;		/// Respawn type
+	//std::map< DWORD, FLWSUser* > m_2pc;\t\t\t/// Nearby player map
+	//int\t\t\t\tm_nOldCenter[MAX_LINKLEVEL];\t/// For link map calculation
 #endif	// __WORLDSERVER
 
 public:
 	virtual BOOL	GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp, int nSkill, DWORD dwLevel, LPCTSTR szErr );
 
 	virtual int		SendDamage( DWORD /*dwAtkFlag*/, OBJID /*idAttacker*/, int nParam = 0, BOOL bTarget = TRUE ) { UNREFERENCED_PARAMETER( nParam );	UNREFERENCED_PARAMETER( bTarget );	return 0; }
-	virtual int		SendDamageForce( DWORD /*dwAtkFlags*/, OBJID /*idSender*/, int nParam = 0, BOOL bTarget = TRUE ) { UNREFERENCED_PARAMETER( nParam );	UNREFERENCED_PARAMETER( bTarget );	return 0; }	// 강공격
+	virtual int		SendDamageForce( DWORD /*dwAtkFlags*/, OBJID /*idSender*/, int nParam = 0, BOOL bTarget = TRUE ) { UNREFERENCED_PARAMETER( nParam );	UNREFERENCED_PARAMETER( bTarget );	return 0; }	// Strong attack
 
 	virtual void	AddItToGlobalId();
 	virtual	void	RemoveItFromGlobalId();

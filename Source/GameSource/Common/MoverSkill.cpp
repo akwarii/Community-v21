@@ -19,8 +19,8 @@
 	#include "../WorldServer/LinkMap.h"
 #endif	// __WORLDSERVER
 
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
-#include "honor.h"		//sun: 13, 달인
+#include "playerdata.h"	//sun: 11, character info integration
+#include "honor.h"		//sun: 13, master
 
 #include "../AIInterface/FLFSM.h"
 
@@ -44,7 +44,7 @@ extern void __SetQuest( DWORD dwIdMover, int nQuest );
 
 #ifdef __WORLDSERVER
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 void	CMover::SetMasterSkillPointUp()
 {
 	if( m_nLevel != 72 && m_nLevel != 84 && m_nLevel != 96 && m_nLevel != 108 )
@@ -74,7 +74,7 @@ void	CMover::SetMasterSkillPointUp()
 }
 
 
-// 스킬큐에 들어 있는 마법들의 총 캐스팅 시간을 계산.
+// Calculate the total casting time of the spells in the skill queue.
 int		CMover::GetQueueCastingTime()
 {
 	if( IsNPC() )	
@@ -95,31 +95,31 @@ int		CMover::GetQueueCastingTime()
 			}
 
 			SkillProp *pSkillProp = pSkill->GetProp();
-			if( !( pSkillProp ) )					// JobSkill 리스트에서 꺼낸 스킬의 프로퍼티를 꺼냄.
+			if( !( pSkillProp ) )					// Get the property of the skill taken from the JobSkill list.
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 없다." ), m_szName, pSkill->dwSkill );
 				return FALSE;	// property not found
 			}
 			
 			AddSkillProp* pAddSkillProp= prj.GetAddSkillProp( pSkillProp->dwSubDefine, pSkill->dwLevel );
-			if( !( pAddSkillProp ) )					// JobSkill 리스트에서 꺼낸 스킬의 프로퍼티를 꺼냄.
+			if( !( pAddSkillProp ) )					// Get the property of the skill taken from the JobSkill list.
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s. 애드스킬(%d)의 프로퍼티가 없다." ), m_szName, pSkill->dwSkill );
 				return FALSE;	// property not found
 			}
 
 #ifdef _DEBUG
-		//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+		//sun: 9, added and applied AddSkillProp column for PvP
 			if( (int)pAddSkillProp->dwCastingTime <= 0 )
 				FLERROR_LOG( PROGRAM_NAME, _T( "GetQueueCastingTime : %s의 addProp dwCastingTime이 %d" ), pSkillProp->szName, pAddSkillProp->dwCastingTime );
 #endif
 
-			nTotalTime += (int)pAddSkillProp->dwCastingTime;	//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+			nTotalTime += (int)pAddSkillProp->dwCastingTime;	//sun: 9, added and applied AddSkillProp column for PvP
 		}
 	}
 
-	nTotalTime = (int)(nTotalTime * 0.7f);		// 70프로 적용한후.
-	nTotalTime = (int)( (nTotalTime / 1000.0f) * SEC1 );	// 캐스팅단위 시간으로 변환.
+	nTotalTime = (int)(nTotalTime * 0.7f);		// After applying 70 percent.
+	nTotalTime = (int)( (nTotalTime / 1000.0f) * SEC1 );	// Convert to casting unit time.
 	nTotalTime	= GetCastingTime( nTotalTime );
 
 	return nTotalTime;
@@ -128,9 +128,9 @@ int		CMover::GetQueueCastingTime()
 #endif // worldserver
 
 
-// 최초의 스킬 사용 명령이 내리짐
-// Mover가 사용가능한 스킬배열(m_aJobSkill[3+14])에서 nIdx에 해당하는 스킬을 꺼내 그것을 실행한다.
-// sutType : 스킬사용시 단축키/스킬큐의 여부를 클라로부터 받아서 처리.  캐스팅타임 계산이 다르다.
+// The first skill use command is issued
+// Take the skill matching nIdx from the skill array the Mover can use (m_aJobSkill[3+14]) and execute it.
+// sutType : receive from the client whether a hotkey/skill queue was used and handle it.  Casting time calculation differs.
 //
 #ifdef __CLIENT
 DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusObj, const SKILLUSETYPE sutType, const BOOL bControl, const int nCastingTime, DWORD dwSkill, DWORD dwLevel )
@@ -140,7 +140,7 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 {
 	if( IsNPC() )
 	{
-		return FSC_SKILLUSE_FAIL;		// 엔피씨는 이쪽을 타면 안된다.
+		return FSC_SKILLUSE_FAIL;		// NPCs must not take this path.
 	}
 
 #ifdef __WORLDSERVER
@@ -168,7 +168,7 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 캐스팅 시간 설정
+	// Set casting time
 #ifdef __WORLDSERVER
 	SkillProp* pSkillProp = NULL;
 	AddSkillProp* pAddSkillProp = NULL;
@@ -180,18 +180,18 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 	int nCastingTime = 0;
 	if( pSkillProp->dwSkillType == KT_MAGIC )
 	{
-		if( sutType == SUT_QUEUESTART )		// 스킬큐 시작 스킬
+		if( sutType == SUT_QUEUESTART )		// Skill queue start skill
 		{
-			nCastingTime = GetQueueCastingTime();	// 큐내의 모든 스킬의 캐스팅을 몰아서 한다.
+			nCastingTime = GetQueueCastingTime();	// Do the casting of all skills in the queue at once.
 		} 
-		else if( sutType == SUT_QUEUEING )	// 스킬큐 진행중 스킬
+		else if( sutType == SUT_QUEUEING )	// Skill queue in-progress skill
 		{
-			nCastingTime = 0;				// 캐스팅 동작없이 시전.
+			nCastingTime = 0;				// Cast without a casting motion.
 		} 
 		else
-		{									// 일반적인 마법 스킬 사용
-			//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
-			nCastingTime	= (int)( ( pAddSkillProp->dwCastingTime / 1000.0f ) * SEC1 );	// 캐스팅 동작 있음.
+		{									// Normal magic skill use
+			//sun: 9, added and applied AddSkillProp column for PvP
+			nCastingTime	= (int)( ( pAddSkillProp->dwCastingTime / 1000.0f ) * SEC1 );	// With casting motion.
 			nCastingTime = GetCastingTime( nCastingTime );
 		}
 	}
@@ -205,7 +205,7 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 	return g_cSkillSystem->DoUseSkill( this, dwSkill, dwLevel, idFocusObj, sutType, bControl, nCastingTime );
 }
 
-// 일반 공격 동작이 끝났을때 호출.
+// Called when the normal attack motion ends.
 void	CMover::OnEndMeleeAttack( DWORD /*dwState*/ )
 {
 #ifdef __WORLDSERVER
@@ -213,7 +213,7 @@ void	CMover::OnEndMeleeAttack( DWORD /*dwState*/ )
 #endif // WorldServer
 }
 
-//sun, 11, 확율스킬 효과수정 world,neuz
+//sun, 11, probability skill effect fix world,neuz
 DWORD	CMover::GetRemoveSfxObj( DWORD dwRemoveSfxObjID )
 {
 	DWORD	dwResult = 0;
@@ -255,11 +255,11 @@ void	CMover::SetRemoveSfxObj( DWORD dwRemoveSfxObjID )
 
 ----------------------------------------------------------------------------------------------------------*/
 
-// 아이템 ID로 아이템 생성(인벤토리와 상관없이 사용)
+// Create an item by item ID (usable regardless of the inventory)
 BOOL CMover::DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip )
 {
 #ifdef __WORLDSERVER
-	//인벤없는 아템 사용시는 죽음과 관계없이 실행가능하게한다.
+	//Make using an item without an inventory executable regardless of death.
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
 	if( pItemProp != NULL )
 	{
@@ -268,7 +268,7 @@ BOOL CMover::DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip )
 
 		if( dwItemId == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )
 		{
-			// 돌아가기 
+			// Go back 
 			if( HasBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) ) )
 			{
 				RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) );
@@ -299,9 +299,9 @@ BOOL CMover::DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip )
 
 		D3DXVECTOR3 sPos = D3DXVECTOR3(0.0f,0.0f,0.0f);
 		DWORD	dwSfxID = pItemProp->dwSfxObj3;
-		if( dwSfxID != NULL_ID && !bEffectSkip )		// 아이템 사용시에 생성될 이펙트
+		if( dwSfxID != NULL_ID && !bEffectSkip )		// Effect created when an item is used
 		{
-			g_xWSUserManager->AddCreateSfxObj( this, dwSfxID, sPos.x, sPos.y, sPos.z );	// 절대좌표로 하자.
+			g_xWSUserManager->AddCreateSfxObj( this, dwSfxID, sPos.x, sPos.y, sPos.z );	// Use absolute coordinates.
 		}	
 	}
 #endif //__WORLDSERVER
@@ -319,14 +319,14 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_INT
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_STA
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_DEFENSE		
-		|| pItemProp->dwItemKind3 == IK3_ANGEL_BUFF				//sun: 8차 엔젤 소환 Neuz, World, Trans
+		|| pItemProp->dwItemKind3 == IK3_ANGEL_BUFF				//sun: 8th angel summon Neuz, World, Trans
 		|| pItemProp->dwItemKind2 == IK2_BUFF_TOGIFT
 		)
 	{
 		if( HasBuffByIk3( pItemProp->dwItemKind3 ) )
 			nResult = 1;
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th angel summon Neuz, World, Trans
 //sun: 10, __PKSERVER_USE_ANGEL
 		if( pItemProp->dwItemKind3 == IK3_ANGEL_BUFF )
 		{
@@ -389,7 +389,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 			nResult = 6;
 #endif // DAILY_QUEST	
 	}
-//sun: 11, 채집 시스템
+//sun: 11, gathering system
 	else if( pItemProp->dwID == ITEM_INDEX( 26454, II_GEN_TOO_COL_SILVERBATTERY )
 		|| pItemProp->dwID == ITEM_INDEX( 26455, II_GEN_TOO_COL_GOLDBATTERY )
 		|| pItemProp->dwID == ITEM_INDEX( 26560, II_GEN_TOO_COL_BATTERY001 )
@@ -412,7 +412,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 			nResult = 1;
 	}
 
-//sun: 12, 극단유료아이템
+//sun: 12, party paid item
 	else if( pItemProp->dwID == ITEM_INDEX( 26537, II_SYS_SYS_SCR_PARTYEXPUP01 )
 		|| pItemProp->dwID == ITEM_INDEX( 26538, II_SYS_SYS_SCR_PARTYEXPUP02 )
 		|| pItemProp->dwID == ITEM_INDEX( 20296, II_SYS_SYS_SCR_PARTYEXPUP01_01 )
@@ -447,9 +447,9 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 	switch( nResult )
 	{
 	case 1:
-		((FLWSUser*)this)->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // 사용중이어서 사용할수 없음
+		((FLWSUser*)this)->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // Cannot use because it is in use
 		break;
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th angel summon Neuz, World, Trans
 	case 2:
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_PKVALUE_NOT_ANGEL );
 		break;
@@ -461,7 +461,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 		break;	
 #ifdef DAILY_QUEST
 	case 6:
-		((FLWSUser*)this)->AddDefinedText( TID_GAME_DAILYQUEST_COMPLETE );	// 이미 일일퀘스트를 완료하였습니다
+		((FLWSUser*)this)->AddDefinedText( TID_GAME_DAILYQUEST_COMPLETE );	// You have already completed the daily quest
 		break;
 #endif // DAILY_QUEST
 	}
@@ -496,16 +496,16 @@ CMover::GetAggroMng()
 
 ----------------------------------------------------------------------------------------------------------*/
 //
-// 완드어택을 하라!
+// Do a wand attack!
 //
 int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 {
-	if( IsInvalidObj(pTargetObj) )		// 타겟이 거시기 하면 리턴
+	if( IsInvalidObj(pTargetObj) )		// Return if the target is bogus
 		return( -1 );
 
 	PT_ITEM_SPEC pItemProp;
 #ifndef __CLIENT
-	FLItemElem* pItemElem = GetWeaponItem();	// 손에든 무기가 없으면 리턴
+	FLItemElem* pItemElem = GetWeaponItem();	// Return if there is no weapon in hand
 	if( pItemElem == NULL )
 		return( -1 );
 
@@ -529,11 +529,11 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 	}
 #endif	// __CLIENT
 
-	if( pItemProp->dwItemKind3 != IK3_WAND )		// 들고있는 무기가 완드가 아니면 에러.
+	if( pItemProp->dwItemKind3 != IK3_WAND )		// Error if the held weapon is not a wand.
 		return( -1 );
 
 #ifdef __CLIENT
-	// 현재 지점과 목표지점까지 막히는게 있으면 메시지 출력하고 리턴
+	// If something blocks between the current point and the destination, show a message and return
 	CWorld *pWorld = GetWorld();
 	D3DXVECTOR3 vStart = GetPos();				vStart.y += 0.5f;
 	D3DXVECTOR3 vEnd   = pTargetObj->GetPos();	vEnd.y += 0.5f;
@@ -550,26 +550,26 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 	OBJID	idTarget = ((CCtrl*)pTargetObj)->GetId();
 
 	int nError;
-	if( ( nError = m_pActMover->SendActMsg( OBJMSG_ATK_MAGIC1, idTarget ) ) == 1 )	// 완드공격 동작 시작.
+	if( ( nError = m_pActMover->SendActMsg( OBJMSG_ATK_MAGIC1, idTarget ) ) == 1 )	// Start the wand attack motion.
 	{
 		if( m_pActMover->IsFly() == FALSE )		
 		{
 			const float fAngle = GetDegree(pTargetObj->GetPos(), GetPos());
 			if( GetAngle() != fAngle )
 			{
-				SetAngle( fAngle );			// 목표쪽으로 몸을 돌림.
+				SetAngle( fAngle );			// Turn toward the target.
 #ifdef __WORLDSERVER
 				if( IsPlayer() == FALSE )
 					g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );
 #endif //__WORDSERVER
 			}
-			//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// 목표쪽으로 몸을 돌림.
+			//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// Turn toward the target.
 		}
 
-		SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower, 0, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_MAGIC : AF_MISS );		// 실행중 사용할 파라메터 등록
+		SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower, 0, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_MAGIC : AF_MISS );		// Register parameters to use during execution
 
 #ifdef __CLIENT	
-		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && nMagicPower >= 1 )	// 레벨 2이상을 쓰면 액션포인트 하나 올라감.
+		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && nMagicPower >= 1 )	// Using level 2 or higher raises the action point by one.
 		{
 			if( g_WndMng.m_pWndTaskBar->m_nActionPoint < 100 )
 			{
@@ -579,7 +579,7 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 
 		if( IsActiveMover() )
 		{
-			SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower );	// 효과 식별자 등록
+			SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower );	// Register effect identifier
 			g_DPlay.SendMagicAttack( OBJMSG_ATK_MAGIC1, ( (CCtrl*)pTargetObj )->GetId(), 0, 0, nMagicPower, m_idSfxHit );
 		}
 #endif
@@ -587,13 +587,13 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 #ifdef __WORLDSERVER
 		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && IsPlayer() == TRUE )
 		{
-			if( nMagicPower >= 1 && ((FLWSUser*)this)->m_playTaskBar.m_nActionPoint < 100 )	// 2단계충전이상 사용하면 액션포인트 올라감.
+			if( nMagicPower >= 1 && ((FLWSUser*)this)->m_playTaskBar.m_nActionPoint < 100 )	// Using stage 2 charge or higher raises the action point.
 			{
 				((FLWSUser*)this)->m_playTaskBar.m_nActionPoint++;
 			}
 		}
 
-		if( nMagicPower == 3 )		// 4단계짜리를 쓰면 마나 5포인트 감소
+		if( nMagicPower == 3 )		// Using the stage 4 one reduces MP by 5 points
 			IncManaPoint( -GetReqMp( pItemProp->dwReqMp ) );	
 
 		g_xWSUserManager->AddMagicAttack( this, OBJMSG_ATK_MAGIC1, idTarget, 0, 0, nMagicPower, idSfxHit );
@@ -610,8 +610,8 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 
 ----------------------------------------------------------------------------------------------------------*/
 //
-// 레인지어택을 하라!
-// dwItemID : 무기아이템 아이디
+// Do a range attack!
+// dwItemID : weapon item ID
 //
 int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 {
@@ -625,7 +625,7 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 #ifdef __CLIENT
 	if( IsActiveMover() )
 	{
-		// 현재 지점과 목표지점까지 막히는게 있으면 메시지 출력하고 리턴
+		// If something blocks between the current point and the destination, show a message and return
 		CWorld *pWorld = GetWorld();
 		D3DXVECTOR3 vStart = GetPos();				vStart.y += 0.5f;
 		D3DXVECTOR3 vEnd   = pTargetObj->GetPos();	vEnd.y += 0.5f;
@@ -646,7 +646,7 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 		nPower = dwItemID;
 
 	#ifdef __WORLDSERVER
-		FLItemElem* pItemElem = m_Inventory.GetEquip( PARTS_BULLET );	// 화살이 있는지 체크
+		FLItemElem* pItemElem = m_Inventory.GetEquip( PARTS_BULLET );	// Check whether there are arrows
 #ifdef __ADDWEAPON_CROSSBOW16
 		if( pItemElem == NULL || ( pItemElem->GetProp()->dwItemKind3 != IK3_ARROW && pItemElem->GetProp()->dwItemKind3 != IK3_CROSSARROW ) )
 #else // __ADDWEAPON_CROSSBOW16
@@ -658,7 +658,7 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 	else
 	{
 		if( dwItemID == NULL_ID || dwItemID == 0 )	
-			pItemProp = GetActiveHandItemProp();		// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+			pItemProp = GetActiveHandItemProp();		// In this case just the weapon in hand (or the default item)
 		else
 			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 	}
@@ -669,7 +669,7 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 		return -1;
 	}
 
-	if( pItemProp->dwWeaponType != WT_RANGE && pItemProp->dwWeaponType != WT_RANGE_BOW )		// 들고있는 무기가 RANGE가 아니면 리턴
+	if( pItemProp->dwWeaponType != WT_RANGE && pItemProp->dwWeaponType != WT_RANGE_BOW )		// Return if the held weapon is not RANGE
 	{
 		return -1;
 	}
@@ -686,38 +686,38 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 		else
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s [%d]'s dwUseMotion = NULL_ID" ), m_szName, pItemProp->dwID );
-			dwUseMotion = MTI_ATK1;		// 프로퍼티에 장거리 공격 모션이 지정되지 않았으면 기본 모션으로 한다.
+			dwUseMotion = MTI_ATK1;		// If no long-range attack motion is specified in the property, use the default motion.
 		}
 	}
 
 	OBJID	idTarget = ((CCtrl*)pTargetObj)->GetId();
 
 	int nError = -1;
-	if( ( nError = m_pActMover->SendActMsg( OBJMSG_ATK_RANGE1, idTarget, (int)dwUseMotion ) ) == 1 )	// 장거리공격.
+	if( ( nError = m_pActMover->SendActMsg( OBJMSG_ATK_RANGE1, idTarget, (int)dwUseMotion ) ) == 1 )	// Long-range attack.
 	{
 		const float fAngle = GetDegree(pTargetObj->GetPos(), GetPos());
 		if( GetAngle() != fAngle )
 		{
-			SetAngle( fAngle );			// 목표쪽으로 몸을 돌림.
+			SetAngle( fAngle );			// Turn toward the target.
 #ifdef __WORLDSERVER
 			if( IsPlayer() == FALSE )
 				g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );
 #endif //__WORDSERVER
 		}
-		SetActParam( OBJACT_RANGE_ATTACK, idTarget, dwItemID, idSfxHit, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_GENERIC : AF_MISS );	// 효과 식별자 등록
+		SetActParam( OBJACT_RANGE_ATTACK, idTarget, dwItemID, idSfxHit, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_GENERIC : AF_MISS );	// Register effect identifier
 		
 	#ifdef __WORLDSERVER
 		g_xWSUserManager->AddRangeAttack( this, OBJMSG_ATK_RANGE1, idTarget, dwItemID, 0, idSfxHit );
-		ArrowDown( 1 );		// 화살 1개 없앰
+		ArrowDown( 1 );		// Remove 1 arrow
 	#else	// __WORLDSERVER
-		if( IsActiveMover() )	// 클라에서 플레이어가 사용한거라면 서버로 정보 보냄.
+		if( IsActiveMover() )	// If the player used it on the client, send info to the server.
 			g_DPlay.SendRangeAttack( OBJMSG_ATK_RANGE1, ( (CCtrl*)pTargetObj )->GetId(), dwItemID, m_idSfxHit ); 
 	#endif	// __WORLDSERVER
 	}
 	return nError;
 }
 
-// 몬스터 특수공격
+// Monster special attack
 int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 {
 	if( IsInvalidObj(pTargetObj) )
@@ -725,9 +725,9 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 	
 	PT_ITEM_SPEC pItemProp;
 	if( dwItemID == NULL_ID || dwItemID == 0 )	
-		pItemProp = GetActiveHandItemProp();	// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+		pItemProp = GetActiveHandItemProp();	// In this case just the weapon in hand (or the default item)
 	else
-		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// 직접 아이템을 지정한 경우는 그걸로 공격함(몬스터가 주로 사용함)
+		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
 	if( pItemProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s 의 SkillProp이 NULL %d" ), m_szName, (int)dwItemID );
@@ -738,32 +738,32 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 	if( dwUseMotion == NULL_ID )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 공격%d의 dwUseMotion이 지정되지 않았다" ), m_szName, pItemProp->dwID );
-		dwUseMotion = MTI_ATK1;		// 프로퍼티에 장거리 공격 모션이 지정되지 않았으면 기본 모션으로 한다.
+		dwUseMotion = MTI_ATK1;		// If no long-range attack motion is specified in the property, use the default motion.
 	}
 	
 	OBJID	idTarget = ((CCtrl*)pTargetObj)->GetId();
 	
 	int nError;
-	if( ( nError = m_pActMover->SendActMsg( OBJMSG_SP_ATK1, idTarget, (int)dwItemID, (int)dwUseMotion ) ) == 1 )	// 장거리공격.
+	if( ( nError = m_pActMover->SendActMsg( OBJMSG_SP_ATK1, idTarget, (int)dwItemID, (int)dwUseMotion ) ) == 1 )	// Long-range attack.
 	{
 		const float fAngle = GetDegree(pTargetObj->GetPos(), GetPos());
 		if( GetAngle() != fAngle )
 		{
-			SetAngle( fAngle );			// 목표쪽으로 몸을 돌림.
+			SetAngle( fAngle );			// Turn toward the target.
 #ifdef __WORLDSERVER
 			if( IsPlayer() == FALSE )
 				g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );
 #endif //__WORDSERVER
 		}
 
-		//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// 목표쪽으로 몸을 돌림.
-		SetActParam( OBJACT_SP_ATTACK, idTarget, (int)dwItemID );	// 효과 식별자 등록
+		//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// Turn toward the target.
+		SetActParam( OBJACT_SP_ATTACK, idTarget, (int)dwItemID );	// Register effect identifier
 		
 #ifdef __WORLDSERVER
 		g_xWSUserManager->AddAttackSP( this, OBJMSG_SP_ATK1, idTarget, dwItemID, 0 );
 #else	// __WORLDSERVER
 
-	//gmpbigsun: 발동시 공격자에 대한 발동 effect
+	//gmpbigsun: effect on the attacker on activation
 	DWORD dwSfxObj = pItemProp->dwSfxObj;
 	if( NULL_ID != dwSfxObj )
 		CreateSfx( D3DDEVICE, dwSfxObj, GetPos() );
@@ -777,34 +777,34 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 
 int		CMover::DoAttackMelee( CMover *pTarget, OBJMSG dwMsg, DWORD dwItemID )
 {
-	SendActMsg( OBJMSG_STOP );		// 제자리 멈춤.
+	SendActMsg( OBJMSG_STOP );		// Stop in place.
 
 	if( IsInvalidObj(pTarget) )
 		return 0;
 	
 	PT_ITEM_SPEC pItemProp;
 	if( dwItemID == NULL_ID || dwItemID == 0 )	
-		pItemProp = GetActiveHandItemProp();	// 이런경우는 걍 손에 든 무기(혹은 기본아이템)
+		pItemProp = GetActiveHandItemProp();	// In this case just the weapon in hand (or the default item)
 	else
-		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// 직접 아이템을 지정한 경우는 그걸로 공격함(몬스터가 주로 사용함)
+		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
 	if( pItemProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s 의 SkillProp이 NULL %d" ), GetName(), (int)dwItemID );
 		return FALSE;
 	}
 
-	// 모션 시작하고.
+	// Start the motion and.
 	int nError	= SendActMsg( dwMsg, pTarget->GetId(), MAKELONG( 0, 0 ), MAKELONG( 0, 0 ) );
 	if( nError > 0 )
 	{
 		const float fAngle = GetDegree(pTarget->GetPos(), GetPos());
 		if( GetAngle() != fAngle )
 		{
-			SetAngle( fAngle );			// 목표쪽으로 몸을 돌림.
+			SetAngle( fAngle );			// Turn toward the target.
 		}
 
 		const DWORD attackFlag	= ( CheckAttackDistance( pTarget, pItemProp->dwAttackRange ) && GetAttackResult( pTarget ) ) ? AF_GENERIC : AF_MISS;
-		SetActParam( OBJACT_MELEE_ATTACK, pTarget->GetId(), (int)dwItemID, 0, attackFlag );	// OnAttackMelee에서 쓸수 있도록 파라메터 등록.
+		SetActParam( OBJACT_MELEE_ATTACK, pTarget->GetId(), (int)dwItemID, 0, attackFlag );	// Register parameters so OnAttackMelee can use them.
 #ifdef __CLIENT
 		if( IsActiveMover() )
 		{
@@ -825,12 +825,12 @@ int		CMover::DoAttackMelee( CMover *pTarget, OBJMSG dwMsg, DWORD dwItemID )
 
 
 
-// 주변에 있는 아이템중 하나를 집는다.
+// Pick up one of the items nearby.
 void	CMover::DoPickupItemAround()
 {
 #ifdef __CLIENT
-	if( m_pActMover->IsActAttack() )	return;		// 공격중 사용안됨.
-	if( IsDie() )		return;						// 죽었을땐 사용안됨.
+	if( m_pActMover->IsActAttack() )	return;		// Cannot be used while attacking.
+	if( IsDie() )		return;						// Cannot be used when dead.
 	
 	int nRange	= 4;	// 4m
 	float fDistMin = 99999.0f, fDistSq;
@@ -841,11 +841,11 @@ void	CMover::DoPickupItemAround()
 	{
 		if( pObj->GetType() == OT_ITEM )
 		{
-			vDist = pObj->GetPos() - vPos;		// this -> 아이템까지의 벡터
+			vDist = pObj->GetPos() - vPos;		// Vector from this to the item
 			fDistSq = D3DXVec3LengthSq( &vDist );
-			if( fDistSq < 4.0f * 4.0f )		// 아이템과의 거리가 x미터 이내인것을 대상으로.
+			if( fDistSq < 4.0f * 4.0f )		// Target those within x meters of the item.
 			{
-				if( fDistSq < fDistMin )	// 그중 젤 가까운놈으로 선택
+				if( fDistSq < fDistMin )	// Select the closest of them
 				{
 					fDistMin = fDistSq;
 					pMinObj = pObj;
@@ -855,7 +855,7 @@ void	CMover::DoPickupItemAround()
 	}
 	END_LINKMAP
 
-	// 아이템 집을게 있다.
+	// There is an item to pick up.
 	if( pMinObj )
 	{
 		CMD_SetUseItem( (CCtrl*)pMinObj );
@@ -864,15 +864,15 @@ void	CMover::DoPickupItemAround()
 }
 
 
-// this를 타겟으로 주변에 데미지를 준다.
+// Deal damage around, with this as the target.
 // ------------------------------------------
-// nDmgType : 데미지 타입 ex) AF_MAGICSKILL
-// pAttacker : 공격자(시전자) - 앞으로 CCtrl*로 바꿔야 한다
-// nApplyType : 적용대상. ex) OBJTYPE_PLAYER | OBJTYPE_MONSTER
-// nSkill : 사용한 스킬종류
-// fRange : 타겟을 중심으로한 데미지 범위(미터)
-// fTargetRatio : 타겟에게 적용되는 데미지 비율
-// fAroundRatio : 주변에 적용되는 데미지 비율
+// nDmgType : damage type ex) AF_MAGICSKILL
+// pAttacker : attacker (caster) - should be changed to CCtrl* later
+// nApplyType : apply target. ex) OBJTYPE_PLAYER | OBJTYPE_MONSTER
+// nSkill : skill type used
+// fRange : damage range centered on the target (meters)
+// fTargetRatio : damage ratio applied to the target
+// fAroundRatio : damage ratio applied to surroundings
 // (AF_MAGICSKILL, this, nSkill, 5.0f, 0.0, 1.0f )
 void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, int nAttackID, float fRange, float fTargetRatio, float /*fAroundRatio*/ )
 {
@@ -893,13 +893,13 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 	else
 		nRange = 32;
 	
-	if( fRange <= 0 )	// 범위가 0이거나 음수일수는 없다.
+	if( fRange <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "D:%s A:%s %d %f" ), GetName(), pAttacker->GetName(), nAttackID, fRange );
 
 	SkillProp* pProp;
 	if( nDmgType == AF_MAGICSKILL )
 	{
-		pProp = prj.GetSkillProp( nAttackID );		// UseSkill에서 사용한 스킬의 프로퍼티 꺼냄
+		pProp = prj.GetSkillProp( nAttackID );		// Get the property of the skill used in UseSkill
 		if( pProp == NULL )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 업다." ), m_szName, nAttackID );
@@ -915,7 +915,7 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 	BOOL	bDamage = FALSE;
 	BOOL	bTarget = FALSE;
 
-	if( nApplyType & OBJTYPE_PLAYER )	// 적용대상이 플레이어인가 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the apply target a player 
 	{
 		FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, GetLayer() )
 		{
@@ -925,15 +925,15 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 
 				if( bDamage )
 				{
-					vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+					vDist = pObj->GetPos() - vPos;		// Vector from this to the target
 					fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+					if( fDistSq < fRange * fRange )		// Target those within fRange meters of the target.
 					{
-						if( pObj == this && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+						if( pObj == this && fTargetRatio == 0.0f )	// If the target damage ratio is 0, do not damage oneself (the target).
 						{
 						} else
 						{
-							if( pObj != pAttacker )		// 어태커는 검색대상에서 제외.
+							if( pObj != pAttacker )		// The attacker is excluded from the search.
 							{
 								pTarget = (CMover *)pObj;
 								bTarget = ( pTarget == this );
@@ -948,29 +948,29 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 						}
 					}
 					
-					bDamage = FALSE;	// 다음 루프를 위해서 초기화.
+					bDamage = FALSE;	// Reset for the next loop.
 				} // bDamage
 			}
 		}
 		END_LINKMAP
 	}
 
-	// 적용대상이 몬스터인가.
+	// Is the apply target a monster.
 	if( nApplyType & OBJTYPE_MONSTER )
 	{
 		FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER && ((CMover *)pObj)->IsPeaceful() == FALSE )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this to the target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Target those within fRange meters of the target.
 				{
-					if( pObj == this && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+					if( pObj == this && fTargetRatio == 0.0f )	// If the target damage ratio is 0, do not damage oneself (the target).
 					{
 					} else
 					{
-						if( pObj != pAttacker )		// 공격자는 검사대상에서 제외.
+						if( pObj != pAttacker )		// The attacker is excluded from the check.
 						{
 							pTarget = (CMover *)pObj;
 							if( IsValidObj( (CObj*)pTarget ) && pTarget->IsLive() )
@@ -991,8 +991,8 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 #endif // WORLDSERVER		
 }
 
-// nIndex skill의 재사용 딜레이를 리턴한다. 
-// nIndex - skill의 index, ( m_tmReUseDelay, m_aJobSkill의 인덱스는 같은 의미 )
+// Return the reuse delay of skill nIndex. 
+// nIndex - skill index, ( m_tmReUseDelay and the m_aJobSkill index mean the same )
 DWORD CMover::GetReuseDelay( int nIndex )
 {
 	FLASSERT( nIndex >= 0 );
@@ -1003,10 +1003,10 @@ DWORD CMover::GetReuseDelay( int nIndex )
 	}
 
 	DWORD dwCur = ::timeGetTime();
-	if( dwCur > m_tmReUseDelay[nIndex] )	// 종료시각 보다 현재 시각이 크면 
-		return 0;							// 딜레이 없다.
-	else									// 아니면 
-		return m_tmReUseDelay[nIndex] - dwCur;	// 종료시각 - 현재시각 
+	if( dwCur > m_tmReUseDelay[nIndex] )	// If the current time is greater than the end time 
+		return 0;							// No delay.
+	else									// Otherwise 
+		return m_tmReUseDelay[nIndex] - dwCur;	// end time - current time 
 }
 
 
@@ -1088,16 +1088,16 @@ void CMover::ActivateEatPet( FLItemElem* pItemElem )
 			pAIPet->SetOwner( GetId() );
 			SetEatPetId( pEatPet->GetId() );
 
-			pAIPet->SetItem( this, pItemElem );		//sun: 12, 펫 각성 // 먹펫 활성화 시 각성 효과 적용
+			pAIPet->SetItem( this, pItemElem );		//sun: 12, pet awakening // apply awakening effect when eating pet is activated
 
 			if( pItemElem->IsVisPet() )
 			{
-				if( pItemElem->GetGeneralPiercingSize() <= 0 )	// 첫 소환시 비스펫이면 비스 슬롯 2개(기본) 뚫어줌
+				if( pItemElem->GetGeneralPiercingSize() <= 0 )	// On first summon, if it is a vis pet, open 2 vis slots (default)
 				{
 					UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_PETVIS_SIZE, PETVIS_DEFAULT_VIS_SLOT_SZIE );
 				}
 
-				SetVisPetItem( pItemElem->m_dwObjId );	// 해당 먹펫이 비스펫이면 비스의 능력치를 적용하고 이펙트를 지정한다.
+				SetVisPetItem( pItemElem->m_dwObjId );	// If that eating pet is a vis pet, apply the vis stats and assign the effect.
 				SetPetVisDST( pItemElem );
 				pEatPet->m_dwMoverSfxId = pItemElem->GetVisPetSfxId();
 				static_cast<FLWSUser*>(this)->AddActivateVisPet( pItemElem->m_dwObjId, GetEatPetId() );
@@ -1111,8 +1111,8 @@ void CMover::InactivateEatPet( void )
 	CMover* pEatPet		= prj.GetMover( GetEatPetId() );
 	if( IsValidObj( pEatPet ) )
 	{
-//sun: 12, 펫 각성
-		// 먹펫 소환 종료 시 각성 효과 제거
+//sun: 12, pet awakening
+		// Remove awakening effect when eating pet summon ends
 		CAIPet *pAIPet	= static_cast<CAIPet*>( pEatPet->m_pAIInterface );
 		if( pAIPet )
 		{
@@ -1231,7 +1231,7 @@ void CMover::ProcessVisPet()
 		if( pItemElem->GetGeneralPiercingItemID( nth ) != 0 && time_null() >= pItemElem->GetVisPetPiercingItemKeepTime( nth ) )
 		{
 			/************************************************************************/
-			/* dwSkillTime 이 999999999 이면 영구. 시간 출력 하지 않는다.           */
+			/* dwSkillTime of 999999999 means permanent. Do not display time.           */
 			/************************************************************************/
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemElem->GetGeneralPiercingItemID( nth ) );
 			if( pItemProp ) {
@@ -1365,7 +1365,7 @@ BOOL CMover::SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE>
 //			return SUCCSESS_NEEDVIS;
 //		
 //		std::vector<BYTE> vecValidTable = GetValidVisTable( pItemElemVisPet );
-//		for( size_t i=0; i<pItemElemVisPet->GetGeneralPiercingSize(); i++ )	// 필요 비스가 충족되지 않은 경우는 능력치가 적용되지 않았으므로 능력치를 빼면 안된다.
+//		for( size_t i=0; i<pItemElemVisPet->GetGeneralPiercingSize(); i++ )	// If the required vis is not satisfied, stats were not applied, so the stats must not be subtracted.
 //		{
 //			DWORD dwVis = pItemElemVisPet->GetGeneralPiercingItemID( i );
 //			if( dwNeeds[0] == dwVis && vecValidTable.at( i ) == SUCCSESS_NEEDVIS && time_null() < pItemElemVisPet->GetVisPetPiercingItemKeepTime( i ) )	dwNeeds[0] = NULL_ID;
@@ -1388,25 +1388,25 @@ BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPr
 {
 	if( pItemPropVis )
 	{
-		// 특정 비즈 아이템을 사용하기 위해 선행 그룹 정보를 얻는다.
+		// Get the prerequisite group info to use a specific vis item.
 		PT_VIS_CHECK_LIST pNeeds = NULL;
 		pNeeds = g_xSpecManager->GetVisCheckList( pItemPropVis->dwID );
 		if( NULL == pNeeds )
 		{
-			// 리스트에 없는 비즈 아이템. 선행 조건이 없는 아이템으로 판정
+			// Vis item not in the list. Judged as an item with no prerequisite
 			return SUCCSESS_NEEDVIS;
 		}
 
-		// 펫의 인벤토리 사이즈만큼 for문을 돌린다.
+		// Loop for the size of the pet inventory.
 		bool bCheck[MAX_VIS_CONDITION_COUNT] = { 0, };
 		for ( size_t iCnt = 0 ; iCnt < pItemElemVisPet->GetGeneralPiercingSize() ; ++iCnt )
 		{
-			// 펫에 있는 비즈 아이템 ID를 얻는다. ( 순서대로 )
+			// Get the vis item ID in the pet. ( in order )
 			DWORD dwPiercingItemID = pItemElemVisPet->GetGeneralPiercingItemID( iCnt );
 			if( NULL == dwPiercingItemID )
 				continue;
 
-			// 아이템 SPEC 확인
+			// Check item SPEC
 			PT_ITEM_SPEC pSpec = g_xSpecManager->GetSpecItem( dwPiercingItemID );
 			if( NULL == pSpec )
 			{
@@ -1414,13 +1414,13 @@ BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPr
 				return FAILED_BOTH_NEEDVIS;
 			}
 
-			// 펫에 장착되어 있는 비즈 아이템의 그룹 정보를 얻어온다.
+			// Get the group info of the vis item equipped on the pet.
 			DWORD dwGroupID = g_xSpecManager->GetVisGroupID( dwPiercingItemID );
 			if( NULL_ID == dwGroupID )
 				continue;
 
-			// 펫에 장착되어 있는 비즈 아이템의 그룹 정보와 사용하기 위한
-			// 비즈의 선행 조건이 맞는지 확인하자
+			// The group info of the vis item equipped on the pet and the one to use
+			// Check whether the vis prerequisite is met
 			if( pNeeds->dwGroupID[0] == dwGroupID || NULL_ID == pNeeds->dwGroupID[0] )
 				bCheck[0] = true;
 
@@ -1428,7 +1428,7 @@ BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPr
 				bCheck[1] = true;	
 		}
 
-		// 결과에 따른 리턴값 결정
+		// Decide the return value based on the result
 		if( true == bCheck[0] && true == bCheck[1] )
 			return SUCCSESS_NEEDVIS;
 		if( false == bCheck[0] && true == bCheck[1] )

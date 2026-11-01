@@ -20,8 +20,8 @@ extern	HANDLE		s_hHandle;
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
 // global
-std::string		g_strWebCertURL_NotGPotato;	//	일본 웹 인증 관련
-std::string		g_strWebCertURL_GPotato;	//	일본 웹 인증 관련
+std::string		g_strWebCertURL_NotGPotato;	//	Japan web authentication related
+std::string		g_strWebCertURL_GPotato;	//	Japan web authentication related
 /////////////////////////////////////////////////////////////////////////////////////////////////
 
 

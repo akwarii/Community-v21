@@ -57,7 +57,7 @@ void CDbController::CloseDbHandler( void )
 BOOL CDbController::PostRequest( int nQuery, BYTE* lpBuf, u_long nBufSize, ULONG_PTR dwCompletionKey )
 {
 	LPDB_OVERLAPPED_PLUS pov	= new DB_OVERLAPPED_PLUS;
-//	mulcom	BEGIN100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	if( lpBuf != NULL )
 	{
 		if( nBufSize < 0 || nBufSize > (1024*1024) )
@@ -75,7 +75,7 @@ BOOL CDbController::PostRequest( int nQuery, BYTE* lpBuf, u_long nBufSize, ULONG
 			pov->uBufSize	= nBufSize;
 		}
 	}
-	//	mulcom	END100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+	//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 
 	pov->nQueryMode		= nQuery;
 	return ::PostQueuedCompletionStatus( m_hIocp, 1, dwCompletionKey, &pov->Overlapped );
@@ -149,9 +149,9 @@ void CDbController::DbHandler( void )
 		
 		Handler( pov, dwCompletionKey );
 
-		//	mulcom	BEGIN100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+		//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		SAFE_DELETE_ARRAY( pov->lpBuf );
-		//	mulcom	END100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+		//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		SAFE_DELETE( pov );
 	}
 }
@@ -300,7 +300,7 @@ CDbControllerTimer* CDbControllerTimer::GetInstance( void )
 // 			bOk		= pQuery->Exec( szQuery );
 // 		if( bOk )
 // 		{
-// 			if( pQuery->Fetch() == TRUE && pQuery->GetInt( "fError" ) == 0 )		//성공
+// 			if( pQuery->Fetch() == TRUE && pQuery->GetInt( "fError" ) == 0 )		//success
 // 			{
 // 				CPost* pPost		= CPost::GetInstance();
 // 				pPost->m_csPost.Enter();

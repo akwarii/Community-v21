@@ -67,7 +67,7 @@ void FLLevelDropItem_Mng::Load()
 
 void FLLevelDropItem_Mng::load_DropLevelSpec()
 {
-	//아이템이 로드된 후
+	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevel.csv" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
@@ -126,7 +126,7 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		const int nItemCountMax	= kScript.GetNumber( TRUE );
 		const int nQuestID		= kScript.GetNumber( TRUE );
 
-		//if( line == 1 )				//제목 스킵
+		//if( line == 1 )\t\t\t\t//Skip title
 		//	continue;
 
 		//2. insert
@@ -224,7 +224,7 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		}
 	}
 
-	//검증
+	//Validation
 	for( DropSetMngMap::const_iterator it = m_mapDropSetMng.begin(); it != m_mapDropSetMng.end(); ++it )
 	{
 		const FLLevelDropSet_Mng & kDropSetMng	= it->second;
@@ -247,7 +247,7 @@ void FLLevelDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kAttacker )
 		return;
 
 
-	const int nDayOfWeek		= CTime::GetCurrentTime().GetDayOfWeek() - 1 ;		//GetDayOfWeek는 1~7 일~토
+	const int nDayOfWeek		= CTime::GetCurrentTime().GetDayOfWeek() - 1 ;		//GetDayOfWeek is 1~7 Sun~Sat
 
 	for( DropSetMngMap::iterator it	= m_mapDropSetMng.begin(); it != m_mapDropSetMng.end(); ++it )
 	{
@@ -276,7 +276,7 @@ void FLLevelDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kAttacker )
 
 void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 {
-	//아이템이 로드된 후
+	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevelSetLang.csv" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };

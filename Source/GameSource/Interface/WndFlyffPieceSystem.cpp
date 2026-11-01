@@ -3,7 +3,7 @@
 
 #include "WndFlyffPieceSystem.h"
 
-// 18차 때문에 어쩔 수 없이 포함 시킨다.
+// Included out of necessity because of the 18th update.
 #include "../Neuz/DPClient.h"
 #include "../CommonDefine/Packet/FLPacketFlyffPieceEvent.h"
 extern CDPClient		g_DPlay;
@@ -27,7 +27,7 @@ namespace WndFlyffPieceSystem
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndFlyffPieceSystem::CWndFlyffPieceSystem()
 :	m_pExchangeItemKindList( NULL )
@@ -57,7 +57,7 @@ CWndFlyffPieceSystem::CWndFlyffPieceSystem()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndFlyffPieceSystem::~CWndFlyffPieceSystem()
 {
@@ -69,8 +69,8 @@ CWndFlyffPieceSystem::~CWndFlyffPieceSystem()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -83,8 +83,8 @@ BOOL CWndFlyffPieceSystem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::OnInitialUpdate() 
@@ -138,9 +138,9 @@ void CWndFlyffPieceSystem::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 종류 트리 만들기
+// Build the item type tree
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 {
@@ -151,7 +151,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 	if( FALSE == ParsingScript( _T("propFlyffpiece.inc") ) )
 		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[프리프 조각 시스템] 스크립트 읽기 실패.") );
 
-	// 부모가 없는 상위루트만 걸러내자
+	// Filter out only the top roots that have no parent
 	mapTreeDataContainer mapCopyTreeData = m_mapTreeData;	
 
 	for( mapTreeDataIter iter = mapCopyTreeData.begin(); iter != mapCopyTreeData.end();  /*none*/ )
@@ -159,7 +159,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 		TREEDATA* pData = iter->second;
 		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[프리프 조각 시스템] 트리 데이터 포인터가 유효하지 않습니다.") );
 
-		if( NULL_ID == pData->_dwParentKey ) //상위루트
+		if( NULL_ID == pData->_dwParentKey ) //Top root
 		{
 			m_pExchangeItemKindList->InsertItem( NULL, pData->_strTitle, pData->_dwKey );
 			mapCopyTreeData.erase( iter++ );
@@ -169,7 +169,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 		++iter;
 	}
 
-	// 차일드 등록
+	// Register child
 	BOOL bRecursive = TRUE;
 	while( bRecursive )
 	{
@@ -179,13 +179,13 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 			TREEDATA* pData = iter->second;
 			FLERROR_ASSERT_LOG_DO( pData, continue, _T("[프리프 조각 시스템] 트리 데이터 포인터가 유효하지 않습니다.") );
 
-			if( NULL_ID == pData->_dwParentKey ) //루트는 이미 제거되어있어야 한다.
+			if( NULL_ID == pData->_dwParentKey ) //The root must already have been removed.
 			{
 				FLASSERT( 0 );
 				continue;
 			}
 
-			LPTREEELEM pElem = m_pExchangeItemKindList->FindTreeElem( pData->_dwParentKey );	//부모를 찾아서 삽입
+			LPTREEELEM pElem = m_pExchangeItemKindList->FindTreeElem( pData->_dwParentKey );	//Find the parent and insert
 			if( pElem )
 			{
 				m_pExchangeItemKindList->InsertItem( pElem, pData->_strTitle, pData->_dwKey );
@@ -198,7 +198,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 
 		++nSafeWhile;
 
-		if( nSafeWhile > 10 || mapCopyTreeData.empty() )		// 10회이상 순환하거나 다 했으면 종료
+		if( nSafeWhile > 10 || mapCopyTreeData.empty() )		// Finish when it has looped 10+ times or is done
 			bRecursive = FALSE;
 	}
 
@@ -208,9 +208,9 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 
 
 //---------------------------------------------------------------------------------------------
-// 스크립트 파일 분석
+// Parse script file
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 {
@@ -311,9 +311,9 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 
 
 //---------------------------------------------------------------------------------------------
-// 처리
+// Processing
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process()
 {
@@ -322,9 +322,9 @@ BOOL CWndFlyffPieceSystem::Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 메시지 박스에 출력 할 문자열을 얻어온다.
+// Get the string to output in the message box.
 // param	: void
-// return	: 출력 메시지
+// return	: output message
 //---------------------------------------------------------------------------------------------
 CString CWndFlyffPieceSystem::GetExchangeItemMessageBoxText()
 {
@@ -357,8 +357,8 @@ CString CWndFlyffPieceSystem::GetExchangeItemMessageBoxText()
 }
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 교환 버튼 )
-// param	: 윈도우 아이디
+// Event handling when a command arrives ( Exchange button )
+// param	: window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_ExchangeButtonClicked( UINT nID )
@@ -388,8 +388,8 @@ BOOL CWndFlyffPieceSystem::Process_ExchangeButtonClicked( UINT nID )
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 취소 버튼 )
-// param	: 윈도우 아이디
+// Event handling when a command arrives ( Cancel button )
+// param	: window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_CancelButtonClicked( UINT nID )
@@ -405,8 +405,8 @@ BOOL CWndFlyffPieceSystem::Process_CancelButtonClicked( UINT nID )
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 메시지 박스 버튼 )
-// param	: 윈도우 아이디, 윈도우 포인터
+// Event handling when a command arrives ( message box button )
+// param	: window ID, window pointer
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_MessageBoxButtonClicked( UINT nID, CWndBase* pWndBase )
@@ -430,8 +430,8 @@ BOOL CWndFlyffPieceSystem::Process_MessageBoxButtonClicked( UINT nID, CWndBase* 
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 아이템 버튼 )
-// param	: 윈도우 아이디
+// Event handling when a command arrives ( Item button )
+// param	: window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_ItemButtonClicked( UINT nID )
@@ -469,8 +469,8 @@ BOOL CWndFlyffPieceSystem::Process_ItemButtonClicked( UINT nID )
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 레벨 버튼 )
-// param	: 윈도우 아이디
+// Event handling when a command arrives ( Level button )
+// param	: window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_LevelButtonClicked( UINT nID )
@@ -507,8 +507,8 @@ BOOL CWndFlyffPieceSystem::Process_LevelButtonClicked( UINT nID )
 }
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리 ( 필요 쿠폰 개수 버튼 )
-// param	: 윈도우 아이디
+// Event handling when a command arrives ( Required coupon count button )
+// param	: window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Process_NeedCouponCountButtonClicked( UINT nID )
@@ -545,8 +545,8 @@ BOOL CWndFlyffPieceSystem::Process_NeedCouponCountButtonClicked( UINT nID )
 }
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Event handling when a command arrives
+// param	: window ID, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -565,8 +565,8 @@ BOOL CWndFlyffPieceSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndB
  
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passing from the child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
@@ -600,9 +600,9 @@ BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 목록들 패킷 전송하기
-// param	: 트리 아이템 키 값
-// return	: 성공 / 실패
+// Send the item list packet
+// param	: tree item key value
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 {
@@ -612,12 +612,12 @@ bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 		TREEDATA* pData = Iter->second;
 		FLERROR_ASSERT_LOG_RETURN( pData, false, _T("[프리프 조각 시스템] 트리 데이터가 유효하지 않습니다.") );
 		
-		if( 0 != pData->_dwType[0] )		// 대 분류( Type1 )를 클릭했다.
+		if( 0 != pData->_dwType[0] )		// A major category( Type1 ) was clicked.
 		{
 			m_bClickedExchangeItemKind_Type1 = true;	
 			return true;
 		}
-		else								// 소 분류( Type2 )를 클릭했다.
+		else								// A minor category( Type2 ) was clicked.
 			m_bClickedExchangeItemKind_Type1 = false;	
 
 		if( false == m_bSendItemListPacket )
@@ -643,8 +643,8 @@ bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 설정하기
-// param	: 아이템 리스트
+// Set the item list
+// param	: item list
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::SetListData( const vecExchangeItem vecItemData )
@@ -668,8 +668,8 @@ void CWndFlyffPieceSystem::SetListData( const vecExchangeItem vecItemData )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 생성하기
-// param	: 아이템 리스트
+// Create the item list
+// param	: item list
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::CreateExchangeItemList()
@@ -688,8 +688,8 @@ bool CWndFlyffPieceSystem::CreateExchangeItemList()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::OnDraw( C2DRender* p2DRender )
@@ -717,8 +717,8 @@ void CWndFlyffPieceSystem::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 도움말 이미지 그리기
-// param	: 렌더러
+// Draw help image
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawGuideImage( C2DRender* p2DRender )
@@ -736,11 +736,11 @@ void CWndFlyffPieceSystem::DrawGuideImage( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 도움말 글씨 그리기
-// param	: 렌더러
+// Draw help text
+// param	: renderer
 // return	: void
-// 추가설명	: 글씨를 한줄로 하면 Parsing 하여 문자의 길이를 알아낼 수 없기에 기획팀과
-//			: 상의하여 여러개의 문자열을 출력하기로 하였습니다.
+// Extra note	: If the text is on one line, parsing cannot determine the character length, so after consulting the planning team
+//			: we decided to output multiple strings.
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawGuideText( C2DRender* p2DRender )
 {
@@ -781,8 +781,8 @@ void CWndFlyffPieceSystem::DrawGuideText( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 로딩 이미지 그리기
-// param	: 렌더러
+// Draw loading image
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawLoadingImage( C2DRender* p2DRender )
@@ -800,8 +800,8 @@ void CWndFlyffPieceSystem::DrawLoadingImage( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 로딩 글씨 그리기
-// param	: 렌더러
+// Draw loading text
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawLoadingText( C2DRender* p2DRender )
@@ -830,10 +830,10 @@ void CWndFlyffPieceSystem::DrawLoadingText( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 뷰 포트 설정
-// param	: 렌더러
+// Set viewport
+// param	: renderer
 // return	: void
-// 추가설명	: 리스트 박스 안에만 그림을 아이템을 그리기 위해서 뷰 포트와 클리핑 영역을 새로 설정한다.
+// Extra note	: To draw items only inside the list box, the viewport and clipping region are set anew.
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::SetViewPort( C2DRender* p2DRender )
 {
@@ -851,8 +851,8 @@ void CWndFlyffPieceSystem::SetViewPort( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기
-// param	: 렌더러
+// Draw item
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem( C2DRender* p2DRender )
@@ -901,8 +901,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 그리기
-// param	: 렌더러
+// Draw tooltip
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawTooltip()
@@ -950,11 +950,11 @@ void CWndFlyffPieceSystem::DrawTooltip()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트가 비어 있다는 글씨 그리기
-// param	: 렌더러
+// Draw text saying the item list is empty
+// param	: renderer
 // return	: void
-// 추가설명	: 글씨를 한줄로 하면 Parsing 하여 문자의 길이를 알아낼 수 없기에 기획팀과
-//			: 상의하여 여러개의 문자열을 출력하기로 하였습니다.
+// Extra note	: If the text is on one line, parsing cannot determine the character length, so after consulting the planning team
+//			: we decided to output multiple strings.
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawItemListEmptyText( C2DRender* p2DRender )
 {
@@ -985,8 +985,8 @@ void CWndFlyffPieceSystem::DrawItemListEmptyText( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (아이콘)
-// param	: 렌더러
+// Draw item (icon)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_Icon( C2DRender* p2DRender, const PT_ITEM_SPEC pProp, CPoint ptItem, const CRect rtItem )
@@ -1007,8 +1007,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_Icon( C2DRender* p2DRender, const PT
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (이름)
-// param	: 렌더러
+// Draw item (name)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_Name( C2DRender* p2DRender, const PT_ITEM_SPEC pProp, CPoint ptItem, const CRect rtItem )
@@ -1063,8 +1063,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_Name( C2DRender* p2DRender, const PT
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (레벨)
-// param	: 렌더러
+// Draw item (level)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_Level( C2DRender* p2DRender, const PT_ITEM_SPEC pProp, CPoint ptItem, const CRect rtItem )
@@ -1086,8 +1086,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_Level( C2DRender* p2DRender, const P
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (쿠폰)
-// param	: 렌더러
+// Draw item (coupon)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_CouponIcon( C2DRender* p2DRender, const PT_ITEM_SPEC pProp, CPoint ptItem, const CRect rtItem )
@@ -1113,8 +1113,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_CouponIcon( C2DRender* p2DRender, co
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (쿠폰 필요개수)
-// param	: 렌더러
+// Draw item (required coupon count)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_CouponCount( C2DRender* p2DRender, const UINT& nCount, CPoint ptItem, const CRect rtItem )
@@ -1144,8 +1144,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_CouponCount( C2DRender* p2DRender, c
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (선택)
-// param	: 렌더러
+// Draw item (selection)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_SelectBox( C2DRender* p2DRender, DWORD dwExchangeItemDataIndex, CPoint ptItem, const CRect rtItem )
@@ -1169,7 +1169,7 @@ void CWndFlyffPieceSystem::DrawExchangeItem_SelectBox( C2DRender* p2DRender, DWO
 	DWORD dwRectColor( pFLColorWndFlyffPieceSystem->m_stListBoxSelectRect.GetColor() );
 	DWORD dwFillRectColor( pFLColorWndFlyffPieceSystem->m_stListBoxSelectFillRect.GetColor() );
 
-	CRect rtRound( ptItem.x - WndListBox::TEXTOUT_OFFSET, ptItem.y, ptItem.x - WndListBox::TEXTOUT_OFFSET + rtItem.Width(), ptItem.y + rtItem.Height() + 1 );	// 왜 1픽셀이모질르지 ㅡㅡ;;
+	CRect rtRound( ptItem.x - WndListBox::TEXTOUT_OFFSET, ptItem.y, ptItem.x - WndListBox::TEXTOUT_OFFSET + rtItem.Width(), ptItem.y + rtItem.Height() + 1 );	// Why is it 1 pixel off, ugh
 	rtRound.DeflateRect( 2, 2 );
 
 	p2DRender->RenderRect( rtRound, dwRectColor );
@@ -1180,8 +1180,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_SelectBox( C2DRender* p2DRender, DWO
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (가로 줄)
-// param	: 렌더러
+// Draw item (horizontal line)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_WidthLine( C2DRender* p2DRender, const UINT& nCount, const CRect& rtItem )
@@ -1199,8 +1199,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_WidthLine( C2DRender* p2DRender, con
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 그리기 (세로 줄)
-// param	: 렌더러
+// Draw item (vertical line)
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::DrawExchangeItem_HeightLine( C2DRender* p2DRender )
@@ -1228,8 +1228,8 @@ void CWndFlyffPieceSystem::DrawExchangeItem_HeightLine( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 교환 팻킷 전송하기
-// param	: 아이템 리스트 중 인덱스
+// Send the item exchange packet
+// param	: index in the item list
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFlyffPieceSystem::SendExchangeItemPacket( const DWORD dwItemIndex )
@@ -1248,8 +1248,8 @@ void CWndFlyffPieceSystem::SendExchangeItemPacket( const DWORD dwItemIndex )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 이름 (오름 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : name (ascending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByName_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )
@@ -1271,8 +1271,8 @@ bool CWndFlyffPieceSystem::SortItemListByName_Ascending( const T_EXCHANGE_ITEM_D
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 이름 (내림 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : name (descending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByName_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )
@@ -1294,8 +1294,8 @@ bool CWndFlyffPieceSystem::SortItemListByName_Descending( const T_EXCHANGE_ITEM_
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 필요 레벨 (오름 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : required level (ascending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByLevel_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )
@@ -1314,8 +1314,8 @@ bool CWndFlyffPieceSystem::SortItemListByLevel_Ascending( const T_EXCHANGE_ITEM_
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 필요 레벨 (내림 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : required level (descending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByLevel_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )
@@ -1335,8 +1335,8 @@ bool CWndFlyffPieceSystem::SortItemListByLevel_Descending( const T_EXCHANGE_ITEM
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 필요 쿠폰 개수 (오름 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : required coupon count (ascending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByNeedCouponCount_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )
@@ -1349,8 +1349,8 @@ bool CWndFlyffPieceSystem::SortItemListByNeedCouponCount_Ascending( const T_EXCH
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 리스트 정렬 : 필요 쿠폰 개수 (내림 차순)
-// param	: 비교 아이템 정보 왼쪽, 오른쪽
+// Sort item list : required coupon count (descending)
+// param	: left and right item info to compare
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::SortItemListByNeedCouponCount_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight )

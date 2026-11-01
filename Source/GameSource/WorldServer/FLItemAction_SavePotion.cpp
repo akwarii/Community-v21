@@ -22,10 +22,10 @@ bool FLItemAction_SavePotionStorage::Use( FLWSUser & kUser, FLItemElem & io_kUse
 		return false;
 	}
 
-	// 봉인 되어 있는지 본다.
+	// Check whether it is sealed.
 	if( io_kUseItem.IsFlag( FLItemElem::is_using ) == FALSE || io_kUseItem.m_dwKeepTime == 0 )
 	{
-		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT06 );		//봉인 되어 있는 아이템 입니다.
+		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT06 );		//This item is sealed.
 		return false;
 	}
 
@@ -33,9 +33,9 @@ bool FLItemAction_SavePotionStorage::Use( FLWSUser & kUser, FLItemElem & io_kUse
 	if( nRecoverPoint <= 0 )
 	{
 		if( io_kUseItem.m_nHitPoint == 0 ) 
-			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT01 );		// 저장된 체력이 부족해 치료할 수 없습니다.
+			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT01 );		// Cannot heal because the stored HP is insufficient.
 		else 
-			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT10 );		// 이미 모든 HP가 채워져 있습니다.
+			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT10 );		// All HP is already full.
 		return false;
 	}
 
@@ -77,11 +77,11 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 
 	if( pSrcSpec->bCanSavePotion == FALSE )
 	{
-		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT08 );			//합칠수 없는 물약 입니다.
+		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT08 );			//This potion cannot be combined.
 		return false;
 	}
 
-	//1. 적용 가능한 아이템인가?
+	//1. Is it an applicable item?
 	if( pDestSpec->dwItemKind1 != IK1_ACTIVE || pDestSpec->dwItemKind2 != IK2_ELLDINPOTION || pDestSpec->dwItemKind3 != IK3_SAVEPOTION || pDestSpec->dwDestParam[0] != pSrcSpec->dwDestParam[0] )
 	{
 		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT08 );
@@ -90,17 +90,17 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 
 	if( io_kDestItem.IsFlag( FLItemElem::is_using ) == FALSE || io_kDestItem.m_dwKeepTime == 0 )
 	{
-		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT06 );		//봉인 되어있는 아이템 입니다
+		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT06 );		//This item is sealed
 		return false;
 	}
 	
 	if( pDestSpec->nAdjParamVal[0] <= io_kDestItem.m_nHitPoint )
 	{
-		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT04, "%d %d", io_kDestItem.m_nHitPoint, pDestSpec->nAdjParamVal[0] );       //이미 항아리가 꽉 차있습니다.
+		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT04, "%d %d", io_kDestItem.m_nHitPoint, pDestSpec->nAdjParamVal[0] );       //The jar is already full.
 		return false;
 	}
 
-	// 2.적용
+	// 2. Apply
 	int nOneFillPoint			= 0;
 	if( pSrcSpec->dwItemKind1 == IK1_GENERAL && pSrcSpec->dwItemKind2 == IK2_FOOD )
 	{
@@ -123,7 +123,7 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 	const int nSpacePoint			= max( 0, pDestSpec->nAdjParamVal[0] - io_kDestItem.m_nHitPoint );
 	const size_t uConsumeCountMax	= ( nSpacePoint / nOneFillPoint ) + ( ( nSpacePoint % nOneFillPoint ) ? 1 : 0 );
 
-	// HP 증가
+	// Increase HP
 	const int nConsumeCount		= min( static_cast< size_t >( io_kUseItem.m_nItemNum ), uConsumeCountMax );
 	const int nChargeHP			= io_kDestItem.m_nHitPoint + ( nOneFillPoint * nConsumeCount );
 
@@ -132,7 +132,7 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 
 	kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT03, "%d %d", nFillHP, pDestSpec->nAdjParamVal[0] );
 
-	// 삭제/ 로그		//일반화 시키고 싶음
+	// Delete / log\t\t//Want to generalize
 //	if( pSrcSpec->bPermanence != TRUE )
 	{
 		g_DPSrvr.PutItemLog( &kUser, "*", "charge potion", &io_kUseItem, nConsumeCount );
@@ -161,20 +161,20 @@ bool FLItemAction_SavePotionKey::Apply( FLWSUser & kUser, FLItemElem & io_kUseIt
 		return false;
 	}
 
-	//1. 적용 가능한 아이템인가?
+	//1. Is it an applicable item?
 	if( pDestSpec->dwItemKind1 != IK1_ACTIVE || pDestSpec->dwItemKind2 != IK2_ELLDINPOTION || pDestSpec->dwItemKind3 != IK3_SAVEPOTION || pDestSpec->dwDestParam[0] != pSrcSpec->dwDestParam[0] )
 		return false;
 
-	// 해당 아이템을 봉인 해제한다.
+	// Unseal that item.
 	if( FLItemUsing::UnbindPeriodLock( kUser, io_kDestItem ) == false )
 	{
-		//kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );	//이미 해제 되어 있거나 해제 할수 없는 아이템 입니다.
+		//kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );\t//This item is already unsealed or cannot be unsealed.
 		return false;
 	}
 
 	kUser.UpdateItem( (BYTE)( io_kDestItem.m_dwObjId ), UI_HP, 0 );
 
-	// 삭제/ 로그		//일반화 시키고 싶음
+	// Delete / log\t\t//Want to generalize
 	if( pSrcSpec->bPermanence != TRUE )
 	{
 		const size_t uUseCount = 1;

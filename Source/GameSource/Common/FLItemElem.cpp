@@ -22,7 +22,7 @@ FLItemElem::FLItemElem( const FLItemElem & r )
 
 FLItemElem::~FLItemElem()
 {
-	SAFE_DELETE( m_pPet );		//sun: 9, 9-10차 펫
+	SAFE_DELETE( m_pPet );		//sun: 9, 9-10th update Pet
 }
 
 void	FLItemElem::constructor()
@@ -49,7 +49,7 @@ void	FLItemElem::constructor()
 	m_bCharged	= FALSE;
 	m_dwKeepTime	= 0;
 
-	m_pPet	= NULL;	//sun: 9, 9-10차 펫
+	m_pPet	= NULL;	//sun: 9, 9-10th update Pet
 
 	m_bTranformVisPet = FALSE;
 
@@ -73,9 +73,9 @@ void	FLItemElem::Serialize( CAr & ar ) const
 	ar << m_nRepair;
 	ar << m_byFlag;
 	ar << m_nAbilityOption;
-	ar << m_idGuild;				// 길드번호도 저장.
-	ar << m_byItemResist;			// 어느 속성 인가?
-	ar << m_nResistAbilityOption ;	// 속성 추가 능력치 가변 옵션
+	ar << m_idGuild;				// Also stores the guild number.
+	ar << m_byItemResist;			// Which element is it?
+	ar << m_nResistAbilityOption ;	// Element additional stat variable option
 	ar << m_nResistSMItemId;
 	ar << m_bCharged;
 
@@ -85,7 +85,7 @@ void	FLItemElem::Serialize( CAr & ar ) const
 		time_t t	= m_dwKeepTime - time_null();
 		ar << t;
 	}
-	//sun: 9, 9-10차 펫
+	//sun: 9, 9-10th update Pet
 	if( m_pPet )
 	{
 		ar << (BYTE)0x01;
@@ -136,7 +136,7 @@ void	FLItemElem::Deserialize( CAr & ar )
 		m_dwKeepTime	= time_null() + t;
 #endif	// __CLIENT
 	}
-	//sun: 9, 9-10차 펫
+	//sun: 9, 9-10th update Pet
 	SAFE_DELETE( m_pPet );
 	BYTE bPet;
 	ar >> bPet;
@@ -172,11 +172,11 @@ void	FLItemElem::Empty( void )
 	constructor();
 }
 
-// 돈의 양을 얻는다. 
+// Gets the amount of money.
 int	FLItemElem::GetGold()
 {
 	FLASSERT( GetProp()->dwItemKind1 == IK1_GOLD );
-	return m_nHitPoint;		// int형으로 돈을 버리게 하기 위해서 이 변수를 사용 
+	return m_nHitPoint;		// This variable is used to discard money as an int
 }
 
 void FLItemElem::UseItem()
@@ -207,7 +207,7 @@ FLItemElem& FLItemElem::operator =( const FLItemElem & ie )
 	m_dwKeepTime			= ie.m_dwKeepTime;
 	m_bCharged				= ie.m_bCharged;
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th update Pet
 	SAFE_DELETE( m_pPet );
 	if( ie.m_pPet )
 	{
@@ -231,7 +231,7 @@ FLItemElem& FLItemElem::operator =( const FLItemElem & ie )
 	return *this;
 }
 
-// 유료아이템인가?
+// Is it a paid item?
 BOOL FLItemElem::IsCharged()
 {
 	if( m_bCharged == 1 || m_nResistSMItemId != 0 )
@@ -414,7 +414,7 @@ BOOL	FLItemElem::IsTransformVisPet()
 	return FALSE;
 }
 
-// 주사위로 제련 가능한 아이템 종류
+// Item kinds that can be refined with dice
 BOOL FLItemElem::IsDiceRefineryAble( PT_ITEM_SPEC pProp )
 {
 	if( !pProp )
@@ -434,7 +434,7 @@ BOOL FLItemElem::IsDiceRefineryAble( PT_ITEM_SPEC pProp )
 	return FALSE;
 }
 
-// 카드로 제련 가능한 아이템 종류
+// Item kinds that can be refined with cards
 BOOL FLItemElem::IsEleRefineryAble( PT_ITEM_SPEC pProp )
 {
 	if( !pProp )
@@ -572,7 +572,7 @@ BOOL FLItemElem::IsLogable( void )
 
 
 //////////////////////////////////////////////////////////////////////////
-// mirchang_100820 기간제 아이템 설정..
+// mirchang_100820 Time-limited item setup..
 BOOL FLItemElem::IsPeriod()
 {
 	PT_ITEM_SPEC pProperty = GetProp();
@@ -655,9 +655,9 @@ int	FLItemElem::GetMinLimitLevel( void )
 	return nMinLimitLevel;
 }
 
-//sun: 12, 무기 피어싱
-// bSize는 피어싱 사이즈를 늘릴 수 있는지 검사할 때 TRUE값을 setting 한다.
-// bSize를 TRUE로 할 경우 dwTagetItemKind3는 NULL_ID로 한다.
+//sun: 12, Weapon piercing
+// bSize is set to TRUE when checking whether the piercing size can be increased.
+// When bSize is TRUE, dwTagetItemKind3 is set to NULL_ID.
 BOOL FLItemElem::IsPierceAble( DWORD dwTargetItemKind3, BOOL bSize )
 {
 	if( GetProp() == NULL )
@@ -666,7 +666,7 @@ BOOL FLItemElem::IsPierceAble( DWORD dwTargetItemKind3, BOOL bSize )
 	}
 
 	size_t nPiercedSize = GetGeneralPiercingSize();
-	if( bSize ) // 피어싱 사이즈를 늘리는 경우
+	if( bSize ) // When increasing the piercing size
 		nPiercedSize++;
 	
 	if( GetProp()->dwItemKind3 == IK3_SUIT )
@@ -791,7 +791,7 @@ bool		FLItemElem::SelectRandomOption( BYTE bySelectFlag )
 	return	bRetValue;
 }
 
-//	mulcom	END100405	각성 보호의 두루마리
+//\tmulcom\tEND100405\tAwakening Protection Scroll
 
 //////////////////////////////////////////////////////////////////////////
 void	FLItemElem::InitializeLooksChangeItemID()
@@ -1293,16 +1293,16 @@ void	FLItemElem::RandomOptionDataConverting( __int64 n64RandomOptionId )
 				{
 					T_RANDOMOPTION_EXT kRandomOption;
 
-					int nRandomOption	= static_cast<int>( n64RandomOptionId >> ( 8 + Nth * 18 ) );	// 값을 가져오기 위하여 해당 위치로 시프트
-					kRandomOption.shAdjValue	= static_cast<short>( nRandomOption & 0x000001FF );	// 하위 9비트 가져옴.
-					if( nRandomOption & 0x00000200 )	// 최상위 10 비트가 1이면 음수
+					int nRandomOption	= static_cast<int>( n64RandomOptionId >> ( 8 + Nth * 18 ) );	// Shift to the relevant position to get the value
+					kRandomOption.shAdjValue	= static_cast<short>( nRandomOption & 0x000001FF );	// Gets the lower 9 bits.
+					if( nRandomOption & 0x00000200 )	// If the top 10 bits are 1, it is negative
 					{
 						kRandomOption.shAdjValue	= -kRandomOption.shAdjValue;
 					}
 
-					nRandomOption	= nRandomOption >> 10;	// 10비트 밀고, 
+					nRandomOption	= nRandomOption >> 10;	// Shift by 10 bits,
 
-					kRandomOption.wDstID	= static_cast<WORD>( nRandomOption & 0x0000007F );	// 8비트 가져옴
+					kRandomOption.wDstID	= static_cast<WORD>( nRandomOption & 0x0000007F );	// Gets 8 bits
 
 					SetRandomOptionExtension( kRandomOption );
 				}

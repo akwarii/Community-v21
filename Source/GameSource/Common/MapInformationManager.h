@@ -46,7 +46,7 @@ public:
 
 	CMapComboBoxData* FindMapComboBoxData( const DWORD worldID );				//by gmpbigsun(20110214)
 	
-	//버프등을 고려해서 오픈가능한 맵?, arg1: wnd용 world id, 만일WI_시작되는 리얼 아이디라면 arg2에 컨버팅요청을 해야한다.
+	//Map that can be opened considering buffs, etc.? arg1: world id for wnd; if it is a real id starting with WI_, a conversion must be requested in arg2.
 	BOOL CanOpenMap( const DWORD wndWorldID, const DWORD wndID, BOOL bNeedConverting = FALSE );	
 
 private:

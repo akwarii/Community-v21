@@ -7,7 +7,7 @@
 #include "../Common/FLPeriodRepetitionAlarm.h"
 
 
-struct FLRandomRespawnNPC_Data			//template class 쓰기 위한 어쩔수 없는 분리
+struct FLRandomRespawnNPC_Data			//Unavoidable separation to use template classes
 {
 public:
 	struct Pos

@@ -15,7 +15,7 @@ enum
 
 enum
 {
-	FLLOG_ALL,		// 모든 로그 출력
+	FLLOG_ALL,		// Output all logs
 
 	FLLOG_DEBUG,
 	FLLOG_TRACE,
@@ -24,7 +24,7 @@ enum
 	FLLOG_ERROR,
 	FLLOG_FAULT,
 
-	FLLOG_NONE,		// 모든 로그 출력 금지
+	FLLOG_NONE,		// Disable all log output
 };
 
 

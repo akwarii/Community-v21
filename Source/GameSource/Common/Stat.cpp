@@ -133,7 +133,7 @@ bool	Stat::SetRemainStatPoint( const int _RemainStatPoint )
 #ifdef __WORLDSERVER
 int	Stat::GetVirtualJob( int job )
 {
-	// 2차 직업 이상인 경우 2차 직업으로 맞춘다.
+	// If 2nd job or higher, match to the 2nd job.
 	int virtualJobBase = 0;
 	if( job < MAX_PROFESSIONAL )
 		virtualJobBase = MAX_PROFESSIONAL;
@@ -152,12 +152,12 @@ BYTE Stat::gettable( int job )
 	typedef std::map<int, BYTE> ProbabiltyTable;
 	static ProbabiltyTable	probabilityTable;
 	if( probabilityTable.empty() )	{										//	Str	Sta	Dex	Int
-		// 1차 직업
+		// 1st job
 		probabilityTable.insert( make_pair( JOB_MERCENARY,		0x0a ) );	//	1	0	1	0
 		probabilityTable.insert( make_pair( JOB_ACROBAT,		0x0a ) );	//	1	0	1	0
 		probabilityTable.insert( make_pair( JOB_ASSIST,			0x01 ) );	//	0	0	0	1
 		probabilityTable.insert( make_pair( JOB_MAGICIAN,		0x01 ) );	//	0	0	0	1
-		// 2차 직업
+		// 2nd job
 		probabilityTable.insert( make_pair( JOB_KNIGHT,			0x0c ) );	//	1	1	0	0
 		probabilityTable.insert( make_pair( JOB_BLADE,			0x0a ) );	//	1	0	1	0
 		probabilityTable.insert( make_pair( JOB_JESTER,			0x0a ) );	//	1	0	1	0
@@ -195,7 +195,7 @@ void Stat::ApplyRandomDiceStats( int job )
 	const int MAX_COUNT = 2;
 	int	statUpCount = 0, statDownCount = 0;
 
-	// 초기화(이미 최소값인 경우 무조건 증가)
+	// Initialize (if already at the minimum value, always increase)
 	int result[MaxStatType] = {0,};
 	for( int i = LoopBaseStatType; i < MaxStatType; ++i )	{
 		StatType stat = static_cast<StatType>( i );
@@ -205,7 +205,7 @@ void Stat::ApplyRandomDiceStats( int job )
 		}
 	}
 
-	// 결과 산출
+	// Compute result
 	const BYTE table = gettable( job );
 	for( int i = LoopBaseStatType; i < MaxStatType; ++i )	{
 		StatType stat = static_cast<StatType>( i );
@@ -218,16 +218,16 @@ void Stat::ApplyRandomDiceStats( int job )
 		else
 			bStatUp = ( statUpCount < statDownCount ) ? true : false;
 
-		if( bStatUp )	{	// 스텟 증가
+		if( bStatUp )	{	// Increase stat
 			++statUpCount;
 			result[stat] = UnitStatDelta;
 		}
-		else	{			// 스텟 감소
+		else	{			// Decrease stat
 			++statDownCount;
 			result[stat] = -UnitStatDelta;
 		}
 	}
-	// 결과 적용
+	// Apply result
 	for( int i = LoopBaseStatType; i < MaxStatType; ++i )	{
 		StatType stat = static_cast<StatType>( i );
 		SetDiceStat( stat, GetDiceStat( stat ) + result[stat] );

@@ -48,7 +48,7 @@ void
 FLStalkerFSM::ClearAll()
 {
 	m_vPosBegin				= D3DXVECTOR3( 0, 0, 0 );			
-	m_vOldPos				= D3DXVECTOR3( 0, 0, 0 );				//케릭터가 갖혔나 체크하는 위치
+	m_vOldPos				= D3DXVECTOR3( 0, 0, 0 );				//Position for checking whether the character is trapped
 
 //	m_TargetOBJID			= NULL_ID;
 }
@@ -91,12 +91,12 @@ void FLStalkerFSM::FLIdleState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			//파티 몬스터리더 일경우 부하 시야로부터 타겟을 찾는다.
-			// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+			//If party monster leader, find a target from the subordinates' view.
+			// Do not process movement when in damage state or dead 
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
-			// 타겟 검색.
+			// Search for a target.
 			CMover * pTarget	= FLScanTarget::Stalking( FSM.GetMover(), FSM.m_TargetOBJID, FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -169,11 +169,11 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+			// Do not process movement when in damage state or dead 
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
-			// 타겟 검색.
+			// Search for a target.
 			CMover * pTarget	= FLScanTarget::Stalking( FSM.GetMover(), FSM.m_TargetOBJID, FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -182,13 +182,13 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 				break;
 			}
 
-			// 공격 거리 선택
+			// Select attack distance
 			const BOOL bRangeAttack	= FSM.m_Attack.AutoChoiceRangeAttack( Owner, *pTarget );
 			if( IsInRange( pTarget->GetPos() - Owner.GetPos(), MELEE_ATTACK_RANGE ) == TRUE )
 			{
-				if( Owner.IsEmptyDest() == FALSE )	// 이동중임.
+				if( Owner.IsEmptyDest() == FALSE )	// Moving.
 				{
-					SetMoveToDest( Owner, Owner.GetPos() );	// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+					SetMoveToDest( Owner, Owner.GetPos() );	// Move to current position - on the server same as stop. On the client, move to the server's position.
 					//Owner.SetAngle( Owner.GetAngle() );
 				}
 			}
@@ -197,9 +197,9 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 				SetMoveToDest( Owner, pTarget->GetId() );
 			}
 
-			//SetMoveToDest( Owner, pTarget->GetId() );		// 근거리는 무조건 목표쪽으로 접근.
+			//SetMoveToDest( Owner, pTarget->GetId() );		// For melee, always approach the target.
 
-			// 공격 찬스이면 실제 공격
+			// If it is an attack chance, actually attack
 			if( ::GetTickCount() > FSM.m_Attack.GetAttackPointTime() )
 			{
 				if( FSM.m_Attack.TryAttack( Owner, *pTarget, bRangeAttack, FSM.m_tmRageTimeOutInterval ) == FALSE )
@@ -252,20 +252,20 @@ void FLStalkerFSM::FLTraceCarcassState::UpdateAI( FLStalkerFSM & FSM, const AIMS
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			//파티 몬스터리더 일경우 부하 시야로부터 타겟을 찾는다.
-			// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+			//If party monster leader, find a target from the subordinates' view.
+			// Do not process movement when in damage state or dead 
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
-			//시체 상태라면
+			//If in corpse state
 			CMover * pCarcass		= prj.GetMover( FSM.m_TargetOBJID );
 			if( pCarcass != NULL && pCarcass->IsDie() == TRUE )
 			{
 				if( IsInRange( pCarcass->GetPos() - Owner.GetPos(), MELEE_ATTACK_RANGE ) == TRUE )
 				{
-					if( Owner.IsEmptyDest() == FALSE )	// 이동중임.
+					if( Owner.IsEmptyDest() == FALSE )	// Moving.
 					{
-						SetMoveToDest( Owner, Owner.GetPos() );		// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+						SetMoveToDest( Owner, Owner.GetPos() );		// Move to current position - on the server same as stop. On the client, move to the server's position.
 					}
 				}
 				else

@@ -212,7 +212,7 @@ extern	CDPCoreClient	g_DPCoreClient;
 //	contents
 //////////////////////////////////////////////////////////////////////////
 
-//	장바구니 (17차)
+//	Shopping cart (17th)
 #include "FLItemShopping.h"
 
 
@@ -224,9 +224,9 @@ extern	CGameTimer	g_GameTimer;
 extern	CFlyffEvent	g_eLocal;
 extern	ADDSMMODE	g_AddSMMode;
 extern	ULONG		g_uKey;
-extern	DWORD		g_tmCurrent;		// 전역으로 사용할 현재 시간.
-extern	int			g_nProcessCnt;	// 프로세스마다 하나씩 카운트 되는 변수.
-extern	int			g_nRenderCnt;	// 렌더화면때마다 하나씩 카운트 되는 변수
+extern	DWORD		g_tmCurrent;		// Current time to be used globally.
+extern	int			g_nProcessCnt;	// Variable counted once per process.
+extern	int			g_nRenderCnt;	// Variable counted once per render frame
 
 #include <GuildCombat1to1.h>
 extern CGuildCombat1to1Mng	g_GuildCombat1to1Mng;

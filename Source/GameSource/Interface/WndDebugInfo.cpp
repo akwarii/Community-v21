@@ -11,7 +11,7 @@ extern FLLogPubLoggingDialog	g_cLogPubDialog;
 #endif
 
 /////////////////////////////////////////////////////////////////////////////////////
-// 캡춰 윈도 
+// Capture window
 /////////////////////////////////////////////////////////////////////////////////////
 
 CWndDebugInfo::CWndDebugInfo()
@@ -47,7 +47,7 @@ void CWndDebugInfo::OnDraw(C2DRender* p2DRender)
 		p2DRender->TextOut( 2, 55, strDebug, WNDFONTCOLOR_WHITE );
 	}
 
-	// chipi_090814 - 핑 출력을 디버그 창으로 이동
+	// chipi_090814 - Moved ping output to the debug window
 	if( g_pPlayer && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 	{
 		CString string;
@@ -58,7 +58,7 @@ void CWndDebugInfo::OnDraw(C2DRender* p2DRender)
 void CWndDebugInfo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pWndButton;
 
@@ -175,12 +175,12 @@ void CWndDebugInfo::OnInitialUpdate()
 */
 BOOL CWndDebugInfo::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 {
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DEBUGINFO, 0, CPoint( 0, 0 ), pWndParent );
 /*	
 //	CRect rect(0,0,280,190);
 	CRect rect(0,0,280,270);
-	SetTitle("디버그 정보");
+	SetTitle("Debug info");
 	return CWndNeuz::Create( 0 | WBS_MOVE | WBS_SOUND | WBS_THICKFRAME | WBS_CAPTION, rect, &g_WndMng, dwWndId);
 	*/
 }

@@ -24,7 +24,7 @@ public:
 	virtual int			GetPcId()    { return GetSrcId(); }
 	virtual int*		GetGlobal()  { return m_pnGlobal; }
 	virtual LPCTSTR		GetName()    { return m_pszName; }
-	virtual Functions*  GetFunctions() { return m_pFuctions; }					//Æã¼Ç Å×ÀÌºí
+	virtual Functions*  GetFunctions() { return m_pFuctions; }					//Function table
 };
 
 typedef INT (WINAPI *PFRUNDIALOG)(LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo);

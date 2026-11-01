@@ -146,14 +146,14 @@ int FLContentData::InsertMissedUserContent( )
 		CSIter userIter = m_cUserData.find( iter->first );
 		if( userIter == m_cUserData.end() )
 		{
-			//없다 Default상태로 삽입
+			//None; insert in Default state
 			DWORD dwBitCobination = iter->second;
 			m_cUserData.insert( CSContainer::value_type( iter->first, dwBitCobination >> 16 ) );
 			++nNum;
 		}
 	}
 
-	return nNum;	//추가된 요소수
+	return nNum;	//Number of added elements
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -187,7 +187,7 @@ BOOL FLContentSwitch::Init( )
 
 void FLContentSwitch::SetupAllContent( )
 {
-	// 여기에 모든 컨텐츠와 그 컨텐츠가 가능한 버젼 그리고 Defalut버젼을 모두 등록해야 합니다.
+	// All content, the versions in which that content is available, and the Default version must all be registered here.
 	// RegisterBaseContent( type, ver, default ver )
 	m_kContent.RegisterBaseContent( CT_OPTION_17,				CS_VER1 | CS_VER2,							CS_VER1 );
 	m_kContent.RegisterBaseContent( CT_SHOP_CART_17,			CS_VER1 | CS_VER2,							CS_VER1 );
@@ -234,7 +234,7 @@ void FLContentSwitch::SetupAllContent( )
 #ifdef __INTERNALSERVER
 void FLContentSwitch::SetupUserContent_DEV()
 {
-	//여기는 내부 개발버젼을 위해 등록하는 곳입니다.
+	//This is where registration for the internal development version is done.
 #pragma message( "[컨텐츠설정] : 내부테스트(__INTERNALSERVER)용으로 설정되었습니다." )
 	if( __VER == 17 )
 	{
@@ -419,7 +419,7 @@ void FLContentSwitch::SetupUserContent_DEV()
 #ifdef __MAINSERVER
 void FLContentSwitch::SetupUserContent( const int nUserVer )
 {
-	//여기는 배포용 버젼을 위해 등록하는 곳입니다.
+	//This is where registration for the release version is done.
 
 #pragma message( "[FLContentSwitch] : 정식서버(__MAINSERVER)용으로 설정되었습니다." )
 
@@ -521,7 +521,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 		m_kContent.RegisterUserContent( CT_MADRIGAL_GIFT ,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_SHUTDOWN_RULE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_COMPOSE_TWOWEAPON19 ,	CS_VER1 );
-		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  개발중
+		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  in development
 		m_kContent.RegisterUserContent( CT_LOOKS_CHANGE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_DB_ITEM_EXTEND,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_ATTR_SYSTEM_MODIFY,		CS_VER1 );
@@ -556,7 +556,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 		m_kContent.RegisterUserContent( CT_MADRIGAL_GIFT ,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_SHUTDOWN_RULE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_COMPOSE_TWOWEAPON19 ,	CS_VER1 );
-		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  개발중
+		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  in development
 		m_kContent.RegisterUserContent( CT_LOOKS_CHANGE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_DB_ITEM_EXTEND,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_ATTR_SYSTEM_MODIFY,		CS_VER1 );
@@ -592,7 +592,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 		m_kContent.RegisterUserContent( CT_MADRIGAL_GIFT ,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_SHUTDOWN_RULE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_COMPOSE_TWOWEAPON19 ,	CS_VER1 );
-		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  개발중
+		m_kContent.RegisterUserContent( CT_NEWUI_19 ,				CS_VER2 );		//gmpbigsun(20111209) :  in development
 		m_kContent.RegisterUserContent( CT_LOOKS_CHANGE,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_DB_ITEM_EXTEND,			CS_VER1 );
 		m_kContent.RegisterUserContent( CT_ATTR_SYSTEM_MODIFY,		CS_VER1 );

@@ -36,8 +36,8 @@
 #endif // __VER >= 17
 
 
-#define MAX_HUMAN_PARTS_OLD		31	// 기존 파츠 사이즈..
-#define MAX_HUMAN_PARTS_ADD		19	// 인벤토리 확장이 되면서 차후 다시 확장이 용이하게 하기위해 파츠사이즈를 증가..
+#define MAX_HUMAN_PARTS_OLD		31	// Previous parts size..
+#define MAX_HUMAN_PARTS_ADD		19	// Parts size increased with the inventory expansion so that future expansion is easier..
 
 #define	MAX_HUMAN_PARTS         ( MAX_HUMAN_PARTS_OLD + MAX_HUMAN_PARTS_ADD )
 
@@ -77,7 +77,7 @@ const size_t	MAX_QUEST_INDEX			= 9999;
 #define MAX_PARTYLEVEL			10
 #define MAX_ADDEXPPARTY			16
 #define MAX_RENEWEVENT			8000
-#define MAX_REALITEM			8			// 이벤트 상품 아이템
+#define MAX_REALITEM			8			// Event prize item
 #define MAX_EVENTREALITEM		4096
 #define MAX_EXPJOBLEVEL			90
 #define	ITEM_KIND_MAX			100
@@ -85,9 +85,9 @@ const size_t	MAX_QUEST_INDEX			= 9999;
 //#define	MAX_SKILL_PARAM			2
 //#define	MAX_ITEM_PARAM			3
 
-const int	MAX_PROPMOVER =		2000;		// MoverProp배열의 최대갯수 
+const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array 
 
-#define	MAX_HONOR_TITLE		150	// 달인타이틀 제한
+#define	MAX_HONOR_TITLE		150	// Master title limit
 
 #define MAX_VENDOR_REVISION		20			//sun: 8, // __S8_VENDOR_REVISION
 #define MAX_SHOP_BASESLOT		24
@@ -138,8 +138,8 @@ struct tagColorText
 
 struct ObjProp
 {
-	DWORD	dwID;			// 변수명	
-	TCHAR	szName[64];	// 한글명칭 
+	DWORD	dwID;			// Variable name	
+	TCHAR	szName[64];	// Korean name 
 	DWORD	dwType; 
 	DWORD	dwAI;			// AIInterface
 	DWORD	dwHP;
@@ -162,101 +162,101 @@ struct CtrlProp : ObjProp
 		dwCtrlKind1	= dwCtrlKind2	= dwCtrlKind3	= dwSfxCtrl	= dwSndDamage	= 0;
 	}
 
-	BOOL IsGuildHousingObj( )	{ return CK1_GUILD_HOUSE == dwCtrlKind1; } //길드 하우징 전용 오브젝트 인가?
-	BOOL IsHousingObj( )		{ return CK1_HOUSING == dwCtrlKind1; }		//개인 하우징 전용 오브젝트 
+	BOOL IsGuildHousingObj( )	{ return CK1_GUILD_HOUSE == dwCtrlKind1; } //Is this a guild-housing-only object?
+	BOOL IsHousingObj( )		{ return CK1_HOUSING == dwCtrlKind1; }		//Personal-housing-only object 
 
 };
 
-// TODO SkillLevelProp로 이름을 바꾸는 것이 나을 것같다.
+// TODO It would be better to rename it to SkillLevelProp.
 struct AddSkillProp
 {
-	// TODO 대인 능력치가 필요한가?
-	// 통일 할 수 있으면 통일하자.
+	// TODO Are PvP stats needed?
+	// Unify them if possible.
 	DWORD	dwID;							// ID
-	DWORD	dwSkillPropID;					// 스킬Prop ID
+	DWORD	dwSkillPropID;					// Skill Prop ID
 
-	DWORD	dwSkillLvl;						// 스킬레벨
+	DWORD	dwSkillLvl;						// Skill level
 
-	DWORD	dwAbilityMin;					// 최소능력
-	DWORD	dwAbilityMax;					// 최대능력
+	DWORD	dwAbilityMin;					// Min ability
+	DWORD	dwAbilityMax;					// Max ability
 
-	DWORD	dwDmgShift;						// 타격시 반동
-	DWORD	dwProbability;					// 발동 확률
+	DWORD	dwDmgShift;						// Recoil on hit
+	DWORD	dwProbability;					// Activation chance
 
-	DWORD	dwDestParam[MAX_SKILL_PARAM];	// 적용대상1
-	DWORD	dwAdjParamVal[MAX_SKILL_PARAM];	// 적용값1;
-	DWORD	dwChgParamVal[MAX_SKILL_PARAM];	// 적용변화값1
-	int		arrAddSkillDestNumData1[3];			// 적용데이타3개, DestParam[0]에 해당.TODO 이건 왜 3개?
+	DWORD	dwDestParam[MAX_SKILL_PARAM];	// Apply target 1
+	DWORD	dwAdjParamVal[MAX_SKILL_PARAM];	// Apply value 1;
+	DWORD	dwChgParamVal[MAX_SKILL_PARAM];	// Apply change value 1
+	int		arrAddSkillDestNumData1[3];			// 3 apply data entries, corresponds to DestParam[0]. TODO why 3?
 
 
-	DWORD	dwActiveSkill;					// 발동 마법(어떤상황에서 이값을 참조하는지 모호하다.?)
-	DWORD	dwActiveSkillRate;				// 발동 마법 확률.
-	DWORD	dwActiveSkillRatePVP;			// 발동 마법 확률(대인)
+	DWORD	dwActiveSkill;					// Triggered spell (unclear in which situations this value is referenced.?)
+	DWORD	dwActiveSkillRate;				// Triggered spell chance.
+	DWORD	dwActiveSkillRatePVP;			// Triggered spell chance (PvP)
 
-	int		nReqMp;							// 필요MP
-	int		nReqFp;							// 필요FP
+	int		nReqMp;							// Required MP
+	int		nReqFp;							// Required FP
 
-	DWORD	dwCooldown;						// 쿨다운
-	DWORD	dwCastingTime;					// 기술 준비시간
-	DWORD	dwSkillRange;					// 기술 시전거리	
+	DWORD	dwCooldown;						// Cooldown
+	DWORD	dwCastingTime;					// Skill preparation time
+	DWORD	dwSkillRange;					// Skill cast range	
 
-	DWORD	dwCircleTime;					// 유지시간(이해할 수 없다.)
-	DWORD   dwPainTime;						// 지속 피해시간
-	DWORD	dwSkillTime;					// 지속시간
+	DWORD	dwCircleTime;					// Duration (cannot understand this.)
+	DWORD   dwPainTime;						// Damage-over-time duration
+	DWORD	dwSkillTime;					// Duration
 
-	int		nSkillCount;					// 발사체 발사 개수. 개당공격력 = 총공격력 / nSkillCount;
+	int		nSkillCount;					// Number of projectiles fired. Attack per projectile = total attack / nSkillCount;
 
-	DWORD	dwAbilityMinPVP;				// 최소능력(대인)
-	DWORD	dwAbilityMaxPVP;				// 최대능력(대인)
-	DWORD	dwProbabilityPVP;				// 발동 확률(대인)
+	DWORD	dwAbilityMinPVP;				// Min ability (PvP)
+	DWORD	dwAbilityMaxPVP;				// Max ability (PvP)
+	DWORD	dwProbabilityPVP;				// Activation chance (PvP)
 
-	DWORD	dwAttackSpeed_;					// 공격속도	// 사용안함
-	DWORD	dwTaunt_;						// 타운트	// 사용안함
-	DWORD   dwSkillExp_;						// 스킬 경험치	// 사용안함
-	DWORD	dwExp__;							// 현재경험치	// 사용안함
-	DWORD	dwComboSkillTime_;				// 콤보스킬타임	// 사용안함
+	DWORD	dwAttackSpeed_;					// Attack speed	// unused
+	DWORD	dwTaunt_;						// Taunt	// unused
+	DWORD   dwSkillExp_;						// Skill EXP	// unused
+	DWORD	dwExp__;							// Current EXP	// unused
+	DWORD	dwComboSkillTime_;				// Combo skill time	// unused
 
 
 	AddSkillProp()
 	{
-		dwID = 0;				// 변수명	
-		dwSkillPropID = 0;		// 스킬Prop ID
-		dwSkillLvl = 0;			// 스킬레벨
-		dwAbilityMin = 0;		// 최소능력
-		dwAbilityMax = 0;		// 최대능력
-		dwDmgShift = 0;			// 타격시 반동
-		dwProbability = 0;		// 발동 확률
+		dwID = 0;				// Variable name	
+		dwSkillPropID = 0;		// Skill Prop ID
+		dwSkillLvl = 0;			// Skill level
+		dwAbilityMin = 0;		// Min ability
+		dwAbilityMax = 0;		// Max ability
+		dwDmgShift = 0;			// Recoil on hit
+		dwProbability = 0;		// Activation chance
 
-		memset( dwDestParam, 0, sizeof( dwDestParam ) );		// 적용대상1
-		memset( dwAdjParamVal, 0, sizeof( dwAdjParamVal ) );	// 적용값1;
-		memset( dwChgParamVal, 0, sizeof( dwChgParamVal ) );	//적용변화값1
-		memset( arrAddSkillDestNumData1, 0, sizeof( arrAddSkillDestNumData1 ) );		// 적용데이타3개, DestParam[0]에 해당.
+		memset( dwDestParam, 0, sizeof( dwDestParam ) );		// Apply target 1
+		memset( dwAdjParamVal, 0, sizeof( dwAdjParamVal ) );	// Apply value 1;
+		memset( dwChgParamVal, 0, sizeof( dwChgParamVal ) );	//Apply change value 1
+		memset( arrAddSkillDestNumData1, 0, sizeof( arrAddSkillDestNumData1 ) );		// 3 apply data entries, corresponds to DestParam[0].
 
-		dwActiveSkill = 0;		// 발동 마법
-		dwActiveSkillRate = 0;	// 발동 마법 확률.
+		dwActiveSkill = 0;		// Triggered spell
+		dwActiveSkillRate = 0;	// Triggered spell chance.
 
-		nReqMp = 0;				//필요MP
-		nReqFp = 0;				//필요FP
+		nReqMp = 0;				//Required MP
+		nReqFp = 0;				//Required FP
 
-		dwCooldown = 0;			// 쿨다운
-		dwCastingTime = 0;		//기술 준비시간
+		dwCooldown = 0;			// Cooldown
+		dwCastingTime = 0;		//Skill preparation time
 
-		dwSkillRange = 0;		// 기술 시전거리	
-		dwCircleTime = 0;		//유지시간
-		dwPainTime = 0;         // 지속 피해시간
-		dwSkillTime = 0;		//지속시간
-		nSkillCount = 0;		// 발사체 발사 개수. 개당공격력 = 총공격력 / nSkillCount;
+		dwSkillRange = 0;		// Skill cast range	
+		dwCircleTime = 0;		//Duration
+		dwPainTime = 0;         // Damage-over-time duration
+		dwSkillTime = 0;		//Duration
+		nSkillCount = 0;		// Number of projectiles fired. Attack per projectile = total attack / nSkillCount;
 
-		dwActiveSkillRatePVP = 0;	// 발동 마법 확률(대인)
-		dwAbilityMinPVP = 0;	// 최소능력(대인)
-		dwAbilityMaxPVP = 0;	// 최대능력(대인)
-		dwProbabilityPVP = 0;	// 발동 확률(대인)
+		dwActiveSkillRatePVP = 0;	// Triggered spell chance (PvP)
+		dwAbilityMinPVP = 0;	// Min ability (PvP)
+		dwAbilityMaxPVP = 0;	// Max ability (PvP)
+		dwProbabilityPVP = 0;	// Activation chance (PvP)
 
-		dwAttackSpeed_ = 0;		// 공격속도
-		dwTaunt_ = 0;			// 타운트
-		dwSkillExp_ = 0;         //스킬 경험치
-		dwExp__ = 0;				//현재경험치
-		dwComboSkillTime_ = 0;	//콤보스킬타임
+		dwAttackSpeed_ = 0;		// Attack speed
+		dwTaunt_ = 0;			// Taunt
+		dwSkillExp_ = 0;         //Skill EXP
+		dwExp__ = 0;				//Current EXP
+		dwComboSkillTime_ = 0;	//Combo skill time
 	}
 };
 
@@ -273,7 +273,7 @@ enum
 	FILE_GUILDCOMBAT_TEXT_6 = 8,
 	FILE_ALLOWED_LETTER		= 9		//sun: 10, __RULE_0615
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild battle
 	,
 	FILE_GUILDCOMBAT_1TO1_TEXT_1 = 10,
 	FILE_GUILDCOMBAT_1TO1_TEXT_2 = 11,
@@ -290,149 +290,149 @@ enum
 // Item Property Type
 enum IP_TYPE 
 {
-	IP_FLAG_NONE	= 0x00,				// 플래그 없음 
-//	IP_FLAG_BINDS	= 0x01,				// 1 - 귀속 아이템			// item property의 귀속 여부 컬럼 값에 따라 귀속 판단함. 해당 값은 사용하지 않음.
-	IP_FLAG_UNDESTRUCTABLE	= 0x02	//	2 - 삭제 불가 아이템
-//	,IP_FLAG_EQUIP_BIND	= 0x04			// 장착 시 귀속				// item property의 귀속 여부 컬럼 값에 따라 귀속 판단함. 해당 값은 사용하지 않음.
-	, IP_FLAG_PERIOD = 0x08		// 아이템 생성 시 사용 기간 셋팅..
+	IP_FLAG_NONE	= 0x00,				// No flag 
+//	IP_FLAG_BINDS	= 0x01,				// 1 - bound item			// Binding is determined by the bind column value of the item property. This value is not used.
+	IP_FLAG_UNDESTRUCTABLE	= 0x02	//	2 - undeletable item
+//	,IP_FLAG_EQUIP_BIND	= 0x04			// Bound on equip				// Binding is determined by the bind column value of the item property. This value is not used.
+	, IP_FLAG_PERIOD = 0x08		// Set usage period when creating item..
 };
 
 
 struct SkillProp : CtrlProp
 {
-	DWORD	dwMotion_;			// 동작		// 선언만 되어 있음
-	DWORD	dwNum_;				// 기본생성개수
-	DWORD	dwPackMax_;			// 최대곂침개수
+	DWORD	dwMotion_;			// Action		// declared only
+	DWORD	dwNum_;				// Default creation count
+	DWORD	dwPackMax_;			// Max stack count
 
-	BOOL	bPermanence_;		// 소비불가
-	DWORD	dwUseable_;			// 사용시점
-	DWORD	dwItemSex_;			// 사용성별
-	DWORD	dwCost_;				// 가격	
-	DWORD	dwEndurance_;		// 내구력
+	BOOL	bPermanence_;		// Non-consumable
+	DWORD	dwUseable_;			// Time of use
+	DWORD	dwItemSex_;			// Usable gender
+	DWORD	dwCost_;				// Price	
+	DWORD	dwEndurance_;		// Durability
 
-	int		nAbrasion_;			// 마모율
-	int		nMaxRepair_;			// 수리횟수	// nHardness
+	int		nAbrasion_;			// Wear rate
+	int		nMaxRepair_;			// Repair count	// nHardness
 
-	DWORD	dwFlag_;				// 다목적 플래그	// dwHeelH
-	DWORD	dwParts_;			// 장착위치	
-	DWORD	dwPartsub_;			// 장착위치	
-	DWORD	bPartsFile_;			// 파츠파일 사용여부 
-	DWORD	dwExclusive_;		// 제거될위치	
+	DWORD	dwFlag_;				// Multipurpose flag	// dwHeelH
+	DWORD	dwParts_;			// Equip position	
+	DWORD	dwPartsub_;			// Equip position	
+	DWORD	bPartsFile_;			// Whether to use parts file 
+	DWORD	dwExclusive_;		// Position to be removed	
 	DWORD	dwBasePartsIgnore_;
-	DWORD	dwItemLV_;			// 아이템레벨	
+	DWORD	dwItemLV_;			// Item level	
 
 	DWORD   dwShopAble_;
-	int		nShellQuantity_;		// 최대장전개수	- IK가 채집도구일때는 최대 채집량이 된다.(삭제 예정)
-	DWORD   dwFuelRe_;			// 팩당연료충전량
-	DWORD	dwAFuelReMax_;		// 가속연료충전량
+	int		nShellQuantity_;		// Max load count - when IK is a gathering tool, it becomes the max gather amount. (to be deleted)
+	DWORD   dwFuelRe_;			// Fuel charge per pack
+	DWORD	dwAFuelReMax_;		// Boost fuel charge
 
 	BOOL	bCharged_;			//
 
-	short	wItemEatk_;			// 속성 데미지( 위 속성 타입으로 공격력을 설정한다. )
-	DWORD   dwParry_;			// 회피율 
-	DWORD   dwblockRating_;		// 블럭 수치 
-	int		nAddSkillMin_;		// 최소 추가 스킬
-	int		nAddSkillMax_;		// 최대 추가 스킬.
+	short	wItemEatk_;			// Attribute damage (attack power is set using the attribute type above)
+	DWORD   dwParry_;			// Evasion rate 
+	DWORD   dwblockRating_;		// Block value 
+	int		nAddSkillMin_;		// Min additional skill
+	int		nAddSkillMax_;		// Max additional skill.
 
-	DWORD	dwWeaponType_;		// 무기종류 
-	DWORD	dwItemAtkOrder1_;	// 아이템1차공격순서
-	DWORD	dwItemAtkOrder2_;	// 아이템2차공격순서
-	DWORD	dwItemAtkOrder3_;	// 아이템3차공격순서
-	DWORD	dwItemAtkOrder4_;	// 아이템4차공격순서
+	DWORD	dwWeaponType_;		// Weapon type 
+	DWORD	dwItemAtkOrder1_;	// Item 1st attack order
+	DWORD	dwItemAtkOrder2_;	// Item 2nd attack order
+	DWORD	dwItemAtkOrder3_;	// Item 3rd attack order
+	DWORD	dwItemAtkOrder4_;	// Item 4th attack order
 
-	DWORD	dwRecoil_;			// 반동	
-	DWORD	dwLoadingTime_;		// 장전시간	- IK가 채집도구일때는 채집속도(능력)이 된다.
-	LONG	nAdjHitRate_;		// 추가공격성공률	
-	FLOAT	fAttackSpeed_;		// 공격속도	
+	DWORD	dwRecoil_;			// Recoil	
+	DWORD	dwLoadingTime_;		// Load time - when IK is a gathering tool, it becomes the gather speed (ability).
+	LONG	nAdjHitRate_;		// Additional attack success rate	
+	FLOAT	fAttackSpeed_;		// Attack speed	
 
 	DWORD	dwSkillReadyType_;
 
 	DWORD	dwSfxElemental_;
 
-	DWORD	dwCircleTime_;		// 유지시간 
+	DWORD	dwCircleTime_;		// Duration 
 
 	int		nItemResistElecricity_;
-	int		nItemResistDark_;	// 선언만 되어 있음
+	int		nItemResistDark_;	// declared only
 	int		nItemResistFire_;
 	int		nItemResistWind_;
 	int		nItemResistWater_;
 	int		nItemResistEarth_;
 
-	FLOAT	fFlightSpeed_;		// 비행추진력(속도)
-	FLOAT	fFlightLRAngle_;		// 좌우 턴 각도.
-	FLOAT	fFlightTBAngle_;		// 상하 턴 각도.
-	DWORD	dwFlightLimit_;		// 비행제한레벨
-	DWORD	dwFFuelReMax_;		// 비행연료충전량
-	DWORD	dwLimitLevel1_;		// 제한레벨1
-	int		nReflect_;			// 리플렉션 옵션.
+	FLOAT	fFlightSpeed_;		// Flight thrust (speed)
+	FLOAT	fFlightLRAngle_;		// Left/right turn angle.
+	FLOAT	fFlightTBAngle_;		// Up/down turn angle.
+	DWORD	dwFlightLimit_;		// Flight limit level
+	DWORD	dwFFuelReMax_;		// Flight fuel charge
+	DWORD	dwLimitLevel1_;		// Limit level 1
+	int		nReflect_;			// Reflection option.
 
-	DWORD	dwSndAttack2_;		// 효과음 : 공격 2
+	DWORD	dwSndAttack2_;		// Sound effect: attack 2
 	DWORD	dwQuestId_;
-	TCHAR	szTextFileName_[64];	// item에 GM command에 넣는 것에 사용
+	TCHAR	szTextFileName_[64];	// Used for putting items in GM commands
 
-	DWORD	dwSkillRare_;		// 희귀성(TODO 입력값없음, 삭제가능, 테스트 필요)
-	int		nSkillLog_;			// 로그(입력값없음, 삭제가능)
-	DWORD	dwSkillKind3_;		// 3차스킬종류, 아이템의 잔제같다 삭제해도 될듯하다.
-	DWORD	dwExpertLV_;			// (뭔지 잘 파악이 안되네)
-	DWORD	dwSkillJob_;			// 스킬직업소속(TODO DatabaseServer에서 사용 뭐에 쓰는 건지 모르겠다. skillKine2 랑 중복되는 것 같다. 삭제해도 될듯.)
+	DWORD	dwSkillRare_;		// Rarity (TODO no input value, can be deleted, needs testing)
+	int		nSkillLog_;			// Log (no input value, can be deleted)
+	DWORD	dwSkillKind3_;		// 3rd skill type, looks like an item remnant, seems safe to delete.
+	DWORD	dwExpertLV_;			// (can't tell what this is)
+	DWORD	dwSkillJob_;			// Skill job affiliation (TODO used in DatabaseServer, unclear what for. Seems to duplicate skillKine2. Probably safe to delete.)
 
 
 	//////////////////////////////////////////////////////////////////////////
 	//////////////////////////////////////////////////////////////////////////
 
-	// 삭제 예정?
-	DWORD	dwReqMp_;			// 필요MP	- 극단 스킬 툴팁 표시에만 사용중. 스크립트의 해당 컬럼에 데이터는 없음.
-	DWORD	dwReqFp_;			// 필요FP	- 극단 스킬 툴팁 표시에만 사용중. 스크립트의 해당 컬럼에 데이터는 없음.
+	// To be deleted?
+	DWORD	dwReqMp_;			// Required MP - only used for displaying the Troupe skill tooltip. No data in this script column.
+	DWORD	dwReqFp_;			// Required FP - only used for displaying the Troupe skill tooltip. No data in this script column.
 	
 
 
-	// 공용 특성?
-	DWORD	dwSkillKind1;		// 전승 같은것?
-	DWORD	dwSkillKind2;		// 직업
+	// Shared trait?
+	DWORD	dwSkillKind1;		// Something like transcendence?
+	DWORD	dwSkillKind2;		// Job
 
-	DWORD	dwSkillType;		// 기술속성(여러가지로 쓰인다. KT_SKILL... BUFF_SKILL...)
+	DWORD	dwSkillType;		// Skill attribute (used in various ways. KT_SKILL... BUFF_SKILL...)
 
-	LONG	nEvildoing;			// 악행
+	LONG	nEvildoing;			// Misdeed
 
-	DWORD	dwSubDefine;		// AddSkillProp 인덱스?
+	DWORD	dwSubDefine;		// AddSkillProp index?
 	DWORD	dwComboStyle;
 
 	
-	DWORD	dwExpertMax;		// 최대숙련레벨
+	DWORD	dwExpertMax;		// Max mastery level
 
-	// 배우는 조건
-	DWORD	dwReqDisLV;			// 필요 레벨
-	DWORD   dwReqSkill1;		// 선행 스킬1
-	DWORD   dwReqSkillLevel1;	// 선행 스킬1 필요 레벨
-	DWORD   dwReqSkill2;		// 선행 스킬2
-	DWORD   dwReqSkillLevel2;	// 선행 스킬2 필요 레벨
+	// Learning conditions
+	DWORD	dwReqDisLV;			// Required level
+	DWORD   dwReqSkill1;		// Prerequisite skill 1
+	DWORD   dwReqSkillLevel1;	// Prerequisite skill 1 required level
+	DWORD   dwReqSkill2;		// Prerequisite skill 2
+	DWORD   dwReqSkillLevel2;	// Prerequisite skill 2 required level
 
-	// 사용 조건
-	DWORD	dwNeedItemHanded;	// 잡는형식
-	DWORD	dwNeedItemKind3;	// 필요 아이템종류??
-	DWORD	dwNeedItemBulletKind2;	// 발사체? 소모장비 아이템
+	// Use conditions
+	DWORD	dwNeedItemHanded;	// Grip type
+	DWORD	dwNeedItemKind3;	// Required item type??
+	DWORD	dwNeedItemBulletKind2;	// Projectile? Consumable equipment item
 
-	DWORD	dwExeTarget;		// 발동 대상(좀 애매하다, 대상으로도 사용되고 스킬 형태로도 사용된다.)
-	DWORD	dwUseChance;		// 사용시기?
+	DWORD	dwExeTarget;		// Activation target (somewhat ambiguous, used both as a target and as a skill form.)
+	DWORD	dwUseChance;		// Time of use?
 
-	DWORD	dwSpellRegion;		// 마법 범위
+	DWORD	dwSpellRegion;		// Spell range
 
 
-	DWORD	dwSkillReady;		// 기술 준비시간(쿨타임)
-	DWORD	dwSkillRange;		// 기술 시전거리
+	DWORD	dwSkillReady;		// Skill preparation time (cooltime)
+	DWORD	dwSkillRange;		// Skill cast range
 
 	
 
-	DWORD	dwReqPartyPoint;	// 현재경험치(파티스킬일때 삭제할 포인트)
+	DWORD	dwReqPartyPoint;	// Current EXP (points to delete for party skills)
 
 
-	// 적용
-	DWORD	dwSkillSpellType;		// 마법속성(데미지 산출?)(마법스킬?)
-	SAI79::ePropType	eSkillType;	// dwSkillSpellType과 중복되는 듯 하면서도 다르다. 애매하다.
+	// Apply
+	DWORD	dwSkillSpellType;		// Magic attribute (damage calculation?) (magic skill?)
+	SAI79::ePropType	eSkillType;	// Seems to overlap with dwSkillSpellType but differs. Ambiguous.
 
-	BYTE	byBuffTickType;		// 버프 효과 적용 타입(시작과 매틱, 매틱만)
+	BYTE	byBuffTickType;		// Buff effect apply type (at start and every tick, every tick only)
 
-	DWORD	dwAtkStyle;			// 공격 스타일 (dwAtkStyle == AS_BACK 여기에서만 사용된다. 뭐야.)
+	DWORD	dwAtkStyle;			// Attack style (only used here for dwAtkStyle == AS_BACK. What is this.)
 
 	DWORD   dwReferStat1;
 	DWORD   dwReferStat2;
@@ -442,48 +442,48 @@ struct SkillProp : CtrlProp
 	DWORD   dwReferValue2;
 
 
-	DWORD	dwAbilityMin;		// 최소능력치 - 공격력, 방어력, 성능 기타등등 AddSkillProp가 없는 스킬의 기본값?
-	DWORD	dwAbilityMax;		// 최대능력치 - 공격력, 방어력, 성능 기타등등 AddSkillProp가 없는 스킬의 기본값?
+	DWORD	dwAbilityMin;		// Min ability - attack, defense, performance, etc.; default for skills without AddSkillProp?
+	DWORD	dwAbilityMax;		// Max ability - attack, defense, performance, etc.; default for skills without AddSkillProp?
 
-    DWORD	tmContinuousPain;	// 지속 피해 
+    DWORD	tmContinuousPain;	// Damage over time 
 
-	DWORD	dwDmgShift;			// 타격시 반동	
-	DWORD	dwAttackRange;		// 공격범위(한군대만 사용중)
-	int		nProbability;		// 적용확률
+	DWORD	dwDmgShift;			// Recoil on hit	
+	DWORD	dwAttackRange;		// Attack range (used in only one place)
+	int		nProbability;		// Apply chance
 
-	DWORD	dwDestParam[3];		// 적용대상1
-	LONG	nAdjParamVal[3];	// 적용값1
-	DWORD	dwChgParamVal[3];	// 적용변화값1
-	int		nDestData1[3];		// 적용데이타값 3개, destParam1에만 해당됨.
+	DWORD	dwDestParam[3];		// Apply target 1
+	LONG	nAdjParamVal[3];	// Apply value 1
+	DWORD	dwChgParamVal[3];	// Apply change value 1
+	int		nDestData1[3];		// 3 apply data values, applies to destParam1 only.
 
-	DWORD	dwSkillTime;		// 지속시간
+	DWORD	dwSkillTime;		// Duration
 
 
-	DWORD	dwActiveSkill;		// 발동 마법
-	DWORD	dwActiveSkillLv;	// 발동 마법 레벨 (사용안하지만 사용해야 할듯.)
-	DWORD	dwActiveSkillRate;	// 발동 마법 확률.
+	DWORD	dwActiveSkill;		// Triggered spell
+	DWORD	dwActiveSkillLv;	// Triggered spell level (unused, but seems like it should be used.)
+	DWORD	dwActiveSkillRate;	// Triggered spell chance.
 
-	DWORD	dwSfxObj;			// 생성할 효과 오브젝트 
-	DWORD	dwSfxObj2;			// 생성할 효과 오브젝트 
-	DWORD	dwSfxObj3;			// 발동효과, 타겟
-	DWORD	dwSfxObj4;			// 지속되는 효과 이펙트.
-	DWORD	dwSfxObj5;			// 발동효과, 시전자 
-	DWORD	dwUseMotion;		// 사용 모션
+	DWORD	dwSfxObj;			// Effect object to create 
+	DWORD	dwSfxObj2;			// Effect object to create 
+	DWORD	dwSfxObj3;			// Triggered effect, target
+	DWORD	dwSfxObj4;			// Persistent effect.
+	DWORD	dwSfxObj5;			// Triggered effect, caster 
+	DWORD	dwUseMotion;		// Use motion
 
-	DWORD	dwSndAttack1;		// 효과음 : 공격 1 //client만 사용
+	DWORD	dwSndAttack1;		// Sound effect: attack 1 //client only
 
 #ifdef __CLIENT
-    TCHAR	szIcon[64];			// dds파일 이름 
-	TCHAR	szCommand[256];		// 설명문 
+    TCHAR	szIcon[64];			// dds file name 
+	TCHAR	szCommand[256];		// Description text 
 #endif
 	int		nVer;
 
-	DWORD	dwAdjMonsterGrade;		// 적용 가능 몬스터 등급
+	DWORD	dwAdjMonsterGrade;		// Applicable monster grade
 
-	// 유지 조건
-	DWORD	dwEquipItemKeepSkill;	// 사용된 스킬 유지시 필요한 아이템
+	// Maintain conditions
+	DWORD	dwEquipItemKeepSkill;	// Item required to maintain the used skill
 
-	bool	bCanUseActionSlot;		// 액션 슬롯에 등록할 수 있는 스킬인가
+	bool	bCanUseActionSlot;		// Whether the skill can be registered in an action slot
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -500,7 +500,7 @@ struct SkillProp : CtrlProp
 };
 
 
-// 직업에 따른 factor ENUM
+// Per-job factor ENUM
 enum JOB_PROP_TYPE
 {
 	JOB_PROP_SWD,
@@ -514,27 +514,27 @@ enum JOB_PROP_TYPE
 	JOB_PROP_CRITICAL,
 };
 
-// 직업에 따른 프로퍼티 ( propJob.inc에서 읽어들임 )
+// Per-job properties (read from propJob.inc)
 struct JobProp
 {
-	float	fAttackSpeed;			//공속 
-	float	fFactorMaxHP;			//최대 HP 계산에 사용되는 factor
-	float	fFactorMaxMP;			//최대 MP 계산에 사용되는 factor
-	float	fFactorMaxFP;			//최대 FP 계산에 사용되는 factor
-	float   fFactorDef;				//물리 방어력 계산에 사용되는 factor
-	float	fFactorHPRecovery;		//HP회복 factor
-	float	fFactorMPRecovery;		//MP회복 factor
-	float	fFactorFPRecovery;		//FP회복 factor
-	float	fMeleeSWD;				//WT_MELEE_SWD의 ATK factor
-	float	fMeleeAXE;				//WT_MELEE_AXE의 ATK factor
-	float   fMeleeSTAFF; 			//WT_MELEE_STAFF의 ATK factor
-	float   fMeleeSTICK;			//WT_MELEE_STICK의 ATK factor
-	float   fMeleeKNUCKLE;			//WT_MELEE_KNUCKLE의 ATK factor
-	float   fMagicWAND;				//WT_MAGIC_WAND의 ATK factor 
-	float   fBlocking;				//블록킹 factor
-	float	fMeleeYOYO;				//요요의 ATK factor 
-	float   fCritical;				//크리티컬 처리
-	TCHAR	szMarkFileName[ 32 ];		//마크파일명
+	float	fAttackSpeed;			//Attack speed 
+	float	fFactorMaxHP;			//Factor used in max HP calculation
+	float	fFactorMaxMP;			//Factor used in max MP calculation
+	float	fFactorMaxFP;			//Factor used in max FP calculation
+	float   fFactorDef;				//Factor used in physical defense calculation
+	float	fFactorHPRecovery;		//HP recovery factor
+	float	fFactorMPRecovery;		//MP recovery factor
+	float	fFactorFPRecovery;		//FP recovery factor
+	float	fMeleeSWD;				//WT_MELEE_SWD ATK factor
+	float	fMeleeAXE;				//WT_MELEE_AXE ATK factor
+	float   fMeleeSTAFF; 			//WT_MELEE_STAFF ATK factor
+	float   fMeleeSTICK;			//WT_MELEE_STICK ATK factor
+	float   fMeleeKNUCKLE;			//WT_MELEE_KNUCKLE ATK factor
+	float   fMagicWAND;				//WT_MAGIC_WAND ATK factor 
+	float   fBlocking;				//Blocking factor
+	float	fMeleeYOYO;				//Yoyo ATK factor 
+	float   fCritical;				//Critical handling
+	TCHAR	szMarkFileName[ 32 ];		//Mark file name
 };
 
 typedef	struct	tagRANDOM_ITEM
@@ -544,15 +544,15 @@ typedef	struct	tagRANDOM_ITEM
 	void	SetItemKind( int nItemKind,BOOL bBool );
 	BOOL	IsItemKind( int nItemKind );
 
-	BYTE	m_nTotalNum;	// 발생 아이템 갯수 
-	BYTE	m_nUniqueMax;	// 유니크 아이템 최대 
-	BYTE	m_nUniqueMin;	// 유니크 아이템 최소  
-	WORD	m_nGoldMax;		// 골드 맥스 
-	WORD	m_nAmmoMax;		// 총알 맥스 
-	WORD	m_nDartMax;		// 표창 맥스 
-	WORD	m_nGoldMin;		// 골드 맥스 
-	WORD	m_nAmmoMin;	// 총알 맥스 
-	WORD	m_nDartMin;	// 표창 맥스 
+	BYTE	m_nTotalNum;	// Generated item count 
+	BYTE	m_nUniqueMax;	// Unique item max 
+	BYTE	m_nUniqueMin;	// Unique item min  
+	WORD	m_nGoldMax;		// Gold max 
+	WORD	m_nAmmoMax;		// Bullet max 
+	WORD	m_nDartMax;		// Shuriken max 
+	WORD	m_nGoldMin;		// Gold max 
+	WORD	m_nAmmoMin;	// Bullet max 
+	WORD	m_nDartMin;	// Shuriken max 
 	tagRANDOM_ITEM()
 	{
 		::memset( m_lpQuestFlagArray, 0, sizeof( m_lpQuestFlagArray ) );
@@ -584,7 +584,7 @@ typedef struct	tagDROPITEM
 	DWORD	dwProbability;
 	DWORD	dwLevel;
 	DWORD	dwNumber;
-	DWORD	dwNumber2;	// Min, Max중 Max로 씀.
+	DWORD	dwNumber2;	// Of Min and Max, Max is used.
 }
 DROPITEM,	*LPDROPITEM;
 
@@ -690,64 +690,64 @@ struct MoverProp : CtrlProp
 	FLDropItemAttr		m_kDropItemAttr;
 #endif //__WORLDSERVER
 
-	DWORD	dwStr;	// 힘,                  
-	DWORD	dwSta;	// 체력,
-	DWORD	dwDex;	// 민첩,
-	DWORD	dwInt;	// 지능,
+	DWORD	dwStr;	// Str,                  
+	DWORD	dwSta;	// Sta,
+	DWORD	dwDex;	// Dex,
+	DWORD	dwInt;	// Int,
 	DWORD	dwHR;
 	DWORD   dwER;
-	DWORD	dwRace;		// 종족,
-	DWORD	dwBelligerence;		// 호전성,
-	DWORD	dwGender;	// 성별,
-	DWORD	dwLevel;	// 레벨,
-	DWORD	dwFlightLevel;	// 비행레벨
-	DWORD	dwSize;		// 크기,
+	DWORD	dwRace;		// Race,
+	DWORD	dwBelligerence;		// Aggressiveness,
+	DWORD	dwGender;	// Gender,
+	DWORD	dwLevel;	// Level,
+	DWORD	dwFlightLevel;	// Flight level
+	DWORD	dwSize;		// Size,
 	DWORD   dwClass;
-	BOOL	bIfParts;	// 파츠냐?
-	int		nChaotic;	// 나쁜놈 마이너스/ 좋은넘 플러스
+	BOOL	bIfParts;	// Is it parts?
+	int		nChaotic;	// Bad guy minus / good guy plus
 #ifdef __S1108_BACK_END_SYSTEM
-	DWORD	dwUseable;	// 방어 캐릭수,
+	DWORD	dwUseable;	// Defending character count,
 #else // __S1108_BACK_END_SYSTEM
-	DWORD	dwDefExtent;	// 방어 캐릭수,
+	DWORD	dwDefExtent;	// Defending character count,
 #endif // __S1108_BACK_END_SYSTEM
-	DWORD	dwActionRadius;		// 전투행동번경,
-	DWORD	dwAtkMin;	// 최소타격치,
-	DWORD	dwAtkMax;	// 최대타격치,
+	DWORD	dwActionRadius;		// Combat action change,
+	DWORD	dwAtkMin;	// Min hit value,
+	DWORD	dwAtkMax;	// Max hit value,
 	DWORD	dwAtk1;
 	DWORD	dwAtk2;
 	DWORD	dwAtk3;
-	DWORD	dwAtk4;		// dwHorizontalRate가 이걸로 바뀜.
+	DWORD	dwAtk4;		// dwHorizontalRate was replaced by this.
 //sun: 9,	//__AI_0509
-	FLOAT	fFrame;	// 이동 시 프레임 가중치
+	FLOAT	fFrame;	// Frame weight when moving
 	DWORD	dwOrthograde;
 
-	DWORD	dwThrustRate;	// 찌르기비율,
+	DWORD	dwThrustRate;	// Thrust ratio,
 
 	DWORD	dwChestRate;
 	DWORD	dwHeadRate;  
 	DWORD	dwArmRate;
 	DWORD	dwLegRate;
 
-	DWORD	dwAttackSpeed;	// 공격속도,
+	DWORD	dwAttackSpeed;	// Attack speed,
 	DWORD	dwReAttackDelay;
 	DWORD	dwAddHp;		// ,
 	DWORD	dwAddMp;		// ,
-	DWORD	dwNaturalArmor;	// 자연방어력 
-	int		nAbrasion;	// 마모도
-	int		nHardness;	// 경도
-	DWORD	dwAdjAtkDelay;	// 추가공격속도저하,
+	DWORD	dwNaturalArmor;	// Natural defense 
+	int		nAbrasion;	// Wear degree
+	int		nHardness;	// Hardness
+	DWORD	dwAdjAtkDelay;	// Additional attack speed reduction,
 
 	SAI79::ePropType	eElementType;
-	short				wElementAtk;		// 속성 데미지( 위 속성 타입으로 공격력을 설정한다. )
+	short				wElementAtk;		// Attribute damage (attack power is set using the attribute type above)
 
-	DWORD	dwHideLevel;	// 레벨 안보이는넘이냐..
-	FLOAT	fSpeed;	// 이동속도,
-	DWORD	dwShelter;	// 거주지역,
-	DWORD	dwFlying;	// 비행유무,
-	DWORD	dwJumpIng;	// 높이뛰기 
-	DWORD	dwAirJump;	// 멀리뛰기
-	DWORD	bTaming;	// 조련유무 
-	DWORD	dwResisMgic;	//마법저항 
+	DWORD	dwHideLevel;	// Is this a level-hidden one..
+	FLOAT	fSpeed;	// Move speed,
+	DWORD	dwShelter;	// Habitat,
+	DWORD	dwFlying;	// Flying or not,
+	DWORD	dwJumpIng;	// High jump 
+	DWORD	dwAirJump;	// Long jump
+	DWORD	bTaming;	// Tameable or not 
+	DWORD	dwResisMgic;	//Magic resistance 
 
 	int		nResistElecricity;
 	int		nResistDark;
@@ -756,17 +756,17 @@ struct MoverProp : CtrlProp
 	int		nResistWater;
 	int		nResistEarth;
 	
-	DWORD	dwCash;		// 제공금액
-	DWORD	dwSourceMaterial;	// 제공재료
-	DWORD	dwMaterialAmount;	// 재료양
-	DWORD	dwCohesion;	// 재료응집도
-	DWORD	dwHoldingTime;	// 시체유지시간
-	DWORD	dwCorrectionValue;	// 아이템생성보정값
+	DWORD	dwCash;		// Provided amount
+	DWORD	dwSourceMaterial;	// Provided material
+	DWORD	dwMaterialAmount;	// Material amount
+	DWORD	dwCohesion;	// Material cohesion
+	DWORD	dwHoldingTime;	// Corpse duration
+	DWORD	dwCorrectionValue;	// Item generation correction value
 	EXPINTEGER	nExpValue;
-	int		nFxpValue;		// 비행경험치.
-	DWORD	nBodyState;		// 몸상태,
-	DWORD	dwAddAbility;	// 추가능력,
-	DWORD	bKillable;	// 죽음유무,
+	int		nFxpValue;		// Flight EXP.
+	DWORD	nBodyState;		// Body state,
+	DWORD	dwAddAbility;	// Additional ability,
+	DWORD	bKillable;	// Dead or not,
 
 	DWORD	dwVirtItem[3];
 	DWORD	bVirtType[3]; 
@@ -781,7 +781,7 @@ struct MoverProp : CtrlProp
 	DWORD   dwSndIdle1 ;
 	DWORD   dwSndIdle2 ;
 
-	//gmpbigsun( 20111226 ) 추가됨
+	//gmpbigsun( 20111226 ) added
 	DWORD	dwAreaColor;
 	TCHAR	szMarkFileName[32];
 
@@ -789,12 +789,12 @@ struct MoverProp : CtrlProp
 
 	short   m_nEvasionHP;
 	short	m_nEvasionSec;
-	short   m_nRunawayHP          ; // HP가 10 이하면 도주 
-	short   m_nCallHelperMax       ; // 총 갯수 
-	short   m_nCallHP              ; // 도움요청하기 위한 HP
-	short   m_nCallHelperIdx  [ 5 ]; // 도움요청하기 Id
-	short   m_nCallHelperNum  [ 5 ]; // 도움요청하기 Id
-	short   m_bCallHelperParty[ 5 ]; // 도움요청하기 Id
+	short   m_nRunawayHP          ; // Flee if HP is 10 or below 
+	short   m_nCallHelperMax       ; // Total count 
+	short   m_nCallHP              ; // HP threshold for calling for help
+	short   m_nCallHelperIdx  [ 5 ]; // Call-for-help Id
+	short   m_nCallHelperNum  [ 5 ]; // Call-for-help Id
+	short   m_bCallHelperParty[ 5 ]; // Call-for-help Id
 
 	short   m_dwAttackMoveDelay;
 	short   m_dwRunawayDelay;
@@ -802,39 +802,39 @@ struct MoverProp : CtrlProp
 	short   m_nHelperNum;
 
 #if !defined(__CORESERVER) 
-	int		m_nScanJob;		// 타겟을 검색할때 특정 직업으로 검색하는가. 0 이면 ALL
-	// 공격조건들은 비스트에서 선공으로 지정되어 있을때 얘기다.
-	int		m_nHPCond;		// 타겟이 hp% 이하일때 공격을 함.
-	int		m_nLvCond;		// 타겟과 레벨비교하여 낮으면 공격을 함.
-	int		m_nRecvCondMe;	// 회복 조건.  내hp가 몇%이하로 떨어졌을때?
-	int		m_nRecvCondHow;	// 회복할때 회복할 양 %단위
-	int		m_nRecvCondMP;	// 회복할때 MP소모량 %단위
-	BYTE	m_bMeleeAttack;	// 근접 공격 AI가 있는가?
-	BYTE	m_bRecvCondWho;	// 누구를 치료할꺼냐. 0:지정안됨 1:다른놈 2:나 3:모두.
-	BYTE	m_bRecvCond;	// 치료하냐? 0:치료안함 1:전투중에만 치료함 2:전투/비전투 모두 치료
-	BYTE	m_bHelpWho;		// 도움요청시 - 0:부르지않음 1:아무나  2:같은종족만.
-	BYTE	m_bRangeAttack[ MAX_JOB ];		// 각 직업별 원거리 공격 거리.
-	int		m_nSummProb;	// 소환 확률 : 0이면 소환능력 없음.
-	int		m_nSummNum;		// 한번에 몇마리나 소환하냐.
-	int		m_nSummID;		// 어떤 몬스터?
-	int		m_nHelpRangeMul;	// 도움요청 거리. 시야의 배수
-	DWORD	m_tmUnitHelp;			// 헬프 타이머.
-	int		m_nBerserkHP;		// 버서커가 되기 위한 HP%
-	float	m_fBerserkDmgMul;	// 버서커가 되었을때 데미지 배수.
-	int		m_nLoot;			// 루팅몹인가.
-	int		m_nLootProb;		// 루팅 확률
+	int		m_nScanJob;		// Whether to search targets by a specific job. 0 means ALL
+	// These attack conditions apply when set as aggressive in the beast.
+	int		m_nHPCond;		// Attack when the target is at or below hp%.
+	int		m_nLvCond;		// Compare level with target and attack if lower.
+	int		m_nRecvCondMe;	// Recovery condition. When my hp drops to what % or below?
+	int		m_nRecvCondHow;	// Amount to recover when recovering, in %
+	int		m_nRecvCondMP;	// MP consumed when recovering, in %
+	BYTE	m_bMeleeAttack;	// Is there a melee attack AI?
+	BYTE	m_bRecvCondWho;	// Whom to heal. 0:unspecified 1:others 2:self 3:all.
+	BYTE	m_bRecvCond;	// Heal? 0:no heal 1:heal in combat only 2:heal in both combat and non-combat
+	BYTE	m_bHelpWho;		// When calling for help - 0:don't call 1:anyone 2:same race only.
+	BYTE	m_bRangeAttack[ MAX_JOB ];		// Ranged attack distance for each job.
+	int		m_nSummProb;	// Summon chance: 0 means no summon ability.
+	int		m_nSummNum;		// How many to summon at once.
+	int		m_nSummID;		// Which monster?
+	int		m_nHelpRangeMul;	// Call-for-help distance. Multiple of sight range
+	DWORD	m_tmUnitHelp;			// Help timer.
+	int		m_nBerserkHP;		// HP% needed to become berserk
+	float	m_fBerserkDmgMul;	// Damage multiplier when berserk.
+	int		m_nLoot;			// Is it a looting mob.
+	int		m_nLootProb;		// Looting chance
 	DWORD   m_dwScanQuestId; 
 	DWORD   m_dwScanItemIdx; 
-	int		m_nScanChao;		// 카오, 비카오 검색
+	int		m_nScanChao;		// Chaos / non-chaos search
 #endif // !__CORESERVER
 	
 #ifdef __S1108_BACK_END_SYSTEM
-	float	m_fHitPoint_Rate;		// 몬스터 최대 HP률 // dwAddHp * m_nHitPoint_Rate
-	float	m_fAttackPower_Rate;	// 몬스터 최대 공격률 // dwAtkMin * m_nAttackPower_Rate
-	float	m_fDefence_Rate;		// 몬스터 최대 방어률 // dwAddHp * m_nDefence_Rate
-	float	m_fExp_Rate;			// 몬스터 최대 경험치률 // dwAddHp * m_nExp_Rate
-	float	m_fItemDrop_Rate;		// 몬스터 최대 아이템 드롭률 // dwAddHp * m_nItemDrop_Rate
-	float	m_fPenya_Rate;			// 몬스터 최대 페냐률 // dwAddHp * m_nPenya_Rate
+	float	m_fHitPoint_Rate;		// Monster max HP rate // dwAddHp * m_nHitPoint_Rate
+	float	m_fAttackPower_Rate;	// Monster max attack rate // dwAtkMin * m_nAttackPower_Rate
+	float	m_fDefence_Rate;		// Monster max defense rate // dwAddHp * m_nDefence_Rate
+	float	m_fExp_Rate;			// Monster max EXP rate // dwAddHp * m_nExp_Rate
+	float	m_fItemDrop_Rate;		// Monster max item drop rate // dwAddHp * m_nItemDrop_Rate
+	float	m_fPenya_Rate;			// Monster max Penya rate // dwAddHp * m_nPenya_Rate
 	BOOL	m_bRate;
 #endif // __S1108_BACK_END_SYSTEM
 
@@ -859,8 +859,8 @@ struct MoverProp : CtrlProp
 	MonsterTransform	m_MonsterTransform;
 
 
-// 파티 몬스터
-	struct	FLMonsterKey		//중복된 MoverIndex를 사용할수 있도록하는 객체
+// Party monster
+	struct	FLMonsterKey		//Object that allows using duplicate MoverIndex values
 	{
 		DWORD				dwMoverID;
 		DWORD				dwSequence;
@@ -869,7 +869,7 @@ struct MoverProp : CtrlProp
 	};
 	typedef					std::map< FLMonsterKey, DWORD /* MoverIndex */ >	SummonMonstersMap;
 	SummonMonstersMap		m_mapSummonMonsters;
-// 파티 몬스터
+// Party monster
 	
 	MoverProp()
 	{
@@ -1082,15 +1082,15 @@ class CWndBase;
 
 
 //---------------------------------------------------------------------------------------------
-// 단축 아이콘 정보 - lenahyang 초기화 수정
+// Shortcut icon info - lenahyang initialization fix
 //---------------------------------------------------------------------------------------------
 typedef struct tagSHORTCUT
 {
-// 원본코드 
+// Original code 
 //#if defined ( __CLIENT )
 //	CWndBase* m_pFromWnd   ;
 //	CTexture* m_pTexture   ;
-//	DWORD	m_dwItemId;			//sun: 8차 작업
+//	DWORD	m_dwItemId;			//sun: 8th work
 //	int m_nExtraFrame;			//v19 quick slot bar
 //
 //	tagSHORTCUT::tagSHORTCUT( void ) : m_pFromWnd( NULL ), m_pTexture( NULL ), m_nExtraFrame ( 0 ) {}
@@ -1101,7 +1101,7 @@ typedef struct tagSHORTCUT
 //	DWORD     m_dwIndex    ; 
 //	DWORD     m_dwUserId   ; 
 //	DWORD     m_dwData     ; 
-//	TCHAR     m_szString[MAX_SHORTCUT_STRING]; // SHORTCUT_CHAT일 경우 저장.
+//	TCHAR     m_szString[MAX_SHORTCUT_STRING]; // SHORTCUT_CHAT case: stored.
 //	BOOL IsEmpty() { return m_dwShortcut == SHORTCUT_NONE; }
 //	void Empty() { m_dwShortcut = SHORTCUT_NONE; }
 
@@ -1110,7 +1110,7 @@ typedef struct tagSHORTCUT
 
 	CWndBase*		m_pFromWnd;
 	CTexture*		m_pTexture;
-	DWORD			m_dwItemId;							//sun: 8차 작업
+	DWORD			m_dwItemId;							//sun: 8th work
 	int				m_nExtraFrame;						//v19 quick slot bar
 	DWORD			m_dwShortcut; 
 	DWORD     		m_dwId; 
@@ -1118,7 +1118,7 @@ typedef struct tagSHORTCUT
 	DWORD     		m_dwIndex; 
 	DWORD     		m_dwUserId; 
 	DWORD     		m_dwData; 
-	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT일 경우 저장.
+	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT case: stored.
 
 	tagSHORTCUT::tagSHORTCUT( void )
 	:	m_pFromWnd( NULL ) 
@@ -1159,7 +1159,7 @@ typedef struct tagSHORTCUT
 	DWORD     		m_dwIndex; 
 	DWORD     		m_dwUserId; 
 	DWORD     		m_dwData; 
-	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT일 경우 저장.
+	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT case: stored.
 
 	tagSHORTCUT::tagSHORTCUT( void )
 	:	m_dwShortcut( SHORTCUT_NONE )

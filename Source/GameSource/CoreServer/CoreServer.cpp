@@ -328,10 +328,10 @@ void OnTimer( WORD wTimerID )
 		CTime tmCur		= CTime::GetCurrentTime();
 
 		//////////////////////////////////////////////////////////////////////////
-		// 새해 카운트다운 효과..
+		// New Year countdown effect..
 		int nMonth		= tmCur.GetMonth();
 		int nDay		= tmCur.GetDay();
-		if( nMonth == 12 && nDay == 31 )	// 12월 31일
+		if( nMonth == 12 && nDay == 31 )	// December 31
 		{
 			int nHour	= tmCur.GetHour();
 			int nMin	= tmCur.GetMinute();
@@ -350,9 +350,9 @@ void OnTimer( WORD wTimerID )
 	}
 
 #if !defined(__INTERNALSERVER)
-	if( wTimerID == TIMER_ID_WANTED )	// 현상금 처리 
+	if( wTimerID == TIMER_ID_WANTED )	// Bounty processing 
 	{
-		g_dpCoreSrvr.SendCWWantedList();	// 현상금 리스트를 보낸다.
+		g_dpCoreSrvr.SendCWWantedList();	// Send the bounty list.
 		return;
 	}
 #endif // __INTERNALSERVER

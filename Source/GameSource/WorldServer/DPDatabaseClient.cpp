@@ -204,7 +204,7 @@ CDPDatabaseClient::CDPDatabaseClient()
 
 	ON_MSG( PACKETTYPE_SERIALNUMBER_ACK, OnSerialNumberAck );
 
-	//협동 기부
+	//Cooperative donation
 	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED_ACK, OnCooperativeContributions_ContributionInfo );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK, OnCooperativeContributions_Contribute );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK, OnCooperativeContributions_GetRanking );
@@ -212,12 +212,12 @@ CDPDatabaseClient::CDPDatabaseClient()
 	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM_ACK, OnCooperativeContributions_TryRewardItem );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO_ACK, OnCooperativeContributions_TryWriteItemRewardInfo );
 	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_ACK, OnCooperativeContributions_RewardItem );
-	//협동 기부
+	//Cooperative donation
 
-	//콜로세움
+	//Colosseum
 	ON_MSG( PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, OnColosseum_GetDungeonRankingInfo );
 
-	// 텔레포트 지도
+	// Teleport map
 	ON_MSG( PACKETTYPE_TELEPORT_MAP_POINT_LIST_NOTI, OnTeleportMapPointListNoti );
 
 	//ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_ACK, OnConsignmentSale_UserInfoAck );
@@ -254,7 +254,7 @@ BOOL	CDPDatabaseClient::Run( LPSTR lpszAddr, USHORT uPort, BOOL bSingleThreaded 
 		return FALSE;
 	}
 
-	// 서버 구동 시 시리얼넘버를 제일 먼저 얻기위한 삽질
+	// Hack to obtain the serial number first when the server starts
 	if( CSerialNumber::GetInstance()->IsInit() == false )
 	{
 		CNetSerialNumberRequest::GetInstance()->Request();
@@ -298,7 +298,7 @@ void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DX
 void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DXVECTOR3 & vPos, BOOL bLogout )
 #endif	//__LAYER_1015
 {
-	// 이벤트용 아레나에서는 저장하지 않는다.
+	// Not saved in the event arena.
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
 		return;
@@ -319,7 +319,7 @@ void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DX
 	ar << nLayer;
 #endif	// __LAYER_1015
 
-	// raiders.2006.11.28  저장될 돈 = 인벤돈 + 내 거래창 돈
+	// raiders.2006.11.28  Money to save = inventory money + money in my trade window
 	int nTrade = pUser->m_vtInfo.TradeGetGold();
 	pUser->AddGold( nTrade, FALSE );
 	pUser->Serialize( ar, METHOD_NONE );
@@ -344,12 +344,12 @@ void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DX
 	ar << pUser->GetRestPoint();
 
 	SEND( ar, this, DPID_SERVERPLAYER );
-	//	mulcom	BEGIN100315	베트남 시간 제한
+	//  mulcom  BEGIN100315  Vietnam time limit
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
 		SendTimeLimitUpdateReq( pUser->m_playAccount.lpszAccount, pUser->m_nAccountPlayTime );
 	}
-	//	mulcom	END100315	베트남 시간 제한
+	//  mulcom  END100315  Vietnam time limit
 }
 
 void CDPDatabaseClient::SendRecommend( FLWSUser* pUser, int nValue )
@@ -437,13 +437,13 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 	ar << g_GuildCombatMng.m_nWinGuildCount;
 	ar << g_GuildCombatMng.m_uBestPlayer;
 
-	// 길드 저장
+	// Save guild
 	ar << (u_long)g_GuildCombatMng.m_vecGuildCombatMem.size();
 	for( size_t gcmi = 0 ; gcmi != g_GuildCombatMng.m_vecGuildCombatMem.size() ; ++gcmi )
 	{
 		CGuildCombat::__GuildCombatMember* pGCMember = g_GuildCombatMng.m_vecGuildCombatMem.at( gcmi );
 
-		BOOL bSelectGuild = FALSE; // 출전한 길드인가
+		BOOL bSelectGuild = FALSE; // Is it a guild that took part
 		for( int veci = 0 ; veci < (int)( g_GuildCombatMng.vecRequestRanking.size() ) ; ++veci )
 		{
 			if( veci >= g_GuildCombatMng.m_nMaxGuild )
@@ -459,9 +459,9 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 
 		ar << pGCMember->uGuildId;
 		ar << pGCMember->nGuildPoint;
-		if( bSelectGuild )	// 출전 길드
+		if( bSelectGuild )	// Participating guild
 		{
-			if( g_GuildCombatMng.m_uWinGuildId == pGCMember->uGuildId )	// 승리한 길드
+			if( g_GuildCombatMng.m_uWinGuildId == pGCMember->uGuildId )	// Winning guild
 			{
 				ar << g_GuildCombatMng.GetPrizePenya( 0 );
 				ar << (DWORD)0;
@@ -476,13 +476,13 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 		}
 		else
 		{
-			if( pGCMember->bRequest )	// 신청은 했는데 출전이 안된 길드 수수료 2%
+			if( pGCMember->bRequest )	// Guild that applied but did not take part: 2% fee
 			{
 				ar << (__int64)0;
 				ar << (DWORD)0; //(DWORD)(pGCMember->dwPenya * fNotRequestPercent );
 				ar << (int)0;
 
-				// 바로 우편함으로 지급
+				// Paid out directly to the mailbox
 				CGuild* pGuild = g_GuildMng.GetGuild( pGCMember->uGuildId );
 				if( pGuild )
 				{
@@ -494,7 +494,7 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 					SendQueryPostMail( pGuild->m_idMaster, 0, pItemElem, (int)( pGCMember->dwPenya * fNotRequestPercent ), szMsg, szMsg1 );
 				}
 			}
-			else						// 취소한 길드 수수료 20%
+			else						// Guild that cancelled: 20% fee
 			{
 				ar << (__int64)0;
 				ar << (DWORD)0; //(DWORD)(pGCMember->dwPenya * fRequstCanclePercent );
@@ -502,7 +502,7 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 			}
 		}
 
-		// 참가자 포인트
+		// Participant points
 		ar << (u_long)pGCMember->vecGCSelectMember.size();
 		for( int veci = 0 ; veci < (int)( pGCMember->vecGCSelectMember.size() ) ; ++veci )
 		{
@@ -612,7 +612,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 	{
 #endif	// __ON_ERROR
 
-		// DatabaseServer에서 IP는 설정하지 않고 보내준다.
+		// DatabaseServer sends this without setting the IP.
 		memcpy_s( lpAddrtmp, sizeof( lpAddrtmp ), pUser->m_playAccount.lpAddr, sizeof( lpAddrtmp ) );
 		ar >> pUser->m_playAccount;
 		memcpy_s( pUser->m_playAccount.lpAddr, sizeof( pUser->m_playAccount.lpAddr ), lpAddrtmp, sizeof( pUser->m_playAccount.lpAddr ) );
@@ -636,7 +636,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		pUser->m_nCheerPoint	= 0;
 		pUser->m_dwTickCheer	= GetTickCount() + TICK_CHEERPOINT;
 
-		pUser->SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// 셑팅 빼기
+		pUser->SetStateNotMode( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );	// Remove setting
 
 #ifdef __GUILD_HOUSE_MIDDLE
 		GuildHouseMng->CheckGuildHouseQuest( pUser );
@@ -660,8 +660,8 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		if( !pUser->GetPet() )
 			pUser->SetPetId( NULL_ID );
 
-		pUser->m_pActMover->RemoveStateFlag( OBJSTAF_ACC );			// 비행은 멈춤상태  		
-		pUser->SetAngle( 0.0f );	// 각도 초기화, 임시 코드이므로 원인을 분석하여 수정하도록 하자.
+		pUser->m_pActMover->RemoveStateFlag( OBJSTAF_ACC );			// Flight is in stopped state
+		pUser->SetAngle( 0.0f );	// Reset the angle. This is temporary code, so analyze the cause and fix it.
 
 		//////////////////////////////////////////////////////////////////////////
 		if( g_pEventArenaGlobal->IsArenaChannel() )
@@ -670,7 +670,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		}
 		//////////////////////////////////////////////////////////////////////////
 
-		// 이상타 땜방 dwWorldId가 200이면서 못 들어가는 유저들이 생김
+		// Strange patch: some users with dwWorldId 200 could not enter
 		CWorld* pWorld = g_WorldMng.GetWorld( dwWorldId );
 		if( pWorld && pWorld->VecInWorld( pUser->GetPos() ) == FALSE )
 		{
@@ -703,16 +703,16 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 
 		ar >> nMaximumLevel;
 
-		// 쪽지를 읽어들인다.
+		// Read the note.
 		short nTagCount;
 		ar >> nTagCount;
 
 		TAG_ENTRY tags[MAX_TAGS];
 		for( short i=0; i<nTagCount; ++i )
 		{
-			ar >> tags[i].idFrom;					// 누구에게서 
-			ar >> tags[i].dwDate;					// 언제 
-			ar.ReadString( tags[i].szString, _countof( tags[i].szString ) );		// 쪽지 내용 
+			ar >> tags[i].idFrom;					// From whom
+			ar >> tags[i].dwDate;					// When
+			ar.ReadString( tags[i].szString, _countof( tags[i].szString ) );		// Note content
 		}
 
 		char GuildMemberTime[15] = {0,};
@@ -804,9 +804,9 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		if( pUser->m_nHitPoint == 0 )
 			pUser->m_nHitPoint	= pUser->GetMaxHitPoint();
 
-		pUser->SetHitPoint( pUser->GetHitPoint() );			// max넘은 경우를 대비한다.
-		pUser->SetManaPoint( pUser->GetManaPoint() );		// max넘은 경우를 대비한다.
-		pUser->SetFatiguePoint( pUser->GetFatiguePoint() ); // max넘은 경우를 대비한다.
+		pUser->SetHitPoint( pUser->GetHitPoint() );			// Guard against exceeding max.
+		pUser->SetManaPoint( pUser->GetManaPoint() );		// Guard against exceeding max.
+		pUser->SetFatiguePoint( pUser->GetFatiguePoint() ); // Guard against exceeding max.
 
 		pUser->SetId( NULL_ID );
 		pUser->CheckHonorStat();
@@ -816,7 +816,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 			FLERROR_LOG( PROGRAM_NAME, _T( "an ocular spectrum %d" ), pUser->m_idPlayer );
 			pUser->m_idPlayer	= (u_long)0xffffffff;
 			/*
-			1. 이 경우는 현재 발생하지 않는다. 그러나 만약을 대비하여 추적 로그를 남기도록 한다.
+			1. This case does not currently occur. However, leave a trace log just in case.
 			*/
 			return;
 		}
@@ -856,14 +856,14 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 #ifdef __LAYER_1015
 		if( 
 			GuildHouseMng->IsLoginAble( pUser, dwWorldId, nLayer ) &&
-			pWorld && pWorld->m_linkMap.GetLinkMap( nLayer )							// 해당 레이어가 존재하고
-			&& !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldId )	// 인스턴스 던전이 아닌 경우...
-			&& dwWorldId != WI_WORLD_QUIZ												// 퀴즈이벤트 지역이 아닌 경우
+			pWorld && pWorld->m_linkMap.GetLinkMap( nLayer )							// The layer exists and
+			&& !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldId )	// It is not an instance dungeon...
+			&& dwWorldId != WI_WORLD_QUIZ												// It is not a quiz event area
 			)
 		{
 			g_xWSUserManager->AddPlayer( pUser, dwWorldId, nLayer );
 		}
-		else	// 레이어가 존재하지 않으면 무조건 마을로 이동한다.
+		else	// If the layer does not exist, always move to the town.
 		{
 			pUser->m_vPos = D3DXVECTOR3( 6971.984f, 100.0f, 3336.884f );
 			g_xWSUserManager->AddPlayer( pUser, WI_WORLD_MADRIGAL, nDefaultLayer );
@@ -875,7 +875,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 
 		if( !pUser->IsAuthHigher( AUTH_GAMEMASTER ) )
 		{
-			// 무적, 투명, 초필, 반무적 
+			// Invincible, invisible, super-critical, semi-invincible
 			if( pUser->m_dwMode & ( MATCHLESS_MODE | TRANSPARENT_MODE | ONEKILL_MODE | MATCHLESS2_MODE ) )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal User!! - %s(%07d), m_dwMode:%08x" ), pUser->GetName(), pUser->m_idPlayer, pUser->m_dwMode );
@@ -899,7 +899,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		nOnError	= 706;
 #endif	// __ON_ERROR
 
-		pUser->AddTag( nTagCount, tags );	// 클라이언트에게 쪽지를 보낸다.
+		pUser->AddTag( nTagCount, tags );	// Send the note to the client.
 
 #ifdef __ON_ERROR
 		nOnError	= 8;
@@ -923,9 +923,9 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		{
 			const char* pszLeader	= CPlayerDataCenter::GetInstance()->GetPlayerString( pParty->GetPlayerId( 0 ) );
 			pUser->AddPartyMember( pParty, 0, ( pszLeader? pszLeader: "" ), "" );
-			if( pParty->m_idDuelParty )		// 듀얼중인 파티였다면.
+			if( pParty->m_idDuelParty )		// If it was a party in a duel.
 			{
-				pUser->m_nDuel = 2;			// 듀얼상태를 세팅
+				pUser->m_nDuel = 2;			// Set the duel state
 				pUser->m_idDuelParty = pParty->m_idDuelParty;
 			}
 
@@ -949,7 +949,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		pUser->AddMonsterProp();
 #endif // __S1108_BACK_END_SYSTEM
 
-		// 서버 통합 작업
+		// Server integration work
 		pUser->SetAllAction();
 
 #ifdef __ON_ERROR
@@ -1036,7 +1036,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 #endif	// __ON_ERROR
 
 		{
-			// 게임 진입 시 시스템 펫 각성 효과 적용
+			// Apply the system pet awakening effect on entering the game
 			FLItemElem* pItem	= pUser->GetPetItem();
 			if( pItem )
 				pUser->SetDestParamRandomOptExtension( pItem );
@@ -1047,7 +1047,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		nOnError	= 17;
 #endif	// __ON_ERROR
 
-		// 완주하지 않고 접속을 끊은 놈은 탈락이므로 완주한 놈만 정보를 받게된다. chipi_090317
+		// Anyone who disconnected without finishing is eliminated, so only those who finished receive the info. chipi_090317
 		if( CRainbowRaceMng::GetInstance()->GetState() == CRainbowRaceMng::RR_PROGRESS )
 		{
 			CRainbowRace* pRainbowRace = CRainbowRaceMng::GetInstance()->GetRainbowRacerPtr( pUser->m_idPlayer );
@@ -1060,23 +1060,23 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 
 		CPCBang::GetInstance()->SetPCBangPlayer( pUser, dwPCBangClass );
 
-		//	mulcom	BEGIN100315	베트남 시간 제한
+		//  mulcom  BEGIN100315  Vietnam time limit
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 		{
 			SendTimeLimitInfoReq( pUser->m_idPlayer, pUser->m_playAccount.lpszAccount );
 		}
-		//	mulcom	END100315	베트남 시간 제한
+		//  mulcom  END100315  Vietnam time limit
 
 		if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldId ) )
 		{
-			// 인던 안에서 접속 종료 후 재접속 시 플라리스로 가지 않고 인던 출구로 강제 이동
+			// When reconnecting after disconnecting inside an instance dungeon, force move to the dungeon exit instead of Flaris
 			CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
 		}
 
 		pUser->AddGuildHouseAllInfo( GuildHouseMng->GetGuildHouse( pUser->m_idGuild ) );
 		GuildHouseMng->SetApplyDST( pUser );
-		if( pWorld && GuildHouseMng->IsGuildHouse( pWorld->GetID() ) && static_cast< u_long >( pUser->GetLayer() ) == pUser->m_idGuild )	// 접속지가 길드하우스 이면..
-			pUser->SetIncRestPoint( tLogOut / REST_POINT_TICK * REST_POINT_LOGOUT_INC );	// 로그아웃 휴식 포인트를 증가 시켜준다.
+		if( pWorld && GuildHouseMng->IsGuildHouse( pWorld->GetID() ) && static_cast< u_long >( pUser->GetLayer() ) == pUser->m_idGuild )	// If the login location is a guild house..
+			pUser->SetIncRestPoint( tLogOut / REST_POINT_TICK * REST_POINT_LOGOUT_INC );	// Increase the logout rest points.
 
 		u_long idCampus = pUser->GetCampusId();
 		if( idCampus )
@@ -1092,7 +1092,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		{
 		case CS_VER1:
 			{
-				COOPERATIVE_CONTRIBUTIONS().TryReward_LoginUser( *pUser );		// 협동 기부 보상 체크
+				COOPERATIVE_CONTRIBUTIONS().TryReward_LoginUser( *pUser );		// Check cooperative donation rewards
 			}
 			break;
 		default:
@@ -1134,7 +1134,7 @@ void CDPDatabaseClient::OnGCResultValue( CAr & ar )
 		g_GuildCombatMng.m_GCResultValueGuild.push_back( ResultValueGuild );
 	}
 
-	// 베스트 플레이어 관련 정보
+	// Best player related info
 	g_GuildCombatMng.m_GCResultValuePlayer.clear();
 	ar >> uSize;
 	for( i = 0 ; i < (int)( uSize ) ; ++i )
@@ -1150,7 +1150,7 @@ void CDPDatabaseClient::OnGCResultValue( CAr & ar )
 void CDPDatabaseClient::OnGCPlayerPoint( CAr & ar )
 {
 	g_GuildCombatMng.m_vecGCPlayerPoint.clear();
-	// 길드대전 개인 포인트
+	// Guild war personal points
 	u_long uSize;
 	ar >> uSize;
 	for( int i = 0 ; i < (int)( uSize ) ; ++i )
@@ -1187,7 +1187,7 @@ void CDPDatabaseClient::OnAllGuildCombat( CAr & ar, DPID, DPID )
 	ar >> g_GuildCombatMng.m_nWinGuildCount;
 	ar >> g_GuildCombatMng.m_uBestPlayer;
 
-	// 참가한 인원수
+	// Number of participants
 	ar >> uSize;
 	for( u_long i = 0 ; i < uSize ; ++i )
 	{
@@ -1202,16 +1202,16 @@ void CDPDatabaseClient::OnAllGuildCombat( CAr & ar, DPID, DPID )
 		}
 	}
 
-	// 길드 보상 관련 정보
+	// Guild reward related info
 	OnGCResultValue( ar );
 
-	// 길드대전 플레이어 포인트
+	// Guild war player points
 	OnGCPlayerPoint( ar );
 
 	g_GuildCombatMng.SetNpc();
 
 }
-// 참가 신청
+// Application
 void CDPDatabaseClient::OnInGuildCombat( CAr & ar, DPID, DPID )
 {
 	u_long idGuild;
@@ -1229,14 +1229,14 @@ void CDPDatabaseClient::OnInGuildCombat( CAr & ar, DPID, DPID )
 		{
 			CString str;
 
-			// 전체 페냐가 0일경우
+			// If the total Penya is 0
 			if( dwExistingPenya == 0 )
 			{
 				str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_APP_CONFIRM), 0, dwPenya );
 			}
 			else
 			{
-				// 전체 금액이 있으면 추가되는 페냐를 빼서 계산..
+				// If there is a total amount, subtract the added Penya to calculate..
 				str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_APP_CONFIRM), dwExistingPenya, dwPenya-dwExistingPenya  );
 			}
 
@@ -1245,8 +1245,8 @@ void CDPDatabaseClient::OnInGuildCombat( CAr & ar, DPID, DPID )
 		}
 
 		CString strMsg;
-		// 길드대전 신청이 완료되었습니다.
-		strMsg.Format( prj.GetText( TID_GAME_GUILDCOMBAT_REQUEST_GUILDCOMBAT ) );	// "수정해야함 : 길드대전에 신청하였습니다. 매주 토요일 17시에 길드대전이 시작됩니다 로 수정할까?? ㅎㅎ " );
+		// Guild war application completed.
+		strMsg.Format( prj.GetText( TID_GAME_GUILDCOMBAT_REQUEST_GUILDCOMBAT ) );	// "To be fixed: You applied for the guild war. The guild war starts every Saturday at 17:00. Maybe change it to this?? haha " );
 		g_xWSUserManager->AddGuildMsg( pGuild, strMsg );
 		strMsg.Format( prj.GetText(TID_GAME_GUILDCOMBAT_APP) );
 		g_xWSUserManager->AddGuildMsg( pGuild, strMsg );
@@ -1280,12 +1280,12 @@ void CDPDatabaseClient::OnOutGuildCombat( CAr & ar, DPID, DPID )
 			if( IsValidObj( pMaster ) )
 			{
 				CString strMsg;
-				strMsg.Format( prj.GetText( TID_GAME_GUILDCOMBAT_EXPENSE_RETURN ) );	// "수정해야함 : 대전 참가비는 대전이 끝나고 반환됩니다" );
+				strMsg.Format( prj.GetText( TID_GAME_GUILDCOMBAT_EXPENSE_RETURN ) );	// "To be fixed: The war entry fee is returned after the war ends" );
 				pMaster->AddText( strMsg );
 			}
 
 			CString strMsg;
-			//신청하신 길드대전을 취소했습니다.
+			//You cancelled your guild war application.
 			strMsg.Format( prj.GetText(TID_GAME_GUILDCOMBAT_CANCEL) );
 			g_xWSUserManager->AddGuildMsg( pGuild, strMsg );
 			g_xWSUserManager->AddGCIsRequest( idGuild, g_GuildCombatMng.IsRequestWarGuild( idGuild, TRUE ) );
@@ -1577,7 +1577,7 @@ void CDPDatabaseClient::OnBaseGameSetting( CAr & ar, DPID, DPID )
 			{
 				CRespawnInfo* pRespawnInfo	= &( pRespawner->m_vRespawnInfo[RESPAWNTYPE_REGION][i] );
 
-				if( pRespawnInfo->m_dwType == OT_MOVER )	// 몬스터 리스폰
+				if( pRespawnInfo->m_dwType == OT_MOVER )	// Monster respawn
 				{
 					MoverProp* pMoverProp	= prj.GetMoverProp( pRespawnInfo->m_dwIndex );
 					if( pMoverProp && pMoverProp->dwFlying == 0 && pMoverProp->dwLevel > 0 && pMoverProp->dwLevel <= MAX_MONSTER_LEVEL )
@@ -1587,7 +1587,7 @@ void CDPDatabaseClient::OnBaseGameSetting( CAr & ar, DPID, DPID )
 #endif	// _DEBUG
 						CEventGeneric::GetInstance()->AddRegionGeneric( pMoverProp->dwLevel, pWorld->GetID(), pRespawnInfo );
 #ifdef __EVENTLUA_SPAWN
-						if( pWorld->GetID() == WI_WORLD_MADRIGAL )	// 현재까지는 마드리갈 대륙에만 출현한다.
+						if( pWorld->GetID() == WI_WORLD_MADRIGAL )	// For now, it appears only on the Madrigal continent.
 							prj.m_EventLua.SetAddSpawnRegion( pWorld->GetID(), pRespawnInfo->m_rect );		
 #endif // __EVENTLUA_SPAWN
 					}	// if
@@ -1745,7 +1745,7 @@ void CDPDatabaseClient::OnMonsterPropSetting( CAr & ar, DPID, DPID )
 #endif // __S1108_BACK_END_SYSTEM
 
 
-	//neodeath OnMonsterPropSetting이 마지막 서버 세팅이므로, 기간제 알람을 가동한다.
+	//neodeath OnMonsterPropSetting is the last server setting, so start the time-limited alarm.
 	PERIOD_REPETITION_ALARM_MNG().Start();
 }
 
@@ -1877,10 +1877,10 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 	g_DPSrvr.OnLogItem( kLogItemInfo, pItemElem, nItemNum );
 
 
-// 	// 	Action값의 의미..
-// 	// 	숫자일때..
-// 	// 	1 - 유료아이템 사용.
-// 	// 	2 - 유료아이템 사용 만료.
+//   //   Meaning of the Action value..
+//   //   When it is a number..
+//   //   1 - Paid item used.
+//   //   2 - Paid item use expired.
 // 
 // 	BEFORESENDDUAL( ar, PACKETTYPE_LOG_ITEM, DPID_UNKNOWN, DPID_UNKNOWN );
 // 	ar.WriteString( Action );
@@ -1891,7 +1891,7 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 // 		ar.WriteString( pUser->GetName() );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+//   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
 // 	u_long idSendPlayer, idRecvPlayer;
 // 	idSendPlayer = idRecvPlayer = 0;
 // 
@@ -1915,7 +1915,7 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 // 	ar << idRecvPlayer;
 // 	//////////////////////////////////////////////////////////////////////////
 // 
-// 	// chipi_090623 수정 - 첫 접속시 만료된 버프인 경우 월드가 없는 상태로 들어온다. // Begin
+//   // chipi_090623 fix - For a buff that expired on first login, it comes in without a world. // Begin
 // 	// ar << pUser->GetWorld()->GetID();
 // 	DWORD dwWorldId = pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
 // 	ar << dwWorldId;
@@ -2164,7 +2164,7 @@ void CDPDatabaseClient::SendGuildContribution( CONTRIBUTION_CHANGED_INFO & info,
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_WD_GUILD_CONTRIBUTION, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << info; 
-	ar << nLevelUp;	// 레벨업 1 : 0( 했으면 1 )
+	ar << nLevelUp;	// Level up 1 : 0 ( 1 if done )
 	ar << nMemberLevel;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
@@ -2180,7 +2180,7 @@ void CDPDatabaseClient::UpdateGuildRanking()
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_UPDATE_GUILD_RANKING, DPID_UNKNOWN, DPID_UNKNOWN );
 
-	ar << static_cast<int>(1); // 월드 서버에서 요청
+	ar << static_cast<int>(1); // Request from the world server
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -2188,7 +2188,7 @@ void CDPDatabaseClient::UpdateGuildRankingUpdate()
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_UPDATE_GUILD_RANKING_DB, DPID_UNKNOWN, DPID_UNKNOWN );
 
-	ar << static_cast<int>(1); // 월드 서버에서 요청
+	ar << static_cast<int>(1); // Request from the world server
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -2196,7 +2196,7 @@ void CDPDatabaseClient::OnGuildBank( CAr & ar, DPID, DPID )
 {
 	int nCount;
 
-	// 1. 몇개의 길드 뱅크 정보가 들어왔는지 Serialize한다.
+	// 1. Serialize how many guild bank entries came in.
 	ar >> nCount;
 
 	if( nCount <= 0 )
@@ -2208,16 +2208,16 @@ void CDPDatabaseClient::OnGuildBank( CAr & ar, DPID, DPID )
 		FLINFO_LOG( PROGRAM_NAME, _T( "[ RECEIVE GUILD BANK DATA. COUNT:(%d) ]" ), nCount );
 	}
 
-	// 2. 루프를 돌며 길드창고 정보를 Serialize한다.
+	// 2. Loop and serialize the guild bank info.
 	for (int i=0; i<nCount; ++i)
 	{
 		int nGuildId = 0, nGoldGuild = 0;
 
-		// 2-1 길드 핸들값을 받는다.
+		// 2-1 Receive the guild handle value.
 		ar >> nGuildId;
 		ar >> nGoldGuild;
 
-		// 2-2 핸들값으로 길드매니져에서 길드 정보를 포인트하여 창고정보를 Serialize한다.
+		// 2-2 Use the handle value to point to the guild info in the guild manager and serialize the bank info.
 		CGuild* pGuild = g_GuildMng.GetGuild( nGuildId );
 		if( pGuild )
 		{
@@ -2229,7 +2229,7 @@ void CDPDatabaseClient::OnGuildBank( CAr & ar, DPID, DPID )
 			if( pGuild->m_GuildBank.m_bAllocedSerialNumber == FALSE )
 			{
 			pGuild->m_GuildBank.ReallocSerialNumber();
-			g_DPSrvr.UpdateGuildBank( pGuild, GUILD_PUT_ITEM );	// GUILD_PUT_ITEM 임시
+			g_DPSrvr.UpdateGuildBank( pGuild, GUILD_PUT_ITEM );	// GUILD_PUT_ITEM temporary
 			}
 			//////////////////////////////////////////////////////////////////////////
 			*/
@@ -2242,7 +2242,7 @@ void CDPDatabaseClient::OnGuildBank( CAr & ar, DPID, DPID )
 		else
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ GUILD NOT FOUND. GUILD_ID(%06d) ]" ), nGuildId );
-			// 임시로 템프변수 만들어서 받기 banktmp
+			// Receive into a temporary variable banktmp for now
 			CGuild tempGuild;
 			tempGuild.m_GuildBank.Deserialize( ar );
 		}
@@ -2629,7 +2629,7 @@ void CDPDatabaseClient::OnGetMailItem( CAr & ar, DPID, DPID )
 			FLWSUser* pUser	= (FLWSUser*)prj.GetUserByID( idReceiver );
 			if( IsValidObj( pUser ) )
 			{
-				if( g_uIdofMulti== uQuery )		// 편지 받기 요청 주체면 아이템 생성, 우편 아이템 제거
+				if( g_uIdofMulti== uQuery )		// If this is the requester of receiving the letter, create the item and remove the mail item
 				{
 					if( pUser->CreateItem( pMail->m_pItemElem ) )
 					{
@@ -2643,7 +2643,7 @@ void CDPDatabaseClient::OnGetMailItem( CAr & ar, DPID, DPID )
 						itemRestore.Empty();
 					}
 				}
-				else	// 우편 아이템 받기 요청 주체가 아니면, 우편 아이템 제거
+				else	// If this is not the requester of receiving the mail item, remove the mail item
 				{
 					pUser->AddRemoveMail( nMail, CMail::item );
 					itemRestore.Empty();
@@ -3278,7 +3278,7 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 		if( nCount >= MAX_CHARACTER_SLOT || nCount < 1 )
 		{
 			pUser->AddDefinedText( TID_GAME_SEALCHAR_NO_CHARSEND );
-			g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser에는 소켓번호가 들어가 있다.
+			g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 		}
 		else
 		{
@@ -3337,7 +3337,7 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 				//		g_xWSUserManager->DestroyPlayer( pUser );
 				//		g_xWSUserManager->RemoveUser( pUser->m_dwSerial );
 				//		g_DPCoreClient.SendKillPlayer( pUser->m_idPlayer, pUser->m_idPlayer );
-				g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser에는 소켓번호가 들어가 있다.
+				g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 			}
 		}
 	}
@@ -3414,7 +3414,7 @@ void CDPDatabaseClient::OnElectionIncVote( CAr & ar, DPID, DPID )
 		if( IsValidObj( pUser ) )	//
 		{
 			pUser->SetElection( pElection->GetId() );
-			// 투표 참여 버프
+			// Voting participation buff
 			PT_ITEM_SPEC pProp		= g_xSpecManager->GetSpecItem( ITEM_INDEX( 20036, II_SYS_SYS_VOTE_THANKS ) );
 			if( pProp != NULL )
 			{
@@ -3426,7 +3426,7 @@ void CDPDatabaseClient::OnElectionIncVote( CAr & ar, DPID, DPID )
 	{
 		// *print
 		if( IsValidObj( pUser ) )
-			pUser->AddDefinedText( TID_GAME_ELECTION_INC_VOTE_E004 );	// 이미 투표에 참여하셨습니다.
+			pUser->AddDefinedText( TID_GAME_ELECTION_INC_VOTE_E004 );	// You have already voted.
 	}
 }
 
@@ -3658,13 +3658,13 @@ void CDPDatabaseClient::OnTaxInfo( CAr & ar, DPID, DPID )
 		}
 	}
 	ar >> bToAllClient;
-	if( bToAllClient )	// 세율 변경 시점
+	if( bToAllClient )	// Tax rate change time
 	{
 		g_xWSUserManager->AddTaxInfo();
 		if( g_eLocal.GetState( EVE_SECRETROOM ) )
 			g_DPCoreClient.SendCaption( GETTEXT(TID_GAME_TAX_CHANGENEXT) );
 
-		// 사냥터용 비밀의 방에 있는 놈들을 쫓아낸다.
+		// Kick out those in the hunting ground secret room.
 		CWorld* pWorld = g_WorldMng.GetWorld( WI_DUNGEON_SECRET_0 );
 		if( !pWorld )
 			return;
@@ -3764,7 +3764,7 @@ void CDPDatabaseClient::OnRainbowRaceInfo( CAr & ar, DPID, DPID )
 	int nSize;
 	DWORD dwPlayerId;
 
-	// 신청자 목록을 받아서 등록한다.
+	// Receive the applicant list and register it.
 	ar >> nSize;
 	for( int i=0; i<nSize; i++ )
 	{
@@ -3772,7 +3772,7 @@ void CDPDatabaseClient::OnRainbowRaceInfo( CAr & ar, DPID, DPID )
 		CRainbowRaceMng::GetInstance()->SetApplication( dwPlayerId );
 	}
 
-	// 이전 대회 랭킹 정보를 받아온다.
+	// Get the previous tournament ranking info.
 	std::vector<DWORD> vec_dwPrevRanking;
 	ar >> nSize;
 	for( int i=0; i<nSize; i++ )
@@ -3946,7 +3946,7 @@ void CDPDatabaseClient::OnAddCoupleExperience( CAr & ar, DPID, DPID )
 	CCoupleHelper::Instance()->OnAddCoupleExperience( ar );
 }
 
-void CDPDatabaseClient::SendFunnyCoinReqUse( DWORD dwPlayerId, FLItemElem* pItemElem )	// 퍼니코인을 사용했음을 TransServer에 알린다.
+void CDPDatabaseClient::SendFunnyCoinReqUse( DWORD dwPlayerId, FLItemElem* pItemElem )	// Notify TransServer that Funny Coins were used.
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_FUNNYCOIN_REQ_USE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << dwPlayerId;
@@ -3954,7 +3954,7 @@ void CDPDatabaseClient::SendFunnyCoinReqUse( DWORD dwPlayerId, FLItemElem* pItem
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPDatabaseClient::OnFunnyCoinAckUse( CAr & ar, DPID, DPID )	// 퍼니코인 사용에 대한 응답을 TranServer로 부터 받았다.
+void CDPDatabaseClient::OnFunnyCoinAckUse( CAr & ar, DPID, DPID )	// Received the response about Funny Coin use from TransServer.
 {
 	CFunnyCoin::GetInstance()->OnFunnyCoinAckUse( ar );
 }
@@ -3986,7 +3986,7 @@ void CDPDatabaseClient::OnTimeLimitInfoAck( CAr & ar, DPID, DPID )
 		pUser->m_nAccountPlayTime = nPlayTime;
 		pUser->AddAccountPlayTime();
 
-		//	mulcom	BEGIN100315	베트남 시간 제한
+		//  mulcom  BEGIN100315  Vietnam time limit
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 		{
 			if( pUser->m_nAccountPlayTime != -1 )
@@ -3994,7 +3994,7 @@ void CDPDatabaseClient::OnTimeLimitInfoAck( CAr & ar, DPID, DPID )
 				pUser->AddBuff( BUFF_EQUIP, ITEM_INDEX( 26811, II_VIETNAM_BUFF01 ), 1, 999999999, 0, BT_TICK );	// TODO
 			}
 		}
-		//	mulcom	END100315	베트남 시간 제한
+		//  mulcom  END100315  Vietnam time limit
 	}
 }
 
@@ -4125,7 +4125,7 @@ void CDPDatabaseClient::OnGuildHousePacket( CAr & ar, DPID, DPID )
 			if( pGuildHouse->OnGuildHousePacket( nPacketType, gfi, nIndex ) )
 				pGuildHouse->SendWorldToClient( nPacketType, gfi, nIndex );
 		}
-		else	// 테스트용 코드
+		else	// Test code
 		{
 			pGuildHouse->AfterFailedGuildHousePacket( nPacketType, gfi, nIndex );
 		}
@@ -4347,7 +4347,7 @@ void CDPDatabaseClient::OnCooperativeContributions_Contribute( CAr & ar, DPID, D
 	if( pContribution == NULL )
 		return;
 
-	pUser->AddCooperativeContributions_Info( *pContribution );					//갱신정보만 보내줘야하나 갑작스런 기획 변경으로 귀차니즘에 의해 정보 모두 보내줌
+	pUser->AddCooperativeContributions_Info( *pContribution );					//Only the updated info should be sent, but due to a sudden design change and laziness, all info is sent
 }
 
 void CDPDatabaseClient::OnCooperativeContributions_GetRanking( CAr & ar, DPID, DPID )
@@ -4519,7 +4519,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 
 	FLSnapshot_RegistAck ack;
 
-	//1. 등록 카운트 체크
+	//1. Check registration count
 	const int nRemainDefaultCount	= CONSIGNMENT_SALE_SPEC().m().nDefaultRegistLimit - kDBAck.m_dwDefaultRegistCount;
 	const int nRemainItemCount		= FLConsignmentSale::GetExtendRegistCountMax( *pUser ) - kDBAck.m_dwItemRegistCount;
 	if( nRemainDefaultCount <= 0 && nRemainItemCount <= 0 )
@@ -4535,7 +4535,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 		eRegistMode			= ITEM_REGIST_MODE;
 
 
-	//2. 아이템 찾아서
+	//2. Find the item
 	FLItemElem* pItem		= pUser->m_Inventory.GetAtId( kDBAck.m_dwItemObjID );
 	if( pItem == NULL )
 	{
@@ -4559,7 +4559,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 	if( pUser->IsUsing( pItem ) == TRUE )
 	{
 		pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMRESEARCH01 );
-		ack.m_eResult					= FLSnapshot_RegistAck::E_FAILURE;		//@@@@@@@@@ 사용 중인 아이템 입니다.
+		ack.m_eResult					= FLSnapshot_RegistAck::E_FAILURE;		//@@@@@@@@@ This item is in use.
 		pUser->AddPacket( &ack );
 		return;
 	}
@@ -4583,11 +4583,11 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 	}
 
 
-	//3. 세금
+	//3. Tax
 	const int nTotPrice			= kDBAck.m_nItemCost;// * kReq.m_shItemCount;
 	const int nTax				= FLConsignmentSale::GetTax( pUser, nTotPrice );
 
-	//4. 골드 까고
+	//4. Deduct gold
 	if( pUser->CheckUserGold( nTax, false ) == false )
 	{
 		ack.m_eResult					= FLSnapshot_RegistAck::E_FAILURE;
@@ -4599,7 +4599,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 	pUser->AddGold( -nTax );
 	CDPSrvr::PutPenyaLog( pUser, "s", "ConsignmentSale RegistStart", nTax );
 
-	//5. 인벤에서 아이템 삭제
+	//5. Delete the item from the inventory
 	FLItemElem kRegistItem		= *pItem;
 	kRegistItem.m_nItemNum		= kDBAck.m_nItemCount;
 
@@ -4613,7 +4613,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 	g_dpDBClient.SavePlayer( pUser, dwWorldId, pUser->GetPos() );
 #endif	// __LAYER_1015
 
-	// 등록 가능 개수 확장 아이템 버프의 남은 시간을 계산해서 기본등록시간 미만일 경우 남은 시간 만큼만 등록가능시간을 셋팅한다.
+	// Calculate the remaining time of the registration-count expansion item buff, and if it is less than the basic registration time, set the registrable time to only the remaining time.
 	size_t uRegRemainHour	= CONSIGNMENT_SALE_SPEC().m().nSaleHour;
 	IBuff* pBuff			= pUser->GetBuffByIk3( IK3_TRADEREGISTERITEM );
 	if( pBuff != NULL && nRemainDefaultCount <= 0 && nRemainItemCount > 0 )
@@ -4623,7 +4623,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 		uRegRemainHour		= min( static_cast< DWORD >( CONSIGNMENT_SALE_SPEC().m().nSaleHour ), ( dwBuffRemainHour + 1 ) );
 	}
 
-	//6. 보내준다.
+	//6. Send it.
 	FLPacketWDB_RegistReq kReqDB;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	kReqDB.m_nPrice			= kDBAck.m_nItemCost;//nTotPrice;
@@ -4680,7 +4680,7 @@ void CDPDatabaseClient::OnConsignmentSale_SellItemNoti( CAr & ar, DPID, DPID )
 		return;
 	}
 
-	//@@@@@@@@@@@@@@@@@@@@@@@@@@ 판매되었습니다.
+	//@@@@@@@@@@@@@@@@@@@@@@@@@@ Sold.
 
 }
 
@@ -4733,7 +4733,7 @@ void CDPDatabaseClient::OnConsignmentSale_CancelRegistedAck( CAr & ar, DPID, DPI
 		switch( kDBAck.m_eResult )
 		{
 		case FLPacketWDB_CancelRegistedAck::E_AREADY_CANCELED:
-			//@@@@@@@@이미 지워진 아이템 입니다.
+			//@@@@@@@@This item has already been deleted.
 			break;
 		case FLPacketWDB_CancelRegistedAck::E_FAILURE:	
 			__noop;
@@ -4785,7 +4785,7 @@ void CDPDatabaseClient::OnConsignmentSale_GetPriceAck( CAr & ar, DPID, DPID )
 	FLWSUser* pUser = g_xWSUserManager->GetUserByPlayerID( kDBAck.m_uPlayerID );
 	if( IsValidObj( pUser ) == FALSE )
 	{
-		//예약 취소
+		//Cancel reservation
 		FLPacketWDB_ClearReservedInfoNoti kNoti;
 		kNoti.m_u64SaleSRL	= kDBAck.m_u64SaleSRL;
 		g_dpDBClient.SendPacket( &kNoti );
@@ -4805,7 +4805,7 @@ void CDPDatabaseClient::OnConsignmentSale_GetPriceAck( CAr & ar, DPID, DPID )
 		{
 		case FLPacketWDB_GetPriceAck::E_CANNOT_BUY_SAME_OWNER_ITEM:
 			ack.m_eResult	= FLSnapshot_BuyItemAck::E_FAILURE;
-			pUser->AddDefinedText( TID_MMI_TRADESYSTEM_MYITEMREGISTBUYFAILD01 );		//@@@@@ 자신의 아이템은 살수 없습니다.
+			pUser->AddDefinedText( TID_MMI_TRADESYSTEM_MYITEMREGISTBUYFAILD01 );		//@@@@@ You cannot buy your own item.
 			break;
 		case FLPacketWDB_GetPriceAck::E_ALREADY_DELETE:
 			ack.m_eResult	= FLSnapshot_BuyItemAck::E_ALREADY_DELETE;
@@ -4828,10 +4828,10 @@ void CDPDatabaseClient::OnConsignmentSale_GetPriceAck( CAr & ar, DPID, DPID )
 		return;
 	}
 
-	//4. 골드 까고
+	//4. Deduct gold
 	if( pUser->CheckUserGold( kDBAck.m_nPrice, false ) == false )
 	{
-		//예약 취소
+		//Cancel reservation
 		FLPacketWDB_ClearReservedInfoNoti kNoti;
 		kNoti.m_u64SaleSRL	= kDBAck.m_u64SaleSRL;
 		g_dpDBClient.SendPacket( &kNoti );
@@ -4902,7 +4902,7 @@ void CDPDatabaseClient::OnConsignmentSale_BuyItemAck( CAr & ar, DPID, DPID )
 		return;
 	}
 
-	//구매 ack
+	//Purchase ack
 	PT_ITEM_SPEC pSpec		= g_xSpecManager->GetSpecItem( kDBAck.m_dwItemID );
 	if( pSpec == NULL )
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ITEM ID(%u) ]" ), kDBAck.m_dwItemID );
@@ -4933,7 +4933,7 @@ void CDPDatabaseClient::OnConsignmentSale_CollectSaleGoldAck( CAr & ar, DPID, DP
 		switch( kDBAck.m_eResult )
 		{
 		case FLPacketWDB_CollectSaleGoldAck::E_AREADY_COLLECT:
-			//@@@@@@@@이미 지워진 정산 입니다.
+			//@@@@@@@@This settlement has already been deleted.
 			break;
 		case FLPacketWDB_CollectSaleGoldAck::E_FAILURE:	
 			__noop;
@@ -4947,7 +4947,7 @@ void CDPDatabaseClient::OnConsignmentSale_CollectSaleGoldAck( CAr & ar, DPID, DP
 		return;
 	}
 
-	//구매 ack
+	//Purchase ack
 
 
 	pUser->AddPacket( &kAck );
@@ -5078,9 +5078,9 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 		return;
 	}
 
-	if( fromTrans.bSuccess == true )	// 길드 뱅크 업데이트 성공
+	if( fromTrans.bSuccess == true )	// Guild bank update succeeded
 	{
-		// 유저에게 아이템 지급
+		// Give the item to the user
 		if( pUser->m_Inventory.Add( &fromTrans.kOutputItemElem ) == FALSE )
 		{
 			FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_ITEM" ), _T( "[ FAILED CREATE ITEM for PLAYER. GUILD_ID(%06d), PLAYER_ID(%07d), ITEM_SERIAL(%u) ]" )
@@ -5097,14 +5097,14 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 //		g_DPSrvr.PutItemLog( pUser, "Y", "GUILDBANK", &fromTrans.kOutputItemElem );
 		g_DPSrvr.SendPutItemLog( pUser, "Y", "GUILDBANK", pUser->GetName(), &fromTrans.kOutputItemElem, fromTrans.kOutputItemElem.m_nItemNum );
 
-		// 클라이언트에게 아이템이 인벤토리에 추가됨을 알린다.
+		// Notify the client that the item was added to the inventory.
 		pUser->AddGetItemGuildBank( &fromTrans.kOutputItemElem );
-		// 자신을 제외한 모든 클라이언트에게 알려준다.
+		// Notify all clients except oneself.
 		g_xWSUserManager->AddGetItemElem( pUser, &fromTrans.kOutputItemElem );
 
 		return;
 	}
-	else								// 길드 뱅크 업데이트 실패
+	else								// Guild bank update failed
 	{
 		FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_ITEM" ), _T( "[ FAILED UPDATE DB GUILD BANK TABLE. GUILD_ID(%06d), PLAYER_ID(%07d) ]" )
 			, fromTrans.dwGuildID, fromTrans.dwPlayerID );
@@ -5163,9 +5163,9 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 	aLogItem.kLogItem.nQuantity = nOutputGold;
 	//////////////////////////////////////////////////////////////////////////
 
-	if( fromTrans.bSuccess == true )	// 길드 뱅크 업데이트 성공
+	if( fromTrans.bSuccess == true )	// Guild bank update succeeded
 	{
-		// 유저에게 골드 지급
+		// Give gold to the user
 		if( pUser->AddGold( nOutputGold, FALSE ) == FALSE )
 		{
 			FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_GOLD" ), _T( "[ FAILED ADD GOLD for PLAYER. GUILD_ID(%06d), PLAYER_ID(%07d), GOLD(%d) ]" )
@@ -5181,7 +5181,7 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 			return;
 		}
 
-		pUser->AddGetGoldGuildBank( nOutputGold, 0, pUser->m_idPlayer, 0 );	// 0은 업데이트 시킨 클라에게 
+		pUser->AddGetGoldGuildBank( nOutputGold, 0, pUser->m_idPlayer, 0 );	// 0 is for the client that triggered the update
 
 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 
@@ -5199,13 +5199,13 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 			FLWSUser* pOtherUser			= g_xWSUserManager->GetUserByPlayerID( pGuildMember->m_idPlayer );
 			if( IsValidObj( pOtherUser ) && pOtherUser != pUser )
 			{
-				pOtherUser->AddGetGoldGuildBank( nOutputGold, 2, pUser->m_idPlayer, 0 );	// 2는 업데이트 해야할 클라이게
+				pOtherUser->AddGetGoldGuildBank( nOutputGold, 2, pUser->m_idPlayer, 0 );	// 2 is for clients that need to be updated
 			}
 		}
 
 		return;
 	}
-	else								// 길드 뱅크 업데이트 실패
+	else								// Guild bank update failed
 	{
 		FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_GOLD" ), _T( "[ FAILED UPDATE DB GUILD TABLE. GUILD_ID(%06d), PLAYER_ID(%07d), GOLD(%u) ]" )
 			, fromTrans.dwGuildID, fromTrans.dwPlayerID, fromTrans.dwOutputGold );

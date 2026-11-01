@@ -4,7 +4,7 @@
 #include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
-// CWnd 의 기본모델
+// Basic model of CWnd
 class CWndWidget3 : public CWndNeuz
 {
 public:
@@ -25,7 +25,7 @@ public:
 	virtual HRESULT DeleteDeviceObjects();
 };
 
-// 각성 재굴림
+// Awakening reroll
 class CWndReawakening : public CWndNeuz			
 {
 public:
@@ -79,7 +79,7 @@ protected:
 protected:
 	DWORD m_dwSlotItem;
 	DWORD m_dwMaterialItem;
-	BOOL m_bRPushed;			//같은 영역에서 push 와 up이 일어났는가의 체크 flag
+	BOOL m_bRPushed;			//Flag to check whether push and up occurred in the same area
 	BOOL m_bAnimationEnd;
 	BOOL m_bStopForGoal;
 	float m_fOffset;
@@ -98,10 +98,10 @@ protected:
 		DATA( const T_RANDOMOPTION_EXT& kData );
 	};
 
-	std::deque< DATA > m_queVirtualSlotData;		// 실제데이터가 아닌 항상 갱신되는 가상 데이터
+	std::deque< DATA > m_queVirtualSlotData;		// Virtual data that is always refreshed, not real data
 };
 
-//극단 성장의 두루마리
+//Party growth scroll
 class CWndPartyUpgradeScroll : public CWndNeuz
 {
 public:

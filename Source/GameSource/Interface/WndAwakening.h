@@ -1,7 +1,7 @@
 #ifndef __WND__H
 #define __WND__H
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, blessing
 class CWndAwakening : public CWndNeuz 
 { 
 public: 
@@ -32,7 +32,7 @@ public:
 
 class CWndSelectAwakeCase : public CWndNeuz
 {
-	// 각성 보호 선택창 ( 두가지중에 하나 고름 < 각성전, 각성후 > 0
+	// Awakening protection selection window ( choose one of two < before awakening, after awakening > 0
 public:
 
 	CWndSelectAwakeCase( );

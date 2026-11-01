@@ -6,7 +6,7 @@
 
 class CWndGuildBank : public CWndNeuz 
 { 
-	CWndGuildMerit* m_pwndGuildMerit;		// 길드공헌.
+	CWndGuildMerit* m_pwndGuildMerit;		// Guild contribution.
 public: 
 	CWndItemCtrl m_wndItemCtrl;
 	CWndGold     m_wndGold;
@@ -25,7 +25,7 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 };
 
-//sun: 11, 길드뱅크 로그창 추가
+//sun: 11, added guild bank log window
 class CWndAddItemLog : public CWndBase
 {
 public:

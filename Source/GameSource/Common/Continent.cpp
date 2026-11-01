@@ -10,7 +10,7 @@
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 
 CContinent::CContinent()
 {
@@ -33,7 +33,7 @@ void CContinent::Init()
 	m_MapCont.clear();
 	std::vector<CPoint> vecMap;
 
-	// 세금이나 비밀의 방에 관여하는 대륙은 마드리갈에만(메인월드) 존재하며 앞으로도로 그럴꺼라고 가정한다.
+	// Assume that the continent involved in taxes and the Secret Room exists only in Madrigal (main world) and will remain so.
 	const char* szWorldName = "WdMadrigal";				
 	CString strDir = MakePath( DIR_WORLD, szWorldName );
 	CString strFullFileName = strDir + CString( "\\" ) + CString(szWorldName) + CString(".wld.cnt");
@@ -62,8 +62,8 @@ void CContinent::Init()
 
 				std::pair< std::map< BYTE, std::vector<CPoint> >::iterator, BOOL > rst;
 
-				// gmpbigsun(100409): bTown이 TRUE라면 이구역은 마을이라는 의미고, 현재는 Client 맵관련 정보를 위해 사용되지만
-				// Server에서도 충분히 사용가능하고, 비용이 아주 적기때문에 풀어둠.
+				// gmpbigsun(100409): If bTown is TRUE, this area is a town; currently it is used for Client map info,
+				// but it can be used on the Server as well and the cost is very small, so it was opened up.
 				rst = ( bTown ? m_MapContTown.insert( make_pair( id, vecMap ) ) : m_MapCont.insert( make_pair( id, vecMap ) ) ) ;
 	
 				FLASSERT( rst.second );
@@ -95,12 +95,12 @@ void CContinent::Init()
 		if( script.Token == _T( "C_useRealData" ) )
 		{
 			BOOL bReal = script.GetNumber( );
-			if( !bReal && !bTown )	//실제 대륙영역을 위한 값도 아니고, 마을도 아닌경우는 필요없음. 
+			if( !bReal && !bTown )	//Not needed if the value is neither for an actual continent area nor a town.
 			{
-				//클라전용 비쥬얼변화 데이터로만 쓰인다. 클라는 월드 로드시 해당 대륙만 자동로드됨.
+				//Used only as client-only visual change data. The client automatically loads only the relevant continent when loading a world.
 				do{
 					script.GetToken( );
-				}while( script.Token != "END" );		//한대륙 pass 
+				}while( script.Token != "END" );		//Skip one continent
 			}
 		} 
 
@@ -153,8 +153,8 @@ BYTE CContinent::GetContinent( CMover* pMover )
 	switch( pMover->GetWorld()->m_dwWorldID )
 	{
 		case WI_WORLD_MADRIGAL:	return GetContinent( pMover->GetPos() );
-		case WI_WORLD_ARENA:	return CONT_DARKON12;	// 아레나는 다콘 1, 2 지구에 포함
-		case WI_WORLD_GUILDWAR : return CONT_FLARIS;	// 길드대전장은 플라리스
+		case WI_WORLD_ARENA:	return CONT_DARKON12;	// Arena is included in Dakon districts 1 and 2
+		case WI_WORLD_GUILDWAR : return CONT_FLARIS;	// The guild battlefield is Flaris
 	}
 
 	return CONT_NODATA;
@@ -215,13 +215,13 @@ BYTE CContinent::GetTown( const D3DXVECTOR3& vPos )
 #ifdef __CLIENT
 DWORD CContinent::GetMapComboID_byWorldID( const DWORD worldID, const D3DXVECTOR3& kPos )
 {
-	//본 함수는 Navigator에서 현재지역을 open해야 하는가를 판단할때 필요한 propmapcombobox ID를 제공함
-	//즉 madrigal이 아닌 다른월드의 경우 해당월드의 MCD_를 Converting해줌
+	//This function provides the propmapcombobox ID needed when the Navigator decides whether to open the current area
+	//That is, for worlds other than Madrigal, it converts that world's MCD_
 
 	BYTE byArea = CWndMapEx::GetMapArea( kPos, FALSE, FALSE );
 
-	//gmpbigsun( 20110318 ) : "ContinentDef.h"와"defineMapComboBoxData.h"의 지역번호를 일치시키기로 함
-	//해서 따로 링크를 만들필요없으나 아래코드는 미리 작성된것이라 걍 나둠.
+	//gmpbigsun( 20110318 ) : decided to make the area numbers of "ContinentDef.h" and "defineMapComboBoxData.h" match
+	//So a separate link is not needed, but the code below was written in advance so it is just left as is.
 	switch( byArea )
 	{
 		case DUNGEON_OMINOUS01 :		return MCD_OMINOUS01;

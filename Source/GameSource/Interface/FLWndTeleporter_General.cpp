@@ -11,7 +11,7 @@
 
 
 //-------------------------------------------------------------------------------------------------
-//				텔레포트 일반형 아이템 
+//				Teleport normal-type item 
 //-------------------------------------------------------------------------------------------------
 CFLWndTeleporter_General::CFLWndTeleporter_General(CTexture* pTexMap,DWORD dwItemObjID):
 m_nTelID(-1),
@@ -64,10 +64,10 @@ void CFLWndTeleporter_General::InitializeTeleportInformation( )
 	{
 		pTelPoint = &(itr_TelePoint->second);
 		TeleportationIconInfo* pTeleportationIconInfo = new TeleportationIconInfo;
-		pTeleportationIconInfo->SetIndex( pTelPoint->dwIndex );	// 인덱스
-		pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( pTelPoint->tPosition.tPos.x ), static_cast< LONG >( pTelPoint->tPosition.tPos.z ) ) );//위치
-		pTeleportationIconInfo->SetMapName( pTelPoint->szName );//설명 
-		pTeleportationIconInfo->SetWorldID( pTelPoint->tPosition.dwWorldID );//월드 ID
+		pTeleportationIconInfo->SetIndex( pTelPoint->dwIndex );	// Index
+		pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( pTelPoint->tPosition.tPos.x ), static_cast< LONG >( pTelPoint->tPosition.tPos.z ) ) );//Position
+		pTeleportationIconInfo->SetMapName( pTelPoint->szName );//Description 
+		pTeleportationIconInfo->SetWorldID( pTelPoint->tPosition.dwWorldID );//World ID
 		m_vecTeleportationPositionRect.push_back( pTeleportationIconInfo );
  	}	
 }
@@ -79,7 +79,7 @@ void CFLWndTeleporter_General::RenderTeleportationPosition( C2DRender* p2DRender
 															CRect rectRevisedMapPosition,
 															float fRevisedMapSizeRatio )
 {
-	//텔레포트 아이콘 그려줌 
+	//Draw teleport icon 
 	if( m_pTexTeleport_General == NULL )
 	{
 		return;
@@ -113,7 +113,7 @@ void CFLWndTeleporter_General::RenderTeleportationPosition( C2DRender* p2DRender
 			m_pTexTeleport_General, 
 			TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO, 
 			fRevisedMapSizeRatio);
-		//텔레 포트 아이콘을 그릴때 마우스 포인트반응으로 크게 그린다.
+		//When drawing the teleport icon, draw it larger on mouse-over.
 		if( rectTeleportationPositionIcon.PtInRect( pointMouse ) == TRUE )
 		{
 			m_rectIconPT = rectTeleportationPositionIcon;
@@ -167,7 +167,7 @@ void CFLWndTeleporter_General::OnMouseWndSurface( CPoint point )
 //-------------------------------------------------------------------------------------------------
 void  CFLWndTeleporter_General::SendPacket()
 {
-	//텔레포트 이동 요청 
+	//Teleport move request 
 	m_kTeleporter.dwItemObjID		= m_dwItemObjID;
 	m_kTeleporter.byType			= TELEPORT_MAP_TYPE_SPEC;
 	m_kTeleporter.dwTeleportID		= m_nTelID;

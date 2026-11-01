@@ -22,7 +22,7 @@ public:
 
 	CWndGuildTabPower m_WndGuildTabPower;
 
-	void SetCurTab( int index );		//선택된 탭 변경 
+	void SetCurTab( int index );		//Change selected tab 
 
 	void UpdateDataAll();
 

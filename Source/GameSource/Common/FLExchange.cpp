@@ -57,7 +57,7 @@ bool	FLExchange::CheckExchangeData()
 			}
 
 			//////////////////////////////////////////////////////////////////////////
-			// 제련 가능 여부 체크
+			// Check whether refining is possible
 #ifdef __WORLDSERVER
 			if( kExchangeItemList.byExchangeType == EXCHANGE_TYPE_ENCHANT_ITEM )
 			{

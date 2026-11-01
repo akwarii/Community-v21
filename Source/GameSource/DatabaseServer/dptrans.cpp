@@ -124,25 +124,25 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_SEALCHARGET_REQ, OnSealCharGet );
 	ON_MSG( PACKETTYPE_SEALCHARSET_REQ, OnSealCharSet );
 
-	// /군주입찰
+	// /lordbid
 	ON_MSG( PACKETTYPE_ELECTION_ADD_DEPOSIT, OnElectionAddDeposit );
-	// /공약설정
+	// /setpledge
 	ON_MSG( PACKETTYPE_ELECTION_SET_PLEDGE, OnElectionSetPledge );
-	// /군주투표
+	// /lordvote
 	ON_MSG( PACKETTYPE_ELECTION_INC_VOTE, OnElectionIncVote );
-	// /군주이벤트시작
+	// /startlordevent
 	ON_MSG( PACKETTYPE_L_EVENT_CREATE,	OnLEventCreate );
-	// /군주스킬
+	// /lordskill
 	ON_MSG( PACKETTYPE_LORD_SKILL_USE,	OnLordSkillUse );
-	// /군주프로세스
+	// /lordprocess
 	ON_MSG( PACKETTYPE_ELECTION_PROCESS, OnElectionProcess );
-	// /입후보시작
+	// /startcandidacy
 	ON_MSG( PACKETTYPE_ELECTION_BEGIN_CANDIDACY, OnElectionBeginCandidacy );
-	// /투표시작
+	// /startvote
 	ON_MSG( PACKETTYPE_ELECTION_BEGIN_VOTE, OnElectionBeginVote );
-	// /투표종료
+	// /endvote
 	ON_MSG( PACKETTYPE_ELECTION_END_VOTE, OnElectionEndVote );
-	// /군주이벤트초기화
+	// /resetlordevent
 	ON_MSG( PACKETTYPE_L_EVENT_INITIALIZE,	OnLEventInitialize );
 
 	ON_MSG( PACKETTYPE_TAX_SET_SECRETROOM_WINNER, OnSetSecretRoomWinGuild );
@@ -217,7 +217,7 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_SERIALNUMBER_REQ, OnSerialNumberReq );
 	ON_MSG( PACKETTYPE_BASEGAMESETTING_REQ, OnBaseGameSettingReq );
 
-	//협동 기부
+	//Cooperative donation
 	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED_REQ, OnCooperativeContributions_GetContributionInfo_N_ClearExpired );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED_REQ, OnCooperativeContributions_GetContributed );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, OnCooperativeContributions_Contribute );
@@ -228,13 +228,13 @@ CDPTrans::CDPTrans()
 	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ, OnCooperativeContributions_RewardItem );
 	//ON_MSG( PACKETTYPE_REWARD_ITEM_NOTI, OnRewardItem );
 
-	//콜로세움
+	//Colosseum
 	ON_MSG( PACKETTYPE_RECORD_DUNGEON_PLAY_INFO, OnRecord_DungeonBestCompleteTime );
 	ON_MSG( PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, OnGetDungeonRankingInfo );
 
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_ADD_POINT_NOTI, OnTeleportMapAddPointNoti );		// 텔레포트 지도 유저 등록 통보(WorldServer->DatabaseServer)
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_NOTI, OnTeleportMapChgPointNameNoti );	// 텔레포트 지도 유저 등록 위치 이름 수정 통보(WorldServer->DatabaseServer)
-	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_POINT_NOTI, OnTeleportMapDelPointNoti );		// 텔레포트 지도 유저 등록 위치 삭제 통보(WorldServer->DatabaseServer)
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_ADD_POINT_NOTI, OnTeleportMapAddPointNoti );		// Teleport map user registration notice (WorldServer->DatabaseServer)
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_NOTI, OnTeleportMapChgPointNameNoti );	// Teleport map user registration location rename notice (WorldServer->DatabaseServer)
+	ON_MSG( PACKETTYPE_TELEPORT_MAP_DEL_POINT_NOTI, OnTeleportMapDelPointNoti );		// Teleport map user registration location delete notice (WorldServer->DatabaseServer)
 
 
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ, OnConsignmentSale_GetRegistedCount );
@@ -319,7 +319,7 @@ void CDPTrans::OnAddConnection( DPID dpid )
 
 	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &pov->Overlapped );
 
-	// 월드 서버에 군주 정보 전송
+	// Send lord info to the world server
 	CTLord::Instance()->PostRequest( CTLord::eInit, NULL, 0, dpid );
 
 	CCoupleHelper::Instance()->PostRequest( CCoupleHelper::eTransfer, NULL, 0, dpid );
@@ -327,7 +327,7 @@ void CDPTrans::OnAddConnection( DPID dpid )
 #ifdef __S1108_BACK_END_SYSTEM
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100813 코어접속 후 send 되도록...
+	// mirchang_100813 Make it send after connecting to core...
 
 	//SendBaseGameSetting( TRUE, lpCreatePlayer->dpId );
 	//SendMonsterRespawnSetting( 0, NULL, lpCreatePlayer->dpId );
@@ -1581,14 +1581,14 @@ void CDPTrans::OnSealCharSet( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, D
 }
 
 void CDPTrans::SendElectionAddDeposit( u_long idPlayer, __int64 iDeposit, time_t tCreate, BOOL bRet )
-{	// 월드 서버에 군주입찰 결과 전송
+{	// Send lord bid result to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_ELECTION_ADD_DEPOSIT, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer << iDeposit << tCreate << bRet;
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendElectionSetPledge( u_long idPlayer, const char* szPledge, BOOL bRet )
-{	// 월드 서버에 공약 설정 결과 전송
+{	// Send pledge setting result to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_ELECTION_SET_PLEDGE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer;
 	ar.WriteString( szPledge );
@@ -1597,70 +1597,70 @@ void CDPTrans::SendElectionSetPledge( u_long idPlayer, const char* szPledge, BOO
 }
 
 void CDPTrans::SendElectionIncVote( u_long idPlayer, u_long idElector, BOOL bRet )
-{	// 월드 서버에 투표 결과 전송
+{	// Send vote result to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_ELECTION_INC_VOTE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer << idElector << bRet;
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendElectionBeginCandidacy( void )
-{	// 월드 서버에 입후보 시작 상태 전송
+{	// Send candidacy start state to the world server
 	SendHdr( PACKETTYPE_ELECTION_BEGIN_CANDIDACY, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendElectionBeginVote( int nRequirement )
-{	// 월드 서버에 투표 시작 상태 전송
+{	// Send vote start state to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_ELECTION_BEGIN_VOTE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << nRequirement;
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendElectionEndVote( u_long idPlayer )
-{	// 월드 서버에 투표 종료 상태 전송
+{	// Send vote end state to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_ELECTION_END_VOTE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer;
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::OnElectionAddDeposit( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 군주 입찰 처리를 요청
+{	// Request the lord thread to process a lord bid
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionAddDeposit()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eAddDeposit, lpBuf, uBufSize );
 }
 
 void CDPTrans::OnElectionSetPledge( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 공약 설정 처리를 요청
+{	// Request the lord thread to process pledge setting
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionSetPledge()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eSetPledge, lpBuf, uBufSize );
 }
 
 void CDPTrans::OnElectionIncVote( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 투표 처리를 요청
+{	// Request the lord thread to process a vote
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionIncVote()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eIncVote, lpBuf, uBufSize );
 }
 
 void CDPTrans::OnLEventCreate( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 군주 이벤트 시작을 요청
+{	// Request the lord thread to start a lord event
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnLEventCreate()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eLEventCreate, lpBuf, uBufSize );
 }
 
 void CDPTrans::OnLordSkillUse( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 군주 스킬 사용을 요청
+{	// Request the lord thread to use a lord skill
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnLordSkillUse()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eLordSkillUse, lpBuf, uBufSize );
 }
 
 void CDPTrans::OnLEventInitialize( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	// 군주 스레드에 군주 이벤트 초기화를 요청
+{	// Request the lord thread to reset the lord event
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnLEventInitialize()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eLEventInitialize, lpBuf, uBufSize );
 }								 
 
 // operator commands
 void CDPTrans::OnElectionProcess( CAr & ar, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	// 군주 프로세스 제어 처리
+{	// Lord process control handling
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionProcess()" ) );
 	BOOL bRun;
 	ar >> bRun;
@@ -1668,30 +1668,30 @@ void CDPTrans::OnElectionProcess( CAr & ar, DPID /*dpid*/, DPID /*dpidCache*/, D
 	pElection->SetRun( bRun );
 }
 void CDPTrans::OnElectionBeginCandidacy( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	// 군주 스레드에 입후보 시작을 요청
+{	// Request the lord thread to start candidacy
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionBeginCandidacy()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eBeginCandidacy );
 }
 void CDPTrans::OnElectionBeginVote( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	// 군주 스레드에 투표 시작을 요청
+{	// Request the lord thread to start voting
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionBeginVote()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eBeginVote );
 }
 void CDPTrans::OnElectionEndVote( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	// 군주 스레드에 투표 종료를 요청
+{	// Request the lord thread to end voting
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnElectionEndVote()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eEndVote );
 }
 
 void CDPTrans::SendLord( DPID dpid )
-{	// 모든 군주 시스템 정보를 월드 서버에 전송
+{	// Send all lord system info to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_LORD, DPID_UNKNOWN, DPID_UNKNOWN );
 	CTLord::Instance()->Serialize( ar );
 	SEND( ar, this, dpid );
 }
 
 void CDPTrans::SendLEventCreate( CLEComponent* pComponent, BOOL bResult )
-{	// 월드 서버에 군주 이벤트 현재 상태를 전송
+{	// Send the current lord event state to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_L_EVENT_CREATE, DPID_UNKNOWN, DPID_UNKNOWN );
 	pComponent->Serialize( ar );
 	ar << bResult;
@@ -1699,28 +1699,28 @@ void CDPTrans::SendLEventCreate( CLEComponent* pComponent, BOOL bResult )
 }
 
 void CDPTrans::SendLEventInitialize( void )
-{	// 월드 서버에 군주 이벤트 초기화를 전송
+{	// Send the lord event reset to the world server
 	BEFORESENDDUAL( ar, PACKETTYPE_L_EVENT_INITIALIZE, DPID_UNKNOWN, DPID_UNKNOWN );
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendLordSkillUse( u_long idPlayer, u_long idTarget, int nSkill, int nRet )
-{	// 월드 서버에 군주 스킬 사용 결과를 전송
-	// 결과가 참이면 월드 서버는 실제 군주 스킬 효과를 적용
+{	// Send the lord skill use result to the world server
+	// If the result is true, the world server applies the actual lord skill effect
 	BEFORESENDDUAL( ar, PACKETTYPE_LORD_SKILL_USE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer << idTarget << nSkill << nRet;
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendLordSkillTick( CLordSkill* pSkills )
-{	// 해당 군주 스킬의 재사용 대기 시간을 전송
+{	// Send the cooldown of that lord skill
 	BEFORESENDDUAL( ar, PACKETTYPE_LORD_SKILL_TICK, DPID_UNKNOWN, DPID_UNKNOWN );
 	pSkills->SerializeTick( ar );
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendLEventTick( ILordEvent* pEvent )
-{	// 해당 군주 이벤트의 남아있는 틱을 전송
+{	// Send the remaining ticks of that lord event
 	BEFORESENDDUAL( ar, PACKETTYPE_L_EVENT_TICK, DPID_UNKNOWN, DPID_UNKNOWN );
 	pEvent->SerializeTick( ar );
 	SEND( ar, this, DPID_ALLPLAYERS );
@@ -2392,10 +2392,10 @@ void CDPTrans::OnConsignmentSale_GetPriceReq( CAr & /*ar*/, DPID dpid, DPID /*dp
 	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 	
 
-	//누군가 사용 중이라면
+	//If someone is using it
 	if( DB_CONSIGNMENT_SALE()._AddReserve( req.m_u64SaleSRL ) == false )
 	{	
-		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_BUSY;		//@@@@@@@@@@@@@@이미 구매중입니다.
+		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_BUSY;		//@@@@@@@@@@@@@@Already purchasing.
 		CDPTrans::GetInstance()->SendPacket( dpid, &ack );
 		return;
 	}
@@ -2461,7 +2461,7 @@ void CDPTrans::OnConsignmentSale_CollectSaleGoldReq( CAr & ar, DPID dpid, DPID d
 void CDPTrans::OnConsignmentSale_SearchReq( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 {
 	using namespace nsConsignmentSale;		
-	CHARACTER_DB().PostQueryCommand( dpidUser/*동기화가 불필요*/, new FLQuery_Search( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) );
+	CHARACTER_DB().PostQueryCommand( dpidUser/*Synchronization is not needed*/, new FLQuery_Search( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) );
 }
 
 void CDPTrans::OnConsignmentSale_SaleGoldInfoListReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )

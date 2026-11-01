@@ -8,7 +8,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CWndComboBox::CWndComboBox()
 :	m_nComboListBoxMaxLine( 10 )
@@ -21,7 +21,7 @@ CWndComboBox::CWndComboBox()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CWndComboBox::~CWndComboBox()
 {
@@ -29,7 +29,7 @@ CWndComboBox::~CWndComboBox()
 
 
 //---------------------------------------------------------------------------------------------
-// 콤보박스 용 버튼 생성
+// Create button for combo box
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -40,7 +40,7 @@ void CWndComboBox::CreateButton()
 
 	CRect rtRect	= GetWindowRect();
 	rtRect.top		= ((rtRect.bottom - pTexture->m_size.cy ) / 2) - 1;
-	rtRect.left		= rtRect.right - ( pTexture->m_size.cx / 4 ) - COMBOBOX_BUTTONPOS_OFFSET_X;		// 버튼이 4개 붙어있는 이미지라 / 4
+	rtRect.left		= rtRect.right - ( pTexture->m_size.cx / 4 ) - COMBOBOX_BUTTONPOS_OFFSET_X;		// The image has 4 buttons stuck together, so / 4
 
 	m_wndButton.AddWndStyle( WBS_DOCKING );
 	m_wndButton.Create( _T( "" ), WBS_CHILD, rtRect, this, 0 );
@@ -49,7 +49,7 @@ void CWndComboBox::CreateButton()
 
 
 //---------------------------------------------------------------------------------------------
-// 콤보박스 용 리스트 박스 생성
+// Create list box for combo box
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ void CWndComboBox::CreateListBox()
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 텍스쳐 로딩하기
+// Load background texture
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ void CWndComboBox::LoadBackgroundTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialization before update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ void CWndComboBox::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -115,8 +115,8 @@ BOOL CWndComboBox::Create( DWORD dwComboBoxStyle, const RECT& rect, CWndBase* pP
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::PaintFrame( C2DRender* p2DRender )
@@ -137,8 +137,8 @@ void CWndComboBox::PaintFrame( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::OnDraw( C2DRender* p2DRender )
@@ -148,8 +148,8 @@ void CWndComboBox::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 문자열 추가
-// param	: 문자열
+// Add string
+// param	: string
 // return	: int
 //---------------------------------------------------------------------------------------------
 int CWndComboBox::AddString( LPCTSTR lpszString )
@@ -172,8 +172,8 @@ int CWndComboBox::AddString( LPCTSTR lpszString )
 
 
 //---------------------------------------------------------------------------------------------
-// 문자열 삭제
-// param	: 인덱스
+// Delete string
+// param	: index
 // return	: int
 //---------------------------------------------------------------------------------------------
 int CWndComboBox::DeleteString( UINT nIndex )
@@ -183,8 +183,8 @@ int CWndComboBox::DeleteString( UINT nIndex )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 영역 설정하기
-// param	: 윈도우 영역, OnSize 호출여부
+// Set window region
+// param	: window region, whether to call OnSize
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::SetWndRect( CRect rectWnd, BOOL bOnSize )
@@ -194,8 +194,8 @@ void CWndComboBox::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 그리기 ( 강제로 계속 그려야 할 때가 있어서... )
-// param	: 렌더러
+// Draw background ( because sometimes it must be forcibly drawn continuously... )
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::DrawBackground( C2DRender* p2DRender )
@@ -217,7 +217,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 	{
 		for( int nWidth = 0; nWidth < nWidthCount; nWidth++ )
 		{
-			if( nHeight == 0 )							// 맨 위에 줄 그리기
+			if( nHeight == 0 )							// Draw top line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 0 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -227,7 +227,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			
 			}
-			else if( nHeight == (nHeightCount - 1) )	// 마지막 줄 그리기
+			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 6 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -237,10 +237,10 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 7 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// 마지막 바로 위에 줄 그리기	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
 			{
-				// 윈도우 사이즈가 배경 텍스쳐 사이즈로 나누어서 떨어지지 않을 경우 
-				// 맨 밑에줄과 그 바로 위에줄을 위로 올려 배경 텍스쳐의 사이즈를 맞춘다
+				// When the window size is not evenly divisible by the background texture size 
+				// Move the bottom line and the line just above it up to match the background texture size
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,

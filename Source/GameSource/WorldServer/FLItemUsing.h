@@ -41,7 +41,7 @@ private:
 
 	void	OnAfterUseItem( FLWSUser* pUser, const PT_ITEM_SPEC pItemProp );
 
-	int		DoUseItemPetTonic( FLWSUser* pUser, FLItemElem* pItemElem );	// 펫 영양제 사용
+	int		DoUseItemPetTonic( FLWSUser* pUser, FLItemElem* pItemElem );	// Use pet nutrient
 	int		DoUseItemFeedPocket( FLWSUser* pUser, FLItemElem* pItemElem );
 
 	int		DoUseItemPetNaming( FLWSUser* pUser );

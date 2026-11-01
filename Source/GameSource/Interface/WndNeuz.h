@@ -9,8 +9,8 @@
 
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 윈도의 타이틀 바 
-// 타이틀 출력, 윈도 관리 버튼 
+// Window title bar
+// Output title, window management buttons
 //
 #define WTBID_CLOSE     	10000
 #define WTBID_MAX       	10001
@@ -20,17 +20,17 @@
 #define WTBID_EXTENSION 	10005
 #define WTBID_PIN       	10006
 
-#define WBS_MINIMIZEBOX 	0x00000001L // 최소화 버튼 
-#define WBS_MAXIMIZEBOX 	0x00000002L // 최대화 버튼 
-#define WBS_HELP        	0x00000004L // 핼프 버튼 
-#define WBS_VIEW        	0x00000008L // 뷰 전환 버튼 
-#define WBS_PIN         	0x00000010L // 핀 버튼 
-#define WBS_EXTENSION   	0x00000020L // 확장 버튼 
-#define WBS_THICKFRAME  	0x00000040L // 리사이즈 가능 윈도
+#define WBS_MINIMIZEBOX 	0x00000001L // Minimize button
+#define WBS_MAXIMIZEBOX 	0x00000002L // Maximize button
+#define WBS_HELP        	0x00000004L // Help button
+#define WBS_VIEW        	0x00000008L // View switch button
+#define WBS_PIN         	0x00000010L // Pin button
+#define WBS_EXTENSION   	0x00000020L // Expand button
+#define WBS_THICKFRAME  	0x00000040L // Resizable window
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 타이틀 바 클레스
+// Window title bar class
 //---------------------------------------------------------------------------------------------
 class CWndTitleBar : public CWndBase
 {
@@ -66,8 +66,8 @@ public:
 
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 작업 윈도 
-// 메뉴 버튼, 명령 아이콘, 단축 아이콘, 활성화 기능 등등
+// Task window
+// Menu buttons, command icons, shortcut icons, activation features, etc.
 //
 class CWndNeuz : public CWndBase  
 {
@@ -86,13 +86,13 @@ public:
 	CPoint m_ptMouseCenter;
 	int m_nWndType; // nomal wnd, tool wnd, 
 
-	// 윈도 정보 저장 관련 
+	// Window info saving related
 	void SetPutRegInfo( BOOL bPutRegInfo ) { m_bPutRegInfo = bPutRegInfo; }
 	BOOL IsPutRegInfo() { return m_bPutRegInfo; }
 #ifdef __CLIENT
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
 #endif
-	// 윈도 정보 저장 관련 끝 
+	// End of window info saving related
 
 	BOOL InitDialog( HWND hWnd, DWORD dwWID, DWORD dwStyle = 0, CPoint ptLeftTop = 0, CWndBase* pWndParent = NULL );
 	CWndBase* CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl );

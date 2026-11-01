@@ -8,7 +8,7 @@
 #define GETRANGE		( ( GetClientRect().Height() + m_nLineSpace ) / GetFontHeight() )
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 스크롤 바 클레스 
+// Window scroll bar class
 //---------------------------------------------------------------------------------------------
 class CWndScrollBar : public CWndBase
 {

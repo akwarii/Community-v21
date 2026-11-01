@@ -6,19 +6,19 @@
 
 #define MAX_LINKCTRL	128
 
-/// 비공정 
+/// Airship
 class CShip : public CCtrl
 {
 private:
-	CMover *m_pMover;			// 이 배의 쥔장. 조종하는 사람.
+	CMover *m_pMover;			// The owner of this ship. The person piloting it.
 	CActionShip m_Act;
 	
 protected:
 	int		m_nCount;
 	D3DXVECTOR3		m_vDelta;
-	D3DXVECTOR3		m_vDeltaUnit, m_vAcc;		// 관성, 매프레임 힘
+	D3DXVECTOR3		m_vDeltaUnit, m_vAcc;		// Inertia, force every frame
 	FLOAT			m_fDeltaAng;
-	FLOAT	m_fAccAng;		// 회전 가속도.
+	FLOAT	m_fAccAng;		// Rotational acceleration.
 	OBJID	m_LinkCtrl[ MAX_LINKCTRL ];
 	
 	virtual void Init( void );
@@ -29,8 +29,8 @@ public:
 	CShip();
 	virtual ~CShip();
 	
-	CMover *GetMover( void ) { return m_pMover; }				// 이 배의 쥔장을 리턴함.
-	void SetMover( CMover *pMover ) { m_pMover = pMover; }		// 배 조종하는 사람을 세팅.
+	CMover *GetMover( void ) { return m_pMover; }				// Returns the owner of this ship.
+	void SetMover( CMover *pMover ) { m_pMover = pMover; }		// Set the person piloting the ship.
 	int		SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0 )
 	{
 		return m_Act.SendActMsg( dwMsg, nParam1, nParam2, nParam3 );
@@ -46,7 +46,7 @@ public:
 		
 };
 
-// 플라리스 위에서 뺑뺑이 도는 배
+// Ship circling around above Flaris
 class CShipLoop : public CShip
 {
 private:

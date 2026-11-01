@@ -231,7 +231,7 @@ void CCoupleMgr::Couple( CCouple* pCouple )
 	m_vCouples.push_back( pCouple );
 }
 
-//sun: 13, 커플 보상
+//sun: 13, Couple rewards
 CCoupleProperty::CCoupleProperty()
 {
 }
@@ -272,7 +272,7 @@ void CCoupleProperty::LoadLevel( CScript & s )
 	while( *s.token != '}' )
 	{
 #ifndef __MAINSERVER
-		nExp	/= 100;	// 정식 서버가 아니라면 테스트를 위해서 시간을 1/100로 줄인다.
+		nExp	/= 100;	// If not the official server, reduce the time to 1/100 for testing.
 #endif	// __MAINSERVER
 		m_vExp.push_back( nExp );
 		nExp	= s.GetNumber();
@@ -364,7 +364,7 @@ int CCoupleProperty::GetLevel( int nExperience )
 
 VS& CCoupleProperty::GetSkill( int nLevel )
 {
-	//뭐 이런 거지같은... 일단 고침.
+	//What crap is this... fixed it for now.
 	static VS kTemp;
 
 	if( nLevel < 1 )

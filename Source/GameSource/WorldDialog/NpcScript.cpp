@@ -38,9 +38,9 @@ CNpcScript &				GetNPCScriptInstance()
 
 //#define SAFE_DELETE_ARRAY(p) { if(p) { delete[](p); (p)=NULL; } }
 
-// 베트남어 처리
-// 유니코드에서 1258 : [완성형 유니코드] -> [조합형 유니코드] -> [CodePage 1258 ANSI 호환코드] 
-// 1258에서 유니코드 : [CodePage 1258 ANSI 호환코드] -> [조합형 유니코드] -> [완성형 유니코드] 
+// Vietnamese handling
+// Unicode to 1258: [precomposed Unicode] -> [decomposed Unicode] -> [CodePage 1258 ANSI compatible code]
+// 1258 to Unicode: [CodePage 1258 ANSI compatible code] -> [decomposed Unicode] -> [precomposed Unicode]
 
 namespace VTN
 {
@@ -176,7 +176,7 @@ bool GetTone(wchar_t input, int* pnLetterLine, int* pnTone)
 	return false;
 }
 
-// 완성형 유니코드 -> 조합형 유니코드
+// Precomposed Unicode -> decomposed Unicode
 void DecomposeString(wchar_t* pwSrc, wchar_t* pwDest, int nSize)
 {
 	using namespace VTN;
@@ -240,7 +240,7 @@ int WideCharToMultiByteEx(
 //	return inst;
 //}
 
-//@@@@@ 맘에 안듬
+//@@@@@ Not satisfied with this
 int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc, const vector< int > & args )
 {
 	if( ::strcmp( "GetSrcId", szFunc ) == 0 )
@@ -623,7 +623,7 @@ bool CallNPCFunction( /*CNpcScript & kNPCScript,*/ const string & func )
 //	vector< FLCStyleReader::FLToken >::const_iterator it_end = v.end();
 //	while( it != it_end )
 //	{
-//		// void 함수 시작	 
+//  // void function start
 //		const FLCStyleReader::FLToken ret = FLCStyleReader::PopToken( it, it_end );
 //		if( ret.e == FLCStyleReader::EOF_VALUE )
 //			break;
@@ -641,7 +641,7 @@ bool CallNPCFunction( /*CNpcScript & kNPCScript,*/ const string & func )
 //		RELEASE_ASSERT( n2.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( n2.s.c_str(), ":" ) == 0 );
 //
 //
-//		// 함수명
+//  // function name
 //		const FLCStyleReader::FLToken func = FLCStyleReader::PopToken( it, it_end );
 //		RELEASE_ASSERT( func.e == FLCStyleReader::NAME_VALUE );
 //
@@ -657,11 +657,11 @@ bool CallNPCFunction( /*CNpcScript & kNPCScript,*/ const string & func )
 //		const FLCStyleReader::FLToken open = FLCStyleReader::PopToken( it, it_end );
 //		RELEASE_ASSERT( open.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( open.s.c_str(), "{" ) == 0 );
 //
-//		// 함수 내용
+//  // function body
 //		FLExecuter_Sequence * p = compileProcess( it, it_end );
 //		RELEASE_ASSERT( p != NULL );
 //
-//		// 함수 끝		// }
+//  // function end  // }
 //		const FLCStyleReader::FLToken close = FLCStyleReader::PopToken( it, it_end );
 //		RELEASE_ASSERT( close.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( close.s.c_str(), "}" ) == 0 );
 //

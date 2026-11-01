@@ -16,7 +16,7 @@ CDialogMsg::CDialogMsg()
 	m_pFont = NULL;
 	m_pFontEffect = NULL;
 
-	// 텍스쳐렌더 버그 관련 수정
+	// Fix related to texture render bug
 	for(int i = 0; i < 3; i++)
 		m_pTex[i] = NULL;
 }
@@ -86,7 +86,7 @@ void CDialogMsg::ClearAllMessage()
 	for(int i = 0; i < m_textArray.GetSize(); i++)
 	{
 		LPCUSTOMTEXT lpCustomText = (LPCUSTOMTEXT)m_textArray.GetAt(i);
-		// 퀘스트 이모티콘을 다시 보이게 한다.
+		// Make the quest emoticon visible again.
 		if( lpCustomText->m_pObj->GetType() == OT_MOVER )
 			((CMover*)lpCustomText->m_pObj)->m_bShowQuestEmoticon = TRUE;
 	}
@@ -105,7 +105,7 @@ void CDialogMsg::ClearMessage( CObj* pObj )
 		LPCUSTOMTEXT pText	= (LPCUSTOMTEXT)m_textArray.GetAt( i );
 		if( pText->m_pObj == pObj )
 		{
-			// 퀘스트 이모티콘을 다시 보이게 한다.
+			// Make the quest emoticon visible again.
 			if( pObj->GetType() == OT_MOVER )
 				((CMover*)pObj)->m_bShowQuestEmoticon = TRUE;
 			SAFE_DELETE( pText );
@@ -134,7 +134,7 @@ void CDialogMsg::RemoveDeleteObjMsg()
 			= (LPCUSTOMTEXT) m_textArray.GetAt( i );
 		if( !IsValidObj( lpCustomText->m_pObj ) )
 		{
-			// 퀘스트 이모티콘을 다시 보이게 한다.
+			// Make the quest emoticon visible again.
 			if( lpCustomText->m_pObj->GetType() == OT_MOVER )
 				((CMover*)lpCustomText->m_pObj)->m_bShowQuestEmoticon = TRUE;
 			SAFE_DELETE( lpCustomText );
@@ -191,7 +191,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 		TEXTUREVERTEX* pVertices = vertex; 
 		if( !lpCustomText->m_bInfinite && lpCustomText->m_timer.TimeOut() )
 		{
-			// 퀘스트 이모티콘을 다시 보이게 한다.
+			// Make the quest emoticon visible again.
 			if( lpCustomText->m_pObj->GetType() == OT_MOVER )
 				((CMover*)lpCustomText->m_pObj)->m_bShowQuestEmoticon = TRUE;
 			SAFE_DELETE( lpCustomText );
@@ -205,7 +205,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 			{
 				if( pObj->IsCull() == FALSE )
 				{
-					// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+					// Project world coordinates to screen coordinates.
 					D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 					D3DVIEWPORT9 vp;
 					const BOUND_BOX* pBB;
@@ -252,7 +252,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				if( !lpCustomText->m_bInfinite && lpCustomText->m_timer.GetLeftTime() > 4000 )
 					nAlpha = (int)( 200 - ( ( lpCustomText->m_timer.GetLeftTime() - 4000 )* 200 / 1000 ) );
 	
-				// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+				// Project world coordinates to screen coordinates.
 				D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 				D3DVIEWPORT9 vp;
 				const BOUND_BOX* pBB;
@@ -310,7 +310,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				{
 					char buffer[256] = { 0 };
 					
-					// 텍스쳐렌더 버그 관련 수정
+					// Fix related to texture render bug
 					CTexture* pShoutTex = NULL;
 
 					int nlen = _tcsclen(lpStr);
@@ -404,7 +404,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 
 				}
 
-				// 꼬랑지 출력 
+				// Render the tail
 				if( nWidth >= 6 )
 				{
 					point =  CPoint( (int)( x + ( 3 * nWidth / 5 ) * 8 ), (int)( y ) );
@@ -484,7 +484,7 @@ g_ShoutChat:
 		{
 			int nAlpha = 200;
 
-			// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+			// Project world coordinates to screen coordinates.
 			D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 			D3DVIEWPORT9 vp;
 			const BOUND_BOX* pBB;
@@ -663,7 +663,7 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 		scanner.SetProg( (LPVOID)lpszMessage );
 		scanner.GetToken();
 
-		// 이모티콘 명령
+		// Emoticon command
 /*		
 		if( scanner.Token == "/" )
 		{			
@@ -725,7 +725,7 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 	lpCustomText->m_pTexture = NULL;
 	lpCustomText->m_nKind = nKind;
 
-	// Mover라면 대사 출력 시간 동안 퀘스트 이모티콘을 감춘다.
+	// If it is a Mover, hide the quest emoticon during the dialogue display time.
 	if( pObj->GetType() == OT_MOVER )
 		((CMover*)pObj)->m_bShowQuestEmoticon = FALSE;
 
@@ -741,11 +741,11 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 	int nMaxHeight = lpCustomText->m_pFont->GetMaxHeight();
 	CSize size = lpCustomText->m_pFont->GetTextExtent( lpszMessage );
 	int cx, cy;
-	// 기본 사이즈 계산 
+	// Calculate default size
 	if( size.cx >= 160 )
 	{
 		cx = 160;
-		cy = 160; // 이 수치는 의미가 없음. Reset 이후에 줄수로 재 계산 됨
+		cy = 160; // This value is meaningless. Recalculated from the line count after Reset
 		
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
 	}
@@ -753,12 +753,12 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 	{
 		cx = size.cx + 16; 
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
-		cy = size.cy;// 이 수치는 의미가 없음. Reset 이후에 줄수로 재 계산 됨 
+		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
 	}
 
 
-	cy = lpCustomText->m_string.GetLineCount() * nMaxHeight + 16; // 라인 줄수로 세로 길이를 구함 
+	cy = lpCustomText->m_string.GetLineCount() * nMaxHeight + 16; // Get the vertical length from the number of lines
 	cy = ( ( cy / 16 ) * 16 ) + ( ( cy % 16 ) ? 16 : 0 );
 
 	lpCustomText->m_rect = CRect( 0, 0, cx, cy );
@@ -774,7 +774,7 @@ void CDialogMsg::ClearVendorObjMsg()
 
 void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 {
-	// 줄바꿈 스페이스 표기로 바꿔주기
+	// Convert line breaks to space notation
 	CString tempstr;
 	tempstr = lpszMessage;
 	for(int j=0; j<tempstr.GetLength(); j++)
@@ -809,12 +809,12 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	int nMaxHeight = lpCustomText->m_pFont->GetMaxHeight();
 	CSize size = lpCustomText->m_pFont->GetTextExtent( lpszMessage );
 	int cx, cy;
-	// 기본 사이즈 계산 
+	// Calculate default size
 	/*
 	if( size.cx >= 160 )
 	{
 		cx = 160;
-		cy = 160; // 이 수치는 의미가 없음. Reset 이후에 줄수로 재 계산 됨 
+		cy = 160; // This value is meaningless. Recalculated from the line count after Reset 
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
 	}
 	else
@@ -822,7 +822,7 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	{
 		cx = size.cx + 16; 
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
-		cy = size.cy;// 이 수치는 의미가 없음. Reset 이후에 줄수로 재 계산 됨 
+		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
 	}
 	if( lpCustomText->m_bInfinite )
@@ -836,7 +836,7 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	else
 		lpCustomText->m_string.SetParsingString( lpszMessage );
 	
-	cy = lpCustomText->m_string.GetLineCount() * nMaxHeight + 16; // 라인 줄수로 세로 길이를 구함 
+	cy = lpCustomText->m_string.GetLineCount() * nMaxHeight + 16; // Get the vertical length from the number of lines
 	cy = ( ( cy / 16 ) * 16 ) + ( ( cy % 16 ) ? 16 : 0 );
 	
 	lpCustomText->m_rect = CRect( 0, 0, cx, cy );

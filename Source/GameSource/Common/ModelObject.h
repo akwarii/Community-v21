@@ -10,7 +10,7 @@
 #include <boost/shared_ptr.hpp>
 #endif //__ATTACH_MODEL
 
-#define		MAX_SF_SLERP		3		// 키와키 사이를 몇단계로 보간할 것인가
+#define		MAX_SF_SLERP		3		// How many steps to interpolate between keys
 #define		MAX_SF_SWDFORCE		512
 #define		MAX_SF_SPLINE		4096
 
@@ -26,8 +26,8 @@ class CSwordForce
 public:
 	int		m_nMaxVertex;
 	int		m_nMaxSpline;
-	int		m_nMaxDraw;			// 스플라인 리스트중에 그릴 리스트
-	DWORD	m_dwColor;			// 검광색.
+	int		m_nMaxDraw;			// The list to draw among the spline lists
+	DWORD	m_dwColor;			// Sword-trail color.
 	FVF_SWDFORCE	m_aList[ MAX_SF_SWDFORCE ];
 	FVF_SWDFORCE	m_aList2[ MAX_SF_SWDFORCE ];
 	FVF_SWDFORCE	m_aSpline[ MAX_SF_SPLINE ];
@@ -65,34 +65,34 @@ public:
 };
 
 //
-// 객체를 구성하는 o3d들.  Element라 칭하자.
+// The o3ds that make up the object.  Let's call them Elements.
 //
 struct O3D_ELEMENT
 {
 	int				m_nParentIdx;
 	CObject3D		*m_pObject3D;
-	D3DXMATRIX		m_mLocalTM;				// m_pParent로부터의 LocalTM. 부모가 임의로 바뀔수 있기땜에 따로 가짐.
-	D3DXMATRIX		m_mLocalRH;				// 오른손에 쥐는 무기의 로컬매트릭스
-	D3DXMATRIX		m_mLocalLH;				// 왼손에 쥐는 무기의 로컬매트릭스
-	D3DXMATRIX		m_mLocalShield;			// 방패위치에 대한 로컬 "
-	D3DXMATRIX		m_mLocalKnuckle;		// 너클위치에 대한 로컬 "
+	D3DXMATRIX		m_mLocalTM;				// LocalTM from m_pParent. Kept separately because the parent can be changed arbitrarily.
+	D3DXMATRIX		m_mLocalRH;				// Local matrix of the weapon held in the right hand
+	D3DXMATRIX		m_mLocalLH;				// Local matrix of the weapon held in the left hand
+	D3DXMATRIX		m_mLocalShield;			// Local for the shield position "
+	D3DXMATRIX		m_mLocalKnuckle;		// Local for the knuckle position "
 
-	// CModelObject에서 독자적으로 가지고 있는 m_ppd3d_VB는 
-	// 스키닝 오브젝트의 처리를 위한 독립적인 버텍스버퍼 공간이다.  
-	// CObject3D가 로딩되면서 이것이 피지크 정보를 가지고 있다면
-	// CObject3D내의 m_ppd3d_VB에 버텍스 버퍼를 생성 하지 않고.
-	// 그 상위 다이나믹레벨인 CModelObject에 m_ppd3d_VB에 버텍스 버퍼를 생성하고 매 프레임 이곳에 데이타 갱신을 한다.
-	// 버텍스정보가 들어있는 메모리 버퍼는 항상 CObject3D에만 갖고 있고(read only로)
-	// 스태틱 오브젝트인가 다이나믹 오브젝트인가에 따라서 버텍스 버퍼는 CObject3D에 갖고 있거나 CModelObject에 갖고 있게 된다.
+	// m_ppd3d_VB, which CModelObject has on its own, is
+	// an independent vertex buffer space for handling skinning objects.
+	// When a CObject3D is loaded, if it has physique info,
+	// no vertex buffer is created in m_ppd3d_VB inside CObject3D.
+	// Instead, a vertex buffer is created in m_ppd3d_VB of CModelObject, the higher dynamic level, and its data is updated there every frame.
+	// The memory buffer holding vertex info is always kept only in CObject3D (read only)
+	// Depending on whether it is a static object or a dynamic object, the vertex buffer is kept in CObject3D or in CModelObject.
 	// 
-	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB;	// 버퍼 풀 - 지울땐 이것만 날리면 된다 .
-	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB1;	// 스킨오브젝트를 위한 독자적인 버텍스버퍼 m_pObject3D->m_nMaxObject만큼 생성된다. - 직접 지워선 안된다.
+	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB;	// Buffer pool - when deleting, only this needs to be freed.
+	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB1;	// Independent vertex buffers for skin objects, created m_pObject3D->m_nMaxObject of them. - must not be deleted directly.
 	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB2;	// LOD2
 	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB3;	// LOD3
-	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VBSel;	// 현재 선택된 버퍼
-	LPDIRECT3DTEXTURE9			m_pTextureEx;	// 추가 텍스쳐.(멀티텍스쳐로 옷을 덧입힐때 쓴다.) 텍스쳐스테이지1번에 들어간다.
-	MATERIAL					m_Mtrl;			// mes에 포함된 텍스쳐이외에 텍스쳐를 따로 쓸때.  여기에 값이 없다면 디폴트것을 쓴다.
-	int							m_nEffect;		// 각 파츠의 외부지정 이펙트 설정.
+	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VBSel;	// Currently selected buffer
+	LPDIRECT3DTEXTURE9			m_pTextureEx;	// Additional texture. (Used when layering clothes with multi-texture.) Goes into texture stage 1.
+	MATERIAL					m_Mtrl;			// When using a texture other than the one included in the mes.  If there is no value here, use the default.
+	int							m_nEffect;		// Externally specified effect settings for each part.
 	int							m_nPartsIdx;
 };
 
@@ -104,38 +104,38 @@ typedef	boost::shared_ptr<CModelObject>	SpModelObject;
 typedef	std::map<int, SpModelObject> MapSpModelObject;
 #endif //__ATTACH_MODEL
 
-// 애니메이션 개체. 게임내 오브젝트의 최소단위.
-// 모션이 여기에 포함되어 있기때문에 바이페드든 일반이든 애니메이션을 시킨다면
-// 반드시 이것으로 생성시켜서 쓸것.
-// 독자적인 월드좌표를 가진다.
+// Animation entity. The smallest unit of an in-game object.
+// Since the motion is included here, whether biped or normal, if you animate it
+// be sure to create and use it with this.
+// Has its own world coordinates.
 class CModelObject : public CModel
 {
 public:
-	BOOL				m_bMotionBlending;				// 모션 블렌딩 플래그
-	float				m_fBlendWeight;					// 모션트랜지션의 가중치 0.0에서 1.0까지 되면 끝난다.
-	D3DXMATRIX			*m_pBaseBoneInv;				// InverseTM - destroy하지 말것
-	BOOL				m_bCollObj;						// 충돌메시를 포함하고 있는가?
-	LPDIRECT3DTEXTURE9	m_pCloakTexture;				// 외부 지정 망토 텍스쳐 
-	O3D_ELEMENT			m_Element[ MAX_ELEMENT ];		// 객체를 구성하는 o3d들.  Element라 칭하자.
-	int					m_nEffectCount;					//sun: 제련 이팩트 향상 버전
+	BOOL				m_bMotionBlending;				// Motion blending flag
+	float				m_fBlendWeight;					// Weight of the motion transition; it ends when it goes from 0.0 to 1.0.
+	D3DXMATRIX			*m_pBaseBoneInv;				// InverseTM - do not destroy
+	BOOL				m_bCollObj;						// Does it contain a collision mesh?
+	LPDIRECT3DTEXTURE9	m_pCloakTexture;				// Externally specified cloak texture
+	O3D_ELEMENT			m_Element[ MAX_ELEMENT ];		// The o3ds that make up the object.  Let's call them Elements.
+	int					m_nEffectCount;					//sun: refine effect enhanced version
 	
 public:
 	// Bone / animation
-	// 원래 Motion은 Element안에 있어야 맞는것이지만 문제를 간략화 하기 위해서 
-	// CModelObject로 빼냈다.  1뼈대 n메쉬 구조가 더 이해하기가 쉽기 때문이다.
-	CBones				*m_pBone;						// 뼈대 클래스 - 이것을 직접 파괴시키면 안된다.
-	CMotion				*m_pMotionOld;					// 이전 모션
-	CMotion				*m_pMotion;						// 현재 로딩된 모션 포인터 - 직접 파괴시키면 안된다.
-	CSwordForce			*m_pForce;						// 검광
-	CSwordForce			*m_pForce2;						// 검광-왼손
-	int					m_nFrameOld;					// 이전동작의 프레임번호
-	D3DXMATRIX			*m_mUpdateBone;					// 뼈대의 애니메이션 계산후 변환된 매트릭스 - 뼈대 갯수만큼 생성됨 - 뼈대가 없는 오브젝트는 이것을 사용하지 않음.
-	CPartsEffect		*m_pPartsEffect;				// 파츠에 붙는 이펙트.
-	CPartsEffect		*m_pPartsEffect2;				// 왼손 무기에 붙는 이펙트.
+	// Motion should properly be inside Element, but to simplify the problem
+	// it was pulled out into CModelObject.  A 1-skeleton n-mesh structure is easier to understand.
+	CBones				*m_pBone;						// Skeleton class - must not be destroyed directly.
+	CMotion				*m_pMotionOld;					// Previous motion
+	CMotion				*m_pMotion;						// Currently loaded motion pointer - must not be destroyed directly.
+	CSwordForce			*m_pForce;						// Sword trail
+	CSwordForce			*m_pForce2;						// Sword trail - left hand
+	int					m_nFrameOld;					// Frame number of the previous motion
+	D3DXMATRIX			*m_mUpdateBone;					// Matrices transformed after the skeleton's animation calculation - created as many as the bone count - objects without a skeleton do not use this.
+	CPartsEffect		*m_pPartsEffect;				// Effect attached to parts.
+	CPartsEffect		*m_pPartsEffect2;				// Effect attached to the left-hand weapon.
 	
-//sun: 제련 이팩트 향상 버전
-	CPartsEffect		*m_pPartsEffect1_Detail;				// 파츠에 붙는 이펙트.
-	CPartsEffect		*m_pPartsEffect2_Detail;				// 왼손 무기에 붙는 이펙트.
+//sun: refine effect enhanced version
+	CPartsEffect		*m_pPartsEffect1_Detail;				// Effect attached to parts.
+	CPartsEffect		*m_pPartsEffect2_Detail;				// Effect attached to the left-hand weapon.
 
 #ifdef __CLIENT
 	//_SUN_ENCHANT_EFFECT17
@@ -147,7 +147,7 @@ public:
 		PEF_MAX = 4 
 		};
 
-	CPartsWeaponEffect*		m_pPartsEffectNew[PEF_MAX];			//0일반, 1속성
+	CPartsWeaponEffect*		m_pPartsEffectNew[PEF_MAX];			//0 normal, 1 element
 
 #ifdef _DEBUG
 	CPartsWeaponEffect*		m_pPartsEffectNew_Debug[2];
@@ -156,7 +156,7 @@ public:
 #endif //__CLIENT
 
 	D3DXVECTOR3			m_vForce1, m_vForce2;
-	D3DXVECTOR3			m_vForce3, m_vForce4;		// 9차 제련관련 (추가 검광 기능)
+	D3DXVECTOR3			m_vForce3, m_vForce4;		// 9th refine related (additional sword-trail feature)
 
 #ifdef __ATTACH_MODEL
 private:
@@ -173,7 +173,7 @@ public:
 	CModelObject();
 	virtual ~CModelObject();
 
-	void				CreateForce( int nParts );		// 검광클래스 생성
+	void				CreateForce( int nParts );		// Create sword-trail class
 	int					GetRHandIdx( void ) { return m_pBone->m_nRHandIdx; }
 	int					GetLHandIdx( void ) { return m_pBone->m_nLHandIdx; }
 	int					GetRArmIdx( void ) { return m_pBone->m_nRArmIdx; }
@@ -213,7 +213,7 @@ public:
 		return -1; 
 	}
 	
-	CObject3D	*GetObject3D( void ) { return m_Element[0].m_pObject3D; }		// 이것은 단일메쉬에만 쓴다.
+	CObject3D	*GetObject3D( void ) { return m_Element[0].m_pObject3D; }		// This is used for single meshes only.
 
 	CObject3D	*GetObject3D( int nNum ) 
 	{ 
@@ -231,7 +231,7 @@ public:
 		
 	int		MovePart( int nDstPart, int nSrcPart );
 	void	SetMotionBlending( BOOL bFlag = TRUE );
-	void	TakeOffParts( int nParts );		// 장착해제할때 쓴다.
+	void	TakeOffParts( int nParts );		// Used when unequipping.
 	void	SetGroup( int nNum ) 
 	{
 		if( nNum < 0 || nNum >= MAX_GROUP )
@@ -245,13 +245,13 @@ public:
 			if( m_Element[i].m_pObject3D )	
 			{
 				if( m_Element[i].m_pObject3D->m_bLOD == 0 )		
-					m_Element[i].m_pObject3D->SetLOD( 0 );		// LOD데이타가 없다면 항상 High레벨로만..
+					m_Element[i].m_pObject3D->SetLOD( 0 );		// If there is no LOD data, always use High level only..
 				else
 				{
 					m_Element[i].m_pObject3D->SetLOD( nNum );
 					switch( nNum )
 					{
-					case 0:		m_Element[i].m_ppd3d_VBSel = m_Element[i].m_ppd3d_VB1;	break;		// lod가 선택될때마다 버퍼 포인터를 스위칭 해줌.
+					case 0:		m_Element[i].m_ppd3d_VBSel = m_Element[i].m_ppd3d_VB1;	break;		// Switch the buffer pointer every time an lod is selected.
 					case 1:		m_Element[i].m_ppd3d_VBSel = m_Element[i].m_ppd3d_VB2;	break;
 					case 2:		m_Element[i].m_ppd3d_VBSel = m_Element[i].m_ppd3d_VB3;	break;
 					}
@@ -260,14 +260,14 @@ public:
 			}
 		}
 	}		// Set LOD Group
-	// 각 파츠의 렌더링 이펙트를 외부에서 지정할때 쓴다.	XE_??? 시리즈를 조합해서 쓰자.
+	// Used to specify each part's rendering effect from outside.	Combine the XE_??? series.
 	O3D_ELEMENT*	SetEffect( int nParts, int nEffect ) 
 	{ 
 		if( GetParts(nParts) )
 		{
 			GetParts(nParts)->m_nEffect |= nEffect; 
 
-			//gmpbigsun( 20120105 ) : 기획요청
+			//gmpbigsun( 20120105 ) : Design request
 			if( PARTS_HEAD == nParts )
 			{
 				O3D_ELEMENT* pParts = GetParts( PARTS_MASK );
@@ -284,7 +284,7 @@ public:
 		{
 			GetParts(nParts)->m_nEffect &= (~nEffect); 
 
-			//gmpbigsun( 20120105 ) : 기획요청
+			//gmpbigsun( 20120105 ) : Design request
 			if( PARTS_HEAD == nParts )
 			{
 				O3D_ELEMENT* pParts = GetParts( PARTS_MASK );
@@ -295,10 +295,10 @@ public:
 		}
 		return NULL;
 	} 
-	void	SetTextureEx( int nNumEx )		// 몇번 텍스쳐 셋을 쓰느냐
+	void	SetTextureEx( int nNumEx )		// Which texture set to use
 	{
 		
-		m_Element[0].m_pObject3D->SetTextureEx( nNumEx );		// 몬스터는 [0]하나만 쓴다고 가정하고 하자.
+		m_Element[0].m_pObject3D->SetTextureEx( nNumEx );		// Assume monsters use only [0].
 	}
 
 	
@@ -310,10 +310,10 @@ public:
 			return m_pMotion->IsAttrHit( m_fFrameOld, m_fFrameCurrent ); 
 		else
 			return GetObject3D()->IsAttrHit( m_fFrameCurrent );
-	}	// 현재 프레임에 타격속성이 있는가?
+	}	// Does the current frame have a hit attribute?
 	DWORD	IsAttrHit( float fNumFrm ) { 
 		if( m_pMotion )
-			return m_pMotion->IsAttrHit( m_fFrameOld, fNumFrm ); // nNumFrm프레임에 타격속성이 있는가?
+			return m_pMotion->IsAttrHit( m_fFrameOld, fNumFrm ); // Does frame nNumFrm have a hit attribute?
 		else 
 			return GetObject3D()->IsAttrHit( fNumFrm );
 	}
@@ -326,11 +326,11 @@ public:
 
 		FLERROR_LOG( PROGRAM_NAME, _T( "pMotion==NULL %d %d" ), m_fFrameOld, m_fFrameCurrent );
 		return NULL;
-	}	// 현재 프레임에 사운드속성이 있는가?
+	}	// Does the current frame have a sound attribute?
 	MOTION_ATTR *IsAttrSound( float fNumFrm ) 
 	{ 
-		if( m_pMotion)	//gmpbigsun: m_pMotion이 NULL인경우 shit ..
-			return m_pMotion->IsAttrSound( m_fFrameOld, fNumFrm ); 	// nNumFrm프레임에 사운드속성이 있는가?	
+		if( m_pMotion)	//gmpbigsun: If m_pMotion is NULL, shit ..
+			return m_pMotion->IsAttrSound( m_fFrameOld, fNumFrm ); 	// Does frame nNumFrm have a sound attribute?
 		return NULL;
 	}
 	DWORD	IsAttrQuake( float fNumFrm )			{ if( m_pMotion ) { return m_pMotion->IsAttrQuake( m_fFrameOld, fNumFrm ); } return 0; }
@@ -338,15 +338,15 @@ public:
 	void	SetAttr( float fNumFrm, DWORD dwAttr )	{ if( m_pMotion ) { m_pMotion->SetAttr( fNumFrm, dwAttr ); } }
 	void	UpdateMatrixBone( void )
 	{
-		if( m_pMotion )		// 현재 프레임의 모션에 대한 매트릭스를 갱신시킴.
+		if( m_pMotion )		// Update the matrix for the motion of the current frame.
 			m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );	
 	}
-	void	GetEventPos( D3DXVECTOR3 *pOut, int nIdx = 0 )		// 업데이트된 본의 기준으로 계산된 이벤트좌표.
+	void	GetEventPos( D3DXVECTOR3 *pOut, int nIdx = 0 )		// Event coordinates calculated based on the updated bone.
 	{ 
 		if( m_pBone == NULL )	return;
 		if( m_mUpdateBone == NULL )	return;
 		D3DXVec3TransformCoord( pOut, &m_pBone->m_vEvent[nIdx], &m_mUpdateBone[ m_pBone->m_nEventParentIdx[nIdx] ] );
-		// 곱한 결과인 pOut은 로컬기준이므로 최종 m_mWorld와 곱해줘야 한다.
+		// The resulting pOut is local, so it must be multiplied with the final m_mWorld.
 		// vFinal = pOut * m_mWorld;
 	}
 	D3DXMATRIX *GetMatrixBone( int nBoneIdx )
@@ -376,7 +376,7 @@ public:
 //_SUN_ENCHANT_EFFECT17  *BEGIN=======================================================================================================
 #ifdef __CLIENT
 
-	// 구인터페이스 통합.
+	// Old interface integration.
 	void    CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorld, int nType, int nLevel, int nLevel2, DWORD ik3_kind, BOOL bBaruna = FALSE );
 
 protected:
@@ -403,11 +403,11 @@ public:
 	BOOL	Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld );
 	void	RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld, DWORD dwItemKind3 = NULL_ID, int nLevelL = 0, int nLeveR = 0, int nType = 0 );
 
-	int LoadClonedElement( LPCTSTR szFileName );		//gmpbigsun:복제본 생성 
+	int LoadClonedElement( LPCTSTR szFileName );		//gmpbigsun: Create a copy
 
 #endif //__WORLDSERVER
 
-	void	MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow = FALSE, DWORD dwColor = D3DCOLOR_ARGB(255,120,120,230), float fSpeed = 1.0f );		// m_pMotion의 검광을 생성
+	void	MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow = FALSE, DWORD dwColor = D3DCOLOR_ARGB(255,120,120,230), float fSpeed = 1.0f );		// Create the sword trail of m_pMotion
 	void	FrameMove( D3DXVECTOR3 *pvSndPos = NULL, float fSpeed = 1.0f );
 
 	// collision detect
@@ -428,7 +428,7 @@ public:
 			if( pElem->m_pObject3D )
 			{
 				if( m_pBone )
-					pElem->m_pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// 외장본이 있다면 그것을 넘겨준다.
+					pElem->m_pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// If there is an external bone, pass it on.
 
 				D3DXVECTOR3 *pTri = pElem->m_pObject3D->IntersectRayTri( vRayOrig, vRayDir, mWorld, pvIntersect, pfDist, bColl );
 				if( pTri )
@@ -441,7 +441,7 @@ public:
 	BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vStart, const D3DXVECTOR3 &vEnd, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, BOOL bNeedCollObject = TRUE )
 	{ 
 		CObject3D *pObj = m_Element[0].m_pObject3D;
-		if( pObj->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// 충돌메시가 없으면 검사하지 않음.
+		if( pObj->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// No check if there is no collision mesh.
 			return FALSE;
 		
 		return ::IsTouchOBB_Line( m_vMin, m_vMax, mWorld, vStart, vEnd, pvIntersect );
@@ -456,15 +456,15 @@ public:
 	BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename );
 #endif
 
-	// 디바이스 초기화 및 삭제 
+	// Device initialization and deletion
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT RestoreDeviceObjects();
 	HRESULT InvalidateDeviceObjects();
 	HRESULT DeleteDeviceObjects();
 };
 
-extern BOOL		g_bUsableVS;			// 하드웨어 버텍스 쉐이더(1.1)를 쓸수 있는가.
-extern DWORD	g_dwUsablePS_Level;		// 하드웨서 픽셀쉐이더 버전 체크 2.0이하는 2 
+extern BOOL		g_bUsableVS;			// Can hardware vertex shader (1.1) be used?
+extern DWORD	g_dwUsablePS_Level;		// Hardware pixel shader version check; 2 for 2.0 or lower
 
 
 #endif // MODELOBJECT

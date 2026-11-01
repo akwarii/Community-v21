@@ -53,7 +53,7 @@ FLSkillSystem::~FLSkillSystem()
 bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const DWORD dwSkillLevel, const OBJID idFocusObj, const SKILLUSETYPE sutType )
 {
 	//////////////////////////////////////////////////////////////////////////
-	// 스펙 찾기
+	// Find spec
 	SkillProp *pSkillProp = NULL;
 	AddSkillProp *pAddSkillProp = NULL;
 	if( pUseMover->GetSkillProp( &pSkillProp, &pAddSkillProp, dwSkillID, dwSkillLevel, "DoUseSkill" ) == FALSE )
@@ -62,20 +62,20 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// imParkth - 타인 대상 스킬인데 자기 자신이 대상이 되면 실패
+	// imParkth - Fails if a skill targeting others ends up targeting oneself
 	if( NULL == pSkillProp || EXT_ANOTHER == pSkillProp->dwExeTarget && pUseMover->GetId() == idFocusObj )
 	{
 		return false;
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 상태 확인
+	// Check state
 	if( pUseMover->IsDie() || pUseMover->m_pActMover->IsFly() )
 	{
 		return false;
 	}
 
-	// 공격금지 상태에선 스킬 못씀.
+	// Skills cannot be used while attacks are prohibited.
 	if( pUseMover->m_dwFlag & MVRF_NOATTACK )
 	{
 #ifdef __WORLDSERVER	
@@ -88,7 +88,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 		return false;
 	}
 
-	// 액션슬롯으로 사용한 스킬일때 액션슬롯 등록가능여부 체크
+	// For a skill used via an action slot, check whether it can be registered in the action slot
 	if( _GetContentState( CT_NEWUI_19 ) != CS_VER1 && ( sutType == SUT_QUEUESTART || sutType == SUT_QUEUEING ) )
 	{
 		if( pSkillProp->bCanUseActionSlot == false )
@@ -98,13 +98,13 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	}
 
 #ifdef __WORLDSERVER
-	// 버서크가 걸려있는 상태에선 스킬사용 금지.
+	// Skill use is prohibited while Berserk is active.
 	if( pUseMover->HasBuff( BUFF_SKILL, SKILL_INDEX( 143, SI_BLD_SUP_BERSERK ) ) )
 	{
 		return false;
 	}
 
-	// 레인보우 레이스
+	// Rainbow Race
 	if( pSkillProp->dwID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) && pUseMover->IsPlayer() &&
 		CRainbowRaceMng::GetInstance()->IsEntry( pUseMover->m_idPlayer ) )
 	{
@@ -116,7 +116,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// 장소(World) 확인
+	// Check place (World)
 	CWorld* pWorld	= pUseMover->GetWorld();
 	if( pWorld == NULL )
 	{
@@ -128,10 +128,10 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	{
 		return false;
 	}
-	// 길드컴뱃중에는 부활스킬 금지
+	// Resurrection skills are prohibited during Guild Combat
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
-		// 전승시스템	Neuz, World, Trans
+		// Succession system\tNeuz, World, Trans
 		if( pSkillProp->dwID == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) || pSkillProp->dwID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) )
 		{
 			return false;
@@ -146,10 +146,10 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 		}
 	}
 #ifdef __WORLDSERVER	
-	// 길드대전맵에서 선수만 사용
+	// Used only by players in the guild battle map
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
-		// 관중석에서는 스킬을 사용할수 없습니다
+		// Skills cannot be used in the spectator stands
 		if( pUseMover->m_nGuildCombatState == 0 )
 		{
 			if( pUseMover->IsPlayer() )
@@ -162,7 +162,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	}
 #endif //__WORLDSERVER
 
-	// 일대일 길드대전 시 블링크풀 사용 금지 // 서버에서는 왜 체크 안하지?
+	// Blinkpool is prohibited during one-on-one guild battles // Why is it not checked on the server?
 	if( WI_WORLD_GUILDWAR1TO1_0 <= dwWorldID && dwWorldID <= WI_WORLD_GUILDWAR1TO1_L )
 	{
 		if( pSkillProp->dwID == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) )
@@ -180,14 +180,14 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// 타겟 확인
-	CMover* pTarget = prj.GetMover( idFocusObj );	// 타겟의 포인터를 얻어냄.
+	// Check target
+	CMover* pTarget = prj.GetMover( idFocusObj );	// Get the target's pointer.
 	if( IsInvalidObj( pTarget ) )
 	{
 		return false;
 	}
 
-	if( pSkillProp->dwID == SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ) )	// 힐링 상대가 죽었으면 취소
+	if( pSkillProp->dwID == SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ) )	// Cancel if the heal target is dead
 	{
 		if( pTarget->IsDie() )
 		{
@@ -217,10 +217,10 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	}
 
 #ifdef __WORLDSERVER
-	if( pSkillProp->IsDebuff() == TRUE )	//PK 금지구역에서 악행 종류의 스킬은 PVP 상대에게만 사용하도록..
+	if( pSkillProp->IsDebuff() == TRUE )	//In PK-prohibited zones, malicious-type skills may only be used on PVP opponents..
 	{
 		int nAttackerPK = 0, nDefenderPK = 0;
-		if( pUseMover->IsPlayer() && pTarget->IsPlayer() && (pUseMover != pTarget) ) //(this!=pTarget) - 타겟을 안찍는 스킬은 타겟이 시전자이다.
+		if( pUseMover->IsPlayer() && pTarget->IsPlayer() && (pUseMover != pTarget) ) //(this!=pTarget) - for skills that do not select a target, the target is the caster.
 		{
 			DWORD dwRegionAttr	= pUseMover->GetPKPVPRegionAttr();
 			nAttackerPK = pUseMover->IsPKPVPInspectionBase( dwRegionAttr, FALSE );
@@ -239,7 +239,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 		}
 	}
 
-	// 흠... 
+	// Hmm...
 	if( ( pSkillProp->dwID == SKILL_INDEX( 114, SI_ASS_CHEER_QUICKSTEP )	&& pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 317, SI_GEN_EVE_QUICKSTEP ) ) ) ||
 		( pSkillProp->dwID == SKILL_INDEX( 20, SI_ASS_CHEER_HASTE )			&& pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 318, SI_GEN_EVE_HASTE ) ) ) ||
 		( pSkillProp->dwID == SKILL_INDEX( 49, SI_ASS_CHEER_HEAPUP )		&& pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 319, SI_GEN_EVE_HEAPUP ) ) ) ||
@@ -252,33 +252,33 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 
 		return false;
 	}
-	// 강탈, 혼신의 일격스킬이면 다이일루젼상태인지 검사한다.
+	// If it is a Steal or Mortal Blow skill, check whether Dark Illusion is active.
 	if( pSkillProp->dwID == SKILL_INDEX( 203, SI_ACR_YOYO_SNITCH ) || pSkillProp->dwID == SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ) )
 	{
-		// 다크일루젼 상태가 아니면 사용못함
+		// Cannot be used unless in Dark Illusion state
 		if( !pUseMover->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) )
 		{
 			if( pUseMover->IsPlayer() )
 			{
-				((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_REQ_DARK, "" );		// 다크일루젼상태에서 가능합니다.
+				((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_REQ_DARK, "" );		// Possible in Dark Illusion state.
 			}
 
 			return false;
 		}
 	}
 
-	// 쿨타임 검사.
+	// Cooltime check.
 	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1
 		|| ( _GetContentState( CT_NEWUI_19 ) != CS_VER1 && sutType == SUT_NORMAL ) )
 	{
-		int nSkillIdx = pUseMover->GetSkillIdx( dwSkillID );		// 스킬리스트 인덱스를 찾음.
+		int nSkillIdx = pUseMover->GetSkillIdx( dwSkillID );		// Find the skill list index.
 		if( nSkillIdx >= 0 )
 		{
-			if( pUseMover->GetReuseDelay( nSkillIdx ) )		// 쓰려고 하는 스킬 쿨타임이 남아있으면 실행안됨.
+			if( pUseMover->GetReuseDelay( nSkillIdx ) )		// If the skill to be used still has cooltime remaining, it does not execute.
 			{
 				if( pUseMover->IsPlayer() )
 				{
-					((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_SKILLWAITTIME, "" );	// 아직 사용할 수 없습니다.
+					((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_SKILLWAITTIME, "" );	// Cannot be used yet.
 				}
 				return false;
 			}
@@ -296,12 +296,12 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 
 bool	FLSkillSystem::IsRemainSkillDelayTime( CMover* pUseMover, const DWORD dwSkillID ) const
 {
-	// 쿨타임 검사.
+	// Cooltime check.
 #ifdef __CLIENT
 	/*
-	클라에서는 다른유저가 사용한 스킬에 대해서도 해당 로직을 그대로 탄다.
-	다른 유저의 스킬 정보는 가지고 있지 않으므로 스킬인덱스를 가져오지 못한다.
-	고로 체크 불가능.. 다른 유저일땐 그냥 쿨타임 없다고 본다..
+	The client runs this same logic for skills used by other users as well.
+	Other users' skill info is not available, so the skill index cannot be fetched.
+	So the check is impossible.. for other users, just treat it as having no cooldown..
 	*/
 	if( pUseMover->IsActiveMover() == FALSE )
 	{
@@ -309,10 +309,10 @@ bool	FLSkillSystem::IsRemainSkillDelayTime( CMover* pUseMover, const DWORD dwSki
 	}
 #endif // __CLIENT
 
-	const int nSkillIdx = pUseMover->GetSkillIdx( dwSkillID );		// 스킬리스트 인덱스를 찾음.
+	const int nSkillIdx = pUseMover->GetSkillIdx( dwSkillID );		// Find the skill list index.
 	if( nSkillIdx >= 0 && nSkillIdx <= MAX_SKILL_JOB )
 	{
-		if( pUseMover->GetReuseDelay( nSkillIdx ) <= 0 )		// 쿨타임이 없거나 지났으므로 사용 가능..
+		if( pUseMover->GetReuseDelay( nSkillIdx ) <= 0 )		// There is no cooltime or it has passed, so it can be used..
 		{
 			return false;
 		}
@@ -325,8 +325,8 @@ bool	FLSkillSystem::IsRemainSkillDelayTime( CMover* pUseMover, const DWORD dwSki
 	{
 		/************************************************************************/
 		/*
-		스킬 시전자의 스킬 테이블에 있는 스킬이 아닌 하드코딩된 스킬들이 남아있다.( ex. 아크로뱃의 역습 )
-		해당 스킬들은 유저의 잡스킬 인덱스를 뽑아올 수 없으므로 그냥 딜레이가 없다고 판단한다.
+		Some hardcoded skills remain that are not in the caster's skill table.( ex. Acrobat's Counterattack )
+		Those skills cannot fetch the user's job skill index, so just assume there is no delay.
 		*/
 		/************************************************************************/
 
@@ -334,8 +334,8 @@ bool	FLSkillSystem::IsRemainSkillDelayTime( CMover* pUseMover, const DWORD dwSki
 	}
 }
 
-// dwSkill,nLevel만 있으면 어디서든지 사용가능한 버전	
-// 몬스터까지 사용가능
+// Version usable anywhere with only dwSkill and nLevel\t
+// Usable up to monsters
 DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const int nLevel, const OBJID idFocusObj, const SKILLUSETYPE sutType, const BOOL bControl, const int nCastingTime )
 {
 	if( CanUseSkill( pUseMover, dwSkill, nLevel, idFocusObj, sutType ) == false )
@@ -355,7 +355,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		return FSC_SKILLUSE_FAIL;
 	}
 
-	CMover* pTarget = prj.GetMover( idFocusObj );	// 타겟의 포인터를 얻어냄.
+	CMover* pTarget = prj.GetMover( idFocusObj );	// Get the target's pointer.
 	if( IsValidObj( pTarget ) == FALSE )
 	{
 		return FSC_SKILLUSE_FAIL;
@@ -367,64 +367,64 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		return FSC_SKILLUSE_FAIL;
 	}
 
-	if( pTarget != pUseMover )	// 타인에게 쓰는 종류일때만 아래검사를 함.
+	if( pTarget != pUseMover )	// Perform the checks below only for kinds used on others.
 	{
 #ifdef __WORLDSERVER
-		// 타인에게 쓰는 스킬은 즉시시전이 없나?
-		// (즉시사용 : 타겟으로 지정되어 있는 대상에게 사용한다. 타겟팅과 상관없이 자기자신에게 쓰는 방식.)
-		// 설명이 두개다 어느게 맞는거냐.
-		// 자신에게 사용하는 스킬 걸러내기.
-		if( pSkillProp->dwUseChance == WUI_NOW )	// 康 - 리소스 해킹
+		// Is there no instant cast for skills used on others?
+		// (Instant use : used on the designated target. A method of using it on oneself regardless of targeting.)
+		// There are two descriptions, which one is right.
+		// Filter out skills used on oneself.
+		if( pSkillProp->dwUseChance == WUI_NOW )	// Kang - resource hacking
 			return FSC_SKILLUSE_FAIL;
 		if( pSkillProp->dwExeTarget == EXT_SELFCHGPARAMET )
 			return FSC_SKILLUSE_FAIL;
 
 		if( pTarget->IsNPC() && pTarget->IsPeaceful() )
 		{
-			return FSC_SKILLUSE_FAIL;	// NPC지만 친한?NPC에겐 스킬 사용 금지
+			return FSC_SKILLUSE_FAIL;	// It is an NPC, but skills must not be used on a friendly? NPC
 		}
 
 		if( !g_eLocal.GetState( EVE_STEAL ) )
 		{
-			if( pSkillProp->IsDebuff() == TRUE )	// 나쁜마법을 쓰려할때
+			if( pSkillProp->IsDebuff() == TRUE )	// When trying to cast bad magic
 			{
-				if( pUseMover->IsSteal( pTarget ) )		// pTarget를 스틸 하려하면
+				if( pUseMover->IsSteal( pTarget ) )		// When trying to steal pTarget
 				{
 					return FSC_SKILLUSE_FAIL;
 				}
 			}
 		}
-		if( pWorld->IsArena() == FALSE )		// 아레나가 아니면,
+		if( pWorld->IsArena() == FALSE )		// If not an arena,
 		{
-			if( pSkillProp->IsDebuff() == FALSE )	// 좋은 마법을
+			if( pSkillProp->IsDebuff() == FALSE )	// Good magic
 			{
 				HITTYPE hy = HITTYPE_FAIL;
-				if( (hy = pUseMover->GetHitType2( pTarget, TRUE, TRUE )) != HITTYPE_FAIL )  	// 적대적인 대상에게 쓰려할때
+				if( (hy = pUseMover->GetHitType2( pTarget, TRUE, TRUE )) != HITTYPE_FAIL )  	// When trying to use it on a hostile target
 				{
 					if( pUseMover->IsPlayer() )
 					{
-						((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_NEVERKILLSTOP, "" );		// 스킬을 사용할 수 없습니다.
+						((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_NEVERKILLSTOP, "" );		// The skill cannot be used.
 					}
 
-					return FSC_SKILLUSE_FAIL;		// 스킬 취소
+					return FSC_SKILLUSE_FAIL;		// Cancel skill
 				}
 			}
 		}
 		
 #endif
-		pUseMover->SetAngle( GetDegree( pTarget->GetPos(), pUseMover->GetPos() ) );		// 목표쪽으로 몸을 돌림.
+		pUseMover->SetAngle( GetDegree( pTarget->GetPos(), pUseMover->GetPos() ) );		// Turn the body toward the target.
 	}
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 아이템 검사
+	// Item check
 #ifdef __WORLDSERVER
 
-	// 스킬을 사용할때 적합한 무기를 들고 있는가 검사
+	// Check whether the appropriate weapon is held when using the skill
 	PT_ITEM_SPEC pItemProp = NULL;
 	DWORD	dwItemKind3 = 0;
 
-	if( pSkillProp->dwNeedItemKind3 == IK3_SHIELD )	// 필요아아이템이 방패일때
+	if( pSkillProp->dwNeedItemKind3 == IK3_SHIELD )	// When the required item is a shield
 	{
 		FLItemElem *pItemElem = pUseMover->GetEquipItem( PARTS_SHIELD );
 		if( pItemElem )
@@ -450,13 +450,13 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			dwItemKind3 = NULL_ID;
 		}
 	}
-	else	// 필요아이템이 방패가 아닐때는 액티브 아이템을...
+	else	// When the required item is not a shield, an active item...
 	{
 		pItemProp = pUseMover->GetActiveHandItemProp();
 		dwItemKind3 = pItemProp->dwItemKind3;
 	}
 	
-	switch( pSkillProp->dwNeedItemKind3 )	// 스킬이 필요로하는 무기.
+	switch( pSkillProp->dwNeedItemKind3 )	// Weapon required by the skill.
 	{
 	case IK3_ENCHANTWEAPON:
 		{
@@ -467,26 +467,26 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 				FLItemElem *pItemElemR = pUseMover->GetWeaponItem();
 				FLItemElem *pItemElemL = pUseMover->GetLWeaponItem();
 
-				if( pItemElemR && pItemElemL )	// 양손쥐고 있을때.
+				if( pItemElemR && pItemElemL )	// When holding with both hands.
 				{
-					// 양손다 속성이 없을땐
+					// When neither hand has an element
 					if( (pItemElemR && pItemElemR->m_byItemResist == SAI79::NO_PROP) &&
 						(pItemElemL && pItemElemL->m_byItemResist == SAI79::NO_PROP) )
-						bSuccess = false;		// 사용금지
+						bSuccess = false;		// Use prohibited
 				} 
-				else if( pItemElemR && pItemElemL == NULL )	// 오른손만 쥐고 있을때.
+				else if( pItemElemR && pItemElemL == NULL )	// When holding only in the right hand.
 				{
-					if( pItemElemR && pItemElemR->m_byItemResist == SAI79::NO_PROP )		// 오른손에 속성이 없을땐
-						bSuccess = false;		// 사용금지
+					if( pItemElemR && pItemElemR->m_byItemResist == SAI79::NO_PROP )		// When the right hand has no element
+						bSuccess = false;		// Use prohibited
 				} 
-				else if( pItemElemR == NULL && pItemElemL == NULL )	// 양손다 없을때
+				else if( pItemElemR == NULL && pItemElemL == NULL )	// When neither hand has one
 				{
-					bSuccess = false;		// 이때는 무조건 사용금지
+					bSuccess = false;		// In this case use is always prohibited
 				}
 
 				if( bSuccess == false )
 				{
-					( (FLWSUser*)pUseMover )->AddDefinedText( TID_SKILL_NOTELEWEAPON, "" );	// 속성무기가 없어 사용못함.
+					( (FLWSUser*)pUseMover )->AddDefinedText( TID_SKILL_NOTELEWEAPON, "" );	// Cannot be used because there is no element weapon.
 					return FSC_SKILLUSE_FAIL;
 				}
 			}
@@ -494,7 +494,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		break;
 	case IK3_MAGICBOTH:
 		{
-			if( dwItemKind3 != IK3_WAND && dwItemKind3 != IK3_STAFF )	// 손에든 무기가 완드도 스태프도 아니면
+			if( dwItemKind3 != IK3_WAND && dwItemKind3 != IK3_STAFF )	// If the weapon in hand is neither a wand nor a staff
 			{
 				if( pUseMover->IsPlayer() )
 				{
@@ -518,7 +518,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		break;
 	default:
 		{
-			if( pSkillProp->dwNeedItemKind3 != NULL_ID && pSkillProp->dwNeedItemKind3 != dwItemKind3 )	// 그외는 IK3를 비교해서 틀리면 에러.
+			if( pSkillProp->dwNeedItemKind3 != NULL_ID && pSkillProp->dwNeedItemKind3 != dwItemKind3 )	// Otherwise compare IK3 and error if different.
 			{
 				if( pUseMover->IsPlayer() )
 				{
@@ -530,7 +530,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		break;
 	}
 
-	// sun 8차 버프창 관련 적용, 타겟의 버프중 이미 걸린 버프가 레벨이 높을 경우 걸지 못하게 함.
+	// sun 8th update buff window applied, prevents casting if the buff already on the target has a higher level.
 	if( pSkillProp->dwSkillType == BUFF_SKILL )
 	{
 		IBuff* pBuff	= pTarget->m_buffs.GetBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ) );
@@ -547,23 +547,23 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 	}
 
-	// 투핸드용이냐 원핸드용이냐의 조건검사.
+	// Condition check for two-hand use or one-hand use.
 	if( pSkillProp->dwNeedItemHanded != NULL_ID )
 	{
-		// pItemProp가 NULL이면?
+		// What if pItemProp is NULL?
 		if( pItemProp )
 		{
 			if( pUseMover->IsPlayer() )
 			{
-				if( pSkillProp->dwNeedItemHanded == HD_DUAL )		// 듀얼용 스킬인데
+				if( pSkillProp->dwNeedItemHanded == HD_DUAL )		// It is a dual skill, but
 				{
-					if( pUseMover->IsDualWeapon() == FALSE )			// 듀얼로 안차고 있다.
+					if( pUseMover->IsDualWeapon() == FALSE )			// not equipped as dual.
 					{
 						((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_WRONGITEM, "" );
 						return FSC_SKILLUSE_FAIL;
 					}
 				}
-				else if( pItemProp->dwHanded != pSkillProp->dwNeedItemHanded )	// 스킬과 쥐고 있는 아이템의 Handed 종류가 다르면 에러
+				else if( pItemProp->dwHanded != pSkillProp->dwNeedItemHanded )	// Error if the skill's Handed kind differs from that of the held item
 				{
 					((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_WRONGITEM, "" );
 					return FSC_SKILLUSE_FAIL;
@@ -572,7 +572,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 	}
 
-	// 필요총알종류가 지정되어 있다면
+	// If a required bullet kind is specified
 	if( pUseMover->IsBullet( pSkillProp ) == FALSE )
 	{
 		return FSC_SKILLUSE_FAIL;
@@ -580,13 +580,13 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 스킬 검사?
+	// Skill check?
 	if( pUseMover->IsPlayer() )
 	{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th update Succession system\tNeuz, World, Trans
 
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_100908 극단 스킬일 경우에는 극단인지 먼저 체크...
+		// mirchang_100908 For a party skill, check first whether in a party...
 		if( pSkillProp->dwExeTarget == EXT_TROUPE )
 		{
 			CParty* pParty = g_PartyMng.GetParty( pUseMover->m_idparty );
@@ -599,9 +599,9 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		//////////////////////////////////////////////////////////////////////////
 	}
 
-	if( pSkillProp->dwID == SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ) )	// 앗살라의 경우 예외처리.
+	if( pSkillProp->dwID == SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ) )	// Exception handling for Assalet.
 	{
-		if( pUseMover->IsPlayer() && pUseMover->GetFatiguePoint() < pUseMover->GetReqFp( pAddSkillProp->nReqFp )  )	// chipi_090917 필요 FP 검사
+		if( pUseMover->IsPlayer() && pUseMover->GetFatiguePoint() < pUseMover->GetReqFp( pAddSkillProp->nReqFp )  )	// chipi_090917 Check required FP
 		{
 			((FLWSUser*)pUseMover)->AddDefinedText( TID_GAME_REQFP ); // chipi_00917
 			return FSC_SKILLUSE_FAIL;
@@ -616,11 +616,11 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	int nMotion = (int)pSkillProp->dwUseMotion;
 
 	//////////////////////////////////////////////////////////////////////////
-	//--- 마나가 충분한지 검사 하고 메시지 타입(?) 설정하고 모션 설정
+	//--- Check whether there is enough mana, set the message type(?) and set the motion
 	if( pSkillProp->dwSkillType == KT_SKILL )
 	{
 #ifdef __WORLDSERVER
-			// 전승시스템	Neuz, World, Trans
+			// Succession system\tNeuz, World, Trans
 			if( pUseMover->GetReqFp( pAddSkillProp->nReqFp ) == 9999999 )
 			{
 				if( pUseMover->GetManaPoint() != pUseMover->GetMaxManaPoint() )
@@ -642,7 +642,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			}
 			else
 			{
-				if( pUseMover->GetFatiguePoint() - pUseMover->GetReqFp( pAddSkillProp->nReqFp ) < 0 )	// FP가 모자르므로 취소
+				if( pUseMover->GetFatiguePoint() - pUseMover->GetReqFp( pAddSkillProp->nReqFp ) < 0 )	// Cancel because FP is insufficient
 				{
 					if( TRUE == pUseMover->IsPlayer() )
 					{
@@ -651,10 +651,10 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 					return FSC_SKILLUSE_FAIL;
 				}
 
-				// KT_SKILL중에 MP가 소모되는 값이있으면 FP와 같이 소모시켜준다.
+				// If a KT_SKILL consumes MP, it is consumed together with FP.
 				if( (int)pAddSkillProp->nReqMp > 0 )
 				{
-					if( pUseMover->GetManaPoint() - pUseMover->GetReqMp( pAddSkillProp->nReqMp ) < 0 )		// 마나가 모자르므로 취소
+					if( pUseMover->GetManaPoint() - pUseMover->GetReqMp( pAddSkillProp->nReqMp ) < 0 )		// Cancel because mana is insufficient
 					{
 						if( TRUE == pUseMover->IsPlayer() )
 						{
@@ -666,18 +666,18 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			}
 
 #endif
-		dwMsg = OBJMSG_MELEESKILL;	// 클라에서도 실행해야함
+		dwMsg = OBJMSG_MELEESKILL;	// Must also be executed on the client
 	} 
 	else if( pSkillProp->dwSkillType == KT_MAGIC )
 	{
 #ifdef __WORLDSERVER
-		if( pUseMover->GetAdjParam( DST_CHRSTATE ) & CHS_SILENT )		// 침묵상태에선 매직스킬 쓸 수 없음.
+		if( pUseMover->GetAdjParam( DST_CHRSTATE ) & CHS_SILENT )		// Magic skills cannot be used while silenced.
 		{
 			((FLWSUser*) pUseMover)->AddText( prj.GetText( TID_GAME_NEVERKILLSTOP ) );	
 			return FSC_SKILLUSE_FAIL;
 		}
 
-		//sun: 10차 전승시스템	Neuz, World, Trans
+		//sun: 10th update Succession system\tNeuz, World, Trans
 		if( pUseMover->GetReqMp( pAddSkillProp->nReqMp ) == 9999999 )
 		{
 			if( pUseMover->GetManaPoint() != pUseMover->GetMaxManaPoint() )
@@ -699,7 +699,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 		else
 		{
-			if( pUseMover->GetManaPoint() - pUseMover->GetReqMp( pAddSkillProp->nReqMp ) < 0 )		// 마나가 모자르므로 취소
+			if( pUseMover->GetManaPoint() - pUseMover->GetReqMp( pAddSkillProp->nReqMp ) < 0 )		// Cancel because mana is insufficient
 			{
 				if( TRUE == pUseMover->IsPlayer() )
 				{
@@ -710,26 +710,26 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 #endif // worldserver
 
-		if( sutType == SUT_QUEUESTART )		// 스킬큐 시작 스킬. - 큐내의 모든 스킬의 캐스팅을 몰아서 한다.
+		if( sutType == SUT_QUEUESTART )		// Skill queue start skill. - Casts all skills in the queue together.
 		{
 			if( pUseMover->IsPlayer() )
 			{
 				dwMsg = OBJMSG_MAGICCASTING;
 			}
 		} 
-		else if( sutType == SUT_QUEUEING )	// 스킬큐 진행중 스킬. - 캐스팅 동작없이 시전.
+		else if( sutType == SUT_QUEUEING )	// Skill queue in-progress skill. - Cast without a casting motion.
 		{
 			nMotion += 2;
 			dwMsg = OBJMSG_MAGICSKILL;
 		} 
 		else
-		{									// 일반적인 마법 스킬 사용 - 캐스팅 동작 있음.
+		{									// Normal magic skill use - has a casting motion.
 			dwMsg = OBJMSG_MAGICCASTING;
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s dwSkillType = %d" ), pUseMover->GetName(), pSkillProp->dwSkillType );	// 프로퍼티값이 이상함.
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s dwSkillType = %d" ), pUseMover->GetName(), pSkillProp->dwSkillType );	// Property value is strange.
 	}
 
 	//////////////////////////////////////////////////////////////////////////
@@ -739,27 +739,27 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 스킬 적용 준비
+	// Skill application preparation
 	pUseMover->SendActMsg( OBJMSG_STOP );
 	pUseMover->ClearDest();
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	//--- 동작 시작 -----------------------------------------------------------------
-	// 전승시스템	Neuz, World, Trans
+	//--- Motion start -----------------------------------------------------------------
+	// Succession system\tNeuz, World, Trans
 	int nRet = pUseMover->m_pActMover->SendActMsg( dwMsg, nMotion, idFocusObj, nCastingTime, dwSkill );
-	if( nRet == 1 )	// 스킬 동작 시작.
+	if( nRet == 1 )	// Skill motion start.
 	{
-		// 명령수행중 필요한 파라메터세팅.
+		// Set the parameters needed while executing the command.
 		pUseMover->SetActParam( OBJACT_USESKILL, dwSkill, idFocusObj, 0, nLevel, bControl );
 
 #ifdef __WORLDSERVER
 		if( pSkillProp->dwSkillType == KT_SKILL )
 		{
-			// 근접스킬은 사용하는 즉시 fp감소.
+			// Melee skills reduce fp immediately on use.
 			if( (int)pAddSkillProp->nReqFp > 0 )
 			{
-				pUseMover->IncFatiguePoint( -(pUseMover->GetReqFp( pAddSkillProp->nReqFp )) );	// FP감소
+				pUseMover->IncFatiguePoint( -(pUseMover->GetReqFp( pAddSkillProp->nReqFp )) );	// FP reduction
 			}
 
 			int nReqMp	= pUseMover->GetReqMp( pAddSkillProp->nReqMp );
@@ -768,17 +768,17 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 				pUseMover->IncManaPoint( -nReqMp );
 			}
 		}
-		// 전승시스템	Neuz, World, Trans
+		// Succession system\tNeuz, World, Trans
 		if( pSkillProp->dwSkillType == KT_MAGIC )
 		{
 			if( pUseMover->GetReqMp( pAddSkillProp->nReqMp ) == 9999999 )
 			{
-				pUseMover->IncFatiguePoint( -(pUseMover->GetFatiguePoint()) );	// FP감소
+				pUseMover->IncFatiguePoint( -(pUseMover->GetFatiguePoint()) );	// FP reduction
 				pUseMover->IncManaPoint( -(pUseMover->GetManaPoint()) );
 			}
 		}
 
-		if( pSkillProp->dwNeedItemBulletKind2 != NULL_ID )	// 총알(?)을 필요로 하는거면
+		if( pSkillProp->dwNeedItemBulletKind2 != NULL_ID )	// If it requires bullets(?)
 		{
 			FLItemElem *pItemElem = pUseMover->GetEquipItem( PARTS_BULLET );
 			if( pItemElem )
@@ -787,22 +787,22 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			}
 		}
 
-		if( pSkillProp->IsDebuff() == TRUE )		// 나쁜마법으로만 몬스터나 플레이어를 찜할수있다.
+		if( pSkillProp->IsDebuff() == TRUE )		// Monsters or players can be marked as chosen only with bad magic.
 		{
-			pTarget->SetJJim( pUseMover );			// pTarget를 찜했다는걸 표시.
-			pUseMover->m_nAtkCnt = 1;						// 빗자루 딜레이를 위한 공격 카운터 시작.
+			pTarget->SetJJim( pUseMover );			// Mark that pTarget was chosen.
+			pUseMover->m_nAtkCnt = 1;						// Start the attack counter for the broom delay.
 		}
 
-		// DST param이 적용되는 스킬은 여기서 적용함.
+		// Skills to which a DST param applies are applied here.
 		g_xWSUserManager->AddUseSkill( pUseMover, dwSkill, nLevel, idFocusObj, sutType, nCastingTime );
 #endif	// __WORLDSERVER
 	} 
-	else if( nRet == -2 )	// 0:큐에 쌓는다 -1:모름  -2:완전실패하여 취소시킴   -3:모름
+	else if( nRet == -2 )	// 0: stack in the queue -1: unknown  -2: completely failed, cancel  -3: unknown
 	{
 		return FSC_SKILLUSE_FAIL;
 	}
 	
-	pUseMover->m_dwFlag |= MVRF_SKILL;		// 스킬사용 명령이 시작됐다.
+	pUseMover->m_dwFlag |= MVRF_SKILL;		// A skill use command has started.
 
 
 #if defined __WORLDSERVER && defined __AGGRO16
@@ -833,23 +833,23 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 
 
 #ifdef __CLIENT
-	if( pUseMover->IsActiveMover() )		// g_pPlayer일경우
+	if( pUseMover->IsActiveMover() )		// If it is g_pPlayer
 	{
 		CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
-		if( pTaskBar->m_nExecute == 1 )		// 스킬바 사용 대기중상태였으면
-			pTaskBar->m_nExecute = 2;		// 실제 스킬바 사용중으로 전환.
+		if( pTaskBar->m_nExecute == 1 )		// If it was in the skill bar use waiting state
+			pTaskBar->m_nExecute = 2;		// Switch to the actual skill bar in-use state.
 	}
 
 	{
 		DWORD dwLinkSfxDouble = NULL_ID;
 		switch( dwSkill )
-		{	// 여기다 XI_ 추가하면 CreateSfx의 CSfxPartsLink()에도 추가시켜야 함/
+		{	// If you add XI_ here, you must also add it to CSfxPartsLink() of CreateSfx/
 		case SKILL_INDEX( 140, SI_BLD_DOUBLEAX_SPRINGATTACK ):	dwLinkSfxDouble = XI_INDEX( 333, XI_SKILL_BLD_DOUBLEAX_SPRINGATTACK01 );	break;
 		case SKILL_INDEX( 142, SI_BLD_DOUBLE_SONICBLADE ):		dwLinkSfxDouble = XI_INDEX( 336, XI_SKILL_BLD_DOUBLE_SONICBLADE01 );	break;
 		case SKILL_INDEX( 133, SI_KNT_TWOSW_CHARGE ):			dwLinkSfxDouble = XI_INDEX( 315, XI_SKILL_KNT_TWOSW_CHARGE01 );	break;
 		case SKILL_INDEX( 139, SI_BLD_DOUBLESW_BLADEDANCE ):	dwLinkSfxDouble = XI_INDEX( 334, XI_SKILL_BLD_DOUBLESW_BLADEDANCE01 );      break;
 
-		// 제스터 양손 이펙트 : sfx프레임이 끝이면 소멸함
+		// Jester both-hand effect : disappears when the sfx frames end
 		case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):	dwLinkSfxDouble = XI_INDEX( 527, XI_SKILL_JST_YOYO_VATALSTAB01 );	break;
 		case SKILL_INDEX( 212, SI_JST_YOYO_HITOFPENYA ):	dwLinkSfxDouble = XI_INDEX( 525, XI_SKILL_JST_YOYO_HITOFPENYA01 );	break;
 
@@ -863,21 +863,21 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 		if( dwLinkSfxDouble != NULL_ID )
 		{
-			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxDouble, pUseMover->GetPos(), pUseMover->GetId() );  // 시전동작이기때문에 무조건 자기에게 나타난다.
+			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxDouble, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
 			if( pSfx )
 			{
-				pSfx->SetPartLink( 0 );		// 오른손에 링크.
-				pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxDouble, pUseMover->GetPos(), pUseMover->GetId() );  // 링크이펙 하나더 생성.
+				pSfx->SetPartLink( 0 );		// Link to the right hand.
+				pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxDouble, pUseMover->GetPos(), pUseMover->GetId() );  // Create one more link effect.
 				if( pSfx )
-					pSfx->SetPartLink( 1 );		// 손에 링크.
+					pSfx->SetPartLink( 1 );		// Link to the hand.
 			}
 		}
 	}
 
-	// 왼손 링크 이펙
+	// Left-hand link effect
 	DWORD dwLinkSfxLeft = NULL_ID;
 	switch( dwSkill )
-	{	// 아크로벳 스킬이면 활 시전 이펙트 왼손에 링크한다
+	{	// If it is an Acrobat skill, link the bow cast effect to the left hand
 	case SKILL_INDEX( 216, SI_RAG_BOW_ICEARROW ):	dwLinkSfxLeft = XI_INDEX( 529, XI_SKILL_RAG_BOW_ICEARROW01 );	break;
 	case SKILL_INDEX( 194, SI_ACR_BOW_JUNKBOW ):	dwLinkSfxLeft = XI_INDEX( 507, XI_SKILL_ACR_BOW_JUNKBOW01 );	break;
 	case SKILL_INDEX( 196, SI_ACR_BOW_AIMEDSHOT ):	dwLinkSfxLeft = XI_INDEX( 509, XI_SKILL_ACR_BOW_AIMEDSHOT01 );	break;
@@ -897,12 +897,12 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	
 	if( dwLinkSfxLeft != NULL_ID )
 	{
-		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxLeft, pUseMover->GetPos(), pUseMover->GetId() );  // 시전동작이기때문에 무조건 자기에게 나타난다.
+		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxLeft, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
 		if( pSfx )
-			pSfx->SetPartLink( 1 );		// 왼손에 링크.
+			pSfx->SetPartLink( 1 );		// Link to the left hand.
 	}
 
-	// 오른손 링크 이펙
+	// Right-hand link effect
 	DWORD dwLinkSfxRight = NULL_ID;
 	switch( dwSkill )
 	{
@@ -919,19 +919,19 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	
 	if( dwLinkSfxRight != NULL_ID )
 	{
-		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxRight, pUseMover->GetPos(), pUseMover->GetId() );  // 시전동작이기때문에 무조건 자기에게 나타난다.
+		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxRight, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
 		if( pSfx )
-			pSfx->SetPartLink( 0 );		// 오른손에 링크.
+			pSfx->SetPartLink( 0 );		// Link to the right hand.
 	}
 
-	// 마법 혹은 전투스킬의 발동시작 이펙트발생
-	// 자기id GetId()
-	// 타겟id idFocusObj
+	// Generate the activation start effect of a magic or combat skill
+	// own id GetId()
+	// target id idFocusObj
 	if( pSkillProp->dwSfxObj != NULL_ID )
 	{
-		CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, pUseMover->GetPos(), pUseMover->GetId() );  // 시전동작이기때문에 무조건 자기에게 나타난다.
+		CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
 	}	
-	// 공격스킬과 타겟이 몬스터 이면 화면에 출력을 안함
+	// Do not show on screen if it is an attack skill and the target is a monster
 	if( pSkillProp->dwExeTarget != EXT_MELEEATK && 
 		pSkillProp->dwExeTarget != EXT_MAGICATK && 
 		pSkillProp->dwExeTarget != EXT_AROUNDATK &&  
@@ -939,12 +939,12 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		pTarget->IsPlayer() )
 	{
 		CString str;
-		if( pUseMover == g_pPlayer ) // 내가 쓴것
+		if( pUseMover == g_pPlayer ) // Used by me
 		{
 			str.Format( prj.GetText( TID_GAME_SKILL_SELF ), pSkillProp->szName );
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_SELF ) );	
 		}
-		else if( pTarget == g_pPlayer && ( pUseMover != pTarget || pSkillProp->dwID == SKILL_INDEX( 51, SI_ASS_CHEER_CIRCLEHEALING ) ) ) // 내가 쓴것이 아니라면
+		else if( pTarget == g_pPlayer && ( pUseMover != pTarget || pSkillProp->dwID == SKILL_INDEX( 51, SI_ASS_CHEER_CIRCLEHEALING ) ) ) // If not used by me
 		{
 			str.Format( prj.GetText( TID_GAME_SKILL_MATE ), pUseMover->GetName(), pSkillProp->szName );
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_MATE ) );	
@@ -982,8 +982,8 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	return FSC_SKILLUSE_SUCCESS;
 }
 
-// nLevel의 dwSkill이 pTarget을 향하여 발동됨.  어태커는 this
-// bIgnoreProp이 TRUE이면 내부에서 확률계산을 무시하고 100% 실행되게 한다.
+// The dwSkill of nLevel is triggered toward pTarget.  The attacker is this
+// If bIgnoreProp is TRUE, probability calculation is ignored internally and it always executes at 100%.
 void	FLSkillSystem::DoActiveSkill( CCtrl* pUseCtrl, DWORD dwSkill, int nLevel, CCtrl *pTarget, bool bIgnoreProp, BOOL bControl )
 {
 	SkillProp *pSkillProp;
@@ -1009,7 +1009,7 @@ void	FLSkillSystem::DoActiveSkill( CCtrl* pUseCtrl, DWORD dwSkill, int nLevel, C
 		return;
 	}
 
-	if( pSkillProp->dwExeTarget == EXT_MAGICATKSHOT || pSkillProp->dwExeTarget == EXT_MAGICSHOT )		// 쏘는 형태면 sfx만 발생
+	if( pSkillProp->dwExeTarget == EXT_MAGICATKSHOT || pSkillProp->dwExeTarget == EXT_MAGICSHOT )		// If it is a shooting type, only generate the sfx
 	{
 		ShootSkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp );
 	}
@@ -1024,13 +1024,13 @@ void	FLSkillSystem::DoActiveSkill( CCtrl* pUseCtrl, DWORD dwSkill, int nLevel, C
 }
 
 //
-// 스킬 모션이 작동하다 타격 프레임이 되면 이 함수를 호출함 
-// 근접전 스킬.    
+// Called when the skill motion reaches the hit frame
+// Melee skill.
 //
 BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 {
 	if( pUseMover->GetAct() != OBJACT_USESKILL )	
-		return FALSE;	// 스킬사용후 타점이 되기전에 다른 명령으로 바뀐경우. 이런상황이 와선 안된다.
+		return FALSE;	// If it changed to another command after skill use before the hit point. This situation must not happen.
 
 	int		nSkill = pUseMover->GetActParam( 0 );
 	OBJID	idTarget = pUseMover->GetActParam( 1 );
@@ -1039,14 +1039,14 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 	SkillProp* pSkillProp;
 	AddSkillProp* pAddSkillProp;
-	// 스킬프로퍼티 가져옴.
+	// Get the skill property.
 	if( pUseMover->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, dwLevel, "OnMeleeSkill" ) == FALSE )
 	{
 		return FALSE;
 	}
 
-	// .타겟에게 스킬효과(데미지같은..)를 준다.
-	CMover* pFocusObj = prj.GetMover( idTarget );		// 타겟무버포인터를 얻어냄.
+	// . Apply the skill effect (such as damage) to the target.
+	CMover* pFocusObj = prj.GetMover( idTarget );		// Get the target mover pointer.
 	if( IsInvalidObj( pFocusObj ) )	
 		return FALSE;
 
@@ -1073,7 +1073,7 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 	int nDamage = 1;
 
-	// 쏘는 형태만 sfx발생.
+	// Generate sfx only for the shooting type.
 	if( pSkillProp->dwExeTarget == EXT_MAGICATKSHOT || pSkillProp->dwExeTarget == EXT_MAGICSHOT	)
 	{
 #ifdef __WORLDSERVER
@@ -1095,25 +1095,25 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 								bControl );
 
 #endif	// __WORLDSERVER
-		ShootSkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp );		// 서버에선 이부분은 실행안된다.
+		ShootSkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp );		// This part is not executed on the server.
 	}
 	else
 	{
-		// 적용범위 처리. 내부에서 ApplySkill()을 호출.
+		// Area-of-effect processing. Calls ApplySkill() internally.
 		nDamage = DoApplySkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp, false, 0, FALSE, bControl );
 
 	}
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnMeleeSkill%s, " ), pSkillProp->szName );
 
-	if( nDamage && nCount == 0 )		// 연속타점일경우 첫번째 타점에만 적용
+	if( nDamage && nCount == 0 )		// For consecutive hit points, applied only to the first hit point
 	{
-		// 쿨타임 시간 적용 - 클라 서버 동시에 돌아간다
+		// Apply cooltime time - runs on both client and server
 #ifdef __CLIENT
 		if( pUseMover->IsActiveMover() )
 #endif
 		{
-			//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
-			if( pAddSkillProp->dwCooldown != NULL_ID )	// 쿨타임이 있는 스킬의 경우
+			//sun: 9, Added and applied the AddSkillProp column for PvP
+			if( pAddSkillProp->dwCooldown != NULL_ID )	// For skills with a cooltime
 			{
 				pUseMover->SetCoolTime( pAddSkillProp, "OnMeleeSkill" );
 			}
@@ -1126,8 +1126,8 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 
 //
-//	마법 스킬의 타점때 호출.
-//  nCount 워터볼의 경우 여러번 호출이 되기때문에 nCount==0 의 경우만 경험치가 올라간다.
+//\tCalled at the hit point of a magic skill.
+//  nCount: Waterball is called multiple times, so experience goes up only when nCount==0.
 //
 BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 {
@@ -1137,7 +1137,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 
 	if( pUseMover->GetAct() != OBJACT_USESKILL )	
-		return FALSE;	// 스킬사용후 타점이 되기전에 다른 명령으로 바뀐경우. 이런상황이 와선 안된다.
+		return FALSE;	// If it changed to another command after skill use before the hit point. This situation must not happen.
 
 	int		nSkill = pUseMover->GetActParam( 0 );
 	OBJID	idTarget = pUseMover->GetActParam( 1 );
@@ -1155,18 +1155,18 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 		return FALSE;
 	}
 
-	CMover* pFocusObj = prj.GetMover( idTarget );		// 타겟무버포인터를 얻어냄.
+	CMover* pFocusObj = prj.GetMover( idTarget );		// Get the target mover pointer.
 	if( IsInvalidObj( pFocusObj ) )		
 		return FALSE;
 
-	if( pSkillProp->dwID == SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ) )	// 힐링 상대가 죽었으면 취소
+	if( pSkillProp->dwID == SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ) )	// Cancel if the heal target is dead
 	{
 		if( pFocusObj->IsDie() )
 			return FALSE;
 	}
 
 	BOOL bSuccess = TRUE;
-	// 쏘는 형태만 sfx발생.
+	// Generate sfx only for the shooting type.
 	if( pSkillProp->dwExeTarget == EXT_MAGICATKSHOT || pSkillProp->dwExeTarget == EXT_MAGICSHOT	)
 	{
 #ifdef __WORLDSERVER
@@ -1188,11 +1188,11 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 								bControl );
 
 #endif	// __WORLDSERVER
-		ShootSkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp );		// 서버에선 이부분은 실행안된다.
+		ShootSkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp );		// This part is not executed on the server.
 	}
 	else
 	{
-		// 적용범위 처리. 내부에서 ApplySkill()을 호출.
+		// Area-of-effect processing. Calls ApplySkill() internally.
 		int nDamage = DoApplySkill( pUseMover, pFocusObj, pSkillProp, pAddSkillProp, false, 0, FALSE, bControl );
 		if( nDamage == 0 )
 			return FALSE;
@@ -1225,13 +1225,13 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 #endif // Client		
 	}
 
-	if( bSuccess )	// 스킬사용 실패하면 마나안깎임. / 경험치 안오름.
+	if( bSuccess )	// If skill use fails, mana is not deducted. / experience does not go up.
 	{
 #ifdef __WORLDSERVER
-		// 발사한 순간에 마나등을 깍는다.
+		// Mana and so on are deducted at the moment of firing.
 		int nReqMp = pUseMover->GetReqMp( pAddSkillProp->nReqMp );
 
-		//sun: 10차 전승시스템	Neuz, World, Trans
+		//sun: 10th update Succession system\tNeuz, World, Trans
 		if( nReqMp != 9999999 )
 		{
 			if( pAddSkillProp->nSkillCount > 1 )
@@ -1242,7 +1242,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 				pUseMover->IncFatiguePoint( -(pUseMover->GetReqFp( pAddSkillProp->nReqFp )) );
 		}
 
-		//sun: 10차 전승시스템	Neuz, World, Trans
+		//sun: 10th update Succession system\tNeuz, World, Trans
 		if( pSkillProp->dwID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) )
 		{
 			REPLACE_TYPE type = REPLACE_NORMAL;
@@ -1287,7 +1287,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 		else if( pSkillProp->dwID == SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) )
 		{
 			D3DXVECTOR3 vSrc	= pUseMover->GetPos();
-			FLOAT		fAngle	= GetDegree( pFocusObj->GetPos(), pUseMover->GetPos() );	// 시전자와 타겟의 각도를 구함
+			FLOAT		fAngle	= GetDegree( pFocusObj->GetPos(), pUseMover->GetPos() );	// Get the angle between the caster and the target
 			//vSrc.x -= 1.0f;
 			//vSrc.z -= 1.0f;
 
@@ -1320,11 +1320,11 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 #endif // WORLDSERVER
 
-		// 쿨타임 시간 적용 - 클라 서버 동시에 돌아간다
+		// Apply cooltime time - runs on both client and server
 #ifdef __CLIENT
-		if( pUseMover->IsActiveMover() && nCount == 0 )		// 연속타점일경우 첫번째 타점에만 적용
+		if( pUseMover->IsActiveMover() && nCount == 0 )		// For consecutive hit points, applied only to the first hit point
 #endif // __CLIENT
-			//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+			//sun: 9, Added and applied the AddSkillProp column for PvP
 			if( pAddSkillProp->dwCooldown != NULL_ID )
 				pUseMover->SetCoolTime( pAddSkillProp, "OnMagicSkill" );
 
@@ -1349,7 +1349,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 }
 
 //
-//	지속성을 갖는 스킬이 시간이 다되 끝났을때 호출됨.
+//\tCalled when a skill with duration ends because its time ran out.
 //
 void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLevel )
 {
@@ -1360,14 +1360,14 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 		return;
 	}
 
-	if( dwSkill == SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ) )	// 카운터 어택스킬의 경우
+	if( dwSkill == SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ) )	// For a counter attack skill
 	{
-		pTarget->m_pActMover->ResetState( OBJSTA_ATK_ALL );		// 공격동작 중단시킴.  (이런 패턴의 스킬은 앞으로 일반화 시키자)
+		pTarget->m_pActMover->ResetState( OBJSTA_ATK_ALL );		// Interrupt the attack motion.  (Let us generalize skills of this pattern from now on)
 	}
 
 	//#if defined( __CLIENT ) 
 	//
-	//	switch( dwSkill )	// 091022 mirchang - 프로텍션, 펜바리어 스킬 버프 해제 시 sfx 삭제
+	//\tswitch( dwSkill )\t// 091022 mirchang - delete sfx when Protection and Pen Barrier skill buffs are removed
 	//	{
 	//		case SKILL_INDEX( 65, SI_MAG_FIRE_HOTAIR ):
 	//			SetRemoveSfxObj( pSkillProp->dwSfxObj2 );
@@ -1378,7 +1378,7 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 	//			SetRemoveSfxObj( pSkillProp->dwSfxObj4 );
 	//			break;
 	//
-	//			//gmpbigsun( 20100823 ) 음 .. 자동으로 제거하게 바꺼야 한다. 일단 하고...
+	//\t\t\t//gmpbigsun( 20100823 ) Hmm .. this should be changed to be removed automatically. For now do it and...
 	//		default:
 	//			SetRemoveSfxObj( pSkillProp->dwSfxObj4 );
 	//			break;
@@ -1386,7 +1386,7 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 	//  #endif	// 
 
 #ifdef __WORLDSERVER
-	// 서버일경우 유저들에게 보내줌.
+	// If server, send to the users.
 	for( size_t Nth = 0; Nth < MAX_SKILL_PARAM; ++Nth )
 	{
 		pTarget->ResetDestParam( pAddSkillProp->dwDestParam[ Nth ], pAddSkillProp->dwAdjParamVal[ Nth ], TRUE );
@@ -1396,8 +1396,8 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 #endif
 }
 
-// 발사형태의 스킬의 발사체를 생성하는 부분
-// 이 발사체가 타겟에게 맞았을때 DoApplySkill()이 발동된다.
+// Part that creates the projectile of a shot-type skill
+// When this projectile hits the target, DoApplySkill() is triggered.
 #ifdef __CLIENT
 void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSkillProp, AddSkillProp* pAddSkillProp )
 {
@@ -1408,21 +1408,21 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 
 		if( ((CMover*)pUseCtrl)->IsPlayer() )
 		{
-			// 보우에서 나가는 화살은 몇가지 셋팅을 해주자
+			// Set a few things for the arrow leaving the bow
 			if( pSkillProp->dwNeedItemKind3 == IK3_BOW )
 			{
-				// 화살은 왼손에 연결...
+				// The arrow is attached to the left hand...
 				CModelObject *pModel = (CModelObject *)pUseCtrl->GetModel();
-				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// 주먹 월드좌표 구함		
+				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates\t\t
 				vPos.y -=	1.0f;
 			}
 
 #ifdef __ADDWEAPON_CROSSBOW16
 			if( pSkillProp->dwNeedItemKind3 == IK3_CROSSBOW )
 			{
-				// 화살은 왼손에 연결...
+				// The arrow is attached to the left hand...
 				CModelObject *pModel = (CModelObject *)pUseCtrl->GetModel();
-				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// 주먹 월드좌표 구함		
+				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates\t\t
 				vPos.y -=	1.0f;
 			}
 #endif //__ADDWEAPON_CROSSBOW16
@@ -1432,16 +1432,16 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 		if( pShootSfx )
 		{		
 			D3DXVECTOR3 vPos = pUseCtrl->GetPos();
-			PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// 발사 효과음.
+			PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// Firing sound effect.
 
 			if( pUseCtrl->GetType() == OT_MOVER )
 			{
-				if( ((CMover*)pUseCtrl)->IsActiveMover() )		// g_pPlayer가 쏠때만 생성해서 전송.
+				if( ((CMover*)pUseCtrl)->IsActiveMover() )		// Create and send only when g_pPlayer shoots.
 				{
-					int idSfxHit = ++(((CMover*)pUseCtrl)->m_idSfxHit);	// 클라에서 발사체가 생성된 즉시 ID를 만들고 그것을 서버로 보냄.
+					int idSfxHit = ++(((CMover*)pUseCtrl)->m_idSfxHit);	// The client creates the ID as soon as the projectile is created and sends it to the server.
 					int		nMaxDmgCnt = 1;
-					if( pSkillProp->tmContinuousPain != NULL_ID )		// 지속스킬이 있는 데미지 형태면
-						nMaxDmgCnt = (pAddSkillProp->dwSkillTime / pAddSkillProp->dwPainTime) + 1;		// 몇번 데미지를 먹냐.
+					if( pSkillProp->tmContinuousPain != NULL_ID )		// If it is a damage type with a sustained skill
+						nMaxDmgCnt = (pAddSkillProp->dwSkillTime / pAddSkillProp->dwPainTime) + 1;		// How many times does it take damage.
 
 					if( pSkillProp->dwSkillType == KT_SKILL )
 						g_DPlay.SendSfxID( pTarget->GetId(), idSfxHit, AF_MELEESKILL, NULL_ID, nMaxDmgCnt );
@@ -1452,11 +1452,11 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 			}
 
 			pShootSfx->SetSkill( pSkillProp->dwID );
-			pShootSfx->m_nMagicPower	= pAddSkillProp->dwSkillLvl;	// 스킬레벨은 MagicPower변수로 같이써도 될거 같다.
-			pShootSfx->m_dwSfxHit = pSkillProp->dwSfxObj3;	// 폭발 이펙트 등록.
+			pShootSfx->m_nMagicPower	= pAddSkillProp->dwSkillLvl;	// The skill level seems usable together as the MagicPower variable.
+			pShootSfx->m_dwSfxHit = pSkillProp->dwSfxObj3;	// Register explosion effect.
 
 		}
-		// 지속시간동안 이펙트도 유지되어야 하는것은 CSkillInfluence::Process()에서 처리한다.
+		// Maintaining the effect for the duration is handled in CSkillInfluence::Process().
 	}
 	else
 	{
@@ -1475,9 +1475,9 @@ int		FLSkillSystem::DoApplySkill( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *pS
 #ifdef	__WORLDSERVER
 		if( pUseCtrl != pTarget && pUseCtrl->GetType() == OT_MOVER && pTarget->GetType() == OT_MOVER )
 		{
-			if( pSkillProp->IsDebuff() == TRUE )	// 나쁜마법을 쓰면 공격과 같다고 간주한다.
+			if( pSkillProp->IsDebuff() == TRUE )	// Using bad magic is considered the same as attacking.
 			{
-				((CMover*)pTarget)->OnAttacked( (CMover*)pUseCtrl, 0, TRUE, 0 );	// TRUE는 타겟이다.
+				((CMover*)pTarget)->OnAttacked( (CMover*)pUseCtrl, 0, TRUE, 0 );	// TRUE is the target.
 			}
 		}
 #endif 
@@ -1487,27 +1487,27 @@ int		FLSkillSystem::DoApplySkill( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *pS
 }
 
 // 
-// 지정된 스킬의 효과를 pTarget에게 적용한다.
-// 지정범위에 따라서 pTarget을 중심으로 다른 target에도 적용된다.
-// 이것을 사용하는 주체는 사람이 아닐수도 있다
-// 여기서는 SpellRegion에 따라 적용대상을 분류만 하고 실제 효과적용은
-// ApplySkill에서 처리한다.
-// bOnlyDmg : 오직 데미지적용시키는것만 한다.  광역 지속데미지개체에서 사용함.
+// Applies the effect of the specified skill to pTarget.
+// Depending on the specified range, it is also applied to other targets centered on pTarget.
+// The subject using this may not be a person
+// Here targets are only classified according to SpellRegion and the actual effect application
+// is handled in ApplySkill.
+// bOnlyDmg : only applies damage.  Used by area sustained-damage objects.
 int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, bool bIgnoreProp, int nParam, BOOL bOnlyDmg, BOOL bControl )
 {
 	int		nRet = 1;
 	switch( pSkillProp->dwSpellRegion )
 	{
-	case SRO_AROUND:	// 대상 0% 주위 100%
-	case SRO_REGION:	// 대상 100% 주위 100%
+	case SRO_AROUND:	// Target 0% surroundings 100%
+	case SRO_REGION:	// Target 100% surroundings 100%
 		{
-			if( pSkillProp->dwExeTarget != EXT_TROUPE && pSkillProp->dwExeTarget != EXT_TROUPEWITH )	// 극단대상이 아닐때.
+			if( pSkillProp->dwExeTarget != EXT_TROUPE && pSkillProp->dwExeTarget != EXT_TROUPEWITH )	// When not a party target.
 			{
 				int nApplyType = 0;
 				nApplyType = pUseCtrl->TargetSelecter( pTarget );
 				ApplySkillAround( pUseCtrl, pTarget, nApplyType, pSkillProp, pAddSkillProp, bIgnoreProp, bOnlyDmg, 0.0f, bControl );
 			}
-			else if( pSkillProp->dwExeTarget == EXT_TROUPE || pSkillProp->dwExeTarget == EXT_TROUPEWITH )	// 극단 대상(자기 자신 포함)
+			else if( pSkillProp->dwExeTarget == EXT_TROUPE || pSkillProp->dwExeTarget == EXT_TROUPEWITH )	// Party targets (including oneself)
 			{
 				if( pUseCtrl->GetType() == OT_MOVER && ((CMover *)pUseCtrl)->IsPlayer() )
 				{
@@ -1516,20 +1516,20 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 			}
 
 #ifdef __WORLDSERVER
-			// chipi - 범위 ctrl 생성 스킬로 인해 듀얼 종료 후 카오되는 현상 수정
-			if( pSkillProp->tmContinuousPain != NULL_ID && !(((CMover*)pTarget)->IsPlayer() && ((CMover*)pTarget)->m_nDead) )	// 지속데미지 형태냐?
+			// chipi - Fixed the issue of becoming chaotic after a duel ends due to the area ctrl creation skill
+			if( pSkillProp->tmContinuousPain != NULL_ID && !(((CMover*)pTarget)->IsPlayer() && ((CMover*)pTarget)->m_nDead) )	// Is it a damage-over-time type?
 			{
-				CContDamageCtrl *pDmgCtrl = new CContDamageCtrl;	// 지속데미지를 주는 가상오브젝트 생성 - 메모리풀링 처리 할것
+				CContDamageCtrl *pDmgCtrl = new CContDamageCtrl;	// Create a virtual object that deals damage over time - memory pooling must be handled
 				if( pDmgCtrl )
 				{
 					pDmgCtrl->m_pSkillProp = pSkillProp;
 					pDmgCtrl->m_pAddSkillProp = pAddSkillProp;
 					pDmgCtrl->m_idSrc = pUseCtrl->GetId();
 					pDmgCtrl->m_idTarget = pTarget->GetId();
-					pDmgCtrl->SetPos( pTarget->GetPos() );		// 중심이 되는 타겟의 좌표로...
+					pDmgCtrl->SetPos( pTarget->GetPos() );		// To the coordinates of the central target...
 					pDmgCtrl->m_bControl = bControl;
 
-					// chipi - 범위 ctrl 생성 스킬로 인해 듀얼 종료 후 카오되는 현상 수정
+					// chipi - Fixed the issue of becoming chaotic after a duel ends due to the area ctrl creation skill
 					if( ((CMover*)pUseCtrl)->IsPVPTarget( ((CMover*)pTarget) ) )
 						pDmgCtrl->m_bDuelTarget = TRUE;
 
@@ -1542,16 +1542,16 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 #endif
 		}
 		break;
-	case SRO_LINE:		// this를 중심으로 m_fAngle라인.
+	case SRO_LINE:		// m_fAngle line centered on this.
 		{
 			int nApplyType = 0;
 			nApplyType = pUseCtrl->TargetSelecter( pTarget );
 			ApplySkillLine( pUseCtrl, nApplyType, pSkillProp, pAddSkillProp, 2.5f, 2.5f, (float)pAddSkillProp->dwSkillRange, bIgnoreProp, bControl );
 		}
 		break;
-	case SRO_DIRECT:	// 대상 하나에만 적용
+	case SRO_DIRECT:	// Apply to only one target
 	default:
-		if( pSkillProp->dwID != SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ) )		// 사이킥월은 처리 안함.
+		if( pSkillProp->dwID != SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ) )		// Psychic Wall is not processed.
 		{
 			ApplySkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, nParam );
 		}
@@ -1559,7 +1559,7 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 	} 
 
 #ifdef __WORLDSERVER		
-	// 싸이킥월의 벽을 만들어냄.
+	// Creates the wall of the Psychic Wall.
 	if( pSkillProp->dwID == SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ) )
 	{
 		BOOL bCreate = FALSE;
@@ -1569,11 +1569,11 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 			if( ((CMover *)pUseCtrl)->IsPlayer() )
 			{
 				FLWSUser *pUser = (FLWSUser *)pUseCtrl;
-				for( i = 0; i < 2; i ++ )		// 한번에 2개이상 생성되지 않게함.
+				for( i = 0; i < 2; i ++ )		// Prevent creating 2 or more at once.
 				{
 					if( pUser->m_pWall[i] == NULL )
 					{
-						CObj *pObj = CreateObj( D3DDEVICE, OT_CTRL, CTRL_INDEX( 29, CI_PSYCHICWALL ) );		// 벽 컨트롤 생성.
+						CObj *pObj = CreateObj( D3DDEVICE, OT_CTRL, CTRL_INDEX( 29, CI_PSYCHICWALL ) );		// Create wall control.
 						if( pObj )
 						{
 							pObj->SetPos( pUseCtrl->GetPos() );
@@ -1599,25 +1599,25 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 				}
 			}
 		}
-		if( bCreate == FALSE )	// 생성못했으면
-			nRet = 0;			// 실패 리턴
+		if( bCreate == FALSE )	// If it could not be created
+			nRet = 0;			// Return failure
 
 	}
 
 
 	if( pUseCtrl->GetType() == OT_MOVER )
 	{
-		// 모든 스킬사용시 다크일루젼상태이면 해제한다!!~
+		// When any skill is used, Dark Illusion is removed if active!!~
 		if( pSkillProp->dwID != SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) )
 		{
 			if( ((CMover *)pUseCtrl)->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) )
 			{
 				((CMover *)pUseCtrl)->SetDarkCover( FALSE );
-				((CMover *)pUseCtrl)->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) );		// 해제.
+				((CMover *)pUseCtrl)->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) );		// Remove.
 			}
 		}
 
-		// 제스터 버프는 특정 버프가 있으면 해제하고 걸어야함
+		// Jester buffs must be removed if a certain buff exists before being applied
 		if( pSkillProp->dwID == SKILL_INDEX( 208, SI_JST_SUP_POISON ) )
 		{
 			((CMover *)pUseCtrl)->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 209, SI_JST_SUP_BLEEDING ) );
@@ -1638,15 +1638,15 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 #endif // WorldServer
 
 #ifdef __CLIENT
-	// 스킬에 필요한 sfx를 생성.
+	// Create the sfx needed for the skill.
 	CreateSkillSfx( pUseCtrl, pTarget, pSkillProp, pAddSkillProp );
 #endif
 
-	// 2차 스킬 발동. ActiveSkill
+	// Secondary skill activation. ActiveSkill
 	if( pSkillProp->dwActiveSkill != NULL_ID )
 	{
-		if( pSkillProp->dwActiveSkillRate == NULL_ID || xRandom(100) <= pSkillProp->dwActiveSkillRate )	// 발동확률에 걸렸는가.
-			DoActiveSkill( pUseCtrl, pSkillProp->dwActiveSkill, MIN_SKILL_USE_LEVEL, pTarget, false, bControl );		// dwActiveSkill Lv1이 발동됨.
+		if( pSkillProp->dwActiveSkillRate == NULL_ID || xRandom(100) <= pSkillProp->dwActiveSkillRate )	// Was the activation probability hit?
+			DoActiveSkill( pUseCtrl, pSkillProp->dwActiveSkill, MIN_SKILL_USE_LEVEL, pTarget, false, bControl );		// dwActiveSkill Lv1 is triggered.
 
 	}
 
@@ -1654,13 +1654,13 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 }
 
 
-// pTarget를 중심으로 주변에 효과를 적용한다.
+// Applies the effect to the surroundings centered on pTarget.
 // ------------------------------------------
-// 트랩이 쓸수도 있고. 몬스터가쓸수도있다(뱅), 주인공이 스킬로 사용할수도 있다.
-// 효과는 반드시 SkillProp을 만들어서 그 아이디를 넘겨야 한다.
+// A trap may use it, a monster may use it (Bang), and the protagonist may use it as a skill.
+// For the effect, you must always create a SkillProp and pass its ID.
 //
-// 경우에따라 pAddSkillProp은 NULL일수도 있다.  아이템에서 사용할수도 있기때문. 아이템은 애드스킬프롭이 없다.
-// fRangeCustom에 값이 있을경우에는 프로퍼티 nRange값을 무시하고 fRangeCustom으로 바뀐다.
+// Depending on the case, pAddSkillProp may be NULL.  Because it may be used by an item. Items have no AddSkillProp.
+// If fRangeCustom has a value, the property nRange value is ignored and replaced with fRangeCustom.
 void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nApplyType, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, bool bIgnoreProp, BOOL bOnlyDmg, FLOAT fRangeCustom, BOOL bControl )
 {
 #ifdef __WORLDSERVER
@@ -1673,10 +1673,10 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 		FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp == NULL D:%d A:%d-%d" ), pTarget->GetIndex(), pUseCtrl->GetType(), pUseCtrl->GetIndex() );
 
 	FLOAT fRange = 4.0f;
-	if( pAddSkillProp )										// 애드스킬이 있으면 거기서 꺼냄
+	if( pAddSkillProp )										// If there is an AddSkill, take it from there
 		fRange = (float)pAddSkillProp->dwSkillRange;
 	else
-		fRange = (float)pSkillProp->dwSkillRange;			// 없으면 스킬프로퍼티에서 꺼냄.
+		fRange = (float)pSkillProp->dwSkillRange;			// Otherwise take it from the skill property.
 
 	if( fRange <= 4.0f )		nRange = 4;
 	else if( fRange <= 8.0f )	nRange = 8;
@@ -1688,30 +1688,30 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 		fRange = fRangeCustom;
 	}
 
-	if( fRange <= 0 )	// 범위가 0이거나 음수일수는 없다.
+	if( fRange <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "D:%d A:%d-%d %d %f" ), pTarget->GetIndex(), pUseCtrl->GetType(), pUseCtrl->GetIndex(), pSkillProp->dwID, fRange );
 
 	FLOAT fTargetRatio = 0.0f;
-	if( pSkillProp->dwSpellRegion == SRO_REGION )	// REGION속성일땐 타겟도 데미지를 먹음.
+	if( pSkillProp->dwSpellRegion == SRO_REGION )	// With the REGION attribute, the target also takes damage.
 		fTargetRatio = 1.0f;
 
 	BOOL	bApply = FALSE;
 	BOOL	bTarget = FALSE;
 
-	//------------ 적용대상이 플레이어인가 
+	//------------ Is the application target a player
 	if( nApplyType & OBJTYPE_PLAYER )	
 	{
 		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pTarget->GetLayer() )
 		{
-			bApply = FALSE;	// 일단 FALSE로 초기화
+			bApply = FALSE;	// Initialize to FALSE for now
 
 			if( pObj->GetType() != OT_MOVER )
 				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
 
-			if( pUseCtrl->GetType() == OT_MOVER )		// 공격자가 무버냐.
+			if( pUseCtrl->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{
 				CMover *pAttacker = (CMover *)pUseCtrl;
-				if( pAttacker->IsPlayer() )			// 공격자가 플레이어냐
+				if( pAttacker->IsPlayer() )			// Is the attacker a player
 				{
 					bApply	= TRUE;
 					CMover *pDefender = (CMover *)pObj;
@@ -1730,53 +1730,53 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 					}
 				}
 				else
-				{	// 공격자가 몬스터면
+				{	// If the attacker is a monster
 					bApply = TRUE;		// 
 				}
 			}
 			else
-			{	// 공격자가 무버가 아니다.
+			{	// The attacker is not a mover.
 				bApply = TRUE;
 			}
 
 			if( bApply )
 			{
-				if( pObj->IsRangeObj( pTarget, fRange ) )	// pTarget(Center)의 스피어와 pObj의 스피어가 충돌했느냐
+				if( pObj->IsRangeObj( pTarget, fRange ) )	// Did the sphere of pTarget(Center) and the sphere of pObj collide
 				{
-					if( pObj == pTarget && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+					if( pObj == pTarget && fTargetRatio == 0.0f )	// If the target damage ratio is 0, oneself (the target) is not damaged.
 					{
 					}
 					else
 					{
-						if( pObj != pUseCtrl )		// 어태커는 검색대상에서 제외.
+						if( pObj != pUseCtrl )		// The attacker is excluded from the search targets.
 						{
-							CMover *pTargetObj = (CMover *)pObj;		// <- 여긴 무조건 pObj는 플레이어므로 해도됨.
+							CMover *pTargetObj = (CMover *)pObj;		// <- Here pObj is always a player, so it is fine.
 							bTarget = (pTarget == pTargetObj);
 							if( IsValidObj( pTargetObj ) && pTargetObj->IsLive() )
-								ApplySkill( pUseCtrl, pTargetObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg, bTarget );		// 대상에게 효과를 적용함.
+								ApplySkill( pUseCtrl, pTargetObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg, bTarget );		// Apply the effect to the target.
 						}
 					}
 				}
 
-				bApply = FALSE;	// 다음 루프를 위해서 초기화.
+				bApply = FALSE;	// Initialize for the next loop.
 			} // bApply
 		}
 		END_LINKMAP
 	} // OBJTYPE_PLAYER
 
-	// 적용대상이 몬스터/컨트롤 인가.
+	// Is the application target a monster/control.
 	if( nApplyType & (OBJTYPE_MONSTER | OBJTYPE_CTRL) )
 	{
-		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pTarget->GetLayer() )	// linkDynamic을 쓴다
+		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pTarget->GetLayer() )	// Use linkDynamic
 		{
 			bApply = FALSE;
-			if( pObj->GetType() == OT_MOVER )				// 대상이 무버면.
+			if( pObj->GetType() == OT_MOVER )				// If the target is a mover.
 			{
 				CMover *pTargetObj = (CMover *)pObj;
-				if( pTargetObj->IsPeaceful() == FALSE )		// NPC가 아닌경우만 적용
+				if( pTargetObj->IsPeaceful() == FALSE )		// Applies only if not an NPC
 					bApply = TRUE;
 
-				//sun: 8, 8.5차 경비병 범위스킬 공격효과 불가로 수정 World
+				//sun: 8, 8.5th: Changed so guard area skills cannot apply attack effects World
 				CMover *pAttacker = (CMover *)pUseCtrl;
 				if( pAttacker->IsPlayer() && pAttacker->IsChaotic() == FALSE && pTargetObj->GetProp()->dwClass == RANK_GUARD )
 					bApply = FALSE;
@@ -1784,34 +1784,34 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 			}
 			else
 			{
-				// 대상이 컨트롤이면.
+				// If the target is a control.
 				if( pObj->GetType() == OT_CTRL )
 				{
-					if( pUseCtrl->GetType() == OT_MOVER )			// 공격자가 무버일때만 적용. 컨트롤이 컨트롤에게 영향을 줄순 없다.
+					if( pUseCtrl->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
 						bApply = TRUE;							
 				}
 			}
 
 			if( bApply )
 			{
-				if( pObj->IsRangeObj( pTarget, fRange ) )	// this(Center)의 스피어와 pObj의 스피어가 충돌했느냐
+				if( pObj->IsRangeObj( pTarget, fRange ) )	// Did the sphere of this(Center) and the sphere of pObj collide
 				{
-					if( pObj == pTarget && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+					if( pObj == pTarget && fTargetRatio == 0.0f )	// If the target damage ratio is 0, oneself (the target) is not damaged.
 					{
 					}
 					else
 					{
-						if( pObj != pUseCtrl )		// 공격자는 검사대상에서 제외.
+						if( pObj != pUseCtrl )		// The attacker is excluded from the check targets.
 						{
-							if( pObj->GetType() == OT_MOVER )	// 타겟이 무버냐?
+							if( pObj->GetType() == OT_MOVER )	// Is the target a mover?
 							{
-								if( IsValidObj( pObj ) && ((CMover *)pObj)->IsLive() )		// 타겟이 무버면 살아있는지 검사.
-									ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// 대상에게 효과를 적용함.
+								if( IsValidObj( pObj ) && ((CMover *)pObj)->IsLive() )		// If the target is a mover, check whether it is alive.
+									ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// Apply the effect to the target.
 							}
 							else
 							{
-								// 타겟이 무버가 아니냐?
-								ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// 대상에게 효과를 적용함.
+								// Is the target not a mover?
+								ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// Apply the effect to the target.
 							}
 						}
 					}
@@ -1825,7 +1825,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 }
 
 //
-// idParty 극단대상 범위 효과.
+// idParty party-target area effect.
 //
 void	FLSkillSystem::ApplySkillAroundTroupe( CCtrl* pUseCtrl, u_long idParty, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, bool bIgnoreProp )
 {
@@ -1853,18 +1853,18 @@ void	FLSkillSystem::ApplySkillAroundTroupe( CCtrl* pUseCtrl, u_long idParty, Ski
 		{
 			FLWSUser* pMember	= g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[i].m_uPlayerId );
 			if( IsValidObj( pMember ) && !pMember->IsDie()
-				&& pUseCtrl->GetWorld() && pMember->GetWorld() && pUseCtrl->GetLayer() == pMember->GetLayer() )	// mirchang_100217 범위 검사 오류 수정
+				&& pUseCtrl->GetWorld() && pMember->GetWorld() && pUseCtrl->GetLayer() == pMember->GetLayer() )	// mirchang_100217 Fixed range check error
 			{
-				if( pMember == pUseCtrl && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+				if( pMember == pUseCtrl && fTargetRatio == 0.0f )	// If the target damage ratio is 0, oneself (the target) is not damaged.
 				{
 				}
 				else
 				{
 					vDist = pMember->GetPos() - pUseCtrl->GetPos();
-					fDist = D3DXVec3LengthSq( &vDist );			// 파티 멤버와 시전자와의 거리.
-					if( fDist < fMaxDistSq )					// xx미터보다 작으면
+					fDist = D3DXVec3LengthSq( &vDist );			// Distance between the party member and the caster.
+					if( fDist < fMaxDistSq )					// If less than xx meters
 					{
-						ApplySkill( pUseCtrl, pMember, pSkillProp, pAddSkillProp, bIgnoreProp );	// 멤버 각각에게 효과 적용.
+						ApplySkill( pUseCtrl, pMember, pSkillProp, pAddSkillProp, bIgnoreProp );	// Apply the effect to each member.
 					}
 				}
 			}
@@ -1881,11 +1881,11 @@ void	FLSkillSystem::ApplySkillAroundTroupe( CCtrl* pUseCtrl, u_long idParty, Ski
 } // ApplySkillAroundTroupe
 
 // 
-// 폭, 높이, 길이를 설정하여 육면체 형태의 데미지 영역을 생성.
+// Creates a box-shaped damage area by setting width, height, and length.
 // nDmgType : AF_???
 // nApplyType : OBJTYPE_PLAYER , MONSTER
-// nAttackID : 스킬이나 아이템 ID
-// fWidth, fHeight, fDepth : 폭, 높이, 길이.
+// nAttackID : skill or item ID
+// fWidth, fHeight, fDepth : width, height, length.
 // this == Attacker
 void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, float fWidth, float fHeight, float fDepth, bool bIgnoreProp, BOOL bControl )
 {
@@ -1898,23 +1898,23 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 	if( pSkillProp == NULL )
 		FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp == NULL %d" ), pUseCtrl->GetIndex() );
 
-	// 데미지 영역 Local AABB.
+	// Damage area Local AABB.
 	D3DXVECTOR3 vMin1 = D3DXVECTOR3( -fWidth / 2.0f, -fHeight / 2.0f, -fDepth );
 	D3DXVECTOR3 vMax1 = D3DXVECTOR3(  fWidth / 2.0f,  fHeight / 2.0f, 0 );
 
-	D3DXMATRIX mInv;		// 공격자측 월드역행렬
+	D3DXMATRIX mInv;		// Attacker-side world inverse matrix
 	D3DXMATRIX m1, m2, m3;
 	D3DXMatrixRotationY( &m1, D3DXToRadian( -(pUseCtrl->GetAngle()) ) );
 	D3DXMatrixTranslation( &m2, pUseCtrl->GetPos().x, pUseCtrl->GetPos().y, pUseCtrl->GetPos().z );
 	D3DXMatrixMultiply( &m3, &m1, &m2 );	// world = rot * trans
 
-	D3DXMatrixInverse( &mInv, NULL, &m3 );		// 공격자의 역행렬 만듬.
+	D3DXMatrixInverse( &mInv, NULL, &m3 );		// Build the attacker's inverse matrix.
 
-	// 타겟의 좌표를 공격자측 기준으로 역변환 한것.
+	// The target's coordinates inversely transformed to the attacker's frame.
 	D3DXVECTOR3 vDestLocal;
 
-	// 일반적으로 fDepth가 가장 길기때문에 검사 영역은 fDepth로 했다. 
-	if( fDepth <= 0 )	// 범위가 0이거나 음수일수는 없다.
+	// Since fDepth is generally the longest, the check area uses fDepth.
+	if( fDepth <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "%d %d" ), pUseCtrl->GetIndex(), fDepth );
 
 	if( fDepth <= 4.0f )		nRange = 4;
@@ -1924,19 +1924,19 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 
 	BOOL	bApply = FALSE;
 	BOOL	bTarget = FALSE;
-	if( nApplyType & OBJTYPE_PLAYER )	// 적용대상이 플레이어인가 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the application target a player
 	{
 		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pUseCtrl->GetLayer() )
 		{
-			bApply = FALSE;	// 시작은 FALSE
+			bApply = FALSE;	// Starts as FALSE
 
 			if( pObj->GetType() != OT_MOVER )
 				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
 
-			if( pUseCtrl->GetType() == OT_MOVER )		// 공격자가 무버냐.
+			if( pUseCtrl->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{
 				CMover *pAttacker = (CMover *)pUseCtrl;
-				if( pAttacker->IsPlayer() )			// 공격자가 플레이어냐
+				if( pAttacker->IsPlayer() )			// Is the attacker a player
 				{
 					bApply = TRUE;
 
@@ -1955,29 +1955,29 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 				}
 				else
 				{
-					// 공격자가 몬스터면
+					// If the attacker is a monster
 					bApply = TRUE;		// 
 				}
 			}
 			else
 			{
-				// 공격자가 무버가 아니다.
+				// The attacker is not a mover.
 				bApply = TRUE;
 			}
 
-			if( bApply && pObj != pUseCtrl )		// this는 공격대상에서 제외.
+			if( bApply && pObj != pUseCtrl )		// this is excluded from the attack targets.
 			{
 				CMover *pTarget = (CMover *)pObj;
 				if( IsValidObj( pTarget ) && pTarget->IsLive() )
 				{
-					// 타겟측 좌표를 역변환.
+					// Inversely transform the target-side coordinates.
 					D3DXVec3TransformCoord( &vDestLocal, &pTarget->GetPos(), &mInv );
-					// 타겟측 AABB
+					// Target-side AABB
 					D3DXVECTOR3 vMin2 = vDestLocal + pTarget->m_pModel->m_vMin;
 					D3DXVECTOR3 vMax2 = vDestLocal + pTarget->m_pModel->m_vMax;
-					if( ::IsTouchAABB( vMin1, vMax1, vMin2, vMax2 ) )		// AABB충돌검사.
+					if( ::IsTouchAABB( vMin1, vMax1, vMin2, vMax2 ) )		// AABB collision check.
 					{
-						ApplySkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, 0, FALSE, bTarget );		// bTarget 타겟이 없으므로 FALSE로 넣음. PK시 선빵을 칠수없음
+						ApplySkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, 0, FALSE, bTarget );		// bTarget: there is no target so FALSE is passed. Cannot land the first hit in PK
 					}
 				}
 			} // bApply
@@ -1985,19 +1985,19 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 		END_LINKMAP
 	}
 
-	// 적용대상이 몬스터인가.
+	// Is the application target a monster.
 	if( nApplyType & (OBJTYPE_MONSTER | OBJTYPE_CTRL) )
 	{
 		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pUseCtrl->GetLayer() )
 		{
 			bApply = FALSE;
-			if( pObj->GetType() == OT_MOVER )				// 대상이 무버면.
+			if( pObj->GetType() == OT_MOVER )				// If the target is a mover.
 			{
 				CMover *pTarget = (CMover *)pObj;
-				if( pTarget->IsPeaceful() == FALSE )		// NPC가 아닌경우만 적용
+				if( pTarget->IsPeaceful() == FALSE )		// Applies only if not an NPC
 					bApply = TRUE;
 
-				//sun: 8, 8.5차 경비병 범위스킬 공격효과 불가로 수정 World
+				//sun: 8, 8.5th: Changed so guard area skills cannot apply attack effects World
 				CMover *pAttacker = (CMover *)pUseCtrl;
 				if( pAttacker->IsPlayer() && pAttacker->IsChaotic() == FALSE && pTarget->GetProp()->dwClass == RANK_GUARD )
 					bApply = FALSE;
@@ -2005,10 +2005,10 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 			}
 			else
 			{
-				// 대상이 컨트롤이면
+				// If the target is a control
 				if( pObj->GetType() == OT_CTRL )
 				{
-					if( pUseCtrl->GetType() == OT_MOVER )			// 공격자가 무버일때만 적용. 컨트롤이 컨트롤에게 영향을 줄순 없다.
+					if( pUseCtrl->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
 						bApply = TRUE;							
 				}
 			}
@@ -2022,20 +2022,20 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 
 					if( IsValidObj( pTarget ) && pTarget->IsLive() )
 					{
-						// 타겟측 좌표를 역변환.
+						// Inversely transform the target-side coordinates.
 						D3DXVec3TransformCoord( &vDestLocal, &pTarget->GetPos(), &mInv );
-						// 타겟측 AABB
+						// Target-side AABB
 						D3DXVECTOR3 vMin2 = vDestLocal + pTarget->m_pModel->m_vMin;
 						D3DXVECTOR3 vMax2 = vDestLocal + pTarget->m_pModel->m_vMax;
-						if( ::IsTouchAABB( vMin1, vMax1, vMin2, vMax2 ) )		// AABB충돌검사.
+						if( ::IsTouchAABB( vMin1, vMax1, vMin2, vMax2 ) )		// AABB collision check.
 						{
-							ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp );		// 대상에게 효과를 적용함.
+							ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp );		// Apply the effect to the target.
 						}
 					}
 				}
 				else
 				{
-					ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp );		// 대상에게 효과를 적용함.
+					ApplySkill( pUseCtrl, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp );		// Apply the effect to the target.
 				}
 			}
 		}
@@ -2045,13 +2045,13 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 #endif // WORLDSERVER		
 }
 
-// vPos를 중심으로 주변에 효과를 적용한다.
+// Applies the effect to the surroundings centered on vPos.
 // ------------------------------------------
-// 트랩이 쓸수도 있고. 몬스터가쓸수도있다(뱅), 주인공이 스킬로 사용할수도 있다.
-// 효과는 반드시 SkillProp을 만들어서 그 아이디를 넘겨야 한다.
+// A trap may use it, a monster may use it (Bang), and the protagonist may use it as a skill.
+// For the effect, you must always create a SkillProp and pass its ID.
 //
-// 경우에따라 pAddSkillProp은 NULL일수도 있다.  아이템에서 사용할수도 있기때문. 아이템은 애드스킬프롭이 없다.
-// pCenter : 광역 지속스킬의 타겟. NULL일수도 있다
+// Depending on the case, pAddSkillProp may be NULL.  Because it may be used by an item. Items have no AddSkillProp.
+// pCenter : target of the area sustained skill. May be NULL
 void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, int nApplyType, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, bool bIgnoreProp, BOOL bOnlyDmg, CCtrl* pCenter, BOOL bControl )
 {
 #ifdef __WORLDSERVER
@@ -2064,7 +2064,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 		FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp == NULL A:%d-%d" ), pSrc->GetType(), pSrc->GetIndex() );
 
 	FLOAT fRange = 4.0f;
-	if( pAddSkillProp )										// 애드스킬이 있으면 거기서 꺼냄
+	if( pAddSkillProp )										// If there is an AddSkill, take it from there
 	{
 		fRange = (float)pAddSkillProp->dwSkillRange;
 		if( pAddSkillProp->dwSkillRange == NULL_ID )
@@ -2072,7 +2072,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 	}
 	else
 	{
-		fRange = (float)pSkillProp->dwSkillRange;			// 없으면 스킬프로퍼티에서 꺼냄.
+		fRange = (float)pSkillProp->dwSkillRange;			// Otherwise take it from the skill property.
 		if( pSkillProp->dwSkillRange == NULL_ID )
 			FLERROR_LOG( PROGRAM_NAME, _T( "스킬 %d의 dwSkillRange가 지정되지 않음" ), pSkillProp->dwID );
 	}
@@ -2082,26 +2082,26 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 	else if( fRange <= 16.0f )	nRange = 16;
 	else						nRange = 32;
 
-	if( fRange <= 0 )	// 범위가 0이거나 음수일수는 없다.
+	if( fRange <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "D:%d A:%d-%d %d %f" ), pUseCtrl->GetIndex(), pSrc->GetType(), pSrc->GetIndex(), pSkillProp->dwID, fRange );
 
 	BOOL	bApply = FALSE;
 	BOOL	bTarget = TRUE;
 
-	//------------ 적용대상이 플레이어인가 
+	//------------ Is the application target a player
 	if( nApplyType & OBJTYPE_PLAYER )	
 	{
 		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pUseCtrl->GetLayer() )
 		{
-			bApply = FALSE;	// 일단 FALSE로 초기화
+			bApply = FALSE;	// Initialize to FALSE for now
 
 			if( pObj->GetType() != OT_MOVER )
 				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
 
-			if( pSrc->GetType() == OT_MOVER )		// 공격자가 무버냐.
+			if( pSrc->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{
 				CMover *pAttacker = (CMover *)pSrc;
-				if( pAttacker->IsPlayer() )			// 공격자가 플레이어냐
+				if( pAttacker->IsPlayer() )			// Is the attacker a player
 				{
 					bApply = TRUE;
 					//sun: 8, // __S8_PK
@@ -2121,22 +2121,22 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 
 				}
 				else
-				{	// 공격자가 몬스터면
+				{	// If the attacker is a monster
 					bApply = TRUE;		// 
 				}
 			}
 			else
-			{	// 공격자가 무버가 아니다.
+			{	// The attacker is not a mover.
 				bApply = TRUE;
 			}
 
 			if( bApply )
 			{
-				if( pObj != pSrc )		// 어태커는 검색대상에서 제외.
+				if( pObj != pSrc )		// The attacker is excluded from the search targets.
 				{
-					if( pObj->IsRangeObj( vPos, fRange ) )	// vCenter + fRange와 pObj의 스피어가 충돌했느냐
+					if( pObj->IsRangeObj( vPos, fRange ) )	// Did the sphere of vCenter + fRange and the sphere of pObj collide
 					{
-						CMover *pTarget = (CMover *)pObj;		// <- 여긴 무조건 pObj는 플레이어므로 해도됨.
+						CMover *pTarget = (CMover *)pObj;		// <- Here pObj is always a player, so it is fine.
 
 						if( pCenter )
 							bTarget = (pCenter == pTarget);
@@ -2145,29 +2145,29 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 
 						if( IsValidObj( pTarget ) && pTarget->IsLive() )
 						{
-							ApplySkill( pSrc, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg, bTarget );		// 대상에게 효과를 적용함.
+							ApplySkill( pSrc, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg, bTarget );		// Apply the effect to the target.
 						}
 					}
 				}
 
-				bApply = FALSE;	// 다음 루프를 위해서 초기화.
+				bApply = FALSE;	// Initialize for the next loop.
 			} // bApply
 		}
 		END_LINKMAP
 	} // OBJTYPE_PLAYER
 
-	// 적용대상이 몬스터/컨트롤 인가.
+	// Is the application target a monster/control.
 	if( nApplyType & (OBJTYPE_MONSTER | OBJTYPE_CTRL) )
 	{
-		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pUseCtrl->GetLayer() )	// linkDynamic을 쓴다
+		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pUseCtrl->GetLayer() )	// Use linkDynamic
 		{
 			bApply = FALSE;
-			if( pObj->GetType() == OT_MOVER )				// 대상이 무버면.
+			if( pObj->GetType() == OT_MOVER )				// If the target is a mover.
 			{
 				CMover *pTarget = (CMover *)pObj;
-				if( pTarget->IsPeaceful() == FALSE )		// NPC가 아닌경우만 적용
+				if( pTarget->IsPeaceful() == FALSE )		// Applies only if not an NPC
 					bApply = TRUE;
-				//sun: 8, 8.5차 경비병 범위스킬 공격효과 불가로 수정 World
+				//sun: 8, 8.5th: Changed so guard area skills cannot apply attack effects World
 				CMover *pAttacker = (CMover *)pSrc;
 				if( pAttacker->IsPlayer() && pAttacker->IsChaotic() == FALSE && pTarget->GetProp()->dwClass == RANK_GUARD )
 					bApply = FALSE;
@@ -2175,29 +2175,29 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 			}
 			else
 			{
-				// 대상이 컨트롤이면.
+				// If the target is a control.
 				if( pObj->GetType() == OT_CTRL )
 				{
-					if( pSrc->GetType() == OT_MOVER )			// 공격자가 무버일때만 적용. 컨트롤이 컨트롤에게 영향을 줄순 없다.
+					if( pSrc->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
 						bApply = TRUE;							
 				}
 			}
 
 			if( bApply )
 			{
-				if( pObj != pSrc )		// 공격자는 검사대상에서 제외.
+				if( pObj != pSrc )		// The attacker is excluded from the check targets.
 				{
-					if( pObj->IsRangeObj( vPos, fRange ) )	// vCenter + fRange와 pObj의 스피어가 충돌했느냐
+					if( pObj->IsRangeObj( vPos, fRange ) )	// Did the sphere of vCenter + fRange and the sphere of pObj collide
 					{
-						if( pObj->GetType() == OT_MOVER )	// 타겟이 무버냐?
+						if( pObj->GetType() == OT_MOVER )	// Is the target a mover?
 						{
-							if( IsValidObj( pObj ) && ((CMover *)pObj)->IsLive() )		// 타겟이 무버면 살아있는지 검사.
-								ApplySkill( pSrc, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// 대상에게 효과를 적용함.
+							if( IsValidObj( pObj ) && ((CMover *)pObj)->IsLive() )		// If the target is a mover, check whether it is alive.
+								ApplySkill( pSrc, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// Apply the effect to the target.
 						}
 						else
 						{
-							// 타겟이 무버가 아니냐?
-							ApplySkill( pSrc, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// 대상에게 효과를 적용함.
+							// Is the target not a mover?
+							ApplySkill( pSrc, (CCtrl*)pObj, pSkillProp, pAddSkillProp, bIgnoreProp, 0, bOnlyDmg );		// Apply the effect to the target.
 						}
 					}
 				}
@@ -2210,9 +2210,9 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 } // ApplySkillRegion()
 
 
-// pSkillProp을 this에 적용한다.  데미지가 될수도 있고. 상태변화가 될수도있다.
-// pUseCtrl는 시전자(혹은 어태커)
-// pAddSkillProp은 NULL일수도 있음을 주의.
+// Applies pSkillProp to this.  It may be damage, or it may be a state change.
+// pUseCtrl is the caster (or attacker)
+// Note that pAddSkillProp may be NULL.
 void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, bool bIgnoreProp, int nParam, BOOL bOnlyDmg, BOOL bTarget )
 {
 	if( pUseCtrl->GetType() == OT_MOVER && pTarget->GetType() == OT_MOVER )
@@ -2242,7 +2242,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 		}
 	}
 
-	// 데미지속성이 있을경우 그것을 처리.
+	// If there is a damage attribute, process it.
 	int nDamage = ApplyDamage( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, nParam, bTarget );
 	if( bOnlyDmg == TRUE )		
 	{
@@ -2255,23 +2255,23 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 	}
 
 #if defined(__WORLDSERVER)
-	if( pTarget != pUseCtrl && pUseCtrl->GetType() == OT_MOVER && pTarget->GetType() == OT_MOVER )		// 광역 디버프 중 타겟이아니면 skip
+	if( pTarget != pUseCtrl && pUseCtrl->GetType() == OT_MOVER && pTarget->GetType() == OT_MOVER )		// Skip if it is an area debuff and not the target
 	{
 		if( ((CMover *)pTarget)->IsDie() == FALSE )
 		{
-			if( pSkillProp->IsDebuff() == TRUE )													// 나쁜마법은
+			if( pSkillProp->IsDebuff() == TRUE )													// Bad magic
 			{
-				if( ((CMover *)pUseCtrl)->GetHitType2(((CMover *)pTarget), bTarget, FALSE ) == HITTYPE_FAIL )  	// 평화적인상대에게
-					return;																			// 적용안됨
+				if( ((CMover *)pUseCtrl)->GetHitType2(((CMover *)pTarget), bTarget, FALSE ) == HITTYPE_FAIL )  	// on a peaceful opponent
+					return;																			// is not applied
 			}
 
 			CWorld* pWorld	= pUseCtrl->GetWorld();
-			if(  pWorld && pWorld->IsArena() == FALSE )		// 아레나가 아니면,
+			if(  pWorld && pWorld->IsArena() == FALSE )		// If not an arena,
 			{
-				if( pSkillProp->IsDebuff() == FALSE )													// 좋은 마법은
+				if( pSkillProp->IsDebuff() == FALSE )													// Good magic
 				{
-					if( ((CMover *)pUseCtrl)->GetHitType2(((CMover *)pTarget), bTarget, TRUE ) != HITTYPE_FAIL )  	// 적대적인상대에게
-						return;																			// 적용안됨
+					if( ((CMover *)pUseCtrl)->GetHitType2(((CMover *)pTarget), bTarget, TRUE ) != HITTYPE_FAIL )  	// on a hostile opponent
+						return;																			// is not applied
 				}
 			}
 		}
@@ -2293,18 +2293,18 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 	if( pAddSkillProp )
 	{
 		nProb	= pAddSkillProp->dwProbability;
-		//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+		//sun: 9, Added and applied the AddSkillProp column for PvP
 		BOOL bPVP	= ( pUseCtrl->GetType() == OT_MOVER && ( (CMover *)pUseCtrl )->IsPlayer() && pTarget->GetType() == OT_MOVER && ( (CMover *)pTarget )->IsPlayer() );
 		if( bPVP )
 			nProb	= pAddSkillProp->dwProbabilityPVP;
 	}
 
-	if( bIgnoreProp )	// 확률무시옵이 있으면 무조건 100%
+	if( bIgnoreProp )	// If there is an ignore-probability option, always 100%
 		nProb = NULL_ID;
 
-	if( nProb == NULL_ID || (int)( xRandom( 100 ) ) < nProb  )		// 적용 확률, =로 되어 있으면 100% 적용
+	if( nProb == NULL_ID || (int)( xRandom( 100 ) ) < nProb  )		// Application probability; if set with =, 100% applied
 	{
-		if( pTarget->GetType() == OT_MOVER )		// 타겟이 무버일때만 지속시간 처리
+		if( pTarget->GetType() == OT_MOVER )		// Duration processing only when the target is a mover
 		{
 			DWORD dwSkillTime = 0;
 			DWORD dwPainTime = 0;
@@ -2319,14 +2319,14 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				dwPainTime = pSkillProp->tmContinuousPain;
 			}
 
-			BOOL bNew = TRUE;	// 스킬이 첨 적용됐는가.
-			//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
-			if( dwSkillTime != NULL_ID )	// 지속시간이 있는 스킬(프로텍션 등)
+			BOOL bNew = TRUE;	// Was the skill applied for the first time.
+			//sun: Pet, transformation item toggle buff applied... Neuz, World
+			if( dwSkillTime != NULL_ID )	// Skills with a duration (Protection, etc.)
 			{
 				DWORD dwTime1 = 0, dwTime2 = 0;
 				if( pSkillProp->dwReferTarget1 == RT_TIME || pSkillProp->dwReferTarget2 == RT_TIME )
 				{
-					if( pUseCtrl->GetType() == OT_MOVER )		// 시전자가 무버일때만.
+					if( pUseCtrl->GetType() == OT_MOVER )		// Only when the caster is a mover.
 						((CMover *)pUseCtrl)->SubReferTime( &dwTime1, &dwTime2, pSkillProp, pAddSkillProp );
 				}
 
@@ -2336,7 +2336,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				else										
 					wType = BUFF_SKILL;
 
-				// pTarget은 this가 될수도있고 타인이 될수도 있다.
+				// pTarget can be this or another person.
 #if defined(__WORLDSERVER)
 				int nLevel = 0;
 				if( pAddSkillProp )		
@@ -2344,11 +2344,11 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				else					
 					nLevel = 0;
 
-				// dwSkillTime이 스킬자체의 지속시간으로도 쓰이고 부가효과의 지속시간으로도 쓰이기때문에 이런구조는 맞지 않다
-				// 이대로라면 버닝필드도 버프처럼 걸려버린다.
+				// dwSkillTime is used both as the skill's own duration and as the duration of the additional effect, so this structure is not right
+				// As it stands, Burning Field would also be applied like a buff.
 				if( pSkillProp->dwID == SKILL_INDEX( 170, SI_ELE_FIRE_BURINGFIELD ) )
 				{
-					bNew = FALSE;	//  버닝필드는 예외처리
+					bNew = FALSE;	//  Burning Field is handled as an exception
 				}
 				else
 				{
@@ -2356,7 +2356,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 					CMover * pSrcMover = static_cast< CMover * >( pUseCtrl );
 
 					//#if defined __WORLDSERVER && defined __AGGRO16
-					//					const BOOL bCanNotUseBuffInAttackMode	= ( pSrcMover->IsAttackMode() == TRUE && ( wType == BUFF_SKILL && pSkillProp->dwID == SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) );		//전투중 쓸수 없는 버프 여기다. 하드코딩해라.
+					//\t\t\t\t\tconst BOOL bCanNotUseBuffInAttackMode\t= ( pSrcMover->IsAttackMode() == TRUE && ( wType == BUFF_SKILL && pSkillProp->dwID == SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) );\t\t//Buff that cannot be used in combat. Hardcode it here.
 					//					if( bCanNotUseBuffInAttackMode == FALSE )
 					//					{
 					//#endif		//__AGGRO16
@@ -2364,7 +2364,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 #if defined __WORLDSERVER && defined __AGGRO16
 					if( bNew == TRUE )
 					{
-						if(  pSkillProp->IsDebuff() == TRUE )	//나쁜 스킬
+						if(  pSkillProp->IsDebuff() == TRUE )	//Bad skill
 						{
 							if( pThisMover->GetAggroMng() != NULL )
 								pThisMover->GetAggroMng()->SumDebuffAggro( *pSrcMover, *pThisMover );
@@ -2390,23 +2390,23 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 #endif // Client
 			}
 
-			// 최초 적용된 스킬에만
-			if( bNew )	// 이미 걸려있는 상태에서 또 쓰면 bNew는 FALSE가 된다.
+			// Only for the skill applied first
+			if( bNew )	// If used again while already applied, bNew becomes FALSE.
 			{
 #ifdef __WORLDSERVER
-				// 스킬중 예외처리 해야할것을 처리함.
+				// Handles the skill exceptions that must be handled.
 				if( ApplySkillHardCoding( pUseCtrl, pTarget, pSkillProp, pAddSkillProp ) == FALSE )
 					return;
 
-				// 부활스킬셋팅이 되어있다면 아랫것들 무시
+				// If resurrection skill is set, ignore the ones below
 				if( ((CMover *)pTarget)->m_Resurrection_Data.bUseing )
 					return;
 
-				// 데미지도 주면서 파라메터도 변하는 스킬이 있기땜에 데미지랑 따로 처리.
+				// Some skills deal damage and also change parameters, so it is processed separately from damage.
 				switch( pSkillProp->dwExeTarget )
 				{
-				case EXT_SELFCHGPARAMET:		// 시전자 자신.
-					if( pUseCtrl->GetType() == OT_MOVER )	// 타겟(여기선 타겟이 시전자)이 무버일때만...
+				case EXT_SELFCHGPARAMET:		// The caster himself.
+					if( pUseCtrl->GetType() == OT_MOVER )	// Only when the target (here the target is the caster) is a mover...
 						ApplyParam( (CMover *)pUseCtrl, pUseCtrl, pSkillProp, pAddSkillProp, TRUE, nDamage );
 					break;
 
@@ -2415,14 +2415,14 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				case EXT_ANOTHER:
 				case EXT_ANOTHERWITH:
 				default:
-					if( pTarget->GetType() == OT_MOVER )	// 타겟이 무버일때만.
+					if( pTarget->GetType() == OT_MOVER )	// Only when the target is a mover.
 						ApplyParam( (CMover *)pUseCtrl, pTarget, pSkillProp, pAddSkillProp, TRUE , nDamage );
 					break;
 				}
 
 				if( pTarget->GetType() == OT_MOVER )
 				{
-					// 밀리는 양이 있는가?
+					// Is there a knockback amount?
 					CMover *pTargetMover = (CMover *)pTarget;
 					DWORD dwDmgShift;
 					if( pAddSkillProp )
@@ -2435,22 +2435,22 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 						pTargetMover->pushedByAnotherPower( GetDegree( pTargetMover->GetPos(), pUseCtrl->GetPos() ), 0.85f );
 					}
 
-					// 상대방을 끌어당긴다
+					// Pull the opponent toward you
 					if( pSkillProp->dwID == SKILL_INDEX( 206, SI_ACR_YOYO_PULLING )	|| pSkillProp->dwID == SKILL_INDEX( 400, SI_LOD_SUP_PULLING ) )
 					{
 						if( pAddSkillProp && pAddSkillProp->arrAddSkillDestNumData1[2] != NULL_ID )
 						{
-							// 당겨질 거리
+							// Distance to be pulled
 							FLOAT fPullingLen = (FLOAT)pAddSkillProp->arrAddSkillDestNumData1[2] * 0.001f; 
 
-							// 타겟과의 거리
+							// Distance to the target
 							D3DXVECTOR3 v3Len = pTargetMover->GetPos() - pUseCtrl->GetPos();
 							FLOAT fTotalLen = D3DXVec3LengthSq( &v3Len ) * 0.1f;
 							{
 								if( fTotalLen > pTargetMover->GetAttackRange( AR_HRANGE ) )
 									fTotalLen = pTargetMover->GetAttackRange( AR_HRANGE );
 
-								// 거리에 따라 댕겨지는 힘이 다르게 적용됨
+								// The pulling force is applied differently depending on distance
 								FLOAT fDest = fTotalLen / pTargetMover->GetAttackRange( AR_HRANGE );
 								{
 									pTargetMover->pushedByAnotherPower( GetDegree( pTargetMover->GetPos(), pUseCtrl->GetPos() ), fPullingLen * -fDest );
@@ -2472,7 +2472,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 		}	// this == OT_MOVER
 	}	// if( nProb == NULL_ID || xRandom(100) < nProb  )
 #ifdef __WORLDSERVER
-	//sun, 11, 확율스킬 효과수정 world,neuz
+	//sun, 11, Probability skill effect fix world,neuz
 	else
 	{
 		if(pSkillProp->dwID == SKILL_INDEX( 242, SI_PSY_HERO_STONE ) )
@@ -2484,18 +2484,18 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 	switch( pSkillProp->dwSpellRegion )
 	{
 	case SRO_AROUND:
-	case SRO_REGION:	// 범위공격일땐 여기서 타겟들 각각에 sfxobj3를 뿌려줌.
+	case SRO_REGION:	// For area attacks, sfxobj3 is spread here onto each target.
 		if( pSkillProp->dwExeTarget != EXT_MAGICATKSHOT )
 			if( pSkillProp->dwSfxObj3 != NULL_ID )
 				g_xWSUserManager->AddCreateSfxObj( pTarget, pSkillProp->dwSfxObj3 );
 		break;
 	}
 
-	// 예외처리: 강탈스킬 - 페냐를 훔치면서 데미지를 준다
+	// Exception handling: Steal skill - deals damage while stealing Penya
 	if( pSkillProp->dwID == SKILL_INDEX( 203, SI_ACR_YOYO_SNITCH ) )
 	{
-		// pSrc - 공격자 플레이어, this - 피공격자 몬스터 
-		// 피공격자 잔액이 0이 아니면 강탈 한다.
+		// pSrc - attacker player, this - defender monster
+		// If the defender's balance is not 0, steal.
 		FLWSUser* pUser = (FLWSUser*)pUseCtrl;
 		FLWSUser* pDest = (FLWSUser*)pTarget;
 		if( pDest->GetType() == OT_MOVER && pDest->GetGold() > 0 )
@@ -2526,7 +2526,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 
 			if( nPlus > 0 )
 			{				
-				nPlus = min( nPlus, pDest->GetGold() );		// 피공격자 돈 보다는 많지 않게 
+				nPlus = min( nPlus, pDest->GetGold() );		// Not more than the defender's money
 				pUser->AddGold( nPlus );
 				pDest->AddGold( -nPlus );
 
@@ -2538,18 +2538,18 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 }
 
 
-// ApplySkill 내부에서 데미지 주는부분만 빠짐.
+// Only the damage-dealing part is excluded inside ApplySkill.
 int		FLSkillSystem::ApplyDamage( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, int nParam, BOOL bTarget ) 
 {
 	int nDamage = 0;
-	// 데미지류 스킬의 데미지 전달.
+	// Damage delivery of damage-type skills.
 	switch( pSkillProp->dwExeTarget )
 	{
-	case EXT_MELEEATK:		// 근접스킬데미지공격
-	case EXT_MAGICATK:		// 즉시마법데미지공격
+	case EXT_MELEEATK:		// Melee skill damage attack
+	case EXT_MAGICATK:		// Instant magic damage attack
 	case EXT_MAGICATKSHOT:
 		{
-			if( pSkillProp->dwID == SKILL_INDEX( 65, SI_MAG_FIRE_HOTAIR ) )	// 핫에어 땜빵처리.
+			if( pSkillProp->dwID == SKILL_INDEX( 65, SI_MAG_FIRE_HOTAIR ) )	// Hot Air quick hack handling.
 			{
 				nDamage = pTarget->SendDamage( AF_MAGICSKILL, pUseCtrl->GetId(), nParam, bTarget );
 			}
@@ -2574,28 +2574,28 @@ int		FLSkillSystem::ApplyDamage( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSk
 }
 
 //
-// ApplySkill 내부에서 스킬의 하드코딩 처리부.
+// Hardcoded skill handling part inside ApplySkill.
 // this : Target
-// pSrc : 시전자.
+// pSrc : caster.
 //
 BOOL	FLSkillSystem::ApplySkillHardCoding( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp )
 {
 #ifdef __WORLDSERVER
 	switch( pSkillProp->dwID )
 	{
-	case SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ):		// 부활	
+	case SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ):		// Resurrection\t
 		if( pTarget->GetType() == OT_MOVER )
 		{
 			CMover *pTargetMover = (CMover *)pTarget;
-			if( pTargetMover->IsPlayer() && pTargetMover->IsDie() )	// 플레이어이고 타겟이 죽어있을때
+			if( pTargetMover->IsPlayer() && pTargetMover->IsDie() )	// When it is a player and the target is dead
 			{
 				if( pTargetMover->m_pActMover->GetDmgState() == OBJSTA_RESURRECTION )
 				{
-					return FALSE;		// 이미 부활중인 사람에게 쓴거라면 취소.
+					return FALSE;		// Cancel if used on someone who is already being resurrected.
 				}
 				else
 				{
-					g_dpDBClient.SendLogLevelUp( pTargetMover, 10 );	// 부활 스킬 로그
+					g_dpDBClient.SendLogLevelUp( pTargetMover, 10 );	// Resurrection skill log
 
 					if( ((FLWSUser *)pTarget)->m_Resurrection_Data.bUseing != TRUE )
 					{
@@ -2616,9 +2616,9 @@ BOOL	FLSkillSystem::ApplySkillHardCoding( CCtrl* pUseCtrl, CCtrl* pTarget, Skill
 }
 
 //
-// this에게 파라메터를 적용한다.
-// SetDestParam을 일괄적으로 하는 부분.
-// pSrc는 시전자.
+// Applies the parameter to this.
+// Part that does SetDestParam in bulk.
+// pSrc is the caster.
 BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, BOOL bSend, int nDamage )
 {
 	if( pUseCtrl == NULL )		return FALSE;
@@ -2665,51 +2665,51 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 		{
 		case NULL_ID:
 			break;
-		case DST_CHRSTATE:		// 상태 변경
-			if( nAdjParam & CHS_INVISIBILITY )	// 다크일루션상태로...
+		case DST_CHRSTATE:		// State change
+			if( nAdjParam & CHS_INVISIBILITY )	// To the Dark Illusion state...
 			{
 				if( pTargetMover->SetDarkCover( TRUE, dwSkillTime ) == FALSE )
 					return FALSE;
 				pTargetMover->m_wDarkCover = 0;		
 			}
-			else if( nAdjParam & CHS_STUN )	// 스턴상태로...
+			else if( nAdjParam & CHS_STUN )	// To the stun state...
 			{
 				if( pTargetMover->SetStun( TRUE, dwSkillTime ) == FALSE )
 					return FALSE;
 
-				// 일단 땜빵. 
-				// 스턴이 걸리는건 두가지 루트가 있는데
-				// 1. 스킬에 맞았을때.
-				// 2. 스턴아이템에 맞았을때
-				// 3. 기타 상황(트랩같은..)
-				// 스킬을 사용해서 스턴이 걸린건 SkillInflu에서 처리해서
-				// 해제까지 시켜주기땜에 m_wStunCnt에 값이 들어가면 두군데서 해제를 시키게 된다.
-				// 아이템에 의해 스턴이 걸린건 SkillInflu에서 처리를 안하므로 m_wStunCnt가 필요하다.
-				// 이곳은 스킬에 의해서 들어오는 곳이기 때문.
-				// 구조가 잘못설계됐다.  스킬중심이 아니고 상태중심으로 처리가 됐어야 했다.
+				// Quick hack for now.
+				// There are two routes by which stun is applied
+				// 1. When hit by a skill.
+				// 2. When hit by a stun item
+				// 3. Other situations (such as traps..)
+				// A stun applied by using a skill is handled in SkillInflu, which also
+				// releases it, so if a value goes into m_wStunCnt it would be released in two places.
+				// A stun applied by an item is not handled in SkillInflu, so m_wStunCnt is needed.
+				// Because this is the entry point for those coming in via skills.
+				// The structure was badly designed.  It should have been handled around states, not around skills.
 				pTargetMover->m_wStunCnt = 0;		
 			}
-			else if( nAdjParam & CHS_POISON )	// 독상태로..
+			else if( nAdjParam & CHS_POISON )	// To the poison state..
 			{
-				if( pTargetMover->SetPoison( TRUE, pUseCtrl->GetId(), dwSkillTime, dwPainTime, static_cast< short >( nDestData[0] ) ) == FALSE )	// nDestData[0] 틱당 들어가는 데미지
+				if( pTargetMover->SetPoison( TRUE, pUseCtrl->GetId(), dwSkillTime, dwPainTime, static_cast< short >( nDestData[0] ) ) == FALSE )	// nDestData[0] damage per tick
 					return FALSE;
-				pTargetMover->m_wPoisonCnt = 0;		// 스턴이랑 같은 이유
+				pTargetMover->m_wPoisonCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_DARK )	// 암흑상태
+			else if( nAdjParam & CHS_DARK )	// Darkness state
 			{
-				if( pTargetMover->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : 명중률 수정치.
+				if( pTargetMover->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : accuracy modifier.
 					return FALSE;
-				pTargetMover->m_wDarkCnt = 0;		// 스턴이랑 같은 이유
+				pTargetMover->m_wDarkCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_BLEEDING )	// 출혈상태로..
+			else if( nAdjParam & CHS_BLEEDING )	// To the bleeding state..
 			{
 				if( nDestData[0] < 0 )
 					nDestData[0]	= nDamage / 10;
 				if( pTargetMover->SetBleeding( TRUE, pUseCtrl->GetId(), dwSkillTime, dwPainTime, static_cast< short >( nDestData[0] ) ) == FALSE )
 					return FALSE;
-				pTargetMover->m_wBleedingCnt = 0;		// 스턴이랑 같은 이유
+				pTargetMover->m_wBleedingCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_SLEEPING )	// 슬리핑상태로...
+			else if( nAdjParam & CHS_SLEEPING )	// To the sleeping state...
 			{
 				if( pTargetMover->SetSleeping( true, dwSkillTime ) == false )
 				{
@@ -2723,11 +2723,11 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 			}
 			break;
 
-		case DST_CURECHR:		// 상태 해제
+		case DST_CURECHR:		// State release
 			pTargetMover->RemoveDebuff( nAdjParam );
 			break;
 
-		case DST_CLEARBUFF:		// 대상의 버프를 파괴.
+		case DST_CLEARBUFF:		// Destroys the target's buffs.
 			if( nAdjParam == NULL_ID )
 			{
 				pTargetMover->RemoveBuffAll();
@@ -2738,11 +2738,11 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 					pTargetMover->RemoveBuffOne();
 			}
 			break;
-		case DST_CHR_CHANCESTUN:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEPOISON:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEDARK:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEBLEEDING:// adj:확률		data1:스킬
-		case DST_CHR_CHANCESTEALHP:	// adj:확률		data1:스킬
+		case DST_CHR_CHANCESTUN:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEPOISON:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEDARK:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEBLEEDING:// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCESTEALHP:	// adj:probability\t\tdata1:skill
 			pTargetMover->SetDestParam( dwDestParam, nAdjParam, nChgParam, TRUE );
 			break;
 
@@ -2752,8 +2752,8 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 			break;
 		//////////////////////////////////////////////////////////////////////////
 
-		default: // 그외 DST_는 일반적인 루틴을 탄다.
-			// 일반 DST_처리
+		default: // Other DST_ go through the general routine.
+			// General DST_ processing
 			pTargetMover->SetDestParam( dwDestParam, nAdjParam, nChgParam, bSend );
 			break;
 		}
@@ -2810,48 +2810,48 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 	{
 	case NULL_ID:
 		break;
-	case DST_CHR_STEALHP: 			// HP흡수.  흡혈은 DST_로 하기가 좀 안좋다.
+	case DST_CHR_STEALHP: 			// HP absorption.  Blood sucking is not well suited to DST_.
 		{
-			int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// 실제가격한 데미지에서 흡수할양을 정함.
+			int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// Determine the amount to absorb from the damage actually dealt.
 			if( pUseCtrl->GetType() == OT_MOVER )
-				((CMover *)pUseCtrl)->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// 시전자 HP로 흡수.
+				((CMover *)pUseCtrl)->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// Absorb into the caster's HP.
 		}
 		break;
-	case DST_CHR_STEALHP_IMM: 			// 지정된양의 HP흡수.  
+	case DST_CHR_STEALHP_IMM: 			// Absorb a specified amount of HP.
 		{
 			if( pTargetMover->GetType() == OT_MOVER )
 			{
-				int nHP = pTargetMover->GetHitPoint();		// 방어자의 hp
-				int nStealHP = nAdjParam;	// 흡수해야할 hp
-				if( nHP < nStealHP )	// 피를 뽑아와야하는데 남은피가 더 적으면.
-					nStealHP = nHP;		// 남은피만큼 뽑아옴
-				//SetDestParam( DST_HP, -nStealHP, 0 );		// 피를 뺏김.
+				int nHP = pTargetMover->GetHitPoint();		// Defender's hp
+				int nStealHP = nAdjParam;	// hp to be absorbed
+				if( nHP < nStealHP )	// If the blood to be drawn is more than the remaining blood.
+					nStealHP = nHP;		// Draw only the remaining blood
+				//SetDestParam( DST_HP, -nStealHP, 0 );\t\t// Blood is taken.
 				if( pUseCtrl->GetType() == OT_MOVER )
 				{
-					//   						((CMover*)this)->m_pActMover->SendDamage( AF_FORCE,		// 타겟은 데미지입고
+					//   \t\t\t\t\t\t((CMover*)this)->m_pActMover->SendDamage( AF_FORCE,\t\t// The target takes damage
 					//   													      GetId(), 
 					//  														  nStealHP );
-					// chipi_080303 버그 수정 - 몬스터가 자기 자신을 타겟으로 설정하는 문제
-					pTargetMover->m_pActMover->SendDamage( AF_FORCE,		// 타겟은 데미지입고
+					// chipi_080303 Bug fix - issue of a monster setting itself as its own target
+					pTargetMover->m_pActMover->SendDamage( AF_FORCE,		// The target takes damage
 						((CMover*)pUseCtrl)->GetId(), 
 						nStealHP );
 
 
-					((CMover *)pUseCtrl)->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// 공격자 HP로 흡수.
+					((CMover *)pUseCtrl)->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// Absorb into the attacker's HP.
 				}
 			}
 		}
 		break;
 
 #ifdef __WORLDSERVER
-	case DST_HP:	// 힐링.
+	case DST_HP:	// Healing.
 		if( pAddSkillProp )
 		{
 			if( pSkillProp->dwReferTarget1 == RT_HEAL || pSkillProp->dwReferTarget2 == RT_HEAL )
 			{
 				DWORD dwHp1 = 0, dwHp2 = 0;
 
-				if( pUseCtrl->GetType() == OT_MOVER )	// 시전자가 사람일때만 스탯에 의한 영향
+				if( pUseCtrl->GetType() == OT_MOVER )	// Stat influence only when the caster is a person
 				{
 					if( pSkillProp->dwReferTarget1 == RT_HEAL )
 					{
@@ -2876,14 +2876,14 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 					}
 				}
 
-				// 증가될 HP량.
+				// HP amount to be increased.
 				int nIncHP = pAddSkillProp->dwAdjParamVal[0] + dwHp1 + dwHp2;
 				ApplyHeal( (CMover *)pUseCtrl, pTargetMover, nIncHP, pAddSkillProp->dwChgParamVal[0], pSkillProp->dwExeTarget );
 			}
 		}
 		break;
 
-	case DST_FORCE_DAMAGE_MAX_HP_RATE:	// 최대 HP의 x%만큼 데미지를 입힌다. AdjParam 비율(최대10000%)
+	case DST_FORCE_DAMAGE_MAX_HP_RATE:	// Deals damage of x% of max HP. AdjParam ratio (max 10000%)
 		{
 			int nNeedDamage = static_cast< int >( pTargetMover->GetMaxHitPoint() * (nAdjParam/10000.) );
 			if( nNeedDamage > 0 )
@@ -2893,7 +2893,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		}
 		break;
 
-	case DST_FORCE_DAMAGE_SAFE_HP_RATE:	// 최대 HP의 x%의 HP가 남게 데미지를 입힌다. AdjParam 비율(최대10000%)
+	case DST_FORCE_DAMAGE_SAFE_HP_RATE:	// Deals damage so that x% of max HP remains. AdjParam ratio (max 10000%)
 		{
 			int nRemainHP = static_cast< int >( pTargetMover->GetMaxHitPoint() * (nAdjParam/10000.) );
 			int nNeedDamage = pTargetMover->GetHitPoint() - nRemainHP;
@@ -2904,13 +2904,13 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		}
 		break;
 
-	case DST_FORCE_DAMAGE_VALUE:	// 절대치 데미지 주기 AdjParam(데미지)
+	case DST_FORCE_DAMAGE_VALUE:	// Give absolute damage AdjParam(damage)
 		{
 			pTargetMover->m_pActMover->SendDamage( AF_FORCE, pUseCtrl->GetId(), nAdjParam );
 		}
 		break;
 
-	case DST_HEAL_HP_RATE:	// HP 비율 회복 AdjParam(최대 10000%)
+	case DST_HEAL_HP_RATE:	// HP ratio recovery AdjParam(max 10000%)
 		{
 			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -2929,7 +2929,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		}
 		break;
 
-	case DST_HEAL_MP_RATE:	// MP 비율 회복 AdjParam(최대 10000%)
+	case DST_HEAL_MP_RATE:	// MP ratio recovery AdjParam(max 10000%)
 		{
 //			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -2948,7 +2948,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		}
 		break;
 
-	case DST_HEAL_FP_RATE:	// FP 비율 회복 AdjParam(최대 10000%)
+	case DST_HEAL_FP_RATE:	// FP ratio recovery AdjParam(max 10000%)
 		{
 //			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -2966,7 +2966,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 			}
 		}
 		break;
-	case DST_HEAL_HP_VALUE:		// HP 절대치 회복 AdjParam
+	case DST_HEAL_HP_VALUE:		// HP absolute recovery AdjParam
 		{
 			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -2978,7 +2978,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 			}
 		}
 		break;
-	case DST_HEAL_MP_VALUE:		// MP 절대치 회복 AdjParam
+	case DST_HEAL_MP_VALUE:		// MP absolute recovery AdjParam
 		{
 //			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -2990,7 +2990,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 			}
 		}
 		break;
-	case DST_HEAL_FP_VALUE:		// FP 절대치 회복 AdjParam
+	case DST_HEAL_FP_VALUE:		// FP absolute recovery AdjParam
 		{
 //			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
@@ -3033,13 +3033,13 @@ bool	FLSkillSystem::CanApplyBuff( CMover* pSrcMover, CMover* pTargetMover, Skill
 
 	if( pSkillProp->IsDebuff() == TRUE )
 	{
-		// 무적이면 모든 디버프 걸리지 않음.
+		// If invincible, no debuffs are applied.
 		if( pTargetMover->m_dwMode & MATCHLESS_MODE )
 		{
 			return false;
 		}
 
-		// 몬스터에게 디버프 걸땐 등급 체크.
+		// When applying a debuff to a monster, check the grade.
 		if( pTargetMover->IsPlayer() == FALSE && pTargetProp->dwClass > pSkillProp->dwAdjMonsterGrade )
 		{
 			return false;
@@ -3047,7 +3047,7 @@ bool	FLSkillSystem::CanApplyBuff( CMover* pSrcMover, CMover* pTargetMover, Skill
 	}
 	else
 	{
-		// 몬스터에게 좋은 버프는 걸리지 않음.
+		// Good buffs are not applied to monsters.
 		if( pSrcMover->IsPlayer() == TRUE && pTargetMover->IsPlayer() == FALSE )
 		{
 			return false;
@@ -3064,10 +3064,10 @@ void	FLSkillSystem::ApplyHeal( CMover* pHealer, CMover* pTarget, int nHealValue,
 	{
 		if( pHealer->GetType() == OT_MOVER )
 		{
-			if( pHealer->IsPlayer() )	// 시전자가 플레이어일때
+			if( pHealer->IsPlayer() )	// When the caster is a player
 			{
-				if( pTarget->GetMaxHitPoint() < pTarget->GetHitPoint() + nHealValue )		// 타겟이 오버힐 됐냐?
-					((FLWSUser *)pHealer)->m_nOverHeal = PROCESS_COUNT * 30;				// 시전자는 30초간 오버힐 상태. 
+				if( pTarget->GetMaxHitPoint() < pTarget->GetHitPoint() + nHealValue )		// Was the target overhealed?
+					((FLWSUser *)pHealer)->m_nOverHeal = PROCESS_COUNT * 30;				// The caster is in the overheal state for 30 seconds.
 			}
 		}
 	}
@@ -3076,7 +3076,7 @@ void	FLSkillSystem::ApplyHeal( CMover* pHealer, CMover* pTarget, int nHealValue,
 	FLAggro::SumHealAggro( *static_cast< CMover * >( pHealer ), *pTarget, ( pTarget->GetHitPoint() + nHealValue ) - pTarget->GetMaxHitPoint(), dwExeTarget );
 #endif //__AGGRO16
 
-	// 힐시작.
+	// Heal start.
 	pTarget->SetDestParam( DST_HP, nHealValue, dwChgParamVal, TRUE );
 }
 #endif
@@ -3084,17 +3084,17 @@ void	FLSkillSystem::ApplyHeal( CMover* pHealer, CMover* pTarget, int nHealValue,
 
 #ifdef __CLIENT
 //
-// 스킬을 썼을때 클라에서 생성해야할 sfx 처리
+// Handling of the sfx the client must create when a skill is used
 //
 void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp )
 {
 	//sun skill here
 	{
-		// 발사체 형태가 아니다.
+		// Not a projectile type.
 		CSfx *pSfx = NULL;
-		if( (int)pAddSkillProp->dwSkillTime > 0 )	// 지속시간이 있는 스킬은
+		if( (int)pAddSkillProp->dwSkillTime > 0 )	// For skills with a duration
 		{
-			if( pSkillProp->dwSfxObj4 == NULL_ID )		// 이펙이 유지되는 스킬이 아닐경우에만.
+			if( pSkillProp->dwSfxObj4 == NULL_ID )		// Only when it is not a skill whose effect is maintained.
 			{
 				if( pSkillProp->dwExeTarget == EXT_MELEEATK )
 				{
@@ -3107,59 +3107,59 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 					}
 					else
 					{
-						AngleToVectorXZ( &vLocal, pUseCtrl->GetAngle(), 1.3f );	// 때리는방향 1미터앞.
+						AngleToVectorXZ( &vLocal, pUseCtrl->GetAngle(), 1.3f );	// 1 meter in front of the hitting direction.
 						vLocal += pUseCtrl->GetPos();
 						vLocal.y += 1.0f;
 					}
 
 					pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj3, pUseCtrl->GetPos(), pUseCtrl->GetId(), vLocal, pTarget->GetId(), 0 );
 
-					if( pSkillProp->dwSfxObj5 != NULL_ID )		// 시전자에게 발생
-						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // 5번 이펙트를 출력함.
+					if( pSkillProp->dwSfxObj5 != NULL_ID )		// Generated on the caster
+						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // Renders effect number 5.
 				} else
 				{
-					if( pSkillProp->dwSfxObj3 != NULL_ID )		// 타겟에게 발생
-						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj3, pUseCtrl->GetPos(), pUseCtrl->GetId(), pTarget->GetPos(), pTarget->GetId(), 0 );  // 3번 이펙트를 출력함.
-					if( pSkillProp->dwSfxObj5 != NULL_ID )		// 시전자에게 발생
-						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // 5번 이펙트를 출력함.
+					if( pSkillProp->dwSfxObj3 != NULL_ID )		// Generated on the target
+						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj3, pUseCtrl->GetPos(), pUseCtrl->GetId(), pTarget->GetPos(), pTarget->GetId(), 0 );  // Renders effect number 3.
+					if( pSkillProp->dwSfxObj5 != NULL_ID )		// Generated on the caster
+						pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // Renders effect number 5.
 				}
 
-				if( pSkillProp->dwNeedItemKind3 == IK3_YOYO )  //요요는 아이템프로퍼티참조하여 이펙트 생성(예외처리)
+				if( pSkillProp->dwNeedItemKind3 == IK3_YOYO )  //Yo-yo creates the effect by referencing the item property (exception handling)
 					CreateYoyoSkill( pUseCtrl, pSfx, pTarget, pSkillProp, pAddSkillProp );
 
 			} else
 			{
 				if( pUseCtrl->GetType() == OT_MOVER )
 				{
-					//gmpbigsun( 20100824 ) : CreateSfx의 Return값을 받아서 사운드 출력이 가능하게 함.
-					if( pSkillProp->dwSkillType == NULL_ID )	// NULL_ID면 아이템들
+					//gmpbigsun( 20100824 ) : Receives the Return value of CreateSfx so that sound output is possible.
+					if( pSkillProp->dwSkillType == NULL_ID )	// If NULL_ID, items
 					{
-						if( ((CMover *)this)->HasBuff( BUFF_ITEM, (WORD)( pSkillProp->dwID ) ) == FALSE )	// 이미 실행되고 있지 않을때만 이펙 출력
+						if( ((CMover *)this)->HasBuff( BUFF_ITEM, (WORD)( pSkillProp->dwID ) ) == FALSE )	// Output the effect only when it is not already running
 							pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj4, pUseCtrl->GetPos(), pUseCtrl->GetId(), pTarget->GetPos(), pTarget->GetId(), (int)(pAddSkillProp->dwSkillTime / 1000.0f) );
 					} else
 					{
-						// 이미 실행되고 있지 않을때만 이펙 출력
+						// Output the effect only when it is not already running
 						//						BOOL bRst = ((CMover *)this)->HasBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ) );
 
-						//gmpbigsun(20100826) : 버프형태는 따로 IBuff::Process에서 sfx를 생성하므로 여기서 sfx를 생성할 필요가 없다.
+						//gmpbigsun(20100826) : Buff types create their sfx separately in IBuff::Process, so there is no need to create the sfx here.
 						//if( ((CMover *)this)->HasBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ) ) == FALSE
-						//	&& pSkillProp->dwID != SI_MER_SHIELD_PROTECTION && pSkillProp->dwID != SI_MER_SHIELD_PANBARRIER )	// 091022 mirchang - 여기서 먼저 생성 후 IBuff.Process에서 sfx를 다시 생성하는 문제 발생. 땜빵.
+						//\t&& pSkillProp->dwID != SI_MER_SHIELD_PROTECTION && pSkillProp->dwID != SI_MER_SHIELD_PANBARRIER )\t// 091022 mirchang - A problem occurred where it is created first here and then the sfx is created again in IBuff.Process. Quick hack.
 						//	pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj4, this->GetPos(), this->GetId(), pTarget->GetPos(), pTarget->GetId(), (int)(pAddSkillProp->dwSkillTime / 1000.0f) );
 
-						//gmpbigsun(20100920, #0010102) : 일부스킬 유지이펙트 안나온다는 현상
-						//아니 이게 버픈지 그냥 유지인지 알수있는 방법이 없나??
-						//일단 hardly
+						//gmpbigsun(20100920, #0010102) : Issue where the sustain effect of some skills does not appear
+						//Is there no way to tell whether this is a buff or just sustain??
+						//For now, hardly
 						if( pSkillProp->dwID == 170 || pSkillProp->dwID == 151 || pSkillProp->dwID == 225 )
 							pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj4, pUseCtrl->GetPos(), pUseCtrl->GetId(), pTarget->GetPos(), pTarget->GetId(), (int)(pAddSkillProp->dwSkillTime / 1000.0f) );
 
 						D3DXVECTOR3 vPos = pUseCtrl->GetPos();
-						PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// 발사 효과음.
+						PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// Firing sound effect.
 					}
 				}
 			}
 		} else
-		{	// 지속시간 없는 스킬
-			if( pSkillProp->dwExeTarget == EXT_MELEEATK )	// 근접공격 스킬의 타격 이펙트.
+		{	// Skill without duration
+			if( pSkillProp->dwExeTarget == EXT_MELEEATK )	// Hit effect of a melee attack skill.
 			{
 				if( pSkillProp->dwSfxObj3 != NULL_ID )	
 				{
@@ -3172,12 +3172,12 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 					}
 					else
 					{
-						AngleToVectorXZ( &vLocal, pUseCtrl->GetAngle(), 1.3f );	// 때리는방향 1미터앞.
-						vLocal += pUseCtrl->GetPos();		// GetPos()를 this에서 pTarget으로 바꿨다. 2006/6/20 xuzhu.
+						AngleToVectorXZ( &vLocal, pUseCtrl->GetAngle(), 1.3f );	// 1 meter in front of the hitting direction.
+						vLocal += pUseCtrl->GetPos();		// Changed GetPos() from this to pTarget. 2006/6/20 xuzhu.
 						vLocal.y += 1.0f;
 					}
 
-					pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj3, vLocal, pUseCtrl->GetId(), vLocal, pTarget->GetId(), 0 );	// 2006/6/20 xuzhu 가 바꿈.
+					pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj3, vLocal, pUseCtrl->GetId(), vLocal, pTarget->GetId(), 0 );	// Changed by 2006/6/20 xuzhu.
 				}
 			} else
 			{
@@ -3189,18 +3189,18 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 				}
 			}
 
-			if( pSkillProp->dwNeedItemKind3 == IK3_YOYO )  //요요는 아이템프로퍼티참조하여 이펙트 생성(예외처리)
+			if( pSkillProp->dwNeedItemKind3 == IK3_YOYO )  //Yo-yo creates the effect by referencing the item property (exception handling)
 			{
 				CreateYoyoSkill( pUseCtrl, pSfx, pTarget, pSkillProp, pAddSkillProp );
 			}
 			else
-				if( pSkillProp->dwSfxObj5 != NULL_ID )		// 시전자에게 발생
-					pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // 5번 이펙트는 시전자 자신에게 출력
+				if( pSkillProp->dwSfxObj5 != NULL_ID )		// Generated on the caster
+					pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj5, pUseCtrl->GetPos(), pUseCtrl->GetId(), pUseCtrl->GetPos(), pUseCtrl->GetId(), 0 );  // Effect number 5 is rendered on the caster himself
 		}
 		if( pSfx )
 		{
 			D3DXVECTOR3 vPos = pUseCtrl->GetPos();
-			PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// 발사 효과음.
+			PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// Firing sound effect.
 		}
 
 		//dwSkillRange
@@ -3221,8 +3221,8 @@ void	FLSkillSystem::CreateYoyoSkill( CCtrl* pUseCtrl, CSfx* pSfx, CCtrl *pTarget
 	{
 		D3DXVECTOR3 vPos;
 		D3DXVECTOR3 vLocal;
-		D3DXVECTOR3 vPosSrc   = pUseCtrl->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
-		D3DXVECTOR3 vPosDest  = pTarget->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 목표 지점을 임의로 올려준다. 땜빵 
+		D3DXVECTOR3 vPosSrc   = pUseCtrl->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // The firing point is raised arbitrarily. Quick hack
+		D3DXVECTOR3 vPosDest  = pTarget->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // The target point is raised arbitrarily. Quick hack
 
 		CModelObject *pModel = (CModelObject *)pUseCtrl->GetModel();
 

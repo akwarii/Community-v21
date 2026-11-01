@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-//sun: 12, 군주
+//sun: 12, Lord
 
 #include "lordskill.h"
 
@@ -213,7 +213,7 @@ int CLordSkillComponentExecutable::IsExecutable( FLWSUser* pUser, const char* sz
 			}
 		}
 
-		// 12-2 康	- 일반화 대상
+		// 12-2 Kang\t- Generalization target
 		if( GetId() == SKILL_INDEX( 4, LI_RAGE ) && pTarget->IsAuthHigher( AUTH_GAMEMASTER ) )
 		{
 			return TID_GAME_LORD_SKILL_USE_E004;

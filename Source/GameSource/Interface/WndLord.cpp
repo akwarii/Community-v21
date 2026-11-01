@@ -3,12 +3,12 @@
 #include "WndLord.h"
 #include "playerdata.h"
 
-//sun: 12, 군주
+//sun: 12, Lord
 
 #include "lord.h"
 
 /****************************************************
-  WndId : APP_LORD_STATE - 후보 등록 현황
+  WndId : APP_LORD_STATE - >Candidate Registration Status
   CtrlId : WIDC_STATIC1 - Static
   CtrlId : WIDC_LISTBOX1 - Listbox
   CtrlId : WIDC_STATIC2 - Level
@@ -68,7 +68,7 @@ void CWndLordState::OnDraw( C2DRender* p2DRender )
 
 BOOL CWndLordState::Process()
 {
-	// 2초에 한번씩만 갱신한다
+	// Refresh only once every 2 seconds
 	if(m_tmRefresh > g_tmCurrent) return FALSE;
 
 	m_tmRefresh = g_tmCurrent + 1000;
@@ -89,7 +89,7 @@ BOOL CWndLordState::Process()
 			if(pRanker->GetIdPlayer() > 0)
 			{
 				PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData(pRanker->GetIdPlayer());
-				// 순위
+				// Rank
 				if(i == 10)		strName[i-1].Format("  %d       %s", i, pPlayerData->szPlayer);
 				else			strName[i-1].Format("  %d        %s", i, pPlayerData->szPlayer);
 				strClass[i-1].Format("%s", prj.m_aJob[pPlayerData->data.nJob].szName);
@@ -109,23 +109,23 @@ BOOL CWndLordState::Process()
 void CWndLordState::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_STATE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -163,7 +163,7 @@ BOOL CWndLordState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_BUTTON1:// ok버튼
+		case WIDC_BUTTON1:// ok button
 			Destroy();
 			break;
 	}
@@ -195,7 +195,7 @@ void CWndLordPledge::OnDraw( C2DRender* p2DRender )
 void CWndLordPledge::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pWndEdit->SetWndRect( pWndEdit->GetWindowRect( TRUE ), FALSE);
@@ -203,20 +203,20 @@ void CWndLordPledge::OnInitialUpdate()
 	pWndEdit->AddWndStyle( EBS_WANTRETURN );
 	if(m_pRanker->GetPledge()) pWndText->SetString(m_pRanker->GetPledge());
 
-	// 에디터는 일단 숨긴다
+	// Hide the editor for now
 	pWndEdit->SetVisible(FALSE);
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndLordPledge::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_PLEDGE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -226,7 +226,7 @@ void CWndLordPledge::SetPledge(LPCTSTR strPledge)
 	pWndText->SetString(strPledge);
 }
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -237,7 +237,7 @@ BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 */
 BOOL CWndLordPledge::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
 { 
-	// 자기자신만 더블클릭으로 공약을 수정할 수 있다
+	// Only oneself can edit the pledge by double-click
 	if(dwMessage == WM_LBUTTONDBLCLK && nID == WIDC_TEXT1 && g_pPlayer->m_idPlayer == m_pRanker->GetIdPlayer())
 	{
 		CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -266,7 +266,7 @@ BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	switch(nID)
 	{
-		// 공약을 전송한다
+		// Send the pledge
 		case WIDC_BUTTON2:
 			CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 			CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -370,7 +370,7 @@ void CWndLordTender::RefreshDeposit()
 void CWndLordTender::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );		
 	CScript		scanner;
 
@@ -380,21 +380,21 @@ void CWndLordTender::OnInitialUpdate()
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pWndEdit->SetString("0");
 	RefreshDeposit();
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndLordTender::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_TENDER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -475,11 +475,11 @@ void CWndLordVote::OnDraw( C2DRender* p2DRender )
 			if(pRanker->GetIdPlayer() > 0)
 			{	
 				PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData(pRanker->GetIdPlayer());
-				// 레벨
+				// Level
 				strLevel.Format("%d", pPlayerData->data.nLevel);
-				// 이름
+				// Name
 				strName.Format("%s", pPlayerData->szPlayer);
-				// 클래스
+				// Class
 				strClass.Format("%s", prj.m_aJob[pPlayerData->data.nJob].szName);
 				p2DRender->TextOut( pCustom->rect.left + 15, pCustom->rect.top + 8 + (i-1)*16, strLevel, dwColor);
 				p2DRender->TextOut( pCustom->rect.left + 60, pCustom->rect.top + 8 + (i-1)*16, strName, dwColor);
@@ -491,7 +491,7 @@ void CWndLordVote::OnDraw( C2DRender* p2DRender )
 
 BOOL CWndLordVote::Process()
 {/*
-	// 2초에 한번씩만 갱신한다
+	// >Refresh only once every 2 seconds
 	if(m_tmRefresh > g_tmCurrent) return FALSE;
 
 	m_tmRefresh = g_tmCurrent + 1000;
@@ -502,24 +502,24 @@ BOOL CWndLordVote::Process()
 void CWndLordVote::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndLordVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_VOTE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -552,7 +552,7 @@ BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	switch(nID)
 	{
 		case WIDC_LISTBOX1:
-			/*// 리스트를 클릭하면 에디트박스에 이름이 올라간다
+			/*// When the list is clicked, the name is put into the edit box
 			
 			if(pRanker)
 			{
@@ -566,7 +566,7 @@ BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 
 		case WIDC_BUTTON1:
-			// 투표를 함
+			// Cast a vote
 			if(((CEditString)pWndEdit->GetString()).IsEmpty()) return FALSE;
 			for(int i = 1; i < 11; ++i)
 			{
@@ -582,14 +582,14 @@ BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 				}
 			}
-			// 이름이 일치하는 후보가 없음
+			// No candidate matches the name
 			// g_WndMng.OpenMessageBox(prj.GetText(TID_GAME_NO_CANDIDATE));
 			break;
 	};
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
-// 이벤트 창
+// Event window
 CWndLordEvent::CWndLordEvent()
 {
 	m_nEEvent = 0;
@@ -675,9 +675,9 @@ void CWndLordEvent::OnDraw( C2DRender* p2DRender )
 void CWndLordEvent::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -747,7 +747,7 @@ BOOL CWndLordSkill::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 void CWndLordSkill::OnDraw( C2DRender* p2DRender )
 {
-	// 아이콘 렌더링 해야함
+	// Icon must be rendered
 	for(int i = 0; i < 8; ++i)
 	{
 		m_aTexSkill[ i ]->Render( p2DRender, m_aWndCtrl[i]->rect.TopLeft(), CPoint( 32, 32 ) );
@@ -772,7 +772,7 @@ void CWndLordSkill::OnInitialUpdate()
 	m_aWndCtrl[8] = GetWndCtrl( WIDC_CUSTOM9 );
 
 
-	// 아이콘 텍스쳐 로딩
+	// Load icon texture
 	CCLord* pLord = CCLord::Instance();
 	if( pLord )
 	{
@@ -795,7 +795,7 @@ void CWndLordSkill::OnInitialUpdate()
 		FLERROR_LOG( PROGRAM_NAME, _T("[윈도우 군주 스킬] 군주 포인터가 유효하지 않습니다.") );
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -857,7 +857,7 @@ void CWndLordSkill::OnMouseMove(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_dwType	   = 0;
 		m_GlobalShortcut.m_dwIndex	   = 0;//dwSkill;
 		m_GlobalShortcut.m_dwData	   = 0;
-		m_GlobalShortcut.m_dwId        = m_nCurSelect; // 컬런트 셀렉트가 곧 ID나 마찬가지임.
+		m_GlobalShortcut.m_dwId        = m_nCurSelect; // The current select is effectively the ID.
 		m_GlobalShortcut.m_pTexture	   = pComponent->GetTexture(); 
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pComponent->GetName());
 	}
@@ -934,7 +934,7 @@ void CWndLordConfirm::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate();
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetString(prj.GetText(TID_GAME_MOD_PLEGDE));
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1012,7 +1012,7 @@ void CWndLordSkillConfirm::OnInitialUpdate()
 			break;
 	};
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1061,7 +1061,7 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 	
 	if(nLordId != NULL_ID)
 	{
-		// 군주가 있을때
+		// When there is a lord
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData(nLordId);
 
 		pWndName->SetTitle(pPlayerData->szPlayer);
@@ -1078,12 +1078,12 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 		pWndName->SetTitle("");
 		pWndremainTime->SetTitle("");
 	}
-	// 현 상태를 표시해준다.
+	// Shows the current state.
 	if(pElection->GetState() == CCElection::eReady) 
 	{
 		if(nLordId != NULL_ID)
 		{
-			// 군주가 있을때
+			// When there is a lord
 			pWndStatus->SetTitle(prj.GetText(TID_GAME_LORD_STATUS_IS));
 		}
 		else
@@ -1093,21 +1093,21 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 	}
 	else if(pElection->GetState() == CCElection::eCandidacy)
 	{
-		// 입후보 기간
+		// Candidacy period
 		pWndStatus->SetTitle(prj.GetText(TID_GAME_LORD_STATUS_L1));
 		
 	}
 	else if(pElection->GetState() == CCElection::eVote)
 	{
-		// 투표 기간
+		// Voting period
 		pWndStatus->SetTitle(prj.GetText(TID_GAME_LORD_STATUS_L2));
 	}
 	else if(pElection->GetState() == CCElection::eExpired)
 	{
-		// 군주가 없을때
+		// When there is no lord
 		pWndStatus->SetTitle(prj.GetText(TID_GAME_LORD_STATUS_VA));
 	}
-	// TID_GAME_LORD_STATUS_L1 - 입후보 기간
+	// TID_GAME_LORD_STATUS_L1 - Candidacy period
 	// TID_GAME_LORD_STATUS_L2
 	// TID_GAME_LORD_STATUS_IS
 	// TID_GAME_LORD_STATUS_VA
@@ -1122,7 +1122,7 @@ void CWndLordInfo::OnInitialUpdate()
 	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordInfo.inc" ) )))
 		pWndText->SetString(scanner.m_pProg);
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1172,7 +1172,7 @@ void CWndLordRPInfo::OnInitialUpdate()
 	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordrpInfo.inc" ) )))
 		pWndText->SetString(scanner.m_pProg);
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );

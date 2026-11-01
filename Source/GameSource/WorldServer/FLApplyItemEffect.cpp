@@ -414,15 +414,15 @@ void	FLApplyItemEffect::DoApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC
 {
 	ApplyEffect( pSrc, pDest, pItemProp );
 
-	// 2차 스킬 발동. ActiveSkill
+	// Secondary skill activation. ActiveSkill
 	if( pItemProp->dwActiveSkill != NULL_ID )
 	{
 		SkillProp* pSkillProp = prj.GetSkillProp( pItemProp->dwActiveSkill );
 		if( pSkillProp != NULL )
 		{
-			if( pItemProp->dwActiveSkillRate == NULL_ID || xRandom(100) <= pItemProp->dwActiveSkillRate )	// 발동확률에 걸렸는가.
+			if( pItemProp->dwActiveSkillRate == NULL_ID || xRandom(100) <= pItemProp->dwActiveSkillRate )	// Did the activation probability hit?
 			{
-				g_cSkillSystem->DoActiveSkill( pSrc, pItemProp->dwActiveSkill, MIN_SKILL_USE_LEVEL, pDest, false, FALSE );		// dwActiveSkill Lv1이 발동됨.
+				g_cSkillSystem->DoActiveSkill( pSrc, pItemProp->dwActiveSkill, MIN_SKILL_USE_LEVEL, pDest, false, FALSE );		// dwActiveSkill Lv1 was activated.
 			}
 		}
 	}
@@ -454,26 +454,26 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 		}
 	}
 
-	if( pSrc != pDest )		// 광역 디버프 중 타겟이아니면 skip
+	if( pSrc != pDest )		// Skip if not a target during an area debuff
 	{
 		if( pDest->IsDie() == FALSE )
 		{
-			if( pItemProp->IsDebuff() == TRUE )													// 나쁜마법은
+			if( pItemProp->IsDebuff() == TRUE )													// Bad magic
 			{
-				if( pSrc->GetHitType2( pDest, FALSE, FALSE ) == HITTYPE_FAIL )  	// 평화적인상대에게
+				if( pSrc->GetHitType2( pDest, FALSE, FALSE ) == HITTYPE_FAIL )  	// on a peaceful target
 				{
-					return;																			// 적용안됨
+					return;																			// is not applied
 				}
 			}
 
 			CWorld* pWorld	= pSrc->GetWorld();
-			if(  pWorld && pWorld->IsArena() == FALSE )		// 아레나가 아니면,
+			if(  pWorld && pWorld->IsArena() == FALSE )		// If not an arena,
 			{
-				if( pItemProp->IsDebuff() == FALSE )													// 좋은 마법은
+				if( pItemProp->IsDebuff() == FALSE )													// Good magic
 				{
-					if( pSrc->GetHitType2( pDest, FALSE, TRUE ) != HITTYPE_FAIL )  	// 적대적인상대에게
+					if( pSrc->GetHitType2( pDest, FALSE, TRUE ) != HITTYPE_FAIL )  	// on a hostile target
 					{
-						return;																			// 적용안됨
+						return;																			// is not applied
 					}
 				}
 			}
@@ -497,22 +497,22 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 
 	int nProb	= pItemProp->nProbability;
 
-	if( nProb == NULL_ID || (int)( xRandom( 100 ) ) < nProb  )		// 적용 확률, =로 되어 있으면 100% 적용
+	if( nProb == NULL_ID || (int)( xRandom( 100 ) ) < nProb  )		// Application probability; if set with =, 100% applied
 	{
 		const DWORD dwSkillTime = pItemProp->IsAbsoluteTime() == TRUE ? pItemProp->dwAbilityMin : pItemProp->dwSkillTime;
 
-		BOOL bNew = TRUE;	// 스킬이 첨 적용됐는가.
-		//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
-		if( dwSkillTime != NULL_ID )	// 지속시간이 있는 스킬(프로텍션 등)
+		BOOL bNew = TRUE;	// Was the skill applied for the first time?
+		//sun: Pet and transformation item toggle buff applied... Neuz, World
+		if( dwSkillTime != NULL_ID )	// Skill with a duration (Protection, etc.)
 		{
 			if( pItemProp->dwSkillType == BUFF_SKILL )	
 			{
-				// 왜 스킬이 이쪽으로 들어오는 것이냐..
+				// Why is the skill coming in here..
 				FLERROR_LOG( PROGRAM_NAME, _T( "FLApplyItemEffect::ApplyEffect." ) );
 				return;
 			}
 
-			// pTarget은 this가 될수도있고 타인이 될수도 있다.
+			// pTarget can be this or someone else.
 			if( pItemProp->IsAbsoluteTime() == TRUE )
 			{
 				CTime tm	= CTime::GetCurrentTime() + CTimeSpan( 0, 0, dwSkillTime, 0 );
@@ -527,7 +527,7 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 #if defined __AGGRO16
 			if( bNew == TRUE )
 			{
-				if( pItemProp->IsDebuff() == TRUE )	//나쁜 스킬
+				if( pItemProp->IsDebuff() == TRUE )	//Bad skill
 				{
 					if( pSrc->GetAggroMng() != NULL )
 						pSrc->GetAggroMng()->SumDebuffAggro( *pSrc, *pDest );
@@ -539,10 +539,10 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 			}
 #endif // __AGGRO16
 
-			// 최초 적용된 스킬에만
-			if( bNew )	// 이미 걸려있는 상태에서 또 쓰면 bNew는 FALSE가 된다.
+			// Only for the first-applied skill
+			if( bNew )	// If used again while already active, bNew becomes FALSE.
 			{
-				// 부활스킬셋팅이 되어있다면 아랫것들 무시
+				// If a resurrection skill is set, ignore the ones below
 				if( pDest->m_Resurrection_Data.bUseing )
 				{
 					return;
@@ -564,7 +564,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 	int		nAdjParam, nChgParam;
 	int		nDestData[3];	// TODO : ????????????
 
-	//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+	//sun: 9, Added and applied AddSkillProp column for PvP
 //	BOOL bPVP	= pSrc->GetType() == OT_MOVER && pSrc->IsPlayer() && pDest->IsPlayer();
 
 	for( i = 0; i < MAX_ITEM_PARAM; i ++ )
@@ -584,8 +584,8 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 		case NULL_ID:
 			break;
 
-		case DST_CHRSTATE:		// 상태 변경
-			if( nAdjParam & CHS_INVISIBILITY )	// 다크일루션상태로...
+		case DST_CHRSTATE:		// State change
+			if( nAdjParam & CHS_INVISIBILITY )	// To Dark Illusion state...
 			{
 				if( pDest->SetDarkCover( TRUE, dwSkillTime ) == FALSE )
 				{
@@ -593,7 +593,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				}
 				pDest->m_wDarkCover = 0;		
 			}
-			else if( nAdjParam & CHS_STUN )	// 스턴상태로...
+			else if( nAdjParam & CHS_STUN )	// To stun state...
 			{
 				if( pDest->SetStun( TRUE, dwSkillTime ) == FALSE )
 				{
@@ -601,23 +601,23 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				}
 				pDest->m_wStunCnt = 0;		
 			}
-			else if( nAdjParam & CHS_POISON )	// 독상태로..
+			else if( nAdjParam & CHS_POISON )	// To poison state..
 			{
-				if( pDest->SetPoison( TRUE, pSrc->GetId(), dwSkillTime, dwPainTime, static_cast< short >( nDestData[0] ) ) == FALSE )	// nDestData[0] 틱당 들어가는 데미지
+				if( pDest->SetPoison( TRUE, pSrc->GetId(), dwSkillTime, dwPainTime, static_cast< short >( nDestData[0] ) ) == FALSE )	// nDestData[0] damage per tick
 				{
 					return FALSE;
 				}
-				pDest->m_wPoisonCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wPoisonCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_DARK )	// 암흑상태
+			else if( nAdjParam & CHS_DARK )	// Darkness state
 			{
-				if( pDest->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : 명중률 수정치.
+				if( pDest->SetDark( TRUE, dwSkillTime, nDestData[1] ) == FALSE )		// nDestData1[1] : hit rate modifier.
 				{
 					return FALSE;
 				}
-				pDest->m_wDarkCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wDarkCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_BLEEDING )	// 출혈상태로..
+			else if( nAdjParam & CHS_BLEEDING )	// To bleeding state..
 			{
 				if( nDestData[0] < 0 )
 				{
@@ -627,9 +627,9 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wBleedingCnt = 0;		// 스턴이랑 같은 이유
+				pDest->m_wBleedingCnt = 0;		// Same reason as stun
 			}
-			else if( nAdjParam & CHS_SLEEPING )	// 슬리핑상태로...
+			else if( nAdjParam & CHS_SLEEPING )	// To sleeping state...
 			{
 				if( pDest->SetSleeping( true, dwSkillTime ) == false )
 				{
@@ -643,41 +643,41 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_STEALHP: 			// HP흡수.  흡혈은 DST_로 하기가 좀 안좋다.
+		case DST_CHR_STEALHP: 			// HP absorption.  Lifesteal is not well suited to DST_.
 			{
-				int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// 실제가격한 데미지에서 흡수할양을 정함.
+				int nStealHP = (int)( nDamage * (nAdjParam / 100.0f) );	// Determine the amount to absorb from the actual damage dealt.
 				if( pSrc->GetType() == OT_MOVER )
 				{
-					pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// 시전자 HP로 흡수.
+					pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM );		// Absorb into caster HP.
 				}
 			}
 			break;
 
-		case DST_CHR_STEALHP_IMM: 			// 지정된양의 HP흡수.  
+		case DST_CHR_STEALHP_IMM: 			// Absorb a specified amount of HP.
 			{
 				if( pDest->GetType() == OT_MOVER )
 				{
-					int nHP = pDest->GetHitPoint();		// 방어자의 hp
-					int nStealHP = nAdjParam;	// 흡수해야할 hp
-					if( nHP < nStealHP )	// 피를 뽑아와야하는데 남은피가 더 적으면.
+					int nHP = pDest->GetHitPoint();		// Defender's hp
+					int nStealHP = nAdjParam;	// hp to absorb
+					if( nHP < nStealHP )	// If the blood to draw is more than what remains.
 					{
-						nStealHP = nHP;		// 남은피만큼 뽑아옴
+						nStealHP = nHP;		// Draw only what remains
 					}
 
 					if( pSrc->GetType() == OT_MOVER )
 					{
 						pDest->m_pActMover->SendDamage( AF_FORCE,	((CMover*)pSrc)->GetId(), nStealHP );
-						pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// 공격자 HP로 흡수.
+						pSrc->SetDestParam( DST_HP, nStealHP, NULL_CHGPARAM, TRUE  );		// Absorb into attacker HP.
 					}
 				}
 			}
 			break;
 
-		case DST_CURECHR:		// 상태 해제
+		case DST_CURECHR:		// State removal
 			pDest->RemoveDebuff( nAdjParam );
 			break;
 
-		case DST_CLEARBUFF:		// 대상의 버프를 파괴.
+		case DST_CLEARBUFF:		// Destroy the target's buffs.
 			if( nAdjParam == NULL_ID )
 			{
 				pDest->RemoveBuffAll();
@@ -689,16 +689,16 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_CHANCESTUN:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEPOISON:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEDARK:	// adj:확률		data1:스킬
-		case DST_CHR_CHANCEBLEEDING:// adj:확률		data1:스킬
-		case DST_CHR_CHANCESTEALHP:	// adj:확률		data1:스킬
+		case DST_CHR_CHANCESTUN:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEPOISON:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEDARK:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCEBLEEDING:// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCESTEALHP:	// adj:probability\t\tdata1:skill
 			pDest->SetDestParam( dwDestParam, nAdjParam, nChgParam, TRUE );
 			break;
 
-		default: // 그외 DST_는 일반적인 루틴을 탄다.
-			// 일반 DST_처리
+		default: // Other DST_ go through the general routine.
+			// General DST_ handling
 			pDest->SetDestParam( dwDestParam, nAdjParam, nChgParam, bSend );
 			break;
 		}
@@ -755,7 +755,7 @@ void	FLApplyItemEffect::SendDamageAroundPos( const D3DXVECTOR3 *pvPos, int nDmgT
 		return;
 	}
 
-	int nRange	= 4;	// 4, 8, 16 단위로 넣자.
+	int nRange	= 4;	// Let's put it in units of 4, 8, 16.
 	float fDistSq;
 	CObj* pObj;
 	CMover *pTarget;
@@ -794,17 +794,17 @@ void	FLApplyItemEffect::SendDamageAroundPos( const D3DXVECTOR3 *pvPos, int nDmgT
 
 //	BOOL	bDamage = FALSE;
 
-	if( nApplyType & OBJTYPE_PLAYER )	// 적용대상이 플레이어인가 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the target a player?
 	{
 		FOR_LINKMAP( pAttacker->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pAttacker->GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Targets within fRange meters of the target.
 				{
-					if( pObj != pAttacker )		// 어태커는 검색대상에서 제외.
+					if( pObj != pAttacker )		// The attacker is excluded from the search.
 					{
 						pTarget = (CMover*)pObj;
 						if( IsValidObj( (CObj*)pTarget ) && pTarget->IsLive() )
@@ -825,18 +825,18 @@ void	FLApplyItemEffect::SendDamageAroundPos( const D3DXVECTOR3 *pvPos, int nDmgT
 		END_LINKMAP
 	}
 
-	// 적용대상이 몬스터인가.
+	// Is the target a monster?
 	if( nApplyType & OBJTYPE_MONSTER )
 	{
 		FOR_LINKMAP( pAttacker->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pAttacker->GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER && ((CMover*)pObj)->IsPeaceful() == FALSE )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Targets within fRange meters of the target.
 				{
-					if( pObj != pAttacker )		// 공격자는 검사대상에서 제외.
+					if( pObj != pAttacker )		// The attacker is excluded from the check.
 					{
 						pTarget = (CMover*)pObj;
 						if( IsValidObj( (CObj*)pTarget ) && pTarget->IsLive() )
@@ -866,7 +866,7 @@ void	FLApplyItemEffect::SendDamageAroundTarget( int nDmgType, CMover* pAttacker,
 		return;
 	}
 
-	int nRange	= 4;	// 4, 8, 16 단위로 넣자.
+	int nRange	= 4;	// Let's put it in units of 4, 8, 16.
 	float fDistSq;
 	CObj* pObj;
 	D3DXVECTOR3 vPos = pTarget->GetPos();
@@ -904,22 +904,22 @@ void	FLApplyItemEffect::SendDamageAroundTarget( int nDmgType, CMover* pAttacker,
 
 	BOOL	bTarget = FALSE;
 
-	if( nApplyType & OBJTYPE_PLAYER )	// 적용대상이 플레이어인가 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the target a player?
 	{
 		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pTarget->GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Targets within fRange meters of the target.
 				{
-					if( (CMover*)pObj == pTarget && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+					if( (CMover*)pObj == pTarget && fTargetRatio == 0.0f )	// If the target damage ratio is 0, the caster itself (target) takes no damage.
 					{
 					}
 					else
 					{
-						if( (CMover*)pObj != pAttacker )		// 어태커는 검색대상에서 제외.
+						if( (CMover*)pObj != pAttacker )		// The attacker is excluded from the search.
 						{
 							bTarget = ( (CMover*)pObj == pTarget );
 							if( IsValidObj( pObj ) && ((CMover*)pObj)->IsLive() )
@@ -941,23 +941,23 @@ void	FLApplyItemEffect::SendDamageAroundTarget( int nDmgType, CMover* pAttacker,
 		END_LINKMAP
 	}
 
-	// 적용대상이 몬스터인가.
+	// Is the target a monster?
 	if( nApplyType & OBJTYPE_MONSTER )
 	{
 		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, pTarget->GetLayer() )
 		{
 			if( pObj->GetType() == OT_MOVER && ((CMover *)pObj)->IsPeaceful() == FALSE )
 			{
-				vDist = pObj->GetPos() - vPos;		// this -> 타겟까지의 벡터
+				vDist = pObj->GetPos() - vPos;		// Vector from this -> target
 				fDistSq = D3DXVec3LengthSq( &vDist );
-				if( fDistSq < fRange * fRange )		// 타겟과의 거리가 fRange미터 이내인것을 대상으로.
+				if( fDistSq < fRange * fRange )		// Targets within fRange meters of the target.
 				{
-					if( pObj == pTarget && fTargetRatio == 0.0f )	// 타겟데미지 비율이 0이면 자기자신(타겟)은 데미지를 주지않음.
+					if( pObj == pTarget && fTargetRatio == 0.0f )	// If the target damage ratio is 0, the caster itself (target) takes no damage.
 					{
 					}
 					else
 					{
-						if( pObj != pAttacker )		// 공격자는 검사대상에서 제외.
+						if( pObj != pAttacker )		// The attacker is excluded from the check.
 						{
 							if( IsValidObj( pObj ) && ((CMover*)pObj)->IsLive() )
 							{

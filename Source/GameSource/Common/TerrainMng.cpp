@@ -82,9 +82,9 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 	scanner.SetMark();
 	int i = scanner.GetNumber(); // folder or id
 	
-	//	현재는 물만 이런 형태의 프레임을 사용할 것이라는 전제하에 
-	//	하나만 되어 있지만 여러개를 사용할때는 이 부분을 구조체나
-	//	클래스로 바꾸어서 다시 만들어야 할것이다.
+	//	Assuming that only water will use this type of frame for now,
+	//	there is only one, but when using several this part will have to be remade as a struct or
+	//	class.
 	int FrameCnt = 0, ImageCnt = 0, IdCnt = 0;
 	FrameCnt = scanner.GetNumber();
 	if ( nBrace == 1 && FrameCnt )
@@ -135,8 +135,8 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 			nBrace++;
 			scanner.SetMark();
 			i = scanner.GetNumber(); // id
-			//	여기서 추가하는 방법이 괄호후에 바로 문자열이 오지 못하게 하는 것 뿐인듯하다.
-			//	마침 디폴트는 괄호 다음에 오는 것이 아닌 상태이기 때문에 가능하다.
+			//	The only way to add here seems to be preventing a string from coming right after the parenthesis.
+			//	Fortunately the default is a state that does not come after a parenthesis, so it is possible.
 			FrameCnt = scanner.GetNumber();	//	Count
 			if ( i == 0 )
 			{

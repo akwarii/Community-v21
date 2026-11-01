@@ -4,12 +4,12 @@
 #include "playerdata.h"
 
 #include "SecretRoom.h"
-#include "Tax.h"	//sun: 12, 세금
+#include "Tax.h"	//sun: 12, Tax
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 참가자 구성
+// Secret Room participant composition
 //////////////////////////////////////////////////////////////////////////
 
 CWndSecretRoomSelection::CWndSecretRoomSelection() 
@@ -140,7 +140,7 @@ void CWndSecretRoomSelection::UpDateGuildListBox()
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		if( pGuild )
 		{
-			// 레벨별로 소팅
+			// Sort by level
 			CGuildMember* pMember;
 			for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 			{
@@ -150,7 +150,7 @@ void CWndSecretRoomSelection::UpDateGuildListBox()
 					m_mapSelectPlayer.insert(std::make_pair( pPlayerData->data.nLevel, pMember ) );
 			}
 
-			// 리스트에 추가			
+			// Add to list			
 			CString str;
 			for(std::multimap<int, CGuildMember*>::iterator j = m_mapSelectPlayer.begin(); j != m_mapSelectPlayer.end(); ++j )
 			{
@@ -207,10 +207,10 @@ void CWndSecretRoomSelection::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 시간 지났는지를 판단
+	// Determine whether the time has passed
 //	if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
 //	{
-//		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+//		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //Cannot make the roster right now.
 //		Destroy();
 //		return;
 //	}
@@ -255,7 +255,7 @@ void CWndSecretRoomSelection::Reset()
 
 BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	if( nID == WIDC_BUTTON1 ) // 출전자 등록
+	if( nID == WIDC_BUTTON1 ) // Register participants
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 
@@ -281,13 +281,13 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 			{
 				if( CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer )->data.nLevel < CSecretRoomMng::GetInstance()->m_nMinGuildMemberNum )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_LIMIT_LEVEL) ); //출전자 등록은 레벨 30이상이 되어야 합니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_LIMIT_LEVEL) ); //Participant registration requires level 30 or higher.
 					return FALSE;
 				}
 			}	
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_NOT_GUILD_MEMBER) );	//비밀의 방에 참가하는 길드의 맴버가 아닙니다.			
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the Secret Room.			
 				return FALSE;
 			}
 		}
@@ -297,14 +297,14 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 
 		if( uiPlayer != -1 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_ALREADY_ENTRY) ); //이미 등록되어 있습니다. 다시 등록해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_ALREADY_ENTRY) ); //Already registered. Please register again.
 			return FALSE;
 		}
  
 		AddCombatPlayer( m_vecGuildList[nCurSel] );		
 		//RemoveGuildPlayer( nCurSel );		
 	}
-	else if( nID == WIDC_BUTTON2 ) // 출전자 취소
+	else if( nID == WIDC_BUTTON2 ) // Cancel participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 		
@@ -319,12 +319,12 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		CGuildMember* pGuildMemberl = pGuild->GetMember( m_vecSelectPlayer[nCurSel] );
 
 		if(pGuildMemberl->m_nMemberLv == GUD_MASTER)
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_DONTREMOVE_GUILDMASTER) ); //길드 마스터는 목록에서 제외할 수 없습니다.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_DONTREMOVE_GUILDMASTER) ); //The guild master cannot be removed from the list.
 		else
 		{
 			if( uiPlayer == -1 )
 			{
-				// 길드리스트에 없다면 추가 
+				// Add if not in the guild list 
 				AddGuildPlayer( m_vecSelectPlayer[nCurSel] );		
 				RemoveCombatPlayer( nCurSel );
 			}
@@ -341,10 +341,10 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	}
 	else if( nID == WIDC_FINISH )
 	{
-		// 시간 지났는지를 판단
+		// Determine whether the time has passed
 //		if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
 //		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+//			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //Cannot make the roster right now.
 //			Destroy();
 //			return FALSE;
 //		}
@@ -359,7 +359,7 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 
 		if( m_vecSelectPlayer.size() == 0 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_HAVENOT_PLAYER) ); //출전자가 없습니다. 출전자를 선택해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_HAVENOT_PLAYER) ); //There are no participants. Please select participants.
 			return FALSE;
 		}
 
@@ -370,7 +370,7 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		{
 			BOOL bSkip = FALSE;
 
-			// 출전자 맴버중에 마스터가 있는지 검사를한다.
+			// Check whether there is a master among the participant members.
 			for( int i=0; i<(int)( m_vecSelectPlayer.size() ); i++ )
 			{
 				pGuildMemberl = pGuild->GetMember( m_vecSelectPlayer[i] );
@@ -392,7 +392,7 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_HAVENOT_MASTER) ); //출전자 명단에 길드마스터나 킹핀이 존재하지 않습니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_HAVENOT_MASTER) ); //Neither the guild master nor a Kingpin is in the participant list.
 				return FALSE;
 			}
 		}
@@ -406,7 +406,7 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 신청하기
+// Apply for the Secret Room
 //////////////////////////////////////////////////////////////////////////
 
 CWndSecretRoomOffer::CWndSecretRoomOffer() 
@@ -513,7 +513,7 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			{
 				if( nCost <= m_dwBackupGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //기존 페냐보다 더 많은 금액으로 신청을 하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //Please apply with a larger amount than the existing Penya.
 					return FALSE;
 				}
 				
@@ -522,7 +522,7 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			{
 				if( nCost < m_dwMinGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_MIN) ); //최소금액보다 더 많은 페냐로 신청하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_MIN) ); //Please apply with more Penya than the minimum amount.
 					return FALSE;
 				}
 			}
@@ -535,11 +535,11 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 				if( m_dwReqGold == 0 )
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), 0, nCost ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), 0, nCost ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 				else
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 
 				pMsg->SetValue( str, nCost );
@@ -554,7 +554,7 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 세율 변경 창
+// Secret Room tax rate change window
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomChangeTaxRate::CWndSecretRoomChangeTaxRate()
 {
@@ -597,7 +597,7 @@ void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
 	strTex.Format("%d%%", m_nChangePurchaseTax);
 	pStatic->SetTitle(strTex);
 
-	// 세율 변경 안내 설정
+	// Tax rate change notice setting
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	CScript scanner;
@@ -704,7 +704,7 @@ void CWndSecretRoomChangeTaxRate::SetDefaultTax(int nMinTax, int nMaxTax, BYTE n
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 세율 확인 창
+// Secret Room tax rate confirmation window
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomCheckTaxRate::CWndSecretRoomCheckTaxRate()
 {
@@ -722,7 +722,7 @@ CWndSecretRoomCheckTaxRate::~CWndSecretRoomCheckTaxRate()
 
 void CWndSecretRoomCheckTaxRate::OnDraw( C2DRender* p2DRender ) 
 {
-	//길드 마스터 정보가 없어서 요청한경우 5초마다 재확인해서 갱신한다.
+	//If requested because guild master info was missing, recheck and update every 5 seconds.
 	if( 0 != m_idHaveToFindMaster )
 	{
 		m_dwFindTime += _GetDeltaTime();
@@ -747,7 +747,7 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 세율 및 점령길드 설정
+	// Tax rate and occupying guild setting
 	BYTE nCont = CTax::GetInstance()->GetContinent( g_pPlayer );
 
 	m_nSalesTax		= (int)( CTax::GetInstance()->GetSalesTaxRate( g_pPlayer ) * 100 );
@@ -793,14 +793,14 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 
 		strFormat = CPlayerDataCenter::GetInstance()->GetPlayerString( pGuild->m_idMaster );
 
-		//gmpbigsun(20120117), #22221 : 아직 마스터정보가 없다면 (5초간격으로)실시간으로 계속 옵져빙한다. 
+		//gmpbigsun(20120117), #22221 : If master info is still missing, keep observing in real time (every 5 seconds). 
 		if( strFormat == CString( "" ) )
 		{
 			m_idHaveToFindMaster = pGuild->m_idMaster;
 			strFormat = CString( "Now loading..." );
 		}
 
-		//!!!! 글씨 자르기
+		//!!!! Cut text
 		if(strFormat.GetLength() > 16)
 		{
 			int	nReduceCount = 0;
@@ -827,7 +827,7 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 		pStatic->SetTitle(prj.GetText(TID_GAME_SECRETROOM_TEX_NOGUILD));
 	}
 
-	// 세율 확인 안내 설정
+	// Tax rate confirmation notice setting
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	CScript scanner;
@@ -858,12 +858,12 @@ BOOL CWndSecretRoomCheckTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT*
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 참가자 구성 확인 창
+// Secret Room participant composition confirmation window
 //////////////////////////////////////////////////////////////////////////
 
 BOOL CWndSecretRoomSelectionResetConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_SECRETROOM_REMAKE_MAKEUP), //명단작성을 다시 하시겠습니까?
+	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_SECRETROOM_REMAKE_MAKEUP), //Do you want to redo the roster?
 		pWndParent, 
 		MB_OKCANCEL );
 }
@@ -890,7 +890,7 @@ BOOL CWndSecretRoomSelectionResetConfirm::OnChildNotify( UINT message, UINT nID,
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 참가 길드 현황
+// Secret Room participating guild status
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomOfferState::CWndSecretRoomOfferState()
 { 
@@ -912,7 +912,7 @@ void CWndSecretRoomOfferState::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -942,7 +942,7 @@ void CWndSecretRoomOfferState::OnLButtonUp( UINT nFlags, CPoint point )
 { 
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndSecretRoomOfferState::GetSelectIndex( const CPoint& point )
 {
 	return -1;
@@ -1063,7 +1063,7 @@ void CWndSecretRoomOfferState::SetGold( int nGold )
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 입찰 확인 창
+// Secret Room bid confirmation window
 //////////////////////////////////////////////////////////////////////////
 
 BOOL CWndSecretRoomOfferMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -1094,7 +1094,7 @@ BOOL CWndSecretRoomOfferMessageBox::OnChildNotify( UINT message, UINT nID, LRESU
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 메세지 창
+// Secret Room message window
 //////////////////////////////////////////////////////////////////////////
 
 CWndSecretRoomInfoMsgBox::CWndSecretRoomInfoMsgBox()
@@ -1157,7 +1157,7 @@ void CWndSecretRoomInfoMsgBox::OnInitialUpdate()
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 세율 변경 확인 창
+// Secret Room tax rate change confirmation window
 //////////////////////////////////////////////////////////////////////////
 
 BOOL CWndSecretRoomChangeTaxRateMsgBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -1190,7 +1190,7 @@ BOOL CWndSecretRoomChangeTaxRateMsgBox::OnChildNotify( UINT message, UINT nID, L
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 취소
+// Cancel Secret Room
 //////////////////////////////////////////////////////////////////////////
 
 CWndSecretRoomCancelConfirm::CWndSecretRoomCancelConfirm() 
@@ -1257,7 +1257,7 @@ BOOL CWndSecretRoomCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 안내 창
+// Secret Room guide window
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomBoard::CWndSecretRoomBoard() 
 {
@@ -1334,7 +1334,7 @@ void CWndSecretRoomBoard::SetString()
 }
 /*
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 길드멤버 메니저 창
+// Secret Room guild member manager window
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomGuildMemMng::CWndSecretRoomGuildMemMng()
 {
@@ -1598,7 +1598,7 @@ void CWndSecretRoomGuildMemMng::SetVisibleMng(BOOL bVisible)
 	}
 }
 //////////////////////////////////////////////////////////////////////////
-// 비밀의 방 길드멤버 정보 창
+// Secret Room guild member info window
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomGuildMember::CWndSecretRoomGuildMember()
 {
@@ -1715,7 +1715,7 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 		else if( prj.m_aJob[ pPlayerData->data.nJob ].dwJobType == JTYPE_MASTER )
 		{
 			int nMasterIndex = 27;
-			if(pPlayerData->data.nLevel < 70) //Level Down될 경우를 생각해서 주석처리.
+			if(pPlayerData->data.nLevel < 70) //Commented out in case of Level Down.
 				nMasterIndex = 27;
 			else if(pPlayerData->data.nLevel >= 70 && pPlayerData->data.nLevel < 80)
 				nMasterIndex = 28;
@@ -1969,7 +1969,7 @@ void CWndSecretRoomQuick::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 
 void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender ) 
 { 
-	// 파티 정보 출력
+	// Output party info
 	if(m_MemberCount <= 0 || m_MemberCount != m_vecGuildMemberId.size() || g_pPlayer->GetGuild() == NULL)
 		return;
 
@@ -2014,19 +2014,19 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 			if(pFocusObjMember && pFocusObjMember == pObjMember)
 				p2DRender->RenderFillRect( rect, 0x60ffff00 );
 
-			// 상태에 따라 색 변경
+			// Change color depending on state
 			DWORD dwColor = 0xff000000;
 
 			if( IsValidObj(pObjMember) )
 			{
 				if( pObjMember->GetHitPoint() == 0 ) 
-					dwColor = 0xffff0000; // 죽은놈
+					dwColor = 0xffff0000; // Dead one
 				else if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) <.1f ) 
-					dwColor = 0xffffff00; // HP 10% 이하인놈
+					dwColor = 0xffffff00; // One with HP at or below 10%
 
 				if(i==0) //GuildMaster Color Set
 				{
-					dwColor = 0xff1fb72d; //굵게 해야함...
+					dwColor = 0xff1fb72d; //Must be bold...
 
 					if(pObjMember->IsMaster())
 						strMember.Format( prj.GetText( TID_GAME_QUICK_MARK_MASTER ), pObjMember->GetLevel(), pObjMember->GetName() );
@@ -2047,9 +2047,9 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 			}
 			else
 			{
-				dwColor = 0xff878787; // 디폴트는 주위에 없는놈
+				dwColor = 0xff878787; // Default is one not nearby
 				if(pPlayerData->data.uLogin <= 0)
-					dwColor = 0xff000000; // 서버에 없는놈
+					dwColor = 0xff000000; // One not on the server
 
 				CString	strTemp2;
 				int nLevel	= pPlayerData->data.nLevel;
@@ -2062,13 +2062,13 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 				else 
 					strTemp2.Format( "%d", nLevel );
 
-				if(i==0) //GuildMaster Set 굵게 해야함...
+				if(i==0) //GuildMaster Set must be bold...
 					strMember.Format( "%s. %s", strTemp2, pPlayerData->szPlayer );
 				else
 					strMember.Format( "%s. %s", strTemp2, pPlayerData->szPlayer );
 			}
 			//Member - Level, Name Draw
-			//긴 이름은 ... 으로.
+			//Long names become ...
 			if( strMember.GetLength() > 13 ) 
 			{
 				int	nReduceCount = 0;
@@ -2105,7 +2105,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 void CWndSecretRoomQuick::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	for(int i=0; i<MAX_SECRETROOM_MEMBER; i++)
 		m_pWndMemberStatic[i] = (CWndStatic*)GetDlgItem( m_StaticID[i] );
 
@@ -2121,10 +2121,10 @@ void CWndSecretRoomQuick::OnInitialUpdate()
 	Move( point );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndSecretRoomQuick::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_QUICK, 0, CPoint( 0, 0 ), pWndParent );
 } 
 

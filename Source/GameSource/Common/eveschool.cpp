@@ -11,7 +11,7 @@ extern	CGuildMng	g_GuildMng;
 extern CWorldMng g_WorldMng;
 
 
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, Character info integration
 
 CEveSchool::CEveSchool()
 {
@@ -415,7 +415,7 @@ void CGuildCombat::SelectPlayerClear( u_long uidGuild )
 		pGCMember->SelectMemberClear();
 }
 
-// 참가 신청
+// Apply to participate
 void CGuildCombat::JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest )
 {
 //sun: 10, __S_BUG_GC
@@ -437,7 +437,7 @@ void CGuildCombat::JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest
 
 	SetRequestRanking();
 }
-// 참가 탈퇴
+// Withdraw from participation
 void CGuildCombat::OutGuildCombat( u_long idGuild )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT ) )
@@ -445,7 +445,7 @@ void CGuildCombat::OutGuildCombat( u_long idGuild )
 	
 //sun: 10, __S_BUG_GC
 	__GuildCombatMember* pGCMember = FindGuildCombatMember( idGuild );
-	if( pGCMember != NULL ) // 취소시 바로 우편함으로 지급
+	if( pGCMember != NULL ) // On cancel, pay directly to the mailbox
 	{
 		CGuild* pGuild = g_GuildMng.GetGuild( idGuild );
 		if( pGuild && pGCMember->bRequest && pGCMember->dwPenya > 0 )
@@ -467,7 +467,7 @@ void CGuildCombat::OutGuildCombat( u_long idGuild )
 	SetRequestRanking();
 }
 
-// 참가한 길드가 전투에 참가할 유저를 선택
+// Participating guild selects the users who will take part in the battle
 void CGuildCombat::AddSelectPlayer( u_long idGuild, u_long uidPlayer )
 {
 //sun: 10, __S_BUG_GC
@@ -541,13 +541,13 @@ void CGuildCombat::OutWar( FLWSUser* pUser, FLWSUser* pLeader, BOOL bLogOut )
 	__GuildCombatMember* pGCMember = FindGuildCombatMember( pUser->m_idGuild );
 	if( pGCMember != NULL )
 	{
-		// 먼저 다른 유저를 찾음
+		// First look for another user
 		SetPlayerChange( pUser, pLeader );
-		// 디펜더가 로그아웃중이면 다른 출전자가 자동으로 디펜더가 됨
+		// If the defender is logged out, another participant automatically becomes the defender
 
 		if( bLogOut )
 		{
-			if( pUser->m_idPlayer == pGCMember->m_uidDefender )	// 디펜더 검사
+			if( pUser->m_idPlayer == pGCMember->m_uidDefender )	// Defender check
 			{
 				CGuild* pGuild = g_GuildMng.GetGuild( pUser->m_idGuild  );
 				if( pGuild )
@@ -574,14 +574,14 @@ void CGuildCombat::OutWar( FLWSUser* pUser, FLWSUser* pLeader, BOOL bLogOut )
 						pGCMember->m_uidDefender = pJoinPlayer4->uidPlayer;
 					}
 				}
-			}	// if( pUser->m_idPlayer == pGCMember->m_uidDefender )	// 디펜더 검사
+			}	// if( pUser->m_idPlayer == pGCMember->m_uidDefender )	// Defender check
 		}	// if( bLogOut )
 	}
 
 	g_xWSUserManager->AddGCGuildStatus( pUser->m_idGuild );
 	g_xWSUserManager->AddGCWarPlayerlist();
 
-	// 중간에 게임 중단해도 되는지 검사
+	// Check whether the game may be stopped midway
 	UserOutGuildCombatResult( pUser );
 }
 void CGuildCombat::JoinObserver( FLWSUser* pUser )
@@ -592,14 +592,14 @@ void CGuildCombat::JoinObserver( FLWSUser* pUser )
 		return;
 	}
 	
-	// 버프 없애기
+	// Remove buffs
 	pUser->RemoveCommonBuffs();
 	g_xWSUserManager->AddRemoveAllSkillInfluence( pUser );
 	((CMover*)pUser)->REPLACE( g_uIdofMulti, WI_WORLD_GUILDWAR, D3DXVECTOR3( 1361.6f, 0.0f, 1273.3f ), REPLACE_NORMAL, nDefaultLayer );
 	pUser->m_vtInfo.SetOther( NULL );
-	// 길드대전에 오신걸 환영합니다.
+	// Welcome to the guild war.
 	pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_WELCOME) );
-	// 관전자 모드로 입장하셨습니다.
+	// You have entered in spectator mode.
 	pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_ZOOM_USE) );
 
 	if( m_nGCState <= ENTER_STATE )
@@ -623,15 +623,15 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 	CGuild* pGuild	= g_GuildMng.GetGuild( pUser->m_idGuild );
 	if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 	{
-		// 시간 검사 ( 월 ~ 금 )
-		//길드대전중에는 신청할 수 없습니다.
+		// Time check ( Mon ~ Fri )
+		//Cannot apply during a guild war.
 		if( m_nState != CGuildCombat::CLOSE_STATE )
 		{
 			pUser->AddDiagText( prj.GetText(TID_GAME_GUILDCOMBAT_REQUESTEND) );
 			return;
 		}
 
-		// 길드레벨 m_nGuildLevel의 값 이상인지 검사
+		// Check whether the guild level is at least m_nGuildLevel
 		if( pGuild->m_nLevel < m_nGuildLevel )
 		{
 			CString strMsg;
@@ -651,18 +651,18 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 		{
 			return;
 		}
-		// 기존에 신청 한 페냐
+		// Previously applied Penya
 		DWORD dwExistingPenya = 0;
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( pUser->m_idGuild );
 		if( pGCMember != NULL )
 			dwExistingPenya = pGCMember->dwPenya;
 
-		// INT_MAX값에 넘지 않아야 한다
+		// Must not exceed INT_MAX
 		if( dwPenya > INT_MAX )
 			return;
 
-		// 기본 페냐(m_nJoinPenya) 보다 더 많이 가지고 있는지 확인
+		// Check whether the player has more than the base Penya (m_nJoinPenya)
 		if( (int)( dwPenya ) < m_nJoinPanya )
 		{
 			CString strMsg;
@@ -672,7 +672,7 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 			return;
 		}
 		
-		// 전에 신청한 페냐 보다 더 많아야 한다.
+		// Must be more than the previously applied Penya.
 		if( dwPenya <= dwExistingPenya )
 		{
 			CString strMsg;
@@ -682,7 +682,7 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 		}
 
 
-		// 신청한 페냐가 가지고 있는지 확인
+		// Check whether the player holds the applied Penya
 //		if( pUser->GetGold() < (int)( (dwPenya-dwExistingPenya) ) )
 		if( pUser->CheckUserGold( (int)( (dwPenya-dwExistingPenya) ), false ) == false )
 		{
@@ -710,7 +710,7 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 	}
 	else
 	{
-		//길드가 없거나 길드장이 아닙니다.
+		//No guild or not the guild master.
 		pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_GUILD_LEADER) );
 	}
 }
@@ -720,7 +720,7 @@ void CGuildCombat::GuildCombatCancel( FLWSUser* pUser )
 	CGuild* pGuild	= g_GuildMng.GetGuild( pUser->m_idGuild );
 	if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 	{
-		// 시간 검사 ( 월 ~ 금 )
+		// Time check ( Mon ~ Fri )
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( pUser->m_idGuild );
 		if( pGCMember != NULL )
@@ -729,7 +729,7 @@ void CGuildCombat::GuildCombatCancel( FLWSUser* pUser )
 			{
 				if( m_nState != CGuildCombat::CLOSE_STATE )
 				{
-					pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_USE));	// 지금은 길드대전중에는 길드대전 탈퇴를 할수 없습니다
+					pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_USE));	// Currently one cannot withdraw from the guild war during a guild war
 					return;
 				}
 				g_dpDBClient.SendOutGuildCombat( pUser->m_idGuild );
@@ -741,17 +741,17 @@ void CGuildCombat::GuildCombatCancel( FLWSUser* pUser )
 		}
 		else
 		{
-			//길드대전 신청을 하지 않았습니다.
+			//Did not apply for the guild war.
 			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOTAPP) );
 		}
 	}
 	else
 	{
-		//길드가 없거나 길드장이 아닙니다.
+		//No guild or not the guild master.
 		pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_GUILD_LEADER) );
 	}
 }
-// 중간에 캐릭터가 죽거나 로그아웃시에 승리길드가 나오면 대전 종료
+// If a winning guild emerges because a character died or logged out midway, the war ends
 void CGuildCombat::UserOutGuildCombatResult( FLWSUser* pUser )
 {
 	int nCount = 0;
@@ -762,12 +762,12 @@ void CGuildCombat::UserOutGuildCombatResult( FLWSUser* pUser )
 		for( int veci = 0 ; veci < (int)( pGCMember->vecGCSelectMember.size() ) ; ++veci )
 		{
 			__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( veci );
-			// 생명이 있는 캐릭이 있으면 검사 안해도 됨.
+			// If there is a living character, no need to check.
 			if( 0 < pJoinPlayer->nlife )
 				return;
 		}
 
-		// 다른길드의 상태 파악( 길드의 전투작 1개이상인지 검사 1개의 길드만 나오면 게임 종료 )
+		// Check the state of the other guilds ( check whether the guild has at least 1 combatant; if only 1 guild remains, the game ends )
 		for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
 		{
 			if( nVeci >= m_nMaxGuild )
@@ -791,13 +791,13 @@ void CGuildCombat::UserOutGuildCombatResult( FLWSUser* pUser )
 						++nCount;
 						if( nCount == 2 )
 						{
-							return; // 2개 이상이므로 계속 진행
+							return; // 2 or more, so continue
 						}
 					}
 				}
 			}
 		}
-		// 길드가 하나밖에 없으므로 게임 종료
+		// Only one guild remains, so the game ends
 		if( nCount == 1 )
 			m_nStopWar = 1;
 	}
@@ -809,7 +809,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 	vecSameidGuildWin.clear();
 	int nMaxPoint = -1;
 
-	// 최고 점수를 가지고 옴( 최고 점수가 공동으로 가지고 있으면 vecSameidGuildWin에 넣음 )
+	// Get the highest score ( if the top score is shared, put them in vecSameidGuildWin )
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
 	{
 		if( nVeci >= m_nMaxGuild )
@@ -827,7 +827,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				nPoint += pJoinPlayer->nPoint + pJoinPlayer->nlife;
 			}
 			pGCMember->nGuildPoint = nPoint;
-			// 순위 바뀜
+			// Rank changed
 			if( nMaxPoint < nPoint )
 			{
 				nMaxPoint = nPoint;
@@ -841,7 +841,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 		}
 	}
 
-	// 공동우승이 있으면 부활기회의 합의 값이 가장 큰 길드 승리
+	// If there is a joint winner, the guild with the largest sum of resurrection chances wins
 	int nMaxLife = 0;
 	if( 1 < vecSameidGuildWin.size() )
 	{
@@ -860,7 +860,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 					nLife += pJoinPlayer->nlife;
 				}
 				
-				// 순위 바뀜
+				// Rank changed
 				if( nMaxLife < nLife )
 				{
 					nMaxLife = nLife;
@@ -876,7 +876,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 		vecSameidGuildWin = vecSameidGuildWinTmp;
 	}
 
-	// 공동우승이 있으면 생명이 있는 유저의 평균레벨이 큰 길드 승리
+	// If there is a joint winner, the guild with the higher average level of living users wins
 	float fMaxAvgLv = 0.0f;
 	if( 1 < vecSameidGuildWin.size() )
 	{
@@ -910,7 +910,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 					fAvgLv = (float)( nSubLevel / nValidObjCount );
 				}
 				
-				// 순위 바뀜
+				// Rank changed
 				if( fMaxAvgLv < fAvgLv )
 				{
 					fMaxAvgLv = fAvgLv;
@@ -929,7 +929,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 	char str[512] = {0,};
 	CString strPrizeMsg;
 
-	// 걍 맨처음 길드가 우승( 공동우승이어도.. )
+	// Just the very first guild wins ( even if joint winners.. )
 	if( 0 < vecSameidGuildWin.size() )
 	{
 		CGuild* pGuild	= g_GuildMng.GetGuild( vecSameidGuildWin[0] );
@@ -941,7 +941,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				g_DPCoreClient.SendPlayMusic( WI_WORLD_GUILDWAR, BGM_IN_FITUP );
 			}
 			
-			// 연승 계산
+			// Calculate win streak
 			if( m_uWinGuildId == vecSameidGuildWin[0] )
 				++m_nWinGuildCount;
 			else
@@ -956,7 +956,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 			int nBufWinGuildCount = m_nWinGuildCount;
 			if( m_nMaxGCSendItem < m_nWinGuildCount )
 				nBufWinGuildCount = m_nMaxGCSendItem;
-			// 연승 아이템 주기
+			// Give win-streak item
 			CString strGuildMsg;
 
 			for( int si = 0 ; si < (int)( vecGCSendItem.size() ) ; ++si )
@@ -964,7 +964,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				if( vecGCSendItem.at( si ).nWinCount != nBufWinGuildCount )
 					continue;
 
-				// 길드창고에 넣기
+				// Put into the guild warehouse
 				FLItemElem itemElem;
 				itemElem.m_dwItemId = vecGCSendItem.at( si ).dwItemId;
 				itemElem.m_nItemNum	= vecGCSendItem.at( si ).nItemNum;
@@ -1014,7 +1014,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 	}
 }
 
-//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+//sun: 11, Guild war chip rewards and shop use via chips
 void CGuildCombat::GuildCombatResultRanking()
 {
 	std::vector<__REQUESTGUILD> vecGCRanking;
@@ -1024,7 +1024,7 @@ void CGuildCombat::GuildCombatResultRanking()
 	{
 		if( i >= m_nMaxGuild )
 			break;
-		// 순위별로 정렬
+		// Sort by rank
 		for( int j=0; j<(int)( vecGCRanking.size()-1-i ); j++ )
 		{
 			__REQUESTGUILD RequestGuild1 = vecGCRanking.at( j );
@@ -1038,14 +1038,14 @@ void CGuildCombat::GuildCombatResultRanking()
 				return;
 			}
 
-			// 점수가 많은 길드가 높은 순위
+			// The guild with more points ranks higher
 			if( pGCMember1->nGuildPoint < pGCMember2->nGuildPoint )
 			{
 				__REQUESTGUILD temp = vecGCRanking.at( j );
 				vecGCRanking.at( j ) = vecGCRanking.at( j+1 );
 				vecGCRanking.at( j+1 ) = temp;
 			}
-			// 점수가 같을 때 생명이 많은쪽이 높은 순위
+			// When points are tied, the one with more lives ranks higher
 			else if( pGCMember1->nGuildPoint == pGCMember2->nGuildPoint )
 			{
 				int nLife1=0, nLife2=0;
@@ -1068,7 +1068,7 @@ void CGuildCombat::GuildCombatResultRanking()
 					vecGCRanking.at( j ) = vecGCRanking.at( j+1 );
 					vecGCRanking.at( j+1 ) = temp;
 				}
-				// 생명도 같을 때 생명이 남은 길드원들의 평균레벨이 높은 길드
+				// When lives are also tied, the guild whose surviving members have the higher average level ranks higher
 				else if( nLife1 == nLife2 )
 				{
 					int nLevel=0, nCount = 0;
@@ -1115,12 +1115,12 @@ void CGuildCombat::GuildCombatResultRanking()
 						vecGCRanking.at( j ) = vecGCRanking.at( j+1 );
 						vecGCRanking.at( j+1 ) = temp;
 					}
-				} //if 생명
-			} //if 점수
+				} //if lives
+			} //if points
 		} //for j
 	} //for i
 
-	// 아이템(레드칩) 지급
+	// Give item (Red Chip)
 //	for( int i=0; i<(int)( vecGCRanking.size() ); i++ )
 //	{
 //		if( i >= 3 ) break;
@@ -1142,13 +1142,13 @@ void CGuildCombat::GuildCombatResultRanking()
 //		float fChipNum = m_nJoinPanya * vecGCRanking.size() * 0.9f * 0.00001f * 0.1f;
 //		switch( i )
 //		{
-//			case 0 :	// 1위 
+//			case 0 :	// 1st place
 //				fChipNum *= 0.7f;
 //				break;
-//			case 1 :	// 2위
+//			case 1 :	// 2nd place
 //				fChipNum *= 0.2f;
 //				break;
-//			case 2 :	// 3위
+//			case 2 :	// 3rd place
 //				fChipNum *= 0.1f;
 //				break;
 //		}
@@ -1176,7 +1176,7 @@ void CGuildCombat::GuildCombatResultRanking()
 //			{
 //				//aLogItem.SendName = pUsertmp->GetName();
 //				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUsertmp->GetName() );
-//				// 아이템 지급
+//				// Give item
 //				itemElem.SetSerialNumber();
 //				if( pUsertmp->CreateItem( &itemElem ) )
 //				{
@@ -1198,7 +1198,7 @@ void CGuildCombat::GuildCombatResultRanking()
 //				aLogItem.Gold2	= cbChip + itemElem.m_nItemNum;
 //				aLogItem.Gold_1 = itemElem.m_nItemNum;
 //				g_DPSrvr.OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
-//				FLTRACE_LOG( PROGRAM_NAME, _T( "GC REDCHIP - %s, %d위, %s : %d개" ), pUsertmp->GetName(), i+1, itemElem.GetProp()->szName, itemElem.m_nItemNum );
+//				FLTRACE_LOG( PROGRAM_NAME, _T( "GC REDCHIP - %s, rank %d, %s : %d pcs" ), pUsertmp->GetName(), i+1, itemElem.GetProp()->szName, itemElem.m_nItemNum );
 //			}
 //		}
 //	}
@@ -1247,7 +1247,7 @@ void CGuildCombat::GuildCombatResultRanking()
 				{
 					//aLogItem.SendName = pUsertmp->GetName();
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUsertmp->GetName() );
-					// 아이템 지급
+					// Give item
 					itemElem.SetSerialNumber();
 					if( pUsertmp->CreateItem( &itemElem ) )
 					{
@@ -1367,7 +1367,7 @@ void CGuildCombat::SetNpc( void )
 
 void CGuildCombat::GuildCombatOpen( void )
 {
-	// 길드전쟁 서버에 있는 모든 캐릭터들을 모두 나가게함..
+	// Make all characters on the guild war server leave..
 	if( m_nState != CLOSE_STATE )
 		return;
 
@@ -1497,8 +1497,8 @@ u_long CGuildCombat::GetDefender( u_long uidGuild )
 u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 {
 	u_long uBestPlayer = 0;
-	std::map<u_long, int> mapSame;	// 동점자 발생시 처리하기 위한 playerId
-	// 포인트 검사
+	std::map<u_long, int> mapSame;	// playerId for handling ties
+	// Point check
 	BOOL bResult = FALSE;
 	int nMaxPoint = -1;
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
@@ -1533,8 +1533,8 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 		}
 	}
 
-	// 레벨 & 경험치 검사
-//sun: 10, __S_BUG_GC	// 동점자 처리 버그 수정 chipi 080218
+	// Level & experience check
+//sun: 10, __S_BUG_GC	// Tie handling bug fix chipi 080218
 	int nMinLevel = 0x7fffffff;
 	EXPINTEGER nMinExp = (EXPINTEGER)0x7fffffffffffffff;
 
@@ -1553,7 +1553,7 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 				for( int veci = 0 ; veci < (int)( pGCMember->vecGCSelectMember.size() ) ; ++veci )
 				{
 					__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( veci );
-					// 최고 점수의 동점자가 아닌 경우 continue
+					// continue if not a tie for the top score
 					if( !pJoinPlayer || mapSame.find( pJoinPlayer->uidPlayer ) == mapSame.end() )
 						continue;
 					
@@ -1593,10 +1593,10 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 	return uBestPlayer;
 }
 
-// 지금까지의 총 상금
+// Total prize money so far
 __int64 CGuildCombat::GetPrizePenya( int nFlag )
 {
-	// 상금에 포함할 길드들..
+	// Guilds to include in the prize money..
 	__int64 nPrizePenya = 0;
 	for( int veci = 0 ; veci < (int)( vecRequestRanking.size() ) ; ++veci )
 	{
@@ -1621,7 +1621,7 @@ __int64 CGuildCombat::GetPrizePenya( int nFlag )
 
 	return nResult;
 }
-// 길드의 신청한 Penya
+// Penya applied by the guild
 DWORD CGuildCombat::GetRequstPenya( u_long uidGuild )
 {
 	DWORD dwRequestPenya = 0;
@@ -1632,7 +1632,7 @@ DWORD CGuildCombat::GetRequstPenya( u_long uidGuild )
 
 	return dwRequestPenya;
 }
-// 지금부터 다음 대전이 시작될 남은시간
+// Time remaining from now until the next war starts
 CTime CGuildCombat::GetNextGuildCobmatTime()
 {
 	CTime tCurrentTime = CTime::GetCurrentTime();
@@ -1733,7 +1733,7 @@ void CGuildCombat::GuildCombatEnter( FLWSUser* pUser )
 	}
 	else if( m_nState == COMPLET_CLOSE_STATE )
 	{
-		// 아무도 못들어옴.. 지금은 닫혀있는 상태
+		// Nobody can enter.. Currently closed
 		pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_OPEN) );
 		bJoin = FALSE;
 	}
@@ -1750,18 +1750,18 @@ void CGuildCombat::GuildCombatEnter( FLWSUser* pUser )
 		}
 	}
 }
-// 전쟁 준비 시간
+// War preparation time
 void CGuildCombat::SetMaintenance()
 {
 	CString strMsgMaster = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_MASTER );
 	CString strMsgDefender = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_DEFENDER );
 	CString strMsgGeneral = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_GENERAL );
 	
-	BOOL bWinGuild_Continue = FALSE;		// 요번게임이 취소 되었다면 연승을 연장 여부
+	BOOL bWinGuild_Continue = FALSE;		// Whether to extend the win streak if this game was canceled
 	int nCount = 0;
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
 	{
-		// 최대로 들어갈수 있는 길드만 들만 참여가능
+		// Only up to the maximum number of guilds that can enter may participate
 		if( nVeci >= m_nMaxGuild )
 			break;
 
@@ -1841,14 +1841,14 @@ void CGuildCombat::SetMaintenance()
 		}
 	}
 
-	// 참가한 길드가 2개 이상일때만 길드대전이 시작하게함.
+	// The guild war starts only when 2 or more guilds participate.
 //sun: 8, // __GUILDCOMBAT_85
 	if( nCount < m_nMinGuild )
 //!	if( nCount < 2 )
 	{
-		// 시작이 안되었을때
-		// 연승한 길드가 참가하고 있으면 승수 이어감
-		// 참가하지 않았으면 승수 없어짐( 승리한 길드가 없음 )
+		// When it has not started
+		// If the win-streak guild is participating, continue the win count
+		// If it did not participate, the win count is lost ( no winning guild )
 		if( bWinGuild_Continue == FALSE )
 		{
 			g_dpDBClient.SendGuildcombatContinue( m_nGuildCombatIndex-1, m_uWinGuildId, 0 );
@@ -1873,7 +1873,7 @@ void CGuildCombat::SetEnter()
 
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
 	{
-		// 최대로 들어갈수 있는 길드만 들만 참여가능
+		// Only up to the maximum number of guilds that can enter may participate
 		if( nVeci >= m_nMaxGuild )
 			break;
 		
@@ -1894,7 +1894,7 @@ void CGuildCombat::SetEnter()
 		}
 	}
 }
-// 대전 시작
+// War start
 void CGuildCombat::SetGuildCombatStart()
 {
 	__GuildCombatMember* pGuildCombatMem;
@@ -1936,7 +1936,7 @@ void CGuildCombat::SetGuildCombatStart()
 		}
 	}
 }
-// 전쟁 종료
+// War end
 void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 {
 	if( m_nState == CLOSE_STATE )
@@ -1971,7 +1971,7 @@ void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 		}
 	}
 
-	// 길드 부활 포인트 얻은 획득 주기
+	// Interval for gaining guild resurrection points
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
 	{
 		if( nVeci >= m_nMaxGuild )
@@ -2009,7 +2009,7 @@ void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 	}
 	g_xWSUserManager->AddGCGuildPrecedence();
 }
-// 전쟁 종료후 결과값
+// Result values after the war ends
 void CGuildCombat::SetGuildCombatCloseWait( BOOL bGM )
 {
 	if( m_nState == CLOSE_STATE )
@@ -2024,10 +2024,10 @@ void CGuildCombat::SetGuildCombatCloseWait( BOOL bGM )
 	{
 		GuildCombatResult();
 
-		GuildCombatResultRanking();		//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+		GuildCombatResultRanking();		//sun: 11, Guild war chip rewards and shop use via chips
 	}	
 }
-// 신청한 길드중에 출전할수 있는 길드인지?
+// Whether it is a guild that can take the field among the applied guilds?
 BOOL CGuildCombat::IsRequestWarGuild( u_long uidGuild, BOOL bAll )
 {
 	for( int veci = 0 ; veci < (int)( vecRequestRanking.size() ) ; ++veci )
@@ -2045,7 +2045,7 @@ BOOL CGuildCombat::IsRequestWarGuild( u_long uidGuild, BOOL bAll )
 	return FALSE;
 }
 
-// 참가한 선수인지?
+// Whether it is a participating player?
 BOOL CGuildCombat::IsSelectPlayer( FLWSUser* pUser )
 {
 	__GuildCombatMember* pGuildCombatMem;
@@ -2097,7 +2097,7 @@ void CGuildCombat::Process()
 
 		if( __AutoOpen[ctime.GetDayOfWeek()-1].bUseing )
 		{
-			// 스킵 될 수 있으므로 수정을 필요로 함
+			// May be skipped, so needs fixing
 			if( __AutoOpen[ctime.GetDayOfWeek()-1].nHour == ctime.GetHour() &&
 				__AutoOpen[ctime.GetDayOfWeek()-1].nMinute == ctime.GetMinute() && m_bMutex == FALSE )
 			{
@@ -2183,32 +2183,32 @@ void CGuildCombat::ProcessCommand()
 #endif	// __LAYER_1015
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == MAINTENANCE_STATE )
 			{
-				// 전쟁 준비 시작
+				// War preparation start
 				SetMaintenance();
 			}
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == ENTER_STATE )
 			{
-				// 들어올수 있는 상태
+				// State where entry is possible
 				SetEnter();
 			}
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == WAR_WAR_STATE )
 			{
-				// 전쟁 시작 
+				// War start
 				SetGuildCombatStart();
 			}
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == WAR_CLOSE_STATE )
 			{
-				// 전쟁 종료
+				// War end
 				SetGuildCombatClose();
 			}
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == WAR_CLOSE_WAIT_STATE )
 			{
-				// 전쟁 종료후 결과값 나오기 대기
+				// Waiting for result values after the war ends
 				SetGuildCombatCloseWait();
 			}
 			else if( GuildCombatProcess[m_nProcessGo].dwCommand == WAR_TELEPORT_STATE )
 			{
-				// 전쟁 종료후 텔레포트
+				// Teleport after the war ends
 				GuildCombatCloseTeleport();
 			}
 		}
@@ -2217,7 +2217,7 @@ void CGuildCombat::ProcessCommand()
 		{
 		case ALLMSG:
 			{
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild war
 				if( GuildCombatProcess[m_nProcessGo].dwCommand != TID_GAME_GUILDCOMBAT_OPEN_MSG )
 				{
 					CString str;
@@ -2642,7 +2642,7 @@ void CGuildCombat::SetPlayerChange( FLWSUser* pUser, FLWSUser* /*pLeader*/ )
 			__JOINPLAYER* pJoinPlayer	= pGCMember->vecGCSelectMember.at( i );
 			if( pJoinPlayer->uidPlayer == pUser->m_idPlayer )
 			{
-				// 대기열에 존재 하는  pUser는 전투와 무관하므로 무시
+				// pUser in the queue is unrelated to the battle, so ignore
 				for( list<__JOINPLAYER*>::iterator i1 = pGCMember->lspFifo.begin(); i1 != pGCMember->lspFifo.end(); ++i1 )
 				{
 					if( pJoinPlayer == *i1 )
@@ -2690,7 +2690,7 @@ void CGuildCombat::SetPlayerChange( FLWSUser* pUser, FLWSUser* /*pLeader*/ )
 }
 void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 {
-	// 선택한 넘들 가지고 오기
+	// Bring the selected ones
 	BOOL bMaster = FALSE;
 	BOOL bDefender = FALSE;
 	BOOL bLastLife = FALSE;
@@ -2749,16 +2749,16 @@ void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 			bDefender = TRUE;
 	}	
 
-	// 이전과 다른 길드원을 Kill 했을 경우
+	// When killing a guild member different from before
 	if( bKillDiffernceGuild )
 		++nGetPoint;
-	// 길드마스터가 적 길드원을 Kill 했을 경우
+	// When the guild master killed an enemy guild member
 	if( bMaster )
 		++nGetPoint;
-	// 디펜더를 Kill 했을 경우
+	// When the defender was killed
 	if( bDefender )
 		++nGetPoint;
-	// 부활포인트 0일 때 Kill 했을 경우
+	// When killed with resurrection points at 0
 	if( bLastLife )
 		++nGetPoint;
 
@@ -2848,16 +2848,16 @@ void CGuildCombat::SerializeGCWarPlayerList( CAr & ar )
 						}
 					}
 				
-					if( bFind )	// 대기중
+					if( bFind )	// Waiting
 					{
 						ar << (int)0;
 					}
-					else // 전투자
+					else // Combatant
 					{
 						ar << (int)1;
 					}
 				}
-				else // 대기중
+				else // Waiting
 				{
 					ar << (int)0;
 				}

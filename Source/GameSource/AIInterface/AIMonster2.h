@@ -26,15 +26,15 @@ private:
 	DWORD			m_dwTick;
 	D3DXVECTOR3		m_vPosBegin;
 
-	DWORD			m_idLastAttacker;		// 나를 공격한 자 id 
-	OBJID			m_idTarget;				// 공격 대상 id 
-	D3DXVECTOR3		m_vTarget;				// 공격 대상 위치 
-	int				m_nAttackType;			// 공격 방식
-	float			m_fAttackRange;			// 공격 범위 
-	DWORD			m_dwReattack;			// 재 공격 시각 
+	DWORD			m_idLastAttacker;		// ID of the one who attacked me
+	OBJID			m_idTarget;				// Attack target id
+	D3DXVECTOR3		m_vTarget;				// Attack target position
+	int				m_nAttackType;			// Attack method
+	float			m_fAttackRange;			// Attack range
+	DWORD			m_dwReattack;			// Re-attack time
 
 	void	Init();
-	BOOL	Check( int nInput, DWORD dwCurTick, DWORD dwValue );		// 주기적 검사( polling )
+	BOOL	Check( int nInput, DWORD dwCurTick, DWORD dwValue );		// Periodic check ( polling )
 	BOOL	IsControllable();
 	void	ProcessAIMsg( int nInput, int nOutput, DWORD dwParam1, DWORD dwParam2 );
 	void	OnBeginState( int nInput, DWORD dwParam1, DWORD dwParam2 );

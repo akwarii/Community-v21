@@ -319,7 +319,7 @@ void CProject::LoadBeginPos( void )
 
 void CProject::AddBeginPos( const CHAR* lpszWorld, const D3DXVECTOR3 & vPos )
 {
-	// 맵이름으로 배열 찾기, 맵이름 없으면, 생성해서 넣은뒤, 첫번째 포스 배열에 좌표 넣기,
+	// Find the array by map name; if there is no map name, create one and insert it, then put the coordinates in the first position array,
 
 	CMapStrToPtr::iterator i	= m_mapBeginPos.find( lpszWorld );
 	if( i == m_mapBeginPos.end() )

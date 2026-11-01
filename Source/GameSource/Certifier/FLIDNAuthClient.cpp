@@ -104,7 +104,7 @@ void	FLIDNAuthClient::OnInitializeACK( CAr & ar, DPID /*idFrom*/ )
 
 	if( cMsg.byResult == IDN_AUTH_ERROR_OK )
 	{
-		// 인증서버 접속 완료
+		// Authentication server connection complete
 		m_nConnectionState = CONNECTED;
 		m_dwAliveTick = ::GetTickCount();
 
@@ -115,10 +115,10 @@ void	FLIDNAuthClient::OnInitializeACK( CAr & ar, DPID /*idFrom*/ )
 	{
 		switch( cMsg.byResult )
 		{
-		case IDN_AUTH_ERROR_WRONG_PACKET_SIZE:	// 패킷 사이즈 오류
+		case IDN_AUTH_ERROR_WRONG_PACKET_SIZE:	// Packet size error
 			FLERROR_LOG( PROGRAM_NAME, _T( "packet size failed. WorldSN: %d" ), m_byWorldSN );
 			break;
-		case IDN_AUTH_ERROR_DUPLICATED_INITIALIZE:	// INITIALIZE 패킷(서버 중복 )
+		case IDN_AUTH_ERROR_DUPLICATED_INITIALIZE:	// INITIALIZE packet (server duplicate )
 			FLERROR_LOG( PROGRAM_NAME, _T( "duplicated initialize. WorldSN: %d" ), m_byWorldSN );
 			break;
 		default:

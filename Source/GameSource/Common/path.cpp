@@ -13,7 +13,7 @@ void SetResourcePath()
 	DWORD dwRet = ::GetCurrentDirectory( MAX_PATH, g_szResourcePath );
 	if( dwRet == 0 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "¿¡·¯ %08x" ), GetLastError() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error %08x" ), GetLastError() );
 	}
 	_tcscat( g_szResourcePath, "\\" );
 }

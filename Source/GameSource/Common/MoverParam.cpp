@@ -30,8 +30,8 @@ extern	CPartyMng	g_PartyMng;
 
 LPSKILL CMover::GetSkill( int /*nType*/, int nIdx )
 {
-	// nType == 0이면 직업 스킬
-	// nType == 1이면 라이선스 스킬 
+	// If nType == 0, job skill
+	// If nType == 1, license skill 
 	if( nIdx >= MAX_SKILL_JOB )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s nId = %d 범위를 벗어남" ), m_szName, nIdx );
@@ -66,7 +66,7 @@ BOOL CMover::CheckSkill( DWORD dwSkill )
 	
 	if( pSkillProp == NULL )
 		return FALSE;
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 
 	if( IsMaster() == FALSE && IsHero() == FALSE && IsLegendHero() == FALSE && GetLevel() < (int)( pSkillProp->dwReqDisLV ) )
 	{
@@ -115,7 +115,7 @@ bool	CMover::isLearnSkill( const int job_skill_array_index ) const
 }
 
 
-// 케릭터가 레벨업시 스킬중에 케릭터레벨땜시 활성화 안된것들 활성여부 체크하여 정보출력
+// When the character levels up, check whether skills that were inactive because of the character level are now active and output info
 #ifdef __CLIENT
 void CMover::PutLvUpSkillName_1( DWORD dwLevel )
 {
@@ -194,7 +194,7 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 		if( pSkillProp1 == NULL )
 			return FALSE;
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 
 		if( (int)( pSkillProp1->dwReqDisLV ) > pMover->GetLevel() && pMover->IsMaster() == FALSE && pMover->IsHero() == FALSE && pMover->IsLegendHero() == FALSE )
 		{
@@ -218,7 +218,7 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 		if( pSkillProp1 == NULL )
 			return FALSE;
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 		if( (int)( pSkillProp1->dwReqDisLV ) > pMover->GetLevel() && pMover->IsMaster() == FALSE && pMover->IsHero() == FALSE && pMover->IsLegendHero() == FALSE )
 		{
 			return FALSE;
@@ -228,7 +228,7 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 			return FALSE;		
 	}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 	if( (int)( pSkillProp->dwReqDisLV ) > pMover->GetLevel() && pMover->IsMaster() == FALSE && pMover->IsHero() == FALSE && pMover->IsLegendHero() == FALSE )
 	{
 		return FALSE;
@@ -238,15 +238,15 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 }
 
 
-// 스킬 레벨업시 케릭터 레벨땜시 안나왔던 스킬들 검색하여 정보 출력
+// When a skill levels up, search for skills that had not appeared because of the character level and output info
 #ifdef __CLIENT
 void CMover::PutLvUpSkillName_2( DWORD dwSkill )
 {
 	LPSKILL pSkill = GetSkill( dwSkill );
 	SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
 	
-	//현재 활성화 되어있는냐?
-	//나를 갖고있는 스킬을 검사하여 조건에 맞으면 그스킬을 활성화 한다.
+	//Is it currently active?
+	//Check the skills that have me as a prerequisite and activate that skill if the condition is met.
 	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
 	{
 		if( m_aJobSkill[i].dwSkill == NULL_ID ) 
@@ -274,37 +274,37 @@ void CMover::PutLvUpSkillName_2( DWORD /*dwSkill*/ )
 #endif // CLIENT
 
 #ifdef __WORLDSERVER
-/// 거래, 죽음, 개인상점중, 전투중 FALSE
+/// Trade, death, in personal shop, in combat: FALSE
 int CMover::GetSummonState()
 {
-	// 거래
+	// Trade
 	if( m_vtInfo.GetOther() != NULL )
 		return 1;
-	  // 창고
+	  // Storage
 	if( m_bBank )
 		return 1;
-	  // 길드창고
+	  // Guild storage
 	if( m_bGuildBank )
 		return 1;
 
-	// 죽음
+	// Death
 	if( IsDie() )
 		return 2;
 
-	// 개인상점중
+	// In personal shop
 	if( m_vtInfo.VendorIsVendor() || m_vtInfo.IsVendorOpen() )
 		return 3;
 
-	// 전투중
+	// In combat
 	if( IsAttackMode() )
 		return 4;
 	
-	// 비행중
+	// Flying
 	if( ( IsFly() ) )
 		return 5;
 
 
-//sun: 8, // 8차 듀얼 061226 ma
+//sun: 8, // 8th duel 061226 ma
 	if( m_nDuel )
 		return 6;
 
@@ -345,7 +345,7 @@ BOOL CMover::IsPro()
 	return prj.m_aJob[ m_nJob ].dwJobType == JTYPE_PRO;
 }
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 BYTE	CMover::GetLegendChar()
 {
 	if(IsMaster())
@@ -400,8 +400,8 @@ BOOL CMover::IsInteriorityJob( int nJob )
 			return TRUE;
 		}
 	}
-//sun: 10차 전승시스템	Neuz, World, Trans
-	if( IsMaster()  )	// 레벨이 안되면 못참.				
+//sun: 10th succession system	Neuz, World, Trans
+	if( IsMaster()  )	// Cannot equip if the level is too low.				
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -414,7 +414,7 @@ BOOL CMover::IsInteriorityJob( int nJob )
 				return TRUE;
 		}
 	}
-	if( IsHero()  )	// 레벨이 안되면 못참.				
+	if( IsHero()  )	// Cannot equip if the level is too low.				
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -426,14 +426,14 @@ BOOL CMover::IsInteriorityJob( int nJob )
 			if( nJob + 18 == m_nJob )
 				return TRUE;
 		}
-		else if( nJob < MAX_MASTER )	// Hero는 마스터 무기를 장착할 수 있다.
+		else if( nJob < MAX_MASTER )	// Hero can equip Master weapons.
 		{
 			if( nJob + 8 == m_nJob )
 				return TRUE;
 		}
 	}
 
-	if( IsLegendHero() == TRUE )	// 레벨이 안되면 못참.				
+	if( IsLegendHero() == TRUE )	// Cannot equip if the level is too low.				
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -449,14 +449,14 @@ BOOL CMover::IsInteriorityJob( int nJob )
 				return TRUE;
 			}
 		}
-		else if( nJob < MAX_MASTER )	// NewHero는 마스터 무기를 장착할 수 있다.
+		else if( nJob < MAX_MASTER )	// NewHero can equip Master weapons.
 		{
 			if( nJob + 16 == m_nJob )
 			{
 				return TRUE;
 			}
 		}
-		else if( nJob < MAX_HERO )	// NewHero는 히어로 무기를 장착할 수 있다.
+		else if( nJob < MAX_HERO )	// NewHero can equip Hero weapons.
 		{
 			if( nJob + 8 == m_nJob )
 			{
@@ -468,15 +468,15 @@ BOOL CMover::IsInteriorityJob( int nJob )
 	return FALSE;
 }
 
-// 스킬수 3(기본)14(익스퍼트)7(프로페셔널)
-// 직업 10, 익스퍼트 40. 프로 30
+// Skill count 3 (basic) 14 (expert) 7 (professional)
+// Job 10, Expert 40. Pro 30
 BOOL  CMover::SetExpert( int nJob )
 {
 	if( m_nJob == nJob )
 		return FALSE;
 	m_nJob = nJob;
 
-	int nNum = 3; // 3은 기본 스킬의 갯수다. 3 이상부터 익스퍼트 스킬이 추가된다는 의미 
+	int nNum = 3; // 3 is the number of basic skills. Expert skills are added from 3 and up 
 	LPSKILL lpSkill;
 	SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 	int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
@@ -509,13 +509,13 @@ int   CMover::GetRemainGP()
 	return m_Stat.GetRemainStatPoint();
 }
 
-// 명중률 하락 상태는 이큅이벤트와 상관없이 올수 있기때문에 GetParm()을 여기서 최종 계산해야한다.
+// The hit rate decrease state can occur regardless of equip events, so GetParm() must be finally calculated here.
 int	CMover::GetAdjHitRate( void )
 {
 	return GetParam( DST_ADJ_HITRATE, m_nAdjHitRate );
 }
 
-// 회피율 
+// Evasion rate 
 int CMover::GetParrying()
 {
 	if( IsPlayer() )
@@ -539,7 +539,7 @@ void CMover::UpdateParam()
 		m_nAdjParry = 0;
 	}
 }
-// 아이템의 성능을 얻는다. 
+// Get the item performance. 
 int CMover::GetItemAbility( int nItem )
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItem );
@@ -549,14 +549,14 @@ int CMover::GetItemAbility( int nItem )
 		return nAbilityMin;
 	return nAbilityMin + ( xRand() % (nAbilityMax - nAbilityMin ) );
 }
-// 아이템의 최소 성능을 얻는다.
+// Get the item minimum performance.
 int CMover::GetItemAbilityMin( int nItem )
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItem );
 	int nAbilityMin = GetParam( DST_ABILITY_MIN, pItemProp->dwAbilityMin );
 	return nAbilityMin;
 }
-// 아이템의 최대 성능을 얻는다.
+// Get the item maximum performance.
 int CMover::GetItemAbilityMax( int nItem )
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItem );
@@ -564,12 +564,12 @@ int CMover::GetItemAbilityMax( int nItem )
 	return nAbilityMax;
 }
 
-// 히트포인트 증감
+// HP change
 void CMover::IncHitPoint(int nVal) 
 { 
 	SetPointParam( DST_HP, m_nHitPoint + nVal );
 }
-// 마나포인트 증감
+// MP change
 void CMover::IncManaPoint(int nVal) 
 { 
 #ifdef __WORLDSERVER 			
@@ -588,9 +588,9 @@ void CMover::IncFatiguePoint(int nVal)
 	SetPointParam( DST_FP, m_nFatiguePoint + nVal );
 }
 
-// 듀얼후의 결과 처리.
-// this가 승자가 된다.
-// pLose는 패배자.
+// Handle the result after the duel.
+// this becomes the winner.
+// pLose is the loser.
 
 #ifdef __WORLDSERVER
 
@@ -600,37 +600,37 @@ void CMover::ChangeFame( CMover *pLose )
 	float fVal = 0;
 	int nGap = 0;
 
-	nGap = pLose->GetLevel() - GetLevel();		// 패자와 승자의 레벨차이
+	nGap = pLose->GetLevel() - GetLevel();		// Level difference between loser and winner
 
-	if( nGap >= 80 )	    { nVal = 100; fVal = 15.0f; }	// 패자가 레벨이 훨 높았다.
+	if( nGap >= 80 )	    { nVal = 100; fVal = 15.0f; }	// The loser was much higher level.
 	else if( nGap >= 30 )	{ nVal = 50;  fVal = 10.0f; }
 	else if( nGap >= 20 )	{ nVal = 30;  fVal = 8.0f;  }
 	else if( nGap >= 10 )	{ nVal = 10;  fVal = 6.0f;  }
-	else if( nGap <= -80 )	{ nVal = 1;   fVal = 1.0f;  }	// 패자가 레벨이 훨 낮았다.
+	else if( nGap <= -80 )	{ nVal = 1;   fVal = 1.0f;  }	// The loser was much lower level.
 	else if( nGap <= -30 )	{ nVal = 2;   fVal = 2.0f;  }
 	else if( nGap <= -20 )	{ nVal = 3;   fVal = 3.0f;  }
 	else if( nGap <= -10 )	{ nVal = 4;   fVal = 4.0f;  }
 	else                    { nVal = 5;   fVal = 5.0f;  }	// 9 ~ -9
 
 
-	if( nVal )		// 승자에게 명성치 줌
+	if( nVal )		// Give fame to the winner
 	{	
-		if( this->IsFly() && pLose->IsFly() )	// 공중 듀얼의 경우에는 패배시 상실하는 명성 포인트는 동일하지만, 승리 시 획득하는 명성포인트는 지상 전투에 2배로 한다
+		if( this->IsFly() && pLose->IsFly() )	// For aerial duels, the fame points lost on defeat are the same, but the fame points gained on victory are doubled compared to ground combat
 			nVal *= 2;
 			
 		m_nFame += nVal;	
 		g_xWSUserManager->AddSetFame( this, m_nFame );
-		((FLWSUser*)this)->AddDefinedText( TID_GAME_GETFAMEPOINT, "%d", nVal );	// xxx 명성 포인트를 얻었다
-//sun: 13, 달인
+		((FLWSUser*)this)->AddDefinedText( TID_GAME_GETFAMEPOINT, "%d", nVal );	// Gained xxx fame points
+//sun: 13, master
 		((FLWSUser*)this)->CheckHonorStat();
 		((FLWSUser*)this)->AddHonorListAck();
 		g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
 	}
 	
-	if( fVal )	// 패자의 명성치(퍼센트)를 깎음.
+	if( fVal )	// Reduce the loser fame (percent).
 	{
 		int		nDecVal;
-		fVal = fVal / 100.0f;	// 비율로 환산.
+		fVal = fVal / 100.0f;	// Convert to a ratio.
 		nDecVal = (int)(pLose->m_nFame * fVal);
 		if( nDecVal <= 0 )	nDecVal = 1;
 		pLose->m_nFame -= nDecVal;
@@ -638,9 +638,9 @@ void CMover::ChangeFame( CMover *pLose )
 			pLose->m_nFame = 0;
 
 		g_xWSUserManager->AddSetFame( pLose, pLose->m_nFame );
-		((FLWSUser*)pLose)->AddDefinedText( TID_GAME_DECFAMEPOINT, "%d", nDecVal );	// xxx 명성 포인트가 감소.
+		((FLWSUser*)pLose)->AddDefinedText( TID_GAME_DECFAMEPOINT, "%d", nDecVal );	// xxx fame points decreased.
 		g_dpDBClient.SendLogPkPvp( this, pLose, nVal, 'D' );
-//sun: 13, 달인
+//sun: 13, master
 		((FLWSUser*)pLose)->CheckHonorStat();
 		((FLWSUser*)pLose)->AddHonorListAck();
 		g_xWSUserManager->AddHonorTitleChange( pLose, pLose->m_nHonor);
@@ -657,30 +657,30 @@ int	CMover::DuelResult( CMover *pLose )
 			return 0;
 	}
 
-	// 승자는 레벨차에따라 경험치 상승
-	// 패자는 레벨차에따라 경험치% 하락
-	if( pLose->m_nDuel == 1 )	// 개인 PvP
+	// Winner gains exp depending on level difference
+	// Loser loses exp% depending on level difference
+	if( pLose->m_nDuel == 1 )	// Personal PvP
 	{
 		ChangeFame( pLose );
 		
-		pLose->m_nDead = PROCESS_COUNT * 2;		// 종료 후 2초간은 무적
+		pLose->m_nDead = PROCESS_COUNT * 2;		// Invincible for 2 seconds after ending
 		pLose->RemoveAttackerBuffs( pLose->m_idDuelOther );
-		m_nDead = PROCESS_COUNT * 2;		// 종료 후 2초간은 무적
+		m_nDead = PROCESS_COUNT * 2;		// Invincible for 2 seconds after ending
 		RemoveAttackerBuffs( m_idDuelOther );
 	}
 	else
-	// 극단 듀얼.
-	if( pLose->m_nDuel == 2 )		// 극단 듀얼중일땐 극단장끼리의 레벨을 비교.
+	// Party duel.
+	if( pLose->m_nDuel == 2 )		// During a party duel, compare the levels of the party leaders.
 	{
 		int nVal = 0;
 		float fVal = 0;
 		int nGap = 0;
 
 		CParty *pLoseParty = g_PartyMng.GetParty( pLose->m_idparty );
-		if( pLoseParty == NULL || pLoseParty->IsLeader( pLose->m_idPlayer ) == FALSE )		// 파티가 없거나 죽은넘이 대장이 아니면 걍 리턴.
+		if( pLoseParty == NULL || pLoseParty->IsLeader( pLose->m_idPlayer ) == FALSE )		// Just return if there is no party or the one who died is not the leader.
 			return 0;
 		
-		CParty *pParty = g_PartyMng.GetParty( m_idparty );		// 이긴측 파티.
+		CParty *pParty = g_PartyMng.GetParty( m_idparty );		// Winning side party.
 		if( pParty == NULL )
 			return 0;
 
@@ -690,11 +690,11 @@ int	CMover::DuelResult( CMover *pLose )
 		else
 			nGap	= pLose->GetLevel() - GetLevel();
 		
-		if( nGap >= 80 )	{ nVal = 100; fVal = 15.0f; }		// 패자가 레벨이 훨 높았다.
+		if( nGap >= 80 )	{ nVal = 100; fVal = 15.0f; }		// The loser was much higher level.
 		else if( nGap >= 50 )	{ nVal = 50; fVal = 10.0f; }
 		else if( nGap >= 20 )	{ nVal = 30; fVal = 8.0f; }
 		else if( nGap >= 10 )	{ nVal = 10; fVal = 6.0f; }
-		else if( nGap <= -80 )	{ nVal = 1; fVal = 1.0f; }		// 패자가 레벨이 훨 낮았다.
+		else if( nGap <= -80 )	{ nVal = 1; fVal = 1.0f; }		// The loser was much lower level.
 		else if( nGap <= -50 )	{ nVal = 2; fVal = 2.0f; }
 		else if( nGap <= -20 )	{ nVal = 3; fVal = 3.0f; }
 		else if( nGap <= -10 )	{ nVal = 4; fVal = 4.0f; }
@@ -703,15 +703,15 @@ int	CMover::DuelResult( CMover *pLose )
 		g_DPCoreClient.SendSetPartyDuel( pParty->m_uPartyId, pLoseParty->m_uPartyId, FALSE );
 
 		pLose->SetDecreaseExperienceRevival( false );
-		pLoseParty->DoDuelResult( pParty, 0, nVal, fVal );		// 파티원들에게 패배사실을 알리고 듀얼 중지시킴.
-		pParty->DoDuelResult( pLoseParty, 1, nVal, fVal );		// 파티원들에게 승리를 알림.
+		pLoseParty->DoDuelResult( pParty, 0, nVal, fVal );		// Notify party members of the defeat and stop the duel.
+		pParty->DoDuelResult( pLoseParty, 1, nVal, fVal );		// Notify party members of the victory.
 	}
 #endif	// __WORLDSERVER
 
 	return 1;
 }
 
-// 히트포인트를 셋하기
+// Set HP
 void CMover::SetHitPoint(int nVal) 
 {
 	m_nHitPoint = nVal;
@@ -720,7 +720,7 @@ void CMover::SetHitPoint(int nVal)
 	if( m_nHitPoint > GetMaxHitPoint() )
 		m_nHitPoint = GetMaxHitPoint(); 
 }
-// 마나 포인트를 셋하기 
+// Set MP 
 void CMover::SetManaPoint(int nVal) 
 {
 	m_nManaPoint = nVal;
@@ -729,7 +729,7 @@ void CMover::SetManaPoint(int nVal)
 	if( m_nManaPoint > GetMaxManaPoint() )
 		m_nManaPoint = GetMaxManaPoint(); 
 }
-// 피지칼 포인트를 셋하기 
+// Set FP 
 void CMover::SetFatiguePoint(int nVal) 
 {
 	m_nFatiguePoint = nVal;
@@ -751,7 +751,7 @@ int CMover::GetPointParam(int nDestParameter )
 	return( 0 );
 }
 
-void CMover::SetPointParam( int nDstParameter, int nValue, BOOL bTrans )	// bTrans가 TRUE이면 강제전송
+void CMover::SetPointParam( int nDstParameter, int nValue, BOOL bTrans )	// Force transmission if bTrans is TRUE
 {
 #ifdef __WORLDSERVER
 	int nMax = nValue;
@@ -799,7 +799,7 @@ void CMover::SetPointParam( int nDstParameter, int nValue, BOOL bTrans )	// bTra
 			break;
 		case DST_GOLD:
 			//m_dwGold	= (DWORD)nValue;
-//#ifdef __PERIN_BUY_BUG	// chipi_091219 추가
+//#ifdef __PERIN_BUY_BUG	// chipi_091219 added
 //#ifdef __WORLDSERVER
 #if defined( __PERIN_BUY_BUG ) && defined( __WORLDSERVER )
 			FLERROR_LOG( PROGRAM_NAME, _T( "SetPointParam( DST_GOLD ) - [User:%s(%07d)], [Value:%d]" ), static_cast<FLWSUser*>(this)->GetName(), static_cast<FLWSUser*>(this)->m_idPlayer, nValue );
@@ -825,7 +825,7 @@ void CMover::SetPointParam( int nDstParameter, int nValue, BOOL bTrans )	// bTra
 
 BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BOOL bMonster )
 {
-	//	mulcom	BEGIN100315	베트남 시간 제한
+	//	mulcom	BEGIN100315	Vietnam time limit
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
 		if( IsPlayer() && m_nAccountPlayTime != -1 )
@@ -840,9 +840,9 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			}
 		}
 	}
-	//	mulcom	END100315	베트남 시간 제한
+	//	mulcom	END100315	Vietnam time limit
 
-	if( nExp <= 0 )		// nExp가 마이너스이거나 0이면 처리할필요 없음.
+	if( nExp <= 0 )		// No need to process if nExp is negative or 0.
 		return FALSE;
 
 	if( m_nHitPoint <= 0 )
@@ -863,7 +863,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 #endif // __WORLDSERVER
 	}
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th angel summon Neuz, World, Trans
 	if( bFirstCall && HasBuffByIk3( IK3_ANGEL_BUFF ) )
 	{
 		int nAngel = 100;
@@ -873,11 +873,11 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( wId );
 			if( pItemProp )
-				nAngel = (int)( (float)pItemProp->nAdjParamVal[0] );	// TODO : 효과 적용 수치로 빼자
+				nAngel = (int)( (float)pItemProp->nAdjParamVal[0] );	// TODO : factor out into the effect application value
 		}
 		if( nAngel <= 0 || 100 < nAngel  )
 			nAngel = 100;
-		// 康: 전직 전 엔젤 버프 활성화 후 전직하는 경우, 필요 수치가 너무 크다.
+		// Kang: if changing jobs after activating the angel buff before the job change, the required value is too large.
 		EXPINTEGER nMaxAngelExp = prj.m_aExpCharacter[m_nAngelLevel].nExp1 / 100 * nAngel;
 		if( m_nAngelExp < nMaxAngelExp )
 		{
@@ -895,7 +895,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
  			m_nAngelExp += nExp;
 			//////////////////////////////////////////////////////////////////////////
 #ifdef __WORLDSERVER
-			// 엔젤 관련 로그
+			// Angel-related log
 			int nAngelExpPercent = (int)( m_nAngelExp * 100 / nMaxAngelExp );
 			int nNextAngelExpLog = (int)(((FLWSUser*)this)->m_nAngelExpLog / 20 + 1) * 20;
 			
@@ -961,7 +961,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			return FALSE;
 		}		
 	}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 	else if( IsMaster() == TRUE )
 	{
 		if( m_nLevel > MAX_GENERAL_LEVEL )
@@ -1002,7 +1002,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 //	int nLevelbuf = m_nLevel;
 	int nNextLevel = m_nLevel + 1;
 
-	m_nExp1 += nExp;									// pxp와 관계없이 exp가 증가. 만쉐이!
+	m_nExp1 += nExp;									// exp increases regardless of pxp. Hooray!
 
 // #ifdef __WORLDSERVER
 // 	const bool bChaoPlayer	= ( IsChaotic() == TRUE && static_cast<FLWSUser*>( this )->HasBuffByIk3( IK3_PKPENALTYSCROLL_C ) == FALSE ) ?
@@ -1018,7 +1018,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 		{
 			m_dwPKExp	= (DWORD)( m_dwPKExp + nExp );
 			DWORD dwPropensity = GetPKPropensity(); // undorflow
-			int nLevelPKExp = prj.GetLevelExp( GetLevel() ); // Level별 감소 경험치
+			int nLevelPKExp = prj.GetLevelExp( GetLevel() ); // Exp decrease per level
 			if( nLevelPKExp != 0 )
 			{
 				int nSubExp = m_dwPKExp / nLevelPKExp;
@@ -1038,9 +1038,9 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 
 	}
 
-	if( m_nExp1 >= prj.m_aExpCharacter[nNextLevel].nExp1 )	// 레벨업
+	if( m_nExp1 >= prj.m_aExpCharacter[nNextLevel].nExp1 )	// Level up
 	{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 		if( IsLegendHero() == TRUE && ( nNextLevel > MAX_3RD_LEGEND_LEVEL ) )
 		{
 			m_nLevel = MAX_3RD_LEGEND_LEVEL;
@@ -1070,7 +1070,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 		{
 			m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + prj.m_aExpCharacter[ nNextLevel ].dwLPPoint );
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 			if( IsMaster() == TRUE || IsHero() == TRUE || IsLegendHero() == TRUE )
 			{
 				m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + 1 );
@@ -1106,7 +1106,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 				nExptmp  = 0;
 				return FALSE;
 			}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 			else if( IsMaster() && m_nLevel > MAX_GENERAL_LEVEL )
 			{
 				m_nLevel = MAX_GENERAL_LEVEL;
@@ -1146,7 +1146,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 				if( m_nDeathLevel >= m_nLevel )
 				{
 					m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() - prj.m_aExpCharacter[ nNextLevel ].dwLPPoint );
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 
 					if( IsMaster() == TRUE || IsHero() == TRUE || IsLegendHero() == TRUE )
 					{
@@ -1176,7 +1176,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 						nGetPoint = ( ( GetLevel() - 1 ) / SKILLPOINT_DIVIDE ) + SKILLPOINT_BASE;
 					}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 					if( IsMaster() || IsHero() )
 						SetMasterSkillPointUp();
 					else
@@ -1204,7 +1204,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			{
 				m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() - prj.m_aExpCharacter[ nNextLevel ].dwLPPoint );
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 				if( IsMaster() == TRUE || IsHero() == TRUE || IsLegendHero() == TRUE )
 				{
 					m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() - 1 );
@@ -1213,7 +1213,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 				nExptmp	= m_nExp1	= 0;
 			}
 
-			// 레벨 20이 되는순간 비행레벨은 1이된다.
+			// The moment level 20 is reached, the flight level becomes 1.
 			if( m_nLevel == 20 )
 				SetFlightLv( 1 );
 			
@@ -1233,29 +1233,29 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 	return FALSE;
 }
 
-// 경험치를 nExp만큼 깎는다.  렙다운도 된다.
-// bExp2Clear : pxp를 0으로 할건지 말건지.
-// bLvDown : 레벨다운을 할건지 말건지.
+// Reduce exp by nExp.  Level down is also possible.
+// bExp2Clear : whether to set pxp to 0 or not.
+// bLvDown : whether to level down or not.
 // BOOL CMover::DecExperience( EXPINTEGER nExp, BOOL /*bExp2Clear*/, BOOL bLvDown )
 // {
-// 	if( nExp < 0 )	// 값은 항상 양수로만 줘야 한다.
+// 	if( nExp < 0 )	// The value must always be positive.
 // 		return FALSE;
 // 	
 // 	int nPrevLevel	= m_nLevel - 1;
-// 	if( nPrevLevel < 1 )	// 레벨 1이하로는 더이상 내려가지 않음.
+// 	if( nPrevLevel < 1 )	// Does not go below level 1.
 // 		return FALSE;
 // 
-// 	m_nExp1		-= nExp;	// nExp만큼 경험치를 깎음. Exp2는 0%로.
+// 	m_nExp1		-= nExp;	// Reduce exp by nExp. Exp2 to 0%.
 // 
 // 	if( m_nExp1 < 0 )
 // 	{
-// 		if( bLvDown )	// 렙다운이 되는 상황.
+// 		if( bLvDown )	// Situation where level down occurs.
 // 		{
 // //sun: 8,  
 // 			--m_nLevel;
 // 			m_nExp1 = (EXPINTEGER)(prj.m_aExpCharacter[m_nLevel+1].nExp1 + m_nExp1 );
 // 
-// 			return TRUE;	// 렙다운 됐으면 TRUE리턴
+// 			return TRUE;	// Return TRUE if leveled down
 // 		}
 // 		else
 // 		{
@@ -1268,51 +1268,51 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 // 	return FALSE;
 // }
 
-// 현재 레벨의 최대경험치의 %로 경험치 하락
+// Exp decreases by a % of the current level max exp
 // ex) fPercent = 0.2f;		// 20%
 // BOOL CMover::DecExperiencePercent( float fPercent, BOOL bExp2Clear, BOOL bLvDown )
 // {
-// 	EXPINTEGER	nExpOld		= m_nExp1;		// 깎이기전 exp
-// 	EXPINTEGER	nMaxExp		= prj.m_aExpCharacter[m_nLevel+1].nExp1;	// 깎이기전 경험치치 맥스량.
-// 	int	nOldLv	= m_nLevel;		// 깎이기전 레벨.
+// 	EXPINTEGER	nExpOld		= m_nExp1;		// exp before reduction
+// 	EXPINTEGER	nMaxExp		= prj.m_aExpCharacter[m_nLevel+1].nExp1;	// max exp before reduction.
+// 	int	nOldLv	= m_nLevel;		// level before reduction.
 // 
 // 	if( fPercent == 0.0f )	
-// 		return FALSE;	// 0%를 깎는 상황이면 계산할 필요 없다.
+// 		return FALSE;	// No need to calculate if reducing 0%.
 // 
-// 	EXPINTEGER	nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[m_nLevel+1].nExp1 * fPercent );	// 현재레벨의 최대경험치 * 퍼센트
+// 	EXPINTEGER	nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[m_nLevel+1].nExp1 * fPercent );	// max exp of current level * percent
 // 	bLvDown		= DecExperience( nDecExp, bExp2Clear, bLvDown );
 // 
-// 	if( bLvDown )	// 실제로 레벨이 다운되었을때.
+// 	if( bLvDown )	// When the level actually went down.
 // 	{
-// 		if( m_nLevel - nOldLv < -1 )	// 레벨이 두단계 이상 다운되는 일은 없어야 한다.
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s 레벨다운 이상. %d -> %d  %I64d(%f)" )
+// 		if( m_nLevel - nOldLv < -1 )	// The level must never go down two or more steps.
+// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s abnormal level down. %d -> %d  %I64d(%f)" )
 // 			, m_szName, nOldLv, m_nLevel, nDecExp, fPercent );
 // 
-// 		EXPINTEGER	nDecExp2	= ( prj.m_aExpCharacter[m_nLevel+1].nExp1 - m_nExp1 ) + nExpOld;	// 실제 깎인 포인트.
-// 		if( nDecExp2 > nDecExp )	// 실제 깎인양이 원래 깎으려고 했던 양보다 많으면 경고.
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) 경험치가 이상하게 깎임. %I64d %I64d(%f) %I64d %I64d" )
+// 		EXPINTEGER	nDecExp2	= ( prj.m_aExpCharacter[m_nLevel+1].nExp1 - m_nExp1 ) + nExpOld;	// Points actually reduced.
+// 		if( nDecExp2 > nDecExp )	// Warn if the amount actually reduced is more than originally intended.
+// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d %I64d" )
 // 			, m_szName, GetLevel(), nMaxExp, nDecExp, fPercent, nExpOld, m_nExp1 );
 // 	}
 // 	else
 // 	{
-// 		EXPFLOAT fOldPercent = static_cast<EXPFLOAT>( nExpOld ) / static_cast<EXPFLOAT>( nMaxExp );		// 깎이기전 퍼센트량.
-// 		EXPFLOAT fCurPercent = static_cast<EXPFLOAT>( m_nExp1 ) / static_cast<EXPFLOAT>( nMaxExp );		// 깍은후 퍼센트량.
+// 		EXPFLOAT fOldPercent = static_cast<EXPFLOAT>( nExpOld ) / static_cast<EXPFLOAT>( nMaxExp );		// percent before reduction.
+// 		EXPFLOAT fCurPercent = static_cast<EXPFLOAT>( m_nExp1 ) / static_cast<EXPFLOAT>( nMaxExp );		// percent after reduction.
 // 
 // 		if( fOldPercent - fCurPercent > 0.060f )
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) 경험치가 이상하게 깎임. %I64d %I64d(%f) %I64d(%f) %I64d(%f)" )
+// 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d(%f) %I64d(%f)" )
 // 			, m_szName, GetLevel(), nMaxExp, nDecExp, fPercent, nExpOld, fOldPercent, m_nExp1, fCurPercent );
 // 	}
 // 
 // 	return bLvDown;
 // }
 
-// 비행 경험치 획득
+// Gain flight exp
 BOOL CMover::AddFxp( int nFxp )
 {
-	if( nFxp <= 0 )		// nExp가 마이너스이거나 0이면 처리할필요 없음.
+	if( nFxp <= 0 )		// No need to process if nExp is negative or 0.
 		return FALSE;
 
-	if( m_nHitPoint <= 0 )		// 죽고나선 경험치 획득 못함.
+	if( m_nHitPoint <= 0 )		// Cannot gain exp after dying.
 		return FALSE;
 
 	if( GetFlightLv() == 0 )
@@ -1320,21 +1320,21 @@ BOOL CMover::AddFxp( int nFxp )
 
 	int nNextLevel = GetFlightLv() + 1;
 
-	m_nFxp += nFxp;		// 일단 경험치를 더하고.
-	if( (DWORD)( m_nFxp ) >= prj.m_aFxpCharacter[nNextLevel].dwFxp ) // 레벨업이 되었는지 확인.
+	m_nFxp += nFxp;		// First add the exp.
+	if( (DWORD)( m_nFxp ) >= prj.m_aFxpCharacter[nNextLevel].dwFxp ) // Check whether leveled up.
 	{
 		int		FxpBuf;
-		FxpBuf = m_nFxp - prj.m_aFxpCharacter[ nNextLevel ].dwFxp;		// 레벨업하고도 얼마나 더 오버됐는지?
+		FxpBuf = m_nFxp - prj.m_aFxpCharacter[ nNextLevel ].dwFxp;		// How much is left over after leveling up?
 		m_nFxp = 0;
-		SetFlightLv( nNextLevel );	// 레벨 증가.
+		SetFlightLv( nNextLevel );	// Level increase.
 		
 #ifdef __CLIENT
-		// 레벨업시 이펙트
+		// Effect on level up
 		CreateSfx(g_Neuz.m_pd3dDevice,XI_INDEX( 42, XI_GEN_LEVEL_UP01 ),GetPos(),GetId());
 		PlayMusic( BGM_IN_LEVELUP );
 #endif	// __CLIENT
 	
-		// 오바된 경험치는 한번더 돌려서 더해줌.
+		// Run the overflow exp through once more and add it.
 		if( FxpBuf > 0)
 		{
 			AddFxp( FxpBuf );
@@ -1364,7 +1364,7 @@ BOOL CMover::AddChangeJob( int nJob )
 		}
 	}
 
-	if( MAX_JOBBASE <= nJob && nJob < MAX_EXPERT ) // 1차 전직 까지~~ ^^;;;;
+	if( MAX_JOBBASE <= nJob && nJob < MAX_EXPERT ) // Up to 1st job change~~ ^^;;;;
 	{
 		m_nJob = nJob;
 		
@@ -1378,7 +1378,7 @@ BOOL CMover::AddChangeJob( int nJob )
 		}
 		bResult = TRUE;
 	}
-	if( MAX_EXPERT <= nJob && nJob < MAX_PROFESSIONAL ) // 2차 전직 까지~~ ^^;;;;
+	if( MAX_EXPERT <= nJob && nJob < MAX_PROFESSIONAL ) // Up to 2nd job change~~ ^^;;;;
 	{
 		m_nJob = nJob;
 		
@@ -1392,8 +1392,8 @@ BOOL CMover::AddChangeJob( int nJob )
 		}
 		bResult = TRUE;
 	}
-//sun: 10차 전승시스템	Neuz, World, Trans
-	if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER ) // 전승 까지~~ ^^;;;;
+//sun: 10th succession system	Neuz, World, Trans
+	if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER ) // Up to succession~~ ^^;;;;
 	{
 		m_nJob = nJob;
 		
@@ -1404,12 +1404,12 @@ BOOL CMover::AddChangeJob( int nJob )
 			SkillProp* pSkillProp = apSkillProp[ i ];
 			lpSkill = &m_aJobSkill[ i + MAX_JOB_SKILL + MAX_EXPERT_SKILL + MAX_PRO_SKILL];
 			lpSkill->dwSkill = pSkillProp->dwID;
-			lpSkill->dwLevel = 1;	//master스킬은 1부터 준다.
+			lpSkill->dwLevel = 1;	//master skills are given starting from 1.
 		}
 		bResult = TRUE;
 	}
 	
-	if( MAX_MASTER <= nJob && nJob < MAX_HERO ) // 영웅 까지~~ ^^;;;;
+	if( MAX_MASTER <= nJob && nJob < MAX_HERO ) // Up to hero~~ ^^;;;;
 	{
 		m_nJob = nJob;
 		
@@ -1440,7 +1440,7 @@ BOOL CMover::AddChangeJob( int nJob )
 
 
 #ifdef __WORLDSERVER
-//sun: 13, 달인
+//sun: 13, master
 	((FLWSUser*)this)->CheckHonorStat();
 	((FLWSUser*)this)->AddHonorListAck();
 	g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
@@ -1458,7 +1458,7 @@ BOOL CMover::SetFxp( int nFxp, int nFlightLv )
 {
 	m_nFxp = nFxp;
 
-	// 레벨이 올랐으면.
+	// If the level went up.
 	if( nFlightLv > GetFlightLv() )
 	{
 		SetFlightLv( nFlightLv );
@@ -1483,8 +1483,8 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 	if( nLevel > m_nLevel )
 	{
 #ifdef __CLIENT
- 		// 15렙 되면 더이상 초보자가 아니므로 자동으로 초보자도움말 끄자.
-		if( nLevel == 15 )		// 1차전직레벨 15에 대한 define 있으면 그걸로 바꿔주. -xuzhu-
+ 		// At level 15 one is no longer a beginner, so turn off the beginner help automatically.
+		if( nLevel == 15 )		// If there is a define for 1st job change level 15, replace it with that. -xuzhu-
 			g_Option.m_nInstantHelp = 0;
  		
 		PutLvUpSkillName_1(nLevel);
@@ -1545,12 +1545,12 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 			
 			if( pWndWorld ) 
 			{
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, character info window renewal
 				pWndWorld->GetAdvMgr()->AddAdvButton(APP_CHARACTER3);
 
 				switch(GetLevel())
 				{
-			//sun: 12, 튜토리얼 개선
+			//sun: 12, tutorial improvements
 				case 15:
 					pWndWorld->m_pWndGuideSystem->GuideStart(GUIDE_CHANGEJOB);
 					break;						
@@ -1567,7 +1567,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 
 		return TRUE;
 	}
-	else if( nLevel < m_nLevel )	// 레벨 다운이 되었을때.
+	else if( nLevel < m_nLevel )	// When leveled down.
 	{
 		m_nLevel	= nLevel;
 		if( nLevel < 20 )
@@ -1583,7 +1583,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 				switch(GetLevel())
 				{
 				case 2:
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, character info window renewal
 					pWndWorld->m_pWndGuideSystem->SendGuideMessage(APP_CHARACTER3);
 					break;
 				case 3:
@@ -1647,8 +1647,8 @@ int CMover::SumEquipDefenseAbility( LONG* pnMin, LONG* pnMax )
 			pItemElem = GetEquipItem( i ); //m_Inventory.GetAtId( m_adwEquipment[ i ] );
 			//if(pItem && !pItem->IsBreakableItem() && (pItem->m_nHit_Point == 1 || pItem->m_nHit_Point == 0))
 			//	continue; IK2_ARMOR
-			// IK_ARMOR를 이제 체크하지 않으므로 머리나 팔찌등에 디펜스값이 들어가지 않도록 주의한다.
-			// 무기의 어빌리티는 디펜스에 포함되지 않는다
+			// IK_ARMOR is no longer checked, so take care that no defense value is put on head or bracelet items, etc.
+			// Weapon ability is not included in defense
 			//if( pItemElem && pItemElem->GetProp()->dwItemKind2 < IK2_WEAPON_DIRECT && pItemElem->GetProp()->dwItemKind2 > IK2_WEAPON_GUN )  //&& ( pItemElem->m_nHit_Point > 1 || pItemElem->m_nHit_Point == -1) )
 			if( pItemElem )
 			{
@@ -1687,12 +1687,12 @@ int CMover::SumEquipDefenseAbility( LONG* pnMin, LONG* pnMax )
 				}
 			}
 		}
-		// 모든 합산이 끝났다면 각 요소에 수정치를 적용한다.
+		// Once all summing is finished, apply the modifier to each element.
 		nMin = GetParam( DST_ABILITY_MIN, nMin );
 		nMax = GetParam( DST_ABILITY_MAX, nMax );
 		if( pnMin ) *pnMin = nMin;
 		if( pnMax ) *pnMax = nMax;
-		return ( ( nMin + nMax ) / 2 ); // 리턴 값은 평균 값이다. 판정시에는 사용하지 않는다. 출력이나 기타 용도로 사용한다.
+		return ( ( nMin + nMax ) / 2 ); // The return value is the average. Not used for judgment. Used for display and other purposes.
 	}
 	else
 	{
@@ -1723,12 +1723,12 @@ void CMover::SumEquipAdjValue( int* pnAdjHitRate, int* pnAdjParray )
 	}
 }
 
-// 안보이는 상태
+// Invisible state
 BOOL CMover::SetDarkCover( BOOL bApply, DWORD tmMaxTime )
 {
 	if( bApply )
 	{
-		if( GetAdjParam( DST_IMMUNITY ) & CHS_INVISIBILITY )	// 투명화에 면역이라....그런것도 있나?
+		if( GetAdjParam( DST_IMMUNITY ) & CHS_INVISIBILITY )	// Immune to invisibility....is there such a thing?
 			return FALSE;	
 		SetDestParam( DST_CHRSTATE, CHS_INVISIBILITY, NULL_CHGPARAM );
 		m_wDarkCover =	(short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );
@@ -1736,7 +1736,7 @@ BOOL CMover::SetDarkCover( BOOL bApply, DWORD tmMaxTime )
 	{
 		if( GetAdjParam( DST_CHRSTATE) & CHS_INVISIBILITY )
 		{
-			ResetDestParam( DST_CHRSTATE, CHS_INVISIBILITY, TRUE );		// 암흑상태해제
+			ResetDestParam( DST_CHRSTATE, CHS_INVISIBILITY, TRUE );		// Release darkness state
 		}
 		m_wDarkCover = 0;
 	}
@@ -1744,24 +1744,24 @@ BOOL CMover::SetDarkCover( BOOL bApply, DWORD tmMaxTime )
 	return TRUE;
 }
 
-// 스턴상태로 만들기
+// Put into stun state
 BOOL CMover::SetStun( BOOL bApply, DWORD tmMaxTime )
 {
 	if( bApply )
 	{
 		if( GetAdjParam( DST_IMMUNITY ) & CHS_STUN ) 
-			return FALSE;		// 독에 면역상태다.
+			return FALSE;		// Immune to poison.
 
 		SetDestParam( DST_CHRSTATE, CHS_STUN, NULL_CHGPARAM, FALSE );
-		SendActMsg( OBJMSG_STUN );		// 스턴 상태 시작.
-		m_wStunCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );		// 얼마동안이나 스턴상태가 되느냐.
+		SendActMsg( OBJMSG_STUN );		// Start stun state.
+		m_wStunCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );		// How long the stun state lasts.
 	}
 	else
 	{
-		if( GetAdjParam( DST_CHRSTATE ) & CHS_STUN )	// 이거 검사안하면 매번 클라로 ResetDestParam을 날린다.
-			ResetDestParam( DST_CHRSTATE, CHS_STUN, FALSE);	// 스턴 상태 해제.
+		if( GetAdjParam( DST_CHRSTATE ) & CHS_STUN )	// Without this check, ResetDestParam is sent to the client every time.
+			ResetDestParam( DST_CHRSTATE, CHS_STUN, FALSE);	// Release stun state.
 		m_wStunCnt = 0;
-		m_dwFlag &= (~MVRF_NOACTION);				// 액션 금지 상태로 전환.
+		m_dwFlag &= (~MVRF_NOACTION);				// Switch to action-prohibited state.
 	}
 
 #ifdef __WORLDSERVER
@@ -1771,17 +1771,17 @@ BOOL CMover::SetStun( BOOL bApply, DWORD tmMaxTime )
 	return TRUE;
 }
 
-// this를 독에 걸리게 한다.
-// idAttacker : 공격자(컨트롤일수도 있슴)
-// tmMaxTime : 1/1000초 단위.
-// tmUnit : 몇초 마다 독데미지가 깎일꺼냐.
-// nDamage : 데미지량
+// Poison this.
+// idAttacker : attacker (may be a ctrl)
+// tmMaxTime : in 1/1000 seconds.
+// tmUnit : how many seconds between poison damage ticks.
+// nDamage : damage amount
 BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tmUnit, short wDamage )
 {
 	if( bApply )
 	{
 		if( GetAdjParam( DST_IMMUNITY ) & CHS_POISON ) 
-			return FALSE;		// 독에 면역상태다.
+			return FALSE;		// Immune to poison.
 		SetDestParam( DST_CHRSTATE, CHS_POISON, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s 독효과의 지속시간이 지정되지 않음" ), GetName() );
@@ -1797,7 +1797,7 @@ BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tm
 	} else
 	{
 		if( GetAdjParam( DST_CHRSTATE) & CHS_POISON )
-			ResetDestParam( DST_CHRSTATE, CHS_POISON, TRUE );	// 독상태 해제
+			ResetDestParam( DST_CHRSTATE, CHS_POISON, TRUE );	// Release poison state
 		m_wPoisonCnt = 0;
 		m_wPoisonDamage = 0;
 		m_tmPoisonUnit = 0;
@@ -1806,16 +1806,16 @@ BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tm
 	return TRUE;
 }
 
-// this를 암흑상태에 빠지게 한다
-// tmMaxTime : 암흑 지속시간(1/1000)
-// nAdjHitRate : 지속시간동안 수정될 명중률
-// bApply : 적용/해제
+// Put this into the darkness state
+// tmMaxTime : darkness duration (1/1000)
+// nAdjHitRate : hit rate adjusted during the duration
+// bApply : apply/release
 BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 {
 	if( bApply )
 	{
 		if( GetAdjParam( DST_IMMUNITY ) & CHS_DARK ) 
-			return FALSE;		// 암흑에 면역상태다.
+			return FALSE;		// Immune to darkness.
 		SetDestParam( DST_CHRSTATE, CHS_DARK, NULL_CHGPARAM );
 		SetDestParam( DST_ADJ_HITRATE, nAdjHitRate, NULL_CHGPARAM );
 		m_wDarkCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );
@@ -1826,8 +1826,8 @@ BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 	{
 		if( GetAdjParam( DST_CHRSTATE) & CHS_DARK )
 		{
-			ResetDestParam( DST_CHRSTATE, CHS_DARK, TRUE );		// 암흑상태해제
-			ResetDestParam( DST_ADJ_HITRATE, m_wDarkVal, TRUE );	// 암흑동안 수정됐던 명중률 해제
+			ResetDestParam( DST_CHRSTATE, CHS_DARK, TRUE );		// Release darkness state
+			ResetDestParam( DST_ADJ_HITRATE, m_wDarkVal, TRUE );	// Release the hit rate that was adjusted during darkness
 //			if( m_wDarkCnt >= 0 )
 //				FLERROR_LOG( PROGRAM_NAME, _T( "SetDark : %d" ), m_wDarkVal );
 		}
@@ -1837,15 +1837,15 @@ BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 	return TRUE;
 }
 
-// this를 출혈을 일으킨다. 독과 비슷.
-// tmMaxTime : 1/1000초 단위.
-// tmUnit : 몇초 마다 데미지가 깎일꺼냐.
-// nDamage : 데미지량
+// Cause bleeding on this. Similar to poison.
+// tmMaxTime : in 1/1000 seconds.
+// tmUnit : how many seconds between damage ticks.
+// nDamage : damage amount
 BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tmUnit, short wDamage )
 {
 	if( bApply )
 	{
-		if( GetAdjParam( DST_IMMUNITY ) & CHS_BLEEDING ) return FALSE;		// 출혈에 면역상태다.
+		if( GetAdjParam( DST_IMMUNITY ) & CHS_BLEEDING ) return FALSE;		// Immune to bleeding.
 		
 		SetDestParam( DST_CHRSTATE, CHS_BLEEDING, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
@@ -1862,7 +1862,7 @@ BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD 
 	} else
 	{
 		if( GetAdjParam( DST_CHRSTATE) & CHS_BLEEDING )
-			ResetDestParam( DST_CHRSTATE, CHS_BLEEDING, TRUE );	// 독상태 해제
+			ResetDestParam( DST_CHRSTATE, CHS_BLEEDING, TRUE );	// Release poison state
 		m_wBleedingCnt = 0;
 		m_wBleedingDamage = 0;
 		m_tmBleedingUnit = 0;
@@ -1870,13 +1870,13 @@ BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD 
 	return TRUE;
 }
 
-// dwState를 해제함
-// CHS_ALL을 하면 모든 디버프.
+// Release dwState
+// CHS_ALL removes all debuffs.
 void CMover::RemoveDebuff( DWORD dwState )
 {
-	// 스킬로 걸린건 이걸로 해제해야하고
+	// Those applied by skills must be released with this,
 	RemoveChrStateBuffs( dwState );
-	// 스킬이 아닌 아이템같은걸로 상태만 걸린건 이걸로 풀어야 한다.
+	// and states applied only by non-skill things like items must be released with this.
 	if( dwState & CHS_DARK )
 		SetDark( FALSE );
 	if( dwState & CHS_POISON )
@@ -1891,7 +1891,7 @@ void CMover::RemoveDebuff( DWORD dwState )
 	if( dwState & CHS_BLEEDING )
 		SetBleeding( FALSE );
 	
-	// TODO : 사용하지 않음
+	// TODO : not used
 // 	if( dwState & CHS_DEBUFFALL )
 // 	{
 // 		RemoveDstParamBuffs( DST_SPEED );
@@ -1900,11 +1900,11 @@ void CMover::RemoveDebuff( DWORD dwState )
 // 		RemoveDstParamBuffs( DST_CHR_CHANCEBLEEDING );
 // 	}
 
-	// 이거 안에서 Reset을 호출한다.
+	// Reset is called inside this.
 	SetDestParam( DST_CURECHR, dwState, NULL_CHGPARAM );
 }
 
-// this에게 걸린 버프를 1개 없앤다.
+// Remove one buff applied to this.
 void CMover::RemoveBuffOne( DWORD /*dwSkill*/ )
 {
 	m_buffs.RemoveBuffs( RBF_ONCE | RBF_GOODSKILL, 0 );
@@ -1920,7 +1920,7 @@ void CMover::RemoveBuffAll( void )
 
 ///////////////////////////////////////////////////////////////////////////////
 // 
-// 독, 암흑등 추가능력치의 세팅은 이걸로 하자.
+// Use this to set additional stats such as poison and darkness.
 void CMover::SetDestParam( int nIdx, SkillProp *pProp, BOOL bSend )
 {
 	// TODO : range check nIdx
@@ -1933,7 +1933,7 @@ void CMover::ResetDestParam( int nIdx, SkillProp *pProp, BOOL bSend )
 	ResetDestParam( pProp->dwDestParam[nIdx], pProp->nAdjParamVal[nIdx], bSend );
 }
 
-// 목표 파라미터를 셋한다.
+// Set the destination parameter.
 void CMover::SetDestParam( int nItemIdx, BOOL bSend )
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItemIdx );
@@ -1962,16 +1962,16 @@ void CMover::SetDestParam( int nItemIdx, BOOL bSend )
 
 //--------------------------------------------------------------------------
 //
-// 목표 파라메타를 셋한다.
+// Set the destination parameter.
 void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgParameterValue, BOOL bSend )
 {
 	BOOL fSuccess	= FALSE;
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 	if( (nDstParameter < 0 ) && ( nDstParameter != DST_ADJDEF_RATE && nDstParameter != DST_ADJDEF ) )
 		return;
 	
-	// HP, MP등은 SetPointParam으로 처리한다. 근디 SetDestParam 하나로 통일시켰으면 낫지 않을까?
+	// HP, MP, etc. are handled by SetPointParam. But would it not be better to unify them into SetDestParam?
 	switch( nDstParameter )
 	{
 #ifdef __WORLDSERVER
@@ -2016,12 +2016,12 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 	case DST_FP:	SetPointParam( nDstParameter, GetFatiguePoint() + nAdjParameterValue );	return;
 #endif // __WORLDSERVER
 	case DST_GOLD:	
-#ifdef __PERIN_BUY_BUG	// chipi_091219 추가
+#ifdef __PERIN_BUY_BUG	// chipi_091219 added
 		FLERROR_LOG( PROGRAM_NAME, _T( "SetDestParam( DST_GOLD ) - [User:%s(%07d)], [Value:%d]" ), static_cast<FLWSUser*>(this)->GetName(), static_cast<FLWSUser*>(this)->m_idPlayer, nAdjParameterValue );
 		return;
 #else
 		if( AddGold( nAdjParameterValue ) == FALSE )	
-			SetGold( 0 );		// underflow이면 0로 만든다. 이전코드와 호환되게 한다. 뭔가 찜찜 
+			SetGold( 0 );		// If underflow, make it 0. Keeps it compatible with the previous code. Feels a bit off 
 		return;
 #endif // __PERIN_BUY_BUG
 
@@ -2053,21 +2053,21 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 
 	case DST_HP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_HP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 		}
 		return;
 	case DST_MP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_MP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 		}
 		return;
 	case DST_FP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_FP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 		}
@@ -2085,17 +2085,17 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 	case DST_ALL_RECOVERY_RATE:
 		{
 			// HP
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_HP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 
 			// MP
-			nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_MP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 
 			// FP
-			nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_FP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 		}
@@ -2112,21 +2112,21 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		return;
 	case DST_KILL_HP_RATE:
 		{
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_HP, nRecv, NULL_CHGPARAM, bSend );
 		}
 		return;
 	case DST_KILL_MP_RATE:
 		{
-			int nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_MP, nRecv, NULL_CHGPARAM, bSend );
 		}
 		return;
 	case DST_KILL_FP_RATE:
 		{
-			int nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_FP, nRecv, NULL_CHGPARAM, bSend );
 		}
@@ -2134,17 +2134,17 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 	case DST_KILL_ALL_RATE:
 		{
 			// HP
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_HP, nRecv, NULL_CHGPARAM, bSend );
 			
 			// MP
-			nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_MP, nRecv, NULL_CHGPARAM, bSend );
 			
 			// FP
-			nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_FP, nRecv, NULL_CHGPARAM, bSend );
 		}
@@ -2157,20 +2157,20 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		return;
 	} // switch
 
-	// 이 검사를 왜 위에다 안넣고 여기다 넣었냐면
-	// DST_GOLD, PXP, RESIST_ALL같은경우는 MAX_ADJPARAMARY보다 더 큰값을 사용한다. 
-	// 그래서 그런것들은 위에서 처리하고 바로 리턴하고
-	// 일반적인것들만 이쪽으로 온다.
+	// The reason this check is placed here instead of above is
+	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY. 
+	// So those are handled above and return immediately,
+	// only the ordinary ones come here.
 	if( nDstParameter >= MAX_ADJPARAMARY)
 		return;
 	
-	if( nAdjParameterValue != 0 )	// 0이 들어온것도 잘못된거니까 경고를 내야 하지 않을까 싶다.
+	if( nAdjParameterValue != 0 )	// A 0 coming in is also wrong, so I think a warning should be issued.
 	{
 		fSuccess	= TRUE;
 
 		switch( nDstParameter )
 		{
-		case DST_CHRSTATE:		// 상태변경의 경우는
+		case DST_CHRSTATE:		// In the case of state changes
 		case DST_IMMUNITY:
 			if( nAdjParameterValue != NULL_ID )
 			{
@@ -2179,16 +2179,16 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 					FLERROR_LOG( PROGRAM_NAME, _T( "SetDestParam : Adj == -1, %s" ), GetName() );
 					return;
 				}
-				m_adjParamAry[nDstParameter] |= nAdjParameterValue;		// 비트로 온오프 된다.
+				m_adjParamAry[nDstParameter] |= nAdjParameterValue;		// they are turned on/off by bits.
 			} else
 				fSuccess = FALSE;
 			break;
-		case DST_CURECHR:		// 상태해제
+		case DST_CURECHR:		// Release state
 			ResetDestParam( DST_CHRSTATE, nAdjParameterValue, bSend );
 			return;
 		case DST_REFLECT_DAMAGE:
-			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// 데미지의 몇%를 돌려주는가?
-			m_chgParamAry[nDstParameter] = nChgParameterValue;		// 몇%의 확률로 발동되는가?
+			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// What % of the damage is returned?
+			m_chgParamAry[nDstParameter] = nChgParameterValue;		// With what % chance does it trigger?
 			break;
 		case DST_CHR_CHANCEBLEEDING:
 		case DST_CHR_CHANCESTEALHP:
@@ -2196,16 +2196,16 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		case DST_CHR_CHANCEDARK:
 		case DST_CHR_CHANCESTUN:
 		case DST_AUTOHP:
-			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// 찬스 확률.	// %미만으로 회복되게 할꺼냐.
-			m_chgParamAry[nDstParameter] = nChgParameterValue;		// 찬스가 걸렸을때 지속시간		// %HP가 회복될꺼냐.
+			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// Chance probability.	// Recover when below what %?
+			m_chgParamAry[nDstParameter] = nChgParameterValue;		// Duration when the chance triggers		// What % of HP is recovered?
 			break;
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 		case DST_HEAL:
-			m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// 쿨타임 2초
+			m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// Cooldown 2 seconds
 			m_adjParamAry[nDstParameter]	= nAdjParameterValue;	
 			break;
 		default:
-			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// 누적
+			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// Accumulated
 			break;
 		}
 	}
@@ -2223,7 +2223,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		}
 		else
 		{
-			m_chgParamAry[nDstParameter] = nChgParameterValue;	// 고정된 값.
+			m_chgParamAry[nDstParameter] = nChgParameterValue;	// Fixed value.
 		}
 	}
 #ifdef __WORLDSERVER
@@ -2234,7 +2234,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 }
 
 //
-// 목표 파라메타를 리셋한다.
+// Reset the destination parameter.
 //
 void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSend )
 {
@@ -2268,21 +2268,21 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 
 	case DST_HP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_HP_RECOVERY, nRecv, TRUE );
 		}
 		return;
 	case DST_MP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_MP_RECOVERY, nRecv, TRUE );
 		}
 		return;
 	case DST_FP_RECOVERY_RATE:
 		{
-			int nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_FP_RECOVERY, nRecv, TRUE );
 		}
@@ -2300,17 +2300,17 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 	case DST_ALL_RECOVERY_RATE:
 		{
 			// HP
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_HP_RECOVERY, nRecv, TRUE );
 			
 			// MP
-			nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_MP_RECOVERY, nRecv, TRUE );
 			
 			// FP
-			nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_FP_RECOVERY, nRecv, TRUE );
 		}
@@ -2327,21 +2327,21 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 		return;
 	case DST_KILL_HP_RATE:
 		{
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_HP, nRecv, TRUE );
 		}
 		return;
 	case DST_KILL_MP_RATE:
 		{
-			int nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_MP, nRecv, TRUE );
 		}
 		return;
 	case DST_KILL_FP_RATE:
 		{
-			int nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_FP, nRecv, TRUE );
 		}
@@ -2349,15 +2349,15 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 	case DST_KILL_ALL_RATE:
 		{
 			// HP
-			int nMax	= GetMaxOriginHitPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_HP, nRecv, TRUE );
 			// MP
-			nMax	= GetMaxOriginManaPoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_MP, nRecv, TRUE );
 			// FP
-			nMax	= GetMaxOriginFatiguePoint();		// 버프의 영향을 받지 않은 오리지날 양
+			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_KILL_FP, nRecv, TRUE );
 		}
@@ -2370,21 +2370,21 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 	}
 
 
-	// 이 검사를 왜 위에다 안넣고 여기다 넣었냐면
-	// DST_GOLD, PXP, RESIST_ALL같은경우는 MAX_ADJPARAMARY보다 더 큰값을 사용한다. 
-	// 그래서 그런것들은 위에서 처리하고 바로 리턴하고
-	// 일반적인것들만 이쪽으로 온다.
+	// The reason this check is placed here instead of above is
+	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY. 
+	// So those are handled above and return immediately,
+	// only the ordinary ones come here.
 	
 	if( nDstParameter >= MAX_ADJPARAMARY || nDstParameter < 0 )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : 잘못된 값 nDstParam : %d" ), m_szName, nDstParameter );
+//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : invalid value nDstParam : %d" ), m_szName, nDstParameter );
 		return;
 	}
 	if( nAdjParameterValue != 0 ) 
 	{
 		if( nDstParameter == DST_CHRSTATE )
 		{
-			m_adjParamAry[nDstParameter] &= (~nAdjParameterValue);		// 해당비트 오프.
+			m_adjParamAry[nDstParameter] &= (~nAdjParameterValue);		// Turn the bit off.
 		}
 		else
 		{
@@ -2424,7 +2424,7 @@ void CMover::ResetDestParamSync( int nDstParameter,int nAdjParameterValue, int n
 {
 	if( nDstParameter >= MAX_ADJPARAMARY || nDstParameter < 0 )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : 잘못된 값 nDstParam : %d" ), m_szName, nDstParameter );
+//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : invalid value nDstParam : %d" ), m_szName, nDstParameter );
 		return;
 	}
 
@@ -2450,14 +2450,14 @@ void CMover::ResetDestParamSync( int /*nDstParameter*/,int /*nAdjParameterValue*
 
 #endif	// __CLIENT
 
-// 수정 파라미터를 얻는다.
+// Get the adjusted parameter.
 int CMover::GetAdjParam( int nDestParameter )
 {
 	if( nDestParameter < MAX_ADJPARAMARY )
 		return m_adjParamAry[ nDestParameter ];
 	return 0;
 }
-// 교체 파라미터를 얻는다.
+// Get the replacement parameter.
 int CMover::GetChgParam( int nDestParameter )
 {
 	if( nDestParameter < MAX_ADJPARAMARY )
@@ -2465,7 +2465,7 @@ int CMover::GetChgParam( int nDestParameter )
 	return 0x7FFFFFFF;
 }
 
-// 파라미터를 얻는다.
+// Get the parameter.
 int CMover::GetParam( int nDest, int nParam )
 {
 	int nChgParam = GetChgParam( nDest );
@@ -2480,29 +2480,29 @@ int CMover::GetParam( int nDest, int nParam )
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// 여기부터 파라메타 얻기 함수들 
-// GetParam을 사용하여 수정된 값을 내준다.
+// Parameter getter functions from here 
+// Return the adjusted value using GetParam.
 //
-// 히트 포인트 얻기 
+// Get HP 
 int CMover::GetHitPoint()
 {
 //	return GetParam( DST_HP, m_nHitPoint );
 	return min( GetParam( DST_HP, m_nHitPoint ), GetMaxHitPoint() );
 }
-// 마나 포인트 얻기 
+// Get MP 
 int CMover::GetManaPoint()
 {
 //	return GetParam( DST_MP, m_nManaPoint );
 	return min( GetParam( DST_MP, m_nManaPoint ), GetMaxManaPoint() );
 }
-// 피지칼 포인트 얻기
+// Get FP
 int CMover::GetFatiguePoint()
 {
 //	return GetParam( DST_FP, m_nFatiguePoint );
 	return min( GetParam( DST_FP, m_nFatiguePoint ), GetMaxFatiguePoint() );
 }
 
-// 최대 히트 포인트 얻기 
+// Get max HP 
 int CMover::GetMaxHitPoint()
 {
 	if( IsInvalidObj(this) )	
@@ -2522,7 +2522,7 @@ int CMover::GetMaxHitPoint()
 	return (int)(nResult); 
 }
 
-// 최대 마나 포인트 얻기 
+// Get max MP 
 int CMover::GetMaxManaPoint()
 {
 	float factor = 1.0f;
@@ -2538,7 +2538,7 @@ int CMover::GetMaxManaPoint()
 	return nResult; 
 }
 
-// 최대 피로 포인트 얻기
+// Get max FP
 int CMover::GetMaxFatiguePoint()
 {
 	float factor = 1.0f;
@@ -2619,8 +2619,8 @@ int CMover::GetMaxOriginManaPoint( BOOL bOriginal )
 
 	if( IsPlayer() )
 	{
-		// INT((((BaseLv*2) + (INT*8))*Job계수) + 22)+(INT*Job계수)) +  ① 
-		// ① : 아이템에의한 추가 상승 (%단위) TDDO
+		// INT((((BaseLv*2) + (INT*8))*Job coefficient) + 22)+(INT*Job coefficient)) +  (1) 
+		// (1): additional increase from items (in %) TDDO
 		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
 		float factor = pProperty->fFactorMaxMP;
 
@@ -2651,7 +2651,7 @@ int CMover::GetMaxOriginFatiguePoint( BOOL bOriginal )
 
 	if( IsPlayer() )
 	{
-		// (((BaseLv*2) + (STA*6))*Job계수) +(STA*Job계수) + ① + ②
+		// (((BaseLv*2) + (STA*6))*Job coefficient) +(STA*Job coefficient) + (1) + (2)
 		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
 		float factor = pProperty->fFactorMaxFP;
 
@@ -2708,15 +2708,15 @@ int CMover::GetFatiguePointPercent( int nPercent )
 	return MulDiv( nCurrentFatiguePoint,  nPercent, nMax );
 }
 
-// HP 회복 값 얻기
+// Get HP recovery value
 /*
-	HP Recovery : 회복량	PC/NPC : int(((현재레벨 + STA)/3.4)+2) + AddHpRecovery
-	MP Recovery : 회복량	PC/NPC : int(((현재레벨 + INT)/4)+2) + Addecovery
-	FP Recovery : 회복량	PC/NPC : int(((현재레벨 + STA + DEX)/4.5)+2) + AddHpRecovery
+	HP Recovery : recovery amount	PC/NPC : int(((current level + STA)/3.4)+2) + AddHpRecovery
+	MP Recovery : recovery amount	PC/NPC : int(((current level + INT)/4)+2) + Addecovery
+	FP Recovery : recovery amount	PC/NPC : int(((current level + STA + DEX)/4.5)+2) + AddHpRecovery
 
-	HP Recovery : 회복속도	PC/NPC : 휴식(정지)시 5초에 한번씩 회복하며 휴식하지 않는 상황에서는 12초에 한번씩 회복함 - AddHpRecoveryTime
-	MP Recovery : 회복속도	PC/NPC : 휴식(정지)시 5초에 한번씩 회복하며 휴식하지 않는 상황에서는 12초에 한번씩 회복함 - AddMpRecoveryTime
-	FP Recovery : 회복속도	PC/NPC : 휴식(정지)시 5초에 한번씩 회복하며 휴식하지 않는 상황에서는 12초에 한번씩 회복함 - AddFpRecoveryTime
+	HP Recovery : recovery speed	PC/NPC : recovers once every 5 seconds when resting (stopped), and once every 12 seconds when not resting - AddHpRecoveryTime
+	MP Recovery : recovery speed	PC/NPC : recovers once every 5 seconds when resting (stopped), and once every 12 seconds when not resting - AddMpRecoveryTime
+	FP Recovery : recovery speed	PC/NPC : recovers once every 5 seconds when resting (stopped), and once every 12 seconds when not resting - AddFpRecoveryTime
 
   */
 int CMover::GetHPRecovery()
@@ -2728,14 +2728,14 @@ int CMover::GetHPRecovery()
 		fFactor = pProperty->fFactorHPRecovery;
 	}
 
-	//(레벨/3)+ (MaxHP/ (500* 레벨))+(STA*Job계수)
+	//(level/3)+ (MaxHP/ (500* level))+(STA*Job coefficient)
 	int nValue = (int)( (GetLevel() / 3.0f) + (GetMaxHitPoint() / (500.f * GetLevel())) + (GetSta() * fFactor) );
 
-	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // 회복량 10% 하향		// 9차 추가 (타격, 피격 10초 후 자동 회복)
+	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // Recovery reduced by 10%		// 9th addition (auto recovery 10 seconds after hitting/being hit)
 
 	return GetParam( DST_HP_RECOVERY, nValue );
 }
-// MP 회복 값 얻기
+// Get MP recovery value
 int CMover::GetMPRecovery()
 {
 	float fFactor = 1.0f;
@@ -2745,14 +2745,14 @@ int CMover::GetMPRecovery()
 		fFactor = pProperty->fFactorMPRecovery;
 	}
 
-	// ((레벨*1.5)+(MaxMP/(500*레벨))+(INT*Job계수))*0.2
+	// ((level*1.5)+(MaxMP/(500*level))+(INT*Job coefficient))*0.2
 	int nValue = (int)( ((GetLevel() * 1.5f) + (GetMaxManaPoint() / (500.f * GetLevel())) + (GetInt() * fFactor)) * 0.2f );
 
-	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // 회복량 10% 하향		// 9차 추가 (타격, 피격 10초 후 자동 회복)
+	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // Recovery reduced by 10%		// 9th addition (auto recovery 10 seconds after hitting/being hit)
 
 	return GetParam( DST_MP_RECOVERY, nValue );
 }
-// FP 회복 값 얻기 
+// Get FP recovery value 
 int CMover::GetFPRecovery()
 {
 	float fFactor = 1.0f;
@@ -2761,21 +2761,21 @@ int CMover::GetFPRecovery()
 		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
 		fFactor = pProperty->fFactorFPRecovery;
 	}
-	// ((레벨*2)+(MaxFP/(500*레벨))+(STA*Job계수))*0.2
+	// ((level*2)+(MaxFP/(500*level))+(STA*Job coefficient))*0.2
 	int nValue = (int)( ((GetLevel() * 2.0f) + (GetMaxFatiguePoint() / (500.f * GetLevel())) + (GetSta() * fFactor)) * 0.2f );
 
-	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // 회복량 10% 하향	// 9차 추가 (타격, 피격 10초 후 자동 회복)
+	nValue	= (int)( nValue - ( nValue * 0.1f ) ); // Recovery reduced by 10%	// 9th addition (auto recovery 10 seconds after hitting/being hit)
 
 	return GetParam( DST_FP_RECOVERY, nValue );
 }
 
 #ifdef __CLIENT
-// 명성 이름을 스트링으로 돌려준다.
+// Return the fame name as a string.
 LPCTSTR CMover::GetFameName( void )
 {
 	switch( GetJob() )
 	{
-	// 아크로뱃
+	// Acrobat
 	case JOB_ACROBAT:
 	case JOB_JESTER:
 	case JOB_RANGER:
@@ -2795,7 +2795,7 @@ LPCTSTR CMover::GetFameName( void )
 		else if( m_nFame >= 10 )	return prj.GetText( TID_GAME_ACR_FAME01 );
 		break;
 
-	// 머서너리일때
+	// When Mercenary
 	case JOB_MERCENARY:	
 	case JOB_KNIGHT:	
 	case JOB_BLADE:
@@ -2814,7 +2814,7 @@ LPCTSTR CMover::GetFameName( void )
 		else if( m_nFame >= 100 )	return prj.GetText( TID_GAME_MER_FAME02 );
 		else if( m_nFame >= 10 )	return prj.GetText( TID_GAME_MER_FAME01 );
 		break;
-	// 매지션
+	// Magician
 	case JOB_MAGICIAN:
 	case JOB_PSYCHIKEEPER:	
 	case JOB_ELEMENTOR:
@@ -2835,7 +2835,7 @@ LPCTSTR CMover::GetFameName( void )
 		else if( m_nFame >= 10 )	return prj.GetText( TID_GAME_MAG_FAME01 );
 		break;
 
-	// 어시스트
+	// Assist
 	case JOB_ASSIST:
 	case JOB_BILLPOSTER:	
 	case JOB_RINGMASTER:
@@ -2862,7 +2862,7 @@ LPCTSTR CMover::GetFameName( void )
 #endif
 
 
-// 마법 저향력 얻기 
+// Get magic resistance 
 int CMover::GetResistMagic()
 {
 	return GetParam( DST_RESIST_MAGIC, 0 );
@@ -2939,7 +2939,7 @@ bool CMover::HasZeroSpeedStateParam_hardcoding()
 
 FLOAT CMover::GetSpeed(FLOAT fSrcSpeed)
 {
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pet
 #ifdef __CLIENT
 	if( m_dwAIInterface == AII_EGG && m_pAIInterface )
 	{
@@ -3084,7 +3084,7 @@ BOOL CMover::SetQuest( int nQuestId, int nState, LPQUEST lpReturnQuest )
 	newQuest.m_nState = static_cast< BYTE >( nState );
 
 	LPQUEST lpQuest = FindQuest( nQuestId );
-	// 이미 완료된 케스트라면 세팅 실패 
+	// Setting fails if the quest is already completed 
 	if( lpQuest == NULL && IsCompleteQuest( newQuest.m_wId ) )
 		return FALSE;
 	if( lpReturnQuest )
@@ -3094,14 +3094,14 @@ BOOL CMover::SetQuest( int nQuestId, int nState, LPQUEST lpReturnQuest )
 BOOL CMover::SetQuest( LPQUEST lpNewQuest )
 {
 	LPQUEST lpQuest = FindQuest( lpNewQuest->m_wId );
-	// 이미 완료된 케스트라면 세팅 실패 
+	// Setting fails if the quest is already completed 
 	if( lpQuest == NULL && IsCompleteQuest( lpNewQuest->m_wId ) )
 		return FALSE;
 	return __SetQuest( lpQuest, lpNewQuest );
 }
 BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 {
-	// 퀘스트를 발견 못했으면 새로 추가한다.
+	// If the quest was not found, add it as new.
 	if( lpQuest == NULL )
 	{
 		if( m_nQuestSize >= MAX_DOING_QUEST )
@@ -3120,15 +3120,15 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 		if( pQuestProp && pQuestProp->m_nEndCondLimitTime  )
 			lpNewQuest->m_wTime = static_cast< WORD >( pQuestProp->m_nEndCondLimitTime );
 #ifdef __WORLDSERVER
-		// 타이머 초기화 
+		// Reset timer 
 		m_timerQuestLimitTime.Reset();
 #endif
 	}
 	else
-	// 퀘스트 완료다. 그렇다면 캐쉬에서 뒤져서 제거하자 
+	// The quest is complete. Then search the cache and remove it 
 	if( lpNewQuest->m_nState == QS_END )
 	{
-		// 대신, 완료 궤스트 배열에 넣어 보관한다.
+		// Instead, store it in the completed quest array.
 		if( m_nCompleteQuestSize < MAX_COMPLETE_QUEST ) 
 		{
 			for( size_t i = 0; i < m_nQuestSize; i++ )
@@ -3156,7 +3156,7 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 			}
 
 			QuestProp* pProp = prj.m_aPropQuest.GetAt( lpNewQuest->m_wId );
-			// 퀘스트 타입이 의뢰소라면 완료 배열에 들어가지 않는다. 
+			// If the quest type is request office, it does not go into the completed array. 
 			//if( pProp->m_nQuestType != QT_REQUEST && pProp->m_bRepeat == FALSE )
 			if( pProp && pProp->m_bRepeat == FALSE )
 				m_aCompleteQuest[ m_nCompleteQuestSize++ ] = lpNewQuest->m_wId; 
@@ -3224,9 +3224,9 @@ int CMover::GetItemNumForClient( DWORD dwItemId )
 }
 #endif //__CLIENT
 #ifdef __WORLDSERVER
-// 스크립트에서 사용하는 함수
-// 퀘스트에서 아이템을 제거할 때 사용한다. 퀘스트 아이템들은 거래나 개인상점에 올릴 수 없기 때문에
-// IsUsableItem검사를 하지 않는다.
+// Function used by scripts
+// Used when removing items in a quest. Because quest items cannot be traded or put in a personal shop,
+// the IsUsableItem check is not performed.
 int CMover::RemoveItemA( DWORD dwItemId, int nNum )
 {
 	if( nNum == -1 )
@@ -3259,7 +3259,7 @@ int CMover::RemoveItemA( DWORD dwItemId, int nNum )
 }
 #endif	// __WORLDSERVER
 
-// 스크립트에서 사용하는 함수 
+// Function used by scripts 
 int CMover::RemoveAllItem( DWORD dwItemId )
 {
 	int nNum = 0;
@@ -3301,7 +3301,7 @@ void CMover::Abrade( CMover* /*pAttacker*/, int /*nParts*/ )
 
 DWORD CMover::GetRandomPartsAbraded( void )
 {
-//	실드 50%
+//	Shield 50%
 	int nRand	= xRand();
 	if( nRand % 2 )
 		return PARTS_SHIELD;
@@ -3340,7 +3340,7 @@ int CMover::GetItemEnduranceWeight( int /*nEndurance*/ )
 */	return 1 * nMinusMultyPly;
 }
 
-// //sun: 11, 각성, 축복
+// //sun: 11, awakening, blessing
 // void CMover::UpdateItemEx( unsigned char id, char cParam, __int64 iValue )
 // {
 // 	FLItemElem* pItemElem	= (FLItemElem*)GetItemId( id );
@@ -3388,8 +3388,8 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 	if( pItemBase )
 	{
 #ifdef __CLIENT
-		//gmpbigsun( 20100706 ) : m_bControlForbidden 이 상점에서 아이템을 팔경우 패킷받기전에 조작하면서 크래쉬되는 현상 수정때문에 들어간듯 하다.
-        //패킷을 받아서 아이템이 업데이트 되는경우 Lock을 여기서 풀어주자.
+		//gmpbigsun( 20100706 ) : m_bControlForbidden seems to have been added to fix a crash caused by manipulating things before the packet is received when selling an item at a shop.
+        //When an item is updated upon receiving a packet, release the Lock here.
 		if( pItemBase->m_bControlForbidden )
 			pItemBase->m_bControlForbidden = FALSE;
 		//gmpbigsun end
@@ -3446,15 +3446,15 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 				}
 				break;
 				
-			case UI_AO: // 아이템 + 올리기...
+			case UI_AO: // Raising item +...
 				{
-					DWORD dwMax = 20;		//sun:13, 제련 확장(속성, 일반)
+					DWORD dwMax = 20;		//sun:13, refinement expansion (attribute, normal)
 
-//sun: 11, 채집 시스템
+//sun: 11, gathering system
 					if( ( (FLItemElem*)pItemBase )->IsAccessory() == TRUE || pItemSpec->IsAccessory() == TRUE )
 						dwMax	= 20;
 
-//sun: 11, 각성, 축복
+//sun: 11, awakening, blessing
 					if( ( (FLItemElem*)pItemBase )->IsCollector( TRUE ) )
 						dwMax	= 5;
 
@@ -3467,11 +3467,11 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 					UpdateParam();
 				}
 				break;
-			case UI_RAO: // 아이템 속성 + 올리기...
+			case UI_RAO: // Raising item attribute +...
 				{
-					if( ( (FLItemElem*)pItemBase )->m_nResistAbilityOption > 20 )		//sun:13, 제련 확장(속성, 일반)
+					if( ( (FLItemElem*)pItemBase )->m_nResistAbilityOption > 20 )		//sun:13, refinement expansion (attribute, normal)
 						return;
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, refinement expansion (attribute, normal)
 					if( dwValue > 20 )
 						dwValue		= 20;
 
@@ -3484,7 +3484,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 					UpdateParam();
 				}
 				break;
-			case UI_IR:  // 아이템에 무슨속성인지 넣기
+			case UI_IR:  // Put which attribute it is into the item
 				{
 					( (FLItemElem*)pItemBase )->m_byItemResist	= (BYTE)( dwValue );
 					UpdateParam();
@@ -3507,7 +3507,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 				}
 				break;
 
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 			case UI_ULTIMATE_PIERCING_SIZE:
 				( (FLItemElem*)pItemBase )->SetUltimatePiercingSize( dwValue );
 				break;
@@ -3523,7 +3523,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 					static_cast<FLItemElem*>(pItemBase)->SetGeneralPiercingSize( dwValue );
 					static_cast<FLItemElem*>(pItemBase)->SetVisPetPiercingSize( dwValue );
 
-#ifdef __CLIENT	//sun : 실체 비스 장착이( 서버로부터 패킷을 받아서 처리될때 )이루어질때 효과음 출력 
+#ifdef __CLIENT	//sun : play sound effect when actual vis equipping happens ( when processed on receiving a packet from the server ) 
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 #endif // __CLIENT
 				}
@@ -3532,7 +3532,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 				{
 					WORD wIndex	= LOWORD( dwValue ), wItemId	= HIWORD( dwValue );
 					static_cast<FLItemElem*>(pItemBase)->SetGeneralPiercingItemID( wIndex, wItemId );
-					static_cast<FLItemElem*>(pItemBase)->SetVisPetPiercingItemKeepTime( wIndex, ( dwTime * 60 ) + time_null() ); // 분단위 시간을 초단위로 변경
+					static_cast<FLItemElem*>(pItemBase)->SetVisPetPiercingItemKeepTime( wIndex, ( dwTime * 60 ) + time_null() ); // Convert time in minutes to seconds
 
 #ifdef __CLIENT
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -3608,7 +3608,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 			default:
 				break;
 		}
-//sun: 9차 전승관련 Clienet
+//sun: 9th succession related Clienet
 #ifdef __CLIENT
 		CWndInventory* pWnd	= (CWndInventory*)g_WndMng.GetWndBase( APP_INVENTORY );
 		if( pWnd )
@@ -3663,7 +3663,7 @@ float CMover::GetItemDropRateFactor( CMover* /*pAttacker*/ )
 
 	fFactor		*= CEventGeneric::GetInstance()->GetItemDropRateFactor();
 
-	//fFactor	*= prj.m_EventLua.GetDropFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue();	//sun: 9, 이벤트 (루아 스크립트 적용)
+	//fFactor	*= prj.m_EventLua.GetDropFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue();	//sun: 9, event (Lua script applied)
 	const float fMulRate = ( prj.m_EventLua.GetItemDropRate() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 
@@ -3676,9 +3676,9 @@ float CMover::GetPieceItemDropRateFactor( CMover* pAttacker )
 	float fFactor	= 1.0F;
 
 #ifdef __WORLDSERVER
-	fFactor		*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, 이벤트 (루아 스크립트 적용)
+	fFactor		*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, event (Lua script applied)
 
-//sun: 12, 군주
+//sun: 12, lord
 	ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 	fFactor		*= pEvent->GetIFactor();
 	if( pAttacker->HasBuff( BUFF_ITEM, ITEM_INDEX( 20019, II_SYS_SYS_LS_CHEERING ) ) )
@@ -3686,7 +3686,7 @@ float CMover::GetPieceItemDropRateFactor( CMover* pAttacker )
 	if( pAttacker->HasBuff( BUFF_ITEM, ITEM_INDEX( 20036, II_SYS_SYS_VOTE_THANKS ) ) )
 		fFactor		*= 1.05F;
 
-//sun: 13, 커플 보상
+//sun: 13, couple reward
 	if( pAttacker->HasBuff( BUFF_ITEM, ITEM_INDEX( 26740, II_COUPLE_BUFF_MIRACLE_01 ) ) )
 		fFactor	*= 1.05F;
 
@@ -3731,19 +3731,19 @@ float CMover::GetExpFactor( void )
 #ifdef __WORLDSERVER
 
 	fFactor	*= CEventGeneric::GetInstance()->GetExpFactor();
-	//fFactor	*= prj.m_EventLua.GetExpFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue();	//sun: 9, 이벤트 (루아 스크립트 적용)
+	//fFactor	*= prj.m_EventLua.GetExpFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue();	//sun: 9, event (Lua script applied)
 	//const float fMulRate = ( prj.m_EventLua.GetExpFactor() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() - 1.0f ) + 1.0f;
 	const float fMulRate	= ( prj.m_EventLua.GetExpFactor() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 
 	fFactor	*= prj.m_fMonsterExpRate;
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refinement __ULTIMATE
 	int nDstExp = GetParam( DST_EXPERIENCE, 0 );
 	if( 0 < nDstExp )
 		fFactor *= ( 1.0f + ( nDstExp / 100.0f ) );
 
-//sun: 12, 군주
+//sun: 12, lord
 	ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 	fFactor		*= pEvent->GetEFactor();
 	if( HasBuff( BUFF_ITEM, ITEM_INDEX( 20019, II_SYS_SYS_LS_CHEERING ) ) )

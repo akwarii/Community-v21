@@ -15,8 +15,8 @@ namespace WndInventoryWear
 using namespace WndInventoryWear;
 
 //---------------------------------------------------------------------------------------------
-// 인벤토리 아이템 장착 윈도우
-// # define MAX_HUMAN_PARTS : ProjectCmn.h에 정의되어 있음
+// Inventory item equip window
+// # define MAX_HUMAN_PARTS : defined in ProjectCmn.h
 //---------------------------------------------------------------------------------------------
 class CWndInventoryWear		:	public CWndNeuz
 {

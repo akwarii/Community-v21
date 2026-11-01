@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 
 #include "WndPvp.h"
-#include "WndBank.h"		 		// 은행 / 창고
+#include "WndBank.h"		 		// Bank / Storage
 #include "WndHelp.h"
 #include "WndQuest.h"
 #include "WndBagEx.h"
@@ -11,22 +11,22 @@
 #include "WndWebBox.h"
 #include "WndVendor.h"
 #include "WndNotice.h"
-#include "WndHousing.h"				//sun: 13, 하우징 시스템
+#include "WndHousing.h"				//sun: 13, Housing system
 #include "WndCommItem.h"
-#include "WndDebugInfo.h"    		// 디버그 창 
+#include "WndDebugInfo.h"    		// Debug window 
 #include "WndGuildVote.h"
 #include "WndMessenger.h"
 #include "WndNavigator.h"
-#include "WndRepairItem.h"	 		// 수리창
-#include "WndPartyQuick.h"			//sun: 8차 파티창 관련 적용 Neuz
+#include "WndRepairItem.h"	 		// Repair window
+#include "WndPartyQuick.h"			//sun: Round 8 party window related changes Neuz
 #include "WndGuildHouse.h"
-#include "WndElldinsJar.h"			//lenahyang: 19, 엘딘의 항아리
+#include "WndElldinsJar.h"			//lenahyang: 19, Eldin's Jar
 #include "Wnd2ndPassword.h"
 #include "WndHelperWebBox.h"
-#include "WndMadrigalGift.h"		//lenahyang: 20, 마드리갈의 선물
-#include "WndFlyffPieceSystem.h"	//lenahyang: 20, 프리프 조각 시스템
-#include "WndInventoryItem.h"		//lenahyang: 20. 인벤토리 리뉴얼 (아이템)
-#include "WndInventoryWear.h"		//lenahyang: 20, 인벤토리 리뉴얼 (의상)
+#include "WndMadrigalGift.h"		//lenahyang: 20, Madrigal's Gift
+#include "WndFlyffPieceSystem.h"	//lenahyang: 20, Flyff Piece system
+#include "WndInventoryItem.h"		//lenahyang: 20. Inventory renewal (Item)
+#include "WndInventoryWear.h"		//lenahyang: 20, Inventory renewal (Costume)
 
 #ifdef __IMPROVE_MAP_SYSTEM
 	#include "WndMapEx.h"
@@ -35,20 +35,20 @@
 #endif 
 
 //---------------------------------------------------------------------------------------------
-//	여기서 정의된 애플랫 클래스는 테스크 매뉴에 추가될 수 있는 세팅을 포함한다.
-//	태스크 매뉴에 애플렛을 추가하기 위해서는 
+//	The applet classes defined here include settings that can be added to the task menu.
+//	To add an applet to the task menu, 
 //	
-//	Step. 1 - Applet ID 정의
-//	  ResData.h를 열고 Applet ID를 정의한다. 매인프로세서는 Applet ID로 Applet을 인식한다.
-//	  만약 Daisy를 사용할 경우라면 Daisy에서 Id를 지정해주면 된다. 이경우 직접 ResData.h를 수정할 필요는 없다.
+//	Step. 1 - Define Applet ID
+//	  Open ResData.h and define the Applet ID. The main processor recognizes an Applet by its Applet ID.
+//	  If using Daisy, just assign the Id in Daisy. In that case there is no need to edit ResData.h directly.
 //	
-//	Step. 2 - DECLAREAPPLET 생성자 함수 선언하기
-//	  DECLAREAPPLET는 실행 명령이 내려졌을 때 해당 class를 할당하여 매인 프로세서에게 포인터를
-//	  돌려주는 역할을 한다. 이 함수가 정의되어있지 않으면 매인 프로세서는 class를 실행 시킬 수 없게 된다.
-//	  DECLAREAPPLET은 AppMain 함수를 만드는 것을 간단하게 정의한 define이다. 용법은 다음과 같다.
-//	  DECLAREAPPLET( 함수명, new className ); 
+//	Step. 2 - DECLAREAPPLET Declare the constructor function
+//	  DECLAREAPPLETallocates the corresponding class when an execute command is issued and returns the pointer to
+//	  the main processor. If this function is not defined, the main processor cannot run the class.
+//	  DECLAREAPPLETis a define that simply defines creating an AppMain function. Usage is as follows.
+//	  DECLAREAPPLET( function name, new className ); 
 //	
-//	Step. 3 - map에 Add하기. 마지막 필드의 툴팁 세팅은 Resource\textClient.inc를 참고. 
+//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.inc. 
 //---------------------------------------------------------------------------------------------
   
 #pragma region DeclareApplet
@@ -89,26 +89,26 @@
 	DECLAREAPPLET( AppMain_WndCreateChar   			, new CWndCreateChar   			);
 	DECLAREAPPLET( AppMain_WndSelectChar   			, new CWndSelectChar   			);
 	DECLAREAPPLET( AppMain_WndInvenRemoveItem		, new CWndInvenRemoveItem		);
-	DECLAREAPPLET( AppMain_WndPartyQuick			, new CWndPartyQuick			);	//sun		: 8, 파티창 관련 적용 Neuz
-	DECLAREAPPLET( AppMain_WndBuffStatus			, new CWndBuffStatus			);	//sun		: 8, 버프창 관련 적용
-	DECLAREAPPLET( AppMain_BagEx					, new CWndBagEx					);	//sun		: 11, 주머니
-	DECLAREAPPLET( AppMain_WndMessenger    			, new CWndMessengerEx 			);	//sun		: 11, 메신저창 개선
-	DECLAREAPPLET( AppMain_LordSkill				, new CWndLordSkill				);	//sun		: 12, 군주
-	DECLAREAPPLET( AppMain_InfoPang					, new CWndInfoPang				);	//sun		: 12, 튜토리얼 개선
-	DECLAREAPPLET( AppMain_Housing					, new CWndHousing				);	//sun		: 13, 하우징 시스템
-	DECLAREAPPLET( AppMain_Couple					, new CWndCoupleManager 		);	//sun		: 13, 커플 시스템
+	DECLAREAPPLET( AppMain_WndPartyQuick			, new CWndPartyQuick			);	//sun		: 8, party window related changes Neuz
+	DECLAREAPPLET( AppMain_WndBuffStatus			, new CWndBuffStatus			);	//sun		: 8, buff window related changes
+	DECLAREAPPLET( AppMain_BagEx					, new CWndBagEx					);	//sun		: 11, Pouch
+	DECLAREAPPLET( AppMain_WndMessenger    			, new CWndMessengerEx 			);	//sun		: 11, Messenger window improvement
+	DECLAREAPPLET( AppMain_LordSkill				, new CWndLordSkill				);	//sun		: 12, Lord
+	DECLAREAPPLET( AppMain_InfoPang					, new CWndInfoPang				);	//sun		: 12, Tutorial improvement
+	DECLAREAPPLET( AppMain_Housing					, new CWndHousing				);	//sun		: 13, Housing system
+	DECLAREAPPLET( AppMain_Couple					, new CWndCoupleManager 		);	//sun		: 13, Couple system
 	DECLAREAPPLET( AppMain_GuildHousing				, new CWndGuildHousing  		);
 	DECLAREAPPLET( AppMain_Wnd2ndPassword			, new CWnd2ndPassword			);
 	DECLAREAPPLET( AppMain_WndHelperWebBox			, new CWndHelperWebBox  		);
-	DECLAREAPPLET( AppMain_WndTaskBar_HUD   		, new CWndTaskBar_HUD			);	//gmbigsun	: 19, 새로운 작업바
-	DECLAREAPPLET( AppMain_WndElldinsJar			, new CWndElldinsJar			);	//lenahyang	: 19, 엘딘의 항아리
-	DECLAREAPPLET( AppMain_WndMadirigalGift   		, new CWndMadrigalGift			);	//lenahyang	: 20, 마드리갈의 선물
-	DECLAREAPPLET( AppMain_WndFlyffPieceSystem 		, new CWndFlyffPieceSystem		);	//lenahyang	: 20, 프리프 조각 시스템
-	DECLAREAPPLET( AppMain_WndInventoryWear 		, new CWndInventoryWear			);	//lenahyang	: 20, 인벤토리 리뉴얼 (의상)
-	DECLAREAPPLET( AppMain_WndInventoryItem 		, new CWndInventoryItem			);	//lenahyang	: 20, 인벤토리 리뉴얼 (아이템)
+	DECLAREAPPLET( AppMain_WndTaskBar_HUD   		, new CWndTaskBar_HUD			);	//gmbigsun	: 19, New taskbar
+	DECLAREAPPLET( AppMain_WndElldinsJar			, new CWndElldinsJar			);	//lenahyang	: 19, Eldin's Jar
+	DECLAREAPPLET( AppMain_WndMadirigalGift   		, new CWndMadrigalGift			);	//lenahyang	: 20, Madrigal's Gift
+	DECLAREAPPLET( AppMain_WndFlyffPieceSystem 		, new CWndFlyffPieceSystem		);	//lenahyang	: 20, Flyff Piece system
+	DECLAREAPPLET( AppMain_WndInventoryWear 		, new CWndInventoryWear			);	//lenahyang	: 20, Inventory renewal (Costume)
+	DECLAREAPPLET( AppMain_WndInventoryItem 		, new CWndInventoryItem			);	//lenahyang	: 20, Inventory renewal (Item)
 
 
-	#ifdef __IMPROVE_MAP_SYSTEM															//sun		: 9, 스타트메뉴에 전체지도 메뉴 추가
+	#ifdef __IMPROVE_MAP_SYSTEM															//sun		: 9, Add full map menu to the Start menu
 		DECLAREAPPLET( AppMain_WndMap				, new CWndMapEx					);
 	#else 
 		DECLAREAPPLET( AppMain_WndMap				, new CWndMap					);
@@ -131,7 +131,7 @@
 #pragma region AddAllApplet
 
 //---------------------------------------------------------------------------------------------
-// 모든 애플릿을 추가한다.
+// Add all applets.
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -140,7 +140,7 @@ void CWndMgr::AddAllApplet()
 	PFLSHORTCUTKEY_UI pShortcutKey_UI = g_xKeyManager->GetShortcutKey_UI();
 
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	//				| 생성자						| ID							| 타이틀						| 아이콘						| 툴팁 텍스트										| 단축키
+	//				| Constructor						| ID							| Title						| Icon						| Tooltip text										| Hotkey
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	AddAppletFunc( AppMain_WndNavigator				, APP_NAVIGATOR               	, _T( "WndNavigator" )    		, _T( "Icon_Navigator.dds" )    , GETTEXT( TID_TIP_NAVIGATOR )						, pShortcutKey_UI->KeyNavigation		);	
 	AddAppletFunc( AppMain_WndQuest					, APP_QUEST_EX_LIST           	, _T( "WndQuest" )    			, _T( "Icon_Quest.dds" )		, GETTEXT( TID_TIP_QUEST )							, pShortcutKey_UI->KeyQuest				);
@@ -201,7 +201,7 @@ void CWndMgr::AddAllApplet()
 	if( CS_NOT_SUPPORTED != _GetContentState( CT_FLYFF_PIECE_SYSTEM ) )
 		AddAppletFunc( AppMain_WndFlyffPieceSystem	, APP_FLYFFCOUPONTRADE			, _T( "WndFlyffPieceSystem" )	, _T( "" )						, _T( "" )											,0										);
 
-//sun: 9, 스타트메뉴에 전체지도 메뉴 추가
+//sun: 9, Add full map menu to the Start menu
 #ifdef __IMPROVE_MAP_SYSTEM
 	AddAppletFunc( AppMain_WndMap					, APP_MAP_EX					, _T( "WndMap" )       			, _T( "Icon_Applet.dds" )		, GETTEXT( TID_TIP_MAP )							, pShortcutKey_UI->KeyWorldMap 			);
 #else 
@@ -209,7 +209,7 @@ void CWndMgr::AddAllApplet()
 #endif 
 
 
-//sun: 9차 전승관련 Clienet
+//sun: Round 9 Succession-related Clienet
 #ifdef __SKILL_UI16
 	AddAppletFunc( AppMain_WndSkill2				, APP_SKILL4					, _T( "WndSkill" )    			, _T( "Icon_Skill.dds" )		, GETTEXT( TID_TIP_SKILL )							, pShortcutKey_UI->KeySkill 			);
 #else	

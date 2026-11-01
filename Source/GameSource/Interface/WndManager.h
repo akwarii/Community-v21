@@ -7,7 +7,7 @@
 #endif 
 
 //---------------------------------------------------------------------------------------------
-// 헤더
+// Header
 //---------------------------------------------------------------------------------------------
 #pragma region HeaderInclude
 
@@ -23,51 +23,51 @@
 #endif 
 
 #include "WndPvp.h"						// PVP
-#include "WndLord.h"					// 12차 군주
-#include "WndParty.h"					// 파티
-#include "WndBank.h"					// 은행
-#include "WndHelp.h"					// 도움말
-#include "WndGuild.h"					// 길드
-#include "WndWorld.h"					// 월드
-#include "WndQuest.h"					// 퀘스트
+#include "WndLord.h"					// 12th: Lord
+#include "WndParty.h"					// Party
+#include "WndBank.h"					// Bank
+#include "WndHelp.h"					// Help
+#include "WndGuild.h"					// Guild
+#include "WndWorld.h"					// World
+#include "WndQuest.h"					// Quest
 #include "WndExtra.h"			
 #include "WndPetRes.h"			
 #include "WndPetSys.h"			
 #include "WndRankWar.h"
-#include "WndSealChar.h"				// 11차 케릭터 봉인 거래 기능
+#include "WndSealChar.h"				// 11th: Character sealing trade feature
 #include "WndCommItem.h"
 #include "WndRankInfo.h"
-#include "WndPiercing.h"				// 피어싱
+#include "WndPiercing.h"				// Piercing
 #include "WndSelectCh.h"
-#include "WndRoomList.h"				// 13차 하우징
+#include "WndRoomList.h"				// 13th: Housing
 #include "WndQuitRoom.h"				
-#include "WndMiniGame.h"				// 10차 미니게임
-#include "WndRankGuild.h"				// 길드순위
-#include "WndGuildBank.h"				// 길드은향
-#include "WndAwakening.h"				// 11차 각성, 축복
+#include "WndMiniGame.h"				// 10th: Mini-game
+#include "WndRankGuild.h"				// Guild ranking
+#include "WndGuildBank.h"				// Guild bank
+#include "WndAwakening.h"				// 11th: Awakening, Blessing
 #include "WndLvReqDown.h"
-#include "FLWndCostume.h"				// 코스튬
-#include "WndQuizEvent.h"				// 퀴즈 이벤트
-#include "WndRepairItem.h"				// 수리창
-#include "WndCollecting.h"				// 채집
-#include "WndChangeName.h"				// 이름변경
-#include "WndElldinsJar.h"				// 19차 엘딘의 항아리
-#include "WndSecretRoom.h"				// 12차 비밀의 방
-#include "WndRainbowRace.h"				// 13차 레인보우 레이스
+#include "FLWndCostume.h"				// Costume
+#include "WndQuizEvent.h"				// Quiz event
+#include "WndRepairItem.h"				// Repair window
+#include "WndCollecting.h"				// Gathering
+#include "WndChangeName.h"				// Name change
+#include "WndElldinsJar.h"				// 19th: Eldin's Jar
+#include "WndSecretRoom.h"				// 12th: Secret Room
+#include "WndRainbowRace.h"				// 13th: Rainbow Race
 #include "WndUpgradebase.h"
-#include "WndSummonAngel.h"				// 8차 엔젤 소환
-#include "WndMadrigalGift.h"			// 마드리갈의 선물
-#include "WndQuestQuickInfo.h"			// 퀘스트 빠른 정보
-#include "FLWndCancellation.h"			// 귀속해제
+#include "WndSummonAngel.h"				// 8th: Angel summon
+#include "WndMadrigalGift.h"			// Madrigal's Gift
+#include "WndQuestQuickInfo.h"			// Quest quick info
+#include "FLWndCancellation.h"			// Release binding
 #include "WndBlessingCancel.h"	
-#include "FLWndTeleporterMng.h"			// 텔레포트 지도
-#include "FLWndTreasurechest.h"			// 보물상자
+#include "FLWndTeleporterMng.h"			// Teleport map
+#include "FLWndTreasurechest.h"			// Treasure chest
 #include "WndGuildWarRequest.h"
 #include "WndInvenRemoveItem.h"
-#include "WndGuildCombat1to1.h"			// 11차 일대일 길드 대전
-#include "WndCommonInputCount.h"		// 공용 개수 입력 메시지 박스
-#include "WndCommonItemExchange.h"		// 범용 아이템 교환 
-#include "FLWndInventorySlotProc.h"		// 인벤토리 확장 
+#include "WndGuildCombat1to1.h"			// 11th: One-on-one guild battle
+#include "WndCommonInputCount.h"		// Common count input message box
+#include "WndCommonItemExchange.h"		// General-purpose item exchange
+#include "FLWndInventorySlotProc.h"		// Inventory expansion
 #include "WndChattingBlockingList.h"
 #include "WndGuildWarPeaceConfirm.h"
 #include "FLWndCharServerMovement.h" 
@@ -85,7 +85,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 전방선언
+// Forward declaration
 //---------------------------------------------------------------------------------------------
 #pragma region ForwardDeclearation
 
@@ -143,7 +143,7 @@ class CWndPartyUpgradeScroll;
 
 
 //---------------------------------------------------------------------------------------------
-// 정의
+// Definitions
 //---------------------------------------------------------------------------------------------
 #pragma region Definition
 
@@ -155,7 +155,7 @@ class CWndPartyUpgradeScroll;
 #define CLIENT_HEIGHT			FULLSCREEN_HEIGHT
 
 
-// 채팅 스타일
+// Chat style
 #define CHATSTY_GENERAL   		0x0001
 #define CHATSTY_WHISPER   		0x0002
 #define CHATSTY_SHOUT     		0x0004
@@ -175,7 +175,7 @@ class CWndPartyUpgradeScroll;
 
 #define PS_USE_MACRO			0x00000001
 #define PS_NOT_MACRO			0x00000002
-#define PS_REALADDING_CHATWND	0x00000004		//gmpbigsun: 채팅창에 실제로 들어가는 녀석
+#define PS_REALADDING_CHATWND	0x00000004		//gmpbigsun: the one that actually goes into the chat window
 
 typedef CMap<DWORD, DWORD, void *, void *> CMapDWordToPtr;
 
@@ -183,7 +183,7 @@ typedef CMap<DWORD, DWORD, void *, void *> CMapDWordToPtr;
 
 
 //---------------------------------------------------------------------------------------------
-// 구조체
+// Structures
 //---------------------------------------------------------------------------------------------
 #pragma region Structure
 
@@ -212,58 +212,58 @@ struct AppletFunc
 
 struct ToolTipItemTextColor
 {
-	DWORD dwName0;					// 이름 0단계
-	DWORD dwName1;					// 이름 1단계
-	DWORD dwName2;					// 이름 2단계
-	DWORD dwName3;					// 이름 3단계
-	DWORD dwName4;					// 이름 4단계
-	DWORD dwName5;					// 이름 5단계
-	DWORD dwGeneral;				// 일반
-	DWORD dwGeneralOption;			// 일반 옵션
-	DWORD dwPiercing;				// 피어싱
-	DWORD dwPlusOption;				// 플러스 옵션
-	DWORD dwResist;					// 속성 일반
-	DWORD dwResistFire;				// 속성 불
-	DWORD dwResistWater;			// 속성 물
-	DWORD dwResistEarth;			// 속성 땅
-	DWORD dwResistElectricity;		// 속성 전기
-	DWORD dwResistWind;				// 속성 바람
-	DWORD dwResistSM;				// 속성 상용화 무기
-	DWORD dwResistSM1;				// 속성 상용화 방어구
-	DWORD dwTime;					// 시간 및 효과
-	DWORD dwEffective0;				// 아이템 효능
-	DWORD dwEffective1;				// 아이템 효능1
-	DWORD dwEffective2;				// 아이템 효능2
-	DWORD dwEffective3;				// 아이템 효능3
-	DWORD dwRandomOption;			// 랜덤 옵션
-	DWORD dwEnchantOption;			// 인첸트 옵션
-	DWORD dwSetName;				// 세트 이름
-	DWORD dwSetItem0;				// 세트 목록(비착용시)
-	DWORD dwSetItem1;				// 세트 목록(착용시)
-	DWORD dwSetEffect;				// 세트 효과
-	DWORD dwGold;					// 가격
-	DWORD dwCommand;				// 설명
-	DWORD dwNotUse;					// 사용못함
-	DWORD dwAddedOpt1;				//무기추가옵션1
-	DWORD dwAddedOpt2;				//무기추가옵션2
-	DWORD dwAddedOpt3;				//무기추가옵션3
-	DWORD dwAddedOpt4;				//무기추가옵션4
-	DWORD dwAddedOpt5;				//무기추가옵션5
-	DWORD dwAddedOpt6;				//무기추가옵션6
-	DWORD dwAddedOpt7;				//무기추가옵션7
-	DWORD dwAddedOpt8;				//무기추가옵션8
-	DWORD dwAddedOpt9;				//무기추가옵션9
-	DWORD dwAwakening;				// 아이템 각성
-	DWORD dwBlessing;				// 여신의 축복
-	DWORD dwBlessingWarning;		// 여신의 축복 경고
-	DWORD dwBarunaRunePiercing;		// 바루나 룬 피어싱 
+	DWORD dwName0;					// Name stage 0
+	DWORD dwName1;					// Name stage 1
+	DWORD dwName2;					// Name stage 2
+	DWORD dwName3;					// Name stage 3
+	DWORD dwName4;					// Name stage 4
+	DWORD dwName5;					// Name stage 5
+	DWORD dwGeneral;				// General
+	DWORD dwGeneralOption;			// General option
+	DWORD dwPiercing;				// Piercing
+	DWORD dwPlusOption;				// Plus option
+	DWORD dwResist;					// Attribute: none
+	DWORD dwResistFire;				// Attribute: fire
+	DWORD dwResistWater;			// Attribute: water
+	DWORD dwResistEarth;			// Attribute: earth
+	DWORD dwResistElectricity;		// Attribute: electricity
+	DWORD dwResistWind;				// Attribute: wind
+	DWORD dwResistSM;				// Attribute: commercial weapon
+	DWORD dwResistSM1;				// Attribute: commercial armor
+	DWORD dwTime;					// Time and effect
+	DWORD dwEffective0;				// Item effect
+	DWORD dwEffective1;				// Item effect 1
+	DWORD dwEffective2;				// Item effect 2
+	DWORD dwEffective3;				// Item effect 3
+	DWORD dwRandomOption;			// Random option
+	DWORD dwEnchantOption;			// Enchant option
+	DWORD dwSetName;				// Set name
+	DWORD dwSetItem0;				// Set list (not equipped)
+	DWORD dwSetItem1;				// Set list (equipped)
+	DWORD dwSetEffect;				// Set effect
+	DWORD dwGold;					// Price
+	DWORD dwCommand;				// Description
+	DWORD dwNotUse;					// Unusable
+	DWORD dwAddedOpt1;				//Weapon additional option 1
+	DWORD dwAddedOpt2;				//Weapon additional option 2
+	DWORD dwAddedOpt3;				//Weapon additional option 3
+	DWORD dwAddedOpt4;				//Weapon additional option 4
+	DWORD dwAddedOpt5;				//Weapon additional option 5
+	DWORD dwAddedOpt6;				//Weapon additional option 6
+	DWORD dwAddedOpt7;				//Weapon additional option 7
+	DWORD dwAddedOpt8;				//Weapon additional option 8
+	DWORD dwAddedOpt9;				//Weapon additional option 9
+	DWORD dwAwakening;				// Item awakening
+	DWORD dwBlessing;				// Goddess's blessing
+	DWORD dwBlessingWarning;		// Goddess's blessing warning
+	DWORD dwBarunaRunePiercing;		// Varuna rune piercing
 };
 
 #pragma endregion Structure
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 메니져
+// Window manager
 //---------------------------------------------------------------------------------------------
 #pragma region WindowManager
 
@@ -276,7 +276,7 @@ class CWndMgr : public CWndBase
 public:
 
 
-	// 열거형
+	// Enumerations
 	enum 
 	{
 		FIRST_TC,
@@ -320,7 +320,7 @@ public:
 	HRESULT 									DeleteDeviceObjects( void );
 	HRESULT										RestoreDeviceObjects( void );
 
-	// 윈도우 메시지
+	// Window messages
 	void										AlighWindow( CRect rcOld, CRect rcNew );
 	virtual	BOOL								Initialize( CWndBase* pWndParent = NULL );
 	virtual	void								OnInitialUpdate( void );
@@ -347,13 +347,13 @@ public:
 	CTimer& 									GetBanningTimer( void );
 
 
-	// 퀘스트
+	// Quest
 	void 										OpenQuestItemInfo( CWndBase* pWndParent = NULL, FLItemBase* pItemBase = NULL );
 	void 										ChangeQuestItemInfo( FLItemBase* pItemBase = NULL );
 
 
-	BOOL										IsConsignmentMarket_Register( void );									// 중개거래 중 등록을 이용중인가?
-	BOOL										DoModalConsignmentMarket_Register( DWORD dwItemId );					// 해당 아이템으로 입력창을 띄워라
+	BOOL										IsConsignmentMarket_Register( void );									// Is registration being used during brokered trade?
+	BOOL										DoModalConsignmentMarket_Register( DWORD dwItemId );					// Open the input window with that item
 
 
 	void 										OpenTextBook( CWndBase* pWndParent = NULL, FLItemBase* pItemBase = NULL);
@@ -364,7 +364,7 @@ public:
 	void 										ChangeTextLetter( FLItemBase* pItemBase = NULL );
 
 
-	// 채팅
+	// Chat
 	void 										ParsingChat( CString string );
 	void 										WordChange( CString& rString );
 	void 										PutDefinedString( DWORD dwText, ... );
@@ -381,7 +381,7 @@ public:
 	void										OpenTitle( BOOL bFirstTime = FALSE );
 	BOOL										IsTitle( void )				{	return m_bTitle;		}
 
-	// 채집	
+	// Gathering
 	CCollectingWnd*								OpenCollecting( void );
 	BOOL										CloseCollecting(void);
 
@@ -394,7 +394,7 @@ public:
 	void										UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx );
 
 
-	// 메신져
+	// Messenger
 	CWndMessage*								GetMessage( LPCTSTR lpszFrom );
 	CWndMessage*								OpenMessage( LPCTSTR lpszFrom );
 	CWndInstantMsg*								GetInstantMsg( LPCTSTR lpszFrom );
@@ -402,7 +402,7 @@ public:
 	BOOL										UpdateMessage( LPCTSTR pszOld, LPCTSTR pszNew );
 
 
-	// 메시지 박스
+	// Message box
 	BOOL										OpenCustomBox( LPCTSTR strMessage, CWndMessageBox* pWndMessageBox, CWndBase* pWndParent = NULL );
 	BOOL										OpenMessageBox( LPCTSTR strMessage, UINT nType = MB_OK, CWndBase* pWndParent = NULL );
 	BOOL    									OpenMessageBoxUpper( LPCTSTR lpszMessage, UINT nType = MB_OK, BOOL bPostLogoutMsg = FALSE );
@@ -411,7 +411,7 @@ public:
 	CWndMessageBox*								GetMessageBox( void )		{	return 	m_pWndMessageBox;	}
 
 
-	// 톨팁
+	// Tooltip
 	void 										MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int flag = 0 );
 	void 										PutToolTip_Troupe( DWORD dwSkill, CPoint point, CRect* pRect );
 	void 										PutToolTip_Item( FLItemBase* pItemBase, CPoint point, CRect* pRect, int flag = 0 );
@@ -429,10 +429,10 @@ public:
 #else
 	void										PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit );
 #endif
-	void										PutRandomOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType = 0 );					// 양손무기 합성
-	void										PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit );							// 각성, 축복
-	void										PutBubbleTime( CEditString* pEdit );														// 버블 타임 ( 휴식 경험치 )
-	void 										PutPiercingOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType = 0 );					// 양손무기 합성
+	void										PutRandomOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType = 0 );					// Two-handed weapon synthesis
+	void										PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit );							// Awakening, Blessing
+	void										PutBubbleTime( CEditString* pEdit );														// Bubble time (rest EXP)
+	void 										PutPiercingOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType = 0 );					// Two-handed weapon synthesis
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	void										PutGemOpt( FLItemElem* pItemElem, CEditString* pEdit );
 #endif
@@ -451,22 +451,22 @@ public:
 	void 										PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit );
 	void 										PutChangedLook( FLItemElem* pItemElem, CEditString* pEdit );
 	void 										PutWeapon( FLItemElem* pItemElem, CEditString* pEdit );
-	void 										PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit );									// 9차 전승관련 Clienet
+	void 										PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit );									// 9th: Succession (Transcendence) related Client
 	void 										PutPetInfo( FLItemElem* pItemElem, CEditString* pEdit );
 	void 										PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit );
-	void 										PutSealChar( FLItemElem* pItemElem, CEditString* pEdit );									// 11차 케릭터 봉인 거래 기능
+	void 										PutSealChar( FLItemElem* pItemElem, CEditString* pEdit );									// 11th: Character sealing trade feature
 	void 										PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit );
 	void 										PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit );
 	void 										PutPetKind( FLItemElem* pItemElem, CEditString* pEdit );
-	void 										PutBind( FLItemElem* pItemElem, CEditString* pEdit );										// 귀속 여부 출력
-	void										PutHitPoint( FLItemElem* pItemElem, CEditString* pEdit );									// 19차 엘딘의 항아리
-	void										PutBarunaPearcing( FLItemElem* pItemElem, CEditString* pEdit );								// 바루나 피어싱
-	void										PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit );							// 양손무기 합성
+	void 										PutBind( FLItemElem* pItemElem, CEditString* pEdit );										// Display binding status
+	void										PutHitPoint( FLItemElem* pItemElem, CEditString* pEdit );									// 19th: Eldin's Jar
+	void										PutBarunaPearcing( FLItemElem* pItemElem, CEditString* pEdit );								// Varuna piercing
+	void										PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit );							// Two-handed weapon synthesis
 	void										PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit );
 	void										PutEquipItemText( CEditString* pEdit );
 
 
-	// 애플릿
+	// Applet
 	CWndBase*									CreateApplet( DWORD dwIdApplet );
 	void										DestroyApplet( void );
 	CWndBase*									GetApplet( DWORD dwIdApplet );
@@ -476,7 +476,7 @@ public:
 	AppletFunc*									GetAppletFunc( DWORD dwIdApplet );
 
 
-	// 윈도우 등록
+	// Window registration
 	LPWNDREGINFO								GetRegInfo( DWORD dwWndId );
 	BOOL										LoadRegInfo( LPCTSTR lpszFileName );
 	BOOL										SaveRegInfo( LPCTSTR lpszFileName );
@@ -485,22 +485,22 @@ public:
 	BOOL 										PutRegInfo( CWndNeuz* pWndNeuz, BOOL bOpen );
 
 
-	// 종료
-	void										PreDelete( CWndBase* pBase );					// 등록된 변수를 이용하지 않고 delete하는경우 불러줘야한다.
-	void										CloseBoundWindow(void);							// 아이템이 걸려 있거나, 아이템을 조작할 가능성이 있는 모든 창을 강제로 닫는다.
+	// Exit
+	void										PreDelete( CWndBase* pBase );					// Must be called when deleting without using the registered variable.
+	void										CloseBoundWindow(void);							// Forcibly close every window that has items attached or could manipulate items.
 	void										CloseFuncApp( void );
 	void										ClearAllWnd( void );
 	void										RestoreWnd( void );
 	void 										Free( void );
 
 
-	// 캡쳐
+	// Capture
 	BOOL										ScreenCapture( void );
 	BOOL										SaveJPG( LPCTSTR lpszName );	
 	BOOL										SaveBitmap( LPCTSTR lpszName );
 
-	// 커스텀 차일드
-	void 										RegisterCustomChild( CWndBase*& pWndChild );	//초기화 및 등록
+	// Custom child
+	void 										RegisterCustomChild( CWndBase*& pWndChild );	//Initialization and registration
 	void 										DeleteAllCustomChild( void );	
 
 
@@ -508,7 +508,7 @@ public:
 	BOOL 										EnableHUD( BOOL bEnable );						// HUD window ON/OFF
 
 
-	DWORD										GetDSTStringId( int nDstParam );				// 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+	DWORD										GetDSTStringId( int nDstParam );				// Improved piercing removal window and added Ultimate jewel removal window
 	BOOL										IsDstRate( int nDstParam );
 
 
@@ -517,7 +517,7 @@ public:
 	void										SetPlayer( CMover* pMover );
 	BOOL										CheckConfirm( FLItemBase* pItem );
 	CWndBase*									GetWndVendorBase( void );
-	BOOL 										IsMakingRevivalWnd( void );						// 부활창을 띄워도 되는가? 사실 CWndRevival에 static함수로 지원되는편이 나아보이지만...
+	BOOL 										IsMakingRevivalWnd( void );						// Is it OK to show the revival window? It would actually be better as a static function of CWndRevival, but...
 	CWndCommonInputCount*						GetWndCommonInputCount( CWndBase* pParentWnd );
 
 
@@ -542,48 +542,48 @@ protected:
 public:
 
 
-	// 윈도우 변수
-	CWndWorld*     								m_pWndWorld;							// 월드
-	CWndFaceShop*								m_pWndFaceShop;							// 외형변경
-	CWndBeautyShop*								m_pWndBeautyShop;						// 외형변경
-	CWndUseCouponConfirm*						m_pWndUseCouponConfirm;					// 쿠폰사용
-	CWndSummonAngel*							m_pWndSummonAngel;						// 천사소환
-	CWndShop*									m_pWndShop;								// 상점
-	CFLWndShop_Cart*							m_pWndShop_Cart;						// 상점 (카트)
-	CWndTrade*     								m_pWndTrade;							// 교환
-	CWndTradeGold* 								m_pWndTradeGold;						// 교환 (돈)
-	CWndConfirmTrade * 							m_pWndConfirmTrade;						// 교환
-	CWndTradeConfirm * 							m_pWndTradeConfirm;						// 교환
-	CWndBank*	   								m_pWndBank;								// 은행
-	CWndGuildBank*								m_pWndGuildBank;						// 길드은행
-	CWndPost*									m_pWndPost;								// 우편
-	CCollectingWnd*								m_pWndCollecting;						// 채집
-	CWndAwakening*								m_pWndAwakening;						// 각성
-	CWndDropItem*  								m_pWndDropItem;							// 아이템 드롭
-	CWndDropConfirm*  							m_pWndDropConfirm;						// 아이템 드롭
-	CWndSmeltJewel*								m_pWndSmeltJewel;						// 보석제련
+	// Window variables
+	CWndWorld*     								m_pWndWorld;							// World
+	CWndFaceShop*								m_pWndFaceShop;							// Appearance change
+	CWndBeautyShop*								m_pWndBeautyShop;						// Appearance change
+	CWndUseCouponConfirm*						m_pWndUseCouponConfirm;					// Coupon use
+	CWndSummonAngel*							m_pWndSummonAngel;						// Angel summon
+	CWndShop*									m_pWndShop;								// Shop
+	CFLWndShop_Cart*							m_pWndShop_Cart;						// Shop (cart)
+	CWndTrade*     								m_pWndTrade;							// Exchange
+	CWndTradeGold* 								m_pWndTradeGold;						// Exchange (money)
+	CWndConfirmTrade * 							m_pWndConfirmTrade;						// Exchange
+	CWndTradeConfirm * 							m_pWndTradeConfirm;						// Exchange
+	CWndBank*	   								m_pWndBank;								// Bank
+	CWndGuildBank*								m_pWndGuildBank;						// Guild bank
+	CWndPost*									m_pWndPost;								// Mail
+	CCollectingWnd*								m_pWndCollecting;						// Gathering
+	CWndAwakening*								m_pWndAwakening;						// Awakening
+	CWndDropItem*  								m_pWndDropItem;							// Item drop
+	CWndDropConfirm*  							m_pWndDropConfirm;						// Item drop
+	CWndSmeltJewel*								m_pWndSmeltJewel;						// Jewel refining
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-	CWndNewSmeltJewel*							m_pWndNewSmeltJewel;						// 보석제련(아이콘)
+	CWndNewSmeltJewel*							m_pWndNewSmeltJewel;						// Jewel refining (icon)
 #endif
-	CWndMixJewel*								m_pWndSmeltMixJewel;					// 보석제련
+	CWndMixJewel*								m_pWndSmeltMixJewel;					// Jewel refining
 #ifdef COSTUME_UPGRADE_MIX
-	CWndItemMix*								m_pWndSmeltItemMix;						// 아이템합성
+	CWndItemMix*								m_pWndSmeltItemMix;						// Item synthesis
 #endif
-	CWndLordTender*								m_pWndLordTender;						// 군주
-	CWndLordVote*								m_pWndLordVote;							// 군주
-	CWndLordState*								m_pWndLordState;						// 군주
-	CWndLordEvent*								m_pWndLordEvent;						// 군주
-	CWndLordSkillConfirm*						m_pWndLordSkillConfirm;					// 군주
-	CWndLordInfo*								m_pWndLordInfo;							// 군주
-	CWndLordRPInfo*								m_pWndLordRPInfo;						// 군주
-	CWndSecretRoomInfoMsgBox*					m_pWndSecretRoomMsg;					// 비밀의 방
-	CWndSecretRoomSelection*					m_pWndSecretRoomSelection;				// 비밀의 방
-	CWndSecretRoomOffer*						m_pWndSecretRoomOffer;					// 비밀의 방
-	CWndSecretRoomOfferState*					m_pWndSecretRoomOfferState;				// 비밀의 방
-	CWndSecretRoomChangeTaxRate*				m_pWndSecretRoomChangeTaxRate;			// 비밀의 방
-	CWndSecretRoomCheckTaxRate*					m_pWndSecretRoomCheckTaxRate;			// 비밀의 방
-	CWndSecretRoomBoard*						m_pWndSecretRoomBoard;					// 비밀의 방
-	CWndSecretRoomQuick*						m_pWndSecretRoomQuick;					// 비밀의 방
+	CWndLordTender*								m_pWndLordTender;						// Lord
+	CWndLordVote*								m_pWndLordVote;							// Lord
+	CWndLordState*								m_pWndLordState;						// Lord
+	CWndLordEvent*								m_pWndLordEvent;						// Lord
+	CWndLordSkillConfirm*						m_pWndLordSkillConfirm;					// Lord
+	CWndLordInfo*								m_pWndLordInfo;							// Lord
+	CWndLordRPInfo*								m_pWndLordRPInfo;						// Lord
+	CWndSecretRoomInfoMsgBox*					m_pWndSecretRoomMsg;					// Secret Room
+	CWndSecretRoomSelection*					m_pWndSecretRoomSelection;				// Secret Room
+	CWndSecretRoomOffer*						m_pWndSecretRoomOffer;					// Secret Room
+	CWndSecretRoomOfferState*					m_pWndSecretRoomOfferState;				// Secret Room
+	CWndSecretRoomChangeTaxRate*				m_pWndSecretRoomChangeTaxRate;			// Secret Room
+	CWndSecretRoomCheckTaxRate*					m_pWndSecretRoomCheckTaxRate;			// Secret Room
+	CWndSecretRoomBoard*						m_pWndSecretRoomBoard;					// Secret Room
+	CWndSecretRoomQuick*						m_pWndSecretRoomQuick;					// Secret Room
 	CWndSmeltSafety*							m_pWndSmeltSafety;
 	CWndSmeltSafetyConfirm*						m_pWndSmeltSafetyConfirm;
 	CWndQuickList* 								m_pWndQuickList;
@@ -633,16 +633,16 @@ public:
 	CWndGuildWarPeaceConfirm*					m_pWndGuildWarPeaceConfirm;
 	CWndGuildWarRequest*						m_pWndGuildWarRequest;
 	CWndGuildCombatState*						m_pWndGuildWarState;	
-	CWndGuildCombatRank_Person*					m_pWndGuildCombatRanking;				// 길드 대전
-	CWndGuildCombat1to1Offer*					m_pWndGuildCombatOffer;					// 길드 대전
-	CWndGuildCombatSelection*					m_pWndGuildCombatSelection;				// 길드 대전
-	CWndGuildCombatJoinSelection*				m_pWndGuildCombatJoinSelection;			// 길드 대전
-	CWndGuildCombatBoard*						m_pWndGuildCombatBoard;					// 길드 대전
-	CGuildCombatInfoMessageBox2*				m_pWndGuildCombatInfoMessageBox2;		// 길드 대전
-	CGuildCombatInfoMessageBox*					m_pWndGuildCombatInfoMessageBox;		// 길드 대전
-	CWndGuildCombatResult*						n_pWndGuildCombatResult;				// 길드 대전
-	CWndGuildCombat1to1Selection*				m_pWndGuildCombat1to1Selection;			// 길드 대전
-	CWndGuildCombat1to1Offer*					m_pWndGuildCombat1to1Offer;				// 길드 대전
+	CWndGuildCombatRank_Person*					m_pWndGuildCombatRanking;				// Guild war
+	CWndGuildCombat1to1Offer*					m_pWndGuildCombatOffer;					// Guild war
+	CWndGuildCombatSelection*					m_pWndGuildCombatSelection;				// Guild war
+	CWndGuildCombatJoinSelection*				m_pWndGuildCombatJoinSelection;			// Guild war
+	CWndGuildCombatBoard*						m_pWndGuildCombatBoard;					// Guild war
+	CGuildCombatInfoMessageBox2*				m_pWndGuildCombatInfoMessageBox2;		// Guild war
+	CGuildCombatInfoMessageBox*					m_pWndGuildCombatInfoMessageBox;		// Guild war
+	CWndGuildCombatResult*						n_pWndGuildCombatResult;				// Guild war
+	CWndGuildCombat1to1Selection*				m_pWndGuildCombat1to1Selection;			// Guild war
+	CWndGuildCombat1to1Offer*					m_pWndGuildCombat1to1Offer;				// Guild war
 	CWndBlessingCancel*							m_pWndBlessingCancel;
 	CWndPetAwakCancel*							m_pWndPetAwakCancel;	
 	CWndSelectCh*								m_pWndSelectCh;
@@ -651,23 +651,23 @@ public:
 	CWndFindWordGame*							m_pWndFindWordGame;
 	CWndKawiBawiBoGame*							m_pWndKawiBawiBoGame;
 	CWndKawiBawiBoGameConfirm*					m_pWndKawiBawiBoGameConfirm;
-	CWndRainbowRaceOffer*						m_pWndRainbowRaceOffer;					// 레인보우 레이스
-	CWndRainbowRaceInfo*						m_pWndRainbowRaceInfo;					// 레인보우 레이스
-	CWndRainbowRaceRule*						m_pWndRainbowRaceRule;					// 레인보우 레이스
-	CWndRainbowRaceRanking*						m_pWndRainbowRaceRanking;				// 레인보우 레이스
-	CWndRainbowRacePrize*						m_pWndRainbowRacePrize;					// 레인보우 레이스
-	CWndRainbowRaceMiniGameButton*				m_pWndRainbowRaceMiniGameButton;		// 레인보우 레이스
-	CWndRainbowRaceMiniGame*					m_pWndRainbowRaceMiniGame;				// 레인보우 레이스
-	CWndRainbowRaceMiniGameEnd*					m_pWndRainbowRaceMiniGameEnd;			// 레인보우 레이스
-	CWndRRMiniGameKawiBawiBo*					m_pWndRRMiniGameKawiBawiBo;				// 레인보우 레이스 (가위, 바위, 보)
-	CWndRRMiniGameDice*							m_pWndRRMiniGameDice;					// 레인보우 레이스 (주사위)
-	CWndRRMiniGameArithmetic*					m_pWndRRMiniGameArithmetic;				// 레인보우 레이스 (산수)
-	CWndRRMiniGameStopWatch*					m_pWndRRMiniGameStopWatch;				// 레인보우 레이스 (스톱워치)
-	CWndRRMiniGameTyping*						m_pWndRRMiniGameTyping;					// 레인보우 레이스 (타이핑) 
-	CWndRRMiniGameCard*							m_pWndRRMiniGameCard;					// 레인보우 레이스 (카드)
-	CWndRRMiniGameLadder*						m_pWndRRMiniGameLadder;					// 레인보우 레이스 순위
-	CWndCoupleMessage*							m_pWndCoupleMessage;					// 커플 시스템
-	CWndChangeAttribute*						m_pWndChangeAttribute;					// 제련 확장(속성, 일반)
+	CWndRainbowRaceOffer*						m_pWndRainbowRaceOffer;					// Rainbow Race
+	CWndRainbowRaceInfo*						m_pWndRainbowRaceInfo;					// Rainbow Race
+	CWndRainbowRaceRule*						m_pWndRainbowRaceRule;					// Rainbow Race
+	CWndRainbowRaceRanking*						m_pWndRainbowRaceRanking;				// Rainbow Race
+	CWndRainbowRacePrize*						m_pWndRainbowRacePrize;					// Rainbow Race
+	CWndRainbowRaceMiniGameButton*				m_pWndRainbowRaceMiniGameButton;		// Rainbow Race
+	CWndRainbowRaceMiniGame*					m_pWndRainbowRaceMiniGame;				// Rainbow Race
+	CWndRainbowRaceMiniGameEnd*					m_pWndRainbowRaceMiniGameEnd;			// Rainbow Race
+	CWndRRMiniGameKawiBawiBo*					m_pWndRRMiniGameKawiBawiBo;				// Rainbow Race (rock, paper, scissors)
+	CWndRRMiniGameDice*							m_pWndRRMiniGameDice;					// Rainbow Race (dice)
+	CWndRRMiniGameArithmetic*					m_pWndRRMiniGameArithmetic;				// Rainbow Race (arithmetic)
+	CWndRRMiniGameStopWatch*					m_pWndRRMiniGameStopWatch;				// Rainbow Race (stopwatch)
+	CWndRRMiniGameTyping*						m_pWndRRMiniGameTyping;					// Rainbow Race (typing)
+	CWndRRMiniGameCard*							m_pWndRRMiniGameCard;					// Rainbow Race (cards)
+	CWndRRMiniGameLadder*						m_pWndRRMiniGameLadder;					// Rainbow Race ranking
+	CWndCoupleMessage*							m_pWndCoupleMessage;					// Couple system
+	CWndChangeAttribute*						m_pWndChangeAttribute;					// Refine expansion (attribute, general)
 	CWndReSkillWarning*							m_pWndReSkillWarning;	
 	CWndFontEdit*								m_pWndFontEdit;
 	CWndPartyChangeName*						m_pWndPartyChangeName;
@@ -683,16 +683,16 @@ public:
 	CWndCloseExistingConnection*				m_pWndCloseExistingConnection;
 	CWndRandomScrollConfirm*					m_pWndRandomScrollConfirm;
 	CWndHelpInstant*							m_pWndHelpInstant;
-	CWndRoomList*								m_pWndRoomList;							// 하우징 시스템
+	CWndRoomList*								m_pWndRoomList;							// Housing system
 	CWndQuitRoom*								m_pWndQuitRoom;
 	CWndEquipBindConfirm*						m_pWndEquipBindConfirm;
 	CWndRestateConfirm*							m_pWndRestateConfirm;
-	CWndQuizEventConfirm*						m_pWndQuizEventConfirm;					// 퀴즈 이벤트
-	CWndQuizEventQuestionOX*					m_pWndQuizEventQuestionOX;				// 퀴즈 이벤트
-	CWndQuizEventQuestion4C*					m_pWndQuizEventQuestion4C;				// 퀴즈 이벤트
-	CWndQuizEventButton*						m_pWndQuizEventButton;					// 퀴즈 이벤트
-	CWndQuestDetail*							m_pWndQuestDetail;						// 퀘스트 (자세히)
-	CWndQuestQuickInfo*							m_pWndQuestQuickInfo;					// 퀘스트 (간단히)
+	CWndQuizEventConfirm*						m_pWndQuizEventConfirm;					// Quiz event
+	CWndQuizEventQuestionOX*					m_pWndQuizEventQuestionOX;				// Quiz event
+	CWndQuizEventQuestion4C*					m_pWndQuizEventQuestion4C;				// Quiz event
+	CWndQuizEventButton*						m_pWndQuizEventButton;					// Quiz event
+	CWndQuestDetail*							m_pWndQuestDetail;						// Quest (detailed)
+	CWndQuestQuickInfo*							m_pWndQuestQuickInfo;					// Quest (simple)
 	CWndCampusInvitationConfirm*				m_pWndCampusInvitationConfirm;
 	CWndCampusSeveranceConfirm*					m_pWndCampusSeveranceConfirm;
 	CWndBuffPetStatus*							m_pWndBuffPetStatus;
@@ -701,27 +701,27 @@ public:
 	CWndGHUpkeep*								m_pWndUpkeep;
 	CWndSelectAwakeCase*						m_pWndSelectAwakeCase;
 	CWndChattingBlockingList*					m_pWndChattingBlockingList;
-	CWndColosseumJoin*							m_pWndColosseumJoin;					// 콜로세움
-	CWndColosseumModelessBox*					m_pWndColosseumModeless;				// 콜로세움
-	CWndColosseumModalBox*						m_pWndColosseumModal;					// 콜로세움
-	CWndColosseumCleared*						m_pWndColosseumCleared;					// 콜로세움
-	CWndColosseumReadyToStart*					m_pWndColosseumReadyToStart;			// 콜로세움
-	CWndColosseumRetry*							m_pWndColosseumRetry;					// 콜로세움
-	CWndColosseumRanking*						m_pWndColosseumRanking;					// 콜로세움
-	CWndEArenaTeam*								m_pWndEArenaTeam;						// 이벤트 아레나 (유저)
-	CWndEArenaUserMessage_Summons*				m_pWndEArenaMessageBox;					// 이벤트 아레나 (소환메시지 박스)
-	CWndEArenaWinner*							m_pWndEArenaWinner;						// 이벤트 아레나 (승자패자 표시)
-	CWndScoreTitle*								m_pWndScoreTitle;						// 이벤트 아레나 (전광판)
-	CWndEArenaReferee*							m_pWndEArenaReferee;					// 이벤트 아레나 (관리자 메인)
-	CWndEArenaTeamMng*							m_pWndEArenaMng;						// 이벤트 아레나 (관리자 팀정보)
-	CFLWndTreasurechest_Open*					m_pWndTreasurechest;					// 보물상자
-	CFLWndTreasurechest_Result*					m_pWndTreasurechest_Result;				// 보물상자
-	CFLWndCharServerMovement_Warning*			m_pWndCharServerMovement_Warning;		// 보물상자
-	CFLWndCharServerMovement_Select*			m_pWndCharServerMovement_Select;		// 보물상자
-	CWndTargetInfo_HUD*							m_pWndTargetHUD;						// 타겟정보
-	CFLWndCostume_NPC*							m_pCostume_NPC;							// 코스튬
-	CWndDonation*								m_pWndDonation;							// 기부	
-	CWndDonationRanking*						m_pWndDonationRanking;					// 기부 순위
+	CWndColosseumJoin*							m_pWndColosseumJoin;					// Colosseum
+	CWndColosseumModelessBox*					m_pWndColosseumModeless;				// Colosseum
+	CWndColosseumModalBox*						m_pWndColosseumModal;					// Colosseum
+	CWndColosseumCleared*						m_pWndColosseumCleared;					// Colosseum
+	CWndColosseumReadyToStart*					m_pWndColosseumReadyToStart;			// Colosseum
+	CWndColosseumRetry*							m_pWndColosseumRetry;					// Colosseum
+	CWndColosseumRanking*						m_pWndColosseumRanking;					// Colosseum
+	CWndEArenaTeam*								m_pWndEArenaTeam;						// Event Arena (user)
+	CWndEArenaUserMessage_Summons*				m_pWndEArenaMessageBox;					// Event Arena (summon message box)
+	CWndEArenaWinner*							m_pWndEArenaWinner;						// Event Arena (winner/loser display)
+	CWndScoreTitle*								m_pWndScoreTitle;						// Event Arena (scoreboard)
+	CWndEArenaReferee*							m_pWndEArenaReferee;					// Event Arena (admin main)
+	CWndEArenaTeamMng*							m_pWndEArenaMng;						// Event Arena (admin team info)
+	CFLWndTreasurechest_Open*					m_pWndTreasurechest;					// Treasure chest
+	CFLWndTreasurechest_Result*					m_pWndTreasurechest_Result;				// Treasure chest
+	CFLWndCharServerMovement_Warning*			m_pWndCharServerMovement_Warning;		// Treasure chest
+	CFLWndCharServerMovement_Select*			m_pWndCharServerMovement_Select;		// Treasure chest
+	CWndTargetInfo_HUD*							m_pWndTargetHUD;						// Target info
+	CFLWndCostume_NPC*							m_pCostume_NPC;							// Costume
+	CWndDonation*								m_pWndDonation;							// Donation
+	CWndDonationRanking*						m_pWndDonationRanking;					// Donation ranking
 	CFLWndTeleporterMng*						m_pWndTeleporterMng;
 	CWndConsignmentMarket*						m_pWndProxyMarket;
 	CWndComposeTwohandWeapon*					m_pWndComposeTwoWeapon;
@@ -740,25 +740,25 @@ public:
 	CWndChangeClass1*							m_pWndChangeClass1;
 	CWndChangeClass2*							m_pWndChangeClass2;
 	CWndCoupon100722*							m_pWndCoupon1000722;
-	CWndReawakening*							m_pWndReawakening;						// 각성 재 굴림
-	CWndPartyUpgradeScroll*						m_pWndPartyUpgradeScroll;				// 극단 성장의 두루마리
+	CWndReawakening*							m_pWndReawakening;						// Awakening reroll
+	CWndPartyUpgradeScroll*						m_pWndPartyUpgradeScroll;				// Party growth scroll
 	CWndCommonInputCount*						m_pWndCommonInputCount;
 
-	CWndTaskMenu*								m_pWndMenu;								// 메뉴
-	CWndDialog*									m_pWndDialog;							// 다이얼로그	
-	CWndCommonItemExchange*						m_pWndCommonItemExchange;				// 범용 아이템 교환
-	CWndTaskBar*								m_pWndTaskBar;							// 작업 바
-	CWndCommand*   								m_pWndCommand;							// 명령
-	CWndMessageBox*								m_pWndMessageBox;						// 메시지 박스
-	CWndMessageBoxUpper*						m_pWndMessageBoxUpper;					// 메시지 박스
+	CWndTaskMenu*								m_pWndMenu;								// Menu
+	CWndDialog*									m_pWndDialog;							// Dialog
+	CWndCommonItemExchange*						m_pWndCommonItemExchange;				// General-purpose item exchange
+	CWndTaskBar*								m_pWndTaskBar;							// Taskbar
+	CWndCommand*   								m_pWndCommand;							// Command
+	CWndMessageBox*								m_pWndMessageBox;						// Message box
+	CWndMessageBoxUpper*						m_pWndMessageBoxUpper;					// Message box
 	CWndBase*      								m_pWndActiveDesktop;
 	CWndStatDice*								m_pWndStatDice;
 #ifdef PAT_LOOTOPTION
-	CWndPetLootOption*							m_pWndPetLootOption;				// 펫 루팅 옵션 박스
+	CWndPetLootOption*							m_pWndPetLootOption;				// Pet looting option box
 #endif // PAT_LOOTOPTION
 	
 #ifdef CARD_UPGRADE_SYSTEM
-	CWndCardUpgrade*							m_pWndCardUpgrade;					// 카드 업그레이드
+	CWndCardUpgrade*							m_pWndCardUpgrade;					// Card upgrade
 #endif	// CARD_UPGRADE_SYSTEM
 
 #ifdef __GUILD_HOUSE_MIDDLE
@@ -779,9 +779,9 @@ public:
 	BOOL										m_bConnect;
 	BOOL										m_clearFlag;
 	BOOL										m_bAllAction;
-	BOOL										m_bWaitRequestMail;						// 우편 요청을 기다리고 있는가?
+	BOOL										m_bWaitRequestMail;						// Is it waiting for a mail request?
 
-	bool										m_bIsOpenLordSkill;						// 군주 스킬이 열렸나?
+	bool										m_bIsOpenLordSkill;						// Is the lord skill window open?
 
 	DWORD										m_dwSavePlayerTime;
 	DWORD										m_dwSkillTime[MAX_SKILL];
@@ -803,7 +803,7 @@ public:
 	CMapDWordToPtr  							m_mapWndRegInfo;
 	CMapDWordToPtr								m_mapWndApplet;
 
-	std::list<int>									m_tempWndId;							// 8차 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off
+	std::list<int>									m_tempWndId;							// 8th: use 'T' key, hide opponent level, toggle all windows on screen On/Off
 
 	CUIntArray   								m_aChatColor ;
 	CUIntArray   								m_aChatStyle ;

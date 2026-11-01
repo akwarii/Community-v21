@@ -8,7 +8,7 @@
 ///////////////////////////////////////////////////////////////////
 // class CIMEMgr
 // Remark:
-//	IME 의 상태를 관리한다.
+//	Manages the IME state.
 //   
 ///////////////////////////////////////////////////////////////////
 CIMEMgr	g_imeMgr;
@@ -863,8 +863,8 @@ bool CIMEMgr::IsUs()
 ///////////////////////////////////////////////////////////////////
 // class CWndCandList
 // Remark:
-//   일본어나 중국어는 입력 이후 유사어 리스트를 통해 단어를 고른다.
-//   CWndCandList는 그 유사어를 선택할 수 있게하는 팝업 윈도다.
+//   For Japanese or Chinese, a word is chosen from a list of similar words after input.
+//   CWndCandList is a popup window that lets you select from those similar words.
 //
 ///////////////////////////////////////////////////////////////////
 CWndCandList::CWndCandList() 
@@ -900,15 +900,15 @@ void CWndCandList::UpdateCandList( CPoint windowPos )
 	{
 		m_nPageStart = nPageStart; 
 		g_imeMgr.NotifyIME( m_hWnd, NI_SETCANDIDATE_PAGESTART, 0, nPageStart );
-		// ImmNotifeIME를 하게 되면 다시 이 함수를 부른다. 그렇게 되면 위에 ResetContent를 실행하게 되므로
-		// 스크롤 포지션이 다시 리셋된다. 이 부분이 맨 마지막에 실행되므로 여기서 스크롤 포지션을 세팅해야한다.
+		// Calling ImmNotifeIME calls this function again. Then ResetContent above gets executed,
+		// so the scroll position is reset again. Since this part is executed last, the scroll position must be set here.
 		m_wndScrollBar.SetScrollPos( nPageStart );
 		m_nScrollPos = nPageStart;
 		return;
 	}
-	// 리셋을 하면 스크롤 포지션이 초기화 된다. 
-	// 스크롤 바를 눌러서 스크롤 위치가 조절된 상태라면 초기화가 되면
-	// 안되기 때문에 현재 스크롤 포지션을 저장해 둔다.
+	// Resetting initializes the scroll position.
+	// If the scroll position had been adjusted by pressing the scroll bar, it must not be initialized
+	// on reset, so save the current scroll position.
 	int nScrollPos = m_wndScrollBar.GetScrollPos();
 	ResetContent();
 
@@ -939,14 +939,14 @@ void CWndCandList::UpdateCandList( CPoint windowPos )
 	AdjustWndBase();
 	RestoreDeviceObjects();
 	
-	// 9개의 배수로 갯수를 채운다.
+	// Fill the count up to a multiple of 9.
 	int nDiv2 = 9 - ( candidateList.dwCount % 9 );
 	if( nDiv2 < 9 )
 	{
 		for( int i = 0; i < nDiv2; i++ )
 			AddString( "" );
 	}
-	// 스크롤 포지션을 복원한다.
+	// Restore the scroll position.
 	m_wndScrollBar.SetScrollPos( nScrollPos );
 	SetCurSel( candidateList.dwSelection );
 }
@@ -990,7 +990,7 @@ void CWndCandList::OnInitialUpdate()
 	if( nNum < 5 ) nNum = 5;
 	SetWndRect( CRect( 0, 0, 150, nNum * ( GetFontHeight() + 3 ) + 8 ) );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndCandList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	SetTitle( _T( "World" ) );
@@ -998,27 +998,27 @@ BOOL CWndCandList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	CWndBase::Create( WBS_TOPMOST, rect, pWndParent, APP_COMMAND );
 	AdjustWndBase();
 	RestoreDeviceObjects();
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return TRUE;
 } 
 void CWndCandList::OnLButtonUp( UINT nFlags, CPoint point ) 
 { 
 	CWndListBox::OnLButtonUp( nFlags, point );
-	// 클릭했을 경우 리스트박스의 현재 셀렉트된 것을 Ime에게 선택했다고 알린다.
+	// On click, notify the Ime that the currently selected item of the list box was chosen.
 	g_imeMgr.NotifyIME( m_hWnd, NI_SELECTCANDIDATESTR,0,GetCurSel());
-	// 선택 이후 유사어 리스트를 닫으라고 Ime알린다.
+	// After selection, tell the Ime to close the similar-word list.
 	m_pParentWnd->PostMessage( WM_CLOSECANDIDATE );
 } 
 void CWndCandList::OnKillFocus(CWndBase* pNewWnd)
 {
-	// 마우스 커서로 다른 창을 클릭하거나 포커스를 변경했을 경우 단어 조합을 완료한다.
-	// 완료 조건은 pNewWnd가 NULL이 아니어야한다. (NULL일 때는 창이 파괴될 때 외에는 없다.)
-	// 즉, 포커스가 다른 창으로 변경될 때만 조합을 완결하는 것이다.
-	// 그리고 현재창의 프레임윈도와 새윈도의 프레임윈도가 다르면 포커스가 이전된 것으로 간주한다.
+	// Complete word composition when another window is clicked with the mouse cursor or the focus is changed.
+	// The completion condition is that pNewWnd must not be NULL. (NULL only occurs when the window is destroyed.)
+	// In other words, composition is completed only when the focus changes to another window.
+	// And if the frame window of the current window differs from the frame window of the new window, the focus is considered transferred.
 	if( pNewWnd && pNewWnd != m_pParentWnd->GetParentWnd() )
 	{
-		// 단어 조합을 완료하라는 매시지를 Ime에게 보낸다.
-		// 보통 완료는 유사어 창이 열려 있으면 닫으면서 완료하고 열리 있지 않으면 그냥 완료한다.
+		// Send the Ime a message to complete word composition.
+		// Normally, completion closes the similar-word window if it is open, and just completes if it is not open.
 		g_imeMgr.CompleteComposition(m_hWnd);
 	}
 }
@@ -1102,7 +1102,7 @@ void CWndHCandList::OnDraw( C2DRender* p2DRender )
 ///////////////////////////////////////////////////////////////////////////////
 // class CReadingList
 // 
-// CandidateList 와 흡사한 ReadingList 이다.
+// A ReadingList similar to CandidateList.
 ///////////////////////////////////////////////////////////////////////////////
 void CReadingList::UpdateReading(CPoint windowPos)
 {
@@ -1195,7 +1195,7 @@ CWndEdit::CWndEdit()
 {
 	m_pFont = NULL;
 
-	m_bEnableModeChange = FALSE; // 한영 전환 가능한가?
+	m_bEnableModeChange = FALSE; // Can Korean/English be toggled?
 
 	// override
 	m_bCaretVisible = TRUE;
@@ -1247,7 +1247,7 @@ BOOL CWndEdit::Create(HWND hwnd,DWORD dwStyle,const RECT& rect,CWndBase* pParent
 }
 
 
-// 창을 생성한다.
+// Create the window.
 BOOL CWndEdit::Create(HWND hwnd,DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID, int nFontColorR, int nFontColorG, int nFontColorB )
 {
 	if(hwnd) m_hWnd = hwnd;
@@ -1291,7 +1291,7 @@ void CWndEdit::OnSetFocus(CWndBase* pOldWnd)
 	if( IsWndStyle( EBS_READONLY ) == TRUE )
 		return;
 
-	// Edit창에 포커스가 올 경우 눌린 이동키에 대한 해제를 하자.
+	// When focus comes to the Edit window, release the pressed movement keys.
 	const PFLSHORTCUTKEY_CONTROL pShortcutKey = g_xKeyManager->GetShortcutKey_Control();
 
 	g_bKeyTable[ pShortcutKey->KeyUp 	] = FALSE;
@@ -1320,8 +1320,8 @@ void CWndEdit::OnSetFocus(CWndBase* pOldWnd)
 		g_imeMgr.InputLangChange(m_hWnd, hkl);
 		Empty();
 	}
-	// 입력 완료할 때 m_stringBack을 제대로 지우면 여기서는 안해도 된다.
-	// 여기서하게 되면 입력중인 스트링이 사라질 수도 있다.
+	// If m_stringBack is cleared properly when input completes, this is not needed here.
+	// Doing it here may make the string being typed disappear.
 	//m_stringBack.Empty();
 
 	CWndText::OnSetFocus( pOldWnd );
@@ -1354,7 +1354,7 @@ void CWndEdit::SetWndRect(CRect rectWnd, BOOL bOnSize )
 }
 void CWndEdit::PaintFrame(C2DRender* p2DRender)
 {
-	//gmpbigsun: 타일방식에서 부모의 텍스쳐가 지정이 안되어있을때 
+	//gmpbigsun: In tile mode, when the parent's texture is not specified
 	if( m_bForceDrawFrame )
 	{
 		CRect rect = GetWindowRect();
@@ -1370,19 +1370,19 @@ BOOL CWndEdit::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 		m_pApp->SetDeviceCursor( m_hEditCursor );
 	return TRUE;
 }
-// 마우스 왼쪽 버튼을 에디트 창에 누르면 조합이 완료된다.
-// 이는 조합시 다른 오동작을 방지하기 위해 클릭하면 무조건 조합을 완료하게 한 것이다.
+// Pressing the left mouse button on the edit window completes composition.
+// This is to prevent other malfunctions during composition, so a click always completes composition.
 void CWndEdit::OnLButtonDown( UINT nFlags, CPoint point )
 {
 	if( IsWndStyle( EBS_READONLY ) == TRUE )
 		return;
 
-	// 조합 완료 매지시를 ime에게 보낸다.
+	// Send the composition-complete message to the ime.
 	g_imeMgr.CompleteComposition(m_hWnd);
 	CWndText::OnLButtonDown( nFlags, point );
 }
 // CWndText overide
-// 캐럿을 그린다. 국가마다 캐럿모양이 다를 수 있다. 한글은 박스 형태의 캐럿모양이다.
+// Draw the caret. The caret shape may differ by country. For Korean it is a box-shaped caret.
 void CWndEdit::DrawCaret(C2DRender* p2DRender)
 {
 	DWORD dwFillColor( WNDFONTCOLOR_BLACK );
@@ -1451,7 +1451,7 @@ void CWndEdit::OnKeyEnd()
 
 		if( (int)( m_dwOffset ) < m_string.GetLength() || chr == '\n' )
 		{
-			if( IsDBCSLeadByte( chr ) && IsDBCSLeadByte( chr2 ) ) // KS 한글?
+			if( IsDBCSLeadByte( chr ) && IsDBCSLeadByte( chr2 ) ) // KS Hangul?
 			{
 				if( m_dwOffset > 1 ) m_dwOffset -= 2;
 			}
@@ -1609,11 +1609,11 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 	switch( msg )
 	{ 
 /*
-	case WM_INPUTLANGCHANGE:       // 키보드 레이아웃이 바뀌는 경우 IME를 초기화      
+	case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes      
 		OnInputLangChange(wparam, lparam);
 		return TRUE;
 */
-    case WM_INPUTLANGCHANGE:       // 키보드 레이아웃이 바뀌는 경우 IME를 초기화      
+    case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes
 		{
 			if( PRIMARYLANGID((WORD)lparam) != LANG_ENGLISH) 
 				OnInputLangChange(wparam,lparam);
@@ -1622,7 +1622,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			
 			return TRUE;
 		}
-	case WM_IME_STARTCOMPOSITION:     // 글자 조합의 시작. WM_IME_COMPOSITION 메시지를           // 받을 준비를 한다. 
+	case WM_IME_STARTCOMPOSITION:     // Start of character composition. Get ready to receive the WM_IME_COMPOSITION message.
 		{
 			if(!IsEmptyBlock())
 				DeleteBlock();
@@ -1630,7 +1630,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			OnIMEStartComposition(wparam,lparam);
 		}
 		return TRUE;    
-	case WM_IME_COMPOSITION:          // 현재 조합중인 문자열이나 완성된 문자열을 얻어서 화면 출력 
+	case WM_IME_COMPOSITION:          // Get the string being composed or the completed string and display it on screen
 		{
 			if(!IsEmptyBlock())
 				DeleteBlock();
@@ -1638,7 +1638,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			OnIMEComposition(wparam,lparam);
 		}
 		return TRUE;    
-	case WM_IME_ENDCOMPOSITION:          // 글자 조합의 끝. 조합된 문자열 처리를 끝낸다          break; 
+	case WM_IME_ENDCOMPOSITION:          // End of character composition. Finish handling the composed string          break;
 		{
 			if(!IsEmptyBlock())
 				DeleteBlock();
@@ -1648,7 +1648,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			FLTRACE_LOG( PROGRAM_NAME, _T( "WM_IME_ENDCOMPOSITION" ) );
 		}
 		return TRUE;    
-	case WM_IME_SETCONTEXT:						// 글자 조합 윈도우와 한자 변환 윈도우를 표시하지 않게 바꿈
+	case WM_IME_SETCONTEXT:						// Changed so that the composition window and the Chinese character conversion window are not displayed
 		OnIMESetContext(wparam,lparam);
 		return TRUE;     
 	case WM_IME_NOTIFY:        
@@ -1805,23 +1805,23 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 	}
 	return FALSE;
 }
-// 알파벳 모드로 변경한다. 모드 플렉이 있으므로 상태를 알수 있다.
-// 모드를 알고 있어야 ime이 리셋후에 다시 모드를 복원할 수 있다.
+// Change to alphabet mode. There is a mode flag so the state can be known.
+// The mode must be known so that the ime can restore the mode after a reset.
 void CWndEdit::SetAlphaNumericMode()
 {
 	m_bImeNativeMode = FALSE;
 	SetAlphaNumeric();
 }
-// 국가 모드로 변경한다. 모드 플렉이 있으므로 상태를 알수 있다.
-// 모드를 알고 있어야 ime이 리셋후에 다시 모드를 복원할 수 있다.
+// Change to the national-language mode. There is a mode flag so the state can be known.
+// The mode must be known so that the ime can restore the mode after a reset.
 void CWndEdit::SetNativeMode()
 {
 	m_bImeNativeMode = TRUE;
 	SetNative();
 }
-// ime 언어 변경 여부를 세팅한다.
-// 특정 언어로 유지하게 하는 기능을 한다.
-// 영문에서 한글로 변경하지 못하게 한다던가..
+// Set whether the ime language can be changed.
+// It works to keep a specific language.
+// For example, prevent switching from English to Korean..
 void CWndEdit::EnableModeChange( BOOL bEnable )
 {
 	if( bEnable )
@@ -1843,13 +1843,13 @@ void CWndEdit::EnableModeChange( BOOL bEnable )
 }
 ///////////////////////////////////////////////////////////////
 // public static
-// 알파벳 상태로 변경한다. 
+// Change to the alphabet state.
 void CWndEdit::SetAlphaNumeric()
 {
 	g_imeMgr.SetOpenStatus(m_hWnd, FALSE);
 }
 
-// 현재 기본으로 세팅된 국가 언어 상태로 변경한다.
+// Change to the currently default-configured national-language state.
 void CWndEdit::SetNative()
 {
 	g_imeMgr.SetOpenStatus(m_hWnd, TRUE);
@@ -1988,17 +1988,17 @@ LONG CWndEdit::OnIMEControl(WPARAM dwCommand, LPARAM dwData)
 // WM_CHAR
 void CWndEdit::OnChar_(UINT nChar)
 {
-// 영문자를 입력할 때, 채팅 창의 가로 크기를 넘기지 못하는 문제 수정 - 2009/11/05
+// Fixed the problem where English letters typed could exceed the horizontal size of the chat window - 2009/11/05
 // 	if( !IsWndStyle( EBS_AUTOHSCROLL ) && !IsWndStyle( EBS_AUTOVSCROLL ) )
 // 	{
-// 		CString strTemp = m_string + (CHAR)nChar; // 길이를 확인하기 위해서 일단 뒤에 str을 추가한다.
+// 		CString strTemp = m_string + (CHAR)nChar; // Append str at the end first to check the length.
 // 		if( m_pFont->GetTextExtent( strTemp ).cx >= GetClientRect().Width() )
 // 			return;
 // 		FLTRACE_LOG( PROGRAM_NAME, _T( "(UINT nChar = %x)" ),nChar );
 
 	if( ( nChar == 8 ) || ( nChar == 27 )) // backspace
 	{
-		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL) //홍콩 Quick IME관련 m_stringBack갱신
+		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL) //Hong Kong Quick IME related m_stringBack update
 			m_stringBack = m_string;
 		
 		return;
@@ -2051,7 +2051,7 @@ void CWndEdit::OnChar_(UINT nChar)
 	{
 		DeleteBlock();
 
-		// 콘트롤 문자면 리턴 
+		// Return if it is a control character
 		if( iscntrl( nChar ) )
 			return;
 
@@ -2078,7 +2078,7 @@ void CWndEdit::OnChar_(UINT nChar)
 		
 		m_dwOffset++;
 
-		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL && isgraph(nChar)) //홍콩 Quick IME관련 m_stringBack갱신
+		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL && isgraph(nChar)) //Hong Kong Quick IME related m_stringBack update
 			m_stringBack = m_string;
 		
 		m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
@@ -2380,7 +2380,7 @@ BOOL CWndEdit::GetEditNum64( OUT __int64& val )
 
 void		CWndEdit::SetTextSelectBlock(DWORD dwBegin,DWORD dwEnd)
 {
-	//텍스트 선택 블럭
+	//Text selection block
 	BlockSetStyle(ESSTY_BLOCK);
 	m_dwBlockBegin = dwBegin;
 	m_dwBlockEnd = dwEnd;

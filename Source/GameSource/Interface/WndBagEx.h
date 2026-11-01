@@ -1,7 +1,7 @@
 #ifndef __WNDBAGEX__H
 #define __WNDBAGEX__H
 
-//sun: 11, ¡÷∏”¥œ
+//sun: 11, Pouch
 class CWndBagEx : public CWndNeuz 
 { 
 public: 

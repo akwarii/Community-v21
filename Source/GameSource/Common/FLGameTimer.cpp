@@ -75,12 +75,12 @@
 //	m_tStart				= ::_time64( NULL );
 //	m_dwStartTick			= ::GetTickCount();
 //	const struct tm * tm	= ::_localtime64( &m_tStart );
-//	const long nGameSecond	= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;			//오차 ( 999 millisecond * 6 )
+//\tconst long nGameSecond\t= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;\t\t\t//Error ( 999 millisecond * 6 )
 //	GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
 //	//m_nnStartGameTick		= nGameSecond * 
 //}
 //
-//FLTm		FLGameTimer_Server::ToRealTime( const FLGameTime & gameTime )	//배수만큼의 오차 ㄷㄷ
+//FLTm\t\tFLGameTimer_Server::ToRealTime( const FLGameTime & gameTime )\t//Error by the multiplier
 //{
 //	const long nGameSecond		= ToGameSecond( gameTime );
 //	const long nStartGameSecond = ToGameSecond( m_StartGameTime );
@@ -118,9 +118,9 @@ FLGameTimerCommon::FLGameTimerCommon()
 : m_tmStart( INVALID_DATETIME )
 {
 	m_tmStart				= DATE_TIMER().GetCurrentTime();
-	const long nGameSecond	= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;			//오차 ( 999 millisecond * 6 )
+	const long nGameSecond	= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;			//Error ( 999 millisecond * 6 )
 	GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
-	AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );			// 게임 시간은 1일 부터 시작
+	AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );			// Game time starts from day 1
 
 	m_dwStartTick			= ::GetTickCount();
 }
@@ -150,7 +150,7 @@ FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 #if !defined( __CLIENT )
 	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 
-	// 진행된 초시간 구하기.
+	// Get the elapsed seconds.
 	__time64_t tStartSecond;
 	BOOL bRet				= FLDateTimeToTimeT( tStartSecond, m_tmStart );
 	RELEASE_ASSERT( bRet == TRUE );		//@@@@@@@@@@@@@@@@
@@ -158,13 +158,13 @@ FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 	bRet					= FLDateTimeToTimeT( tCurrSecond, tmCurr );
 	RELEASE_ASSERT( bRet == TRUE );		//@@@@@@@@@@@@@@@@
 
-	// Game 시간 계산
+	// Game time calculation
 	FLGameTime ret			= m_StartGameTime;
 	AddSecond( ret, ( tCurrSecond - tStartSecond ) * TIME_SPEED_MULTIPLE );
 #else
 	const DWORD dwDistTick	= ::GetTickCount() - m_dwStartTick;			
 
-	// Game 시간 계산
+	// Game time calculation
 	FLGameTime ret			= m_StartGameTime;
 	AddSecond( ret, ( ( __int64 )dwDistTick * TIME_SPEED_MULTIPLE * DATE_TIMER().GetMultiple() ) / 1000 );
 #endif //__CLIENT
@@ -196,20 +196,20 @@ void FLGameTimerCommon::AddSecond( FLGameTime & o_GameTime, const __int64 nnSeco
 }
 
 
-FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//변경한것을 또 변경하고하면  나누기 배수만큼의 오차
+FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//Changing something that was already changed gives an error of the divisor multiple
 {
-	// 시작된 time_t 구하기
+	// Get the started time_t
 	__time64_t tStartSecond;
 	const BOOL bRet				= FLDateTimeToTimeT( tStartSecond, m_tmStart );
 	RELEASE_ASSERT( bRet == TRUE );		//@@@@@@@@@@@@@@@@
 
-	// 진행된 시간 계산
+	// Calculate the elapsed time
 	const long nGameSecond		= ToGameSecond( gameTime );
 	const long nStartGameSecond = ToGameSecond( m_StartGameTime );
 
 	const long nDiffRealSecond	= ( nGameSecond - nStartGameSecond ) / TIME_SPEED_MULTIPLE;
 
-	// 실제 시간 계산.
+	// Real time calculation.
 	const __time64_t tReal		= tStartSecond + nDiffRealSecond;
 	FLTm tm;
 	if( FLTimeTToDateTime( tm, tReal ) == FALSE )
@@ -224,9 +224,9 @@ FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//변경한것을 
 ////: m_tmStart( INVALID_DATETIME )
 //{
 //	//m_tmStart				= DATE_TIMER().GetCurrentTime();
-//	//const long nGameSecond	= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;			//오차 ( 999 millisecond * 6 )
+//\t//const long nGameSecond\t= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;\t\t\t//Error ( 999 millisecond * 6 )
 //	//GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
-//	//AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );			// 게임 시간은 1일 부터 시작
+//\t//AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );\t\t\t// Game time starts from day 1
 //}
 //
 //FLGameTimer_Server::~FLGameTimer_Server()
@@ -240,7 +240,7 @@ FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//변경한것을 
 ////	//m_tStart				= ::_time64( NULL );
 ////	//m_dwStartTick			= ::GetTickCount();
 ////	//const struct tm * tm	= ::_localtime64( &m_tStart );
-////	//const long nGameSecond	= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;			//오차 ( 999 millisecond * 6 )
+////\t//const long nGameSecond\t= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;\t\t\t//Error ( 999 millisecond * 6 )
 ////	//GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
 ////
 ////

@@ -4,7 +4,7 @@
 #define		CALL_CHILD_WND(x) for(int i = 0; i < m_wndArray.GetSize(); i++) if(((CWndBase*)m_wndArray.GetAt(i))->x == FALSE) break;
 
 //---------------------------------------------------------------------------------------------
-// 정적 변수 
+// Static variables 
 //---------------------------------------------------------------------------------------------
 HWND      			CWndBase::m_hWnd			= NULL;
 CWndBase* 			CWndBase::m_pWndRoot		= NULL;
@@ -34,7 +34,7 @@ SHORTCUT  			CWndBase::m_GlobalShortcut;
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CWndBase::CWndBase()
 :	m_pVB( NULL )
@@ -96,7 +96,7 @@ CWndBase::CWndBase()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CWndBase::~CWndBase()
 {
@@ -118,8 +118,8 @@ CWndBase::~CWndBase()
 
 	if(IsWndRoot())
 	{
-		RemoveDestroyWnd();			// Destroy 설정된 것 모두 제거 
-		DestroyAllWnd( this );		// 나머지 파괴 안된 윈도 삭제 
+		RemoveDestroyWnd();			// Destroy: remove everything that was set 
+		DestroyAllWnd( this );		// Delete the remaining windows that were not destroyed 
 
 	}
 
@@ -129,8 +129,8 @@ CWndBase::~CWndBase()
 
 
 //---------------------------------------------------------------------------------------------
-// 생성하기
-// param	: 윈도우 스타일, 영역, 부모 윈도우, 윈도우 아이디
+// Create
+// param	: window style, region, parent window, window ID
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 BOOL CWndBase::Create( DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
@@ -166,8 +166,8 @@ BOOL CWndBase::Create( DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UI
 }
 
 //---------------------------------------------------------------------------------------------
-// 스킨 텍스쳐 추가하기
-// param	: 윈도우 스타일, 영역, 부모 윈도우, 윈도우 아이디
+// Add skin texture
+// param	: window style, region, parent window, window ID
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
@@ -190,11 +190,11 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 	//	if( m_strWndTileMap.Lookup( m_strTexture, (void*&)lpImage ) == FALSE )
 	//	{
 	//		lpImage = new IMAGE;
-	//		FLERROR_ASSERT_LOG_RETURN_VOID( lpImage, _T("[윈도우 베이스] 이미지 생성 실패") );
+	//		FLERROR_ASSERT_LOG_RETURN_VOID( lpImage, _T("[Window Base] Image creation failed") );
 	//		if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), m_strTexture ), lpImage ) == FALSE )
 	//		{	
 	//			SAFE_DELETE( lpImage );
-	//			FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[윈도우 베이스] 이미지 불러오기 실패 [ %s ]."), strFileName );	
+	//			FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[Window Base] Image load failed [ %s ]."), strFileName );	
 	//		}
 	//		m_strWndTileMap.SetAt( m_strTexture, lpImage );
 	//	}
@@ -215,15 +215,15 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 	//	if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 	//	{
 	//		lpImage[nIndex] = new IMAGE;
-	//		FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[윈도우 탭 컨트롤] 이미지 생성 실패 [ %s ]."), strFileName );	
+	//		FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Image creation failed [ %s ]."), strFileName );	
 	//		
 	//		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-	//			FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[윈도우 탭 컨트롤] 이미지 불러오기 실패 [ %s ]."), strFileName );	
+	//			FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Image load failed [ %s ]."), strFileName );	
 
 	//		m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 	//	}
 
-	//	if( NULL == nIndex)	// 모든 이미지의 크기가 같다는 전제
+	//	if( NULL == nIndex)	// Assumes all images are the same size
 	//	{
 	//		nImageWidth		= lpImage[nIndex]->size.cx;
 	//		nImageHeight	= lpImage[nIndex]->size.cy;
@@ -458,7 +458,7 @@ void CWndBase::SetForbid( BOOL bForbid )
 
 void CWndBase::AddWnd( CWndBase* pWndBase )
 {
-	// 두개가 같다면 루트 윈도다.
+	// If the two are the same, it is the root window.
 	if(pWndBase != this)
 	{
 		m_wndArray.Add(pWndBase);
@@ -583,7 +583,7 @@ void CWndBase::OnDraw(C2DRender* p2DRender)
 }
 BOOL CWndBase::OnDrawIcon(CWndBase* pWndBase,C2DRender* p2DRender)
 {
-	return FALSE; // icon을 그렸으면 TRUE로 돌려준다.
+	return FALSE; // Returns TRUE if the icon was drawn.
 }
 
 void CWndBase::PaintRoot( C2DRender* p2DRender )
@@ -602,8 +602,8 @@ void CWndBase::PaintRoot( C2DRender* p2DRender )
 	m_pApp->m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	m_pApp->m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	
-	// m_wndOrder 리스트에 있는 윈도는 차일드(종속) 윈도가 아니기 때문에
-	// 좌표계 이동이 필요 없고 단지 클립 영역만 지정해 주면 된다.
+	// Windows in the m_wndOrder list are not child (dependent) windows, so
+	// no coordinate system shift is needed; only the clip region needs to be set.
 	int nSize = m_wndOrder.GetSize();
 	for( int i = 0; i < nSize; i++ )
 	{
@@ -650,7 +650,7 @@ void CWndBase::Paint( C2DRender* p2DRender, BOOL bPaintChild )
 	CRectClip rectOld( p2DRender->m_clipRect );
 	CRectClip rectNew( m_rectCurrentClient );
 
-	// rectNew를 rectOld로 클리핑 한다.
+	// Clip rectNew to rectOld.
 	if( rectOld.Clipping( rectNew ) )
 	{
 		if( IsWndStyle(WBS_CHILD) == FALSE )
@@ -740,7 +740,7 @@ BOOL CWndBase::Process()
 {
 	if(IsWndRoot())
 	{
-		// 윈도 파괴 
+		// Destroy window 
 		RemoveDestroyWnd();
 	}
 	CALL_CHILD_WND( Process() );
@@ -858,8 +858,8 @@ CRect CWndBase::GetRealClientRect()
 {
 	CWndBase* pWndCur = this;
 	CRect rect = pWndCur->m_rectWindow;
-	// 해당 윈도가 차일드 윈도(콘트롵타입)일 경우에만 패어런트 
-	// 윈도 좌표의 영향을 받으므로 페어런트 윈도 좌표를 더해주어야한다.
+	// Only if the window is a child window (control type) is it affected by the parent 
+	// window coordinates, so the parent window coordinates must be added.
 	if(IsWndStyle(WBS_CHILD))
 	{
 		while(pWndCur != m_pWndRoot) 
@@ -874,8 +874,8 @@ CRect CWndBase::GetRealWindowRect()
 {
 	CWndBase* pWndCur = this;
 	CRect rect = pWndCur->m_rectWindow;
-	// 해당 윈도가 차일드 윈도(콘트롵타입)일 경우에만 패어런트 
-	// 윈도 좌표의 영향을 받으므로 페어런트 윈도 좌표를 더해주어야한다.
+	// Only if the window is a child window (control type) is it affected by the parent 
+	// window coordinates, so the parent window coordinates must be added.
 	if(IsWndStyle(WBS_CHILD))
 	{
 		while(pWndCur != m_pWndRoot) 
@@ -891,8 +891,8 @@ CRect CWndBase::GetScreenRect()
 {
 	CWndBase* pWndCur = this;
 	CRect rect = pWndCur->m_rectWindow;
-	// 해당 윈도가 차일드 윈도(콘트롵타입)일 경우에만 패어런트 
-	// 윈도 좌표의 영향을 받으므로 페어런트 윈도 좌표를 더해주어야한다.
+	// Only if the window is a child window (control type) is it affected by the parent 
+	// window coordinates, so the parent window coordinates must be added.
 	while( pWndCur != m_pWndRoot && pWndCur->IsWndStyle( WBS_CHILD ) )
 	{
 		if( pWndCur->IsWndStyle( WBS_DOCKING ) )
@@ -958,7 +958,7 @@ CWndBase* CWndBase::GetChildFocus( CWndBase* pWndBase, POINT point )
 	}
 	return pWndSelect;
 }
-// 이 함수는 좌표계 세팅과 메시지 필터링을 한다.
+// This function sets up the coordinate system and filters messages.
 LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 {
 	if( m_pApp == NULL )
@@ -971,7 +971,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 	CPoint ptClient = point - m_rectCurrentClient.TopLeft();
 	CPoint ptWindow = point - m_rectCurrentWindow.TopLeft();
 	m_ptMouse = ptClient;
-	// WM_MOUSEMOVE 매시지지만 마우스 포인트가 움직이지 않았다면 무효화 
+	// A WM_MOUSEMOVE message, but invalidate it if the mouse point did not move 
 	if( message == WM_MOUSEMOVE )
 	{
 		static CPoint ptOld;
@@ -979,16 +979,16 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 			return 0;
 		ptOld = point;
 	}
-	// 루트에서 포커스 메시지가 날아오면 윈도가 날린 메시지다. 포커스는 CWndBase에서만 따로 사용한다. 따라서 그냥 리턴 
+	// A focus message arriving from the root was sent by a window. Focus is used separately only in CWndBase, so just return 
 	if(message == WM_SETFOCUS || message == WM_KILLFOCUS || message == WM_GETFONT || message == WM_CAPTURECHANGED )
 		return 0;
-	// IME 메시지 걸러내기 
+	// Filter out IME messages 
 	if(message == WM_IME_SETCONTEXT || message == WM_IME_NOTIFY || message == WM_IME_CONTROL || message == WM_IME_COMPOSITIONFULL || message == WM_IME_SELECT)
 		return 0;
 	if(message == WM_GETFONT || message == WM_GETTEXT || message == WM_IME_NOTIFY ||  message == WM_IME_CHAR || message == WM_IME_KEYDOWN || message == WM_IME_KEYUP || message == 0x287)
 		return 0;
 
-	// OnSetCursor와 OnMouseMove 메시지 보내기 
+	// Send OnSetCursor and OnMouseMove messages 
 	CWndBase* pWndOnMouseMain  = NULL;
 	CWndBase* pWndOnMouseChild = NULL;
 	m_pWndOnSetCursor = NULL;
@@ -1000,7 +1000,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 		pWndOnMouseMain = m_pWndCapture;
 	}
 	else
-	// 클릭할 때만 윈도를 검색하는 최적화가 필요함.
+	// Optimization needed: search for the window only on click.
 	for( int i = m_wndOrder.GetSize() - 1; i >= 0 ; i-- )
 	{
 		CWndBase* pWndBase = (CWndBase*)m_wndOrder[ i ];
@@ -1009,11 +1009,11 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 			CRect rect = pWndBase->GetScreenRect();
 			if( rect.PtInRect( ptClient ) ) 
 			{
-				// 마우스가 있는 윈도를 골랐다. 
+				// Picked the window under the mouse. 
 				pWndOnMouseMain = pWndBase;
 				if( m_pWndCapture == NULL )
 				{
-					// 차일드, 차일드프레임 모두 포함 
+					// Includes both child and child frame 
 					CWndBase* pWndChild = GetChildFocus( pWndBase, ptClient );
 					if( pWndBase != pWndChild )
 					{
@@ -1027,7 +1027,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 			}
 		}
 	}
-	// 시스템 처리부 
+	// System handling part 
 	switch(message)	
 	{
 	case WM_LBUTTONDOWN: case WM_RBUTTONDOWN: case WM_MBUTTONDOWN: case WM_RBUTTONDBLCLK: case WM_LBUTTONDBLCLK:
@@ -1036,7 +1036,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 		g_toolTipSub1.CancelToolTip();
 		g_toolTipSub2.CancelToolTip();
 #endif
-		// 지금 포커스가 BWS_MODAL 스타일이라면 포커스와 순서를 변경하지 않는다.
+		// If the current focus has the BWS_MODAL style, do not change focus or order.
 		if( m_pWndFocus && m_pWndFocus->m_dwStyle & WBS_MODAL )
 		{
 			GetChildFocus( m_pWndFocus, ptClient )->SetFocus();
@@ -1044,8 +1044,8 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 		}
 		if( pWndOnMouseMain )
 			pWndOnMouseMain->SetFocus();
-		// pWndOnMouseChildFramer과 pWndOnMouseChild가 같을 수 있다. 
-		// 같다면 구지 pWndOnMouseChild에 셋포커스를 할 필요는 없다
+		// pWndOnMouseChildFramer and pWndOnMouseChild may be the same. 
+		// If they are the same, there is no need to SetFocus on pWndOnMouseChild
 		if( pWndOnMouseChild )//!= pWndOnMouseChildFrame )
 			pWndOnMouseChild->SetFocus();
 		/*
@@ -1057,10 +1057,10 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 				CRect rect = pWnd->GetScreenRect();
 				if( rect.PtInRect( ptClient ) ) 
 				{
-					pWnd->SetFocus(); // 현재 윈도에 포커스 주기 
+					pWnd->SetFocus(); // Give focus to the current window 
 					CWndBase* pWndChild = GetChildFocus( pWnd, ptClient );
 					if( pWnd != pWndChild )
-						pWndChild->SetFocus(); // 현재 윈도의 차이들중에 차일드 포커스 주기 
+						pWndChild->SetFocus(); // Give child focus among the current window's children 
 					break;
 				}
 			}
@@ -1077,20 +1077,20 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 				//pWndOnMouseChild->SetFocus();
 				BOOL bRst = pWndOnMouseChild->OnDropIcon( &m_GlobalShortcut, pWndOnMouseChild->GetMousePoint() );
 
-				//gmpbigsun( 20110809 ) : 탭처럼 메인프레임안에 자식으로 등록된 윈도가 부모일경우 부모에게 메세지가 안가네-_-; 해서 추가댐.
-				//기본콘트롤들은 처리할것이 없으므로 처리가안된경우 부모로 알려줌
+				//gmpbigsun( 20110809 ) : When a window registered as a child in the main frame, like a tab, is the parent, messages did not reach the parent -_-; so this was added.
+				//Basic controls have nothing to handle, so unhandled messages are passed up to the parent
 				if( FALSE == bRst )
 				{
 					CWndBase* pParent = pWndOnMouseChild->GetParentWnd();
 					if( pParent )
 					{
-						//부모로 알려준경우 Forbid is false
+						//Forbid is false when it was passed to the parent
 						pWndOnMouseChild->SetForbid( FALSE );
 						pParent->OnDropIcon( &m_GlobalShortcut, pParent->GetMousePoint( ) );
 					}
 				}
 
-				// 지금 포커스가 매뉴라면 매뉴의 페어런트에 포커스를 옮긴다.(결과 매뉴를 닫게 된다.)
+				// If the current focus is a menu, move focus to the menu's parent. (As a result the menu is closed.)
 				if( pWndOnMouseChild->IsWndStyle( WBS_POPUP ) ) 
 				{
 					CWndBase* pWndTemp = pWndOnMouseChild;
@@ -1110,7 +1110,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 					{
 						CWndBase* pWndFocus = GetChildFocus( pWndBase, ptClient );
 						pWndFocus->OnDropIcon( &m_GlobalShortcut, pWndFocus->GetMousePoint() );
-						// 지금 포커스가 매뉴라면 매뉴의 페어런트에 포커스를 옮긴다.(결과 매뉴를 닫게 된다.)
+						// If the current focus is a menu, move focus to the menu's parent. (As a result the menu is closed.)
 						if( m_pWndFocus->IsWndStyle( WBS_POPUP ) ) 
 						{
 							CWndBase* pWndTemp = m_pWndFocus;
@@ -1129,7 +1129,7 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 	}
 	return WindowProc( message, wParam, lParam );
 }
-// 이 함수는 좌표계 세팅과 메시지 필터링을 한다.
+// This function sets up the coordinate system and filters messages.
 LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 {
 	if( m_pParentWnd && IsWndStyle( WBS_CHILD ) )
@@ -1169,25 +1169,25 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 
 	if( IsVisible() )
 	{
-		// 각각의 차일드 윈도를 처리한다.
-		// 툴립 출력 
+		// Process each child window.
+		// Output tooltip 
 
 #ifdef __CLIENT
 		if( m_pWndOnMouseMove == this && m_strToolTip.IsEmpty() == FALSE )
 		{
-			CFLWndTeleporterMng* pTeleport= (CFLWndTeleporterMng*)g_WndMng.GetWndBase( APP_MAP_TELEPORT );//이건 나중에 데이지툴이랑 같이 고쳐야 함!!! 
+			CFLWndTeleporterMng* pTeleport= (CFLWndTeleporterMng*)g_WndMng.GetWndBase( APP_MAP_TELEPORT );//This must be fixed later together with the Daisy tool!!! 
 			if(!pTeleport)
 			{
 				g_toolTip.PutToolTip((DWORD)this,m_strToolTip,m_rectCurrentClient,point,m_nToolTipPos);
 			}
 		}
 
-		//gmpbigsun(20101027): Pic콘트롤 tooltip지원
+		//gmpbigsun(20101027): Pic control tooltip support
 		else if( FALSE == m_strToolTip.IsEmpty() && m_rectCurrentClient.PtInRect( point ) )
 			g_toolTip.PutToolTip((DWORD)this,m_strToolTip,m_rectCurrentClient,point,m_nToolTipPos);
 	
 #endif
-		// 포커스 윈도이거나 || 패어런트가 포커스 윈도일 경우
+		// If it is the focus window || the parent is the focus window
 		//if(m_pWndFocus == this || IsWndRoot() || (IsParentWnd(m_pWndFocus) && m_pParentWnd->m_pWndFocusChild == this))// && (m_rectWindow.PtInRect(point) || m_bCapture))
 		//if( ( m_pWndFocus == this && m_pWndFocusChild == NULL ) || ( IsParentWnd( m_pWndFocus ) && m_pParentWnd->m_pWndFocusChild == this ) )
 		if( m_pCurFocus == this )//|| ( IsParentWnd( m_pWndFocus ) && m_pParentWnd->m_pWndFocusChild == this ) )
@@ -1214,13 +1214,13 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				OnMouseMove( wParam, ptClient );
 			OnMouseWndSurface( ptClient );
 		}
-		// 윈도를 벗어나있다면...
+		// If it is outside the window...
 	//	else
 	//		m_bPush = FALSE;
 		if( IsWindowEnabled() )	
 		{
-			//gmpbigsun: 먼져 걸리는 윈도우에게 메세지를 전달한다. 길드창의 탭콘트롤은 그 전에 다른콘트롤이 걸리기때문에 대략 태콘트롤을 찍어야
-			 //실제로 뒤에있는 탭 콘트롤에 걸리게 된다.라고 파악된다..-_-;
+			//gmpbigsun: Deliver the message to the first window hit. In the guild window another control is hit before the tab control, so apparently you have to click the tab control
+			 //and it ends up hitting the tab control that is actually behind. That is how I understand it..-_-;
 			BOOL bMouseInChildWindow = FALSE;
 			CWndBase* pWndMouseInChildWindow = NULL;
 			for(i = m_wndArray.GetSize() - 1; i >= 0; i--)
@@ -1263,14 +1263,14 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			m_bMButtonDown = FALSE;
 			break;
 	}
-	// 어디선가 임의로 사이즈 조정이 있었다.
+	// The size was arbitrarily adjusted somewhere.
 	if(rectWnd != m_rectWindow)
 	{
 		SetWndRect(m_rectWindow);
 		rectWnd = m_rectWindow;
 	}
 	else
-	//사이즈 조정
+	//Size adjustment
 	if(m_nResizeDir)
 	{
 		// 1 = top
@@ -1301,7 +1301,7 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		pt.y = ( pt.y / 16 ) * 16;
 
 		//CPoint pt = point - m_pointOld;
-		if(m_nWinSize == 0) // 정상 윈도 
+		if(m_nWinSize == 0) // Normal window 
 		{
 			switch(m_nResizeDir)
 			{
@@ -1331,12 +1331,12 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			}
 		}
 		else
-		if(m_nWinSize == 2) // 최대 
+		if(m_nWinSize == 2) // Maximum 
 		{
 			if(m_nResizeDir == 3)
 			{
 				rectWnd.left += pt.x; 
-				// 다른 확대 윈도도 현재 윈도와 같은 사이즈로 맞춘다.
+				// Also set other enlarged windows to the same size as the current window.
 				for( int i = 0; i < m_wndOrder.GetSize(); i++)
 				{
 					CWndBase* pWnd = (CWndBase*) m_wndOrder.GetAt( i );
@@ -1349,7 +1349,7 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 	//	m_pointOld = point - m_rectWindow.TopLeft();
 	}
 	else
-	// 움직이는 윈도 처리 
+	// Handle moving window 
 	if(m_bPickup == TRUE)
 	{
 		if(m_nWinSize == 0)
@@ -1380,9 +1380,9 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 	}
 	if( IsWndRoot() )
 	{
-		// 윈도 파괴 
+		// Destroy window 
 		RemoveDestroyWnd();
-		// 포스트 메시지 처리 
+		// Post message handling 
 		for( i = 0; i < m_postMessage.GetSize(); i++ )
 		{
 			LPWNDMESSAGE lpWndMessage = (LPWNDMESSAGE)m_postMessage.GetAt(i);
@@ -1403,7 +1403,7 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 	CPoint ptWindow = point - m_rectCurrentWindow.TopLeft();
 	CRect rectWnd = m_rectWindow;
 
-	// 메시지 처리부 
+	// Message handling part 
 	switch(message)
 	{
 		case WM_LBUTTONUP:		
@@ -1432,7 +1432,7 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_bLButtonUp   = FALSE;
 				OnLButtonDown( wParam, ptClient );
 
-				//added by gmpbigsun : 밑에 라인은 지극히 정상이라고 생각되나 이상작동을 하므로 이유를 알기전까지 주석처리함( 20110527 )
+				//added by gmpbigsun : The line below seems perfectly normal but behaves strangely, so it is commented out until the reason is known ( 20110527 )
 				//if( m_pParentWnd && (m_dwStyle & WBS_CHILD) && m_bEnable == TRUE )
 				//	m_pParentWnd->OnCommand(m_nIdWnd,message,this);
 			}
@@ -1477,7 +1477,7 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 					}
 				}
 			}
-			//added by gmpbigsun : 스태틱콘트롤에 대하여 ( 부모가 NO TILE방식 ) 부모드래그 가능에 대한 설정 ( 기존: 자식영역이면 드래그안댔음 )
+			//added by gmpbigsun : Setting for allowing parent drag for static controls ( parent is NO TILE style ) ( previously: no dragging if in the child area )
 			else if( WTYPE_STATIC == GetWndType() && IsWndStyle( WSS_NOPICKUP ) && m_pWndFocus == this->m_pParentWnd )	
 			{
 				CPoint pt2 = point - m_pWndFocus->m_rectCurrentWindow.TopLeft();
@@ -1683,7 +1683,7 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			{
 				//if(m_pWndFocusChild == this)
 				{
-					// 텝 스톱 처리 
+					// Tab stop handling 
 					if(wParam == VK_TAB)
 					{
 						CWndBase* pWndTemp = m_pWndFocus;//->m_pWndFocusChild;// ? this : m_pParentWnd;
@@ -1753,7 +1753,7 @@ void CWndBase::SetFocus()
 	{
 		if( m_pParentWnd->m_pWndFocusChild != this )
 		{
-			// 윈도 포커스 변경 
+			// Change window focus 
 			if(m_pParentWnd->m_pWndFocusChild) 
 				m_pParentWnd->m_pWndFocusChild->OnKillFocus(this);
 			OnSetFocus(m_pParentWnd->m_pWndFocusChild);
@@ -1798,7 +1798,7 @@ void CWndBase::SetFocus()
 			CWndBase* pWndOld = m_pWndFocus;
 			if(m_pWndFocusChild)
 				m_pWndFocusChild->OnSetFocus(m_pWndFocus->m_pWndFocusChild);
-			// 윈도 포커스 변경 
+			// Change window focus 
 			m_pWndFocus = this;
 			m_pCurFocus = this;
 			OnSetFocus( pWndOld );
@@ -1842,8 +1842,8 @@ void CWndBase::RemoveDestroyWnd()
 
 			if(pWndBase->IsAutoFree())
 			{
-				//무작정 지워버리면, WndManager에 등록된 변수들은 뭐가 되나??
-				//g_WndMng에 등록된 인스턴스라면 처리되어야 한다.
+				//If we just delete it blindly, what happens to the variables registered in WndManager??
+				//If it is an instance registered in g_WndMng, it must be handled.
 				g_WndMng.PreDelete( pWndBase );	
 				SAFE_DELETE( pWndBase );
 			}
@@ -1958,8 +1958,8 @@ void CWndBase::SetWndSize( int cx, int cy)
 	m_rectWindow.bottom = m_rectWindow.top + cy;
 	SetWndRect( m_rectWindow );
 }
-// 윈도 사이즈를 세팅한다.
-// 클라이언트 사이즈도 자동으로 조정된다.
+// Set the window size.
+// The client size is also adjusted automatically.
 
 void CWndBase::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
@@ -2062,12 +2062,12 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 				do 
 				{
 					chr = string[c++];
-					// 스페이스를 발견하면? (영어식 출력을 위해)
+					// When a space is found? (for English-style output)
 //					if(chr == ' ');
-					// 엔터코드면 스킵 
+					// Skip if it is an enter code 
 					if(chr != '\r')
 						strTemp += chr;
-					// 한글 코드면 계속
+					// Continue if it is a Korean code
 					if(chr & 0x80 && bHangul == FALSE) 
 						bHangul = TRUE;
 					else
@@ -2099,7 +2099,7 @@ void CWndBase::GetLogFont(C2DRender* p2DRender,LOGFONT* pLogFont)
 int CWndBase::GetFontHeight()
 {
 	//CSize size;
-	//m_pFont->GetTextExtent("가",&size);
+	//m_pFont->GetTextExtent("A",&size);
 	//return abs(size.cy);
 	return m_pFont->GetMaxHeight();
 }
@@ -2146,8 +2146,8 @@ BOOL CWndBase::IsPickupSpace(CPoint ptWindow)
 		rect.bottom = 20;
 	if(rect.PtInRect(ptWindow))
 	{
-		//gmpbigsun( 20110526 ) : caption스타일이 아닌경우는 전체영역이 되는데 콘트롤 영역은 제외되어야 한다.
-		// pt가 하부 윈도(버튼)에 속하고 있다면 PickupSpace에서 제외한다.
+		//gmpbigsun( 20110526 ) : If not the caption style, the whole area is used, but the control area must be excluded.
+		// If pt belongs to a child window (button), exclude it from PickupSpace.
 		//CWndBase* pWnd = NULL;
 		//for(int i = 0; i < m_wndArray.GetSize(); i++)
 		//{
@@ -2208,16 +2208,16 @@ CWndBase* CWndBase::GetWndBase()
 		CWndBase* pWnd = (CWndBase*)m_wndOrder.GetAt(i);
 		if(pWnd && pWnd->IsVisible() && !pWnd->IsWndStyle(WBS_MANAGER|WBS_TOPMOST) )
 		{
-			// 상태창과 네비게이션은 걸러낸다...
+			// Filter out the status window and navigation...
 #ifdef __SKILL_UI16
 			if( pWnd->GetWndId() == APP_SKILL4 )
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession related Clienet
 			if( pWnd->GetWndId() == APP_SKILL3 )
 #endif //__SKILL_UI16
 			{
 				CWndBase* pWndBase = (CWndBase*)g_WndMng.GetWndBase( APP_QUEITMWARNING );	
 				if( pWndBase )
-					return NULL;			// 스킬 확인창이면 스킬창을 닫을수가 없음.
+					return NULL;			// If it is a skill confirmation window, the skill window cannot be closed.
 #ifdef __SKILL_UI16
 				if( ((CWndSkill_16*)pWnd)->GetCurrSkillPoint() != g_pPlayer->m_nSkillPoint )
 #else
@@ -2235,8 +2235,8 @@ CWndBase* CWndBase::GetWndBase()
 				}
 			}
 
-			// sun 8차 버프창 관련 적용
-//sun: 13, 레인보우 레이스
+			// sun 8th buff window related application
+//sun: 13, Rainbow Race
 			if( pWnd->GetWndId() == APP_STATUS1 || pWnd->GetWndId() == APP_NAVIGATOR || pWnd->GetWndId() == APP_REVIVAL 
 				|| pWnd->GetWndId() == APP_BUFF_STATUS || pWnd->GetWndId() == APP_RAINBOWRACE_BUTTON )
 			continue;
@@ -2248,7 +2248,7 @@ CWndBase* CWndBase::GetWndBase()
 			if( g_WndMng.m_bAllAction == FALSE && (pWnd->GetWndId() == APP_GUILDNAME || pWnd->GetWndId() == APP_CHANGENAME ) )
 				continue;
 
-			if( pWnd->GetWndId() == APP_GH_MAIN && pWnd->m_bNoCloseButton == FALSE )		//sun!! : escape key에 반응안하는 길드메인윈도 
+			if( pWnd->GetWndId() == APP_GH_MAIN && pWnd->m_bNoCloseButton == FALSE )		//sun!! : Guild main window that does not respond to the escape key 
 				continue;
 
 			if( pWnd->GetWndId() == APP_SLOT || pWnd->GetWndId() == APP_NEWTASKBAR02  )
@@ -2421,7 +2421,7 @@ void CWndBase::OnClose()
 void CWndBase::OnDestroy()
 {
 #ifdef __CLIENT
-	// 창이 닫힐 때 툴팁 제거. 이거 하지 않음 툴팁이 남아 있게 된다.
+	// Remove the tooltip when the window closes. If this is not done, the tooltip remains.
 	g_toolTip.CancelToolTip();
 	g_toolTipSub1.CancelToolTip();
 	g_toolTipSub2.CancelToolTip();
@@ -2467,7 +2467,7 @@ BOOL CWndBase::OnEraseBkgnd( C2DRender* p2DRender )
 		m_pTheme->RenderWndBaseBkgr( p2DRender, &rect );
 	}
 /*
-	// 테두리 박스 
+	// Border box 
 	DWORD dwColor1t = D3DCOLOR_TEMP( 255, 250, 250, 255 );
 	DWORD dwColor1b = D3DCOLOR_TEMP( 255, 200, 200, 210 );
 	DWORD dwColor2b = D3DCOLOR_TEMP( 255, 143, 173, 245 );
@@ -2516,14 +2516,14 @@ LRESULT CWndBase::WndMsgProc(UINT message,WPARAM wParam,LPARAM lParam)
 void CWndBase::OnMouseWndSurface( CPoint point )
 {
 }
-// 마우스를 캡춰 잡는다.
+// Capture the mouse.
 void CWndBase::SetCapture() 
 { 
 	//m_bCapture = TRUE; 
 	m_pWndCapture = this;
 	::SetCapture( m_pApp->GetSafeHwnd() );
 } 
-// 캡춰 잡은 것을 풀어 놓는다.
+// Release the capture.
 void CWndBase::ReleaseCapture() 
 { 
 	//m_bCapture = FALSE; 
@@ -2690,7 +2690,7 @@ void CWndBase::AdjustWndBase2( D3DFORMAT d3dFormat )
 	if( NULL == m_pApp )
 		return;
 
-	// 텍스춰 만들기 
+	// Create texture 
 	CString strTextureId;
 	strTextureId.Format( "%p", this );
 	m_textureMng.RemoveTexture( strTextureId );
@@ -2705,7 +2705,7 @@ void CWndBase::AdjustWndBase2( D3DFORMAT d3dFormat )
 	BOOL bOK = pTexture->CreateTexture( m_pApp->m_pd3dDevice, size1.cx, size1.cy, 1, 0, d3dFormat, D3DPOOL_MANAGED );
 
 	FLASSERT( pTexture );
-	//gmpbigsun : CreateTexture실패시 리턴 
+	//gmpbigsun : Return if CreateTexture fails 
 	if( !bOK )
 	{
 		SAFE_DELETE( pTexture );
@@ -2740,7 +2740,7 @@ void CWndBase::AdjustWndBase( D3DFORMAT d3dFormat ) //= D3DFMT_A4R4G4B4 )
 		return;
 	}
 	
-	// 텍스춰 만들기 
+	// Create texture 
 	CString strTextureId;
 	strTextureId.Format( "%p", this );
 	m_textureMng.RemoveTexture( strTextureId );
@@ -2755,7 +2755,7 @@ void CWndBase::AdjustWndBase( D3DFORMAT d3dFormat ) //= D3DFMT_A4R4G4B4 )
 	BOOL bOK = pTexture->CreateTexture( m_pApp->m_pd3dDevice, size1.cx, size1.cy, 1, 0, d3dFormat, D3DPOOL_MANAGED );
 
 	FLASSERT( pTexture );
-	//gmpbigsun : CreateTexture실패시 리턴 
+	//gmpbigsun : Return if CreateTexture fails 
 	if( !bOK )
 	{
 		SAFE_DELETE( pTexture );

@@ -118,7 +118,7 @@ bool	FLTeleportMapUserPointManager::CanUseTeleportMapItem( FLWSUser* pUser, DWOR
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	if( pUser->IsDie() == TRUE )	// 죽었다면
+	if( pUser->IsDie() == TRUE )	// If dead
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT_NOT_USE );
 		return false;
@@ -136,25 +136,25 @@ bool	FLTeleportMapUserPointManager::CanUseTeleportMapItem( FLWSUser* pUser, DWOR
 		return false;
 	}
 
-	if( pUser->m_pActMover->IsState( OBJSTA_STAND ) == FALSE )	// 서있는 상태가 아니면
+	if( pUser->m_pActMover->IsState( OBJSTA_STAND ) == FALSE )	// If not in a standing state
 	{
 		pUser->AddDefinedText( TID_PK_STAND_LIMIT );
 		return false;
 	}
 
-	if( pUser->m_vtInfo.IsVendorOpen() == TRUE )	// 개인 상점
+	if( pUser->m_vtInfo.IsVendorOpen() == TRUE )	// Private shop
 	{
 		pUser->AddDefinedText( TID_GAME_NOTTRADE );
 		return false;
 	}
 
-	if( pUser->IsCollecting() == TRUE )	// 채집
+	if( pUser->IsCollecting() == TRUE )	// Gathering
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT_NOT_USE );
 		return false;
 	}
 
-	if( pUser->IsFly() == TRUE )	// 비행 상태
+	if( pUser->IsFly() == TRUE )	// Flying state
 	{
 		pUser->AddDefinedText( TID_PK_STAND_LIMIT );
 		return false;
@@ -182,7 +182,7 @@ bool	FLTeleportMapUserPointManager::CanTeleport( FLWSUser* /*pUser*/, DWORD dwWo
 		return false;
 	}
 
-	// TODO 보강하자
+	// TODO reinforce
 	//pUser->IsRegionAttr(
 
 	return true;
@@ -198,11 +198,11 @@ bool	FLTeleportMapUserPointManager::OnDoUseTeleportMapItem( FLWSUser* pUser, DWO
 	FLSnapshotTeleportMapOpenNoti kToClient;
 	kToClient.dwItemObjID = dwItemObjID;
 
-	if( pItemProp->dwItemKind3 == IK3_TELEPORTMAP_BASIC )	// 일반형 텔레포트 지도
+	if( pItemProp->dwItemKind3 == IK3_TELEPORTMAP_BASIC )	// Normal teleport map
 	{
 		kToClient.byType = TELEPORT_MAP_TYPE_SPEC;
 	}
-	else if( pItemProp->dwItemKind3 == IK3_TELEPORTMAP_USER )	// 유저 등록형 텔레포트 지도
+	else if( pItemProp->dwItemKind3 == IK3_TELEPORTMAP_USER )	// User-registered teleport map
 	{
 		kToClient.byType = TELEPORT_MAP_TYPE_USER;
 
@@ -390,9 +390,9 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 		return;
 	}
 
-	// 주의
-	// 이 제한을 풀려면 World의 Layer에 대한 이해가 필요하다.
-	// Layer로 인해 DB와 Teleport Spec에 Layer를 추가해야 할지도 모른다.
+	// Caution
+	// To lift this restriction, you need to understand World Layers.
+	// Because of Layers, Layer may need to be added to the DB and Teleport Spec.
 	if( pWorld->GetID() != WI_WORLD_MADRIGAL )
 	{
 		pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT01 );

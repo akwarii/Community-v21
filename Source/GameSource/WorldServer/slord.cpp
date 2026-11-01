@@ -144,31 +144,31 @@ namespace	election
 //		if( !pUser->IsMaster() && !pUser->IsHero() )
 		if( pUser->GetLegendChar() <= LEGEND_CLASS_NORMAL )
 		{
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E001;	// "히어로, 마스터 등급의 캐릭터만 군주 후보에 입찰을 하실 수 있습니다."
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E001;	// "Only Hero and Master grade characters can bid for lord candidacy."
 		}
 		if( iTotal < CCandidate::nMinDeposit )
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "입찰 금액이 부족합니다."
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "The bid amount is insufficient."
 		IElection* pElection	= CSLord::Instance()->GetElection();
 
 		if( pElection->GetState() != IElection::eCandidacy )
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E004;		//  후보 등록 기간이 아닙니다.
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E004;		//  It is not the candidate registration period.
 
 		CCandidate* pCandidate	= pElection->GetCandidate( pUser->m_idPlayer );
 		__int64 iOld	= ( pCandidate? pCandidate->GetDeposit(): 0 );
 		if( iOld >= iTotal )
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E003;	// "기존 페냐보다 더 많은 금액을 신청하시기 바랍니다."
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E003;	// "Please apply for an amount greater than the existing Penya."
 		if( pUser->IsQuerying() )
 			return TID_GAME_LORD_IS_QUERYING;
 
 		iDeposit	= iTotal - iOld;
-		if( iDeposit > INT_MAX || iDeposit < 0 || pUser->CheckUserGold( ( int ) iDeposit, false ) == false )		//유효 범위 : 0 <= iDeposit <= INT_MAX 
+		if( iDeposit > INT_MAX || iDeposit < 0 || pUser->CheckUserGold( ( int ) iDeposit, false ) == false )		//Valid range : 0 <= iDeposit <= INT_MAX 
 		//		if( iDeposit > INT_MAX || pUser->GetGold() < static_cast<int>( iDeposit ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Check_ - \tPenya:[%I64d]" ), iDeposit );
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "입찰 금액이 부족합니다."
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "The bid amount is insufficient."
 		}
 		if( iDeposit < static_cast<__int64>( 10000000 ) )
-			return TID_GAME_ELECTION_ADD_DEPOSIT_E005;	// 추가 입찰은 최소 10,000,000 페냐가 필요합니다.
+			return TID_GAME_ELECTION_ADD_DEPOSIT_E005;	// An additional bid requires at least 10,000,000 Penya.
 		pUser->SetQuerying( TRUE );
 		return 0;
 	}
@@ -206,15 +206,15 @@ namespace	election
 		IElection* pElection	= CSLord::Instance()->GetElection();
 		CCandidate* pCandidate	= pElection->GetCandidate( idPlayer );
 		if( !pCandidate )
-			return TID_GAME_ELECTION_INC_VOTE_E001;		// 후보에 없거나 후보명을 잘못 입력 하셨습니다. 확인 후 다시 입력해 주시기 바랍니다.
+			return TID_GAME_ELECTION_INC_VOTE_E001;		// Not a candidate, or the candidate name was entered incorrectly. Please check and enter again.
 		if( pElection->GetState() != IElection::eVote )
-			return TID_GAME_ELECTION_INC_VOTE_E002;		// 투표 기간이 아닙니다.
+			return TID_GAME_ELECTION_INC_VOTE_E002;		// It is not the voting period.
 		if( pUser->GetLevel() < IElection::nLevelRequirements )
-			return TID_GAME_ELECTION_INC_VOTE_E003;		// 히어로/마스터 등급, 캐릭터 레벨 60이상의 캐릭터만 투표권을 가집니다.
+			return TID_GAME_ELECTION_INC_VOTE_E003;		// Only Hero/Master grade characters of character level 60 or higher have voting rights.
 		if( pUser->IsQuerying() )
 			return TID_GAME_LORD_IS_QUERYING;
 		if( pUser->GetElection() == pElection->GetId() )	// 康
-			return TID_GAME_ELECTION_INC_VOTE_E004;		// 이미 투표에 참여하셨습니다.
+			return TID_GAME_ELECTION_INC_VOTE_E004;		// You have already voted.
 
 		pUser->SetQuerying( TRUE );
 		return 0;

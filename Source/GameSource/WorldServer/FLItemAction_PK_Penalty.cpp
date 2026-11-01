@@ -42,7 +42,7 @@ bool	FLItemAction_PK_Penalty::Use( FLWSUser & kUser, FLItemElem & kItemElem, CAr
 	kUser.RemoveItem( kItemElem.m_dwObjId, 1 );
 
 	//////////////////////////////////////////////////////////////////////////
-	// PK 성향치가 0이 됐을땐 엔젤버프를 날려버린다..
+	// When the PK disposition value reaches 0, the Angel buff is removed..
 	if( kUser.HasBuffByIk3( IK3_ANGEL_BUFF ) == TRUE && kUser.GetPKPropensity() == 0 )
 	{
 //		kUser.RemoveIk3Buffs( IK3_ANGEL_BUFF );

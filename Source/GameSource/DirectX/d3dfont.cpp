@@ -77,7 +77,7 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 	m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
 	
-	// DWORD color을 WORD color로 변환 
+	// Convert DWORD color to WORD color 
 	dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 	dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 	dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;
@@ -93,7 +93,7 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	int nH = m_dwFontHeight;
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "생성 직전" ) );
+	//FLERROR_LOG( PROGRAM_NAME, _T( "just before creation" ) );
 
     nHeight = -nH * nLogPixelsY / 72;
     hr = D3DXCreateFont( m_pd3dDevice,          // D3D device
@@ -109,7 +109,7 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_strFontName,              // pFaceName
 		&m_pFont);              // ppFont
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "생성 후 m_pFont %p" ), m_pFont );
+	//FLERROR_LOG( PROGRAM_NAME, _T( "after creation m_pFont %p" ), m_pFont );
 
 	/*
     nHeight = -nH * nLogPixelsY / 72;
@@ -127,12 +127,12 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
     if( FAILED( hr = D3DXCreateSprite( m_pd3dDevice, &m_pD3DXSprite ) ) )
         return hr;
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "D3DXCreateSprite : 생성 후 m_pD3DXSprite %p" ), m_pD3DXSprite );
+	//FLERROR_LOG( PROGRAM_NAME, _T( "D3DXCreateSprite : after creation m_pD3DXSprite %p" ), m_pD3DXSprite );
 
 	GetTextExtentPoint32(  m_pFont->GetDC(), "활", 2, &m_sizeBitmap );
 	m_dwMaxHeight = m_sizeBitmap.cy;//+ ( m_nOutLine * 2 );
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "GetTextExtentPoint32 : 이후" ) );
+	//FLERROR_LOG( PROGRAM_NAME, _T( "GetTextExtentPoint32 : after" ) );
 	
 	return S_OK;
 }
@@ -294,7 +294,7 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 	g = ((dwColor>>4) & 0x0f)  / 16.f;
 	b = ((dwColor) & 0x0f)     / 16.f;
 */
-	// 위에 것이 ARGB값이 적용이 안되어 아래 것으로 바꿨음.
+	// ARGB value was not applied by the one above, so it was changed to the one below.
 	a = ((dwColor>>24) & 0xff) / 255.f;
 	r = ((dwColor>>16) & 0xff) / 255.f;
 	g = ((dwColor>>8) & 0xff)  / 255.f;
@@ -484,12 +484,12 @@ inline FONT2DVERTEX InitFont2DVertex( const D3DXVECTOR4& p, D3DCOLOR color, FLOA
 
 
 //---------------------------------------------------------------------------------------------
-// D3D 폰트 클레스
+// D3D font class
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CD3DFont::CD3DFont( const char* strFontName, DWORD dwHeight, DWORD dwFlags )
 :	m_dwColor( 0xFFFFFFFF )
@@ -634,19 +634,19 @@ HRESULT CD3DFont::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
     SetBkColor(   m_hDC, 0x00000000 );
     SetTextAlign( m_hDC, TA_TOP );
 
-	// DWORD color을 WORD color로 변환 
+	// Convert DWORD color to WORD color 
 	DWORD dwRed   = ( m_dwBgColor & 0x00ff0000 ) >> ( 16 + 4 );
 	DWORD dwGreen = ( m_dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 	DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 	m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
 	
-	// DWORD color을 WORD color로 변환 
+	// Convert DWORD color to WORD color 
 	dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 	dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 	dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;
 	m_dwColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
 	
-	// 텍스춰 한장 만들어 놓기 
+	// Create one texture in advance 
 	m_pCurTexture = CreateTexture();
 
 	m_apTexture.Add( m_pCurTexture  );
@@ -664,7 +664,7 @@ LPDIRECT3DTEXTURE9 CD3DFont::CreateTexture()
 	WORD* pDstRow = (WORD*)d3dlr.pBits;
 	int nLength = m_dwTexWidth * m_dwTexHeight;
 	for( int i = 0; i < nLength; i++ )
-		*pDstRow++ = (WORD)m_dwBgColor;			//gmpbigsun : 이미 변환이 되어있음 DWORD->WORD (::InitDeviceObjects)
+		*pDstRow++ = (WORD)m_dwBgColor;			//gmpbigsun : already converted DWORD->WORD (::InitDeviceObjects)
 	lpTexture->UnlockRect( 0 );
 	return lpTexture;
 }
@@ -818,8 +818,8 @@ HRESULT CD3DFont::DeleteDeviceObjects()
 
     return S_OK;
 }
-// 테이블에 0xf는 넣지 말것.f는 체크 범위에서 벗어나는 값이다.
-// f는 기본 폰트만이 사용할 수 있다!!
+// Do not put 0xf in the table. f is a value outside the check range.
+// f can only be used by the default font!!
 static DWORD g_adwOutLine1[ 9 ] = 
 {
 	0x0, 0xe, 0x0,
@@ -931,7 +931,7 @@ void CD3DFont::CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgCol
 	nDstOffset = ( ( m_nCurY + m_nOutLine ) * d3dlr.Pitch + ( ( m_nCurX + m_nOutLine ) * 2 ) );
 	pDstRow = &pDstRow[ nDstOffset ] ;//d3dlr.Pitch;
 
-	// DWORD color을 WORD color로 변환 
+	// Convert DWORD color to WORD color 
 	DWORD dwRed   = ( dwBgColor & 0x00ff0000 ) >> ( 16 + 4 );
 	DWORD dwGreen = ( dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 	DWORD dwBlue  = ( dwBgColor & 0x000000ff ) >> 4;
@@ -974,7 +974,7 @@ void CD3DFont::CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgCol
 FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage )
 {
 	int len = end-begin;
-	// 좆같은 태국어
+	// Stupid Thai language
 	if( wCodePage == 874)
 	{
 		if( (BYTE)*end == 0xd3 )
@@ -1005,7 +1005,7 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 	{
 		m_nCurX = 0;
 		m_nCurY += m_dwMaxHeight;
-		// 폰트가 텍스춰를 초과했다. 다음 텍스춰 준비 
+		// Font exceeded the texture. Prepare the next texture 
 		if( m_nCurY + m_dwMaxHeight > m_dwTexWidth ) 
 		{
 			m_nCurY = 0;
@@ -1022,9 +1022,9 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 	// Clear Font Buffer
 	ZeroMemory( m_pBitmapBits, m_sizeBitmap.cy * m_sizeBitmap.cx * sizeof( DWORD ) ); 
 
-	// Font를 선택한다
+	// Select the Font
 	SelectObject(m_hDC, GetFont(wCodePage));
-	// 현재 선택된 텍스춰에 쓴다.
+	// Write to the currently selected texture.
     SIZE size;
 	GetTextExtentPoint32( m_hDC, begin, end-begin, &size );
 	ExtTextOut( m_hDC, 0, 0, ETO_OPAQUE, NULL, begin, len, NULL );
@@ -1032,7 +1032,7 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 	CopyToTexture( m_pCurTexture, size,0x008080ff );
 
 	
-	// 기록한다.
+	// Record it.
 	lpFontTex->pTexture = m_pCurTexture;
 	lpFontTex->tx1 = ( ( FLOAT )( m_nCurX ) ) / m_dwTexWidth ;
 	lpFontTex->ty1 = ( ( FLOAT )( m_nCurY ) ) / m_dwTexHeight;
@@ -1570,7 +1570,7 @@ HRESULT CD3DFontAPIVTN::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 		m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
 		
-		// DWORD color을 WORD color로 변환 
+		// Convert DWORD color to WORD color 
 		dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 		dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 		dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;

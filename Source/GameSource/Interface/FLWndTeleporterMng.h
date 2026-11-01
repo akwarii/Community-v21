@@ -32,7 +32,7 @@ public:
 	void RecDelAllPointPacket( FLSnapShotTeleportMapDelAllPointAck* pkDelAllPointTeleport);
 	void RecChangePointNamePacket( FLSnapshotTeleportMapChgPointNameAck* pkChangePointNameTeleport);
 
-	void RenderMap( C2DRender* p2DRender );		//기존 맵 정보 
+	void RenderMap( C2DRender* p2DRender );		//Existing map info 
 	void ProcessMapSizeInformation();
 	BOOL IsPositionInSelectedMapArea( const D3DXVECTOR3& vPosition );	
 	void ResetMapInfo();
@@ -99,7 +99,7 @@ private:
 	int				m_nPointState;
 
 	DWORD			m_dwItemObjID;	
-	BYTE			m_byItemType;	// 일반형 or 유저등록형 
+	BYTE			m_byItemType;	// Normal type or user-registered type 
 
 	std::vector< T_TELEPORTMAP_POINT >	m_vecUserPoints;
 	

@@ -11,7 +11,7 @@
 
 #define MAX_JEWEL 10
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refine __ULTIMATE
 class FLItemElem;
 class CUltimateWeapon  
 {
@@ -86,10 +86,10 @@ public:
 #ifdef __WORLDSERVER
 	std::map<int, __MAKEGEMPROB> m_mapMakeGemProb;	
 	std::map<int, int>			m_mapUltimateProb;
-	int						m_nSetGemProb;		// 보석합성 확률
-	int						m_nRemoveGemProb;	// 보석제거 확률
-	int						m_nGen2UniProb;		// 일반->유니크
-	int						m_nUni2UltiProb;	// 유니크->얼터멋
+	int						m_nSetGemProb;		// Gem combination probability
+	int						m_nRemoveGemProb;	// Gem removal probability
+	int						m_nGen2UniProb;		// Normal->Unique
+	int						m_nUni2UltiProb;	// Unique->Ultimate
 #endif // __WORLDSERVER
 };
 

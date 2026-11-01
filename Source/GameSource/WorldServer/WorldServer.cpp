@@ -131,14 +131,14 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//_CrtSetBreakAlloc( 628278 );	// memory leak 탐지
+	//_CrtSetBreakAlloc( 628278 );	// memory leak detection
 	// Initialize global strings
 	LoadString(hInstance, IDS_APP_TITLE, g_szTitle, MAX_LOADSTRING);
 	LoadString(hInstance, IDC_WORLDSERVER, g_szWindowClass, MAX_LOADSTRING);
 	MyRegisterClass(hInstance);
 
 	//neodeath random NPC
-	//DEBUG_EXCUTE( DATE_TIMER().SetTimeSpeed_DebugMode( 330 ) );		//테스트를 위한 배속 세팅  
+	//DEBUG_EXCUTE( DATE_TIMER().SetTimeSpeed_DebugMode( 330 ) );		//Time speed-up setting for testing  
 
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100914 load config file
@@ -282,7 +282,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
    return 0;
 }
 
-// float point 에러가 exception을 내게 한다.
+// Make floating point errors raise exceptions.
 void EnableFloatException()
 {
 #if	defined(_MSC_VER) && (_MSC_VER >= 1400)
@@ -334,7 +334,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	if( InitializeNetLib() == FALSE )
 		return FALSE;
 
-	xSRand( timeGetTime()  );	// 속도를 요하는 랜덤은 xRandom()을 쓰도록...
+	xSRand( timeGetTime()  );	// Use xRandom() for randoms that require speed...
 
 	if( Script( g_szINI ) == TRUE )
 	{
@@ -527,7 +527,7 @@ BOOL Script( LPCSTR lpszFileName )
 		}
 		else if( s.Token == "18" )
 		{
-			g_eLocal.SetState( EVE_18, 1 );		// 18세 서버 
+			g_eLocal.SetState( EVE_18, 1 );		// 18+ server 
 		}
 		else if( s.Token == "PK" )
 		{

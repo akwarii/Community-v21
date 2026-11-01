@@ -133,7 +133,7 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 //
 //	ar.Write( & reward, sizeof( reward ) );
 //
-//	// 시퀀스 data
+//\t// Sequence data
 //	//typedef					FLCooperativeContributions::ItemCountMap	Map;
 //	for( ItemCountMap::iterator it = m_mapRewardItemProp.begin(); it != m_mapRewardItemProp.end(); ++it )
 //	{
@@ -168,7 +168,7 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 void FLGlobalRewardAlarm_ExpFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	//neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -183,7 +183,7 @@ void FLGlobalRewardAlarm_ExpFactor::onExpired()
 //void FLGlobalRewardAlarm_ExpFactor::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	//neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_EXP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
 //}
@@ -228,7 +228,7 @@ FLGlobalRewardAlarm_ExpFactor & FLGlobalRewardAlarm_ExpFactor::GetInstance()
 void FLGlobalRewardAlarm_DropRate::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -243,7 +243,7 @@ void FLGlobalRewardAlarm_DropRate::onExpired()
 //void FLGlobalRewardAlarm_DropRate::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DROP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
 //}
@@ -289,7 +289,7 @@ FLGlobalRewardAlarm_DropRate & FLGlobalRewardAlarm_DropRate::GetInstance()
 void FLGlobalRewardAlarm_ShopBuyFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -304,7 +304,7 @@ void FLGlobalRewardAlarm_ShopBuyFactor::onExpired()
 //void FLGlobalRewardAlarm_ShopBuyFactor::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_BUY_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////	
 //}
@@ -350,7 +350,7 @@ FLGlobalRewardAlarm_ShopBuyFactor & FLGlobalRewardAlarm_ShopBuyFactor::GetInstan
 void FLGlobalRewardAlarm_ShopSellFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -365,7 +365,7 @@ void FLGlobalRewardAlarm_ShopSellFactor::onExpired()
 //void FLGlobalRewardAlarm_ShopSellFactor::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_SELL_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////	
 //}
@@ -411,7 +411,7 @@ FLGlobalRewardAlarm_ShopSellFactor & FLGlobalRewardAlarm_ShopSellFactor::GetInst
 void FLGlobalRewardAlarm_DefencePower::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -426,7 +426,7 @@ void FLGlobalRewardAlarm_DefencePower::onExpired()
 //void FLGlobalRewardAlarm_DefencePower::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DEFENCE_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
 //}
@@ -470,7 +470,7 @@ FLGlobalRewardAlarm_DefencePower & FLGlobalRewardAlarm_DefencePower::GetInstance
 void FLGlobalRewardAlarm_AttackPower::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
-	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	//{
 	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -485,7 +485,7 @@ void FLGlobalRewardAlarm_AttackPower::onExpired()
 //void FLGlobalRewardAlarm_AttackPower::onRewardNotify( FLWSUser & User )
 //{
 //	////////////////////////////////////////////////////////////////////////////////
-//	////neodeath : 기획팀에서 버프 아이콘이 없어도 된다고 하여 뺌 (2011-02-17)
+//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_ATTACK_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
 //}

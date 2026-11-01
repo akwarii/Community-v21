@@ -192,7 +192,7 @@ void FLDBChild::PostQueryCommand( FLQueryCommand * pCommand )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ DATABASE INSTANCE NOT START OR SYSTEM ERROR : GetLastError(%d) ] " ), ::GetLastError() );
 		delete pCommand;
-		Stop();			// critical한 상황이므로 쓰레드를 죽인다.
+		Stop();			// This is a critical situation, so kill the thread.
 	}
 }
 
@@ -233,14 +233,14 @@ unsigned WINAPI FLDBChild::ThreadProc( void * pVoid )
 			continue;
 		}
 
-		if( dwBytesTransferred == DB_EXIT ) //종료
+		if( dwBytesTransferred == DB_EXIT ) //End
 			break;
 			//return 0;
 
 		if( pQueryWrapper == NULL )
 			continue;
 
-		pQueryWrapper->Execute( pDB->m_Query );	//connect fail일 경우. reconnect 시도
+		pQueryWrapper->Execute( pDB->m_Query );	//In case of connect fail. Try to reconnect
 
 		delete pQueryWrapper;
 	}

@@ -44,14 +44,14 @@ LONG CDPCertified::GetNetError()
 	return m_lError;
 }
 
-// 접속 끊김을 표시해야 하는가?
+// Should the disconnection be displayed?
 BOOL CDPCertified::CheckNofityDisconnected()
 {
-	//서버 리스트를 받았으면 서버 끊김을 표시하지 않는다.
+	// If the server list has been received, do not display the server disconnection.
 	if( g_bRecvSvrList )
 		return FALSE;
 
-	// 에러로 끊기면 표시하지 않는다.
+	// If disconnected due to an error, do not display.
 	if( m_lError )
 		return FALSE;
 
@@ -77,7 +77,7 @@ void CDPCertified::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 
 			m_fConn		= FALSE;
 
-			if( CheckNofityDisconnected() )		// 접속 끊김을 표시해야 하는가?
+			if( CheckNofityDisconnected() )		// Should the disconnection be displayed?
 			{
 				g_WndMng.CloseMessageBox();
 				g_WndMng.OpenMessageBox( prj.GetText(TID_DIAG_0023) );
@@ -87,7 +87,7 @@ void CDPCertified::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 					pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 			}
 
-			m_lError = 0;		// 에러코드 clear
+			m_lError = 0;		// Clear error code
 			break;
 	}
 }
@@ -234,7 +234,7 @@ void CDPCertified::OnCertifyAck( CAr & ar, DPID )
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 	{
 		long lTimeLeft;	
-		ar >> lTimeLeft;		// 태국의 경우 돌아오는 22:00시까지의 남은 시간을 받는다.
+		ar >> lTimeLeft;		// For Thailand, receive the remaining time until the coming 22:00.
 		g_Neuz.SetLeftTime( lTimeLeft );
 	}
 	//  [10/22/2014 ChangSeop.Kim]
@@ -270,7 +270,7 @@ void CDPCertified::OnServerList( CAr & ar, DPID )
 
 void CDPCertified::OnErrorString( CAr & ar, DPID dpid )
 {
-	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// 타임 아웃 메세지 박스 표시를 막는다.
+	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// Prevent the timeout message box from being displayed.
 
 	char szError[256]	= { 0,};
 	ar.ReadString( szError, _countof( szError ) );
@@ -282,7 +282,7 @@ void CDPCertified::OnErrorString( CAr & ar, DPID dpid )
 	if( pWndLogin )
 		pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 
-	// 에러 표시 후 소켓이 끊기게 패킷을 보낸다. shutdown이 되지 않는 이 아픔 
+	// After displaying the error, send a packet so the socket gets disconnected. The pain of not being able to shutdown
 	// BEFORESENDSOLE( arWrite, PACKETTYPE_ERROR, DPID_UNKNOWN );
 	BEFORESEND( arWrite, PACKETTYPE_ERROR);		// chipi_090219
 	SEND( arWrite, this, DPID_SERVERPLAYER );
@@ -290,7 +290,7 @@ void CDPCertified::OnErrorString( CAr & ar, DPID dpid )
 
 void CDPCertified::OnError( CAr & ar, DPID dpid )
 {
-	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// 타임 아웃 메세지 박스 표시를 막는다.
+	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// Prevent the timeout message box from being displayed.
 	int nText = 0;
 
 	ar >> m_lError;
@@ -310,46 +310,46 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 		case ERROR_ILLEGAL_VER:
 			nText = TID_DIAG_0035;
 			break;
-		case ERROR_ACCOUNT_EXISTS:				// 100L 이미 같은 이름의 계정이 있습니다.
+		case ERROR_ACCOUNT_EXISTS:				// 100L An account with the same name already exists.
 			nText = TID_DIAG_0032;
 			break;
-		case ERROR_FLYFF_PASSWORD:				// 120L (비밀 번호가 틀립니다.)
+		case ERROR_FLYFF_PASSWORD:				// 120L (The password is wrong.)
 			nText = TID_DIAG_0016;
 			break;
-		case ERROR_FLYFF_ACCOUNT:				// 121L (잘못된 계정입니다.)
+		case ERROR_FLYFF_ACCOUNT:				// 121L (Invalid account.)
 			nText = TID_DIAG_0038;
 			break;
-		case ERROR_OVERFLOW:					// 108L 접속자가 너무 많습니다.
+		case ERROR_OVERFLOW:					// 108L Too many users are connected.
 			nText = TID_DIAG_0041;
 			break;
-		case ERROR_EXTERNAL_ADDR:				// 109L 현재 서비스중이 아닙니다.
+		case ERROR_EXTERNAL_ADDR:				// 109L The service is currently unavailable.
 			nText = TID_DIAG_0053;
 			break;
-		case ERROR_BLOCKGOLD_ACCOUNT:			// 119L 블럭된 계정입니다.
+		case ERROR_BLOCKGOLD_ACCOUNT:			// 119L This account is blocked.
 			nText = TID_DIAG_0015;
 			break;
-		case ERROR_FLYFF_AUTH:					// 122L 실명인증후 게임접속이 가능합니다 www.flyff.com으로 접속해주십시오
+		case ERROR_FLYFF_AUTH:					// 122L You can connect to the game after real-name verification. Please visit www.flyff.com
 			nText = TID_DIAG_0026;
 			break;
-		case ERROR_FLYFF_PERMIT:				// 123L 프리프는 12세 이상 이용가 이므로 게임접속을 할수 없습니다.
+		case ERROR_FLYFF_PERMIT:				// 123L Flyff is rated 12 and over, so you cannot connect to the game.
 			nText = TID_DIAG_0050;
 			break;		
-		case ERROR_FLYFF_NEED_AGREEMENT:		// 124L 14세 미만 가입자 분들은 부모님 동의서를 보내주셔야 게임 접속이 가능합니다. www.flyff.com 으로 접속하셔서 확인해 주세요.
+		case ERROR_FLYFF_NEED_AGREEMENT:		// 124L Subscribers under 14 must send a parental consent form to connect to the game. Please visit www.flyff.com to check.
 			nText = TID_DIAG_0001;
 			break;
-		case ERROR_FLYFF_NO_MEMBERSHIP:			// 125L	 웹에서 탈퇴한 계정입니다. www.flyff.com 으로 접속하셔서 확인해 주세요." ) );
+		case ERROR_FLYFF_NO_MEMBERSHIP:			// 125L	 This account was withdrawn on the web. Please visit www.flyff.com to check." ) );
 			nText = TID_GAME_ACCOUNTWEBRETIRE;
 			break;		
-		case ERROR_BILLING_INFO_FAILED:			// 빌링 정보 없음
+		case ERROR_BILLING_INFO_FAILED:			// No billing info
 			nText = TID_DIAG_NOCHARGING;
 			break;
-		case ERROR_BILLING_DATABASE_ERROR:		// 빌링 DB 에러 
+		case ERROR_BILLING_DATABASE_ERROR:		// Billing DB error
 			nText = TID_DIAG_DBERROR1;
 			break;
-		case ERROR_BILLING_TIME_OVER:			// 빌링 사용시간 만료 
+		case ERROR_BILLING_TIME_OVER:			// Billing usage time expired
 			nText = TID_DIAG_EXPIRY;
 			break;		
-		case ERROR_BILLING_OTHER_ERROR:			// 빌링 기타 다른 에러 
+		case ERROR_BILLING_OTHER_ERROR:			// Other billing error
 			nText = TID_DIAG_DBERROR2;
 			break;
 		case ERROR_BILLING_DISCONNECTED:
@@ -382,7 +382,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			nText = TID_ERROR_JAPAN_AUTH_CONVERTED_USER;
 			break;
 		case ERROR_JAPAN_AUTH_NEED_AGREEMENT:
-			//웹윈도우 띄움
+			//Open web window
 			{
 				CWndHelperWebBox* pWndWebBox = (CWndHelperWebBox*)g_WndMng.CreateApplet( APP_WEBBOX2 );
 				FLASSERT( pWndWebBox );
@@ -395,12 +395,12 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 				if( pWndLogin )
 					pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 
-				// 에러 표시 후 소켓이 끊기게 패킷을 보낸다. shutdown이 되지 않는 이 아픔 
+				// After displaying the error, send a packet so the socket gets disconnected. The pain of not being able to shutdown
 				//BEFORESENDSOLE( ar, PACKETTYPE_ERROR, DPID_UNKNOWN );
 				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219 
 				SEND( ar, this, DPID_SERVERPLAYER );
 
-				//메세지 없음.
+				//No message.
 				nText = 0;
 
 			}
@@ -431,7 +431,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			nText = TID_ERROR_JAPAN_AUTH_FAIL;
 			break;
 
-			// 인도네시아 인증 에러
+			// Indonesia authentication error
 		case ERROR_INDONESIA_AUTH_DUPLICATED_LOGIN:
 			nText = TID_INDONESIA_LOGINERROR01;
 			break;
@@ -459,7 +459,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 		{
 			pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( FALSE );
 			
-			//패스워드 지움
+			//Clear password
 			CWndEdit* pPassword = (CWndEdit*) pWndLogin->GetDlgItem( WIDC_PASSWORD );
 			if( pPassword )
 			{
@@ -474,7 +474,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 
 void	CDPCertified::OnErrorCodeString( CAr & ar, DPID dpid )
 {
-	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// 타임 아웃 메세지 박스 표시를 막는다.
+	g_Neuz.m_dwTimeOutDis = 0xffffffff;			// Prevent the timeout message box from being displayed.
 
 	LONG errorCode = 0;
 	ar >> errorCode;

@@ -143,9 +143,9 @@ public:
 		//	m_pFreeList		= pNode;
 		//	--m_nAllocCount;
 
-		//	//	mulcom	BEGIN100422	메모리풀 초기화
+		//	//	mulcom	BEGIN100422	Initialize memory pool
 		//	::memset( lpMem, 0, sizeof( T ) );
-		//	//	mulcom	END100422	메모리풀 초기화
+		//	//	mulcom	END100422	Initialize memory pool
 		//}
 
 		//::LeaveCriticalSection( &m_cs );

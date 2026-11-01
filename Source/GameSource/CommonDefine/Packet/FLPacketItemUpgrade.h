@@ -9,19 +9,19 @@
 //////////////////////////////////////////////////////////////////////////
 // client -> world
 
-// 일반 제련 요청
+// Normal refine request
 class	FLPacketItemUpgradeGeneralEnchantReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeGeneralEnchantReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
-	DWORD	dwProbIncreaseItemObjID;		// 확률 증가 아이템
-	bool	bSafetyUpgrade;					// 안전 제련 여부
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
+	DWORD	dwProbIncreaseItemObjID;		// Probability increase item
+	bool	bSafetyUpgrade;					// Whether safe refine
 
 
 private:
@@ -31,19 +31,19 @@ private:
 
 };
 
-// 속성 제련 요청
+// Attribute refine request
 class	FLPacketItemUpgradeAttributeEnchantReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeAttributeEnchantReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
-	DWORD	dwProbIncreaseItemObjID;		// 확률 증가 아이템
-	bool	bSafetyUpgrade;					// 안전 제련 여부
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
+	DWORD	dwProbIncreaseItemObjID;		// Probability increase item
+	bool	bSafetyUpgrade;					// Whether safe refine
 
 
 private:
@@ -53,17 +53,17 @@ private:
 
 };
 
-// 속성 변경 요청
+// Attribute change request
 class	FLPacketItemUpgradeAttributeChangeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeAttributeChangeReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	BYTE	byAttribute;					// 변경 적용할 속성
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	BYTE	byAttribute;					// Attribute to apply the change
 
 
 private:
@@ -73,15 +73,15 @@ private:
 
 };
 
-// 속성 제거 요청
+// Attribute removal request
 class	FLPacketItemUpgradeAttributeRemoveReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeAttributeRemoveReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
 
 
 private:
@@ -91,19 +91,19 @@ private:
 
 };
 
-// 피어싱 소켓 증가 요청
+// Piercing socket increase request
 class	FLPacketItemUpgradePiercingSizeIncreaseReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradePiercingSizeIncreaseReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
-	DWORD	dwProbIncreaseItemObjID;		// 확률 증가 아이템
-	bool	bSafetyUpgrade;					// 안전 제련 여부
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
+	DWORD	dwProbIncreaseItemObjID;		// Probability increase item
+	bool	bSafetyUpgrade;					// Whether safe refine
 
 
 private:
@@ -113,18 +113,18 @@ private:
 
 };
 
-// 피어싱 소켓 제련 요청
+// Piercing socket refine request
 class	FLPacketItemUpgradePiercingItemInsertReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradePiercingItemInsertReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
-	DWORD	dwProbIncreaseItemObjID;		// 확률 증가 아이템
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
+	DWORD	dwProbIncreaseItemObjID;		// Probability increase item
 
 
 private:
@@ -134,18 +134,18 @@ private:
 
 };
 
-// 피어싱 소켓 옵션 제거 요청
+// Piercing socket option removal request
 class	FLPacketItemUpgradePiercingItemRemoveReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradePiercingItemRemoveReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
-	DWORD	dwProbIncreaseItemObjID;		// 확률 증가 아이템
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
+	DWORD	dwProbIncreaseItemObjID;		// Probability increase item
 
 
 private:
@@ -155,16 +155,16 @@ private:
 
 };
 
-// 각성 옵션 생성 요청
+// Awakening option creation request
 class	FLPacketItemUpgradeRandomOptionGenerateReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeRandomOptionGenerateReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
 
 
 private:
@@ -174,17 +174,17 @@ private:
 
 };
 
-// 각성 옵션 재굴림 요청
+// Awakening option reroll request
 class	FLPacketItemUpgradeRandomOptionGenerateRetryReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeRandomOptionGenerateRetryReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	BYTE	byIndex;						// 재시도 할 옵션 인덱스
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	BYTE	byIndex;						// Option index to retry
 
 
 private:
@@ -194,16 +194,16 @@ private:
 
 };
 
-// 각성 옵션 제거 요청
+// Awakening option removal request
 class	FLPacketItemUpgradeRandomOptionInitializeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeRandomOptionInitializeReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
 
 
 private:
@@ -213,15 +213,15 @@ private:
 
 };
 
-// 착용 레벨 하락 요청
+// Equip level reduction request
 class	FLPacketItemUpgradeEquipLevelDecreaseReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeEquipLevelDecreaseReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
 
 
 private:
@@ -231,14 +231,14 @@ private:
 
 };
 
-// 착용 레벨 하락 제거 요청
+// Equip level reduction removal request
 class	FLPacketItemUpgradeEquipLevelInitializeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeEquipLevelInitializeReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
 
 
 private:
@@ -248,16 +248,16 @@ private:
 
 };
 
-// 아이템 옵션 합성 요청
+// Item option combine request
 class	FLPacketItemUpgradeCombineReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeCombineReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
-	DWORD	dwProtectionItemObjID;			// 보호 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
+	DWORD	dwProtectionItemObjID;			// Protection item
 
 
 private:
@@ -267,14 +267,14 @@ private:
 
 };
 
-// 아이템 옵션 합성 제거 관련 데이터 요청
+// Request for data related to item option combine removal
 class	FLPacketItemUpgradeCombineInitializeDataReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeCombineInitializeDataReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
 
 
 private:
@@ -284,14 +284,14 @@ private:
 
 };
 
-// 아이템 옵션 합성 제거 요청
+// Item option combine removal request
 class	FLPacketItemUpgradeCombineInitializeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeCombineInitializeReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
 
 
 private:
@@ -301,15 +301,15 @@ private:
 
 };
 
-// 외형 변경 요청
+// Appearance change request
 class	FLPacketItemUpgradeLooksChangeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeLooksChangeReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
 
 
 private:
@@ -319,15 +319,15 @@ private:
 
 };
 
-// 외형 변경 제거 요청
+// Appearance change removal request
 class	FLPacketItemUpgradeLooksInitializeReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeLooksInitializeReq();
 
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;			// 재료 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;			// Material item
 
 
 private:
@@ -338,17 +338,17 @@ private:
 };
 
 #ifdef BARUNA_ULTIMATE_UPDATE
-// 바루나 -> 바루나 얼터밋 변환
+// Baruna -> Baruna Ultimate conversion
 class	FLPacketItemUpgradeUltimateTransReq : public FLPacket
 {
 public:
 
 	FLPacketItemUpgradeUltimateTransReq();
 
-	DWORD	dwUpgradeNpcObjID;				// 제련 정령 NPC
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID1;			// 재료 아이템1
-	DWORD	dwMaterialItemObjID2;			// 재료 아이템2
+	DWORD	dwUpgradeNpcObjID;				// Refining spirit NPC
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID1;			// Material item 1
+	DWORD	dwMaterialItemObjID2;			// Material item 2
 
 
 private:
@@ -364,8 +364,8 @@ class	FLPacketItemUpgradeCardReq : public FLPacket
 {
 public:
 	FLPacketItemUpgradeCardReq();
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwProtectionItemObjID;				// 보호 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwProtectionItemObjID;				// Protection item
 private:
 
 	bool	BodySerialize( CAr& kAr )	const;
@@ -379,8 +379,8 @@ class	FLPacketItemUpgradeSetGemReq : public FLPacket
 {
 public:
 	FLPacketItemUpgradeSetGemReq();
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwGemItemObjID;				// 보석 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwGemItemObjID;				// Gem item
 private:
 
 	bool	BodySerialize( CAr& kAr )	const;
@@ -392,8 +392,8 @@ class	FLPacketItemUpgradeRemoveGemReq : public FLPacket
 {
 public:
 	FLPacketItemUpgradeRemoveGemReq();
-	DWORD	dwMainItemObjID;				// 적용할 아이템
-	DWORD	dwMaterialItemObjID;				// 재료 아이템
+	DWORD	dwMainItemObjID;				// Item to apply to
+	DWORD	dwMaterialItemObjID;				// Material item
 private:
 
 	bool	BodySerialize( CAr& kAr )	const;
@@ -407,7 +407,7 @@ class	FLPacketItemUpgradeMixReq : public FLPacket
 {
 public:
 	FLPacketItemUpgradeMixReq();
-	DWORD	dwMaterialItemObjID[5];				// 재료 아이템
+	DWORD	dwMaterialItemObjID[5];				// Material item
 private:
 
 	bool	BodySerialize( CAr& kAr )	const;
@@ -422,15 +422,15 @@ private:
 //////////////////////////////////////////////////////////////////////////
 // world -> client
 
-// 일반 제련 결과 응답
+// Normal refine result response
 class	FLSnapshotItemUpgradeGeneralEnchantResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeGeneralEnchantResultAck();
 
-	DWORD	dwResult;			// 결과값
-	bool	bSafetyUpgrade;		// 안전 제련 여부
+	DWORD	dwResult;			// Result value
+	bool	bSafetyUpgrade;		// Whether safe refine
 
 
 private:
@@ -440,15 +440,15 @@ private:
 
 };
 
-// 속성 제련 결과 응답
+// Attribute refine result response
 class	FLSnapshotItemUpgradeAttributeEnchantResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeAttributeEnchantResultAck();
 
-	DWORD	dwResult;			// 결과값
-	bool	bSafetyUpgrade;		// 안전 제련 여부
+	DWORD	dwResult;			// Result value
+	bool	bSafetyUpgrade;		// Whether safe refine
 
 
 private:
@@ -458,14 +458,14 @@ private:
 
 };
 
-// 속성 변경 결과 응답
+// Attribute change result response
 class	FLSnapshotItemUpgradeAttributeChangeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeAttributeChangeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -475,14 +475,14 @@ private:
 
 };
 
-// 속성 제거 결과 응답
+// Attribute removal result response
 class	FLSnapshotItemUpgradeAttributeRemoveResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeAttributeRemoveResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -492,15 +492,15 @@ private:
 
 };
 
-// 피어싱 소켓 증가 결과 응답
+// Piercing socket increase result response
 class	FLSnapshotItemUpgradePiercingSizeIncreaseResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradePiercingSizeIncreaseResultAck();
 
-	DWORD	dwResult;			// 결과값
-	bool	bSafetyUpgrade;		// 안전 제련 여부
+	DWORD	dwResult;			// Result value
+	bool	bSafetyUpgrade;		// Whether safe refine
 
 
 private:
@@ -510,14 +510,14 @@ private:
 
 };
 
-// 피어싱 소켓 제련 결과 응답
+// Piercing socket refine result response
 class	FLSnapshotItemUpgradePiercingItemInsertResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradePiercingItemInsertResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -527,14 +527,14 @@ private:
 
 };
 
-// 피어싱 소켓 제련 제거 응답
+// Piercing socket refine removal response
 class	FLSnapshotItemUpgradePiercingItemRemoveResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradePiercingItemRemoveResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -544,14 +544,14 @@ private:
 
 };
 
-// 각성 옵션 생성 결과 응답
+// Awakening option creation result response
 class	FLSnapshotItemUpgradeRandomOptionGenerateResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeRandomOptionGenerateResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -561,19 +561,19 @@ private:
 
 };
 
-// 각성 옵션 재굴림 결과 응답
+// Awakening option reroll result response
 class	FLSnapshotItemUpgradeRandomOptionGenerateRetryResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeRandomOptionGenerateRetryResultAck();
 
-	DWORD	dwMainItemObjID;	// 적용할 아이템
-	BYTE	byIndex;			// 재시도 한 옵션 인덱스
-	DWORD	dwResult;			// 결과값
+	DWORD	dwMainItemObjID;	// Item to apply to
+	BYTE	byIndex;			// Option index that was retried
+	DWORD	dwResult;			// Result value
 	
-	BYTE	byDummyIndex;								// 더미 데이터에서 재시도 한 옵션의 인덱스
-	RandomOptionExtensionVec	vecDummyRandomOption;	// 재시도 한 옵션이 포함 된 더미 데이터
+	BYTE	byDummyIndex;								// Index of the retried option in the dummy data
+	RandomOptionExtensionVec	vecDummyRandomOption;	// Dummy data containing the retried option
 
 
 private:
@@ -583,14 +583,14 @@ private:
 
 };
 
-// 각성 옵션 제거 결과 응답
+// Awakening option removal result response
 class	FLSnapshotItemUpgradeRandomOptionInitializeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeRandomOptionInitializeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -600,14 +600,14 @@ private:
 
 };
 
-// 착용 레벨 하락 결과 응답
+// Equip level reduction result response
 class	FLSnapshotItemUpgradeEquipLevelDecreaseResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeEquipLevelDecreaseResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -617,14 +617,14 @@ private:
 
 };
 
-// 착용 레벨 하락 제거 결과 응답
+// Equip level reduction removal result response
 class	FLSnapshotItemUpgradeEquipLevelInitializeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeEquipLevelInitializeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -634,7 +634,7 @@ private:
 
 };
 
-// 아이템 옵션 합성 결과 응답
+// Item option combine result response
 class	FLSnapshotItemUpgradeCombineResultAck : public FLPacket
 {
 public:
@@ -642,7 +642,7 @@ public:
 	FLSnapshotItemUpgradeCombineResultAck();
 
 public:
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -652,15 +652,15 @@ private:
 
 };
 
-// 아이템 옵션 합성 제거 데이터 응답
+// Item option combine removal data response
 class	FLSnapshotItemUpgradeCombineInitializeDataAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeCombineInitializeDataAck();
 
-	bool	bCanInitialize;			// 초기화 가능 여부
-	int		nInitializePenya;		// 초기화 시 소모되는 페냐
+	bool	bCanInitialize;			// Whether reset is possible
+	int		nInitializePenya;		// Penya consumed on reset
 
 
 private:
@@ -670,14 +670,14 @@ private:
 
 };
 
-// 아이템 옵션 합성 제거 결과 응답
+// Item option combine removal result response
 class	FLSnapshotItemUpgradeCombineInitializeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeCombineInitializeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -687,14 +687,14 @@ private:
 
 };
 
-// 외형 변경 결과 응답
+// Appearance change result response
 class	FLSnapshotItemUpgradeLooksChangeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeLooksChangeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -704,14 +704,14 @@ private:
 
 };
 
-// 외형 변경 제거 결과 응답
+// Appearance change removal result response
 class	FLSnapshotItemUpgradeLooksInitializeResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeLooksInitializeResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -722,14 +722,14 @@ private:
 };
 
 #ifdef BARUNA_ULTIMATE_UPDATE
-// 바루나 -> 바루나 얼터밋 변환
+// Baruna -> Baruna Ultimate conversion
 class	FLSnapshotItemUpgradeUltimateTransResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeUltimateTransResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -747,7 +747,7 @@ public:
 
 	FLSnapshotItemUpgradCardResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -759,14 +759,14 @@ private:
 #endif	// CARD_UPGRADE_SYSTEM
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-// 보석 합성 응답
+// Gem combine response
 class	FLSnapshotItemUpgradeSetGemResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeSetGemResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -776,14 +776,14 @@ private:
 
 };
 
-// 보석 삭제 응답
+// Gem delete response
 class	FLSnapshotItemUpgradeRemoveGemResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeRemoveGemResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
 
 private:
@@ -795,16 +795,16 @@ private:
 #endif
 
 #ifdef COSTUME_UPGRADE_MIX
-// 아이템 합성 응답
+// Item combine response
 class	FLSnapshotItemUpgradeMixResultAck : public FLPacket
 {
 public:
 
 	FLSnapshotItemUpgradeMixResultAck();
 
-	DWORD	dwResult;			// 결과값
+	DWORD	dwResult;			// Result value
 
-	DWORD	dwResultItemObjID;	// 적용할 아이템
+	DWORD	dwResultItemObjID;	// Item to apply to
 private:
 
 	bool	BodySerialize( CAr& kAr )	const;

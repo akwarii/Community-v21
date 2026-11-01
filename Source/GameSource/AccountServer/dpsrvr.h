@@ -14,7 +14,7 @@ typedef std::map<std::string, int>	STRING2INT;
 class CDPSrvr : public CDPMng
 {
 public:
-	bool	m_bCheckAddr;		// 접속하는 account의 address를 검사해야 하는가?
+	bool	m_bCheckAddr;		// Should the address of the connecting account be checked?
 	int		m_nMaxConn;
 	BOOL	m_bReloadPro;
 

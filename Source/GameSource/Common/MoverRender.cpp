@@ -27,7 +27,7 @@ void CMover::SetRenderPartsEffect( int nParts )
 
 	if( IsActiveMover() )
 	{
-		pItemElem = GetEquipItem( nParts );	// 오른쪽 무기에
+		pItemElem = GetEquipItem( nParts );	// On the right weapon
 		if( pItemElem )
 			pItemProp = pItemElem->GetProp();
 	} 
@@ -40,23 +40,23 @@ void CMover::SetRenderPartsEffect( int nParts )
 	
 	if( pItemProp )
 	{
-		if( pItemProp->nReflect > 0 )	// 리플렉트가 걸려있으면
+		if( pItemProp->nReflect > 0 )	// If reflect is applied
 		{
-			pModel->SetEffect( nParts, XE_REFLECT );	// 리플렉트 옵션으로 렌더.
+			pModel->SetEffect( nParts, XE_REFLECT );	// Render with the reflect option.
 
 			if( nParts == PARTS_RWEAPON && pItemProp->dwItemKind3 == IK3_YOYO )
-				pModel->SetEffect( PARTS_LWEAPON, XE_REFLECT );	// 리플렉트 옵션으로 렌더.
+				pModel->SetEffect( PARTS_LWEAPON, XE_REFLECT );	// Render with the reflect option.
 		}
 		
 		BOOL bExec = FALSE;
 		
 		switch( pItemProp->dwSfxElemental )
 		{
-		case ELEMENTAL_FIRE:	pModel->SetEffect( nParts, XE_ITEM_FIRE | (5 << 24) );	bExec = TRUE; break; // 불 타는 옵션.
-		case ELEMENTAL_ELEC:	pModel->SetEffect( nParts, XE_ITEM_ELEC | (0 << 24) );	bExec = TRUE; break; // 전기 옵션.
-		case ELEMENTAL_WATER:	pModel->SetEffect( nParts, XE_ITEM_WATER | (5 << 24));	bExec = TRUE; break; // 물 옵션
-		case ELEMENTAL_WIND:	pModel->SetEffect( nParts, XE_ITEM_WIND  | (5 << 24));	bExec = TRUE; break; // 바람 옵션
-		case ELEMENTAL_EARTH:	pModel->SetEffect( nParts, XE_ITEM_EARTH | (5 << 24));	bExec = TRUE; break;// 땅 옵션
+		case ELEMENTAL_FIRE:	pModel->SetEffect( nParts, XE_ITEM_FIRE | (5 << 24) );	bExec = TRUE; break; // Burning fire option.
+		case ELEMENTAL_ELEC:	pModel->SetEffect( nParts, XE_ITEM_ELEC | (0 << 24) );	bExec = TRUE; break; // Electric option.
+		case ELEMENTAL_WATER:	pModel->SetEffect( nParts, XE_ITEM_WATER | (5 << 24));	bExec = TRUE; break; // Water option
+		case ELEMENTAL_WIND:	pModel->SetEffect( nParts, XE_ITEM_WIND  | (5 << 24));	bExec = TRUE; break; // Wind option
+		case ELEMENTAL_EARTH:	pModel->SetEffect( nParts, XE_ITEM_EARTH | (5 << 24));	bExec = TRUE; break;// Earth option
 		}
 		
 		if( pItemProp->dwSfxElemental == -1 )
@@ -77,11 +77,11 @@ void CMover::SetRenderPartsEffect( int nParts )
 			}
 			
 			int nEffLevel = 0;
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, refinement expansion (attribute, normal)
 			if( nAttrLevel > 10 )
 				nAttrLevel = 10;
 
-			if( nAttr && (nAttrLevel > 10 || nAttrLevel < 0) )	// 속성은 있는데 속성레벨값이 이상할때.
+			if( nAttr && (nAttrLevel > 10 || nAttrLevel < 0) )	// When there is an attribute but the attribute level value is abnormal.
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "m_nResistAbilityOption=%d %s" ), nAttrLevel, GetName() );
 				nAttrLevel = 10;
@@ -94,7 +94,7 @@ void CMover::SetRenderPartsEffect( int nParts )
 			DWORD dwItemEarth = XE_ITEM_EARTH;
 			DWORD dwItemNone = XE_ITEM_GEN;
 
-//sun: 제련 이팩트 향상 버전
+//sun: improved refinement effect version
 			{
 				nEffLevel = nLevel;
 
@@ -129,7 +129,7 @@ void CMover::SetRenderPartsEffect( int nParts )
 				
 				switch( nAttr )
 				{
-				case 0:						pModel->SetEffect( nParts, dwItemNone  | nEffLevel );	break;	//sun: 제련 이팩트 향상 버전
+				case 0:						pModel->SetEffect( nParts, dwItemNone  | nEffLevel );	break;	//sun: improved refinement effect version
 				case SAI79::FIRE:			pModel->SetEffect( nParts, dwItemFire | nEffLevel );	break;	
 				case SAI79::ELECTRICITY:	pModel->SetEffect( nParts, dwItemElec | nEffLevel );	break;
 				case SAI79::WATER:			pModel->SetEffect( nParts, dwItemWater | nEffLevel );	break;
@@ -154,7 +154,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 #ifdef __CLIENT		
 	if( IsActiveMover() && m_pActMover->IsFly() )
 	{
-//		if( g_Neuz.m_camera.m_fZoom < 1.0f )		// 가까이 확대됐을땐 안보이게 하자.
+//		if( g_Neuz.m_camera.m_fZoom < 1.0f )		// Hide it when zoomed in close.
 //			return;
 	}
 
@@ -167,11 +167,11 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXMATRIX  mWorld;
 
 /*	
-	mWorld = m_matWorld;		// 이후부터는 m_matWorld를 쓰지말고 matWorld를 쓰자 
+	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld 
 
 	if( IsPlayer() )
-		mWorld._42 += 0.07f;		// 구두의 힐 높이만큼 올려줌.
-	// 좌표 이동 
+		mWorld._42 += 0.07f;		// Raise by the height of the shoe heel.
+	// Move coordinates 
 */
  #ifdef __CLIENT
 	if( IsPlayer() )
@@ -181,10 +181,10 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 //	if( IsUpdateMatrix() )
 	{
-		//UpdateMatrix();		// 클라에선 매트릭스 갱신을 렌더에서 한다. 서버에선 Process에서 한다.
+		//UpdateMatrix();		// On the client, the matrix is updated in Render. On the server, in Process.
 	}
  #endif
-	mWorld = m_matWorld;		// 이후부터는 m_matWorld를 쓰지말고 matWorld를 쓰자 
+	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld 
 
 #ifdef __CLIENT
 	switch( GetIndex() )
@@ -199,15 +199,15 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 #endif
 	
-	// 티나 스케일 조정...
+	// Tina scale adjustment...
 	if( GetIndex() == OBJECT_INDEX( 216, MI_MASA_TINA ) )
 	{
 		ResetScale();
 		D3DXMatrixScaling(&m_matScale, GetScale().x, GetScale().y, GetScale().z );
 	}
 
-	// 맞으면 흔들리는 처리.
-	if( IsNPC() && m_nDmgCnt > 0 && pMoverProp->dwClass != RANK_SUPER )		// 보스몹은 흔들리지 않음.
+	// Shake handling when hit.
+	if( IsNPC() && m_nDmgCnt > 0 && pMoverProp->dwClass != RANK_SUPER )		// Boss mobs do not shake.
 	{
 		{
 			D3DXMATRIX matDmg;
@@ -232,27 +232,27 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	OverCoatItemRenderCheck(pModel);	
 
-	// 들고있는 무기의 이펙트 세팅.
+	// Set the effect of the held weapon.
 	SetRenderPartsEffect( PARTS_RWEAPON );
 	SetRenderPartsEffect( PARTS_LWEAPON );
 
 	if( IsActiveMover() )
 	{
-		pItemElem = GetEquipItem( PARTS_SHIELD );	// 방패에
+		pItemElem = GetEquipItem( PARTS_SHIELD );	// On the shield
 		if( pItemElem )
 			pItemProp = pItemElem->GetProp();
 	} else
 	{
-		DWORD dwItemID	= m_aEquipInfo[PARTS_SHIELD].dwItemID;	// activemover 가 아닌놈은 가상아이템으로 꺼낸다.
+		DWORD dwItemID	= m_aEquipInfo[PARTS_SHIELD].dwItemID;	// Non-activemover ones are taken out as a virtual item.
 		if( dwItemID != 0 )
 			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 	}
 	if( pItemProp )
 	{
-		if( pItemProp->nReflect > 0 )	// 리플렉트가 걸려있으면
-			pModel->SetEffect( PARTS_SHIELD, XE_REFLECT );	// 리플렉트 옵션으로 렌더.
+		if( pItemProp->nReflect > 0 )	// If reflect is applied
+			pModel->SetEffect( PARTS_SHIELD, XE_REFLECT );	// Render with the reflect option.
 	}
-	// 망토 텍스쳐 있으면 지정.
+	// Assign the cloak texture if there is one.
 	pModel->SetExtTexture( m_pCloakTexture );
 
 	if( pModel )
@@ -292,10 +292,10 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 			m_pModel->SetGroup( nLevel );
 		} else
-			m_pModel->SetGroup( 2 );		// 그림자 찍을땐 가장 낮은 단계로 찍자.
+			m_pModel->SetGroup( 2 );		// Render shadows at the lowest level.
 	}
 
-	if( pModel->m_pModelElem->m_nTextureEx > 0 )		// 확장텍스쳐 쓰는넘인가?
+	if( pModel->m_pModelElem->m_nTextureEx > 0 )		// Does it use an extended texture?
 		pModel->SetTextureEx( pModel->m_pModelElem->m_nTextureEx );
 	else
 		pModel->SetTextureEx( 0 );
@@ -310,7 +310,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 	if( IsActiveMover() )
 	{
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 있는 경우 
+		// Should the helmet make the hair vanish?  // when there is an inventory 
 		FLItemElem* pItemElem	= GetEquipItem( nInVisibleParts );
 		O3D_ELEMENT* pElement   = NULL;
 		pElement = ((CModelObject*)m_pModel)->GetParts(PARTS_HAIR);
@@ -318,18 +318,18 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			pElement->m_nEffect &= ~XE_HIDE;
 		if( pItemElem )
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			FLItemElem* pItemElemOvercoat	= GetEquipItem( nVisibleParts );
 
 			PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 			if( pItemProp && pItemProp->dwBasePartsIgnore != -1 )
 			{
-				//외형변경이 아닌경우만 적용시켜야함.
-				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )		//gmpbigsun( 20120604 ), #24885 : 얼굴사라짐 버그수정 && NULL == pItemElemOvercoat
+				//Apply only when it is not an appearance change.
+				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )		//gmpbigsun( 20120604 ), #24885 : face disappearing bug fix && NULL == pItemElemOvercoat
 					pElement = ((CModelObject*)m_pModel)->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
 			
-			//gmpbigsun( 20111212 ) : 기획요청 CAP룰
+			//gmpbigsun( 20111212 ) : design request CAP rule
 			if( NULL == pItemElemOvercoat )
 				pItemElemOvercoat = pItemElem;
 						
@@ -339,7 +339,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
 					
-					//외형변경인 경우 해당아이템으로!
+					//In case of appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
 					else 
@@ -363,7 +363,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 		else
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			FLItemElem* pItemElemOvercoat	= GetEquipItem( nVisibleParts );
 			
 			if( pItemElemOvercoat )
@@ -372,7 +372,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
 
-					//외형변경인 경우 해당아이템으로!
+					//In case of appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
 					else 
@@ -391,7 +391,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 	else
 	{
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 없는경우
+		// Should the helmet make the hair vanish?  // when there is no inventory
 		DWORD dwId	= m_aEquipInfo[nInVisibleParts].dwItemID;
 		O3D_ELEMENT*	pElement = NULL;
 		
@@ -401,16 +401,16 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			
 			if( pItemProp && pItemProp->dwBasePartsIgnore != NULL_ID )
 			{
-				if( 0 == m_aEquipInfo[ nInVisibleParts ].dwLooksChangeItemID && 0 == m_aEquipInfo[nVisibleParts].dwItemID )		//gmpbigsun( 20120604 ), #24885 : 얼굴사라짐 버그수정
+				if( 0 == m_aEquipInfo[ nInVisibleParts ].dwLooksChangeItemID && 0 == m_aEquipInfo[nVisibleParts].dwItemID )		//gmpbigsun( 20120604 ), #24885 : face disappearing bug fix
 					pElement = pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
 			
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			DWORD dwParts = nVisibleParts;
 			dwId	= m_aEquipInfo[dwParts].dwItemID;
 					
-			//gmpbigsun( 20111212 ) : 기획요청 CAP룰
-			//other mover의경우 외형변경 처리
+			//gmpbigsun( 20111212 ) : design request CAP rule
+			//For other movers, appearance change handling
 			if( 0 == dwId )
 			{
 				dwParts = nInVisibleParts;
@@ -448,7 +448,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 		else
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			dwId	= m_aEquipInfo[nVisibleParts].dwItemID;
 			if( dwId != 0 )
 			{
@@ -477,29 +477,29 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 #endif //__CLIENT
 	
-		if( IsMode( TRANSPARENT_MODE ) )		// 투명상태가 아닐때만 렌더.
+		if( IsMode( TRANSPARENT_MODE ) )		// Render only when not transparent.
 		{
-			if( g_eLocal.GetState( EVE_SCHOOL ) == 1 &&		// 학교 대항전 서버에 접속,
-				g_eLocal.GetState( EVE_SCHOOL_BATTLE ) < SBS_START &&	// 대항전 시작 이전,
-				!IsAuthHigher( AUTH_GAMEMASTER ) )	// 일반 사용자,
+			if( g_eLocal.GetState( EVE_SCHOOL ) == 1 &&		// Connected to the school competition server,
+				g_eLocal.GetState( EVE_SCHOOL_BATTLE ) < SBS_START &&	// Before the competition starts,
+				!IsAuthHigher( AUTH_GAMEMASTER ) )	// Regular user,
 			{
 				m_pModel->Render( pd3dDevice, &mWorld ); 
 			}
 			else
 			{
 				m_pModel->SetBlendFactor( 80 );
-				if( IsActiveMover() ||		// 자기자신은 반투명으로 출력 ...혹은
-					(IsActiveMover() == FALSE && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER )) )		// 타인인데 플레이어가 겜마면.
-					m_pModel->Render( pd3dDevice, &mWorld );		// 반투명으로 출력
+				if( IsActiveMover() ||		// Oneself is displayed semi-transparent ...or
+					(IsActiveMover() == FALSE && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER )) )		// Another person but the player is a GM.
+					m_pModel->Render( pd3dDevice, &mWorld );		// Display semi-transparent
 				m_pModel->SetBlendFactor( 255 );
 			}
 		}
 		else
 		{
 			m_pModel->SetBlendFactor(m_wBlendFactor);
-//			몬스터 표시 변경 시도 코드
+//			Code attempting to change monster display
 //			if( m_pObjHighlight == this )	m_pModel->m_nHighlight = TRUE;
-			m_pModel->Render( pd3dDevice, &mWorld );	// 일반 상태 출력
+			m_pModel->Render( pd3dDevice, &mWorld );	// Normal state display
 		}
 
 
@@ -513,7 +513,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 		}
 
-		if( IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+		if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 		{
 			if( m_pModel->m_nNoEffect == 0 )
 			{
@@ -528,8 +528,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( m_pActMover )
 		m_pActMover->Render( pd3dDevice, &mWorld ); 
 
-	// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
-	//if( !m_pRide && IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+	// Code that tried attaching wings to the cloak		2016.07.11
+	//if( !m_pRide && IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	//{
 	//	D3DXMATRIX mRide = m_matWorld;
 	//	pItemElem = GetEquipItem( PARTS_CLOAK );
@@ -541,8 +541,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	//		//((CModelObject*)m_pModel)->SetEffect(PARTS_CLOAK, XE_HIDE );
 	//		//pElem->m_nEffect |= XE_HIDE;
 
-	//		static const int SPINE1_BONE = 4;	// 몸 부근 척추(날개의 움직임은 캐릭터 몸의 움직임을 따른다)
-	//		static const int SPINE2_BONE = 5;	// 목 부근 척추(날개가 몸의 움직임을 따르더라도 위치는 목 부근에 붙인다)
+	//		static const int SPINE1_BONE = 4;	// Spine near the body (the wing movement follows the character body movement)
+	//		static const int SPINE2_BONE = 5;	// Spine near the neck (even if the wing follows the body movement, its position is attached near the neck)
 	//		D3DXMATRIX* pmatSpine1Bone = pModel->GetMatrixBone( SPINE1_BONE );
 	//		D3DXMATRIX* pmatSpine2Bone = pModel->GetMatrixBone( SPINE2_BONE );
 	//		if( pmatSpine1Bone && pmatSpine2Bone )
@@ -562,7 +562,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	//			D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
 	//			D3DXMatrixMultiply( &matEvent, &matEvent, pmatSpine1Bone );
 	//			
-	//			// 깃털 날개에 대해서만 임시 위치 보정 (추후 반드시 모든 날개가 else 쪽 코드로 통일되어야 함)
+	//			// Temporary position correction for feather wings only (all wings must later be unified to the else-branch code)
 	//			if( pItemProp && ( pItemProp->dwID == ITEM_INDEX( 5819, II_RID_RID_WIN_FEATHER01 ) || pItemProp->dwID == ITEM_INDEX( 5820, II_RID_RID_WIN_FEATHER02 ) ) )
 	//			{
 	//				matEvent._41 = pmatSpine2Bone->_41;
@@ -610,7 +610,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	//}
 
 // 05 start
-	/*if( IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+	/*if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	{
 		D3DXMATRIX mRide = m_matWorld;
 		pItemElem = GetEquipItem( PARTS_MASK );
@@ -618,8 +618,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			pItemProp = pItemElem->GetProp();
 		if( pItemProp && pItemProp->dwItemKind3 == IK3_WING )
 		{
-			static const int SPINE1_BONE = 4;	// 몸 부근 척추(날개의 움직임은 캐릭터 몸의 움직임을 따른다)
-			static const int SPINE2_BONE = 5;	// 목 부근 척추(날개가 몸의 움직임을 따르더라도 위치는 목 부근에 붙인다)
+			static const int SPINE1_BONE = 4;	// Spine near the body (the wing movement follows the character body movement)
+			static const int SPINE2_BONE = 5;	// Spine near the neck (even if the wing follows the body movement, its position is attached near the neck)
 			D3DXMATRIX* pmatSpine1Bone = pModel->GetMatrixBone( SPINE1_BONE );
 			D3DXMATRIX* pmatSpine2Bone = pModel->GetMatrixBone( SPINE2_BONE );
 			if( pmatSpine1Bone && pmatSpine2Bone )
@@ -635,7 +635,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
 				D3DXMatrixMultiply( &matEvent, &matEvent, pmatSpine1Bone );
 
-				// 깃털 날개에 대해서만 임시 위치 보정 (추후 반드시 모든 날개가 else 쪽 코드로 통일되어야 함)
+				// Temporary position correction for feather wings only (all wings must later be unified to the else-branch code)
 				if( pItemProp && ( pItemProp->dwID == ITEM_INDEX( 5819, II_RID_RID_WIN_FEATHER01 ) || pItemProp->dwID == ITEM_INDEX( 5820, II_RID_RID_WIN_FEATHER02 ) ) )
 				{
 					matEvent._41 = pmatSpine2Bone->_41;
@@ -669,7 +669,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 // 05 end
 	
 #ifdef __CLIENT
-	if( IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+	if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	{
 		D3DXMATRIX mRide = m_matWorld;
 
@@ -677,11 +677,11 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		{
 			m_pRide->m_nNoEffect = m_pModel->m_nNoEffect;
 			//D3DXMATRIX mRide = m_matWorld;
-			PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( m_dwRideItemIdx );		// 현재 타고있는 탈것의 프로퍼티.
+			PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( m_dwRideItemIdx );		// Property of the vehicle currently ridden.
 
 			if( pRideProp && pRideProp->dwItemKind3 == IK3_STICK )
 			{
-				if( pModel->GetMatrixBone(0) )	// 빗자루는 루트 본에 연결시킴.
+				if( pModel->GetMatrixBone(0) )	// The broom is attached to the root bone.
 				{
 					D3DXMATRIX mBoundY;
 					D3DXMatrixTranslation( &mBoundY, 0, pModel->GetMatrixBone(0)->_42, 0 );
@@ -691,8 +691,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 			if( pRideProp && pRideProp->dwItemKind3 == IK3_WING )
 			{
-				static const int SPINE1_BONE = 4;	// 몸 부근 척추(날개의 움직임은 캐릭터 몸의 움직임을 따른다)
-				static const int SPINE2_BONE = 5;	// 목 부근 척추(날개가 몸의 움직임을 따르더라도 위치는 목 부근에 붙인다)
+				static const int SPINE1_BONE = 4;	// Spine near the body (the wing movement follows the character body movement)
+				static const int SPINE2_BONE = 5;	// Spine near the neck (even if the wing follows the body movement, its position is attached near the neck)
 				D3DXMATRIX* pmatSpine1Bone = pModel->GetMatrixBone( SPINE1_BONE );
 				D3DXMATRIX* pmatSpine2Bone = pModel->GetMatrixBone( SPINE2_BONE );
 				if( pmatSpine1Bone && pmatSpine2Bone )
@@ -708,7 +708,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
 					D3DXMatrixMultiply( &matEvent, &matEvent, pmatSpine1Bone );
 
-					// 깃털 날개에 대해서만 임시 위치 보정 (추후 반드시 모든 날개가 else 쪽 코드로 통일되어야 함)
+					// Temporary position correction for feather wings only (all wings must later be unified to the else-branch code)
 					if( pRideProp && ( pRideProp->dwID == ITEM_INDEX( 5819, II_RID_RID_WIN_FEATHER01 ) || pRideProp->dwID == ITEM_INDEX( 5820, II_RID_RID_WIN_FEATHER02 ) ) )
 					{
 						matEvent._41 = pmatSpine2Bone->_41;
@@ -729,7 +729,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_pRide->Render( pd3dDevice, &mRide );
 			m_pRide->m_nNoEffect = 0;
 
-			// 일본판은 일회용이 아니다...나머지국가는 일회용~
+			// In the Japanese version it is not single-use... in other countries it is single-use~
 			if( pRideProp && pRideProp->dwID == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) || pRideProp->dwID == ITEM_INDEX( 5802, II_RID_RID_BOR_JLADOLF )
 				|| pRideProp->dwID == ITEM_INDEX( 30125, II_RID_RID_BOR_JLADOLF_S ) || pRideProp->dwID == ITEM_INDEX( 30124, II_RID_RID_BOR_LADOLF_S ) )	//sun: 9,
 			{
@@ -749,7 +749,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				FLOAT fAngH  = GetAngleX();
 				AngleToVector( &vLocal, fAngXZ, -fAngH-10.0f, 1.4f );
 
-				// 날기 시작 - 가속중
+				// Start flying - accelerating
 				if( m_pActMover->GetStateFlag() & OBJSTAF_ACC )
 				{
 					if( m_dwLadolfFlag == 0 )
@@ -784,15 +784,15 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 		}
 
-		//gmpbigsun( 20101230 ) : 이제부터 버프는 무버가 책임지고 render
-		//gmpbigsun( 20120404 ) : 그림자 출력시엔 이펙트 pass
+		//gmpbigsun( 20101230 ) : from now on the mover is responsible for rendering buffs
+		//gmpbigsun( 20120404 ) : skip effects when rendering shadows
 		if( m_pModel->m_nNoEffect != 2 )
 			m_buffs.Render( );
 	}
 
-	// 비행중 전방 xx각도 이내에 들어오는것은 TAB으로 자동 타겟팅.
+	// While flying, anything within xx degrees ahead is auto-targeted with TAB.
 
-	if(m_pAngelFlag && m_pAngel != NULL)		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	if(m_pAngelFlag && m_pAngel != NULL)		//sun: 8th angel summon Neuz, World, Trans
 	{
 		m_pAngel->m_nNoEffect = m_pModel->m_nNoEffect;
 		m_pAngel->Render( pd3dDevice, &m_AngelWorldM );
@@ -809,11 +809,11 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	if( /*IsPlayer() &&*/ IsActiveMover() == FALSE && g_pPlayer->m_pActMover->IsFly() )
 	{
-		if( GetProp()->bKillable == 1 && GetProp()->dwFlying == 1 )		// 죽이는게 가능한넘 / 비행몹 만 타겟으로 잡힌다. 
+		if( GetProp()->bKillable == 1 && GetProp()->dwFlying == 1 )		// Only killable ones / flying mobs can be targeted. 
 		{
-			D3DXVECTOR3	vCamera = g_Neuz.m_camera.m_vLookAt - g_Neuz.m_camera.GetPos();			// 카메라가 보는 정면벡터
-			D3DXVECTOR3 vObj	= GetScrPos() - g_Neuz.m_camera.GetPos();	// 카메라에서 this오브젝트의 벡터.
-			D3DXVec3Normalize( &vCamera, &vCamera );		// 노말라이즈.
+			D3DXVECTOR3	vCamera = g_Neuz.m_camera.m_vLookAt - g_Neuz.m_camera.GetPos();			// Forward vector the camera is looking along
+			D3DXVECTOR3 vObj	= GetScrPos() - g_Neuz.m_camera.GetPos();	// Vector from the camera to this object.
+			D3DXVec3Normalize( &vCamera, &vCamera );		// Normalize.
 			D3DXVec3Normalize( &vObj, &vObj );
 			FLOAT fDot = D3DXVec3Dot( &vCamera, &vObj );
 			if( fDot > cosf(D3DXToRadian(15.0f)) )
@@ -827,7 +827,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 	}
 	
-	// 무버에 기본적으로 달려있는 이펙트. - 이건 죽을때까지 안없어진다.
+	// Effect attached to the mover by default. - This does not go away until death.
 	if( (m_dwFlag & MVRF_EFFECT1) == 0 )
 	{
 		CSfx *pSfx = NULL;
@@ -847,8 +847,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( m_pModel->m_nNoEffect == 0 )
 		RenderQuestEmoticon( pd3dDevice );
 
-	//sun: 눈깜박거리기... Neuz
-	//gmpbigsun(20110921) : 아오 썅, 변신중이 아닐때만 해야지 추가함.
+	//sun: Eye blinking... Neuz
+	//gmpbigsun(20110921) : argh, added because it must only be done when not transforming.
 	if( IsActiveMover() && m_pModel && IsDie() && HasBuffByIk3(IK3_TEXT_DISGUISE) == FALSE && IsDisguise( ) == FALSE )
 	{
 		CModelObject* pModelObj = (CModelObject*)m_pModel;
@@ -870,10 +870,10 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 }
 
-// 이것이 호출될때는 바로 이전에 CMover::Render()가 호출되어야 한다.
+// When this is called, CMover::Render() must have been called immediately before.
 void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 {
-	if( IsMode( TRANSPARENT_MODE ) )		// 투명상태가 아닐때만 렌더.
+	if( IsMode( TRANSPARENT_MODE ) )		// Render only when not transparent.
 		return;
 
 	if( !IsVisible() || IsCull() )
@@ -899,7 +899,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( IsActiveMover() )
 	{
-		pItemElem = GetEquipItem( PARTS_RWEAPON );	// 오른쪽 무기에
+		pItemElem = GetEquipItem( PARTS_RWEAPON );	// On the right weapon
 		if( pItemElem )
 			pItemProp = pItemElem->GetProp();
 	} else
@@ -910,28 +910,28 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//gmpbigsun( 20110309 ) : 위에서 얻은 pItemProp을 방패를 차고있을경우 방패로 바꿔버린다 
-//무슨 의도인지 알수없다.. 주석처리함
+//gmpbigsun( 20110309 ) : Replace the pItemProp obtained above with the shield one if a shield is equipped 
+//Intent unclear.. commented out
 
 //	if( IsActiveMover() )
 //	{
-//		pItemElem = GetEquipItem( PARTS_SHIELD );	// 방패에
+//		pItemElem = GetEquipItem( PARTS_SHIELD );	// On the shield
 //		if( pItemElem )
 //			pItemProp = pItemElem->GetProp();
 //	} else
 //	{
-//		DWORD dwItemID = m_aEquipInfo[PARTS_SHIELD].dwId;	// activemover 가 아닌놈은 가상아이템으로 꺼낸다.
+//		DWORD dwItemID = m_aEquipInfo[PARTS_SHIELD].dwId;	// Non-activemover ones are taken out as a virtual item.
 //		if( dwItemID != NULL_ID )
 //			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 //	}
 //	if( pItemProp )
 //	{
-//		if( pItemProp->nReflect > 0 )	// 리플렉트가 걸려있으면
-//			((CModelObject*)m_pModel)->SetEffect( PARTS_SHIELD, XE_REFLECT );	// 리플렉트 옵션으로 렌더.
+//		if( pItemProp->nReflect > 0 )	// If reflect is applied
+//			((CModelObject*)m_pModel)->SetEffect( PARTS_SHIELD, XE_REFLECT );	// Render with the reflect option.
 //	}
 	
 	m_pModel->SetGroup( 0 );
-	if( IsMode( TRANSPARENT_MODE ) == 0 )		// 투명상태가 아닐때만 렌더.
+	if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	{
 		if( pItemProp )
 		{
@@ -962,8 +962,8 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 				nRO = (m_aEquipInfo[PARTS_RWEAPON].nOption & 0xFF000000) >> 24;
 			}
 
-			//gmpbigsun: 양손검, 양손도끼 등의 양손류는 한손과같은 IK3_타입을 쓰고 다만 dwHanded에 두손인지 분류되어있다.
-			// 고로, 3번째 인자 ik3타입에 양손일경우 해당 타입으로 마쳐서 넣어준다.
+			//gmpbigsun: two-handed types such as two-handed swords and axes use the same IK3_ type as one-handed ones, and are only classified as two-handed in dwHanded.
+			// So, for the 3rd argument ik3 type, if two-handed, match it to that type and pass it in.
 			DWORD dwIK3 = pItemProp->dwItemKind3;
 			if( pItemProp->dwHanded == HD_TWO )
 			{
@@ -973,7 +973,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 					dwIK3 = IK3_THAXE;
 			}
 
-			//크로스 보우 또한 IK3_BOW로 들어가있으므로( 스킬때문에 ), 크로스 보우일경우 IK3_CROSSBOW로 바꿔준다.
+			//Crossbow is also stored as IK3_BOW ( because of skills ), so for a crossbow change it to IK3_CROSSBOW.
 			if( dwIK3 == IK3_BOW && 100 == pItemProp->nDestData1[0] )
 				dwIK3 = IK3_CROSSBOW;
 			
@@ -981,7 +981,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 			if( pItemProp->IsBaruna( ) )
 				nType += IET_BARUNA;
 
-			//양손무기합성 체크
+			//Check two-handed weapon synthesis
 			if( pItemElem )
 			{
 				if( pItemElem->IsSetCombinedOption( ) )
@@ -1003,7 +1003,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXMatrixIdentity( &matWorld );
 	g_Laser.Render( pd3dDevice, &matWorld, g_ModelGlobal.m_vCameraPos, g_ModelGlobal.m_vCameraForward );
 
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteonyker fire launch!!!
 	if( m_dwIndex == OBJECT_INDEX( 715, MI_DU_METEONYKER ) || m_dwIndex == OBJECT_INDEX( 753, MI_DU_METEONYKER2 ) || m_dwIndex == OBJECT_INDEX( 754, MI_DU_METEONYKER3 ) ||
 		m_dwIndex == OBJECT_INDEX( 755, MI_DU_METEONYKER4 ) || m_dwIndex == OBJECT_INDEX( 1548, MI_DU_METEONYKER5 ) )
 	{
@@ -1018,7 +1018,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 // nValue ( 1,2,3,4 )
 void CMover::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, int nValue )
 {
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
     D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -1067,7 +1067,7 @@ void CMover::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, int nValue )
 		case 1:
 			g_Neuz.m_TextureGauge[1].RenderScal(&(g_Neuz.m_2DRender), p, y, 0.8f, 0.55f);
 			break;
-		case 0:		// 그리지 않는다.
+		case 0:		// Do not draw.
 			break;
 		default:
 			FLASSERT( 0 );
@@ -1076,7 +1076,7 @@ void CMover::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, int nValue )
 }
 
 
-// 비행시 터보그래프
+// Turbo graph while flying
 void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int nValue, int nMaxValue )
 {
 	if( IsMode( TRANSPARENT_MODE ) )
@@ -1085,7 +1085,7 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 		return;
 	//	pd3dDevice->SetRenderState( D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
 	
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
     D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -1112,12 +1112,12 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	
 //	vOut.y -= 40;
 	
-	CPoint point( (LONG)( vOut.x - 80 / 2 ), (LONG)( vOut.y - 40 - 3 ) );		// 게이지 width 100
+	CPoint point( (LONG)( vOut.x - 80 / 2 ), (LONG)( vOut.y - 40 - 3 ) );		// Gauge width 100
 	CPoint p = CPoint( point.x - 2, point.y - 2 );
 
 	MakeEven( p.x );
 	
-	g_Neuz.m_TextureTurboGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		// 게이지바 테두리(와꾸?)
+	g_Neuz.m_TextureTurboGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		// Gauge bar border (frame?)
 	
 	//int nHitWidth = nValue * nGaugeWidth / nMaxValue;
 	
@@ -1141,7 +1141,7 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	} else
 		g_Neuz.m_TextureTurboGauge[1].Render( &g_Neuz.m_2DRender, p, p2, 200, 0.8f, 0.55f);
 
-	// 속도 표시.
+	// Speed display.
 
 	extern int g_nFlySpeed;
 	char szBuff[64];
@@ -1158,7 +1158,7 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
 	
 
-	// 숫자폰트 찍기.
+	// Draw number font.
 	p.x = (LONG)( vOut.x + 30 );
 	p.y = (LONG)( vOut.y + 0 );
 
@@ -1167,12 +1167,12 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	for( i = 0; i < nLen; i ++ )
 	{
 		nIdx = szBuff[i] - '0';
-		g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(nIdx)->Render( &g_Neuz.m_2DRender, p );		// 수평 게이지.
+		g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(nIdx)->Render( &g_Neuz.m_2DRender, p );		// Horizontal gauge.
 		p.x += 16;
 		
 	}
 
-	g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(10)->Render( &g_Neuz.m_2DRender, p );		// 수평 게이지.
+	g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(10)->Render( &g_Neuz.m_2DRender, p );		// Horizontal gauge.
 	
 	
 }
@@ -1185,7 +1185,7 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( lpCharacter == NULL ) return;
 
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
     D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -1240,7 +1240,7 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 
 void CMover::RenderNameBox( LPDIRECT3DDEVICE9 pd3dDevice, const CRect& rectEA )
 {
-	//피아식별을 위해 해당영역에 채워진 사각형을 그려준다.
+	//Draw a filled rectangle over the area for friend/foe identification.
 	if( EAPlayers::EA_NOTEAM != m_nEATeam )
 	{
 		pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
@@ -1266,7 +1266,7 @@ void CMover::RenderChrState(LPDIRECT3DDEVICE9 pd3dDevice)
 	{
 		if( IsCull() == FALSE )
 		{
-			// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+			// Project world coordinates to screen coordinates.
 			D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 			D3DVIEWPORT9 vp;
 			const BOUND_BOX* pBB;
@@ -1313,7 +1313,7 @@ void CMover::RenderChrState(LPDIRECT3DDEVICE9 pd3dDevice)
 		}
 	}
 }
-//sun: 13, 달인
+//sun: 13, master
 LPCTSTR	CMover::GetTitle()
 {
 	//	100805	CSTRING GETBUFFER
@@ -1352,8 +1352,8 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			else
 				dwNewColor = 0xffffffff;							
 		}
-		// 명성에 따른 색표시.
-//sun: 13, 달인
+		// Color display based on fame.
+//sun: 13, master
 		if( IsChaotic() )
 			dwColor = prj.m_PKSetting.dwChaoColor;
 		else if( IsPKPink() )
@@ -1373,11 +1373,11 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 	}
 
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos, vPosHeight;
 
 	/*
-	//소환수만 GetScrPos로 위치를 구한다.
+	//Only summons get their position via GetScrPos.
 	MoverProp* pMoverProp = GetProp();
 	if( pMoverProp && ( pMoverProp->dwAI == AII_PET || pMoverProp->dwAI == AII_EGG ) )
 		vPos = GetScrPos();
@@ -1415,7 +1415,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	point.y -= 20;
 	point.x -= 3;
 	
-	// 특수 캐릭터 이름 출력 
+	// Output special character name 
 	if( m_dwAuthorization >= AUTH_GAMEMASTER )
 	{
 		if( ( GetIndex() == OBJECT_INDEX( 203, MI_CROWNIBLIS ) || GetIndex() == OBJECT_INDEX( 204, MI_CROWNSHADE ) || GetIndex() == OBJECT_INDEX( 205, MI_CROWNBUBBLE ) ) )
@@ -1451,14 +1451,14 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 #ifdef __CLIENT
 	if( IsPlayer() )
 	{
-		if( dwColor == prj.m_PKSetting.dwGeneralColor )		//sun: 8, // __S8_PK // 핑크색이나 카오색이면 바뀌지 않게 하자
-		if( g_Party.FindMember( m_idPlayer ) != -1 )		// 파티멤버면 색깔 다르게 표시.
+		if( dwColor == prj.m_PKSetting.dwGeneralColor )		//sun: 8, // __S8_PK // Do not change it if it is pink or chao colored
+		if( g_Party.FindMember( m_idPlayer ) != -1 )		// Show a different color for party members.
 			dwColor = COLOR_PARTY;
 		
 		if( bOtherColor )
 			dwColor = dwNewColor;
 
-		//이벤트 아레나 피아식별
+		//Event arena friend/foe identification
 		if( EAPlayers::EA_NOTEAM != m_nEATeam )
 		{
 			LPCTSTR strName = GetName();
@@ -1507,7 +1507,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			}
 			else
 			{
-				if( m_bActiveAttack )	// 선공 몬스터는 깜빡거린다.
+				if( m_bActiveAttack )	// Aggressive monsters blink.
 				{
 					pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), 0xffff0000, szName );						
 				} else
@@ -1517,7 +1517,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			}
 		}
 	}
-	// 플레이어가 겜마면 디버깅 정보를 보여준다.
+	// If the player is a GM, show debugging info.
 	if( GetWorld()->m_bViewIdState )
 	{
 		char szBuff[256];
@@ -1534,15 +1534,15 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	CGuild* pGuild = GetGuild();	
 
 	BOOL bSkip = FALSE;
-	// 운영자이고 변신중이면 길드명과 로고를 안그린다.
+	// If an admin and transformed, do not draw the guild name and logo.
 	if( IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 	{
 		if( HasBuffByIk3(IK3_TEXT_DISGUISE) )
 			bSkip = TRUE;
 	}
 	
-//sun: 9차 전승관련 Clienet
-	//전승 및 영웅 아이콘 표시 추가.
+//sun: 9th succession related Clienet
+	//Added succession and hero icon display.
 	point.x = (LONG)( vOut.x );
 	point.y = (LONG)( vOut.y );
 	MakeEven( point.x );
@@ -1572,9 +1572,9 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		else
 			point.x += cs1.cx / 2;
 	
-		if(checkhero == LEGEND_CLASS_MASTER && m_nLevel >= 60 && m_nLevel <= 120) //전승을 했을 경우.
+		if(checkhero == LEGEND_CLASS_MASTER && m_nLevel >= 60 && m_nLevel <= 120) //When succession was done.
 		{
-			if(/*m_nLevel >= 60 && */m_nLevel < 70) //Level Down될 경우를 생각해서 주석처리.
+			if(/*m_nLevel >= 60 && */m_nLevel < 70) //Commented out in consideration of Level Down.
 			//	strPath = MakePath( DIR_ICON, "icon_Expert1.dds");
 				pTexture = g_Neuz.m_pMasterIcon[0];
 			else if(m_nLevel >= 70 && m_nLevel < 80)
@@ -1600,7 +1600,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 				pTexture->Render( &g_Neuz.m_2DRender, point );
 			}
 		}
-		else if(checkhero == LEGEND_CLASS_HERO) //영웅일 경우.
+		else if(checkhero == LEGEND_CLASS_HERO) //When a hero.
 		{
 			//strPath = MakePath( DIR_ICON, "icon_Hero.dds");
 			//pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
@@ -1634,7 +1634,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		point.x -= 3;
 
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );				
-		// 길드마스터면 길드명을 노란색으로 출력
+		// If guild master, output the guild name in yellow
 		dwColor = 0xFFFFFFFF;
 		if( pGuild->IsMaster(m_idPlayer))
 			dwColor = 0xFFFFFF99;
@@ -1642,7 +1642,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		if( bOtherColor )
 			dwColor = dwNewColor;
 
-		// 길드컴뱃이 열린상태이면서 디펜더는 분홍색으로 출력
+		// While Guild Combat is open, output the defender in pink
 		if( g_GuildCombatMng.m_nGCState >= CGuildCombat::MAINTENANCE_STATE )
 		{
 			if( pWndWorld && pWndWorld->GetGCStatusDefender(m_idPlayer) != -1 )
@@ -1651,12 +1651,12 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			}		
 		}
 
-		// 베스트 플레이어 표시 - 우승길드이고 베스트 플레이어면 베스트 플레이어만 표시
-		// 우승 길드는 길드로고 앞에 표시해줌
+		// Best player display - if winning guild and best player, show only the best player
+		// The winning guild is shown in front of the guild logo
 		BOOL bRenderCombatBestLogo = FALSE;		
 		BOOL bRenderCombatWinLogo  = FALSE;
 
-		// 길드대전이 열리지 않았을때만 출력해줌
+		// Output only when guild war is not open
 		if( g_GuildCombatMng.m_nState == CGuildCombat::CLOSE_STATE )
 		{
 			if( g_GuildCombatMng.m_uBestPlayer == m_idPlayer )
@@ -1716,7 +1716,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 		else
 		{
-			// 길드로고가 설정안된 상태이지만 우승한 길드일경우
+			// When the guild logo is not set but it is the winning guild
 			if( bRenderCombatBestLogo || bRenderCombatWinLogo )
 			{
 				D3DDEVICE->SetRenderState( D3DRS_DESTBLEND ,D3DBLEND_INVSRCALPHA );
@@ -1757,21 +1757,21 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 
 		if( IsPlayer() && !IsActiveMover() && g_Neuz.m_NeuzEnemy.IsPKing( GetId() ) )
 		{
-			if( (m_dwFlag & MVRF_WARMARK) == 0 )	// 전쟁마크가 아직 안떠있는 상태면
+			if( (m_dwFlag & MVRF_WARMARK) == 0 )	// If the war mark is not yet shown
 			{
-				RenderFlag( ENEMY_PK );		// 생성 전투 SFX
+				RenderFlag( ENEMY_PK );		// Create combat SFX
 			}
 		}
 		else
 #ifdef __CLIENT
-		// 길드전시에 머리위에 뜨는 전투마크
-		if( g_eLocal.GetState( EVE_GUILDWAR ) == 1 )		// 길드전 가능한 서버인가.
+		// Combat mark shown above the head during guild war
+		if( g_eLocal.GetState( EVE_GUILDWAR ) == 1 )		// Is it a server where guild war is possible.
 		{
-			if( m_idWar && g_pPlayer->m_idWar == m_idWar )	// 나랑 같은 전쟁에 참가중인 놈인가.
+			if( m_idWar && g_pPlayer->m_idWar == m_idWar )	// Is it someone participating in the same war as me.
 			{
-				if( m_idGuild != g_pPlayer->m_idGuild )		// 나랑 다른길드인가(동맹인경우는 이걸로 안된다.)
+				if( m_idGuild != g_pPlayer->m_idGuild )		// Is it a different guild from mine (alliances are not covered by this.)
 				{
-					if( (m_dwFlag & MVRF_WARMARK) == 0 )	// 전쟁마크가 아직 안떠있는 상태면
+					if( (m_dwFlag & MVRF_WARMARK) == 0 )	// If the war mark is not yet shown
 					{
 						RenderFlag( ENEMY_WAR );
 					}
@@ -1782,10 +1782,10 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	}
 }
 
-// 전투교전중인 상태 표시
+// Show combat engagement state
 void CMover::RenderFlag( int nType )
 {
-	// 결투상대라는 sfx를 머리위에 띄워줌.
+	// Show the duel opponent sfx above the head.
 	CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1700, XI_GEN_PVP_FLAG01 ), GetPos(), GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 	if( pSfx )
 	{
@@ -1812,7 +1812,7 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 	if( g_WorldMng()->m_bViewHP == FALSE )
 		return;
 
-	// 운영자이고 변신중이면 HP바 안그린다.
+	// If an admin and transformed, do not draw the HP bar.
 	if( IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 	{
 		if( IsPlayer() && HasBuffByIk3(IK3_TEXT_DISGUISE) )
@@ -1823,7 +1823,7 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 		return;
 	
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f ), 
 					vPos( 0.0f, 0.0f, 0.0f ),
 					vPosHeight( 0.0f, 0.0f, 0.0f );
@@ -1835,7 +1835,7 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 	vp.Y = 0;
 
 	/*
-	//소환수만 GetScrPos로 위치를 구한다.
+	//Only summons get their position via GetScrPos.
 	MoverProp* pMoverProp = GetProp();
 	if( pMoverProp && ( pMoverProp->dwAI == AII_PET || pMoverProp->dwAI == AII_EGG ) )
 		vPos = GetScrPos();
@@ -1895,7 +1895,7 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 	else
 		g_Neuz.m_TextureHPGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.8f, 0.55f);				
 
-	if(m_pAngelFlag)		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	if(m_pAngelFlag)		//sun: 8th angel summon Neuz, World, Trans
 		RenderAngelStatus( pd3dDevice );
 }
 
@@ -1909,7 +1909,7 @@ void CMover::RenderCltGauge(LPDIRECT3DDEVICE9 pd3dDevice)
 	if( g_Option.m_nOtherPlayerName == FALSE && !IsActiveMover() && IsPlayer() )
 		return;
 
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos, vPosHeight;
 	D3DVIEWPORT9 vp;
 
@@ -1956,14 +1956,14 @@ void CMover::RenderCltGauge(LPDIRECT3DDEVICE9 pd3dDevice)
 
 }
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th angel summon Neuz, World, Trans
 void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 	if(m_pAngel == NULL)
 		return;
 	
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos, vPosHeight;
 	vPos = m_AngelPos;
 	D3DVIEWPORT9 vp;
@@ -2007,7 +2007,7 @@ void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 	{
 		PT_ITEM_SPEC pItemProp = pBuff->GetSpecItem();
 		if( pItemProp )
-			nAngel = (int)( (float)pItemProp->nAdjParamVal[0] );	// TODO : 효과 적용 수치로 빼자
+			nAngel = (int)( (float)pItemProp->nAdjParamVal[0] );	// TODO : factor out into the effect application value
 	}
 
 	if( nAngel <= 0 || 100 < nAngel  )
@@ -2033,7 +2033,7 @@ void CMover::RenderCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 		return;
 	
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -2096,7 +2096,7 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 		return;
 	
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -2149,7 +2149,7 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	}
 }
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system	Neuz, World, Trans
 void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 //	if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) == FALSE )
@@ -2170,7 +2170,7 @@ void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();

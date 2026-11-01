@@ -71,7 +71,7 @@ CString CWndVendorCtrl::GetNumberFormatSelling( LPCTSTR szNumber )
 
 void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem, int nX, int nY )
 {
-	// 아이템 이름 및 가격
+	// Item name and price
 	CString strItem;
 	if( pItemElem->GetAbilityOption() )
 		strItem.Format( "%s +%d", pItemElem->GetName(), pItemElem->GetAbilityOption());
@@ -106,7 +106,7 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 		strItem		= strOld + "...";
 	}
 /*
-	// 아이템 명이 너무 길 경우 ...으로.
+	// If the item name is too long, truncate it with ...
 	if( strItem.GetLength() > 18 ) 
 	{
 		int	nReduceCount = 0;
@@ -133,15 +133,15 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 		strItem = GetNumberFormatEx(szCost);
 	
 	DWORD dwCostColor = m_dwColor;
-	if( dwCostTem >= 1000000000 ) // 10억
+	if( dwCostTem >= 1000000000 ) // 1 billion
 		dwCostColor = 0xff990099;
-	else if( dwCostTem >= 100000000 ) // 1억
+	else if( dwCostTem >= 100000000 ) // 100 million
 		dwCostColor = 0xffCC0303;
-	else if( dwCostTem >= 10000000 ) // 1000만
+	else if( dwCostTem >= 10000000 ) // 10 million
 		dwCostColor = 0xffFF6600;
-	else if( dwCostTem >= 1000000 ) // 100만
+	else if( dwCostTem >= 1000000 ) // 1 million
 		dwCostColor = 0xff3333FF;
-	else if( dwCostTem >= 100000 ) // 10만
+	else if( dwCostTem >= 100000 ) // 100 thousand
 		dwCostColor = 0xff009900;
 	
 	p2DRender->TextOut( nX + 50, nY + 17, strItem, dwCostColor );
@@ -179,7 +179,7 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 				m_nCurSel = -1;
 				{
 					CPoint ptx = CPoint(nX, nY);
-					m_pTex->Render( p2DRender, ptx );		// 아이템 테두리 그리기
+					m_pTex->Render( p2DRender, ptx );		// Draw item border
 				}
 			}
 		}			
@@ -187,7 +187,7 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 		if( pItemBase )
 		{
 
-			// 툴팁
+			// Tooltip
 			float fScal = 1.0f;
 			CPoint point	= GetMousePoint();
 			if( rectHittest.PtInRect( point ) )
@@ -199,13 +199,13 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 				g_WndMng.PutToolTipItemAndSubToolTip( pItemBase, point2, &rectHittest, APP_VENDOR );
 			}
 
-			// 아이템 아이콘 
+			// Item icon 
 			if( ((FLItemElem*)pItemBase)->IsFlag( FLItemElem::expired ) )
 				pItemBase->GetTexture()->Render2( p2DRender, CPoint( nX, nY ), D3DCOLOR_XRGB( 255, 100, 100 ) );					
 			else
 				pItemBase->GetTexture()->Render2( p2DRender, CPoint( nX, nY ), D3DCOLOR_XRGB( 255, 255, 255 ), fScal, fScal );
 
-			// 아이템 이름, 판매가격
+			// Item name, sale price
 			OnDrawItemInfo( p2DRender, ((FLItemElem*)pItemBase), nX, nY );
 
 			PFONTCOLOR_WNDITEMCTRL pFontColorWndItemCtrl = g_WndFontColorManager->GetWndItemCtrl();

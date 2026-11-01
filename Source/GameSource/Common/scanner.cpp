@@ -1,8 +1,8 @@
 //*************************************************************
 //													        
-//  정수만이 가능한 Recursive descent parser		        
-//  변수의 사용이 가능하고 함수를 호출할 수 있으며,			 
-//  goto 명령 등 Little C에서 제공하지 않는 기능을 제공한다. 
+//  Recursive descent parser that works with integers only\t\t
+//  Variables can be used and functions can be called,\t\t\t
+//  and it provides features that Little C does not, such as the goto command.
 //                            								
 //  by Travis nam			                       			
 //												               
@@ -10,9 +10,9 @@
 
 #include "stdafx.h"
 
-// <strsafe.h> 로 인한 warning 차단
+// Suppress warning caused by <strsafe.h>
 #pragma	warning( push )
-#pragma warning( disable : 4995 )	// warning C4995: #pragma deprecated로 표시되었습니다.
+#pragma warning( disable : 4995 )	// warning C4995: marked as #pragma deprecated.
 #include <comdef.h>
 #pragma	warning( pop )
 
@@ -38,7 +38,7 @@ inline int isdelim( wchar_t c )
 }
 
 //
-// 토큰 스트림
+// Token stream
 //
 namespace THAI
 {
@@ -184,7 +184,7 @@ const char* CharNextVt(const char* lpsz)
 {
 	const BYTE* stream = (const BYTE*)(lpsz);
 
-	// 두번째 값이 성조일 경우 체크
+	// Check when the second value is a tone mark
 	switch(stream[1])
 	{
 		case 0xcc:
@@ -217,9 +217,9 @@ const char*	CharNextEx(const char* strText, WORD /*codePage*/)
 	}
 }
 
-// 베트남어 처리
-// 유니코드에서 1258 : [완성형 유니코드] -> [조합형 유니코드] -> [CodePage 1258 ANSI 호환코드] 
-// 1258에서 유니코드 : [CodePage 1258 ANSI 호환코드] -> [조합형 유니코드] -> [완성형 유니코드] 
+// Vietnamese handling
+// In Unicode 1258 : [precomposed Unicode] -> [composed Unicode] -> [CodePage 1258 ANSI compatible code]
+// From 1258 to Unicode : [CodePage 1258 ANSI compatible code] -> [composed Unicode] -> [precomposed Unicode]
 
 namespace VTN
 {
@@ -258,7 +258,7 @@ namespace VTN
 int IsTone(wchar_t input)
 {
 	using namespace VTN;
-	//U0300 U0301 U0309 U0303 U0323 일때 true
+	//true for U0300 U0301 U0309 U0303 U0323
 
 	for(int i=0; i<5; i++)
 	{
@@ -305,7 +305,7 @@ bool GetTone(wchar_t input, int* pnLetterLine, int* pnTone)
 	return false;
 }
 
-// 조합형 유니코드 -> 완성형 유니코드
+// Composed Unicode -> precomposed Unicode
 void ComposeString(wchar_t* pwSrc, wchar_t* pwDest, int nSize)
 {
 	using namespace VTN;
@@ -331,7 +331,7 @@ void ComposeString(wchar_t* pwSrc, wchar_t* pwDest, int nSize)
 	}
 }
 
-// 완성형 유니코드 -> 조합형 유니코드
+// Precomposed Unicode -> composed Unicode
 void DecomposeString(wchar_t* pwSrc, wchar_t* pwDest, int nSize)
 {
 	using namespace VTN;
@@ -359,7 +359,7 @@ void DecomposeString(wchar_t* pwSrc, wchar_t* pwDest, int nSize)
 	}
 }
 
-// 러시아어 키릴문자
+// Russian Cyrillic characters
 BOOL IsCyrillic( const char chSrc )
 {
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_RUS )
@@ -487,14 +487,14 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL )
 
 	m_pProg = m_pBuf = pProg;
 	pFile->Read( m_pBuf, m_nProgSize );
-	// 0xfffe의 2바이트를 빼고 널(0x0000)을 2바이트를 추가해서 결국 m_nProgSize는 변화 없음.
+	// Remove the 2 bytes of 0xfffe and add 2 bytes of null (0x0000), so m_nProgSize ends up unchanged.
 	*(pProg + m_nProgSize ) = '\0';
 	*(pProg + m_nProgSize + 1 ) = '\0';
 
 	WideToMultiByte( pProg, nSize );
 	//if( (BYTE)*(pProg + 0 ) == 0xff && (BYTE)*(pProg + 1 ) == 0xfe ) // is unicode ?
 	//{
-	//	// 텍스트가 유니코드일 경우 멀티바이트로 변경 
+	//\t// If the text is Unicode, convert to multibyte
 	//	char* lpMultiByte = new char[ nSize ];
 	//	int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
 	//		                               (LPCWSTR)(pProg + 2), -1, 
@@ -520,7 +520,7 @@ void CScanner::Read( const BYTE * pBuffer, const int nBufferSize )
 
 	m_pProg = m_pBuf = pProg;
 	memcpy( m_pBuf, pBuffer, nBufferSize );
-	// 0xfffe의 2바이트를 빼고 널(0x0000)을 2바이트를 추가해서 결국 m_nProgSize는 변화 없음.
+	// Remove the 2 bytes of 0xfffe and add 2 bytes of null (0x0000), so m_nProgSize ends up unchanged.
 	*(pProg + m_nProgSize ) = '\0';
 	*(pProg + m_nProgSize + 1 ) = '\0';
 
@@ -532,7 +532,7 @@ void CScanner::WideToMultiByte( CHAR * o_pBuffer, const int nBufferSize )
 {
 	if( (BYTE)*(o_pBuffer + 0 ) == 0xff && (BYTE)*(o_pBuffer + 1 ) == 0xfe ) // is unicode ?
 	{
-		// 텍스트가 유니코드일 경우 멀티바이트로 변경 
+		// If the text is Unicode, convert to multibyte
 		char* lpMultiByte = new char[ nBufferSize ];
 		int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
 			(LPCWSTR)(o_pBuffer + 2), -1, 
@@ -583,11 +583,11 @@ BOOL CScanner::Load_FileIO( LPCTSTR lpszFileName, BOOL bMultiByte )
 
 void CScanner::SetProg( LPVOID pProg )
 {
-	//gmpbigsun(20101018): m_bMemFlag == 0 이면 할당을 한경우이므로 제거
+	//gmpbigsun(20101018): If m_bMemFlag == 0 it was allocated, so free it
 	if( !m_bMemFlag )
 		Free( );
 
-	//지역변수가 들어올수도있다는 가정하에 저장소에 넣어서 사용함.
+	//Assuming a local variable may be passed in, it is stored in storage and used.
 	m_strStore = CString( (char*)pProg );
 	m_bMemFlag = 1; m_pProg = m_pBuf = (CHAR*)m_strStore.GetString();
 
@@ -609,9 +609,9 @@ int CScanner::GetLineNum( LPVOID lpProg )
 	}
 	return nLine;
 }
-void CScanner::GetLastFull() // 현재부터 끝까지 한번에 읽는다.
+void CScanner::GetLastFull() // Read from the current position to the end at once.
 {
-	// 앞쪽 white space를 스킵
+	// Skip leading white space
 	while( iswhite( *m_pProg ) && *m_pProg && *m_pProg != '\r' ) 
 		++m_pProg;
 	
@@ -622,7 +622,7 @@ void CScanner::GetLastFull() // 현재부터 끝까지 한번에 읽는다.
 		m_pProg += count;
 		pCur += count;
 	}
-	// 뒤쪽 white space를 스킵
+	// Skip trailing white space
 	if( pCur != token )
 	{
 		--pCur;
@@ -647,10 +647,10 @@ int CScanner::GetToken( BOOL bComma )
 	{
 		bLoop = FALSE;
 		
-		while( iswhite( *m_pProg ) && *m_pProg ) // white space를 스킵
+		while( iswhite( *m_pProg ) && *m_pProg ) // Skip white space
 			++m_pProg;
 
-		while(*m_pProg == '/') // 주석문 처리
+		while(*m_pProg == '/') // Handle comments
 		{
 			++m_pProg;
 			if(*m_pProg == '/') 
@@ -688,12 +688,12 @@ int CScanner::GetToken( BOOL bComma )
 				--m_pProg;
 				break;
 			}
-			bLoop = TRUE;	// 주석 끝 다시 loop시작 
+			bLoop = TRUE;	// End of comment, start the loop again
 		}
 	}
 	while( bLoop ) ;
 
-	// 화일의 끝
+	// End of file
 	if(*m_pProg=='\0') 
 	{
 		tok = FINISHED;
@@ -701,11 +701,11 @@ int CScanner::GetToken( BOOL bComma )
 		goto EXIT;
 	}
 
-	// Comma 형식의 구분자인가?
+	// Is it a comma-style delimiter?
 	if( bComma || m_bComma )
 	{
-		// 콤마나 데이타의 끝, 또는 엔터 코드가 나올 때까지 읽는다.
-		// 콤마 구분일 경우는 그것은 pszCur와 NUMBER만을 구분한다.
+		// Read until a comma, end of data, or an Enter code appears.
+		// In the comma-separated case, it only distinguishes pszCur and NUMBER.
 		if(*m_pProg=='"') 
 		{
 			++m_pProg;
@@ -721,7 +721,7 @@ int CScanner::GetToken( BOOL bComma )
 		}
 		if( *m_pProg == ',' || *m_pProg == '\r')
 			++m_pProg; // skim comma
-		// white space를 스킵
+		// Skip white space
 		if( pszCur != token )
 		{
 			--pszCur;
@@ -822,7 +822,7 @@ int CScanner::GetToken( BOOL bComma )
 		goto EXIT;
 	}
 
-	// 스트링 
+	// String
 	if(*m_pProg=='"') 
 	{
 		++m_pProg;
@@ -860,8 +860,8 @@ int CScanner::GetToken( BOOL bComma )
 		tokenType = HEX; 
 		goto EXIT;
 	}
-	// 숫자
-	if( isdigit2( *m_pProg ) && !IsMultiByte( m_pProg ) ) //숫자 검사만으로 끝나는데 왜 한글이 아닐 경우도 체크하지?
+	// Number
+	if( isdigit2( *m_pProg ) && !IsMultiByte( m_pProg ) ) //It ends with just the number check, so why check for non-Korean too?
 	{
 		while( !isdelim( *m_pProg ) )
 		{
@@ -875,7 +875,7 @@ int CScanner::GetToken( BOOL bComma )
 		goto EXIT;
 	}
 
-	// 변수와 명령
+	// Variables and commands
 	if( iswalpha( static_cast<unsigned char>( *m_pProg ) ) || IsMultiByte( m_pProg ) || IsCyrillic( *m_pProg ) 
 		|| *m_pProg == '#' || *m_pProg == '_' || *m_pProg == '@' || *m_pProg=='$' || *m_pProg == '?' ) 
 	{
@@ -1049,7 +1049,7 @@ void CScanner::PutBack()
 { 
 	for( CHAR *t = m_mszToken; *t; t++ ) 
 		m_pProg--;
-	if( tokenType == STRING ) // 따옴표 처리 
+	if( tokenType == STRING ) // Quote handling
 		m_pProg-=2;
 }
 

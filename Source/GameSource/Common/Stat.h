@@ -29,7 +29,7 @@ public:
 	int		GetOriginDex()				{	return GetOriginStat( Dex );	}
 	int		GetOriginInt()				{	return GetOriginStat( Int );	}
 
-#ifdef __DBSERVER	// DB 로딩용
+#ifdef __DBSERVER	// For DB loading
 	void	SetDiceStr( int _str )		{	SetDiceStat( Str, _str );	}
 	void 	SetDiceSta( int _sta )		{	SetDiceStat( Sta, _sta );	}
 	void	SetDiceDex( int _dex )		{	SetDiceStat( Dex, _dex );	}
@@ -57,7 +57,7 @@ private:
 	void	SetDiceStat( StatType st, int value );
 
 #ifdef __WORLDSERVER
-// Stat Dice 아이템 사용 관련..
+// Related to using the Stat Dice item..
 public:
 	void	ApplyRandomDiceStats( int job );
 	bool	ResetDiceStat();

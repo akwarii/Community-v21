@@ -88,7 +88,7 @@ FLAggroNormalFSM::GetAggroMng()
 void			
 FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 )
 {
-	///aggro 관련 행동 처리. STATE_ 와의 관련은 없다.
+	///aggro related behavior processing. Not related to STATE_.
 	switch( dwMessage )
 	{
 	case AIMSG_REQUEST_HELP:
@@ -166,7 +166,7 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 		}
 		break;
 	default:
-		int i = 0;		//breakpoint 용
+		int i = 0;		//breakpoint use
 		UNREFERENCED_PARAMETER( i );
 		__noop;
 		break;
@@ -214,7 +214,7 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			//파티 몬스터리더 일경우 부하 시야로부터 타겟을 찾는다.
+			//If party monster leader, find a target from the subordinates' view.
 			CMover * pTarget	= FSM.m_LeaderBehavior.TryScanTargetByNear_Party( FSM.m_OptinalFlags );
 			if( pTarget != NULL )
 			{
@@ -222,7 +222,7 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				break;
 			}
 
-			// 다른 곳에서 어그로를 받은....
+			// Aggro received from elsewhere....
 			pTarget				= FLScanTarget::ByAggro( FSM.GetMover(), FSM.m_OptinalFlags );
 			if( pTarget != NULL )
 			{
@@ -243,29 +243,29 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				}
 			}
 
-			//리더가 죽었거나 없다면.
+			//If the leader is dead or absent.
 			CMover * pLeader = prj.GetMover( FSM.m_dwPartyOwnerOBJID );
 			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )		
 			{
-				//리더에게 지시를 받는다.
-				//FSM.m_LeaderBehavior.SetSubMonsterPos( FSM.GetMover() );	//부하 조정
+				//Receive instructions from the leader.
+				//FSM.m_LeaderBehavior.SetSubMonsterPos( FSM.GetMover() );	//Adjust subordinates
 			}
-			else	//자체 patrol
+			else	//Own patrol
 			{
 				if( FSM.m_Patrol.PatrolUpdate( Owner, FSM.m_vPosBegin, FSM.m_fPatrolRange ) == TRUE )
-					FSM.m_LeaderBehavior.SetSubMonsterPos( FSM.GetMover() );	//부하 조정
+					FSM.m_LeaderBehavior.SetSubMonsterPos( FSM.GetMover() );	//Adjust subordinates
 			}
 		}
 		break;
 	case AIMSG_ARRIVAL:
 		{
 			CMover * pLeader = prj.GetMover( FSM.m_dwPartyOwnerOBJID );
-			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )		//리더가 아니면
+			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )		//If not the leader
 			{
 				FSM.GetMover().SetAngle( pLeader->GetAngle() );
 				FSM.GetMover().SetStop();
 			}
-			else	// 리더이거나 리더가 없으면
+			else	// If leader or no leader
 			{
 				FSM.m_Patrol.SetStopMoverTimeOut( FSM.GetMover(), SEC( 5 ) + xRandom( SEC( 1 ) )  );
 			}
@@ -331,11 +331,11 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+			// Do not process movement when in damage state or dead 
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
-			// 시작 지점과 거리가 멀거나 || 시간 초과이면 RETURN TO HOME
+			// If far from the start point || time exceeded, RETURN TO HOME
 			if( FSM.m_OptinalFlags.bIgnoreTraceRange == FALSE )
 			{
 				const D3DXVECTOR3 vDist = Owner.GetPos() - FSM.m_vPosBegin;
@@ -348,7 +348,7 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				}
 			}
 
-			// 타겟 검색.
+			// Search for a target.
 			CMover * pTarget	= FLScanTarget::ByAggro( FSM.GetMover(), FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -356,18 +356,18 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				break;
 			}
 
-			//neodeath : 분석 결과 공격적인 상태에서 일정 범위 안에서 일정시간동안 공격을 한번도 못했을 경우 
-			//			갖혀있다고 판단하여 워프 시킴 ( 결론은 땜빵 코드 )
-			if( ::GetTickCount() > FSM.m_Attack.GetRageTimeOutTime() )			// 추적 설정 시간이 만료 되었으면.
+			//neodeath : Analysis result: in an aggressive state, if it could not attack even once within a certain range for a certain time 
+			//			it is judged to be trapped and warped ( conclusion: workaround code )
+			if( ::GetTickCount() > FSM.m_Attack.GetRageTimeOutTime() )			// If the set tracking time has expired.
 			{
-				//오류 비켜가기 땜빵코드인듯	
+				//Seems to be workaround code to dodge an error	
 				FSM.m_Attack.SetRageTimeOutTime( /*::GetTickCount() + */FSM.m_tmRageTimeOutInterval );
-				// 5초전 좌표와 지금 좌표의 거리를 계산.
+				// Calculate the distance between the coordinates 5 seconds ago and now.
 				D3DXVECTOR3 vDist	= Owner.GetPos() - FSM.m_vOldPos;
 				vDist.y				= 0;
-				if( IsInRange( vDist, 2.0f ) )			//@@@@@ 2미터를 못벗어났다면 어딘가에 갖혔다는 뜻.
+				if( IsInRange( vDist, 2.0f ) )			//@@@@@ If it did not move beyond 2 meters, it is stuck somewhere.
 				{
-					if( Owner.GetSpeed( Owner.m_pActMover->m_fSpeed ) > 0 )	//@@@@@@  마법적으로 움직이지 못하게 된상태에선 워프하면 안됨.
+					if( Owner.GetSpeed( Owner.m_pActMover->m_fSpeed ) > 0 )	//@@@@@@  Must not warp while magically immobilized.
 					{
 						Owner.SetPos( pTarget->GetPos() );
 						g_xWSUserManager->AddSetPos( &Owner, Owner.GetPos() );
@@ -376,32 +376,32 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				FSM.m_vOldPos			= Owner.GetPos();
 			}
 
-			// 자기힐 시도
+			// Try self-heal
 			const BOOL bRecvCondition = RecvConditionUpdate( Owner );
 			if( bRecvCondition == TRUE )
 			{
 				FSM.m_Attack.SetAttackPointTime( ::GetTickCount() + SEC( 3 ) );
 			}
 
-			// 공격 거리 선택
+			// Select attack distance
 			const BOOL bRangeAttack	= FSM.m_Attack.AutoChoiceRangeAttack( Owner, *pTarget );
-			SetMoveToDest( Owner, pTarget->GetId() );		// 근거리는 무조건 목표쪽으로 접근.
+			SetMoveToDest( Owner, pTarget->GetId() );		// For melee, always approach the target.
 
-			// 공격 찬스이면 실제 공격
+			// If it is an attack chance, actually attack
 			if( ::GetTickCount() > FSM.m_Attack.GetAttackPointTime() )
 			{
 				if( FSM.m_Attack.TryAttack( Owner, *pTarget, bRangeAttack, FSM.m_tmRageTimeOutInterval ) == FALSE )
 					break;
 			}
 
-			// 자식 몬스터 소환 시도		
+			// Try to summon child monsters		
 			FSM.m_TrySummonMonster.TrySummonUpdate( Owner );	
 		}
 		break;
 
 	case AIMSG_DAMAGE:
 		{
-			// 타겟 검색.			
+			// Search for a target.			
 			CMover * pTarget = FLScanTarget::ByAggro( FSM.GetMover(), FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -410,14 +410,14 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				break;
 			}
 
-			// 도주가 ON이라면
+			// If flee is ON
 			if( Owner.GetHitPointPercent( 100 ) < Owner.GetProp()->m_nRunawayHP )
 			{
 				FSM.ChangeState( FSM.m_RunawayState );
 			}
 
-			// 주변 동료를 부를 수 있다면.
-			if( Owner.GetProp()->m_bHelpWho )	// 헬프AI가 있을경우.
+			// If it can call nearby allies.
+			if( Owner.GetProp()->m_bHelpWho )	// If there is a help AI.
 			{
 				FSM.m_CallHelper.TryCallHelper( FSM.GetMover(), *pTarget );
 			}
@@ -456,7 +456,7 @@ void FLAggroNormalFSM::FLTokenToBeginState::UpdateAI( FLAggroNormalFSM & FSM, co
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			if( IsInRange( FSM.m_vPosBegin - FSM.GetMover().GetPos(), 7.0f ) == TRUE )		//neodeath : 7.0f 하드 코딩 되어있었음. 내 잘못이 아님	
+			if( IsInRange( FSM.m_vPosBegin - FSM.GetMover().GetPos(), 7.0f ) == TRUE )		//neodeath : 7.0f was hard-coded. Not my fault	
 			{
 				SetMaxHP( FSM.GetMover() );
 				FSM.ChangeState( FSM.m_IdleState );		
@@ -502,11 +502,11 @@ void FLAggroNormalFSM::FLRunawayState::UpdateAI( FLAggroNormalFSM & FSM, const A
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+			// Do not process movement when in damage state or dead 
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
-			// 타겟 검색.
+			// Search for a target.
 			CMover * pTarget	= FLScanTarget::ByAggro( FSM.GetMover(), FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -514,22 +514,22 @@ void FLAggroNormalFSM::FLRunawayState::UpdateAI( FLAggroNormalFSM & FSM, const A
 				break;
 			}
 
-			// 체력이 50 % 이상 되면 반격 시도. ( 어디선가 힐을 한다면 )
+			// If HP reaches 50% or more, try to counterattack. ( if healed from somewhere )
 			if( Owner.GetHitPointPercent( 100 ) >= 50 )
 			{
 				FSM.ChangeState( FSM.m_RageState );
 				break;
 			}
 
-			// 도망 업데이트.
+			// Flee update.
 			if( pTarget != NULL )
 				FSM.m_RunawayNSelfHeal.RunawayUpdate( Owner, *pTarget );
 		}
 		break;
 	case AIMSG_COLLISION:
 		{
-			// 현재의 반대 방향으로 도주
-			// 5도 폭을 가지고 각도 변경. 폭이 크면 클수록 지그재그 형태로 움직인다. 
+			// Flee in the opposite direction of the current one
+			// Change the angle with a 5-degree width. The larger the width, the more it moves in a zigzag. 
 			Owner.AddAngle( ( float )( 180 + ( 20 - xRandom( 40 ) ) ) );
 
 			const FLOAT fAngle		= Owner.GetAngle();

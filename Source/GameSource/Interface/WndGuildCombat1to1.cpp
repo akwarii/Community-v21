@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "WndManager.h"
 #include "WndGuildCombat1to1.h"
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"		//sun: 11, character info integration
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild battle
 //////////////////////////////////////////////////////////////////////////
-// 1:1 길드 컴뱃 참가자 구성
+// 1:1 guild combat participant setup
 //////////////////////////////////////////////////////////////////////////
 
 CWndGuildCombat1to1Selection::CWndGuildCombat1to1Selection() 
@@ -38,7 +38,7 @@ void CWndGuildCombat1to1Selection::AddCombatPlayer( u_long uiPlayer )
 				
 	CString str;
 	//str.Format( "Lv%.2d	%.16s %.10s", pMember->m_nLevel, prj.GetPlayerString( pMember->m_idPlayer ), prj.m_aJob[ pMember->m_nJob ].szName );
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "No.%d  %s%.2d	%.16s %.10s", pWndList->GetCount()+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -70,7 +70,7 @@ void CWndGuildCombat1to1Selection::AddGuildPlayer( u_long uiPlayer )
 	CGuildMember* pMember = i->second;
 				
 	CString str;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -112,7 +112,7 @@ void CWndGuildCombat1to1Selection::RemoveCombatPlayer( int nIndex )
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		std::map<u_long, CGuildMember*>::iterator iter = pGuild->m_mapPMember.find( m_vecSelectPlayer[i] );
 		CGuildMember* pMember = iter->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 		temp.Format( "No.%d  %s%.2d	%.16s %.10s", i+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -134,28 +134,28 @@ void CWndGuildCombat1to1Selection::UpDateGuildListBox()
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		if( pGuild )
 		{
-			// 레벨별로 소팅
+			// Sort by level
 			CGuildMember* pMember;
 			for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 			{
 				pMember		= i->second;				
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
 					m_mapSelectPlayer.insert(std::make_pair( pPlayerData->data.nLevel, pMember ) );
 
 			}
 
-			// 리스트에 추가			
+			// Add to list			
 			CString str;
 			for(std::multimap<int, CGuildMember*>::iterator j = m_mapSelectPlayer.begin(); j != m_mapSelectPlayer.end(); ++j )
 			{
 				pMember		= j->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
 				{
-					//sun: 11, 캐릭터 정보 통합
+					//sun: 11, character info integration
 					str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
 					pWndList->AddString( str );	
@@ -245,10 +245,10 @@ void CWndGuildCombat1to1Selection::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 시간 지났는지를 판단
+	// Check whether the time has passed
 	if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //The roster cannot be created now.
 		Destroy();
 		return;
 	}
@@ -292,7 +292,7 @@ void CWndGuildCombat1to1Selection::Reset()
 
 BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	if( nID == WIDC_BUTTON1 ) // 출전자 등록
+	if( nID == WIDC_BUTTON1 ) // Register participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 
@@ -316,16 +316,16 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 
 			if( pGuildMember )
 			{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 				if( CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer )->data.nLevel < g_GuildCombat1to1Mng.m_nMinJoinPlayerLevel )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_LEVEL_NOTICE) ); //출전자 등록은 레벨 30이상이 되어야 합니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_LEVEL_NOTICE) ); //Participant registration requires level 30 or above.
 					return FALSE;
 				}
 			}	
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_NOT_GUILD_MEMBER) );	//길드대전에 참가하는 길드의 맴버가 아닙니다.			
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the guild battle.			
 				return FALSE;
 			}
 		}
@@ -335,14 +335,14 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 
 		if( uiPlayer != -1 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_ALREADY_ENTRY) ); //이미 등록되어 있습니다. 다시 등록해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_ALREADY_ENTRY) ); //Already registered. Please register again.
 			return FALSE;
 		}
  
 		AddCombatPlayer( m_vecGuildList[nCurSel] );		
 		RemoveGuildPlayer( nCurSel );		
 	}
-	else if( nID == WIDC_BUTTON2 ) // 출전자 취소
+	else if( nID == WIDC_BUTTON2 ) // Cancel participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 		
@@ -355,7 +355,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		
 		if( uiPlayer == -1 )
 		{
-			// 길드리스트에 없다면 추가 
+			// Add if not in the guild list 
 			AddGuildPlayer( m_vecSelectPlayer[nCurSel] );		
 			RemoveCombatPlayer( nCurSel );		
 		}
@@ -364,7 +364,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 			RemoveCombatPlayer( nCurSel );		
 		}		
 	}
-	else if( nID == WIDC_BUTTON3 ) // 출전자 순서 위로
+	else if( nID == WIDC_BUTTON3 ) // Move participant order up
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 		
@@ -390,13 +390,13 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( m_vecSelectPlayer[nCurSel] );
 		CGuildMember* pMember = i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 		temp1.Format( "No.%d  %s%.2d	%.16s %.10s", nCurSel+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
 		i = pGuild->m_mapPMember.find( m_vecSelectPlayer[nCurSel-1] );
 		pMember = i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 		temp2.Format( "No.%d  %s%.2d	%.16s %.10s", nCurSel, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -406,7 +406,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		pWndListBox->SetCurSel(nCurSel-1);
 		//m_nDefenderIndex = nCurSel-1;
 	}
-	else if( nID == WIDC_BUTTON4 ) // 출전자 순서 아래
+	else if( nID == WIDC_BUTTON4 ) // Move participant order down
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 		
@@ -432,13 +432,13 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( m_vecSelectPlayer[nCurSel] );
 		CGuildMember* pMember = i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 		temp1.Format( "No.%d  %s%.2d	%.16s %.10s", nCurSel+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
 		i = pGuild->m_mapPMember.find( m_vecSelectPlayer[nCurSel+1] );
 		pMember = i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 		temp2.Format( "No.%d  %s%.2d	%.16s %.10s", nCurSel+2, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -455,10 +455,10 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 	}
 	else if( nID == WIDC_FINISH )
 	{
-		// 시간 지났는지를 판단
+		// Check whether the time has passed
 		if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //The roster cannot be created now.
 			Destroy();
 			return FALSE;
 		}
@@ -473,7 +473,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 
 		if( m_vecSelectPlayer.size() == 0 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_HAVENOT_PLAYER) ); //출전자가 없습니다. 출전자를 선택해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_HAVENOT_PLAYER) ); //No participants. Please select participants.
 			return FALSE;
 		}
 
@@ -484,8 +484,8 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		{
 			BOOL bSkip = FALSE;
 
-			// 출전자 맴버중에 마스터가 킹핀이 있는지 검사를한다.
-			// 둘중 하나라도 없으면 출전 불가능...
+			// Check whether the master and kingpin are among the participants.
+			// If either is missing, participation is not possible...
 			for( int i=0; i<(int)( m_vecSelectPlayer.size() ); i++ )
 			{
 				pGuildMemberl = pGuild->GetMember( m_vecSelectPlayer[i] );
@@ -507,7 +507,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_HAVENOT_MASTER) ); //출전자 명단에 길드마스터나 킹핀이 존재하지 않습니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_HAVENOT_MASTER) ); //The guild master or kingpin is not in the participant list.
 				return FALSE;
 			}
 		}
@@ -521,7 +521,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 1:1 길드 컴뱃 신청하기
+// Apply for 1:1 guild combat
 //////////////////////////////////////////////////////////////////////////
 
 CWndGuildCombat1to1Offer::CWndGuildCombat1to1Offer(int nCombatType) 
@@ -540,7 +540,7 @@ void CWndGuildCombat1to1Offer::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is drawn 
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -667,7 +667,7 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 			{
 				if( nCost <= m_dwBackupGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //기존 페냐보다 더 많은 금액으로 신청을 하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //Please apply with more Penya than the existing amount.
 					return FALSE;
 				}
 				
@@ -676,7 +676,7 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 			{
 				if( nCost < m_dwMinGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_MIN) ); //최소금액보다 더 많은 페냐로 신청하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_MIN) ); //Please apply with more Penya than the minimum amount.
 					return FALSE;
 				}
 			}
@@ -689,11 +689,11 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 				if( m_dwReqGold == 0 )
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), 0, nCost ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), 0, nCost ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 				else
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 
 				pMsg->SetValue( str, nCost );
@@ -708,12 +708,12 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 1:1 길드 대전 참가자 구성 확인 창
+// 1:1 guild battle participant setup confirmation window
 //////////////////////////////////////////////////////////////////////////
 
 BOOL CGuildCombat1to1SelectionResetConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_REMAKE_MAKEUP), //명단작성을 다시 하시겠습니까?
+	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_REMAKE_MAKEUP), //Do you want to create the roster again?
 		pWndParent, 
 		MB_OKCANCEL );
 }
@@ -740,7 +740,7 @@ BOOL CGuildCombat1to1SelectionResetConfirm::OnChildNotify( UINT message, UINT nI
 }
 
 //////////////////////////////////////////////////////////////////////////
-// 1:1 길드 대전 입찰 확인 창
+// 1:1 guild battle bid confirmation window
 //////////////////////////////////////////////////////////////////////////
 
 BOOL CWndGuildCombat1to1OfferMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )

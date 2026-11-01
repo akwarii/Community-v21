@@ -1037,7 +1037,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLPa
 	DWORD dwResult2 = ( dwResult == FLItemUpgradeCostume::COSTUME_GEM_SUCCESS ) ? FSC_ITEMUPGRADE_UPGRADE_SUCCESS : FSC_ITEMUPGRADE_UPGRADE_FAIL	;
 	if( dwResult2 == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )
 	{
-		//성공 메세지 출력
+		//Output success message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -1045,7 +1045,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLPa
 	}
 	else
 	{
-		// 실패 메세지 출력
+		// Output failure message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -1097,7 +1097,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 	
 	//if( dwResult == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )
 	//{
-	//	//성공 메세지 출력
+	//\t//Output success message
 	//	pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
 	//	pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
 	//	if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -1105,7 +1105,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 	//}
 	//else
 	//{
-	//	// 실패 메세지 출력
+	//\t// Output failure message
 	//	pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
 	//	pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 	//	if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)

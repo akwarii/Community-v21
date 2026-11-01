@@ -28,16 +28,16 @@ enum
 		WR_DECL_DD, WR_ACPT_DD, WR_TRUCE, WR_DRAW,
 };
 
-//WR_DECL_GN : 마스터를 죽여서 선언측 승리
-//WR_ACPT_GN : 마스터를 죽여서 수락측 승리
-//WR_DECL_SR : 선언측 승( 항복 )
-//WR_ACPT_SR : 수락층 승( 항복 )
-//WR_DECL_AB : 전쟁 종료시 선언측이 마스터시간 많아서 승
-//WR_ACPT_AB : 전쟁 종료시 선언측이 마스터시간 많아서 승
-//WR_DECL_DD : 종료시 많이 죽여서 선언측 승
-//WR_ACPT_DD : 종료시 많이 죽여서 선언측 승
-//WR_TRUCE	 : 휴전( 비김 )
-//WR_DRAW	 : 승패를 매길수 없음( 비김 )
+//WR_DECL_GN : Declaring side wins by killing the master
+//WR_ACPT_GN : Accepting side wins by killing the master
+//WR_DECL_SR : Declaring side wins (surrender)
+//WR_ACPT_SR : Accepting side wins (surrender)
+//WR_DECL_AB : At war end, declaring side wins by having more master time
+//WR_ACPT_AB : At war end, declaring side wins by having more master time
+//WR_DECL_DD : At end, declaring side wins by more kills
+//WR_ACPT_DD : At end, declaring side wins by more kills
+//WR_TRUCE\t : Truce (draw)
+//WR_DRAW\t : No winner or loser can be decided (draw)
 
 class CGuildWar
 {

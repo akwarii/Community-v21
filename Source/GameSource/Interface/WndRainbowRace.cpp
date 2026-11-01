@@ -3,7 +3,7 @@
 #include "WndNavigator.h"
 #include "WndRainbowRace.h"
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 //////////////////////////////////////////////////////////////////////////
 // RainbowRace Offer Window
 //////////////////////////////////////////////////////////////////////////
@@ -21,7 +21,7 @@ CWndRainbowRaceOffer::~CWndRainbowRaceOffer()
 void CWndRainbowRaceOffer::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -44,7 +44,7 @@ void CWndRainbowRaceOffer::OnInitialUpdate()
 
 BOOL CWndRainbowRaceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_OFFER, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -77,7 +77,7 @@ CWndRainbowRaceInfo::~CWndRainbowRaceInfo()
 void CWndRainbowRaceInfo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -96,7 +96,7 @@ void CWndRainbowRaceInfo::OnInitialUpdate()
 
 BOOL CWndRainbowRaceInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_INFO, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -124,7 +124,7 @@ CWndRainbowRaceRule::~CWndRainbowRaceRule()
 void CWndRainbowRaceRule::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -143,7 +143,7 @@ void CWndRainbowRaceRule::OnInitialUpdate()
 
 BOOL CWndRainbowRaceRule::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_RULE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -175,13 +175,13 @@ CWndRainbowRaceRanking::~CWndRainbowRaceRanking()
 void CWndRainbowRaceRanking::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	MoveParentCenter();
 } 
 
 BOOL CWndRainbowRaceRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_RANKING, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -223,7 +223,7 @@ void CWndRainbowRaceRanking::OnDraw( C2DRender* p2DRender )
 				else if( prj.m_aJob[ nJob ].dwJobType == JTYPE_MASTER )
 				{
 					int nMasterIndex = 27;
-					if(/*m_nLevel >= 60 && */pPlayerData->data.nLevel < 70) //Level Down될 경우를 생각해서 주석처리.
+					if(/*m_nLevel >= 60 && */pPlayerData->data.nLevel < 70) //Commented out in case of Level Down.
 						nMasterIndex = 27;
 					else if(pPlayerData->data.nLevel >= 70 && pPlayerData->data.nLevel < 80)
 						nMasterIndex = 28;
@@ -277,7 +277,7 @@ CWndRainbowRacePrize::~CWndRainbowRacePrize()
 void CWndRainbowRacePrize::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -296,7 +296,7 @@ void CWndRainbowRacePrize::OnInitialUpdate()
 
 BOOL CWndRainbowRacePrize::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_PRIZE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -334,7 +334,7 @@ CWndRainbowRaceMiniGame::~CWndRainbowRaceMiniGame()
 void CWndRainbowRaceMiniGame::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_strMiniGameInfo[0] = "RRMinigameKawiBawiBo.inc";
 	m_strMiniGameInfo[1] = "RRMinigameDice.inc";
 	m_strMiniGameInfo[2] = "RRMinigameArithmetic.inc";
@@ -435,7 +435,7 @@ void CWndRainbowRaceMiniGame::OnInitialUpdate()
 
 BOOL CWndRainbowRaceMiniGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_MINIGAME, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -613,7 +613,7 @@ CWndRainbowRaceMiniGameInfo::~CWndRainbowRaceMiniGameInfo()
 void CWndRainbowRaceMiniGameInfo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -656,7 +656,7 @@ void CWndRainbowRaceMiniGameInfo::OnInitialUpdate()
 
 BOOL CWndRainbowRaceMiniGameInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_MINIGAME_INFO, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -709,7 +709,7 @@ HRESULT CWndRainbowRaceMiniGameButton::InvalidateDeviceObjects()
 void CWndRainbowRaceMiniGameButton::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	this->DelWndStyle(WBS_CAPTION);
 	m_wndTitleBar.SetVisible( FALSE );
 
@@ -827,7 +827,7 @@ BOOL CWndRainbowRaceMiniGameButton::Process()
 
 BOOL CWndRainbowRaceMiniGameButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_BUTTON, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -999,7 +999,7 @@ BOOL CWndRRMiniGameKawiBawiBo::Process()
 {
 	int nCom = -1;
 	
-	if(m_nStatus == 1) //Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+	if(m_nStatus == 1) //When the Start button is pressed, make the computer's choice rotate.
 	{
 		if(m_nCount > m_nDelay)
 		{
@@ -1031,7 +1031,7 @@ BOOL CWndRRMiniGameKawiBawiBo::Process()
 		}
 		m_nCount++;
 	}
-	else if(m_nStatus == 2) //Com의 결과가 보여지고 바로 사라지거나 하기 때문에 약간의 Delay를 줌
+	else if(m_nStatus == 2) //Add a slight Delay because the Com result is shown and then disappears right away
 	{
 		if(m_nCount > m_nDelay)
 		{
@@ -1046,7 +1046,7 @@ BOOL CWndRRMiniGameKawiBawiBo::Process()
 				m_nWinningCount++;
 				RefreshInfo();
 				PlayMusic( BGM_IN_FITUP );
-				// 성공창 보여주고 닫기
+				// Show success window and close
 				if(g_WndMng.m_pWndRainbowRaceMiniGameEnd)
 					SAFE_DELETE(g_WndMng.m_pWndRainbowRaceMiniGameEnd);
 
@@ -1142,7 +1142,7 @@ void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender )
 void CWndRRMiniGameKawiBawiBo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -1167,7 +1167,7 @@ void CWndRRMiniGameKawiBawiBo::OnInitialUpdate()
 
 BOOL CWndRRMiniGameKawiBawiBo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_KAWIBAWIBO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1189,8 +1189,8 @@ BOOL CWndRRMiniGameKawiBawiBo::OnChildNotify( UINT message, UINT nID, LRESULT* p
 				break;
 			case WIDC_BTN_START:
 				DisableAllBtn();				
-				m_nStatus = 1;											//컴퓨터의 선택을 화면상에 돌리기 위함.
-				CRainbowRace::GetInstance()->SendMinigamePacket();		//DpClient에 정보를 넘겨 가위바위보 결과를 기다림.
+				m_nStatus = 1;											//To rotate the computer's choice on screen.
+				CRainbowRace::GetInstance()->SendMinigamePacket();		//Pass info to DpClient and wait for the rock-paper-scissors result.
 				break;
 		}
 	}
@@ -1257,7 +1257,7 @@ CWndRRMiniGameDice::~CWndRRMiniGameDice()
 void CWndRRMiniGameDice::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -1302,7 +1302,7 @@ HRESULT CWndRRMiniGameDice::RestoreDeviceObjects()
 
 BOOL CWndRRMiniGameDice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_DICE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -1360,7 +1360,7 @@ void CWndRRMiniGameDice::OnDraw(C2DRender* p2DRender )
 
 BOOL CWndRRMiniGameDice::Process()
 {
-	//Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+	//When the Start button is pressed, make the computer's choice rotate.
 	if(m_nStatus1 == 0)
 	{
 		if(m_nCount1%4 == 0)
@@ -1474,14 +1474,14 @@ BOOL CWndRRMiniGameDice::Process()
 		}
 		m_nCount2++;
 	}
-	else if(m_nStatus2 == 2) //Com의 결과가 보여지고 바로 사라지거나 하기 때문에 약간의 Delay를 줌
+	else if(m_nStatus2 == 2) //Add a slight Delay because the Com result is shown and then disappears right away
 	{
 		if(m_nCount2 > m_nDelay2)
 		{
 			if(m_bFinishStatus1 && m_nResult == MP_FINISH)
 			{
 				PlayMusic( BGM_IN_FITUP );
-				// 성공창 보여주고 닫기
+				// Show success window and close
 				if(g_WndMng.m_pWndRainbowRaceMiniGameEnd)
 					SAFE_DELETE(g_WndMng.m_pWndRainbowRaceMiniGameEnd);
 
@@ -1553,7 +1553,7 @@ CWndRRMiniGameArithmetic::~CWndRRMiniGameArithmetic()
 void CWndRRMiniGameArithmetic::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT2 );
 	
 	CScript scanner;
@@ -1572,7 +1572,7 @@ void CWndRRMiniGameArithmetic::OnInitialUpdate()
 
 BOOL CWndRRMiniGameArithmetic::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_ARITHMETIC, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -1591,7 +1591,7 @@ BOOL CWndRRMiniGameArithmetic::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 BOOL CWndRRMiniGameArithmetic::Process()
 {
-	// 1문제당 10초씩 타이머
+	// 10 second timer per question
 /*	if( m_dwTime > 0 && timeGetTime() - m_dwTime > SEC(10) )
 	{
 		CWndButton* pButton;
@@ -1687,7 +1687,7 @@ CWndRRMiniGameStopWatch::~CWndRRMiniGameStopWatch()
 void CWndRRMiniGameStopWatch::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -1887,7 +1887,7 @@ CWndRRMiniGameTyping::~CWndRRMiniGameTyping()
 void CWndRRMiniGameTyping::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT4 );
 	
 	CScript scanner;
@@ -1914,7 +1914,7 @@ void CWndRRMiniGameTyping::OnInitialUpdate()
 
 BOOL CWndRRMiniGameTyping::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_TYPING, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -1981,7 +1981,7 @@ CWndRRMiniGameCard::~CWndRRMiniGameCard()
 void CWndRRMiniGameCard::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -2050,7 +2050,7 @@ HRESULT CWndRRMiniGameCard::RestoreDeviceObjects()
 
 BOOL CWndRRMiniGameCard::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_CARD, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -2122,9 +2122,9 @@ void CWndRRMiniGameCard::OnLButtonUp( UINT nFlags, CPoint point )
 			rect = lpWndCtrl->rect;
 			if( rect.PtInRect( point ) )
 			{
-				if(m_nPair[0] == -1) //첫번째 그림을 선택했을 때는 기억만
+				if(m_nPair[0] == -1) //When the first picture is selected, just remember it
 					m_nPair[0] = i;
-				else if(m_nPair[0] != -1 && m_nPair[0] != i && m_nPair[1] == -1) //두번째 그림 선택 시 서버로 결과를 전송
+				else if(m_nPair[0] != -1 && m_nPair[0] != i && m_nPair[1] == -1) //When the second picture is selected, send the result to the server
 				{
 					m_nPair[1] = i;
 
@@ -2250,7 +2250,7 @@ CWndRRMiniGameLadder::~CWndRRMiniGameLadder()
 void CWndRRMiniGameLadder::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -2302,7 +2302,7 @@ void CWndRRMiniGameLadder::OnInitialUpdate()
 
 BOOL CWndRRMiniGameLadder::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_LADDER, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -2491,13 +2491,13 @@ BOOL CWndRRMiniGameLadder::Process()
 	int nDownSpeed = 3;
 	int nTurnSpeed = 2;
 
-	// 분기 레벨은 첫 분기 도달까지를 -1로 본다.
-	if(m_bMakeLadder && m_nLevel >= -1 && m_nLevel < 10) // 사다리가 완성되고 분기점이 -1 ~ 9 일 경우 시작
+	// The branch level counts the time until the first branch is reached as -1.
+	if(m_bMakeLadder && m_nLevel >= -1 && m_nLevel < 10) // Start when the ladder is complete and the branch point is -1 ~ 9
 	{
 		int nStartLeft;
-		int nFirstTop = GetWndCtrl(WIDC_CUSTOM_BG)->rect.top + 20; // 첫번째 분기까지의 거리
+		int nFirstTop = GetWndCtrl(WIDC_CUSTOM_BG)->rect.top + 20; // Distance to the first branch
 
-		if(m_nLevel == -1) // 첫 분기 전일 경우는 포인트는 시작점 (포인트 = 막대기번호)
+		if(m_nLevel == -1) // Before the first branch, the point is the start point (point = bar number)
 			m_nPoint = m_nStart;
 			
 		if(m_nPoint >=0 && m_nPoint < 15)
@@ -2512,19 +2512,19 @@ BOOL CWndRRMiniGameLadder::Process()
 					else
 						m_nNextPosY = nFirstTop + (25*(m_nLevel+1));
 
-					if(m_ptPoint.y < m_nNextPosY) // 분기레벨 Y좌표 도달할때 까지 Y좌표 증가
+					if(m_ptPoint.y < m_nNextPosY) // Increase Y coordinate until the branch level Y coordinate is reached
 					{
 						m_ptPoint.y += nDownSpeed;
 						m_rectPointLine.bottom = m_ptPoint.y;
 					}
 					else
 					{
-						// 분기 끝나면 라인 추가
+						// Add a line when the branch ends
 						m_rectPointLine.bottom += 10;
 						m_rectLine[m_nLineCount] = m_rectPointLine;
 						m_nLineCount++;
 
-						m_nLevel++; // 다운완료 후 새 분기점 도달 시 분기 레벨 증가 이동라인 시작점 갱신
+						m_nLevel++; // After down is complete, on reaching a new branch point, increase the branch level and update the move line start point
 
 						if(m_nLevel < 10)
 						{
@@ -2557,7 +2557,7 @@ BOOL CWndRRMiniGameLadder::Process()
 				break;
 			case GO_LEFT:
 				{
-					if(m_ptPoint.x > nStartLeft) // 분기레벨 X좌표 도달할때 까지 Y좌표 증가
+					if(m_ptPoint.x > nStartLeft) // Increase Y coordinate until the branch level X coordinate is reached
 					{
 						m_ptPoint.x -= nTurnSpeed;
 						m_rectPointLine.left = m_ptPoint.x;
@@ -2565,7 +2565,7 @@ BOOL CWndRRMiniGameLadder::Process()
 					else
 					{
 						m_nGoTo = GO_DOWN;
-						// 분기 끝나면 라인 추가
+						// Add a line when the branch ends
 						m_rectPointLine.left += 9;
 						m_rectLine[m_nLineCount] = m_rectPointLine;
 						m_nLineCount++;
@@ -2575,7 +2575,7 @@ BOOL CWndRRMiniGameLadder::Process()
 				break;
 			case GO_RIGHT:
 				{
-					if(m_ptPoint.x < nStartLeft) // 분기레벨 X좌표 도달할때 까지 Y좌표 증가
+					if(m_ptPoint.x < nStartLeft) // Increase Y coordinate until the branch level X coordinate is reached
 					{
 						m_ptPoint.x += nTurnSpeed;
 						m_rectPointLine.right = m_ptPoint.x;
@@ -2583,7 +2583,7 @@ BOOL CWndRRMiniGameLadder::Process()
 					else
 					{
 						m_nGoTo = GO_DOWN;
-						// 분기 끝나면 라인 추가
+						// Add a line when the branch ends
 						m_rectPointLine.right += 14;
 						m_rectLine[m_nLineCount] = m_rectPointLine;
 						m_nLineCount++;
@@ -2608,7 +2608,7 @@ BOOL CWndRRMiniGameLadder::Process()
 	{
 		if(m_nResult == MP_FINISH)
 		{
-			// 성공 메세지 후 종료
+			// Exit after success message
 			g_WndMng.m_pWndRainbowRaceMiniGameEnd = new CWndRainbowRaceMiniGameEnd;
 
 			if(g_WndMng.m_pWndRainbowRaceMiniGameEnd)
@@ -2620,7 +2620,7 @@ BOOL CWndRRMiniGameLadder::Process()
 		}
 		else if(m_nResult == MP_FAIL && !m_bFailMsg)
 		{
-			//실패 메세지 후 리셋
+			//Reset after failure message
 			m_bFailMsg = TRUE;
 
 			if(m_pWndRRMiniGameLadderFail)
@@ -2658,12 +2658,12 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 		for(int j=0; j<10; j++)
 		{
 			int nNext;
-			if(i>0 && i<14) // 맨 처음과 끝을 뺀 가운데 막대기
+			if(i>0 && i<14) // Middle bars excluding the very first and last
 			{
 				nNext = rand() % 3;
-				if(m_nLadder[i-1][j] != i) // 이전 막대기가 나를 향할 경우 분기 제외
+				if(m_nLadder[i-1][j] != i) // Exclude branch if the previous bar faces me
 				{
-					if(i>1 && m_nLadder[i-2][j] == i-1 && nNext == GO_LEFT) // 세번째 막대기 부터는 전전 막대기가 전막대기를 향하고 나온 방향이 왼쪽일 경우 분기 제외
+					if(i>1 && m_nLadder[i-2][j] == i-1 && nNext == GO_LEFT) // From the third bar on, exclude branch if the bar before the previous faces the previous bar and the outgoing direction is left
 						nNext = GO_DOWN;
 					
 					switch(nNext)
@@ -2686,7 +2686,7 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 					}
 				}
 			}
-			else if(i == 0)// 맨 처음 막대기
+			else if(i == 0)// First bar
 			{
 				nNext = rand() % 2;
 				if(nNext == 0)
@@ -2700,13 +2700,13 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 				else
 					m_nLadder[i][j] = -1;
 			}
-			else // 맨 끝 막대기
+			else // Last bar
 			{
-				if(m_nLadder[i-1][j] == i) // 전 막대기가 나를 볼 경우 나도 전 막대기를 향한다.
+				if(m_nLadder[i-1][j] == i) // If the previous bar looks at me, I also face the previous bar.
 					m_nLadder[i][j] = i-1;
-				else if(m_nLadder[i-2][j] == i-1) // 전전 막대기가 전 막대기를 볼 경우 중복을 피해 분기 제외
+				else if(m_nLadder[i-2][j] == i-1) // If the bar before the previous looks at the previous bar, exclude branch to avoid duplicates
 					m_nLadder[i][j] = -1;
-				else // 걸리는게 없을 경우 랜덤으로 분기를 결정
+				else // If nothing applies, decide the branch randomly
 				{
 					nNext = rand() % 2;
 					if(nNext == 0)
@@ -2724,7 +2724,7 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 		}
 	}
 
-	// 시뮬레이팅 후 서버에서 온 성공 실패에 따라 결과값 셋 팅
+	// After simulating, set the result value according to success/failure from the server
 	int nGoal = m_nStart;
 	for(int i=0; i<10; i++)
 	{

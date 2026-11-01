@@ -55,7 +55,7 @@ public:
 		FLStrcpy( s_pszAfterRun, _countof( s_pszAfterRun ), pszAfterRun );	
 	}
 
-	// 처음 시작 
+	// Initial start
 	BOOL Run( LPCTSTR pKey, int* nResult, int nValue = 0, int nDstId = 0, int nSrcId = 0, int nQuestId = 0, int nCaller = WES_DIALOG );
 };
 #endif 

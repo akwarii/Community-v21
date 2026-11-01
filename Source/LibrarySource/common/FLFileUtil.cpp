@@ -80,7 +80,7 @@ bool	FLCreateFolder( const TCHAR* szFolder )
 			return true;
 		}
 
-		// 부모 폴더를 생성한다.
+		// Create the parent folder.
 		TCHAR szPathBuffer[MAX_PATH] = { 0, };
 		for( size_t i = 0 ; i < nSize ; ++i )
 		{
@@ -98,8 +98,8 @@ bool	FLCreateFolder( const TCHAR* szFolder )
 			}
 		}
 
-		// 최종 폴더를 생성한다.
-		// 마지막이 '\\' '/' 로 끝났다면 위에서 생성되었다.
+		// Create the final folder.
+		// If it ended with '\\' or '/', it was already created above.
 		if( FLIsFolder( szFolder ) == false )
 		{
 			if( FLCreateDirectory( szFolder ) == false )
@@ -206,7 +206,7 @@ bool	FLDeleteFile( const TCHAR* szFolder, const TCHAR* szFile )
 		return false;
 	}
 
-	// 현재 폴더의 szFile 삭제
+	// Delete szFile in the current folder
 	TCHAR szFullFilter[MAX_PATH] = _T( "" );
 	DWORD dwPos = ::GetFullPathName( szFolder, _countof( szFullFilter ), szFullFilter, NULL );
 	if( 0 < dwPos && dwPos < _countof( szFullFilter ) )
@@ -220,7 +220,7 @@ bool	FLDeleteFile( const TCHAR* szFolder, const TCHAR* szFile )
 	FLStrcat( szFullFilter, _countof( szFullFilter ), szFile );
 	FLDeleteFile( szFullFilter );
 
-	// 하위 폴더 검색
+	// Search subfolders
 	FLFindFile cFindFile;
 	bool bSearch = cFindFile.FindFirst( szFolder, _T( "*.*" ) );
 	while( bSearch == true )

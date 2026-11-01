@@ -7,7 +7,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 트리 요소
+// Tree element
 //---------------------------------------------------------------------------------------------
 typedef struct tagScriptElem
 {
@@ -27,7 +27,7 @@ typedef struct tagScriptElem
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 트리 컨트롤 클레스
+// Window tree control class
 //---------------------------------------------------------------------------------------------
 class CWndTreeCtrl				: public CWndBase
 {
@@ -151,7 +151,7 @@ public:
 	DWORD						m_nSelectColor;
 
 	int							m_nLineSpace;
-	BOOL						m_bForceDrawFrame;		//강제로 프레임그리기
+	BOOL						m_bForceDrawFrame;		//Force frame drawing
 
 	CTexture*					m_pTexButtOpen;
 	CTexture*					m_pTexButtClose;

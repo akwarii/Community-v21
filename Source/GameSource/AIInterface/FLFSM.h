@@ -18,26 +18,26 @@ public:
 	{}
 	~FLAIOptionalFlags()   	{}
 
-	BOOL				bIgnoreTraceTimeOut;	//타임 아웃 무시
-	BOOL				bIgnoreTraceRange;		//멀리 떨어져도 쫒아감
+	BOOL				bIgnoreTraceTimeOut;	//Ignore timeout
+	BOOL				bIgnoreTraceRange;		//Chase even when far away
 
-	BOOL				bIgnoreTransparent;		//투명 무시
-	BOOL				bIgnoreMatchless;		//무적 무시
-	BOOL				bIgnoreCollision;		//충돌 무시
+	BOOL				bIgnoreTransparent;		//Ignore transparency
+	BOOL				bIgnoreMatchless;		//Ignore invincibility
+	BOOL				bIgnoreCollision;		//Ignore collision
 
-	BOOL				bOneKillMode;			//한방에 죽임
-	BOOL				bUnconditionalHit;		//무조건 히트
+	BOOL				bOneKillMode;			//Kill in one hit
+	BOOL				bUnconditionalHit;		//Always hit
 };
 
 
-// message 전달의 의미만 있음.
+// Only has the meaning of message passing.
 class IFSM
 {
 public:
 	IFSM()	{}
 	virtual ~IFSM()		{}
 
-	//상태값을 얻어오는 방법. Mover에 IsReturnToBegin값에 세팅해주면 됨.
+	//How to get the state value. Just set the IsReturnToBegin value on the Mover.
 	virtual void			InitProp() = 0;
 	virtual void			UpdateAI( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 ) = 0;
 	virtual void			PostAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 );
@@ -58,7 +58,7 @@ protected:
 
 
 
-// 상태 전환 update
+// State transition update
 template < class _ConcreteFSM >			//template < class _Mover, class _ConcreteFSM >
 class FLFSM : public IFSM
 {
@@ -120,7 +120,7 @@ public:
 };
 
 
-//------------------------------------------- 구현부 -------------------------------------------------------------//
+//------------------------------------------- Implementation -------------------------------------------------------------//
 
 template < class _ConcreteFSM >
 FLFSM< _ConcreteFSM >::FLFSM( CMover & Owner )

@@ -133,7 +133,7 @@ void CDPCoreClient::OnJoin( CAr & ar, DPID dpid )
 	DWORD dwSerial;
 	BYTE byData;
 	ar >> dwSerial;
-	ar >> byData;	// 사용하지 않는다.
+	ar >> byData;	// Not used.
 
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );
 	if( pPlayer == NULL )
@@ -162,7 +162,7 @@ void CDPCoreClient::OnLeave( CAr & ar, DPID dpid )
 
 	DWORD dwSerial;
 	ar >> dwSerial;
-	CPlayer* pPlayer = CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );  // dpid가 serial번호이다.
+	CPlayer* pPlayer = CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );  // dpid is the serial number.
 	if( pPlayer )
 		g_DPCacheSrvr.DestroyPlayer( dpid );
 }

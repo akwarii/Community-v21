@@ -44,7 +44,7 @@
 // 			}
 // 		}
 // 		*/
-// 		// 빗방울 갯수가 총 빗방울 갯수보다 크면 파괴한다.
+// 		// If the number of raindrops is greater than the total number of raindrops, destroy it.
 // 		int nSnowNum = 500;
 // 		if( m_pWeather->m_nCloud >= 70 )
 // 			nSnowNum = 10;//SUM_RAIN(m_pWeather->m_nCloud);
@@ -84,8 +84,8 @@
 // 	if(ptz.z > 0)
 // 	{
 // 		ptz.x += m_nDirSpeed;
-// 		ptz.x += (2 - xRandom(5));			// xRandom()은 xSFX.cpp에 새로 정의된 랜덤입니다. -_-;;;
-// 		ptz.z -= (m_nFallSpeed / 4);		// 컴파일과정에서 자동으로 쉬프트로 최적화 된다(XuZhu).
+// 		ptz.x += (2 - xRandom(5));			// xRandom() is a random function newly defined in xSFX.cpp. -_-;;;
+// 		ptz.z -= (m_nFallSpeed / 4);		// Automatically optimized into a shift during compilation (XuZhu).
 // 	}
 // 	if(ptz.z <= 0)
 // 	{
@@ -93,7 +93,7 @@
 // 		if(nTile != 0xffff)
 // 		{
 // 			int nTileId = prj.GetTileId(nTile);
-// 			// 떨어진 곳이 물이 아닐 경우에만 눈이 녹는 표현을 한다.
+// 			// Show the snow melting only if the landing spot is not water.
 // 			if(nTileId != TILE_RIVER && nTileId != TILE_RIVERSIDE)
 // 			{
 // 				CCtrl* pSnow = new CCtrl(CPtZ(ptz.x,ptz.y,0),OI_SFX,SI_SNOW,0);
@@ -101,7 +101,7 @@
 // 				m_pField->AddObj(pSnow);
 // 			}
 // 		}
-// 		// 빗방울 갯수가 총 빗방울 갯수보다 크면 파괴한다.
+// 		// If the number of raindrops is greater than the total number of raindrops, destroy it.
 // 		int nSnowNum = 0;
 // 		if(m_pWeather->m_nCloud >= 70)
 // 			nSnowNum = SUM_RAIN(m_pWeather->m_nCloud);
@@ -200,7 +200,7 @@
 // 			}
 // 		}
 // 		*/
-// 		// 빗방울 갯수가 총 빗방울 갯수보다 크면 파괴한다.
+// 		// If the number of raindrops is greater than the total number of raindrops, destroy it.
 // 		int nRainNum = 100;
 // 		if( m_pWeather->m_nCloud >= 70 )
 // 			nRainNum = 10;//SUM_RAIN(m_pWeather->m_nCloud);
@@ -375,7 +375,7 @@
 // }
 // void CWeather::ControlWeather()//
 // {
-// 	// 계절과 기본 기온, 기본 습도를 정한다.
+// 	// Set the season, base temperature, and base humidity.
 // 	if(m_pDate->m_nMonth <= 2 || m_pDate->m_nMonth >= 11)
 // 	{
 // 		m_nSeason = WEATHER_WINTER;
@@ -409,7 +409,7 @@
 // 	{
 // 		m_nWeatherCnt = 0;
 // 
-// 		// 시간에 따라서 기온과 습도를 조절한다.
+// 		// Adjust temperature and humidity according to time.
 // 		if((m_pDate->m_nHour >= 19 && m_pDate->m_nHour <= 24) || m_pDate->m_nHour <= 6)
 // 		{
 // 			if(m_bFixTemperature == FALSE) m_nTemperature -= 10;
@@ -422,7 +422,7 @@
 // 			if(m_bFixHumidity == FALSE) m_nHumidity += 5;
 // 		}
 // 		/*
-// 		// 구름의 증가/감소, 구름은 바람이 불고 습도가 높아야 증가한다.
+// 		// Increase/decrease clouds; clouds increase only when there is wind and humidity is high.
 // 		if(m_nWindSpeed && m_bFixWindSpeed == FALSE)
 // 		{
 // 			if(!(rand() % (101 - m_nWindSpeed)))
@@ -435,7 +435,7 @@
 // 			}
 // 		}
 // 		*/
-// 		// 바람을 불게 하거나 멈추게 하거나 바람 방향을 바꾼다. 
+// 		// Start or stop the wind, or change the wind direction.
 // 		if(!(rand() % 300))// && m_nWindSpeed == 0)
 // 		{
 // 			if(m_bFixWindSpeed == FALSE)
@@ -463,18 +463,18 @@
 // 		}
 // 		if(m_bFixCloud == FALSE)
 // 		{
-// 			// 구름을 발생시킨다.
+// 			// Generate clouds.
 // 			if(m_nCloud < 70 && !(rand() % 1000))
 // 				m_nCloud = 70 + rand() % 30;
 // 			else
 // 			if(m_nCloud > 70 && !(rand() % 300))
 // 				m_nCloud = rand() % 50;
 // 		}
-// 		// 구름의 양, 비나 눈이 오는지 여부로 습도와 기온을 조절한다.
+// 		// Adjust humidity and temperature by the amount of clouds and whether it rains or snows.
 // 		if(m_nCloud > 70)
 // 		{
-// 			if(m_bFixTemperature == FALSE) m_nHumidity += m_nCloud - 70; // 최대 30 정도로 습도를 높인다.
-// 			if(m_bFixHumidity == FALSE) m_nTemperature -= (m_nCloud - 70) / 5; // 최대 6 정도 기온을 떨어뜨린다.
+// 			if(m_bFixTemperature == FALSE) m_nHumidity += m_nCloud - 70; // Raises humidity by up to about 30.
+// 			if(m_bFixHumidity == FALSE) m_nTemperature -= (m_nCloud - 70) / 5; // Lowers temperature by up to about 6.
 // 		}
 // 	}
 // 

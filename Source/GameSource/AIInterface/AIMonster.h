@@ -11,13 +11,13 @@ protected:
 	DWORD 			m_tmMove;
 	DWORD			m_tmAttackDelay;
 	DWORD			m_tmAttack;		
-	DWORD			m_tmSummon;					// 소환 타이머.
-	DWORD			m_tmHelp;					// 도움 요청 타이머.
-	DWORD			m_tmReturnToBegin;			// 리젠지점으로 돌아가는 시간측정.
+	DWORD			m_tmSummon;					// Summon timer.
+	DWORD			m_tmHelp;					// Help request timer.
+	DWORD			m_tmReturnToBegin;			// Measure time to return to the respawn point.
 
 	D3DXVECTOR3		m_vPosBegin;
 	D3DXVECTOR3		m_vDestPos;
-	D3DXVECTOR3		m_vOldPos;					// 이전 프레임 좌표
+	D3DXVECTOR3		m_vOldPos;					// Previous frame coordinates
 
 	D3DXVECTOR3		m_vPosDamage;
 	
@@ -29,15 +29,15 @@ protected:
 	BOOL			m_bTargetNoMovePos;
 	BOOL			m_bFirstRunaway;
 	BOOL			m_bCallHelper;
-	BOOL			m_bRangeAttack;				// 레인지 어택이냐 아니냐.
-	BOOL			m_bLootMove;				// 루팅하러 가는중.
+	BOOL			m_bRangeAttack;				// Whether it is a range attack or not.
+	BOOL			m_bLootMove;				// On the way to loot.
 
 	DWORD			m_dwIdTarget;
 	DWORD			m_dwAtkMethod;
 
-	std::vector<OBJID>	m_vecIdSummon;					// 소환된 몬스터는 아이디가 채워진다.
+	std::vector<OBJID>	m_vecIdSummon;					// The summoned monsters' IDs are filled in.
 
-	DWORD			m_idLootItem;				// 루팅할 아이템.
+	DWORD			m_idLootItem;				// Item to loot.
 
 	DWORD			GetAtkMethod_Near();
 	DWORD			GetAtkMethod_Far();
@@ -54,7 +54,7 @@ protected:
 	BOOL			IsEndStop();
 	BOOL			IsMove() { return GetMover()->m_pActMover->IsMove(); }
 	BOOL			IsInRange( const D3DXVECTOR3& vDistant, FLOAT fRange );
-	int				SelectAttackType( CMover *pTarget );	// AI에 따른 공격방식을 선택.
+	int				SelectAttackType( CMover *pTarget );	// Select the attack method according to the AI.
 	BOOL			MoveProcessIdle( const AIMSG & msg );
 	BOOL			MoveProcessRage( const AIMSG & msg );
 	BOOL			SubAttackChance( const AIMSG & msg, CMover *pTarget );

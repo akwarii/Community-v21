@@ -3,13 +3,13 @@
 #include "WndLvReqDown.h"
 
 /****************************************************
-  WndId : APP_LVREQDOWN - 착용레벨 하락 해지창
+  WndId : APP_LVREQDOWN - >Wear Level Decrease Release Window
   CtrlId : WIDC_TEXT1 - 
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_STATIC1 - 
 ****************************************************/
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 CWndLvReqDown::CWndLvReqDown() 
 { 
 
@@ -37,7 +37,7 @@ void CWndLvReqDown::OnDraw( C2DRender* p2DRender )
 void CWndLvReqDown::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -51,17 +51,17 @@ void CWndLvReqDown::OnInitialUpdate()
 
 	SetDescription();
 	/*
-	// 윈도를 중앙으로 옮기는 부분.
+	// >Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );*/
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LVREQDOWN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -76,7 +76,7 @@ void CWndLvReqDown::OnDestroy()
 }
 
 /*
-  직접 윈도를 열때 사용 
+  >Used when opening the window directly 
 BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -103,14 +103,14 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	if( nID == WIDC_BUTTON1 )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL)
 		{
 			CWndButton* pButton;
 			pButton = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
 			pButton->EnableWindow(FALSE);
 
-			// 서버에 처리 요청하는 함수 호출해야함
+			// The function that requests processing from the server must be called
 			if(m_pItemElem)
 			{
 				//g_DPlay.SendRemoveItemLevelDown(m_pItemElem->m_dwObjId);
@@ -132,7 +132,7 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		LPSHORTCUT pShortCut = (LPSHORTCUT)pLResult;
 		pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortCut->m_dwId );
 
-		// 하락 상태가 된 아이템만 올릴 수 있다. 
+		// >Only items in the decreased state can be placed. 
 		if(m_pItemElem == NULL && pTempElem != NULL)
 		{
 			if(pTempElem->GetLevelDown() < 0)
@@ -172,7 +172,7 @@ BOOL CWndLvReqDown::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	FLItemElem* pTempElem;
 	pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 
-	// 하락 상태가 된 아이템만 올릴 수 있다. 
+	// Only items in the decreased state can be placed.
 	if( pTempElem != NULL)
 	{
 		if(pTempElem->GetLevelDown() > 0)

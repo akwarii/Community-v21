@@ -46,10 +46,10 @@ class FLItemBase
 
 
 	public:
-		OBJID			m_dwObjId;		// 아이템 콘테이너 안에서의 ID (아이템의 ID로 사용)
-		DWORD			m_dwObjIndex;	// 아이템 콘테이너 안에서의 Index
-		DWORD			m_dwItemId;		// 아이템 식별 인덱스( Property에서 사용 )
-		int 			m_nExtra;		// 거래시 물품개수 or 개인상점에 등록한 갯수 
+		OBJID			m_dwObjId;		// ID within the item container (used as the item's ID)
+		DWORD			m_dwObjIndex;	// Index within the item container
+		DWORD			m_dwItemId;		// Item identification index ( used in Property )
+		int 			m_nExtra;		// Item count when trading or count registered in a personal shop
 		TCHAR			m_szItemText[ 32 ];
 		int				m_nCost;
 

@@ -57,7 +57,7 @@ void CDbManager::BackSystem( void )
 	char chBackEndSystemChatTime[15];
 	int	nChatCount;
 	int nCount = 0;
-	while( WaitForSingleObject( hHandle, 5000 ) == WAIT_TIMEOUT && bComplete == TRUE )	// 10초	= 1000 * 10 //1000 * 60 * 5
+	while( WaitForSingleObject( hHandle, 5000 ) == WAIT_TIMEOUT && bComplete == TRUE )	// 10 sec	= 1000 * 10 //1000 * 60 * 5
 	{
 		CTime timeCurr	= CTime::GetCurrentTime();
 		bComplete = FALSE;
@@ -189,7 +189,7 @@ BOOL CDbManager::GetBaseGameSetting( CQuery* pQuery, char * lpstrTime )
 		nResult = pQuery->GetInt( "bResult" );
 		ZeroMemory( chBufName, sizeof( chBufName ) );
 		pQuery->GetStr( "szName", chBufName, _countof( chBufName ) );
-		if( nResult == 1)	// 추가
+		if( nResult == 1)	// Add
 		{
 			nBufValue = pQuery->GetInt( "rate" );
 			if( strcmp( chBufName, "Exp" ) == 0 )
@@ -327,7 +327,7 @@ void CDbManager::GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespaw
 	{
 		nResult = pQuery->GetInt( "bResult" );
 		MonsterRespawn.nRespawnIndex = pQuery->GetInt( "Num" );
-		if( nResult == 1)	// 추가
+		if( nResult == 1)	// Add
 		{
 			pQuery->GetStr( "Name", MonsterRespawn.szMonsterName, _countof( MonsterRespawn.szMonsterName ) );
 			MonsterRespawn.vPos.x = (float)( pQuery->GetInt( "Pos_x" ) );
@@ -340,7 +340,7 @@ void CDbManager::GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespaw
 				
 			AddMonsterRespawn( MonsterRespawn );
 		}
-		else		// 삭제
+		else		// Delete
 		{
 			if( aRemoveRespawn != NULL )
 			{
@@ -371,7 +371,7 @@ void CDbManager::GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime )
 	{
 		nResult = pQuery->GetInt( "bResult" );
 		pQuery->GetStr( "MonName", MonsterProp.szMonsterName, _countof( MonsterProp.szMonsterName ) );
-		if( nResult == 1)	// 추가
+		if( nResult == 1)	// Add
 		{
 			MonsterProp.nHitPoint = pQuery->GetInt( "HitPoint" );
 			MonsterProp.nAttackPower = pQuery->GetInt( "AttackPower" );
@@ -382,7 +382,7 @@ void CDbManager::GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime )
 
 			AddMonsterProp( MonsterProp );
 		}
-		else		// 삭제
+		else		// Delete
 		{
 			if( lpstrTime != '\0' )
 			{

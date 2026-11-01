@@ -13,7 +13,7 @@
 
 typedef std::vector<WANTED_ENTRY>	WANTED_ENTRY_VECTOR;
 
-// 리스트 표시용 객체 ( 실시간 업데이트 되지 않기 때문에 주의 할 것 )
+// Object for list display ( note that it is not updated in real time )
 class CWantedListSnapshot  
 {
 public:
@@ -21,7 +21,7 @@ public:
 	virtual ~CWantedListSnapshot();
 
 protected:
-	long							m_lRecvTime;		// 리스트를 받은 시각 
+	long							m_lRecvTime;		// Time the list was received 
 	WANTED_ENTRY_VECTOR				m_wantedList;
 
 public:

@@ -9,7 +9,7 @@ typedef unsigned int word32;
 typedef unsigned char byte;
 const word32 CRC32_NEGL = 0xffffffffL;
 
-//인텔 계열의 CPU는 리틀인디언 
+//Intel CPUs are little endian 
 #define IS_LITTLE_ENDIAN 
 
 #ifdef IS_LITTLE_ENDIAN

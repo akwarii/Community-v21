@@ -32,7 +32,7 @@ BOOL CMiniGameLadder::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacke
 	}	
 
 	
-	if( xRandom( 10 ) == 0 ) // 1/10 확률로 성공한다.
+	if( xRandom( 10 ) == 0 ) // Succeeds with a 1/10 chance.
 	{
 		MP.nState = MP_FINISH;
 		bReturn = TRUE;

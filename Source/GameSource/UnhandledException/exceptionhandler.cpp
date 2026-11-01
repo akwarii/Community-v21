@@ -8,7 +8,7 @@
 #include "BugslayerUtil.h"
 #include "CrashHandler.h"
 #include "ExceptionHandler.h"
-#include "..\Common\HwOption.h"	// COLA에선 include되면 안됨.
+#include "..\Common\HwOption.h"	// Must not be included in COLA.
 
 #include "../Neuz/dpcertified.h"
 #include "../Neuz/dploginclient.h"
@@ -61,7 +61,7 @@ bool	FLClientDumper::DoDump( T_DUMP_PARAM* pParam )
 //////////////////////////////////////////////////////////////////////////
 
 
-// ExceptionHandler 시작
+// ExceptionHandler start
 void	InitEH()
 {
 	SetErrorMode(SetErrorMode(0) | SEM_FAILCRITICALERRORS|SEM_NOOPENFILEERRORBOX);
@@ -75,9 +75,9 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 	if( InterlockedIncrement( &s_nRecrvCnt ) >= 3 )
 		return EXCEPTION_CONTINUE_SEARCH;
 
-	// 디버깅 모드 일때에는 추가 정보를 보여주지 않고
-	// EXCEPTION_CONTINUE_SEARCH  값을 리턴함으로써
-	// 프로그래머가 디버깅 할 수 있도록 한다.
+	// In debug mode, do not show extra information and
+	// by returning EXCEPTION_CONTINUE_SEARCH
+	// let the programmer debug.
 #ifdef _DEBUG
 	lRet = EXCEPTION_CONTINUE_SEARCH ;
 	return lRet;
@@ -85,7 +85,7 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 	lRet = EXCEPTION_EXECUTE_HANDLER;
 #endif
 	
-	// 왜 죽었는지 알아내도록 합니다.
+	// Find out why it died.
 	char szReason[ 1024*16 ] = {0, };
 	FLSPrintf( szReason, _countof( szReason ), "%s rCnt=%d\r\n%s", g_szVersion, s_nRecrvCnt, GetFaultReason(pExPtrs) );
 
@@ -113,7 +113,7 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 	FLStrcat( szReason, _countof( szReason ), "\n" );
 
 	{
-		char szPacket[512] = {0, };	// 마지막 패킷을 로그에 추가함.
+		char szPacket[512] = {0, };	// Add the last packet to the log.
 		FLSPrintf( szPacket, _countof( szPacket ), "%d:%d-", g_hdr, g_Prev );
 		FLStrcat( szReason, _countof( szReason ), szPacket );
 
@@ -135,10 +135,10 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 		}
 	}
 
-	//gmpbigsun( 2010_0624 ) : 추가정보를 log로 남기자
+	//gmpbigsun( 2010_0624 ) : Leave extra information in the log
 	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szReason );
 
-	// 클라이언트는 싱글스레드이므로 이코드가 가능할 듯 싶다.
+	// The client is single-threaded, so this code seems possible.
 	g_dpCertified.DeleteDPObject();
 	g_DPlay.DeleteDPObject();
 	g_dpLoginClient.DeleteDPObject();

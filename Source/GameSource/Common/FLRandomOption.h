@@ -111,8 +111,8 @@ class FLRandomOption
 
 	private:
 		RandomOptionExtensionVec		m_vecRandomOptionExtension;
-		RandomOptionExtensionVec		m_vecNewRandomOptionExtension;			// 각성 보호 사용 후의 각성
-		RandomOptionExtensionVec		m_vecCombinedRandomOptionExtension;		// 합성 아이템의 각성
+		RandomOptionExtensionVec		m_vecNewRandomOptionExtension;			// Awakening after using awakening protection
+		RandomOptionExtensionVec		m_vecCombinedRandomOptionExtension;		// Awakening of the synthesis item
 
 		WORD	m_wRandomOptionExtensionFlag;
 };

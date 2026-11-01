@@ -46,11 +46,11 @@ bool FLShutdownRule::IsShutDownAge( const CTime & tmBirthDate )
 
 bool FLShutdownRule::InShutDownRule( const CTime & tmBirthDate )
 {
-	//16살 이상이면 pass
+	//Pass if 16 years old or older
 	if( IsShutDownAge( tmBirthDate ) == false )
 		return false;
 
-	//셧다운 시간이면
+	//If it is shutdown time
 	return IsShutDownTime();
 }
 

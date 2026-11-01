@@ -16,7 +16,7 @@ public:
 	bool Is2ndPWDMode() const {	return m_use_bank_password_at_login;	}
 	u_short GetCachePort() const {	return m_port_cache_server;	}
 	
-	// FWC 서버인가.. FWC 서버는 비밀번호 입력 오류에 대한 페널티가 없다.
+	// Is this an FWC server.. FWC servers have no penalty for password entry errors.
 	bool			IsFWCCertifierIP() const;
 
 #ifdef __SERVER
@@ -35,9 +35,9 @@ public:
 	const TCHAR*	GetNProtectConfigFileName() const					{	return m_nprotect_config_file_name.c_str();	}
 	bool			IsConnectedMainServer() const						{	return m_main_server_certifier_ip == m_certifier_ip;	}
 	
-	// 특정 국가 웹싸이트 로그인 시 패스워드 암호화 안할수 도 있음.
+	// When logging in to a specific country's website, the password may not be encrypted.
 	void			DeactivatePasswordEncryption( const TCHAR* argument );
-	// neuz.ini 에 ip 정보가 있으면 변경됨.
+	// Changed if there is ip information in neuz.ini.
 	bool			ModifyCertifierIP( const std::string & certifier_ip );
 
 private:

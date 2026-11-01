@@ -27,7 +27,7 @@ typedef struct tagWaterTexList
 }WaterTexList, *LPWATERTEXLIST;
 
 #define MAX_WATER	10
-#define MAX_TERRAIN 512		//gmpbigsun(20120118) : Beast ¿Í ¿¬µ¿µÊ. vector·Î ¹Ù²Ü²¯
+#define MAX_TERRAIN 512		//gmpbigsun(20120118) : Linked with Beast. Change to vector
 
 class CTerrainMng
 {

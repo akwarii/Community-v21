@@ -40,7 +40,7 @@ private:
 	D3DXVECTOR3 m_vSyncPos;
 	float	m_fSyncAngle, m_fSyncAngleX;
 	
-	// 아래 멤버는 일회성
+	// The members below are one-time
 	D3DXVECTOR3 vSyncPos, vDelta;
 	float	fAngle, fAngleX;
 	bool	bEmptyDest;

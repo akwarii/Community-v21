@@ -8,8 +8,8 @@
 /////////////////////////////////////////////////////////////////////////////
 // Class Name : CLipRect : public CRect
 // Remarks    :
-//   클립핑에 관련된 기능을 제공한다. 사각형 끼리의 겹침 채크, 클립핑 채킹
-// 따위를 한다.
+//   Provides clipping-related functions. Overlap check between rectangles, clipping check
+// and so on.
 //
 
 ////////////////////////////////////////////////////////////////////////////
@@ -33,11 +33,11 @@ BOOL CRectClip::Clipping(CRect& rect) const
 /////////////////////////////////////////////////////////////////////////////
 // Func. Name : RectLapRect
 // Parameters :
-//  rect : 조사할 CRect
+//  rect : CRect to examine
 // Return     :
-//  TRUE이면 겹쳤음. FALSE이면 겹치지 않음.
+//  TRUE means overlapping. FALSE means not overlapping.
 // Remarks    :
-//   Rect와 Rect가 겹칩(Lap)는지 조사한다.
+//   Checks whether Rect and Rect overlap (Lap).
 //
 BOOL CRectClip::RectLapRect(CRect rect) const
 {
@@ -51,11 +51,11 @@ BOOL CRectClip::RectLapRect(CRect rect) const
 /////////////////////////////////////////////////////////////////////////////
 // Func. Name : RectInRect
 // Parameters :
-//  rect : 조사할 CRect
+//  rect : CRect to examine
 // Return     :
-//  TRUE이면 겹쳤음. FALSE이면 겹치지 않음.
+//  TRUE means overlapping. FALSE means not overlapping.
 // Remarks    :
-//   Rect와 Rect가 겹칩(Lap)는지 조사한다.
+//   Checks whether Rect and Rect overlap (Lap).
 //
 BOOL CRectClip::RectInRect(CRect rect) const
 {
@@ -68,7 +68,7 @@ BOOL CRectClip::RectInRect(CRect rect) const
 /////////////////////////////////////////////////////////////////////////////
 // Class Name : C2DRender
 // Remarks    :
-//   2D 평면에 그림을 그리거나 텍스춰 출력 
+//   Draw on a 2D plane or output a texture 
 //
 
 
@@ -252,7 +252,7 @@ BOOL C2DRender::RenderFillRect( CRect rect, DWORD dwColorLT, DWORD dwColorRT, DW
 
 	rect += m_ptOrigin;	//rect.right; rect.bottom;
 	ResizeFillRectVB( &rect, dwColorLT, dwColorRT, dwColorLB, dwColorRB, m_pVBFillRect,m_pTexture );
-		// 알파값이 하나라도 0xff가 아닌게 있다면 반투명 처리.
+		// If any alpha value is not 0xff, treat as translucent.
         if( ( dwColorLT & 0xff000000 ) != 0xff000000 || ( dwColorRT & 0xff000000 ) != 0xff000000 || ( dwColorLB & 0xff000000 ) != 0xff000000 || ( dwColorRB & 0xff000000 ) != 0xff000000 ) ////bSupportsAlphaBlend )
         {
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
@@ -539,7 +539,7 @@ void C2DRender::TextOut_EditString( int x,int y, CEditString& strEditString, int
 				if( *temp == 10 )		//gmpbigsun(100414) : pass a character 'ENTER'
 					continue;
 
-				// 블럭 잡은 스트링. 반전 출력 
+				// Block-selected string. Inverted output 
 				if( dwStyle & ESSTY_BLOCK )
 				{
 					DWORD dwBkgr = dwColor;
@@ -888,7 +888,7 @@ BOOL C2DRender::RenderTexture( CPoint pt, CTexture* pTexture, DWORD dwBlendFacto
 	return TRUE;
 };
 
-// 텍스쳐 회전해서 찍기.
+// Draw the texture rotated.
 BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fScaleX , FLOAT fScaleY, FLOAT fRadian )
 {
 	pt += m_ptOrigin;
@@ -902,12 +902,12 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 	FLOAT _right  = pt.x + ( fScaleX * pTexture->m_size.cx );
 	FLOAT _bottom = pt.y + ( fScaleY * pTexture->m_size.cy );
 	
-//	FLOAT cx = _left + ((_right - _left) / 2);		// 중심점(절대좌표)
+//	FLOAT cx = _left + ((_right - _left) / 2);		// Center point (absolute coordinates)
 //	FLOAT cy = _top  + ((_bottom - _top) / 2);
-	FLOAT cx = _left + ptCenter.x;		// 중심점(절대좌표)
+	FLOAT cx = _left + ptCenter.x;		// Center point (absolute coordinates)
 	FLOAT cy = _top  + ptCenter.y;
 	
-	_left -= cx;		// 로컬기준으로 변환.
+	_left -= cx;		// Convert to local reference.
 	_right -= cx;
 	_top -= cy;
 	_bottom -= cy;
@@ -915,16 +915,16 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 	D3DXVECTOR2	v1, v2, v3, v4;
 	D3DXMATRIX	mRot;
 
-	v1.x = _left;	v1.y = _top;	// 좌상
-	v2.x = _right;	v2.y = _top;	// 우상
-	v3.x = _left;	v3.y = _bottom;	// 좌하
-	v4.x = _right;	v4.y = _bottom;	// 우하
+	v1.x = _left;	v1.y = _top;	// Top-left
+	v2.x = _right;	v2.y = _top;	// Top-right
+	v3.x = _left;	v3.y = _bottom;	// Bottom-left
+	v4.x = _right;	v4.y = _bottom;	// Bottom-right
 
 	D3DXMatrixRotationZ( &mRot, fRadian );
-	D3DXVec2TransformCoord( &v1, &v1, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v2, &v2, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v3, &v3, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v4, &v4, &mRot );		// 2D좌표 회전.
+	D3DXVec2TransformCoord( &v1, &v1, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v2, &v2, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v3, &v3, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v4, &v4, &mRot );		// Rotate 2D coordinates.
 	
 	
 	TEXTUREVERTEX vertex[ 4 ];
@@ -964,7 +964,7 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 
 BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fRadian, BOOL bCenter, FLOAT fScaleX, FLOAT fScaleY )
 {
-	// gmpbigsun( 09_12_2# ) : 텍스춰 회전축 변경 
+	// gmpbigsun( 09_12_2# ) : change texture rotation axis 
 	// if bCenter is TRUE, Axis is texture center
 	// else Axis is left-top
 
@@ -983,16 +983,16 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 	FLOAT cy = 0.0f;
 	if( bCenter )
 	{
-		cx = _left + ((_right - _left) / 2);		// 중심점(절대좌표)
+		cx = _left + ((_right - _left) / 2);		// Center point (absolute coordinates)
 		cy = _top  + ((_bottom - _top) / 2);
 	}
 	else
 	{
-		cx = _left + ptCenter.x;		// 중심점(절대좌표)
+		cx = _left + ptCenter.x;		// Center point (absolute coordinates)
 		cy = _top  + ptCenter.y;
 	}
 	
-	_left -= cx;		// 로컬기준으로 변환.
+	_left -= cx;		// Convert to local reference.
 	_right -= cx;
 	_top -= cy;
 	_bottom -= cy;
@@ -1000,16 +1000,16 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 	D3DXVECTOR2	v1, v2, v3, v4;
 	D3DXMATRIX	mRot;
 
-	v1.x = _left;	v1.y = _top;	// 좌상
-	v2.x = _right;	v2.y = _top;	// 우상
-	v3.x = _left;	v3.y = _bottom;	// 좌하
-	v4.x = _right;	v4.y = _bottom;	// 우하
+	v1.x = _left;	v1.y = _top;	// Top-left
+	v2.x = _right;	v2.y = _top;	// Top-right
+	v3.x = _left;	v3.y = _bottom;	// Bottom-left
+	v4.x = _right;	v4.y = _bottom;	// Bottom-right
 
 	D3DXMatrixRotationZ( &mRot, fRadian );
-	D3DXVec2TransformCoord( &v1, &v1, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v2, &v2, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v3, &v3, &mRot );		// 2D좌표 회전.
-	D3DXVec2TransformCoord( &v4, &v4, &mRot );		// 2D좌표 회전.
+	D3DXVec2TransformCoord( &v1, &v1, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v2, &v2, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v3, &v3, &mRot );		// Rotate 2D coordinates.
+	D3DXVec2TransformCoord( &v4, &v4, &mRot );		// Rotate 2D coordinates.
 	
 	
 	TEXTUREVERTEX vertex[ 4 ];
@@ -1076,17 +1076,17 @@ BOOL C2DRender::RenderTextureWithAlpha( const CPoint& rPt, CTexture* pTexture, C
 	m_pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 	m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, dwColor );
 
-	//color는 texture
+	//color is from texture
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR  );
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 
-	////color는 그대로 계승
+	////color is inherited as is
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
-	//alpha는 Texture
+	//alpha is from Texture
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 
@@ -1111,14 +1111,14 @@ BOOL C2DRender::RenderTextureWithAlpha( const CPoint& rPt, CTexture* pTexture, C
 
 BOOL C2DRender::RenderTextureForMinimap( const CRect& kRect, CTexture* pTexture, CTexture* pAlphaTex, const CSize& kSize )
 {
-	//gmpbigsun : 본함수는 미니맵용도로만 쓰임.
+	//gmpbigsun : this function is used only for the minimap.
 	if( NULL == pTexture || NULL == pAlphaTex )
 		return FALSE;
 
 	static CTexture kTexFrame;
 	if( NULL == kTexFrame.m_pTexture )
 	{
-		//제일 마지막에 그려지는 원형 테두리.
+		//Circular border drawn last.
 		kTexFrame.LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "map.tga" ), 0xffff00ff, TRUE ); 
 	}
 
@@ -1159,16 +1159,16 @@ BOOL C2DRender::RenderTextureForMinimap( const CRect& kRect, CTexture* pTexture,
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-	//color는 texture
+	//color is from texture
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 	m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 
-	////color는 그대로 계승
+	////color is inherited as is
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
-	//alpha는 Texture
+	//alpha is from Texture
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
 	m_pd3dDevice->SetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 
@@ -1340,7 +1340,7 @@ BOOL C2DRender::RenderTextureWithEffect1( CPoint pt, CTexture* pTexture, DWORD d
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-	//color는 texture
+	//color is from texture
 	m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( dwBlendFactorAlhpa, 0, 0, 0 ) );
 
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
@@ -1434,7 +1434,7 @@ BOOL C2DRender::RenderTextureWithEffect2( CPoint pt, CTexture* pTexture, CTextur
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-	//color는 texture
+	//color is from texture
 	m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( dwBlendFactorAlhpa, 0, 0, 0 ) );
 
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
@@ -1589,7 +1589,7 @@ BOOL CTexture::CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice,
 #ifdef __CLIENT
 //		if( hr == D3DERR_INVALIDDEVICE )
 //		{
-//			MessageBox( g_Neuz.GetSafeHwnd(), "죄송합니다. 지원하지 않는 그래픽카드입니다.\r\nSorry. Not support graphic hardware", "Error", MB_OK );
+//			MessageBox( g_Neuz.GetSafeHwnd(), "Sorry. Unsupported graphics card.\r\nSorry. Not support graphic hardware", "Error", MB_OK );
 //			exit(1);
 //		}
 #endif
@@ -1616,7 +1616,7 @@ BOOL CTexture::CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice,
 BOOL CTexture::LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor, BOOL bMyLoader )
 {
 #ifndef __WORLDSERVER
-	// 여기서 텍스춰 생성 
+	// Create the texture here 
 
 #ifdef _DEBUG
 	m_strFileName = pFileName;
@@ -1996,7 +1996,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 			TCHAR strFileName[MAX_PATH]; 
 			FLStrcpy( strFileName, _countof( strFileName ), scanner.token );
 			D3DCOLOR d3dKeyColor = scanner.GetHex();
-			// 여기서 텍스춰 생성 (Create the texture using D3DX)
+			// Create the texture here (Create the texture using D3DX)
 			D3DXIMAGE_INFO imageInfo;
 
 			if( bMultiLang )
@@ -2019,7 +2019,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 			m_size.cy = imageInfo.Height;
 		}
 		else
-		if(scanner.Token == "data") // 좌표와 사이즈 
+		if(scanner.Token == "data") // Coordinates and size 
 		{	
 			if( dwCount >= m_dwNumber )
 			{
@@ -2038,7 +2038,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 			pTexture->m_pTexture = m_pTexture;
 		}
 		else
-		if( scanner.Token == "pos" ) // 좌표
+		if( scanner.Token == "pos" ) // Coordinates
 		{	
 			if( dwCount >= m_dwNumber )
 			{
@@ -2098,7 +2098,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 			pTexture->m_pTexture = m_pTexture;
 		}
 		else
-		if(scanner.Token == "datauv") // uv 상태로 입력 
+		if(scanner.Token == "datauv") // Input in uv form 
 		{	
 			if( dwCount >= m_dwNumber )
 			{   
@@ -2192,7 +2192,7 @@ void CDamageNum::Process()
 		m_nState ++;
 		}
 		break;
-	case 1:	// 올라가는중.
+	case 1:	// Rising.
 //		m_fDy -= 2.0f;
 		if( m_nCnt >= 8 )
 		{
@@ -2201,7 +2201,7 @@ void CDamageNum::Process()
 			m_fDy = 0;
 		}
 		break;
-	case 2:	// 진동
+	case 2:	// Vibration
 		if( g_nRenderCnt & 1 )
 			m_fDy = -3.0f;
 		else
@@ -2214,7 +2214,7 @@ void CDamageNum::Process()
 			m_nCnt = 0;
 		}
 		break;
-	case 3: // 대기
+	case 3: // Wait
 		if( m_nCnt >= 15 )
 		{
 			m_nCnt = 0;
@@ -2222,7 +2222,7 @@ void CDamageNum::Process()
 			m_nState ++;
 		}
 		break;
-	case 4: // 사라지기
+	case 4: // Disappearing
 		break;
 
 		
@@ -2242,13 +2242,13 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 	
 	FLOAT fX,fY;
 	D3DXVECTOR3 vTemp;
-	// 3d 좌표를 화면상의 좌표로 변환한다
+	// Convert 3d coordinates to screen coordinates
 	D3DXVec3TransformCoord( &vTemp, &m_vPos, &g_DamageNumMng.m_matView );
 	if( vTemp.z < 0 )	return;
 	g_DamageNumMng.m_viewport.X = 0;
 	g_DamageNumMng.m_viewport.Y = 0;
 	D3DXVec3Project( &vTemp, &(m_vPos + D3DXVECTOR3(0, 1.0f, 0)), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
-	// 현재 애니메이션 진행 상황에 맞추어 위치, 크기, opacity 등을 설정한다.
+	// Set position, size, opacity, etc. according to the current animation progress.
 	fX = vTemp.x;
 //	if( m_nFrame == 1 )
 //		m_fY = vTemp.y;
@@ -2274,9 +2274,9 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 	fScaleX /= 4;
 	fScaleY /= 4;
 
-	// 속성값에 따라 출력하는 내용을 바꾼다.
-	if( m_nAttribute < 4 ) { // 숫자인 경우
-		// 한자리씩 차례대로 출력한다
+	// Change the output according to the attribute value.
+	if( m_nAttribute < 4 ) { // If it is a number
+		// Output one digit at a time in order
 		char strTemp[64];
 		FLSPrintf( strTemp, _countof( strTemp ), "%d", m_nNumber );
 		int nLength = strlen(strTemp);
@@ -2284,7 +2284,7 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 		for( int i = 0; i < nLength; i++ )
 		{
 			DWORD nIndex = strTemp[i] - '0' + m_nAttribute * 14;
-			if( (int)nIndex >= 0 )	// 에러방지.
+			if( (int)nIndex >= 0 )	// Error prevention.
 			{
 				textPackNum->Render( &g_Neuz.m_2DRender, CPoint( (int)( fX ), (int)( fY ) ), nIndex ,(DWORD)nAlpha,fScaleX,fScaleY);
 			} 
@@ -2297,25 +2297,25 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 		}
 	}
 	else 
-	if( m_nAttribute == 4 ) // miss인 경우
+	if( m_nAttribute == 4 ) // If miss
 	{
 		fX	= (FLOAT)( fX - (textPackNum->m_ap2DTexture[10].m_size.cx*0.5/2*fScaleX) );
 		textPackNum->Render( &g_Neuz.m_2DRender, CPoint( (int)( fX ), (int)( fY ) ), 10 ,nAlpha,fScaleX,fScaleY);
 	}
 	else 
-	if( m_nAttribute == 5 ) // good인 경우
+	if( m_nAttribute == 5 ) // If good
 	{
 		fX	= (FLOAT)( fX - (textPackNum->m_ap2DTexture[11].m_size.cx*0.5/2*fScaleX) );
 		textPackNum->Render( &g_Neuz.m_2DRender, CPoint( (int)( fX ), (int)( fY ) ), 11 ,nAlpha,fScaleX,fScaleY);
 	}
 	else 
-	if( m_nAttribute == 6 ) // nice인 경우
+	if( m_nAttribute == 6 ) // If nice
 	{
 		fX	= (FLOAT)( fX - (textPackNum->m_ap2DTexture[12].m_size.cx*0.5/2*fScaleX) );
 		textPackNum->Render( &g_Neuz.m_2DRender, CPoint( (int)( fX ), (int)( fY ) ), 12 ,nAlpha,fScaleX,fScaleY);
 	}
 	else 
-	if( m_nAttribute == 7 ) // yeah~인 경우
+	if( m_nAttribute == 7 ) // If yeah~
 	{
 		fX	= (FLOAT)( fX - (textPackNum->m_ap2DTexture[13].m_size.cx*0.5/2*fScaleX) );
 		textPackNum->Render( &g_Neuz.m_2DRender, CPoint( (int)( fX ), (int)( fY ) ), 13 ,nAlpha,fScaleX,fScaleY);

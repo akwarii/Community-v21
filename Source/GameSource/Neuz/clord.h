@@ -1,14 +1,14 @@
 #ifndef __CLORD_H__
 #define	__CLORD_H__
 
-//sun: 12, 군주
+//sun: 12, Lord
 
 #include "lord.h"
 
-// 아래의 클라이언트용 클래스들은
-// 기본 클래스들을 상속 받는 후 
-// 후크 함수(Do...로 시작하는)들을 재정의 하여
-// 화면 출력을 처리하게 한다
+// The client classes below
+// inherit from the base classes and then
+// override the hook functions (starting with Do...)
+// to handle screen output
 class CCLord
 	: public CLord
 {

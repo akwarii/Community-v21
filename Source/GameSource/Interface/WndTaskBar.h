@@ -34,7 +34,7 @@ public:
 
 	// Attributes
 	//BOOL IsButtonStyle( DWORD dwStyle ) { return ( m_dwButtonStyle & dwStyle ) ? TRUE : FALSE; }
-	void SetPushTime(int nTime); // 버튼을 누르고 nTime이후에 계속 OnCommand를 패어런트에게 보낸다.
+	void SetPushTime(int nTime); // After the button is pressed and nTime has elapsed, OnCommand is continuously sent to the parent.
 	UINT GetState() const; // Retrieves the check state, highlight state, and focus state of a button control.
 	void SetState(BOOL bHighlight); // Sets the highlighting state of a button control
 	int  GetCheck() const; // Retrieves the check state of a button control.
@@ -73,8 +73,8 @@ public:
 };
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 작업 윈도 
-// 메뉴 버튼, 명령 아이콘, 단축 아이콘, 활성화 기능 등등
+// Work window
+// Menu buttons, command icons, shortcut icons, activation features, etc.
 //
 class CWndTaskBar : public CWndNeuz
 {
@@ -106,13 +106,13 @@ public:
 	int            m_nCurQueueNum;
 	int            m_nCurQueue;
 	CTimer         m_timer;
-	int			   m_nExecute;		// 0: 실행중이지 않음 1:실행대기중(스킬쓰러 달려가는중) 2:실행중.
-	OBJID		   m_idTarget;		// 스킬사용대상.
-	int            m_nSlotIndex;	// m_aSlotItem 2차원배열 첨자
-	int		       m_nActionPoint;		// 액션 포인트 - 시리얼라이즈 대상.
+	int			   m_nExecute;		// 0: not running 1: waiting to run (running to use the skill) 2: running.
+	OBJID		   m_idTarget;		// Skill use target.
+	int            m_nSlotIndex;	// m_aSlotItem 2D array subscript
+	int		       m_nActionPoint;		// Action points - serialization target.
 	BOOL		   m_bLockActionSlot;
 
-	void RenderLordCollTime( CPoint pt, DWORD dwSkillId, C2DRender* p2DRender );		//sun: 12, 군주
+	void RenderLordCollTime( CPoint pt, DWORD dwSkillId, C2DRender* p2DRender );		//sun: 12, Lord
 
 	void RenderCollTime( CPoint pt, DWORD dwSkillId, C2DRender* p2DRender );
 	void UpdateItem();
@@ -172,7 +172,7 @@ protected:
 	
 };
 //////////////////////////////////////////////////////////////////////////////////////
-// 태스크바의 매뉴 
+// Task bar menu
 //
 class CWndTaskMenu : public CWndMenu //Neuz
 {
@@ -207,8 +207,8 @@ private:
 
 enum HUD_NUM
 {
-	HUD_ITEMSLOT_MAX = MAX_SLOT_ITEM,			//큇슬롯 총갯수
-	HUD_ACTIONSLOT_MAX = MAX_SLOT_QUEUE,		//액션슬롯 총갯수
+	HUD_ITEMSLOT_MAX = MAX_SLOT_ITEM,			//Total number of quick slots
+	HUD_ACTIONSLOT_MAX = MAX_SLOT_QUEUE,		//Total number of action slots
 };
 
 
@@ -273,8 +273,8 @@ public:
 	
 protected:
 	void End( );
-	void ReadyToUse( );			// 사용가능한 상태로!
-	BOOL MakeCircleSlot( );		//스킬 아이콘과 원형 알파맵과 합성
+	void ReadyToUse( );			// Make it usable!
+	BOOL MakeCircleSlot( );		//Combine the skill icon with the circular alpha map
 	void LoadTexture( );
 	void DrawRotate( C2DRender* p2DRender );
 	void UpdateSlot( );
@@ -282,16 +282,16 @@ protected:
 protected:
 	CWndTaskBar_HUD* m_pWndMaster;
 	MODE m_eMode;
-	CPoint m_kSlotPoint[ 6 ];	//아이콘 시작지점
-	int m_nDegree;				//현재 Degree
-	int m_nTargetDegree;		//목표 Degree
-	int m_nOnSlot;				//마우스 온된 슬롯번호
+	CPoint m_kSlotPoint[ 6 ];	//Icon start point
+	int m_nDegree;				//Current Degree
+	int m_nTargetDegree;		//Target Degree
+	int m_nOnSlot;				//Slot number the mouse is over
 	float m_fCoolTime;
 	int m_nCurrIndex;			
 
-	BOOL m_bRunning;			// 자체 발동효과중 
-	BOOL m_bReadyToActive;		//발동중에 패킷이 올경우 준비해놓고 바로쓸수있게..
-	int m_nCooldowning;			// 현재 쿨탐중인 갯수를 유지해놓고 변경이 생기면 Update
+	BOOL m_bRunning;			// Own activation effect in progress
+	BOOL m_bReadyToActive;		//If a packet arrives during activation, prepare it so it can be used right away..
+	int m_nCooldowning;			// Keep the current number of skills on cooltime and Update when it changes
 
 	//for effects
 	CSize m_kSizeCircle;
@@ -302,33 +302,33 @@ protected:
 	CTexture m_kTexDecoration1;
 	CTexture m_kTexSlotEff1;
 	
-	//장착 및 해제 이펙트
+	//Equip and unequip effect
 	CTexture m_kTexSlotEff2;
 	int m_nEff2;
 	int m_nEff2_Slot;
 	
-	//발동 이펙트
+	//Activation effect
 	int m_nEff3;
 	CTexture m_kTexSlotEff3; 
 	CTexture m_kTexSlotEff4;
-	BOOL m_bReadyFireEffect;			//발동시 하나의 스킬이발동되는 시점 이펙트
+	BOOL m_bReadyFireEffect;			//Effect at the point when a single skill is activated during activation
 	BOOL m_bUpdateSlot;
 
 	int m_nEff5;
 	CTexture m_kTexSlotEff5;
 
-	//재활성 이펙트
+	//Reactivation effect
 	int m_nEff6;
 	int m_nEff7;
-	BOOL m_bRadySlotEffect;		//쿨타임 완료후 재활성 이펙트
+	BOOL m_bRadySlotEffect;		//Reactivation effect after cooltime completes
 	
-	CTexture m_kTexRTarget_Skill;				//스킬 아이콘 6종		
-	CTexture m_kTexRTarget_Final;				//최종 슬롯그림과 마지막결과물 합성
+	CTexture m_kTexRTarget_Skill;				//6 kinds of skill icons		
+	CTexture m_kTexRTarget_Final;				//Combine the final slot picture with the last result
 
 	BOOL m_bInitialized;	// for device reset
 };
 
-// CWndTaskBar_HUD 확장 ( 왼쪽 )
+// CWndTaskBar_HUD expansion ( left )
 class CWndTaskBar_HUD_EX1 : public CWndNeuz		
 {
 public:
@@ -367,7 +367,7 @@ protected:
 	int	 GetSlotIndexByPoint( const CPoint& kPoint );		//no slot is -1
 	LPSHORTCUT	Select( CPoint point );
 	void UpdateWndOrder( );
-	void PullMinMax( );		//뺄수 있는 가장 큰 크기로 뺀다.
+	void PullMinMax( );		//Remove with the largest size that can be removed.
 
 protected:
 	CWndTaskBar_HUD* m_pWndMaster;
@@ -378,11 +378,11 @@ protected:
 	BOOL m_bPullMinMax;		//-_-for click
 	
 	CTexture m_kTexSlot;
-	int m_nMaxViewSlot;			//현재 보여지는 최대 슬롯인덱스
+	int m_nMaxViewSlot;			//Maximum slot index currently shown
 	LPSHORTCUT     m_paSlotItem;
 };
 
-//CWndTaskBar_HUD 확장2
+//CWndTaskBar_HUD expansion 2
 class CWndTaskBar_HUD_EX2 : public CWndNeuz
 {
 public:
@@ -425,7 +425,7 @@ protected:
 	CString m_strPrefix;
 };
 
-//CWndTaskBar_HUD 확장3 오른쪽위
+//CWndTaskBar_HUD expansion 3 upper right
 class CWndTaskBar_HUD_EX3 : public CWndNeuz
 {
 public:
@@ -517,12 +517,12 @@ public:
 	virtual void AllVisible( BOOL bVisible );
 
 	BOOL SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWORD dwType, DWORD dwId, CTexture* pTexture = NULL );
-	void ExtendPage( const int nAdded );	//페이지 확장하라 혹은 줄여라
+	void ExtendPage( const int nAdded );	//Expand or shrink the page
 
 	void SetPage( const int nPage );
 	int GetPage( ) { return m_nSlotIndex; }
 
-	//자식들의 페이지까지 자동설정
+	//Automatically sets the pages of the children too
 	virtual void SetItemSlot( int nSlot );
 	virtual void TurnPage( BOOL bRight = TRUE );
 	

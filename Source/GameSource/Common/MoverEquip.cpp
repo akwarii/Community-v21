@@ -23,7 +23,7 @@
 	extern	CWorldMng			g_WorldMng;
 #endif	// __WORLDSERVER
 
-#include "accessory.h"		//sun: 11, 채집 시스템
+#include "accessory.h"		//sun: 11, gathering system
 
 extern	CPartyMng		g_PartyMng;
 extern	CGuildMng		g_GuildMng;
@@ -129,7 +129,7 @@ int GetWeakDST( BYTE type )
 	return DST_RESIST_FIRE;
 }
 
-// 머리카락 모양과 색 바꾸기  
+// Change hair style and color
 void CMover::SetHair( int nHair )
 {
 	if( nHair >= 0 && nHair < MAX_HAIR )
@@ -212,7 +212,7 @@ void CMover::SetHairColor( DWORD dwHairColor )
 	m_dwHairColor = D3DCOLOR_COLORVALUE( m_fHairColorR, m_fHairColorG, m_fHairColorB, 1.0f );
 }
 
-// 표정 바꾸기 
+// Change facial expression
 void CMover::SetHead( int nHead )
 {
 	if( nHead < MAX_HEAD )
@@ -237,8 +237,8 @@ void CMover::SetSkinSet( int nSkinSet )
 }
 
 
-// 이 함수는 전체 의상을 새로 완성하도록 한다.
-// 보통 이 함수는 처음에 캐릭터를 생성할 때 한번 호출한다.
+// This function completes the entire outfit anew.
+// Normally this function is called once when creating the character.
 void CMover::UpdateParts( BOOL bFakeParts )
 {
 	UpdateParts( GetSex(), m_dwSkinSet, m_dwFace, m_dwHairMesh, m_dwHeadMesh, 
@@ -275,7 +275,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		FLERROR_LOG( PROGRAM_NAME, _T( "pModel is NULL" ) );
 		return;
 	}
-	// 기본 부위(속살, 헤어, 등등)을 세팅한다.
+	// Set the base parts (skin, hair, etc).
 	//LPSKINSET lpSkinset = prj.m_PartsMng.GetSkinSet( nSex, nSkinSet );
 	//LPCTSTR lpHair = prj.m_PartsMng.GetHairMeshName( nSex, nHairMesh );
 	TCHAR lpszTemp[ 64 ] = { 0, };
@@ -288,7 +288,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		FLSPrintf( lpszTemp, _countof( lpszTemp ), PARTSMESH_HEAD( nSex ), nHeadMesh + 1 );
 		pModel->LoadElement( lpszTemp, PARTS_HEAD );
 	}
-	// 먼저 익스크루시브 오브젝트를 TakeOff한다.
+	// First TakeOff the exclusive objects.
 	BOOL abExclusiveParts[ MAX_HUMAN_PARTS ];
 	ZeroMemory( abExclusiveParts, sizeof( abExclusiveParts ) );
 #ifdef __CLIENT
@@ -302,7 +302,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 //		DWORD dwParts = -1;
 //		FLItemElem* pItemElem = NULL;
 		PT_ITEM_SPEC pItemProp = NULL;
-		// 프로퍼티 꺼냄
+		// Fetch the property
 		pItemProp = GetInventoryProp( pEquipInfo, pInventory, i );
 		if( pItemProp )
 		{
@@ -323,15 +323,15 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		{
 			
 #ifdef __CLIENT
-		// 익스클루시브가 있을때
+		// When there is an exclusive
 		if( i == PARTS_CLOTH && pMover)
 			pMover->m_bExclusiveLowBody = true;
 #endif
-			pModel->TakeOffParts( pItemProp->dwExclusive );	// 익스클루시브를 제거
-			abExclusiveParts[ pItemProp->dwExclusive ] = TRUE;		// 익스클루시브 된넘을 기억.
+			pModel->TakeOffParts( pItemProp->dwExclusive );	// Remove the exclusive
+			abExclusiveParts[ pItemProp->dwExclusive ] = TRUE;		// Remember the one that was made exclusive.
 		}
 	}
-	// 장착부위를 세팅한다.
+	// Set the equip parts.
 	for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 	{
 		if( i == PARTS_HAIR || i == PARTS_HEAD  )//|| i == PARTS_CAP || i == PARTS_HAND || i == PARTS_FOOT )
@@ -345,7 +345,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 			{
 				if( ( pEquipInfo[i].byFlag & FLItemElem::expired ) != FLItemElem::expired )
 				{
-					//외형변경 처리
+					//Appearance change handling
 					DWORD dwIndex = pEquipInfo[i].dwItemID;
 				
 					if( 0 != pEquipInfo[i].dwLooksChangeItemID )
@@ -362,7 +362,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 			{
 				if( !pItemElem->IsFlag( FLItemElem::expired ) )
 				{
-					//외형변경 처리
+					//Appearance change handling
 					if( pItemElem->GetLooksChangeItemID( ) != 0 )
 						pItemProp	= g_xSpecManager->GetSpecItem( pItemElem->GetLooksChangeItemID( ) );
 					else
@@ -372,7 +372,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		}
 		TCHAR szPartsName[ 32 ];
 
-		// 각 파츠의 o3d를 로딩.
+		// Load the o3d of each part.
 		if( pItemProp )
 		{
 			if( pItemProp->bPartsFile == TRUE )
@@ -382,8 +382,8 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 			//prj.m_modelMng.MakePartsName( szPartsName, _T( "item" ), pItemProp->dwID );
 			if( bIfParts || ( i == PARTS_RWEAPON || i == PARTS_LWEAPON || i == PARTS_SHIELD ) )
 			{
-				// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
-				//if ( pItemProp->dwItemKind3 != IK3_WING )			// 비행체 말고 다른 파트에 날개가 있으면 출력안시킴	05
+				// Code that tried to attach wings to the cloak		2016.07.11
+				//if ( pItemProp->dwItemKind3 != IK3_WING )			// If wings are on a part other than the flying object, do not display them	05
 					pModel->LoadElement( szPartsName, i /*pItemProp->dwParts*/ );
 			}
 		}
@@ -394,7 +394,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 			switch( i )
 			{
 			case PARTS_RWEAPON: 
-				// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 				{
 					switch( pItemProp->dwItemKind3 )
@@ -438,7 +438,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 					pModel->TakeOffParts( i );
 				break;
 			case PARTS_LWEAPON: 
-				// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 				{
 					((CModelObject*)pModel)->SetParent( PARTS_LWEAPON, ((CModelObject*)pModel)->GetLHandIdx() );
@@ -447,7 +447,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 					pModel->TakeOffParts( i );
 				break;
 			case PARTS_SHIELD: 
-				// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 					((CModelObject*)pModel)->SetParent( PARTS_SHIELD, ((CModelObject*)pModel)->GetLArmIdx() );
 				else 
@@ -490,8 +490,8 @@ void CMover::SetDefaultLowerBody(CModelObject* pModel)
 	if( pModel != NULL )
 		pModel->LoadElement( PARTSMESH_LOWER( m_bySex ), PARTS_LOWER_BODY );
 }
-// 장비를 장착한다. 여기서 의상 교체 작업을 해준다.
-// nOption은 Fake아이템 장착때만 쓰인다. - xuzhu -
+// Equip equipment. The outfit change work is done here.
+// nOption is only used when equipping Fake items. - xuzhu -
 BOOL CMover::DoEquip( int nSex, int nSkinSet, 
 					  FLItemElem* pItemElem, int nPart, const EQUIP_INFO & rEquipInfo, CItemContainer< FLItemElem  >* pInventory, 
 					  PEQUIP_INFO pEquipInfo, CModelObject* pModel, BOOL bEquip, CMover *pMover ) 
@@ -506,7 +506,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 	if( dwParts == NULL_ID )
 		return FALSE;
 
-	// 반지/귀걸이 벗을때 처리.
+	// Handling when taking off rings/earrings.
 	if( !bEquip )
 	{
 		if( dwParts == PARTS_RING1 || dwParts == PARTS_EARRING1 )
@@ -521,31 +521,31 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			}
 		}
 	}
-	// 쌍칼(이도류) 처리.
-	if( pItemProp && pItemProp->dwHanded == HD_ONE && pItemProp->dwParts == PARTS_RWEAPON )	// 원핸드 무기를 차려고 하는가?
+	// Dual wield (two swords) handling.
+	if( pItemProp && pItemProp->dwHanded == HD_ONE && pItemProp->dwParts == PARTS_RWEAPON )	// Is it trying to equip a one-hand weapon?
 	{
 		if( bEquip )
 		{
-			// 디폴트는 장착위치 오른손
-			// 왼손에 무기가 가야하는 상황을 검사
+			// Default is the right hand equip position
+			// Check for the situation where the weapon must go to the left hand
 			PT_ITEM_SPEC pProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_RWEAPON );
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th succession system  Neuz, World, Trans
 
 			if( pMover->GetJob() == JOB_BLADE || pMover->GetJob() == JOB_BLADE_MASTER ||
-				pMover->GetJob() == JOB_BLADE_HERO || pMover->GetJob() == JOB_STORMBLADE_HERO )	// 쌍칼속성
+				pMover->GetJob() == JOB_BLADE_HERO || pMover->GetJob() == JOB_STORMBLADE_HERO )	// Dual wield attribute
 			{
 				if( pItemProp->dwID != ITEM_INDEX( 6323, II_WEA_KNU_ISHOFIST ) )
 				{
-					if( pProp && pProp->dwHanded == HD_ONE )	// 오른손에 무기가 있냐? 그 무기가 원핸드냐
+					if( pProp && pProp->dwHanded == HD_ONE )	// Is there a weapon in the right hand? Is that weapon one-hand?
 					{
-						if( pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_SHIELD ) == NULL )	//왼손에 방패없냐?
-							dwParts = PARTS_LWEAPON;		// 장착위치를 왼손으로 바꿈
+						if( pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_SHIELD ) == NULL )	//No shield in the left hand?
+							dwParts = PARTS_LWEAPON;		// Change the equip position to the left hand
 					} 
 				}
 			}
 
-			if( pProp && pProp->dwItemKind3 == IK3_YOYO )		// 오른손에 무기가 요요였으면
-				pModel->TakeOffParts( PARTS_LWEAPON );			// 왼손에 요요모델도 삭제함. 오른손모델은 밑에서 자동으로 
+			if( pProp && pProp->dwItemKind3 == IK3_YOYO )		// If the right hand weapon was a yo-yo
+				pModel->TakeOffParts( PARTS_LWEAPON );			// Also delete the yo-yo model in the left hand. The right hand model is handled automatically below
 			
 		} 
 		else
@@ -563,33 +563,33 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				}
 			}
 			//////////////////////////////////////////////////////////////////////////
-			// 해제시도.
-//			if( nPart >= 0  )		// 파츠를 직접 지정했을때만
-//				dwParts = nPart;	// 해제하라고 한 부위를 해제시킨다.
+			// Try to unequip.
+//			if( nPart >= 0  )		// Only when parts are specified directly
+//				dwParts = nPart;	// Unequip the part that was told to be unequipped..
 		}
-	} // 쌍칼 처리.
+	} // Dual wield handling.
 	
-#ifndef __WORLDSERVER	// <<<< 월드에서 처리안하면 메모리 리크 나지 않나? -xuzhu-
+#ifndef __WORLDSERVER	// <<<< Wouldn't there be a memory leak if the world doesn't handle it? -xuzhu-
 	((CModelObject*)pModel)->TakeOffParts( dwParts );	
 #endif
 
-	if( pItemProp && pItemProp->dwItemKind3 == IK3_YOYO )	// 벗으려던 무기가 요요였으면
-		pModel->TakeOffParts( PARTS_LWEAPON );		// 왼손에 있던 요요모델도 없애준다.
+	if( pItemProp && pItemProp->dwItemKind3 == IK3_YOYO )	// If the weapon being taken off was a yo-yo
+		pModel->TakeOffParts( PARTS_LWEAPON );		// Also remove the yo-yo model that was in the left hand.
 
-	if( bEquip )	// 장착하려 할때만...
+	if( bEquip )	// Only when trying to equip...
 	{
 		PT_ITEM_SPEC pHandItemProp	= NULL;
 		PT_ITEM_SPEC pLHandItemProp = NULL;
 
-		// 들고있는 무기 프로퍼티 꺼냄.
-		pHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_RWEAPON );		// 오른손 무기 프로퍼티.
-		pLHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_LWEAPON );		// 왼손 무기 프로퍼티.
+		// Fetch the held weapon property.
+		pHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_RWEAPON );		// Right hand weapon property.
+		pLHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_LWEAPON );		// Left hand weapon property.
 		
-		// 조건검사.
+		// Condition check.
 		if( pItemProp->dwItemKind3 == IK3_SHIELD || pItemProp->dwItemKind3 == IK3_ZEMBARUNA
-			|| pItemProp->dwItemKind3 == IK3_MAGICBARUNA || pItemProp->dwItemKind3 == IK3_SHILDBARUNA )	// 방패류를 착용하려 했을때
+			|| pItemProp->dwItemKind3 == IK3_MAGICBARUNA || pItemProp->dwItemKind3 == IK3_SHILDBARUNA )	// When trying to wear a shield type
 		{
-			if( pHandItemProp && pHandItemProp->dwHanded == HD_TWO )		// 손에 쥐고 있는게 투핸드면.
+			if( pHandItemProp && pHandItemProp->dwHanded == HD_TWO )		// If what is held in hand is two-handed.
 			{
 				if( pInventory )
 				{
@@ -597,7 +597,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					if( pInventory->UnEquip( PARTS_RWEAPON ) == FALSE )	
 						return FALSE;
 #ifdef __WORLDSERVER
-					// 투핸드 무기벗김
+					// Take off the two-hand weapon
 					if( pItemElemOld )
 					{
 						PT_ITEM_SPEC pOldItemProp = pItemElemOld->GetProp();
@@ -607,7 +607,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 
 						g_xWSUserManager->AddDoEquip( pMover, -1, pItemElemOld, FALSE );
 					}
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 					prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElemOld, FALSE, PARTS_RWEAPON );
 
 #endif // worldserver
@@ -619,11 +619,11 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 						pEquipInfo[PARTS_RWEAPON].dwItemID	= 0;
 				}
 				pModel->TakeOffParts( PARTS_RWEAPON );
-				if( pHandItemProp->dwItemKind3 == IK3_YOYO )	// 들고 있던 무기가 요요였으면
-					pModel->TakeOffParts( PARTS_LWEAPON );		// 왼손에 있던 요요모델도 없애준다.
+				if( pHandItemProp->dwItemKind3 == IK3_YOYO )	// If the weapon that was held was a yo-yo
+					pModel->TakeOffParts( PARTS_LWEAPON );		// Also remove the yo-yo model that was in the left hand.
 			}
 			else
-			if( pLHandItemProp && pLHandItemProp->dwParts == PARTS_RWEAPON )	// 왼손에 무기가 쥐어져있으면. 왼손에 드는 무기도 PARTS이름은 모두 RWEAPON이다.
+			if( pLHandItemProp && pLHandItemProp->dwParts == PARTS_RWEAPON )	// If a weapon is in the left hand. A weapon held in the left hand also has the PARTS name RWEAPON.
 			{
 				if( pInventory )
 				{
@@ -631,7 +631,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					if( pInventory->UnEquip( PARTS_LWEAPON ) == FALSE )	
 						return FALSE;
 #ifdef __WORLDSERVER
-					// 왼손 무기벗김
+					// Take off the left hand weapon
 					if( pItemElemOld )
 					{
 						PT_ITEM_SPEC pOldItemProp = pItemElemOld->GetProp();
@@ -653,19 +653,19 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				pModel->TakeOffParts( PARTS_LWEAPON );
 			}
 		} // IK3_SHIELD
-		if( pItemProp->dwHanded == HD_TWO )		// 장착하려는 무기가 투핸드 였을때
+		if( pItemProp->dwHanded == HD_TWO )		// When the weapon being equipped was two-handed
 		{
-			if( pHandItemProp && pHandItemProp->dwItemKind3 == IK3_YOYO )	// 들고 있던 무기가 요요였으면
-				pModel->TakeOffParts( PARTS_LWEAPON );		// 왼손에 있던 요요모델도 없애준다.
+			if( pHandItemProp && pHandItemProp->dwItemKind3 == IK3_YOYO )	// If the weapon that was held was a yo-yo
+				pModel->TakeOffParts( PARTS_LWEAPON );		// Also remove the yo-yo model that was in the left hand.
 			if( pInventory == NULL )
 			{
-				if( pEquipInfo[PARTS_SHIELD].dwItemID != 0 )		// 방패가 있었는가 검사해서 있으면 벗김.
+				if( pEquipInfo[PARTS_SHIELD].dwItemID != 0 )		// Check whether there was a shield and take it off if so.
 				{
 					pModel->TakeOffParts( PARTS_SHIELD );
 					if( pEquipInfo )
 						pEquipInfo[PARTS_SHIELD].dwItemID	= 0;
 				}
-				if( pEquipInfo[PARTS_RWEAPON].dwItemID != 0 )		// 무기가 있었는가 검사해서 벗김.
+				if( pEquipInfo[PARTS_RWEAPON].dwItemID != 0 )		// Check whether there was a weapon and take it off.
 				{
 					pModel->TakeOffParts( PARTS_RWEAPON );
 					if( pEquipInfo )
@@ -677,10 +677,10 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				FLItemElem *pItemElemOld = pInventory->GetEquip( PARTS_SHIELD );
 				if( pItemElemOld )
 				{
-					if( pInventory->UnEquip( PARTS_SHIELD ) == FALSE )	// 방패 벗김
-						return FALSE;	// 인벤이 꽉차면 걍 취소
+					if( pInventory->UnEquip( PARTS_SHIELD ) == FALSE )	// Take off the shield
+						return FALSE;	// If inventory is full, just cancel
 #ifdef __WORLDSERVER
-					if( pItemElemOld )	// 기존장비가 있었다면
+					if( pItemElemOld )	// If there was existing equipment
 					{
 						PT_ITEM_SPEC pOldItemProp = pItemElemOld->GetProp();
 						pMover->ResetDestParamEquip( pOldItemProp, pItemElemOld );
@@ -698,10 +698,10 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				pItemElemOld = pInventory->GetEquip( PARTS_RWEAPON );
 				if( pInventory->GetEquip( PARTS_RWEAPON ) )
 				{
-					if( pInventory->UnEquip( PARTS_RWEAPON ) == FALSE )	// 무기벗김
-						return FALSE;	// 인벤이 꽉차면 걍 취소
+					if( pInventory->UnEquip( PARTS_RWEAPON ) == FALSE )	// Take off the weapon
+						return FALSE;	// If inventory is full, just cancel
 #ifdef __WORLDSERVER
-					if( pItemElemOld )	// 기존장비가 있었다면
+					if( pItemElemOld )	// If there was existing equipment
 					{
 						PT_ITEM_SPEC pOldItemProp = pItemElemOld->GetProp();
 						pMover->ResetDestParamEquip( pOldItemProp, pItemElemOld );
@@ -710,7 +710,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 
 						g_xWSUserManager->AddDoEquip( pMover, -1, pItemElemOld, FALSE );
 					}
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 					prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElemOld, FALSE, PARTS_RWEAPON );
 
 #endif // __WORLDSERVER
@@ -726,20 +726,20 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 	{
 		if( pInventory == NULL )
 		{
-			// 익스크루시브 아이템 제거 
+			// Remove exclusive item
 			if( pItemProp->dwExclusive != NULL_ID )
 			{
 				pModel->TakeOffParts( pItemProp->dwExclusive );
 				if( pEquipInfo )
 					pEquipInfo[pItemProp->dwExclusive].dwItemID		= 0;
 			}
-			// 페이크 장착 
+			// Fake equip
 			if( pEquipInfo )
 				memcpy( &pEquipInfo[dwParts], &rEquipInfo, sizeof(EQUIP_INFO) );
 		}
 		else
 		{
-			// 익스크루시브 아이템 제거 
+			// Remove exclusive item
 			if( pItemProp->dwExclusive != NULL_ID )
 			{
 				FLItemElem* pExclusive	= pInventory->GetEquip( pItemProp->dwExclusive );
@@ -761,7 +761,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 
 			}
 
-			// 기존 장비 제거 
+			// Remove existing equipment
 			if( dwParts == PARTS_RING1 || dwParts == PARTS_EARRING1 )
 			{
 				DWORD dwElem1 = NULL_ID, dwElem2 = NULL_ID;
@@ -783,31 +783,31 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 
 				g_xApplyItemEffect->RemoveEquipActiveSkill( pMover, pItemElemOld );
 
-				if( pItemElemOld->m_nResistSMItemId != 0 )	// 유료화 아이템이 셑팅되어 있다면
+				if( pItemElemOld->m_nResistSMItemId != 0 )	// If a paid item is set
 					((FLWSUser* )pMover)->DoSMItemUnEquip( pItemElemOld, dwParts );
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 				prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElemOld, FALSE, dwParts );
 
 #endif // worldserver
 				
 			}
 			
-			// 새 장비 장착 
+			// Equip new equipment
 			if( TRUE == pInventory->DoEquip( dwIndex, /*MAX_INVENTORY +*/ dwParts ) )
 			{
 				if( pEquipInfo )
 				{
-//					pEquipInfo[dwParts].dwId	= pItemElem->m_dwObjId;		// TODO : 의도가 뭔지 알수가 없다.
+//					pEquipInfo[dwParts].dwId	= pItemElem->m_dwObjId;		// TODO : I cannot tell what the intent is..
 					pEquipInfo[dwParts].dwItemID	= pItemElem->m_dwItemId;
 					pEquipInfo[dwParts].nOption		= pItemElem->GetAttrOption();
 				}
 
 #ifdef __WORLDSERVER
-				if( pItemElem && pItemElem->m_nResistSMItemId != 0 ) // 유료화 아이템이 셑팅되어 있다면
+				if( pItemElem && pItemElem->m_nResistSMItemId != 0 ) // If a paid item is set
 				{
 					((FLWSUser* )pMover)->DoSMItemEquip( pItemElem, dwParts );
 				}
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 				prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElem, TRUE, dwParts );
 
 #endif // __WORLDSERVER
@@ -829,7 +829,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 		switch( dwParts )
 		{
 		case PARTS_RWEAPON: 
-			// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
 				((CModelObject*)pModel)->LoadElement( szPartsName, dwParts );
@@ -869,7 +869,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			}
 			break;
 		case PARTS_LWEAPON: 
-			// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
 				((CModelObject*)pModel)->LoadElement( szPartsName, dwParts );
@@ -877,7 +877,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			}
 			break;
 		case PARTS_SHIELD: 
-			// 변신 캐릭터는 장착 무기를 볼 수 없게 하자(파츠 장착만 못함. 수치 계산은 적용됨)
+			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
 				((CModelObject*)pModel)->LoadElement( szPartsName, dwParts );
@@ -905,8 +905,8 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 		default:
 			if( bIfParts )
 			{
-				// 날개를 망토에 부착할려고 시도한 코드		2016.07.11
-				//if ( pItemProp->dwItemKind3 != IK3_WING )				// 비행체 말고 다른 파트에 날개가 있으면 출력안시킴	05
+				// Code that tried to attach wings to the cloak		2016.07.11
+				//if ( pItemProp->dwItemKind3 != IK3_WING )				// If wings are on a part other than the flying object, do not display them	05
 					((CModelObject*)pModel)->LoadElement( szPartsName, dwParts );
 			}
 			break;
@@ -920,9 +920,9 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 #endif //__CLIENT
 		
 #endif // not WorldServer
-	} // 장착.
+	} // Equip.
 	else
-	// 탈착.
+	// Unequip.
 	{
 		if( bIfParts )
 		{
@@ -979,9 +979,9 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 #ifdef __WORLDSERVER
 			g_xApplyItemEffect->RemoveEquipActiveSkill( pMover, pItemElem );
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 			prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElem, FALSE, dwParts );
-			if( pItemElem && pItemElem->m_nResistSMItemId != 0 )	// 유료화 아이템이 셑팅되어 있다면
+			if( pItemElem && pItemElem->m_nResistSMItemId != 0 )	// If a paid item is set
 			{
 				((FLWSUser* )pMover)->DoSMItemUnEquip( pItemElem, dwParts );
 			}
@@ -1027,21 +1027,21 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			pMover->SetMotion( MTI_STAND, ANILOOP_1PLAY , MOP_FIXED );
 #endif //__CLIENT
 
-	} // 탈착
+	} // Unequip
 
 
-	// 벗길때
+	// When taking off
 	if( bEquip == FALSE )
 	{
-		// 위에서 오른손 무기를 해제 했었다. 
+		// The right hand weapon was released above.
 		if( nPart == PARTS_RWEAPON )
 		{
 			if( pInventory )
 			{
 				FLItemElem* pItemLeft = pInventory->GetEquip( PARTS_LWEAPON );
-				if( pItemLeft )	// 왼손에 무기가 남아있다.
+				if( pItemLeft )	// A weapon remains in the left hand.
 				{
-					//오른손으로 옮겨줌.
+					//Move it to the right hand.
 					#ifdef __WORLDSERVER
 					if( pMover->IsSMMode( SM_RESIST_ATTACK_LEFT ) )
 					{
@@ -1056,7 +1056,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					
 					pInventory->Swap( PARTS_LWEAPON, PARTS_RWEAPON );	
 #ifdef __WORLDSERVER			
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 					prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemLeft, TRUE, PARTS_RWEAPON );
 #endif // __WORLDSERVER
 
@@ -1124,17 +1124,17 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 	return TRUE;
 }
 
-// 장착 가능한가를 검사.
-//sun: 11, 각성, 축복
+// Check whether it can be equipped.
+//sun: 11, awakening, blessing
 BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 {
-//sun: 11, 각성, 축복
+//sun: 11, awakening, blessing
 	if( !pItem )
 		return FALSE;
 	PT_ITEM_SPEC pItemProp	= pItem->GetProp();
 //	OBJID dwObjid	= pItem->m_dwObjId;
 
-	// 빗자루류 검사.
+	// Broom type check.
 	if( pItemProp->dwParts == PARTS_RIDE )
 	{
 		int nLimitLv = pItemProp->dwFlightLimit;
@@ -1149,11 +1149,11 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 		{
 			int nAttr	= pWorld->GetHeightAttribute( GetPos().x, GetPos().z );
 			
-			if( GetFlightLv() < nLimitLv )		// 비행레벨이 안되면 못탄다.
+			if( GetFlightLv() < nLimitLv )		// Cannot ride if the flight level is not met.
 			{
 #ifdef __WORLDSERVER
 				if( TRUE == IsPlayer() )
-					( (FLWSUser*)this )->AddDefinedText( TID_GAME_USEAIRCRAFT, "" );	// 잠시만 기다려주세요.
+					( (FLWSUser*)this )->AddDefinedText( TID_GAME_USEAIRCRAFT, "" );	// Please wait a moment.
 #else // __WORLDSERVER
 				g_WndMng.PutString( prj.GetText( TID_GAME_USEAIRCRAFT ), NULL, prj.GetTextColor( TID_GAME_USEAIRCRAFT ) );
 #endif // __WORLDSERVER
@@ -1163,7 +1163,7 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 			if( !pWorld->m_bFly )
 			{
 #ifdef __WORLDSERVER
-				( (FLWSUser*)this )->AddDefinedText( TID_ERROR_NOFLY, "" );	// 비행금지구역입니다.
+				( (FLWSUser*)this )->AddDefinedText( TID_ERROR_NOFLY, "" );	// This is a no-fly zone.
 #else // __WORLDSERVER
 				g_WndMng.PutString( prj.GetText( TID_ERROR_NOFLY ), NULL, prj.GetTextColor( TID_ERROR_NOFLY ) );
 #endif // __WORLDSERVER
@@ -1173,15 +1173,15 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 			if( HasBuffByIk3( IK3_TEXT_DISGUISE ) )
 			{
 #ifdef __WORLDSERVER
-				( (FLWSUser*)this )->AddDefinedText( TID_QUEST_DISQUISE_NOTFLY, "" );	// 변신중에는 비행을 할수 없습니다
+				( (FLWSUser*)this )->AddDefinedText( TID_QUEST_DISQUISE_NOTFLY, "" );	// You cannot fly while transformed
 #else // __WORLDSERVER
 				g_WndMng.PutString( prj.GetText( TID_QUEST_DISQUISE_NOTFLY ), NULL, prj.GetTextColor( TID_QUEST_DISQUISE_NOTFLY ) );
 #endif // __WORLDSERVER
 				return FALSE;
 			}
 			
-			// 장착 이전에 검사하여야 한다.
-			if( nAttr == HATTR_NOFLY )		// 비행금지구역에선 못탄다.
+			// Must be checked before equipping.
+			if( nAttr == HATTR_NOFLY )		// Cannot ride in a no-fly zone.
 				return FALSE;
 			
 		#ifdef __WORLDSERVER
@@ -1203,9 +1203,9 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 		}
 #endif // __WORLDSERVER
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 #ifdef __WORLDSERVER
-		if( HasActivatedEatPet() || HasActivatedSystemPet() )	// 펫이 소환된 상태라면 비행 불가
+		if( HasActivatedEatPet() || HasActivatedSystemPet() )	// Cannot fly if a pet is summoned
 		{
 			( (FLWSUser*)this )->AddDefinedText( TID_GAME_CANNOT_FLY_WITH_PET );
 			return FALSE;
@@ -1213,9 +1213,9 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 #endif	// __WORLDSERVER
 	}
 
-	// 무기류가 아닌것(방어구)는 성별을 확인한다.
+	// For non-weapons (armor), check gender.
 	{
-		// 성별 확인( 무기는 빠짐 )
+		// Gender check ( weapons excluded )
 		if( pItemProp->dwItemSex != NULL_ID && pItemProp->dwItemSex != GetSex() )
 		{
 #ifdef __WORLDSERVER
@@ -1223,10 +1223,10 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 				( (FLWSUser*)this )->AddDefinedText( TID_GAME_WRONGSEX, "\"%s\"", pItemProp->szName );
 #endif	// __WORLDSERVER
 			return FALSE;
-		} // 성별
-	}// 무기
+		} // Gender
+	}// Weapon
 	
-	// 방어구 입을때 직업확인.
+	// Check job when wearing armor.
 	if( pItemProp->dwItemKind1 != IK1_WEAPON )
 	{
 		if( pItemProp->dwItemJob != NULL_ID && FALSE == IsInteriorityJob( pItemProp->dwItemJob ) ) {
@@ -1239,7 +1239,7 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100820 기간제 아이템 설정..
+	// mirchang_100820 Set time-limited item..
 	if( pItem->IsFlag( FLItemElem::expired ) == TRUE )
 	{
 #ifdef __WORLDSERVER
@@ -1252,10 +1252,10 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 아이템 필요직업검사.
-	if( pItemProp->dwItemKind1 == IK1_WEAPON )		// 무기류를 장착하려할때
+	// Check the item's required job.
+	if( pItemProp->dwItemKind1 == IK1_WEAPON )		// When trying to equip a weapon type
 	{
-		if( pItemProp->dwItemJob != NULL_ID && FALSE == IsInteriorityJob( pItemProp->dwItemJob ) )	// 아이템에 필요직업이 지정되어 있고
+		if( pItemProp->dwItemJob != NULL_ID && FALSE == IsInteriorityJob( pItemProp->dwItemJob ) )	// If a required job is specified on the item and
 		{
 #ifdef __WORLDSERVER
 			if( TRUE == IsPlayer() )
@@ -1268,27 +1268,27 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 	if( !g_eLocal.GetState( EVE_SCHOOL ) && !bIgnoreLevel )
 	{
 
-		// 아이템 필요레벨 검사.
-		if( pItem->CanUseLevel( this ) == false )	// 레벨이 안되면 못참.
+		// Check the item's required level.
+		if( pItem->CanUseLevel( this ) == false )	// Cannot equip if level is not met.
 		{
 #ifdef __WORLDSERVER
 			if( TRUE == IsPlayer() )
 			{
-				//sun: 11, 각성, 축복
+				//sun: 11, awakening, blessing
 				( (FLWSUser*)this )->AddDefinedText( TID_GAME_REQLEVEL, "\"%d\"", pItem->GetMinLimitLevel() );
 			}
 #endif	// __WORLDSERVER
 			return FALSE;
 		}
-		// 보석류를 장착
+		// Equip jewelry type
 		if( pItemProp->dwItemKind2 == IK2_JEWELRY )
 		{
-			if( pItem->CanUseLevel( this ) == false )	// 레벨이 안되면 못참.
+			if( pItem->CanUseLevel( this ) == false )	// Cannot equip if level is not met.
 			{
 #ifdef __WORLDSERVER
 				if( TRUE == IsPlayer() )
 				{
-					//sun: 11, 각성, 축복
+					//sun: 11, awakening, blessing
 					( (FLWSUser*)this )->AddDefinedText( TID_GAME_REQLEVEL, "\"%d\"", pItem->GetMinLimitLevel() );
 				}
 #endif	// __WORLDSERVER
@@ -1300,14 +1300,14 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 
 	PT_ITEM_SPEC pHandItemProp	= NULL;
 	
-	// 들고있는 무기 프로퍼티 꺼냄.
+	// Fetch the held weapon property.
 	FLItemElem *pItemElem = m_Inventory.GetEquip( PARTS_RWEAPON );		
 	if( pItemElem )
 	{
 		pHandItemProp = pItemElem->GetProp();
 	}
 
-	// 화살을 착용하려 했을때 보우일때만 착용돼야 함
+	// When trying to wear arrows, they must be worn only with a bow
 	if( pItemProp->dwItemKind3 == IK3_ARROW && ( pHandItemProp == NULL || pHandItemProp->dwItemKind3 != IK3_BOW ) )
 		return FALSE;			
 
@@ -1321,18 +1321,18 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 
 //
 //
-// pItemElem이 벗는게 가능한가를 검사.
+// Check whether pItemElem can be taken off.
 BOOL CMover::IsUnEquipAble( PT_ITEM_SPEC pItemProp )
 {
 	if( pItemProp->dwParts == PARTS_RIDE )
 	{
-		if( m_pActMover->IsSit() )	// 빗자루는 앉은 상태에서는 탈착 금지
+		if( m_pActMover->IsSit() )	// Taking off a broom is forbidden while sitting
 			return FALSE;
 
-		if( GetWorld() )	// RedoEquip에서 불렀을때 NULL인경우 있음. NULL이면 걍 벗김
+		if( GetWorld() )	// May be NULL when called from RedoEquip. If NULL, just take it off
 		{
-			int nAttr = GetWorld()->GetHeightAttribute( GetPos().x, GetPos().z );		// 이동할 위치의 속성 읽음.
-			// 비행금지 or 걷기금지 or 이동금지 지역에서 는 못내림.
+			int nAttr = GetWorld()->GetHeightAttribute( GetPos().x, GetPos().z );		// Read the attribute of the destination position.
+			// Cannot dismount in a no-fly or no-walk or no-move area.
 			if( (nAttr == HATTR_NOFLY || nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE ) )		
 				return FALSE;
 		}
@@ -1346,12 +1346,12 @@ BOOL CMover::IsUnEquipAble( PT_ITEM_SPEC pItemProp )
 
 //
 //
-// 정상적인 아이템 장착, 탈착 
+// Normal item equip, unequip
 BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 {
 	PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 	
-	if( IsDie() )	// 죽은 상태에서는 장/탈착 금지
+	if( IsDie() )	// Equipping/unequipping is forbidden while dead
 	{
 		return FALSE;
 	}
@@ -1362,7 +1362,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 			return FALSE;
 		if( pItemProp->dwParts == PARTS_RIDE && pItemElem && pItemElem->IsFlag( FLItemElem::expired ) )
 			return FALSE;
-//sun: 11, 각성, 축복
+//sun: 11, awakening, blessing
 		if( IsEquipAble( pItemElem ) == FALSE )
 			return FALSE;
 	}
@@ -1384,7 +1384,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 #ifndef __CLIENT
 	if( bEquip )
 	{
-		SetDestParamEquip( pItemProp, pItemElem );		// 장착한 장비의 DestParam설정
+		SetDestParamEquip( pItemProp, pItemElem );		// Set the DestParam of the equipped gear
 
 		if( pItemProp->nBindCondition == BIND_CONDITION_USE
 			&& pItemElem->IsFlag( FLItemElem::binds ) == FALSE
@@ -1405,7 +1405,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 	else
 	if( bEquip == FALSE )
 	{
-		ResetDestParamEquip( pItemProp, pItemElem );	// 해제하는 장비의 DestParam리셋
+		ResetDestParamEquip( pItemProp, pItemElem );	// Reset the DestParam of the gear being removed
 		
 		if( pItemProp->dwItemKind1 == IK1_WEAPON ) 
 		{
@@ -1444,12 +1444,12 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 		ClearDest();	// 2004/04/30
 	}
 
-	// 망토 입을때 처리.
+	// Handling when wearing a cloak.
 	if( bEquip )
 	{
-		if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// 길드전용 민짜 망토.
+		if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 		{
-			m_idGuildCloak = pItemElem->m_idGuild;			// 망토에 박혀있던 길드아이디를 받음.
+			m_idGuildCloak = pItemElem->m_idGuild;			// Receive the guild id embedded in the cloak.
 #ifdef __XCLOAK
 			m_pCloakTexture = g_GuildTexture.LoadGuildTexture( pItemElem->m_idGuild );
 #endif
@@ -1458,7 +1458,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 		{
 #ifdef __XCLOAK
 			m_pCloakTexture = NULL;
-			m_idGuildCloak = 0;			// 망토에 박혀있던 길드아이디를 받음.
+			m_idGuildCloak = 0;			// Receive the guild id embedded in the cloak.
 #endif
 		}
 	}
@@ -1471,8 +1471,8 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 
 
 #ifdef __CLIENT
-// 장착시 dwItemIndex만을 사용하는 이 Method는 Fake 아이템을 위해 사용 
-// pModel에 값이 있는 경우는 좀 특별한 경우다. 그 경우는 장착/탈착 후에도 내부 장착에 관한 세팅에 변경이 없게 된다.
+// This Method, which uses only dwItemIndex when equipping, is used for Fake items
+// A case where pModel has a value is somewhat special. In that case, the internal equip-related settings do not change even after equipping/unequipping.
 BOOL CMover::DoFakeEquip( const EQUIP_INFO & rEquipInfo, BOOL bEquip, int nPart, CModelObject* pModel )
 {
 	BOOL bResult;
@@ -1519,10 +1519,10 @@ BOOL CMover::DoFakeEquip( const EQUIP_INFO & rEquipInfo, BOOL bEquip, int nPart,
 			ClearDest();
 		}
 	}
-	// 망토 입을때 처리.
+	// Handling when wearing a cloak.
 	if( bEquip )
 	{
-		if( pProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// 길드전용 민짜 망토.
+		if( pProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 		{
 #ifdef __XCLOAK
 			m_pCloakTexture = g_GuildTexture.LoadGuildTexture( m_idGuildCloak );
@@ -1545,7 +1545,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 	PT_ITEM_SPEC pItemProp	= NULL;
 	BOOL bEquip;
 
-	// 장착될 아이템의 선 처리 
+	// Pre-processing for the item to be equipped
 	for( DWORD i = 0; i < MAX_HUMAN_PARTS; i++ )
 	{
 		bEquip	= fFakeParts? ( m_aEquipInfo[i].dwItemID != 0 ) : ( m_Inventory.GetEquip( i ) != NULL );
@@ -1553,8 +1553,8 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 		{
 			pItemElem = NULL;			pItemProp = NULL;
 			
-			// 장착된 아이템의 프로퍼티 꺼냄.
-			if( !fFakeParts )	// 진짜 장비냐.
+			// Fetch the property of the equipped item.
+			if( !fFakeParts )	// Is it real equipment.
 			{
 				pItemElem	= m_Inventory.GetEquip( i );
 				if( NULL != pItemElem )
@@ -1569,27 +1569,27 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				
 			if( ( pItemProp != NULL && pItemProp->dwID > 0 && 
 				( pItemProp->dwParts == i || pItemProp->dwPartsub == i || 
-				  (pItemProp->dwParts == PARTS_RWEAPON && i == PARTS_LWEAPON) )		// RWEAPON은 LWEAPON과 같은것으로 친다.
+				  (pItemProp->dwParts == PARTS_RWEAPON && i == PARTS_LWEAPON) )		// RWEAPON is treated as the same as LWEAPON.
 				) &&
 				( fFakeParts || m_Inventory.IsEquip( pItemElem->m_dwObjId ) ) )
 			{
-				// 빗자루를 장착할껀데
+				// Going to equip a broom and
 				if( i == PARTS_RIDE )
 				{
-					if( FALSE == m_pActMover->IsFly() )	// 비행중이 아니면
+					if( FALSE == m_pActMover->IsFly() )	// if not in flight
 					{
 //						FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTAF_FLY" ) );
-						SendActMsg( OBJMSG_MODE_FLY, pItemProp->dwID, 0, 1 );	// 비행모드로 전환
+						SendActMsg( OBJMSG_MODE_FLY, pItemProp->dwID, 0, 1 );	// Switch to flight mode
 					}
-					if( m_dwRideItemIdx == 0 )	// 빗자루 ID가 없으면
+					if( m_dwRideItemIdx == 0 )	// If there is no broom ID
 					{
 //						FLERROR_LOG( PROGRAM_NAME, _T( "m_dwRideItemIdx	= pItemProp->dwID" ) );
-						m_dwRideItemIdx	= pItemProp->dwID;	// 값 보정.
+						m_dwRideItemIdx	= pItemProp->dwID;	// Value correction.
 					}
 				} 
-				if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// 길드전용 민짜 망토.
+				if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 				{
-					if( pItemElem )		// 서버 / 클라(액티브무버)
+					if( pItemElem )		// Server / client (active mover)
 						m_idGuildCloak = pItemElem->m_idGuild;
  #ifdef __XCLOAK
 					m_pCloakTexture = g_GuildTexture.LoadGuildTexture( m_idGuildCloak );
@@ -1601,31 +1601,31 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				if( bDestParam )
 				{
 					SetDestParamEquip( pItemProp, pItemElem, TRUE );
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 					if( i == PARTS_RWEAPON )
 						prj.m_UltimateWeapon.SetDestParamUltimate( this, pItemElem, TRUE, PARTS_RWEAPON );
 				}
 			}
 			else
 			{
-				//gmpbigsun( 20120227 ) : log제거됨
+				//gmpbigsun( 20120227 ): log removed
 				//FLERROR_LOG( PROGRAM_NAME, _T( "Illegal dwParts, %s, %d" ), m_szName, i );
 				m_aEquipInfo[i].dwItemID	= 0;
 			}
 		}
 		else 
-		{	// 장착될게 없음.
-			if( i == PARTS_RIDE )	// 빗자루가 장착되어 있지 않은데
+		{	// Nothing to equip.
+			if( i == PARTS_RIDE )	// A broom is not equipped, but
 			{
-				if( m_pActMover->IsFly() )	// 비행중이다.
+				if( m_pActMover->IsFly() )	// is in flight.
 				{
 //					FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTAF_GROUND" ) );
-					SendActMsg( OBJMSG_MODE_GROUND, 0, 0, 1 );	// 그러면 지상모드로 변환 시켜야지.
+					SendActMsg( OBJMSG_MODE_GROUND, 0, 0, 1 );	// Then must switch to ground mode.
 				}
-				if( m_dwRideItemIdx != 0 )		// 빗자루 인덱스도 0이어야 하는데 뭔가 있다.
+				if( m_dwRideItemIdx != 0 )		// The broom index should also be 0, but something is there.
 				{
 //					FLERROR_LOG( PROGRAM_NAME, _T( "m_dwRideItemIdx	= 0" ) );
-					m_dwRideItemIdx		= 0;	// 그러면 0으로 클리어.
+					m_dwRideItemIdx		= 0;	// Then clear to 0.
 				}
 				if( m_Inventory.GetEquip( i ) )
 				{
@@ -1637,7 +1637,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 	}
 
 
-	pItemElem	= m_Inventory.GetEquip( PARTS_RWEAPON );		// 위에 루프에서 모든파츠를 이렇게 일괄적으로 넣어도 될듯 싶다.
+	pItemElem	= m_Inventory.GetEquip( PARTS_RWEAPON );		// It seems all parts could be put in uniformly like this in the loop above.
 	if( pItemElem )
 	{
 		m_aEquipInfo[PARTS_RWEAPON].nOption	= pItemElem->GetAttrOption();
@@ -1648,11 +1648,11 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 		m_aEquipInfo[PARTS_LWEAPON].nOption	= pItemElem->GetAttrOption();
 	}
 
-	// 아이템이 실제 장착.
+	// The item is actually equipped.
 	UpdateParts( fFakeParts );
 
 #ifdef __WORLDSERVER
-	InvalidEquipOff( fFakeParts );		// 장착되어설 안될 장비가 장착되어 있다면 벗김
+	InvalidEquipOff( fFakeParts );		// If gear that should not be equipped is equipped, take it off
 #endif
 
 	if( bDestParam )
@@ -1666,7 +1666,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 	}
 }
 
-// 장착되어설 안될 장비가 장착되어 있다면 벗김
+// If gear that should not be equipped is equipped, take it off
 int	CMover::InvalidEquipOff( BOOL bFakeParts )
 {
 	FLItemElem* pItemElem = NULL;
@@ -1678,8 +1678,8 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 		pItemElem = NULL;		
 		pItemProp = NULL;
 
-		// 장착된 아이템의 프로퍼티 꺼냄.
-		if( bFakeParts )	// Fake 장비
+		// Fetch the property of the equipped item.
+		if( bFakeParts )	// Fake equipment
 		{
 			if( m_aEquipInfo[i].dwItemID	== 0 )	continue;
 			pItemProp	= g_xSpecManager->GetSpecItem( m_aEquipInfo[i].dwItemID );
@@ -1692,20 +1692,20 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 		}
 
 		if( pItemProp == NULL )	
-			continue;	// 프로퍼티 없으면 실패.
+			continue;	// Fail if there is no property.
 
 //sun: 8, // __S8_PK
-//sun: 11, 각성, 축복
-		if( IsEquipAble( pItemElem,TRUE ) == FALSE )	// 장착할 수 없는 아이템이다.
-//!		if( IsEquipAble( pItemProp, pItemElem->m_dwObjId, TRUE ) == FALSE )	// 장착할 수 없는 아이템이다.
-//!		if( IsEquipAble( pItemProp, pItemElem->m_dwObjId) == FALSE )	// 장착할 수 없는 아이템이다.
+//sun: 11, awakening, blessing
+		if( IsEquipAble( pItemElem,TRUE ) == FALSE )	// This is an item that cannot be equipped.
+//!		if( IsEquipAble( pItemProp, pItemElem->m_dwObjId, TRUE ) == FALSE )	// This is an item that cannot be equipped..
+//!		if( IsEquipAble( pItemProp, pItemElem->m_dwObjId) == FALSE )	// This is an item that cannot be equipped..
 		{
 			if( pItemElem )
 			{
-				if( DoEquip( pItemElem, FALSE ) == FALSE )		// 벗김.
+				if( DoEquip( pItemElem, FALSE ) == FALSE )		// Take it off.
 				{
 				#ifdef __WORLDSERVER
-					// 벗기는데 실패함. 인벤이 꽉찼다거나 기타등등 이유
+					// Failed to take off. Reasons such as the inventory being full, etc.
 					#ifndef _DEBUG
 						FLERROR_LOG( PROGRAM_NAME, _T( "아템 벗기는데 실패:%s" ), GetName() );
 					#endif
@@ -1750,9 +1750,9 @@ void CMover::SetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, B
 // 		SetDestParam( pItemProp->dwDestParam[2], pItemProp->nAdjParamVal[2], pItemProp->dwChgParamVal[2] );
 // 	}
 	
-	// 원소별 속성이 붙은 아이템일경우 세팅함.
+	// Set when the item has an elemental attribute attached.
 	
-	// 방어구이고 속성옵션값이 있으면...
+	// If it is armor and has an element option value...
 	if( pItemElem && pItemElem->m_nResistAbilityOption && pItemElem->GetProp()->dwItemKind1 == IK1_ARMOR )
 	{
 		if( pItemElem->m_byItemResist != SAI79::NO_PROP )
@@ -1778,9 +1778,9 @@ void CMover::SetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, B
 			SetDestParam( DST_RESIST_EARTH, pItemProp->nItemResistEarth, NULL_CHGPARAM );
 	}
 
-//sun: 11, 채집 시스템
+//sun: 11, gathering system
 	CAccessoryProperty* pProperty	= CAccessoryProperty::GetInstance();
-	if( pItemElem && pItemElem->IsAccessory() )		// 액세서리
+	if( pItemElem && pItemElem->IsAccessory() )		// Accessory
 	{
 		const std::vector<SINGLE_DST>* pDst	= pProperty->GetDst( pItemElem->m_dwItemId, pItemElem->GetAbilityOption() );
 		if( pDst != NULL && pDst->empty() == false )
@@ -1896,9 +1896,9 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 
 	if( pItemElem )
 	{
-//sun: 11, 채집 시스템
+//sun: 11, gathering system
 		CAccessoryProperty* pProperty	= CAccessoryProperty::GetInstance();
-		if( pItemElem->IsAccessory() )		// 액세서리
+		if( pItemElem->IsAccessory() )		// Accessory
 		{
 			const std::vector<SINGLE_DST>* pDst	= pProperty->GetDst( pItemElem->m_dwItemId, pItemElem->GetAbilityOption() );
 			if( pDst != NULL && pDst->empty() == false )
@@ -1931,7 +1931,7 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 }
 
 
-// 돈획득 	
+// Acquire money
 void CMover::PickupGold( int nGold, BOOL bDropMob )
 {
 	FLASSERT( nGold > 0 );
@@ -1943,11 +1943,11 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 
 #ifdef __WORLDSERVER
 	CParty *pParty	= g_PartyMng.GetParty( m_idparty );
-	if( pParty && pParty->IsMember( m_idPlayer ) && bDropMob )	// 파티가 있고 몹이 떨군 돈만 분배된다.
+	if( pParty && pParty->IsMember( m_idPlayer ) && bDropMob )	// Only money dropped by mobs is distributed when there is a party.
 	{
-		// 파티가 있는 상태에서 돈을 집으려면 돈이 분배된다.
-		// 몬스터가 드롭한돈만 분배되어야 한다.
-//		int nNumInsideMember = 1;		// 돈 줍는사람 중심으로 반경 xx미터 이내있는사람이 몇명이나 되는지 검사. 
+		// When picking up money with a party, the money is distributed.
+		// Only money dropped by monsters should be distributed.
+//		int nNumInsideMember = 1;		// Check how many people are within xx meters radius around the person picking up money..
 		
 		int	nMaxListMember = 0;
 		FLWSUser* pMember	= NULL;
@@ -1955,7 +1955,7 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 //		float fDist;
 		D3DXVECTOR3	vDist;
 
-		// 돈줍는사람 반경안에 드는 멤버들만 추려낸다.
+		// Select only the members within the radius of the money picker.
 		//mem_set( pListMember, 0, sizeof(pListMember) );
 		FLWSUser *pListMember[MAX_PTMEMBER_SIZE] = { 0 };
 		for( i = 0; i < pParty->m_nSizeofMember; i++ )
@@ -1965,22 +1965,22 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 			if( IsValidObj( pMember ) )
 			{
 				vDist = pMember->GetPos() - GetPos();
-				fDist = D3DXVec3LengthSq( &vDist );		// 돈 줍는사람과 멤버간의 거리.
-				if( fDist < 32.0f * 32.0f )				// xx미터보다 작으면
+				fDist = D3DXVec3LengthSq( &vDist );		// Distance between the money picker and the member.
+				if( fDist < 32.0f * 32.0f )				// If less than xx meters
 				{
 					pListMember[ nMaxListMember++ ] = pMember;
 				}
 			}
-			*/ //2009.01.21 // 반경 검사에 레이어 추가
+			*/ //2009.01.21 // Added layer to the radius check
 			if( IsValidArea( pMember, 32.0f ) )
 				pListMember[ nMaxListMember++ ] = pMember;
 		}
 
 		if( nMaxListMember > 0 )
 		{
-			int nShare = nGold / nMaxListMember;		// 멤버 각각의 몫
-			int nRest  = nGold % nMaxListMember;		// 나누고난 후 나머지.
-			if( nShare )	// 몫이 있을때.
+			int nShare = nGold / nMaxListMember;		// Each member's share
+			int nRest  = nGold % nMaxListMember;		// Remainder after dividing.
+			if( nShare )	// When there is a share.
 			{
 				for( i = 0; i < nMaxListMember; i++ )
 				{
@@ -1989,7 +1989,7 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 				}
 			}
 
-			// 나머지는 랜덤으로 한사람이 가짐.
+			// The remainder goes to one person at random.
 			if( nRest )
 			{
 				pMember = pListMember[ random(nMaxListMember) ];	
@@ -2012,7 +2012,7 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 	else
 #endif // WORLDSERVER	
 	{
-		// 파티 없을때
+		// When there is no party
 		PickupGoldCore( nGold );
 	}
 }
@@ -2051,7 +2051,7 @@ void CMover::PickupGoldCore( int nGold )
 
 
 #ifdef __WORLDSERVER
-// 돈을 땅에 떨군다.  bPK - PK당한 경우 
+// Drop money on the ground.  bPK - when PK'd
 CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 {
 	if( IsDropableState( bPK ) == FALSE )
@@ -2068,7 +2068,7 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 			LogItemInfo aLogItem;
 			//aLogItem.Action = "D";
 			//aLogItem.SendName = GetName();
-			//aLogItem.RecvName = "GROUND";	// 땅에 버린것
+			//aLogItem.RecvName = "GROUND";	// Thrown on the ground
 
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "D" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), GetName() );
@@ -2096,8 +2096,8 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 		else
 			pItemElem->m_dwItemId	= ITEM_INDEX( 15, II_GOLD_SEED4 );
 
-		pItemElem->m_nItemNum	= (int)nGold;				// __NPP_050308 이후에는 사용하지 않을 것
-		pItemElem->m_nHitPoint  = nGold;					// int형으로 돈을 버리게 하기 위해서 이 변수를 사용 
+		pItemElem->m_nItemNum	= (int)nGold;				// Do not use after __NPP_050308
+		pItemElem->m_nHitPoint  = nGold;					// This variable is used to make money be dropped as an int
 
 		CItem* pItem	= new CItem;
 		pItem->m_pItemBase	= pItemElem;
@@ -2150,10 +2150,10 @@ BOOL CMover::GetEquipFlag( int nParts, BYTE* pbyFlag )
 #endif	// __CLIENT
 
 
-// 장비를 장/탈착한다.
-// pItemElem - 장착/탈착 할 아이템
-// bEquip - TRUE 장착
-// nPart - 파츠번호 
+// Equip/unequip equipment.
+// pItemElem - item to equip/unequip
+// bEquip - TRUE equip
+// nPart - parts number
 void CMover::EquipItem( FLItemElem *pItemElem, BOOL bEquip, int nPart )
 {
 	if( m_pActMover && m_pActMover->IsActAttack() )
@@ -2173,14 +2173,14 @@ void CMover::EquipItem( FLItemElem *pItemElem, BOOL bEquip, int nPart )
 	}
 }
 
-// 탈 것에서 내린다.
+// Dismount from the mount.
 void CMover::UnequipRide()
 {
 	if( IsPlayer() )
 	{
 		FLItemElem* pItemElem = GetEquipItem( PARTS_RIDE );
 		if( pItemElem )
-			EquipItem( pItemElem, FALSE, -1 );	// -1 파츠번호 
+			EquipItem( pItemElem, FALSE, -1 );	// -1 parts number
 	}
 }
 

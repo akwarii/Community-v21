@@ -67,7 +67,7 @@ private:
 
 	static FLLowBufferPool< nGrowSize, 128 >	m_cLowPool;
 
-	// 포인터는 Write*(), Read*() 류 함수 이용.
+	// For pointers, use the Write*(), Read*() family of functions.
 	template< typename T >
 	CAr& operator<<(T*);
 	template< typename T >

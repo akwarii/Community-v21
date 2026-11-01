@@ -7,7 +7,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndTotalOption::CWndTotalOption() 
 :	m_bRollBack( true )
@@ -17,7 +17,7 @@ CWndTotalOption::CWndTotalOption()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndTotalOption::~CWndTotalOption() 
 { 
@@ -26,8 +26,8 @@ CWndTotalOption::~CWndTotalOption()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, ID of the window to create
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndTotalOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
@@ -37,7 +37,7 @@ BOOL CWndTotalOption::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 기존 데이터들을 저정한다.
+// Save the existing data.
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ void CWndTotalOption::SaveOriginalData()
 
 
 //---------------------------------------------------------------------------------------------
-// 기존 데이터들을 불러온다.
+// Load the existing data.
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -60,13 +60,13 @@ void CWndTotalOption::LoadOriginalData()
 		{
 			g_Option = m_kOrgOption;
 
-			// 지형 표현
+			// Terrain display
 			SetLODDetail( g_Option.m_nViewArea );
 			
-			// 감마, 밝기, 명암
+			// Gamma, brightness, contrast
 			g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 
-			// 마스크 보기
+			// Show mask
 			g_DPlay.SendOptionEnableRenderMask( g_Option.m_bViewMask );
 
 			CWndBase::m_nAlpha			= g_Option.m_nWindowAlpha;
@@ -79,7 +79,7 @@ void CWndTotalOption::LoadOriginalData()
 
 void CWndTotalOption::UpdateDataAll()
 {
-	//gmpbigsun: 17차 옵션창 기능 추가
+	//gmpbigsun: 17th: Added option window features
 	m_OptTabVideoSnd.UpdateData( );
 	m_OptTabGame.UpdateData( );
 }
@@ -88,7 +88,7 @@ void CWndTotalOption::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	//	여기에 코딩하면 됩니다
+	//	Code here
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -98,14 +98,14 @@ void CWndTotalOption::OnInitialUpdate()
 	rect.left = 5;
 	rect.top = 0;
 	
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	m_OptTabVideoSnd.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_OPTEX_AV12);
 	m_OptTabGame.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_OPTEX_GAME12);
 
 	WTCITEM tabTabItem;
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	tabTabItem.pszText = prj.GetText(TID_TOOLTIP_OPT_VIDEOAUDIO);
 	//tabTabItem.pszText = prj.GetText(TID_APP_OPTION_VIDEO);
 	tabTabItem.pWndBase = &m_OptTabVideoSnd;
@@ -226,7 +226,7 @@ void CWndOption::OnInitialUpdate()
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ g_Option.m_nChatCommand ]->SetCheck( TRUE );
 
-	// 인터페이스 방식(구버전이 디폴트)
+	// Interface mode (old version is default)
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO7 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO8 );
 #ifdef __Y_INTERFACE_VER3
@@ -245,11 +245,11 @@ void CWndOption::OnInitialUpdate()
 	if(pWndButton[ 0 ])
 	pWndButton[ 0 ]->SetCheck( g_Option.m_bCameraLock );
 
-	// 비행시 롤링 효과.
+	// Rolling effect when flying.
 	CWndButton* pWndRoll = (CWndButton*)GetDlgItem( WIDC_CHECK3 );		
 	pWndRoll->SetCheck( g_Option.m_bRollEffect );
 
-	//sun: 11, 줌옵션 추가
+	//sun: 11, Added zoom option
 	CWndButton* pWndZoom = (CWndButton*)GetDlgItem( WIDC_CHECK5 );		
 	pWndZoom->SetCheck(!g_Option.m_bZoomLimit);
 	
@@ -259,14 +259,14 @@ void CWndOption::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_ETC, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -295,23 +295,23 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CWndButton* pWndHelp = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	CWndButton* pWndRoll = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	CWndButton* pWndCamearaLock = (CWndButton*)GetDlgItem( WIDC_CHECK4 );
-	CWndButton* pWndZoomLimit   = (CWndButton*)GetDlgItem( WIDC_CHECK5 );		//sun: 11, 줌옵션 추가
+	CWndButton* pWndZoomLimit   = (CWndButton*)GetDlgItem( WIDC_CHECK5 );		//sun: 11, Added zoom option
 
 	switch( nID )
 	{
-	case WIDC_CHECK1: // 윈도 반투명 옵션 
+	case WIDC_CHECK1: // Window translucency option
 		if( pWndAlpha->GetCheck() )
 			CWndBase::m_nAlpha = g_Option.m_nWindowAlpha = 128;
 		else
 			CWndBase::m_nAlpha = g_Option.m_nWindowAlpha = 255;
 		break;
-	case WIDC_CHECK2: // 초보자 도움말 옵션 
+	case WIDC_CHECK2: // Beginner help option
 		if( pWndHelp->GetCheck() )
 			g_Option.m_nInstantHelp = TRUE;
 		else
 			g_Option.m_nInstantHelp = FALSE;
 		break;
-	case WIDC_CHECK3:	// 비행시 롤링 효과.
+	case WIDC_CHECK3:	// Rolling effect when flying.
 		if( pWndRoll->GetCheck() )
 			g_Option.m_bRollEffect = TRUE;
 		else
@@ -325,7 +325,7 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				g_Option.m_bCameraLock = FALSE;			
 		}
 		break;
-//sun: 11, 줌옵션 추가
+//sun: 11, Added zoom option
 	case WIDC_CHECK5:
 		{
 			if( pWndZoomLimit->GetCheck() )
@@ -353,10 +353,10 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_RADIO6:
 		g_Option.m_nChatCommand = 3;
 		break;
-	case WIDC_RADIO7:	// 휠로 카메라 / 우클릭 스킬의 고전방식
+	case WIDC_RADIO7:	// Classic style: wheel for camera / right-click for skill
 		g_Option.m_nInterface = 0;
 		break;
-	case WIDC_RADIO8:	// 우클릭 카메라 / 좌클릭+X 스킬의 신방식.
+	case WIDC_RADIO8:	// New style: right-click for camera / left-click+X for skill.
 		g_Option.m_nInterface = 1;
 		break;
 #ifdef __Y_INTERFACE_VER3
@@ -475,14 +475,14 @@ void CWndOptSound::OnInitialUpdate()
 	m_nStep[1] = (int)( g_Option.m_fBGMVolume * 10 );
 
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTEX_SOUND, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -640,7 +640,7 @@ CWndOptVideo::CWndOptVideo()
 	m_nStep[0] = 0;
 	m_nStep[1] = 0;
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	m_nStep[2] = 0;
 	m_nStep[3] = 0;
 	m_nStep[4] = 0;
@@ -711,7 +711,7 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
 #endif
 	
-	//gmpbigsun( 20110322 ), #0009447 : 윈도모드에서 감마, 밝기, 명암 조절버튼 no rendering
+	//gmpbigsun( 20110322 ), #0009447 : No rendering of the gamma, brightness, contrast buttons in windowed mode
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
@@ -877,7 +877,7 @@ void CWndOptVideo::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);	
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_bDamageRender);
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK1);
 	pWndButton[ 0 ]->SetCheck(!g_Option.m_bZoomLimit);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_VIEWMASK );
@@ -907,7 +907,7 @@ void CWndOptVideo::OnInitialUpdate()
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	if(pWndButton[ 0 ]) pWndButton[ 0 ]->SetCheck(g_Option.m_nWeatherEffect);
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	m_nBrightTable[0] = -40;
 	m_nBrightTable[1] = -30;
 	m_nBrightTable[2] = -20;
@@ -933,14 +933,14 @@ void CWndOptVideo::OnInitialUpdate()
 	m_nStep[4] = (int)( g_Option.m_fContrast * 5 );
 
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_VIDEO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -964,7 +964,7 @@ void CWndOptVideo::OnLButtonUp( UINT nFlags, CPoint point )
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	m_bLButtonClick3 = FALSE;
 	m_bLButtonClick4 = FALSE;
 	m_bLButtonClick5 = FALSE;
@@ -1026,7 +1026,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 		SetVolume(g_Option.m_fBGMVolume);		
 	}
 #endif
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	/////////////////////////////////////////
 	
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
@@ -1142,7 +1142,7 @@ void CWndOptVideo::OnMouseMove(UINT nFlags, CPoint point)
 	}
 #endif
 
-//sun: 밝기, 감마, 명암 조절 Neuz
+//sun: Brightness, gamma, contrast adjustment Neuz
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		if(g_Neuz.m_bStartFullscreen)
@@ -1197,7 +1197,7 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	CWndButton* pWndButton		= (CWndButton*)*pLResult;
 	CWndButton* pWndZoomLimit   = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
-	CWndButton* pWndCamearaLock = (CWndButton*)GetDlgItem( WIDC_CHECK5 );	//sun: 12, 옵션창 개선
+	CWndButton* pWndCamearaLock = (CWndButton*)GetDlgItem( WIDC_CHECK5 );	//sun: 12, Option window improvement
 
 	switch( nID )
 	{
@@ -1278,8 +1278,8 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 #endif // !__SFX_OPT
 #ifdef __YENV
 	case WIDC_SEPCBUMPCHECK:
-		// 설정값을 바로 적용하는것이 아니라 종료할때 적용한다
-		// 옵션중 다시 시작해야 적용되는것들을 위한 변수..( 범프맵... )
+		// Settings are applied on exit rather than immediately
+		// Variables for options that only apply after a restart.. ( bump map... )
 		pWndButton = (CWndButton*)GetDlgItem( WIDC_SEPCBUMPCHECK );
 		if( pWndButton->GetCheck() != g_Option.m_bSpecBump )
 		{
@@ -1307,7 +1307,7 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		pWndButton = (CWndButton*)GetDlgItem( WIDC_CHECK8 );
 		g_Option.m_nMonName = pWndButton->GetCheck();
 		break;
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	case WIDC_CHECK1:
 	{
 		if( pWndZoomLimit->GetCheck() )
@@ -1348,7 +1348,7 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_Option.m_bMusic = pButton->GetCheck();
 			pButton->SetCheck( g_Option.m_bMusic );
 
-			// 음악 끄고 켜기
+			// Turn music on/off
 			SetOn( g_Option.m_bMusic );
 		}
 		break;
@@ -1451,7 +1451,7 @@ void CWndOptVideo::UpdateData( )
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);	
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_bDamageRender);
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK1);
 	pWndButton[ 0 ]->SetCheck(!g_Option.m_bZoomLimit);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_VIEWMASK );
@@ -1484,7 +1484,7 @@ void CWndOptVideo::UpdateData( )
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	if(pWndButton[ 0 ]) pWndButton[ 0 ]->SetCheck(g_Option.m_nWeatherEffect);
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	m_nBrightTable[0] = -40;
 	m_nBrightTable[1] = -30;
 	m_nBrightTable[2] = -20;
@@ -1547,14 +1547,14 @@ void CWndOptWindow::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_WINDOW, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -1612,14 +1612,14 @@ void CWndOptMyInfo::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_MYINFO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -1652,42 +1652,42 @@ BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndOptVideo, _T( "비디오 옵션" ) )
+//EMPTY_WNDCLASSMEMBER( CWndOptVideo, _T( "Video Options" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndOptSound, _T( "사운드 옵션" ) )
+//EMPTY_WNDCLASSMEMBER( CWndOptSound, _T( "Sound Options" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndOptMusic, _T( "배경음악 옵션" ) )
+//EMPTY_WNDCLASSMEMBER( CWndOptMusic, _T( "Background Music Options" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndOptMouse, _T( "마우스 감도 조절" ) )
+//EMPTY_WNDCLASSMEMBER( CWndOptMouse, _T( "Mouse Sensitivity" ) )
 
 
 

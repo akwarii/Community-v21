@@ -16,10 +16,10 @@ public:
 
 	FLPacketItemExchangeReq();
 
-	DWORD	dwMenuID;								// 메뉴 아이디
-	DWORD	dwListNth;								// 교환 리스트 순번
-	int		nExchangeCount;							// 총 교환 수
-	bool	bMax;									// 되는데로 교환 할 것인가
+	DWORD	dwMenuID;								// Menu ID
+	DWORD	dwListNth;								// Exchange list order number
+	int		nExchangeCount;							// Total exchange count
+	bool	bMax;									// Whether to exchange as much as possible
 
 
 private:
@@ -42,8 +42,8 @@ public:
 
 	FLSnapshotItemExchangeAck();
 
-	DWORD	dwMenuID;								// 메뉴 아이디
-	DWORD	dwListNth;								// 교환 리스트 순번
+	DWORD	dwMenuID;								// Menu ID
+	DWORD	dwListNth;								// Exchange list order number
 	bool	bSuccess;
 
 

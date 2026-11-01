@@ -41,7 +41,7 @@ bool	FLDBDataConvert::ConvertGuildBank()
 
 	while( m_pOldCharacterQuery->Fetch() )
 	{
-		CItemContainer<FLItemElem>	kGuildBank;	// 길드 창고
+		CItemContainer<FLItemElem>	kGuildBank;	// Guild bank
 		kGuildBank.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_GUILD_BANK, MAX_GUILDBANK );
 
 		dwGuildId		= static_cast<DWORD>( m_pOldCharacterQuery->GetInt( "m_idGuild" ) );

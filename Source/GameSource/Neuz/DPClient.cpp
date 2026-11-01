@@ -34,8 +34,8 @@ extern	CParty g_Party;
 #include "wndpartyconfirm.h"
 #include "WndDuelConfirm.h"
 
-#include "clord.h"			//sun: 12, 군주
-#include "RainbowRace.h"	//sun: 13, 레인보우 레이스
+#include "clord.h"			//sun: 12, Lord
+#include "RainbowRace.h"	//sun: 13, Rainbow Race
 #include "PCBang.h"
 
 #include "guild.h"
@@ -72,18 +72,18 @@ extern DWORD IsValidPlayerName( CString& strName );
 #include "WndTooltip.h"
 #endif
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "WndBagEx.h"		//sun: 11, 주머니
-#include "SecretRoom.h"		//sun: 12, 비밀의 방
-#include "Tax.h"			//sun: 12, 세금
-#include "RainbowRace.h"	//sun: 13, 레인보우 레이스
+#include "playerdata.h"		//sun: 11, Character info integration
+#include "WndBagEx.h"		//sun: 11, Pouch
+#include "SecretRoom.h"		//sun: 12, Secret Room
+#include "Tax.h"			//sun: 12, Tax
+#include "RainbowRace.h"	//sun: 13, Rainbow Race
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #include "Housing.h"
 #include "WndHousing.h"
 
-#include "honor.h"			//sun: 13, 달인
-#include "couplehelper.h"	//sun: 13, 커플 시스템
+#include "honor.h"			//sun: 13, Master
+#include "couplehelper.h"	//sun: 13, Couple system
 #include "Quiz.h"
 #include "GuildHouse.h"
 #include "WndGuildHouse.h"
@@ -181,7 +181,7 @@ CDPClient::CDPClient()
 	ON_MSG( PACKETTYPE_QUERYSETPLAYERNAME, OnSetPlayerName );
 	ON_MSG( PACKETTYPE_SNOOP, OnSnoop );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	ON_MSG( PACKETTYPE_UPDATE_PLAYER_DATA, OnUpdatePlayerData );
 	ON_MSG( PACKETTYPE_LOGOUT, OnLogout );
 
@@ -235,10 +235,10 @@ void CDPClient::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, D
 				m_fConn		= FALSE;
 				if( s_f )
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0017) ) );
-  				    //g_WndMng.OpenMessageBox( _T( "비정상적인 클럭이 감지되어 접속 해제 되었습니다. 고객님의 PC를 점검해 주십시오.  문의사항은 홈페이지 E-mail 문의를 이용해 주시기 바랍니다." ) );
+  				    //g_WndMng.OpenMessageBox( _T( "You were disconnected because an abnormal clock was detected. Please check your PC.  For inquiries, please use the E-mail inquiry on the website." ) );
 //				else
 //					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0023) ) );
-				    //g_WndMng.OpenMessageBox( _T( "서버로부터 접속이 해제되었습니다." ) );
+				    //g_WndMng.OpenMessageBox( _T( "You have been disconnected from the server." ) );
 				s_f		= FALSE;
 
 				if( g_pPlayer && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
@@ -410,12 +410,12 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_SET_LOCAL_EVENT:			OnSetLocalEvent( ar );			break;
 			case SNAPSHOTTYPE_GAMERATE:					OnGameRate( ar );				break;
 
-			case SNAPSHOTTYPE_EVENTLUA_DESC:			OnEventLuaDesc( ar );			break;	//sun: 이벤트 (루아 스크립트 적용) - World, Trans, Neuz
-			case SNAPSHOTTYPE_REMOVE_ATTRIBUTE:			OnRemoveAttributeResult( ar );	break;	//sun: 속성제련 제거(10차로 변경)
+			case SNAPSHOTTYPE_EVENTLUA_DESC:			OnEventLuaDesc( ar );			break;	//sun: Event (Lua script applied) - World, Trans, Neuz
+			case SNAPSHOTTYPE_REMOVE_ATTRIBUTE:			OnRemoveAttributeResult( ar );	break;	//sun: Attribute refine removal (changed to 10th)
 
 			case SNAPSHOTTYPE_MOTION_ARRIVE:	OnMotionArrive( objid, ar );	break;
 
-			case SNAPSHOTTYPE_MONSTERPROP:		OnMonsterProp( ar );			break;	//sun: Trans, World, Neuz : 백앤드시스템
+			case SNAPSHOTTYPE_MONSTERPROP:		OnMonsterProp( ar );			break;	//sun: Trans, World, Neuz : Backend system
 			case SNAPSHOTTYPE_GMCHAT:			OnGMChat( ar );					break;
 
 			case SNAPSHOTTYPE_CHANGEFACE:		OnChangeFace( ar );			break;
@@ -488,8 +488,8 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_CHANGEBANKPASS:	OnChangeBankPass( objid, ar );		break;
 			case SNAPSHOTTYPE_CONFIRMBANKPASS:	OnConfirmBankPass( objid, ar );		break;
 
-			case SNAPSHOTTYPE_QUERY_PLAYER_DATA:	OnQueryPlayerData( ar );		break;		//sun: 캐릭터 정보 통합
-			//sun COMMENT BEGIN: 캐릭터 정보 통합 
+			case SNAPSHOTTYPE_QUERY_PLAYER_DATA:	OnQueryPlayerData( ar );		break;		//sun: Character info integration
+			//sun COMMENT BEGIN: Character info integration
 			//case SNAPSHOTTYPE_QUERYPLAYERSTRING:	OnQueryPlayerString( ar );	break;
 			//case SNAPSHOTTYPE_QUERYPLAYERLISTSTRING:	OnQueryPlayerListString( ar );	break;
 			//case SNAPSHOTTYPE_GUILD_CHANGEJOBLEVEL: OnGuildChangeJobLevel( ar ); break;
@@ -497,7 +497,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			//case SNAPSHOTTYPE_PARTYMEMBERLEVEL: OnPartyMemberLevel( ar ); break;
 			//case SNAPSHOTTYPE_ADDFRIENDCHANGEJOB: OnFriendChangeJob( ar ); break;
 			//case SNAPSHOTTYPE_ADDGETFRIENDNAME: OnGetFriendName( ar ); break;
-			//sun COMMENT END: 캐릭터 정보 통합 
+			//sun COMMENT END: Character info integration
 
 			case SNAPSHOTTYPE_FOCUSOBJ:			OnFocusObj( ar );			break;
 				
@@ -523,9 +523,9 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_UPDATE_VENDOR:	OnUpdateVendor( objid, ar );	break;
 			case SNAPSHOTTYPE_UPDATE_ITEM:		OnUpdateItem( objid, ar );		break;
 
-//			case SNAPSHOTTYPE_UPDATE_ITEM_EX:	OnUpdateItemEx( objid, ar );	break;	//sun: 11,각성, 축복
+//			case SNAPSHOTTYPE_UPDATE_ITEM_EX:	OnUpdateItemEx( objid, ar );	break;	//sun: 11,Awakening, Blessing
 
-			//sun: 11, 주머니
+			//sun: 11, Pouch
 			case SNAPSHOTTYPE_POCKET_ATTRIBUTE:		OnPocketAttribute( ar );		break;		
 			case SNAPSHOTTYPE_POCKET_ADD_ITEM:		OnPocketAddItem( ar );			break;
 			case SNAPSHOTTYPE_POCKET_REMOVE_ITEM:	OnPocketRemoveItem( ar );		break;
@@ -625,13 +625,13 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_SUMMON:			OnSummon( ar );					break;
 			case SNAPSHOTTYPE_REMOVE_GUILD_BANK_ITEM:	OnRemoveGuildBankItem( ar );	break;
 			case SNAPSHOTTYPE_ADDREGION:		OnAddRegion( ar );				break;
-			case SNAPSHOTTYPE_CALLTHEROLL:		OnCallTheRoll( ar );			break;		//sun : 출첵 이벤트
-			case SNAPSHOTTYPE_ANGEL:			OnAngel( objid, ar );			break;		//sun : 8차 엔젤소환
-			case SNAPSHOTTYPE_MINIGAME:			OnMiniGame( objid, ar );		break;		//sun : 10차 미니게임4종 이벤트 추가관련
-			case SNAPSHOTTYPE_ULTIMATE:			OnUltimateWeapon( objid, ar );	break;		//sun : 9,10차 제련
-			case SNAPSHOTTYPE_ITEM_EXCHANGE_ACK:OnCommonItemExchangeAck( ar );	break;		//sun : 교환 아이템 스크립트(이벤트, 퀘스트, ... ) Neuz, World
+			case SNAPSHOTTYPE_CALLTHEROLL:		OnCallTheRoll( ar );			break;		//sun : Attendance check event
+			case SNAPSHOTTYPE_ANGEL:			OnAngel( objid, ar );			break;		//sun : 8th Angel summon
+			case SNAPSHOTTYPE_MINIGAME:			OnMiniGame( objid, ar );		break;		//sun : 10th mini-game 4-type event addition related
+			case SNAPSHOTTYPE_ULTIMATE:			OnUltimateWeapon( objid, ar );	break;		//sun : 9,10th refine
+			case SNAPSHOTTYPE_ITEM_EXCHANGE_ACK:OnCommonItemExchangeAck( ar );	break;		//sun : Exchange item script (event, quest, ...) Neuz, World
 
-			//sun : 9, 10차 펫
+			//sun : 9, 10th pet
 			case SNAPSHOTTYPE_PET_CALL:			OnPetCall( objid, ar );		break;
 			case SNAPSHOTTYPE_PET_RELEASE:		OnPetRelease( objid, ar );	break;
 			case SNAPSHOTTYPE_PET_LEVELUP:		OnPetLevelup( objid, ar );	break;
@@ -641,72 +641,72 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_PET_FEED:			OnPetFeed( objid, ar );		break;
 			case SNAPSHOTTYPE_PET_MILL:			OnPetFoodMill( objid, ar );	break;
 
-			case SNAPSHOTTYPE_SET_SPEED_FACTOR:		OnSetSpeedFactor( objid, ar );	break;	//sun : 몬스터 인공지능
-			case SNAPSHOTTYPE_LEGENDSKILLUP_RESULT:	OnLegendSkillUp( ar );			break;	//sun : 9차 전승관련 Clienet - Neuz
+			case SNAPSHOTTYPE_SET_SPEED_FACTOR:		OnSetSpeedFactor( objid, ar );	break;	//sun : Monster AI
+			case SNAPSHOTTYPE_LEGENDSKILLUP_RESULT:	OnLegendSkillUp( ar );			break;	//sun : 9th Succession-related Client - Neuz
 
-			//sun: 11차, 채집 시스템
+			//sun: 11th, Gathering system
 			case SNAPSHOTTYPE_START_COLLECTING:		OnStartCollecting( objid );			break;	
 			case SNAPSHOTTYPE_STOP_COLLECTING:		OnStopCollecting( objid );			break;	
 			case SNAPSHOTTYPE_RESTART_COLLECTING:	OnRestartCollecting( objid, ar );	break;	
 			case SNAPSHOTTYPE_QUE_PETRESURRECTION_RESULT:	OnQuePetResurrectionResult( ar );	break;
 
-			//sun : 일대일 길드 대전
+			//sun : 1-on-1 guild war
 			case SNAPSHOTTYPE_GC1TO1_TENDEROPENWND: OnGC1to1TenderOpenWnd( ar );	break;
 			case SNAPSHOTTYPE_GC1TO1_TENDERVIEW:	OnGC1to1TenderView( ar );		break;
 			case SNAPSHOTTYPE_GC1TO1_NOWSTATE:		OnGC1to1NowState( ar );			break;
 			case SNAPSHOTTYPE_GC1TO1_MEMBERLINEUPOPENWND: OnGC1to1MemberLineUpOpenWnd( ar ); break;
 			case SNAPSHOTTYPE_GC1TO1_WARRESULT:		OnGC1to1WarResult( ar );		break;
 				
-			case SNAPSHOTTYPE_GUILDLOG_VIEW:		OnGuildBankLogList( ar );		break;	//sun : // 길드 창고 로그 기능 world,database,neuz
+			case SNAPSHOTTYPE_GUILDLOG_VIEW:		OnGuildBankLogList( ar );		break;	//sun : // Guild bank log feature world,database,neuz
 
-			case SNAPSHOTTYPE_SEALCHAR_REQ:			OnSealChar( ar );				break;	// sun : 케릭터 봉인 거래 기능 world,database,neuz
+			case SNAPSHOTTYPE_SEALCHAR_REQ:			OnSealChar( ar );				break;	// sun : Character sealing trade feature world,database,neuz
 			case SNAPSHOTTYPE_SEALCHARGET_REQ:		OnSealCharGet( ar );			break;
 
-			case SNAPSHOTTYPE_REMOVESFXOBJ:			OnRemoveSfxObj( objid, ar );	break;	// 확율스킬 효과수정 world,neuz
+			case SNAPSHOTTYPE_REMOVESFXOBJ:			OnRemoveSfxObj( objid, ar );	break;	// Probability skill effect fix world,neuz
 
-			//sun : 달인
+			//sun : Master
 			case SNAPSHOTTYPE_HONOR_LIST_ACK:		OnHonorListAck( ar );			break;
 			case SNAPSHOTTYPE_HONOR_CHANGE_ACK:		OnHonorChangeAck( objid,ar );	break;
 
-			//sun : 쿠폰 이벤트
+			//sun : Coupon event
 			case SNAPSHOTTYPE_EVENT_COUPON:			OnEventCoupon( ar );			break;
 
-			//sun : 비밀의 방
+			//sun : Secret Room
 			case SNAPSHOTTYPE_SECRETROOM_MNG_STATE :		OnSecretRoomMngState( ar );			break;
 			case SNAPSHOTTYPE_SECRETROOM_INFO :				OnSecretRoomInfo( ar );				break;
 			case SNAPSHOTTYPE_SECRETROOM_TENDEROPENWND :	OnSecretRoomTenderOpenWnd( ar );	break;
 			case SNAPSHOTTYPE_SECRETROOM_LINEUPOPENWND :	OnSecretRoomLineUpOpenWnd( ar );	break;
 			case SNAPSHOTTYPE_SECRETROOM_TENDERVIEW :		OnSecretRoomTenderView( ar );		break;
 
-			//sun : 세금
+			//sun : Tax
 			case SNAPSHOTTYPE_TAX_ALLINFO :				OnTaxInfo( ar );				break;
 			case SNAPSHOTTYPE_TAX_SETTAXRATE_OPENWND :	OnTaxSetTaxRateOpenWnd( ar );	break;
 
-			//sun : 군주
-			case SNAPSHOTTYPE_ELECTION_ADD_DEPOSIT:		OnElectionAddDeposit( ar );		break;	// 군주 입찰 결과 갱신
-			case SNAPSHOTTYPE_ELECTION_SET_PLEDGE:		OnElectionSetPledge( ar );		break;	// 공약 설정 결과 갱신
-			case SNAPSHOTTYPE_ELECTION_INC_VOTE:		OnElectionIncVote( ar );		break;	// 투표 결과 갱신
-			case SNAPSHOTTYPE_ELECTION_BEGIN_CANDIDACY:	OnElectionBeginCandidacy( ar );	break;	// 입후보 시작 상태로 변경
-			case SNAPSHOTTYPE_ELECTION_BEGIN_VOTE:		OnElectionBeginVote( ar );		break;	// 투표 시작 상태로 변경
-			case SNAPSHOTTYPE_ELECTION_END_VOTE:		OnElectionEndVote( ar );		break;	// 투표 종료 상태로 변경
-			case SNAPSHOTTYPE_LORD:						OnLord( ar );					break;	// 군주 시스템 정보를 수신하여 복원
-			case SNAPSHOTTYPE_L_EVENT_CREATE:			OnLEventCreate( ar );			break;	// 군주 이벤트 시작 처리
-			case SNAPSHOTTYPE_L_EVENT_INITIALIZE:		OnLEventInitialize( ar );		break;	// 군주 이벤트 초기화 처리
-			case SNAPSHOTTYPE_LORD_SKILL_TICK:			OnLordSkillTick( ar );			break;	// 군주 스킬 재사용 대기 시간 처리
-			case SNAPSHOTTYPE_L_EVENT_TICK:				OnLEventTick( ar );				break;	// 군주 이벤트 지속 시간 처리
-			case SNAPSHOTTYPE_LORD_SKILL_USE:			OnLordSkillUse( objid, ar );	break;	// 군주 스킬 사용
-			case SNAPSHOTTYPE_SET_TUTORIAL_STATE:		OnTutorialState( ar );			break;	// 튜토리얼 개선
+			//sun : Lord
+			case SNAPSHOTTYPE_ELECTION_ADD_DEPOSIT:		OnElectionAddDeposit( ar );		break;	// Update Lord bid result
+			case SNAPSHOTTYPE_ELECTION_SET_PLEDGE:		OnElectionSetPledge( ar );		break;	// Update pledge setting result
+			case SNAPSHOTTYPE_ELECTION_INC_VOTE:		OnElectionIncVote( ar );		break;	// Update vote result
+			case SNAPSHOTTYPE_ELECTION_BEGIN_CANDIDACY:	OnElectionBeginCandidacy( ar );	break;	// Change to candidacy start state
+			case SNAPSHOTTYPE_ELECTION_BEGIN_VOTE:		OnElectionBeginVote( ar );		break;	// Change to voting start state
+			case SNAPSHOTTYPE_ELECTION_END_VOTE:		OnElectionEndVote( ar );		break;	// Change to voting end state
+			case SNAPSHOTTYPE_LORD:						OnLord( ar );					break;	// Receive and restore Lord system info
+			case SNAPSHOTTYPE_L_EVENT_CREATE:			OnLEventCreate( ar );			break;	// Handle Lord event start
+			case SNAPSHOTTYPE_L_EVENT_INITIALIZE:		OnLEventInitialize( ar );		break;	// Handle Lord event reset
+			case SNAPSHOTTYPE_LORD_SKILL_TICK:			OnLordSkillTick( ar );			break;	// Handle Lord skill cooldown time
+			case SNAPSHOTTYPE_L_EVENT_TICK:				OnLEventTick( ar );				break;	// Handle Lord event duration
+			case SNAPSHOTTYPE_LORD_SKILL_USE:			OnLordSkillUse( objid, ar );	break;	// Use Lord skill
+			case SNAPSHOTTYPE_SET_TUTORIAL_STATE:		OnTutorialState( ar );			break;	// Tutorial improvement
 
-			//sun: 레인보우 레이스
+			//sun: Rainbow Race
 			case SNAPSHOTTYPE_RAINBOWRACE_PREVRANKING_OPENWND:	OnRainbowRacePrevRankingOpenWnd( ar );	break;
 			case SNAPSHOTTYPE_RAINBOWRACE_APPLICATION_OPENWND:	OnRainbowRaceApplicationOpenWnd( ar );	break;
 			case SNAPSHOTTYPE_RAINBOWRACE_NOWSTATE:				OnRainbowRaceNowState( ar );			break;
 			case SNAPSHOTTYPE_RAINBOWRACE_MINIGAMESTATE:		OnRainbowRaceMiniGameState( ar, FALSE ); break;
 			case SNAPSHOTTYPE_RAINBOWRACE_MINIGAMEEXTSTATE:		OnRainbowRaceMiniGameState( ar, TRUE );	break;
 
-			case SNAPSHOTTYPE_SET_PET_NAME:						OnSetPetName( objid, ar );	break;	//sun: 펫 작명
+			case SNAPSHOTTYPE_SET_PET_NAME:						OnSetPetName( objid, ar );	break;	//sun: Pet naming
 
-			//sun: 하우징 시스템
+			//sun: Housing system
 			case SNAPSHOTTYPE_HOUSING_ALLINFO:			OnHousingAllInfo( ar );				break;
 			case SNAPSHOTTYPE_HOUSING_FURNITURELIST:	OnHousingSetFunitureList( ar );		break;
 			case SNAPSHOTTYPE_HOUSING_SETUPFURNITURE:	OnHousingSetupFurniture( ar );		break;
@@ -714,26 +714,26 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_HOUSING_SETVISITALLOW:	OnHousingSetVisitAllow( ar );		break;
 			case SNAPSHOTTYPE_HOUSING_VISITABLELIST:	OnHousingVisitableList( ar );		break;
 
-			case SNAPSHOTTYPE_QUESTHELPER_NPCPOS:	OnNPCPos( ar );			break;	// 퀘스트 NPC위치 알림
+			case SNAPSHOTTYPE_QUESTHELPER_NPCPOS:	OnNPCPos( ar );			break;	// Quest NPC location notification
 			case SNAPSHOTTYPE_CLEAR_TARGET:			OnClearTarget( ar );	break;
 			
-			//sun: 커플 시스템
+			//sun: Couple system
 			case SNAPSHOTTYPE_COUPLE:			OnCouple( ar );			break;
 			case SNAPSHOTTYPE_PROPOSE_RESULT:	OnProposeResult( ar );	break;
 			case SNAPSHOTTYPE_COUPLE_RESULT:	OnCoupleResult( ar );	break;
 			case SNAPSHOTTYPE_DECOUPLE_RESULT:	OnDecoupleResult( ar );	break;
 			
-			//sun: 커플 보상
+			//sun: Couple reward
 			case SNAPSHOTTYPE_ADD_COUPLE_EXPERIENCE:	OnAddCoupleExperience( ar );	break;
 
-			//sun: ResetDestParam speed 수정 느려지게 보이는것 수정 타유저의 초기스피드비동기도 수정 예정
+			//sun: Fix ResetDestParam speed so it no longer looks slowed down; also plan to fix the initial speed desync of other users
 			case SNAPSHOTTYPE_RESETDESTPARAM_SYNC:		OnResetDestParamSync( objid,ar );	break;	 
-			case SNAPSHOTTYPE_PCBANG_INFO:				OnPCBangInfo( ar );					break;	//sun: 14, PC방 혜택
-			case SNAPSHOTTYPE_ACCOUNT_PLAYTIME:			OnAccountPlayTime( ar );			break;	//sun: 베트남 플레이 시간 제한
-			case SNAPSHOTTYPE_SMELT_SAFETY:				OnSmeltSafety( ar );				break;	//sun: 14, 14차 안전제련
-			case SNAPSHOTTYPE_WORLD_READINFO:			OnWorldReadInfo( ar );				break;	//sun: 맵툴로 변조한 맵 검사
+			case SNAPSHOTTYPE_PCBANG_INFO:				OnPCBangInfo( ar );					break;	//sun: 14, PC cafe benefits
+			case SNAPSHOTTYPE_ACCOUNT_PLAYTIME:			OnAccountPlayTime( ar );			break;	//sun: Vietnam play time limit
+			case SNAPSHOTTYPE_SMELT_SAFETY:				OnSmeltSafety( ar );				break;	//sun: 14, 14th safe refine
+			case SNAPSHOTTYPE_WORLD_READINFO:			OnWorldReadInfo( ar );				break;	//sun: Check for maps tampered with via map tool
 
-			//sun : 퀴즈 이벤트 시스템
+			//sun : Quiz event system
 			case SNAPSHOTTYPE_QUIZ_STATE:			OnQuizEventState( ar ); break;
 			case SNAPSHOTTYPE_QUIZ_MESSAGE:			OnQuizEventMessage( ar ); break;
 			case SNAPSHOTTYPE_QUIZ_QUESTION:		OnQuizQuestion( ar ); break;
@@ -752,14 +752,14 @@ void CDPClient::OnSnapshot( CAr & ar )
 
 //			case SNAPSHOTTYPE_ITEM_SELECT_AWAKENING_VALUE: OnSafeAwakening( ar ); break;
 
-			///////////////////////  협동 기부 //////////////////////////////
+			///////////////////////  Cooperative Donation //////////////////////////////
 			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_INFO_ACK: OnCooperativeContributions_Info( ar ); break;
 //			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK: OnCooperativeContributions_ContributeItemAck( ar ); break;
 //			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK: OnCooperativeContributions_ContributeGoldAck( ar ); break;
 			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK: OnCooperativeContributions_ContributeAck( ar ); break;
 			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GET_RANKING_ACK: OnCooperativeContributions_GetRankingAck( ar ); break;
 			case SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_BUFF: OnCooperativeContributions_SetGlobalBuffReward( ar ); break;
-			///////////////////////  협동 기부 //////////////////////////////
+			///////////////////////  Cooperative Donation //////////////////////////////
 
 #ifdef __GUILD_HOUSE_MIDDLE
 			case SNAPSHOTTYPE_GUILDHOUSE_TENDER_MAINWND:	OnGuildHouseTenderMainWnd( ar ); break;
@@ -793,7 +793,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_RESET_BIND :					OnResultResetBind( ar );	break;
 			case SNAPSHOTTYPE_BUY_SHOPPING_BASKET:			OnResultBuyItem( ar );	break;
 
-			//콜로세움
+			//Colosseum
 			case SNAPSHOTTYPE_COLOSSEUM_ENTER_ACK:					OnColosseum_Enter( ar );				break;
 			case SNAPSHOTTYPE_COLOSSEUM_RETRY_ACK:					OnColosseum_Retry( ar );				break;
 			case SNAPSHOTTYPE_COLOSSEUM_AUTO_INVITE_REQ:			OnColosseum_AutoInviteReq( ar );		break;
@@ -810,7 +810,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_COLOSSEUM_REGISTED_ADDITIONAL_REAL_MONSTER_RATE_ITEM_NOTI:		OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( ar ); break;
 			case SNAPSHOTTYPE_COLOSSEUM_RANKING_INFO:				OnColosseum_RankingInfo( ar ); break;
 //			case SNAPSHOTTYPE_COLOSSEUM_KICK:						OnColosseum_Kick( ar );					break;
-			//-콜로세움
+			//-Colosseum
 
 			case SNAPSHOTTYPE_TELEPORT_MAP_OPEN_NOTI:				OnResultOpenTeleport( ar );	break;
 			case SNAPSHOTTYPE_TELEPORT_MAP_TO_POINT_ACK:			OnResultCompleteTeleport( ar ); break;
@@ -857,8 +857,8 @@ void CDPClient::OnSnapshot( CAr & ar )
 #endif
 			 
 			//_JIN_WORLD_FREETICKET
-			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_ENTERANCE_NOTI:					OnResultChargeZoneTicketEnterance( ar ); break;//유료지역 입장 오픈
-			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_LEAVE_NOTI:						OnResultChargeZoneTicketLeave( ar ); break;//유료지역 퇴장오픈
+			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_ENTERANCE_NOTI:					OnResultChargeZoneTicketEnterance( ar ); break;//Paid area entry open
+			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_LEAVE_NOTI:						OnResultChargeZoneTicketLeave( ar ); break;//Paid area exit open
 			//	_JIN_TREASURE_CHEST
 			case SNAPSHOTTYPE_TREASURE_CHEST_OPEN_NOTI:								OnResultTreasureChestOpen( ar ); break;
 			case SNAPSHOTTYPE_TREASURE_CHEST_OPEN_BY_KEY_ACK:						OnResultTreasureChestOpen_ByKey( ar ); break;
@@ -936,7 +936,7 @@ void CDPClient::OnJoin( CAr & ar )
 {
 	CNetwork::GetInstance().OnEvent( CACHE_ACK_JOIN );
 	
-	// ata2k - (2)시간 해제
+	// ata2k - (2) hour release
 	g_Neuz.m_dwTimeOutDis = 0xffffffff;
 
 	CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_SELECT_CHAR );
@@ -1003,7 +1003,7 @@ void CDPClient::OnKeepAlive( CAr & ar )
 	SEND( ar2, this, DPID_SERVERPLAYER );
 }
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 void CDPClient::OnUpdatePlayerData( CAr & ar )
 {
 	u_long idPlayer;
@@ -1018,7 +1018,7 @@ void CDPClient::OnUpdatePlayerData( CAr & ar )
 
 	if( pPlayerData->data.nVer < data.nVer )
 		memcpy( &pPlayerData->data, &data, sizeof(sPlayerData) );
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 	{
@@ -1037,7 +1037,7 @@ void	CDPClient::OnLogout( CAr & ar )
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( idPlayer );
 	pPlayerData->data.uLogin	= 0;
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), pPlayerData->szPlayer );
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 	{
@@ -1057,7 +1057,7 @@ void CDPClient::OnError( CAr & ar )
 
 	switch( m_lError )
 	{
-	case ERROR_INVALID_CLOCK:	// 비정상적인 클럭이 감지
+	case ERROR_INVALID_CLOCK:	// Abnormal clock detected
 		{
 			g_dpLoginClient.Destroy( TRUE );
 			s_f		= TRUE;
@@ -1079,8 +1079,8 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 	dwObjType	= 0;
 	ar >> (BYTE &)dwObjType >> dwObjIndex;
 
-//gmpbigsun(100421) test: dwObjIndex가 우체통이면 패킷 Serialize후 return!!!
-//COMMENT BEGIN : 특정 오브젝트 생성 무시하는 코드
+//gmpbigsun(100421) test: If dwObjIndex is a mailbox, serialize the packet and return!!!
+//COMMENT BEGIN : Code that ignores creation of specific objects
 	//if( MI_POSTBOX == dwObjIndex  )
 	//{
 	//	CObj* pObj	= (CCtrl*)CreateObj( g_Neuz.m_pd3dDevice, dwObjType, dwObjIndex, dwObjType != OT_MOVER );
@@ -1124,7 +1124,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 		{
 			CMover* pPlayer	= (CMover*)pObj;
 			pPlayer->RedoEquip( CMover::GetActiveMover() != NULL, FALSE );
-			//sun: 11, 캐릭터 정보 통합
+			//sun: 11, Character info integration
 			PlayerData pd;
 			pd.data.nJob	= pPlayer->GetJob();
 			pd.data.nLevel	= pPlayer->GetLevel();
@@ -1158,7 +1158,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 			CMover::SetActiveObj( pObj );
 			g_WndMng.SetPlayer( g_pPlayer = (CMover*)pObj );
 			//GMPBIGSUN : check world loading
-			//FLERROR_LOG( PROGRAM_NAME, _T( "g_pPlayer is ready" ) );			//월드가 생성되고 g_pPlayer가 생성되는지 check
+			//FLERROR_LOG( PROGRAM_NAME, _T( "g_pPlayer is ready" ) );			//Check whether g_pPlayer is created after the world is created
 			g_WndMng.OpenField();
 			InitFST();
 
@@ -1202,12 +1202,12 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 
 			pPlayer->SetRide( pModel, pPlayer->GetRideItemIdx() );
 
-			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pPlayer->GetRideItemIdx() );	// 빗자루 프로퍼티.
+			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pPlayer->GetRideItemIdx() );	// Broom property.
 			if( pItemProp )
 			{
-				if( pPlayer->m_nFuel == -1 )		// 초기값이면
-					pPlayer->m_nFuel = (int)(pItemProp->dwFFuelReMax * 0.2f);	// 빗자루 최대 연료량을 세팅.
-				// -1일때만 세팅해야지 연료를 반쯤 쓰다가 빗자루를 바꿔도 새로 세팅 되지 않는다.
+				if( pPlayer->m_nFuel == -1 )		// If it is the initial value
+					pPlayer->m_nFuel = (int)(pItemProp->dwFFuelReMax * 0.2f);	// Set the broom's maximum fuel amount.
+				// Must be set only when -1, so it is not set anew even if the broom is swapped after using half the fuel.
 			}
 
 		}
@@ -1223,7 +1223,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 	{
 		CtrlProp* pProp = ( CtrlProp* )pObj->GetProp( );
 
-		if( pProp && pProp->IsGuildHousingObj( ) )		//gmpbigsun : 길드 하우스 오브젝트는 애니메이션 돌림 
+		if( pProp && pProp->IsGuildHousingObj( ) )		//gmpbigsun : Run animation for the guild house object
 		{
 			CModel* pModel = (CModel*)pObj->GetModel();
 			FLASSERT( pModel );
@@ -1263,7 +1263,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 				pMover->m_nDuel = 2;
 				pMover->m_idDuelParty = g_Party.m_uPartyId;
 			}
-//sun: 8, 듀얼
+//sun: 8, Duel
 			if( g_pPlayer->m_nDuel && g_pPlayer->m_nDuel &&	g_pPlayer->m_idDuelOther == pMover->GetId() )
 			{
 				pMover->RenderFlag( ENEMY_PVP );
@@ -1321,10 +1321,10 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 		{
 			CWorld *pWorld = g_WorldMng.Get();
 			D3DXVECTOR3 vPos = pObj->GetPos();
-			D3DXVECTOR3 vPosOrig = vPos;			// 오리지날 좌표
-			// 康 // 12-3: 드롭된 아이템이 오브젝트 밑에 묻히지 않도록 수정
+			D3DXVECTOR3 vPosOrig = vPos;			// Original coordinates
+			// Kang // 12-3: Fixed so dropped items are not buried under objects
 //			vPos.y += 0.5f;
-//			FLOAT fGroundY = pWorld->GetUnderHeight( vPos );		// 아이템이 생성된 곳의 좌표의 높이 구함.
+//			FLOAT fGroundY = pWorld->GetUnderHeight( vPos );		// Get the height of the coordinate where the item was created.
 			vPos.y	+= 1.5f;
 			FLOAT fGroundY = pWorld->GetItemHeight( vPos );
 
@@ -1342,8 +1342,8 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 
 			}
 			
-			// 지면의 높이와 생성된 아이템의 높이차가 1미터 이하일때만 떨어지는 효과
-			// 공중에서 생성된 아이템은 해당안된다. 비행몹 죽였을때 나오는 아이템 같은.
+			// The falling effect applies only when the height difference between the ground and the created item is 1 meter or less
+			// Does not apply to items created in the air, such as items dropped when killing a flying mob.
 			if( fabs(fGroundY - vPosOrig.y) < 1.0f )	
 			{
 				pObj->SetPos( vPos );
@@ -1371,7 +1371,7 @@ void CDPClient::OnChat( OBJID objid, CAr & ar )
 			if( BlockedUserIterator != prj.m_setBlockedUserID.end() )
 				return;
 		}
-		// 말하는애가 길드컴뱃 맵에서 이야기를 했다면...검사해서...무시한다..-_-
+		// If the speaker spoke in the guild combat map... check and ignore..-_-
 		if( IsValidObj( pMover ) && pMover->GetWorld() && pMover->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 		{
 			if( pMover->IsMode(GCWAR_RENDER_SKIP_MODE) )
@@ -1409,9 +1409,9 @@ void CDPClient::OnEventMessage( OBJID objid, CAr & ar )
 
 		switch( nFlag )
 		{
-		case 0: // 꽝 이벤트 상품권
+		case 0: // Blank (no prize) event gift certificate
 			{
-				CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 800, XI_EVE_EVENT_FAIL ), vPos);	// 이벤트 꽝 이펙트.
+				CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 800, XI_EVE_EVENT_FAIL ), vPos);	// Event blank (no prize) effect.
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 			}
@@ -1422,28 +1422,28 @@ void CDPClient::OnEventMessage( OBJID objid, CAr & ar )
 				switch( dwItemID )
 				{
 				case ITEM_INDEX( 6307, II_SYS_SYS_EVE_0504M1NOTEBOOK ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 802, XI_EVE_EVENT_NOTEBOOK ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 802, XI_EVE_EVENT_NOTEBOOK ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6308, II_SYS_SYS_EVE_0504M2DCAMARA ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 803, XI_EVE_EVENT_DCAMARA ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 803, XI_EVE_EVENT_DCAMARA ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6309, II_SYS_SYS_EVE_0504M3AIRSHIP ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 804, XI_EVE_EVENT_AIRSHIP ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 804, XI_EVE_EVENT_AIRSHIP ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6310, II_SYS_SYS_EVE_0504M4USBFANLIGHT ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 805, XI_EVE_EVENT_USBFANLIGHT ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 805, XI_EVE_EVENT_USBFANLIGHT ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6311, II_SYS_SYS_EVE_0504M5BALLOON ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 806, XI_EVE_EVENT_BALLOON ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 806, XI_EVE_EVENT_BALLOON ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6312, II_SYS_SYS_EVE_0504M6GIFTTICKET ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 807, XI_EVE_EVENT_GIFTTICKET ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 807, XI_EVE_EVENT_GIFTTICKET ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6313, II_SYS_SYS_EVE_0504M7MOVIETICKET ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 808, XI_EVE_EVENT_MOVIETICKET ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 808, XI_EVE_EVENT_MOVIETICKET ), vPos );	// Event effect.
 					break;
 				case ITEM_INDEX( 6314, II_SYS_SYS_EVE_0504M8OST ):
-					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 809, XI_EVE_EVENT_OST ), vPos );	// 이벤트 이펙트.
+					pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 809, XI_EVE_EVENT_OST ), vPos );	// Event effect.
 					break;
 				default:
 					break;
@@ -1456,18 +1456,18 @@ void CDPClient::OnEventMessage( OBJID objid, CAr & ar )
 					g_WndMng.PutString( strString, NULL, 0xff0000 );
 			}
 			break;
-		case 2:		// 획득 이벤트 아이템
+		case 2:		// Acquired event item
 			{
 				g_WndMng.PutString( strString, pMover, 0xffffffff );
 				if( g_pPlayer == pMover )
 				{
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 801, XI_EVE_EVENT_WIN ), vPos);	// 이벤트 꽝 이펙트.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 801, XI_EVE_EVENT_WIN ), vPos);	// Event blank (no prize) effect.
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
 			}
 			break;
-		case 3:		// 아이뎀 추가시 실패
+		case 3:		// Failed when adding item
 			{
 				if( g_pPlayer == pMover )
 					g_WndMng.PutString( prj.GetText( TID_GAME_LACKSPACE ), NULL, prj.GetTextColor( TID_GAME_LACKSPACE ) ); //0xff0000 );
@@ -1507,7 +1507,7 @@ void CDPClient::OnAllAction( CAr & ar )
 	{
 		if( bCharacter )
 		{
-			// 캐릭터 이름 변경
+			// Change character name
 			if( !g_WndMng.m_pWndChangeName )
 			{
 				g_WndMng.m_pWndChangeName		= new CWndChangeName;
@@ -1537,7 +1537,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 	{
 		if( pCtrl->GetType() == OT_MOVER )
 		{
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 			CMover* pMover	= (CMover*)pCtrl;
 			if( pMover->m_pet.GetObj() )
 			{
@@ -1610,7 +1610,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 			}
 		}
 		
-		if( pCtrl == g_pShip )	// 이 루틴은 못탈수 있다구함 - 현민씨가...
+		if( pCtrl == g_pShip )	// They say this routine may not be able to ride - Hyeonmin said...
 		{
 			g_pShip	= NULL;
 		}
@@ -1652,14 +1652,14 @@ void CDPClient::OnShipActMsg( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
 	{
-		CShip *pShip = prj.GetShip( idShip );		// pMover가 타고 있는 배.
+		CShip *pShip = prj.GetShip( idShip );		// The ship that pMover is riding.
 		if( IsValidObj( pShip ) )
 		{
 			pShip->SendActMsg( (OBJMSG)dwMsg, nParam1, nParam2 );
 		}
 	}
 //		if( idShip != pShip->GetId() )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "서버로부터 온 배의 아이디(%d)와 클라의 아이디(%d)가 다르다" ), idShip, pShip->GetId() );
+//			FLERROR_LOG( PROGRAM_NAME, _T( "The ship id (%d) from the server differs from the client's id (%d)" ), idShip, pShip->GetId() );
 		
 }
 
@@ -1679,7 +1679,7 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 		dwFakeDamage = dwHit;
 	}
 
-	CMover* pMover	= prj.GetMover( objid );	// 데미지 받는 대상.
+	CMover* pMover	= prj.GetMover( objid );	// Target receiving the damage.
 	
 	D3DXVECTOR3 vPos;
 	FLOAT		fAngle;
@@ -1700,10 +1700,10 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 	{
 		pMover->IncHitPoint( (int)( (-1) * (int)( dwHit ) ) );
 
-		if( pMover->m_pActMover->IsSit() )		// 앉아있다가 맞으면 앉기해제 한다.
+		if( pMover->m_pActMover->IsSit() )		// If hit while sitting, cancel sitting.
 			pMover->m_pActMover->ResetState( OBJSTA_MOVE_ALL );
 		
-		// 맞는놈이 플레이어거나 / 때리는놈이 플레이어일때만 데미지정보를 보여줌.
+		// Show damage info only when the one being hit is a player / or the one hitting is a player.
 		CObj* pObj = g_pPlayer->GetWorld()->GetObjFocus();
 
 		if( pMover->IsActiveMover() )
@@ -1726,10 +1726,10 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 			goto g_PASS;
 //			return;
 		
-		// 옵션에서 모든데미지 표시체크가 되었다면 
+		// If the option to show all damage is checked
 		if( g_Option.m_bDamageRender )
 		{
-			// 반경 30미터안에 있는 넘들만 표시
+			// Display only for those within a 30 meter radius
 			if( g_pPlayer->IsRangeObj( pMover->GetPos(), 30 ) )
 				goto g_PASS;
 		}
@@ -1747,14 +1747,14 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 		if( pMover->IsActiveMover() || ( pAttacker->GetType() == OT_MOVER && ((CMover *)pAttacker)->IsActiveMover() ) ) 
 		{
 g_PASS:
-			// 시전중이라면 캔슬시킴
+			// If casting, cancel it
 			if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) && ( pMover == g_pPlayer || pAttacker == g_pPlayer ) )
 			{
 				SendStateModeCancel( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );
 			}
 		
 
-			if( dwAtkFlags & AF_BLOCKING )		// 블록일 때 
+			if( dwAtkFlags & AF_BLOCKING )		// When blocked
 			{
 				D3DXVECTOR3 vPos = pMover->GetPos();
 				vPos.y += 1.5f;
@@ -1801,7 +1801,7 @@ g_PASS:
 			}
 			else
 			{
-				if( dwAtkFlags & AF_CRITICAL )		// 크리티컬일때
+				if( dwAtkFlags & AF_CRITICAL )		// When critical
 				{
 					D3DXVECTOR3 vPos = pMover->GetPos();
 					vPos.y += 1.5f;
@@ -1830,24 +1830,24 @@ g_PASS:
 				
 				if( dwAtkFlags & AF_FLYING )
 				{
-					if( (pMover->m_pActMover->GetState() != OBJSTA_STUN) )			//gmpbigsun: -_-의미없는 비교다. 0x01 대기상태가 켜져있는것이 대부분이다.
+					if( (pMover->m_pActMover->GetState() != OBJSTA_STUN) )			//gmpbigsun: -_-meaningless comparison. The 0x01 standby state is on most of the time.
 					{
 						pMover->m_pActMover->SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_FLY );
 						pMover->SetMotion( MTI_DMGFLY, ANILOOP_CONT );
 						if( pAttacker )
 						{
-							((CMover *)pAttacker)->m_pActMover->SendActMsg( OBJMSG_STOP );		// 어태커는 날려보낸 후엔 일단 서자.
-							pMover->m_pActMover->DoDamageFly( pAttacker->GetAngle(), 145.0f, 0.18f );	// 어태커가 보는쪽으로 날려보냄.
+							((CMover *)pAttacker)->m_pActMover->SendActMsg( OBJMSG_STOP );		// The attacker should stop once after being knocked back.
+							pMover->m_pActMover->DoDamageFly( pAttacker->GetAngle(), 145.0f, 0.18f );	// Knock back in the direction the attacker is facing.
 						}
 					}
 				}
 			} else
-			// 어태커가 유효하지 않다고 나오는 경우 서버로 이사실을 알림.
+			// If the attacker is reported as invalid, notify the server of this.
 			{
 				if( pMover->IsActiveMover() )
 				{
 					SendError( FE_INVALIDATTACKER, (int)objidAttacker );
-					SendCorrReq( objidAttacker );		// 어태커의 좌표를 보정함.
+					SendCorrReq( objidAttacker );		// Correct the attacker's coordinates.
 				}
 			}
 		}
@@ -1869,7 +1869,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 
 		if( g_pPlayer == pMover )
 		{
-			//주인공 본인이 죽었음.
+			//The protagonist himself died.
 			pMover->GetWorld()->SetObjFocus( NULL );
 			SAFE_DELETE( g_WndMng.m_pWndDuelConfirm );
 			SAFE_DELETE( g_WndMng.m_pWndPenaltyPK );
@@ -1877,15 +1877,15 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 		}
 		else if( pAttacker && g_pPlayer == pAttacker )
 		{
-			//죽은자의 공격자가 주인공임.
+			//The attacker of the dead one is the protagonist.
 			CObj* pTempObj = NULL;
 			if(( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj != NULL)
 				pTempObj = ( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj;
 
-			//gmpbigsun( 20111115 ), #20580 : 타겟 풀리는 문제
-			//Note : m_pNextTargetObj, m_pRenderTargetObj, LastTarget ... 지 맘대로 코딩해놨다.. 
-			//정체를 알수없는 target들 버그가 안생길래야 안생길수없는 미친코드들
-			//일단 주인공이 공격자인경우 현재타겟과 비교하여 타겟을 재 설정한다.
+			//gmpbigsun( 20111115 ), #20580 : Target release problem
+			//Note : m_pNextTargetObj, m_pRenderTargetObj, LastTarget ... coded however they pleased..
+			//Crazy code with unidentifiable targets where bugs cannot help but occur
+			//First, if the protagonist is the attacker, compare with the current target and reset the target.
 	
 			CWorld* pWorld = pAttacker->GetWorld( );
 			if( NULL == pWorld )
@@ -1902,11 +1902,11 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 					CCtrl* pOldTarget = static_cast< CCtrl* > ( pObj );
 					if( pOldTarget->GetId( ) == objid )
 					{
-						//기존 타겟과 죽은무버가 같을경우 타겟 클리어
+						//If the existing target and the dead mover are the same, clear the target
 						pWorld->SetObjFocus( NULL );
-						( (CWndWorld *)g_WndMng.m_pWndWorld )->SetLastTarget( NULL_ID );	//이건머임? 기존코드대로 일단 해놈.
+						( (CWndWorld *)g_WndMng.m_pWndWorld )->SetLastTarget( NULL_ID );	//What is this? Left as is for now per the existing code.
 
-						//그리고 다음타겟이 유효하면 타겟설정
+						//And then, if the next target is valid, set the target
 						if( NULL != pTempObj )
 						{
 							( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj = pTempObj;
@@ -1915,7 +1915,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 					}
 					else if( pTempObj )
 					{
-						//다음 타겟과 죽은무버가 같을경우 다음타겟 클리어
+						//If the next target and the dead mover are the same, clear the next target
 						CCtrl* pNextTarget = static_cast< CCtrl* > ( pTempObj );
 						if( pNextTarget->GetId() == objid )
 							( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj = NULL;
@@ -1925,8 +1925,8 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 			} //end of if( pObj )
 		}
 		
-		//sun: 8차 엔젤 소환 Neuz, World, Trans
-		if(pMover->IsPlayer() && pMover->m_pAngelFlag) //사망시 엔젤관련 초기화.
+		//sun: 8th Angel summon Neuz, World, Trans
+		if(pMover->IsPlayer() && pMover->m_pAngelFlag) //Reset Angel-related data on death.
 		{
 			if(pMover->m_pAngel)
 				SAFE_DELETE(pMover->m_pAngel);
@@ -1934,7 +1934,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 			pMover->m_pAngelFlag = FALSE;
 		}
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 		if((CObj*)pMover == ( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj)
 		{
 			if(( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj == ( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pRenderTargetObj)
@@ -1947,14 +1947,14 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 		}
 
 //		if( IsValidObj( (CObj*)pAttacker ) )
-		// pAttacker가 없을수도있다.
+		// pAttacker may not exist.
 		{
 			if( pAttacker )
 			{
 //				if( pMover->IsActiveMover() )
-					if( pAttacker->IsPlayer() )		// pMover를 죽인놈이 유저면
+					if( pAttacker->IsPlayer() )		// If the one who killed pMover is a user
 					{
-						pMover->m_idMurderer = pAttacker->m_idPlayer;	// pMover의 머더러에 그놈 아이디를 넣음.
+						pMover->m_idMurderer = pAttacker->m_idPlayer;	// Put that one's id into pMover's murderer.
 					}
 
 				if( pMover->IsActiveMover() || pAttacker->IsActiveMover() )
@@ -1977,17 +1977,17 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 						pMover->GetWorld()->GetID() == WI_DUNGEON_BEAR )
 						bBossDie = TRUE;
 				}
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 				else if( g_GuildCombat1to1Mng.IsPossibleMover( pMover ) )
 				{
-					// 아무처리 안함
+					// No handling
 				}
 				else
 				{
 					PlayMusic( BGM_IN_DEATH );
 				}
 				
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 				if( !g_GuildCombat1to1Mng.IsPossibleMover( pMover ) )
 				{
 					CWorld* pWorld	= pMover->GetWorld();
@@ -2008,11 +2008,11 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 				else if( pMover->GetWorld() &&  pMover->GetWorld()->IsEventArena( ) )
 				{
 					//event arena
-					//ok : 부활창 띄우면 안댐
+					//ok : Must not show the resurrection window
 				}
 				else
 				{
-					if( NULL == g_WndMng.m_pWndRevival )		// 부활창 띄움
+					if( NULL == g_WndMng.m_pWndRevival )		// Show the resurrection window
 					{
 						g_WndMng.m_pWndRevival	= new CWndRevival;
 						g_WndMng.m_pWndRevival->Initialize( &g_WndMng, 0 );
@@ -2026,7 +2026,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 				
 				CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
-				((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack = FALSE;		// g_pPlayer가 죽었으면 오토어택 해제시킴
+				((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack = FALSE;		// If g_pPlayer died, cancel auto attack
 			}
 			CWndWorld* pWndWorld	= (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 			if( pWndWorld )
@@ -2041,7 +2041,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 /*
 void CDPClient::UpdateQuestItemText( CMover* pMover, int nItemIdx, BOOL bRemove )
 {
-	// 퀘스트 아이템과 일치하는게 들어오면 매시지 출력 
+	// Print a message when an item matching the quest item comes in
 	if( pMover->IsActiveMover() )
 	{
 		CString strTemp;
@@ -2050,7 +2050,7 @@ void CDPClient::UpdateQuestItemText( CMover* pMover, int nItemIdx, BOOL bRemove 
 		{
 			LPQUEST lpQuest = (LPQUEST) &pMover->m_aQuest[ i ];
 			QuestProp* pQuestProp = (QuestProp*)prj.m_aPropQuest.GetAt( lpQuest->m_wId );
-			// 아이템 갯수 
+			// Item count
 			for( int j = 0; j < 4; j++ )
 			{
 				if( pQuestProp->m_nEndCondItemIdx[ j ] == nItemIdx  )
@@ -2149,7 +2149,7 @@ void CDPClient::OnSetPos( OBJID objid, CAr & ar )
 
 		if( pCtrl->IsActiveObj() )
 		{
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 			CMover* pMover	= (CMover*)pCtrl;
 			if( pMover->m_pet.GetObj() )
 			{
@@ -2174,15 +2174,15 @@ void CDPClient::OnSetPos( OBJID objid, CAr & ar )
 			}
 			*/
 
-//			pWorld->ReadWorld( vPos, FALSE );		// 타 캐릭터까지 리드 월드를 하더라 이것땜에 블링크윙 쓰면 멈추는 현상생김.
+//			pWorld->ReadWorld( vPos, FALSE );		// ReadWorld was also performed for other characters, which caused a freeze when using Blink Wing.
 			pCtrl->SetPos( vPos );
-			if( pCtrl->GetType() == OT_SHIP )		// 배의 경우 
-				pCtrl->UpdateLocalMatrix();			// 매트릭스 갱신.
+			if( pCtrl->GetType() == OT_SHIP )		// For a ship
+				pCtrl->UpdateLocalMatrix();			// Update matrix.
 		}
 
 		if( pCtrl->GetType() == OT_MOVER )
 		{
-//sun: 9, 9-10차 펫
+//sun: 9, 9-10th pet
 			CMover* pMover	= (CMover*)pCtrl;
 			if( pMover->m_pet.GetObj() )
 			{
@@ -2221,8 +2221,8 @@ void CDPClient::OnSetPosAngle( OBJID objid, CAr & ar )
 		{
 			pCtrl->SetPos( vPos );
 			pCtrl->SetAngle( fAngle );
-//			if( pCtrl->GetType() == OT_SHIP )		// 배의 경우 
-			pCtrl->UpdateLocalMatrix();			// 매트릭스 갱신.
+//			if( pCtrl->GetType() == OT_SHIP )		// For a ship
+			pCtrl->UpdateLocalMatrix();			// Update matrix.
 		}
 	}
 }
@@ -2237,22 +2237,22 @@ void CDPClient::OnReplace( CAr & ar )
 	ar >> dwWorldID;
 	ar >> vPos;
 
-	g_WndMng.CloseBoundWindow(); // 월드가 바뀌면 아이템이 걸려 있거나, 아이템을 조작할 가능성이 있는 모든 창을 강제로 닫는다.
+	g_WndMng.CloseBoundWindow(); // When the world changes, forcibly close all windows that hold items or may manipulate items.
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(	CDeployManager::GetInstance()->IsReady())		
 		CDeployManager::GetInstance()->EndDeploy();
 
-	//gmpbigsun(20100621) : 기존 3개에서 6개로 늘림( 3개인 국가는 이름만 틀린 같은 이미지 )
+	//gmpbigsun(20100621) : Increased from 3 to 6 ( for countries with 3, same images with only different names )
 	char* szMapFile[] = { "MapLoading1.tga", "MapLoading2.tga", "MapLoading3.tga", "MapLoading4.tga", "MapLoading5.tga", "MapLoading6.tga" };
 
 	CString strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), szMapFile[xRandom( 0, 6 )] );
 
-	// 맵(던전) 로딩시 이미지 출력
+	// Show image when loading a map (dungeon)
 	CWorld::m_nZoomLevel = 0;
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 	if( dwWorldID == WI_WORLD_GUILDWAR || (dwWorldID >= WI_WORLD_GUILDWAR1TO1_0 && dwWorldID <= WI_WORLD_GUILDWAR1TO1_L) )
 	{
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_GuildWar.tga" );
@@ -2273,8 +2273,8 @@ void CDPClient::OnReplace( CAr & ar )
 	{
 		strPath = MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "MapLoading_Guildhouse.tga" );
 	}
-#ifdef __IMPROVE_MAP_SYSTEM	//신규맵 로딩 이미지
-	else if( dwWorldID == WI_INSTANCE_RUSTIA || WI_INSTANCE_RUSTIA_1 == dwWorldID )		//gmpbigsun : 야생러스티아 추가
+#ifdef __IMPROVE_MAP_SYSTEM	//New map loading image
+	else if( dwWorldID == WI_INSTANCE_RUSTIA || WI_INSTANCE_RUSTIA_1 == dwWorldID )		//gmpbigsun : Added Wild Rustia
 	{
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_Rustia.tga" );
 	}
@@ -2351,7 +2351,7 @@ void CDPClient::OnReplace( CAr & ar )
 #endif
 	else
 	{
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 		if( pWndWorld && g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_ENTRANCE)
 			pWndWorld->m_dwGuildCombatTime = 0xffffffff;
 	}
@@ -2360,11 +2360,11 @@ void CDPClient::OnReplace( CAr & ar )
 
 	g_Neuz.m_TexLoading.LoadTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff, FALSE );
 
-	//gmpbigsun(20100621) : 어떠한 이유로든 로딩이 되지 않았을때 기본이미지로 다시 시도한다.
+	//gmpbigsun(20100621) : If loading failed for any reason, retry with the default image.
 	if( NULL == g_Neuz.m_TexLoading.m_pTexture )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "MapLoading Texture error, filename %s" ), strPath );
-		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading2.tga" );	//바꾸기전 기본 시작 이미지 이름
+		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading2.tga" );	//Default start image name before the change
 		g_Neuz.m_TexLoading.LoadTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff, FALSE );
 	}
 	
@@ -2373,7 +2373,7 @@ void CDPClient::OnReplace( CAr & ar )
 	if(SUCCEEDED(g_Neuz.m_pd3dDevice->BeginScene()))
 	{
 		// render
-//sun: Wide및 고해상도 추가
+//sun: Added Wide and high resolution
 		int wideOffsetX = 0;
 		
 		if(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800)) //Wide Offset
@@ -2405,7 +2405,7 @@ void CDPClient::OnReplace( CAr & ar )
 
 		g_Neuz.m_2DRender.RenderTexture( CPoint(0 + wideOffsetX, 0), &g_Neuz.m_TexLoading, g_Neuz.m_nTexAlpha );		
 
-		//sun: Wide및 고해상도 추가( < 9 )
+		//sun: Added Wide and high resolution( < 9 )
 		//g_Neuz.m_TexLoading.m_size = CSize(FULLSCREEN_WIDTH, FULLSCREEN_HEIGHT);
 		//g_Neuz.m_2DRender.RenderTexture( CPoint(0,0), &g_Neuz.m_TexLoading, g_Neuz.m_nTexAlpha );
 
@@ -2418,7 +2418,7 @@ void CDPClient::OnReplace( CAr & ar )
 	
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
-		// 길드대전 맵이면 시간을 초저녁으로 강제 셋팅한다..(분위기상) ^^
+		// If it is a guild war map, force the time to early evening.. (for atmosphere) ^^
 		g_GameTimer.SetFixed( TRUE );		
 		g_GameTimer.SetTime( 0, 19, 0, 0 );
 	}
@@ -2486,7 +2486,7 @@ void CDPClient::OnDoEquip( OBJID objid, CAr & ar )
 
 			pPlayer->DoEquip( pItemElem, fEquip, nPart );
 			if( g_pBipedMesh )
-				// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+				// sun: 8th hair shop related fixes and plastic surgery feature added.
 			{
 				CMover::UpdateParts( pPlayer->GetSex(), pPlayer->m_dwSkinSet, pPlayer->m_dwFace, pPlayer->m_dwHairMesh, pPlayer->m_dwHeadMesh, pPlayer->m_aEquipInfo, g_pBipedMesh, &pPlayer->m_Inventory );
 				CWndBeautyShop* pWndBeautyShop = (CWndBeautyShop*)g_WndMng.GetWndBase(APP_BEAUTY_SHOP_EX);
@@ -2497,7 +2497,7 @@ void CDPClient::OnDoEquip( OBJID objid, CAr & ar )
 					pWndFaceShop->UpdateModels();
 			}
 
-			// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+			// sun: 8th hair shop related fixes and plastic surgery feature added.( < 8 )
 			//CMover::UpdateParts( pPlayer->GetSex(), pPlayer->m_dwSkinSet, pPlayer->m_dwFace, pPlayer->m_dwHairMesh, pPlayer->m_dwHeadMesh, pPlayer->m_aEquipInfo, g_pBipedMesh, &pPlayer->m_Inventory );
 
 			if( g_WndMng.m_pWndBeautyShop && g_WndMng.m_pWndBeautyShop->m_pModel )
@@ -2511,7 +2511,7 @@ void CDPClient::OnDoEquip( OBJID objid, CAr & ar )
 				pWndInventory->UpdateParts();
 			}
 			
-			// 비행체 탑승 및 해제시 동기
+			// Sync when boarding and dismounting flying vehicles
 			//if( fEquip && pItemElem->GetProp()->dwParts == PARTS_RIDE )
 			//	g_DPlay.SendPlayerBehavior();
 		}
@@ -2556,9 +2556,9 @@ void CDPClient::OnConfirmTrade( OBJID objid, CAr & ar )
 	CMover* pTrader	= prj.GetMover( objid );
 	if( pTrader != NULL )
 	{ 
-		// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-		// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-		// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
+		// Request-type message boxes can come in multiple at once, regardless of my will.
+		// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+		// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
 		//SAFE_DELETE( g_WndMng.m_pWndConfirmTrade );
 		if( g_Option.m_bTrade == FALSE )
 		{
@@ -2595,7 +2595,7 @@ void CDPClient::OnConfirmTrade( OBJID objid, CAr & ar )
 			return;
 		}
 		
-		//sun: 8차 엔젤 소환 Neuz, World, Trans
+		//sun: 8th Angel summon Neuz, World, Trans
 		pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 		if( pWndBaseBuf )
 		{
@@ -2634,7 +2634,7 @@ void CDPClient::OnTradePut( OBJID objid, CAr & ar )
 void CDPClient::OnTradePutError( OBJID objid, CAr & ar )
 {
 	g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0054) ) );
-//	g_WndMng.OpenMessageBox( "확인이 되었으므로 더이상 거래목록를 추가나 제거할수가 없습니다." );
+//	g_WndMng.OpenMessageBox( "It has been confirmed, so you can no longer add or remove from the trade list." );
 }
 
 void CDPClient::OnTradePull( OBJID objid, CAr & ar )
@@ -2773,12 +2773,12 @@ void CDPClient::OnTradeCancel( OBJID objid, CAr & ar )
 	{
 		if( uidPlayer != g_pPlayer->m_idPlayer )
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0002) ) );
-//			g_WndMng.OpenMessageBox( "거래 거절상태입니다." );
+//			g_WndMng.OpenMessageBox( "The trade is in rejected state." );
 	}
 	else
 	{
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0003) ) );
-//		g_WndMng.OpenMessageBox( "거래가 취소 되었습니다." );
+//		g_WndMng.OpenMessageBox( "The trade was cancelled." );
 		CWndTradeConfirm* pWndTradeConfirm = (CWndTradeConfirm*)g_WndMng.GetWndBase( APP_TRADE_CONFIRM );
 		if( pWndTradeConfirm )
 		{
@@ -2797,7 +2797,7 @@ void CDPClient::OnTradelastConfirmOk( OBJID objid, CAr & ar )
 		if( pWndTradeConfirm )
 		{
 			pWndTradeConfirm->bMsg = TRUE;
-			//CString str = "승인을 할동안 기다려 주십시요";
+			//CString str = "Please wait while approval is pending";
 			CString str = prj.GetText(TID_GAME_WAITCOMFIRM);
 			CWndStatic* pWndStatic = (CWndStatic*)pWndTradeConfirm->GetDlgItem( WIDC_STATIC1 );
 			pWndStatic->SetTitle( str );
@@ -2838,7 +2838,7 @@ void CDPClient::OnTradeOk( OBJID objid, CAr & ar )
 			{
 				CString str;
 				str.Format( prj.GetText( TID_GAME_TRADEACCPET ), g_pPlayer->m_vtInfo.GetOther()->GetName() );
-				g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_TRADEACCPET ) );  // 상대방이 거래를 확인하였습니다.
+				g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_TRADEACCPET ) );  // The other party confirmed the trade.
 			}
 		}
 	}
@@ -2969,7 +2969,7 @@ void CDPClient::OnGetItemGuildBank( OBJID objid, CAr & ar )
 
 			if( cbCloak != 1 )
 			{
-				//망토를 사지 않은 경우 공헌도를 하락시킨다.
+				//If the cloak was not bought, decrease the contribution.
 				g_pPlayer->GetGuild()->DecrementMemberContribution( playerID, Gold, 0 );
 			}
 			UpdateGuildWnd();
@@ -2993,7 +2993,7 @@ void CDPClient::OnGetItemGuildBank( OBJID objid, CAr & ar )
 
 			if( cbCloak != 1 )
 			{
-				//망토를 사지 않은 경우 공헌도를 하락시킨다.
+				//If the cloak was not bought, decrease the contribution.
 				g_pPlayer->GetGuild()->DecrementMemberContribution( playerID, Gold, 0 );
 			}
 			UpdateGuildWnd();
@@ -3084,13 +3084,13 @@ void CDPClient::OnBankWindow( OBJID objid, CAr & ar )
 	SAFE_DELETE( g_WndMng.m_pWndBank );
 	SAFE_DELETE( g_WndMng.m_pWndConfirmBank );
 	SAFE_DELETE( g_WndMng.m_pWndBankPassword );
-	if( nMode ) // 확인창
+	if( nMode ) // Confirmation window
 	{
 		g_WndMng.m_pWndConfirmBank = new CWndConfirmBank;
 		g_WndMng.m_pWndConfirmBank->SetItem( dwId, dwItemId );
 		g_WndMng.m_pWndConfirmBank->Initialize( NULL, APP_CONFIRM_BANK );
 	}
-	else // 변경창
+	else // Change window
 	{
 		g_WndMng.m_pWndBankPassword = new CWndBankPassword;
 		g_WndMng.m_pWndBankPassword->SetItem( dwId, dwItemId );
@@ -3138,13 +3138,13 @@ void CDPClient::OnChangeBankPass( OBJID objid, CAr & ar )
 	SAFE_DELETE( g_WndMng.m_pWndBank );
 	SAFE_DELETE( g_WndMng.m_pWndConfirmBank );
 	SAFE_DELETE( g_WndMng.m_pWndBankPassword );
-	if( nMode ) // 패스워드가 바꿨음..
+	if( nMode ) // The password was changed..
 	{
 		g_WndMng.m_pWndConfirmBank = new CWndConfirmBank;
 		g_WndMng.m_pWndConfirmBank->SetItem( dwId, dwItemId );
 		g_WndMng.m_pWndConfirmBank->Initialize( NULL, APP_CONFIRM_BANK );
 	}
-	else	// 암호가 틀려서 못 바꿈
+	else	// Could not change because the password is wrong
 	{
 		g_WndMng.m_pWndBankPassword = new CWndBankPassword;
 		g_WndMng.m_pWndBankPassword->SetItem( dwId, dwItemId );
@@ -3152,7 +3152,7 @@ void CDPClient::OnChangeBankPass( OBJID objid, CAr & ar )
 		g_WndMng.m_pWndBankPassword->Initialize( NULL, APP_BANK_PASSWORD );				
 
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0028) ) );
-//		g_WndMng.OpenMessageBox( "암호가 틀렸습니다. 다시 입력해주세요" );
+//		g_WndMng.OpenMessageBox( "The password is wrong. Please enter it again" );
 	}
 }
 
@@ -3166,13 +3166,13 @@ void CDPClient::OnConfirmBankPass( OBJID objid, CAr & ar )
 	SAFE_DELETE( g_WndMng.m_pWndBank );
 	SAFE_DELETE( g_WndMng.m_pWndConfirmBank );
 	SAFE_DELETE( g_WndMng.m_pWndBankPassword );
-	if( nMode ) // 패스워드 확인 됬음.
+	if( nMode ) // Password confirmed.
 	{
 		g_WndMng.CreateApplet( APP_INVENTORY );
 		g_WndMng.m_pWndBank = new CWndBank;
 		g_WndMng.m_pWndBank->Initialize( &g_WndMng, APP_COMMON_BANK );
 	}
-	else	// 암호가 틀려서 못 바꿈
+	else	// Could not change because the password is wrong
 	{
 		g_WndMng.m_pWndConfirmBank = new CWndConfirmBank;
 		g_WndMng.m_pWndConfirmBank->SetItem( dwId, dwItemId );
@@ -3259,7 +3259,7 @@ void CDPClient::OnUpdateVendor( OBJID objid, CAr & ar )
 	}
 }
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 // void CDPClient::OnUpdateItemEx( OBJID objid, CAr & ar )
 // {
 // 	unsigned char id;
@@ -3385,14 +3385,14 @@ void CDPClient::OnSetLevel( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
-		if( (int)wLevel > pMover->m_nLevel )	// 레벨업 된상황이면 
+		if( (int)wLevel > pMover->m_nLevel )	// If leveled up
 		{
 			if( pMover->m_pActMover && ( pMover->m_pActMover->IsState( OBJSTA_STAND ) || pMover->m_pActMover->IsState( OBJSTA_STAND2 )) )
 				pMover->SetMotion( MTI_LEVELUP, ANILOOP_1PLAY, MOP_FIXED );
-			CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 42, XI_GEN_LEVEL_UP01 ), pMover->GetPos(), pMover->GetId() );	// 레벨업 이펙트.
+			CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 42, XI_GEN_LEVEL_UP01 ), pMover->GetPos(), pMover->GetId() );	// Level up effect.
 		}
 
-		//현재 클라와 동기화가 안된 상황 - 기본 정보만 일단 셋팅 틱처리하는 부분이 수정되면 자동으로 Hp, Mp는 동기화가 될듯.
+		//Currently not synchronized with the client - set only basic info for now; once the tick processing part is fixed, Hp and Mp should sync automatically.
 		pMover->m_nLevel	= (int)wLevel;
 		pMover->m_nHitPoint = pMover->GetMaxHitPoint();
 		pMover->m_nManaPoint = pMover->GetMaxManaPoint();
@@ -3407,8 +3407,8 @@ void CDPClient::OnSetFlightLevel( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
-		if( (int)wFlightLv > pMover->GetFlightLv() )	// 레벨업 된상황이면 
-			CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 42, XI_GEN_LEVEL_UP01 ), pMover->GetPos(), pMover->GetId() );	// 레벨업 이펙트.
+		if( (int)wFlightLv > pMover->GetFlightLv() )	// If leveled up
+			CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 42, XI_GEN_LEVEL_UP01 ), pMover->GetPos(), pMover->GetId() );	// Level up effect.
 		pMover->SetFlightLv( wFlightLv );
 	}
 }
@@ -3450,7 +3450,7 @@ void CDPClient::OnSetExperience( OBJID objid, CAr & ar )
 						g_Caption1.AddCaption(  prj.GetText( TID_GAME_SKILLPOINT_UP ), NULL );// CWndBase::m_Theme.m_pFontCaption );
 #ifdef __SKILL_UI16
 					g_WndMng.m_pWndWorld->GetAdvMgr()->AddAdvButton(APP_SKILL4);
-#else	//sun: 9차 전승관련 Clienet
+#else	//sun: 9th Succession-related Client
 					g_WndMng.m_pWndWorld->GetAdvMgr()->AddAdvButton(APP_SKILL3);
 #endif //__SKILL_UI16
 				}
@@ -3461,7 +3461,7 @@ void CDPClient::OnSetExperience( OBJID objid, CAr & ar )
 		{
 #ifdef __SKILL_UI16
 			CWndSkill_16* pSkillTree = ( CWndSkill_16* )g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession-related Client
 			CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 			if( pSkillTree && nSP != nSkillPoint )
@@ -3497,16 +3497,16 @@ void CDPClient::OnRevivalBySkillMessage()
 	}
 }
 
-// objid를 부활시킴.
+// Resurrect objid.
 void CDPClient::OnRevivalBySkill( OBJID objid )
 {
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
 	{
-		pMover->m_pActMover->SendActMsg( OBJMSG_RESURRECTION );	// 부활모드로 전환.
-		if( g_WndMng.m_pWndRevival && pMover->IsActiveMover() )		// 주인공 캐릭일경우 부활창이 떠있으면 
+		pMover->m_pActMover->SendActMsg( OBJMSG_RESURRECTION );	// Switch to resurrection mode.
+		if( g_WndMng.m_pWndRevival && pMover->IsActiveMover() )		// If it is the protagonist character and the resurrection window is open
 		{
-			g_WndMng.m_pWndRevival->Destroy();	// 없앤다.
+			g_WndMng.m_pWndRevival->Destroy();	// Remove it.
 		}
 	}
 }
@@ -3529,7 +3529,7 @@ void CDPClient::OnRevivalLodestar( OBJID objid )
 	{
 		pMover->m_pActMover->ClearState();
 
-//sun: 9차 추가분
+//sun: 9th additions
 		int nRate;
 		int nLevel	= pMover->GetLevel();
 		if( nLevel == 1 )	nRate	= 8;
@@ -3559,7 +3559,7 @@ void CDPClient::OnRevivalLodelight( OBJID objid )
 	{
 		pMover->m_pActMover->ClearState();
 
-//sun: 9차 추가분
+//sun: 9th additions
 		pMover->SetHitPoint( pMover->GetMaxHitPoint() / 5 );
 
 		if( pMover->IsActiveMover() && g_WndMng.m_pWndResurrectionConfirm )
@@ -3619,8 +3619,8 @@ void CDPClient::OnSetStatLevel( OBJID objid, CAr & ar )
 		pMover->m_Stat.SetRemainStatPoint( nRemainGP );
 		if( g_pPlayer == pMover )
 		{
-//sun: 13, 캐릭터정보창 리뉴얼
-			//CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CHARACTER3 );		//gmpbigsun(20100625) : define제거중 쓰지 않는거 발견
+//sun: 13, Character info window renewal
+			//CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CHARACTER3 );		//gmpbigsun(20100625) : found unused while removing defines
 			
 			g_WndMng.PutString( lpString, NULL, dwColor );
 		}
@@ -3642,15 +3642,15 @@ void CDPClient::OnSetChangeJob( OBJID objid, CAr & ar )
 			pMover->m_aJobSkill[ i ].dwLevel = 0;
 		}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 		ar.Read( (void*)&pMover->m_aJobSkill[ 0 ], sizeof(SKILL) *  ( MAX_JOB_SKILL + MAX_EXPERT_SKILL + MAX_PRO_SKILL + MAX_MASTER_SKILL + MAX_HERO_SKILL + MAX_LEGEND_HERO_SKILL ) );
 
-		DWORD dwJobLv[MAX_JOB];	// 사용하지 않는다.
+		DWORD dwJobLv[MAX_JOB];	// Not used.
 		ar.Read( (void*)dwJobLv, sizeof(DWORD) * MAX_JOB );
 
 #ifdef __SKILL_UI16
 		CWndSkill_16* pSkillTree = ( CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession-related Client
 		CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 
@@ -3688,7 +3688,7 @@ void CDPClient::OnSetChangeJob( OBJID objid, CAr & ar )
 			ar.Read( (void*)&TempMover.m_aJobSkill[ MAX_JOB_SKILL ], sizeof(SKILL) *  ( MAX_EXPERT_SKILL ) );
 		}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 
 		else if( TempMover.IsLegendHero() == TRUE )
 		{
@@ -3707,7 +3707,7 @@ void CDPClient::OnSetChangeJob( OBJID objid, CAr & ar )
 			ar.Read( (void*)&TempMover.m_aJobSkill[ MAX_EXPERT_SKILL ], sizeof(SKILL) *  ( MAX_PRO_SKILL ) );
 		}
 
-		DWORD dwJobLv[MAX_JOB];	// 사용하지 않는다.
+		DWORD dwJobLv[MAX_JOB];	// Not used.
 		ar.Read( (void*)dwJobLv, sizeof(DWORD) * MAX_JOB );
 	}
 }
@@ -3725,7 +3725,7 @@ void CDPClient::OnSetNearChangeJob( OBJID objid, CAr & ar )
 		{
 			ar.Read( (void*)&pMover->m_aJobSkill[ MAX_JOB_SKILL ], sizeof(SKILL) *  ( MAX_EXPERT_SKILL ) );
 		}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 		else if( pMover->IsLegendHero() == TRUE )
 		{
 			ar.Read( (void*)&pMover->m_aJobSkill[ MAX_EXPERT_SKILL ], sizeof(SKILL) *  ( MAX_PRO_SKILL + MAX_MASTER_SKILL + MAX_HERO_SKILL ) );
@@ -3762,7 +3762,7 @@ void CDPClient::OnSetNearChangeJob( OBJID objid, CAr & ar )
 			ar.Read( (void*)&TempMover.m_aJobSkill[ MAX_JOB_SKILL ], sizeof(SKILL) *  ( MAX_EXPERT_SKILL ) );
 		}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 		else if( TempMover.IsLegendHero() == TRUE )
 		{
 			ar.Read( (void*)&TempMover.m_aJobSkill[ MAX_EXPERT_SKILL ], sizeof(SKILL) *  ( MAX_PRO_SKILL + MAX_MASTER_SKILL + MAX_HERO_SKILL + MAX_LEGEND_HERO_SKILL ) );
@@ -3900,7 +3900,7 @@ void CDPClient::OnRangeAttack( OBJID objid, CAr & ar )
 	DWORD dwItemID;
 
 	ar >> dwAtkMsg >> id >> nParam2 >> nPower >> idSfxHit;
-	dwItemID = nParam2;	// NULL_ID나 0이 올수 있음.
+	dwItemID = nParam2;	// NULL_ID or 0 may come.
 	CMover* pMover	= prj.GetMover( objid );
 	CMover* pTarget = prj.GetMover( id );
 
@@ -3922,7 +3922,7 @@ void CDPClient::OnAttackSP( OBJID objid, CAr & ar )
 	DWORD dwItemID;
 	
 	ar >> dwAtkMsg >> id >> nParam2 >> nParam3;
-	dwItemID = nParam2;	// NULL_ID나 0이 올수 있음.
+	dwItemID = nParam2;	// NULL_ID or 0 may come.
 	CMover* pMover	= prj.GetMover( objid );
 	CMover* pTarget = prj.GetMover( id );
 	if( IsValidObj( pMover ) ) 
@@ -3943,7 +3943,7 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
-		pMover->m_dwReqFlag &= (~REQ_USESKILL);	// 응답 받았음.
+		pMover->m_dwReqFlag &= (~REQ_USESKILL);	// Response received.
 //sun: 8, //__S8_PK
 // 		BOOL bSuccess = pMover->DoUseSkill( 0, -1, id, (SKILLUSETYPE)nUseType, FALSE, nCastingTime, dwSkill, dwLevel );
 // 		if( bSuccess )
@@ -3973,31 +3973,31 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 				}
 			}
 
-			//gmpbigsun( 20111215 ) taskbar에 알림
+			//gmpbigsun( 20111215 ) Notify on the taskbar
 			if( pMover->IsActiveMover() && g_WndMng.m_pWndTaskBar )
 				g_WndMng.m_pWndTaskBar->UsedSkill( nUseType );
 
 			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill성공 %d, " ), dwSkill );
 			
-			if( g_Option.m_bAutoAttack && pMover->IsActiveMover() )		// 여기야여기 - 자동공격 ON
+			if( g_Option.m_bAutoAttack && pMover->IsActiveMover() )		// Here it is - auto attack ON
 			{
 				PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 				if( pItemProp )
 				{   
-					// 손에 들고 있는게 스태프나 치어스틱이 아닐때만 자동공격.
-//sun: 11, 타겟 표시 방법 변경
+					// Auto attack only when what is held in hand is not a staff or cheer stick.
+//sun: 11, Target display method change
 					if( pItemProp->dwItemKind3 != IK3_STAFF && pItemProp->dwItemKind3 != IK3_CHEERSTICK && pItemProp->dwItemKind3 != IK3_WAND )
 					{
 						SkillProp* pSkillProp;
 						pSkillProp = prj.GetSkillProp( dwSkill );
-						//자기 자신에게 시전하는 스킬일 경우 타겟이 있으면 자동공격 시작되는 문제 수정.
-//sun: 10차 전승시스템	Neuz, World, Trans
+						//Fixed the problem where auto attack started if there was a target when casting a skill on oneself.
+//sun: 10th Succession system	Neuz, World, Trans
 						if( g_WndMng.m_pWndWorld && pSkillProp && pSkillProp->dwExeTarget != EXT_SELFCHGPARAMET && 
-							dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //영웅 나이트의 리콜 스킬은 공격 스킬아님.
-							//pSkillProp->dwUseChance == WUI_NOW && dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //영웅 나이트의 리콜 스킬은 공격 스킬아님.
+							dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //The Hero Knight's recall skill is not an attack skill.
+							//pSkillProp->dwUseChance == WUI_NOW && dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //The Hero Knight's recall skill is not an attack skill.
 
 						{
-							g_WndMng.m_pWndWorld->m_bAutoAttack = TRUE;		// 스킬공격 시작되면 자동공격도 시작.
+							g_WndMng.m_pWndWorld->m_bAutoAttack = TRUE;		// When a skill attack starts, auto attack also starts.
 						}
 					}
 				}
@@ -4015,8 +4015,8 @@ void CDPClient::OnClearUseSkill( OBJID objid )
 	CMover *pMover = prj.GetMover( objid );
 	if( IsInvalidObj(pMover) )	return;
 
-	pMover->m_dwReqFlag &= (~REQ_USESKILL);	// 응답 받았음.
-	if( pMover->IsActiveMover() )		// g_pPlayer일경우 
+	pMover->m_dwReqFlag &= (~REQ_USESKILL);	// Response received.
+	if( pMover->IsActiveMover() )		// If g_pPlayer
 	{
 		CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 		if( pTaskBar )
@@ -4024,7 +4024,7 @@ void CDPClient::OnClearUseSkill( OBJID objid )
 			g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );
 			if( pTaskBar->m_nExecute != 0 )
 			{
-				pTaskBar->m_nExecute = 0;		// 실제 스킬바 사용중으로 전환.
+				pTaskBar->m_nExecute = 0;		// Switch to actually using the skill bar.
 				pTaskBar->OnCancelSkill( );		//added by gmpbigsun
 			}
 		}
@@ -4054,7 +4054,7 @@ void CDPClient::OnSetFuel( OBJID objid, CAr & ar )
 	if( IsValidObj( (CObj*)pPlayer ) ) 
 	{
 		pPlayer->m_nFuel = nFuel;
-		if( nFuel == 0 )	// 연료가 없으면 제자리에 멈춤
+		if( nFuel == 0 )	// If there is no fuel, stop in place
 			pPlayer->SendActMsg( OBJMSG_ACC_STOP );	
 		pPlayer->m_tmAccFuel = tmAccFuel;
 	}
@@ -4066,39 +4066,39 @@ void CDPClient::OnCreateSfxObj( OBJID objid, CAr & ar )
 {
 	DWORD dwSfxObj;
 	float	x, y, z;
-	BOOL	bFlag;				// 0이면 고정 1이면 따라다니기
+	BOOL	bFlag;				// 0 means fixed, 1 means follow
 	ar >> dwSfxObj >> x >> y >> z;
 	ar >> bFlag;
 
-	D3DXVECTOR3 vWorld( x, y, z );		// 이 좌표가 지정되어 있다면 여기다 sfx를 생성.
+	D3DXVECTOR3 vWorld( x, y, z );		// If this coordinate is specified, create the sfx here.
 	D3DXVECTOR3 vPos;
 
 	CCtrl* pObj	= prj.GetCtrl( objid );
 	if( IsValidObj( (CObj*)pObj ) ) 
 	{
 		OBJID idObj = pObj->GetId();
-		if( x || y || z )		// 절대좌표가 있으면 그곳을 생성 위치로 한다.
+		if( x || y || z )		// If there is an absolute coordinate, use it as the creation position.
 		{
 			idObj = NULL_ID;
 			vPos = vWorld;
 		}
 		else
-			vPos = pObj->GetPos();	// 없으면 오브젝트 좌표로 한다.
+			vPos = pObj->GetPos();	// If not, use the object coordinate.
 		CreateSfx( g_Neuz.m_pd3dDevice, dwSfxObj, vPos, idObj, vPos, idObj );
 	}
 	else
 	{
-		if( x || y || z )		// 절대좌표가 있으면 그곳을 생성 위치로 한다.
+		if( x || y || z )		// If there is an absolute coordinate, use it as the creation position.
 			CreateSfx( g_Neuz.m_pd3dDevice, dwSfxObj, vWorld, NULL_ID, vWorld, NULL_ID );
 	}
 }
 
-//sun, 11, 확율스킬 효과수정 world,neuz
+//sun, 11, Probability skill effect fix world,neuz
 void CDPClient::OnRemoveSfxObj( OBJID objid, CAr & ar )
 {
 	DWORD dwSfxObj;
 	float	x, y, z;
-	BOOL	bFlag;				// 0이면 고정 1이면 따라다니기
+	BOOL	bFlag;				// 0 means fixed, 1 means follow
 	ar >> dwSfxObj >> x >> y >> z;
 	ar >> bFlag;
 
@@ -4124,15 +4124,15 @@ void CDPClient::OnCreateSfxAllow( OBJID objid, CAr & ar )
 	CCtrl* pObj	= prj.GetCtrl( objid );
 	if( IsValidObj( (CObj*)pObj ) ) 
 	{
-		CMover* pHit = prj.GetMover( idTarget );	// 타겟의 포인터를 얻어냄.
+		CMover* pHit = prj.GetMover( idTarget );	// Get the target's pointer.
 		
 		if( IsInvalidObj(pHit) )	
 			return;						
 
 		CMover* pMover = (CMover*)pObj;
 
-		D3DXVECTOR3 vPosDest = pHit->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
-		D3DXVECTOR3 vPosSrc  = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
+		D3DXVECTOR3 vPosDest = pHit->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the launch point. Stopgap
+		D3DXVECTOR3 vPosSrc  = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the launch point. Stopgap
 
 		CSfx* pSfx = NULL;
 
@@ -4152,7 +4152,7 @@ void CDPClient::OnDefinedText( CAr & ar )
 
 	if( dwText == TID_GAME_REAPMONEY )
 	{
-		//예외처리: 돈 문자열에 ','가 들어가서 CScanner로 작업하기 원할치 않다.
+		//Exception handling: the money string contains ',', so working with CScanner is undesirable.
 		CString rString;
 		AfxExtractSubString( rString, lpString, 0, ' ' );
 		FLStrcpy( argv[0], _countof( argv[0] ), rString );
@@ -4166,7 +4166,7 @@ void CDPClient::OnDefinedText( CAr & ar )
 		s.GetToken();
 		while( s.tok != FINISHED )
 		{
-			//sun: 9,10차 제련 __ULTIMATE
+			//sun: 9,10th refine __ULTIMATE
 			s.Token.Replace( " @", "" );
 
 			FLStrcpy( argv[argc], _countof( argv[argc] ), s.Token );
@@ -4188,7 +4188,7 @@ void CDPClient::OnDefinedText( CAr & ar )
 
 void CDPClient::OnChatText( CAr & ar )
 {
-	//sun: 시스템 메세지 윈도우화
+	//sun: System message windowing
 	TCHAR lpString[1024], argv[32][256], *pargv[32];
 	int argc	= 0;
 	
@@ -4198,7 +4198,7 @@ void CDPClient::OnChatText( CAr & ar )
 
 	if( dwText == TID_GAME_REAPMONEY )
 	{
-		//예외처리: 돈 문자열에 ','가 들어가서 CScanner로 작업하기 원할치 않다.
+		//Exception handling: the money string contains ',', so working with CScanner is undesirable.
 		CString rString;
 		AfxExtractSubString( rString, lpString, 0, ' ' );
 		FLStrcpy( argv[0], _countof( argv[0] ), rString );
@@ -4212,7 +4212,7 @@ void CDPClient::OnChatText( CAr & ar )
 		s.GetToken();
 		while( s.tok != FINISHED )
 		{
-			//sun: 9,10차 제련 __ULTIMATE
+			//sun: 9,10th refine __ULTIMATE
 			s.Token.Replace( " @", "" );
 
 			FLStrcpy( argv[argc], _countof( argv[argc] ), s.Token );
@@ -4305,7 +4305,7 @@ void CDPClient::OnErrorParty( CAr & ar )
 	case ERROR_NOLEADER:
 		{
 				g_WndMng.PutString( prj.GetText( TID_GAME_PARTYNOINVATE ), NULL, prj.GetTextColor( TID_GAME_PARTYNOINVATE ) );
-				//g_WndMng.PutString( "단장이 아니라 극단에 추가 할수 없습니다.", NULL, 0xff99cc00 );
+				//g_WndMng.PutString( "Cannot add to the party because you are not the leader.", NULL, 0xff99cc00 );
 		}
 		break;
 	case ERROR_FULLPARTY:
@@ -4313,21 +4313,21 @@ void CDPClient::OnErrorParty( CAr & ar )
 			CString szMessageBuf;
 			if( 1 <= g_Party.GetLevel() && g_Party.GetLevel() <= 5 )
 			{
-				// 최대 5명
+				// Max 5 people
 				szMessageBuf = prj.GetText(TID_GAME_FULLPARTY1);
-				//szMessageBuf = "극단이 꽉 찾습니다 극단레벨 5이하는 5명까지 모집할수 있습니다. 극단레벨을 올려주세요";						
+				//szMessageBuf = "The party is full. Parties of level 5 or below can recruit up to 5 members. Please raise the party level";						
 				
 			}
 			else if( 6 <= g_Party.GetLevel() && g_Party.GetLevel() <= 9 )
 			{
-				// 최대 6명
+				// Max 6 people
 				szMessageBuf = prj.GetText(TID_GAME_FULLPARTY2);
-				//szMessageBuf = "극단이 꽉 찾습니다 극단레벨 9이하는 6명까지 모집할수 있습니다. 극단레벨을 올려주세요";						
+				//szMessageBuf = "The party is full. Parties of level 9 or below can recruit up to 6 members. Please raise the party level";						
 			}
 			else
 			{
 				szMessageBuf = prj.GetText(TID_GAME_FULLPARTY3);
-				//szMessageBuf = "극단이 꽉 찾습니다 8명까지 극단원을 모집할수 있습니다.";
+				//szMessageBuf = "The party is full. You can recruit up to 8 members.";
 			}
 
 			g_WndMng.PutString( szMessageBuf, NULL, 0xff99cc00 );
@@ -4336,13 +4336,13 @@ void CDPClient::OnErrorParty( CAr & ar )
 	case ERROR_NOPARTY:
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_NOPARTY ), NULL, prj.GetTextColor( TID_GAME_NOPARTY ) );
-			//g_WndMng.PutString( "극단이 없습니다", NULL, 0xff99cc00 );
+			//g_WndMng.PutString( "There is no party", NULL, 0xff99cc00 );
 		}
 		break;
 	case ERROR_DIFFRENTPARTY:
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_DIFFRENTPARTY ), NULL, prj.GetTextColor( TID_GAME_DIFFRENTPARTY ) );
-			//g_WndMng.PutString( "극단에 포함시킬수 없음.", NULL, 0xff99cc00 );
+			//g_WndMng.PutString( "Cannot be included in the party.", NULL, 0xff99cc00 );
 		}
 		break;
 	case ERROR_DIFFERNTUSERNAME:
@@ -4355,19 +4355,19 @@ void CDPClient::OnErrorParty( CAr & ar )
 			g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
 			g_WndMng.m_pWndPartyChangeName->Initialize();
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0033) ) );
-//			g_WndMng.OpenMessageBox( _T( "이미 다른사람이 사용하는 극단명입니다. 다시 입력해주세요" ) );
+//			g_WndMng.OpenMessageBox( _T( "This party name is already used by someone else. Please enter it again" ) );
 		}
 		break;
 	case ERROR_NOTPARTYPOINT:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0046) ) );
-//			g_WndMng.OpenMessageBox( _T( "파티 포인트가 모자라 사용할수 없습니다" ) );
+//			g_WndMng.OpenMessageBox( _T( "Cannot use because party points are insufficient" ) );
 		}
 		break;
 	case ERROR_NOTPARTYSKILL:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0019) ) );
-//			g_WndMng.OpenMessageBox( _T( "사용한 스킬은 배우지를 못했습니다." ) );
+//			g_WndMng.OpenMessageBox( _T( "The used skill has not been learned." ) );
 		}
 		break;
 	case ERROR_NOTTARGET:
@@ -4386,14 +4386,14 @@ void CDPClient::OnErrorParty( CAr & ar )
 				 
 			}
 			g_WndMng.PutString( prj.GetText( TID_GAME_NOTTARGET ), NULL, prj.GetTextColor( TID_GAME_NOTTARGET ) );
-			//g_WndMng.PutString( "타겟이 안잡혀 있거나 몬스터가 아니어서 사용할수 없습니다.", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "Cannot use because there is no target or it is not a monster.", NULL, 0xffff0000 );
 		}
 		break;
 	case ERROR_SAMLEADER:
-			g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ALREADYMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ALREADYMASTER ) ); // "이미 단장을 하고 입니다"
+			g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ALREADYMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ALREADYMASTER ) ); // "Already the leader"
 		break;
 	case ERROR_NOTMAMBER:
-			g_WndMng.PutString( prj.GetText( TID_GAME_PARTYNOTEXMEMBER ), NULL, prj.GetTextColor( TID_GAME_PARTYNOTEXMEMBER ) ); // "극단에 단원이 없습니다"
+			g_WndMng.PutString( prj.GetText( TID_GAME_PARTYNOTEXMEMBER ), NULL, prj.GetTextColor( TID_GAME_PARTYNOTEXMEMBER ) ); // "There are no members in the party"
 		break;
 	default:
 		break;
@@ -4406,7 +4406,7 @@ void CDPClient::OnAddPartyMember( CAr & ar )
 	u_long uPlayerId;
 	int nSizeofMember;
 	ar >> uPlayerId;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	char pszLeader[MAX_PLAYER]	= { 0,};
 	char pszMember[MAX_PLAYER]	= { 0,};
 	ar.ReadString( pszLeader, _countof( pszLeader ) );
@@ -4504,8 +4504,8 @@ void CDPClient::OnPartyRequest( CAr & ar )
 void CDPClient::OnPartyRequestCancel( CAr & ar )
 {
 	int nMode;
-	// 0 : 참여 거부
-	// 1 : 이미 다른극단에 포함되어 있음
+	// 0 : Refused to join
+	// 1 : Already in another party
 	u_long uLeader, uMember;
 	
 	ar >> uLeader >> uMember;
@@ -4519,7 +4519,7 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 			if( IsValidObj( (CObj*)pMember ) )
 			{
 				//sMessage = pMember->GetName();
-				//sMessage += " 님이 극단 참여를 거부하였습니다.";
+				//sMessage += " refused to join the party.";
 				sMessage.Format( prj.GetText(TID_GAME_PARTYFAILINVATE), pMember->GetName() );
 			}
 			break;
@@ -4532,12 +4532,12 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 				//sMessage = pMember->GetName();
 				if( g_Party.FindMember( uMember ) == -1 )
 				{
-					//sMessage += " 님은 이미 다른극단에 포함되어 있습니다.";
+					//sMessage += " is already in another party.";
 					sMessage.Format( prj.GetText(TID_GAME_PARTYOTHER), pMember->GetName() );
 				}
 				else
 				{
-					//sMessage += " 님은 이미 극단에 포함되어 있습니다.";
+					//sMessage += " is already in the party.";
 					sMessage.Format( prj.GetText(TID_GAME_PARTYEXISTCHR), pMember->GetName() );
 				}
 			}
@@ -4545,7 +4545,7 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 		}
 	case 2:
 		{
-			sMessage = prj.GetText(TID_GAME_PARTYFAILENTER);//"극단 참여에 실패하였습니다.";
+			sMessage = prj.GetText(TID_GAME_PARTYFAILENTER);//"Failed to join the party.";
 			break;
 		}
 	case 3:
@@ -4555,14 +4555,14 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 			{
 				//pMember->GetName();
 				//sMessage = pMember->GetName();
-				//sMessage += " 님은 극단 참여 거부상태입니다.";
+				//sMessage += " is in a state of refusing party invitations.";
 				sMessage.Format( prj.GetText(TID_GAME_PARTYDENY), pMember->GetName() );
 			}
 			break;
 		}
 	case 4:
 		{
-			sMessage = prj.GetText(TID_GAME_PARTYINVATEOTHERSVR);//"다른서버에 있어서 참여 시킬수가 없습니다";
+			sMessage = prj.GetText(TID_GAME_PARTYINVATEOTHERSVR);//"Cannot be invited because they are on another server";
 			break;
 		}
 	default:
@@ -4578,22 +4578,22 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 		{
 			if( g_Party.FindMember( uMember ) == -1 )
 			{
-				sMessage += " 님은 이미 다른극단에 포함되어 있습니다.";
+				sMessage += " is already in another party.";
 			}
 			else
 			{
-				sMessage += " 님은 이미 극단에 포함되어 있습니다.";
+				sMessage += " is already in the party.";
 			}
 			
 		}
 		else
 		{
-			sMessage += " 님이 극단 참여를 거부하였습니다.";
+			sMessage += " refused to join the party.";
 		}
 	}
 	else
 	{
-		sMessage = "극단 참여에 실패하였습니다.";
+		sMessage = "Failed to join the party.";
 	}
 */
 	g_WndMng.PutString( sMessage, NULL, 0xff99cc00 );
@@ -4612,22 +4612,22 @@ void CDPClient::OnDuelRequest( CAr & ar )
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
 	
-	// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-	// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-	// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
-	CMover *pOffer = prj.GetUserByID( uidSrc );	// 신청자의 포인터 받아옴
+	// Request-type message boxes can come in multiple at once, regardless of my will.
+	// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+	// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
+	CMover *pOffer = prj.GetUserByID( uidSrc );	// Get the requester's pointer
 	if( IsValidObj(pOffer) && pOffer->IsDie() == FALSE )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndDuelConfirm );
 		g_WndMng.m_pWndDuelConfirm = new CWndDuelConfirm;
-		FLStrcpy( g_WndMng.m_pWndDuelConfirm->m_szSrc, _countof( g_WndMng.m_pWndDuelConfirm->m_szSrc ), pOffer->GetName() );		// 듀얼 신청자의 이름을 넣음.
-		g_WndMng.m_pWndDuelConfirm->m_idSrc = pOffer->GetId();				// 듀얼 신청자의 아이디를 넣음.
+		FLStrcpy( g_WndMng.m_pWndDuelConfirm->m_szSrc, _countof( g_WndMng.m_pWndDuelConfirm->m_szSrc ), pOffer->GetName() );		// Put in the duel requester's name.
+		g_WndMng.m_pWndDuelConfirm->m_idSrc = pOffer->GetId();				// Put in the duel requester's id.
 		g_WndMng.m_pWndDuelConfirm->Initialize();
 	}
 //	pDuelConfirm->SetMember( uidSrc, uidDst );
 }
 
-// 듀얼 시작!
+// Duel start!
 void CDPClient::OnDuelStart( CAr & ar )
 {
 	int nFlag = 0;
@@ -4636,20 +4636,20 @@ void CDPClient::OnDuelStart( CAr & ar )
 	
 	ar >> nFlag;
 	
-//sun: 8, // 8차 듀얼 061226 ma
+//sun: 8, // 8th Duel 061226 ma
 	SAFE_DELETE( g_WndMng.m_pWndPartyConfirm );
 
 	CString str;
-	CMover *pTarget = prj.GetUserByID( uidTarget );		// 듀얼 대상자의 포인터
+	CMover *pTarget = prj.GetUserByID( uidTarget );		// Pointer of the duel target
 	if( IsValidObj(pTarget) )
 	{
 		switch( nFlag )
 		{
 		case 0:
 			{
-				g_pPlayer->m_nDuel = 1;		// 듀얼시작을 표시
-				g_pPlayer->m_idDuelOther = pTarget->GetId();	// 듀얼 상대의 아이디 기록해둠.
-				pTarget->m_nDuel = 1;						// 듀얼상대방에도 정보 기록함.
+				g_pPlayer->m_nDuel = 1;		// Mark the duel start
+				g_pPlayer->m_idDuelOther = pTarget->GetId();	// Record the duel opponent's id.
+				pTarget->m_nDuel = 1;						// Also record the info on the duel opponent.
 				pTarget->m_idDuelOther = g_pPlayer->GetId();
 				g_pPlayer->m_nDuelState = 104;
 				pTarget->RenderFlag( ENEMY_PVP );
@@ -4668,35 +4668,35 @@ void CDPClient::OnDuelStart( CAr & ar )
 				pTarget->ClearDuel();
 			}
 			break;
-//sun: 8,  // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+//sun: 8,  // 8th Allow PVP regardless of the duel zone   Neuz, World
 		case 3:		//win
 			{
-				// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-				// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-				// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
+				// Request-type message boxes can come in multiple at once, regardless of my will.
+				// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+				// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
 				if( IsValidObj(pTarget) && pTarget->IsDie() == FALSE )
 				{
 					SAFE_DELETE( g_WndMng.m_pWndDuelConfirm );
 					g_WndMng.m_pWndDuelResult = new CWndDuelResult;
-					FLStrcpy( g_WndMng.m_pWndDuelResult->m_szSrc, _countof( g_WndMng.m_pWndDuelResult->m_szSrc ), pTarget->GetName() );		// 듀얼 신청자의 이름을 넣음.
-					g_WndMng.m_pWndDuelResult->m_idSrc = pTarget->GetId();				// 듀얼 신청자의 아이디를 넣음.
-					g_WndMng.m_pWndDuelResult->m_bDuelWin = TRUE;	// 창은 같은걸 공유한다.
+					FLStrcpy( g_WndMng.m_pWndDuelResult->m_szSrc, _countof( g_WndMng.m_pWndDuelResult->m_szSrc ), pTarget->GetName() );		// Put in the duel requester's name.
+					g_WndMng.m_pWndDuelResult->m_idSrc = pTarget->GetId();				// Put in the duel requester's id.
+					g_WndMng.m_pWndDuelResult->m_bDuelWin = TRUE;	// The window is shared.
 					g_WndMng.m_pWndDuelResult->Initialize();
 				}
 			}
 			break;
 		case 4:		//lose
 			{
-				// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-				// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-				// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
+				// Request-type message boxes can come in multiple at once, regardless of my will.
+				// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+				// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
 				if( IsValidObj(pTarget) && pTarget->IsDie() == FALSE )
 				{
 					SAFE_DELETE( g_WndMng.m_pWndDuelConfirm );
 					g_WndMng.m_pWndDuelResult = new CWndDuelResult;
-					FLStrcpy( g_WndMng.m_pWndDuelResult->m_szSrc, _countof( g_WndMng.m_pWndDuelResult->m_szSrc ), pTarget->GetName() );		// 듀얼 신청자의 이름을 넣음.
-					g_WndMng.m_pWndDuelResult->m_idSrc = pTarget->GetId();				// 듀얼 신청자의 아이디를 넣음.
-					g_WndMng.m_pWndDuelResult->m_bDuelWin = FALSE;	// 창은 같은걸 공유한다.
+					FLStrcpy( g_WndMng.m_pWndDuelResult->m_szSrc, _countof( g_WndMng.m_pWndDuelResult->m_szSrc ), pTarget->GetName() );		// Put in the duel requester's name.
+					g_WndMng.m_pWndDuelResult->m_idSrc = pTarget->GetId();				// Put in the duel requester's id.
+					g_WndMng.m_pWndDuelResult->m_bDuelWin = FALSE;	// The window is shared.
 					g_WndMng.m_pWndDuelResult->Initialize();
 				}
 			}
@@ -4706,18 +4706,18 @@ void CDPClient::OnDuelStart( CAr & ar )
 	}
 }
 
-// idTarget이 듀얼을 거절했음
+// idTarget refused the duel
 void CDPClient::OnDuelNo( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
 	
-	CMover *pTarget = prj.GetMover( idTarget );		// 듀얼 대상자의 포인터
+	CMover *pTarget = prj.GetMover( idTarget );		// Pointer of the duel target
 	if( IsValidObj( pTarget ) )
 	{
 		CString str;
 		//str = pTarget->GetName();
-		//str += "님이 듀얼신청을 거절했습니다";
+		//str += " refused the duel request";
 		//g_WndMng.PutString( str, NULL, 0xff99cc00 );
 
 		str.Format( prj.GetText( TID_GAME_DUELNO ), pTarget->GetName() );
@@ -4725,14 +4725,14 @@ void CDPClient::OnDuelNo( CAr & ar )
 	}
 }
 
-// 듀얼중 취소시킴.
+// Cancelled during the duel.
 void CDPClient::OnDuelCancel( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
 	
-	CMover *pMover1 = g_pPlayer;		// 결투자 1
-	CMover *pTarget = prj.GetMover( idTarget );		// 결투자 2
+	CMover *pMover1 = g_pPlayer;		// Duelist 1
+	CMover *pTarget = prj.GetMover( idTarget );		// Duelist 2
 	if( IsValidObj(pMover1) )
 	{
 		pMover1->ClearDuel();
@@ -4744,23 +4744,23 @@ void CDPClient::OnDuelCancel( CAr & ar )
 	g_WndMng.PutString( prj.GetText(TID_GAME_DUELCANCEL), NULL, prj.GetTextColor(TID_GAME_DUELCANCEL) );
 }
 
-// 파티 듀열------------------------------------------------------------
+// Party duel------------------------------------------------------------
 void CDPClient::OnDuelPartyRequest( CAr & ar )
 {
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
 	
-	// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-	// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-	// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
-	CMover *pOffer = prj.GetUserByID( uidSrc );	// 신청자의 포인터 받아옴
+	// Request-type message boxes can come in multiple at once, regardless of my will.
+	// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+	// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
+	CMover *pOffer = prj.GetUserByID( uidSrc );	// Get the requester's pointer
 	if( IsValidObj(pOffer) && pOffer->IsDie() == FALSE )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndDuelConfirm );
 		g_WndMng.m_pWndDuelConfirm = new CWndDuelConfirm;
-		FLStrcpy( g_WndMng.m_pWndDuelConfirm->m_szSrc, _countof( g_WndMng.m_pWndDuelConfirm->m_szSrc ), pOffer->GetName() );		// 듀얼 신청자의 이름을 넣음.
-		g_WndMng.m_pWndDuelConfirm->m_idSrc = pOffer->GetId();				// 듀얼 신청자의 아이디를 넣음.
-		g_WndMng.m_pWndDuelConfirm->m_bDuelParty = TRUE;	// 창은 같은걸 공유한다.
+		FLStrcpy( g_WndMng.m_pWndDuelConfirm->m_szSrc, _countof( g_WndMng.m_pWndDuelConfirm->m_szSrc ), pOffer->GetName() );		// Put in the duel requester's name.
+		g_WndMng.m_pWndDuelConfirm->m_idSrc = pOffer->GetId();				// Put in the duel requester's id.
+		g_WndMng.m_pWndDuelConfirm->m_bDuelParty = TRUE;	// The window is shared.
 		g_WndMng.m_pWndDuelConfirm->Initialize();
 	}
 	
@@ -4768,7 +4768,7 @@ void CDPClient::OnDuelPartyRequest( CAr & ar )
 	//	pDuelConfirm->SetMember( uidSrc, uidDst );
 }
 
-// 듀얼 시작!
+// Duel start!
 void CDPClient::OnDuelPartyStart( CAr & ar )
 {
 //	u_long idDstParty;
@@ -4781,14 +4781,14 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 	//mem_set( szPartyName, 0, sizeof( szPartyName) );
 	ar >> nMax;
 	ar >> idDstParty;
-	ar.ReadString( szPartyName, _countof( szPartyName ) );		// 상대방 파티 이름.
+	ar.ReadString( szPartyName, _countof( szPartyName ) );		// Opposing party name.
 	for( i = 0; i < nMax; i ++ )
 		ar >> pDstMembers[i];
 
 	int nFlag = 0;
 	ar >> nFlag;
 
-	// 결투상대 파티를 받으면 그 멤버들의 CMover를 조사해서 m_idparty에 값을 세팅해주자.
+	// When the opposing party is received, examine its members' CMover and set the value in m_idparty.
 	CMover *pMember;
 	for( i = 0; i < nMax; i ++ )
 	{
@@ -4797,7 +4797,7 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 		{
 			pMember->m_idparty = idDstParty;
 			pMember->m_nDuel = 2;
-			pMember->m_idDuelParty = g_Party.m_uPartyId;		// 내 파티id를 상대 파티원들에게 심어주고 듀얼시작 알림.
+			pMember->m_idDuelParty = g_Party.m_uPartyId;		// Plant my party id in the opposing party members and announce the duel start.
 
 			if( nFlag == 1 )
 			{
@@ -4805,17 +4805,17 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 			}
 			else if( nFlag == 0 )
 			{
-				// 결투상대라는 sfx를 머리위에 띄워줌. - 같은 코드가 OnAddObj()에도 있다.
+				// Show the "duel opponent" sfx above the head. - The same code is also in OnAddObj().
 				pMember->RenderFlag( ENEMY_PVP_PARTY );
 				pMember->m_nDuelState = 104;
 			}
 		}
 	}
 	g_pPlayer->m_idparty = g_Party.m_uPartyId;
-	g_pPlayer->m_nDuel = 2;						// g_pPlayer도 듀얼 시작됨을 세팅
+	g_pPlayer->m_nDuel = 2;						// Also set g_pPlayer as having started the duel
 	g_pPlayer->m_idDuelParty = idDstParty;
 	
-	g_Party.m_idDuelParty = idDstParty;			// g_pPlayer의 파티에도 세팅.
+	g_Party.m_idDuelParty = idDstParty;			// Also set it in g_pPlayer's party.
 
 	if( nFlag == 1 )
 	{
@@ -4830,18 +4830,18 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 	}
 }
 
-// idTarget이 듀얼을 거절했음
+// idTarget refused the duel
 void CDPClient::OnDuelPartyNo( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
 	
-	CMover *pTarget = prj.GetMover( idTarget );		// 듀얼 대상자의 포인터
+	CMover *pTarget = prj.GetMover( idTarget );		// Pointer of the duel target
 	if( IsValidObj( pTarget ) )
 	{
 		//CString str;
 		//str = pTarget->GetName();
-		//str += "님이 듀얼신청을 거절했습니다";
+		//str += " refused the duel request";
 		//g_WndMng.PutString( str, NULL, 0xff99cc00 );
 		
 		CString str;
@@ -4850,20 +4850,20 @@ void CDPClient::OnDuelPartyNo( CAr & ar )
 	}
 }
 
-// 듀얼중 취소시킴.
+// Cancelled during the duel.
 void CDPClient::OnDuelPartyCancel( CAr & ar )
 {
 	int		i, nSize;
 	u_long	uPlayerID;
 	CMover	*pOtherMember;
-	ar >> nSize;		// 상대파티원 수
+	ar >> nSize;		// Number of opposing party members
 	for( i = 0; i < nSize; i ++ )
 	{
 		ar >> uPlayerID;
-		pOtherMember = prj.GetUserByID( uPlayerID );		// 상대파티원 유저아이디로 CMover를 꺼냄
+		pOtherMember = prj.GetUserByID( uPlayerID );		// Get the CMover from the opposing party member's user id
 		if( IsValidObj( pOtherMember ) )
 		{
-			pOtherMember->ClearDuelParty();			// 여기 클라이언트의 상대파티원 CMover에도 값을 클리어시킴.
+			pOtherMember->ClearDuelParty();			// Also clear the value in the opposing party member's CMover on this client.
 		}
 	}
 	g_pPlayer->ClearDuelParty();
@@ -4877,18 +4877,18 @@ void CDPClient::OnDuelPartyResult( CAr & ar )
 	BOOL	bWin;
 	ar >> bWin;
 
-	// 클라에도 파티원들과 상대파티원들에게 듀얼끝났다고 세팅해야한다.
+	// On the client too, set the duel as ended for the party members and the opposing party members.
 	int		i, nSize;
 	u_long	uPlayerID;
 	CMover	*pOtherMember;
-	ar >> nSize;		// 상대파티원 수
+	ar >> nSize;		// Number of opposing party members
 	for( i = 0; i < nSize; i ++ )
 	{
 		ar >> uPlayerID;
-		pOtherMember = prj.GetUserByID( uPlayerID );		// 상대파티원 유저아이디로 CMover를 꺼냄
+		pOtherMember = prj.GetUserByID( uPlayerID );		// Get the CMover from the opposing party member's user id
 		if( IsValidObj( pOtherMember ) )
 		{
-			pOtherMember->ClearDuelParty();			// 여기 클라이언트의 상대파티원 CMover에도 값을 클리어시킴.
+			pOtherMember->ClearDuelParty();			// Also clear the value in the opposing party member's CMover on this client.
 		}
 	}
 
@@ -4898,12 +4898,12 @@ void CDPClient::OnDuelPartyResult( CAr & ar )
 	CString str;
 	if( bWin )
 	{
-		//str = "극단듀얼에서 승리했습니다.";
+		//str = "Won the party duel.";
 		g_WndMng.PutString( prj.GetText(TID_GAME_PDVICTORY), NULL, prj.GetTextColor(TID_GAME_PDVICTORY) );
 	} 
 	else
 	{
-		//str = "극단듀얼에서 패배했습니다.";
+		//str = "Lost the party duel.";
 		g_WndMng.PutString( prj.GetText(TID_GAME_PDLOSE), NULL, prj.GetTextColor(TID_GAME_PDLOSE) );
 	}
 }
@@ -4918,7 +4918,7 @@ void CDPClient::OnPartyExpLevel( CAr & ar )
 		if( nLevel == MAX_PARTYLEVEL )
 			g_WndMng.PutString( prj.GetText(TID_GAME_TROUPEUP), NULL, prj.GetTextColor(TID_GAME_TROUPEUP) );
 		else
-			g_WndMng.PutString( prj.GetText(TID_GAME_PARTYLUP), NULL, prj.GetTextColor(TID_GAME_PARTYLUP) ); // "극단의 레벨이 올랐습니다."
+			g_WndMng.PutString( prj.GetText(TID_GAME_PARTYLUP), NULL, prj.GetTextColor(TID_GAME_PARTYLUP) ); // "The party level has risen."
 	}
 	g_Party.m_nLevel = nLevel;	
 }
@@ -4953,7 +4953,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 	 */
 	int nMode;
 	BOOL bOnOff;
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 	DWORD	dwSkillTime;
 	ar >> nMode >> dwSkillTime >> bOnOff;
 
@@ -4978,7 +4978,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// Create sfx above the head.
 
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.8f, 0.8f, 0.8f) );
@@ -4993,7 +4993,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 					
 					D3DXVECTOR3 v = pMover->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.8f, 0.8f, 0.8f) );
@@ -5014,7 +5014,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.7f, 0.7f, 0.7f) );
@@ -5029,7 +5029,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 					
 					D3DXVECTOR3 v = pMover->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.7f, 0.7f, 0.7f) );
@@ -5043,7 +5043,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 		{
 			pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
 			
-			// 단원들이 앉아있는 상태이면 SFX생성
+			// If the members are sitting, create the SFX
 			for( int i = 0 ; i < g_Party.GetSizeofMember() ; i++ )
 			{
 				u_long idPlayer = g_Party.GetPlayerId( i );
@@ -5056,25 +5056,25 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					D3DXVECTOR3 v = pPlayerMover->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
 			}
 			
-			// 앉아있는 상태가 아니면 앉기 메세지 날림
-			// CActionMover::ProcessState 에서 생성시킴
+			// If not sitting, send the sit message
+			// Created in CActionMover::ProcessState
 
 			csBufString = pSkillProp->szName;
 
 			if( bOnOff )
 			{
-				// 이메세지가 오면 앉게 하면 됨
+				// When this message arrives, just make them sit
 				if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) 
-				{	// 앉아있는 상태일때
+				{	// When in the sitting state
 				}
-				else {														// 앉은상태가 아닐땐
+				else {														// When not in the sitting state
 					if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
 						FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
 						FALSE == g_pPlayer->m_pActMover->IsActDamage() &&
@@ -5098,7 +5098,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
 
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, g_pPlayer->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, g_pPlayer->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
@@ -5113,7 +5113,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 					
 					D3DXVECTOR3 v = pMover->GetPos();
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
@@ -5134,7 +5134,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 		if( bOnOff )
 		{
 			CWndWorld *pWndWorld = (CWndWorld *)g_WndMng.m_pWndWorld;
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 //			pWndWorld->m_buffs.AddBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ), 1, dwSkillTime, 0, pSkillProp->byBuffTickType, NULL_ID );	// TODO
 
 			//////////////////////////////////////////////////////////////////////////
@@ -5216,7 +5216,7 @@ void CDPClient::OnPartyChangeName( CAr & ar )
 	
 
 	//char szMessage[256] = {0,};
-	//sprintf( szMessage, "극단이름이 %s로 변경되었습니다.", g_Party.m_sParty );
+	//sprintf( szMessage, "The party name was changed to %s.", g_Party.m_sParty );
 	//g_WndMng.PutString( szMessage, NULL, 0xff99cc00 );
 }
 
@@ -5227,7 +5227,7 @@ void CDPClient::OnPartyChangeTroup( CAr & ar )
 	ar.ReadString( sParty, _countof( sParty ) );
 
 	g_Party.SetKind( PARTY_KIND_EXTEND );
-	g_WndMng.PutString( prj.GetText(TID_GAME_PARTYCHANGE), NULL, prj.GetTextColor(TID_GAME_PARTYCHANGE)); //순회극단으로 변경되었습니다.
+	g_WndMng.PutString( prj.GetText(TID_GAME_PARTYCHANGE), NULL, prj.GetTextColor(TID_GAME_PARTYCHANGE)); //Changed to an Advanced Party.
 
 	PlayMusic( BGM_IN_FITUP );
 	
@@ -5265,7 +5265,7 @@ void CDPClient::OnSetPartyMemberParam( CAr & ar )
 						{
 							fRemoveParty	= false;
 							g_Party.SwapPartyMember( 0, j );
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 							CWndWorld *pWndWorld = (CWndWorld *)g_WndMng.m_pWndWorld;
 							pWndWorld->m_buffs.Clear();
 
@@ -5309,14 +5309,14 @@ void CDPClient::OnPartySkillCall( OBJID objid, CAr & ar )
 			#define ST_STRETCHING                      8
 			#define ST_GIFTBOX                         9
 		 */
-		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, objid );	// 머리위에 sfx생성.
+		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, objid );	// Create sfx above the head.
 	
 		if( pSfx )
 			pSfx->SetScale( D3DXVECTOR3(1.1f, 1.1f, 1.1f) );
 	}
 	else
 	{
-		// 단장 머리 표시하기
+		// Show the leader's head marker
 		u_long idPlayer      = g_Party.GetPlayerId( 0 );
 		CMover* pLeaderMover = prj.GetUserByID( idPlayer );
 		
@@ -5324,14 +5324,14 @@ void CDPClient::OnPartySkillCall( OBJID objid, CAr & ar )
 		{
 			D3DXVECTOR3 v = pLeaderMover->GetPos();
 			
-			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pLeaderMover->GetId() );	// 머리위에 sfx생성.
+			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pLeaderMover->GetId() );	// Create sfx above the head.
 			
 			if( pSfx )
 				pSfx->SetScale( D3DXVECTOR3(1.1f, 1.1f, 1.1f) );
 		}
 		
-		// 단원 표시하기
-		CSfx *pSfx2 = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, objid );	// 머리위에 sfx생성.
+		// Show the member marker
+		CSfx *pSfx2 = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, objid );	// Create sfx above the head.
 		if( pSfx2 )
 		{
 			pSfx2->SetScale( D3DXVECTOR3(1.1f, 1.1f, 1.1f) );
@@ -5362,7 +5362,7 @@ void CDPClient::OnPartySkillBlitz( CAr & ar )
 
 	SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 2, ST_BLITZ ) );
 	
-	CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), tagetID );	// 머리위에 sfx생성.
+	CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), tagetID );	// Create sfx above the head.
 
 	if( pSfx )
 		pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
@@ -5386,14 +5386,14 @@ void CDPClient::OnPartySkillRetreat( OBJID objid )
 
 		D3DXVECTOR3 v = pPlayerMover->GetPos();
 		
-		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// 머리위에 sfx생성.
+		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// Create sfx above the head.
 
 		if( pSfx )
 			pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 	}
 }
 
-// 1회타격에 한해서 크리티컬 발동확률을 높인다.
+// Increase the critical activation chance for one hit only.
 void CDPClient::OnPartySkillSphereCircle( OBJID objid )
 {
 	CMover *pMover = CMover::GetActiveMover();
@@ -5412,7 +5412,7 @@ void CDPClient::OnPartySkillSphereCircle( OBJID objid )
 	CMover* pLeader	= g_Party.GetLeader();
 	if( IsValidObj( (CObj*)pLeader ) )
 	{
-		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pLeader->GetId(), D3DXVECTOR3(0,0,0) );	// 머리위에 sfx생성.
+		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pLeader->GetId(), D3DXVECTOR3(0,0,0) );	// Create sfx above the head.
 		
 		if( pSfx )
 			pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
@@ -5527,7 +5527,7 @@ void CDPClient::OnSMMode( CAr & ar )
 	if( nType < 0 || SM_MAX <= nType )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%d" ), nType );
-		return;		// 일단 안팅기게 리턴
+		return;		// Return for now so it does not crash
 	}
 
 	if( g_pPlayer == NULL )
@@ -5807,7 +5807,7 @@ void CDPClient::OnPartyMapInfo( CAr & ar )
 	ar >> nPartyIndex;
 	ar >> vPos;
 
-// gmpbigsun( 20120220 ) : 파티 정보 유효정보에 상관없이 update!!
+// gmpbigsun( 20120220 ) : Update party info regardless of whether the info is valid!!
 //	CMover* pMover = prj.GetUserByID( g_Party.m_aMember[nPartyIndex].m_uPlayerId );
 //	if( !IsValidObj( pMover ) )
 
@@ -6015,7 +6015,7 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 	}
 }
 
-//sun: 9, 이벤트 (루아 스크립트 적용)
+//sun: 9, Event (Lua script applied)
 void CDPClient::OnEventLuaDesc( CAr & ar )
 {
 	int nState;
@@ -6044,7 +6044,7 @@ void CDPClient::OnEventLuaDesc( CAr & ar )
 	m_bEventTextColor = !m_bEventTextColor;
 }
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, Attribute refine removal (changed to 10th)
 void CDPClient::OnRemoveAttributeResult( CAr & ar )
 {
 	BOOL bSuccess;
@@ -6340,7 +6340,7 @@ void CDPClient::OnChangeFace( CAr & ar )
 				&pMover->m_Inventory );		
 		
 		
-			// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+			// sun: 8th hair shop related fixes and plastic surgery feature added.
 			//g_WndMng.PutDefinedString( TID_CHANGEFACE_FOUR, "%d", dwFace );
 		}
 		else
@@ -6457,9 +6457,9 @@ void CDPClient::OnGuildCombat( CAr & ar )
 }
 void CDPClient::OnGCInWindow( CAr& ar )
 {
-	__int64 nPrizePenya;		// 총 상금액
-	DWORD dwRequestPenya;	// 자신 길드 상금액
-	DWORD dwMinPenya;		// 최소 페냐
+	__int64 nPrizePenya;		// Total prize amount
+	DWORD dwRequestPenya;	// Own guild prize amount
+	DWORD dwMinPenya;		// Minimum Penya
 	ar >> nPrizePenya >> dwRequestPenya >> dwMinPenya ;
 	
 	if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
@@ -6469,7 +6469,7 @@ void CDPClient::OnGCInWindow( CAr& ar )
 	}
 	
 	SAFE_DELETE(g_WndMng.m_pWndGuildCombatOffer);
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildCombatOffer = new CWndGuildCombat1to1Offer(0);
 
 	if( g_WndMng.m_pWndGuildCombatOffer )
@@ -6502,13 +6502,13 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 	int nSize;
 	char strGuildName[128];
 	std::vector<CString> vecRequestGuild;
-	time_t tNext;		// 다음에 길드대전이 시작할 시간.
+	time_t tNext;		// Time when the next guild war starts.
 	ar >> tNext;
-	ar >> nPrizePenya;						// 총 상금액
+	ar >> nPrizePenya;						// Total prize amount
 	ar >> nSize;
 	
 	SAFE_DELETE(g_WndMng.m_pWndGuildWarState);
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildWarState = new CWndGuildCombatState(0);
 
 	if( g_WndMng.m_pWndGuildWarState )
@@ -6523,7 +6523,7 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 		int nSelect = 0;
 		for( int i = 0 ; i < nSize ; ++i )
 		{
-			ar.ReadString( strGuildName, _countof( strGuildName ) );		// 길드명
+			ar.ReadString( strGuildName, _countof( strGuildName ) );		// Guild name
 			vecRequestGuild.push_back( strGuildName );
 
 			if( pGuild && nRate == -1 )
@@ -6534,7 +6534,7 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 				}
 			}
 
-//			길드전 참가 인원 구성 시 참가인원 표시			
+//			Show the participant count when forming the guild war participants			
 			ar >> nSelect;
 //
 			g_WndMng.m_pWndGuildWarState->InsertGuild( strGuildName, "1", i+1, nSelect );
@@ -6543,7 +6543,7 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 		g_WndMng.m_pWndGuildWarState->SetRate( nRate );	
 	}
 
-	ar >> dwRequstPenya;					// My 길드가 신청한 금액
+	ar >> dwRequstPenya;					// Amount My guild applied
 
 	if( g_WndMng.m_pWndGuildWarState )
 	{
@@ -6557,20 +6557,20 @@ void CDPClient::OnGCSelectPlayer( CAr& ar )
 	BOOL bRequestWar, bWindow;
 	u_long uidDefender, uidPlayer;
 	int nSize;
-	int nMaxJoinMember; // 대전에 참가할수 있는 최대 개수
-	int nMaxWarMember;	// 대전에 선수로 들어감
+	int nMaxJoinMember; // Maximum number that can participate in the war
+	int nMaxWarMember;	// Enter the war as a player
 	std::vector<u_long> vecSelectPlayer;
 	ar >> nMaxJoinMember;
 	ar >> nMaxWarMember;
 
-	ar >> bRequestWar;		// 출전할수 있는 길드인가?
+	ar >> bRequestWar;		// Is the guild eligible to participate?
 	if( bRequestWar )
 	{
-		ar >> bWindow;			// 윈도우 창띄운 메세지 인지?
+		ar >> bWindow;			// Is it a message that opened a window?
 	
 		if( bWindow )
 		{
-			ar >> uidDefender;		// 디펜더
+			ar >> uidDefender;		// Defender
 			ar >> nSize;
 			SAFE_DELETE(g_WndMng.m_pWndGuildCombatSelection);
 			g_WndMng.m_pWndGuildCombatSelection = new CWndGuildCombatSelection;
@@ -6597,12 +6597,12 @@ void CDPClient::OnGCSelectPlayer( CAr& ar )
 		}
 		else
 		{
-			g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_PLAYER_MAKEUP ) ); // "수정해야함 : 선수 구성이 완료 되었습니다." );
+			g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_PLAYER_MAKEUP ) ); // "Needs fixing: The player lineup is complete." );
 		}
 	}
 	else
 	{
-		// 출전할수 없음.. 그러므로 선택할수 없음.
+		// Cannot participate.. so cannot be selected.
 	}
 }
 void CDPClient::OnGCUserState( CAr & ar )
@@ -6617,7 +6617,7 @@ void CDPClient::OnGCUserState( CAr & ar )
 		pMover->m_nGuildCombatState = nGuildCombatState;
 	}
 }
-// 자신의 길드 상황
+// Own guild status
 void CDPClient::OnGCGuildStatus( CAr & ar )
 {
 	int nSize;
@@ -6644,11 +6644,11 @@ void CDPClient::OnGCGuildStatus( CAr & ar )
 		}
 	}
 
-	// 순위 i
-	// 캐릭아이디 uidPlayer
-	// 캐릭 남은 생명 nLife
+	// Rank i
+	// Character id uidPlayer
+	// Character remaining life nLife
 }
-// 길드 순위
+// Guild ranking
 void CDPClient::OnGCGuildPrecedence( CAr & ar )
 {
 	int nSize;
@@ -6676,11 +6676,11 @@ void CDPClient::OnGCGuildPrecedence( CAr & ar )
 		}
 	}
 
-	// 순위는 무작위 쇼트 해야함
-	// 길드 이름 strGuildName
-	// 길드 포인트 nGuildPoint
+	// Ranking must be sorted randomly
+	// Guild name strGuildName
+	// Guild points nGuildPoint
 }
-// 개인 순위
+// Personal ranking
 void CDPClient::OnGCPlayerPrecedence( CAr & ar )
 {
 	int nGuildSize, nPlayerSize;
@@ -6707,19 +6707,19 @@ void CDPClient::OnGCPlayerPrecedence( CAr & ar )
 		}
 	}
 
-	// 순위는 무작위 쇼트 해야함
-	// 캐릭 아이디 uidPlayer
-	// 캐릭 포인트 nPoint
+	// Ranking must be sorted randomly
+	// Character id uidPlayer
+	// Character points nPoint
 	
 }
 
 void CDPClient::OnGCJoinWarWindow( CAr & ar )
 {
-	// 대전 참가 윈도우 창을 띄우기
+	// Show the war participation window
 	int nMap;
 	int nJoinWarTime;
-	ar >> nMap;					// 기존값 , 디폴트 값 99
-	ar >> nJoinWarTime;		// 대전에 참가할 시간
+	ar >> nMap;					// Existing value, default value 99
+	ar >> nJoinWarTime;		// Time to participate in the war
 
 	SAFE_DELETE(g_WndMng.m_pWndGuildCombatJoinSelection);
 	g_WndMng.m_pWndGuildCombatJoinSelection = new CWndGuildCombatJoinSelection;
@@ -6739,26 +6739,26 @@ void CDPClient::OnGCGetPenyaGuild( CAr & ar )
 	ar >> nGetPenya;
 	switch( nGetResult )
 	{
-	case 0:		// 성공( 보상금 )
+	case 0:		// Success ( reward money )
 		{
 			CString str;
 			str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_JACKPOT), nGetPenya );
 			g_WndMng.OpenMessageBox( str );
 		}
 		break;
-	case 1:		// 성공( 신청금 )
+	case 1:		// Success ( application fee )
 		{
 			CString str;
 			str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_JACKPOT_CANCEL), nGetPenya );
 			g_WndMng.OpenMessageBox( str );
 		}
 		break;
-	case 2:		// 얻을게 없음
+	case 2:		// Nothing to get
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_WINNER_NOT_GUILD) ); //금주 길드대전에서 우승한 길드가 아닙니다.	
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_WINNER_NOT_GUILD) ); //Not the guild that won this week's guild war.	
 		}
 		break;
-	case 3:		// 얻을것은 있지만 오버플로 가능 하므로 따로 처리
+	case 3:		// There is something to get but overflow is possible, so handle separately
 		{
 			__int64 nPenya = nGetPenya + (__int64)g_pPlayer->GetGold();
 
@@ -6784,19 +6784,19 @@ void CDPClient::OnGCGetPenyaPlayer( CAr & ar )
 	ar >> nGetPenya;
 	switch( nGetResult )
 	{
-	case 0:		// 성공( 보상금 )
+	case 0:		// Success ( reward money )
 		{
 			CString str;
-			str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MVP_PENYA), nGetPenya ); //MVP상금올 %d페냐를 지급받았습니다. 다시한번 축하드립니다!
+			str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MVP_PENYA), nGetPenya ); //Received %d Penya as the MVP prize. Congratulations once again!
 			g_WndMng.OpenMessageBox( str );
 		}
 		break;
-	case 1:		// 얻을게 없음
+	case 1:		// Nothing to get
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_MVP) ); //당신은 금주 길드대전의 MVP가 아닙니다.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_MVP) ); //You are not this week's guild war MVP.
 		}
 		break;
-	case 2:		// 얻을것은 있지만 오버플로 가능 하므로 따로 처리
+	case 2:		// There is something to get but overflow is possible, so handle separately
 		{
 			__int64 nPenya = nGetPenya + (__int64)g_pPlayer->GetGold();
 			
@@ -6833,7 +6833,7 @@ void CDPClient::OnGCTele( CAr & ar )
 	ar.ReadString( strMessage, _countof( strMessage ) );
 
 	SAFE_DELETE( g_WndMng.m_pWndGuildCombatInfoMessageBox);
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildCombatInfoMessageBox = new CGuildCombatInfoMessageBox(0);
 	
 	if( g_WndMng.m_pWndGuildCombatInfoMessageBox )
@@ -6857,13 +6857,13 @@ void CDPClient::OnGCWarPlayerList( CAr & ar )
 
 		for( int i = 0 ; i < nSizeGuild ; ++i )
 		{
-			ar >> uidDefender;		// 디펜더
+			ar >> uidDefender;		// Defender
 			ar >> nSizeMember;
 
 			for( int j = 0 ; j < nSizeMember ; ++j )
 			{
 				ar >> uidPlayer;
-				ar >> nStatus;		// 전쟁 상태 == 1 ; 대기자 == 0
+				ar >> nStatus;		// War state == 1 ; Waiting == 0
 
 				pWndWorld->AddGCStatus( uidDefender, uidPlayer, nStatus );
 			}
@@ -6893,7 +6893,7 @@ void CDPClient::OnGCLog( CAr & ar )
 
 		CGuild *pPlayerGuild = g_pPlayer->GetGuild();
 
-		// 길드 순위
+		// Guild ranking
 		std::multimap< int, CString > mmapGuildRate = pWndWorld->m_mmapGuildCombat_GuildPrecedence;
 
 		int nRate = 0;
@@ -6942,7 +6942,7 @@ void CDPClient::OnGCLog( CAr & ar )
 			nOldPoint = nPoint;
 		}
 
-		// 개인순위
+		// Personal ranking
 		nRate = 0;
 		nOldPoint = 0xffffffff;
 		u_long uiPlayer;
@@ -6956,7 +6956,7 @@ void CDPClient::OnGCLog( CAr & ar )
 			if( nOldPoint != nPoint )
 				nRate++;
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			str		= CPlayerDataCenter::GetInstance()->GetPlayerString( uiPlayer );
 
 			char szBuf[MAX_NAME] = { 0 };
@@ -6993,22 +6993,22 @@ void CDPClient::OnGCLog( CAr & ar )
 		CString strAtk, strDef;
 		CString strGuild1, strGuild2;
 		CString strTemp2;
-		// 로그 표시
+		// Show log
 		for( int k = 0 ; k < (int)( uSize ) ; ++k )
 		{
 			CGuildCombat::__GCGETPOINT GCGetPoint;
-			ar >>GCGetPoint.uidGuildAttack;			// 공격한 길드 아이디
-			ar >>GCGetPoint.uidGuildDefence;		// 죽은 길드 아이디
-			ar >>GCGetPoint.uidPlayerAttack;		// 공격한 유저 아이디
-			ar >>GCGetPoint.uidPlayerDefence;		// 죽은 유저 아이디
-			ar >>GCGetPoint.nPoint;					// 얻은 포인트
-			ar >>GCGetPoint.bKillDiffernceGuild;	// 전에 죽인 길드와 요번에 죽인 길드가 다르면 +1
-			ar >>GCGetPoint.bMaster;				// 마스터 이면 +1
-			ar >>GCGetPoint.bDefender;				// 디펜터 +1
-			ar >>GCGetPoint.bLastLife;				// 마지막 생명일때 +1
+			ar >>GCGetPoint.uidGuildAttack;			// Attacking guild id
+			ar >>GCGetPoint.uidGuildDefence;		// Dead guild id
+			ar >>GCGetPoint.uidPlayerAttack;		// Attacking user id
+			ar >>GCGetPoint.uidPlayerDefence;		// Dead user id
+			ar >>GCGetPoint.nPoint;					// Points gained
+			ar >>GCGetPoint.bKillDiffernceGuild;	// +1 if the previously killed guild differs from the one killed this time
+			ar >>GCGetPoint.bMaster;				// +1 if master
+			ar >>GCGetPoint.bDefender;				// Defender +1
+			ar >>GCGetPoint.bLastLife;				// +1 on the last life
 			g_GuildCombatMng.m_vecGCGetPoint.push_back( GCGetPoint );
 
-			// 길드 정보
+			// Guild info
 			CGuild* pGuildAtk = g_GuildMng.GetGuild( GCGetPoint.uidGuildAttack );
 			CGuild* pGuildDef = g_GuildMng.GetGuild( GCGetPoint.uidGuildDefence );
 
@@ -7039,7 +7039,7 @@ void CDPClient::OnGCLog( CAr & ar )
 				strGuild2 = "";
 			}
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			strAtk	= CPlayerDataCenter::GetInstance()->GetPlayerString( GCGetPoint.uidPlayerAttack );
 			strDef	= CPlayerDataCenter::GetInstance()->GetPlayerString( GCGetPoint.uidPlayerDefence );
 
@@ -7130,17 +7130,17 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 {
 	char szAttacker[MAX_NAME], szDefender[MAX_NAME];
 	CGuildCombat::__GCGETPOINT GCGetPoint;
-	ar >>GCGetPoint.uidGuildAttack;			// 공격한 길드 아이디
-	ar >>GCGetPoint.uidGuildDefence;		// 죽은 길드 아이디
+	ar >>GCGetPoint.uidGuildAttack;			// Attacking guild id
+	ar >>GCGetPoint.uidGuildDefence;		// Dead guild id
 	ar.ReadString( szAttacker, _countof( szAttacker ) );
 	ar.ReadString( szDefender, _countof( szDefender ) );
-	ar >>GCGetPoint.uidPlayerAttack;		// 공격한 유저 아이디
-	ar >>GCGetPoint.uidPlayerDefence;		// 죽은 유저 아이디
-	ar >>GCGetPoint.nPoint;					// 얻은 포인트
-	ar >>GCGetPoint.bKillDiffernceGuild;	// 전에 죽인 길드와 요번에 죽인 길드가 다르면 +1
-	ar >>GCGetPoint.bMaster;				// 마스터 이면 +1
-	ar >>GCGetPoint.bDefender;				// 디펜터 +1
-	ar >>GCGetPoint.bLastLife;				// 마지막 생명일때 +1
+	ar >>GCGetPoint.uidPlayerAttack;		// Attacking user id
+	ar >>GCGetPoint.uidPlayerDefence;		// Dead user id
+	ar >>GCGetPoint.nPoint;					// Points gained
+	ar >>GCGetPoint.bKillDiffernceGuild;	// +1 if the previously killed guild differs from the one killed this time
+	ar >>GCGetPoint.bMaster;				// +1 if master
+	ar >>GCGetPoint.bDefender;				// Defender +1
+	ar >>GCGetPoint.bLastLife;				// +1 on the last life
 	
 	CString strAtk, strDef;
 	CString strGuild1, strGuild2;
@@ -7193,7 +7193,7 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 	CString szTempAttack;
 	szTempAttack = prj.GetText(TID_GAME_ATTACK);
 
-	//[abc] 길드마스터 홍길동 님이 [울랄라] 엉터리 님을 쓰러뜨려 4점 획득!!
+	//[abc] Guild Master Hong Gil-dong defeated [Ulala] Fraud and gained 4 points!!
 	char szChat[1024];
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_USA || g_xFlyffConfig->GetMainLanguage() == LANG_PHP || g_xFlyffConfig->GetMainLanguage() == LANG_ID || g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 	{
@@ -7223,30 +7223,30 @@ void CDPClient::OnGCPlayerPoint( CAr & ar )
 		CString str;
 		CString strFormat;
 
-		std::vector<PDVer>	vecPlayer;		//sun: 11, 캐릭터 정보 통합
+		std::vector<PDVer>	vecPlayer;		//sun: 11, Character info integration
 
 		vecPlayer.clear();
 
 		for( int i = 0 ; i < (int)( uSize ) ; ++i )
 		{
 			CGuildCombat::__GCPLAYERPOINT GCPlayerPoint;
-			ar >> GCPlayerPoint.uidPlayer;	// 유저 아이디
-			ar >> GCPlayerPoint.nJob;		// 직업
-			ar >> GCPlayerPoint.nPoint;		// 포인트
+			ar >> GCPlayerPoint.uidPlayer;	// User id
+			ar >> GCPlayerPoint.nJob;		// Job
+			ar >> GCPlayerPoint.nPoint;		// Points
 			g_GuildCombatMng.m_vecGCPlayerPoint.push_back( GCPlayerPoint );
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			PDVer pdv( GCPlayerPoint.uidPlayer, CPlayerDataCenter::GetInstance()->GetPlayerData( GCPlayerPoint.uidPlayer, FALSE )->data.nVer );
 			vecPlayer.push_back( pdv );
 
 			g_WndMng.m_pWndGuildCombatRanking->InsertRank( GCPlayerPoint.nJob, GCPlayerPoint.uidPlayer, GCPlayerPoint.nPoint );
 		}
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		CWndGuildCombatRank_Person* pWndRank	= (CWndGuildCombatRank_Person*)g_WndMng.GetWndBase( APP_GUILDCOMBAT_RANK_P );
 		if( pWndRank )
 			pWndRank->DivisionList();
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		SendQueryPlayerData( vecPlayer );
 
 	}
@@ -7266,7 +7266,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 		{
 			if( pGuild->IsMaster( g_pPlayer->m_idPlayer ) )
 			{
-				g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_NOW_PLAYER_MAKEUP) ); //지금 부터 명단작성을 할 수 있습니다.
+				g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_NOW_PLAYER_MAKEUP) ); //You can now write the roster.
 			}
 		}
 	}
@@ -7277,7 +7277,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 
 	if( pWndWorld && pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
 	{
-		// 정비시작
+		// Maintenance start
 		if( g_GuildCombatMng.m_nState == CGuildCombat::WAR_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::MAINTENANCE_STATE )
 		{
@@ -7287,7 +7287,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 			g_Neuz.m_2DRender.SetFont( pOldFont );			
 		}
 			
-		// 전투시작
+		// Battle start
 		if( g_GuildCombatMng.m_nState == CGuildCombat::WAR_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_WAR_STATE )
 		{
@@ -7295,7 +7295,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 			g_Caption1.AddCaption( prj.GetText(TID_GAME_GUILDCOMBAT_WAR), pWndWorld->m_pFontAPITitle );			
 		}
 
-		// 전투종료
+		// Battle end
 		if( g_GuildCombatMng.m_nState == CGuildCombat::COMPLET_CLOSE_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_CLOSE_STATE )
 		{
@@ -7303,20 +7303,20 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 			//g_GuildCombatMng.m_bRequest = FALSE;
 		}
 
-		// 길드대전 종료 대기
+		// Waiting for guild war to end
 		if( g_GuildCombatMng.m_nState == CGuildCombat::COMPLET_CLOSE_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_CLOSE_WAIT_STATE )
 		{
 			g_GuildCombatMng.m_bRequest = FALSE;
 		}
 		
-		// 돌아가는시점
+		// Return point
 		if( g_GuildCombatMng.m_nState == CGuildCombat::CLOSE_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_TELEPORT_STATE )
 		{
 			pWndWorld->m_dwGuildCombatTime = 0xffffffff;
 
-			// 길드원들 왼쪽 리스트 상태...
+			// State of the guild member left list...
 			pWndWorld->m_mapGC_GuildStatus.clear();
 		}
 	}
@@ -7382,7 +7382,7 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 						if( pGuildMemberl && (pGuildMemberl->m_nMemberLv == GUD_MASTER || pGuildMemberl->m_nMemberLv == GUD_KINGPIN) )
 						{
 							bTimeSet = TRUE;
-							FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_PLAYER_MAKEUP_FINISH) ); //길드대전 명단작성 및 준비시간
+							FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_PLAYER_MAKEUP_FINISH) ); //Guild war roster writing and preparation time
 						}
 					}
 				}
@@ -7433,7 +7433,7 @@ void CDPClient::OnFriendGameJoin( CAr & ar )
 	{
 		SendGetFriendState();
 	}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 	{
@@ -7451,12 +7451,12 @@ void CDPClient::OnAddFriend( CAr & ar )
 	ar.ReadString( lpName, _countof( lpName ) );
 
 //	g_WndMng.m_Messenger.m_dwMyState = FRS_ONLINE;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	g_WndMng.m_RTMessenger.SetFriend( uidPlayer, NULL );
 
 	SendGetFriendState();
 //	g_WndMng.AddFriend( pFocusMover->m_szName, pFocusMover->m_idPlayer 0, FALSE );////Add( lpFriend );
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateFriendList();
@@ -7468,7 +7468,7 @@ void CDPClient::OnRemoveFriend( CAr & ar )
 	ar >> uidPlayer;
 	g_WndMng.m_RTMessenger.RemoveFriend( uidPlayer );
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateFriendList();
@@ -7491,9 +7491,9 @@ void CDPClient::OnAddFriendReqest( CAr & ar )
 	pFriendConfirm->Initialize();
 	pFriendConfirm->SetMember( uLeaderid, g_pPlayer->m_idPlayer, nLeaderSex );
 	*/
-	// 신청하는 형태의 매시지 박스는 여러개가 날아올 수 있고, 내 의지와는 관계가 없다.
-	// 이런 경우 CWndDuelConfirm::OnChildNotify에서 윈도를 닫을 때 Destroy( TRUE )로 해서
-	// 메모리에서 완전히 파괴하도록 한다. 안하면 리크로 남던지, ALT+ENTER, ALT+TAB할 때 다운됨.
+	// Request-type message boxes can come in multiple at once, regardless of my will.
+	// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
+	// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
 	//SAFE_DELETE( g_WndMng.m_pWndFriendConfirm );
 
 	if( g_Option.m_bMessenger == FALSE )
@@ -7517,7 +7517,7 @@ void CDPClient::OnAddFriendReqest( CAr & ar )
 
 void CDPClient::OnAddFriendCancel( CAr & ar )
 {
-	//g_WndMng.PutString( "메신저 추가를 거절하였습니다.", NULL, 0xffffff00 );
+	//g_WndMng.PutString( "Refused to add to the messenger.", NULL, 0xffffff00 );
 	g_WndMng.PutString( prj.GetText(TID_GAME_MSGDENYINVATE), NULL, prj.GetTextColor(TID_GAME_MSGDENYINVATE));
 }
 
@@ -7529,9 +7529,9 @@ void CDPClient::OnAddFriendError( CAr & ar )
 	ar.ReadString( szName, _countof( szName ) );
 	CString szMessage;
 	if( nError == 1 )
-		szMessage.Format( prj.GetText(TID_DIAG_0059), szName );// += "님은 이미 메신저에 추가 되어 있습니다";
+		szMessage.Format( prj.GetText(TID_DIAG_0059), szName );// += " is already added to the messenger";
 	else if( nError == 2 )
-		szMessage.Format( prj.GetText(TID_DIAG_0060), szName );// += " 이름을 가지고 있는 사용자가 없습니다";
+		szMessage.Format( prj.GetText(TID_DIAG_0060), szName );// += " There is no user with that name";
 
 	g_WndMng.OpenMessageBox( szMessage );
 }
@@ -7542,7 +7542,7 @@ void CDPClient::OnAddFriendNotConnect( CAr & ar )
 	ar.ReadString( szName, _countof( szName ) );
 	CString szMessage;
 	szMessage.Format( prj.GetText(TID_DIAG_0061), szName );
-//	szMessage += "님은 접속되어 있지 않습니다";
+//	szMessage += " is not connected";
 	g_WndMng.OpenMessageBox( szMessage );
 }
 
@@ -7553,7 +7553,7 @@ void CDPClient::OnRemoveFriendState( CAr & ar )
 
 	g_WndMng.m_RTMessenger.SetFriend( uRemoveid, NULL );
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateFriendList();
@@ -7580,7 +7580,7 @@ void CDPClient::OnFriendJoin( CAr & ar )
 			if( pWndInstantMsg )
 				pWndInstantMsg->AddMessageJoin( CPlayerDataCenter::GetInstance()->GetPlayerString( idFriend ) );
 		}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateFriendList();
@@ -7596,7 +7596,7 @@ void CDPClient::OnFriendLogOut( CAr & ar )
 	if( pFriend )
 	{
 		pFriend->dwState	= FRS_OFFLINE;
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx	= (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateFriendList();
@@ -7608,7 +7608,7 @@ void CDPClient::OnFriendNoIntercept( CAr & ar )
 	u_long idFriend;
 	ar >> idFriend;
 	g_WndMng.m_RTMessenger.SetBlock( idFriend, FALSE );
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx	= (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateFriendList();
@@ -7630,7 +7630,7 @@ void CDPClient::OnFriendIntercept( CAr & ar )
 			if( pFriend )
 				pFriend->dwState	= FRS_OFFLINE;
 		}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateFriendList();
@@ -7658,7 +7658,7 @@ void CDPClient::OnGetFriendState( CAr & ar )
 //		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( uidPlayer );
 //		if( pPlayerData )
 //			pPlayerData->data.uLogin		= uIdofMulti;
-	//sun: 11, 메신저창 개선
+	//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateFriendList();	
@@ -7674,7 +7674,7 @@ void CDPClient::OnGetFriendState( CAr & ar )
 //		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( uidPlayer );
 //		if( pPlayerData )
 //			pPlayerData->data.uLogin		= uIdofMulti;
-	//sun: 11, 메신저창 개선
+	//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateFriendList();	
@@ -7699,7 +7699,7 @@ void CDPClient::OnSetFriendState( CAr & ar )
 			Friend* pFriend		= g_WndMng.m_RTMessenger.GetFriend( uidPlayer );
 			if( pFriend )
 				pFriend->dwState	= dwState;
-	//sun: 11, 메신저창 개선
+	//sun: 11, Messenger window improvement
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 			if( pWndMessengerEx )
 				pWndMessengerEx->UpdateFriendList();	
@@ -7715,7 +7715,7 @@ void CDPClient::OnOneFriendState( CAr & ar )
 	Friend* pFriend		= g_WndMng.m_RTMessenger.GetFriend( idFriend );
 	if( pFriend )
 		pFriend->dwState	= dwState;
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateFriendList();
@@ -7761,25 +7761,25 @@ void CDPClient::OnBlock( CAr & ar )
 	else
 	if( nGu == 5 )
 	{
-		// 이미 거래 신청
+		// Already requested a trade
 		g_WndMng.PutString( prj.GetText( TID_GAME_YETTRADE ), NULL, prj.GetTextColor( TID_GAME_YETTRADE ) );		
 	}
 	else
 	if( nGu == 6 )
 	{
-		// 이미 친구 참가 신청
+		// Already requested to join as a friend
 		g_WndMng.PutString( prj.GetText( TID_GAME_YETFRIEND ), NULL, prj.GetTextColor( TID_GAME_YETFRIEND ) );		
 	}
 	else
 	if( nGu == 7 )
 	{
-		// 이미 극단 참가 신청
+		// Already requested to join a party
 		g_WndMng.PutString( prj.GetText( TID_GAME_YETPARTY ), NULL, prj.GetTextColor( TID_GAME_YETPARTY ) );		
 	}
 	else
 	if( nGu == 8 )
 	{
-		// 길드창고 이용중
+		// Using the guild bank
 		g_WndMng.PutString( prj.GetText( TID_GAME_TRADELIMITPC ), NULL, prj.GetTextColor( TID_GAME_TRADELIMITPC ) );		
 	}
 }
@@ -7788,7 +7788,7 @@ void CDPClient::OnTagResult( CAr & ar )
 {
 	BYTE cbResult;
 	ar >> cbResult;
-	// 결과: 0 - 실패(20개 초과의 경우), 1 - 성공 
+	// Result: 0 - Failure (when exceeding 20), 1 - Success
 	if( cbResult == 0 )
 	{
 		g_WndMng.PutString( prj.GetText( TID_GAME_MESSFULLNOTE ), NULL, prj.GetTextColor( TID_GAME_MESSFULLNOTE ) );	
@@ -7851,10 +7851,10 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 
 		LPQUEST lpCurQuest = pMover->GetQuest( quest.m_wId );
 		QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( quest.m_wId );
-		// 기존 내용 수정 
+		// Modify existing content
 		if( lpCurQuest && quest.m_nState != QS_END )
 		{
-			// 시간 출력 
+			// Show time
 			DWORD dwCurTime = lpCurQuest->m_wTime & 0x7fff;
 			DWORD dwTime = quest.m_wTime & 0x7fff;
 			if( dwCurTime != dwTime )
@@ -7875,13 +7875,13 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 					SendRemoveQuest( quest.m_wId );
 				}
 			}
-			// 정찰 지역 
+			// Scout area
 			if( lpCurQuest->m_bPatrol != quest.m_bPatrol )
 			{
 				strTemp.Format( GETTEXT( TID_QUEST_PATROL  ), pQuestProp->m_szPatrolZoneName );
 				g_WndMng.PutString( strTemp );
 			}
-			// 사냥 갯수 
+			// Hunt count
 			for( int i = 0; i < MAX_QUEST_KILL_NPC_COUNT; ++i )
 			{
 				if( lpCurQuest->m_nKillNPCNum[ i ] != quest.m_nKillNPCNum[ i ] )
@@ -7891,7 +7891,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 					g_WndMng.PutString( strTemp );
 				}		
 			}
-			// 대화하기 
+			// Talk
 			if( lpCurQuest->m_bDialog != quest.m_bDialog )
 			{
 				LPCHARACTER lpCharacter = prj.GetCharacter( pQuestProp->m_szEndCondDlgCharKey );
@@ -7907,7 +7907,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 			if( pWndQuestQuickInfo )
 				pWndQuestQuickInfo->SetUpdateTextSwitch( TRUE );
 		}
-		// 신규 추가 
+		// Newly added
 		else
 		{
 			pMover->SetQuest( &quest );
@@ -7954,7 +7954,7 @@ void CDPClient::OnMoverSetDestObj( OBJID objid, CAr & ar )
 
 void CDPClient::OnMoverBehavior( OBJID objid, CAr & ar )
 {
-	// 아래의 시리얼라이즈, 디시리얼라이즈는 오타가 아님. 정리예정.
+	// The serialize/deserialize below is not a typo. To be cleaned up.
 	CMover* pMover	= prj.GetMover( objid );
 	if( ::IsValidObj( pMover ) ) {
 		pMover->AutoSynchronizer()->Serialize( ar );
@@ -8014,7 +8014,7 @@ void CDPClient::OnGetDestObj( OBJID objid, CAr & ar )
 //  	}
 //  }
 
-// 현상범의 리스트를 요청하면 그 응답으로 
+// In response to a request for the wanted list
 void CDPClient::OnWantedName( CAr & ar )		
 {
 	char szName[64];
@@ -8029,15 +8029,15 @@ void CDPClient::OnWantedName( CAr & ar )
 	}
 	else
 	{
-//		g_WndMng.OpenMessageBox( "PK를 당한적이 없거나, PK를 한 플레이어가 삭제되었습니다." );
+//		g_WndMng.OpenMessageBox( "You have never been PKed, or the player who PKed you was deleted." );
 		g_WndMng.OpenMessageBox( prj.GetText( TID_PK_REWARD_NO2 ) );
 	}
 }
 
-// 현상범의 리스트를 요청하면 그 응답으로 
+// In response to a request for the wanted list
 void CDPClient::OnWantedList( CAr & ar )		
 {
-	int nCount;						// 리스트의 갯수 
+	int nCount;						// Number of list entries
 	long lTime;
 
 	WANTED_ENTRY	entry;
@@ -8100,14 +8100,14 @@ void CDPClient::SendChat( LPCSTR lpszChat )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 대전창 띄움
+// Open the battle window
 void CDPClient::SendGuildCombatWindow( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_IN_GUILDCOMBAT, DPID_UNKNOWN );
 	ar << GC_IN_WINDOW;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 신청
+// Battle application
 void CDPClient::SendGuildCombatApp( DWORD dwPenya )
 {
 	//_SUN_CHECKDATA_
@@ -8123,26 +8123,26 @@ void CDPClient::SendGuildCombatApp( DWORD dwPenya )
 	ar << dwPenya;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 취소
+// Battle cancel
 void CDPClient::SendGuildCombatCancel( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_OUT_GUILDCOMBAT, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 신청 현황
+// Battle application status
 void CDPClient::SendGCRequestStatusWindow( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_REQUEST_STATUS, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 선택 캐릭창 띄움
+// Open the battle selection character window
 void CDPClient::SendGCSelectPlayerWindow( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SELECTPLAYER_GUILDCOMBAT, DPID_UNKNOWN );
 	ar << (BOOL)TRUE;		// bWindow
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 선택 캐릭 신청
+// Battle selection character application
 void CDPClient::SendGCSelectPlayer( std::vector<u_long> vecSelectPlayer, u_long uidDefender )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SELECTPLAYER_GUILDCOMBAT, DPID_UNKNOWN );
@@ -8156,26 +8156,26 @@ void CDPClient::SendGCSelectPlayer( std::vector<u_long> vecSelectPlayer, u_long 
 	}
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 대전 맵 선택
+// Battle map selection
 void CDPClient::SendGCSelectMap( int nMap )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SELECTMAP_GUILDCOMBAT, DPID_UNKNOWN );
 	ar << nMap;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 길드대전 입장
+// Guild war entry
 void CDPClient::SendGCJoin( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_JOIN_GUILDCOMBAT, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 길드 신청금액 및 보상받기
+// Guild application fee and receive reward
 void CDPClient::SendGCGetPenyaGuild( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GETPENYAGUILD_GUILDCOMBAT, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-// 베스트 플레이어 보상 받기
+// Receive best player reward
 void CDPClient::SendGCGetPenyaPlayer( void )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GETPENYAPLAYER_GUILDCOMBAT, DPID_UNKNOWN );
@@ -8195,7 +8195,7 @@ void CDPClient::SendGCPlayerPoint( void )
 
 void CDPClient::SendError( int nCode, int nData )
 {
-	//gmpbigsun( 2010006 ) : 서버가 요패킷이 처리될때까지 잠시 중단
+	//gmpbigsun( 2010006 ) : Pause briefly until the server processes the request packet
 	//BEFORESENDSOLE( ar, PACKETTYPE_ERRORCODE, DPID_UNKNOWN );
 	//ar << nCode << nData;
 	//SEND( ar, this, DPID_SERVERPLAYER );
@@ -8226,13 +8226,13 @@ void CDPClient::SendRemoveItem( FLItemElem* pItemElem, int nNum )
 
 void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 {
-	// nPart 가 -1 이면 입히는 것임
+	// If nPart is -1, it is for putting on
 	if( bResult && ( nPart == PARTS_LWEAPON || nPart == PARTS_RWEAPON || nPart == PARTS_UPPER_BODY ) )
 	{
 		FLItemElem* pItemElemParts = g_pPlayer->m_Inventory.GetEquip( nPart );
 		if( pItemElemParts && pItemElemParts->m_nResistSMItemId != 0 )
 		{
-			// 물어봐야 함
+			// Need to ask
 			SAFE_DELETE( g_WndMng.m_pRemoveElem );
 			g_WndMng.m_pRemoveElem = new CWndRemoveElem;
 			g_WndMng.m_pRemoveElem->Initialize( &g_WndMng, APP_REMOVE_ELEM );
@@ -8251,8 +8251,8 @@ void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 		return;
 	}
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
-	// 헤어샵 / 메이크업 사용 중에는 머리에 쓰는 아이템을 사용할 수 없다.
+	// sun: 8th hair shop related fixes and plastic surgery feature added.
+	// Head-worn items cannot be used while using the hair shop / makeup.
 	if(pItemElem->GetProp()->dwParts == PARTS_HAT || pItemElem->GetProp()->dwParts == PARTS_CAP)
 	{
 		if( g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX ) || g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN ))
@@ -8265,9 +8265,9 @@ void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 	if( pItemElem->GetProp()->dwParts == PARTS_RWEAPON )
 	{
 		FLItemElem* pItemElemWepon = g_pPlayer->m_Inventory.GetEquip( PARTS_RWEAPON	);
-		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_BOW ) // 장착되어있는것이 활이면
+		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_BOW ) // If the equipped item is a bow
 		{
-			if( pItemElem->GetProp()->dwItemKind3 != IK3_BOW )	// 장착되어있는것이 보우면 안벗겨두 됨
+			if( pItemElem->GetProp()->dwItemKind3 != IK3_BOW )	// If the equipped item is a bow, no need to take it off
 			{
 				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_ARROW )
@@ -8281,9 +8281,9 @@ void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 		}
 
 #ifdef __ADDWEAPON_CROSSBOW16
-		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_CROSSBOW ) // 장착되어있는것이 cbow이면
+		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_CROSSBOW ) // If the equipped item is a cbow
 		{
-			if( pItemElem->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// 장착되어있는것이 c보우면 안벗겨두 됨
+			if( pItemElem->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// If the equipped item is a c-bow, no need to take it off
 			{
 				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_CROSSARROW )
@@ -8335,12 +8335,12 @@ void CDPClient::SendMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex )
 
 void CDPClient::SendDropItem( DWORD dwItemType, DWORD dwItemId, int nITemNum, const D3DXVECTOR3 & vPos )
 {
-//	D3DXVECTOR3 vOut, v	= vPos - vPlayerPos;	// 이것은 CWndWorld::OnDropIcon에서 미리 계산해서 오게 했기에 삭제.
+//	D3DXVECTOR3 vOut, v	= vPos - vPlayerPos;	// Removed because this is now precomputed in CWndWorld::OnDropIcon.
 //	D3DXVec3Normalize( &vOut, &v );
 //	v	= vPlayerPos + vOut;
 	if( g_WndMng.m_pWndDialog )
 	{
-		//g_WndMng.PutString( "대화중에는 아이템을 버릴수가 없어요", NULL, 0xffffff00 );
+		//g_WndMng.PutString( "You cannot drop items while talking", NULL, 0xffffff00 );
 		g_WndMng.PutString( prj.GetText( TID_GAME_DIALOGNODROPITEM ), NULL, prj.GetTextColor( TID_GAME_DIALOGNODROPITEM ) );
 		return;
 	}
@@ -8540,8 +8540,8 @@ void CDPClient::SendPartyChangeLeader( u_long uLeaderId, u_long uChangerLeaderid
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// pSrc : 듀얼 신청자
-// pDst : 듀얼 타겟
+// pSrc : Duel requester
+// pDst : Duel target
 void CDPClient::SendDuelRequest( CMover* pSrc, CMover* pDst )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELREQUEST, DPID_UNKNOWN );
@@ -8549,7 +8549,7 @@ void CDPClient::SendDuelRequest( CMover* pSrc, CMover* pDst )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 듀얼시작을 알림
+// Announce the duel start
 void CDPClient::SendDuelYes( CMover* pSrc, CMover* pDst )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELYES, DPID_UNKNOWN );
@@ -8557,7 +8557,7 @@ void CDPClient::SendDuelYes( CMover* pSrc, CMover* pDst )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 신청자에게 듀얼신청을 거부한다는걸 알림.
+// Notify the requester that the duel request was refused.
 void CDPClient::SendDuelNo( CMover* pSrc )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELNO, DPID_UNKNOWN );
@@ -8595,9 +8595,9 @@ void CDPClient::OnFocusObj( CAr & ar )
 	}
 }
 
-/// 파티 듀얼.
-// pSrc : 듀얼 신청자
-// pDst : 듀얼 타겟
+/// Party duel.
+// pSrc : Duel requester
+// pDst : Duel target
 void CDPClient::SendDuelPartyRequest( CMover* pSrc, CMover* pDst )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELPARTYREQUEST, DPID_UNKNOWN );
@@ -8605,7 +8605,7 @@ void CDPClient::SendDuelPartyRequest( CMover* pSrc, CMover* pDst )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 듀얼시작을 알림
+// Announce the duel start
 void CDPClient::SendDuelPartyYes( CMover* pSrc, CMover* pDst )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELPARTYYES, DPID_UNKNOWN );
@@ -8613,7 +8613,7 @@ void CDPClient::SendDuelPartyYes( CMover* pSrc, CMover* pDst )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 신청자에게 듀얼신청을 거부한다는걸 알림.
+// Notify the requester that the duel request was refused.
 void CDPClient::SendDuelPartyNo( CMover* pSrc )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DUELPARTYNO, DPID_UNKNOWN );
@@ -8832,7 +8832,7 @@ void CDPClient::SendBuyItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwIte
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+//sun: 11, Guild war chip rewards and shop use via chips
 void CDPClient::SendBuyChipItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwItemId )
 {
 	if( nNum <= 0 )
@@ -8912,7 +8912,7 @@ void CDPClient::SendSfxID( OBJID idTarget, int idSfxHit, DWORD dwType, DWORD dwS
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// idTaget에게 g_pPlayer가 타겟을 잡았다는것을 알림.
+// Notify idTaget that g_pPlayer has targeted them.
 void CDPClient::SendSetTarget( OBJID idTarget, BYTE bClear )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SETTARGET, DPID_UNKNOWN );
@@ -8948,12 +8948,12 @@ void CDPClient::SendCorrReq( CObj *pObj )
 	if( pObj )
 	{
 		if( pObj->GetType() == OT_MOVER )
-			pMover = (CMover *)pObj;	// 선택한 오브젝트를 요청한다.
+			pMover = (CMover *)pObj;	// Request the selected object.
 		else
 			return;
 	} else
 	{
-		pMover = g_pPlayer;				// 선택되어 있지 않다면 플레이어를 요청한다.
+		pMover = g_pPlayer;				// If nothing is selected, request the player.
 	}
 
 	BEFORESENDSOLE( ar, PACKETTYPE_CORR_REQ, DPID_UNKNOWN );
@@ -8982,7 +8982,7 @@ void CDPClient::OnMotion( OBJID objid, CAr & ar )
 		pMover->m_dwReqFlag		&= ~REQ_MOTION;
 		if( (OBJMSG)dwMsg != OBJMSG_NONE )
 		{
-			if( dwMsg != OBJMSG_STANDUP )		//sun: 8차 작업
+			if( dwMsg != OBJMSG_STANDUP )		//sun: 8th work
 			{
 				pMover->ClearDest();
 			}
@@ -9114,9 +9114,9 @@ void CDPClient::SendPlayerBehavior( void )
 	}
 }
 
-int		g_nItemDelay = 0;		// 땜빵.
+int		g_nItemDelay = 0;		// Stopgap.
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 void CDPClient::SendRemoveItemLevelDown( DWORD dwId )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_REMOVE_ITEM_LEVEL_DOWN, DPID_UNKNOWN );
@@ -9170,20 +9170,20 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	if( g_WndMng.m_pWndStatDice )
 		return;
 
-	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	// sun: 8th hair shop related fixes and plastic surgery feature added.
 	if(pItemProp->dwParts == PARTS_HAT  || pItemProp->dwParts == PARTS_CAP)
 	{	
 		if(g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX ) || g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN ))
 		{
-			//헤어샵 및 메이크업 이용 중 머리에 쓰는 아이템은 사용 불가.
+			//Head-worn items cannot be used while using the hair shop or makeup.
 			g_WndMng.PutString( prj.GetText(TID_GAME_DONOTUSE_SHOP), NULL, prj.GetTextColor(TID_GAME_DONOTUSE_SHOP) );
 			return;
 		}
 	}
 
-//sun: 9,10차 제련 __ULTIMATE
-	//얼터멋 웨폰 변환창에서는 최상급 두루마리 사용가능 그 외 아이템 사용 불가
-	//유니크 웨폰 변환창에서는 모든 아이템 사용 불가
+//sun: 9,10th refine __ULTIMATE
+	//In the Ultimate weapon conversion window, the top-grade scroll can be used; no other items can be used
+	//In the Unique weapon conversion window, no items can be used
 	CWndChangeWeapon* pWndChangeWeapon = (CWndChangeWeapon*)g_WndMng.GetWndBase( APP_SMELT_CHANGEWEAPON );
 	if(pWndChangeWeapon != NULL)
 	{
@@ -9194,7 +9194,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		}
 	}
 		
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster creation Neuz, World
 	BOOL bCreateMonster = FALSE;
 	if( g_Neuz.m_pCreateMonItem )
 	{
@@ -9225,7 +9225,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			g_WndMng.PutString( prj.GetText( TID_QUEST_DISQUISE_NOTFLY ), NULL, prj.GetTextColor( TID_QUEST_DISQUISE_NOTFLY ) );
 			return;
 		}
-		else if(pItemProp->dwID == ITEM_INDEX( 10223, II_CHR_MAG_TRI_ANGELWING ) || pItemProp->dwID == ITEM_INDEX( 6319, II_SYS_SYS_EVE_WINGS ) ) //변신중에는 날개 아이템 사용 불가.
+		else if(pItemProp->dwID == ITEM_INDEX( 10223, II_CHR_MAG_TRI_ANGELWING ) || pItemProp->dwID == ITEM_INDEX( 6319, II_SYS_SYS_EVE_WINGS ) ) //Wing items cannot be used while transformed.
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_DISQUISE_DNT_WING ), NULL, prj.GetTextColor( TID_GAME_DISQUISE_DNT_WING ) );
 			return;
@@ -9252,7 +9252,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				check = TRUE;
 		}
 
-		if(check) //두종의 날개 중복사용 금지.
+		if(check) //Using two kinds of wings at the same time is prohibited.
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_NOTUSESKILL_ITEMUSE ), NULL, prj.GetTextColor( TID_GAME_NOTUSESKILL_ITEMUSE ) );
 			return;
@@ -9271,7 +9271,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		{
 			if( pItemElemOld->m_nResistSMItemId != 0 )
 			{
-				// 물어봐야 함
+				// Need to ask
 				SAFE_DELETE( g_WndMng.m_pRemoveElem );
 				g_WndMng.m_pRemoveElem = new CWndRemoveElem;
 				g_WndMng.m_pRemoveElem->Initialize( &g_WndMng, APP_REMOVE_ELEM );
@@ -9295,7 +9295,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if( pItemProp->dwItemKind2 == IK2_BLINKWING	&& g_pPlayer->GetWorld()->m_dwWorldID == WI_WORLD_MINIROOM )
 	{
 		char szMessege[128] = {0,};
@@ -9304,7 +9304,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && pItemProp->dwID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )		// 귀환의 두루마리 (bResult - 더블클릭의 경우)
+	if( bResult && pItemProp->dwID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )		// Return Scroll (bResult - for double-click)
 	{
 		if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) ) )
 		{
@@ -9321,9 +9321,9 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && ( pItemProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) 		// 보호의 두루마리(하급)
-		|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10차 제련 __ULTIMATE
-//sun: 11, 채집 시스템
+	if( bResult && ( pItemProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) 		// Protection Scroll (Low)
+		|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10th refine __ULTIMATE
+//sun: 11, Gathering system
 		|| pItemProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
 		|| pItemProp->dwID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -9338,7 +9338,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && pItemProp->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) )	// 제련의 두루마리
+	if( bResult && pItemProp->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) )	// Refine Scroll
 	{
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 		g_WndMng.m_pWndCommItemDlg	= new CWndCommItemDlg;
@@ -9347,7 +9347,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && pItemProp->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) )	// 속성 제련의 두루마리
+	if( bResult && pItemProp->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) )	// Attribute Refine Scroll
 	{
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 		g_WndMng.m_pWndCommItemDlg	= new CWndCommItemDlg;
@@ -9356,7 +9356,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult &&  pItemProp->dwID == ITEM_INDEX( 24310, II_CHR_SYS_SCR_STAT_DICE_RESET ) )	// 주사위 스탯
+	if( bResult &&  pItemProp->dwID == ITEM_INDEX( 24310, II_CHR_SYS_SCR_STAT_DICE_RESET ) )	// Dice stat
 	{
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 		g_WndMng.m_pWndCommItemDlg	= new CWndCommItemDlg;
@@ -9366,7 +9366,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	}
 
 	if( bResult &&
-		( pItemProp->dwID == ITEM_INDEX( 24309, II_CHR_SYS_SCR_STAT_DICE ) || pItemProp->dwID == ITEM_INDEX( 24391, II_CHR_SYS_SCR_STAT_DICE_EXCEPT_VAGRANT ) ) )	// 주사위 스탯
+		( pItemProp->dwID == ITEM_INDEX( 24309, II_CHR_SYS_SCR_STAT_DICE ) || pItemProp->dwID == ITEM_INDEX( 24391, II_CHR_SYS_SCR_STAT_DICE_EXCEPT_VAGRANT ) ) )	// Dice stat
 	{
 		const DWORD textID = pItemProp->dwID == ITEM_INDEX( 24309, II_CHR_SYS_SCR_STAT_DICE ) ? TID_MMI_STATDICE : TID_DIALOG_STATUS_DICE_NOTICE;
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
@@ -9376,13 +9376,13 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( pItemProp->dwID == ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) || pItemProp->dwID == ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))		// 보호의 두루마리(상급)
+	if( pItemProp->dwID == ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) || pItemProp->dwID == ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))		// Protection Scroll (High)
 	{
 		g_WndMng.PutString( prj.GetText( TID_GAME_ONLYPIER_USE ), NULL, prj.GetTextColor( TID_GAME_ONLYPIER_USE ) );
 		return;
 	}
 
-	if( pItemProp->dwID == ITEM_INDEX( 26410, II_SYS_SYS_SCR_HAIRCHANGE ) )	// 헤어 체인지 교환권
+	if( pItemProp->dwID == ITEM_INDEX( 26410, II_SYS_SYS_SCR_HAIRCHANGE ) )	// Hair change voucher
 	{
 		if(g_WndMng.m_pWndUseCouponConfirm == NULL)
 		{
@@ -9392,7 +9392,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		}
 		return;
 	}
-	else if( pItemProp->dwID == ITEM_INDEX( 26411, II_SYS_SYS_SCR_FACEOFFFREE ) )	// 메이크업 무료 이용권
+	else if( pItemProp->dwID == ITEM_INDEX( 26411, II_SYS_SYS_SCR_FACEOFFFREE ) )	// Free makeup voucher
 	{
 		if(g_WndMng.m_pWndUseCouponConfirm == NULL)
 		{
@@ -9403,7 +9403,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && pItemProp->dwID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) )		// 제련의 두루마리
+	if( bResult && pItemProp->dwID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) )		// Refine Scroll
 	{
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 		g_WndMng.m_pWndCommItemDlg	= new CWndCommItemDlg;
@@ -9441,7 +9441,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( pItemProp->dwItemKind1 == IK1_RIDE ) // 탈 것을 사용하려면 메뉴항목을 없애고 사용
+	if( pItemProp->dwItemKind1 == IK1_RIDE ) // To use a ride, remove the menu item and use it
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		if( pWndWorld )
@@ -9461,7 +9461,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	}
 	if( pItemProp->dwID == ITEM_INDEX( 10220, II_CHR_SYS_SCR_TRANSY ) && nPart == -1 )
 	{		
-		// 이 아이템은 방어구가 장착되어있으면 안된다~~~~
+		// This item must not be used while armor is equipped~~~~
 		for( DWORD dwParts = 0; dwParts < MAX_HUMAN_PARTS; dwParts++ )
 		{
 			if( dwParts == PARTS_HEAD || dwParts == PARTS_HAIR || dwParts == PARTS_LWEAPON
@@ -9491,7 +9491,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 	if( pItemProp->dwExeTarget == EXT_PET )
 	{
 		CPet* pPet	= g_pPlayer->GetPet();
@@ -9525,8 +9525,8 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				g_WndMng.m_pWndCommItemDlg->SetItem( TID_GAME_PET_HATCH_DESC, dwId, objid );
 				return;	
 			case ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ):
-//sun: 12, 펫 각성
-				{	// 별도의 개수 입력 없이 최대 사용 가능한 양을 사용하도록 수정
+//sun: 12, Pet awakening
+				{	// Changed to use the maximum usable amount without entering a separate count
 					FLItemElem* pItemElem	= static_cast<FLItemElem*>( pItemBase );
 					SendUsePetFeed( dwId );
 					return;
@@ -9549,7 +9549,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				g_WndMng.m_pWndPetLifeConfirm->SetItem(dwId);
 				g_WndMng.m_pWndPetLifeConfirm->Initialize( &g_WndMng, APP_MESSAGEBOX );				
 				return;
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 			case ITEM_INDEX( 26453, II_GEN_TOO_COL_NORMALBATTERY ):
 				SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 				g_WndMng.m_pWndCommItemDlg = new CWndCommItemDlg;
@@ -9586,7 +9586,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 	
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster creation Neuz, World
 	if( pItemProp->dwItemKind3 == IK3_CREATE_MONSTER )
 	{
 		if( bCreateMonster == FALSE && g_Neuz.m_pCreateMonItem == NULL )
@@ -9618,9 +9618,9 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	if( pItemBase->GetProp()->dwParts == PARTS_RWEAPON )
 	{
 		FLItemElem* pItemElemWepon = g_pPlayer->m_Inventory.GetEquip( PARTS_RWEAPON	);
-		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_BOW ) // 장착되어있는것이 활이면
+		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_BOW ) // If the equipped item is a bow
 		{
-			if( pItemBase->GetProp()->dwItemKind3 != IK3_BOW )	// 장착되어있는것이 보우면 안벗겨두 됨
+			if( pItemBase->GetProp()->dwItemKind3 != IK3_BOW )	// If the equipped item is a bow, no need to take it off
 			{
 				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_ARROW )
@@ -9634,9 +9634,9 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			}
 		}
 #ifdef __ADDWEAPON_CROSSBOW16
-		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_CROSSBOW ) // 장착되어있는것이 활이면
+		if( pItemElemWepon && pItemElemWepon->GetProp()->dwItemKind3 == IK3_CROSSBOW ) // If the equipped item is a bow
 		{
-			if( pItemBase->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// 장착되어있는것이 c보우면 안벗겨두 됨
+			if( pItemBase->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// If the equipped item is a c-bow, no need to take it off
 			{
 				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_CROSSARROW )
@@ -9652,7 +9652,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 #endif //__ADDWEAPON_CROSSBOW16
 	}
 
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character sealing trade feature world,database,neuz
 	if( pItemProp->dwID == ITEM_INDEX( 26475, II_SYS_SYS_SCR_SEAL ) )
 	{
 		if( !g_WndMng.m_pWndSealChar )
@@ -9676,7 +9676,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		ar << nPart;
 		SEND( ar, this, DPID_SERVERPLAYER );
 	
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//서버로부터 접속이 해제되었습니다.		  
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		  
 */
 		return;
 	}
@@ -9684,10 +9684,10 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 //sun: ?, __PET_1024
 	if( pItemProp->dwID == ITEM_INDEX( 20039, II_SYS_SYS_SCR_PET_NAMING ) )
 	{
-		// 펫 작명 입력 창을 활성화 시킨다.
-		// 위 창에서 이름을 입력한 후 확인 버튼을 누르면
-		// CDPClient::SendDoUseItemInput( DWORD dwData, char* szInput )을
-		// 호출한다. dwData값에는 dwItemId을 넘기고, szInput은 이름 문자열을 넘긴다.
+		// Activate the pet naming input window.
+		// After entering the name in the above window and pressing the OK button,
+		// CDPClient::SendDoUseItemInput( DWORD dwData, char* szInput ) is
+		// called. Pass dwItemId as dwData, and the name string as szInput.
 		SAFE_DELETE( g_WndMng.m_pWndChangePetName );
 		g_WndMng.m_pWndChangePetName = new CWndChangePetName;
 		g_WndMng.m_pWndChangePetName->Initialize(&g_WndMng);
@@ -9695,9 +9695,9 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	//각성 재굴림
+	//Awakening reroll
 	//if( pItemProp->dwID == ITEM_INDEX( 24123, II_SYS_SYS_SCR_RANDOMOPTIONRTRY ) )
-	if( pItemProp->dwItemKind3 == IK3_RANDOMOPTION_RETRY )	// 아이템 분류로 변경
+	if( pItemProp->dwItemKind3 == IK3_RANDOMOPTION_RETRY )	// Changed to item category
 	{
 		if( CS_NOT_SUPPORTED == _GetContentState( CT_REAWAKENING ) )
 		{
@@ -9713,7 +9713,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		}
 	}
 
-	//극단 성장 두루마리( 20120313 )
+	//Party growth scroll ( 20120313 )
 	//if( pItemProp->dwItemKind3 == IK3_PARTYSPEEDLEVELUP )
 	//{
 	//	SAFE_DELETE( g_WndMng.m_pWndPartyUpgradeScroll );
@@ -9729,7 +9729,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	SEND( ar, this, DPID_SERVERPLAYER );
 	g_nItemDelay = 60;
 
-	// 쿨타임 아이템이면 사용시각은 서버에서 ACK받고 기록한다.
+	// For a cooldown item, the use time is recorded after receiving the ACK from the server.
 }
 
 void CDPClient::SendPlayerDestObj( OBJID objid, float fRange )
@@ -9870,7 +9870,7 @@ void CDPClient::SendFriendCancel( u_long uidLeader, u_long uidMember )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 void	CDPClient::SendAvailPocket( int nPocket, DWORD dwItemObjID )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_AVAIL_POCKET, DPID_UNKNOWN );
@@ -9899,7 +9899,7 @@ void CDPClient::SendGetFriendState()
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendSetState( int state ) // 상태 바꾸기
+void CDPClient::SendSetState( int state ) // Change state
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SETFRIENDSTATE, DPID_UNKNOWN );
 	
@@ -9908,7 +9908,7 @@ void CDPClient::SendSetState( int state ) // 상태 바꾸기
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendFriendInterceptState( u_long uidPlayer )  // 차단
+void CDPClient::SendFriendInterceptState( u_long uidPlayer )  // Block
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_FRIENDINTERCEPTSTATE, DPID_UNKNOWN );
 	ar << g_pPlayer->m_idPlayer;
@@ -9967,7 +9967,7 @@ void CDPClient::SendSnapshot( BOOL fUnconditional )
 	m_ss.uFrameMove++;
 	if( fUnconditional || m_ss.uFrameMove % 30 == 0 )	// 5 / 1
 	{
-		if( m_ss.playerdestpos.fValid == TRUE )		//sun: 8차 작업
+		if( m_ss.playerdestpos.fValid == TRUE )		//sun: 8th work
 		{
 			if( g_pPlayer->m_pActMover->IsSit() )
 				SendMotion( OBJMSG_STANDUP );
@@ -10045,7 +10045,7 @@ void CDPClient::SendScriptReplaceKey( DWORD dwWorld, LPCSTR lpszKey )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 void CDPClient::SendCreateAngel(CString sendstr)
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_CREATEANGEL, DPID_UNKNOWN );
@@ -10069,7 +10069,7 @@ void CDPClient::SendAngelBuff()
 ///////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 void CDPClient::OnAngel( OBJID objid, CAr& ar )
 {
 	BYTE nState;
@@ -10236,7 +10236,7 @@ void CDPClient::OnReassemble_OpenWnd( CAr & ar )
 		vecItemId.push_back( dwItemId );
 	}
 
-	// vecItemId - 퍼즐 아이템의 ID값	
+	// vecItemId - ID values of the puzzle items	
 	CWndPuzzleGame* pWndGame = (CWndPuzzleGame*)g_WndMng.GetWndBase( APP_MINIGAME_PUZZLE );
 	if(pWndGame != NULL)
 		pWndGame->SetPuzzle(vecItemId);
@@ -10274,7 +10274,7 @@ void CDPClient::OnAlphabet_OpenWnd( CAr & ar )
 	ar >> chPublicChar;
 	ar.ReadString( szQuestion, _countof( szQuestion ) );
 
-	// 창띄움 알파벳 게임
+	// Open window, alphabet game
 	CWndFindWordGame* pWndGame = (CWndFindWordGame*)g_WndMng.GetWndBase( APP_MINIGAME_WORD );
 	if(pWndGame != NULL)
 	{
@@ -10294,7 +10294,7 @@ void CDPClient::OnAlphabet_Result( CAr & ar )
 	
 	if(nResult != CMiniGame::ALPHABET_FAILED)
 	{
-		// 성공시
+		// On success
 		ar >> dwItemId;
 		ar >> nItemCount;
 	}
@@ -10331,15 +10331,15 @@ void CDPClient::OnFiveSystem_Result( CAr & ar )
 
 	if( nResult == CMiniGame::FIVESYSTEM_NOTENOUGH )
 	{
-		// 입찰금 부족
+		// Insufficient bid amount
 	}
 	else if( nResult == CMiniGame::FIVESYSTEM_OVERMAX )
 	{
-		// 당첨시 최대 금액 초과
+		// Exceeds the maximum amount on winning
 	}
 	else if( nResult == CMiniGame::FIVESYSTEM_FAILED )
 	{
-		// 실패 - 입찰 금액이 (-)이거나 당첨금 지급 실패
+		// Failure - the bid amount is negative or payout of the winnings failed
 	}
 	else if( nResult == CMiniGame::FIVESYSTEM_BETOK )
 	{
@@ -10351,15 +10351,15 @@ void CDPClient::OnFiveSystem_Result( CAr & ar )
 	}
 	else
 	{
-		ar >> nGetPenya; // 지급액
-		// 결과
+		ar >> nGetPenya; // Payout amount
+		// Result
 		if(pWndGame != NULL)
 			pWndGame->ReceiveResult(nResult, nGetPenya);
 	}
 }
 
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refine __ULTIMATE
 void CDPClient::OnUltimateWeapon( OBJID objid, CAr & ar )
 {
 	BYTE nState;
@@ -10440,7 +10440,7 @@ void CDPClient::OnUltimateEnchantWeapon( OBJID objid, CAr & ar )
 	ar >> nResult;
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 void CDPClient::OnLegendSkillUp( CAr & ar )
 {
 	int nResult;
@@ -10450,7 +10450,7 @@ void CDPClient::OnLegendSkillUp( CAr & ar )
 	if(pWndHeroSkillUp != NULL)
 		pWndHeroSkillUp->ReceiveResult(nResult);
 }
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 
 void CDPClient::OnShout( CAr & ar )
 {
@@ -10463,7 +10463,7 @@ CHAR	lpszPlayer[MAX_PLAYER], lpString[260];
 	ar.ReadString( lpString, _countof( lpString ) );
 	DWORD dwColor	= 0xffff99cc;
 
-	ar >> dwColor;		//sun: 12, 군주
+	ar >> dwColor;		//sun: 12, Lord
 
 	CMover* pMover	= prj.GetMover( objid );
 
@@ -10474,7 +10474,7 @@ CHAR	lpszPlayer[MAX_PLAYER], lpString[260];
 			return;
 	}
 
-	// 말하는애가 길드컴뱃 맵에서 이야기를 했다면...검사해서...무시한다..-_-
+	// If the speaker spoke in the guild combat map... check and ignore..-_-
 	if( IsValidObj( pMover ) && pMover->GetWorld() && pMover->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 	{
 		if( pMover->IsMode(GCWAR_RENDER_SKIP_MODE) )
@@ -10566,7 +10566,7 @@ void CDPClient::OnWhisper( CAr & ar )
 		if( bCheck )
 		{
 			CString szMessage;
-			szMessage.Format( prj.GetText( TID_GAME_MSGBLOCKCHR ), sPlayerTo );		//szMessage += "님은 차단되어 있어 메세지를 보낼수 없습니다";
+			szMessage.Format( prj.GetText( TID_GAME_MSGBLOCKCHR ), sPlayerTo );		//szMessage += " is blocked so a message cannot be sent";
 			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
 			CWndMessage* pWndMessage	=	g_WndMng.GetMessage( sPlayerTo );
 			if( pWndMessage )
@@ -10585,7 +10585,7 @@ void CDPClient::OnWhisper( CAr & ar )
 
 	if( nSearch )
 	{
-		//wsprintf( lpString, "접속중이 아닙니다." );.
+		//wsprintf( lpString, "Not connected." );.
 		//g_WndMng.PutString( lpString, NULL, 0xffffff00 );
 		g_WndMng.PutString( prj.GetText( TID_GAME_NOTLOGIN ), NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
 		return;
@@ -10595,7 +10595,7 @@ void CDPClient::OnWhisper( CAr & ar )
 
 	BOOL bWhisperOK = FALSE;
 	BOOL bMySend = FALSE;
-	// 속삭임
+	// Whisper
 	CString str;
 	if( strcmp( g_pPlayer->GetName(), sPlayerFrom ) == 0 )
 	{
@@ -10661,7 +10661,7 @@ void CDPClient::OnSay( CAr & ar )
 			if( bCheck )
 			{
 				CString szMessage;
-				szMessage.Format( prj.GetText(TID_GAME_MSGBLOCKCHR), sPlayerTo );		//szMessage += "님은 차단되어 있어 메세지를 보낼수 없습니다";
+				szMessage.Format( prj.GetText(TID_GAME_MSGBLOCKCHR), sPlayerTo );		//szMessage += " is blocked so a message cannot be sent";
 
 				g_WndMng.PutString( szMessage, NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
 				CWndMessage* pWndMessage	=	g_WndMng.GetMessage( sPlayerTo );
@@ -10682,7 +10682,7 @@ void CDPClient::OnSay( CAr & ar )
 
 	if( nSearch )
 	{
-		//wsprintf( lpString, "접속중이 아닙니다." );.
+		//wsprintf( lpString, "Not connected." );.
 		//g_WndMng.PutString( lpString, NULL, 0xffffff00 );
 
 		g_WndMng.PutString( prj.GetText( TID_GAME_NOTLOGIN ), NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
@@ -10694,7 +10694,7 @@ void CDPClient::OnSay( CAr & ar )
 
 	CString strFrom = sPlayerFrom;
 	CString strTo = sPlayerTo;
-	// 내가 보낸 메시지일 경우 
+	// If it is a message I sent
 	if( strcmp( sPlayerFrom, g_pPlayer->GetName() ) == 0 )
 	{
 		strFrom = sPlayerTo;
@@ -10739,7 +10739,7 @@ void CDPClient::OnSay( CAr & ar )
 		}
 		else
 		{
-			// 귓속말 
+			// Whisper
 			CString str;
 			str.Format( "[%s] %s", sPlayerFrom, lpString );
 			g_WndMng.PutString( str, NULL, 0xffffff00 );		
@@ -10757,7 +10757,7 @@ CHAR	sPlayerFrom[MAX_PLAYER], sPlayerTo[MAX_PLAYER], lpString[260];
 	ar.ReadString( lpString, _countof( lpString ) );
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s - %s" ), sPlayerFrom, lpString );
-	// 귓속말 
+	// Whisper
 	CString str;
 	str.Format( "[%s] %s", sPlayerFrom, lpString );
 	g_WndMng.PutString( str, NULL, 0xffffff00 );
@@ -10783,12 +10783,12 @@ void CDPClient::OnGetPlayerCount( CAr & ar )
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnGetPlayerCount, %d" ), uCount );
 
 	CString str;
-	//str.Format( "[월드동접] %d", uCount);
+	//str.Format( "[World concurrent users] %d", uCount);
 
 	str.Format( prj.GetText(TID_ADMIN_WORLDCOUNT), uCount );
 	g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_ADMIN_WORLDCOUNT), CHATSTY_GENERAL );
 
-	// 월드 동접자 
+	// World concurrent users
 }
 
 void CDPClient::OnGetCorePlayer( CAr & ar )
@@ -10797,7 +10797,7 @@ void CDPClient::OnGetCorePlayer( CAr & ar )
 	u_long uCount;
 
 	ar >> uCount;
-	// 전체 
+	// All
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnGetCorePlayer, %d" ), uCount );
 	FLTRACE_LOG( PROGRAM_NAME, _T( "--------------------------------------------------------------------------------" ) );
 	for( u_short i = 0; i < uCount; i++ )
@@ -10812,7 +10812,7 @@ void CDPClient::OnGetCorePlayer( CAr & ar )
 	FLTRACE_LOG( PROGRAM_NAME, _T( "--------------------------------------------------------------------------------" ) );
 }
 
-// 운영자 알림 메세지 
+// Operator notification message
 void CDPClient::OnSystem( CAr & ar )
 {
 	FLINFO_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
@@ -10821,7 +10821,7 @@ void CDPClient::OnSystem( CAr & ar )
 	ar.ReadString( lpString, _countof( lpString ) );
 
 	CString str;
-	str.Format( prj.GetText(TID_ADMIN_ANNOUNCE), lpString );		// [알림] %s
+	str.Format( prj.GetText(TID_ADMIN_ANNOUNCE), lpString );		// [Notice] %s
 	g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_ADMIN_ANNOUNCE), CHATSTY_SYSTEM );
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_GER && g_xFlyffConfig->GetMainLanguage() != LANG_FRE )
 	{
@@ -10911,7 +10911,7 @@ void CDPClient::OnDefinedCaption( CAr & ar )
 	
 	if( dwText == TID_GAME_REAPMONEY )
 	{
-		//예외처리: 돈 문자열에 ','가 들어가서 CScanner로 작업하기 원할치 않다.
+		//Exception handling: the money string contains ',', so working with CScanner is undesirable.
 		CString rString;
 		AfxExtractSubString( rString, lpString, 0, ' ' );
 		FLStrcpy( argv[0], _countof( argv[0] ), rString );
@@ -10968,20 +10968,20 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 	CMover* pPlayer	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pPlayer ) ) {
 		pPlayer->m_dwMode	= dwMode;
-		if( pPlayer->IsActiveMover() && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) ) // 여기서 나면 출력
+		if( pPlayer->IsActiveMover() && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) ) // Print if it comes out here
 		{
 			CString str;
 			if( pPlayer->m_dwMode & MATCHLESS_MODE )
 			{
-				str += prj.GetText(TID_ADMIN_IMMORTAL);//"무적 ";
+				str += prj.GetText(TID_ADMIN_IMMORTAL);//"Invincible ";
 			}
 			if( pPlayer->m_dwMode & MATCHLESS2_MODE )
 			{
-				str += prj.GetText(TID_ADMIN_IMMORTALHALF);//"반무적 ";
+				str += prj.GetText(TID_ADMIN_IMMORTALHALF);//"Semi-invincible ";
 			}
 			if( pPlayer->IsMode( TRANSPARENT_MODE ) )
 			{
-				str += prj.GetText(TID_ADMIN_INVISIBLE);//"투명 ";
+				str += prj.GetText(TID_ADMIN_INVISIBLE);//"Invisible ";
 			}
 			if( pPlayer->IsMode( OBSERVE_MODE ) )
 			{
@@ -11001,7 +11001,7 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			}
 			if( pPlayer->m_dwMode & ONEKILL_MODE )
 			{
-				str += prj.GetText(TID_ADMIN_MIGHTY);//"초필 ";
+				str += prj.GetText(TID_ADMIN_MIGHTY);//"Super-skill ";
 			}
 
 			if( pPlayer->IsMode( SAYTALK_MODE ) )
@@ -11018,7 +11018,7 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			}
 			if( pPlayer->m_dwMode & DONMOVE_MODE )
 			{
-				str += prj.GetText(TID_ADMIN_NOMOVING);//"움직일수 없는 ";
+				str += prj.GetText(TID_ADMIN_NOMOVING);//"Immobile ";
 			}
 			if( pPlayer->IsMode( FREEPK_MODE ) )
 			{
@@ -11030,11 +11030,11 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			}
 			if( pPlayer->m_dwMode != 0 )
 			{
-				str += prj.GetText(TID_ADMIN_STATE);//"상태 ";
+				str += prj.GetText(TID_ADMIN_STATE);//"State ";
 			}
 			else
 			{
-				str += prj.GetText(TID_ADMIN_NORMAL);//"평민 상태";
+				str += prj.GetText(TID_ADMIN_NORMAL);//"Commoner state";
 			}
 
 			g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_ADMIN_NORMAL) );
@@ -11051,7 +11051,7 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 				if( pWndInstantMsg )
 				{
 					pWndInstantMsg->AddPostMessage(prj.GetText(TID_MAIL_RECEIVE));
-					pWndInstantMsg->m_timer.Set( MIN(1) );		//chipi_080808 - 우편 메세지 창 유지 1분으로 변경 
+					pWndInstantMsg->m_timer.Set( MIN(1) );		//chipi_080808 - Changed mail message window retention to 1 minute
 				}
 				
 				g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_ADMIN_NORMAL) );
@@ -11088,9 +11088,9 @@ void CDPClient::OnStateMode( OBJID objid, CAr & ar )
 
 		dwOldStateMode = pPlayer->m_dwStateMode;
 		pPlayer->m_dwStateMode	= dwStateMode;
-		if( pPlayer->IsActiveMover() ) // 여기서 나면 출력
+		if( pPlayer->IsActiveMover() ) // Print if it comes out here
 		{
-			CString strMessage;	// 메세지 처리
+			CString strMessage;	// Message handling
 			switch( nFlag )
 			{
 			case STATEMODE_BASEMOTION_ON:
@@ -11133,18 +11133,18 @@ void CDPClient::OnReturnSay( OBJID objid, CAr & ar )
 	if( IsValidObj( (CObj*)pPlayer ) )
 	{
 		CString Str;
-		if( ReturnFlag == 1 )				// 보낸데이터
+		if( ReturnFlag == 1 )				// Sent data
 		{
 			Str.Format( "[%s] %s", pPlayer->GetName(), lpString );
 		}
-		else if( ReturnFlag == 2 )			// 자기자신
+		else if( ReturnFlag == 2 )			// Oneself
 		{
-			//Str += "자기자신에게는 보낼수가 없습니다";
+			//Str += "Cannot send to yourself";
 			Str += prj.GetText(TID_GAME_MSGNOTTRANSELF);
 		}
-		else								// 찾을수가 없음
+		else								// Cannot be found
 		{
-			//Str.Format( "[%s]님은 존재하지 않는 ID입니다", lpString );
+			//Str.Format( "[%s] is a non-existent ID", lpString );
 			Str.Format( prj.GetText(TID_GAME_MSGNOTEXIST), lpString );
 		}
 		//g_WndMng.PutString( Str, NULL, 0xffffff00 );
@@ -11205,7 +11205,7 @@ void CDPClient::OnCreateGuild( CAr & ar )
 	ar.ReadString( lpszPlayer, _countof( lpszPlayer ) );
 	ar.ReadString( szGuild, _countof( szGuild ) );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	CPlayerDataCenter::GetInstance()->AddPlayerData( idPlayer, lpszPlayer );
 
 	CGuild* pGuild	= new CGuild;
@@ -11237,7 +11237,7 @@ void CDPClient::OnCreateGuild( CAr & ar )
 				str.Format( prj.GetText( TID_GAME_COMCREATE ), lpszPlayer, pGuild->m_szGuild );
 				g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_COMCREATE ) );
 
-				//sun: 11, 메신저창 개선
+				//sun: 11, Messenger window improvement
 				if(g_pPlayer->m_idPlayer == idPlayer)
 				{
 					CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
@@ -11271,7 +11271,7 @@ void CDPClient::OnDestroyGuild( CAr & ar )
 	{
 		CString str;
 		str.Format( prj.GetText( TID_GAME_COMDISMESS ), lpszPlayer, pGuild->m_szGuild );
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 		if( idGuild == g_pPlayer->m_idGuild )
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_COMDISMESS ) );
 		g_GuildMng.RemoveGuild( idGuild );
@@ -11284,7 +11284,7 @@ void CDPClient::OnDestroyGuild( CAr & ar )
 			pWndGuild->m_WndGuildTabMember.UpdateData();
 			pWndGuild->m_WndGuildTabWar.UpdateData();
 		}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 			if( pWndMessengerEx )
 				pWndMessengerEx->UpdateGuildMemberList();
@@ -11324,26 +11324,26 @@ void CDPClient::OnGuild( CAr & ar )
 		pWndGuild->m_WndGuildTabMember.UpdateData();
 		pWndGuild->m_WndGuildTabWar.UpdateData();
 	}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 		pWndMessengerEx->UpdateGuildMemberList();
 
 	if( pGuild )
 	{
-		std::vector<PDVer>	aPDVer;		//sun: 11, 캐릭터 정보 통합
+		std::vector<PDVer>	aPDVer;		//sun: 11, Character info integration
 
 		CGuildMember* pMember;
 		for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 		{
 			pMember		= i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer, FALSE );
 			PDVer pdv( pMember->m_idPlayer, pPlayerData->data.nVer );
 			aPDVer.push_back( pdv );
 		}
 
-		SendQueryPlayerData( aPDVer );		//sun: 11, 캐릭터 정보 통합
+		SendQueryPlayerData( aPDVer );		//sun: 11, Character info integration
 	}
 }
 
@@ -11390,7 +11390,7 @@ void CDPClient::OnSetGuild( OBJID objid, CAr & ar )
 						pWndGuild->m_WndGuildTabMember.UpdateData();
 						pWndGuild->m_WndGuildTabWar.UpdateData();
 					}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 					CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 					if( pWndMessengerEx )
 					{
@@ -11436,7 +11436,7 @@ void CDPClient::OnAddGuildMember( CAr & ar )
 			pWndGuild->m_WndGuildTabInfo.UpdateData();
 			pWndGuild->m_WndGuildTabMember.UpdateData();
 		}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 		if(g_pPlayer->m_idGuild == idGuild)
 		{
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
@@ -11456,7 +11456,7 @@ void CDPClient::OnRemoveGuildMember( CAr & ar )
 	{
 		if( pGuild->RemoveMember( idPlayer ) )
 		{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			LPCSTR lpszPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer );
 
 			if( lpszPlayer )
@@ -11475,7 +11475,7 @@ void CDPClient::OnRemoveGuildMember( CAr & ar )
 				pWndGuild->m_WndGuildTabMember.UpdateData();
 				pWndGuild->m_WndGuildTabWar.UpdateData();
 			}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 			if( pWndMessengerEx )
 				pWndMessengerEx->UpdateGuildMemberList();
@@ -11503,7 +11503,7 @@ void CDPClient::OnGuildChat( CAr & ar )
 	}
 
 	CString str;
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, Deleted <Level??>, chat window fix, removed Penya trade cancel button
 	str.Format( "[%s] %s", sPlayer, sChat );
 
 	g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GUILD_CHAT ), CHATSTY_GUILD );
@@ -11549,7 +11549,7 @@ void CDPClient::OnGuildMemberLv( CAr & ar )
 			pWndGuild->m_WndGuildTabInfo.UpdateData();
 			pWndGuild->m_WndGuildTabMember.UpdateData();
 		}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
 			pWndMessengerEx->UpdateGuildMemberList();
@@ -11662,7 +11662,7 @@ void CDPClient::OnGuildMemberLogin( CAr & ar )
 			CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 			if( pWndGuild )
 				pWndGuild->m_WndGuildTabMember.UpdateData();
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 			if( pWndMessengerEx )
 				pWndMessengerEx->UpdateGuildMemberList();
@@ -11769,7 +11769,7 @@ void CDPClient::OnAllGuilds( CAr & ar )
 	g_GuildMng.Serialize( ar, TRUE );
 }
 
-// 길드 멤버 호칭
+// Guild member title
 void CDPClient::SendGuildMemberLv( u_long idMaster, u_long idPlayer, int nMemberLv )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GUILD_MEMBER_LEVEL, DPID_UNKNOWN );
@@ -11796,7 +11796,7 @@ void CDPClient::SendGuildNickName( u_long idPlayer, LPCTSTR strNickName )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 길드로고를 변경한다.
+// Change the guild logo.
 void CDPClient::SendGuildLogo( DWORD dwLogo )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_NW_GUILDLOGO, DPID_UNKNOWN );
@@ -11804,10 +11804,10 @@ void CDPClient::SendGuildLogo( DWORD dwLogo )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 길드에 PXP나 페냐를 공헌한다.
-// PXP를 공헌하는 경우 - cbPxpCount = 1, nGold = 0
-// 페냐를 공헌하는 경우 - cbPxpCount = 0, nGold = 공헌량 
-// 아이템을 공헌하는 경우 - cbItemFlag = 1
+// Contribute PXP or Penya to the guild.
+// When contributing PXP - cbPxpCount = 1, nGold = 0
+// When contributing Penya - cbPxpCount = 0, nGold = contribution amount
+// When contributing an item - cbItemFlag = 1
 //void CDPClient::SendGuildContribution( BYTE cbPxpCount, int nGold, BYTE cbItemID, BYTE cbItemNum )
 void CDPClient::SendGuildContribution( BYTE cbPxpCount, int nGold, BYTE cbItemFlag )
 {
@@ -11830,7 +11830,7 @@ void CDPClient::SendGuildContribution( BYTE cbPxpCount, int nGold, BYTE cbItemFl
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 길드 공지사항을 변경한다.
+// Change the guild notice.
 void CDPClient::SendGuildNotice( const char* szNotice )
 {
 	FLASSERT( szNotice );
@@ -11840,7 +11840,7 @@ void CDPClient::SendGuildNotice( const char* szNotice )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 길드 권한설정 변경
+// Change guild authority settings
 void CDPClient::SendGuildAuthority( u_long uGuildId, DWORD dwAuthority[] )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GUILD_AUTHORITY, DPID_UNKNOWN );
@@ -11881,7 +11881,7 @@ void CDPClient::SendChgMaster( DWORD idPlayer, u_long idPlayer2 )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 길드로고가 변경된 경우 호출된다.
+// Called when the guild logo is changed.
 void CDPClient::OnGuildLogo( CAr & ar )
 {
 	DWORD dwLogo;
@@ -11905,7 +11905,7 @@ void CDPClient::UpdateGuildWnd()
 	}	 
 }
 
-// 공헌에 의해서 공헌도와 레벨이 변경된 경우 호출된다.
+// Called when contribution and level change due to a contribution.
 void CDPClient::OnGuildContribution( CAr & ar )
 {
 	CONTRIBUTION_CHANGED_INFO info;
@@ -11918,14 +11918,14 @@ void CDPClient::OnGuildContribution( CAr & ar )
 	if( info.nGuildLevel > pGuild->m_nLevel )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_GUILDLEVELUP), NULL, prj.GetTextColor(TID_GAME_GUILDLEVELUP) );
-		//g_WndMng.PutString( "길드의 레벨이 올랐습니다.", NULL, 0xff99cc00 );
+		//g_WndMng.PutString( "The guild level has risen.", NULL, 0xff99cc00 );
 	}
 	
 	pGuild->SetContribution( info );
 	UpdateGuildWnd();
 }
 
-// 투표추가 응답 
+// Vote add response
 void CDPClient::OnGuildAddVote( CAr & ar )
 {
 	VOTE_INSERTED_INFO info;
@@ -11937,7 +11937,7 @@ void CDPClient::OnGuildAddVote( CAr & ar )
 	
 	if( info.idVote )
 	{
-		// 투표추가 성공 
+		// Vote add success
 		pGuild->AddVote( info );
 		
 		CWndGuildVote* pWndGuildVote = (CWndGuildVote*)g_WndMng.GetWndBase( APP_GUILD_VOTE );
@@ -11963,11 +11963,11 @@ void CDPClient::OnGuildAddVote( CAr & ar )
 	}
 	else
 	{
-		// 투표추가 에러. ( 마스터만 이 응답 패킷을 받는다. )
+		// Vote add error. ( Only the master receives this response packet. )
 	}
 }
 
-// 투표삭제, 종료, 투표하기 응답 
+// Vote delete, end, and cast response
 void CDPClient::OnGuildModifyVote( CAr & ar )
 {
 	u_long idVote;
@@ -11995,7 +11995,7 @@ void CDPClient::OnGuildModifyVote( CAr & ar )
 	}
 }
 
-// 공지사항을 변경하면 호출된다.
+// Called when the notice is changed.
 void CDPClient::OnGuildNotice( CAr & ar )
 {
 	u_long idGuild;
@@ -12009,7 +12009,7 @@ void CDPClient::OnGuildNotice( CAr & ar )
 
 	pGuild->SetNotice( szNotice );
 
-	// 길드의 공지사항이 업데이트 되었습니다. 길드창에서 확인해주세요.
+	// The guild notice has been updated. Please check it in the guild window.
 	g_WndMng.PutString( prj.GetText( TID_GAME_GUILDNOTICEUPDATE ), NULL, prj.GetTextColor( TID_GAME_GUILDNOTICEUPDATE ) );
 
 	CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
@@ -12111,7 +12111,7 @@ void CDPClient::OnGuildRank( CAr & ar )
 	CGuildRank::Instance()->Serialize( ar );
 }
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 void CDPClient::SendQueryPlayerData( u_long idPlayer, int nVer )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_QUERY_PLAYER_DATA, DPID_UNKNOWN );
@@ -12137,7 +12137,7 @@ void CDPClient::OnSetState( OBJID objid, CAr & ar )
 	if( !::IsValidObj( pMover ) )
 		return;
 
-	if( pMover->IsActiveMover() )	// 주인공 객체일때.
+	if( pMover->IsActiveMover() )	// When it is the protagonist object.
 	{
 		BYTE statDice;
 		ar >> statDice;
@@ -12161,7 +12161,7 @@ void CDPClient::OnSetState( OBJID objid, CAr & ar )
 						stat.GetDiceDex() - oldStat.GetDiceDex(),
 						stat.GetDiceInt() - oldStat.GetDiceInt() );
 
-					/// 캐릭터창 업데이트 반영
+					/// Reflect the character window update
 					CWndCharacter* pWndCHAR = (CWndCharacter*)g_WndMng.GetWndBase( APP_CHARACTER3 );
 					if( pWndCHAR )
 						pWndCHAR->m_wndCharInfo.m_RenderStat = oldStat;
@@ -12207,7 +12207,7 @@ void CDPClient::OnCmdSetSkillLevel( CAr & ar )
 
 #ifdef __SKILL_UI16
 		CWndSkill_16* pSkillTree = ( CWndSkill_16* )g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession-related Client
 		CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 
@@ -12224,7 +12224,7 @@ void CDPClient::OnCmdSetSkillLevel( CAr & ar )
 	}
 }
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 void CDPClient::OnQueryPlayerData( CAr & ar )
 {
 	u_long idPlayer;
@@ -12242,7 +12242,7 @@ void CDPClient::OnQueryPlayerData( CAr & ar )
 	{
 		CPlayerDataCenter::GetInstance()->AddPlayerData( idPlayer, pd );
 	}
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 	CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 	if( pWndMessengerEx )
 	{
@@ -12372,13 +12372,13 @@ void CDPClient::OnPVendorOpen( OBJID objid, CAr & ar )
 			g_Chatting.m_bState = TRUE;
 
 			pWnd->m_pwndVenderMessage = new CWndVendorMessage;
-			//sun: 11, 개인상점 개선
+			//sun: 11, Personal shop improvement
 				if(pWnd->m_pVendor->IsActiveMover())
 					pWnd->m_pwndVenderMessage->m_nIsOwner = TRUE;
 			
 			pWnd->m_pwndVenderMessage->Initialize( pWnd );
 
-			pWnd->SetFocus();   // 개인상점창이 채팅창 보다 앞에 나오게 한다.(기획상)
+			pWnd->SetFocus();   // Make the personal shop window appear in front of the chat window. (design decision)
 		}
 	}
 
@@ -12443,8 +12443,8 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 			if( !pWndVendor )
 			{
 				g_WndMng.CreateApplet( APP_VENDOR_REVISION );
-			//sun: 11, 개인상점 개선
-				// 수정된 버젼에서는 개인상점 초기화시 일괄적으로 처리해준다
+			//sun: 11, Personal shop improvement
+				// In the modified version, this is handled collectively when the personal shop is initialized
 			
 				pWndVendor = (CWndVendor*)g_WndMng.GetWndBase(APP_VENDOR_REVISION);
 				if(pWndVendor)
@@ -12452,7 +12452,7 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 					CWndEdit* pWndEdit	= (CWndEdit*)pWndVendor->GetDlgItem( WIDC_EDIT1 );
 					if( pWndEdit )
 					{
-						// 줄바꿈 스페이스 표기로 바꿔주기
+						// Convert line breaks to space
 						for(int j=0; j<strVendorTitle.GetLength(); j++)
 						{
 							if(strVendorTitle.GetAt(j) == '\n')
@@ -12508,14 +12508,14 @@ void CDPClient::OnPVendorItemNum( OBJID objid, CAr & ar )
 	BYTE byNth;
 	int nVend;
 	ar >> byNth >> nVend;
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvement
 	char sBuyer[MAX_PLAYER]	= { 0,};
 	ar.ReadString( sBuyer, _countof( sBuyer ) );
 
 	CMover* pPVendor	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pPVendor ) )
 	{
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvement
 		if( pPVendor->IsActiveMover() )
 		{
 			FLItemElem* pItemElem	= (FLItemElem*)pPVendor->m_vtInfo.GetItem( byNth );
@@ -12524,8 +12524,8 @@ void CDPClient::OnPVendorItemNum( OBJID objid, CAr & ar )
 				CString strItem		= pItemElem->GetName();
 				int nNum	= pItemElem->GetExtra() - nVend;
 				int nTotal	= nNum * pItemElem->m_nCost;
-				// sBuyer가 strItem을 nNum개 샀다.
-				// nTotal을 벌었다.
+				// sBuyer bought nNum of strItem.
+				// Earned nTotal.
 				CWndVendor* pWndVendor = (CWndVendor*)g_WndMng.GetWndVendorBase();
 
 				if( pWndVendor->m_pwndVenderMessage )
@@ -12694,7 +12694,7 @@ void CDPClient::OnSetSkillState( CAr & ar )
 	DWORD dwLevel, dwTime;
 	OBJID	idTarget;
 	ar >> idTarget >> wType >> wID;
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( wID );
 	if( wType == BUFF_ITEM && pItemProp != NULL && pItemProp->IsAbsoluteTime() == TRUE )
@@ -12776,7 +12776,7 @@ void CDPClient::SendRepairItem( DWORD* pdwIdRepair )
 		}
 		else
 		{
-			//수리할것이 없습니다.
+			//There is nothing to repair.
 			g_WndMng.PutString( prj.GetText( TID_GAME_REPAIR_NO ), NULL, prj.GetTextColor( TID_GAME_REPAIR_NO ) );
 		}
 	}
@@ -13040,10 +13040,10 @@ void CDPClient::FlushPlayerAngle( void )
 }
 
 
-// 길드투표를 입력한다.
-// szTitle: 제목 
-// szQuestion: 질문내용 
-// szSelections: 4지선다의 내용 
+// Enter a guild vote.
+// szTitle: Title
+// szQuestion: Question content
+// szSelections: Content of the 4 choices
 void CDPClient::SendAddVote( const char* szTitle, const char* szQuestion, const char* szSelections[] )
 {
 	FLASSERT( szTitle );
@@ -13064,7 +13064,7 @@ void CDPClient::SendAddVote( const char* szTitle, const char* szQuestion, const 
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// idVote - 투표를 취소한다.
+// idVote - Cancel the vote.
 void CDPClient::SendRemoveVote( u_long idVote )
 {
 	FLASSERT( idVote );
@@ -13078,7 +13078,7 @@ void CDPClient::SendRemoveVote( u_long idVote )
 }
 
 
-// idVote - 투표를 종료시킨다.
+// idVote - End the vote.
 void CDPClient::SendCloseVote( u_long idVote )
 {
 	FLASSERT( idVote );
@@ -13091,8 +13091,8 @@ void CDPClient::SendCloseVote( u_long idVote )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// idVote - 투표를한다.
-// cbSelection - 투표 선택 
+// idVote - Cast a vote.
+// cbSelection - Vote choice
 void CDPClient::SendCastVote( u_long idVote, BYTE cbSelection )
 {
 	FLASSERT( idVote );
@@ -13140,8 +13140,8 @@ void CDPClient::OnSchoolReport( CAr & ar )
 					if( school[i].nSurvivor )
 					{
 						/*
-						경기 시작 후 시간	학교 이름	생존자	사망자
-						경기 시간 %d 분 경과 현재 상황	%s	%d 명	%s 명
+						Time since match start	School name	Survivors	Casualties
+						Match time %d min elapsed, current status	%s	%d people	%s people
 						Text ID	TID_SBEVE_SBREALTIME
 						*/
 						FLTRACE_LOG( PROGRAM_NAME, _T( "%d\t%s\t%d\t%d" ), nElapse, school[i].lpName, school[i].nSurvivor, school[i].nDead );
@@ -13215,7 +13215,7 @@ void CDPClient::OnInitSkillPoint( CAr & ar )
 		LPSKILL pSkill = (LPSKILL)&g_pPlayer->m_aJobSkill[ i ];
 		if( pSkill != NULL )
 		{
-	//sun: 10차 전승시스템	Neuz, World, Trans
+	//sun: 10th Succession system	Neuz, World, Trans
 			if(pSkill->dwLevel != 0)
 			{
 				SkillProp* pSkillProp = prj.GetSkillProp( pSkill->dwSkill );
@@ -13230,7 +13230,7 @@ void CDPClient::OnInitSkillPoint( CAr & ar )
 
 #ifdef __SKILL_UI16
 	CWndSkill_16* pSkillTree = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession-related Client
 	CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 	if( pSkillTree )
@@ -13253,7 +13253,7 @@ void CDPClient::OnDoUseSkillPoint( CAr & ar )
 
 #ifdef __SKILL_UI16
 	CWndSkill_16* pSkillTree = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession-related Client
 	CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 	if( pSkillTree )
@@ -13292,7 +13292,7 @@ void CDPClient::SendEnchant( OBJID objid, OBJID objMaterialId )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, Attribute refine removal (changed to 10th)
 void CDPClient::SendRemoveAttribute( OBJID objid )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_REMVOE_ATTRIBUTE, DPID_UNKNOWN );
@@ -13300,7 +13300,7 @@ void CDPClient::SendRemoveAttribute( OBJID objid )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, Refine expansion (attribute, normal)
 void CDPClient::SendChangeAttribute( OBJID objTargetItem, OBJID objMaterialItem, int nAttribute )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_CHANGE_ATTRIBUTE, DPID_UNKNOWN );
@@ -13309,7 +13309,7 @@ void CDPClient::SendChangeAttribute( OBJID objTargetItem, OBJID objMaterialItem,
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 피어싱한 아템에 적용
+// Apply to the pierced item
 void CDPClient::SendPiercing( OBJID objid1, OBJID objid2 )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_PIERCING, DPID_UNKNOWN );
@@ -13318,7 +13318,7 @@ void CDPClient::SendPiercing( OBJID objid1, OBJID objid2 )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 11, 피어싱 옵션 제거
+//sun: 11, Piercing option removal
 void CDPClient::SendPiercingRemove( OBJID objid1, OBJID objid2 )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_PIERCINGREMOVE, DPID_UNKNOWN );
@@ -13327,7 +13327,7 @@ void CDPClient::SendPiercingRemove( OBJID objid1, OBJID objid2 )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 피어싱(뚫음)
+// Piercing (drilling)
 void CDPClient::SendPiercingSize( OBJID objid1, OBJID objid2, OBJID objid3 )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_PIERCING_SIZE, DPID_UNKNOWN );
@@ -13356,14 +13356,14 @@ void CDPClient::SendCommercialElem( DWORD dwItemId, DWORD dwItemId1 )
 }
 
 /*
-// pObj를 채집할꺼라고 서버로 보냄.
+// Send to the server that pObj will be gathered.
 void	CDPClient::SendDoCollect( CObj *pObj )
 {
 	if( IsInvalidObj(pObj) )	return;
 	if( pObj->GetType() != OT_MOVER )	return;
 
 	CMover *pTarget = (CMover *)pObj;
-	if( pTarget->IsPlayer() || pTarget->IsLive() )		// 플레이어를 대상으로 했거나 살아있는놈이면 실패.
+	if( pTarget->IsPlayer() || pTarget->IsLive() )		// Fails if it targets a player or a living one.
 		return;
 	
 	BEFORESENDSOLE( ar, PACKETTYPE_DO_COLLECT, DPID_UNKNOWN );
@@ -13372,7 +13372,7 @@ void	CDPClient::SendDoCollect( CObj *pObj )
 	
 }
 
-// objid가 채집을 시작하라고 클라에서 받음.
+// Received from the server: objid should start gathering.
 void	CDPClient::OnDoCollect( OBJID objid, CAr & ar )
 {
 	OBJID idTarget;
@@ -13387,7 +13387,7 @@ void	CDPClient::OnDoCollect( OBJID objid, CAr & ar )
 	}
 }
 
-// objid의 채집이 끝남.
+// objid finished gathering.
 void	CDPClient::OnStopCollect( OBJID objid, CAr & ar )
 {
 	CMover *pPlayer = prj.GetMover( objid );
@@ -13398,21 +13398,21 @@ void	CDPClient::OnStopCollect( OBJID objid, CAr & ar )
 }
 */
 
-// 액티브 스킬 발동.
+// Activate active skill.
 void	CDPClient::OnCreateSkillEffect( OBJID objid, CAr & ar )
 {
 	OBJID idTarget;
 	DWORD dwSkill, dwLevel;
 	ar >> idTarget >> dwSkill >> dwLevel;
 	
-	CMover *pAttacker = prj.GetMover( objid );		// 액티브 스킬 발동자.
+	CMover *pAttacker = prj.GetMover( objid );		// Active skill activator.
 	if( IsValidObj( pAttacker ) ) 
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "누가 이걸 불렀으....%d %d" ), dwSkill, dwLevel );
 	}
 }
 
-// objid가 스턴에 걸림.
+// objid is stunned.
 void	CDPClient::OnSetStun( OBJID objid, CAr & ar )
 {
 	DWORD tmMaxTime;
@@ -13429,7 +13429,7 @@ void	CDPClient::OnSetStun( OBJID objid, CAr & ar )
 	}
 }
 
-// objid의 SendActMsg를 수행
+// Execute SendActMsg of objid
 void	CDPClient::OnSendActMsg( OBJID objid, CAr & ar )
 {
 	int nParam1, nParam2, nParam3;
@@ -13523,8 +13523,8 @@ void CDPClient::OnSetScale( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( TRUE == IsValidObj( pMover ) )
 	{
-		FLOAT fScale = pMover->m_pModel->m_pModelElem->m_fScale;		// mdlDyna에 있던 scale값이 100%
-		fScale *= fScalePerscale;										// 줄어듬.
+		FLOAT fScale = pMover->m_pModel->m_pModelElem->m_fScale;		// The scale value in mdlDyna was 100%
+		fScale *= fScalePerscale;										// Shrinks.
 		pMover->m_fDestScale = fScale;
 		pMover->m_fDestScaleSlerp = 1.0f;
 	}
@@ -13647,7 +13647,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 				}
 				
 			}
-			// 채팅 
+			// Chat
 		}
 		break;
 	case CHATTING_CHATTINGROOMSTATE:
@@ -13691,7 +13691,7 @@ void CDPClient::OnCommonPlace( OBJID objid, CAr & ar )
 		{
 		case COMMONPLACE_ACTION:
 			pObj->SetActionPlay();
-//			g_WorldMng()->SetObjFocus( NULL ); //Focus된 Ctrl을 해제.
+//			g_WorldMng()->SetObjFocus( NULL ); //Release the focused Ctrl.
 			break;
 		case COMMONPLACE_ALPHA:
 			pObj->m_bAlpha = TRUE;
@@ -13710,7 +13710,7 @@ void CDPClient::OnCommonPlace( OBJID objid, CAr & ar )
 			}
 			break;			
 //		case COMMONPLACE_ERROR:
-//			g_WorldMng()->SetObjFocus( NULL ); //Focus된 Ctrl을 해제.
+//			g_WorldMng()->SetObjFocus( NULL ); //Release the focused Ctrl.
 //			break;
 		}
 	}
@@ -13769,7 +13769,7 @@ void CDPClient::OnCommonSkill( OBJID objid, CAr & ar )
 	}
 }
 
-// Mover를 밀게 하다.
+// Make the Mover get pushed.
 void	CDPClient::OnPushPower( OBJID objid, CAr & ar )
 {
 	D3DXVECTOR3 vPos;
@@ -13781,13 +13781,13 @@ void	CDPClient::OnPushPower( OBJID objid, CAr & ar )
 	CMover *pMover = prj.GetMover( objid );		// 
 	if( IsValidObj( pMover ) ) 
 	{
-		//pMover->SetPos( vPos );			// 동기화땜에 서버랑 좌표를 일단 맞춤.
+		//pMover->SetPos( vPos );			// Match the coordinates with the server for now because of sync.
 		pMover->SetAngle( fAngle );
-		AngleToVectorXZ( &pMover->m_pActMover->m_vDeltaE, fPushAngle, fPower );	// 밀리는 힘 설정.
+		AngleToVectorXZ( &pMover->m_pActMover->m_vDeltaE, fPushAngle, fPower );	// Set the push force.
 	}
 }
 
-// 버프스킬 리셋
+// Reset buff skills
 void	CDPClient::OnResetBuffSkill( OBJID objid, CAr & ar )
 {
 	CMover *pPlayer = prj.GetMover( objid );
@@ -13795,7 +13795,7 @@ void	CDPClient::OnResetBuffSkill( OBJID objid, CAr & ar )
 		pPlayer->ClearBuffInst();
 }
 
-//	이 시간은 네비게이터에 남아 있는 시간으로 디파인이나 파일로 뺄수도 있을듯하지만 우선 하드 코딩이닷
+//	This time is the time left on the navigator; it could be moved to a define or file, but it is hardcoded for now
 void CDPClient::OnSetNaviPoint( OBJID objid, CAr & ar )
 {
 	NaviPoint nv;
@@ -13832,9 +13832,9 @@ void CDPClient::SendSetNaviPoint( const D3DXVECTOR3 & Pos, OBJID objidTarget )
 
 
 // CreateSfx
-// idPlayer가 NULL_ID가 아니면 Mover에게
-// bFlag :	FALSE : 그자리에 나오게
-//			TRUE  : 따라다니게 하기
+// If idPlayer is not NULL_ID, to the Mover
+// bFlag :	FALSE : appear in place
+//			TRUE  : make it follow
 void CDPClient::SendCreateSfxObj( DWORD dwSfxId, u_long idPlayer, BOOL bFlag )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_CREATESFXOBJ, DPID_UNKNOWN );
@@ -13844,8 +13844,8 @@ void CDPClient::SendCreateSfxObj( DWORD dwSfxId, u_long idPlayer, BOOL bFlag )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 현상금 걸기 패킷 
-// dwGold: 걸 현상금 
+// Place bounty packet
+// dwGold: Bounty to place
 void CDPClient::SendWantedGold( int nGold, LPCTSTR szMsg )
 {
 	//_SUN_CHECKDATA_
@@ -13863,19 +13863,19 @@ void CDPClient::SendWantedGold( int nGold, LPCTSTR szMsg )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 현상금 리스트 요청 패킷
+// Bounty list request packet
 void CDPClient::SendWantedList()
 {
 	SendHdr( PACKETTYPE_NW_WANTED_LIST );
 }
 
-// 현상범이름 요청 
+// Wanted player name request
 void CDPClient::SendWantedName()
 {
 	SendHdr( PACKETTYPE_NW_WANTED_NAME );
 }
 
-// 현상범 자세한정보 요청 패킷 
+// Wanted player detailed info request packet
 void CDPClient::SendWantedInfo( LPCTSTR szPlayer )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_NW_WANTED_INFO, DPID_UNKNOWN );
@@ -13883,8 +13883,8 @@ void CDPClient::SendWantedInfo( LPCTSTR szPlayer )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// 접속 종료시도를 알린다. 
-// ( 이 패킷을 보내면, 서버에서 10초후에 접속을 끊는다. )
+// Notify of a disconnect attempt.
+// ( When this packet is sent, the server disconnects after 10 seconds. )
 void CDPClient::SendReqLeave()
 {
 	SendHdr( PACKETTYPE_REQ_LEAVE );
@@ -13988,10 +13988,10 @@ void CDPClient::OnPKValue( OBJID objid, CAr& ar )
 
 void CDPClient::OnWantedInfo( CAr & ar )
 {
-	D3DXVECTOR3 vPos;			// 현상범의 위치 
+	D3DXVECTOR3 vPos;			// Wanted player's location
 	BYTE		byOnline;		// if online = 1
-	DWORD		dwWorldID;		// 월드번호 
-	char		szWorld[32];	// 월드설명 
+	DWORD		dwWorldID;		// World number
+	char		szWorld[32];	// World description
 
 	ar >> vPos;
 	ar >> byOnline;
@@ -14007,12 +14007,12 @@ void CDPClient::OnWantedInfo( CAr & ar )
 		if( pWorld && dwWorldID == pWorld->GetID() )
 		{
 			g_WndMng.m_pWndWorld->SetRenderArrowWanted( TRUE, vPos );
-//			sprintf( szBuffer, "현상범은 현재 위치(X=%.2f, Y=%.2f, Z=%.2f)에 있습니다.\n화살표는 1시간 동안 해당 좌표를 가리킵니다.(접속 종료시 사라짐)", vPos.x, vPos.y, vPos.z );
+//			sprintf( szBuffer, "The wanted player is currently at (X=%.2f, Y=%.2f, Z=%.2f).\nThe arrow points to those coordinates for 1 hour. (disappears on disconnect)", vPos.x, vPos.y, vPos.z );
 			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_PK_POINT_SAME), vPos.x, vPos.y, vPos.z );
 		}
 		else
 		{
-//			sprintf( szBuffer, "현상범은 현재 %s의 위치(X=%.2f, Y=%.2f, Z=%.2f)에 있습니다.", szWorld, vPos.x, vPos.y, vPos.z );
+//			sprintf( szBuffer, "The wanted player is currently at %s (X=%.2f, Y=%.2f, Z=%.2f).", szWorld, vPos.x, vPos.y, vPos.z );
 			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_PK_POINT_DIFFER), szWorld, vPos.x, vPos.y, vPos.z );
 		}
 		g_WndMng.OpenMessageBoxUpper( szBuffer );		
@@ -14076,7 +14076,7 @@ void CDPClient::OnSetPlayerName( CAr & ar )
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "NEUZ.EXE\t// PAKCETTYPE_QUERYSETPLAYERNAME\t// %d\t// %s" ), idPlayer, lpszPlayer );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	const char* pszOld	= CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer );
 	if( lstrlen( pszOld ) > 0  )
 		g_WndMng.UpdateMessage( pszOld, lpszPlayer );
@@ -14085,7 +14085,7 @@ void CDPClient::OnSetPlayerName( CAr & ar )
 	CMover* pPlayer	= prj.GetUserByID( idPlayer );
 	if( IsValidObj( (CObj*)pPlayer ) )
 		pPlayer->SetName( lpszPlayer );
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	CPlayerDataCenter*	pPlayerDataCenter	= CPlayerDataCenter::GetInstance();
 	PlayerData* pPlayerData		= pPlayerDataCenter->GetPlayerData( idPlayer );
 	if( pPlayerData )
@@ -14128,7 +14128,7 @@ void	CDPClient::SendDoEscape( void )
 	}
 }
 
-// 서버에서 탈출성공판정후 클라에서 타임스탬프 갱신.
+// After the server judges the escape successful, update the timestamp on the client.
 void	CDPClient::OnEscape( OBJID objid, CAr & ar )
 {
 }
@@ -14226,10 +14226,10 @@ void CDPClient::SendReturnScroll( int nSelect )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//귀환의 두루마리 사용ACK
+//Return Scroll use ACK
 void CDPClient::OnReturnScrollACK( CAr & ar )
 {
-	SendDoUseItem( m_dwReturnScroll, NULL_ID, -1, FALSE );	// FALSE - 창을 띄우지 않는다.
+	SendDoUseItem( m_dwReturnScroll, NULL_ID, -1, FALSE );	// FALSE - Do not show the window.
 }
 
 void CDPClient::SendQuerySetGuildName( LPCSTR pszGuild, BYTE nId )
@@ -14246,11 +14246,11 @@ void CDPClient::OnEndSkillQueue( OBJID objid )
 	pTaskBar->OnCancelSkill();
 }
 
-// 서버로부터 클라의 액션포인트 갱신.
+// Update the client's action points from the server.
 void	CDPClient::OnSetActionPoint( OBJID objid, CAr & ar )
 {
 	int nAP;
-	ar >> nAP;		// 서버로부터 최대 쿨타임시간을 받음.
+	ar >> nAP;		// Receive the maximum cooldown time from the server.
 	
 	if( IsInvalidObj(g_pPlayer) )	
 		return;
@@ -14258,11 +14258,11 @@ void	CDPClient::OnSetActionPoint( OBJID objid, CAr & ar )
 	g_WndMng.m_pWndTaskBar->m_nActionPoint = nAP;
 }
 
-// 서버로부터 클라의 ObjFocus 변경.
+// Change the client's ObjFocus from the server.
 void	CDPClient::OnSetTarget( OBJID objid, CAr & ar )
 {
 	OBJID idTarget;
-	ar >> idTarget;		// 서버로부터 최대 쿨타임시간을 받음.
+	ar >> idTarget;		// Receive the maximum cooldown time from the server.
 	if( IsInvalidObj(g_pPlayer) )	return;
 	
 	CMover *pMover = prj.GetMover( idTarget );
@@ -14275,7 +14275,7 @@ void CDPClient::SendEndSkillQueue( void )
 	SendHdr( PACKETTYPE_ENDSKILLQUEUE );	
 }
 
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster creation Neuz, World
 void CDPClient::SendCreateMonster( DWORD dwItemId, D3DXVECTOR3 vPos )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_CREATEMONSTER, DPID_UNKNOWN );
@@ -14405,18 +14405,18 @@ void CDPClient::OnMailBoxReq( CAr & ar )
 
 	if( bCheckTransMailBox )
 	{
-		//받은거고 지금부터 5초세고 그래도 메일을 못받으면 메일 요청함.
+		//Received; count 5 seconds from now, and if mail still has not been received, request mail.
 		g_WndMng.m_bWaitRequestMail = TRUE;
 	}
 	else 
 	{
 		
-		// 요청 window는 닫아준다 메일이 없으므로,,,
+		// Close the request window since there is no mail,,,
 		CWndPost* pWndPost	= (CWndPost*)g_WndMng.GetWndBase( APP_POST );
 		if( pWndPost )
 		{
 			pWndPost->CloseMailRequestingBox();
-			pWndPost->EnableWindow( TRUE );			//메일이 없으면 활성화 
+			pWndPost->EnableWindow( TRUE );			//Activate if there is no mail
 		}
 
 		CMailBox* pMailBox = CMailBox::GetInstance();
@@ -14425,13 +14425,13 @@ void CDPClient::OnMailBoxReq( CAr & ar )
 			pMailBox->Clear();
 		}
 
-		// 메일이 없기 때문에 받은 목록을 초기화
+		// Initialize the received list because there is no mail
 		if( pWndPost )
 		{
 			pWndPost->m_PostTabReceive.UpdateScroll();
 		}
 
-		// 사용자의 마지막 메일 정보 저장해 놓은 파일 삭제
+		// Delete the file that stores the user's last mail info
 		CString strFileName = _T( "" );
 		if( g_pPlayer == NULL )
 		{
@@ -14694,7 +14694,7 @@ void CDPClient::SendFiveSystemDestroyWnd()
 
 
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refine __ULTIMATE
 void CDPClient::SendUltimateMakeItem( OBJID* pdwItemId )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_ULTIMATE_MAKEITEM, DPID_UNKNOWN );
@@ -14929,11 +14929,11 @@ void CDPClient::OnPetState( OBJID objid, CAr & ar )
 
 			if( wOldLife > wLife )
 			{
-				// 신찬 : 펫 사망 효과
+				// Sinchan : Pet death effect
 			}
 			else if( wOldLife < wLife )
 			{
-				// 회복 : wLife - wOldLife
+				// Recovery : wLife - wOldLife
 				CString strTemp;
 				strTemp.Format( prj.GetText(TID_GAME_PET_LIFE), wLife - wOldLife );
 				g_WndMng.OpenMessageBox( strTemp );
@@ -14954,7 +14954,7 @@ void CDPClient::OnPetFeed( OBJID objid, CAr & ar )
 		if( pPet )
 		{
 			pPet->SetEnergy( wEnergy );
-			// 효과 출력
+			// Show effect
 		}
 	}
 }
@@ -14984,7 +14984,7 @@ void CDPClient::OnSetSpeedFactor( OBJID objid, CAr & ar )
 		pMover->SetSpeedFactor( fSpeedFactor );
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 void CDPClient::SendLegendSkillUp(OBJID* pdwItemId, int count)
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_LEGENDSKILLUP_START, DPID_UNKNOWN );
@@ -14998,7 +14998,7 @@ void CDPClient::SendLegendSkillUp(OBJID* pdwItemId, int count)
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 void CDPClient::SendModifyStatus(int nStrCount, int nStaCount, int nDexCount, int nIntCount)
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_MODIFY_STATUS, DPID_UNKNOWN );
@@ -15008,7 +15008,7 @@ void CDPClient::SendModifyStatus(int nStrCount, int nStaCount, int nDexCount, in
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 void CDPClient::SendQueryStartCollecting( void )
 {
 	SendHdr( PACKETTYPE_QUERY_START_COLLECTING );
@@ -15028,7 +15028,7 @@ void CDPClient::OnStartCollecting( OBJID objid )
 		if( pMover->IsActiveMover() )
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_START_COLLECTING ), NULL, prj.GetTextColor( TID_GAME_START_COLLECTING ) );
-			// 채집창 버튼을 'start'으로
+			// Set the gathering window button to 'start'
 			g_WndMng.m_pWndCollecting->SetButtonCaption(true);
 		}
 	}
@@ -15047,7 +15047,7 @@ void CDPClient::OnRestartCollecting( OBJID objid, CAr & ar )
 			char lpText[200]	= { 0,};
 			FLSPrintf( lpText, _countof( lpText ), prj.GetText( TID_GAME_REAPITEM ), pItemProp->szName );
 			g_WndMng.PutString( lpText, NULL, prj.GetTextColor( TID_GAME_REAPITEM ) );
-			// 남은 채집 시간 초기화
+			// Initialize the remaining gathering time
 			pMover->m_nCltTime = 0;
 		}
 	}
@@ -15061,14 +15061,14 @@ void CDPClient::OnStopCollecting( OBJID objid )
 		pMover->StopCollecting();
 		if( pMover->IsActiveMover() )
 		{
-			// 채집창이 있다면 버튼을 'stop'으로
+			// If the gathering window exists, set the button to 'stop'
 			if(g_WndMng.m_pWndCollecting)
 				g_WndMng.m_pWndCollecting->SetButtonCaption(false);
 		}
 	}
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1-on-1 guild war
 void CDPClient::SendGC1to1TenderOpenWnd()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GC1TO1_TENDEROPENWND, DPID_UNKNOWN );
@@ -15138,7 +15138,7 @@ void CDPClient::OnGC1to1TenderOpenWnd( CAr & ar )
 	if(g_WndMng.m_pWndGuildCombat1to1Offer)
 	{
 		g_WndMng.m_pWndGuildCombat1to1Offer->Initialize(NULL);
-		if( nPenya == 0 ) //한번도 입찰한 금액이 없을 경우
+		if( nPenya == 0 ) //When there has never been a bid amount
 		{
 			g_WndMng.m_pWndGuildCombat1to1Offer->SetReqGold( nPenya );
 			g_WndMng.m_pWndGuildCombat1to1Offer->SetBackupGold( g_GuildCombat1to1Mng.m_nJoinPenya );
@@ -15223,7 +15223,7 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 			break;
 		case CGuildCombat1to1Mng::GC1TO1_ENTRANCE:
 			{
-				// 초기화
+				// Initialize
 				g_GuildCombat1to1Mng.m_nMyGuildCount = 0;
 				g_GuildCombat1to1Mng.m_nVsGuildCount = 0;
 				g_GuildCombat1to1Mng.m_nGuildCombat1to1Guild = 0;
@@ -15270,21 +15270,21 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 				nCount++;
 
 				strmsg.Format(prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAIT_TIME), nCount);
-				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), strmsg );	// 전투대기
+				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), strmsg );	// Battle standby
 				pWndWorld->m_bGuildCombat1to1Wait = TRUE;
 			}
 			break;
 		case CGuildCombat1to1Mng::GC1TO1WAR_WAR:
 			{
 				bTimeSet = TRUE;
-				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAR_TIME) );	// 전투시작 - 전투종료 시간 표시
+				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAR_TIME) );	// Battle start - show battle end time
 				pWndWorld->m_bGuildCombat1to1Wait = FALSE;
 			}
 			break;
 		case CGuildCombat1to1Mng::GC1TO1WAR_CLOSEWAIT:
 			{
 				bTimeSet = TRUE;
-				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAR_CLOSEWAIT) );	// 1:1 길드대전 종료 안내
+				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAR_CLOSEWAIT) );	// 1:1 guild war end notice
 				pWndWorld->m_bGuildCombat1to1Wait = FALSE;
 			}
 			break;
@@ -15337,7 +15337,7 @@ void CDPClient::OnGC1to1MemberLineUpOpenWnd( CAr & ar )
 }
 
 
-// 길드 창고 로그 기능 world,database,neuz
+// Guild bank log feature world,database,neuz
 void CDPClient::SendReqGuildBankLogList( BYTE byListType )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GUILDLOG_VIEW, DPID_UNKNOWN );
@@ -15497,7 +15497,7 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 	pWndGuildBankLog->UpdateScroll();
 }
 
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character sealing trade feature world,database,neuz
 void CDPClient::SendSealChar( )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SEALCHAR_REQ, DPID_UNKNOWN );
@@ -15560,7 +15560,7 @@ void CDPClient::OnSealCharGet( CAr & ar )
 {
 	if( g_pPlayer )
 	{
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//서버로부터 접속이 해제되었습니다.		  
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		
 	}
 }
 
@@ -15572,7 +15572,7 @@ void CDPClient::SendSealCharSet( DWORD dwData )
 }
 
 
-//sun: 13, 달인
+//sun: 13, Master
 void CDPClient::SendReqHonorList()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_HONOR_LIST_REQ, DPID_UNKNOWN );
@@ -15599,7 +15599,7 @@ void CDPClient::OnHonorListAck( CAr & ar )
 			if(!CTitleManager::Instance()->IsEarned(i))
 			{
 				CTitleManager::Instance()->AddEarned(i);
-				// 공지날림
+				// Send notice
 				CString	strNotice;
 				strNotice.Format( prj.GetText( TID_GAME_GET_TITLE ), CTitleManager::Instance()->GetTitle(i));
 				g_WndMng.PutString( (LPCTSTR)strNotice, NULL, prj.GetTextColor( TID_GAME_GET_TITLE ) );	
@@ -15607,7 +15607,7 @@ void CDPClient::OnHonorListAck( CAr & ar )
 		}
 		else
 		{
-			// 획득된 타이틀이지만 요구사항을 충족못하게 될때
+			// When the title was acquired but no longer meets the requirements
 			if(CTitleManager::Instance()->IsEarned(i))
 			{
 				CTitleManager::Instance()->RemoveEarned(i);
@@ -15637,7 +15637,7 @@ void CDPClient::OnHonorChangeAck( OBJID objid ,CAr & ar )
 }
 
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 void CDPClient::OnPocketAttribute( CAr & ar )
 {
 	int nAttribute, nPocket, nData;
@@ -15717,7 +15717,7 @@ void	CDPClient::OnQuePetResurrectionResult( CAr & ar )
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_PETTRADE_FAIL) ) );
 }
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 void	CDPClient::SendSecretRoomTender( int nPenya )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SECRETROOM_TENDER, DPID_UNKNOWN );
@@ -15775,12 +15775,12 @@ void CDPClient::OnSecretRoomMngState( CAr & ar )
 						}
 					}
 				}
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_SELECTION); //"지금 부터 ""비밀의 방 참가자 구성""을 할 수 있습니다.";		
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_SELECTION); //"You can now do ""Secret Room participant formation"".";		
 			}
 			break;
 		case SRMNG_ENTRANCE :
 			{
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_ENTRANCE); //"지금 부터 비밀의 방에 입장할 수 있습니다.";
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_ENTRANCE); //"You can now enter the Secret Room.";
 
 				SAFE_DELETE( g_WndMng.m_pWndSecretRoomMsg );
 				g_WndMng.m_pWndSecretRoomMsg = new CWndSecretRoomInfoMsgBox();
@@ -15801,21 +15801,21 @@ void CDPClient::OnSecretRoomMngState( CAr & ar )
 				bTimeSet = TRUE;
 				FLSPrintf( pWndWorld->m_szSecretRoomStr, _countof( pWndWorld->m_szSecretRoomStr ), prj.GetText(TID_GAME_SECRETROOM_START_TIME) );
 
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_WARWAIT); //"잠시 후 비밀의 방이 시작될 예정입니다. 전투를 준비하세요.";
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_WARWAIT); //"The Secret Room will start shortly. Prepare for battle.";
 			}
 			break;
 		case SRCONT_WAR :
 			{
 				bTimeSet = TRUE;
 				FLSPrintf( pWndWorld->m_szSecretRoomStr, _countof( pWndWorld->m_szSecretRoomStr ), prj.GetText(TID_GAME_SECRETROOM_WAR_TIME) );
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_START); //"비밀의 방 전투가 시작되었습니다!";				
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_START); //"The Secret Room battle has started!";				
 			}
 			break;
 		case SRCONT_CLOSEWAIT :
 			{
 				bTimeSet = TRUE;
 				FLSPrintf( pWndWorld->m_szSecretRoomStr, _countof( pWndWorld->m_szSecretRoomStr ), prj.GetText(TID_GAME_SECRETROOM_CLOSE_TIME) );
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_END); //"비밀의 방 전투가 종료되었습니다!";
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_END); //"The Secret Room battle has ended!";
 			}
 			break;
 		default:
@@ -15847,13 +15847,13 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 
 	switch( nType )
 	{
-		// 같은 대륙에 참여한 길드 목록을 받아온다.	
+		// Get the list of guilds that participated in the same continent.	
 		case SECRETROOM_GUILDLIST :
 			{
 				if( pSRCont )
 				{
 					pSRCont->m_vecSecretRoomTender.clear();
-					CSecretRoomMng::GetInstance()->m_pSRCont = pSRCont;	// 내가 속한 대륙을 멤버로 설정한다.
+					CSecretRoomMng::GetInstance()->m_pSRCont = pSRCont;	// Set the continent I belong to as a member.
 				}
 	
 				ar >> nSize;
@@ -15926,7 +15926,7 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 						CGuild* pGuild = g_GuildMng.GetGuild( pSRCont->m_vecSecretRoomTender[nIndex].dwGuildId );
 						if( pGuild )
 							strTemp.Format( prj.GetText(TID_GAME_SECRETROOM_GUILD_FAILED), pGuild->m_szGuild );
-						//strTemp.Format( "%s 길드가 탈락했습니다!", g_GuildMng.GetGuild( pSRCont->m_vecSecretRoomTender[nIndex].dwGuildId )->m_szGuild );
+						//strTemp.Format( "%s guild has been eliminated!", g_GuildMng.GetGuild( pSRCont->m_vecSecretRoomTender[nIndex].dwGuildId )->m_szGuild );
 						break;
 				}		
 				
@@ -15969,7 +15969,7 @@ void CDPClient::OnSecretRoomTenderOpenWnd( CAr & ar )
 	if(g_WndMng.m_pWndSecretRoomOffer)
 		g_WndMng.m_pWndSecretRoomOffer->Initialize();
 
-	if( nTenderPenya == 0 ) //한번도 입찰한 금액이 없을 경우
+	if( nTenderPenya == 0 ) //When there has never been a bid amount
 	{
 		g_WndMng.m_pWndSecretRoomOffer->SetReqGold( nTenderPenya );
 		g_WndMng.m_pWndSecretRoomOffer->SetBackupGold( CSecretRoomMng::GetInstance()->m_nMinPenya );
@@ -16061,7 +16061,7 @@ void CDPClient::OnSecretRoomTenderView( CAr & ar )
 		for( int i=0; i<nSize; i++ )
 		{
 			ar >> dwGuildId;
-			// 삭제된 길드면 출력에서 제외시킨다.	// 康	// 2008-09-18
+			// Exclude deleted guilds from the output.	// Kang	// 2008-09-18
 			if( !g_GuildMng.GetGuild(dwGuildId) )
 				continue;
 			g_WndMng.m_pWndSecretRoomOfferState->InsertGuild(g_GuildMng.GetGuild(dwGuildId)->m_szGuild, "1", ++nRank );
@@ -16075,7 +16075,7 @@ void CDPClient::SendTeleportToSecretRoomDungeon()
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 12, 세금
+//sun: 12, Tax
 void CDPClient::OnTaxInfo( CAr & ar )
 {
 	CTax::GetInstance()->Serialize( ar );
@@ -16108,7 +16108,7 @@ void CDPClient::SendTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 12, 심연의 탑
+//sun: 12, Abyssal Tower
 void CDPClient::SendTeleportToHeavenTower( int nFloor )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_HEAVENTOWER_TELEPORT, DPID_UNKNOWN );
@@ -16116,9 +16116,9 @@ void CDPClient::SendTeleportToHeavenTower( int nFloor )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 12, 군주
+//sun: 12, Lord
 void CDPClient::OnElectionAddDeposit( CAr & ar )
-{	// 군주 입찰 결과 갱신
+{	// Update Lord bid result
 	u_long idPlayer;
 	__int64 iDeposit;
 	time_t tCreate;
@@ -16129,7 +16129,7 @@ void CDPClient::OnElectionAddDeposit( CAr & ar )
 }
 
 void CDPClient::OnElectionSetPledge( CAr & ar )
-{	// 공약 설정 결과 갱신
+{	// Update pledge setting result
 	u_long idPlayer;
 	char szPledge[CCandidate::nMaxPledgeLen]	= {0, };
 	ar >> idPlayer;
@@ -16140,7 +16140,7 @@ void CDPClient::OnElectionSetPledge( CAr & ar )
 }
 
 void CDPClient::OnElectionIncVote( CAr & ar )
-{	// 투표 결과 갱신
+{	// Update vote result
 	u_long idPlayer, idElector;
 	ar >> idPlayer >> idElector;
 
@@ -16149,13 +16149,13 @@ void CDPClient::OnElectionIncVote( CAr & ar )
 }
 
 void CDPClient::OnElectionBeginCandidacy( CAr & ar )
-{	// 입후보 시작 상태로 변경
+{	// Change to candidacy start state
 	IElection* pElection	= CCLord::Instance()->GetElection();
 	pElection->BeginCandidacy();
 }
 
 void CDPClient::OnElectionBeginVote( CAr & ar )
-{	// 투표 시작 상태로 변경
+{	// Change to voting start state
 	int nRequirement;
 	ar >> nRequirement;
 
@@ -16164,7 +16164,7 @@ void CDPClient::OnElectionBeginVote( CAr & ar )
 }
 
 void CDPClient::OnElectionEndVote( CAr & ar )
-{	// 투표 종료 상태로 변경
+{	// Change to voting end state
 	u_long idPlayer;
 	ar >> idPlayer;
 
@@ -16173,12 +16173,12 @@ void CDPClient::OnElectionEndVote( CAr & ar )
 }
 
 void CDPClient::OnLord( CAr & ar )
-{	// 군주 시스템 정보를 수신하여 복원
+{	// Receive and restore Lord system info
 	CCLord::Instance()->Serialize( ar );
 }
 
 void CDPClient::OnLEventCreate( CAr & ar )
-{	// 군주 이벤트 시작 처리
+{	// Handle Lord event start
 	CLEComponent* pComponent	= new CLEComponent;
 	pComponent->Serialize( ar );
 	ILordEvent* pEvent	= CCLord::Instance()->GetEvent();
@@ -16186,19 +16186,19 @@ void CDPClient::OnLEventCreate( CAr & ar )
 }
 
 void CDPClient::OnLEventInitialize( CAr & ar )
-{	// 군주 이벤트 초기화 처리
+{	// Handle Lord event reset
 	ILordEvent* pEvent	= CCLord::Instance()->GetEvent();
 	pEvent->Initialize();
 }
 
 void CDPClient::OnLordSkillTick( CAr & ar )
-{	// 군주 스킬 재사용 대기 시간 처리
+{	// Handle Lord skill cooldown time
 	CLordSkill* pSkills		= CCLord::Instance()->GetSkills();
 	pSkills->SerializeTick( ar );
 }
 
 void CDPClient::OnLEventTick( CAr & ar )
-{	// 군주 이벤트 지속 시간 처리
+{	// Handle Lord event duration
 	ILordEvent* pEvent		= CCLord::Instance()->GetEvent();
 	pEvent->SerializeTick( ar );
 	pEvent->EraseExpiredComponents();
@@ -16208,9 +16208,9 @@ void CDPClient::OnLordSkillUse( OBJID objid, CAr & ar )
 {
 	u_long idTarget;
 	int nSkill;
-	ar >> idTarget >> nSkill;	// 자기 자신에게 쓰는 군주 스킬인 경우
-												// idTarget은 군주 자신의 식별자이다.
-													// 이런 경우, pSkill->GetDstSfx()는 통상 NULL_ID이다.
+	ar >> idTarget >> nSkill;	// If it is a Lord skill used on oneself
+												// idTarget is the Lord's own identifier.
+													// In this case, pSkill->GetDstSfx() is usually NULL_ID.
 	CLordSkillComponentExecutable* pSkill	= CCLord::Instance()->GetSkills()->GetSkill( nSkill );
 	if( !pSkill )
 		return;
@@ -16222,7 +16222,7 @@ void CDPClient::OnLordSkillUse( OBJID objid, CAr & ar )
 	
 	if( IsValidObj( pLord ) && pSkill->GetSrcSfx() != NULL_ID )
 	{
-		// pLord에 pSkill->GetSrcSfx() 효과 주기
+		// Apply the pSkill->GetSrcSfx() effect to pLord
 		if(pTarget)
 		{
 			g_pPlayer->SetAngle( GetDegree(pTarget->GetPos(), pLord->GetPos()) );
@@ -16232,51 +16232,51 @@ void CDPClient::OnLordSkillUse( OBJID objid, CAr & ar )
 	}
 	if( IsValidObj( pTarget ) && pSkill->GetDstSfx() != NULL_ID )
 	{
-		// pTarget에 pSkill->GetDstSfx() 효과 주기
+		// Apply the pSkill->GetDstSfx() effect to pTarget
 		CreateSfx(g_Neuz.m_pd3dDevice, (int)pSkill->GetDstSfx(), pTarget->GetPos(), pTarget->GetId());
 	}
 }
 
 void CDPClient::SendElectionAddDeposit( __int64 iDeposit )
-{	// 군주 입찰 처리 요청
+{	// Lord bid handling request
 	BEFORESENDSOLE( ar, PACKETTYPE_ELECTION_ADD_DEPOSIT, DPID_UNKNOWN );
 	ar << iDeposit;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendElectionSetPledge( const char* szPledge )
-{	// 공약 설정 처리 요청
+{	// Pledge setting handling request
 	BEFORESENDSOLE( ar, PACKETTYPE_ELECTION_SET_PLEDGE, DPID_UNKNOWN );
 	ar.WriteString( szPledge );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendElectionIncVote( u_long idPlayer )
-{	// 투표 처리 요청
+{	// Vote handling request
 	BEFORESENDSOLE( ar, PACKETTYPE_ELECTION_INC_VOTE, DPID_UNKNOWN );
 	ar << idPlayer;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendLEventCreate( int iEEvent, int iIEvent )
-{	// 군주 이벤트 시작 요청
+{	// Lord event start request
 	BEFORESENDSOLE( ar, PACKETTYPE_L_EVENT_CREATE, DPID_UNKNOWN );
 	ar << iEEvent << iIEvent;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendLordSkillUse( int nSkill, const char* szTarget )
-{	// 군주 스킬 사용 요청
+{	// Lord skill use request
 	BEFORESENDSOLE( ar, PACKETTYPE_LORD_SKILL_USE, DPID_UNKNOWN );
 	ar << nSkill;
 	ar.WriteString( szTarget );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 void CDPClient::SendTransformItem( CTransformStuff & stuff )
-{	// 알변환 프로토콜
-	// stuff는 변환에 필요한 아이템 목록
+{	// Egg conversion protocol
+	// stuff is the list of items needed for conversion
 	BEFORESENDSOLE( ar, PACKETTYPE_TRANSFORM_ITEM, DPID_UNKNOWN );
 	stuff.Serialize( ar );
 	SEND( ar, this, DPID_SERVERPLAYER );
@@ -16289,7 +16289,7 @@ void CDPClient::SendPickupPetAwakeningCancel( DWORD dwItem )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 void CDPClient::SendTutorialState( int nState )
 {
 	char szOut[64]	= { 0,};
@@ -16308,7 +16308,7 @@ void CDPClient::OnTutorialState( CAr & ar )
 		g_pPlayer->SetTutorialState( nTutorialState );
 }
 
-//sun: 12, 옵션창 개선
+//sun: 12, Options window improvement
 void CDPClient::SendOptionEnableRenderMask( BOOL bEnable )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_OPTION_ENABLE_RENDER_MASK, DPID_UNKNOWN );
@@ -16325,7 +16325,7 @@ void CDPClient::SendOptionEnableRenderCostume( int nCostumeIdx, BOOL bEnable )
 }
 
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 void CDPClient::SendRainbowRacePrevRankingOpenWnd()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_RAINBOWRACE_PREVRANKING_OPENWND, DPID_UNKNOWN );
@@ -16738,9 +16738,9 @@ void CDPClient::OnSetPetName( OBJID objid, CAr & ar )
 		pPlayer->m_pet.SetName( szPetName );
 		if( IsValidObj( pPlayer->m_pet.GetObj() ) )
 		{
-			if( strlen( szPetName ) == 0 )	// 펫 작명 취소
+			if( strlen( szPetName ) == 0 )	// Cancel pet naming
 				pPlayer->m_pet.GetObj()->SetName( pPlayer->m_pet.GetObj()->GetProp()->szName );
-			else	// 펫 작명
+			else	// Pet naming
 				pPlayer->m_pet.GetObj()->SetName( szPetName );
 		}
 		if( pPlayer->IsActiveMover() )
@@ -16752,7 +16752,7 @@ void CDPClient::OnSetPetName( OBJID objid, CAr & ar )
 	}
 }
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 void CDPClient::OnHousingAllInfo( CAr & ar )
 {
 	CHousing::GetInstance()->Serialize( ar );
@@ -16820,7 +16820,7 @@ void CDPClient::OnHousingPaperingInfo( CAr & ar )
 	ar >> bSetup;
 
 	
-	if( dwItemId == NULL_ID && !bSetup )	// 벽지, 장판 초기화 조건...
+	if( dwItemId == NULL_ID && !bSetup )	// Wallpaper, flooring reset conditions...
 	{
 		CDeployManager::GetInstance()->ChangeWallTex();
 		CDeployManager::GetInstance()->ChangeTileTex();
@@ -16928,7 +16928,7 @@ void CDPClient::SendHousingGoOut()
 }
 
 
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notification
 void CDPClient::SendReqNPCPos( const char* szCharKey )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_QUESTHELPER_REQNPCPOS, DPID_UNKNOWN );
@@ -16949,7 +16949,7 @@ void CDPClient::OnNPCPos( CAr & ar )
 	}
 }
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 void CDPClient::SendPropose( const char* pszTarget )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_PROPOSE, DPID_UNKNOWN );
@@ -16992,7 +16992,7 @@ void CDPClient::OnDecoupleResult( CAr & ar )
 	CCoupleHelper::Instance()->OnDecoupleResult();
 }
 
-//sun: 13, 커플 보상
+//sun: 13, Couple reward
 void CDPClient::OnAddCoupleExperience( CAr & ar )
 {
 	CCoupleHelper::Instance()->OnAddCoupleExperience( ar );
@@ -17032,9 +17032,9 @@ void CDPClient::OnSmeltSafety( CAr & ar )
 
 	switch( nResult )
 	{
-	case 0:			//	안전 제련: 잘못된 재료를 등록했을 때
+	case 0:			//	Safe refine: when a wrong material was registered
 		break;
-	case 1:			//	안전 제련: 제련 성공했을 때
+	case 1:			//	Safe refine: when the refine succeeded
 		{
 			int nCurrentSmeltNumber(pWndSmeltSafety->GetCurrentSmeltNumber());
 			pWndSmeltSafety->SetResultStatic(true, nCurrentSmeltNumber);
@@ -17044,7 +17044,7 @@ void CDPClient::OnSmeltSafety( CAr & ar )
 			pWndSmeltSafety->SetResultSwitch(true);
 			break;
 		}
-	case 2:			//	안전 제련: 제련 실패했을 때
+	case 2:			//	Safe refine: when the refine failed
 		{
 			int nCurrentSmeltNumber(pWndSmeltSafety->GetCurrentSmeltNumber());
 			pWndSmeltSafety->SetResultStatic(false, nCurrentSmeltNumber);
@@ -17053,10 +17053,10 @@ void CDPClient::OnSmeltSafety( CAr & ar )
 			pWndSmeltSafety->SetResultSwitch(true);
 			break;
 		}
-	case 3:			//	안전 제련: 최대치까지 제련되어 더 이상 제련할 수 없을 때
+	case 3:			//	Safe refine: when refined to the maximum and cannot be refined further
 		break;
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
-	case 4:			//	안전 제련: 제련 수치가 하락했을 때
+	case 4:			//	Safe refine: when the refine value dropped
 		{
 			int nCurrentSmeltNumber(pWndSmeltSafety->GetCurrentSmeltNumber());
 			pWndSmeltSafety->SetResultStatic(false, nCurrentSmeltNumber);
@@ -17098,7 +17098,7 @@ void CDPClient::OnQuizSystemMessage( CAr & ar )
 	ar >> nDefinedTextId >> bAll >> nChannel >> nTime;
 	
 	CString strMessage;
-	//채널 정보
+	//Channel info
 	if( nChannel )
 	{
 		const T_SERVER_DESC* pServerDesc = g_pServerDescription->FindByID( g_Neuz.m_dwSys, nChannel );
@@ -17120,7 +17120,7 @@ void CDPClient::OnQuizSystemMessage( CAr & ar )
 	}
 
 	CString str;
-	str.Format( prj.GetText( TID_ADMIN_ANNOUNCE ), strMessage );		// [알림] %s
+	str.Format( prj.GetText( TID_ADMIN_ANNOUNCE ), strMessage );		// [Notice] %s
 	g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_ADMIN_ANNOUNCE ), CHATSTY_SYSTEM );
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_GER && g_xFlyffConfig->GetMainLanguage() != LANG_FRE )
 	{
@@ -17160,7 +17160,7 @@ void CDPClient::OnQuizQuestion( CAr & ar )
 	ar.ReadString( szQuestion, _countof( szQuestion ) );
 	CQuiz::GetInstance()->m_strQuestion = szQuestion;
 
-	// UI출력
+	// UI output
 	if( CQuiz::GetInstance()->GetType() == TYPE_OX )
 	{
 		if( g_WndMng.m_pWndQuizEventQuestionOX )
@@ -17294,7 +17294,7 @@ void CDPClient::OnActivateVisPet( CAr & ar )
 	BOOL bActivate = g_pPlayer->HasActivatedVisPet( );
 	if( bActivate )
 	{
-		//비스펫 활성화댐
+		//Bi-pet activated
 		CWndBase* pBase = g_WndMng.GetWndBase( APP_BUFFPET_STATUS );
 		if( FALSE == g_WndMng.GetWndBase( APP_BUFFPET_STATUS ) )
 		{
@@ -17305,7 +17305,7 @@ void CDPClient::OnActivateVisPet( CAr & ar )
 
 	}else
 	{
-		//비스펫 비활성화 
+		//Bi-pet deactivated
 		SAFE_DELETE( g_WndMng.m_pWndBuffPetStatus );
 	}
 
@@ -17346,9 +17346,9 @@ void CDPClient::OnGuildHousePacket( CAr & ar )
 
 	CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 	if( pWnd )
-		pWnd->RefreshItemList( );			// 윈도창이 떠있으면 Refresh
+		pWnd->RefreshItemList( );			// Refresh if the window is open
 	else
-		GuildHouse->ApplyEFTexture( );		// 윈도창이 안떠있으면 환경 텍스쳐만 
+		GuildHouse->ApplyEFTexture( );		// If the window is not open, only the environment texture
 }
 
 void CDPClient::OnGuildHouseAllInfo( CAr & ar )
@@ -17414,7 +17414,7 @@ void CDPClient::OnInviteCampusMember( CAr & ar )
 	char szRequest[MAX_PLAYER]	= {0, };
 	ar >> idRequest;
 	ar.ReadString( szRequest, _countof( szRequest ) );
-	// 수락 동의 창 띄움
+	// Show the acceptance consent window
 	PlayerData* pPlayerData = CPlayerDataCenter::GetInstance()->GetPlayerData( idRequest );
 	if( pPlayerData == NULL )
 		return;
@@ -17485,7 +17485,7 @@ void CDPClient::SendSelectedAwakeningValue( DWORD dwObjID, SERIALNUMBER iSerialN
 
 // void CDPClient::OnSafeAwakening( CAr& ar )
 // {
-// 	//각성 취소보호중 각성을 시도했다. 옵션 선택창을 띄운다.
+// 	//Awakening was attempted during awakening cancel protection. Show the option selection window.
 // 	DWORD dwObjId;
 // 	SERIALNUMBER iSerialNumber = 0;
 // 
@@ -17510,7 +17510,7 @@ void CDPClient::SendSelectedAwakeningValue( DWORD dwObjID, SERIALNUMBER iSerialN
 void CDPClient::OnGuildHouseTenderMainWnd( CAr & ar )
 {
 	//setup window
-	//CWndGuildHouseBid 윈도우가 초기화할때 요청패킷을 보내게 되는데, 만약 생성이 되어있지 않았다면 창이 뜨자마자 바로 없애버린경우?
+	//When the CWndGuildHouseBid window initializes it sends a request packet; what if the window was not created yet, or was removed right after appearing?
 	if( !g_WndMng.m_pWndGHBid )
 	{
 		g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;		
@@ -17533,17 +17533,17 @@ void CDPClient::OnGuildHouseTenderMainWnd( CAr & ar )
 	//Refresh window
 	g_WndMng.m_pWndGHBid->RefreshWnd_HouseList( );
 
-	//입찰 버튼 갱신
+	//Update bid button
 	g_WndMng.m_pWndGHBid->SetEnableWindow_Apply( TRUE );
 	
 }
 
 void CDPClient::OnGuildHouseTenderInfoWnd( CAr & ar )
 {
-	// 요청한 항목(하우징리스트)에 대한 세부정보
+	// Detailed info for the requested entry (housing list)
 	if( !g_WndMng.m_pWndGHBid )
 	{
-		//이경우는 패킷무시하고 처음부터 다다시, 이경우 역시 리스트하나를 선택하고 창을 곧바로 닫아버린경우?
+		//In this case, ignore the packet and redo from the start; likewise if a list entry was selected and the window closed right away?
 		g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;
 		g_WndMng.m_pWndGHBid->Initialize( );
 		return;
@@ -17553,7 +17553,7 @@ void CDPClient::OnGuildHouseTenderInfoWnd( CAr & ar )
 
 	DWORD dwGHIndex;
 	int nTenderMinPenya = 0, nSize = 0;
-	__int64 nTenderPenya = 0;		//길드항목중 내길드가 있다면 이값이 내길드의 입찰금
+	__int64 nTenderPenya = 0;		//If my guild is among the guild entries, this value is my guild's bid amount
 	ar >> dwGHIndex >> nTenderMinPenya >> nTenderPenya >> nSize;
 	for( int i = 0; i < nSize; ++i )
 	{
@@ -17575,13 +17575,13 @@ void CDPClient::OnGuildHouseTenderResult( CAr & ar )
 	BOOL bResult;
 	ar >> dwGHIndex >> bResult;
 
-	//입찰 버튼 활성화 
+	//Activate bid button
 	g_WndMng.m_pWndGHBid->SetEnableWindow_Apply( TRUE );
 
-	//머니 입력창 초기화
+	//Initialize money input window
 	g_WndMng.m_pWndGHBid->ResetInputMoneyWindows( );
 
-	//현재 선택된 하우스에대한 세부정보 요청 
+	//Request detailed info for the currently selected house
 	g_WndMng.m_pWndGHBid->RequestCurrHouseInfo( );
 }
 
@@ -17601,7 +17601,7 @@ void CDPClient::OnGuildHouseInfoWnd( CAr & ar )
 
 	if( tGuildHouseInfo.dwGuildId == NULL_ID )
 	{
-		// 주인없는 길드하우스..
+		// Guild house with no owner..
 		g_WndMng.m_pWndGHNotice->SetData( tGuildHouseInfo );
 	}
 	else
@@ -17617,7 +17617,7 @@ void CDPClient::SendReqGuildHouseTenderMainWnd( DWORD dwGHType, DWORD dwNpcIndex
 	ar << dwGHType << dwNpcIndex;
 	SEND( ar, this, DPID_SERVERPLAYER );
 
-	//요청하고 버튼 비활성화
+	//Request and deactivate the button
 //	g_WndMng.m_pWndGHBid->SetEnableWindow_Apply( FALSE );
 }
 
@@ -17685,7 +17685,7 @@ void	CDPClient::OnItemLinkInfo( CAr & ar )
 	ar.Read( (void*)(&tItemLink), sizeof( T_PACKET_ITEM_LINK ) );
 
 	FLItemElem* pNewItem = new FLItemElem;
-	pNewItem->Deserialize( ar );		//일단 해야지 문제가 없지??
+	pNewItem->Deserialize( ar );		//Better to do it anyway, so there is no problem??
 
 	CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 	if( pWndChat )
@@ -17829,12 +17829,12 @@ void	CDPClient::OnResultOperCidCreate( CAr & ar )
 
 void	CDPClient::OnCallBarunaNPC( CAr & ar )
 {
-	//g_pPlyaer의 제련정령 소환수가 생성됨
+	//g_pPlyaer's refine spirit summon is created
 	OBJID idNPC = 0;
 	DWORD dwLevel = 0, dwExp = 0;
 	ar >> idNPC >> dwLevel >> dwExp;
 
-	//정령 정보창 띄움
+	//Show spirit info window
 	SAFE_DELETE( g_WndMng.m_pWndBarunaNPC );
 
 	g_WndMng.m_pWndBarunaNPC = new CWndBarunaNPC;
@@ -17844,29 +17844,29 @@ void	CDPClient::OnCallBarunaNPC( CAr & ar )
 
 void	CDPClient::OnReleaseBarunaNPC( CAr & ar )
 {
-	//g_pPlayer의 제련정령 소환수가 사라짐
+	//g_pPlayer's refine spirit summon disappears
 	OBJID idNPC = 0;
 	ar >> idNPC;
 
-	//정령 정보창 삭제
+	//Delete spirit info window
 	SAFE_DELETE( g_WndMng.m_pWndBarunaNPC );
 }
 
 void	CDPClient::OnBarunaNPCInfo( CAr & ar )
 {
-	//g_pPlayer의 제련정령 소환수의 정보가 업데이트됨
+	//g_pPlayer's refine spirit summon info is updated
 	OBJID idNPC = 0;
 	DWORD dwLevel = 0, dwExpRatio = 0;
 	ar >> idNPC >> dwLevel >> dwExpRatio;
 
-	//정령 정보창 갱신
+	//Refresh spirit info window
 	if( g_WndMng.m_pWndBarunaNPC )
 		g_WndMng.m_pWndBarunaNPC->SetNPCInfo( idNPC, dwLevel, dwExpRatio );
 }
 
 #endif // __ENCHANT_BARUNA16
 
-//콜로세움
+//Colosseum
 //Colosseum send Type
 void CDPClient::SendColosseumEnter( const T_PACKET_COLOSSEUM_ENTER_REQ* ptData )
 {
@@ -17895,7 +17895,7 @@ void CDPClient::SendColosseumRetry( DWORD dwRetryItemObjId )
 	SEND( ar, this, DPID_SERVERPLAYER );	
 }
 
-void CDPClient::SendColosseumOut( ) //나가기 요청
+void CDPClient::SendColosseumOut( ) //Leave request
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_LEAVE_NOTI, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );	
@@ -17935,7 +17935,7 @@ void	CDPClient::OnColosseum_Enter( CAr & ar )
 		return;
 	}
 
-	//콜로세움 입장 윈도, 성공시 없애주고 실패시 입장버튼을 활성화시킨다.
+	//Colosseum entry window: remove on success, activate the entry button on failure.
 	if( T_PACKET_COLOSSEUM_ENTER_ACK::RST_SUCESS == ack.eResult )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndColosseumJoin );
@@ -17951,7 +17951,7 @@ void	CDPClient::OnColosseum_Retry( CAr & ar )
 
 	//ack.eResult == T_PACKET_COLOSSEUM_RETRY_ACK::SUCCESS
 
-	//콜로세움 재도전, 부활 윈도는 성공시 없애주고 실패시 초기화( 해당 버튼 활성화에 아이템이 필요하기때문에 간결하게 초기화한다 )
+	//Colosseum retry and resurrection window: remove on success, reset on failure ( activating that button requires an item, so simply reset )
 	SAFE_DELETE( g_WndMng.m_pWndRevival );
 	if( T_PACKET_COLOSSEUM_RETRY_ACK::RST_FAIL == ack.eResult )
 	{
@@ -17962,7 +17962,7 @@ void	CDPClient::OnColosseum_Retry( CAr & ar )
 
 void	CDPClient::OnColosseum_AutoInviteReq( CAr & ar )
 {
-	//초대에 대한 응답
+	//Response to the invitation
 	TCHAR szInvitePlayerName[ _MAX_LOGSTR_PLAYERNAME_LEN ];
 	DWORD dwWorldID;
 	ar.ReadString( szInvitePlayerName, _countof( szInvitePlayerName ) );
@@ -17979,7 +17979,7 @@ void	CDPClient::OnColosseum_AutoInviteReq( CAr & ar )
 
 void	CDPClient::OnColosseum_AutoStartWaitingTick( CAr & ar )
 {
-	//콜로세움 시작 대기
+	//Colosseum start wait
 	DWORD dwRemainTick;
 	ar >> dwRemainTick;
 
@@ -17991,13 +17991,13 @@ void	CDPClient::OnColosseum_AutoStartWaitingTick( CAr & ar )
 
 void	CDPClient::OnColosseum_StageWaitingTick( CAr & ar )
 {
-	//스테이지 대기
+	//Stage wait
 	DWORD dwRemainTick;
 	int nStage;
 	ar >> nStage >> dwRemainTick;
 
 
-	//따로 서버에서 알려주지 않으므로, 전단계인 시작대기창을 없앤다.
+	//The server does not notify separately, so remove the previous-step start wait window.
 	if( g_WndMng.m_pWndColosseumReadyToStart )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndColosseumReadyToStart );
@@ -18012,7 +18012,7 @@ void	CDPClient::OnColosseum_StageWaitingTick( CAr & ar )
 
 void	CDPClient::OnColosseum_StartedStage( CAr & ar )
 {
-	//스테이지 시작
+	//Stage start
 	T_PACKET_COLOSSEUM_STARTED_STAGE ack = { 0 };
 	ar.Read( &ack, sizeof( ack ) );
 
@@ -18025,11 +18025,11 @@ void	CDPClient::OnColosseum_StartedStage( CAr & ar )
 
 void	CDPClient::OnColosseum_ClearedStage( CAr & ar )
 {
-	//스테이지 종료
+	//Stage end
 	T_PACKET_COLOSSEUM_CLEARED_STAGE ack = { 0 };
 	ar.Read( &ack, sizeof( ack ) );
 
-	//스테이지 진행시간 UI제거
+	//Remove stage progress time UI
 	SAFE_DELETE( g_WndMng.m_pWndColosseumModeless );
 
 	PLAYSND( SND_COLO_STAGECLEAR );
@@ -18037,7 +18037,7 @@ void	CDPClient::OnColosseum_ClearedStage( CAr & ar )
 
 void	CDPClient::OnColosseum_StageTimeLimit( CAr & ar )
 {
-	//완료실패, 타임오버
+	//Completion failed, time over
 	int nStage;
 	DWORD dwRetryRemainTick;
 
@@ -18053,11 +18053,11 @@ void	CDPClient::OnColosseum_StageTimeLimit( CAr & ar )
 
 void	CDPClient::OnColosseum_AllDie( CAr & ar )
 {
-	//완료실패, 올다이
+	//Completion failed, all dead
 	int nStage;
 	DWORD dwRetryRemainTick;
 
-	ar >> nStage >> dwRetryRemainTick;		//자동 나가기 대기시간
+	ar >> nStage >> dwRetryRemainTick;		//Auto leave wait time
 
 	if( g_WndMng.m_pWndRevival == NULL )
 	{
@@ -18071,16 +18071,16 @@ void	CDPClient::OnColosseum_AllDie( CAr & ar )
 
 void	CDPClient::OnColosseum_Retried( CAr & ar )
 {
-	//재도전
+	//Retry
 	DWORD dwRetryStageWaitingTick;
 	int nStage;
 	ar >> nStage >> dwRetryStageWaitingTick;
 
-	//재도전 성공이므로 부활창 제거
+	//Retry succeeded, so remove the resurrection window
 	SAFE_DELETE( g_WndMng.m_pWndRevival );
 	SAFE_DELETE( g_WndMng.m_pWndColosseumRetry );
 	
-	//재도전 대기 
+	//Retry wait
 	SAFE_DELETE( g_WndMng.m_pWndColosseumModeless );
 	g_WndMng.m_pWndColosseumModeless = new CWndColosseumModelessBox;
 	g_WndMng.m_pWndColosseumModeless->Initialize( &g_WndMng, APP_NEWCOLOSTARTREADY1 );
@@ -18090,7 +18090,7 @@ void	CDPClient::OnColosseum_Retried( CAr & ar )
 
 
 //---------------------------------------------------------------------------------------------
-// 콜로세움 모두 클리어 시 오는 패킷
+// Packet received when all of the Colosseum is cleared
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnColosseum_AllClear( CAr & ar )
 {
@@ -18116,17 +18116,17 @@ void CDPClient::OnColosseum_RegistAdditionalRealMonsterRateItemAck( CAr & ar )
 	BOOL bSuccess;
 	ar >> bSuccess;
 
-	//진보스 추가 확률아이템 등록됨.
+	//True boss additional probability item registered.
 	if( !g_WndMng.m_pWndColosseumReadyToStart )
 		return;
 
 	if( TRUE == bSuccess )
 	{
-		//등록 성공
+		//Registration succeeded
 	}
 	else 
 	{
-		//등록 실패
+		//Registration failed
 		g_WndMng.m_pWndColosseumReadyToStart->SetItemID( NULL_ID );
 	}
 }
@@ -18138,12 +18138,12 @@ void CDPClient::OnColosseum_UnregistAdditionalRealMonsterRateItemAck( CAr & ar )
 
 	if( TRUE == bSuccess )
 	{
-		//해제 성공
+		//Release succeeded
 		g_WndMng.m_pWndColosseumReadyToStart->SetItemID( NULL_ID );
 	}
 	else
 	{
-		//해제 실패
+		//Release failed
 	}
 }
 
@@ -18152,13 +18152,13 @@ void CDPClient::OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( CAr & ar 
 	DWORD dwItemID;
 	ar >> dwItemID;
 
-	//진보스 추가 확률아이템 등록알려옴
-	//NULL_ID라면 해제
+	//Notification that the true boss additional probability item was registered
+	//Release if NULL_ID
 	
 	if( !g_WndMng.m_pWndColosseumReadyToStart )
 		return;
 
-	g_WndMng.m_pWndColosseumReadyToStart->ReceivedPacketNoti( dwItemID );		//인덱스
+	g_WndMng.m_pWndColosseumReadyToStart->ReceivedPacketNoti( dwItemID );		//Index
 }
 
 void CDPClient::OnColosseum_RankingInfo( CAr & ar )
@@ -18184,7 +18184,7 @@ void CDPClient::OnColosseum_RankingInfo( CAr & ar )
 //{
 //	//no date	
 //}
-//-콜로세움
+//-Colosseum
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -18272,8 +18272,8 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_HEADER_ACK ack;
 	ar.Read( &ack, sizeof( ack ) );
 
-	//기간중이 아님
-	ack.tRemainSecond;			//0이면 기간중이 아님
+	//Not within the period
+	ack.tRemainSecond;			//0 means not within the period
 
 	if( g_WndMng.m_pWndDonation == NULL )
 	{
@@ -18281,7 +18281,7 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 		g_WndMng.m_pWndDonation->Initialize( &g_WndMng );
 	}
 
-	//기부 정보
+	//Donation info
 	for( size_t i = 0; i < ack.nEndConditionCount; ++i )
 	{
 		E_CONTRIBUTION_KIND eKind;
@@ -18292,9 +18292,9 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 		case CONTRIBUTION_ITEM:
 			{
 				DWORD dwItemID			= 0;
-				DWORD dwItemMax			= 0;			//기부 목표
-				size_t nContributionUnit= 0;	//기부 단위
-				DWORD dwContributed		= 0;		//완료된 기부량
+				DWORD dwItemMax			= 0;			//Donation goal
+				size_t nContributionUnit= 0;	//Donation unit
+				DWORD dwContributed		= 0;		//Completed donation amount
 				
 				FLCooperativeContributions_Common::SerializeInfo_GlobalItemEndCondition( ar, dwItemID, dwItemMax, nContributionUnit, dwContributed );
 				//ar >> dwItemID >> dwItemMax >> dwContributionUnit >> dwContributed;
@@ -18305,9 +18305,9 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 			break;
 		case CONTRIBUTION_GOLD:
 			{
-				int nGoldMax			 = 0;					//기부 목표
-				size_t nContributionUnit = 0;		//기부 단위
-				int nContributed		 = 0;				//완료된 기부량
+				int nGoldMax			 = 0;					//Donation goal
+				size_t nContributionUnit = 0;		//Donation unit
+				int nContributed		 = 0;				//Completed donation amount
 				FLCooperativeContributions_Common::SerializeInfo_GlobalGoldEndCondition( ar, nGoldMax, nContributionUnit, nContributed );
 				//ar >> nGoldMax >> m_dwContributionUnit >> nContributed;
 
@@ -18316,12 +18316,12 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 			}
 			break;
 		default:
-			//에러 메세지 박스
+			//Error message box
 			break;
 		}
 	}
 
-	//보상 정보
+	//Reward info
 	typedef				std::vector< DWORD >			RewardItemVec;
 	typedef				std::vector< DWORD >			RewardTextIDVec;
 	RewardItemVec vecRewardItem;
@@ -18390,7 +18390,7 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 			break;
 
 		default:
-			//ERROR 메세지
+			//ERROR message
 			break;
 		}
 	}
@@ -18450,7 +18450,7 @@ void CDPClient::OnCooperativeContributions_SetGlobalBuffReward( CAr & ar )
 		break;
 
 	default:
-		//ERROR 메세지
+		//ERROR message
 		break;
 	}
 }
@@ -18486,11 +18486,11 @@ void CDPClient::OnCooperativeContributions_ContributeAck( CAr & ar )
 
 void CDPClient::OnCooperativeContributions_GetRankingAck( CAr & ar )
 {
-	//협동기부 랭킹
+	//Cooperative donation ranking
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK ack;
 	ar.Read( &ack, sizeof( ack ) );
 
-	if( ack.eResult == T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK::RESULT_SUCCESS ) 		//성공이라면
+	if( ack.eResult == T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK::RESULT_SUCCESS ) 		//If successful
 	{
 		SAFE_DELETE( g_WndMng.m_pWndDonationRanking );
 
@@ -18533,7 +18533,7 @@ void	CDPClient::OnResultOpenTeleport( CAr & ar )
 	FLSnapshotTeleportMapOpenNoti kOpenTeleport;
 	kOpenTeleport.Deserialize( ar );
 
-	//텔레포트 아이템써서 지도 열자
+	//Use the teleport item to open the map
 	//_JIN_TELEPORT
 	SAFE_DELETE( g_WndMng.m_pWndTeleporterMng);
 	g_WndMng.m_pWndTeleporterMng = new CFLWndTeleporterMng;
@@ -18623,14 +18623,14 @@ void	CDPClient::OnResultUpgradeItemRandomOptionGenerate( CAr & ar )
 void	CDPClient::OnResultUpgradeItemRandomOptionGenerateRetry( CAr & ar )
 {
 	/*
-	FLPacketItemUpgradeRandomOptionGenerateRetryReq 에 대한 Ack
+	Ack for FLPacketItemUpgradeRandomOptionGenerateRetryReq
 	*/
 
 	FLSnapshotItemUpgradeRandomOptionGenerateRetryResultAck kPacket;
 
 	kPacket.Deserialize( ar );
 
-	if( kPacket.dwResult == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )	// 재굴림 할 수 있는 아이템인 경우
+	if( kPacket.dwResult == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )	// If it is an item that can be rerolled
 	{
 		if( g_WndMng.m_pWndReawakening )
 			g_WndMng.m_pWndReawakening->ReceivedPacket_Start( kPacket );
@@ -18798,7 +18798,7 @@ void CDPClient::OnResultChangePointNameTeleport( CAr & ar )
 // EVENT ARENA
 void CDPClient::OnEArena_TeamInfo( CAr& ar )
 {
-	//팀정보
+	//Team info
 	FLSnapshotEventArenaTeamInfoNoti kData;
 	kData.Deserialize( ar );
 
@@ -18829,7 +18829,7 @@ void CDPClient::OnEArena_TeamMemberState( CAr& ar )
 
 void CDPClient::OnEArena_CallPlayer( CAr& ar )
 {
-	//유저 소환
+	//Summon user
 	FLSnapshotEventArenaCallPlayerNoti kData;
 	kData.Deserialize( ar );
 
@@ -18842,7 +18842,7 @@ void CDPClient::OnEArena_CallPlayer( CAr& ar )
 
 void CDPClient::OnEArena_BattleResult( CAr& ar )
 {
-	//한경기의 결과
+	//Result of one match
 	FLSnapshotEventArenaBattleResultNoti kData;
 	kData.Deserialize( ar );
 
@@ -18858,7 +18858,7 @@ void CDPClient::OnEArena_BattleResult( CAr& ar )
 
 void CDPClient::OnEArena_GameResult( CAr& ar )
 {
-	//최종경기 결과
+	//Final match result
 	FLSnapshotEventArenaGameResultNoti kData;
 	kData.Deserialize( ar );
 
@@ -18868,7 +18868,7 @@ void CDPClient::OnEArena_GameResult( CAr& ar )
 	g_WndMng.m_pWndEArenaWinner->Initialize( &g_WndMng );
 	g_WndMng.m_pWndEArenaWinner->SetData_GameResult( kData );
 
-	//관리자 경기종료버튼 활성
+	//Activate the administrator's end-match button
 	if( g_WndMng.m_pWndEArenaReferee )
 		g_WndMng.m_pWndEArenaReferee->CompletedFullGame( );
 }
@@ -18885,12 +18885,12 @@ void CDPClient::OnEArena_TeamInfoForView( CAr& ar )
 	}
 #endif 
 
-	//뷰정보( 피아식별 )를 위한 정보
+	//Info for view info ( friend-or-foe identification )
 	FLSnapshotEventArenaGameJoinTeamInfoNoti kData;
 	kData.Deserialize( ar );
 
-	//받음과 동시에 현재 내 시야에 있는 모든 무버에 대하여 업데이트를 진행한다.
-	//Addobj가 발생될때 현재 선수명단검색후 반영한다.
+	//Upon receiving, update all movers currently in my view.
+	//When AddObj occurs, search the current player roster and apply.
 
 	g_EAPlayersPTR()->SetRedTeam( kData.vecRedTeamMembers );
 	g_EAPlayersPTR()->SetBlueTeam( kData.vecBlueTeamMembers );
@@ -18901,7 +18901,7 @@ void CDPClient::OnEArena_TeamInfoForView( CAr& ar )
 
 void CDPClient::OnEArena_ScoreBoard( CAr& ar )
 {
-	//스코어 보드 정보
+	//Scoreboard info
 	FLSnapshotEventArenaGameScoreboardNoti kData;
 	kData.Deserialize( ar );
 
@@ -18932,7 +18932,7 @@ void CDPClient::OnEArena_BattleResultLog( CAr& ar )
 
 void CDPClient::OnEArena_Mng_OpenWindow( CAr& ar )
 {
-	//관리자 메인윈도 열기
+	//Open administrator main window
 	FLSnapshotEventArenaManageWindowNoti kData;
 	kData.Deserialize( ar );
 
@@ -18945,7 +18945,7 @@ void CDPClient::OnEArena_Mng_OpenWindow( CAr& ar )
 
 void CDPClient::OnEArena_Mng_CloseWindow( CAr& ar )
 {
-	//관리자 메인윈도 닫기
+	//Close administrator main window
 	FLSnapshotEventArenaManageWindowCloseNoti kData;
 	kData.Deserialize( ar );
 
@@ -18954,18 +18954,18 @@ void CDPClient::OnEArena_Mng_CloseWindow( CAr& ar )
 
 void CDPClient::OnEArena_Mng_SyncInfo( CAr& ar )
 {
-	//관리자 메인윈도 정보 갱신
+	//Update administrator main window info
 	FLSnapshotEventArenaManageGameInfoSyncNoti kData;
 	kData.Deserialize( ar );
 
-	////관리창 update
+	////Admin window update
 	if( g_WndMng.m_pWndEArenaReferee )
 		g_WndMng.m_pWndEArenaReferee->UpdateData( kData.tGameInfo );
 }
 
 void CDPClient::OnEArena_Mng_WaitPlayer( CAr& ar )
 {
-	//관리자, 소환 processing윈도
+	//Administrator, summon processing window
 	FLSnapshotEventArenaManageWaitCallPlayersNoti kData;
 	kData.Deserialize( ar );
 
@@ -18975,7 +18975,7 @@ void CDPClient::OnEArena_Mng_WaitPlayer( CAr& ar )
 
 void CDPClient::OnEArena_Mng_WaitEntrance( CAr& ar )
 {
-	//관리자, 선수입장 processing윈도
+	//Administrator, player entry processing window
 	FLSnapshotEventArenaManageWaitJoinPlayersNoti kData;
 	kData.Deserialize( ar );
 
@@ -18985,11 +18985,11 @@ void CDPClient::OnEArena_Mng_WaitEntrance( CAr& ar )
 
 void CDPClient::OnEArena_Mng_TeamInfo( CAr& ar )
 {
-	//관리자, 팀정보갱신
+	//Administrator, team info update
 	FLSnapshotEventArenaManageRedBlueTeamInfoNoti kData;
 	kData.Deserialize( ar );
 
-	//갱신패킷도 오기때문에 매번 할당은 삼가고 데이터만 교체한다.
+	//Update packets also arrive, so avoid allocating every time and just replace the data.
 	if( NULL == g_WndMng.m_pWndEArenaMng )
 	{
 		g_WndMng.m_pWndEArenaMng = new CWndEArenaTeamMng;
@@ -19007,7 +19007,7 @@ void CDPClient::OnEArena_Mng_TeamInfo( CAr& ar )
 
 void CDPClient::OnEARena_Mng_CloseTeamerInfo( CAr& ar )
 {
-	//관리자의 선수정보창 닫기
+	//Close administrator's player info window
 	FLSnapshotEventArenaManageRedBlueTeamInfoCloseNoti kPacket;
 	kPacket.Deserialize( ar );
 
@@ -19076,7 +19076,7 @@ void	CDPClient::OnBroadCastMessage( CAr & ar )
 // 		//_JIN_TREASURE_CHEST
 // 		if( kPacket.byBroadCastType == BROADCAST_TYPE_NOTICE )
 // 		{
-// 			// 알림창에 메시지를 띄워준다
+// 			// Show the message in the notification window
 // 			if(g_WndMng.m_pWndChatNotice != NULL)
 // 			{
 // 				g_WndMng.m_pWndChatNotice->SetNoticeText( CString( kPacket.szMessage ) );
@@ -19096,7 +19096,7 @@ void	CDPClient::OnBroadCastMessage( CAr & ar )
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			//_JIN_TREASURE_CHEST
-			// 알림창에 메시지를 띄워준다
+			// Show the message in the notification window
 			if(g_WndMng.m_pWndChatNotice != NULL)
 			{
 				g_WndMng.m_pWndChatNotice->SetNoticeText( CString( kPacket.szMessage ) );
@@ -19143,7 +19143,7 @@ void	CDPClient::OnCharacterServerTransformAck( CAr & ar )
 
 	g_WndMng.OpenMessageBoxUpper( kPacket.szMessage );
 
-	//걍 여기서 종료 #19259
+	//Just end here #19259
 	SAFE_DELETE( g_WndMng.m_pLogOutWaitting );
 	g_WndMng.m_pLogOutWaitting = new CWndLogOutWaitting;
 	g_WndMng.m_pLogOutWaitting->Initialize( NULL );	// 康
@@ -19153,7 +19153,7 @@ void	CDPClient::OnCharacterServerTransformAck( CAr & ar )
 
 void CDPClient::OnJoin_InShutdownRule( CAr & ar )
 {
-	//기존의 Logout UI이용
+	//Use the existing Logout UI
 	SAFE_DELETE( g_WndMng.m_pLogOutWaitting );
 	g_WndMng.m_pLogOutWaitting = new CWndLogOutWaitting;
 	g_WndMng.m_pLogOutWaitting->Initialize( NULL );
@@ -19161,11 +19161,11 @@ void CDPClient::OnJoin_InShutdownRule( CAr & ar )
 	g_WndMng.m_pLogOutWaitting->m_nMsgType = CWndLogOutWaitting::MSGTYPE_SHUTDOWN;
 }
 
-//중개거래소
+//Brokerage exchange
 void CDPClient::OnConsignmentSale_UserInfoAck( CAr & ar )
 {
-	//유저정보
-	//- 무료 등록갯수 등
+	//User info
+	//- Free registration count, etc.
 	nsConsignmentSale::FLSnapshot_UserInfoAck kAck;
 	kAck.Deserialize( ar );
 
@@ -19215,9 +19215,9 @@ void CDPClient::OnConsignmentSale_RegistAck( CAr & ar )
 	nsConsignmentSale::FLSnapshot_RegistAck kAck;
 	kAck.Deserialize( ar );
 
-	//실패는 없나?
+	//Is there no failure?
 
-	//리스트 요청
+	//List request
 	FLPacket_RegistedInfoListReq kPacket;
 	SendPacket( &kPacket );
 }
@@ -19227,14 +19227,14 @@ void CDPClient::OnConsignmentSale_CancelRegistedAck( CAr & ar )
 	nsConsignmentSale::FLSnapshot_CancelRegistedAck kAck;
 	kAck.Deserialize( ar );
 
-	//리스트 요청
+	//List request
 	FLPacket_RegistedInfoListReq kPacket;
 	SendPacket( &kPacket );
 }
 
 void CDPClient::OnConsignmentSale_RegistedInfoListAck( CAr & ar )
 {
-	//등록된 리스트 정보 
+	//Registered list info
 	nsConsignmentSale::FLSnapshot_RegistedInfoListAck kAck;
 	kAck.Deserialize( ar );
 
@@ -19253,9 +19253,9 @@ void CDPClient::OnConsignmentSale_BuyItemAck( CAr & ar )
 	nsConsignmentSale::FLSnapshot_BuyItemAck kAck;
 	kAck.Deserialize( ar );
 
-	//구입완료
-	//성공, 실패인지 알수없음
-	//무조건 갱신요청 보냄.
+	//Purchase complete
+	//Cannot tell whether it succeeded or failed
+	//Always send an update request.
 
 	if( g_WndMng.m_pWndProxyMarket )
 	{
@@ -19283,7 +19283,7 @@ void CDPClient::OnConsignmentSale_SearchAck( CAr & ar )
 	if( g_WndMng.m_pWndProxyMarket )
 	{
 		CWndCM_Sub1List* pWndTarget = &g_WndMng.m_pWndProxyMarket->m_kWndPage1;
-		pWndTarget->SetTotalItemNum( kAck.m_dwCountMax );		//검색된 아이템 총 갯수
+		pWndTarget->SetTotalItemNum( kAck.m_dwCountMax );		//Total number of searched items
 
 		//CountMax 10 => 0page
 		//CountMax 11 => 1page
@@ -19331,7 +19331,7 @@ void CDPClient::OnConsignmentSale_TaxAck( CAr & ar )
 
 void	CDPClient::OnCombine_Result( CAr & ar )
 {
-	//양손무기 합성 결과
+	//Two-handed weapon synthesis result
 	FLSnapshotItemUpgradeCombineResultAck kData;
 	kData.Deserialize( ar );
 
@@ -19343,7 +19343,7 @@ void	CDPClient::OnCombine_Result( CAr & ar )
 
 void	CDPClient::OnCombineCancel_Result( CAr & ar )
 {
-	//양손무기 합성취소 결과
+	//Two-handed weapon synthesis cancel result
 	FLSnapshotItemUpgradeCombineInitializeResultAck kData;
 	kData.Deserialize( ar );
 
@@ -19353,7 +19353,7 @@ void	CDPClient::OnCombineCancel_Result( CAr & ar )
 
 void CDPClient::OnCombineCancel_Data( CAr& ar )
 {
-	//아이템 등록직후 수수료 및 유효성 값 
+	//Fee and validity values right after registering an item
 	FLSnapshotItemUpgradeCombineInitializeDataAck kData;
 	kData.Deserialize( ar );
 
@@ -19363,7 +19363,7 @@ void CDPClient::OnCombineCancel_Data( CAr& ar )
 
 void	CDPClient::OnCombinedOption( CAr & ar )
 {
-	//양손 무기 합성옵션 갱신
+	//Update two-handed weapon synthesis option
 	DWORD dwObjId;
 	ar >> dwObjId;
 
@@ -19405,13 +19405,13 @@ void CDPClient::OnInitChangedLooks( CAr& ar )
 
 void	CDPClient::OnUseActionSlotNoti( CAr& ar )
 {
-	// 액션 슬롯 사용 가능
+	// Action slot available
 	if( g_WndMng.m_pWndTaskBar )
 		g_WndMng.m_pWndTaskBar->SyncActionSlotReady( );
 }
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물 정보 패킷 받기
+// Receive Madrigal's Gift info packet
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnMadrigalGiftPointNoti( CAr& ar )
 {
@@ -19434,7 +19434,7 @@ void CDPClient::OnMadrigalGiftPointNoti( CAr& ar )
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물 아이템 정보 받기
+// Receive Madrigal's Gift item info
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnMadrigalGiftItemRectAck( CAr& ar )
 {
@@ -19452,7 +19452,7 @@ void CDPClient::OnMadrigalGiftItemRectAck( CAr& ar )
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물 On / Off
+// Madrigal's Gift On / Off
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnMadrigalSystemActivation( CAr & ar )
 {
@@ -19467,7 +19467,7 @@ void CDPClient::OnMadrigalSystemActivation( CAr & ar )
 
 
 //---------------------------------------------------------------------------------------------
-// 프리프 조각 시스템 교환 아이템 리스트 정보 받기
+// Receive Flyff Piece system exchange item list info
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnFlyffPieceExchangeList( CAr& ar )
 {
@@ -19481,7 +19481,7 @@ void CDPClient::OnFlyffPieceExchangeList( CAr& ar )
 }
 
 //---------------------------------------------------------------------------------------------
-// 프리프 조각 시스템 교환 아이템 받기
+// Receive Flyff Piece system exchange item
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnExchangeFlyffPieceItemAck( CAr& ar )
 {
@@ -19496,7 +19496,7 @@ void CDPClient::OnExchangeFlyffPieceItemAck( CAr& ar )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 교환 패킷 받기
+// Receive item exchange packet
 //---------------------------------------------------------------------------------------------
 void CDPClient::OnCommonItemExchangeAck( CAr& ar )
 {
@@ -19518,7 +19518,7 @@ void CDPClient::OnCommonItemExchangeAck( CAr& ar )
 
 void	CDPClient::OnRandomOptionSyncAck( CAr & ar )
 {
-	//각성 재굴림 Sync Ack
+	//Awakening reroll Sync Ack
 	FLSnapshotItemUpgradeRandomOptionSyncAck kPacket;
 
 	kPacket.Deserialize( ar );
@@ -19577,7 +19577,7 @@ void	CDPClient::OnSellItemToNPCAck( CAr & ar )
 
 	ar.Read( &fromWorld, sizeof( fromWorld ) );
 
-	if( fromWorld.bSuccess == false )		// 판매 실패
+	if( fromWorld.bSuccess == false )		// Sale failed
 	{
 		FLItemElem* pItemElem	= g_pPlayer->m_Inventory.GetAtId( fromWorld.dwItemObjID );
 		if( pItemElem == NULL )
@@ -19589,7 +19589,7 @@ void	CDPClient::OnSellItemToNPCAck( CAr & ar )
 	}
 	else
 	{
-		// 성공 시엔 따로 처리할 필요가 없음.
+		// No separate handling needed on success.
 	}
 }
 
@@ -19651,7 +19651,7 @@ void	CDPClient::OnCardUpgrade( CAr & ar )
 //{
 //	FLSnapshot_LoginAck ack;
 //	ack.Deserialize( ar );
-//	int i = 0; /// 에러 메세지
+//	int i = 0; /// Error message
 //}
 
 

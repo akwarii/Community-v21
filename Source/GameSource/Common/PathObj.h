@@ -3,11 +3,11 @@
 
 typedef struct _VECINFO
 {
-	D3DXVECTOR3		m_vDir;			// 방향벡터
-	FLOAT			m_fLength;		// 거리
-	DWORD			m_dwState;		// 모션 종류
-	DWORD			m_dwDelay;		// 정지시간
-	CTimer			m_ctStop;       // 정지시간
+	D3DXVECTOR3		m_vDir;			// direction vector
+	FLOAT			m_fLength;		// distance
+	DWORD			m_dwState;		// motion type
+	DWORD			m_dwDelay;		// stop time
+	CTimer			m_ctStop;       // stop time
 } _VECINFO;
 
 class CPatrolPath

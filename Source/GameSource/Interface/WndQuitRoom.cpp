@@ -2,10 +2,10 @@
 #include "stdafx.h"
 #include "WndQuitRoom.h"
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 /****************************************************
-  WndId : APP_QUIT_ROOM - 미니룸
-  CtrlId : WIDC_STATIC1 - 미니룸에서 퇴장 하시겠습니까?
+  WndId : APP_QUIT_ROOM - Mini room
+  CtrlId : WIDC_STATIC1 - Do you want to leave the mini room?
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_BUTTON2 - Button
 ****************************************************/
@@ -22,24 +22,24 @@ void CWndQuitRoom::OnDraw( C2DRender* p2DRender )
 void CWndQuitRoom::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndQuitRoom::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUIT_ROOM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndQuitRoom::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -66,12 +66,12 @@ BOOL CWndQuitRoom::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	switch(nID)
 	{
-		case WIDC_BUTTON1:// ok 버튼
+		case WIDC_BUTTON1:// ok button
 			g_DPlay.SendHousingGoOut();
 			Destroy();
 			break;
 
-		case WIDC_BUTTON2:// cancel 버튼
+		case WIDC_BUTTON2:// cancel button
 			Destroy();
 			break;
 	};

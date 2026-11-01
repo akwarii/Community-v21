@@ -11,10 +11,10 @@
 //	ENDTEST100913
 //////////////////////////////////////////////////////////////////////////
 
-// 그냥 클라이언트에서 따로 따로 움직여도 상관 없지 않을까?
-// 이렇게 될 경우, (전송과 처리가 가벼워지는 장점이 있다.)
-	// 서버는 펫 자료 객체만,
-	// 클라이언트는 CPet의 데이터를 가지고 있는 CMover 객체를 생성하면 된다.
+// Wouldn't it be fine for the client to just move them separately?
+// In that case, (transmission and processing become lighter, which is an advantage.)
+	// The server only needs pet data objects,
+	// and the client only needs to create a CMover object that holds the CPet data.
 
 enum	PETLEVEL	{	PL_EGG,	PL_D,	PL_C,	PL_B,	PL_A,	PL_S,	PL_MAX,	};
 
@@ -43,11 +43,11 @@ typedef struct	_PETPENALTY
 #define	MAX_PET_SHAPE	3
 typedef	struct	_PETAVAILPARAM
 {
-	DWORD	dwDstParam;		// 능력치 상승 파라미터
-	DWORD	m_anParam[MAX_PET_AVAIL_LEVEL];		// 능력치 상승 값
-	DWORD	m_dwItemId;	// 펫 아이템
-	DWORD	m_adwIndex[MAX_PET_SHAPE];	// 펫 객체 모양
-	DWORD	m_dwProbability;	// 부화 확률
+	DWORD	dwDstParam;		// Stat increase parameter
+	DWORD	m_anParam[MAX_PET_AVAIL_LEVEL];		// Stat increase value
+	DWORD	m_dwItemId;	// Pet item
+	DWORD	m_adwIndex[MAX_PET_SHAPE];	// Pet object appearance
+	DWORD	m_dwProbability;	// Hatch chance
 }	PETAVAILPARAM, *PPETAVAILPARAM;
 
 class CPetProperty
@@ -56,12 +56,12 @@ public:
 	CPetProperty();
 	virtual	~CPetProperty();
 
-	PPETAVAILPARAM	GetAvailParam( BYTE nKind );	// 치유 속성 추가
-	BYTE	GetLevelupAvailLevel( BYTE wLevel );		// 레벨 업 시 상승되는 능력치 레벨(임의)
-	WORD	GetFeedEnergy( DWORD dwCost, int nIndex = 0 );		// 가격에 따른 먹이 생성(임의)
-	DWORD	GetIncrementExp( BYTE nLevel );	// 분당 습득 경험치
+	PPETAVAILPARAM	GetAvailParam( BYTE nKind );	// Added healing attribute
+	BYTE	GetLevelupAvailLevel( BYTE wLevel );		// Stat level raised on level up (arbitrary)
+	WORD	GetFeedEnergy( DWORD dwCost, int nIndex = 0 );		// Food creation by price (arbitrary)
+	DWORD	GetIncrementExp( BYTE nLevel );	// Experience gained per minute
 	WORD	GetMaxEnergy( BYTE nLevel );
-	WORD	GetAddLife( void );		// 수명 회복액에 의한 생명 추가
+	WORD	GetAddLife( void );		// Life added by lifespan recovery amount
 
 	LPDWORD		GetLevelupAvailLevelProbabilityPtr( void )	{	return &m_adwLevelupAvailLevelProbability[0][0];	}
 	LPBYTE	GetLevelupAvailLevelMaxPtr( void )		{	return m_anLevelupAvailLevelMax;	}
@@ -74,9 +74,9 @@ public:
 private:
 	PETAVAILPARAM	m_aPetAvailParam[PK_MAX];
 	BYTE	m_anLevelupAvailLevelMax[PL_MAX];
-	DWORD	m_adwLevelupAvailLevelProbability[PL_MAX][MAX_PET_AVAIL_LEVEL];	// 확률
-	std::vector<FEEDENERGY>	m_aFeedEnergy[2];	// 먹이 만들기 시 전리 가격에 따른 먹이 량 
-	DWORD	m_adwIncrementExp[PL_MAX];		// 분당 습득 경험치
+	DWORD	m_adwLevelupAvailLevelProbability[PL_MAX][MAX_PET_AVAIL_LEVEL];	// Chance
+	std::vector<FEEDENERGY>	m_aFeedEnergy[2];	// Amount of food by loot price when making food
+	DWORD	m_adwIncrementExp[PL_MAX];		// Experience gained per minute
 	WORD	m_awMaxEnergy[PL_MAX];
 	std::vector<WORD>	m_awAddLifeProbability;
 
@@ -103,7 +103,7 @@ private:
 
 //sun: ?, __PET_1024
 #define	MAX_PET_NAME_FMT	33	// 16 * 2 + 1
-#define	MAX_PET_NAME	17	// 한글 8자
+#define	MAX_PET_NAME	17	// 8 Korean characters
 #define MAX_PET_KIND	7
 
 class CPet
@@ -154,7 +154,7 @@ public:
 
 			return	( CPetProperty::GetInstance()->GetAvailParam( m_nKind )->m_dwItemId );
 		}
-	DWORD	GetKind ( DWORD	dwItemId )		// 아이템 인덱스로 펫종류를 얻어옵니다.
+	DWORD	GetKind ( DWORD	dwItemId )		// Get the pet type by item index.
 	{
 		for ( int i = 0; i < MAX_PET_KIND; i++ )
 		{
@@ -170,12 +170,12 @@ public:
 #endif //__ENCHANT_BARUNA16
 
 private:
-	BYTE	m_nKind;	// 종류 : 0~6
-	BYTE	m_nLevel;	// 레벨 : e		// e = 0, d = 1, c = 2, b = 3, a = 4, s = 5
-	DWORD	m_dwExp;	// 경험치 : 0
-	WORD	m_wEnergy;		// 기력 : 0
-	WORD	m_wLife;	// 생명 :  0 ~ 99	// 디폴트 : 1	// 생명이 0인 상태에서 사망 시 객체 제거
-	BYTE	m_anAvailLevel[PL_MAX];	// 능력치
+	BYTE	m_nKind;	// Type : 0~6
+	BYTE	m_nLevel;	// Level : e\t\t// e = 0, d = 1, c = 2, b = 3, a = 4, s = 5
+	DWORD	m_dwExp;	// Experience : 0
+	WORD	m_wEnergy;		// Energy : 0
+	WORD	m_wLife;	// Life :  0 ~ 99\t// Default : 1\t// Object removed on death when life is 0
+	BYTE	m_anAvailLevel[PL_MAX];	// Stats
 //sun: ?, __PET_1024
 	char	m_szName[MAX_PET_NAME];
 };
@@ -185,8 +185,8 @@ private:
 class CAIEgg: public CAIInterface
 {
 private:
-	OBJID m_idOwner;	// 주인님
-	int		m_nState;	// 현재 상태.
+	OBJID m_idOwner;	// Master
+	int		m_nState;	// Current state.
 	void MoveToDst(	OBJID idTarget );
 	void MoveToDst(	D3DXVECTOR3 vDst );
 	BOOL  MoveProcessIdle( const AIMSG & msg );
@@ -212,7 +212,7 @@ public:
 #endif	// __CLIENT
 
 
-// 변환 시 필요한 개별 아이템 요소
+// Individual item element needed for conversion
 typedef	struct	_TransformStuffComponent
 {
 	DWORD	dwItemObjID;
@@ -230,21 +230,21 @@ typedef	struct	_TransformStuffComponent
 }	TransformStuffComponent, *PTransformStuffComponent;
 typedef	std::vector<TransformStuffComponent>	VTSC;
 
-// 변환 시 필요한 아이템 집합
+// Set of items needed for conversion
 class CTransformStuff
 {
 public:
 	CTransformStuff();
 	CTransformStuff( int nTransform );
 	virtual	~CTransformStuff();
-	void	AddComponent( DWORD dwItemObjID, int nNum );		// 필요 아이템 요소 추가
+	void	AddComponent( DWORD dwItemObjID, int nNum );		// Add required item element
 	virtual	void	Serialize( CAr & ar );
-	int		GetTransform( void )		{	return m_nTransform;	}	// 변환 종류를 반환
+	int		GetTransform( void )		{	return m_nTransform;	}	// Return conversion type
 	size_t	GetSize( void )		{	return m_vComponents.size();		}
 	TransformStuffComponent*	GetComponent( int i )	{	return &m_vComponents.at( i );	}
 private:
-	int	m_nTransform;	// 변환 종류
-	VTSC	m_vComponents;	// 필요 아이템 집합
+	int	m_nTransform;	// Conversion type
+	VTSC	m_vComponents;	// Required item set
 };
 
 #ifdef __WORLDSERVER
@@ -256,15 +256,15 @@ public:
 	virtual	~ITransformer()	= 0;
 	static	ITransformer*	Transformer( int nTransform );
 	virtual	BOOL	IsValidStuff( FLWSUser* pUser, CTransformStuff & stuff );
-	// 사용자의 아이템을 변환한다
+	// Convert the user's items
 	void	Transform( FLWSUser* pUser, CTransformStuff& stuff );
-	// 사용자로부터 변환 재료를 제거한다
+	// Remove conversion materials from the user
 	void	RemoveItem( FLWSUser* pUser, CTransformStuff& stuff );
-	// 사용자에게 변환 결과 아이템을 만들어준다
+	// Create the conversion result item for the user
 	bool	CreateItem( FLWSUser* pUser, CTransformStuff& stuff );
 };
 
-// 알변환 클래스
+// Egg conversion class
 class CTransformerEgg
 	: public ITransformer
 {
@@ -275,12 +275,12 @@ public:
 	static	CTransformerEgg*	Instance( void );
 };
 
-// 변환 결과 아이템 요소
-// 변형된 원형 패턴 사용
+// Conversion result item element
+// Use a modified prototype pattern
 typedef	struct _TransformItemElement
 {
-	FLItemElem*	pItem;	// 변환 결과 아이템
-	int		nProb;	// 확률
+	FLItemElem*	pItem;	// Conversion result item
+	int		nProb;	// Chance
 	_TransformItemElement( FLItemElem* pItem, int nProb )
 	{
 		this->pItem	= pItem;
@@ -290,7 +290,7 @@ typedef	struct _TransformItemElement
 
 typedef	std::vector<TransformItemElement>	VTIE;
 
-// 하나의 구체적인 변환을 의미하는 요소이다
+// An element representing one specific conversion
 class CTransformItemComponent
 {
 private:
@@ -313,7 +313,7 @@ private:
 };
 
 typedef	std::map<int, CTransformItemComponent*>	MPTIC;
-// 모든 변환을 관리한다
+// Manages all conversions
 class CTransformItemProperty
 {
 public:

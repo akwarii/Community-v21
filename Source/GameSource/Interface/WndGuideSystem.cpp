@@ -15,7 +15,7 @@ CWndGuideSystem::CWndGuideSystem()
 
 	m_wndGuideText = NULL;
 	m_wndGuideSelection = NULL;
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	m_pWndTutorialView = NULL;
 	m_CurrentGuide.init();
 	m_vecEventGuide.clear();
@@ -35,7 +35,7 @@ CWndGuideSystem::~CWndGuideSystem()
 	SAFE_DELETE(m_wndGuideText);
 	m_wndGuideSelection->Destroy();
 	SAFE_DELETE(m_wndGuideSelection);
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	m_pWndTutorialView->Destroy();
 	SAFE_DELETE(m_pWndTutorialView);
 }
@@ -70,16 +70,16 @@ void CWndGuideSystem::OnDraw( C2DRender* p2DRender )
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setting 
 	D3DVIEWPORT9 viewport;
 
-	// 월드 
+	// World 
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera 
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -5.5f );
@@ -126,7 +126,7 @@ void CWndGuideSystem::OnDraw( C2DRender* p2DRender )
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering 
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
 		
@@ -289,7 +289,7 @@ void CWndGuideSystem::SetAni(int nJob, int nAniKind)
 	}
 }
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 //================================================================================
 void CWndInfoPang::OnInitialUpdate()
 {
@@ -310,16 +310,16 @@ void CWndInfoPang::OnDraw( C2DRender* p2DRender )
 { 
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndInfoPang::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INFOPANG, 0, CPoint( 0, 0 ), pWndParent );
 	SetVisible(FALSE);
 	return TRUE;
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndMap::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -368,7 +368,7 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		SetFocus();
 		switch( nID )
 		{
-		case 0: // 숨기기 
+		case 0: // Hide 
 			{
 				if(g_pPlayer)
 					SetAni( g_pPlayer->GetJob(), ANI_BYTE );
@@ -381,8 +381,8 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				
 			}
 			break;
-		// gmpbigsun( 20101202 ) : 가이드 보기 메뉴 삭제
-		//case 1: // 보기
+		// gmpbigsun( 20101202 ) : removed the view-guide menu
+		//case 1: // View
 		//	if( m_wndGuideText->m_VecGuideText.size() )
 		//		m_wndGuideText->m_bVisible = TRUE;
 
@@ -439,7 +439,7 @@ void CWndGuideSystem::OnInitialUpdate()
 	
 	LoadGuide( MakePath( DIR_CLIENT, "Guide.inc" ) );
 	//*
-	//텍스트 창 출력
+	//Output text window
 	SAFE_DELETE(m_wndGuideText);
 	m_wndGuideText = new CWndGuideTextMgr;
 	m_wndGuideText->Initialize( this );
@@ -460,7 +460,7 @@ void CWndGuideSystem::OnInitialUpdate()
 	m_wndMenuPlace.CheckMenuItem( 0, FALSE );
 	m_wndMenuPlace.CheckMenuItem( 1, FALSE );
 
-// gmpbigsun( 20101202 ) : 가이드 보기 메뉴 삭제
+// gmpbigsun( 20101202 ) : removed the view-guide menu
 //	m_wndMenuPlace.AppendMenu( 0, 1 , prj.GetText(TID_GAME_GUIDE_OPEN) );
 //	m_wndMenuPlace.CheckMenuItem( 1, m_wndGuideText->m_bVisible );
 	
@@ -484,7 +484,7 @@ BOOL CWndGuideSystem::Process()
 	if( m_pModel == NULL )
 		return FALSE;
 	
-	// 여기부턴 인포팡 모델 처리
+	// From here, Infopang model handling
 	m_pModel->FrameMove();
 	
 	if( m_pModel->IsEndFrame() )
@@ -502,15 +502,15 @@ BOOL CWndGuideSystem::Process()
 		}
 	}
 
-	// 여기부터 가이드 스크립트 처리
+	// From here, guide script handling
 	if(m_CurrentGuide.m_nVicCondition)
 	{
-		// 대상 가이드가 있으면 가이드의 완료 조건을 체크한다
+		// If there is a target guide, check the guide's completion condition
 		if(CheckCompletion(m_CurrentGuide))
 		{
 			if(m_CurrentIter == m_mapGuide.end())
 			{
-				// 마지막가이드이면 종료처리한다
+				// If it is the last guide, finish processing
 				m_wndGuideText->SetVisible(FALSE);
 				g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
 				g_DPlay.SendTutorialState(g_Option.m_nTutorialLv);
@@ -521,7 +521,7 @@ BOOL CWndGuideSystem::Process()
 			}
 			else if(m_bIsOrderedGuideEnd)
 			{
-				// 이벤트성(일회성) 이벤트일 경우는 다음이 없다
+				// For one-time event there is no next
 				m_wndGuideText->SetVisible(FALSE);
 				if(m_CurrentGuide.m_nLevel > g_Option.m_nTutorialLv)
 				{
@@ -533,7 +533,7 @@ BOOL CWndGuideSystem::Process()
 			}
 			else
 			{
-				// 마지막이 아니면 다음 가이드로
+				// If not the last, go to the next guide
 				++m_CurrentIter;
 				if(m_CurrentIter != m_mapGuide.end()) 
 				{
@@ -574,7 +574,7 @@ BOOL CWndGuideSystem::PassToNext()
 	{
 		if(m_CurrentIter == m_mapGuide.end())
 		{
-			// 마지막가이드이면 종료처리한다
+			// If it is the last guide, finish processing
 			
 			m_wndGuideText->SetVisible(FALSE);
 			g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
@@ -587,7 +587,7 @@ BOOL CWndGuideSystem::PassToNext()
 		}
 		else if(m_bIsOrderedGuideEnd)
 		{
-			// 이벤트성(일회성) 이벤트일 경우는 다음이 없다
+			// For one-time event there is no next
 			m_wndGuideText->SetVisible(FALSE);
 			if(m_CurrentGuide.m_nLevel > g_Option.m_nTutorialLv)
 			{
@@ -599,7 +599,7 @@ BOOL CWndGuideSystem::PassToNext()
 		}
 		else
 		{
-			// 마지막이 아니면 다음 가이드로
+			// If not the last, go to the next guide
 			++m_CurrentIter;
 			if(m_CurrentIter != m_mapGuide.end()) 
 			{
@@ -753,7 +753,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 
 	if(m_dwGuideLevel) return;
 
-	// 이벤트성 가이드일 경우
+	// For an event guide
 	if(ischart)
 	{
 		if(m_vecEventGuide.size())
@@ -773,7 +773,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 	}
 	else
 	{	
-		// 순차적으로 실행되는 기본가이드를 시작한다
+		// Start the basic guide that runs sequentially
 		if(m_mapGuide.size())
 		{
 			mgMapItor Iter = m_mapGuide.begin();
@@ -790,7 +790,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 				}
 				++Iter;
 			}
-			// 튜토리얼을 다 완료했으면 튜토리얼창이 보이지 않는다.
+			// Once the tutorial is complete, the tutorial window is no longer shown.
 			SetVisible(FALSE);
 		}
 	}
@@ -806,7 +806,7 @@ BOOL CWndGuideSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	SetFocus();
 	switch( nID )
 	{
-	case 0: // 숨기기 
+	case 0: // Hide 
 		{
 			if(g_pPlayer)
 				SetAni( g_pPlayer->GetJob(), ANI_BYTE );
@@ -962,7 +962,7 @@ void CWndGuideTextMgr::OnLButtonUp( UINT nFlags, CPoint point )
 void CWndGuideTextMgr::OnLButtonDown( UINT nFlags, CPoint point ) 
 { 
 } 
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
 	GUIDE_STRUCT guide;
@@ -1035,12 +1035,12 @@ void CWndGuideTextMgr::AddGuideText(GUIDE_STRUCT guide)
 	m_nCurrentVector = m_VecGuideText.size()-1;
 
 	PLAYSND( SND_INF_MESSENGERRING );
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	if(guide.m_nVicCondition == 0)	_SetGuideText( guide, true);
 	else							_SetGuideText( guide, false);
 }
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 {
 	CWndText* pWndText;
@@ -1053,7 +1053,7 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 	pWndButton= (CWndButton*)GetDlgItem( WIDC_NEXT );
 	pWndButton->SetWndRect( m_Rect[2] );
 	SetWndRect(	m_Rect[3] );
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	if(bIsNext) pWndButton->SetVisible(TRUE);
 	else		pWndButton->SetVisible(FALSE);
 
@@ -1067,7 +1067,7 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 
 	m_strHelpKey = guide.m_str;
 	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	pWndText->SetString("");
 	pWndText->m_string.AddParsingString(LPCTSTR(guide.m_str));
 	pWndText->ResetString();
@@ -1207,7 +1207,7 @@ BOOL CWndGuideSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 				if( pWndGuide && pWndGuide->m_bAniState == CWndGuideSystem::ANI_IDLE && pWndGuide->m_bIsLoad )
 				{
 					pWndGuide->m_dwGuideLevel = *g_Option.m_pGuide;
-				//sun: 12, 튜토리얼 개선
+				//sun: 12, tutorial improvements
 					if( pWndGuide->m_dwGuideLevel == 0 )
 						pWndGuide->GuideStart();
 					else

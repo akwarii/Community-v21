@@ -12,7 +12,7 @@ namespace WndListBox
 }
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 리스트 박스 클레스
+// Window list box class
 //---------------------------------------------------------------------------------------------
 
 class CWndListBox : public CWndBase
@@ -55,8 +55,8 @@ public:
 	int           m_nLineSpace  ;
 	int           m_nFontHeight ;
 
-	//gmpbigsun( 20111130 ) : WNM_ONITEM 메세지 처리여부
-	BOOL          m_bOnItem; // message마다 처리를 해줘야 하는데 막코딩 되있어서 일단 이렇게...
+	//gmpbigsun( 20111130 ) : Whether to handle the WNM_ONITEM message
+	BOOL          m_bOnItem; // Each message needs handling but it was coded carelessly, so for now this...
 
 	CWndListBox();
 	~CWndListBox();
@@ -101,7 +101,7 @@ public:
 	int   InsertString(int nIndex,LPCTSTR lpszItem);
 	void	SetString( int nIndex, LPCTSTR lpszItem );
 
-	void  SetStyleState(BOOL bState,DWORD dwStyle = ESSTY_BOLD); //폰트 스타일 변경하고싶을때 
+	void  SetStyleState(BOOL bState,DWORD dwStyle = ESSTY_BOLD); //When you want to change the font style 
 
 	const CString& GetString( int nIndex ) const;
 	void SetListStringAlpha( int nIndex, BYTE byAlpha );
@@ -124,7 +124,7 @@ public:
 	int   FindStringExact(int nIndexStart,LPCTSTR lpszItem) const;
 	int   SelectString(int nStartAfter,LPCTSTR lpszItem);
 	void  SortListBox();
-	BOOL IsInValidArea( CPoint point );		//마우스포인터가 위치한곳에 아이템이 있는가?
+	BOOL IsInValidArea( CPoint point );		//Is there an item where the mouse pointer is?
 
 	void LoadListBoxScript(LPCTSTR lpFileName); 
 
@@ -150,7 +150,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 콤보 박스 리스트 컨트롤 클레스
+// Window combo box list control class
 //---------------------------------------------------------------------------------------------
 class CWndComboListBox : public CWndListBox
 {

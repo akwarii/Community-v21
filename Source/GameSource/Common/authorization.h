@@ -1,76 +1,76 @@
 #ifndef __AUTHORIZATION_H
 #define __AUTHORIZATION_H
 
-// AUTHORAZATION 정의들. ADMINISTRATOR에 가까울 수룩 수퍼 계정이다.
+// AUTHORAZATION definitions. The closer to ADMINISTRATOR, the more super the account.
 
-#define AUTH_OBSERVER      'D' // 관찰자 계정 ; 방송용, 모니터링, 감시용
-#define AUTH_GENERAL       'F' // 일반 사용자 유저
-#define AUTH_LOGCHATTING   'G' // 채팅로그를 남길 일반유저 
-#define AUTH_JOURNALIST    'H' // 게임을 취재하기 위한 기자 권한
-#define AUTH_HELPER        'J' // 준 운영자 권한 ; 사용자를 돕기 위한 게임 마스터
-#define AUTH_GAMEMASTER    'L' // 게임 마스터 ; 게임 전체의 진행이 가능한 계정 GM_LEVEL_1
-#define AUTH_GAMEMASTER2   'M' // 게임 마스터 ; 게임 전체의 진행이 가능한 계정 GM_LEVEL_2
-#define AUTH_GAMEMASTER3   'N' // 게임 마스터 ; 게임 전체의 진행이 가능한 계정 GM_LEVEL_3
-#define AUTH_OPERATOR      'O' // 더미 계정 ; 현재는 AUTH_ADMINISTRATOR과 같은 기능으로 세팅 GM_LEVEL_4
-#define AUTH_ADMINISTRATOR 'P' // 관리자 계정 ; 모든 기능을 사용할 수 있음. GM_LEVEL_4
+#define AUTH_OBSERVER      'D' // Observer account ; for broadcasting, monitoring, surveillance
+#define AUTH_GENERAL       'F' // Regular user
+#define AUTH_LOGCHATTING   'G' // Regular user whose chat log will be kept
+#define AUTH_JOURNALIST    'H' // Reporter authority for covering the game
+#define AUTH_HELPER        'J' // Semi-operator authority ; game master to help users
+#define AUTH_GAMEMASTER    'L' // Game master ; account that can run the whole game GM_LEVEL_1
+#define AUTH_GAMEMASTER2   'M' // Game master ; account that can run the whole game GM_LEVEL_2
+#define AUTH_GAMEMASTER3   'N' // Game master ; account that can run the whole game GM_LEVEL_3
+#define AUTH_OPERATOR      'O' // Dummy account ; currently set to the same function as AUTH_ADMINISTRATOR GM_LEVEL_4
+#define AUTH_ADMINISTRATOR 'P' // Administrator account ; can use all functions. GM_LEVEL_4
 
 
-// 모드(무적, 투명화 등등)CMover::m_dwMode를 사용함. 디파인에 말머리좀 있으면 좋겠네. -xuzhu-
+// Mode (invincible, invisible, etc.) uses CMover::m_dwMode. It would be nice if the defines had a prefix. -xuzhu-
 // 1, 2, 4, 8, 10, 20, 40...
-#define MATCHLESS_MODE			(DWORD)0x00000001	// 무적 상태
-#define TRANSPARENT_MODE		(DWORD)0x00000002	// 투명 상태
-#define ONEKILL_MODE			(DWORD)0x00000004	// 초필 상태
-#define DONMOVE_MODE			(DWORD)0x00000008	// 움직이지 못하는 상태
-#define SAYTALK_MODE			(DWORD)0x00000010	// 귓속말 못하는 상태
-#define MATCHLESS2_MODE			(DWORD)0x00000020	// 무적 상태2 (데미지는 입지만 죽지는 않는다.)
-#define NO_ATTACK_MODE			(DWORD)0x00000040	// 공격 못하는 상태
-#define ITEM_MODE				(DWORD)0x00000080	// 아이템 못버리고 못집는 모드
-#define COMMUNITY_MODE			(DWORD)0x00000100	// 길드, 파티, 친구, 개인간 거래, 개인상점 할수 없음
-#define TALK_MODE				(DWORD)0x00000200	// 일반 말 못하는 상태
-#define SHOUTTALK_MODE			(DWORD)0x00000400	// 외치기 못하는 상태
-#define RECOVERCHAO_MODE		(DWORD)0x00000800	// 카오 극복 모드
-#define	FREEPK_MODE				(DWORD)0x00001000	// CTRL키 누름 없이 pk가능
-#define	PVPCONFIRM_MODE			(DWORD)0x00002000	// PVP거절 상태
-#define	QUERYSETPLAYERNAME_MODE	(DWORD)0x00004000	// 캐릭터 명 변경 가능 모드
-#define	MODE_MAILBOX			(DWORD)0x00008000	// 읽지 않은 편지
+#define MATCHLESS_MODE			(DWORD)0x00000001	// Invincible state
+#define TRANSPARENT_MODE		(DWORD)0x00000002	// Invisible state
+#define ONEKILL_MODE			(DWORD)0x00000004	// One-hit kill state
+#define DONMOVE_MODE			(DWORD)0x00000008	// State of being unable to move
+#define SAYTALK_MODE			(DWORD)0x00000010	// State of being unable to whisper
+#define MATCHLESS2_MODE			(DWORD)0x00000020	// Invincible state 2 (takes damage but does not die.)
+#define NO_ATTACK_MODE			(DWORD)0x00000040	// State of being unable to attack
+#define ITEM_MODE				(DWORD)0x00000080	// Mode where items cannot be dropped or picked up
+#define COMMUNITY_MODE			(DWORD)0x00000100	// Cannot do guild, party, friend, player trading, or private shop
+#define TALK_MODE				(DWORD)0x00000200	// State of being unable to talk normally
+#define SHOUTTALK_MODE			(DWORD)0x00000400	// State of being unable to shout
+#define RECOVERCHAO_MODE		(DWORD)0x00000800	// Chaotic (PK) overcome mode
+#define	FREEPK_MODE				(DWORD)0x00001000	// PK possible without pressing the CTRL key
+#define	PVPCONFIRM_MODE			(DWORD)0x00002000	// PVP refused state
+#define	QUERYSETPLAYERNAME_MODE	(DWORD)0x00004000	// Character name change enabled mode
+#define	MODE_MAILBOX			(DWORD)0x00008000	// Unread letter
 
 #define	EVENT_OLDBOY_MODE		(DWORD)0x00010000
-#define	EQUIP_DENIAL_MODE		(DWORD)0x00020000	// 살펴보기 거부모드
+#define	EQUIP_DENIAL_MODE		(DWORD)0x00020000	// Inspect refusal mode
 
-#define MODE_EXPUP_STOP			(DWORD)0x00040000		// 경험치 상승 금지모드.
+#define MODE_EXPUP_STOP			(DWORD)0x00040000		// EXP gain prohibited mode.
 
-#define GCWAR_NOT_CLICK_MODE	(DWORD)0x00080000		// 타인이 자신을 클릭 못한다...(피킹 패스)
-#define GCWAR_RENDER_SKIP_MODE	(DWORD)0x00100000		// 랜더링 스킵
+#define GCWAR_NOT_CLICK_MODE	(DWORD)0x00080000		// Others cannot click on oneself... (picking pass)
+#define GCWAR_RENDER_SKIP_MODE	(DWORD)0x00100000		// Skip rendering
 
-#define	QUIZ_RENDER_SKIP_MODE		(DWORD)0x00200000	// 퀴즈이벤트 지역에서의 랜더링 스킵
+#define	QUIZ_RENDER_SKIP_MODE		(DWORD)0x00200000	// Skip rendering in the quiz event area
 
-#define OLD_KEYBOARD_MODE		(DWORD)0x00400000		// 이전 키보드 모드	( KEYBOARD_SET )
+#define OLD_KEYBOARD_MODE		(DWORD)0x00400000		// Previous keyboard mode	( KEYBOARD_SET )
 
-#define	MODE_OPTION_DONT_RENDER_COSTUME1	(DWORD)0x00800000	// 코스튬1 랜더 여부
+#define	MODE_OPTION_DONT_RENDER_COSTUME1	(DWORD)0x00800000	// Whether to render costume 1
 
-#define	MODE_OPTION_DONT_RENDER_MASK		(DWORD)0x01000000	// 마스크 랜더 여부
+#define	MODE_OPTION_DONT_RENDER_MASK		(DWORD)0x01000000	// Whether to render mask
 
-#define	MODE_OPTION_DONT_RENDER_COSTUME2	(DWORD)0x02000000	// 코스튬2 랜더 여부
-#define	MODE_OPTION_DONT_RENDER_COSTUME3	(DWORD)0x04000000	// 코스튬3 랜더 여부
-#define	MODE_OPTION_DONT_RENDER_COSTUME4	(DWORD)0x08000000	// 코스튬4 랜더 여부
-#define	MODE_OPTION_DONT_RENDER_COSTUME5	(DWORD)0x0F000000	// 코스튬5 랜더 여부
+#define	MODE_OPTION_DONT_RENDER_COSTUME2	(DWORD)0x02000000	// Whether to render costume 2
+#define	MODE_OPTION_DONT_RENDER_COSTUME3	(DWORD)0x04000000	// Whether to render costume 3
+#define	MODE_OPTION_DONT_RENDER_COSTUME4	(DWORD)0x08000000	// Whether to render costume 4
+#define	MODE_OPTION_DONT_RENDER_COSTUME5	(DWORD)0x0F000000	// Whether to render costume 5
 
 
-#define FRESH_MODE			(DWORD)0x10000000	// 처음 접속하는 케릭터냐
-#define NOTFRESH_MODE		(DWORD)0x20000000	// 얼굴 바꾸기에 필요
-#define NOTFRESH_MODE2		(DWORD)0x40000000	// 얼굴 바꾸기에 필요2
+#define FRESH_MODE			(DWORD)0x10000000	// Is this a character connecting for the first time
+#define NOTFRESH_MODE		(DWORD)0x20000000	// Needed for changing face
+#define NOTFRESH_MODE2		(DWORD)0x40000000	// Needed for changing face 2
 
-#define	MODE_OUTOF_PARTYQUESTRGN	(DWORD)0x80000000	// 파티 퀘스트 밖으로 
+#define	MODE_OUTOF_PARTYQUESTRGN	(DWORD)0x80000000	// Out of the party quest
 
-#define DONTALK_MODE		(DWORD)0x00000610	// 말 못하는 상태 TALK_MODE, SAYTALK_MODE, SHOUTTALK_MODE 합한것
-#define OBSERVE_MODE		(DWORD)0x000000c0	// COMMUNITY_MODE, ITEM_MODE, ATACK_MODE, SHOUTTALK_MODE, SAYTALK_MODE 합한것
+#define DONTALK_MODE		(DWORD)0x00000610	// Sum of the unable-to-talk states TALK_MODE, SAYTALK_MODE, SHOUTTALK_MODE
+#define OBSERVE_MODE		(DWORD)0x000000c0	// Sum of COMMUNITY_MODE, ITEM_MODE, ATACK_MODE, SHOUTTALK_MODE, SAYTALK_MODE
 #define	ALL_MODE			(DWORD)0x000005d0
 
 
-// PK, PVP, 시전CMover::m_dwStateMode사용.
-#define STATE_PK_MODE			(DWORD)0x00000001	// PK 상태
-#define STATE_PVP_MODE			(DWORD)0x00000002	// PVP 상태
-#define STATE_BASEMOTION_MODE	(DWORD)0x00000004	// 시전중인 상태
+// PK, PVP, casting use CMover::m_dwStateMode.
+#define STATE_PK_MODE			(DWORD)0x00000001	// PK state
+#define STATE_PVP_MODE			(DWORD)0x00000002	// PVP state
+#define STATE_BASEMOTION_MODE	(DWORD)0x00000004	// Casting state
 
 #define STATE_BASEMOTION		(DWORD)0x0000000c	// STATE_BASEMOTION_MODE + STATE_BASEMOTION_END_MODE
 

@@ -14,10 +14,10 @@ class	FLPacketGuildBankInputItemReq : public FLPacket
 	public:
 		FLPacketGuildBankInputItemReq();
 
-		DWORD							dwGuildID;				// 길드 아이디
-		DWORD							dwPlayerID;				// 플레이어 아이디
-		CItemContainer< FLItemElem >	GuildBank;				// 길드 뱅크
-		FLItemElem						kInputItemElem;			// 아이템 정보
+		DWORD							dwGuildID;				// Guild ID
+		DWORD							dwPlayerID;				// Player ID
+		CItemContainer< FLItemElem >	GuildBank;				// Guild bank
+		FLItemElem						kInputItemElem;			// Item info
 
 
 	private:
@@ -30,10 +30,10 @@ class	FLPacketGuildBankOutputItemReq : public FLPacket
 	public:
 		FLPacketGuildBankOutputItemReq();
 
-		DWORD							dwGuildID;				// 길드 아이디
-		DWORD							dwPlayerID;				// 플레이어 아이디
-		CItemContainer< FLItemElem >	GuildBank;				// 길드 뱅크
-		FLItemElem						kOutputItemElem;		// 아이템 정보
+		DWORD							dwGuildID;				// Guild ID
+		DWORD							dwPlayerID;				// Player ID
+		CItemContainer< FLItemElem >	GuildBank;				// Guild bank
+		FLItemElem						kOutputItemElem;		// Item info
 
 
 	private:
@@ -46,11 +46,11 @@ class	FLPacketGuildBankInputGoldReq : public FLPacket
 	public:
 		FLPacketGuildBankInputGoldReq();
 
-		DWORD		dwGuildID;					// 길드 아이디
-		DWORD		dwPlayerID;					// 플레이어 아이디
-		DWORD		dwGuildGold;				// 길드 골드
-		DWORD		dwInputGold;				// 골드
-		bool		bUpdateContribution;		// 플레이어 공헌 정보 업데이트 여부
+		DWORD		dwGuildID;					// Guild ID
+		DWORD		dwPlayerID;					// Player ID
+		DWORD		dwGuildGold;				// Guild gold
+		DWORD		dwInputGold;				// Gold
+		bool		bUpdateContribution;		// Whether to update player contribution info
 
 
 	private:
@@ -63,11 +63,11 @@ class	FLPacketGuildBankOutputGoldReq : public FLPacket
 	public:
 		FLPacketGuildBankOutputGoldReq();
 
-		DWORD		dwGuildID;					// 길드 아이디
-		DWORD		dwPlayerID;					// 플레이어 아이디
-		DWORD		dwGuildGold;				// 길드 골드
-		DWORD		dwOutputGold;				// 골드
-		bool		bUpdateContribution;		// 플레이어 공헌도 정보 업데이트 유무
+		DWORD		dwGuildID;					// Guild ID
+		DWORD		dwPlayerID;					// Player ID
+		DWORD		dwGuildGold;				// Guild gold
+		DWORD		dwOutputGold;				// Gold
+		bool		bUpdateContribution;		// Whether to update player contribution info
 
 
 	private:

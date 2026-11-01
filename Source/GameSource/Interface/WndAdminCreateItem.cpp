@@ -75,7 +75,7 @@ void CWndAdminCreateItem::OnInitialUpdate()
 	pWndItemJob->m_wndListBox.SortListBox();
 	nIndex = pWndItemJob->m_wndListBox.FindString( 0, "ALL" );
 	pWndItemJob->SetCurSel( nIndex );
-	// 좌표 이동 
+	// Move coordinates 
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -83,14 +83,14 @@ void CWndAdminCreateItem::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADMIN_CREATEITEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

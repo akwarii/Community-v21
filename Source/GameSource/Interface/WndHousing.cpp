@@ -6,15 +6,15 @@
 #include "WndGuildHouse.h"
 
 /****************************************************
-  WndId : APP_HOUSING - 하우징
-  CtrlId : WIDC_BUTTON1 - 설치하기
-  CtrlId : WIDC_BUTTON2 - 해체하기
+  WndId : APP_HOUSING - Housing
+  CtrlId : WIDC_BUTTON1 - Install
+  CtrlId : WIDC_BUTTON2 - Dismantle
   CtrlId : WIDC_TEXT1 - 
-  CtrlId : WIDC_STATIC1 - 설명
-  CtrlId : WIDC_STATIC2 - 종류
-  CtrlId : WIDC_STATIC3 - 아이템명
-  CtrlId : WIDC_STATIC4 - 남은 시간
-  CtrlId : WIDC_STATIC5 - 설치
+  CtrlId : WIDC_STATIC1 - Description
+  CtrlId : WIDC_STATIC2 - Type
+  CtrlId : WIDC_STATIC3 - Item name
+  CtrlId : WIDC_STATIC4 - Remaining time
+  CtrlId : WIDC_STATIC5 - Install
   CtrlId : WIDC_LISTBOX1 - Listbox
 ****************************************************/
 
@@ -115,9 +115,9 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 				nLine++;
 
 			if(nDrawCount >= 10) 
-				continue;	// 10개 까지만 드로잉한다
+				continue;	// Draw only up to 10
 
-			// 타입
+			// Type
 			switch(iter->m_nType)
 			{
 				case IK3_BED:
@@ -148,16 +148,16 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 					p2DRender->TextOut( pCustom->rect.left + 5, pCustom->rect.top + 8 + (nIndex)*nListFontHeight, prj.GetText(TID_GAME_HOUSING_CARPET), dwColor);
 					break;
 			};
-			// 이름
+			// Name
 			p2DRender->TextOut( pCustom->rect.left + 85, pCustom->rect.top + 8 + (nIndex)*nListFontHeight, iter->m_strName, dwColor);
 
-			// 남은 시간
+			// Remaining time
 			time_t		t = (time_t)iter->m_dwTime - time_null();
 			if(t < 0)	t = 0;
 			CTimeSpan	ts( t );
 			CString		strTime;
 
-			// gmpbigsun : -_- 1시간 미만이면 시간만 표기하게 돼있다 -> 수정함 100105
+			// gmpbigsun : -_- if under 1 hour, only the hours were displayed -> fixed 100105
 			if( ts.GetDays() <= 0 && ts.GetHours() <= 0)
 				strTime.Format( prj.GetText( TID_GAME_TIME_1HOUR ));
 			else
@@ -165,7 +165,7 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 
 			p2DRender->TextOut( pCustom->rect.left + 250, pCustom->rect.top + 8 + (nIndex)*nListFontHeight, strTime, dwColor);
 
-			// 설치 여부
+			// Installed or not
 			if(iter->m_bDeploy)
 				p2DRender->TextOut( pCustom->rect.left + 375, pCustom->rect.top + 8 + (nIndex)*nListFontHeight, _T("O"), dwColor);
 			else
@@ -183,7 +183,7 @@ void CWndHousing::RefreshItemList()
 	HOUSING_ITEM	tmpItem;
 	int				nIndex = 1;
 
-	// 아이템 리스트를 싹 새로 갱신한다
+	// Completely refresh the item list
 	m_vecItem.clear();
 	m_mapItem.clear();
 	
@@ -220,25 +220,25 @@ void CWndHousing::Sort()
 	{
 		switch(m_nSortType)
 		{
-			case WIDC_STATIC2:		// 타입
+			case WIDC_STATIC2:		// Type
 				if(m_bIsGreater)
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompType_Greater);
 				else
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompType_Smaller);
 				break;
-			case WIDC_STATIC3:		// 아이템명
+			case WIDC_STATIC3:		// Item name
 				if(m_bIsGreater)
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompName_Greater);
 				else
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompName_Smaller);
 				break;
-			case WIDC_STATIC4:		// 남은시간
+			case WIDC_STATIC4:		// Remaining time
 				if(m_bIsGreater)
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompTime_Greater);
 				else
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompTime_Smaller);
 				break;
-			case WIDC_STATIC5:		// 설치
+			case WIDC_STATIC5:		// Install
 				if(m_bIsGreater)
 					std::sort( m_mapItem.begin(), m_mapItem.end(), CompDeploy_Greater);
 				else
@@ -251,7 +251,7 @@ void CWndHousing::Sort()
 void CWndHousing::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	RefreshItemList();
 
 	CWndButton* pWndButton1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
@@ -271,10 +271,10 @@ void CWndHousing::OnInitialUpdate()
 		lpWndCtrl = GetWndCtrl( WIDC_LISTBOX1 );
 		rect = lpWndCtrl->rect;
 		rect.bottom += ((size.cy+2)*10) - (rect.bottom-rect.top) + 4;
-		//폰트 크기 차이 때문에 리스트박스 크기 늘임
+		//Enlarged the listbox because of font size differences
 		pWndList->SetWndRect(rect);
 
-		//창 밀리는 경우 아래도 크기 조정
+		//Also resize below when the window is pushed
 		CRect rectStatic, recText;
 		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 		lpWndCtrl = GetWndCtrl( WIDC_STATIC1 );
@@ -288,21 +288,21 @@ void CWndHousing::OnInitialUpdate()
 		pWndText->SetWndRect(recText, TRUE);
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HOUSING, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -332,7 +332,7 @@ void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC2 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC2 - 종류
+		//CtrlId : WIDC_STATIC2 - Type
 		if(m_nSortType == WIDC_STATIC2)
 			m_bIsGreater = !m_bIsGreater;
 		else
@@ -349,7 +349,7 @@ void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC3 - 아이템명
+		//CtrlId : WIDC_STATIC3 - Item name
 		if(m_nSortType == WIDC_STATIC3)
 			m_bIsGreater = !m_bIsGreater;
 		else
@@ -366,7 +366,7 @@ void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC4 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC4 - 남은 시간
+		//CtrlId : WIDC_STATIC4 - Remaining time
 		if(m_nSortType == WIDC_STATIC4)
 			m_bIsGreater = !m_bIsGreater;
 		else
@@ -383,7 +383,7 @@ void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC5 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC5 - 설치
+		//CtrlId : WIDC_STATIC5 - Install
 		if(m_nSortType == WIDC_STATIC5)
 			m_bIsGreater = !m_bIsGreater;
 		else
@@ -424,10 +424,10 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					else if(m_nSelected == nLoop)
 					{
 						
-						// 설명을 띄운다
+						// Show the description
 						pWndText->SetString(iter->m_strDesc);
 						
-						//설치되었으면 해제버튼 활성/설치버튼 비활성, 안되었으면 반대로
+						//If installed, enable the release button / disable the install button; otherwise the reverse
 						if(iter->m_bDeploy)
 						{
 							pWndButton1->EnableWindow(FALSE);
@@ -461,7 +461,7 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_BUTTON1:// 설치버튼
+		case WIDC_BUTTON1:// Install button
 			{
 				if(CDeployManager::GetInstance()->IsReady())
 						CDeployManager::GetInstance()->EndDeploy();
@@ -500,7 +500,7 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_BUTTON2:// 해제버튼
+		case WIDC_BUTTON2:// Release button
 			if(!CDeployManager::GetInstance()->IsReady())
 			{
 				CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
@@ -552,7 +552,7 @@ CWndGuildHousing::~CWndGuildHousing( )
 
 BOOL CWndGuildHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_FURNITURE_STORAGE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -598,7 +598,7 @@ void CWndGuildHousing::OnInitialUpdate()
 		pWndCombo->SetItemData( nIndex, IK3_WALLPAPER );
 
 		//////////////////////////////////////////////////////////////////////////
-		//	BEGIN110321	길드 가구 보관함 UI 카테고리 수정
+		//	BEGIN110321	Guild furniture storage UI category change
 // 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_WARDROBE ) );
 // 		pWndCombo->SetItemData( nIndex, IK3_WARDROBE );
 
@@ -640,14 +640,14 @@ void CWndGuildHousing::OnInitialUpdate()
 		m_wndButton[i].SetVisible( FALSE );
 	}
 
-	//리스트박스에 들어갈 아이템의 높이 
+	//Height of items going into the listbox 
 	CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndListBox->m_nLineSpace = (int)( ( 40 - pWndListBox->GetFontHeight( ) ) * 0.5f );
 
-	// 여기에 코딩하세요
+	// Code here
 	RefreshItemList();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -703,10 +703,10 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
 		for(iter = m_cWndItems.begin(); iter != m_cWndItems.end(); ++iter)
 		{
-			//선택 라인
+			//Selected line
 			bSelected = ( m_nSelected != 0 && (m_nSelected - 1) == nLine );
 	
-			//위로 올라간 라인 패스 
+			//Skip lines scrolled up out of view 
 			if(nLine < pWndListBox->GetScrollPos()) 
 			{
 				nLine++;
@@ -715,7 +715,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 			else
 				nLine++;
 
-			//드로잉 최대수치 
+			//Max drawing count 
 			if(nDrawCount >= GH_MAX_VIEW_CAPACITY )		
 				continue;	
 
@@ -752,15 +752,15 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 			if( pTexture )
 				p2DRender->RenderTexture( pt, pTexture );
 		
-			// 이름
+			// Name
 			p2DRender->TextOut( pCustom->rect.left + 60, pCustom->rect.top + 20 + (nIndex)*nListFontHeight, kItem.m_strName, dwColor);
 
-			// 남은 시간
+			// Remaining time
 			bool bGoTime = true;
 			time_t		t = (time_t)iter->m_dwTime - time_null();
 			if(t < 0)	
 			{
-				t = iter->m_dwTime;	// 만료된것은 자동으로 빠지기 때문에 이경우 아직 설치가 안됀 경우다.( Prop 시간 설정 )
+				t = iter->m_dwTime;	// Expired items are removed automatically, so this case means it is not installed yet. ( Prop time setting )
 				bGoTime = false;
 			}
 			CTimeSpan	ts( t );
@@ -773,13 +773,13 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 			else 
 				strTime.Format( prj.GetText(TID_PK_LIMIT_MINUTE ), ts.GetMinutes() );
 
-			//gmpbigsun(100326) : 진행중 특수기호 제거 및 기존(NEW)->외부로부터 읽어옴
+			//gmpbigsun(100326) : removed special symbol while in progress, and existing (NEW) -> read from outside
 			if( !bGoTime )
-				strTime = strTime + CString( prj.GetText( TID_GAME_TOOLTIP_NEWFURNITURE ) ); 		//설치가 한번도 안댄( 시간이 안간다 )			
+				strTime = strTime + CString( prj.GetText( TID_GAME_TOOLTIP_NEWFURNITURE ) ); 		//Never installed ( time does not elapse )			
 
 			p2DRender->TextOut( pCustom->rect.left + 280, pCustom->rect.top + 20 + (nIndex)*nListFontHeight, strTime, dwColor);
 
-			//선택영역 박스
+			//Selection area box
 			if( bSelected )
 			{
 				bNoSelecting = FALSE;
@@ -787,7 +787,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 				renderBoxRect.bottom = renderBoxRect.top + 40;
 				p2DRender->RenderFillRect( renderBoxRect, pColorWndWndGuildHousing->m_stSelectBoxFill.GetColor() );
 
-				// 기능설명 
+				// Function description 
 				pWndText->SetString( kItem.m_strDesc );
 			}
 		
@@ -801,15 +801,15 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
 	if( m_nSelectedSort != 0 )
 	{
-		//소트 마크 
+		//Sort mark 
 		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( m_nSelectedSort );
 		if( pWndStatic )
 		{
 			CRect rect = pWndStatic->GetClientRect( TRUE );
 
-			if( m_bIsGreater )	//오름차순
+			if( m_bIsGreater )	//Ascending
 				p2DRender->RenderTexture( CPoint( rect.left-18, rect.top ), &m_texUp );
-			else	//내림차순
+			else	//Descending
 				p2DRender->RenderTexture( CPoint( rect.left-18, rect.top ), &m_texDown );
 		}
 	}
@@ -821,14 +821,14 @@ void CWndGuildHousing::RefreshItemList( )
 	int				nIndex = 1;
 
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	int currScrollPos = pWndListBox->GetScrollPos( );		// 현재 스크롤 위치를 보관해둔다.
+	int currScrollPos = pWndListBox->GetScrollPos( );		// Save the current scroll position.
 	pWndListBox->ResetContent();
 
-	// 벽지, 장판 해체시 복구flag
+	// Restore flag when dismantling wallpaper/flooring
 	BOOL bWallTex = FALSE;
 	BOOL bTileTex = FALSE;
 
-	// 아이템 리스트를 싹 새로 갱신한다
+	// Completely refresh the item list
 	m_cWndItems.clear();
 
 	BOOL bShowWanted = FALSE;
@@ -849,10 +849,10 @@ void CWndGuildHousing::RefreshItemList( )
 			continue;
 		}
 
-		if( bShowWanted && m_dwComboCurrIK3 != pProp->dwItemKind3 )			//콤보박스의 가구종류를 선택한경우 해당가구류만 보여준다.
+		if( bShowWanted && m_dwComboCurrIK3 != pProp->dwItemKind3 )			//When a furniture type is selected in the combo box, show only that furniture type.
 			continue;
 
-		// 현재 섹션이 가구면 텔레포터 패스, 현재 섹션이 텔레포터면 가구 패스 
+		// If the current section is furniture, skip teleporters; if it is teleporters, skip furniture 
 		if( GS_FURNITURE == m_eSection )
 		{
 			if( IK2_GUILDHOUSE_NPC == pProp->dwItemKind2 )
@@ -861,7 +861,7 @@ void CWndGuildHousing::RefreshItemList( )
 		else
 		if( GS_TELEPORTER == m_eSection )
 		{
-			// 가구, 벽지/장판 
+			// Furniture, wallpaper/flooring 
 			if( IK2_GUILDHOUSE_FURNITURE == pProp->dwItemKind2 || IK2_GUILDHOUSE_PAPERING == pProp->dwItemKind2 )  
 				continue;
 		}
@@ -872,12 +872,12 @@ void CWndGuildHousing::RefreshItemList( )
 		tmpItem.m_bDeploy = pInfo->bSetup;
 		tmpItem.m_dwTime = pInfo->tKeepTime;
 		
-		// 아직 설치가 한번도 안됀경우 남은시간을 받지(서버로부터)않는다. 고로 Prop data를 쓰자.
+		// If never installed, the remaining time is not received (from the server). So use Prop data.
 		if( 0 >= tmpItem.m_dwTime )
 			tmpItem.m_dwTime = pProp->dwAbilityMin * 60;
 		tmpItem.dwItemId = pInfo->objId;
-		tmpItem.m_strName = pProp->szName;		//프로퍼티 이름 
-		tmpItem.m_strDesc = pProp->szCommand;	//  "      설명 
+		tmpItem.m_strName = pProp->szName;		//Property name 
+		tmpItem.m_strDesc = pProp->szCommand;	//  "      Description 
 		tmpItem.m_nSlotIndex = i;
 
 		m_cWndItems.push_back( tmpItem );
@@ -889,7 +889,7 @@ void CWndGuildHousing::RefreshItemList( )
 	
 	Sort();
 
-	// 타겟이 있다면 소팅후에 해당아이템 선택된상태로 ...
+	// If there is a target, after sorting leave that item selected ...
 	if( !IsValidObjID( GuildHouse->m_dwSelectedObjID ) )
 		m_nSelected = 0;
 	else if( !SetSelectedByObjID( GuildHouse->m_dwSelectedObjID ) )
@@ -916,7 +916,7 @@ void CWndGuildHousing::UpdateIRButton( )
 	
 	if( bResult )
 	{
-		if( FALSE == pWorld->IsWorldGuildHouse() )			// 길드하우스 월드가 아니면 
+		if( FALSE == pWorld->IsWorldGuildHouse() )			// If not the guild house world 
 			bResult = FALSE;
 	}
 
@@ -925,7 +925,7 @@ void CWndGuildHousing::UpdateIRButton( )
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[윈도우 길드 하우징] 리스트 박스의 포인터가 유효하지 않습니다.") );
 
-	int nScrollPos = pWndListBox->GetScrollPos();			// 가장 top인가?
+	int nScrollPos = pWndListBox->GetScrollPos();			// Is it the topmost?
 	if( nScrollPos < 0 )
 		pWndListBox->SetScrollPos( 0 );
 
@@ -935,40 +935,40 @@ void CWndGuildHousing::UpdateIRButton( )
 		CWndButton* pBtn = &m_wndButton[i];
 		FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[윈도우 길드 하우징] 버튼의 포인터가 유효하지 않습니다.") );
 
-		int top = i + nScrollPos;						//실제 데이터는 스크롤 포지션에 영향을 받고
+		int top = i + nScrollPos;						//The actual data is affected by scroll position
 
 		if( top < iMaxSize )
 		{
-			//데이터가 존재하는경우만 버튼을 보이게 하고 설치/해체 를 상황에 맞게 바꾸어준다.
-			pBtn->SetVisible( TRUE );		//버튼은 무조건 0부터다.
+			//Show the button only if data exists and switch install/dismantle as appropriate.
+			pBtn->SetVisible( TRUE );		//Buttons always start from 0.
 			
 			if( m_cWndItems[ top ].m_bDeploy )		
 			{
-				// 해체하는 이미지 ( 설치가 되어있으므로 )
+				// Dismantle image ( because it is installed )
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					pBtn->SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Buttlockerinstall.BMP" ), TRUE );
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 					pBtn->SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Buttlockerinstall.tga" ), TRUE );
 
-				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_DISMANTLE) );		//가구가 해체됩니다.
+				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_DISMANTLE) );		//The furniture will be dismantled.
 			}
 			else									
 			{
-				// 설치하는 이미지 ( 해체가 되어있으므로 )
+				// Install image ( because it is dismantled )
 
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					pBtn->SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Buttlockerdismantle.BMP" ), TRUE );
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 					pBtn->SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Buttlockerdismantle.tga" ), TRUE );
 
-				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_INSTALL) );		//가구가 설치됩니다.
+				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_INSTALL) );		//The furniture will be installed.
 			}
 		}
 		else 
 			pBtn->SetVisible( FALSE );
 	}
 
-	// 텔레포터 창일경우 설치된 녀석이 있다면 설치 안된녀석들은 disable 
+	// For the teleporter window, if one is installed, disable the ones that are not installed 
 	if( bResult && IsSection( GS_TELEPORTER ) )
 	{
 		BOOL bDeploy( FALSE );
@@ -988,7 +988,7 @@ void CWndGuildHousing::UpdateIRButton( )
 				CWndButton* pBtn = &m_wndButton[i];
 				FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[윈도우 길드 하우징] 버튼의 포인터가 유효하지 않습니다.") );
 
-				int top = i + nScrollPos;						//실제 데이터는 스크롤 포지션에 영향을 받고
+				int top = i + nScrollPos;						//The actual data is affected by scroll position
 
 				if( top < iMaxSize )
 				{
@@ -1006,19 +1006,19 @@ void CWndGuildHousing::Sort()
 	{
 		switch(m_nSortType)
 		{
-			case WIDC_STATIC1:		// 아이템명
+			case WIDC_STATIC1:		// Item name
 				if(m_bIsGreater)
 					std::sort( m_cWndItems.begin(), m_cWndItems.end(), CompName_Greater);
 				else
 					std::sort( m_cWndItems.begin(), m_cWndItems.end(), CompName_Smaller);
 				break;
-			case WIDC_STATIC2:		// 남은시간
+			case WIDC_STATIC2:		// Remaining time
 				if(m_bIsGreater)
 					std::sort( m_cWndItems.begin(), m_cWndItems.end(), CompTime_Greater);
 				else
 					std::sort( m_cWndItems.begin(), m_cWndItems.end(), CompTime_Smaller);
 				break;
-			case WIDC_STATIC3:		// 설치
+			case WIDC_STATIC3:		// Install
 				if(m_bIsGreater)
 					std::sort( m_cWndItems.begin(), m_cWndItems.end(), CompDeploy_Greater);
 				else
@@ -1034,20 +1034,20 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 { 
 	if( nID >= 0 && nID < GH_MAX_VIEW_CAPACITY )
 	{
-		//리스트안에 아이템별 버튼이 눌렸다..
+		//A per-item button in the list was pressed..
 
-		// 설치, 재설치, 해체가 되지 않는 채널일경우 메세지 출력하고 Retrun
+		// If the channel does not allow install, reinstall, or dismantle, output a message and Return
 		if( !GuildHouse->IsSetFurnitureChannel( ) )
 		{
 			g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_CHANNEL  ) );
 			return CWndNeuz::OnChildNotify( message, nID, pLResult );
 		}
 
-		//스크롤이 된경우 nID는 탑인덱스를 더한 값이다.
+		//When scrolled, nID is the value with the top index added.
 		CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 		int scrollPos = pWndListBox->GetScrollPos( );
 
-		//마우스 휠을 올릴경우 ScrollPos가 음수가 되는현상 보정 
+		//Fix ScrollPos becoming negative when the mouse wheel is scrolled up 
 		if( scrollPos < 0 )
 			pWndListBox->SetScrollPos( 0 );					
 		int resultIndex = nID + pWndListBox->GetScrollPos( );
@@ -1057,7 +1057,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		HOUSING_ITEM& kItem = m_cWndItems[ resultIndex ];
 		FLASSERT( (int)( m_cWndItems.size() ) > resultIndex );
 
-		if( !kItem.m_bDeploy )		//설치되지 않았다면 
+		if( !kItem.m_bDeploy )		//If not installed 
 		{
 			kItem.m_vPos = g_pPlayer->GetPos( );
 			kItem.m_fAngle = 0.0f;
@@ -1065,12 +1065,12 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( kItem.m_nIndex );
 			FLASSERT( pItemProp );
 
-			// 텔레포터, 벽지, 장판인 경우 바로 설치 요청 , 가구인 경우 편집모드로 변경
+			// For teleporters, wallpaper, flooring, request install immediately; for furniture, switch to edit mode
 			if( IK3_TELEPORTER == pItemProp->dwItemKind3 || IK3_WALLPAPER == pItemProp->dwItemKind3 || IK3_CARPET == pItemProp->dwItemKind3 )
 			{
 				GH_Fntr_Info* pInfo = GuildHouse->GetFurnitureInfoPtr( kItem.m_nSlotIndex );
 				FLASSERT( pInfo );
-				// 이미 설치되어 있는 텔레포터가 있는지 검사 
+				// Check whether a teleporter is already installed 
 				GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, *pInfo, kItem.m_nSlotIndex );
 			}else
 			{
@@ -1107,7 +1107,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				if(m_nSelected > nLoop)	continue;
 				else if(m_nSelected == nLoop)
 				{
-					//현재 선택된 아이템이라면 
+					//If it is the currently selected item 
 					GuildHouse->m_dwSelectedObjID = kItem.dwItemId;
 				}
 			}
@@ -1123,7 +1123,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 					m_dwComboCurrIK3 = pCombo->GetItemData( curSel );
 
 					CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-					pWndListBox->SetCurSel( 0 );		// 콤보박스 아이템을 선택한경우 스크롤 위치는 최상으로 
+					pWndListBox->SetCurSel( 0 );		// When a combo box item is selected, scroll position goes to the top 
 					RefreshItemList( );
 				}
 			}
@@ -1137,7 +1137,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 BOOL CWndGuildHousing::SetSelectedByObjID( OBJID objID )
 {
-	// 오브젝트 아이디로 현재 유지하는 Data index를 뽑는다. 오브젝트를 선택했을때 윈도우에 자동선택기능을 위해 만들어짐 
+	// Get the currently held Data index from the object ID. Made for the auto-select feature in the window when an object is selected 
 
 	int totalSize = m_cWndItems.size();
 	for( int i = 0; i < totalSize; ++i )
@@ -1166,11 +1166,11 @@ void CWndGuildHousing::FixScrollBar( const int nSelected )
 	int curSelected = pWndListBox->GetCurSel( );
 
 	int nDis = 0;
-	if( m_nSelected < ( curScrollPos + 1 ) )			//선택박스가 스크롤 위에 있는경우 
+	if( m_nSelected < ( curScrollPos + 1 ) )			//When the selection box is above the scroll 
 	{
 		nDis = m_nSelected - 1;
 	}
-	else if ( m_nSelected > curScrollPos + GH_MAX_VIEW_CAPACITY )	// 선택박스가 스크롤 최대영역 아래 있는경우 
+	else if ( m_nSelected > curScrollPos + GH_MAX_VIEW_CAPACITY )	// When the selection box is below the max scroll area 
 	{
 		nDis = m_nSelected - GH_MAX_VIEW_CAPACITY;
 	}
@@ -1221,7 +1221,7 @@ void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC2 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC2 - 시간 
+		//CtrlId : WIDC_STATIC2 - Time 
 		if(m_nSortType == WIDC_STATIC2)
 		{
 			m_bIsGreater = !m_bIsGreater;
@@ -1239,7 +1239,7 @@ void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC3 - 설치상태
+		//CtrlId : WIDC_STATIC3 - Install state
 		if(m_nSortType == WIDC_STATIC3)
 		{
 			m_bIsGreater = !m_bIsGreater;
@@ -1259,10 +1259,10 @@ void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 
 void CWndGuildHousing::UpdateSortTextColor( int oldType, int newType )
 {
-	// 2010_04_06 : 오름차순 내림차순 문자표시->아이콘 표시
+	// 2010_04_06 : ascending/descending text display -> icon display
 	m_nSelectedSort = newType;
 
-	//static const DWORD orgColor = 0xff2e70a9;		//음 ...
+	//static const DWORD orgColor = 0xff2e70a9;		//Hmm ...
 	//static const CString strUP = "^";
 	//static const CString strDOWN = " ";
 	//CWndStatic* pStatic = NULL;
@@ -1363,7 +1363,7 @@ void CWndGuildHousing::AutoAddingComboItems( )
 		pWndCombo->SetItemData( nIndex, IK3_WALLPAPER );
 
 		//////////////////////////////////////////////////////////////////////////
-		//	BEGIN110321	길드 가구 보관함 UI 카테고리 수정
+		//	BEGIN110321	Guild furniture storage UI category change
 // 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_WARDROBE ) );
 // 		pWndCombo->SetItemData( nIndex, IK3_WARDROBE );
 
@@ -1398,7 +1398,7 @@ BOOL CWndGuildHousing::Process()
 	static CRect sOldRect = GetWindowRect( );
 	static int snBackScrollPos = 0;
 	
-	// 설치/재설치 모드라면, 현재 Visible상태에 따라 숨김과 복구를 실행한다.( 설치 편의 )
+	// In install/reinstall mode, hide or restore depending on the current Visible state. ( install convenience )
  	if( GUILDHOUSE_PCKTTYPE_SETUP == GuildHouse->m_iMode )
  	{
 		sRect = m_rectCurrentWindow;
@@ -1438,7 +1438,7 @@ BOOL CWndGuildHousing::Process()
 	time_t	t = (time_t)GuildHouse->GetUpkeepTime() - time_null();
 	if(t < 0)	
 	{
-		pEndTime->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_EXPIRATION ) ); //길드하우스의 유지기간이 종료되었습니다.
+		pEndTime->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_EXPIRATION ) ); //The guild house upkeep period has ended.
 		return CWndBase::Process();
 	}
 		
@@ -1486,7 +1486,7 @@ void CWndGuildHousing::CheckChannel( )
 	if( GUILDHOUSE_PCKTTYPE_SETUP == GuildHouse->m_iMode || GUILDHOUSE_PCKTTYPE_RESET == GuildHouse->m_iMode )
 	{
 		if( !GuildHouse->IsSetFurnitureChannel( ) )
-			g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_CHANNEL  ) );	//현재 채널에서는 설치 안댄다..
+			g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_CHANNEL  ) );	//Cannot install on the current channel..
 	}
 }
 
@@ -1505,7 +1505,7 @@ CWndGHouseShowOneUnit::~CWndGHouseShowOneUnit( )
 
 BOOL CWndGHouseShowOneUnit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_SHOWONE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1513,7 +1513,7 @@ void CWndGHouseShowOneUnit::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 윈도를 중앙, 탑으로 옮기는 부분.
+	// Moves the window to center, top.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( (int)( rectRoot.right * 0.5f - rectWindow.Width() * 0.5f ), 0 );
@@ -1549,18 +1549,18 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
  	if( pTexture )
  		p2DRender->RenderTexture( pt, pTexture );
  
- 	// 이름
+ 	// Name
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 50, pCustom->rect.top + 12, m_kItem.m_strName, m_dwColor );
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 50, pCustom->rect.top + 14, m_kItem.m_strName, m_dwColor );
  
- 	// 남은 시간
+ 	// Remaining time
  	bool bGoTime = true;
  	time_t		t = (time_t)m_kItem.m_dwTime - time_null();
  	if(t < 0)	
  	{
- 		t = m_kItem.m_dwTime;	// 만료된것은 자동으로 빠지기 때문에 이경우 아직 설치가 안됀 경우다.( Prop 시간 설정 )
+ 		t = m_kItem.m_dwTime;	// Expired items are removed automatically, so this case means it is not installed yet. ( Prop time setting )
  		bGoTime = false;
  	}
  	CTimeSpan	ts( t );
@@ -1574,8 +1574,8 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 		strTime.Format( prj.GetText(TID_PK_LIMIT_MINUTE ), ts.GetMinutes() );
 
 	if( !bGoTime )
-		strTime = strTime + CString( " (NEW)" );		//설치가 한번도 안댄( 시간이 안간다 )
-	else strTime = strTime + CString( " (▶)" );		//설치가 한번이상 되어서 시간이 흐르는중 
+		strTime = strTime + CString( " (NEW)" );		//Never installed ( time does not elapse )
+	else strTime = strTime + CString( " (▶)" );		//Installed at least once, so time is elapsing 
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 200, pCustom->rect.top + 12, strTime, m_dwColor );
@@ -1603,7 +1603,7 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 
 
 
-//CWndGuildHouseBid( 길드하우스 입찰 )
+//CWndGuildHouseBid( Guild house bid )
 CWndGuildHouseBid::CWndGuildHouseBid( )
 : m_bMaster( FALSE ), 
 m_n64TenderPenya( 0 ),
@@ -1620,7 +1620,7 @@ CWndGuildHouseBid::~CWndGuildHouseBid( )
 
 BOOL CWndGuildHouseBid::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_BID, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1639,7 +1639,7 @@ void CWndGuildHouseBid::OnInitialUpdate()
 		return;
 	}
 
-	// 윈도를 중앙, 탑으로 옮기는 부분.
+	// Moves the window to center, top.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( (int)( rectRoot.right * 0.5f - rectWindow.Width() * 0.5f ), 0 );
@@ -1663,10 +1663,10 @@ void CWndGuildHouseBid::OnInitialUpdate()
 
 	ResetInputMoneyWindows( );
 
-	//마스터가 아닐경우(길드가 없을경우또한) 입찰버튼 비활성
+	//If not the master (or no guild), disable the bid button
     CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild )	
-		m_bMaster = pGuild->IsMaster( g_pPlayer->m_idPlayer );		//GetId()가 아님!!!!!!!!!!!!!!!!!!
+		m_bMaster = pGuild->IsMaster( g_pPlayer->m_idPlayer );		//GetId()is wrong!!!!!!!!!!!!!!!!!!
 
 	pWndListBox->AddString( prj.GetText( TID_MMI_GHOUSE_NOTBIDTURMNOTLIST ) );
 	g_DPlay.SendReqGuildHouseTenderMainWnd( WI_GUILDHOUSE_MIDDLE, pMoverTarget->GetIndex() );
@@ -1687,7 +1687,7 @@ void CWndGuildHouseBid::OnDraw( C2DRender* p2DRender )
 //		str.Format( "%d Sec...", dwDts / 1000 );
 //		p2DRender->TextOut( rect.left + 2, rect.bottom - 2, str, 0xffff0000 );
 
-		if( dwDts > 5000 ) // 서버로부터 결과응답 대기중이고 , 5초가 지났으면 
+		if( dwDts > 5000 ) // If waiting for the result response from the server and 5 seconds have passed 
 		{
 			m_dwWaitTime = 0;
 			m_bWaitResult = FALSE;
@@ -1705,11 +1705,11 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 {
 	switch( nID )
 	{
-	case WIDC_LISTBOX1:	//하우스리스트중 하나가 선택됐다.
+	case WIDC_LISTBOX1:	//One of the house list entries was selected.
 		RequestCurrHouseInfo( );		
 		break;
 
-	case WIDC_BUTTON1: // 입찰하기
+	case WIDC_BUTTON1: // Place bid
 		{
 			CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 			CWndEdit* pEdit2 = (CWndEdit*) GetDlgItem( WIDC_EDIT2 );
@@ -1748,7 +1748,7 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 			__int64 totalPenya = ( penrin * 100000000 ) + penya;
 
-			//폐냐로만 21억을 초과할수없다. 단 펜린으로 초과가능 
+			//Cannot exceed 2.1 billion in Penya alone. But can exceed with Penrin 
 			if( penya > 0x7d2b7500 )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_GHOUSE_MONEYEXCESS ) );
@@ -1776,13 +1776,13 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 									
 			g_DPlay.SendReqGuildHouseTenderJoin( kData._id, (int)penrin, (int)penya );
 
-			// 중복 클릭 금지 .. 응답을 받아서 풀어주자.
+			// No duplicate clicks .. release once the response is received.
 			SetEnableWindow_Apply( FALSE, TRUE );
 		}
 
 		break;
 		
-	case WIDC_BUTTON2:	// 닫기
+	case WIDC_BUTTON2:	// Close
 		Destroy();
 		break;
 	}
@@ -1817,7 +1817,7 @@ void CWndGuildHouseBid::ResetInputMoneyWindows( )
 
 void CWndGuildHouseBid::RequestCurrHouseInfo( )
 {
-	//현재 선택되어진 하우스에대해서 세부항목 요청
+	//Request details for the currently selected house
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	int nCurSel = pWndListBox->GetCurSel( );
 	if( nCurSel < 0 || nCurSel >= (int)_cBidDatas.size() )
@@ -1888,7 +1888,7 @@ void CWndGuildHouseBid::UpdateData_HouseInfo( DWORD houseID, const int nMinPenya
 
 void CWndGuildHouseBid::RefreshWnd_HouseList( )
 {
-	//하우스 리스트 업뎃, 세부정보창은 초기화
+	//Update house list, reset the detail window
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndList->ResetContent( );
 
@@ -1917,7 +1917,7 @@ void CWndGuildHouseBid::RefreshWnd_HouseList( )
 
 	pWndPenya->SetTitle( "0" );
 
-	//입력창 초기화
+	//Reset input field
 	CWndEdit* pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
 	if( !pWndEdit )
 		return;
@@ -1927,7 +1927,7 @@ void CWndGuildHouseBid::RefreshWnd_HouseList( )
 
 void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 {
-	//해당 하우스의 세부정보 업뎃
+	//Update details of that house
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	if( !pWndList )
 		return;
@@ -1941,14 +1941,14 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 
 	GHBidData& kData = _cBidDatas[ nSelected ];
 
-	//길드목록창 갱신
+	//Refresh guild list window
 	pWndGuildList->ResetContent( );
 	CString str;
 	char buffer[ 64 ] = {0,};
 
 	if( kData._cGuildList.empty() )
 	{
-		//현재 입찰길드 없음
+		//No current bidding guild
 		pWndGuildList->AddString( prj.GetText( TID_MMI_GHOUSE_NOTFOUNDBIDGUILD ) );
 	}
 	else
@@ -1970,19 +1970,19 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 			{
 				szGuildName = pGuild->m_szGuild;
 
-				//입찰금 표시 ( 내길드고 입찰금 > 0 )
+				//Show bid amount ( my guild and bid > 0 )
 				if( g_pPlayer->GetGuild( ) == pGuild && 0 < m_n64TenderPenya )		
-					FLInt64ToString( m_n64TenderPenya, buffer, _countof( buffer ), 10 );		//arg3 : 기수
+					FLInt64ToString( m_n64TenderPenya, buffer, _countof( buffer ), 10 );		//arg3 : round number
 				else FLStrcpy( buffer, _countof( buffer ), "?" );
 			}
 
-			//gmpbigsun( 20101215 ) : "페냐" 긁어옴
+			//gmpbigsun( 20101215 ) : "Penya" fetched
 			str.Format( "%d. %s   %s %s", seq, szGuildName, buffer, prj.GetText( TID_GAME_SELLING_COST_0 ) );
 			pWndGuildList->AddString( (LPCTSTR)str );
 		}
 	}
 
-	//최소폐냐 갱신
+	//Update minimum Penya
 	CWndStatic* pWndPenya = (CWndStatic*)GetDlgItem(WIDC_STATIC7);
 	if( !pWndPenya )
 		return;
@@ -1992,13 +1992,13 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 //	MakeMoneyStyle( str );
 	pWndPenya->SetTitle( str );
 
-	//입력창 초기화
+	//Reset input field
 	ResetInputMoneyWindows();
 }
 
 void CWndGuildHouseBid::MakeMoneyStyle( OUT CString& str )
 {
-	//천단위마다 ','추가해서 뱉어줌( 100000000 -> 100,000,000 )
+	//Adds ',' every thousand and outputs( 100000000 -> 100,000,000 )
 	CString rst;
 	int len = str.GetLength( );
 	if( len < 4 )
@@ -2006,7 +2006,7 @@ void CWndGuildHouseBid::MakeMoneyStyle( OUT CString& str )
 
 	for( int i = 0; i < len; ++i )
 	{
-		if( i > 0 && i != (len-1) && i % 3 == 0 )		// i가 3의 배수이면
+		if( i > 0 && i != (len-1) && i % 3 == 0 )		// If i is a multiple of 3
 			rst.Insert( rst.GetLength(), ',' );
 	
 		rst.Insert( rst.GetLength(), str.GetAt( i ) );
@@ -2016,7 +2016,7 @@ void CWndGuildHouseBid::MakeMoneyStyle( OUT CString& str )
 }
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CWndGuildHouseNotice::CWndGuildHouseNotice( )
 :	m_pEditComment( NULL )
@@ -2026,7 +2026,7 @@ CWndGuildHouseNotice::CWndGuildHouseNotice( )
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CWndGuildHouseNotice::~CWndGuildHouseNotice( )
 {
@@ -2035,8 +2035,8 @@ CWndGuildHouseNotice::~CWndGuildHouseNotice( )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
-// param	: 부모 윈도우, 윈도우 아이디
+// Initialization before update
+// param	: parent window, window ID
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndGuildHouseNotice::Initialize( CWndBase* pWndParent, DWORD ) 
@@ -2046,7 +2046,7 @@ BOOL CWndGuildHouseNotice::Initialize( CWndBase* pWndParent, DWORD )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialization before update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -2065,8 +2065,8 @@ void CWndGuildHouseNotice::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndGuildHouseNotice::OnDraw( C2DRender* p2DRender )
@@ -2075,8 +2075,8 @@ void CWndGuildHouseNotice::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 자식에게 알림
-// param	: 렌더러
+// Notify children
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -2085,7 +2085,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	{
 		switch( nID )
 		{
-		case WIDC_BUTTON1:	//코멘트 작성
+		case WIDC_BUTTON1:	//Write comment
 			{
 				CWndStatic* pWndComment = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
 				FLERROR_ASSERT_LOG_DO( pWndComment, break, _T("[윈도우 중형 길드 하우스 공지] 알림 윈도우 포인터가 유효하지 않습니다.") );
@@ -2101,7 +2101,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			}
 			break;
 
-		case APP_GUILDHOUSE_NOTICE_EDIT: // 코멘트 에디트 윈도로부터 작성이 완료됨
+		case APP_GUILDHOUSE_NOTICE_EDIT: // Writing completed from the comment edit window
 			{
 				FLStrcpy( m_kData.szGuildHouseComment, _countof( m_kData.szGuildHouseComment ), m_pEditComment->GetEditString() );
 				g_DPlay.SendChangeGuildHouseComment( &m_kData );
@@ -2118,7 +2118,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	{
 		switch( nID )
 		{
-		case WIDC_BUTTON1:	//코멘트 작성
+		case WIDC_BUTTON1:	//Write comment
 			{
 				CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 				FLERROR_ASSERT_LOG_DO( pWndText, break, _T("[윈도우 중형 길드 하우스 공지] 알림 텍스트 윈도우 포인터가 유효하지 않습니다.") );
@@ -2134,7 +2134,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			}
 			break;
 
-		case APP_GUILDHOUSE_NOTICE_EDIT: // 코멘트 에디트 윈도로부터 작성이 완료됨
+		case APP_GUILDHOUSE_NOTICE_EDIT: // Writing completed from the comment edit window
 			{
 				FLStrcpy( m_kData.szGuildHouseComment, _countof( m_kData.szGuildHouseComment ), m_pEditComment->GetEditString() );
 				g_DPlay.SendChangeGuildHouseComment( &m_kData );
@@ -2152,8 +2152,8 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 
 //---------------------------------------------------------------------------------------------
-// 데이터 설정
-// param	: 렌더러
+// Set data
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData ) 
@@ -2182,7 +2182,7 @@ void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData )
 		if( kData.dwGuildId == NULL_ID )
 		{
 			pWndGuildName->m_dwColor = 0xFFFF1111;
-			pWndGuildName->SetTitle( prj.GetText( TID_MMI_GUILD_NOTGUILD ) ); // "주인없음"
+			pWndGuildName->SetTitle( prj.GetText( TID_MMI_GUILD_NOTGUILD ) ); // "No owner"
 
 			pWndButton1->EnableWindow( FALSE );
 		}
@@ -2221,7 +2221,7 @@ CWndGHNoticeEdit::~CWndGHNoticeEdit( )
 
 BOOL CWndGHNoticeEdit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDHOUSE_NOTICE_EDIT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -2229,7 +2229,7 @@ void CWndGHNoticeEdit::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	//중앙
+	//Center
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -2246,7 +2246,7 @@ BOOL CWndGHNoticeEdit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	switch( nID )
 	{
 	case WIDC_BUTTON1:	//OK
-		//코멘트작성이 완료되면 부모에게 알리고 끝
+		//When comment writing is completed, notify the parent and finish
 		m_pParentWnd->OnChildNotify( MB_OK, this->GetWndId(), NULL );
 		break;
 	case WIDC_BUTTON2:	//Cancel

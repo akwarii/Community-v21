@@ -1,7 +1,7 @@
 #ifndef __SHOP_H
 #define __SHOP_H
 
-#define MAX_CART_SLOT 12			//카트 슬롯 최대 갯수 
+#define MAX_CART_SLOT 12			//Max number of cart slots
 class CWndItemCtrlVendor : public CWndItemCtrl
 {
 public:
@@ -37,7 +37,7 @@ public:
 	CWndStatic*		m_pStatic;
 	CWndStatic*		m_pStaticGold;
 
-	int				m_nBuyType;		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+	int				m_nBuyType;		//sun: 11, Using shops with chips (guild war related)
 };
 
 class CWndWarning : public CWndNeuz 
@@ -161,7 +161,7 @@ public:
 	void SetVecCart(std::vector<PT_T_SHOPCART> vecCart){m_vecCart = vecCart;/*.push_back(ptCart);*/}
 	std::vector<PT_T_SHOPCART> GetVecCart(){return m_vecCart;}
 
-	//FLWndCart에 필요한 함수들 ------------------------------------
+	//Functions needed for FLWndCart ------------------------------------
 	void			SetCost(ULONGLONG ulCost){m_ulTempCost = ulCost;}
 	ULONGLONG		GetCost(){return m_ulTempCost;}
 	void			SetCartCnt(int nCartCnt){m_nCartCnt = nCartCnt;}
@@ -250,7 +250,7 @@ private:
 }; 
 
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 class CWndBeautyShopConfirm;
 class CWndUseCouponConfirm;
 
@@ -267,7 +267,7 @@ public:
 	FLOAT			 m_fColor[3];
 	int              m_nHairCost;
 
-	int				 m_nHairColorCost;		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+	int				 m_nHairColorCost;		// sun: 8th hair shop related changes and added plastic surgery feature.
 
 	int              m_nHairColorCostR;
 	int              m_nHairColorCostG;
@@ -276,7 +276,7 @@ public:
 	CPoint			 m_ColorScrollBar[3];
 	CPoint			 m_OriginalColorScrollBar[3];
 	
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	CModelObject*	 m_pApplyModel;
 	CWndEdit*		 m_pRGBEdit[3];
 	int				 m_ChoiceBar;
@@ -309,7 +309,7 @@ public:
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 	virtual	void OnDestroy( void );
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 	void SetRGBToEdit(float color, int editnum);
 	void SetRGBToBar(int editnum);
 	void DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView);
@@ -318,7 +318,7 @@ public:
 	void UseHairCoupon(BOOL isUse);
 }; 
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 class CWndUseCouponConfirm : public CWndNeuz 
 {	
 public:

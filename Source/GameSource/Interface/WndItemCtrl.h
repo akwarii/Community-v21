@@ -127,7 +127,7 @@ public:
 	FLItemElem* GetItemFromArr( DWORD dwIndex );
 	void	SetScrollBarVisible( BOOL bVisible = FALSE ) { m_wndScrollBar.SetVisible( bVisible ); };
 
-	void	SetDieFlag2(BOOL flag);		//gmpbigsun: SetDieFlag 함수 대체됨, Item lock과 관련이 있는. 
+	void	SetDieFlag2(BOOL flag);		//gmpbigsun: The SetDieFlag function was replaced; related to Item lock.
 
 	bool	OnLButtonDownEventProcess_UnSeal( int nParent );
 
@@ -156,7 +156,7 @@ protected:
 	DWORD			m_dwFrame;
 	CDWordArray		m_dwSelectAry;
 	BOOL			m_bDrag;
-	BOOL			m_bVisibleCount;		// 갯수를 표시FLAG
+	BOOL			m_bVisibleCount;		// Flag to display the count
 	FLItemElem*		m_pFocusItem;
 	int				m_nCurSelect;
 	int				m_nFontHeight;
@@ -176,7 +176,7 @@ protected:
 	int		HitTest( CPoint point );
 	
 public:
-	void	UpdateTooltip( void );		//sun: 9차 전승관련 Clienet
+	void	UpdateTooltip( void );		//sun: 9th Succession system related Clienet
 
 	////{{AFX_MSG(CListCtrl)
 	//afx_msg void OnNcDestroy();
@@ -184,7 +184,7 @@ public:
 	//DECLARE_MESSAGE_MAP()
 
 public:
-	BOOL m_useDieFlag;		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	BOOL m_useDieFlag;		//sun: 8th Angel summon Neuz, World, Trans
 
 private:
 	CTexture*	   m_pTexItemCheck;

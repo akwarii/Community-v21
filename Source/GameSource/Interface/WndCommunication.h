@@ -4,7 +4,7 @@
 class CWndCommand;
 class CWndChatFilter;
 //////////////////////////////////////////////////////////////////////////////////////
-// 채팅 윈도 
+// Chat window 
 //
 class CWndEditChat : public CWndEdit
 {
@@ -35,7 +35,7 @@ public:
 	virtual BOOL IsPickupSpace(CPoint point); 
 };
 
-//sun: 시스템 메세지 윈도우화... Neuz
+//sun: System message windowing... Neuz
 class CWndChatLog : public CWndNeuz
 {
 	CWndMenu	 m_wndMenuPlace;
@@ -90,22 +90,22 @@ struct HLITEM_DATA
 	WORD _wLine;		//line
 	WORD _wSeq;			//sequence of line 
     
-	// 서버로부터 아이템정보 요청후 생성할 tool-tip용 아이템, 이 포인터가 NULL일 경우만 요청한다.
+	// Item for tool-tip created after requesting item info from the server; request only when this pointer is NULL.
 	FLItemElem* pItem;	
 };
 
 typedef std::map< DWORD, HLITEM_DATA >			HyperLinkItemContainer;		//key = _wLine | _wSeq
 typedef HyperLinkItemContainer::iterator	HyperLinkItemIter;
 
-// 링크아이템 순서도
-// 1. 쉬프트 + 클릭으로 아이템을 선택한다
-// 2. 임시 HLITEM_DATA 에 Data를 채운다.
-// 3. 엔터를 눌렀다면 해당 문자열의 아이템링크부분을 원본으로 교체해서 전송한다.
+// Link item flowchart
+// 1. Select an item with Shift + click
+// 2. Fill the temporary HLITEM_DATA with Data.
+// 3. If Enter is pressed, replace the item link part of that string with the original and send it.
 
-// 4. 전송받은 채팅 문자열에서 아이템링크가 있는지 체크하고 있다면 적절한 문자열로 교체한후 HLITEM_DATA를 만든다
-// 5. 이때 Key는 해당 문자열의 라인번호 | 순서 로 설정한다.
-// 6. 유저가 해당 아이템을 클릭할경우 HLITEM_DATA container에서 찾은후 서버로 아이템데이터를 요청한다.
-// 7. 받은 아이템 데이터 tooltip을 만들어 뿌려준다.
+// 4. Check whether the received chat string contains an item link; if so, replace it with an appropriate string and then create HLITEM_DATA
+// 5. At this point the Key is set to the line number | order of that string.
+// 6. When the user clicks the item, look it up in the HLITEM_DATA container and then request the item data from the server.
+// 7. Create and show a tooltip from the received item data.
 
 #endif //__HYPERLINK_ITEM16
 
@@ -128,12 +128,12 @@ class CWndChat : public CWndNeuz
 
 public:
 #ifdef __HYPERLINK_ITEM16
-	HLITEM_DATA				m_kTempHLData_Send;		//보내기위한 임시 저장소
-	HLITEM_DATA				m_kTempHLData_Receive;	//컨테이너에 넣기위해 보관하는 임시 저장소
-	HyperLinkItemContainer	m_cHyperLinkItems;		//받은 아이템에 대해서... 
+	HLITEM_DATA				m_kTempHLData_Send;		//Temporary storage for sending
+	HLITEM_DATA				m_kTempHLData_Receive;	//Temporary storage kept for putting into the container
+	HyperLinkItemContainer	m_cHyperLinkItems;		//About received items... 
 
 	int GetLineCount( );
-	BOOL UpdateLineForHLItems( const int nBegin, const int nCount );	// 라인이 어떠한 이유로 삭제되면 데이터를 재구축한다.
+	BOOL UpdateLineForHLItems( const int nBegin, const int nCount );	// If a line is deleted for any reason, rebuild the data.
 #endif //__HYPERLINK_ITEM16
 
 	BOOL m_bChatLock;
@@ -171,7 +171,7 @@ public:
 	FLOAT m_fHyperlinkMarkPositionX;
 	FLOAT m_fHyperlinkMarkPositionY;
 
-	//마우스 포인트가 링크아이템문자 위라면 해당 라인을 저장한다. 왼쪽버튼을 눌렀을시 이변수를 추가검시 없이 바로 이용
+	//If the mouse point is over a link item string, save that line. When the left button is pressed, use this variable directly without additional checking
 	int m_nSelectedLineForHLITEM;		
 #endif // __IMPROVE_MAP_SYSTEM
 

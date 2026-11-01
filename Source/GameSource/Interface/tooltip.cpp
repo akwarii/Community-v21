@@ -6,7 +6,7 @@ extern CDialogMsg g_DialogMsg;
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CToolTip::CToolTip()
 :	m_dwToolTipId( -1 )	
@@ -46,7 +46,7 @@ CToolTip::CToolTip()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CToolTip::~CToolTip()
 {
@@ -55,7 +55,7 @@ CToolTip::~CToolTip()
 
 
 //---------------------------------------------------------------------------------------------
-// Delete ( 삭제하기 )
+// Delete
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -76,7 +76,7 @@ void CToolTip::Delete()
 
 
 //---------------------------------------------------------------------------------------------
-// Initialize Texture ( 텍스쳐 초기화 )
+// Initialize Texture
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -94,7 +94,7 @@ void CToolTip::InitTexture()
 		for( int j = 0 ; j < 9 ; ++ j )
 		{
 			szTextName = szTextNamebuf;
-			FLSPrintf( szBuf, _countof( szBuf ), "%02d", ( i * 9 ) + j );	// 툴팁 텍스쳐 9조각으로되어있음
+			FLSPrintf( szBuf, _countof( szBuf ), "%02d", ( i * 9 ) + j );	// The tooltip texture consists of 9 pieces
 			szTextName += szBuf;
 			szTextName += ".tga";
 			m_apTextureToolTip[nloadTexture].LoadTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), szTextName ), WNDCOLOR_DEFAULT_KEY, TRUE );
@@ -102,7 +102,7 @@ void CToolTip::InitTexture()
 		}
 	}
 
-	//sun: 12, 무기 피어싱
+	//sun: 12, Weapon piercing
 	//Ultimate Icon & Bg Load
 	CString strPath( _T("") );
 	
@@ -126,10 +126,10 @@ void CToolTip::InitTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// Cancel ToolTip ( 툴팁 취소 )
+// Cancel ToolTip
 // param	: void
 // return	: void 
-// Desc		: 현재 열려진 툴팁을 취소( 사라지게 ) 한다.
+// Desc		: Cancels (makes disappear) the currently open tooltip.
 //---------------------------------------------------------------------------------------------
 void CToolTip::CancelToolTip()
 {
@@ -143,7 +143,7 @@ void CToolTip::CancelToolTip()
 
 
 //---------------------------------------------------------------------------------------------
-// Reset Map Monster Info ( 맵 몬스터 정보를 초기화 한다. )
+// Reset Map Monster Info
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -165,10 +165,10 @@ void CToolTip::ResetMapMonsterInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// Put ToolTip ( 툴팁을 입력한다. )
+// Put ToolTip
 // param	: ...
 // return	: void 
-// Desc		: 0.5초가 지나면 알아서 출력한다.
+// Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, CString& string, CRect rect, CPoint pt, int nToolTipPos )
 {
@@ -180,10 +180,10 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, CString& string, CRect rect, CPoin
 
 
 //---------------------------------------------------------------------------------------------
-// Put ToolTip ( 툴팁을 입력한다. )
+// Put ToolTip
 // param	: ...
 // return	: void 
-// Desc		: 0.5초가 지나면 알아서 출력한다.
+// Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CPoint pt, int nToolTipPos )
 {
@@ -232,10 +232,10 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CP
 
 
 //---------------------------------------------------------------------------------------------
-// Put ToolTip ( 툴팁을 입력한다. )
+// Put ToolTip
 // param	: ...
 // return	: void 
-// Desc		: 0.5초가 지나면 알아서 출력한다.
+// Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, CEditString& string, CRect rect, CPoint pt, int nToolTipPos )
 {
@@ -277,10 +277,10 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, CEditString& string, CRect rect, C
 
 
 //---------------------------------------------------------------------------------------------
-// Put ToolTip Ex ( 툴팁을 입력한다.( 확장 ) )
+// Put ToolTip Ex ( Put a tooltip (extended) )
 // param	: ...
 // return	: void 
-// Desc		: 0.5초가 지나면 알아서 출력한다.
+// Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTipEx( DWORD dwToolTipId, CEditString& string, CRect rect, CPoint pt, int nToolTipPos, int nSubToolTipFlag )
 {
@@ -339,7 +339,7 @@ void CToolTip::PutToolTipEx( DWORD dwToolTipId, CEditString& string, CRect rect,
 
 
 //---------------------------------------------------------------------------------------------
-// Process ( 처리 )
+// Process
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -363,7 +363,7 @@ void CToolTip::Process(CPoint pt,C2DRender* p2DRender)
 		else
 			m_bToolTip = FALSE;
 
-		if(0) // ??? 뭐지?
+		if(0) // ??? What is this?
 		{
 			m_bReadyToopTip = FALSE;
 		}
@@ -384,8 +384,8 @@ void CToolTip::Process(CPoint pt,C2DRender* p2DRender)
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁의 시작 위치 얻기
-// param	: 렌더러
+// Get the tooltip start position
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 CPoint CToolTip::GetStartPoint()
@@ -442,7 +442,7 @@ CPoint CToolTip::GetStartPoint()
 
 CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 {
-	// 보석 슬롯이 있을 경우 강제로 크기를 늘린다.
+	// If there is a gem slot, force the size to grow.
 	static const int TOOL_TIP_WIDTH_FOR_SLOTS = 194; 
 
 	if( m_nSlot > 0 && m_rectRender.right < TOOL_TIP_WIDTH_FOR_SLOTS )
@@ -453,7 +453,7 @@ CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 	if( NULL == p2DRender )
 		return rtToolTip;
 
-	// 사각형이 만들어졌지만, 화면 가장자리를 벗어날 수 있다. 벗어나면 벗어날 수 없도록 수정 
+	// The rectangle has been made, but it may go off the screen edge. If so, adjust it so it cannot go off.
 	switch( m_nSubToolTipFlag )
 	{
 	case CWndMgr::TOOL_TIP_SWITCH_MAIN:
@@ -529,8 +529,8 @@ CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 
 
 //---------------------------------------------------------------------------------------------
-// Paint ( 툴팁 그리기 )
-// param	: 렌더러
+// Paint ( draw the tooltip )
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CToolTip::Paint(C2DRender* p2DRender)
@@ -547,7 +547,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 		int nPlusColumn = 8;
 		int nSetting = g_Option.m_nToolTipTexture * 9;
 #ifdef BARUNA_ULTIMATE_UPDATE
-		if ( m_nAdded == 3 )	nSetting = 9;	// 바루나일떄 다른 툴팁 텍스쳐로
+		if ( m_nAdded == 3 )	nSetting = 9;	// Use a different tooltip texture for Varuna
 #endif	// BARUNA_ULTIMATE_UPDATE
 		float fNa = float( rect.bottom - rect.top + nPlusLow * 2 ) / 16.0f;
 		int nlowDraw = (int)fNa;
@@ -570,7 +570,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 		{
 			for( int j = 0 ; j < nColumnDraw ; ++j )
 			{
-				// 테두리 처리
+				// Border handling
 				if( i == 0 || j == 0 )
 				{
 					if( j == 0 && i != 0 )
@@ -603,10 +603,10 @@ void CToolTip::Paint(C2DRender* p2DRender)
 					continue;
 				}
 					
-				// 가운데 처리
+				// Center handling
 				if( i == nlowDraw - 1 || j == nColumnDraw - 1 )
 				{
-					// 끝에 맞지 않은 구조 처리 
+					// Handle the structure that does not fit at the end
 					if( i == nlowDraw - 1 && j == nColumnDraw - 1 )
 					{
 						m_apTextureToolTip[ nSetting + 4 ].Render( p2DRender, CPoint( PlusRect.left + ( j * 16 ), PlusRect.top + ( i * 16 ) ),
@@ -640,7 +640,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 		p2DRender->TextOut_EditString( rect.TopLeft().x + 3, rect.TopLeft().y + 3, m_strToolTip, 0, 0, 2 );//, D3DCOLOR_ARGB( m_nAlpha * 255 / 255, 0, 0, 0 ) );
 
 #ifndef __IMPROVE_MAP_SYSTEM
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 		if(m_nMonInfoCnt > 0)
 		{
 			int nMonElementYPos = 0;
@@ -732,10 +732,10 @@ void CToolTip::Paint(C2DRender* p2DRender)
 		}
 #endif // __IMPROVE_MAP_SYSTEM
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 		if(m_nAdded == 1)
 		{
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 			CTexture* pTexture;
 			
 			if(m_pUltimateTexture != NULL)
@@ -849,11 +849,11 @@ void CToolTip::Paint(C2DRender* p2DRender)
 	}
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession-related Client
 void CToolTip::SetUltimateToolTip(FLItemBase* pItemBase)
 {
 	m_nAdded = 1;
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 	m_nSlot = ((FLItemElem*)pItemBase)->GetUltimatePiercingSize();
 	for(int i=0; i<m_nSlot; i++)
 		m_nAddedJewel[i] = ((FLItemElem*)pItemBase)->GetUltimatePiercingItemID(i);
@@ -874,7 +874,7 @@ void CToolTip::SetUltimateToolTip(FLItemBase* pItemBase)
 }
 
 #ifndef __IMPROVE_MAP_SYSTEM
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 void CToolTip::SetWorldMapMonsterInfo(int nMonCnt, DWORD* pDwMonId)
 {
 	m_nMonInfoCnt = nMonCnt;

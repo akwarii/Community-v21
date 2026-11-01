@@ -5,9 +5,9 @@
 extern	CParty g_Party;
 
 /****************************************************
-  WndId : APP_CHANGETROUP - 극단 변경
-  CtrlId : WIDC_STATIC1 - 순회극단으로 변경하시겠습니까?
-  CtrlId : WIDC_STATIC2 - 극단명 : 
+  WndId : APP_CHANGETROUP - Change party
+  CtrlId : WIDC_STATIC1 - Change to an Advanced Party?
+  CtrlId : WIDC_STATIC2 - Party name : 
   CtrlId : WIDC_EDIT1 - 
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
@@ -25,7 +25,7 @@ void CWndPartyChangeName::OnDraw( C2DRender* p2DRender )
 void CWndPartyChangeName::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	if( 0 == strlen( g_pPlayer->m_szPartyName ) )
 	{
@@ -36,12 +36,12 @@ void CWndPartyChangeName::OnInitialUpdate()
 		FLStrcpy( m_sParty, _countof( m_sParty ), g_pPlayer->m_szPartyName );
 	}
 
-	//sprintf( m_sParty, "순회극단" );
+	//sprintf( m_sParty, "Advanced Party" );
 	
 	CWndEdit *pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pEdit->SetString( m_sParty );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -49,10 +49,10 @@ void CWndPartyChangeName::OnInitialUpdate()
 	MoveParentCenter();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndPartyChangeName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTYCHANGENAME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndPartyChangeName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -92,7 +92,7 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) ) 
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-//				g_WndMng.OpenMessageBox( _T( "명칭에 첫글자를 숫자로 사용할 수 없습니다." ) );
+//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a number." ) );
 				return TRUE;
 			}
 			else
@@ -101,7 +101,7 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				for( int i = 0; i < PartyName.GetLength(); i++ )
 				{
 					c = PartyName[ i ];
-					// 숫자나 알파벳이 아닐 경우는 의심하자.
+					// Be suspicious if it is not a digit or alphabet.
 					if( IsDBCSLeadByte( c ) == TRUE ) 
 					{
 						CHAR c2 = PartyName[ ++i ];
@@ -111,7 +111,7 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 							if( IsHangul( word ) == FALSE ) 
 							{
 								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0014) ) );
-//								g_WndMng.OpenMessageBox( _T( "명칭에 한자나 특수 문자를 사용할 수 없습니다." ) );
+//								g_WndMng.OpenMessageBox( _T( "The name cannot contain Chinese characters or special characters." ) );
 								return TRUE;
 							}
 						}
@@ -121,9 +121,9 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 					{
 						if( !IsCyrillic( c ) && ( isalnum( c ) == FALSE || iscntrl( c ) )  )
 						{
-							// 특수 문자도 아니다 (즉 콘트롤 또는 !@#$%^&**()... 문자임)
+							// It is not a special character either (i.e. a control character or one of !@#$%^&**()... )
 							g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0013) ) );
-//							g_WndMng.OpenMessageBox( _T( "명칭에 콘트롤이나 스페이스, 특수 문자를 사용할 수 없습니다." ) );
+//							g_WndMng.OpenMessageBox( _T( "The name cannot contain control characters, spaces, or special characters." ) );
 							return TRUE;
 						}
 					}
@@ -151,7 +151,7 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		}
 		else
 		{
-			// "명칭에 3글자 이상, 16글자 이하로 입력 입력하십시오."
+			// "Enter a name of at least 3 and at most 16 characters."
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_RULE_0) ) );	//sun: 10, __RULE_0615
 			return TRUE;
 		}
@@ -159,11 +159,11 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	else if( nID == WIDC_CANCEL )
 	{
 		Destroy();
-//		g_WndMng.OpenMessageBox( _T( "순회극단 명칭을 정해야 합니다." ) );
+//		g_WndMng.OpenMessageBox( _T( "You must set an Advanced Party name." ) );
 	}
 /*	else if( nID == WTBID_CLOSE )
 	{
-		g_WndMng.OpenMessageBox( _T( "순회극단 명칭을 정해야 합니다." ) );
+		g_WndMng.OpenMessageBox( _T( "You must set an Advanced Party name." ) );
 //		SAFE_DELETE( g_WndMng.m_pWndPartyChangeName );
 //		g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
 //		g_WndMng.m_pWndPartyChangeName->Initialize( );	
@@ -190,19 +190,19 @@ void CWndPartyChangeTroup::OnDraw( C2DRender* p2DRender )
 void CWndPartyChangeTroup::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndPartyChangeTroup::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGETROUP, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -238,10 +238,10 @@ BOOL CWndPartyChangeTroup::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 } 
 
 //------------------------------------------------------------------------------------------------
-// 극단 탈퇴시 다시 확인 창
+// Confirmation window when leaving the party
 //------------------------------------------------------------------------------------------------
 /****************************************************
-WndId : APP_PARTYLEAVE_CONFIRM - 파티탈퇴확인
+WndId : APP_PARTYLEAVE_CONFIRM - Confirm party leave
 CtrlId : WIDC_EDIT1 - 
 CtrlId : WIDC_YES - Yes
 CtrlId : WIDC_NO - Button
@@ -260,12 +260,12 @@ void CWndPartyLeaveConfirm::SetLeaveId( u_long uidPlayer )
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	if( g_pPlayer->m_idPlayer == uLeaveId )
 	{
-		// 내 자신이 탈퇴
+		// I leave myself
 		pWndEdit->SetString( prj.GetText( TID_DIAG_0084 ) );
 	}
 	else
 	{
-		// 단장이 선택하여 탈퇴
+		// Leave selected by the leader
 		pWndEdit->SetString( prj.GetText( TID_DIAG_0085 ) );
 	}
 	pWndEdit->EnableWindow( FALSE );
@@ -276,23 +276,23 @@ void CWndPartyLeaveConfirm::OnDraw( C2DRender* p2DRender )
 void CWndPartyLeaveConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndPartyLeaveConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTYLEAVE_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-직접 윈도를 열때 사용 
+Used when opening the window directly 
 BOOL CWndPartyLeaveConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -317,7 +317,7 @@ void CWndPartyLeaveConfirm::OnLButtonDown( UINT nFlags, CPoint point )
 } 
 BOOL CWndPartyLeaveConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	if( nID == WIDC_NO || nID == WTBID_CLOSE ) // 취소 
+	if( nID == WIDC_NO || nID == WTBID_CLOSE ) // Cancel
 	{
 		Destroy( );
 	}

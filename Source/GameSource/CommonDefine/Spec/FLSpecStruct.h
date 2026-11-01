@@ -7,201 +7,201 @@
 
 typedef struct _T_ITEM_SPEC
 {
-	int		nVer;							// 버전
-	DWORD	dwID;							// 변수명	
-	TCHAR	szName[ ITEM_NAME_BUFFER_LEN ];	// 한글명칭 
-	DWORD	dwNum;							// 기본생성개수	
-	DWORD	dwPackMax;						// 최대곂침개수	
+	int		nVer;							// Version
+	DWORD	dwID;							// Variable name	
+	TCHAR	szName[ ITEM_NAME_BUFFER_LEN ];	// Korean name
+	DWORD	dwNum;							// Default creation count	
+	DWORD	dwPackMax;						// Maximum stack count	
 	
-	DWORD	dwItemKind1;					// 1차아이템종류, Skill: 직업 스킬 종류?(방랑자, 1,2,3차 직업스킬)
-	DWORD	dwItemKind2;					// 2차아이템종류	
-	DWORD	dwItemKind3;					// 3차아이템종류	
-	DWORD	dwItemJob;						// 아이템직업소속 
-	BOOL	bPermanence;					// 소비불가	
+	DWORD	dwItemKind1;					// 1st item kind, Skill: job skill kind? (Vagrant, 1st/2nd/3rd job skills)
+	DWORD	dwItemKind2;					// 2nd item kind	
+	DWORD	dwItemKind3;					// 3rd item kind	
+	DWORD	dwItemJob;						// Item job affiliation
+	BOOL	bPermanence;					// Not consumable	
 	
-	DWORD	dwUseable;						// 사용시점	
-	DWORD	dwItemSex;						// 사용성별	
-	DWORD	dwCost;							// 가격	 
-	DWORD	dwEndurance;					// 내구력	
-	int		nLog;							// 로그
+	DWORD	dwUseable;						// Time of use	
+	DWORD	dwItemSex;						// Gender for use	
+	DWORD	dwCost;							// Price	
+	DWORD	dwEndurance;					// Durability	
+	int		nLog;							// Log
 	
-	int		nAbrasion;						// 마모율
-	int		nMaxRepair;						// 수리횟수
-	DWORD	dwHanded;						// 잡는형식	
-	DWORD	dwFlag;							// 다목적 플래그	
-	DWORD	dwParts;						// 장착위치	
+	int		nAbrasion;						// Wear rate
+	int		nMaxRepair;						// Repair count
+	DWORD	dwHanded;						// Grip type	
+	DWORD	dwFlag;							// Multipurpose flag	
+	DWORD	dwParts;						// Equip position	
 	
-	DWORD	dwPartsub;						// 장착위치	
-	BOOL	bPartsFile;						// 파츠파일 사용여부 
-	DWORD	dwExclusive;					// 제거될위치	
+	DWORD	dwPartsub;						// Equip position	
+	BOOL	bPartsFile;						// Whether to use parts file
+	DWORD	dwExclusive;					// Position to be removed	
 	DWORD	dwBasePartsIgnore;
-	DWORD	dwItemLV;						// 아이템레벨	
+	DWORD	dwItemLV;						// Item level	
 	
-	DWORD	dwItemRare;						// 희귀성	
+	DWORD	dwItemRare;						// Rarity	
 	DWORD   dwShopAble;
-	int		nShellQuantity;					// 최대장전개수	- IK가 채집도구일때는 최대 채집량이 된다.(삭제 예정)
-	DWORD	dwActiveSkillLv;				// 발동 마법 레벨
-	DWORD   dwFuelRe;						// 팩당연료충전량
+	int		nShellQuantity;					// Maximum loaded count	- When IK is a gathering tool, it becomes the maximum gather amount. (to be deleted)
+	DWORD	dwActiveSkillLv;				// Triggered magic level
+	DWORD   dwFuelRe;						// Fuel charge per pack
 	
-	DWORD	dwAFuelReMax;					// 가속연료충전량
-	DWORD	dwSpellType;					// 마법속성	
-	DWORD	dwLinkKindBullet;				// 필요 소모장비 아이템	
-	DWORD	dwLinkKind;						// 필요 아이템종류
-	DWORD	dwAbilityMin;					// 최소능력치 - 공격력, 방어력, 성능 기타등등 
+	DWORD	dwAFuelReMax;					// Accelerator fuel charge
+	DWORD	dwSpellType;					// Magic attribute	
+	DWORD	dwLinkKindBullet;				// Required consumable equipment item	
+	DWORD	dwLinkKind;						// Required item kind
+	DWORD	dwAbilityMin;					// Minimum stats - attack power, defense, performance, etc.
 	
-	DWORD	dwAbilityMax;					// 최대능력치 - 공격력, 방어력, 성능 기타등등 
+	DWORD	dwAbilityMax;					// Maximum stats - attack power, defense, performance, etc.
 	BOOL	bCharged;		
 	SAI79::ePropType	eItemType;
-	short	wItemEatk;						// 속성 데미지( 위 속성 타입으로 공격력을 설정한다. )
-	DWORD   dwParry;						// 회피율 
+	short	wItemEatk;						// Attribute damage ( attack power is set using the attribute type above. )
+	DWORD   dwParry;						// Evasion rate
 	
-	DWORD   dwblockRating;					// 블럭 수치 
-	int		nAddSkillMin;					// 최소 추가 스킬
-	int		nAddSkillMax;					// 최대 추가 스킬.
-	DWORD	dwAtkStyle;						// 공격 스타일 
-	DWORD	dwWeaponType;					// 무기종류 
+	DWORD   dwblockRating;					// Block value
+	int		nAddSkillMin;					// Minimum additional skill
+	int		nAddSkillMax;					// Maximum additional skill.
+	DWORD	dwAtkStyle;						// Attack style
+	DWORD	dwWeaponType;					// Weapon kind
 	
-	DWORD	dwItemAtkOrder1;				// 아이템1차공격순서
-	DWORD	dwItemAtkOrder2;				// 아이템2차공격순서
-	DWORD	dwItemAtkOrder3;				// 아이템3차공격순서
-	DWORD	dwItemAtkOrder4;				// 아이템4차공격순서
-	DWORD	tmContinuousPain;				// 지속 피해 
+	DWORD	dwItemAtkOrder1;				// Item 1st attack order
+	DWORD	dwItemAtkOrder2;				// Item 2nd attack order
+	DWORD	dwItemAtkOrder3;				// Item 3rd attack order
+	DWORD	dwItemAtkOrder4;				// Item 4th attack order
+	DWORD	tmContinuousPain;				// Continuous damage
 	
-	DWORD	dwRecoil;						// 반동	
-	DWORD	dwLoadingTime;					// 장전시간	- IK가 채집도구일때는 채집속도(능력)이 된다.
-	LONG	nAdjHitRate;					// 추가공격성공률	
-	FLOAT	fAttackSpeed;					// 공격속도	
-	DWORD	dwDmgShift;						// 타격시 반동	
+	DWORD	dwRecoil;						// Recoil	
+	DWORD	dwLoadingTime;					// Reload time	- When IK is a gathering tool, it becomes the gathering speed (ability).
+	LONG	nAdjHitRate;					// Additional attack success rate	
+	FLOAT	fAttackSpeed;					// Attack speed	
+	DWORD	dwDmgShift;						// Recoil on hit	
 	
-	DWORD	dwAttackRange;					// 공격범위	
-	int		nProbability;					// 적용확률
+	DWORD	dwAttackRange;					// Attack range	
+	int		nProbability;					// Application probability
 
-	DWORD	dwDestParam[ MAX_ITEM_PARAM ];					// 적용대상1		// TODO : 
-	LONG	nAdjParamVal[ MAX_ITEM_PARAM ];				// 적용값1	
-	DWORD	dwChgParamVal[ MAX_ITEM_PARAM ];				// 적용변화값1	
-	int		nDestData1[ MAX_ITEM_PARAM ];					// 적용데이타값 3개, destParam1에만 해당됨.
+	DWORD	dwDestParam[ MAX_ITEM_PARAM ];					// Application target 1		// TODO :
+	LONG	nAdjParamVal[ MAX_ITEM_PARAM ];				// Application value 1	
+	DWORD	dwChgParamVal[ MAX_ITEM_PARAM ];				// Application change value 1	
+	int		nDestData1[ MAX_ITEM_PARAM ];					// 3 application data values, apply only to destParam1.
 	
-	DWORD	dwActiveSkill;					// 발동 마법
-	DWORD	dwActiveSkillRate;				// 발동 마법 확률.
-	DWORD	dwReqMp;						// 필요MP	
-	DWORD	dwReqFp;						// 필요FP
+	DWORD	dwActiveSkill;					// Triggered magic
+	DWORD	dwActiveSkillRate;				// Triggered magic probability.
+	DWORD	dwReqMp;						// Required MP	
+	DWORD	dwReqFp;						// Required FP
 	
-	DWORD	dwReqDisLV;						// 필요 레벨
-	DWORD   dwReSkill1;						// 선행 스킬1
-	DWORD   dwReSkillLevel1;				// 선행 스킬1 필요 레벨
-	DWORD   dwReSkill2;						// 선행 스킬2
-	DWORD   dwReSkillLevel2;				// 선행 스킬2 필요 레벨
+	DWORD	dwReqDisLV;						// Required level
+	DWORD   dwReSkill1;						// Prerequisite skill 1
+	DWORD   dwReSkillLevel1;				// Prerequisite skill 1 required level
+	DWORD   dwReSkill2;						// Prerequisite skill 2
+	DWORD   dwReSkillLevel2;				// Prerequisite skill 2 required level
 	
 	DWORD	dwSkillReadyType;
-	DWORD	dwSkillReady;					// 기술 준비시간	
-	DWORD	_dwSkillRange;					// 기술 시전거리	
+	DWORD	dwSkillReady;					// Skill preparation time	
+	DWORD	_dwSkillRange;					// Skill cast range	
 	DWORD	dwSfxElemental;
-	DWORD	dwSfxObj;						// 생성할 효과 오브젝트 
+	DWORD	dwSfxObj;						// Effect object to create
 	
-	DWORD	dwSfxObj2;						// 생성할 효과 오브젝트 
-	DWORD	dwSfxObj3;						// 발동효과, 타겟
-	DWORD	dwSfxObj4;						// 지속되는 효과 이펙트.
-	DWORD	dwSfxObj5;						// 발동효과, 시전자 
-	DWORD	dwUseMotion;					// 사용 모션
+	DWORD	dwSfxObj2;						// Effect object to create
+	DWORD	dwSfxObj3;						// Trigger effect, target
+	DWORD	dwSfxObj4;						// Persistent effect.
+	DWORD	dwSfxObj5;						// Trigger effect, caster
+	DWORD	dwUseMotion;					// Use motion
 	
-	DWORD	dwCircleTime;					// 유지시간 
-	DWORD	dwSkillTime;					// 지속시간	
-	DWORD	dwExeTarget;					// 발동 대상
-	DWORD	dwUseChance;					// 사용시기?
-	DWORD	dwSpellRegion;					// 마법 범위 
+	DWORD	dwCircleTime;					// Hold time
+	DWORD	dwSkillTime;					// Duration	
+	DWORD	dwExeTarget;					// Trigger target
+	DWORD	dwUseChance;					// Time of use?
+	DWORD	dwSpellRegion;					// Magic range
 	
 	DWORD   dwReferStat1;
 	DWORD   dwReferStat2;
-	DWORD   dwReferTarget1;					// 변환될 무기설정
-	DWORD   dwReferTarget2;					// 변환될 확률 설정		// 변환할때 소비되는 페냐
-	DWORD   dwReferValue1;					// 레드칩
+	DWORD   dwReferTarget1;					// Weapon setting to convert to
+	DWORD   dwReferTarget2;					// Conversion probability setting		// Penya consumed on conversion
+	DWORD   dwReferValue1;					// Red chip
 	
-	DWORD   dwReferValue2;					// 참고수치
-	DWORD	dwSkillType;					// 기술속성	
+	DWORD   dwReferValue2;					// Reference value
+	DWORD	dwSkillType;					// Skill attribute	
 	int		nItemResistElecricity;
 	int		nItemResistFire;
 	
 	int		nItemResistWind;
 	int		nItemResistWater;
 	int		nItemResistEarth;
-	LONG	nEvildoing;						// 악행	
+	LONG	nEvildoing;						// Evil deed	
 	DWORD	dwExpertLV;	
 	
-	DWORD	dwExpertMax;					// 최대숙련레벨
+	DWORD	dwExpertMax;					// Maximum mastery level
 	DWORD	dwSubDefine;
-	DWORD	dwExp;							// 현재경험치	
+	DWORD	dwExp;							// Current EXP	
 	DWORD	dwComboStyle;
-	FLOAT	fFlightSpeed;					// 비행추진력(속도)
+	FLOAT	fFlightSpeed;					// Flight thrust (speed)
 	
-	FLOAT	fFlightLRAngle;					// 좌우 턴 각도.
-	FLOAT	fFlightTBAngle;					// 상하 턴 각도.
-	DWORD	dwFlightLimit;					// 비행제한레벨
-	DWORD	dwFFuelReMax;					// 비행연료충전량
-	DWORD	dwLimitLevel1;					// 제한레벨1		<< 사용하지 않음
+	FLOAT	fFlightLRAngle;					// Left/right turn angle.
+	FLOAT	fFlightTBAngle;					// Up/down turn angle.
+	DWORD	dwFlightLimit;					// Flight limit level
+	DWORD	dwFFuelReMax;					// Flight fuel charge
+	DWORD	dwLimitLevel1;					// Limit level 1		<< not used
 	
-	int		nReflect;						// 리플렉션 옵션.
-	DWORD	dwSndAttack1;					// 효과음 : 공격 1
-	DWORD	dwSndAttack2;					// 효과음 : 공격 2
+	int		nReflect;						// Reflection option.
+	DWORD	dwSndAttack1;					// Sound effect: attack 1
+	DWORD	dwSndAttack2;					// Sound effect: attack 2
 	DWORD	dwQuestId;
-	TCHAR	szTextFileName[64];				// item에 GM command에 넣는 것에 사용
+	TCHAR	szTextFileName[64];				// Used to put a GM command into an item
 
-	TCHAR	szIcon[64];						// dds파일 이름 
-	TCHAR	szCommand[256];					// 설명문 
+	TCHAR	szIcon[64];						// dds file name
+	TCHAR	szCommand[256];					// Description text
 
 //////////////////////////////////////////////////////////////////////////
-// 추가 컬럼...
+// Additional column...
 //////////////////////////////////////////////////////////////////////////
 
-	int		nMinLimitLevel;					// 최소 사용 레벨(<=)
-	int		nMaxLimitLevel;					// 최대 사용 레벨(<=)
+	int		nMinLimitLevel;					// Minimum use level (<=)
+	int		nMaxLimitLevel;					// Maximum use level (<=)
 
 
-	int		nItemGroup;						// 아이템 그룹
-	int		nUseLimitGroup;					// 사용 제한 그룹
+	int		nItemGroup;						// Item group
+	int		nUseLimitGroup;					// Use restriction group
 
-	int		nMaxDuplication;				// 중첩 사용 개수
-	int		nEffectValue;					// 효과 적용 수치
-	int		nTargetMinEnchant;				// 사용 대상 최소 제련 수치(<=)
-	int		nTargetMaxEnchant;				// 사용 대상 최대 제련 수치(<=)
+	int		nMaxDuplication;				// Stacked use count
+	int		nEffectValue;					// Effect application value
+	int		nTargetMinEnchant;				// Minimum refine value of the use target (<=)
+	int		nTargetMaxEnchant;				// Maximum refine value of the use target (<=)
 
-	BOOL	bResetBind;						// 귀속 해제 가능 여부
-	int		nBindCondition;					// 현재 귀속 상태
-	int		nResetBindCondition;			// 귀속 해제 사용 후 귀속 상태
+	BOOL	bResetBind;						// Whether unbinding is possible
+	int		nBindCondition;					// Current binding state
+	int		nResetBindCondition;			// Binding state after using unbind
 
-	DWORD	dwHitActiveSkillId;				// 타격 시 발동될 스킬 인덱스
-	DWORD	dwHitActiveSkillLv;				// 타격 시 발동될 스킬 레벨
-	DWORD	dwHitActiveSkillProb;			// 타격 시 발동될 스킬 확률
-	DWORD	dwHitActiveSkillTarget;			// 타격 시 발동될 스킬 대상
+	DWORD	dwHitActiveSkillId;				// Skill index triggered on hit
+	DWORD	dwHitActiveSkillLv;				// Skill level triggered on hit
+	DWORD	dwHitActiveSkillProb;			// Skill probability triggered on hit
+	DWORD	dwHitActiveSkillTarget;			// Skill target triggered on hit
 
-	DWORD	dwDamageActiveSkillId;			// 데미지 입었을 시 발동될 스킬 인덱스
-	DWORD	dwDamageActiveSkillLv;			// 데미지 입었을 시 발동될 스킬 레벨
-	DWORD	dwDamageActiveSkillProb;		// 데미지 입었을 시 발동될 스킬 확률
-	DWORD	dwDamageActiveSkillTarget;		// 데미지 입었을 시 발동될 스킬 대상
+	DWORD	dwDamageActiveSkillId;			// Skill index triggered when damaged
+	DWORD	dwDamageActiveSkillLv;			// Skill level triggered when damaged
+	DWORD	dwDamageActiveSkillProb;		// Skill probability triggered when damaged
+	DWORD	dwDamageActiveSkillTarget;		// Skill target triggered when damaged
 
-	DWORD	dwEquipActiveSkillId;			// 장착 시 발동될 스킬 인덱스
-	DWORD	dwEquipActiveSkillLv;			// 장착 시 발동될 스킬 레벨
+	DWORD	dwEquipActiveSkillId;			// Skill index triggered on equip
+	DWORD	dwEquipActiveSkillLv;			// Skill level triggered on equip
 
-	DWORD	dwGeneralEnchantMode;			// 일반 제련 가능 여부( 1 : 가능, 0 : 불가능, = : 데이터 없음..tooltip 때문에..?)
-	DWORD	dwAttributeEnchantMode;			// 속성 제련 가능 여부
-	DWORD	dwGemEnchantMode;				// 보석 제련 가능 여부?
-	DWORD	dwPiercingMode;					// 피어싱 가능 여부
-	DWORD	dwRandomOptionMode;				// 각성 가능 여부
+	DWORD	dwGeneralEnchantMode;			// Whether normal refine is possible ( 1 : possible, 0 : impossible, = : no data..because of tooltip..? )
+	DWORD	dwAttributeEnchantMode;			// Whether attribute refine is possible
+	DWORD	dwGemEnchantMode;				// Whether gem refine is possible?
+	DWORD	dwPiercingMode;					// Whether piercing is possible
+	DWORD	dwRandomOptionMode;				// Whether awakening is possible
 
-	BOOL	bAbsoluteTime;					// 시간제 아이템 절대시간 사용 유무
+	BOOL	bAbsoluteTime;					// Whether a time-limited item uses absolute time
 
-	DWORD	dwItemGrade;					// 아이템 등급
-	BOOL	bCanTrade;						// 거래 가능 여부
-	DWORD	dwMainCategory;					// 아이템 분류 1차
-	DWORD	dwSubCategory;					// 아이템 분류 2차
+	DWORD	dwItemGrade;					// Item grade
+	BOOL	bCanTrade;						// Whether tradable
+	DWORD	dwMainCategory;					// Item classification 1st
+	DWORD	dwSubCategory;					// Item classification 2nd
 
-	BOOL	bCanHaveServerTransform;		// 서버군 이동 시 가져갈 수 있는 아이템인가
+	BOOL	bCanHaveServerTransform;		// Whether the item can be taken along when transferring server groups
 
-	BOOL	bCanSavePotion;					// 저장 할수 있는 포션인지.
+	BOOL	bCanSavePotion;					// Whether it is a potion that can be stored.
 
-	BOOL	bCanLooksChange;				// 외형 변경 가능한 아이템인가
-	BOOL	bIsLooksChangeMaterial;			// 외형 변경에 사용될 수 있는 재료 인가
+	BOOL	bCanLooksChange;				// Whether it is an item whose appearance can be changed
+	BOOL	bIsLooksChangeMaterial;			// Whether it is a material usable for appearance change
 
-	BOOL	bCanSellNPC;					// NPC 상점에 판매 가능한가
+	BOOL	bCanSellNPC;					// Whether it can be sold to NPC shops
 
 
 	//////////////////////////////////////////////////////////////////////////
@@ -240,11 +240,11 @@ typedef struct _T_ITEM_SPEC
 
 
 //////////////////////////////////////////////////////////////////////////
-// 텔레포트 지도
+// Teleport map
 enum
 {
-	TELEPORT_MAP_TYPE_SPEC,	// 스펙에 등록된 지점
-	TELEPORT_MAP_TYPE_USER,	// 유저 등록 지점
+	TELEPORT_MAP_TYPE_SPEC,	// Points registered in the spec
+	TELEPORT_MAP_TYPE_USER,	// User-registered point
 };
 
 
@@ -254,11 +254,11 @@ enum
 #pragma pack( 1 )
 typedef	struct	_T_WORLD_POSITION
 {
-	DWORD		dwWorldID;		// 월드 ID
+	DWORD		dwWorldID;		// World ID
 #if !defined (__CLIENT) && !defined(__WORLDSERVER) && !defined(__DBSERVER)
 	vector3 tPos;
 #else
-	D3DXVECTOR3	tPos;			// 위치
+	D3DXVECTOR3	tPos;			// Position
 #endif
 	int			layer;
 
@@ -271,12 +271,12 @@ typedef	struct	_T_WORLD_POSITION
 
 typedef	struct	_T_TELEPORTMAP_POINT
 {
-	DWORD				dwIndex;		// 인덱스
-	BYTE				byType;			// 텔레포트 타입
+	DWORD				dwIndex;		// Index
+	BYTE				byType;			// Teleport type
 
-	T_WORLD_POSITION	tPosition;		// 위치
+	T_WORLD_POSITION	tPosition;		// Position
 
-	TCHAR				szName[32+1];	// 이름(설명) // 주의 MAX_TELEPORT_MAP_USER_POINT_NAME
+	TCHAR				szName[32+1];	// Name (description) // Caution: MAX_TELEPORT_MAP_USER_POINT_NAME
 
 } T_TELEPORTMAP_POINT, * PT_TELEPORTMAP_POINT;
 
@@ -284,29 +284,29 @@ typedef	struct	_T_TELEPORTMAP_POINT
 
 typedef struct _T_WORLD_EXPAND_LAYER
 {
-	DWORD			dwWorldID;			// 월드 인덱스
-	BYTE			byExpandLayerCount;	// 확장할 레이어 수
+	DWORD			dwWorldID;			// World index
+	BYTE			byExpandLayerCount;	// Number of layers to expand
 
 } T_WORLD_EXPAND_LAYER, *PT_WORLD_EXPAND_LAYER;
 
 typedef struct _T_CHARGE_ZONE_WORLD
 {
-	DWORD			dwIndex;			// 인덱스
-	DWORD			dwWorldID;			// 월드 인덱스
-	BYTE			byChannelCount;		// 채널 수
+	DWORD			dwIndex;			// Index
+	DWORD			dwWorldID;			// World index
+	BYTE			byChannelCount;		// Number of channels
 #if !defined (__CLIENT) && !defined(__WORLDSERVER) 
-	vector3		kStartingPos;		// 입장 위치
+	vector3		kStartingPos;		// Entry position
 #else
-	D3DXVECTOR3		kStartingPos;		// 입장 위치
+	D3DXVECTOR3		kStartingPos;		// Entry position
 #endif
-	TCHAR			szWorldName[128+1];	// 월드명
+	TCHAR			szWorldName[128+1];	// World name
 
 } T_CHARGE_ZONE_WORLD, *PT_CHARGE_ZONE_WORLD;
 
 typedef struct	_T_CHARGE_ZONE_TICKET
 {
-	DWORD			dwItemID;			// 유료 지역 입장권 아이템 인덱스
-	DWORD			dwPointID;			// 유료 지역 월드 데이터 인덱스
+	DWORD			dwItemID;			// Paid area entry ticket item index
+	DWORD			dwPointID;			// Paid area world data index
 
 } T_CHARGE_ZONE_TICKET, *PT_CHARGE_ZONE_TICKET;
 
@@ -321,20 +321,20 @@ enum
 
 typedef struct	_T_TREASURE_CHEST
 {
-	DWORD		dwItemID;							// 보물 상자 아이템 인덱스
-	DWORD		arrKeyItemID[ TREASURE_KEY_MAX ];	// 보물 상자 열쇠 아이템 인덱스
+	DWORD		dwItemID;							// Treasure chest item index
+	DWORD		arrKeyItemID[ TREASURE_KEY_MAX ];	// Treasure chest key item index
 
 } T_TREASURE_CHEST, *PT_TREASURE_CHEST;
 
 typedef struct	_T_TREASURE_KEY
 {
-	DWORD		dwItemID;					// 보물 상자 열쇠 아이템 인덱스
-	DWORD		dwTreasureItemID;			// 보물 아이템 인덱스
-	DWORD		dwProb;						// 보물 아이템 확률
-	DWORD		dwMaxQuantity;				// 보물 아이템 최대 수량
-	DWORD		dwLoopCount;				// 굴림 횟수
-	DWORD		dwLimitCount;				// 제한 수량
-	bool		bNotice;					// 알림 여부
+	DWORD		dwItemID;					// Treasure chest key item index
+	DWORD		dwTreasureItemID;			// Treasure item index
+	DWORD		dwProb;						// Treasure item probability
+	DWORD		dwMaxQuantity;				// Treasure item maximum quantity
+	DWORD		dwLoopCount;				// Roll count
+	DWORD		dwLimitCount;				// Limit quantity
+	bool		bNotice;					// Whether to notify
 
 } T_TREASURE_KEY, *PT_TREASURE_KEY;
 
@@ -350,23 +350,23 @@ typedef struct	_T_TREASURE_ITEM
 // imParkth - 2012. 05. 17 - FLSpecStruct.h - Struct
 typedef struct	_T_VIS_GROUP_LIST
 {
-	DWORD		dwVisGroupID;							// 비스 그룹
-	DWORD		dwGroupName;							// 비스 아이템명
-	DWORD		dwVisID[MAX_VIS_GROUP_ITEM_COUNT];		// 해당 그룹의 아이템들
+	DWORD		dwVisGroupID;							// Vis group
+	DWORD		dwGroupName;							// Vis item name
+	DWORD		dwVisID[MAX_VIS_GROUP_ITEM_COUNT];		// Items of that group
 
 } T_VIS_GROUP_LIST, *PT_VIS_GROUP_LIST;
 
 typedef struct	_T_VIS_GROUP_LIST_BY_ITEM_ID
 {
-	DWORD		dwVisItemID;							// 해당 그룹의 아이템
-	DWORD		dwVisGroupID;							// 비스 그룹
+	DWORD		dwVisItemID;							// Item of that group
+	DWORD		dwVisGroupID;							// Vis group
 
 } T_VIS_GROUP_LIST_BY_ITEM_ID, *PT_VIS_GROUP_LIST_BY_ITEM_ID;
 
 typedef struct	_T_VIS_CHECK_LIST
 {
-	DWORD		dwVisItemID;							// 비스 아이템 ID
-	DWORD		dwGroupID[MAX_VIS_CONDITION_COUNT];		// 선행 조건의 그룹들 ( AND 조건 )
+	DWORD		dwVisItemID;							// Vis item ID
+	DWORD		dwGroupID[MAX_VIS_CONDITION_COUNT];		// Groups of prerequisites ( AND condition )
 
 } T_VIS_CHECK_LIST, *PT_VIS_CHECK_LIST;
 

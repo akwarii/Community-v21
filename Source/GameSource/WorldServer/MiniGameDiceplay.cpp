@@ -23,7 +23,7 @@ BOOL CMiniGameDiceplay::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 		return FALSE;
 	}
 
-	BOOL bReturn = FALSE;		// 현재 미니 게임이 완료되는건지...
+	BOOL bReturn = FALSE;		// Whether the mini game is about to be completed...
 	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );
 	if( pMiniGamePacket->nState == MP_OPENWND )
 	{
@@ -47,7 +47,7 @@ BOOL CMiniGameDiceplay::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 		SendPacket( pUser, MP );
 		m_nTargetNum = xRandom( 2, 13 );
 		MP.nParam1 = m_nTargetNum;
-		MP.nParam2 = -1;	// 실패시 새로 바뀐 목표값이라는 걸 알려줌..(-1)
+		MP.nParam2 = -1;	// On failure, signals that the target value was newly changed..(-1)
 	}
 
 	SendPacket( pUser, MP );

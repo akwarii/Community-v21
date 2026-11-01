@@ -67,7 +67,7 @@ private:
 // 	void	PostItem( CQuery* pQuery, const u_long idReceiver, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText );
 // 	void	Post( u_long idReceiver, CMail* pMail, CQuery* pQuery );
 // 
-// 	//neodeath : Mail率篮 楼刘唱 东户 内靛
+// 	//neodeath : The Mail part is annoying, so this is a stopgap code
 // 	void	QueryCooperativeContributions_RewarItemByMail( const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire, CMail* pMail, CQuery* pQuery );
 // 	void	ExecCooperativeContributions_RewarItemByMail( CQuery & Query, const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire
 // 					, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText );

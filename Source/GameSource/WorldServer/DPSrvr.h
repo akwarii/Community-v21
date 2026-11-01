@@ -308,7 +308,7 @@ public:
 	void OnSecretRoomTenderView( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void OnTeleportSecretRoomDungeon( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	BOOL IsInviteAbleGuild( FLWSUser* pUser );	//길드원 변경가능한 길드인가?(초대 및 탈퇴)
+	BOOL IsInviteAbleGuild( FLWSUser* pUser );	//Can guild members be changed in this guild? (invite and leave)
 
 	void OnSetTaxRate( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
@@ -347,8 +347,8 @@ private:
 	void	OnLEventCreate( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnLordSkillUse( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	void	OnTransformItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );		// 알변환 핸들러
-//	void	OnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );		// 픽업펫 각성 취소
+	void	OnTransformItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );		// Egg conversion handler
+//\tvoid\tOnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );\t\t// Cancel pickup pet awakening
 
 	void	OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 
@@ -398,9 +398,9 @@ private:
 	void	OnRemoveCampusMember( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 
 
-	//	mulcom	BEGIN100405	각성 보호의 두루마리
+	//\tmulcom\tBEGIN100405\tAwakening Protection Scroll
 	void	OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
-	//	mulcom	END100405	각성 보호의 두루마리
+	//\tmulcom\tEND100405\tAwakening Protection Scroll
 
 #ifdef __GUILD_HOUSE_MIDDLE
 	void	OnReqGuildHouseTenderMainWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
@@ -448,7 +448,7 @@ private:
 	//////////////////////////////////////////////////////////////////////////
 
 	/////////////////////////////////////////////////////////////////////////
-	// 협동기부
+	// Cooperative donation
 	void	OnCooperativeContributions_GetInfoReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 	void	OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 	void	OnCooperativeContributions_GetRanking( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
@@ -458,7 +458,7 @@ private:
 	/////////////////////////////////////////////////////////////////////////
 
 	/////////////////////////////////////////////////////////////////////////
-	// 콜로세움
+	// Colosseum
 	void	OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 	void	OnColosseum_Leave( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 	void	OnColosseum_Retry( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
@@ -519,7 +519,7 @@ private:
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 이벤트용 아레나
+	// Arena for events
 	void	OnNotiEventArenaMoveBattleWait( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 
 	void	OnNotiEventArenaManageSetTonement( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
@@ -573,7 +573,7 @@ public:
 	void	SendGuildBankOutputGoldReq( const CGuild* pGuild, const u_long idPlayer, const int nOutputPenya, const bool bUpdateContribution );
 
 private:
-	DPID	m_dpidCache;		// 캐쉬서버 DPID
+	DPID	m_dpidCache;		// Cash server DPID
 };
 
 

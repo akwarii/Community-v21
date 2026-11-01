@@ -4,18 +4,18 @@
 #include <vector>
 #include <string>
 
-//sun: 13, 달인
+//sun: 13, Master
 
 #include "defineHonor.h"
 
 typedef struct HonorData
 {
-	int		nID;			// 인덱스
-	int		nLGrouping;		// 대분류
-	int		nSGrouping;		// 소분류
-	int		nNeed;			// 타이틀 획득 조건
-	int		nValue;			// 현재 수치
-	CString	strTitle;		// 타이틀명
+	int		nID;			// Index
+	int		nLGrouping;		// Major category
+	int		nSGrouping;		// Minor category
+	int		nNeed;			// Title acquisition condition
+	int		nValue;			// Current value
+	CString	strTitle;		// Title name
 	HonorData() {Init();};
 	~HonorData() {};
 	void Init() {nID = -1;nLGrouping =  nSGrouping = nNeed = nValue = 0; strTitle.Empty(); };
@@ -56,7 +56,7 @@ public:
 	int     GetIdxByGroup(int nLarge,int nSmall);	
 
 #ifdef __CLIENT
-	// 획득한 타이틀 인덱스
+	// Acquired title index
 	std::vector<EarnedTitle>	m_vecEarned;
 
 	BOOL	IsEarned(int nId);

@@ -9,10 +9,10 @@
 FLPacketTeleportMapToPointReq::FLPacketTeleportMapToPointReq() :
 	FLPacket( PACKETTYPE_TELEPORT_MAP_TO_POINT_REQ )
 {
-	dwItemObjID	= 0;	// 텔레포트 지도 아이템
+	dwItemObjID	= 0;	// Teleport map item
 
-	byType	= TELEPORT_MAP_TYPE_SPEC;			// 텔레포트 아이디 타입
-	dwTeleportID = 0;	// 텔레포트 아이디
+	byType	= TELEPORT_MAP_TYPE_SPEC;			// Teleport ID type
+	dwTeleportID = 0;	// Teleport ID
 }
 
 bool	FLPacketTeleportMapToPointReq::BodySerialize( CAr& kAr )	const
@@ -269,7 +269,7 @@ bool	FLSnapShotTeleportMapDelAllPointAck::BodyDeserialize( CAr& /*kAr*/ )
 
 
 
-// 텔레포트 지도 유저 등록 리스트(DatabaseServer->WorldServer)
+// Teleport map user registration list (DatabaseServer->WorldServer)
 FLPacketTeleportMapPointListNoti::FLPacketTeleportMapPointListNoti() :
 	FLPacket( PACKETTYPE_TELEPORT_MAP_POINT_LIST_NOTI )
 {
@@ -314,7 +314,7 @@ bool	FLPacketTeleportMapPointListNoti::BodyDeserialize( CAr& kAr )
 }
 
 
-// 텔레포트 지도 유저 등록 통보(WorldServer->DatabaseServer)
+// Teleport map user registration notification (WorldServer->DatabaseServer)
 FLPacketTeleportMapAddPointNoti::FLPacketTeleportMapAddPointNoti() :
 	FLPacket( PACKETTYPE_TELEPORT_MAP_ADD_POINT_NOTI )
 {
@@ -337,7 +337,7 @@ bool	FLPacketTeleportMapAddPointNoti::BodyDeserialize( CAr& kAr )
 }
 
 
-// 텔레포트 지도 유저 등록 위치 이름 수정 통보(WorldServer->DatabaseServer)
+// Teleport map user registered location name edit notification (WorldServer->DatabaseServer)
 FLPacketTeleportMapChgPointNameNoti::FLPacketTeleportMapChgPointNameNoti() :
 	FLPacket( PACKETTYPE_TELEPORT_MAP_CHG_POINT_NAME_NOTI )
 {
@@ -360,7 +360,7 @@ bool	FLPacketTeleportMapChgPointNameNoti::BodyDeserialize( CAr& kAr )
 }
 
 
-// 텔레포트 지도 유저 등록 위치 삭제 통보(WorldServer->DatabaseServer)
+// Teleport map user registered location delete notification (WorldServer->DatabaseServer)
 FLPacketTeleportMapDelPointNoti::FLPacketTeleportMapDelPointNoti() :
 	FLPacket( PACKETTYPE_TELEPORT_MAP_DEL_POINT_NOTI )
 {

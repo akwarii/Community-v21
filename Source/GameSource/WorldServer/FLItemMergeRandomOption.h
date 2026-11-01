@@ -35,13 +35,13 @@ class FLItemMergeRandomOption : public FLItemMergeBase
 			, ERR_FAIL_DESTROY
 			, ERR_FAIL_PROTECT
 			, ERR_VALID_STATE				// 
-			, ERR_USER_INVALID				// 이상한 유저
-			, ERR_ITEM_INVALID				// 이상한 아이템
-			, ERR_DATA_INVALID				// 패킷데이터 이상
-			, ERR_DONOT_VENDOR				// 거래중인 상태
-			, ERR_DONOT_EQUIP				// 착용중인 아이템
-			, ERR_DONOT_PROTECTION			// 적용가능한 보호아이템이 아님
-			, ERR_DONOT_PROB				// 적용가능한 확률증가아이템이 아님
+			, ERR_USER_INVALID				// Strange user
+			, ERR_ITEM_INVALID				// Strange item
+			, ERR_DATA_INVALID				// Packet data error
+			, ERR_DONOT_VENDOR				// Being traded
+			, ERR_DONOT_EQUIP				// Equipped item
+			, ERR_DONOT_PROTECTION			// Not an applicable protection item
+			, ERR_DONOT_PROB				// Not an applicable probability-increase item
 			, ERR_ITEM_MISMATCH
 			, ERR_ITEM_DUPLICATION
 			, ERR_NOT_RANDOMOPTION

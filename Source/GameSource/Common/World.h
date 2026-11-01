@@ -49,7 +49,7 @@ extern WORD						g_anPrimitiveA[3];
 extern WORD						g_anStartIndex[4];
 
 ////////////////////////////////////////////////////////////////////////////////////////////
-// struct 선언 
+// struct declaration
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 struct BOUNDBOXVERTEX 
@@ -113,7 +113,7 @@ struct TextureSet
 
 struct ENVIR_INFO
 {
-	// 대륙 환경 정보, 월드당 여러개의 대륙이 존재할수있음.
+	// Continent environment info; a world can have multiple continents.
 	ENVIR_INFO( )
 	{
 		_iWeather = 0;
@@ -164,7 +164,7 @@ struct WORLD_ENVIR_INFO
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////
-// class foward선언 
+// class forward declaration
 ////////////////////////////////////////////////////////////////////////////////////////////
 class CObj;
 class CAnim;
@@ -214,8 +214,8 @@ public:
 #endif	// __LAYER_1015
 
 	u_long			m_dwObjNum;
-	CCtrl*			m_apObject[MAX_DYNAMICOBJ];	// dynamic 객체를 담는다.		// 312k
-	std::vector< CObj* > m_vecBackground;			// static 객체를 담는다.
+	CCtrl*			m_apObject[MAX_DYNAMICOBJ];	// Holds dynamic objects.		// 312k
+	std::vector< CObj* > m_vecBackground;			// Holds static objects.
 
 //	CMclCritSec		m_csModifyLink;
 	int				m_cbModifyLink;
@@ -303,7 +303,7 @@ public:
     LPDIRECT3DDEVICE9       m_pd3dDevice;        
 	D3DMATERIAL9			m_baseMaterial;
 
-	// 디버그 정보 관련 
+	// Debug info related
 	static BOOL			m_bViewLODTerrain;
 	static BOOL			m_bMiniMapRender;
 	BOOL				m_bViewGrid;
@@ -331,7 +331,7 @@ public:
 	BOOL				m_bViewHeightAttribute;
 	BOOL				m_bViewIdState;
 	BOOL				m_bViewDebugDialog;
-	// 디버그 정보 관련 끝 
+	// End of debug info related
 
 
 	void			Process();
@@ -344,7 +344,7 @@ public:
 	BOOL			IsVecInRange( D3DXVECTOR3 vPos, D3DXVECTOR3 vCenterPos, FLOAT fRadius );
 	void			SetObjFocus( CObj* pObj, BOOL bSend = TRUE );
 	CObj*			GetObjFocus() { return m_pObjFocus; }
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	CObj*			GetObjByName(TCHAR* ObjName);
 	void			ForceTexture(LPDIRECT3DTEXTURE9 pNewTex);
 	BOOL			ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj,CObj* pWallObj);
@@ -384,7 +384,7 @@ public:
 	CRegionElemArray	m_aRegion;
 	CRegionElemArray	m_aStructure;
 
-	LIGHTCOLOR m_k24Light[24];				//월드당 24시간 Light정보를 외부Data에서 가져옴 
+	LIGHTCOLOR m_k24Light[24];				//Get the 24-hour Light info per world from external Data
 
 	std::string m_strCurContName;
 	BOOL m_bProcessingEnvir;			
@@ -457,8 +457,8 @@ public:
 #endif
 
 	FLOAT			GetFullHeight( const D3DXVECTOR3& vPos );
-	// 2008/09/24 康: GetFullHeight가 정확한 오브젝트 위 y좌표를
-	// 반환하지 않아 임시로 ProcessUnderCollision을 참고하여 만들었다.
+	// 2008/09/24 Kang: GetFullHeight does not return the exact y coordinate above an object,
+	// so this was temporarily made by referring to ProcessUnderCollision.
 	FLOAT			GetItemHeight( const D3DXVECTOR3 & vPos );
 	FLOAT			GetUnderHeight( const D3DXVECTOR3 &vPos );
 
@@ -495,7 +495,7 @@ public:
 #ifdef __CLIENT
 public:
 	int				GetDiffuseAvg( );
-	BOOL			IsInContinent( );	//존재하는 어느대륙에라도 속해있는가?
+	BOOL			IsInContinent( );	//Does it belong to any existing continent?
 
 	ENVIR_INFO*		GetContinentInfo( const std::string& name );
 
@@ -509,13 +509,13 @@ protected:
 
 	//for the continent
 	void			ReadFileContinent( const char* filename );
-	void			InitContinent( const char* filename );		//월드 진입시 초기화 ( 파일정보 추출 )
-	void			InitAfterCreatedPlayer( );				//월드가 생성되고 주인공이 생성된 후 2차초기화 
-	void			StartEV( const ENVIR_INFO& kOld );		//환경변화 시작 !				
-	BOOL			CheckInOutContinent( );					//주인공에 대한 대륙진입 체크 ( 월드 <-> 대륙 )
+	void			InitContinent( const char* filename );		//Initialization on world entry ( extract file info )
+	void			InitAfterCreatedPlayer( );				//Secondary initialization after the world is created and the protagonist is created
+	void			StartEV( const ENVIR_INFO& kOld );		//Start environment change !				
+	BOOL			CheckInOutContinent( );					//Continent entry check for the protagonist ( world <-> continent )
 	void			MoveInContinent( const ENVIR_INFO& kInfo );
 	void			MoveOutContinent( const std::string& oldname );
-	void			HookUpdateLight( CLight* pLight );		//환경이 변해야 할때 Hooking the light 
+	void			HookUpdateLight( CLight* pLight );		//Hooking the light when the environment needs to change
 	ENVIR_INFO*		GetInContinent( const D3DXVECTOR3& test_point );
 	
 	BOOL			HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha );
@@ -538,10 +538,10 @@ public:
 
 #ifndef __WORLDSERVER
 public:
-	BOOL			InitWorldEnvir( );		// 24시간 Light 설정 및 기타 환경 초기화 
+	BOOL			InitWorldEnvir( );		// 24-hour Light setup and other environment initialization
 
-	void			InProcessing( );		// gmpbigsun : 현재 월드로 진입시 한번 호출됨
-	void			OutProcessing( );		// gmpibgsun : 현재 월드에서 퇴장시 한번 호출됨 
+	void			InProcessing( );		// gmpbigsun : Called once on entering the current world
+	void			OutProcessing( );		// gmpibgsun : Called once on leaving the current world
 
 	// Render
 	void			Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight );
@@ -573,7 +573,7 @@ public:
 	void			RenderGrids( CRect rect, WORD dx, DWORD color );
 	void			RenderWorldGrids(int wx,int wy,CPoint ptLT,CPoint ptRB,WORD dx,DWORD color);
 	
-	// Direct3D 관련 오브젝트 초기화및 제거, 재설정 관련 
+	// Direct3D-related object initialization, removal, and reset
 	HRESULT			InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT			RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT			DeleteDeviceObjects();
@@ -617,7 +617,7 @@ public:
 	void	DriveOut( int nLayer );
 	BOOL	LoadObject( int nLayer );
 	BOOL	CreateLayer( int nLayer );
-	BOOL	ReleaseLayer( int nLayer );		// 임의 호출 금지
+	BOOL	ReleaseLayer( int nLayer );		// Do not call arbitrarily
 	void	DestroyObj( int nLayer );
 #else	// __LAYER_1021
 	BOOL	LoadObject();
@@ -785,7 +785,7 @@ inline void CWorld::ClipZ( FLOAT& z )
 
 extern CObj *GetLastPickObj( void );
 
-//gmpbigsun : MPU -> _pWorld->m_iMPU로 수정함.
+//gmpbigsun : Changed MPU -> _pWorld->m_iMPU
 
 #ifdef __WORLDSERVER	// _nRadiusLink
 #ifdef __LAYER_1015

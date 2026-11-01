@@ -1,22 +1,22 @@
 #pragma once 
 
-//베트남
+//Vietnam
 
-//길드 퀘스트
-//파티 퀘스트
+//Guild quest
+//Party quest
 
-//이벤트 제너릭 (레벨 10이하 차이)
-	//루아
+//Event generic (level difference of 10 or less)
+	//Lua
 
-//퀘스트 드랍
+//Quest drop
 
-//파티 참여 여부(스킬)
+//Party participation (skill)
 
-//버프
+//Buff
 
-//이벤트 아이템 한번 떨구기
+//Drop event item once
 
-//NPC가 주은 아이템 떨구기
+//Drop items picked up by NPC
 
 
 enum {	DROP_PROB_MAX = 10000, };

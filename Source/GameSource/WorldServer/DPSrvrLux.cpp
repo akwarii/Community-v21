@@ -22,7 +22,7 @@ extern	CWorldMng			g_WorldMng;
 
 void CDPSrvr::OnUseSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	WORD wType		= 0;			// 직업스킬이냐, 라이선스스킬이냐 구분하는 변수 - 2005.10.04 의미없음 
+	WORD wType		= 0;			// Variable distinguishing job skill vs license skill - 2005.10.04 meaningless
 	WORD wId		= 0;
 	OBJID objid		= 0;
 	int	 nUseType	= 0;
@@ -57,14 +57,14 @@ void CDPSrvr::OnUseSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 		return;
 	}
 
-	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 )	// 18차 이하..
+	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 )	// 18th or lower..
 	{
 		const DWORD dwResult	= pUser->DoUseSkill( wType, nIdx, objid, (SKILLUSETYPE)nUseType, bControl );
-		if( dwResult == FSC_SKILLUSE_SUCCESS )	// 스킬사용에 성공했고
+		if( dwResult == FSC_SKILLUSE_SUCCESS )	// Skill use succeeded, and
 		{
-			if( nUseType == SUT_QUEUESTART )	// 스킬큐로 실행하라고 한거였다.
+			if( nUseType == SUT_QUEUESTART )	// it was told to execute via the skill queue.
 			{
-				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// 스킬큐 실행중인 표시 남김.
+				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// Leave a mark that the skill queue is running.
 			}
 		}
 		else
@@ -73,12 +73,12 @@ void CDPSrvr::OnUseSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			return;
 		}
 	}
-	else		// 19차 이상..
+	else		// 19th or higher..
 	{
 		/*
-		액션슬롯으로 스킬 사용 시 첫 스킬이 사용 실패가 되면 액션 슬롯 사용 자체가 안되므로
-		첫 스킬이 쿨타임 때문에 사용 불가능일땐 액션 슬롯을 사용하였다고 판단하고 쿨타임 남은 스킬들은 스킵을 한다.
-		모든 스킬이 쿨타임이 남아있을시엔 사용 불가..
+		If the first skill fails when using skills via an action slot, the action slot cannot be used at all, so
+		when the first skill is unusable due to cooldown, treat the action slot as used and skip skills still on cooldown.
+		If all skills are still on cooldown, it cannot be used..
 		*/
 		if( nUseType == SUT_QUEUESTART ) {
 			if( pUser->m_playTaskBar.CanUseSkillQueue( pUser ) == false || pUser->m_playTaskBar.ExistCanUseSkillByActionSlot( pUser ) == false ) {
@@ -89,11 +89,11 @@ void CDPSrvr::OnUseSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			const DWORD dwResult = pUser->DoUseSkill( wType, nIdx, objid, (SKILLUSETYPE)nUseType, bControl );
 
 			if( dwResult == FSC_SKILLUSE_SUCCESS ) {
-				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// 스킬큐 실행중인 표시 남김.
+				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// Leave a mark that the skill queue is running.
 				pUser->m_playTaskBar.SetUseSkillQueue();
 			}
 			else if( dwResult == FSC_SKILLUSE_SKIP ) {
-				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// 스킬큐 실행중인 표시 남김.
+				pUser->m_playTaskBar.m_nUsedSkillQueue = SKILL_QUEUE_USE;		// Leave a mark that the skill queue is running.
 				pUser->AddActionSlotSkillSkip_HardCording( SUT_QUEUESTART );
 				if( pUser->m_playTaskBar.SetNextSkill( pUser ) == true ) {
 					pUser->m_playTaskBar.SetUseSkillQueue();
@@ -121,7 +121,7 @@ void CDPSrvr::OnDoCollect( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf
 {
 }
 */
-// 클라이언트로 부터 받은 에러코드를 로그로 남긴다.
+// Log the error code received from the client.
 void CDPSrvr::OnError( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -133,7 +133,7 @@ void CDPSrvr::OnError( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 		{
 		case FE_GENERAL:
 			break;
-		case FE_INVALIDATTACKER:	// 클라이언트에서 어태커가 invalid한경우(유령몹 버그)
+		case FE_INVALIDATTACKER:	// When the attacker is invalid on the client (ghost mob bug)
 			{
 #ifndef _DEBUG
 				OBJID idAttacker = (OBJID)nData;
@@ -142,7 +142,7 @@ void CDPSrvr::OnError( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER 피해자:%s(%f,%f,%f), 공격자:%s(%f,%f,%f)" ), pUser->GetName(), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z,
 						pAttacker->GetName(), pAttacker->GetPos().x, pAttacker->GetPos().y, pAttacker->GetPos().z );
-					pUser->AddCorrReq( pAttacker );	// 요청한 클라에게 인밸리드한 어태커를 다시 보내줌.
+					pUser->AddCorrReq( pAttacker );	// Send the invalid attacker back to the requesting client.
 				}
 				else
 					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER 피해자:%s(%f,%f,%f) 이런젠장 서버에서도 pAttacker는 Invalid다. 0x%08x" ),
@@ -195,13 +195,13 @@ void CDPSrvr::OnLocalPosFromIA( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
-		// 클라이언트로부터 착지한지점의 상대좌표를 받았다.
-		// 이 좌표를 서버에서 동기화 하자
+		// Received the relative coordinates of the landing point from the client.
+		// Synchronize these coordinates on the server
 		CShip *pIA = prj.GetShip( idIA );
 		if( IsInvalidObj( pIA ) )	return;
 
 		
-		D3DXVECTOR3 vPos = pIA->GetPos() + vLocal;		// 서버상에서의 IA오브젝트와 클라에서 받은 로컬좌표를 합쳐서 새로운 좌표생성
+		D3DXVECTOR3 vPos = pIA->GetPos() + vLocal;		// Create new coordinates by combining the IA object on the server with the local coordinates received from the client
 		pUser->SetPos( vPos );
 		pUser->SetIAObjLink( pIA );
 	}

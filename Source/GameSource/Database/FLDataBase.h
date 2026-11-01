@@ -21,7 +21,7 @@ public:
 	void					Stop();
 
 	void					PostQueryCommand( const unsigned long uKey, FLQueryCommand * pCommand );
-	CQuery *				GetQuery( const unsigned long uKey );			//간혹 blocking 모드 쿼리 실행할때 필요. 서버 Init할때 load하는 쿼리들.. 위험하니 사용 자제
+	CQuery *				GetQuery( const unsigned long uKey );			//Sometimes needed when running blocking-mode queries. Queries loaded at server Init.. dangerous, so avoid using
 
 private:
 	FLDBChild *				m_parDB;
@@ -45,7 +45,7 @@ public:
 	FLDBChild();
 	virtual ~FLDBChild();
 
-	//재시도 루틴
+	//Retry routine
 #ifdef __DbStuff
 	bool Start(CQuery::SqlDatabase dbType);
 #else

@@ -92,7 +92,7 @@ BOOL FLXTrap_Server::IsUpdateTime( const DWORD dwCurrTick )
 }
 
 
-BOOL FLXTrap_Server::AllocSessionBuffer( /*CDPMng & DPMng, const DPID dpid,*/ FLSession & o_Session )			//소켓 close : User를 받을까?
+BOOL FLXTrap_Server::AllocSessionBuffer( /*CDPMng & DPMng, const DPID dpid,*/ FLSession & o_Session )			//Socket close: should we take a User?
 {
 #if CSFILE_NUM > 0 
 	unsigned int uRet		= XTrap_S_SessionInit( XTRAP_DEFAULT_TIMEOUT, CSFILE_NUM, m_Map, o_Session.buffer );
@@ -107,12 +107,12 @@ BOOL FLXTrap_Server::AllocSessionBuffer( /*CDPMng & DPMng, const DPID dpid,*/ FL
 		return FALSE;
 	}
 
-	o_Session.dwLastUpdateTick		= ::GetTickCount();			//0으로 넣으면 바로 업데이트 된다.
+	o_Session.dwLastUpdateTick		= ::GetTickCount();			//Passing 0 updates immediately.
 
 	return TRUE;
 }
 
-void FLXTrap_Server::UpdateCheckSession( CDPMng & DPMng, const DPID dpid, FLSession & o_Session/*, char * o_pPacketBuffer*/ )	//소켓 번호, 소켓 close		//User를 받을까?
+void FLXTrap_Server::UpdateCheckSession( CDPMng & DPMng, const DPID dpid, FLSession & o_Session/*, char * o_pPacketBuffer*/ )	//Socket number, socket close  //Should we take a User?
 {
 	const DWORD dwCurrTick	= ::GetTickCount();
 	if( o_Session.dwLastUpdateTick + XTRAP_CHECK_EVENT_INTERVAL_MS > dwCurrTick )

@@ -1,6 +1,6 @@
 #pragma once
 
-// 거래 중개 
+// Trade brokerage
 enum E_REGIST_MODE
 {
 	DEFAULT_REGIST_MODE = 0,

@@ -20,7 +20,7 @@ private:
 	CRect m_rectSlot_TreasureChest[2];	
 	OBJID m_objID_TreasureChest[2];
 
-	//게이지바 관련 
+	//Gauge bar related 
 	CTexture* m_pTexGauge;
 	CTexture* m_pTexGauge_Bg;
 	

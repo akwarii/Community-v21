@@ -149,7 +149,7 @@ void CPCBang::SetPCBangPlayer( FLWSUser* pUser, DWORD dwPCBangClass )
 	}
 
 	CPCBangInfo* pPI = GetPCBangInfo( pUser->m_idPlayer );
-	if( pPI )	// 접속해제 한지 10분이 안지난 놈이면...
+	if( pPI )	// if less than 10 minutes have passed since disconnecting...
 	{
 		pPI->SetDisconnect( 0 );
 		pUser->AddPCBangInfo( pPI );

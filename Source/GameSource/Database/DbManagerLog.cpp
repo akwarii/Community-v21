@@ -119,7 +119,7 @@ void	CDbManager::LogTradeItem( CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 
 void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 {
-	/* 기존 트레이드 로그와 일반 아이템 로그를 같이 처리하는 구조에서 트레이드 로그를 따로 분리 */
+	/* Separated the trade log from the structure that handled the old trade log and the normal item log together */
 	//////////////////////////////////////////////////////////////////////////
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
@@ -141,9 +141,9 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 
 // 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 // 
-// 	// 이곳이 Database server의 핸들러 부분이라면, 
-// 	//	ACTION + 캐릭터1 + 캐릭터2 + 장소 + 시드1 + 시드2 + 잔액1 + 잔액2 +
-// 	//	아이템개수1 + 아이템개수2 + ( 아이템고유번호 + 아이템이름 + 개수 )1 + .... + ( 아이템고유번호 + 아이템이름 + 개수 )2 + .....
+// 	// If this is the handler part of the Database server, 
+// 	//	ACTION + character1 + character2 + place + seed1 + seed2 + balance1 + balance2 +
+// 	//	item count1 + item count2 + ( item unique number + item name + count )1 + .... + ( item unique number + item name + count )2 + .....
 // 	char chAction[2];
 // 	char lpszPlayer1[36], lpszPlayer2[36], lpszItemText[36];
 // 	arRead.ReadString( chAction, _countof( chAction ) );
@@ -152,7 +152,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 	arRead.ReadString( lpszPlayer2, _countof( lpszPlayer2 ) );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 	// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 	u_long idSendPlayer, idRecvPlayer;
 // 	idSendPlayer = idRecvPlayer = 0;
 // 
@@ -181,7 +181,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 	case 'T':
 // 		{
 // 			int nTradeID	= GetTradeNo();
-// 			// 0. tblTradeLog. 트레이드 단위에 대한 저장입니다. (TradeID, 시간, 장소가 저장됩니다)
+// 			// 0. tblTradeLog. Stores per-trade data (TradeID, time, and place are stored).
 // 			T_TRADE_ITEM_LOG kTradeLog;
 // 			memset( &kTradeLog, 0, sizeof( kTradeLog ) );
 // 			
@@ -201,7 +201,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 			arRead.ReadString( lpAddr1, _countof( lpAddr1 ) );
 // 			arRead.ReadString( lpAddr2, _countof( lpAddr2 ) );
 // 			
-// 			// 1. tblTradeDetailLog. 트레이드의 사람별 정보입니다. (idPlayer, IP 등)
+// 			// 1. tblTradeDetailLog. Per-person info of the trade (idPlayer, IP, etc.).
 // 			memset( &kTradeLog, 0, sizeof( kTradeLog ) );
 // 			
 // 			kTradeLog.nFlag = 1;
@@ -260,7 +260,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 				aLogItem.idSendPlayer = idSendPlayer;
 // 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
@@ -324,7 +324,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
 // 					return;
 // 				}
-// 				// 2. tblTradeItemLog. 트레이드 대상 아이템 정보입니다. (ItemIndex, SerialNo 외)
+// 				// 2. tblTradeItemLog. Info on items being traded (ItemIndex, SerialNo, etc.).
 // 				T_TRADE_ITEM_LOG kTradeLogSecong;
 // 				memset( &kTradeLogSecong, 0, sizeof( kTradeLogSecong ) );
 // 
@@ -382,7 +382,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer1 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 				aLogItem.idSendPlayer = idSendPlayer;
 // 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
@@ -444,7 +444,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
 // 					return;
 // 				}
-// 				// 2. tblTradeItemLog. 트레이드 대상 아이템 정보입니다. (ItemIndex, SerialNo 외)
+// 				// 2. tblTradeItemLog. Info on items being traded (ItemIndex, SerialNo, etc.).
 // 				T_TRADE_ITEM_LOG kTradeLogThird;
 // 				memset( &kTradeLogThird, 0, sizeof( kTradeLogThird ) );
 // 				
@@ -480,7 +480,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 				aLogItem.idSendPlayer = idSendPlayer;
 // 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
@@ -512,7 +512,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer1 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 				aLogItem.idSendPlayer = idSendPlayer;
 // 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
@@ -541,7 +541,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 			memset( lpszItemText, 0, sizeof( lpszItemText ) );
 // 			SERIALNUMBER	ItemNo;
 // 			DWORD nItemNum = 0;
-// 			int nNegudo = 0; // 내구도
+// 			int nNegudo = 0; // durability
 // 			int nMaxNegudo	= 0; 
 // 			int	  nAbilityOption = 0;
 // 			DWORD dwGold_1 = 0;
@@ -573,7 +573,7 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 			//////////////////////////////////////////////////////////////////////////
-// 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 			aLogItem.idSendPlayer = idSendPlayer;
 // 			aLogItem.idRecvPlayer = idRecvPlayer;
 // 			//////////////////////////////////////////////////////////////////////////
@@ -648,14 +648,14 @@ void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	char		cPlay[MAX_PLAYER] = { 0, };					// 캐릭터 아이디
-	int			iServer_No;							// 서버 번호
-	DWORD		dWorld_No;							// 월드 번호
-	D3DXVECTOR3	Pos;								// 좌표
-	int			iLevel;								// 레벨
-	int			iAttackDmg;							// 최대공격력
-	int			iMaxHP;								// 최대 HP
-	char		cMurder[64] = { 0, };				// 살인자 (몬스터나 캐릭, 트릭)
+	char		cPlay[MAX_PLAYER] = { 0, };					// Character ID
+	int			iServer_No;							// Server number
+	DWORD		dWorld_No;							// World number
+	D3DXVECTOR3	Pos;								// Coordinates
+	int			iLevel;								// Level
+	int			iAttackDmg;							// Max attack power
+	int			iMaxHP;								// Max HP
+	char		cMurder[64] = { 0, };				// Murderer (monster, character, or trick)
 	u_long		uidPlayer;
 
 
@@ -672,7 +672,7 @@ void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 	
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 
-	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark 제거
+	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark removed
 	//DBQryLog( szQuery, "L2", uidPlayer, iServer_No, 0, iLevel, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'A', dWorld_No, cMurder, Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
 	CString	strMurderName	= cMurder;
 	strMurderName.Replace( "'", " " );
@@ -682,9 +682,9 @@ void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 // 		0, 0, 0, 0, 0, 0, 'A', dWorld_No, strMurderName.GetBuffer(), Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
 	DBQryLog( szQuery, _countof( szQuery ), "L2", uidPlayer, iServer_No, 0, iLevel, 0, 0, 0,
 		0, 0, 0, 0, 0, 0, 'A', dWorld_No, (LPTSTR)( strMurderName.GetString() ), Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
-	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark 제거
+	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark removed
 
-	/// 레벨을 추가해야함
+	/// Level needs to be added
 	if ( FALSE == qry->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%d" ), uidPlayer );
@@ -698,16 +698,16 @@ void CDbManager::LogLevelUp(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	char		cPlay[17] = {0,};					// 캐릭터 아이디
+	char		cPlay[17] = {0,};					// Character ID
 	UNREFERENCED_PARAMETER( cPlay );
 
-	int			iServer_No;							// 서버 번호
-	int			iLevel;								// 캐릭터 레벨
-	int			iPlayJob;							// 직업_No
+	int			iServer_No;							// Server number
+	int			iLevel;								// Character level
+	int			iPlayJob;							// Job_No
 	
-	EXPINTEGER	iExp1;								// Exp(경험치)
-	int			iFlightLevel;						// 비행레벨
-	char		cAction;							// 행동( 몬스터를 죽여서 렙업을 하여였는지, 퀘스트를 이용하여 렙업을 하였는지를 나타냄
+	EXPINTEGER	iExp1;								// Exp (experience)
+	int			iFlightLevel;						// Flying level
+	char		cAction;							// Action ( indicates whether the level up came from killing monsters or from using a quest
 	u_long		uidPlayer;							
 	DWORD		dwGold;
 	DWORD		dwPlayerTime;	
@@ -731,35 +731,35 @@ void CDbManager::LogLevelUp(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	arRead >> uidPlayer;
 	switch( iAction )
 	{
-	case 1:					// 레벨 업
+	case 1:					// Level up
 		cAction = 'L';
 		break;
-	case 2:					// 스탯 업
+	case 2:					// Stat up
 		cAction = 'S';
 		break;
-	case 3:					// 잡(직업)레벨 업
+	case 3:					// Job level up
 		cAction = 'J';
 		break;
-	case 4:					// 전직
+	case 4:					// Job change
 		cAction = 'C';
 		break;
-	case 5:					// 경험치 렙 5이상 20%단위
+	case 5:					// Experience at level 5 or higher, in 20% units
 		cAction = 'E';
 		break;
 	case 6:
-		cAction = 'D';		// 경험치 다운시 렙따
+		cAction = 'D';		// Level down when experience goes down
 		break;
 	case 7:
-		cAction = 'M';		// 경험치 다운
+		cAction = 'M';		// Experience down
 		break;
 	case 8:
-		cAction = '1';		// 로드라이트
+		cAction = '1';		// Lodelight
 		break;
 	case 9:
-		cAction = '2';		// 로드스타
+		cAction = '2';		// Lodestar
 		break;
 	case 10:
-		cAction = '3';		// 누군가가 부활을 해주었따
+		cAction = '3';		// Someone resurrected the player
 		break;		
 	default:
 		{
@@ -769,9 +769,9 @@ void CDbManager::LogLevelUp(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 월드서버에서 고정값으로 보내던 데이터.
-	const int	iJobLevel	= 1;							// 직업 레벨
-	const int	iLP			= 0;							// LP(교육포인트)
+	// Data that the world server used to send as fixed values.
+	const int	iJobLevel	= 1;							// Job level
+	const int	iLP			= 0;							// LP (training points)
 	//////////////////////////////////////////////////////////////////////////
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
@@ -788,7 +788,7 @@ void CDbManager::LogServerDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlapped
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	int			iServer_No;							// 서버 번호
+	int			iServer_No;							// Server number
 	SYSTEMTIME	siStart;
 		
 	iServer_No	= g_appInfo.dwSys;
@@ -828,7 +828,7 @@ void	CDbManager::LogGetHonorTime(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	int			iServer_No;							// 서버 번호
+	int			iServer_No;							// Server number
 	u_long		uidPlayer;
 	int			nGetHonor;
 	
@@ -854,12 +854,12 @@ void CDbManager::LogUniqueItem(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	int			iServer_No;							// 서버 번호
-	char		cCrateMan[17] = {0,};				// 생성자
-	int			iWorld;								// 월드번호
-	D3DXVECTOR3	Pos;								// 좌표
-	char		cUniqueName[51] = {0,};				// 아이템 명
-	int			cItemAddLevel;						// 아이템 추가레벨
+	int			iServer_No;							// Server number
+	char		cCrateMan[17] = {0,};				// Constructor
+	int			iWorld;								// World number
+	D3DXVECTOR3	Pos;								// Coordinates
+	char		cUniqueName[51] = {0,};				// Item name
+	int			cItemAddLevel;						// Item additional level
 	u_long		uidPlayer;
 	
 	iServer_No	= g_appInfo.dwSys;
@@ -886,7 +886,7 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 	char cName[17] = {0,};
 	int iServer_No;
 	int nQuest;
-	CTime		tQuest	= CTime::GetCurrentTime();	// 날짜
+	CTime		tQuest	= CTime::GetCurrentTime();	// Date
 	u_long	uidPlayer;
 	
 	iServer_No	= g_appInfo.dwSys;
@@ -900,7 +900,7 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 
 //	qry->Clear();
-	if( Action == 1 ) // 퀘스트 시작
+	if( Action == 1 ) // Quest start
 	{
 		//	100805	CSTRING GETBUFFER	CAUTION
 // 		DBQryLog( szQuery, "L6", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
@@ -919,7 +919,7 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 
 //		qry->Clear();
 	}
-	else	// 퀘스트 완료
+	else	// Quest complete
 	{
 		//	100805	CSTRING GETBUFFER	CAUTION
 // 		DBQryLog( szQuery, "L7", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
@@ -1132,14 +1132,14 @@ void CDbManager::LogSkillPoint( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlap
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 	
-	u_long			uidPlayer;						// 플레이어 아이디
-	int				nAction;						// 행동
-	EXPINTEGER		nSkillExp = 0;						// 스킬경험치
+	u_long			uidPlayer;						// Player ID
+	int				nAction;						// Action
+	EXPINTEGER		nSkillExp = 0;						// Skill experience
 	int				nSkillPoint;					// SP
-	int				nSkillLevel = 0;					// 지금까지 올린 스킬레벨
-	DWORD			dwSkillID;						// 스킬 아이디
-	DWORD			dwLevel;						// 위스킬에 대한 레벨
-	int				nPoint;							// 사용한 스킬 포인트
+	int				nSkillLevel = 0;					// Skill level raised so far
+	DWORD			dwSkillID;						// Skill ID
+	DWORD			dwLevel;						// Level of the skill above
+	int				nPoint;							// Skill points used
 	
 	arRead >> nAction;
 	arRead >> uidPlayer;

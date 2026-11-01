@@ -12,7 +12,7 @@ enum
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 클레스
+// Tooltip class
 //---------------------------------------------------------------------------------------------
 class CToolTip
 {
@@ -39,7 +39,7 @@ public:
 	void 				SetPosition( int nPos )							{	m_nPosition = nPos;			}
 	void 				SetVal_m_nAdded_( int val )						{	m_nAdded = val;				}
 	void				SetRenderRect( const CRect& rectRender );
-	void 				SetUltimateToolTip(FLItemBase* pItemBase);		//sun: 9차 전승관련 Clienet
+	void 				SetUltimateToolTip(FLItemBase* pItemBase);		//sun: 9th Succession-related Client
 	void				SetSubToolTipNumber( int nSubToolTipNumber );
 
 
@@ -53,7 +53,7 @@ public:
 
 #ifndef __IMPROVE_MAP_SYSTEM
 
-	void				SetWorldMapMonsterInfo(int nMonCnt, DWORD* pDwMonId);	//sun: 13, WorldMap 몬스터 표시
+	void				SetWorldMapMonsterInfo(int nMonCnt, DWORD* pDwMonId);	//sun: 13, WorldMap monster display
 
 #else
 
@@ -97,13 +97,13 @@ private:
 
 	CTexture			m_apTextureToolTip[ MAX_TT * 9 ];
 
-	//sun: 9차 전승관련 Clienet
+	//sun: 9th Succession-related Client
 	int					m_nAdded;
 	int					m_nAddedJewel[5];
 	int					m_nSlot;
 	FLItemBase*			m_pUltimateItemBase;
 
-	//sun: 12, 무기 피어싱
+	//sun: 12, Weapon piercing
 	CTexture*			m_pUltimateTexture;
 	CTexture*			m_pJewelBgTexture;
 
@@ -115,7 +115,7 @@ private:
 
 #ifndef __IMPROVE_MAP_SYSTEM
 
-	//sun: 13, WorldMap 몬스터 표시
+	//sun: 13, WorldMap monster display
 	int					m_nMonInfoCnt;
 	DWORD				m_pDwMonId[5];
 

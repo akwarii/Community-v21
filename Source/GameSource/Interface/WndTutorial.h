@@ -1,7 +1,7 @@
 #ifndef __WNDTUTORIAL__H
 #define __WNDTUTORIAL__H
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 struct TUTORIAL_STRING
 {
 	CString		strTitle;

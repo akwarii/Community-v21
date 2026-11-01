@@ -184,7 +184,7 @@ void	FLFlyffPieceDailyPayment::Process( const time_t time )
 		return;
 	}
 
-	// 요일이 바뀌면 기존 접속시간 데이터를 초기화 한다.
+	// When the day of the week changes, reset the existing connection time data.
 	if( nDay != GetDay() )
 	{
 		InitializeAllPlayerTick();
@@ -192,7 +192,7 @@ void	FLFlyffPieceDailyPayment::Process( const time_t time )
 
 	SetDay( nDay );
 
-	// 버닝모드가 종료되면 시스템 메시지로 알려준다. TODO : 해당 채널에만 메시지 날려주는 패킷
+	// When burning mode ends, notify with a system message. TODO : packet to send the message to that channel only
 	const DWORD dwEndMode = CheckBurningMode( time );
 
 	if( dwEndMode != E_BURNING_MODE_NONE && g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) )
@@ -214,7 +214,7 @@ void	FLFlyffPieceDailyPayment::OnDailyKeepConnection( FLWSUser* pUser, const DWO
 		return;
 	}
 
-	// 해당 요일에 해당되는 이벤트 인덱스를 얻어 온다.
+	// Get the event index for that day of the week.
 	const int nDay		= GetDay();
 
 	IndexVec vecIndex;
@@ -224,7 +224,7 @@ void	FLFlyffPieceDailyPayment::OnDailyKeepConnection( FLWSUser* pUser, const DWO
 		return;
 	}
 
-	// 체크 후 지급.
+	// Check, then give.
 	for( IndexVec::const_iterator pos = vecIndex.begin(); pos != vecIndex.end(); ++pos )
 	{
 		const DWORD dwIndex	= *pos;
@@ -244,14 +244,14 @@ void	FLFlyffPieceDailyPayment::OnLogOut( const DWORD dwPlayerID )
 		return;
 	}
 
-	// 해당 플레이어가 진행중이었던 이벤트 인덱스를 얻어온다.
+	// Get the event index the player was in the middle of.
 	IndexVec vecIndex;
 	if( GetIndexByPlayerID( dwPlayerID, vecIndex ) == false )
 	{
 		return;
 	}
 
-	// 플레이어의 해당 이벤트 초기화.
+	// Reset that event for the player.
 	for( IndexVec::const_iterator pos = vecIndex.begin(); pos != vecIndex.end(); ++pos )
 	{
 		const DWORD dwIndex = *pos;
@@ -292,7 +292,7 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 	DWORD dwLine		= 0;
 	const int nMyLang	= g_xFlyffConfig->GetMainLanguage();
 
-	DWORD dwIndex		= kScanner.GetNumber( TRUE );																		// 인덱스
+	DWORD dwIndex		= kScanner.GetNumber( TRUE );																		// Index
 
 	while( kScanner.tok != FINISHED )
 	{
@@ -300,41 +300,41 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 
 		kScanner.GetToken( TRUE );
 		const std::string strStartDate		= kScanner.Token;
-		const FLTm tmStartDate				= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );		// 시작 일자
+		const FLTm tmStartDate				= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );		// Start date
 
 		kScanner.GetToken( TRUE );
 		const std::string strEndDate		= kScanner.Token;
-		const FLTm tmEndDate				= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );			// 종료 일자
+		const FLTm tmEndDate				= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );			// End date
 
-		const int	nLang					= kScanner.GetNumber( TRUE );													// 국가 설정
+		const int	nLang					= kScanner.GetNumber( TRUE );													// Country setting
 
 		kScanner.GetToken( TRUE );
 		std::string strDay					= kScanner.Token;
-		const int	nDay					= DayStringToDefine( strDay );													// 요일
+		const int	nDay					= DayStringToDefine( strDay );													// Day of week
 
-		const DWORD	dwMinute				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// 접속시간(분단위)
+		const DWORD	dwMinute				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// Connection time (in minutes)
 
-		const DWORD dwItemID				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// 아이템 ID
+		const DWORD dwItemID				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// Item ID
 
-		const int	nMinQuantity			= kScanner.GetNumber( TRUE );													// 최소 지급 개수
+		const int	nMinQuantity			= kScanner.GetNumber( TRUE );													// Minimum give count
 
-		const int	nMaxQuantity			= kScanner.GetNumber( TRUE );													// 최대 지급 개수
+		const int	nMaxQuantity			= kScanner.GetNumber( TRUE );													// Maximum give count
 
-		const bool	bBind					= kScanner.GetNumber( TRUE ) != 0 ? true : false;								// 귀속 여부
+		const bool	bBind					= kScanner.GetNumber( TRUE ) != 0 ? true : false;								// Whether bound
 
-		const int	nMinLevel				= kScanner.GetNumber( TRUE );													// 최소 지급 레벨
+		const int	nMinLevel				= kScanner.GetNumber( TRUE );													// Minimum give level
 
-		const int	nMaxLevel				= kScanner.GetNumber( TRUE );													// 최대 지급 레벨
+		const int	nMaxLevel				= kScanner.GetNumber( TRUE );													// Maximum give level
 
 		kScanner.GetToken( TRUE );
 		std::string strMinPlayerGrade		= kScanner.Token;
-		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );								// 최소 지급 클래스
+		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );								// Minimum give class
 
 		kScanner.GetToken( TRUE );
 		std::string strMaxPlayerGrade		= kScanner.Token;
-		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );								// 최대 지급 클래스
+		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );								// Maximum give class
 
-		// 해당 국가 설정만 인서트
+		// Insert only the matching country setting
 		if( nMyLang == nLang )
 		{
 			if( InsertDailyIndex( nDay, dwIndex ) == false )
@@ -381,7 +381,7 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 			}
 		}
 
-		dwIndex = kScanner.GetNumber( TRUE );			// 인덱스
+		dwIndex = kScanner.GetNumber( TRUE );			// Index
 	}
 
 	return dwLine > 0 ? true : false;

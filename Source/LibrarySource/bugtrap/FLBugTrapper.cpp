@@ -19,7 +19,7 @@ bool	FLBugTrapper::s_bInstall	= false;
 
 void	FLBugTrapper::Install( const TCHAR* pszAppName, const bool bInternal )
 {
-	// bInternal 이 true 이면 내부개발서버이다. 내부개발서버에서는 덤프전송UI를 띄워준다.
+	// If bInternal is true, it is an internal development server. On the internal development server, the dump-sending UI is shown.
 	s_bInstall = true;
 
 	const TCHAR* szIP					= bInternal == true ? _T( "192.168.106.66" ) : _T( "119.207.77.114" );

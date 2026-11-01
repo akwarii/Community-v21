@@ -51,8 +51,8 @@ BOOL CWndConnectingBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
-	Create( _T( "매시지 박스" ), MB_CANCEL, rect, APP_MESSAGEBOX );
-	m_wndText.SetString( _T( "접속중입니다. 잠시만 기다려 주십시오." ) );
+	Create( _T( "Message box" ), MB_CANCEL, rect, APP_MESSAGEBOX );
+	m_wndText.SetString( _T( "Connecting. Please wait a moment." ) );
 */
 	Create( _T( prj.GetText(TID_DIAG_0068) ), /*MB_CANCEL*/0xFFFFFFFF, rect, APP_MESSAGEBOX );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0064) ) );
@@ -69,8 +69,8 @@ BOOL CWndCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
-	Create( _T( "매시지 박스" ), MB_CANCEL, rect, APP_MESSAGEBOX );
-	m_wndText.SetString( _T( "사용할수 없는 캐릭터 입니다" ) );
+	Create( _T( "Message box" ), MB_CANCEL, rect, APP_MESSAGEBOX );
+	m_wndText.SetString( _T( "This character cannot be used" ) );
 */
 	Create( _T( prj.GetText(TID_DIAG_0068) ), MB_CANCEL, rect, APP_MESSAGEBOX );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0073) ) );
@@ -95,8 +95,8 @@ BOOL CWndAllCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
     CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
-	Create( _T( "매시지 박스" ), MB_CANCEL, rect, APP_MESSAGEBOX );
-	m_wndText.SetString( _T( "접속할수 없는 계정입니다" ) );
+	Create( _T( "Message box" ), MB_CANCEL, rect, APP_MESSAGEBOX );
+	m_wndText.SetString( _T( "This account cannot connect" ) );
 */
 	Create( _T( prj.GetText(TID_DIAG_0068) ), MB_CANCEL, rect, APP_MESSAGEBOX );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0074) ) );
@@ -469,7 +469,7 @@ void CWndLogin::Login()
 	{
 		// Can't connect to server
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0043) ) );
-//					g_WndMng.OpenMessageBox( _T( "접속할 수 없습니다. 네트워크 상태를 확인하십시오." ) );
+//					g_WndMng.OpenMessageBox( _T( "Cannot connect. Please check the network status." ) );
 		CNetwork::GetInstance().OnEvent( CERT_CONNECT_FAIL );
 		return;
 	}
@@ -570,13 +570,13 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				g_Neuz.m_certifySiteValue = 2;
 			}
 			break;
-		case WIDC_OK: // 접속 
+		case WIDC_OK: // Connect
 			{
 				if( !g_dpCertified.ConnectToServer( g_xFlyffConfig->GetCertifierAddr(), PN_CERTIFIER, FLXORProtocol::GetInstance(), TRUE ) )
 				{
 					// Can't connect to server
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0043) ) );
-//					g_WndMng.OpenMessageBox( _T( "접속할 수 없습니다. 네트워크 상태를 확인하십시오." ) );
+//					g_WndMng.OpenMessageBox( _T( "Cannot connect. Please check the network status." ) );
 					CNetwork::GetInstance().OnEvent( CERT_CONNECT_FAIL );
 					break;
 				}
@@ -595,14 +595,14 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				if( IsAcValid( pAccount->GetString(), g_xFlyffConfig->GetMainLanguage() ) == FALSE )
 				{
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0005) ) );
-//					g_WndMng.OpenMessageBox( _T( "계정은 3~16자 영어, 숫자를 사용할 수 있고, 숫자로 시작할 수 없습니다." ) );
+//					g_WndMng.OpenMessageBox( _T( "The account may use 3~16 English letters and digits, and cannot start with a digit." ) );
 					pButton->EnableWindow( TRUE );
 					return TRUE;
 				}
 				if( IsPwdValid( pPassword->GetString() ) == FALSE )
 				{
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0030) ) );
-//					g_WndMng.OpenMessageBox( _T( "암호는 3~16자 영어, 숫자를 사용할 수 있습니다." ) );
+//					g_WndMng.OpenMessageBox( _T( "The password may use 3~16 English letters and digits." ) );
 					pButton->EnableWindow( TRUE );
 					return TRUE;
 				}
@@ -626,7 +626,7 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				break;
 			}
 
-		case WIDC_QUIT: // 종료 
+		case WIDC_QUIT: // Exit
 		case WTBID_CLOSE:
 			::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
 			break;
@@ -723,7 +723,7 @@ void CWndSelectServer::OnDraw( C2DRender* p2DRender )
 }
 
 //---------------------------------------------------------------------------------------------
-// On Initialize Update ( 초기화 )
+// On Initialize Update ( initialization )
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -891,7 +891,7 @@ void CWndSelectServer::OnInitialUpdate()
 	pNext->SetFocus();
 
 /////////////////////////////////////////////////////////////////////////////////////////
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	int nCount = 0;
 // 
 // 	CScript script;
@@ -918,7 +918,7 @@ void CWndSelectServer::OnInitialUpdate()
 // 				
 // 				if( nCount <= 0 )
 // 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "TexBannerList.inc의 갯수가 0이다" ) );
+// 					FLERROR_LOG( PROGRAM_NAME, _T( "The count in TexBannerList.inc is 0" ) );
 // 					return;
 // 				}
 // 				
@@ -942,7 +942,7 @@ void CWndSelectServer::OnInitialUpdate()
 }
 BOOL CWndSelectServer::Process()
 {
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	if( g_tmCurrent > m_dwChangeBannerTime )
 // 	{
 // 		m_dwChangeBannerTime = g_tmCurrent+SEC(10);
@@ -962,7 +962,7 @@ BOOL CWndSelectServer::Initialize(CWndBase* pWndParent,DWORD dwStyle)
 
 void CWndSelectServer::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat )
 {
-//  flyingjin :배너 삭제
+//  flyingjin : Banner removed
 // 	CPoint pt;
 // 	LPWNDCTRL lpWndCtrl;
 // 	
@@ -981,14 +981,14 @@ void CWndSelectServer::Connected()
 //	g_Neuz.WaitLoading();
 //#endif
 
-	//gmpbigsun( 20120719 ) : 다음 캐릭터 선택창을 만들기위한 필수 로딩요소 로딩을 기다린다.
+	//gmpbigsun( 20120719 ) : Waits for the loading elements required to build the next character selection window to load.
 	DWORD dwSafeTime = 0;
 	do
 	{
 		++dwSafeTime;
-		Sleep( 100 );		//0.1초
+		Sleep( 100 );		//0.1 sec
 	}
-	while( FALSE == prj.m_bLoadedMoverProp && dwSafeTime < 2000 );		//200초 이상이 걸렷다면 오류라고 볼수있다. 무한대기상태를 풀어준다.
+	while( FALSE == prj.m_bLoadedMoverProp && dwSafeTime < 2000 );		//If it took 200 seconds or more, it can be considered an error. Releases the infinite wait state.
 
 	g_WndMng.CloseMessageBox();
 	g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_SELECT_CHAR );
@@ -1054,9 +1054,9 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 							long lBusy	= (long)( lMax * 0.8 );
 
 							if( lCount < lBusy )	
-								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_NORMAL));	//"정상"
+								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_NORMAL));	//"Normal"
 							else if( lCount < lMax )		
-								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_BUSY));		//"혼잡"
+								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_BUSY));		//"Congested"
 							else	
 								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_FULL) );
 
@@ -1162,7 +1162,7 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			{
 				// Can't connect to server
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0043) ) );
-//				g_WndMng.OpenMessageBox( _T( "접속할 수 없습니다. 네트워크 상태를 확인하십시오." ) );
+//				g_WndMng.OpenMessageBox( _T( "Cannot connect. Please check the network status." ) );
 				CNetwork::GetInstance().OnEvent( LOGIN_CONNECT_FAIL );
 				break;
 			}
@@ -1193,7 +1193,7 @@ BOOL CWndSelectServer::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 	case 101:
 		break;
 	case 102:
-		//g_WndMng.OpenCustomBox("종료하시겠습니까?",new CWndExitBox);
+		//g_WndMng.OpenCustomBox("Do you want to exit?",new CWndExitBox);
 		break;
 	case 1000:
 		break;
@@ -1376,7 +1376,7 @@ BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		//////////////////////////////////////////////////////////////////////////
 		// BEGIN110125
 
-		// 국가별 캐릭터 삭제 키값 정리 요..
+		// Need to sort out the character deletion key values per country..
 
 		if( ( g_Neuz.m_bThroughPortal && g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_KOR && g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
 			|| ( g_xFlyffConfig->GetMainLanguage() == LANG_USA )
@@ -1387,7 +1387,7 @@ BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		switch( g_xFlyffConfig->GetMainLanguage() )
 		{
-		// 캐릭 삭제 키 2차 비번 사용 국가
+		// Countries that use the secondary password as the character deletion key
 		case LANG_KOR:
 		case LANG_JAP:
 		case LANG_GER:
@@ -1458,7 +1458,7 @@ CWndSelectChar::CWndSelectChar()
 	m_dwMotion[ 1 ] = MTI_SITSTAND;
 	m_dwMotion[ 2 ] = MTI_SITSTAND;
 	SetPutRegInfo( FALSE );
-	m_CreateApply = TRUE; //서버통합 관련 특정 기간 캐릭터 생성 금지.
+	m_CreateApply = TRUE; //Character creation prohibited for a specific period related to server merge.
 	m_dwHighAlpha = 0;
 }
 CWndSelectChar::~CWndSelectChar()
@@ -1552,11 +1552,11 @@ BOOL CWndSelectChar::Process()
 	/*
 	 *	
 
-	ANILOOP_1PLAY			(0x00000001)			// 한번 플레이후 끝.
-	ANILOOP_CONT			(0x00000002)			// 한번 플레이후 마지막 동작으로
-	ANILOOP_LOOP			(0x00000004)			// 반복
-	ANILOOP_RETURN			(0x00000008)			// 왕복 - 사용되지 않음.
-	ANILOOP_BACK			(0x00000010)			// 뒤에서 부터. - 사용되지 않음
+	ANILOOP_1PLAY			(0x00000001)			// Ends after playing once.
+	ANILOOP_CONT			(0x00000002)			// After playing once, stays on the last motion
+	ANILOOP_LOOP			(0x00000004)			// Repeat
+	ANILOOP_RETURN			(0x00000008)			// Round trip - not used.
+	ANILOOP_BACK			(0x00000010)			// From the back. - not used
 
 	 */
 
@@ -1576,7 +1576,7 @@ BOOL CWndSelectChar::Process()
 			int nMover = (pMover->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
 			if( m_nSelectCharacter == i )
 			{
-				// 완전히 일어났나? 그렇다면 MTI_STAND로 변경 
+				// Fully stood up? If so, change to MTI_STAND
 				if( m_dwMotion[ i ] == MTI_GETUP )
 				{
 					if( pModel->IsEndFrame() && pModel->m_nLoop == ANILOOP_1PLAY )
@@ -1588,7 +1588,7 @@ BOOL CWndSelectChar::Process()
 			}
 			else
 			{
-				// 앉아 있는게 아닌가? 그렇다면 무조건 앉아라. MTI_SIT으로 변경
+				// Not sitting? If so, sit unconditionally. Change to MTI_SIT
 				if( m_dwMotion[ i ] != MTI_SITSTAND )
 				{
 					if( pModel->IsEndFrame() && pModel->m_nLoop == ANILOOP_1PLAY )
@@ -1603,7 +1603,7 @@ BOOL CWndSelectChar::Process()
 						m_dwMotion[ i ] = MTI_SIT;
 					}
 				}
-				// 완전히 앉았나? 그렇다면 MTI_SITSTAND로 변경 
+				// Fully sat down? If so, change to MTI_SITSTAND
 			}
 			pModel->FrameMove();
 		}
@@ -1682,7 +1682,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				}
 			}
 
-			if( m_nSelectCharacter == i )//선택한 캐릭터
+			if( m_nSelectCharacter == i )//Selected character
 			{
 				CRect rectTemp = rect;
 				rectTemp_CharName = m_rcCharName[i];
@@ -1704,7 +1704,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 					m_dwNameColor[i] = 0xff27c4cc;
 			}
-			else//선택받지 못한 캐릭터
+			else//Unselected character
 			{
 
 				m_dwNameColor[i] = 0xff666666;/*0xffCA6544*/
@@ -1717,14 +1717,14 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 // 				p2DRender->RenderFillRect(rectTemp_CharName, D3DCOLOR_ARGB( 255, 233, 233, 233 ) );
 			}
 
-			if(g_Neuz.m_byTotalCharSelectPage > 0) //page수가 0보다 많고
+			if(g_Neuz.m_byTotalCharSelectPage > 0) //When the page count is greater than 0 and
 			{
-				if( g_Neuz.m_byCurrentCharSelectPage == 0 )		// 첫 페이지 일때..
+				if( g_Neuz.m_byCurrentCharSelectPage == 0 )		// When it is the first page..
 				{
 					m_pWndPageRight->SetVisible( TRUE );
 					m_pWndPageLeft->SetVisible( FALSE );
 				}
-				else if( g_Neuz.m_byCurrentCharSelectPage == g_Neuz.m_byTotalCharSelectPage )	// 마지막 페이지 일때..
+				else if( g_Neuz.m_byCurrentCharSelectPage == g_Neuz.m_byTotalCharSelectPage )	// When it is the last page..
 				{
 					m_pWndPageRight->SetVisible( FALSE );
 					m_pWndPageLeft->SetVisible( TRUE );
@@ -1737,7 +1737,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			}			
 			else
 			{
-				if( g_Neuz.m_byTotalCharNum  <= MAX_CHARACTER_SLOT )	// 캐릭터가 3개 이하일때..
+				if( g_Neuz.m_byTotalCharNum  <= MAX_CHARACTER_SLOT )	// When there are 3 or fewer characters..
 				{
 					m_pWndPageRight->SetVisible( FALSE );
 					m_pWndPageLeft->SetVisible( FALSE );
@@ -1773,7 +1773,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 
 			//rect = GetClientRect();
 
-			// 뷰포트 세팅 
+			// Viewport setting
 			D3DVIEWPORT9 viewport;
 
 			viewport.X      = p2DRender->m_ptOrigin.x + rect.left;
@@ -1792,14 +1792,14 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 
 			CRect rectViewport( 0, 0, viewport.Width, viewport.Height );
 
-			// 프로젝션 
+			// Projection
 			D3DXMATRIX matProj;
 			D3DXMatrixIdentity( &matProj );
 			FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
 			D3DXMatrixPerspectiveFovLH( &matProj, D3DX_PI/4.0f, fAspect, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 			pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 
-			// 카메라 
+			// Camera
 			D3DXMATRIX  matView;
 			D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vecPos(  0.0f, 0.5f, -3.5f );
@@ -1808,13 +1808,13 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 
 			pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
-			// 월드 
+			// World
 			D3DXMATRIXA16 matWorld;
 			D3DXMATRIXA16 matScale;
 			D3DXMATRIXA16 matRot;
 			D3DXMATRIXA16 matTrans;
 
-			// 초기화 
+			// Initialization
 			D3DXMatrixIdentity(&matScale);
 			D3DXMatrixIdentity(&matRot);
 			D3DXMatrixIdentity(&matTrans);
@@ -1828,7 +1828,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 			pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-			// 랜더링 
+			// Rendering
 			pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 			pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 			pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
@@ -1875,7 +1875,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				nVisibleParts = PARTS_CAP;
 				nInVisibleParts = 0;
 			}			
-			// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 없는경우
+			// Should the helmet hide the hair?  // When there is no inventory
 			DWORD dwId	= g_Neuz.m_apPlayer[i]->m_aEquipInfo[nInVisibleParts].dwItemID;
 			PT_ITEM_SPEC pItemProp = NULL;
 			O3D_ELEMENT* pElement = NULL;
@@ -1889,22 +1889,22 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 
 				if( pItemProp && pItemProp->dwBasePartsIgnore != NULL_ID )
 				{
-					//v19 외형변경 처리
-					if( 0 == g_Neuz.m_apPlayer[i]->m_aEquipInfo[nInVisibleParts].dwLooksChangeItemID && 0 == g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwItemID ) //gmpbigsun( 20120604 ), #24885 : 얼굴사라짐 버그수정
+					//v19 appearance change handling
+					if( 0 == g_Neuz.m_apPlayer[i]->m_aEquipInfo[nInVisibleParts].dwLooksChangeItemID && 0 == g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwItemID ) //gmpbigsun( 20120604 ), #24885 : Fixed face disappearing bug
 						pElement = pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 				}
 
-				// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+				// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 				DWORD dwParts = nVisibleParts;
 				dwId	= g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwItemID;
 										
-				//PARTS_HAT이 없다면 CAP으로 대체한후 외형변경되어있다면 외형변경된 ItemID를 뽑아냄
+				//If there is no PARTS_HAT, substitute CAP and, if the appearance was changed, extract the appearance-changed ItemID
 				if( 0 == dwId )
 				{
 					dwParts = nInVisibleParts;
 					dwId = g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwItemID;
 
-					//v19 외형변경 처리
+					//v19 appearance change handling
 					if( 0 != g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwLooksChangeItemID )
 						dwId = g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwLooksChangeItemID;
 				}
@@ -1914,7 +1914,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 						dwId = g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwLooksChangeItemID;
 				}
 
-				//최종 처리
+				//Final processing
 				if( 0 != dwId )
 				{
 					if( !(g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].byFlag & FLItemElem::expired) )
@@ -1937,13 +1937,13 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			}
 			else
 			{
-				// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+				// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 				dwId	= g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwItemID;
 				if( dwId != 0 )
 				{
 					if( !(g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].byFlag & FLItemElem::expired) )
 					{						
-						//v19 외형변경 처리
+						//v19 appearance change handling
 						if( 0 != g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwLooksChangeItemID )
 							dwId = g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwLooksChangeItemID;
 
@@ -1990,23 +1990,23 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				pWndAccept->EnableWindow( TRUE );
 				pWndDelete->EnableWindow( TRUE );
 
-				pWndCreate->EnableWindow(FALSE); // 생성버튼 비활성
+				pWndCreate->EnableWindow(FALSE); // Disable the create button
 			}
 			else
 			{
-				if( g_Neuz.m_byTotalCharNum  >= MAX_CHARACTER_SLOT )	// 캐릭터가 3개 이상일때
+				if( g_Neuz.m_byTotalCharNum  >= MAX_CHARACTER_SLOT )	// When there are 3 or more characters
 				{
-					pWndCreate->EnableWindow(FALSE); // 생성버튼 비활성
+					pWndCreate->EnableWindow(FALSE); // Disable the create button
 				}
 				else
 				{
-					if( g_Neuz.m_byCurrentCharSelectPage == 0 )		// 첫 페이지 일때..
+					if( g_Neuz.m_byCurrentCharSelectPage == 0 )		// When it is the first page..
 					{
-						pWndCreate->EnableWindow(TRUE); // 생성버튼 활성
+						pWndCreate->EnableWindow(TRUE); // Enable the create button
 					}
 					else
 					{
-						pWndCreate->EnableWindow(FALSE); // 생성버튼 비활성
+						pWndCreate->EnableWindow(FALSE); // Disable the create button
 					}
 				}
 				pWndAccept->EnableWindow( FALSE );
@@ -2036,7 +2036,7 @@ void CWndSelectChar::UpdateCharacter()
 		CMover* pMover = g_Neuz.m_apPlayer[i];
 		if( pMover )
 		{
-			// 장착, 게이지에 나올 캐릭터 오브젝트 설정 
+			// Set the character object to appear in the equipment and gauge
 			int nMover = (pMover->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
 			m_pBipedMesh[ i ] = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 			if( i == m_nSelectCharacter )
@@ -2158,7 +2158,7 @@ void CWndSelectChar::OnInitialUpdate()
 // 		rect.OffsetRect( 170, 0 );
 // 	}
 // 	
-	//서버통합 관련 특정 기간 캐릭터 생성 금지. 2007/01/02 ~ 2007/01/11 에만 사용.
+	//Character creation prohibited for a specific period related to server merge. Used only 2007/01/02 ~ 2007/01/11.
 #if defined( __MAINSERVER )
 /*	if(g_Option.m_nSer != 1)
 	{
@@ -2206,7 +2206,7 @@ void CWndSelectChar::Connected()
 
 	CNetwork::GetInstance().OnEvent( LOGIN_REQ_PREJOIN );
 
-	// ata2k - (1)시간 저정
+	// ata2k - (1) Save time
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_USA )
 		g_Neuz.m_dwTimeOutDis = GetTickCount() + SEC( 30 );
 	else
@@ -2231,13 +2231,13 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				}
 
 				g_dpLoginClient.DeleteDPObject();
-				Sleep( 1000 );	// 임시.
+				Sleep( 1000 );	// Temporary.
 
 				if( !g_dpCertified.ConnectToServer( g_xFlyffConfig->GetCertifierAddr(), PN_CERTIFIER, FLXORProtocol::GetInstance(), TRUE ) )
 				{
 					// Can't connect to server
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0043) ) );
-//					g_WndMng.OpenMessageBox( _T( "접속할 수 없습니다. 네트워크 상태를 확인하십시오." ) );
+//					g_WndMng.OpenMessageBox( _T( "Cannot connect. Please check the network status." ) );
 					CNetwork::GetInstance().OnEvent( CERT_CONNECT_FAIL );
 					break;
 				}
@@ -2260,7 +2260,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 		case WIDC_CREATE: // Create
 			if( m_nSelectCharacter != -1 && g_Neuz.m_apPlayer[ m_nSelectCharacter ] == NULL )
 			{
-				if(m_CreateApply) //서버통합 관련 특정 기간 캐릭터 생성 금지.
+				if(m_CreateApply) //Character creation prohibited for a specific period related to server merge.
 				{	
 					u_short uSlot	= (u_short)m_nSelectCharacter;
 					Destroy();
@@ -2272,7 +2272,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				}
 				else
 				{
-//					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CREATECHAR_WARNNING) ) ); //Message : 서버통합 관련 특정 기간 캐릭터 생성 금지.
+//					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CREATECHAR_WARNNING) ) ); //Message : Character creation prohibited for a specific period related to server merge.
 				}
 			}
 			break;
@@ -2333,7 +2333,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				else
 				{
 					g_WndMng.OpenCustomBox( _T( prj.GetText(TID_DIAG_0064) ), new CWndConnectingBox );
-					//g_WndMng.OpenCustomBox( _T( "로딩중입니다. 잠시만 기다려 주십시오." ), new CWndConnectingBox );
+					//g_WndMng.OpenCustomBox( _T( "Loading. Please wait a moment." ), new CWndConnectingBox );
 
 					if( g_DPlay.Connect( g_Neuz.m_lpCacheAddr, g_xFlyffConfig->GetCachePort() ) )
 					{						
@@ -2392,7 +2392,7 @@ BOOL CWndSelectChar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	case 101:
 		break;
 	case 102:
-		//g_WndMng.OpenCustomBox("종료하시겠습니까?",new CWndExitBox);
+		//g_WndMng.OpenCustomBox("Do you want to exit?",new CWndExitBox);
 		break;
 	case 1000:
 		break;
@@ -2442,12 +2442,12 @@ BOOL CWndSelectChar::SetMotion( CModelObject* pModel, DWORD dwIndex, DWORD dwMot
 	DWORD	dwOrigMotion = dwMotion;
 	/*
 static DWORD m_dwOrigMotion = MTI_STAND;
-	if( dwMotion == m_dwOrigMotion )	// 같은 모션을 하라고 했는데...
+	if( dwMotion == m_dwOrigMotion )	// Told to do the same motion, but...
 	{
-		if( nLoop == ANILOOP_LOOP )		return FALSE;	// 루핑모드 이면 걍 리턴
-		if( pModel->m_bEndFrame == FALSE )		// 아직 애니메이션중일때는 
-			return FALSE;						// 취소.
-		if( pModel->m_bEndFrame && nLoop == ANILOOP_CONT )	// 애니메이션이 끝난상태고 지속모드면 마지막 프레임으로 지속
+		if( nLoop == ANILOOP_LOOP )		return FALSE;	// If looping mode, just return
+		if( pModel->m_bEndFrame == FALSE )		// While the animation is still playing 
+			return FALSE;						// Cancel.
+		if( pModel->m_bEndFrame && nLoop == ANILOOP_CONT )	// If the animation has ended and it is continue mode, stay on the last frame
 			return FALSE;
 	}
 	*/
@@ -2474,7 +2474,7 @@ void CWndSelectChar::SelectCharacter( int i )
 			if( pModel )
 				SetMotion( pModel, nMover, MTI_GETUP, ANILOOP_1PLAY, 0 );
 			m_dwMotion[ i ] = MTI_GETUP;
-			//pModel->SetMotion( MTI_SIT, ANILOOP_1PLAY ); // idle2 액션 
+			//pModel->SetMotion( MTI_SIT, ANILOOP_1PLAY ); // idle2 action
 
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP && g_Option.m_bVoice )
 			{
@@ -2599,11 +2599,11 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Name" ) ); y += 50;
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Job" ) ); y += 30;
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Gender" ) ); y += 30;
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Style" ) ); y += 30; // 머리카락 모양 
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Color" ) ); y += 30; // 피부색 및 얼굴 
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Face" ) ); y += 30; // 피부색 및 얼굴 
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Style" ) ); y += 30; // Hair shape 
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Color" ) ); y += 30; // Skin color and face 
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Face" ) ); y += 30; // Skin color and face 
 	*/
-	//p2DRender->TextOut( rect.left, rect.top + y, _T( "Costume" ) ); y += 30; // 피부색 및 얼굴 
+	//p2DRender->TextOut( rect.left, rect.top + y, _T( "Costume" ) ); y += 30; // Skin color and face
 	//p2DRender->TextOut( rect.left, rect.top +130, _T( "Skin Color" ) );
 	//DRender->TextOut( rect.left, rect.top +220, _T( "Underwear" ) );
 	//p2DRender->TextOut( rect.left, rect.top +130, _T( "Underwear" ) );
@@ -2670,7 +2670,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	*/
 
 
-	// 뷰포트 세팅 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + 280;
@@ -2689,7 +2689,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 
 	CRect rectViewport( 0, 0, viewport.Width, viewport.Height );
 /*
-	// 프로젝션 
+	// Projection 
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
@@ -2707,7 +2707,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixOrthoLH( &matProj, w, h, 1.0f, 10.0f );
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 
-	// 카메라 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.0f, -5.0f );
@@ -2731,13 +2731,13 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialization
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot);
 	D3DXMatrixIdentity(&matTrans);
@@ -2751,7 +2751,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// 랜더링 
+	// Rendering
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
@@ -2868,7 +2868,7 @@ void CWndCreateChar::SetSex( int nSex )
 	if( nSex == SEX_MALE )
 		prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND );
 	else
-		prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND2 ); // 포니테일 앞으로 
+		prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND2 ); // Ponytail to the front
 
 	memset( m_Player.m_aEquipInfo, 0, sizeof(m_Player.m_aEquipInfo) );
 // 	{
@@ -2935,18 +2935,18 @@ DWORD IsValidPlayerName( CString& strName )
 
 	LPCTSTR lpszString = strName;
 	if( strName.IsEmpty() )
-		return TID_DIAG_0031;			// "이름을 입력하십시오."
+		return TID_DIAG_0031;			// "Please enter a name."
 
 //sun: 10, __RULE_0615
-	// "이름은 한글 2자 이상, 8자 이하로 입력하십시오."
-	// "이름은 영문 4자 이상, 16자 이하로 입력하십시오."
+	// "Enter a name of 2 to 8 Korean characters."
+	// "Enter a name of 4 to 16 English characters."
 	if( strName.GetLength() < 4 || strName.GetLength() > 16 )
 		return TID_DIAG_RULE_0;
 
 	char c = strName[ 0 ];
 
 	if( ( c >= '0' && c <= '9' ) && !IsMultiByte( lpszString ) )
-		return TID_DIAG_0012;			// "명칭에 첫글자를 숫자로 사용할 수 없습니다."
+		return TID_DIAG_0012;			// "The first character of the name cannot be a digit."
 
 	int j;
 	switch( g_xFlyffConfig->GetMainLanguage() )
@@ -2956,7 +2956,7 @@ DWORD IsValidPlayerName( CString& strName )
 		{
 			c = strName[ j ];
 			if( IsNative( &lpszString[ j ] ) == FALSE && ( isalnum( c ) == FALSE || iscntrl( c ) ) )		
-				return TID_DIAG_0013;	// 명칭에 콘트롤이나 스페이스, 특수 문자를 사용할 수 없습니다.	
+				return TID_DIAG_0013;	// Control characters, spaces, and special characters cannot be used in the name.	
 		}
 		break;
 	case LANG_TWN:
@@ -3061,7 +3061,7 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					|| prj.IsAllowedLetter( string ) == FALSE		//sun: 10, __RULE_0615
 					)
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_DIAG_0020) );	// "사용할수 없는 이름입니다"
+					g_WndMng.OpenMessageBox( prj.GetText(TID_DIAG_0020) );	// "This name cannot be used"
 					return TRUE;
 				}
 
@@ -3071,29 +3071,29 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				FLASSERT( pWnd2ndPasswordConfirm );
 				if( strcmp( pWnd2ndPassword->GetString(), _T( "" ) ) == 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR01 ) );	// 2차 비밀번호를 입력하여 주십시오.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR01 ) );	// Please enter the secondary password.
 					return TRUE;
 				}
 				if( static_cast< int >( strlen( pWnd2ndPassword->GetString() ) ) < MAX_2ND_PASSWORD_NUMBER )
 				{
 					CString strError = _T( "" );
 					strError.Format( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR02 ), MAX_2ND_PASSWORD_NUMBER );
-					g_WndMng.OpenMessageBox( strError );	// 2차 비밀번호는 숫자 %d자리로만 입력해야 합니다.
+					g_WndMng.OpenMessageBox( strError );	// The secondary password must be entered as exactly %d digits.
 					return TRUE;
 				}
 				if( strcmp( pWnd2ndPassword->GetString(), _T( "0000" ) ) == 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR03 ) );	// 입력하신 비밀번호는 2차 비밀번호로 사용할 수 없습니다.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR03 ) );	// The password you entered cannot be used as a secondary password.
 					return TRUE;
 				}
 				if( strcmp( pWnd2ndPasswordConfirm->GetString(), _T( "" ) ) == 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR04 ) );	// 2차 비밀번호 확인을 입력하여 주십시오.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR04 ) );	// Please enter the confirmation of the secondary password.
 					return TRUE;
 				}
 				if( strcmp( pWnd2ndPassword->GetString(), pWnd2ndPasswordConfirm->GetString() ) != 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR05 ) );	// 2차 비밀번호 확인이 2차 비밀번호와 일치하지 않습니다.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR05 ) );	// The secondary password confirmation does not match the secondary password.
 					return TRUE;
 				}
 

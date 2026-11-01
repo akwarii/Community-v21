@@ -1,7 +1,7 @@
 #ifndef __FLSINGLETON_H__
 #define __FLSINGLETON_H__
 
-// vc2003 컴파일러에서 인스턴스를 여러번 생성시키는 버그가 있음
+// The vc2003 compiler has a bug that creates instances multiple times
 
 //template < class _Type >
 //class FLSingleton

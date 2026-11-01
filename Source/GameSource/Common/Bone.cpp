@@ -50,7 +50,7 @@ void	CBones :: Destroy( void )
 }
 
 //
-//  뼈대들중에서 nID값을 가지는 뼈대를 찾음
+//  Find the bone with the given nID among the bones
 //
 /*
 BONE	*CBones :: FindBone( int nID )
@@ -92,7 +92,7 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 		return FAIL;
 	}
 
-	// ID읽기를 넣음.
+	// Added reading of ID.
 	resFp.Read( &m_nID, 4, 1 );
 
 	if( strlen( szFileName ) > sizeof(m_szName) )
@@ -102,40 +102,40 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 		return FAIL;
 	}
 
-	// 파일명 카피
+	// Copy file name
 	FLStrcpy( m_szName, _countof( m_szName ), szFileName );
 
-	resFp.Read( &nNumBone, 4, 1 );			// 본 개수 읽음
+	resFp.Read( &nNumBone, 4, 1 );			// Read bone count
 	m_nMaxBone = nNumBone;
-	m_pBones = new BONE[ nNumBone ];			// 본 개수 만큼 할당
+	m_pBones = new BONE[ nNumBone ];			// Allocate as many as the bone count
 	memset( m_pBones, 0, sizeof(BONE) * nNumBone );		// zero clear
 
 	for( i = 0; i < nNumBone; i ++ )
 	{
-		resFp.Read( &nLen, 4, 1 );		// 널 포함길이
-		resFp.Read( m_pBones[i].m_szName,		nLen, 1 );		// bone node 이름 저장
+		resFp.Read( &nLen, 4, 1 );		// Length including null
+		resFp.Read( m_pBones[i].m_szName,		nLen, 1 );		// Store bone node name
 		resFp.Read( &m_pBones[i].m_mTM,			sizeof(D3DXMATRIX), 1 );			// World(Object) TM
 		resFp.Read( &m_pBones[i].m_mInverseTM,	sizeof(D3DXMATRIX), 1 );			// Inv NODE TM
 		resFp.Read( &m_pBones[i].m_mLocalTM,		sizeof(D3DXMATRIX), 1 );			// LocalTM
 		resFp.Read( &m_pBones[i].m_nParentIdx,	4, 1 );								// parent bone index
-		if( _strcmpi( m_pBones[i].m_szName + 6, "r hand") == 0 )	// 부모이름이 R Hand면...
+		if( _strcmpi( m_pBones[i].m_szName + 6, "r hand") == 0 )	// If the parent name is R Hand...
 			m_nRHandIdx = i;
-		if( _strcmpi( m_pBones[i].m_szName + 6, "l hand") == 0 )	// 부모이름이 L Hand면...
+		if( _strcmpi( m_pBones[i].m_szName + 6, "l hand") == 0 )	// If the parent name is L Hand...
 			m_nLHandIdx = i;
-		if( _strcmpi(m_pBones[i].m_szName + 6, "l forearm") == 0 )	// 부모이름이 L ForeArm면...
+		if( _strcmpi(m_pBones[i].m_szName + 6, "l forearm") == 0 )	// If the parent name is L ForeArm...
 			m_nLArmIdx = i;
-		if( _strcmpi(m_pBones[i].m_szName + 6, "r forearm") == 0 )	// 부모이름이 R ForeArm면...
+		if( _strcmpi(m_pBones[i].m_szName + 6, "r forearm") == 0 )	// If the parent name is R ForeArm...
 			m_nRArmIdx = i;
 	}
 
 	resFp.Read( &m_bSendVS, 4, 1 );
 	
-	// 오른손 무기쥐는 위치의 행렬
+	// Matrix of the right-hand weapon grip position
 	resFp.Read( &m_mLocalRH, sizeof(D3DXMATRIX), 1 );
 	resFp.Read( &m_mLocalShield, sizeof(D3DXMATRIX), 1 );
 	resFp.Read( &m_mLocalKnuckle, sizeof(D3DXMATRIX), 1 );
 	
-	// m_vEvent가 추가된 버전.
+	// Version with m_vEvent added.
 //	int		nParentIdx[4];
 	if( nVer == 5 )
 	{
@@ -153,7 +153,7 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 		resFp.Read( &m_mLocalLH, sizeof(D3DXMATRIX), 1 );
 	}
 
-	// 포인터로 할당.
+	// Allocate as a pointer.
 //	for( i = 0; i < 4; i ++ )
 //	{
 //		m_pEventParent[i] = &m_pBones[ nParentIdx[i] ];
@@ -161,10 +161,10 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 
 	resFp.Close();
 
-	// 부모 포인터를 셋팅
+	// Set the parent pointer
 	for( i = 0; i < nNumBone; i ++ )
 	{
-		if( m_pBones[i].m_nParentIdx == -1 )			// 부모가 없으면 부모포인터는 널
+		if( m_pBones[i].m_nParentIdx == -1 )			// If there is no parent, the parent pointer is null
 			m_pBones[i].m_pParent = NULL;
 		else
 			m_pBones[i].m_pParent = &m_pBones[ m_pBones[i].m_nParentIdx ];
@@ -209,9 +209,9 @@ void	CBonesMng :: Destroy( void )
 	m_mapBones.clear();
 }
 
-// 본 파일Load요청이 들어오면 파일을 읽어 메모리에 적재한다.
-// 적재할땐 중복된것은 이미 로딩되었던 본의 포인터를 리턴한다.
-// 파일의 첫머리에 고유 아이디를 넣어서 검색할때 파일이름으로 하지말고 아이디로 하도록 한다.
+// When a bone file Load request comes in, read the file and load it into memory.
+// When loading, duplicates return the pointer of the bone that was already loaded.
+// Put a unique ID at the start of the file so lookups use the ID instead of the file name.
 CBones *CBonesMng :: LoadBone( LPCTSTR szFileName )
 {
 //sun: 12, // __LEAK_0827
@@ -222,7 +222,7 @@ CBones *CBonesMng :: LoadBone( LPCTSTR szFileName )
 	std::map<std::string, CBones*>::iterator i	= m_mapBones.find( sFile );
 	if( i != m_mapBones.end() )
 		return i->second;
-	// 로딩된게 아니었다면.  실제로 데이타 읽음.
+	// If it was not already loaded, actually read the data.
 	CBones* pBones	= new CBones;
 	if( pBones->LoadBone( szFileName ) == FAIL )
 	{
@@ -285,7 +285,7 @@ CMotion *CMotionMng :: LoadMotion( LPCTSTR szFileName )
 	if( i != m_mapMotions.end() )
 		return i->second;
 
-	// 로딩된게 아니었다면.  실제로 데이타 읽음.
+	// If it was not already loaded, actually read the data.
 	CMotion* pMotion	= new CMotion;
 	if( pMotion->LoadMotion( szFileName ) == FAIL )
 	{
@@ -381,7 +381,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 		return FAIL;
 	}
 
-	// ID읽기를 넣음.
+	// Added reading of ID.
 	resFp.Read( &m_nID, 4, 1 );
 
 	if( strlen( szFileName ) > sizeof(m_szName) )
@@ -391,14 +391,14 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 		return FAIL;
 	}
 
-	// 파일명 카피
+	// Copy file name
 	FLStrcpy( m_szName, _countof( m_szName ), szFileName );
 	
 	resFp.Read( &m_fPerSlerp, sizeof(float), 1 );		// 
 	resFp.Seek( 32, SEEK_CUR );		// reserved
 
-	resFp.Read( &nNumBone, 4, 1 );			// 뼈대 갯수 읽음
-	resFp.Read( &nNumFrame, 4, 1 );		// 애니메이션 프레임 개수 읽음
+	resFp.Read( &nNumBone, 4, 1 );			// Read bone count
+	resFp.Read( &nNumFrame, 4, 1 );		// Read animation frame count
 	m_nMaxFrame = nNumFrame;
 	m_nMaxBone = nNumBone;
 
@@ -411,34 +411,34 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 
 	// path 
 	int nTemp;
-	resFp.Read( &nTemp, 4, 1 );	// path정보가 있는가?
+	resFp.Read( &nTemp, 4, 1 );	// Is there path info?
 	if( nTemp )
 	{
 		m_pPath = new D3DXVECTOR3[ nNumFrame ];
-		resFp.Read( m_pPath, sizeof(D3DXVECTOR3) * nNumFrame, 1 );		// nNumFrame만큼 한방에 읽어버리기.
+		resFp.Read( m_pPath, sizeof(D3DXVECTOR3) * nNumFrame, 1 );		// Read nNumFrame frames in one go.
 	}
 
 	//
-	// TM_Animation 데이타 읽음.
+	// Read TM_Animation data.
 	ReadTM( &resFp, nNumBone, nNumFrame );
 	
-	// 프레임 속성 읽음.
+	// Read frame attributes.
 	resFp.Read( m_pAttr, sizeof(MOTION_ATTR) * nNumFrame, 1 );
 
-	resFp.Read( &m_nMaxEvent, 4, 1 );	// 이벤트 좌표 저장
+	resFp.Read( &m_nMaxEvent, 4, 1 );	// Store event coordinates
 	if( m_nMaxEvent > 0 )
 		resFp.Read( m_vEvent, sizeof(D3DXVECTOR3) * m_nMaxEvent, 1 );
 	
 
 	resFp.Close();
 
-//	m_vPivot = m_pMotion[0].m_vPos;			// Bip01의 POS값을 받음.  골반의 기준 좌표다.
+//\tm_vPivot = m_pMotion[0].m_vPos;\t\t\t// Receives the POS value of Bip01.  It is the reference coordinate of the pelvis.
 
 	return SUCCESS;
 }
 
 //
-//  Motion의 core부분을 읽음. 외부에서 단독 호출 가능.
+//  Reads the core part of Motion. Can be called standalone from outside.
 //
 void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 {
@@ -446,11 +446,11 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 	int		nFrame = 0;
 	int		i = 0;
 
-	m_nMaxBone = nNumBone;		// LoadMotion()에서 불려졌다면 이부분은 필요없으나 ReadTM만 따로 불릴 일이 있으면 이게 필요하다.
+	m_nMaxBone = nNumBone;		// Not needed if called from LoadMotion(), but needed if ReadTM is ever called separately.
 	m_nMaxFrame = nNumFrame;
 
-	//--- 뼈대구성정보 읽음.
-	m_pBoneInfo = new BONE[ nNumBone ];			// 본 개수 만큼 할당
+	//--- Read skeleton structure info.
+	m_pBoneInfo = new BONE[ nNumBone ];			// Allocate as many as the bone count
 	memset( m_pBoneInfo, 0, sizeof(BONE) * nNumBone );		// zero clear
 	
 	int		nLen;
@@ -460,39 +460,39 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 		if( nLen > 32 )		
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s bonename is too long" ), m_szName );
 
-		file->Read( m_pBoneInfo[i].m_szName,	nLen, 1 );		// bone node 이름
+		file->Read( m_pBoneInfo[i].m_szName,	nLen, 1 );		// bone node name
 		file->Read( &m_pBoneInfo[i].m_mInverseTM,	sizeof(D3DXMATRIX), 1 );			// Inv NODE TM
 		file->Read( &m_pBoneInfo[i].m_mLocalTM,		sizeof(D3DXMATRIX), 1 );			// LocalTM
 		file->Read( &m_pBoneInfo[i].m_nParentIdx,	4, 1 );								// parent bone index
 	}
 	
-	// 부모 포인터를 셋팅
+	// Set the parent pointer
 	for( i = 0; i < nNumBone; i ++ )
 	{
-		if( m_pBoneInfo[i].m_nParentIdx == -1 )			// 부모가 없으면 부모포인터는 널
+		if( m_pBoneInfo[i].m_nParentIdx == -1 )			// If there is no parent, the parent pointer is null
 			m_pBoneInfo[i].m_pParent = NULL;
 		else
 			m_pBoneInfo[i].m_pParent = &m_pBoneInfo[ m_pBoneInfo[i].m_nParentIdx ];
 	}
 	
 
-	file->Read( &nNumSize, 4, 1 );			// 프레임 사이즈 읽음 - 메모리 풀 사이즈
-	//--- 모션 읽음.
-	m_pMotion		= new TM_ANIMATION[ nNumSize ];		// 메모리 풀
+	file->Read( &nNumSize, 4, 1 );			// Read frame size - memory pool size
+	//--- Read motion.
+	m_pMotion		= new TM_ANIMATION[ nNumSize ];		// Memory pool
 	m_pBoneFrame	= new BONE_FRAME[ nNumBone ];
 	m_pAttr			= new MOTION_ATTR[ nNumFrame ];
-	memset( m_pAttr, 0, sizeof(MOTION_ATTR) * nNumFrame );	// nNumSize였는데 nNumFrame이 맞는거 같다.
+	memset( m_pAttr, 0, sizeof(MOTION_ATTR) * nNumFrame );	// It was nNumSize, but nNumFrame seems to be correct.
 	TM_ANIMATION	*p = m_pMotion;
 	int		nCnt = 0;
 	
-	// 뼈대 수 만큼 루프
+	// Loop over the number of bones
 	for( i = 0; i < nNumBone; i ++ )
 	{
 		file->Read( &nFrame, 4, 1 );
-		if( nFrame == 1 )		// 1이면 현재 뼈대에 프레임 있음
+		if( nFrame == 1 )		// If 1, the current bone has frames
 		{
 			m_pBoneFrame[i].m_pFrame = p;
-			file->Read( m_pBoneFrame[i].m_pFrame, sizeof(TM_ANIMATION) * nNumFrame, 1 );		// 한방에 읽어버리기.
+			file->Read( m_pBoneFrame[i].m_pFrame, sizeof(TM_ANIMATION) * nNumFrame, 1 );		// Read in one go.
 			p += nNumFrame;
 			nCnt += nNumFrame;
 //			for( j = 0; j < nNumFrame; j ++ )
@@ -503,11 +503,11 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 //				p ++;
 //				nCnt ++;
 //			}
-		} else			// 현재 뼈대에 프레임 없음
+		} else			// The current bone has no frames
 		{
-			file->Read( &(m_pBoneFrame[i].m_mLocalTM), sizeof(D3DXMATRIX), 1 );			// 프레임이 없으면 LocalTM만 읽고
+			file->Read( &(m_pBoneFrame[i].m_mLocalTM), sizeof(D3DXMATRIX), 1 );			// If there are no frames, read only LocalTM
 			m_pBoneFrame[i].m_pFrame = NULL;
-			// m_mLocalTM에 넣었으므로 메모리 풀에는 넣을필요 없다.
+			// It was put into m_mLocalTM, so it does not need to go into the memory pool.
 		}
 	}
 	
@@ -518,60 +518,60 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 }
 
 //
-// 뼈대의 애니메이션
+// Bone animation
 // 
 void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, float fFrameCurrent, int nNextFrame, int nFrameOld, BOOL bMotionTrans, float fBlendWeight )
 {
 	int		i;
-	BONE	*pBone = m_pBoneInfo;		// 이 모델의 뼈대 시작 포인터.
-	TM_ANIMATION	*pFrame = NULL;					// 현재 프레임
-	TM_ANIMATION	*pNext = NULL;					// 다음 프레임
-	TM_ANIMATION	*pFrameOld = NULL;				// 이전모션의 프레임
+	BONE	*pBone = m_pBoneInfo;		// Start pointer of this model's bones.
+	TM_ANIMATION	*pFrame = NULL;					// Current frame
+	TM_ANIMATION	*pNext = NULL;					// Next frame
+	TM_ANIMATION	*pFrameOld = NULL;				// Frame of the previous motion
 //	D3DXMATRIX	*pMatBone = m_mUpdateBone;
-	D3DXMATRIX	*pMatBones = pmUpdateBone;			// 업데이트 매트릭스 리스트 시작 포인터
+	D3DXMATRIX	*pMatBones = pmUpdateBone;			// Start pointer of the update matrix list
 	int			nCurrFrame;
 	float		fSlp;
 	D3DXQUATERNION		qSlerp;
 	D3DXVECTOR3			vSlerp;
 	BONE_FRAME	*pBoneFrame = NULL;
-	BONE_FRAME	*pBoneFrameOld = NULL;		// 본의 계층구조
+	BONE_FRAME	*pBoneFrameOld = NULL;		// Bone hierarchy
 	D3DXMATRIX	m1, m2;
 
-	if( pMotionOld == NULL )	// pMotionOld-> 할때 널참조 에러만 안나게함.
+	if( pMotionOld == NULL )	// Only prevents a null reference error when doing pMotionOld->
 		pMotionOld = this;
 
-	// 애니메이션 동작이 있는 경우
+	// When there is an animation motion
 	i = m_nMaxBone;
-	// 보간을 위한 Slerp 계산.
-	nCurrFrame = (int)fFrameCurrent;				// 소숫점 떼내고 정수부만..
-	fSlp = fFrameCurrent - (float)nCurrFrame;	// 소숫점 부분만 가져옴
+	// Slerp calculation for interpolation.
+	nCurrFrame = (int)fFrameCurrent;				// Strip the decimal part, keep only the integer part..
+	fSlp = fFrameCurrent - (float)nCurrFrame;	// Get only the decimal part
 	/////////////////////////////
 
 //	int	nNextFrame = GetNextFrame();
 	pBoneFrame	  = m_pBoneFrame;
-	pBoneFrameOld = pMotionOld->m_pBoneFrame;		// 이전동작의 뼈대 계층
-	// 뼈대 갯수만큼 루프 돈다
+	pBoneFrameOld = pMotionOld->m_pBoneFrame;		// Bone hierarchy of the previous motion
+	// Loop over the bone count
 	while( i-- )
 	{
 		if( pBoneFrameOld->m_pFrame )
-			pFrameOld = &pBoneFrameOld->m_pFrame[nFrameOld];		// 일단은 0으로 한다.  이전모션의 nCurrFrame도 기억하고 있어야 한다.
+			pFrameOld = &pBoneFrameOld->m_pFrame[nFrameOld];		// For now set it to 0.  The nCurrFrame of the previous motion must also be remembered.
 		else
-			pFrameOld = NULL;		// 일단은 0으로 한다.  이전모션의 nCurrFrame도 기억하고 있어야 한다.
-		if( pBoneFrame->m_pFrame )		// 이 뼈대에 프레임이 있을때
+			pFrameOld = NULL;		// For now set it to 0.  The nCurrFrame of the previous motion must also be remembered.
+		if( pBoneFrame->m_pFrame )		// When this bone has frames
 		{
-			pFrame = &pBoneFrame->m_pFrame[ nCurrFrame ];		// 현재 프레임 포인터 받음
-			pNext  = &pBoneFrame->m_pFrame[ nNextFrame ];		// 다음 프레임 포인터 받음
+			pFrame = &pBoneFrame->m_pFrame[ nCurrFrame ];		// Get the current frame pointer
+			pNext  = &pBoneFrame->m_pFrame[ nNextFrame ];		// Get the next frame pointer
 
-			D3DXQuaternionSlerp( &qSlerp, &pFrame->m_qRot, &pNext->m_qRot, fSlp );	// 보간된 쿼터니언 구함
-			D3DXVec3Lerp( &vSlerp, &pFrame->m_vPos, &pNext->m_vPos, fSlp );		// 보간된 Pos벡터 구함
+			D3DXQuaternionSlerp( &qSlerp, &pFrame->m_qRot, &pNext->m_qRot, fSlp );	// Get the interpolated quaternion
+			D3DXVec3Lerp( &vSlerp, &pFrame->m_vPos, &pNext->m_vPos, fSlp );		// Get the interpolated Pos vector
 
-			if( bMotionTrans )	// 이전 모션과 블렌딩 해야 하는가
+			if( bMotionTrans )	// Do we need to blend with the previous motion
 			{
 				float	fBlendSlp = fBlendWeight;
 				if( pFrameOld )
 				{
-					D3DXQuaternionSlerp( &qSlerp, &pFrameOld->m_qRot, &qSlerp, fBlendSlp );	// 이전모션과 현재 프레임을 블렌딩
-					D3DXVec3Lerp( &vSlerp, &pFrameOld->m_vPos, &vSlerp, fBlendSlp );		// 보간된 Pos벡터 구함
+					D3DXQuaternionSlerp( &qSlerp, &pFrameOld->m_qRot, &qSlerp, fBlendSlp );	// Blend the previous motion and the current frame
+					D3DXVec3Lerp( &vSlerp, &pFrameOld->m_vPos, &vSlerp, fBlendSlp );		// Get the interpolated Pos vector
 				} else
 				{
 					D3DXQUATERNION	qLocal;
@@ -581,30 +581,30 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 					vLocal.x = pmLocalTM->_41;
 					vLocal.y = pmLocalTM->_42;
 					vLocal.z = pmLocalTM->_43;
-					D3DXQuaternionSlerp( &qSlerp, &qLocal, &qSlerp, fBlendSlp );	// 이전모션과 현재 프레임을 블렌딩
-					D3DXVec3Lerp( &vSlerp, &vLocal, &vSlerp, fBlendSlp );		// 보간된 Pos벡터 구함
+					D3DXQuaternionSlerp( &qSlerp, &qLocal, &qSlerp, fBlendSlp );	// Blend the previous motion and the current frame
+					D3DXVec3Lerp( &vSlerp, &vLocal, &vSlerp, fBlendSlp );		// Get the interpolated Pos vector
 				}
 			}
 
-			// matAniTM계산
-			// 이동행렬 만듦
+			// Calculate matAniTM
+			// Build the translation matrix
 			D3DXMatrixTranslation( &m1,	 vSlerp.x,  vSlerp.y,  vSlerp.z );
 		
-			// 쿼터니온 보간된 회전키값을 회전행렬로 만듦
+			// Build the rotation matrix from the quaternion-interpolated rotation key
 			D3DXMatrixRotationQuaternion( &m2, &qSlerp );
-			m2 *= m1;		// 이동행렬 X 회전행렬 = 애니행렬
+			m2 *= m1;		// Translation matrix X rotation matrix = animation matrix
 
 			if( pBone->m_pParent )
-				m2 *= pMatBones[ pBone->m_nParentIdx ];		// 부모가 없다면 루트인데 항등행렬과 곱할 필요 없어서 생략했다.
+				m2 *= pMatBones[ pBone->m_nParentIdx ];		// If there is no parent it is the root, and multiplying by the identity matrix is unnecessary, so it was omitted.
 //				else
-//					m2 = m2 * *pmWorld;  // 이부분이 생략됐다.  mCenter는 항등행렬.
+//\t\t\t\t\tm2 = m2 * *pmWorld;  // This part was omitted.  mCenter is the identity matrix.
 			
 			// WorldTM = LocalTM * ParentTM;
-			// 최종 변환된 월드매트릭스를 멤버에 넣어서 Render()에서 SetTransfrom함.
+			// Store the final transformed world matrix in a member so Render() can call SetTransform.
 		} else
-		// 이 뼈대에 프레임이 없을때.
+		// When this bone has no frames.
 		{
-			if( bMotionTrans )	// 이전 모션과 블렌딩 해야 하는가
+			if( bMotionTrans )	// Do we need to blend with the previous motion
 			{
 				float	fBlendSlp = fBlendWeight;
 				D3DXQUATERNION	qLocal;
@@ -613,12 +613,12 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 				D3DXQuaternionRotationMatrix( &qLocal, pmLocalTM );
 				vLocal.x = pmLocalTM->_41;
 				vLocal.y = pmLocalTM->_42;
-				vLocal.z = pmLocalTM->_43;	// 현재프레임의 LocalTM을 쿼터니온과 벡터로 빼냄.
+				vLocal.z = pmLocalTM->_43;	// Extract the LocalTM of the current frame as a quaternion and a vector.
 
 				if( pFrameOld )
 				{
-					D3DXQuaternionSlerp( &qSlerp, &pFrameOld->m_qRot, &qLocal, fBlendSlp );	// 이전모션과 현재 프레임을 블렌딩
-					D3DXVec3Lerp( &vSlerp, &pFrameOld->m_vPos, &vLocal, fBlendSlp );		// 보간된 Pos벡터 구함
+					D3DXQuaternionSlerp( &qSlerp, &pFrameOld->m_qRot, &qLocal, fBlendSlp );	// Blend the previous motion and the current frame
+					D3DXVec3Lerp( &vSlerp, &pFrameOld->m_vPos, &vLocal, fBlendSlp );		// Get the interpolated Pos vector
 				} else
 				{
 					D3DXQUATERNION	qLocal2;
@@ -628,14 +628,14 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 					vLocal2.x = pmLocalTM2->_41;
 					vLocal2.y = pmLocalTM2->_42;
 					vLocal2.z = pmLocalTM2->_43;
-					D3DXQuaternionSlerp( &qSlerp, &qLocal2, &qLocal, fBlendSlp );	// 이전모션과 현재 프레임을 블렌딩
-					D3DXVec3Lerp( &vSlerp, &vLocal2, &vLocal, fBlendSlp );		// 보간된 Pos벡터 구함
+					D3DXQuaternionSlerp( &qSlerp, &qLocal2, &qLocal, fBlendSlp );	// Blend the previous motion and the current frame
+					D3DXVec3Lerp( &vSlerp, &vLocal2, &vLocal, fBlendSlp );		// Get the interpolated Pos vector
 				}
 				D3DXMatrixTranslation( &m1,	 vSlerp.x,  vSlerp.y,  vSlerp.z );
 			
-				// 쿼터니온 보간된 회전키값을 회전행렬로 만듦
+				// Build the rotation matrix from the quaternion-interpolated rotation key
 				D3DXMatrixRotationQuaternion( &m2, &qSlerp );
-				m2 *= m1;			// 이동행렬 X 회전행렬 = 애니행렬
+				m2 *= m1;			// Translation matrix X rotation matrix = animation matrix
 			} else
 				m2 = pBoneFrame->m_mLocalTM;
 
@@ -645,12 +645,12 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 //					m2 = m2 * *pmWorld;
 		}
 
-		*pmUpdateBone = m2;		// 이 뼈대의 최종 월드 변환 매트릭스
+		*pmUpdateBone = m2;		// Final world transform matrix of this bone
 
 		pBoneFrame ++;
 		pBoneFrameOld ++;
-		pBone ++;					// 본 ++
-		pmUpdateBone ++;			// 본 트랜스폼 매트릭스 ++
+		pBone ++;					// bone ++
+		pmUpdateBone ++;			// bone transform matrix ++
 	}
 }
 

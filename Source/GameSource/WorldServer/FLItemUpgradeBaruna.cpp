@@ -911,32 +911,32 @@ bool	FLItemUpgradeBaruna::CanUpgradeItemRandomOptionGenerateRetry( FLWSUser* pUs
 
 	if( pMainItem->IsSetRandomOptionExtension() == false )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// 부여된 랜덤 옵션이 없다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// There is no assigned random option.
 		return false;
 	}
 
 	const size_t nRandomOptionSize	= pMainItem->GetRandomOptionExtensionSize();
 	if( nRandomOptionSize < MIN_SIZE_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// 부여된 랜덤 옵션이 적다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// There are few assigned random options.
 		return false;
 	}
 
 	if( pMainItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// 각성 보호 상태이다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// In awakening protection state.
 		return false;
 	}
 
 	if( nRandomOptionSize <= pMsg->byIndex )
 	{
-		// 재굴림 할 옵션 인덱스가 사이즈를 넘어선다.
+		// The option index to reroll exceeds the size.
 		return false;
 	}
 
 	if( pMaterialProp->dwItemKind3 != IK3_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// 각성 재굴림의 두루마리가 아니다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// Not an awakening reroll scroll.
 		return false;
 	}
 
@@ -1065,12 +1065,12 @@ bool	FLItemUpgradeBaruna::CanUpgradeItemEquipLevelInitialize( FLWSUser* pUser, c
 #ifdef BARUNA_ULTIMATE_UPDATE
 bool	FLItemUpgradeBaruna::CanUpgradeItemUltimateTrans( FLWSUser* pUser, const FLPacketItemUpgradeUltimateTransReq* pMsg ) const
 {
-	// 업그레이드가 가능한 아이템인가?
+	// Is it an upgradable item?
 	if( IsValidStateUpgradeItem( pUser, pMsg->dwMainItemObjID, IUTYPE_ULTIMATE_TRANS ) == false )
 	{
 		return false;
 	}
-	// NPC가 있나?
+	// Is there an NPC?
 	if( g_xBarunaUpgradeNpc->IsValidStateUpgradeNPC( pUser, pMsg->dwUpgradeNpcObjID ) == false )
 	{
 		return false;
@@ -1111,14 +1111,14 @@ bool	FLItemUpgradeBaruna::CanUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 		|| pUltimateTransData->kMaterialKind2.dwItemKind2 != pMaterialProp2->dwItemKind2
 		|| pUltimateTransData->kMaterialKind2.dwItemKind3 != pMaterialProp2->dwItemKind3 )
 	{
-		pUser->AddDefinedText( TID_MMI_NEWSMELT_NEWSMELT02 );	// 보석으로 바꿔야함.
+		pUser->AddDefinedText( TID_MMI_NEWSMELT_NEWSMELT02 );	// Must change to a jewel.
 		return false;
 	}
 
 
 	if ( pMaterialItem1->m_nItemNum < 5 || pMaterialItem2->m_nItemNum < 5 )
 	{
-		// 재료가 부족합니다.
+		// Not enough materials.
 		return false;
 	}
 	
@@ -1146,7 +1146,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const F
 	FLItemElem* pMainItem			= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	FLItemElem* pMaterialItem		= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID );
 
-	// 보호의 두루마리 체크
+	// Check protection scroll
 	bool bDestroyProtect	= false;
 	bool bMinusProtect		= false;
 
@@ -1250,10 +1250,10 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const F
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// NPC 경험치 부여
+	// Grant NPC experience
 	g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_ENCHANT_GENERAL, nAbilityOption + 1, dwResult );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_GENERAL_ENCHANT_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1267,7 +1267,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, const
 	FLItemElem* pMainItem			= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	FLItemElem* pMaterialItem		= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID );
 
-	// 보호의 두루마리 체크
+	// Check protection scroll
 	bool bDestroyProtect	= false;
 	bool bMinusProtect		= false;
 
@@ -1291,7 +1291,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, const
 		pUser->RemoveItem( pProtectionItem->m_dwObjId, 1 );
 	}
 
-	// 성공 확률 증가 체크
+	// Check success probability increase
 	DWORD dwAddSuccessProb = 0;
 	if( pMsg->dwProbIncreaseItemObjID != NULL_ID )
 	{
@@ -1378,10 +1378,10 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, const
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// NPC 경험치 부여
+	// Grant NPC experience
 	g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_ENCHANT_ATTRIBUTE, nResistAbilityOption + 1, dwResult );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_ATT_ENCHANT_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1397,7 +1397,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeChange( FLWSUser* pUser, const 
 
 	g_DPSrvr.PutItemLog( pUser, "O", "CHANGE_ATTRIBUTE_TARGET", pMainItem );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "O", "CHANGE_ATTRIBUTE_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1413,7 +1413,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeRemove( FLWSUser* pUser, const 
 
 	g_DPSrvr.PutItemLog( pUser, "O", "REMOVE_ATTRIBUTE", pMainItem );
 
-	// 페냐 제거
+	// Remove Penya
 	const T_ENCHANT_DATA* pEnchantData	= GetEnchantData( pMainItem->GetProp(), m_vecAttributeEnchantData );
 
 	pUser->AddGold( -( pEnchantData->nAttributeRemovePenya ) );
@@ -1530,7 +1530,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemRandomOptionGenerate( FLWSUser* pUser, c
 			, pUser->m_idPlayer, pMainItem->m_dwItemId, pMainItem->GetSerialNumber() );
 	}
 
-	// NPC 경험치 부여
+	// Grant NPC experience
 	g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_RANDOM_OPTION_EXTENSION, pMainItem->GetRandomOptionExtensionSize(), dwResult );
 
 	return dwResult;
@@ -1643,16 +1643,16 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "BARUNAULTIMATE_TRANS_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, &CreateItem, 1 );
 
-			// NPC 경험치 부여
+			// Grant NPC experience
 		//g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_ENCHANT_GENERAL, 1, dwResult );
 
-		// 재료 아이템 제거
+		// Remove material items
 		g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_ULTIMATE_UPDATE_TRANS_MATERIAL1", pMaterialItem1 );
 		pUser->RemoveItem( pMaterialItem1->m_dwObjId, 5 );
 		g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_ULTIMATE_UPDATE_TRANS_MATERIAL2", pMaterialItem2 );
 		pUser->RemoveItem( pMaterialItem2->m_dwObjId, 5 );
 
-		// 페냐 소비
+		// Consume Penya
 		pUser->AddGold( -( 100000000 ) );
 		g_DPSrvr.PutPenyaLog( pUser, "O", "REMOVE_ULTIMATE_TRANS", 100000000 );
 

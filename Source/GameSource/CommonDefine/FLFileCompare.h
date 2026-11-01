@@ -34,7 +34,7 @@ private:
 
 	FileContainer	m_listFileContainer;
 
-	TCHAR		m_szCurrentDirectory[MAX_PATH];	//사용자 현재 디렉토리
+	TCHAR		m_szCurrentDirectory[MAX_PATH];	//User's current directory
 	int			m_nCompareCount;
 
 };

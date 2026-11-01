@@ -141,7 +141,7 @@ void CD3DApplication::SetDeviceCursor( HCURSOR hCursor )
 		//ClipCursor();
 		//RECT rcWindow;
 		//GetWindowRect( m_hWnd, &rcWindow );
-		//ClipCursor( &rcWindow ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+		//ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
 		//ClipCursor( NULL );
 	}
 }
@@ -227,8 +227,8 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
         // Set the window's initial style
 #ifdef __CLIENT
 
-	//gmpbigsun( 20120621 ) : 구동시 로딩완료시간동안 클라 Hide
-	//풀스크린 모드 윈도모드로 구동되고 로딩완료시 FullScreen으로 바꿔준다.
+	//gmpbigsun( 20120621 ) : Hide the client while loading completes at startup
+	//Fullscreen mode starts in windowed mode and switches to FullScreen when loading completes.
 
 	//if( g_xFlyffConfig->IsFakeFullMode() == true )
 	//{
@@ -312,7 +312,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 	// The app is ready to go
     Pause( false );
 
-	//gmpbigsun( 20120621 ) : 로딩이 완료되면 Show
+	//gmpbigsun( 20120621 ) : Show when loading completes
 	DestroyWindow( m_hWndLogo );
 	::ShowWindow( m_hWnd, SW_SHOW );
 	::SetFocus( m_hWnd );
@@ -600,7 +600,7 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
 				ClipCursor();
                 //if( m_bClipCursorWhenFullscreen && !m_bWindowed )
                   //  ClipCursor( NULL );
-//                Pause( true ); // Pause while we're minimized - xuzhu가 고침
+//                Pause( true ); // Pause while we're minimized - fixed by xuzhu
                 m_bMinimized = true;
                 m_bMaximized = false;
             }
@@ -644,8 +644,8 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
             {
 				//RECT rcWindow;
 				//GetWindowRect( m_hWnd, &rcWindow );
-				//ClipCursor( &rcWindow ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
-				//ClipCursor( NULL ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+				//ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
+				//ClipCursor( NULL ); // Keep the window from leaving rcWindow.
 
 //				SetCursor( NULL );
 				/*
@@ -979,7 +979,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
         // Confine cursor to fullscreen window
         //RECT rcWindow;
         //GetWindowRect( m_hWnd, &rcWindow );
-        //ClipCursor( &rcWindow ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+        //ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
 		//ClipCursor( NULL );
 
         // Initialize the app's device-dependent objects
@@ -1162,7 +1162,7 @@ HRESULT CD3DApplication::Reset3DEnvironment()
 
     //RECT rcWindow;
     //GetWindowRect( m_hWnd, &rcWindow );
-    //ClipCursor( &rcWindow ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+    //ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
     //ClipCursor( NULL );
 
     // Initialize the app's device-dependent objects
@@ -1204,7 +1204,7 @@ HRESULT CD3DApplication::ToggleFullscreen()
 
 	//if( m_bStartFullscreen )
 	//{
-	//	//gmpbigsun( 20110609 ) : 최초 풀모드에서 창모드로 전환시 다시 접속할때 윈도모드로 접속하도록 강제함.
+	//	//gmpbigsun( 20110609 ) : Force windowed mode on reconnect after switching from initial full mode to windowed mode.
 	//	g_Option.m_bStartFullScreen = false;
 	//	g_Option.Save( "neuz.ini" );
 
@@ -1532,7 +1532,7 @@ HRESULT CD3DApplication::Render3DEnvironment()
             // If the device was lost, do not render until we get it back
             if( D3DERR_DEVICELOST == hr )
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "TestCooperativeLevel리턴값 : D3DERR_DEVICELOST" ) );
+				//FLERROR_LOG( PROGRAM_NAME, _T( "TestCooperativeLevelreturn value : D3DERR_DEVICELOST" ) );
                 return S_OK;
 			}
 			
@@ -1908,7 +1908,7 @@ HRESULT CD3DApplication::DisplayErrorMsg( HRESULT hr, DWORD dwType )
 #ifdef __CLIENT
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), strMsg );
 #endif
-		if( hr != D3DAPPERR_RESETFAILED && bDefault == FALSE )		// reset 에러는 너무 많이 나므로 보내지 말자 젠장.
+		if( hr != D3DAPPERR_RESETFAILED && bDefault == FALSE )		// Reset errors occur too often, so don't send them. Damn.
 		{
 			FLERROR_LOG( PROGRAM_NAME, strMsg );
 			int *p = NULL;

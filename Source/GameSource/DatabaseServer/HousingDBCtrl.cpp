@@ -82,10 +82,10 @@ void CHousingDBCtrl::LoadHousingInfo( DWORD dwPlayerId, DPID dpId )
 	if( !pHousing )
 	{
 		pHousing = CHousingMng::GetInstance()->CreateHousing( dwPlayerId );
-		if( !pHousing )	// 생성 실패시 그냥 리턴..
+		if( !pHousing )	// If creation fails, just return..
 			return;
 
-		// DB 로딩...
+		// DB loading...
 		CQuery* pQuery = GetQueryObject();
 		if( pQuery->Execute( "usp_Housing_Load '%02d', '%07d'", g_appInfo.dwSys, dwPlayerId ) )
 		{
@@ -113,16 +113,16 @@ void CHousingDBCtrl::LoadHousingInfo( DWORD dwPlayerId, DPID dpId )
 		}
 	}
 
-	// 하우징 정보를 월드서버에 전달...
+	// Pass housing info to the world server...
 	CDPTrans::GetInstance()->SendHousingLoadInfo( dwPlayerId, pHousing, dpId );
 }
 
 void CHousingDBCtrl::InsertFurnitureList( DWORD dwPlayerId, DWORD dwItemId, DPID dpId )
 {
-	HOUSINGINFO housingInfo( dwItemId );	// 저장 정보를 만든다.
+	HOUSINGINFO housingInfo( dwItemId );	// Build the save info.
 	// int n = sizeof(time_t);
-	// time_t size가 4바이트로 나온다.
-	// VS2003에서는 __int64라고 생각되는데..., 그래서 일단 __int64로 강제 casting
+	// time_t size comes out as 4 bytes.
+	// In VS2003 I think it is __int64..., so for now force a cast to __int64
 	if( GetQueryObject()->Execute( "usp_Housing_Insert '%02d', '%07d', %d, %I64d",
 		g_appInfo.dwSys, dwPlayerId, housingInfo.dwItemId, static_cast<__int64>(housingInfo.tKeepTime) ) )
 	{

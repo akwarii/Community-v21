@@ -50,9 +50,9 @@ public:
 	FLLogGenericPubFactory();
 	~FLLogGenericPubFactory();
 
-	// szFormat는 미리 정의된 로그 출력 포맷을 지정합니다.
-	// 지원 포맷 "CSV", "Generic". 대소문자를 구분하지 않습니다.
-	// 기본 포맷은 "Generic" 입니다.
+	// szFormat specifies a predefined log output format.
+	// Supported formats "CSV", "Generic". Case insensitive.
+	// The default format is "Generic".
 	void	SetFormater( const TCHAR* szFormat = _T( "Generic" ) );
 	void	SetFolder( const TCHAR* szFolder = _T( "./Log" ) );
 	void	SetMaxLogFileSize( size_t nMaxLogFileSize = MAX_LOGFILE_SIZE );

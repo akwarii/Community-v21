@@ -38,11 +38,11 @@ void	CEventLua::Clear()
 {
 #ifdef __WORLDSERVER
 #ifdef __EVENTLUA_SPAWN
-	m_mapSpawnList.clear();			// spawn 이벤트 진행시 생성될 아이템 및 몬스터 정보
-	m_mapMonsterId.clear();			// spawn 이벤트 진행시 생성된 몬스터가 이벤트용 인지 검사하기 위해 필요
-	m_vecSpawnRegion.clear();		// spawn 이벤트 진행시 아이템 및 몬스터의 생성위치(월드 및 좌표) 정보
-	m_mapSpawnedMonster.clear();	// spawn 이벤트 진행시 실제로 생성된 몬스터들의 목록 저장(이벤트 종료시 삭제하기 위해 필요)
-	m_vecEndSpawnEvent.clear();		// 종료된 이벤트 ID 목록( 남아있는 spawn 몬스터가 있으면 다 삭제한 후 ID를 제거한다
+	m_mapSpawnList.clear();			// Item and monster info to be created during a spawn event
+	m_mapMonsterId.clear();			// Needed to check whether a monster created during a spawn event is for the event
+	m_vecSpawnRegion.clear();		// Creation position (world and coordinates) info of items and monsters during a spawn event
+	m_mapSpawnedMonster.clear();	// Stores the list of monsters actually created during a spawn event (needed to delete them when the event ends)
+	m_vecEndSpawnEvent.clear();		// List of ended event IDs ( if spawn monsters remain, delete them all and then remove the ID )
 #endif // __EVENTLUA_SPAWN
 #ifdef __EVENTLUA_KEEPCONNECT
 	m_vecKeepConnectUser.clear();
@@ -547,13 +547,13 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 
 			
 			if( pUser->CreateItem( &itemElem ) )
-			{	// 로그 남김
+			{	// Write log
 				//aLogItem.RecvName = "EVENT_LEVELUP_GIFT";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT" );
 				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
 			}
 			else
-			{	// 우편 지급
+			{	// Pay by mail
 				g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, "", "" );
 				//aLogItem.RecvName = "EVENT_LEVELUP_GIFT_POST";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT_POST" );
@@ -612,7 +612,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 				DWORD dwInterval = static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "nDayNum" ) );
 
 				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101012 타입에 따른 셋팅 추가
+				// mirchang_101012 Added setup according to type
 				BYTE byFlag = static_cast<BYTE>( m_Lua.GetFieldToNumber( -1, "byFlag" ) );
 				if( nType == OT_ITEM )
 				{
@@ -633,7 +633,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 				dwInterval = 86400000 / dwInterval;
 
 				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101012 타입에 따른 셋팅 추가
+				// mirchang_101012 Added setup according to type
 				vecTemp.push_back( __SPAWNINFO( nType, dwId, dwInterval, byFlag ) );
 				//////////////////////////////////////////////////////////////////////////
 
@@ -649,7 +649,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 			else
 				it->second.assign( vecTemp.begin(), vecTemp.end() );
 
-			// 완료 리스트에서 재적용된 이벤트를 제거한다.
+			// Remove the re-applied event from the completed list.
 			for( std::vector<BYTE>::iterator itVec=m_vecEndSpawnEvent.begin(); itVec!=m_vecEndSpawnEvent.end(); )
 			{
 				if( (*itVec) == nId )
@@ -663,7 +663,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 			std::map<BYTE, VECSPAWNINFO>::iterator it = m_mapSpawnList.find( nId );
 			if( it != m_mapSpawnList.end() )
 			{
-				m_vecEndSpawnEvent.push_back( it->first );	// 완료 리스트에 해당 이벤트 ID를 추가한다. 스폰된 몬스터들을 제거하기 위해 필요.
+				m_vecEndSpawnEvent.push_back( it->first );	// Add the event ID to the completed list. Needed to remove the spawned monsters.
 				m_mapSpawnList.erase( it );
 			}
 		}
@@ -712,12 +712,12 @@ void CEventLua::EventSpawnProcess()
 							pItemElem->m_nItemNum	= 1;
 							pItemElem->m_nHitPoint	= ( pProp->dwEndurance == -1 ) ? 0 : pProp->dwEndurance;
 							pItemElem->SetSerialNumber();
-							( (CItem*)pObj )->m_dwDropTime	= g_tmCurrent + MIN( 1440 );	// 24시간 유지
+							( (CItem*)pObj )->m_dwDropTime	= g_tmCurrent + MIN( 1440 );	// Kept for 24 hours
 							( (CItem*)pObj )->m_pItemBase	= pItemElem;
 							pObj->SetPos( v );
 
 							//////////////////////////////////////////////////////////////////////////
-							// mirchang_101012 타입에 따른 셋팅 추가
+							// mirchang_101012 Added setup according to type
 							pItemElem->SetFlag( pSI->byFlag );
 							//////////////////////////////////////////////////////////////////////////
 
@@ -750,7 +750,7 @@ void CEventLua::EventSpawnProcess()
 							pMover->AddItToGlobalId();
 
 							//////////////////////////////////////////////////////////////////////////
-							// mirchang_101012 타입에 따른 셋팅 추가
+							// mirchang_101012 Added setup according to type
 							pMover->m_bActiveAttack = pSI->byFlag == 0 ? FALSE : TRUE;
 							//////////////////////////////////////////////////////////////////////////
 
@@ -781,7 +781,7 @@ void CEventLua::DeleteEndEventProcess()
 	{
 		return;
 	}
-	// 이벤트 완료 리스트에 있는 스폰된 몬스터들을 제거한다.(프로세스당 100개씩)
+	// Remove spawned monsters in the event completed list. (100 per process)
 	for( std::vector<BYTE>::iterator itVec=m_vecEndSpawnEvent.begin(); itVec!=m_vecEndSpawnEvent.end(); )
 	{
 		int nDelCount = 0;
@@ -798,14 +798,14 @@ void CEventLua::DeleteEndEventProcess()
 				m_mapSpawnedMonster.erase( itMSM++ );
 
 				nDelCount++;
-				if( nDelCount == static_cast< int >(100/m_vecEndSpawnEvent.size()) )	// 100개가 삭제되었으면 다음 프로세스에 삭제한다.
+				if( nDelCount == static_cast< int >(100/m_vecEndSpawnEvent.size()) )	// If 100 were deleted, delete the rest in the next process.
 					break;
 			}
 			else
 				itMSM++;
 		}
 		
-		if( nDelCount == 0 )	// 더이상 삭제될것이 없으면 이벤트 완료 목록에서 해당 ID를 제거한다.
+		if( nDelCount == 0 )	// If there is nothing left to delete, remove the ID from the event completed list.
 		{
 			for( std::map<DWORD, BYTE>::iterator itMId=m_mapMonsterId.begin(); itMId!=m_mapMonsterId.end(); )
 			{

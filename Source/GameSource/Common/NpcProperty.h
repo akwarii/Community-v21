@@ -23,7 +23,7 @@ protected:
 	char			m_szName[64];
 	int				m_nGlobal;
 #else
-	CScriptDialog	m_Dialog;				// 스크립트 대사 
+	CScriptDialog	m_Dialog;				// script dialogue 
 #endif // __REMOVE_SCIRPT_060712
 	DWORD			m_dwTick;
 };

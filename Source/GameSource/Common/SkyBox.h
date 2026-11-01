@@ -13,8 +13,8 @@ class CWorld;
 
 /************************************************************************/
 /*
-맵툴에서 날씨환경과 관련된 매크로들.. 맵툴에서 아래 매크로가 수정되면 같이 수정되어야 함.
-WEATHER_SAKURA, WEATHER_LEAF 는 맵툴에는 없음. 날씨효과의 필요에 의해 추가함.
+Macros related to the weather environment in the map tool.. If the macros below are modified in the map tool, they must be modified here too.
+WEATHER_SAKURA and WEATHER_LEAF are not in the map tool. Added out of need for weather effects.
 */
 #define WEATHER_NONE		0
 #define WEATHER_THUNDER		1
@@ -59,7 +59,7 @@ public:
 		SKY_SUN,
 	};
 
-	// 각종 텍스쳐
+	// Various textures
 	LPDIRECT3DTEXTURE9 m_pMoonTexture;
 	LPDIRECT3DTEXTURE9 m_pSkyBoxTexture;
 	LPDIRECT3DTEXTURE9 m_pSkyBoxTexture2;
@@ -78,24 +78,24 @@ public:
 	LPDIRECT3DVERTEXBUFFER9 m_pRainVB;
 	LPDIRECT3DVERTEXBUFFER9 m_pSnowVB;
 	LPDIRECT3DVERTEXBUFFER9 m_pStarVB;
-	CWorld*        m_pWorld       ; // 자신이 속한 월드의 포인터를 갖는다. 
+	CWorld*        m_pWorld       ; // Holds a pointer to the world it belongs to.
 
-	D3DXVECTOR3 m_vVelocity[2000]; // 눈빗방울용 속도 
-	D3DXVECTOR3 m_vFall[2000]; // 눈빗방울용 위치 배열
-	//D3DXVECTOR3 m_vSnow[2000]; // 눈덩이용 위치 배열
+	D3DXVECTOR3 m_vVelocity[2000]; // Speed for snow/raindrops
+	D3DXVECTOR3 m_vFall[2000]; // Position array for snow/raindrops
+	//D3DXVECTOR3 m_vSnow[2000]; // Position array for snowballs
 //	D3DXVECTOR3 m_vStar[1000];
 
-	D3DXMATRIX m_matStar[2000]; // 별용 위치 배열
-	DWORD m_nFall; // 현재 빗방울 갯수
-//	DWORD m_nSnow; // 현재 눈덩이 갯수
-//	DWORD m_nStar; // 현재 별 갯수
+	D3DXMATRIX m_matStar[2000]; // Position array for stars
+	DWORD m_nFall; // Current number of raindrops
+//	DWORD m_nSnow; // Current number of snowballs
+//	DWORD m_nStar; // Current number of stars
 
 	BOOL m_bOldSkyBox;
 
-	float m_fCloudx,m_fCloudy; // 흘러가는 구름용 좌표
-	float m_fSunAngle; // 현재 태양의 각도
+	float m_fCloudx,m_fCloudy; // Coordinates for drifting clouds
+	float m_fSunAngle; // Current angle of the sun
 
-	BOOL m_bLockWeather; //gmpbigsun :  날씨 고정flag (대륙단위로 설정한 날씨는 어떠한 이유로든 변하지 않는다)
+	BOOL m_bLockWeather; //gmpbigsun :  Weather lock flag (weather set per continent does not change for any reason)
 
 	CSkyBox();
 	~CSkyBox();
@@ -110,7 +110,7 @@ public:
 	void SetVertices();
 	void SetStarVertices();
 
-	// 처리 및 출력 
+	// Processing and rendering
 	void    Process();
 	void    Render(CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice);
 	void	DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice);
@@ -122,7 +122,7 @@ public:
 
 	IDirect3DTexture9* GetCurrSkyTexture( SKY_TYPE eType );
 
-	// Direct3D 관련 오브젝트 초기화및 제거, 재설정 관련 
+	// Direct3D-related object initialization, removal, and reset
 	HRESULT InitDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice);
 	HRESULT RestoreDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice);
 	HRESULT DeleteDeviceObjects();

@@ -17,9 +17,9 @@ CGameTimer		g_GameTimer;
 CFlyffEvent		g_eLocal;
 ADDSMMODE		g_AddSMMode;
 ULONG			g_uKey;
-DWORD			g_tmCurrent = 0;		// 전역으로 사용할 현재 시간.
+DWORD			g_tmCurrent = 0;		// Current time to be used globally.
 time_t			g_tCurrent	= 0;
-int				g_nProcessCnt = 0;	// 프로세스마다 하나씩 카운트 되는 변수.
+int				g_nProcessCnt = 0;	// Variable counted once per process.
 
 CGuildCombat1to1Mng	g_GuildCombat1to1Mng;
 

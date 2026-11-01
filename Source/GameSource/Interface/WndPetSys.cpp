@@ -2,7 +2,7 @@
 #include "WndManager.h"
 #include "WndPetSys.h"
 
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 CWndPetAwakCancel::CWndPetAwakCancel() 
 { 
 
@@ -30,7 +30,7 @@ void CWndPetAwakCancel::OnDraw( C2DRender* p2DRender )
 void CWndPetAwakCancel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -46,10 +46,10 @@ void CWndPetAwakCancel::OnInitialUpdate()
 	
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPetAwakCancel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_AWAK_CANCEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -126,10 +126,10 @@ BOOL CWndPetAwakCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if(g_pPlayer != NULL) pTempElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 	if( pTempElem != NULL)
 	{
-		// 픽업펫 확인	// 각성 여부는 서버 검사
+		// Check pickup pet	// Awakening status is checked by the server
 		if( !pTempElem->IsEatPet() )	
 			return FALSE;
-		// 확인 버튼 활성
+		// Enable confirm button
 		if(m_pItemElem) m_pItemElem->SetExtra(0);
 		m_pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 		m_pEItemProp = m_pItemElem->GetProp();
@@ -166,14 +166,14 @@ void CWndPetAwakCancel::SetDescription()
 
 
 //---------------------------------------------------------------------------------------------
-// 펫 상태 윈도우
+// Pet status window
 //---------------------------------------------------------------------------------------------
 
 int s_nRearPetX = 0;
 int s_nRearPetY = 0;
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndPetStatus::CWndPetStatus()
 :	m_pVBHPGauge( NULL )
@@ -229,7 +229,7 @@ CWndPetStatus::CWndPetStatus()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndPetStatus::~CWndPetStatus()
 {
@@ -238,11 +238,11 @@ CWndPetStatus::~CWndPetStatus()
 
 
 //---------------------------------------------------------------------------------------------
-// 펫 카메라 테이블 ( 헐... 누가 이렇게... )
+// Pet camera table ( Wow... who made it like this... )
 //---------------------------------------------------------------------------------------------
 void CWndPetStatus::SetPetCamTable()
 {
-	//백호
+	//White Tiger
 	m_PetCameTable[0].CamPos.x = 1.2f;
 	m_PetCameTable[0].CamPos.y = 4.6f;
 	m_PetCameTable[0].CamPos.z = -7.0f;
@@ -250,7 +250,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[0].CamLook.y = 3.0f;
 	m_PetCameTable[0].CamLook.z = 0.0f;
 	m_PetCameTable[0].Scale = 6.0f;
-	//바바리 사자
+	//Barbary lion
 	m_PetCameTable[1].CamPos.x = 0.7f;
 	m_PetCameTable[1].CamPos.y = 3.0f;
 	m_PetCameTable[1].CamPos.z = -5.2f;
@@ -258,7 +258,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[1].CamLook.y = 2.5f;
 	m_PetCameTable[1].CamLook.z = 1.0f;
 	m_PetCameTable[1].Scale = 6.0f;
-	//토끼
+	//Rabbit
 	m_PetCameTable[2].CamPos.x = 2.0f;
 	m_PetCameTable[2].CamPos.y = 2.2f;
 	m_PetCameTable[2].CamPos.z = -4.0f;
@@ -266,7 +266,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[2].CamLook.y = 1.0f;
 	m_PetCameTable[2].CamLook.z = 3.0f;
 	m_PetCameTable[2].Scale = 7.0f;
-	//구미호
+	//Nine-tailed fox
 	m_PetCameTable[3].CamPos.x = 1.4f;
 	m_PetCameTable[3].CamPos.y = 4.2f;
 	m_PetCameTable[3].CamPos.z = -8.0f;
@@ -274,7 +274,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[3].CamLook.y = 2.0f;
 	m_PetCameTable[3].CamLook.z = 3.0f;
 	m_PetCameTable[3].Scale = 6.0f;
-	//새끼 드래곤
+	//Baby dragon
 	m_PetCameTable[4].CamPos.x = 1.4f;
 	m_PetCameTable[4].CamPos.y = 6.8f;
 	m_PetCameTable[4].CamPos.z = -6.0f;
@@ -282,7 +282,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[4].CamLook.y = 6.0f;
 	m_PetCameTable[4].CamLook.z = 3.0f;
 	m_PetCameTable[4].Scale = 5.5f;
-	//새끼 그리핀
+	//Baby griffin
 	m_PetCameTable[5].CamPos.x = 3.0f;
 	m_PetCameTable[5].CamPos.y = 6.0f;
 	m_PetCameTable[5].CamPos.z = -12.0f;
@@ -290,7 +290,7 @@ void CWndPetStatus::SetPetCamTable()
 	m_PetCameTable[5].CamLook.y = 3.0f;
 	m_PetCameTable[5].CamLook.z = 3.0f;
 	m_PetCameTable[5].Scale = 4.5f;
-	//유니콘
+	//Unicorn
 	m_PetCameTable[6].CamPos.x = 4.0f;
 	m_PetCameTable[6].CamPos.y = 3.0f;
 	m_PetCameTable[6].CamPos.z = -10.0f;
@@ -355,7 +355,7 @@ void CWndPetStatus::PaintFrame( C2DRender* p2DRender )
 		if( m_pTexture && m_pPetElem != NULL && m_pPetElem->m_pPet != NULL)
 		{
 			RenderWnd();
-			// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+			// This is where the title bar text is output 
 			if( IsWndStyle( WBS_CAPTION ) )	
 			{
 				CD3DFont* pOldFont = p2DRender->GetFont();
@@ -391,7 +391,7 @@ void CWndPetStatus::PaintFrame( C2DRender* p2DRender )
 			m_pTheme->RenderWndBaseFrame( p2DRender, &rect );
 			if( IsWndStyle( WBS_CAPTION ) )
 			{
-				// 타이틀 바 
+				// Title bar 
 				rect.bottom = 21;
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					m_pTheme->RenderWndBaseTitleBar( p2DRender, &rect, 17, 7, m_strTitle, m_dwColor );
@@ -481,7 +481,7 @@ void CWndPetStatus::DrawPetInformation(C2DRender* p2DRender)
 		else
 			strTemp.Format("%s", prj.GetText(TID_GAME_PET_EGG_ABILITY));
 
-		p2DRender->TextOut( 76 + size.cx, 18, strTemp, dwColor); //'Ability'자간이 넓어 겹치는 국가 발생하여 위치 조정
+		p2DRender->TextOut( 76 + size.cx, 18, strTemp, dwColor); //Adjusted position because 'Ability' letter spacing is wide and overlaps in some countries
 		
 		int nLife = m_pPetElem->m_pPet->GetLife();
 		strTemp.Format("%d", nLife);
@@ -537,7 +537,7 @@ void CWndPetStatus::DrawPetInformation(C2DRender* p2DRender)
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Gauge ( 게이지 그리기 )
+// Draw Gauge ( draw the gauge )
 // param	: ...
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -660,7 +660,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 		float fExp = (float)nExpResult / 100.0f;
 
 		if( fExp >= 99.99f )
-			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "99.99%%" );		// sprintf함수 내부에서 반올림되어 100.00으로 표시되는 것을 막기 위해서 
+			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "99.99%%" );		// To prevent it from being rounded inside sprintf and displayed as 100.00 
 		else
 			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "%.2f%%", fExp );
 
@@ -686,7 +686,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
-	// 뷰포트 세팅 
+	// Viewport setting 
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
@@ -698,7 +698,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetViewport(&viewport);
 
-	// 프로젝션 
+	// Projection 
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -711,20 +711,20 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 
 	D3DXMATRIX  matView;
 
-	// 월드 
+	// World 
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot1, matRot2;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialize 
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot1);
 	D3DXMatrixIdentity(&matRot2);
 	D3DXMatrixIdentity(&matTrans);
 	D3DXMatrixIdentity(&matWorld);
 
-	//펫 종류에 따라 설정.
+	//Set according to pet type.
 	D3DXVECTOR3 vecPos;
 	D3DXVECTOR3 vecLookAt;
 	float fScale = 1.0f;
@@ -758,7 +758,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// 랜더링 
+	// Rendering 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
@@ -769,7 +769,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 	//if( pPetModel )
 	if(m_pPetModel != NULL)
 	{
-		// Pet LOD가 들어갔기 때문에 LodGroup setting.
+		// LodGroup setting because Pet LOD was added.
 		if(g_pPlayer && g_pPlayer->m_pet.GetObj() )
 		{
 			float	fDist = 50.0f;
@@ -845,7 +845,7 @@ HRESULT CWndPetStatus::DeleteDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우의 생성 될 위치를 계산한다.
+// Calculate the position where the window will be created.
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -857,7 +857,7 @@ void CWndPetStatus::CalculationWindowPosition()
 		CWndStatus* pWndStatus = (CWndStatus*)GetWndBase( APP_STATUS1 );
 
 		//gmpbigsun( 20110322 ) --BEGIN
-		//#0012915 [전국가_정섭_16차,17차] 버프펫과 리어펫을 동시 소환 할 경우 UI가 겹쳐지는 현상
+		//#0012915 [All countries_Official server_16th,17th] UI overlaps when a buff pet and a rear pet are summoned at the same time
 		CWndBase* pWndBuffpet = GetWndBase( APP_BUFFPET_STATUS );
 		if( NULL != pWndBuffpet )
 		{
@@ -900,7 +900,7 @@ void CWndPetStatus::CalculationWindowPosition()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialize before update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -926,14 +926,14 @@ void CWndPetStatus::OnInitialUpdate()
 	m_pTexPetLvBg		= CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"PetLevelBg.tga"), WNDCOLOR_DEFAULT_KEY );
 	m_pTexPetStatusBg	= CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"PetStatusBg.tga"), WNDCOLOR_DEFAULT_KEY, TRUE );
 
-	// 장착, 게이지에 나올 캐릭터 오브젝트 설정
+	// Set the character object to appear in equipment and gauge
 	if( g_pPlayer->HasActivatedSystemPet() )
 		m_pPetElem = g_pPlayer->GetPetItem();
 
 	//Size Control
 	SetExtension(m_bExtension);
 
-	// 윈도우 위치 계산
+	// Calculate window position
 	CalculationWindowPosition();
 }
 
@@ -1078,7 +1078,7 @@ BOOL CWndPetStatus::Process()
 	if(!IsValidObj(g_pPlayer))
 		return FALSE;
 	
-	// 장착, 게이지에 나올 캐릭터 오브젝트 설정
+	// Set the character object to appear in equipment and gauge
 	if( g_pPlayer->HasActivatedSystemPet() )
 	{
 		m_pPetElem = g_pPlayer->GetPetItem();
@@ -1203,7 +1203,7 @@ void CWndFoodConfirm::OnDraw( C2DRender* p2DRender )
 			char szNumberbuf[8] = {0, };
 			FLStrncpy( szNumberbuf, _countof( szNumberbuf ), szNumber, 8 );
 			
-			// 0 : 공백, 48 : 숫자 0, 57 : 숫자 9
+			// 0 : blank, 48 : digit 0, 57 : digit 9
 			if( 47 >= szNumberbuf[i] || szNumberbuf[i] >= 58 )
 			{
 				if( szNumberbuf[i] != 0 )
@@ -1220,7 +1220,7 @@ void CWndFoodConfirm::OnDraw( C2DRender* p2DRender )
 void CWndFoodConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_EDIT1 );
 	CWndButton* pWndOk = (CWndButton *)GetDlgItem( WIDC_OK );	
 	pWndOk->SetDefault( TRUE );
@@ -1252,13 +1252,13 @@ void CWndFoodConfirm::OnInitialUpdate()
 	else if(m_nParent == 2)
 		pStatic->SetTitle(prj.GetText(TID_GAME_ITEMCOUNT_QUESTION));
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndFoodConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_ITEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1319,7 +1319,7 @@ void CWndFoodConfirm::PaintFrame( C2DRender* p2DRender )
 	if( m_pTexture )
 	{
 		RenderWnd();
-		// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+		// This is where the title bar text is output 
 		if( IsWndStyle( WBS_CAPTION ) )	
 		{
 			int y = 4;
@@ -1343,7 +1343,7 @@ void CWndFoodConfirm::PaintFrame( C2DRender* p2DRender )
 		m_pTheme->RenderWndBaseFrame( p2DRender, &rect );
 		if( IsWndStyle( WBS_CAPTION ) )
 		{
-			// 타이틀 바 
+			// Title bar 
 			rect.bottom = 21;
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 				m_pTheme->RenderWndBaseTitleBar( p2DRender, &rect, 17, 7, m_strTitle, m_dwColor );
@@ -1416,13 +1416,13 @@ void CWndPetMiracle::OnDraw( C2DRender* p2DRender )
 	CString strPath;
 	CEditString strEdit;
 	
-	//레벨 텍스트 그리기.
+	//Draw level text.
 	strEdit.SetString(m_strPetLevel[0], D3DCOLOR_XRGB( 255, 255, 255 ), ESSTY_BOLD);
 	p2DRender->TextOut_EditString(GetWndCtrl( WIDC_STATIC1 )->rect.left + 8, GetWndCtrl( WIDC_STATIC1 )->rect.top + 3, strEdit);
 	strEdit.SetString(m_strPetLevel[1], D3DCOLOR_XRGB( 255, 255, 255 ), ESSTY_BOLD);
 	p2DRender->TextOut_EditString(GetWndCtrl( WIDC_STATIC2 )->rect.left + 8, GetWndCtrl( WIDC_STATIC2 )->rect.top + 3, strEdit);
 
-	//이전 레벨의 특성치 레벨 이미지 그리기.
+	//Draw the stat level image of the previous level.
 	if(m_bReciveResult[0])
 		strPath = m_strPathLvImage[m_nPreLvCount];
 	else
@@ -1433,7 +1433,7 @@ void CWndPetMiracle::OnDraw( C2DRender* p2DRender )
 		if(pTexture != NULL)
 			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC3 )->rect.left, GetWndCtrl( WIDC_STATIC3 )->rect.top + 4 ) );	
 	}
-	//현재 레벨의 특성치 레벨 이미지 그리기.
+	//Draw the stat level image of the current level.
 	if(m_bReciveResult[1])
 		strPath = m_strPathLvImage[m_nCurLvCount];
 	else
@@ -1451,7 +1451,7 @@ void CWndPetMiracle::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 미국 버튼 이미지 변경
+	// Change US button image
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
 	if(pWndButton)
 	{
@@ -1459,7 +1459,7 @@ void CWndPetMiracle::OnInitialUpdate()
 			pWndButton->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "ButChance.bmp" ), 0xffff00ff );
 	}
 
-	//B/A/S 급 펫만 해당 기능을 이용할 수 있다.
+	//Only B/A/S grade pets can use this feature.
 	if( g_pPlayer->HasActivatedSystemPet() )
 	{
 		FLItemElem* m_pPetElem	= g_pPlayer->GetPetItem();
@@ -1495,7 +1495,7 @@ void CWndPetMiracle::OnInitialUpdate()
 			pButton->EnableWindow(FALSE);
 			pButton->SetVisible(FALSE);
 
-			//만약 Status창이 활성화된 상태라면 레벨값이 변하지 않도록 고정을 요청하자.
+			//If the Status window is active, request to lock the level value so it does not change.
 			CWndPetStatus* pWndStatus = (CWndPetStatus*)g_WndMng.GetWndBase( APP_PET_STATUS );
 			if(pWndStatus != NULL)
 			{
@@ -1515,7 +1515,7 @@ void CWndPetMiracle::OnInitialUpdate()
 
 BOOL CWndPetMiracle::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_MIRACLE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1560,7 +1560,7 @@ void CWndPetMiracle::SetItem(DWORD dwObjId)
 
 BOOL CWndPetMiracle::Process()
 {
-	//Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+	//When the Start button is pressed, make the computer's choice rotate.
 	PreLevelImgProcess();
 	CurLevelImgProcess();
 	return TRUE;
@@ -1604,7 +1604,7 @@ void CWndPetMiracle::PreLevelImgProcess()
 			else
 			{
 				PLAYSND( "InfOpen.wav" );					
-				//초기화 및 상태창이 열려있을 경우 상태창의 Level Lock을 푼다.
+				//On reset, if the status window is open, release the status window's Level Lock.
 				m_nPreLvCount = m_nResPreLevel;
 				m_nStatus[0] = -1;
 				m_nDelay[0] = 1;
@@ -1671,7 +1671,7 @@ void CWndPetMiracle::CurLevelImgProcess()
 			else
 			{
 				PLAYSND( "InfOpen.wav" );					
-				//초기화 및 상태창이 열려있을 경우 상태창의 Level Lock을 푼다.
+				//On reset, if the status window is open, release the status window's Level Lock.
 				m_nCurLvCount = m_nResCurLevel;
 				m_nStatus[1] = -1;
 				m_nDelay[1] = 1;
@@ -1983,10 +1983,10 @@ void CWndPetLifeConfirm::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPetLifeConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndPetLifeConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -2013,14 +2013,14 @@ BOOL CWndPetLifeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 	}
 	else if( nID == IDNO )
 	{
-		//그냥 종료
+		//Just exit
 	}
 	
 	Destroy();
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }
 
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, Added pet egg conversion feature
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndPetTransEggs Class
@@ -2061,7 +2061,7 @@ void CWndPetTransEggs::OnDraw( C2DRender* p2DRender )
 void CWndPetTransEggs::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_OK);
 	pButton->EnableWindow(FALSE);
@@ -2087,10 +2087,10 @@ void CWndPetTransEggs::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPetTransEggs::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_TRANS_EGGS, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -2270,14 +2270,14 @@ void CWndPetTransEggs::CheckFull()
 
 
 //---------------------------------------------------------------------------------------------
-// 버프 팻 상태 윈도우
+// Buff pet status window
 //---------------------------------------------------------------------------------------------
 
 int s_nBuffPetX = 0;
 int s_nBuffPetY = 0;
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndBuffPetStatus::CWndBuffPetStatus()
 :	m_pPetModel( NULL )
@@ -2292,7 +2292,7 @@ CWndBuffPetStatus::CWndBuffPetStatus()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndBuffPetStatus::~CWndBuffPetStatus( )
 {
@@ -2304,8 +2304,8 @@ CWndBuffPetStatus::~CWndBuffPetStatus( )
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialize
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndBuffPetStatus::Initialize(CWndBase* pWndParent,DWORD dwWndId)
@@ -2315,7 +2315,7 @@ BOOL CWndBuffPetStatus::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 복구
+// Restore device objects
 // param	: void
 // return	: HRESULT
 //---------------------------------------------------------------------------------------------
@@ -2327,7 +2327,7 @@ HRESULT CWndBuffPetStatus::RestoreDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 무효화
+// Invalidate device objects
 // param	: void
 // return	: HRESULT
 //---------------------------------------------------------------------------------------------
@@ -2344,7 +2344,7 @@ HRESULT CWndBuffPetStatus::InvalidateDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 삭제
+// Delete device objects
 // param	: void
 // return	: HRESULT
 //---------------------------------------------------------------------------------------------
@@ -2356,7 +2356,7 @@ HRESULT CWndBuffPetStatus::DeleteDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialize before update
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -2478,7 +2478,7 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //
 //	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 //
-//	// 뷰포트 세팅 
+//	// Viewport setting 
 //	D3DVIEWPORT9 viewport;
 //
 //	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
@@ -2490,14 +2490,14 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //
 //	pd3dDevice->SetViewport(&viewport);
 //
-//	// 프로젝션 
+//	// Projection 
 //	D3DXMATRIX matProj;
 //	D3DXMatrixIdentity( &matProj );
 //	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
 //
 //	m_fRadius = pModel->GetRadius( );
 //
-//	// 너무 작을경우 보정
+//	// Correction if too small
 //	if( m_fRadius < 0.8f )
 //		m_fRadius = 0.8f;
 //
@@ -2511,31 +2511,31 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //
 //	D3DXMATRIX  matView;
 //
-//	// 월드 
+//	// World 
 //	D3DXMATRIXA16 matWorld;
 //	D3DXMATRIXA16 matRot1, matRot2;
 //	D3DXMATRIXA16 matTrans;
 //
-//	// 초기화 
+//	// Initialize 
 //	D3DXMatrixIdentity(&matRot1);
 //	D3DXMatrixIdentity(&matRot2);
 //	D3DXMatrixIdentity(&matTrans);
 //	D3DXMatrixIdentity(&matWorld);
 //
-//	//펫 종류에 따라 설정.
+//	//Set according to pet type.
 //	D3DXVECTOR3 vecEye;
 //	D3DXVECTOR3 vecLookAt;
 //
-//	//CModelObject에는 이벤트 좌표가 없는데 CObject3D는 있고?
+//	//CModelObject has no event coordinates but CObject3D does?
 //	D3DXMATRIX* pMat = pModel->GetMatrixBone( 0 );
 //	vecLookAt.x = pMat->_41;
 //	vecLookAt.y = pMat->_42;
 //	vecLookAt.z = pMat->_43;
 //
-//	// mdldyna.inc에서 스케일을 조정한경우 그에 맞게 보정을 해주는데, 어떤 원리인지 내가 했지만 이상함. 나중에 다시 정확히 잡아볼까?
+//	// When the scale is adjusted in mdldyna.inc it is corrected accordingly; I wrote it but I don't get how it works. Maybe get it exactly right later?
 ////	float fModelScale = pModel->m_pModelElem->m_fScale;
 ////	if( fModelScale < 1.0f && fModelScale > 0.001f )
-////		vecPos *= ( fModelScale - fModelScale * (0.5f + ( 1.0f - fModelScale ) * 0.01f ) );	//스케일 변동치가 클수록 
+////		vecPos *= ( fModelScale - fModelScale * (0.5f + ( 1.0f - fModelScale ) * 0.01f ) );	//the larger the scale change, 
 ////	else if ( fModelScale > 1.0f )
 ////		vecPos *= ( fModelScale  - fModelScale * (0.9f + fModelScale * 0.01f) );
 //
@@ -2552,7 +2552,7 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 //	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 //
-//	// 랜더링 
+//	// Rendering 
 //	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 //	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 //	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, CWorld::m_dwBgColor, 1.0f, 0 ) ;
@@ -2560,7 +2560,7 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //	::SetTransformView( matView );
 //	::SetTransformProj( matProj );
 //
-//	//gmpbigsun : 윈도 페이스 고정라이트
+//	//gmpbigsun : window face fixed light
 // 	::SetLight( FALSE );
 // 	::SetFog( FALSE );
 // 	SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -2578,8 +2578,8 @@ void CWndBuffPetStatus::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::OnDraw(C2DRender* p2DRender)
@@ -2598,8 +2598,8 @@ void CWndBuffPetStatus::OnDraw(C2DRender* p2DRender)
 
 
 //---------------------------------------------------------------------------------------------
-// 모델 오브젝트 배경 그리기
-// param	: 렌더러
+// Draw model object background
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::DrawBackGround( C2DRender* p2DRender )
@@ -2614,8 +2614,8 @@ void CWndBuffPetStatus::DrawBackGround( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 모델 오브젝트 그리기
-// param	: 렌더러
+// Draw model object
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::DrawPetModelObject( C2DRender* p2DRender )
@@ -2701,8 +2701,8 @@ void CWndBuffPetStatus::DrawPetModelObject( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 렌더링 설정 
-// param	: 렌더러
+// Rendering setup 
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::SetRenderState( C2DRender* p2DRender )
@@ -2726,15 +2726,15 @@ void CWndBuffPetStatus::SetRenderState( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 뷰 포트 설정
-// param	: 렌더러
+// Viewport setup
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::SetViewport( C2DRender* p2DRender, CRect rtRenderRect )
 {
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 
-	// 뷰 포트 세팅 
+	// Viewport setting 
 	D3DVIEWPORT9	viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + rtRenderRect.left;
@@ -2749,8 +2749,8 @@ void CWndBuffPetStatus::SetViewport( C2DRender* p2DRender, CRect rtRenderRect )
 
 
 //---------------------------------------------------------------------------------------------
-// 투영 설정 ( 직교투영으로 변경 )
-// param	: 렌더러
+// Projection setup ( change to orthographic projection )
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::SetProjection( C2DRender* p2DRender, CModelObject* pModel )
@@ -2765,7 +2765,7 @@ void CWndBuffPetStatus::SetProjection( C2DRender* p2DRender, CModelObject* pMode
 	
 	m_fRadius = pModel->GetRadius();
 
-	// 너무 작을경우 보정
+	// Correction if too small
 	if( m_fRadius < 0.8f )
 		m_fRadius = 0.8f;
 
@@ -2785,8 +2785,8 @@ void CWndBuffPetStatus::SetProjection( C2DRender* p2DRender, CModelObject* pMode
 
 
 //---------------------------------------------------------------------------------------------
-// 렌더링 설정 복구
-// param	: 렌더러
+// Restore rendering setup
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndBuffPetStatus::RestoreRenderState( C2DRender* p2DRender )
@@ -2810,7 +2810,7 @@ BOOL CWndBuffPetStatus::Process()
 		return FALSE;
 
 		
-	// 장착, 게이지에 나올 캐릭터 오브젝트 설정
+	// Set the character object to appear in equipment and gauge
 	if( g_pPlayer->HasActivatedVisPet( ) )
 	{
 		CMover* pMyBuffPet = NULL;
@@ -2821,9 +2821,9 @@ BOOL CWndBuffPetStatus::Process()
  			if( pMyBuffPet )
 			{
 				FLStrcpy( pMyBuffPet->m_szCharacterKey, _countof( pMyBuffPet->m_szCharacterKey ), "MaFl_BuffPet" );
-				m_pPetModel = (CModelObject*)pMyBuffPet->GetModel( );		// 버프펫이 생성됐다면 모델공유 
+				m_pPetModel = (CModelObject*)pMyBuffPet->GetModel( );		// If the buff pet was created, share the model 
 
-				//버프펫 모델이 준비되면 타이틀 (펫이름) 세팅!
+				//When the buff pet model is ready, set the title (pet name)!
 				m_strTitle = pMyBuffPet->GetName( );
 			}
 			else
@@ -2857,7 +2857,7 @@ BOOL CWndBuffPetStatus::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( !IsFreeSlot( selectedSlot ) )
 		return FALSE;
 
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// 인벤에서 온 아이템은 조건검사 
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// Items from the inventory are condition-checked 
 	{
 		FLItemElem* pItem;
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );	
@@ -2871,16 +2871,16 @@ BOOL CWndBuffPetStatus::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	if( pWndFrame->GetWndId( ) != APP_INVENTORY )				
 	{
-		if( APP_BUFFPET_STATUS == pWndFrame->GetWndId( ) )			//같은 창 내에서 이동일 경우 
+		if( APP_BUFFPET_STATUS == pWndFrame->GetWndId( ) )			//When moving within the same window 
 		{
 			int selectedSlot = GetSlotIndexByPoint( point );
 			if( selectedSlot < 0  )
 				return FALSE;
 			
-			if( pShortcut->m_dwData == selectedSlot )			//	아이콘을 같은자리에 놓았다.
+			if( pShortcut->m_dwData == selectedSlot )			//	The icon was placed in the same spot.
 				return FALSE;
 
-			//스왑요청 
+			//Swap request 
 			g_DPlay.SendSwapVis( pShortcut->m_dwData, selectedSlot );
 		}
 		
@@ -2888,7 +2888,7 @@ BOOL CWndBuffPetStatus::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 
-	//확인창 띄워주고 확인창에서 OK시 SendDoUseItem
+	//Show confirmation window and call SendDoUseItem on OK in it
 	if( APP_INVENTORY == pWndFrame->GetWndId( ) )
 		DoModal_ConfirmQuestion( pShortcut->m_dwId, g_pPlayer->GetId(), ((FLItemElem*)pShortcut->m_dwData)->m_dwItemId );
 	else
@@ -2947,7 +2947,7 @@ void CWndBuffPetStatus::DrawSlotItems( C2DRender* p2DRender )
 		}
 		else
 		{
-			//사용불가능 슬롯 
+			//Unusable slot 
 			wndCtrl = GetWndCtrl( m_nCtrlId[i] );
 			CTexture* pTexClosed = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, "Icon_Lock.dds" ), 0xffff00ff );
 			if( pTexClosed )
@@ -2968,8 +2968,8 @@ BOOL CWndBuffPetStatus::DoModal_ConfirmQuestion( DWORD dwItemId, OBJID dwObjid, 
 	m_pWndConfirmVis->m_eSection = eSection;
 	m_pWndConfirmVis->m_dwItemIndex = dwIndex;
 	
-	//부모를 g_WndMng로 설정안한경우 Modal process에서 비정상적인 작동을 한다.
-	//모달속성의 윈도가 뜬경우 g_WndMng로 메세지를 보내는게 유일해서 그런듯. CNeuzApp::MsgProc참고
+	//If the parent is not set to g_WndMng, it behaves abnormally in the Modal process.
+	//Probably because when a modal window appears, sending messages to g_WndMng is the only way. See CNeuzApp::MsgProc
 	m_pWndConfirmVis->Initialize( &g_WndMng, APP_CONFIRM_ENTER );
 		
 	return TRUE;
@@ -2981,7 +2981,7 @@ int CWndBuffPetStatus::GetSlotIndexByPoint( const CPoint& point )
 	CRect rect;
 	for( int i = 0; i < MAX_VIS; ++i )
 	{
-		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// 슬롯으로 만들어진 윈도우에 대하여 
+		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// For windows made of slots 
 		rect  = wndCtrl->rect;
 
 		if( rect.PtInRect( point ) )
@@ -2993,7 +2993,7 @@ int CWndBuffPetStatus::GetSlotIndexByPoint( const CPoint& point )
 
 void CWndBuffPetStatus::OnLButtonDown( UINT nFlags, CPoint point )
 {
-	//해당 슬롯을 판별해서 정보를 shortcut에 넣어준다.
+	//Identify the slot and put the info into the shortcut.
 
 	LPWNDCTRL wndCtrl = NULL;
 	CRect rect;
@@ -3006,7 +3006,7 @@ void CWndBuffPetStatus::OnLButtonDown( UINT nFlags, CPoint point )
 	if( !pItem )
 		return;
 
-	DWORD dwItemIndex = pItem->GetGeneralPiercingItemID( selectedSlot );		// 클릭을 했으나 비스가 없는 슬롯은 패스 
+	DWORD dwItemIndex = pItem->GetGeneralPiercingItemID( selectedSlot );		// Skip slots that were clicked but have no Vis 
 	if( 0 == dwItemIndex )
 		return;
 	
@@ -3024,7 +3024,7 @@ void CWndBuffPetStatus::OnLButtonDown( UINT nFlags, CPoint point )
 
 void CWndBuffPetStatus::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	//파괴 
+	//Destroy 
 	int selectedSlot = GetSlotIndexByPoint( point );
 	if( selectedSlot < 0 )
 		return;
@@ -3033,7 +3033,7 @@ void CWndBuffPetStatus::OnLButtonDblClk( UINT nFlags, CPoint point)
 	if( !pItem )
 		return;
 
-	DWORD dwItemIndex = pItem->GetGeneralPiercingItemID( selectedSlot );		// 클릭을 했으나 비스가 없는 슬롯은 패스 
+	DWORD dwItemIndex = pItem->GetGeneralPiercingItemID( selectedSlot );		// Skip slots that were clicked but have no Vis 
 	if( 0 == dwItemIndex )
 		return;
 
@@ -3102,7 +3102,7 @@ void CWndBuffPetStatus::OnMouseWndSurface( CPoint point )
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
-//CWndConfirmVis : 비스 꼽고 뺄때 확인창 
+//CWndConfirmVis : confirmation window when inserting/removing Vis 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 CWndConfirmVis::CWndConfirmVis() 
 { 
@@ -3177,7 +3177,7 @@ void CWndConfirmVis::OnInitialUpdate()
 	{
 	case CVS_EQUIP_VIS : strTitle.Format( GETTEXT( TID_GAME_BUFFPET_EQUIP ), pProp->szName ); break;
 	case CVS_UNEQUIP_VIS : strTitle.Format( GETTEXT( TID_GAME_BUFFPET_CANCEL ), pProp->szName ); break;
-	case CVS_EQUIP_VISKEY : // 비스 슬롯 확장 키 쓸려고 할때 
+	case CVS_EQUIP_VISKEY : // When trying to use the Vis slot expansion key 
 		{
 			MoverProp* pProp = NULL;
 			if( g_pPlayer )
@@ -3192,17 +3192,17 @@ void CWndConfirmVis::OnInitialUpdate()
 		}break;
 
 	case CVS_PICKUP_TO_BUFF:
-		strTitle = GETTEXT( TID_GAME_PET_TRAN );	// 소환되어 있는 픽업펫 버프펫으로 변환?
+		strTitle = GETTEXT( TID_GAME_PET_TRAN );	// Convert the summoned pickup pet to a buff pet?
 		break;
 
 	case ETC_PROTECT_AWAKE:
-		strTitle = GETTEXT( TID_GAME_REGARDLESS_USE01 ); //"진짜러 각성보호 쓸래염? 의 아이디 필요";
+		strTitle = GETTEXT( TID_GAME_REGARDLESS_USE01 ); //"Really want to use awakening protection? ID needed";
 		break;
 
 	case ETC_GAMEGUARD_ERR:
 		{
 			CRect rect = this->GetWindowRect();
-			this->Move( rect.left, rect.top - 200 );	//TOPMOST가 겹치는경우라 위로 올림.
+			this->Move( rect.left, rect.top - 200 );	//Raised up because TOPMOST windows overlap.
 			strTitle = "Client is not installed GAMEGUARD,             Did you terminate?";
 		}
 		break;
@@ -3224,7 +3224,7 @@ void CWndConfirmVis::OnInitialUpdate()
 	CWndEdit* pEdit( (CWndEdit*)GetDlgItem( WIDC_EDIT1 ) );
 	if( pEdit )
 	{
-		//에디트창을 안보이는곳으로 보내버리고 ENTER받을준비 
+		//Send the edit box out of view and get ready to receive ENTER 
 		pEdit->Move( -100, -100 );
 		pEdit->SetFocus( );
 	}
@@ -3259,7 +3259,7 @@ void CWndConfirmVis::SendEquipPacket( )
 
 	case ETC_PROTECT_AWAKE: g_DPlay.SendDoUseItem( MAKELONG( ITYPE_ITEM, m_dwItemId ), m_objid ); break;
 
-	//게임가드 에러, 패킷송신 대신 클라를 죽인다.
+	//GameGuard error, kill the client instead of sending a packet.
 	case ETC_GAMEGUARD_ERR :	::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );	break;
 
 #ifdef __ENCHANT_BARUNA16
@@ -3277,7 +3277,7 @@ void CWndConfirmVis::SendEquipPacket( )
 
 BOOL CWndConfirmVis::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	// 엔터 입력 처리 
+	// Handle Enter input 
 	if( WIDC_EDIT1 == nID && EN_RETURN == message )
 	{
 		SendEquipPacket( );	

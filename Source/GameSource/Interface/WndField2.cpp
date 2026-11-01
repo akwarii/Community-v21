@@ -6,11 +6,11 @@
 #include "WndRegVend.h"
 #include "CommonCtrl.h"
 
-#define MAX_PEYNA_FOR_CLIENT ( 2100000000 )		//21억
+#define MAX_PEYNA_FOR_CLIENT ( 2100000000 )		//2.1 billion
 
 void MakeMoneyStyle( OUT CString& str )
 {
-	//천단위마다 ','추가해서 뱉어줌( 100000000 -> 100,000,000 )
+	//Adds ',' every thousand and returns it ( 100000000 -> 100,000,000 )
 	CString rst;
 	int len = str.GetLength( );
 	if( len < 4 )
@@ -50,19 +50,19 @@ CWndWidget::~CWndWidget( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndWidget::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndWidget::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -103,25 +103,25 @@ CWndInputNumCommon::~CWndInputNumCommon( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndInputNumCommon::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INPUTNUM_NORMAL, WBS_MODAL | WBS_KEY, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndInputNumCommon::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndEdit* pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 	FLASSERT( pEdit );
 
-	pEdit->AddWndStyle(EBS_NUMBER);		//숫자만 입력받음.
+	pEdit->AddWndStyle(EBS_NUMBER);		//Accepts numeric input only.
 	pEdit->SetFocus();
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -132,17 +132,17 @@ BOOL CWndInputNumCommon::Process( void )
 
 BOOL CWndInputNumCommon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	//ENTER입력시 OK와 동일한 기능 수행
+	//Pressing ENTER performs the same function as OK
 	if( WIDC_EDIT1 == nID )
 	{
 		if( EN_RETURN == message )
 			OnOK( );
 	}
-	else if( WIDC_BUTTON1 == nID )		//확인
+	else if( WIDC_BUTTON1 == nID )		//OK
 	{	
 		OnOK( );
 	}
-	else if( WIDC_BUTTON2 == nID )		//취소
+	else if( WIDC_BUTTON2 == nID )		//Cancel
 	{
 		m_pParentWnd->OnCommand( APP_INPUTNUM_NORMAL, MB_CANCEL, this );
 		Destroy();
@@ -166,8 +166,8 @@ void CWndInputNumCommon::OnOK( )
 	}
 	else
 	{
-		//입력문자 오류
-		//TODO : 숫자를 입력해야한다는 경고문
+		//Invalid input character
+		//TODO : warning message that a number must be entered
 		pEdit->ResetString();
 	}
 }
@@ -195,20 +195,20 @@ CWndDoanationItem::~CWndDoanationItem( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndDoanationItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION_ITEM, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndDoanationItem::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -219,7 +219,7 @@ BOOL CWndDoanationItem::Process( void )
 
 BOOL CWndDoanationItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	//if( APP_INPUTNUM_NORMAL == nID )		// 수량 입력창 
+	//if( APP_INPUTNUM_NORMAL == nID )		// Quantity input window
 	//{
 	//	if( MB_OK == dwMessage )
 	//	{
@@ -238,14 +238,14 @@ BOOL CWndDoanationItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 
 BOOL CWndDoanationItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 {
-	//닫기, 기부, 취소의 경우 알려만 주고 부모에서 삭제을 담당
+	//For close, donate, cancel, only notify; the parent handles deletion
 	switch( nID )
 	{
 	case WTBID_CLOSE:
 		m_pParentWnd->OnCommand( APP_DONATION_ITEM, MB_CANCEL, this );
 		break;
 
-	case WIDC_BUTTON1:		//기부
+	case WIDC_BUTTON1:		//Donate
 		{
 			CObj* pTarget = g_WorldMng.Get()->GetObjFocus();
 			if( pTarget )
@@ -272,7 +272,7 @@ void CWndDoanationItem::OnDraw( C2DRender* p2DRender )
 {
 	if( m_pTexture )
 	{
-		WNDCTRL* wndCtrl = GetWndCtrl( WIDC_STATIC1 );		//슬롯
+		WNDCTRL* wndCtrl = GetWndCtrl( WIDC_STATIC1 );		//Slot
 		if( !wndCtrl )
 			return;
 
@@ -280,7 +280,7 @@ void CWndDoanationItem::OnDraw( C2DRender* p2DRender )
 			m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
 	}
 
-	//수량
+	//Quantity
 	CWndStatic* pWndCount = (CWndStatic*)GetDlgItem( WIDC_ET_AMOUNT );
 	CString str;
 	str.Format( "%d", m_nCount );
@@ -294,7 +294,7 @@ void CWndDoanationItem::OnDraw( C2DRender* p2DRender )
 //	m_pWndNumTabulet = new CWndInputNumCommon;
 //	m_pWndNumTabulet->Initialize( this );
 //
-//	//정보갱신후 입력기의 행동에따라 적절히 대처한다.
+//	//After updating the info, respond appropriately to the input device's behavior.
 //	m_dwItemID = pShortcut->m_dwIndex;
 //	m_dwItemIndex = pShortcut->m_dwId;
 //	
@@ -327,20 +327,20 @@ CWndDoanationPenya::~CWndDoanationPenya( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndDoanationPenya::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION_MONEY, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndDoanationPenya::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -356,14 +356,14 @@ BOOL CWndDoanationPenya::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 
 BOOL CWndDoanationPenya::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 {
-	//닫기, 기부, 취소의 경우 알려만 주고 부모에서 삭제을 담당
+	//For close, donate, cancel, only notify; the parent handles deletion
 	switch( nID )
 	{
 	case WTBID_CLOSE:
 		m_pParentWnd->OnCommand( APP_DONATION_MONEY, MB_CANCEL, this );
 		break;
 
-	case WIDC_BUTTON1:		//기부
+	case WIDC_BUTTON1:		//Donate
 		{
 			CObj* pTarget = g_WorldMng.Get()->GetObjFocus();
 			if( pTarget )
@@ -423,17 +423,17 @@ CWndDonation::~CWndDonation( )
 	DeleteDeviceObjects();
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndDonation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndDonation::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("WndBar02.tga") ), WNDCOLOR_DEFAULT_KEY );
 
@@ -459,7 +459,7 @@ void CWndDonation::OnInitialUpdate()
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_ST_TIME );
 	pStatic->SetTitle( "" );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -480,11 +480,11 @@ BOOL CWndDonation::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	{
 		if( MB_OK == dwMessage )
 		{
-			//SAFE_DELETE( m_pWndItem ) 로 하는경우, IsOpenModal같은 함수에서 문제를 일으킬수있다.
+			//Using SAFE_DELETE( m_pWndItem ) can cause problems in functions like IsOpenModal.
 			m_pWndItem->Destroy();
 			m_pWndItem = NULL;
 
-			//응답받을때까지 버튼 비활성화
+			//Disable button until a response is received
 			//SetEnableButtonOK( FALSE );
 		}
 		else if( MB_CANCEL == dwMessage )
@@ -500,7 +500,7 @@ BOOL CWndDonation::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			m_pWndPenya->Destroy( );
 			m_pWndPenya = NULL;
 
-			//응답받을때까지 버튼 비활성화
+			//Disable button until a response is received
 			//SetEnableButtonOK( FALSE );
 		}
 		else if( MB_CANCEL == dwMessage )
@@ -519,7 +519,7 @@ BOOL CWndDonation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 	case WIDC_BUTTON1:
 		{
-			//무조건 기부항목은 하나임! ( 아이템 이거나 페냐이거나 )
+			//There is always exactly one donation item! ( either an item or Penya )
 			if( m_kData[0]._unit != 0 )
 				CreateSubWindow_Item( m_kData[0]._id, m_kData[0]._unit );
 			else if( m_kData[1]._unit != 0 )
@@ -603,14 +603,14 @@ void CWndDonation::CreateSubWindow_Penya( const int nCount )
 
 void CWndDonation::SetData_MainInfo( DWORD subject, __time64_t tRemainSec, DWORD condition )
 {
-	//목표
+	//Goal
 	CWndStatic* pStatic1 = (CWndStatic*)GetDlgItem( WIDC_STATIC16 );
 	if( pStatic1 ) 
 	{
 		pStatic1->SetTitle( prj.GetText( subject ) );
 	}
 
-	//조건
+	//Condition
 	CWndStatic* pStatic2 = (CWndStatic*)GetDlgItem( WIDC_STATIC15 );
 	if( pStatic2 ) 
 	{
@@ -641,7 +641,7 @@ void CWndDonation::SetData_Item( DWORD itemID, size_t unit, DWORD max,  DWORD cu
 	//	if( pItemProp )
 	//	{
 	//		CString str;
-	//		str.Format( "%s %d stirng id없음", pItemProp->szName, unit );
+	//		str.Format( "%s %d no string id", pItemProp->szName, unit );
 	//		pStatic2->SetTitle( str );
 	//	}
 	//}
@@ -783,7 +783,7 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 	if( size_item > 3 )
 		RenderRewardItems( p2DRender, m_vRewardItems[3], WIDC_STATIC13 );
 
-	//자체 타이머 돌림
+	//Run own timer
 	m_fTimeSaver += _GetDeltaTimeSec();
 	if( m_fTimeSaver >= 1.0f )
 	{
@@ -794,7 +794,7 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 			m_n64RemainSec = 0;
 	}
 
-	//남은시간
+	//Remaining time
 	CWndStatic* pStaticTime = (CWndStatic*)GetDlgItem( WIDC_ST_TIME );
 	if( pStaticTime ) 
 	{
@@ -812,7 +812,7 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 		FLASSERT( nSec < 60 );
 
 		CString str;
-		str.Format( prj.GetText( TID_TOOLTIP_DATE ), nDay, nHour, nMin, nSec );	// 지속시간 : 
+		str.Format( prj.GetText( TID_TOOLTIP_DATE ), nDay, nHour, nMin, nSec );	// Duration :
 		pStaticTime->SetTitle( str );
 	}
 } 
@@ -855,20 +855,20 @@ CWndDonationRanking::~CWndDonationRanking( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndDonationRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATIONRANK, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndDonationRanking::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -937,19 +937,19 @@ CWndColosseumJoin::~CWndColosseumJoin( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumJoin::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOENTER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumJoin::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	SetEnableButton( WIDC_BUTTON3, FALSE );
@@ -970,27 +970,27 @@ BOOL CWndColosseumJoin::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//저렙일반
+	case WIDC_BUTTON1:	//Low-level normal
 		SetSelectedButton( WIDC_BUTTON1 );
 		SetEnableButton( WIDC_BUTTON3, TRUE );
 		SetEnableButton( WIDC_BUTTON4, TRUE );
 		break;
 
-	case WIDC_BUTTON2:	//고렙일반
+	case WIDC_BUTTON2:	//High-level normal
 		SetSelectedButton( WIDC_BUTTON2 );
 		SetEnableButton( WIDC_BUTTON3, TRUE );
 		SetEnableButton( WIDC_BUTTON4, TRUE );
 		break;
 		
-	case WIDC_BUTTON3:	//일반 신청
+	case WIDC_BUTTON3:	//Normal application
 		SendPacket( 0 );
 		break;
 
-	case WIDC_BUTTON4:  //길드 신청
+	case WIDC_BUTTON4:  //Guild application
 		SendPacket( 1 );
 		break;
 
-//	case WIDC_BUTTON6: //취소
+//	case WIDC_BUTTON6: //Cancel
 //		Destroy( );
 //		break;
 
@@ -1004,14 +1004,14 @@ void CWndColosseumJoin::SendPacket( const int nKind )
 {
 	T_PACKET_COLOSSEUM_ENTER_REQ kData;
 
-	//리더만 허용
+	//Leader only
 	if( FALSE == g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 	{
 		Destroy();
 		return;
 	}
 
-	//레벨 
+	//Level
 	if( WIDC_BUTTON1 == m_nSelectedID )
 		kData.dwDungeonLevel = 0;
 	else if( WIDC_BUTTON2 == m_nSelectedID )
@@ -1019,7 +1019,7 @@ void CWndColosseumJoin::SendPacket( const int nKind )
 	else
 		return;
 	
-	//일반,길드
+	//Normal, guild
 	if( 0 == nKind ) 
 		kData.bGuild = FALSE;
 	else if( 1 == nKind )
@@ -1077,8 +1077,8 @@ void CWndColosseumJoin::OnDraw( C2DRender* p2DRender )
 
 void CWndColosseumJoin::SetSelectedButton( int nID )
 {
-	CWndButton* pWndBtn1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);		//저레벨
-	CWndButton* pWndBtn2 = (CWndButton*)GetDlgItem(WIDC_BUTTON2);		//고레벨 
+	CWndButton* pWndBtn1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);		//Low level
+	CWndButton* pWndBtn2 = (CWndButton*)GetDlgItem(WIDC_BUTTON2);		//High level
 
 	pWndBtn1->SetCheck( 0 );
 	pWndBtn2->SetCheck( 0 );
@@ -1113,19 +1113,19 @@ CWndColosseumReadyToStart::~CWndColosseumReadyToStart( )
 	SAFE_DELETE( m_pWndMsgBox );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumReadyToStart::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOSTART, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumReadyToStart::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	CRect rect = GetWndRect( );
@@ -1145,18 +1145,18 @@ BOOL CWndColosseumReadyToStart::Process( void )
 		return FALSE;
 	}
 
-	//극단장만 시작버튼 활성
+	//Only the party leader gets the start button enabled
 	BOOL bLeader = g_Party.IsLeader( g_pPlayer->m_idPlayer );
 	pBtnStart->EnableWindow( bLeader );
 
     m_fSec -= _GetDeltaTimeSec( );
 
-	//시간초과되더라도 클라는 0으로 표시만 하고, 서버사이드에서 처리한다.
+	//Even on timeout the client only displays 0; the server side handles it.
 	if( m_fSec < 0.0f )
 		m_fSec = 0.0f;
 
 	int nTotalSec = (int)m_fSec;
-	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//하루를 넘길수없다고 가정함.
+	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//Assumes it cannot exceed a day.
 
 	DWORD dwColor = m_dwColor;
 	if( nTotalSec < 11 )
@@ -1192,17 +1192,17 @@ BOOL CWndColosseumReadyToStart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( pProp->dwID != ITEM_INDEX( 20941, II_SYS_SYS_SCR_BOSSPLUSE ) )
 				return FALSE;
 
-			//극단장이 아니면 패스
+			//Pass if not party leader
 			if( FALSE == g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 				return FALSE;
 		}
 	
 		//gmpbigsun( 20110531 )
-		//메르데르의 인장 사용시 간헐적으로 일어나는 크래쉬는 this포인터 깨짐으로 확인댐
-		//OpenMessageBox로 부모포인터를 넣는행위를 안하는것이 좋겟다..문제점을 완젼히 없앨때까지
-		//g_WndMng.OpenMessageBox( prj.GetText(TID_COLOSSEUM_JINBOSS01), MB_OKCANCEL, this );	//진보스 확률 업이다 진짜 사용할래?
+		//The intermittent crash when using Merder's Seal was confirmed to be caused by a corrupted this pointer
+		//It would be better not to pass a parent pointer to OpenMessageBox... until the problem is completely eliminated
+		//g_WndMng.OpenMessageBox( prj.GetText(TID_COLOSSEUM_JINBOSS01), MB_OKCANCEL, this );	//True boss chance is up, do you really want to use it?
 
-		//아래 자체 메세지 박스 생성을 대체함.
+		//Replaces the creation of the custom message box below.
 		SAFE_DELETE( m_pWndMsgBox );
 		m_pWndMsgBox = new CWndMessageBox;
 		BOOL bInit = m_pWndMsgBox->Initialize( prj.GetText( TID_COLOSSEUM_JINBOSS01 ), this, MB_OKCANCEL );
@@ -1227,21 +1227,21 @@ BOOL CWndColosseumReadyToStart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CWndColosseumReadyToStart::DropedIcon( const DWORD itemid )
 {
-	//드래그로 아이템 빼냄
+	//Take the item out by dragging
 	g_DPlay.SendColosseumUnregistAdditionalRealMonsterRateItem();
 }
 
 void CWndColosseumReadyToStart::OnLButtonDown( UINT nFlags, CPoint point )
 {
-	//극단장이 아니면 패스
+	//Pass if not party leader
 	if( FALSE == g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 		return;
 
-	//아이템이 등록 안되어 있으면 패스
+	//Pass if no item is registered
 	if( m_itemID == NULL_ID )
 		return;
 
-	//해당 슬롯을 판별해서 정보를 shortcut에 넣어준다.
+	//Determine the slot and put the info into shortcut.
 	LPWNDCTRL wndCtrl = NULL;
 	CRect rect;
 
@@ -1270,7 +1270,7 @@ void CWndColosseumReadyToStart::OnLButtonDown( UINT nFlags, CPoint point )
 
 BOOL CWndColosseumReadyToStart::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	//유료아이템 사용 확인에 대한 응답 메세지
+	//Response message to the premium item use confirmation
 	if( nID == IDOK )
 	{
 		//ok
@@ -1297,7 +1297,7 @@ void CWndColosseumReadyToStart::SetItemID( const OBJID objid )
 
 void CWndColosseumReadyToStart::ReceivedPacketNoti( const DWORD itemindex )
 {
-	if( itemindex == NULL_ID )	//해제됨
+	if( itemindex == NULL_ID )	//Released
 	{
 		m_itemID = NULL_ID;
 		m_itemIndex = NULL_ID;
@@ -1365,19 +1365,19 @@ CWndColosseumRetry::~CWndColosseumRetry( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumRetry::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLORETRY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumRetry::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -1385,12 +1385,12 @@ BOOL CWndColosseumRetry::Process( void )
 {
 	m_fSec -= _GetDeltaTimeSec( );
 
-	//시간 초과되면 클라는 걍 0으로 표시되고 서버사이드에서 처리한다.
+	//On timeout the client just shows 0 and the server side handles it.
 	if( m_fSec < 0.0f )
 		m_fSec = 0.0f;
 
 	int nTotalSec = (int)m_fSec;
-	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//하루를 넘길수없다고 가정함.
+	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//Assumes it cannot exceed a day.
 
 	DWORD dwColor = m_dwColor;
 	if( nTotalSec < 11 )
@@ -1413,10 +1413,10 @@ BOOL CWndColosseumRetry::Process( void )
 		return TRUE;
 	}
 
-	//파티원들은 재도전 버튼 비활성
+	//Party members get the retry button disabled
 	if( g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 	{
-		//메르데르의 가보가 있다면 활성, 없으면 비활성
+		//Enabled if Merder's heirloom is present, disabled otherwise
 		FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtByItemKind3( IK3_COLOSSEUM_RETRY );
 		pWndRetry->EnableWindow( pItem != NULL );	
 	}
@@ -1488,10 +1488,10 @@ CWndColosseumModelessBox::~CWndColosseumModelessBox( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumModelessBox::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1519,14 +1519,14 @@ BOOL CWndColosseumModelessBox::Process( void )
 	}
 
 	int nTotalSec = (int)m_fSec;
-	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//하루를 넘길수없다고 가정함.
+	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//Assumes it cannot exceed a day.
 
 	DWORD dwColor = 0xffffffff;
 	if( nTotalSec < 11 )
 	{
 		if( m_nCountDown != nTotalSec )
 		{
-			PLAYSND( SND_COLO_COUNT );		//1초마다 플레이
+			PLAYSND( SND_COLO_COUNT );		//Play every 1 second
 			m_nCountDown = nTotalSec;
 		}
 
@@ -1539,7 +1539,7 @@ BOOL CWndColosseumModelessBox::Process( void )
 	CString str;
 	str.Format( "%02d : %02d : %02d", nHour, nMin, nSec );
 
-	//타임 표시
+	//Time display
 	CWndStatic* pWndTime = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	pWndTime->SetTileColor( dwColor );
 	pWndTime->SetTitle( str );
@@ -1549,7 +1549,7 @@ BOOL CWndColosseumModelessBox::Process( void )
 		m_fEffectSound += _GetDeltaTimeSec( );
 		if( m_fEffectSound > 15.0f )
 		{
-			PLAYSND( SND_COLO_PEOPLECHEER );	//환호성
+			PLAYSND( SND_COLO_PEOPLECHEER );	//Cheer
 			m_fEffectSound = 0.0f;
 		}
 	}
@@ -1608,7 +1608,7 @@ void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 		{
 			CWndStatic* pWndSubject = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 			CString str;
-			str.Format( prj.GetText(TID_COLOSSEUM_WATINGSTAGESTART01), m_nStage );		//잠시 후 %d번째 스테이지가 시작됩니다.
+			str.Format( prj.GetText(TID_COLOSSEUM_WATINGSTAGESTART01), m_nStage );		//The %dth stage will start shortly.
 			pWndSubject->SetTitle( str );
 		}
 		break;
@@ -1620,7 +1620,7 @@ void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 			if( pWndWorld )
 			{
-				PLAYSND( SND_COLO_BOSSAPPEAR );		//보스등장음
+				PLAYSND( SND_COLO_BOSSAPPEAR );		//Boss appearance sound
 				pWndWorld->m_fEffectTime_StateStart = 1.0f;
 			}
 		}
@@ -1630,7 +1630,7 @@ void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 		{
 			CWndStatic* pWndSubject = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 			CString str;
-			str.Format( prj.GetText( TID_COLOSSEUM_WATINGSTAGERESTART01), m_nStage );		//잠시 후 %d번째 스테이지에 재 도전 합니다.
+			str.Format( prj.GetText( TID_COLOSSEUM_WATINGSTAGERESTART01), m_nStage );		//Retrying the %dth stage shortly.
 			pWndSubject->SetTitle( str );
 		}
 		break;
@@ -1658,22 +1658,22 @@ CWndColosseumModalBox::~CWndColosseumModalBox( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumModalBox::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOMASSAGE, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumModalBox::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 	
 	CWndText * pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetTitle( CString("") );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -1706,7 +1706,7 @@ BOOL CWndColosseumModalBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 
 void CWndColosseumModalBox::DoAction_Type1()
 {
-	//2011_01_12 : 비행중처리
+	//2011_01_12 : Handling while flying
 	if( g_pPlayer->IsFly() )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_NOTENTER_FLYING ) );
@@ -1717,7 +1717,7 @@ void CWndColosseumModalBox::DoAction_Type1()
 	{
 	case BT_INVITE:
 		{
-			//콜로세움 초대 승낙
+			//Colosseum invite accepted
 			T_PACKET_COLOSSEUM_AUTO_INVITE_ACK kData = { 0 };
 			//mem_set( &kData, 0, sizeof( T_PACKET_COLOSSEUM_AUTO_INVITE_ACK ) );
 			kData.bYes = TRUE;
@@ -1738,7 +1738,7 @@ void CWndColosseumModalBox::DoAction_Type2()
 	{
 	case BT_INVITE:
 		{
-			//콜로세움 초대거절
+			//Colosseum invite declined
 			T_PACKET_COLOSSEUM_AUTO_INVITE_ACK kData = { 0 };
 			//mem_set( &kData, 0, sizeof( T_PACKET_COLOSSEUM_AUTO_INVITE_ACK ) );
 			kData.bYes = FALSE;
@@ -1769,7 +1769,7 @@ void CWndColosseumModalBox::SetType( BOX_TYPE eType )
 	case BT_INVITE:
 		{
 			CString str;
-			//콜로세움 무한대전에 극단장 %s님이 입장하여 %s님을 초대합니다. 초대에 응하시겠습니까?
+			//Party leader %s has entered the Colosseum endless battle and is inviting %s. Do you accept the invitation?
 			str.Format( prj.GetText( TID_COLOSSEUM_COLOISGUILDJOIN01 ), m_strInvitePlayerName.GetString(), g_pPlayer->GetName() ); 
 			pWndText->SetString( str );
 		}
@@ -1807,24 +1807,24 @@ CWndColosseumCleared::~CWndColosseumCleared( )
 	m_texGauFillNormal.DeleteDeviceObjects( );
 }	
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumCleared::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOCOMPLETE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumCleared::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 	
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 	pWndStatic->SetTitle( CString("Not supported yet") );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -1849,7 +1849,7 @@ BOOL CWndColosseumCleared::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//나가기
+	case WIDC_BUTTON1:	//Exit
 		g_DPlay.SendColosseumOut( );
 		break;
 
@@ -1878,7 +1878,7 @@ void CWndColosseumCleared::MakeGaugeRect( )
 	m_rectGauge = lpEXP->rect;
 
 	int nWidthClient = lpEXP->rect.Width();
-	float fRatio = m_fSec / m_fMaxSec;		//백분율( 0 ~ 1 )
+	float fRatio = m_fSec / m_fMaxSec;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
 
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
@@ -1893,7 +1893,7 @@ void CWndColosseumCleared::SetClearTime( const float fSeconds )
 	m_fClearTime = fSeconds;
 
 	int nTotalSec = (int)m_fClearTime;
-	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//하루를 넘길수없다고 가정함.
+	FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//Assumes it cannot exceed a day.
 
 	int nHour, nMin, nSec;
 	_GetHMS_bySec( nTotalSec, nHour, nMin, nSec );
@@ -1981,27 +1981,27 @@ CWndColosseumRankingTab::~CWndColosseumRankingTab( )
 {
 }	
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumRankingTab::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COLO_RANKTAB, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumRankingTab::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CWndStatic* pWndStatic2 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 	if( pWndStatic && pWndStatic2 )
 	{
-		pWndStatic->SetTitle( prj.GetText( TID_COLOSSEUM_HIGHCOLORANKING01 ) );		//콜로세움
-		pWndStatic2->SetTitle( prj.GetText( TID_COLOSSEUM_LOWCOLORANKING01 )  );	//저레벨 콜로세움
+		pWndStatic->SetTitle( prj.GetText( TID_COLOSSEUM_HIGHCOLORANKING01 ) );		//Colosseum
+		pWndStatic2->SetTitle( prj.GetText( TID_COLOSSEUM_LOWCOLORANKING01 )  );	//Low-level Colosseum
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -2014,7 +2014,7 @@ BOOL CWndColosseumRankingTab::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//닫기
+	case WIDC_BUTTON1:	//Close
 		Destroy( );
 		break;
 
@@ -2062,14 +2062,14 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 	pWndList_hard->ResetContent( );
 	pWndList_normal->ResetContent( );
 
-	//고레벨 콜로세움 1~5위
+	//High-level Colosseum ranks 1~5
 	for( int i = 0; i < T_COLOSSEUM_RANKING::RANKING_MAX; ++i )
 	{
 		AddListData( pWndList_hard, (i+1), hard.dwArrClearTick[i], hard.szArrGuild[i] );
 		AddListData( pWndList_normal, (i+1), normal.dwArrClearTick[i], normal.szArrGuild[i] );
 	}
 
-	// 본인기록
+	// Own record
 	AddListData( pWndList_hard, -1, hard.dwClearTick, hard.szMyGuild, ESSTY_BOLD );
 	AddListData( pWndList_normal, -1, normal.dwClearTick, normal.szMyGuild, ESSTY_BOLD );
 }
@@ -2087,17 +2087,17 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 //{
 //}	
 //
-//// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 //BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 //{ 
-//	// Daisy에서 설정한 리소스로 윈도를 연다.
+//	// Opens the window with the resource set up in Daisy.
 //	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COLORANKLIST, 0, CPoint( 0, 0 ), pWndParent );
 //} 
 //
 //void CWndColosseumRanking::OnInitialUpdate() 
 //{ 
 //	CWndNeuz::OnInitialUpdate(); 
-//	// 여기에 코딩하세요
+//	// Write your code here.
 //
 //	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 //	CRect rect = GetClientRect();
@@ -2110,15 +2110,15 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 //	WTCITEM tabTabItem;
 //	
 //	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_DAYTIMERANKING01 ); //"주간ID필요";
+//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_DAYTIMERANKING01 ); //"Weekly ID needed";
 //	tabTabItem.pWndBase = &m_WndTab;
 //	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 //
-//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_MONTHLYRANKING01 ); //"월간ID필요";
+//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_MONTHLYRANKING01 ); //"Monthly ID needed";
 //	tabTabItem.pWndBase = &m_WndTab;
 //	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 //	
-//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_HALLOFFAME01 ); //"명예의전당ID필요";
+//	tabTabItem.pszText = prj.GetText( TID_COLOSSEUM_HALLOFFAME01 ); //"Hall of Fame ID needed";
 //	tabTabItem.pWndBase = &m_WndTab;
 //	pWndTabCtrl->InsertItem( 2, &tabTabItem );
 //	
@@ -2136,7 +2136,7 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 ////	m_WndTab.SetData( data, data );
 //	
 //	pWndTabCtrl->SetCurSel( 0 );
-//	// 윈도를 중앙으로 옮기는 부분.
+//	// Moves the window to the center.
 //	MoveParentCenter();
 //} 
 //
@@ -2154,7 +2154,7 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 //{
 //	switch( nID )
 //	{
-//	case WIDC_BUTTON1:	//닫기
+//	case WIDC_BUTTON1:	//Close
 //		Destroy( );
 //		break;
 //
@@ -2215,19 +2215,19 @@ CWndColosseumRanking::~CWndColosseumRanking( )
 {
 }	
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLORANKNOMAL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndColosseumRanking::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -2245,13 +2245,13 @@ BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//닫기
+	case WIDC_BUTTON1:	//Close
 		Destroy( );
 		break;
 
-	case WIDC_BUTTON2:	//주간
-	case WIDC_BUTTON3:	//월간
-	case WIDC_BUTTON4:	//명예의 전당
+	case WIDC_BUTTON2:	//Weekly
+	case WIDC_BUTTON3:	//Monthly
+	case WIDC_BUTTON4:	//Hall of Fame
 		SetCheckRadio_level2( nID );
 		UpdateData( );
 		break;
@@ -2277,8 +2277,8 @@ void CWndColosseumRanking::SetData( const T_COLOSSEUM_RANKING_PACK* pDatas )
 	m_kData[0] = pDatas[0];	
 	m_kData[1] = pDatas[1];
 
-	SetCheckRadio_level1( WIDC_BUTTON5 ); //저레벨
-	SetCheckRadio_level2( WIDC_BUTTON2 ); //주간
+	SetCheckRadio_level1( WIDC_BUTTON5 ); //Low level
+	SetCheckRadio_level2( WIDC_BUTTON2 ); //Weekly
 	UpdateData( );
 }
 
@@ -2314,7 +2314,7 @@ void CWndColosseumRanking::ResetItemAll( )
 
 void CWndColosseumRanking::UpdateData( )
 {
-	//컨트럴 ID가 불규칙하므로 for문을 지양하므로 RANKING_MAX가 변하면 아니된다.
+	//Control IDs are irregular so a for loop is avoided; RANKING_MAX must not change.
 	if( 5 != T_COLOSSEUM_RANKING::RANKING_MAX )
 	{
 		FLASSERT( 0 );
@@ -2408,9 +2408,9 @@ void CWndColosseumRanking::UpdateData_Records( const DWORD wndID, const DWORD ti
 void CWndColosseumRanking::SetCheckRadio_level1( const DWORD child_id )
 {
 	CWndButton* pButtonTab = NULL;
-	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON5 );		//저렙
+	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON5 );		//Low level
 	pButtonTab->SetCheck( 0 );
-	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON6 );		//고렙
+	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON6 );		//High level
 	pButtonTab->SetCheck( 0 );
 
 	CWndButton* pButton = (CWndButton*)GetDlgItem( child_id );
@@ -2424,11 +2424,11 @@ void CWndColosseumRanking::SetCheckRadio_level1( const DWORD child_id )
 void CWndColosseumRanking::SetCheckRadio_level2( const DWORD child_id )
 {
 	CWndButton* pButtonTab = NULL;
-	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );		//주간
+	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );		//Weekly
 	pButtonTab->SetCheck( 0 );
-	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON3 );		//월간
+	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON3 );		//Monthly
 	pButtonTab->SetCheck( 0 );
-	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON4 );		//명예의전당
+	pButtonTab = (CWndButton*)GetDlgItem( WIDC_BUTTON4 );		//Hall of Fame
 	pButtonTab->SetCheck( 0 );
 
 	CWndButton* pButton = (CWndButton*)GetDlgItem( child_id );
@@ -2459,10 +2459,10 @@ CWndEArenaCharInfo::~CWndEArenaCharInfo( )
 	m_texGauge.DeleteDeviceObjects();
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaCharInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENAMEMBER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -2470,13 +2470,13 @@ void CWndEArenaCharInfo::OnInitialUpdate()
 { 
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndHPBar.tga" ), 0xffff00ff, TRUE );
 //	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
 //		MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	//MoveParentCenter();
 
 	DelWndStyle( WBS_MOVE );
@@ -2515,22 +2515,22 @@ void CWndEArenaCharInfo::OnLButtonUp( UINT nFlags, CPoint point )
 
 void CWndEArenaCharInfo::OnDraw( C2DRender* p2DRender ) 
 {
-	DWORD dwNameColor = 0xfffffe8b;	//파티원
+	DWORD dwNameColor = 0xfffffe8b;	//Party member
 
 	if( m_kData.nState == EVENT_ARENA_TEAM_MEMBER_STATE_LOGOUT )
 	{
-		//로긴중이 아니다.
-		//일단 회색처리
+		//Not logged in.
+		//Gray out for now
 	//	CRect rect = GetWindowRect();
 	//	p2DRender->RenderFillRect( rect, 0xff808080 );
 
-		dwNameColor = 0xff999999;	//로그아웃
+		dwNameColor = 0xff999999;	//Logout
 	}
 	else
 	{
-		//본인일경우
+		//If it is oneself
 		if( g_pPlayer && g_pPlayer->GetId() == m_kData.dwObjID )
-			dwNameColor = 0xffffffff;	//본인
+			dwNameColor = 0xffffffff;	//Self
 
 		//gauge
 		MakeGaugeRect();
@@ -2538,7 +2538,7 @@ void CWndEArenaCharInfo::OnDraw( C2DRender* p2DRender )
 		if( m_pGauge )
 			m_pTheme->RenderGauge( p2DRender, &m_rectGauge, 0xffffffff, m_pGauge, &m_texGauge );
 
-		//선택된 대상
+		//Selected target
 		if( m_bSelected )
 		{
 			CRect rect	= GetWindowRect();
@@ -2562,10 +2562,10 @@ void CWndEArenaCharInfo::MakeGaugeRect( )
 	{
 		FLERROR_LOG(  PROGRAM_NAME, "MakeGaugeRect maxHP %d", m_kData.nMaxHP );
 		m_kData.nMaxHP = 100;
-		//return;		//오류 넘김
+		//return;		//Skip error
 	}
 
-	float fRatio = (float)m_kData.nCurrentHP / (float)m_kData.nMaxHP;		//백분율( 0 ~ 1 )
+	float fRatio = (float)m_kData.nCurrentHP / (float)m_kData.nMaxHP;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
 	
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
@@ -2621,19 +2621,19 @@ CWndEArenaGroup::~CWndEArenaGroup( )
 	SeqDeleter< WndEACharInfo_Container > ( ) ( m_vecMembers );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaGroup::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENAPARTY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaGroup::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	//MoveParentCenter();
 
 	SetTitle( "GROUP NAME" );
@@ -2661,7 +2661,7 @@ BOOL CWndEArenaGroup::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		}
 	}
 
-	// 자식 콘트롤이 알려줘야 드래그효과를 줄수있는데.. 이방법 말고 더 좋은방법은?
+	// The child control must notify us to give the drag effect.. is there a better way than this?
 	//if( WIDC_STATIC1 == nID && WM_LBUTTONDOWN == dwMessage )
 	//{
 	//	if( ( m_dwStyle & WBS_MOVE ) )
@@ -2729,14 +2729,14 @@ BOOL CWndEArenaGroup::IsPickupSpace(CPoint point)
 	CRect rect = GetWindowRect();
 	if(rect.PtInRect(point))
 	{
-		//static만 pickup에서 제거
+		//Remove only static from pickup
 		CWndBase* pWnd = NULL;
 		for(int i = 0; i < m_wndArray.GetSize(); i++)
 		{
 			pWnd = (CWndBase*)m_wndArray[i];
 			if( pWnd )
 			{
-				//ok static 이면 캡춰!
+				//If ok is static, capture!
 				if( WTYPE_STATIC == pWnd->GetWndType( ) && pWnd->m_rectWindow.PtInRect( point ) )
 					return TRUE;
 			}
@@ -2754,7 +2754,7 @@ void CWndEArenaGroup::Reset( )
 
 void CWndEArenaGroup::InsertMember( const T_EVENT_ARENA_TEAM_MEMBER_INFO& kMember )
 {
-	//멤버가 이미 있다면 업데이트만 
+	//If the member already exists, only update
 	CWndEArenaCharInfo* pWndChar = FindWndChar( kMember.szCharName );
 	if( pWndChar )
 		pWndChar->SetData( kMember );
@@ -2858,19 +2858,19 @@ CWndEArenaTeam::~CWndEArenaTeam( )
 	Reset( );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaTeam::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaTeam::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	m_rectForLock = m_rectWindow;
@@ -2935,7 +2935,7 @@ void CWndEArenaTeam::SetLock( BOOL bLock )
 
 	if( m_bLock )
 	{
-		//Manager UI복구, 내부 윈도우 이동잠금
+		//Restore Manager UI, lock internal window movement
 		SetWndRect( m_rectForLock );
 	//	SetFocus();
 
@@ -2947,7 +2947,7 @@ void CWndEArenaTeam::SetLock( BOOL bLock )
 	}
 	else
 	{
-		//Manager UI숨김, 내부 윈도우 이동품
+		//Hide Manager UI, unlock internal window movement
 		SetWndRect( CRect( 0, 0, 0, 0 ) );
 	
 		for( WndEAGroup_iter iter = m_vecGroups.begin(); iter != m_vecGroups.end(); ++iter )
@@ -2991,9 +2991,9 @@ void CWndEArenaTeam::SetData( const FLEventArenaTeamStream& kData )
 	{
 		T_EVENT_ARENA_TEAM_MEMBER_INFO& kMember = *iter;
 		int nIndex = FindGroupIndex( kMember.byPartyNumber );
-		if( -1 == nIndex )		//찾을수없음. 
+		if( -1 == nIndex )		//Not found.
 		{
-			//신규그룹
+			//New group
 			CWndEArenaGroup* pNewGroup = new CWndEArenaGroup;
 			pNewGroup->Initialize( this );
 			pNewGroup->SetData( m_kData.tTeamInfo );
@@ -3030,7 +3030,7 @@ void CWndEArenaTeam::AutoPosition( )
 
 void CWndEArenaTeam::InitPosition( )
 {
-	//초기위치를 잡아준다. ( 관리자모드에선 써봤자 안될껄? )
+	//Set the initial position. ( it probably won't work in admin mode? )
 	int x = 50;
 	int y = 100;
 	CWndStatus* pWndStatus = (CWndStatus*)GetWndBase( APP_STATUS1 );
@@ -3051,11 +3051,11 @@ void CWndEArenaTeam::SelectedUser( const DWORD dwSelectedID )
 	{
 		CWorld* pWorld = pSelectMover->GetWorld();
 		if( pWorld )
-			pWorld->SetObjFocus( pSelectMover );			// 이놈을 타겟으로 설정함.
+			pWorld->SetObjFocus( pSelectMover );			// Set this one as the target.
 	}
 	else 
 	{
-		// 유효하지 않다면 선택중지
+		// Stop selecting if invalid
 		return; 
 	}
 
@@ -3103,23 +3103,23 @@ CWndEArenaTeamMng::~CWndEArenaTeamMng( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaTeamMng::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MEMBERADMIN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaTeamMng::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 
 	MoveParentCenter();
 
-	//관리창 옆에 붙여준다.
+	//Attach next to the management window.
 	if( g_WndMng.m_pWndEArenaReferee )
 	{
 		int nTop = g_WndMng.m_pWndEArenaReferee->m_rectWindow.top;
@@ -3131,13 +3131,13 @@ void CWndEArenaTeamMng::OnInitialUpdate()
 
 	m_kTeam[EAT_RED].Initialize( this, APP_EVENTARENA_REDMEMADMIN );	
 	m_kTeam[EAT_RED].SetMode( CWndEArenaTeam::EAM_MANAGER );
-	m_kTeam[EAT_RED].SetTitle( prj.GetText( TID_MMI_EVENTARENA_REDTEAM ) );		//레드
+	m_kTeam[EAT_RED].SetTitle( prj.GetText( TID_MMI_EVENTARENA_REDTEAM ) );		//Red
 	m_kTeam[EAT_RED].Move( m_rectWindow.left,  m_rectWindow.bottom );
 	m_kTeam[EAT_RED].DelWndStyle( WBS_MOVE );
 	
 	m_kTeam[EAT_BLUE].Initialize( this, APP_EVENTARENA_BLUEMEMADMIN);	
 	m_kTeam[EAT_BLUE].SetMode( CWndEArenaTeam::EAM_MANAGER );
-	m_kTeam[EAT_BLUE].SetTitle( prj.GetText( TID_MMI_EVENTARENA_BLUETEAM ) );	//블루
+	m_kTeam[EAT_BLUE].SetTitle( prj.GetText( TID_MMI_EVENTARENA_BLUETEAM ) );	//Blue
 	m_kTeam[EAT_BLUE].Move( m_rectWindow.left + m_kTeam[EAT_RED].m_rectWindow.Width(), m_rectWindow.bottom );
 	m_kTeam[EAT_BLUE].DelWndStyle( WBS_MOVE );
 
@@ -3153,7 +3153,7 @@ void CWndEArenaTeamMng::OnInitialUpdate()
 
 BOOL CWndEArenaTeamMng::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	// 자식 콘트롤이 알려줘야 드래그효과를 줄수있는데.. 이방법 말고 더 좋은방법은?
+	// The child control must notify us to give the drag effect.. is there a better way than this?
 	//if( typeid( CWndStatic ) == typeid( *pWndBase ) && WM_LBUTTONDOWN == dwMessage )
 	if( WIDC_STATIC1 == nID && WM_LBUTTONDOWN == dwMessage )
 	{
@@ -3193,7 +3193,7 @@ m_bStarted( FALSE ),
 m_pWndStopBattle( NULL ),
 m_pWndMessageBox( NULL )
 {
-	m_fBattleTime = 60.0f * 5.0f;	//test , server로부터 받은값이 될것이다.
+	m_fBattleTime = 60.0f * 5.0f;	//test , will be the value received from the server.
 	m_bNoCloseButton = TRUE;
 }
 
@@ -3203,19 +3203,19 @@ CWndEArenaReferee::~CWndEArenaReferee( )
 	SAFE_DELETE( m_pWndMessageBox );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaReferee::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_ADMIN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaReferee::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 
 	MoveParentCenter();
 
@@ -3228,14 +3228,14 @@ void CWndEArenaReferee::OnInitialUpdate()
 	CWndButton* pWndButton = NULL;
 	CWndComboBox* pBox = NULL;
 
-	//경기 타입
+	//Match type
 	pBox = ( CWndComboBox* )GetDlgItem( WIDC_CO_MATCHNAME );
 	if( pBox )
 	{
 		pBox->AddWndStyle( EBS_READONLY );
 	}
 
-	//팀 콤보박스 비활성
+	//Disable team combo box
 	pBox = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
 	if( pBox )
 	{
@@ -3251,7 +3251,7 @@ void CWndEArenaReferee::OnInitialUpdate()
 	}
 
 
-	//팀 체크박스 비활성
+	//Disable team check box
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_CH_REDCHECK );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
@@ -3261,27 +3261,27 @@ void CWndEArenaReferee::OnInitialUpdate()
 		pWndButton->EnableWindow( FALSE );
 	
 
-	//선수소환 버튼 비활성
+	//Disable summon player button
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_MEMBERCALL );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
 
-	//선수입장 비활성
+	//Disable player entry
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_MEMBERENTER );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
 
-	//전투시작 비활성
+	//Disable battle start
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHT );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
 
-	//경기중단 버튼 비활성
+	//Disable match halt button
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHTSTOP );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
 
-	//경기종료 버튼 비활성
+	//Disable match end button
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHTEND );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
@@ -3320,7 +3320,7 @@ BOOL CWndEArenaReferee::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 	{
 		if( WM_CLOSE == dwMessage )
 		{
-			//입장진행중인 윈도만 클라에서 삭제후 전투시작활성
+			//Delete only the entering-in-progress window on the client, then enable battle start
 			if( m_pWndMessageBox->GetType() == CWndEArenaAdminMessage::MSG_DOING_ENTRANCE )	
 			{
 				SAFE_DELETE( m_pWndMessageBox );
@@ -3335,7 +3335,7 @@ BOOL CWndEArenaReferee::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 	{
 		if( WIDC_BT_CANCEL == dwMessage )
 		{
-			//경기 중단 윈도에서 취소를 보내옴 -> 경기중단 버튼 활성화
+			//Cancel received from the match halt window -> enable the match halt button
 			EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );
 		}
 	}
@@ -3353,13 +3353,13 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			g_WndMng.m_pWndWorld->GetAdvMgr()->AddAdvButton(APP_EVENTARENA_ADMIN, TRUE);
 			break;
 
-		case WIDC_CO_MATCHNAME:	//경기 타입( 8강전.... )
+		case WIDC_CO_MATCHNAME:	//Match type( quarterfinals.... )
 			{
 				if( CBN_SELCHANGE == message )
 				{
 					CWndComboBox* pBox = NULL;
 
-					//콤보박스 옆 " *판 *승 " 정보 출력
+					//Show " best of * games, first to * wins " info next to the combo box
 					pBox = ( CWndComboBox* )GetDlgItem( WIDC_CO_MATCHNAME );
 					if( pBox )
 					{
@@ -3371,18 +3371,18 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 							if( pTourType )
 							{
 								//CString strBuffer;
-								//strBuffer.Format( " %d 판 %d 선승제 ID필요", pTourData->nNeedWinCount * 2 + 1, pTourData->nNeedWinCount );
+								//strBuffer.Format( " best of %d games, first to %d wins ID needed", pTourData->nNeedWinCount * 2 + 1, pTourData->nNeedWinCount );
 								pTourType->SetTitle( CString(pTourData->szDesc) );
 							}
 
 							//sendpacket
 							FLPacketEventArenaManageSetTonementNoti kPacket;
-							kPacket.dwTonementID = dwTourID;		// 8강, 4강?인듯
+							kPacket.dwTonementID = dwTourID;		// Quarterfinals, semifinals? it seems
 							g_DPlay.SendPacket( &kPacket );
 						}
 					}
 
-					//팀콤보박스 초기화
+					//Initialize team combo box
 					pBox = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
 					if( pBox )
 					{
@@ -3402,7 +3402,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_CO_REDLIST:	//레드팀 팀선택 콤보
+		case WIDC_CO_REDLIST:	//Red team selection combo
 			{
 				if( CBN_SELCHANGE == message )
 				{
@@ -3413,7 +3413,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_CO_BLUELIST:	//블루팀 팀선택 콤보
+		case WIDC_CO_BLUELIST:	//Blue team selection combo
 			{
 				if( CBN_SELCHANGE == message )
 				{
@@ -3425,28 +3425,28 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			break;
 
 
-		case WIDC_CH_REDCHECK:	//레드팀 고정체크
+		case WIDC_CH_REDCHECK:	//Red team lock check
 			{
 				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK ); 
 				CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_CO_REDLIST);
 				if( !pWndButton || !pCombo )
 					break;
 
-				//팀을 고르지 않았다면 다시
+				//If no team was chosen, try again
 				if( pCombo->GetCurSel() < 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTTEAM ) );		//팀을 선택하세요
+					g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTTEAM ) );		//Select a team
 					pWndButton->SetCheck( 0 );
 					break;
 				}
 				
-				//체크되면 왼쪽 콤보박스 비활성, 체크해제되면 활성
+				//When checked, disable the left combo box; when unchecked, enable it
 				BOOL bCheck = pWndButton->GetCheck();
 				pCombo->EnableWindow( !bCheck );
 
 				AutoButton_SummonsPlayer( );
 	
-				//레드팀 선택완료 
+				//Red team selection complete
 				DWORD dwTeamID = 0;
 				if( bCheck )
 				{
@@ -3461,7 +3461,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 				}
 
-				//선택된 아이템의 팀 아이디를 얻어서 sendpacket!
+				//Get the team ID of the selected item and sendpacket!
 				FLPacketEventArenaManageSetRedTeamNoti kPacket;
 				kPacket.dwRedTeamID = dwTeamID;
 				g_DPlay.SendPacket( &kPacket );
@@ -3469,28 +3469,28 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_CH_BLUECHECK:	//블루팀 고정체크
+		case WIDC_CH_BLUECHECK:	//Blue team lock check
 			{
 				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK ); 
 				CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_CO_BLUELIST);
 				if( !pWndButton || !pCombo )
 					break;
 
-				//팀을 고르지 않았다면 다시
+				//If no team was chosen, try again
 				if( pCombo->GetCurSel() < 0 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTTEAM ) );		//팀을 선택하세요
+					g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTTEAM ) );		//Select a team
 					pWndButton->SetCheck( 0 );
 					break;
 				}
 
-				//체크되면 왼쪽 콤보박스 비활성, 체크해제되면 활성
+				//When checked, disable the left combo box; when unchecked, enable it
 				BOOL bCheck = pWndButton->GetCheck();
 				pCombo->EnableWindow( !bCheck );
 
 				AutoButton_SummonsPlayer( );
 
-				//블루팀 선택완료 
+				//Blue team selection complete
 				DWORD dwTeamID = 0;
 				if( bCheck )
 				{
@@ -3504,7 +3504,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					pWndButton->EnableWindow( FALSE );
 				}
 
-				//선택된 아이템의 팀 아이디를 얻어서 sendpacket!
+				//Get the team ID of the selected item and sendpacket!
 				FLPacketEventArenaManageSetBlueTeamNoti kPacket;
 				kPacket.dwBlueTeamID = dwTeamID;
 				g_DPlay.SendPacket( &kPacket );
@@ -3512,7 +3512,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			break;
 			
 
-		case WIDC_BT_MEMBERCALL:		//선수소환
+		case WIDC_BT_MEMBERCALL:		//Summon players
 			{
 				CWndButton* pWndBtnMemberCall = (CWndButton*)GetDlgItem( WIDC_BT_MEMBERCALL ); 
 				if( pWndBtnMemberCall )
@@ -3527,7 +3527,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					FLPacketEventArenaManageCallPlayersNoti kPacket;
 					g_DPlay.SendPacket( &kPacket );
 
-					//체크버튼 비활성
+					//Disable check button
 					CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 					if( pWndCheckRed )
 						pWndCheckRed->EnableWindow( FALSE );
@@ -3540,7 +3540,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_BT_MEMBERENTER:  //선수입장
+		case WIDC_BT_MEMBERENTER:  //Player entry
 			{
 				CWndButton* pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_MEMBERENTER );
 				if( pWndButton )
@@ -3552,7 +3552,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_BT_FIGHT:	//전투시작
+		case WIDC_BT_FIGHT:	//Battle start
 			{
 				CWndButton* pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHT );
 				if( pWndButton )
@@ -3565,7 +3565,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			break;
 
 
-		case WIDC_BT_FIGHTSTOP:	//경기중단
+		case WIDC_BT_FIGHTSTOP:	//Match halt
 			{
 				CWndButton* pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHTSTOP );
 				if( pWndButton )
@@ -3577,7 +3577,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		case WIDC_BT_FIGHTEND:	//경기 종료
+		case WIDC_BT_FIGHTEND:	//Match end
 			{
 				CWndButton* pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHTEND );
 				if( pWndButton )
@@ -3606,19 +3606,19 @@ void CWndEArenaReferee::OnDestroyChildWnd( CWndBase* pWndChild )
 
 void CWndEArenaReferee::UpdateData( const T_EVENT_ARENA_GAME_INFO& kData )
 {
-	// 설정값만 바꾼다.
+	// Only change the settings.
 	m_kData.tGameInfo = kData;
 
 	//Reset
 	ResetAllChildWnd( );
 
-	//토너먼트 방식
+	//Tournament format
 	CWndComboBox* pWndCombo = NULL;
 	pWndCombo = ( CWndComboBox* )GetDlgItem( WIDC_CO_MATCHNAME );
 	if( pWndCombo )
 		pWndCombo->SelectItem( kData.dwTonementID, FALSE );
 
-	//팀 - 레드, 블루
+	//Team - Red, Blue
 	pWndCombo = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
 	if( pWndCombo )
 		pWndCombo->SelectItem( kData.dwRedTeamID, FALSE );
@@ -3627,26 +3627,26 @@ void CWndEArenaReferee::UpdateData( const T_EVENT_ARENA_GAME_INFO& kData )
 	if( pWndCombo )
 		pWndCombo->SelectItem( kData.dwBlueTeamID, FALSE );
 
-	//승리수
+	//Win count
 	UpdateWinCount( kData.byRedWinFlag, kData.byBlueWinFlag );
 
 	m_fBattleTime = (float)m_kData.tGameInfo.dwRemainBattleTime/1000.0f;
 
-	//상태값에 따라 각 콘트롤들의 대한 Enable상태를 제어
+	//Control the Enable state of each control according to the state value
 	UpdateState( kData );
 
 }
 
 void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 {
-	//모두 비활성으로 초기화
+	//Initialize everything to disabled
 	EnableChildWnd( WIDC_CO_MATCHNAME, FALSE );
 	EnableChildWnd( WIDC_CO_REDLIST, FALSE );
 	EnableChildWnd( WIDC_CO_BLUELIST, FALSE );
 	EnableChildWnd( WIDC_CH_REDCHECK, FALSE );
 	EnableChildWnd( WIDC_CH_BLUECHECK, FALSE );
-	EnableChildWnd( WIDC_BT_MEMBERCALL, FALSE );		//선수소환
-	EnableChildWnd( WIDC_BT_MEMBERENTER, FALSE );		//선수입장
+	EnableChildWnd( WIDC_BT_MEMBERCALL, FALSE );		//Summon players
+	EnableChildWnd( WIDC_BT_MEMBERENTER, FALSE );		//Player entry
 	EnableChildWnd( WIDC_BT_FIGHT, FALSE );
 	EnableChildWnd( WIDC_BT_FIGHTSTOP, FALSE );
 	EnableChildWnd( WIDC_BT_FIGHTEND, FALSE );
@@ -3659,7 +3659,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 
 	if( kData.nState > EVENT_ARENA_STATE_CONFIG )
 	{
-		//설정단계를 지났다면 초기화 해야할일을 한다.
+		//If the setup stage has passed, do the initialization work.
 		CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 		if( pWndCheckRed )
 			pWndCheckRed->SetCheck( TRUE );
@@ -3669,7 +3669,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 			pWndCheckBlue->SetCheck( TRUE );
 	}
 
-	//set 토너먼트 룰
+	//set tournament rule
 	if( 0 != kData.dwTonementID )
 	{
 		T_EVENT_ARENA_TONEMENT* pTourData = FindTournament( kData.dwTonementID );
@@ -3683,21 +3683,21 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 	
 	switch( kData.nState )
 	{
-	case EVENT_ARENA_STATE_CONFIG:		// 설정 단계
+	case EVENT_ARENA_STATE_CONFIG:		// Setup stage
 		if( 0 == kData.dwTonementID )
 		{
-			//토너먼트 조차 고르지 않았다 처음부터 다시시작.
+			//Tournament wasn't even chosen; start over from the beginning.
 			EnableChildWnd( WIDC_CO_MATCHNAME, TRUE );
 		}
 		else
 		{
-			//토너먼트는 이미 정해져있는경우
-			//팀이 정해지지 않았다면 고르게 함.
+			//Case where the tournament is already decided
+			//If teams are not decided, make them choose.
 			if( 0 == kData.dwRedTeamID )
 				EnableChildWnd( WIDC_CO_REDLIST, TRUE );
 			else 
 			{
-				//팀이 결정댔다.. 확인버튼 체크
+				//Teams decided.. check the confirm button
 				CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 				if( pWndCheckRed )
 				{
@@ -3711,7 +3711,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 				EnableChildWnd( WIDC_CO_BLUELIST, TRUE );
 			else
 			{
-				//팀이 결정댔다.. 확인버튼 체크
+				//Teams decided.. check the confirm button
 				CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK );
 				if( pWndCheckBlue )
 				{
@@ -3720,56 +3720,56 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 				}
 			}
 
-			//다음단계로 진행가능하면 진행.
+			//If able to proceed to the next stage, proceed.
 			AutoButton_SummonsPlayer( );
 
 		}
 		break;
 
-	case EVENT_ARENA_STATE_CALL_WAIT:					// 선수 소환 대기
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	case EVENT_ARENA_STATE_CALL_WAIT:					// Waiting for player summon
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		break;
 
-	case EVENT_ARENA_STATE_CALL:						// 선수 소환
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	case EVENT_ARENA_STATE_CALL:						// Player summon
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		//not to do
 		break;
 	
-	case EVENT_ARENA_STATE_CALLED:  					// 선수 소환 끝
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
-		EnableChildWnd( WIDC_BT_MEMBERENTER, TRUE );	// 선수입장 활성화
+	case EVENT_ARENA_STATE_CALLED:  					// Player summon finished
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
+		EnableChildWnd( WIDC_BT_MEMBERENTER, TRUE );	// Enable player entry
 		CompletedSummonsPlayer( );
 		break;
 
-	case EVENT_ARENA_STATE_JOIN:						// 선수 입장
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	case EVENT_ARENA_STATE_JOIN:						// Player entry
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		//not to do
 		break;
 
-	case EVENT_ARENA_STATE_JOINED:						// 선수 입장 끝
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	case EVENT_ARENA_STATE_JOINED:						// Player entry finished
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		CompletedJoinPlayer( );
 		break;
 
-	//전투중
-	case EVENT_ARENA_STATE_COUNTDOWN:	// 카운트 다운
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	//In battle
+	case EVENT_ARENA_STATE_COUNTDOWN:	// Countdown
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		//not to do
 		break;
 
-	case EVENT_ARENA_STATE_PLAYING:		// 전투 중
-		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// 경기중단 활성화
+	case EVENT_ARENA_STATE_PLAYING:		// In battle
+		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		SwitchingTimer( TRUE );
 		break;
 
-	//한경기 종료
-	case EVENT_ARENA_STATE_RESULT:		// 전투 결과
+	//One match ended
+	case EVENT_ARENA_STATE_RESULT:		// Battle result
 		CompletedOneGame( );
 		break;
 
-	//풀세트 경기종료
-	case EVENT_ARENA_STATE_END:			// 종료
-		EnableChildWnd( WIDC_BT_FIGHTEND, TRUE );	// 경기종료 활성
+	//Full set match ended
+	case EVENT_ARENA_STATE_END:			// End
+		EnableChildWnd( WIDC_BT_FIGHTEND, TRUE );	// Enable match end
 		CompletedFullGame( );
 		break;
 	}
@@ -3778,12 +3778,12 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 
 void CWndEArenaReferee::SetData( const FLSnapshotEventArenaManageWindowNoti& kData )
 {
-	//기본 데이터를 모두 채워넣는다.
+	//Fill in all the basic data.
 	m_kData = kData;
 
  	SetTimer( (float)m_kData.tGameInfo.dwRemainBattleTime/1000.0f );
 
-	//토너먼트 
+	//Tournament
 	CWndComboBox* pWndComboTournament = ( CWndComboBox* )GetDlgItem( WIDC_CO_MATCHNAME );
 	if( !pWndComboTournament )
 		return;
@@ -3797,7 +3797,7 @@ void CWndEArenaReferee::SetData( const FLSnapshotEventArenaManageWindowNoti& kDa
 		pWndComboTournament->SetItemData( nIndex, kTourData.dwID );
 	}
 	
-	//각팀
+	//Each team
 	CWndComboBox* pWndComboTeam_RED = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
 	CWndComboBox* pWndComboTeam_BLUE = ( CWndComboBox* )GetDlgItem( WIDC_CO_BLUELIST );
 	if( !pWndComboTeam_RED || !pWndComboTeam_BLUE )
@@ -3817,14 +3817,14 @@ void CWndEArenaReferee::SetData( const FLSnapshotEventArenaManageWindowNoti& kDa
 		pWndComboTeam_BLUE->SetItemData( nIndex2, kTeamData.dwID );
 	}
 
-	//각 데이터가 채워진 이후 업데이트 
+	//Update after each data has been filled
 	if( m_kData.tGameInfo.dwTonementID == 0 )
 	{
-		//초기상태이므로 업데이트할껏이 없다.
+		//Initial state, so there is nothing to update.
 	}
 	else
 	{
-		//경기방식등 유효한 설정값이므로 업데이트 해야함
+		//Valid settings such as match format, so an update is needed
 		UpdateData( m_kData.tGameInfo );		
 	}
 }
@@ -3835,7 +3835,7 @@ void CWndEArenaReferee::ResetAllChildWnd( )
 	if( pTourType )
 		pTourType->SetTitle( "" );
 
-	//콤보박스, 체크박스를 초기화 ( Enable이 아님 )
+	//Initialize combo boxes and check boxes ( not Enable )
 	CWndComboBox* pWndCombo = ( CWndComboBox* )GetDlgItem( WIDC_CO_MATCHNAME );
 	if( pWndCombo )
 		pWndCombo->SetCurSel( -1 );
@@ -3879,7 +3879,7 @@ void CWndEArenaReferee::UpdateWinCount( const BYTE* pRedWin, const BYTE* pBlueWi
 		pRedWin[i] == 0 ? pWndCheckRED->SetCheck( 0 ) : pWndCheckRED->SetCheck( 1 );
 		pBlueWin[i] == 0 ? pWndCheckBLUE->SetCheck( 0 ) : pWndCheckBLUE->SetCheck( 1 );
 
-		//귀찮으니 여기서 disable
+		//Too lazy, so disable here
 		pWndCheckRED->EnableWindow( FALSE );
 		pWndCheckBLUE->EnableWindow( FALSE );
 
@@ -3912,12 +3912,12 @@ void CWndEArenaReferee::CompletedSummonsPlayer( )
 
 void CWndEArenaReferee::CompletedJoinPlayer( )
 {
-	EnableChildWnd( WIDC_BT_FIGHT, TRUE );			// 전투시작 활성화
+	EnableChildWnd( WIDC_BT_FIGHT, TRUE );			// Enable battle start
 }
 
 void CWndEArenaReferee::CompletedOneGame( )
 {
-	//선수입장 활성화
+	//Enable player entry
 //	EnableChildWnd( WIDC_BT_MEMBERENTER, TRUE );
 
 	//stop timer
@@ -3951,8 +3951,8 @@ void CWndEArenaReferee::SetTimer( float fRemainTime )
 
 void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 {
-	//각팀의 체크버튼 상태에 따라 "선수소환" 버튼 활성, 비활성
-	//진행경기 타입 콤보박스 활성, 비활성
+	//Enable/disable the "Summon players" button according to each team's check button state
+	//Enable/disable the match type combo box
 
 	CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK ); 
 	CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK ); 
@@ -3970,7 +3970,7 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 
 	if( pWndCheckRed->GetCheck() && pWndCheckBlue->GetCheck( ) )
 	{
-		//양팀이 같다면 오류다.
+		//If both teams are the same, it is an error.
 		DWORD dwRedTeamID = 0;
 		DWORD dwBlueTeamID = 0;
 		CWndComboBox* pWndRedTeam = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
@@ -3985,7 +3985,7 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 		{
 			pWndCheckBlue->SetCheck( 0 );
 			pWndBlueTeam->EnableWindow( TRUE );
-			g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTSAMETEAM ) );	//똑같은 팀이 선택되었으니 다시 선택
+			g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_EVENTARENA_SELECTSAMETEAM ) );	//The same team was selected, so select again
 			return;
 		}
 
@@ -3994,13 +3994,13 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 	}
 	else if( pWndCheckRed->GetCheck() || pWndCheckBlue->GetCheck( ) )
 	{
-		//양팀중 하나만 체크댐
+		//Only one of the two teams is checked
 		pWndSummonsPlayer->EnableWindow( FALSE );
 		pWndCombo->EnableWindow( FALSE );
 	}
 	else 
 	{
-		//양팀 모두 체크안댐
+		//Neither team is checked
 		pWndSummonsPlayer->EnableWindow( FALSE );
 		pWndCombo->EnableWindow( TRUE );
 	}
@@ -4026,27 +4026,27 @@ CWndEArenaWinner::~CWndEArenaWinner( )
 	SAFE_DELETE( m_pWndMatchInfo );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaWinner::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_WINNER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaWinner::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	DelWndStyle( WBS_MOVE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
 BOOL CWndEArenaWinner::Process( void )
 {
-	//카운트 다운, 시간종료시 제거 
+	//Countdown, removed when time is up
 	if( m_fTime > 0.0f )
 		m_fTime -= _GetDeltaTimeSec( );
 	else 
@@ -4107,14 +4107,14 @@ void CWndEArenaWinner::SetData_BattleResult( const FLSnapshotEventArenaBattleRes
 
 	if( EVENT_ARENA_RED	== kData.nBattleWinTeam )
 	{
-		//승자 : 레드팀
+		//Winner : Red team
 		CWndStatic* pWinnerTeamName = ( CWndStatic* )GetDlgItem( WIDC_ST_WINNERTEAM );
 		if( pWinnerTeamName )
 			pWinnerTeamName->SetTitle( kData.szRedName );
 	}
 	else if( EVENT_ARENA_BLUE == kData.nBattleWinTeam )
 	{
-		//승자 : 블루팀
+		//Winner : Blue team
 		CWndStatic* pWinnerTeamName = ( CWndStatic* )GetDlgItem( WIDC_ST_WINNERTEAM );
 		if( pWinnerTeamName )
 			pWinnerTeamName->SetTitle( kData.szBlueName );
@@ -4150,14 +4150,14 @@ void CWndEArenaWinner::SetData_GameResult( const FLSnapshotEventArenaGameResultN
 
 	if( EVENT_ARENA_RED	== kData.nGameWinTeam )
 	{
-		//승자 : 레드팀
+		//Winner : Red team
 		CWndStatic* pWinnerTeamName = ( CWndStatic* )GetDlgItem( WIDC_ST_WINNERTEAM );
 		if( pWinnerTeamName )
 			pWinnerTeamName->SetTitle( kData.szRedName );
 	}
 	else if( EVENT_ARENA_BLUE == kData.nGameWinTeam )
 	{
-		//승자 : 블루팀
+		//Winner : Blue team
 		CWndStatic* pWinnerTeamName = ( CWndStatic* )GetDlgItem( WIDC_ST_WINNERTEAM );
 		if( pWinnerTeamName )
 			pWinnerTeamName->SetTitle( kData.szBlueName );
@@ -4187,7 +4187,7 @@ void CWndEArenaWinner::SetData_GameResult( const FLSnapshotEventArenaGameResultN
 	if( pWndWorld )
 		pWndWorld->BeginEArenaShow( );
 
-	//match info 윈도우 생성
+	//Create match info window
 	if( g_WndMng.m_pWndScoreTitle )
 	{
 		SetData_BattleInfo( g_WndMng.m_pWndScoreTitle->GetMatchInfoData() );
@@ -4219,22 +4219,22 @@ CWndEArenaAdminMessage::~CWndEArenaAdminMessage( )
 	m_texGauge.DeleteDeviceObjects();
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaAdminMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_ENTER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaAdminMessage::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
 		MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	Move( m_rectWindow.left, 100 );
@@ -4285,7 +4285,7 @@ void CWndEArenaAdminMessage::SetType( const int nType )
 		SetTitle( prj.GetText( TID_MMI_EVENTARENA_CALLADMIN_TITLE ) );
 		
 		if( pStatic )
-			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_CALLADMIN ) ); //선수소환이 진행중입니다.
+			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_CALLADMIN ) ); //Player summon is in progress.
 
 		break;
 
@@ -4293,7 +4293,7 @@ void CWndEArenaAdminMessage::SetType( const int nType )
 		SetTitle( prj.GetText( TID_MMI_EVENTARENA_MEMBERENTER_TITLE ) );
 		
 		if( pStatic )
-			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_MEMBERENTER ) ); //선수입장이 진행중입니다.
+			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_MEMBERENTER ) ); //Player entry is in progress.
 
 		break;
 
@@ -4320,7 +4320,7 @@ void CWndEArenaAdminMessage::MakeGaugeRect( )
 	if( m_fMaxSec <= 0.0f )
 		m_fMaxSec = 10.0f;
 
-	float fRatio = m_fRemainSec / m_fMaxSec;		//백분율( 0 ~ 1 )
+	float fRatio = m_fRemainSec / m_fMaxSec;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
 
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
@@ -4378,22 +4378,22 @@ CWndEArenaUserMessage_Summons::~CWndEArenaUserMessage_Summons( )
 	m_texGauge.DeleteDeviceObjects();
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaUserMessage_Summons::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MEMCALL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaUserMessage_Summons::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
 		MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	//TEST
@@ -4401,7 +4401,7 @@ void CWndEArenaUserMessage_Summons::OnInitialUpdate()
 
 	CWndStatic* pStatic = ( CWndStatic* )GetDlgItem( WIDC_STATIC1 );
 	if( pStatic )
-		pStatic->SetTitle( prj.GetText(	TID_MMI_EVENTARENA_CALLMEMBER ) );	//아레나의 대기 지역으로 소환됩니다.
+		pStatic->SetTitle( prj.GetText(	TID_MMI_EVENTARENA_CALLMEMBER ) );	//You will be summoned to the arena's waiting area.
 } 
 
 BOOL CWndEArenaUserMessage_Summons::Process( void )
@@ -4453,7 +4453,7 @@ void CWndEArenaUserMessage_Summons::MakeGaugeRect( )
 	m_rectGauge = lpEXP->rect;
 
 	int nWidthClient = lpEXP->rect.Width();
-	float fRatio = m_fRemainSec / m_fMaxSec;		//백분율( 0 ~ 1 )
+	float fRatio = m_fRemainSec / m_fMaxSec;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
 
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
@@ -4511,19 +4511,19 @@ CWndEArenaStopBattle::~CWndEArenaStopBattle( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndEArenaStopBattle::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_STOP, WBS_MODAL | WBS_KEY, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndEArenaStopBattle::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 
 	MoveParentCenter();
 
@@ -4531,7 +4531,7 @@ void CWndEArenaStopBattle::OnInitialUpdate()
 	if( pText )
 	{
 		CString strBuffer;
-		strBuffer.Format( prj.GetText(TID_MMI_EVENTARENA_MATCHSTOP ), prj.GetText(TID_MMI_EVENTARENA_MATCHSTOPWORD ) );	//경기중단? [경기중단]입력요망
+		strBuffer.Format( prj.GetText(TID_MMI_EVENTARENA_MATCHSTOP ), prj.GetText(TID_MMI_EVENTARENA_MATCHSTOPWORD ) );	//Halt match? Please enter [Halt Match]
 		pText->SetString( strBuffer );		
 	}
 
@@ -4556,7 +4556,7 @@ BOOL CWndEArenaStopBattle::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 	if( WIDC_BT_CANCEL == nID )
 	{
-		//취소인경우 부모윈도우( 운영자윈도 ) 의 경기중단버튼 활성화
+		//On cancel, enable the match halt button of the parent window ( admin window )
 		if( m_pParentWnd )
 			m_pParentWnd->OnCommand( this->GetWndId(), nID, this );
 
@@ -4572,7 +4572,7 @@ void CWndEArenaStopBattle::OnDraw( C2DRender* p2DRender )
 
 BOOL CWndEArenaStopBattle::SendPacket( )
 {
-	CString strPASSWORD = prj.GetText( TID_MMI_EVENTARENA_MATCHSTOPWORD ); // "경기 중단" );
+	CString strPASSWORD = prj.GetText( TID_MMI_EVENTARENA_MATCHSTOPWORD ); // "Halt Match" );
 
 	CString strBuffer;
 	CWndEdit* pEdit = ( CWndEdit* )GetDlgItem( WIDC_ET_STOP );
@@ -4581,7 +4581,7 @@ BOOL CWndEArenaStopBattle::SendPacket( )
 
 	if( FALSE == strBuffer.IsEmpty( ) )
 	{
-		//아레나를 중단시키는 명령어
+		//Command to halt the arena
 		if( strPASSWORD == strBuffer )
 		{
 			//sendpacket
@@ -4597,7 +4597,7 @@ BOOL CWndEArenaStopBattle::SendPacket( )
 		}
 	}
 
-	//경기중단을 입력해야한다는 메시지 뿌릴꺼면 여기서.
+	//If you want to show a message saying that "Halt Match" must be entered, do it here.
 
 	return FALSE;
 }
@@ -4621,10 +4621,10 @@ CWndScoreTitle::~CWndScoreTitle( )
 	SAFE_DELETE( m_pWndMatchInfo );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndScoreTitle::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_DISPLAYTITLE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -4632,9 +4632,9 @@ void CWndScoreTitle::OnInitialUpdate()
 { 
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	//MoveParentCenter();
 
 	if( m_pWndRoot )
@@ -4696,7 +4696,7 @@ void CWndScoreTitle::OnDestroyChildWnd( CWndBase* pWndChild )
 	if( pWndChild == m_pWndMatchInfo )
 	{
 		SAFE_DELETE( m_pWndMatchInfo );
-		//자식윈도우가 파괴되었으므로 Toggle button update!
+		//The child window was destroyed, so Toggle button update!
 		SetUpDownButton2( FALSE );
 	}
 }
@@ -4706,7 +4706,7 @@ BOOL CWndScoreTitle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	switch( nID )
 	{
-	case WIDC_BUTTON2:		//전광판
+	case WIDC_BUTTON2:		//Scoreboard
 		{
 			CWndButton* pWndToggleBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON2 );
 			if( pWndToggleBtn )
@@ -4714,7 +4714,7 @@ BOOL CWndScoreTitle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BT_MINIMUM:		//정보
+	case WIDC_BT_MINIMUM:		//Info
 		{
 			CWndButton* pWndToggleBtn = ( CWndButton* )GetDlgItem( WIDC_BT_MINIMUM );
 			if( pWndToggleBtn )
@@ -4746,7 +4746,7 @@ void CWndScoreTitle::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti& kData )
 {
-	//상태가 바뀌면 알림효과 
+	//Notification effect when the state changes
 #if 0
 	if( m_kData.byGameState != kData.byGameState )
 		BeginEff_ChangedState( );
@@ -4754,7 +4754,7 @@ void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti
 
 	m_kData = kData;
 
-	//경기상태
+	//Match state
 	CWndStatic* pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_SITUATION );
 	if( pStatic )
 	{
@@ -4772,7 +4772,7 @@ void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti
 		pStatic->SetTitle( prj.GetText( nTID ) );
 	}
 
-	//경기준비중이라면 내용부 hiding
+	//If the match is being prepared, hide the content part
 	if( m_kData.byGameState == EVENT_ARENA_GAME_STATE_NONE )
 		SetUpDownButton( FALSE );
 	else SetUpDownButton( TRUE );
@@ -4782,7 +4782,7 @@ void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti
 
 void CWndScoreTitle::SetData_Board2( const std::vector< T_BATTLE_RESULT_LOG >& vecData )
 {
-	//match 윈도우는 없을수도있으므로 데이터을 보관해야한다.
+	//The match window may not exist, so the data must be kept.
 	m_vecMatchInfoData = vecData;
 
 	if( m_pWndMatchInfo )
@@ -4791,7 +4791,7 @@ void CWndScoreTitle::SetData_Board2( const std::vector< T_BATTLE_RESULT_LOG >& v
 
 void CWndScoreTitle::BeginEff_ChangedState( )
 {
-	//전광판이 축소모드일경우 상태가 바뀌면 알려줌효과를 준다.
+	//When the scoreboard is in collapsed mode, give a notification effect when the state changes.
 	if( FALSE ==  m_kContent.IsVisible( ) )
 		m_bBlinked = TRUE;
 
@@ -4870,19 +4870,19 @@ CWndScoreContent::~CWndScoreContent( )
 	m_kEffTex[1].DeleteDeviceObjects( );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndScoreContent::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_SCOREDISPLAY, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndScoreContent::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 
 	MoveParentCenter();
 
@@ -4966,7 +4966,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 	CWndStatic* pStatic = NULL;
 	CString strBuffer;
 
-	//경기상태
+	//Match state
 	//pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_SITUATION );
 	//if( pStatic )
 	//{
@@ -4984,7 +4984,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 	//	pStatic->SetTitle( prj.GetText( nTID ) );
 	//}
 
-	//경기 타입설정
+	//Set match type
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_TONEMENT );
 	if( pStatic )
 	{
@@ -4993,7 +4993,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 		pStatic->SetTileColor( 0xffffffff );
 	}
 
-	//팀이름 설정
+	//Set team name
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_REDTEAMNAME );
 	if( pStatic )
 	{
@@ -5008,7 +5008,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 		pStatic->SetTileColor( 0xffffffff );
 	}
 	
-	//스코어 설정
+	//Set score
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_REDSCORE );
 	if( pStatic )
 	{
@@ -5025,7 +5025,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 		pStatic->SetFont( m_Theme.m_pFontWndTitle );
 	}
 
-	//살아남은 인원
+	//Surviving members
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_REDSURVIVOR );
 	if( pStatic )
 	{
@@ -5052,10 +5052,10 @@ CWndMatchInfo::~CWndMatchInfo( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndMatchInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MATCHINFO, WS_CHILD, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -5063,7 +5063,7 @@ void CWndMatchInfo::OnInitialUpdate()
 { 
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndListBox* pListbox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( pListbox )
@@ -5071,7 +5071,7 @@ void CWndMatchInfo::OnInitialUpdate()
 		pListbox->m_nLineSpace = (int)( ( 20 - pListbox->GetFontHeight( ) ) * 0.5f );
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	//MoveParentCenter();
 
 	if( m_pParentWnd )
@@ -5110,7 +5110,7 @@ BOOL CWndMatchInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 void CWndMatchInfo::OnDraw( C2DRender* p2DRender ) 
 {
-	//타임아웃 기능 막음
+	//Timeout function disabled
 	//if( IsVisible( ) )
 	//	m_fDelta += _GetDeltaTimeSec( );
 
@@ -5120,7 +5120,7 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 	//	return;
 	//}
 
-	//이미지, 승리팀, 전투시간, 레드생존자, 블루생존자
+	//Image, winning team, battle time, red survivors, blue survivors
 	CWndListBox* pList = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pList )
 		return;
@@ -5143,7 +5143,7 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 
 		CPoint pt( kRect.left , kRect.top + (nHeightGap -5) + (nIndex)* 20 );
 
-		//승자팀에 따라서 texture loading
+		//Load texture depending on the winning team
 		kData.nWinTeam == EVENT_ARENA_RED ? pszFileName = redfilename : 0;
 		kData.nWinTeam == EVENT_ARENA_BLUE ? pszFileName = bluefilename : 0 ;
 
@@ -5156,8 +5156,8 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 		//Name
 		p2DRender->TextOut( kRect.left + 30, kRect.top + nHeightGap + (nIndex)*20, kData.szWinTeamName, 0xffffffff );
 
-		//전투시간
-		int nSec = (int)kData.u64BattleTime;	//21억초를 넘으면? 막나가자는거지머
+		//Battle time
+		int nSec = (int)kData.u64BattleTime;	//What if it exceeds 2.1 billion seconds? Going all out, I guess
 		int hh = 0;
 		int mm = 0;
 		int ss = 0;
@@ -5165,11 +5165,11 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 		strBuffer.Format( "%02d:%02d", mm, ss );
 		p2DRender->TextOut( kRect.left + 202, kRect.top + nHeightGap + (nIndex)*20, strBuffer.GetString(), 0xffffffff );
 
-		//Red생존자
+		//Red survivors
 		strBuffer.Format( "%3d", kData.nRedSurvivalMembers );
 		p2DRender->TextOut( kRect.left + 280, kRect.top + nHeightGap + (nIndex)*20, strBuffer.GetString(), 0xffffffff );
 
-		//Blue생존자
+		//Blue survivors
 		strBuffer.Format( "%3d", kData.nBlueSurvivalMembers );
 		p2DRender->TextOut( kRect.left + 350, kRect.top + nHeightGap + (nIndex)*20, strBuffer.GetString(), 0xffffffff );
 
@@ -5181,7 +5181,7 @@ void CWndMatchInfo::SetData( const std::vector< T_BATTLE_RESULT_LOG >& vecData )
 {
 	m_vecLog = vecData;
 
-	//리스트 갱신
+	//Refresh list
 	CWndListBox* pListbox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pListbox )
 		return;
@@ -5270,7 +5270,7 @@ BOOL EArenaSfxShow::Update( float fDt )
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------------
-//거래 중개 시스템
+//Trade brokerage system
 //----------------------------------------------------------------------------------------------------------------------------------------
 
 //----------------------------------------------------------------------------------------------------------------------------------
@@ -5285,17 +5285,17 @@ CWndConsignmentMarket::~CWndConsignmentMarket( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndConsignmentMarket::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADEBG, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndConsignmentMarket::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndEdit* pWndEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );
 	if( pWndEdit )
@@ -5344,7 +5344,7 @@ BOOL CWndConsignmentMarket::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 		UpdateVisablePage( );
 		break;
 
-	case WIDC_BUTTON4:		//개수 확장
+	case WIDC_BUTTON4:		//Expand count
 		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGISTADDMESSAGE ) );
 		break;
 
@@ -5497,17 +5497,17 @@ CWndCM_Sub1List::~CWndCM_Sub1List( )
 	SAFE_DELETE( m_pMsgBox_Buy );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCM_Sub1List::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_MAIN, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndCM_Sub1List::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndComboBox* pCombo = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX1 );
 	if( pCombo )
@@ -5515,12 +5515,12 @@ void CWndCM_Sub1List::OnInitialUpdate()
 		pCombo->AddWndStyle( EBS_READONLY );
 
 		int nIndex = 0;
-		nIndex = pCombo->AddString( prj.GetText( TID_MMI_TRADESYSTEM_ITEMSEARCHINCLUSION01 ) ); //"검색어포함ID필요" );
-//		nIndex = pCombo->AddString( "검색어포함ID필요" ); 
+		nIndex = pCombo->AddString( prj.GetText( TID_MMI_TRADESYSTEM_ITEMSEARCHINCLUSION01 ) ); //"Search term included ID needed" );
+//		nIndex = pCombo->AddString( "Search term included ID needed" );
 		pCombo->SetItemData( nIndex, 0 );
 
-		nIndex = pCombo->AddString( prj.GetText( TID_MMI_TRADESYSTEM_ITEMSEARCHACCORD01 ) ); //"두번째항목ID필요" );
-//		nIndex = pCombo->AddString( "두번째항목ID필요" );
+		nIndex = pCombo->AddString( prj.GetText( TID_MMI_TRADESYSTEM_ITEMSEARCHACCORD01 ) ); //"Second item ID needed" );
+//		nIndex = pCombo->AddString( "Second item ID needed" );
 		pCombo->SetItemData( nIndex, 1 );
 
 
@@ -5532,7 +5532,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 		pWndStatic->SetTitle( "-" );
 
 	CWndEdit* pEdit = NULL;
-	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );	//레벨최소
+	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );	//Minimum level
 	if( pEdit )
 	{
 		pEdit->AddWndStyle( EBS_NUMBER );
@@ -5540,7 +5540,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 	//	pEdit->m_bForceDrawFrame = TRUE;
 	}
 
-	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT2 );	//레벨최대
+	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT2 );	//Maximum level
 	if( pEdit )
 	{
 		pEdit->AddWndStyle( EBS_NUMBER );
@@ -5548,7 +5548,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 	//	pEdit->m_bForceDrawFrame = TRUE;
 	}
 
-	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT3 );	//제련최소
+	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT3 );	//Minimum refinement
 	if( pEdit )
 	{
 		pEdit->AddWndStyle( EBS_NUMBER );
@@ -5556,7 +5556,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 	//	pEdit->m_bForceDrawFrame = TRUE;
 	}
 
-	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT5 ); //제련최대
+	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT5 ); //Maximum refinement
 	if( pEdit )
 	{
 		pEdit->AddWndStyle( EBS_NUMBER );
@@ -5564,7 +5564,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 	//	pEdit->m_bForceDrawFrame = TRUE;
 	}
 
-	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT4 );	//검색어
+	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT4 );	//Search term
 	if( pEdit )
 	{
 		pEdit->SetMaxStringNumber( 20 );
@@ -5574,7 +5574,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 //	CWndButton* pWndButton = ( CWndButton* )GetDlgItem( WIDC_BUTTON23 );
 //	pWndButton->EnableWindow( FALSE );
 
-	//리스트박스에 들어갈 아이템의 높이 
+	//Height of items placed in the list box
 	CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	if( pWndListBox )
 	{
@@ -5589,7 +5589,7 @@ void CWndCM_Sub1List::OnInitialUpdate()
 	InitSearch( );
 	SendPacket_Search( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	MakeTreeItem( );
@@ -5647,27 +5647,27 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_CHECK1:	//등급 : 일반
-	case WIDC_CHECK2:	//유니크
-	case WIDC_CHECK3:	//얼터멋
-	case WIDC_CHECK4:	//바루나
+	case WIDC_CHECK1:	//Grade : Normal
+	case WIDC_CHECK2:	//Unique
+	case WIDC_CHECK3:	//Ultimate
+	case WIDC_CHECK4:	//Varuna
 		UpdateCheckButton_Grade( );
 		break;
 
-	case WIDC_BUTTON3: //검색
+	case WIDC_BUTTON3: //Search
 		SendPacket_Search( );
 		break;
 
-	case WIDC_BUTTON4:	//초기화
+	case WIDC_BUTTON4:	//Reset
 		InitSearch( );
 		break;
 
-	case WIDC_BUTTON5:	//구입
-		//구입 확정 메세지 박스 띄움
+	case WIDC_BUTTON5:	//Purchase
+		//Show the purchase confirmation message box
 		CreateMessageBox_Buy( );
 		break;
 
-	case WIDC_BUTTON7: //페이지 앞으로
+	case WIDC_BUTTON7: //Page forward
 	//	if( m_nPageSet > 0 )
 		{
 			SendPacket_MovePageSet( PREVIOUS_PAGE_SET );
@@ -5675,7 +5675,7 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BUTTON18: //페이지 뒤로
+	case WIDC_BUTTON18: //Page back
 		if( m_nPageSet < MAX_PAGE_SET )
 		{
 			SendPacket_MovePageSet( NEXT_PAGE_SET  );
@@ -5683,7 +5683,7 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BUTTON6:	//맨처음
+	case WIDC_BUTTON6:	//To the very first
 		if( m_nCurrPage > 0 )
 		{
 			SendPacket_MovePageSet( FIRST_PAGE_SET  );
@@ -5691,7 +5691,7 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BUTTON19:		//맨뒤로
+	case WIDC_BUTTON19:		//To the very end
 		if( m_nPageSet < MAX_PAGE_SET )
 		{
 			SendPacket_MovePageSet( LAST_PAGE_SET );
@@ -5713,38 +5713,38 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			m_nCurPageButtonID = nID;
 	
 			int nIndex = PageIdToIndex( );
-			nIndex = m_nPageSet * MAX_PAGE + nIndex;	//페이지셑 = 10 으로계산한 최종인덱스
+			nIndex = m_nPageSet * MAX_PAGE + nIndex;	//Final index calculated with page set = 10
 
 			SendPacket_Page( nIndex );
 			UpdatePageButton( );
 		}
 		break;
 
-	case WIDC_BUTTON2:	//아이템 버튼( 소팅 )
+	case WIDC_BUTTON2:	//Item button( sorting )
 		m_bItem = !m_bItem;
 		SendPacket_Search( nID );
 		break;
 
-	case WIDC_BUTTON20:	//레벨( 소팅 )
+	case WIDC_BUTTON20:	//Level( sorting )
 		m_bLevel = !m_bLevel;
 		SendPacket_Search( nID );
 		break;	
 
-	case WIDC_BUTTON21:	//판매가격( 소팅 )
+	case WIDC_BUTTON21:	//Sale price( sorting )
 		m_bPrice = !m_bPrice;
 		SendPacket_Search( nID );
 		break;
 
-	case WIDC_BUTTON22:	//개당판매가격( 소팅 )
+	case WIDC_BUTTON22:	//Sale price per unit( sorting )
 		m_bEachPrice = !m_bEachPrice;
 		SendPacket_Search( nID );
 		break;
 
-	case WIDC_BUTTON23:	//판매자( 소팅 ) - 지원안함
+	case WIDC_BUTTON23:	//Seller( sorting ) - not supported
 		m_bSeller = !m_bSeller;
 		break;
 
-	case WIDC_BUTTON24:	//새로고침
+	case WIDC_BUTTON24:	//Refresh
 		SendPacket_Refresh( );
 		break;
 
@@ -5777,7 +5777,7 @@ void CWndCM_Sub1List::OnMouseWndSurface( CPoint point )
 
 void CWndCM_Sub1List::OnMouseMove(UINT nFlags, CPoint point)
 {
-	//마우스가 유효한 데이터를 가리키고 있지 않은경우 툴팁제거 
+	//Remove the tooltip if the mouse is not pointing at valid data
 	CWndListBox* pListBox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( pListBox )
 	{
@@ -5788,7 +5788,7 @@ void CWndCM_Sub1List::OnMouseMove(UINT nFlags, CPoint point)
 
 void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender ) 
 {
-	//void CWndGuildHousing::OnDraw( C2DRender* p2DRender ) 참고
+	//See void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
 	CWndListBox* pList = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pList )
@@ -5797,7 +5797,7 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 	int nSelected = pList->GetCurSel( );
 	CRect kRect = pList->m_rectWindow;
 
-	//선택된 데이터
+	//Selected data
 	FLOneSaleInfo* pSelectedData = NULL;
 	if( nSelected > -1 )
 		pSelectedData = ( FLOneSaleInfo*) pList->GetItemDataPtr( nSelected );
@@ -5871,18 +5871,18 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 		strBuffer.Format( "%3d", pProp->dwLimitLevel1 );
 		p2DRender->TextOut( kRect.left + 270, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매가격
+		//Sale price
 		__int64 nTotalPrice = pData->nItemCostTot;// * kElem.m_nItemNum;
 		strBuffer.Format( "%I64d", nTotalPrice );
 		MakeMoneyStyle( strBuffer );
 		p2DRender->TextOut( kRect.left + 340, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//개당 판매가격
+		//Sale price per unit
 		strBuffer.Format( "%d", static_cast<int>( pData->nItemCostTot / kElem.m_nItemNum ) );
 		MakeMoneyStyle( strBuffer );
 		p2DRender->TextOut( kRect.left + 460, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매자
+		//Seller
 		strBuffer = CString( pData->szPlayerName );
 		if( strBuffer.GetLength() > 12 )
 		{
@@ -5900,12 +5900,12 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 
 		p2DRender->TextOut( kRect.left + 550, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//라인
+		//Line
 		CPoint kLS( kRect.left + 1, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		CPoint kLE( kRect.right - 1, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		p2DRender->RenderLine( kLS, kLE, CWndCM::LINE_COLOR );
 
-		//선택된 아이템 박스표시
+		//Show the selected item box
 		if( pSelectedData == pData )
 		{
 		//	m_fAlpha += _GetDeltaTimeSec( );
@@ -5961,20 +5961,20 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 	if( !m_mapTreeData.empty( ) )
 		AssDeleter< mapTreeDataContainer > ( ) ( m_mapTreeData );
 	
-	// 루트는 프로그램에서 만들어줌
+	// The root is created by the program
 	TREEDATA* pRootData = new TREEDATA;
 	pRootData->_dwKey = NULL_ID;
 	pRootData->_dwParentKey = 0;
 	pRootData->_dwType[0] = TYPE1_NONE;
 	pRootData->_dwType[1] = TYPE2_NONE;
-	pRootData->_strTitle = prj.GetText( TID_DIAG_0063 ); //전체
+	pRootData->_strTitle = prj.GetText( TID_DIAG_0063 ); //All
 	m_mapTreeData.insert( mapTreeDataContainer::value_type( pRootData->_dwKey, pRootData ) );
 
 	DWORD dwKey = script.GetNumber(); // ID;
 
 	while( script.tok != FINISHED )
 	{
-		//읽어서 채울 Data
+		//Data to be read and filled
 		TREEDATA* pData = new TREEDATA;
 		pData->_dwKey = dwKey; // ID;
 		FLASSERT( pData->_dwKey != 0 );
@@ -6042,9 +6042,9 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 
 void CWndCM_Sub1List::MakeTreeItem( )
 {
-	//최상위 key값은 NULL_ID
-	//다음 상위 데이터들은 데이터파일에서 읽어들인 값이다.
-	//데이터의 부모값이 0이라면 상위 루트란 뜻이고 최상위의 자식이 된다.
+	//The top-level key is NULL_ID
+	//The next higher-level data are values read from the data file.
+	//If the data's parent value is 0, it means the top root and it becomes a child of the topmost.
 
 	CWndTreeCtrl* pWndTree = ( CWndTreeCtrl* )GetDlgItem( WIDC_TREECTRL1 );
 	if( !pWndTree )
@@ -6075,21 +6075,21 @@ void CWndCM_Sub1List::MakeTreeItem( )
 		return;
 	}
 
-	//1. 루트 등록
+	//1. Register root
 	mapTreeDataContainer mapCopyTreeData = m_mapTreeData;		//copy data
 
 	for( mapTreeDataIter iter = mapCopyTreeData.begin(); iter != mapCopyTreeData.end();  /*none*/ )
 	{
 		TREEDATA* pData = iter->second;
 
-		//최상위 부모는 pass
+		//Skip the topmost parent
 		if( NULL_ID == pData->_dwKey )
 		{
 			mapCopyTreeData.erase( iter++ );
 			continue;
 		}
 
-		if( 0 == pData->_dwParentKey ) //상위루트
+		if( 0 == pData->_dwParentKey ) //Top root
 		{
 			pWndTree->InsertItem( pRootTree, pData->_strTitle, pData->_dwKey );
 			mapCopyTreeData.erase( iter++ );
@@ -6099,7 +6099,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 		++iter;
 	}
 
-	//3. 자식등록. 루트의 제 1자식부터 등록하고 모두 없어질때까지 계속한다.
+	//3. Register children. Starting from the root's 1st child, continue until none remain.
 	BOOL bRecursive = TRUE;
 	while( bRecursive )
 	{
@@ -6108,13 +6108,13 @@ void CWndCM_Sub1List::MakeTreeItem( )
 		{
 			TREEDATA* pData = iter->second;
 
-			if( 0 == pData->_dwParentKey ) //루트는 이미 제거되어있어야 한다.
+			if( 0 == pData->_dwParentKey ) //The root must already have been removed.
 			{
 				FLASSERT( 0 );
 				continue;
 			}
 
-			LPTREEELEM pElem = pWndTree->FindTreeElem( pData->_dwParentKey );	//부모를 찾아서 삽입
+			LPTREEELEM pElem = pWndTree->FindTreeElem( pData->_dwParentKey );	//Find the parent and insert
 			if( pElem )
 			{
 				pWndTree->InsertItem( pElem, pData->_strTitle, pData->_dwKey );
@@ -6128,7 +6128,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 
 		++nSafeWhile;
 
-		if( nSafeWhile > 10 || mapCopyTreeData.empty() )		// 10회이상 순환하거나 다 했으면 종료
+		if( nSafeWhile > 10 || mapCopyTreeData.empty() )		// Finish when it has looped 10+ times or is done
 			bRecursive = FALSE;
 	}
 
@@ -6149,7 +6149,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 
 void CWndCM_Sub1List::MakeListItem( )
 {
-	//서버로부터 받은 데이터로 List data를 재구성한다.
+	//Rebuild the List data from the data received from the server.
 
 	CWndListBox* pListBox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pListBox )
@@ -6199,9 +6199,9 @@ void CWndCM_Sub1List::UpdatePageButton( )
 		if( pWndPageButton )
 		{
 			str.Format( "%d", ( m_nPageSet * MAX_PAGE + (i+1) ) );
-			pWndPageButton->m_bForcedDrawTitle = TRUE;		//Tile방식이 아닌 이미지를 쓰는경우 타이틀 강제로 그려라!
+			pWndPageButton->m_bForcedDrawTitle = TRUE;		//When using an image rather than Tile mode, force the title to be drawn!
 
-			// 없는페이지는 페이지번호 생략
+			// Omit the page number for nonexistent pages
 			nRealPage = m_nPageSet * 10 + i;
 			if( nRealPage > m_nPageMax )
 			{
@@ -6257,7 +6257,7 @@ int CWndCM_Sub1List::GetLastPageSet( )
 
 int CWndCM_Sub1List::PageIdToIndex( )
 {
-	//페이지버튼의 ID를 0부터 시작하는 index로 
+	//Make the page button ID a 0-based index
 	for( int i = 0; i < MAX_PAGE; ++i )
 	{
 		if( m_nCurPageButtonID == m_snButtonID[ i ] )
@@ -6273,7 +6273,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 
 	DWORD dwCheckID[ 4 ] = { WIDC_CHECK1, WIDC_CHECK2, WIDC_CHECK3, WIDC_CHECK4 };
 
-	//등급
+	//Grade
 	for( int i = 0; i < 4; ++i )
 	{
 		pWndBtn = (CWndButton*)GetDlgItem( dwCheckID[i] );
@@ -6285,7 +6285,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 
 	CString strBuffer;
 	
-	//레벨구간
+	//Level range
 	CWndEdit* pWndEdit = NULL;
 	pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	if( pWndEdit )
@@ -6301,7 +6301,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 		pWndEdit->SetString( strBuffer );
 	}
 
-	//제련구간
+	//Refinement range
 	pWndEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT2 );
 	if( pWndEdit )
 	{
@@ -6316,7 +6316,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 		pWndEdit->SetString( strBuffer );
 	}
 
-	//검색어
+	//Search term
 	pWndEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT4 );
 	if( pWndEdit )
 	{
@@ -6420,7 +6420,7 @@ void CWndCM_Sub1List::SetListData( const FLPacket_SearchAck::SaleInfoVec& vecDat
 {
 	m_vecListData = vecData;
 	
-	//리스트 갱신
+	//Refresh list
 	MakeListItem( );
 	m_bReceivedData = TRUE;
 }
@@ -6444,7 +6444,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 {
 	CWndEdit* pEdit = NULL;
 
-	//레벨 
+	//Level
 	int nLevelMin = -1;
 	int nLevelMax = -1;
 	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );
@@ -6461,7 +6461,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 		return;
 	}
 
-	//제련레벨
+	//Refinement level
 	int nEnchantLevelMin = -1;
 	int nEnchantLevelMax = -1;
 
@@ -6473,7 +6473,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 	if( pEdit )
 		pEdit->GetEditNum( nEnchantLevelMax );
 	
-	//검색어
+	//Search term
 	CString strSearchString;
 	int nComboSelected = -1;
 	CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX1 );
@@ -6482,7 +6482,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 
 	if( nComboSelected != -1 )
 	{
-		//무엇인가 선택됐음.
+		//Something was selected.
 		pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT4 );
 		if( pEdit )
 			strSearchString = pEdit->GetString( );
@@ -6532,7 +6532,7 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 
 	if( 0 != dwBtnId || -1 != nPage )
 	{
-		//검색이 최소한번 진행된경우만 지원되는 기능임
+		//This feature is only supported if a search has been performed at least once
 		if( FALSE == m_bReceivedData )
 		{
 			g_WndMng.OpenMessageBox( "검색을 진행한후 이용할수있습니다 ID필요" );
@@ -6540,33 +6540,33 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 		}
 	}
 
-	//소팅요청 
+	//Sorting request
 	if( 0 != dwBtnId )
 	{
 		kPacket = m_kOldPacket;
 		switch( dwBtnId )
 		{
-		case WIDC_BUTTON2: //아이템 버튼
+		case WIDC_BUTTON2: //Item button
 			kPacket.m_eOrderingOption = FLPacket_SearchReq::E_ITEM_NAME;
 			kPacket.m_bASC = m_bItem;
 			break;
 
-		case WIDC_BUTTON20: //레벨
+		case WIDC_BUTTON20: //Level
 			kPacket.m_eOrderingOption = FLPacket_SearchReq::E_ITEM_LEVEL;
 			kPacket.m_bASC = m_bLevel;
 			break;
 
-		case WIDC_BUTTON21: //판매가격
+		case WIDC_BUTTON21: //Sale price
 			kPacket.m_eOrderingOption = FLPacket_SearchReq::E_PRICE;
 			kPacket.m_bASC = m_bPrice;
 			break;
 
-		case WIDC_BUTTON22: //개당 판매가격
+		case WIDC_BUTTON22: //Sale price per unit
 			kPacket.m_eOrderingOption = FLPacket_SearchReq::E_ONE_PRICE;
 			kPacket.m_bASC = m_bEachPrice;
 			break;
 
-		case WIDC_BUTTON23: //판매자
+		case WIDC_BUTTON23: //Seller
 			//no func
 			break;
 		}
@@ -6575,7 +6575,7 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 	}
 	else if( -1 != nPage )
 	{
-		//페이지 요청
+		//Page request
 		kPacket = m_kOldPacket;
 		kPacket.m_dwPage = nPage;
 
@@ -6583,13 +6583,13 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 	}
 	else
 	{
-		//검색버튼을 이용한경우 ( no sorting, no page )
+		//When the search button was used ( no sorting, no page )
 		MakePacketData( kPacket );
 	
-		//검색버튼을 눌러서 검색을 실시한 경우, 해당검색옵션을 저장해놔야함.
+		//When a search is performed with the search button, the search options must be saved.
 		m_kOldPacket = kPacket;
 
-		//검색버튼을 눌른경우 아이템이 없다면 메세지 출력용
+		//For showing a message if there are no items after pressing the search button
 		m_bPushedSearch = TRUE;
 	}
 	
@@ -6641,18 +6641,18 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 
 	switch( nType )
 	{
-	case FIRST_PAGE_SET :	//맨앞
+	case FIRST_PAGE_SET :	//First
 		m_nPageSet = 0;	
 		m_nCurPageButtonID = m_snButtonID[0];
 		break;	
 
-	case PREVIOUS_PAGE_SET : //한셑앞
+	case PREVIOUS_PAGE_SET : //Back one page set
 	//	m_nPageSet -= 1;
 		{
 			int nIndex = PageIdToIndex( );
 			if( 0 == nIndex )
 			{
-				//젤 앞이면 앞페이지로
+				//If at the very front, go to the previous page
 				if( m_nPageSet > 0 )
 				{
 					m_nPageSet -= 1;
@@ -6671,7 +6671,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 		}
 		break;	
 
-	case NEXT_PAGE_SET :	//한셑뒤
+	case NEXT_PAGE_SET :	//Forward one page set
 	//	m_nPageSet += 1;			
 		{
 			int nIndex = PageIdToIndex( );
@@ -6695,7 +6695,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 		}
 		break;  
 
-	case LAST_PAGE_SET :	//맨뒤
+	case LAST_PAGE_SET :	//Last
 		{
 			m_nPageSet = MAX_PAGE_SET;
 			m_nCurPageButtonID = m_snButtonID[0];
@@ -6720,9 +6720,9 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 		return;
 	}
 	
-	//페이지 정보요청
+	//Page info request
 	int nIndex = PageIdToIndex( );
-	nIndex = m_nPageSet * MAX_PAGE + nIndex;	//페이지셑 = 10 으로계산한 최종인덱스
+	nIndex = m_nPageSet * MAX_PAGE + nIndex;	//Final index calculated with page set = 10
 	BOOL bOK  = SendPacket_Page( nIndex );
 
 	if( FALSE == bOK )
@@ -6755,19 +6755,19 @@ CWndCM_Sub2Registration::~CWndCM_Sub2Registration( )
 	SAFE_DELETE( m_pWndInput );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCM_Sub2Registration::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_REGISTER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndCM_Sub2Registration::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	//리스트박스에 들어갈 아이템의 높이 
+	//Height of items placed in the list box
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	if( pWndListBox )
 	{
@@ -6779,7 +6779,7 @@ void CWndCM_Sub2Registration::OnInitialUpdate()
 	if( pWndTotal )
 		pWndTotal->AddWndStyle( WSS_MONEY );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	CWndStatic* pWnd = ( CWndStatic* )GetDlgItem( WIDC_STATIC3 );
@@ -6795,7 +6795,7 @@ void CWndCM_Sub2Registration::OnInitialUpdate()
 
 BOOL CWndCM_Sub2Registration::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	//등록해제 확인
+	//Confirm unregistration
 	if( m_pWndMsgBox_CancelReg && pWndBase == m_pWndMsgBox_CancelReg )
 	{
 		if( IDOK == nID )
@@ -6810,10 +6810,10 @@ BOOL CWndCM_Sub2Registration::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pW
 		}
 
 	}
-	//등록확인
+	//Confirm registration
 	else if( m_pWndMsgBox_ConfirmReg && pWndBase == m_pWndMsgBox_ConfirmReg )
 	{
-		//입력창이 열린상태고, 그상태에서 확인물어봤으므로 확인인경우 입력창까지 닫아줘야한다.
+		//The input window is open and confirmation was asked in that state, so on confirm the input window must be closed too.
 		if( IDOK == nID )
 		{
 			if( m_pWndInput )
@@ -6838,32 +6838,32 @@ BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	//2 : DBL CLICK
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//아이템 ( 소팅 )
+	case WIDC_BUTTON1:	//Item ( sorting )
 		break;
 
-	case WIDC_BUTTON2:	//레벨
+	case WIDC_BUTTON2:	//Level
 		break;
 
-	case WIDC_BUTTON3:	//판매가격
+	case WIDC_BUTTON3:	//Sale price
 		break;
 
-	case WIDC_BUTTON4:	//개당 판매 가격
+	case WIDC_BUTTON4:	//Sale price per unit
 		break;
 
-	case WIDC_BUTTON5:	//판매 마감 기간
+	case WIDC_BUTTON5:	//Sale deadline
 		break;
 
-	case WIDC_BUTTON6:	//취소
+	case WIDC_BUTTON6:	//Cancel
 		break;
 
-	case WIDC_BUTTON7:	//닫기
+	case WIDC_BUTTON7:	//Close
 		break;
 
 	case WIDC_EDIT1:
 		break;
 
 	case WIDC_LISTBOX1:
-		if( message == WNM_DBLCLK || message == WNM_SELCANCEL ) // 지멋대로구만.
+		if( message == WNM_DBLCLK || message == WNM_SELCANCEL ) // Totally arbitrary.
 		{
 			CreateMsgBox_CancelReg( );
 		}
@@ -6874,7 +6874,7 @@ BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		break;
 
 	case APP_TRADE_TRADE:
-		if( WIDC_BUTTON13 == message ) //확인
+		if( WIDC_BUTTON13 == message ) //OK
 		{
 			if( m_pWndInput )
 			{
@@ -6884,7 +6884,7 @@ BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 					SendPacket_Tax( (int)n64TotalPrice );
 			}
 		}
-		else if( WIDC_BUTTON14 == message ) //취소
+		else if( WIDC_BUTTON14 == message ) //Cancel
 		{
 			m_pWndInput->Destroy( );
 		}
@@ -6913,7 +6913,7 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 
 	SaleDataIter iter = m_vecListData.begin();
 
-	//스크롤위치에 맞게 최초 iterator set position
+	//Set the initial iterator position according to the scroll position
 	int nScrollPos = pList->GetScrollPos( );
 	if( nScrollPos > 0 )
 	{
@@ -6994,19 +6994,19 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 		strBuffer.Format( "%3d", pProp->dwLimitLevel1 );
 		p2DRender->TextOut( kRect.left + 270, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매가격
+		//Sale price
 		__int64 nTotalPrice = pData->nItemCostTot;// * kElem.m_nItemNum;
 		strBuffer.Format( "%I64d", nTotalPrice );
 		MakeMoneyStyle( strBuffer );
 		p2DRender->TextOut( kRect.left + 360, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//개당 판매가격
+		//Sale price per unit
 		strBuffer.Format( "%d", static_cast<int>( pData->nItemCostTot / kElem.m_nItemNum ) );
 		MakeMoneyStyle( strBuffer );
 		p2DRender->TextOut( kRect.left + 500, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매마감 시간
-		//남은시간이 필요함.
+		//Sale deadline time
+		//The remaining time is needed.
 		int nD = 0, nH = 0, nM = 0;
 		_GetDHM_bySec( pData->dwRemainSec, nD, nH, nM );
 
@@ -7017,12 +7017,12 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 		else 
 			p2DRender->TextOut( kRect.left + 620, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR_WARNING );
 
-		//라인
+		//Line
 		CPoint kLS( kRect.left + 1, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		CPoint kLE( kRect.right - 4, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		p2DRender->RenderLine( kLS, kLE, CWndCM::LINE_COLOR );
 
-		//선택된 아이템 박스표시
+		//Show the selected item box
 		if( pSelectedData == pData )
 		{
 
@@ -7048,14 +7048,14 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 
 BOOL CWndCM_Sub2Registration::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	//무효하면 pass
+	//Pass if invalid
 	if( pShortcut->m_dwData == 0 && pShortcut->m_dwId == 0 )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMNOTREGISTER01 ) );
 		return FALSE;
 	}
 
-	// 아이템이 인벤토리에서 왔는가?
+	// Did the item come from the inventory?
 	CWndBase* pWndFrame = NULL;
 	if( pShortcut->m_pFromWnd )
 		pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
@@ -7065,7 +7065,7 @@ BOOL CWndCM_Sub2Registration::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	if( pWndFrame->GetWndId() != APP_INVENTORY )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST02 ) ); //"인벤토리아이템만 등록가능 ID필요" );		
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST02 ) ); //"Only inventory items can be registered ID needed" );		
 		return FALSE;
 	}
 	
@@ -7126,7 +7126,7 @@ void CWndCM_Sub2Registration::OnPage( BOOL bOn  )
 
 void CWndCM_Sub2Registration::CreateInputWnd( DWORD dwItemId )
 {
-	//입력창을 띄워야 한다.
+	//The input window must be shown.
 	SAFE_DELETE( m_pWndInput );
 
 	m_pWndInput = new CWndInputNumCommon2;
@@ -7138,7 +7138,7 @@ void CWndCM_Sub2Registration::CreateInputWnd( DWORD dwItemId )
 
 void CWndCM_Sub2Registration::CreateMsgBox_CancelReg( )
 {
-	//등록해제 확인 메세지박스 생성
+	//Create the unregistration confirmation message box
 	CWndListBox* pListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pListBox )
 		return;
@@ -7149,10 +7149,10 @@ void CWndCM_Sub2Registration::CreateMsgBox_CancelReg( )
 		return;
 
 	CString strBuffer;
-//	strBuffer.Format( "%s 를 해제할려고요?", pData->szItemName );
+//	strBuffer.Format( "Do you want to release %s?", pData->szItemName );
 	strBuffer.Format( prj.GetText( TID_MMI_TRADESYSTEM_CANCELTEXT01 ) , pData->szItemName );
 
-	//해제하시겠습니까?
+	//Do you want to release it?
 	SAFE_DELETE( m_pWndMsgBox_CancelReg );
 	m_pWndMsgBox_CancelReg = new CWndMessageBox;
 	if( FALSE == m_pWndMsgBox_CancelReg->Initialize( strBuffer.GetString(), this, MB_OKCANCEL ) )
@@ -7175,7 +7175,7 @@ void CWndCM_Sub2Registration::CreateMsgBox_ConfirmReg( const int nTax )
 		return;
 
 	CString strBuffer;
-	strBuffer.Format( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST01 ), pItem->GetName().GetString(), nTax );		//등록수수료%d
+	strBuffer.Format( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST01 ), pItem->GetName().GetString(), nTax );		//Registration fee %d
 
 	m_pWndMsgBox_ConfirmReg = new CWndMessageBox;
 	m_pWndMsgBox_ConfirmReg->Initialize( strBuffer.GetString(), this, MB_OKCANCEL );
@@ -7238,7 +7238,7 @@ void CWndCM_Sub2Registration::SetListData( const FLPacket_RegistedInfoListAck::S
 		}
 	}
 
-	//update 총판매 예상금액 
+	//update total expected sale amount
 	CString strBuffer;
 	strBuffer.Format( "%I64d", n64Total );
 	CWndStatic* pWndTotal = ( CWndStatic* )GetDlgItem( WIDC_STATIC4 );
@@ -7256,7 +7256,7 @@ void CWndCM_Sub2Registration::SetRegCount( const DWORD dwCurr, const DWORD dwMax
 	if( pWndCount )
 	{
 		CString strBuffer;
-		strBuffer.Format( prj.GetText( TID_MMI_TRADESYSTEM_ADMITITEMNUMBER ), m_dwCurrRegCount, m_dwMaxRegCount );	//등록한물품(%d/%d)
+		strBuffer.Format( prj.GetText( TID_MMI_TRADESYSTEM_ADMITITEMNUMBER ), m_dwCurrRegCount, m_dwMaxRegCount );	//Registered goods(%d/%d)
 		pWndCount->SetTitle( strBuffer );
 	}
 }
@@ -7290,8 +7290,8 @@ void CWndCM_Sub2Registration::SendPacket_Tax( const int nPrice )
 
 void CWndCM_Sub2Registration::OnPacket_Tax( const int nTax )
 {
-	//세금패킷 받음
-	//확인 메세지 띄움
+	//Tax packet received
+	//Show confirmation message
 	if( nTax < 0 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "error nTax is %d" ), nTax );
@@ -7313,7 +7313,7 @@ void CWndCM_Sub2Registration::SendPakcet_Registration( )
 	if( n64Price < 1 || n64Price > MAX_PEYNA_FOR_CLIENT )
 	{
 		FLASSERT( 0 );
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_SELLTEXT01 ) );	//최소 1원이상되어야함.
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_SELLTEXT01 ) );	//Must be at least 1.
 		return;
 
 	}
@@ -7347,19 +7347,19 @@ CWndCM_Sub3Calculation::~CWndCM_Sub3Calculation( )
 	SAFE_DELETE( m_pWndMsgBox_OneItem );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCM_Sub3Calculation::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_MASSAGE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndCM_Sub3Calculation::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
-	//리스트박스에 들어갈 아이템의 높이 
+	//Height of items placed in the list box
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	if( pWndListBox )
 	{
@@ -7367,7 +7367,7 @@ void CWndCM_Sub3Calculation::OnInitialUpdate()
 		pWndListBox->m_nLineSpace = (int)( ( CM_LIST_HEIGHT - pWndListBox->GetFontHeight( ) ) * 0.5f );
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	CWndStatic* pWnd = ( CWndStatic* )GetDlgItem( WIDC_STATIC3 );
@@ -7412,21 +7412,21 @@ BOOL CWndCM_Sub3Calculation::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 { 
 	switch( nID )
 	{
-	case WIDC_BUTTON1:	//아이템( 소팅 )
+	case WIDC_BUTTON1:	//Item( sorting )
 		break;
 
-	case WIDC_BUTTON2: //판매가격( 소팅 )
+	case WIDC_BUTTON2: //Sale price( sorting )
 		break;
 
-	case WIDC_BUTTON3: //판매마감기간( 소팅 )
+	case WIDC_BUTTON3: //Sale deadline( sorting )
 		break;
 
-	case WIDC_BUTTON4: //일괄정산
+	case WIDC_BUTTON4: //Settle all
 		SendPacket_AllItem( );
 		break;
 
 	case WIDC_LISTBOX1:
-		if( message == WNM_DBLCLK || message == WNM_SELCANCEL ) // 지멋대로구만.
+		if( message == WNM_DBLCLK || message == WNM_SELCANCEL ) // Totally arbitrary.
 		{
 			CreateMsgBox( );
 		}
@@ -7442,7 +7442,7 @@ BOOL CWndCM_Sub3Calculation::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 
 void CWndCM_Sub3Calculation::OnMouseMove(UINT nFlags, CPoint point)
 {
-	//마우스가 유효한 데이터를 가리키고 있지 않은경우 툴팁제거 
+	//Remove the tooltip if the mouse is not pointing at valid data
 	CWndListBox* pListBox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( pListBox )
 	{
@@ -7536,22 +7536,22 @@ void CWndCM_Sub3Calculation::OnDraw( C2DRender* p2DRender )
 		}
 		p2DRender->TextOut( kRect.left + 60, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매가격
+		//Sale price
 		__int64 nTotalPrice = pData->nGold;
 		strBuffer.Format( "%I64d", nTotalPrice );
 		MakeMoneyStyle( strBuffer );
 		p2DRender->TextOut( kRect.left + 360, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
 
-		//판매마감 시간
+		//Sale deadline time
 		tstring strTime = FLTmToString( pData->kSaleDate, FLTm::E_FORMAT::YYYYMMDD );
 		p2DRender->TextOut( kRect.left + 620, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strTime.c_str(), CWndCM::TEXT_COLOR );
 
-		//라인
+		//Line
 		CPoint kLS( kRect.left + 1, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		CPoint kLE( kRect.right - 4, kRect.top + nHeightGap + ( nIndex )*CM_LIST_HEIGHT +24 );
 		p2DRender->RenderLine( kLS, kLE, CWndCM::LINE_COLOR );
 
-		//선택된 아이템 박스표시
+		//Show the selected item box
 		if( pSelectedData == pData )
 		{
 
@@ -7610,7 +7610,7 @@ void CWndCM_Sub3Calculation::SetListData( const FLPacket_SaleGoldInfoListAck::Sa
 		}
 	}
 
-	//update 총판매 예상금액 
+	//update total expected sale amount
 	CString strBuffer;
 	strBuffer.Format( "%I64d", n64Total );
 	CWndStatic* pWndTotal = ( CWndStatic* )GetDlgItem( WIDC_STATIC4 );
@@ -7665,7 +7665,7 @@ void CWndCM_Sub3Calculation::OnPage( BOOL bOn  )
 {
 	if( bOn )
 	{
-		//정산 리스트 요청
+		//Settlement list request
 		FLPacket_SaleGoldInfoListReq kPacket;
 		g_DPlay.SendPacket( &kPacket );
 
@@ -7683,7 +7683,7 @@ void CWndCM_Sub3Calculation::CreateMsgBox( )
 {
 	m_pWndMsgBox_OneItem = new CWndMessageBox;
 	m_pWndMsgBox_OneItem->Initialize( prj.GetText( TID_MMI_TRADESYSTEM_ITEMCALCULATE01 ), this, MB_OKCANCEL );
-//	m_pWndMsgBox_OneItem->Initialize( "진짜 정산?  ID필요", this, MB_OKCANCEL );
+//	m_pWndMsgBox_OneItem->Initialize( "Really settle?  ID needed", this, MB_OKCANCEL );
 }
 
 BOOL CWndCM_Sub3Calculation::PutTooltip( const int nListIndex )
@@ -7727,17 +7727,17 @@ CWndInputNumCommon2::~CWndInputNumCommon2( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndInputNumCommon2::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_TRADE, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndInputNumCommon2::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	SetTargetWnd( WIDC_EDIT1 );
 
@@ -7764,10 +7764,10 @@ void CWndInputNumCommon2::OnInitialUpdate()
 		pWndTotalMoney->SetTitle( "" );
 	}
 
-	//확인버튼 비활성
+	//Disable confirm button
 	EnableChildWnd( WIDC_BUTTON13, FALSE );
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -7786,7 +7786,7 @@ BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 { 
 	switch( nID )
 	{
-	case WIDC_BUTTON13:	//확인
+	case WIDC_BUTTON13:	//OK
 		//SendPacket( );
 		if( m_pParentWnd )
 		{
@@ -7803,7 +7803,7 @@ BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 		break;
 
-	case WIDC_BUTTON14: //취소
+	case WIDC_BUTTON14: //Cancel
 		if( m_pParentWnd )
 			m_pParentWnd->OnChildNotify( WIDC_BUTTON14, GetWndId(), NULL );
 
@@ -7838,7 +7838,7 @@ BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	case WIDC_BUTTON19: AddString( "0000" );	break;		//0000
 		break;
 
-	case WIDC_BUTTON20: //all : 최대수량
+	case WIDC_BUTTON20: //all : maximum quantity
 		Process_All( );
 		break;
 
@@ -7910,10 +7910,10 @@ void CWndInputNumCommon2::SetItem( DWORD dwItemID )
 	if( !pTempElem )
 		return;
 
-	//등록시 현재 가지고있는 갯수만큼 설정
+	//On registration, set to the quantity currently held
 	SetCount( pTempElem->m_nItemNum );
 
-	//만일 중복불가능한 아이템이면 "<< >>"버튼 비활성
+	//If the item cannot be stacked, disable the "<< >>" buttons
 	PT_ITEM_SPEC pSpec = pTempElem->GetProp( );
 	if( pSpec )
 	{
@@ -7925,7 +7925,7 @@ void CWndInputNumCommon2::SetItem( DWORD dwItemID )
 		if( NULL == pWndAdd || NULL == pWndSub || NULL == pWndEdit || NULL == pWndEdit2 )
 			return;
 
-		if( 1 < pSpec->dwPackMax )	//중복가능
+		if( 1 < pSpec->dwPackMax )	//Stackable
 		{
 			pWndAdd->EnableWindow( TRUE );
 			pWndSub->EnableWindow( TRUE );
@@ -7963,7 +7963,7 @@ void CWndInputNumCommon2::SetCount( const int nCount )
 
 BOOL CWndInputNumCommon2::CheckCount( int nCount )
 {
-	//수량이 올바른지 체크
+	//Check that the quantity is valid
 	FLItemElem* pTempElem = (FLItemElem*)g_pPlayer->GetItemId( m_dwItemID );
 	if( !pTempElem )
 		return FALSE;
@@ -7972,7 +7972,7 @@ BOOL CWndInputNumCommon2::CheckCount( int nCount )
 	if( NULL == pSpec )
 		return FALSE;
 
-	//현재 가지고있는 수량보다 크면 안댐
+	//Must not be greater than the quantity currently held
 	if( pTempElem->m_nItemNum < nCount )
 		return FALSE;
 
@@ -7981,7 +7981,7 @@ BOOL CWndInputNumCommon2::CheckCount( int nCount )
 
 BOOL CWndInputNumCommon2::GetMaxCount( )
 {
-	//현재 소지량 최대값( 한슬롯 )
+	//Current maximum held ( one slot )
 	FLItemElem* pTempElem = (FLItemElem*)g_pPlayer->GetItemId( m_dwItemID );
 	if( !pTempElem )
 		return FALSE;
@@ -7999,16 +7999,16 @@ void CWndInputNumCommon2::AddCount( const int nCount )
 
 		nVal = nVal + nCount;
 
-		//수량은 1보다 작을순 없음.
+		//Quantity cannot be less than 1.
 		if( nVal < 1 )
 			nVal = 1;
-		//1보다 크다면 현재소지량과 검사후 적절히 대처
+		//If greater than 1, check against the current held amount and handle appropriately
 		else if( nVal > 1  )
 		{
 			BOOL bCheckOK = CheckCount( nVal );
 			if( FALSE == bCheckOK )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGISTEROVER01 ) ); //"최대값입니다 ID필요" );
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGISTEROVER01 ) ); //"Maximum value ID needed" );
 				nVal = GetMaxCount( );
 			}
 		}
@@ -8028,7 +8028,7 @@ void CWndInputNumCommon2::AddString( const char* szString )
 	if( NULL == pWndTargetEdit )
 		return;
 
-	//CHECK1: 현재 타겟 에디트박스에 1~9까지의 숫자가 없는상태에서 0~0000까지 들어올경우 무시
+	//CHECK1: ignore input of 0~0000 when the target edit box has no digits 1~9 yet
 	__int64 nCheckNum = 0;
 	pWndTargetEdit->GetEditNum64( nCheckNum );
 	if( nCheckNum < 1 )
@@ -8042,8 +8042,8 @@ void CWndInputNumCommon2::AddString( const char* szString )
 
 	pWndTargetEdit->AddString( szString );
 
-	//CHECK2: 수량및 금액의 한계값 체크 
-	//수량
+	//CHECK2: Check the limits of quantity and amount
+	//Quantity
 	if( WIDC_EDIT1 == m_dwTargetWnd )
 	{
 		int nCount = 0;
@@ -8051,11 +8051,11 @@ void CWndInputNumCommon2::AddString( const char* szString )
 		if( nCount > 9999 )
 		{
 			pWndTargetEdit->SetString( strOld );
-			g_WndMng.OpenMessageBox( prj.GetText(  TID_MMI_TRADESYSTEM_ITEMENTRYOVERNUMBER01 ) ); //"더이상 큰수량을 입력할수 없습니다 ID필요" );
+			g_WndMng.OpenMessageBox( prj.GetText(  TID_MMI_TRADESYSTEM_ITEMENTRYOVERNUMBER01 ) ); //"Cannot enter a larger quantity ID needed" );
 			return;
 		}
 	}
-	//금액
+	//Amount
 	else if( WIDC_EDIT2 == m_dwTargetWnd )	
 	{
 		__int64 n64Price = 0;
@@ -8063,7 +8063,7 @@ void CWndInputNumCommon2::AddString( const char* szString )
 		if( n64Price > m_n64MaxPrice )
 		{
 			pWndTargetEdit->SetString( strOld );
-			g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_SELLTEXT04 ) ); //"더이상 큰금액을 입력할수없습니다 ID필요" );
+			g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_SELLTEXT04 ) ); //"Cannot enter a larger amount ID needed" );
 			return;
 		}
 	}
@@ -8113,7 +8113,7 @@ void CWndInputNumCommon2::UpdateTotalMoney( )
 		return;
 	}
 	
-	const __int64 n64BasePrice = 1000000;	//백만
+	const __int64 n64BasePrice = 1000000;	//Million
 
 	CWndStatic* pWndTotalMoney = ( CWndStatic* )GetDlgItem( WIDC_STATIC5 );
 	if( pWndTotalMoney )
@@ -8124,21 +8124,21 @@ void CWndInputNumCommon2::UpdateTotalMoney( )
 		if( n64Total < n64BasePrice )
 		{
 		}
-		else if( n64Total < n64BasePrice * 10 )	// 천만이하
+		else if( n64Total < n64BasePrice * 10 )	// Up to 10 million
 		{
-			dwColor = 0xff0000ff; //파랑
+			dwColor = 0xff0000ff; //Blue
 		}
-		else if( n64Total < n64BasePrice * 100 ) // 1억이하
+		else if( n64Total < n64BasePrice * 100 ) // Up to 100 million
 		{
-			dwColor = 0xffcc9000; //노랑
+			dwColor = 0xffcc9000; //Yellow
 		}
-		else if( n64Total < n64BasePrice * 1000 ) // 10억이하
+		else if( n64Total < n64BasePrice * 1000 ) // Up to 1 billion
 		{
-			dwColor = 0xff996600;	//주황
+			dwColor = 0xff996600;	//Orange
 		}
 		else
 		{
-			dwColor = 0xff663300;  //갈색
+			dwColor = 0xff663300;  //Brown
 		}
 		
 
@@ -8188,7 +8188,7 @@ void CWndInputNumCommon2::EnableChildWnd( DWORD dwWndId, BOOL bEnable )
 const float CWndComposeTwohandWeapon::m_sfDirectTimeMAX = 6.0f;
 CWndComposeTwohandWeapon::CWndComposeTwohandWeapon( )
 {
-	m_bNoCloseButton = TRUE;		//x버튼 제거
+	m_bNoCloseButton = TRUE;		//Remove x button
 	m_pItem = NULL;
 	m_fDTime = 0.0f;
 	m_fDirectTime = 0.0f;
@@ -8209,19 +8209,19 @@ CWndComposeTwohandWeapon::~CWndComposeTwohandWeapon( )
 	SAFE_DELETE( m_pMsgBoxClose );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndComposeTwohandWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_WEAPONMERGE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndComposeTwohandWeapon::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 	
-	ResetSlot( SLOT_MAX );	//모든슬롯 초기화
+	ResetSlot( SLOT_MAX );	//Initialize all slots
 	MoveParentCenter();
 } 
 
@@ -8253,19 +8253,19 @@ BOOL CWndComposeTwohandWeapon::Process( void )
 	FLItemElem* pItem = NULL; 
 	if( NULL_ID != m_dwSlotItem[SLOT_1] && PtInRect( pWndSlot1->rect, point ) )
 	{
-		//제 1 무기슬롯
+		//1st weapon slot
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_1 ] );
 		rectSlot = pWndSlot1->rect;
 	}
 	else if( PtInRect( pWndSlot2->rect, point ) )
 	{
-		//제 2 무기슬롯
+		//2nd weapon slot
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_2 ] );
 		rectSlot = pWndSlot2->rect;
 	}
 	else if( PtInRect( pWndSlot3->rect, point ) )
 	{
-		// 캐시 아이템
+		// Cash item
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_3 ] );
 		rectSlot = pWndSlot3->rect;
 	}
@@ -8288,7 +8288,7 @@ BOOL CWndComposeTwohandWeapon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* p
 	{
 		if( pWndBase == m_pMsgBoxStart )
 		{
-			//캐시 미등록시 확인 messagebox
+			//Confirmation messagebox when no cash item is registered
 			if( IDOK == nID )
 			{
 				DoDirection( );
@@ -8296,7 +8296,7 @@ BOOL CWndComposeTwohandWeapon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* p
 		}
 		else if( pWndBase == m_pMsgBoxClose )
 		{
-			//닫기전 등록되어있는 아이템이 있다고 알려주는 messagebox
+			//Messagebox notifying that a registered item exists before closing
 			if( IDOK == nID )
 				Destroy( );
 		}
@@ -8313,18 +8313,18 @@ BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	case WIDC_BUTTON1: 
 		if( NULL_ID == m_dwSlotItem[ SLOT_3 ] )
 		{
-			//캐시 아이템 미등록의 경우 messagebox 띄움
+			//Show messagebox when no cash item is registered
 			SAFE_DELETE( m_pMsgBoxStart );
 			m_pMsgBoxStart = new CWndMessageBox;
-			BOOL bInit = m_pMsgBoxStart->Initialize( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM02 ), this, MB_OKCANCEL );	//연마석 없이 깨질수있음
+			BOOL bInit = m_pMsgBoxStart->Initialize( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM02 ), this, MB_OKCANCEL );	//Can break without a grindstone
 
-			//메세지 박스 생성 실패땐 그냥 보내는걸로.
+			//If message box creation fails, just send.
 			if( FALSE == bInit )
 				DoDirection( );
 		}
 		else
 		{
-			//캐시 아이템 등록된 경우 바로 패킷전송
+			//If a cash item is registered, send the packet immediately
 			DoDirection( );
 		}
 		break;
@@ -8332,7 +8332,7 @@ BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	case WIDC_BUTTON2: 
 		if( NULL_ID != m_dwSlotItem[SLOT_1] || NULL_ID != m_dwSlotItem[SLOT_2] || NULL_ID != m_dwSlotItem[SLOT_3] )
 		{
-			//하나라도 등록이 되어있는경우 messagebox 띄움
+			//Show messagebox if even one is registered
 			SAFE_DELETE( m_pMsgBoxClose );
 			m_pMsgBoxClose = new CWndMessageBox;
 			BOOL bInit = m_pMsgBoxClose->Initialize( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM ), this, MB_OKCANCEL );		//confirm
@@ -8341,7 +8341,7 @@ BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		}
 		else
 		{
-			//슬롯이 모두 비어있다면 걍 종료
+			//If all slots are empty, just exit
 			Destroy( );
 		}
 		break;
@@ -8396,7 +8396,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
@@ -8427,7 +8427,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 //	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 //	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
 
-	// 프로젝션 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -8454,20 +8454,20 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot1, matRot2;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialize
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot1);
 	D3DXMatrixIdentity(&matRot2);
 	D3DXMatrixIdentity(&matTrans);
 	D3DXMatrixIdentity(&matWorld);
 
-	//모델은 x축으로 누워있기때문에 모델을 같은 위치에 위치시키기 위함.
+	//Since the model lies along the x axis, this is to place the model at the same position.
 	matTrans._42 -= vMin.x;
 	matTrans._42 -= 0.7f;
 
@@ -8477,7 +8477,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	static const float fCon = m_sfDirectTimeMAX / D3DX_PI * 2.0f;
 	m_fDTime += _GetDeltaTimeSec( );
 	
-	//연출중이라면 서서히 더 빨리돌림
+	//If a cutscene is playing, gradually spin faster
 	if( m_bOnDirection )
 	{
 		m_fDTime += ( m_fDirectTime / fCon );
@@ -8503,7 +8503,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// 랜더링 
+	// Rendering
 //	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 //	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 //	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, CWorld::m_dwBgColor, 1.0f, 0 ) ;
@@ -8534,14 +8534,14 @@ void CWndComposeTwohandWeapon::ReceivedPacket_Result( const DWORD dwResult )
 {
 	if( FSC_ITEMUPGRADE_UPGRADE_SUCCESS == dwResult )
 	{
-		//합성결과 : 성공
+		//Merge result : success
 		ResetSlot( SLOT_1 );
 		ResetSlot( SLOT_2 );
 		ResetSlot( SLOT_3 );
 	}
 	else if( FSC_ITEMUPGRADE_UPGRADE_FAIL == dwResult )
 	{
-		//합성결과 : 실패
+		//Merge result : failure
 		if( NULL_ID != m_dwSlotItem[ SLOT_3 ] )
 		{
 			//ok
@@ -8553,7 +8553,7 @@ void CWndComposeTwohandWeapon::ReceivedPacket_Result( const DWORD dwResult )
 	}
 // 	else if( E_UPGRADE_ERROR == byRst )
 // 	{
-// 		// 아예 합성하지 못함. 
+// 		// Cannot merge at all.
 // 		//Reset( );
 // 	}
 
@@ -8584,7 +8584,7 @@ CRect CWndComposeTwohandWeapon::GetSlotRect( int nSlot )
 
 void CWndComposeTwohandWeapon::DropedIcon( DWORD dwItemId )
 {
-	//본 윈도우부터 아이콘을 빼냄
+	//Take the icon out starting from this window
 	for( int i = 0; i < SLOT_MAX; ++i )
 	{
 		if( m_dwSlotItem[ i ] == dwItemId )
@@ -8605,7 +8605,7 @@ void CWndComposeTwohandWeapon::ResetSlot( int nSlot )
 
 	switch( nSlot )
 	{
-	case SLOT_1:	//무기 1번
+	case SLOT_1:	//Weapon 1
 		SAFE_DELETE( m_pItem );
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
@@ -8614,7 +8614,7 @@ void CWndComposeTwohandWeapon::ResetSlot( int nSlot )
 		m_fDirectTime = 0.0f;
 		break;
 
-	case SLOT_2:	//무기2번
+	case SLOT_2:	//Weapon 2
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
 
@@ -8622,7 +8622,7 @@ void CWndComposeTwohandWeapon::ResetSlot( int nSlot )
 		UpdateOptionTip( NULL );
 		break;
 
-	case SLOT_3:	//캐시
+	case SLOT_3:	//Cash
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
 		
@@ -8646,7 +8646,7 @@ void CWndComposeTwohandWeapon::ResetSlot( int nSlot )
 
 void CWndComposeTwohandWeapon::UpdateButton( )
 {
-	//1,2번 슬롯이 유효한경우만 Start버튼 활성
+	//Enable the Start button only when slots 1 and 2 are valid
 	CWndButton* pWndBtnStart = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
 	if( NULL == pWndBtnStart )
 		return;
@@ -8659,7 +8659,7 @@ void CWndComposeTwohandWeapon::UpdateButton( )
 
 void CWndComposeTwohandWeapon::UpdateSlot( )
 {
-	//현재 등록어있는 슬롯 아이템 <->인벤토리 검사후 리셋
+	//Check the currently registered slot items <-> inventory, then reset
 	FLItemElem* pItemElem = NULL;
 	for( int i = 0; i < SLOT_MAX; ++i )
 	{
@@ -8673,7 +8673,7 @@ void CWndComposeTwohandWeapon::UpdateSlot( )
 
 void CWndComposeTwohandWeapon::UpdateOptionTip( FLItemElem* pItem )
 {
-	//1. 아이템에 대하여 피어싱옵션, 각성옵션, 접두사, 일반제련 에 대한 옵션을 출력해준다.
+	//1. For the item, output the options for piercing, awakening, prefix, and normal refinement.
 
 	m_strEditString.Empty();
 
@@ -8687,7 +8687,7 @@ void CWndComposeTwohandWeapon::UpdateOptionTip( FLItemElem* pItem )
 	
 	if( NULL == pItem )
 	{
-		m_strEditString.AddString( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT01 ) );		//어떤것들만 추출가능하다.
+		m_strEditString.AddString( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT01 ) );		//Only some can be extracted.
 		return;
 	}
 
@@ -8706,9 +8706,9 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 
 	LPCTSTR szTitle = prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_RESULTTEXT01 );
 	str.Format( "%s", szTitle );
-	pEdit->AddString( str.GetString() , 0xffff0000 );		//"[양손 무기 합성 옵션]"
+	pEdit->AddString( str.GetString() , 0xffff0000 );		//"[Two-handed weapon merge options]"
 
-	//1. 일반제련 데미지 ?
+	//1. Normal refinement damage ?
 	BOOL bAddedOption = FALSE;
 	const DWORD dwCombinedAddDamage = pItem->GetMinAddDamage();
 	
@@ -8723,7 +8723,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 		bAddedOption = TRUE;
 	}
 
-	//2. 피어싱
+	//2. Piercing
 	CEditString strTemp;
 	if( FALSE == bAddedOption )
 		strTemp = *pEdit;
@@ -8733,7 +8733,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 	if( FALSE == bAddedOption && strTemp != *pEdit )
 		bAddedOption = TRUE;
 
-	//3. 랜덤옵션
+	//3. Random option
 	if( FALSE == bAddedOption )
 		strTemp = *pEdit;
 
@@ -8741,7 +8741,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 	if( FALSE == bAddedOption && strTemp != *pEdit )
 		bAddedOption = TRUE;
 	
-	//4. 각성옵션
+	//4. Awakening option
 	PT_ITEM_SPEC pItemProp = pItem->GetProp( );
 	if( NULL == pItemProp )
 		return FALSE;
@@ -8754,7 +8754,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 		WORD wDstID = pItem->GetRandomOptionExtensionDstID( Nth );
 		short shAdjValue = pItem->GetRandomOptionExtensionAdjValue( Nth );
 
-		//각성 보호된 옵션이면 pass
+		//Pass if it is an awakening-protected option
 		if( pItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 			continue;
 		
@@ -8791,7 +8791,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 	{
 		pEdit->AddString( "\n" );
 		str.Format( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT02 ), pItem->GetName().GetString() );
-		pEdit->AddString( str.GetString() );		//얻을수있는게 없다.
+		pEdit->AddString( str.GetString() );		//There is nothing to obtain.
 	}
 
 	return TRUE;
@@ -8825,7 +8825,7 @@ BOOL CWndComposeTwohandWeapon::RegItem( DWORD dwItemId, int nSlot )
 	BOOL bReg = FALSE;
 	if( -1 == nSlot )
 	{
-		//자동등록
+		//Auto registration
 		for( int i = 0; i < SLOT_MAX; ++i )
 		{
 			if( NULL_ID == m_dwSlotItem[ i ] )
@@ -8837,7 +8837,7 @@ BOOL CWndComposeTwohandWeapon::RegItem( DWORD dwItemId, int nSlot )
 	}
 	else
 	{
-		//수동등록
+		//Manual registration
 		bReg = PutItem( nSlot, dwItemId );
 	}
 
@@ -8847,13 +8847,13 @@ BOOL CWndComposeTwohandWeapon::RegItem( DWORD dwItemId, int nSlot )
 
 BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 {
-	//최종적으로 slot에 item을 지정하는 함수
-	//각종메세지는 여기서 처리해버리자
+	//Function that finally assigns the item to the slot
+	//Handle all kinds of messages here
 	FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtId( dwItemId );
 	if( NULL == pItem )
 		return FALSE;
 
-	//같은 아이템의 경우 pass
+	//Pass for the same item
 	if( m_dwSlotItem[ nSlot ] == dwItemId )
 		return FALSE;
 
@@ -8874,28 +8874,28 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 
 			if( pSpec->IsBaruna( ) )
 			{
-				//바루나 등급임.
+				//It is Varuna grade.
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT04 ) );
 				return TRUE;
 			}
 
 			if( pSpec->dwHanded != HD_TWO )
 			{
-				//양손무기 아님
+				//Not a two-handed weapon
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03 ) );
 				return TRUE;
 			}
 
 			if( pItem->IsPeriod() )
 			{
-				//기간제 아이템임
+				//Time-limited item
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT02 ) );
 				return TRUE;
 			}
 
 			if( pItem->IsSetCombinedOption( ) )
 			{
-				//이미 합성된 아이템임
+				//Already merged item
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT01 ) );
 				return TRUE;
 			}
@@ -8922,35 +8922,35 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 
 			if( pSpec->IsBaruna( ) )
 			{
-				//바루나 등급임.
+				//It is Varuna grade.
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT04 ) );
 				return TRUE;
 			}
 
 			if( pSpec->dwHanded != HD_TWO )
 			{
-				//양손무기 아님
+				//Not a two-handed weapon
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03 ) );
 				return TRUE;
 			}
 
 			if( pItem->IsPeriod() )
 			{
-				//기간제 아이템임
+				//Time-limited item
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT02 ) );
 				return TRUE;
 			}
 
 			if( pItem->IsSetCombinedOption( ) )
 			{
-				//이미 합성된 아이템임
+				//Already merged item
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT01 ) );
 				return TRUE;
 			}
 
 			if( TRUE == pItem->IsOwnState( ) )
 			{
-				//거래불가
+				//Cannot be traded
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT06 ) );
 				return TRUE;
 			}
@@ -8958,7 +8958,7 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 			FLItemElem* pItemSlot1 = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[SLOT_1] );
 			if( NULL == pItemSlot1 )
 			{
-				//1번 슬롯 비어있음.
+				//Slot 1 is empty.
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT09 ) );
 				return TRUE;
 			}
@@ -8969,21 +8969,21 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 
 			if( pSpecSlot1->dwSubCategory != pSpec->dwSubCategory )
 			{
-				//종류틀림
+				//Wrong type
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT05 ) );
 				return TRUE;
 			}
 
 			if( pSpecSlot1->dwLimitLevel1 < pSpec->dwLimitLevel1 )
 			{
-				//레벨높음
+				//Level too high
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT07 ) );
 				return TRUE;
 			}
 
 			if( pSpecSlot1->dwItemJob < pSpec->dwItemJob )
 			{
-				//사용 직업 높음
+				//Required job too high
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT08 ) );
 				return TRUE;
 			}
@@ -9011,7 +9011,7 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 			}
 			else
 			{
-				//해당 아이템이아님
+				//Not the matching item
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT10 ) );
 				return TRUE;
 			}
@@ -9053,15 +9053,15 @@ void CWndComposeTwohandWeapon::OnLButtonDown( UINT nFlags, CPoint point )
 		}
 	}
 
-	// 어떠한 슬롯도 누르지 않았다면 패스
+	// Pass if no slot was pressed
 	if( -1 == nSlot )
 		return;
 
-	//아이템이 등록 안되어 있으면 패스
+	//Pass if no item is registered
 	if( NULL_ID == m_dwSlotItem[nSlot] )
 		return;
 
-	//해당 슬롯을 판별해서 정보를 shortcut에 넣어준다.
+	//Determine the slot and put the info into shortcut.
 	FLItemBase* pItem = g_pPlayer->GetItemId( m_dwSlotItem[nSlot] );
 	if( !pItem )
 	{
@@ -9127,17 +9127,17 @@ BOOL CWndComposeTwohandWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		//discern slot
 		if( PtInRect( pWndSlot1->rect, point ) )
 		{
-			//제 1 무기슬롯
+			//1st weapon slot
 			RegItem( pShortcut->m_dwId, SLOT_1 );
 		}
 		else if( PtInRect( pWndSlot2->rect, point ) )
 		{
-			//제 2 무기슬롯
+			//2nd weapon slot
 			RegItem( pShortcut->m_dwId, SLOT_2 );
 		}
 		else if( PtInRect( pWndSlot3->rect, point ) )
 		{
-			// 캐시 아이템
+			// Cash item
 			RegItem( pShortcut->m_dwId, SLOT_3 );
 		}
 
@@ -9168,17 +9168,17 @@ CWndCancel_ComposeWeapon::~CWndCancel_ComposeWeapon( )
 	m_texGauFillNormal.DeleteDeviceObjects( );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCancel_ComposeWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_WEAPONMERGE_CANCEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndCancel_ComposeWeapon::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
@@ -9186,7 +9186,7 @@ void CWndCancel_ComposeWeapon::OnInitialUpdate()
 	//SetTimer( 6.0f );
 	Reset( );
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -9216,7 +9216,7 @@ BOOL CWndCancel_ComposeWeapon::Process( void )
 	FLItemElem* pItem = NULL; 
 	if( NULL_ID != m_dwSlotItem && PtInRect( pWndSlot1->rect, point ) )
 	{
-		//제 1 무기슬롯
+		//1st weapon slot
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem );
 		rectSlot = pWndSlot1->rect;
 	}
@@ -9258,7 +9258,7 @@ BOOL CWndCancel_ComposeWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	{
 	case WIDC_START:
 		m_pMsgBox = new CWndMessageBox;
-		if( FALSE == m_pMsgBox->Initialize( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL_CONFIRM ), this, MB_OKCANCEL ) )		//진행의사 물음
+		if( FALSE == m_pMsgBox->Initialize( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL_CONFIRM ), this, MB_OKCANCEL ) )		//Ask whether to proceed
 		{
 			SAFE_DELETE( m_pMsgBox );
 		}
@@ -9315,7 +9315,7 @@ BOOL CWndCancel_ComposeWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		//discern slot
 		if( PtInRect( pWndSlot1->rect, point ) )
 		{
-			//제 1 무기슬롯
+			//1st weapon slot
 			SetSlotItem( pShortcut->m_dwId );
 		}
 		
@@ -9327,7 +9327,7 @@ BOOL CWndCancel_ComposeWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CWndCancel_ComposeWeapon::OnLButtonDown( UINT nFlags, CPoint point )
 {
-	//아이템이 등록 안되어 있으면 패스
+	//Pass if no item is registered
 	if( NULL_ID == m_dwSlotItem )
 		return;
 
@@ -9340,7 +9340,7 @@ void CWndCancel_ComposeWeapon::OnLButtonDown( UINT nFlags, CPoint point )
     if( PtInRect( &pWndSlot1->rect, point ) )
 	{
 		//ok
-		//해당 슬롯을 판별해서 정보를 shortcut에 넣어준다.
+		//Determine the slot and put the info into shortcut.
 		FLItemBase* pItem = g_pPlayer->GetItemId( m_dwSlotItem );
 		if( !pItem )
 		{
@@ -9376,14 +9376,14 @@ void CWndCancel_ComposeWeapon::SendPakcet( )
 
 void CWndCancel_ComposeWeapon::SetSlotItem( DWORD dwItemId )
 {
-	//TODO: 가능한 아이템인지 검사
+	//TODO: Check whether the item is eligible
 	FLItemElem* pItem = (FLItemElem*)g_pPlayer->GetItemId( dwItemId );
 	if( NULL == pItem )
 		return;
 
 	if( false == pItem->IsSetCombinedOption( ) )
 	{
-		//g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT011 ) );	//합성한 아이템만 가능
+		//g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT011 ) );	//Only merged items allowed
 		return;
 	}
 
@@ -9391,12 +9391,12 @@ void CWndCancel_ComposeWeapon::SetSlotItem( DWORD dwItemId )
 
 	m_dwSlotItem = dwItemId;
 
-	//필요페냐 요청
+	//Request the required Penya
 	FLPacketItemUpgradeCombineInitializeDataReq kPacket;
 	kPacket.dwMainItemObjID = dwItemId;
 	g_DPlay.SendPacket( &kPacket );
 
-	////필요 페냐
+	////Required Penya
 	//PT_ITEM_SPEC pProp = pItem->GetProp( );
 	//if( NULL == pProp )
 	//	return;
@@ -9442,7 +9442,7 @@ void CWndCancel_ComposeWeapon::ResetSlot( )
 
 void CWndCancel_ComposeWeapon::DropedIcon( DWORD dwItemId )
 {
-	//본 윈도우부터 아이콘을 빼냄
+	//Take the icon out starting from this window
 	ResetSlot( );
 }
 
@@ -9490,16 +9490,16 @@ void CWndCancel_ComposeWeapon::ReceivedPacket_Result( const DWORD dwResult )
 {
 	if( FSC_ITEMUPGRADE_UPGRADE_SUCCESS == dwResult )
 	{
-		// 성공
+		// Success
 		Reset( );
 	}
 	else if( FSC_ITEMUPGRADE_UPGRADE_FAIL == dwResult )
 	{
-		//실패
+		//Failure
 	}
 	else	// if( E_UPGRADE_ERROR == byResult )
 	{
-		//조건 불충분. 
+		//Conditions not met.
 		Reset( );
 	}
 
@@ -9521,7 +9521,7 @@ void CWndCancel_ComposeWeapon::MakeGaugeRect( )
 	m_rectGauge = lpEXP->rect;
 
 	int nWidthClient = lpEXP->rect.Width();
-	float fRatio = (m_fMaxSec - m_fRemainSec) / m_fMaxSec;		//백분율( 0 ~ 1 )
+	float fRatio = (m_fMaxSec - m_fRemainSec) / m_fMaxSec;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
 
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
@@ -9536,7 +9536,7 @@ void CWndCancel_ComposeWeapon::UpdateButton( )
 	pWndBtnStart->EnableWindow( (NULL_ID != m_dwSlotItem) );
 }
 
-void CWndCancel_ComposeWeapon::DoDirection( )			//연출시작
+void CWndCancel_ComposeWeapon::DoDirection( )			//Start cutscene
 {
 	SetTimer( 2.0f );
 	m_bDirection = TRUE;
@@ -9586,22 +9586,22 @@ CWndChangeLook::~CWndChangeLook( )
 	SAFE_DELETE( m_pVirtualRstItem );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndChangeLook::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LOOKCHANGE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndChangeLook::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	ResetSlot( SLOT_MAX );
 	UpdateButton( );
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
 
@@ -9621,19 +9621,19 @@ BOOL CWndChangeLook::Process( void )
 	FLItemElem* pItem = NULL; 
 	if( NULL_ID != m_dwSlotItem[SLOT_1] && PtInRect( pWndSlot1->rect, point ) )
 	{
-		//제 1 무기슬롯
+		//1st weapon slot
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_1 ] );
 		rectSlot = pWndSlot1->rect;
 	}
 	else if( PtInRect( pWndSlot2->rect, point ) )
 	{
-		//제 2 무기슬롯
+		//2nd weapon slot
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_2 ] );
 		rectSlot = pWndSlot2->rect;
 	}
 	else if( PtInRect( pWndSlot3->rect, point ) )
 	{
-		// 결과물
+		// Result
 		pItem = m_pVirtualRstItem;
 		rectSlot = pWndSlot3->rect;
 	}
@@ -9680,11 +9680,11 @@ BOOL CWndChangeLook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	switch( nID )
 	{
-	case WIDC_BUTTON1:		//확인
+	case WIDC_BUTTON1:		//OK
 		{
 			SAFE_DELETE( m_pMsgBoxConfirm );
 			m_pMsgBoxConfirm = new CWndMessageBox;
-			BOOL bInit = m_pMsgBoxConfirm->Initialize( prj.GetText( TID_MMI_LOOKCHAGE11 ), this, MB_OKCANCEL );		//깨질수있음 진짜할래여?
+			BOOL bInit = m_pMsgBoxConfirm->Initialize( prj.GetText( TID_MMI_LOOKCHAGE11 ), this, MB_OKCANCEL );		//It may break, do you really want to?
 			if( FALSE == bInit )
 			{
 				SAFE_DELETE( m_pMsgBoxConfirm );
@@ -9694,7 +9694,7 @@ BOOL CWndChangeLook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		break;
 
-	case WIDC_BUTTON2:		//취소
+	case WIDC_BUTTON2:		//Cancel
 		Destroy( );
 		break;
 
@@ -9724,14 +9724,14 @@ void CWndChangeLook::OnDraw( C2DRender* p2DRender )
 		}
 	}
 
-	//SLOT_3은 가상의 결과물이기때문에 인벤에서 찾을수없다.
+	//SLOT_3 is a virtual result, so it cannot be found in the inventory.
 	if( m_pVirtualRstItem )
 	{
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ SLOT_2 ] );
 
 		if( pItem )
 		{
-			//2번슬롯이 아이콘으로 보여줘야 한다.
+			//Slot 2 must be shown as an icon.
 			rect = GetSlotRect( SLOT_3 );
 			rect.left += 2;
 			rect.top += 2;
@@ -9784,7 +9784,7 @@ void CWndChangeLook::UpdateSlot3( )
 	BOOL bNeedCreating = TRUE;
 	if( m_pVirtualRstItem )
 	{
-		//이미 유효하면  pass
+		//Pass if already valid
 		if( m_pVirtualRstItem->m_dwObjId == pItemSlot1->m_dwObjId )
 			bNeedCreating = FALSE;
 	}
@@ -9858,12 +9858,12 @@ BOOL CWndChangeLook::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		//discern slot
 		if( PtInRect( pWndSlot1->rect, point ) )
 		{
-			//제 1 슬롯
+			//Slot 1
 			RegItem( pShortcut->m_dwId, SLOT_1 );
 		}
 		else if( PtInRect( pWndSlot2->rect, point ) )
 		{
-			//제 2 슬롯
+			//Slot 2
 			RegItem( pShortcut->m_dwId, SLOT_2 );
 		}
 		
@@ -9943,7 +9943,7 @@ BOOL CWndChangeLook::RegItem( DWORD dwItemId, int nSlot )
 	BOOL bReg = FALSE;
 	if( -1 == nSlot )
 	{
-		//자동등록
+		//Auto registration
 		for( int i = 0; i < SLOT_MAX; ++i )
 		{
 			if( NULL_ID == m_dwSlotItem[ i ] )
@@ -9955,7 +9955,7 @@ BOOL CWndChangeLook::RegItem( DWORD dwItemId, int nSlot )
 	}
 	else
 	{
-		//수동등록
+		//Manual registration
 		bReg = PutItem( nSlot, dwItemId );
 	}
 
@@ -9964,7 +9964,7 @@ BOOL CWndChangeLook::RegItem( DWORD dwItemId, int nSlot )
 
 void CWndChangeLook::DropedIcon( DWORD dwItemId )
 {
-	//본 윈도우부터 아이콘을 빼냄
+	//Take the icon out starting from this window
 	for( int i = 0; i < SLOT_MAX; ++i )
 	{
 		if( m_dwSlotItem[ i ] == dwItemId )
@@ -9978,8 +9978,8 @@ void CWndChangeLook::DropedIcon( DWORD dwItemId )
 
 BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 {
-	//최종적으로 slot에 item을 지정하는 함수
-	//각종메세지는 여기서 처리해버리자
+	//Function that finally assigns the item to the slot
+	//Handle all kinds of messages here
 	FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtId( dwItemId );
 	if( NULL == pItem )
 		return TRUE;
@@ -9988,7 +9988,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 	if( NULL == pSpec )
 		return TRUE;
 
-	//같은 아이템의 경우 pass
+	//Pass for the same item
 	if( m_dwSlotItem[ nSlot ] == dwItemId )
 		return TRUE;
 
@@ -10007,17 +10007,17 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 			if( NULL == pSpec )
 				return TRUE;
 
-			//1. 외형변경이 이미된경우
+			//1. When the appearance has already been changed
 			if( 0 != pItem->GetLooksChangeItemID( ) )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE01 ) ); //  "이미 외형변경되어있음 ID필요" );
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE01 ) ); //  "Appearance already changed ID needed" );
 				return TRUE;
 			}
 
 			//2. 
 			if( FALSE == pSpec->bCanLooksChange )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE08 ) );	// 외형 적용이 불가능한 아이템입니다. 아이템을 다시 확인 해 주십시요.
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE08 ) );	// This item cannot have its appearance applied. Please check the item again.
 				return TRUE;
 			}
 
@@ -10042,7 +10042,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 			FLItemElem* pItemSlot1 = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[SLOT_1] );
 			if( NULL == pItemSlot1 )
 			{
-				//1번 슬롯 비어있음.
+				//Slot 1 is empty.
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE03 ) );
 				return TRUE;
 			}
@@ -10057,22 +10057,22 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 				return TRUE;
 			}
 
-			//gmpbigsun( 20120504, #24247 ) : src 아이템이 공용인경우 통과 
+			//gmpbigsun( 20120504, #24247 ) : Pass if the src item is shared (unisex)
 			if( pSpec->dwItemSex != NULL_ID && pSpec->dwItemSex != pSpecSlot1->dwItemSex )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHAGE12 ) ); //"성별틀림" );
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHAGE12 ) ); //"Gender mismatch" );
 				return TRUE;
 			}
 
 			if( FALSE == pSpecSlot1->bIsLooksChangeMaterial )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE09 ) ); // 외형 추출이 불가능한 아이템입니다. 아이템을 다시 확인 해 주십시요.
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE09 ) ); // This item's appearance cannot be extracted. Please check the item again.
 				return TRUE;
 			}
 
 			if( pSpecSlot1->dwItemKind3 != pSpec->dwItemKind3 || pSpecSlot1->dwHanded != pSpec->dwHanded )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE07 ) ); //"서로다른 파츠의 아이템 ID필요" );
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE07 ) ); //"Items of different parts ID needed" );
 				return TRUE;
 			}
 
@@ -10083,7 +10083,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 			m_dwSlotItem[nSlot] = dwItemId;
 			pItem->SetExtra( pItem->GetExtra() + 1 );
 
-			//3번 슬롯에 결과아이템을 표시해주어야함.
+			//The result item must be shown in slot 3.
 			UpdateSlot3( );
 			UpdateButton( );
 		}
@@ -10125,17 +10125,17 @@ CWndTargetInfo_HUD::~CWndTargetInfo_HUD( )
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndTargetInfo_HUD::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TARGETINFORNATION, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndTargetInfo_HUD::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here.
 
 	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
 	if( NULL == pWndStaticName )
@@ -10198,7 +10198,7 @@ void CWndTargetInfo_HUD::OnInitialUpdate()
 
 	D3DXMatrixIdentity( &m_kMat );
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 
 	Move( m_rectWindow.left, 0 );
@@ -10265,14 +10265,14 @@ void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 
 	if( OT_MOVER != pFocusObj->GetType( ) )
 	{
-//		DrawNoMover( p2DRender, pFocusObj );		//정책필요 일단 제거
+//		DrawNoMover( p2DRender, pFocusObj );		//Policy needed, removed for now
 		return;
 	}
 
-	//!  여기서부턴 OT_MOVER!!
+	//!  From here on it's OT_MOVER!!
 	CMover* pTarget = static_cast< CMover* >( pFocusObj );
 
-	//왼쪽 마크 부분만 따로 분기함.
+	//The left mark part is branched separately.
 	if( pTarget->IsPlayer() )
 	{
 		DrawPlayerMark( p2DRender, pTarget );
@@ -10316,7 +10316,7 @@ void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 	if( NULL == lpCtrl )
 		return;
 
-	//20111226 기획요청
+	//20111226 Planning team request
 	if( pTarget->IsCitizen() )
 		nRate = 100;
 
@@ -10337,7 +10337,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 	if( NULL == pWndStaticName )
 		return;
 
-	//운영자라면 HP표기
+	//Show HP if GM
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 	{
 		p2DRender->SetViewport( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight );
@@ -10360,7 +10360,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 
 	DrawObjectName( p2DRender, strBuffer, dwColor );
 
-	//레벨
+	//Level
 	LPWNDCTRL lpWndCtrl4 = GetWndCtrl( WIDC_CUSTOM4 );
 	if( NULL == lpWndCtrl4 )
 		return;
@@ -10369,7 +10369,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 	if( NULL == pProp )
 		return;
 
-	//속성
+	//Attribute
 	int nEleIndex = 0;
 	switch( pProp->eElementType )
 	{
@@ -10399,7 +10399,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 	
 	int nLevel = pMover->GetLevel();
 
-	//너무 막생각해서...좀그렇다..최적화 필요
+	//Thought of this too carelessly... a bit awkward.. needs optimization
 	if( m_texZeroToNine[0].m_pTexture && nLevel <= 999 )
 	{
 		int nNofN[3] = { -1, -1, -1 };
@@ -10459,7 +10459,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 		break;
 	}
 
-	//pProp->dwAreaColor별로 색상을 결정해야함.
+	//Color must be decided per pProp->dwAreaColor.
 	LPWNDCTRL lpRankSlot = NULL;
 	for( int i = 0; i < nMax; ++i )
 	{
@@ -10484,10 +10484,10 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 
 
 //---------------------------------------------------------------------------------------------
-// 선택 된 오브젝트의 이름을 출력한다.
-// param	: 렌더러
+// Outputs the name of the selected object.
+// param	: renderer
 // return	: void
-// 설명		: 번역의 경우 이름이 많이 긴 경우가 있어서 강제적으로 뷰포트를 늘려준다.
+// Description		: In translations the name can be very long, so the viewport is forcibly extended.
 //---------------------------------------------------------------------------------------------
 void CWndTargetInfo_HUD::DrawObjectName( C2DRender* p2DRender, const CString strName , const DWORD dwFontColor )
 {
@@ -10534,8 +10534,8 @@ void CWndTargetInfo_HUD::DrawCitizenMark( C2DRender* p2DRender, CMover* pMover )
 	int nX = 0;
 	int nY = 0;
 
-	//이름 & 레벨
-//	strBuffer.Format( "%s <Lv. %d>", pMover->GetName(), pMover->GetLevel() );		//20120102: 이름만 표기되도록 변경됨.
+	//Name & level
+//	strBuffer.Format( "%s <Lv. %d>", pMover->GetName(), pMover->GetLevel() );		//20120102: Changed to display only the name.
 
 	CString strBuffer;
 	strBuffer.Format( "%s", pMover->GetName() );
@@ -10546,7 +10546,7 @@ void CWndTargetInfo_HUD::DrawCitizenMark( C2DRender* p2DRender, CMover* pMover )
 	if( NULL == lpWndCtrl4 )
 		return;
 
-	//마크 
+	//Mark
 	if( lstrcmp (pProp->szMarkFileName, "=" ) != 0 )
 	{
 		CString strFilename;
@@ -10557,7 +10557,7 @@ void CWndTargetInfo_HUD::DrawCitizenMark( C2DRender* p2DRender, CMover* pMover )
 			m_pTexMark->Render( p2DRender, lpWndCtrl4->rect.TopLeft() );
 	}
 
-	//레벨
+	//Level
 //	int nLevel = pMover->GetLevel();
 //	strBuffer.Format( "%d", nLevel );
 //	CSize kSize = p2DRender->GetFont()->GetTextExtent( strBuffer.GetString() );
@@ -10576,7 +10576,7 @@ void CWndTargetInfo_HUD::DrawPlayerMark( C2DRender* p2DRender, CMover* pMover )
 	int nX = 0;
 	int nY = 0;
 
-	//운영자라면 레벨표기
+	//Show level if GM
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 	{
 		CString string;
@@ -10611,7 +10611,7 @@ void CWndTargetInfo_HUD::DrawPlayerMark( C2DRender* p2DRender, CMover* pMover )
 
 	DrawObjectName( p2DRender, strBuffer, dwColor );
 
-	//마크 
+	//Mark
 	JobProp* pProperty = prj.GetJobProp( pMover->GetJob() ); 
 	if( pProperty )
 	{
@@ -10643,7 +10643,7 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 	if( NULL == g_WndMng.m_pWndWorld )
 		return;
 
-	// OT_CTRL타입에 대하여 예전코드를 그대로 가져왔지만 뭐하는지 알수없음. 기획없음.
+	// For the OT_CTRL type I carried over the old code as is but don't know what it does. No design spec.
 	BOOL& rCtrlInfo = g_WndMng.m_pWndWorld->m_bCtrlInfo;	
 
 	CCommonCtrl* pCtrl = (CCommonCtrl*)pObj;
@@ -10668,7 +10668,7 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 			{
 				CString strName;					
 
-				strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, 캐릭터 정보 통합
+				strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
 
 				str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName );
 	

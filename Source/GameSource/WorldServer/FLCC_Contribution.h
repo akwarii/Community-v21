@@ -12,7 +12,7 @@
 namespace nsCooperativeContributions
 {
 
-// 기부 조건 // 보상 // 기부된 정보
+// Donation condition // Reward // Donated info
 class FLContribution : boost::noncopyable
 {
 public:
@@ -21,17 +21,17 @@ public:
 
 	//BOOL					HasEndCondition( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );
 	IGlobalEndCondition *	GetGlobalEndCondition();
-	IGlobalEndCondition *	GetGlobalEndCondition( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );	//처음 기획시 여러 조건이 들어갈 수 있다는 조건이 붙었을때 코드
+	IGlobalEndCondition *	GetGlobalEndCondition( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );	//Code from when the original design required that multiple conditions could be included
 
-	void					TryRewardAllUser();								// 모든 유저에게 보상 
+	void					TryRewardAllUser();								// Reward for all users
 
-	BOOL					IsBeginCondition( FLWSUser & User ) const;		// 기부 조건이 되는가?
-	BOOL					IsComplete();									// 기부 완료가 되었나?
+	BOOL					IsBeginCondition( FLWSUser & User ) const;		// Is the donation condition met?
+	BOOL					IsComplete();									// Is the donation complete?
 
-	BOOL					IsEventPeriod() const;							// 이벤트 기간인가?
-	BOOL					IsExpired() const;								// 이벤트 만료 인가?
+	BOOL					IsEventPeriod() const;							// Is it the event period?
+	BOOL					IsExpired() const;								// Has the event expired?
 
-	//void					Query_TryRewardItem();							// db의 한계로 기부 완료가 되었는지 체크를 못해 완료될때마다 시도해줘야함
+	//void\t\t\t\t\tQuery_TryRewardItem();\t\t\t\t\t\t\t// Due to DB limits, completion of the donation cannot be checked, so it must be attempted every time it completes
 	//bool					IsValid_EndCond() const;
 
 //private:

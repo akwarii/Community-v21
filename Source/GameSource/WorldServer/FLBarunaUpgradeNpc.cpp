@@ -43,7 +43,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		return false;
 	}
 
-	//레벨 
+	//Level
 	char * szBarunaNPCLevel = "tBarunaNPCLevel";
 	kLua.GetGloabal( szBarunaNPCLevel );
 	kLua.PushNil();
@@ -52,7 +52,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 	for( DWORD dwValidLevel = 1; kLua.TableLoop( -2 ); ++dwValidLevel )
 	{
 		const DWORD dwLevel			= static_cast< DWORD >( kLua.ToNumber( -2 ) );
-		if( dwValidLevel != dwLevel )			//누락된 레벨값 확인
+		if( dwValidLevel != dwLevel )			//Check for missing level values
 		{
 			//VMessageBox( MB_OK, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%u) ]" ), szBarunaNPCLevel, dwValidLevel );	
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%d) ]" ), szBarunaNPCLevel, dwValidLevel );	
@@ -86,7 +86,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 	kLua.Pop( 0 );
 
 	//////////////////////////////////////////////////////////////////////////
-	// 습득 경험치
+	// Acquired experience
 	kLua.GetGloabal( "tBarunaNPCExpEnchantGeneral" );
 	kLua.PushNil();
 	while( kLua.TableLoop( -2 ) )
@@ -168,7 +168,7 @@ DWORD	FLBarunaUpgradeNpc::ExpToLevel( const DWORD dwExp )
 		}
 	}
 
-	return m_tblBarunaNPCLevel.size();				//최고 레벨 리턴
+	return m_tblBarunaNPCLevel.size();				//Return max level
 }
 
 DWORD	FLBarunaUpgradeNpc::GetEachExp( const DWORD dwLevel ) const

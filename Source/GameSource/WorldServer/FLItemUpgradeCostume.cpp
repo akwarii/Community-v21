@@ -204,7 +204,7 @@ bool	FLItemUpgradeCostume::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 		return false;
 	}
 
-	//	코스튬이 아닌경우
+	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -232,14 +232,14 @@ bool	FLItemUpgradeCostume::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 			pUser->AddDefinedText( TID_GAME_SMELT_SAFETY_ERROR08 );
 			return false;
 		}
-		// 변경필요
+		// Needs change
 		/*if( pProtectionProp->dwID != ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) )
 		{
 			pUser->AddDefinedText( TID_GAME_SMELT_SAFETY_ERROR08 );
 			return false;
 		}*/
 
-		// 강화 확률 증가 아이템을 사용하지 않습니다.
+		// Enhancement probability increase items are not used.
 		/*if( pMsg->dwProbIncreaseItemObjID != NULL_ID )
 		{
 			FLItemElem* pProbIncreaseItem	= pUser->m_Inventory.GetAtId( pMsg->dwProbIncreaseItemObjID );
@@ -351,7 +351,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	bool bDestroyProtect			= false;
 	DWORD dwAddSuccessProb			= 0;
 	//////////////////////////////////////////////////////////////////////////
-	// 안전 제련 여부 확인
+	// Check whether it is a safe refine
 	if( pMsg->bSafetyUpgrade == true )
 	{
 		FLStrcpy( szConText, _countof( szConText ), "UPGRADEITEM_SMELTSAFETY" );
@@ -361,7 +361,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 		FLItemElem* pProtectionItem	= pUser->m_Inventory.GetAtId( pMsg->dwProtectionItemObjID );
 		g_DPSrvr.PutItemLog( pUser, "N", szConText, pProtectionItem );
 		pUser->RemoveItem( pProtectionItem->m_dwObjId, 1 );
-		// 강화확률 증가 아이템 - 사용안함
+		// Enhancement probability increase item - not used
 		/*if( pMsg->dwProbIncreaseItemObjID != NULL_ID )
 		{
 			FLItemElem* pProbIncreaseItem	= pUser->m_Inventory.GetAtId( pMsg->dwProbIncreaseItemObjID );
@@ -379,14 +379,14 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	{
 		FLStrcpy( szConText, _countof( szConText ), "UPGRADEITEM" );
 
-		// 보호 두루마리 - 수정필요
+		// Protection scroll - needs fixing
 		/*if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) ) )
 		{
 			bDestroyProtect		= true;
 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) );
 		}*/
 
-		// 확률 증가 버프
+		// Probability increase buff
 		//dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pMainItem, IK3_GENERAL_ENCHANT_RATE, true );
 		//dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pMainItem, IK3_GEN_ATT_ENCHANT_RATE, true );
 		/*if( pMainItem->GetProp()->dwItemKind2 == IK2_CLOTH )
@@ -411,7 +411,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->UpdateItem( pMainItem->m_dwObjId, UI_AO, ( nAbilityOption + 1 ) );
 
-		// 보석
+		// Jewel
 		if( nAbilityOption > 6 )
 			pUser->UpdateItem( (BYTE)pMainItem->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, nAbilityOption - 6 );
 
@@ -447,14 +447,14 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", szConText, pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
 	return dwResult;
 }
 
-// 코스튬에 보석 합성
+// Combine jewel into costume
 DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPacketItemUpgradeSetGemReq* pMsg ) const
 {
 	FLItemElem* pItemElem	= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
@@ -462,12 +462,12 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	if( !IsUsableItem( pItemElem ) || !IsUsableItem( pGemItemElem ) )
 		return COSTUME_GEM_CANCEL;
 
-	// 코스튬이 아닐때
+	// When not a costume
 	if( !pItemElem->GetProp()->IsCostumeEnhanceParts())
 		return COSTUME_GEM_ISNOTULTIMATE;
 
 
-	// 장착되어 있으면 중단
+	// Stop if equipped
 	if( pUser->m_Inventory.IsEquip( pMsg->dwMainItemObjID ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
@@ -475,14 +475,14 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	}
 
 		
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 	size_t nCount=0;
 	for( ; nCount < pItemElem->GetUltimatePiercingSize(); nCount++ )
 		if( pItemElem->GetUltimatePiercingItemID( nCount ) == 0 )
 			break;
 	
-	// 빈곳이 없으면 중단
-//sun: 12, 무기 피어싱
+	// Stop if there is no empty slot
+//sun: 12, Weapon piercing
 	if( nCount == pItemElem->GetUltimatePiercingSize() )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_GEMSPACE, "" );
@@ -498,7 +498,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	if( dwAblity == NULL_ID )
 		return COSTUME_GEM_CANCEL;
 	
-	// 보석 삭제
+	// Delete jewel
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "-";
 	//aLogItem.SendName = pUser->GetName();
@@ -514,8 +514,8 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	//int nRandom = xRandom( 1000000 );
 	//if( nRandom < m_nSetGemProb )
 	{
-		// 보석 합성
-//sun: 12, 무기 피어싱
+		// Jewel combination
+//sun: 12, Weapon piercing
 		pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( nCount, dwAblity ) );
 
 		//aLogItem.RecvName = "ULTIMATE_PIERCING_SUCCESS";
@@ -536,22 +536,22 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 	if( !pItemElem->GetProp()->IsCostumeEnhanceParts() )
 		return COSTUME_GEM_ISNOTULTIMATE;
 	
-	// 합성된 보석이 없을 때 X
-//sun: 12, 무기 피어싱
+	// X when there is no combined jewel
+//sun: 12, Weapon piercing
 	if( pItemElem->GetUltimatePiercingItemID( 0 ) == 0 )
 		return COSTUME_GEM_CANCEL;
 
 	if( pItemElemMat->m_dwItemId != ITEM_INDEX( 25337, II_GEN_MAT_COSTUME_GEM_CANCEL ) )
 		return COSTUME_GEM_CANCEL;
  
-	// 장착 되어 있을 때 X
+	// X when equipped
 	if( pUser->m_Inventory.IsEquip( pMsg->dwMainItemObjID ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return COSTUME_GEM_CANCEL;
 	}	
 
-	// 문스톤 삭제
+	// Delete moonstone
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "-";
 	//aLogItem.SendName = pUser->GetName();
@@ -565,8 +565,8 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 	pUser->RemoveItem( pMsg->dwMaterialItemObjID, 1 );
 	
 
-		// 성공시 - 보석 제거
-//sun: 12, 무기 피어싱
+		// On success - remove jewel
+//sun: 12, Weapon piercing
 	for( int i=pItemElem->GetUltimatePiercingSize()-1; i>=0; i-- )
 	{
 		if( pItemElem->GetUltimatePiercingItemID( i ) != 0 )
@@ -609,11 +609,11 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketI
 		pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[i] );
 		if( !IsUsableItem( pItemElemMat ) )
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
-		if( pItemElemMat->m_dwKeepTime != 0 || pItemElemMat->IsBindState())	// 기간제나 귀속아이템일경우
+		if( pItemElemMat->m_dwKeepTime != 0 || pItemElemMat->IsBindState())	// If it is a time-limited or bound item
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		if( !pItemElemMat->GetProp()->IsCostumeEnhanceParts() )
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
-		// 장착 되어 있을 때 X
+		// X when equipped
 		if( pUser->m_Inventory.IsEquip( pMsg->dwMaterialItemObjID[i] ) )
 		{
 			pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
@@ -640,7 +640,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketI
 			continue;
 		pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[i] );
 
-		// 위에서 체크했지만, 한번더 체크합니다. 
+		// Checked above, but check once more.
 		if( !IsUsableItem( pItemElemMat ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ FLItemUpgradeCostume::OnDoUpgradeItemMix User : %s ]" ), pUser->GetName() );
@@ -761,7 +761,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 	return TRUE;
 }
 
-// 보석 합성시 부여 되는 능력(능력)
+// Ability granted on jewel combination (ability)
 DWORD FLItemUpgradeCostume::GetGemAbilityKindRandom( int nPart ) const
 {
 	if( m_vecPartGemAbilityProb.empty() == TRUE )
@@ -838,7 +838,7 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 	return TRUE;
 }
 
-// 보석 합성시 부여 되는 능력(능력)
+// Ability granted on jewel combination (ability)
 DWORD FLItemUpgradeCostume::GetMixRandom( int nIndex ) const
 {
 	if( m_vecMixProb.empty() == TRUE )

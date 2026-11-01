@@ -225,12 +225,12 @@ void CWorldMng::DestroyCurrentWorld()
 
 BOOL CWorldMng::CheckWorldData( CWorld* pWorld )
 {
-	//gmpbigsun(100610) : 월드 데이터 검증, 치명적인 오류에 대해서 log를 남기고 클라는 종료된다.
+	//gmpbigsun(100610) : Verify world data; for fatal errors, write a log and the client is terminated.
 
 	if( !pWorld )
 		return FALSE;
 	
-	// 월드 사이즈를 검사한다. 무조건 1, 1 이상이여야 한다. 문제가 있다면 클라는 crash되므로 log찍고 종료시킨다.
+	// Check the world size. It must always be at least 1, 1. If there is a problem the client will crash, so log it and terminate.
 	if( 1 > pWorld->m_nLandHeight || 1 > pWorld->m_nLandWidth )
 	{
 		AfxMessageBox( "World data is wrong, terminate the client" );
@@ -270,7 +270,7 @@ CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld )
 	}
 
 #ifdef __CLIENT
-	CheckWorldData( pWorld );	//gmpbigsun(20100610) :  데이터검증
+	CheckWorldData( pWorld );	//gmpbigsun(20100610) :  Data verification
 #endif 
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "END" ) );
@@ -580,7 +580,7 @@ PRegionElem CWorldMng::GetNearRevivalPosChao( DWORD dwWorldId, const D3DXVECTOR3
 		}
 	}
 
-	if( ptr == NULL )	// 같은 서버에 찾지를 못했을 경우 다른서버검색
+	if( ptr == NULL )	// If not found on the same server, search other servers
 	{
 		for( int i = 0; i < nSize; i++ )
 		{
@@ -588,7 +588,7 @@ PRegionElem CWorldMng::GetNearRevivalPosChao( DWORD dwWorldId, const D3DXVECTOR3
 			if( dwWorldId != pRgnElem->m_dwWorldId && pRgnElem->m_bChaoKey )
 			{
 				ptr		= pRgnElem;
-				break;			// 거리계산은 필요없음
+				break;			// Distance calculation is not needed
 			}
 		}
 	}
@@ -673,7 +673,7 @@ BOOL CWorldMng::HasNobody_Replace( DWORD dwWorldId, int nLayer )
 	return TRUE;
 }
 
-// 모든 월드의 오브젝트 카운트를 얻는다.
+// Get the object count of all worlds.
 DWORD CWorldMng::GetObjCount()
 {
 	DWORD dwCount = 0;
@@ -763,12 +763,12 @@ void CWorldMng::CheckMapKey( FLWSUser* pUser, const char* szFileName, const char
 	std::map<string, string>::iterator it = m_mapMapKey.find( szFileName );
 	if( it != m_mapMapKey.end() )
 	{
-		if( !_strcmpi( szMapKey, it->second.c_str() ) )	// 맵 인증 성공!
+		if( !_strcmpi( szMapKey, it->second.c_str() ) )	// Map authentication succeeded!
 			return;
 	}
 
 	
-	// 맵 인증 실패 접속을 끊어버려야 한다.
+	// Map authentication failed; the connection must be dropped.
 	int x = int( pUser->GetPos().x ) / ( MAP_SIZE * pUser->GetWorld()->m_iMPU );
 	int z = int( pUser->GetPos().z ) / ( MAP_SIZE * pUser->GetWorld()->m_iMPU );
 	char szLandFile[MAX_PATH] = {0,};

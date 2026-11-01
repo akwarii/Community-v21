@@ -30,7 +30,7 @@ class FLItemElem : public FLItemBase
 	public:
 		int			GetItemIndex(){return m_dwItemId;}
 		BOOL		IsPierceAble( DWORD dwTargetItemKind3 = NULL_ID, BOOL bSize = FALSE );
-		BOOL		IsPerin( void )		{	return m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN );	}	//sun: 12, 군주
+		BOOL		IsPerin( void )		{	return m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN );	}	//sun: 12, Lord
 		BOOL		IsCollector( BOOL bRefinable = FALSE )	{	return( m_dwItemId == ITEM_INDEX( 26452, II_GEN_TOO_COL_NORMAL ) || ( !bRefinable && m_dwItemId == ITEM_INDEX( 26565, II_GEN_TOO_COL_EVENT ) ) );		}
 
 		bool		SelectRandomOption( BYTE bySelectFlag );
@@ -47,8 +47,8 @@ class FLItemElem : public FLItemBase
 		CString		GetName( void );
 
 		virtual	void			Empty();
-		int			GetAttrOption();		// 아이템의 +옵션값과 속성/속성레벨값을 합쳐서 리턴.
-		int			GetAbilityOption() { return m_nAbilityOption; }	//제련수치
+		int			GetAttrOption();		// Returns the item's + option value combined with the element/element level value.
+		int			GetAbilityOption() { return m_nAbilityOption; }	//Refining value
 		BYTE		GetItemResist( void ) const;
 		int			GetResistAbilityOption( void ) const;
 		int*		GetAbilityOptionPtr() { return &m_nAbilityOption; }
@@ -59,7 +59,7 @@ class FLItemElem : public FLItemBase
 
 #if defined( __WORLDSERVER ) || defined (__CLIENT )
 		BOOL		IsAccessory( void );
-		bool		CanUseLevel( CMover* pMover );	// 사용이 가능한 레벨인가?
+		bool		CanUseLevel( CMover* pMover );	// Is it a level at which it can be used?
 		void		GetPiercingAvail( PPIERCINGAVAIL pPiercingAvail/*input, output*/ );
 
 		void		GetCombinedPiercingAvail( PPIERCINGAVAIL pPiercingAvail/*input, output*/ );
@@ -75,15 +75,15 @@ class FLItemElem : public FLItemBase
 		void		ResetFlag( BYTE byFlag )	{	m_byFlag	&= ~byFlag;		}
 		void		SetFlag( BYTE byFlag )		{	m_byFlag	|= byFlag;		}
 		BOOL		IsFlag( BYTE byFlag )	{	return ( m_byFlag & byFlag ) ? TRUE: FALSE;		}
-		BOOL		IsOwnState();		// 나를 떠날수 없는 상태이다
-		bool		IsBindState();		// 귀속된 상태인가
-		bool		IsUseBindState();	// 사용 후 귀속되는 상태인가
+		BOOL		IsOwnState();		// It is in a state where it cannot leave me
+		bool		IsBindState();		// Is it in a bound state?
+		bool		IsUseBindState();	// Is it in a state of being bound after use?
 		BOOL		IsUndestructable( void );
 		BOOL		IsCharged();
 		BOOL		IsLogable();
 
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_100820 기간제 아이템 설정..
+		// mirchang_100820 Time-limited item setup..
 		BOOL		IsPeriod();
 		//////////////////////////////////////////////////////////////////////////
 
@@ -231,22 +231,22 @@ class FLItemElem : public FLItemBase
 	public:
 		enum	{	normal = 0,	expired	= 0x01,	binds = 0x02,	is_using = 0x04,	period = 0x08,	reset_bind = 0x10	};
 
-		CPet*		m_pPet;		// 펫 객체, 첫 소환 時 생성
+		CPet*		m_pPet;		// Pet object, created on first summon
 
-		int			m_nAbilityOption;	// 추가 능력치 가변 옵션
-		int			m_nRepair;			// 수리 횟수
+		int			m_nAbilityOption;	// Additional stat variable option
+		int			m_nRepair;			// Repair count
 		BYTE		m_nRepairNumber;
 		int			m_nHitPoint;
 		int			m_nItemNum; 
 		BYTE		m_byFlag;
-		DWORD		m_idGuild;			// 아이템에 길드 번호가 붙는 경우(망토)
+		DWORD		m_idGuild;			// When a guild number is attached to the item (cloak)
 
 #ifdef __CLIENT
 		BOOL		m_bRepair;
 #endif	// __CLIENT
 
-		BYTE   	    m_byItemResist;				// 어느 속성 인가? / TEXT형태로 궤스트를 작동시키는 아이템에서 TRUE이면 더이상 퀘스트를 작동할 수 없게 된다.
-		int			m_nResistAbilityOption;		// 속성 추가 능력치 가변 옵션
+		BYTE   	    m_byItemResist;				// Which element is it? / For items that trigger a quest in TEXT form, if TRUE the quest can no longer be triggered.
+		int			m_nResistAbilityOption;		// Element additional stat variable option
 		int			m_nResistSMItemId;	
 
 #ifdef __WORLDSERVER
@@ -254,8 +254,8 @@ class FLItemElem : public FLItemBase
 #endif	// __WORLDSERVER
 
 
-		BOOL	m_bCharged;			// 상용화 아이템인지 확인
-		DWORD	m_dwKeepTime;		// 지속시간
+		BOOL	m_bCharged;			// Check whether it is a commercialized item
+		DWORD	m_dwKeepTime;		// Duration
 		BOOL	m_bTranformVisPet;
 	
 
@@ -275,14 +275,14 @@ class FLItemElem : public FLItemBase
 	//////////////////////////////////////////////////////////////////////////
 };
 
-inline int	FLItemElem::GetAttrOption()		// 아이템의 +옵션값과 속성/속성레벨값을 합쳐서 리턴.
+inline int	FLItemElem::GetAttrOption()		// Returns the item's + option value combined with the element/element level value.
 {
 	int nAttr = static_cast<int>( m_byItemResist );
 	int nOption = m_nResistAbilityOption;
 	int nRet = m_nAbilityOption;
 
-	nRet |= (nAttr << 16);		// D16~D23 : 속성
-	nRet |= (nOption << 24);	// D24~D31 : 속성레벨
+	nRet |= (nAttr << 16);		// D16~D23 : element
+	nRet |= (nOption << 24);	// D24~D31 : element level
 	return nRet;
 }
 

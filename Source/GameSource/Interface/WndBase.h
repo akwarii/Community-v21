@@ -16,7 +16,7 @@
 
 #define D3DCOLOR_TEMP(a,b,g,r)	((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff))) 
 
-// 클라이언트의 좌표 얻기 
+// Get client coordinates 
 #define GET_CLIENT_POINT( hwnd, pt ) CPoint pt; ::GetCursorPos( &pt ); ::ScreenToClient( hwnd, &pt );
 
 class CWndBase;
@@ -24,7 +24,7 @@ class C2DRender;
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 메시지 구조체
+// Window message structure
 //---------------------------------------------------------------------------------------------
 typedef struct tagWNDMESSAGE
 {
@@ -44,7 +44,7 @@ typedef struct tagWNDMESSAGE
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 기본 클레스
+// Window base class
 //---------------------------------------------------------------------------------------------
 class CWndBase  
 {
@@ -110,9 +110,9 @@ public:
 	void 						SetWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle = dwStyle;				}
 	void 						AddWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle |= dwStyle;				}
 	void 						DelWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle &= ~dwStyle;				}
-	void 						MoveParentCenter( void );						// 윈도를 부모 윈도의 중앙으로 옮긴다.
-	void 						MovePointCenter( CPoint pt );					// 윈도를 포인트의 중앙으로 옮긴다.
-	void 						MoveRectCenter( CRect rect );					// 윈도를 영역의 중앙으로 옮긴다.
+	void 						MoveParentCenter( void );						// Move the window to the center of the parent window.
+	void 						MovePointCenter( CPoint pt );					// Move the window to be centered on the point.
+	void 						MoveRectCenter( CRect rect );					// Move the window to the center of the region.
 	CRect						MakeCenterRect( int nWidth, int nHeight );
 
 
@@ -135,7 +135,7 @@ public:
 	BOOL 						IsOpenWnd( CWndBase* pWnd );
 	BOOL 						IsOpenWnd( UINT nId );
 	BOOL 						IsOnWndBase( CPoint pt );  
-	CWndBase*					IsOnWndBase2( CPoint pt );				//by gmpbigsun( 20120104 ) : pt위에 있는 가장 마지막에 그려지는 Wnd
+	CWndBase*					IsOnWndBase2( CPoint pt );				//by gmpbigsun( 20120104 ) : The last-drawn Wnd on top of pt
 	BOOL 						IsOpenModalWnd( void );
 	BOOL 						IsOpenWnd( void )								{	return m_nIdWnd ? TRUE : FALSE;											}
 	BOOL						IsPush( void )									{	return m_bPush;															}
@@ -203,16 +203,16 @@ public:
 	CRect						GetClientRect( BOOL bParent = FALSE );
 	CRect						GetWindowRect( BOOL bParent = FALSE );
 	CRect						GetLayoutRect( BOOL bParent = FALSE );
-	CPoint						GetStrCenter(C2DRender* p2DRender,LPCTSTR str);					// 화면 중심에서 스트링의 중앙에 출력하기 위한 좌표를 돌려준다.
+	CPoint						GetStrCenter(C2DRender* p2DRender,LPCTSTR str);					// Returns the coordinates for printing a string centered on the screen center.
 	CWndBase*					GetChildFocus( CWndBase* pWndBase, POINT point );
 	void						GetLogFont(C2DRender* p2DRender,LOGFONT* pLogFont);
-	CPoint						GetStrRectCenter(C2DRender* p2DRender,CRect rect,LPCTSTR str);	// 영역의 중심에서 스트링의 중앙에 출력하기 위한 좌표를 돌려준다.
+	CPoint						GetStrRectCenter(C2DRender* p2DRender,CRect rect,LPCTSTR str);	// Returns the coordinates for printing a string centered on the region center.
 
 
 	CWndBase*					FindWnd(UINT idWnd)								{	return GetWndBase( idWnd );												}
 	CWndBase*					FindFullWnd( void );
 
-	// 윈도우 메시지 
+	// Window messages 
 	LRESULT						SendMessage(UINT message,WPARAM wParam = 0, LPARAM lParam = 0);
 	BOOL						PostMessage(UINT message,WPARAM wParam = 0, LPARAM lParam = 0);
 
@@ -224,12 +224,12 @@ public:
 	virtual void 				OnDestroy( void );
 	virtual void 				OnClose( void );
 
-	// 키보드
+	// Keyboard
 	virtual void 				OnChar( UINT nChar );
 	virtual void 				OnKeyUp( UINT nChar, UINT nRepCnt, UINT nFlags );
 	virtual void 				OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
 
-	// 마우스
+	// Mouse
 	virtual void 				OnMouseMove( UINT nFlags, CPoint point );
 	virtual BOOL 				OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void				OnLButtonUp( UINT nFlags, CPoint point );
@@ -244,17 +244,17 @@ public:
 	virtual void 				OnNonClientLButtonDblClk( UINT nFlags, CPoint point );
 	virtual void				OnMouseWndSurface( CPoint point );
 
-	// 그리기
+	// Drawing
 	virtual void 				OnPaint( void );
 	virtual	void				OnDraw( C2DRender* p2DRender );
 	virtual BOOL 				OnEraseBkgnd( C2DRender* p2DRender );
 	virtual	BOOL				OnDrawIcon( CWndBase* pWndBase,C2DRender* p2DRender );
 
-	// 포커스
+	// Focus
 	virtual void 				OnSetFocus(CWndBase* pOldWnd);
 	virtual void 				OnKillFocus(CWndBase* pNewWnd);
 
-	// 타이머
+	// Timer
 	virtual void 				OnTimer(UINT nIDEvent);
 
 	virtual void 				OnMove(int x,int y);
@@ -290,8 +290,8 @@ public:
 	static HWND           		m_hWnd;
 
 	static CWndBase*      		m_pWndRoot;
-	static CWndBase*      		m_pWndFocus;		// 다이얼로그 윈도 포커스 
-	static CWndBase*      		m_pCurFocus;		// 다이얼로그, 차일드 중 최종 현재 포커스 
+	static CWndBase*      		m_pWndFocus;		// Dialog window focus 
+	static CWndBase*      		m_pCurFocus;		// Final current focus among dialog and children 
 	static CWndBase*			m_pWndCapture;
 	static CWndBase*      		m_pWndOnMouseMove;
 	static CWndBase*      		m_pWndOnSetCursor;
@@ -345,7 +345,7 @@ public:
 	bool						m_bLButtonDowned;
 
 	BOOL						m_bGroup;
-	BOOL						m_bPickup;				// 포커스 윈도를 들었나?
+	BOOL						m_bPickup;				// Did it get the focus window?
 	BOOL						m_bKeyButton;
 	BOOL						m_bNoCloseButton;
 	BOOL						m_bNoHelpButton;
@@ -359,9 +359,9 @@ public:
 	int							m_nFontColorG;
 	int							m_nFontColorB;
 
-	CRect    					m_rectWindow;			// Window ; 패어런트부터의 좌표 
-	CRect    					m_rectClient;			// Client ; 패어런트부터의 좌표 ( 보통 에찌 때문에 m_rectWindow 보다는 조금 안쪽 좌표를 갖는다. )
-	CRect    					m_rectLayout;			// Client ; 패어런트부터의 좌표 ( 보통 에찌 때문에 m_rectWindow 보다는 조금 안쪽 좌표를 갖는다. )
+	CRect    					m_rectWindow;			// Window ; coordinates relative to the parent 
+	CRect    					m_rectClient;			// Client ; coordinates relative to the parent ( usually slightly inside m_rectWindow because of the edge. )
+	CRect    					m_rectLayout;			// Client ; coordinates relative to the parent ( usually slightly inside m_rectWindow because of the edge. )
 	CRect    					m_rectCurrentWindow;
 	CRect    					m_rectCurrentClient;
 

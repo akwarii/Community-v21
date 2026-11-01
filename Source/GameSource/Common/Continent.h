@@ -27,7 +27,7 @@
 
 #include "ContinentDef.h"
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 
 class CContinent  
 {
@@ -37,8 +37,8 @@ public:
 
 	static CContinent*	GetInstance( void );
 #ifndef __DBSERVER	
-	BYTE GetContinent( CMover* pMover );	// 현재 캐릭터가 위치하고 있는 대륙
-	BYTE GetArea( CMover* pMover );			// 현재 캐릭터가 위치하고 있는 대륙의 지역(동부, 서부...)
+	BYTE GetContinent( CMover* pMover );	// Continent where the current character is located
+	BYTE GetArea( CMover* pMover );			// Region of the continent where the current character is located (east, west...)
 	static BOOL	IsValidObj( CMover* pMover );
 #endif // !__DBSERVER
 	CString GetContinentName( BYTE nCont ); 
@@ -70,10 +70,10 @@ private:
 	std::map< BYTE, std::vector<CPoint> > m_MapCont;
 	std::map< BYTE, std::vector<CPoint> > m_MapContTown;
 public:
-	BYTE GetTown( const D3DXVECTOR3& vPos );		//world pos로 get town id!
+	BYTE GetTown( const D3DXVECTOR3& vPos );		//get town id from world pos!
 
 #ifdef __CLIENT
-	DWORD GetMapComboID_byWorldID( const DWORD worldID, const D3DXVECTOR3& kPos );	//propMapcomboBox~.inc에 의거한 월드아이디연결함수임
+	DWORD GetMapComboID_byWorldID( const DWORD worldID, const D3DXVECTOR3& kPos );	//World ID link function based on propMapcomboBox~.inc
 #endif
 };
 

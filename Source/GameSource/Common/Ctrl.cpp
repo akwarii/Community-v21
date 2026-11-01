@@ -81,15 +81,15 @@ BOOL CCtrl::Read( CFileIO* pFile )
 {
 	return CObj::Read( pFile );
 }
-// this가 pIA에 링크되었다.
-// pIA가 NULL이면 링크해제.
+// this has been linked to pIA.
+// If pIA is NULL, unlink.
 void CCtrl::SetIAObjLink( CShip *pIA )
 {
-	if( pIA != NULL )	// IA에 링크시켜야 할때...
+	if( pIA != NULL )	// When it needs to be linked to an IA...
 	{
-		if( m_pIAObjLink != pIA )				// 기존에 링크랑 다른링크가 될때만...
-			if( pIA->FindCtrl( GetId() ) == NULL )			// pIA에 이미 this가 등록되었는지 보고...
-				pIA->AddCtrl( GetId() );			// IA오브젝트에 this를 등록시킴.
+		if( m_pIAObjLink != pIA )				// Only when the link differs from the existing link...
+			if( pIA->FindCtrl( GetId() ) == NULL )			// Check whether this is already registered in pIA...
+				pIA->AddCtrl( GetId() );			// Register this in the IA object.
 	} else
 	{
 		if( m_pIAObjLink )
@@ -163,7 +163,7 @@ void CCtrl::RemoveItFromGlobalId()
 
 BOOL CCtrl::ProcessDeleteRespawn()
 {
-	// 리스폰이 Remove이면 삭제 명령 
+	// If the respawn is Remove, a delete command
 #ifdef __LAYER_1021
 	CRespawnInfo* pRespawnInfo = GetWorld()->m_respawner.GetRespawnInfo( GetRespawn(), m_nRespawnType, GetLayer() );
 #else	// __LAYER_1021
@@ -254,7 +254,7 @@ BOOL CCtrl::IsNearPC( FLWSUser* pUser )
 
 BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp, int nSkill, DWORD dwLevel, LPCTSTR szErr )
 {
-	SkillProp* pSkillProp = prj.GetSkillProp( nSkill );	// UseSkill에서 사용한 스킬의 프로퍼티 꺼냄
+	SkillProp* pSkillProp = prj.GetSkillProp( nSkill );	// Get the property of the skill used in UseSkill
 	if( pSkillProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. 스킬(%d)의 프로퍼티가 없다." ), szErr, GetIndex(), nSkill );
@@ -280,27 +280,27 @@ BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp
 
 
 
-// 범위적용시 타겟의 종류에 따라 주변 타겟의 종류를 선택함.
+// For area application, select the kind of surrounding targets according to the target's kind.
 int		CCtrl::TargetSelecter( CCtrl *pTarget )
 {
 	int nApplyType = 0;
 	CCtrl *pSrc = this;
 
-	if( pTarget->GetType() == OT_MOVER )	// 타겟이 무버일때
+	if( pTarget->GetType() == OT_MOVER )	// When the target is a mover
 	{
-		nApplyType = OBJTYPE_PLAYER | OBJTYPE_MONSTER;	// 주위 플레이어들/몬스터에게 적용
+		nApplyType = OBJTYPE_PLAYER | OBJTYPE_MONSTER;	// Apply to surrounding players/monsters
 	}
 	else
 	{
-		// 타겟이 컨트롤일땐
-		if( pSrc->GetType() == OT_MOVER )	// 공격자가 무버냐
+		// When the target is a control
+		if( pSrc->GetType() == OT_MOVER )	// Is the attacker a mover
 		{
-			if( ((CMover *)pSrc)->IsPlayer() )		// 공격자가 플레이어면
-				nApplyType = OBJTYPE_PLAYER | OBJTYPE_CTRL | OBJTYPE_MONSTER;	// 주위 몬스터와 컨트롤에게 적용.
+			if( ((CMover *)pSrc)->IsPlayer() )		// If the attacker is a player
+				nApplyType = OBJTYPE_PLAYER | OBJTYPE_CTRL | OBJTYPE_MONSTER;	// Apply to surrounding monsters and controls.
 		}
 		else
-		{	// 공격자가 컨트롤이냐
-			nApplyType = OBJTYPE_PLAYER;	// 플레이어에게 적용
+		{	// Is the attacker a control
+			nApplyType = OBJTYPE_PLAYER;	// Apply to players
 		}
 	}
 

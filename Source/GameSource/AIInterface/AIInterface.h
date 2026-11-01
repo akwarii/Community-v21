@@ -38,33 +38,33 @@ enum
 	AIMSG_NONE = 0,
 	AIMSG_INIT = 1,
 	AIMSG_PROCESS, 
-	AIMSG_TIMEOUT,				//쫒아가기 타임아웃?
+	AIMSG_TIMEOUT,				//Chase timeout?
 	AIMSG_SETSTATE,	
 	AIMSG_SETPROCESS,
 	AIMSG_DSTDAMAGE,
-	AIMSG_DSTDIE,				//상대방 죽임?
+	AIMSG_DSTDIE,				//Killed the opponent?
 	AIMSG_DAMAGE,
-	AIMSG_DIE,					// 죽음		nParam1 ( Attacker pointer ) 
-	AIMSG_COLLISION,			// 충돌 Collision
-	AIMSG_ARRIVAL,				// 이동 목표에 도착 
-	AIMSG_NOMOVE,				// 갈 수 없음 
-	AIMSG_BEGINMOVE,			// 이동 시작시 
-	AIMSG_ATTACK_MELEE,			// 일반공격시 타점에서 호출.
-	AIMSG_END_MELEEATTACK,		// 일반공격 끝났을때 호출.
-	AIMSG_END_APPEAR,			// 등장씬 끝남.
-	AIMSG_INIT_TARGETCLEAR,		// 타겟을 클리어하고 대기모드로 돌아감.
+	AIMSG_DIE,					// Death		nParam1 ( Attacker pointer ) 
+	AIMSG_COLLISION,			// Collision
+	AIMSG_ARRIVAL,				// Arrived at the movement target 
+	AIMSG_NOMOVE,				// Cannot go 
+	AIMSG_BEGINMOVE,			// At movement start 
+	AIMSG_ATTACK_MELEE,			// Called at the hit point during a normal attack.
+	AIMSG_END_MELEEATTACK,		// Called when the normal attack ends.
+	AIMSG_END_APPEAR,			// Appearance scene ended.
+	AIMSG_INIT_TARGETCLEAR,		// Clear the target and return to idle mode.
 	AIMSG_EXIT,					// DELETE?
-	AIMSG_TARGET_FIND,			// 타겟을 찾았다.
+	AIMSG_TARGET_FIND,			// Found a target.
 	AIMSG_REATTACK_TIMEOUT,  
-	AIMSG_INVALID_TARGET,		// 타겟이 날거나, 없어지거나, 죽거나 .. 등등으로 공격 불가하다. 
+	AIMSG_INVALID_TARGET,		// Cannot attack because the target is flying, gone, dead, etc.. 
 
-	AIMSG_REQUEST_HELP,			//dwParam1 : 타겟
+	AIMSG_REQUEST_HELP,			//dwParam1 : target
 	
 	
 
-//	AIMSG_SET_TARGET,			//dwParam1 : 타겟
-//	AIMSG_PARTY_MONSTER_DAMAGE,	//dwparam1 : 데미지를 입은놈
-//	AIMSG_PARTY_MONSTER_ATTACK,	//dwparam1 : 공격을 한 몬스터
+//	AIMSG_SET_TARGET,			//dwParam1 : target
+//	AIMSG_PARTY_MONSTER_DAMAGE,	//dwparam1 : the one that took damage
+//	AIMSG_PARTY_MONSTER_ATTACK,	//dwparam1 : the monster that attacked
 		
 
 //	AIMSG_TARGET_FIND,			// PCObjID
@@ -87,18 +87,18 @@ enum AI2_STATE
 	AI2_IDLE,
 	AI2_MOVE,
 	AI2_RAGE,
-	AI2_SEARCH,			// 탐색 상태 
-	AI2_TRACKING,		// 추적 상태 
-	AI2_ATTACK,			// 공격 상태 
+	AI2_SEARCH,			// Search state 
+	AI2_TRACKING,		// Chase state 
+	AI2_ATTACK,			// Attack state 
 };
 
 //////////////////////////////////////////////////////////////////////////////
-// AI 메시지 핸들러 매크로 정의 
+// AI message handler macro definition 
 #define BeginAIHandler() if( 0 ) { 
 #define OnMessage( x ) return TRUE; } else if( msg.dwMessage == x )	{
 #define EndAIHandler() return TRUE; }
 
-// State Map 핸들러 매크로 정의 
+// State Map handler macro definition 
 #define BEGIN_AISTATE_MAP( theClass, baseClass ) \
 	const STATEMAP* theClass::GetStateMap() const  \
 		{ return (STATEMAP*)&theClass::stateMap; } \
@@ -146,7 +146,7 @@ public:
 	virtual FLAggro *	GetAggroMng() 					{ return NULL; }
 #endif //__AGGRO16
 
-	// 매시지 관련 처리 매소드 
+	// Methods related to message handling 
 	virtual void	RouteMessage();
 	virtual void	SendAIMsg( DWORD dwMessage, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
 	virtual void	PostAIMsg( DWORD dwMessage, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
@@ -159,7 +159,7 @@ protected:
 	CMover* GetMover() { return (CMover*)m_pObj; }
 	CWorld* GetWorld() { return m_pObj->GetWorld(); }
 
-	//기타 잡다한 매소드 
+	//Other miscellaneous methods 
 	//CMover *				CAIInterface::ScanMaxAggro();
 
 	CMover* ScanTarget( CObj* pObjCenter, int nRangeMeter = 5, int nJobCond = 0, DWORD dwQuest = 0, DWORD dwItem = 0, int nChao = 0 );
@@ -178,7 +178,7 @@ protected:
 class CAIAggroInterface : public CAIInterface 
 {
 public:
-	CAIAggroInterface( CObj * pMover, const DWORD dwAggroID ) ;		//@  AIInterface와의 결합을 Obj가 아니라 Mover에서 해야함
+	CAIAggroInterface( CObj * pMover, const DWORD dwAggroID ) ;		//@  The coupling with AIInterface should be done in Mover, not Obj
 	virtual ~CAIAggroInterface();
 
 	void					Init();

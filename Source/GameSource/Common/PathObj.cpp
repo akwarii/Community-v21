@@ -29,28 +29,28 @@ void CPatrolPath::SetReturn( DWORD /*dwIndex*/, BOOL /*bReturn*/ )
 {
 }
 
-// 좌표를 추가한다.
+// add coordinates.
 void CPatrolPath::AddPatrolPath( DWORD dwIndex, _VECINFO vecInfo )
 {
 	std::map< DWORD, std::vector<_VECINFO> >::iterator it = m_mapPatrolPath.find( dwIndex );
 
 	std::vector<_VECINFO> pTemp;
 
-	// 기존에 들어가있다
+	// already inserted
 	if( it != m_mapPatrolPath.end() )
 	{
-		// 처음엔 시작좌표 넣는다...
+		// at first put in the start coordinates...
 		it->second.push_back( vecInfo );
 	}
 	else
-	// 새롭게 넣는다
+	// insert newly
 	{
 		pTemp.push_back( vecInfo );
 		m_mapPatrolPath.insert( std::map< DWORD, std::vector<_VECINFO> >::value_type(dwIndex, pTemp) );
 	}
 }
 
-// 다음 
+// next 
 void CPatrolPath::GetNextPosInfo( CObj* pObj, const D3DXVECTOR3 vPos, D3DXVECTOR3& vDest, _VECINFO& _vecInfo )
 //void CPatrolPath::GetNextPosInfo( DWORD dwIndex, DWORD& dwCount, const D3DXVECTOR3 vPos, D3DXVECTOR3& vDest, _VECINFO& _vecInfo )
 {
@@ -81,7 +81,7 @@ void CPatrolPath::GetNextPosInfo( CObj* pObj, const D3DXVECTOR3 vPos, D3DXVECTOR
 
 	vDest    = vPos + (v3Dir * fLength );
 
-	// 전체순환이냐
+	// full loop?
 	if( pObj->m_bPatrolCycle == 1 )
 		pObj->m_nPatrolIndexCount++;
 	else
@@ -92,7 +92,7 @@ void CPatrolPath::GetNextPosInfo( CObj* pObj, const D3DXVECTOR3 vPos, D3DXVECTOR
 			pObj->m_nPatrolIndexCount--;		
 	}
 	
-	// 전체순환이냐
+	// full loop?
 	if( pObj->m_bPatrolCycle == 1 )
 	{
 		if( pObj->m_nPatrolIndexCount >= (int)( _vecinfoTemp.size() ) )
@@ -105,13 +105,13 @@ void CPatrolPath::GetNextPosInfo( CObj* pObj, const D3DXVECTOR3 vPos, D3DXVECTOR
 		if( pObj->m_nPatrolIndexCount >= (int)_vecinfoTemp.size()-1 )
 		{
 			pObj->m_nPatrolIndexCount = pObj->m_nPatrolIndexCount - 1;
-			pObj->m_bPatrolReverse = 1; // 거꾸로..
+			pObj->m_bPatrolReverse = 1; // reverse..
 		}
 		else
 		if( pObj->m_nPatrolIndexCount < 0 )
 		{
 			pObj->m_nPatrolIndexCount = 0;
-			pObj->m_bPatrolReverse = 0; // 거꾸로..
+			pObj->m_bPatrolReverse = 0; // reverse..
 		}
 	}
 }
@@ -120,13 +120,13 @@ void CPatrolPath::AddPatrolIndex(DWORD dwIndex)
 {
 	std::map< DWORD, std::vector<_VECINFO> >::iterator it = m_mapPatrolPath.find( dwIndex );
 	
-	// 기존에 들어가있다
+	// already inserted
 	if( it != m_mapPatrolPath.end() )
 	{
 		return;
 	}
 	else
-	// 새롭게 넣는다
+	// insert newly
 	{
 		std::vector<_VECINFO> pTemp;
 		pTemp.clear();
@@ -138,7 +138,7 @@ BOOL CPatrolPath::IsFirstPath( DWORD dwIndex )
 {
 	std::map< DWORD, std::vector<_VECINFO> >::iterator it = m_mapPatrolPath.find( dwIndex );
 	
-	// 기존에 들어가있다
+	// already inserted
 	if( it != m_mapPatrolPath.end() )
 	{
 		if( it->second.size() == 0 )

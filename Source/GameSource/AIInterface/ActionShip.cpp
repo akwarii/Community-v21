@@ -25,7 +25,7 @@ void CActionShip::Init( void )
 
 void CActionShip::Destroy( void )
 {
-	// 파괴코드.
+	// Destruction code.
 
 	Init();
 }
@@ -45,21 +45,21 @@ int	CActionShip::Process( void )
 	if( GetState() & OBJSTA_MOVE_ALL )
 		ProcessState( GetState() & OBJSTA_MOVE_ALL );
 
-	if( GetState() & OBJSTA_TURN_ALL )	// 좌/우 턴
+	if( GetState() & OBJSTA_TURN_ALL )	// Left/right turn
 		ProcessState( GetState() & OBJSTA_TURN_ALL );
 	
-	if( GetState() & OBJSTA_LOOK_ALL )	// 고도 상/하강
+	if( GetState() & OBJSTA_LOOK_ALL )	// Altitude up/down
 		ProcessState( GetState() & OBJSTA_LOOK_ALL );
 
-	if( GetState() & OBJSTA_ATK_ALL )	// 발포
+	if( GetState() & OBJSTA_ATK_ALL )	// Fire
 		ProcessState( GetState() & OBJSTA_ATK_ALL );
 
-	if( GetState() & OBJSTA_DMG_ALL )	// 피격.
+	if( GetState() & OBJSTA_DMG_ALL )	// Hit.
 		ProcessState( GetState() & OBJSTA_DMG_ALL );
 
-	if( GetTurnState() == 0 )		// 턴을 멈췄을때 서서히 서는것.
+	if( GetTurnState() == 0 )		// Gradually stopping when the turn stops.
 	{
-		if( pShip->m_fAccAng > 0 )		// 왼쪽으로 턴하고 있었다.
+		if( pShip->m_fAccAng > 0 )		// Was turning left.
 		{
 			pShip->m_fAccAng -= 0.002f;
 			if( m_pShip->m_fAccAng < 0 )
@@ -78,13 +78,13 @@ int	CActionShip::Process( void )
 	return TRUE;
 }
 
-#define AE_SUCCESS	 1		// 명령을 성공적으로 실행했음.
-#define AE_ALREADY	 0		// 이미 실행중이므로 다시 실행하지 않음.
-#define AE_FAIL		-1		// 명령을 실행하기에 적합한 상황이 아니어서 걍 리턴함.
+#define AE_SUCCESS	 1		// The command was executed successfully.
+#define AE_ALREADY	 0		// Already running, so do not run again.
+#define AE_FAIL		-1		// Not a suitable situation to execute the command, so just return.
 
 //
-// 오브젝트에게 내려진 명령이 내려진 최초순간을 실행하고 상태를 전환시킴.
-// return : #define AE_xxxx 참조.
+// Execute the first moment a command is given to the object and switch the state.
+// return : #define AE_xxxx reference.
 int	CActionShip::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int /*nParam3*/ )
 {
 #ifndef __CLIENT
@@ -94,44 +94,44 @@ int	CActionShip::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int /*nPara
 
 	switch( dwMsg )
 	{
-	case OBJMSG_STAND:	// 대기상태로 있어라.
-		if( GetMoveState() == OBJSTA_STAND )	return AE_ALREADY;		// 이미 실행중이므로 리턴.
-		SetMoveState( OBJSTA_STAND );		// 대기 상태로 전환.
+	case OBJMSG_STAND:	// Stay in idle state.
+		if( GetMoveState() == OBJSTA_STAND )	return AE_ALREADY;		// Already running, so return.
+		SetMoveState( OBJSTA_STAND );		// Switch to idle state.
 		break;
-	case OBJMSG_STOP:	// 멈춰라.
-		if( GetMoveState() == 0 )	return AE_ALREADY;		// 이미 멈춰있으므로 리턴.
-		ResetState( OBJSTA_MOVE_ALL );		// 이동상태를 해제
+	case OBJMSG_STOP:	// Stop.
+		if( GetMoveState() == 0 )	return AE_ALREADY;		// Already stopped, so return.
+		ResetState( OBJSTA_MOVE_ALL );		// Release the movement state
 		SetMoveState( OBJSTA_STAND );
 		break;
-	case OBJMSG_FORWARD:	// 전진을 시작해라.
-		if( GetMoveState() == OBJSTA_FMOVE )	return AE_ALREADY;	// 이미 전진상태이면 리턴.
-		SetMoveState( OBJSTA_FMOVE );	// 전진 상태로 전환.
+	case OBJMSG_FORWARD:	// Start moving forward.
+		if( GetMoveState() == OBJSTA_FMOVE )	return AE_ALREADY;	// Return if already moving forward.
+		SetMoveState( OBJSTA_FMOVE );	// Switch to forward state.
 		break;
 	
-	case OBJMSG_LTURN:	// 좌회전을 시작해라.
-		if( GetTurnState() == OBJSTA_LTURN )	return AE_ALREADY;	// 이미 왼쪽턴중.
+	case OBJMSG_LTURN:	// Start turning left.
+		if( GetTurnState() == OBJSTA_LTURN )	return AE_ALREADY;	// Already turning left.
 		SetTurnState( OBJSTA_LTURN );
 		break;
-	case OBJMSG_RTURN:	// 우회전을 시작해라.
-		if( GetTurnState() == OBJSTA_RTURN )	return AE_ALREADY;	// 이미 오른쪽턴중.
+	case OBJMSG_RTURN:	// Start turning right.
+		if( GetTurnState() == OBJSTA_RTURN )	return AE_ALREADY;	// Already turning right.
 		SetTurnState( OBJSTA_RTURN );
 		break;
-	case OBJMSG_STOP_TURN:	// 회전을 멈춤.
-		if( GetTurnState() == 0 )	return AE_ALREADY;	// 이미 멈춰있음.
-		ResetState( OBJSTA_TURN_ALL );	// 턴상태 해제.
+	case OBJMSG_STOP_TURN:	// Stop turning.
+		if( GetTurnState() == 0 )	return AE_ALREADY;	// Already stopped.
+		ResetState( OBJSTA_TURN_ALL );	// Release turn state.
 		break;
 
-	case OBJMSG_LOOKUP:		// 고도상승 해라.
-		if( GetLookState() == OBJSTA_LOOKUP )	return AE_ALREADY;	// 이미 상승중.
+	case OBJMSG_LOOKUP:		// Ascend in altitude.
+		if( GetLookState() == OBJSTA_LOOKUP )	return AE_ALREADY;	// Already ascending.
 		SetLookState( OBJSTA_LOOKUP );
 		break;
-	case OBJMSG_LOOKDOWN:	// 고도하강.
-		if( GetLookState() == OBJSTA_LOOKDOWN )	return AE_ALREADY;	// 이미 하강중
+	case OBJMSG_LOOKDOWN:	// Descend in altitude.
+		if( GetLookState() == OBJSTA_LOOKDOWN )	return AE_ALREADY;	// Already descending
 		SetLookState( OBJSTA_LOOKDOWN );
 		break;
-	case OBJMSG_STOP_LOOK:	// 상승/하강 멈춰라.
-		if( GetLookState() == 0 )	return AE_ALREADY;	// 이미 멈췄음.
-		ResetState( OBJSTA_LOOK_ALL );	// 상승/하강 상태 해제
+	case OBJMSG_STOP_LOOK:	// Stop ascending/descending.
+		if( GetLookState() == 0 )	return AE_ALREADY;	// Already stopped.
+		ResetState( OBJSTA_LOOK_ALL );	// Release ascend/descend state
 		break;
 	}
 #ifdef __CLIENT
@@ -142,7 +142,7 @@ int	CActionShip::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int /*nPara
 }
 
 //
-// 오브젝트의 현재 상태를 실행함
+// Execute the object's current state
 //
 void CActionShip::ProcessState( DWORD dwState, float /*fSpeed*/ )
 {
@@ -151,30 +151,30 @@ void CActionShip::ProcessState( DWORD dwState, float /*fSpeed*/ )
 	
 	switch( dwState )
 	{
-	case OBJSTA_STAND:	// 대기중
-		pShip->m_vAcc = D3DXVECTOR3( 0, 0, 0 );		// 대기상태에선 추진력이 없음.
+	case OBJSTA_STAND:	// Idle
+		pShip->m_vAcc = D3DXVECTOR3( 0, 0, 0 );		// No thrust in idle state.
 		break;
-	case OBJSTA_FMOVE:	// 전진중
-		AngleToVectorXZ( &pShip->m_vAcc, fAng, 0.001f );		// fAng방향으로 추진력발생.
+	case OBJSTA_FMOVE:	// Moving forward
+		AngleToVectorXZ( &pShip->m_vAcc, fAng, 0.001f );		// Generate thrust in the fAng direction.
 		break;
-	case OBJSTA_LTURN:	// 왼쪽턴중
+	case OBJSTA_LTURN:	// Turning left
 		pShip->m_fAccAng += 0.01f;
 		if( pShip->m_fAccAng > 0.1f )
 			pShip->m_fAccAng = 0.1f;
 		fAng += pShip->m_fAccAng;
 		pShip->SetAngle( fAng );
 		break;
-	case OBJSTA_RTURN:	// 오른턴중.
+	case OBJSTA_RTURN:	// Turning right.
 		pShip->m_fAccAng -= 0.01f;
 		if( pShip->m_fAccAng < -0.1f )
 			pShip->m_fAccAng = -0.1f;
 		fAng += pShip->m_fAccAng;
 		pShip->SetAngle( fAng );
 		break;
-	case OBJSTA_LOOKUP:		// 고도 상승중
+	case OBJSTA_LOOKUP:		// Ascending in altitude
 		pShip->m_vAcc.y += 0.0001f;
 		break;
-	case OBJSTA_LOOKDOWN:	// 고도 하강중
+	case OBJSTA_LOOKDOWN:	// Descending in altitude
 		pShip->m_vAcc.y -= 0.0001f;
 		break;
 

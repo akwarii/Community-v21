@@ -40,11 +40,11 @@ private:
 public:
 	typedef struct _QUIZLIST
 	{
-		int		nQuizId;		// 퀴즈의 id
-		CString	strQuestion;	// 퀴즈 문제
-		int		nCorrect;		// 퀴즈 정답
-		int		nItemId;		// 정답을 맞췄을 경우 지급할 아이템 id
-		int		nItemNum;		// 아이템 개수
+		int		nQuizId;		// Quiz id
+		CString	strQuestion;	// Quiz question
+		int		nCorrect;		// Quiz answer
+		int		nItemId;		// Item id to give when the answer is correct
+		int		nItemNum;		// Item count
 		
 		void Serialize( CAr & ar )
 		{
@@ -117,24 +117,24 @@ private:
 private:
 	BOOL			m_bAuto;						// GM or Auto
 	BOOL			m_bRun;
-	DWORD			m_dwEntranceTime;				// 입장 시간
+	DWORD			m_dwEntranceTime;				// Entry time
 	
 public:
-	int				m_nQuizSize;					// 퀴즈 문제 수
-	VEC_QUIZLIST	m_vecQuizList;					// 퀴즈 리스트
+	int				m_nQuizSize;					// Number of quiz questions
+	VEC_QUIZLIST	m_vecQuizList;					// Quiz list
 #endif // defined(__DBSERVER) || defined(__WORLDSERVER)
 	
 #if defined(__CLIENT) || defined(__WORLDSERVER)
 private:
-	int				m_nState;						// 진행 상태
+	int				m_nState;						// Progress state
 	
 	typedef struct _QUIZDATA
 	{
-		D3DXVECTOR3		vQuizZonePos;				// 퀴즈 존 좌표
-		D3DXVECTOR3		vWatchingZonePos;			// 대기 존 좌표
-		D3DXVECTOR3		aExamplePos[MAX_EXAMPLE];	// 문제 보기 좌표
-		CRect			aExampleRect[MAX_EXAMPLE];	// 문제 보기 구역
-		CRect			QuizEventRect;				// 퀴즈 이벤트 존 구역
+		D3DXVECTOR3		vQuizZonePos;				// Quiz zone coordinates
+		D3DXVECTOR3		vWatchingZonePos;			// Waiting zone coordinates
+		D3DXVECTOR3		aExamplePos[MAX_EXAMPLE];	// Question view coordinates
+		CRect			aExampleRect[MAX_EXAMPLE];	// Question view area
+		CRect			QuizEventRect;				// Quiz event zone area
 	} QUIZDATA;
 	
 public:
@@ -154,16 +154,16 @@ private:
 	};
 
 	BOOL			m_bSelectLog;
-	int				m_nChannel;						// 진행 채널
-	int				m_nQuizCount;					// 풀이한 문제 수
-	DWORD			m_dwWaitTime;					// 대기 시간
-	DWORD			m_dwQuestionTime;				// 문제 풀이 시간
-	DWORD			m_dwAnswerTime;					// 정답 공개 시간
-	DWORD			m_dwWatchingZoneOpenTime;		// 대기존 개방 시간
-	DWORD			m_dwCloseWaitTime;				// 퀴즈 이벤트 종료 대기 시간
+	int				m_nChannel;						// Active channel
+	int				m_nQuizCount;					// Number of questions solved
+	DWORD			m_dwWaitTime;					// Waiting time
+	DWORD			m_dwQuestionTime;				// Question solving time
+	DWORD			m_dwAnswerTime;					// Answer reveal time
+	DWORD			m_dwWatchingZoneOpenTime;		// Waiting zone open time
+	DWORD			m_dwCloseWaitTime;				// Quiz event end waiting time
 	DWORD			m_dwNextTime;
-	DWORD			m_dwPrizeItemId;				// 지급 상품 아이템 ID
-	int				m_nPrizeItemNum;				// 지급 상품 아이템 갯수
+	DWORD			m_dwPrizeItemId;				// Prize item ID to give
+	int				m_nPrizeItemNum;				// Prize item count to give
 
 	QUIZNPC			m_sNPC;
 #endif // __WORLDSERVER

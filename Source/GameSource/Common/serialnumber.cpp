@@ -222,7 +222,7 @@ public:
 	}
 	void	InsertSerialNumber( SERIALNUMBER iSerialNumber )
 	{
-		// Shop 아이템은 무시
+		// Ignore Shop items
 		if( iSerialNumber == CSerialNumber::SN_IGNORE_SERIAL_NUMBER )
 		{
 			return;
@@ -246,7 +246,7 @@ public:
 	}
 	void	RemoveSerialNumber( SERIALNUMBER iSerialNumber )
 	{
-		// Shop 아이템은 무시
+		// Ignore Shop items
 		if( iSerialNumber == CSerialNumber::SN_IGNORE_SERIAL_NUMBER )
 		{
 			return;

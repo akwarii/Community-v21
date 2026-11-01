@@ -93,7 +93,7 @@ void CTimer::operator()( double fInterval )
 #define HOUR_MOONSET     6 
 #define SETRISE_VARIABLE 2
 
-// 해가 뜨는 상황을 퍼센트로. 100에 가까우면 만땅, 0에 가까우면 나타나는 중임
+// Sunrise progress as a percentage. Near 100 means full, near 0 means just starting to appear
 
 int CGameTimer::GetSunPercent() 
 {
@@ -118,7 +118,7 @@ int CGameTimer::GetSunPercent()
 	return nResult;
 }
 
-// 달 혹은 별이 뜨는 상황을 퍼센트로. 100에 가까우면 만땅, 0에 가까우면 나타나는 중임
+// Moon or star rising progress as a percentage. Near 100 means full, near 0 means just starting to appear
 
 int CGameTimer::GetMoonPercent() 
 {
@@ -146,11 +146,11 @@ int CGameTimer::GetMoonPercent()
 	return nResult;
 }
 
-//-------------------------------------------------------------------예전 코드 ------------------------------------------------------------------//
-////1 = 1000배
-////10 = 100배
-////100 = 10배
-////1000 = 1배
+//-------------------------------------------------------------------Old code ------------------------------------------------------------------//
+////1 = 1000x
+////10 = 100x
+////100 = 10x
+////1000 = 1x
 //#define TIMESPEED 10
 //
 ////#define MULTIPLE 6
@@ -209,12 +209,12 @@ int CGameTimer::GetMoonPercent()
 //
 //	nSec    = lCurTime / 60;
 //	m_nSec  = lCurTime % 60;
-//	nMin    = nSec  / 60; // 60초로 나눈다.
-//	m_nMin  = nSec  % 60; // 60초로 나눈다.
-//	nHour   = nMin  / 24; // 24시간으로 나눈다.
-//	m_nHour = nMin  % 24; // 24시간으로 나눈다.
-//	nDay    = nHour / 30; // 30일로 나눈다.
-//	m_nDay  = nHour % 30; // 30일로나눈다.
+//	nMin    = nSec  / 60; // Divide by 60 seconds.
+//	m_nMin  = nSec  % 60; // Divide by 60 seconds.
+//	nHour   = nMin  / 24; // Divide by 24 hours.
+//	m_nHour = nMin  % 24; // Divide by 24 hours.
+//	nDay    = nHour / 30; // Divide by 30 days.
+//	m_nDay  = nHour % 30; // Divide by 30 days.
 //	
 //	m_nHour++; // 1 based
 //	m_nDay++; // 1 based
@@ -229,12 +229,12 @@ int CGameTimer::GetMoonPercent()
 //
 //	//nSec    = ( int )( nnCurTime / 60 );
 //	//m_nSec  = ( int )( nnCurTime % 60 );
-//	//nMin    = ( int )( nSec / 60 ); // 60초로 나눈다.
-//	//m_nMin  = ( int )( nSec % 60 ); // 60초로 나눈다.
-//	//nHour   = ( int )( nMin / 24 ); // 24시간으로 나눈다.
-//	//m_nHour = ( int )( nMin % 24 ); // 24시간으로 나눈다.
-//	//nDay    = ( int )( nHour / 30 ); // 30일로 나눈다.
-//	//m_nDay  = ( int )( nHour % 30 ); // 30일로나눈다.
+//	//nMin    = ( int )( nSec / 60 ); // Divide by 60 seconds.
+//	//m_nMin  = ( int )( nSec % 60 ); // Divide by 60 seconds.
+//	//nHour   = ( int )( nMin / 24 ); // Divide by 24 hours.
+//	//m_nHour = ( int )( nMin % 24 ); // Divide by 24 hours.
+//	//nDay    = ( int )( nHour / 30 ); // Divide by 30 days.
+//	//m_nDay  = ( int )( nHour % 30 ); // Divide by 30 days.
 //
 //	//m_nHour++; // 1 based
 //	//m_nDay++; // 1 based
@@ -248,7 +248,7 @@ int CGameTimer::GetMoonPercent()
 //	m_nMin = nMin;
 //	m_nSec = nSec;
 //}
-//--------------------------------------------------------------------  예전 코드 --------------------------------------------------------------------//
+//--------------------------------------------------------------------  Old code --------------------------------------------------------------------//
 
 #include "FLGameTimer.h"
 
@@ -283,7 +283,7 @@ CGameTimer::~CGameTimer()
 
 void CGameTimer::SetCurrentTime( double dCurrentime ) 
 { 
-	//게임 시간 세팅
+	//Game time setting
 	FLGameTimerCommon::FLGameTime tm;
 	GAME_TIMER().GameSecondToGameDateTime( tm, ( __int64 )( dCurrentime / 1000 ) );
 	GAME_TIMER().Initialize( tm );
@@ -317,7 +317,7 @@ void CGameTimer::Compute()
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// 월드 리젠 정보에 일 과 시간이 기본 1부터 시작..
+	// In world respawn info, day and hour start from 1 by default..
 	m_nHour++; // 1 based
 	m_nDay++; // 1 based
 	//////////////////////////////////////////////////////////////////////////
@@ -343,12 +343,12 @@ void CGameTimer::Compute()
 
 	//nSec    = lCurTime / 60;
 	//m_nSec  = lCurTime % 60;
-	//nMin    = nSec  / 60; // 60초로 나눈다.
-	//m_nMin  = nSec  % 60; // 60초로 나눈다.
-	//nHour   = nMin  / 24; // 24시간으로 나눈다.
-	//m_nHour = nMin  % 24; // 24시간으로 나눈다.
-	//nDay    = nHour / 30; // 30일로 나눈다.
-	//m_nDay  = nHour % 30; // 30일로나눈다.
+	//nMin    = nSec  / 60; // Divide by 60 seconds.
+	//m_nMin  = nSec  % 60; // Divide by 60 seconds.
+	//nHour   = nMin  / 24; // Divide by 24 hours.
+	//m_nHour = nMin  % 24; // Divide by 24 hours.
+	//nDay    = nHour / 30; // Divide by 30 days.
+	//m_nDay  = nHour % 30; // Divide by 30 days.
 
 	//m_nHour++; // 1 based
 	//m_nDay++; // 1 based
@@ -469,7 +469,7 @@ BOOL CDate::IsNight()
 	return FALSE;
 }
 
-// 현재 날짜를 1일로 환산하여 리턴
+// Convert the current date to days and return it
 int		CDate :: GetDay( void )
 {
 	int		nDay = (m_nYear * 365) + (m_nMonth * 30) + m_nDay;
@@ -497,10 +497,10 @@ int CDate::ComputeShade(int nMax)
 void CDate::GetTimeColor(LPTIMECOLOR pTimeColor)
 {
 	int nTime;
-	// 밤이 되고 있음 
+	// Night is falling
 	if(m_nHour >= 18)
 	{
-		nTime = (m_nHour - 18) * 60 + m_nMinute; // 분단위를 구함 (맥시섬 360 + 59 = 419)
+		nTime = (m_nHour - 18) * 60 + m_nMinute; // Get the minute unit (maximum 360 + 59 = 419)
 		// 419 : 0x0f = nTime = x
 		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
 		if(pTimeColor->m_nDarkAlpha > 0x0f) 
@@ -510,10 +510,10 @@ void CDate::GetTimeColor(LPTIMECOLOR pTimeColor)
 		pTimeColor->m_nB = 0;
 	}
 	else
-	// 아침이 되고 있음 
+	// Morning is coming
 	if(m_nHour <= 5)
 	{
-		nTime = (8 - m_nHour) * 60 - m_nMinute; // 420 - 1 = 419) (밤이 끝나는 시각과 일치)
+		nTime = (8 - m_nHour) * 60 - m_nMinute; // 420 - 1 = 419) (matches the time the night ends)
 		// 419 : 0x0f = nTime = x
 		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
 		if(pTimeColor->m_nDarkAlpha > 0x0f) 
@@ -582,14 +582,14 @@ void InitFST( void )
 	s_bFrameSkip = TRUE;
 }
 
-// 프레임 스키핑을 켜고/끈다
+// Turn frame skipping on/off
 void	SetFrameSkip( BOOL bFlag )
 {
 	s_bFrameSkip = bFlag;
 	if( bFlag == TRUE )		InitFST();
 }
 
-// 현재 플래그 돌려줌
+// Return the current flag
 BOOL	GetFrameSkip( void )
 {
 	return s_bFrameSkip;
@@ -599,12 +599,12 @@ static void UpdateTime( void )
 {
 	DWORD	dwTime = timeGetTime();
 
-	m_lTime += (dwTime - m_dwOldTime);	// 경과된 시간을 더함
+	m_lTime += (dwTime - m_dwOldTime);	// Add the elapsed time
 	if( m_lTime > 1000 )	m_lTime = 1000;
 
 #ifdef __BS_EFFECT_LUA
 	g_timeMTE += ( dwTime - m_dwOldTime );
-	if( g_timeMTE > 20000 )	//20초마다 갱신
+	if( g_timeMTE > 20000 )	//Update every 20 seconds
 		g_timeMTE = 0;
 #endif //__BS_EFFECT_LUA
 	m_dwOldTime = dwTime;
@@ -612,7 +612,7 @@ static void UpdateTime( void )
 
 BOOL	IsDrawTiming( void )
 {
-	if( s_bFrameSkip == FALSE )		return TRUE;		// 프레임 스킵이 꺼져있으면 무조건 드로우.
+	if( s_bFrameSkip == FALSE )		return TRUE;		// If frame skip is off, always draw.
 	UpdateTime();
 	if( m_lTime >= 1000 )	
 	{

@@ -2,20 +2,20 @@
 #include "WndParty.h"
 #include "WndManager.h"
 #include "Party.h"
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"		//sun: 11, Character info integration
 
 /****************************************************
-  WndId : APP_PARTY - 극단(Party)
+  WndId : APP_PARTY - Party
   CtrlId : WIDC_TABCTRL1 - TabCtrl
-  CtrlId : WIDC_LEAVE - 탈퇴
-  CtrlId : WIDC_CHANGE - 극단전환
+  CtrlId : WIDC_LEAVE - Leave
+  CtrlId : WIDC_CHANGE - Switch party
 ****************************************************/
 
 CWndParty::CWndParty()
 
 { 
 	m_WndPartyChangeTroup = NULL;
-	m_pWndPartyQuick = NULL;			//sun: 8차 파티창 관련 적용 Neuz
+	m_pWndPartyQuick = NULL;			//sun: 8th: Party window related changes Neuz
 	FLINFO_LOG( PROGRAM_NAME, _T( "CWndParty::CWndParty()" ) );
 } 
 CWndParty::~CWndParty() 
@@ -57,13 +57,13 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	{
 		m_pWndLeave->EnableWindow( FALSE );
 		m_pWndTransfer->EnableWindow( FALSE );
-		m_pBtnPartyQuick->EnableWindow( FALSE );	//sun: 8차 파티창 관련 적용 Neuz
+		m_pBtnPartyQuick->EnableWindow( FALSE );	//sun: 8th: Party window related changes Neuz
 	}
 	else
 	{
 		m_pWndLeave->EnableWindow( TRUE );
 		m_pWndTransfer->EnableWindow( TRUE );
-		m_pBtnPartyQuick->EnableWindow( TRUE );		//sun: 8차 파티창 관련 적용 Neuz
+		m_pBtnPartyQuick->EnableWindow( TRUE );		//sun: 8th: Party window related changes Neuz
 	}
 
 	if( g_Party.GetSizeofMember() < 2 && g_Party.m_nLevel > 1 )
@@ -76,7 +76,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	else
 		m_pWndChange->EnableWindow( FALSE );
 
-	// 파티 정보 출력
+	// Output party info
 	CWndStatic* pWndStatic;
 	CString strTemp;
 	if( g_Party.GetKind()== PARTY_KIND_BASE )
@@ -107,7 +107,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_EXP );
 	pWndStatic->SetTitle(strTemp);
 
-	//gmpbigsun( 20120327 ) : 무제한 표시
+	//gmpbigsun( 20120327 ) : Unlimited display
 	if( g_Party.IsActivatedEffect( PARTY_EFFECT_POINT_LIMITLESS ) )
 		strTemp = CString( prj.GetText( TID_MMI_PARTYPOINTINFINITE ) );
 	else
@@ -116,7 +116,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_POINT );
 	pWndStatic->SetTitle(strTemp);
 
-	// 아이템 경험치 분배방식 상태 갱신
+	// Update item/EXP distribution method state
 	CWndButton* pWndButton;
 	switch( g_Party.m_nTroupsShareExp) 
 	{
@@ -208,12 +208,12 @@ void CWndParty::OnInitialUpdate()
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	m_pWndLeave = (CWndButton*)GetDlgItem( WIDC_LEAVE );
 	m_pWndChange = (CWndButton*)GetDlgItem( WIDC_CHANGE );
 	m_pWndTransfer = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
-	m_pBtnPartyQuick = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );		//sun: 8차 파티창 관련 적용 Neuz
+	m_pBtnPartyQuick = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );		//sun: 8th: Party window related changes Neuz
 
 	//COMMENT BEGIN ( ver<8 )
 	//m_pBtnPartyQuick = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );
@@ -225,7 +225,7 @@ void CWndParty::OnInitialUpdate()
 	{
 		m_pWndTransfer->EnableWindow( FALSE );
 		m_pWndLeave->EnableWindow( FALSE );
-		m_pBtnPartyQuick->EnableWindow( FALSE );		//sun: 8차 파티창 관련 적용 Neuz
+		m_pBtnPartyQuick->EnableWindow( FALSE );		//sun: 8th: Party window related changes Neuz
 	}
 	m_pWndChange->EnableWindow( FALSE );
 	
@@ -241,7 +241,7 @@ void CWndParty::OnInitialUpdate()
 	rect.left = 5;
 	rect.top = 15;
 
-	//gmpbigsun( 100416 ) : Error 제거 
+	//gmpbigsun( 100416 ) : Removed Error
 	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartyInfo.Create - IN" ) );
 	m_wndPartyInfo.Create( WBS_CHILD | WBS_NOFRAME | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_PARTY_INFO );
 	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartyInfo.Create - OUT" ) );
@@ -253,11 +253,11 @@ void CWndParty::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_INFOMATION);//"정보";
+	tabTabItem.pszText = prj.GetText(TID_APP_INFOMATION);//"Info";
 	tabTabItem.pWndBase = &m_wndPartyInfo;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 	
-	tabTabItem.pszText = prj.GetText(TID_APP_SKILL);//"스킬";
+	tabTabItem.pszText = prj.GetText(TID_APP_SKILL);//"Skill";
 	tabTabItem.pWndBase = &m_wndPartySkill;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 
@@ -265,18 +265,18 @@ void CWndParty::OnInitialUpdate()
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
 	BOOL bFlag = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY, 0, CPoint( 0, 0 ), pWndParent );
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return bFlag;
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -302,8 +302,8 @@ void CWndParty::OnLButtonDown( UINT nFlags, CPoint point )
 BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
 	if( nID == WIDC_LEAVE ) 
-	{ // 탈퇴 눌렸다...
-		if( g_pPlayer->m_nDuel == 2 )		// 극단듀얼중이면 탈퇴 안됨.
+	{ // Leave was pressed...
+		if( g_pPlayer->m_nDuel == 2 )		// Cannot leave during a party duel.
 		{
 			DWORD dwText = TID_GAME_PPVP_LEAVE;
 			g_WndMng.PutString( prj.GetText( dwText ), NULL, prj.GetTextColor( dwText ) );
@@ -312,8 +312,8 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			if(m_wndPartyInfo.m_nSelected!=-1) 
 			{
-				u_long  nLeaveMember = g_Party.m_aMember[m_wndPartyInfo.m_nSelected].m_uPlayerId; //탈퇴시킬놈 ID
-				// 여기다가 탈퇴
+				u_long  nLeaveMember = g_Party.m_aMember[m_wndPartyInfo.m_nSelected].m_uPlayerId; //ID of the one to be kicked
+				// Leave here
 				if( g_Party.m_nSizeofMember != 0 )
 				{
 					CWndPartyLeaveConfirm* pWndPartyLeaveConfirm = (CWndPartyLeaveConfirm*)g_WndMng.GetWndBase( APP_PARTYLEAVE_CONFIRM );
@@ -329,7 +329,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				else
 				{
-					// 극단이 구성이 안되어있음
+					// The party has not been formed
 				}
 			}
 			else
@@ -342,12 +342,12 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( g_Party.m_nSizeofMember != 0 )
 						g_WndMng.m_pWndPartyLeaveConfirm->SetLeaveId( g_pPlayer->m_idPlayer );
 				}
-				// 내 자신을 극단에서 탈퇴
+				// Remove myself from the party
 			}
 			m_wndPartyInfo.m_nSelected=-1;
 		}
 	}
-	// 극단장 인계.
+	// Hand over party leadership.
 	else if( nID==WIDC_BUTTON1 )
 	{
 		if( g_Party.m_nSizeofMember != 0 )
@@ -359,24 +359,24 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					u_long  nLeadMember = g_Party.m_aMember[m_wndPartyInfo.m_nSelected].m_uPlayerId;
 					if( g_Party.IsLeader( nLeadMember ) == FALSE )
 					{
-						if( g_pPlayer->m_nDuel == 2 )	// 극단 듀얼중일때는 극단장을 바꿀수 없음
+						if( g_pPlayer->m_nDuel == 2 )	// Cannot change the party leader during a party duel
 							g_WndMng.PutString( prj.GetText( TID_PK_NOCHANGE_PARTYLEADER ), NULL, prj.GetTextColor( TID_PK_NOCHANGE_PARTYLEADER ) );
 						else
 							g_DPlay.SendPartyChangeLeader( g_pPlayer->m_idPlayer, nLeadMember );						
 					}
 					else
 					{
-						g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ALREADYMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ALREADYMASTER ) ); // "이미 단장을 하고 입니다"
+						g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ALREADYMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ALREADYMASTER ) ); // "You are already the leader"
 					}
 				}
 				else
 				{
-					g_WndMng.PutString( prj.GetText( TID_GAME_MASTER_AWAY ), NULL, prj.GetTextColor( TID_GAME_MASTER_AWAY ) ); // "단장이 아니거나 극단창에서 단원을 선택을 해야 합니다"					
+					g_WndMng.PutString( prj.GetText( TID_GAME_MASTER_AWAY ), NULL, prj.GetTextColor( TID_GAME_MASTER_AWAY ) ); // "You are not the leader, or you must select a member in the party window"
 				}
 			}
 			else
 			{
-				g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ISNOTMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ISNOTMASTER ) ); // "단장이 아니거나 극단창에서 단원을 선택을 해야 합니다"
+				g_WndMng.PutString( prj.GetText( TID_GAME_PARTY_ISNOTMASTER ), NULL, prj.GetTextColor( TID_GAME_PARTY_ISNOTMASTER ) ); // "You are not the leader, or you must select a member in the party window"
 			}
 		}
 	}
@@ -384,13 +384,13 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( g_Party.GetKind() == PARTY_KIND_BASE /* && g_Party.m_nLevel == 10 */ )
 		{
-			// 순회극단으로 바꾸기~
+			// Change to an Advanced Party~
 			SAFE_DELETE( m_WndPartyChangeTroup );
 			m_WndPartyChangeTroup = new CWndPartyChangeTroup;
 			m_WndPartyChangeTroup->Initialize( this );
 		}
 	}
-	//sun: 8차 파티창 관련 적용 Neuz
+	//sun: 8th: Party window related changes Neuz
 	else if(nID == WIDC_BUTTON2)
 	{
 		if(g_Party.GetSizeofMember() >= 2)
@@ -408,13 +408,13 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 		}
 	}
-	// 순회극단일때만 아이템 경험치 분배방식 갱신
+	// Update the item/EXP distribution method only for an Advanced Party
 	else
 	if( g_Party.IsLeader(g_pPlayer->m_idPlayer) )
 	{
 		if( g_Party.GetKind() == PARTY_KIND_EXTEND )
 		{
-			// 경험치 분배 방식은 순회극단 임
+			// The EXP distribution method belongs to an Advanced Party
 			int nTroupsShareExp = g_Party.m_nTroupsShareExp;
 			
 			if(nID==WIDC_EXP_SHARE) nTroupsShareExp   = 0;
@@ -424,7 +424,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( nTroupsShareExp == 2 )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0004) ) );
-				//			g_WndMng.OpenMessageBox( _T("경험치 분배의 동일분배는 아직 지원이 안됩니다.") );
+				//			g_WndMng.OpenMessageBox( _T("Equal EXP distribution is not supported yet.") );
 			}
 			else
 			{
@@ -435,7 +435,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 		}
-		// 아이템 분배 방식은 단막극단 임
+		// The item distribution method belongs to a Normal Party
 		int nTroupeShareItem = g_Party.m_nTroupeShareItem;
 
 		if(nID==WIDC_ITEM_SHARE) nTroupeShareItem  = 0;
@@ -454,7 +454,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( nID != WTBID_CLOSE && nID != WTBID_HELP )
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0008) ) );
-//			g_WndMng.OpenMessageBox( "단장이 아니거나 순회극단이 아니므로 변경할수 없습니다." );
+//			g_WndMng.OpenMessageBox( "Cannot change because you are not the leader or the party is not an Advanced Party." );
 	}
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -465,22 +465,22 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 /****************************************************
-  WndId		: APP_PARTY_INFO - 개인분배
-  CtrlId 	: WIDC_GROUPBOX1 - 극단정보
-  CtrlId 	: WIDC_GROUPBOX3 - 경험치분배
-  CtrlId 	: WIDC_GROUPBOX4 - 아이템분배
-  CtrlId 	: WIDC_ITEM_SHARE - 개인분배
-  CtrlId 	: WIDC_RADIO2 - 순서분배
-  CtrlId 	: WIDC_RADIO3 - 수동분배
-  CtrlId 	: WIDC_RADIO4 - 랜던분배
-  CtrlId 	: WIDC_EXP_SHARE - 동일분배
-  CtrlId 	: WIDC_RADIO6 - 기여도분배
-  CtrlId 	: WIDC_RADIO7 - 피해분배
-  CtrlId 	: WIDC_STATIC1 - 극단명칭 :
-  CtrlId 	: WIDC_STATIC2 - 극단레벨 :
-  CtrlId 	: WIDC_STATIC3 - 극단경험치 :
-  CtrlId 	: WIDC_STATIC4 - 극단포인트 :
-  CtrlId 	: WIDC_NAME - 마스커레이드
+  WndId		: APP_PARTY_INFO - Individual distribution
+  CtrlId 	: WIDC_GROUPBOX1 - Party info
+  CtrlId 	: WIDC_GROUPBOX3 - EXP distribution
+  CtrlId 	: WIDC_GROUPBOX4 - Item distribution
+  CtrlId 	: WIDC_ITEM_SHARE - Individual distribution
+  CtrlId 	: WIDC_RADIO2 - Sequential distribution
+  CtrlId 	: WIDC_RADIO3 - Manual distribution
+  CtrlId 	: WIDC_RADIO4 - Random distribution
+  CtrlId 	: WIDC_EXP_SHARE - Equal distribution
+  CtrlId 	: WIDC_RADIO6 - Contribution distribution
+  CtrlId 	: WIDC_RADIO7 - Damage distribution
+  CtrlId 	: WIDC_STATIC1 - Party name :
+  CtrlId 	: WIDC_STATIC2 - Party level :
+  CtrlId 	: WIDC_STATIC3 - Party EXP :
+  CtrlId 	: WIDC_STATIC4 - Party points :
+  CtrlId 	: WIDC_NAME - Masquerade
   CtrlId 	: WIDC_LEVEL - 1
   CtrlId 	: WIDC_EXP - 90
   CtrlId 	: WIDC_POINT - 0
@@ -488,7 +488,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndPartyInfo::CWndPartyInfo() 
 :	m_nSelected( -1 )
@@ -500,7 +500,7 @@ CWndPartyInfo::CWndPartyInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndPartyInfo::~CWndPartyInfo() 
 { 
@@ -508,7 +508,7 @@ CWndPartyInfo::~CWndPartyInfo()
 } 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 회복하기
+// Restore device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -524,7 +524,7 @@ HRESULT CWndPartyInfo::RestoreDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 무효화
+// Invalidate device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -538,7 +538,7 @@ HRESULT CWndPartyInfo::InvalidateDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 삭제
+// Delete device objects
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -552,8 +552,8 @@ HRESULT CWndPartyInfo::DeleteDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 윈도우 아이디
+// Initialization
+// param	: parent window, window ID
 // return	: void 
 //---------------------------------------------------------------------------------------------
 BOOL CWndPartyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -563,7 +563,7 @@ BOOL CWndPartyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
+// Initialize update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -594,7 +594,7 @@ void CWndPartyInfo::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 개요 체크
+// Outline check
 // param	: void
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -616,28 +616,28 @@ BOOL CWndPartyInfo::CheckSummary()
 
 
 //---------------------------------------------------------------------------------------------
-// 상태에 따른 색상 얻기
-// param	: 멤버, 멤버 인덱스
+// Get color according to state
+// param	: member, member index
 // return	: void 
 //---------------------------------------------------------------------------------------------
 DWORD CWndPartyInfo::GetFillColorofStatus( CMover* pMember, UINT nMemberIndex )
 {
 	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
-	DWORD					dwFillColor( pColorPartyInfo->m_stStatusBoxFill_Normal.GetColor() );	// 기본
+	DWORD					dwFillColor( pColorPartyInfo->m_stStatusBoxFill_Normal.GetColor() );	// Default
 
 	if( IsValidObj( pMember ) )
 	{
 		if( pMember->GetHitPoint() == 0 ) 
-			dwFillColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// 죽음
+			dwFillColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// Dead
 		else 
 		{
 			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f ) 
-				dwFillColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// HP 낮음
+				dwFillColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// Low HP
 		}
 	}
 	else
 	{
-		dwFillColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// 주위에 없음
+		dwFillColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// Not nearby
 
 		if( g_Party.m_aMember[nMemberIndex].m_bRemove ) 
 			dwFillColor = pColorPartyInfo->m_stStatusBoxFill_Disconnect.GetColor();
@@ -648,8 +648,8 @@ DWORD CWndPartyInfo::GetFillColorofStatus( CMover* pMember, UINT nMemberIndex )
 
 
 //---------------------------------------------------------------------------------------------
-// 상태 박스 그리기
-// param	: 렌더러, 멤버, 멤버 인덱스, 높이 시작위치
+// Draw status box
+// param	: renderer, member, member index, height start position
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT nMemberIndex, UINT nPosY )
@@ -659,7 +659,7 @@ void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT n
 
 	CRect					rtBox( byBoxPosX, nPosY, byBoxPosX + byBoxSideSize, nPosY + byBoxSideSize );
 
-	// 아웃 라인 그리기
+	// Draw outline
 	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
 	p2DRender->RenderFillRect( rtBox, pColorPartyInfo->m_stStatusBoxOutLine.GetColor() );	
 
@@ -668,15 +668,15 @@ void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT n
 	rtBox.right		= rtBox.right	- 1;
 	rtBox.bottom	= rtBox.bottom	- 1;
 
-	// 상태 체크
+	// Check status
 	DWORD dwFillColor = GetFillColorofStatus( pMember, nMemberIndex );
 	p2DRender->RenderFillRect( rtBox, dwFillColor );
 }
 
 
 //---------------------------------------------------------------------------------------------
-// 멤버 정보 그리기
-// param	: 렌더러, 멤버, 높이 시작위치
+// Draw member info
+// param	: renderer, member, height start position
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT nMemberIndex, UINT nPosY )
@@ -698,7 +698,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 
 	static const BYTE			byPlayerNameMaxCount( 8 );
 
-	// 리더 체크
+	// Check leader
 	if( g_Party.IsLeader( g_Party.m_aMember[nMemberIndex].m_uPlayerId ) ) 
 	{
 		strClass = prj.GetText( TID_GAME_LEADER );	
@@ -710,11 +710,11 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 	if( IsValidObj(pMember) )
 	{
 		if( pMember->GetHitPoint() == 0 ) 
-			dwTextColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// 죽음
+			dwTextColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// Dead
 		else 
 		{
 			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f ) 
-				dwTextColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// HP 낮음
+				dwTextColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// Low HP
 		}
 
 		if( MAX_PROFESSIONAL <= pMember->GetJob() &&
@@ -725,19 +725,19 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 		else 
 			strTemp.Format( "%d", pMember->GetLevel() );
 
-		p2DRender->TextOut( nString1st_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );				// 레벨, 계급
+		p2DRender->TextOut( nString1st_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );				// Level, rank
 
 		if( !bSummary )
 		{
 			strTemp.Format( "%s", strClass );
-			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// 단장, 멤버
+			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// Leader, member
 			strTemp.Format( "%s", pMember->GetJobString() );
-			p2DRender->TextOut( nString3rd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// 직업
+			p2DRender->TextOut( nString3rd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// Job
 		}
 		else
 		{
 			strTemp.Format( "%s", pMember->GetJobString() );
-			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// 직업
+			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// Job
 		}
 
 		strName = pMember->GetName();
@@ -747,7 +747,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( g_Party.m_aMember[nMemberIndex].m_uPlayerId );
 		FLERROR_ASSERT_LOG_RETURN_VOID( pPlayerData, _T("[윈도우 파티 정보(극단)] 플레이어 정보를 찾을 수 없습니다 - ID : [ %u]"), g_Party.m_aMember[nMemberIndex].m_uPlayerId );
 
-		dwTextColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// 주위에 없음
+		dwTextColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// Not nearby
 
 		if( g_Party.m_aMember[nMemberIndex].m_bRemove ) 
 			dwTextColor = pColorPartyInfo->m_stStatusBoxFill_Disconnect.GetColor();
@@ -779,7 +779,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 		strName	= pPlayerData->szPlayer;
 	}
 
-	// 긴 이름 처리
+	// Handle long names
 	if( strName.GetLength() > byPlayerNameMaxCount ) 
 	{
 		int	nReduceCount( NULL );
@@ -792,8 +792,8 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 				nReduceCount++;
 		}
 
-		strName = strName.Left( nReduceCount );		// 10바이트째에서 한글이 두동강날거같으면 9바이트에서 짜르기
-		strName+="...";								// ... 추가
+		strName = strName.Left( nReduceCount );		// If a Korean character would be split in two at the 10th byte, cut at the 9th byte
+		strName+="...";								// Add ...
 	}
 
 	strTemp.Format("%s",strName);
@@ -802,8 +802,8 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 
 
 //---------------------------------------------------------------------------------------------
-// 게이지 그리기
-// param	: 렌더러, 멤버, 높이 시작위치
+// Draw gauge
+// param	: renderer, member, height start position
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
@@ -813,11 +813,11 @@ void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 	BOOL					bSummary( CheckSummary() );
 	static const WORD		wGaugeWidth( 95 );
 
-	// HP 게이지
+	// HP gauge
 	if( !bSummary )
 		rtGauge.SetRect( 310, nPosY - 2, 310 + wGaugeWidth, nPosY + 12 );
 	else
-		rtGauge.SetRect( 310, nPosY - 2, 310 + wGaugeWidth, nPosY + 12 );	// 오른쪽으로 30 이동
+		rtGauge.SetRect( 310, nPosY - 2, 310 + wGaugeWidth, nPosY + 12 );	// Move 30 to the right
 
 	rtGaugeBg = rtGauge; 
 
@@ -855,22 +855,22 @@ void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 
 
 //---------------------------------------------------------------------------------------------
-// 파티 정보 그리기 ( 극단 )
-// param	: 렌더러
+// Draw party info ( party )
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::OnDraw( C2DRender* p2DRender ) 
 {
 	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
 
-	// 현재 선택된 놈 표시
+	// Show the currently selected one
 	if( m_nSelected != -1 ) 
 	{
 		CRect rect( 5, 8 + m_nSelected * 15, 410, 22 + m_nSelected * 15 );
 		p2DRender->RenderFillRect( rect, pColorPartyInfo->m_stSelectMember.GetColor() );
 	}
 
-	// 파티원 정보 출력
+	// Output party member info
 	if( g_Party.GetSizeofMember() < m_nSelected + 1 ) 
 		m_nSelected = -1;
 
@@ -883,7 +883,7 @@ void CWndPartyInfo::OnDraw( C2DRender* p2DRender )
 		DrawMemberInfo( p2DRender, pObjMember, i, nStartPosY );	
 		DrawGauge( p2DRender, pObjMember, nStartPosY );
 	
-		nStartPosY += 15; // 다음 줄
+		nStartPosY += 15; // Next line
 	}
 } 
 
@@ -892,29 +892,29 @@ void CWndPartyInfo::OnDraw( C2DRender* p2DRender )
 
 void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point ) 
 { 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Changed target display method
 	CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 	if(((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack || pTaskBar->m_nExecute != 0)
 		return;
 	
-	// 파티창에서 어떤놈 눌렀는지 색출
+	// Find out which one was clicked in the party window
 	CRect rect( 10, 10, 365, 10 + g_Party.GetSizeofMember() * 15 );
 	if( rect.PtInRect( point ) ) 
 		m_nSelected = ( point.y - 10 ) / 15;
 	else 
 		m_nSelected = -1;
 	if( m_nSelected != -1 ) 
-	{ // 선택된놈 있으면
-		// 그놈을 타겟으로
+	{ // If there is a selected one
+		// Set that one as the target
 
-		//sun: 8차 파티창 관련 적용 Neuz
-		((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL; //마우스에 걸려 그려진놈을 지우고 타겟을 잡아야 안겹친다..
+		//sun: 8th: Party window related changes Neuz
+		((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL; //The one drawn under the mouse must be erased before targeting so they do not overlap..
 
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[m_nSelected].m_uPlayerId );
 		if(g_pPlayer!=pObjMember) 
 		{
 			if(IsValidObj(pObjMember)) 
-			{ // 화면에 없는놈은 패스...
+			{ // Skip the ones that are not on screen...
 				g_WorldMng()->SetObjFocus(pObjMember);
 				CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
 				if(pWndWorld)
@@ -922,11 +922,11 @@ void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
 			}
 		}
 		else
-			g_WorldMng()->SetObjFocus( NULL );	//sun: 8차 파티창 관련 적용 Neuz
+			g_WorldMng()->SetObjFocus( NULL );	//sun: 8th: Party window related changes Neuz
 	}
 	else 
 	{
-		// 없으면 타겟 지운다
+		// If none, clear the target
 		g_WorldMng()->SetObjFocus(NULL);
 	}
 } 
@@ -937,7 +937,7 @@ void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
 
 
 /****************************************************
-  WndId : APP_PARTY_SKILL - 극단스킬
+  WndId : APP_PARTY_SKILL - Party skill
 ****************************************************/
 
 CWndPartySkill::CWndPartySkill() 
@@ -974,7 +974,7 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 					{
 						if( (g_Party.GetPoint() - pSkillProp->dwReqPartyPoint) >= 0 )
 						{
-							// 사용가능한 기술
+							// Usable skill
 							p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, m_dwColor );
 							//m_aSlotQueue[nIndex].m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, lpSkill->GetProp()->szIcon/*pItemBase->GetProp()->szIcon*/), 0xffff00ff, FALSE );
 							p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ] );
@@ -982,7 +982,7 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 						}
 						else
 						{
-							// 기술은 익혔으나 포인트가 모자라 사용을 못함
+							// Skill learned but cannot be used because of insufficient points
 							p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, pFontColorWndPartySkill->m_stlessPoint.GetFontColor() );
 							p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ] );
 							
@@ -990,7 +990,7 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 					}
 					else
 					{
-						// 기술을 못익혔음
+						// Skill not learned
 						p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, pFontColorWndPartySkill->m_stNoLearnSkill.GetFontColor() );
 						p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ], 54 );		
 					}
@@ -1067,7 +1067,7 @@ void CWndPartySkill::OnMouseMove(UINT nFlags, CPoint point)
 			m_GlobalShortcut.m_dwType  = 2;//m_nJob;//(DWORD)pItemElem;//->m_dwItemId;
 			m_GlobalShortcut.m_dwIndex = m_nSkillSelect + 1;//m_nSkillSelect;//m_nCurSelect;//(DWORD)pItemElem;//->m_dwItemId;
 			m_GlobalShortcut.m_dwData  = 0;//pItemElem->m_dwObjId;//(DWORD)pItemElem;
-			m_GlobalShortcut.m_dwId     = m_nSkillSelect + 1; // 컬런트 셀렉트가 곧 ID나 마찬가지임.
+			m_GlobalShortcut.m_dwId     = m_nSkillSelect + 1; // The current select is effectively the ID.
 			m_GlobalShortcut.m_pTexture = m_atexSkill[ m_nSkillSelect ];//L;//pItemElem->m_pTexture;
 			FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pSkillProp->szName);
 			//}
@@ -1078,7 +1078,7 @@ void CWndPartySkill::OnMouseMove(UINT nFlags, CPoint point)
 void CWndPartySkill::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -1086,14 +1086,14 @@ void CWndPartySkill::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY_SKILL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

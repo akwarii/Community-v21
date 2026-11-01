@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-#include "housing.h"	//sun: 13, 하우징 시스템
+#include "housing.h"	//sun: 13, Housing system
 
 #include "GuildHouse.h"
 
@@ -13,11 +13,11 @@
 #endif //__WORLDSERVER
 
 //
-//	vPos지점의 지형 높이를 계산.  지형, 배경오브젝트 모두 포함이다.
+//	Calculate the terrain height at the vPos point.  Includes both terrain and background objects.
 //
 FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 {
-	static D3DXVECTOR3 vDir( 0.0f, -2000.0f, 0.0f );	// 아래로 2000
+	static D3DXVECTOR3 vDir( 0.0f, -2000.0f, 0.0f );	// 2000 downward
 	D3DXVECTOR3 vEnd = vPos + vDir;
 	D3DXVECTOR3 vIntersect;
 	FLOAT fDist, fDistMin = 4194304.0f;
@@ -30,13 +30,13 @@ FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		pModel = pObj->m_pModel;
 		if( pModel->IsTouchOBB_Line( vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 		{
-			vIntersect -= vPos;							// vPos로부터의 상대벡터
-			fDist = D3DXVec3LengthSq( &vIntersect );	// 상대적인 거리
-			if( fDist < fDistMin )						// 더 가까운놈이 있을지 모르니 가장 가까운 오브젝트를 개려낸다.
+			vIntersect -= vPos;							// Vector relative to vPos
+			fDist = D3DXVec3LengthSq( &vIntersect );	// Relative distance
+			if( fDist < fDistMin )						// A closer one may exist, so single out the closest object.
 			{
 				fDistMin = fDist;
 				pMinObj = pObj;
@@ -47,10 +47,10 @@ FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 	//END_LINKMAP
 	
 	
-	if( pMinObj )	// 레이에 걸린 가장 가까운 오브젝트가 있는가	
+	if( pMinObj )	// Is there a closest object hit by the ray	
 	{
 		pModel = pMinObj->m_pModel;
-		// 레이와 삼각형으로 세밀 검사
+		// Detailed check with ray and triangles
 	#ifdef __CPU_UTILDOWN_060502
 		D3DXVECTOR3	*pTris[3];
 		((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTris, vPos, vEnd, pMinObj->GetMatrixWorld(), &fDist );
@@ -58,8 +58,8 @@ FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 		{
 			D3DXVECTOR3 v = vPos + fDist * vDir;
 
-#if 0		//gmpbigsun: 아래코드는 올바른 방법이지만 퍼포먼스에 악영향을 줌으로  디자이너의 실수를 커버하기엔 비용이 너무 비쌈
-			//gmpbigsun( 20110729 ) : 가장 가까운 오브젝트를 찾더래도 지면보다 낮다면 지면높이를 리턴해야함.
+#if 0		//gmpbigsun: The code below is the correct method but hurts performance, so the cost is too high to cover designers' mistakes
+			//gmpbigsun( 20110729 ) : Even if the closest object is found, if it is lower than the ground, the ground height must be returned.
 			float fLandHeight = GetLandHeight( vPos.x, vPos.z );
 
 			if( v.y < fLandHeight )
@@ -77,9 +77,9 @@ FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 	return GetLandHeight( vPos.x, vPos.z );
 }
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #ifdef __CLIENT
-// 현재 캐릭터가 있는 위치의 맵에서 해당이름을 가진 오브젝트를 찾는다
+// Find an object with the given name in the map where the current character is located
 CObj *CWorld::GetObjByName(TCHAR* ObjName)
 {
 	CObj* pObj;
@@ -113,10 +113,10 @@ void CWorld::ForceTexture(LPDIRECT3DTEXTURE9 pNewTex)
 
 BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWallObj)
 {
-	// gmpbigsun: 본함수는 하우징 전용 충돌검출 함수임 
+	// gmpbigsun: This function is a collision detection function dedicated to housing
 	CObj	*pObj	= NULL;
 
-	if( TestOBBIntersect( &pWallObj->m_OBB, &pTargetObj->m_OBB ) )  // 벽 과 충돌이 실패라는것은 룸을 벗어났다는 ..
+	if( TestOBBIntersect( &pWallObj->m_OBB, &pTargetObj->m_OBB ) )  // Failing the collision with a wall means leaving the room..
 	{
 		if( TestTriIntersect( pWallObj, pTargetObj ) )
 			return TRUE;
@@ -125,17 +125,17 @@ BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWall
 		return TRUE;		// out of room
 
 
-	// 오브젝트를 폴리곤 단위로 교차검사한다
-	int nRange = OLD_MPU / m_iMPU;					// gmpbigsun:MPU가 4 이하일경우 그 범위수치가 보정되어야 함.
+	// Test object intersection per polygon
+	int nRange = OLD_MPU / m_iMPU;					// gmpbigsun: If MPU is 4 or less, the range values must be corrected.
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, 0 )
 	{
 		if( pObj->GetType() == OT_CTRL )
 		{
-			if( ((CCtrl*)pObj)->GetId( ) != GuildHouse->m_dwSelectedObjID )		//gmpbigsun: 음 재설치의 경우 복사본이 원본과 충돌패스 
+			if( ((CCtrl*)pObj)->GetId( ) != GuildHouse->m_dwSelectedObjID )		//gmpbigsun: Hmm, in the case of reinstallation, the copy bypasses collision with the original
 			{
 				if(pObj != pTargetObj)
 				{
-					// 오브젝트 OBB끼리 검사
+					// Test between object OBBs
 					if(TestOBBIntersect(&pObj->m_OBB, &pTargetObj->m_OBB))
 						return TRUE;
 				}
@@ -148,7 +148,7 @@ BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWall
 // 	{
 // 		if(pWallObj == pObj)
 // 		{
-// 			// pWallObj는 특수하게 벽전체를 감싸고 있는 박스이기때문에 충돌에 실패한다는 것은 룸에서 벗어난 곳이라는 의미
+// 			// pWallObj is a special box wrapping the entire wall, so failing collision means being outside the room
 // 			if(TestOBBIntersect(&pObj->m_OBB, &pTargetObj->m_OBB))
 // 			{
 // 				if(TestTriIntersect(pObj, pTargetObj))
@@ -165,7 +165,7 @@ BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWall
 
 BOOL	CWorld::TestTriIntersect(CObj* pWallObj, CObj* pTargetObj)
 {
-	//gmpbigsun(20101021): SimpleTriIntersect->TriIntersect_BBOX 교체 
+	//gmpbigsun(20101021): Replaced SimpleTriIntersect->TriIntersect_BBOX
 	if( ((CModelObject*)pWallObj->m_pModel)->GetObject3D()->TriIntersect_BBOX(pWallObj->GetMatrixWorld(), pTargetObj, pTargetObj->GetMatrixWorld()))
 		return TRUE;
 
@@ -174,7 +174,7 @@ BOOL	CWorld::TestTriIntersect(CObj* pWallObj, CObj* pTargetObj)
 
 	//if(((CModelObject*)pTargetObj->m_pModel)->GetObject3D()->m_CollObject.m_Type != GMT_ERROR)
 	//{
-	//	// 충돌 오브젝트가 있으면 충돌 오브젝트로
+	//	// If there is a collision object, use the collision object
 	//	pTargetGm = &((CModelObject*)pTargetObj->m_pModel)->GetObject3D()->m_CollObject;
 	//}
 	//else
@@ -192,10 +192,10 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 	float		fReal[3][3];
 	float		ra, rb, t;
 	long		i, k;
-	D3DXVECTOR3 vDist = BoxB->Center - BoxA->Center;	// 두 박스간의 라인
+	D3DXVECTOR3 vDist = BoxB->Center - BoxA->Center;	// Line between the two boxes
 	float		fTrans[3]; 
 
- 	for( i = 0; i < 3; ++i )			//backface가 없는경우 Extent가 음수로 들어간다. Export할때 해결하는게...
+ 	for( i = 0; i < 3; ++i )			//If there is no backface, Extent becomes negative. It would be better to fix it at export time...
  	{
 		if( BoxA->Extent[i] < 0 )
  			BoxA->Extent[i] = -( BoxA->Extent[i] );
@@ -204,14 +204,14 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
  	}
 
 	for( i = 0; i < 3; ++i)	fTrans[i] = D3DXVec3Dot(&vDist, &BoxA->Axis[i]);
-	//회전 매트릭스 계산
+	//Compute the rotation matrix
 	for( i=0 ; i<3 ; i++ )
 		for( k=0 ; k<3 ; k++ )
 		{
 			fReal[i][k] = D3DXVec3Dot(&BoxA->Axis[i], &BoxB->Axis[k]); 
 		}
 	
-	//A박스의 기본 벡터들 계산
+	//Compute the basis vectors of box A
 	for( i=0 ; i<3 ; i++ )
 	{
 		ra = BoxA->Extent[i];
@@ -220,7 +220,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 		if( t > ra + rb )	return FALSE;
 	}
 
-	//B박스의 기본 벡터들 계산
+	//Compute the basis vectors of box B
 	for( k=0 ; k<3 ; k++ )
 	{
 		ra = BoxA->Extent[0]*fabs(fReal[0][k]) + BoxA->Extent[1]*fabs(fReal[1][k]) + BoxA->Extent[2]*fabs(fReal[2][k]);
@@ -229,7 +229,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 		if( t > ra + rb )	return FALSE;
 	}
 
-	//외적 구하기
+	//Compute the cross products
 	ra = BoxA->Extent[1]*fabs(fReal[2][0]) + BoxA->Extent[2]*fabs(fReal[1][0]);
 	rb = BoxB->Extent[1]*fabs(fReal[0][2]) + BoxB->Extent[2]*fabs(fReal[0][1]);
 	t = fabs( fTrans[2]*fReal[1][0] - fTrans[1]*fReal[2][0] );
@@ -292,7 +292,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 
 	if( t > ra + rb )	return FALSE;
 
-	// 일치하는 분리축이 하나도 없다~ 
+	// No matching separating axis at all~
 
 	return TRUE;
 }
@@ -300,7 +300,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 
 
 //
-//	vPos바로 아래쪽의 높이 계산.  바로 아래쪽에 걸리는게 없다면 무조건 땅바닥 높이로 계산.
+//	Calculate the height directly below vPos.  If nothing is hit directly below, always use the ground height.
 //
 FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 {
@@ -317,14 +317,14 @@ FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 	//	if( pObj != NULL )			//@@@@@@@@@@@@@@@@@
 		{
 
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			pMinObj = pObj;		// 찾았으면 바로 튀어나옴 - 속도땜에 이랬다...
+			pMinObj = pObj;		// Return immediately once found - done this way for speed...
 			goto LP1;
 		}
 		}
@@ -334,11 +334,11 @@ FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 	//END_LINKMAP
 
 LP1:
-	if( pMinObj )	// 레이에 걸린 가장 가까운 오브젝트가 있는가	
+	if( pMinObj )	// Is there a closest object hit by the ray	
 	{
 		FLOAT fDist;
 		pModel = pMinObj->m_pModel;
-		// 레이와 삼각형으로 세밀 검사
+		// Detailed check with ray and triangles
 		D3DXVECTOR3	*pTri[3];
 		((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pMinObj->GetMatrixWorld(), &fDist );
 		if( *pTri )
@@ -365,15 +365,15 @@ FLOAT	CWorld::GetItemHeight( const D3DXVECTOR3 & vPos )
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		pModel	= pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+			// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
-					fMaxY = vIntersect.y;	// 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
 			}
 		}
 	}
@@ -386,8 +386,8 @@ FLOAT	CWorld::GetItemHeight( const D3DXVECTOR3 & vPos )
 
 FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/ )
 {
-	//suntodo: 문제발견, 수직벡터와 충돌하는 오브젝트가 복수개더라도 제일 마지막에 걸리는 오브젝트만 검사하고있다.
-	//gmpbigsun( 20110406 ) : 복수개의 오브젝트를 검출한후 가장 가까운 y좌표를 리턴시킨다.
+	//suntodo: Problem found: even when multiple objects collide with the vertical vector, only the last hit object is checked.
+	//gmpbigsun( 20110406 ) : Detect multiple objects, then return the closest y coordinate.
 	
 	static D3DXVECTOR3 vDir( 0.0f, 1.0f, 0.0f );
 	D3DXVECTOR3 vIntersect, vEnd;
@@ -419,10 +419,10 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 //	}
 //	END_LINKMAP
 //LP1:
-//	if( pMinObj )	// 레이에 걸린 가장 가까운 오브젝트가 있는가
+//	if( pMinObj )	// Is there a closest object hit by the ray
 //	{
 //		pModel = pMinObj->m_pModel;
-//		// 레이와 삼각형으로 세밀 검사
+//		// Detailed check with ray and triangles
 //		D3DXVECTOR3	*pTri[3];
 //		((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pMinObj->GetMatrixWorld(), &fDist );
 //		if( *pTri )
@@ -439,7 +439,7 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 레이와 삼각형으로 세밀 검사
+			// Detailed check with ray and triangles
 			D3DXVECTOR3	*pTri[3];
 			((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pObj->GetMatrixWorld(), &fDist );
 			if( *pTri )
@@ -457,7 +457,7 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 }
 
 //
-//	vPos바로 위쪽의 높이 계산
+//	Calculate the height directly above vPos
 //
 FLOAT CWorld::GetOverHeight( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/ )
 {
@@ -478,7 +478,7 @@ FLOAT CWorld::GetOverHeight( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/ )
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			pMinObj = pObj;		// 찾았으면 바로 튀어나옴
+			pMinObj = pObj;		// Return immediately once found
 			goto LP1;
 		}
 	}
@@ -486,10 +486,10 @@ FLOAT CWorld::GetOverHeight( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/ )
 	//END_LINKMAP
 
 LP1:
-	if( pMinObj )	// 레이에 걸린 가장 가까운 오브젝트가 있는가
+	if( pMinObj )	// Is there a closest object hit by the ray
 	{
 		pModel = pMinObj->m_pModel;
-		// 레이와 삼각형으로 세밀 검사
+		// Detailed check with ray and triangles
 		D3DXVECTOR3	*pTri[3];
 		((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pMinObj->GetMatrixWorld(), &fDist );
 		if( *pTri )
@@ -498,12 +498,12 @@ LP1:
 			return vIntersect.y;
 		}
 	}
-	return 65535.0f;	// 걸리는게 없으면 최대치로 설정
+	return 65535.0f;	// If nothing is hit, set to the maximum
 }
 
 //
-//	vPos-vDir의 이동벡터를 받아 배경과의 충돌을 검사하고
-//	그 후처리를 계산하여 pOut으로 넘겨준다.
+//	Takes the movement vector vPos-vDir, checks collision with the background,
+//	computes the post-processing and passes it to pOut.
 //
 #ifdef __LAYER_1015
 BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, int nSlideCnt, int nLayer )
@@ -516,21 +516,21 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	CModel	*pModel = NULL;
 	D3DXVECTOR3	vEnd, vIntersect, vSlide;
 	
-	vEnd = vPos + vDir;		// 레이를 선분으로 바꾼다.
+	vEnd = vPos + vDir;		// Convert the ray to a line segment.
 	Segment3 segment( vPos, vEnd );
 	
 	*pOut = vDir;
 
-	//충돌은 Dynamic obj중 OT_CTRL만 하고있다.
+	//Collision is only done with OT_CTRL among dynamic objects.
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nLayer )
 	{
 		if( pObj->GetType() == OT_CTRL ) 
 		{
-			// 선분과 오브젝트OBB의 검사.
+			// Test of line segment against object OBB.
 			pModel = pObj->m_pModel;
 			if( pModel->TestIntersectionOBB_Line( segment, pObj, FALSE ) == TRUE )
 			{
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 				BOOL IsColl;
 
 				if(GetID() == WI_WORLD_MINIROOM)
@@ -540,19 +540,19 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 				if(IsColl == TRUE)
 				{
-					// 진행방향으로 뭔가 충돌했으면 한번더 돈다. 리커시브로.
-					D3DXVECTOR3 vE = vIntersect + vSlide;		// 미끄러진 끝점.
+					// If something collided in the travel direction, loop once more. Recursively.
+					D3DXVECTOR3 vE = vIntersect + vSlide;		// Slid end point.
 					*pOut = vSlide;
 					if( ++nSlideCnt <= 1 )
 					{
 #ifdef __LAYER_1015
-						int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+						int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// Check once more with the vector from the collision point to the slid point.
 #else	//__LAYER_1015
-						int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+						int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// Check once more with the vector from the collision point to the slid point.
 #endif	// __LAYER_1015
 						if( r )
 						{
-							pOut->x = pOut->y = pOut->z = 0;	// 2번 부딪혔으면 앞으로 나가지 않음.
+							pOut->x = pOut->y = pOut->z = 0;	// If hit twice, do not advance.
 						}
 					}
 					return 1;
@@ -566,41 +566,41 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
  	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 선분과 오브젝트OBB의 검사.
+		// Test of line segment against object OBB.
 		pModel = pObj->m_pModel;
 		
 		//sun!!
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 선분과 삼각형의 교차 검사.  교차한다면 slide vector를 구하고
-			// 교차하지 않는다면 걍 FALSE를 리턴한다.
+			// Test intersection of line segment and triangle.  If it intersects, compute the slide vector, and
+			// if it does not intersect, just return FALSE.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorXZ2( &vSlide, &vIntersect, vPos, vEnd, pObj->GetMatrixWorld() ) == TRUE )
 			{
 				//D3DXVECTOR3 vE = vIntersect + vSlide;
 				*pOut = vSlide;
-			//sun: 11, 충돌 문제 수정
+			//sun: 11, Collision issue fix
 				if( (++nSlideCnt <= 1) && ((D3DXVec3Length(&vDir) < 3.0f)) )
 				{
 #ifdef __LAYER_1015
-					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// Check once more with the vector from the collision point to the slid point.
 #else	// __LAYER_1015
-					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// Check once more with the vector from the collision point to the slid point.
 #endif	// __LAYER_1015
-					if( r )	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					if( r )	// Check once more with the vector from the collision point to the slid point.
 					{
-						pOut->x = pOut->y = pOut->z = 0;	// 2번 부딪혔으면 앞으로 나가지 않음.
+						pOut->x = pOut->y = pOut->z = 0;	// If hit twice, do not advance.
 					}
 				}
 				else if( nSlideCnt <= 1 )
 				{	
 #ifdef __LAYER_1015
-					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// Check once more with the vector from the collision point to the slid point.
 #else	// __LAYER_1015
-					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt );	// Check once more with the vector from the collision point to the slid point.
 #endif	// __LAYER_1015
-					if( r )	// 충돌한 지점에서 미끄러진지점까지의 벡터로 다시한번 검사.
+					if( r )	// Check once more with the vector from the collision point to the slid point.
 					{
-						pOut->x = pOut->y = pOut->z = 0;	// 2번 부딪혔으면 앞으로 나가지 않음.
+						pOut->x = pOut->y = pOut->z = 0;	// If hit twice, do not advance.
 					}
 				}
 
@@ -616,8 +616,8 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 
 //
-//	vPos-vDir의 이동벡터를 받아 배경과의 충돌을 검사하고
-//	그 후처리를 계산하여 pOut으로 넘겨준다.
+//	Takes the movement vector vPos-vDir, checks collision with the background,
+//	computes the post-processing and passes it to pOut.
 //
 BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, int nRecusCnt )
 {
@@ -629,17 +629,17 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 	FLOAT	fDist;
 	D3DXVECTOR3	*pTri[3];
 
-	vEnd = vPos + vDir;		// 레이를 선분으로 바꾼다.
+	vEnd = vPos + vDir;		// Convert the ray to a line segment.
 	Segment3 segment( vPos, vEnd );
 
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 선분과 오브젝트OBB의 검사.
+		// Test of line segment against object OBB.
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 선분과 삼각형의 교차 검사.  pTri에 담겨나온다.
+			// Test intersection of line segment and triangle.  The result is output into pTri.
 			((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pObj->GetMatrixWorld(), &fDist );
 			if( *pTri )
 			{
@@ -649,13 +649,13 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 				D3DXVec3Cross( &vN, &v1, &vN );
 				mTM = pObj->GetMatrixWorld();
 				mTM._41 = mTM._42 = mTM._43 = 0;
-				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// mTM에 스케일이 있다면 노말도 같이 커지기땜에 Normalize를 나중에 해야 한다.
+				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// If mTM has scale, the normal grows too, so Normalize must be done later.
 				D3DXVec3Normalize( &vN, &vN );
 				
 				v1.x = -vDir.x;	v1.y = -vDir.y;	v1.z = -vDir.z;	// -D
 				FLOAT fLenN = D3DXVec3Dot( &v1, &vN );			// -D dot N
-				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  이때 N는 단위벡터 상태여야한다.
-				*pOut = vDir + vN;								// 최종 반사벡터.
+				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  N must be a unit vector at this time.
+				*pOut = vDir + vN;								// Final reflection vector.
 
 				if( nRecusCnt++ < 3 )
 					ProcessCollisionReflection( pOut, vPos, *pOut, nRecusCnt );
@@ -669,11 +669,11 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkAirShip, nDefaultLayer )
 	{
-		// 선분과 오브젝트OBB의 검사.
+		// Test of line segment against object OBB.
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 선분과 삼각형의 교차 검사.  pTri에 담겨나온다.
+			// Test intersection of line segment and triangle.  The result is output into pTri.
 			((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pObj->GetMatrixWorld(), &fDist );
 			if( *pTri )
 			{
@@ -683,13 +683,13 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 				D3DXVec3Cross( &vN, &v1, &vN );
 				mTM = pObj->GetMatrixWorld();
 				mTM._41 = mTM._42 = mTM._43 = 0;
-				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// mTM에 스케일이 있다면 노말도 같이 커지기땜에 Normalize를 나중에 해야 한다.
+				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// If mTM has scale, the normal grows too, so Normalize must be done later.
 				D3DXVec3Normalize( &vN, &vN );
 				
 				v1.x = -vDir.x;	v1.y = -vDir.y;	v1.z = -vDir.z;	// -D
 				FLOAT fLenN = D3DXVec3Dot( &v1, &vN );			// -D dot N
-				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  이때 N는 단위벡터 상태여야한다.
-				*pOut = vDir + vN;								// 최종 반사벡터.
+				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  N must be a unit vector at this time.
+				*pOut = vDir + vN;								// Final reflection vector.
 
 				if( nRecusCnt++ < 3 )
 					ProcessCollisionReflection( pOut, vPos, *pOut, nRecusCnt );
@@ -704,7 +704,7 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 }
 
 
-// 좌표 주위 3x3그리드 영역의 삼각형좌표를 스캔해 vDir과 충돌하는 삼각형을 찾아낸다.
+// Scan the triangle coordinates in the 3x3 grid area around the coordinate to find the triangle colliding with vDir.
 D3DXVECTOR3 *FindTouchLandTri( D3DXVECTOR3 *pTris, int nMaxTri, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, FLOAT *pfDist )
 {
 	int		i;
@@ -720,7 +720,7 @@ D3DXVECTOR3 *FindTouchLandTri( D3DXVECTOR3 *pTris, int nMaxTri, const D3DXVECTOR
 		pv2 = pTris++;
 		
 		bRet = IsTouchRayTri( pv0, pv1, pv2, &vPos, &vDir, &fDist );
-		if( bRet && fDist >= 0.0f )	// 반대방향 면은 검사하지 않음.
+		if( bRet && fDist >= 0.0f )	// Do not check back-facing faces.
 		{
 			*pfDist = fDist;
 			return pv0;
@@ -731,11 +731,11 @@ D3DXVECTOR3 *FindTouchLandTri( D3DXVECTOR3 *pTris, int nMaxTri, const D3DXVECTOR
 }
 
 
-// bSkipTrans:반투명되는 오브젝트는 스킵함.  bWithTerrain:지형까지 포함해서 검사함.
+// bSkipTrans: skip objects that become semi-transparent.  bWithTerrain: include terrain in the check.
 //
-//	라인과 주변오브젝트와의 충돌을 검사해서, 교차점을 계산한다.
-// 주의 : 검색대상 오브젝트는 시야절두체에 들어오는 오브젝트만 대상으로 한다.
-// 카메라 충돌은 이걸로 하면 안된다. 카메라가 vPos라서 절두체에 속하는 오브젝트가 계속 바뀐다.
+//	Checks collision between a line and nearby objects and calculates the intersection point.
+// Note: search targets are only objects entering the view frustum.
+// Do not use this for camera collision. Since the camera is vPos, the objects belonging to the frustum keep changing.
 //
 BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans, BOOL bWithTerrain, BOOL bWithObject )
 {
@@ -766,7 +766,7 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 							FLERROR_LOG( PROGRAM_NAME, _T( "범위를 넘어섬." ) );
 							break;
 						}
-						if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// 반투명이 되는 오브젝트는 검사대상에서 제외함.
+						if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.
 							continue;
 						pNonCullObjs[ nNonCullNum++ ] = pObj;
 					}
@@ -808,9 +808,9 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 	BOOL bRet = FALSE;
 	
-	if( bWithTerrain )		// 지형까지 검사함.
+	if( bWithTerrain )		// Terrain is checked too.
 	{
-		vDir = vEnd - vPos;		// 레이를 얻음.
+		vDir = vEnd - vPos;		// Get the ray.
 		D3DXVec3Normalize( &vDir, &vDir );
 		FLOAT fDist = IntersectRayTerrain2( vPos, vDir );
 		if( fDist )
@@ -826,9 +826,9 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 
 
 //
-// vPos를 중심으로 일정한 반경내의 오브젝트를 대상으로 검색
-// 카메라 충돌은 이걸로 해야한다.
-// CLIENT 전용
+// Search objects within a certain radius around vPos
+// Use this for camera collision.
+// CLIENT only
 
 #ifdef __CLIENT
 BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans, BOOL bWithTerrain, BOOL bWithObject )
@@ -854,12 +854,12 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
 		bAble = TRUE;
-		if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// 반투명이 되는 오브젝트는 검사대상에서 제외함.
+		if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.
 			bAble = FALSE;
 		
 		if( bAble )
 		{
-			// 선분과 오브젝트OBB의 검사.
+			// Test of line segment against object OBB.
 			pModel = pObj->m_pModel;
 			if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 			{
@@ -894,22 +894,22 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 	
 	if(bIsCol) return TRUE;
 
-	// 康: 카메라 충돌에서 사용하는 클라이언트 코드이므로 계층 값을 0으로 설정
+	// Kang: Client code used for camera collision, so set the layer value to 0
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nTempLayer )
 	{
 		if( pObj->GetType() == OT_CTRL ) 
 		{
 			bAble = TRUE;
-			if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// 반투명이 되는 오브젝트는 검사대상에서 제외함.
+			if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.
 				bAble = FALSE;
 			
 			if( bAble )
 			{
-				// 선분과 오브젝트OBB의 검사.
+				// Test of line segment against object OBB.
 				pModel = pObj->m_pModel;
 				if( pModel->TestIntersectionOBB_Line( segment, pObj, FALSE ) == TRUE )
 				{
-					D3DXVECTOR3	*pTri[3];		// 컨트롤 오브젝트는 충돌메시 안씀.
+					D3DXVECTOR3	*pTri[3];		// Control objects do not use collision meshes.
 					((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pObj->GetMatrixWorld(), &fDist, TRUE);
 					if( *pTri )
 					{
@@ -926,9 +926,9 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 	}
 	END_LINKMAP
 	
-	if( bWithTerrain )		// 지형까지 검사함.
+	if( bWithTerrain )		// Terrain is checked too.
 	{
-		vDir = vEnd - vPos;		// 레이를 얻음.
+		vDir = vEnd - vPos;		// Get the ray.
 		D3DXVec3Normalize( &vDir, &vDir );
 		FLOAT fDist = IntersectRayTerrain2( vPos, vDir );
 		if( fDist )
@@ -947,7 +947,7 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 * /*pOut*/, const D3DXVECTOR3 &/*vPo
 }
 #endif	// __CLIENT
 
-// 주어진 레이와 충돌하는 바닥을 체크. - 레이저 공격에 쓰임.
+// Check the floor colliding with the given ray. - Used for laser attacks.
 FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXVECTOR3 &vPickRayDir )
 {
 #ifdef __CLIENT	
@@ -1054,7 +1054,7 @@ FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXV
 BOOL CanSlide( const D3DXVECTOR3& v0, const D3DXVECTOR3& v1, const D3DXVECTOR3& v2,
 				 float fCosine, D3DXVECTOR3* pOut )
 {
-	// 1. 노말 계산 
+	// 1. Compute normal
 	D3DXVECTOR3	u = v1 - v0;		
 	D3DXVECTOR3	v = v2 - v0;
 
@@ -1062,12 +1062,12 @@ BOOL CanSlide( const D3DXVECTOR3& v0, const D3DXVECTOR3& v1, const D3DXVECTOR3& 
 	D3DXVec3Cross( &vN, &u, &v );					
 	D3DXVec3Normalize( &vN, &vN );
 
-	// 2. 일정각 이상 기울어진 면만 슬라이드 벡터 구함 
+	// 2. Compute the slide vector only for faces tilted beyond a certain angle
 	D3DXVECTOR3	vDir( 0.0f, -1.0f, 0.0f );		
 	if( D3DXVec3Dot( &vN, &vDir ) > fCosine )
 	{
-		vDir.y = -0.2f;									// 미끄러지는 속도 
-		CalcSlideVec( pOut, vDir, vN );					// 미끄러짐 벡터 구함
+		vDir.y = -0.2f;									// Sliding speed
+		CalcSlideVec( pOut, vDir, vN );					// Compute slide vector
 		return TRUE;
 	}
 	else
@@ -1075,11 +1075,11 @@ BOOL CanSlide( const D3DXVECTOR3& v0, const D3DXVECTOR3& v1, const D3DXVECTOR3& 
 }
 
 //
-// 중력방향의 충돌검사 및 미끄러짐 처리.
-// 중력방향의 라인과 충돌하는 삼각형을 찾고 그 지점의 좌표를 얻고 Slide계산후의 좌표도 얻음.
+// Gravity-direction collision check and slide handling.
+// Find the triangle colliding with the gravity-direction line, get that point's coordinates, and also the coordinates after Slide calculation.
 FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DXVECTOR3 &vPos )
 {
-	D3DXVECTOR3		vDir( 0.0f, -1.5f, 0.0f );	// 키높이(1.5)
+	D3DXVECTOR3		vDir( 0.0f, -1.5f, 0.0f );	// Character height (1.5)
 	D3DXVECTOR3		vIntersect;
 	float			fMaxY = -65535.0f;			
 	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f );	
@@ -1089,27 +1089,27 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 
 	D3DXVECTOR3 vEnd( vPos + vDir );
 	Segment3 segment( vPos, vEnd );
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 
 	if(GetID() == WI_WORLD_MINIROOM || IsWorldGuildHouse() )
 	{
 		FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nDefaultLayer )
 		{
 
-			// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+			// Test of ray (vPos-vDir) against object OBB.
 			pModel = pObj->m_pModel;
 			if( pObj->GetType() == OT_CTRL ) 
 			{
 				if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 				{
-					// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+					// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 					if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 					{
 						if( vIntersect.y > fMaxY )
 						{
-							fMaxY = vIntersect.y;	// 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
 							*pOut = vOut;
-							*ppObj = pObj;			// 충돌한 오브젝트.
+							*ppObj = pObj;			// Collided object.
 						}
 					}
 				}
@@ -1120,18 +1120,18 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+			// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
 					*pOut = vOut;
-					*ppObj = pObj;			// 충돌한 오브젝트.
+					*ppObj = pObj;			// Collided object.
 				}
 			}
 		}
@@ -1140,28 +1140,28 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkAirShip, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+			// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
 					*pOut = vOut;
-					*ppObj = pObj;			// 충돌한 오브젝트.
+					*ppObj = pObj;			// Collided object.
 				}
 			}
 		}
 	}
 	END_LINKMAP
 
-	// 수직벡터와 지형의 충돌지점 구함.
+	// Find the collision point of the vertical vector and terrain.
 	FLOAT fDist;
 	D3DXVECTOR3 vLandTri[3];
-	GetLandTri( vPos.x, vPos.z, vLandTri );		// 현재 위치의 하이트맵 삼각형 읽음
+	GetLandTri( vPos.x, vPos.z, vLandTri );		// Read the heightmap triangle at the current position
 	BOOL b = IsTouchRayTri( &vLandTri[0], &vLandTri[1], &vLandTri[2], &vPos, &vDir, &fDist );
 	
 #ifdef _DEBUG
@@ -1169,12 +1169,12 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 		FLERROR_LOG( PROGRAM_NAME, _T( "D3DXIntersectTri x:%f z:%f" ), vPos.x, vPos.z );
 #endif
 	vIntersect.x = vPos.x;
-	vIntersect.y = (vPos.y + fDist * vDir.y);		// 수직레이와 지형삼각형의 교차점 - 이것은 높이로도 쓰인다.
+	vIntersect.y = (vPos.y + fDist * vDir.y);		// Intersection of the vertical ray and terrain triangle - this is also used as height.
 	vIntersect.z = vPos.z;
 
-	if( fMaxY > vIntersect.y )  // 지형보다 위에서 교차지점이 있으면?
+	if( fMaxY > vIntersect.y )  // If there is an intersection above the terrain?
 	{		
-		if( pOut->y )			// 지형보다 아래로 미끌어 질 수 없다.
+		if( pOut->y )			// Cannot slide below the terrain.
 		{
 			if( pOut->y < vIntersect.y )
 				pOut->y = vIntersect.y;
@@ -1185,12 +1185,12 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 		*pOut = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 		fMaxY = vIntersect.y;
 	
-		// 지형에서 미끌림 - 112도 이상 기울어져 있을 경우만 미끌어진다. 
+		// Sliding on terrain - slides only when tilted 112 degrees or more.
 		if( CanSlide( vLandTri[0], vLandTri[1], vLandTri[2], -0.37864f, &vDir ) )	 // -0.37864f = cos(112) 
 		{
-			D3DXVECTOR3 vTris[3 * 9 * 2];							// 삼각형 54개
-			int nCount = GetLandTris( vPos.x, vPos.z, vTris ) / 3;	// vPos주위의 9개 그리드삼각형 읽음.
-			// 교차점에서 slide방향쪽의 삼각형이 충돌하는게 있는지...
+			D3DXVECTOR3 vTris[3 * 9 * 2];							// 54 triangles
+			int nCount = GetLandTris( vPos.x, vPos.z, vTris ) / 3;	// Read the 9 grid triangles around vPos.
+			// Check whether any triangle on the slide-direction side of the intersection collides...
 			D3DXVECTOR3* p = FindTouchLandTri( vTris, nCount, vIntersect, vDir, &fDist );	
 			if( p )
 				*pOut = vIntersect + vDir * fDist;
@@ -1205,15 +1205,15 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 #else // !__SLIDE_060502
 
 //
-// 중력방향의 충돌검사 및 미끄러짐 처리.
-// 중력방향의 라인과 충돌하는 삼각형을 찾고 그 지점의 좌표를 얻고 Slide계산후의 좌표도 얻음.
-// pType : 충돌한 오브젝트의 타입. OT_OBJ냐 OT_SHIP이냐.
+// Gravity-direction collision check and slide handling.
+// Find the triangle colliding with the gravity-direction line, get that point's coordinates, and also the coordinates after Slide calculation.
+// pType : type of the collided object. OT_OBJ or OT_SHIP.
 FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D3DXVECTOR3 &vPos )
 {
-	D3DXVECTOR3 vDir( 0.0f, -1.5f, 0.0f );	// 키높이(1.5) +	여유분(0.5)
+	D3DXVECTOR3 vDir( 0.0f, -1.5f, 0.0f );	// Character height (1.5) +	margin (0.5)
 	D3DXVECTOR3 vIntersect, vEnd;
-	float	fMaxY = -65535.0f;	// 충돌한 좌표중 가장 높은 위치를 찾기 위한...
-	D3DXVECTOR3 vOut( 0, 0, 0 );		// *pOut에 최종적으로 넘겨줄 값.
+	float	fMaxY = -65535.0f;	// For finding the highest position among collided coordinates...
+	D3DXVECTOR3 vOut( 0, 0, 0 );		// Final value to pass to *pOut.
 
 	CObj* pObj;
 	CObj* pMinObj = NULL;
@@ -1224,27 +1224,27 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	int		nCount = 0;
 	Segment3 segment( vPos, vEnd );
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 
 	if(GetID() == WI_WORLD_MINIROOM || IsWorldGuildHouse() )
 	{
 		FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nDefaultLayer )
 		{
 
-			// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+			// Test of ray (vPos-vDir) against object OBB.
 			pModel = pObj->m_pModel;
 			if( pObj->GetType() == OT_CTRL ) 
 			{
 				if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 				{
-					// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+					// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 					if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 					{
 						if( vIntersect.y > fMaxY )
 						{
-							fMaxY = vIntersect.y;	// 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
 							*pOut = vOut;
-							*pObjColl = pObj;			// 충돌한 오브젝트.
+							*pObjColl = pObj;			// Collided object.
 						}
 					}
 				}
@@ -1256,19 +1256,19 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		nCount ++;
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+			// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// // 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it damn slow.
 					*pOut = vOut;
-					*pObjColl = pObj;	// 충돌한 오브젝트.
+					*pObjColl = pObj;	// Collided object.
 				}
 			}
 		}
@@ -1278,19 +1278,19 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkAirShip, nDefaultLayer )
 	{
-		// 레이(vPos-vDir)와 오브젝트OBB의 검사.  
+		// Test of ray (vPos-vDir) against object OBB.
 		nCount ++;
 		pModel = pObj->m_pModel;
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
-			// 중력방향 라인과 교차하는 삼각형을 찾고 교차점(높이)을 찾은 후 슬라이딩 벡터를 vOut에 받는다.
+			// Find the triangle intersecting the gravity-direction line, find the intersection (height), then receive the sliding vector in vOut.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// // 충돌한 폴리곤중에 가장 높은 값을 쓰자....이렇게 되서 졸라 느려졌다.
+					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it damn slow.
 					*pOut = vOut;
-					*pObjColl = pObj;	// 충돌한 오브젝트.
+					*pObjColl = pObj;	// Collided object.
 				}
 			}
 		}
@@ -1298,39 +1298,39 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	END_LINKMAP
 
 	D3DXVECTOR3	v1, v2;
-	// 현재 위치의 하이트맵 삼각형 읽음
-	// 수직벡터로 인터섹트 지점 구하고(높이) 슬라이드 계산.
+	// Read the heightmap triangle at the current position
+	// Find the intersect point with the vertical vector (height) and compute the slide.
 	// 
-	D3DXVECTOR3 pTri[3 * 9 * 2];		// 삼각형 54개
+	D3DXVECTOR3 pTri[3 * 9 * 2];		// 54 triangles
 	FLOAT	fDist;
 	FLOAT	vx, vz;
 
-	// 바닥 노말 구함
+	// Find the floor normal
 	vx = vPos.x;	vz = vPos.z;
 	GetLandTri( vx, vz, pTri );
-	v1 = pTri[1] - pTri[0];		// 노말 계산 시작.
+	v1 = pTri[1] - pTri[0];		// Start normal computation.
 	v2 = pTri[2] - pTri[0];
-	D3DXVec3Cross( &v1, &v1, &v2 );		// 바닥의 노말 계산.
-	D3DXVec3Normalize( &v1, &v1 );		// 단위벡터로 변환
+	D3DXVec3Cross( &v1, &v1, &v2 );		// Compute the floor normal.
+	D3DXVec3Normalize( &v1, &v1 );		// Convert to a unit vector
 
-	// 수직벡터와 바닥면의 충돌지점 구함.
+	// Find the collision point of the vertical vector and the floor surface.
 	BOOL b = IsTouchRayTri( &pTri[0], &pTri[1], &pTri[2], &vPos, &vDir, &fDist );
 	vIntersect.x = vx;
 	vIntersect.z = vz;
-	vIntersect.y = (vPos.y + fDist * vDir.y); + 0.01f;		// 수직레이와 바닥삼각형의 교차점 - 이것은 높이로도 쓰인다.
+	vIntersect.y = (vPos.y + fDist * vDir.y); + 0.01f;		// Intersection of the vertical ray and floor triangle - this is also used as height.
 	
 	
-	v2.x = v2.z = 0;	v2.y = -1.0f;	// 이건 반드시 단위벡터여야 한다.
+	v2.x = v2.z = 0;	v2.y = -1.0f;	// This must be a unit vector.
 	// -0.19080f == cos(101)   -0.37864 == cos(112)
 	D3DXVECTOR3 *p = NULL, vTemp9;
 	int nMaxTri = 0;
-	if( D3DXVec3Dot( &v1, &v2 ) > -0.37864f )	// dot > cos(theta) 일정각 이상 기울어진 면만 슬라이드를 적용시킨다. 두벡터다 노말이어야 한다.
+	if( D3DXVec3Dot( &v1, &v2 ) > -0.37864f )	// dot > cos(theta): apply slide only to faces tilted beyond a certain angle. Both vectors must be normals.
 	{
 		v2.y = -0.2f;
-		CalcSlideVec( &vOut, v2, v1 );		// 미끄러짐 벡터 구함
+		CalcSlideVec( &vOut, v2, v1 );		// Compute slide vector
 		vTemp9 = vOut;
-		nMaxTri = GetLandTris( vx, vz, pTri ) / 3;	// vPos주위의 9개 그리드삼각형 읽음.
-		p = FindTouchLandTri( pTri, nMaxTri, vIntersect, vOut, &fDist );	// 교차점에서 slide방향쪽의 삼각형이 충돌하는게 있는지...
+		nMaxTri = GetLandTris( vx, vz, pTri ) / 3;	// Read the 9 grid triangles around vPos.
+		p = FindTouchLandTri( pTri, nMaxTri, vIntersect, vOut, &fDist );	// Check whether any triangle on the slide-direction side of the intersection collides...
 		if( p )
 			vOut = vIntersect + vOut * fDist;
 		else

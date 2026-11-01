@@ -16,14 +16,14 @@ extern	CPlayerMng	g_PlayerMng;
 #include "worldmng.h"
 #include "../WorldServer/User.h"
 extern CWorldMng   g_WorldMng;
-//sun: 12, 군주
+//sun: 12, Lord
 #include "../WorldServer/slord.h"
 #include "../worldserver/LinkMap.h"
 #include "../worldserver/FLMapGrid.h"
 #include "../worldserver/FLEventArenaGlobal.h"
 #endif	// __WORLDSERVER
 
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, Character info integration
 
 MEMPOOLER_IMPLEMENT( CParty, 512 );
 
@@ -39,7 +39,7 @@ CParty::CParty()
 	m_nLevel = 1;
 	m_nExp = m_nPoint = 0;
 	m_nTroupsShareExp = m_nTroupeShareItem = 0;
-	m_dwKind = PARTY_KIND_BASE;							// 단막극단
+	m_dwKind = PARTY_KIND_BASE;							// Normal Party
 	m_nReferens = 0;
 	m_nGetItemPlayerId = 0;
 	for( int i = 0 ; i < MAX_PARTYMODE ; i++ )
@@ -69,7 +69,7 @@ void CParty::InitParty()
 	m_nLevel = 1;
 	m_nExp = m_nPoint = 0;
 	m_nTroupsShareExp = m_nTroupeShareItem = 0;
-	m_dwKind = PARTY_KIND_BASE;							// 단막극단
+	m_dwKind = PARTY_KIND_BASE;							// Normal Party
 	m_nReferens = 0;	
 	for( int i = 0 ; i < MAX_PTMEMBER_SIZE ; i++ )
 	{
@@ -83,10 +83,10 @@ void CParty::InitParty()
 CMover* CParty::GetLeader( void )  const
 { 
 #ifdef __WORLDSERVER
-	CMover *pLeader = (CMover *)g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// 리더의 포인터
+	CMover *pLeader = (CMover *)g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// Leader pointer
 	return pLeader;
 #else
-	CMover *pLeader = (CMover *)prj.GetUserByID( m_aMember[0].m_uPlayerId );	// 리더의 포인터
+	CMover *pLeader = (CMover *)prj.GetUserByID( m_aMember[0].m_uPlayerId );	// Leader pointer
 	return pLeader;
 #endif
 }
@@ -100,7 +100,7 @@ int CParty::FindMember( u_long uPlayerId )
 	return -1;
 }
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 BOOL CParty::NewMember( u_long uPlayerId )
 {
 	if( IsMember( uPlayerId ) == FALSE && m_nSizeofMember < MAX_PTMEMBER_SIZE )
@@ -219,7 +219,7 @@ bool	CParty::SwapPartyMember( int first, int Second )
 	return true;
 }
 
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 DWORD CParty::GetPartyModeTime( int nMode )
 {
 	return m_dwModeTime[nMode];	
@@ -246,7 +246,7 @@ void CParty::GetPoint( int nTotalLevel, int nMemberSize, int nDeadLeavel )
 	{
 		BOOL bExpResult = TRUE;
 		BOOL bSuperLeader = FALSE;
-		BOOL bLeaderSMExpUp = FALSE;	//sun: 12, 극단유료아이템
+		BOOL bLeaderSMExpUp = FALSE;	//sun: 12, Party paid items
 
 		if( m_dwKind == PARTY_KIND_BASE && m_nLevel >= MAX_PARTYLEVEL )
 			bExpResult = FALSE;
@@ -256,7 +256,7 @@ void CParty::GetPoint( int nTotalLevel, int nMemberSize, int nDeadLeavel )
 		{
 			bSuperLeader = TRUE;
 		}
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 		if( pMover && ( pMover->HasBuff( BUFF_ITEM, ITEM_INDEX( 26537, II_SYS_SYS_SCR_PARTYEXPUP01 ) ) || pMover->HasBuff( BUFF_ITEM, ITEM_INDEX( 26538, II_SYS_SYS_SCR_PARTYEXPUP02 ) )
 			 || pMover->HasBuff( BUFF_ITEM, ITEM_INDEX( 20296, II_SYS_SYS_SCR_PARTYEXPUP01_01 ) ) ) )
 		{
@@ -264,7 +264,7 @@ void CParty::GetPoint( int nTotalLevel, int nMemberSize, int nDeadLeavel )
 		}
 
 		if( bExpResult )
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 			g_DPCoreClient.SendAddPartyExp( m_uPartyId, nDeadLeavel, bSuperLeader , bLeaderSMExpUp );
 	}
 }
@@ -287,13 +287,13 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 		{
 			if( int( GetLevel() - pSkillProp->dwReqDisLV ) >= 0 )
 			{
-				// 극단유료아이템
-				FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// 리더의 포인터
+				// Party paid items
+				FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// Leader pointer
 				if( IsValidObj( pLeader ) == FALSE )
 					return;
 
 				//////////////////////////////////////////////////////////////////////////
-				// 파스킬풀 아이템 사용 했다면????? 맞아? -> 파스킬풀이 아니라 극단 스킬 증폭의 두루마리 
+				// If a Parskill-full item was used????? Right? -> It is not Parskill-full but the Party Skill Amplification Scroll
 				int nHasCashSkill = 0;
 				if( pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 26539, II_SYS_SYS_SCR_PARTYSKILLUP01 ) ) 
 					|| pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 26540, II_SYS_SYS_SCR_PARTYSKILLUP02 ) )
@@ -315,9 +315,9 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 				const int nRemovePoint	= GetReqPointByUseSkill( nSkill );
 				const int nFPoint		= GetPoint() - nRemovePoint;
 
-				// 군주의 극단
-				// 군주가 극단장 으로써 극단스킬 사용 시,
-				// 지속시간 4배 증가(소모 포인트는 동일)
+				// Lord's party
+				// When the lord uses a party skill as party leader,
+				// duration increases 4x (point cost is the same)
 				DWORD dwSkillTime	= pSkillProp->dwSkillTime;
 				if( CSLord::Instance()->IsLord( uLeaderid ) )
 				{
@@ -330,24 +330,24 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 					{
 					case SKILL_INDEX( 1, ST_CALL ):
 						{
-							// 단장 중심으로 모여달라는 표시
-							for( int i = 0; i < m_nSizeofMember; i ++ )		// 단장(0)에게는 보낼필요 없다.
+							// Mark asking everyone to gather around the leader
+							for( int i = 0; i < m_nSizeofMember; i ++ )		// No need to send to the leader (0).
 							{
 								FLWSUser* pMember		= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
-								// 단장 어라운드 지역에 있는 사람에게만 보낸다
+								// Send only to those in the leader's around area
 								if( IsValidObj( pMember ) )
 								{
-									// 여기도 if( pLeader->IsNearPC( pMember ) ) 검사해야 할 듯.
-									// 아니면 맵ID도 같이 보내야 할지 않을까?
-									// m_aMember관리방식도 살펴봐야 할듯.
-									pMember->AddPartySkillCall( pLeader->GetPos() );		// 각 멤버들에게 단장이 좌표를 전송함.
+									// It seems the if( pLeader->IsNearPC( pMember ) ) check is needed here too.
+									// Or maybe the map ID should be sent as well?
+									// The m_aMember management approach also needs a look.
+									pMember->AddPartySkillCall( pLeader->GetPos() );		// The leader sends coordinates to each member.
 								}
 							}
 
-							// 응답을 받기 전까지 포인트가 차감되지 않기 때문에
-							// 필요포인트 검증에 오류가 있다.
-							// (예, 현 포인트 1일때 스피어서클->링크어택 연달아 보냈을 경우)
-							// 미리 차감하고 보내는 것이 더 좋지 않을까?
+							// Because points are not deducted until a response is received,
+							// there is an error in verifying the required points.
+							// (e.g. when current points are 1 and Sphere Circle -> Link Attack are sent back to back)
+							// Wouldn't it be better to deduct in advance and then send?
 							g_DPCoreClient.SendRemovePartyPoint( uPartyId, nRemovePoint );
 						}
 						break;
@@ -358,21 +358,21 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 								CMover *pT = prj.GetMover( pLeader->m_idSetTarget );
 								if( pT && !pT->IsPlayer() )
 								{
-									// 단장이 타겟으로 집중공격 표시
+									// Focus-fire mark with the leader's target
 									for( int i = 0; i < m_nSizeofMember; i ++ )
 									{
 										FLWSUser* pMember		= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 										if( IsValidObj( pMember ) )
 										{
-											// 뭘까?
+											// What is this?
 											if( m_dwModeTime[PARTY_GIFTBOX_MODE] || m_dwModeTime[PARTY_FORTUNECIRCLE_MODE] )
 											{
-												pMember->AddPartySkillBlitz( pLeader->m_idSetTarget );		// 각 멤버들에게 단장타겟으로 잡은 무버의 아이디를 보냄.
+												pMember->AddPartySkillBlitz( pLeader->m_idSetTarget );		// Send each member the ID of the mover the leader targeted.
 											}
 											else
 											{
 												if( pLeader->IsNearPC( pMember ) )
-													pMember->AddPartySkillBlitz( pLeader->m_idSetTarget );		// 각 멤버들에게 단장타겟으로 잡은 무버의 아이디를 보냄.
+													pMember->AddPartySkillBlitz( pLeader->m_idSetTarget );		// Send each member the ID of the mover the leader targeted.
 											}
 										}
 									}
@@ -387,13 +387,13 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 							else
 							{
 								pLeader->AddSendErrorParty( ERROR_NOTTARGET, SKILL_INDEX( 2, ST_BLITZ ) );
-								// 타겟을 안잡았다.
+								// No target selected.
 							}
 						}
 						break;
 					case SKILL_INDEX( 3, ST_RETREAT ):
 						{
-							// 후퇴 표시
+							// Retreat mark
 							for( int i = 0; i < m_nSizeofMember; i ++ )
 							{
 								FLWSUser* pMember		= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
@@ -416,7 +416,7 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 						break;
 					case SKILL_INDEX( 4, ST_SPHERECIRCLE ):
 						{
-							// 크리티컬 확률
+							// Critical chance
 							if( pLeader->m_idSetTarget != NULL_ID )
 							{
 								CMover * pT = prj.GetMover( pLeader->m_idSetTarget );
@@ -448,39 +448,39 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 								else
 								{
 									pLeader->AddSendErrorParty( ERROR_NOTTARGET, SKILL_INDEX( 4, ST_SPHERECIRCLE) );
-									// 타겟이 몬스터가 아니다
+									// The target is not a monster
 								}
 							}
 							else
 							{
 								pLeader->AddSendErrorParty( ERROR_NOTTARGET, SKILL_INDEX( 4, ST_SPHERECIRCLE ) );
-								// 타겟을 안잡았다.
+								// No target selected.
 							}
 						}
 						break;
 
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 					case SKILL_INDEX( 5, ST_LINKATTACK ):
 						{
-							// 데미지 증가
+							// Damage increase
 							g_DPCoreClient.SendUserPartySkill( uLeaderid, PARTY_LINKATTACK_MODE, dwSkillTime, nRemovePoint, nHasCashSkill );
 						}
 						break;
 					case SKILL_INDEX( 6, ST_FORTUNECIRCLE ):
 						{
-							// 유니크 아이템 발생확률 증가
+							// Unique item drop chance increase
 							g_DPCoreClient.SendUserPartySkill( uLeaderid, PARTY_FORTUNECIRCLE_MODE, dwSkillTime, nRemovePoint, nHasCashSkill );
 						}
 						break;
 					case SKILL_INDEX( 7, ST_STRETCHING ):
 						{
-							// 쉬는경우 회복속도 높여줌
+							// Raise recovery speed when resting
 							g_DPCoreClient.SendUserPartySkill( uLeaderid, PARTY_STRETCHING_MODE, dwSkillTime, nRemovePoint, nHasCashSkill );
 						}
 						break;
 					case SKILL_INDEX( 8, ST_GIFTBOX ):
 						{
-							// 아이템 양이 두배
+							// Item amount doubled
 							g_DPCoreClient.SendUserPartySkill( uLeaderid, PARTY_GIFTBOX_MODE, dwSkillTime, nRemovePoint, nHasCashSkill );
 						}
 						break;
@@ -491,28 +491,28 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 				}
 				else
 				{
-					FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// 리더의 포인터
+					FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// Leader pointer
 					if( IsValidObj( pLeader ) )
 					{
 						pLeader->AddSendErrorParty( ERROR_NOTPARTYPOINT );
 					}
-					//포인트가 모자라 스킬을사용할수 없습니다.
+					//Not enough points to use the skill.
 				}
 			}
 			else
 			{
-				FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// 리더의 포인터
+				FLWSUser *pLeader = g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// Leader pointer
 				if( IsValidObj( pLeader ) )
 				{
 					pLeader->AddSendErrorParty( ERROR_NOTPARTYSKILL );
 				}
-				//이 스킬은 배우지를 못했습니다.
+				//You have not learned this skill.
 			}
 		}
 	}
 	else
 	{
-		// 리더가 아니거나 순회극단이 아닌경우
+		// If not the leader or not an Advanced Party
 	}
 
 }
@@ -525,7 +525,7 @@ void CParty::DoUsePartySkill( u_long /*uPartyId*/, u_long /*uLeaderid*/, int /*n
 
 //
 //
-// idDstParty가 this파티가 결투를 시작했다는걸 모든 멤버들에게 알림.
+// Notify all members that idDstParty and this party have started a duel.
 #ifdef __WORLDSERVER
 void CParty::DoDuelPartyStart( CParty *pDst )
 {
@@ -533,18 +533,18 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 	OBJID	pDstMember[ MAX_PTMEMBER_SIZE ] = { NULL_ID };
 	//mem_set( pDstMember, 0xff, sizeof(pDstMember) );
 	
-	m_idDuelParty = pDst->m_uPartyId;		// this파티의 상대
+	m_idDuelParty = pDst->m_uPartyId;		// Opponent of this party
 	
 	CMover *pMember, *pMember2;
 
 	LPCSTR pszLeader;
-	if( pDst->m_dwKind == PARTY_KIND_EXTEND )	// 순회극단 극단 이름 보냄
+	if( pDst->m_dwKind == PARTY_KIND_EXTEND )	// Send the Advanced Party's party name
 	{
 		pszLeader = pDst->m_sParty;
 	}
-	else	// 단막극단 일때는 리더이름을 보냄
+	else	// For a Normal Party, send the leader's name
 	{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		pszLeader	= CPlayerDataCenter::GetInstance()->GetPlayerString( pDst->GetPlayerId( 0 ) );
 	}
 	
@@ -554,29 +554,29 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 		return;
 	}
 
-	for( i = 0; i < m_nSizeofMember; i ++ )		// 극단원들 루프.
+	for( i = 0; i < m_nSizeofMember; i ++ )		// Party member loop.
 	{
 		pMember	= (CMover *)g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		if( IsValidObj( pMember ) )
 		{
-			pMember->m_nDuel = 2;		// 2는 파티듀얼중.
+			pMember->m_nDuel = 2;		// 2 means party duel in progress.
 			pMember->m_idDuelParty = m_idDuelParty;
 			pMember->m_nDuelState = 104;
-			// 상대방 파티의 멤버아이디를 다 꺼냄.
+			// Fetch all member IDs of the opposing party.
 			for( j = 0; j < pDst->m_nSizeofMember; j ++ )
 			{
 				pMember2 = (CMover *)g_xWSUserManager->GetUserByPlayerID( pDst->m_aMember[j].m_uPlayerId );
 				if( IsValidObj(pMember2) )
 					pDstMember[j] = pMember2->GetId();
 			}
-			// 상대 파티에 대한 정보를 우리멤버들에게 보냄
-			((FLWSUser *)pMember)->AddDuelPartyStart( pszLeader , pDst->m_nSizeofMember, pDstMember, pDst->m_uPartyId );		// 상대방 멤버의 ID를 다보낸다.
+			// Send info about the opposing party to our members
+			((FLWSUser *)pMember)->AddDuelPartyStart( pszLeader , pDst->m_nSizeofMember, pDstMember, pDst->m_uPartyId );		// Send all IDs of the opposing members.
 		}
 	}
 }	
 
 //
-// 파티원들에게 bWin에 따라 승/패 사실을 알리고 듀얼을 종료시킴.
+// Notify party members of win/loss according to bWin and end the duel.
 //
 void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fSubFameRatio )
 {
@@ -588,13 +588,13 @@ void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fS
 		pMember = g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		if( IsValidObj( pMember ) )
 		{
-			pMember->AddDuelPartyResult( pDuelOther, bWin );		// 각 멤버들에게 승/패 사실을 알림. / 상대파티원 리스트도 보냄.
+			pMember->AddDuelPartyResult( pDuelOther, bWin );		// Notify each member of win/loss. / Also send the opposing party member list.
 			pMember->ClearDuelParty();
 
 			if( bWin )
 			{
-				pMember->m_nFame += nAddFame;	// 이긴측이면 명성 증가
-				pMember->AddDefinedText( TID_GAME_GETFAMEPOINT, "%d", nAddFame );	// xxx 명성 포인트가 증가
+				pMember->m_nFame += nAddFame;	// If on the winning side, increase fame
+				pMember->AddDefinedText( TID_GAME_GETFAMEPOINT, "%d", nAddFame );	// xxx fame points increase
 #ifdef __WORLDSERVER
 				g_dpDBClient.SendLogPkPvp( pMember, NULL, nAddFame, 'E' );
 #endif // __WORLDSERVER
@@ -602,18 +602,18 @@ void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fS
 			else
 			{
 				int nDecVal;
-				fSubFameRatio = fSubFameRatio / 100.0f;	// 비율로 환산.
+				fSubFameRatio = fSubFameRatio / 100.0f;	// Convert to a ratio.
 				nDecVal = (int)(pMember->m_nFame * fSubFameRatio);
 				if( nDecVal == 0 )	nDecVal = 1;
 				pMember->m_nFame -= nDecVal;
 				if( pMember->m_nFame < 0 )	pMember->m_nFame = 0;
-				pMember->AddDefinedText( TID_GAME_DECFAMEPOINT, "%d", nDecVal );	// xxx 명성 포인트가 감소.
+				pMember->AddDefinedText( TID_GAME_DECFAMEPOINT, "%d", nDecVal );	// xxx fame points decrease.
 #ifdef __WORLDSERVER
 				g_dpDBClient.SendLogPkPvp( NULL, pMember, nAddFame, 'E' );
 #endif // __WORLDSERVER
 			}
 			
-			// 바뀐 명성치를 pMember의 주위에 날려줌.
+			// Broadcast the changed fame value around pMember.
 			g_xWSUserManager->AddSetFame( pMember, pMember->m_nFame );
 		}
 	}
@@ -628,7 +628,7 @@ void CParty::DoUsePartyReCall( u_long /*uPartyId*/, u_long uLeaderid, int /*nSki
 		return;
 	
 	FLWSUser* pMember	= NULL;
-	for( int i = 0; i < m_nSizeofMember; ++i )		// 단장(0)에게는 보낼필요 없다.
+	for( int i = 0; i < m_nSizeofMember; ++i )		// No need to send to the leader (0).
 	{
 		pMember		= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		if( IsValidObj( (CObj*)pMember ) )
@@ -646,7 +646,7 @@ void CParty::DoUsePartyReCall( u_long /*uPartyId*/, u_long uLeaderid, int /*nSki
 #endif // worldserver
 
 //
-// 극단 듀얼 해제
+// Release party duel
 // 
 void CParty::DoDuelPartyCancel( CParty* 
 #ifdef __WORLDSERVER
@@ -658,7 +658,7 @@ void CParty::DoDuelPartyCancel( CParty*
 	int		i;
 	
 	CMover *pMember;
-	for( i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 #ifdef __WORLDSERVER
 		pMember	= (CMover *)g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
@@ -671,16 +671,16 @@ void CParty::DoDuelPartyCancel( CParty*
 		{
 #ifdef __WORLDSERVER
 			if( pDuelParty )
-				((FLWSUser *)pMember)->AddDuelPartyCancel( pDuelParty );		// 각 멤버들에게 듀얼이 취소되었다고 알림.
+				((FLWSUser *)pMember)->AddDuelPartyCancel( pDuelParty );		// Notify each member that the duel was cancelled.
 			else
-				((FLWSUser *)pMember)->AddDuelPartyCancel( NULL );		// 각 멤버들에게 듀얼이 취소되었다고 알림.
+				((FLWSUser *)pMember)->AddDuelPartyCancel( NULL );		// Notify each member that the duel was cancelled.
 			if( pMember->m_idDuelParty != m_idDuelParty )
 				FLERROR_LOG( PROGRAM_NAME, _T( "파티멤버 %s의 정보이상. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, m_idDuelParty );
 			pMember->ClearDuelParty();
 #endif // worldserver
 		}
 	}
-	m_idDuelParty = 0;		// 파티 해제
+	m_idDuelParty = 0;		// Disband party
 #endif	// __CORESERVER
 }	
 
@@ -689,7 +689,7 @@ void CParty::ReplaceLodestar( const CRect &rect )
 {
 	// locked
 	FLWSUser* pUser;
-	for( int i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pUser	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 
@@ -717,7 +717,7 @@ void CParty::ReplaceLodestar( const CRect &rect )
 void CParty::Replace( DWORD dwWorldId, D3DXVECTOR3 & vPos, BOOL /*bMasterAround*/ )
 {
 	FLWSUser *pMember;
-	for( int i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 
@@ -742,7 +742,7 @@ void CParty::Replace( DWORD dwWorldId, D3DXVECTOR3 & vPos, BOOL /*bMasterAround*
 void CParty::Replace( DWORD dwWorldId, LPCTSTR sKey )
 {
 	FLWSUser *pMember;
-	for( int i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		
@@ -758,7 +758,7 @@ void CParty::Replace( DWORD dwWorldId, LPCTSTR sKey )
 BOOL CParty::ReplaceChkLv( int Lv )
 {
 	FLWSUser *pMember;
-	for( int i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		
@@ -776,7 +776,7 @@ BOOL CParty::ReplaceChkLv( int Lv )
 BOOL CParty::ReplaceChkLowLv( int Lv )
 {
 	FLWSUser *pMember;
-	for( int i = 0; i < m_nSizeofMember; i ++ )		// 극단원 모두에게 듀얼 해제를 세팅하고 클라에도 알림.
+	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
 		
@@ -1056,9 +1056,9 @@ void CPartyMng::Clear( void )
 #endif	// __WORLDSERVER
 }
 
-// 극단 생성
-// uLeaderPlayerId : 단장, uPartyId : 1번째 단원
-// 극단를 생설할때는 2명으로 생성함( 혼자서는 극단를 생성할수 없음 )
+// Create party
+// uLeaderPlayerId : leader, uPartyId : 1st member
+// A party is created with 2 members (a party cannot be created alone)
 // u_long	CPartyMng::NewParty( u_long uLeaderId, LONG /*nLeaderLevel*/, LONG /*nLeaderJob*/, BYTE /*nLeaderSex*/, LPSTR /*szLeaderName*/, u_long uMemberId, LONG /*nMemberLevel*/, LONG /*nMemberJob*/, BYTE /*nMemberSex*/, LPSTR /*szMembername*/, u_long uPartyId )
 // {
 // //	locked
@@ -1072,13 +1072,13 @@ void CPartyMng::Clear( void )
 // 	}
 // 
 // 	
-// 	if( NULL == GetParty( m_id ) ) // NULL 이면 극단이 없으므로 만들어야 한다
+// \tif( NULL == GetParty( m_id ) ) // If NULL there is no party, so one must be created
 // 	{
 // 		CParty* pParty	= new CParty;
 // 		
 // //		pParty->Lock();
 // 		pParty->SetPartyId( m_id );
-// //sun: 11, 캐릭터 정보 통합
+// //sun: 11, Character info integration
 // 		if( TRUE == pParty->NewMember( uLeaderId ) && TRUE == pParty->NewMember( uMemberId ) )
 // 		{
 // //			m_2Party.SetAt( m_id, pParty );
@@ -1087,7 +1087,7 @@ void CPartyMng::Clear( void )
 // //			pParty->Unlock();
 // 			return m_id;
 // 		}
-// 		else // 극단에 소속되어 있다
+// \t\telse // Belongs to a party
 // 		{
 // //			pParty->Unlock();
 // 			SAFE_DELETE( pParty );
@@ -1110,7 +1110,7 @@ u_long	CPartyMng::NewParty( const u_long uLeaderId, const u_long uMemberId, cons
 
 		return m_id;
 	}
-	else // 극단에 소속되어 있다
+	else // Belongs to a party
 	{
 		SAFE_DELETE( pParty );
 
@@ -1118,9 +1118,9 @@ u_long	CPartyMng::NewParty( const u_long uLeaderId, const u_long uMemberId, cons
 	}
 }
 
-// 극단 해체
-// 해체는 사람이 부족하여 자동으로 해체
-// 단독적으로 해체할수 없음
+// Disband party
+// Disbanded automatically due to lack of members
+// Cannot be disbanded alone
 BOOL CPartyMng::DeleteParty( u_long uPartyId )
 {
 	CParty* pParty = GetParty( uPartyId );
@@ -1147,9 +1147,9 @@ BOOL CPartyMng::DeleteParty( u_long uPartyId )
 		}
 		//////////////////////////////////////////////////////////////////////////
 
-		if( pParty->m_idDuelParty )		// 극단듀얼중일때 극단이 해체되었으면
+		if( pParty->m_idDuelParty )		// If the party was disbanded during a party duel
 		{
-			CParty *pDstParty = GetParty( pParty->m_idDuelParty );		// 상대 파티원들에게도 this파티가 해체되어 듀얼이해제됐다는걸 알림.
+			CParty *pDstParty = GetParty( pParty->m_idDuelParty );		// Also notify the opposing party members that this party was disbanded and the duel released.
 			if( pDstParty )
 			{
 				pDstParty->DoDuelPartyCancel( pParty );
@@ -1162,7 +1162,7 @@ BOOL CPartyMng::DeleteParty( u_long uPartyId )
 	#ifdef __WORLDSERVER
 			g_DPCoreClient.SendSetPartyDuel( pParty->m_uPartyId, pParty->m_idDuelParty, FALSE );
 	#endif // __WORLDSERVER
-			pParty->DoDuelPartyCancel( pDstParty );	// this파티원들에게도 듀얼해제됐다는걸 알림.
+			pParty->DoDuelPartyCancel( pDstParty );	// Also notify this party's members that the duel was released.
 		}
 #ifdef __WORLDSERVER
 		CInstanceDungeonParty::GetInstance()->DestroyAllDungeonByDungeonID( uPartyId );
@@ -1330,7 +1330,7 @@ void CPartyMng::Worker( void )
 				{
 					if( pParty->m_aMember[j].m_uPlayerId != NULL_PLAYER_ID && pParty->m_aMember[j].m_bRemove )
 					{
-						if( timeCurr.GetTime() - pParty->m_aMember[j].m_tTime.GetTime() > 60 * 10 )	// 10분 : 60 * 10 // 지금은 1분
+						if( timeCurr.GetTime() - pParty->m_aMember[j].m_tTime.GetTime() > 60 * 10 )	// 10 minutes : 60 * 10 // currently 1 minute
 						{
 							u_long idMember		= pParty->GetPlayerId( j );
 							if( pParty->DeleteMember( idMember ) )
@@ -1362,12 +1362,12 @@ void CPartyMng::Worker( void )
 				continue;
 			}
 
-			// 파티모드를 체크
+			// Check party mode
 			for( int j = 0 ; j < MAX_PARTYMODE ; j++ )
 			{
 				if( pParty->m_dwModeTime[j] )
 				{
-//sun: 12, 파스킬 아이템 수정
+//sun: 12, Parskill item modification
 // 					if( j == PARTY_PARSKILL_MODE)
 // 						continue;
 
@@ -1442,7 +1442,7 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 		ar << pPlayer->m_uPartyId << pPlayer->uKey;
 		SEND( ar, &g_dpCoreSrvr, DPID_ALLPLAYERS );
 
-//sun: 12, 파스킬 아이템 수정
+//sun: 12, Parskill item modification
 // 		if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
 // 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 
@@ -1458,7 +1458,7 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 					break;
 				}
 			}
-//sun: 12, 파스킬 아이템 수정
+//sun: 12, Parskill item modification
 			for( int k = 0 ; k < MAX_PARTYMODE ; k++ )
 			{
 				if( pParty->m_dwModeTime[k] )
@@ -1489,7 +1489,7 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 
 void CPartyMng::PartyMapInfo( )
 {
-	//const float PARTY_MAP_AROUND = 32.0f * 32.0f;	// m_arrVisibilityRangeNum에 영향을 받는다.
+	//const float PARTY_MAP_AROUND = 32.0f * 32.0f;\t// Affected by m_arrVisibilityRangeNum.
 	const float MOVE_DIST_MIN	 = 0.0f;
 
 	//2. interval check
@@ -1554,7 +1554,7 @@ void CPartyMng::PartyMapInfo( )
 
 //void CPartyMng::PartyMapInfo( )
 //{
-//	const float PARTY_MAP_AROUND = 32.0f * 32.0f;	// m_arrVisibilityRangeNum에 영향을 받는다.
+//\tconst float PARTY_MAP_AROUND = 32.0f * 32.0f;\t// Affected by m_arrVisibilityRangeNum.
 //
 //// 	if( ++m_nSecCount < PARTY_MAP_SEC )
 //// 		return;
@@ -1780,18 +1780,18 @@ DWORD	CPartyMng::CanInviteParty( const CPlayer & kSrcPlayer, const CPlayer & kDe
 
 	if( pSrcPlayerParty != NULL )
 	{
-		if( pSrcPlayerParty->IsLeader( kSrcPlayer.uKey ) == FALSE )		// 극단에 소속되어 있는데 단장이 아닐 경우
+		if( pSrcPlayerParty->IsLeader( kSrcPlayer.uKey ) == FALSE )		// Belongs to a party but is not the leader
 		{
 			return ERROR_NOLEADER;
 		}
 
-		if( pSrcPlayerParty->GetSizeofMember() >= MAX_PTMEMBER_SIZE )	// 극단이 꽉찼을 경우
+		if( pSrcPlayerParty->GetSizeofMember() >= MAX_PTMEMBER_SIZE )	// When the party is full
 		{
 			return ERROR_FULLPARTY;
 		}
 	}
 
-	if( pDestPlayerParty != NULL )		// 상대방이 극단 소속일 경우
+	if( pDestPlayerParty != NULL )		// When the other person belongs to a party
 	{
 		return ERROR_DIFFRENTPARTY;
 	}
@@ -1894,7 +1894,7 @@ DWORD	CPartyMng::CanInviteParty( const u_long uLeaderPlayerID, const u_long uMem
 	}
 
 	CParty* pLeaderParty	= GetParty( pLeader->m_idparty );
-	if( pLeaderParty != NULL )	// 기존 극단에 멤버 추가인 경우..
+	if( pLeaderParty != NULL )	// When adding a member to an existing party..
 	{
 		if( pLeaderParty->IsLeader( uLeaderPlayerID ) == FALSE )
 		{

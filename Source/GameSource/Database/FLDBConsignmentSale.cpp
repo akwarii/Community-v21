@@ -53,7 +53,7 @@ bool		FLDBConsignmentSale::checkCondition( const nsConsignmentSale::FLPacketWDB_
 {
 	using namespace nsConsignmentSale;
 
-	//등급 체크
+	//Check grade
 	size_t i = 0;
 	for( ; i < FLPacketWDB_SearchReq::GRADE_MULTI_CHECK_MAX; ++i ) 
 	{
@@ -67,22 +67,22 @@ bool		FLDBConsignmentSale::checkCondition( const nsConsignmentSale::FLPacketWDB_
 	if( i == FLPacketWDB_SearchReq::GRADE_MULTI_CHECK_MAX )
 		return false;
 
-	//제한 등급 체크
+	//Check restricted grade
 	if( req.m_nLimitLevelMin > kSaleInfo.nLimitLevel || kSaleInfo.nLimitLevel > req.m_nLimitLevelMax )
 		return false;
 
-	//제련 등급 체크
+	//Check refinement grade
 	if( req.m_nAbilityOptionMin > kSaleInfo.nAbilityOption || kSaleInfo.nAbilityOption > req.m_nAbilityOptionMax )
 		return false;
 
-	//아이템 카테고리 체크
+	//Check item category
 	if( req.m_dwItemType1 != TYPE1_NONE && req.m_dwItemType1 != kSaleInfo.dwItemType1 )
 		return false;
 
 	if( req.m_dwItemType2 != TYPE2_NONE && req.m_dwItemType2 != kSaleInfo.dwItemType2 )
 		return false;
 
-	//이름 체크
+	//Check name
 	if( req.m_bSearchBySameName == TRUE && ::strcmp( kSaleInfo.szItemName, req.m_szSearchName ) != 0 )
 		return false;
 
@@ -179,7 +179,7 @@ void FLDBConsignmentSale::_GetRegistedCount_AndSendRegistedCount( const DPID dpi
 {
 	using namespace nsConsignmentSale;
 
-	CMclAutoLock Lock( m_kGlobalCS );		//send 순서를 동기화 해줘야 하므로
+	CMclAutoLock Lock( m_kGlobalCS );		//Because the send order must be synchronized
 	tryGetRegistedCount_AndSendRegistedCount( dpid, uPlayerID );
 }
 
@@ -233,7 +233,7 @@ FLDBConsignmentSale::FLRegistCount FLDBConsignmentSale::_SendGetRegistedCount( c
 void FLDBConsignmentSale::_GetRegistedInfoList( nsConsignmentSale::FLPacketWDB_RegistedInfoListAck & o_ack, const u_long uPlayerID )
 {
 	using namespace nsConsignmentSale;
-	//수집
+	//Collect
 	CMclAutoLock Lock( m_kGlobalCS );
 
 	for( std::map< UINT64, FLSaleInfo >::const_iterator it = m_mapExpiredSaleInfo.begin(); it != m_mapExpiredSaleInfo.end(); ++it )

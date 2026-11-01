@@ -7,11 +7,11 @@
 
 #pragma pack( 1 )
 
-// 시스템 메시지를 넣기위해 사이즈를 아는 더미 해더
-// 내부적으로만 사용하며 외부로 Send 할 경우 추가해서는 안된다.
+// Dummy header of known size for inserting system messages
+// Used internally only; must not be added when sending externally.
 struct	T_DUMMY_HEADER
 {
-	u_long	nSize;	// header 미포함
+	u_long	nSize;	// header not included
 };
 
 #pragma pack()
@@ -32,8 +32,8 @@ FLAdbillProtocol::~FLAdbillProtocol()
 
 bool	FLAdbillProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 {
-	// 더미 해더를 추가하기 위해 받은 데이터를 새로운 버퍼로 복사하고
-	// 기존 버퍼의 데이터를 앞으로 당긴다.
+	// Copy the received data to a new buffer to add the dummy header
+	// Shift the data of the existing buffer forward.
 
 	u_long nRemnant;
 	LPBYTE ptr	= (*pBuffer)->GetReadableBuffer( &nRemnant );
@@ -41,12 +41,12 @@ bool	FLAdbillProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 
 	while( 1 )
 	{
-		// 해더를 완전히 다 받지 못했거나 버퍼에 여유가 없다면
+		// If the header was not fully received or there is no room in the buffer
 		if( nRemnant < sizeof( BUYING_INFO ) )
 		{
 			return true;
 		}
-		else	// 다 받았다.
+		else	// Fully received.
 		{
 			if( pCompleted == NULL || pCompleted->GetWritableBufferSize() < (sizeof( T_DUMMY_HEADER ) + sizeof( BUYING_INFO )) )
 			{
@@ -59,7 +59,7 @@ bool	FLAdbillProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 				pQueue->AddTail( pCompleted );
 			}
 
-			// 더미 해더 복사
+			// Copy dummy header
 			T_DUMMY_HEADER tHeader;
 			tHeader.nSize = sizeof( BUYING_INFO );
 

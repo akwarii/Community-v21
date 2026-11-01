@@ -1,6 +1,6 @@
 #pragma once
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 
 #include "Object3D.h"
 
@@ -9,19 +9,19 @@
 /////////////////////////////////////////////////////////////////////
 struct HOUSINGINFO
 {
-	DWORD		dwItemId;		// 아이템 ID
-	time_t		tKeepTime;		// 기간(지속시간)
-	BOOL		bSetup;			// 설치여부
-	D3DXVECTOR3	vPos;			// 설치위치
-	float		fAngle;			// 설치각도
+	DWORD		dwItemId;		// Item ID
+	time_t		tKeepTime;		// Period (duration)
+	BOOL		bSetup;			// Whether installed
+	D3DXVECTOR3	vPos;			// Install position
+	float		fAngle;			// Install angle
 #ifdef __WORLDSERVER
-	OBJID		objId;			// 설치된 가구의 컨트롤ID(제거시 필요)
+	OBJID		objId;			// Control ID of the installed furniture (needed for removal)
 #endif // __WORLDSERVER
 	HOUSINGINFO() : dwItemId(NULL_ID), tKeepTime(0), vPos(0.0f,0.0f,0.0f), bSetup(FALSE), fAngle(0.0f)
 #ifdef __WORLDSERVER
 	, objId( NULL_ID )
 #endif // __WORLDSERVER
-	{} // 초기화
+	{} // Initialize
 #ifdef __DBSERVER
 	HOUSINGINFO( DWORD dwII ) : dwItemId(dwII), tKeepTime(0), vPos(0.0f,0.0f,0.0f), bSetup(FALSE), fAngle(0.0f)
 	{
@@ -55,8 +55,8 @@ public:
 #ifdef __CLIENT
 	std::vector<DWORD>	m_vecVisitable;
 	static CHousing* GetInstance();
-	void	GetHousingList( std::vector<HOUSINGINFO> & vHousingList );	// 가구 목록 정보를 복사해서 넘김.
-	void	GetVisitAllow( std::vector<DWORD> & vVisitAllow );		// 방문허용자 목록을 넘김
+	void	GetHousingList( std::vector<HOUSINGINFO> & vHousingList );	// Copy the furniture list info and pass it on.
+	void	GetVisitAllow( std::vector<DWORD> & vVisitAllow );		// Pass the list of allowed visitors
 #endif // __CLIENT
 		
 	void Serialize( CAr & ar );
@@ -65,17 +65,17 @@ public:
 	void SetVisitAllow( DWORD dwTargetId, BOOL bAllow );
 
 #ifdef __WORLDSERVER
-	BOOL IsListUpAble( FLWSUser* pUser, DWORD dwItemId );	// 가구 목록 추가가 가능한가?
-	BOOL IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo );		// 가구 설치가 가능한가?
-	BOOL IsAllowVisit( DWORD dwPlayerId );	// 내가 허용한 방문자 인가?
-	BOOL AddFurnitureControl( int nIndex );		// 가구 컨트롤을 생성한다.
-	void RemoveFurnitureControl( int nIndex );	// 가구 컨트롤을 제거한다.
-	void AddAllFurnitureControl();				// 설치된 모든 가구 컨트롤을 생성한다.
-	void SetBuff( DWORD dwItemId, BOOL bSet );	// 가구 설치나 제거시 버프설정..
-	std::vector<DWORD> GetAllPaperingInfo();			// 벽지 및 장판 정보..
+	BOOL IsListUpAble( FLWSUser* pUser, DWORD dwItemId );	// Can a furniture list entry be added?
+	BOOL IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo );		// Can furniture be installed?
+	BOOL IsAllowVisit( DWORD dwPlayerId );	// Is this a visitor I allowed?
+	BOOL AddFurnitureControl( int nIndex );		// Create the furniture control.
+	void RemoveFurnitureControl( int nIndex );	// Remove the furniture control.
+	void AddAllFurnitureControl();				// Create all installed furniture controls.
+	void SetBuff( DWORD dwItemId, BOOL bSet );	// Set buffs when installing or removing furniture..
+	std::vector<DWORD> GetAllPaperingInfo();			// Wallpaper and flooring info..
 	
 	void Setting( BOOL bSetting ) { m_bSetting = bSetting; }
-	BOOL m_bSetting;			// 지금 뭔가 세팅중인가?(TransServer와 타이밍 문제로..)
+	BOOL m_bSetting;			// Is something being set right now? (due to timing issues with TransServer..)
 #endif // __WORLDSERVER
 
 #ifdef __DBSERVER
@@ -87,8 +87,8 @@ private:
 	int		GetIndexFromList( DWORD dwItemId );
 
 	DWORD	m_dwMasterId;
-	std::vector<HOUSINGINFO> m_vecHousingInfo;		// 가구 목록
-	std::vector<DWORD>		m_vecIdVisitAllow;		// 내가 방문 허용한 목록
+	std::vector<HOUSINGINFO> m_vecHousingInfo;		// Furniture list
+	std::vector<DWORD>		m_vecIdVisitAllow;		// List of visitors I allowed
 };
 
 #ifndef __CLIENT	// __WORLDSERVER, __DBSERVER
@@ -106,33 +106,33 @@ public:
 	static CHousingMng* GetInstance();
 #ifdef __WORLDSERVER
 	void ReqLoadHousingInfo( DWORD dwPlayerId );
-	BOOL ReqSetFurnitureList( FLWSUser* pUser, DWORD dwItemId );	// Trans에 가구 목록 추가 요청
-	BOOL ReqSetupFurniture( FLWSUser* pUser, HOUSINGINFO housingInfo );	// Trans에 가구 설치 및 제거 요청
-	BOOL ReqSetAllowVisit( FLWSUser* pUser, DWORD dwPlayerId, BOOL bAllow ); // Trans에 허용 목록 추가 요청
-	void ReqGMFunrnitureListAll( FLWSUser* pUser );	// GM 가구 목록 전체 삭제..
+	BOOL ReqSetFurnitureList( FLWSUser* pUser, DWORD dwItemId );	// Request Trans to add to the furniture list
+	BOOL ReqSetupFurniture( FLWSUser* pUser, HOUSINGINFO housingInfo );	// Request Trans to install and remove furniture
+	BOOL ReqSetAllowVisit( FLWSUser* pUser, DWORD dwPlayerId, BOOL bAllow ); // Request Trans to add to the allow list
+	void ReqGMFunrnitureListAll( FLWSUser* pUser );	// GM: delete the entire furniture list..
 
-	void CreateRoomLayer( DWORD dwPlayerId );	// 접속시 방 레이어를 생성하고 설치된 가구 컨트롤을 생성한다.
-	BOOL DestroyHousing( DWORD dwPlayerId );	// 로그 아웃시 하우징 정보 제거
+	void CreateRoomLayer( DWORD dwPlayerId );	// On connect, create the room layer and create installed furniture controls.
+	BOOL DestroyHousing( DWORD dwPlayerId );	// Remove housing info on logout
 
 private:
-	MAP_VSTABLE	m_mapVisitable;		// 방문 가능 목록
+	MAP_VSTABLE	m_mapVisitable;		// Visit allow list
 public:
-	void SetAddVisitable( DWORD dwPlayerId, DWORD dwTargetId );		// 방문 가능 목록 추가
-	void SetRemoveVisitable( DWORD dwPlayerId, DWORD dwTargetId );	// 방문 가능 목록 제거
-	void OnReqVisitableList( FLWSUser* pUser );	// 클라이언트가 방문 가능 목록을 요청했다.
-	void SetVisitRoom( FLWSUser* pUser, DWORD dwPlayerId ); // 방문...
-	void GoOut( FLWSUser* pUser );		// 방에서 나감.
+	void SetAddVisitable( DWORD dwPlayerId, DWORD dwTargetId );		// Add to visit allow list
+	void SetRemoveVisitable( DWORD dwPlayerId, DWORD dwTargetId );	// Remove from visit allow list
+	void OnReqVisitableList( FLWSUser* pUser );	// The client requested the visit allow list.
+	void SetVisitRoom( FLWSUser* pUser, DWORD dwPlayerId ); // Visit...
+	void GoOut( FLWSUser* pUser );		// Leave the room.
 #endif // __WORLDSERVER
 	
-	CHousing*	CreateHousing( DWORD dwPlayerId );	// 접속시 하우징 정보 생성(Trans는 최초 접속시)
-	CHousing*	GetHousing( DWORD dwPlayerId );	// 해당 ID의 하우징 정보 Get
+	CHousing*	CreateHousing( DWORD dwPlayerId );	// Create housing info on connect (Trans does so on first connect)
+	CHousing*	GetHousing( DWORD dwPlayerId );	// Get the housing info of that ID
 	
-	void		SetFurnitureList( DWORD dwPlayerId, HOUSINGINFO& housingInfo, BOOL bAdd );	// 가구 목록 추가 및 제거
-	void		SetupFurniture( DWORD dwPlayerId, HOUSINGINFO housingInfo );	// 가구 설치 및 제거
-	void		SetVisitAllow( DWORD dwPlayerId, DWORD dwTargetId, BOOL bAllow );	// 허용 목록 추가
+	void		SetFurnitureList( DWORD dwPlayerId, HOUSINGINFO& housingInfo, BOOL bAdd );	// Add and remove furniture list entries
+	void		SetupFurniture( DWORD dwPlayerId, HOUSINGINFO housingInfo );	// Install and remove furniture
+	void		SetVisitAllow( DWORD dwPlayerId, DWORD dwTargetId, BOOL bAllow );	// Add to allow list
 
 #ifdef __DBSERVER
-	void		ProcessRemoveExpiredFurniture();	// 만료시간 검사
+	void		ProcessRemoveExpiredFurniture();	// Check expiry time
 #endif // __DBSERVER
 
 private:
@@ -152,12 +152,12 @@ class CDeployManager
 private:
 	HOUSINGINFO			m_ItemInfo;
 
-	LPDIRECT3DTEXTURE9	m_pOriginWall;				// 벽 기본텍스쳐
-	LPDIRECT3DTEXTURE9	m_pOriginTile;				// 바닥 기본텍스쳐
-	std::vector<LPDIRECT3DTEXTURE9>	m_vecOriginal;		// 타겟오브젝트 텍스쳐셋
+	LPDIRECT3DTEXTURE9	m_pOriginWall;				// Wall default texture
+	LPDIRECT3DTEXTURE9	m_pOriginTile;				// Floor default texture
+	std::vector<LPDIRECT3DTEXTURE9>	m_vecOriginal;		// Target object texture set
 	LPDIRECT3DTEXTURE9	m_pRed;
 	BOOL				m_bIsColl;
-	BOOL				m_bIsMyRoom;				// 가는방이 내방인가?
+	BOOL				m_bIsMyRoom;				// Is the room being visited my room?
 	int					m_nBlendFactor;
 	int					m_nNumTex;
 	
@@ -193,7 +193,7 @@ struct HOUSING_ITEM;
 
 class CGuildDeployManager 
 {
-	// 길드 하우스 가구 편집기 
+	// Guild house furniture editor
 public:
 	CGuildDeployManager( );
 	virtual ~CGuildDeployManager( );
@@ -210,7 +210,7 @@ public:
 	BOOL	CheckCollision();
 	BOOL	ChangeWallTex(TCHAR* pTexName = NULL); 
 	BOOL	ChangeTileTex(TCHAR* pTexName = NULL);
-	BOOL	IsManagementPower( )						{ return m_bIsManagement; }	// 가구 제어 권한이 있는가?
+	BOOL	IsManagementPower( )						{ return m_bIsManagement; }	// Do I have furniture control permission?
 	void	SetManagementPower( BOOL bMng )				{ m_bIsManagement = bMng; }
 	BOOL	IsCollide()									{ return m_bIsColl; }
 
@@ -223,12 +223,12 @@ public:
 protected:
 	HOUSING_ITEM* m_pItem;
 
-	LPDIRECT3DTEXTURE9	m_pOriginWall;				// 벽 기본텍스쳐
-	LPDIRECT3DTEXTURE9	m_pOriginTile;				// 바닥 기본텍스쳐
-	std::vector<LPDIRECT3DTEXTURE9>	m_vecOriginal;		// 타겟오브젝트 텍스쳐셋
+	LPDIRECT3DTEXTURE9	m_pOriginWall;				// Wall default texture
+	LPDIRECT3DTEXTURE9	m_pOriginTile;				// Floor default texture
+	std::vector<LPDIRECT3DTEXTURE9>	m_vecOriginal;		// Target object texture set
 	LPDIRECT3DTEXTURE9	m_pRed;
 	BOOL				m_bIsColl;
-	BOOL				m_bIsManagement;				// 가구설정 권한이 있는가?
+	BOOL				m_bIsManagement;				// Do I have furniture setting permission?
 	int					m_nBlendFactor;
 	int					m_nNumTex;
 

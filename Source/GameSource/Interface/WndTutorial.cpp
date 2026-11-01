@@ -2,9 +2,9 @@
 #include "stdafx.h"
 #include "WndTutorial.h"
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 /****************************************************
-  WndId : APP_TUTORIAL_VIEW - 튜토리얼
+  WndId : APP_TUTORIAL_VIEW - Tutorial
   CtrlId : WIDC_TREE1 - 
   CtrlId : WIDC_TEXT1 - 
   CtrlId : WIDC_TEXT2 - 
@@ -33,27 +33,27 @@ void CWndTutorial::OnDraw( C2DRender* p2DRender )
 void CWndTutorial::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
 
 	LoadTutorial( MakePath( DIR_CLIENT,  _T( "tutorial.inc" ) ) );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	// CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	// CRect rectWindow = GetWindowRect();
 	// CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	// Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TUTORIAL_VIEW, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -113,8 +113,8 @@ BOOL CWndTutorial::LoadTutorial(LPCTSTR lpszFileName)
 	m_mapTutorial.clear();
 
 	// {
-	//	제목(문자열)
-	//	내용(문자열)
+	//	Title (string)
+	//	Content (string)
 	// }
 	while( s.tok != FINISHED )
 	{
@@ -126,7 +126,7 @@ BOOL CWndTutorial::LoadTutorial(LPCTSTR lpszFileName)
 		m_mapTutorial.insert(std::map<int, TUTORIAL_STRING>::value_type(nIndex, temp));
 		s.GetToken();	// }
 
-		// 완료한 레벨까지만 추가한다
+		// Add only up to the completed level
 		if(g_Option.m_nTutorialLv >= nIndex + 1)
 		{
 			CWndListBox* pWndListBox	= (CWndListBox*)GetDlgItem( WIDC_LIST1 );

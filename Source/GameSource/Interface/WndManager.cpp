@@ -1,6 +1,6 @@
 
 //---------------------------------------------------------------------------------------------
-// 헤더
+// Header
 //---------------------------------------------------------------------------------------------
 #pragma region HeaderInclude
 
@@ -25,9 +25,9 @@
 
 #include "../Neuz/DPCertified.h"
 #include "../Neuz/DPLoginClient.h"
-#include "../Neuz/CoupleHelper.h"		// 13차 커플 시스템
+#include "../Neuz/CoupleHelper.h"		// 13th couple system
 
-#include <Tax.h>					// 세금
+#include <Tax.h>					// Tax
 #include <Post.h>
 #include <Party.h>
 #include <YUtil.h>
@@ -60,24 +60,24 @@ static const TCHAR								LOG_POSTION[] = _T( "Postion" );
 
 
 //---------------------------------------------------------------------------------------------
-// 전역 함수
+// Global functions
 //---------------------------------------------------------------------------------------------
 #pragma region GlobalFunction
 
 const char* GetATKSpeedString( float fSpeed )
 {
 	if( fSpeed < 0.035 )
-		return prj.GetText(TID_GAME_VERYSLOW);  // "아주 느림"
+		return prj.GetText(TID_GAME_VERYSLOW);  // ">Very slow"
 	else if( fSpeed < 0.050 )
-		return prj.GetText(TID_GAME_SLOW);		//"느림";
+		return prj.GetText(TID_GAME_SLOW);		//">Slow";
 	else if( fSpeed < 0.070 )
-		return prj.GetText(TID_GAME_NORMALS);	// "보통";
+		return prj.GetText(TID_GAME_NORMALS);	// ">Normal";
 	else if( fSpeed < 0.080 )
-		return prj.GetText(TID_GAME_FAST);		//"빠름";
+		return prj.GetText(TID_GAME_FAST);		//">Fast";
 	else if( fSpeed < 0.17 )
-		return prj.GetText(TID_GAME_VERYFAST);	//"아주 빠름";
+		return prj.GetText(TID_GAME_VERYFAST);	//">Very fast";
 	else
-		return prj.GetText(TID_GAME_FASTEST);	//"아주 빠름";
+		return prj.GetText(TID_GAME_FASTEST);	//">Very fast";
 }
 
 
@@ -96,7 +96,7 @@ void RenderEnchant( C2DRender* p2DRender, CPoint pt )
 	p2DRender->RenderTextureEx( ptBack, ptBack_size, g_pEnchantTexArry[i], 255, 1.0f, 1.0f ) ;
 }
 
-// 레이더 모양을 그린다.
+// Draws the radar shape.
 void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDivisor )
 {
 	pt.y += 1;
@@ -174,12 +174,12 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 메니져 클레스
+// Window manager class
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndMgr::CWndMgr()
 :	m_pWndWorld( NULL )						
@@ -220,7 +220,7 @@ CWndMgr::CWndMgr()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndMgr::~CWndMgr()
 {
@@ -240,11 +240,11 @@ CWndMgr::~CWndMgr()
 
 
 //---------------------------------------------------------------------------------------------
-// 모든 커스텀 자식 윈도우를 등록한다.
+// Registers all custom child windows.
 //---------------------------------------------------------------------------------------------
 void CWndMgr::RegisterAllCustomChild()
 {
-	//gmpbigsun(20110722) : WndManager의 멤버변수는 이렇게 초기화해야 OnDestroyChildWnd 및 Free에서 자동으로 처리됩니다.
+	//gmpbigsun(20110722) : Member variables of WndManager must be initialized this way so that OnDestroyChildWnd and Free handle them automatically.
 	
 	m_vecChildWnds.reserve( 300 ); 
 
@@ -470,120 +470,120 @@ void CWndMgr::RegisterAllCustomChild()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 텍스트 색상 설정
+// Set item text colors
 //---------------------------------------------------------------------------------------------
 void CWndMgr::InitSetItemTextColor( )
 {
 	dwItemColor[FIRST_TC].dwName0				= D3DCOLOR_XRGB(  46, 112, 169 );
-	dwItemColor[FIRST_TC].dwName1				= D3DCOLOR_XRGB(   0,  93,   0 );			// 이름 1단계
-	dwItemColor[FIRST_TC].dwName2				= D3DCOLOR_XRGB( 128,  64,   0 );			// 이름 2단계
-	dwItemColor[FIRST_TC].dwName3				= D3DCOLOR_XRGB( 127,   0, 255 );			// 이름 3단계
-	dwItemColor[FIRST_TC].dwName4				= D3DCOLOR_XRGB(   0,   0, 255 );			// 이름 4단계
-	dwItemColor[FIRST_TC].dwName5				= D3DCOLOR_XRGB(   0,   0, 255 );			// 이름 5단계
-	dwItemColor[FIRST_TC].dwGeneral				= D3DCOLOR_XRGB(   0,   0,   0 );			// 일반
-	dwItemColor[FIRST_TC].dwGeneralOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// 일반 옵션
-	dwItemColor[FIRST_TC].dwPlusOption			= D3DCOLOR_XRGB(   0,   0,   0 );			// 플러스 옵션
-	dwItemColor[FIRST_TC].dwPiercing			= D3DCOLOR_XRGB( 178,   0, 255 );			// 피어싱
-	dwItemColor[FIRST_TC].dwResist				= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 일반
-	dwItemColor[FIRST_TC].dwResistFire			= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 불
-	dwItemColor[FIRST_TC].dwResistWater			= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 물
-	dwItemColor[FIRST_TC].dwResistEarth			= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 땅
-	dwItemColor[FIRST_TC].dwResistElectricity	= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 전기
-	dwItemColor[FIRST_TC].dwResistWind			= D3DCOLOR_XRGB(   0,   0,   0 );			// 속성 바람
-	dwItemColor[FIRST_TC].dwResistSM			= D3DCOLOR_XRGB(   0, 158,   0 );			// 속성 상용화 무기
-	dwItemColor[FIRST_TC].dwResistSM1			= D3DCOLOR_XRGB( 255,   0,   0 );			// 속성 상용화 방어구
-	dwItemColor[FIRST_TC].dwTime				= D3DCOLOR_XRGB(   0,   200,   0 );			// 시간 및 효과
-	dwItemColor[FIRST_TC].dwEffective0			= D3DCOLOR_XRGB(   0,   0,   0 );			// 아이템 효능
-	dwItemColor[FIRST_TC].dwEffective1			= D3DCOLOR_XRGB(   0, 255,   0 );			// 아이템 효능1
-	dwItemColor[FIRST_TC].dwEffective2			= D3DCOLOR_XRGB( 255,   0,   0 );			// 아이템 효능2
-	dwItemColor[FIRST_TC].dwEffective3			= D3DCOLOR_XRGB( 128, 128, 128 );			// 아이템 효능3
-	dwItemColor[FIRST_TC].dwRandomOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// 랜덤 옵션
-	dwItemColor[FIRST_TC].dwEnchantOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// 인첸트 옵션
-	dwItemColor[FIRST_TC].dwSetName				= D3DCOLOR_XRGB(   0,   0,   0 );			// 세트 이름
-	dwItemColor[FIRST_TC].dwSetItem0			= D3DCOLOR_XRGB( 178, 178, 178 );			// 세트 목록(비착용시)
-	dwItemColor[FIRST_TC].dwSetItem1			= D3DCOLOR_XRGB(   0,   0, 204 );			// 세트 목록(착용시)
-	dwItemColor[FIRST_TC].dwSetEffect			= D3DCOLOR_XRGB( 255, 157,   0 );			// 세트 효과
-	dwItemColor[FIRST_TC].dwGold				= D3DCOLOR_XRGB(   0,   0,   0 );			// 가격
-	dwItemColor[FIRST_TC].dwCommand				= D3DCOLOR_XRGB(   0,   0,   0 );			// 설명
-	dwItemColor[FIRST_TC].dwNotUse				= D3DCOLOR_XRGB( 255,  66,   0 );			// 사용못함
-	dwItemColor[FIRST_TC].dwAddedOpt1			= D3DCOLOR_XRGB( 127, 255,   0 );			// 얼터멋 웨폰 추가 옵션 "경험치 상승"
-	dwItemColor[FIRST_TC].dwAddedOpt2			= D3DCOLOR_XRGB(   0, 255, 255 );			// 얼터멋 웨폰 추가 옵션 "데미지 반사"
-	dwItemColor[FIRST_TC].dwAddedOpt3			= D3DCOLOR_XRGB( 140,  23,  23 );			// 얼터멋 웨폰 추가 옵션 "흡혈"
-	dwItemColor[FIRST_TC].dwAddedOpt4			= D3DCOLOR_XRGB( 255, 127,   0 );			// 얼터멋 웨폰 추가 옵션 "사냥 데미지 증가"
-	dwItemColor[FIRST_TC].dwAddedOpt5			= D3DCOLOR_XRGB( 255, 110, 199 );			// 얼터멋 웨폰 추가 옵션 "PvP 데미지 증가"
-	dwItemColor[FIRST_TC].dwAddedOpt6			= D3DCOLOR_XRGB( 205, 127,  50 );			// 얼터멋 웨폰 추가 옵션 "힘 증가"
-	dwItemColor[FIRST_TC].dwAddedOpt7			= D3DCOLOR_XRGB( 255,   0,   0 );			// 얼터멋 웨폰 추가 옵션 "체력 증가"
-	dwItemColor[FIRST_TC].dwAddedOpt8			= D3DCOLOR_XRGB(  50,  50, 255 );			// 얼터멋 웨폰 추가 옵션 "민첩 증가"
-	dwItemColor[FIRST_TC].dwAddedOpt9			= D3DCOLOR_XRGB( 147, 112, 219 );			// 얼터멋 웨폰 추가 옵션 "지능 증가"
+	dwItemColor[FIRST_TC].dwName1				= D3DCOLOR_XRGB(   0,  93,   0 );			// Name stage 1
+	dwItemColor[FIRST_TC].dwName2				= D3DCOLOR_XRGB( 128,  64,   0 );			// Name stage 2
+	dwItemColor[FIRST_TC].dwName3				= D3DCOLOR_XRGB( 127,   0, 255 );			// Name stage 3
+	dwItemColor[FIRST_TC].dwName4				= D3DCOLOR_XRGB(   0,   0, 255 );			// Name stage 4
+	dwItemColor[FIRST_TC].dwName5				= D3DCOLOR_XRGB(   0,   0, 255 );			// Name stage 5
+	dwItemColor[FIRST_TC].dwGeneral				= D3DCOLOR_XRGB(   0,   0,   0 );			// General
+	dwItemColor[FIRST_TC].dwGeneralOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// General option
+	dwItemColor[FIRST_TC].dwPlusOption			= D3DCOLOR_XRGB(   0,   0,   0 );			// Plus option
+	dwItemColor[FIRST_TC].dwPiercing			= D3DCOLOR_XRGB( 178,   0, 255 );			// Piercing
+	dwItemColor[FIRST_TC].dwResist				= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: normal
+	dwItemColor[FIRST_TC].dwResistFire			= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: fire
+	dwItemColor[FIRST_TC].dwResistWater			= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: water
+	dwItemColor[FIRST_TC].dwResistEarth			= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: earth
+	dwItemColor[FIRST_TC].dwResistElectricity	= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: electricity
+	dwItemColor[FIRST_TC].dwResistWind			= D3DCOLOR_XRGB(   0,   0,   0 );			// Attribute: wind
+	dwItemColor[FIRST_TC].dwResistSM			= D3DCOLOR_XRGB(   0, 158,   0 );			// Attribute: commercial weapon
+	dwItemColor[FIRST_TC].dwResistSM1			= D3DCOLOR_XRGB( 255,   0,   0 );			// Attribute: commercial armor
+	dwItemColor[FIRST_TC].dwTime				= D3DCOLOR_XRGB(   0,   200,   0 );			// Time and effects
+	dwItemColor[FIRST_TC].dwEffective0			= D3DCOLOR_XRGB(   0,   0,   0 );			// Item effect
+	dwItemColor[FIRST_TC].dwEffective1			= D3DCOLOR_XRGB(   0, 255,   0 );			// Item effect 1
+	dwItemColor[FIRST_TC].dwEffective2			= D3DCOLOR_XRGB( 255,   0,   0 );			// Item effect 2
+	dwItemColor[FIRST_TC].dwEffective3			= D3DCOLOR_XRGB( 128, 128, 128 );			// Item effect 3
+	dwItemColor[FIRST_TC].dwRandomOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// Random option
+	dwItemColor[FIRST_TC].dwEnchantOption		= D3DCOLOR_XRGB(   0,   0,   0 );			// Enchant option
+	dwItemColor[FIRST_TC].dwSetName				= D3DCOLOR_XRGB(   0,   0,   0 );			// Set name
+	dwItemColor[FIRST_TC].dwSetItem0			= D3DCOLOR_XRGB( 178, 178, 178 );			// Set list (when not worn)
+	dwItemColor[FIRST_TC].dwSetItem1			= D3DCOLOR_XRGB(   0,   0, 204 );			// Set list (when worn)
+	dwItemColor[FIRST_TC].dwSetEffect			= D3DCOLOR_XRGB( 255, 157,   0 );			// Set effect
+	dwItemColor[FIRST_TC].dwGold				= D3DCOLOR_XRGB(   0,   0,   0 );			// Price
+	dwItemColor[FIRST_TC].dwCommand				= D3DCOLOR_XRGB(   0,   0,   0 );			// Description
+	dwItemColor[FIRST_TC].dwNotUse				= D3DCOLOR_XRGB( 255,  66,   0 );			// Unusable
+	dwItemColor[FIRST_TC].dwAddedOpt1			= D3DCOLOR_XRGB( 127, 255,   0 );			// Ultimate weapon additional option "EXP increase"
+	dwItemColor[FIRST_TC].dwAddedOpt2			= D3DCOLOR_XRGB(   0, 255, 255 );			// Ultimate weapon additional option "Damage reflection"
+	dwItemColor[FIRST_TC].dwAddedOpt3			= D3DCOLOR_XRGB( 140,  23,  23 );			// Ultimate weapon additional option "Life steal"
+	dwItemColor[FIRST_TC].dwAddedOpt4			= D3DCOLOR_XRGB( 255, 127,   0 );			// Ultimate weapon additional option "Hunting damage increase"
+	dwItemColor[FIRST_TC].dwAddedOpt5			= D3DCOLOR_XRGB( 255, 110, 199 );			// Ultimate weapon additional option "PvP damage increase"
+	dwItemColor[FIRST_TC].dwAddedOpt6			= D3DCOLOR_XRGB( 205, 127,  50 );			// Ultimate weapon additional option "STR increase"
+	dwItemColor[FIRST_TC].dwAddedOpt7			= D3DCOLOR_XRGB( 255,   0,   0 );			// Ultimate weapon additional option "STA increase"
+	dwItemColor[FIRST_TC].dwAddedOpt8			= D3DCOLOR_XRGB(  50,  50, 255 );			// Ultimate weapon additional option "DEX increase"
+	dwItemColor[FIRST_TC].dwAddedOpt9			= D3DCOLOR_XRGB( 147, 112, 219 );			// Ultimate weapon additional option "INT increase"
 
-//sun: 11, 각성, 축복
-//sun: 12, 무기 피어싱
-	dwItemColor[FIRST_TC].dwAwakening			= D3DCOLOR_XRGB( 0, 0, 255 );				// 아이템 각성
-	dwItemColor[FIRST_TC].dwBlessing			= D3DCOLOR_XRGB( 0, 0, 255 );				// 여신의 축복
+//sun: 11, Awakening, Blessing
+//sun: 12, Weapon piercing
+	dwItemColor[FIRST_TC].dwAwakening			= D3DCOLOR_XRGB( 0, 0, 255 );				// Item awakening
+	dwItemColor[FIRST_TC].dwBlessing			= D3DCOLOR_XRGB( 0, 0, 255 );				// Goddess's blessing
 
-	dwItemColor[FIRST_TC].dwBlessingWarning		= D3DCOLOR_XRGB( 255, 0, 0 );				// 여신의 축복 경고
-	dwItemColor[FIRST_TC].dwBarunaRunePiercing	= D3DCOLOR_XRGB( 0, 0, 255 );				// 바루나 룬 피어싱
+	dwItemColor[FIRST_TC].dwBlessingWarning		= D3DCOLOR_XRGB( 255, 0, 0 );				// Goddess's blessing warning
+	dwItemColor[FIRST_TC].dwBarunaRunePiercing	= D3DCOLOR_XRGB( 0, 0, 255 );				// Varuna rune piercing
 	
 	
 	memcpy( &dwItemColor[SECOND_TC], &dwItemColor[FIRST_TC], sizeof( ToolTipItemTextColor ) );
 	memcpy( &dwItemColor[THIRD_TC], &dwItemColor[FIRST_TC], sizeof( ToolTipItemTextColor ) );
 	dwItemColor[SECOND_TC].dwName0				= D3DCOLOR_XRGB(  12, 144, 231 );
-	dwItemColor[SECOND_TC].dwResistFire			= D3DCOLOR_XRGB( 230,   0,   0 );			// 속성 불
-	dwItemColor[SECOND_TC].dwResistWater		= D3DCOLOR_XRGB(   0,   0, 182 );			// 속성 물
-	dwItemColor[SECOND_TC].dwResistEarth		= D3DCOLOR_XRGB( 185, 118,   0 );			// 속성 땅
-	dwItemColor[SECOND_TC].dwResistElectricity	= D3DCOLOR_XRGB(  21,  55, 152 );			// 속성 전기
-	dwItemColor[SECOND_TC].dwResistWind			= D3DCOLOR_XRGB(   0, 217, 214 );			// 속성 바람
-	dwItemColor[SECOND_TC].dwTime				= D3DCOLOR_XRGB( 146,   0,  38 );			// 시간 및 효과
-	dwItemColor[SECOND_TC].dwPlusOption			= D3DCOLOR_XRGB( 199, 155,   0 );			// 플러스 옵션
-	dwItemColor[SECOND_TC].dwPiercing			= D3DCOLOR_XRGB(  77,  11, 145 );			// 피어싱
-	dwItemColor[SECOND_TC].dwRandomOption		= D3DCOLOR_XRGB( 199, 155,   0 );			// 랜덤 옵션
-	dwItemColor[SECOND_TC].dwSetName			= D3DCOLOR_XRGB(  50, 178,   0 );			// 세트 이름
-	dwItemColor[SECOND_TC].dwSetItem0			= D3DCOLOR_XRGB( 178, 178, 178 );			// 세트 목록(비착용시)
-	dwItemColor[SECOND_TC].dwSetItem1			= D3DCOLOR_XRGB( 114, 186,  85 );			// 세트 목록(착용시)
-	dwItemColor[SECOND_TC].dwSetEffect			= D3DCOLOR_XRGB(  50, 178,   0 );			// 세트 효과
-	dwItemColor[SECOND_TC].dwCommand			= D3DCOLOR_XRGB( 199, 155,   0 );			// 설명
-//sun: 11, 각성, 축복
-//sun: 12, 무기 피어싱
-	dwItemColor[SECOND_TC].dwAwakening			= D3DCOLOR_XRGB( 0, 0, 255 );				// 아이템 각성
-	dwItemColor[SECOND_TC].dwBlessing			= D3DCOLOR_XRGB( 0, 0, 255 );				// 여신의 축복
+	dwItemColor[SECOND_TC].dwResistFire			= D3DCOLOR_XRGB( 230,   0,   0 );			// Attribute: fire
+	dwItemColor[SECOND_TC].dwResistWater		= D3DCOLOR_XRGB(   0,   0, 182 );			// Attribute: water
+	dwItemColor[SECOND_TC].dwResistEarth		= D3DCOLOR_XRGB( 185, 118,   0 );			// Attribute: earth
+	dwItemColor[SECOND_TC].dwResistElectricity	= D3DCOLOR_XRGB(  21,  55, 152 );			// Attribute: electricity
+	dwItemColor[SECOND_TC].dwResistWind			= D3DCOLOR_XRGB(   0, 217, 214 );			// Attribute: wind
+	dwItemColor[SECOND_TC].dwTime				= D3DCOLOR_XRGB( 146,   0,  38 );			// Time and effects
+	dwItemColor[SECOND_TC].dwPlusOption			= D3DCOLOR_XRGB( 199, 155,   0 );			// Plus option
+	dwItemColor[SECOND_TC].dwPiercing			= D3DCOLOR_XRGB(  77,  11, 145 );			// Piercing
+	dwItemColor[SECOND_TC].dwRandomOption		= D3DCOLOR_XRGB( 199, 155,   0 );			// Random option
+	dwItemColor[SECOND_TC].dwSetName			= D3DCOLOR_XRGB(  50, 178,   0 );			// Set name
+	dwItemColor[SECOND_TC].dwSetItem0			= D3DCOLOR_XRGB( 178, 178, 178 );			// Set list (when not worn)
+	dwItemColor[SECOND_TC].dwSetItem1			= D3DCOLOR_XRGB( 114, 186,  85 );			// Set list (when worn)
+	dwItemColor[SECOND_TC].dwSetEffect			= D3DCOLOR_XRGB(  50, 178,   0 );			// Set effect
+	dwItemColor[SECOND_TC].dwCommand			= D3DCOLOR_XRGB( 199, 155,   0 );			// Description
+//sun: 11, Awakening, Blessing
+//sun: 12, Weapon piercing
+	dwItemColor[SECOND_TC].dwAwakening			= D3DCOLOR_XRGB( 0, 0, 255 );				// Item awakening
+	dwItemColor[SECOND_TC].dwBlessing			= D3DCOLOR_XRGB( 0, 0, 255 );				// Goddess's blessing
 
-	dwItemColor[SECOND_TC].dwBlessingWarning	= D3DCOLOR_XRGB( 255, 0, 0 );				// 여신의 축복 경고
+	dwItemColor[SECOND_TC].dwBlessingWarning	= D3DCOLOR_XRGB( 255, 0, 0 );				// Goddess's blessing warning
 
 
   	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		dwItemColor[FIRST_TC].dwName0				= D3DCOLOR_XRGB( 120, 217, 255 );		// 노멀
-		dwItemColor[FIRST_TC].dwName1				= D3DCOLOR_XRGB( 172, 220, 101 );		// 유니크
-		dwItemColor[FIRST_TC].dwName3				= D3DCOLOR_XRGB( 255,  70, 170 );		// 얼터멋
-		dwItemColor[FIRST_TC].dwName4				= D3DCOLOR_XRGB( 255,  64,  39 );		// 바루나
-		dwItemColor[FIRST_TC].dwName5				= D3DCOLOR_XRGB( 255,  64,  39 );		// 바루나 방어구
-		dwItemColor[FIRST_TC].dwAwakening			= D3DCOLOR_XRGB( 97,  97,  255 );		// 아이템 각성
-		dwItemColor[FIRST_TC].dwBlessing			= D3DCOLOR_XRGB( 97,  97,  255 );		// 여신의 축복
-		dwItemColor[FIRST_TC].dwGeneral				= D3DCOLOR_XRGB( 255, 255, 255 );		// 일반
-		dwItemColor[FIRST_TC].dwGeneralOption		= D3DCOLOR_XRGB( 255, 234, 161 );		// 일반 옵션
-		dwItemColor[FIRST_TC].dwPlusOption			= D3DCOLOR_XRGB( 255, 255, 255 );		// 플러스 옵션
-		dwItemColor[FIRST_TC].dwPiercing			= D3DCOLOR_XRGB( 211, 134, 255 );		// 피어싱
-		dwItemColor[FIRST_TC].dwSetItem1			= D3DCOLOR_XRGB(   1, 171,  25 );		// 세트 목록(착용시)
-		dwItemColor[FIRST_TC].dwResist				= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 일반
-		dwItemColor[FIRST_TC].dwResistFire			= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 불
-		dwItemColor[FIRST_TC].dwResistWater			= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 물
-		dwItemColor[FIRST_TC].dwResistEarth			= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 땅
-		dwItemColor[FIRST_TC].dwResistElectricity	= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 전기
-		dwItemColor[FIRST_TC].dwResistWind			= D3DCOLOR_XRGB( 255, 255, 255 );		// 속성 바람
-		dwItemColor[FIRST_TC].dwEffective0			= D3DCOLOR_XRGB( 255, 255, 255 );		// 아이템 효능
-		dwItemColor[FIRST_TC].dwRandomOption		= D3DCOLOR_XRGB( 255, 255, 255 );		// 랜덤 옵션
-		dwItemColor[FIRST_TC].dwEnchantOption		= D3DCOLOR_XRGB( 255, 255, 255 );		// 인첸트 옵션
-		dwItemColor[FIRST_TC].dwSetName				= D3DCOLOR_XRGB( 255, 255, 255 );		// 세트 이름
-		dwItemColor[FIRST_TC].dwGold				= D3DCOLOR_XRGB( 255, 255, 255 );		// 가격
-		dwItemColor[FIRST_TC].dwCommand				= D3DCOLOR_XRGB( 255, 255, 255 );		// 설명
-		dwItemColor[FIRST_TC].dwNotUse				= D3DCOLOR_XRGB( 255,  0,    0 );		// 사용못함
-		dwItemColor[FIRST_TC].dwBarunaRunePiercing	= D3DCOLOR_XRGB( 255, 64,	 0 );		// 바루나 룬 피어싱
+		dwItemColor[FIRST_TC].dwName0				= D3DCOLOR_XRGB( 120, 217, 255 );		// Normal
+		dwItemColor[FIRST_TC].dwName1				= D3DCOLOR_XRGB( 172, 220, 101 );		// Unique
+		dwItemColor[FIRST_TC].dwName3				= D3DCOLOR_XRGB( 255,  70, 170 );		// Ultimate
+		dwItemColor[FIRST_TC].dwName4				= D3DCOLOR_XRGB( 255,  64,  39 );		// Varuna
+		dwItemColor[FIRST_TC].dwName5				= D3DCOLOR_XRGB( 255,  64,  39 );		// Varuna armor
+		dwItemColor[FIRST_TC].dwAwakening			= D3DCOLOR_XRGB( 97,  97,  255 );		// Item awakening
+		dwItemColor[FIRST_TC].dwBlessing			= D3DCOLOR_XRGB( 97,  97,  255 );		// Goddess's blessing
+		dwItemColor[FIRST_TC].dwGeneral				= D3DCOLOR_XRGB( 255, 255, 255 );		// General
+		dwItemColor[FIRST_TC].dwGeneralOption		= D3DCOLOR_XRGB( 255, 234, 161 );		// General option
+		dwItemColor[FIRST_TC].dwPlusOption			= D3DCOLOR_XRGB( 255, 255, 255 );		// Plus option
+		dwItemColor[FIRST_TC].dwPiercing			= D3DCOLOR_XRGB( 211, 134, 255 );		// Piercing
+		dwItemColor[FIRST_TC].dwSetItem1			= D3DCOLOR_XRGB(   1, 171,  25 );		// Set list (when worn)
+		dwItemColor[FIRST_TC].dwResist				= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: normal
+		dwItemColor[FIRST_TC].dwResistFire			= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: fire
+		dwItemColor[FIRST_TC].dwResistWater			= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: water
+		dwItemColor[FIRST_TC].dwResistEarth			= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: earth
+		dwItemColor[FIRST_TC].dwResistElectricity	= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: electricity
+		dwItemColor[FIRST_TC].dwResistWind			= D3DCOLOR_XRGB( 255, 255, 255 );		// Attribute: wind
+		dwItemColor[FIRST_TC].dwEffective0			= D3DCOLOR_XRGB( 255, 255, 255 );		// Item effect
+		dwItemColor[FIRST_TC].dwRandomOption		= D3DCOLOR_XRGB( 255, 255, 255 );		// Random option
+		dwItemColor[FIRST_TC].dwEnchantOption		= D3DCOLOR_XRGB( 255, 255, 255 );		// Enchant option
+		dwItemColor[FIRST_TC].dwSetName				= D3DCOLOR_XRGB( 255, 255, 255 );		// Set name
+		dwItemColor[FIRST_TC].dwGold				= D3DCOLOR_XRGB( 255, 255, 255 );		// Price
+		dwItemColor[FIRST_TC].dwCommand				= D3DCOLOR_XRGB( 255, 255, 255 );		// Description
+		dwItemColor[FIRST_TC].dwNotUse				= D3DCOLOR_XRGB( 255,  0,    0 );		// Unusable
+		dwItemColor[FIRST_TC].dwBarunaRunePiercing	= D3DCOLOR_XRGB( 255, 64,	 0 );		// Varuna rune piercing
 	}
 }
 
 
 //---------------------------------------------------------------------------------------------
-// 해제
+// Release
 //---------------------------------------------------------------------------------------------
 void CWndMgr::Free()
 {
@@ -634,11 +634,11 @@ void CWndMgr::Free()
 	CWndTooltip* pWndTooltip = CWndTooltip::_GetThis();
 
 	if( pWndTooltip )
-		pWndTooltip->SetVisible( FALSE );		//접속종료 -> Login단계일경우 감춤
+		pWndTooltip->SetVisible( FALSE );		//Exit game -> hide if at the Login stage
 #endif
 
 	DeleteAllCustomChild();
-	m_pWndWorld = NULL;			//Appet 에서 삭제되므로 delete해서는 안된다.
+	m_pWndWorld = NULL;			//It is deleted from Appet, so it must not be deleted here.
 }
 
 
@@ -652,18 +652,18 @@ void CWndMgr::DestroyApplet()
 	while( pos )
 	{
 		m_mapWndApplet.GetNextAssoc( pos, dwIdApplet, (void*&)pWndBase );
-		// 윈도가 종료될 때 WndRect정보를 저장하지 않게 해야한다.
-		// 여기서 파괴되는 것은 오픈되어 있는 것으로 간주해야되는데,
-		// 내부에서 파괴되면 크로즈로 판단하기 때문에 재실행시 윈도가 열리지 않게 된다.
+		// The window must not save its WndRect info when it is destroyed.
+		// What is destroyed here must be considered open,
+		// because destruction from inside is judged as a close, so the window would not open on restart.
 		//pWndBase->SetPutRegInfo( FALSE );
-		// 이제 여기서 임의로 오픈되어 있다고 저장하자.
+		// So let's arbitrarily save here that it is open.
 		//PutRegInfo( dwIdApplet, pWndBase->GetWindowRect( TRUE), TRUE );
 		if( pWndBase->IsPutRegInfo() )
 			PutRegInfo( (CWndNeuz*)pWndBase, TRUE );//dwIdApplet, pWndBase->GetWindowRect( TRUE), TRUE );
-		// 이제 다 끝났다. 파괴하자.
+		// Now everything is done. Let's destroy it.
 		SAFE_DELETE( pWndBase );
 	}
-	// 파괴할 때 인터페이스 정보가 저장된다. 따라서 파괴 이후 save하기.
+	// Interface info is saved on destruction. So save after destroying.
 	if( m_bTitle == FALSE )
 		SaveRegInfo( "regInfo.dat" );
 	m_mapWndApplet.RemoveAll();
@@ -753,7 +753,7 @@ void CWndMgr::OnDestroyChildWnd( CWndBase* pWndChild )
 		if( m_mapWndApplet.Lookup( pWndChild->GetWndId(), (void*&) pWndBase ) == TRUE )
 		{
 			m_mapWndApplet.RemoveKey( pWndChild->GetWndId() );
-			// 애플렛으로 등록된 윈도만 파괴할 때 윈도의 정보를 저장한다. 
+			// Only windows registered as applets save their info on destruction.
 			if( pWndBase->IsPutRegInfo() )
 				PutRegInfo( pWndBase, FALSE );
 			SAFE_DELETE( pWndBase );
@@ -839,7 +839,7 @@ void CWndMgr::ChangeQuestItemInfo(FLItemBase * pItemBase)
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물 윈도우 생성
+// Create Madrigal's gift window
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -851,7 +851,7 @@ void CWndMgr::OpenMadrigalGift()
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트 빠른 정보 윈도우 생성
+// Create quest quick info window
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -869,7 +869,7 @@ void CWndMgr::OpenQuestQuickInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트 아이템 정보 윈도우 생성
+// Create quest item info window
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -881,8 +881,8 @@ void CWndMgr::OpenQuestItemInfo(CWndBase* pWndParent, FLItemBase *pItemBase)
 }
 
 //---------------------------------------------------------------------------------------------
-// 타이틀 열기
-// param	: 처음인가?
+// Open title
+// param	: is it the first time?
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMgr::OpenTitle( BOOL bFirstTime )
@@ -890,7 +890,7 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 	if( m_bTitle == TRUE )
 		return;
 
-	// 처음 실행하는게 아니라면 게임 중 로그아웃한 것이다. 그렇다면 현재 열려 있는 필드를 삭제한다.
+	// If this is not the first run, the player logged out during the game. In that case delete the currently open field.
 	if( bFirstTime == FALSE )
 	{
 		g_Option.Save( "neuz.ini" );
@@ -928,7 +928,7 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 		prj.m_setBlockedUserID.clear();
 	}
 
-	// 데스크탑 사이즈 세팅 
+	// Desktop size setting
 	g_WndMng.SetWndRect( CRect( 0, 0, CLIENT_WIDTH, CLIENT_HEIGHT ) );
 	m_bTitle = TRUE;
 
@@ -940,7 +940,7 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 
 
 //---------------------------------------------------------------------------------------------
-// 필드 열기
+// Open field
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -985,7 +985,7 @@ void CWndMgr::OpenField()
 	OpenMadrigalGift();
 	OpenTaskBar();
 
-	// 공지가 enable이라면?
+	// If the notice is enabled?
 	if( g_Option.m_bNotice )
 	{
 		switch(_GetContentState(CT_INFO_NOTICE))
@@ -999,7 +999,7 @@ void CWndMgr::OpenField()
 		}
 	}
 	else
-	// 공지가 열지 않음으로 되어있어도 날짜가 갱신되었다면 강제 오픈
+	// Even if the notice is set to not open, force it open if the date was updated
 	{
 		CFileStatus fileStatus;
 		
@@ -1253,13 +1253,13 @@ CWndBase* CWndMgr::CreateApplet( DWORD dwIdApplet )
 	AppletFunc* pAppletFunc = NULL;
 	if( m_mapAppletFunc.Lookup( dwIdApplet, (void*&)pAppletFunc ) == FALSE )
 	{
-		// Applet이 존재하지 않을 경우 생성 
+		// Create if the Applet does not exist
 		pAppletFunc = GetAppletFunc( dwIdApplet );
 	}
 	if( pAppletFunc )
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)GetWndBase( APP_WORLD );
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 		CWndGuideSystem* pWndGuide = NULL;
 		pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 		if(pWndGuide && pWndGuide->IsVisible()) 
@@ -1335,7 +1335,7 @@ void CWndMgr::ObjectExecutor( DWORD dwShortcut, DWORD dwId, DWORD dwType )
 }
 void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 {
-	pShortcut->m_nExtraFrame = 60;		//..프레임동안 효과;;
+	pShortcut->m_nExtraFrame = 60;		//..effect lasting for frames;;
 
 	if( pShortcut->m_dwShortcut == SHORTCUT_APPLET )
 	{
@@ -1345,17 +1345,17 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 
 #ifdef __SKILL_UI16
 		if( pShortcut->m_dwId == APP_SKILL4 )
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession system related Clienet
 		if( pShortcut->m_dwId == APP_SKILL3 )
 #endif //__SKILL_UI16
 		{
 			CWndBase* pWndBase = (CWndBase*)g_WndMng.GetWndBase( APP_QUEITMWARNING );	
 			if( pWndBase )
-				return;			// 스킬 확인창이면 스킬창을 닫을수가 없음.
+				return;			// If it is a skill confirmation window, the skill window cannot be closed.
 
 #ifdef __SKILL_UI16
 			CWndSkill_16* pWndBase1 = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession system related Clienet
 			CWndSkillTreeEx* pWndBase1 = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 			if( pWndBase1 && pWndBase1->GetCurrSkillPoint() != g_pPlayer->m_nSkillPoint )
@@ -1378,7 +1378,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		else
 		if( pShortcut->m_dwId == APP_LOGOUT)
 		{
-			// 공격중이면 로그아웃 불가
+			// Cannot log out while attacking
 			if( g_pPlayer->IsAttackMode() )
 			{
 				g_WndMng.PutString( prj.GetText(TID_PK_COMBAT_END),NULL,0xffff0000);//, CHATSTY_SYSTEM_CHAT );
@@ -1393,29 +1393,29 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 					OpenCustomBox( NULL, new CWndLogOut );
 			}
 		}
-		//sun: 8차 파티창 관련 적용 Neuz
+		//sun: 8th party window related changes Neuz
 		else if(pShortcut->m_dwId == APP_PARTY)
 		{
 			CWndBase* pWndParty = (CWndBase*)g_WndMng.GetApplet( APP_PARTY );
 			CWndBase* pWndPartyQuick = (CWndBase*)g_WndMng.GetApplet( APP_PARTY_QUICK );
 			if(pWndParty == NULL && pWndPartyQuick == NULL)
 			{
-				CreateApplet( APP_PARTY ); //Party창이 모두 없을 경우 APP_PARTY창 생성.
-				if(g_Party.GetSizeofMember() >= 2) //PartyQuick창은 Party Member가 있을 경우만 생성.
+				CreateApplet( APP_PARTY ); //Create the APP_PARTY window if no Party windows exist.
+				if(g_Party.GetSizeofMember() >= 2) //Create the PartyQuick window only if there are Party Members.
 				{
 					CreateApplet( APP_PARTY_QUICK );
 				}
 			}
 			else if(pWndParty != NULL && pWndPartyQuick != NULL) 
 			{
-				if(pWndParty && pWndPartyQuick)//Party창이 모두 있을 경우 PARTY창 전부 파괴.
+				if(pWndParty && pWndPartyQuick)//If all Party windows exist, destroy all PARTY windows.
 				{
 					pWndParty->Destroy();
 					pWndPartyQuick->Destroy();
 					SetFocus();
 				}
 			}
-			else //Party창이 하나라도 켜져있다면 켜진 창만 파괴.
+			else //If any one Party window is on, destroy only the windows that are on.
 			{
 				if(pWndParty != NULL)
 				{
@@ -1450,7 +1450,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			CWndBase* pWndBase = (CWndBase*)g_WndMng.GetApplet( pShortcut->m_dwId );
 			if( pWndBase )
 			{
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 				if(pShortcut->m_dwId == APP_INFOPANG && !pWndBase->IsVisible())
 				{
 					pWndBase->OnInitialUpdate();
@@ -1464,7 +1464,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 					SetFocus();
 				}
 			}
-			else if( pShortcut->m_dwId == APP_VENDOR_REVISION )		//sun: 8차 엔젤 소환 Neuz, World, Trans
+			else if( pShortcut->m_dwId == APP_VENDOR_REVISION )		//sun: 8th Angel summon Neuz, World, Trans
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
@@ -1513,13 +1513,13 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			BOOL bAble = TRUE;
 			if( pItemBase )
 			{
-				if( pItemBase->GetProp()->dwItemKind1 == IK1_RIDE )	// 사용한 아이템이 탈것인가.
-					if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// Ground상태인가?
-						if( g_pPlayer->m_pActMover->m_bGround == 0 )		// 땅에 발을 안붙이고 있다면 못탄다.
-							bAble = FALSE;	// 아이템사용 실패.
+				if( pItemBase->GetProp()->dwItemKind1 == IK1_RIDE )	// Is the used item a mount.
+					if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// Is it in the Ground state?
+						if( g_pPlayer->m_pActMover->m_bGround == 0 )		// Cannot mount unless the feet are on the ground.
+							bAble = FALSE;	// Item use failed.
 			}
 
-			if( bAble )	// 성공판정 났을때만 보냄.
+			if( bAble )	// Sent only when success is determined.
 			{
 				FLItemElem* pItemElem = ( FLItemElem* )pItemBase;
 		
@@ -1569,14 +1569,14 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 							}
 							else
 							{
-								// 탈착 명령일 경우, nPart는 실제 장착되어 있는 부분과 일치해야 하므로 프로퍼티에서 꺼내지 않는다.
+								// For a detach command, nPart must match the actually equipped part, so it is not taken from the properties.
 								int nPart = pItemBase->GetProp()->dwParts;
 								BOOL bEquiped	= g_pPlayer->m_Inventory.IsEquip( pItemBase->m_dwObjId );
 								if( bEquiped )
 									nPart	= pItemBase->m_dwObjIndex;
 
-								//gmpbigsun: 퀵슬롯에서 실행된 경우 비스관련 캐쉬인경우 재확인창으로.. 09_1222
-								if( !CheckConfirm( pItemBase ) )		//gmpbigsun: 패킷보내기전 확인등의 처리담당
+								//gmpbigsun: When executed from the quick slot, for Vis-related cash items, go to the reconfirmation window.. 09_1222
+								if( !CheckConfirm( pItemBase ) )		//gmpbigsun: Handles checks etc. before sending the packet
 									g_DPlay.SendDoUseItem( MAKELONG( 0, pItemBase->m_dwObjId ), dwObjId, nPart );
 							}
 						}					
@@ -1602,9 +1602,9 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 						{
 							if( (g_Party.GetPoint() - pSkillProp->dwReqPartyPoint) >= 0 )
 							{
-								// 스킬사용
+								// Use skill
 								SkillProp* pSkillProp = prj.GetPartySkill( pShortcut->m_dwId );
-//sun: 12, 극단유료아이템
+//sun: 12, Party paid items
 								DWORD	dwSkillTimeTmp = 0;
 								CWndWorld *pWndWorld = (CWndWorld *)g_WndMng.m_pWndWorld;
 								for( BuffItr i = pWndWorld->m_buffs.m_listBuffs.begin(); i != pWndWorld->m_buffs.m_listBuffs.end(); ++i )
@@ -1650,23 +1650,23 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 							}
 							else g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0049) ) );
 						}
-						else // 렙이 모자라 스킬을 사용할수 없음
+						else // Cannot use the skill because the level is too low
 							g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0019) ) );
 					}
-					else // 단장이 아니다
+					else // Not the party leader
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0047) ) );
 				}
 			}
 		}
 		else
-		{	// 숏컷이 스킬일 경우
+		{	// If the shortcut is a skill
 			UseSkillShortCut( pShortcut->m_dwType, pShortcut->m_dwId );
 		}
 	}
-//sun: 12, 군주
+//sun: 12, Lord
 	else if( pShortcut->m_dwShortcut == SHORTCUT_LORDSKILL )
 	{
-		// 군주스킬을 실행한다
+		// Execute the lord skill
 		CCtrl* pCtrl = (CCtrl*)g_WorldMng.Get()->GetObjFocus();
 		DWORD dwObjId = NULL_ID;
 		CCLord* pLord									= CCLord::Instance();
@@ -1706,7 +1706,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 	{
 		{
 			CWndBase* pWndBase	= GetWndVendorBase();
-			if( pWndBase ) // 상점창이 열린 상태에서는 모션 실행 금지
+			if( pWndBase ) // Motion execution is prohibited while the shop window is open
 				return;
 		}
 		MotionProp* pMotionProp = prj.GetMotionProp( pShortcut->m_dwId );
@@ -1733,10 +1733,10 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			}
 		}
 		else
-		// 앉기/서기 전환
+		// Toggle sit / stand
 		if( pShortcut->m_dwId == MOT_BASE_SIT )
 		{
-			if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) {	// 앉아있는 상태일때
+			if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) {	// When sitting
 				if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
 					FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
 					FALSE == g_pPlayer->m_pActMover->IsActDamage() &&
@@ -1760,7 +1760,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		else
 		if( pShortcut->m_dwId == MOT_BASE_COLLECT )
 		{
-//			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// 현재 잡힌 타겟.
+//			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// >Currently selected target.
 //			g_pPlayer->CMD_SetCollect( pFocus );
 		}
 		else
@@ -1771,7 +1771,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		else
 		if( pShortcut->m_dwId == MOT_BASE_CHEER )
 		{
-			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// 현재 잡힌 타겟.
+			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// Currently selected target.
 
 			if( pFocus && pFocus->GetType() == OT_MOVER && ((CMover*)pFocus)->IsPlayer() )
 			{
@@ -1783,18 +1783,18 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 				g_WndMng.PutString( prj.GetText( TID_CHEER_NO2 ), NULL, prj.GetTextColor( TID_CHEER_NO2 ) );
 			}
 		}
-//sun: 8,     // 8차 타겟클릭자동공격 이모티콘
+//sun: 8,     // 8th target-click auto attack emoticon
 		else
 		if( pShortcut->m_dwId == MOT_BASE_AUTOATTACK )
 		{
-			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// 현재 잡힌 타겟.
+			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// Currently selected target.
 
 			if(g_pPlayer->IsAttackAble(pFocus) != NULL)
 			{
-				if( pFocus && pFocus->GetType() == OT_MOVER )//&& ((CMover*)pFocus)->IsNPC() )플레이어에게도 쓸수있음 pk용
+				if( pFocus && pFocus->GetType() == OT_MOVER )//&& ((CMover*)pFocus)->IsNPC() ) can also be used on players, for PK
 				{
 					PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
-					if( pItemProp && pItemProp->dwItemKind3 == IK3_WAND ) //Wand일 경우 AutoAttack을 하지 않음.
+					if( pItemProp && pItemProp->dwItemKind3 == IK3_WAND ) //Do not AutoAttack when using a Wand.
 					{
 						CCtrl* pFocusObj = (CCtrl*)pFocus;
 						g_pPlayer->CMD_SetMagicAttack( pFocusObj->GetId(), 0 );
@@ -1809,14 +1809,14 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			}
 		}
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 		else if( pShortcut->m_dwId == MOT_BASE_COUPLE )
 		{
-			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// 현재 잡힌 타겟.
+			CObj *pFocus = g_pPlayer->GetWorld()->GetObjFocus();	// Currently selected target.
 
 			if( pFocus && pFocus->GetType() == OT_MOVER && ((CMover*)pFocus)->IsPlayer() )
 			{
-				// 프러포즈 보낼 메세지 창 출력
+				// Show the message window for sending a proposal
 				if(g_WndMng.m_pWndCoupleMessage)
 					SAFE_DELETE(g_WndMng.m_pWndCoupleMessage);
 
@@ -1836,7 +1836,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		}
 		else
 		{
-			// 기타 이모션.
+			// Other emotions.
 			MotionProp *pProp = prj.GetMotionProp( pShortcut->m_dwId );
 			if( pProp )
 			{
@@ -1900,13 +1900,13 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			if( pObj->GetType() == OT_MOVER )
 			{
 				CMover* pMover = (CMover*) pObj;
-				// 자신이라면 상태창  
+				// >If it is oneself, status window  
 				if( pMover == g_Neuz.m_pPlayer )
 				{
 					CreateApplet( APP_EQUIPMENT );
 				}
 				elseaaaaaaaaaaaaaaa
-				// NPC라면 대화 혹은 전투 
+				// >If NPC, dialog or combat 
 				if( pMover->IsNPC() )
 				{
 					g_World.SetObjFocus( pMover );
@@ -1922,7 +1922,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 
 				}
 				else
-				// 플레이어라면 쪽지 전송 
+				// >If player, send a message 
 				{
 
 				}
@@ -2032,7 +2032,7 @@ BOOL CWndMgr::OnEraseBkgnd( C2DRender* p2DRender )
 
 		//if( pWndWorld->m_nWinSize != WSIZE_MAX )
 		m_pApp->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 255, 0, 0 ), 1.0f, 0 ) ;
-		// 월드가 화면을 완전히 가리고 있을 때 
+		// When the world completely covers the screen
 		if( m_pWndActiveDesktop )
 			m_pWndActiveDesktop->SetVisible( FALSE );
 	}
@@ -2046,9 +2046,9 @@ BOOL CWndMgr::OnEraseBkgnd( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// ESC를 눌러도 닫히지 않을 UI 목록을 이곳에 등록한다. ( 파괴하지 않을 UI 인가? )
-// param	: 윈도우 아이디
-// return	: 예 / 아니요
+// Register here the UIs that must not be closed by pressing ESC. ( Is it a UI that should not be destroyed? )
+// param	: window ID
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndMgr::IsDontDestroy( DWORD dwWndId )
 {
@@ -2082,14 +2082,14 @@ bool CWndMgr::IsDontDestroy( DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 처리
+// Processing
 // param	: void 
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndMgr::Process()
 {
 	static DWORD dwTargetTime = g_tmCurrent + 5000;
-	if( m_bWaitRequestMail && dwTargetTime < g_tmCurrent )		//메일이 있다고 받고, 메일정보를 받지 못한채 5초가 흐름.
+	if( m_bWaitRequestMail && dwTargetTime < g_tmCurrent )		//Received that there is mail, but 5 seconds passed without receiving the mail info.
 	{
 		g_DPlay.SendQueryMailBox();
 		dwTargetTime = g_tmCurrent + 5000;
@@ -2113,7 +2113,7 @@ BOOL CWndMgr::Process()
 	{
 		if( g_bKeyTable[ pShortcutKey_System->KeyEscape ] && m_pLogOutWaitting == NULL )
 		{
-			// 부활 매뉴 
+			// Resurrection menu
 			g_bKeyTable[ pShortcutKey_System->KeyEscape ] = 0;
 
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
@@ -2130,8 +2130,8 @@ BOOL CWndMgr::Process()
 			{
 				if( m_pWndRevival == NULL )
 				{
-					//gmpbigsun(20110725) : 흠 부활창을 언제나 띄워선 안되는 상황이 발생했다. 
-					//상황판단 함수가 추가됐따.
+					//gmpbigsun(20110725) : Hmm, a situation arose where the resurrection window must not always be shown.
+					//A situation-judgment function was added.
 					if( TRUE == IsMakingRevivalWnd( ) )
 					{
 						m_pWndRevival = new CWndRevival;
@@ -2147,7 +2147,7 @@ BOOL CWndMgr::Process()
 
 				CObj* pObj( pWorld->GetObjFocus() );
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 				CWndWorld* pWndWorld( g_WndMng.m_pWndWorld );
 
 				if(pWndWorld && pWndWorld->m_pNextTargetObj)
@@ -2162,39 +2162,39 @@ BOOL CWndMgr::Process()
 				else if( pObj )
 				{
 					{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 						DWORD	dwTmpTick = GetTickCount();
 						int	nTmpSkillID = g_pPlayer->m_pActMover->GetCastingSKillID();
 						if( g_pPlayer->m_pActMover->GetCastingEndTick() > dwTmpTick && ( nTmpSkillID == SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) || nTmpSkillID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) ) )
 						{
 							g_pPlayer->m_pActMover->SetCastingEndTick(0);
-							g_pPlayer->m_pActMover->ClearState();				// 상태 클리어하고 다시 맞춤.
+							g_pPlayer->m_pActMover->ClearState();				// Clear the state and set it again.
 						}
 
 						pWorld->SetObjFocus( NULL );
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 						if(pWndWorld)
 							pWndWorld->m_pRenderTargetObj = NULL;
 
 						pWorld->m_idObjFocusOld = NULL_ID;
 						g_pPlayer->ClearDest();
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 						if(pWndWorld)
 							pWndWorld->m_bAutoAttack = FALSE;
 
-						if( g_pPlayer->m_dwFlag & MVRF_TRACKING )	// 이미 실행중이면 해제.
+						if( g_pPlayer->m_dwFlag & MVRF_TRACKING )	// If already running, release it.
 						{
-							g_pPlayer->m_dwFlag &= (~MVRF_TRACKING);		// 추적모드해제.
+							g_pPlayer->m_dwFlag &= (~MVRF_TRACKING);		// Release tracking mode.
 							g_pPlayer->m_idTracking = NULL_ID;
 						}
 					}
 				}
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notification
 				else if(pWndWorld->m_bSetQuestNPCDest)
 					pWndWorld->m_bSetQuestNPCDest = FALSE;
 				else
 				{
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster spawn Neuz, World
 					if( g_Neuz.m_pCreateMonItem )
 					{
 						g_Neuz.m_pCreateMonItem = NULL;
@@ -2227,7 +2227,7 @@ BOOL CWndMgr::Process()
 					}
 				}
 			}
-//sun: 12, 비밀의 방
+//sun: 12, Secret room
 			if(m_wndRemove.GetSize() > 0)
 			{
 				CWndBase* pWndBase = (CWndBase*)m_wndRemove.GetAt(0);
@@ -2245,7 +2245,7 @@ BOOL CWndMgr::Process()
 
 		if( m_bConnect && m_timerMessenger.IsTimeOut() )
 			m_timerMessenger.Set( MIN( 5 ) );
-//sun: 12, 비밀의 방
+//sun: 12, Secret room
 		if( g_pPlayer && CSecretRoomMng::GetInstance()->m_nState >= SRCONT_WAR )
 		{
 			if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( g_pPlayer ) )
@@ -2277,7 +2277,7 @@ BOOL CWndMgr::Process()
 		}
 	}
 
-	if( m_pLogOutWaitting ) // 종료진행중이면 테스크바 슬롯체인지 불가능
+	if( m_pLogOutWaitting ) // While shutting down, taskbar slot change is not possible
 		return CWndBase::Process();
 
 	if( m_pWndTaskBar )
@@ -2386,7 +2386,7 @@ BOOL CWndMgr::Process()
 					g_bKeyTable[ pShortcutKey_System->Key4 ] = 0;
 					m_pWndTaskBar->SetItemSlot( 3 );
 				}
-	//sun: 11, 태스크바 확장
+	//sun: 11, Taskbar expansion
 				if( g_bKeyTable[ pShortcutKey_System->Key5 ] )
 				{
 					g_bKeyTable[ pShortcutKey_System->Key5 ] = 0;
@@ -2436,7 +2436,7 @@ BOOL CWndMgr::Process()
 		}
 	}
 
-	//sun: 8차 파티창 관련 적용 Neuz
+	//sun: 8th party window related changes Neuz
 	CWndBase* pWndPartyQuick = (CWndBase*)g_WndMng.GetApplet( APP_PARTY_QUICK );
 	if(pWndPartyQuick)
 	{
@@ -2465,7 +2465,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 #ifdef __SKILL_UI16
 		if( pWndBase = GetApplet( APP_SKILL4 ) )
 			( (CWndSkill_16*)pWndBase )->InitItem( pMover->GetJob(), pMover->m_aJobSkill );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession system related Clienet
 		if( pWndBase = GetApplet( APP_SKILL3 ) )
 			( (CWndSkillTreeEx*)pWndBase )->InitItem( pMover->GetJob(), pMover->m_aJobSkill );
 #endif //__SKILL_UI16
@@ -2476,7 +2476,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 			{
 				if( pWndBase = GetApplet( APP_INVENTORY ) )
 				{
-					( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// 제련하는도중 replace하는 경우 neuz가 크래쉬 되는 현상 수정
+					( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// Fixed neuz crash when replacing during refining
 					( (CWndInventory*)pWndBase )->m_wndItemCtrl.InitItem( &pMover->m_Inventory, APP_INVENTORY );
 				}
 			}
@@ -2487,7 +2487,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 				{
 					for( int i = 0; i < MAX_VENDOR_NEW_INVENTAB; i++ )
 					{
-						( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// 제련하는도중 replace하는 경우 neuz가 크래쉬 되는 현상 수정
+						( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// Fixed neuz crash when replacing during refining
 						( (CWndInventory*)pWndBase )->m_wndItemCtrl_[i].InitItem( &pMover->m_Inventory, APP_INVENTORY );
 					}			
 				}
@@ -2498,7 +2498,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 			FLASSERT(0);
 			break;
 		}
-		//sun: 11, 주머니
+		//sun: 11, Pouch
 		if( pWndBase = GetApplet( APP_BAG_EX ) )
 			( (CWndBagEx*)pWndBase )->InitItem();
 
@@ -2528,18 +2528,18 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		else
 			g_Neuz.m_camera.Lock();
 
-		// 월드가 가동하기 전에 프로젝션과 뷰 매트릭스를 만들어주어야 
-		// 문제가 없다. CWndWorld는 매시지 처리기이기 때문에 미처 행렬들이
-		// 세팅되기도 전에 우선된 매시지에서 행렬을 사용할 우려가 있다.(PickObject 따위들)
+		// The projection and view matrices must be created before the world runs
+		// to avoid problems. Since CWndWorld is a message handler, there is a risk that
+		// a prioritized message uses the matrices before they are even set (PickObject etc.).
 		//CWndWorld* pWndWorld = (CWndWorld*)GetWndBase( APP_WORLD );
 		//pWndWorld->Projection( D3DDEVICE );
 		g_Neuz.m_camera.Reset();
 		g_Neuz.m_camera.Process( D3DDEVICE );
 		g_Neuz.m_camera.Transform( D3DDEVICE, g_WorldMng.Get() );
 
-		//gmpbigsun: g_pPlayer가 이제 막 세팅됨, 길드하우스 
-		// 클라 LandScape는 실제로 ReadWorld가 실행될때 값이 채워진다. ( 서버로 패킷수신시 업데이트 됨 ), 그전에 보이는것들에 대해 문제가 발생하므로
-		// g_pPlayer가 생성될때 한번 업데이트 .
+		//gmpbigsun: g_pPlayer has just been set, guild house
+		// The client LandScape is actually filled when ReadWorld runs ( updated on packet reception from the server ), so problems occur for things visible before that,
+		// so update once when g_pPlayer is created.
 		CWorld* pWorld = g_WorldMng.Get();
 		if( pWorld && g_pPlayer )
 		{
@@ -2547,7 +2547,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 				FLERROR_LOG( PROGRAM_NAME, _T( "argu is not g_pPlayer" ) );
 
 			pWorld->ReadWorld( g_pPlayer->GetPos() );
-			GuildHouse->ApplyEFTexture( ); //! 5년묶은 때를 벗기자 
+			GuildHouse->ApplyEFTexture( ); //! Let's wipe off five years of grime
 		}
 
 	}
@@ -2555,7 +2555,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 	{
 #ifdef __SKILL_UI16
 		if( pWndBase = GetApplet( APP_SKILL4 ) )
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession system related Clienet
 		if( pWndBase = GetApplet( APP_SKILL3 ) )
 #endif //__SKILL_UI16
 			( (CWndSkillTreeEx*)pWndBase )->InitItem( 0, NULL );
@@ -2662,10 +2662,10 @@ void CWndMgr::WordChange( CString& rString )
 	}
 	rString		= strResult;
 }
-// 챗에서 또는 매크로로 입력된 텍스트가 이 함수를 용도에 맞게 분류된다.
+// Text entered via chat or macro is classified by this function according to its purpose.
 void CWndMgr::ParsingChat( CString string )
 {
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 	CWndGuideSystem* pWndGuide = NULL;
 	pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 	if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.strInput.Format("%s", string); 
@@ -2674,12 +2674,12 @@ void CWndMgr::ParsingChat( CString string )
 	if( string.IsEmpty() == TRUE )
 		return;
 
-	// 문장길이가 너무 길면 64바이트로 줄임.
+	// If the sentence is too long, cut it to 64 bytes.
 	SetStrNull( string, 120 );
 
 	int nWarning = string.Find( "$", 0 );
 
-	//gmpbigsun( 20110321 ), #12958 : '$'가 발견된 경우 다음 문자가 i이거나 ni가 아니라면 의도적인 어뷰징으로 판단하고 걸러낸다.
+	//gmpbigsun( 20110321 ), #12958 : If '$' is found and the next character is neither i nor ni, it is judged as intentional abuse and filtered out.
 	while( nWarning != -1 )
 	{
 		char ch = string.GetAt( nWarning + 1 );
@@ -2692,7 +2692,7 @@ void CWndMgr::ParsingChat( CString string )
 			}
 			else
 			{
-				//불량
+				//Bad
 				string.Empty();
 				return;
 			}
@@ -2703,7 +2703,7 @@ void CWndMgr::ParsingChat( CString string )
 		}
 		else
 		{
-			//불량
+			//Bad
 			string.Empty();
 			return;
 		}
@@ -2717,8 +2717,8 @@ void CWndMgr::ParsingChat( CString string )
 	int nStartLink = string.Find( "$a", 0 );
 	int nEndLink = string.Find( "$na", 0 );
 
-	/// 아이템 링크는 안걸러지게끔 한다.
-	if( -1 != nStartLink || -1 != nEndLink ) //찾았다.
+	/// Item links are not filtered out.
+	if( -1 != nStartLink || -1 != nEndLink ) //Found it.
 	{
 		CString strTemp = string;
 		strTemp.Replace( string.Mid( nStartLink, nEndLink + 3 ), "_EMPTY_" );
@@ -2726,7 +2726,7 @@ void CWndMgr::ParsingChat( CString string )
 		int nStart2 = strTemp.Find( "$i", 0 );
 		int nEnd2 = strTemp.Find( "$ni", 0 );
 
-		if( -1 != nStart2 || -1 != nEnd2 ) //아이템 링크말고도 색상 관련 글자를 썼으면 사용금지.
+		if( -1 != nStart2 || -1 != nEnd2 ) //Besides item links, using color-related characters is prohibited.
 		{
 			CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 			if( !pWndChat )
@@ -2737,18 +2737,18 @@ void CWndMgr::ParsingChat( CString string )
 			return;
 		}
 
-		// 통과
+		// Passed
 		nStart = 0;
 		nEnd = 0;
 	}
 
-	if( -1 != nStart || -1 != nEnd ) //찾았다.
+	if( -1 != nStart || -1 != nEnd ) //Found it.
 	{
 		CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 		if( !pWndChat )
 			return;
 
-		// 약속문자 시작 혹은 끝을 찻았으나, 둘다 없을경우 나쁜넘으로 간주
+		// Found the start or end of the promise characters, but if neither exists, regard as a bad guy
 		if( -1 == nStart || -1 == nEnd )
 		{
 			string.Empty();
@@ -2756,14 +2756,14 @@ void CWndMgr::ParsingChat( CString string )
 			return;
 		}
 	
-		//gmpbigsun( 20111213 ) 제거 
+		//gmpbigsun( 20111213 ) Removed
 		if( nStart > 0 )
 		{
 			int nloop = nStart - 1;
 			while( nloop >= 0 )
 			{
 				char ch = string.GetAt( nloop );
-				if( ch != ' ' && IsAlphaNum( ch ) == FALSE )		//바로앞문자가 특수문자면 나쁜놈으로 간주
+				if( ch != ' ' && IsAlphaNum( ch ) == FALSE )		//If the immediately preceding character is a special character, regard as a bad guy
 				{
 					string.Empty();
 					pWndChat->m_kTempHLData_Send.reset();
@@ -2780,7 +2780,7 @@ void CWndMgr::ParsingChat( CString string )
 			while( nloop >= 0 )
 			{
 				char ch = string.GetAt( nloop );
-				if( ch != ' ' && IsAlphaNum( ch ) == FALSE )		//바로앞문자가 특수문자면 나쁜놈으로 간주
+				if( ch != ' ' && IsAlphaNum( ch ) == FALSE )		//If the immediately preceding character is a special character, regard as a bad guy
 				{
 					string.Empty();
 					pWndChat->m_kTempHLData_Send.reset();
@@ -2791,7 +2791,7 @@ void CWndMgr::ParsingChat( CString string )
 			}
 		}
 		
-		if( nEnd - nStart > 100 )	//너무김
+		if( nEnd - nStart > 100 )	//Too long
 		{
 			string.Empty();
 			pWndChat->m_kTempHLData_Send.reset();
@@ -2831,7 +2831,7 @@ void CWndMgr::ParsingChat( CString string )
 					int nMinute = static_cast< int >( nOriginalSecond / 60 );
 					int nSecond = static_cast< int >( nOriginalSecond % 60 );
 					CString strMessage = _T( "" );
-					// 현재 채팅 금지 페널티를 받고 있습니다. (남은 시간: %d분 %d초)
+					// You are currently under a chat ban penalty. (Remaining time: %d min %d sec)
 					strMessage.Format( prj.GetText( TID_GAME_ERROR_CHATTING_3 ), nMinute, nSecond );
 					pWndChat->PutString( strMessage, 0xffff0000 );
 					return;
@@ -2868,7 +2868,7 @@ void CWndMgr::ParsingChat( CString string )
 									{
 										if( m_nWarningCounter >= BANNING_POINT )
 										{
-											// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+											// You received a chat ban penalty for %d minutes due to excessive chatting.
 											CString strChattingError1 = _T( "" );
 											strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), BANNING_MILLISECOND / 1000 / 60 );
 											pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2877,7 +2877,7 @@ void CWndMgr::ParsingChat( CString string )
 										}
 										else
 										{
-											// 연속 채팅으로 인하여 메시지가 출력되지 않았습니다.
+											// The message was not displayed due to consecutive chatting.
 											pWndChat->PutString( prj.GetText( TID_GAME_ERROR_CHATTING_1 ), 0xffff0000 );
 										}
 									}
@@ -2896,7 +2896,7 @@ void CWndMgr::ParsingChat( CString string )
 									{
 										if( m_nWarningCounter >= BANNING_POINT )
 										{
-											// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+											// You received a chat ban penalty for %d minutes due to excessive chatting.
 											CString strChattingError1 = _T( "" );
 											strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), BANNING_MILLISECOND / 1000 / 60 );
 											pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2905,7 +2905,7 @@ void CWndMgr::ParsingChat( CString string )
 										}
 										else
 										{
-											// 연속 채팅으로 인하여 메시지가 출력되지 않았습니다.
+											// The message was not displayed due to consecutive chatting.
 											pWndChat->PutString( prj.GetText( TID_GAME_ERROR_CHATTING_1 ), 0xffff0000 );
 										}
 									}
@@ -2920,7 +2920,7 @@ void CWndMgr::ParsingChat( CString string )
 										{
 											if( m_nWarning2Counter >= BANNING_2_POINT )
 											{
-												// 과도한 채팅으로 인하여 %d분 동안 채팅 금지 페널티를 받으셨습니다.
+												// You received a chat ban penalty for %d minutes due to excessive chatting.
 												CString strChattingError1 = _T( "" );
 												strChattingError1.Format( prj.GetText( TID_GAME_ERROR_CHATTING_2 ), BANNING_MILLISECOND / 1000 / 60 );
 												pWndChat->PutString( strChattingError1, prj.GetTextColor( TID_GAME_ERROR_CHATTING_2 ) );
@@ -2945,7 +2945,7 @@ void CWndMgr::ParsingChat( CString string )
 					CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 					if( pWndChat )
 					{
-						// 연속으로 같은 내용을 입력할 수 없습니다.
+						// You cannot enter the same content consecutively.
 						pWndChat->PutString( prj.GetText( TID_GAME_CHATSAMETEXT ), prj.GetTextColor( TID_GAME_CHATSAMETEXT ) );
 					}
 				}
@@ -3034,30 +3034,30 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_GAME_CHAT  ; }  
 	if( ( dwChatFilterEtc & CHATSTY_GAME_CHAT     ) && ( dwChatStyle == CHATSTY_GAME   ) ) 
 	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_GAME_CHAT  ; } 
-	BOOL bRecord = TRUE; // 무조건 기록. 나중에 이 변수 없애자.
+	BOOL bRecord = TRUE; // Always record. Let's remove this variable later.
 
 	CWndChat* pWndChat = (CWndChat*)g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 	CEditString* pChatString = &m_ChatString;
 
 	//
-	//  예외 상황 처리(가능상황에서 정해진것이 여기서 무효가 될 수도 있다.)
+	//  Exception handling ( what was decided in the possible situation may be invalidated here )
 	//
-	if( pObj == NULL ) // 오브젝트가 널이면 말풍선 금지 
+	if( pObj == NULL ) // No speech bubble if the object is null
 		dwStyle &= ~TMS_DIALOG; 
 	else
 	if( pObj->GetType() == OT_MOVER )
 	{
 		if( dwChatStyle & CHATSTY_GENERAL )
 			dwStyle |= TMS_DIALOG;
-		if( ( (CMover*)pObj )->IsPlayer() == FALSE ) // 플래이어가 아니라면 챗 금지 
+		if( ( (CMover*)pObj )->IsPlayer() == FALSE ) // No chat if not a player
 		{
 			dwStyle &= ~TMS_CHAT;
 			bRecord = FALSE;
 		}
-		if( ( (CMover*)pObj )->m_vtInfo.IsVendorOpen() ) // 개인 상점이면 말풍선 금지 
+		if( ( (CMover*)pObj )->m_vtInfo.IsVendorOpen() ) // No speech bubble if it is a personal shop
 			dwStyle &= ~TMS_DIALOG;
 
-		// chipi_080311 - 운영자인 경우 말풍선 금지
+		// chipi_080311 - No speech bubble for GMs
 		if( ((CMover*)pObj)->m_dwAuthorization >= AUTH_GAMEMASTER && ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) )
 			dwStyle &= ~TMS_DIALOG;
 
@@ -3065,9 +3065,9 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 			dwStyle &= ~TMS_DIALOG;
 	}		
 	/*******************************************
-	    출력 
+	    >Output 
 	*/
-	// 클라이언트 매시지 
+	// Client message
 	if( dwStyle & TMS_CLIENT )
 		g_ClientMsg.AddMessage( lpszString, dwColor );
 
@@ -3075,10 +3075,10 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	strChat.Replace( "\n", " " );
 	strChat.Replace( '\n', ' ' );
 
-	// 채팅 매시지, bRecord가 TRUE이면 채팅 창에 출력할 매시지라는 의미 (반드시 현재 채널에 출력되는 것은 아님)
+	// Chat message, if bRecord is TRUE it means a message to output to the chat window (not necessarily output to the current channel)
 	if( bRecord )
 	{
-		// 글 내용이 1000줄을 넘어가면 500라인을 잘라낸다.
+		// If the content exceeds 1000 lines, cut off 500 lines.
 		if( m_aChatString.GetSize() > 500 )
 		{
 			m_aChatString.RemoveAt( 0, 250 );
@@ -3101,7 +3101,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 		//	m_ChatString.AddString( "\n", dwColor );// += '\n';
 		//}
 	}		
-	// 캡션 매시지 
+	// Caption message
 	if( dwStyle & TMS_CAPTION )
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
@@ -3111,7 +3111,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 			g_Caption1.AddCaption( lpszString, NULL );		
 	}
 
-	// 다이얼로그 매시지 
+	// Dialog message
 	if( dwStyle & TMS_DIALOG )
 	{
 		if( pObj->GetType() == OT_MOVER )// && ((CMover*)pObj)->m_nQuestEmoticonIndex == -1 )
@@ -3122,10 +3122,10 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 		}
 	}
 
-	//sun: 시스템 메세지 윈도우화
+	//sun: System message windowing
 	if( m_pWndChatLog )
 	{
-		if( bChatLog && !(dwStyle&TMS_DIALOG) && dwChatStyle != CHATSTY_SHOUT ) //외치기, NPC말풍선 내용 System Chat창에 들어오지 않게 막자.
+		if( bChatLog && !(dwStyle&TMS_DIALOG) && dwChatStyle != CHATSTY_SHOUT ) //Prevent shouts and NPC speech bubble content from entering the System Chat window.
 			m_pWndChatLog->PutString( lpszString, dwColor, dwPStyle );
 	}
 }
@@ -3207,7 +3207,7 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 
 	strstr.Format( prj.GetText(TID_GAME_BASESKILLLEVEL), pSkillProp->dwReqDisLV );
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 	if( g_pPlayer->GetLevel() < (int)( pSkillProp->dwReqDisLV ) && dwLevel <= 0 && !g_pPlayer->IsMaster() && !g_pPlayer->IsHero() )
 		str.Format( "\n#cffff0000%s#nc", strstr );
 	else
@@ -3227,8 +3227,8 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 		DWORD dwDelay = g_pPlayer->GetReuseDelay( nSkillIdx );
 		if( dwDelay > 0 )
 		{
-			CTimeSpan ct( (long)(dwDelay / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
-			str.Format( prj.GetText(TID_TOOLTIP_COOLTIME), ct.GetMinutes(), ct.GetSeconds() );		// 남은시간을 분/초 형태로 출력.
+			CTimeSpan ct( (long)(dwDelay / 1000.0f) );		// Converts the remaining time to seconds and passes it
+			str.Format( prj.GetText(TID_TOOLTIP_COOLTIME), ct.GetMinutes(), ct.GetSeconds() );		// Outputs the remaining time in min/sec form.
 			string += "\n";
 			string += str;
 		}
@@ -3364,18 +3364,18 @@ static DST_STRING g_DstString[] =
 	DST_ATTACKSPEED_RATE,		  TID_TOOLTIP_ATTACKSPEED_RATE,
 	DST_CHR_STEALHP,			  TID_TOOLTIP_DST_DMG_GET,
 //sun: 8, // __GUILDCOMBAT_85
-	DST_PVP_DMG_RATE,				TID_TOOLTIP_DST_DMG_GET,			//gmpbigsun:js씨가 바꿔주면 고칠것
+	DST_PVP_DMG_RATE,				TID_TOOLTIP_DST_DMG_GET,			//gmpbigsun: Fix it when js changes it
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 	DST_EXPERIENCE,					TID_TOOLTIP_DST_EXPERIENCE,
 	DST_MELEE_STEALHP,				TID_TOOLTIP_DST_MELEE_STEALHP,
 	DST_MONSTER_DMG,				TID_TOOLTIP_DST_MONSTER_DMG,
 	DST_PVP_DMG,					TID_TOOLTIP_DST_PVP_DMG,
 
-	DST_HEAL,	TID_TOOLTIP_DST_HEAL,	//sun: 9, 9-10차 펫
+	DST_HEAL,	TID_TOOLTIP_DST_HEAL,	//sun: 9, 9th-10th pets
 
 	DST_ATKPOWER,	TID_TOOLTIP_ATKPOWER_VALUE,
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 	DST_ONEHANDMASTER_DMG,			TID_TOOLTIP_DST_ONEHANDMASTER_DMG,
 	DST_TWOHANDMASTER_DMG,			TID_TOOLTIP_DST_TWOHANDMASTER_DMG,
 	DST_YOYOMASTER_DMG,				TID_TOOLTIP_DST_YOYOMASTER_DMG,
@@ -3417,7 +3417,7 @@ static DST_STRING g_DstString[] =
 	DST_GIVE_DMG_RATE_ENEMY_SETSTONE,		TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SETSTONE,
 	DST_GIVE_DMG_RATE_ENEMY_SLEEPING,		TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLEEPING,
 	
-	0,							  0									// 마지막 요소
+	0,							  0									// Last element
 };
 
 BOOL IsDst_Rate( int nDstParam )
@@ -3460,7 +3460,7 @@ BOOL IsDst_Rate( int nDstParam )
 			DST_BLOCK_RANGE,		
 			DST_ATTACKSPEED_RATE,
 			DST_CHR_STEALHP,
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 			DST_EXPERIENCE,
 			DST_HAWKEYE_RATE,
 			DST_RESIST_MAGIC_RATE,
@@ -3504,8 +3504,8 @@ BOOL IsDst_Rate( int nDstParam )
 	return FALSE;
 }
 
-// dst 파라메터이름을 스트링으로 리턴.
-// ex) nDstparam = DST_STR -> "힘"
+// Returns the dst parameter name as a string.
+// ex) nDstparam = DST_STR -> "STR"
 char *FindDstString( int nDstParam )
 {
 	for( int i = 0; ; ++i )
@@ -3513,15 +3513,15 @@ char *FindDstString( int nDstParam )
 		if( g_DstString[i].nDstParam == 0 )
 			break;
 
-		if( g_DstString[i].nDstParam == nDstParam )	// 같은걸 찾았으면 그 이름을 리턴.
+		if( g_DstString[i].nDstParam == nDstParam )	// If the same one was found, return that name.
 			return (char*)prj.GetText(g_DstString[i].nNameIndex);
 	}
 	return "";
 }
 
-// 아이템 툴립 출력할것
-// 랜덤 옵션 이름, 아이템 이름( 길드 망토면 길드 이름 ), (세트)
-// 예 ) 곰의 코튼 슈트(세트)
+// Output the item tooltip
+// Random option name, item name ( guild name if it is a guild cape ), (set)
+// e.g.) Bear's Cotton Suit(set)
 DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if( NULL == pItemElem )
@@ -3538,7 +3538,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 #else // __HYPERLINK_ITEM16
 	DWORD dwColorbuf( dwItemColor[g_Option.m_nToolTipText].dwName0 );
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 	if( pItemElem->GetProp()->dwReferStat1 == WEAPON_GENERAL )
 		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName0;
 	else if( pItemElem->GetProp()->dwReferStat1 == WEAPON_UNIQUE )
@@ -3570,7 +3570,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			if(pItemProp->nBindCondition == BIND_CONDITION_NOTBIND)
 			{
-				if( pItemElem->IsFlag( FLItemElem::binds ) == TRUE )				// 귀속 설정이 되있거나..		
+				if( pItemElem->IsFlag( FLItemElem::binds ) == TRUE )				// >If binding is set, or..		
 				{
 					if( pItemElem->m_dwItemId != ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 )
 						&& pItemElem->m_dwItemId != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
@@ -3582,7 +3582,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 						strTemp.Format( "" );
 					}
 				}
-				else if( pItemElem->IsFlag( FLItemElem::reset_bind ) == TRUE )// 귀속 해제를 한 경우..
+				else if( pItemElem->IsFlag( FLItemElem::reset_bind ) == TRUE )// If binding was released..
 				{
 					strTemp.Format( "" );//
 				}
@@ -3590,7 +3590,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		}
 	}
 
-	// 랜덤 옵션
+	// Random option
 	if( pItemElem->GetProp()->dwParts != (DWORD)-1 )
 	{
 		PRANDOMOPTITEM pRandomOptItem( CRandomOptItemGen::GetInstance()->GetRandomOptItem( static_cast<int>( pItemElem->GetRandomOptionOriginID() ) ) );
@@ -3604,7 +3604,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		pItemElem->m_dwItemId == ITEM_INDEX( 4705, II_ARM_S_CLO_CLO_DRAGON3 ) || pItemElem->m_dwItemId == ITEM_INDEX( 4706, II_ARM_S_CLO_CLO_DRAGON4 ) )
 		bGuildCombatCloak  = TRUE;
 
-	if( pItemElem->GetProp()->dwItemKind3 == IK3_CLOAK && pItemElem->m_idGuild )	// 길드번호가 박혀있으면.
+	if( pItemElem->GetProp()->dwItemKind3 == IK3_CLOAK && pItemElem->m_idGuild )	// If a guild number is embedded.
 	{
 		CGuild *pGuild = g_GuildMng.GetGuild( pItemElem->m_idGuild );
 		if( pGuild && bGuildCombatCloak == FALSE )
@@ -3612,7 +3612,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		else
 			str.Format( "%s", pItemElem->GetProp()->szName );
 	}
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 	else
 	{
 		str	= pItemElem->GetName();
@@ -3626,7 +3626,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		stredit.Format("             %s", strTemp);
 	else
 #endif //__ENCHANT_BARUNA16
-	if( pItemElem->GetProp()->IsUltimate() ) //Ultimate 아이콘이 들어가기 위한 여백
+	if( pItemElem->GetProp()->IsUltimate() ) //Margin for the Ultimate icon
 		stredit.Format("             %s", strTemp);
 	else
 		stredit.Format("%s", strTemp);
@@ -3638,9 +3638,9 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 
 void CWndMgr::PutItemAbilityPiercing( FLItemElem* pItemElem, CEditString* pEdit, DWORD dwColorBuf, int nFlag /* = 0*/ )
 {
-	// 아이템 교환 창에서 온 아이템 일 경우 일반제련 된 아이템을 출력 위해
-	// 정보를 얻어와서 아이템 뒤에 필요 제련 수치를 출력해 준다. ( EX. 우든소드 +9 ~ +11 )
-	// 하드코딩이라 죄송합니다.
+	// For an item that came from the item trade window, to output the normally refined item
+	// get the info and output the required refine value after the item. ( EX. Wooden Sword +9 ~ +11 )
+	// Sorry for the hardcoding.
 	if( APP_DIALOG_EVENT == nFlag )
 	{
 		CWndCommonItemExchange* pWndCommonItemExchange( (CWndCommonItemExchange* )g_WndMng.GetWndBase( APP_DIALOG_EVENT ) );
@@ -3674,9 +3674,9 @@ void CWndMgr::PutItemAbilityPiercing( FLItemElem* pItemElem, CEditString* pEdit,
 		if( pItemElem->GetGeneralPiercingItemID( j ) != 0 )
 			nCount++;
 	}
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character seal trade feature world,database,neuz
 	if( pItemElem->GetGeneralPiercingSize() > 0 && pItemElem->m_dwItemId != ITEM_INDEX( 26476,II_SYS_SYS_SCR_SEALCHARACTER ) )
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz( < 11 )
+//sun, 11 Character seal trade feature world,database,neuz( < 11 )
 //	if( pItemElem->GetGeneralPiercingSize() > 0 )
 	{
 		strTemp.Format( "    (%d/%d)", nCount, pItemElem->GetGeneralPiercingSize() );
@@ -3750,8 +3750,8 @@ void CWndMgr::PutItemSpeed( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	CString strTemp;
 	if( pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT || pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC )
-	{	// 무기
-		if( pItemElem->GetProp()->fAttackSpeed != 0xffffffff ) // 공격속도
+	{	// Weapon
+		if( pItemElem->GetProp()->fAttackSpeed != 0xffffffff ) // Attack speed
 		{
 			pEdit->AddString( "\n" );
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_ATTACKSPEED), GetATKSpeedString( pItemElem->GetProp()->fAttackSpeed ) );
@@ -3761,9 +3761,9 @@ void CWndMgr::PutItemSpeed( FLItemElem* pItemElem, CEditString* pEdit )
 }
 
 //---------------------------------------------------------------------------------------------
-// 버블 타임 ( 추가 휴식 경험치 ) 툴팁 출력
-// param	: MMI 정의 인덱스
-// return	: 예 / 아니요
+// Output the bubble time ( extra rest experience ) tooltip
+// param	: MMI definition index
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutBubbleTime( CEditString* pEdit )
 {
@@ -3778,7 +3778,7 @@ void CWndMgr::PutBubbleTime( CEditString* pEdit )
 
 
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if( pItemElem == NULL )
@@ -3793,13 +3793,13 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 
 // 	int nKind	= g_xRandomOptionProperty->GetRandomOptionKind( pItemElem );
-// 	if( nKind < 0 )		// 아이템 각성, 여신의 축복 대상이 아니면,
+// 	if( nKind < 0 )		// >If not a target of item awakening / goddess's blessing,
 // 		return;
 
 	bool bIsSetRandomOptionExtension = pItemElem->IsSetRandomOptionExtension();
 //	int nSize	= g_xRandomOptionProperty->GetRandomOptionSize( pItemElem->GetRandomOptItemId() );
 
-	//각성 보호 취소된 아이템인가.. 그렇다면 줄그어진 옵션을 보여줘야 한다.
+	//Is it an item whose awakening protection was canceled.. then the struck-through option must be shown.
 	bool bSafe = false;
 	if( pItemElem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	{
@@ -3816,9 +3816,9 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 	if( pItemProp->IsWeaponParts() == TRUE || pItemProp->IsArmorParts() == TRUE )
 //	if( nKind == CRandomOptionProperty::eAwakening )
 	{
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 
-//gmpbigsun( 20101109 ) : 바루나 무기는 "각성가능" 문구 제거, #11159
+//gmpbigsun( 20101109 ) : Removed the "Awakenable" text for Varuna weapons, #11159
 //BEGIN ---------------------------------------------------------------------------------------------------
 		BOOL bCheckExtra = TRUE;
 
@@ -3826,12 +3826,12 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 		T_ITEM_SPEC* pSpec = pItemElem->GetProp();
 		bCheckExtra = pSpec->IsBaruna( );
 #endif
-		if(pSpec->dwRandomOptionMode == 1 )// 각성 가능할때만,,Text찍어줘야되는데,,,ㅋ
+		if(pSpec->dwRandomOptionMode == 1 )// The text must be printed only when awakening is possible,,, lol
 		{
 			if( bIsSetRandomOptionExtension == false)
 //END---------------------------------------------------------------------------------------------------
 			{
-				str.Format( "\n\"%s\"", prj.GetText( TID_GAME_AWAKENING ) );	// "각성할 수 있는 아이템"
+				str.Format( "\n\"%s\"", prj.GetText( TID_GAME_AWAKENING ) );	// "Item that can be awakened"
 				pEdit->AddString( str, dwItemColor[g_Option.m_nToolTipText].dwAwakening );
 			}
 		}
@@ -3841,19 +3841,19 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 	{
 		if( bIsSetRandomOptionExtension == true )
 		{
-			str.Format( "\n%s", prj.GetText( TID_GAME_BLESSING_CAPTION ) );	// 축복받은 옵션
+			str.Format( "\n%s", prj.GetText( TID_GAME_BLESSING_CAPTION ) );	// Blessed option
 			pEdit->AddString( str, dwItemColor[g_Option.m_nToolTipText].dwBlessing );
 			bBlessing	= TRUE;
 		}
 	}
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 	else if( pItemProp->IsSystemPet() == TRUE || pItemProp->IsEatPet() == TRUE )
 //	else if( nKind == CRandomOptionProperty::eSystemPet || nKind == CRandomOptionProperty::eEatPet )
-	{	// 시스템 펫과 먹펫의 툴팁에 각성과 관련된 내용을 추가한다
-//sun: 12, 무기 피어싱
+	{	// Add awakening-related content to the tooltips of system pets and feeding pets
+//sun: 12, Weapon piercing
 		if( bIsSetRandomOptionExtension == false )
 		{
-			str.Format( "\n\"%s\"", prj.GetText( TID_GAME_AWAKENNIG_PET_00 ) );	// "각성할 수 있는 아이템"
+			str.Format( "\n\"%s\"", prj.GetText( TID_GAME_AWAKENNIG_PET_00 ) );	// "Item that can be awakened"
 			pEdit->AddString( str, dwItemColor[g_Option.m_nToolTipText].dwAwakening );
 		}
 	}
@@ -3868,7 +3868,7 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 			
 			if( IsDst_Rate( wDstID ) == TRUE )
 			{
-				//sun: 12, 무기 피어싱
+				//sun: 12, Weapon piercing
 				if( wDstID == DST_ATTACKSPEED )
 				{
 					str.Format( "\n%s %c%d%% ", FindDstString( wDstID ), ( shAdjValue > 0? '+': '-' ), ::abs( shAdjValue / 2 / 10 ) );
@@ -3880,14 +3880,14 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 			}
 			else
 			{
-				//sun: 12, 무기 피어싱
+				//sun: 12, Weapon piercing
 				str.Format( "\n%s %c%d", FindDstString( wDstID ), ( shAdjValue > 0? '+': '-' ), ::abs( shAdjValue ) );
 			}
 
 			if( pItemProp->IsWeaponParts() == TRUE || pItemProp->IsArmorParts() == TRUE )
 			{
 				DWORD dwStyle = 0;
-				dwStyle = ( bSafe ? ESSTY_STRIKETHROUGH : 0 );		//줄 그어버릴까?
+				dwStyle = ( bSafe ? ESSTY_STRIKETHROUGH : 0 );		//Shall we strike it through?
 				pEdit->AddString( str, dwItemColor[g_Option.m_nToolTipText].dwAwakening, dwStyle );
 			}
 			else
@@ -3909,7 +3909,7 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 // 			continue;
 // 		if( IsDst_Rate( nDst ) )
 // 		{
-// //sun: 12, 무기 피어싱
+// //sun: 12, Weapon piercing
 // 			if( nDst == DST_ATTACKSPEED )
 // 				str.Format( "\n%s %c%d%% ", FindDstString( nDst ), ( nAdj > 0? '+': '-' ), ::abs( nAdj / 2 / 10 ) );
 // 			else
@@ -3917,14 +3917,14 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 // 		}
 // 		else
 // 		{
-// //sun: 12, 무기 피어싱
+// //sun: 12, Weapon piercing
 // 			str.Format( "\n%s %c%d", FindDstString( nDst ), ( nAdj > 0? '+': '-' ), ::abs( nAdj ) );
 // 		}
 // 
 // 		if( nKind == CRandomOptionProperty::eAwakening )
 // 		{
 // 			DWORD dwStyle = 0;
-// 			dwStyle = ( bSafe ? ESSTY_STRIKETHROUGH : 0 );		//줄 그어버릴까?
+// 			dwStyle = ( bSafe ? ESSTY_STRIKETHROUGH : 0 );		//>Shall we strike it through?
 // 			pEdit->AddString( str, dwItemColor[g_Option.m_nToolTipText].dwAwakening, dwStyle );
 // 		}
 // 		else
@@ -3953,7 +3953,7 @@ void CWndMgr::PutRandomOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType
 	}
 
 	PRANDOMOPTITEM pRandomOptItem	= CRandomOptItemGen::GetInstance()->GetRandomOptItem( static_cast<int>( wID ) );
-	if( pRandomOptItem ) // 2. 랜덤 옵션의 내용을 출력한다.
+	if( pRandomOptItem ) // 2. Output the contents of the random option.
 	{
 		for( int i = 0; i < pRandomOptItem->ia.nSize; i++ )
 		{
@@ -4069,7 +4069,7 @@ void CWndMgr::PutEnchantOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 		if( flag == APP_QUERYEQUIP && pMover->IsSetItemPart( pItemElem->GetProp()->dwParts ) && nAbilityOption > 0 )
 			bPSetItem = TRUE;
 	}
-	if( bPSetItem ) // 출력
+	if( bPSetItem ) // Output
 	{	
 		PSETITEMAVAIL psa = prj.GetSetItemAvail( nAbilityOption );
 		if( psa ) // DST_MAX_HITRATE
@@ -4107,14 +4107,14 @@ void CWndMgr::PutEnchantOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 void CWndMgr::PutSetItemOpt( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit )
 {
 	CString strTemp;
-	// 2. 세트 아이템의 구성 요소 인가?
+	// 2. Is it a component of a set item?
 	CSetItem* pSetItem	= CSetItemFinder::GetInstance()->GetSetItemByItemId( pItemElem->m_dwItemId );
 	if( pSetItem )	{
-		// 해당 세트 아이템의 구성 요소를 모두 출력 하되 장착 된 것과 안된 것을 색으로 구별하여 출력한다.
+		// Output all components of that set item, distinguishing equipped and unequipped ones by color.
 		int pbEquipedCount[MAX_HUMAN_PARTS] = { 0 };
 		int nTotal, nEquiped;
 		pMover->GetEquipedSetItem( pSetItem, pbEquipedCount, &nTotal, &nEquiped );
-		// 3. 세트아이템 타이틀 출력
+		// 3. Output the set item title
 		strTemp.Format( "\n\n%s (%d/%d)", pSetItem->GetString(), nEquiped, nTotal );
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwSetName );
 		
@@ -4130,7 +4130,7 @@ void CWndMgr::PutSetItemOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 				}
 			}
 		}
-		// 4. 추가 능력치 출력
+		// 4. Output additional stats
 		ITEMAVAIL itemAvail;// = { 0 };
 		pSetItem->GetItemAvail( &itemAvail, nEquiped, TRUE );
 		for( int i = 0; i < itemAvail.nSize; i++ )	{
@@ -4162,20 +4162,20 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 	if( pItemElem->GetProp()->dwAbilityMin != 0xffffffff && pItemElem->GetProp()->dwAbilityMax != 0xffffffff 
 		&& pItemElem->GetProp()->dwEndurance != 0xffffffff )
 	{	
-		DWORD dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective3;	// 회색
+		DWORD dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective3;	// Gray
 		float f = pMover->GetItemMultiplier( pItemElem );
 		
 		int nMin	= (int)( pMover->GetItemAbilityMin( pItemElem->GetProp()->dwID ) * f );
 		int nMax	= (int)( pMover->GetItemAbilityMax( pItemElem->GetProp()->dwID ) * f );
 		if( 1.0f <= f )
-			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective0;		// 검정
+			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective0;		// Black
 		else if( 0.8f <= f)
-			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective1;		// 노랑
+			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective1;		// Yellow
 		else if( 0.6f <= f )
-			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective2;		// 적색
+			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective2;		// Red
 		
 		if( pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT || pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC )
-		{	// 공격력
+		{	// Attack power
 			int nOpt = 0;
 			if( pItemElem->GetAbilityOption() > 0 )
 			{
@@ -4198,7 +4198,7 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 			}
 		}
 		else
-		{	// 방어력
+		{	// Defense
 			int nOpt = 0;			
 			if( 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -4232,23 +4232,23 @@ void CWndMgr::PutMedicine( FLItemElem* pItemElem, DWORD dwParam, LONG nParamVal,
 {
 	CString strTemp;
 	if( dwParam != 0xffffffff )
-	{	//  치료량
+	{	//  Healing amount
 		if( nParamVal != 0xffffffff )
 		{
 			if( DST_MP == dwParam )
-			{ // MP 치료량
+			{ // MP healing amount
 				strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_RECOVMP), nParamVal );
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 			}
 			else if( DST_HP == dwParam )
-			{ // HP 치료량
+			{ // HP healing amount
 				strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_RECOVHP), nParamVal );
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 			}
 			else if( DST_FP == dwParam )
-			{ // FP 치료량
+			{ // FP healing amount
 				strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_RECOVFP), nParamVal );
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
@@ -4256,7 +4256,7 @@ void CWndMgr::PutMedicine( FLItemElem* pItemElem, DWORD dwParam, LONG nParamVal,
 		}
 
 		if( pItemElem->GetProp()->dwAbilityMin != 0xffffffff )
-		{	// 최대회복량
+		{	// Max recovery amount
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_MAXRECOVER), pItemElem->GetProp()->dwAbilityMin );
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
@@ -4302,9 +4302,9 @@ void CWndMgr::PutBaseItemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneralOption );
 		}
 	}
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	CAccessoryProperty* pProperty	= CAccessoryProperty::GetInstance();
-	if( pItemElem && pItemElem->IsAccessory() )		// 액세서리
+	if( pItemElem && pItemElem->IsAccessory() )		// Accessory
 	{
 		const std::vector<SINGLE_DST>* pDst	= pProperty->GetDst( pItemElem->m_dwItemId, pItemElem->GetAbilityOption() );
 		if( pDst != NULL && pDst->empty() == false )
@@ -4345,7 +4345,7 @@ void CWndMgr::PutBaseItemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 }
 
-//sun: 9차 전승관련 Client
+//sun: 9th Succession system related Client
 void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	CString str;
@@ -4363,7 +4363,7 @@ void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 		nAddedValue[i] = -1;
 	}
 
-	//DST 정의되는대로 아래 수정.
+	//Modify below once DST is defined.
 	nAddedOptDST[0] = DST_HP_MAX;
 	nAddedOptDST[1] = DST_ATKPOWER;
 	nAddedOptDST[2] = DST_ADJDEF;
@@ -4392,7 +4392,7 @@ void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 
 	for(i=0; i<nCount; i++)
 	{
-		//추가 옵션을 툴팁에 추가.
+		//Add additional options to the tooltip.
 		if(nAddedOpt[i] >= 0)
 		{
 			if(FindDstString( nAddedOptDST[nAddedOpt[i]] ))
@@ -4404,7 +4404,7 @@ void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 			}
 
 			strTemp = str;
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwAddedOpt7 );
 		}			
 	}			
@@ -4564,18 +4564,18 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 	CString strTemp, str;
 	pEdit->Empty();
 
-	if(pItemElem->m_dwKeepTime > 0) //유료아이템이 사용된 상태인가?
+	if(pItemElem->m_dwKeepTime > 0) //Is a paid item in use?
 	{
 		//Name
 		strTemp.Format( "%s", pItemElem->GetProp()->szName );
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwName0, ESSTY_BOLD );
 
-		if(g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )) //활성화
+		if(g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )) //Activated
 		{
 			strTemp.Format( " %s", prj.GetText(TID_GAME_POCKETUSING) );
 			pEdit->AddString( strTemp, D3DCOLOR_XRGB( 255, 0, 0 ) );
 
-			//사용 제한 시한
+			//Usage time limit
 			time_t t = pItemElem->m_dwKeepTime - time_null();
 			if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 			{
@@ -4586,7 +4586,7 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 						str.Format( prj.GetText(TID_PK_LIMIT_DAY), static_cast<int>(time.GetDays()+1) );
 					else if( time.GetHours() )
 						str.Format( prj.GetText(TID_PK_LIMIT_HOUR), time.GetHours() );
-//sun: 11, 기간제 아이템 지속시간 초단위 표기
+//sun: 11, Display timed item duration in seconds
 					else if( time.GetMinutes() )
 						str.Format( prj.GetText(TID_PK_LIMIT_MINUTE), time.GetMinutes() );
 					else
@@ -4598,12 +4598,12 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 				pEdit->AddString( strTemp, D3DCOLOR_XRGB( 255, 20, 20 ) );
 			}
 			
-			//사료 개수
+			//Feed count
 			pEdit->AddString( "\n" );
 			strTemp.Format( "%s %d", prj.GetText( TID_GAME_PET_FEED_COUNT ), g_pPlayer->GetItemNumForClient( ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) ) );
 			pEdit->AddString( strTemp, D3DCOLOR_XRGB( 50, 50, 205 ) ); 
 			
-			//지속 가능 시한
+			//Sustainable time limit
 /*
 			CTimeSpan time( g_pPlayer->GetItemNum( ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) ) * 2 );
 			pEdit->AddString( "\n" );
@@ -4635,12 +4635,12 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 			}
 */
 		}
-		else //비활성화
+		else //Deactivated
 		{
 			strTemp.Format( " %s", prj.GetText(TID_GAME_POCKET_NOTUSING) );
 			pEdit->AddString( strTemp, D3DCOLOR_XRGB( 255, 0, 0 ) );
 
-			//사용 제한 시한
+			//Usage time limit
 			time_t t = pItemElem->m_dwKeepTime - time_null();
 			if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 			{
@@ -4651,7 +4651,7 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 						str.Format( prj.GetText(TID_PK_LIMIT_DAY), static_cast<int>(time.GetDays()+1) );
 					else if( time.GetHours() )
 						str.Format( prj.GetText(TID_PK_LIMIT_HOUR), time.GetHours() );
-//sun: 11, 기간제 아이템 지속시간 초단위 표기
+//sun: 11, Display timed item duration in seconds
 					else if( time.GetMinutes() )
 						str.Format( prj.GetText(TID_PK_LIMIT_MINUTE), time.GetMinutes() );
 					else
@@ -4681,7 +4681,7 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 }
 
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character seal trade feature world,database,neuz
 void CWndMgr::PutSealChar( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	CString str,strTemp,strTemp2,strTemp3;
@@ -4779,11 +4779,11 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 {
 	CString str;
 	CString strTemp;
-	if( flag == APP_SHOP_ ) // 가격은 나는 안나오게 하고 상점 인터페이스에서는 나오게함 42은 상점의 Invantory 개수
-	{	// 상점
+	if( flag == APP_SHOP_ ) // Price is hidden for me and shown in the shop interface; 42 is the shop's Inventory count
+	{	// Shop
 		if( pItemElem->GetCost() != 0xffffffff ) 
-		{	// 가격
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		{	// Price
+//sun: 11, Using the shop with chips (guild war related)
 			CWndShop* pWndShop	= (CWndShop*)GetWndBase( APP_SHOP_ );
 			LPCHARACTER lpCharacter = pWndShop->m_pMover->GetCharacter();
 			int nCost = 0;
@@ -4794,7 +4794,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 				{
 					nCost = pItemElem->GetCost();
 					nCost = (int)( prj.m_fShopBuyRate * nCost );
-				//sun: 12, 세금
+				//sun: 12, Tax
 					nBeforeTax = nCost;
 					if( CTax::GetInstance()->IsApplyPurchaseTaxRate( pWndShop->m_pMover, pItemElem ) )
 						nCost += ( static_cast<int>( nCost * CTax::GetInstance()->GetPurchaseTaxRate( pWndShop->m_pMover) ) );
@@ -4804,21 +4804,21 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			}
 
 			nCost = (int)(nCost * prj.m_fShopCost );
-//sun: 수표 기능 페린 관련
+//sun: Check feature, Perin related
 			if( pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 				nCost = PERIN_VALUE;
 			
 			if( nCost <= 0 )
 			{
 				nCost = 1;
-				nBeforeTax = 1;	//sun: 12, 세금
+				nBeforeTax = 1;	//sun: 12, Tax
 			}
 			
 			char szbuffer[1024];
 			FLIntToString( nCost, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str );
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using the shop with chips (guild war related)
 			if(lpCharacter && lpCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
 			{
 				CString temp;
@@ -4828,7 +4828,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
-//sun: 12, 세금
+//sun: 12, Tax
 			if( CTax::GetInstance()->IsApplyPurchaseTaxRate( pWndShop->m_pMover, pItemElem )
 				&& lpCharacter->m_nVenderType == VENDOR_TYPE_PENYA
 				)
@@ -4841,13 +4841,13 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			}
 		}
 	}
-	else if( flag == APP_SHOP_CART_ ) // 가격은 나는 안나오게 하고 상점 인터페이스에서는 나오게함 42은 상점의 Invantory 개수
+	else if( flag == APP_SHOP_CART_ ) // Price is hidden for me and shown in the shop interface; 42 is the shop's Inventory count
 	{
 		// _JIN_SHOP_CART
-		// 상점
+		// Shop
 		if( pItemElem->GetCost() != 0xffffffff ) 
-		{	// 가격
-			//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		{	// Price
+			//sun: 11, Using the shop with chips (guild war related)
 			CFLWndShop_Cart* pWndShop_Cart = (CFLWndShop_Cart*)GetWndBase( APP_SHOP_CART_ );
 			LPCHARACTER lpCharacter = pWndShop_Cart->m_pMover->GetCharacter();
 			int nCost = 0;
@@ -4858,7 +4858,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 				{
 					nCost = pItemElem->GetCost();
 					nCost = (int)( prj.m_fShopBuyRate * nCost );
-					//sun: 12, 세금
+					//sun: 12, Tax
 					nBeforeTax = nCost;
 					if( CTax::GetInstance()->IsApplyPurchaseTaxRate( pWndShop_Cart->m_pMover, pItemElem ) )
 						nCost += ( static_cast<int>(nCost * CTax::GetInstance()->GetPurchaseTaxRate( pWndShop_Cart->m_pMover )) );
@@ -4868,21 +4868,21 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			}
 
 			nCost = (int)(nCost * prj.m_fShopCost );
-			//sun: 수표 기능 페린 관련
+			//sun: Check feature, Perin related
 			if( pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 				nCost = PERIN_VALUE;
 
 			if( nCost <= 0 )
 			{
 				nCost = 1;
-				nBeforeTax = 1;	//sun: 12, 세금
+				nBeforeTax = 1;	//sun: 12, Tax
 			}
 
 			char szbuffer[1024];
 			FLIntToString( nCost, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str );
-			//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+			//sun: 11, Using the shop with chips (guild war related)
 			if(lpCharacter && lpCharacter->m_nVenderType == 1)
 			{
 				CString temp;
@@ -4892,7 +4892,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
-			//sun: 12, 세금
+			//sun: 12, Tax
 			if( CTax::GetInstance()->IsApplyPurchaseTaxRate( pWndShop_Cart->m_pMover, pItemElem )
 				&& lpCharacter->m_nVenderType == 0
 				)
@@ -4905,7 +4905,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			}
 		}
 	}
-	else if( flag == APP_INVENTORY )	// 인벤토리 / 뱅크 툴팁?
+	else if( flag == APP_INVENTORY )	// Inventory / bank tooltip?
 	{
 							
 		// _JIN_SHOP_CART
@@ -4914,15 +4914,15 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 		case CS_VER1:
 			{
 				CWndShop* pWndShop	= (CWndShop*)GetWndBase( APP_SHOP_ );
-				if( pWndShop )	// 상점을 열엇을때 파는가격도 나와야함
+				if( pWndShop )	// The selling price must also be shown when the shop is open
 				{
 					if( pItemElem->GetCost() != 0xffffffff )
-					{	//	파는가격
+					{	//	Selling price
 						char szbuffer[1024];
 						DWORD dwCostTem = 0;
 						dwCostTem = pItemElem->GetCost() / 4;
 						dwCostTem = (DWORD)( prj.m_fShopSellRate * dwCostTem );
-						//sun: 12, 세금
+						//sun: 12, Tax
 						DWORD dwBeforeTax = dwCostTem;
 						if( CTax::GetInstance()->IsApplySalesTaxRate( g_pPlayer, pItemElem ) )
 							dwCostTem -= ( static_cast<DWORD>(dwCostTem * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
@@ -4930,7 +4930,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						if( dwCostTem < 1 )
 						{				
 							dwCostTem = 1;
-							dwBeforeTax = 1;		//sun: 12, 세금
+							dwBeforeTax = 1;		//sun: 12, Tax
 						}
 
 						FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
@@ -4938,7 +4938,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str );
 						pEdit->AddString( "\n" );
 						pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
-						//sun: 12, 세금
+						//sun: 12, Tax
 						if( CTax::GetInstance()->IsApplySalesTaxRate( g_pPlayer, pItemElem ) )
 						{
 							FLIntToString( dwBeforeTax, szbuffer, _countof( szbuffer ), 10 );
@@ -4955,15 +4955,15 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 		case CS_VER2:
 			{
 				CFLWndShop_Cart* pWndShop_Cart	= (CFLWndShop_Cart*)GetWndBase( APP_SHOP_CART_);
-				if( pWndShop_Cart )	// 상점을 열엇을때 파는가격도 나와야함
+				if( pWndShop_Cart )	// The selling price must also be shown when the shop is open
 				{
 					if( pItemElem->GetCost() != 0xffffffff )
-					{	//	파는가격
+					{	//	Selling price
 						char szbuffer[1024];
 						DWORD dwCostTem = 0;
 						dwCostTem = pItemElem->GetCost() / 4;
 						dwCostTem = (DWORD)( prj.m_fShopSellRate * dwCostTem );
-						//sun: 12, 세금
+						//sun: 12, Tax
 						DWORD dwBeforeTax = dwCostTem;
 						if( CTax::GetInstance()->IsApplySalesTaxRate( g_pPlayer, pItemElem ) )
 							dwCostTem -= ( static_cast<DWORD>(dwCostTem * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
@@ -4971,7 +4971,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						if( dwCostTem < 1 )
 						{				
 							dwCostTem = 1;
-							dwBeforeTax = 1;		//sun: 12, 세금
+							dwBeforeTax = 1;		//sun: 12, Tax
 						}
 
 						FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
@@ -4979,7 +4979,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str );
 						pEdit->AddString( "\n" );
 						pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
-						//sun: 12, 세금
+						//sun: 12, Tax
 						if( CTax::GetInstance()->IsApplySalesTaxRate( g_pPlayer, pItemElem ) )
 						{
 							FLIntToString( dwBeforeTax, szbuffer, _countof( szbuffer ), 10 );
@@ -5001,7 +5001,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 	else if( flag == APP_VENDOR )
 	{
 		if( pItemElem->m_nCost != 0xffffffff )
-		{	// 파는가격
+		{	// Selling price
 			char szbuffer[1024];
 			DWORD dwCostTem = 0;
 			dwCostTem = pItemElem->m_nCost;
@@ -5022,13 +5022,13 @@ void CWndMgr::PutCoolTime( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 	if( dwGroup )
 	{
 		DWORD dwCur = g_tmCurrent;
-		DWORD dwEnd = pMover->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+		DWORD dwEnd = pMover->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 		if( dwEnd != 0 && dwEnd > dwCur )
 		{
-			DWORD dwBase = pMover->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+			DWORD dwBase = pMover->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 			
-			CTimeSpan ct( (dwEnd - dwCur + 500) / 1000 );		// 남은시간을 초단위로 변환해서 넘겨줌, +500 반올림 
-			strTemp.Format( prj.GetText(TID_TOOLTIP_COOLTIME), ct.GetMinutes(), ct.GetSeconds() );		// 남은시간을 분/초 형태로 출력.
+			CTimeSpan ct( (dwEnd - dwCur + 500) / 1000 );		// Converts the remaining time to seconds and passes it, rounded with +500
+			strTemp.Format( prj.GetText(TID_TOOLTIP_COOLTIME), ct.GetMinutes(), ct.GetSeconds() );		// Outputs the remaining time in min/sec form.
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );	
 		}
@@ -5049,14 +5049,14 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 		pEdit->AddString( "\n" );
 		if( pItemSpec->dwCircleTime == 1 )
 		{
-			pEdit->AddString( prj.GetText( TID_GAME_COND_USE ), dwItemColor[g_Option.m_nToolTipText].dwTime ); // 사망시 효과 적용
+			pEdit->AddString( prj.GetText( TID_GAME_COND_USE ), dwItemColor[g_Option.m_nToolTipText].dwTime ); // Apply effect on death
 		}
 		else
 		{
 			CTimeSpan ct( pItemSpec->dwCircleTime );
-			strTemp.Format( "%s : ", prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+			strTemp.Format( "%s : ", prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration :
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime ); 
-			strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+			strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration :
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime ); 
 		}
 	}
@@ -5064,23 +5064,23 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 	time_t t	= pItemElem->m_dwKeepTime - time_null();
 	DWORD dwKeepTimeForTip = pItemElem->m_dwKeepTime;
 
-	//비스 남은 시간 표시( 인벤에 있는,, 아직 사용전이므로 서버데이터가 없다. Prop에서 가져다 쓴다 ( 단위는 분 ) 2009_11_10 
+	//Show Vis remaining time ( for the one in the inventory,, it is not used yet so there is no server data. Take it from Prop ( unit is minutes ) 2009_11_10
 	if( pItemSpec->IsVis( ) ) {
 		/************************************************************************/
-		/* dwSkillTime 이 999999999 이면 영구. 시간 출력 하지 않는다.           */
+		/* If dwSkillTime is 999999999 it is permanent. Do not display the time. */
 		if( pItemSpec->dwSkillTime == 999999999 ) {
 			dwKeepTimeForTip	= 0;
 		}
 		/************************************************************************/
-		else if( t <= 0  )		// 장착된 비스만 유지시간을 받게 되고, 인벤에 위치한 비스는 Prop에서 가져다 써야 함.
+		else if( t <= 0  )		// Only the equipped Vis receives the duration; the Vis in the inventory must take it from Prop.
 		{
 			//	pItemElem->m_dwKeepTime = pItemElem->GetProp()->dwAbilityMin;
-			//	t = (time_t)( pItemElem->m_dwKeepTime * 60.0f );		//분단위 로 바뀜 
+			//	t = (time_t)( pItemElem->m_dwKeepTime * 60.0f );		//>Converted to minutes 
 
 			//gmpbigsun(20110920) : #19403
-			//ItemElem의 포인터에 대해 직접 값을 대입하면 안된다( 스택검사에서 실패뜸 )
+			//Do not assign a value directly to the ItemElem pointer ( fails the stack check )
 			dwKeepTimeForTip = pItemSpec->dwAbilityMin;
-			t = (time_t)( dwKeepTimeForTip * 60.0f );		//분단위 로 바뀜 
+			t = (time_t)( dwKeepTimeForTip * 60.0f );		//Converted to minutes
 		}
 	}
 
@@ -5089,13 +5089,13 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 		if( t > 0 )
 		{
 			CTimeSpan time( t );
-			if( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false )	// 왜 티켓만?
+			if( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false )	// Why only tickets?
 			{
 				str.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(time.GetDays()), time.GetHours(), time.GetMinutes(), time.GetSeconds() );
 			}
 			else
 			{
-				if( pItemSpec->IsVis( ) )		// gmpbigsun : 일, 시간, 분, 초 의 텍스트를 읽어서 알맞게 조합해준다.
+				if( pItemSpec->IsVis( ) )		// gmpbigsun : Reads the day, hour, minute, second texts and combines them appropriately.
 				{
 					CString strDays, strHours, strMinutes, strSeconds;
 					if( time.GetDays() )
@@ -5128,7 +5128,7 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 					str.Format( prj.GetText(TID_PK_LIMIT_DAY), static_cast<int>(time.GetDays()+1) );
 				else if( time.GetHours() )
 					str.Format( prj.GetText(TID_PK_LIMIT_HOUR), time.GetHours() );
-//sun: 11, 기간제 아이템 지속시간 초단위 표기
+//sun: 11, Display timed item duration in seconds
 				else if( time.GetMinutes() )
 					str.Format( prj.GetText(TID_PK_LIMIT_MINUTE), time.GetMinutes() );
 				else
@@ -5149,11 +5149,11 @@ void CWndMgr::PutEndurance( FLItemElem* pItemElem, CEditString* pEdit, int flag 
 void CWndMgr::PutSex( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if( pItemElem->GetProp()->dwItemSex != 0xffffffff )
-	{	// 성별
+	{	// Gender
 		CString strTemp;
-		if( pItemElem->GetProp()->dwItemSex == 0 )	// 남
+		if( pItemElem->GetProp()->dwItemSex == 0 )	// Male
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SEXMALE) );
-		else	// 여
+		else	// Female
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SEXFEMALE) );
 		pEdit->AddString( "\n" );
 		if( pItemElem->GetProp()->dwItemSex == pMover->GetSex() )
@@ -5166,7 +5166,7 @@ void CWndMgr::PutSex( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit 
 void CWndMgr::PutJob( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if( pItemElem->GetProp()->dwItemJob != 0xffffffff )
-	{	// 직업
+	{	// Job
 		CString strTemp;
 		switch( pItemElem->GetProp()->dwItemJob )
 		{
@@ -5305,9 +5305,9 @@ void CWndMgr::PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdi
 {
 	DWORD dwParts = pItemElem->GetProp()->dwParts;
 	CString strTemp;
-	//flyingjin :  장착류와 일반아이템의 필요레벨 표시법 변경 
-	// 장착류 :  최소레벨만 표시
-	// 그외 : 최소 ~ 최대 레벨 표시 
+	//flyingjin :  Changed how the required level is displayed for equipment and general items
+	// Equipment :  show only the minimum level
+	// Others : show minimum ~ maximum level
 
 	int nMaxLevel = pItemElem->GetProp()->nMaxLimitLevel;
 	int nMinLevel = pItemElem->GetProp()->nMinLimitLevel;
@@ -5316,7 +5316,7 @@ void CWndMgr::PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdi
 	{
 		if(dwParts == NULL_ID)
 		{                     
-			if( nMinLevel > 1 || nMaxLevel < MAX_CHARACTER_LEVEL )//최고레벨보다 작을때멘 최소 ~ 최대 레벨표시 
+			if( nMinLevel > 1 || nMaxLevel < MAX_CHARACTER_LEVEL )//Show minimum ~ maximum level only when it is lower than the max level
 			{
 				strTemp.Format( prj.GetText(TID_MMI_TOOLTIP_LEVEL), pItemElem->GetProp()->nMinLimitLevel , pItemElem->GetProp()->nMaxLimitLevel);
 				pEdit->AddString( "\n" );
@@ -5347,7 +5347,7 @@ void CWndMgr::PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdi
 
 void CWndMgr::PutChangedLook( FLItemElem* pItemElem, CEditString* pEdit )
 {
-	//외형변경 정보
+	//Appearance change info
 	DWORD dwIndex = pItemElem->GetLooksChangeItemID( );
 	if( 0 != dwIndex )
 	{	
@@ -5367,7 +5367,7 @@ void CWndMgr::PutWeapon( FLItemElem* pItemElem, CEditString* pEdit )
 	if( pItemElem->GetProp()->dwItemKind3 != IK3_SHIELD )
 	{
 		if( pItemElem->GetProp()->dwHanded != 0xffffffff )
-		{ // 한손무기용 / 양손무기용
+		{ // For one-handed weapon / for two-handed weapon
 			CString strTemp;
 			if( HD_ONE == pItemElem->GetProp()->dwHanded )
 			{
@@ -5396,16 +5396,16 @@ void CWndMgr::PutCommand( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			u_long idPlayer	= static_cast<u_long>( pItemElem->GetCoupleId() );
 
-			//sun: 11, 캐릭터 정보 통합
+			//sun: 11, Character info integration
 			const char* pszPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer );
 
 			CString strDesc;
 			strDesc.Format( prj.GetText( TID_ITEM_COUPLERING_DESC ), pszPlayer? pszPlayer: "" );
-			strTemp.Format( prj.GetText( TID_ITEM_INFO ), strDesc );	// 설명 :
+			strTemp.Format( prj.GetText( TID_ITEM_INFO ), strDesc );	// Description :
 		}
 		else
 		{
-			strTemp.Format( prj.GetText( TID_ITEM_INFO ), pItemElem->GetProp()->szCommand );	// 설명 :
+			strTemp.Format( prj.GetText( TID_ITEM_INFO ), pItemElem->GetProp()->szCommand );	// Description :
 		}
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwCommand );
 	}
@@ -5414,8 +5414,8 @@ void CWndMgr::PutCommand( FLItemElem* pItemElem, CEditString* pEdit )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 툴팁을 출력한다.
-// param	: 아이템, 위치, 영역, 플레그
+// Outputs the item tooltip.
+// param	: item, position, area, flag
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutToolTip_Item( FLItemBase* pItemBase, CPoint point, CRect* pRect, int flag )
@@ -5461,7 +5461,7 @@ void CWndMgr::PutToolTip_Item( FLItemBase* pItemBase, CPoint point, CRect* pRect
 
 void CWndMgr::PutToolTipItemAndSubToolTip( FLItemBase* pItemBase, CPoint point, CRect* pRect, int nFlag )
 {
-	// 다중 툴팁 시스템이 적용되면서 툴팁 출력 전에 툴팁 스위치를 미리 세팅해서 위치를 조정
+	// With the multi tooltip system applied, set the tooltip switch before output to adjust the position
 	g_toolTip.SetSubToolTipNumber( TOOL_TIP_SWITCH_MAIN );
 	PutToolTipParts( pItemBase, point, pRect, nFlag, TOOL_TIP_SWITCH_MAIN );
 	PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
@@ -5646,7 +5646,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	// prop  = red
 
 	//=====================================
-	// 제련
+	// Refine
 	//=====================================
 	switch(pItemProp->dwGeneralEnchantMode)
 	{
@@ -5663,7 +5663,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 
 	//=====================================
-	// 속성 제련
+	// Attribute refine
 	//=====================================
 	switch(pItemProp->dwAttributeEnchantMode)
 	{
@@ -5680,7 +5680,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 
 	//=====================================
-	// 보석 제련
+	// Jewel refine
 	//=====================================
 	switch(pItemProp->dwGemEnchantMode)
 	{
@@ -5698,7 +5698,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	
 
 	//=====================================
-	// 피어싱(바루나 피어싱 포함)
+	// Piercing (including Varuna piercing)
 	//=====================================
 	switch(pItemProp->dwPiercingMode)
 	{
@@ -5715,7 +5715,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 
 	//=====================================
-	// 각성
+	// Awakening
 	//=====================================
 	switch(pItemProp->dwRandomOptionMode)
 	{
@@ -5775,9 +5775,9 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 
 	LPCTSTR szTitle = prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_RESULTTEXT01 );
 	strTemp.Format( "\n %s", szTitle );
-	pEdit->AddString( strTemp.GetString() , 0xffff0000 );		//"[양손 무기 합성 옵션]"
+	pEdit->AddString( strTemp.GetString() , 0xffff0000 );		//"[Two-handed weapon synthesis option]"
 
-	//1. 공격력
+	//1. Attack power
 	int nAddDmg = (int)pItemElem->GetCombinedAddDamage();
 	if( nAddDmg > 0 )
 	{
@@ -5788,13 +5788,13 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 		pEdit->AddString( strTemp.GetString(), 0xffff0000 );
 	}
 
-	//2. 피어싱
+	//2. Piercing
 	PutPiercingOpt( pItemElem, pEdit, 1 );
 
-	//3. 랜덤옵션
+	//3. Random option
 	PutRandomOpt( pItemElem, pEdit, 1 );
 
-	//4. 각성
+	//4. Awakening
 	for( size_t Nth = 0; Nth < pItemElem->GetCombinedRandomOptionExtensionSize(); ++Nth )
 	{
 		WORD wDstID = pItemElem->GetCombinedRandomOptionExtensionDstID( Nth );
@@ -5829,8 +5829,8 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁에 귀속 속성 출력하기
-// param	: 아이템, 문자열
+// Output the binding attribute in the tooltip
+// param	: item, string
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutBind( FLItemElem* pItemElem, CEditString* pEdit )
@@ -5856,8 +5856,8 @@ void CWndMgr::PutBind( FLItemElem* pItemElem, CEditString* pEdit )
 }
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 문자열을 생성한다.
-// param	: 아이템, 문자열, 플레그
+// Creates the tooltip string.
+// param	: item, string, flag
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int flag )
@@ -5892,8 +5892,8 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 	DWORD			dwColorBuf( PutItemName( pItemElem, &strEdit ) );
 
 	PutItemAbilityPiercing( pItemElem, &strEdit, dwColorBuf, flag );
-	PutPetKind( pItemElem, &strEdit );		//gmpbigsun : 아이템 명 다음줄에 펫 종류 ( 리어, 픽업, 버프 ) 삽입 
-	PutBind( pItemElem, &strEdit );			// 귀속 여부 출력 
+	PutPetKind( pItemElem, &strEdit );		//gmpbigsun : Insert the pet type ( Rear, Pickup, Buff ) on the line after the item name
+	PutBind( pItemElem, &strEdit );			// Output binding status
 	PutWeapon( pItemElem, &strEdit );
 	PutSex( pMover, pItemElem, &strEdit );
 	
@@ -5919,7 +5919,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 			else if( pItemElem->m_nResistAbilityOption && ( pItemProp->dwItemKind1 == IK1_WEAPON  || pItemProp->dwItemKind1 == IK1_ARMOR ) )
 				PutItemResist( pItemElem, &strEdit );
 
-			PutBaseResist( pItemElem, &strEdit );	// 속성 저항력
+			PutBaseResist( pItemElem, &strEdit );	// Attribute resistance
 			
 			PutBaseItemOpt( pItemElem, &strEdit );
 
@@ -5931,7 +5931,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 	case IK2_FOOD:
 	case IK2_POTION:
 		{
-			// TODO : property를 던저주고 내부에서 처리는?
+			// TODO : pass the property in and handle it inside?
 			PutMedicine( pItemElem, pItemElem->GetProp()->dwDestParam[0],  pItemProp->nAdjParamVal[0], &strEdit );
 			PutMedicine( pItemElem, pItemElem->GetProp()->dwDestParam[1],  pItemProp->nAdjParamVal[1], &strEdit );
 			break;
@@ -5941,7 +5941,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 			PutBaseItemOpt( pItemElem, &strEdit );
 			break;
 		}
-//sun, 11, 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11, Character seal trade feature world,database,neuz
 	case IK2_SYSTEM:
 		{
 			if( pItemProp->dwItemKind3 == IK3_VIS )
@@ -5964,7 +5964,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 				PutDestParam( pItemProp->dwDestParam[0], pItemProp->dwDestParam[1],
 					pItemProp->nAdjParamVal[0], pItemProp->nAdjParamVal[1], strEdit );
 
-				//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+				//sun: Pet and transformation item toggle buff applied... Neuz, World
 				if( pItemProp->dwActiveSkill != NULL_ID )
 				{
 					SkillProp *pSkillProp;
@@ -5981,7 +5981,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 			}
 			break;
 		}
-	case IK2_ELLDINPOTION:	// 엘딘의 항아리
+	case IK2_ELLDINPOTION:	// Eldin's jar
 		{
 			if( pItemProp->dwItemKind3 == IK3_SAVEPOTION )
 				PutHitPoint( pItemElem, &strEdit );
@@ -5994,7 +5994,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 		}
 	}	// switch( pItemProp->dwItemKind2 )
 
-	//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+	//sun: Pet and transformation item toggle buff applied... Neuz, World
 	if( pItemElem->IsEatPet() )
 	{
 		if( pItemProp->dwActiveSkill != NULL_ID )
@@ -6016,26 +6016,26 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 		PutVisPetInfo( pItemElem, &strEdit );
 	}
 
-	PutCoolTime( pMover, pItemElem, &strEdit );			// 쿨타임
-	PutEndurance( pItemElem, &strEdit, flag );			// 내구력
-	PutKeepTime( pItemElem, &strEdit );					// 사용할수 있는 시간
+	PutCoolTime( pMover, pItemElem, &strEdit );			// Cooldown
+	PutEndurance( pItemElem, &strEdit, flag );			// Durability
+	PutKeepTime( pItemElem, &strEdit );					// Usable time
 	PutJob( pMover, pItemElem, &strEdit );
 	PutLevel( pMover, pItemElem, &strEdit );	
-	PutChangedLook( pItemElem, &strEdit );				//외형변경
-	PutCommand( pItemElem, &strEdit );					// 용도 
-	PutItemGold( pMover, pItemElem, &strEdit, flag );	// 가격
+	PutChangedLook( pItemElem, &strEdit );				//Appearance change
+	PutCommand( pItemElem, &strEdit );					// Purpose
+	PutItemGold( pMover, pItemElem, &strEdit, flag );	// Price
 	PutSetItemOpt( pMover, pItemElem, &strEdit );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 	if( pItemProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet )//&& pItemElem->m_pPet->GetLevel() != PL_EGG )
 		PutPetInfo( pItemElem, &strEdit );
-	if( pItemProp->dwID == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) ) //먹이 주머니 툴팁
+	if( pItemProp->dwID == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) ) //Feed pouch tooltip
 		PutPetFeedPocket( pItemElem, &strEdit );
 
-	PutPiercingOpt( pItemElem, &strEdit );				//sun: 12, 무기 피어싱
+	PutPiercingOpt( pItemElem, &strEdit );				//sun: 12, Weapon piercing
 
 
 
-//sun: 12, 무기 피어싱
+//sun: 12, Weapon piercing
 	if( (pItemProp->dwItemKind2 == IK2_WEAPON_DIRECT || pItemProp->dwItemKind2 == IK2_WEAPON_MAGIC) && 
 		(pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE 
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
@@ -6062,10 +6062,10 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 		PutBarunaPearcing(pItemElem, &strEdit);
 	}
 
-	PutAwakeningBlessing( pItemElem, &strEdit );		//sun: 11, 각성, 축복
-	// 위치 변경 16.01.27
+	PutAwakeningBlessing( pItemElem, &strEdit );		//sun: 11, Awakening, Blessing
+	// Position changed 16.01.27
 
-	//양손무기 옵션
+	//Two-handed weapon option
 	if( pItemElem->IsSetCombinedOption( ) )
 	{
 		PutTHCombinedOption(pItemElem, &strEdit );
@@ -6077,7 +6077,7 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 {
 	CString string;
 	char statebuf[30] = {0,};
-	// 블록 상태( 블록상태면 빨간색 )
+	// Block state ( red if in block state )
 	if( g_Neuz.m_nCharacterBlock[SelectCharacter] )
 	{
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -6087,15 +6087,15 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 	}
 	else
 		string.Format( "#b#cffff0000%s\nConnet Cut#nc#nb", g_Neuz.m_apPlayer[SelectCharacter]->GetName() );
-	// 성별
+	// Gender
 	if(	g_Neuz.m_apPlayer[SelectCharacter]->GetSex() )
 		FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOLTIP_SEXFEMALE) );
 	else
 		FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOLTIP_SEXMALE) );
 	string += '\n'; string += statebuf;
 
-	// 레벨
-//sun: 10차 전승시스템	Neuz, World, Trans
+	// Level
+//sun: 10th Succession system Neuz, World, Trans
 	if(g_Neuz.m_apPlayer[SelectCharacter]->IsMaster())
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_LEVEL), g_Neuz.m_apPlayer[SelectCharacter]->m_nLevel );
@@ -6136,7 +6136,7 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 	FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_INT), g_Neuz.m_apPlayer[SelectCharacter]->m_Stat.GetInt() );
 	string += '\n'; string += statebuf;
 				
-	// 직업
+	// Job
 	FLSPrintf( statebuf, _countof( statebuf ), "%s : %s", prj.GetText(TID_APP_CHARACTER_JOB), prj.m_aJob[ g_Neuz.m_apPlayer[SelectCharacter]->m_nJob ].szName );
 	string += '\n'; string += statebuf;
 
@@ -6145,7 +6145,7 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 	g_toolTip.PutToolTip( SelectCharacter, strEdit, *pRect, point, 3 );
 }
 
-// 숏컷으로 스킬 실행하기.
+// Execute a skill via shortcut.
 void CWndMgr::UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx )
 {
 	LPSKILL lpSkill = g_pPlayer->GetSkill( dwType, dwSkillIdx );
@@ -6157,10 +6157,10 @@ void CWndMgr::UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx )
 			dwObjId = pCtrl->GetId();
 
 		{
-			// 스킬바 사용중일때는 핫키로 스킬사용 안됨. / 타겟이 무버여야만함.
+			// Skills cannot be used via hotkey while the skill bar is in use. / The target must be a mover.
 			if( ((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->m_nExecute == 0 && (pCtrl == NULL || (pCtrl && pCtrl->GetType() == OT_MOVER)) )	
 			{
-//				if( ((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->m_nExecute )	// 단축키로 스킬을 실행했을때 액션슬롯으로 실행상태였다면 그것을 취소시킴.
+//				if( ((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->m_nExecute )	// >If a skill was executed by hotkey while in the action-slot execution state, cancel it.
 //					((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->OnCancelSkill();
 				int nResult = 0;
 				
@@ -6176,14 +6176,14 @@ void CWndMgr::UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx )
 					g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );
 				}
 
-				if( nResult )		// 실행할 명령을 셋팅. 이동 + 스킬사용이 합쳐진 명령.
+				if( nResult )		// Set the command to execute. A command combining movement + skill use.
 				{
 					g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );
 				} else
-				// 공격중이라 스킬 사용이 씹혔으면
+				// If the skill use was ignored because of attacking
 				if( g_pPlayer->m_pActMover->IsActAttack() )
 				{
-					// 다음 턴때 이 스킬을 예약시켜둠.
+					// Reserve this skill for the next turn.
 					g_WndMng.m_pWndWorld->SetNextSkill( dwSkillIdx );
 				}				
 			}
@@ -6198,7 +6198,7 @@ BOOL CWndMgr::ScreenCapture()
 	char	filename[ _MAX_PATH ] = "";
 	FILE	*fp;
 
-//sun: 11, JPG포맷으로 캡쳐
+//sun: 11, Capture in JPG format
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 	{
 		{
@@ -6238,7 +6238,7 @@ BOOL CWndMgr::ScreenCapture()
 	return TRUE;
 }
 
-//sun: 11, JPG포맷으로 캡쳐
+//sun: 11, Capture in JPG format
 BOOL CWndMgr::SaveJPG( LPCTSTR lpszName )
 {
 	IDirect3DSurface9* pDestSurface;
@@ -6400,7 +6400,7 @@ BOOL CWndMgr::CloseCollecting()
 
 void CWndMgr::UpdateContentsByBuff( WORD wType, WORD wID )
 {
-	//버프로 인해 컨텐츠가 업데이트 되어야 하는경우 처리
+	//Handling when the contents must be updated due to a buff
 	PT_ITEM_SPEC pItemProp = NULL; 
 	if( wType == BUFF_ITEM )
 		pItemProp = g_xSpecManager->GetSpecItem( wID );
@@ -6487,7 +6487,7 @@ CWndInstantMsg* CWndMgr::OpenInstantMsg( LPCTSTR lpszFrom )
 		int nNumHeight = rcWnd.Height() / rcMsg.Height();
 		int nNumWidth = rcWnd.Width() / rcMsg.Width();
 
-		int nCount = ( nNumber / nNumHeight ) + 1; // +1안해주면 화면을 벗어난 곳에 열림 
+		int nCount = ( nNumber / nNumHeight ) + 1; // Without +1 it opens off-screen
 		int nCount2 = ( nNumber % nNumHeight ) + 1;
 
 		CPoint pt( rcWnd.right - ( rcMsg.Width() * nCount ) , rcWnd.bottom - ( rcMsg.Height() * nCount2 ) );
@@ -6497,14 +6497,14 @@ CWndInstantMsg* CWndMgr::OpenInstantMsg( LPCTSTR lpszFrom )
 	}
 	return pWndMessage;
 }
-// 레지스트 인포를 얻는다.
+// Gets the registry info.
 LPWNDREGINFO CWndMgr::GetRegInfo( DWORD dwWndId  )
 {
 	LPWNDREGINFO pWndRegInfo = NULL;
 	m_mapWndRegInfo.Lookup( dwWndId, (void*&)pWndRegInfo );
 	return pWndRegInfo;
 }		
-// 컬런트 윈도가 닫힐 때 호출 됨 
+// Called when the current window is closed
 BOOL CWndMgr::PutRegInfo( CWndNeuz* pWndNeuz, BOOL bOpen )
 {
 	LPWNDREGINFO pWndRegInfo = NULL;
@@ -6543,13 +6543,13 @@ BOOL CWndMgr::PutRegInfo( CWndNeuz* pWndNeuz, BOOL bOpen )
 		m_mapWndRegInfo.SetAt( pWndNeuz->GetWndId(), pWndRegInfo );
 	return TRUE;
 }
-// 로드한 레지스트리인포를 세트할때 
+// When setting the loaded registry info
 BOOL CWndMgr::PutRegInfo( LPWNDREGINFO lpRegInfo )
 {
 	LPWNDREGINFO pWndRegInfo = NULL;
 	if( m_mapWndRegInfo.Lookup( lpRegInfo->dwWndId, (void*&)pWndRegInfo ) == TRUE )
 	{
-		// 갱신 
+		// Refresh
 		SAFE_DELETE( pWndRegInfo->lpArchive );
 		memcpy( pWndRegInfo, lpRegInfo, sizeof( WNDREGINFO ) );
 		if( lpRegInfo->dwSize )
@@ -6597,7 +6597,7 @@ BOOL CWndMgr::SaveRegInfo( LPCTSTR lpszFileName )
 			file.Write( pWndRegInfo->lpArchive, pWndRegInfo->dwSize );
 	}
 	file.Close();
-	// resolution 파일 만들기. 현재 사이즈로 저장
+	// Create the resolution file. Save with the current size.
 	if( file.Open( "resolution", "wb" ) == FALSE )
 		return FALSE;
 	file.PutDW( g_Option.m_nResWidth );
@@ -6614,11 +6614,11 @@ BOOL CWndMgr::LoadRegInfo( LPCTSTR lpszFileName )
 		int nWidth = file.GetDW();
 		int nHeight = file.GetDW();
 		file.Close();
-		// 해상도가 같으면 변경이 없는 상태다. 레지스트 파일 읽기 
+		// If the resolution is the same, there is no change. Read the registry file
 		if( g_Option.m_nResWidth == nWidth && g_Option.m_nResHeight == nHeight )
 		{
 			bResult = TRUE;
-			// 사이즈 저장 파일 로드 
+			// Load the size save file
 			if( file.Open( lpszFileName, "rb" ) == FALSE )
 				return FALSE;
 			DWORD dwRegVersion = file.GetDW();
@@ -6642,7 +6642,7 @@ BOOL CWndMgr::LoadRegInfo( LPCTSTR lpszFileName )
 				}
 				else
 					wndRegInfo.lpArchive = NULL;
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 				if(wndRegInfo.rect.left < 0 )
 					wndRegInfo.rect.left = 0;
 				if(wndRegInfo.rect.top < 0)
@@ -6707,7 +6707,7 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 
 	CString strTemp( _T("") );
 	CString strSignAdj( _T("") );
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 	if( dwDst1 != NULL_ID && dwDst1 != 0 && dwDst1 != DST_CHRSTATE )
 	{
 		int nAdj = dwAdj1;
@@ -6732,7 +6732,7 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 		str.AddString(strTemp, pFontColorWndMgr->m_stBuffSkillToolTipAbility.GetFontColor() );
 	}
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system Neuz, World, Trans
 	if( dwDst2 != NULL_ID && dwDst2 != 0 && dwDst2 != DST_CHRSTATE )
 	{
 		int nAdj = dwAdj2;
@@ -6763,8 +6763,8 @@ BOOL IsEquipedRequireVis( FLItemElem* pPetItem, DWORD visIndex, BOOL bSelfCheck 
 
 
 //---------------------------------------------------------------------------------------------
-// 툴팁 출력 ( 필요 비스 )
-// param	: 아이템, 툴팁 문자열
+// Output tooltip ( required Vis )
+// param	: item, tooltip string
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
@@ -6782,7 +6782,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 	BYTE	byVisState( FAILED_BOTH_NEEDVIS );
 
 	FLItemElem* pPetItem( g_pPlayer->GetVisPetItem() );
-	if( NULL == pPetItem ) // 버프펫이 소환되어 있지 않은 상태
+	if( NULL == pPetItem ) // State in which no buff pet is summoned
 		byVisState = FAILED_BOTH_NEEDVIS;
 	else
 		byVisState = g_pPlayer->IsSatisfyNeedVis( pPetItem, pItemPropVis );
@@ -6824,7 +6824,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 	if( !pItemElem )
 		return;
 
-	//펫의 정보 (비스들의 총합 )
+	//Pet info ( total of Vis )
 	std::map< int, int > cTotalOpt;
 	std::map< int, int >::iterator iter;
 	CString strTemp, strTemp2;
@@ -6833,7 +6833,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 
 	int availableSlot = pItemElem->GetGeneralPiercingSize( );
 	
-	// 장착된 모든 비스의 능력치 더하기 
+	// Add up the stats of all equipped Vis
 	for( int ia = 0; ia < availableSlot; ++ia )
 	{
 		DWORD index = pItemElem->GetGeneralPiercingItemID( ia );
@@ -6846,7 +6846,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 
 		BOOL bOK = g_pPlayer->IsSatisfyNeedVis( pItemElem, pProp );		
 
-		if( SUCCSESS_NEEDVIS == bOK )		//OK 활성중임.
+		if( SUCCSESS_NEEDVIS == bOK )		//OK it is active.
 		{
 			for( int iaa = 0; iaa < MAX_PROP; ++iaa )
 			{
@@ -6863,7 +6863,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 		}
 	}
 
-	//전부 더해진 옵션에 대해서 출력 
+	//Output the sum of all options
 	for( iter = cTotalOpt.begin(); iter != cTotalOpt.end(); ++iter )
 	{
 		int nDst = iter->first;
@@ -6884,7 +6884,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwPiercing );
 	}
 
-	//장착된 비스 이름 + 남은 시간 출력 
+	//Output equipped Vis name + remaining time
 	for( int ib = 0; ib < MAX_VIS; ++ib )
 	{
 		DWORD index = pItemElem->GetGeneralPiercingItemID( ib );
@@ -6895,7 +6895,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 				continue;
 
 			/************************************************************************/
-			/* dwSkillTime 이 999999999 이면 영구. 시간 출력 하지 않는다.           */
+			/* If dwSkillTime is 999999999 it is permanent. Do not display the time. */
 			/************************************************************************/
 			if( pProp->dwSkillTime == 999999999 ) {
 				continue;
@@ -6906,9 +6906,9 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 			time_t t = dwKeepTime - time_null();
 			CTimeSpan ct( t );
 
-			//strTemp2.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+			//strTemp2.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// >Duration :
 			
-		//	strTemp2.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+		//	strTemp2.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// >Duration :
 			LONG nDay	= (LONG)( ct.GetDays() );
 			LONG nHour	= ct.GetHours();
 			LONG nMin	= ct.GetMinutes();
@@ -6942,7 +6942,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 			}
 			else 
 			{
-				strTemp2.Format( GETTEXT( TID_GAME_TOOLTIP_TIMEOUT ) ); //"시간 만료" 
+				strTemp2.Format( GETTEXT( TID_GAME_TOOLTIP_TIMEOUT ) ); //"Time expired"
 			}
 
 			strTemp = pProp->szName + CString(" (") + strTemp2 + CString(")");
@@ -6960,26 +6960,26 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 
 void CWndMgr::PutPetKind( FLItemElem* pItemElem, CEditString* pEdit )
 {
-	// PET 종류 입력 
+	// Enter the PET type
 	CString strTemp;
 	
 	if( pItemElem->IsEatPet() )
 	{
 		if( pItemElem->IsVisPet( ) )
 		{
-			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_BUFF) );		//버프펫 
+			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_BUFF) );		//Buff pet
 		//	pEdit->AddString( strTemp, GETTEXTCOLOR(TID_TOOLTIP_PET_BUFF) );
 		}
 		else 
 		{
-			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_PICKUP) );	// 픽업펫
+			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_PICKUP) );	// Pickup pet
 		//	pEdit->AddString( strTemp, GETTEXTCOLOR(TID_TOOLTIP_PET_PICKUP) );
 		}
 	}
 
 	if( pItemElem->IsEgg( ) )
 	{
-		strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_REAR) );	//리어펫 
+		strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_REAR) );	//Rear pet
 		//pEdit->AddString( strTemp, GETTEXTCOLOR(TID_TOOLTIP_PET_REAR) );
 	}
 
@@ -6995,10 +6995,10 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 
 	if( g_pPlayer->HasActivatedVisPet( ) )
 	{	
-		// 다음은 버프펫이 활성화 된 상태에서만 불려야 한다.
+		// The following must be called only when the buff pet is active.
 		if( pItemProp->IsVis( ) )
 		{
-			// gmpbigsun : 비스를 장착하기전 확인창 
+			// gmpbigsun : Confirmation window before equipping Vis
 			if( !g_WndMng.m_pWndBuffPetStatus )
 			{
 				g_WndMng.m_pWndBuffPetStatus = new CWndBuffPetStatus;
@@ -7024,8 +7024,8 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 
 	if( pItemProp->IsPickupToBuff( ) )
 	{
-		// 버프펫으로 변환시키는 아이템 처리 
-		// gmpbigsun : 픽업펫은 클라에서 정보를 가지고 있지 않다. 고로 사용시 확인창만 띄워주고 나머진 서버에서..
+		// Handling items that convert into a buff pet
+		// gmpbigsun : The client has no info on pickup pets. So on use, only show the confirmation window and the server handles the rest..
 		SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 
 		g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -7042,12 +7042,12 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 	}
 
 	//gmpbigsun : 
-	//1.각성보호 확인창 으로 넘김 
-	//2.확인창에서 OK시 패킷쏴줌
+	//1. Pass to the awakening protection confirmation window
+	//2. On OK in the confirmation window, send the packet
 
 	if( ITEM_INDEX( 26961, II_SYS_SYS_SCR_AWAKESAFE ) == pItem->m_dwItemId )
 	{
-		//각성보호 두루마리
+		//Awakening protection scroll
 		SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 
 		g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -7063,7 +7063,7 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		return TRUE;
 	}
 
-	//이실루트의 횟불 : 던젼지역 지도오픈
+	//Torch of Isilut: opens the dungeon area map
 	if( IK3_MAPOPEN_DUNGEON == pItemProp->dwItemKind3 )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
@@ -7074,7 +7074,7 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		pWnd->m_dwItemId = pItem->m_dwObjId;
 		pWnd->m_objid = g_pPlayer->GetId();
 		pWnd->m_dwItemIndex = pItemProp->dwID;
-		// %s 아이템을 사용할 경우 해당 지도가 팝업되며 아이템은 소멸 됩니다
+		// When the %s item is used, that map pops up and the item disappears
 		pWnd->m_strTitleString.Format(GETTEXT( TID_MMI_CASHMAP_MAPITEMUSE01 ), pItemProp->szName );	
 		
 		pWnd->m_eSection = CWndConfirmVis::ETC_CASHITEM;
@@ -7146,7 +7146,7 @@ DWORD CWndMgr::GetItemTitleTextColor( FLItemElem* pItemElem )
 }
 #endif // __HYPERLINK_ITEM16
 
-//sun: 8차, 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off Neuz
+//sun: 8th, 'T' key usage, hide opponent level, toggle all screen windows On/Off Neuz
 void CWndMgr::ClearAllWnd()
 {
 	CWndNeuz* pWndBase;
@@ -7175,7 +7175,7 @@ void CWndMgr::ClearAllWnd()
 		if(pWndChat != NULL && pWndChat->m_bChatLog)
 			m_pWndChatLog->SetVisible(FALSE);
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 		CWndPetStatus* pWndPetStatus = (CWndPetStatus*)g_WndMng.GetWndBase( APP_PET_STATUS );
 		if(pWndPetStatus != NULL)
 			pWndPetStatus->SetVisible(FALSE);
@@ -7192,12 +7192,12 @@ void CWndMgr::ClearAllWnd()
 		if( pWndQuestQuickInfo )
 			pWndQuestQuickInfo->SetVisible( FALSE );
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret room
 		CWndSecretRoomQuick* pWndSecretRoomQuick = (CWndSecretRoomQuick*)g_WndMng.GetWndBase( APP_SECRETROOM_QUICK );
 		if(pWndSecretRoomQuick != NULL)
 			pWndSecretRoomQuick->SetVisible(FALSE);
 
-		//gmpbigsun( 20110526 ) : 이제는 태스크바도 없앨수있다.
+		//gmpbigsun( 20110526 ) : Now the taskbar can be removed too.
 		CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 		if( pTaskBar )
 		{
@@ -7248,7 +7248,7 @@ void CWndMgr::RestoreWnd()
 				pAdvMgr->SetVisible( TRUE );
 		}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 		CWndPetStatus* pWndPetStatus = (CWndPetStatus*)g_WndMng.GetWndBase( APP_PET_STATUS );
 		if(pWndPetStatus != NULL)
 			pWndPetStatus->SetVisible(TRUE);
@@ -7257,7 +7257,7 @@ void CWndMgr::RestoreWnd()
 		if(pWndBuffPetStatus != NULL)
 			pWndBuffPetStatus->SetVisible(TRUE);
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret room
 		CWndSecretRoomQuick* pWndSecretRoomQuick = (CWndSecretRoomQuick*)g_WndMng.GetWndBase( APP_SECRETROOM_QUICK );
 		if(pWndSecretRoomQuick != NULL)
 			pWndSecretRoomQuick->SetVisible(TRUE);
@@ -7286,7 +7286,7 @@ CWndBase* CWndMgr::GetWndVendorBase( void )
 	return GetWndBase( APP_VENDOR_REVISION );
 }
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 DWORD CWndMgr::GetDSTStringId(int nDstParam)
 {
 	for( int i=0; ; ++i )
@@ -7308,7 +7308,7 @@ BOOL CWndMgr::IsDstRate(int nDstParam)
 
 void CWndMgr::FormalizeChatString( CString & str )
 {	// 康: 2008-07-18
-	// "을 이용하여 클라이언트 명령어 파싱을 무시하는 행위를 막기 위한 것
+	// This is to prevent ignoring client command parsing by using "
 	str.TrimLeft();
 	str.TrimRight();
 
@@ -7329,7 +7329,7 @@ void CWndMgr::CloseFuncApp()
 {
 #ifdef __SKILL_UI16
 	CWndSkill_16* pSkillTree = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession system related Clienet
 	CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
     if(pSkillTree)
@@ -7415,30 +7415,30 @@ void CWndMgr::CloseFuncApp()
 		pWndCoupleManager->Destroy();
 	}
 }
-void CWndMgr::CloseBoundWindow(void) // 아이템이 걸려 있거나, 아이템을 조작할 가능성이 있는 모든 창을 강제로 닫는다.
+void CWndMgr::CloseBoundWindow(void) // Forcibly closes all windows that hold items or may manipulate items.
 {
-	SAFE_DELETE( m_pWndPiercing );				// 피어싱
-	SAFE_DELETE( m_pWndChangeWeapon );			// 유니크 웨폰, 얼터멋 웨폰 변환 창
-	SAFE_DELETE( m_pWndRemoveAttribute );		// 속성제련 제거
-	SAFE_DELETE( m_pWndRemovePiercing );		// 피어싱 옵션 제거
-	SAFE_DELETE( m_pWndRemoveJewel );			// 얼터멋 웨폰 보석 제거
-	SAFE_DELETE( m_pWndSmeltMixJewel );			// 오리칼쿰, 문스톤 합성창
-	SAFE_DELETE( m_pWndSmeltJewel );			// 보석 합성 창
+	SAFE_DELETE( m_pWndPiercing );				// Piercing
+	SAFE_DELETE( m_pWndChangeWeapon );			// Unique weapon, Ultimate weapon conversion window
+	SAFE_DELETE( m_pWndRemoveAttribute );		// Remove attribute refine
+	SAFE_DELETE( m_pWndRemovePiercing );		// Remove piercing option
+	SAFE_DELETE( m_pWndRemoveJewel );			// Remove Ultimate weapon jewel
+	SAFE_DELETE( m_pWndSmeltMixJewel );			// Orichalcum, Moonstone synthesis window
+	SAFE_DELETE( m_pWndSmeltJewel );			// Jewel synthesis window
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-	SAFE_DELETE( m_pWndNewSmeltJewel );			// 보석 합성 창(아이콘)
+	SAFE_DELETE( m_pWndNewSmeltJewel );			// Jewel synthesis window (icon)
 #endif
-	SAFE_DELETE( m_pWndExtraction );			// 보석 추출창
-	SAFE_DELETE( m_pWndLvReqDown );				// 착용레벨 하락 해지창
-	SAFE_DELETE( m_pWndBlessingCancel );		// 여신의 축복 취소
-	SAFE_DELETE( m_pWndBank );					// 은행
-	SAFE_DELETE( m_pWndGuildBank );				// 길드창고
-	SAFE_DELETE( m_pWndPost );					// 우편
-	SAFE_DELETE( m_pWndUpgradeBase );			// 제련
+	SAFE_DELETE( m_pWndExtraction );			// Jewel extraction window
+	SAFE_DELETE( m_pWndLvReqDown );				// Wear level decrease release window
+	SAFE_DELETE( m_pWndBlessingCancel );		// Cancel goddess's blessing
+	SAFE_DELETE( m_pWndBank );					// Bank
+	SAFE_DELETE( m_pWndGuildBank );				// Guild warehouse
+	SAFE_DELETE( m_pWndPost );					// Mail
+	SAFE_DELETE( m_pWndUpgradeBase );			// Refine
 #ifdef CARD_UPGRADE_SYSTEM
-	SAFE_DELETE( m_pWndCardUpgrade );					// 카드 업그레이드
+	SAFE_DELETE( m_pWndCardUpgrade );					// Card upgrade
 #endif	// CARD_UPGRADE_SYSTEM
 #ifdef COSTUME_UPGRADE_MIX
-	SAFE_DELETE( m_pWndSmeltItemMix );						// 아이템합성
+	SAFE_DELETE( m_pWndSmeltItemMix );						// Item synthesis
 #endif
 
 	/*CWndElldinsJar* pWndElldinsJar = (CWndElldinsJar*)g_WndMng.GetWndBase( APP_ELLDINPOTION );
@@ -7462,9 +7462,9 @@ void CWndMgr::CloseBoundWindow(void) // 아이템이 걸려 있거나, 아이템을 조작할 가
 		break;
 	}
 
-	SAFE_DELETE( m_pWndSmeltSafety );			// 안전 제련
-	SAFE_DELETE( m_pWndSmeltSafetyConfirm );	// 제련 확인
-	SAFE_DELETE( m_pWndEquipBindConfirm );		// 귀속 확인
+	SAFE_DELETE( m_pWndSmeltSafety );			// Safe refine
+	SAFE_DELETE( m_pWndSmeltSafetyConfirm );	// Refine confirmation
+	SAFE_DELETE( m_pWndEquipBindConfirm );		// Binding confirmation
 
 	//_JIN_ITEM_CANCELLATION
 	switch(_GetContentState(CT_CANCELLATION))
@@ -7488,8 +7488,8 @@ void CWndMgr::CloseBoundWindow(void) // 아이템이 걸려 있거나, 아이템을 조작할 가
 
 
 	// lenahyang
-	// 월드 이동 시 단축 슬롯을 마우스에 들고 있을 경우 크레쉬 발생
-	// 단축 슬롯 초기화
+	// A crash occurs when moving worlds while holding a shortcut slot with the mouse
+	// Reset shortcut slots
 	m_GlobalShortcut.Empty();
 }
 
@@ -7542,20 +7542,20 @@ BOOL CWndMgr::IsShortcutCommand( void ) const
 
 void CWndMgr::RegisterCustomChild( CWndBase*& pWndChild )
 {
-	//이미 선언되어있는 멤버변수를 생성시간에 초기화및 등록을 담당 
-	//주의!! CWndWorld처럼 등록은 되어있으돼, 다른곳에서 생성 삭제를 하는경우 등록이 되어서는 아니된다.
-	//예외로 다른곳에서 삭제를 할때 멤버변수 초기화를 책임진다는 가정하에 등록가능
+	//Handles initialization and registration of already declared member variables at creation time
+	//Caution!! Like CWndWorld, if it is registered but created/deleted elsewhere, it must not be registered.
+	//As an exception, it can be registered on the assumption that member variable initialization is handled when deleting elsewhere
 
 	vecWndIter iter = std::find( m_vecChildWnds.begin(), m_vecChildWnds.end(), &pWndChild );
 	if( iter != m_vecChildWnds.end() )
 	{
-		//이미 등록된 ChildWnd, 값만 바꾼다
+		//Already registered ChildWnd, only change the value
 		CWndBase** ppWnd = *iter;
 		ppWnd = &pWndChild;
 	}
 	else
 	{
-		pWndChild = NULL;		//초기화
+		pWndChild = NULL;		//Initialize
 		m_vecChildWnds.push_back( &pWndChild );
 	}
 }
@@ -7575,8 +7575,8 @@ void CWndMgr::DeleteAllCustomChild( )
 
 void CWndMgr::PreDelete( CWndBase* pBase )
 {
-	//AutoFree가 있어서 -_-; 에효
-	//AutoFree이전에 해야할 일을 한다.
+	//Because of AutoFree -_-; sigh
+	//Do what must be done before AutoFree.
 	for( vecWndIter iter = m_vecChildWnds.begin(); iter != m_vecChildWnds.end(); ++iter )
 	{
 		CWndBase** ppWnd = *iter;
@@ -7592,7 +7592,7 @@ BOOL CWndMgr::IsMakingRevivalWnd( )
 {
 	BOOL bOK = TRUE;
 
-	//case1 : 이벤트 아레나에서는 금지
+	//case1 : prohibited in the event arena
 	if( g_pPlayer )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld( );
@@ -7667,7 +7667,7 @@ int _GetHeadQuest( const int nQuest )
 	QuestProp* pProp = prj.m_aPropQuest.GetAt( nQuest );
 	int nMaxLoop = 0;
 
-	while( pProp )	// 트리구조이기때문에 root를 찾아야 분류를 알수있다.
+	while( pProp )	// It is a tree structure, so the root must be found to know the classification.
 	{
 		switch( pProp->m_nHeadQuest )
 		{
@@ -7696,7 +7696,7 @@ int _GetHeadQuest( const int nQuest )
 
 int _CalcQuestEmotionOffset( const int nHeadQuest, const int nOffset )
 {
-	//퀘스트 이모티콘 texture set의 offset값이다.
+	//Offset value of the quest emoticon texture set.
 
 	int nRst = 0;
 	switch( nHeadQuest )
@@ -7746,9 +7746,9 @@ void CWndMgr::AlighWindow( CRect rcOld, CRect rcNew )
 
 
 //---------------------------------------------------------------------------------------------
-// 공용 개수 입력 창 생성하기
+// Create common quantity input window
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 CWndCommonInputCount* CWndMgr::GetWndCommonInputCount( CWndBase* pParentWnd )
 {

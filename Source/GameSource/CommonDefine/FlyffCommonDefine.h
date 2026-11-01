@@ -19,9 +19,9 @@ enum	_CONNECT_LEVEL
 //_SUN_CHECKDATA_
 enum _CLIENT_ERRORS
 {
-	CLERR_PENYA_OVERLIMIT_P	=	100,		// 개인 페냐 한계초과
-	CLERR_PENYA_UNDERZERO,					// 페냐( < 0 )
-	CLERR_OVERNUMBER,						// 갯수, 수량이 잘못된 경우
+	CLERR_PENYA_OVERLIMIT_P	=	100,		// Personal Penya limit exceeded
+	CLERR_PENYA_UNDERZERO,					// Penya( < 0 )
+	CLERR_OVERNUMBER,						// When the count or quantity is wrong
 };
 
 const DWORD  MAX_PEYNA_PERSON = 0x7fffffff;		
@@ -36,7 +36,7 @@ namespace std
 	
 }  
 
-#ifdef _DEBUG			//디버그 모드에서만 작동하는 코드 
+#ifdef _DEBUG			//Code that works only in debug mode
 #define DEBUG_EXCUTE( exc )			do{		exc;		}while(0)
 #define DEBUG_ASSERT( x )		do{ if( x == false ) RELEASE_BREAK; }while(0)
 #define DEBUG_BREAK				RELEASE_BREAK
@@ -53,7 +53,7 @@ namespace std
 #define		_MAX_COUPON_NUMBER_LEN		14
 
 
-#define		_MAX_ES_SCROLL_NUM			5	// 최대 사용 개수( 위 스크롤 사용 최대값이 증가할 시 같이 증가시켜 주세요..)
+#define		_MAX_ES_SCROLL_NUM			5	// Maximum use count (increase this together when the maximum use of the above scroll increases..)
 
 
 
@@ -68,7 +68,7 @@ namespace std
 #define		_MAX_ENCHANT_LEVEL_COSTUME			10
 #endif
 
-#define		_MAX_ENCHANT_LEVEL					20	// 제련 맥스치가 수정될 경우 같이 수정해주세요..
+#define		_MAX_ENCHANT_LEVEL					20	// Modify this together when the refine maximum is changed..
 
 
 
@@ -103,9 +103,9 @@ enum
 //////////////////////////////////////////////////////////////////////////
 
 //////////////////////////////////////////////////////////////////////////
-#define BIND_CONDITION_NOTBIND				0	// 귀속 안됨
-#define BIND_CONDITION_GET					1	// 획득 시 귀속
-#define BIND_CONDITION_USE					2	// 사용(착용) 시 귀속
+#define BIND_CONDITION_NOTBIND				0	// Not bound
+#define BIND_CONDITION_GET					1	// Bound on acquisition
+#define BIND_CONDITION_USE					2	// Bound on use (equip)
 //////////////////////////////////////////////////////////////////////////
 
 //////////////////////////////////////////////////////////////////////////
@@ -129,7 +129,7 @@ enum E_REWARD_TYPE
 };
 
 //////////////////////////////////////////////////////////////////////////
-//윈도우메세지 박스에서 사용하는 버튼종류
+//Button types used in the window message box
 #define MB_CANCEL           0x00000006L
 
 

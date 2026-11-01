@@ -24,24 +24,24 @@ bool	FLItemAction_PartyLevelUp::Use( FLWSUser & kUser, FLItemElem & kItemElem, C
 	CParty* pParty	= g_PartyMng.GetParty( kUser.m_idparty );
 	if( pParty == NULL )
 	{
-		kUser.AddDefinedText( TID_MMI_PARTYMASSAGEERROR02 );	// 극단 소속이 아닐 경우
+		kUser.AddDefinedText( TID_MMI_PARTYMASSAGEERROR02 );	// If not in a party
 		return false;
 	}
 
 	if( pParty->IsLeader( kUser.m_idPlayer ) == FALSE )
 	{
-		kUser.AddDefinedText( TID_MMI_PARTYMASSAGEERROR01 );	// 단장이 아닐 경우
+		kUser.AddDefinedText( TID_MMI_PARTYMASSAGEERROR01 );	// If not the party leader
 		return false;
 	}
 
-	if( pParty->GetLevel() >= MIN_PARSKILL_MODE_LEVEL )			// 극단 레벨 체크
+	if( pParty->GetLevel() >= MIN_PARSKILL_MODE_LEVEL )			// Party level check
 	{
 		kUser.AddDefinedText( TID_MMI_PARTYMASSAGEERROR03 );
 		return false;
 	}
 
 	/*
-	극단 레벨이라던지 남아있는 포인트 체크를 하지 않고 강제로 레벨 조정을 하는것은 기획 의도임...
+	Forcing the level adjustment without checking things like the party level or remaining points is by design...
 	*/
 
 // 	for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )

@@ -24,12 +24,12 @@ const DWORD		OBJ_FLAG_VISIBLE_COLLISION = 0x00000020;
 
 #define		MAX_LINKLEVEL	7		
 
-/// 애니메이션 루핑에 관한 define
-#define		ANILOOP_1PLAY	(0x00000001)			/// 한번 플레이후 끝.
-#define		ANILOOP_CONT	(0x00000002)			/// 한번 플레이후 마지막 동작으로 지속
-#define		ANILOOP_LOOP	(0x00000004)			/// 반복
-#define		ANILOOP_RETURN	(0x00000008)			/// 왕복 - 사용되지 않음.
-#define		ANILOOP_BACK	(0x00000010)			/// 뒤에서 부터. - 사용되지 않음
+/// defines for animation looping
+#define		ANILOOP_1PLAY	(0x00000001)			/// ends after playing once.
+#define		ANILOOP_CONT	(0x00000002)			/// after playing once, stays on the last frame
+#define		ANILOOP_LOOP	(0x00000004)			/// repeat
+#define		ANILOOP_RETURN	(0x00000008)			/// back and forth - not used.
+#define		ANILOOP_BACK	(0x00000010)			/// from the end. - not used
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // enum 
@@ -45,7 +45,7 @@ enum CULLSTATE
     CS_OUTSIDE_SLOW, // OBB is outside frustum, but it took extensive testing to determine this
 };
 
-/// CObj의 Serialize nMethod enum
+/// Serialize nMethod enum of CObj
 enum 
 {
 	METHOD_NONE, 
@@ -66,13 +66,13 @@ class		CModel;
 struct		ObjProp;
 class		CAr;
 
-/// 지형 위에 들어가는 모든 객체의 Base
+/// Base of all objects placed on the terrain
 
 #include "../CommonDefine/FLRing.hpp"
 
 class CObj 
 #ifdef __WORLDSERVER
-	: public FLRing< CObj >::FLNode				//시야 체크용
+	: public FLRing< CObj >::FLNode				//for view checks
 #endif //__WORLDSERVER
 { 
 	friend	class	CLandscape;
@@ -84,57 +84,57 @@ public:
 	virtual ~CObj();
 
 protected:
-	DWORD			m_dwFlags;				/// 플래그 ( m_bUpdateMatrix, m_bVisible, m_bDestroy 을 포함 )
+	DWORD			m_dwFlags;				/// flags ( includes m_bUpdateMatrix, m_bVisible, m_bDestroy )
 
 private:
-	DWORD			m_dwLinkLevel;			/// 링크맵에 들어갈 오브젝트의 크기 단위  
-	D3DXVECTOR3		m_vScale;				/// 스케일
-	FLOAT			m_fAngle;					/// Y축 각도 
-	float			m_fAngX;				/// X축 각도
-	float			m_fAngZ;				/// Z축 각도
+	DWORD			m_dwLinkLevel;			/// size unit of the object to be put in the link map  
+	D3DXVECTOR3		m_vScale;				/// scale
+	FLOAT			m_fAngle;					/// Y-axis angle 
+	float			m_fAngX;				/// X-axis angle
+	float			m_fAngZ;				/// Z-axis angle
 
 protected:
-	D3DXMATRIX		m_matTrans;				/// 좌표 매트릭스 
-	D3DXMATRIX		m_matScale;				/// 스케일 매트릭스
-	D3DXMATRIX		m_matRotation;			/// 회전 매트릭스 
-	D3DXMATRIX		m_matWorld;				/// 모든 매트릭스가 곱해진 결과 
+	D3DXMATRIX		m_matTrans;				/// position matrix 
+	D3DXMATRIX		m_matScale;				/// scale matrix
+	D3DXMATRIX		m_matRotation;			/// rotation matrix 
+	D3DXMATRIX		m_matWorld;				/// result of multiplying all matrices 
 
 public:
-	static CObj*	m_pObjHighlight;		/// 하이라이트 된 오브젝트(클라이언트) 
-	static CObj*	m_pObjActive;			/// 활성화된 오브젝트 - 일반적으로 플레이어를 가리킴(클라이언트)  
-	static BOOL		m_bCollision;			/// 시스템이 배경과 오브젝트의 충돌을 할 것인가(클라이언트)  
-	static BOOL		m_bAnimate;				/// 오브젝를 애니메이션 할 것인지. 디버그 옵션(클라이언트)  
+	static CObj*	m_pObjHighlight;		/// highlighted object (client) 
+	static CObj*	m_pObjActive;			/// active object - usually the player (client)  
+	static BOOL		m_bCollision;			/// whether the system performs collision between background and objects (client)  
+	static BOOL		m_bAnimate;				/// whether to animate objects. debug option (client)  
 
 
-	BBOX			m_OBB;					/// 충돌처리시 필요한 경계상자 
+	BBOX			m_OBB;					/// bounding box needed for collision handling 
 
-	D3DXVECTOR3		m_vPos;					/// 좌표 
-	CWorld*			m_pWorld;				/// 자신이 속한 월드의 포인터
-	DWORD			m_dwType;				/// obj 타입 
-	DWORD			m_dwIndex;				/// 색인  
-	CModel*			m_pModel;				/// 3d 객체에 대한 포인터 
+	D3DXVECTOR3		m_vPos;					/// position 
+	CWorld*			m_pWorld;				/// pointer to the world it belongs to
+	DWORD			m_dwType;				/// obj type 
+	DWORD			m_dwIndex;				/// index  
+	CModel*			m_pModel;				/// pointer to the 3d object 
 
 #ifndef __WORLDSERVER
-	CObj*			m_pPrev;				/// 링크맵 이전 노드 
-	CObj*			m_pNext;				/// 링크맵 다음 노드 
+	CObj*			m_pPrev;				/// link map previous node 
+	CObj*			m_pNext;				/// link map next node 
 #endif //__WORLDSERVER
-	DWORD			m_dwObjAryIdx;			/// CWorld의 AddObj로 인해 배열 인덱스      
+	DWORD			m_dwObjAryIdx;			/// array index set by AddObj of CWorld      
 
-	CAIInterface*	m_pAIInterface;			/// AI 객체의 포인터 
+	CAIInterface*	m_pAIInterface;			/// pointer to the AI object 
 	DWORD			m_dwAIInterface;		/// AI type	
 	DWORD			m_dwAIInterfaceState;	/// AI type sub
 
 #ifdef __WORLDSERVER
-	IFSM *			m_pFSM;					// Monster 객체로 이동.
+	IFSM *			m_pFSM;					// moved to the Monster object.
 
 
-		DWORD			m_dwPatrolIndex;		/// AI 순찰(경로에 대한 key )
-		int				m_nPatrolIndexCount;	/// 경로벡터의 index 
-		BYTE            m_bPatrolCycle: 1;		/// 전체 순환이냐? 끝->처음->끝 방향이냐
-		BYTE            m_bPatrolReverse: 1;	/// 현재 진행방향
-	D3DXVECTOR3		m_vRemoval;				/// 링크맵에서 제거할 위치 
-	D3DXVECTOR3		m_vLink;				/// 링크맵에서의 현 위치 
-	int				m_nAddObjsArrayIndex;	//neodeath : Delete때를 위한 상호 참조
+		DWORD			m_dwPatrolIndex;		/// AI patrol (key for the path)
+		int				m_nPatrolIndexCount;	/// index of the path vector 
+		BYTE            m_bPatrolCycle: 1;		/// full loop? or end->start->end direction?
+		BYTE            m_bPatrolReverse: 1;	/// current direction of travel
+	D3DXVECTOR3		m_vRemoval;				/// position to remove from the link map 
+	D3DXVECTOR3		m_vLink;				/// current position in the link map 
+	int				m_nAddObjsArrayIndex;	//neodeath : mutual reference for Delete
 
 #else	// __WORLDSERVER
 	CObj**			m_ppViewPtr;
@@ -144,11 +144,11 @@ public:
     CULLSTATE		m_cullstate;			// whether object is in the view frustum
 
 	WORD            m_wBlendFactor;
-	float			m_dy;					// 땜빵
-	short			m_nEvent;				// 땜빵코드
+	float			m_dy;					// stopgap
+	short			m_nEvent;				// stopgap code
 	short			m_nCnt;		
 	CCamera*		m_pCamera;
-	float			m_fDistCamera;			// 카메라로부터의 거리.
+	float			m_fDistCamera;			// distance from the camera.
 
 	D3DXVECTOR3		m_vOldRotate;			//sun: 9,	//__AI_0509
 #endif	// __WORLDSERVER
@@ -190,7 +190,7 @@ public:
 	void			UpdateLocalMatrix();
 	void			UpdateMatrix();
 	BOOL			IsRangeObj( CObj *pSrc, float fRange );
-	BOOL			IsRangeObj( const D3DXVECTOR3 &vDest, float fRange );		// 좌표로 하는 버전. this가 Src측이 된다.
+	BOOL			IsRangeObj( const D3DXVECTOR3 &vDest, float fRange );		// version using coordinates. this becomes the Src side.
 #ifndef __WORLDSERVER
 	void			NullNode() { m_pPrev = m_pNext = NULL; }
 	CObj*			GetPrevNode() { return m_pPrev; }
@@ -230,18 +230,18 @@ public:
 		                  FLOAT* pfDist, BOOL bBoundBox = FALSE, BOOL bColl = FALSE );
 	BOOL			IsDynamicObj()			{ return m_dwType != OT_OBJ && m_dwType != OT_SFX; }
 
-	D3DXMATRIX		GetMatrixTrans() const		{ return m_matTrans; } // 좌표 매트릭스 
-	D3DXMATRIX		GetMatrixScale() const		{ return m_matScale; } // 스케일 매트릭스
-	D3DXMATRIX		GetMatrixRotation()	const	{ return m_matRotation; } // 회전 매트릭스 
-	D3DXMATRIX		GetMatrixWorld() const		{ return m_matWorld; } // 모든 매트릭스가 곱해진 결과 
-	D3DXMATRIX*		GetMatrixWorldPtr()		    { return &m_matWorld; } // 포인터 리턴 버전
+	D3DXMATRIX		GetMatrixTrans() const		{ return m_matTrans; } // position matrix 
+	D3DXMATRIX		GetMatrixScale() const		{ return m_matScale; } // scale matrix
+	D3DXMATRIX		GetMatrixRotation()	const	{ return m_matRotation; } // rotation matrix 
+	D3DXMATRIX		GetMatrixWorld() const		{ return m_matWorld; } // result of multiplying all matrices 
+	D3DXMATRIX*		GetMatrixWorldPtr()		    { return &m_matWorld; } // pointer-returning version
 	
 	void			SetMatrixTrans( const D3DXMATRIX & matTrans )		{	m_matTrans = matTrans;	}
 	void			SetMatrixRotation( const D3DXMATRIX & matRotation )	{	m_matRotation = matRotation;	}
 
 
-	FLOAT			GetRadius();			// 모델의 X,Y,Z평균의 반지름을 구함
-	FLOAT			GetRadiusXZ();			// 모델의 X,Z 평면의 반지름을 구함.		
+	FLOAT			GetRadius();			// get the radius from the X,Y,Z average of the model
+	FLOAT			GetRadiusXZ();			// get the radius of the model on the X,Z plane.		
 
 #ifdef __WORLDSERVER
 	D3DXVECTOR3		GetLinkPos()							{	return m_vLink;	}
@@ -318,8 +318,8 @@ inline FLOAT GetDegreeX( const D3DXVECTOR3 &vDestPos, const D3DXVECTOR3 &vSrcPos
 {
 	D3DXVECTOR3 vXZ = vDestPos - vSrcPos;
 	float	yDist = vXZ.y;
-	vXZ.y = 0.0f;									// xz평면상에서의 벡터만 필요하다.
-	float	fLenXZ  = D3DXVec3Length( &vXZ );		// XZ평면상에서의 길이.
+	vXZ.y = 0.0f;									// only the vector on the xz plane is needed.
+	float	fLenXZ  = D3DXVec3Length( &vXZ );		// length on the XZ plane.
 	float	zDist = fLenXZ;
 
 	float r = (float)atan2( yDist, -zDist );

@@ -24,7 +24,7 @@ enum QUERYMODE
 {	
 	CERTIFY	= 1,
 	CLOSE_EXISTING_CONNECTION,
-	CERTIFY_ACK,				// 인증 결과
+	CERTIFY_ACK,				// Authentication result
 
 	ACCOUNT_LOGOUT,
 };

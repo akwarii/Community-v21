@@ -33,7 +33,7 @@ void	FLExchangeEvent::OnDoExchange( FLWSUser* pUser, const FLPacketItemExchangeR
 		return;
 	}
 
-	// chipi_130709 character.inc 파일 조작으로 비사용 교환 메뉴 사용 가능 문제 수정
+	// chipi_130709 Fix issue where an unused exchange menu could be used by tampering with the character.inc file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( pMsg->dwMenuID, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -84,14 +84,14 @@ bool	FLExchangeEvent::CanExchange( FLWSUser* pUser, const FLPacketItemExchangeRe
 
 	if( CheckConditionItem( pUser, kExchangeItemList.mapConditionItem, kExchangeItemList.byExchangeType, pMsg->nExchangeCount ) == false )
 	{
-		// 조건 아이템이 충분치 않다.
+		// Not enough condition items.
 		pUser->AddDefinedText( TID_MMI_EXCHAGESCRIPTSMELT_TEXT01 );
 		return false;
 	}
 
 	if( CheckPaymentItem( pUser, kExchangeItemList.mapPaymentItem, pMsg->nExchangeCount ) == false )
 	{
-		// 지급 아이템을 넣을 공간이 충분치 않다.
+		// Not enough space to put the reward items.
 		pUser->AddDefinedText( TID_GAME_LACKSPACE );
 		return false;
 	}

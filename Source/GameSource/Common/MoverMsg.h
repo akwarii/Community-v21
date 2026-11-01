@@ -2,28 +2,28 @@
 #define	__MOVERMSG_H__
 
 
-#define		OBJSTA_NONE					0x00000000	// 아무것도 아닌상태.
+#define		OBJSTA_NONE					0x00000000	// No state.
 
 // stop/move
-#define		OBJSTA_STAND				0x00000001	// 대기상태
-#define		OBJSTA_STAND2				0x00000002	// 대기상태EX
-#define		OBJSTA_SIT					0x00000003	// 앉기
-#define		OBJSTA_FMOVE				0x00000004	// 앞으로 걷기
-#define		OBJSTA_BMOVE				0x00000005	// 뒤로 걷기
-#define		OBJSTA_LEFT					0x00000006	// 옆으로 걷기(수평이동)
+#define		OBJSTA_STAND				0x00000001	// Idle state
+#define		OBJSTA_STAND2				0x00000002	// Idle state EX
+#define		OBJSTA_SIT					0x00000003	// Sit
+#define		OBJSTA_FMOVE				0x00000004	// Walk forward
+#define		OBJSTA_BMOVE				0x00000005	// Walk backward
+#define		OBJSTA_LEFT					0x00000006	// Walk sideways (horizontal movement)
 #define		OBJSTA_RIGHT				0x00000007	// 
-#define		OBJSTA_PICKUP				0x00000008	// (물건등을)줍다.
+#define		OBJSTA_PICKUP				0x00000008	// Pick up (items, etc.).
 
-#define		OBJSTA_LMOVE				0x00000009	// 수평왼쪽으로 걷기
-#define		OBJSTA_RMOVE				0x0000000a	// 스평오른쪽으로 걷기
-#define		OBJSTA_STOP_RUN				0x0000000b	// 제자리 뛰기
+#define		OBJSTA_LMOVE				0x00000009	// Walk horizontally left
+#define		OBJSTA_RMOVE				0x0000000a	// Walk horizontally right
+#define		OBJSTA_STOP_RUN				0x0000000b	// Run in place
 
 #define		OBJSTA_MOVE_ALL				0x000000FF
-#define		OBJSTA_NOT_STAND			(OBJSTA_MOVE_ALL & (~OBJSTA_STAND))		// STAND이외가 있는가.
+#define		OBJSTA_NOT_STAND			(OBJSTA_MOVE_ALL & (~OBJSTA_STAND))		// Is there anything other than STAND.
 
 // turn
-#define		OBJSTA_LTURN				0x00000100	// 좌 턴
-#define		OBJSTA_RTURN				0x00000200	// 우 턴
+#define		OBJSTA_LTURN				0x00000100	// Turn left
+#define		OBJSTA_RTURN				0x00000200	// Turn right
 #define		OBJSTA_TURN_ALL				0x00000300	//
 // look up/down
 #define		OBJSTA_LOOKUP				0x00000400	//
@@ -31,68 +31,68 @@
 #define		OBJSTA_LOOK_ALL				0x00000C00
 
 // jump
-#define		OBJSTA_FJUMP_READY			0x00001000	// 점프전 도약 - 앞점프
-#define		OBJSTA_FJUMP				0x00002000	// 점프중
-#define		OBJSTA_FFALL				0x00003000	// 떨어지는중
-#define		OBJSTA_FLAND				0x00004000	// 착지
-#define		OBJSTA_SJUMP1				0x00005000	// 점프전 도약 - 제자리점프
-#define		OBJSTA_SJUMP2				0x00006000	// 점프중
-#define		OBJSTA_SJUMP3				0x00007000	// 떨어지는중
-#define		OBJSTA_SJUMP4				0x00008000	// 착지
-#define		OBJSTA_BJUMP_READY			0x00009000	// 점프전 도약 - 백점프
-#define		OBJSTA_BJUMP				0x0000a000	// 점프중
-#define		OBJSTA_BFALL				0x0000b000	// 떨어지는중
-#define		OBJSTA_BLAND				0x0000c000	// 착지
+#define		OBJSTA_FJUMP_READY			0x00001000	// Pre-jump leap - forward jump
+#define		OBJSTA_FJUMP				0x00002000	// Jumping
+#define		OBJSTA_FFALL				0x00003000	// Falling
+#define		OBJSTA_FLAND				0x00004000	// Landing
+#define		OBJSTA_SJUMP1				0x00005000	// Pre-jump leap - jump in place
+#define		OBJSTA_SJUMP2				0x00006000	// Jumping
+#define		OBJSTA_SJUMP3				0x00007000	// Falling
+#define		OBJSTA_SJUMP4				0x00008000	// Landing
+#define		OBJSTA_BJUMP_READY			0x00009000	// Pre-jump leap - back jump
+#define		OBJSTA_BJUMP				0x0000a000	// Jumping
+#define		OBJSTA_BFALL				0x0000b000	// Falling
+#define		OBJSTA_BLAND				0x0000c000	// Landing
 #define		OBJSTA_JUMP_ALL				0x0000F000
 // attack
-#define		OBJSTA_ATK1					0x00010000	// 1번연타 공격동작중
-#define		OBJSTA_ATK2					0x00020000	// 2번연타 공격동작중
+#define		OBJSTA_ATK1					0x00010000	// In 1st combo attack motion
+#define		OBJSTA_ATK2					0x00020000	// In 2nd combo attack motion
 #define		OBJSTA_ATK3					0x00030000	// ...
-#define		OBJSTA_ATK4					0x00040000	// ...				// 나중에 "공격중"이라는 개념으로 통합될지도 모르겠다....
+#define		OBJSTA_ATK4					0x00040000	// ...				// May later be merged into a concept of "attacking"....
 // wand attack
-#define		OBJSTA_ATK_MAGIC1    		0x00050000	// 완드공격동작중
-#define		OBJSTA_ATK_RANGE1    		0x00060000	// 원거리공격동작중
+#define		OBJSTA_ATK_MAGIC1    		0x00050000	// In wand attack motion
+#define		OBJSTA_ATK_RANGE1    		0x00060000	// In ranged attack motion
 #define		OBJSTA_RANGE3				0x00070000	// 
 #define		OBJSTA_RANGE4				0x00080000	// 
 // melee skill
-#define		OBJSTA_ATK_MELEESKILL		0x00090000	// 근접 전투스킬동작 중
-#define		OBJSTA_ATK_RANGESKILL		0x000a0000	// 장거리 전투스킬동작 중
-#define		OBJSTA_ATK_CASTING1			0x000b0000	// 마법 캐스팅 1번 (시작)
-#define		OBJSTA_ATK_CASTING2			0x000c0000	// 마법 캐스팅 2번 (반복.)
-#define		OBJSTA_ATK_MAGICSKILL		0x000d0000	// 마법 발사 동작.
-#define		OBJSTA_SP_ATK1				0x00100000	// 특수공격 : 몬스터가 사용.
-#define		OBJSTA_SP_ATK2				0x00200000	// 특수공격2 : 몬스터가 사용.
+#define		OBJSTA_ATK_MELEESKILL		0x00090000	// In melee combat skill motion
+#define		OBJSTA_ATK_RANGESKILL		0x000a0000	// In long-range combat skill motion
+#define		OBJSTA_ATK_CASTING1			0x000b0000	// Magic casting 1 (start)
+#define		OBJSTA_ATK_CASTING2			0x000c0000	// Magic casting 2 (loop.)
+#define		OBJSTA_ATK_MAGICSKILL		0x000d0000	// Magic firing motion.
+#define		OBJSTA_SP_ATK1				0x00100000	// Special attack: used by monsters.
+#define		OBJSTA_SP_ATK2				0x00200000	// Special attack 2: used by monsters.
 
-#define		OBJSTA_ATK5					0x00300000	// gmpbigsun( 20120222 ) : 5번 연속동작.
+#define		OBJSTA_ATK5					0x00300000	// gmpbigsun( 20120222 ) : 5-hit consecutive motion.
 
 #define		OBJSTA_ATK_ALL				0x00FF0000
 //#define		OBJSTA_RANGE_ALL			0x0f000000
 // damage
-#define		OBJSTA_DMG					0x01000000	// 피격
+#define		OBJSTA_DMG					0x01000000	// Hit
 #define		OBJSTA_DMG_RESERVED1		0x04000000	
 #define		OBJSTA_DMG_RESERVED2		0x05000000	
 
-#define		OBJSTA_DMG_FLY				0x02000000	// 왕 피격 - 날아가기
-#define		OBJSTA_DMG_DIE				0x03000000	// 왕 피격후 땅에 털썩!
-#define		OBJSTA_DMG_LIVE				0x06000000	// 쓰러진 상태에서 다시 일어나기.
-#define		OBJSTA_DMG_FLY_ALL			0x02000000	// 날아가는 데미지 모두. 다른곳에서 2번째 비트를 쓰지 않도록주의.
+#define		OBJSTA_DMG_FLY				0x02000000	// Big hit - flying away
+#define		OBJSTA_DMG_DIE				0x03000000	// After big hit, flop onto the ground!
+#define		OBJSTA_DMG_LIVE				0x06000000	// Get back up from the fallen state.
+#define		OBJSTA_DMG_FLY_ALL			0x02000000	// All flying damage. Be careful not to use the 2nd bit elsewhere.
 
-#define		OBJSTA_DEAD					0x08000000	// 죽어 널부러진 상태(죽은상태)
-#define		OBJSTA_DISAPPEAR			0x09000000	// 죽어 없어지는 상태
-#define		OBJSTA_RESURRECTION			0x0C000000	// 부활 0xd = 1101
+#define		OBJSTA_DEAD					0x08000000	// Dead and sprawled state (dead state)
+#define		OBJSTA_DISAPPEAR			0x09000000	// Dying and vanishing state
+#define		OBJSTA_RESURRECTION			0x0C000000	// Resurrection 0xd = 1101
 #define		OBJSTA_DEAD_RESERVED1		0x0D000000	
-#define		OBJSTA_DIE_ALL				0x08000000	// 죽음 - 0x00800000 비트가 온이면 죽은 상태.
-#define		OBJSTA_DMG_ALL				0x0F000000	// 피격 & 죽음 모두
+#define		OBJSTA_DIE_ALL				0x08000000	// Death - dead if bit 0x00800000 is on.
+#define		OBJSTA_DMG_ALL				0x0F000000	// Both hit & death
 
-// 일반 action - 다른 어떤 명령도 이 액션중에는 영향을 못미친다.
-#define		OBJSTA_COLLECT				0x10000000	// 채집.
-#define		OBJSTA_APPEAR				0x20000000	// 등장씬.
-#define		OBJSTA_APPEAR2				0x30000000  // 등장씬 2
-#define		OBJSTA_STUN					0x40000000	// 스턴 상태.
+// General action - no other command can affect anything during this action.
+#define		OBJSTA_COLLECT				0x10000000	// Gathering.
+#define		OBJSTA_APPEAR				0x20000000	// Appearance scene.
+#define		OBJSTA_APPEAR2				0x30000000  // Appearance scene 2
+#define		OBJSTA_STUN					0x40000000	// Stun state.
 
 
 
-#define		OBJSTA_SLEEPING				0x50000000	// 슬리핑 상태.
+#define		OBJSTA_SLEEPING				0x50000000	// Sleeping state.
 
 
 
@@ -104,71 +104,71 @@
 
 
 // State Flag
-#define		OBJSTAF_COMBAT				0x00000001	// 전투 모드
-#define		OBJSTAF_WALK				0x00000002	// 걷는 모드
-#define		OBJSTAF_SIT					0x00000004	// 앉기 상태
-#define		OBJSTAF_FLY					0x00000008	// 비행 모드
-#define		OBJSTAF_ACC					0x00000010	// 가속 상태
-#define		OBJSTAF_ETC					0x00000020	// 커스텀 모션
-#define		OBJSTAF_ACCTURN				0x00000040	// 급 선회.
-#define		OBJSTAF_TURBO				0x00000080	// 터보 모드.
+#define		OBJSTAF_COMBAT				0x00000001	// Combat mode
+#define		OBJSTAF_WALK				0x00000002	// Walking mode
+#define		OBJSTAF_SIT					0x00000004	// Sitting state
+#define		OBJSTAF_FLY					0x00000008	// Flight mode
+#define		OBJSTAF_ACC					0x00000010	// Acceleration state
+#define		OBJSTAF_ETC					0x00000020	// Custom motion
+#define		OBJSTAF_ACCTURN				0x00000040	// Sharp turn.
+#define		OBJSTAF_TURBO				0x00000080	// Turbo mode.
 
 // Act Message
 enum OBJMSG
 {
 	OBJMSG_NONE,
-	OBJMSG_FORWARD,		// 전진 해라
-	OBJMSG_BACKWARD,	// 후진 해라
-	OBJMSG_STAND,		// 제자리에 서있어라
-	OBJMSG_SITDOWN,		// 앉아라
-	OBJMSG_STANDUP,		// 서라.(앉아있을때)
-	OBJMSG_STOP,		// 멈춰라
-	OBJMSG_ASTOP,		// 멈춰라
-	OBJMSG_LTURN,		// 왼쪽으로 돌아라
-	OBJMSG_RTURN,		// 오른쪽으로 돌아라
-	OBJMSG_STOP_TURN,		// 도는걸 멈춰라
-	OBJMSG_PICKUP,		// 줍다.
-	OBJMSG_RESURRECTION,	// 부활.
-	OBJMSG_COLLECT,		// 채집.
-	OBJMSG_APPEAR,		// 등장
-	OBJMSG_APPEAR2,		// 등장2
-	OBJMSG_STUN,		// 스턴상태
-	OBJMSG_JUMP,		// 점프
-	OBJMSG_MODE_COMBAT,		// 전투모드가 되어라
-	OBJMSG_MODE_PEACE,		// 평화모드가 되어라,
-	OBJMSG_MODE_WALK,		// 걷기모드가 되어라
-	OBJMSG_MODE_RUN,		// 뛰기모드가 되어라
-	OBJMSG_MODE_FLY,		// 비행모드가 되어라
-	OBJMSG_MODE_GROUND,		// 지상모드가 되어라
-	OBJMSG_MODE_TURBO_ON,	// 순간 가속 모드.
-	OBJMSG_MODE_TURBO_OFF,	// 가속모드 해제.
+	OBJMSG_FORWARD,		// Move forward
+	OBJMSG_BACKWARD,	// Move backward
+	OBJMSG_STAND,		// Stand in place
+	OBJMSG_SITDOWN,		// Sit down
+	OBJMSG_STANDUP,		// Stand up. (when sitting)
+	OBJMSG_STOP,		// Stop
+	OBJMSG_ASTOP,		// Stop
+	OBJMSG_LTURN,		// Turn left
+	OBJMSG_RTURN,		// Turn right
+	OBJMSG_STOP_TURN,		// Stop turning
+	OBJMSG_PICKUP,		// Pick up.
+	OBJMSG_RESURRECTION,	// Resurrect.
+	OBJMSG_COLLECT,		// Gathering.
+	OBJMSG_APPEAR,		// Appear
+	OBJMSG_APPEAR2,		// Appear 2
+	OBJMSG_STUN,		// Stun state
+	OBJMSG_JUMP,		// Jump
+	OBJMSG_MODE_COMBAT,		// Enter combat mode
+	OBJMSG_MODE_PEACE,		// Enter peace mode,
+	OBJMSG_MODE_WALK,		// Enter walk mode
+	OBJMSG_MODE_RUN,		// Enter run mode
+	OBJMSG_MODE_FLY,		// Enter flight mode
+	OBJMSG_MODE_GROUND,		// Enter ground mode
+	OBJMSG_MODE_TURBO_ON,	// Instant acceleration mode.
+	OBJMSG_MODE_TURBO_OFF,	// Release acceleration mode.
 	OBJMSG_MODE_TURN,
-	OBJMSG_ACC_START,	// 가속 시작
-	OBJMSG_ACC_STOP,	// 가속 중지
-	OBJMSG_ATK1,		// 연타공격 1시작
-	OBJMSG_ATK2,		// 연타공격 2시작..
+	OBJMSG_ACC_START,	// Start acceleration
+	OBJMSG_ACC_STOP,	// Stop acceleration
+	OBJMSG_ATK1,		// Start combo attack 1
+	OBJMSG_ATK2,		// Start combo attack 2..
 	OBJMSG_ATK3,
 	OBJMSG_ATK4,
 	OBJMSG_ATK5,
-	OBJMSG_SP_ATK1,		// 특수공격 : 몬스터가 사용.
+	OBJMSG_SP_ATK1,		// Special attack: used by monsters.
 	OBJMSG_SP_ATK2,
-	OBJMSG_ATK_RANGE1,	// 원거리공격 1시작 - 활같은...
-	OBJMSG_ATK_MAGIC1,	// 완드공격
+	OBJMSG_ATK_RANGE1,	// Start ranged attack 1 - like a bow...
+	OBJMSG_ATK_MAGIC1,	// Wand attack
 	OBJMSG_MELEESKILL,
 	OBJMSG_MAGICSKILL,
 	OBJMSG_MAGICCASTING,
-	OBJMSG_DIE,		// 죽어라!
-	OBJMSG_DAMAGE,			// 데미지먹음.
-	OBJMSG_DAMAGE_FORCE,	// 강데미지 - 맞으면 날아감.
+	OBJMSG_DIE,		// Die!
+	OBJMSG_DAMAGE,			// Took damage.
+	OBJMSG_DAMAGE_FORCE,	// Strong damage - flies away when hit.
 	OBJMSG_LOOKUP,
 	OBJMSG_LOOKDOWN,
 	OBJMSG_STOP_LOOK,
 	OBJMSG_MOTION,
 	OBJMSG_TURNMOVE,
 	OBJMSG_TURNMOVE2,
-	OBJMSG_BASE_RADY,		// 기본 시전 동작
+	OBJMSG_BASE_RADY,		// Basic casting motion
 	OBJMSG_TEMP,
-	OBJMSG_TEMP2,	// 디버깅용 공격메시지
+	OBJMSG_TEMP2,	// Attack message for debugging
 	OBJMSG_TEMP3,
 	OBJMSG_DESTPOS,
 	OBJMSG_DESTOBJ,
@@ -184,7 +184,7 @@ enum OBJMSG
 //	OBJMSG_KFORWARD,
 };
 
-// 오브젝트 행동
+// Object action
 enum OBJACT
 {
 	OBJACT_NONE,
@@ -201,27 +201,27 @@ enum OBJACT
 };
 
 #define		MVRF_NONE			0x00000000
-#define		MVRF_SKILL			0x00000001		// 연속 스킬 사용중.
-#define		MVRF_CRITICAL		0x00000002		// 크리티컬 모드. 1회용.
-#define		MVRF_TRACKING		0x00000004		// 비행중 자동추적모드중.
-#define		MVRF_WARMARK		0x00000008		// 전투마크가 머리위에 떴는지. 0이면 CreateSfx를 해주고 1로 만들어 준다.
-#define		MVRF_COLLECT		0x00000010		// 채집 이펙트.
-#define		MVRF_HITCONT		0x00000020		// 일반공격 타점이후부터 애니끝날때까지 계속 ON
-#define		MVRF_LASERCHARGE	0x00000040		// 레이저 충전중.
-#define		MVRF_EFFECT1		0x00000080		// 무버가 하나씩 달고다닐수 있게 하는 이펙트(라이젬같은넘..)
-#define		MVRF_NOMOVE			0x00000100		// 이동금지. 제자리에서 이동못함.
-#define		MVRF_NOATTACK		0x00000200		// 공격금지. 근접/완드/스킬등 공격 및 스킬을 사용 못함AttackSpeed Hack
-#define		MVRF_NOUSERITEM		0x00000400		// 아이템사용금지. 
-#define		MVRF_NOANI			0x00000800		// 애니메이션 금지.
-#define		MVRF_NOACTION		(MVRF_NOMOVE | MVRF_NOATTACK | MVRF_NOUSERITEM)		// 액션금지( 이동/공격/스킬/아이템 모두 합한거 )
-#define		MVRF_FREEZE			(MVRF_NOANI | MVRF_NOACTION)	// 애니메이션도 멈추고 동작도 다 멈춘다.
-#define		MVRF_MEDITATION_SIT	0x00001000		// 메디테이션사용후 앉기 플래그 - 최초 한번만 앉아야 하기때문.
-#define		MVRF_SETITEMSFX		0x00002000		// 세트 아이템 효과 이펙트
+#define		MVRF_SKILL			0x00000001		// Using consecutive skills.
+#define		MVRF_CRITICAL		0x00000002		// Critical mode. One-time use.
+#define		MVRF_TRACKING		0x00000004		// In auto-chase mode while flying.
+#define		MVRF_WARMARK		0x00000008		// Whether the combat mark is shown above the head. If 0, call CreateSfx and set it to 1.
+#define		MVRF_COLLECT		0x00000010		// Gathering effect.
+#define		MVRF_HITCONT		0x00000020		// ON continuously from the normal attack hit point until the animation ends
+#define		MVRF_LASERCHARGE	0x00000040		// Laser charging.
+#define		MVRF_EFFECT1		0x00000080		// Effect that lets each mover carry one (like Rizem..)
+#define		MVRF_NOMOVE			0x00000100		// Movement prohibited. Cannot move from the spot.
+#define		MVRF_NOATTACK		0x00000200		// Attack prohibited. Cannot use melee/wand/skill attacks or skills AttackSpeed Hack
+#define		MVRF_NOUSERITEM		0x00000400		// Item use prohibited. 
+#define		MVRF_NOANI			0x00000800		// Animation prohibited.
+#define		MVRF_NOACTION		(MVRF_NOMOVE | MVRF_NOATTACK | MVRF_NOUSERITEM)		// Action prohibited ( movement/attack/skill/item combined )
+#define		MVRF_FREEZE			(MVRF_NOANI | MVRF_NOACTION)	// Both animation and all actions stop.
+#define		MVRF_MEDITATION_SIT	0x00001000		// Sit flag after using meditation - because it must sit only the first time.
+#define		MVRF_SETITEMSFX		0x00002000		// Set item effect
 
 
-#define		ENEMY_PVP_PARTY		0		// 파티 듀얼
-#define		ENEMY_WAR			1		// 길드전
-#define		ENEMY_PK			2		// 피케이
-#define		ENEMY_PVP			3		// 듀얼
+#define		ENEMY_PVP_PARTY		0		// Party duel
+#define		ENEMY_WAR			1		// Guild war
+#define		ENEMY_PK			2		// PK
+#define		ENEMY_PVP			3		// Duel
 
 #endif	// __MOVERMSG_H__

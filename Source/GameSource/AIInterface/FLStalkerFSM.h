@@ -4,7 +4,7 @@
 //#include "FLMoverAction.h"
 #include "FLBehaviorFunction.h"
 
-//죽어도 한놈만 끝까지 쫒아가는 AI
+//AI that chases only one target to the end even if it dies
 
 class FLStalkerFSM : public FLFSM< FLStalkerFSM >
 {
@@ -68,7 +68,7 @@ public:
 public:
 	//FLAIOptionalFlags			m_OptinalFlags;
 	D3DXVECTOR3					m_vPosBegin;			
-	D3DXVECTOR3					m_vOldPos;				//케릭터가 갖혔나 체크하는 위치
+	D3DXVECTOR3					m_vOldPos;				//Position for checking whether the character is trapped
 	
 	//RAGE 
 	FLAttackBehavior			m_Attack;

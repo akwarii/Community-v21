@@ -4,7 +4,7 @@
 
 
 
-// 지원안함 : 0x, 문자열
+// Not supported : 0x, strings
 
 class FLCStyleReader
 {
@@ -54,7 +54,7 @@ private:
 
 	size_t					m_uCurser;
 	size_t					m_uLine;
-	//size_t					m_uUnitCount;			//한줄당
+	//size_t					m_uUnitCount;			//per line
 };
 
 

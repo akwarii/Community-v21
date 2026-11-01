@@ -3,7 +3,7 @@
 #include "WndManager.h"
 #include "MsgHdr.h"
 
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, character info integration
 
 #include "guild.h"
 extern	CGuildMng	g_GuildMng;
@@ -15,10 +15,10 @@ extern CGuildCombat g_GuildCombatMng;
 /****************************************************
   WndId : APP_GUILD_TABMEMBER 
 ****************************************************/
-#define		MAX_MEMBER_LIST_DRAW	14		// 한화면에 보이는 리스트 수.
-#define		MEMBER_LIST_HEIGHT		18		// 리스트의 한라인 폭 y += MEMBER_LIST_HEIGHT 로 쓰라.
+#define		MAX_MEMBER_LIST_DRAW	14		// Number of list rows visible on one screen.
+#define		MEMBER_LIST_HEIGHT		18		// Width of one list line; use as y += MEMBER_LIST_HEIGHT.
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 //////////////////////////////////////////////////////////////////////////
 // Common Local Func.
 //////////////////////////////////////////////////////////////////////////
@@ -194,7 +194,7 @@ CWndGuildTabMember::CWndGuildTabMember()
 	memset( m_aList, 0, sizeof(m_aList) );
 	m_nMxOld = m_nMyOld = 0;
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 	m_bSortbyMemberLevel = FALSE;
 	m_bSortbyLevel = TRUE;
 	m_bSortbyJob = TRUE;
@@ -229,8 +229,8 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 	
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
-//sun: 11, 메신저창 개선
-	// 영웅, 마스터 아이콘 추가됬으니 vertex 하나 늘임
+//sun: 11, messenger window improvements
+	// Hero and master icons were added, so add one more vertex
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ ((m_nMax > MAX_MEMBER_LIST_DRAW) ? MAX_MEMBER_LIST_DRAW: m_nMax) * 6 * 5 ];
 
 	TEXTUREVERTEX2* pVertices = pVertex;
@@ -258,7 +258,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 		int nClass = pMember->nClass;
 		++nClass;
 
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 		int nposx = sx + 14;
 		if(nClass == 2)
 			nposx -= 5;
@@ -268,14 +268,14 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 		switch( pMember->nMemberLv )
 		{
 		case 0:
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( nposx, sy - 4 ), 44, &pVertices, WNDCOLOR_WHITE );
 			break;
 		case 1:
 			{
 				for( j = 0 ; j < nClass ; ++j )
 				{
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 					pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( nposx + j * 10, sy - 4 ), 45, &pVertices, WNDCOLOR_WHITE );
 
 				}
@@ -285,7 +285,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			{
 				for( j = 0 ; j < nClass ; ++j )
 				{
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 					pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( nposx + j * 10, sy - 4 ), 46, &pVertices, WNDCOLOR_WHITE );
 				}
 			}
@@ -294,7 +294,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			{
 				for( j = 0 ; j < nClass ; ++j )
 				{
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 					pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( nposx + j * 10, sy - 4 ), 47, &pVertices, WNDCOLOR_WHITE );
 				}
 			}
@@ -303,7 +303,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			{
 				for( j = 0 ; j < nClass ; ++j )
 				{
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 					pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( nposx + j * 10, sy - 4 ), 48, &pVertices, WNDCOLOR_WHITE );
 				}
 			}
@@ -318,14 +318,14 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			Color = 0xffffffff;
 		else
 			Color = 0xffff6464;
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 		// Draw Job Icon
 		if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_PRO )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( sx + 84, sy-3 ),  ( 19 + pMember->nJob - 6 ), &pVertices, Color );
 		else if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_MASTER )
 		{
 			int nMasterIndex = 27;
-			if(/*m_nLevel >= 60 && */pMember->nLevel < 70) //Level Down될 경우를 생각해서 주석처리.
+			if(/*m_nLevel >= 60 && */pMember->nLevel < 70) //Commented out in case of a level down.
 				nMasterIndex = 27;
 			else if(pMember->nLevel>= 70 && pMember->nLevel < 80)
 				nMasterIndex = 28;
@@ -356,36 +356,36 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( sx + 84, sy-3 ),  14 + pMember->nJob, &pVertices, Color );
 		}
 
-////sun: 10차 전승시스템	Neuz, World, Trans
+////sun: 10th Succession system	Neuz, World, Trans
 //		else if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_MASTER )
 //			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), ( 70 + pMember->nJob - 16 ) + ( 8 * pMember->nSex ), &pVertices, Color );
 //		else if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_HERO )
 //			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), ( 70 + pMember->nJob - 24 ) + ( 8 * pMember->nSex ), &pVertices, Color );
-////sun: 10차 전승시스템	Neuz, World, Trans
+////sun: 10th Succession system	Neuz, World, Trans
 //		else
 //			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), 12 + pMember->nJob + ( 6 * pMember->nSex ), &pVertices, Color );
 
-//sun: 10차 전승시스템	Neuz, Worl233d, Trans
-//sun: 11, 메신저창 개선
+//sun: 10th Succession system	Neuz, Worl233d, Trans
+//sun: 11, messenger window improvements
 		CString strLevel;
 		if(prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_MASTER)
 		{
 			strLevel.Format("%d-M", pMember->nLevel);
-			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );		//gmpbigsun(20100816) : #9614 간격조정
+			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );		//gmpbigsun(20100816) : #9614 spacing adjustment
 		}
 		else if(prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_HERO)
 		{
 			//strLevel = "HERO";
-			strLevel.Format("%d-H", pMember->nLevel);					//gmpbigsun(20100920) : #10092 히어로 레벨표시
-			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );		//gmpbigsun(20100816) : #9614 간격조정
+			strLevel.Format("%d-H", pMember->nLevel);					//gmpbigsun(20100920) : #10092 hero level display
+			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );		//gmpbigsun(20100816) : #9614 spacing adjustment
 		}
 		else if(prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_LEGEND_HERO)
 		{
-			strLevel.Format("%d-H", pMember->nLevel);					//gmpbigsun(20100831) : #10092 히어로 레벨표시
+			strLevel.Format("%d-H", pMember->nLevel);					//gmpbigsun(20100831) : #10092 hero level display
 			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );
 		}
 		else
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 		{
 			p2DRender->TextOut( sx + 126, sy, pMember->nLevel, dwColor );
 		}
@@ -409,14 +409,14 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 			strFormat += "...";
 		}
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 		p2DRender->TextOut( sx + 168, sy, strFormat, dwColor );
 		p2DRender->TextOut( sx + 264, sy, pMember->szAlias , dwColor );
 
 		sy += MEMBER_LIST_HEIGHT;
 	}
 
-//sun: 11, 메신저창 개선
+//sun: 11, messenger window improvements
 	pWndWorld->m_texPlayerDataIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
 	
 	//	delete pVertex;
@@ -466,20 +466,20 @@ void CWndGuildTabMember::OnInitialUpdate()
 	}
 
 	UpdateData();
-	SortbyMemberLevel();	//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+	SortbyMemberLevel();	//sun: 12, sort by column in the member tab of the guild window
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildTabMember::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+	// Opens the window with the resource set in Daisy.
+//sun: 12, sort by column in the member tab of the guild window
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABMEMBER_EX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -511,7 +511,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 	{
 		switch( nID )
 		{
-		case MGI_APPELL_UP:		// 호칭 업.
+		case MGI_APPELL_UP:		// Title up.
 			g_DPlay.SendGuildMemberLv( pMover->m_idPlayer,
 				m_aList[m_nSelect].idPlayer, m_aList[m_nSelect].nMemberLv - 1 );
 			break;
@@ -520,7 +520,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				m_aList[m_nSelect].idPlayer, m_aList[m_nSelect].nMemberLv + 1 );
 			break;
 
-		case MGI_CLASS_UP:		// 등급 업
+		case MGI_CLASS_UP:		// Rank up
 			g_DPlay.SendGuildClass( pMover->m_idPlayer,
 				m_aList[m_nSelect].idPlayer, 1 );
 			break;
@@ -539,7 +539,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				}
 			}
 			break;
-		case MGI_NICKNAME:		// 별칭 부여
+		case MGI_NICKNAME:		// Assign nickname
 			{
 				CGuild* pGuild = g_pPlayer->GetGuild();
 				if( pGuild && pGuild->IsMaster( g_pPlayer->m_idPlayer ) )
@@ -564,9 +564,9 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 			}
 			break;
 
-		case MGI_GUILD_LEAVE:	// 탈퇴
+		case MGI_GUILD_LEAVE:	// Leave
 			{
-				if(  pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL && pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) )->nState == QS_BEGIN )	// 클락워크 퀘스트면 길드 해체 안됨
+				if(  pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL && pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) )->nState == QS_BEGIN )	// Cannot disband the guild during a Clockworks quest
 				{
 					QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) );
 					if( pQuestProp )
@@ -579,8 +579,8 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				{
 					if( g_GuildCombatMng.m_bRequest && g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE && g_GuildCombatMng.m_nGCState != CGuildCombat::WAR_CLOSE_STATE )
 					//if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE && g_GuildCombatMng.m_nGCState != CGuildCombat::WAR_CLOSE_STATE )
-						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_LEAVE_GUILD ) );		//"수정해야함 : 길드대전에 신청한길드는 대전중에는 길드 탈퇴를 할수 없습니다" );
-//sun: 11, 일대일 길드 대전
+						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_LEAVE_GUILD ) );		//"Needs fixing: a guild that applied for guild battle cannot leave the guild during the battle" );
+//sun: 11, 1:1 guild battle
 					else if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_CLOSE )
 						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOTLEAVEGUILD ) );
 					else
@@ -657,7 +657,7 @@ BOOL CWndGuildTabMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 { 
 	m_wndMenu.SetVisible( FALSE );
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 	switch(nID)
 	{
 		case WIDC_MLEVEL:
@@ -684,7 +684,7 @@ void CWndGuildTabMember::OnMouseMove(UINT nFlags, CPoint point )
 {
 	if( nFlags & MK_LBUTTON )
 	{
-		int		nDistY = (m_nMyOld - point.y) / 5;		// 과거 좌표와의 차이.
+		int		nDistY = (m_nMyOld - point.y) / 5;		// Difference from the previous coordinates.
 
 		m_nCurrentList += nDistY;
 		if( m_nCurrentList < 0 )
@@ -778,20 +778,20 @@ void CWndGuildTabMember::UpdateData()
 			pMember		= i->second;
 
 			m_aList[ m_nMax ].idPlayer       = pMember->m_idPlayer;
-			m_aList[ m_nMax ].nMemberLv      = pMember->m_nMemberLv;			// 호칭
-//sun: 11, 캐릭터 정보 통합
+			m_aList[ m_nMax ].nMemberLv      = pMember->m_nMemberLv;			// Title
+//sun: 11, character info integration
 			PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 			m_aList[ m_nMax ].nJob	= pPlayerData->data.nJob;
 			m_aList[ m_nMax ].nSex	= pPlayerData->data.nSex;
-			m_aList[ m_nMax ].nLevel	= pPlayerData->data.nLevel;	// 레벨
+			m_aList[ m_nMax ].nLevel	= pPlayerData->data.nLevel;	// Level
 			m_aList[ m_nMax ].bIsOnLine      = ( pPlayerData->data.uLogin > 0 );
 
-			m_aList[ m_nMax ].nGiveGold      = pMember->m_nGiveGold;					// 길드에 기부한 페냐
-			m_aList[ m_nMax ].dwGivePxpCount = pMember->m_dwGivePxpCount;				// 길드에 기부한 PXP횟수( 스킬 경험치 )
-			m_aList[ m_nMax ].nWin           = pMember->m_nWin;							// 무엇을 이겼지?
-			m_aList[ m_nMax ].nLose          = pMember->m_nLose;						// 무엇을 졌을까나?
+			m_aList[ m_nMax ].nGiveGold      = pMember->m_nGiveGold;					// Penya donated to the guild
+			m_aList[ m_nMax ].dwGivePxpCount = pMember->m_dwGivePxpCount;				// Number of PXP donations to the guild ( skill experience )
+			m_aList[ m_nMax ].nWin           = pMember->m_nWin;							// What did we win?
+			m_aList[ m_nMax ].nLose          = pMember->m_nLose;						// What did we lose?
 		
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 			LPCSTR pszPlayer	= pPlayerData->szPlayer;
 			FLStrcpy( m_aList[m_nMax].szName, _countof( m_aList[m_nMax].szName ), pszPlayer );
 
@@ -811,7 +811,7 @@ void CWndGuildTabMember::UpdateData()
 	}		
 }
 
-//sun: 12, 길드 창의 멤버 텝에 항목별 정렬
+//sun: 12, sort by column in the member tab of the guild window
 
 void CWndGuildTabMember::SortbyMemberLevel()
 {

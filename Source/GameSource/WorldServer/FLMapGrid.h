@@ -29,7 +29,7 @@ public:
 		int					y;
 	};
 
-	struct FLSyncIterator			//@@@@@@@ 테스트 아직 안함.
+	struct FLSyncIterator			//@@@@@@@ Not tested yet.
 	{
 		FLSyncIterator( const FLMapGrid & mapGrid, const D3DXVECTOR3 & vPixelCenterPos );
 		FLSyncIterator( const FLMapGrid & mapGrid, const int nTileRangeCount, const D3DXVECTOR3 & vPixelCenterPos );

@@ -57,9 +57,9 @@ public:
 		bool m_bResouceInFile;
 		char m_szFileName[_MAX_FNAME];
 		DWORD m_nFileSize;
-		DWORD m_nFileBeginPosition; // 시작 위치
-		DWORD m_nFileCurrentPosition; // 현재 위치
-		DWORD m_nFileEndPosition; // 끝 위치
+		DWORD m_nFileBeginPosition; // Start position
+		DWORD m_nFileCurrentPosition; // Current position
+		DWORD m_nFileEndPosition; // End position
 		bool m_bEncryption;
 		BYTE m_byEncryptionKey;
 		static void AddResource( TCHAR* lpResName );
@@ -106,7 +106,7 @@ public:
 		DWORD GetCurrPos( ) { return m_nFileCurrentPosition; }
 	};
 #else
-	// 클라이언트가 아니면 
+	// If not the client
 	#define CResFile CFileIO
 #endif
 

@@ -38,7 +38,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	if( m_pVertexBuffer )
 		return S_OK;
 	m_nVertexNum = 4;
-	// 버텍스 버퍼 만들기 
+	// Create vertex buffer
 	if( m_pBillboard->bAnimation )
 	{
 		hr = m_pd3dDevice->CreateVertexBuffer
@@ -172,7 +172,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	pVertices++;
 
 	m_pVertexBuffer->Unlock();
-	// BoundBox의 Vertex순서 
+	// Vertex order of BoundBox
 	//     - z
 	//   3 | 2
 	// - --+-- + x
@@ -193,7 +193,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	if( m_pBillboard->bEffect )
 		m_dwRenderEffect = REFF_SFX;
 
-	// 애니메이션 빌보드이면 총 몇플레임인지 계산한다.
+	// If it is an animated billboard, calculate how many frames there are in total.
 	if( m_pBillboard->bAnimation  )
 	{
 		int nWidth = m_pTexture->m_size.cx / rect.Width();
@@ -318,7 +318,7 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 	material.Power = 50.0f;   
 	pd3dDevice->SetMaterial( &material );
 	*/
-	// 오브젝트의 반투명 효과 세팅 
+	// Set the object's semi-transparency effect
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( m_dwBlendFactor, 0, 0, 0) );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );

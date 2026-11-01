@@ -60,7 +60,7 @@ public:
 
 //friend CWndCapture;
 };
-// Control 테스트 윈도 
+// Control test window
 
 class CWndControlTest : public CWndNeuz
 {

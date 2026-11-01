@@ -20,7 +20,7 @@ template < class _Ty >
 class IGlobalRewardAlarm
 {
 public:
-	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, _Ty & t ) = 0;		// 패킷 정보 
+	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, _Ty & t ) = 0;		// Packet info
 	virtual void			SerializeOut_Rewarded( CAr & ar ) = 0;
 	
 	virtual void			SetRewardValue( const _Ty t )	= 0;
@@ -34,8 +34,8 @@ public:
 };
 
 
-// 하나의 보상
-template < class _ValueType >			//TTP가 안됨.
+// A single reward
+template < class _ValueType >			//TTP not possible.
 class FLReward_Global : public IGlobalReward
 {
 public:
@@ -59,7 +59,7 @@ private:
 };
 
 
-//하나의 보상 DATA
+//A single reward DATA
 template < class _Ty >
 class FLGlobalRewardAlarm : public IGlobalRewardAlarm< _Ty >
 {
@@ -110,7 +110,7 @@ _Ty FLGlobalRewardAlarm<_Ty>::GetBaseRewardValue() const
 //};
 
 
-//글로벌 보상 data class 들
+//Global reward data classes
 //class FLGlobalRewardAlarm_ExpFactor : public FLGlobalRewardAlarm< float >
 class FLGlobalRewardAlarm_ExpFactor : public FLGlobalRewardAlarm< DWORD >
 {

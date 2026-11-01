@@ -15,7 +15,7 @@ public:
 	virtual void OnSize( UINT nType, int cx, int cy ); 
 	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-//sun: 12, 옵션창 개선
+//sun: 12, Option window improvement
 	CTexture         m_Texture;
 	CTexture         m_TexturePt;
 	BOOL			 m_bLButtonClick;
@@ -31,7 +31,7 @@ public:
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
 
-	//gmpbigsun(20101208) : 디폴트 기능 추가
+	//gmpbigsun(20101208) : Added default feature
 	void UpdateData( );
 
 }; 

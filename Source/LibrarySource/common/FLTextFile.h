@@ -28,7 +28,7 @@ public:
 	size_t				WriteText( const TCHAR* szText, size_t cchCount );
 
 	size_t				ReadText( TCHAR* szText, size_t cchCount );
-	size_t				ReadLine( TCHAR* szText, size_t cchCount );	// TODO 공백 라인과 EOF 구분
+	size_t				ReadLine( TCHAR* szText, size_t cchCount );	// TODO Distinguish blank line from EOF
 
 	__int64				Seek( __int64 n64Offset, int nOrigin );
 	bool				Flush();

@@ -9,25 +9,25 @@
 
 
 //////////////////////////////////////////////////////////////////////////
-// 텔레포트 지도 관련
+// Teleport map related
 enum
 {
-	MAX_TELEPORT_MAP_USER_POINT			= 5,	// 유저 등록 지점 최대수
-	MAX_TELEPORT_MAP_USER_POINT_NAME	= 17,	// 널 포함
+	MAX_TELEPORT_MAP_USER_POINT			= 5,	// Maximum number of user-registered points
+	MAX_TELEPORT_MAP_USER_POINT_NAME	= 17,	// Including null
 };
 
 
-// 텔레포트 요청
+// Teleport request
 class	FLPacketTeleportMapToPointReq : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapToPointReq();
 
-	DWORD	dwItemObjID;	// 텔레포트 지도 아이템
+	DWORD	dwItemObjID;	// Teleport map item
 
-	BYTE	byType;			// 텔레포트 아이디 타입
-	DWORD	dwTeleportID;	// 텔레포트 아이디
+	BYTE	byType;			// Teleport ID type
+	DWORD	dwTeleportID;	// Teleport ID
 
 private:
 
@@ -37,14 +37,14 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 현재 위치 등록 요청
+// Request to register the current location on a teleport map item
 class	FLPacketTeleportMapAddMyPointReq : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapAddMyPointReq();
 
-	DWORD	dwItemObjID;	// 텔레포트 지도 아이템
+	DWORD	dwItemObjID;	// Teleport map item
 
 private:
 
@@ -54,17 +54,17 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 등록 위치 이름 수정 요청
+// Request to edit the registered location name of a teleport map item
 class	FLPacketTeleportMapChgPointNameReq : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapChgPointNameReq();
 
-	DWORD		dwItemObjID;									// 텔레포트 지도 아이템
+	DWORD		dwItemObjID;									// Teleport map item
 
-	DWORD		dwUserPointID;									// 유저 등록 지점 인덱스
-	TCHAR		szPointName[MAX_TELEPORT_MAP_USER_POINT_NAME];	// 유저 등록 지점 이름
+	DWORD		dwUserPointID;									// User-registered point index
+	TCHAR		szPointName[MAX_TELEPORT_MAP_USER_POINT_NAME];	// User-registered point name
 
 private:
 
@@ -74,15 +74,15 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 등록 위치 삭제 요청
+// Request to delete a registered location of a teleport map item
 class	FLPacketTeleportMapDelPointReq : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapDelPointReq();
 
-	DWORD	dwItemObjID;	// 텔레포트 지도 아이템
-	DWORD	dwUserPointID;	// 유저 등록 지점 인덱스
+	DWORD	dwItemObjID;	// Teleport map item
+	DWORD	dwUserPointID;	// User-registered point index
 
 private:
 
@@ -92,14 +92,14 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 등록 위치 모두 삭제 요청
+// Request to delete all registered locations of a teleport map item
 class	FLPacketTeleportMapDelAllPointReq : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapDelAllPointReq();
 
-	DWORD	dwItemObjID;	// 텔레포트 지도 아이템
+	DWORD	dwItemObjID;	// Teleport map item
 
 private:
 
@@ -113,17 +113,17 @@ private:
 // client
 //////////////////////////////////////////////////////////////////////////
 
-// 텔레포트 지도 오픈
+// Open teleport map
 class	FLSnapshotTeleportMapOpenNoti : public FLPacket
 {
 public:
 
 	FLSnapshotTeleportMapOpenNoti();
 
-	DWORD								dwItemObjID;	// 아이템
-	BYTE								byType;			// 텔레포트 타입
+	DWORD								dwItemObjID;	// Item
+	BYTE								byType;			// Teleport type
 
-	std::vector< T_TELEPORTMAP_POINT >	vecUserPoints;	// 유저 등록 지점 데이터
+	std::vector< T_TELEPORTMAP_POINT >	vecUserPoints;	// User-registered point data
 
 private:
 
@@ -132,7 +132,7 @@ private:
 
 };
 
-// 텔레포트 요청 응답
+// Teleport request response
 class	FLSnapshotTeleportMapToPointAck : public FLPacket
 {
 public:
@@ -146,14 +146,14 @@ private:
 
 };
 
-// 텔레포트 지도 아이템 현재 위치 등록 응답
+// Response to registering the current location on a teleport map item
 class	FLSnapshotTeleportMapAddMyPointAck : public FLPacket
 {
 public:
 
 	FLSnapshotTeleportMapAddMyPointAck();
 
-	T_TELEPORTMAP_POINT	tUserPoint;	// 등록된 지점
+	T_TELEPORTMAP_POINT	tUserPoint;	// Registered point
 
 private:
 
@@ -162,14 +162,14 @@ private:
 
 };
 
-// 텔레포트 지도 아이템 등록 위치 이름 수정 응답
+// Response to editing the registered location name of a teleport map item
 class	FLSnapshotTeleportMapChgPointNameAck : public FLPacket
 {
 public:
 
 	FLSnapshotTeleportMapChgPointNameAck();
 
-	T_TELEPORTMAP_POINT	tUserPoint;	// 변경된 지점
+	T_TELEPORTMAP_POINT	tUserPoint;	// Changed point
 
 private:
 
@@ -179,14 +179,14 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 등록 위치 삭제 응답
+// Response to deleting a registered location of a teleport map item
 class	FLSnapshotTeleportMapDelPointAck : public FLPacket
 {
 public:
 
 	FLSnapshotTeleportMapDelPointAck();
 
-	T_TELEPORTMAP_POINT	tUserPoint;	// 삭제된 지점
+	T_TELEPORTMAP_POINT	tUserPoint;	// Deleted point
 
 private:
 
@@ -196,7 +196,7 @@ private:
 };
 
 
-// 텔레포트 지도 아이템 등록 위치 모두 삭제 응답
+// Response to deleting all registered locations of a teleport map item
 class	FLSnapShotTeleportMapDelAllPointAck : public FLPacket
 {
 public:
@@ -213,18 +213,18 @@ private:
 
 
 //////////////////////////////////////////////////////////////////////////
-// 서버간 통신
+// Server-to-server communication
 //////////////////////////////////////////////////////////////////////////
 
-// 텔레포트 지도 유저 등록 리스트(DatabaseServer->WorldServer)
+// Teleport map user registration list (DatabaseServer->WorldServer)
 class	FLPacketTeleportMapPointListNoti : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapPointListNoti();
 
-	OBJID									dwPlayerID;		// 유저 아이디
-	// 유저 등록 지점 데이터
+	OBJID									dwPlayerID;		// User ID
+	// User-registered point data
 	std::vector< T_TELEPORTMAP_POINT >	vecUserPoints;
 
 private:
@@ -234,15 +234,15 @@ private:
 
 };
 
-// 텔레포트 지도 유저 등록 통보(WorldServer->DatabaseServer)
+// Teleport map user registration notification (WorldServer->DatabaseServer)
 class	FLPacketTeleportMapAddPointNoti : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapAddPointNoti();
 
-	OBJID				dwPlayerID;	// 유저 아이디
-	T_TELEPORTMAP_POINT	tUserPoint;	// 삭제된 지점
+	OBJID				dwPlayerID;	// User ID
+	T_TELEPORTMAP_POINT	tUserPoint;	// Deleted point
 
 private:
 
@@ -252,15 +252,15 @@ private:
 };
 
 
-// 텔레포트 지도 유저 등록 위치 이름 수정 통보(WorldServer->DatabaseServer)
+// Teleport map user registered location name edit notification (WorldServer->DatabaseServer)
 class	FLPacketTeleportMapChgPointNameNoti : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapChgPointNameNoti();
 
-	OBJID				dwPlayerID;	// 유저 아이디
-	T_TELEPORTMAP_POINT	tUserPoint;	// 삭제된 지점
+	OBJID				dwPlayerID;	// User ID
+	T_TELEPORTMAP_POINT	tUserPoint;	// Deleted point
 
 private:
 
@@ -270,15 +270,15 @@ private:
 };
 
 
-// 텔레포트 지도 유저 등록 위치 삭제 통보(WorldServer->DatabaseServer)
+// Teleport map user registered location delete notification (WorldServer->DatabaseServer)
 class	FLPacketTeleportMapDelPointNoti : public FLPacket
 {
 public:
 
 	FLPacketTeleportMapDelPointNoti();
 
-	OBJID				dwPlayerID;	// 유저 아이디
-	T_TELEPORTMAP_POINT	tUserPoint;		// 삭제된 지점
+	OBJID				dwPlayerID;	// User ID
+	T_TELEPORTMAP_POINT	tUserPoint;		// Deleted point
 
 private:
 

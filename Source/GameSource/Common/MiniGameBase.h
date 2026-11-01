@@ -58,7 +58,7 @@ public:
 	virtual ~CMiniGameBase(void);
 
 	virtual BOOL Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket ) = FALSE;
-	void	SendPacket( FLWSUser* pUser, __MINIGAME_PACKET MiniGamePacket );	// 클라이언트로 미니게임 패킷을 보낸다.
+	void	SendPacket( FLWSUser* pUser, __MINIGAME_PACKET MiniGamePacket );	// Send a minigame packet to the client.
 	void	SendExtPacket( FLWSUser* pUser, __MINIGAME_EXT_PACKET MiniGameExtPacket );
 };
 #endif // __WORLDSERVER

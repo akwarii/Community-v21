@@ -197,7 +197,7 @@ void CWndListBox::OnLButtonUp(UINT nFlags, CPoint point)
 			{
 				if(m_pFocusItem == pListItem)
 				{
-					// 부모가 차일드 윈도가 아니어야 OnCommand 메시지를 받는다.
+					// The parent must not be a child window to receive the OnCommand message.
 					CWndBase* pWnd = m_pParentWnd;
 					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)pListItem);
 					return;
@@ -253,10 +253,10 @@ void CWndListBox::OnRButtonUp(UINT nFlags, CPoint point)
 		{
 //			if(m_pFocusItem == pListItem)
 			m_nCurSelect = i;
-			m_pFocusItem = pListItem;		//오른쪽 클릭의 경우 ( 선택 + 행동 ), by gmpbigsun
+			m_pFocusItem = pListItem;		//Right click case ( select + act ), by gmpbigsun
 			if( pListItem )
 			{
-				// 부모가 차일드 윈도가 아니어야 OnCommand 메시지를 받는다.
+				// The parent must not be a child window to receive the OnCommand message.
 				CWndBase* pWnd = m_pParentWnd;
 				pListItem->m_rect.left = point.x;
 				pListItem->m_rect.top = point.y;				
@@ -287,11 +287,11 @@ void CWndListBox::OnLButtonDblClk( UINT nFlags, CPoint point)
 		{
 			if(m_pFocusItem == pListItem)
 			{
-				// 부모가 차일드 윈도가 아니어야 OnCommand 메시지를 받는다.
+				// The parent must not be a child window to receive the OnCommand message.
 				CWndBase* pWnd = m_pParentWnd;
 				while(pWnd->GetStyle() & WBS_CHILD)
 				{
-					//직부모에게 알리고 by gmpbigsun(20110906)
+					//Notify the direct parent, by gmpbigsun(20110906)
 					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem); 
 
 					pWnd = pWnd->GetParentWnd();
@@ -299,7 +299,7 @@ void CWndListBox::OnLButtonDblClk( UINT nFlags, CPoint point)
 						break;
 				}
 
-				//최종 부모에게 알린다.
+				//Notify the final parent.
 				if( pWnd )
 					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem); 
 
@@ -518,7 +518,7 @@ int CWndListBox::SetCurSel(int nSelect)
 	if( -1 == nSelect )
 	{
 		m_nCurSelect = nSelect; 
-		return 0; //선택안함.
+		return 0; //No selection.
 	}
 
 	if(nSelect >= 0 && nSelect < m_listItemArray.GetSize())
@@ -866,12 +866,12 @@ int CWndListBox::GetScrollWidth()
 #pragma region WndComboListBox
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 콤보 박스 리스트 컨트롤 클레스
+// Window combo box list control class
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CWndComboListBox::CWndComboListBox()
 {
@@ -880,7 +880,7 @@ CWndComboListBox::CWndComboListBox()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CWndComboListBox::~CWndComboListBox()
 {
@@ -888,7 +888,7 @@ CWndComboListBox::~CWndComboListBox()
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 텍스쳐 로딩하기
+// Load background texture
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -909,7 +909,7 @@ void CWndComboListBox::LoadBackgroundTexture()
 
 #ifdef __IMPROVE_MAP_SYSTEM
 //---------------------------------------------------------------------------------------------
-// 그리기
+// Draw
 // param	: p2DRender
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -926,7 +926,7 @@ void CWndComboListBox::PaintFrame( C2DRender* p2DRender )
 
 //---------------------------------------------------------------------------------------------
 // On Kill Focus
-// param	: 새로운 윈도우
+// param	: new window
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::OnKillFocus( CWndBase* pNewWnd )
@@ -937,8 +937,8 @@ void CWndComboListBox::OnKillFocus( CWndBase* pNewWnd )
 
 
 //---------------------------------------------------------------------------------------------
-// 스킨 텍스쳐 추가
-// param	: 새로운 윈도우
+// Add skin texture
+// param	: new window
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
@@ -948,10 +948,10 @@ void CWndComboListBox::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 그리기
-// 19차로 인해 배경을 타일 형식으로 그릴때 윈도우 사이즈와 텍스쳐의 크기가 어긋나서
-// 계산해서 따로 그려야 될 필요가 있어 이 함수를 사용한다.
-// param	: 렌더러
+// Draw background
+// Because of the 19th update, when the background is drawn in tile style the window size and texture size mismatch,
+// so this function is used to calculate and draw separately.
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
@@ -973,7 +973,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 	{
 		for( int nWidth = 0; nWidth < nWidthCount; nWidth++ )
 		{
-			if( nHeight == 0 )							// 맨 위에 줄 그리기
+			if( nHeight == 0 )							// Draw top line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 0 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -983,7 +983,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			
 			}
-			else if( nHeight == (nHeightCount - 1) )	// 마지막 줄 그리기
+			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 6 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
@@ -993,11 +993,11 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 7 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// 마지막 바로 위에 줄 그리기	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
 			{
-				// 윈도우 사이즈가 배경 텍스쳐 사이즈로 나누어서 떨어지지 않을 경우 
-				// 맨 밑에줄과 그 바로 위에줄을 위로 올려 배경 텍스쳐의 사이즈를 맞춘다
-				// 버그인가 + 4를 해야 사이즈가 맞는다... 젠장 추후 원인 파악해서 수정하겠음.
+				// When the window size is not evenly divisible by the background texture size 
+				// Move the bottom line and the line just above it up to match the background texture size
+				// A bug? Only adding + 4 makes the size fit... damn, I will find the cause and fix it later.
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,

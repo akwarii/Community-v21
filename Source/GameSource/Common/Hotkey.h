@@ -3,7 +3,7 @@
 
 #define HOTKEY_MAX 2000
 
-// 기능 정의 
+// Function definition
 
 #define FUNC_USE1        1
 #define FUNC_USE2        2

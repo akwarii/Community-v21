@@ -11,13 +11,13 @@ CSfxMng g_SfxMng;
 CSfxObjMng g_SfxObjMng;
 CSfxMeshMng g_SfxMeshMng;
 
-#define RANDF ((rand()%50000)/50000.0f) // 0.0~1.0 사이의 실수 랜덤값 생성용
+#define RANDF ((rand()%50000)/50000.0f) // For generating a random real value between 0.0 and 1.0
 
-// 텍스쳐 애니메이션용 파일명 추출
-// strTex : 기본 텍스쳐 파일명
-// nIndex : 기본 텍스쳐 파일명에서 몇번째 뒤의 파일명인가
-// ex) GetTextureName("babo03.jpg",5) 하면 리턴값 "babo08.jpg"
-// 주의 : 확장자는 무조건 3자리
+// Extract file name for texture animation
+// strTex : base texture file name
+// nIndex : how many files after the base texture file name
+// ex) GetTextureName("babo03.jpg",5) returns "babo08.jpg"
+// Note : the extension must always be 3 characters
 CString GetTextureName(CString strTex,int nIndex)
 {
 	CString strRet;
@@ -197,10 +197,10 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 {
 #ifdef __CLIENT	
 	if( m_nTexFrame > 1 ) 
-	{ // 텍스쳐 애니메이션일 경우
+	{ // If it is a texture animation
 		SfxKeyFrame* pFirstKey=GetNextKey(0);
 		if(nFrame<pFirstKey->nFrame) return;
-		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // Texture number to output in this frame
 		CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(m_strTex,nTexFrame)));
 	}
 	else 
@@ -211,7 +211,7 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 	SfxKeyFrame Key;
 	int dFrame = pNextKey->nFrame-pPrevKey->nFrame;
 	Key = *(pPrevKey);
-	// 앞뒤 keyframe을 색출하여 현재 키값을 산출해 낸다.
+	// Find the keyframes before and after to compute the current key value.
 	if( dFrame != 0 ) 
 	{
 		Key.vPos		+= (pNextKey->vPos - pPrevKey->vPos) * (FLOAT)( (nFrame - pPrevKey->nFrame) ) / (FLOAT)( dFrame );
@@ -228,11 +228,11 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 	vScaleTemp.x *= Key.vScale.x;
 	vScaleTemp.y *= Key.vScale.y;
 	vScaleTemp.z *= Key.vScale.z;
-	// 텍스쳐 타입에 따라 world 매트릭스를 설정한다
+	// Set the world matrix according to the texture type
 	switch(m_nBillType) 
 	{
-	case SFXPARTBILLTYPE_BILL: // 빌보드이면
-		{ // 무조건 화면을 정면으로 바라보게 한다.
+	case SFXPARTBILLTYPE_BILL: // If billboard
+		{ // Always make it face the screen head-on.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
@@ -240,8 +240,8 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
-	case SFXPARTBILLTYPE_BOTTOM: // 바닥에 깔리는 놈이면
-		{ // x축으로 90도 돌린다.
+	case SFXPARTBILLTYPE_BOTTOM: // If it lies on the ground
+		{ // Rotate 90 degrees about the x axis.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z - fAngle.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			D3DXMatrixRotationX( &matTemp2,DEGREETORADIAN( 90 ) );
@@ -249,7 +249,7 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 			break;
 		}
 	case SFXPARTBILLTYPE_POLE:
-		{ // 이건 기둥인데 아직 안했다.
+		{ // This is a pillar but it is not done yet.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2 = g_matView; matTemp2._41 = matTemp2._42 = matTemp2._43 = .0f;
@@ -257,8 +257,8 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 			matTemp = matScale * matAngle * g_matInvView;
 			break;
 		}
-	case SFXPARTBILLTYPE_NORMAL: // 보통이면.
-		{ // 그냥 보통 오브젝트처럼...
+	case SFXPARTBILLTYPE_NORMAL: // If normal.
+		{ // Just like a normal object...
 			D3DXMATRIX mRot;
 			D3DXVECTOR3 vRot  = DEGREETORADIAN(fAngle);
 			D3DXVECTOR3 vTemp2=DEGREETORADIAN( Key.vRotate );
@@ -271,7 +271,7 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 	}
 	D3DXMATRIX mRot;
 	D3DXVECTOR3 vRot  = DEGREETORADIAN(fAngle);
-	D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vPosRotate); // 위치회전값에 의한 새로운 위치도 계산하고
+	D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vPosRotate); // Also calculate the new position from the position/rotation values
 	D3DXMatrixRotationYawPitchRoll(&matTemp2,vTemp2.y,vTemp2.x,vTemp2.z);
 	D3DXMatrixRotationYawPitchRoll(&mRot,vRot.y,vRot.x,vRot.z);
 
@@ -285,27 +285,27 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 		);
 	matTemp1=matTemp*matTrans;
 
-	switch(m_nAlphaType) { // 알파의 용도에 따라 렌더 스테이트를 바꿔준다
-	case SFXPARTALPHATYPE_BLEND: // 블렌드이면
-		{ // 반투명 설정으로...
+	switch(m_nAlphaType) { // Change the render state according to the use of alpha
+	case SFXPARTALPHATYPE_BLEND: // If blend
+		{ // Set to translucent...
 			CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 			break;
 		}
-	case SFXPARTALPHATYPE_GLOW: // 글로우면
-		{ // 무조건 더하는걸로...
+	case SFXPARTALPHATYPE_GLOW: // If glow
+		{ // Always additive...
 			CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 			break;
 		}
 	}
 
-	// 다른 part들도 기본적으로 이와 비슷하게 처리한다.
+	// The other parts are handled in basically the same way.
 
 //	D3DXMATRIX matWorld;
 //	CSfxMng::m_pd3dDevice->GetTransform(D3DTS_WORLD,&matWorld);
 	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matTemp1);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha<<24 | 0x404040 );
 
-	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // 이제 설정 다했으니 그려야지
+	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // Now that setup is done, time to draw
 //	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matWorld);
 #endif //__CLIENT
 }
@@ -314,10 +314,10 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECTOR3 vScale )
 {
 	if( m_nTexFrame > 1 ) 
-	{ // 텍스쳐 애니메이션일 경우
+	{ // If it is a texture animation
 		SfxKeyFrame* pFirstKey=GetNextKey(0);
 		if(nFrame<pFirstKey->nFrame) return;
-		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // Texture number to output in this frame
 		CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(m_strTex,nTexFrame)));
 	}
 	else 
@@ -328,7 +328,7 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 	SfxKeyFrame Key;
 	int dFrame = pNextKey->nFrame-pPrevKey->nFrame;
 	Key = *(pPrevKey);
-	// 앞뒤 keyframe을 색출하여 현재 키값을 산출해 낸다.
+	// Find the keyframes before and after to compute the current key value.
 	if( dFrame != 0 ) 
 	{
 		Key.vPos		+= (pNextKey->vPos - pPrevKey->vPos) * (FLOAT)( (nFrame-pPrevKey->nFrame) ) / (FLOAT)( dFrame );
@@ -345,11 +345,11 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 	vScaleTemp.x *= Key.vScale.x;
 	vScaleTemp.y *= Key.vScale.y;
 	vScaleTemp.z *= Key.vScale.z;
-	// 텍스쳐 타입에 따라 world 매트릭스를 설정한다
+	// Set the world matrix according to the texture type
 	switch(m_nBillType) 
 	{
-	case SFXPARTBILLTYPE_BILL: // 빌보드이면
-		{ // 무조건 화면을 정면으로 바라보게 한다.
+	case SFXPARTBILLTYPE_BILL: // If billboard
+		{ // Always make it face the screen head-on.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
@@ -357,8 +357,8 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
-	case SFXPARTBILLTYPE_BOTTOM: // 바닥에 깔리는 놈이면
-		{ // x축으로 90도 돌린다.
+	case SFXPARTBILLTYPE_BOTTOM: // If it lies on the ground
+		{ // Rotate 90 degrees about the x axis.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z - fAngle ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			D3DXMatrixRotationX( &matTemp2,DEGREETORADIAN( 90 ) );
@@ -366,7 +366,7 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			break;
 		}
 	case SFXPARTBILLTYPE_POLE:
-		{ // 이건 기둥인데 아직 안했다.
+		{ // This is a pillar but it is not done yet.
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2 = g_matView; matTemp2._41 = matTemp2._42 = matTemp2._43 = .0f;
@@ -374,8 +374,8 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			matTemp = matScale * matAngle * g_matInvView;
 			break;
 		}
-	case SFXPARTBILLTYPE_NORMAL: // 보통이면.
-		{ // 그냥 보통 오브젝트처럼...
+	case SFXPARTBILLTYPE_NORMAL: // If normal.
+		{ // Just like a normal object...
 			D3DXVECTOR3 vTemp2=DEGREETORADIAN( Key.vRotate + D3DXVECTOR3( .0f, fAngle, .0f ) );
 			D3DXMatrixRotationYawPitchRoll( &matAngle, vTemp2.y, vTemp2.x, vTemp2.z );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
@@ -383,7 +383,7 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			break;
 		}
 	}
-	D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vPosRotate+D3DXVECTOR3(.0f,fAngle,.0f)); // 위치회전값에 의한 새로운 위치도 계산하고
+	D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vPosRotate+D3DXVECTOR3(.0f,fAngle,.0f)); // Also calculate the new position from the position/rotation values
 	D3DXMatrixRotationYawPitchRoll(&matTemp2,vTemp2.y,vTemp2.x,vTemp2.z);
 	D3DXVec3TransformCoord(&vTemp,&Key.vPos,&matTemp2);
 	D3DXMatrixTranslation( &matTrans, 
@@ -393,27 +393,27 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 		);
 	matTemp1=matTemp*matTrans;
 
-	switch(m_nAlphaType) { // 알파의 용도에 따라 렌더 스테이트를 바꿔준다
-	case SFXPARTALPHATYPE_BLEND: // 블렌드이면
-		{ // 반투명 설정으로...
+	switch(m_nAlphaType) { // Change the render state according to the use of alpha
+	case SFXPARTALPHATYPE_BLEND: // If blend
+		{ // Set to translucent...
 			CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 			break;
 		}
-	case SFXPARTALPHATYPE_GLOW: // 글로우면
-		{ // 무조건 더하는걸로...
+	case SFXPARTALPHATYPE_GLOW: // If glow
+		{ // Always additive...
 			CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 			break;
 		}
 	}
 
-	// 다른 part들도 기본적으로 이와 비슷하게 처리한다.
+	// The other parts are handled in basically the same way.
 
 //	D3DXMATRIX matWorld;
 //	CSfxMng::m_pd3dDevice->GetTransform(D3DTS_WORLD,&matWorld);
 	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matTemp1);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha<<24 | 0x404040 );
 
-	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // 이제 설정 다했으니 그려야지
+	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // Now that setup is done, time to draw
 //	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matWorld);
 }
 #endif
@@ -430,8 +430,8 @@ void CSfxPartBill::Load(CResFile &file)
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	m_bUseing = TRUE;
 	
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -470,8 +470,8 @@ void CSfxPartBill::Load2(CResFile &file)
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	file.Read(&m_bUseing,sizeof(BOOL));
 	
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -676,8 +676,8 @@ void CSfxPartParticle::Load(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	m_bUseing = TRUE;
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -750,8 +750,8 @@ void CSfxPartParticle::Load2(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	file.Read(&m_bUseing,sizeof(BOOL));
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -824,8 +824,8 @@ void CSfxPartParticle::Load3(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	file.Read(&m_bUseing,sizeof(BOOL));
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -969,9 +969,9 @@ void CSfxPartMesh::Load(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	m_bUseing = TRUE;
-/* 메쉬는 이런거 없다!
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+/* Meshes do not have this!
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -1009,9 +1009,9 @@ void CSfxPartMesh::Load2(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	file.Read(&m_bUseing,sizeof(BOOL));
-/* 메쉬는 이런거 없다!
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+/* Meshes do not have this!
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -1199,8 +1199,8 @@ void CSfxPartCustomMesh::Load(CResFile &file)
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	m_bUseing = TRUE;
 
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -1239,8 +1239,8 @@ void CSfxPartCustomMesh::Load2(CResFile &file)
 	file.Read(&m_nTexFrame,sizeof(WORD));
 	file.Read(&m_nTexLoop,sizeof(WORD));
 	file.Read(&m_bUseing,sizeof(BOOL));
-	if(m_nTexFrame>1) { // 텍스쳐 애니메이션일 경우
-		for(i=0;i<m_nTexFrame;i++) { // 전부 로딩
+	if(m_nTexFrame>1) { // If it is a texture animation
+		for(i=0;i<m_nTexFrame;i++) { // Load all
 			g_SfxTex.Tex(GetTextureName(strTemp,i));
 		}
 	}
@@ -1301,10 +1301,10 @@ void CSfxPartCustomMesh::OldLoad(CResFile &file)
 void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECTOR3 vScale )
 {
 	if(m_nTexFrame>1) 
-	{ // 텍스쳐 애니메이션일 경우
+	{ // If it is a texture animation
 		SfxKeyFrame* pFirstKey=GetNextKey(0);
 		if(nFrame<pFirstKey->nFrame) return;
-		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // Texture number to output in this frame
 		CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(m_strTex,nTexFrame)));
 	}
 	else CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(m_strTex));
@@ -1395,8 +1395,8 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 			break;
 		}
 	}
-	// 파라미터에 따라서 버텍스 버퍼를 생성한다.
-	// 커스텀 메쉬에서의 vScale의 용도는 다른 part와 다르다. vScale.x: 윗쪽 원의 반경 vScale.y: 원통의 높이 vScale.z: 아래쪽 원의 반경
+	// Create the vertex buffer according to the parameters.
+	// The use of vScale in a custom mesh differs from other parts. vScale.x: radius of the top circle vScale.y: height of the cylinder vScale.z: radius of the bottom circle
 	D3DSFXVERTEX *pVertices=new D3DSFXVERTEX[((m_nPoints*2)+1)*2];
 	for(int i=0;i<(m_nPoints*2)+1;i++) 
 	{
@@ -1444,10 +1444,10 @@ void CSfxPartCustomMesh::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 {
 #ifdef __CLIENT
 	if(m_nTexFrame>1) 
-	{ // 텍스쳐 애니메이션일 경우
+	{ // If it is a texture animation
 		SfxKeyFrame* pFirstKey=GetNextKey(0);
 		if(nFrame<pFirstKey->nFrame) return;
-		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		int nTexFrame= (m_nTexFrame*(nFrame-pFirstKey->nFrame)/m_nTexLoop)%m_nTexFrame; // Texture number to output in this frame
 		CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(m_strTex,nTexFrame)));
 	}
 	else CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(m_strTex));
@@ -1532,8 +1532,8 @@ void CSfxPartCustomMesh::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 			break;
 		}
 	}
-	// 파라미터에 따라서 버텍스 버퍼를 생성한다.
-	// 커스텀 메쉬에서의 vScale의 용도는 다른 part와 다르다. vScale.x: 윗쪽 원의 반경 vScale.y: 원통의 높이 vScale.z: 아래쪽 원의 반경
+	// Create the vertex buffer according to the parameters.
+	// The use of vScale in a custom mesh differs from other parts. vScale.x: radius of the top circle vScale.y: height of the cylinder vScale.z: radius of the bottom circle
 	D3DSFXVERTEX *pVertices=new D3DSFXVERTEX[((m_nPoints*2)+1)*2];
 	for(int i=0;i<(m_nPoints*2)+1;i++) 
 	{
@@ -1647,7 +1647,7 @@ BOOL CSfxBase::LoadMerge()
 		file.Read(strTemp,8);
 		strTemp[8]=0;
 		CString strTemp2(strTemp);
-		if(strTemp2.Left(6)=="SFX0.1") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
+		if(strTemp2.Left(6)=="SFX0.1") { // Version check. Currently only checks old vs. new version and loads accordingly.
 			int nPart;
 			file.Read(&nPart,sizeof(int));
 			for(i=0;i<nPart;i++) 
@@ -1660,8 +1660,8 @@ BOOL CSfxBase::LoadMerge()
 			}
 		}
 		else 
-			if(strTemp2.Left(6)=="SFX0.2") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
-				// 신버젼. 현재 SFX0.2
+			if(strTemp2.Left(6)=="SFX0.2") { // Version check. Currently only checks old vs. new version and loads accordingly.
+				// New version. Currently SFX0.2
 				int nPart;
 				file.Read(&nPart,sizeof(int));
 				for(i=0;i<nPart;i++) 
@@ -1674,8 +1674,8 @@ BOOL CSfxBase::LoadMerge()
 				}
 			}
 			else
-			if(strTemp2.Left(6)=="SFX0.3") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
-				// 신버젼. 현재 SFX0.3
+			if(strTemp2.Left(6)=="SFX0.3") { // Version check. Currently only checks old vs. new version and loads accordingly.
+				// New version. Currently SFX0.3
 				int nPart;
 				file.Read(&nPart,sizeof(int));
 				for(i=0;i<nPart;i++) 
@@ -1692,8 +1692,8 @@ BOOL CSfxBase::LoadMerge()
 			}
 			else
 			{
-				// 버젼 정보 없으면 구버젼
-				file.Seek(0,SEEK_SET); // 위치 다시 돌려놓고 로딩
+				// Old version if there is no version info
+				file.Seek(0,SEEK_SET); // Restore the position and load
 				int nPart;
 				file.Read(&nPart,sizeof(int));
 				for(i=0;i<nPart;i++) 
@@ -1727,7 +1727,7 @@ BOOL CSfxBase::Load(void)
 		file.Read(strTemp,8);
 		strTemp[8]=0;
 		CString strTemp2(strTemp);
-		if(strTemp2.Left(6)=="SFX0.1") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
+		if(strTemp2.Left(6)=="SFX0.1") { // Version check. Currently only checks old vs. new version and loads accordingly.
 			int nPart;
 			file.Read(&nPart,sizeof(int));
 			for(int i=0;i<nPart;i++) 
@@ -1740,8 +1740,8 @@ BOOL CSfxBase::Load(void)
 			}
 		}
 		else 
-		if(strTemp2.Left(6)=="SFX0.2") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
-			// 신버젼. 현재 SFX0.2
+		if(strTemp2.Left(6)=="SFX0.2") { // Version check. Currently only checks old vs. new version and loads accordingly.
+			// New version. Currently SFX0.2
 			int nPart;
 			file.Read(&nPart,sizeof(int));
 			for(int i=0;i<nPart;i++) 
@@ -1754,8 +1754,8 @@ BOOL CSfxBase::Load(void)
 			}
 		}
 		else
-		if(strTemp2.Left(6)=="SFX0.3") { // 버젼체크. 현재는 구버젼인지 신버젼인지만 체크해서 버젼에 맞게 로딩.
-			// 신버젼. 현재 SFX0.3
+		if(strTemp2.Left(6)=="SFX0.3") { // Version check. Currently only checks old vs. new version and loads accordingly.
+			// New version. Currently SFX0.3
 			int nPart;
 			file.Read(&nPart,sizeof(int));
 			for(int i=0;i<nPart;i++) 
@@ -1772,8 +1772,8 @@ BOOL CSfxBase::Load(void)
 		}
 		else
 		{
-			// 버젼 정보 없으면 구버젼
-			file.Seek(0,SEEK_SET); // 위치 다시 돌려놓고 로딩
+			// Old version if there is no version info
+			file.Seek(0,SEEK_SET); // Restore the position and load
 			int nPart;
 			file.Read(&nPart,sizeof(int));
 			for(int i=0;i<nPart;i++) 
@@ -1820,7 +1820,7 @@ CSfxBase* CSfxMng::GetSfxBase( CString strSfxName )
 		if( GetSfxBase( i )->m_strName == strSfxName )
 			return GetSfxBase( i );
 	}
-	// strSfxName 로드
+	// Load strSfxName
 	CSfxBase* pSfxBase = new CSfxBase;
 	pSfxBase->m_strName = strSfxName;
 	if( pSfxBase->Load() ) 
@@ -1957,7 +1957,7 @@ void CSfxModel::SetSfx( CSfxBase* pSfxBase )
 	//   7 | 6
 	// - --+-- + x
 	//   4 | 5
-	// 바운드 박스 사이즈 임의 지정. 이것이 있어야 컬링이 가능
+	// Bound box size set arbitrarily. Culling is only possible with this.
 	m_vMin = D3DXVECTOR3( -1.0f, 0.0f, -1.0f );
 	m_vMax = D3DXVECTOR3(  1.0f, 1.0f,  1.0f );
 	m_BB.m_vPos[0] = D3DXVECTOR3( -1.0f, 1.0f, -1.0f ); 
@@ -1996,7 +1996,7 @@ void CSfxModel::SetSfx( LPCTSTR szSfxName )
 	//   7 | 6
 	// - --+-- + x
 	//   4 | 5
-	// 바운드 박스 사이즈 임의 지정. 이것이 있어야 컬링이 가능
+	// Bound box size set arbitrarily. Culling is only possible with this.
 	m_vMin = D3DXVECTOR3( -1.0f, 0.0f, -1.0f );
 	m_vMax = D3DXVECTOR3(  1.0f, 1.0f,  1.0f );
 	m_BB.m_vPos[0] = D3DXVECTOR3( -1.0f, 1.0f, -1.0f ); 
@@ -2042,7 +2042,7 @@ void CSfxModel::SetSfx( DWORD dwIndex )
 	//   7 | 6
 	// - --+-- + x
 	//   4 | 5
-	// 바운드 박스 사이즈 임의 지정. 이것이 있어야 컬링이 가능
+	// Bound box size set arbitrarily. Culling is only possible with this.
 	m_vMin = D3DXVECTOR3( -1.0f, 0.0f, -1.0f );
 	m_vMax = D3DXVECTOR3(  1.0f, 1.0f,  1.0f );
 	m_BB.m_vPos[0] = D3DXVECTOR3( -1.0f, 1.0f, -1.0f ); 
@@ -2098,8 +2098,8 @@ BOOL CSfxModel::Render2( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld
 				break;
 			case SFXPARTTYPE_PARTICLE:
 				{
-					//  파티클이 프로세스 안되었으면 아직 생성되지 않았다.
-					// m_apPart는 생성된 파티클들의 배열들.
+					//  If the particle has not been processed, it has not been created yet.
+					// m_apPart is the array of created particles.
 					CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,FALSE);
 					if( i < m_apParticles.GetSize() )
 					{
@@ -2138,10 +2138,10 @@ BOOL CSfxModel::Render2( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld
 void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, CSfxPartParticle* pPartParticle, CPtrArray* pParticles, D3DXVECTOR3 vScale )
 {
 #ifdef __CLIENT
-	// 파티클 part는 다른 part들과 다르게 모델 오브젝트에서 직접 렌더한다.
-	// 똑같은 sfx가 여러개 나올수도 있는데 각 파티클들의 데이터를 공유할 수 없기 때문이다.
+	// Unlike other parts, the particle part is rendered directly by the model object.
+	// The same sfx can appear multiple times, and each particle's data cannot be shared.
 
-	// 기본 world 매트릭스의 계산 등은 빌보드part의 그것과 크게 다르지 않다.
+	// The calculation of the base world matrix is not very different from that of the billboard part.
 	CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(pPartParticle->m_strTex));
 	SfxKeyFrame* pPrevKey=pPartParticle->GetPrevKey(nFrame);
 	SfxKeyFrame* pNextKey=pPartParticle->GetNextKey(nFrame);
@@ -2226,7 +2226,7 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 	matTemp2 = mRot * matTemp2;
 	D3DXVec3TransformCoord( &vTemp, &(Key.vPos), &matTemp2 );
 
-	// 위에서 산출된 기본 world 매트릭스를 로컬 원점으로 현재 생성되어 있는 모든 파티클들을 렌더한다.
+	// Render all currently created particles using the base world matrix computed above as the local origin.
 	D3DXVECTOR3 vTemp3;
 	Particle* pParticle = NULL;
 	CString		TexName;
@@ -2236,8 +2236,8 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 		pParticle = (Particle*)(pParticles->GetAt(i));
 #ifdef __SFX_OPT
 		if(pPartParticle->m_nTexFrame>1) 
-		{ // 텍스쳐 애니메이션일 경우
-			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		{ // If it is a texture animation
+			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // Texture number to output in this frame
 			CString tempTexName = GetTextureName(pPartParticle->m_strTex,nTexFrame);
 			if(TexName != tempTexName)
 			{
@@ -2255,8 +2255,8 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 		}
 #else
 		if(pPartParticle->m_nTexFrame>1) 
-		{ // 텍스쳐 애니메이션일 경우
-			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		{ // If it is a texture animation
+			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // Texture number to output in this frame
 			CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(pPartParticle->m_strTex,nTexFrame)));
 		}
 		else 
@@ -2315,19 +2315,19 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 
 		CSfxMng::m_pd3dDevice->SetTransform( D3DTS_WORLD, &matTemp1 );
 
-		// 설정된 파라미터와 현재 frame에 따라 알파값 계산
+		// Calculate the alpha value according to the set parameters and the current frame
 		int nTempAlpha=0;
 		if(pParticle->nFrame<pPartParticle->m_nParticleFrameAppear) 
-		{ // 나타나는 중이다
+		{ // It is fading in
 			nTempAlpha = pParticle->nFrame*Key.nAlpha/pPartParticle->m_nParticleFrameAppear;
 		}
 		else 
 		if(pParticle->nFrame>pPartParticle->m_nParticleFrameKeep) 
-		{ // 사라지는 중이다
+		{ // It is fading out
 			nTempAlpha = Key.nAlpha - (Key.nAlpha * (pParticle->nFrame-pPartParticle->m_nParticleFrameKeep) / (pPartParticle->m_nParticleFrameDisappear-pPartParticle->m_nParticleFrameKeep));
 		}
 		else 
-		{ // 둘 다 아니면 알파값 유지중이다
+		{ // If neither, the alpha value is being maintained
 			nTempAlpha=Key.nAlpha;
 		}
 		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, nTempAlpha<<24 | 0x404040 );
@@ -2378,8 +2378,8 @@ BOOL CSfxModel::RenderZ( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld
 				break;
 			case SFXPARTTYPE_PARTICLE:
 				{
-					//  파티클이 프로세스 안되었으면 아직 생성되지 않았다.
-					// m_apPart는 생성된 파티클들의 배열들.
+					//  If the particle has not been processed, it has not been created yet.
+					// m_apPart is the array of created particles.
 					
 					CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,FALSE);
 					
@@ -2436,7 +2436,7 @@ BOOL CSfxModel::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld 
 		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 		CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,FALSE);
 
-		//gmpbigsun( 20100817 ) : 이펙트랑 포그 혼합금지.
+		//gmpbigsun( 20100817 ) : Do not mix effects and fog.
 		CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_FOGENABLE, FALSE);
 
 		for( int i = 0 ; i < m_pSfxBase->m_apParts.GetSize(); i++ ) 
@@ -2459,8 +2459,8 @@ BOOL CSfxModel::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld 
 				break;
 			case SFXPARTTYPE_PARTICLE:
 				{
-					//  파티클이 프로세스 안되었으면 아직 생성되지 않았다.
-					// m_apPart는 생성된 파티클들의 배열들.
+					//  If the particle has not been processed, it has not been created yet.
+					// m_apPart is the array of created particles.
 					
 					CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,FALSE);
 					
@@ -2494,7 +2494,7 @@ BOOL CSfxModel::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld 
 		}
 		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 		CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,TRUE);
-		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE);		//켰으면 끄자
+		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE);		//If it was turned on, turn it off
 		CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_FOGENABLE,TRUE);
 	}
 	return TRUE;
@@ -2502,10 +2502,10 @@ BOOL CSfxModel::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld 
 
 void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CSfxPartParticle* pPartParticle, CPtrArray* pParticles, D3DXVECTOR3 vScale )
 {
-	// 파티클 part는 다른 part들과 다르게 모델 오브젝트에서 직접 렌더한다.
-	// 똑같은 sfx가 여러개 나올수도 있는데 각 파티클들의 데이터를 공유할 수 없기 때문이다.
+	// Unlike other parts, the particle part is rendered directly by the model object.
+	// The same sfx can appear multiple times, and each particle's data cannot be shared.
 
-	// 기본 world 매트릭스의 계산 등은 빌보드part의 그것과 크게 다르지 않다.
+	// The calculation of the base world matrix is not very different from that of the billboard part.
 	//CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(pPartParticle->m_strTex));
 	SfxKeyFrame* pPrevKey=pPartParticle->GetPrevKey(nFrame);
 	SfxKeyFrame* pNextKey=pPartParticle->GetNextKey(nFrame);
@@ -2581,7 +2581,7 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 	if( pParticles == NULL )
 		return;
 
-	// 위에서 산출된 기본 world 매트릭스를 로컬 원점으로 현재 생성되어 있는 모든 파티클들을 렌더한다.
+	// Render all currently created particles using the base world matrix computed above as the local origin.
 	D3DXVECTOR3 vTemp3;
 	Particle* pParticle = NULL;
 	CString TexName;
@@ -2591,8 +2591,8 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 		pParticle = (Particle*)(pParticles->GetAt(i));
 #ifdef __SFX_OPT
 		if(pPartParticle->m_nTexFrame>1) 
-		{ // 텍스쳐 애니메이션일 경우
-			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		{ // If it is a texture animation
+			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // Texture number to output in this frame
 			CString tempTexName = GetTextureName(pPartParticle->m_strTex,nTexFrame);
 			if(TexName != tempTexName)
 			{
@@ -2610,8 +2610,8 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 		}
 #else
 		if(pPartParticle->m_nTexFrame>1) 
-		{ // 텍스쳐 애니메이션일 경우
-			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // 이 프레임에서 출력할 텍스쳐 번호
+		{ // If it is a texture animation
+			int nTexFrame= (pPartParticle->m_nTexFrame*(pParticle->nFrame)/pPartParticle->m_nTexLoop)%pPartParticle->m_nTexFrame; // Texture number to output in this frame
 			CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(GetTextureName(pPartParticle->m_strTex,nTexFrame)));
 		}
 		else 
@@ -2667,19 +2667,19 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 		
 		CSfxMng::m_pd3dDevice->SetTransform( D3DTS_WORLD, &matTemp1 );
 
-		// 설정된 파라미터와 현재 frame에 따라 알파값 계산
+		// Calculate the alpha value according to the set parameters and the current frame
 		int nTempAlpha=0;
 		if(pParticle->nFrame<pPartParticle->m_nParticleFrameAppear) 
-		{ // 나타나는 중이다
+		{ // It is fading in
 			nTempAlpha = pParticle->nFrame*Key.nAlpha/pPartParticle->m_nParticleFrameAppear;
 		}
 		else 
 		if(pParticle->nFrame>pPartParticle->m_nParticleFrameKeep) 
-		{ // 사라지는 중이다
+		{ // It is fading out
 			nTempAlpha = Key.nAlpha - (Key.nAlpha * (pParticle->nFrame-pPartParticle->m_nParticleFrameKeep) / (pPartParticle->m_nParticleFrameDisappear-pPartParticle->m_nParticleFrameKeep));
 		}
 		else 
-		{ // 둘 다 아니면 알파값 유지중이다
+		{ // If neither, the alpha value is being maintained
 			nTempAlpha=Key.nAlpha;
 		}
 		CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, nTempAlpha<<24 | 0x404040 );
@@ -2696,7 +2696,7 @@ BOOL CSfxModel::Process(void)
 
 	m_nCurFrame++;
 	
-	// 이 sfx에 파티클 part가 포함되어 있다면 파티클의 생성, 파괴 등을 처리한다.
+	// If this sfx contains a particle part, handle particle creation, destruction, etc.
 	for( int i = 0; i < m_apParticles.GetSize(); i++ ) 
 	{
 		CPtrArray* pParticles = (CPtrArray*)m_apParticles[ i ];
@@ -2710,7 +2710,7 @@ BOOL CSfxModel::Process(void)
 			SfxKeyFrame Key;
 			pPartParticle->GetKey( m_nCurFrame, &Key );
 
-			// 파티클 이동, 생성 및 제거
+			// Particle movement, creation and removal
 			int j;
 			for( j = 0; j < pParticles->GetSize(); j++ ) 
 			{
@@ -2968,7 +2968,7 @@ BOOL CSfxModel::SetFrame( int nFrame )
 	BOOL ret = TRUE;
 //	CSfxPartParticle* pPartParticle;
 //	Particle* pParticle;
-	// 이 sfx에 파티클 part가 포함되어 있다면 파티클의 생성, 파괴 등을 처리한다.
+	// If this sfx contains a particle part, handle particle creation, destruction, etc.
 	for( int i = 0; i < m_apParticles.GetSize(); i++ ) 
 	{
 		CPtrArray* pParticles = (CPtrArray*)m_apParticles[ i ];
@@ -2980,7 +2980,7 @@ BOOL CSfxModel::SetFrame( int nFrame )
 			SfxKeyFrame Key;
 			pPartParticle->GetKey( m_nCurFrame, &Key );
 
-			// 파티클 이동, 생성 및 제거
+			// Particle movement, creation and removal
 			int j;
 			for( j = 0; j < pParticles->GetSize(); j++ ) 
 			{
@@ -3269,7 +3269,7 @@ HRESULT CSfxMeshMng::DeleteDeviceObjects()
 
 #ifdef __BS_EFFECT_LUA
 
-//gmpbigsun: 외부(루아)에서 sfx를 돌리기 위함 ( 20100201 )
+//gmpbigsun: To run sfx from outside (Lua) ( 20100201 )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 //SfxModelSet
@@ -3280,12 +3280,12 @@ SfxModelSet::SfxModelSet( const OBJID idMaster, const char* szSfxName, const cha
 	_pModel = new CSfxModel;
 	_pModel->SetSfx( szSfxName );
 
-	// 최대 프레임을 찾는다 
+	// Find the max frame
 	for(int i = 0; i < _pModel->m_pSfxBase->m_apParts.GetSize(); i++)
 	{	
 		for(int j = 0; j < _pModel->m_pSfxBase->Part( i )->m_apKeyFrames.GetSize(); j++)
 		{
-			// 각 파트의 프레임 수와 비교해서 최대 프레임을 찾음
+			// Compare with the frame count of each part to find the max frame
 			if(_nMaxFrame < _pModel->m_pSfxBase->Part( i )->Key(j)->nFrame)
 				_nMaxFrame = _pModel->m_pSfxBase->Part( i )->Key(j)->nFrame;
 		}
@@ -3320,7 +3320,7 @@ BOOL SfxModelSet::Update( )
 	if( !bOK )
 		return FALSE;
 
-	D3DXMATRIX* pMat = pMaster->GetMatrixWorldPtr();	//D3DXMATRIX* pMat = &pMaster->GetMatrixWorld( ) 이문장은 Release에서 문제를 발생시킨다.
+	D3DXMATRIX* pMat = pMaster->GetMatrixWorldPtr();	//D3DXMATRIX* pMat = &pMaster->GetMatrixWorld( ) This statement causes problems in Release.
 	D3DXVec3TransformCoord( &kPos, &kPos, pMat );
 	_pModel->m_vPos = kPos;
 	
@@ -3382,7 +3382,7 @@ CSfxModelMng::~CSfxModelMng( )
 
 BOOL CSfxModelMng::IsFull( OBJID objID, const char* szSfx, const char* szBone )
 {
-	// 꽉 찼는가?
+	// Is it full?
 	static const int MAX_PLAY = 5;
 
 	SfxModelSetIter iter = _cDatas.find( objID );
@@ -3390,19 +3390,19 @@ BOOL CSfxModelMng::IsFull( OBJID objID, const char* szSfx, const char* szBone )
 	{
 		SMSVector& cSMS = iter->second;
 
-		// 최대 동시 가능한 이펙트 검사
+		// Check the max number of simultaneous effects
 		if( cSMS.size() > MAX_PLAY )
 			return TRUE;
 
-		// 이름이 같은 sfx는 일단 중복 안댐
+		// Sfx with the same name are not allowed to overlap for now
 		for( SMSVector::iterator iter2 = cSMS.begin(); iter2 != cSMS.end(); ++iter2 )
 		{
 			SfxModelSet* pData = *iter2;
-			if( !pData->_bLoop )		//clamp 중복허용 
+			if( !pData->_bLoop )		//clamp allows duplicates
 				continue;
 
-			// looping인데 bone 이 같고 , sfx 가 같으면 이건 무시할 데이터로 판단.
-			// 즉 같은곳에 같은 이펙트를 루핑시키자고 했다면 무시한다. ( 이미 같은 이펙트가 출력되고 있으므로 )
+			// If it is looping and the bone and sfx are the same, judge it as data to ignore.
+			// That is, if asked to loop the same effect in the same place, ignore it. ( because the same effect is already being displayed )
 			if( strcmp( pData->_szBone, szBone ) == 0 )
 			{
 				if( strcmp( pData->_szFileName, szSfx ) == 0 )
@@ -3417,23 +3417,23 @@ BOOL CSfxModelMng::IsFull( OBJID objID, const char* szSfx, const char* szBone )
 
 BOOL CSfxModelMng::AddData( SfxModelSet* pData, BOOL bChecked )
 {
-	// IsFull로 검사한우 AddData가 불려야 함, 최소한의 안젼대책 
+	// AddData must be called after checking with IsFull, a minimal safety measure
 	if( !bChecked )
 		return FALSE;
 
-	//! IsFull함수로 이미 검사가 되있다고 판단하여 재 검사는 하지 않음.
+	//! Judging that the check was already done by IsFull, no re-check is done.
 
 	SfxModelSetIter iter = _cDatas.find( pData->_idMaster );
 	if( iter != _cDatas.end() )
 	{
-		//Bone name이 같은경우 looping 속성에 대해서 기존 이펙트 삭제 후 추가 
+		//If the Bone name is the same, for the looping attribute delete the existing effect and then add
 		SMSVector& rSMS = iter->second;
 
 		for( SMSVector::iterator iter2 = rSMS.begin(); iter2 != rSMS.end();  )
 		{
 			SfxModelSet* pSet = *iter2;
 			
-			if( !pSet->_bLoop )		//clamp이면 중복허용 
+			if( !pSet->_bLoop )		//If clamp, duplicates allowed
 			{
 				++iter2;
 				continue;
@@ -3441,7 +3441,7 @@ BOOL CSfxModelMng::AddData( SfxModelSet* pData, BOOL bChecked )
 
 			if( strcmp( pSet->_szBone, pData->_szBone ) == 0 )
 			{
-				//위치가 같다. 기존 sfx삭제 
+				//Same position. Delete the existing sfx
 				SAFE_DELETE( pSet );
 				iter2 = rSMS.erase( iter2 );
 			}
@@ -3483,7 +3483,7 @@ BOOL CSfxModelMng::SubData( OBJID objID )
 
 BOOL CSfxModelMng::SubData( OBJID objID, const int nState )
 {
-	// 해당 상태에 해당하는 모든 sfx를 삭제한다.
+	// Delete all sfx matching the given state.
 
 	BOOL bOK = FALSE;
 	SfxModelSetIter finder = _cDatas.find( objID );
@@ -3502,7 +3502,7 @@ BOOL CSfxModelMng::SubData( OBJID objID, const int nState )
 					SAFE_DELETE( pSfx );
 					iter = kSubData.erase( iter );
 
-					bOK = TRUE;		//ok 찾아서 지웠음.
+					bOK = TRUE;		//ok found and deleted.
 				}
 				else ++iter;
 			}
@@ -3516,7 +3516,7 @@ BOOL CSfxModelMng::SubData( OBJID objID, const int nState )
 
 BOOL CSfxModelMng::SubData( OBJID objID, const char* szBone )
 {
-	//해당 본에 링크되어 있는 모든 sfx를 삭제한다.
+	//Delete all sfx linked to the given bone.
 	BOOL bOK = FALSE;
 	SfxModelSetIter finder = _cDatas.find( objID );
 	if( finder != _cDatas.end() )
@@ -3534,7 +3534,7 @@ BOOL CSfxModelMng::SubData( OBJID objID, const char* szBone )
 					SAFE_DELETE( pSfx );
 					iter = kSubData.erase( iter );
 
-					bOK = TRUE;		//ok 찾아서 지웠음.
+					bOK = TRUE;		//ok found and deleted.
 				}
 				else ++iter;
 			}
@@ -3560,8 +3560,8 @@ void CSfxModelMng::Update( )
 						run_lua_sfx( nState, pMover->GetId(), pMover->GetNameO3D() );
 #endif //__BS_EFFECT_LUA
 
-//				pMover->m_pActMover->RemoveStateFlag( nState );		//빼고
-//				pMover->m_pActMover->AddStateFlag( nState );		//넣으면 lua가 발동
+//\t\t\t\tpMover->m_pActMover->RemoveStateFlag( nState );\t\t//remove
+//\t\t\t\tpMover->m_pActMover->AddStateFlag( nState );\t\t//and add, then lua fires
 			}
 		}
 
@@ -3615,7 +3615,7 @@ lua_State* g_SfxLua = NULL;
 
 int call_sfx( lua_State* L )
 {
-	// 루아에서 call ( lua glue )
+	// Call from Lua ( lua glue )
 	int n = lua_gettop( L ); 
 
 	int who = lua_tointeger( L, 1 );				// master id
@@ -3632,7 +3632,7 @@ int call_sfx( lua_State* L )
 		return 0;
 	}
 
-	//! 생성하기 전에 필히 검사해야함.
+	//! Must be checked before creating.
 	BOOL bFull = CSfxModelMng::GetThis()->IsFull( who, szSfx, szBone );
 	if( bFull )
 		return 0;
@@ -3648,7 +3648,7 @@ int call_sfx( lua_State* L )
 
 int call_mte( lua_State* L )
 {
-	// 루아에서 call ( lua glue )
+	// Call from Lua ( lua glue )
 	// multitexture effect
 	int n = lua_gettop( L ); 
 
@@ -3689,7 +3689,7 @@ int call_mte( lua_State* L )
 
 int stop_sfx_bybone( lua_State* L )
 {
-	//2010_05_10 gmpbigsun : 일단 만들어놨따.. 혹시나 어떤상태가 끝나면 어떤본에 링크된 sfx만 지우고싶을때를 대비해서..
+	//2010_05_10 gmpbigsun : Made it for now.. in case you want to delete only the sfx linked to a certain bone when a certain state ends..
 	int n = lua_gettop( L );
 
 	int who = lua_tointeger( L, 1 );
@@ -3736,11 +3736,11 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 	if( !g_SfxLua )
 		open_lua_sfx( );
 
-	// caller는 무버만 지원한다. 현재 2010_0204
+	// The caller supports Mover only. Currently 2010_0204
 	CMover* pWho = prj.GetMover( caller );
 	if( !pWho )
 	{
-		// 흠 생성이 되는도중 불릴수가 있다. 이런경우는 prj에서 못찼을껏이므로 등록상태로 두고 다음 프레임에 시도한다.
+		// Hmm, this can be called while being created. In that case prj could not find it, so leave it registered and try again next frame.
 		CSfxModelMng::GetThis()->_cWaitingObj.insert( std::map< DWORD, int >::value_type( caller, nState ) );
 		return;
 	}
@@ -3750,7 +3750,7 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 	CString strFileName = CString( szFunc ) + strFORMAT;
 	CString strFullPath = strPATH + strFileName;
 	
-	// res를 취급하는 테섭 및 정섭은 buffer를 얻어와서 루아를 돌리자 
+	// For the test and live servers that handle res, get the buffer and run Lua
 #ifdef __INTERNALSERVER
 	//	100805	CSTRING GETBUFFER
 	if( 0 != luaL_dofile( g_SfxLua, strFullPath.GetString() ) )
@@ -3759,7 +3759,7 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 		return;
 	}
 #else
-	// res로 merge된 파일은 CResFile을 이용해 버퍼를 얻고 루아를 호출 
+	// For files merged into res, get the buffer using CResFile and call Lua
 	CResFile file;
 	//	100805	CSTRING GETBUFFER
 	BOOL bRet = file.Open( strFullPath.GetString(), "rt" );
@@ -3775,14 +3775,14 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 		return;
 	}
 
-	if( nLength < 2 )		// 존재이유가 없는 길이 이다 .
+	if( nLength < 2 )		// This is a path with no reason to exist.
 		return;
 
 	pBuff[ 0 ] = 0;
 	file.Read( pBuff, nLength );
 	pBuff[ nLength ] = 0;
 	
-	// TODO : buffer를 얻어와서 call lua
+	// TODO : get the buffer and call lua
 	int a = luaL_loadbuffer( g_SfxLua, pBuff, nLength, NULL );
 	int b = lua_pcall(g_SfxLua, 0, LUA_MULTRET, 0);
 
@@ -3793,15 +3793,15 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 	}
 #endif //__INTERNALSERVER
 
-	//만약 몬스터에 대해서 일반적인 lua를 적용하고, 특별한 경우만 몬스터개개인에 대해서 lua를 지정한다면 
-	// 우선순위는 특별히 지정된경우다 ,
+	//If the general lua is applied to monsters and lua is specified for individual monsters only in special cases
+	// priority goes to the specially specified case,
 
 	if( OBJSTAF_COMBAT == nState )
 		FLStrcat( szFunc, _countof( szFunc ), "_battle" );
 	else
 	if( OBJSTA_NONE == nState ) 
 	{
-		//생성상태로 간주한다.. 즉 생성되고 아무것도 아닌상태란 걸로 해석하기 바람.
+		//Treat as created state.. that is, interpret it as being created and in no particular state.
 		FLStrcat( szFunc, _countof( szFunc ), "_create" );
 	}
 	else

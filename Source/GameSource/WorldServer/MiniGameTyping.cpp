@@ -61,10 +61,10 @@ void CMiniGameTyping::MakeQuestion()
 		{
 			switch( xRandom( 3 ) )
 			{
-				case 0:	strTemp += static_cast<char>( xRandom( 48, 58 ) );	break;	// 숫자 0 ~ 9
-				case 1:	strTemp += static_cast<char>( xRandom( 97, 110 ) );	break;	// 영문 소문 a ~ m
-				case 2:	strTemp += static_cast<char>( xRandom( 110, 123 ) );	break;	// 영문 소문 n ~ z
-				//case 2:	strTemp += static_cast<char>( xRandom( 65, 91 ) );	break;	// 영문 대문자
+				case 0:	strTemp += static_cast<char>( xRandom( 48, 58 ) );	break;	// Digits 0 ~ 9
+				case 1:	strTemp += static_cast<char>( xRandom( 97, 110 ) );	break;	// English lowercase a ~ m
+				case 2:	strTemp += static_cast<char>( xRandom( 110, 123 ) );	break;	// English lowercase n ~ z
+				//case 2:	strTemp += static_cast<char>( xRandom( 65, 91 ) );	break;	// English uppercase
 			}
 		}
 		m_vecTyping.push_back( strTemp );

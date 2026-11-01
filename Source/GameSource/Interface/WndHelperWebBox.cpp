@@ -36,7 +36,7 @@ void CWndHelperWebBox::OnInitialUpdate( void )
 
 //	DelWndStyle( WBS_MOVE );
 	AddWndStyle( WBS_TOPMOST );
-//	AddWndStyle( WBS_THICKFRAME );		//사이즈 조정 가능하게
+//	AddWndStyle( WBS_THICKFRAME );		//allow resizing
 
 //	CHelperWebBox::GetInstance()->Initialize();
 
@@ -146,7 +146,7 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 		this->SetWndSize( CHelperWebBox::TYPE_A_X + 10, CHelperWebBox::TYPE_A_Y + 30 );
 		CHelperWebBox::GetInstance()->SetSize( CHelperWebBox::TYPE_A_X, CHelperWebBox::TYPE_A_Y );
 
-		//여기서 페이지를 다시 잡기때문에 Initialize() 후에 페이지를 다시 잡는다.
+		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
 		CHelperWebBox::GetInstance()->m_strHelperWebAddress = strTemp; 
 		CHelperWebBox::GetInstance()->GoFirstPage();
@@ -159,8 +159,8 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 
 		if( g_Option.m_nResWidth >= 1024 && g_Option.m_nResHeight >= 768 )
 		{
-			//gmpbigsun(20101116): ??? * 800 모드에서 UI엔진적인 문제인것으로 판단되는 위치자동이동이 발생한다.
-			// 나중에 더 살펴봐야 겠다. 일단 사이즈 조정으로 그런현상이 안나타나게 해놨음.
+			//gmpbigsun(20101116): In ??? * 800 mode, automatic position movement occurs, judged to be a UI engine problem.
+			// Need to look into this further later. For now, resizing prevents the phenomenon.
 			int nRevisionHeight = 0;
 			if( g_Option.m_nResHeight <= 800 )
 				nRevisionHeight = 20;
@@ -172,8 +172,8 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 		if( g_Option.m_nResHeight <= 768 )
 		{
 			//Mentis9449
-			//gmpbigsun( 20100723 ) : 웹크기가 클라윈도와 일치되는경우( 1024 768이하 ) 약간의 움직임으로 (타이틀바를 클릭하거나) 인한 문제 수정
-			//gmpbigsun( 20100816) : 와이드 문제 수정
+			//gmpbigsun( 20100723 ) : Fixed problem caused by slight movement (e.g. clicking the title bar) when the web size matches the client window ( 1024 768 or below )
+			//gmpbigsun( 20100816) : Fixed widescreen issue
 			DelWndStyle( WBS_MOVE );
 		}
 
@@ -189,7 +189,7 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 		this->SetWndSize( CHelperWebBox::TYPE_A_X + 10, CHelperWebBox::TYPE_A_Y + 30 );
 		CHelperWebBox::GetInstance()->SetSize( CHelperWebBox::TYPE_A_X, CHelperWebBox::TYPE_A_Y );
 
-		//여기서 페이지를 다시 잡기때문에 Initialize() 후에 페이지를 다시 잡는다.
+		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
 		//
 		if ( g_xFlyffConfig->IsConnectedMainServer() ) 
@@ -205,7 +205,7 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 		this->SetWndSize( CHelperWebBox::TYPE_A_X + 10, CHelperWebBox::TYPE_A_Y + 30 );
 		CHelperWebBox::GetInstance()->SetSize( CHelperWebBox::TYPE_A_X, CHelperWebBox::TYPE_A_Y );
 
-		//여기서 페이지를 다시 잡기때문에 Initialize() 후에 페이지를 다시 잡는다.
+		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
 		
 		if ( g_xFlyffConfig->IsConnectedMainServer() ) 

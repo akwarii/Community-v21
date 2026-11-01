@@ -9,7 +9,7 @@ public:
 
 	bool		m_bIsCollecting;
 	
-	CModelObject	*m_pModel; // 콜렉터 모델
+	CModelObject	*m_pModel; // Collector model
 	int				m_nDisplay;
 	FLItemElem		*m_pElem;
 	D3DXMATRIX		m_matModel;

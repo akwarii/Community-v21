@@ -147,7 +147,7 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 			for( int i = 0; i < nFrame; ++i )
 			{
 				CRainbowNPCInformation* pRainbowNPCInformation = new CRainbowNPCInformation;
-				// 현재 사용하고 있는 맵 ID = 기존 스크립트의 맵 ID + 4
+				// Map ID currently in use = map ID in the existing script + 4
 				pRainbowNPCInformation->SetMapID( scanner.GetNumber() + 4 );
 				CRect rectWorldPosition( 0, 0, 0, 0 );
 				rectWorldPosition.left = scanner.GetNumber();

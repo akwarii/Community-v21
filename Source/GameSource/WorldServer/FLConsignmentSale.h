@@ -7,7 +7,7 @@ public:
 	{
 		T_USER_DATA();
 
-		BOOL				bRegisting;				//연속 등록 방지
+		BOOL				bRegisting;				//Prevent consecutive registration
 		DWORD				dwLastQueryTick;
 	};
 
@@ -29,7 +29,7 @@ public:
 		T_STOCK();
 		int						nSaleHour;
 		int						nDefaultRegistLimit;
-		int						nTaxRate;					//만분율
+		int						nTaxRate;					//Parts per ten thousand
 		int						nQueryIntervalTick;
 	};
 

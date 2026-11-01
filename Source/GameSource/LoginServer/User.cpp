@@ -29,13 +29,13 @@ CUser::CUser( DPID dpid )
 	if( g_dpLoginSrvr.IsUseGameGuard() == true )
 	{
 		m_nWrite	= m_nRead	= 0;
-		SetAuth( FALSE );		// 인증이 되어 있지 않음 
+		SetAuth( FALSE );		// Not authenticated
 		m_csa.Init( true );
 	}
 	else
 #endif
 	{
-		SetAuth( TRUE );		// 인증이 되어 있음 
+		SetAuth( TRUE );		// Authenticated
 	}
 	//	END100616
 	//////////////////////////////////////////////////////////////////////////
@@ -113,7 +113,7 @@ void CUserMng::Free( void )
 	m_ac2User.clear();
 }
 
-// dpid를 키로 콘테이너에 넣는다.
+// Put into the container using dpid as the key.
 BOOL CUserMng::AddUser( DPID dpid, CUser* pUser )
 {
 	FLASSERT( dpid == pUser->m_dpid );
@@ -174,7 +174,7 @@ BOOL CUserMng::AddUser( DPID dpid, CUser* pUser )
 	}
 }
 
-// pKey 키로 콘테이너에 넣는다.
+// Put into the container using pKey as the key.
 BOOL CUserMng::AddUser( const char* pKey, CUser* pUser )
 {
 	std::map<std::string, CUser*>::iterator it = m_ac2User.find( pKey );
@@ -183,7 +183,7 @@ BOOL CUserMng::AddUser( const char* pKey, CUser* pUser )
 		return true;
 	}
 
-	// lock이 걸린 상태라고 가정됨 
+	// Assumed to be in a locked state
 	bool result = m_ac2User.insert( std::map<std::string, CUser*>::value_type( pKey, pUser ) ).second;
 	return ( result == true );
 
@@ -261,11 +261,11 @@ void CUserMng::DestroyAbnormalPlayer( void )
 #endif //__INTERNALSERVER	
 }
 
-// nprotect관련 
-// ggsrvlib.lib 링크 
+// nProtect related
+// Link ggsrvlib.lib
 // ggauth.dll
 
-// 서버에서 검사하기 위해서 주기적으로 불려지는 함수 
+// Function called periodically for checking on the server
 #ifdef __gameguard
 void CUserMng::CheckAll()
 {
@@ -275,7 +275,7 @@ void CUserMng::CheckAll()
 	for( C2User::iterator i = m_dpid2User.begin(); i != m_dpid2User.end(); ++i )
 	{
 		CUser* pUser	= i->second;
-		if( pUser->GetAuth() )		// 인증을 받은 자들은 검사 
+		if( pUser->GetAuth() )		// Check those who have been authenticated
 		{
 			if( pUser->m_tAuth < t )
 			{
@@ -346,7 +346,7 @@ void CUserMng::XTrapUpdate()
 	for( C2User::iterator i = m_dpid2User.begin(); i != m_dpid2User.end(); ++i )
 	{
 		CUser* pUser	= i->second;
-	//	if( pUser->GetAuth() == FALSE )		// 인증을 받은 자들 검사 
+	//	if( pUser->GetAuth() == FALSE )		// Check those who have been authenticated
 	//		continue;
 
 		FLXTrap_Server::GetInstance().UpdateCheckSession( g_dpLoginSrvr, pUser->m_dpid, pUser->m_XTrapSession );

@@ -23,7 +23,7 @@ void CWndDuelConfirm::OnDraw( C2DRender* p2DRender )
 void CWndDuelConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
@@ -32,18 +32,18 @@ void CWndDuelConfirm::OnInitialUpdate()
 
 	/*
 	if( m_bDuelParty == FALSE )
-		strTemp.Format( _T("%s 님이 듀얼신청을 하였습니다. 허락하겠습니까?"), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T("%s has requested a duel. Do you accept?"), m_szSrc ); // Change this to change the message
 	else
-		strTemp.Format( _T("%s 님이 극단듀얼신청을 하였습니다. 허락하겠습니까?"), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T("%s has requested a party duel. Do you accept?"), m_szSrc ); // Change this to change the message
 	*/
 	if( m_bDuelParty == FALSE )
-		strTemp.Format( _T( prj.GetText(TID_DIAG_0066) ), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T( prj.GetText(TID_DIAG_0066) ), m_szSrc ); // Change this to change the message
 	else
-		strTemp.Format( _T( prj.GetText(TID_DIAG_0067) ), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T( prj.GetText(TID_DIAG_0067) ), m_szSrc ); // Change this to change the message
 	
 	pWndText->SetString( strTemp );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -56,14 +56,14 @@ void CWndDuelConfirm::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndDuelConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DUEL_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndDuelConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -93,15 +93,15 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( nID == WIDC_YES ) 
 		{
-			// 여기다가 승락하는 처리 추가하시오
-			// 서버로 승락 했다는메시지를 보냄
-			// 서버에서 받으면 두 캐릭터에게 모두 듀얼이 시작됐다는걸 보냄
-			// 각 클라에서 받으면 시작.
-			CMover *pSrc = prj.GetMover( m_idSrc );	// 듀얼 신청자.
+			// Add the accept handling here
+			// Send a message to the server that it was accepted
+			// When the server receives it, it tells both characters that the duel has started
+			// Starts when each client receives it.
+			CMover *pSrc = prj.GetMover( m_idSrc );	// Duel requester.
 			if( IsValidObj( pSrc ) )
 			{
 
-//sun: 8, // 8차 듀얼 061226 ma
+//sun: 8, 8th duel 061226 ma
 				CWndBase* pWndBase = g_WndMng.GetWndBase( APP_DIALOG_EX );
 				if( pWndBase ) 
 					pWndBase->Destroy();
@@ -154,7 +154,7 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( pWndBase ) 
 						pWndBase->Destroy();
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop changes and added plastic surgery feature.
 				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBase )
 				{
@@ -166,7 +166,7 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						pWndBase->Destroy();
 				}
 				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-//				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+//				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBase )
 				{
@@ -278,7 +278,7 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				pWndBase	= g_WndMng.GetWndBase( APP_GUILDCOMBAT_SELECTION );
 				if( pWndBase )
 					pWndBase->Destroy();
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 				pWndBase	= g_WndMng.GetWndBase( APP_GUILDCOMBAT_1TO1_SELECTION );
 				if( pWndBase )
 					pWndBase->Destroy();
@@ -288,7 +288,7 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				pWndBase	= g_WndMng.GetWndBase( APP_GUILDCOMBAT_1TO1_OFFER );
 				if( pWndBase )
 					pWndBase->Destroy();
-//sun: 12, 비밀의 방
+//sun: 12, secret room
 				pWndBase	= g_WndMng.GetWndBase( APP_SECRETROOM_SELECTION );
 				if( pWndBase )
 					pWndBase->Destroy();
@@ -299,54 +299,54 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				if( pWndBase )
 					pWndBase->Destroy();
 
-				g_DPlay.SendDuelYes( pSrc, g_pPlayer );		// 듀얼 신청 허락함.
+				g_DPlay.SendDuelYes( pSrc, g_pPlayer );		// Duel request accepted.
 			}
 			bResult = TRUE;
 		}
 		else if( nID == WIDC_NO || nID == WTBID_CLOSE ) 
 		{
-			// 여기다가 거부하는 처리 추가하시오
-			CMover *pSrc = prj.GetMover( m_idSrc );	// 듀얼 신청자.
+			// Add the reject handling here
+			CMover *pSrc = prj.GetMover( m_idSrc );	// Duel requester.
 			if( IsValidObj( pSrc ) )
 			{
-				g_DPlay.SendDuelNo( pSrc );		// pSrc에게 거부했다는걸 알림.
+				g_DPlay.SendDuelNo( pSrc );		// Notify pSrc that it was rejected.
 			}
 			bResult = TRUE;
 		}
 	} else
-	// 파티 듀얼.
+	// Party duel.
 	{
 		if( nID == WIDC_YES ) 
 		{
-			// 여기다가 승락하는 처리 추가하시오
-			// 서버로 승락 했다는메시지를 보냄
-			// 서버에서 받으면 두 캐릭터에게 모두 듀얼이 시작됐다는걸 보냄
-			// 각 클라에서 받으면 시작.
-			CMover *pSrc = prj.GetMover( m_idSrc );	// 듀얼 신청자.
+			// Add the accept handling here
+			// Send a message to the server that it was accepted
+			// When the server receives it, it tells both characters that the duel has started
+			// Starts when each client receives it.
+			CMover *pSrc = prj.GetMover( m_idSrc );	// Duel requester.
 			if( IsValidObj( pSrc ) )
 			{
-				g_DPlay.SendDuelPartyYes( pSrc, g_pPlayer );		// 듀얼 신청 허락함.
+				g_DPlay.SendDuelPartyYes( pSrc, g_pPlayer );		// Duel request accepted.
 			}
 			bResult = TRUE;
 		}
 		else if( nID == WIDC_NO || nID == WTBID_CLOSE ) 
 		{
-			// 여기다가 거부하는 처리 추가하시오
-			CMover *pSrc = prj.GetMover( m_idSrc );	// 듀얼 신청자.
+			// Add the reject handling here
+			CMover *pSrc = prj.GetMover( m_idSrc );	// Duel requester.
 			if( IsValidObj( pSrc ) )
 			{
-				g_DPlay.SendDuelPartyNo( pSrc );		// pSrc에게 거부했다는걸 알림.
+				g_DPlay.SendDuelPartyNo( pSrc );		// Notify pSrc that it was rejected.
 			}
 			bResult = TRUE;
 		}
 	}
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Be sure!!! Set it to TRUE so it gets removed from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
-//sun: 8,  // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+//sun: 8,  // 8th: allow PVP regardless of the duel zone   Neuz, World
 
 CWndDuelResult::CWndDuelResult() 
 { 
@@ -363,7 +363,7 @@ void CWndDuelResult::OnDraw( C2DRender* p2DRender )
 void CWndDuelResult::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
@@ -371,13 +371,13 @@ void CWndDuelResult::OnInitialUpdate()
 	CString strTemp;
 
 	if( m_bDuelWin == FALSE )
-		strTemp.Format( _T( prj.GetText(TID_DIAG_DUELRESULT_LOSE) ), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T( prj.GetText(TID_DIAG_DUELRESULT_LOSE) ), m_szSrc ); // Change this to change the message
 	else
-		strTemp.Format( _T( prj.GetText(TID_DIAG_DUELRESULT_WIN) ), m_szSrc ); // 메시지 바꾸려면 이걸 바꾸시오
+		strTemp.Format( _T( prj.GetText(TID_DIAG_DUELRESULT_WIN) ), m_szSrc ); // Change this to change the message
 	
 	pWndText->SetString( strTemp );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	/*
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -390,14 +390,14 @@ void CWndDuelResult::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndDuelResult::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DUEL_RESULT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndDuelConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -435,7 +435,7 @@ BOOL CWndDuelResult::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_DPlay.SendPlayerBehavior();
 	}
 
-	// 반드시!!! TRUE로 해서 메모리에서 날리자!!
+	// Be sure!!! Set it to TRUE so it gets removed from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 

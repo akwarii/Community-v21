@@ -16,12 +16,12 @@ public:
 	FLNPCSummoner();
 	virtual ~FLNPCSummoner();
 
-	//한번 실행하면 소환 다시실행하면 소환 해제 
+	//run once to summon, run again to unsummon 
 	E_OPERATION::E			ExcuteCallNPCByItem( FLWSUser & Owner, FLItemElem & ItemElem/*, const DWORD dwMoverIndex*//*, const TCHAR * szCharacterName*/ );
 	OBJID					GetNPCOBJID() const;
 	DWORD					GetNPCItemOBJID() const;
 
-	E_OPERATION::E			TryInactivateNPCByRange( FLWSUser & Owner, const float fRange );				// ( return TRUE면 소환 : FALSE면 해제 )
+	E_OPERATION::E			TryInactivateNPCByRange( FLWSUser & Owner, const float fRange );				// ( return TRUE = summoned : FALSE = released )
 
 	E_OPERATION::E			InactivateNPC( FLWSUser & Owner );
 
@@ -29,7 +29,7 @@ protected:
 	E_OPERATION::E			activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*, const DWORD dwMoverIndex*//*, const TCHAR * szCharacterName*/ );
 	
 private:
-	DWORD					m_dwNPCItemOBJID;					//@ 좀더 제너릭하게 ItemSpec에 단일 실행 && 기존 실행 무시   옵션을 넣는다.
+	DWORD					m_dwNPCItemOBJID;					//@ to make it more generic, add a single-execution && ignore-existing-execution option to ItemSpec.
 	OBJID					m_CalledNPCOBJID;
 };
 
@@ -38,7 +38,7 @@ private:
 
 // ItemObjID, 
 // NPCObjID -> ItemObjID
-// ItemID,	( 아이템 실행 횟수 & 쿨타임 관리자 )
+// ItemID,	( item use count & cooltime manager )
 
 //class FLCalledNPCMng
 //{

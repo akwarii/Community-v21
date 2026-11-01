@@ -115,8 +115,8 @@ FLItemBase &	FLItemBase::operator = ( const FLItemBase & rhs )
 }
 
 //
-// 아이템 가격을 계산해서 리턴한다.
-// -1을 리턴하면 처리해선 안된다.
+// Calculates and returns the item price.
+// If it returns -1, it must not be processed.
 //
 int	FLItemBase::GetCost( void ) const
 {
@@ -135,7 +135,7 @@ int	FLItemBase::GetCost( void ) const
 	int nCost;
 	if( pItemElem->GetAbilityOption() )
 	{		
-		//INT((아이템가격+아이템가격*(0.1+(아이템강화레벨*아이템강화레벨)/18))
+		//INT((item price+item price*(0.1+(item enhancement level*item enhancement level)/18))
 		nCost = (int)( pItemProp->dwCost + pItemProp->dwCost * ( 0.1f + ( pItemElem->GetAbilityOption() * pItemElem->GetAbilityOption() ) / 18.0f ) );
 	}
 	else
@@ -146,7 +146,7 @@ int	FLItemBase::GetCost( void ) const
 	return nCost;
 }
 
-//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+//sun: 11, Guild battle chip rewards and shop use via chips
 DWORD FLItemBase::GetChipCost()
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_dwItemId );
@@ -162,7 +162,7 @@ DWORD FLItemBase::GetChipCost()
 	return pItemProp->dwReferValue1;
 }
 
-// 퀘스트 아이템인가?
+// Is it a quest item?
 BOOL FLItemBase::IsQuest() const
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_dwItemId );
@@ -175,7 +175,7 @@ BOOL FLItemBase::IsQuest() const
 	{
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 		{
-			if( pItemProp->dwID == ITEM_INDEX( 6237, II_SYS_SYS_QUE_REDSOCKS ) )	// 예외 
+			if( pItemProp->dwID == ITEM_INDEX( 6237, II_SYS_SYS_QUE_REDSOCKS ) )	// Exception
 				return FALSE;
 		}
 
@@ -218,7 +218,7 @@ void	FLItemBase::SetTexture()
 		return;
 	}
 
-	//sun: 9, 9-10차 펫
+	//sun: 9, 9-10th update Pet
 	CString strIcon	= pItemProp->szIcon;
 	if( pItemProp->dwItemKind3 == IK3_EGG )
 	{

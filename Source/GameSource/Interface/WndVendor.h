@@ -47,7 +47,7 @@ public:
 	
 	CString m_strPlayer;
 
-//sun: 11, 개인상점 개선
+//sun: 11, Personal shop improvements
 	CWndText		m_wndChat;
 	CWndText		m_wndInfo;
 	BOOL			m_nIsOwner;

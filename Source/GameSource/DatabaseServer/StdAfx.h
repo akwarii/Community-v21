@@ -136,7 +136,7 @@ typedef	struct	AppInfo
 {
 	DWORD	dwSys;
 	DWORD	dwId;		// server id
-	int		nSerialNumberStatus;	// 시리얼넘버 상태 변수(해당 값보다 작다면 시리얼넘버를 새로 할당해야 한다.)
+	int		nSerialNumberStatus;	// Serial number state variable (if smaller than this value, a serial number must be newly allocated.)
 }	APP_INFO, *LPAPP_INFO;
 
 extern	char	DSN_NAME_CHARACTER01[260];
@@ -155,8 +155,8 @@ extern	char	DB_ADMIN_ID_ITEMUPDATE[260];
 
 struct	T_SLOT_ACTION_FLAG
 {
-	bool	bNotCreate;	// 생성 불가
-	bool	bNotDelete;	// 삭제 불가
+	bool	bNotCreate;	// Cannot create
+	bool	bNotDelete;	// Cannot delete
 };
 
 //{{AFX_INSERT_LOCATION}}

@@ -7,7 +7,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 트리 요소
+// Tree element
 //---------------------------------------------------------------------------------------------
 tagScriptElem::tagScriptElem( void )
 :	m_lpParent( NULL ) 
@@ -34,7 +34,7 @@ tagScriptElem::tagScriptElem( CRect* pRect )
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndTreeCtrl::CWndTreeCtrl()
 :	m_nLineSpace( 3 )
@@ -60,7 +60,7 @@ CWndTreeCtrl::CWndTreeCtrl()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndTreeCtrl::~CWndTreeCtrl()
 {
@@ -69,7 +69,7 @@ CWndTreeCtrl::~CWndTreeCtrl()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialize before update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -86,7 +86,7 @@ void CWndTreeCtrl::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -97,7 +97,7 @@ BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWn
 
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -109,7 +109,7 @@ BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWn
 
 
 //---------------------------------------------------------------------------------------------
-// 트리 스크립트 불러오기 
+// Load tree script
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -131,7 +131,7 @@ void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName )
 
 
 //---------------------------------------------------------------------------------------------
-// 스크립트 파싱하기
+// Parse script
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -163,9 +163,9 @@ void CWndTreeCtrl::InterpriteScript( CScript& script, CPtrArray& ptrArray )
 
 
 //---------------------------------------------------------------------------------------------
-// 모든 아이템 삭제
+// Delete all items
 // param	: void
-// return	: 성공 / 실패 
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndTreeCtrl::DeleteAllItems()
 {
@@ -178,7 +178,7 @@ BOOL CWndTreeCtrl::DeleteAllItems()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 배열 삭제
+// Delete item array
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -192,8 +192,8 @@ void CWndTreeCtrl::DeleteItemArray()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::PaintFrame(C2DRender* p2DRender)
@@ -201,13 +201,13 @@ void CWndTreeCtrl::PaintFrame(C2DRender* p2DRender)
 	if( m_bForceDrawFrame )
 	{
 		CRect rect = GetWindowRect();
-		m_pTheme->RenderWndTextFrame( p2DRender, &rect );	//gmpbigsun: 아왜 안그려?
+		m_pTheme->RenderWndTextFrame( p2DRender, &rect );	//gmpbigsun: Why isn't it drawing?
 	}
 }
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::OnDraw(C2DRender* p2DRender) 
@@ -235,7 +235,7 @@ void CWndTreeCtrl::OnDraw(C2DRender* p2DRender)
 		m_wndScrollBar.SetScrollRange( 0, nRange );
 		m_wndScrollBar.SetScrollPage( nPage );
 
-		if(nPage >= m_wndScrollBar.GetMaxScrollPos()) // 스크롤바가 활성화되지 않을 영역에서의 포지션은 0로 설정
+		if(nPage >= m_wndScrollBar.GetMaxScrollPos()) // Set the position to 0 in areas where the scroll bar is not active
 			m_wndScrollBar.SetScrollPos(0);
 	}
 	else
@@ -633,16 +633,16 @@ void CWndTreeCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 			if( NULL == pWnd )
 				return ;
 
-			// gmpbigsun( 20110726 ) : 일단 직부모한테 알려준다
+			// gmpbigsun( 20110726 ) : For now, notify the direct parent
 			pWnd->OnChildNotify( WNM_CLICKED, m_nIdWnd, (LRESULT*)m_pFocusElem );
 
-			// 직 부모에게 부모가 없다면 리턴
+			// If the direct parent has no parent, return
 			if( NULL == pWnd->GetParentWnd() )
 				return ;
 			else
 			{
-				// 부모가 있다면 최상의 부모를 찾아서 알려줌
-				// 기존 로직인데.. 왜 이렇게 만들었을까 어쩔수 없이 살려둠...
+				// If there is a parent, find the topmost parent and notify it
+				// This is the existing logic.. no idea why it was made this way, but it is kept alive since there is no choice...
 				while(pWnd->GetStyle() & WBS_CHILD)
 					pWnd = pWnd->GetParentWnd();
 				
@@ -736,7 +736,7 @@ void CWndTreeCtrl::OnSize(UINT nType, int cx, int cy)
 }
 BOOL CWndTreeCtrl::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 {
-	if(m_wndScrollBar.GetScrollPage() < m_wndScrollBar.GetMaxScrollPos())	//스크롤이 활성화 되었을 때에만 동작하자.
+	if(m_wndScrollBar.GetScrollPage() < m_wndScrollBar.GetMaxScrollPos())	//Operate only when the scroll is active.
 	{
 		if( zDelta < 0 )
 		{

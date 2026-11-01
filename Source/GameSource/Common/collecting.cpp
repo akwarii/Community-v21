@@ -60,7 +60,7 @@ BOOL CCollectingProperty::LoadScript( LPCTSTR szFile )
 	{
 		if( s.Token == _T( "Cool" ) )
 		{
-			// √ 
+			// Seconds
 			s.GetToken();	// {
 			int nCool	= s.GetNumber();
 			while( *s.token != '}' )

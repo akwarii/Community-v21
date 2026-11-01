@@ -5,7 +5,7 @@
 #include "WndManager.h"
 
 /****************************************************
-  WndId : APP_BAG_EX - 휴대 가방
+  WndId : APP_BAG_EX - Portable bag
   CtrlId : WIDC_EXBAG1 - 
   CtrlId : WIDC_EXBAG2 - 
   CtrlId : WIDC_TABCTRL3 - TabCtrl
@@ -14,7 +14,7 @@
   CtrlId : WIDC_ICO_BAG1 - 
   CtrlId : WIDC_ICO_BAG2 - 
 ****************************************************/
-//sun: 11, 주머니
+//sun: 11, Pouch
 
 CWndBagEx::CWndBagEx() 
 { 
@@ -55,7 +55,7 @@ void CWndBagEx::InitItem( void )
 // 	{
 // 		m_wndItemCtrl[0].InitItem( g_pPlayer->m_Pocket.GetPocket(0), APP_CANCEL_BLESSING );
 // 	}
-// 	// 가방이 활성화 돼있는지 확인
+// 	// Check whether the bag is enabled
 // 	if(g_pPlayer->m_Pocket.IsAvailable(1)) 
 // 	{
 // 		m_bUse[0] = TRUE;
@@ -96,7 +96,7 @@ void CWndBagEx::OnDraw( C2DRender* p2DRender )
 		{
 			m_wndItemCtrl[0].InitItem( g_pPlayer->m_Pocket.GetPocket(0), APP_CANCEL_BLESSING );
 		}
-		// 가방이 활성화 돼있는지 확인
+		// Check whether the bag is enabled
 		if(g_pPlayer->m_Pocket.IsAvailable(1)) 
 		{
 			m_bUse[0] = TRUE;
@@ -139,7 +139,7 @@ void CWndBagEx::OnDraw( C2DRender* p2DRender )
 void CWndBagEx::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndTabCtrl* pTab0 = (CWndTabCtrl*) GetDlgItem( WIDC_BASIC );
 	CWndTabCtrl* pTab1 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG1 );
 	CWndTabCtrl* pTab2 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG2 );
@@ -162,7 +162,7 @@ void CWndBagEx::OnInitialUpdate()
 		return;
 	}
 
-	// 가방이 활성화 돼있는지 확인
+	// Check whether the bag is enabled
 	if(g_pPlayer->m_Pocket.IsAvailable(1)) m_bUse[0] = TRUE;
 	else								   m_bUse[0] = FALSE;
 	if(g_pPlayer->m_Pocket.IsAvailable(2)) m_bUse[1] = TRUE;
@@ -180,7 +180,7 @@ void CWndBagEx::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"아이템";
+	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl[0];
 	pTab0->InsertItem( 0, &tabTabItem );
 
@@ -198,21 +198,21 @@ void CWndBagEx::OnInitialUpdate()
 	m_pTexIco	= m_textureMng.AddTexture( m_pApp->m_pd3dDevice,  MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Itm_SysSysScrBagBag01.bmp" ), 0xffff00ff );;
 	m_pTexIco_empty = m_textureMng.AddTexture( m_pApp->m_pd3dDevice,  MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Itm_SysSysScrBagBag02.bmp" ), 0xffff00ff );;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BAG_EX, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -251,20 +251,20 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( !pItemProp )
 		return FALSE;
 
-	// 가방1 
+	// Bag 1 
 	if( DrawRect.PtInRect( point ) )
 	{
 		if( pItemProp->dwItemKind3 == IK3_POCKET )
 		{
 			if(m_bUse[0]) 
 			{
-				// 가방이 이미 사용중이면 안내메시지 처리
+				// If the bag is already in use, handle notice message
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_ALREADY_USE) ) );
 				return FALSE;
 			}
 			else
 			{
-				// 휴대가방 사용권이면 
+				// If it is a portable bag usage ticket 
 				g_DPlay.SendAvailPocket(1, pTempElem->m_dwObjId);
 			}	return TRUE;
 		}
@@ -274,20 +274,20 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	lpWndCtrl = GetWndCtrl( WIDC_ICO_BAG2 );
 	DrawRect  = lpWndCtrl->rect;
 	
-	// 가방2
+	// Bag 2
 	if( DrawRect.PtInRect( point ) )
 	{
 		if( pItemProp->dwItemKind3 == IK3_POCKET )
 		{
 			if(m_bUse[1]) 
 			{
-				// 가방이 이미 사용중이면 안내메시지 처리
+				// If the bag is already in use, handle notice message
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_ALREADY_USE) ) );
 				return FALSE;
 			}
 			else
 			{
-				// 휴대가방 사용권이면 
+				// If it is a portable bag usage ticket 
 				g_DPlay.SendAvailPocket(2, pTempElem->m_dwObjId);
 				return TRUE;
 			}
@@ -301,10 +301,10 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 void CWndBagEx::OnMouseWndSurface( CPoint point )
 {
 
-	LPWNDCTRL	lpWndCtrl 	= GetWndCtrl( WIDC_ICO_BAG1 );		//가방아이콘 1
+	LPWNDCTRL	lpWndCtrl 	= GetWndCtrl( WIDC_ICO_BAG1 );		//Bag icon 1
 	CRect		DrawRect	= lpWndCtrl->rect;
 
-	// 가방1 
+	// Bag 1 
 	if( DrawRect.PtInRect( point ) )
 	{
 		CPoint point2 = point;
@@ -315,7 +315,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		
 		if(m_bUse[0])
 		{
-			// 사용하면 시간을 보여준다
+			// If in use, show the time
 			time_t nRemain = g_pPlayer->m_Pocket.GetExpirationDate( 1 ) - time( NULL );
 //			time_t nRemain = (g_pPlayer->m_Pocket.GetPocket(1))->GetExpirationDate() - time(NULL);
 			/*
@@ -330,7 +330,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		}
 		else
 		{
-			// 사용하지 않으면 안내문구로
+			// If not in use, show the guide text
 			strText = prj.GetText(TID_TOOLTIP_BAG_INFO);
 		}
 		g_toolTip.PutToolTip( 100000, strText, DrawRect, point2 );
@@ -340,7 +340,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 	lpWndCtrl = GetWndCtrl( WIDC_ICO_BAG2 );
 	DrawRect  = lpWndCtrl->rect;
 
-	// 가방2
+	// Bag 2
 	if( DrawRect.PtInRect( point ) )
 	{
 		CPoint point2 = point;
@@ -350,7 +350,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		ClientToScreen( &DrawRect );
 		if(m_bUse[1])
 		{
-			// 사용하면 시간을 보여준다
+			// If in use, show the time
 			time_t nRemain = g_pPlayer->m_Pocket.GetExpirationDate( 2 ) - time( NULL );
 //			time_t nRemain = (g_pPlayer->m_Pocket.GetPocket(2))->GetExpirationDate() - time(NULL);
 			/*
@@ -365,7 +365,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		}
 		else
 		{
-			// 사용하지 않으면 안내문구로
+			// If not in use, show the guide text
 			strText = prj.GetText(TID_TOOLTIP_BAG_INFO);
 		}
 		g_toolTip.PutToolTip( 100000, strText, DrawRect, point2 );
@@ -415,7 +415,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -429,7 +429,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						FLItemElem* itemElem = (FLItemElem*)lpShortcut->m_dwData;
 						if( itemElem->GetProp()->dwItemKind3 == IK3_QUEST )
 						{
-							// 퀘스트 아이템은 휴대 가방으로 옮길 수 없습니다.
+							// Quest items cannot be moved to the portable bag.
 							g_WndMng.PutString( prj.GetText( TID_GAME_ERROR_DONT_MOVE_QUEST_ITEM_TO_BAG_EX ), NULL, prj.GetTextColor( TID_GAME_ERROR_DONT_MOVE_QUEST_ITEM_TO_BAG_EX ) );
 						}
 						else
@@ -447,12 +447,12 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 									g_WndMng.m_pWndTradeGold->m_nPutSlot = -1;
 									g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 									g_WndMng.m_pWndTradeGold->MoveParentCenter();
-									//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+									//flyingjin : Fixed the phenomenon where moving an item appeared as moving Penya
 									g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 									CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 									CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-									CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"몇개를 이동하시겠습니까?";
-									CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " 갯수 : ";
+									CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"How many do you want to move?";
+									CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " Count : ";
 									pStatic->m_strTitle = strMain;
 									pStaticCount->m_strTitle = strCount;
 								}
@@ -491,7 +491,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -515,13 +515,13 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
-							//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+							//flyingjin : Fixed the phenomenon where moving an item appeared as moving Penya
 							g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 
 							CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 							CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"몇개를 이동하시겠습니까?";
-							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " 갯수 : ";
+							CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"How many do you want to move?";
+							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " Count : ";
 							pStatic->m_strTitle = strMain;
 							pStaticCount->m_strTitle = strCount;
 						}
@@ -544,7 +544,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				break;
 			case WTBID_REPORT:
 				break;
-			case WTBID_CLOSE: // 종료
+			case WTBID_CLOSE: // End
 				break;
 		}
 	}	

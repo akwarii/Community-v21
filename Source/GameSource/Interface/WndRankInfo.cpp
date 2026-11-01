@@ -3,11 +3,11 @@
 #include "WndRankInfo.h"
 
 /****************************************************
-  WndId : APP_RANK_INFOTABLEVEL - 최대레벨합
-  CtrlId : WIDC_STATIC1 - 순위
-  CtrlId : WIDC_STATIC2 - 길드명칭
-  CtrlId : WIDC_STATIC3 - 길드장명칭
-  CtrlId : WIDC_STATIC4 - 평균레벨
+  WndId : APP_RANK_INFOTABLEVEL - Max total level
+  CtrlId : WIDC_STATIC1 - Rank
+  CtrlId : WIDC_STATIC2 - Guild name
+  CtrlId : WIDC_STATIC3 - Guild master name
+  CtrlId : WIDC_STATIC4 - Average level
 ****************************************************/
 
 CWndRankInfoTabLevel::CWndRankInfoTabLevel() 
@@ -36,7 +36,7 @@ void CWndRankInfoTabLevel::OnDraw( C2DRender* p2DRender )
 		if( i >= pGuildRank->m_Total[nFlag] )
 			break;
 		
-		// 길드 순위 로그
+		// Guild ranking log
 		int nNo = i + 1;
 		if( nNo < 2 )
 			nNo = 0;
@@ -50,10 +50,10 @@ void CWndRankInfoTabLevel::OnDraw( C2DRender* p2DRender )
 			nNo = 4;
 		pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  0, sy-3 ), 49 + nNo, &pVertices, 0xffffffff );	
 		
-		// 길드 순위
+		// Guild ranking
 		p2DRender->TextOut( sx +   20, sy, i+1, dwColor  );
 		
-		// 길드 로그
+		// Guild log
 		
 		if( pGuildRank->m_Ranking[nFlag][i].m_dwLogo != 0 )
 		{
@@ -67,11 +67,11 @@ void CWndRankInfoTabLevel::OnDraw( C2DRender* p2DRender )
 			p2DRender->m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 		}
 		
-		// 길드명
+		// Guild name
 		CString guildname = pGuildRank->m_Ranking[nFlag][i].m_szGuild;
 		p2DRender->TextOut( sx + 72, sy, guildname, dwColor );
 				
-		// 마스터명 (길 경우 ... 으로)
+		// Master name (use ... if long)
 		CString strMasterName;
 		strMasterName.Format("%s", pGuildRank->m_Ranking[nFlag][i].m_szName);
 		strMasterName.TrimRight();
@@ -93,7 +93,7 @@ void CWndRankInfoTabLevel::OnDraw( C2DRender* p2DRender )
 		}
 		p2DRender->TextOut( sx + 210, sy, strMasterName, dwColor );
 		
-		// 레벨
+		// Level
 		p2DRender->TextOut( sx + 350, sy, (int)( pGuildRank->m_Ranking[nFlag][i].m_AvgLevel ), dwColor );
 		
 		sy += 25;
@@ -105,22 +105,22 @@ void CWndRankInfoTabLevel::OnDraw( C2DRender* p2DRender )
 void CWndRankInfoTabLevel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	m_nCurrentList = 0;
 	m_nMxOld = m_nMyOld = 0;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndRankInfoTabLevel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANK_INFOTABLEVEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -152,7 +152,7 @@ void CWndRankInfoTabLevel::OnMouseMove(UINT nFlags, CPoint point )
 {
 	if( nFlags & MK_LBUTTON )
 	{
-		int		nDistY = (m_nMyOld - point.y) / 5;		// 과거 좌표와의 차이.
+		int		nDistY = (m_nMyOld - point.y) / 5;		// Difference from the previous coordinates.
 		int		nFlag = CGuildRank::R7;
 		
 		m_nCurrentList += nDistY;
@@ -196,10 +196,10 @@ BOOL CWndRankInfoTabLevel::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /****************************************************
-  WndId : APP_RANK_INFOTABPLAYTIME - 누적플레이최대
-  CtrlId : WIDC_STATIC1 - 순위
-  CtrlId : WIDC_STATIC2 - 길드명칭
-  CtrlId : WIDC_STATIC3 - 길드장명칭
+  WndId : APP_RANK_INFOTABPLAYTIME - Max accumulated play time
+  CtrlId : WIDC_STATIC1 - Rank
+  CtrlId : WIDC_STATIC2 - Guild name
+  CtrlId : WIDC_STATIC3 - Guild master name
 ****************************************************/
 
 CWndRankInfoTabPlayTime::CWndRankInfoTabPlayTime() 
@@ -228,7 +228,7 @@ void CWndRankInfoTabPlayTime::OnDraw( C2DRender* p2DRender )
 		if( i >= pGuildRank->m_Total[nFlag] )
 			break;
 		
-		// 길드 순위 로그
+		// Guild ranking log
 		int nNo = i + 1;
 		if( nNo < 2 )
 			nNo = 0;
@@ -242,10 +242,10 @@ void CWndRankInfoTabPlayTime::OnDraw( C2DRender* p2DRender )
 			nNo = 4;
 		pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  0, sy-3 ), 49 + nNo, &pVertices, 0xffffffff );	
 		
-		// 길드 순위
+		// Guild ranking
 		p2DRender->TextOut( sx +   20, sy, i+1, dwColor  );
 		
-		// 길드 로그
+		// Guild log
 		
 		if( pGuildRank->m_Ranking[nFlag][i].m_dwLogo != 0 )
 		{
@@ -259,11 +259,11 @@ void CWndRankInfoTabPlayTime::OnDraw( C2DRender* p2DRender )
 			p2DRender->m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 		}
 		
-		// 길드명
+		// Guild name
 		CString guildname = pGuildRank->m_Ranking[nFlag][i].m_szGuild;
 		p2DRender->TextOut( sx + 72, sy, guildname, dwColor );
 				
-		// 마스터명 (길 경우 ... 으로)
+		// Master name (use ... if long)
 		CString strMasterName;
 		strMasterName.Format("%s", pGuildRank->m_Ranking[nFlag][i].m_szName);
 		strMasterName.TrimRight();
@@ -299,17 +299,17 @@ void CWndRankInfoTabPlayTime::OnInitialUpdate()
 	m_nCurrentList = 0;
 	m_nMxOld = m_nMyOld = 0;	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndRankInfoTabPlayTime::Initialize( CWndBase* pWndParent, DWORD  ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANK_INFOTABPLAYTIME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -341,7 +341,7 @@ void CWndRankInfoTabPlayTime::OnMouseMove(UINT nFlags, CPoint point )
 {
 	if( nFlags & MK_LBUTTON )
 	{
-		int		nDistY = (m_nMyOld - point.y) / 5;		// 과거 좌표와의 차이.
+		int		nDistY = (m_nMyOld - point.y) / 5;		// Difference from the previous coordinates.
 		int		nFlag = CGuildRank::R8;
 		
 		m_nCurrentList += nDistY;
@@ -384,7 +384,7 @@ BOOL CWndRankInfoTabPlayTime::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /****************************************************
-  WndId : APP_RANK_INFO - 길드기타 랭킹창
+  WndId : APP_RANK_INFO - Guild misc ranking window
   CtrlId : WIDC_TABCTRL1 - 
 ****************************************************/
 
@@ -400,7 +400,7 @@ void CWndRankInfo::OnDraw( C2DRender* p2DRender )
 void CWndRankInfo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	CRect rect = GetClientRect();
@@ -422,17 +422,17 @@ void CWndRankInfo::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_WndRankInfoTabPlayTime;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndRankInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANK_INFO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 

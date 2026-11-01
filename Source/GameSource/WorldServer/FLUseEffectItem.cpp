@@ -46,7 +46,7 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 	{
 	case ERR_SUCCESS_USE:
 		{
-			if( pItemProp->dwItemKind3 == IK3_EXP_RATE )	// 경험치 증가 아이템이면 증가폭 출력.
+			if( pItemProp->dwItemKind3 == IK3_EXP_RATE )	// If it is an experience increase item, output the increase amount.
 			{
 				TCHAR szMessage[256] = { 0 };
 				//mem_set( szMessage, 0, sizeof( szMessage ) );
@@ -85,13 +85,13 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 		}
 		break;
 
-	case ERR_ALEADY_USE:			// 이미 사용 중인 동일 아이템이 있어 사용이 불가능합니다. 아이템 만료 후에 사용하십시오.
+	case ERR_ALEADY_USE:			// Cannot use because an identical item is already in use. Use it after the item expires.
 		{
 			pUser->AddDefinedText( TID_GAME_LIMITED_USE );
 		}
 		break;
 
-	case ERR_DONOTUSE_ANOTHER:	// 이 아이템과 중복해서 사용할 수 없습니다.
+	case ERR_DONOTUSE_ANOTHER:	// Cannot be used together with this item.
 		{
 			if( pItemProp->nMaxDuplication > 1 )
 			{
@@ -104,7 +104,7 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 		}
 		break;
 
-	case ERR_MISMATCH_USE_LEVEL:		// 사용할수 없습니다. 이 아이템은 %s레벨에서만 사용할수 있습니다.
+	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
 			//mem_set( szMessage, 0, sizeof( szMessage ) );
@@ -113,7 +113,7 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 		}
 		break;
 
-	case ERR_MAX_OVER:			// 중복할수 없습니다. 이 아이템은 %s레벨에선 %s개까지 중복가능 합니다.
+	case ERR_MAX_OVER:			// Cannot stack. At level %s, this item can be stacked up to %s.
 		{
 			TCHAR szMessage[10] = { 0 };
 			//mem_set( szMessage, 0, sizeof( szMessage ) );
@@ -136,7 +136,7 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 		}
 		break;
 
-	default:					// 아이템을 사용할 수 없습니다.
+	default:					// The item cannot be used.
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );
 		}
@@ -198,7 +198,7 @@ int		FLUseEffectItem::CheckEffectItem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp )
 		return ERR_MISMATCH_USE_LEVEL;
 	}
 
-	if( pItemProp->nUseLimitGroup > 0 )		// 사용 제한 등급이 있는 경우
+	if( pItemProp->nUseLimitGroup > 0 )		// If there is a use restriction grade
 	{
 		if( pUser->HasUseLimitGroupItemBuff( pItemProp->nUseLimitGroup ) == true )
 		{
@@ -206,7 +206,7 @@ int		FLUseEffectItem::CheckEffectItem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp )
 		}
 	}
 
-	if( pItemProp->nMaxDuplication > 1 )	// 중첩이 되는 경우
+	if( pItemProp->nMaxDuplication > 1 )	// If it stacks
 	{
 		int nMaxNum = GetLimitCountUseMax( pItemProp );
 		if( pItemProp->nMaxDuplication <= pUser->GetCountBuffByItemId( pItemProp->dwID )

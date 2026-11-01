@@ -100,7 +100,7 @@ void	FLEventArenaGame::OnLogout( FLWSUser* pUser, bool bJoined )
 	{
 		StopManage( pUser, _T( "Logout" ) );
 
-		// 승패 확인
+		// Check win/loss
 		if( bJoined && IsPlaying() && IsValidObj( pUser ) )
 		{
 			if( m_pRedTeam != NULL && m_pBlueTeam != NULL )
@@ -238,13 +238,13 @@ void	FLEventArenaGame::Run()
 			{			
 				if( IsGameOver() )
 				{
-					// 게임 종료면 GAME_STATE_END 상태 이동
+					// If the game is over, move to GAME_STATE_END state
 					m_nState = EVENT_ARENA_STATE_END;
 					SyncGameInfo();
 				}
 				else
 				{
-					// 그렇지 않다면 GAME_STATE_CALL 상태 투명벽 새우기 부활 및 100% 회복 대기지역 이동
+					// Otherwise, GAME_STATE_CALL state: set up invisible walls, resurrect, restore 100%, move to waiting area
 					const T_WORLD_POSITION* pRedPos = m_pSpec->GetStandbyPos( EVENT_ARENA_RED );
 					m_pRedTeam->NextBattle( pRedPos );
 
@@ -568,7 +568,7 @@ void	FLEventArenaGame::SendBattleResultLog( FLEventArenaBattleResultInfo* pBattl
 		return;
 	}
 
-	// Client 전투 결과 정보
+	// Client battle result info
 	T_BATTLE_RESULT_LOG tBattleLog = { 0 };
 	//::mem_set( &tBattleLog, 0, sizeof( tBattleLog ) )
 
@@ -594,7 +594,7 @@ void	FLEventArenaGame::PrintBattleResultLog( FLEventArenaBattleResultInfo* pBatt
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 파일 로그
+	// File log
 	//////////////////////////////////////////////////////////////////////////
 	TCHAR szStartTime[32] = _T( "" );
 	TCHAR szEndTime[32] = _T( "" );
@@ -684,7 +684,7 @@ void	FLEventArenaGame::PrintGameResultLog( T_GAME_RESULT_INFO* pGameResultInfo )
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 파일 로그
+	// File log
 	//////////////////////////////////////////////////////////////////////////
 	TCHAR szStartTime[32] = _T( "" );
 	TCHAR szEndTime[32] = _T( "" );
@@ -912,7 +912,7 @@ void	FLEventArenaGame::CallPlayers( FLWSUser* pManager )
 		GetGameScoreboard( kSocreboardPacket );
 		FLEventArenaHelper::BroadCast( m_pSpec->GetArenaWorldID(), &kSocreboardPacket );
 
-		// 매니저 전달
+		// Pass to manager
 		m_kTeamMoniter.Set( TEAM_MONITER, TRUE );
 
 		FLSnapshotEventArenaManageWaitCallPlayersNoti kCallPacket;
@@ -1301,7 +1301,7 @@ void	FLEventArenaGame::CreateWall()
 
 void	FLEventArenaGame::DestroyWall()
 {
-	// 투명벽 지우기
+	// Remove invisible walls
 	std::vector< CObj* >::const_iterator pos = m_vecWalls.begin();
 	std::vector< CObj* >::const_iterator end = m_vecWalls.end();
 
@@ -1333,7 +1333,7 @@ void	FLEventArenaGame::CallDeathNPC()
 
 void	FLEventArenaGame::DestroyDeathNPC()
 {
-	// 사신 죽이기
+	// Kill the Grim Reaper
 	std::vector< CObj* >::const_iterator pos = m_vecDeathNPCs.begin();
 	std::vector< CObj* >::const_iterator end = m_vecDeathNPCs.end();
 

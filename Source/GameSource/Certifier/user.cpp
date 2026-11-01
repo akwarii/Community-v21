@@ -117,7 +117,7 @@ void CUserMng::ClearDum( CDPMng* pdp )
 		}
 		else if( pUsertmp->m_bValid == FALSE )
 		{
-			pUsertmp->m_bValid	= TRUE;	// ¿ä°Ç ¿Ö?
+			pUsertmp->m_bValid	= TRUE;	// Why is this?
 			pdp->DestroyPlayer( pUsertmp->m_dpid );
 		}
 		else

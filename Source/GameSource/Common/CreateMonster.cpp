@@ -127,14 +127,14 @@ BOOL CCreateMonster::IsAttackAble( FLWSUser* pUser, CMover* pTarget, BOOL bTextO
 	if( !IsValidObj( pUser ) || !IsValidObj( pTarget ) )
 		return FALSE;
 	
-	// 아이템에 의해 소환된 몬스터가 아니면 공격가능
+	// Can be attacked if it is not a monster summoned by an item
 	MAPINFO::iterator it = m_mapCreateMonsterInfo.find( pTarget->GetId() );
 	if( it == m_mapCreateMonsterInfo.end() )
 		return TRUE;
 
-	// 소환 주체가 접속중이 아니면 아무도 공격못한다.
+	// If the summoner is not connected, no one can attack it.
 	FLWSUser* pOwner = static_cast<FLWSUser*>( prj.GetUserByID( it->second.dwOwnerId ) );
-	// 공격자가 소환 주체이거나 같은 파티원인 경우만 공격가능...
+	// Can be attacked only if the attacker is the summoner or in the same party...
 	if( IsValidObj( pOwner )
 		&& ( ( pOwner == pUser ) || ( pOwner->GetPartyId() && pOwner->GetPartyId() == pUser->GetPartyId() ) ) )
 		return TRUE;
@@ -171,20 +171,20 @@ void CCreateMonster::CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 
 	if( pWorld && pMoverProp && pMoverProp->dwID != 0 )
 	{
 		D3DXVECTOR3 vDist2 = pUser->GetPos() - vPos;
-		float fDist = D3DXVec3Length( &vDist2 );			// 두좌표간의 거리
+		float fDist = D3DXVec3Length( &vDist2 );			// Distance between the two coordinates
 		if( 15.f < fDist )
 		{
 			pUser->AddDefinedText( TID_GAME_CREATEMON_F_15 );
 			return;
 		}
 
-		int nAttr = pWorld->GetHeightAttribute( vPos.x, vPos.z );		// 이동할 위치의 속성 읽음.
-		if( nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE )		// 못 움직이는 곳이면 Pass
+		int nAttr = pWorld->GetHeightAttribute( vPos.x, vPos.z );		// Read the attribute of the position to move to.
+		if( nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE )		// Pass if it is a place where movement is impossible
 		{
 			pUser->AddDefinedText( TID_GAME_CREATEMON_F_AREA );
 			return;
 		}
-		if( pUser->IsRegionAttr( RA_SAFETY ))		// 안전지역이면 Pass
+		if( pUser->IsRegionAttr( RA_SAFETY ))		// Pass if it is a safe zone
 		{
 			pUser->AddDefinedText( TID_GAME_CREATEMON_F_AREA );
 			return;

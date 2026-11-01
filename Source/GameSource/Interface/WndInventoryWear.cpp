@@ -6,14 +6,14 @@
 
 namespace WndInventoryWear
 {
-	static const BYTE LWEAPON_OF_TWO_HAND_WEAPON_RENDER_ALPHA(100);	// 양손 무기 일 경우 왼손 무기 그리는 투명도 값
+	static const BYTE LWEAPON_OF_TWO_HAND_WEAPON_RENDER_ALPHA(100);	// Transparency value for drawing the left-hand weapon when using a two-handed weapon
 };
 
 using namespace WndInventoryWear;
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndInventoryWear::CWndInventoryWear()
 :	m_eCurrentWearType( eWearType_Normal )
@@ -25,7 +25,7 @@ CWndInventoryWear::CWndInventoryWear()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndInventoryWear::~CWndInventoryWear()
 {
@@ -33,8 +33,8 @@ CWndInventoryWear::~CWndInventoryWear()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -47,8 +47,8 @@ BOOL CWndInventoryWear::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 컨트롤 영역 얻어오기
-// param	: 없음
+// Get the window control area
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 CRect CWndInventoryWear::GetWndCtrlRect( DWORD dwWndId )
@@ -63,8 +63,8 @@ CRect CWndInventoryWear::GetWndCtrlRect( DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 텍스쳐를 불러온다.
-// param	: 없음
+// Load the background texture.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::LoadBackgroundTexture()
@@ -87,8 +87,8 @@ void CWndInventoryWear::LoadBackgroundTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 의상 타입에 따라 배경 텍스쳐를 설정한다.
-// param	: 없음
+// Sets the background texture according to the current costume type.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::SetBackgroundTextureFromWearType()
@@ -106,8 +106,8 @@ void CWndInventoryWear::SetBackgroundTextureFromWearType()
 
 
 //---------------------------------------------------------------------------------------------
-// 현재 의상 타입에 따라 버튼을 설정한다.
-// param	: 없음
+// Sets the buttons according to the current costume type.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::SetSelectedButtonFromWearType()
@@ -128,8 +128,8 @@ void CWndInventoryWear::SetSelectedButtonFromWearType()
 
 
 //---------------------------------------------------------------------------------------------
-// 인벤토리의 슬롯 사각 영역 정보를 설정한다.
-// param	: 없음
+// Sets the slot rectangle area info of the inventory.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::SetInventorySlotRectInfo()
@@ -159,34 +159,34 @@ void CWndInventoryWear::SetInventorySlotRectInfo()
 	CRect rtCostumeFootInvSlot				= GetWndCtrlRect( WIDC_COSTUME_FOOT_INV );
 	
 	///--------------------------------------------------------------------------------------
-	/// 한 윈도우 컨트롤 영역에 연결되어 있는 인벤토리 파츠가 여러개다...
-	/// 정말 그지같다... 이건 기획자도 뭐가 연결되어 있는지 모른다...
-	/// 오직 프로그래머만 알 수 있음.. 절 욕하지 마세요... 이미 돌아가기에는 
-	/// 너무 많이 와버렸습니다.
+	/// Several inventory parts are linked to a single window control area...
+	/// It's really terrible... even the designers don't know what is linked...
+	/// Only the programmer can know.. please don't blame me.. It's already
+	/// too late to turn back.
 	///--------------------------------------------------------------------------------------
 
-	// 좌측 슬롯
+	// Left slot
 	m_rtWearRect[PARTS_RWEAPON]		= rtWeaponSlot;
 	m_rtWearRect[PARTS_LWEAPON]		= m_rtWearRect[PARTS_SHIELD] = rtShieldSlot;
 	m_rtWearRect[PARTS_BULLET]		= rtProjectileSlot;
 	m_rtWearRect[PARTS_CLOAK]		= rtCloakSlot;
 	m_rtWearRect[PARTS_MASK]		= rtMaskSlot;
 
-	// 우측 슬롯
+	// Right slot
 	m_rtWearRect[PARTS_CAP]			= m_rtWearRect[PARTS_CAP2]		= rtHeadSlot;
 	m_rtWearRect[PARTS_UPPER_BODY]	= m_rtWearRect[PARTS_UPPER2]	= rtChestSlot;
 	m_rtWearRect[PARTS_HAND]		= m_rtWearRect[PARTS_HAND2]		= rtHandSlot;
 	m_rtWearRect[PARTS_FOOT]		= m_rtWearRect[PARTS_FOOT2]		= rtFootSlot;
 	m_rtWearRect[PARTS_RIDE]		= rtFlightVehicleSlot;
 
-	// 상단 슬롯
+	// Top slot
 	m_rtWearRect[PARTS_RING1]		= rtRingLeftSlot;
 	m_rtWearRect[PARTS_EARRING1]	= rtEarringLeftSlot;
 	m_rtWearRect[PARTS_NECKLACE1]	= rtNecklaceSlot;
 	m_rtWearRect[PARTS_EARRING2]	= rtEarringRightSlot;
 	m_rtWearRect[PARTS_RING2]		= rtRingRightSlot;
 
-	// 하단 슬롯 ( 코스튬 )
+	// Bottom slot ( costume )
 	m_rtWearRect[PARTS_HAT]			= rtCostumeHeadSlot;
 	m_rtWearRect[PARTS_CLOTH]		= rtCostumeChestSlot;
 	m_rtWearRect[PARTS_GLOVE]		= rtCostumeHandSlot;
@@ -195,8 +195,8 @@ void CWndInventoryWear::SetInventorySlotRectInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::OnInitialUpdate() 
@@ -216,9 +216,9 @@ void CWndInventoryWear::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 처리
+// Processing
 // param	: void
-// return	: 성공 / 실패
+// return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::Process()
 {
@@ -227,8 +227,8 @@ BOOL CWndInventoryWear::Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Event handling when a command arrives
+// param	: window ID, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -238,8 +238,8 @@ BOOL CWndInventoryWear::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
  
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passed from a child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
@@ -266,8 +266,8 @@ BOOL CWndInventoryWear::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 
 //---------------------------------------------------------------------------------------------
-// 양손 무기인지 체크하고 양손 무기 일 시 왼손 무기에 오른쪽 무기를 똑같이 설정해준다.
-// param	: 파츠 인덱스, 현재 아이템, 렌더링 투명도 값 
+// Checks whether it is a two-handed weapon and, if so, sets the left-hand weapon the same as the right weapon.
+// param	: part index, current item, rendering transparency value
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::CheckTwoHandsWeapon( const UINT& nIndex, FLItemBase*& pItemWear, DWORD& dwRenderAlpha )
@@ -288,8 +288,8 @@ void CWndInventoryWear::CheckTwoHandsWeapon( const UINT& nIndex, FLItemBase*& pI
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 개수 그리기
-// param	: 렌더러, 아이템 인덱스, 아이템 포인터
+// Draw item count
+// param	: renderer, item index, item pointer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::DrawItemCount( const C2DRender* p2DRender, const UINT& nIndex, FLItemElem* pItemWearElem )
@@ -315,8 +315,8 @@ void CWndInventoryWear::DrawItemCount( const C2DRender* p2DRender, const UINT& n
 
 
 //---------------------------------------------------------------------------------------------
-// 그려야 할 파트 인가?
-// param	: 렌더러
+// Is it a part that must be drawn?
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryWear::IsDrawParts( UINT nPartsIndex )
@@ -360,8 +360,8 @@ bool CWndInventoryWear::IsDrawParts( UINT nPartsIndex )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::OnDraw( C2DRender* p2DRender )
@@ -403,8 +403,8 @@ void CWndInventoryWear::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 빈 슬롯에 안내 툴팁 출력하기
-// param	: 파츠 인덱스, 위치, 영역
+// Show a guide tooltip on an empty slot
+// param	: part index, position, area
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::DrawEmptySlotToolTip( UINT nPartsIndex, CPoint ptConvert, CRect rtConvert )
@@ -474,8 +474,8 @@ void CWndInventoryWear::DrawEmptySlotToolTip( UINT nPartsIndex, CPoint ptConvert
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 툴팁 그리기
-// param	: 렌더러
+// Draw item tooltip
+// param	: renderer
 // return	: bool
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::DrawItemToolTip()
@@ -520,8 +520,8 @@ void CWndInventoryWear::DrawItemToolTip()
 
 
 //---------------------------------------------------------------------------------------------
-// 마우스 왼쪽 버튼 더블 클릭 했을 때 ( 아이템 탈착 )
-// param	: 플레그, 마우스 위치
+// When the left mouse button is double-clicked ( detach item )
+// param	: flags, mouse position
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::OnLButtonDblClk( UINT nFlags, CPoint point )
@@ -544,16 +544,16 @@ void CWndInventoryWear::OnLButtonDblClk( UINT nFlags, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 교환 창 들이 열려있는가?
+// Are the trade windows open?
 // param	: void
-// return	: 예 / 아니요
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryWear::IsOpenTradeWindows()
 {
 	if( g_WndMng.GetWndBase( APP_SHOP_ )	||
 		g_WndMng.GetWndBase( APP_BANK )		||
 		g_WndMng.GetWndBase( APP_TRADE )	||
-		g_WndMng.GetWndBase( APP_SHOP_CART_ ) )	/// 길드 은행도 걸러지는 대상이 아닐까?
+		g_WndMng.GetWndBase( APP_SHOP_CART_ ) )	/// Shouldn't the guild bank also be filtered out?
 	{
 		SetForbid( TRUE );
 		g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
@@ -565,9 +565,9 @@ bool CWndInventoryWear::IsOpenTradeWindows()
 
 
 //---------------------------------------------------------------------------------------------
-// 수리 창 들이 열려있는가?
+// Are the repair windows open?
 // param	: void
-// return	: 예 / 아니요
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryWear::IsOpenRepairWindows()
 {
@@ -584,9 +584,9 @@ bool CWndInventoryWear::IsOpenRepairWindows()
 
 
 //---------------------------------------------------------------------------------------------
-// 유효한 단축 아이콘 정보인가 ?
-// param	: 선택 아이템 정보
-// return	: 예 / 아니요
+// Is it valid shortcut icon info?
+// param	: selected item info
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 {
@@ -598,7 +598,7 @@ bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 	if( ITYPE_ITEM != pShortcut->m_dwType )
 		return false;
 
-	if( NULL == pShortcut->m_dwData )	// dwData가 0이면 돈 
+	if( NULL == pShortcut->m_dwData )	// If dwData is 0 it is money
 		return false;
 
 	if( NULL == pShortcut->m_pFromWnd )
@@ -617,11 +617,11 @@ bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 
 
 //---------------------------------------------------------------------------------------------
-// 아이콘 올려놨을 때
-// param	: 선택 아이템 정보, 마우스 위치
+// When an icon is dropped on it
+// param	: selected item info, mouse position
 // return	: void
-// 설명		: 기획 정책 상 마우스 드레그로 아이템 장착은 지원하지 않도록 변경하였다.
-//			  추후 필요 시 아래 주석을 해지하면 사용 가능
+// Description		: Per design policy, equipping items by mouse drag is no longer supported.
+//			  If needed later, uncomment the code below to use it
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
@@ -634,16 +634,16 @@ BOOL CWndInventoryWear::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//if( IsOpenRepairWindows() )
 	//	return FALSE;
 
-	///// 이걸로 인해 발생 할 수 있는 오류가 있는지 생각해보자
-	///// 아이템 든 상태에서 인벤토리 닫을 수 있나 확인 해 보자  
+	///// Let's think about whether this could cause any errors
+	///// Let's check whether the inventory can be closed while holding an item
 	//CWndBase* pWndInventoryItem( static_cast<CWndInventoryItem*>( g_WndMng.GetWndBase( APP_INVENTORY_ITEM ) ) ); 
-	//FLERROR_ASSERT_LOG_RETURN( pWndInventoryItem, FALSE, _T("[윈도우 인벤토리(의상)] 아이템 인벤토리(아이템) 창이 열려 있지 않습니다. 장착을 할 수 없습니다") );
+	//FLERROR_ASSERT_LOG_RETURN( pWndInventoryItem, FALSE, _T("[>Window Inventory (Costume)] >The item inventory (item) window is not open. Cannot equip") );
 
 	//FLItemElem* pItemElem( (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId ) );
-	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[윈도우 인벤토리(의상)] 아이템 포인터가 유효하지 않습니다. 장착을 할 수 없습니다") );
+	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[>Window Inventory (Costume)] >The item pointer is invalid. Cannot equip") );
 
 	//PT_ITEM_SPEC pItemSpec( pItemElem->GetProp() );
-	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[윈도우 인벤토리(의상)] 아이템 속성 포인터가 유효하지 않습니다. 장착을 할 수 없습니다") );
+	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[>Window Inventory (Costume)] >The item property pointer is invalid. Cannot equip") );
 
 	//if( NULL_ID == pItemSpec->dwParts )
 	//	return false;

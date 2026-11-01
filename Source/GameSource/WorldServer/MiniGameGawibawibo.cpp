@@ -28,13 +28,13 @@ BOOL CMiniGameGawibawibo::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 		return FALSE;
 	}
 
-	BOOL bReturn = FALSE;		// 미니게임 완료 상태
+	BOOL bReturn = FALSE;		// Mini game completion state
 
 	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );
 	if( pMiniGamePacket->nState == MP_OPENWND )
 	{
 		MP.nState = MP_OPENWND;
-		m_nWinCount = 0;	// 창을 새로 열면 연승 초기화..
+		m_nWinCount = 0;	// Reset the win streak when the window is reopened..
 		MP.nParam1 = m_nWinCount;
 		SendPacket( pUser, MP );
 		return bReturn;
@@ -44,18 +44,18 @@ BOOL CMiniGameGawibawibo::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 	if( nRandom < m_nWinProb )
 	{
 		MP.nState = MP_TRUE;
-		m_nWinCount++;		// 연승 추가
+		m_nWinCount++;		// Add to win streak
 	}
 	else if( nRandom < m_nWinProb + m_nDrawProb )
 		MP.nState = MP_FALSE;
 	else
 	{
 		MP.nState = MP_FAIL;
-		m_nWinCount = 0;	// 연승 초기화
+		m_nWinCount = 0;	// Reset win streak
 	}
 
 	MP.nParam1 = m_nWinCount;
-	if( m_nWinCount == 3 )	// 3연승이면 완료...
+	if( m_nWinCount == 3 )	// Complete at 3 consecutive wins...
 	{
 		MP.nState = MP_FINISH;
 		bReturn = TRUE;

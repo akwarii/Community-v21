@@ -3,10 +3,10 @@
 #include "WndGuildWarPeace.h"
 
 /****************************************************
-  WndId : APP_GUILD_WARPEACE - 휴전창
+  WndId : APP_GUILD_WARPEACE - Truce window
   CtrlId : WIDC_YES - Yes
   CtrlId : WIDC_NO - No
-  CtrlId : WIDC_STATIC1 - 상대길드에 휴전을 요청하겠습니까?
+  CtrlId : WIDC_STATIC1 - Request a truce with the opponent guild?
 ****************************************************/
 
 CWndGuildWarPeace::CWndGuildWarPeace() 
@@ -21,24 +21,24 @@ void CWndGuildWarPeace::OnDraw( C2DRender* p2DRender )
 void CWndGuildWarPeace::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildWarPeace::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_WARPEACE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuildWarPeace::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -66,7 +66,7 @@ BOOL CWndGuildWarPeace::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	switch( nID ) 
 	{
 	case WIDC_YES:
-		// 휴전신청을 서버로 보냄.
+		// Send the truce request to the server.
 		g_DPlay.SendQueryTruce( g_pPlayer->m_idPlayer );
 		Destroy();
 		break;

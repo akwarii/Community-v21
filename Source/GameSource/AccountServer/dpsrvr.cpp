@@ -131,12 +131,12 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 
 	int nPermitip = 0;
 
-	if( CConnectionIPCheck::GetInstance()->IsPermitedInternalConnectionIP( lpAddr ) )	// ip로 테스트서버 EnableCheck
+	if( CConnectionIPCheck::GetInstance()->IsPermitedInternalConnectionIP( lpAddr ) )	// EnableCheck of the test server by ip
 	{
 		nPermitip = 1;
 	}
 
-	// 1. 외부 아이피 검사
+	// 1. External IP check
 	if( m_bCheckAddr )
 	{
 		if( !CConnectionIPCheck::GetInstance()->IsPermitedInternalConnectionIP( lpAddr ) ) {
@@ -149,7 +149,7 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 // 		for( ; i < m_nSizeofAddrPmttd; i++ )
 // 		{
 // 			if( strstr( lpAddr, m_sAddrPmttd[i] ) )
-// 				break;		// 검사 통과 
+// 				break;		// check passed 
 // 		}
 // 		if( i == m_nSizeofAddrPmttd )
 // 			cbResult = ACCOUNT_EXTERNAL_ADDR;	 
@@ -164,7 +164,7 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "Not Addr : %s" ), lpAddr );
 	}
 	
-	// 2. MAX, 중복검사  
+	// 2. MAX, duplicate check  
 	if( cbResult == ACCOUNT_CHECK_OK )
 	{
 		if( g_AccountMng.m_nCount < m_nMaxConn )	
@@ -188,7 +188,7 @@ void CDPSrvr::OnAfterChecking( BYTE cbResult, LPCTSTR lpszAccount, DPID dpid1, D
 {
 	if( cbResult == ACCOUNT_CHECK_OK )
 	{
-		g_xASDBManager->UpdateTracking( TRUE, lpszAccount );  // 유저가 login 했음을 디비에 쓴다.
+		g_xASDBManager->UpdateTracking( TRUE, lpszAccount );  // Write to the DB that the user logged in.
 	}
 
 	BEFORESENDSOLE( ar, PACKETTYPE_ADD_ACCOUNT, dpid2 );
@@ -393,23 +393,23 @@ void CDPSrvr::OnCloseExistingConnection( CAr & ar, DPID /*dpid1*/, DPID /*dpid2*
 {
 	char lpszAccount[MAX_ACCOUNT]	= { 0, };
 	ar.ReadString( lpszAccount, _countof( lpszAccount ) );
-	CloseExistingConnection( lpszAccount, 0 );	// 0 - 에러가 아니다.
+	CloseExistingConnection( lpszAccount, 0 );	// 0 - not an error.
 }
 
-// 현재 접속한 어카운트를 끊는다.
-// 접속은 2가지 경우가 있다. - 접속 후 플레이를 하는 경우 
-//                           - 접속 과정 
+// Disconnect the currently connected account.
+// There are 2 connection cases. - Playing after connecting 
+//                           - Connecting process 
 void CDPSrvr::CloseExistingConnection( LPCTSTR lpszAccount, LONG lError )
 {
 	CMclAutoLock	Lock( g_AccountMng.m_AddRemoveLock );
 	CAccount* pAccount	= g_AccountMng.GetAccount( lpszAccount );
 	if( pAccount )
 	{
-		if( pAccount->m_fRoute )	// 접속 후 플레이를 하는 경우 
+		if( pAccount->m_fRoute )	// Playing after connecting 
 		{
 			g_dpDbSrvr.SendCloseExistingConnection( lpszAccount, lError );
 		}
-		else						// 접속 과정 
+		else						// Connecting process 
 		{
 			DestroyPlayer( pAccount->m_dpid1, pAccount->m_dpid2 );
 			g_AccountMng.RemoveAccount( pAccount->m_dpid1, pAccount->m_dpid2 );

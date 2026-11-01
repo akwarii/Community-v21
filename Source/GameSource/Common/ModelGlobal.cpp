@@ -12,35 +12,35 @@
 LARGE_INTEGER		g_lnFreq;
 LARGE_INTEGER		g_lnPrev, g_lnCurr;
 
-double		g_dUps;		// update per sec - 화면 갱신 시간
-//double		g_dKps;		// key per sec - 한 애니메이션 키가 넘어가는데 기다리는 시간
-//DWORD	g_tmCurrent = 0;		// 전역으로 사용할 현재 시간.
+double		g_dUps;		// update per sec - screen refresh time
+//double	g_dKps;	// key per sec - time to wait for one animation key to advance
+//DWORD	g_tmCurrent = 0;	// Current time to use globally.
 
-//int		g_nRenderCnt = 0;	// 렌더화면때마다 하나씩 카운트 되는 변수
-//int		g_nProcessCnt = 0;	// 프로세스마다 하나씩 카운트 되는 변수.
+//int	g_nRenderCnt = 0;	// Variable counted up once per render frame
+//int	g_nProcessCnt = 0;	// Variable counted up once per process
 
 void	InitUPS( void )
 {
-//	g_dKps = (double)1 / 60;	 								// 한개의 애니메이션 키가 넘어가는데 걸리는 시간.
-	QueryPerformanceFrequency( &g_lnFreq );			// 초당 주파수 계산
+//	g_dKps = (double)1 / 60;	 	// Time it takes for one animation key to advance.
+	QueryPerformanceFrequency( &g_lnFreq );			// Calculate frequency per second
 
-	QueryPerformanceCounter( &g_lnCurr );				// 카운터를 똑같이 맞춘다.
+	QueryPerformanceCounter( &g_lnCurr );				// Set the counters equal.
 	g_lnPrev = g_lnCurr;
 }
-// 한 화면 갱신에 걸리는 시간 계산
+// Calculate the time taken for one screen refresh
 void	CalcUPS( void )
 {
 	g_lnPrev = g_lnCurr;
 	QueryPerformanceCounter( &g_lnCurr );
-	// 이전 화면에서 지금 화면까지 걸린 시간
+	// Time taken from the previous screen to the current one
 	g_dUps = (double)(g_lnCurr.QuadPart - g_lnPrev.QuadPart) / g_lnFreq.QuadPart;		
 }
 
 float g_fHairLight  = 1.5f;
 float s_fDiffuse[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 float s_fAmbient[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
-D3DXVECTOR4 s_vLight( 0.0f, 0.0f, 1.0f, 0.0f );		// 라이트 벡터
-D3DXVECTOR4 s_vLightPos( 0.0f, 5000.0f, 0.0f, 0.0f );		// 라이트 포지션
+D3DXVECTOR4 s_vLight( 0.0f, 0.0f, 1.0f, 0.0f );		// Light vector
+D3DXVECTOR4 s_vLightPos( 0.0f, 5000.0f, 0.0f, 0.0f );		// Light position
 D3DXMATRIX s_mViewProj;		// 
 D3DXMATRIX s_mView;		// 
 D3DXMATRIX s_mProj;		// 
@@ -92,13 +92,13 @@ void	SetTransformProj( const D3DXMATRIX &mProj )
 	s_mProj = mProj;
 }
 
-// 렌더스테이트 라이트가 켜져있는가 아닌가.
+// Whether the render state light is on or not.
 void	SetLight( BOOL bLight )
 {
 	s_bLight = bLight;
 }
 
-// 밤이면 트루.
+// True at night.
 void	SetNight( BOOL bNight )
 {
 	s_bNight = bNight;
@@ -120,7 +120,7 @@ void	CModelGlobal::SetCamera( const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDest 
 }
 
 extern CPartsLaser g_Laser;
-extern CPartsFireDragon	g_FireDragon;		//sun: 메테오니커 파이어 발사!!!
+extern CPartsFireDragon	g_FireDragon;		//sun: Meteoniker fire launch!!!
 
 HRESULT CModelGlobal::InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -131,7 +131,7 @@ HRESULT CModelGlobal::InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	}	
 
 	g_Laser.InvalidateDeviceObjects( pd3dDevice );
-	g_FireDragon.InvalidateDeviceObjects( pd3dDevice );		//sun: 메테오니커 파이어 발사!!!
+	g_FireDragon.InvalidateDeviceObjects( pd3dDevice );		//sun: Meteoniker fire launch!!!
 
 #endif //__CLIENT
 	
@@ -140,7 +140,7 @@ HRESULT CModelGlobal::InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 #ifdef __CLIENT
 CPartsLaser		g_Laser;
-CPartsFireDragon	g_FireDragon;	//sun: 메테오니커 파이어 발사!!!
+CPartsFireDragon	g_FireDragon;	//sun: Meteoniker fire launch!!!
 #endif
 
 HRESULT CModelGlobal::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -159,7 +159,7 @@ HRESULT CModelGlobal::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 #ifdef __CLIENT
 	g_Laser.RestoreDeviceObjects( pd3dDevice );
-	g_FireDragon.RestoreDeviceObjects( pd3dDevice );		//sun: 메테오니커 파이어 발사!!!
+	g_FireDragon.RestoreDeviceObjects( pd3dDevice );		//sun: Meteoniker fire launch!!!
 #endif // Client
 	return S_OK;
 }
@@ -171,15 +171,15 @@ LPD3DXRENDERTOSURFACE   g_pRenderToSurface = NULL;
 LPDIRECT3DSURFACE9      g_pShadowSurface   = NULL;
 LPDIRECT3DTEXTURE9      g_pShadowTexture   = NULL; 
 
-D3DXMATRIX g_mViewLight;		// 빛으로부터 플레이어쪽으로 보는 뷰 매트릭스.
-D3DXMATRIX g_mShadowProj;		// 쉐도우 프로젝션
+D3DXMATRIX g_mViewLight;		// View matrix looking from the light toward the player.
+D3DXMATRIX g_mShadowProj;		// Shadow projection
 BOOL	g_bShadow = TRUE;
 
-// 쉐도우맵 텍스쳐 생성.
+// Create the shadow map texture.
 BOOL CreateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat )
 {  
 #ifndef __WORLDSERVER
-	if ( g_pRenderToSurface )	return TRUE;	// 이미 있으면 생성안함.
+	if ( g_pRenderToSurface )	return TRUE;	// Do not create if it already exists.
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), (int)backBufferFormat );
 	HRESULT hr;
@@ -225,12 +225,12 @@ void DeleteShadowMap( LPDIRECT3DDEVICE9 pd3dDevice )
 	SAFE_RELEASE( g_pRenderToSurface );
 	g_bShadow = FALSE;
 }
-// 쉐도우맵용 렌더타겟에 쉐도우맵 렌더링
+// Render the shadow map into the shadow map render target
 void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 }
 
-// 디버깅용 쉐도우맵창을 그린다.
+// Draw the debugging shadow map window.
 void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
@@ -263,7 +263,7 @@ void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 //
-// 그림자 리시버들을 렌더링 하기전에 이것을 호출한다.
+// Call this before rendering the shadow receivers.
 //
 void SetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage, const D3DXMATRIX &mView )
 {
@@ -298,7 +298,7 @@ void SetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage, const D3
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION );
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT4 | D3DTTFF_PROJECTED );	//gmpbigsun D3DTTFF_COUNT3->D3DTTFF_COUNT4
 	hr = pd3dDevice->SetTransform( (D3DTRANSFORMSTATETYPE)(D3DTS_TEXTURE0 + nShadowStage), &mShadowUV );
-	// 여기까지 괜찮음.
+	// Fine up to here.
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_COLORARG2, D3DTA_CURRENT );
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_COLOROP, D3DTOP_MODULATE );
@@ -334,7 +334,7 @@ void ResetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage )
 #ifdef __CLIENT
 
 ////////////////////////////////////////////////////////////////////////////
-//sun: 제련 이팩트 향상 버전
+//sun: Upgraded refine effect version
 void	CPartsFire::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, DWORD dwSfx, const D3DXVECTOR3 &vScale )
 {
 	int		i;
@@ -347,7 +347,7 @@ void	CPartsFire::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, D
 		if( m_pList[i] )	continue;
 		m_pList[i] = (CSfxModel *)prj.m_modelMng.LoadModel( pd3dDevice, OT_SFX, dwSfx );
 		m_pList[i]->m_matScale = m_mScale;
-		m_pList[i]->m_vScale = vScale;	//sun: 제련 이팩트 향상 버전
+		m_pList[i]->m_vScale = vScale;	//sun: Upgraded refine effect version
 
 		m_vList[i] = vPos;
 		break;
@@ -413,14 +413,14 @@ void	CPartsFire::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld 
 		pSfxModel = m_pList[i];
 		if( pSfxModel == NULL )		continue;
 		
-		if( pSfxModel->Process() )	// 1play 끝남.
+		if( pSfxModel->Process() )	// 1 play finished.
 		{
 			SAFE_DELETE(m_pList[i]);
 			continue;
 		}
 		D3DXVec3TransformCoord( &pSfxModel->m_vPos, &m_vList[i], mWorld );
 		
-//sun: 제련 이팩트 향상 버전
+//sun: Upgraded refine effect version
 		pSfxModel->m_vScale.x = pSfxModel->m_vScale.y = pSfxModel->m_vScale.z = pSfxModel->m_pModelElem->m_fScale;
 
 		pSfxModel->Render( pd3dDevice, NULL );	
@@ -457,7 +457,7 @@ void	CPartsFire::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld 
 		pSfxModel = m_pList_2[i];
 		if( pSfxModel == NULL )		continue;
 		
-		if( pSfxModel->Process() )	// 1play 끝남.
+		if( pSfxModel->Process() )	// 1 play finished.
 		{
 			SAFE_DELETE(m_pList_2[i]);
 			continue;
@@ -501,7 +501,7 @@ CPartsWeaponEffect::~CPartsWeaponEffect()
 //
 //	m_pSfx = (CSfxModel *)prj.m_modelMng.LoadModel( pd3dDevice, OT_SFX, dwSfx );
 //	m_pSfx->m_matScale = m_mScale;
-//	m_pSfx->m_vScale = vScale;	//sun: 제련 이팩트 향상 버전
+//	m_pSfx->m_vScale = vScale;	//sun: Upgraded refine effect version
 //}
 
 
@@ -510,9 +510,9 @@ BOOL CPartsWeaponEffect::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 //	D3DXMATRIX	m_mScale;
 //	D3DXMatrixIdentity( &m_mScale );
 
-	//일반적인 모델정보를 불러다 씀( 크기라던지... )
+	//Use general model info (size, etc.)
 	MODELELEM* pModelElem = prj.m_modelMng.GetModelElem( OT_SFX, 1719 );
-	//그리고 해당이름의 sfx를 로드
+	//And load the sfx of that name
 	m_pSfx = (CSfxModel *)prj.m_modelMng.LoadModel( pd3dDevice, filename, pModelElem, OT_SFX, FALSE );
 	if( !m_pSfx )
 		return FALSE;
@@ -549,13 +549,13 @@ void	CPartsWeaponEffect::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 	if( m_pSfx == NULL )		
 		return;
 		
-	if( m_pSfx->Process() )	// 1play 끝남.
+	if( m_pSfx->Process() )	// 1 play finished.
 		m_pSfx->m_nCurFrame = 0;
 
-	//이미 변환된 World position이므로 곧바로 대입
+	//This is already a converted World position, so assign directly
 	m_pSfx->m_vPos = kPos;
 
-	//너클만 반대 -_-; 원본을 못바꺼주겠단다.
+	//Only the knuckle is reversed -_-; they say they can't change the original for us.
 	D3DXMATRIX mat;
 	if( IK3_KNUCKLEHAMMER == m_dwIK3 )
 	{
@@ -569,7 +569,7 @@ void	CPartsWeaponEffect::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 
 	D3DXQUATERNION qRst;
 	D3DXVECTOR3 vYPW;
-	D3DXQuaternionRotationMatrix( &qRst, &mat );			// 매트릭스를 쿼터니언으로 바꿈.
+	D3DXQuaternionRotationMatrix( &qRst, &mat );			// Convert matrix to quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
 
 	m_pSfx->m_vRotate.x = D3DXToDegree(vYPW.x);
@@ -581,7 +581,7 @@ void	CPartsWeaponEffect::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 }
 
 
-//sun: 메테오니커 파이어 발사!!!
+//sun: Meteoniker fire launch!!!
 ////////////////////////////////////////////////////////////////////////////
 void	CPartsFireDragon::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 &vPos, DWORD dwSfx, const D3DXVECTOR3 &vScale, const D3DXVECTOR3 &vVel  )
 {
@@ -810,18 +810,18 @@ void CPartsBeam :: Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float f
 	m_nMax ++;
 }
 
-// 연속으로 빔생성.
-// 최초 발생지점은 원점.
+// Create beams continuously.
+// The first spawn point is the origin.
 void CPartsBeam :: Create( const D3DXVECTOR3 &v )
 {
 	if( m_nMax >= MAX_BEAM )	m_nMax = 0;
-	if( m_bActive == FALSE )	// 최초 시작.
+	if( m_bActive == FALSE )	// Initial start.
 	{
-		m_vBeam[ 0 ] = v;	// 최초 시작위치
+		m_vBeam[ 0 ] = v;	// Initial start position
 		m_bActive = TRUE;
 	} else
 	{
-		m_vBeam[ m_nMax * 2 + 0 ] = m_vLast;		// 시작좌표는 바로 이전 빔의 마지막 좌표로 한다.
+		m_vBeam[ m_nMax * 2 + 0 ] = m_vLast;		// The start coordinate is the last coordinate of the immediately previous beam.
 	}
 
 	m_vBeam[ m_nMax * 2 + 1 ] = v;
@@ -840,13 +840,13 @@ void CPartsBeam :: Create( const D3DXVECTOR3 &v )
 	m_nMax ++;
 }
 
-// 두점 사이의 임의의 점에서 빔을 생성시킴.
+// Create a beam from a random point between two points.
 void	CPartsBeam :: Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int nLevel )
 {
 /*
 	D3DXVECTOR3 v;
 	FLOAT		fSlp = xRandomF(1);
-	D3DXVec3Lerp( &v, &g_vForce1, &g_vForce2, fSlp );		// 검광 사이의 임의의 점 선택
+	D3DXVec3Lerp( &v, &g_vForce1, &g_vForce2, fSlp );		// Pick a random point between the sword trails
 	
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
@@ -858,21 +858,21 @@ void	CPartsBeam :: Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int n
 	D3DXVECTOR3 v, vv;
 	float fSize = 0.025f + (xRandomF(1) / 10.0f);
 
-	D3DXVec3Lerp( &v, &v1, &v2, 0.25f );		// 검광 사이의 임의의 점 선택
+	D3DXVec3Lerp( &v, &v1, &v2, 0.25f );		// Pick a random point between the sword trails
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
 	v.z += ((2.0f - xRandomF(4)) / 20.0f);
 	Create( v1, v, fSize, nLevel );
 	vv = v;
 
-	D3DXVec3Lerp( &v, &v1, &v2, 0.5f );		// 검광 사이의 임의의 점 선택
+	D3DXVec3Lerp( &v, &v1, &v2, 0.5f );		// Pick a random point between the sword trails
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
 	v.z += ((2.0f - xRandomF(4)) / 20.0f);
 	Create( vv, v, fSize, nLevel );
 	vv = v;
 	
-	D3DXVec3Lerp( &v, &v1, &v2, 0.75f );		// 검광 사이의 임의의 점 선택
+	D3DXVec3Lerp( &v, &v1, &v2, 0.75f );		// Pick a random point between the sword trails
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
 	v.z += ((2.0f - xRandomF(4)) / 20.0f);
@@ -885,7 +885,7 @@ void	CPartsBeam :: Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int n
 void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward,
 					  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int nLevel )
 {
-	Generate( v1, v2, nLevel );		// 번개 이펙트 생성.
+	Generate( v1, v2, nLevel );		// Create lightning effect.
 
 	if( m_bActive == FALSE )	return;
 	int		i;
@@ -925,18 +925,18 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 	for( i = 0; i < MAX_BEAM; i ++ )
 	{
 		if( m_vCenter[i].x == 0 )	continue;
-		D3DXVECTOR3 vB = m_vBeam[i * 2 + 0] - m_vBeam[i * 2 + 1];		// 빔의 방향벡터.
-		D3DXVECTOR3 vE = vEye - m_vBeam[i * 2 + 0];	// 카메라에서 빔의 시작점을 바라보는 벡터
+		D3DXVECTOR3 vB = m_vBeam[i * 2 + 0] - m_vBeam[i * 2 + 1];		// Beam direction vector.
+		D3DXVECTOR3 vE = vEye - m_vBeam[i * 2 + 0];	// Vector from the camera looking at the beam start point
 		D3DXVECTOR3 vP;
-		D3DXVec3Cross( &vP, &vB, &vE );		// 빔방향벡터와 시선벡터의 외적.
+		D3DXVec3Cross( &vP, &vB, &vE );		// Cross product of the beam direction vector and the view vector.
 
-		D3DXVECTOR3 vF = vForward;		// 앞쪽 벡터.
+		D3DXVECTOR3 vF = vForward;		// Forward vector.
 		D3DXVECTOR3 vFxP;
 		D3DXVec3Cross( &vFxP, &vF, &vP );
 		D3DXVec3Normalize( &vFxP, &vFxP );
 
 		D3DXVECTOR3 vR;
-		D3DXVec3Cross( &vR, &vF, &vFxP );		// 오른쪽 벡터
+		D3DXVec3Cross( &vR, &vF, &vFxP );		// Right vector
 
 		D3DXMATRIX m1, m2;
 		m1._31 = vF.x;	m1._21 = vFxP.x;	m1._11 = vR.x;		m1._41 = m_vBeam[i * 2 + 0].x;
@@ -1024,7 +1024,7 @@ HRESULT CPartsLaser::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 void CPartsLaser::Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize )
 {
-	m_vBeam[0] = v1;	// 레이저 시작과 끝점.
+	m_vBeam[0] = v1;	// Laser start and end points.
 	m_vBeam[1] = v2;
 	m_fSize = fSize;
 	
@@ -1033,19 +1033,19 @@ void CPartsLaser::Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fS
 
 void CPartsLaser::SetPos( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize )
 {
-	FLOAT fExtent = 0.875f + (sinf( m_fRadian ) / 8.0f);	// 0.875 + -0.125 ~ 0.125(0.25범위)
-	fSize *= fExtent;			// 기본폭을 퍼센트로 약간씩 조절함.
-	Create( v1, v2, fSize );	// 레이저 이펙트 생성.
+	FLOAT fExtent = 0.875f + (sinf( m_fRadian ) / 8.0f);	// 0.875 + -0.125 ~ 0.125 (0.25 range)
+	fSize *= fExtent;			// Slightly adjust the base width by a percentage.
+	Create( v1, v2, fSize );	// Create laser effect.
 }
 
 //
-// v1, v2 레이저 시작과 끝. 로컬좌표
-// fSize : 레이저 폭, 여기에 내부적으로 커졌다 작아졌다하는 크기가 더해진다.
+// v1, v2: laser start and end. Local coordinates
+// fSize: laser width, to which an internally growing/shrinking size is added.
 //
 void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward
 					  /*const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, FLOAT fSize*/ )
 {
-//	Generate( v1, v2 );		// 레이저 이펙트 생성.
+//	Generate( v1, v2 );	// Create laser effect.
 
 	if( m_bActive == FALSE )	return;
 	m_fRadian += 0.2f;
@@ -1087,18 +1087,18 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 
 	{
 //		if( m_vCenter[i].x == 0 )	continue;
-		D3DXVECTOR3 vB = m_vBeam[0] - m_vBeam[1];		// 빔의 방향벡터.
-		D3DXVECTOR3 vE = vEye - m_vBeam[0];	// 카메라에서 빔의 시작점을 바라보는 벡터
+		D3DXVECTOR3 vB = m_vBeam[0] - m_vBeam[1];		// Beam direction vector.
+		D3DXVECTOR3 vE = vEye - m_vBeam[0];	// Vector from the camera looking at the beam start point
 		D3DXVECTOR3 vP;
-		D3DXVec3Cross( &vP, &vB, &vE );		// 빔방향벡터와 시선벡터의 외적.
+		D3DXVec3Cross( &vP, &vB, &vE );		// Cross product of the beam direction vector and the view vector.
 
-		D3DXVECTOR3 vF = vForward;		// 앞쪽 벡터.
+		D3DXVECTOR3 vF = vForward;		// Forward vector.
 		D3DXVECTOR3 vFxP;
 		D3DXVec3Cross( &vFxP, &vF, &vP );
 		D3DXVec3Normalize( &vFxP, &vFxP );
 
 		D3DXVECTOR3 vR;
-		D3DXVec3Cross( &vR, &vF, &vFxP );		// 오른쪽 벡터
+		D3DXVec3Cross( &vR, &vF, &vFxP );		// Right vector
 
 		D3DXMATRIX m1, m2;
 		m1._31 = vF.x;	m1._21 = vFxP.x;	m1._11 = vR.x;		m1._41 = m_vBeam[0].x;
@@ -1306,7 +1306,7 @@ void CTextureSurface::Destroy( void )
 
 HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight, BOOL bDepth )
 {
-	if ( m_pRenderToSurface )	return E_FAIL;	// 이미 있으면 생성안함.
+	if ( m_pRenderToSurface )	return E_FAIL;	// Do not create if it already exists.
 	
 	HRESULT hr;
 	if( bDepth )
@@ -1352,16 +1352,16 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 		SURFACE_VERTEX	vTris[4];
 		
 		vTris[0].x = 0;					vTris[0].y = 0;							vTris[0].z = 0;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0;				vTris[0].tv = 0;		// 좌상귀
+		vTris[0].tu = 0;				vTris[0].tv = 0;		// Top-left corner
 		
 		vTris[1].x = (float)( nWidth );	vTris[1].y = 0;							vTris[1].z = 0;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;				vTris[1].tv = 0;		// 우상귀
+		vTris[1].tu = 1.0f;				vTris[1].tv = 0;		// Top-right corner
 		
 		vTris[2].x = (float)( nWidth );	vTris[2].y = (float)( nHeight );		vTris[2].z = 0;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;				vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;				vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = 0;					vTris[3].y = (float)( nHeight );		vTris[3].z = 0;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0;				vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0;				vTris[3].tv = 1.0f;		// Bottom-left corner
 
 		
 //		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
@@ -1509,7 +1509,7 @@ void CTextureSurface::DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 
 }
 
-// 현재 디바이스에 m_pTexture내용을 카피하는 일반적인 렌더링.
+// General rendering that copies the m_pTexture contents to the current device.
 void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst, BOOL bBlend )
 {
 	int nWidth = m_nWidth;
@@ -1529,20 +1529,20 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 		//mem_set( vTris, 0, sizeof(vTris) );
 
 		vTris[0].x = -0.0;					vTris[0].y = -0.0;						vTris[0].z = 0;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0;					vTris[0].tv = 0;		// 좌상귀
+		vTris[0].tu = 0;					vTris[0].tv = 0;		// Top-left corner
 		
 		vTris[1].x = (float)( nWidth-0.0 );	vTris[1].y = -0.0;						vTris[1].z = 0;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;					vTris[1].tv = 0.0;		// 우상귀
+		vTris[1].tu = 1.0f;					vTris[1].tv = 0.0;		// Top-right corner
 		
 		vTris[2].x = (float)( nWidth-0.0 );	vTris[2].y = (float)( nHeight-0.0 );	vTris[2].z = 0;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;					vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;					vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -0.0;					vTris[3].y = (float)( nHeight-0.0 );	vTris[3].z = 0;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;					vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;					vTris[3].tv = 1.0f;		// Bottom-left corner
 
 		HRESULT	hr;
 
-		// 이부분은 밖으로 빠져야 한다.
+		// This part should be moved out.
 		SURFACE_VERTEX *pVertex;
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
@@ -1621,8 +1621,8 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 }
 
-// this Surface내용을 pDst서피스에 렌더링 하는데...
-// Blur를 적용하여 렌더링 한다.
+// Renders the contents of this Surface to the pDst surface...
+// Render with Blur applied.
 void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst)
 {
 	HRESULT	hr;
@@ -1634,16 +1634,16 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 		//mem_set( vTris, 0, sizeof(vTris) );
 
 		vTris[0].x = -0.0;							vTris[0].y = -0.0;								vTris[0].z = 0;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0;							vTris[0].tv = 0;		// 좌상귀
+		vTris[0].tu = 0;							vTris[0].tv = 0;		// Top-left corner
 		
 		vTris[1].x = (float)( pDst->m_nWidth-0.0 );	vTris[1].y = -0.0;								vTris[1].z = 0;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;							vTris[1].tv = 0.0;		// 우상귀
+		vTris[1].tu = 1.0f;							vTris[1].tv = 0.0;		// Top-right corner
 		
 		vTris[2].x = (float)( pDst->m_nWidth-0.0 );	vTris[2].y = (float)( pDst->m_nHeight-0.0 );	vTris[2].z = 0;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;							vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;							vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -0.0;							vTris[3].y = (float)( pDst->m_nHeight-0.0 );		vTris[3].z = 0;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;							vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;							vTris[3].tv = 1.0f;		// Bottom-left corner
 		
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
 		
@@ -1732,7 +1732,7 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 	
 }
 
-// VS,PS 사용버전.
+// VS, PS version.
 void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst)
 {
 	HRESULT	hr;
@@ -1748,28 +1748,28 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 //		nHeight = 1;
 /*		
 		vTris[0].x = -0.0;		vTris[0].y = -0.0;		vTris[0].z = 0;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// 좌상귀
+		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
 		
 		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// 우상귀
+		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
 		
 		vTris[2].x = nWidth-0.0;	vTris[2].y = nHeight-0.0;		vTris[2].z = 0;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -0.0;			vTris[3].y = nHeight-0.0;		vTris[3].z = 0;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 */
 		vTris[0].x = -1.0f;		vTris[0].y = +1.0f;		vTris[0].z = 0.1f;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// 좌상귀
+		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
 		
 		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// 우상귀
+		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
 		
 		vTris[2].x = +1.0f;		vTris[2].y = -1.0f;		vTris[2].z = 0.1f;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -1.0f;		vTris[3].y = -1.0f;		vTris[3].z = 0.1f;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 		
 		
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
@@ -1817,7 +1817,7 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
     if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
         return;
 	
-	// 가로만
+	// Horizontal only
 	D3DXVECTOR4 vC0 = D3DXVECTOR4( -0.0009765625f, 0, 0, 0 );
 	D3DXVECTOR4 vC1 = D3DXVECTOR4(			   0, 0, 0, 0 );
 	D3DXVECTOR4 vC2 = D3DXVECTOR4( +0.0009765625f, 0, 0, 0 );
@@ -1835,7 +1835,7 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetPixelShaderConstantF( 1, (float*)&vC1, 1 );
 	pd3dDevice->SetPixelShaderConstantF( 2, (float*)&vC2, 1 );
 	
-	// 세로는 따로
+	// Vertical separately
 
 	pd3dDevice->SetTexture( 0, m_pTexture );
 	pd3dDevice->SetTexture( 1, m_pTexture );
@@ -1864,7 +1864,7 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	
 }
 
-// VS,PS 사용버전.
+// VS, PS version.
 void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst)
 {
 	HRESULT	hr;
@@ -1880,28 +1880,28 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 //		nHeight = 1;
 /*		
 		vTris[0].x = -0.0;		vTris[0].y = -0.0;		vTris[0].z = 0;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// 좌상귀
+		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
 		
 		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// 우상귀
+		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
 		
 		vTris[2].x = nWidth-0.0;	vTris[2].y = nHeight-0.0;		vTris[2].z = 0;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -0.0;			vTris[3].y = nHeight-0.0;		vTris[3].z = 0;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 */
 		vTris[0].x = -1.0f;		vTris[0].y = +1.0f;		vTris[0].z = 0.1f;		vTris[0].w = 1.0f;
-		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// 좌상귀
+		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
 		
 		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;		
-		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// 우상귀
+		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
 		
 		vTris[2].x = +1.0f;		vTris[2].y = -1.0f;		vTris[2].z = 0.1f;		vTris[2].w =  1.0f;
-		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// 우하귀
+		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
 		
 		vTris[3].x = -1.0f;		vTris[3].y = -1.0f;		vTris[3].z = 0.1f;		vTris[3].w = 1.0f;
-		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// 좌하귀
+		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 		
 		
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
@@ -1949,7 +1949,7 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
     if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
         return;
 	
-	// 가로만
+	// Horizontal only
 	D3DXVECTOR4 vC0 = D3DXVECTOR4( 0, -0.0009765625f, 0, 0 );
 	D3DXVECTOR4 vC1 = D3DXVECTOR4( 0,			  0, 0, 0 );
 	D3DXVECTOR4 vC2 = D3DXVECTOR4( 0, +0.0009765625f, 0, 0 );
@@ -1957,7 +1957,7 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetVertexShaderConstantF( 1, (float*)&vC1, 1 );
 	pd3dDevice->SetVertexShaderConstantF( 2, (float*)&vC2, 1 );
 
-	// 세로는 따로
+	// Vertical separately
 	vC0 = D3DXVECTOR4( 0.240f, 0.240f, 0.240f, 1.0f );
 	vC1 = D3DXVECTOR4( 0.45f,   0.45f,  0.45f, 1.0f );
 	vC2 = D3DXVECTOR4( 0.240f, 0.240f, 0.240f, 1.0f );
@@ -2057,21 +2057,21 @@ void CGlareLevel::DeleteDeviceObjects( void )
 }
 
 //
-// nWidth, nHeight는 원본 스크린 사이즈.
+// nWidth, nHeight are the original screen size.
 //
 void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight )
 {
 	if( m_bActive )		return;	
 	HRESULT hr;
 
-	int noWidth = nWidth, noHeight = nHeight;	// 오리지날 크기.
+	int noWidth = nWidth, noHeight = nHeight;	// Original size.
 
-	hr = m_Src.Create( pd3dDevice, backBufferFormat, nWidth, nHeight, TRUE );		// 게임화면을 렌더링한 복사본
+	hr = m_Src.Create( pd3dDevice, backBufferFormat, nWidth, nHeight, TRUE );		// Copy of the rendered game screen
 	if( FAILED(hr) )	return;
 //	m_Black.Create( pd3dDevice, backBufferFormat, nWidth, nHeight );
 		
 //	nWidth = 256;	nHeight = noHeight * nWidth / noWidth;
-	hr = m_Surface[0].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );		// m_Src를 블러시키는 메모리. 최종결과는 [0]에 들어감.
+	hr = m_Surface[0].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );		// Memory that blurs m_Src. The final result goes into [0].
 	if( FAILED(hr) )	return;
 	hr = m_Surface[1].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );
 	if( FAILED(hr) )	return;
@@ -2083,7 +2083,7 @@ void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferForm
 	
 }
 
-// 풀스크린으로 덧씌울때 이걸 호출하고 바르면 된다.
+// Call this and apply it when overlaying at full screen.
 void CGlareLevel::SetState( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	if( m_bActive == FALSE )	return;
@@ -2091,7 +2091,7 @@ void CGlareLevel::SetState( LPDIRECT3DDEVICE9 pd3dDevice )
 	HRESULT hr;
 
 
-	// 늘여서 스크린톤으로 발라버리면 된다.
+	// Just stretch it and paint it over with a screen tone.
 	hr = pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	hr = pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 	hr = pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
@@ -2105,8 +2105,8 @@ void CGlareLevel::ResetState( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 //
-// 작은 텍스쳐에 월드를 똑같이 그린다.
-// 약간 어둡게해서 렌더링하자.
+// Draw the same world onto a small texture.
+// Render slightly darker.
 void CGlareLevel::RenderWorld( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 {
 }
@@ -2126,11 +2126,11 @@ void CGlareLevel::Blur( LPDIRECT3DDEVICE9 pd3dDevice )
 //	m_Black.EndScene();
 	
 	m_Surface[0].BeginScene();
-	m_Src.RenderTargetBlur( pd3dDevice, &m_Surface[0] );		// 게임화면을 블러해서 [0]에 넣음
+	m_Src.RenderTargetBlur( pd3dDevice, &m_Surface[0] );		// Blur the game screen and put it in [0]
 	m_Surface[0].EndScene();
 	
 	int i;
-	// 블러 강도를 높이기위해 반복함.
+	// Repeat to increase blur strength.
 
 	int nMax = g_Option.m_nBloom * 3;
 

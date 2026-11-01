@@ -68,7 +68,7 @@ void FLPartyAggroLeaderBehavior::TryDoSummon( CMover & Leader, CWorld * pWorld/*
 	//const float fBaseAngle	= 180.f / Prop.m_mapSubMonsters.size();
 	//const float fDist		= 1.0f;
 
-	// 리스트 추려서 죽거나 없는 것만 소환
+	// Filter the list and summon only the dead or missing ones
 	int i = 0;
 	for( Map::const_iterator it = pProp->m_mapSummonMonsters.begin(); it != pProp->m_mapSummonMonsters.end(); ++it, ++i )
 	{
@@ -120,7 +120,7 @@ void FLPartyAggroLeaderBehavior::Update_CleanKilledSubMonster()
 		if( IsValidObj( pMover ) && pMover->IsLive() )
 			++it;
 		else
-			it				= m_mapCalledMonster.erase( it );			//@@@@@@@@ 대입 해야하나?
+			it				= m_mapCalledMonster.erase( it );			//@@@@@@@@ Should this be assigned?
 	}
 }
 
@@ -147,11 +147,11 @@ void FLPartyAggroLeaderBehavior::KillSubMonsterAll( CMover * pAttacker )
 		if( pTarget == NULL )
 			continue;
 
-		//강제로 몬스터 죽임.
+		//Forcibly kill the monster.
 		if( pAttacker != NULL )
 		{
-			pAttacker->SubExperience( pTarget );		// pTarget를 죽이고 난후의 m_pAttacker 경험치 처리.
-			pAttacker->m_nAtkCnt	= 0;				// 타겟을 죽였으면 공격자의 어택카운트 클리어
+			pAttacker->SubExperience( pTarget );		// pTargetEXP processing for m_pAttacker after killing it.
+			pAttacker->m_nAtkCnt	= 0;				// If the target was killed, clear the attacker's attack count
 		}
 
 		switch( _GetContentState( CT_DROP_ITEM_REFORM  ) )
@@ -162,11 +162,11 @@ void FLPartyAggroLeaderBehavior::KillSubMonsterAll( CMover * pAttacker )
 			}
 			break;
 		default:
-			pTarget->DropItemByDied( pAttacker );				// 몬스터였다면 아이템 드랍.
+			pTarget->DropItemByDied( pAttacker );				// If it was a monster, drop items.
 			break;
 		}
 
-		pTarget->DoDie( pAttacker );				// pTarget 죽어라. 
+		pTarget->DoDie( pAttacker );				// pTarget die. 
 		pTarget->m_nHitPoint	= 0;
 	}	
 }
@@ -225,7 +225,7 @@ void FLPatrolBehavior::Clear()
 
 BOOL FLPatrolBehavior::PatrolUpdate( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange )
 {
-	if( Src.GetMovePattern() == 0 )			// 패턴이 없다면 ( AI로 가져와야함 )
+	if( Src.GetMovePattern() == 0 )			// If there is no pattern ( should be taken from the AI )
 	{
 		const DWORD tmTick	= ::GetTickCount();
 		if( m_tmStopMoverTimeOut < tmTick && Src.m_pActMover->IsMove() == FALSE )//== FALSE )
@@ -234,9 +234,9 @@ BOOL FLPatrolBehavior::PatrolUpdate( CMover & Src, const D3DXVECTOR3 & vPosBegin
 			return TRUE;
 		}	
 	}
-	else if( Src.GetMoveEvent() == 99 )		//@@@@@@  8자비행 ( 하드코딩 되어 있음 )
+	else if( Src.GetMoveEvent() == 99 )		//@@@@@@  Figure-8 flight ( hard-coded )
 	{
-		Src.SetMovePattern( 0 );				//일반 패턴 전환
+		Src.SetMovePattern( 0 );				//Switch to normal pattern
 		return TRUE;
 	}
 	return FALSE;
@@ -245,13 +245,13 @@ BOOL FLPatrolBehavior::PatrolUpdate( CMover & Src, const D3DXVECTOR3 & vPosBegin
 void FLPatrolBehavior::SetRandomPatrolPos( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange )
 {
 	D3DXVECTOR3 vDest		= Src.GetPos();
-	vDest.x					+= ( int )( xRand() % 21 ) - 10;		//@@@@ 기존 소스가 하드 코딩 되어있음 ㅋ
+	vDest.x					+= ( int )( xRand() % 21 ) - 10;		//@@@@ The existing source is hard-coded lol
 	vDest.z					+= ( int )( xRand() % 21 ) - 10;
 
 	const float fRange		= Src.IsFlyingNPC() ? fPatrolRange * 3.0f : fPatrolRange;
 	D3DXVECTOR3 vDist		= vDest - vPosBegin;
 	vDist.y = 0.0f;
-	if( IsInRange( vDist, fRange ) == TRUE )					// 15미터 반경을 벗어나지 못함 
+	if( IsInRange( vDist, fRange ) == TRUE )					// Cannot leave a 15 meter radius 
 	{
 		SetMoveToDest( Src, vDest );
 		return;
@@ -290,8 +290,8 @@ void FLRunawayNSelfHealBehavior::Clear() /*AIMSG_INIT */
 
 void FLRunawayNSelfHealBehavior::StartInit( CMover & Src, CMover & Target )
 {
-	// 현재의 반대 방향으로 도주 시작 
-	// 5도 폭을 가지고 각도 변경. 폭이 크면 클수록 지그재그 형태로 움직인다.
+	// Start fleeing in the opposite direction of the current one 
+	// Change the angle with a 5-degree width. The larger the width, the more it moves in a zigzag.
 	Src.AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
 
 	const DWORD dwAttackRange	= Target.GetActiveHandItemProp()->dwAttackRange;
@@ -299,7 +299,7 @@ void FLRunawayNSelfHealBehavior::StartInit( CMover & Src, CMover & Target )
 	const FLOAT fAngle			= Src.GetAngle();
 	const D3DXVECTOR3 vDst		= Src.GetPos() + VelocityToVec( fAngle, fRange );
 	SetMoveToDest( Src, vDst );
-	m_bFirstRunaway				= TRUE; // 처음 도주인가?
+	m_bFirstRunaway				= TRUE; // Is this the first flee?
 }
 
 void FLRunawayNSelfHealBehavior::RunawayUpdate( CMover & Src, CMover & Target ) /*, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange ) //MoveProcessRunaway */
@@ -313,15 +313,15 @@ void FLRunawayNSelfHealBehavior::RunawayUpdate( CMover & Src, CMover & Target ) 
 
 	if( IsInRange( Target.GetPos() - Src.GetPos(), fRange ) == TRUE )
 	{
-		// 5도 폭을 가지고 각도 변경. 폭이 크면 클수록 지그재그 형태로 움직인다.
+		// Change the angle with a 5-degree width. The larger the width, the more it moves in a zigzag.
 		Src.AddAngle( (float)( 20 - xRandom( 40 ) ) );
-		// 각도를 꺼낸 후에 연장선에 있는 좌표를 구한다.
+		// After getting the angle, find the coordinates on its extension line.
 		const FLOAT fAngle	= Src.GetAngle();
 		const D3DXVECTOR3 vDst	= Src.GetPos() + VelocityToVec( fAngle, fRange );
 		SetMoveToDest( Src, vDst );
 	}
 
-	// 여기서 휴식 일정시간마다 HP를 채워준다.
+	// Here, rest and restore HP at regular intervals.
 	if( ::GetTickCount() > Src.m_dwTickRecovery )	// .
 	{
 		Src.m_dwTickRecovery= ::GetTickCount() + NEXT_TICK_RECOVERY;
@@ -372,7 +372,7 @@ DWORD FLAttackBehavior::GetAttackPointTime() const
 
 void FLAttackBehavior::SetRageTimeOutTime( const DWORD tmRangTimeOutInterval ) 
 {
-	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRangTimeOutInterval, tmRangTimeOutInterval );		// 공격후 추격 
+	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRangTimeOutInterval, tmRangTimeOutInterval );		// Chase after attack 
 	//m_tmRageTimeOut			= tmRageTimeOut;
 }
 
@@ -387,27 +387,27 @@ BOOL FLAttackBehavior::AutoChoiceRangeAttack( CMover & Src, CMover & Target )
 
 
 	int	nTargetJob		= 0;
-	if( Target.IsPlayer() == TRUE )		nTargetJob = Target.GetJob();				// 타겟의 직업.
-	const BOOL bRange	= ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// AI에 거리가 있으면 원거리 AI있음.
+	if( Target.IsPlayer() == TRUE )		nTargetJob = Target.GetJob();				// Target's job.
+	const BOOL bRange	= ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// If the AI has a distance, it has a ranged AI.
 	const int nRange	= pProp->m_bRangeAttack[ nTargetJob ] & 0x7F;
 
-	const BOOL bMelee	= ( BOOL )pProp->m_bMeleeAttack;							// AI에 근거리공격도 있는지.
-	if( bRange && bMelee )															// 원거리/근거리 둘다 가지고 있음
+	const BOOL bMelee	= ( BOOL )pProp->m_bMeleeAttack;							// Whether the AI also has a melee attack.
+	if( bRange && bMelee )															// Has both ranged and melee
 	{
-		const D3DXVECTOR3 vDist	= Target.GetPos() - Src.GetPos();					// 타겟과의 거리.
+		const D3DXVECTOR3 vDist	= Target.GetPos() - Src.GetPos();					// Distance to the target.
 		const float fDistSq		= D3DXVec3LengthSq( &vDist );
 
-		const int nHalfRange	= nRange / 2;										// 사거리의 반.
-		if( fDistSq < ( nHalfRange * nHalfRange ) )									// 너무 가까이 붙어있어 거리유지가 히들면.
+		const int nHalfRange	= nRange / 2;										// Half of the range.
+		if( fDistSq < ( nHalfRange * nHalfRange ) )									// If it is too close to keep distance.
 		{
-			return FALSE;								// 근접공격으로 하자.
+			return FALSE;								// Use a melee attack.
 		}
 		else
 		{
-			return TRUE;								// 거리에 여유가 있으므로 원거리 공격.
+			return TRUE;								// There is distance to spare, so ranged attack.
 		}
 	} 
-	else if( bRange == TRUE && bMelee == FALSE )		// 원거리만 가지고 있음
+	else if( bRange == TRUE && bMelee == FALSE )		// Has ranged only
 	{
 		return TRUE;
 	}
@@ -416,7 +416,7 @@ BOOL FLAttackBehavior::AutoChoiceRangeAttack( CMover & Src, CMover & Target )
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ATTACK TYPE : None RangeAttack & None MeeleeAttack : MonsterID(%d) ]" ), Src.GetIndex() );
 	}
 
-	// 근거리만 가지고 있음
+	// Has melee only
 	return FALSE;
 }
 
@@ -430,47 +430,47 @@ void FLAttackBehavior::SetMoveForRangeAttacking( CMover & Src, CMover & Target )
 	}
 
 	MoverProp * pProp	= Src.GetProp();
-	const FLOAT	fRange  = ( FLOAT )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F );		// 사거리
-	const BOOL bKeepRange = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x80) ? TRUE : FALSE;	// 상위 1비트가 온? //거리유지 flag
+	const FLOAT	fRange  = ( FLOAT )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F );		// Range
+	const BOOL bKeepRange = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x80) ? TRUE : FALSE;	// Is the top 1 bit on? //keep-distance flag
 
 	const D3DXVECTOR3 vTargetTo = Target.GetPos() - Src.GetPos();
-	const FLOAT fDist	= ::D3DXVec3Length( &vTargetTo );		// 적과의 거리.
+	const FLOAT fDist	= ::D3DXVec3Length( &vTargetTo );		// Distance to the enemy.
 	if( bKeepRange )
 	{
-		if( ::fabs( fDist - fRange ) < 1.0f )	// 적과의 거리와 사거리의 차이가 1미터 이내면 더이상 움직일 필요 없음.
+		if( ::fabs( fDist - fRange ) < 1.0f )	// If the difference between the enemy distance and range is within 1 meter, no need to move any more.
 		{
-			if( Src.IsEmptyDest() == FALSE )	// 이동중임.
+			if( Src.IsEmptyDest() == FALSE )	// Moving.
 			{
-				SetMoveToDest( Src, Src.GetPos() );	// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+				SetMoveToDest( Src, Src.GetPos() );	// Move to current position - on the server same as stop. On the client, move to the server's position.
 			}
 		} 
 		else
 		{
-			// fRange의 거리를 유지하도록 ...
+			// fRangekeep the distance of ...
 			if( fDist < fRange )	
 			{
-				const FLOAT fAngle	= GetDegreeX( Src.GetPos(), Target.GetPos() );	// dest, src의 파라메터 위치를 바꾸면 반대방향이 나온다.
+				const FLOAT fAngle	= GetDegreeX( Src.GetPos(), Target.GetPos() );	// Swapping the dest and src parameters gives the opposite direction.
 				D3DXVECTOR3 vDst	= Src.GetPos() + VelocityToVec( fAngle, 10 );
-				SetMoveToDest( Src, vDst );  // 반대방향으로 달려서 거리를 벌림.
+				SetMoveToDest( Src, vDst );  // Run in the opposite direction to widen the distance.
 			} 
 			else
 			{
-				SetMoveToDest( Src, Target.GetId() );	// 목표와의 거리가 사거리보다 더 머니까 근접함.
+				SetMoveToDest( Src, Target.GetId() );	// The distance to the target is longer than the range, so approach.
 			}
 		}
 	} 
 	else	// not keepRange
 	{
-		if( fDist < fRange )		// 사거리안에 있으면 제자리에 있음.
+		if( fDist < fRange )		// If within range, stay in place.
 		{
-			if( Src.IsEmptyDest() == FALSE )	// 이동중임.
+			if( Src.IsEmptyDest() == FALSE )	// Moving.
 			{
-				SetMoveToDest( Src, Src.GetPos() );		// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+				SetMoveToDest( Src, Src.GetPos() );		// Move to current position - on the server same as stop. On the client, move to the server's position.
 			}
 		} 
 		else
 		{
-			SetMoveToDest( Src, Target.GetId() );	// 사거리 밖이면 목표쪽으로 접근.
+			SetMoveToDest( Src, Target.GetId() );	// If out of range, approach the target.
 		}
 	}
 }
@@ -492,39 +492,39 @@ BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRan
 		nTargetJob = 0;
 	}
 
-	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// 장거리 공격 AI가 있냐.
+	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// Is there a long-range attack AI.
 
 	//FLAggro::SumFirstTargetAggro( Src, Target.GetId() );
 
 	const DWORD dwAtkMethod		= ( bRangeAttack ) ? GetAtkMethod_Far( Src ) : GetAtkMethod_Near( Src );
 	const DWORD dwAtkRange		= GetAtkRange( Src, dwAtkMethod );
-	// 장거리 공격 선택이라면?
+	// If long-range attack is selected?
 	if( dwAtkRange == AR_RANGE || dwAtkRange == AR_WAND )
 	{
-		// 유효 거리 판단
-		const FLOAT fRange		= ( float )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) + 1.0f;		// 사거리 +1미터 정도는 걍 쏜다.
+		// Judge effective distance
+		const FLOAT fRange		= ( float )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) + 1.0f;		// Just fire up to about range +1 meter.
 
 		const D3DXVECTOR3 vTargetTo = Src.GetPos() - Target.GetPos();	
-		if( IsInRange( vTargetTo, fRange ) == TRUE )		// AI에서 지정한 공격거리까지 다가갔는가?
+		if( IsInRange( vTargetTo, fRange ) == TRUE )		// Has it approached to the attack distance specified by the AI?
 		{
-			DoAttack( Src, Target, dwAtkMethod, tmRageTimeoutInterval );	//@@@@@@@@@@@@@@@@@@@@@@@@ 공격		
-			m_tmAttackPoint		= ::GetTickCount() + SEC( 3 );		// 장거리 상태이다. 3초 공격 딜레이 설정.
+			DoAttack( Src, Target, dwAtkMethod, tmRageTimeoutInterval );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack		
+			m_tmAttackPoint		= ::GetTickCount() + SEC( 3 );		// Long-range state. Set a 3 second attack delay.
 		}
 	} 
 	else
 	{
 		const FLOAT fRange	= Src.GetAttackRange( dwAtkRange );
-		if( Src.IsRangeObj( &Target, fRange ) )			// 3D 거리 체크?
+		if( Src.IsRangeObj( &Target, fRange ) )			// 3D distance check?
 		{
-			DoAttack( Src, Target, dwAtkMethod, tmRageTimeoutInterval );	//@@@@@@@@@@@@@@@@@@@@@@@@ 공격	
-			//			m_bGoTarget = TRUE;  // <- 이건 뭐하는거? 
-			// 공격을 했으면 어택 딜레이 리셋.
+			DoAttack( Src, Target, dwAtkMethod, tmRageTimeoutInterval );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack	
+			//			m_bGoTarget = TRUE;  // <- what is this for? 
+			// If it attacked, reset the attack delay.
 			const int nDelay	= (int)pProp->dwReAttackDelay - SEC( 1 ) + xRandom( SEC( 2 ) );
 			m_tmAttackPoint		= ::GetTickCount() + nDelay;
 			FLTRACE_LOG( PROGRAM_NAME, _T( "AtkDelay:%d" ), (int)nDelay );
 		}
 	}
-	// 근접공격은 ARRIVAL에서 처리한다. 여기서 처리해도 좋지 않을까?
+	// Melee attack is handled in ARRIVAL. Wouldn't it be fine to handle it here?
 
 	return TRUE;
 }
@@ -546,19 +546,19 @@ BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAt
 
 	if( pItemProp->dwAttackRange == AR_RANGE || pItemProp->dwAttackRange == AR_WAND )
 	{
-		// 장거리 공격은, 선택된 공격 방식(dwAtkMethod)의 해당 공격 아이템 속성에서 속성을 얻어 장거리 공격이라고 판단함.
-		// 서버에서 idSfx를 만들어서 자기자신에게 등록시켜둠. 나중에 클라에서 맞아서 서버로 정보가 넘어오면 그것과 비교해서 데미지를 넘겨줌.
-		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// 이부분은 DoAttackRange안으로 들어가야 할거 같다.
+		// A long-range attack is determined by getting the attribute from the attack item attribute of the selected attack method (dwAtkMethod).
+		// The server creates idSfx and registers it to itself. Later, when the client reports a hit to the server, compare against it and apply damage.
+		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// This part seems like it should go inside DoAttackRange.
 		if( dwAtkItemID == NULL_ID )
 			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 dwAtk2가 지정되지 않았다" ), Src.GetName() );
 
 		if( Src.DoAttackRange( &Target, dwAtkItemID, idSfxHit ) != 1 )
-			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// sfxHitArray.Add넣었던것을 다시뺌. 
+			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// Remove what was added to sfxHitArray.Add. 
 	}
 	else
 	{
-		// 필살 공격은, 프로퍼티에서 정보를 얻어올 수 없으므로 공격 방식(dwAtkMethod)으로 결정.
-		// 필살 공격 루틴은 내부에서 단거리 공격을 할 수도 있다.
+		// A special (finishing) attack cannot get its info from properties, so it is decided by the attack method (dwAtkMethod).
+		// The special attack routine may also perform a short-range attack internally.
 		if( dwAtkItemID == NULL_ID )
 			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 공격%d가 지정되지 않았다" ), Src.GetName(), dwAttackMethod );
 		if( dwAttackMethod == 3 )
@@ -572,8 +572,8 @@ BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAt
 		}
 	}
 
-	//m_tmRageTimeOut			= ::GetTickCount() + tmRageTimeoutInterval;		// 공격 후 s_tmAttack초간 추적해옴.
-	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRageTimeoutInterval, tmRageTimeoutInterval );		// 공격후 추격 
+	//m_tmRageTimeOut			= ::GetTickCount() + tmRageTimeoutInterval;		// Chase for s_tmAttack seconds after attacking.
+	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRageTimeoutInterval, tmRageTimeoutInterval );		// Chase after attack 
 	return TRUE;
 }
 
@@ -626,7 +626,7 @@ DWORD FLAttackBehavior::GetAtkMethod_Far( CMover & Src )
 //	MoverProp* pMoverProp = Src.GetProp();
 	const DWORD dwRandom = xRandom( 100 );
 
-	// 필살 판정 성공!
+	// Special attack check succeeded!
 	const int nDeathblow = (int)( Src.GetHitPointPercent() / 4.5f );
 	if( nDeathblow )
 	{
@@ -704,14 +704,14 @@ void FLSummonMonsterBehavior::TrySummonUpdate( CMover & Src )
 		}
 		else
 		{
-			it				= m_vecCalledObjID.erase( it );			//@@@@@@@@ 대입 해야하나?
+			it				= m_vecCalledObjID.erase( it );			//@@@@@@@@ Should this be assigned?
 		}
 	}
 
 	if( pProp->m_nSummNum <= ( int )m_vecCalledObjID.size() )
 		return;
 
-	if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// 소환 시도.
+	if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// Try to summon.
 	{
 		CObj * pObj			= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
 		if( NULL == pObj )	
@@ -721,7 +721,7 @@ void FLSummonMonsterBehavior::TrySummonUpdate( CMover & Src )
 		}
 
 		D3DXVECTOR3 vLocal;
-		vLocal.x			= 1.5f - xRandomF( 3.0f );		// 보스 주위에 랜덤으로 생성.
+		vLocal.x			= 1.5f - xRandomF( 3.0f );		// Create randomly around the boss.
 		vLocal.y			= 0;
 		vLocal.z			= 1.5f - xRandomF( 3.0f );
 
@@ -731,7 +731,7 @@ void FLSummonMonsterBehavior::TrySummonUpdate( CMover & Src )
 		pObj->SetPos( vPos );
 		pObj->InitMotion( MTI_STAND );
 		pObj->UpdateLocalMatrix();
-		( ( CMover * )pObj )->m_bActiveAttack = TRUE;	// 부하는 선공 형으로 소환하자.
+		( ( CMover * )pObj )->m_bActiveAttack = TRUE;	// Summon subordinates as aggressive type.
 		( ( CMover * )pObj )->AddItToGlobalId();
 		if( Src.GetWorld()->ADDOBJ( pObj, FALSE, Src.GetLayer() ) == TRUE )
 		{
@@ -783,16 +783,16 @@ void FLCallHelperBehavior::TryCallHelper( CMover & Src, CMover & Target )
 	if( m_bStopCallHelper == TRUE )
 		return;
 
-	// 범위 계산		
+	// Range calculation		
 	int nRange				= 20;
 	switch( pProp->m_nHelpRangeMul )
 	{
 	case 0:		nRange		= pProp->m_nAttackFirstRange / 2;	break;
-	default:	nRange		= pProp->m_nAttackFirstRange * pProp->m_nHelpRangeMul;	break;	// 시야범위의 배수.
+	default:	nRange		= pProp->m_nAttackFirstRange * pProp->m_nHelpRangeMul;	break;	// Multiple of the view range.
 	}
 
 
-	// 도와달라고 할 몬스터 수집.
+	// Collect monsters to call for help.
 	CObj* pObj;
 
 	const size_t MAX_ARRAY			= 40;
@@ -804,13 +804,13 @@ void FLCallHelperBehavior::TryCallHelper( CMover & Src, CMover & Target )
 	{
 		if( pObj != static_cast< CObj * >( &Src ) && pObj->GetType() == OT_MOVER )
 		{
-			// FOR_LINKMAP 자체가 느리기 때문에 이 루프를 안쪽에 넣었다.
+			// FOR_LINKMAP itself is slow, so this loop was put inside.
 			for( int i = 0; i < pProp->m_nCallHelperMax; i++ )
 			{
 				//int nCallHelperIdx = Src.GetProp()->m_nCallHelperIdx[ i ];
 				const int nCallHelperNum = Src.GetProp()->m_nCallHelperNum[ i ];
-				// 아무나 부르는것이거나 || 같은 종족만 부르는 옵션일때 같은 인덱스인가?
-				// 그리고.............
+				// Calling anyone, or || when the option is to call only the same race, is it the same index?
+				// And.............
 				if( ( pProp->m_bHelpWho == 1 || (pProp->m_bHelpWho == 2 && pObj->GetIndex() == Src.GetIndex() ) ) 
 					&& ( anCountMonster[ i ] < nCallHelperNum || nCallHelperNum == 0 )	)	
 				{
@@ -828,20 +828,20 @@ void FLCallHelperBehavior::TryCallHelper( CMover & Src, CMover & Target )
 	END_LINKMAP
 
 NEXT:
-	// 파티원 정보 수집.
+	// Collect party member info.
 	int nCountPlayer				= 0;
 	CMover* apPlayer[ MAX_ARRAY ]	= { 0 };
 	BOOL bParty						= FALSE;
 
 	CParty * pParty					= NULL;
-	// 몬스터 파티 공격 ? 가능 여부 
+	// Monster party attack? Whether possible 
 	for( int i = 0; i < pProp->m_nCallHelperMax; i++ )
 		bParty |= pProp->m_bCallHelperParty[ i ] ? TRUE : FALSE;
 
 	if( bParty && IsValidObj( &Target ) )
 	{
 		pParty = g_PartyMng.GetParty( Target.m_idparty );
-		// 파티가 확실하다면 파티원을 apPlayer에 수집한다.
+		// If it is definitely a party, collect the party members into apPlayer.
 		if( pParty )
 		{
 			FOR_LINKMAP( Src.GetWorld(), vCenterPos, pObj, 20 / MPU, CObj::linkPlayer, Src.GetLayer() )
@@ -866,17 +866,17 @@ NEXT2:
 			{
 				for( int j = 0; j < anCountMonster[ i ]; j++ )
 				{
-					// 각각의 몬스터에게 타겟을 랜덤으로 배정한다. 
+					// Randomly assign a target to each monster. 
 					CMover* pNewTarget = (CMover*)apPlayer[ rand() % nCountPlayer ];
 					if( pNewTarget )
-						apMonster[ j ][ i ]->PostAIMsg( AIMSG_REQUEST_HELP, pNewTarget->GetId(), 0 );		//RAGE 상태로 만듬
+						apMonster[ j ][ i ]->PostAIMsg( AIMSG_REQUEST_HELP, pNewTarget->GetId(), 0 );		//Put into RAGE state
 				}
 			}
 		}
 		else
 		{ 
 			for( int j = 0; j < anCountMonster[ i ]; j++ )
-				apMonster[ j ][ i ]->PostAIMsg( AIMSG_REQUEST_HELP, Target.GetId(), 0 );					//RAGE 상태로 만듬
+				apMonster[ j ][ i ]->PostAIMsg( AIMSG_REQUEST_HELP, Target.GetId(), 0 );					//Put into RAGE state
 		}
 	}
 
@@ -884,7 +884,7 @@ NEXT2:
 	g_xWSUserManager->AddDlgEmoticon( &Src, DLGEMOT_HELPER );
 
 	m_tmHelpPoint		= ::GetTickCount() + pProp->m_tmUnitHelp;
-	if( pProp->m_tmUnitHelp == 0 )		// 0이면 한번만 부르고 안부름.
+	if( pProp->m_tmUnitHelp == 0 )		// If 0, call only once and never again.
 		m_bStopCallHelper = TRUE;
 }
 
@@ -894,7 +894,7 @@ NEXT2:
 void FLSetRandomPos( CMover & Src )
 {
 	D3DXVECTOR3 vDest		= Src.GetPos();
-	vDest.x					+= ( int )( xRand() % 21 ) - 10;		//@@@@ 기존 소스가 하드 코딩 되어있음 ㅋ
+	vDest.x					+= ( int )( xRand() % 21 ) - 10;		//@@@@ The existing source is hard-coded lol
 	vDest.z					+= ( int )( xRand() % 21 ) - 10;
 
 	SetMoveToDest( Src, vDest );
@@ -913,9 +913,9 @@ IsInRange( const D3DXVECTOR3 & vDist, const float fRange )
 }
 
 void				
-SetMoveToDest( CMover & Src, const D3DXVECTOR3 & vDest )		//TRUE : 도착
+SetMoveToDest( CMover & Src, const D3DXVECTOR3 & vDest )		//TRUE : arrived
 {
-	//CMover::ProcessMover()에서 처리됨 
+	//CMover::ProcessMover()handled in 
 	Src.SetDestPos( vDest );
 	g_xWSUserManager->AddSetDestPos( &Src, vDest, 1 );
 }
@@ -952,7 +952,7 @@ void
 SetMaxHP( CMover & Src )
 {
 	Src.SetPointParam( DST_HP, Src.GetMaxHitPoint() );
-	//Src.RemoveAllEnemies(); //자기 때린 리스트
+	//Src.RemoveAllEnemies(); //list of those who hit it
 }
 
 
@@ -980,10 +980,10 @@ SetMaxHP( CMover & Src )
 //		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE ||
 //			pAggroTarget->GetWorld()->GetID() != pAggroOwner->GetWorld()->GetID() ||
 //			pAggroTarget->IsDie() == TRUE ||
-//			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// 변신 중이라면 
-//			pAggroTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == TRUE ||		// 은신 중이라면
-//			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// 안전 영역이라면
-//			pAggroTarget->IsFly() != pAggroOwner->IsFlyingNPC()												// 한쪽이 날고 있다면.
+//			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// if disguised 
+//			pAggroTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == TRUE ||		// if in stealth
+//			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// if in a safe zone
+//			pAggroTarget->IsFly() != pAggroOwner->IsFlyingNPC()												// if one side is flying.
 //			)		
 //		{
 //			AggroMng.RemoveMover( /**pAggroOwner,*/ aggroOBJID );
@@ -1009,14 +1009,14 @@ BOOL	FLScanTarget::IsValidTarget( CMover & AIMover, CMover & Target, const FLAIO
 	if( Target.IsDie() == TRUE )
 		return FALSE;
 
-	// 무적
+	// Invincible
 	//if( kOptionalFlags.bIgnoreMatchless == FALSE )
 	//{
 	//	if( Target.m_dwMode & ( MATCHLESS_MODE | MATCHLESS2_MODE ) )
 	//		return FALSE;
 	//}
 
-	// 은신
+	// Stealth
 	if( kOptionalFlags.bIgnoreTransparent == FALSE )
 	{
 		if( Target.HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == TRUE )
@@ -1029,10 +1029,10 @@ BOOL	FLScanTarget::IsValidTarget( CMover & AIMover, CMover & Target, const FLAIO
 	if( Target.IsFly() == TRUE )
 		return FALSE;
 
-	if( Target.HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE )										// 변신 중이라면
+	if( Target.HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE )										// if disguised
 		return FALSE;
 
-	if(	Target.IsRegionAttr( RA_SAFETY ) == TRUE )											// 안전 영역이라면
+	if(	Target.IsRegionAttr( RA_SAFETY ) == TRUE )											// if in a safe zone
 		return FALSE;
 
 	return TRUE;
@@ -1069,11 +1069,11 @@ CMover * FLScanTarget::Stalking( CMover & AIMover, const OBJID objid, const FLAI
 //		{
 //			if( IsValidObj( (CObj*)pTarget ) == TRUE &&
 //				pTarget->IsDie() == FALSE &&
-//				pTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == FALSE &&										// 변신 중이라면 
-//				pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == FALSE &&		// 은신 중이라면
-//				pTarget->IsRegionAttr( RA_SAFETY ) == FALSE &&// 안전 영역이라면
+//				pTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == FALSE &&										// if disguised 
+//				pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == FALSE &&		// if in stealth
+//				pTarget->IsRegionAttr( RA_SAFETY ) == FALSE &&// if in a safe zone
 //				pTarget->IsFly() == Behavior.IsFlyingNPC() &&
-//				pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )	//투명화 상태?
+//				pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )	//Transparent state?
 //			{
 //				return pTarget;
 //			}
@@ -1140,7 +1140,7 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 
 //CMover * TryScanValidTargetByAggro( CMover & AggroOwner )
 //{
-//	//어그로 객체를 찾고 
+//	//Find the aggro object and 
 //	if( AggroOwner.m_pAIInterface == NULL || AggroOwner.m_pAIInterface->GetAggroMng() == NULL )
 //		return NULL;
 //
@@ -1154,10 +1154,10 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 //		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE ||
 //			pAggroTarget->GetWorld()->GetID() != AggroOwner.GetWorld()->GetID() ||
 //			pAggroTarget->IsDie() == TRUE ||
-//			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// 변신 중이라면 
-//			pAggroTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == TRUE ||		// 은신 중이라면
-//			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// 안전 영역이라면
-//			pAggroTarget->IsFly() != AggroOwner.IsFlyingNPC()													// 한쪽이 날고 있다면.
+//			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// if disguised 
+//			pAggroTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == TRUE ||		// if in stealth
+//			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// if in a safe zone
+//			pAggroTarget->IsFly() != AggroOwner.IsFlyingNPC()													// if one side is flying.
 //			)		
 //		{
 //			AggroMng.RemoveMover( /*AggroOwner,*/ aggroOBJID );
@@ -1202,36 +1202,36 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 //	
 //
 //	int	nTargetJob		= 0;
-//	if( Target.IsPlayer() == TRUE )		nTargetJob = Target.GetJob();				// 타겟의 직업.
-//	const BOOL bRange	= ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// AI에 거리가 있으면 원거리 AI있음.
+//	if( Target.IsPlayer() == TRUE )		nTargetJob = Target.GetJob();				// Target's job.
+//	const BOOL bRange	= ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// If the AI has a distance, it has a ranged AI.
 //	const int nRange	= pProp->m_bRangeAttack[ nTargetJob ] & 0x7F;
 //
-//	const BOOL bMelee	= ( BOOL )pProp->m_bMeleeAttack;							// AI에 근거리공격도 있는지.
-//	if( bRange && bMelee )															// 원거리/근거리 둘다 가지고 있음
+//	const BOOL bMelee	= ( BOOL )pProp->m_bMeleeAttack;							// Whether the AI also has a melee attack.
+//	if( bRange && bMelee )															// Has both ranged and melee
 //	{
-//		const D3DXVECTOR3 vDist	= Target.GetPos() - Src.GetPos();					// 타겟과의 거리.
+//		const D3DXVECTOR3 vDist	= Target.GetPos() - Src.GetPos();					// Distance to the target.
 //		const float fDistSq		= D3DXVec3LengthSq( &vDist );
 //
-//		const int nHalfRange	= nRange / 2;										// 사거리의 반.
-//		if( fDistSq < ( nHalfRange * nHalfRange ) )									// 너무 가까이 붙어있어 거리유지가 히들면.
+//		const int nHalfRange	= nRange / 2;										// Half of the range.
+//		if( fDistSq < ( nHalfRange * nHalfRange ) )									// If it is too close to keep distance.
 //		{
-//			return FALSE;								// 근접공격으로 하자.
+//			return FALSE;								// Use a melee attack.
 //		}
 //		else
 //		{
-//			return TRUE;								// 거리에 여유가 있으므로 원거리 공격.
+//			return TRUE;								// There is distance to spare, so ranged attack.
 //		}
 //	} 
-//	else if( bRange == TRUE && bMelee == FALSE )		// 원거리만 가지고 있음
+//	else if( bRange == TRUE && bMelee == FALSE )		// Has ranged only
 //	{
 //		return TRUE;
 //	}
-//	else if( bRange == FALSE && bMelee == FALSE )		// 원거리만 가지고 있음
+//	else if( bRange == FALSE && bMelee == FALSE )		// Has ranged only
 //	{
 //		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ATTACK TYPE : None RangeAttack & None MeeleeAttack : MonsterID(%d) ]" ), Src.GetIndex() );
 //	}
 //
-//	// 근거리만 가지고 있음
+//	// Has melee only
 //	return FALSE;
 //}
 
@@ -1240,44 +1240,44 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 //	int nTargetJob		= std::max( Target.GetJob(), 0 );
 //	if( nTargetJob >= MAX_JOB )
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+//		FLERROR_LOG( PROGRAM_NAME, _T( "range violation %d" ), nTargetJob );
 //		nTargetJob = 0;
 //	}
 //
 //	MoverProp * pProp	= Src.GetProp();
-//	const FLOAT	fRange  = ( FLOAT )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F );		// 사거리
-//	const BOOL bKeepRange = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x80) ? TRUE : FALSE;	// 상위 1비트가 온? //거리유지 flag
+//	const FLOAT	fRange  = ( FLOAT )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F );		// Range
+//	const BOOL bKeepRange = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x80) ? TRUE : FALSE;	// Is the top 1 bit on? //keep-distance flag
 //
 //	const D3DXVECTOR3 vTargetTo = Target.GetPos() - Src.GetPos();
-//	const FLOAT fDist	= ::D3DXVec3Length( &vTargetTo );		// 적과의 거리.
+//	const FLOAT fDist	= ::D3DXVec3Length( &vTargetTo );		// Distance to the enemy.
 //	if( bKeepRange )
 //	{
-//		if( ::fabs( fDist - fRange ) < 1.0f )	// 적과의 거리와 사거리의 차이가 1미터 이내면 더이상 움직일 필요 없음.
+//		if( ::fabs( fDist - fRange ) < 1.0f )	// If the difference between the enemy distance and range is within 1 meter, no need to move any more.
 //		{
-//			if( Src.IsEmptyDest() == FALSE )	// 이동중임.
-//				SetMoveToDest( Src, Src.GetPos() );	// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+//			if( Src.IsEmptyDest() == FALSE )	// Moving.
+//				SetMoveToDest( Src, Src.GetPos() );	// Move to current position - on the server same as stop. On the client, move to the server's position.
 //		} 
 //		else
 //		{
-//			// fRange의 거리를 유지하도록 ...
+//			// fRangekeep the distance of ...
 //			if( fDist < fRange )	
 //			{
-//				const FLOAT fAngle	= GetDegreeX( Src.GetPos(), Target.GetPos() );	// dest, src의 파라메터 위치를 바꾸면 반대방향이 나온다.
+//				const FLOAT fAngle	= GetDegreeX( Src.GetPos(), Target.GetPos() );	// Swapping the dest and src parameters gives the opposite direction.
 //				D3DXVECTOR3 vDst	= Src.GetPos() + VelocityToVec( fAngle, 10 );
-//				SetMoveToDest( Src, vDst );  // 반대방향으로 달려서 거리를 벌림.
+//				SetMoveToDest( Src, vDst );  // Run in the opposite direction to widen the distance.
 //			} 
 //			else
-//				SetMoveToDest( Src, Target.GetId() );	// 목표와의 거리가 사거리보다 더 머니까 근접함.
+//				SetMoveToDest( Src, Target.GetId() );	// The distance to the target is longer than the range, so approach.
 //		}
 //	} 
 //	else	// not keepRange
 //	{
-//		if( fDist < fRange )		// 사거리안에 있으면 제자리에 있음.
+//		if( fDist < fRange )		// If within range, stay in place.
 //		{
-//			if( Src.IsEmptyDest() == FALSE )	// 이동중임.
-//				SetMoveToDest( Src, Src.GetPos() );		// 현재위치로 이동 - 서버에선 스탑과 같은 명령. 클라에선 서버의 위치로 이동.
+//			if( Src.IsEmptyDest() == FALSE )	// Moving.
+//				SetMoveToDest( Src, Src.GetPos() );		// Move to current position - on the server same as stop. On the client, move to the server's position.
 //		} else
-//			SetMoveToDest( Src, Target.GetId() );	// 사거리 밖이면 목표쪽으로 접근.
+//			SetMoveToDest( Src, Target.GetId() );	// If out of range, approach the target.
 //	}
 //}
 
@@ -1294,9 +1294,9 @@ BOOL					RecvConditionUpdate( CMover & Src )
 		return FALSE;
 
 
-	if( Src.GetHitPointPercent( 100 ) <= pProp->m_nRecvCondMe )	// HP가 m_nRecvCondMe% 이하로 떨어졌는가?
+	if( Src.GetHitPointPercent( 100 ) <= pProp->m_nRecvCondMe )	// Has HP dropped to m_nRecvCondMe% or below?
 	{
-		// m_nHow% 만큼의 HP를 회복
+		// Recover HP by m_nHow%
 		const int nHP		= ( int )( Src.GetMaxHitPoint() * ( pProp->m_nRecvCondHow / 100.0f ) );	
 		Src.IncHitPoint( nHP );
 
@@ -1304,7 +1304,7 @@ BOOL					RecvConditionUpdate( CMover & Src )
 
 		if( pProp->m_nRecvCondMP > 0 )
 		{
-			const int nMP	= ( pProp->m_nRecvCondMP > 0 ) ? pProp->m_nRecvCondMP * -1 : Src.GetMaxManaPoint();	// 0으로 지정되어 있으면 몽땅 소모.		
+			const int nMP	= ( pProp->m_nRecvCondMP > 0 ) ? pProp->m_nRecvCondMP * -1 : Src.GetMaxManaPoint();	// If set to 0, consume everything.		
 			Src.IncManaPoint( nMP );
 		}
 		return TRUE;
@@ -1328,43 +1328,43 @@ BOOL					RecvConditionUpdate( CMover & Src )
 //
 //	if( nTargetJob >= MAX_JOB )
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+//		FLERROR_LOG( PROGRAM_NAME, _T( "range violation %d" ), nTargetJob );
 //		nTargetJob = 0;
 //	}
 //
-//	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// 장거리 공격 AI가 있냐.
+//	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// Is there a long-range attack AI.
 //
 //	FLAggro::SumFirstTargetAggro( Src, Target.GetId() );
 //
 //	const DWORD dwAtkMethod		= ( bRangeAttack ) ? GetAtkMethod_Far( Src ) : GetAtkMethod_Near( Src );
 //	const DWORD dwAtkRange		= GetAtkRange( Src, dwAtkMethod );
-//	// 장거리 공격 선택이라면?
+//	// If long-range attack is selected?
 //	if( dwAtkRange == AR_RANGE || dwAtkRange == AR_WAND )
 //	{
-//		// 유효 거리 판단
-//		const FLOAT fRange		= ( float )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) + 1.0f;		// 사거리 +1미터 정도는 걍 쏜다.
+//		// Judge effective distance
+//		const FLOAT fRange		= ( float )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) + 1.0f;		// Just fire up to about range +1 meter.
 //
 //		const D3DXVECTOR3 vTargetTo = Src.GetPos() - Target.GetPos();	
-//		if( IsInRange( vTargetTo, fRange ) == TRUE )		// AI에서 지정한 공격거리까지 다가갔는가?
+//		if( IsInRange( vTargetTo, fRange ) == TRUE )		// Has it approached to the attack distance specified by the AI?
 //		{
-//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ 공격		
-//			Src.m_AIMonsterData.tmAttackPoint	= ::GetTickCount() + SEC( 3 );		// 장거리 상태이다. 3초 공격 딜레이 설정.
+//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack		
+//			Src.m_AIMonsterData.tmAttackPoint	= ::GetTickCount() + SEC( 3 );		// Long-range state. Set a 3 second attack delay.
 //		}
 //	} 
 //	else
 //	{
 //		const FLOAT fRange	= Src.GetAttackRange( dwAtkRange );
-//		if( Src.IsRangeObj( &Target, fRange ) )			// 3D 거리 체크?
+//		if( Src.IsRangeObj( &Target, fRange ) )			// 3D distance check?
 //		{
-//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ 공격	
-////			m_bGoTarget = TRUE;  // <- 이건 뭐하는거? 
-//			// 공격을 했으면 어택 딜레이 리셋.
+//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack	
+////			m_bGoTarget = TRUE;  // <- what is this for? 
+//			// If it attacked, reset the attack delay.
 //			const int nDelay	= (int)pProp->dwReAttackDelay - SEC( 1 ) + xRandom( SEC( 2 ) );
 //			Src.m_AIMonsterData.tmAttackPoint	= ::GetTickCount() + nDelay;
 //			FLTRACE_LOG( PROGRAM_NAME, _T( "AtkDelay:%d" ), (int)nDelay );
 //		}
 //	}
-//	// 근접공격은 ARRIVAL에서 처리한다. 여기서 처리해도 좋지 않을까?
+//	// Melee attack is handled in ARRIVAL. Wouldn't it be fine to handle it here?
 //
 //	return TRUE;
 //}
@@ -1385,21 +1385,21 @@ BOOL					RecvConditionUpdate( CMover & Src )
 //
 //	if( pItemProp->dwAttackRange == AR_RANGE || pItemProp->dwAttackRange == AR_WAND )
 //	{
-//		// 장거리 공격은, 선택된 공격 방식(dwAtkMethod)의 해당 공격 아이템 속성에서 속성을 얻어 장거리 공격이라고 판단함.
-//		// 서버에서 idSfx를 만들어서 자기자신에게 등록시켜둠. 나중에 클라에서 맞아서 서버로 정보가 넘어오면 그것과 비교해서 데미지를 넘겨줌.
-//		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// 이부분은 DoAttackRange안으로 들어가야 할거 같다.
+//		// A long-range attack is determined by getting the attribute from the attack item attribute of the selected attack method (dwAtkMethod).
+//		// The server creates idSfx and registers it to itself. Later, when the client reports a hit to the server, compare against it and apply damage.
+//		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// This part seems like it should go inside DoAttackRange.
 //		if( dwAtkItemID == NULL_ID )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 dwAtk2가 지정되지 않았다" ), Src.GetName() );
+//			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: dwAtk2 of %s is not specified" ), Src.GetName() );
 //
 //		if( Src.DoAttackRange( &Target, dwAtkItemID, idSfxHit ) != 1 )
-//			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// sfxHitArray.Add넣었던것을 다시뺌. 
+//			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// Remove what was added to sfxHitArray.Add. 
 //	}
 //	else
 //	{
-//		// 필살 공격은, 프로퍼티에서 정보를 얻어올 수 없으므로 공격 방식(dwAtkMethod)으로 결정.
-//		// 필살 공격 루틴은 내부에서 단거리 공격을 할 수도 있다.
+//		// A special (finishing) attack cannot get its info from properties, so it is decided by the attack method (dwAtkMethod).
+//		// The special attack routine may also perform a short-range attack internally.
 //		if( dwAtkItemID == NULL_ID )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 공격%d가 지정되지 않았다" ), Src.GetName(), dwAttackMethod );
+//			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: attack %d of %s is not specified" ), Src.GetName(), dwAttackMethod );
 //		if( dwAttackMethod == 3 )
 //			Src.DoAttackSP( &Target, dwAtkItemID );
 //		else
@@ -1410,7 +1410,7 @@ BOOL					RecvConditionUpdate( CMover & Src )
 //		}
 //	}
 //
-//	Src.m_AIMonsterData.tmRageTimeOut			= ::GetTickCount() + tmRageTimeout;		// 공격 후 s_tmAttack초간 추적해옴.
+//	Src.m_AIMonsterData.tmRageTimeOut			= ::GetTickCount() + tmRageTimeout;		// Chase for s_tmAttack seconds after attacking.
 //	return TRUE;
 //}
 
@@ -1453,7 +1453,7 @@ BOOL					RecvConditionUpdate( CMover & Src )
 //	MoverProp* pMoverProp = Src.GetProp();
 //	const DWORD dwRandom = xRandom( 100 );
 //
-//	// 필살 판정 성공!
+//	// Special attack check succeeded!
 //	const int nDeathblow = (int)( Src.GetHitPointPercent() / 4.5f );
 //	if( nDeathblow )
 //	{
@@ -1488,7 +1488,7 @@ BOOL					RecvConditionUpdate( CMover & Src )
 //#ifdef _DEBUG
 //	if( pItemProp == NULL )
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%d이 NULL이다. (%s)" ), dwAtkMethod, Src.GetName() );
+//		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%dis NULL. (%s)" ), dwAtkMethod, Src.GetName() );
 //	}
 //#endif
 //	return pItemProp->dwAttackRange;

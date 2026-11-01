@@ -205,7 +205,7 @@ void	FLStackWalker::UnloadFunction( HANDLE hProcess )
 
 bool	FLStackWalker::DoStep( FLStackWalker::FLStackWalkContext* pContext )
 {
-	// 무한 재귀호출 방지
+	// Prevent infinite recursive calls
 	if( ++pContext->dwWalkCount > FLSTACKWALKER_MAX_WALK_COUNT )
 	{
 		return false;

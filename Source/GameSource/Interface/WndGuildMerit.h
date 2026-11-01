@@ -64,7 +64,7 @@ class CWndGuildMerit : public CWndNeuz
 	CWndGuildMeritCtrl	m_wndctrlMerit;
 
 	int		m_nItem;
-	int		m_nPenya;	// Æä³Ä °øÇå·®.
+	int		m_nPenya;	// Penya contribution amount.
 public: 
 	CWndGuildMerit(); 
 	~CWndGuildMerit(); 

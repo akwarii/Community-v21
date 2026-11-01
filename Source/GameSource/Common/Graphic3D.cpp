@@ -53,7 +53,7 @@ void	CGraphic3D :: Render3DLine( D3DXVECTOR3 &vOrig, D3DXVECTOR3 &vTar, DWORD dw
 }
 
 // 
-// vList : 삼각형 3점의 시작포인터. vList[0], [1], [2]
+// vList: start pointer of the 3 triangle points. vList[0], [1], [2]
 void	CGraphic3D :: Render3DTri( D3DXVECTOR3 *vList, DWORD dwColor, BOOL bShowNormal )
 {
 	FVF_3DVERTEX	aList[3];
@@ -69,10 +69,10 @@ void	CGraphic3D :: Render3DTri( D3DXVECTOR3 *vList, DWORD dwColor, BOOL bShowNor
 	{
 		D3DXVECTOR3 vPos, v1, v2;
 		vPos = (vList[0] + vList[1] + vList[2]) / 3;
-		v1 = vList[1] - vList[0];		// 노말 계산 시작.
+		v1 = vList[1] - vList[0];		// Start normal calculation.
 		v2 = vList[2] - vList[0];
-		D3DXVec3Cross( &v1, &v1, &v2 );		// 바닥의 노말 계산.
-		D3DXVec3Normalize( &v1, &v1 );		// 단위벡터로 변환
+		D3DXVec3Cross( &v1, &v1, &v2 );		// Calculate the floor normal.
+		D3DXVec3Normalize( &v1, &v1 );		// Convert to unit vector
 		v1 += vPos;
 		Render3DLine( vPos, v1, COL_WHITE );
 	}
@@ -150,7 +150,7 @@ void	CGraphic3D :: RenderAABB( D3DXVECTOR3 &vMin, D3DXVECTOR3 &vMax, DWORD dwCol
 }
 
 //
-//	3차원 공간상에 Y=0인 그리드를 만든다
+//	Create a grid at Y=0 in 3D space
 //
 void	CGraphic3D :: RenderGrid( DWORD dwColor )
 {
@@ -158,29 +158,29 @@ void	CGraphic3D :: RenderGrid( DWORD dwColor )
 	int		i;
 	int		nCnt = 0;
 
-	// 세로선
+	// Vertical lines
 	for( i = 0; i < 21; i ++ )
 	{
-		aList[ nCnt ].vPos.x = (float)(-10 + i * 1);	// 시작
+		aList[ nCnt ].vPos.x = (float)(-10 + i * 1);	// Start
 		aList[ nCnt ].vPos.z = (float)10;
 		aList[ nCnt ].vPos.y = 0;
 		aList[ nCnt ].dwColor = dwColor;
 		nCnt ++;
-		aList[ nCnt ].vPos.x = (float)(-10 + i * 1);	// 끝
+		aList[ nCnt ].vPos.x = (float)(-10 + i * 1);	// End
 		aList[ nCnt ].vPos.z = (float)-10;
 		aList[ nCnt ].vPos.y = 0;
 		aList[ nCnt ].dwColor = dwColor;
 		nCnt ++;
 	}
-	// 가로선
+	// Horizontal lines
 	for( i = 0; i < 21; i ++ )
 	{
-		aList[ nCnt ].vPos.x = (float)-10;	// 시작
+		aList[ nCnt ].vPos.x = (float)-10;	// Start
 		aList[ nCnt ].vPos.z = (float)(-10 + i * 1);
 		aList[ nCnt ].vPos.y = 0;
 		aList[ nCnt ].dwColor = dwColor;
 		nCnt ++;
-		aList[ nCnt ].vPos.x = (float)10;	// 끝
+		aList[ nCnt ].vPos.x = (float)10;	// End
 		aList[ nCnt ].vPos.z = (float)(-10 + i * 1);
 		aList[ nCnt ].vPos.y = 0;
 		aList[ nCnt ].dwColor = dwColor;

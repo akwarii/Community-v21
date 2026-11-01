@@ -1,4 +1,4 @@
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 
 #ifndef __WNDMESSENGERCTRL_H
 #define __WNDMESSENGERCTRL_H
@@ -15,7 +15,7 @@ typedef struct __MESSENGER_PLAYER
 	TCHAR	m_szName[ 64 ];
 	BOOL	m_bBlock;
 
-	BOOL	m_bVisitAllowed;	//sun: 13, 하우징 시스템
+	BOOL	m_bVisitAllowed;	//sun: 13, Housing system
 
 	__MESSENGER_PLAYER( void );
 	void Initialize( void );

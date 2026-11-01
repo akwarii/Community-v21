@@ -99,7 +99,7 @@ CNeuzApp::CNeuzApp()
 	memset( m_lpCacheAddr, 0, sizeof(m_lpCacheAddr) );
 	memset( &m_loginSI, 0x00, sizeof(m_loginSI) );
 
-	m_szAccount   [ 0 ] = 0; // 어카운트
+	m_szAccount   [ 0 ] = 0; // Account
 	m_szPassword  [ 0 ] = 0; // password
 	m_bGPotatoAuth	= false;
 	*m_szGPotatoNo	= '\0';
@@ -126,7 +126,7 @@ CNeuzApp::CNeuzApp()
 	m_dwSummonPartyObjid = 0;
 	ZeroMemory( m_szSummonPartyWorldName, sizeof( m_szSummonPartyWorldName ) );
 	
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster spawn Neuz, World
 	m_vCursorPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 	m_pCreateMonItem = NULL;
 
@@ -137,7 +137,7 @@ CNeuzApp::CNeuzApp()
 	m_hThread = INVALID_HANDLE_VALUE;
 	memset( m_apPlayer, 0, sizeof(m_apPlayer) );
 
-	memset( m_aSavedInven, 0, sizeof(m_aSavedInven) );	//sun: 11, 개인상점 개선
+	memset( m_aSavedInven, 0, sizeof(m_aSavedInven) );	//sun: 11, Personal shop improvement
 
 	for(int i = 0; i < 6; i++) m_pMasterIcon[i] = NULL;
 	m_pHeroIcon = NULL;
@@ -167,7 +167,7 @@ BOOL CNeuzApp::LoadOption()
 	g_Option.LoadToolTip( "ToolTip.ini" );
 #endif // _DEBUG
 
-	// 화면 사이즈 세팅 
+	// Screen size setting 
 	FULLSCREEN_WIDTH	= g_Option.m_nResWidth;
 	FULLSCREEN_HEIGHT	= g_Option.m_nResHeight;
 
@@ -183,14 +183,14 @@ BOOL CNeuzApp::LoadOption()
 HRESULT CNeuzApp::ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior,
                                           D3DFORMAT adapterFormat, D3DFORMAT backBufferFormat )
 {
-	// 스키닝 코드 
+	// Skinning code 
     if( dwBehavior & D3DCREATE_PUREDEVICE )
         return E_FAIL; // GetTransform doesn't work on PUREDEVICE
 
-	if( pCaps->VertexShaderVersion < D3DVS_VERSION(1,1) )	// 버텍스쉐이더 1.1을 지원 못하는가.
+	if( pCaps->VertexShaderVersion < D3DVS_VERSION(1,1) )	// Does it not support vertex shader 1.1?
 	{
-		g_bUsableVS = FALSE;		// 버텍스쉐이더 사용안됨.
-		if( dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING )	// hw vp는 사용못함
+		g_bUsableVS = FALSE;		// Vertex shader not used.
+		if( dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING )	// hw vp cannot be used
 			return E_FAIL;
 	}
     // Check that the device can blend vertices with at least two matrices
@@ -220,12 +220,12 @@ HRESULT CNeuzApp::ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior,
 
 
 //
-// 디바이스 생성후 단 한번 실행한다.
+// Executed only once after the device is created.
 //
 
 HRESULT CNeuzApp::OneTimeSceneInit()
 {
-	// 사운드 초기화
+	// Sound initialization
 	HRESULT hr = g_SoundMng.Initialize( GetSafeHwnd(), DSSCL_PRIORITY, 2, 22050, 16 );
 	InitCustomSound( FAILED(hr) ? FALSE : TRUE );
 
@@ -297,43 +297,43 @@ void CNeuzApp::InitNProtect()
 		switch (dwResult)
 		{
 		case NPGAMEMON_ERROR_EXIST:
-			lpszMsg	= m_strArray.GetAt(0);//"게임가드가 이미 실행 중 입니다. 재부팅 후 다시 실행해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(0);//"GameGuard is already running. Please reboot and try again.";
 			break;
 		case NPGAMEMON_ERROR_GAME_EXIST:
-			lpszMsg	= m_strArray.GetAt(1);//"게임이 중복 실행되었거나 게임가드가 이미 실행 중 입니다. 게임 종료 후 다시 실행해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(1);//"The game was run twice or GameGuard is already running. Please exit the game and try again.";
 			break;
 		case NPGAMEMON_ERROR_INIT:
-			lpszMsg	= m_strArray.GetAt(2);//"게임가드 초기화 에러입니다. 재부팅 후 다시 실행해보거나 충돌할 수 있는 다른 프로그램들을 종료한 후 실행해 보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(2);//"GameGuard initialization error. Please reboot and try again, or close other programs that may conflict.";
 			break;
 		case NPGAMEMON_ERROR_AUTH_GAMEGUARD:
 		case NPGAMEMON_ERROR_NFOUND_GG:
 		case NPGAMEMON_ERROR_AUTH_INI:
 		case NPGAMEMON_ERROR_NFOUND_INI:
-			lpszMsg	= m_strArray.GetAt(3);//"게임가드 파일이 없거나 변조되었습니다. 게임가드 셋업 파일을 설치해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(3);//"GameGuard files are missing or have been tampered with. Please install the GameGuard setup file.";
 			break;
 		case NPGAMEMON_ERROR_CRYPTOAPI:
-			lpszMsg	= m_strArray.GetAt(4);//"윈도우의 일부 시스템 파일이 손상되었습니다. 인터넷 익스플로러(IE)를 다시 설치해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(4);//"Some Windows system files are damaged. Please reinstall Internet Explorer (IE).";
 			break;
 		case NPGAMEMON_ERROR_EXECUTE:
-			lpszMsg	= m_strArray.GetAt(5);//"게임가드 실행에 실패했습니다. 게임가드 셋업 파일을 다시 설치해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(5);//"GameGuard failed to run. Please reinstall the GameGuard setup file.";
 			break;
 		case NPGAMEMON_ERROR_ILLEGAL_PRG:
-			lpszMsg	= m_strArray.GetAt(6);//"불법 프로그램이 발견되었습니다. 불필요한 프로그램을 종료한 후 다시 실행해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(6);//"An illegal program was detected. Please close unnecessary programs and try again.";
 			break;
 		case NPGMUP_ERROR_ABORT:
-			lpszMsg	= m_strArray.GetAt(7);//"게임가드 업데이트를 취소하셨습니다. 접속이 계속 되지 않을 경우 인터넷 및 방화벽 상태를 점검해보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(7);//"You canceled the GameGuard update. If you still cannot connect, please check your Internet and firewall status.";
 			break;
 		case NPGMUP_ERROR_CONNECT:
 		case NPGMUP_ERROR_DOWNCFG:
-			lpszMsg	= m_strArray.GetAt(8);//"게임가드 업데이트 서버 접속에 실패하였습니다. 잠시 후 재시도 해보거나, 인터넷 및 방화벽 상태를 점검해 보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(8);//"Failed to connect to the GameGuard update server. Please retry shortly, or check your Internet and firewall status.";
 			break;
 		case NPGMUP_ERROR_AUTH:
-			lpszMsg	= m_strArray.GetAt(9);//"게임가드 업데이트를 완료하지 못 했습니다. 바이러스 검사를 해보시거나, PC 관리 프로그램을 사용하시면 설정을 조정한 후 게임을 실행해 보시기 바랍니다.";
+			lpszMsg	= m_strArray.GetAt(9);//"The GameGuard update could not be completed. Please run a virus scan, or if you use a PC management program, adjust its settings and then run the game.";
 			break;
 		case NPGAMEMON_ERROR_NPSCAN:
 		default:
-			// 적절한 종료 메시지 출력, UI 초기화 후라면 MessageBox 대신 게임 UI를 사용해도 됨
-			//wsprintf( msg, "게임가드 실행 에러 : %lu", dwResult );
+			// Output an appropriate exit message; after UI initialization, the game UI may be used instead of MessageBox
+			//wsprintf( msg, "GameGuard execution error : %lu", dwResult );
 			FLSPrintf( msg, _countof( msg ), m_strArray.GetAt(10), dwResult );
 			lpszMsg = msg;
 			break;
@@ -376,33 +376,33 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		FLERROR_LOG( PROGRAM_NAME, _T( "CreateSkinningVS OK" ) );
     }
 	
-	if( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_DEPTHBIAS )	// d3d9.0에 새로 추가된 기능인데 이걸 지원못하는 카드가 있다. 그래서 이렇게 검사한다.
+	if( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_DEPTHBIAS )	// A new feature in d3d9.0 that some cards do not support. So check it like this.
 		g_ModelGlobal.m_bDepthBias = TRUE;
-	if( g_Option.m_nShadow < 2 && m_d3dCaps.MaxSimultaneousTextures <= 2 )		// 실시간그림자를 세팅하고 하드웨어가 딸리면
+	if( g_Option.m_nShadow < 2 && m_d3dCaps.MaxSimultaneousTextures <= 2 )		// If real-time shadows are set and the hardware is lacking
 	{
-		g_Option.m_nShadow = 2;		// 실시간 그림자 기능을 끈다.
+		g_Option.m_nShadow = 2;		// Turn off the real-time shadow feature.
 		FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nShadow = 2" ) );
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(13), m_strArray.GetAt(11), MB_OK );
-		//MessageBox( GetSafeHwnd(), "이 그래픽카드에선 그림자 기능을 사용할 수 없습니다. 그림자 기능을 낮음으로 바꿉니다.", "안내", MB_OK );
+		//MessageBox( GetSafeHwnd(), "Shadows cannot be used on this graphics card. Changing the shadow setting to Low.", "Notice", MB_OK );
 		
 	}
 	
 	UINT nMem = m_pd3dDevice->GetAvailableTextureMem();
 	if( g_Option.m_nTextureQuality == 0 && nMem <= (1024 * 1024 * 64) )
 	{
-		g_Option.m_nTextureQuality = 1;		// 64메가 이하의 텍스쳐메모리에선 텍스쳐품질을 낮춘다.
+		g_Option.m_nTextureQuality = 1;		// With 64MB or less of texture memory, lower the texture quality.
 		FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nTextureQuality = 1" ) );
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(15), m_strArray.GetAt(14), MB_OK );
-		//MessageBox( GetSafeHwnd(), "사용가능한 텍스쳐 메모리가 부족해서 텍스쳐 품질을 낮춥니다.", "경고", MB_OK );
+		//MessageBox( GetSafeHwnd(), "Not enough available texture memory, so the texture quality is being lowered.", "Warning", MB_OK );
 	}
 	if( g_Option.m_nShadow < 2 )
 	{
 		if( nMem <= (1024 * 1024 * 64) )
 		{
-			g_Option.m_nShadow = 2;		// 64메가 이하의 텍스쳐메모리에선 그림자기능을 사용하지 못한다.
+			g_Option.m_nShadow = 2;		// With 64MB or less of texture memory, shadows cannot be used.
 			FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nShadow = 2" ) );
 			MessageBox( GetSafeHwnd(), m_strArray.GetAt(16), m_strArray.GetAt(14), MB_OK );
-			//MessageBox( GetSafeHwnd(), "사용가능한 텍스쳐 메모리가 부족해서 그림자 기능을 해제합니다.", "경고", MB_OK  );
+			//MessageBox( GetSafeHwnd(), "Not enough available texture memory, so the shadow feature is being disabled.", "Warning", MB_OK  );
 		} else
 		{
 //			CreateShadowMap( m_pd3dDevice, m_d3dpp.BackBufferFormat );
@@ -411,7 +411,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 			{	
 				FLERROR_LOG( PROGRAM_NAME, _T( "CreateShadowMap FAILED" ) );
 
-				// 실패하면 비됴메모리 부족이라 판단하고 옵션 강제로 낮춤.
+				// If it fails, judge it as insufficient video memory and forcibly lower the options.
 				if( g_Option.m_nShadow < 2 )
 					g_Option.m_nShadow ++;
 				if( g_Option.m_nTextureQuality < 2 )
@@ -554,12 +554,12 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 
 	g_TextureMng.DeleteDeviceObjects();
  
-	SAFE_DELETE( g_pBipedMesh );		// g_Object3DMng가 파괴되기전에 부를것
+	SAFE_DELETE( g_pBipedMesh );		// Call before g_Object3DMng is destroyed
 	g_Shadow.DeleteDeviceObjects();
  
-	// 여기서 이것을 따로 불러준 이유는 게임종료시에 Release되지 않은 수를 판정할때 
-	// g_Object3DMng의 파괴자가 늦게 발동되어 누락되기 때문이다.  그래서 여기서 먼저 파괴시켜준다.  결과는 같다.
-	// Destroy를 다른데서 호출하지 말것!
+	// The reason this is called separately here is that when counting unreleased objects at game exit, 
+	// the destructor of g_Object3DMng fires late and they get missed.  So destroy it here first.  The result is the same.
+	// Do not call Destroy from anywhere else!
 	g_Object3DMng.DeleteDeviceObjects();
 
 	g_SfxMng.DeleteDeviceObjects();
@@ -570,7 +570,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	g_Object3DMng.Destroy();	
 	CWndNeuz::FreeTileTexture();
 
-	//sun: 11, 채집 시스템
+	//sun: 11, Gathering system
 	m_TexCltGauge[0].DeleteDeviceObjects();
 	m_TexCltGauge[1].DeleteDeviceObjects();
 	
@@ -589,7 +589,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	m_TextureCastingGauge[0].DeleteDeviceObjects();
 	m_TextureCastingGauge[1].DeleteDeviceObjects();	
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th Angel summon Neuz, World, Trans
 	m_TextureAngelGauge[0].DeleteDeviceObjects();
 	m_TextureAngelGauge[1].DeleteDeviceObjects();
 
@@ -599,7 +599,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	return S_OK;
 }
 // 
-// 종료하기 전 객체를 파괴하는 곳
+// Where objects are destroyed before exit
 //
 HRESULT CNeuzApp::FinalCleanup()
 {
@@ -610,10 +610,10 @@ HRESULT CNeuzApp::FinalCleanup()
 	if( g_hMutex )
 		::CloseHandle( g_hMutex );
 	
-	// 다시 알트탭 되게
-	::SystemParametersInfo (SPI_SCREENSAVERRUNNING, FALSE, NULL, 0);		// 95, 98, Me면 API를 쓴다.
+	// Enable Alt-Tab again
+	::SystemParametersInfo (SPI_SCREENSAVERRUNNING, FALSE, NULL, 0);		// On 95, 98, Me, use the API.
 
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	Drv_SetGamma(GetSafeHwnd(), 1.0f, 10, 1.0f);
 	
 	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
@@ -642,8 +642,8 @@ HRESULT CNeuzApp::FinalCleanup()
 	MEMPOOLER_DESTROY( CSfxModel );
 	MEMPOOLER_DESTROY( CSfxGenRainCircle );
 
-	// 군주 협력 객체의 제거
-	CCLord::Instance()->DestroyColleagues();		//sun: 12, 군주
+	// Remove lord cooperation objects
+	CCLord::Instance()->DestroyColleagues();		//sun: 12, Lord
 
 	UninitializeNetLib();
 
@@ -758,7 +758,7 @@ HRESULT CNeuzApp::CaptureBitmap()
 */
 
 // 
-// 화면을 랜더링 한다. (출력)
+// Render the screen. (output)
 //
 HRESULT CNeuzApp::Render()
 {
@@ -770,14 +770,14 @@ HRESULT CNeuzApp::Render()
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	
 	if( pWndWorld )
-		pWndWorld ->ClearFlyTarget();		// 비행때 공격가능한 타겟들 리스트 지워줌.	
+		pWndWorld ->ClearFlyTarget();		// Clear the list of attackable targets during flight.	
 
 	//pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 90, 146, 222 ), 1.0f, 0 ) ;
 	//m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 255, 255, 255 ), 1.0f, 0 ) ;
 	//m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 0, 0, 0 ), 1.0f, 0 ) ;
 	// Begin the scene
 	
-	if( g_Option.m_nShadow < 2 )		// 높음/중간 만 쉐도우 맵을 만든다.
+	if( g_Option.m_nShadow < 2 )		// Create shadow maps for High/Medium only.
 	{
 		void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax );
 		if( g_pPlayer )
@@ -785,15 +785,15 @@ HRESULT CNeuzApp::Render()
 			CWorld *pWorld = g_pPlayer->GetWorld();
 			if( pWorld )
 			{
-//sun: 13, 하우징 시스템
-				if( pWorld->GetID() != WI_WORLD_MINIROOM ) // 7.28기획요청 : 하우징 그림자 제거
+//sun: 13, Housing system
+				if( pWorld->GetID() != WI_WORLD_MINIROOM ) // 7.28 planning request : remove housing shadows
 					RenderShadowMap( m_pd3dDevice, pWorld->m_aobjCull, pWorld->m_nObjCullSize );
 			}
 
 		}
 	}
 
-	// 뽀샤시 옵션이 켜져있으면 렌더타겟에 게임화면을 렌더함.
+	// If the glow option is on, render the game screen to the render target.
 	if( g_Option.m_nBloom )
 	{
 		CWorld* pWorld = g_WorldMng.Get();
@@ -804,10 +804,10 @@ HRESULT CNeuzApp::Render()
 			g_Glare.m_Src.BeginScene();
 			DWORD dwColor = CWorld::GetDiffuseColor();
 			m_2DRender.m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, dwColor /*D3DCOLOR_ARGB( 255, 255, 255, 255 )*/, 1.0f, 0 ) ;
-			pWorld->RenderBase( m_pd3dDevice, g_WndMng.m_Theme.m_pFontWorld );		// 지형과 오브젝트를 미리 렌더링 해둠.
+			pWorld->RenderBase( m_pd3dDevice, g_WndMng.m_Theme.m_pFontWorld );		// Pre-render the terrain and objects.
 			g_Glare.m_Src.EndScene();
 
-			g_Glare.Blur( m_pd3dDevice );		// m_Src를 m_Surface[0]에 블러함.		
+			g_Glare.Blur( m_pd3dDevice );		// Blur m_Src into m_Surface[0].		
 		}
 	}
 
@@ -821,7 +821,7 @@ HRESULT CNeuzApp::Render()
 		if( g_WndMng.m_pWndWorld )
 			g_WndMng.m_pWndWorld->RenderFocusArrow( CPoint(0,0) );
 
-		// 드래그 아이템 
+		// Dragged item 
 		if(	CWndBase::m_GlobalShortcut.IsEmpty() == FALSE )
 		{
 			GET_CLIENT_POINT( GetSafeHwnd(), point );
@@ -834,7 +834,7 @@ HRESULT CNeuzApp::Render()
 			}
 		}
 
-		// 툴립 관련
+		// Tooltip related
 		g_toolTip.Paint(&m_2DRender);
 		g_toolTipSub1.Paint( &m_2DRender );
 		g_toolTipSub2.Paint( &m_2DRender );
@@ -843,7 +843,7 @@ HRESULT CNeuzApp::Render()
 		g_ClientMsg.Render( CPoint( m_2DRender.m_clipRect.Width() / 2 , 520 * m_2DRender.m_clipRect.Height() / 768 ), &m_2DRender );
 		m_2DRender.SetFont( 	CWndBase::m_Theme.m_pFontText );
 
-		// 맵이동간에 이미지 로딩출력
+		// Display image loading during map transitions
 		if( m_bTexLoad && m_bTexLoadAlpha )
 		{
 			m_nTexAlpha	= (int)( m_nTexAlpha - 6.0f );
@@ -859,7 +859,7 @@ HRESULT CNeuzApp::Render()
 			}
 			else
 			{
-//sun: Wide및 고해상도 추가
+//sun: Add Wide and high resolution support
 				int wideOffsetX = 0;
 				
 				if(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800)) //Wide Offset
@@ -907,7 +907,7 @@ HRESULT CNeuzApp::Render()
 	return S_OK;
 }
 
-// 플레이 가능 시간 세팅 
+// Set playable time 
 void CNeuzApp::SetLeftTime( long lTimeLeft )
 {
 	m_dwTimeLeft = lTimeLeft * 1000;
@@ -929,7 +929,7 @@ void CNeuzApp::NotifyLeftMinute( UINT type, int nMin )
 	}
 }
 
-// 태국의 경우 플레이 가능 시간을 표시해 준다.
+// In Thailand's case, the playable time is displayed.
 void CNeuzApp::NotifyLeftTime()
 {
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_THA )
@@ -947,18 +947,18 @@ void CNeuzApp::NotifyLeftTime()
 			m_dwTimeLeft -= dw;
 		else
 		{
-			m_dwTimeLeft = 0;								// 0초는 표시하지 않는다.
+			m_dwTimeLeft = 0;								// Do not display 0 seconds.
 			return;
 		}
 
-		long lLeftTime = ( m_dwTimeLeft + 500 ) / 1000;		// + 500반올림 
-		if( lLeftTime <= 10 )			// 10초 이하 
+		long lLeftTime = ( m_dwTimeLeft + 500 ) / 1000;		// + 500 rounding 
+		if( lLeftTime <= 10 )			// 10 seconds or less 
 		{
 			char szBuffer[256];
 			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_GAME_REMAINPLAYTIMESEC), lLeftTime );			
 			g_WndMng.PutString( szBuffer );
 		}
-		else if( lLeftTime <= 60 * 15 )	// 15분 이하 
+		else if( lLeftTime <= 60 * 15 )	// 15 minutes or less 
 		{
 			switch( lLeftTime )
 			{
@@ -991,7 +991,7 @@ void CNeuzApp::NotifyLeftTime()
 extern int g_nOldVirtKey;
 
 //
-// Frame을 움직인다. 기존의 Process와 같은 역할 
+// Moves the frame. Same role as the existing Process 
 //
 
 //for window mode dragging
@@ -1002,9 +1002,9 @@ HRESULT CNeuzApp::FrameMove()
 {
 	if( g_bForWindowDragging )
 	{
-		//gmpbigsun( 20110419 ) : Reposition client on window mode ( 멈춤없이... )
+		//gmpbigsun( 20110419 ) : Reposition client on window mode ( without stuttering... )
 
-		//순간적으로 마우스를 이동하고 버튼을 때게 되면 UP메세지가 안온다. 해서 추가됨.
+		//If the mouse moves instantly and the button is released, the UP message does not arrive. So this was added.
 		const int logicalLeftButton = ::GetSystemMetrics( SM_SWAPBUTTON ) ? VK_RBUTTON : VK_LBUTTON;
 		if( false == ::GetAsyncKeyState( logicalLeftButton ) )
 		{
@@ -1029,7 +1029,7 @@ HRESULT CNeuzApp::FrameMove()
 		}
 	}
 
-	g_tmCurrent = timeGetTime();		// 전역으로 사용할 현재 시간.
+	g_tmCurrent = timeGetTime();		// Current time for global use.
 	g_tCurrent	= time( NULL );
 	g_nProcessCnt ++;
 	if( g_GameTimer.m_nHour >= 21 || g_GameTimer.m_nHour <= 6 )
@@ -1039,7 +1039,7 @@ HRESULT CNeuzApp::FrameMove()
 
 	NotifyLeftTime();
 
-	_UpdateGTM( );	//gmpbigsun: 전역 틱관리자 
+	_UpdateGTM( );	//gmpbigsun: Global tick manager
 
 #ifdef _USE_XTRAP
 	static DWORD sdwTimeForXTrap = 0;
@@ -1077,10 +1077,10 @@ HRESULT CNeuzApp::FrameMove()
 	if( g_pBipedMesh )
 		g_pBipedMesh->FrameMove();
 
-	g_WndMng.Process(); // 실제적인 월드와 캐릭터 컨트롤 인터페이스는 CWndWorld::Process가 처리함 
+	g_WndMng.Process(); // The actual world and character control interface is handled by CWndWorld::Process 
 	
-	// 위치 바꾸지 마시오!! ata3k
-	// 키보드 업했을때 반응하기 위해 클리어 시켜준다....
+	// Do not change the position!! ata3k
+	// Clear so that it responds when the keyboard key is released....
 	if( g_nOldVirtKey != 0 )
 		g_bKeyTable[ g_nOldVirtKey ] = FALSE;	
 
@@ -1162,7 +1162,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 
 	switch (dwMsg) 
 	{
-		case NPGAMEMON_CHECK_CSAUTH3:	// 서버로 인증 패킷을 전송
+		case NPGAMEMON_CHECK_CSAUTH3:	// Send authentication packet to the server
 			{
 				PCSAuth3Data pCSAuth3 = (PCSAuth3Data)dwArg;
 				if( pCSAuth3->dwPacketSize <= 4096 ) {
@@ -1193,21 +1193,21 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 		case NPGAMEMON_COMM_CLOSE:
 			bAppExit = true;
 			return false;
-		case NPGAMEMON_INIT_ERROR:		// "게임가드 초기화 에러
+		case NPGAMEMON_INIT_ERROR:		// "GameGuard initialization error
 			bAppExit = true;
 			FLSPrintf( msg, _countof( msg ), g_Neuz.m_strArray.GetAt(17), dwArg );
 			lpszMsg	= msg;
 			break;
-		case NPGAMEMON_SPEEDHACK:		// "스피드핵이 감지되었습니다."
+		case NPGAMEMON_SPEEDHACK:		// "Speed hack detected."
 			bAppExit = true;
 			lpszMsg	= g_Neuz.m_strArray.GetAt(18);
 			break;
-		case NPGAMEMON_GAMEHACK_KILLED:	// "게임핵이 발견되었습니다."
-		case NPGAMEMON_GAMEHACK_DETECT:	// "게임핵이 발견되었습니다."
+		case NPGAMEMON_GAMEHACK_KILLED:	// "Game hack found."
+		case NPGAMEMON_GAMEHACK_DETECT:	// "Game hack found."
 			bAppExit = true;
 			lpszMsg	= g_Neuz.m_strArray.GetAt(19);
 			break;
-		case NPGAMEMON_GAMEHACK_DOUBT:	//"게임이나 게임가드가 변조되었습니다.";	
+		case NPGAMEMON_GAMEHACK_DOUBT:	//"The game or GameGuard has been tampered with.";	
 			bAppExit = true;
 			lpszMsg = g_Neuz.m_strArray.GetAt(20);
 			break;
@@ -1242,10 +1242,10 @@ void CNeuzApp::HashMD5( char* szResult, size_t cchResult, LPCTSTR szPWD )
 	md5( szResult, cchResult, szBuffer );
 }
 
-// 캐릭터 삭제 키를 얻는다. ( szNo는 유저 입력 값 )
-//     일본 - 패스워드 -> 2차 비번
-//     미국 - 패스워드 
-//     그외 - 입력값 
+// Get the character deletion key. ( szNo is the user input value )
+//     Japan - password -> 2nd password
+//     USA - password 
+//     Others - input value 
 void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDeleteKey )
 {
 	if( g_xFlyffConfig->IsEncryptPWDMode() == true )
@@ -1254,7 +1254,7 @@ void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDel
 		{
 // 		case LANG_JAP:
 // 			if( m_bThroughPortal )
-// 				strcpy( szKey, szNo );	// 한게임은 이미 암호화 되어 있음 
+// 				strcpy( szKey, szNo );	// Hangame is already encrypted 
 // 			else
 // 				HashMD5( szKey, szNo );
 // 			break;
@@ -1265,7 +1265,7 @@ void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDel
 		case LANG_SPA:
 		case LANG_POR:
 		case LANG_FRE:
-		//case LANG_VTN: //베트남어는 이미 암호화 되어 있다.
+		//case LANG_VTN: //Vietnamese is already encrypted.
 		case LANG_RUS:
 			HashMD5( deleteKey, lenDeleteKey, szNo );
 			break;
@@ -1321,8 +1321,8 @@ void CNeuzApp::SetAccountInfo( LPCTSTR lpszAccount, LPCTSTR lpszpw, LPCTSTR lpsz
 
 int g_nOldVirtKey = 0;
 //
-//// 특정키들은 눌렀을때 반응하도록 한다...
-//// 나머지 키들은 업했을때 반응
+//// Make certain keys respond when pressed...
+//// The remaining keys respond when released
 //static BOOL IsPushedKey( int nVirtKey )
 //{
 //	const PFLSHORTCUTKEY_CONTROL pShortcutKey_Control = g_xKeyManager->GetShortcutKey_Control();
@@ -1356,10 +1356,10 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	CWndEdit* pWndEdit = CWndEdit::GetWndEditCtrl();
 	if( pWndEdit )
 	{
-// 9차 채팅상황에서 Function Key 사용 가능
+// Function Keys can be used in chat situations in 9th
 		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && (wParam == VK_ESCAPE || wParam == VK_F1 || wParam == VK_F2 || wParam == VK_F3 ||
 			wParam == VK_F4 || wParam == VK_F5 || wParam == VK_F6 || wParam == VK_F7 || wParam == VK_F8 || wParam == VK_F9) ) )
-//		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && wParam == VK_ESCAPE ) )	// 9차 채팅상황에서 Function Key 사용 가능( < 9 )
+//		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && wParam == VK_ESCAPE ) )	// In 9th, Function Key can be used in chat( < 9 )
 		{
 			if( pWndEdit->IsYouMessage( msg, wParam, lParam ) )	
 				return 0;
@@ -1369,7 +1369,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	}
 	else
 	{
-		if( msg >= WM_IME_SETCONTEXT && msg <= WM_IME_KEYUP ) // 모든 IME 매시지는 스킵 
+		if( msg >= WM_IME_SETCONTEXT && msg <= WM_IME_KEYUP ) // Skip all IME messages 
 			return 0;
 
 		if( CWndEdit::m_hIMCBackup == NULL )
@@ -1448,13 +1448,13 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 
 		case WM_MOVE:
 
-			//gmpbigsun : client window가 움직였을때 보정 
-			//상점 웹박스
+			//gmpbigsun : Correction when the client window moves 
+			//Shop web box
 			CWebBox* pWebBox = CWebBox::GetInstance();
 			if( pWebBox )
 				pWebBox->AutoPosition();
 
-			//헬퍼 웹박스
+			//Helper web box
 			CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
 			if( pHelperWebBox )
 				pHelperWebBox->AutoPostion( );
@@ -1467,14 +1467,14 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	switch( msg )
 	{
 	case WM_KEYDOWN:
-	case WM_SYSKEYDOWN:		//gmpbigsun (20120105 ) : system key 추가 
+	case WM_SYSKEYDOWN:		//gmpbigsun (20120105 ) : Added system key 
 		{
-		//sun: 12, 튜토리얼 개선
+		//sun: 12, Tutorial improvement
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)g_WndMng.GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.nInputKey = (UINT)wParam;
 		
-			if( g_WndMng.m_pLogOutWaitting ) // 종료중이면 키보드 입력 불가
+			if( g_WndMng.m_pLogOutWaitting ) // Keyboard input is not possible while exiting
 				break;
 			
 			if( KillWindow( wParam ) )
@@ -1511,7 +1511,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 				break;
 			}
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 			if(nVirtKey == VK_ESCAPE)
 			{
 				if(CDeployManager::GetInstance()->IsReady())
@@ -1520,7 +1520,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 					return FALSE;
 				}
 
-				GuildHouse->m_dwSelectedObjID = NULL_ID;		//최우선순위이므로 걍 NULL_ID로 ..
+				GuildHouse->m_dwSelectedObjID = NULL_ID;		//Highest priority, so just NULL_ID ..
 			}
 
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
@@ -1540,7 +1540,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 		}
 		break;
 	case WM_KEYUP:
-	case WM_SYSKEYUP: //gmpbigsun (20120105 ) : system key 추가 
+	case WM_SYSKEYUP: //gmpbigsun (20120105 ) : Added system key 
 		{
 			int nVirtKey = (int) wParam;    // virtual-key code
 			int lKeyData = lParam;
@@ -1597,7 +1597,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	case WM_RBUTTONUP:
 	case WM_MOUSEMOVE:
 	case WM_MOUSEWHEEL:
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 		if(CDeployManager::GetInstance()->IsReady() && msg == WM_MOUSEWHEEL)
 		{
 			int nDelta = (short)HIWORD(wParam);
@@ -1654,7 +1654,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	case WM_COMMAND:
 		break;
 	case WM_ACTIVATE:
-		//gmpbigsun( 20120328 ) : 활성화/비활성시 키버퍼를 리셋시킨다.
+		//gmpbigsun( 20120328 ) : Reset the key buffer on activation/deactivation.
 		memset( &g_bKeyTable, 0, sizeof( g_bKeyTable ) );
 		
 		m_bActiveNeuz = TRUE;
@@ -1709,7 +1709,7 @@ BOOL CNeuzApp::KillWindow( int wParam )
 		}
 		else if( wParam == VK_ESCAPE )
 		{
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 	//CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CHARACTER3 );		//gmpbigsun(20100625) : not used
 
 			pWndStateConfirm->Destroy();
@@ -1725,7 +1725,7 @@ unsigned int __stdcall LoadProperty( void* p )
 	BOOL bOK = prj.OpenProject( "Masquerade.prj" );
 	if( FALSE == bOK )
 	{
-		//spec manager의 문제발생 시스템에 의거 클라도 죽인다.
+		//Per the spec manager's problem-occurrence system, the client is killed too.
 		::AfxMessageBox( "Error Open Project" );
 		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, TRUE, 0 );
 	}
@@ -1749,13 +1749,13 @@ void CNeuzApp::WaitLoading()
 void CNeuzApp::FinalLoaing( )
 {
 #ifdef __CLIENT 
-	//스레드 생성 없이 마지막 로딩을 진행한다.	
+	//Proceed with the final loading without creating a thread.	
 	prj.m_MapInformationManager.LoadMapInformationData( );
 #endif 
 }
 
 //---------------------------------------------------------------------------------------------
-// 로딩 쓰레드 시작
+// Start loading thread
 //---------------------------------------------------------------------------------------------
 void CNeuzApp::BeginLoadThread()
 {
@@ -1765,14 +1765,14 @@ void CNeuzApp::BeginLoadThread()
 	unsigned int dwThreadId( 0 );
 	m_hThread = (HANDLE) _beginthreadex( NULL, 0, LoadProperty, (LPVOID)this, 0, &dwThreadId );
 
-//  gmpbigsun( 20120629 ) : Select server로 지연 ::Connected
+//  gmpbigsun( 20120629 ) : Deferred to Select server ::Connected
 //	WaitLoading();
 }
 //---------------------------------------------------------------------------------------------
 
 
 //
-// 디바이스와 비독립적인 매쉬, 폴리곤 등을 처음 초기화 하는 곳 
+// Where device-independent meshes, polygons, etc. are first initialized 
 //
 
 //gmpbigsun( 20120717 ) : Logo Window
@@ -1934,7 +1934,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 		g_dwUsablePS_Level = 2;
 #endif //__YENV
 
-	if( m_d3dCaps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY )	// 정사각형의 텍스쳐만 지원하는 카드나 드라이버라면 실해못한다.
+	if( m_d3dCaps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY )	// Cards or drivers that only support square textures will fail.
 	{
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(12), m_strArray.GetAt(11), MB_OK );
 		FLERROR_LOG( PROGRAM_NAME, m_strArray.GetAt(12) );
@@ -1949,7 +1949,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 	CWorld::StaticInitDeviceObjects( m_pd3dDevice );
 	
-	g_DamageNumMng.LoadTexture( m_pd3dDevice );		// 데미지 이펙트 
+	g_DamageNumMng.LoadTexture( m_pd3dDevice );		// Damage effect 
 
 	g_SfxMng.InitDeviceObjects(m_pd3dDevice);
 	g_SfxMeshMng.InitDeviceObjects(m_pd3dDevice);
@@ -1958,7 +1958,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	g_Shadow.LoadElement( "Shadow.o3d" );
 
 	g_ParticleMng.InitDeviceObjects( m_pd3dDevice );
-	if( g_Option.m_nTextureQuality == 2 )		// 텍스쳐 퀄리티 낮음이면 파티클 실행안됨.
+	if( g_Option.m_nTextureQuality == 2 )		// Particles do not run when texture quality is Low.
 		g_ParticleMng.m_bActive = FALSE;
 
 	m_TextureGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauMagChargeBG.TGA" ), 0xffff00ff, TRUE );
@@ -1983,12 +1983,12 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	m_pMasterIcon[5] = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, "icon_Expert6.dds"), 0xffff00ff );
 	m_pHeroIcon		 = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, "icon_Hero.dds"), 0xffff00ff );
 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	m_TexCltGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauAccelBG.TGA" ), 0xffff00ff, TRUE );
 	m_TexCltGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAccelInner.TGA" ), 0xffff00ff, TRUE );
 	//m_TexCltGauge[2].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, "GauPartyHp_Dbf.TGA" ), 0xffff00ff, TRUE );
 	
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th Angel summon Neuz, World, Trans
 	m_TextureAngelGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAngelExpBG.TGA" ), 0xffff00ff, TRUE );
 	m_TextureAngelGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAngelExp.TGA" ), 0xffff00ff, TRUE );
 
@@ -2053,13 +2053,13 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 */
 
-	// 테마 세팅 
+	// Theme setting 
 	CWndBase::m_Theme.LoadTheme( m_pd3dDevice, "Default.thm" );
 	CWndBase::m_Theme.InitDeviceObjects( m_pd3dDevice );
 
 	FLERROR_LOG( PROGRAM_NAME, "m_Theme.InitDeviceObjects() OK" );
 
-	// CWndBase 세팅 
+	// CWndBase setting 
 	g_WndMng.m_pApp = this;
 	g_WndMng.m_pTheme = &CWndBase::m_Theme;
 	g_WndMng.m_pFont = CWndBase::m_Theme.m_pFontText;
@@ -2069,12 +2069,12 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	CWndBase::m_hWnd = GetSafeHwnd();
 	CWndBase::SetForbidTexture( m_pd3dDevice, MakePath( DIR_ICON, "icon_forbid.dds" ) );
 
-	// 다이얼로그 메시지 세팅 
+	// Dialog message setting 
 	g_DialogMsg.InitDeviceObjects( m_pd3dDevice );
 	FLERROR_LOG( PROGRAM_NAME, "g_DialogMsg.InitDeviceObjects OK" );
 	
 
-	// 2DRender 세팅 
+	// 2DRender setting 
 	m_2DRender.InitDeviceObjects( m_pd3dDevice );
 	m_2DRender.m_pFont = CWndBase::m_Theme.m_pFontText;
 
@@ -2100,7 +2100,7 @@ void CNeuzApp::ResetStaticValues( )
 	GuildHouse->ResetValues( );
 }
 
-//sun: 밝기, 감마, 명암 조절 Neuz
+//sun: Brightness, gamma, contrast adjustment Neuz
 void CNeuzApp::Drv_SetGamma(HWND hWnd, float gamma, int overbright, float fContrast)
 {
     unsigned short ramp[3*256];
@@ -2150,7 +2150,7 @@ void CNeuzApp::CalculateGameGradeMarkAlpha( void )
 	}
 
 	//gmpbigsun( 20110909 ) : 
-	//등급물 표시가 ON->항상보임, OFF->1시간마다
+	//Game rating mark display ON->always shown, OFF->every 1 hour
 	if( g_Option.m_bGameGradeRendering == TRUE )
 	{
 		m_bGameGradeMarkRenderingSwitch = TRUE;
@@ -2251,7 +2251,7 @@ BOOL CNeuzApp::LoadAllModel( )
 				//FLASSERT( 0 && "pModelElem is NULL" );
 			}
 
-			//MODELTYPE_MESH 타입은 내부에서 포인터를 저장하고있다. 
+			//MODELTYPE_MESH type stores a pointer internally. 
 			if( pModel && pModelElem->m_dwModelType != MODELTYPE_MESH )
 				setTest.insert( pModel );
 

@@ -6,7 +6,7 @@
 #include "FLPacket.h"
 
 
-// SNAPSHOTTYPE_SET_AUTHORIZATION_NOTI			// 캐릭터 권한 설정
+// SNAPSHOTTYPE_SET_AUTHORIZATION_NOTI			// Set character authority
 class	FLSnapshotSetAuthorizationNoti : public FLPacket
 {
 public:

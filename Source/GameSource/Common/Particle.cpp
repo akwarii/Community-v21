@@ -409,7 +409,7 @@ HRESULT CEmitter::SetVertex(CUnit *pUnit)
 		BYTE g = (BYTE)pUnit->m_Color.g * fc;
 		BYTE b = (BYTE)pUnit->m_Color.b * fc;
 
-        // Strip º¸°£
+        // Strip interpolation
         if( m_vecvecVertex.at( pUnit->m_AniIndex ).size() )
         {
             D3DXVec3TransformCoord( &Tri[0].m_v3Pos, &m_TriCylinder[0].m_v3Pos, &WorldM );

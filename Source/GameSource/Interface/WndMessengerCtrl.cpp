@@ -4,16 +4,16 @@
 #include "WndMessengerCtrl.h"
 #include "WndMessenger.h"
 #include "WndManager.h"
-#include "Housing.h"		//sun: 13, 하우징 시스템
+#include "Housing.h"		//sun: 13, Housing system
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"		//sun: 11, Character info integration
 
 #include "Campus.h"
 #include "../Neuz/CampusHelper.h"
 
 extern CParty		g_Party;
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 //////////////////////////////////////////////////////////////////////////
 // Common Local Func.
 //////////////////////////////////////////////////////////////////////////
@@ -102,7 +102,7 @@ bool prStatusAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 	nPlayer1Status = player1.m_dwStatus;
 	nPlayer2Status = player2.m_dwStatus;
 
-	// offline 상태가 맨 마지막상태
+	// The offline state is the last state
 	if(nPlayer1Status == FRS_OFFLINE)
 		nPlayer1Status = 12;
 	if(nPlayer2Status == FRS_OFFLINE)
@@ -122,7 +122,7 @@ bool prStatusDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 	nPlayer1Status = player1.m_dwStatus;
 	nPlayer2Status = player2.m_dwStatus;
 
-	// offline 상태가 맨 마지막상태
+	// The offline state is the last state
 	if(nPlayer1Status == FRS_OFFLINE)
 		nPlayer1Status = 12;
 	if(nPlayer2Status == FRS_OFFLINE)
@@ -255,7 +255,7 @@ void CWndFriendCtrlEx::UpdatePlayerList()
 	// Set Friends List
 	m_vPlayerList.clear();
 	__MESSENGER_PLAYER stPlayer;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	std::vector<DWORD> vecTemp;
 	CHousing::GetInstance()->GetVisitAllow( vecTemp );
 
@@ -274,7 +274,7 @@ void CWndFriendCtrlEx::UpdatePlayerList()
 		stPlayer.m_nJob		= nJob;
 		stPlayer.m_nLevel	= nLevel;
 		stPlayer.m_bBlock	= pFriend->bBlock;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 		stPlayer.m_bVisitAllowed = FALSE;
 		std::vector<DWORD>::iterator iterV = vecTemp.begin();
 		for( ; iterV != vecTemp.end(); ++iterV)
@@ -427,7 +427,7 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_TYPE_ICON_X, pt.y ),  33, &pVertices, WNDCOLOR_WHITE );
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_ICON_X, pt.y ),  ( 19 + stPlayer.m_nJob - 24 ), &pVertices, WNDCOLOR_WHITE );
 		}
-		else if( prj.m_aJob[ stPlayer.m_nJob ].dwJobType == JTYPE_LEGEND_HERO )	//gmpbigsun(20110207) : #11442 3차직업아이콘
+		else if( prj.m_aJob[ stPlayer.m_nJob ].dwJobType == JTYPE_LEGEND_HERO )	//gmpbigsun(20110207) : #11442 3rd job icon
 		{
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_TYPE_ICON_X, pt.y ),  33, &pVertices, WNDCOLOR_WHITE );
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_ICON_X, pt.y ),  ( 19 + stPlayer.m_nJob - 32), &pVertices, WNDCOLOR_WHITE );
@@ -531,7 +531,7 @@ void CWndFriendCtrlEx::OnLButtonUp( UINT nFlags, CPoint point )
 void CWndFriendCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
 	u_long idPlayer;
-	Friend* pFriend = NULL;		//gmpbigsun(20100715): 더블클릭했으나 선택할수 있는 영역이 아닌경우 크래쉬 수정 
+	Friend* pFriend = NULL;		//gmpbigsun(20100715): Fixed crash when double-clicking on an area that cannot be selected
 	int nSelect		= GetSelect( point, idPlayer, &pFriend );
 	if( nSelect != -1 && pFriend )
 	{
@@ -539,17 +539,17 @@ void CWndFriendCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 		if( dwState != FRS_OFFLINE && !pFriend->bBlock )
 		{
 			m_nCurSelect = nSelect;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			CWndMessage* pWndMessage	= g_WndMng.OpenMessage( CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );
 		}
 		else
 		{
 			CString szMessage;
 			if( dwState == FRS_OFFLINE )
-				szMessage = prj.GetText(TID_GAME_NOTLOGIN);                               //"??? 님은 접속되어 있지 않습니다";
+				szMessage = prj.GetText(TID_GAME_NOTLOGIN);                               //"??? is not connected";
 			else
-//sun: 11, 캐릭터 정보 통합
-				szMessage.Format( prj.GetText(TID_GAME_MSGBLOCKCHR), CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );  //"??? 님은 차단되어 있어 메세지를 보낼수 없습니다";
+//sun: 11, Character info integration
+				szMessage.Format( prj.GetText(TID_GAME_MSGBLOCKCHR), CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );  //"??? is blocked, so a message cannot be sent";
 
 			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );		
 		}
@@ -610,7 +610,7 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 
 	switch( nID )
 	{
-	case 0:		// 메시지
+	case 0:		// Message
 		{
 			Friend* pFriend		= NULL;
 			GetSelectFriend( m_nCurSelect, idPlayer, &pFriend );
@@ -618,21 +618,21 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 				CWndMessage* pWndMessage	= g_WndMng.OpenMessage( CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );
 		}
 		break;
-	case 1:		// 차단 / 차단해제
+	case 1:		// Block / Unblock
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
 				g_DPlay.SendFriendInterceptState( uidPlayer );		
 		}
 		break;
-	case 2:		// 삭제
+	case 2:		// Delete
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
 				g_DPlay.SendRemoveFriend( uidPlayer );
 		}
 		break;
-	case 3:		// 이동
+	case 3:		// Move
 		{
 			Friend* pFriend		= NULL;
 			GetSelectFriend( m_nCurSelect, idPlayer, &pFriend );
@@ -645,7 +645,7 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 			}
 		}
 		break;
-	case 4:		// 극단 초청
+	case 4:		// Party invite
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
@@ -656,7 +656,7 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 			}
 		}
 		break;
-	case 6:		// 쪽지 보내기
+	case 6:		// Send note
 		{
 			Friend* pFriend		= NULL;
 			GetSelectFriend( m_nCurSelect, idPlayer, &pFriend );
@@ -670,15 +670,15 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 			}
 		}
 		break;
-//sun: 13, 하우징 시스템
-		case 7 :	// 입장허가를 취소한다
+//sun: 13, Housing system
+		case 7 :	// Cancel entry permission
 			{
 				u_long uidPlayer = GetSelectId( m_nCurSelect );
 				if(uidPlayer > 0)
 					g_DPlay.SendHousingReqSetVisitAllow(uidPlayer, FALSE);
 			}
 			break;
-		case 8:		// 입장을 허가한다
+		case 8:		// Grant entry permission
 			{
 				u_long uidPlayer = GetSelectId( m_nCurSelect );
 				if(uidPlayer > 0)
@@ -725,7 +725,7 @@ void CWndFriendCtrlEx::OnRButtonUp( UINT nFlags, CPoint point )
 		if( dwState == FRS_OFFLINE || pFriend->bBlock )
 			m_menu.AppendMenu( 0, 6 , _T( prj.GetText( TID_GAME_TAGSEND ) ) );
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 		std::vector<__MESSENGER_PLAYER>::iterator iter = m_vPlayerList.begin();
 		int		nCount		= 0;
 		BOOL	bIsAllowed	= FALSE;
@@ -938,7 +938,7 @@ void CWndGuildCtrlEx::UpdatePlayerList()
 		{
 			__MESSENGER_PLAYER stPlayer;
 			CGuildMember* pGuildMember = (CGuildMember*)iter->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 			PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer );
 			stPlayer.m_nJob	= pPlayerData->data.nJob;
 			stPlayer.m_nLevel = pPlayerData->data.nLevel;
@@ -949,7 +949,7 @@ void CWndGuildCtrlEx::UpdatePlayerList()
 			else
 				stPlayer.m_dwStatus = FRS_OFFLINE;
 
-			FLStrcpy( stPlayer.m_szName, _countof( stPlayer.m_szName ), pPlayerData->szPlayer );						//sun: 11, 캐릭터 정보 통합
+			FLStrcpy( stPlayer.m_szName, _countof( stPlayer.m_szName ), pPlayerData->szPlayer );						//sun: 11, Character info integration
 
 			m_vPlayerList.push_back(stPlayer);
 		}
@@ -1092,7 +1092,7 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_TYPE_ICON_X, pt.y ),  33, &pVertices, 0xffffffff );
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_ICON_X, pt.y ),  ( 19 + stPlayer.m_nJob - 24 ), &pVertices, 0xffffffff );
 		}
-		else if( prj.m_aJob[ stPlayer.m_nJob ].dwJobType == JTYPE_LEGEND_HERO ) //gmpbigsun(20110207) : #11442 3차직업아이콘
+		else if( prj.m_aJob[ stPlayer.m_nJob ].dwJobType == JTYPE_LEGEND_HERO ) //gmpbigsun(20110207) : #11442 3rd job icon
 		{
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_TYPE_ICON_X, pt.y ),  33, &pVertices, 0xffffffff );
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( JOB_ICON_X, pt.y ),  ( 19 + stPlayer.m_nJob - 32), &pVertices, 0xffffffff );
@@ -1201,7 +1201,7 @@ void CWndGuildCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 		{
 			CString szMessage;
 //			if( dwState == FRS_OFFLINE )
-				szMessage = prj.GetText( TID_GAME_NOTLOGIN );                               //"??? 님은 접속되어 있지 않습니다";
+				szMessage = prj.GetText( TID_GAME_NOTLOGIN );                               //"??? is not connected";
 
 			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_NOTLOGIN) );		
 		}

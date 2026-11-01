@@ -47,7 +47,7 @@ bool FLCStyleScript::CompileScript( FLCStyleReader & reader, map< string, FLExec
 	vector< FLCStyleReader::FLToken >::const_iterator it_end = v.end();
 	while( it != it_end )
 	{
-		// void 함수 시작	 
+		// void function start	 
 		const FLCStyleReader::FLToken ret = FLCStyleReader::PopToken( it, it_end );
 		if( ret.e == FLCStyleReader::EOF_VALUE )
 			break;
@@ -65,7 +65,7 @@ bool FLCStyleScript::CompileScript( FLCStyleReader & reader, map< string, FLExec
 		RELEASE_ASSERT( n2.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( n2.s.c_str(), ":" ) == 0 );
 
 
-		// 함수명
+		// Function name
 		const FLCStyleReader::FLToken func = FLCStyleReader::PopToken( it, it_end );
 		RELEASE_ASSERT( func.e == FLCStyleReader::NAME_VALUE );
 
@@ -81,11 +81,11 @@ bool FLCStyleScript::CompileScript( FLCStyleReader & reader, map< string, FLExec
 		const FLCStyleReader::FLToken open = FLCStyleReader::PopToken( it, it_end );
 		RELEASE_ASSERT( open.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( open.s.c_str(), "{" ) == 0 );
 
-		// 함수 내용
+		// Function body
 		FLExecuter_Sequence * p = compileProcess( it, it_end );
 		RELEASE_ASSERT( p != NULL );
 
-		// 함수 끝		// }
+		// Function end		// }
 		const FLCStyleReader::FLToken close = FLCStyleReader::PopToken( it, it_end );
 		RELEASE_ASSERT( close.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( close.s.c_str(), "}" ) == 0 );
 
@@ -129,7 +129,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						bIfPasing	= TRUE;
 
 						pIf			= new FLExecuter_If( r.l );
-						pIf->AddCondition( * new_IfSentence( it, it_end ) );							//조건 추가.
+						pIf->AddCondition( * new_IfSentence( it, it_end ) );							//Add condition.
 					}
 
 					// {}
@@ -153,7 +153,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 							return NULL;
 						}
 
-						//if의 끝인가?
+						//Is it the end of the if?
 						if( it == it_end || ::strcmp( (*it).s.c_str(), "else" ) != 0 && ::strcmp( (*it).s.c_str(), "it" ) != 0 )
 						{
 							pExec->AddExecuter( *pIf );
@@ -175,7 +175,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 					// ()
 					if( ::strcmp( (*it).s.c_str(), "if" ) == 0 )
 					{
-						pIf->AddCondition( * new_IfSentence( it, it_end ) );							//조건 추가.
+						pIf->AddCondition( * new_IfSentence( it, it_end ) );							//Add condition.
 					}
 
 					// {}
@@ -199,7 +199,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 							return NULL;
 						}
 
-						//if의 끝인가?
+						//Is it the end of the if?
 						if( it == it_end || ( ::strcmp( (*it).s.c_str(), "else" ) != 0 && ::strcmp( (*it).s.c_str(), "it" ) != 0 ) )
 						{
 							pExec->AddExecuter( *pIf );
@@ -231,7 +231,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 
 		case FLCStyleReader::SPECIAL_VALUE:
 			{
-				//상위 대괄호를 만났다면
+				//If the upper brace is encountered
 				const FLCStyleReader::FLToken c = FLCStyleReader::GetToken( it, it_end );
 				if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 				{
@@ -241,7 +241,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				}
 				--depth;
 
-				return pExec;					//한 depth가 끝났다.
+				return pExec;					//One depth has ended.
 			}
 			break;
 		case FLCStyleReader::NUMBERIC_VALUE:
@@ -295,7 +295,7 @@ FLExecuter_Sentence *
 FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
 	const FLCStyleReader::FLToken op		= FLCStyleReader::PopToken( it, it_end );
-	if( ::strcmp( op.s.c_str(), "if" ) != 0 )	//if문이 없습니다.
+	if( ::strcmp( op.s.c_str(), "if" ) != 0 )	//There is no if statement.
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문이 없습니다.", op.l, op.s.c_str() );
 		DEBUG_BREAK;
@@ -303,7 +303,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	}
 
 	const FLCStyleReader::FLToken start	= FLCStyleReader::PopToken( it, it_end );
-	if( ::strcmp( start.s.c_str(), "(" ) != 0 )		//if뒤에 (  가 없습니다. line
+	if( ::strcmp( start.s.c_str(), "(" ) != 0 )		//There is no (  after if. line
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 '('가 없습니다.", start.l, start.s.c_str() );
 		DEBUG_BREAK;
@@ -312,7 +312,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 
 	FLExecuter_Sentence * pSentence = new_Sentence( it, it_end );
 	//IExecuter * pSentence = new_Sentence( it, it_end );
-	if( pSentence == NULL )							//조건이 없습니다.
+	if( pSentence == NULL )							//There is no condition.
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 조건이 없거나 유효하지 않습니다.", op.l, op.s.c_str() );
 		DEBUG_BREAK;
@@ -320,7 +320,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	}
 
 	const FLCStyleReader::FLToken end	= FLCStyleReader::PopToken( it, it_end );
-	if( ::strcmp( end.s.c_str(), ")" ) != 0 )		//if뒤에 (  가 없습니다. line
+	if( ::strcmp( end.s.c_str(), ")" ) != 0 )		//There is no (  after if. line
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 ')'가 없습니다.", end.l, end.s.c_str() );
 		DEBUG_BREAK;
@@ -339,21 +339,21 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //	E_OPERATION_TYPE old			= NONE_OPERATION;
 //	FLExecuter_CalcVec * pCalcVec	= NULL;
 //
-//	// 인자가 연산이 아닌 경우
+//	// When the argument is not an operation
 //	IExecuter * pLeft				= new_Arg( it, it_end );
 //	const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// left 인자만 있네요
+//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// only a left argument here
 //	{
 //		pSentence->Add( *pLeft );
 //		return pSentence;
 //	}
 //
-//	//인자가 연산인 경우
+//	//When the argument is an operation
 //	for( ;; )
 //	{
-//		// 끝났다면
+//		// If finished
 //		const FLCStyleReader::FLToken op	= FLCStyleReader::GetToken( it, it_end );
-//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// left 인자만 있네요
+//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// only a left argument here
 //		{
 //			if( pCalcVec != NULL )
 //				pSentence->Add( *pCalcVec );
@@ -363,11 +363,11 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //		//skip op
 //		++it;
 //
-//		// operation type 체크
+//		// operation type check
 //		const E_OPERATION_TYPE curr	= GetOperationType( op.s );
 //		if( curr == NONE_OPERATION )
 //		{
-//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 유효하지 않은 기호 입니다.", op.l, op.s.c_str() );
+//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is an invalid symbol.", op.l, op.s.c_str() );
 //			DEBUG_BREAK;
 //			return NULL;
 //		}
@@ -377,13 +377,13 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //		IExecuter * pRight	= new_Arg( it, it_end );
 //
 //
-//		// 사칙 연산일 경우.
-//		if( old != curr && curr == CALC_OPERATION )			//연산 처음이면		NEW VEC 
+//		// If it is an arithmetic operation.
+//		if( old != curr && curr == CALC_OPERATION )			//if first of operation		NEW VEC 
 //		{
 //			pCalcVec		= new FLExecuter_CalcVec( op.l );
 //		}
 //
-//		if( curr == CALC_OPERATION )						//연산이면				VEC->add
+//		if( curr == CALC_OPERATION )						//if operation				VEC->add
 //		{
 //			FLExecuter_Calc * pCalc = new FLExecuter_Calc( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //			pCalcVec->Add( *pCalc );
@@ -393,7 +393,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //			continue;
 //		}
 //
-//		if( old != curr && old == CALC_OPERATION )			//연산 마지막이면		GROUP->add
+//		if( old != curr && old == CALC_OPERATION )			//if last of operation		GROUP->add
 //		{
 //			pSentence->Add( *pCalcVec );
 //
@@ -403,7 +403,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //			continue;
 //		}
 //
-//		// 사칙 연산 이외의 경우 
+//		// For cases other than arithmetic operations 
 //		pLeft					= new_Operation( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //
 //		pSentence->Add( * pLeft );
@@ -419,10 +419,10 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //	FLExecuter_Sentence * pSentence	= new FLExecuter_Sentence( 0 );
 //
 //
-//	// 인자가 연산이 아닌 경우
+//	// When the argument is not an operation
 //	IExecuter * pLeft				= new_Arg( it, it_end );
 //	const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// left 인자만 있네요
+//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// only a left argument here
 //	{
 //		pSentence->Add( *pLeft );
 //		return pSentence;
@@ -432,12 +432,12 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //	E_OPERATION_TYPE old			= NONE_OPERATION;
 //	FLExecuter_CalcVec * pCalcVec	= NULL;
 //
-//	//인자가 연산인 경우
+//	//When the argument is an operation
 //	for( ;; )
 //	{
-//		// 끝났다면
+//		// If finished
 //		const FLCStyleReader::FLToken op	= FLCStyleReader::GetToken( it, it_end );
-//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// left 인자만 있네요
+//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// only a left argument here
 //		{
 //			if( pCalcVec != NULL )
 //				pSentence->Add( *pCalcVec );
@@ -447,11 +447,11 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //		//skip op
 //		++it;
 //
-//		// operation type 체크
+//		// operation type check
 //		const E_OPERATION_TYPE curr	= GetOperationType( op.s );
 //		if( curr == NONE_OPERATION )
 //		{
-//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 유효하지 않은 기호 입니다.", op.l, op.s.c_str() );
+//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is an invalid symbol.", op.l, op.s.c_str() );
 //			DEBUG_BREAK;
 //			return NULL;
 //		}
@@ -461,13 +461,13 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //		IExecuter * pRight	= new_Arg( it, it_end );
 //
 //
-//		// 사칙 연산일 경우.
-//		if( old != curr && curr == CALC_OPERATION )			//연산 처음이면		NEW VEC 
+//		// If it is an arithmetic operation.
+//		if( old != curr && curr == CALC_OPERATION )			//if first of operation		NEW VEC 
 //		{
 //			pCalcVec		= new FLExecuter_CalcVec( op.l );
 //		}
 //
-//		if( curr == CALC_OPERATION )						//연산이면				VEC->add
+//		if( curr == CALC_OPERATION )						//if operation				VEC->add
 //		{
 //			FLExecuter_Calc * pCalc = new FLExecuter_Calc( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //			pCalcVec->Add( *pCalc );
@@ -477,7 +477,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //			continue;
 //		}
 //
-//		if( old != curr && old == CALC_OPERATION )			//연산 마지막이면		GROUP->add
+//		if( old != curr && old == CALC_OPERATION )			//if last of operation		GROUP->add
 //		{
 //			pSentence->Add( *pCalcVec );
 //
@@ -487,7 +487,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //			continue;
 //		}
 //
-//		// 사칙 연산 이외의 경우 
+//		// For cases other than arithmetic operations 
 //		pLeft					= new_Operation( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //
 //		pSentence->Add( * pLeft );
@@ -519,7 +519,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 		break;
 	case FLCStyleReader::SPECIAL_VALUE:
 		{
-			//숫자
+			//Number
 			if( ::strcmp( arg.s.c_str(), "+" ) == 0 || ::strcmp( arg.s.c_str(), "-" ) == 0 )
 			{
 				const FLCStyleReader::FLToken num = FLCStyleReader::PopToken( it, it_end );
@@ -535,7 +535,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 					return new FLExecuter_Number( num.l, ::atoi( num.s.c_str() ) * -1 );
 			}
 
-			// 괄호 시작
+			// Parenthesis start
 			if( ::strcmp( arg.s.c_str(), "(" ) != 0 )
 			{
 				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 괄호 시작'('이 없습니다.", arg.l, arg.s.c_str() );
@@ -545,7 +545,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 
 			IExecuter * pNew	= new_Sentence( it, it_end );
 			const FLCStyleReader::FLToken close = FLCStyleReader::PopToken( it, it_end );
-			if( ::strcmp( close.s.c_str(), ")" ) != 0 )					//닫히는 부분이 없네요.
+			if( ::strcmp( close.s.c_str(), ")" ) != 0 )					//There is no closing part.
 			{
 				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 괄호 끝')'이 없습니다.", close.l, close.s.c_str() );
 				DEBUG_BREAK;
@@ -580,7 +580,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 //		return new FLExecuter_Calc( line, l, op, r );
 //	
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 사칙연산도 비교연산도 아닙니다. ]", line, op.c_str() );
+//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is neither an arithmetic nor a comparison operation. ]", line, op.c_str() );
 //	DEBUG_BREAK;
 //	return NULL;
 //}
@@ -589,7 +589,7 @@ FLExecuter_Function *
 FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
 	const FLCStyleReader::FLToken s		= FLCStyleReader::PopToken( it, it_end );	
-	if( ::strcmp( s.s.c_str(), "(" ) != 0 )		// 함수 시작이 없습니다.
+	if( ::strcmp( s.s.c_str(), "(" ) != 0 )		// There is no function start.
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) 함수 시작'('이 없습니다.", s.l, name.c_str() );
 		DEBUG_BREAK;
@@ -599,14 +599,14 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 	FLExecuter_Function * func	= new FLExecuter_Function( s.l, name );
 	for( ;; )
 	{
-		//함수 끝
+		//Function end
 		if( ::strcmp( (*it).s.c_str(), ")" ) == 0 )
 		{
 			++it;
 			break;
 		}
 
-		// arg 시작
+		// arg start
 		IExecuter * arg			= new_Sentence( it, it_end );
 		if( arg == NULL )
 		{
@@ -617,7 +617,7 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 
 		func->AddArgs( *arg );
 
-		// 인자가 더 있으면
+		// If there are more arguments
 		if( ::strcmp( (*it).s.c_str(), "," ) == 0 )
 		{
 			++it;
@@ -705,7 +705,7 @@ int FLExecuter_Function::Execute()
 	// execute
 	if( GetNPCScriptInstance().m_pInfo == NULL )			
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T("[ line(%u) func(%s) : ]"), m_line, m_strFuntion.c_str() );	//  CWorldDialog::Run 재귀 호출로 인해 NULL이 될수도 있다.
+		//FLERROR_LOG( PROGRAM_NAME, _T("[ line(%u) func(%s) : ]"), m_line, m_strFuntion.c_str() );	//  May be NULL due to the recursive call of CWorldDialog::Run.
 		//DEBUG_BREAK;
 		return 0;
 	}
@@ -720,7 +720,7 @@ int FLExecuter_Function::Execute()
 //{
 //	if( FLCStyleScript::GetOperationType( op ) != CALC_OPERATION )
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 연산 인자 입니다.]", l.GetLine(), op.c_str() );
+//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation argument.]", l.GetLine(), op.c_str() );
 //		DEBUG_BREAK;
 //	}
 //}
@@ -762,7 +762,7 @@ int FLExecuter_Function::Execute()
 //
 //	DebugOutput( "[%06d] %d (%s) %d ", m_line, nl, op.c_str(), nr );
 //
-//	// 산술 연산
+//	// Arithmetic operation
 //	if( ::strcmp( op.c_str(), "+" ) == 0 )
 //	{
 //		return nl + nr;
@@ -780,7 +780,7 @@ int FLExecuter_Function::Execute()
 //		return nl * nr;
 //	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 연산 인자 입니다.]", l.GetLine(), op.c_str() );
+//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation argument.]", l.GetLine(), op.c_str() );
 //	DEBUG_BREAK;
 //	return 0;
 //}
@@ -826,7 +826,7 @@ int FLExecuter_Function::Execute()
 //{
 //	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 //
-//	//// 비교연산
+//	//// Comparison operation
 //	if( ::strcmp( op.c_str(), "==" ) == 0 )
 //	{
 //		return l.Execute() == r.Execute();
@@ -856,7 +856,7 @@ int FLExecuter_Function::Execute()
 //		return l.Execute() > r.Execute();
 //	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 비교 인자 입니다.]", l.GetLine(), op.c_str() );
+//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid comparison argument.]", l.GetLine(), op.c_str() );
 //	DEBUG_BREAK;
 //	return 0;
 //}
@@ -934,7 +934,7 @@ int FLExecuter_If::Get_GotoIndex()
 		if( p->Execute() != 0 )
 			return i;
 	}
-	return -1;			//조건이 업는경우 마지막 else 조건이다
+	return -1;			//If there is no condition, it is the last else condition
 }
 
 int FLExecuter_If::Execute()
@@ -942,7 +942,7 @@ int FLExecuter_If::Execute()
 	const int i			= Get_GotoIndex();
 	if( i == -1 )
 	{
-		if( m_pLastElseProcess != NULL )			//마지막 ELSE가 있다면
+		if( m_pLastElseProcess != NULL )			//If there is a last ELSE
 			return m_pLastElseProcess->Execute();
 
 		return 0;
@@ -987,7 +987,7 @@ int FLExecuter_If::Execute()
 //		return;
 //	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 연산 객체 입니다.]", p.GetLine(), p.m_op.c_str() );
+//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation object.]", p.GetLine(), p.m_op.c_str() );
 //	DEBUG_BREAK;
 //}
 //
@@ -995,7 +995,7 @@ int FLExecuter_If::Execute()
 //{
 //	if( m_vecMulDiv.empty() == true && m_vecSumSub.empty() == true )
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) 연산할 것이 없습니다 ]", GetLine() );
+//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) nothing to compute ]", GetLine() );
 //		DEBUG_BREAK;
 //		return 0;
 //	}
@@ -1037,7 +1037,7 @@ int FLExecuter_If::Execute()
 //		return left;
 //	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) 연산할 것이 없습니다 ]", GetLine() );
+//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) nothing to compute ]", GetLine() );
 //	DEBUG_BREAK;
 //	return 0;
 //}
@@ -1140,7 +1140,7 @@ int FLExecuter_LogicCmp::execute( IExecuter & l, const std::string & op, IExecut
 {
 	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 
-	//// 비교연산
+	//// Comparison operation
 	if( ::strcmp( op.c_str(), "==" ) == 0 )
 	{
 		return l.Execute() == r.Execute();
@@ -1201,7 +1201,7 @@ int FLExecuter_ArithmeticCmp::execute( IExecuter & l, const std::string & op, IE
 {
 	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 
-	//// 비교연산
+	//// Comparison operation
 	if( ::strcmp( op.c_str(), "<=" ) == 0 )
 	{
 		return l.Execute() <= r.Execute();
@@ -1270,7 +1270,7 @@ int FLExecuter_CalcAddSub::execute( IExecuter & l, const std::string & op, IExec
 {
 	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 
-	//// 비교연산
+	//// Comparison operation
 	if( ::strcmp( op.c_str(), "+" ) == 0 )
 	{
 		return l.Execute() + r.Execute();
@@ -1328,7 +1328,7 @@ int FLExecuter_CalcMulDiv::execute( IExecuter & l, const std::string & op, IExec
 {
 	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 
-	//// 비교연산
+	//// Comparison operation
 	if( ::strcmp( op.c_str(), "*" ) == 0 )
 	{
 		return l.Execute() <= r.Execute();
@@ -1356,16 +1356,16 @@ FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator 
 {
 	FLExecuter_Sentence * pSentence	= new FLExecuter_Sentence( 0 );
 
-	// 인자가 연산이 아닌 경우
+	// When the argument is not an operation
 	IExecuter * pLeft				= new_Arg( it, it_end );
 	const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// left 인자만 있네요
+	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// only a left argument here
 	{
 		pSentence->Add( *pLeft );
 		return pSentence;
 	}
 
-	FLExecuter_CalcSequence * pOneSentence	= new_TryLogicCmpSentence( pLeft, it, it_end );		//최우선순위 연산 시도.
+	FLExecuter_CalcSequence * pOneSentence	= new_TryLogicCmpSentence( pLeft, it, it_end );		//Attempt highest-priority operation.
 	if( pOneSentence == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T("[ ComplieScript line(%d) : (%s) ]"), pLeft->GetLine(), (*it).s.c_str() );
@@ -1383,7 +1383,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 	RELEASE_ASSERT( pLeft != NULL );
 
 	const FLCStyleReader::FLToken token = FLCStyleReader::GetToken( it, it_end );
-	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 		return NULL;
 
 	FLExecuter_CalcSequence * pSequence	= NULL;
@@ -1391,15 +1391,15 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 	for( ;; )
 	{
 		const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-		if( FLCStyleScript::GetOperationType( op.s ) != LOGIC_CALC_OPERATION )		//1. 하위 우선순위 연산을 검색
+		if( FLCStyleScript::GetOperationType( op.s ) != LOGIC_CALC_OPERATION )		//1. Search for lower-priority operations
 		{
-			//하위 트리를 찾는다.
+			//Find the lower tree.
 			left						= new_TryArithmeticCmpSentence( left, it, it_end );	
-			if( left == NULL )					//2. 종료?
+			if( left == NULL )					//2. End?
 				return pSequence;
 
 			const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			{
 				if( pSequence == NULL)
 					pSequence					= new FLExecuter_CalcSequence( left->GetLine() );
@@ -1412,17 +1412,17 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 
 		FLCStyleReader::PopToken( it, it_end );
 
-		// 다음 우선순위가 있나 찾아본다.
+		// Check whether there is a next priority.
 		IExecuter * nextLeft			= new_Arg( it, it_end );
 		RELEASE_ASSERT( nextLeft != NULL );
 
-		IExecuter * right				= new_TryArithmeticCmpSentence( nextLeft, it, it_end );	//@@@@@@@@@재귀호출???????
+		IExecuter * right				= new_TryArithmeticCmpSentence( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
 		if( right == NULL )		
 			right						= nextLeft;
 
 		RELEASE_ASSERT( right != NULL );
 
-		// 하나의 이항 연산이 완성됨.
+		// One binary operation is complete.
 		IExecuter_BinaryOperation * pCalc		= new FLExecuter_LogicCmp( left->GetLine(), *left, op.s, *right );
 		RELEASE_ASSERT( pCalc != NULL );
 		if( pSequence == NULL)
@@ -1431,7 +1431,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 
 		left							= pCalc;
 
-		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			return pSequence;
 	}
 }
@@ -1441,7 +1441,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 	RELEASE_ASSERT( pLeft != NULL );
 
 	const FLCStyleReader::FLToken token= FLCStyleReader::GetToken( it, it_end );
-	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 	{
 		return NULL;
 	}
@@ -1451,15 +1451,15 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 	for( ;; )
 	{
 		const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-		if( FLCStyleScript::GetOperationType( op.s ) != ARITHMETIC_COMPARE_OPERATION )		//1. 하위 우선순위 연산을 검색
+		if( FLCStyleScript::GetOperationType( op.s ) != ARITHMETIC_COMPARE_OPERATION )		//1. Search for lower-priority operations
 		{
-			//하위 트리를 찾는다.
+			//Find the lower tree.
 			left						= new_TryCalcAddSub( left, it, it_end );	
-			if( left == NULL )					//2. 종료?
+			if( left == NULL )					//2. End?
 				return pSequence;
 
 			const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			{
 				if( pSequence == NULL)
 					pSequence					= new FLExecuter_CalcSequence( left->GetLine() );
@@ -1472,18 +1472,18 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 
 		FLCStyleReader::PopToken( it, it_end );
 
-		// 다음 우선순위가 있나 찾아본다.
+		// Check whether there is a next priority.
 		IExecuter * nextLeft			= new_Arg( it, it_end );
 		RELEASE_ASSERT( nextLeft != NULL );
 				
-		IExecuter * right				= new_TryCalcAddSub( nextLeft, it, it_end );	//@@@@@@@@@재귀호출???????
+		IExecuter * right				= new_TryCalcAddSub( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
 		if( right == NULL )		
 			right						= nextLeft;
 
 		RELEASE_ASSERT( right != NULL );
 		
 
-		// 하나의 이항 연산이 완성됨.
+		// One binary operation is complete.
 		IExecuter_BinaryOperation * pCalc		= new FLExecuter_ArithmeticCmp( left->GetLine(), *left, op.s, *right );
 		RELEASE_ASSERT( pCalc != NULL );
 		if( pSequence == NULL)
@@ -1492,7 +1492,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 
 		left							= pCalc;
 
-		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			return pSequence;
 	}
 }
@@ -1503,7 +1503,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 	RELEASE_ASSERT( pLeft != NULL );
 
 	const FLCStyleReader::FLToken token= FLCStyleReader::GetToken( it, it_end );
-	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 	{
 		return NULL;
 	}
@@ -1513,15 +1513,15 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 	for( ;; )
 	{
 		const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-		if( FLCStyleScript::GetOperationType( op.s ) != CALC_ADD_SUB_OPERATION )		//1. 하위 우선순위 연산을 검색
+		if( FLCStyleScript::GetOperationType( op.s ) != CALC_ADD_SUB_OPERATION )		//1. Search for lower-priority operations
 		{
-			//하위 트리를 찾는다.
+			//Find the lower tree.
 			left						= new_TryCalcMulDiv( left, it, it_end );	
-			if( left == NULL )					//2. 종료?
+			if( left == NULL )					//2. End?
 				return pSequence;
 
 			const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+			if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			{
 				if( pSequence == NULL)
 					pSequence					= new FLExecuter_CalcSequence( left->GetLine() );
@@ -1534,15 +1534,15 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 
 		FLCStyleReader::PopToken( it, it_end );
 
-		// 다음 우선순위가 있나 찾아본다.
+		// Check whether there is a next priority.
 		IExecuter * nextLeft			= new_Arg( it, it_end );
 		RELEASE_ASSERT( nextLeft != NULL );
 
-		IExecuter * right				= new_TryCalcMulDiv( nextLeft, it, it_end );	//@@@@@@@@@재귀호출???????
+		IExecuter * right				= new_TryCalcMulDiv( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
 		if( right == NULL )		
 			right						= nextLeft;
 
-		// 하나의 이항 연산이 완성됨.
+		// One binary operation is complete.
 		IExecuter_BinaryOperation * pCalc		= new FLExecuter_CalcAddSub( left->GetLine(), *left, op.s, *right );
 		RELEASE_ASSERT( pCalc != NULL );
 		if( pSequence == NULL )
@@ -1551,7 +1551,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 
 		left							= pCalc;
 
-		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			return pSequence;
 	}
 }
@@ -1561,7 +1561,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcMulDiv( IExecuter * pLeft, 
 	RELEASE_ASSERT( pLeft != NULL );
 
 	const FLCStyleReader::FLToken token= FLCStyleReader::GetToken( it, it_end );
-	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+	if( FLCStyleScript::IsSentenceEnd( token.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 	{
 		return NULL;
 	}
@@ -1571,7 +1571,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcMulDiv( IExecuter * pLeft, 
 	for( ;; )
 	{
 		const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-		if( FLCStyleScript::GetOperationType( op.s ) != CALC_MUL_DIV_OPERATION )		//1. 하위 우선순위 연산을 검색
+		if( FLCStyleScript::GetOperationType( op.s ) != CALC_MUL_DIV_OPERATION )		//1. Search for lower-priority operations
 		{
 			return pSequence;
 		}
@@ -1581,7 +1581,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcMulDiv( IExecuter * pLeft, 
 		IExecuter * right				= new_Arg( it, it_end );
 		RELEASE_ASSERT( right != NULL );
 
-		// 하나의 이항 연산이 완성됨.
+		// One binary operation is complete.
 		IExecuter_BinaryOperation * pCalc		= new FLExecuter_CalcMulDiv( left->GetLine(), *left, op.s, *right );
 		RELEASE_ASSERT( pCalc != NULL );
 		if( pSequence == NULL )
@@ -1590,7 +1590,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcMulDiv( IExecuter * pLeft, 
 
 		left							= pCalc;
 
-		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//단항이 들어온다.  // 없애면 NULL이 나간다.
+		if( FLCStyleScript::IsSentenceEnd( op.s ) == true )				//A unary comes in.  // If removed, NULL goes out.
 			return pSequence;
 	}
 }

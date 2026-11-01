@@ -16,20 +16,20 @@ public:
 	int		m_nResWidth;
 	int		m_nResHeight;
 //	float	m_fMusicVolume;
-	int		m_nTextureQuality;		// 텍스쳐 품질 높음0,중간1,낮음2
-	int		m_nViewArea;			// 시야범위 멀리0,중간1,가깝게2
-	int		m_nObjectDetail;		// 오브젝트 표현수준 높음0,중간1,낮음2
-	int     m_nObjectDistant;       // 오브젝트 거리  높음0,중간1,낮음2
-	int     m_nShadow; // 그림자 
-	int		m_nToggleScreen;		// 알트엔터 가능/못가능.  이건 유저들은 모른다.
+	int		m_nTextureQuality;		// Texture quality high 0, medium 1, low 2
+	int		m_nViewArea;			// View range far 0, medium 1, near 2
+	int		m_nObjectDetail;		// Object detail level high 0, medium 1, low 2
+	int     m_nObjectDistant;       // Object distance high 0, medium 1, low 2
+	int     m_nShadow; // Shadow
+	int		m_nToggleScreen;		// Alt+Enter enabled/disabled.  Users don't know about this.
 	BOOL    m_bOperator;
 	DWORD   m_dwChatFilter[MAX_CAHTFILTER];
 	DWORD   m_dwChatFilterEtc;
-	int		m_nBloom;				// 뽀샤시 효과.	
-	int		m_nMonName;		// 몬스터 이름 On / Off
-	int		m_nPlayerName;		    // 자신 이름 On / Off
-	int		m_nOtherPlayerName;		// 다른 플레이어 이름 On / Off
-	int		m_nToolTipTexture;		// 툴팁 인터페이스 바꾸기
+	int		m_nBloom;				// Soft glow effect.
+	int		m_nMonName;		// Monster name On / Off
+	int		m_nPlayerName;		    // Own name On / Off
+	int		m_nOtherPlayerName;		// Other players' names On / Off
+	int		m_nToolTipTexture;		// Change tooltip interface
 	int		m_nToolTipText;
 #ifdef __SFX_OPT
 	int		m_nSfxLevel;	
@@ -41,34 +41,34 @@ public:
 	float	m_fBGMVolume;
 //#endif //__YADDSOUND
 
-	// 윈도 옵션
+	// Window options
 	int     m_nWindowAlpha; // 0 ~ 255
-	int     m_nWindowEffect; // 0(일반), 1(반투명), 2(사각)
+	int     m_nWindowEffect; // 0 (normal), 1 (translucent), 2 (square)
 
-	// 속어 단어 필터
-	int     m_nSlangWord; // 0(교체), 1(숨김)
+	// Slang word filter
+	int     m_nSlangWord; // 0 (replace), 1 (hide)
 
-	// 채팅 명령어
-	int     m_nChatCommand; // 0(한글 풀문장),1(한글축약어),2(영문풀문장),3(영문축약어)
+	// Chat commands
+	int     m_nChatCommand; // 0 (Korean full sentence), 1 (Korean abbreviation), 2 (English full sentence), 3 (English abbreviation)
 	
-	// 초보자 도움말(채팅창에 나오는 것)
+	// Beginner help (shown in the chat window)
 	int     m_nInstantHelp; // 
 	
-	// 인터페이스 방식
-	int		m_nInterface;	// 0 : 구버전 1 : 신버전(우클릭으로 카메라 회전하는..)
-	BOOL	m_bRollEffect;	// 비행시 롤링 효과.
+	// Interface mode
+	int		m_nInterface;	// 0: old version, 1: new version (rotate camera with right click..)
+	BOOL	m_bRollEffect;	// Rolling effect while flying.
 	
-	BOOL	m_bSay;			// 귀속말 승인 / 거부
-	BOOL	m_bTrade;		// 거래 승인 / 거부
-	BOOL	m_bParty;		// 파티 승인 / 거부
-	BOOL	m_bShout;		// 외치기 표시 ON / OFF
-	BOOL	m_bMessengerJoin; // Messenger 알림 표시 On / Off
-	BOOL	m_bMessenger;	// Messenger 승인 / 거부
-	BOOL	m_bBattleBGM;	// 전투 음악 ON / OFF
+	BOOL	m_bSay;			// Whisper accept / reject
+	BOOL	m_bTrade;		// Trade accept / reject
+	BOOL	m_bParty;		// Party accept / reject
+	BOOL	m_bShout;		// Shout display ON / OFF
+	BOOL	m_bMessengerJoin; // Messenger notification display On / Off
+	BOOL	m_bMessenger;	// Messenger accept / reject
+	BOOL	m_bBattleBGM;	// Battle music ON / OFF
 	BOOL	m_bGameGradeRendering;
 
-	int		m_nSer;		// 이전에 접속했던 서버
-	int		m_nMSer;	// 이전에 접속했던 멀티 서버
+	int		m_nSer;		// Previously connected server
+	int		m_nMSer;	// Previously connected multi server
 	
 	BOOL    m_bSaveAccount;
 	TCHAR   m_szAccount[ 64 ];
@@ -80,8 +80,8 @@ public:
 	int		m_nGuide2;	
 	int		m_nGuide3;	
 
-	int		m_nTutorialLv;	//sun: 12, 튜토리얼 개선
-	BOOL	m_bViewMask;	//sun: 12, 옵션창 개선
+	int		m_nTutorialLv;	//sun: 12, Tutorial improvement
+	BOOL	m_bViewMask;	//sun: 12, Options window improvement
 #ifdef PAT_LOOTOPTION
 	int		m_nLootType;
 #endif
@@ -104,14 +104,14 @@ public:
 	BOOL	m_bAutoAttack;
 	int*	m_pGuide;
 	
-	//sun: 밝기, 감마, 명암 조절 Neuz
+	//sun: Brightness, gamma, contrast adjustment Neuz
 	int     m_nOverBright;
 	float	m_fGamma;
 	float   m_fContrast;
 	
-	int m_BuffStatusMode;	// sun 8차 버프창 관련 적용
+	int m_BuffStatusMode;	// sun 8th: buff window related change
 
-	BOOL	m_bZoomLimit;	//sun: 11, 줌옵션 추가	// 줌 제한 여부
+	BOOL	m_bZoomLimit;	//sun: 11, Added zoom option  // Whether zoom is limited
 
 	COption();
 	~COption();
@@ -123,10 +123,10 @@ public:
 	int LoadToolTip( LPCTSTR szFileName );
 #endif // _DEBUG
 	
-//sun: Wide및 고해상도 추가
+//sun: Added Wide and high resolution
 	void CheckResolution();
 
-	//gmpbigsun( 20120621 ) : 기동시 nprotect기동이후에 클라Show
+	//gmpbigsun( 20120621 ): on startup, show the client after nprotect starts
 	BOOL m_bFullScreenOldData;
 
 	void	SetStartFullScreenMode( const bool bFull )	{	m_bStartFullScreen = bFull;	}

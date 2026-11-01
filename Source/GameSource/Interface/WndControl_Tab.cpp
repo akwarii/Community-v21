@@ -3,7 +3,7 @@
 #include "WndControl_Tab.h"
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndTabCtrl::CWndTabCtrl()
 :	m_nCurSelect( NULL )
@@ -15,7 +15,7 @@ CWndTabCtrl::CWndTabCtrl()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndTabCtrl::~CWndTabCtrl()
 {
@@ -27,8 +27,8 @@ CWndTabCtrl::~CWndTabCtrl()
 
 
 //---------------------------------------------------------------------------------------------
-// 생성하기
-// param	: 윈도우 스타일, 영역, 부모 윈도우, 윈도우 아이디
+// Create
+// param	: window style, area, parent window, window id
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 BOOL CWndTabCtrl::Create(DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID)
@@ -38,13 +38,13 @@ BOOL CWndTabCtrl::Create(DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, 
 
 
 //---------------------------------------------------------------------------------------------
-// 일반 탭 컨트롤 텍스쳐 로드
+// Load normal tab control textures
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::LoadTabTexture()
 {
-	// 탭 텍스쳐 목록
+	// Tab texture list
 	//"WndTabTile00.bmp"
 	//"WndTabTile01.bmp"
 	//"WndTabTile02.bmp"
@@ -63,7 +63,7 @@ void CWndTabCtrl::LoadTabTexture()
 		strTexture = _T("");
 	}
 
-	// 선택 탭 텍스쳐 목록
+	// Selected tab texture list
 	//"WndTabTile10.bmp"
 	//"WndTabTile11.bmp"
 	//"WndTabTile12.bmp"
@@ -84,13 +84,13 @@ void CWndTabCtrl::LoadTabTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 인벤토리 탭 컨트롤 텍스쳐 로드
+// Load inventory tab control textures
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::LoadInventoryTabTexture()
 {
-	// 텍스쳐 목록
+	// Texture list
 	//"WndInventab01.tga"
 	//"WndInventab02.tga"
 	
@@ -100,7 +100,7 @@ void CWndTabCtrl::LoadInventoryTabTexture()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 전 초기화
+// Initialize before update
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -132,8 +132,8 @@ void CWndTabCtrl::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 삽입
-// param	: nItem, 탭 컨트롤 아이템
+// Insert item
+// param	: nItem, tab control item
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
@@ -175,8 +175,8 @@ BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 
 
 //---------------------------------------------------------------------------------------------
-// 탭의 사각영역 구하기
-// param	: 렌더러
+// Get the rectangle area of the tab
+// param	: renderer
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
@@ -184,15 +184,15 @@ CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
 	CRect rtRect( 0, 0 ,0 ,0 );
 	
 	rtRect = GetWindowRect();
-	rtRect.right -= 15;	// 스크롤 바 때문에 왼쪽으로 민거 같음 ㅡㅡ 이런 젠장...
+	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh) damn...
 
 	return rtRect;
 }
 
 
 //---------------------------------------------------------------------------------------------
-// 인벤토리 탭 그리기
-// param	: 렌더러
+// Draw inventory tab
+// param	: renderer
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
@@ -203,7 +203,7 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
 
-	if(nParent != APP_INVENTORY)	// 인벤토리가 아니라면
+	if(nParent != APP_INVENTORY)	// If it is not the inventory
 		return;
 
 	PFONTCOLOR_WNDTABCTRL pFontColorWndTabCtrl = g_WndFontColorManager->GetWndTabCtrl();
@@ -360,8 +360,8 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 선택 된 탭 그리기
-// param	: 렌더러
+// Draw selected tab
+// param	: renderer
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
@@ -404,11 +404,11 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 
 		for( UINT nBlockCount = 0; nBlockCount < nOneTabBlockCount; nBlockCount++ )
 		{
-			if( 0 == nBlockCount )								// 왼쪽 끝
+			if( 0 == nBlockCount )								// Left end
 				m_TextureTabSelect[ 0 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			else if( (nOneTabBlockCount - 1) == nBlockCount )	// 오른쪽 끝
+			else if( (nOneTabBlockCount - 1) == nBlockCount )	// Right end
 				m_TextureTabSelect[ 5 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			else												// 가온데 텍스쳐
+			else												// Center texture
 				m_TextureTabSelect[ 1 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 
 			ptLeftTop.x += pTexture->m_size.cx ;	
@@ -480,8 +480,8 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 탭 그리기
-// param	: 렌더러
+// Draw tab
+// param	: renderer
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
@@ -518,11 +518,11 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 	{
 		for( UINT nBlockCount = 0; nBlockCount < nOneTabBlockCount; nBlockCount++ )
 		{
-			if( 0 == nBlockCount )								// 왼쪽 끝
+			if( 0 == nBlockCount )								// Left end
 				m_TextureTab[ 0 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			else if( (nOneTabBlockCount - 1) == nBlockCount )	// 오른쪽 끝
+			else if( (nOneTabBlockCount - 1) == nBlockCount )	// Right end
 				m_TextureTab[ 5 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			else												// 가온데 텍스쳐
+			else												// Center texture
 				m_TextureTab[ 1 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 
 			ptLeftTop.x += pTexture->m_size.cx; 
@@ -532,8 +532,8 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
@@ -547,8 +547,8 @@ void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 이미지 추가하기
-// param	: 윈도우 탭 영역 ...
+// Add background image
+// param	: window tab area ...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
@@ -576,7 +576,7 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
 
-		if( NULL == nIndex)	// 모든 이미지의 크기가 같다는 전제
+		if( NULL == nIndex)	// Assumes all images are the same size
 		{
 			nImageWidth		= lpImage[nIndex]->size.cx;
 			nImageHeight	= lpImage[nIndex]->size.cy;
@@ -632,8 +632,8 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 
 
 //---------------------------------------------------------------------------------------------
-// 탭 버튼 이미지 추가하기
-// param	: 윈도우 탭 영역 ...
+// Add tab button image
+// param	: window tab area ...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
@@ -686,9 +686,9 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 	{
 		for( UINT nBlockCount = 0; nBlockCount < nOneTabBlockCount; nBlockCount++ )
 		{
-			if( 0 == nBlockCount )	// 왼쪽 끝
+			if( 0 == nBlockCount )	// Left end
 				PaintTexture( pDest, lpImage[ 0 ], ptLeftTop, sizeSurface, d3dFormat );
-			else if( (nOneTabBlockCount - 1) == nBlockCount )	// 오른쪽 끝
+			else if( (nOneTabBlockCount - 1) == nBlockCount )	// Right end
 				PaintTexture( pDest, lpImage[ 5 ], ptLeftTop, sizeSurface, d3dFormat );
 			else 
 				PaintTexture( pDest, lpImage[ 1 ], ptLeftTop, sizeSurface, d3dFormat );
@@ -700,15 +700,15 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 
 
 //---------------------------------------------------------------------------------------------
-// 스킨 텍스쳐 추가
-// param	: 윈도우 탭 영역 ...
+// Add skin texture
+// param	: window tab area ...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
 	CRect rtRect = GetWindowRect( TRUE );
 	rtRect += ( m_pParentWnd->GetClientRect( TRUE ).TopLeft() - m_pParentWnd->GetWindowRect( TRUE ).TopLeft() );
-	rtRect.right -= 15;	// 스크롤 바 때문에 왼쪽으로 민거 같음 ㅡㅡ 이런 젠장...
+	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh) damn...
 
 	AdditionalSkinTexture_Background( rtRect, pDest, sizeSurface, d3dFormat );
 }

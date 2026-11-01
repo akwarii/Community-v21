@@ -7,14 +7,14 @@ extern	CDPCertified	g_dpCertified;
 #include "../Common/FLServerDescription.h"
 
 /****************************************************
-  WndId : APP_MESSENGER_SEARCH - 사용자검색
-  CtrlId : WIDC_STATIC_ID - 아이디검색
+  WndId : APP_MESSENGER_SEARCH - User search
+  CtrlId : WIDC_STATIC_ID - ID search
   CtrlId : WIDC_EDIT_ID - 
-  CtrlId : WIDC_STATIC_SERVER - 서버별검색
+  CtrlId : WIDC_STATIC_SERVER - Search by server
   CtrlId : WIDC_COMBOBOX_SERVER - 
-  CtrlId : WIDC_STATIC_SEX - 성별검색
-  CtrlId : WIDC_RADIO_MALE - 남
-  CtrlId : WIDC_RADIO_FEMALE - 여
+  CtrlId : WIDC_STATIC_SEX - Search by gender
+  CtrlId : WIDC_RADIO_MALE - Male
+  CtrlId : WIDC_RADIO_FEMALE - Female
   CtrlId : WIDC_BUTTON_OK - Button
   CtrlId : WIDC_BUTTON_CANCLE - Button
   CtrlId : WIDC_LIST - 
@@ -32,7 +32,7 @@ void CWndMessengerSearch::OnDraw( C2DRender* p2DRender )
 void CWndMessengerSearch::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndComboBox* pWndComboBox = (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX_SERVER );
 	
@@ -44,11 +44,11 @@ void CWndMessengerSearch::OnInitialUpdate()
 //	m_wndFriend.InitItem( g_pPlayer->m_nJob, g_pPlayer->m_nJob, g_pPlayer->m_aJobSkill, APP_MESSENGER_SEARCH );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"친구";
+	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"Friend";
 	tabTabItem.pWndBase = &m_wndFriend;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 
-	// 서버별 리스트 넣기
+	// Fill in per-server list
 	pWndComboBox->AddString( "All Server" );
 
 	ServerDescVec vecServerDesc;
@@ -64,7 +64,7 @@ void CWndMessengerSearch::OnInitialUpdate()
 	pWndComboBox->SetCurSel( 0 );
 
 
-	// 남 / 여 / 모두
+	// Male / Female / All
 	CWndButton* pWndButton[ 3 ];
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO_MALE );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO_FEMALE );
@@ -75,21 +75,21 @@ void CWndMessengerSearch::OnInitialUpdate()
 	
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_SEARCH, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

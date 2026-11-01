@@ -30,10 +30,10 @@ private:
 #define	MAX_EVENT_TITLE		100
 typedef	struct	_EVENT_GENERIC
 {
-	int	nId;	// 이벤트 번호, 500이 시작, 최대는 531
-	int	nFlag;		// 이벤트 플레그, 1값을 (이벤트 번호 - 500) 왼쪽 시프트
-	time_t	tStart;		// 시작 시간
-	time_t	tEnd;		// 끝 시간
+	int	nId;	// Event number, starts at 500, maximum is 531
+	int	nFlag;		// Event flag, 1 shifted left by (event number - 500)
+	time_t	tStart;		// Start time
+	time_t	tEnd;		// End time
 	FLOAT	fExpFactor;
 	FLOAT	fItemDropRate;
 	char	pszTitle[MAX_EVENT_TITLE];
@@ -52,51 +52,51 @@ typedef	struct	_EVENT_GENERIC
 class CEventItem
 {
 private:
-	int		m_nMax;		// 일일 최대 드롭
+	int		m_nMax;		// Maximum drops per day
 	DWORD	m_adwInterval[24];
 	DWORD	m_dwTimeout;
 	LONG	m_lSkip;
 public:
-	DWORD	m_dwItemId;		// 아이템 번호
-	int		m_nNum;		// 일회 최대 드롭
+	DWORD	m_dwItemId;		// Item number
+	int		m_nNum;		// Maximum drops per time
 public:
 //
 	CEventItem();
 	CEventItem( DWORD dwItemId, int nMax, int nNum );
 	virtual	~CEventItem()	{}
 //	op
-	BOOL	IsTimeout( int nHour );		// 드롭 주기 인가?
-	void	Skip( LONG lSkip );		// 드롭 주기에 드롭 무시 회수 설정
+	BOOL	IsTimeout( int nHour );		// Is it a drop cycle?
+	void	Skip( LONG lSkip );		// Set the number of drops to ignore in the drop cycle
 	void	Serialize( CAr & ar );
 };
-// 코어 서버에는 프로젝트를 로딩하지 않으므로
-// 트랜스 서버에서 객체를 관리한다.
+// Because the project is not loaded on the core server
+// The trans server manages the objects.
 
 #ifdef __EVENT_0117
-typedef	struct	_REGION_GENERIC		// 스폰 이벤트 (아이템, 몬스터)에 쓰기 위한 영역 정보
+typedef	struct	_REGION_GENERIC		// Area info used for spawn events (items, monsters)
 {
-	int		nLevel;	// 영역 레벨
-	DWORD	dwWorldId;		// 월드 번호
-	CRespawnInfo* pi;	// 참조 영역
+	int		nLevel;	// Area level
+	DWORD	dwWorldId;		// World number
+	CRespawnInfo* pi;	// Reference area
 }	REGION_GENERIC,	*PREGION_GENERIC;
 
 class CSpawn
 {
 private:
-	int		m_nMax;		// 일일 최대 스폰
-	float	m_fRatio;	// 최저 레벨 영역에 대비 최고레벨의 스폰 확률
-	DWORD	m_dwInterval;	// 스폰 간격 ms
-	DWORD	m_dwTimeout;	// 스폰 시간 타임 아웃
+	int		m_nMax;		// Maximum spawns per day
+	float	m_fRatio;	// Spawn probability of the highest level relative to the lowest level area
+	DWORD	m_dwInterval;	// Spawn interval ms
+	DWORD	m_dwTimeout;	// Spawn time timeout
 public:
-	DWORD	m_dwType;	// 스폰 객체 타입	
-	DWORD	m_dwIndex;		// 스폰 객체 인덱스
+	DWORD	m_dwType;	// Spawn object type	
+	DWORD	m_dwIndex;		// Spawn object index
 public:
 // Constructions
 	CSpawn();
 	CSpawn( DWORD dwType, DWORD dwIndex, int nMax, float fRatio, DWORD dwInterval );
 	virtual	~CSpawn()	{}
 //	Operations
-	BOOL	IsTimeout( void );	// 스폰 주기 인가?
+	BOOL	IsTimeout( void );	// Is it a spawn cycle?
 private:
 	DWORD	GetMaxSpawnProbability( int nMax )
 	{
@@ -153,8 +153,8 @@ private:
 	std::map<int, std::list<CEventItem*>*>	m_mapEventItemList;
 
 #ifdef __EVENT_0117
-	std::vector<REGION_GENERIC>	m_aRegionGeneric;	// 모든 월드의 리스폰 영역을 벡터에 저장한다.	// 월드 번호, 지역, 레벨
-	std::map<int, CSpawn*>	m_mapSpawn;		// 이벤트가 활성화 되었을 때, 해당 이벤트가 스폰을 포함한다면 가져오기 위한 맵이다.
+	std::vector<REGION_GENERIC>	m_aRegionGeneric;	// Store the respawn areas of all worlds in a vector.	// world number, region, level
+	std::map<int, CSpawn*>	m_mapSpawn;		// Map used to fetch spawns when an event is activated, if that event includes a spawn.
 #endif	// __EVENT_0117
 
 public:
@@ -162,9 +162,9 @@ public:
 	virtual	~CEventGeneric();
 //	op
 	void Clear( BOOL bDestructor = TRUE );
-	// 스크립트 로드
+	// Load script
 	BOOL	LoadScript( LPCSTR lpFilename );
-	// 이벤트 활성화 시 드롭되는 아이템 추가
+	// Add items that drop while the event is active
 	BOOL	AddItem( int nEvent, DWORD dwItemId, int nMax, int nNum );
 
 
@@ -184,9 +184,9 @@ public:
 	void	CallTheRoll( void );
 
 #ifdef __EVENT_0117
-	void	AddSpawn( int nEvent, DWORD dwType, DWORD dwIndex, int nMax, float fRatio, DWORD dwInterval );		// 스폰 이벤트 정보 등록
-	void	AddRegionGeneric( int nLevel, DWORD dwWorldId, CRespawnInfo* pi );	// 스폰 영역 등록
-	void	SortRegionGeneric( void );	// 스폰 영역 정렬
+	void	AddSpawn( int nEvent, DWORD dwType, DWORD dwIndex, int nMax, float fRatio, DWORD dwInterval );		// Register spawn event info
+	void	AddRegionGeneric( int nLevel, DWORD dwWorldId, CRespawnInfo* pi );	// Register spawn area
+	void	SortRegionGeneric( void );	// Sort spawn areas
 	void	Spawn( void );
 #endif	// __EVENT_0117
 

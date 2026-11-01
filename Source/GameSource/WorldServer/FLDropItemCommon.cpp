@@ -44,13 +44,13 @@ void FLDropSet::DropItem( CMover & kMonster, FLWSUser & kUser )
 	if( kMonster.GetProp() == NULL )
 		return;
 
-	//1. 외부 드랍률 계산
+	//1. Calculate external drop rate
 	const DWORD dwMainProb	= static_cast< DWORD >( m_dwMainProb * FLDoDrop::GetItemDropRateFactor( &kMonster, kUser, m_eSetKind ) );
 	const DWORD dwMainRandom= ::xRandom( DROP_PROB_MAX );
 	if( dwMainRandom >= dwMainProb )
 		return;
 
-	//2. 드랍
+	//2. Drop
 	DWORD dwAccumulatedProb	= 0;
 	const DWORD dwRandom	= ::xRandom( DROP_PROB_MAX );
 	for( DropItemVec::iterator it = m_vecDropItem.begin(); it != m_vecDropItem.end(); ++it )
@@ -118,7 +118,7 @@ BOOL FLDropSet::Check_Item( const DWORD dwItemID, const int nQuestID )
 		return FALSE;
 	}
 
-	//예외
+	//Exception
 	switch( m_eSetKind )
 	{
 	case FLDropSet::KIND_NONE:
@@ -172,7 +172,7 @@ BOOL FLDropSet::Check_Item( const DWORD dwItemID, const int nQuestID )
 
 	case FLDropSet::KIND_ETC:
 		{
-			// ETC는 기획팀에서 체크 안하기로함
+			// ETC is not checked, per the design team
 			__noop;
 		}
 		break;
@@ -300,7 +300,7 @@ namespace {
 	}
 }
 
-// nProbability * GetItemDropRateFactor( pAttacker );/* 이벤트 */
+// nProbability * GetItemDropRateFactor( pAttacker );/* Event */
 
 //void FLDoDrop::Drop( FLWUser & kMonster, FLWSUser & kAttacker )
 //{
@@ -317,7 +317,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 	fFactor					+= CPCBang::GetInstance()->GetPieceItemDropFactor( static_cast< FLWSUser * >( &kAttacker ) ) - 1.0f;
 	//const float fEventLuaPieceItemRate	= prj.m_EventLua.GetPieceItemDropRate() - 1.0f;
 	
-	//sun: 12, 군주
+	//sun: 12, Lord
 	ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 	if( pEvent != NULL )
 	{
@@ -338,18 +338,18 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 		}
 	}
 
-	//극단 스킬
+	//Party skill
 	//const DWORD SKILL_PROB_MAX			= 10000;
 	CParty* pParty = g_PartyMng.GetParty( kAttacker.m_idparty );
 	if( pParty && eSetKind == FLDropSet::KIND_RARE )
 	{
-		// 순회극단이며 링크어택중이며 단장만 데미지를 높여준다
+		// Only for a traveling party during link attack, raise the damage of the party leader only
 		if( pParty->GetKind() == PARTY_KIND_EXTEND && pParty->m_dwModeTime[ PARTY_FORTUNECIRCLE_MODE ] )
 		{
 			SkillProp* pSkillProp	= prj.GetPartySkill( SKILL_INDEX( 6, ST_FORTUNECIRCLE )  );
 			if( pSkillProp != NULL )
 			{
-				//sun: 12, 파스킬 아이템 수정
+				//sun: 12, Pa-skill item modification
 //				if( pParty->m_nModeTime[ PARTY_PARSKILL_MODE ] )
 				if( pParty->IsActivatedEffect( PARTY_EFFECT_PARSKILLFULL ) == true )
 				{
@@ -393,9 +393,9 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //	const float fMulRate	= ( prj.m_EventLua.GetItemDropRate() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() - 1.0f ) + 1.0f;
 //	fFactor					*= fMulRate;
 //
-//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, 이벤트 (루아 스크립트 적용)
+//\tfFactor\t\t\t\t\t*= prj.m_EventLua.GetPieceItemDropRate();\t\t//sun: 9, Event (Lua script applied)
 //
-//	//sun: 12, 군주
+//\t//sun: 12, Lord
 //	{
 //		ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 //		fFactor					*= pEvent->GetIFactor();
@@ -404,7 +404,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //		if( kAttacker.HasBuff( BUFF_ITEM, ITEM_INDEX( 20036, II_SYS_SYS_VOTE_THANKS ) ) )
 //			fFactor				*= 1.05F;
 //
-//		//sun: 13, 커플 보상
+//\t\t//sun: 13, Couple reward
 //		if( kAttacker.HasBuff( BUFF_ITEM, ITEM_INDEX( 26740, II_COUPLE_BUFF_MIRACLE_01 ) ) )
 //			fFactor				*= 1.05F;
 //	}
@@ -432,9 +432,9 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //	const float fMulRate	= ( prj.m_EventLua.GetItemDropRate() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() - 1.0f ) + 1.0f;
 //	fFactor					*= fMulRate;
 //
-//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, 이벤트 (루아 스크립트 적용)
+//\tfFactor\t\t\t\t\t*= prj.m_EventLua.GetPieceItemDropRate();\t\t//sun: 9, Event (Lua script applied)
 //
-//	//sun: 12, 군주
+//\t//sun: 12, Lord
 //	{
 //		ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 //		fFactor					*= pEvent->GetIFactor();
@@ -443,7 +443,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //		if( kAttacker.HasBuff( BUFF_ITEM, ITEM_INDEX( 20036, II_SYS_SYS_VOTE_THANKS ) ) )
 //			fFactor				*= 1.05F;
 //
-//		//sun: 13, 커플 보상
+//\t\t//sun: 13, Couple reward
 //		if( kAttacker.HasBuff( BUFF_ITEM, ITEM_INDEX( 26740, II_COUPLE_BUFF_MIRACLE_01 ) ) )
 //			fFactor				*= 1.05F;
 //	}
@@ -507,10 +507,10 @@ int	FLDoDrop::GetAdditinalLoopCount( FLWSUser & kAttacker )
 float FLDoDrop::GetGoldDropRateFactor( CMover & kMonster, FLWSUser & kAttacker )
 {
 	/*
-	//@@@@@@@@ 보정치
+	//@@@@@@@@ Correction value
 	//	int	nSeedID = 0;
-	//	int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Number ~ Number2 사이의 랜덤값.
-	//nNumGold	= nNumGold * nPenyaRate / 100;		//보정치	
+	//	int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Random value between Number and Number2.
+	//nNumGold	= nNumGold * nPenyaRate / 100;		//Correction value	
 
 	#ifdef __S1108_BACK_END_SYSTEM
 	nNumGold	= (int)( nNumGold * prj.m_fGoldDropRate * lpMoverProp->m_fPenya_Rate );
@@ -520,10 +520,10 @@ float FLDoDrop::GetGoldDropRateFactor( CMover & kMonster, FLWSUser & kAttacker )
 	nNumGold	*= prj.m_fGoldDropRate;
 	#endif // __S1108_BACK_END_SYSTEM
 
-	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, 이벤트 (루아 스크립트 적용)
+	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
 	*/
 
-	//@@@@@@@@ 보정치
+	//@@@@@@@@ Correction value
 	float fFactor			= 1.0f;
 	fFactor					+= prj.m_fGoldDropRate - 1.0f;
 	fFactor					+= prj.m_EventLua.GetGoldDropFactor() - 1.0f;
@@ -578,8 +578,8 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		{
 
 			
-			if ( !pItemProp->IsBaruna() && !pItemProp->IsUltimate() )	pItemElem->SetAbilityOption( dwEnhanceRandom+1 );		// 추가 능력치 +1, +2 같은거.
-			else if ( dwEnhanceProb > 2700000000)						pItemElem->SetAbilityOption( 1 );		// 추가 능력치 +1, +2 같은거.
+			if ( !pItemProp->IsBaruna() && !pItemProp->IsUltimate() )	pItemElem->SetAbilityOption( dwEnhanceRandom+1 );		// Additional stat like +1, +2.
+			else if ( dwEnhanceProb > 2700000000)						pItemElem->SetAbilityOption( 1 );		// Additional stat like +1, +2.
 			
 		}
 
@@ -591,7 +591,7 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 			if( ( lpDropItem = lpMoverProp->m_DropItemGenerator.GetAt( i, FALSE, 100.0f ) ) != NULL )
 			{
 				if ( lpDropItem->dwIndex == dwItemID )
-					pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// 추가 능력치 +1, +2 같은거.
+					pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// Additional stat like +1, +2.
 			}
 		}
 		// end
@@ -600,15 +600,15 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 
 		CItem* pItem			= new CItem;
 		pItem->m_pItemBase		= pItemElem;
-		pItem->m_idOwn			= dwOwnerPlayerID;		// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-		pItem->m_dwDropTime		= ::GetTickCount();		// 드랍 했을당시의 시간을 기록함.
-		pItem->m_bDropMob		= TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+		pItem->m_idOwn			= dwOwnerPlayerID;		// Mark that this item is owned by pAttacker (the attacker).
+		pItem->m_dwDropTime		= ::GetTickCount();		// Record the time at which it was dropped.
+		pItem->m_bDropMob		= TRUE;		// Mark money dropped by a dead mob.
 		pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 
 		D3DVECTOR vPos			= kMonster.GetPos();
 		vPos.x					+= ( xRandomF( 2.0f ) - 1.0f );
 		vPos.z					+= ( xRandomF( 2.0f ) - 1.0f );
-// 		vPos.y					+= 0.1f;									//몬스터 y부터 체크하면 바닥으로 떨어진다.vPos.y
+// \t\tvPos.y\t\t\t\t\t+= 0.1f;\t\t\t\t\t\t\t\t\t//If checking from the monster's y, it falls to the floor. vPos.y
 // 		vPos.y					= pWorld->GetUnderHeight( vPos );
 		pItem->SetPos( vPos );
 
@@ -622,11 +622,11 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		{
 			switch( pItemProp->nLog )
 			{
-			case 1:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, pItemElem->GetAbilityOption() );	// 일반 아이템 +아이템
+			case 1:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, pItemElem->GetAbilityOption() );	// Normal item + item
 				break;
-			case 2:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, 200 );	// 이펙트 아이템
+			case 2:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, 200 );	// Effect item
 				break;
-			case 3:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, 100 );	// 유니크 아이템
+			case 3:		g_dpDBClient.SendLogUniqueItem( &kAttacker, pItem, 100 );	// Unique item
 				break;
 			}
 		}
@@ -645,7 +645,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		return;
 	}
 
-	//1. 골드 아이템 선정
+	//1. Select gold item
 	const DWORD dwItemID	= FLGoldIconSet::GetInstance().GetIconItemID( nGold );
 	const PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 	if( pItemProp == NULL ) {
@@ -655,20 +655,20 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 	if( !addGoldToFlyingAttacker( kMonster, kAttacker, nGold ) ) {
 		FLItemElem* pItemElem	= new FLItemElem;
 		pItemElem->m_dwItemId	= dwItemID;
-		pItemElem->m_nItemNum	= nGold;	// 돈액수
+		pItemElem->m_nItemNum	= nGold;	// Money amount
 		pItemElem->m_nHitPoint	= nGold;
 
 		CItem* pItem			= new CItem;
 		pItem->m_pItemBase		= pItemElem;
-		pItem->m_idOwn			= dwOwnerPlayerID;	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-		pItem->m_dwDropTime		= ::GetTickCount();	// 드랍 했을당시의 시간을 기록함.
-		pItem->m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+		pItem->m_idOwn			= dwOwnerPlayerID;	// Mark that this item is owned by pAttacker (the attacker).
+		pItem->m_dwDropTime		= ::GetTickCount();	// Record the time at which it was dropped.
+		pItem->m_bDropMob = TRUE;		// Mark money dropped by a dead mob.
 		pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 
 		D3DVECTOR vPos			= kMonster.GetPos();
 		vPos.x					+= ( xRandomF( 2.0f ) - 1.0f );
 		vPos.z					+= ( xRandomF( 2.0f ) - 1.0f );
-// 		vPos.y					+= 0.1f;									//몬스터 y부터 체크하면 바닥으로 떨어진다.vPos.y
+// \t\tvPos.y\t\t\t\t\t+= 0.1f;\t\t\t\t\t\t\t\t\t//If checking from the monster's y, it falls to the floor. vPos.y
 // 		vPos.y					= pWorld->GetUnderHeight( vPos );
 		pItem->SetPos( vPos );
 		if( pWorld->ADDOBJ( pItem, TRUE, kAttacker.GetLayer() ) == FALSE )
@@ -690,21 +690,21 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //		pItemElem->m_nHitPoint	= pItemProp->dwEndurance;
 //		pItemElem->SetRandomOpt( CRandomOptItemGen::GetInstance()->GenRandomOptItem( lpMoverProp->dwLevel, (FLOAT)nProbability / 100.0f, pItemProp, lpMoverProp->dwClass ) );
 //	}
-//	pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// 추가 능력치 +1, +2 같은거.
+//\tpItemElem->SetAbilityOption( lpDropItem->dwLevel );\t\t// Additional stat like +1, +2.
 //	pItemElem->SetSerialNumber();
 //	CItem* pItem	= new CItem;
 //	pItem->m_pItemBase	= pItemElem;
-//	BOOL bJJim = TRUE;		// 주인이 있다는걸 표시해야하는 템인가.
-//	if( lpMoverProp->dwClass == RANK_SUPER )		// 보스몹이 드롭한 아이템은 아무나 먹을수 있다.
+//\tBOOL bJJim = TRUE;\t\t// Is this an item that must be marked as having an owner?
+//\tif( lpMoverProp->dwClass == RANK_SUPER )\t\t// Items dropped by boss mobs can be picked up by anyone.
 //		bJJim = FALSE;
 //	if( GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-//		bJJim = FALSE;		// 얘들은 이벤트몹이므로 찜안해놔도 된다. 아무나 먹을수 있음
+//\t\tbJJim = FALSE;\t\t// These are event mobs, so no need to claim. Anyone can pick up
 //	if( bJJim )
 //	{
-//		pItem->m_idOwn = pAttacker->GetId();	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-//		pItem->m_dwDropTime = timeGetTime();	// 드랍 했을당시의 시간을 기록함.
+//\t\tpItem->m_idOwn = pAttacker->GetId();\t// Mark that this item is owned by pAttacker (the attacker).
+//\t\tpItem->m_dwDropTime = timeGetTime();\t// Record the time at which it was dropped.
 //	}
-//	pItem->m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+//\tpItem->m_bDropMob = TRUE;\t\t// Mark money dropped by a dead mob.
 //	if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "DropItem:2nd %s" ), GetName() );
 //	pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 //
@@ -713,10 +713,10 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //	vPos.z += ( xRandomF(2.0f) - 1.0f );
 //	vPos.y = GetPos().y;
 //#ifdef __EVENT_MONSTER
-//	// 이벤트 몬스터가 드랍한 아이템은 몬스터의 ID를 기억한다(펫이 못 줍게...)
+//\t// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
 //	if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 //	{
-//		// 이벤트 몬스터는 무조건 선점권을 갖는다.
+//\t\t// Event monsters always have first-claim rights.
 //		pItem->m_idOwn	= pAttacker->GetId();
 //		pItem->m_dwDropTime		= timeGetTime();
 //
@@ -738,11 +738,11 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //	{
 //		switch( pItemProp->nLog )
 //		{
-//		case 1:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );	// 일반 아이템 +아이템
+//\t\tcase 1:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );\t// Normal item + item
 //			break;
-//		case 2:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );	// 이펙트 아이템
+//\t\tcase 2:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );\t// Effect item
 //			break;
-//		case 3:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );	// 유니크 아이템
+//\t\tcase 3:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );\t// Unique item
 //			break;
 //		}
 //	}
@@ -753,11 +753,11 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //
 //
 //drop gold
-//// 돈은 무조건떨어져야 한다.
+//// Money must always drop.
 //if( lpDropItem->dtType == DROPTYPE_SEED && k == 0 )
 //{
 //	int	nSeedID = 0;
-//	int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Number ~ Number2 사이의 랜덤값.
+//\tint nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );\t// Random value between Number and Number2.
 //	nNumGold	= nNumGold * nPenyaRate / 100;
 //#ifdef __S1108_BACK_END_SYSTEM
 //	nNumGold	= (int)( nNumGold * prj.m_fGoldDropRate * lpMoverProp->m_fPenya_Rate );
@@ -767,7 +767,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //	nNumGold	*= prj.m_fGoldDropRate;
 //#endif // __S1108_BACK_END_SYSTEM
 //
-//	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, 이벤트 (루아 스크립트 적용)
+//\tnNumGold\t= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );\t//sun: 9, Event (Lua script applied)
 //
 //	if( lpMoverProp->dwFlying )
 //	{
@@ -779,7 +779,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //	}
 //	else
 //	{
-//		// 돈액수에 따라 어떤모양의 시드를 사용할지 결정한다.
+//\t\t// Decide which seed shape to use depending on the money amount.
 //		if( nNumGold <= (int)( g_xSpecManager->GetSpecItem( ITEM_INDEX( 12, II_GOLD_SEED1 ) )->dwAbilityMax ) )
 //			nSeedID = ITEM_INDEX( 12, II_GOLD_SEED1 );
 //		else if( nNumGold <= (int)( g_xSpecManager->GetSpecItem( ITEM_INDEX( 13, II_GOLD_SEED2 ) )->dwAbilityMax ) )
@@ -791,21 +791,21 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //
 //		FLItemElem* pItemElem	= new FLItemElem;
 //		pItemElem->m_dwItemId	= nSeedID;
-//		pItemElem->m_nItemNum	= nNumGold;	// 돈액수
+//\t\tpItemElem->m_nItemNum\t= nNumGold;\t// Money amount
 //		pItemElem->m_nHitPoint	= nNumGold;
 //		CItem* pItem	= new CItem;
 //		pItem->m_pItemBase	= pItemElem;
 //		BOOL bJJim = TRUE;
-//		if( lpMoverProp->dwClass == RANK_SUPER )		// 보스몹이 드롭한 아이템은 아무나 먹을수 있다.
+//\t\tif( lpMoverProp->dwClass == RANK_SUPER )\t\t// Items dropped by boss mobs can be picked up by anyone.
 //			bJJim = FALSE;
 //		if( GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-//			bJJim = FALSE;		// 얘들은 이벤트몹이므로 찜안해놔도 된다. 아무나 먹을수 있음
+//\t\t\tbJJim = FALSE;\t\t// These are event mobs, so no need to claim. Anyone can pick up
 //		if( bJJim )
 //		{
-//			pItem->m_idOwn = pAttacker->GetId();	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-//			pItem->m_dwDropTime = timeGetTime();	// 드랍 했을당시의 시간을 기록함.
+//\t\t\tpItem->m_idOwn = pAttacker->GetId();\t// Mark that this item is owned by pAttacker (the attacker).
+//\t\t\tpItem->m_dwDropTime = timeGetTime();\t// Record the time at which it was dropped.
 //		}
-//		pItem->m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+//\t\tpItem->m_bDropMob = TRUE;\t\t// Mark money dropped by a dead mob.
 //		if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "DropItem: 3rd %s" ), GetName() );
 //		pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 //
@@ -813,10 +813,10 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //		vPos.x += ( xRandomF(2.0f) - 1.0f );
 //		vPos.z += ( xRandomF(2.0f) - 1.0f );
 //#ifdef __EVENT_MONSTER
-//		// 이벤트 몬스터가 드랍한 아이템은 몬스터의 ID를 기억한다(펫이 못 줍게...)
+//\t\t// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
 //		if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 //		{
-//			// 이벤트 몬스터는 무조건 선점권을 갖는다.
+//\t\t\t// Event monsters always have first-claim rights.
 //			pItem->m_idOwn	= pAttacker->GetId();
 //			pItem->m_dwDropTime		= timeGetTime();
 //
@@ -861,7 +861,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //			pItem->SetPos( vPos );
 //			GetWorld()->ADDOBJ( pItem, TRUE, GetLayer() );
 //		}
-//		//sun: 9, 이벤트 (루아 스크립트 적용)
+//\t\t//sun: 9, Event (Lua script applied)
 //		std::map<DWORD, int> mapItemList = prj.m_EventLua.GetItem( lpMoverProp->dwLevel );
 //
 //		for( std::map<DWORD, int>::iterator it=mapItemList.begin(); it!=mapItemList.end(); it++ )
@@ -890,7 +890,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //
 //
 //
-//// 퀘스트 아이템 드랍
+//// Quest item drop
 //QUESTITEM* pQuestItem;
 //short nNum;
 //u_long uSizeOfQuestItem	= lpMoverProp->m_QuestItemGenerator.GetSize();
@@ -898,14 +898,14 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //{
 //	pQuestItem	= lpMoverProp->m_QuestItemGenerator.GetAt( i );
 //	LPQUEST lpQuest = pAttacker->GetQuest( pQuestItem->dwQuest );
-//	if( lpQuest && lpQuest->m_nState == pQuestItem->dwState )				//퀘스트가 있고 .  상태가 같다면.
+//\tif( lpQuest && lpQuest->m_nState == pQuestItem->dwState )\t\t\t\t//If the quest exists and. the state is the same.
 //	{
 //		DWORD dwProbability	= pQuestItem->dwProbability;
 //
 //		if( xRandom( 3000000000 ) <= dwProbability ) 
 //		{
 //			if( pQuestItem->dwNumber == 0 )
-//				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 quest item drop %d번째의 dwNumber가 0" ), GetName(), i );
+//\t\t\t\tFLERROR_LOG( PROGRAM_NAME, _T( "%s's quest item drop #%d has dwNumber of 0" ), GetName(), i );
 //			nNum	= (short)( xRandom( pQuestItem->dwNumber ) + 1 );
 //			if( pQuestItem->dwIndex == 0 )
 //			{
@@ -913,7 +913,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //				break;
 //			}
 //
-//			// party 일때 
+//\t\t\t// When in a party
 //			CParty* pParty	= g_PartyMng.GetParty( pAttacker->m_idparty );
 //			if( pParty && pParty->IsMember( pAttacker->m_idPlayer ) )	// party
 //			{
@@ -1020,7 +1020,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //}
 //
 //
-//< 아이템 사용에 의한 횟수 증가 >
+//< Count increase from item use >
 ////sun: 9, // __II_SYS_SYS_SCR_GET
 //if( pAttacker->HasBuff( BUFF_ITEM, ITEM_INDEX( 30115, II_SYS_SYS_SCR_GET01 ) ) )
 //nloop += 1;
@@ -1030,20 +1030,20 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //nloop += pAttacker->GetAdjParam( DST_GIFTBOX );
 //
 //
-//< 이벤트에 따른 횟수 감소 >
+//< Count decrease from events >
 //#ifdef __EVENT_MONSTER
-//// 이벤트 몬스터는 설정에 따라 한번만 드랍한다.
+//// Event monsters drop only once depending on settings.
 //if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 //if( !CEventMonster::GetInstance()->IsGiftBoxAble() )
 //nloop = 1;
 //#endif // __EVENT_MONSTER
 //
 //
-//< 몹이 죽었을때 아이템 밷기 >
-//if( IsNPC() )	// 몹이 죽었을때.. // 주은 아이템 밷기 인듯??????
+//< Dropping items when the mob dies >
+//if( IsNPC() )\t// When the mob dies.. // Seems to be dropping picked-up items??????
 //{
 //	MoverProp* pMoverProp	= GetProp();
-//	if( pMoverProp->m_nLoot == 2 )	// 2아 d옵션.  아이템 먹고 뱉기까지 하는 옵션.
+//\tif( pMoverProp->m_nLoot == 2 )\t// Option 2.  An option where it eats the item and then spits it out.
 //	{
 //		DWORD dwStart = m_Inventory.GetMax() - m_Inventory.GetSize();
 //		DWORD dwSize = m_Inventory.GetMax();

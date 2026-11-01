@@ -5,7 +5,7 @@
 extern CDPClient g_DPlay;
 
 /****************************************************
-  WndId : APP_PET_RES - 교환창
+  WndId : APP_PET_RES - Exchange window
   CtrlId : WIDC_OK - 
   CtrlId : WIDC_CANCEL - 
   CtrlId : WIDC_DESC - 
@@ -39,26 +39,26 @@ void CWndPetRes::OnDraw( C2DRender* p2DRender )
 void CWndPetRes::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndText* pDesc = (CWndText*)GetDlgItem( WIDC_DESC );
 	pDesc->m_string.AddParsingString(prj.GetText(TID_GAME_PETTRADE));
 	pDesc->ResetString();	
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_RES, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -102,7 +102,7 @@ BOOL CWndPetRes::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			pButton = (CWndButton*)GetDlgItem( WIDC_OK );
 			pButton->EnableWindow(FALSE);
 
-			// 서버에 처리 요청하는 함수 호출
+			// Call function that requests processing from the server
 			if(m_pItemElem)
 			{
 				g_DPlay.SendQuePetResurrection(m_pItemElem->m_dwObjId);
@@ -141,7 +141,7 @@ BOOL CWndPetRes::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 
 	if(!pTempElem) return FALSE;
-	// 올릴 수 있는 아이템 거르기
+	// Filter items that can be placed
 	CPet* pPet	= pTempElem->m_pPet;
 	
 	if(!pPet)

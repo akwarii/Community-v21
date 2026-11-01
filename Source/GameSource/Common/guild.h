@@ -16,7 +16,7 @@
 #include "guildquest.h"
 
 ////////////////////////////////////////////////////////////////////////////////
-// 길드관련 상수 
+// Guild-related constants
 ////////////////////////////////////////////////////////////////////////////////
 
 //const int MAX_G_NAME			= 48;
@@ -26,12 +26,12 @@ const int MAX_GM_LEVEL			= 5;
 const int MAX_GM_SIZE			= 128;
 const int MAX_SQL_G_NAME		= 16;
 
-const int MAX_BYTE_NOTICE		= 128;		// 길드공지사항 버퍼 최대길이 
-const int MAX_GUILD_LEVEL		= 50;		// 길드 최대레벨 	
-const int MAX_BYTE_VOTETITLE	= 26;		// 투표 제목 버퍼 최대 길이 
-const int MAX_BYTE_VOTEQUESTION	= 171;		// 투표 내용 버퍼 최대 길이 
-const int MAX_BYTE_VOTESELECT   = 21;		// 투표 선택사항 버퍼 최대 길이 
-const int MAX_VOTE_ENTRY		= 20;		// 길드가 투표를 최대 몇개 가지고 있는가
+const int MAX_BYTE_NOTICE		= 128;		// Max length of guild notice buffer
+const int MAX_GUILD_LEVEL		= 50;		// Guild max level\t
+const int MAX_BYTE_VOTETITLE	= 26;		// Max length of vote title buffer
+const int MAX_BYTE_VOTEQUESTION	= 171;		// Max length of vote content buffer
+const int MAX_BYTE_VOTESELECT   = 21;		// Max length of vote option buffer
+const int MAX_VOTE_ENTRY		= 20;		// Max number of votes a guild can have
 
 const int	MAX_VOTE_SELECT		= 4;
 
@@ -65,17 +65,17 @@ typedef struct _SGuildMsgHeader
 		DWORD		HeadA;			//
 		struct 
 		{
-			WORD	HeadASub;		//	길드 아이디
-			WORD	HeadAMain;		//	업데이트될 총 타입 갯수
+			WORD	HeadASub;		//\tGuild ID
+			WORD	HeadAMain;		//\tTotal number of types to be updated
 		};
 	};
 
 	union
 	{
-		DWORD		HeadB;			//	업데이트 타입
+		DWORD		HeadB;			//\tUpdate type
 		struct 
 		{
-			WORD	HeadBSub;		//	용도에 맞게 쪼개 쓴다.
+			WORD	HeadBSub;		//\tSplit and use as appropriate.
 			WORD	HeadBMain;
 		};
 	};
@@ -83,30 +83,30 @@ typedef struct _SGuildMsgHeader
 }GUILD_MSG_HEADER, *LPGUILD_MSG_HEADER;
 
 ////////////////////////////////////////////////////////////////////////////////
-//투표 관련 
+//Vote related
 ////////////////////////////////////////////////////////////////////////////////
 
 struct VOTE_INSERTED_INFO
 {
-	u_long  idGuild;									// 길드ID
-	u_long	idVote;										// 투표ID
-	char    szTitle[MAX_BYTE_VOTETITLE];				// 제목 
-	char	szQuestion[MAX_BYTE_VOTEQUESTION];			// 투표질문내용 
-	char	szSelections[MAX_VOTE_SELECT][MAX_BYTE_VOTESELECT];		// 선택문장 
+	u_long  idGuild;									// Guild ID
+	u_long	idVote;										// Vote ID
+	char    szTitle[MAX_BYTE_VOTETITLE];				// Title
+	char	szQuestion[MAX_BYTE_VOTEQUESTION];			// Vote question content
+	char	szSelections[MAX_VOTE_SELECT][MAX_BYTE_VOTESELECT];		// Option text
 };
 
 extern CAr&  operator<<(CAr& ar, VOTE_INSERTED_INFO& info);
 extern CAr&  operator>>(CAr& ar, VOTE_INSERTED_INFO& info);
 
 
-// 길드 투표의 선택  
+// Guild vote option
 struct GUILD_VOTE_SELECT
 {
-	char szString[MAX_BYTE_VOTESELECT];		// 선택문장 
-	BYTE cbCount;							// 선택count
+	char szString[MAX_BYTE_VOTESELECT];		// Option text
+	BYTE cbCount;							// Option count
 };
 
-// 길드 투표 
+// Guild vote
 class CGuildVote
 {
 public:
@@ -125,36 +125,36 @@ public:
 
 private:
 	u_long	m_idVote;								// ID
-	bool	m_bCompleted;							// 완료상태 : true, 진행중: false
-	char    m_szTitle[MAX_BYTE_VOTETITLE];			// 제목 
-	char	m_szQuestion[MAX_BYTE_VOTEQUESTION];	// 투표질문내용 
-	GUILD_VOTE_SELECT	m_selects[MAX_VOTE_SELECT];				// 선택 
+	bool	m_bCompleted;							// Completion state: true, in progress: false
+	char    m_szTitle[MAX_BYTE_VOTETITLE];			// Title
+	char	m_szQuestion[MAX_BYTE_VOTEQUESTION];	// Vote question content
+	GUILD_VOTE_SELECT	m_selects[MAX_VOTE_SELECT];				// Option
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-//CONTRIBUTION_CHANGED_INFO 관련 
+//CONTRIBUTION_CHANGED_INFO related
 ////////////////////////////////////////////////////////////////////////////////
 struct CONTRIBUTION_CHANGED_INFO
 {
-	u_long idGuild;					// 공헌정보가 변경된 변경된 길드id
-	u_long idPlayer;				// 공헌한 플레이어 
-	DWORD dwPxpCount, dwPenya;		// 플레이어가 공헌한 pxp횟수, 페냐 
-	DWORD dwGuildPxpCount, dwGuildPenya;	// 공헌에 의해 변경된 길드 pxp횟수, 페냐 
-	WORD nGuildLevel;						// 길드레벨 
+	u_long idGuild;					// ID of the guild whose contribution info changed
+	u_long idPlayer;				// Contributing player
+	DWORD dwPxpCount, dwPenya;		// Number of pxp contributions by the player, penya
+	DWORD dwGuildPxpCount, dwGuildPenya;	// Guild pxp contribution count and penya changed by the contribution
+	WORD nGuildLevel;						// Guild level
 };
 
 extern CAr&  operator<<(CAr& ar, CONTRIBUTION_CHANGED_INFO& info);
 extern CAr&  operator>>(CAr& ar, CONTRIBUTION_CHANGED_INFO& info);
 
 ////////////////////////////////////////////////////////////////////////////////
-//CGuildTable 관련 
+//CGuildTable related
 ////////////////////////////////////////////////////////////////////////////////
 
 struct GUILD_TABLE_ENTRY
 {
-	DWORD	dwPxpCount;		// 필요공헌도 
-	DWORD	dwPenya;		// 필요페냐 
-	WORD	nMaxMember;		// 최대인원 
+	DWORD	dwPxpCount;		// Required contribution
+	DWORD	dwPenya;		// Required penya
+	WORD	nMaxMember;		// Max members
 };
 
 class CGuildTable
@@ -175,27 +175,27 @@ public:
 private:
 	CGuildTable();
 	GUILD_TABLE_ENTRY	m_table[MAX_GUILD_LEVEL];
-	int					m_nCount;					// m_table에 실제 데이타수 
+	int					m_nCount;					// Actual number of data entries in m_table
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-//CGuildMember 관련 
+//CGuildMember related
 ////////////////////////////////////////////////////////////////////////////////
 
 class CGuildMember
 {
 public:
 	u_long	m_idPlayer;						// Player ID
-	int		m_nPay;							// 월급
-	int		m_nGiveGold;					// 길드에 기부한 페냐
-	DWORD	m_dwGivePxpCount;				// 길드에 기부한 PXP횟수( 스킬 경험치 )
-	short	m_nWin;							// 무엇을 이겼지?
-	short	m_nLose;						// 무엇을 졌을까나?
+	int		m_nPay;							// Salary
+	int		m_nGiveGold;					// Penya donated to the guild
+	DWORD	m_dwGivePxpCount;				// Number of PXP contributions donated to the guild (skill experience)
+	short	m_nWin;							// What did we win?
+	short	m_nLose;						// What did we lose?
 	char	m_szAlias[MAX_GM_ALIAS];	
-	BYTE	m_nMemberLv;					// 나의 지위
-	u_long  m_idSelectedVote;				// 선택한 투표ID
-	int		m_nSurrender;	// 항복 회수
-	int		m_nClass;						// 등급 A, B, C
+	BYTE	m_nMemberLv;					// My rank
+	u_long  m_idSelectedVote;				// Selected vote ID
+	int		m_nSurrender;	// Surrender count
+	int		m_nClass;						// Grade A, B, C
 
 public:
 //	Constructions
@@ -214,19 +214,19 @@ public:
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-//CGuild 관련 
+//CGuild related
 ////////////////////////////////////////////////////////////////////////////////
 
-// 공헌판단결과 
+// Contribution check result
 enum CONTRIBUTION_RESULT						
 {
-	CONTRIBUTION_OK,							// 공헌가능 
-	CONTRIBUTION_FAIL_MAXLEVEL,					// 공헌불가 - 최고 레벨 
-	CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP,		// 공헌불가 - 길드 PXP overflow
-	CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA,		// 공헌불가 - 길드 Penya overflow
-	CONTRIBUTION_FAIL_INVALID_CONDITION,		// 공헌불가 - 
-	CONTRIBUTION_FAIL_OVERFLOW_PXP,				// 공헌불가 - 공헌한 PXP overflow
-	CONTRIBUTION_FAIL_OVERFLOW_PENYA			// 공헌불가 - 공헌한 Penya overflow
+	CONTRIBUTION_OK,							// Can contribute
+	CONTRIBUTION_FAIL_MAXLEVEL,					// Cannot contribute - max level
+	CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP,		// Cannot contribute - guild PXP overflow
+	CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA,		// Cannot contribute - guild Penya overflow
+	CONTRIBUTION_FAIL_INVALID_CONDITION,		// Cannot contribute -
+	CONTRIBUTION_FAIL_OVERFLOW_PXP,				// Cannot contribute - contributed PXP overflow
+	CONTRIBUTION_FAIL_OVERFLOW_PENYA			// Cannot contribute - contributed Penya overflow
 };
 
 #define	GF_WARTIME		(DWORD)0x00000001
@@ -249,25 +249,25 @@ class CGuild
 public:
 	u_long	m_idGuild;							// Guild ID
 	char	m_szGuild[MAX_G_NAME];				// Guild Name
-	std::map<u_long, CGuildMember*>	m_mapPMember;	// 회원들
-	u_long	m_idMaster;							// 길드장 ID
+	std::map<u_long, CGuildMember*>	m_mapPMember;	// Members
+	u_long	m_idMaster;							// Guild master ID
 	int		m_nLevel;							// Guild Level
-	DWORD	m_adwPower[MAX_GM_LEVEL];			// 권한 설정값
-	DWORD	m_adwPenya[MAX_GM_LEVEL];			// 페냐 설정값
-	BOOL	m_bActive;							// 활동중? 중지중? 검사하는건가?
-	DWORD   m_dwLogo;							// 로고 이미지 번호
-	DWORD   m_dwContributionPxp;				// 공헌된 PXP
-	char	m_szNotice[MAX_BYTE_NOTICE];		// 공지사항
-	DWORD	m_dwFlag;							// 길드 비고
-	BOOL	m_bSendPay;							// 길드 월급을 줬는지 확인
+	DWORD	m_adwPower[MAX_GM_LEVEL];			// Authority setting values
+	DWORD	m_adwPenya[MAX_GM_LEVEL];			// Penya setting values
+	BOOL	m_bActive;							// Active? Suspended? Is this a check?
+	DWORD   m_dwLogo;							// Logo image number
+	DWORD   m_dwContributionPxp;				// Contributed PXP
+	char	m_szNotice[MAX_BYTE_NOTICE];		// Notice
+	DWORD	m_dwFlag;							// Guild remarks
+	BOOL	m_bSendPay;							// Check whether the guild salary was paid
 	
 #if !defined( __CORESERVER)
-	CItemContainer<FLItemElem>	m_GuildBank;	// 길드 창고
+	CItemContainer<FLItemElem>	m_GuildBank;	// Guild bank
 #endif
-	DWORD						m_nGoldGuild;	// 길드 창고 페냐 / 공헌된 페냐
+	DWORD						m_nGoldGuild;	// Guild bank penya / contributed penya
 
-	std::list <CGuildVote*>			m_votes;		// 투표데이타들 
-	u_long	m_idEnemyGuild;						// 전쟁중인 적대길드
+	std::list <CGuildVote*>			m_votes;		// Vote data
+	u_long	m_idEnemyGuild;						// Hostile guild at war
 	int		m_nWinPoint;
 	int		m_nWin;
 	int		m_nLose;
@@ -304,12 +304,12 @@ public:
 	CGuildVote* FindVote( u_long idVote );
 	bool	ModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra );
 		
-	//	길드 창고에서 페냐를 가져올수 있는지 확인
+	//\tCheck whether penya can be taken from the guild bank
 	BOOL	IsGetPenya( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_PENYA; }
-	//	길드 창고에서 아이템을 가져올수 있는지 확인
+	//\tCheck whether items can be taken from the guild bank
 	BOOL	IsGetItem( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_ITEM; }
 	
-	// 권한 검사
+	// Permission check
 	BOOL	IsCmdCap( int nMemberLv, DWORD dwPower )	{	return( ( m_adwPower[nMemberLv] & dwPower )? TRUE: FALSE );	}
 
 	BOOL	IsAuthority( DWORD dwPlayerId, int nAuthority )	{ return GetMember(dwPlayerId) ? ( m_adwPower[GetMember(dwPlayerId)->m_nMemberLv] & nAuthority ) : FALSE; }
@@ -350,7 +350,7 @@ public:
 };
 
 ////////////////////////////////////////////////////////////////////////////////
-//CGuildMng 관련 
+//CGuildMng related
 ////////////////////////////////////////////////////////////////////////////////
 
 class CPlayer;
@@ -359,8 +359,8 @@ class CGuildMng
 {
 public:
 	u_long	m_id;								// load
-	std::map<u_long, CGuild*>	m_mapPGuild;		// Guild ID를 이용하여 길드 얻음
-	std::map<std::string, CGuild*>	m_mapPGuild2;		// Guild Name를 이용하여 길드 얻음
+	std::map<u_long, CGuild*>	m_mapPGuild;		// Get a guild using the Guild ID
+	std::map<std::string, CGuild*>	m_mapPGuild2;		// Get a guild using the Guild Name
 #if !defined(__WORLDSERVER) && !defined(__CLIENT)
 	CMclCritSec	m_AddRemoveLock;
 #endif
@@ -408,21 +408,21 @@ class CGuildRank
 {
 public:
 	/*
-	 *	R1 : 최강길드
-	 *	R2 : 최다승
-	 *	R3 : 최다패
-	 *	R4 : 최다항복패
-	 *	R5 : 최고결속력
-	 *	R6 : 최고자금
-	 *	R7 : 평균고렙
-	 *	R8 : 최대플레이
+	 *	R1 : Strongest guild
+	 *	R2 : Most wins
+	 *	R3 : Most losses
+	 *	R4 : Most surrender losses
+	 *	R5 : Highest cohesion
+	 *	R6 : Most funds
+	 *	R7 : Highest average level
+	 *	R8 : Most playtime
 	 */
 	enum RANKING
 	{
 		R1, R2, R3, R4, R5, R6, R7, R8, RANK_END
 	};
 
-	// 랭크 정보 구조체
+	// Rank info struct
 	typedef struct _SGuildRanking
 	{
 		int			m_dwLogo;
@@ -454,7 +454,7 @@ public:
 	static CGuildRank* Instance();
 #ifdef __DBSERVER
 	/*	
-	 *	TRANS 서버일때에만 Rank함수를 Call 할수 있다.
+	 *	TRANS server is the only case where Rank functions can be called.
 	 */
 	BOOL GetRanking(CQuery* pQuery, LPTSTR p_strQuery, size_t cchQuery)
 	{

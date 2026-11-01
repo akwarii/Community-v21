@@ -164,7 +164,7 @@ void	FLASDBManager::UpdateTracking( BOOL bON, LPCTSTR lpszAccount )
 	return;
 }
 
-// 모두 OFF로 해줌
+// Set all to OFF
 bool	FLASDBManager::AllOff()
 {
 	if( g_xFlyffConfig->IsConnectAccountDBMode() == false )
@@ -238,13 +238,13 @@ void	FLASDBManager::LogSMItem( CQuery & qryLog, PT_AS_DBOVERLAPPED lpDbOverlappe
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->dwBufSize );
 
 	/*
-	bi2.szBxaid		// 구매 번호
-	bi2.dwItemId	// 아이템 인덱스
-	bi2.dwItemNum	// 아이템 개수
-	bi2.dwServerIndex	// 서버 인덱스
-	bi2.dwPlayerId		// 플레이어 식별자
-	bi2.dwRetVal	// 지급 성공 여부, 성공 : 1, 실패 : 0
-	sn		// 시리얼 번호
+	bi2.szBxaid		// Purchase number
+	bi2.dwItemId	// Item index
+	bi2.dwItemNum	// Item count
+	bi2.dwServerIndex	// Server index
+	bi2.dwPlayerId		// Player identifier
+	bi2.dwRetVal	// Whether the delivery succeeded, success: 1, failure: 0
+	sn		// Serial number
 	*/
 
 	BUYING_INFO2	bi2;
@@ -253,18 +253,18 @@ void	FLASDBManager::LogSMItem( CQuery & qryLog, PT_AS_DBOVERLAPPED lpDbOverlappe
 	arRead.Read( (void*)&bi2, sizeof(BUYING_INFO2) );
 	arRead >> iSerialNumber;
 
-	// 구매번호는 : pszGetidPlayer
-	// 아이템인덱스 : dwGold // ItemName은 형식에 안맞음
+	// Purchase number is: pszGetidPlayer
+	// Item index: dwGold // ItemName does not fit the format
 
 	T_LOGSTR_DATA tLog( "L3" );
 
 	if( bi2.dwRetVal )
 	{
-		FLStrcpy( tLog.szState, _countof( tLog.szState ), "3" );		// 성공
+		FLStrcpy( tLog.szState, _countof( tLog.szState ), "3" );		// Success
 	}
 	else
 	{
-		FLStrcpy( tLog.szState, _countof( tLog.szState ), "4" );		// 실패
+		FLStrcpy( tLog.szState, _countof( tLog.szState ), "4" );		// Failure
 	}
 
 	tLog.dwServerIndex = bi2.dwServerIndex;

@@ -28,7 +28,7 @@ struct LOGIN_STEP_INFO
 {
 	LPCTSTR		pszAccount;			// account
 	LPCTSTR		pszPassword;		// password
-	DWORD		dwID;				// pServerDesc->dwID 서버번호 
+	DWORD		dwID;				// pServerDesc->dwID server number 
 	int			nCount;				// 
 };
 
@@ -63,7 +63,7 @@ public:
 	BOOL					m_bLButtonDown;
 	BOOL					m_bRButtonDown;
 	CBackCamera				m_camera;
-	BOOL					m_bFrameSkip;			// 프레임 스키핑 플래그
+	BOOL					m_bFrameSkip;			// Frame skipping flag
 	CTexture				m_TextureGauge[5];
 	CTexture				m_TextureTurboGauge[2];
 	CTexture				m_TextureCastingGauge[2];
@@ -76,7 +76,7 @@ public:
 	TCHAR					m_szAccount[MAX_ACCOUNT];			// account
 
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_100727 일본 한게임
+	// mirchang_100727 Japan Hangame
 
 	TCHAR					m_szPassword[MAX_ENCRYPT_PWD];			// password
 
@@ -103,9 +103,9 @@ public:
 	char					m_strTagMessage[ 20 ][ 256 ];
 	DWORD					m_dwPingTime;
 	short					m_nPingCount;
-	BYTE					m_cbAccountFlag;	// 18세이상, 학교대항전, 24시간플레이 플래그 
+	BYTE					m_cbAccountFlag;	// 18+, inter-school competition, 24-hour play flag 
 	DWORD					m_dwCurTick;
-	DWORD					m_dwTimeLeft;		// 플레이할 수 있게 남은 시간 (태국의 경우)
+	DWORD					m_dwTimeLeft;		// Remaining time available to play (for Thailand)
 	UINT					m_nLeftTimeNotifyStatus;
 	u_long					m_uIdofMulti;
 	BOOL					m_b18Server;		
@@ -117,15 +117,15 @@ public:
 	CTexture*				m_pMasterIcon[6];
 	CTexture*				m_pHeroIcon;
 
-	CTexture				m_TexCltGauge[2];		//sun: 11, 채집 시스템
+	CTexture				m_TexCltGauge[2];		//sun: 11, Gathering system
 
-	FLItemBase				m_aSavedInven[MAX_VENDITEM];	//sun: 11, 개인상점 개선
+	FLItemBase				m_aSavedInven[MAX_VENDITEM];	//sun: 11, Personal shop improvement
 
 	int						m_n2ndPasswordNumber;
 
-	BYTE					m_byTotalCharNum;				// 총 캐릭터 수
-	BYTE					m_byTotalCharSelectPage;		// 캐릭터 선택 페이지 수
-	BYTE					m_byCurrentCharSelectPage;		// 현재 캐릭터 선택 페이지
+	BYTE					m_byTotalCharNum;				// Total character count
+	BYTE					m_byTotalCharSelectPage;		// Character select page count
+	BYTE					m_byCurrentCharSelectPage;		// Current character select page
 
 #ifdef PASSWORD_RESET_2ND
 	int						m_nResetPassword[MAX_CHARACTER_SLOT];
@@ -134,7 +134,7 @@ public:
 #endif // PASSWORD_RESET_2ND
 	
 
-	int						m_certifySiteValue;				// 일본 인증 채널 선택
+	int						m_certifySiteValue;				// Japan authentication channel selection
 
 	enum GameGradeMarkState { FADE_IN, SHOW, FADE_OUT };
 	enum { GAME_GRADE_MARK_MINIMUM_ALPHA = 0, GAME_GRADE_MARK_MAXIMUM_ALPHA = 255 };
@@ -152,10 +152,10 @@ public:
 	DWORD m_dwTimeOld;
 	DWORD m_dwTimeGameGradeMarkShowing;
 
-	CTexture				m_TextureAngelGauge[2];		//sun: 8차 엔젤 소환 Neuz, World, Trans
-	TCHAR					m_szWhisperName[MAX_NAME];			// 귓속말 보낼 이름
+	CTexture				m_TextureAngelGauge[2];		//sun: 8th Angel summon Neuz, World, Trans
+	TCHAR					m_szWhisperName[MAX_NAME];			// Name to send a whisper to
 	
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster spawn Neuz, World
 	D3DXVECTOR3				m_vCursorPos;
 	FLItemElem*				m_pCreateMonItem;
 
@@ -202,13 +202,13 @@ protected:
 	void		InitSecurity();
 
 private:
-	void		InitNProtect();		// TODO : 게임가드쪽으로 분리
+	void		InitNProtect();		// TODO : Separate into the GameGuard side
 
 public:
 
 	void		ResetStaticValues( );	//gmpbigsun(100429)
 
-	void Drv_SetGamma(HWND hWnd, float gamma, int overbright, float fContrast);	//sun: 밝기, 감마, 명암 조절 Neuz
+	void Drv_SetGamma(HWND hWnd, float gamma, int overbright, float fContrast);	//sun: Brightness, gamma, contrast adjustment Neuz
 
 	LRESULT		MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam );
 	void		SetLeftTime( long lTimeLeft );
@@ -221,11 +221,11 @@ public:
 	BOOL		KillWindow( int wParam );
 	void		BeginLoadThread();	
 	void		WaitLoading();
-	void		FinalLoaing( );			//gmpbigsun( 20120703 ) : 마지막 로딩작업!
+	void		FinalLoaing( );			//gmpbigsun( 20120703 ) : Final loading task!
 
 	//gmpbigsun(20111122) : check model
 #ifdef _DEBUG
-	BOOL		LoadAllModel( );		//mdldyna에 등록된 모든 모델 로드
+	BOOL		LoadAllModel( );		//Load all models registered in mdldyna
 #endif
 
 };

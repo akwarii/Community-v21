@@ -17,7 +17,7 @@ _ERROR_STATE g_Error_State;
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 작업 윈도 
+// Work window
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -74,7 +74,7 @@ void CWndShortcut::OnMouseMove(UINT nFlags, CPoint point)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 퀵 리스트 
+// Quick list
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -88,7 +88,7 @@ CWndQuickList::~CWndQuickList()
 void CWndQuickList::OnDraw( C2DRender* p2DRender ) 
 {
 	CWndTaskBar* pWndTaskBar = (CWndTaskBar*)m_pParentWnd;
-	// 아이템 아이콘 출력 
+	// Draw item icon
 	CPoint point = CPoint( 0, 0);//POINT_ITEM;
 	for( int y = 0; y < 4; y++ )
 	{
@@ -132,15 +132,15 @@ void CWndQuickList::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndQuickList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUICKLIST, 0, CPoint( 0, 0 ), pWndParent );
 	
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndQuickList::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -223,7 +223,7 @@ void CWndTaskBar::Serialize( CAr & ar )
 
 			for( int i = 0; i < MAX_SLOT_APPLET; i++ )
 			{
-				if( m_aSlotApplet[i].m_dwShortcut == SHORTCUT_NONE )		// 값이 들어있는지 검사
+				if( m_aSlotApplet[i].m_dwShortcut == SHORTCUT_NONE )		// Check whether a value is present
 				{
 					ar << i;
 					ar << m_aSlotApplet[i].m_dwShortcut <<	m_aSlotApplet[i].m_dwId << m_aSlotApplet[i].m_dwType;
@@ -243,7 +243,7 @@ void CWndTaskBar::Serialize( CAr & ar )
 		{
 			for( int j = 0; j < MAX_SLOT_ITEM; j++ )
 			{
-				if( m_aSlotItem[i][j].m_dwShortcut == SHORTCUT_NONE )		// 값이 들어있는지 검사
+				if( m_aSlotItem[i][j].m_dwShortcut == SHORTCUT_NONE )		// Check whether a value is present
 				{
 					ar << i << j;
 					ar << m_aSlotItem[i][j].m_dwShortcut <<	m_aSlotItem[i][j].m_dwId << m_aSlotItem[i][j].m_dwType;
@@ -263,7 +263,7 @@ void CWndTaskBar::Serialize( CAr & ar )
 		ar << nCount;
 		for( int i = 0; i < MAX_SLOT_QUEUE; i++ )
 		{
-			if( m_aSlotQueue[i].m_dwShortcut == SHORTCUT_NONE )		// 값이 들어있는지 검사
+			if( m_aSlotQueue[i].m_dwShortcut == SHORTCUT_NONE )		// Check whether a value is present
 			{
 				ar << i;
 				ar << m_aSlotQueue[i].m_dwShortcut << m_aSlotQueue[i].m_dwId << m_aSlotQueue[i].m_dwType;
@@ -314,12 +314,12 @@ void CWndTaskBar::Serialize( CAr & ar )
 					}
 				}
 #ifdef __CLIENT
-				else if( m_aSlotApplet[nIndex].m_dwShortcut == SHORTCUT_ITEM )	//sun: 8차 작업
+				else if( m_aSlotApplet[nIndex].m_dwShortcut == SHORTCUT_ITEM )	//sun: 8th work
 				{
 					if( g_pPlayer )
 					{
 						FLItemBase* pItemBase	= g_pPlayer->GetItemId( m_aSlotApplet[nIndex].m_dwId );
-						if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+						if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// If it is a mergeable item?
 							m_aSlotApplet[nIndex].m_dwItemId	= pItemBase->m_dwItemId;
 					}
 				}
@@ -341,12 +341,12 @@ void CWndTaskBar::Serialize( CAr & ar )
 			if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_CHAT )
 				ar.ReadString( m_aSlotItem[nIndex][nIndex2].m_szString, _countof( m_aSlotItem[nIndex][nIndex2].m_szString ) );
 #ifdef __CLIENT
-			else if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_ITEM )		//sun: 8차 작업
+			else if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_ITEM )		//sun: 8th work
 			{
 				if( g_pPlayer )
 				{
 					FLItemBase* pItemBase	= g_pPlayer->GetItemId( m_aSlotItem[nIndex][nIndex2].m_dwId );
-					if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+					if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// If it is a mergeable item?
 						m_aSlotItem[nIndex][nIndex2].m_dwItemId	= pItemBase->m_dwItemId;
 				}
 			}
@@ -389,10 +389,10 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 			pShortcut->m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,  MakePath( DIR_ICON, pAppletFunc->m_pszIconName ), 0xffff00ff );
 		} else
 		{
-			//_SUN_CHECKDATA_ : 숏컷의 정보를 찾을 수 없다. 이경우 서버로 삭제요청을 보내자.
+			//_SUN_CHECKDATA_ : Shortcut info cannot be found. In this case, send a delete request to the server.
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( pShortcut->m_dwIndex ) );
 
-			//gmpbigsun : Log의 정확도를 올림, 즉 오래댄 숏컷일경우 유저이름과, 숏컷파일이름으로 대체
+			//gmpbigsun : Improved log accuracy, i.e. for an old shortcut, substitute the user name and the shortcut file name
 			FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find appletfunc, myname:%s shortcut :%s" ), g_pPlayer->GetName(), pShortcut->m_szString );
 		}
 	}
@@ -420,7 +420,7 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 				pShortcut->m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pSkillProp->szIcon ), 0xffff00ff );
 		}
 	}
-//sun: 12, 군주
+//sun: 12, Lord
 	else if ( pShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 	{
 		CCLord* pLord = CCLord::Instance();
@@ -438,7 +438,7 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 	else if ( pShortcut->m_dwShortcut == SHORTCUT_MOTION )
 	{
 		MotionProp* pMotionProp = prj.GetMotionProp( pShortcut->m_dwId );
-		if(pMotionProp)			//061206 ma	8차에 들어갈 모션관리를 위해 버전 추가	propMotion.txt
+		if(pMotionProp)			//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
 		{
 			pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 			pShortcut->m_pTexture = pMotionProp->pTexture;
@@ -466,13 +466,13 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 }
 
 /*
-* 액션 포인트
-. 액션 포인트 변수 CWndTaskBar::m_nActionPoint
-. 스킬바에 반투명 사각형 그리기
-. 액션포인트 시리얼라이즈
-. 패턴공격의 2번째 공격을 사용시에는 액션포인트 증가 1점씩 - 100이 한계
-. 액션 포인트에 따른 쉐이드 그리기 - 누적포인트에따라 다르다.
-. 스킬사용시 단계별로 액션포인트 소모량 다르게.
+* Action point
+. Action point variable CWndTaskBar::m_nActionPoint
+. Draw a semi-transparent rectangle on the skill bar
+. Action point serialize
+. When the 2nd attack of a pattern attack is used, action points increase by 1 each - limit is 100
+. Draw shade according to action points - differs by accumulated points.
+. When using a skill, action point consumption differs by stage.
 
 */
 
@@ -599,7 +599,7 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 			g_WndMng.PutToolTip_Skill( lpSkill->dwSkill, lpSkill->dwLevel, point, pRect );
 		}
 	}
-//sun: 12, 군주
+//sun: 12, Lord
 	else	
 	if( pShortcut->m_dwShortcut == SHORTCUT_LORDSKILL )
 	{
@@ -636,7 +636,7 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 	if( pShortcut->m_dwShortcut == SHORTCUT_MOTION )
 	{
 		MotionProp* pMotionProp = prj.GetMotionProp( pShortcut->m_dwId );
-		if(!pMotionProp)		//061206 ma	8차에 들어갈 모션관리를 위해 버전 추가	propMotion.txt
+		if(!pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
 			return;
 
 		CString string;
@@ -655,7 +655,7 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 
 				if( g_pPlayer->m_nCheerPoint < MAX_CHEERPOINT )
 				{
-					CTimeSpan ct( ((g_pPlayer->m_dwTickCheer - GetTickCount()) / 1000) );		// 남은시간을 초단위로 변환해서 넘겨줌
+					CTimeSpan ct( ((g_pPlayer->m_dwTickCheer - GetTickCount()) / 1000) );		// Converts the remaining time to seconds and returns it
 
 					if( ct.GetMinutes() <= 0 )
 					{
@@ -770,7 +770,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 		rectSkillQueue.SetRect( 0, rect.Height() - 32 * 4 - 6, rect.Width(), rect.Height() );
 	}
 
-	// 드래그 하이라이트 슬롯 표시
+	// Display drag highlight slot
 	if( m_GlobalShortcut.IsEmpty() == FALSE )
 	{
 		DWORD dwColor;
@@ -813,7 +813,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 				{
 					DWORD dwSkill = g_pPlayer->GetSkill( 0, m_GlobalShortcut.m_dwId )->dwSkill;
 					DWORD dwComboStyleSrc = prj.GetSkillProp( dwSkill )->dwComboStyle;
-					if( dwComboStyleSrc == CT_STEP  || dwComboStyleSrc == CT_GENERAL  )		// 스텝이나 제네럴이면 합격
+					if( dwComboStyleSrc == CT_STEP  || dwComboStyleSrc == CT_GENERAL  )		// Pass if it is Step or General
 						p2DRender->RenderFillRect( rectItem, dwColor );		
 					p2DRender->RenderFillRect( rectSkill, dwColor );
 				}
@@ -823,7 +823,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 		}		
 	}
 
-	// 애플렛 아이콘 출력
+	// Draw applet icon
 	CPoint point = POINT_APPLET;
 	for( int i = 0; i < m_nMaxSlotApplet; i++ )
 	{
@@ -842,7 +842,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 						
-						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );	//sun: 8차 작업
+						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );	//sun: 8th work
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 						p2DRender->TextOut( point.x + 32 - size.cx, point.y + 32 - size.cy, szTemp, 0xff0000ff );
@@ -851,25 +851,25 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )  
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 				else
 				{
-					//sun: 8차 작업
+					//sun: 8th work
 					PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpShortcut->m_dwItemId );
-					if( pItemProp && pItemProp->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+					if( pItemProp && pItemProp->dwPackMax > 1 )	// If it is a mergeable item?
 					{
 						DWORD dwId;
 						
 						dwId	= g_pPlayer->m_Inventory.GetObjIdByItemId( lpShortcut->m_dwItemId );
 						
-						if( dwId != NULL_ID )	// 같은 종류의 아이템이 있다면?
+						if( dwId != NULL_ID )	// If there is an item of the same kind?
 						{
 							lpShortcut->m_dwId	= dwId;
 							g_DPlay.SendAddAppletTaskBar( i, lpShortcut );
@@ -898,11 +898,11 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 					DRAW_HOTKEY( p2DRender, ptHotkey, pAppletFunc->m_cHotkey );
 				}
 			}
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 					RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -930,7 +930,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 		}
 		point += CPoint( ICON_SIZE, 0 );
 	}
-	// 아이템 아이콘 출력 
+	// Draw item icon
 	point = POINT_ITEM;
 	for( int i = 0; i < MAX_SLOT_ITEM; i++ )
 	{
@@ -949,7 +949,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 
-						//sun: 8차 작업
+						//sun: 8th work
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -960,20 +960,20 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 			} 
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 					RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -1001,7 +1001,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 
 				
 		}
-		// hotkey 출력 
+		// Draw hotkey
 		CHAR cHotkey = ( i == 9 ) ? '0' : '1' + i;
 		CPoint ptHotkey( point.x + 8, point.y - 9 );
 		//DRAW_HOTKEY( p2DRender, ptHotkey, cHotkey );
@@ -1011,7 +1011,7 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 	point = CPoint( POINT_QUEUE_X - ICON_SIZE - 5, POINT_QUEUE_Y );
 	p2DRender->RenderTexture( point, m_pTexture );
 
-	// 스킬 큐 
+	// Skill queue
 	point = POINT_QUEUE;
 	//p2DRender->TextOut( point.x - 5, point.y - 16, "ACTION SLOT" );
 	for( int i = 0; i < m_nCurQueueNum; i++ )
@@ -1034,16 +1034,16 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 	
 	if( g_pPlayer->IsSMMode( SM_ACTPOINT ) == FALSE && g_pPlayer->IsSMMode( SM_ACTPOINT_30M ) == FALSE )
 	{
-	#define LV2MAXAP	10		// 2단계 스킬이 다차는데 필요한 action point
+	#define LV2MAXAP	10		// Action points needed to fill the stage 2 skill
 	#define LV3MAXAP	25		
 	#define LV4MAXAP	50
 	#define LV5MAXAP	100
 
 		point = POINT_QUEUE;
-		point.x += SKILL_SIZE;	// 스킬 2번째칸부터 쉐이드된다.
+		point.x += SKILL_SIZE;	// Shading starts from the 2nd skill slot.
 		{
-			int nAP2Size;	// 액션포인트를 하이라이트양으로 변환한값.
-			if( m_nActionPoint >= LV4MAXAP )	// LV4MAXAP를 넘어서면 5단계 시작.
+			int nAP2Size;	// Value converted from action points to highlight amount.
+			if( m_nActionPoint >= LV4MAXAP )	// Stage 5 starts when LV4MAXAP is exceeded.
 				nAP2Size = (SKILL_SIZE * 3) + (((m_nActionPoint - LV4MAXAP) * SKILL_SIZE) / (LV5MAXAP - LV4MAXAP));
 			else if( m_nActionPoint >= LV3MAXAP )
 				nAP2Size = (SKILL_SIZE * 2) + (((m_nActionPoint - LV3MAXAP) * SKILL_SIZE) / (LV4MAXAP - LV3MAXAP));
@@ -1111,15 +1111,15 @@ void CWndTaskBar::UpdateItem()
 				}
 				else
 				{
-					//sun: 8차 작업
+					//sun: 8th work
 					PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpShortcut->m_dwItemId );
-					if( pItemProp && pItemProp->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+					if( pItemProp && pItemProp->dwPackMax > 1 )	// If it is a mergeable item?
 					{
 						DWORD dwId;
 						
 						dwId	= g_pPlayer->m_Inventory.GetObjIdByItemId( lpShortcut->m_dwItemId );
 						
-						if( dwId != NULL_ID )	// 같은 종류의 아이템이 있다면?
+						if( dwId != NULL_ID )	// If there is an item of the same kind?
 						{
 							lpShortcut->m_dwId	= dwId;
 							g_DPlay.SendAddItemTaskBar( m_nSlotIndex, i, lpShortcut );
@@ -1175,8 +1175,8 @@ void CWndTaskBar::OnInitialUpdate()
 			break;
 		case TASKBAR_BOTTOM:
 			rect.top = rect.bottom - TASKBAR_HEIGHT;
-			//suntodo(20110324) : 여기서 모든 WndBase의 Root인 WndManager의 m_rectLayout를 바꾸고 있다.
-			//viewport설정값이 되므로 아주 중요하다.
+			//suntodo(20110324) : Here it changes m_rectLayout of WndManager, the Root of all WndBase.
+			//This becomes the viewport setting, so it is very important.
 			m_pWndRoot->m_rectLayout.bottom = rect.top;
 			break;
 		case TASKBAR_LEFT:
@@ -1247,7 +1247,7 @@ BOOL CWndTaskBar::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 //	rect.bottom = CLIENT_HEIGHT;
 	//m_strMessage = lpszMessage;
 	//m_dwType = nType;
-	//SetTitle("메지시 윈도");
+	//SetTitle("Message window");
 //	return CWndBase::Create( 0 | /*WBS_MODAL|*/ WBS_MANAGER | WBS_SOUND | WBS_NOFRAME, rect, &g_WndMng, APP_TASKBAR );
 	BOOL bResult;
 	if( g_Option.m_nResWidth == 800 )
@@ -1267,7 +1267,7 @@ BOOL CWndTaskBar::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 		m_nMaxSlotApplet = MAX_SLOT_APPLET;
 		bResult = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TASKBAR1280, WBS_MANAGER | WBS_SOUND, CPoint( 0, 0 ), pWndParent );
 	}
-//sun: Wide및 고해상도 추가
+//sun: Added Wide and high resolution
 	else if( g_Option.m_nResWidth == 1360 )
 	{
 		m_nMaxSlotApplet = MAX_SLOT_APPLET;
@@ -1336,7 +1336,7 @@ BOOL CWndTaskBar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 	{
 		/*
 		LPSHORTCUT pShortcut = (LPSHORTCUT) pLResult;
-		if( pShortcut && pShortcut->m_dwData == 2 ) // 스킬 큐 버튼의 아이디는 1000 이상 
+		if( pShortcut && pShortcut->m_dwData == 2 ) // Skill queue button IDs are 1000 or above 
 		{
 			SetSkillQueue( nID - 1000, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_dwData, pShortcut->m_pTexture );
 		}
@@ -1433,7 +1433,7 @@ void CWndTaskBar::OnSize(UINT nType, int cx, int cy)
 }
 void CWndTaskBar::RemoveSkillQueue( int nIndex, BOOL bSend )
 {
-	if( m_nExecute )	return;		// 스킬큐 실행중엔 빼지지도 않는다.
+	if( m_nExecute )	return;		// While the skill queue is running, nothing can be removed either.
 BACK:
 	if( !m_aSlotQueue[ nIndex ].IsEmpty() )
 	{
@@ -1460,7 +1460,7 @@ BACK:
 	}
 	if( bSend )
 		g_DPlay.SendSkillTaskBar( );
-	// 스킬을 지우는 곳 서버로 보내야함.	
+	// Place where a skill is deleted; must send to the server.	
 
 }
 void CWndTaskBar::OnRButtonUp( UINT nFlags, CPoint point )
@@ -1478,7 +1478,7 @@ void CWndTaskBar::OnRButtonUp( UINT nFlags, CPoint point )
 #endif //__MAINSERVER
 			
 			m_aSlotApplet[ point.x ].Empty();			
-			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( point.x ) );		// 아이템 삭제 서버로 전송
+			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( point.x ) );		// Send item deletion to server
 		}
 	}
 	rect = RECT_ITEM;
@@ -1490,7 +1490,7 @@ void CWndTaskBar::OnRButtonUp( UINT nFlags, CPoint point )
 		if( FALSE == m_paSlotItem[ point.x ].IsEmpty() )
 		{
 			m_paSlotItem[ point.x ].Empty();
-			g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nSlotIndex ), (BYTE)( point.x ) );	// 아이템 삭제 서버로 전송			
+			g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nSlotIndex ), (BYTE)( point.x ) );	// Send item deletion to server
 		}
 
 	}
@@ -1511,8 +1511,8 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 //	pWndButton->Create( _T( "" ), 0, CRect( 65 + nIndex * 32, 3, 65 + nIndex * 32 + 32 , 3 + 32), this, dwId );
 
 	//pShortcut = m_aSlotApplet[ nIndex ];
-//sun: 11, 태스크바 확장
-	// Chat Shortcut 10개로 제한
+//sun: 11, Taskbar expansion
+	// Limit Chat Shortcut to 10
 	if(dwShortcut == SHORTCUT_CHAT)
 	{
 		int nchatshortcut = 0;
@@ -1577,7 +1577,7 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 		if( dwShortcut == SHORTCUT_MOTION ) 
 		{
 			MotionProp* pMotionProp = prj.GetMotionProp( dwId );
-			if(pMotionProp)		//061206 ma	8차에 들어갈 모션관리를 위해 버전 추가	propMotion.txt
+			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
 			{
 				pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 				pShortcut->m_pTexture = pMotionProp->pTexture;
@@ -1627,11 +1627,11 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 	else 
 		pShortcut->m_pTexture = pTexture;
 
-	//sun: 8차 작업
+	//sun: 8th work
 	if( dwShortcut == SHORTCUT_ITEM )
 	{
 		FLItemBase* pItemBase	= g_pPlayer->GetItemId( dwId );
-		if( pShortcut && pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+		if( pShortcut && pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// If it is a mergeable item?
 			pShortcut->m_dwItemId	= pItemBase->m_dwItemId;
 	}
 
@@ -1643,7 +1643,7 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 	pShortcut->m_dwData     = nWhere;
 	FLStrcpy( pShortcut->m_szString, _countof( pShortcut->m_szString ), m_GlobalShortcut.m_szString );//, sizeof(pShortcut->m_szString) );
 	//pWndButton->SetTitle( m_GlobalShortcut.m_szString );
-//sun: 12, 군주
+//sun: 12, Lord
 	if( dwShortcut == SHORTCUT_LORDSKILL)
 		pShortcut->m_dwId--;
 	if( nWhere == 0 ) //m_aSlotApplet
@@ -1665,126 +1665,126 @@ BOOL CWndTaskBar::CheckAddSkill( int nSkillStyleSrc, int nQueueDest  )
 	FINISH -> START, CIRCLE
 	*/
 	DWORD dwComboStyleSrc = nSkillStyleSrc;
-	if( nQueueDest == 0 )		// 첫칸에 넣으려 시도 했을경우
+	if( nQueueDest == 0 )		// When an attempt was made to put it in the first slot
 	{
 		/*
-		if( 이미 스킬창에 등록되어 있다 )
+		if( Already registered in the skill window )
 		{
-			if( 삽입하려는게 CT_GENERAL인가 )
-				if( 이미 삽입되어 있는게 CT_GENERAL인가 )
+			if( Is the one being inserted CT_GENERAL )
+				if( Is the one already inserted CT_GENERAL )
 				return TRUE;
-			return FALSE;		// CT_GENERAL이외의 것을 첫칸에 삽입하려면 모두 실패.
+			return FALSE;		// Inserting anything other than CT_GENERAL into the first slot always fails.
 		} else
 		{
-			// 아무것도 등록되어 있지 않다.
-			// 스텝, 제네럴만 합격.
+			// Nothing is registered.
+			// Only Step and General pass.
 			if( dwComboStyleSrc == CT_STEP  || dwComboStyleSrc == CT_GENERAL  ) 
 				return TRUE;
-			return FALSE;	// 그외엔 모두 불합격.
+			return FALSE;	// Everything else fails.
 		}
 		 */
-		if( m_nCurQueueNum == 0 )		// 비어있다
+		if( m_nCurQueueNum == 0 )		// Empty
 		{
-			if( dwComboStyleSrc == CT_STEP  || dwComboStyleSrc == CT_GENERAL  )		// 스텝이나 제네럴이면 합격
+			if( dwComboStyleSrc == CT_STEP  || dwComboStyleSrc == CT_GENERAL  )		// Pass if it is Step or General
 				return TRUE;
 			return	FALSE;
 		} else
-		// 뭔가 있다.
+		// There is something.
 		{
 			DWORD dwComboStyleDest;
 			DWORD dwSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nQueueDest ].m_dwId )->dwSkill;
-				//m_aSlotQueue[ nQueueDest ].m_dwId;	// 넣으려는 칸의 스킬
+				//m_aSlotQueue[ nQueueDest ].m_dwId;	// Skill in the slot to insert into
 			if( dwSkill )
-				dwComboStyleDest = prj.GetSkillProp( dwSkill )->dwComboStyle;		// 그칸의 스타일
+				dwComboStyleDest = prj.GetSkillProp( dwSkill )->dwComboStyle;		// Style of that slot
 			else 
 				dwComboStyleDest = 0;
-			if( dwComboStyleSrc == CT_GENERAL && dwComboStyleDest == CT_GENERAL )	// 이미있는것도 제네럴이고 삽입하려는것도 제네럴이면 합격
+			if( dwComboStyleSrc == CT_GENERAL && dwComboStyleDest == CT_GENERAL )	// Pass if the existing one is General and the one being inserted is also General
 				return TRUE;
-			return FALSE;	// 그외는 모두 첫칸에 삽입할 수 없음.
+			return FALSE;	// Everything else cannot be inserted into the first slot.
 		}
 	}
 	else
-	if( nQueueDest == 4 )		// 마지막칸에 넣으려고 했을경우
+	if( nQueueDest == 4 )		// When an attempt was made to put it in the last slot
 	{
-		if( dwComboStyleSrc == CT_STEP )	// 스텝은 첫칸이 아니면 무조건 못넣는다.
+		if( dwComboStyleSrc == CT_STEP )	// Step can never be inserted unless it is the first slot.
 			return FALSE;
 		DWORD dwSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nQueueDest - 1 ].m_dwId )->dwSkill;
-			//m_aSlotQueue[ nQueueDest - 1 ].m_dwId;	// 넣으려는 칸의 앞에있는 스킬
+			//m_aSlotQueue[ nQueueDest - 1 ].m_dwId;	// Skill in the slot before the slot to insert into
 		DWORD dwComboStylePrev;
 		if( dwSkill )
-			dwComboStylePrev = prj.GetSkillProp( dwSkill )->dwComboStyle;		// 앞칸의 스타일
+			dwComboStylePrev = prj.GetSkillProp( dwSkill )->dwComboStyle;		// Style of the previous slot
 		else
 			dwComboStylePrev = 0;
-		if( dwComboStylePrev == CT_FINISH )		// 앞 스킬이 피니쉬면 더이상 넣을 수 없다.
+		if( dwComboStylePrev == CT_FINISH )		// If the previous skill is Finish, nothing more can be inserted.
 			return FALSE;
-		// 서클기술을 넣으려하고 앞칸에 제네럴이면 못넣음.
+		// Cannot insert a Circle technique if the previous slot is General.
 		if( dwComboStyleSrc == CT_CIRCLE && dwComboStylePrev == CT_GENERAL )
 			return FALSE;
-		// 피니쉬(암놈)를 넣으려하고 앞칸에 제네럴이면 못넣음.
+		// Cannot insert a Finish (female) if the previous slot is General.
 		if( dwComboStyleSrc == CT_FINISH && dwComboStylePrev == CT_GENERAL )
 			return FALSE;
-		// 제네럴을 넣으려하고 앞칸이 제네럴이 아니면 못넣음.
+		// Cannot insert General if the previous slot is not General.
 		if( dwComboStyleSrc == CT_GENERAL && dwComboStylePrev != CT_GENERAL )
 			return FALSE;
 		
-		return TRUE;	// 그외는 모두 합격
+		return TRUE;	// Everything else passes
 	}
 	else
-	// 그외 중간에 넣으려 한경우.
+	// Other case of inserting in the middle.
 	{
-		// 둘째칸 이상부터 넣으려고 했을때 처리.
-		if( dwComboStyleSrc == CT_STEP )	// 스텝은 첫칸이 아니면 무조건 못넣는다.
+		// Handling when inserting from the second slot or later.
+		if( dwComboStyleSrc == CT_STEP )	// Step can never be inserted unless it is the first slot.
 			return FALSE;
 		DWORD dwComboStylePrev;
 		DWORD dwComboStyleDest;
 		DWORD dwSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nQueueDest - 1 ].m_dwId )->dwSkill;
-			//m_aSlotQueue[ nQueueDest - 1 ].m_dwId;	// 넣으려는 칸의 앞에있는 스킬
+			//m_aSlotQueue[ nQueueDest - 1 ].m_dwId;	// Skill in the slot before the slot to insert into
 		if( dwSkill )
-			dwComboStylePrev = prj.GetSkillProp( dwSkill )->dwComboStyle;		// 앞칸의 스타일
+			dwComboStylePrev = prj.GetSkillProp( dwSkill )->dwComboStyle;		// Style of the previous slot
 		else
 			dwComboStylePrev = 0;
 		dwSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nQueueDest ].m_dwId )->dwSkill;
-		//dwSkill = m_aSlotQueue[ nQueueDest ].m_dwId;	// 넣으려는 칸의 스킬
+		//dwSkill = m_aSlotQueue[ nQueueDest ].m_dwId;	// Skill in the slot to insert into
 		if( dwSkill )
-			dwComboStyleDest = prj.GetSkillProp( dwSkill )->dwComboStyle;		// 그칸의 스타일
+			dwComboStyleDest = prj.GetSkillProp( dwSkill )->dwComboStyle;		// Style of that slot
 		else
 			dwComboStyleDest = 0;
-		if( dwComboStylePrev == CT_FINISH )		// 앞 스킬이 피니쉬면 더이상 넣을 수 없다.
+		if( dwComboStylePrev == CT_FINISH )		// If the previous skill is Finish, nothing more can be inserted.
 			return FALSE;
-		// 서클기술을 넣으려하고 앞칸에 제네럴이면 못넣음.
+		// Cannot insert a Circle technique if the previous slot is General.
 		if( dwComboStyleSrc == CT_CIRCLE && dwComboStylePrev == CT_GENERAL )
 			return FALSE;
-		// 피니쉬(암놈)를 넣으려하고 앞칸에 제네럴이면 못넣음.
+		// Cannot insert a Finish (female) if the previous slot is General.
 		if( dwComboStyleSrc == CT_FINISH && dwComboStylePrev == CT_GENERAL )
 			return FALSE;
-		// 피니쉬를 넣으려하고 그칸에 서클이면 못넣음.
+		// Cannot insert Finish if that slot is Circle.
 		if( dwComboStyleSrc == CT_FINISH && dwComboStyleDest == CT_CIRCLE )
 			return FALSE;
-		// 피니쉬를 넣으려하고 그칸에 피니쉬이면 못넣음.
+		// Cannot insert Finish if that slot is Finish.
 		if( dwComboStyleSrc == CT_FINISH && dwComboStyleDest == CT_FINISH )
 			return FALSE;
-		// 제네럴을 넣으려하고 
+		// Trying to insert General and
 		if( dwComboStyleSrc == CT_GENERAL )
 		{
-			if( dwComboStylePrev != CT_GENERAL )	// 앞칸이 제네럴이 아니면 못넣음.
+			if( dwComboStylePrev != CT_GENERAL )	// Cannot insert if the previous slot is not General.
 				return FALSE;
-			if( dwComboStyleDest != CT_GENERAL && m_nCurQueueNum > nQueueDest )	// 그칸이 제네럴이 아니면 못넣는데 맨 끝이면 넣을수 있다.
+			if( dwComboStyleDest != CT_GENERAL && m_nCurQueueNum > nQueueDest )	// Cannot insert if that slot is not General, but it can be inserted if it is the very end.
 					return FALSE;
 		}
 		
-		return TRUE;	// 그 외는 모두 합격
+		return TRUE;	// Everything else passes
 	}
 	return FALSE;
 }
 BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture* pTexture )
 {
-	//gmpbigsun( 20111215 ) : nIndex는 넣고자하는 슬롯번호지만 내부적으로 계산에 의해 실제로 들어가는 슬롯번호로 채워짐.
+	//gmpbigsun( 20111215 ) : nIndex is the slot number to insert into, but internally it is filled with the slot number actually used after calculation.
 
-	if( m_nExecute )		return FALSE;		// 스킬큐 실행중엔 등록 안됨.
+	if( m_nExecute )		return FALSE;		// Cannot be registered while the skill queue is running.
 	if( m_nCurQueueNum >= 5 )
 		return FALSE;
 
-	// m_nCurQueueNum 보다 작은 슬롯에 비어있는게 있다면 오류 상태다. 클리어하자.
+	// If a slot smaller than m_nCurQueueNum is empty, it is an error state. Clear it.
 	for( int i = 0; i < m_nCurQueueNum; i++ )
 	{
 		if( m_aSlotQueue[ i ].IsEmpty() )
@@ -1811,10 +1811,10 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 	if( dwLevel <= 0 )
 		return FALSE;
 
-//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+//sun: 9, Added and applied the AddSkillProp column for PvP
 	AddSkillProp* pAddSkillProp	= prj.GetAddSkillProp( pSkillProp->dwSubDefine, dwLevel );
 	FLASSERT( pAddSkillProp );
-	if( (int)pAddSkillProp->dwCooldown > 0 )	//  쿨타임있는 스킬은 액션슬롯에 못들어감
+	if( (int)pAddSkillProp->dwCooldown > 0 )	//  Skills with a cooltime cannot go into the action slot
 	{
 		CString str;
 		str.Format( prj.GetText(TID_GAME_SKILLLNOTUSE), pSkillProp->szName );
@@ -1824,9 +1824,9 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 
 //	DWORD dwComboStyleDest;
 //	SkillProp* pItemProp1, * pItemProp2,* pItemProp3; 
-	if( nIndex < m_nCurQueueNum ) // insert		// nIndex는 세팅할 칸의 인덱스
+	if( nIndex < m_nCurQueueNum ) // insert		// nIndex is the index of the slot to set
 	{
-		if( !CheckAddSkill( dwComboStyleSrc, nIndex ) )		// Src를 nIndex에 넣어도 되는지 체크
+		if( !CheckAddSkill( dwComboStyleSrc, nIndex ) )		// Check whether Src may be put into nIndex
 			return FALSE;
 		for( int i = m_nCurQueueNum; i > nIndex; i-- )
 		{
@@ -1837,7 +1837,7 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 	}
 	else // add
 	{
-		if( !CheckAddSkill( dwComboStyleSrc,  m_nCurQueueNum ) )	// 제일 마지막 칸에 넣어도 되는지 테스트.
+		if( !CheckAddSkill( dwComboStyleSrc,  m_nCurQueueNum ) )	// Test whether it may be put into the very last slot.
 			return FALSE;
 		pShortcut = &m_aSlotQueue[ m_nCurQueueNum ];
 		nIndex = m_nCurQueueNum;
@@ -1856,14 +1856,14 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 
 
 	pShortcut->m_dwShortcut = SHORTCUT_SKILL   ;
-	pShortcut->m_dwType     = dwType; // 직업 
-	pShortcut->m_dwIndex    = nIndex;//dwIndex; // 스킬 콘트롤에서의 순서 
-	pShortcut->m_dwId       = dwId; // 스킬 인덱스 
+	pShortcut->m_dwType     = dwType; // Job
+	pShortcut->m_dwIndex    = nIndex;//dwIndex; // Order in the skill control
+	pShortcut->m_dwId       = dwId; // Skill index
 	pShortcut->m_dwUserId   = 0 ;
 	pShortcut->m_dwData     = 2;
 	FLStrcpy( pShortcut->m_szString, _countof( pShortcut->m_szString ), m_GlobalShortcut.m_szString );
 	g_DPlay.SendSkillTaskBar();
-	// 스킬 등록 여기서 서버로 보내야 함
+	// Skill registration; must be sent to the server here
 	return TRUE;
 }
 
@@ -1871,14 +1871,14 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CRect rect = GetWindowRect();
 	rect.DeflateRect( 3, 3);
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( GetClientRect().PtInRect( point ) == FALSE )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -1902,8 +1902,8 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pWndFrame && ( pWndFrame->GetWndId() != APP_INVENTORY && pWndFrame != g_WndMng.m_pWndTaskBar && pWndFrame->GetWndId() != APP_COMMUNICATION_CHAT && pWndFrame->GetWndId() != APP_SKILL4 && pWndFrame->GetWndId() != APP_MOTION && pWndFrame->GetWndId() != APP_PARTY && pWndFrame->GetWndId() != APP_LORD_SKILL) )
 #else 
 
-//sun: 9차 전승관련 Clienet
-//sun: 12, 군주
+//sun: 9th Succession related Client
+//sun: 12, Lord
 	if( pWndFrame && ( pWndFrame->GetWndId() != APP_INVENTORY && pWndFrame != g_WndMng.m_pWndTaskBar && pWndFrame->GetWndId() != APP_COMMUNICATION_CHAT && pWndFrame->GetWndId() != APP_SKILL3 && pWndFrame->GetWndId() != APP_MOTION && pWndFrame->GetWndId() != APP_PARTY && pWndFrame->GetWndId() != APP_LORD_SKILL) )
 #endif //__SKILL_UI16
 	{
@@ -1911,7 +1911,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 	
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // 극단스킬은 안들어감
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
 // 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
@@ -1921,13 +1921,13 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 		}
 	}
-//sun: 12, 군주
+//sun: 12, Lord
 	if( pShortcut->m_dwId == 0 && strlen( pShortcut->m_szString ) < 1 && pShortcut->m_dwShortcut != SHORTCUT_SKILLFUN && pShortcut->m_dwShortcut != SHORTCUT_LORDSKILL)
 	{
 		SetForbid( TRUE );
 		return FALSE;
 	}
-	// 내부에서 이동되거나, 외부에서 내부로 
+	// Moved within, or from outside to inside
 	if( m_nPosition == TASKBAR_TOP || m_nPosition == TASKBAR_BOTTOM )
 	{
 		BOOL bForbid = TRUE;
@@ -1937,7 +1937,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			point.x -= rect.left;
 			point.y -= rect.top;
 			point.x /= ICON_SIZE;
-			// 내부에서 이동 
+			// Moved within
 			if( pShortcut->m_pFromWnd == this )
 			{
 				LPSHORTCUT lpCurShortcut = (LPSHORTCUT) pShortcut->m_dwData;			
@@ -1947,7 +1947,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					//SetForbid( TRUE );
 					return FALSE;
 				}
-				// 오리지날이 액션슬롯이다.
+				// The original is the action slot.
 				//if( lpCurShortcut->m_dwData == 2 )
 				//	RemoveSkillQueue( lpCurShortcut->m_dwIndex );
 			}
@@ -1966,20 +1966,20 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 				{
 					SetForbid( TRUE );
-					return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 				}
 /*				
 				SkillProp *pProp = prj.GetSkillProp( pShortcut->m_dwId );	
 				if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 				{
 					SetForbid( TRUE );
-					return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 				}				
 				*/
 				//if( pProp->dwComboStyle != CT_STEP )
 				//{
 				//	SetForbid( TRUE );
-				//	return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+				//	return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 				//}
 			}
 
@@ -1998,13 +1998,13 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			point.x -= rect.left;
 			point.y -= rect.top;
 			point.x /= ICON_SIZE;
-			// 내부에서 이동 
+			// Moved within
 			if( pShortcut->m_pFromWnd == this )
 			{
 				LPSHORTCUT lpCurShortcut = (LPSHORTCUT) pShortcut->m_dwData;
 				if( &m_aSlotItem[ m_nSlotIndex ][ point.x ] == lpCurShortcut )
 					return FALSE;
-				// 오리지날이 액션슬롯이다.
+				// The original is the action slot.
 				//if( lpCurShortcut->m_dwData == 2 )
 				//	RemoveSkillQueue( lpCurShortcut->m_dwIndex );
 			}
@@ -2032,7 +2032,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 				{
 					SetForbid( TRUE );
-					return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 				}
 			}
 			SetShortcut( point.x, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_pTexture, 1 );
@@ -2041,12 +2041,12 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		rect = RECT_QUEUE;
 		if( rect.PtInRect( point ) )
 		{
-			if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType == 0 )		// 스킬일경우만 등록
+			if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType == 0 )		// Register only if it is a skill
 			{
 				point.x -= rect.left;
 				point.y -= rect.top;
 				point.x /= SKILL_SIZE;
-				// 내부에서 이동 ; 보통은 아래 부분에서 삭제를 처리하나, 스킬 큐에서의 이동은 삭제후 바로 추가해야하기 때문에 여기서 삭제를 한다.
+				// Moved within; normally deletion is handled below, but a move within the skill queue must be added right after deletion, so it is deleted here.
 				if( pShortcut->m_pFromWnd == this )
 				{
 					LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
@@ -2065,12 +2065,12 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pShortcut->m_pFromWnd != this )
 			SetForbid( bForbid );
 	}
-	// 안으로 버렸을 경우, 또는 안에서 이동했을 경우 오리지날 부분 삭제  
-	// 태스크바에 있는 아이템을 슬롯 안의 공백 부분에 드래그했을 경우 
+	// When thrown inside, or moved within, delete the original part
+	// When an item on the taskbar was dragged onto an empty part inside a slot
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 아이템 삭제 서버로 전송
+		// Send item deletion to server
 		if( lpShortcut->m_dwData == 0 )
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 		else
@@ -2148,7 +2148,7 @@ void CWndTaskBar::OnMouseMove(UINT nFlags, CPoint point)
 			if( m_pSelectShortcut->m_dwId == 400 )
 				return;
 #endif //__MAINSERVER
-//sun: 12, 군주
+//sun: 12, Lord
 			if(m_pSelectShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 				m_pSelectShortcut->m_dwId++;
@@ -2208,37 +2208,37 @@ LPSKILL CWndTaskBar::GetCurrentSkillQueue()
 	return pSkill;
 }
 //
-// 스킬큐 실행 고!
+// Run the skill queue, go!
 //
 BOOL CWndTaskBar::UseSkillQueue( CCtrl* pTargetObj )
 {
 	if( m_bLockActionSlot )
 		return FALSE;
 
-	if( m_nExecute > 0 )	return FALSE;	// 이미 스킬바 실행중이라면 다시 들어오지 않음.
-	if( g_pPlayer->m_pActMover->IsActAttack() )			return FALSE;		// 이미 공격동작이 이뤄지고 있으면 들어오지 마라.
-	if( g_pPlayer->m_pActMover->IsActJump() )			return FALSE;		// 점프중엔 스킬사용 안됨.
-//	if( g_pPlayer->m_pActMover->IsActDamage() )			return FALSE;		// 데미지 모션중엔 스킬사용 안됨.
+	if( m_nExecute > 0 )	return FALSE;	// If the skill bar is already running, do not enter again.
+	if( g_pPlayer->m_pActMover->IsActAttack() )			return FALSE;		// If an attack motion is already in progress, do not enter.
+	if( g_pPlayer->m_pActMover->IsActJump() )			return FALSE;		// Skills cannot be used while jumping.
+//	if( g_pPlayer->m_pActMover->IsActDamage() )			return FALSE;		// Skills cannot be used during damage motion.
 	if( g_pPlayer->m_pActMover->IsFly() )				return FALSE;
-//	if( g_pPlayer->m_dwFlag & MVRF_SKILL )		return FALSE;				// 이미 스킬 사용중이면 사용 안됨.
+//	if( g_pPlayer->m_dwFlag & MVRF_SKILL )		return FALSE;				// Cannot be used if a skill is already in use.
 	if( pTargetObj && pTargetObj->GetType() != OT_MOVER )	return FALSE;
 	if( g_pPlayer->m_dwReqFlag & REQ_USESKILL )
 	{
 		return FALSE;
 	}
 
-	// 오브젝트에 오른쪽 클릭 했을때
+	// When right-clicking on an object
 	if( pTargetObj )
 	{
-		if( pTargetObj->GetType() == OT_OBJ )		// 오브젝트가 OT_OBJ(배경)이면 선택 안한걸로 간주함.
+		if( pTargetObj->GetType() == OT_OBJ )		// If the object is OT_OBJ (background), it is treated as not selected.
 			m_idTarget = NULL_ID;
 		else
-			m_idTarget = ((CCtrl*)pTargetObj)->GetId();		// OT_OBJ가 아니면 아이디를 가져옴
+			m_idTarget = ((CCtrl*)pTargetObj)->GetId();		// If it is not OT_OBJ, get the ID
 	}
 	else
-		m_idTarget = NULL_ID;		// 타겟을 선택하지 않았으면 NULL_ID
+		m_idTarget = NULL_ID;		// NULL_ID if no target was selected
 	CMover *pTargetMover = (CMover*)pTargetObj;		// prj.GetMover( m_idTarget );
-	if( IsInvalidObj( pTargetMover ) )		// 거시기한 타겟이었으면 타겟 안한걸로 간주.
+	if( IsInvalidObj( pTargetMover ) )		// If it was some odd target, treat it as no target.
 		m_idTarget = NULL_ID;
 
 	
@@ -2254,33 +2254,33 @@ BOOL CWndTaskBar::UseSkillQueue( CCtrl* pTargetObj )
 		if( g_pPlayer->IsBullet( pSkill->GetProp() ) == FALSE )
 			return FALSE;
 
-		m_nExecute = 1;		// 1 스킬바사용 실행대기중 
-		// 여기엔 m_idTarget이 NULL_ID가 들어갈수도 있다.
-		if( g_pPlayer->CMD_SetUseSkill( m_idTarget, pShortcut->m_dwId, SUT_QUEUESTART ) == 0 )		// 실행할 명령을 셋팅. 이동 + 스킬사용이 합쳐진 명령.
+		m_nExecute = 1;		// 1 Skill bar use waiting to execute
+		// m_idTarget may be NULL_ID here.
+		if( g_pPlayer->CMD_SetUseSkill( m_idTarget, pShortcut->m_dwId, SUT_QUEUESTART ) == 0 )		// Sets the command to execute. A command combining movement + skill use.
 		{
-			OnCancelSkill();	// 첫스킬부터 실패했다면 스킬큐 사용을 취소.
+			OnCancelSkill();	// If even the first skill failed, cancel using the skill queue.
 		}
 // 		else
 // 		{	// success
-// 			// 1단계 쓸때는 ap가 소모되지 않는다.
+// 			// AP is not consumed when using stage 1.
 // 			PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 // 			if( pItemProp )
-// 			{   // 손에 들고 있는게 스태프나 치어스틱이 아닐때만 NEXTSKILL_NONE로 변경. 안하면 스킬이 이어지지 않음.
+// 			{   // Change to NEXTSKILL_NONE only when what is held in hand is not a staff or cheer stick. If not, the skill does not continue.
 // 				if( pItemProp->dwItemKind3 != IK3_STAFF && pItemProp->dwItemKind3 != IK3_CHEERSTICK )			
-// 					g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// 2006/06/12 스킬큐를 실행했으니 스킬큐사용 명령 클리어.-xuzhu-
+// 					g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// 2006/06/12 Since the skill queue was executed, clear the skill queue use command.-xuzhu-
 // 			}
 // 
 // 		}
 		return TRUE;
 	} else
-		g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// 액션스킬이 비어있으면 취소.
+		g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// Cancel if the action skill is empty.
 
 	return FALSE;
 }
 
 BOOL CWndTaskBar::Process( void )
 {
-	// 툴팁 계속 갱신해야하는것들은 여기서...
+	// Things whose tooltips must be refreshed continuously go here...
 	CPoint point = GetMousePoint();
 
 	CRect rect = CRect( POINT_APPLET_X, POINT_APPLET_Y, POINT_APPLET_X + ICON_SIZE, POINT_APPLET_Y + ICON_SIZE );
@@ -2322,32 +2322,32 @@ BOOL CWndTaskBar::Process( void )
 
 	if( m_nExecute )
 	{
-		if( m_idTarget != NULL_ID )		// m_idTarget이 NULL_ID인경우는 자기 자신에게 쓴경우기땜에 캔슬시켜선 안된다.
+		if( m_idTarget != NULL_ID )		// If m_idTarget is NULL_ID it was used on oneself, so it must not be canceled.
 		{
 			CMover* pObj = prj.GetMover( m_idTarget );
-			if( IsInvalidObj(pObj) )						// 실행중에 대상이 없어졌다면 스킬사용을 멈춤.
+			if( IsInvalidObj(pObj) )						// If the target disappeared during execution, stop using the skill.
 				OnCancelSkill();
 		}
-//		if( pObj && pObj->IsDie() )						// 실행중 대상이 죽었으면 스킬바 실행 멈춤.
+//		if( pObj && pObj->IsDie() )						// If the target died during execution, stop skill bar execution.
 //			OnCancelSkill();
 
 //		if( (g_pPlayer->m_dwFlag & MVRF_SKILL) == 0 )
-//			OnCancelSkill();													// 스킬사용 해제
+//			OnCancelSkill();													// Release skill use
 	}
-	// 드래그 하이라이트 슬롯 알파 처리 
+	// Drag highlight slot alpha handling
 	if( m_GlobalShortcut.IsEmpty() == FALSE )
 	{
 		m_dwHighAlpha += 10;
 		if( m_dwHighAlpha >= 256 )
 			m_dwHighAlpha = 0;
 	}
-	// 드래그중에는 핫키를 사용할 수 없음 
+	// Hotkeys cannot be used while dragging
 	else
 	{
 		const PFLSHORTCUTKEY_SYSTEM		pShortcutKey_System( g_xKeyManager->GetShortcutKey_System() );
 
 		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-		// 핫키 처리 
+		// Hotkey handling
 		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		if( g_bKeyTable[ pShortcutKey_System->KeyEnter ] ) 
 		{
@@ -2373,7 +2373,7 @@ BOOL CWndTaskBar::Process( void )
 			{
 				g_WndMng.m_mapAppletFunc.GetNextAssoc( pos, dwIdApplet, (void*&)pApplet );
 				
-				if( g_bKeyTable[ pApplet->m_cHotkey ] )			//gmpbigsun: 하우징 Y키( 가구창 ) 검사 
+				if( g_bKeyTable[ pApplet->m_cHotkey ] )			//gmpbigsun: Housing Y key (furniture window) check
 				{
 					g_Error_State.m_ch = pApplet->m_cHotkey;
 					g_Error_State.m_bIsShowWnd = TRUE;
@@ -2432,7 +2432,7 @@ BOOL CWndTaskBar::Process( void )
 	//return CWndBase::Process();
 }
 
-// 스킬바 사용을 취소(중단)함.
+// Cancels (stops) skill bar use.
 void CWndTaskBar::OnCancelSkill( void )
 {
 	if( NULL ==  g_pPlayer )
@@ -2447,7 +2447,7 @@ void CWndTaskBar::OnCancelSkill( void )
 	g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );
 }
 
-// 스킬 동작 끝났을때 호출.
+// Called when the skill motion ends.
 void CWndTaskBar::OnEndSkill( void )
 {
 }
@@ -2457,7 +2457,7 @@ void CWndTaskBar::OnEndSkill( void )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 태스크 바의 매뉴 처리 윈도  
+// Menu handling window of the task bar
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -2489,7 +2489,7 @@ void CWndTaskMenu::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 10, 20,  _T( "MASQUERADE" ),  D3DCOLOR_ARGB( 255, 250, 250, 250 ) );
 
 	CRect rect = GetWindowRect();
-	// 테두리 박스 
+	// Border box
 	DWORD dwColor1t = D3DCOLOR_ARGB( 055,  91, 104, 205 );
 	DWORD dwColor2t = D3DCOLOR_ARGB( 055, 116, 128, 220 );
 	DWORD dwColor4t = D3DCOLOR_ARGB( 055, 143, 173, 245 );
@@ -2512,7 +2512,7 @@ void CWndTaskMenu::OnDraw(C2DRender* p2DRender)
 	p2DRender->RenderFillRect( rect2, dwColor3b, dwColor3b, dwColor4b, dwColor4b );
 
 //	p2DRender->RenderLine( CPoint( 10, 5 * 22 + 54 ), CPoint( 140, 5 * 22 + 54 ), dwColor1t );
-	// client 영역 칠하기 
+	// Fill the client area
 	//OnEraseBkgnd(p2DRender);
 	//.OffsetRect(-rect.TopLeft());
 	//p2DRender->PaintRect( rect,MKHIGHRGB(255>>3,255>>3,255>>3) );
@@ -2533,7 +2533,7 @@ BOOL CWndTaskMenu::Process()
 		CWndButton* pWndButton = (CWndButton*)m_awndMenuItem.GetAt( i );
 		if( pWndButton->GetClientRect( TRUE ).PtInRect( m_ptMouse ) )
 		{
-			// 모두 숨기기 
+			// Hide all
 			if( pWndButton->m_pWndMenu == NULL || pWndButton->m_pWndMenu->IsVisible( ) == FALSE ) 
 			{
 				for( int i2 = 0; i2 < m_awndMenuItem.GetSize(); i2++)
@@ -2542,7 +2542,7 @@ BOOL CWndTaskMenu::Process()
 						((CWndButton*)m_awndMenuItem.GetAt( i2 ) )->m_pWndMenu->SetVisibleSub( FALSE );
 				}
 			}
-			// 새 매뉴를 보이고 포커스 주기 
+			// Show the new menu and give it focus
 			if( pWndButton->m_pWndMenu )
 			{
 				if( pWndButton->m_pWndMenu->IsVisible() == FALSE )
@@ -2550,10 +2550,10 @@ BOOL CWndTaskMenu::Process()
 					CRect rect = pWndButton->GetScreenRect();
 					pWndButton->m_pWndMenu->Move( CPoint( rect.right , rect.top ) );
 				}
-				// 메뉴의 좌표 지정 
+				// Specify the menu coordinates
 				CRect rcButton = pWndButton->GetScreenRect();
 				pWndButton->m_pWndMenu->Move( CPoint( rcButton.right, rcButton.top ) );
-				// 그런데 그 메뉴가 화면을 벗어났다면 위치를 수정 
+				// If that menu went off the screen, correct the position
 				CRect rcMenu = pWndButton->m_pWndMenu->GetScreenRect();
 				CRect rcLayout = m_pWndRoot->GetLayoutRect();
 				CPoint pt = rcMenu.TopLeft();
@@ -2585,7 +2585,7 @@ void CWndTaskMenu::OnInitialUpdate()
 	CWndMenu::OnInitialUpdate();
 
 	CWndButton* pWndButton;
-	// 0 ~ 9번 
+	// Numbers 0 ~ 9
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 	{
 		pWndButton = AppendMenu( this, 0, APP_DEBUGINFO     , GETTEXT( TID_APP_DEBUGINFO     ) ); 
@@ -2593,14 +2593,14 @@ void CWndTaskMenu::OnInitialUpdate()
 
 	pWndButton = AppendMenu( this, 0, APP_STATUS1    , GETTEXT( TID_APP_STATUS        ) );//05
 	pWndButton = AppendMenu( this, 0, APP_NAVIGATOR , GETTEXT( TID_APP_NAVIGATOR     ) );
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 	pWndButton = AppendMenu( this, 0, APP_CHARACTER3 , GETTEXT( TID_APP_CHARACTER     ) );
 
 	pWndButton = AppendMenu( this, 0, APP_INVENTORY , GETTEXT( TID_APP_INVENTORY     ) );
-//sun: 11, 주머니
+//sun: 11, Pouch
 	pWndButton = AppendMenu( this, 0, APP_BAG_EX , GETTEXT( TID_APP_BAG_EX     ) );
 
-	pWndButton = AppendMenu( this, 0, APP_HOUSING, GETTEXT(TID_GAME_HOUSING_BOX));			//sun: 13, 하우징 시스템
+	pWndButton = AppendMenu( this, 0, APP_HOUSING, GETTEXT(TID_GAME_HOUSING_BOX));			//sun: 13, Housing system
 
 //sun: 8, // __S8_VENDOR_REVISION
 	pWndButton = AppendMenu( this, 0, APP_VENDOR_REVISION , GETTEXT( TID_APP_VENDOR     ) );
@@ -2608,14 +2608,14 @@ void CWndTaskMenu::OnInitialUpdate()
 
 #ifdef __SKILL_UI16
 	pWndButton = AppendMenu( this, 0, APP_SKILL4     , GETTEXT( TID_APP_SKILL         ) );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession related Client
 	pWndButton = AppendMenu( this, 0, APP_SKILL3     , GETTEXT( TID_APP_SKILL         ) );
 #endif //__SKILL_UI16
 
 	pWndButton = AppendMenu( this, 0, APP_QUEST_EX_LIST     , GETTEXT( TID_APP_QUEST         ) );
 	pWndButton = AppendMenu( this, 0, APP_MOTION   , GETTEXT( TID_APP_MOTION       ) );
 
-//sun: 9, 스타트메뉴에 전체지도 메뉴 추가
+//sun: 9, Added world map menu to the start menu
 #ifdef __IMPROVE_MAP_SYSTEM
 	pWndButton = AppendMenu( this, 0, APP_MAP_EX, GETTEXT( TID_APP_MAP ) );
 #else // __IMPROVE_MAP_SYSTEM
@@ -2629,7 +2629,7 @@ void CWndTaskMenu::OnInitialUpdate()
 	CWndButton* pWndButton2 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_COMMUNITY     ) ); pWndButton2->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 //	CWndButton* pWndButton3 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_FIND          ) ); pWndButton3->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 	CWndButton* pWndButton5 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_INFOMATION    ) ); pWndButton5->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
-	CWndButton* pWndButton6 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_HELPER        ) ); pWndButton6->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) ); // 사용자, 시냅스
+	CWndButton* pWndButton6 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_HELPER        ) ); pWndButton6->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) ); // User, Synapse
 	
 	CWndButton* pWndButton4 = NULL;
 	switch( _GetContentState( CT_OPTION_17 ) )
@@ -2670,7 +2670,7 @@ void CWndTaskMenu::OnInitialUpdate()
 	pWndButton = AppendMenu( m_pMenu1, 0, APP_COMMUNICATION_CHAT , GETTEXT( TID_APP_COMMUNICATION_CHAT    ) );
 	pWndButton = AppendMenu( m_pMenu1, 0, APP_MESSENGER_         , GETTEXT( TID_APP_MESSENGER ) );
 
-	pWndButton = AppendMenu( m_pMenu1, 0, APP_COUPLE_MAIN        , GETTEXT( TID_GAME_COUPLE ) );	//sun: 13, 커플 시스템
+	pWndButton = AppendMenu( m_pMenu1, 0, APP_COUPLE_MAIN        , GETTEXT( TID_GAME_COUPLE ) );	//sun: 13, Couple system
 
 	pWndButton->m_shortcut.m_dwShortcut = SHORTCUT_APPLET; SetTexture( pWndButton );
 	pWndButton1->SetMenu( m_pMenu1 );
@@ -2704,7 +2704,7 @@ void CWndTaskMenu::OnInitialUpdate()
 	pWndButton = AppendMenu( m_pMenu6, 0, APP_HELPER_TIP  , GETTEXT( TID_APP_HELPER_TIP  ) );
 	pWndButton = AppendMenu( m_pMenu6, 0, APP_HELPER_FAQ  , GETTEXT( TID_APP_HELPER_FAQ  ) );
 
-	pWndButton = AppendMenu( m_pMenu6, 0, APP_INFOPANG , GETTEXT( TID_APP_INFOPANG ) );		//sun: 12, 튜토리얼 개선
+	pWndButton = AppendMenu( m_pMenu6, 0, APP_INFOPANG , GETTEXT( TID_APP_INFOPANG ) );		//sun: 12, Tutorial improvements
 	//pWndButton->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 
 #ifdef __INTERNALSERVER
@@ -2747,9 +2747,9 @@ CWndButton* CWndTaskMenu::AppendMenu( CWndMenu* pWndMenu, UINT nFlags, UINT nIDN
 
   CString string;
   if( pAppletFunc->m_cHotkey == 0 )
-  string.Format( "애플렛\n%s", pAppletFunc->m_pAppletDesc );
+  string.Format( "Applet\n%s", pAppletFunc->m_pAppletDesc );
   else
-  string.Format( "애플렛\n%s\n[단축키 %c]", pAppletFunc->m_pAppletDesc, pAppletFunc->m_cHotkey );
+  string.Format( "Applet\n%s\n[Hotkey %c]", pAppletFunc->m_pAppletDesc, pAppletFunc->m_cHotkey );
   g_toolTip.PutToolTip( pShortcut->m_dwId , string, *pRect, point, 0 );
   
 	CWndButton* pWndButton = new CWndButton;
@@ -2843,7 +2843,7 @@ void CWndTaskBar::RenderCollTime(CPoint pt, DWORD dwSkillId, C2DRender* p2DRende
 		DWORD dwDelay = g_pPlayer->GetReuseDelay( dwSkillId );
 		if( dwDelay > 0 )
 		{
-//sun: 9, 대인용 AddSkillProp 컬럼 추가 및 적용
+//sun: 9, Added and applied the AddSkillProp column for PvP
 			SkillProp* pSkillProp	= lpSkill->GetProp();
 			FLASSERT( pSkillProp );
 			AddSkillProp* pAddSkillProp	= prj.GetAddSkillProp( pSkillProp->dwSubDefine, lpSkill->dwLevel );
@@ -2856,7 +2856,7 @@ void CWndTaskBar::RenderCollTime(CPoint pt, DWORD dwSkillId, C2DRender* p2DRende
 	}				
 }
 
-//sun: 12, 군주
+//sun: 12, Lord
 void CWndTaskBar::RenderLordCollTime( CPoint pt, DWORD dwSkillId, C2DRender* p2DRender )
 {
 	CCLord* pLord = CCLord::Instance();
@@ -3009,20 +3009,20 @@ CWndActionSlot_HUD::~CWndActionSlot_HUD( )
 	m_kTexSlotEff5.DeleteDeviceObjects( );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndActionSlot_HUD::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SLOT, WBS_MANAGER| WBS_TOPMOST, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndActionSlot_HUD::OnInitialUpdate() 
 { 
-	//CWndNeuz::OnInitialUpdate() 보다 먼져해야함 ( size를 요함 )
+	//Must be done before CWndNeuz::OnInitialUpdate() ( requires size )
 	LoadTexture( );
 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 
 	m_pWndMaster = static_cast< CWndTaskBar_HUD* > ( m_pParentWnd );
 } 
@@ -3033,9 +3033,9 @@ BOOL CWndActionSlot_HUD::Process( void )
 		return FALSE;
 
 	//-----------------------------------------------------------------------------------
-	// gmpbigsun( 20120515 ) : 쿨타운 스킬 체크
-	// 스킬자체에서 쿨타운을 감소시키는 방식이 아니기때문에 외부에서 옵져빙을 해야함.
-	// 잠긴상태에서는 Update
+	// gmpbigsun( 20120515 ) : Cooldown skill check
+	// The skill itself does not decrease the cooldown, so it must be observed from outside.
+	// Update while locked
 	if( FALSE == m_pWndMaster->m_bLockActionSlot )
 	{
 		int nCooldown = 0;
@@ -3050,7 +3050,7 @@ BOOL CWndActionSlot_HUD::Process( void )
 				++nCooldown;
 		}
 
-		//마지막에 업데이트한 쿨타운 갯수와 현재 틀려지는경우 Update!
+		//Update if the last updated cooldown count differs from the current one!
 		if( m_nCooldowning != nCooldown )
 			UpdateSlot();	
 	}
@@ -3067,7 +3067,7 @@ BOOL CWndActionSlot_HUD::Process( void )
 	CPoint ptMouse = GetMousePoint();
 	ClientToScreen( &ptMouse );
 
-	//마우스가 this위에 있는지...
+	//Whether the mouse is over this...
 	if( this != IsOnWndBase2( ptMouse ) )
 		m_nOnSlot = -1;
 	else
@@ -3083,17 +3083,17 @@ BOOL CWndActionSlot_HUD::Process( void )
 		}
 	}
 
-	//자체 효과 타임 처리 
+	//Handle own effect time
 	if( m_pWndMaster->m_nExecute == 0 )
 	{
 		if( m_bRunning )
 		{
 			if( m_nTargetDegree == m_nDegree )
 			{
-				//Rewind까지 마친상태 ( 완젼 종료 )
+				//State after Rewind is finished ( fully ended )
 				End();
 
-				//서버로부터 이미 사용가능상태 패킷이 온경우 효과종료후 바로 사용가능상태로.
+				//If a usable-state packet has already arrived from the server, go to the usable state right after the effect ends.
 				if( m_bReadyToActive )
 					ReadyToUse( );
 
@@ -3120,14 +3120,14 @@ BOOL CWndActionSlot_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	int nSlot = GetSlotIndex( point );
 
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( -1 == nSlot )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -3148,9 +3148,9 @@ BOOL CWndActionSlot_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//	return TRUE;
 	}
 
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType == 0 )		// 스킬일경우만 등록
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType == 0 )		// Register only if it is a skill
 	{
-		// 내부에서 이동 ; 보통은 아래 부분에서 삭제를 처리하나, 스킬 큐에서의 이동은 삭제후 바로 추가해야하기 때문에 여기서 삭제를 한다.
+		// Moved within; normally deletion is handled below, but a move within the skill queue must be added right after deletion, so it is deleted here.
 		if( pShortcut->m_pFromWnd == this )
 		{
 			LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
@@ -3170,7 +3170,7 @@ BOOL CWndActionSlot_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 		}
 
-		//슬롯경계가 아닌경우 젤 마지막에 올린거라 판단한다.
+		//If it is not on a slot boundary, it is judged to be placed at the very end.
 		if( -1 == nSlot )
 			nSlot = m_pWndMaster->m_nCurQueueNum;
 			
@@ -3272,7 +3272,7 @@ void CWndActionSlot_HUD::OnMouseMove(UINT nFlags, CPoint point)
 			if( pSelectShortcut->m_dwId == 400 )
 				return;
 #endif //__MAINSERVER
-//sun: 12, 군주
+//sun: 12, Lord
 			if(pSelectShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 				pSelectShortcut->m_dwId++;
@@ -3409,7 +3409,7 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 		break;
 	}
 
-	//frame 대비 일정한 수치로!
+	//Use a constant value relative to the frame!
 	float fFrameUP = ( g_Neuz.m_fFPS / 60.0f  );
 	if( fFrameUP > 1.0f )
 		fFrameUP = 1.0f;
@@ -3441,7 +3441,7 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 			p2DRender->RenderTexture( pCtrl->rect.TopLeft(), &m_kTexCenter1 );
 	}
 
-	//마우스 온상태 표현
+	//Mouse-over state display
 	static BOOL bToggle2 = TRUE;
 	static int nAlpha2 = 255;
 	if( m_pWndMaster->m_nExecute == 0 && -1 != m_nOnSlot && m_nEff2_Slot != m_nOnSlot )
@@ -3475,7 +3475,7 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 		p2DRender->RenderTexture( kSlotPt, &m_kTexSlotEff1, nAlpha2 );
 	}
 
-	//장착및 해제 표현
+	//Equip and unequip display
 	if( m_nEff2_Slot != -1 )
 	{
 		nSpeedFactor = int( -8.0f * fFrameUP );
@@ -3488,7 +3488,7 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 		kSlotPt -= CPoint ( 9, 9 );
 		p2DRender->RenderTextureWithEffect1( kSlotPt, &m_kTexSlotEff2, m_nEff2 );
 
-		//표현 끝.
+		//End of display.
 		if( m_nEff2 <= 0 )
 		{
 			m_nEff2_Slot = -1;
@@ -3496,12 +3496,12 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 		}
 	}
 
-	//발동 표현
+	//Activation display
 	if( m_pWndMaster->m_nExecute == 2 )
 	{
 		if( m_nDegree == m_nTargetDegree )
 		{
-			//발동시 아이콘이 발동위치에 왔을때 1회 effect
+			//On activation, one-time effect when the icon reaches the activation position
 			if( m_bReadyFireEffect )
 			{
 				m_nEff2_Slot = 0;
@@ -3512,7 +3512,7 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 				PLAYSND( SND_PC_ACTIONSTART );
 			}
 
-			//첫스킬 시작이 패스라면 No effect
+			//If the first skill start is a pass, no effect
 			if( MODE_START_PASSED != m_eMode )
 			{
 				nSpeedFactor = int ( 12.0f * fFrameUP );
@@ -3575,7 +3575,7 @@ void CWndActionSlot_HUD::CustomInit( )
 
 void CWndActionSlot_HUD::Start( BOOL bSkillPassed )
 {
-	//첫 스킬을 pass하지 않을경우만 effect출현
+	//Show the effect only when the first skill is not passed
 	m_bReadyFireEffect = !bSkillPassed;
 
 	m_pWndMaster->LockActionSlot( TRUE );
@@ -3637,7 +3637,7 @@ void CWndActionSlot_HUD::DrawRotate( C2DRender* p2DRender )
 	if( NULL == m_kTexRTarget_Final.m_pTexture )
 		return;
 
-	//FPS 에 비례한값( 최대 4degree )
+	//Value proportional to FPS ( max 4 degrees )
 	float fFrameUP = ( g_Neuz.m_fFPS / 60.0f  );
 	if( fFrameUP > 1.0f )
 		fFrameUP = 1.0f;
@@ -3646,7 +3646,7 @@ void CWndActionSlot_HUD::DrawRotate( C2DRender* p2DRender )
 	if( m_nDegree != m_nTargetDegree )
 	{
 
-		//FPS 에 비례한값( 최대 4degree )
+		//Value proportional to FPS ( max 4 degrees )
 		int nSpeedFactor =  m_nDegree > m_nTargetDegree ? -8 : 4 ;
 
 		m_nDegree +=  (int) ( fFrameUP * (float)nSpeedFactor );
@@ -3699,7 +3699,7 @@ BOOL CWndActionSlot_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CT
 
 void CWndActionSlot_HUD::SyncActionSlotReady( )
 {
-	//동기화에 따라 호출되어야 한다.
+	//Must be called according to synchronization.
 	if( FALSE == m_bRunning )
 		ReadyToUse( );
 	else 
@@ -3730,7 +3730,7 @@ void CWndActionSlot_HUD::UpdateSlot( )
 	if( NULL == g_pPlayer )
 		return;
 
-	// 현재 쿨타임 해야할 스킬갯수를 유지한다. 이것으로 Update해야할 상황을 판별하기 위해...
+	// Keeps the current number of skills on cooltime. Used to determine when an Update is needed...
 	m_nCooldowning = 0;
 	for( int i = 0; i < HUD_ACTIONSLOT_MAX; ++i )
 	{
@@ -3774,8 +3774,8 @@ void CWndActionSlot_HUD::LoadTexture( )
 
 BOOL CWndActionSlot_HUD::MakeCircleSlot( )
 {
-	// 스킬아이콘을 알파텍스쳐와 합성한것을 그리고
-	// 그것을 다시 돌아가는 원판텍스쳐와 합성해서 그려놓는다.
+	// Draw the skill icon combined with the alpha texture
+	// then combine that again with the rotating disc texture and draw it.
 
 	//1. render skill icon and alpha texture to rendertarget
 
@@ -3791,7 +3791,7 @@ BOOL CWndActionSlot_HUD::MakeCircleSlot( )
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 
-	//Fog땜시 이상현상 발생 끔..
+	//Turned off because of strange behavior caused by Fog..
     pd3dDevice->SetRenderState( D3DRS_FOGENABLE,        FALSE );
 	
 	D3DVIEWPORT9 viewportOld;
@@ -3809,7 +3809,7 @@ BOOL CWndActionSlot_HUD::MakeCircleSlot( )
 	IDirect3DSurface9* pOldSurface = NULL;
 	IDirect3DSurface9* pDstSurface = NULL;
 
-	//랜더타겟을 텍스쳐와 연결된 임의의 surface로 바꾼다.
+	//Change the render target to an arbitrary surface linked to the texture.
 	pd3dDevice->GetRenderTarget( 0, &pOldSurface );
 	m_kTexRTarget_Skill.m_pTexture->GetSurfaceLevel( 0, &pDstSurface );
 	pd3dDevice->SetRenderTarget( 0, pDstSurface );//, pOldSurfaceZ );
@@ -3821,7 +3821,7 @@ BOOL CWndActionSlot_HUD::MakeCircleSlot( )
 	CTexture* pTexIcon = NULL;
 	if( pd3dDevice->BeginScene() == S_OK )
 	{
-		//스킬 아이콘 그리기.
+		//Draw the skill icon.
 		int nPassed = 0;
 		for( int i = 0; i < HUD_ACTIONSLOT_MAX; ++i )
 		{
@@ -3910,17 +3910,17 @@ CWndTaskBar_HUD::~CWndTaskBar_HUD( )
 	SAFE_DELETE( m_pWndEX3 );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTaskBar_HUD::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWTASKBAR, WBS_MANAGER| WBS_TOPMOST , CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndTaskBar_HUD::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 
 	m_texGau_HP.LoadTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Targetgauge01.tga" ), 0xffff00ff, TRUE );
 	m_texGau_MP.LoadTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Targetgauge02.tga" ), 0xffff00ff, TRUE );
@@ -4016,7 +4016,7 @@ void CWndTaskBar_HUD::InitTaskBar()
 	m_pWndActionSlot->Move( nX, nY );
 	m_pWndActionSlot->DelWndStyle( WBS_MOVE );
 
-	//저장된 데이터가 없다면 초기위치로.
+	//If there is no saved data, use the initial position.
 	int nGap = m_pWndEX2[0]->m_rectWindow.Height();
 	if( m_kSavedInfo[0]._kPt == CPoint( 0, 0 ) )
 	{
@@ -4067,7 +4067,7 @@ void CWndTaskBar_HUD::Serialize( CAr & ar )
 		{
 			for( int j = 0; j < MAX_SLOT_ITEM; j++ )
 			{
-				if( m_aSlotItem[i][j].m_dwShortcut == SHORTCUT_NONE )		// 값이 들어있는지 검사
+				if( m_aSlotItem[i][j].m_dwShortcut == SHORTCUT_NONE )		// Check whether a value is present
 				{
 					ar << i << j;
 					ar << m_aSlotItem[i][j].m_dwShortcut <<	m_aSlotItem[i][j].m_dwId << m_aSlotItem[i][j].m_dwType;
@@ -4087,7 +4087,7 @@ void CWndTaskBar_HUD::Serialize( CAr & ar )
 		ar << nCount;
 		for( int i = 0; i < MAX_SLOT_QUEUE; i++ )
 		{
-			if( m_aSlotQueue[i].m_dwShortcut == SHORTCUT_NONE )		// 값이 들어있는지 검사
+			if( m_aSlotQueue[i].m_dwShortcut == SHORTCUT_NONE )		// Check whether a value is present
 			{
 				ar << i;
 				ar << m_aSlotQueue[i].m_dwShortcut << m_aSlotQueue[i].m_dwId << m_aSlotQueue[i].m_dwType;
@@ -4118,12 +4118,12 @@ void CWndTaskBar_HUD::Serialize( CAr & ar )
 			if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_CHAT )
 				ar.ReadString( m_aSlotItem[nIndex][nIndex2].m_szString, _countof( m_aSlotItem[nIndex][nIndex2].m_szString ) );
 #ifdef __CLIENT
-			else if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_ITEM )		//sun: 8차 작업
+			else if( m_aSlotItem[nIndex][nIndex2].m_dwShortcut == SHORTCUT_ITEM )		//sun: 8th work
 			{
 				if( g_pPlayer )
 				{
 					FLItemBase* pItemBase	= g_pPlayer->GetItemId( m_aSlotItem[nIndex][nIndex2].m_dwId );
-					if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+					if( pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// If it is a mergeable item?
 						m_aSlotItem[nIndex][nIndex2].m_dwItemId	= pItemBase->m_dwItemId;
 				}
 			}
@@ -4160,7 +4160,7 @@ void CWndTaskBar_HUD::Serialize( CAr & ar )
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	//데이터를 받았으면 그림을 완성해야 한다.
+	//Once data is received, the picture must be completed.
 	if( m_pWndActionSlot )
 		m_pWndActionSlot->CustomInit( );
 }
@@ -4170,7 +4170,7 @@ void CWndTaskBar_HUD::OnCancelSkill( void )
 	if( NULL == g_pPlayer )
 		return;
 
-	g_pPlayer->m_dwReqFlag &= (~REQ_USESKILL);	// 응답 받았음.
+	g_pPlayer->m_dwReqFlag &= (~REQ_USESKILL);	// Response received.
 	m_nExecute = 0;
 	m_nUsedSkillQueue = SKILL_QUEUE_NONE;
 	g_pPlayer->ClearDestObj();
@@ -4181,8 +4181,8 @@ void CWndTaskBar_HUD::OnCancelSkill( void )
 
 void CWndTaskBar_HUD::UsedSkill( int nType, BOOL bSkillPassed )
 {
-	//SUT_QUEUESTART		최초시작
-	//SUT_QUEUEING 최초시작후 다음시작됨.
+	//SUT_QUEUESTART		Initial start
+	//SUT_QUEUEING Started next after the initial start.
 	//int nAngle = 60;
 	//if( bPassed )
 	//	nAngle += 60;
@@ -4326,7 +4326,7 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 		if( dwShortcut == SHORTCUT_MOTION ) 
 		{
 			MotionProp* pMotionProp = prj.GetMotionProp( dwId );
-			if(pMotionProp)		//061206 ma	8차에 들어갈 모션관리를 위해 버전 추가	propMotion.txt
+			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
 			{
 				pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 				pShortcut->m_pTexture = pMotionProp->pTexture;
@@ -4363,7 +4363,7 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 	if( dwShortcut == SHORTCUT_ITEM )
 	{
 		FLItemBase* pItemBase	= g_pPlayer->GetItemId( dwId );
-		if( pShortcut && pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+		if( pShortcut && pItemBase && pItemBase->GetProp()->dwPackMax > 1 )	// If it is a mergeable item?
 			pShortcut->m_dwItemId	= pItemBase->m_dwItemId;
 	}
 
@@ -4372,7 +4372,7 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 	pShortcut->m_dwIndex    = nIndex;//0;//dwIndex;
 	pShortcut->m_dwId       = dwId;
 	pShortcut->m_dwUserId   = 0 ;
-	pShortcut->m_dwData     = 1;		//nWhere 는 항상 Item으로 19차 이후로 고정
+	pShortcut->m_dwData     = 1;		//nWhere is always Item, fixed from the 19th update on
 	FLStrcpy( pShortcut->m_szString, _countof( pShortcut->m_szString ), m_GlobalShortcut.m_szString );//, sizeof(pShortcut->m_szString) );
 
 	if( dwShortcut == SHORTCUT_LORDSKILL)
@@ -4385,7 +4385,7 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 
 BOOL CWndTaskBar_HUD::Process( void )
 {
-	// 툴팁 계속 갱신해야하는것들은 여기서...
+	// Things whose tooltips must be refreshed continuously go here...
 	//CPoint point = GetMousePoint();
 
 	//CRect rect = CRect( POINT_APPLET_X, POINT_APPLET_Y, POINT_APPLET_X + ICON_SIZE, POINT_APPLET_Y + ICON_SIZE );
@@ -4427,30 +4427,30 @@ BOOL CWndTaskBar_HUD::Process( void )
 
 	if( m_nExecute )
 	{
-		if( m_idTarget != NULL_ID )		// m_idTarget이 NULL_ID인경우는 자기 자신에게 쓴경우기땜에 캔슬시켜선 안된다.
+		if( m_idTarget != NULL_ID )		// If m_idTarget is NULL_ID it was used on oneself, so it must not be canceled.
 		{
 			CMover* pObj = prj.GetMover( m_idTarget );
-			if( IsInvalidObj(pObj) )						// 실행중에 대상이 없어졌다면 스킬사용을 멈춤.
+			if( IsInvalidObj(pObj) )						// If the target disappeared during execution, stop using the skill.
 				OnCancelSkill();
 		}
-//		if( pObj && pObj->IsDie() )						// 실행중 대상이 죽었으면 스킬바 실행 멈춤.
+//		if( pObj && pObj->IsDie() )						// If the target died during execution, stop skill bar execution.
 //			OnCancelSkill();
 
 //		if( (g_pPlayer->m_dwFlag & MVRF_SKILL) == 0 )
-//			OnCancelSkill();													// 스킬사용 해제
+//			OnCancelSkill();													// Release skill use
 	}
-	// 드래그 하이라이트 슬롯 알파 처리 
+	// Drag highlight slot alpha handling
 //	if( m_GlobalShortcut.IsEmpty() == FALSE )
 //	{
 //		m_dwHighAlpha += 10;
 //		if( m_dwHighAlpha >= 256 )
 //			m_dwHighAlpha = 0;
 //	}
-	// 드래그중에는 핫키를 사용할 수 없음 
+	// Hotkeys cannot be used while dragging
 //	else
 	{
 		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-		// 핫키 처리 
+		// Hotkey handling
 		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		const PFLSHORTCUTKEY_SYSTEM		pShortcutKey_System( g_xKeyManager->GetShortcutKey_System() );
 		
@@ -4478,7 +4478,7 @@ BOOL CWndTaskBar_HUD::Process( void )
 			{
 				g_WndMng.m_mapAppletFunc.GetNextAssoc( pos, dwIdApplet, (void*&)pApplet );
 				
-				if( g_bKeyTable[ pApplet->m_cHotkey ] )			//gmpbigsun: 하우징 Y키( 가구창 ) 검사 
+				if( g_bKeyTable[ pApplet->m_cHotkey ] )			//gmpbigsun: Housing Y key (furniture window) check
 				{
 					g_Error_State.m_ch = pApplet->m_cHotkey;
 					g_Error_State.m_bIsShowWnd = TRUE;
@@ -4499,7 +4499,7 @@ BOOL CWndTaskBar_HUD::Process( void )
 				DWORD dwHotkey1[10] = { 0x70, 0x71, 0x72, 0x73, 0x74, 0x75, 0x76, 0x77, 0x78, 0x79 };		//f1,f2,f3...
 				DWORD dwHotkey2[10] = { 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30 };		//1,2,3...
 
-				//눌린 키 검사
+				//Check pressed key
 				int nRealPage = -1;
 				int i = 0;
 				for( i; i < 10; ++i )
@@ -4580,7 +4580,7 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( NULL == g_pPlayer )
 		return FALSE;
 
-	//gmpbigsun( 20111208 ) : 뭔내용인지 알수없음 대부분 그대로 차용함.
+	//gmpbigsun( 20111208 ) : Unclear what this does, mostly borrowed as is.
 	CRect rect = GetWindowRect();
 	rect.DeflateRect( 3, 3);
 
@@ -4594,14 +4594,14 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( m_pWndEX3->IsVisible() )
 		m_pWndEX3->SubOnDropIcon( pShortcut, m_pWndEX3->GetMousePoint() );
 
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( GetClientRect().PtInRect( point ) == FALSE )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -4628,7 +4628,7 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 	
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // 극단스킬은 안들어감
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
 // 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
@@ -4645,16 +4645,16 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 내부에서 이동되거나, 외부에서 내부로 
+	// Moved within, or from outside to inside
 	BOOL bForbid = TRUE;
 
 	int nSlot = GetSlotIndexByPoint( point );
 	if( -1 != nSlot )
 	{
-		// 내부에서 이동 
+		// Moved within
 		if( pShortcut->m_pFromWnd == this )
 		{
-			//같은녀석이면 패스
+			//Pass if it is the same one
 			LPSHORTCUT lpCurShortcut = (LPSHORTCUT)pShortcut->m_dwData;
 			if( &m_aSlotItem[ m_nSlotIndex ][ nSlot ] == lpCurShortcut )
 				return FALSE;
@@ -4684,7 +4684,7 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 			{
 				SetForbid( TRUE );
-				return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 			}
 		}
 		SetShortcut2( m_nSlotIndex, nSlot, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_pTexture );
@@ -4694,12 +4694,12 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //	if( pShortcut->m_pFromWnd != this )
 //		SetForbid( bForbid );
 
-	// 안으로 버렸을 경우, 또는 안에서 이동했을 경우 오리지날 부분 삭제  
-	// 태스크바에 있는 아이템을 슬롯 안의 공백 부분에 드래그했을 경우 
+	// When thrown inside, or moved within, delete the original part
+	// When an item on the taskbar was dragged onto an empty part inside a slot
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 아이템 삭제 서버로 전송
+		// Send item deletion to server
 		if( lpShortcut->m_dwData == 0 )
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 		else
@@ -4759,7 +4759,7 @@ void CWndTaskBar_HUD::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-			//	if( FALSE == IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )		//#24359 모션툴팁 미출력현상
+			//	if( FALSE == IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )		//#24359 Motion tooltip not displayed issue
 				{
 					PutTooTip( lpShortcut, point, &rect );
 					return;
@@ -4773,7 +4773,7 @@ void CWndTaskBar_HUD::OnMouseWndSurface( CPoint point )
 
 void CWndTaskBar_HUD::OnRButtonUp(UINT nFlags, CPoint point)
 {
-	//아이콘 삭제
+	//Delete icon
 	//int nSlot = GetSlotIndexByPoint( point );
 	//if( -1 == nSlot || nSlot >= MAX_SLOT_ITEM )
 	//	return;
@@ -4781,7 +4781,7 @@ void CWndTaskBar_HUD::OnRButtonUp(UINT nFlags, CPoint point)
 	//if( FALSE == m_paSlotItem[ nSlot ].IsEmpty() )
 	//{
 	//	m_paSlotItem[ nSlot ].Empty();
-	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nSlotIndex ), (BYTE)( nSlot ) );	// 아이템 삭제 서버로 전송			
+	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nSlotIndex ), (BYTE)( nSlot ) );	// Send item deletion to server			
 	//}
 }
 
@@ -4862,7 +4862,7 @@ void CWndTaskBar_HUD::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 		kInfo._kPt = m_pWndEX3->m_rectWindow.TopLeft();
 		ar << kInfo;
 
-		kInfo._bVisible = m_pWndEX1->GetMaxViewSlot( );		//왼쪽 확장슬롯은 무조건 보이는것이고, 몇개가 보이는지를 저장한다.
+		kInfo._bVisible = m_pWndEX1->GetMaxViewSlot( );		//The left expansion slots are always visible, and the number of visible ones is saved.
 		kInfo._kPt = CPoint( 0, 0 );
 		ar << kInfo;
 	}
@@ -4962,7 +4962,7 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 
 	p2DRender->RenderTexture( lpEXP->rect.TopLeft(), &m_texGau_EXP_Deco );
 
-	// 게이지 수치 표시 ( 기존코드를 차용함 )
+	// Show gauge values ( borrowed from existing code )
 	DWORD dwColor = D3DCOLOR_ARGB(255, 255, 255, 255 );
 
 	char cbufHp[16] = {0,};
@@ -4999,14 +4999,14 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 	p2DRender->TextOut( lpMP->rect.right - nGap, lpMP->rect.top - nTopGap, "/", dwColor, 0xff000000 );
 	p2DRender->TextOut( lpFP->rect.right - nGap, lpFP->rect.top - nTopGap, "/", dwColor, 0xff000000 );
 
-	//WndTaskBar::OnDraw 참고.
+	//Refer to WndTaskBar::OnDraw.
 	DWORD dwCur = g_tmCurrent;
 	CRect rect = GetWindowRect();
 
 	CD3DFont* pOldFont = p2DRender->GetFont(); 
 	p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle ); 
 
-	// 아이템 아이콘 출력 
+	// Draw item icon
 	LPWNDCTRL pWnd = NULL;
 	CPoint point;
 
@@ -5032,7 +5032,7 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 
 		point = pWnd->rect.TopLeft( );
 
-		//마우스 온 상태 표시
+		//Show mouse-over state
 		if( nOnSlot == i )
 			p2DRender->RenderTexture( point - CPoint( 4, 4 ), &m_texOnSlot );
 
@@ -5044,7 +5044,7 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( point, lpShortcut->m_pTexture );
 			}
 
-			//눌림효과
+			//Pressed effect
 			if( lpShortcut->m_nExtraFrame > 0 )
 			{
 				float fRate = (float)lpShortcut->m_nExtraFrame / 60.0f;
@@ -5065,7 +5065,7 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 
-						//sun: 8차 작업
+						//sun: 8th work
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -5076,20 +5076,20 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 			} 
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 					RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -5117,7 +5117,7 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 
 				
 		}
-		// hotkey 출력 
+		// Draw hotkey
 		CHAR cHotkey = ( i == 9 ) ? '0' : '1' + i;
 		CPoint ptHotkey( point.x + 8, point.y - 9 );
 		DRAW_HOTKEY( p2DRender, ptHotkey, cHotkey );
@@ -5131,7 +5131,7 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 	if( NULL == g_pPlayer )
 		return FALSE;
 
-	// 스킬큐 실행중엔 등록 안됨.
+	// Cannot be registered while the skill queue is running.
 	if( 0 != m_nExecute )		
 		return FALSE;		
 
@@ -5142,7 +5142,7 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 	if( m_nCurQueueNum >= HUD_ACTIONSLOT_MAX )
 		return FALSE;
 
-	// m_nCurQueueNum 보다 작은 슬롯에 비어있는게 있다면 오류 상태다. 클리어하자.
+	// If a slot smaller than m_nCurQueueNum is empty, it is an error state. Clear it.
 	for( int i = 0; i < m_nCurQueueNum; i++ )
 	{
 		if( m_aSlotQueue[ i ].IsEmpty() )
@@ -5172,7 +5172,7 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 	if( dwLevel <= 0 )
 		return FALSE;
 	
-	if( nIndex < m_nCurQueueNum ) // insert		// nIndex는 세팅할 칸의 인덱스
+	if( nIndex < m_nCurQueueNum ) // insert		// nIndex is the index of the slot to set
 	{
 		for( int i = m_nCurQueueNum; i > nIndex; i-- )
 		{
@@ -5201,14 +5201,14 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 
 
 	pShortcut->m_dwShortcut = SHORTCUT_SKILL   ;
-	pShortcut->m_dwType     = dwType; // 직업 
-	pShortcut->m_dwIndex    = nIndex;//dwIndex; // 스킬 콘트롤에서의 순서 
-	pShortcut->m_dwId       = dwId; // 스킬 인덱스 
+	pShortcut->m_dwType     = dwType; // Job
+	pShortcut->m_dwIndex    = nIndex;//dwIndex; // Order in the skill control
+	pShortcut->m_dwId       = dwId; // Skill index
 	pShortcut->m_dwUserId   = 0 ;
 	pShortcut->m_dwData     = 2;
 	FLStrcpy( pShortcut->m_szString, _countof( pShortcut->m_szString ), m_GlobalShortcut.m_szString );
 	
-	// 스킬 등록 여기서 서버로 보내야 함
+	// Skill registration; must be sent to the server here
 	g_DPlay.SendSkillTaskBar();	
 
 	m_pWndActionSlot->UpdateSlot( );
@@ -5218,7 +5218,7 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 
 void CWndTaskBar_HUD::RemoveSkillQueue( int nIndex, BOOL bSend )
 {
-	// 스킬큐 실행중엔 빼지지도 않는다.
+	// While the skill queue is running, nothing can be removed either.
 	if( 0 != m_nExecute )	
 		return;		
 
@@ -5238,7 +5238,7 @@ void CWndTaskBar_HUD::RemoveSkillQueue( int nIndex, BOOL bSend )
 			m_aSlotQueue[i].m_dwIndex = i;
 		}
 		
-		//하나를 빼면 맨마지막은 무조건 빈슬롯이 되므로..
+		//When one is removed, the very last slot always becomes an empty slot..
 		m_aSlotQueue[i].m_dwShortcut = SHORTCUT_NONE;
 		m_aSlotQueue[i].m_dwId = 0;
 		m_nCurQueueNum--;
@@ -5269,7 +5269,7 @@ LPSHORTCUT CWndTaskBar_HUD::Select( CPoint point )
 
 void CWndTaskBar_HUD::SetItemSlot( int nPage )
 {
-	//메인슬롯과 확장슬롯2개가 순환하는 구조임.
+	//The main slot and the 2 expansion slots form a circular structure.
 	if( nPage < 0 )
 		nPage = 2;
 
@@ -5437,19 +5437,19 @@ CWndTaskBar_HUD_EX1::~CWndTaskBar_HUD_EX1( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTaskBar_HUD_EX1::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWTASKBAR02, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndTaskBar_HUD_EX1::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	//MoveParentCenter();
 
 	m_kTexSlot.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndExpansionSlot01_1.tga" ), 0xffff00ff, TRUE ); 
@@ -5477,13 +5477,13 @@ void CWndTaskBar_HUD_EX1::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	if( m_bReady )
 	{
-		//top 항상 부모의 top, bottom
+		//top is always the parent's top, bottom
 		rectWnd.top = m_pParentWnd->m_rectWindow.top + 22;
 		rectWnd.bottom = rectWnd.top + m_kOrgRect.Height();
 
-		int nMaxLeftX = m_pParentWnd->m_rectWindow.left - 12;		//왼쪽귀퉁이가 보여야 함.
-		int nMinLeftX = m_pParentWnd->m_rectWindow.left - m_kOrgRect.Width() + 60; // 디자인상 필요없는 꼬리길이
-		int nRightX = m_pParentWnd->m_rectWindow.left + 35;		//35 겹쳐질때 가장 좋아보이는길이.
+		int nMaxLeftX = m_pParentWnd->m_rectWindow.left - 12;		//The left corner must be visible.
+		int nMinLeftX = m_pParentWnd->m_rectWindow.left - m_kOrgRect.Width() + 60; // Tail length not needed by design
+		int nRightX = m_pParentWnd->m_rectWindow.left + 35;		//35 is the length that looks best when overlapping.
 
 		//left
 		if( rectWnd.left > nMaxLeftX )
@@ -5586,7 +5586,7 @@ void CWndTaskBar_HUD_EX1::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 모션툴팁 미출력현상
+				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -5644,14 +5644,14 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	CRect rect = GetWindowRect();
 	rect.DeflateRect( 3, 3);
 	
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( GetClientRect().PtInRect( point ) == FALSE )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -5678,7 +5678,7 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 	
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // 극단스킬은 안들어감
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
 // 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
@@ -5695,16 +5695,16 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 내부에서 이동되거나, 외부에서 내부로 
+	// Moved within, or from outside to inside
 	BOOL bForbid = TRUE;
 
 	int nSlot = GetSlotIndexByPoint( point );
 	if( -1 != nSlot && nSlot < m_nMaxViewSlot )
 	{
-		// 내부에서 이동 
+		// Moved within
 		if( pShortcut->m_pFromWnd == this )
 		{
-			//같은녀석이면 패스
+			//Pass if it is the same one
 			LPSHORTCUT lpCurShortcut = (LPSHORTCUT)pShortcut->m_dwData;
 			if( &m_pWndMaster->m_aSlotItem[ m_nMyPage ][ nSlot ] == lpCurShortcut )
 				return FALSE;
@@ -5734,7 +5734,7 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 			{
 				SetForbid( TRUE );
-				return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 			}
 		}
 		m_pWndMaster->SetShortcut2( m_nMyPage, nSlot, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_pTexture );
@@ -5744,12 +5744,12 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //	if( pShortcut->m_pFromWnd != this )
 //		SetForbid( bForbid );
 
-	// 안으로 버렸을 경우, 또는 안에서 이동했을 경우 오리지날 부분 삭제  
-	// 태스크바에 있는 아이템을 슬롯 안의 공백 부분에 드래그했을 경우 
-	if( pShortcut->m_pFromWnd == this ) //->형제들로부터 왔다면 으로 수정되어야함.
+	// When thrown inside, or moved within, delete the original part
+	// When an item on the taskbar was dragged onto an empty part inside a slot
+	if( pShortcut->m_pFromWnd == this ) //->If it came from the siblings, it must be changed to .
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 아이템 삭제 서버로 전송
+		// Send item deletion to server
 		if( lpShortcut->m_dwData == 0 )
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 		else
@@ -5799,7 +5799,7 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 		point = pWnd->rect.TopLeft( );
 		point += CPoint( 1, 1 );
 
-		//마우스 온 상태 표시
+		//Show mouse-over state
 		if( nOnSlot == i )
 			p2DRender->RenderTexture( point - CPoint( 4, 4 ), &m_pWndMaster->m_texOnSlot );
 
@@ -5811,7 +5811,7 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( point, lpShortcut->m_pTexture );
 			}
 
-			//눌림효과
+			//Pressed effect
 			if( lpShortcut->m_nExtraFrame > 0 )
 			{
 				float fRate = (float)lpShortcut->m_nExtraFrame / 60.0f;
@@ -5832,7 +5832,7 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 
-						//sun: 8차 작업
+						//sun: 8th work
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -5844,20 +5844,20 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 			} 
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				m_pWndMaster->RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 				m_pWndMaster->RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -5908,7 +5908,7 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 
 void CWndTaskBar_HUD_EX1::CustomInit( const int nPage )
 {
-	// m_rectWindow가 Initialize가 되고난 이후에 세팅되기때문에 본함수가 만들어졌음.
+	// This function was created because m_rectWindow is set after Initialize is done.
 	m_bReady = TRUE;
 	m_kOrgRect = m_rectWindow;
 
@@ -5951,13 +5951,13 @@ void CWndTaskBar_HUD_EX1::UpdateItem()
 		}
 		else
 		{
-			//sun: 8차 작업
+			//sun: 8th work
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpShortcut->m_dwItemId );
-			if( pItemProp && pItemProp->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+			if( pItemProp && pItemProp->dwPackMax > 1 )	// If it is a mergeable item?
 			{
 				DWORD dwId = g_pPlayer->m_Inventory.GetObjIdByItemId( lpShortcut->m_dwItemId );
 				
-				if( dwId != NULL_ID )	// 같은 종류의 아이템이 있다면?
+				if( dwId != NULL_ID )	// If there is an item of the same kind?
 				{
 					lpShortcut->m_dwId	= dwId;
 					g_DPlay.SendAddItemTaskBar( m_nMyPage, i, lpShortcut );
@@ -5984,8 +5984,8 @@ void CWndTaskBar_HUD_EX1::UpdateMaxViewSlot( const int nMaxViewSlot )
 {
 	m_nMaxViewSlot = nMaxViewSlot;
 
-	//보여줘야할 슬롯수를 가지고 가로넓이를 계산한다.
-	int nWidthX = 12 + 25; // 숨어있는 넓이?
+	//Calculates the horizontal width from the number of slots to show.
+	int nWidthX = 12 + 25; // Hidden width?
 	nWidthX = nWidthX + ( 36 * m_nMaxViewSlot );
 
 	if( NULL == m_pParentWnd )
@@ -6009,7 +6009,7 @@ void CWndTaskBar_HUD_EX1::UpdateSlotIndex( )
 	else 
 		m_nMaxViewSlot = -1;
 
-	if( nOldView != m_nMaxViewSlot )		//슬롯이 생기거나 줄때마다.
+	if( nOldView != m_nMaxViewSlot )		//Whenever a slot is added or removed.
 		PLAYSND( SND_PC_SLOTDRAGEADD );		
 }
 
@@ -6049,8 +6049,8 @@ LPSHORTCUT CWndTaskBar_HUD_EX1::Select( CPoint point )
 
 void CWndTaskBar_HUD_EX1::UpdateWndOrder( )
 {
-	// CWndTaskBar_HUD의 자식으로 등록되어있으나
-	// 먼져그려져야 하는 관계로 등장함.
+	// It is registered as a child of CWndTaskBar_HUD but
+	// it appears here because it must be drawn first.
 	int nMyIndex = -1;
 	for(int i = 0; i < m_wndOrder.GetSize(); i++)
 	{
@@ -6083,9 +6083,9 @@ void CWndTaskBar_HUD_EX1::PullMinMax( )
 	if( m_pWndMaster->m_bLock )
 		return;
 
-	int nMaxLeftX = m_pParentWnd->m_rectWindow.left - 12;		//왼쪽귀퉁이가 보여야 함.
-	int nMinLeftX = m_pWndMaster->m_rectWindow.left - m_kOrgRect.Width() + 60; // 디자인상 필요없는 꼬리길이
-	int nRightX = m_pWndMaster->m_rectWindow.left + 35;		//35 겹쳐질때 가장 좋아보이는길이.
+	int nMaxLeftX = m_pParentWnd->m_rectWindow.left - 12;		//The left corner must be visible.
+	int nMinLeftX = m_pWndMaster->m_rectWindow.left - m_kOrgRect.Width() + 60; // Tail length not needed by design
+	int nRightX = m_pWndMaster->m_rectWindow.left + 35;		//35 is the length that looks best when overlapping.
 
 	if( m_rectWindow.left <= nMinLeftX )
 		Move( nMaxLeftX, nRightX );
@@ -6108,19 +6108,19 @@ CWndTaskBar_HUD_EX2::~CWndTaskBar_HUD_EX2( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTaskBar_HUD_EX2::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWTASKBAR03, WBS_CHILDFRAME, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndTaskBar_HUD_EX2::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	//MoveParentCenter();
 
 	m_pWndMaster = (CWndTaskBar_HUD*)m_pParentWnd;
@@ -6162,7 +6162,7 @@ void CWndTaskBar_HUD_EX2::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 모션툴팁 미출력현상
+				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -6230,7 +6230,7 @@ void CWndTaskBar_HUD_EX2::OnMouseMove(UINT nFlags, CPoint point)
 
 void CWndTaskBar_HUD_EX2::OnRButtonUp(UINT nFlags, CPoint point)
 {
-	////아이콘 삭제
+	////Delete icon
 	//int nSlot = GetSlotIndexByPoint( point );
 	//if( -1 == nSlot || nSlot >= MAX_SLOT_ITEM )
 	//	return;
@@ -6238,7 +6238,7 @@ void CWndTaskBar_HUD_EX2::OnRButtonUp(UINT nFlags, CPoint point)
 	//if( FALSE == m_paSlotItem[ nSlot ].IsEmpty() )
 	//{
 	//	m_paSlotItem[ nSlot ].Empty();
-	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nMyPage ), (BYTE)( nSlot ) );	// 아이템 삭제 서버로 전송			
+	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nMyPage ), (BYTE)( nSlot ) );	// Send item deletion to server			
 	//}
 }
 
@@ -6279,14 +6279,14 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	CRect rect = GetWindowRect();
 	rect.DeflateRect( 3, 3);
 	
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( GetClientRect().PtInRect( point ) == FALSE )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -6313,7 +6313,7 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 	
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // 극단스킬은 안들어감
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
 // 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
@@ -6330,16 +6330,16 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 내부에서 이동되거나, 외부에서 내부로 
+	// Moved within, or from outside to inside
 	BOOL bForbid = TRUE;
 
 	int nSlot = GetSlotIndexByPoint( point );
 	if( -1 != nSlot )
 	{
-		// 내부에서 이동 
+		// Moved within
 		if( pShortcut->m_pFromWnd == this )
 		{
-			//같은녀석이면 패스
+			//Pass if it is the same one
 			LPSHORTCUT lpCurShortcut = (LPSHORTCUT)pShortcut->m_dwData;
 			if( &m_pWndMaster->m_aSlotItem[ m_nMyPage ][ nSlot ] == lpCurShortcut )
 				return FALSE;
@@ -6369,7 +6369,7 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 			{
 				SetForbid( TRUE );
-				return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 			}
 		}
 		m_pWndMaster->SetShortcut2( m_nMyPage, nSlot, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_pTexture );
@@ -6379,12 +6379,12 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//if( pShortcut->m_pFromWnd != this )
 	//	SetForbid( bForbid );
 
-	// 안으로 버렸을 경우, 또는 안에서 이동했을 경우 오리지날 부분 삭제  
-	// 태스크바에 있는 아이템을 슬롯 안의 공백 부분에 드래그했을 경우 
+	// When thrown inside, or moved within, delete the original part
+	// When an item on the taskbar was dragged onto an empty part inside a slot
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 아이템 삭제 서버로 전송
+		// Send item deletion to server
 		if( lpShortcut->m_dwData == 0 )
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 		else
@@ -6404,7 +6404,7 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender ) 
 {
-	// 아이템 아이콘 출력 
+	// Draw item icon
 	if( NULL ==  g_pPlayer )
 		return;
 
@@ -6441,7 +6441,7 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 
 		point = pWnd->rect.TopLeft( );
 
-		//마우스 온 상태 표시
+		//Show mouse-over state
 		if( nOnSlot == i )
 			p2DRender->RenderTexture( point - CPoint( 4, 4 ), &m_pWndMaster->m_texOnSlot );
 
@@ -6453,7 +6453,7 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( point, lpShortcut->m_pTexture );
 			}
 
-			//눌림효과
+			//Pressed effect
 			if( lpShortcut->m_nExtraFrame > 0 )
 			{
 				float fRate = (float)lpShortcut->m_nExtraFrame / 60.0f;
@@ -6474,7 +6474,7 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 
-						//sun: 8차 작업
+						//sun: 8th work
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -6485,20 +6485,20 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 			} 
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				m_pWndMaster->RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 				m_pWndMaster->RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -6525,7 +6525,7 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 			}
 		}
 
-		// hotkey 출력 
+		// Draw hotkey
 		if( m_bEnableHotkey )
 		{
 			int nKey = (i+1);
@@ -6611,13 +6611,13 @@ void CWndTaskBar_HUD_EX2::UpdateItem()
 		}
 		else
 		{
-			//sun: 8차 작업
+			//sun: 8th work
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpShortcut->m_dwItemId );
-			if( pItemProp && pItemProp->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+			if( pItemProp && pItemProp->dwPackMax > 1 )	// If it is a mergeable item?
 			{
 				DWORD dwId = g_pPlayer->m_Inventory.GetObjIdByItemId( lpShortcut->m_dwItemId );
 				
-				if( dwId != NULL_ID )	// 같은 종류의 아이템이 있다면?
+				if( dwId != NULL_ID )	// If there is an item of the same kind?
 				{
 					lpShortcut->m_dwId	= dwId;
 					g_DPlay.SendAddItemTaskBar( m_nMyPage, i, lpShortcut );
@@ -6659,19 +6659,19 @@ CWndTaskBar_HUD_EX3::~CWndTaskBar_HUD_EX3( )
 {
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndTaskBar_HUD_EX3::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWTASKBAR04, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
 void CWndTaskBar_HUD_EX3::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 		
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	//MoveParentCenter();
 	
 	m_pWndMaster = (CWndTaskBar_HUD*)m_pParentWnd;
@@ -6714,7 +6714,7 @@ void CWndTaskBar_HUD_EX3::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-			//	if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 모션툴팁 미출력현상
+			//	if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -6816,14 +6816,14 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	CRect rect = GetWindowRect();
 	rect.DeflateRect( 3, 3);
 	
-	// 밖으로 버렸을 경우 
+	// When thrown outside
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 포인트가 테스크바가 아닌 곳이라면. 의도적으로 숏컷을 지우려고 태스크바 밖에 놓은 것임. 지우자.
+		// If the point is not on the taskbar. It was intentionally placed outside the taskbar to delete the shortcut. Delete it.
 		if( GetClientRect().PtInRect( point ) == FALSE )
 		{
-			// 아이템 삭제 서버로 전송
+			// Send item deletion to server
 			if( lpShortcut->m_dwData == 0 )
 				g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 			else
@@ -6850,7 +6850,7 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 	
-	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // 극단스킬은 안들어감
+	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
 // 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
@@ -6867,16 +6867,16 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 내부에서 이동되거나, 외부에서 내부로 
+	// Moved within, or from outside to inside
 	BOOL bForbid = TRUE;
 
 	int nSlot = GetSlotIndexByPoint( point );
 	if( -1 != nSlot )
 	{
-		// 내부에서 이동 
+		// Moved within
 		if( pShortcut->m_pFromWnd == this )
 		{
-			//같은녀석이면 패스
+			//Pass if it is the same one
 			LPSHORTCUT lpCurShortcut = (LPSHORTCUT)pShortcut->m_dwData;
 			if( &m_pWndMaster->m_aSlotItem[ m_nMyPage ][ nSlot ] == lpCurShortcut )
 				return FALSE;
@@ -6906,7 +6906,7 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )	
 			{
 				SetForbid( TRUE );
-				return FALSE;	// 퀵슬롯에 등록하려는 스킬이 스텝기술이 아닌건 등록 못함.
+				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 			}
 		}
 		m_pWndMaster->SetShortcut2( m_nMyPage, nSlot, pShortcut->m_dwShortcut, pShortcut->m_dwType, pShortcut->m_dwId, pShortcut->m_pTexture );
@@ -6916,12 +6916,12 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //	if( pShortcut->m_pFromWnd != this )
 //		SetForbid( bForbid );
 
-	// 안으로 버렸을 경우, 또는 안에서 이동했을 경우 오리지날 부분 삭제  
-	// 태스크바에 있는 아이템을 슬롯 안의 공백 부분에 드래그했을 경우 
+	// When thrown inside, or moved within, delete the original part
+	// When an item on the taskbar was dragged onto an empty part inside a slot
 	if( pShortcut->m_pFromWnd == this )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT) pShortcut->m_dwData;
-		// 아이템 삭제 서버로 전송
+		// Send item deletion to server
 		if( lpShortcut->m_dwData == 0 )
 			g_DPlay.SendRemoveAppletTaskBar( (BYTE)( lpShortcut->m_dwIndex ) );
 		else
@@ -6944,7 +6944,7 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 	if( NULL == g_pPlayer )
 		return;
 
-	// 아이템 아이콘 출력 
+	// Draw item icon
 	DWORD dwCur = g_tmCurrent;
 	CRect rect = GetWindowRect();
 
@@ -6979,7 +6979,7 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 
 		point = pWnd->rect.TopLeft( );
 
-		//마우스 온 상태 표시
+		//Show mouse-over state
 		if( nOnSlot == i )
 			p2DRender->RenderTexture( point - CPoint( 4, 4 ), &m_pWndMaster->m_texOnSlot );
 
@@ -6991,7 +6991,7 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( point, lpShortcut->m_pTexture );
 			}
 
-			//눌림효과
+			//Pressed effect
 			if( lpShortcut->m_nExtraFrame > 0 )
 			{
 				float fRate = (float)lpShortcut->m_nExtraFrame / 60.0f;
@@ -7012,7 +7012,7 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 					{
 						TCHAR szTemp[ 32 ];
 
-						//sun: 8차 작업
+						//sun: 8th work
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", g_pPlayer?g_pPlayer->m_Inventory.GetItemNumByItemId( pItemElem->m_dwItemId ): 0 );
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -7023,20 +7023,20 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							RenderRadar( p2DRender, point, dwCur - dwBase, dwEnd - dwBase );
 						}
 					}
 				}
 			} 
-			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //극단스킬은 쿨타임 관련 Render를 하지 않는다.
+			else if( lpShortcut->m_dwShortcut == SHORTCUT_SKILL && lpShortcut->m_dwType != 2 ) //Party skills do not render cooltime related graphics.
 			{
 				m_pWndMaster->RenderCollTime( point, lpShortcut->m_dwId, p2DRender );
 			}
-		//sun: 12, 군주
+		//sun: 12, Lord
 			else if( lpShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 			{
 				m_pWndMaster->RenderLordCollTime( point, lpShortcut->m_dwId, p2DRender );
@@ -7062,7 +7062,7 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 				}
 			}
 
-			// hotkey 출력 
+			// Draw hotkey
 //			strBuffer.Format( "f%d", (i+1) );
 //			CPoint ptHotkey( point.x + 8, point.y );
 //			p2DRender->TextOut( ptHotkey.x - 0 + 2, ptHotkey.y, strBuffer, 0xffffffff ); 
@@ -7143,13 +7143,13 @@ void CWndTaskBar_HUD_EX3::UpdateItem()
 		}
 		else
 		{
-			//sun: 8차 작업
+			//sun: 8th work
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( lpShortcut->m_dwItemId );
-			if( pItemProp && pItemProp->dwPackMax > 1 )	// 병합 가능한 아이템이면?
+			if( pItemProp && pItemProp->dwPackMax > 1 )	// If it is a mergeable item?
 			{
 				DWORD dwId = g_pPlayer->m_Inventory.GetObjIdByItemId( lpShortcut->m_dwItemId );
 				
-				if( dwId != NULL_ID )	// 같은 종류의 아이템이 있다면?
+				if( dwId != NULL_ID )	// If there is an item of the same kind?
 				{
 					lpShortcut->m_dwId	= dwId;
 					g_DPlay.SendAddItemTaskBar( m_nMyPage, i, lpShortcut );

@@ -11,7 +11,7 @@
 #endif
 
 
-const float FRIC_AIR = 0.011f;		// 비행중 마찰계수
+const float FRIC_AIR = 0.011f;		// Friction coefficient during flight
 
 
 #ifdef __CLIENT
@@ -51,7 +51,7 @@ void CreateFlyParticle( CMover *pMover, float fAngX, int nType )
 		vVel.x = sinf(fAngXZ) * fDist;
 		vVel.z = -cosf(fAngXZ) * fDist;
 		vVel.y = -sinf(-fAngH) * fSpeed;
-		if( nType == 1 ) // 근두운용.
+		if( nType == 1 ) // For Nimbus cloud.
 			g_ParticleMng.CreateParticle( 10 + xRandom(3), vPos, vVel, CMover::GetActiveMover()->GetPos().y + 0.5f );
 		else
 			g_ParticleMng.CreateParticle( 2 + xRandom(3), vPos, vVel, CMover::GetActiveMover()->GetPos().y + 0.5f );
@@ -63,14 +63,14 @@ void CActionMover::ProcessFlyParticle( float fLenSq )
 {
 	CMover *pMover = m_pMover;
 
-	// 운영자 투명모드때는 파티클 안나옴.
+	// No particles in GM transparent mode.
 	if( (pMover->IsMode( TRANSPARENT_MODE ) ) == 0 )
 	{
-		PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( m_pMover->m_dwRideItemIdx );		// 현재 타고있는 탈것의 프로퍼티.
-		// 비행 파티클 처리.
+		PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( m_pMover->m_dwRideItemIdx );		// Property of the vehicle currently ridden.
+		// Flight particle processing.
 		if( fLenSq > 0.01f )
 		{
-			if( (pMover->IsActiveMover() && g_Neuz.m_camera.m_fZoom > 2.0f) || pMover->IsActiveMover() == FALSE )		// 일정속도 이상이 되면 꼬리에 파티클이 나오기 시작.
+			if( (pMover->IsActiveMover() && g_Neuz.m_camera.m_fZoom > 2.0f) || pMover->IsActiveMover() == FALSE )		// Above a certain speed, particles start coming out of the tail.
 			{
 				int nType = 0;
 				if( pRideProp && pRideProp->dwID == ITEM_INDEX( 5800, II_RID_RID_BOR_RIDINGCLOUD ) )
@@ -83,25 +83,25 @@ void CActionMover::ProcessFlyParticle( float fLenSq )
 		{
 			if( (pMover->IsActiveMover() && g_Neuz.m_camera.m_fZoom > 1.0f) || pMover->IsActiveMover() == FALSE )
 			{
-				if( pRideProp && pRideProp->dwItemKind3 == IK3_BOARD )		// 보드만 꼬리가 나온다.
+				if( pRideProp && pRideProp->dwItemKind3 == IK3_BOARD )		// Only boards have a tail.
 				{
 					if( m_pTail )
 					{
-						if( pRideProp->dwID == ITEM_INDEX( 5800, II_RID_RID_BOR_RIDINGCLOUD ) ) // 근두운일때
+						if( pRideProp->dwID == ITEM_INDEX( 5800, II_RID_RID_BOR_RIDINGCLOUD ) ) // When it is Nimbus cloud
 						{
-							if( m_pTail->GetType() != 2 )	// 생성되었던 꼬리고 근두운용이 아니면
+							if( m_pTail->GetType() != 2 )	// If the tail was created and it is not for Nimbus cloud
 								m_pTail->ChangeTexture( D3DDEVICE, "etc_Tail2.bmp", 2 );
 						} else
 						{
-							if( m_pTail->GetType() != 1 )	// 생성되었던 꼬리고 일반보드용이 아니면 
-								m_pTail->ChangeTexture( D3DDEVICE, "etc_Tail1.bmp", 1 );	// 일반보드용으로 텍스쳐 교체.
+							if( m_pTail->GetType() != 1 )	// If the tail was created and it is not for a normal board 
+								m_pTail->ChangeTexture( D3DDEVICE, "etc_Tail1.bmp", 1 );	// Replace the texture for a normal board.
 						}
 
 							
 					}
-					if( m_pTail == NULL )	// 아직 할당 안됐으면 할당하고.
+					if( m_pTail == NULL )	// If not yet allocated, allocate it.
 					{
-						if( pRideProp->dwID == ITEM_INDEX( 5800, II_RID_RID_BOR_RIDINGCLOUD ) ) // 근두운...
+						if( pRideProp->dwID == ITEM_INDEX( 5800, II_RID_RID_BOR_RIDINGCLOUD ) ) // Nimbus cloud...
 						{
 							m_pTail = (CTailEffectBelt*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, "etc_Tail2.bmp", 2 );
 						}
@@ -142,29 +142,29 @@ void CActionMover::ProcessFlyParticle( float fLenSq )
 				}
 			}
 		}
-	} // 투명모드가 아닐때
+	} // When not in transparent mode
 }		
 
 void CActionMover::ProcessFlyTracking()
 {
 	CMover* pMover = m_pMover;
 
-	// 자동 추적 모드. g_pPlayer만 실행된다.
+	// Auto-tracking mode. Only g_pPlayer runs it.
 	if( pMover->IsActiveMover() && (pMover->m_dwFlag & MVRF_TRACKING) )
 	{
 		static float s_fTurnAcc = 0, s_fTurnAccH = 0;
 		{
-			CMover *pTarget = prj.GetMover( pMover->m_idTracking );		// 추적할 목표.
+			CMover *pTarget = prj.GetMover( pMover->m_idTracking );		// Target to track.
 			if( pTarget )
 			{
-				D3DXVECTOR3	vDist = pTarget->GetPos() - pMover->GetPos();		// 나를 원점으로 타겟까지의 벡터.
+				D3DXVECTOR3	vDist = pTarget->GetPos() - pMover->GetPos();		// Vector to the target with me as origin.
 				FLOAT fAngXZ, fAngH;
 				
-				xGetDegree( &fAngXZ, &fAngH, vDist );		// 타겟과의 각도 구함.
-				// 남쪽이 0도 기준. 시계방향 -180까지 시계반대방향 +180
-				// 3도 이하는 무시.
+				xGetDegree( &fAngXZ, &fAngH, vDist );		// Get the angle to the target.
+				// South is 0 degrees. Clockwise down to -180, counterclockwise up to +180
+				// Ignore 3 degrees or less.
 				FLOAT fMoverAng = pMover->GetAngle();
-				if( fMoverAng > 180.0f )	// 계산하기 좋게 좌표계를 +,- 로 바꿈.
+				if( fMoverAng > 180.0f )	// Changed the coordinate system to +,- for easier calculation.
 					fMoverAng -= 360.0f;
 				FLOAT fSubAng = fAngXZ - fMoverAng;
 				if( fSubAng > 180.0f )
@@ -172,10 +172,10 @@ void CActionMover::ProcessFlyTracking()
 				else if( fSubAng < -180.0f )
 					fSubAng += 360.0f;
 				
-				if( fSubAng < -3.0f )		// 오른쪽으로 돌아야 한다.
+				if( fSubAng < -3.0f )		// Must turn right.
 					s_fTurnAcc = -2.5f;
 				else 
-				if( fSubAng > 3.0f )	// 왼쪽으로 돌아야 한다.
+				if( fSubAng > 3.0f )	// Must turn left.
 					s_fTurnAcc = 2.5f;
 				else
 					s_fTurnAcc = 0;
@@ -198,7 +198,7 @@ void CActionMover::ProcessFlyTracking()
 				pMover->SetAngle( pMover->GetAngle() + s_fTurnAcc );
 				pMover->SetAngleX( pMover->GetAngleX() + s_fTurnAccH );
 
-				if( s_fTurnAcc || s_fTurnAccH )	// 값이 달라지면 전송함.
+				if( s_fTurnAcc || s_fTurnAccH )	// Send if the value changes.
 					g_DPlay.PostPlayerAngle( TRUE );
 			}
 		}
@@ -209,11 +209,11 @@ void CActionMover::ProcessFlyTracking()
 void	CActionMover::ProcessFlyMove( void )
 {
 #ifdef __CLIENT	
-	g_nDrift = 0;									// 드리프트 플랙 클리어 
+	g_nDrift = 0;									// Clear drift flag 
 #endif
 	float fLenSq = D3DXVec3LengthSq( &m_vDelta );
 	if( fLenSq == 0.0f && (GetStateFlag() & OBJSTAF_ACC ) == 0 )	  
-		return;										// 멈춤 상태면 리턴 
+		return;										// Return if in stopped state 
 
 	CMover* pMover = m_pMover;
 	FLOAT fAccPwr = m_fAccPower;
@@ -222,35 +222,35 @@ void	CActionMover::ProcessFlyMove( void )
 	ProcessFlyTracking();
 #endif // client
 	
-	// 터보모드 처리 
-	if( (GetStateFlag() & OBJSTAF_TURBO) && (GetStateFlag() & OBJSTAF_ACC) )		// 터보모드 & 전진중
+	// Turbo mode processing 
+	if( (GetStateFlag() & OBJSTAF_TURBO) && (GetStateFlag() & OBJSTAF_ACC) )		// Turbo mode & moving forward
 	{
 	#ifdef __WORLDSERVER
-		pMover->m_tmAccFuel	=  (int)( pMover->m_tmAccFuel - (1000.0f / (float)FRAME_PER_SEC) );		// 1/60만큼 깎음
+		pMover->m_tmAccFuel	=  (int)( pMover->m_tmAccFuel - (1000.0f / (float)FRAME_PER_SEC) );		// Reduce by 1/60
 	#endif
-		if( pMover->m_tmAccFuel <= 0 )				// 가속연료가 다 떨어지면
+		if( pMover->m_tmAccFuel <= 0 )				// When the acceleration fuel runs out
 		{
 			pMover->m_tmAccFuel = 0;
-			SendActMsg( OBJMSG_MODE_TURBO_OFF );	// 터보모드 중지 
+			SendActMsg( OBJMSG_MODE_TURBO_OFF );	// Stop turbo mode 
 		#ifdef __WORLDSERVER
 			g_xWSUserManager->AddSendActMsg( pMover, OBJMSG_MODE_TURBO_OFF );
 		#endif
 		}
 		else
-			fAccPwr *= 1.2f;						// 가속연료가 남아있다면 터보모드
+			fAccPwr *= 1.2f;						// If acceleration fuel remains, turbo mode
 	}
 
 #ifdef __CLIENT
 	ProcessFlyParticle( fLenSq );
 #endif
 
-	// gmpbigsun( 20120802 ) : 최고속도에서 마찰력때문에 감속 현상 수정
+	// gmpbigsun( 20120802 ) : fix deceleration caused by friction at top speed
 	BOOL bMaxSpeed = FALSE;
 
-	// 관성처리 
+	// Inertia processing 
 	if( fAccPwr > 0.0f )
 	{
-		// 힘벡터 생성
+		// Create force vector
 		FLOAT fAngX  = D3DXToRadian( pMover->GetAngleX() );		
 		FLOAT fAng   = D3DXToRadian( pMover->GetAngle() );
 		FLOAT fDist  = cosf(fAngX) * fAccPwr;		
@@ -260,7 +260,7 @@ void	CActionMover::ProcessFlyMove( void )
 		vAcc.z = -cosf( fAng ) * fDist;
 		vAcc.y = -sinf( fAngX ) * fAccPwr;
 
-		// 관성벡터와 추진력벡터가 각도가 50도 이하면 급추진
+		// If the angle between the inertia vector and thrust vector is 50 degrees or less, rapid thrust
 		if( fLenSq > 0.01f )
 		{
 			D3DXVECTOR3 vDeltaNorm, vAccNorm;
@@ -268,14 +268,14 @@ void	CActionMover::ProcessFlyMove( void )
 			D3DXVec3Normalize( &vAccNorm, &vAcc );
 			float fDot = D3DXVec3Dot( &vDeltaNorm, &vAccNorm );	
 
-			if( fDot < 0.633319f )					// 이전코드: cosf(70.0f)  값으로는 대략 50도 
+			if( fDot < 0.633319f )					// Previous code: cosf(70.0f) is roughly 50 degrees 
 			{
 				vAcc *= 2.0f;						
 				m_vDelta *= 0.985f;
 			#ifdef __CLIENT
 				g_nDrift = 1;
 				
-				if( ! ( pMover->IsMode( TRANSPARENT_MODE ) ) )		// 투명상태가 아닐때만 렌더.
+				if( ! ( pMover->IsMode( TRANSPARENT_MODE ) ) )		// Render only when not transparent.
 				{	
 					if( (g_nProcessCnt & 3) == 0 )
 						CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1005, XI_NAT_DUST_RUN ), pMover->GetPos() );
@@ -284,13 +284,13 @@ void	CActionMover::ProcessFlyMove( void )
 			}
 		}
 			
-		fLenSq = D3DXVec3LengthSq( &m_vDelta );		// 1/60 sec 속도
+		fLenSq = D3DXVec3LengthSq( &m_vDelta );		// 1/60 sec speed
 		float fMaxSpeed = 0.3f;
-		if( GetStateFlag() & OBJSTAF_TURBO )		// 터보모드에선 MAX속도가 1.1배
+		if( GetStateFlag() & OBJSTAF_TURBO )		// In turbo mode, MAX speed is 1.1x
 			fMaxSpeed *= 1.1f;
 			
-		if( fLenSq < (fMaxSpeed * fMaxSpeed) )		// 일정이상 속도를 넘지 않게 하자.
-			m_vDelta += vAcc;						// 관성벡터 += 추진력벡터
+		if( fLenSq < (fMaxSpeed * fMaxSpeed) )		// Do not exceed a certain speed.
+			m_vDelta += vAcc;						// Inertia vector += thrust vector
 		else
 			bMaxSpeed = TRUE;
 
@@ -298,15 +298,15 @@ void	CActionMover::ProcessFlyMove( void )
 
 
 	if( FALSE == bMaxSpeed )
-		m_vDelta *= (1.0f - FRIC_AIR);					// 마찰력에 의한 감소  
+		m_vDelta *= (1.0f - FRIC_AIR);					// Reduction due to friction  
 
-	// raiders - 수치적 안정성을 위해서 적은 수치가 계산되는 것을 피한다.
+	// raiders - Avoid calculating small values for numerical stability.
 	fLenSq = D3DXVec3LengthSq( &m_vDelta );
 	if( m_fAccPower == 0.0f && fLenSq < 0.0002f * 0.0002f )		
 	{
 		fLenSq = 0;
 		m_vDelta = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );		
-		RemoveStateFlag( OBJSTAF_ACC );				// 가속상태 해제 
+		RemoveStateFlag( OBJSTAF_ACC );				// Release acceleration state 
 	}
 
 #ifdef __CLIENT
@@ -321,8 +321,8 @@ void	CActionMover::ProcessFlyMove( void )
 
 //
 //	State process
-//	가급적 이곳에선 pMover->SetMotion을 하지 말것
-//	빗자루 비행모드
+//	Avoid calling pMover->SetMotion here if possible
+//	Broom flight mode
 //
 void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpeed*/ )
 {
@@ -339,38 +339,38 @@ void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpee
 
 	switch( dwState )
 	{
-	// 제자리 대기 / 정지
+	// Idle in place / stop
 	case OBJSTA_STAND:
-		m_fAccPower = 0;		// 대기/정지상태에선 힘을 더이상 가하지 않는다.
+		m_fAccPower = 0;		// No more force is applied in idle/stop state.
 		if( GetState() & OBJSTA_ATK_ALL )	break;
 		if( GetState() & OBJSTA_TURN_ALL )	break;
 		if( GetState() & OBJSTA_DMG_ALL )	break;
 		{
-			if( pMover->SetMotion( pItemProp->dwUseMotion + MTA_FSTAND1, ANILOOP_LOOP, MOP_FIXED ) == TRUE )		// 대기상태
+			if( pMover->SetMotion( pItemProp->dwUseMotion + MTA_FSTAND1, ANILOOP_LOOP, MOP_FIXED ) == TRUE )		// Idle state
 				if( pMover->m_pRide )	
 					pMover->m_pRide->m_fFrameCurrent = 0;
 		}
 		break;
 
-	// 전진
+	// Forward
 	case OBJSTA_FMOVE:
-		// 무버가 타고있는 아이템의 인덱스에서 추진력을 꺼내옴.
+		// Get the thrust from the index of the item the mover is riding.
 		m_fAccPower = pItemProp->fFlightSpeed * 0.75f;
 
 		if( GetState() & OBJSTA_ATK_ALL )	break;
 		if( GetState() & OBJSTA_TURN_ALL )	break;
 		{
-			if( pMover->SetMotion( pItemProp->dwUseMotion + MTA_FRUNNING1, ANILOOP_LOOP, MOP_FIXED ) == TRUE )		// 대기상태
+			if( pMover->SetMotion( pItemProp->dwUseMotion + MTA_FRUNNING1, ANILOOP_LOOP, MOP_FIXED ) == TRUE )		// Idle state
 				if( pMover->m_pRide )		
 					pMover->m_pRide->m_fFrameCurrent = 0;
 		}
 		break;
 
-	// 좌/우 돌기
+	// Turn left/right
 	case OBJSTA_LTURN:
 		{
 			float fTurnAng = m_fTurnAngle;
-			if( (GetStateFlag() & OBJSTAF_ACC) == 0 )		// 가속상태가 아닐때는 2배로 빨리 돈다.
+			if( (GetStateFlag() & OBJSTAF_ACC) == 0 )		// Turns twice as fast when not accelerating.
 				fTurnAng *= 2.5f;
 			pMover->AddAngle( fTurnAng );
 		}
@@ -381,7 +381,7 @@ void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpee
 	case OBJSTA_RTURN:
 		{
 			float fTurnAng = m_fTurnAngle;
-			if( (GetStateFlag() & OBJSTAF_ACC) == 0 )		// 가속상태가 아닐때는 2배로 빨리 돈다.
+			if( (GetStateFlag() & OBJSTAF_ACC) == 0 )		// Turns twice as fast when not accelerating.
 				fTurnAng *= 2.5f;
 			pMover->AddAngle( -fTurnAng );
 		}
@@ -399,7 +399,7 @@ void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpee
 			pMover->AddAngleX( pItemProp->fFlightTBAngle );
 		break;
 
-	//--------- 공격 ---------------------------
+	//--------- Attack ---------------------------
 	case OBJSTA_ATK1:
 	case OBJSTA_ATK2:
 	case OBJSTA_ATK3:
@@ -408,24 +408,24 @@ void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpee
 		ProcessStateAttackMeleeFly( dwState, nParam );
 		break;
 
-	case OBJSTA_ATK_MAGIC1:		// 원거리 완드 공격.
+	case OBJSTA_ATK_MAGIC1:		// Ranged wand attack.
 		ProcessStateAttackMagic( dwState, nParam );
 		break;
 
-	//----------- 데미지 -------------------------
+	//----------- Damage -------------------------
 	case OBJSTA_DMG:
 		if( pModel->IsEndFrame() )	
 			ResetState( OBJSTA_DMG_ALL );
 		break;
 
-	case OBJSTA_DEAD:	// 죽어 널부러진 상태
+	case OBJSTA_DEAD:	// Lying dead state
 #ifdef __WORLDSERVER
 		if( !pMover->IsPlayer() ) 
 		{
 			m_nDeadCnt--;
 			if( m_nDeadCnt < 0 )
 			{
-				SetState( OBJSTA_DMG_ALL, OBJSTA_DISAPPEAR );	// 사라지는 상태로 전환
+				SetState( OBJSTA_DMG_ALL, OBJSTA_DISAPPEAR );	// Switch to disappearing state
 				m_nCount = 0;
 			}
 		}
@@ -435,7 +435,7 @@ void	CActionMover::ProcessStateFly( CMover* pMover, DWORD dwState, float /*fSpee
 }
 
 //
-//		비행중 공격 액션 처리
+//		In-flight attack action processing
 //
 void	CActionMover::ProcessStateAttackMeleeFly( DWORD dwState, int /*nParam*/ )
 {
@@ -457,7 +457,7 @@ void	CActionMover::ProcessStateAttackMeleeFly( DWORD dwState, int /*nParam*/ )
 			if( pModel->IsAttrHit() )
 			{
 				CMover* pHitObj	= prj.GetMover( m_objidHit );
-				if( IsInvalidObj( pHitObj ) || pHitObj->IsDie() )	// 타겟이 거시기하거나 죽었으면 취소
+				if( IsInvalidObj( pHitObj ) || pHitObj->IsDie() )	// Cancel if the target is invalid or dead
 					return;
 
 				BOOL bSuccess = pHitObj->m_pActMover->SendDamage( AF_GENERIC, pMover->GetId() );
@@ -474,11 +474,11 @@ void	CActionMover::ProcessStateAttackMeleeFly( DWORD dwState, int /*nParam*/ )
 
 				if( GetMover()->IsPlayer() )
 				{
-					pModel->m_nPause = 5;	// frame 멈춤
+					pModel->m_nPause = 5;	// Frame stop
 				}
 				else
 				{
-					pModel->m_nPause = 0;	// 몬스터는 멈추지 않음
+					pModel->m_nPause = 0;	// Monsters do not stop
 					pHitObj->m_pModel->m_nPause = 0;
 				}
 					

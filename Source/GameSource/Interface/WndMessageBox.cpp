@@ -10,7 +10,7 @@ extern	CDPLoginClient	g_dpLoginClient;
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 메시지 박스 기본 클레스 
+// Message box base class
 //
 //
 // IDABORT    The Abort CHILD was selected.
@@ -187,7 +187,7 @@ BOOL CWndMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		case IDRETRY: 
 		case IDOK:
 		case IDYES:
-		case WTBID_CLOSE:		// gmpbigsun( 20110224 ): x버튼 처리
+		case WTBID_CLOSE:		// gmpbigsun( 20110224 ): x button handling
 			{
 				if( _tcscmp( m_wndText.m_string, _T( prj.GetText(TID_DIAG_0035) ) ) == 0 )
 				{
@@ -255,7 +255,7 @@ BOOL CWndMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 }
 BOOL CWndMessageBox::Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent, DWORD nType )
 {
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}
@@ -416,7 +416,7 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 	
 	m_wndButton1.SetDefault( TRUE );
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
@@ -476,8 +476,8 @@ BOOL CWndMessageBoxUpper::Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent,
 {
 	m_bPostLogoutMsg = bPostLogoutMsg;
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
-	//Create( _T( "매시지 박스" ), nType, rect, APP_MESSAGEBOX );
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	//Create( _T( "Message Box" ), nType, rect, APP_MESSAGEBOX );
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}

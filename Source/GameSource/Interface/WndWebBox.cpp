@@ -30,7 +30,7 @@ CWndWebBox::~CWndWebBox()
 }
 BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 {
-	//gmpbigsun( 20110707 ) : 특정경우 게임을 최소화 시키고 익스플로러 가동
+	//gmpbigsun( 20110707 ) : In certain cases, minimize the game and launch Explorer
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_HK )
 	{
 	//	ShowWindow( g_Neuz.GetSafeHwnd( ), SW_SHOWMINIMIZED );
@@ -48,7 +48,7 @@ BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 		return FALSE;
 	}
 
-	// 이벤트 아레나 캐시샵 불가
+	// Event Arena cash shop not allowed
 	CWorld* pWorld = g_pPlayer->GetWorld();
 	if( pWorld != NULL && pWorld->IsEventArena() )
 	{
@@ -95,7 +95,7 @@ BOOL CWndWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch(nID)
 	{
-	case WTBID_CLOSE: // 종료
+	case WTBID_CLOSE: // Exit
 
 		CRect rect = g_Neuz.GetDeviceRect();
 		rect.top = rect.bottom - TASKBAR_HEIGHT;
@@ -225,7 +225,7 @@ BOOL CWndWebBox2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch(nID)
 	{
-	case WTBID_CLOSE: // 종료
+	case WTBID_CLOSE: // Exit
 
 		CRect rect = g_Neuz.GetDeviceRect();
 		rect.top = rect.bottom - TASKBAR_HEIGHT;

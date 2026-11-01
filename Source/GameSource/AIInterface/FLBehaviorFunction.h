@@ -136,7 +136,7 @@ void FLSetRandomPos( CMover & Src );
 
 
 //Pet, Player, Monster
-enum E_AI_TARGET_TYPE		//@@@@@@@  적대치가 상호 있으면 그걸로 대체
+enum E_AI_TARGET_TYPE		//@@@@@@@  If mutual hostility exists, replace with that
 {	
 	AI_TARGET_TYPE_PLAYER,
 	AI_TARGET_TYPE_MONSTER, 

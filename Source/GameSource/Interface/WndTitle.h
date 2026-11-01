@@ -138,7 +138,7 @@ static int m_nSelectCharacter;
 	BOOL m_bDisconnect;
 
 private:
-	BOOL m_CreateApply; //서버통합 관련 특정 기간 캐릭터 생성 금지.
+	BOOL m_CreateApply; //Character creation prohibited during a specific period related to server integration.
 	CWndButton* m_pWndPageLeft;
 	CWndButton* m_pWndPageRight;
 	CWndStatic* m_pStaticCharCnt;

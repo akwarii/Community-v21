@@ -31,11 +31,11 @@ void CWndMotion::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_MOTION);//"기본";
+	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_MOTION);//"Basic";
 	tabTabItem.pWndBase = &m_wndMotion1;
 	lpTapCtrl->InsertItem( 0, &tabTabItem );
 	
-	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_EMOTICON);//"자세히";
+	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_EMOTICON);//"Detailed";
 	tabTabItem.pWndBase = &m_wndEmoticon;
 	lpTapCtrl->InsertItem( 1, &tabTabItem );
 	lpTapCtrl->SetCurSel( 0 );
@@ -49,10 +49,10 @@ void CWndMotion::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	Move( point );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndMotion::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MOTION, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndMotion::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -239,7 +239,7 @@ BOOL CWndMotion1::Process( void )
 				
 				if( g_pPlayer->m_nCheerPoint < MAX_CHEERPOINT )
 				{
-					CTimeSpan ct( ((g_pPlayer->m_dwTickCheer - GetTickCount()) / 1000) );		// 남은시간을 초단위로 변환해서 넘겨줌
+					CTimeSpan ct( ((g_pPlayer->m_dwTickCheer - GetTickCount()) / 1000) );		// Convert the remaining time to seconds and return it
 					
 					TCHAR szChar2[ 256 ] = { 0 };
 					if( ct.GetMinutes() <= 0 )

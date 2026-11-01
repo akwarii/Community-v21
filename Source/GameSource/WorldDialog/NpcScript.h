@@ -41,10 +41,10 @@ public:
 	int						GetDstId();
 	int						NpcId();
 
-	void					Say( DWORD  szMsg );							// 대화창에 출력    Dialog // WorldDialog.txt 줄번호		->	IDC_ character.inc
-	void					Speak(int nId,DWORD szStr);							// 말풍선..  줄번호
-	int						Random( int n );									// random함수
-	void					Replace( int nWorld, float x, float y, float z );	// npc 이동
+	void					Say( DWORD  szMsg );							// Output to dialog window    Dialog // WorldDialog.txt line number  ->  IDC_ character.inc
+	void					Speak(int nId,DWORD szStr);							// Speech bubble..  line number
+	int						Random( int n );									// random function
+	void					Replace( int nWorld, float x, float y, float z );	// npc movement
 
 	int						GetPlayerLvl();
 	int						GetPlayerJob();
@@ -63,7 +63,7 @@ public:
 	int 					GetItemNum( DWORD dwID );    
 	void					RemoveAllItem( DWORD dwID ); 
 	void					ChangeJob(int nJob );
-	void					AddKey( DWORD szWord );					// 대화창에 출력되는 탭버튼들( ex. 소개, 작별 등 )
+	void					AddKey( DWORD szWord );					// Tab buttons shown in the dialog window ( ex. Introduction, Farewell, etc. )
 	void					RemoveKey(DWORD szKey ); 
 	int						IsParty();
 	int						IsPartyMaster();
@@ -77,7 +77,7 @@ public:
 	void					PrintSystemMessage( int nID ); 
 	void					AddCondKey( DWORD szWord, DWORD szkey );		//????????????
 	int						GetEmptyInventoryNum( DWORD dwItemId );	
-	void					LaunchQuest();									// 퀘스트 표시 유무??
+	void					LaunchQuest();									// Whether to show quest marker??
 	void					Exit();										//??????????????????????
 	int						GetPlayerExpPercent();
 	void					SetLevel( int nSetLevel );

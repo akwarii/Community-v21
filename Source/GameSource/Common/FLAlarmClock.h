@@ -3,7 +3,7 @@
 
 #include "../CommonDefine/FLPriorityQueue.hpp"
 
-//단점 : //같은 객체를 한 컨테이너에 두번 등록 할수 없게 된다
+//Downside : //The same object cannot be registered twice in one container
 
 template < class _Key >
 class FLAlarmClock

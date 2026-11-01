@@ -18,7 +18,7 @@ int GetCharLen( const CHAR* pStr )
 	return (int) (pNext - pStr );
 }
 
-// 외국어포함 문장의 길이를 잘라준다.
+// Truncate a string that includes foreign-language characters.
 int GetStrCut( const CHAR* pSrc, CHAR* pDest, int nCount )
 {
 	int nOffset = 0;
@@ -36,7 +36,7 @@ int GetStrCut( const CHAR* pSrc, CHAR* pDest, int nCount )
 	return 1;
 }	
 
-// 외국어포함 문자 갯수를 알아냄
+// Find the number of characters in a string including foreign languages
 int GetStrLen( const CHAR* pSrc )
 {
 	int nCount = 0;
@@ -74,23 +74,23 @@ BOOL IsNative( LPCTSTR lpszStr )
 
 	LPCWSTR pwSrc = (LPCWSTR) lpszStr;
 
-	if( g_xFlyffConfig->GetCodePage() == 874 ) // 타이 
+	if( g_xFlyffConfig->GetCodePage() == 874 ) // Thai
 	{
 		return (BYTE)*lpszStr >= 0xa1 && (BYTE)*lpszStr <= 0xfb;
 	}
-	else if( g_xFlyffConfig->GetCodePage() == 949 ) // 한글 
+	else if( g_xFlyffConfig->GetCodePage() == 949 ) // Korean
 	{
 		return IsHangul( *pwSrc );
 	}
-	else if( g_xFlyffConfig->GetCodePage() == 932 ) // 일본 
+	else if( g_xFlyffConfig->GetCodePage() == 932 ) // Japanese
 	{
 		return IsDBCSLeadByte( (BYTE)( *pwSrc ) );
 	}
-	else if( g_xFlyffConfig->GetCodePage() == 936 ) // 한자 : 중국
+	else if( g_xFlyffConfig->GetCodePage() == 936 ) // Hanja: China
 	{
 		return IsDBCSLeadByte( (BYTE)( *pwSrc ) );
 	}
-	else if( g_xFlyffConfig->GetCodePage() == 950 ) // 한자 : 대만 
+	else if( g_xFlyffConfig->GetCodePage() == 950 ) // Hanja: Taiwan
 	{
 //		return IsDBCSLeadByte( *pwSrc );
 
@@ -118,13 +118,13 @@ BOOL IsHangul( WORD word )
 	BYTE l = static_cast< BYTE >( word & 0xff );
 	BYTE h = static_cast< BYTE >( word >> 8 );
 
-	// 특수 문자, 일어 기타 언어 FALSE
+	// Special characters, Japanese and other languages: FALSE
 	if( h >= 0xa1 && h <= 0xac && l >= 0xa0 && l <= 0xff )
 		return FALSE;
-	// 확장 완성형  
+	// Extended wansung
 	if( h >= 0x81 && h <= 0xc6 && l >= 0x41 && l <= 0xfe )
 		return TRUE;
-	// 완성형 코드 
+	// Wansung code
 	if( h >= 0xb0 && h <= 0xc8 && l >= 0xa1 && l <= 0xfe )
 		return TRUE;
 	return FALSE;
@@ -133,7 +133,7 @@ BOOL IsHangul( WORD word )
 void SetStrNull( TCHAR* lpStr, int nNullLength )
 {
 	int nLength = strlen( lpStr );
-	// 0을 넣을 포지션이 실제 스트링 길이보다 길면 실제 스트링 길이로 맞출 필요가 있음
+	// If the position to put 0 is longer than the actual string length, it must be adjusted to the actual string length
 	if( nNullLength > nLength )
 		nNullLength = nLength;
 
@@ -141,7 +141,7 @@ void SetStrNull( TCHAR* lpStr, int nNullLength )
 	for( ; i < nNullLength; )
 	{
 #ifdef __CLIENT
-		if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && g_xFlyffConfig->GetCodePage() == 874 ) // 타이 
+		if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && g_xFlyffConfig->GetCodePage() == 874 ) // Thai
 			i++;
 		else if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN && g_xFlyffConfig->GetCodePage() == 1258 )
 			i++;
@@ -152,7 +152,7 @@ void SetStrNull( TCHAR* lpStr, int nNullLength )
 		else
 			i++;
 	}
-	// i가 nLength 보다 크다면 Word캐릭터일 것이고, 끝부분이 깨져서 오차가 생긴 것이다.
+	// If i is greater than nLength, it must be a Word character, and the end is broken, causing an error.
 	if( i > nNullLength )
 		lpStr[ i - 2 ] = 0;
 	else
@@ -161,7 +161,7 @@ void SetStrNull( TCHAR* lpStr, int nNullLength )
 void SetStrNull( CString& string, int nNullLength )
 {
 	int nLength = string.GetLength();
-	// 0을 넣을 포지션이 실제 스트링 길이보다 길면 실제 스트링 길이로 맞출 필요가 있음
+	// If the position to put 0 is longer than the actual string length, it must be adjusted to the actual string length
 	if( nNullLength > nLength )
 		nNullLength = nLength;
 
@@ -169,7 +169,7 @@ void SetStrNull( CString& string, int nNullLength )
 	for( ; i < nNullLength; )
 	{
 #ifdef __CLIENT
-		if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && g_xFlyffConfig->GetCodePage() == 874 ) // 타이 
+		if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && g_xFlyffConfig->GetCodePage() == 874 ) // Thai
 			i++;
 		else if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN && g_xFlyffConfig->GetCodePage() == 1258 )
 			i++;
@@ -180,7 +180,7 @@ void SetStrNull( CString& string, int nNullLength )
 		else
 			i++;
 	}
-	// i가 nLength 보다 크다면 Word캐릭터일 것이고, 끝부분이 깨져서 오차가 생긴 것이다.
+	// If i is greater than nLength, it must be a Word character, and the end is broken, causing an error.
 	if( i > nNullLength )
 		string = string.Left( i - 2 );
 	else
@@ -287,7 +287,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ] >> 4; 
 						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ] >> 4; 
 						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ] >> 4; 
-						// 원래 있던 배경을 보존하기 위해서 ff00ff면 찍지 않는다.
+						// To preserve the existing background, do not draw if it is ff00ff.
 						if( byData1 != 0xf || byData2 != 0 || byData3 != 0xf )
 							pDest[ dwOffsetDest ] = 0xf000 | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
 					}
@@ -317,7 +317,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 						
 
 						BYTE byData4 = pSrc[ dwOffsetSrc + 3 ] >> 4; 
-						// 원래 있던 배경을 보존하기 위해서 알파값이 전혀 없으면 찍지 않는다.
+						// To preserve the existing background, do not draw if there is no alpha value at all.
 						if( byData4 )
 							pDest[ dwOffsetDest ] = ( byData4 << 12 ) | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
 					}
@@ -349,7 +349,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ]; 
 						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ]; 
 						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ]; 
-						// 원래 있던 배경을 보존하기 위해서 ff00ff면 찍지 않는다.
+						// To preserve the existing background, do not draw if it is ff00ff.
 						if( byData1 != 0xff || byData2 != 0 || byData3 != 0xff )
 							pDest[ dwOffsetDest ] = 0xf000 | ( byData3 << 16 ) | ( byData2 << 8 ) | byData1;
 					}
@@ -366,7 +366,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 				{
 					if( dwOffsetDest >= 0 && (DWORD)dwOffsetDest < (DWORD)nSizeSurface )
 					{
-						// 원래 있던 배경을 보존하기 위해서 알파값이 전혀 없으면 찍지 않는다.
+						// To preserve the existing background, do not draw if there is no alpha value at all.
 						if( pSrc[ dwOffsetSrc ] & 0xff000000 )
 							pDest[ dwOffsetDest ] = pSrc[ dwOffsetSrc ];//yData4 << 24 ) | ( byData3 << 16 ) | ( byData2 << 8 ) | byData1;
 					}
@@ -378,7 +378,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 
 void AdjustSize( SIZE* pSize )
 {
-	// 사이즈를 2의 자승으로 바꾸기 
+	// Convert the size to a power of 2
 	WORD dwTemp = 0x8000;
 	for( int i = 0; i < 16; i++ )
 	{
@@ -415,7 +415,7 @@ BOOL LoadImage( LPCTSTR lpszFileName, LPIMAGE lpImage ) //LPBYTE* lppData, SIZE*
 	FLStrcpy( szFileName, _countof( szFileName ), lpszFileName );
 	FLStrLowercase( szFileName, _countof( szFileName ) );
 
-	//gmpbigsun(20110719) : 로딩 실패시 관련값 모두 초기화
+	//gmpbigsun(20110719) : Reset all related values when loading fails
 	BOOL bOK = TRUE;
 	if( strstr( szFileName, ".tga" ) )
 	{
@@ -504,7 +504,7 @@ BOOL LoadBMP( LPCTSTR lpszFileName, LPIMAGE lpImage ) //LPBYTE* lppData, SIZE* p
 		lpData += infoHeader.biClrUsed * 4;
 	}
 
-	LPBYTE lpNewData = new BYTE[ nLgWidth * nLgHeight * bitCount * 2 ]; // 버그 때문에 2 곱했음. 사이즈가 4의 배수가 아니어서 문제 생겨서 * 2 했음 
+	LPBYTE lpNewData = new BYTE[ nLgWidth * nLgHeight * bitCount * 2 ]; // Multiplied by 2 because of a bug. The size was not a multiple of 4, which caused a problem, so * 2 was applied
 	lpImage->dwSizeBak	= lpImage->dwSize = nLgWidth * nLgHeight * bitCount * 2;
 
 	int nPgHeight = abs( infoHeader.biHeight );
@@ -549,7 +549,7 @@ BOOL SaveBMP( LPCTSTR lpszFileName, LPBYTE lpData, SIZE size )
 	BMPheader.bfType += 'B';
 	BMPheader.bfReserved1 = 0; 
 	BMPheader.bfReserved2 = 0;
-	// 16비트(nBit==2)라도 팔레트가 있는 것 처럼 안하면 그림이 밀려서 출력한다. 아케인 캡춰 관련 버그 
+	// Even for 16-bit (nBit==2), unless it is treated as if it had a palette, the picture is output shifted. Bug related to Arcane capture
 	if(nBit == 1 || nBit == 2)
 	{
 		BMPheader.bfSize = ( sizeof(BITMAPFILEHEADER ) + sizeof(BITMAPINFOHEADER) + sizeof(RGBQUAD) * 256 + header.biWidth * abs(header.biHeight) * nBit );
@@ -621,7 +621,7 @@ void GetRayEnd(D3DXVECTOR3* pvPickRayOrig,D3DXVECTOR3* pvPickRayDir,D3DXVECTOR3*
 	FLOAT fyDir  = -pvPickRayDir->y;
 	pvPickRayDir->x = fyOrig * pvPickRayDir->x / fyDir; // vecY : posY = vecX : posX
 	pvPickRayDir->z = fyOrig * pvPickRayDir->z / fyDir; // vecY : posY = vecZ : posZ
-	pvPickRayDir->y = -fyOrig; // 아래 *pvPickRayDir + *pvPickRayOrig에서 y가 0이 나오게 하려면 -fyOrig를 넣어야 한다.
+	pvPickRayDir->y = -fyOrig; // To make y come out as 0 in *pvPickRayDir + *pvPickRayOrig below, -fyOrig must be put in.
 	*pvPickRayEnd = *pvPickRayDir + *pvPickRayOrig;
 }
 

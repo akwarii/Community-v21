@@ -3,29 +3,29 @@
 
 class CAIMeteonyker : public CAIInterface
 {
-//	0. 기본 공격
+//	0. Basic attack
 	OBJID	m_dwIdTarget;
 	u_long	m_uParty;
-//	1. 30초 동안 자신에게 가장 큰 피해를 준 사용자 색적
-//	Mvr_Meteonyker_dmg3.ani로 공격
-//	피해량 5000-20000
-	int		m_cbRetaliation;					// 30초 카운트
-	std::map<OBJID, int>	m_mapDamage;	// 누적 피해
-	void	AddDamage( OBJID idAttacker, int nDamage );	// 피해 누적
-	void	ResetDamage( void );	// 초기화 GetDealer 후
-	OBJID	GetDealer( void );	// 살아있는 않은 딜러 중
+//	1. Find the user who dealt the most damage to itself over 30 seconds
+//	Attack with Mvr_Meteonyker_dmg3.ani
+//	Damage 5000-20000
+	int		m_cbRetaliation;					// 30-second count
+	std::map<OBJID, int>	m_mapDamage;	// Accumulated damage
+	void	AddDamage( OBJID idAttacker, int nDamage );	// Accumulate damage
+	void	ResetDamage( void );	// After initializing GetDealer
+	OBJID	GetDealer( void );	// Among dealers that are not alive
 	BOOL	ProcessRetaliation( void );
-// 1. 매 공격 시 5%의 확률로 발동.
-// 30m 범위 내의 모든 캐릭터를 소환하여 공격한다.
+// 1. Triggers with a 5% chance on every attack.
+// Summons all characters within a 30m range and attacks.
 	BOOL	ProcessSummon( BOOL bUnconditional = FALSE );
-//	3. 메테오니커R 자신의 HP가 20%가 이하가 되었을 시 부터 매 공격 시 2% 확률로 발동된다.								
-//	WdVolcaneRed 맵에 존재하는 모든 캐릭터에게 데미지를 주며, '화상'에 걸리게 한다.
-//	화상(디버프)	대상은 틱당 500의 데미지를 120초 동안 입게 된다.
+//	3. Once Meteonyker R's own HP drops to 20% or below, triggers with a 2% chance on every attack.								
+//	Damages all characters in the WdVolcaneRed map and inflicts 'burn'.
+//	Burn (debuff)	The target takes 500 damage per tick for 120 seconds.
 	BOOL	ProcessBurn( BOOL bUnconditional = FALSE );
-//	4. 자신의 HP가 30%이하가 되었을 시 1회에 한해 HP를 50% 회복 한다.
+//	4. When own HP drops to 30% or below, recover 50% HP once only.
 //	BOOL	m_bHeal;
 
-//	5. 변경	// 20번째 공격 마다 '광격 공격' or '스페셜 공격'이 발동됨
+//	5. Changed	// Every 20th attack triggers a 'wide-area attack' or 'special attack'
 	int		m_cbAttack;
 	int		m_nSPAttackType;
 	BOOL	ProcessSPAttack( void );
@@ -33,7 +33,7 @@ class CAIMeteonyker : public CAIInterface
 	BOOL	ProcessHeal( void );
 	time_t	m_tmRecovery;
 	void	ProcessRecovery( void );
-//	5. 자신의 HP가 2%가 되었을 시 모든 공격력 2배 증가
+//	5. When own HP reaches 2%, all attack power increases 2x
 	DWORD	m_dwHPOld;
 	BOOL	m_bCritical;
 	time_t	m_tmAttackDelay;
@@ -67,7 +67,7 @@ class CAIMeteonyker : public CAIInterface
 	BOOL	IsInRange( const D3DXVECTOR3& vDistant, FLOAT fRange );
 	void	DoReturnToBegin( BOOL bReturn = TRUE );
 #ifdef METEONYKER_SUBSUMMON
-	std::vector<OBJID>	m_vecIdSummon;					// 소환된 몬스터는 아이디가 채워진다.
+	std::vector<OBJID>	m_vecIdSummon;					// The IDs of summoned monsters are filled in.
 	void SubSummonProcess( CMover * /*pTarget*/ );
 	int m_nSummonHPPercent;
 #endif // METEONYKER_SUBSUMMON

@@ -20,7 +20,7 @@ class CWndButton;
 
 
 //---------------------------------------------------------------------------------------------
-// 테마 클레스
+// Theme class
 //---------------------------------------------------------------------------------------------
 class CTheme
 {
@@ -52,12 +52,12 @@ public:
 	CD3DFont*	GetFont( const CString& strFontName );
 
 
-	// GUI 랜더에 필요한 함수들 
+	// Functions needed for GUI rendering 
 	void		GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t, DWORD dwColor1b, DWORD dwColor2b, int nMidPercent = 40 );
 	DWORD		GetButtonFontColor( CWndButton* pWndButton );
 	POINT		GetButtonTextPos( C2DRender* p2DRender, CWndButton* pWndButton );
 
-	// 윈도 윈터페이스 랜더 시작 
+	// Start window interface render 
 	void 		RenderEdge              ( C2DRender* p2DRender, CRect* pRect, BOOL bClient = TRUE );
 	void 		RenderWndBaseTitleBar   ( C2DRender* p2DRender, CRect* pRect, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor = 0xFF000000 );
 	void 		RenderWndBaseTitleBar   ( C2DRender* p2DRender, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor = 0xFF000000 );
@@ -126,7 +126,7 @@ public:
 
 	CD3DFont* 							m_pFontGuildCombatText;
 	CD3DFont* 							m_pFontGameTitle;
-	CD3DFont* 							m_pFontSRMyGiuld;			//sun: 12, 비밀의 방
+	CD3DFont* 							m_pFontSRMyGiuld;			//sun: 12, Secret room
 	CD3DFont* 							m_pFontWndTitle;
 	CD3DFont* 							m_pFontSRGiuld;
 	CD3DFont* 							m_pFontCaption;

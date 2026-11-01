@@ -33,7 +33,7 @@ private:
 
 private:
 
-	// ÆÀ
+	// Team
 	typedef	std::vector< FLEventArenaTeam* >	TEAM_LIST;
 	typedef	TEAM_LIST::iterator					TEAM_ITER;
 	typedef	TEAM_LIST::const_iterator			TEAM_CITER;

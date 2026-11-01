@@ -176,8 +176,8 @@ void CDPCacheSrvr::OnAddPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, u_long 
 	CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );	// m_ulong2
 	if( pPlayer )
 	{
-		// 해당 소켓번호를 가진 플레이어를 찾아서 없앤다.
-		// 그 플레이어는 CACHE서버나 LOGIN서버에 접속 감지가 되지 않는 상태
+		// Find the player with that socket number and remove them.
+		// That player is in a state not detected as connected by the CACHE or LOGIN server
 		CPlayer* p;
 		p = g_PlayerMng.GetPlayerBySocket( dpidSocket );	// m_players
 		if( p )
@@ -207,8 +207,8 @@ void CDPCacheSrvr::OnAddPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, u_long 
 		g_PlayerMng.RegisterPlayerInfo( pPlayer );
 
 		BEFORESENDSOLE( out, PACKETTYPE_JOIN, pPlayer->dpidUser );	// result
-		out << pPlayer->m_dwSerial ;	// serial key로 구분하게 한다.
-		out << (BYTE)1;					// 항상 성공 
+		out << pPlayer->m_dwSerial ;	// Distinguish by serial key.
+		out << (BYTE)1;					// Always succeeds 
 		SEND( out, this, dpidCache );
 	}
 	else
@@ -578,8 +578,8 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	u_long idTo;
 	char szString[256];
 
-	ar >> idTo;						// 쪽지를 받을 캐릭터 
-	ar.ReadString( szString, _countof( szString ) );		// 쪽지내용 
+	ar >> idTo;						// Character receiving the note 
+	ar.ReadString( szString, _countof( szString ) );		// Note content 
 	szString[255] = '\0';
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d %s" ), idTo, szString );
@@ -588,22 +588,22 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 
 	CPlayer* pFrom	=  g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( pFrom == NULL)
-		return;		// 보내는자 없으면 무시
+		return;		// Ignore if there is no sender
 
 	pFrom->Lock();
 
-	TAG_RESULT result = pFrom->IsTagSendable( idTo );  // db에 쪽지를 넣는다.
+	TAG_RESULT result = pFrom->IsTagSendable( idTo );  // Put the note in the db.
 	switch( result )
 	{
 	case TAG_BLOCKED:
-		SendTagResult( pFrom, 0 );		// 상대방이 blocked시킨 상태이면 full(0의 의미)되어서 보내지 못했다고 알려준다.
+		SendTagResult( pFrom, 0 );		// If the other party has blocked, it is full (meaning 0), so notify that it could not be sent.
 		break;
 
 	case TAG_OK:
 		if( g_PlayerMng.GetPlayer( idTo ) )
 		{
 			pFrom->Unlock();
-			return;					// 받는자 online이면 무시 
+			return;					// Ignore if the recipient is online 
 		}
 
 		g_dpDatabaseClient.SendTag( pFrom->uKey, idTo, szString );
@@ -613,7 +613,7 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	pFrom->Unlock();
 }
 
-// cbResult -  결과: 0 - 실패(20개 초과의 경우), 1 - 성공 
+// cbResult -  result: 0 - failure (more than 20), 1 - success 
 void CDPCacheSrvr::SendTagResult( CPlayer* pPlayer, BYTE cbResult )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_INSERTTAG_RESULT, pPlayer->dpidUser );
@@ -674,7 +674,7 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 	if( nFind == -1 || pParty->m_aMember[nFind].m_bRemove )
 		return;
 
-	//12차 파스킬 아이템 수정  world,core,neuz
+	//12th Party Skill item modification  world,core,neuz
 	for( int j = 0 ; j < MAX_PARTYMODE ; j++ )
 	{
 		if( pParty->m_dwModeTime[j] )
@@ -744,7 +744,7 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 // 		{
 // 			pMember->m_uPartyId		= pParty->m_uPartyId;
 // 			g_dpCoreSrvr.SendAddPartyMember( pParty->m_uPartyId, pLeader->uKey, pMember->uKey );
-// // 			// __PARSKILL1001 090917 mirchang - 파스킬 아이템 수정
+// // 			// __PARSKILL1001 090917 mirchang - Party Skill item modification
 // // 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 // 		}
 // 	}
@@ -843,7 +843,7 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 				u_long idChangeLeader =  pParty->GetPlayerId(0);
 				g_dpCoreSrvr.SendChangeLeader( pParty->m_uPartyId, idChangeLeader );
 			}
-// 			// 090917 mirchang - 파스킬 아이템 수정
+// 			// 090917 mirchang - Party Skill item modification
 // 			if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
 // 				g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 		}
@@ -895,19 +895,19 @@ void CDPCacheSrvr::OnPartyChangeName( CAr & ar, DPID /*dpidCache*/, DPID dpidUse
 			}
 			else
 			{
-				// 이미 그런 이름은 있다~ 다른사람이 사용중임
+				// That name already exists~ someone else is using it
 				SendErrorParty( ERROR_DIFFERNTUSERNAME, pPlayer );
 			}
 			
 		}
 		else
 		{
-			// 이미 순회극단이 아니므로 이름을 설정할수 없따~
+			// It is no longer an Advanced Party, so the name cannot be set~
 		}
 	}
 	else
 	{
-		// 단장이 아니다 그러므로 할수가 없따~
+		// Not the leader, so it cannot be done~
 	}
 }
 
@@ -934,7 +934,7 @@ void CDPCacheSrvr::OnPartyChangeItemMode( CAr & ar, DPID /*dpidCache*/, DPID dpi
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
-		// 파티 찾기 실패
+		// Party lookup failed
 		SendErrorParty( ERROR_NOPARTY, pPlayer );
 		return;
 	}
@@ -946,7 +946,7 @@ void CDPCacheSrvr::OnPartyChangeItemMode( CAr & ar, DPID /*dpidCache*/, DPID dpi
 	}
 	else
 	{
-		// 단장이 아니다 그러므로 할수가 없따~
+		// Not the leader, so it cannot be done~
 	}
 }
 
@@ -971,7 +971,7 @@ void CDPCacheSrvr::OnPartyChangeExpMode( CAr & ar, DPID /*dpidCache*/, DPID dpid
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
-		// 파티 찾기 실패
+		// Party lookup failed
 		SendErrorParty( ERROR_NOPARTY, pPlayer );
 		return;
 	}
@@ -985,12 +985,12 @@ void CDPCacheSrvr::OnPartyChangeExpMode( CAr & ar, DPID /*dpidCache*/, DPID dpid
 		}
 		else
 		{
-			// 이미 순회극단이 아니므로 이름을 설정할수 없따~
+			// It is no longer an Advanced Party, so the name cannot be set~
 		}
 	}
 	else
 	{
-		// 단장이 아니다 그러므로 할수가 없따~
+		// Not the leader, so it cannot be done~
 	}
 }
 
@@ -1019,7 +1019,7 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
-		// 파티 찾기 실패
+		// Party lookup failed
 		SendErrorParty( ERROR_NOPARTY, pPlayer );
 		return;
 	}
@@ -1054,19 +1054,19 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 				}
 				else
 				{
-					// 이미 그런 이름은 있다~ 다른사람이 사용중임
+					// That name already exists~ someone else is using it
 					SendErrorParty( ERROR_DIFFERNTUSERNAME, pPlayer );
 				}
 			}
 		}
 		else
 		{
-			// 이미 순회극단이다
+			// Already an Advanced Party
 		}
 	}
 	else
 	{
-		// 단장이 아니다 그러므로 할수가 없따~
+		// Not the leader, so it cannot be done~
 	}
 }
 
@@ -1158,7 +1158,7 @@ void CDPCacheSrvr::OnAddGuildMember( CAr & ar, DPID /*dpidCache*/, DPID dpidUser
 
 	if( !g_PlayerMng.IsOperator( info.idPlayer ) && tCurrent < pPlayer->m_tGuildMember )
 	{
-		if( g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_GER )	// 유럽 - 문장이 길어서 2줄로 나누 텍스트...
+		if( g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_GER )	// Europe - text split into 2 lines because the sentence is long...
 		{
 			SendDefinedText( TID_GAME_GUILDNOTINCLUDE_01, pMaster->dpidCache, pMaster->dpidUser, "" );
 			SendDefinedText( TID_GAME_GUILDNOTINCLUDE_01, pMaster->dpidCache, pMaster->dpidUser, "" );
@@ -1709,12 +1709,12 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 		if( nLen < 2 || nLen > 12 )
 		{
 			SendDefinedText( TID_DIAG_0011_01, pMaster->dpidCache, pMaster->dpidUser, "" );
-			//				g_WndMng.OpenMessageBox( _T( "명칭에 한글 1글자 이상, 6글자 이하로 입력 입력하십시오." ) );
+			//				g_WndMng.OpenMessageBox( _T( "Enter a name of at least 1 and at most 6 Korean characters." ) );
 			return;
 		}
 		
 		CGuildMember* pMember2	= pGuild->GetMember( idPlayer );
-		if( !pMember2 )		// 대만 - 코어 서버 크래시	// 2007/01/21
+		if( !pMember2 )		// Taiwan - Core server crash	// 2007/01/21
 			return;
 
 		FLStrcpy( pMember2->m_szAlias, _countof( pMember2->m_szAlias ), strNickName );
@@ -2423,7 +2423,7 @@ void CDPCacheSrvr::OnAddVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	if( pGuild && pGuild->IsMaster( pPlayer->uKey ) )
 	{
 		g_dpDatabaseClient.SendAddVote( pPlayer->m_idGuild, szTitle, szQuestion, szSelections );
-		// 디비의 응답을 받아서 처리한다. CDPDatabaseClient::OnAddVoteResult()
+		// Receive and process the DB response. CDPDatabaseClient::OnAddVoteResult()
 	}	
 }
 
@@ -2449,7 +2449,7 @@ void CDPCacheSrvr::OnRemoveVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 		g_dpDatabaseClient.SendRemoveVote( idVote );
 		pGuild->ModifyVote( idVote, REMOVE_VOTE, 0 );
 		
-		g_dpCoreSrvr.SendAddRemoveVote( pPlayer->m_idGuild, idVote );		// 모든 월드서버에 알린다.
+		g_dpCoreSrvr.SendAddRemoveVote( pPlayer->m_idGuild, idVote );		// Notify all world servers.
 	}	
 }
 
@@ -2473,13 +2473,13 @@ void CDPCacheSrvr::OnCloseVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 	CGuildVote* pVote = pGuild->FindVote( idVote );
 	if( pGuild && pGuild->IsMaster( pPlayer->uKey ) && pVote )
 	{
-		if( pVote->IsCompleted() )	// 완료된 상태인가?
+		if( pVote->IsCompleted() )	// Is it in the completed state?
 			return;
 
 		g_dpDatabaseClient.SendCloseVote( idVote );
 		pVote->SetComplete();
 
-		g_dpCoreSrvr.SendAddCloseVote( pPlayer->m_idGuild, idVote );		// 모든 월드서버에 알린다.
+		g_dpCoreSrvr.SendAddCloseVote( pPlayer->m_idGuild, idVote );		// Notify all world servers.
 	}	
 }
 
@@ -2512,21 +2512,21 @@ void CDPCacheSrvr::OnCastVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lo
 
 	if( pGuild && pMember && pVote )
 	{
-		if( pVote->IsCompleted() )					// 완료된 상태인가?
+		if( pVote->IsCompleted() )					// Is it in the completed state?
 			return;
 
-		if( pMember->m_idSelectedVote == idVote )	// 이미 투표했던가?
+		if( pMember->m_idSelectedVote == idVote )	// Has already voted?
 			return;
 
 		GUILD_VOTE_SELECT& select = pVote->GetVoteSelect( cbSelection );
-		if( select.szString == '\0' )				// 빈문자열은 투표불가 		
+		if( select.szString == '\0' )				// Empty string cannot be voted 		
 			return;
 
 		g_dpDatabaseClient.SendCastVote( idVote, cbSelection );
 		
 		pMember->m_idSelectedVote = idVote;
 
-		g_dpCoreSrvr.SendAddCastVote( pPlayer->m_idGuild, idVote, cbSelection );		// 모든 월드서버에 알린다.
+		g_dpCoreSrvr.SendAddCastVote( pPlayer->m_idGuild, idVote, cbSelection );		// Notify all world servers.
 	}	
 }
 

@@ -4,8 +4,8 @@
 
 /*
 	WndId : APP_REGVEND
-	CtrlId : WIDC_EDIT1 - 개수
-	CtrlId : WIDC_EDIT2 - 단가
+	CtrlId : WIDC_EDIT1 - Quantity
+	CtrlId : WIDC_EDIT2 - Unit price
 	CtrlId : WIDC_OK
 	CtrlId : WIDC_BUTTON2
 */
@@ -267,7 +267,7 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		int nNum	= 1;
 		nNum	= atoi( str );
 		FLItemElem* pItemElem	= (FLItemElem*)m_pItemBase;
-		if( nNum < 1 )	return TRUE;	// 개수가 너무 작습니다.
+		if( nNum < 1 )	return TRUE;	// The quantity is too small.
 		if( nNum > pItemElem->m_nItemNum )	nNum	= pItemElem->m_nItemNum;
 
 		int nCost	= 0;
@@ -281,7 +281,7 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			n64Cost = INT_MAX;
 		nCost = static_cast<int>( n64Cost );
 
-		if( nCost < 1 )	return TRUE;	// 비정상적인 수치가 입력되었습니다.
+		if( nCost < 1 )	return TRUE;	// An abnormal value was entered.
 		
 		PT_ITEM_SPEC pItemProp	= m_pItemBase->GetProp();
 

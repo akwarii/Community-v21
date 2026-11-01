@@ -16,7 +16,7 @@
 CMiniGame::CMiniGame()
 {
 	__KAWIBAWIBORESULT KawibawiboResult;
-	// 가위 기준
+	// Scissors based
 	KawibawiboResult.nMy = KAWI;
 	KawibawiboResult.nYou	= BAWI;
 	KawibawiboResult.nResult = KAWIBAWIBO_LOST;
@@ -25,7 +25,7 @@ CMiniGame::CMiniGame()
 	KawibawiboResult.nResult = KAWIBAWIBO_WIN;
 	m_vecKawibawiboResult.push_back( KawibawiboResult );
 
-	// 바위 기준
+	// Rock based
 	KawibawiboResult.nMy = BAWI;
 	KawibawiboResult.nYou	= KAWI;
 	KawibawiboResult.nResult = KAWIBAWIBO_WIN;
@@ -34,7 +34,7 @@ CMiniGame::CMiniGame()
 	KawibawiboResult.nResult = KAWIBAWIBO_LOST;
 	m_vecKawibawiboResult.push_back( KawibawiboResult );
 
-	// 보 기준
+	// Paper based
 	KawibawiboResult.nMy = BO;
 	KawibawiboResult.nYou	= KAWI;
 	KawibawiboResult.nResult = KAWIBAWIBO_LOST;
@@ -53,7 +53,7 @@ CMiniGame::~CMiniGame()
 
 }
 
-// A~Z 카드를 주면 카드에 맞는 문자열을 리턴
+// Given an A~Z card, returns the matching string
 char CMiniGame::GetCharacter( DWORD ItemId )
 {
 	int nchar = 0;
@@ -76,7 +76,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 
 	__KAWIBAWIBO Kawibawibo = FindKawibawibo( pUser->m_nKawibawiboWin );
 
-	if( Kawibawibo.nItemCount != 0 )	// 아이템 갯수는 0일수 없음
+	if( Kawibawibo.nItemCount != 0 )	// Item count cannot be 0
 	{
 		if( pUser->m_nKawibawiboState != KAWIBAWIBO_DRAW && pUser->m_nKawibawiboState != KAWIBAWIBO_WIN )
 		{
@@ -93,10 +93,10 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 
 			g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 
-			pUser->RemoveItem( pItemElem->m_dwObjId, 1 );		// 가위바위보 쿠폰 아이템 삭제
+			pUser->RemoveItem( pItemElem->m_dwObjId, 1 );		// Delete rock-paper-scissors coupon item
 		}
 
-		// 연승 최대치를 넘었을 때 패 처리
+		// Treat as a loss when the max win streak is exceeded
 		if( pUser->m_nKawibawiboWin >= nKawiBawiBo_MaxWin )
 		{
 			pUser->m_nKawibawiboWin = 0;
@@ -116,7 +116,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		}
 
 		int nRandom = xRandom( 1000000 );
-		// 비겼을 때
+		// When drawn
 		if( (DWORD)( nRandom ) < Kawibawibo.dwDraw )	// Draw
 		{
 			LogItemInfo aLogItem;
@@ -133,7 +133,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 			g_DPSrvr.OnLogItem( aLogItem );
 			return KAWIBAWIBO_DRAW;
 		}
-		// 졌을 때
+		// When lost
 		else if( (DWORD)( nRandom ) < Kawibawibo.dwDraw + Kawibawibo.dwLost ) // Lost
 		{
 			pUser->m_nKawibawiboWin = 0;
@@ -151,7 +151,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 			g_DPSrvr.OnLogItem( aLogItem );
 			return KAWIBAWIBO_LOST;
 		}
-		// 이겼을 때
+		// When won
 		++pUser->m_nKawibawiboWin;
 		LogItemInfo aLogItem;
 		//aLogItem.Action = "+";
@@ -176,7 +176,7 @@ BOOL CMiniGame::ResultItem_Kawibawibo( FLWSUser* pUser )
 		return FALSE;
 	
 	__KAWIBAWIBO Kawibawibo = FindKawibawibo( pUser->m_nKawibawiboWin );
-	if( Kawibawibo.nItemCount != 0 )	// 아이템 갯수는 0일수 없음
+	if( Kawibawibo.nItemCount != 0 )	// Item count cannot be 0
 	{
 		LogItemInfo aLogItem;
 		aLogItem.Gold_1 = pUser->m_nKawibawiboWin;
@@ -227,7 +227,7 @@ void CMiniGame::OpenWnd_Reassemble( FLWSUser* pUser )
 BOOL CMiniGame::Result_Reassemble( FLWSUser* pUser, OBJID* objItemId, int nCount )
 {
 	FLItemElem* pItemElem[9];
-	// 일치하는지 검사 (인벤토리에서 검사)
+	// Check for a match (checked in the inventory)
 	for( DWORD i=0; i<m_vecReassembleCard.size(); ++i )
 	{
 		pItemElem[i]	= (FLItemElem*)pUser->m_Inventory.GetAtId( objItemId[i] );
@@ -238,7 +238,7 @@ BOOL CMiniGame::Result_Reassemble( FLWSUser* pUser, OBJID* objItemId, int nCount
 			return FALSE;
 	}
 
-	// 모두 일치하면 카드 아이템 삭제
+	// If everything matches, delete the card items
 	for( int i=0; i<nCount ; ++i )
 	{
 		LogItemInfo aLogItem;
@@ -257,7 +257,7 @@ BOOL CMiniGame::Result_Reassemble( FLWSUser* pUser, OBJID* objItemId, int nCount
 }
 BOOL CMiniGame::ResultItem_Reassemble( FLWSUser* pUser )
 {
-	// 아이템 지급 확률에 따라 아이템을 얻어온다.
+	// Get an item according to the item payout probability.
 	__ITEMGAME ItemGame = GetReassembleRandomItem();
 	
 	FLItemElem itemElem;
@@ -314,14 +314,14 @@ CMiniGame::__ITEMGAME CMiniGame::GetReassembleRandomItem()
 
 int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, int nQuestionID )
 {
-	// 페냐 검사..
+	// Check Penya..
 //	if( pUser->GetGold() < m_nPayPenya )
 	if( pUser->CheckUserGold( m_nPayPenya, false ) == false )
 	{
 		return ALPHABET_NOTENOUGH_MONEY;
 	}
 
-	// 일치하는지 검사 (인벤토리에서 검사)
+	// Check for a match (checked in the inventory)
 	if( nQuestionID < 0 || nQuestionID >= (int)( m_vecAlphabet.size() ) )
 		return ALPHABET_FAILED;
 	
@@ -350,9 +350,9 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 		strWord += chAlphabet;
 	}
 
-	pUser->AddGold( -m_nPayPenya );	// 페냐 지불
+	pUser->AddGold( -m_nPayPenya );	// Pay Penya
 	//g_DPSrvr.PutPenyaLog( pUser, "+", "ALPHABET_USE", m_nPayPenya );
-	// 사용된 알파벳 아이템 삭제
+	// Delete the used alphabet items
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "+";
 	//aLogItem.SendName = pUser->GetName();
@@ -386,7 +386,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 		pUser->RemoveItem( objItemId[i], 1 );
 	}
 	
-	// 단어가 정답인지 확인
+	// Check whether the word is the correct answer
 	__ALPHABET temp = m_vecAlphabet.at( nQuestionID );
 	if( strWord == temp.strWord )
 		return nQuestionID;
@@ -430,7 +430,7 @@ void CMiniGame::OpenWnd_Alphabet( FLWSUser* pUser )
 
 BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 {
-	// 아이템 지급 확률에 따라 아이템을 얻어온다.
+	// Get an item according to the item payout probability.
 	__ITEMGAME ItemGame = GetAlphabetRandomItem( nNum );
 	
 	FLItemElem itemElem;
@@ -471,7 +471,7 @@ BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 
 void CMiniGame::OpenWnd_FiveSystem( FLWSUser* pUser )
 {
-	// pUser->m_nBetFiveSystem[]를 초기화 할 필요가 있음.
+	// Need to reset pUser->m_nBetFiveSystem[]
 	for(int i=0; i<6; ++i )
 		pUser->m_nBetFiveSystem[i] = 0;
 	
@@ -489,7 +489,7 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 		pUser->m_nBetFiveSystem[i] = 0;
 	}
 	
-	// 입찰된 금액 없이 종료할 때(로그 X)
+	// When ending without any bid amount (no log)
 	if( nPenya <= 0 )
 		return;
 	
@@ -525,21 +525,21 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 
 int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 {
-	// 입찰 번호에 이전 값이 0이고 현재 입찰금이 0일때 아무일도 안함(로그 X)
+	// Do nothing when the previous value of the bid number is 0 and the current bid is 0 (no log)
 	if( pUser->m_nBetFiveSystem[nBetNum] == 0 && nBetPenya == 0 )
 		return TRUE;
-	// 잘못된 입찰 번호가 들어 왔을 때
+	// When an invalid bid number is passed in
 	if( nBetNum < 0 || 5 < nBetNum )
 		return FIVESYSTEM_FAILED;
-	// 입찰금은 0보다 작을 수 없다.
+	// The bid amount cannot be less than 0.
 	if(nBetPenya < 0)
 		return FIVESYSTEM_FAILED;
 
-	// 최소 입찰금과 최대 입찰금의 범위를 벗어났을 경우 ( Client 에서 이미 검사.. )
+	// When outside the range of minimum and maximum bid (already checked on the Client..)
 	if( ( nBetPenya < m_nBetMinPenya || nBetPenya > m_nBetMaxPenya ) && nBetPenya != 0 )
 		return FIVESYSTEM_NOTENOUGH;
 	
-	// 입찰 또는 재입찰 금액이 부족한지 검사
+	// Check whether the bid or re-bid amount is insufficient
 	DWORD nGold = pUser->GetGold() + pUser->m_nBetFiveSystem[nBetNum];
 	if( (int)( nGold ) < nBetPenya )
 		return FIVESYSTEM_NOTENOUGH;
@@ -548,7 +548,7 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 //	aLogItem.RecvName = "FIVESYSTEM_USE";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_USE" );
 	BOOL bAddGold = TRUE;
-	if( 0 < pUser->m_nBetFiveSystem[nBetNum] - nBetPenya )		// 기존에 걸은것보다 적게 걸아서 보상금액
+	if( 0 < pUser->m_nBetFiveSystem[nBetNum] - nBetPenya )		// Refund amount for betting less than before
 	{
 // 		int nTotal = pUser->GetGold() + pUser->m_nBetFiveSystem[nBetNum] - nBetPenya;
 // 		if( nTotal < 0 )		// overflow?
@@ -586,7 +586,7 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 }
 int CMiniGame::Result_FiveSystem( FLWSUser* pUser )
 {
-	// 최고 입찰금 및 갯수
+	// Highest bid amount and count
 	int nMaxBet = 0;
 	int nMaxCount = 0;
 
@@ -629,7 +629,7 @@ BOOL CMiniGame::ResultPenya_FiveSystem( FLWSUser* pUser, int nResult )
 {
 	int SetPenya = pUser->m_nBetFiveSystem[nResult] * m_nMultiple;
 	
-	// 입찰금 초기화
+	// Reset bid amount
 	for( int i=0; i<6; ++i )
 		pUser->m_nBetFiveSystem[i] = 0;
 
@@ -877,7 +877,7 @@ BOOL CMiniGame::Load_Reassemble()
 					FLERROR_LOG( PROGRAM_NAME, _T( "\"CARD\" 아이템이 없는것을 설정했음" ) );
 					return FALSE;
 				}
-				// 9개 이상 안들어 가도록..
+				// Make sure no more than 9 go in..
 				if( m_vecReassembleCard.size() <= 9 )
 					m_vecReassembleCard.push_back( dwCard );
 		

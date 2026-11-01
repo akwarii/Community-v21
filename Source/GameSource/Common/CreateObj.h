@@ -5,14 +5,14 @@
 
 #include "Sfx.h"
 
-// SFX를 생성시키려면 이놈을 호출한다.
+// Call this to create an SFX.
 // 
-// pd3dDevice d3d디바이스
-// dwSfxObj SFX의 ID
-// vPosSrc 쏜 위치
-// idSrc 쏜놈 ID
-// vPosDest 맞을 위치
-// idDest 맞을놈 ID
+// pd3dDevice d3d device
+// dwSfxObj ID of the SFX
+// vPosSrc position it was shot from
+// idSrc ID of the shooter
+// vPosDest position to be hit
+// idDest ID of the target
 CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, const D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0, BOOL bManageWorld  = TRUE );				
 CSfx* CreateItemReadySfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, const D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0 );
 CSfxShoot* CreateShootSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0 );

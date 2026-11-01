@@ -8,21 +8,21 @@
 #include "post.h"
 #include "guild.h"
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 #include "couple.h"
 #include "couplehelper.h"
 
 extern 	int g_nSkillCurSelect;
 const int MAX_WANTED_LIST =	100;
 
-#include "honor.h"	//sun: 13, 달인
+#include "honor.h"	//sun: 13, Master
 
 #include "WndGold.h"
 #include "WndControl_Tree.h"
 #include "WndMailRequestingBox.h"
 #include "../Neuz/FLExchangeEvent.h"
 //////////////////////////////////////////////////////////////////////////////////////
-// 애플랫 윈도 
+// Applet window
 //
 class CWndApplet : public CWndNeuz
 {
@@ -47,7 +47,7 @@ public:
 };
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 드롭아이템 
+// Drop item
 //
 class CWndDropItem : public CWndNeuz 
 { 
@@ -131,7 +131,7 @@ public:
 
 
 //////////////////////////////////////////////////////////////////////////////////////
-//  퀘스트 아이템 정보 창
+//  Quest item info window
 //
 class CWndQuestItemInfo : public CWndNeuz
 {
@@ -156,11 +156,11 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 };
 
-class CWndRemoveJewelConfirm;		//sun: 9차 전승관련 Clienet
+class CWndRemoveJewelConfirm;		//sun: 9th Succession related Clienet
 class CWndConfirmBuy;
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 인벤토리
+// Window inventory
 //---------------------------------------------------------------------------------------------
 class CWndInventory		: public CWndNeuz
 {
@@ -179,7 +179,7 @@ public:
 	void						CancelUnSeal( void );
 	void						UpDateModel( void );
 	void						UpdateParts( void );
-	void						UpdateTooltip( void );		//sun: 9차 전승관련 Clienet// _jin 
+	void						UpdateTooltip( void );		//sun: 9th Succession related Clienet// _jin
 	void						BaseMouseCursor( void );
 	void						ChangeMouseCursor( void );
 	void						RunUpgrade( FLItemBase* pItem );
@@ -209,7 +209,7 @@ public:
 	virtual BOOL 				OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
 
 
-	//gmpbigsun( 20110325 ) : 인터페이스 통합 ( CT_NEW_INVENTORY )
+	//gmpbigsun( 20110325 ) : Interface integration ( CT_NEW_INVENTORY )
 	void						CISetDieFlag_ItemCtrl( const BOOL bFlag );		//CI: combine interface
 
 
@@ -256,7 +256,7 @@ public:
 	CWndGold					m_wndGold;
 
 
-	//sun: 9차 전승관련 Clienet
+	//sun: 9th Succession related Clienet
 	BOOL						m_bRemoveJewel;
 	CWndRemoveJewelConfirm*		m_pWndRemoveJewelConfirm;
 
@@ -309,7 +309,7 @@ public:
 
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 상태 
+// Status
 //
 class CWndStateConfirm : public CWndNeuz 
 { 
@@ -376,7 +376,7 @@ protected:
 	void RenderATK( C2DRender* p2DRender, int x, int y );
 };
 
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 class CWndCharacterDetail2 : public CWndBase
 {
 public:
@@ -440,7 +440,7 @@ public:
 	CWndChangeJob* m_pWndChangeJob;
 	BOOL	m_fWaitingConfirm;
 	BOOL m_bExpert;
-	int m_nDisplay;			// 직업창 화면 옵션
+	int m_nDisplay;			// Job window screen options
 
 	CWndPvpBase();
 	virtual ~CWndPvpBase();
@@ -476,7 +476,7 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 };
 
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 class CWndCharInfo : public CWndBase
 {
 
@@ -577,7 +577,7 @@ public:
 class CWndCharacter : public CWndNeuz
 {
 public:
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 	CWndCharInfo		m_wndCharInfo;
 	CWndHonor			m_wndHonor;
 
@@ -639,27 +639,27 @@ public:
 
 
 //////////////////////////////////////////////////////////////////////////////////////
-// 스킬 EX 
+// Skill EX
 //
 class CWndSkillTreeEx : public CWndNeuz
 {
 protected:
-	int			  m_nCount;					//현재 직업에 해당하는 스킬 총 갯수
+	int			  m_nCount;					//Total number of skills for the current job
 
-	int           m_nCurSelect  ;			//잉 안쓰고있는데?
-	BOOL          m_bDrag;					//마우스로 클릭했는데 스킬아이콘 영역 안 인 경우 TRUE
-	LPSKILL       m_pFocusItem;				//선택된 아이템 : 즉 스킬을 더블클릭하거나 해서 레벨을 올릴수있는 상태로 만든 스킬아이템
-	int				m_nCurrSkillPoint;		//현재 남은 스킬포인트
-	CTexturePack	m_textPackNum;			//스킬 레벨숫자 표시용 그림 ( 1, 2,..... max )
-	DWORD			m_dwMouseSkill;			//마우스에 위치한 스킬
+	int           m_nCurSelect  ;			//Huh, isn't this unused?
+	BOOL          m_bDrag;					//TRUE if clicked with the mouse inside the skill icon area
+	LPSKILL       m_pFocusItem;				//Selected item: the skill item put into a state where its level can be raised, e.g. by double-clicking the skill
+	int				m_nCurrSkillPoint;		//Remaining skill points
+	CTexturePack	m_textPackNum;			//Image for displaying skill level numbers ( 1, 2,..... max )
+	DWORD			m_dwMouseSkill;			//Skill under the mouse
 	CWndButton*		m_pWndButton[4];		//+, -, reset, finish
-	LPSKILL       m_apSkill;				//스킬 목록
+	LPSKILL       m_apSkill;				//Skill list
 	CTexture*     m_atexSkill[ MAX_SKILL_JOB ];
-	CTexture*	  m_aSkillLevel[ 3 ];		//이거머임 쓰지도 않고....gmpbigsun
+	CTexture*	  m_aSkillLevel[ 3 ];		//What is this, it's not even used....gmpbigsun
 	//CTexture*     m_atexJobPannel[ 2 ];
 	LPIMAGE       m_atexJobPannel[ 2 ];
-	CString		  m_strHeroSkilBg;			//히어로 이미지 파일 이름		//sun: 9차 전승관련 Clienet
-	int           m_nJob         ;			//class 번호
+	CString		  m_strHeroSkilBg;			//Hero image file name		//sun: 9th Succession related Clienet
+	int           m_nJob         ;			//class number
 	
 	CTexture m_texGauEmptyNormal ;
 	CTexture m_texGauFillNormal  ;
@@ -669,10 +669,10 @@ protected:
 	CTexture*     m_atexTopDown[2];
 	int 	m_nTopDownGap;
 
-	BOOL	m_bSlot[4];		//sun: 9차 전승관련 Clienet
+	BOOL	m_bSlot[4];		//sun: 9th Succession related Clienet
 
-//sun: 9차 전승관련 Clienet
-	BOOL m_bLegend;							//전승
+//sun: 9th Succession related Clienet
+	BOOL m_bLegend;							//Succession
 	CWndStatic* m_pWndHeroStatic[2];
 
 public:
@@ -797,8 +797,8 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
 	enum LOGOUT
 	{
-		LOGOUT_TYPE1,//로그아웃 메세지가 고정인경우
-		LOGOUT_TYPE2,//로그아웃 메세지가 변경될경우 
+		LOGOUT_TYPE1,//When the logout message is fixed
+		LOGOUT_TYPE2,//When the logout message changes
 	};
 private:
 	int m_nType; 
@@ -829,7 +829,7 @@ public:
 	int m_nMsgType;
 };	
 
-//DECLARE_WNDMESSAGEBOX( CWndLogOut    ) // 로그아웃 처리하는 메시지 박스 클레스 
+//DECLARE_WNDMESSAGEBOX( CWndLogOut    ) // Message box class that handles logout
 
 //BEGIN_WNDCLASS( CWndMacro )
 //END_WNDCLASS
@@ -847,7 +847,7 @@ public:
 	CWndBase* m_pWndBase;
 	CWndStatic* pStatic;
 	CWndStatic* pStaticCount;
-//sun: 11, 주머니
+//sun: 11, Pouch
 	char m_nSlot;
 	char m_nPutSlot;
 
@@ -928,9 +928,9 @@ public:
 	CWndButton* m_pLodeLight;
 	CWndButton* m_pLodeStar;
 	CWndButton* m_pRevival;
-	CWndButton* m_pShop;		//sun: 9차 추가분
+	CWndButton* m_pShop;		//sun: 9th addition
 
-	CWndButton* m_pReChallenge;		//gmpbigsun : 콜로세움 재도전
+	CWndButton* m_pReChallenge;		//gmpbigsun : Colosseum retry
 	BOOL m_bColosseumAllDie;
 	float m_fTime;
 
@@ -1013,10 +1013,10 @@ public:
 
 struct WANTEDLIST
 {
-	char	 szName[ MAX_NAME ];		// 이름.
-	__int64	 nGold;						// 현상금
+	char	 szName[ MAX_NAME ];		// Name.
+	__int64	 nGold;						// Bounty
 	char     szDate[32];
-	char	 szMsg[WANTED_MSG_MAX + 1];	// 십자평 
+	char	 szMsg[WANTED_MSG_MAX + 1];	// Wanted message (one-line comment)
 };
 
 class CWndWanted : public CWndNeuz 
@@ -1174,7 +1174,7 @@ class CWndPostRead : public CWndNeuz
 	CWndPostDeleteConfirm* m_pDeleteConfirm;
 	
 public:	
-	BOOL				m_bRequested;		//by gmpbigsun( 20120118 ) : 읽기 동기화관련, ~을 요청했다!
+	BOOL				m_bRequested;		//by gmpbigsun( 20120118 ) : Related to read synchronization, requested ~!
 	CWndPostItemWarning*		m_pWndPostItemWarning;
 	void MailReceiveItem();
 	void MailReceiveGold();
@@ -1300,8 +1300,8 @@ public:
 
 struct GUILDLIST
 {
-	char	 szGuild[ MAX_NAME ];		// 이름.
-	char	 szName[ MAX_NAME ];		// 이름.
+	char	 szGuild[ MAX_NAME ];		// Name.
+	char	 szName[ MAX_NAME ];		// Name.
 	int		 nNum;
 };
 
@@ -1337,9 +1337,9 @@ class CWndGuildCombatBoard : public CWndNeuz
 protected:
 
 public:
-	int m_nCombatType;		//sun: 11, 일대일 길드 대전
+	int m_nCombatType;		//sun: 11, One-on-one guild war
 
-	CWndGuildCombatBoard(int m_nCombatType);		//sun: 11, 일대일 길드 대전
+	CWndGuildCombatBoard(int m_nCombatType);		//sun: 11, One-on-one guild war
 
 	virtual ~CWndGuildCombatBoard();
 	
@@ -1352,7 +1352,7 @@ public:
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 
-	virtual void	PaintFrame( C2DRender* p2DRender );		//sun: 11, 일대일 길드 대전
+	virtual void	PaintFrame( C2DRender* p2DRender );		//sun: 11, One-on-one guild war
 
 	void			SetString( CHAR* szChar );
 }; 
@@ -1369,17 +1369,17 @@ public:
 class CGuildCombatInfoMessageBox : public CWndNeuz
 {
 public:
-	int	m_nCombatType;		//sun: 11, 일대일 길드 대전
+	int	m_nCombatType;		//sun: 11, One-on-one guild war
 
 public:
-	CGuildCombatInfoMessageBox(int nCombatType);		//sun: 11, 일대일 길드 대전
+	CGuildCombatInfoMessageBox(int nCombatType);		//sun: 11, One-on-one guild war
 
 	virtual ~CGuildCombatInfoMessageBox();
 	void	SetString( CHAR* szChar );
 	virtual	void OnInitialUpdate();
 	virtual	BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild war
 	virtual void PaintFrame( C2DRender* p2DRender );
 	void	SetString( CString strMsg );
 }; 
@@ -1400,10 +1400,10 @@ public:
 class CWndGuildCombatSelection : public CWndNeuz
 {
 protected:	
-	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // 길드리스트...레벨소팅
+	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // Guild list...level sorting
 
-	std::vector<u_long>					m_vecGuildList   ;   // 길드 리스트
-	std::vector<u_long>					m_vecSelectPlayer;   // 참가자 리스트..
+	std::vector<u_long>					m_vecGuildList   ;   // Guild list
+	std::vector<u_long>					m_vecSelectPlayer;   // Participant list..
 
 	u_long							m_uidDefender;
 	CTexture						m_TexDefender;
@@ -1450,10 +1450,10 @@ private:
 	time_t    		m_tCurrentTime; // timegettime+
 	
 public:
-	int				m_nCombatType;		//sun: 11, 일대일 길드 대전
+	int				m_nCombatType;		//sun: 11, One-on-one guild war
 
 public:
-	CWndGuildCombatState(int nCombatType);	//sun: 11, 일대일 길드 대전
+	CWndGuildCombatState(int nCombatType);	//sun: 11, One-on-one guild war
 
 	virtual ~CWndGuildCombatState(); 
 	
@@ -1474,7 +1474,7 @@ public:
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);	
 	virtual BOOL Process ();
 
-	//sun: 11, 일대일 길드 대전
+	//sun: 11, One-on-one guild war
 	virtual void PaintFrame( C2DRender* p2DRender );		
 	void		 SetTotalGold( __int64 nGold );		
 
@@ -1530,10 +1530,10 @@ class CWndGuildWarCancelConfirm : public CWndNeuz
 protected:
 	CWndText	m_wndText;
 
-	int			m_nCombatType;		//sun: 11, 일대일 길드 대전
+	int			m_nCombatType;		//sun: 11, One-on-one guild war
 
 public:
-	CWndGuildWarCancelConfirm(int nCombatType);		//sun: 11, 일대일 길드 대전
+	CWndGuildWarCancelConfirm(int nCombatType);		//sun: 11, One-on-one guild war
 
 	virtual ~CWndGuildWarCancelConfirm();
 	
@@ -1546,17 +1546,17 @@ public:
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 
-	virtual void	PaintFrame( C2DRender* p2DRender );	//sun: 11, 일대일 길드 대전
+	virtual void	PaintFrame( C2DRender* p2DRender );	//sun: 11, One-on-one guild war
 }; 
 class CWndGuildWarJoinConfirm : public CWndNeuz
 {
 public:
-	int			m_nCombatType;		//sun: 11, 일대일 길드 대전
+	int			m_nCombatType;		//sun: 11, One-on-one guild war
 
 protected:
 	CWndText	m_wndText;
 public:
-	CWndGuildWarJoinConfirm(int nCombatType);	//sun: 11, 일대일 길드 대전
+	CWndGuildWarJoinConfirm(int nCombatType);	//sun: 11, One-on-one guild war
 
 	virtual ~CWndGuildWarJoinConfirm();
 	
@@ -1569,7 +1569,7 @@ public:
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 
-	virtual void	PaintFrame( C2DRender* p2DRender );		//sun: 11, 일대일 길드 대전
+	virtual void	PaintFrame( C2DRender* p2DRender );		//sun: 11, One-on-one guild war
 }; 
 
 class CWndGuildWarState : public CWndNeuz 
@@ -1607,7 +1607,7 @@ public:
 
 struct GUILDNAME
 {
-	char	 szGuild[ MAX_NAME ];		// 이름.
+	char	 szGuild[ MAX_NAME ];		// Name.
 };
 
 class CWndGuildCombatRanking : public CWndNeuz 
@@ -1642,7 +1642,7 @@ public:
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);	
 }; 
 
-// 길드 결과 로그 - 길드
+// Guild result log - guild
 class CWndGuildCombatTabResultRate : public CWndNeuz 
 { 
 public: 
@@ -1655,7 +1655,7 @@ public:
 	virtual	void OnInitialUpdate(); 
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
 }; 
-// 길드 결과 로그 - 개인
+// Guild result log - individual
 class CWndGuildCombatTabResultLog : public CWndNeuz 
 { 
 public: 
@@ -1669,7 +1669,7 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
 }; 
 
-// 길드 결과 로그창
+// Guild result log window
 class CWndGuildCombatResult : public CWndNeuz 
 { 
 public: 
@@ -1713,7 +1713,7 @@ typedef struct __GUILDCOMBAT_RANK_INFO2
 #define MAX_GUILDCOMBAT_RANK		  100
 
 
-// 길드 랭킹 탭- 직업별
+// Guild ranking tab - by job
 class CWndGuildCombatRank_Class : public CWndNeuz 
 { 
 public: 
@@ -1740,7 +1740,7 @@ public:
 	virtual	void OnLButtonDown( UINT nFlags, CPoint point );
 }; 
 
-// 길드 랭킹 - 직업별
+// Guild ranking - by job
 class CWndGuildCombatRank_Person : public CWndNeuz 
 { 
 public: 
@@ -1800,7 +1800,7 @@ public:
 	virtual void OnMouseWndSurface( CPoint point );
 }; 
 
-// sun 8차 버프창 관련 적용
+// sun 8th buff window related application
 #include "WndWorld.h"
 
 class CWndBuffStatus : public CWndNeuz 
@@ -1837,9 +1837,9 @@ public:
 };
 
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 /*******************************
-	제련 시스템 관련 Window
+	Refining system related Window
 ********************************/
 #include "WndSummonAngel.h"
 
@@ -2177,9 +2177,9 @@ public:
 	void SetItem(FLItemBase*	m_pItem);
 };
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 /*******************************
-	전승 시스템 관련 Window
+	Succession system related Window
 ********************************/
 class CWndHeroSkillUp : public CWndNeuz
 {
@@ -2219,7 +2219,7 @@ public:
 
 #define MAX_LIST_COUNT 15
 
-//sun: 12, 심연의 탑
+//sun: 12, Abyss Tower
 #define MAX_FLOOR_COUNT 15
 
 class CWndHeavenTower : public CWndNeuz
@@ -2262,7 +2262,7 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
 }; 
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, Remove attribute refinement (changed to 10th)
 
 class CWndRemoveAttributeConfirm : public CWndNeuz 
 {
@@ -2312,7 +2312,7 @@ public:
 	void SetWeapon(FLItemElem* pItemElem);
 };
 
-//sun: 11, 피어싱 옵션 제거
+//sun: 11, Remove piercing option
 class CWndRemovePiercing : public CWndNeuz
 {
 public:
@@ -2331,7 +2331,7 @@ public:
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 	CTexture*	m_pTextureMat;
 #endif
-	int			m_nInfoSlot[10];		//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+	int			m_nInfoSlot[10];		//sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
 	
 public: 
 	CWndRemovePiercing(WndMode eWndMode); 
@@ -2350,12 +2350,12 @@ public:
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
 	
 	void SetDescription(CHAR* szChar);
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
 	virtual void OnMouseWndSurface( CPoint point );
 	void SetItem(FLItemElem* pItemElem);
 };
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
 class CWndRemoveJewel : public CWndNeuz
 {
 public:
@@ -2407,7 +2407,7 @@ private:
 
 };
 
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, Refinement expansion (attribute, normal)
 class CWndChangeAttribute : public CWndNeuz 
 {
 public:
@@ -2438,7 +2438,7 @@ public:
 	void FillRect(C2DRender *p2DRender, CRect rectBg, DWORD dwColorstart, DWORD dwColorend);
 };
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 class CWndCoupleMessage : public CWndMessageBox
 {
 public:
@@ -2742,13 +2742,13 @@ public:
 	virtual HRESULT DeleteDeviceObjects();	
 
 //exposed
-	void	InitItem( int nJob, LPSKILL apSkill, BOOL bReset = FALSE );	//스킬데이터를 세팅 
-	SKILL*  GetdwSkill( DWORD dwSkill );								//해당스킬 가져옴
+	void	InitItem( int nJob, LPSKILL apSkill, BOOL bReset = FALSE );	//Set skill data
+	SKILL*  GetdwSkill( DWORD dwSkill );								//Fetch the corresponding skill
 	
-	BOOL	CheckToLearnSkill( int nSkill );							//이 스킬을 배울수 있는가? ( 선행스킬, 선행스킬레벨 등 )
+	BOOL	CheckToLearnSkill( int nSkill );							//Can this skill be learned? ( prerequisite skill, prerequisite skill level, etc. )
 	LPSKILL GetSkill( int i );
-	BOOL	CanDownPoint( DWORD dwSkill );								//해당스킬을 레벨다운시킬수 있는가? ( 내가 가지고있는 스킬보다 레벨이 높은가? )
-	void	SubSkillPointDown( LPSKILL lpSkill );						//이 스킬을 선행스킬로 가지고있는녀석을 찾아서 레벨을 비교한후 적절한 행동을 한다.
+	BOOL	CanDownPoint( DWORD dwSkill );								//Can the skill be leveled down? ( is its level higher than the skills I have? )
+	void	SubSkillPointDown( LPSKILL lpSkill );						//Find the skills that have this skill as a prerequisite, compare levels, then act appropriately.
 
 	void	SetJob( int nJob )	{ m_nJob = nJob; }
 	LPSKILL GetSkill( )			{ return m_apSkill; }
@@ -2756,39 +2756,39 @@ public:
 	int		GetCurrSkillPoint() { return m_nCurrSkillPoint; }
 
 protected:
-	BOOL	GetSkillIconRect(DWORD dwSkillID, CRect& rect );			//해당 스킬아이디에 아이콘 위치값얻기
-	void	LoadTextureSkillIcon( );									//모든스킬의 아이콘을 불러옴
+	BOOL	GetSkillIconRect(DWORD dwSkillID, CRect& rect );			//Get the icon position value for the skill ID
+	void	LoadTextureSkillIcon( );									//Load the icons of all skills
 	void	AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat = D3DFMT_A4R4G4B4 );
-	int		GetJobByJobLevel( int jobLevel );							// 직업레벨에 해당하는 직업얻기 ( 나이트라면.. 방랑자lv0 -> 머서너리lv1 -> 나이트lv2 )
-	void	AutoControlClassBtn( );										//직업슬롯(버튼) Enable/Disable
+	int		GetJobByJobLevel( int jobLevel );							// Get the job for the job level ( for Knight.. Vagrant lv0 -> Mercenary lv1 -> Knight lv2 )
+	void	AutoControlClassBtn( );										//Job slot (button) Enable/Disable
 	int		GetJobLevelByJob( int Job );
 	BOOL	GetFileNameClassBtn( const int nJobLevel, OUT CString& strBuffer );
 
 protected:
-	int				m_nMaxCurrJob;				//현재 직업의 스킬 총 갯수
-	int				m_nCurrSkillPoint;			//현재 남은 스킬포인트
-	CTexturePack	m_kTexLevel;				//스킬 레벨숫자 표시용 그림 ( 1, 2,..... max )
-	SKILL*			m_apSkill;					//스킬 목록
-	SKILL*			m_pFocusItem;				//선택된 아이템 : 즉 스킬을 더블클릭하거나 해서 레벨을 올릴수있는 상태로 만든 스킬아이템
+	int				m_nMaxCurrJob;				//Total number of skills for the current job
+	int				m_nCurrSkillPoint;			//Remaining skill points
+	CTexturePack	m_kTexLevel;				//Image for displaying skill level numbers ( 1, 2,..... max )
+	SKILL*			m_apSkill;					//Skill list
+	SKILL*			m_pFocusItem;				//Selected item: the skill item put into a state where its level can be raised, e.g. by double-clicking the skill
 	CTexture*       m_pTexSkill[ MAX_SKILL_JOB ];
-	IMAGE*          m_pTexJobPannel;			//스킬트리 이미지(통짜)
+	IMAGE*          m_pTexJobPannel;			//Skill tree image (single piece)
 	CWndButton*		m_pWndButton[4];			//+, -, ok, close
 
-	int				m_nJob;						//class 번호
-	DWORD			m_dwMouseSkill;				//마우스에 위치한 스킬
-	CString			m_strHeroSkilBg;			//히어로 이미지 파일 이름
-	BOOL			m_bLegend;					//전승인가?
+	int				m_nJob;						//class number
+	DWORD			m_dwMouseSkill;				//Skill under the mouse
+	CString			m_strHeroSkilBg;			//Hero image file name
+	BOOL			m_bLegend;					//Is it Succession?
 
-	BOOL			m_bDrag;					//마우스로 클릭했는데 스킬아이콘 영역 안 인 경우 TRUE
-	int				m_nSelectedClassLevel;		//선택한 직업 레벨(상단의 직업)
+	BOOL			m_bDrag;					//TRUE if clicked with the mouse inside the skill icon area
+	int				m_nSelectedClassLevel;		//Selected job level (job at the top)
 
-	CTexture*		m_pTexSeletionBack;			//선택한 스킬의 백그라운드
+	CTexture*		m_pTexSeletionBack;			//Background of the selected skill
 
 };
 #endif //__SKILL_UI16
 
 
-// 유료화 아이템
+// Premium (paid) item
 class CRenderStatDice
 {
 public:

@@ -31,7 +31,7 @@ BOOL IsMultiByte( const char* pSrc );
 BOOL IsHangul( WORD word );
 BOOL IsNative( LPCTSTR lpszStr );
 
-// 모든언어의 문자관련
+// Character-related for all languages
 int GetStrCut( const CHAR* pSrc, CHAR* pDest, int nCount );
 int GetStrLen( const CHAR* pSrc );
 
@@ -116,9 +116,9 @@ void GetRayEnd( D3DXVECTOR3* pvPickRayOrig,D3DXVECTOR3* pvPickRayDir,D3DXVECTOR3
 
 //-----------------------------------------------------------------------------
 // Name: IntersectTriangle()
-// Desc: orig에서 쏜 d 광선이 v0,v1,v2 삼각형 안에 속하는지를 확인하고,
-//       속하고 있다면 삼각형과의 교차점을 pIntersect에 돌려준다.
-//       또한 삼각형과의 거리를 fDist에 돌려준다.
+// Desc: Checks whether the ray d fired from orig falls inside the triangle v0,v1,v2,
+//       and if so, returns the intersection point with the triangle in pIntersect.
+//       It also returns the distance to the triangle in fDist.
 //-----------------------------------------------------------------------------
 
 #if !defined(__ACCOUNTSERVER) && !defined(__CACHESERVER) && !defined (__CERTIFIER) && !defined(__CORESERVER) && !defined(__DBSERVER) && !defined(__LOGINSERVER)

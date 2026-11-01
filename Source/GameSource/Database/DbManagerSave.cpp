@@ -74,7 +74,7 @@ extern	FLMyTrace			g_MyTrace;
 // 	char SkillTaskBar[1024] = { 0, };
 // 	SaveTaskBar( pMover, AppletTaskBar, _countof( AppletTaskBar ), ItemTaskBar, _countof( ItemTaskBar ), SkillTaskBar, _countof( SkillTaskBar ) );
 // 
-// 	///////// SM 상용화 아이템
+// 	///////// SM commercial items
 // 	char szSMTime[3072] = { 0, };
 // 	SaveSMCode( pMover, szSMTime, _countof( szSMTime ) );
 // 
@@ -281,7 +281,7 @@ extern	FLMyTrace			g_MyTrace;
 // 		SaveCharacterPocket( pMover, qry, nPocket );
 // 	}
 // 
-// 	// 다른 캐릭터의 bank 저장
+// 	// Save another character's bank
 // 	for( int i = 0; i < MAX_CHARACTER_SLOT; ++i )
 // 	{
 // 		if( pMover->m_idPlayerBank[i] != 0 && i != byProgramDataSlot )
@@ -440,7 +440,7 @@ void CDbManager::SaveSkill( CQuery *qry, u_long uidPlayer, LPSKILL aJobSkill, ch
 	}
 }
 
-// raiders_todo 의미 없음 
+// raiders_todo meaningless 
 void CDbManager::SaveJobLv( CMover* /*pMover*/, char* szJobLv, size_t cchJobLv )
 {
 	char OneJobLv[16] = {0,};
@@ -454,7 +454,7 @@ void CDbManager::SaveJobLv( CMover* /*pMover*/, char* szJobLv, size_t cchJobLv )
 
 void CDbManager::SaveQuest( CMover* pMover, char* szQuestCnt, size_t cchQuestCnt, char* szm_aCompleteQuest, size_t cchCompleteQuest, char* szCheckedQuest, size_t cchCheckedQuest )
 {
-	/* 퀘스트 하나당 저장되는 사이즈가 최대 50. 저장되는 파라미터 추가 시 사이즈 고려하여 MAX_DOING_QUEST 사이즈를 수정 바람.*/
+	/* The size stored per quest is at most 50. When adding stored parameters, modify the MAX_DOING_QUEST size accordingly.*/
 	char sPerQuest[128];
 	char OneCompleteQuest[20] = {0,};
 	char OneCheckedQuest[20] = {0, };
@@ -730,7 +730,7 @@ void CDbManager::SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchA
 	
 	for( int ch = 0; ch < MAX_SLOT_QUEUE; ch++ )
 	{
-		if( pMover->m_UserTaskBar.m_aSlotQueue[ch].m_dwShortcut != SHORTCUT_NONE )		// 값이 들어있는지 검사
+		if( pMover->m_UserTaskBar.m_aSlotQueue[ch].m_dwShortcut != SHORTCUT_NONE )		// Check whether a value is present
 		{
 			FLSPrintf( OneSkillTaskBar, _countof( OneSkillTaskBar ), "%d,%d,%d,%d,%d,%d,%d/"
 				, ch
@@ -802,7 +802,7 @@ void CDbManager::SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	arRead.ReadString( lpDbOverlappedPlus->AccountInfo.szAccount, _countof( lpDbOverlappedPlus->AccountInfo.szAccount ) );
 	u_long idPlayer;
 	arRead >> idPlayer;
-	arRead >> dwTime; // 시각
+	arRead >> dwTime; // Time
 	dwTime /= 1000;
 
 	//////////////////////////////////////////////////////////////////////////

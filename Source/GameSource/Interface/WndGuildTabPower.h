@@ -7,7 +7,7 @@
 
 class CWndGuildTabPower : public CWndNeuz 
 { 
-	// 길드윈도우에서 추가되는 탭 윈도우 ( 길드 하우스에 관한 권한 설정 )
+	// Tab window added to the guild window ( permission settings for the guild house )
 public: 
 	CWndGuildTabPower(); 
 	virtual ~CWndGuildTabPower(); 

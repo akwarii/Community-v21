@@ -44,7 +44,7 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 		if( !IsUsableItem( pItemElemMat ) )
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 
-		iter = map.find(dwMaterialID);	// 아이템 아이디로 검색
+		iter = map.find(dwMaterialID);	// Search by item ID
 		if(iter == map.end())
 		{
 			map[dwMaterialID] = pItemElemMat->m_nItemNum-1;
@@ -77,13 +77,13 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 
 		if( nMaterialIndex != pItemElemMat->GetItemIndex() )
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
-		if( pItemElemMat->m_dwKeepTime != 0 || pItemElemMat->IsBindState())	// 기간제나 귀속아이템일경우
+		if( pItemElemMat->m_dwKeepTime != 0 || pItemElemMat->IsBindState())	// If it is a time-limited or bound item
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		//if( !pItemElemMat->GetProp()->IsCostumeEnhanceParts() )
 		//	return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		if( nMaterialIndex < ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) || nMaterialIndex >= ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 ))
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
-		// 장착 되어 있을 때 X
+		// X when equipped
 		if( pUser->m_Inventory.IsEquip( pMsg->dwMaterialItemObjID[i] ) )
 		{
 			pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
@@ -96,7 +96,7 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 	pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[0] );
 	dwItemIndex =  pItemElemMat->GetProp()->dwReferTarget1;
 
-	// 인벤토리가 부족할 때 - 취소
+	// When inventory is insufficient - cancel
 	FLItemElem itemElemTemp;
 	itemElemTemp.m_dwItemId = dwItemIndex;
 	itemElemTemp.m_nItemNum = 1;

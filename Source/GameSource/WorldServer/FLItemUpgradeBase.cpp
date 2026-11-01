@@ -60,8 +60,8 @@ bool	FLItemUpgradeBase::CanUpgradeItemLooksChange( FLWSUser* pUser, const FLPack
 	}
 
 	/*
-	원본 아이템이 성별이 있을 경우 재료아이템은 성별이 같거나 공용이어야 하고
-	원본 아이템이 공용일 경우 재료 아이템도 공용이어야 한다.
+	If the original item has a gender, the material item must be the same gender or unisex, and
+	if the original item is unisex, the material item must also be unisex.
 	*/
 	const bool bSexSame = pMainProp->dwItemSex != NULL_ID
 		? ( pMainProp->dwItemSex == pMaterialProp->dwItemSex || pMaterialProp->dwItemSex == NULL_ID )
@@ -133,7 +133,7 @@ DWORD	FLItemUpgradeBase::DoUpgradeItemLooksChange( FLWSUser* pUser, const FLPack
 
 	g_DPSrvr.PutItemLog( pUser, "O", "LOOKS_CHANGE", pMainItem );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "O", "LOOKS_CHANGE_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, pMaterialItem->m_nItemNum );
 
@@ -149,7 +149,7 @@ DWORD	FLItemUpgradeBase::DoUpgradeItemLooksInitialize( FLWSUser* pUser, const FL
 
 	g_DPSrvr.PutItemLog( pUser, "O", "LOOKS_CHANGE_INIT", pMainItem );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "O", "LOOKS_CHANGE_INIT_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 

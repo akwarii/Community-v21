@@ -18,7 +18,7 @@ extern	CGuildMng			g_GuildMng;
 
 Functions		g_functions;
 
-// npc이름과 키를 이용해서 함수가 있는지 찾는다.
+// Look for a function using the npc name and key.
 BOOL HasKey( NPCDIALOG_INFO* pInfo, LPCTSTR szKey )
 {	
 	return CWorldDialog::GetInstance().Find( pInfo->GetName(), szKey );
@@ -519,9 +519,9 @@ int APIENTRY  MonHuntStartParty( NPCDIALOG_INFO*  pInfo, int nQuest, int nState,
 					return 0;
 				}
 
-				// 기존에 들어있던...파티가 깨진 플레이어들... 마을로 소환시킨다...
+				// Players who were already inside... whose party broke... are summoned to town...
 //				g_xWSUserManager->ReplaceWorldArea( pProp->dwWorldId, WI_WORLD_MADRIGAL, 6968.0f, 3328.8f, 0.5f, FALSE );				
-				// 일단 삭제
+				// Delete for now
 				pProcessor->RemoveAllDynamicObj( pProp );
 				
 				BOOL bSuccess = FALSE;
@@ -1104,7 +1104,7 @@ int APIENTRY GetLang( NPCDIALOG_INFO* /*pInfo*/ )
 	return g_xFlyffConfig->GetMainLanguage();
 }
 
-// 캐릭터 명 변경
+// Change character name
 int	APIENTRY QuerySetPlayerName( NPCDIALOG_INFO* pInfo )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId()  );
@@ -1169,7 +1169,7 @@ Functions* GetDialogFunctions()
 
 void InitDialogFunctions()
 {
-	InitPredefineKey();		// 미리 정의된 키들을 위한 table을 만든다.
+	InitPredefineKey();		// Create a table for predefined keys.
 
 	g_functions.SayName = SayName;
 	g_functions.Speak = Speak;
@@ -1284,7 +1284,7 @@ LPSCRIPT GetScript( CScript* pScript, LPCTSTR szKey )
 }
 
 //
-// Func(1);를 가정했을 때 (와 1과 )을 읽는다.
+// Assuming Func(1);, read ( and 1 and ).
 //
 int EvalExp( CScript *pScript )
 {
@@ -1308,14 +1308,14 @@ int EvalDefault(CScript *pScript,int nDefault)
 	return v2;
 }
 //
-// Func(1);를 가정했을 때 (와 1을 읽는다.
+// Assuming Func(1);, read ( and 1.
 //
 void Eval1(CScript *pScript,int &v1)
 {
 	GetToken(); Compute(&v1);
 }
 //
-// Func(1,2);를 가정했을 때 (와 1,2을 읽는다.
+// Assuming Func(1,2);, read ( and 1,2.
 //
 void Eval2(CScript *pScript,int &v1,int &v2)
 {
@@ -1369,7 +1369,7 @@ void Get2Tkn( CScript *pScript )
 }
 
 ////////////////////////////////
-// 사용자 정의 함수들 
+// User-defined functions 
 ////////////////////////////////
 
 // SayName(int nId,int nNameId,LPCTSTR lpszStr,...);
@@ -1400,7 +1400,7 @@ int SayName( CScript *pScript )
 	}
 	return 1;
 }
-// 서버에서 클라이언트로 대화 메시지를 보낼 때 
+// When sending a dialogue message from server to client 
 // Speak(int nId,LPCTSTR lpszStr,...);
 int Speak( CScript *pScript )
 {
@@ -1427,7 +1427,7 @@ int Speak( CScript *pScript )
 	return 1;
 }
 
-// 서버에서 클라이언트로 대화 메시지를 보낼 때 
+// When sending a dialogue message from server to client 
 // SpeakName(int nId,int nNameId,LPCTSTR lpszStr,...);
 int SpeakName( CScript *pScript )
 {
@@ -1786,7 +1786,7 @@ int CreateMover( CScript* pScript )
 	DWORD dwData;
 	if( pWorld->m_mapCreateChar.Lookup( nMoverId, (void*&)dwData ) )
 	{
-		// 동일한 키가 들어있다. 제거되기 전에는 안됨.
+		// The same key is present. Not allowed until it is removed.
 		return FALSE;
 	}
 	MoverProp* pMoverProp = prj.GetMoverProp( nMoverIdx );
@@ -1838,7 +1838,7 @@ int CreateChar( CScript* pScript )
 	DWORD dwData;
 	if( pWorld->m_mapCreateChar.Lookup( nMoverId, (void*&)dwData ) )
 	{
-		// 동일한 키가 들어있다. 제거되기 전에는 안됨.
+		// The same key is present. Not allowed until it is removed.
 		return FALSE;
 	}
 	//CWorld* pWorld = g_WorldMng.GetWorld( globalArray[1] );
@@ -2063,7 +2063,7 @@ int Say(CScript* pScript)
 int EndSay( CScript* pScript )
 {
 	Get2Tkn( pScript );
-	// 사용 안함 
+	// Unused 
 	return 1;
 }
 
@@ -2298,7 +2298,7 @@ int MonHuntStartParty( CScript* pScript )
 					return 0;
 				}
 
-				// 기존에 들어있던...파티가 깨진 플레이어들... 마을로 소환시킨다...
+				// Players who were already inside... whose party broke... are summoned to town...
 //				g_xWSUserManager->ReplaceWorldArea( pProp->dwWorldId, WI_WORLD_MADRIGAL, 6968.0f, 3328.8f, 0.5f, FALSE );				
 
 				BOOL bSuccess = FALSE;
@@ -2929,7 +2929,7 @@ int GetLang( CScript* pScript )
 	return g_xFlyffConfig->GetMainLanguage();
 }
 
-// 캐릭터 명 변경
+// Change character name
 int	QuerySetPlayerName( CScript* pScript )
 {
 	Get2Tkn( pScript );
@@ -3006,7 +3006,7 @@ int	ChkPartyLowLevel( CScript* pScript )
 }
 #endif	// SCRIPT_ENTER_INSTANCEDUNGEON
 //
-// 함수 테이블
+// Function table
 //
 InterFuncType interFunc[] = 
 {
@@ -3028,19 +3028,19 @@ InterFuncType interFunc[] =
 	"Random"            ,	Random            ,
 	"Replace"			,	Replace           ,
 	"ReplaceKey"		,	ReplaceKey        ,
-	"GetPlayerLvl"        , GetPlayerLvl      ,//( Id ) 캐릭터의 레벨을 얻어온다.
-	"GetPlayerJob"        , GetPlayerJob      ,//( Id ) 캐릭터의 직업을 얻어온다. defineJob의 넘버
-	"SetQuestState"       , SetQuestState     ,//( Id ) 해당 이벤트를 실행시켜준다.
-	"GetQuestState"       , GetQuestState     ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"IsSetQuest"          , IsSetQuest        ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"SetQuest"            , SetQuest          ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"RemoveQuest"         , RemoveQuest       ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"AddExp"              , AddExp            ,// 경험치 업 
-	"CreateItem"          , CreateItem        ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"AddGold"         ,		AddGold           ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
+	"GetPlayerLvl"        , GetPlayerLvl      ,//( Id ) Get the character's level.
+	"GetPlayerJob"        , GetPlayerJob      ,//( Id ) Get the character's job. Number from defineJob
+	"SetQuestState"       , SetQuestState     ,//( Id ) Run that event.
+	"GetQuestState"       , GetQuestState     ,//( Id ) Check whether that event is running.
+	"IsSetQuest"          , IsSetQuest        ,//( Id ) Check whether that event is running.
+	"SetQuest"            , SetQuest          ,//( Id ) Check whether that event is running.
+	"RemoveQuest"         , RemoveQuest       ,//( Id ) Check whether that event is running.
+	"AddExp"              , AddExp            ,// EXP up 
+	"CreateItem"          , CreateItem        ,//( Id ) Check whether that event is running.
+	"AddGold"         ,		AddGold           ,//( Id ) Check whether that event is running.
 	"RemoveGold"	,		RemoveGold	      ,
 	"GetPlayerGold"		,	GetPlayerGold	  ,
-	"QuerySetPlayerName",	QuerySetPlayerName,// 플레이어 명 변경
+	"QuerySetPlayerName",	QuerySetPlayerName,// Change player name
 	"IsGuildQuest"	,		IsGuildQuest	  ,
 	"GetGuildQuestState",	GetGuildQuestState,// ( nQuestId )
 	"IsWormonServer"	,	IsWormonServer    ,// ()
@@ -3049,19 +3049,19 @@ InterFuncType interFunc[] =
 	"DropQuestItem"	,		DropQuestItem	  ,// ( dwItemId, dwProbability )
 	"ExpQuestEffect"	,	ExpQuestEffect	  ,// ( dwSfx, bNPC )
 	"RemoveItem"	,		RemoveItem	      ,//( dwItemId, num )
-	"GetLocalEventState",	GetLocalEventState,//길드대항전(독도이벤트)관련 
-	"InitStat",				InitStat          ,// 스탯 초기화
-	"InitStr",				InitStr           ,// 스탯 Str 초기화
-	"InitSta",				InitSta           ,// 스탯 Sta 초기화
-	"InitDex",				InitDex           ,// 스탯 Dex 초기화
-	"InitInt",				InitInt           ,// 스탯 Int 초기화
-	"RandomIndex"         , RandomIndex       ,//( Id ) 해당 이벤트가 실행중인지 확인한다.
-	"GetItemNum"        ,	GetItemNum        ,//( Id, Item_ID ) 해당 유저의 해당 아이템을 인벤토리에 몇개 가지고 있는지 확인한다. 장비창 제외
-	"RemoveAllItem"     ,	RemoveAllItem     ,//( Id, Item_ID) 해당 유저의 해당 아이템을 모두 제거 한다.
-	"ChangeJob"         ,	ChangeJob         ,//( Id ) 해당 넘버로 직업을 변경해준다. defineJob의 넘버
-	"GetPlayerSex"      ,	GetPlayerSex      ,// ( ID ) 해당 유저의 성이 무엇인지 확인 defineAttribute.h에 설정
-	"EquipItem"         ,	EquipItem         ,//( ID, Item_ID) 해당 유저에게 해당 아이템을 장착해줌 능력치가 안되면 인벤토리에 넣어주며 인벤토리가 꽉차면 아무거나 땅에 떨어뜨림 장착하고 떨어지는 아이템도 동일하게 처리
-	"IsPlayerSkillPoint",	IsPlayerSkillPoint,// 해당 유저가 m_dwSkillPoint값이 있으면 TRUE, 0이면 FALSE
+	"GetLocalEventState",	GetLocalEventState,//Guild competition (Dokdo event) related 
+	"InitStat",				InitStat          ,// Reset stats
+	"InitStr",				InitStr           ,// Reset Str stat
+	"InitSta",				InitSta           ,// Reset Sta stat
+	"InitDex",				InitDex           ,// Reset Dex stat
+	"InitInt",				InitInt           ,// Reset Int stat
+	"RandomIndex"         , RandomIndex       ,//( Id ) Check whether that event is running.
+	"GetItemNum"        ,	GetItemNum        ,//( Id, Item_ID ) Check how many of that item the user has in the inventory. Equipment window excluded
+	"RemoveAllItem"     ,	RemoveAllItem     ,//( Id, Item_ID) Remove all of that item from the user.
+	"ChangeJob"         ,	ChangeJob         ,//( Id ) Change job to that number. Number from defineJob
+	"GetPlayerSex"      ,	GetPlayerSex      ,// ( ID ) Check the user's attribute (element) as set in defineAttribute.h
+	"EquipItem"         ,	EquipItem         ,//( ID, Item_ID) Equip that item on the user; if stats are insufficient put it in the inventory, and if the inventory is full drop any item on the ground. Items displaced by equipping are handled the same way
+	"IsPlayerSkillPoint",	IsPlayerSkillPoint,// TRUE if the user has an m_dwSkillPoint value, FALSE if 0
 	"SetScriptTimer"    ,	SetScriptTimer    ,
 	"AddKey"           ,	AddKey            ,
 	"AddAnswer"          ,	AddAnswer         ,
@@ -3073,7 +3073,7 @@ InterFuncType interFunc[] =
 	"IsPartyMaster"  ,		IsPartyMaster     ,
 	"GetPartyNum"	,		GetPartyNum	      ,
 	"GetPartyLevel"	,		GetPartyLevel     ,
-	"IsPartyGuild"	,		IsPartyGuild	  ,	// 길드결성시 체크조항 
+	"IsPartyGuild"	,		IsPartyGuild	  ,	// Checks when forming a guild 
 	"IsGuild"        ,		IsGuild           ,
 	"IsGuildMaster"  ,		IsGuildMaster     ,
 	"CreateGuild"    ,		CreateGuild       ,
@@ -3095,21 +3095,21 @@ InterFuncType interFunc[] =
 	"RemoveMover"       ,	RemoveMover       , 
 	"AddCondKey"        ,	AddCondKey        , 
 	"GetEmptyInventoryNum", GetEmptyInventoryNum,
-	"GetGValue"			,	GetGValue_		  , //테스트용 
-	"SetGValue"			,	SetGValue		  , //테스트용 
-	"AddGValue"			,	AddGValue		  , //테스트용 
-	"SysMessage"        ,	SysMessage        , //테스트용 
-	"CreateMover"       ,	CreateMover       , //테스트용  
-	"IsTimeOut"         ,	IsTimeOut         , //테스트용 
-	"LaunchQuest"       ,	LaunchQuest       , //테스트용 
-	"GetParam"          ,	GetParam          , //테스트용 
+	"GetGValue"			,	GetGValue_		  , //For testing 
+	"SetGValue"			,	SetGValue		  , //For testing 
+	"AddGValue"			,	AddGValue		  , //For testing 
+	"SysMessage"        ,	SysMessage        , //For testing 
+	"CreateMover"       ,	CreateMover       , //For testing  
+	"IsTimeOut"         ,	IsTimeOut         , //For testing 
+	"LaunchQuest"       ,	LaunchQuest       , //For testing 
+	"GetParam"          ,	GetParam          , //For testing 
 	"Trace"             ,	Trace             ,
 	"Exit"              ,	Exit              ,
-	"GetPlayerExpPercent"        , GetPlayerExpPercent      ,//( Id ) 캐릭터의 exp을 %로 얻어온다. 10000
-	"SetLevel"        , SetLevel      ,						//케릭터의 레벨을 맞춘다
-	"AddGPPoint"        , AddGPPoint      ,					//캐릭터에 GPPOINT를 더해준다.
+	"GetPlayerExpPercent"        , GetPlayerExpPercent      ,//( Id ) Get the character's exp as a %. 10000
+	"SetLevel"        , SetLevel      ,						//Set the character's level
+	"AddGPPoint"        , AddGPPoint      ,					//Add GPPOINT to the character.
 #ifdef SCRIPT_ENTER_INSTANCEDUNGEON
-	"EnterInstanceDungeon",	EnterInstanceDungeon,			//인스턴스 던전에 입장한다.(파티)
+	"EnterInstanceDungeon",	EnterInstanceDungeon,			//Enter an instance dungeon. (party)
 	"ChkPartyLowLevel", ChkPartyLowLevel,
 #endif	// SCRIPT_ENTER_INSTANCEDUNGEON
 	0                   ,   0                      

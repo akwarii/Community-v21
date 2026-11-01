@@ -16,7 +16,7 @@ BOOL CWndRemoveQuest::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	m_wndText.SetString( prj.GetText(TID_GAME_QUEST_DELCONFIRM) );
 	m_wndText.ResetString();
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}
@@ -189,7 +189,7 @@ void CWndQuest::RemoveQuest( void )
 	{
 		CWndDialog* pWndDialog = (CWndDialog*)g_WndMng.GetWndBase( APP_DIALOG_EX );
 		QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( nQuest );
-		// 운영자는 언제나 퀘스트를 지울 수 있다
+		// GM can always delete quests
 		if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) && g_Option.m_bOperator )
 			pWndRemove->EnableWindow( TRUE );
 		else if( bComplete || lpQuest->m_nState == QS_END || pWndDialog )
@@ -296,10 +296,10 @@ void CWndQuest::OnInitialUpdate()
 	MoveParentCenter();
 
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndQuest::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUEST_EX_LIST, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -445,19 +445,19 @@ CWndQuestTreeCtrl* CWndQuest::GetQuestTreeSelf( const DWORD dwQuestID )
 	DWORD dwRootHeadQuestID = GetRootHeadQuest( dwQuestID );
 	switch( dwRootHeadQuestID )
 	{
-	case QUEST_KIND_SCENARIO: // 시나리오 퀘스트
+	case QUEST_KIND_SCENARIO: // Scenario quest
 		{
 			return &m_WndScenario;
 		}
-	case QUEST_KIND_NORMAL: // 일반 퀘스트
+	case QUEST_KIND_NORMAL: // General quest
 		{
 			return &m_WndNormal;
 		}
-	case QUEST_KIND_REQUEST: // 의뢰소 퀘스트
+	case QUEST_KIND_REQUEST: // Request office quest
 		{
 			return &m_WndRequest;
 		}
-	case QUEST_KIND_EVENT: // 이벤트 퀘스트
+	case QUEST_KIND_EVENT: // Event quest
 		{
 			return &m_WndEvent;
 		}
@@ -821,7 +821,7 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( dwQuestID );
 
-	// 디스크립션만 출력
+	// Output description only
 	if( bComplete )
 	{
 		for( int i = QS_END; i >= 0; --i )
@@ -841,7 +841,7 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 	}
 
 	//////////////////////////////////////////////////////////////////////////////////
-	// 퀘스트 종료 조건
+	// Quest end condition
 	//////////////////////////////////////////////////////////////////////////////////
 
 	CString strTemp = _T( "" );
@@ -867,7 +867,7 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 	}
 
 	//////////////////////////////////////////////////////////////////////////////////
-	// 보상 아이템 목록
+	// Reward item list
 	//////////////////////////////////////////////////////////////////////////////////
 	CString strReward = _T( "" );
 	for( int i = 0; i < pQuestProp->m_nEndRewardItemNum; i++ )
@@ -957,7 +957,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 
 	if( NULL == lpQuest )
 	{
-		//gmpbigsun: 완료조건이 없는경우
+		//gmpbigsun: When there is no completion condition
 		FLERROR_LOG( PROGRAM_NAME, _T( "lpQuest is NULL, dwQuestID %d" ), dwQuestID );
 		return;
 	}
@@ -1100,14 +1100,14 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 			}
 		}
 
-		// 파티 체크
+		// Party check
 		if( pQuestProp->m_nEndCondParty != 0 )
 		{
 			BOOL bLeader = FALSE;
 			BOOL bParty  = g_Party.IsMember( g_pPlayer->m_idPlayer );
 			int nSize = g_Party.GetSizeofMember();
 
-			if( pQuestProp->m_nEndCondParty == 1 ) // 싱글이어야 함
+			if( pQuestProp->m_nEndCondParty == 1 ) // Must be single
 			{
 				strTemp.Format( GETTEXT( TID_QUEST_PARTY_SOLO ) );
 				DWORD dwCompleteColor = 0;
@@ -1117,34 +1117,34 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 					dwCompleteColor = dwStartColor;
 				pWndTreeCtrl->InsertItem( lpTreeElem, MakeString( strTemp, !bParty ), 0, TRUE, FALSE, dwCompleteColor, dwSelectColor );
 			}
-			else if( pQuestProp->m_nEndCondParty == 2 ) // 파티여야 함
+			else if( pQuestProp->m_nEndCondParty == 2 ) // Must be in a party
 			{
 				int nTextId = 0;
 				BOOL bResult = FALSE;
 
 				if( pQuestProp->m_nEndCondPartyNum == 0 )
 				{
-					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // 파티 여부 (0 == 0 )
+					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // Whether in a party (0 == 0 )
 						nTextId = TID_QUEST_PARTY;
-					else if( pQuestProp->m_nEndCondPartyLeader == 1 ) // 파티, 맴버 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondPartyLeader == 1 ) // Party, member or not (0 == 0 )
 						nTextId = TID_QUEST_PARTY_MEMBER;
-					else if( pQuestProp->m_nEndCondPartyLeader == 2 ) // 파티, 리더 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondPartyLeader == 2 ) // Party, leader or not (0 == 0 )
 						nTextId = TID_QUEST_PARTY_LEADER;
 
 					strTemp.Format( GETTEXT( nTextId ) );
 
-					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // 파티 여부 
+					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // Whether in a party 
 						bResult = TRUE;
-					else if( ( pQuestProp->m_nEndCondPartyLeader - 1 ) == bLeader ) // 파티, 맴버 여부
+					else if( ( pQuestProp->m_nEndCondPartyLeader - 1 ) == bLeader ) // Party, member or not
 						bResult = TRUE;
 				}
 				else
 				{
-					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // 파티 여부 (0 == 0 )
+					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // Whether in a party (0 == 0 )
 						nTextId = TID_QUEST_PARTY_NUM;
-					else if( pQuestProp->m_nEndCondPartyLeader == 1 ) // 파티, 맴버 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondPartyLeader == 1 ) // Party, member or not (0 == 0 )
 						nTextId = TID_QUEST_PARTY_MEMBER_NUM;
-					else if( pQuestProp->m_nEndCondPartyLeader == 2 ) // 파티, 리더 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondPartyLeader == 2 ) // Party, leader or not (0 == 0 )
 						nTextId = TID_QUEST_PARTY_LEADER_NUM;
 
 					if( pQuestProp->m_nEndCondPartyNumComp == 0 ) 
@@ -1174,7 +1174,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 				pWndTreeCtrl->InsertItem( lpTreeElem, MakeString( strTemp, bResult && bParty ), 0, TRUE, FALSE, dwCompleteColor, dwSelectColor );
 			}
 		}
-		// 길드 체크
+		// Guild check
 		if( pQuestProp->m_nEndCondGuild != 0 ) 
 		{
 			BOOL bLeader = FALSE;
@@ -1191,7 +1191,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 				}
 			}
 
-			if( pQuestProp->m_nEndCondGuild == 1 ) // 길드가 아니어야 됨
+			if( pQuestProp->m_nEndCondGuild == 1 ) // Must not be in a guild
 			{
 				strTemp.Format( GETTEXT( TID_QUEST_GUILD_SOLO ) );
 				DWORD dwCompleteColor = 0;
@@ -1201,34 +1201,34 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 					dwCompleteColor = dwStartColor;
 				pWndTreeCtrl->InsertItem( lpTreeElem, MakeString( strTemp, !bGuild ), 0, TRUE, FALSE, dwCompleteColor, dwSelectColor );
 			}
-			else if( pQuestProp->m_nEndCondGuild == 2 ) // 길드여야 됨
+			else if( pQuestProp->m_nEndCondGuild == 2 ) // Must be in a guild
 			{
 				int nTextId = 0;
 				BOOL bResult = FALSE;
 
 				if( pQuestProp->m_nEndCondGuildNum == 0 ) 
 				{
-					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // 파티 여부 (0 == 0 )
+					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // Whether in a party (0 == 0 )
 						nTextId = TID_QUEST_GUILD;
-					else if( pQuestProp->m_nEndCondGuildLeader == 1 ) // 파티, 맴버 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondGuildLeader == 1 ) // Party, member or not (0 == 0 )
 						nTextId = TID_QUEST_GUILD_MEMBER;
-					else if( pQuestProp->m_nEndCondGuildLeader == 2 ) // 파티, 리더 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondGuildLeader == 2 ) // Party, leader or not (0 == 0 )
 						nTextId = TID_QUEST_GUILD_LEADER;
 
 					strTemp.Format( GETTEXT( nTextId ) );
 
-					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // 길드 여부
+					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // Whether in a guild
 						bResult = TRUE;
-					else if( ( pQuestProp->m_nEndCondGuildLeader - 1 ) == bLeader ) // 길드, 리더 여부
+					else if( ( pQuestProp->m_nEndCondGuildLeader - 1 ) == bLeader ) // Guild, leader or not
 						bResult = TRUE;
 				}
 				else
 				{
-					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // 길드 여부 (0 == 0 )
+					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // Whether in a guild (0 == 0 )
 						nTextId = TID_QUEST_GUILD_NUM;
-					else if( pQuestProp->m_nEndCondGuildLeader == 1 ) // 길드, 맴버 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondGuildLeader == 1 ) // Guild, member or not (0 == 0 )
 						nTextId = TID_QUEST_GUILD_MEMBER_NUM;
-					else if( pQuestProp->m_nEndCondGuildLeader == 2 ) // 길드, 리더 여부 (0 == 0 )
+					else if( pQuestProp->m_nEndCondGuildLeader == 2 ) // Guild, leader or not (0 == 0 )
 						nTextId = TID_QUEST_GUILD_LEADER_NUM;
 
 					if( pQuestProp->m_nEndCondGuildNumComp == 0 )
@@ -1360,8 +1360,8 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 			{
 				strTemp.Format( GETTEXT( TID_QUEST_DESTINATION ), lpCharacter->m_strName );
 				pWndTreeCtrl->InsertItem( lpTreeElem, strTemp, pQuestProp->m_MeetCharacterGoalData.m_dwGoalIndex, TRUE, FALSE, dwEndColor, dwSelectColor );
-	//sun: 13, 퀘스트 NPC위치 알림
-				if( bClick ) // 클릭해서 업데이트되는 경우에만 좌표를 요청한다
+	//sun: 13, Quest NPC location notification
+				if( bClick ) // Request coordinates only when updated by a click
 				{
 					CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
 					if( pWndWorld )
@@ -1501,7 +1501,7 @@ DWORD SetQuestDestinationInformation( DWORD dwQuestID, DWORD dwGoalIndex )
 			continue;
 		else if( roQuestGoalData.m_dwGoalIndex == dwGoalIndex )
 		{
-			// roQuestGoalData.m_nOwnMonster 가까운 놈 찾기
+			// roQuestGoalData.m_nOwnMonster find the nearest one
 			rDestinationArrow = D3DXVECTOR3( roQuestGoalData.m_fGoalPositionX, CHARACTER_HEIGHT, roQuestGoalData.m_fGoalPositionZ );
 			return roQuestGoalData.m_dwGoalTextID;
 		}
@@ -1514,7 +1514,7 @@ DWORD SetQuestDestinationInformation( DWORD dwQuestID, DWORD dwGoalIndex )
 			continue;
 		else if( roQuestGoalData.m_dwGoalIndex == dwGoalIndex )
 		{
-			// roQuestGoalData.m_nOwnMonster 가까운 놈 찾기
+			// roQuestGoalData.m_nOwnMonster find the nearest one
 			rDestinationArrow = D3DXVECTOR3( roQuestGoalData.m_fGoalPositionX, CHARACTER_HEIGHT, roQuestGoalData.m_fGoalPositionZ );
 			return roQuestGoalData.m_dwGoalTextID;
 		}

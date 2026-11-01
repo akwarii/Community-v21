@@ -78,8 +78,8 @@ private:
 	typedef	MEMBER_LIST::iterator					MEMBER_ITER;
 	typedef	MEMBER_LIST::const_iterator				MEMBER_CITER;
 
-	T_EVENT_ARENA_TEAM_INFO	m_tInfo;		// ÆÀ Á¤º¸
-	MEMBER_LIST				m_vecMembers;	// ÆÀ ¸É¹ö
+	T_EVENT_ARENA_TEAM_INFO	m_tInfo;		// Team info
+	MEMBER_LIST				m_vecMembers;	// Team members
 
 
 };

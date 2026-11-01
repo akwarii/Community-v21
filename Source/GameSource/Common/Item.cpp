@@ -3,7 +3,7 @@
 
 
 //////////////////////////////////////////////////////////////////////
-// CItem - 이것은 게임 월드 상에 실제로 등장하는 오브젝트 아이템이다. 
+// CItem - This is an item object that actually appears in the game world.
 //////////////////////////////////////////////////////////////////////
 CItem::CItem()
 {
@@ -25,9 +25,9 @@ CItem::CItem()
 
 void CItem::SetOwner( OBJID id )
 {
-	m_idOwn = id;	// 이 아이템의 소유가 pAttacker(어태커)꺼란걸 표시.
-	m_dwDropTime = ::timeGetTime();	// 드랍 했을당시의 시간을 기록함.
-	m_bDropMob = TRUE;		// 몹이 죽어서 떨군 돈은 표시를 해둠.
+	m_idOwn = id;	// Marks that ownership of this item belongs to pAttacker.
+	m_dwDropTime = ::timeGetTime();	// Records the time when it was dropped.
+	m_bDropMob = TRUE;		// Marks money dropped by a dead mob.
 }
 
 
@@ -53,7 +53,7 @@ BOOL CItem::Read( CFileIO* pFile )
 }
 
 #ifdef __CLIENT
-// 아이템을 생성시킬땐 이것을 불러줘야 중력에 의해 떨어진다.
+// Must be called when creating an item so that it falls due to gravity.
 void CItem::SetDelta( float fGroundY, D3DXVECTOR3 &vDelta )
 {
 	m_fGroundY = fGroundY;
@@ -68,29 +68,29 @@ void CItem::Process()
 	AddAngle( 0.5f );
 	D3DXVECTOR3 vPos = GetPos();
 
-	//--- 비행몹에게 떨어진 좌표는 이처리를 해선 안된다. 
-	if( m_fGroundY )	// 이게 0이면 중력처리를 해선 안된다.
+	//--- Do not apply this handling to coordinates dropped by flying mobs.
+	if( m_fGroundY )	// If this is 0, gravity must not be applied.
 	{
-		if( vPos.y > m_fGroundY )		// 공중에 떠있느냐?
+		if( vPos.y > m_fGroundY )		// Is it floating in the air?
 		{
-			m_vDelta.y -= 0.0075f;		// 이동벡터에 중력 벡터 더함.
+			m_vDelta.y -= 0.0075f;		// Add the gravity vector to the movement vector.
 		} 
 		else
 		{
-			vPos.y = m_fGroundY;		// 바닥에 닿은 상태면 지면좌표와 동일하게 맞춤.
-			m_vDelta.x = m_vDelta.y = m_vDelta.z = 0;	// 이동벡터는 없어짐. 튀기게 하려면 이렇게 하면 안된다.
-			SetPos( vPos );				// 최종 좌표 세팅.
+			vPos.y = m_fGroundY;		// If touching the ground, match it to the ground coordinate.
+			m_vDelta.x = m_vDelta.y = m_vDelta.z = 0;	// The movement vector is cleared. Do not do it this way if you want it to bounce.
+			SetPos( vPos );				// Set the final coordinates.
 		}
 
-		// 이동벡터가 없으면 더해줄필요 없다.
+		// If there is no movement vector, no need to add it.
 		if( m_vDelta.x == 0 && m_vDelta.y == 0 && m_vDelta.z == 0 )
 		{
-			// 현재 좌표가 변경될 필요 없다.
+			// The current coordinates do not need to change.
 		} 
 		else
 		{
-			m_vDelta.x = m_vDelta.z = 0;		// 여기에 값 넣지말것.
-			vPos += m_vDelta;			// 이동 벡터를 더함.
+			m_vDelta.x = m_vDelta.z = 0;		// Do not put a value here.
+			vPos += m_vDelta;			// Add the movement vector.
 			SetPos( vPos );
 		}
 	}
@@ -111,7 +111,7 @@ void CItem::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	PT_ITEM_SPEC pItemProp = GetProp();
 	if( pItemProp && pItemProp->nReflect > 0 )
 	{
-		// 주의!!! : m_pModel이 CModelObject라는것을 가정하고 한것이다. 아니라면 이렇게 쓰면 안된다.
+		// Caution!!! : This assumes m_pModel is a CModelObject. Do not use it this way otherwise.
 		((CModelObject*)m_pModel)->SetEffect( 0, XE_REFLECT );	
 	}
 
@@ -129,7 +129,7 @@ void CItem::Render( LPDIRECT3DDEVICE9 /*pd3dDevice*/ )
 void CItem::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dwColor )
 {
 
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();

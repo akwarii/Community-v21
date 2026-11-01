@@ -29,27 +29,27 @@ extern	CWorldMng	g_WorldMng;
 enum AICMD {
 	AICMD_NONE = 0,
 	AICMD_SCAN, 
-	AICMD_ATTACK, 		// 공격명령.
-	AICMD_ATK_HPCOND,	// hp비교
-	AICMD_ATK_LVCOND,	// lv비교
-	AICMD_RECOVERY,		// 회복
-	AICMD_RANGEATTACK,	// 원거리 공격.
-	AICMD_KEEP_RANGEATTACK,	// 거리유지 원거리 공격.
-	AICMD_SUMMON,		// 소환
-	AICMD_EVADE,		// 도망
-	AICMD_HELPER,		// 도움요청
-	AICMD_BERSERK,		// 광분상태
-	AICMD_RANDOMTARGET,	// 랜덤한상대에게 공격
-	AICMD_LOOT,			// 루팅하는 몹.
+	AICMD_ATTACK, 		// Attack command.
+	AICMD_ATK_HPCOND,	// hp comparison
+	AICMD_ATK_LVCOND,	// lv comparison
+	AICMD_RECOVERY,		// Recovery
+	AICMD_RANGEATTACK,	// Ranged attack.
+	AICMD_KEEP_RANGEATTACK,	// Distance-keeping ranged attack.
+	AICMD_SUMMON,		// Summon
+	AICMD_EVADE,		// Flee
+	AICMD_HELPER,		// Call for help
+	AICMD_BERSERK,		// Frenzy state
+	AICMD_RANDOMTARGET,	// Attack a random opponent
+	AICMD_LOOT,			// Looting mob.
 };
 
-// AI{}중 #SCAN 블럭.
+// #SCAN block within AI{}.
 BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	AICMD nCommand = AICMD_NONE;
 
 	script.GetToken();	// {
-	if( script.token[0] != '{' )	// #SCAN 후에 {가 빠졌는가.
+	if( script.token[0] != '{' )	// Is the { missing after #SCAN.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d SCAN 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
@@ -59,43 +59,43 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 	
 	while(1)
 	{
-		script.GetToken();		// 토큰 하나 읽음,.
-		if( script.token[0] == '}' )	// SCAN블럭 끝.
+		script.GetToken();		// Read one token.
+		if( script.token[0] == '}' )	// End of SCAN block.
 			break;
 
-		if( script.tokenType == IDENTIFIER )		// 토큰이 식별자.
+		if( script.tokenType == IDENTIFIER )		// Token is an identifier.
 		{
-			if( nCommand == AICMD_SCAN )		// scan명령어가 나왔었다.
+			if( nCommand == AICMD_SCAN )		// The scan command appeared.
 			{
-				if( _strcmpi( script.token, "job" ) == 0 )		// 스캔 직업 
+				if( _strcmpi( script.token, "job" ) == 0 )		// Scan job 
 					pProp->m_nScanJob = script.GetNumber();
 				else 
-				if( _strcmpi( script.token, "range" ) == 0 )		// 스캔 범위 
+				if( _strcmpi( script.token, "range" ) == 0 )		// Scan range 
 					pProp->m_nAttackFirstRange = static_cast< short >( script.GetNumber() );
 				else 
-				if( _strcmpi( script.token, "quest" ) == 0 )	// 퀘스트를 갖은 플레이어 스켄 
+				if( _strcmpi( script.token, "quest" ) == 0 )	// Scan players who have the quest 
 					pProp->m_dwScanQuestId = script.GetNumber();
 				else 
-				if( _strcmpi( script.token, "item" ) == 0 )	// 해당 아이템을 갖은 플레이어 스켄 
+				if( _strcmpi( script.token, "item" ) == 0 )	// Scan players who have the item 
 					pProp->m_dwScanItemIdx = script.GetNumber();
 				else
-				if( _strcmpi( script.token, "chao" ) == 0 )	// 해당 아이템을 갖은 플레이어 스켄 
+				if( _strcmpi( script.token, "chao" ) == 0 )	// Scan players who have the item 
 					pProp->m_nScanChao = script.GetNumber();
 				else
 				{
-					// 스켄 뒤에 나온 스트링이 아무것도 아니라면 문제가 있음 
+					// If the string after scan is nothing valid, there is a problem 
 					SYNTAX_ERROR;
 					return FALSE;
 				}
 			}
-			if( _strcmpi( script.Token, "scan" ) == 0 )	// 명령어.
+			if( _strcmpi( script.Token, "scan" ) == 0 )	// Command.
 			{
-				if( nCommand )	// 이미 뭔가 명령이 세팅되었는데 또 나왔다.
+				if( nCommand )	// A command was already set but another appeared.
 				{
 					SYNTAX_ERROR;
 					return FALSE;
 				}
-				nCommand =	AICMD_SCAN;	// scan명령
+				nCommand =	AICMD_SCAN;	// scan command
 				//pProp->m_nAttackFirstRange = 3;
 			}
 		}
@@ -104,13 +104,13 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 	return TRUE;
 }
 
-// AI{}중 #BATTLE 블럭.
+// #BATTLE block within AI{}.
 BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	AICMD nCommand = AICMD_NONE;
 
 	script.GetToken();	// {
-	if( script.token[0] != '{' )	// #BATTLE 후에 {가 빠졌는가.
+	if( script.token[0] != '{' )	// Is the { missing after #BATTLE.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d BATTLE 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
@@ -120,34 +120,34 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 	
 	while(1)
 	{
-		script.GetToken();		// 토큰 하나 읽음,.
-		if( script.token[0] == '}' )	// BATTLE블럭 끝.
+		script.GetToken();		// Read one token.
+		if( script.token[0] == '}' )	// End of BATTLE block.
 			break;
 
-		if( script.tokenType == IDENTIFIER )		// 토큰이 식별자.
+		if( script.tokenType == IDENTIFIER )		// Token is an identifier.
 		{
 			//---- Attack
-			if( _strcmpi( script.token, "Attack" ) == 0 )	// 일반 공격명령.
+			if( _strcmpi( script.token, "Attack" ) == 0 )	// Normal attack command.
 			{
-				nCommand =	AICMD_ATTACK;	//	명령 "공격" 시작.
-				pProp->m_bMeleeAttack = 1;	// 근접공격 AI도 있다는것.
+				nCommand =	AICMD_ATTACK;	//	Start of command "Attack".
+				pProp->m_bMeleeAttack = 1;	// Also means there is a melee attack AI.
 			} else
 			//--- cunning
-			if( _strcmpi( script.token, "cunning" ) == 0 )	// 공격명령시 레벨 비교
+			if( _strcmpi( script.token, "cunning" ) == 0 )	// Level comparison on attack command
 			{
-				if( nCommand == 0 )		// cunning명령앞에는 어떤명령이든 먼저 와야한다.
+				if( nCommand == 0 )		// Some command must come before the cunning command.
 				{
 					SYNTAX_ERROR;
 					return FALSE;
 				} else
-				if( nCommand == AICMD_ATTACK )		// Attack <xxx> cunning 형태로 왔다.
+				if( nCommand == AICMD_ATTACK )		// Attack <xxx> cunning was given in this form.
 				{
 					script.GetToken();
-					if( _strcmpi( script.token, "low" ) == 0 )		// 타겟이 레벨이 낮은경우 공격
+					if( _strcmpi( script.token, "low" ) == 0 )		// Attack if target level is lower
 						pProp->m_nLvCond = 1;
-					else if( _strcmpi( script.token, "Sam" ) == 0 )	// 타겟이 레벨이 같은경우.
+					else if( _strcmpi( script.token, "Sam" ) == 0 )	// If target level is the same.
 						pProp->m_nLvCond = 2;
-					else if( _strcmpi( script.token, "Hi" ) == 0 )	// 타겟이 레벨이 높은경우.
+					else if( _strcmpi( script.token, "Hi" ) == 0 )	// If target level is higher.
 						pProp->m_nLvCond = 3;
 					else
 					{
@@ -157,190 +157,190 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				}
 			} else
 			//--- Recovery
-			if( _strcmpi( script.token, "Recovery" ) == 0 )	// 회복 명령.
+			if( _strcmpi( script.token, "Recovery" ) == 0 )	// Recovery command.
 			{
-				nCommand = AICMD_RECOVERY;		// 명령 "회복" 시작.
-				pProp->m_bRecvCond = 1;			//일단은 디폴트로 1(전투중 치료)
+				nCommand = AICMD_RECOVERY;		// Start of command "Recovery".
+				pProp->m_bRecvCond = 1;			//For now default to 1 (heal in combat)
 				pProp->m_nRecvCondMe = 0;
 				pProp->m_nRecvCondHow = 100;
 				pProp->m_nRecvCondMP = 0;
 			} else
-			//--- 대상지정. u=다른이 m=나만, a=다른이/나
+			//--- Target designation. u=others m=self only, a=others/self
 			if( _strcmpi( script.token, "u" ) == 0 || 
 				_strcmpi( script.token, "m" ) == 0 || 
-				_strcmpi( script.token, "a" ) == 0 )	// 대상설정
+				_strcmpi( script.token, "a" ) == 0 )	// Set target
 			{
-				if( nCommand == 0 )		// u,m,a명령앞에는 어떤명령이든 먼저 와야한다.
+				if( nCommand == 0 )		// Some command must come before the u,m,a commands.
 				{
 					SYNTAX_ERROR;
 					return FALSE;
 				} else
-				if( nCommand == AICMD_RECOVERY )		// recovery xx xx xx (u,m,a) 형태로 왔다.
+				if( nCommand == AICMD_RECOVERY )		// recovery xx xx xx (u,m,a) was given in this form.
 				{
 //					script.GetToken();
-					if( _strcmpi( script.token, "u" ) == 0 )		// 대상은 다른이.
+					if( _strcmpi( script.token, "u" ) == 0 )		// Target is others.
 						pProp->m_bRecvCondWho = 1;
-					else if( _strcmpi( script.token, "m" ) == 0 )	// 대상은 나
+					else if( _strcmpi( script.token, "m" ) == 0 )	// Target is self
 						pProp->m_bRecvCondWho = 2;
-					else if( _strcmpi( script.token, "a" ) == 0 )	// 대상은 다른이,나
+					else if( _strcmpi( script.token, "a" ) == 0 )	// Target is others and self
 						pProp->m_bRecvCondWho = 3;
 
-					pProp->m_bRecvCond = 2;			// 일단 옵션이 붙었으므로 전투/비전투 모두 힐링.
+					pProp->m_bRecvCond = 2;			// An option is attached, so heal in both combat and non-combat.
 				}
 			} else
-			if( _strcmpi( script.token, "RangeAttack" ) == 0 )	// 원거리 공격
+			if( _strcmpi( script.token, "RangeAttack" ) == 0 )	// Ranged attack
 			{
 				nCommand = AICMD_RANGEATTACK;
 			} else
-			if( _strcmpi( script.token, "KeepRangeAttack" ) == 0 )	// 거리유지 원거리 공격
+			if( _strcmpi( script.token, "KeepRangeAttack" ) == 0 )	// Distance-keeping ranged attack
 			{
 				nCommand = AICMD_KEEP_RANGEATTACK;
 			} else
-			if( _strcmpi( script.token, "Summon" ) == 0 )		// 소환 명령
+			if( _strcmpi( script.token, "Summon" ) == 0 )		// Summon command
 			{
 				nCommand = AICMD_SUMMON;
 			} else
-			if( _strcmpi( script.token, "Evade" ) == 0 )			// 도망
+			if( _strcmpi( script.token, "Evade" ) == 0 )			// Flee
 			{
 				nCommand = AICMD_EVADE;
 			} else
-			if( _strcmpi( script.token, "Helper" ) == 0 )		// 도움요청.
+			if( _strcmpi( script.token, "Helper" ) == 0 )		// Call for help.
 			{
 				nCommand = AICMD_HELPER;
-				pProp->m_tmUnitHelp		= std::numeric_limits< DWORD >::max();			// 몇초마다 한번씩 헬퍼를 부를꺼냐. 0이면 최초한번만.
-				pProp->m_nHelpRangeMul	= 2;			// 디폴트는 시야반경 2배내.
+				pProp->m_tmUnitHelp		= std::numeric_limits< DWORD >::max();			// How often (in seconds) to call helpers. If 0, only once at first.
+				pProp->m_nHelpRangeMul	= 2;			// Default is within 2x sight radius.
 				pProp->m_bHelpWho		= 1;
-				//pProp->m_nCallHelperMax	= 1;			// default로 시야에 있는 아무 몬스터를 불러 들인다.
+				//pProp->m_nCallHelperMax	= 1;			// By default, call any monster in sight.
 			} else
-			// helper에서 쓰이는..
+			// Used in helper..
 			if( _strcmpi( script.token, "all" ) == 0 ||
 				_strcmpi( script.token, "sam" ) == 0 )
 			{
-				if( nCommand == 0 ) // all/sam 명령앞에는 어떤명령이든 먼저 와야 한다.
+				if( nCommand == 0 ) // all/sam Some command must come before the command.
 				{
 					SYNTAX_ERROR;
 					return FALSE;
 				} else
 				if( nCommand == AICMD_HELPER )
 				{
-					if( _strcmpi( script.token, "all" ) == 0 )			// 아무나.
+					if( _strcmpi( script.token, "all" ) == 0 )			// Anyone.
 						pProp->m_bHelpWho = 1;	
-					else if( _strcmpi( script.token, "sam" ) == 0 )		// 같은 종만
+					else if( _strcmpi( script.token, "sam" ) == 0 )		// Same species only
 						pProp->m_bHelpWho = 2;
 				}
 			} else
-			if( _strcmpi( script.token, "Berserk" ) == 0 )		// 광포화.
+			if( _strcmpi( script.token, "Berserk" ) == 0 )		// Frenzy.
 			{
 				nCommand = AICMD_BERSERK;
 			} else
 			if( _strcmpi( script.token, "Randomtarget" ) == 0 )	
 			{
 			} else
-//			if( _strcmpi( script.token, "Loot" ) == 0 )		// 루팅. 아이템 줏어먹기.
+//			if( _strcmpi( script.token, "Loot" ) == 0 )		// Looting. Picking up items.
 //			{
 //				nCommand = AICMD_LOOT;
 //				pProp->m_nLoot = 1;
 //			} else
 			{
-				SYNTAX_ERROR;	// 이상한 명령이 들어왔음.
+				SYNTAX_ERROR;	// A strange command came in.
 				return FALSE;
 			}
 		} else
-		/////////// 토큰이 숫자.
+		/////////// Token is a number.
 		if( script.tokenType == NUMBER )
 		{
-			if( nCommand == 0 )		// 아무 명령없이 숫자가 나왔다.
+			if( nCommand == 0 )		// A number appeared without any command.
 			{
 				SYNTAX_ERROR;
 				return FALSE;
 			} else
-			if( nCommand == AICMD_ATTACK )		// 공격명령이 나왔었다.
+			if( nCommand == AICMD_ATTACK )		// The attack command appeared.
 			{
-				int nNum = atoi( script.token );		// 파라메터값을 숫자로 변환.
-				// nNum는 상대체력 %;
-				pProp->m_nHPCond = nNum;				// 선공몹일때 타겟HP가 nNum%미만이면 공격한다.
+				int nNum = atoi( script.token );		// Convert parameter value to a number.
+				// nNum is opponent HP %;
+				pProp->m_nHPCond = nNum;				// For an aggressive mob, attack if target HP is below nNum%.
 			} else
-			if( nCommand == AICMD_RECOVERY )	// 회복명령
+			if( nCommand == AICMD_RECOVERY )	// Recovery command
 			{
 				int nNum = atoi( script.token );
-				if( pProp->m_nRecvCondMe == 0 )		// 첫번째 파라메터(내HP가 몇%이하인가?)
+				if( pProp->m_nRecvCondMe == 0 )		// First parameter (my HP at what % or below?)
 				{
 					pProp->m_nRecvCondMe = nNum;
 				} else
-				if( pProp->m_nRecvCondHow == 100 )	// 두번째 파라메터(몇%를 힐링할껀가)
+				if( pProp->m_nRecvCondHow == 100 )	// Second parameter (what % to heal)
 				{
 					pProp->m_nRecvCondHow = nNum;
 				} else
-				if( pProp->m_nRecvCondMP == 0 )		// 몇%의 마나를 소모할껀가.
+				if( pProp->m_nRecvCondMP == 0 )		// What % of mana to consume.
 				{
 					pProp->m_nRecvCondMP = nNum;
 				}
 			} else
-			if( nCommand == AICMD_RANGEATTACK || nCommand == AICMD_KEEP_RANGEATTACK )	// 원거리 공격명령
+			if( nCommand == AICMD_RANGEATTACK || nCommand == AICMD_KEEP_RANGEATTACK )	// Ranged attack command
 			{
 				int nJob = MAX_JOB;
 				int nRange	= atoi( script.token );			
 
 				if( nCommand == AICMD_KEEP_RANGEATTACK )
 				{
-					nRange |= 0x80;		// KEEP_RANGE는 상위 1비트 온.
-					if( nJob >= MAX_JOB )		// 모든 직업.
+					nRange |= 0x80;		// KEEP_RANGE turns on the top 1 bit.
+					if( nJob >= MAX_JOB )		// All jobs.
 					{
-						memset( pProp->m_bRangeAttack, nRange, sizeof(pProp->m_bRangeAttack) );		// 모든직업에 같은값으로 설정.
+						memset( pProp->m_bRangeAttack, nRange, sizeof(pProp->m_bRangeAttack) );		// Set the same value for all jobs.
 					} else
 					{
 						if( nJob >0 || nJob < MAX_JOB )
-							pProp->m_bRangeAttack[ nJob ] = (BYTE)nRange;		// 해당직업의 원거리 공격길이를 저장.
+							pProp->m_bRangeAttack[ nJob ] = (BYTE)nRange;		// Store the ranged attack length of that job.
 						else
 							SYNTAX_ERROR;
 					}
 				} else
 				{
-					if( nJob >= MAX_JOB )		// 모든 직업.
+					if( nJob >= MAX_JOB )		// All jobs.
 					{
-						memset( pProp->m_bRangeAttack, nRange, sizeof(pProp->m_bRangeAttack) );		// 모든직업에 같은값으로 설정.
+						memset( pProp->m_bRangeAttack, nRange, sizeof(pProp->m_bRangeAttack) );		// Set the same value for all jobs.
 					} else
 					{
 						if( nJob >0 || nJob < MAX_JOB )
-							pProp->m_bRangeAttack[ nJob ] = (BYTE)nRange;		// 해당직업의 원거리 공격길이를 저장.
+							pProp->m_bRangeAttack[ nJob ] = (BYTE)nRange;		// Store the ranged attack length of that job.
 						else
 							SYNTAX_ERROR;
 					}
 				}
 			} else
-			if( nCommand == AICMD_SUMMON )		// 소환명령이 나왔었다.
+			if( nCommand == AICMD_SUMMON )		// The summon command appeared.
 			{
-				pProp->m_nSummProb = atoi( script.token );	// 소환 할때 성공확률
-				pProp->m_nSummNum  = script.GetNumber();		// 한번에 몇마리나 소환하냐.
+				pProp->m_nSummProb = atoi( script.token );	// Success chance when summoning
+				pProp->m_nSummNum  = script.GetNumber();		// How many to summon at once.
 				if( pProp->m_nSummNum > MAX_SUMMON )
 				{
 					CUSTOM_ERROR( "소환할수 있는 개수가 너무 많다" );
-					pProp->m_nSummNum = MAX_SUMMON;		//sun: 12, 몬스터 소환 규칙 변경
+					pProp->m_nSummNum = MAX_SUMMON;		//sun: 12, monster summon rule change
 				}
 
-				script.GetToken();					// 몬스터 아이디
+				script.GetToken();					// Monster ID
 				if( script.tokenType != NUMBER )
 					UNIDENTIFY_ERROR;
 				pProp->m_nSummID = atoi( script.token );
 				if( GetMoverProp( pProp->m_nSummID ) == NULL )
 					CUSTOM_ERROR( "지정된 몬스터 아이디가 프로퍼티에 없음" );
 			} else
-			if( nCommand == AICMD_EVADE )	// 도망 명령이 나왔었다.
+			if( nCommand == AICMD_EVADE )	// The flee command appeared.
 			{
-				pProp->m_nRunawayHP = static_cast< short >( atoi( script.token ) );		// 몇%남으면 도망가냐?
+				pProp->m_nRunawayHP = static_cast< short >( atoi( script.token ) );		// Flee at what % remaining?
 			} else
-			if( nCommand == AICMD_HELPER )	// 헬퍼 명령이 나왔었다.
+			if( nCommand == AICMD_HELPER )	// The helper command appeared.
 			{
 				int nNum = atoi( script.token );
-				if( pProp->m_tmUnitHelp == std::numeric_limits< DWORD >::max() )		// 파라메터가 아직 지정되지 않았다면..
-					pProp->m_tmUnitHelp = (DWORD)nNum;		// 몇초마다 헬퍼를 부르는 시도를 할꺼냐.
-				else if( pProp->m_nHelpRangeMul == 2 )		// 파라메터가 아직 지정되지 않았다면..
-					pProp->m_nHelpRangeMul = nNum;			// 시야배수
+				if( pProp->m_tmUnitHelp == std::numeric_limits< DWORD >::max() )		// If the parameter has not been specified yet..
+					pProp->m_tmUnitHelp = (DWORD)nNum;		// How often (in seconds) to try calling helpers.
+				else if( pProp->m_nHelpRangeMul == 2 )		// If the parameter has not been specified yet..
+					pProp->m_nHelpRangeMul = nNum;			// Sight multiplier
 			} else
-			if( nCommand == AICMD_BERSERK )	// 버서커 명령이 나왔었다.
+			if( nCommand == AICMD_BERSERK )	// The berserker command appeared.
 			{
-				pProp->m_nBerserkHP = atoi( script.token );		// 버서커가 되기위한 %. 0이면 버서커없음.
-				pProp->m_fBerserkDmgMul = script.GetFloat();	// 버서커거되었을때 데미지 배수.
+				pProp->m_nBerserkHP = atoi( script.token );		// % needed to become berserk. 0 means no berserk.
+				pProp->m_fBerserkDmgMul = script.GetFloat();	// Damage multiplier when berserk.
 				if( pProp->m_fBerserkDmgMul <= 0 || pProp->m_fBerserkDmgMul >= 20.0f )
 				{
 					CString str;
@@ -355,13 +355,13 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 	return TRUE;
 }
 
-// AI{}중 #MOVE 블럭.
+// #MOVE block within AI{}.
 BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	AICMD nCommand = AICMD_NONE;
 	
 	script.GetToken();	// {
-	if( script.token[0] != '{' )	// #MOVE 후에 {가 빠졌는가.
+	if( script.token[0] != '{' )	// Is the { missing after #MOVE.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d MOVE 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
@@ -371,32 +371,32 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 	
 	while(1)
 	{
-		script.GetToken();		// 토큰 하나 읽음,.
-		if( script.token[0] == '}' )	// MOVE블럭 끝.
+		script.GetToken();		// Read one token.
+		if( script.token[0] == '}' )	// End of MOVE block.
 			break;
 
-		if( script.tokenType == IDENTIFIER )		// 토큰이 식별자.
+		if( script.tokenType == IDENTIFIER )		// Token is an identifier.
 		{
-			if( _strcmpi( script.token, "Loot" ) == 0 )		// 루팅. 아이템 줏어먹기.
+			if( _strcmpi( script.token, "Loot" ) == 0 )		// Looting. Picking up items.
 			{
 				nCommand = AICMD_LOOT;
-//				pProp->m_nLoot = 1;		// 康: 임시로 막음
+//				pProp->m_nLoot = 1;		// Kang: temporarily disabled
 				pProp->m_nLoot	= 0;
 			} else
-			if( _strcmpi( script.token, "d" ) == 0 )		// Loot명령 옵션
+			if( _strcmpi( script.token, "d" ) == 0 )		// Loot command option
 			{
-//				pProp->m_nLoot = 2;		// 2는 d옵션.
-				pProp->m_nLoot	= 0;	// 康: 임시로 막음
+//				pProp->m_nLoot = 2;		// 2 is the d option.
+				pProp->m_nLoot	= 0;	// Kang: temporarily disabled
 			} else
 			{
-				SYNTAX_ERROR;	// 이상한 명령이 들어왔음.
+				SYNTAX_ERROR;	// A strange command came in.
 				return FALSE;
 			}
 		} else
-		/////////// 토큰이 숫자.
+		/////////// Token is a number.
 		if( script.tokenType == NUMBER )
 		{
-			if( nCommand == 0 )		// 아무 명령없이 숫자가 나왔다.
+			if( nCommand == 0 )		// A number appeared without any command.
 			{
 				SYNTAX_ERROR;
 				return FALSE;
@@ -414,7 +414,7 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 }
 
 
-// propMoverEx.inc중 AI {} 블럭 처리부.
+// AI {} block handling in propMoverEx.inc.
 BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	script.GetToken();		// {
@@ -429,11 +429,11 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 	{
 		script.GetToken();
 
-		if( script.token[0] == '}' )		// 블럭 끝날때까지 읽음.
+		if( script.token[0] == '}' )		// Read until the block ends.
 			break;
 
-		// 섹터 블럭 시작.
-		if( script.token[0] == '#' )		// #???? 블럭 나와야 함.  #SCAN으로 한꺼번에 읽힌다.
+		// Start of sector block.
+		if( script.token[0] == '#' )		// A #???? block must appear.  They are read all at once with #SCAN.
 		{
 //			script.GetToken();	// SCAN/BATTLE/MOVING
 			if( _strcmpi( script.Token, "#SCAN" ) == 0 )	// 
@@ -457,7 +457,7 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 			}
 		} else
 		{
-			// 섹터블럭이 없음.
+			// No sector block.
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d 섹터블럭(<)이 없음." ), szFileName, script.GetLineNum(), nVal );
 			return FALSE;
 		}

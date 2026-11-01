@@ -5,7 +5,7 @@
 using namespace WndButton;
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CWndButton::CWndButton()
 :	m_pWndExecute( NULL )
@@ -38,7 +38,7 @@ CWndButton::CWndButton()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CWndButton::~CWndButton()
 {
@@ -46,7 +46,7 @@ CWndButton::~CWndButton()
 
 
 //---------------------------------------------------------------------------------------------
-// Create ( 생성하기 )
+// Create
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, C
 
 
 //---------------------------------------------------------------------------------------------
-// Paint Frame ( 그리는 프레임 )
+// Paint Frame ( frame to draw )
 // param	: ...
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -184,7 +184,7 @@ void CWndButton::PaintFrame( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// On Mouse Left Button Down ( 마우스 왼쪽 버튼 눌렀을 때 ) 
+// On Mouse Left Button Down ( when the left mouse button is pressed ) 
 // param	: nFlags, point 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ void CWndButton::OnLButtonDown(UINT nFlags, CPoint point)
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Text ( 텍스트 그리기 ) 
+// Draw Text ( drawing text ) 
 // param	: p2DRender, point 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -234,7 +234,7 @@ void CWndButton::DrawText( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Menu Text ( 메뉴 텍스트 그리기 ) 
+// Draw Menu Text ( drawing menu text ) 
 // param	: p2DRender, point 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -258,7 +258,7 @@ void CWndButton::DrawMenuText( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Icon ( 아이콘 그리기 ) 
+// Draw Icon ( drawing an icon ) 
 // param	: p2DRender, point 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -276,7 +276,7 @@ void CWndButton::DrawIcon( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Check Icon ( 체크 아이콘 그리기 ) 
+// Draw Check Icon ( drawing a check icon ) 
 // param	: p2DRender 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -294,7 +294,7 @@ void CWndButton::DrawCheckIcon( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw High Light ( 하이라이트 그리기 ) 
+// Draw High Light ( drawing a highlight ) 
 // param	: p2DRender 
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -314,7 +314,7 @@ void CWndButton::DrawHighLight( C2DRender* p2DRender, CRect rtRect )
 
 
 //---------------------------------------------------------------------------------------------
-// On Mouse Move ( 마우스 이동 할 때 ) 
+// On Mouse Move ( when the mouse moves ) 
 // param	: nFlags, point 
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -405,7 +405,7 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 		if( m_pWndMenu && m_bTopDown )
 		{
 			CWndMenu* pWndMenu = (CWndMenu*)m_pParentWnd;
-			// 공간 넓히기 
+			// Widen space 
 			for( int i = 0; i < pWndMenu->m_awndMenuItem.GetSize(); i++ )
 			{
 				if( pWndMenu->GetMenuItem( i ) == this )
@@ -444,19 +444,19 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 		if( (m_dwStyle & WBS_RADIO) && m_pParentWnd)
 		{
 			CPtrArray* pWndArray = m_pParentWnd->GetWndArray();
-			// 내 버튼의 인덱스를 페어런트로부터 찾는다.
+			// Find my button's index from the parent.
 			for( int i = 0; i < pWndArray->GetSize(); i++)
 			{
 				CWndButton* pWndBase = (CWndButton*)pWndArray->GetAt(i);
 				if( pWndBase == this )
 				{
-					// 앞쪽으로 그룹 선언을 찾는다.
+					// Look for the group declaration going forward.
 					for( int i2 = i; i2 >= 0; i2-- )
 					{
 						pWndBase = (CWndButton*)pWndArray->GetAt(i2);
 						if(pWndBase->IsGroup() && pWndBase->IsWndStyle(WBS_RADIO))
 						{
-							// 라디오 버튼이 아니거나 새로운 그룹이 나타날 때까지 검색 
+							// Search until a non-radio button or a new group appears 
 							for(int i3 = i2; i3 < pWndArray->GetSize(); i3++)
 							{
 								pWndBase = (CWndButton*)pWndArray->GetAt(i3);

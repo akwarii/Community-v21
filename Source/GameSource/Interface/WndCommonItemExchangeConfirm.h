@@ -4,7 +4,7 @@
 #include "../CommonDefine/Packet/FLPacketItemExchange.h"
 
 //---------------------------------------------------------------------------------------------
-// 범용 아이템 교환 윈도우 아이템 교환 개수 입력 창
+// General-purpose item exchange window: item exchange quantity input window
 //---------------------------------------------------------------------------------------------
 class CWndCommonItemExchangeConfirm	:	public CWndNeuz
 {

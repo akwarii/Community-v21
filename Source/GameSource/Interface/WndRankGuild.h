@@ -7,8 +7,8 @@ public:
 	CWndRankTabBest(); 
 	~CWndRankTabBest(); 
 
-	int		m_nCurrentList;			// 출력될 멤버리스트의 시작 인덱스.
-	int		m_nMxOld, m_nMyOld;			// 과거 좌표.
+	int		m_nCurrentList;			// Start index of the member list to be output.
+	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
 
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void OnMouseMove(UINT nFlags, CPoint point );
@@ -30,8 +30,8 @@ public:
 	CWndRankTabUnited(); 
 	~CWndRankTabUnited(); 
 	
-	int		m_nCurrentList;			// 출력될 멤버리스트의 시작 인덱스.
-	int		m_nMxOld, m_nMyOld;			// 과거 좌표.
+	int		m_nCurrentList;			// Start index of the member list to be output.
+	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
 
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void OnMouseMove(UINT nFlags, CPoint point );
@@ -53,8 +53,8 @@ public:
 	CWndRankTabPenya(); 
 	~CWndRankTabPenya(); 
 	
-	int		m_nCurrentList;			// 출력될 멤버리스트의 시작 인덱스.
-	int		m_nMxOld, m_nMyOld;			// 과거 좌표.
+	int		m_nCurrentList;			// Start index of the member list to be output.
+	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
 
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void OnMouseMove(UINT nFlags, CPoint point );

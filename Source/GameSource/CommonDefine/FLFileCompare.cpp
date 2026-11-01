@@ -72,7 +72,7 @@ bool	FLFileCompare::CompareFile( T_FILE_INFO& tFileInfo )
 		{
 			__int64 nLocalFileTime = MAKEINT64( attribute.ftLastWriteTime.dwLowDateTime, attribute.ftLastWriteTime.dwHighDateTime );
 			__int64 nFileTimeGap = tFileInfo.n64FileTime - nLocalFileTime;
-			if( _abs64( nFileTimeGap ) <= 10000000 * 60 * 3 )	// 10000000 * 60 == 60ÃÊ
+			if( _abs64( nFileTimeGap ) <= 10000000 * 60 * 3 )	// 10000000 * 60 == 60 seconds
 			{
 				tFileInfo.byCompare = FILECOMPARE_SAME;
 				++m_nCompareCount;

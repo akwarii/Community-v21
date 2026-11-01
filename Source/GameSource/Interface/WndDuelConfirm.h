@@ -4,10 +4,10 @@
 class CWndDuelConfirm : public CWndNeuz 
 { 
 public: 
-	char	m_szSrc[ MAX_NAME ];	// 듀얼 신청자이름
+	char	m_szSrc[ MAX_NAME ];	// Duel requester name
 	OBJID	m_idSrc;
 	
-	BOOL	m_bDuelParty;			// 파티 듀얼시 TRUE
+	BOOL	m_bDuelParty;			// TRUE for a party duel
 
 	CWndDuelConfirm(); 
 	~CWndDuelConfirm(); 
@@ -22,14 +22,14 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 }; 
 
-//sun: 8,  // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
+//sun: 8,  // 8th: allow PVP regardless of the duel zone   Neuz, World
 class CWndDuelResult : public CWndNeuz 
 { 
 public: 
-	char	m_szSrc[ MAX_NAME ];	// 듀얼 신청자이름
+	char	m_szSrc[ MAX_NAME ];	// Duel requester name
 	OBJID	m_idSrc;
 	
-	BOOL	m_bDuelWin;			//  듀얼시 이겼을때TRUE
+	BOOL	m_bDuelWin;			//  TRUE when the duel was won
 
 	CWndDuelResult(); 
 	~CWndDuelResult(); 

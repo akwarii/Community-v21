@@ -130,12 +130,12 @@ void CGuildHouseDBCtrl::CreateGuildHouse( CAr & ar, DPID dpId )
 		CGuildHouseBase* pGuildHouse = GuildHouseMng->MakeGuildHouse( dwGuildId, WI_GUILDHOUSE_SMALL );
 		if( pGuildHouse )
 		{
-			pGuildHouse->SetUpkeeptime( time_null() + ( UPKEEP_DAY_TIME * 7 ) );	// 기본 유지기간을 제공한다.
-			if( pQuery->Execute( "usp_GuildHouse_Insert '%02d', '%06d', %d, %d", g_appInfo.dwSys, dwGuildId, WI_GUILDHOUSE_SMALL, pGuildHouse->GetUpkeepTime() ) // DB에 추가 성공
+			pGuildHouse->SetUpkeeptime( time_null() + ( UPKEEP_DAY_TIME * 7 ) );	// Provide the default duration.
+			if( pQuery->Execute( "usp_GuildHouse_Insert '%02d', '%06d', %d, %d", g_appInfo.dwSys, dwGuildId, WI_GUILDHOUSE_SMALL, pGuildHouse->GetUpkeepTime() ) // Added to DB successfully
 				&& GuildHouseMng->AddGuildHouse( dwGuildId, pGuildHouse ) )
 			{
 				arCreate << TRUE;
-				dpId = DPID_ALLPLAYERS;	// 모든 월드 서버로 전송한다.
+				dpId = DPID_ALLPLAYERS;	// Send to all world servers.
 				GH_Fntr_Info gfi( ITEM_INDEX( 20124, II_GHOU_FUR_NPC_TELEPORTER ), TRUE, pGuildHouse->GetTeleporterPos(), 0.0f, ( UPKEEP_DAY_TIME * 7 ) );
 				if( ExcuteQuery( dwGuildId, pGuildHouse, GUILDHOUSE_PCKTTYPE_LISTUP, gfi, NULL_ID ) )
 					pGuildHouse->OnGuildHousePacket( GUILDHOUSE_PCKTTYPE_LISTUP, gfi, NULL_ID );

@@ -53,19 +53,19 @@ extern	std::string	g_strWebCertURL_GPotato;
 extern	std::string	g_strWebCertURL_NotGPotato;
 
 //////////////////////////////////////////////////////////////////////////
-// 인도네시아 인증 서버 정보
+// Indonesia authentication server info
 extern	char	IDN_AUTH_SERVER_IP[64];
 extern	WORD	IDN_AUTH_SERVER_PORT;
 extern	BYTE	IDN_AUTH_CHANNEL_NUMBER;
 
 //////////////////////////////////////////////////////////////////////////
-//	미국 인증 웹페이지 정보
+//	US authentication web page info
 extern	char	USA_AUTH_WEB_URL[64];
 extern	char	USA_AUTH_WEB_PAGE[64];
 extern	int		USA_AUTH_PORT;
 
 //////////////////////////////////////////////////////////////////////////
-//	필리핀 인증 웹페이지 정보
+//	Philippines authentication web page info
 char	PHILIPPINES_AUTH_WEB_URL[64];
 char	PHILIPPINES_AUTH_WEB_PAGE[64];
 int		PHILIPPINES_AUTH_PORT;

@@ -19,31 +19,31 @@ extern CSfxGenMoveMark* g_pMoveMark;
 
 class CSfxModel;
 
-/// 효과(파티클, 발사체)를 처리하는 base class
+/// Base class that handles effects (particles, projectiles)
 class CSfx  : public CCtrl
 {
 protected:
-	CSfxModel m_SfxObj2; // 연속 효과 : 사용하던지 말던지  
-	CSfxModel m_SfxObj3; // 연속 효과 : 사용하던지 말던지 
+	CSfxModel m_SfxObj2; // Continuous effect : use it or not
+	CSfxModel m_SfxObj3; // Continuous effect : use it or not
 
 #if defined( __CLIENT ) 
-	DWORD	m_dwSkill;		// 스킬발사체면 스킬 아이디를..
+	DWORD	m_dwSkill;		// If it is a skill projectile, the skill ID..
 #endif	// 
 	
 public:
 	int m_nSec;
 	int m_nFrame;
 
-	CSfxModel* m_pSfxObj; // 이펙트 모델 포인터
-	OBJID       m_idSrc;    // 쏜놈 ID
-	OBJID       m_idDest;   // 맞을놈 ID
-	D3DXVECTOR3 m_vPosDest; // 맞을 위치
-//	D3DXVECTOR3 m_vPosCur;  // 현재 위치 - 이게 왜 필요한걸까.
+	CSfxModel* m_pSfxObj; // Effect model pointer
+	OBJID       m_idSrc;    // ID of the shooter
+	OBJID       m_idDest;   // ID of the one to be hit
+	D3DXVECTOR3 m_vPosDest; // Position to be hit
+//	D3DXVECTOR3 m_vPosCur;  // Current position - why is this even needed.
 #if defined( __CLIENT ) 
 	CLight  m_light;
 	int		m_idSfxHit;
-	int		m_nMagicPower;	// 충전 단계
-//	DWORD	m_dwSkillLevel;	// 스킬레벨.
+	int		m_nMagicPower;	// Charge stage
+//	DWORD	m_dwSkillLevel;	// Skill level.
 #endif	// 
 
 	CSfx();
@@ -61,37 +61,37 @@ public:
 	}
 #endif
 	
-	void Process(); // 각 프레임마다 위치이동, 애니메이션 등 처리
-	void DamageToTarget( int nDmgCnt = 0, float fDmgAngle = 0, float fDmgPower = 0, int nMaxDmgCnt = 1 ); // 목표물에 맞았을때 데미지를 준다
+	void Process(); // Handle position movement, animation, etc. every frame
+	void DamageToTarget( int nDmgCnt = 0, float fDmgAngle = 0, float fDmgPower = 0, int nMaxDmgCnt = 1 ); // Deal damage when the target is hit
 	BOOL SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwIndex, BOOL bInitProp = FALSE );
 
 	virtual	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, const D3DXVECTOR3& vPosSrc, OBJID idSrc, 
-		const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec = 0 ); // 사용할 SFX 지정
+		const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec = 0 ); // Specify the SFX to use
 
 	virtual void ShootSfx( float fAngXZ, float fAngY, float fSpeed ) {}
 	virtual void SetPartLink( int nPart ) {}
 #ifndef __WORLDSERVER
-	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice ); // 렌더
+	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice ); // Render
 #endif	// __WORLDSERVER
 
 };
 
-// 쏘고 날아가서 맞고 터지는 일반적인 이펙트
+// General effect that is shot, flies, hits and explodes
 class CSfxShoot : public CSfx
 {
 public:
-	BOOL	m_bHit; // 명중했는지의 여부
+	BOOL	m_bHit; // Whether it hit
 	BOOL	m_bDir;
-	DWORD	m_dwSndHit;		// 맞았을때 소리.
-	DWORD	m_dwSfxHit;		// 폭발 이펙트
-	FLOAT	m_fHitScale;	// 폭발씬 스케일링.
+	DWORD	m_dwSndHit;		// Sound when hit.
+	DWORD	m_dwSfxHit;		// Explosion effect
+	FLOAT	m_fHitScale;	// Explosion scene scaling.
 	
 	CSfxShoot();
 	virtual ~CSfxShoot();
 	
-	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// 맞았을때 이펙트 등록
-	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// 맞았을때 이펙트 등록
-	void	SetDir( BOOL bDir );		// 방향성있는 sfx 인가.
+	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
+	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
+	void	SetDir( BOOL bDir );		// Is it a directional sfx.
 	void	SetSndHit( DWORD dwSndHit ) { m_dwSndHit = dwSndHit; }
 	
 	virtual void Process();
@@ -101,7 +101,7 @@ public:
 };
 
 
-// CSfx랑 똑같고 idSrc의 회전방향까지 똑같은거.
+// Same as CSfx, but also matches the rotation direction of idSrc.
 class CSfxRotate : public CSfx
 {
 public:
@@ -118,7 +118,7 @@ class CSfxDuelParty : public CSfx
 {
 public:
 	int	m_nType;
-	CSfxDuelParty() { m_nType = 0; };	// 0:듀얼  1:전쟁.
+	CSfxDuelParty() { m_nType = 0; };	// 0:Duel  1:War.
 	~CSfxDuelParty() {};
 
 	void Process();
@@ -150,7 +150,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
-// 클락워크 보스 레이저 충전.
+// Clockworks boss laser charge.
 class CSfxClockWorksCharge : public CSfx
 {
 public:
@@ -161,7 +161,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
-// 클락워크 보스 왼팔에서 발사할때 나오는 이펙트.
+// Effect that appears when firing from the Clockworks boss's left arm.
 class CSfxClockWorksCannon : public CSfx
 {
 public:
@@ -172,7 +172,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
-// 머쉬무트 보스 레이저 충전.
+// Mushmoot boss laser charge.
 class CSfxMushmootCharge : public CSfx
 {
 public:
@@ -195,7 +195,7 @@ public:
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #ifndef __WORLDSERVER
-// 일반 이펙트 : 통상 데미지
+// General effect : normal damage
 class CSfxGenNormalDmg01 : public CSfx
 {
 public:
@@ -211,7 +211,7 @@ public:
 #endif	// __CLIENT
 };
 
-// 극단스킬 이펙트 : 스트레칭01
+// Troupe skill effect : Stretching01
 class CSfxTroStretching01 : public CSfx
 {
 public:
@@ -222,7 +222,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
 };
-// 극단스킬 이펙트 : 스트레칭02
+// Troupe skill effect : Stretching02
 class CSfxTroStretching02 : public CSfx
 {
 public:
@@ -233,7 +233,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
 };
-// 극단스킬 이펙트 : 집중공격
+// Troupe skill effect : Focus attack
 class CSfxTroBlitz : public CSfx
 {
 public:
@@ -245,7 +245,7 @@ public:
 #endif	// __WORLDSERVER
 };
 
-// 일반 이펙트 : 아직 안씀
+// General effect : not used yet
 class CSfxGenSuperDmg01 : public CSfx
 {
 public:
@@ -256,7 +256,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 아직 안씀
+// General effect : not used yet
 class CSfxGenSkillDmg01 : public CSfx
 {
 public:
@@ -267,7 +267,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 아직 안씀
+// General effect : not used yet
 class CSfxGenMonsterDmg01 : public CSfx
 {
 public:
@@ -278,7 +278,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 부활
+// General effect : Resurrection
 class CSfxGenRestoration01 : public CSfx
 {
 public:
@@ -289,7 +289,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 치료
+// General effect : Healing
 class CSfxGenCure: public CSfx
 {
 public:
@@ -300,7 +300,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 강화
+// General effect : Buff
 class CSfxGenIncrease01 : public CSfx
 {
 public:
@@ -311,7 +311,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 레벨업
+// General effect : Level up
 class CSfxGenLevelUp : public CSfx
 {
 public:
@@ -322,7 +322,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 로그인
+// General effect : Login
 class CSfxGenLogin : public CSfx
 {
 public:
@@ -333,7 +333,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 워프
+// General effect : Warp
 class CSfxGenWarp : public CSfx
 {
 public:
@@ -344,7 +344,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 사망
+// General effect : Death
 class CSfxGenPcDie : public CSfx
 {
 public:
@@ -355,7 +355,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 몹 리스폰
+// General effect : Mob respawn
 class CSfxGenMonsterSpawn : public CSfx
 {
 public:
@@ -366,7 +366,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 이동위치
+// General effect : Move position
 class CSfxGenMoveMark: public CSfx
 {
 public:
@@ -382,7 +382,7 @@ public:
 #endif	// __CLIENT
 	int nRemove;
 };
-// 일반 이펙트 : 물의 파장
+// General effect : Water ripple
 class CSfxGenWaterCircle: public CSfx
 {
 public:
@@ -398,7 +398,7 @@ public:
 #endif	// __CLIENT
 };
 
-// 일반 이펙트 : 물의 파장
+// General effect : Water ripple
 class CSfxGenRainCircle: public CSfx
 {
 public:
@@ -414,7 +414,7 @@ public:
 #endif	// __CLIENT
 };
 
-// 일반 이펙트 : 물 튀기기
+// General effect : Water splash
 class CSfxGenWaterCrown: public CSfx
 {
 public:
@@ -439,9 +439,9 @@ public:
 class CSfxMagicMiAtk1 : public CSfxShoot
 {
 public:
-	FLOAT m_fCenter;		// 타겟의 좌표.y 보정치.
-	FLOAT m_fRadiusXZ;		// 타겟의 XZ평면의 반지름.
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	FLOAT m_fCenter;		// Target's coordinate.y correction value.
+	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxMagicMiAtk1();
 	virtual ~CSfxMagicMiAtk1();
 	virtual void Process();
@@ -451,14 +451,14 @@ public:
 };
 
 
-// 완드는 모으기 공격 단계별로 4가지
-// 일반 이펙트 : 완드1
+// The wand has 4 types, one for each charge attack stage
+// General effect : Wand1
 class CSfxItemWandAtk1 : public CSfxShoot
 {
 public:
-	FLOAT m_fCenter;		// 타겟의 좌표.y 보정치.
-	FLOAT m_fRadiusXZ;		// 타겟의 XZ평면의 반지름.
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	FLOAT m_fCenter;		// Target's coordinate.y correction value.
+	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxItemWandAtk1();
 	virtual ~CSfxItemWandAtk1();
 	virtual void Process();
@@ -471,14 +471,14 @@ class CSfxItemRangeAtk1 : public CSfxShoot
 {
 public:
 #ifdef __CLIENT
-	CTailEffectBelt*	m_pTail;		// 꼬랑지 이펙트	
+	CTailEffectBelt*	m_pTail;		// Tail effect	
 #endif
 	FLOAT			m_fOriLen;
 	D3DXVECTOR3		m_v3SrcPos;
 
-	FLOAT m_fCenter;		// 타겟의 좌표.y 보정치.
-	FLOAT m_fRadiusXZ;		// 타겟의 XZ평면의 반지름.
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	FLOAT m_fCenter;		// Target's coordinate.y correction value.
+	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxItemRangeAtk1();
 	virtual ~CSfxItemRangeAtk1();
 	virtual void Process();
@@ -487,7 +487,7 @@ public:
 #endif	// __WORLDSERVER
 };
 
-// 아래로 떨어지는 화살 이펙트
+// Arrow effect falling downward
 class CSfxItemRangeAtk1_Allow : public CSfxShoot
 {
 public:
@@ -500,7 +500,7 @@ public:
 #endif	// __WORLDSERVER
 };
 
-// CSfxItemRangeAtk1_Allow생성 관리 - 실제 사용되어지는 부분
+// CSfxItemRangeAtk1_Allow creation management - the part actually used
 class CSfxItemRangeAtk1_AllowRain : public CSfxShoot
 {
 public:
@@ -513,7 +513,7 @@ public:
 #endif	// __WORLDSERVER
 };
 
-// CSfxItemRangeAtk1_Allow생성 관리 - 실제 사용되어지는 부분
+// CSfxItemRangeAtk1_Allow creation management - the part actually used
 class CSfxItemRangeAtk1_Stone : public CSfxShoot
 {
 public:
@@ -543,13 +543,13 @@ class CSfxItemRangeAtk_JunkBow : public CSfxShoot
 {
 public:
 #ifdef __CLIENT
-	CTailEffectBelt*	m_pTail[3];		// 꼬랑지 이펙트	
+	CTailEffectBelt*	m_pTail[3];		// Tail effect	
 #endif
 	FLOAT			m_fOriLen;
 	D3DXVECTOR3		m_v3SrcPos;
 
-	FLOAT m_fCenter;		// 타겟의 좌표.y 보정치.
-	FLOAT m_fRadiusXZ;		// 타겟의 XZ평면의 반지름.
+	FLOAT m_fCenter;		// Target's coordinate.y correction value.
+	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
 	CSfxItemRangeAtk_JunkBow();
 	virtual ~CSfxItemRangeAtk_JunkBow();
 	virtual void Process();
@@ -563,7 +563,7 @@ class CSfxItemYoyoAtk : public CSfxShoot
 public:
 #ifdef __CLIENT
 	int				m_nMaxSpline;
-	CTailEffectModel*	m_pTail;		// 꼬랑지 이펙트	
+	CTailEffectModel*	m_pTail;		// Tail effect	
 	D3DXVECTOR3		m_aSpline[30];
 	int				m_nStep;
 	int				m_nType;
@@ -572,7 +572,7 @@ public:
 	int				m_nTailIndex;
 	CSfxModel		m_pSfxTailModel[20];
 	void			ProcessTail();
-	void			AddSfxTail( CSfxModel* pSfxModel );	// 맞았을때 이펙트 등록
+	void			AddSfxTail( CSfxModel* pSfxModel );	// Register effect for when hit
 	
 #endif
 	FLOAT			m_fMaxLength;
@@ -583,8 +583,8 @@ public:
 	
 
 	
-	FLOAT m_fCenter;		// 타겟의 좌표.y 보정치.
-	FLOAT m_fRadiusXZ;		// 타겟의 XZ평면의 반지름.
+	FLOAT m_fCenter;		// Target's coordinate.y correction value.
+	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
 
 	void  MakePath(int nType);
 	D3DXVECTOR3	SplineSlerp( D3DXVECTOR3 *v1, D3DXVECTOR3 *v2, D3DXVECTOR3 *v3, D3DXVECTOR3 *v4, float fSlerp );
@@ -599,17 +599,17 @@ public:
 };
 
 
-// 일직선으로 발사하는 장거리 탄환류.
+// Long-range bullets fired in a straight line.
 class CSfxAtkStraight : public CSfxShoot
 {
-	D3DXVECTOR3 m_vDelta;			// 이동 증가량.
-	DWORD		m_dwExplosion;		// 맞고난후 생성될 폭발 아이디.
+	D3DXVECTOR3 m_vDelta;			// Movement increment.
+	DWORD		m_dwExplosion;		// Explosion ID to be created after hitting.
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxAtkStraight();
 	virtual ~CSfxAtkStraight();
 	virtual void Process();
-	void ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD dwExplosion );		// 발사체의 이동증가량을 선계산함. 
+	void ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD dwExplosion );		// Pre-calculate the projectile's movement increment.
 	
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -618,14 +618,14 @@ public:
 
 class CSfxItemWandAtkAir : public CSfxShoot
 {
-	D3DXVECTOR3		m_vDelta;		// 관성.
+	D3DXVECTOR3		m_vDelta;		// Inertia.
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxItemWandAtkAir();
 	virtual ~CSfxItemWandAtkAir();
 	virtual void Process();
-	virtual	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec = 0 ); // 사용할 SFX 지정
+	virtual	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec = 0 ); // Specify the SFX to use
 	virtual void ShootSfx( float fAngXZ, float fAngY, float fSpeed );
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -633,12 +633,12 @@ public:
 };
 
 
-// 일반 이펙트 : 완드2
+// General effect : Wand2
 class CSfxItemWandAtk2 : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxItemWandAtk2();
 	virtual ~CSfxItemWandAtk2();
 	virtual void Process();
@@ -646,12 +646,12 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 완드3
+// General effect : Wand3
 class CSfxItemWandAtk3 : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxItemWandAtk3();
 	virtual ~CSfxItemWandAtk3();
 	virtual void Process();
@@ -659,12 +659,12 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 일반 이펙트 : 완드4
+// General effect : Wand4
 class CSfxItemWandAtk4 : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxItemWandAtk4();
 	virtual ~CSfxItemWandAtk4();
 	virtual void Process();
@@ -681,11 +681,11 @@ public:
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// 방랑자 스킬 : 오버커터
+// Vagrant skill : Overcutter
 class CSfxSkillVagOverCutter: public CSfx
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxSkillVagOverCutter();
 	virtual ~CSfxSkillVagOverCutter();
 	virtual void Process();
@@ -693,7 +693,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 방랑자 스킬 : 클린히트
+// Vagrant skill : Clean Hit
 class CSfxSkillVagCleanHit : public CSfx
 {
 public:
@@ -704,7 +704,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 방랑자 스킬 : 브랜디쉬
+// Vagrant skill : Brandish
 class CSfxSkillVagBrandish : public CSfx
 {
 public:
@@ -716,7 +716,7 @@ public:
 	#endif	// __WORLDSERVER
 };
 
-// 머셔너리 스킬 : 킨휠
+// Mercenary skill : Keenwheel
 class CSfxSkillMerKeenWheel : public CSfx
 {
 public:
@@ -727,11 +727,11 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 머셔너리 스킬 : 스플매쉬
+// Mercenary skill : Splmash
 class CSfxSkillMerSplmash : public CSfx
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxSkillMerSplmash();
 	virtual ~CSfxSkillMerSplmash();
 	virtual void Process();
@@ -739,7 +739,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 머셔너리 스킬 : 블라인드 사이드
+// Mercenary skill : Blind Side
 class CSfxSkillMerBlindSide : public CSfx
 {
 public:
@@ -750,7 +750,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 머셔너리 스킬 : 팬바리어
+// Mercenary skill : Pan Barrier
 class CSfxSkillMerPanBarrier : public CSfx
 {
 public:
@@ -764,7 +764,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 머셔너리 스킬 : 프로텍션
+// Mercenary skill : Protection
 class CSfxSkillMerProtection : public CSfx
 {
 public:
@@ -780,7 +780,7 @@ public:
 };
 
 
-// 매지션 주문외기
+// Magician spell chanting
 class CSfxSkillMagFireCasting : public CSfx
 {
 public:
@@ -802,7 +802,7 @@ public:
 	#endif	// __WORLDSERVER
 };
 
-// 어시 너클추가..
+// Added Assist knuckle..
 #ifdef __CLIENT
 
 class CSfxSkillAssBurstcrack : public CSfx
@@ -843,13 +843,13 @@ public:
 #endif // __CLIENT
 	
 
-// 매지션 스킬 : 스트롱윈드
+// Magician skill : Strong Wind
 class CSfxSkillMagStrongWind : public CSfxShoot
 {
 	float m_fAngle;	
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagStrongWind();
 	virtual ~CSfxSkillMagStrongWind();
 //	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec );
@@ -858,12 +858,12 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 매지션 스킬 : 소드윈드
+// Magician skill : Sword Wind
 class CSfxSkillMagSwordWind : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagSwordWind();
 	virtual ~CSfxSkillMagSwordWind();
 	virtual void Process();
@@ -871,12 +871,12 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 매지션 스킬 : 파이어부메랑
+// Magician skill : Fire Boomerang
 class CSfxSkillMagFireBoomerang : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagFireBoomerang();
 	virtual ~CSfxSkillMagFireBoomerang();
 	virtual void Process();
@@ -884,7 +884,7 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 매지션 스킬 : 파이어봄버
+// Magician skill : Fire Bomber
 class CSfxSkillMagFireBomb : public CSfx
 {
 public:
@@ -895,12 +895,12 @@ public:
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	#endif	// __WORLDSERVER
 };
-// 매지션 스킬 : 핫에어
+// Magician skill : Hot Air
 class CSfxSkillMagHotAir : public CSfxShoot
 {
-	int m_nDmgCnt;		// 지속데미지의 데미지 카운트. 데미지 먹일때마다 하나씩 올라간다.
+	int m_nDmgCnt;		// Damage count for persistent damage. Increases by one each time damage is dealt.
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	CSfxSkillMagHotAir();
 	virtual ~CSfxSkillMagHotAir();
 	virtual void Process();
@@ -912,11 +912,11 @@ public:
 
 
 
-// 매지션 스킬 : 아이스미사일
+// Magician skill : Ice Missile
 class CSfxSkillMagIceMissile : public CSfxShoot
 {
 public:
-	BOOL m_bHit; // 명중했는지의 여부
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagIceMissile();
 	virtual ~CSfxSkillMagIceMissile();
 	virtual void Process();
@@ -925,12 +925,12 @@ public:
 #endif	// __WORLDSERVER
 };
 
-// 매지션 스킬 : 라이트닝 볼
+// Magician skill : Lightning Ball
 class CSfxSkillMagLightningBall : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagLightningBall();
 	virtual ~CSfxSkillMagLightningBall();
 	virtual void Process();
@@ -940,12 +940,12 @@ public:
 };
 
 
-// 매지션 스킬 : 스파이크 스톤
+// Magician skill : Spike Stone
 class CSfxSkillMagSpikeStone : public CSfxShoot
 {
 public:
-	//CSfxModel m_SfxObj2; // 명중시 이펙트 표시용
-	BOOL m_bHit; // 명중했는지의 여부
+	//CSfxModel m_SfxObj2; // For displaying the effect on hit
+	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagSpikeStone();
 	virtual ~CSfxSkillMagSpikeStone();
 	virtual void Process();
@@ -956,23 +956,23 @@ public:
 
 
 #define MAX_SHOOTWAVE_TAIL		8
-// 바닥에 붙어서 날아가는 이펙트.
+// Effect that flies hugging the ground.
 class CSfxShootWave : public CSfxShoot
 {
 public:
-	BOOL	m_bHit; // 명중했는지의 여부
+	BOOL	m_bHit; // Whether it hit
 	BOOL	m_bDir;
-	DWORD	m_dwSndHit;		// 맞았을때 소리.
-	FLOAT	m_fHitScale;	// 폭발씬 스케일링.
-	D3DXVECTOR3 m_vTail[MAX_SHOOTWAVE_TAIL];	// 지나갔던 좌표를 차례로 쌓음.
-	int		m_nTailFrame[ MAX_SHOOTWAVE_TAIL ];	// 프레임 번호.
+	DWORD	m_dwSndHit;		// Sound when hit.
+	FLOAT	m_fHitScale;	// Explosion scene scaling.
+	D3DXVECTOR3 m_vTail[MAX_SHOOTWAVE_TAIL];	// Stack the coordinates passed through, in order.
+	int		m_nTailFrame[ MAX_SHOOTWAVE_TAIL ];	// Frame number.
 
 	CSfxShootWave();
 	virtual ~CSfxShootWave();
 	
-	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// 맞았을때 이펙트 등록
-	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// 맞았을때 이펙트 등록
-	void	SetDir( BOOL bDir );		// 방향성있는 sfx 인가.
+	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
+	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
+	void	SetDir( BOOL bDir );		// Is it a directional sfx.
 	void	SetSndHit( DWORD dwSndHit ) { m_dwSndHit = dwSndHit; }
 	
 	virtual void Process();
@@ -982,7 +982,7 @@ public:
 };
 
 
-// 고정좌표 기준 범용 sfx
+// General-purpose sfx based on fixed coordinates
 class CSfxFixed : public CSfx
 {
 	float m_fAngle;
@@ -995,11 +995,11 @@ public:
 #endif	// __WORLDSERVER
 };
 
-class CSfxPartsLink : public CSfx	// 계속유지되는 이펙트		
+class CSfxPartsLink : public CSfx	// Effect that persists		
 {
 public:
 	BOOL	m_bEndFrame;
-	int		m_nPartsLink;		// 링크될 위치. 0:오른손 1:왼손
+	int		m_nPartsLink;		// Position to link to. 0:right hand 1:left hand
 	CSfxPartsLink() 
 	{ 
 		m_bEndFrame = FALSE;
@@ -1013,8 +1013,8 @@ public:
 	
 };
 
-// 파츠에 링크되는 sfx(블레이드의 손에 사용)
-class CSfxPartsLinkBlade : public CSfxPartsLink		// 블레이드 파트 링크 이펙 : 밀리 모션이 끝나면 소멸
+// sfx linked to a part (used on the Blade's hand)
+class CSfxPartsLinkBlade : public CSfxPartsLink		// Blade part link effect : disappears when the melee motion ends
 {
 public:
 	CSfxPartsLinkBlade() {};
@@ -1023,7 +1023,7 @@ public:
 	void Process();
 };
 
-class CSfxPartsLinkJst : public CSfxPartsLink		// 제스터 파츠 링크 이펙 : 이펙트가 EndFrame이면 소멸
+class CSfxPartsLinkJst : public CSfxPartsLink		// Jester part link effect : disappears when the effect is at EndFrame
 {
 public:
 	CSfxPartsLinkJst() {};
@@ -1034,11 +1034,11 @@ public:
 
 
 
-// 파츠에 링크되는 sfx(아크로뱃의 손에 사용)
+// sfx linked to a part (used on the Acrobat's hand)
 class CSfxAllowPartsLink : public CSfx
 {
 public:
-	int		m_nPartsLink;		// 링크될 위치. 0:오른손 1:왼손
+	int		m_nPartsLink;		// Position to link to. 0:right hand 1:left hand
 	CSfxAllowPartsLink() { m_nPartsLink = 0; }
 	~CSfxAllowPartsLink() {};
 	
@@ -1049,7 +1049,7 @@ public:
 };
 
 #ifndef __WORLDSERVER
-class CSfxPartsLinkShoulder : public CSfxPartsLink		// 블레이드 파트 링크 이펙 : 밀리 모션이 끝나면 소멸
+class CSfxPartsLinkShoulder : public CSfxPartsLink		// Blade part link effect : disappears when the melee motion ends
 {
 public:
 	int				m_nOldAbilityOption;
@@ -1064,7 +1064,7 @@ public:
 };
 #endif //__WORLDSERVER
 
-// 아이템 시전 이펙트
+// Item cast effect
 class CSfxReady : public CSfx
 {
 public:
@@ -1074,7 +1074,7 @@ public:
 	void Process();
 };
 
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster creation Neuz, World
 class CSfxCursor : public CSfx
 {
 public:
@@ -1086,7 +1086,7 @@ public:
 class CSfxLinkMover : public CSfx			
 {
 public:
-	//gmpbigsun : 무버에 붙어 다니는 일반적인 상황연출용
+	//gmpbigsun : For general scene staging that follows a mover
 	CSfxLinkMover( );
 	virtual ~CSfxLinkMover( );
 	virtual void Process( );
@@ -1104,7 +1104,7 @@ public:
 		HIT_BODY,
 		HIT_OVERHEAD,
 	};
-	//gmpbigsun : 무버에 붙어 다니는 일반적인 상황연출용
+	//gmpbigsun : For general scene staging that follows a mover
 	CSfxHitParts( const HIT_PARTS eParts  = HIT_BODY, BOOL bBuff = FALSE );
 	virtual ~CSfxHitParts( );
 	virtual void Process( );
@@ -1124,7 +1124,7 @@ public:
 		HIT_OVERHEAD,
 		HIT_RHAND,
 	};
-	//gmpbigsun : 무버에 붙어 다니는 일반적인 상황연출용
+	//gmpbigsun : For general scene staging that follows a mover
 	CSfxAttackParts( const HIT_PARTS eParts  = HIT_BODY );
 	virtual ~CSfxAttackParts( );
 	virtual void Process( );
@@ -1133,7 +1133,7 @@ public:
 	HIT_PARTS m_eHitParts;
 };
 
-// CSfx랑 똑같고 idSrc의 회전방향까지 똑같은거.
+// Same as CSfx, but also matches the rotation direction of idSrc.
 class CSfxRotate_New : public CSfx
 {
 public:
@@ -1147,21 +1147,21 @@ public:
 };
 
 
-//통합형 for lua
+//Integrated type for lua
 class CSfxUnion : public CCtrl //public CSfx	
 {
 public:
 	enum N_PATTERN
 	{
-		PATTERN_FIXED,			//변하지 않는 고정위치, bone이 유효하다면 bone의 위치에서 아니면 master의 위치
-		PATTERN_FIXED_A,		//공격방향으로 1m가량 떨어진곳, master의 위치로부터
-		PATTERN_LINKED,			//연결되서 따라다니는
-		PATTERN_ANGLED,			//연결되서 각도까지 따라다니는
-		PATEERN_PROJECTILE, 	//발사체
+		PATTERN_FIXED,			//Fixed position that does not change; at the bone's position if the bone is valid, otherwise at the master's position
+		PATTERN_FIXED_A,		//About 1m away in the attack direction, from the master's position
+		PATTERN_LINKED,			//Connected and following
+		PATTERN_ANGLED,			//Connected and following, including angle
+		PATEERN_PROJECTILE, 	//Projectile
 	};
 
 public:
-	//time : flyff구조상 들어감( 유지시간 ), _angle : 초기각도
+	//time : included due to flyff's structure ( duration ), _angle : initial angle
 	CSfxUnion( ) { }
 	CSfxUnion( const OBJID _master, const char* _sfx, const char* _bone = "", N_PATTERN _pattern = PATTERN_FIXED, 
 		const float _scale = 1.0f, int _sec = 0, float _angle = 0.0f );

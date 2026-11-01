@@ -236,32 +236,32 @@ bool	FLItemUpgradeSystemPet::CanUpgradeItemRandomOptionGenerateRetry( FLWSUser* 
 
 	if( pMainItem->IsSetRandomOptionExtension() == false )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// 부여된 랜덤 옵션이 없다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// There is no assigned random option.
 		return false;
 	}
 
 	const size_t nRandomOptionSize	= pMainItem->GetRandomOptionExtensionSize();
 	if( nRandomOptionSize < MIN_SIZE_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// 부여된 랜덤 옵션이 적다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// There are few assigned random options.
 		return false;
 	}
 
 	if( pMainItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// 각성 보호 상태이다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// In awakening protection state.
 		return false;
 	}
 
 	if( nRandomOptionSize <= pMsg->byIndex )
 	{
-		// 재굴림 할 옵션 인덱스가 사이즈를 넘어선다.
+		// The option index to reroll exceeds the size.
 		return false;
 	}
 
 	if( pMaterialProp->dwItemKind3 != IK3_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// 각성 재굴림의 두루마리가 아니다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// Not an awakening reroll scroll.
 		return false;
 	}
 

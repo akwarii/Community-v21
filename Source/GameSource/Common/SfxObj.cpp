@@ -41,13 +41,13 @@ CSfx::~CSfx()
 #ifdef __CLIENT
 	if( m_idSfxHit )
 	{
-		if( m_idSrc == NULL_ID )	// 이런상황이 생겨선 안된다.
+		if( m_idSrc == NULL_ID )	// This situation should never occur.
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%d %d %d" ), m_dwIndex, m_idSfxHit, m_idSrc );
 		} 
 	#ifdef __CLIENT
 		else
-			g_DPlay.SendSfxClear( m_idSfxHit, m_idSrc );	// m_idSfxHit가 있는 거였으면 서버에 요놈 지우라고 보내자 
+			g_DPlay.SendSfxClear( m_idSfxHit, m_idSrc );	// If it had an m_idSfxHit, send to the server to delete this one
 	#endif//__CLIENT
 	}
 #endif // __CLIENT
@@ -80,7 +80,7 @@ int	CSfx::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 	m_nSec = nSec;
 
 	D3DXVECTOR3 vNewPos = vPosSrc;
-	vNewPos.y += 0.01f; // 지면에서 약간 띄워주자. 안그러면 밑에 뭍혀서 지글거림.
+	vNewPos.y += 0.01f; // Raise it slightly off the ground. Otherwise it sinks below and flickers.
 	SetPos( vNewPos );
 	
 	if( nIndex >= 0 ) 
@@ -100,31 +100,31 @@ int	CSfx::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 }
 
 //
-// nDmgCnt : 일반적으론 0 : 지속데미지를 사용할경우에 0이 아닌값이 들어온다.
+// nDmgCnt : normally 0 : a non-zero value comes in when using persistent damage.
 //
 void CSfx::DamageToTarget( int nDmgCnt, float fDmgAngle, float fDmgPower, int nMaxDmgCnt )
 {
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	CCtrl* pObjDest = prj.GetCtrl( m_idDest );
 	
-	if( IsInvalidObj(pObjSrc) )		return;		// 지금은 걍 리턴하지만 이렇게 실패한경우는 m_idSfxHit을 Clear해주는작업이 필요하다.
+	if( IsInvalidObj(pObjSrc) )		return;		// For now it just returns, but in such a failure case m_idSfxHit needs to be cleared.
 	if(	IsInvalidObj(pObjDest) )	return;
 
 	if( pObjDest->GetType() == OT_MOVER )
 	{
 		CMover* pMover = (CMover*) pObjDest;
 #ifdef __CLIENT
-		PLAYSND( pMover->GetProp()->dwSndDmg2, &pMover->GetPos() );	// 마법류 맞을때 타격음.	
+		PLAYSND( pMover->GetProp()->dwSndDmg2, &pMover->GetPos() );	// Hit sound for magic.	
 #endif 
 
 #ifdef __CLIENT
-		// 쏜놈이 플레이어이거나 / 쏜놈은 플레이어가 아닌데 맞은놈이 플레이어일경우 전송
+		// Send if the shooter is a player / or the shooter is not a player but the one hit is a player
 		if( pObjSrc->IsActiveMover() || (pObjSrc->IsPlayer() == FALSE && pObjDest->IsActiveObj()) )
 		{
-			pMover->SetDmgCnt( 10 );	// 발사체 맞아도 이제 흔들린다,
+			pMover->SetDmgCnt( 10 );	// Now it shakes even when hit by a projectile,
 			g_DPlay.SendSfxHit( m_idSfxHit, m_nMagicPower, m_dwSkill, pObjSrc->GetId(), nDmgCnt, fDmgAngle, fDmgPower );
-			if( nMaxDmgCnt == 1 )	// 한방짜리 데미지만 id를 클리어 함.
-				m_idSfxHit = 0;		// 0으로 해놔야 this가 삭제될때 SendSfxClear를 또 보내지 않는다.
+			if( nMaxDmgCnt == 1 )	// Only clear the id for one-hit damage.
+				m_idSfxHit = 0;		// Must be set to 0 so SendSfxClear is not sent again when this is deleted.
 		}
 #endif	// __CLIENT
 	}
@@ -132,25 +132,25 @@ void CSfx::DamageToTarget( int nDmgCnt, float fDmgAngle, float fDmgPower, int nM
 void CSfx::Process()
 {
 #ifdef _DEBUG
-	if( m_dwIndex == XI_INDEX( 265, XI_SKILL_MAG_FIRE_HOTAIR01 ) )	// 디버깅 하려면 이걸 바꿔 쓰세요.
+	if( m_dwIndex == XI_INDEX( 265, XI_SKILL_MAG_FIRE_HOTAIR01 ) )	// Change this if you want to debug.
 	{
 		int a = 0;
 	}
 #endif
 	m_nFrame++;
-	if( m_nSec == 0 )	// 0은 1회 플레이후 종료.
+	if( m_nSec == 0 )	// 0 means end after playing once.
 	{
-		if( m_pSfxObj->Process() )		// return true는 애니메이션 끝.
+		if( m_pSfxObj->Process() )		// return true means the animation has ended.
 			Delete();
 	}
 	else
 	{
-		// 반복 애니메이션
+		// Repeating animation
 		if( m_pSfxObj->Process() )		
 			m_pSfxObj->m_nCurFrame = 0;
-		if( m_nSec != -1 )		// 무한반복(-1)이 아니면
+		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
-			if( m_nFrame > ( m_nSec * 60 ) )	// 시간 체크를 한다.
+			if( m_nFrame > ( m_nSec * 60 ) )	// check the time.
 				Delete();
 		}
 	}
@@ -173,14 +173,14 @@ void CSfx::Process()
 	}
 #endif //__CLIENT
 
-	if( m_idDest != NULL_ID )		// Dest가 지정되어 있을때.
+	if( m_idDest != NULL_ID )		// When Dest is specified.
 	{
 		CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
-		if( IsValidObj( pObjDest ) )		// 유효한넘인가?
+		if( IsValidObj( pObjDest ) )		// Is it a valid one?
 		{
-			m_vPosDest = pObjDest->GetPos();	// 당시 좌표를 계속 받아둠.  Invalid상태가 되면 마지막 좌표로 세팅된다.
+			m_vPosDest = pObjDest->GetPos();	// Keep receiving the coordinates at that time.  When it becomes Invalid, it is set to the last coordinates.
 
-			//gmpbigsun( 20101229 ) : 일반 sfx 스케일 조정( 모델크기에 맞게, 최대 5배 ), 20110116 back
+			//gmpbigsun( 20101229 ) : Adjust normal sfx scale ( to fit the model size, up to 5x ), 20110116 back
 			//float fR = pObjDest->GetRadius( );
 			//	if( fR > 0.1f && fR < 5.0f )
 			//	SetScale( D3DXVECTOR3( fR, fR, fR ) );
@@ -193,23 +193,23 @@ void CSfx::Process()
 			return;
 		}
 		
-		SetPos( m_vPosDest );	// 타겟에 오브젝트 발동.
+		SetPos( m_vPosDest );	// Activate the object on the target.
 	} 
 	else
 	{
-		// Dest가 지정되어 있지 않을때. Src로...
+		// When Dest is not specified. To Src...
 		if( m_idSrc != NULL_ID )
 		{
 			CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
-			if( IsValidObj( pObjSrc ) )			// 소스아이디가 지정되어 있으면
-				SetPos( pObjSrc->GetPos() );	// 소스측에 이펙 발동.
+			if( IsValidObj( pObjSrc ) )			// If a source ID is specified
+				SetPos( pObjSrc->GetPos() );	// activate the effect on the source side.
 			else
 				Delete();
 		}
 	}
 }
 #ifndef __WORLDSERVER
-// y축으로만 회전도는 버전.
+// Version that rotates only around the y axis.
 void CSfx::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	if( !IsVisible() || ( IsCull() && GetType() != 1 ))
@@ -218,12 +218,12 @@ void CSfx::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		UpdateMatrix();
 	
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
-	// Model이 없으면 출력하지 않음 
+	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
 
 	m_pSfxObj->m_vPos = GetPos();
-	m_pSfxObj->m_vPos.y += 0.2f;		// 0.2씩이나 올릴필요가 있남?
+	m_pSfxObj->m_vPos.y += 0.2f;		// Is there any need to raise it by as much as 0.2?
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;

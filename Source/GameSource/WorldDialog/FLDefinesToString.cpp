@@ -21,7 +21,7 @@ FLDefinedsToString & FLDefinedsToString::GetInstance()
 	return inst;
 }
 
-// 숫자로 define 된 것만 읽는다.
+// Reads only those defined as numbers.
 void FLDefinedsToString::load()
 {
 	const char* pszCDefines[] =

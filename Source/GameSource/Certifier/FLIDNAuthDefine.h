@@ -8,30 +8,30 @@
 
 enum
 {
-	IDN_AUTH_PACKET_INITIALIZE_REQ			= 10,	// 처음 인증서버 접속 요청
-	IDN_AUTH_PACKET_INITIALIZE_ACK			= 10,	// 처음 인증서버 접속 응답
+	IDN_AUTH_PACKET_INITIALIZE_REQ			= 10,	// Initial authentication server connection request
+	IDN_AUTH_PACKET_INITIALIZE_ACK			= 10,	// Initial authentication server connection response
 
-	IDN_AUTH_PACKET_LOGIN_REQ				= 20,	// Account 로그인
-	IDN_AUTH_PACKET_LOGIN_ACK				= 20,	// Account 로그인
+	IDN_AUTH_PACKET_LOGIN_REQ				= 20,	// Account login
+	IDN_AUTH_PACKET_LOGIN_ACK				= 20,	// Account login
 
-	IDN_AUTH_PACKET_LOGOUT_NTY				= 30,	// Account 로그아웃
+	IDN_AUTH_PACKET_LOGOUT_NTY				= 30,	// Account logout
 
-	IDN_AUTH_PACKET_ALIVE_NTY				= 40,	// Alive (1분당 한번)
+	IDN_AUTH_PACKET_ALIVE_NTY				= 40,	// Alive (once per minute)
 
-	IDN_AUTH_PACKET_ACCOUNT_TERMINATE_NTY	= 50,	// Account 접속 종료 요청
+	IDN_AUTH_PACKET_ACCOUNT_TERMINATE_NTY	= 50,	// Account disconnect request
 
 };
 
 
 enum
 {
-	IDN_AUTH_ERROR_OK						= 0,	// 성공
-	IDN_AUTH_ERROR_WRONG_PACKET_SIZE		= 1,	// 패킷 사이즈 오류
-	IDN_AUTH_ERROR_DUPLICATED_INITIALIZE	= 2,	// INITIALIZE 패킷(서버 중복 )
+	IDN_AUTH_ERROR_OK						= 0,	// Success
+	IDN_AUTH_ERROR_WRONG_PACKET_SIZE		= 1,	// Packet size error
+	IDN_AUTH_ERROR_DUPLICATED_INITIALIZE	= 2,	// INITIALIZE packet (server duplicate )
 
-	IDN_AUTH_ERROR_DUPLICATED_LOGIN			= 2,	// ILOGIN( Account 중복 )
+	IDN_AUTH_ERROR_DUPLICATED_LOGIN			= 2,	// ILOGIN( Account duplicate )
 
-	IDN_AUTH_ERROR_ID_PASSWORD_WRONG		= 3,	// ID 혹은 Password 오류
+	IDN_AUTH_ERROR_ID_PASSWORD_WRONG		= 3,	// ID or Password error
 };
 
 enum
@@ -49,8 +49,8 @@ enum
 
 struct	T_IDN_AUTH_HEADER
 {
-	BYTE	byMark;		// 0xBC 고정
-	WORD	wLen;		// 패킷 길이(big-endian) header와 데이터 포함
+	BYTE	byMark;		// 0xBC fixed
+	WORD	wLen;		// Packet length (big-endian) including header and data
 
 	T_IDN_AUTH_HEADER()
 	{
@@ -91,12 +91,12 @@ public:
 };
 
 //////////////////////////////////////////////////////////////////////////
-// 인도네시아 공용 인증 헤더
+// Indonesia common authentication header
 class	T_IDN_AUTH_MESSAGE_HEADER
 {
 public:
 
-	BYTE	byType;		// 패킷 타입
+	BYTE	byType;		// Packet type
 
 	T_IDN_AUTH_MESSAGE_HEADER() : byType( 0 )
 	{
@@ -216,14 +216,14 @@ public:
 //////////////////////////////////////////////////////////////////////////
 
 //////////////////////////////////////////////////////////////////////////
-// Initialize 패킷
+// Initialize packet
 // Game->Auth
 class	T_IDN_AUTH_PACKET_INITIALIZE_REQ : public FLIDNSerializeAdapter
 {
 public:
 
 	BYTE	byGameSN;		// ???
-	BYTE	byWorldSN;		// 월드 인덱스?
+	BYTE	byWorldSN;		// World index?
 	BYTE	byChannelSN;	// ???
 
 	T_IDN_AUTH_PACKET_INITIALIZE_REQ()
@@ -251,7 +251,7 @@ class	T_IDN_AUTH_PACKET_INITIALIZE_ACK  : public FLIDNDeserializeAdapter
 {
 public:
 
-	BYTE	byResult;	// 결과
+	BYTE	byResult;	// Result
 
 	T_IDN_AUTH_PACKET_INITIALIZE_ACK()
 		: FLIDNDeserializeAdapter( IDN_AUTH_PACKET_INITIALIZE_ACK )
@@ -272,7 +272,7 @@ private:
 
 
 //////////////////////////////////////////////////////////////////////////
-// Login 패킷
+// Login packet
 // Game->Auth
 class	T_IDN_AUTH_PACKET_LOGIN_REQ : public FLIDNSerializeAdapter
 {
@@ -356,7 +356,7 @@ private:
 
 
 //////////////////////////////////////////////////////////////////////////
-// Logout 패킷
+// Logout packet
 // Game->Auth
 class	T_IDN_AUTH_PACKET_LOGOUT_NTY : public FLIDNSerializeAdapter
 {
@@ -382,7 +382,7 @@ private:
 
 
 //////////////////////////////////////////////////////////////////////////
-// Alive 패킷(1분당 한번 보내야 한다.)
+// Alive packet (must be sent once per minute.)
 // Game->Auth
 class	T_IDN_AUTH_PACKET_ALIVE_NTY : public FLIDNSerializeAdapter
 {
@@ -390,7 +390,7 @@ public:
 
 	enum
 	{
-		SEND_INTERVAL_SEC	= 60,	// 60초(1분) 간격으로 보낸다.
+		SEND_INTERVAL_SEC	= 60,	// Send at 60 second (1 minute) intervals.
 	};
 
 	T_IDN_AUTH_PACKET_ALIVE_NTY()
@@ -410,7 +410,7 @@ private:
 
 
 //////////////////////////////////////////////////////////////////////////
-// Account 접속 종료 요청
+// Account disconnect request
 // Auth->Game
 class	T_IDN_AUTH_PACKET_TERMINATE_NTY : public FLIDNDeserializeAdapter
 {

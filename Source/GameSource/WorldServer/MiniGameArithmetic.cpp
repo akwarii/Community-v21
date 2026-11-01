@@ -32,7 +32,7 @@ BOOL CMiniGameArithmetic::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 	{
 		MP.nState = pMiniGamePacket->nState;
 		if( pMiniGamePacket->nState == MP_OPENWND )
-			m_nCorrectCount = 0;		// 창을 새로 열면 정답수 초기화..
+			m_nCorrectCount = 0;		// Reset the correct-answer count when the window is reopened..
 		MP.nParam1 = m_nCorrectCount;
 		MP.vecszData.push_back( MakeQuestion() );
 		SendExtPacket( pUser, MP );
@@ -42,7 +42,7 @@ BOOL CMiniGameArithmetic::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 	if( pMiniGamePacket->nParam1 == m_nResult )
 	{
 		m_nCorrectCount++;
-		if( m_nCorrectCount == 5 )		// 5문제 정답을 완료!!
+		if( m_nCorrectCount == 5 )		// Completed all 5 questions correctly!!
 		{
 			MP.nState = MP_FINISH;
 			bReturn = TRUE;
@@ -136,9 +136,9 @@ string CMiniGameArithmetic::MakeQuestion()
 	}
 
 	int nResult = 0;
-	if( nOper[2] > 1 )		// 숫자가 3개인 경우다. 
+	if( nOper[2] > 1 )		// This is the case with 3 numbers.
 	{
-		if( (nOper[0] < 2) && (nOper[1] > 1) ) // 뒤쪽 연산자가 우선인 경우( *, / )
+		if( (nOper[0] < 2) && (nOper[1] > 1) ) // Case where the latter operator has priority ( *, / )
 		{
 			nResult = Calculate( nNum[1], nNum[2], nOper[1] );
 			nResult = Calculate( nNum[0], nResult, nOper[0] );

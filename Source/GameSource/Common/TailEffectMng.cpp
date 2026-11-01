@@ -47,7 +47,7 @@ void CTailEffectBelt::Init( void )
 	m_fFadeSpeed    = 0.0f;
 }
 
-// 할당한 메모리들은 그대로 두고 초기화
+// Reset while keeping the allocated memory as is
 void CTailEffectBelt::Clear( void )
 {
 	m_bActive	= FALSE;
@@ -84,13 +84,13 @@ void CTailEffectBelt::Create( int nType, FLOAT fFadeSpeed )
 	m_fFadeSpeed     = fFadeSpeed;
 
 	if( m_pPool == NULL )
-		m_pPool = new TAIL[ MAX_TAIL ];		// MAX_TAIL / 60fps = ??;  최대??초정도길이의 띠를 만들수있다.
+		m_pPool = new TAIL[ MAX_TAIL ];		// MAX_TAIL / 60fps = ??;  A strip of up to about ?? seconds in length can be made.
 	memset( m_pPool, 0, sizeof(TAIL) * MAX_TAIL );
 	
 }
 
 //
-// 꼬리 하나를 생성시킴.
+// Create one tail.
 //
 int	CTailEffectBelt::CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vPos2 )
 {
@@ -98,13 +98,13 @@ int	CTailEffectBelt::CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vP
 	if( m_pTexture == NULL )	return 1;
 	TAIL *pTail;
 	
-	// 꼬리 갯수가 맥스치를 넘치 않게.
+	// Make sure the number of tails does not exceed the max.
 	if( m_nMaxTail >= MAX_TAIL )		return 0;
     
-    if( m_pTailsFree )		// 비어있는 파티클 포인터가 있는가.
+    if( m_pTailsFree )		// Is there an empty particle pointer.
     {
-        pTail = m_pTailsFree;		// 생성될 파티클을 비어있는 포인터로 설정.
-        m_pTailsFree = pTail->m_pNext;	// 파티클 리스트에 추가.
+        pTail = m_pTailsFree;		// Set the particle to be created to the empty pointer.
+        m_pTailsFree = pTail->m_pNext;	// Add to the particle list.
     }
     else
     {
@@ -113,12 +113,12 @@ int	CTailEffectBelt::CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vP
 			m_nPoolPtr = 0;
     }
 	
-    pTail->m_pNext = m_pTails;	// 새로 생성된 꼬리의 다음노드에 현재 꼬리 설정.
-    m_pTails = pTail;			// 새로 생성된 꼬리을 현재 노드에 설정.
-    m_nMaxTail++;				// 꼬리 개수 증가.
+    pTail->m_pNext = m_pTails;	// Set the current tail as the next node of the newly created tail.
+    m_pTails = pTail;			// Set the newly created tail as the current node.
+    m_nMaxTail++;				// Increase tail count.
 	
 	
-    pTail->m_vPos1 = vPos1;		// 꼬리좌표 1
+    pTail->m_vPos1 = vPos1;		// Tail coordinate 1
     pTail->m_vPos2 = vPos2;		// 2
 	
 	pTail->m_clrDiffuse = D3DXCOLOR( 1.0f,   1.0f,   1.0f,   1.0f );
@@ -148,13 +148,13 @@ HRESULT CTailEffectBelt::FrameMove( void )
 //		pTail->m_fFade += 0.030f;
 		pTail->m_fFade += m_fFadeSpeed;
 		
-//		pTail->m_vPos;		// 꼬리는 최초좌표가 변하지않음.
+//		pTail->m_vPos;		// The tail's initial coordinates do not change.
 		
         if( pTail->m_fFade > 2.0f )
             pTail->m_fFade = 2.0F;
 		
         // Kill old Tails
-		// 희미해져 사라졌을때는 삭제됨.
+		// Deleted when it fades away.
         if( pTail->m_fFade >= 2.0f )
         {
             // Kill Tail
@@ -204,10 +204,10 @@ HRESULT CTailEffectBelt::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( m_bActive == FALSE )	return S_OK;
 	if( m_pTexture == NULL )	return S_OK;
 	if( m_pVB )					
-		return S_OK;		// 이미 할당되어 있으면 다시 할당 안함.
+		return S_OK;		// If already allocated, do not allocate again.
     HRESULT hr;
 	
-    if(FAILED(hr = pd3dDevice->CreateVertexBuffer( (MAX_TAIL * 2) *		// 꼬랑지리스트 하나당 버텍스2개기땜에 * 2
+    if(FAILED(hr = pd3dDevice->CreateVertexBuffer( (MAX_TAIL * 2) *		// Each tail list entry has 2 vertices, so * 2
 													sizeof(TAILVERTEX), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, 
 													TAILVERTEX::FVF, D3DPOOL_DEFAULT, &m_pVB, NULL )))
 	{
@@ -236,7 +236,7 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	if( m_bActive == FALSE )	return E_FAIL;
 	if( m_pTexture == NULL )	return E_FAIL;
-	if( m_nMaxTail < 2 )		return E_FAIL;		// 꼬리는 최소 2개노드(버텍스4개)가 있어야 삼각형스트립 2개를 만들어 낼수 있다.
+	if( m_nMaxTail < 2 )		return E_FAIL;		// A tail needs at least 2 nodes (4 vertices) to make 2 triangle strips.
 
 	D3DXMATRIX mWorld;
 	D3DXMatrixIdentity( &mWorld );
@@ -295,8 +295,8 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
     while( pTail )
 	{
-        vPos1 = pTail->m_vPos1;		// 꼬리좌표 1
-		vPos2 = pTail->m_vPos2;		// 꼬리좌표 2
+        vPos1 = pTail->m_vPos1;		// Tail coordinate 1
+		vPos2 = pTail->m_vPos2;		// Tail coordinate 2
 
 		if( pTail->m_fFade > 1.0f )
 			fFade = 2.0f - pTail->m_fFade;
@@ -308,7 +308,7 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		if( nCount & 1 )	fTy = 1.0f;
 		else				fTy = 0.0f;
 
-		// 버텍스 버퍼로 옮김.
+		// Move into the vertex buffer.
 		pVertices->v     = vPos1;
 		pVertices->color = dwDiffuse;
 		pVertices->tx	= 0.0f;
@@ -354,9 +354,9 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 #endif
 
     // Render any remaining particles
-    if( dwNumTailsToRender )		// 위에서 512개씩 출력해주고 남은 버텍스들을 여기서 마저 다 그려줌.
+    if( dwNumTailsToRender )		// 512 are output at a time above; draw the remaining vertices here.
     {
-		if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, m_dwBase, (dwNumTailsToRender * 2) - 2 )))	// 트라이앵글 스트립은 프리미티브 개수가 버텍스개수 - 2이다.
+		if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, m_dwBase, (dwNumTailsToRender * 2) - 2 )))	// For a triangle strip, the primitive count is vertex count - 2.
 			return hr;
     }
 	
@@ -390,7 +390,7 @@ void CTailEffectModel::Init( void )
 	m_nMaxTail   = 0;
 }
 
-// 할당한 메모리들은 그대로 두고 초기화
+// Reset while keeping the allocated memory as is
 void CTailEffectModel::Clear( void )
 {
 	m_bActive	= FALSE;
@@ -418,13 +418,13 @@ void CTailEffectModel::Create( int nType, FLOAT fFadeSpeed )
 }
 
 //
-// 꼬리 하나를 생성시킴.
+// Create one tail.
 //
 int	CTailEffectModel::CreateTail( D3DXMATRIX* mWorld )
 {
 	if( m_bActive == FALSE )	return 1;
 	
-	// 꼬리 갯수가 맥스치를 넘치 않게.
+	// Make sure the number of tails does not exceed the max.
 	if( m_vecTail.size() > MAX_TAIL )		return 0;
 
 	TAILMODEL Tail;
@@ -434,7 +434,7 @@ int	CTailEffectModel::CreateTail( D3DXMATRIX* mWorld )
 
 	m_vecTail.push_back( Tail );
 	
-    m_nMaxTail++;				// 꼬리 개수 증가.
+    m_nMaxTail++;				// Increase tail count.
 
 	return 1;
 }
@@ -546,7 +546,7 @@ void CTailEffectMng::Init( void )
 
 void CTailEffectMng::Destroy( void )
 {
-	// 이곳에 파괴 코드를 넣으셈.
+	// Put the destruction code here.
 	
 	Init();
 }
@@ -576,7 +576,7 @@ HRESULT CTailEffectMng::InvalidateDeviceObjects( void )
 }
 
 //
-// 파티클 하나 생성.
+// Create one particle.
 //
 CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, int nType, FLOAT fFadeSpeed )
 {
@@ -592,9 +592,9 @@ CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 		
 		//if( m_TailEffects[ i ]->IsActive() == TRUE )	continue;
 
-		m_TailEffects[ i ]->Create( nType, fFadeSpeed );		// 꼬리메모리 할당하고
-		m_TailEffects[ i ]->InitDeviceObjects( pd3dDevice, szFileName );	// 텍스쳐 읽고
-		m_TailEffects[ i ]->RestoreDeviceObjects( pd3dDevice );	// 버텍스 버퍼 할당하고.
+		m_TailEffects[ i ]->Create( nType, fFadeSpeed );		// Allocate tail memory, and
+		m_TailEffects[ i ]->InitDeviceObjects( pd3dDevice, szFileName );	// read the texture, and
+		m_TailEffects[ i ]->RestoreDeviceObjects( pd3dDevice );	// allocate the vertex buffer.
 		m_nMaxType ++;
 		return m_TailEffects[ i ];
 	}
@@ -602,7 +602,7 @@ CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 	return NULL;
 }
 
-// pTail을 찾아서 지움.
+// Find and delete pTail.
 int		CTailEffectMng::Delete( CTailEffect *pTail )
 {
 	int		i;
@@ -610,7 +610,7 @@ int		CTailEffectMng::Delete( CTailEffect *pTail )
 	{
 		if( m_TailEffects[i] == pTail )
 		{
-			m_TailEffects[i]->Destroy();		// 메모리는 재할당하지 않고 초기화만 시킨다.
+			m_TailEffects[i]->Destroy();		// Memory is not reallocated, only reset.
 			SAFE_DELETE( m_TailEffects[i] );
 			m_nMaxType --;
 			return 1;

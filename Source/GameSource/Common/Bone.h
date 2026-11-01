@@ -4,7 +4,7 @@
 #include <d3dx9.h>
 #include "file.h"
 
-#define		MAX_VS_BONE		28		// VS에서 최대사용가능한 뼈대레지스터의 개수.
+#define		MAX_VS_BONE		28		// Maximum number of bone registers usable in the VS.
 
 struct BONE;
 struct BONE
@@ -17,40 +17,40 @@ struct BONE
 		::memset( &m_mLocalTM, 0, sizeof( m_mLocalTM ) );
 	}
 
-	BONE		*m_pParent;			// 상위 부모 노드
+	BONE		*m_pParent;			// Upper parent node
 
-//	int			m_nID;				// 계층순서 대로 부여된 번호 - 어차피 필요없을거 같다.
-	int			m_nParentIdx;		// 부모 인덱스
-	char		m_szName[32];		// * 스트링형태의 노드 이름
-	D3DXMATRIX		m_mTM;		// ase원본 TM
-	D3DXMATRIX		m_mInverseTM;	// * 미리 변환된 인버스TM 
-	D3DXMATRIX		m_mLocalTM;	// * 미리변환된 로컬 TM
+//\tint\t\t\tm_nID;\t\t\t\t// Number assigned in hierarchy order - it seems unnecessary anyway.
+	int			m_nParentIdx;		// Parent index
+	char		m_szName[32];		// * Node name as a string
+	D3DXMATRIX		m_mTM;		// ase original TM
+	D3DXMATRIX		m_mInverseTM;	// * Pre-transformed inverse TM
+	D3DXMATRIX		m_mLocalTM;	// * Pre-transformed local TM
 };
 
 #define MAX_MDL_EVENT		8	// #event xx
 
 //
-// 본셋트의 구조
+// Bone set structure
 class CBones
 {
 public:
-	int		m_nID;				// 본의 고유 ID(파일내에 있다)
-	char	m_szName[64];		// 본의 파일명 - 나중에 이건 빠진다.
-	int		m_nMaxBone;			// 뼈대 갯수
-	BONE	*m_pBones;			// 뼈대 리스트
-	int		m_bSendVS;			// 본개수가 MAX_VS_BONE보다 적은지...
+	int		m_nID;				// Unique ID of the bone (stored in the file)
+	char	m_szName[64];		// File name of the bone - this will be removed later.
+	int		m_nMaxBone;			// Bone count
+	BONE	*m_pBones;			// Bone list
+	int		m_bSendVS;			// Whether the bone count is less than MAX_VS_BONE...
 
-	D3DXMATRIX	m_mLocalRH;		// 오른손 무기의 RHand로부터의 상대TM
-	D3DXMATRIX	m_mLocalLH;		// 오른손 무기의 LHand로부터의 상대TM
-	D3DXMATRIX	m_mLocalShield;	// 방패의 LForeArm으로부터의 상대TM
-	D3DXMATRIX	m_mLocalKnuckle;	// 너클.
-	int		m_nRHandIdx;		// 오른손 인덱스
-	int		m_nLHandIdx;		// 왼손 인덱스
-	int		m_nRArmIdx;			// 오른손 팔뚝
-	int		m_nLArmIdx;			// 왼손 팔뚝 인덱스.
+	D3DXMATRIX	m_mLocalRH;		// TM of the right-hand weapon relative to RHand
+	D3DXMATRIX	m_mLocalLH;		// TM of the right-hand weapon relative to LHand
+	D3DXMATRIX	m_mLocalShield;	// TM of the shield relative to LForeArm
+	D3DXMATRIX	m_mLocalKnuckle;	// Knuckle.
+	int		m_nRHandIdx;		// Right hand index
+	int		m_nLHandIdx;		// Left hand index
+	int		m_nRArmIdx;			// Right forearm
+	int		m_nLArmIdx;			// Left forearm index.
 	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];	
-//	BONE	*m_pEventParent[MAX_MDL_EVENT];	// 이벤트 좌표들 부모
-	int		m_nEventParentIdx[MAX_MDL_EVENT];	// 이벤트좌표들 부모인덱스.
+//\tBONE\t*m_pEventParent[MAX_MDL_EVENT];\t// Parents of the event coordinates
+	int		m_nEventParentIdx[MAX_MDL_EVENT];	// Parent indices of the event coordinates.
 	
 private:
 	void Init( void );
@@ -60,10 +60,10 @@ public:
 	CBones();
 	~CBones();
 
-//	BONE	*FindBone( int nID );								// nID값을 가지는 본을 찾음
+//\tBONE\t*FindBone( int nID );\t\t\t\t\t\t\t\t// Find the bone with the nID value
 	BONE	*GetBone( int nIdx ) { return &m_pBones[ nIdx ]; }
 
-	int		LoadBone( LPCTSTR szFileName );		// 실제로 본 파일을 읽음
+	int		LoadBone( LPCTSTR szFileName );		// Actually read the bone file
 };
 
 
@@ -84,7 +84,7 @@ public:
 	void	Init( void );
 	void	Destroy( void );
 
-	CBones *LoadBone( LPCTSTR szFileName );									// Bone파일을 읽어서 메모리에 적재시킨다.
+	CBones *LoadBone( LPCTSTR szFileName );									// Read the Bone file and load it into memory.
 
 };
 
@@ -101,9 +101,9 @@ extern CBonesMng		g_BonesMng;
 ////////////////
 ////////////////
 //////////////////////////////////////////////////////////////////////////////////////////////////////
-#define		MA_HIT			(0x00000001)		// 타점
-#define		MA_SOUND		(0x00000002)		// 소리
-#define		MA_QUAKE		(0x00000004)		// 지진.
+#define		MA_HIT			(0x00000001)		// Hit point
+#define		MA_SOUND		(0x00000002)		// Sound
+#define		MA_QUAKE		(0x00000004)		// Earthquake.
 struct TM_ANIMATION
 {
 	TM_ANIMATION() : m_vPos( D3DXVECTOR3( 0, 0, 0 ) )		{	::memset( &m_qRot, 0, sizeof( m_qRot ) ); 		}
@@ -112,8 +112,8 @@ struct TM_ANIMATION
 	D3DXVECTOR3			m_vPos;
 };
 
-// 모션은 본과 밀접한 관계가 있다.  본과 크기가 같고, 같은 본에서 나온 모션이 아니면 오동작 할 수가있다.
-// 캐릭터 동작하나에 대한 클래스
+// A motion is closely tied to a bone.  If the size differs from the bone or the motion did not come from the same bone, it may malfunction.
+// Class for a single character motion
 struct	BONE_FRAME
 {
 	BONE_FRAME() : m_pFrame( NULL )  { ::memset( &m_mLocalTM, 0, sizeof( m_mLocalTM ) ); }
@@ -121,30 +121,30 @@ struct	BONE_FRAME
 	D3DXMATRIX		m_mLocalTM;
 };
 
-// 각 프레임의 속성들
+// Attributes of each frame
 struct	MOTION_ATTR
 {
 	MOTION_ATTR() : m_dwAttr( 0 ), m_nSndID( 0 ), m_fFrame( 0.0 ) {}
 	DWORD	m_dwAttr;
 //	char	m_szFileName[32];
-	int		m_nSndID;		// 사운드 리소스 아이디
-	float	m_fFrame;		// 소숫점 단위의 정확한 프레임 번호 
+	int		m_nSndID;		// Sound resource ID
+	float	m_fFrame;		// Exact frame number in decimal units
 };
 
 class CMotion
 {
 private:
-	TM_ANIMATION	*m_pMotion;			// 뼈대순서대로 각각의 애니메이션이 들어있다.  애니가 없는 뼈대는 LocalTM만 있다.
-	MOTION_ATTR		*m_pAttr;			// 프레임크기만큼 할당.  각 프레임속성.
-	int		m_nMaxFrame;				// 모션 프레임수
+	TM_ANIMATION	*m_pMotion;			// Contains each animation in bone order.  Bones without animation have only LocalTM.
+	MOTION_ATTR		*m_pAttr;			// Allocated by frame size.  Attributes of each frame.
+	int		m_nMaxFrame;				// Motion frame count
 public:
-	int		m_nID;						// 모션의 고유 ID(파일내에 있다)
-	char	m_szName[64];				// 모션 파일명 - 나중에 이건 빠진다.
+	int		m_nID;						// Unique ID of the motion (stored in the file)
+	char	m_szName[64];				// Motion file name - this will be removed later.
 	float	m_fPerSlerp;				//
-	int		m_nMaxBone;					// 이것은 어디까지나 확인용 변수일뿐이다.  실제 본의 갯수가 필요하다면 CBone에서 읽어야 한다.
-	D3DXVECTOR3	m_vPivot;				// 0,0,0(발)기준에서 골반(루트)의 좌표.  0번키의 좌표와 같다.
-	BONE_FRAME	*m_pBoneFrame;		// 뼈대갯수 만큼 할당. 로딩이 끝난후 사용하기 좋도록 포인터를 재배치한다.  프레임이 없는곳은 NULL
-	BONE		*m_pBoneInfo;		// 뼈대구성정보
+	int		m_nMaxBone;					// This is only a variable for verification.  If you need the actual bone count, read it from CBone.
+	D3DXVECTOR3	m_vPivot;				// Coordinates of the pelvis (root) relative to 0,0,0 (feet).  Same as the coordinates of key 0.
+	BONE_FRAME	*m_pBoneFrame;		// Allocated by bone count. Pointers are rearranged after loading for convenient use.  NULL where there are no frames
+	BONE		*m_pBoneInfo;		// Skeleton structure info
 	int		m_nMaxEvent;
 	D3DXVECTOR3	m_vEvent[4];
 	D3DXVECTOR3		*m_pPath;			// path
@@ -165,7 +165,7 @@ public:
 	{ 
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_HIT )
-			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// 이전 프레임이랑 현재 프레임 사이에 타점이 들어있었는가.
+			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
 				return pAttr->m_dwAttr;
 			return 0;
 	}
@@ -173,7 +173,7 @@ public:
 	{ 
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_SOUND )
-			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// 이전 프레임이랑 현재 프레임 사이에 타점이 들어있었는가.
+			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
 				return pAttr;
 			return NULL;
 	}
@@ -181,7 +181,7 @@ public:
 	{ 
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_QUAKE )
-			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// 이전 프레임이랑 현재 프레임 사이에 타점이 들어있었는가.
+			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
 				return pAttr->m_dwAttr;
 			return 0;
 	}
@@ -194,7 +194,7 @@ public:
 	TM_ANIMATION*	GetFrame( int nNumFrm ) { return &m_pMotion[nNumFrm]; }
 	int		GetMaxFrame( void ) { return m_nMaxFrame; }
 
-	int		LoadMotion( LPCTSTR strFileName );			// 파일에서 모션파일을 읽음
+	int		LoadMotion( LPCTSTR strFileName );			// Read the motion file from the file
 	void	ReadTM( CResFile *file, int nNumBone, int nNumFrame );
 
 	void	AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, float fFrameCurrent, int nNextFrame, int nFrameOld, BOOL bMotionTrans, float fBlendWeight );
@@ -214,7 +214,7 @@ public:
 	void	Init( void );
 	void	Destroy( void );
 
-	CMotion	*LoadMotion( LPCTSTR strFileName );			// 동작을 메모리에 적재한다.  중복해서 올리지 않는다.
+	CMotion	*LoadMotion( LPCTSTR strFileName );			// Load the motion into memory.  Does not load duplicates.
 };
 
 extern CMotionMng		g_MotionMng;

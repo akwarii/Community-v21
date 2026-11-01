@@ -69,7 +69,7 @@ public:
     HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
-#define		MAX_PARTICLE_TYPE	32		// 최대 파티클 종류.
+#define		MAX_PARTICLE_TYPE	32		// maximum particle types.
 
 class CParticleMng
 {

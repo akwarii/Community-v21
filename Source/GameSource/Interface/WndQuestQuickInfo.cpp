@@ -216,15 +216,15 @@ BOOL CWndQuestQuickInfo::Process( void )
 	}
 
 	CRect rtQuickInfoApplet = GetWindowRect();
-	static const int REVISION_RECT_LEFT = 4; // Rect가 실제 윈도우보다 4픽셀 정도 오른쪽으로 치우쳐져 있는 것을 보정
-	static const int REVISION_RECT_UP = 22; // Rect가 실제 윈도우보다 22픽셀 정도 내려가 있는 것을 보정
+	static const int REVISION_RECT_LEFT = 4; // Correct for the Rect being about 4 pixels to the right of the actual window
+	static const int REVISION_RECT_UP = 22; // Correct for the Rect being about 22 pixels lower than the actual window
 	rtQuickInfoApplet.left -= REVISION_RECT_LEFT;
 	rtQuickInfoApplet.right -= REVISION_RECT_LEFT;
 	rtQuickInfoApplet.top -= REVISION_RECT_UP;
 	rtQuickInfoApplet.bottom -= REVISION_RECT_UP;
 	CPoint ptMouse = GetMousePoint();
 
-	//gmpbigsun ( On mouse 검사 루틴 수정 )
+	//gmpbigsun ( On mouse check routine fix )
 	ClientToScreen( &ptMouse );
 	if( this == IsOnWndBase2( ptMouse ) )
 		m_bOnSurface = TRUE;
@@ -341,11 +341,11 @@ void CWndQuestQuickInfo::PaintFrame( C2DRender* p2DRender )
 //-----------------------------------------------------------------------------
 void CWndQuestQuickInfo::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
-	static const int TILE_TEXTURE_SIZE_XY = 16; // 타일 텍스처 사이즈
-	static const int MINIMUM_TILE_NUMBER_X = 8; // 가장 작은 윈도우일 때, 타일 텍스처의 가로 크기
-	static const int MINIMUM_TILE_NUMBER_Y = 6; // 가장 작은 윈도우일 때, 타일 텍스처의 세로 크기
-	static const int MAXIMUM_TILE_NUMBER_X = 48; // 가장 큰 윈도우일 때, 타일 텍스처의 가로 크기
-	static const int MAXIMUM_TILE_NUMBER_Y = 34; // 가장 큰 윈도우일 때, 타일 텍스처의 세로 크기
+	static const int TILE_TEXTURE_SIZE_XY = 16; // Tile texture size
+	static const int MINIMUM_TILE_NUMBER_X = 8; // Tile texture width at the smallest window
+	static const int MINIMUM_TILE_NUMBER_Y = 6; // Tile texture height at the smallest window
+	static const int MAXIMUM_TILE_NUMBER_X = 48; // Tile texture width at the largest window
+	static const int MAXIMUM_TILE_NUMBER_Y = 34; // Tile texture height at the largest window
 	AdjustMinRect( &rectWnd, TILE_TEXTURE_SIZE_XY * MINIMUM_TILE_NUMBER_X, TILE_TEXTURE_SIZE_XY * MINIMUM_TILE_NUMBER_Y );
 	AdjustMaxRect( &rectWnd, TILE_TEXTURE_SIZE_XY * MAXIMUM_TILE_NUMBER_X, TILE_TEXTURE_SIZE_XY * MAXIMUM_TILE_NUMBER_Y );
 

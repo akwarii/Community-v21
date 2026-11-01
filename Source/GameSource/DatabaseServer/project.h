@@ -77,7 +77,7 @@ private:
 public:
 	CIndexArray<SkillProp>	m_aPropSkill;
 	int						m_nMoverPropSize;
-	MoverProp*				m_pPropMover;	// m_aPropMover배열에 메모리 침범이 있어서 수정함.04.10.14
+	MoverProp*				m_pPropMover;	// Fixed because of a memory overrun in the m_aPropMover array. 04.10.14
 	CIndexArray< tagColorText >	m_colorText;
 
 	CEventLua	m_EventLua;
@@ -89,21 +89,21 @@ public:
 	EXPPARTY	m_aExpParty[MAX_PARTYLEVEL];
 	EXPCHARACTER m_aExpCharacter[MAX_EXPCHARACTER];
 
-	FLOAT m_fItemDropRate;			// 몬스터 아이템 드롭률
-	FLOAT m_fGoldDropRate;			// 몬스터 페냐 드롭률
-	FLOAT m_fMonsterExpRate;		// 몬스터 경험치룰
-	FLOAT m_fMonsterHitRate;		// 몬스터 공격률
-	FLOAT m_fShopCost;				// 상점가격
+	FLOAT m_fItemDropRate;			// Monster item drop rate
+	FLOAT m_fGoldDropRate;			// Monster Penya drop rate
+	FLOAT m_fMonsterExpRate;		// Monster experience rate
+	FLOAT m_fMonsterHitRate;		// Monster attack rate
+	FLOAT m_fShopCost;				// Shop price
 
 	DWORD	m_dwConvMode;
 
 	
 #ifdef __S1108_BACK_END_SYSTEM
-	FLOAT m_fMonsterRebirthRate;	// 몬스터 리스폰률
-	FLOAT m_fMonsterHitpointRate;	// 몬스터 생명력률
-	FLOAT m_fMonsterAggressiveRate; // 선공몬스터률
-	FLOAT m_fMonsterRespawnRate;	// 몬스터 리스폰률
-	BOOL  m_bBaseGameSetting;		// 게임셑팅 완료
+	FLOAT m_fMonsterRebirthRate;	// Monster respawn rate
+	FLOAT m_fMonsterHitpointRate;	// Monster HP rate
+	FLOAT m_fMonsterAggressiveRate; // Aggressive monster rate
+	FLOAT m_fMonsterRespawnRate;	// Monster respawn rate
+	BOOL  m_bBaseGameSetting;		// Game setting complete
 	BOOL  m_bBackEndSystem;
 	MONSTER_RESPAWN	m_aMonsterRespawn[MAX_RESPAWN];		// Respawn
 	MONSTER_RESPAWN n_aAddRespawn[MAX_RESPAWN];

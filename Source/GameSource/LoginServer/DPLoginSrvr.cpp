@@ -397,7 +397,7 @@ void CDPLoginSrvr::OnAuthQuery( CAr & /*ar*/, DPID /*dpid*/ )
 // 		DWORD dwError	= pUser->m_csa.CheckAuthAnswer();
 // 		if( dwError == ERROR_SUCCESS )
 // 		{
-// 			pUser->SetAuth( TRUE );		// ÀÎÁõµÊ 
+// 			pUser->SetAuth( TRUE );		// Authenticated
 // 		}
 // 		else
 // 		{

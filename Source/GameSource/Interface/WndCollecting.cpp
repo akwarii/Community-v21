@@ -38,7 +38,7 @@ CCollectingWnd::~CCollectingWnd()
 
 void CCollectingWnd::OnDraw( C2DRender* p2DRender ) 
 { 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	//if( m_pElem == NULL)
 	//return;
     if(!g_pPlayer) return;
@@ -110,7 +110,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	CRect rectTemp;
 	LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM1 );
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
-	// 뷰포트 세팅 
+	// Viewport setup 
 	D3DVIEWPORT9 viewport;
 
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
@@ -141,7 +141,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetViewport(&viewport);
 
-	// 프로젝션 
+	// Projection 
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -170,7 +170,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// 랜더링 
+	// Rendering 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
@@ -190,7 +190,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot);
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 */
-/* 이펙트.. 문제가 좀 있어서 요구하기 전까지는 일단 보류
+/* Effect.. there are some problems, so on hold until requested
 	if(m_pSfx) 
 	{
 		CMover* pPlayer	= CMover::GetActiveMover();
@@ -294,8 +294,8 @@ HRESULT CCollectingWnd::DeleteDeviceObjects()
 void CCollectingWnd::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-//sun: 11, 채집 시스템
-	// 여기에 코딩하세요
+//sun: 11, Gathering system
+	// Code here
 	if(!g_pPlayer) return;
 	FLItemElem* pCollector = g_pPlayer->GetCollector();
 
@@ -353,7 +353,7 @@ void CCollectingWnd::OnInitialUpdate()
 		m_pModel->InitDeviceObjects( g_Neuz.GetDevice() );*/
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -369,7 +369,7 @@ BOOL CCollectingWnd::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 
 void  CCollectingWnd::Update()
 {
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	if(!g_pPlayer) return;
 	FLItemElem* pCollector = g_pPlayer->GetCollector();
 
@@ -391,8 +391,8 @@ BOOL CCollectingWnd::Process()
 
 
 //---------------------------------------------------------------------------------------------
-// 버튼 설정
-// param	: 시작했는가?
+// Button setup
+// param	: Has it started?
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
 BOOL CCollectingWnd::SetButtonCaption(bool bIsStart)
@@ -441,7 +441,7 @@ void CCollectingWnd::OnLButtonDown( UINT nFlags, CPoint point )
 } 
 BOOL CCollectingWnd::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	//sun: 11, 채집 시스템
+	//sun: 11, Gathering system
 	if(!g_pPlayer) return FALSE;
 	switch(nID)
 	{
@@ -479,7 +479,7 @@ BOOL CCollectingWnd::OnEraseBkgnd(C2DRender* p2DRender)
 
 void CCollectingWnd::OnMouseWndSurface( CPoint point )
 {
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	CRect DrawRect 		= m_BetteryRect;
 
 

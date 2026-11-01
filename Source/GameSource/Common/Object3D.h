@@ -36,7 +36,7 @@ enum VBTYPE
 
 struct	INDEX_BUFFER
 {
-	int		nIdx;				// 버텍스 리스트의 인덱스
+	int		nIdx;				// index into the vertex list
 	D3DXVECTOR3		normal;
 };
 
@@ -80,28 +80,28 @@ struct NORMALVERTEX_BUMP
 
 struct	MATERIAL_BLOCK
 {
-	int		m_nStartVertex;			// 버텍스 버퍼에서의 시작 인덱스
-	int		m_nPrimitiveCount;		// 프리미티브(삼각형)갯수
-	int		m_nTextureID;			// 텍스쳐 번호
+	int		m_nStartVertex;			// start index in the vertex buffer
+	int		m_nPrimitiveCount;		// primitive (triangle) count
+	int		m_nTextureID;			// texture number
 //	int		m_n2Side;				// 2 side render block
 //	int		m_nReflect;
 //	int		m_nOpacity;
 	DWORD	m_dwEffect;
-	int		m_nAmount;		// 투명도
+	int		m_nAmount;		// opacity
 	int		m_nMaxUseBone;
 	int		m_UseBone[MAX_VS_BONE];
 };
 
 struct GMOBJECT;
 //
-// 버텍스와 면정보를 갖는 메쉬형태의 데이타 구조
+// mesh-type data structure holding vertex and face information
 // Geometry Object
 //
 struct GMOBJECT		// base object
 {
 	GMTYPE	m_Type;					// GMOBJECT Type
 	int			m_nVertexSize;		// sizeof(FVF)
-	DWORD		m_dwFVF;			// FVF 포맷
+	DWORD		m_dwFVF;			// FVF format
 	int			m_nMaxUseBone;		
 	int			m_UseBone[ MAX_VS_BONE ];
 	int			m_nID;
@@ -113,70 +113,70 @@ struct GMOBJECT		// base object
 	int			m_nMaxFaceList;				// read
 	int			m_nMaxMtrlBlk;				// read
 	int			m_nMaxMaterial;				// read
-	GMTYPE		m_ParentType;				// 부모의 타입
-	int			m_nParentIdx;				// read		// 스킨일땐 본의 인덱스가 되고 일반일땐 GMOBJECT의 인덱스
-	GMOBJECT*	m_pParent;					// 부모, 바이페드를 부모로 가진 링크메시는 이걸안쓴다.
+	GMTYPE		m_ParentType;				// parent type
+	int			m_nParentIdx;				// read		// for skin it is the bone index, for normal it is the GMOBJECT index
+	GMOBJECT*	m_pParent;					// link meshes whose parent is a biped do not use this.
 	D3DXMATRIX		m_mLocalTM;			// read
-	D3DXMATRIX		m_mInverseTM;			// read 미리 변환된 인버스TM 
+	D3DXMATRIX		m_mInverseTM;			// read pre-transformed inverse TM 
 
-	D3DXVECTOR3		*m_pVertexList;			// read 각 관절에 대해 Local좌표가 들어감
+	D3DXVECTOR3		*m_pVertexList;			// read local coordinates for each joint go here
 //	INDEX_BUFFER	*m_pIndexBuffer;		// read 
-	int				*m_pPhysiqueVertex;		// read 피지크, 각 버텍스 피지x크들이 참조하는 본 ID
+	int				*m_pPhysiqueVertex;		// read physique, the bone ID referenced by each vertex's physique
 	MATERIAL_BLOCK	*m_pMtrlBlk;			// read
-	LPDIRECT3DTEXTURE9	*m_pMtrlBlkTexture;		// 매터리얼 블럭내 텍스쳐포인터
+	LPDIRECT3DTEXTURE9	*m_pMtrlBlkTexture;		// texture pointer in the material block
 
 #ifdef __YENV
 	VBTYPE		m_VBType;
-	LPDIRECT3DTEXTURE9	*m_pNormalTexture;		// 노말맵(범프용)
-	LPDIRECT3DTEXTURE9	*m_pNoSpecTexture;		// 노스팩큘러맵(범프용)
+	LPDIRECT3DTEXTURE9	*m_pNormalTexture;		// normal map (for bump)
+	LPDIRECT3DTEXTURE9	*m_pNoSpecTexture;		// no-specular map (for bump)
 #endif //__YENV
 	
-	TM_ANIMATION	*m_pFrame;				// 애니메이션이 있으면 프레임수만큼 있다
+	TM_ANIMATION	*m_pFrame;				// if there is an animation, there are as many as the frame count
 
 	D3DXVECTOR3		m_vBBMin, m_vBBMax;			// read bound box min, max
 //	D3DXVECTOR3		m_vBBVList[8];				// read bound box vlist
 
-	int				m_bMaterial;				// MES파일에 매터리얼이 있었는지?.  저장을 위해서 백업 받아둠
-	MATERIAL		m_MaterialAry[16];			// MES에 저장되어 있던 Material정보.  Save때나 다시 매터리얼을 셋팅 해야할 필요가 있을때 사용
+	int				m_bMaterial;				// did the MES file have materials? Backed up for saving
+	MATERIAL		m_MaterialAry[16];			// Material info stored in the MES. Used when saving or when materials need to be set again
 
-	// void*의 VB를 쓸땐 항상 캐스팅을 할것.
+	// always cast when using the void* VB.
 //	NORMALVERTEX	*m_ptempVB;
-	void			*m_pVB;			// Indexed용 버텍스 버퍼 - 버텍스 리스트와 다른점은 좌표는 같으나 TU,TV가 다른 버텍스들을 따로 빼낸것이다. matIdx는 가지고 있지 않다.
+	void			*m_pVB;			// vertex buffer for Indexed - differs from the vertex list in that vertices with the same coordinates but different TU,TV are extracted separately. It does not have matIdx.
 
-	WORD			*m_pIB;			// 인덱스 버퍼, m_pIIndexBuffer의 복사본.
-	WORD			*m_pIIB;		// m_pVB가 어느 m_pVertexList에 대응되는지에 대한 인덱스, m_nMaxIVB, 스키닝에 쓰임.  버텍스 버퍼와 버텍스리스트의 크기가 다르기때문에 이런게 필요하다.
+	WORD			*m_pIB;			// index buffer, copy of m_pIIndexBuffer.
+	WORD			*m_pIIB;		// index of which m_pVertexList each m_pVB corresponds to, m_nMaxIVB, used for skinning. Needed because the vertex buffer and vertex list sizes differ.
 	int				m_nMaxVB;
 	int				m_nMaxIB;
 
-	// 스킨형 오브젝트일때는 VB는 NULL이다. 외부지정VB를 따로 써야 한다.
-	LPDIRECT3DVERTEXBUFFER9		m_pd3d_VB;		// Indexed용 VB
-	LPDIRECT3DINDEXBUFFER9		m_pd3d_IB;		// Indexed용 IB
+	// for skin-type objects VB is NULL. An externally specified VB must be used separately.
+	LPDIRECT3DVERTEXBUFFER9		m_pd3d_VB;		// VB for Indexed
+	LPDIRECT3DINDEXBUFFER9		m_pd3d_IB;		// IB for Indexed
 
-	// temporary - 일시적으로 write함.
-//	SKINVERTEX		*_pVB;					// 스키닝오브젝트에만 사용. d3d_VB와 같은 내용. 장차 사라질지도...
+	// temporary - written temporarily.
+//	SKINVERTEX		*_pVB;					// used only for skinning objects. Same content as d3d_VB. May disappear in the future...
 	
 
 };
 
 //
-// 3D 오브젝트
-// 인간, 몬스터, 나무, 회전관람차 등.....
-// Object3D는 GMOBJECT들로써 구성된다.  클래스내에선 편의상 Object로 부른다.
-// o3d파일 이다.
-// 3D 오브젝트 데이타의 최소단위.
+// 3D object
+// humans, monsters, trees, Ferris wheels, etc.....
+// Object3D is composed of GMOBJECTs. Within the class they are called Object for convenience.
+// it is an o3d file.
+// smallest unit of 3D object data.
 // 
 //
 /*
-여러가지 유형
-* 스킨,스킨,스킨,일반,일반,일반
-. 스킨들은 한셋트의 본에만 영향을 받음.
-. 일반들은 각자 최종업데이트용 매트릭스를 가짐.
+Various types
+* skin,skin,skin,normal,normal,normal
+. skins are affected by only one set of bones.
+. normals each have their own matrix for the final update.
 
-스킨
-. 본에만 영향 받음.
+skin
+. affected only by bones.
 
-일반,일반,일반,일반,일반
-. 각자 매트릭스를 가짐.
+normal,normal,normal,normal,normal
+. each has its own matrix.
 
 */
 
@@ -190,62 +190,62 @@ struct LOD_GROUP
 {
 	int			m_nMaxObject;
 	GMOBJECT*	m_pObject;		// sizeof(GMOBJECT) * m_nMaxObject
-	// 계층구조 애니메이션후 갱신된 매트릭스들이 담길 임시버퍼 m_nMaxObject만큼 생성. 
-	// 만약 스킨만 있는 오브젝트라면 이것은 생성되지 않는다.
+	// temporary buffer to hold the matrices updated after hierarchical animation, created for m_nMaxObject. 
+	// if the object has only skins, this is not created.
 	D3DXMATRIX	*_mUpdate;
 };
 
 class CObject3D
 {
 private:
-	LOD_GROUP		*m_pGroup;		// 현재 선택된 LOD그룹
-	LOD_GROUP		m_Group[ MAX_GROUP ];		// LOD 그룹
-	D3DXMATRIX	*m_pmExternBone;	// 외부에서 지정하는 본 포인터.
-	D3DXMATRIX	*m_pmExternBoneInv;	// 외부에서 지정하는 본 Inv 포인터.
+	LOD_GROUP		*m_pGroup;		// currently selected LOD group
+	LOD_GROUP		m_Group[ MAX_GROUP ];		// LOD group
+	D3DXMATRIX	*m_pmExternBone;	// bone pointer specified externally.
+	D3DXMATRIX	*m_pmExternBoneInv;	// bone Inv pointer specified externally.
 	
-	int			m_nMaxBone;			// 이오브젝트가 사용하는 뼈대의 개수. 외부에서 뼈대를 지정할때도 이 개수와 맞는지 확인하자.
-	D3DXMATRIX	*m_pBaseBone;		// o3d내에 들어있는 디폴트 뼈대 셋트. 이미계산 끝난 matWorld리스트가 들어있다. 뼈대를 쓰지 않는다면 이것은 NULL이다.
-	D3DXMATRIX	*m_pBaseBoneInv;	// BaseBone의 Inverse. 이것은 destroy하지 앟는다.
-	CMotion		*m_pMotion;			// o3d에 본애니메이션이 포함되어 있다면 할당됨.
+	int			m_nMaxBone;			// number of bones used by this object. Also verify it matches this count when a skeleton is specified externally.
+	D3DXMATRIX	*m_pBaseBone;		// default skeleton set contained in the o3d. Holds an already calculated matWorld list. If no skeleton is used this is NULL.
+	D3DXMATRIX	*m_pBaseBoneInv;	// Inverse of BaseBone. This is not destroyed.
+	CMotion		*m_pMotion;			// allocated if the o3d contains bone animation.
 	
 	int		m_nMaxEvent;
 
-	int		m_nTextureEx;			// 몇번 텍스쳐 세트로 렌더 해야하는가.
-	MOTION_ATTR		*m_pAttr;			// 프레임크기만큼 할당.  각 프레임속성.
+	int		m_nTextureEx;			// which texture set to render with.
+	MOTION_ATTR		*m_pAttr;			// allocated for the frame count. Attributes of each frame.
 	
 public:
 	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];
 	LPDIRECT3DDEVICE9		m_pd3dDevice;
 	int		m_bSendVS;
-	int		m_bLOD;						// LOD데이타가 있는가?
-	int		m_nID;						// 오브젝트의 고유 아이디
-	int		m_nHavePhysique;			// 피지크 오브젝트를 가지고 있는가.
-	char	m_szFileName[64];			// 오브젝트 파일 명
-	GMOBJECT	m_CollObject;	// 충돌용 메시
+	int		m_bLOD;						// is there LOD data?
+	int		m_nID;						// unique ID of the object
+	int		m_nHavePhysique;			// does it have a physique object.
+	char	m_szFileName[64];			// object file name
+	GMOBJECT	m_CollObject;	// collision mesh
 	
-	// 검광지점은 인덱스로는 안되고 실제 버텍스 위치를 기록해야 할것이다.
+	// sword glow points cannot be indices; actual vertex positions must be recorded.
 	D3DXVECTOR3		m_vBBMin, m_vBBMax;			// read bound box min, max
-	D3DXVECTOR3		m_vForce1, m_vForce2;		// 검광 시작점,끝점
+	D3DXVECTOR3		m_vForce1, m_vForce2;		// sword glow start point, end point
 
-	D3DXVECTOR3		m_vForce3, m_vForce4;			// 추가지점 시작점,끝점		//sun: 9차 제련관련 (추가 검광 기능)
+	D3DXVECTOR3		m_vForce3, m_vForce4;			// additional point start, end		//sun: 9th refine related (additional sword glow feature)
 
 	float	m_fScrlU, m_fScrlV;
-	int		m_nMaxFace;					// 오브젝트들의 폴리곤 갯수 총합
-	int		m_nNoTexture;				// 텍스쳐를 사용하지 않음.
-	int		m_nNoEffect;				// 상태셋팅을 건드리지 않음.
+	int		m_nMaxFace;					// total polygon count of the objects
+	int		m_nNoTexture;				// do not use textures.
+	int		m_nNoEffect;				// do not touch the state settings.
 	
-	// 만약 자체 키프레임 애니메이션이 있을경우 사용된다.
+	// used if there is its own keyframe animation.
 //	double		m_dKPS;
 	float		m_fPerSlerp;
 	int			m_nMaxFrame;
 //	D3DXVECTOR3		m_vBBVList[8];				// read bound box vlist
 
-	int		m_nUseCnt;		// 몇번 공유되어 사용되었는가.	
+	int		m_nUseCnt;		// how many times it has been shared and used.	
 
 	FLOAT	m_fAmbient[3];
 
 #ifdef __BS_EFFECT_LUA
-	DWORD m_dwEffect_EX;	// Render effect 확장
+	DWORD m_dwEffect_EX;	// Render effect extension
 
 	struct MTE_DATA	// Multi Texturing Effect
 	{
@@ -282,9 +282,9 @@ public:
 	int		GetMaxFrame( void ) { return m_nMaxFrame; }
 	int		GetMaxBone( void )	{ return m_nMaxBone; }
 	D3DXMATRIX *GetBaseBone( void ) { return m_pBaseBone; }
-	void	SetExternBone( D3DXMATRIX *pmBone, D3DXMATRIX *pmBoneInv ) { if(m_pBaseBone == NULL) { m_pmExternBone = pmBone; m_pmExternBoneInv = pmBoneInv; } }	// 스킨만이 m_pBaseBone을 이미 할당하고 있다.
+	void	SetExternBone( D3DXMATRIX *pmBone, D3DXMATRIX *pmBoneInv ) { if(m_pBaseBone == NULL) { m_pmExternBone = pmBone; m_pmExternBoneInv = pmBoneInv; } }	// only skins have already allocated m_pBaseBone.
 //	int		Find( int nID );
-	void	SetTexture( LPCTSTR szTexture );		// 수동으로 텍스쳐를 지정함.
+	void	SetTexture( LPCTSTR szTexture );		// manually specify the texture.
 	void	SetTexture( LPDIRECT3DTEXTURE9 pTexture );
 	void	SetTextureEx( GMOBJECT *pObj, int nNumEx );
 	void	SetTextureEx( int nNumEx )
@@ -299,7 +299,7 @@ public:
 	int		GetMaxFace( void );
 	int		GetMaxMtrlBlk( void );
 	BOOL	IsHaveCollObj( void ) { return (m_CollObject.m_Type != GMT_ERROR)? TRUE : FALSE; }
-	BOOL	IsUseExternBone( void ) { if( m_nHavePhysique && m_pBaseBone == NULL ) return TRUE; else return FALSE; }	// 스킨오브젝트이고 자체 본을 가지고 있지 않다. 이것은 외장본을 사용하는 스킨이다
+	BOOL	IsUseExternBone( void ) { if( m_nHavePhysique && m_pBaseBone == NULL ) return TRUE; else return FALSE; }	// it is a skin object without its own bones. This is a skin that uses external bones
 	void	SetLOD( int nLevel ) 
 	{ 
 		if( nLevel < 0 || nLevel >= MAX_GROUP )
@@ -307,7 +307,7 @@ public:
 			FLERROR_LOG( PROGRAM_NAME, _T( "lv=%d, %s" ), nLevel, m_szFileName );
 			nLevel = 0;
 		}
-		if( m_bLOD == 0 ) nLevel = 0;	// LOD데이타가 없다면 항상 High레벨로만..
+		if( m_bLOD == 0 ) nLevel = 0;	// if there is no LOD data, always High level only..
 		m_pGroup = &m_Group[nLevel]; 
 	}	// 0:high,  1:medium,   2:low
 	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pAttr + nNumFrm; }	
@@ -321,7 +321,7 @@ public:
 		if( m_pAttr == NULL )	return 0;
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_HIT )
-			if( pAttr->m_fFrame == fNumFrm )		// 속성은 8.0에 있는데 fNumFrm==8.5 로 들어왔을때 정확하게 비교하기 위해 필요.
+			if( pAttr->m_fFrame == fNumFrm )		// the attribute is at 8.0, but this is needed to compare accurately when fNumFrm==8.5 comes in.
 				return pAttr->m_dwAttr;
 			return 0;
 	}
@@ -339,7 +339,7 @@ public:
 		if( m_pAttr == NULL )	return 0;
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_QUAKE )
-			if( pAttr->m_fFrame == fNumFrm )		// 속성은 8.0에 있는데 fNumFrm==8.5 로 들어왔을때 정확하게 비교하기 위해 필요.
+			if( pAttr->m_fFrame == fNumFrm )		// the attribute is at 8.0, but this is needed to compare accurately when fNumFrm==8.5 comes in.
 				return pAttr->m_dwAttr;
 			return 0;
 	}
@@ -349,17 +349,17 @@ public:
 	HRESULT SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3d_VB );
 	HRESULT SendIndexBuffer( GMOBJECT *pObj );
 	int		LoadObject( LPCTSTR szFileName );
-static 	BOOL IsAnimateFile( LPCTSTR szFileName );		// szFileName이 애니메이션이 있냐?
+static 	BOOL IsAnimateFile( LPCTSTR szFileName );		// does szFileName have an animation?
 	int		SaveObject( LPCTSTR szFileName );
 	void	ClearNormal( void );
 
-	// 충돌/교차 루틴들.
+	// collision/intersection routines.
 	int		SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, BOOL bCollObj/* = TRUE*/, int nSlideCnt );
 	int		SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, BOOL bCollObj = TRUE);
 	int		SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, D3DXVECTOR3 *pIntersect );
 	void	FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd , const D3DXMATRIX &mWorld, FLOAT *pDist, BOOL bCollObj = TRUE );
 	D3DXVECTOR3 *IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bColl = FALSE );
-//sun: 13, 하우징 시스템
+//sun: 13, housing system
 	BOOL	SimpleTriIntersect(D3DXMATRIX mWorld, GMOBJECT* TargetObj, D3DXMATRIX mTargetWorld);
 	void	ComputeInterval(float fVV0,float fVV1,float fVV2,float fD0,float fD1,float fD2,float fD0D1,float fD0D2,float &fA,float &fB,float &fC,float &fX0,float &fX1);
 
@@ -425,7 +425,7 @@ void	DeleteShadowMask( void );
 
 void	SetTransformViewProj( const D3DXMATRIX &mViewProj );
 
-D3DXVECTOR3 *GetLastPickTri( void );		// 마지막으로 피킹한 삼각형버텍스의 시작포인터.
+D3DXVECTOR3 *GetLastPickTri( void );		// start pointer of the triangle vertices picked last.
 
 
 

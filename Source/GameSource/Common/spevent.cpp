@@ -308,7 +308,7 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 					DWORD dwIndex	= s.GetNumber();
 					int nMax	= s.GetNumber();
 					float fRatio	= s.GetFloat();
-					DWORD dwInterval	= 86400000 / nMax;	// 86400000	= 1일
+					DWORD dwInterval	= 86400000 / nMax;	// 86400000	= 1 day
 					AddSpawn( pEvent->nId, dwType, dwIndex, nMax, fRatio, dwInterval );
 					s.GetToken();	// }
 #else	// __WORLDSERVER
@@ -617,11 +617,11 @@ LONG CEventGeneric::GetEventElapsed( void )
 
 void CEventGeneric::CallTheRoll( void )
 {
-	PEVENT_GENERIC pEvent	= GetEvent( 531 );	// 이벤트가 등록되어 있지 않으면
+	PEVENT_GENERIC pEvent	= GetEvent( 531 );	// If no event is registered
 	if( !pEvent )
 		return;
 
-	if( g_eLocal.GetState( 531 ) == 0 )	// 이벤트 기간이 아니면
+	if( g_eLocal.GetState( 531 ) == 0 )	// If it is not the event period
 		return;
 
 	int nElapsed	= (int)GetEventElapsed();
@@ -695,7 +695,7 @@ void CEventGeneric::Spawn( void )
 						PT_ITEM_SPEC pItemProp	= pItemElem->GetProp();
 						pItemElem->m_nHitPoint	= ( pItemProp->dwEndurance == -1 ) ? 0 : pItemProp->dwEndurance;//pItemProp->dwEndurance;
 						pItemElem->SetSerialNumber();
-						( (CItem*)pObj )->m_dwDropTime	= g_tmCurrent + MIN( 1440 );	// 24시간 유지
+						( (CItem*)pObj )->m_dwDropTime	= g_tmCurrent + MIN( 1440 );	// Keep for 24 hours
 						( (CItem*)pObj )->m_pItemBase	= pItemElem;
 						pObj->SetPos( v );
 //#ifdef _DEBUG
@@ -709,7 +709,7 @@ void CEventGeneric::Spawn( void )
 					}
 					else
 					{
-						// 몬스터와 컨트롤 스폰은 이 후 추가 예정
+						// Monster and control spawns are to be added later
 						SAFE_DELETE( pObj );
 					}
 				}	// pWorld

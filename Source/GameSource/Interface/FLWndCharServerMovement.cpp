@@ -6,7 +6,7 @@ extern	CDPLoginClient	g_dpLoginClient;
 
 
 //--------------------------------------------------------------------------------------------------------
-//					 캐릭터 서버 이전 [주의사항]
+//					 Character server transfer [Notes]
 //						2011/08/22
 //--------------------------------------------------------------------------------------------------------
 CFLWndCharServerMovement_Warning::CFLWndCharServerMovement_Warning()
@@ -50,7 +50,7 @@ void CFLWndCharServerMovement_Warning::OnInitialUpdate()
 	pWndText->m_string.AddParsingString( scanner.m_pProg );
 	pWndText->ResetString();	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -87,7 +87,7 @@ void CFLWndCharServerMovement_Warning::OnDraw( C2DRender* p2DRender )
 
 
 //--------------------------------------------------------------------------------------------------------
-//					 캐릭터 서버 이동 [이동할 서버 선택]
+//					 Character server move [Select destination server]
 //						2011/08/22
 //--------------------------------------------------------------------------------------------------------
 CFLWndCharServerMovement_Select::CFLWndCharServerMovement_Select()
@@ -105,8 +105,8 @@ void CFLWndCharServerMovement_Select::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate(); 
 
-	m_pWndListServer		= (CWndListBox*)GetDlgItem( WIDC_LB_WORLD );//월드명
-	m_pWndListMove			= (CWndText*)GetDlgItem( WIDC_TEXT1 );//이동여부
+	m_pWndListServer		= (CWndListBox*)GetDlgItem( WIDC_LB_WORLD );//World name
+	m_pWndListMove			= (CWndText*)GetDlgItem( WIDC_TEXT1 );//Whether movable
 
 	
 	if( !( m_pWndListServer&& 
@@ -159,7 +159,7 @@ void CFLWndCharServerMovement_Select::OnInitialUpdate()
 		m_pWndListServer->SetStyleState(TRUE);
 	}
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -213,7 +213,7 @@ void CFLWndCharServerMovement_Select::SelectWorld()
 		pkPacket.dwTransformServerIndex = dwWorldID;
 		g_DPlay.SendPacket(&pkPacket);
 		
-		//변경 패킷 보내고 버튼은 다 비활성
+		//Send change packet and disable all buttons
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( pBtnOK )
 			pBtnOK->EnableWindow( FALSE );
@@ -238,7 +238,7 @@ void CFLWndCharServerMovement_Select::ReceivedPacket( FLSnapshotCharacterServerT
 void CFLWndCharServerMovement_Select::ReceivedPacket_LogOut( FLPacketCharacterServerTransformAck *pkPacketLogOut )
 {
 	g_dpLoginClient.RemoteShowDisconnectMsg( FALSE );
-	//확인 메세지와 함께 로그인 화면으로 감 
+	//Go to the login screen with a confirmation message 
 	g_WndMng.OpenCustomBox( NULL, new CWndLogOut(pkPacketLogOut->szMessage,CWndLogOut::LOGOUT_TYPE2) );
 
 }

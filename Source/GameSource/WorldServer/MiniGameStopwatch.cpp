@@ -40,7 +40,7 @@ BOOL CMiniGameStopwatch::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePa
 		return bReturn;
 	}
 
-	// 0.05초 오차범위 인정..
+	// Allow a 0.05 second margin of error..
 	if( GetTargetTime() <= (pMiniGamePacket->nParam1 + 30)
 		&& GetTargetTime() >= (pMiniGamePacket->nParam1 - 30) )
 	{

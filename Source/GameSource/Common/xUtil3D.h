@@ -5,7 +5,7 @@ void QuaternionRotationToYPW( const D3DXQUATERNION& qRot, D3DXVECTOR3& vYPW );
 
 void	SetBB( D3DXVECTOR3 *pBBVList, const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax );
 
-// AABB간의 충돌검출
+// Collision detection between AABBs
 int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,  
 					 const D3DXVECTOR3 &vMin2, const D3DXVECTOR3 &vMax2 );
 
@@ -42,14 +42,14 @@ inline void AngleToVectorXZ( D3DXVECTOR3 *vDelta, float fAngXZ, float fSpeed )
 	vDelta->y = 0;
 }
 
-// XZ평면의 각도와 높이쪽 각도를 한꺼번에 구함.
+// Get the angle on the XZ plane and the angle toward the height at once.
 inline void xGetDegree( float *pfAngXZ, float *pfAngH, const D3DXVECTOR3 &vDist )
 {
 	D3DXVECTOR3 vDistXZ = vDist;
 	vDistXZ.y = 0;
-	FLOAT fAngXZ = D3DXToDegree( (FLOAT)atan2( vDist.x, -vDist.z ) );		// 우선 XZ평면의 각도를 먼저 구함
-	FLOAT fLenXZ = D3DXVec3Length( &vDistXZ );						// y좌표를 무시한 XZ평면에서의 길이를 구함.
-	FLOAT fAngH  = D3DXToDegree( (FLOAT)atan2( fLenXZ, vDist.y ) );		// XZ평면의 길이와 y높이간의 각도를 구함.
+	FLOAT fAngXZ = D3DXToDegree( (FLOAT)atan2( vDist.x, -vDist.z ) );		// First get the angle on the XZ plane
+	FLOAT fLenXZ = D3DXVec3Length( &vDistXZ );						// Get the length on the XZ plane, ignoring the y coordinate.
+	FLOAT fAngH  = D3DXToDegree( (FLOAT)atan2( fLenXZ, vDist.y ) );		// Get the angle between the XZ plane length and the y height.
 	fAngH -= 90.0f;
 	
 	*pfAngXZ = fAngXZ;
@@ -57,7 +57,7 @@ inline void xGetDegree( float *pfAngXZ, float *pfAngH, const D3DXVECTOR3 &vDist 
 }
 
 
-//선분 클래스 (양 끝점은 Origin-Extent*Direction, Origin+Extent*Direction ) 
+//Line segment class (end points are Origin-Extent*Direction, Origin+Extent*Direction )
 class Segment3
 {
 public:

@@ -45,23 +45,23 @@ void CCoupleHelper::OnPropose( FLWSUser* pUser, const char* szPlayer )
 	u_long idPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( const_cast<char*>( szPlayer )  );
 	if( idPlayer == 0 )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E00, "%s", szPlayer );	//%s님을 찾을 수 없습니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E00, "%s", szPlayer );	//Cannot find %s.
 		return;
 	}
 	FLWSUser* pTarget	= static_cast<FLWSUser*>( prj.GetUserByID( idPlayer ) );
 	if( !IsValidObj( pTarget ) )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E00 );	//%s님을 찾을 수 없습니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E00 );	//Cannot find %s.
 		return;
 	}
 	if( pUser == pTarget )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E01 );	// 대상이 부적합 합니다. 커플이 아닌 이성 캐릭터에게만 가능합니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E01 );	// Invalid target. Only possible with an opposite-sex character who is not in a couple.
 		return;
 	}
 	if( pUser->GetSex() == pTarget->GetSex() )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E01 );	// 대상이 부적합 합니다. 커플이 아닌 이성 캐릭터에게만 가능합니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E01 );	// Invalid target. Only possible with an opposite-sex character who is not in a couple.
 		return;
 	}
 	m_pdpClient->SendPropose( pUser->m_idPlayer, pTarget->m_idPlayer );
@@ -106,7 +106,7 @@ void CCoupleHelper::OnProposeResult( CAr & ar )
 		const char* pszTarget	= CPlayerDataCenter::GetInstance()->GetPlayerString( idTarget );	
 		if( !pszTarget )
 			pszTarget	= "";
-		pProposer->AddDefinedText( TID_GAME_COUPLE_S01, "%s", pszTarget );	// %s님에게 프러포즈 하였습니다.
+		pProposer->AddDefinedText( TID_GAME_COUPLE_S01, "%s", pszTarget );	// You proposed to %s.
 	}
 	else
 	{
@@ -114,7 +114,7 @@ void CCoupleHelper::OnProposeResult( CAr & ar )
 		{
 			CTimeSpan ts( t );
 			char szText[200]	= { 0,};
-			// 프러포즈는 %d일 %d시간 %d분 후에 사용 가능합니다.
+			// Proposal can be used after %d day(s) %d hour(s) %d minute(s).
 			FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_COUPLE_M00 ), static_cast<int>( ts.GetDays() ), ts.GetHours(), ts.GetMinutes() );
 			pProposer->AddText( szText );
 		}
@@ -128,15 +128,15 @@ void CCoupleHelper::OnRefuse( FLWSUser* pUser )
 	FLTRACE_LOG( PROGRAM_NAME, _T( "S: CCoupleHelper.OnRefuse" ) );
 	if( pUser->GetProposer() == 0 )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E02 );	// 먼저 프러포즈를 받아야 합니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E02 );	// You must receive a proposal first.
 		return;
 	}
 	FLWSUser* pProposer	= static_cast<FLWSUser*>( prj.GetUserByID( pUser->GetProposer() ) );
 	if( IsValidObj( pProposer ) )
-		pProposer->AddDefinedText( TID_GAME_COUPLE_E03 );	// 상대방이 프러포즈를 거절 하였습니다. 
+		pProposer->AddDefinedText( TID_GAME_COUPLE_E03 );	// The other party rejected the proposal. 
 	const char* pszProposer	= CPlayerDataCenter::GetInstance()->GetPlayerString( pUser->GetProposer() );
 	if( pszProposer )
-		pUser->AddDefinedText( TID_GAME_COUPLE_E04, "%s", pszProposer );	// %s님의 프러포즈를 거절 하였습니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E04, "%s", pszProposer );	// You rejected the proposal from %s.
 	pUser->SetProposer( 0 );
 }
 
@@ -145,7 +145,7 @@ void CCoupleHelper::OnCouple( FLWSUser* pUser )
 	FLTRACE_LOG( PROGRAM_NAME, _T( "S: CCoupleHelper.OnCouple" ) );
 	if( pUser->GetProposer() == 0 )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E02 );	// 먼저 프러포즈를 받아야 합니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E02 );	// You must receive a proposal first.
 		return;
 	}
 	m_pdpClient->SendCouple( pUser->GetProposer(), pUser->m_idPlayer );
@@ -190,7 +190,7 @@ void CCoupleHelper::OnDecouple( FLWSUser* pUser )
 	CCouple* pCouple	= m_pMgr->GetCouple( pUser->m_idPlayer );
 	if( !pCouple )
 	{
-		pUser->AddDefinedText( TID_GAME_COUPLE_E05 );	// 커플이 아닙니다.
+		pUser->AddDefinedText( TID_GAME_COUPLE_E05 );	// You are not a couple.
 		return;
 	}
 	m_pdpClient->SendDecouple( pUser->m_idPlayer );

@@ -36,7 +36,7 @@ void CUserTaskBar::InitTaskBarShorcutKind( DWORD dwShortcutKind )
 {
 	for( int i = 0; i < MAX_SLOT_APPLET; i++ )
 	{
-		if( m_aSlotApplet[i].m_dwShortcut == dwShortcutKind )		// 값이 들어있는지 검사
+		if( m_aSlotApplet[i].m_dwShortcut == dwShortcutKind )		// Check whether a value is present
 			memset( &m_aSlotApplet[i], 0, sizeof( m_aSlotApplet[i] ) );
 	}
 
@@ -44,7 +44,7 @@ void CUserTaskBar::InitTaskBarShorcutKind( DWORD dwShortcutKind )
 	{
 		for( int j = 0; j < MAX_SLOT_ITEM; j++ )
 		{
-			if( m_aSlotItem[i][j].m_dwShortcut == dwShortcutKind )		// 값이 들어있는지 검사
+			if( m_aSlotItem[i][j].m_dwShortcut == dwShortcutKind )		// Check whether a value is present
 			{
 				memset( &m_aSlotItem[i][j], 0, sizeof( m_aSlotItem[i][j] ) );
 			}
@@ -52,7 +52,7 @@ void CUserTaskBar::InitTaskBarShorcutKind( DWORD dwShortcutKind )
 	}
 	for( int i = 0; i < MAX_SLOT_QUEUE; i++ )
 	{
-		if( m_aSlotQueue[i].m_dwShortcut == dwShortcutKind )		// 값이 들어있는지 검사
+		if( m_aSlotQueue[i].m_dwShortcut == dwShortcutKind )		// Check whether a value is present
 		{
 			memset( &m_aSlotQueue[i], 0, sizeof( m_aSlotQueue[i] ) );
 		}
@@ -72,7 +72,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 			nCountTag	= ar.ReserveSpace( sizeof( nCount ) );
 			for( int i = 0; i < MAX_SLOT_APPLET; i++ )
 			{
-				if( m_aSlotApplet[i].m_dwShortcut != SHORTCUT_NONE )		// 값이 들어있는지 검사
+				if( m_aSlotApplet[i].m_dwShortcut != SHORTCUT_NONE )		// Check whether a value is present
 				{
 					ar << i;
 					ar << m_aSlotApplet[i].m_dwShortcut <<	m_aSlotApplet[i].m_dwId << m_aSlotApplet[i].m_dwType;
@@ -92,7 +92,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 		{
 			for( int j = 0; j < MAX_SLOT_ITEM; j++ )
 			{
-				if( m_aSlotItem[i][j].m_dwShortcut != SHORTCUT_NONE )		// 값이 들어있는지 검사
+				if( m_aSlotItem[i][j].m_dwShortcut != SHORTCUT_NONE )		// Check whether a value is present
 				{
 					ar << i << j;
 					ar << m_aSlotItem[i][j].m_dwShortcut <<	m_aSlotItem[i][j].m_dwId << m_aSlotItem[i][j].m_dwType;
@@ -103,8 +103,8 @@ void CUserTaskBar::Serialize( CAr &ar )
 					
 				}
 
-				// m_aSlotItem[i][j]이 유효한 숏컷이라면
-//				ar << i << j << m_aSlotItem[i][j]의 필요한 정보 저장
+				// If m_aSlotItem[i][j] is a valid shortcut
+//				ar << i << j << (save required info of m_aSlotItem[i][j])
 //				if( m_aSlotItem[i][j].m_dwType == SHORTCUT_CHAT )
 //					ar.WriteString(
 			}
@@ -115,7 +115,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 		nCountTag	= ar.ReserveSpace( sizeof( nCount ) );
 		for( int i = 0; i < MAX_SLOT_QUEUE; i++ )
 		{
-			if( m_aSlotQueue[i].m_dwShortcut != SHORTCUT_NONE )		// 값이 들어있는지 검사
+			if( m_aSlotQueue[i].m_dwShortcut != SHORTCUT_NONE )		// Check whether a value is present
 			{
 				ar << i;
 				ar << m_aSlotQueue[i].m_dwShortcut << m_aSlotQueue[i].m_dwId << m_aSlotQueue[i].m_dwType;
@@ -123,8 +123,8 @@ void CUserTaskBar::Serialize( CAr &ar )
 				nCount++;
 			}
 			
-							// m_aSlotQueue[i]이 유효한 숏컷이라면
-//				ar << i << m_aSlotQueue[i]의 필요한 정보 저장
+							// If m_aSlotQueue[i] is a valid shortcut
+//				ar << i << (save required info of m_aSlotQueue[i])
 		}
 		ar << m_nActionPoint;
 		ar.WriteReservedSpace( nCountTag, &nCount, sizeof( nCount ) );
@@ -149,7 +149,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 				ar >> m_aSlotApplet[nIndex].m_dwIndex >> m_aSlotApplet[nIndex].m_dwUserId >> m_aSlotApplet[nIndex].m_dwData;
 				if( m_aSlotApplet[nIndex].m_dwShortcut == SHORTCUT_CHAT)
 					ar.ReadString( m_aSlotApplet[nIndex].m_szString, _countof( m_aSlotApplet[nIndex].m_szString ) );
-				//			ar >>  m_aSlotApplet[nIndex]에 아까 넣은 필요한 정보를 넣는다.
+				//			ar >>  m_aSlotApplet[nIndex]: put the required info stored earlier.
 			}
 		}
 
@@ -175,7 +175,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 			ar >> nIndex;
 			ar >> m_aSlotQueue[nIndex].m_dwShortcut >> m_aSlotQueue[nIndex].m_dwId >> m_aSlotQueue[nIndex].m_dwType;
 			ar >> m_aSlotQueue[nIndex].m_dwIndex >> m_aSlotQueue[nIndex].m_dwUserId >> m_aSlotQueue[nIndex].m_dwData;
-//			ar >> m_aSlotQueue[nIndex]에 정보를 넣는다.
+//			ar >> m_aSlotQueue[nIndex]: put the info.
 		}
 		ar >> m_nActionPoint;
 	}
@@ -204,7 +204,7 @@ void CUserTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWOR
 }
 
 #ifdef __WORLDSERVER
-// 스킬바 사용이 완전히 끝났을때
+// When skill bar use has fully ended
 void CUserTaskBar::OnEndSkillQueue( FLWSUser *pUser )
 {
 	m_nUsedSkillQueue = SKILL_QUEUE_NONE;
@@ -227,7 +227,7 @@ bool	CUserTaskBar::SetNextSkill( FLWSUser *pUser )
 
 		if( pUser->IsSMMode( SM_ACTPOINT ) == FALSE && pUser->IsSMMode( SM_ACTPOINT_30M ) == FALSE ) {
 			switch( m_nUsedSkillQueue ) {
-			case 1:	nAP -= 6;	break;		// 액션 포인트 소모량. 다음슬롯을 사용할수있는지 미리 알아보기 위함.
+			case 1:	nAP -= 6;	break;		// Action point consumption. To check in advance whether the next slot can be used.
 			case 2:	nAP -= 8;	break;
 			case 3:	nAP -= 11;	break;
 			case 4:	nAP -= 30;	break;
@@ -236,18 +236,18 @@ bool	CUserTaskBar::SetNextSkill( FLWSUser *pUser )
 
 		LPSHORTCUT pShortcut = &m_aSlotQueue[ m_nUsedSkillQueue ];
 		//	BOOL bResult = nAP < 0;
-		if( pShortcut->IsEmpty() || nAP < 0 ) {	// 큐진행이 끝까지 갔거나 || 큐가 비었거나 || AP가 없거나.
+		if( pShortcut->IsEmpty() || nAP < 0 ) {	// Queue progress reached the end || queue is empty || no AP.
 			OnEndSkillQueue( pUser );
-			return false;		// 큐실행 끝.
+			return false;		// Queue execution finished.
 		} else {
 			if( nAP < 0 )	nAP = 0;
 			m_nActionPoint = nAP;
-			pUser->AddSetActionPoint( nAP );		// 액숀포인트 클라에 갱신.
+			pUser->AddSetActionPoint( nAP );		// Update action points on the client.
 			OBJID idTarget = pUser->m_idSetTarget;
 			FLTRACE_LOG( PROGRAM_NAME, _T( "다음스킬사용 시도%d, " ), pShortcut->m_dwId );
-			if( pUser->CMD_SetUseSkill( idTarget, pShortcut->m_dwId, SUT_QUEUEING ) == 0 ) {		// 실행할 명령을 셋팅. 이동 + 스킬사용이 합쳐진 명령.
+			if( pUser->CMD_SetUseSkill( idTarget, pShortcut->m_dwId, SUT_QUEUEING ) == 0 ) {		// Set the command to execute. A command combining move + skill use.
 				FLTRACE_LOG( PROGRAM_NAME, _T( "다음스킬사용 실패 %d, " ), pShortcut->m_dwId );
-				return SetNextSkill( pUser );	// 스킬사용에 실패했다면 다음 스킬 사용하도록 넘어감.
+				return SetNextSkill( pUser );	// If skill use failed, move on to use the next skill.
 			}
 			return true;
 		}
@@ -255,23 +255,23 @@ bool	CUserTaskBar::SetNextSkill( FLWSUser *pUser )
 	else {
 		LPSHORTCUT pShortcut = &m_aSlotQueue[ m_nUsedSkillQueue ];
 		
-		if( pShortcut->IsEmpty() ) {	// 큐진행이 끝까지 갔거나 || 큐가 비었거나
+		if( pShortcut->IsEmpty() ) {	// Queue progress reached the end || queue is empty
 			OnEndSkillQueue( pUser );
-			return false;		// 큐실행 끝.
+			return false;		// Queue execution finished.
 		}
 		else {
 			if( pUser->GetReuseDelay( pShortcut->m_dwId ) <= 0 ) {
-				if( pUser->CMD_SetUseSkill( pUser->m_idSetTarget, pShortcut->m_dwId, SUT_QUEUEING ) == 1 ) {		// 실행할 명령을 셋팅. 이동 + 스킬사용이 합쳐진 명령.
+				if( pUser->CMD_SetUseSkill( pUser->m_idSetTarget, pShortcut->m_dwId, SUT_QUEUEING ) == 1 ) {		// Set the command to execute. A command combining move + skill use.
 					return true;
 				}
 				else {
 					pUser->AddActionSlotSkillSkip_HardCording( SUT_QUEUEING );
-					return SetNextSkill( pUser );	// 스킬사용에 실패했다면 다음 스킬 사용하도록 넘어감.
+					return SetNextSkill( pUser );	// If skill use failed, move on to use the next skill.
 				}
 			}
 			else {
 				pUser->AddActionSlotSkillSkip_HardCording( SUT_QUEUEING );
-				return SetNextSkill( pUser );	// 스킬 쿨타임이 남아있으므로 다음칸으로 패스
+				return SetNextSkill( pUser );	// Skill cooldown remains, so pass to the next cell
 			}
 		}
 	}

@@ -13,7 +13,7 @@ CWndGHMainMenu::CWndGHMainMenu( )
 
 CWndGHMainMenu::~CWndGHMainMenu( )
 {
-	// 길드하우스를 빠져나감.
+	// Leave the guild house.
 	CWndBase* pWnd = NULL;
 	pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 	if( pWnd )	
@@ -51,7 +51,7 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
-	case WIDC_BTN_SETUPPOWER:	//권한
+	case WIDC_BTN_SETUPPOWER:	//Permission
 		{
 			CWndGuild* pWnd = (CWndGuild*)g_WndMng.GetApplet( APP_GUILD );
 			if( pWnd )	
@@ -62,13 +62,13 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				pWnd = (CWndGuild*)g_WndMng.GetApplet( APP_GUILD );
 				FLASSERT( pWnd );
 
-				pWnd->SetCurTab( 4 ); //권한 tab으로 !
+				pWnd->SetCurTab( 4 ); //To the permission tab!
 			}
 		}
 		
 		break;	
 
-	case WIDC_BTN_FURNITURE:	//가구창 		
+	case WIDC_BTN_FURNITURE:	//Furniture window 		
 		{
 			CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 			if( pWnd )	
@@ -76,7 +76,7 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				if( pWnd->IsSection( CWndGuildHousing::GS_FURNITURE ) )
 					pWnd->Destroy( ); 
 				else 
-				if( pWnd->IsSection( CWndGuildHousing::GS_TELEPORTER ) )			//텔레포터랑 같은 윈도를 쓰기때문에 텔레포터창 죽이고 가구창 열게함.
+				if( pWnd->IsSection( CWndGuildHousing::GS_TELEPORTER ) )			//Since it uses the same window as the teleporter, kill the teleporter window and open the furniture window.
 					pWnd->InitBySection( CWndGuildHousing::GS_FURNITURE );
 				
 			}
@@ -92,7 +92,7 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BTN_STORAGE:		//창고		
+	case WIDC_BTN_STORAGE:		//Storage		
 		{
  			if( g_WndMng.m_pWndGuildBank )	
 			{
@@ -108,7 +108,7 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		break;	
 
-	case WIDC_BTN_TELEPORTER:	//텔레포터 
+	case WIDC_BTN_TELEPORTER:	//Teleporter 
 		{
 			CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 			if( pWnd ) 
@@ -130,14 +130,14 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BTN_UPKEEP:		//유지비 
+	case WIDC_BTN_UPKEEP:		//Upkeep 
 		{
 			BOOL bAuthority = FALSE;
 			CGuild* pGuild = g_pPlayer->GetGuild( );
 			if( pGuild )
 				bAuthority = pGuild->IsAuthority( g_pPlayer->m_idPlayer, PF_GUILDHOUSE_UPKEEP );
 
-			if( !bAuthority )		//유지비 권한이 없으면 
+			if( !bAuthority )		//If there is no upkeep permission 
 			{
 				g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_TAX_LEVEL ) );
 				break;
@@ -275,7 +275,7 @@ void CWndGHTeleporter::OnInitialUpdate()
 
 	RefreshItems( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -327,7 +327,7 @@ BOOL CWndGHTeleporter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 void CWndGHTeleporter::OnLButtonDown( UINT nFlags, CPoint point )
 {
-	//해당 슬롯을 판별해서 정보를 shortcut에 넣어준다.
+	//Identify the slot and put the info into the shortcut.
 	int selectedSlot = GetSlotIndexByPoint( point );
  	if( selectedSlot < 0 || selectedSlot >= MAX_TELEPORTER_SLOT )
  		return;
@@ -376,7 +376,7 @@ int CWndGHTeleporter::GetSlotIndexByPoint( const CPoint& point )
 	CRect rect;
 	for( int i = 0; i < MAX_TELEPORTER_SLOT; ++i )
 	{
-		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// 슬롯으로 만들어진 윈도우에 대하여 
+		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// For windows made of slots 
 		rect  = wndCtrl->rect;
 
 		if( rect.PtInRect( point ) )
@@ -392,7 +392,7 @@ int CWndGHTeleporter::GetCountListUp( )
 	for( int i = 0; i < MAX_TELEPORTER_SLOT; ++i )
 	{
 		HOUSING_ITEM& kItem = m_cWndItems[ i ];
-		if( EMPTY_SLOT != kItem.m_nType && !kItem.m_bDeploy )		//On Slot되어 있고 설치되지 않았다면 ( 리스트 업만 된 상태 )
+		if( EMPTY_SLOT != kItem.m_nType && !kItem.m_bDeploy )		//If it is on a slot and not installed ( only listed up )
 			++count;
 	}
 
@@ -409,7 +409,7 @@ BOOL CWndGHTeleporter::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// 인벤에서 온 아이템은 조건검사 
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// Check conditions for items coming from the inventory 
 	{
 		FLItemElem* pItem;
 		
@@ -418,7 +418,7 @@ BOOL CWndGHTeleporter::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
-		// 텔레포터 아이템일때만 
+		// Only for teleporter items 
 		if( IK3_TELEPORTER != pItem->GetProp( )->dwItemKind3  )
 			return FALSE;
 
@@ -430,7 +430,7 @@ BOOL CWndGHTeleporter::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CWndGHTeleporter::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	//파괴 
+	//Destroy 
 	int selectedSlot = GetSlotIndexByPoint( point );
 	if( selectedSlot < 0 || selectedSlot >= MAX_TELEPORTER_SLOT )
 		return;
@@ -526,7 +526,7 @@ void CWndGHTeleporter::RefreshItems( )
 	
 	PT_ITEM_SPEC pProp = NULL;
 	
-	// 0번째 슬롯 채우기 ( 텔레포터이고 설치된 경우 )
+	// Fill slot 0 ( teleporter and installed )
 	int serverSlot = -1;
 	GH_Fntr_Info* pItem = GetInstalledItem( serverSlot );
 	if( pItem )
@@ -541,7 +541,7 @@ void CWndGHTeleporter::RefreshItems( )
 		kItem.m_strName = pProp->szName;
 	}
 	
-	// 1~ 4번 슬롯 채우기 
+	// Fill slots 1~4 
 	int telSlot = 1;
 	for( int i = 0; i < GuildHouse->GetFurnitureListSize( ); ++i )
 	{
@@ -554,7 +554,7 @@ void CWndGHTeleporter::RefreshItems( )
 		 if( IK3_TELEPORTER != pProp->dwItemKind3 )
 			 continue;
 
-		 if( pItem->bSetup )		// 텔레포터 아이템인데 설치된 경우 이전에 이미 데이터를 집어넣었으므로 패스 
+		 if( pItem->bSetup )		// Teleporter item that is installed: data was already inserted before, so skip 
 			 continue;	
 		 
 		 HOUSING_ITEM& kItem = m_cWndItems[ telSlot ];
@@ -583,7 +583,7 @@ void CWndGHTeleporter::DrawSlotItems( C2DRender* p2DRender )
 	{
 		HOUSING_ITEM& kItem = m_cWndItems[ i ];
 
-		if( EMPTY_SLOT == kItem.m_nType )			//빈슬롯 
+		if( EMPTY_SLOT == kItem.m_nType )			//Empty slot 
 			continue;
 	
 		PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( kItem.m_nIndex );
@@ -612,7 +612,7 @@ void CWndGHTeleporter::UpdateButtons( )
 {
 	if( m_nSelectedSlot > -1 && m_nSelectedSlot < MAX_TELEPORTER_SLOT )
 	{
-		if( 0 == m_nSelectedSlot )	//설치된 슬롯을 선택했다면
+		if( 0 == m_nSelectedSlot )	//If an installed slot was selected
 			m_pOK->EnableWindow( FALSE );
 		else m_pOK->EnableWindow( TRUE );
 	
@@ -658,7 +658,7 @@ void CWndGHUpkeep::OnLButtonDown( UINT nFlags, CPoint point )
 { 
 } 
 
-// 살려는 수량이 바뀌면, 가격표시도 변경시킨다.
+// When the quantity to buy changes, the price display is updated too.
 void CWndGHUpkeep::OnChangeBuyCount( DWORD dwBuy )
 {
 	if( dwBuy > MAX_UPKEEP_DAY_CLIENT )
@@ -674,7 +674,7 @@ void CWndGHUpkeep::OnChangeBuyCount( DWORD dwBuy )
 
 	DWORD dwCost = 0;
 
-	// 지금 소유한 길드하우스 레벨에 따라서 유지비 산출
+	// Calculate upkeep by the currently owned guild house level
 	switch( GuildHouse->GetType() )
 	{
 	case WI_GUILDHOUSE_SMALL:
@@ -705,17 +705,17 @@ BOOL CWndGHUpkeep::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_BUY_, 0, 0, pWndParent );
 	MoveParentCenter();
 
-	SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI01 ) );					//유지비 
+	SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI01 ) );					//Upkeep 
 
 	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC );
 	pLabel->SetTitle( "" );
 
 	pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC1 );
-	pLabel->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI03 ) );			//납부금액
+	pLabel->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI03 ) );			//Payment amount
 
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_CONTROL2 );
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
-	m_pStatic->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI02 ) );		//유지기간 
+	m_pStatic->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI02 ) );		//Upkeep period 
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
 	m_pStaticGold->AddWndStyle(WSS_MONEY);
 	
@@ -799,7 +799,7 @@ void CWndGHUpkeep::OnOK()
 
 	FLASSERT( nBuy > 0 && nBuy <= MAX_UPKEEP_DAY_CLIENT );
 	GH_Fntr_Info data;
-	data.dwItemId = nBuy; //기간 (일)
+	data.dwItemId = nBuy; //Period (days)
 	GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_UPKEEP, data, NULL_ID );
 
 //	PLAYSND( SND_INF_TRADE );

@@ -4,12 +4,12 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 타이틀 바 클레스
+// Window title bar class
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndTitleBar::CWndTitleBar()
 :	m_nButtonMax( NULL )
@@ -19,7 +19,7 @@ CWndTitleBar::CWndTitleBar()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndTitleBar::~CWndTitleBar()
 {
@@ -28,7 +28,7 @@ CWndTitleBar::~CWndTitleBar()
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우가 초기화 될 때
+// When the window is initialized
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -105,7 +105,7 @@ void CWndTitleBar::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 변경하기
+// Change
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -133,7 +133,7 @@ void CWndTitleBar::Replace()
 
 
 //---------------------------------------------------------------------------------------------
-// 자식 윈도우에게 알려기
+// Notify child windows
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -150,7 +150,7 @@ BOOL CWndTitleBar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// Neuz 윈도 기본 베이스 클레스 
+// Neuz window base class
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -172,14 +172,14 @@ CWndNeuz::~CWndNeuz()
 	for( int i = 0; i < m_wndArrayTemp.GetSize(); i++ )
 		SAFE_DELETE_CONST( (CWndBase*)m_wndArrayTemp.GetAt( i ) );
 #ifdef __CLIENT
-	// 애플렛으로 등록된 윈도만 파괴할 때 윈도의 정보를 저장한다. 
+	// Save window info only when destroying windows registered as applets.
 	//if( g_WndMng.GetAppletFunc( GetWndId() ) && m_bPutRegInfo )
 	//	g_WndMng.PutRegInfo( this, 1, FALSE );
 	//	g_WndMng.PutRegInfo( GetWndId(), GetWindowRect( TRUE ), FALSE );
-	// 타일 형태의 윈도는 윈도가 종료할 때 텍스춰를 파괴해야한다.
+	// A tile-type window must destroy its texture when the window closes.
 	if( m_strTexture.IsEmpty() == FALSE )
 	{
-		// 타일 형태는 파일을 읽는 것이 아니므로 자기 포인터가 텍스춰 ID로 사용되었다.
+		// A tile type does not read a file, so its own pointer was used as the texture ID.
 		CString strTextureId;
 		strTextureId.Format( "%p", this );
 		m_textureMng.RemoveTexture( strTextureId );
@@ -204,10 +204,10 @@ void CWndNeuz::OnDraw(C2DRender* p2DRender)
 }
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 타이틀 바 글씨 위치 구하기 ( 현재 가온데로 정렬 됨 )
+// Get the window title bar text position ( currently center-aligned )
 // param	: void
 // return	: CPoint
-// Desc		: 현재 높이는 구하기가 어렵워서 하드코딩으로 합니다. 추후 수정이 필요
+// Desc		: It is hard to get the current height, so it is hard-coded. Needs to be fixed later
 //---------------------------------------------------------------------------------------------
 CPoint CWndNeuz::CalcTitleStringPosition()
 {
@@ -230,7 +230,7 @@ CPoint CWndNeuz::CalcTitleStringPosition()
 
 
 //---------------------------------------------------------------------------------------------
-// 그리는 프레임
+// Frame being drawn
 // param	: p2DRender
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -439,7 +439,7 @@ BOOL CWndNeuz::Initialize(CWndBase* pWndParent,DWORD dwStyle)
 	CRect rect(0,0,300,300);
 	//m_strMessage = lpszMessage;
 	//m_nType = nType;
-	//SetTitle("메지시 윈도");
+	//SetTitle("Message window");
 	return CWndBase::Create(dwStyle | WBS_MOVE|/*WBS_MODAL|*/WBS_SOUND|WBS_CAPTION,rect,m_pWndRoot,10);
 }
 BOOL CWndNeuz::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -452,7 +452,7 @@ BOOL CWndNeuz::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		switch(nID)
 		{
-			case WTBID_HELP: // 핼프 버튼
+			case WTBID_HELP: // Help button
 				{
 #ifdef __CLIENT					
 					LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( GetWndId() );
@@ -465,15 +465,15 @@ BOOL CWndNeuz::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 #endif
 				}
 				break;
-			case WTBID_MIN: // 최소화 
+			case WTBID_MIN: // Minimize
 				break;
-			case WTBID_MAX: // 최대화 
+			case WTBID_MAX: // Maximize
 				if( m_nWinSize == WSIZE_WINDOW )
 					SetSizeMax();
 				else
 					SetSizeWnd();
 				break;
-			case WTBID_CLOSE: // 종료
+			case WTBID_CLOSE: // Exit
 				{					
 					Destroy();
 				}
@@ -598,7 +598,7 @@ void CWndNeuz::OnSize(UINT nType, int cx, int cy)
 //	if( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() )
 
 
-	// 차일드 윈도우들의 사이즈를 조절 
+	// Adjust the size of child windows
 	/*
 	for(int i = 0; i < m_wndArray.GetSize(); i++)
 	{
@@ -624,8 +624,8 @@ void CWndNeuz::OnNonClientLButtonDblClk( UINT nFlags, CPoint point )
 	if( IsWndStyle( WBS_MAXIMIZEBOX ) )
 		OnChildNotify( WNM_CLICKED, WTBID_MAX, NULL );
 }
-// 윈도 사이즈를 세팅한다.
-// 클라이언트 사이즈도 자동으로 조정된다.
+// Set the window size.
+// The client size is also adjusted automatically.
 void CWndNeuz::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	CRect rectOld = m_rectClient;
@@ -642,10 +642,10 @@ void CWndNeuz::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 
 //---------------------------------------------------------------------------------------------
-// CreateControl ( 컨트롤 생성하기 )
+// CreateControl ( create controls )
 // param	: hWnd, lpWndCtrl
 // return	: CWndBase* 
-// 아.. 스위치 케이스 짜증나.. 나중에 19차 올라가면 다 템플릿으로 바꾸어 버릴껍니다.
+// Ugh.. switch cases are annoying.. when we reach the 19th I'll change it all to templates.
 //---------------------------------------------------------------------------------------------
 CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl ) 
 {

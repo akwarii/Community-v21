@@ -7,12 +7,12 @@
 extern	CGuildCombat	g_GuildCombatMng;
 
 /****************************************************
-  WndId : APP_GUILD_BANK - 길드창고
+  WndId : APP_GUILD_BANK - Guild bank
   CtrlId : WIDC_CUSTOM1 - Custom
   CtrlId : WIDC_TABCTRL1 - 
   CtrlId : WIDC_GUILDBANK_NUM - 0
-  CtrlId : WIDC_BUTTON1 - 길드지원
-  CtrlId : WIDC_BUTTON2 - 망토제작
+  CtrlId : WIDC_BUTTON1 - Guild support
+  CtrlId : WIDC_BUTTON2 - Make cloak
 ****************************************************/
 
 CWndGuildBank::CWndGuildBank() 
@@ -24,7 +24,7 @@ CWndGuildBank::~CWndGuildBank()
 	SAFE_DELETE( m_pwndGuildMerit );
 	SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 
-	SAFE_DELETE( g_WndMng.m_pWndGuildBankLog );		//sun: 11, 길드뱅크 로그창 추가
+	SAFE_DELETE( g_WndMng.m_pWndGuildBankLog );		//sun: 11, added guild bank log window
 } 
 void CWndGuildBank::OnDraw( C2DRender* p2DRender ) 
 { 
@@ -40,8 +40,8 @@ void CWndGuildBank::OnDraw( C2DRender* p2DRender )
 void CWndGuildBank::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
-//sun: 11, 주머니
+	// Code here
+//sun: 11, pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -68,7 +68,7 @@ void CWndGuildBank::OnInitialUpdate()
 	WTCITEM tabTabItem;
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"아이템";
+	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl;
 	pTabCtrl->InsertItem( 0, &tabTabItem );
 	
@@ -79,9 +79,9 @@ void CWndGuildBank::OnInitialUpdate()
 	CGuild *pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
-		if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )	// 길마가 아니면 
+		if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )	// If not the guild master 
 		{
-			CWndButton* pWndButt = (CWndButton*)GetDlgItem(WIDC_BUTTON2);	// 망토제작 버튼을 disable 시킨다.
+			CWndButton* pWndButt = (CWndButton*)GetDlgItem(WIDC_BUTTON2);	// Disable the make-cloak button.
 			pWndButt->EnableWindow( FALSE );
 		}
 	}
@@ -100,19 +100,19 @@ void CWndGuildBank::OnInitialUpdate()
 	
 	Move( ptMove );
 
-//sun: 11, 길드뱅크 로그창 추가
+//sun: 11, added guild bank log window
 	CWndButton* pWndButtLog = (CWndButton*)GetDlgItem(WIDC_LOG);
 	pWndButtLog->EnableWindow(TRUE);
 	pWndButtLog->SetVisible(TRUE);
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_BANK, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -140,9 +140,9 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	if( WIN_DBLCLK == message )
 		return FALSE;
 
-	//gmpbigsun( 20100922 ) #17716 : reinterpret_cast 뭔 개수작이냐!!
-	//pLResult 는 항상 LPSHORTCUT type 이 아니다.
-	//어쩔수 없다.. 원하는 메시지만 처리한다.
+	//gmpbigsun( 20100922 ) #17716 : reinterpret_cast, what nonsense is this!!
+	//pLResult is not always of type LPSHORTCUT.
+	//No choice.. only handle the messages we want.
 	CWndBase* pWndFrame = NULL;
 	LPSHORTCUT	lpShortcut = NULL;
 	if( WNM_CLICKED == message )
@@ -183,7 +183,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 						if( SelectCount != 1)
 						{
-							//g_WndMng.PutString( "장착 되어 있는것은 넣을수 없습니다", NULL, 0xffffff00 );
+							//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 							g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 							
 						}
@@ -215,8 +215,8 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 								CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 								CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-								CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"몇개를 이동하시겠습니까?";
-								CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " 갯수 : ";
+								CString strMain = prj.GetText(TID_GAME_MOVECOUNT);//"How many do you want to move?";
+								CString strCount = prj.GetText(TID_GAME_NUMCOUNT);// " Count: ";
 								pStatic->m_strTitle = strMain;
 								pStaticCount->m_strTitle = strCount;
 							}
@@ -240,7 +240,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				switch( nID )
 				{
-				case WTBID_CLOSE: // 종료
+				case WTBID_CLOSE: // Exit
 					{
 						g_DPlay.SendCloseGuildBankWnd();
 					}
@@ -259,7 +259,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_BUTTON1:		// 길드 지원(공헌)
+		case WIDC_BUTTON1:		// Guild support (contribution)
 			SAFE_DELETE(m_pwndGuildMerit);
 			// TID_GAME_GUILDNOTHINGNAME 
 			{
@@ -268,7 +268,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					if( pGuild->m_szGuild[0] == '\0' )
 					{
-						// "길드명칭이 없어 길드에 지원을 할 수 없습니다. 길드마스터는 길드명칭을 정해주세요."
+						// "The guild has no name so it cannot be supported. Guild master, please set a guild name."
 						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDNOTHINGNAME ), MB_OK, this );
 					}
 					else
@@ -279,12 +279,12 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-		case WIDC_BUTTON2:		// 망토제작.
+		case WIDC_BUTTON2:		// Make cloak.
 			{
 				CGuild *pGuild = g_pPlayer->GetGuild();
 				if( pGuild )
 				{
-					if( pGuild->m_nLevel < 4 )		// 4레벨 이하는 망토못만듬.
+					if( pGuild->m_nLevel < 4 )		// Level 4 and below cannot make a cloak.
 					{
 						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDNOTLEVEL ), MB_OK, this );
 						break;
@@ -293,7 +293,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-//sun: 11, 길드뱅크 로그창 추가
+//sun: 11, added guild bank log window
 		case WIDC_LOG:
 			{
 				CGuild* pGuild = g_pPlayer->GetGuild();
@@ -322,7 +322,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
-//sun: 11, 길드뱅크 로그창 추가
+//sun: 11, added guild bank log window
 //////////////////////////////////////////////////////////////////////////
 // Guild Bank Log Window
 //////////////////////////////////////////////////////////////////////////
@@ -342,7 +342,7 @@ void CWndGuildBankLog::OnDraw( C2DRender* p2DRender )
 void CWndGuildBankLog::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );	
 	WTCITEM tabTabItem;
@@ -366,22 +366,22 @@ void CWndGuildBankLog::OnInitialUpdate()
 	m_wndAddItemLog.UpdateLogList();
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_ADDITEMLOG); //"아이템 추가"
+	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_ADDITEMLOG); //"Add item"
 	tabTabItem.pWndBase = &m_wndAddItemLog;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 	
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_REMOVEITEMLOG); //"아이템 제거"
+	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_REMOVEITEMLOG); //"Remove item"
 	tabTabItem.pWndBase = &m_wndRemoveItemLog;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_RECEIVEPENYALOG); //"페냐 입금"
+	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_RECEIVEPENYALOG); //"Penya deposit"
 	tabTabItem.pWndBase = &m_wndReceivePenyaLog;
 	pWndTabCtrl->InsertItem( 2, &tabTabItem );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_INVESTPENYALOG); //"페냐 출금"
+	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_INVESTPENYALOG); //"Penya withdrawal"
 	tabTabItem.pWndBase = &m_wndInvestPenyaLog;
 	pWndTabCtrl->InsertItem( 3, &tabTabItem );
 
@@ -419,10 +419,10 @@ void CWndGuildBankLog::OnInitialUpdate()
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildBankLog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_BANK_LOG, 0, CPoint( 0, 0 ), pWndParent );
 } 
 

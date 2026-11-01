@@ -3,11 +3,11 @@
 
 #include <network/FLDPMng.h>
 #include <network/FLAr.h>
-//#include "MsgHdr.h"		// 이거 include 시키지 말것. 빌드 느려짐.
+//#include "MsgHdr.h"		// Do not include this. It slows down the build.
 #include "Obj.h"
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "RainbowRace.h"	//sun: 13, 레인보우 레이스
-#include "Housing.h"		//sun: 13, 하우징 시스템
+#include "playerdata.h"		//sun: 11, Character info integration
+#include "RainbowRace.h"	//sun: 13, Rainbow Race
+#include "Housing.h"		//sun: 13, Housing system
 
 
 typedef	struct	tagPLAYERPOS
@@ -88,7 +88,7 @@ public:
 	u_long  m_uLoginPlayerIdGuild[ 200 ];
 	u_long  m_uLoginGuildMulti[ 200 ];
 
-	DWORD	m_dwReturnScroll;		// 귀환의 두루마리 
+	DWORD	m_dwReturnScroll;		// Scroll of Return 
 
 #ifdef __TRAFIC_1218
 	CTraficLog	m_traficLog;
@@ -188,7 +188,7 @@ public:
 	void	SendCloseShopWnd( void );
 	void	SendBuyItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwItemId );
 
-	void	SendBuyChipItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwItemId );		//sun: 11, 길드대전 칩보상 및 칩을 통한 상점 이용
+	void	SendBuyChipItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwItemId );		//sun: 11, Guild war chip rewards and shop use via chips
 
 	void	SendSellItem( DWORD dwItemObjID, int nNum );
 	void	SendMeleeAttack( OBJMSG dwAtkMsg, OBJID objid, int nParam2, int nParam3/*, FLOAT fVal*/ );
@@ -270,7 +270,7 @@ public:
 	void	SendFriendCancel( u_long uidLeader, u_long uidMember );
 
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	void	SendAvailPocket( int nPocket, DWORD dwItemObjID );
 	void	SendMoveItem_Pocket( int nPocket1, DWORD dwItemObjID, int nNum, int nPocket2 );
 
@@ -288,14 +288,14 @@ public:
 	void	SendRandomScroll( OBJID objid, OBJID objid2 );
 	void	SendEnchant( OBJID objid, OBJID objMaterialId );
 
-	void	SendRemoveAttribute( OBJID objid );	//sun: 10, 속성제련 제거(10차로 변경)
-	void	SendChangeAttribute( OBJID objTargetItem, OBJID objMaterialItem, int nAttribute );	//sun:13, 제련 확장(속성, 일반)
+	void	SendRemoveAttribute( OBJID objid );	//sun: 10, Remove attribute refining (changed to 10th)
+	void	SendChangeAttribute( OBJID objTargetItem, OBJID objMaterialItem, int nAttribute );	//sun:13, Refining expansion (attribute, general)
 
 	void	SendPiercingSize( OBJID objid1, OBJID objid2, OBJID objid3 );
 	void	SendItemTransy( OBJID objid0, OBJID objid1, DWORD dwChangeId = NULL_ID, BOOL bCash = TRUE );
 	void	SendPiercing( OBJID objid1, OBJID objid2 );
 
-	void	SendPiercingRemove( OBJID objid1, OBJID objid2 );		//sun: 11, 피어싱 옵션 제거
+	void	SendPiercingRemove( OBJID objid1, OBJID objid2 );		//sun: 11, Remove piercing option
 
 	void	SendCommercialElem( DWORD dwItemId, DWORD dwItemId1 );
 	void	SendCreateSfxObj( DWORD dwSfxId, u_long idPlayer = NULL_ID, BOOL bFlag = FALSE );
@@ -328,10 +328,10 @@ public:
 	void	SendDeclWar( u_long idMaster, const char* szGuild );
 	void	SendAcptWar( u_long idMaster, u_long idDecl );
 	
-	void	SendSurrender( u_long idPlayer );	// 항복
-	void	SendQueryTruce( u_long idPlayer );	// 정전 요청
-	void	SendAcptTruce( u_long idPlayer );	// 정전 수락
-	void	OnSurrender( CAr & ar );	// 항복
+	void	SendSurrender( u_long idPlayer );	// Surrender
+	void	SendQueryTruce( u_long idPlayer );	// Ceasefire request
+	void	SendAcptTruce( u_long idPlayer );	// Ceasefire accept
+	void	OnSurrender( CAr & ar );	// Surrender
 	void	OnQueryTruce( CAr & ar );
 
 	void	OnDeclWar( CAr & ar );
@@ -349,7 +349,7 @@ public:
 //________________________________________________________________________________
 
 	void	SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart = -1 , BOOL bResult = TRUE );
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, blessing
 	void	SendDoUseItemTarget( DWORD dwMaterial, DWORD dwTarget );
 	void	SendRemoveItemLevelDown( DWORD dwId );
 	void	SendAwakening( int nItem );
@@ -371,18 +371,18 @@ public:
 	void	SendSummonFriendCancel( OBJID objid, DWORD dwData );
 	void	SendSummonParty( DWORD dwData );
 	void	SendSummonPartyConfirm( OBJID objid, DWORD dwData );
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pets
 	void	SendPetRelease( void );
-	void	SendUsePetFeed( DWORD dwFeedId );				//sun: 12, 펫 각성 // dwFeedId : 먹이	// 입력 개수 제거
+	void	SendUsePetFeed( DWORD dwFeedId );				//sun: 12, Pet awakening // dwFeedId : feed	// input count removed
 
-	void	SendMakePetFeed( DWORD dwMaterialId, int nNum, DWORD dwToolId );	// dwFeedId : 무기/방어구/전리품, dwToolId : 분쇄기( npc일 경우 NULL_ID )
+	void	SendMakePetFeed( DWORD dwMaterialId, int nNum, DWORD dwToolId );	// dwFeedId : weapon/armor/loot, dwToolId : crusher( if npc NULL_ID )
 	void	SendPetTamerMistake( DWORD dwId );
 	void	SendPetTamerMiracle( DWORD dwId );
 	void	SendFeedPocketInactive( void );
 
-	void	SendLegendSkillUp(OBJID* pdwItemId, int count);	//sun: 9차 전승관련 Clienet
+	void	SendLegendSkillUp(OBJID* pdwItemId, int count);	//sun: 9th Succession system related Clienet
 
-	void	SendModifyStatus(int nStrCount, int nStaCount, int nDexCount, int nIntCount);		//sun: 9차 상태창 변경 관련 Neuz
+	void	SendModifyStatus(int nStrCount, int nStaCount, int nDexCount, int nIntCount);		//sun: 9th status window change related Neuz
 
 	void	SendRemoveQuest( DWORD dwQuest );
 	void	SendWantedGold( int nGold, LPCTSTR szMsg );
@@ -413,7 +413,7 @@ public:
 	void	SendGCGetPenyaPlayer( void );
 	void	SendGCTele( void );
 	void	SendGCPlayerPoint( void );
-	void	SendCreateMonster( DWORD dwItemId, D3DXVECTOR3 vPos );		//sun: 12, 몬스터 생성 Neuz, World
+	void	SendCreateMonster( DWORD dwItemId, D3DXVECTOR3 vPos );		//sun: 12, Monster spawn Neuz, World
 
 //sun: 10, __EVE_MINIGAME
 	void SendKawibawiboStart();
@@ -427,7 +427,7 @@ public:
 	void SendFiveSystemStart();
 	void SendFiveSystemDestroyWnd();
 
-//sun: 9,10차 제련 __ULTIMATE
+//sun: 9,10th refining __ULTIMATE
 	void OnUltimateWeapon( OBJID objid, CAr & ar );
 	void OnUltimateMakeItem( OBJID objid, CAr & ar );
 	void OnUltimateTransWeapon( OBJID objid, CAr & ar );
@@ -443,7 +443,7 @@ public:
 	void SendUltimateRemoveGem( OBJID objItemWeapon, OBJID objItemGem );
 	void SendUltimateEnchantWeapon( OBJID objItemWeapon, OBJID objItemGem );
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild war
 	void	SendGC1to1TenderOpenWnd();
 	void	SendGC1to1TenderView();
 	void	SendGC1to1Tender( int nPenya );
@@ -462,24 +462,24 @@ public:
 	void	SendGC1to1TeleportToNPC();
 	void	SendGC1to1TeleportToStage();
 	
-// 길드 창고 로그 기능 world,database,neuz
+// Guild warehouse log feature world,database,neuz
 	void	SendReqGuildBankLogList( BYTE byListType );
 	void	OnGuildBankLogList( CAr & ar );
 
-//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+//sun, 11 Character seal trade feature world,database,neuz
 	void	SendSealChar(  );
 	void	OnSealChar( CAr & ar );
 	void	SendSealCharConm( OBJID objid  );
 	void	OnSealCharGet( CAr & ar );
 	void	SendSealCharSet( DWORD dwData );
 
-//sun: 13, 달인
+//sun: 13, Master
 	void	SendReqHonorList();
 	void	SendReqHonorTitleChange( int nChange );
 	void	OnHonorListAck( CAr & ar ); 
 	void	OnHonorChangeAck( OBJID objid,CAr & ar ); 
 
-	//sun: 8차 엔젤 소환 Neuz, World, Trans
+	//sun: 8th Angel summon Neuz, World, Trans
 	void SendCreateAngel(CString sendstr);
 	void SendAngelBuff();
 	void OnAngel( OBJID objid, CAr& ar );
@@ -559,9 +559,9 @@ public:
 	void	OnUpdateVendor( OBJID objid, CAr & ar );
 	void	OnUpdateItem( OBJID objid, CAr & ar );
 
-//	void	OnUpdateItemEx( OBJID objid, CAr & ar );		//sun: 11, 각성, 축복
+//	void	OnUpdateItemEx( OBJID objid, CAr & ar );		//sun: 11, awakening, blessing
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	void	OnPocketAttribute( CAr & ar );
 	void	OnPocketAddItem( CAr & ar );
 	void	OnPocketRemoveItem( CAr & ar );
@@ -606,7 +606,7 @@ public:
 	void	OnUseSkill( OBJID objid, CAr & ar );
 	
 	void	OnCreateSfxObj( OBJID objid, CAr & ar );
-	void	OnRemoveSfxObj( OBJID objid, CAr & ar );	//sun, 11, 확율스킬 효과수정 world,neuz
+	void	OnRemoveSfxObj( OBJID objid, CAr & ar );	//sun, 11, Probability skill effect fix world,neuz
 
 	void	OnCreateSfxAllow( OBJID objid, CAr & ar );				
 	void	OnDefinedText( CAr & ar );
@@ -657,8 +657,8 @@ public:
 	void	OnGameRate( CAr & ar );
 	void	OnClearTarget( CAr & ar );
 	
-	void	OnEventLuaDesc( CAr & ar );					//sun: 9, 이벤트 (루아 스크립트 적용)
-	void	OnRemoveAttributeResult( CAr & ar );		//sun: 10, 속성제련 제거(10차로 변경)
+	void	OnEventLuaDesc( CAr & ar );					//sun: 9, Event (Lua script applied)
+	void	OnRemoveAttributeResult( CAr & ar );		//sun: 10, Remove attribute refining (changed to 10th)
 
 	void    OnMotionArrive( OBJID objid, CAr & ar );
 #ifdef __S1108_BACK_END_SYSTEM
@@ -758,7 +758,7 @@ public:
 // 	void	OnGetPos( OBJID objid, CAr & ar );
 	void	OnQueryGetDestObj( CAr & ar );
 	void	OnGetDestObj( OBJID objid, CAr & ar );
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	void	OnQueryPlayerData( CAr & ar );
 	void	OnLogout( CAr & ar );
 
@@ -830,7 +830,7 @@ private:
 	void	OnWorldMsg( OBJID objid, CAr & ar );
 	void	OnSetPlayerName( CAr & ar );
 
-	void	OnUpdatePlayerData( CAr & ar );		//sun: 11, 캐릭터 정보 통합
+	void	OnUpdatePlayerData( CAr & ar );		//sun: 11, Character info integration
 
 	void	OnEscape( OBJID objid, CAr & ar );
 	void	OnSetActionPoint( OBJID objid, CAr & ar );
@@ -862,7 +862,7 @@ private:
 	void	OnTraficLog( CAr & ar );
 #endif	// __TRAFIC_1218	
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th pets
 	void	OnPetCall( OBJID objid, CAr & ar );
 	void	OnPetRelease( OBJID objid, CAr & ar );
 	void	OnPetSetExp( OBJID objid, CAr & ar );
@@ -873,17 +873,17 @@ private:
 	void	OnPetFoodMill( OBJID objid, CAr & ar );
 
 	void	OnSetSpeedFactor( OBJID objid, CAr & ar );	//sun: 9,	//__AI_0509
-	void	OnLegendSkillUp( CAr & ar );				//sun: 9차 전승관련 Clienet
+	void	OnLegendSkillUp( CAr & ar );				//sun: 9th Succession system related Clienet
 
 public:
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 	void	SendQueryStartCollecting( void );
 	void	SendQueryStopCollecting( void );
 	void	OnStartCollecting( OBJID objid );
 	void	OnStopCollecting( OBJID objid );
 	void	OnRestartCollecting( OBJID objid, CAr & ar );
 
-	void	SendOptionEnableRenderMask( BOOL bEnable );		//sun: 12, 옵션창 개선
+	void	SendOptionEnableRenderMask( BOOL bEnable );		//sun: 12, Options window improvement
 
 	void	SendOptionEnableRenderCostume( int nCostumeIdx, BOOL bEnable );
 
@@ -891,12 +891,12 @@ public:
 
 	void	OnEventCoupon( CAr & ar );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	void	SendQueryPlayerData( u_long idPlayer, int nVer = 0 );
 	void	SendQueryPlayerData( const std::vector<PDVer> & vecPlayer );
 
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret room
 public:
 	void	SendSecretRoomTender( int nPenya );
 	void	SendSecretRoomTenderCancelReturn();
@@ -914,67 +914,67 @@ public:
 	void	SendTeleportToSecretRoomDungeon();
 private:
 
-//sun: 12, 세금
+//sun: 12, Tax
 public:
 	void	OnTaxInfo( CAr & ar );
 	void	OnTaxSetTaxRateOpenWnd( CAr & ar );
 	void	SendTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate );
 
-	void	SendTeleportToHeavenTower( int nFloor );		//sun: 12, 심연의 탑
+	void	SendTeleportToHeavenTower( int nFloor );		//sun: 12, Tower of the Abyss
 private:
 
-//sun: 12, 군주
+//sun: 12, Lord
 private:
-	// 군주 입찰 결과 갱신
+	// Update lord bidding result
 	void	OnElectionAddDeposit( CAr & ar );
-	// 공약 설정 결과 갱신
+	// Update pledge setting result
 	void	OnElectionSetPledge( CAr & ar );
-	// 투표 결과 갱신
+	// Update voting result
 	void	OnElectionIncVote( CAr & ar );
-	// 입후보 시작 상태로 변경
+	// Change to candidacy start state
 	void	OnElectionBeginCandidacy( CAr & ar );
-	// 투표 시작 상태로 변경
+	// Change to voting start state
 	void	OnElectionBeginVote( CAr & ar );
-	// 투표 종료 상태로 변경
+	// Change to voting end state
 	void	OnElectionEndVote( CAr & ar );
-	// 군주 시스템 정보를 수신하여 복원
+	// Receive and restore lord system information
 	void	OnLord( CAr & ar );
-	// 군주 이벤트 시작 처리
+	// Handle lord event start
 	void	OnLEventCreate( CAr & ar );
-	// 군주 이벤트 초기화 처리
+	// Handle lord event initialization
 	void	OnLEventInitialize( CAr & ar );
-	// 군주 스킬 재사용 대기 시간 처리
+	// Handle lord skill cooldown
 	void	OnLordSkillTick( CAr & ar );
-	// 군주 이벤트 지속 시간 처리
+	// Handle lord event duration
 	void	OnLEventTick( CAr & ar );
-	// 군주 스킬 사용
+	// Use lord skill
 	void	OnLordSkillUse( OBJID objid, CAr & ar );
 public:
-	// 군주 입찰 처리 요청
+	// Request lord bid processing
 	void	SendElectionAddDeposit( __int64 iDeposit );
-	// 공약 설정 처리 요청
+	// Request pledge setting processing
 	void	SendElectionSetPledge( const char* szPledge );
-	// 투표 처리 요청
+	// Request vote processing
 	void	SendElectionIncVote( u_long idPlayer );
-	// 군주 이벤트 시작 요청
+	// Request lord event start
 	void	SendLEventCreate( int iEEvent, int iIEvent );
-	// 군주 스킬 사용 요청
+	// Request lord skill use
 	void	SendLordSkillUse( int nSkill, const char* szTarget = "" );
 
-//sun: 12, 펫 각성
-	void	SendTransformItem( CTransformStuff & stuff );	// 알변환 요청
-	void	SendPickupPetAwakeningCancel( DWORD dwItem );	// 픽업펫 각성 취소 요청
+//sun: 12, Pet awakening
+	void	SendTransformItem( CTransformStuff & stuff );	// Egg conversion request
+	void	SendPickupPetAwakeningCancel( DWORD dwItem );	// Pickup pet awakening cancel request
 
 	void	SendDoUseItemInput( DWORD dwData, char* szInput );
 //sun: ?, __PET_1024
 	void	SendClearPetName();
 	void	OnSetPetName( OBJID objid, CAr & ar );
 
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvement
 	void	SendTutorialState( int nState );
 	void	OnTutorialState( CAr & ar );
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 private:
 	void	OnRainbowRacePrevRankingOpenWnd( CAr & ar );
 	void	OnRainbowRaceApplicationOpenWnd( CAr & ar );
@@ -988,7 +988,7 @@ public:
 	void	SendRainbowRaceMiniGameExtState( __MINIGAME_EXT_PACKET MiniGameExtPacket );
 	void	SendRainbowRaceReqFinish();
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 private:
 	void	OnHousingAllInfo( CAr & ar );
 	void	OnHousingSetFunitureList( CAr & ar );
@@ -1003,7 +1003,7 @@ public:
 	void	SendHousingReqVisitableList();
 	void	SendHousingGoOut();
 
-//sun: 13, 커플 시스템
+//sun: 13, Couple system
 	void	SendPropose( const char* pszTarget );
 	void	SendRefuse();
 	void	SendCouple();
@@ -1013,9 +1013,9 @@ public:
 	void	OnCoupleResult( CAr & ar );
 	void	OnDecoupleResult( CAr & ar );
 
-	void	OnAddCoupleExperience( CAr & ar );		//sun: 13, 커플 보상
+	void	OnAddCoupleExperience( CAr & ar );		//sun: 13, Couple rewards
 
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notification
 private:
 	void	OnNPCPos( CAr & ar );
 public:
@@ -1067,12 +1067,12 @@ public:
 	void	SendSelectedAwakeningValue( DWORD dwObjID, SERIALNUMBER iSerialNum, BYTE bySelectFlag );
 //	void	OnSafeAwakening( CAr& ar );
 
-//////////////////////// 엘딘의 항아리 //////////////////////////////////////
+//////////////////////// Eldin's Jar //////////////////////////////////////
 
 	void	SendUnSealItem( DWORD dwUnSealKeyItemIndex, DWORD dwUnSealItemIndex );
 	void	SendFillElldinsJarWithPotion( DWORD dwPotionItemIndex, DWORD dwElldinsJarItemIndex );
 
-//////////////////////// 협동 기부 //////////////////////////////////////
+//////////////////////// Cooperative Donation //////////////////////////////////////
 	void	SendCooperativeContiributions_Info( const DWORD dwObjidNPC );
 	//void	SendCooperativeContributions_ContributeItem();
 	//void	SendCooperativeContributions_ContributeGold();
@@ -1087,7 +1087,7 @@ public:
 	void	OnCooperativeContributions_SetGlobalBuffReward( CAr & ar );
 
 
-//////////////////////// 협동 기부 //////////////////////////////////////
+//////////////////////// Cooperative Donation //////////////////////////////////////
 
 #ifdef __GUILD_HOUSE_MIDDLE
 private:
@@ -1153,7 +1153,7 @@ private:
 #endif // __ENCHANT_BARUNA16
 
 
-private:			//콜로세움
+private:			//Colosseum
 	void	OnColosseum_Enter( CAr & ar );
 	void	OnColosseum_Retry( CAr & ar );
 
@@ -1167,10 +1167,10 @@ private:			//콜로세움
 	void	OnColosseum_AllDie( CAr & ar );
 	void	OnColosseum_Retried( CAr & ar );
 	void	OnColosseum_AllClear( CAr & ar );
-	void	OnColosseum_RegistAdditionalRealMonsterRateItemAck( CAr & ar );		//등록 : 콜로세움 진 몬스터 확률 증가 아이템
-	void	OnColosseum_UnregistAdditionalRealMonsterRateItemAck( CAr & ar );	//해제 : 콜로세움 진 몬스터 확률 증가 아이템
-	void	OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( CAr & ar );	//등록 정보 : 콜로세움 진 몬스터 확률 증가 아이템
-	void	OnColosseum_RankingInfo( CAr & ar );								//랭킹 정보 : 콜로세움 
+	void	OnColosseum_RegistAdditionalRealMonsterRateItemAck( CAr & ar );		//Register : Colosseum true-monster probability increase item
+	void	OnColosseum_UnregistAdditionalRealMonsterRateItemAck( CAr & ar );	//Unregister : Colosseum true-monster probability increase item
+	void	OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( CAr & ar );	//Registration info : Colosseum true-monster probability increase item
+	void	OnColosseum_RankingInfo( CAr & ar );								//Ranking info : Colosseum 
 
 public:
 	//////////////////////////////////////////////////////////////////////////
@@ -1277,46 +1277,46 @@ private:
 
 	void	OnSetAuthorizationNoti( CAr & ar );
 
-// 콜로세움
+// Colosseum
 public:
-	void SendColosseumEnter( const T_PACKET_COLOSSEUM_ENTER_REQ* ptData );				//입장요청
-	void SendColosseumInviteRst( const T_PACKET_COLOSSEUM_AUTO_INVITE_ACK* ptData );	//입창 초대에 대한 응답
-	void SendColosseumStart( );															// 시작요청
-	void SendColosseumRetry( DWORD dwRetryItemObjId = 0 );								// 재시도
-	void SendColosseumOut( );															//나가기 요청
+	void SendColosseumEnter( const T_PACKET_COLOSSEUM_ENTER_REQ* ptData );				//Entry request
+	void SendColosseumInviteRst( const T_PACKET_COLOSSEUM_AUTO_INVITE_ACK* ptData );	//Response to entry invitation
+	void SendColosseumStart( );															// Start request
+	void SendColosseumRetry( DWORD dwRetryItemObjId = 0 );								// Retry
+	void SendColosseumOut( );															//Leave request
 
-	void SendColosseumRegistAdditionalRealMonsterRateItem( const DWORD dwItemObjID );	//콜로세움 진몬스터 확률 증가 아이템 등록
-	void SendColosseumUnregistAdditionalRealMonsterRateItem();							//콜로에숨 진몬스터 확률 증가 아이템 등록해제
-	void SendColosseumGetRankingInfo();													//랭킹 정보 요청
+	void SendColosseumRegistAdditionalRealMonsterRateItem( const DWORD dwItemObjID );	//Register Colosseum true-monster probability increase item
+	void SendColosseumUnregistAdditionalRealMonsterRateItem();							//Unregister Colosseum true-monster probability increase item
+	void SendColosseumGetRankingInfo();													//Ranking info request
 	
 private:
-	void OnColosseumEnter( CAr & ar );				//입장 , 파티장만 수신함.
-	void OnColosseumInvite( CAr & ar );				//파티장으로부터 콜로세움 입장 초대
-	void OnColosseumWaitingStart( CAr& ar );		//시작대기 ( 파티원 초대하는.. ) 
-	void OnColosseumWaitingStageReady( CAr& ar );   //스테이지 준비 시작
-	void OnColosseumStartedStage( CAr& ar );		//스테이지 시작됨
-	void OnColosseumEndedState( CAr& ar );			//스테이지 종료
-	void OnColosseumFailedOverTime( CAr& ar );  	// 실패, 시간초과
-	void OnColosseumFailedAllDie( CAr& ar );		// 실패, 전부 죽음
-	void OnColosseumRetry( CAr & ar );				// 재도전 결과 / 대기 시작
-	void OnColosseumAllCleared( CAr & ar );			// 콜로세움 종료
+	void OnColosseumEnter( CAr & ar );				//Entry, received by party leader only.
+	void OnColosseumInvite( CAr & ar );				//Colosseum entry invitation from the party leader
+	void OnColosseumWaitingStart( CAr& ar );		//Waiting to start ( inviting party members.. ) 
+	void OnColosseumWaitingStageReady( CAr& ar );   //Stage preparation start
+	void OnColosseumStartedStage( CAr& ar );		//Stage started
+	void OnColosseumEndedState( CAr& ar );			//Stage ended
+	void OnColosseumFailedOverTime( CAr& ar );  	// Failed, time out
+	void OnColosseumFailedAllDie( CAr& ar );		// Failed, all dead
+	void OnColosseumRetry( CAr & ar );				// Retry result / waiting start
+	void OnColosseumAllCleared( CAr & ar );			// Colosseum ended
 
 // EVENT ARENA
 	
 private:
-	void OnEArena_TeamInfo( CAr& ar );				//팀정보
-	void OnEArena_TeamMemberLogin( CAr& ar );		//팀원 로긴
-	void OnEArena_TeamMemberLogOut( CAr& ar );		//팀원 로그아웃
-	void OnEArena_TeamMemberState( CAr& ar );		//팀원 상태업데이트
-	void OnEArena_CallPlayer( CAr& ar );			//소환요청
-	void OnEArena_BattleResult( CAr& ar );			//전투결과
-	void OnEArena_GameResult( CAr& ar );			//경기결과
-	void OnEArena_TeamInfoForView( CAr& ar );		//뷰정보를 위한
-	void OnEArena_ScoreBoard( CAr& ar );			//스코어보드
-	void OnEArena_BattleResultLog( CAr& ar );		//전투 결과 로그
+	void OnEArena_TeamInfo( CAr& ar );				//Team info
+	void OnEArena_TeamMemberLogin( CAr& ar );		//Team member login
+	void OnEArena_TeamMemberLogOut( CAr& ar );		//Team member logout
+	void OnEArena_TeamMemberState( CAr& ar );		//Team member status update
+	void OnEArena_CallPlayer( CAr& ar );			//Summon request
+	void OnEArena_BattleResult( CAr& ar );			//Battle result
+	void OnEArena_GameResult( CAr& ar );			//Match result
+	void OnEArena_TeamInfoForView( CAr& ar );		//For view info
+	void OnEArena_ScoreBoard( CAr& ar );			//Scoreboard
+	void OnEArena_BattleResultLog( CAr& ar );		//Battle result log
 
 	//mng
-	void OnEArena_Mng_OpenWindow( CAr& ar );		//이하 관리자
+	void OnEArena_Mng_OpenWindow( CAr& ar );		//Admin below
 	void OnEArena_Mng_CloseWindow( CAr& ar );
 	void OnEArena_Mng_SyncInfo( CAr& ar );
 	void OnEArena_Mng_WaitPlayer( CAr& ar );
@@ -1336,13 +1336,13 @@ private:
 	void	OnConsignmentSale_RegistedInfoListAck( CAr & ar );
 	void	OnConsignmentSale_TaxAck( CAr & ar );
 
-	//양손무기 합성
+	//Two-handed weapon synthesis
 	void	OnCombine_Result( CAr & ar );
 	void	OnCombineCancel_Result( CAr & ar );
 	void	OnCombineCancel_Data( CAr& ar );
 	void	OnCombinedOption( CAr & ar );
 
-	//외형변경
+	//Appearance change
 	void	OnChangedLooks( CAr& ar );
 	void	OnInitChangedLooks( CAr& ar );
 
@@ -1354,11 +1354,11 @@ private:
 
 	void	OnSetPartyEffectModeNoti( CAr & ar );
 
-	// 마드리갈의 선물
+	// Madrigal's gift
 	void	OnMadrigalGiftPointNoti( CAr & ar );
 	void	OnMadrigalGiftItemRectAck( CAr & ar );
 
-	// 프리프 조각 시스템
+	// Flyff Piece system
 	void	OnFlyffPieceExchangeList( CAr & ar );
 	void	OnExchangeFlyffPieceItemAck( CAr & ar );
 	
@@ -1383,7 +1383,7 @@ private:
 	void	OnRefreshBuffAdjValue( CAr & ar );
 
 	void	OnMadrigalSystemActivation( CAr & ar );
-	void	OnCommonItemExchangeAck( CAr & ar );		// 범용 아이템 교환 
+	void	OnCommonItemExchangeAck( CAr & ar );		// General-purpose item exchange 
 #ifdef PAT_LOOTOPTION
 	void	OnPetLootOption( CAr & ar );
 #endif // PAT_LOOTOPTION

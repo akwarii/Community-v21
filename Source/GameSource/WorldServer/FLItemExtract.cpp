@@ -41,7 +41,7 @@ bool	FLItemExtract::LoadScript()
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 오퍼 추출 확률
+	// Offer extraction probability
 	kLua.GetGloabal( "tOperExtract" );
 	kLua.PushNil();
 	while( kLua.TableLoop( -2 ) )
@@ -151,7 +151,7 @@ bool	FLItemExtract::OnExtractOperByWeapon( FLWSUser* pUser, const PT_PACKET_OPER
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}
@@ -220,7 +220,7 @@ bool	FLItemExtract::OnExtractOperByArmor( FLWSUser* pUser, const PT_PACKET_OPER_
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}
@@ -264,13 +264,13 @@ bool	FLItemExtract::OnCreateOper( FLWSUser* pUser, const PT_PACKET_OPER_CREATE p
 			}
 			else
 			{
-				// 조합 불가능..
+				// Cannot combine..
 				return false;
 			}
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}
@@ -314,13 +314,13 @@ bool	FLItemExtract::OnCreateCid( FLWSUser* pUser, const PT_PACKET_CID_CREATE ptC
 			}
 			else
 			{
-				// 조합 불가능..
+				// Cannot combine..
 				return false;
 			}
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}
@@ -391,20 +391,20 @@ bool	FLItemExtract::OnUpgradeCidPiece( FLWSUser* pUser, const PT_PACKET_CIDPIECE
 				}
 				else
 				{
-					// 왜 부적합 아이템이 여기까지 온걸까..
+					// Why did an unsuitable item get this far..
 					pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 					return false;
 				}
 			}
 			else
 			{
-				// 조합 불가능..
+				// Cannot combine..
 				return false;
 			}
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}
@@ -451,13 +451,13 @@ bool	FLItemExtract::OnCreateOperCid( FLWSUser* pUser, const PT_PACKET_OPERCID_CR
 			}
 			else
 			{
-				// 조합 불가능..
+				// Cannot combine..
 				return false;
 			}
 		}
 		else
 		{
-			// 거래중인 아이템인가..
+			// Is the item being traded..
 			pUser->AddDefinedText( TID_MMI_NEWSMELT_CID01 );
 			return false;
 		}

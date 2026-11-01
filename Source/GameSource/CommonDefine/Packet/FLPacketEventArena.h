@@ -8,16 +8,16 @@
 
 enum
 {
-	EVENT_ARENA_STATE_CONFIG,		// 설정 단계
-	EVENT_ARENA_STATE_CALL_WAIT,	// 선수 소환 대기
-	EVENT_ARENA_STATE_CALL,			// 선수 소환
-	EVENT_ARENA_STATE_CALLED,		// 선수 소환 끝
-	EVENT_ARENA_STATE_JOIN,			// 선수 입장
-	EVENT_ARENA_STATE_JOINED,		// 선수 입장 끝
-	EVENT_ARENA_STATE_COUNTDOWN,	// 카운트 다운
-	EVENT_ARENA_STATE_PLAYING,		// 전투 중
-	EVENT_ARENA_STATE_RESULT,		// 전투 결과
-	EVENT_ARENA_STATE_END,			// 종료
+	EVENT_ARENA_STATE_CONFIG,		// Setup phase
+	EVENT_ARENA_STATE_CALL_WAIT,	// Waiting for player summon
+	EVENT_ARENA_STATE_CALL,			// Player summon
+	EVENT_ARENA_STATE_CALLED,		// Player summon finished
+	EVENT_ARENA_STATE_JOIN,			// Player entrance
+	EVENT_ARENA_STATE_JOINED,		// Player entrance finished
+	EVENT_ARENA_STATE_COUNTDOWN,	// Countdown
+	EVENT_ARENA_STATE_PLAYING,		// In battle
+	EVENT_ARENA_STATE_RESULT,		// Battle result
+	EVENT_ARENA_STATE_END,			// End
 };
 
 
@@ -34,18 +34,18 @@ enum
 
 enum
 {
-	EVENT_ARENA_TEAM_MEMBER_STATE_LOGOUT,		// 로그아웃 상태
-	EVENT_ARENA_TEAM_MEMBER_STATE_LOGIN,		// 로그인 상태(관람지역)
-	EVENT_ARENA_TEAM_MEMBER_STATE_BATTLE_WAIT,	// 전투 대기
-	EVENT_ARENA_TEAM_MEMBER_STATE_BATTLE,		// 전투 참여
+	EVENT_ARENA_TEAM_MEMBER_STATE_LOGOUT,		// Logged-out state
+	EVENT_ARENA_TEAM_MEMBER_STATE_LOGIN,		// Logged-in state (spectator area)
+	EVENT_ARENA_TEAM_MEMBER_STATE_BATTLE_WAIT,	// Waiting for battle
+	EVENT_ARENA_TEAM_MEMBER_STATE_BATTLE,		// Participating in battle
 };
 
 enum
 {
 	EVENT_ARENA_GAME_STATE_NONE,	// 
-	EVENT_ARENA_GAME_STATE_CALL,	// 선수 소환 중
-	EVENT_ARENA_GAME_STATE_JOIN,	// 선수 입장 중
-	EVENT_ARENA_GAME_STATE_PLAYING,	// 경기 중
+	EVENT_ARENA_GAME_STATE_CALL,	// Players being summoned
+	EVENT_ARENA_GAME_STATE_JOIN,	// Players entering
+	EVENT_ARENA_GAME_STATE_PLAYING,	// In a match
 };
 
 #pragma pack( 1 )
@@ -61,29 +61,29 @@ struct	T_EVENT_ARENA_TEAM_INFO
 
 struct	T_EVENT_ARENA_TEAM_MEMBER_INFO
 {
-	OBJID	dwObjID;				// 캐릭터 오브젝트 아이디
-	BYTE	byPartyNumber;			// 파티 넘버
-	TCHAR	szCharName[MAX_NAME];	// 캐릭터 이름
+	OBJID	dwObjID;				// Character object ID
+	BYTE	byPartyNumber;			// Party number
+	TCHAR	szCharName[MAX_NAME];	// Character name
 
-	int		nState;					// 상태
+	int		nState;					// State
 
-	int		nCurrentHP;				// 현재 HP
-	int		nMaxHP;					// 최대 HP
+	int		nCurrentHP;				// Current HP
+	int		nMaxHP;					// Max HP
 };
 
-// 게임 정보
+// Game info
 struct	T_EVENT_ARENA_GAME_INFO
 {
-	int		nState;				// 게임 상태
+	int		nState;				// Game state
 
-	DWORD	dwTonementID;		// 토너먼트 아이디
-	DWORD	dwRedTeamID;		// 레드팀 아이디
-	DWORD	dwBlueTeamID;		// 블루팀 아이디
+	DWORD	dwTonementID;		// Tournament ID
+	DWORD	dwRedTeamID;		// Red team ID
+	DWORD	dwBlueTeamID;		// Blue team ID
 
-	BYTE	byRedWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// 레드팀 승리 플래그
-	BYTE	byBlueWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// 블루팀 승리 플래그
+	BYTE	byRedWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// Red team victory flag
+	BYTE	byBlueWinFlag[MAX_EVENT_ARENA_WIN_COUNT];	// Blue team victory flag
 
-	DWORD	dwRemainBattleTime;	// 잔여 전투시간(1000이 1초)
+	DWORD	dwRemainBattleTime;	// Remaining battle time (1000 is 1 second)
 };
 
 
@@ -91,39 +91,39 @@ struct	T_EVENT_ARENA_TONEMENT
 {
 	//T_EVENT_ARENA_TONEMENT() : dwID( 0 ), nNeedWinCount( 0 ) {		szName[ 0 ] = '\0';		szDesc[ 0 ] = '\0'; }
 
-	DWORD	dwID;									// 토너먼트 아이디
-	TCHAR	szName[MAX_EVENT_ARENA_TONEMENT_NAME];	// 토너먼트 이름
-	int		nNeedWinCount;							// 필요 승수
-	TCHAR	szDesc[MAX_EVENT_ARENA_TONEMENT_DESC];	// 설명
+	DWORD	dwID;									// Tournament ID
+	TCHAR	szName[MAX_EVENT_ARENA_TONEMENT_NAME];	// Tournament name
+	int		nNeedWinCount;							// Required wins
+	TCHAR	szDesc[MAX_EVENT_ARENA_TONEMENT_DESC];	// Description
 };
 
 struct	T_BATTLE_RESULT_LOG
 {
-	int			nBattleNumber;								// 라운드 넘버
-	int			nWinTeam;									// 승리팀 인덱스(Red, Blue 팀)
-	TCHAR		szWinTeamName[MAX_EVENT_ARENA_TEAM_NAME];	// 승리팀 인덱스
-	ULONGLONG	u64BattleTime;								// 전투시간
-	int			nRedSurvivalMembers;						// 레드팀 생존자 수
-	int			nBlueSurvivalMembers;						// 블루팀 생존자 수
+	int			nBattleNumber;								// Round number
+	int			nWinTeam;									// Winning team index (Red, Blue team)
+	TCHAR		szWinTeamName[MAX_EVENT_ARENA_TEAM_NAME];	// Winning team index
+	ULONGLONG	u64BattleTime;								// Battle time
+	int			nRedSurvivalMembers;						// Red team survivor count
+	int			nBlueSurvivalMembers;						// Blue team survivor count
 };
 
 struct	T_GAME_RESULT_INFO
 {
-	T_EVENT_ARENA_TONEMENT	tTonement;				// 토너먼트 정보
-	T_EVENT_ARENA_TEAM_INFO	tRedTeam;				// 레드팀 정보
-	T_EVENT_ARENA_TEAM_INFO	tBlueTeam;				// 블루팀 정보
+	T_EVENT_ARENA_TONEMENT	tTonement;				// Tournament info
+	T_EVENT_ARENA_TEAM_INFO	tRedTeam;				// Red team info
+	T_EVENT_ARENA_TEAM_INFO	tBlueTeam;				// Blue team info
 
-	TCHAR					szCode[MAX_EVENT_ARENA_GAME_RESULT_CODE];			// 로그 코드(경기 종료(GameEnd), 경기 중단(GameStop))
-	TCHAR					szStopReason[MAX_EVENT_ARENA_GAME_RESULT_REASON];	// 경기 중단 추가 설명(명령어 중단(ChatCommand, UICommand), 운영자 로그아웃(Logout))
+	TCHAR					szCode[MAX_EVENT_ARENA_GAME_RESULT_CODE];			// Log code (match end (GameEnd), match stop (GameStop))
+	TCHAR					szStopReason[MAX_EVENT_ARENA_GAME_RESULT_REASON];	// Additional explanation for match stop (command stop (ChatCommand, UICommand), operator logout (Logout))
 
-	SYSTEMTIME				tGameStart;				// 게임 시작 시간
-	SYSTEMTIME				tGameEnd;				// 게임 종료 시간(로그 발생 시간)
+	SYSTEMTIME				tGameStart;				// Game start time
+	SYSTEMTIME				tGameEnd;				// Game end time (log occurrence time)
 
-	int						nWinTeam;				// 승리팀
-	TCHAR					szWinTeam[MAX_EVENT_ARENA_TEAM_NAME];				// 승리팀 이름
+	int						nWinTeam;				// Winning team
+	TCHAR					szWinTeam[MAX_EVENT_ARENA_TEAM_NAME];				// Winning team name
 
-	int						nRedWinCount;			// 레드팀 승수
-	int						nBlueWinCount;			// 블루팀 승수
+	int						nRedWinCount;			// Red team wins
+	int						nBlueWinCount;			// Blue team wins
 };
 
 #pragma pack()
@@ -135,8 +135,8 @@ public:
 
 	FLEventArenaTeamStream();
 
-	T_EVENT_ARENA_TEAM_INFO							tTeamInfo;		// 팀 정보
-	std::vector< T_EVENT_ARENA_TEAM_MEMBER_INFO >	vecMembers;		// 맴버 리스트
+	T_EVENT_ARENA_TEAM_INFO							tTeamInfo;		// Team info
+	std::vector< T_EVENT_ARENA_TEAM_MEMBER_INFO >	vecMembers;		// Member list
 
 	bool	Serialize( CAr& kAr )	const;
 	bool	Deserialize( CAr& kAr );
@@ -149,23 +149,23 @@ public:
 
 	FLEventArenaBattleResultInfo();
 
-	T_EVENT_ARENA_TONEMENT	tTonement;				// 토너먼트 정보
-	T_EVENT_ARENA_TEAM_INFO	tRedTeam;				// 레드팀 정보
-	T_EVENT_ARENA_TEAM_INFO	tBlueTeam;				// 블루팀 정보
+	T_EVENT_ARENA_TONEMENT	tTonement;				// Tournament info
+	T_EVENT_ARENA_TEAM_INFO	tRedTeam;				// Red team info
+	T_EVENT_ARENA_TEAM_INFO	tBlueTeam;				// Blue team info
 
-	SYSTEMTIME				tBattleStart;			// 전투 시작 시간
-	SYSTEMTIME				tBattleEnd;				// 전투 종료 시간(로그 발생 시간)
+	SYSTEMTIME				tBattleStart;			// Battle start time
+	SYSTEMTIME				tBattleEnd;				// Battle end time (log occurrence time)
 
-	ULONGLONG				u64BattleTime;			// 전투 시간
+	ULONGLONG				u64BattleTime;			// Battle time
 
-	int						nWinTeam;				// 승리팀
-	tstring					strWinTeam;				// 승리팀 이름
+	int						nWinTeam;				// Winning team
+	tstring					strWinTeam;				// Winning team name
 
-	int						nRedWinCount;			// 레드팀 승수
-	int						nBlueWinCount;			// 블루팀 승수
+	int						nRedWinCount;			// Red team wins
+	int						nBlueWinCount;			// Blue team wins
 
-	std::vector< tstring >	vecRedSurvivalMembers;	// 레드팀 생존자 명단
-	std::vector< tstring >	vecBlueSurvivalMembers;	// 블루팀 생존자 명단
+	std::vector< tstring >	vecRedSurvivalMembers;	// Red team survivor list
+	std::vector< tstring >	vecBlueSurvivalMembers;	// Blue team survivor list
 
 	bool	Serialize( CAr& kAr )	const;
 	bool	Deserialize( CAr& kAr );
@@ -177,16 +177,16 @@ public:
 // Server -> Client
 //////////////////////////////////////////////////////////////////////////
 
-// =========================== 참가 선수 ============================ //
+// =========================== Participating players ============================ //
 
-// SNAPSHOTTYPE_EVENT_ARENA_TEAM_INFO_NOTI			// 팀 정보 통보
+// SNAPSHOTTYPE_EVENT_ARENA_TEAM_INFO_NOTI			// Team info notification
 class	FLSnapshotEventArenaTeamInfoNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaTeamInfoNoti();
 
-	FLEventArenaTeamStream	kTeamInfo;	// 팀 정보
+	FLEventArenaTeamStream	kTeamInfo;	// Team info
 
 private:
 
@@ -196,14 +196,14 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_TEAM_MEMBER_UPDATE_NOTI	// 팀원 정보 갱신(변경된 팀원만)
+// SNAPSHOTTYPE_EVENT_ARENA_TEAM_MEMBER_UPDATE_NOTI	// Team member info update (changed members only)
 class	FLSnapshotEventArenaTeamMemberUpdateNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaTeamMemberUpdateNoti();
 
-	std::vector< T_EVENT_ARENA_TEAM_MEMBER_INFO >	vecChangedMembers;		// 변경된 맴버들의 데이터
+	std::vector< T_EVENT_ARENA_TEAM_MEMBER_INFO >	vecChangedMembers;		// Data of the changed members
 
 private:
 
@@ -213,14 +213,14 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_CALL_PLAYER_NOTI		// 선수소환대기 통보
+// SNAPSHOTTYPE_EVENT_ARENA_CALL_PLAYER_NOTI		// Waiting-for-player-summon notification
 class	FLSnapshotEventArenaCallPlayerNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaCallPlayerNoti();
 
-	DWORD	dwWaitTimeout;		// 대기 시간(단위 초)
+	DWORD	dwWaitTimeout;		// Wait time (in seconds)
 
 private:
 
@@ -230,9 +230,9 @@ private:
 };
 
 
-// =========================== 공용 ============================ //
+// =========================== Common ============================ //
 
-// SNAPSHOTTYPE_EVENT_ARENA_GAME_JOIN_TEAM_INFO_NOTI	// 게임에 참여하는 레드, 블루팀 정보
+// SNAPSHOTTYPE_EVENT_ARENA_GAME_JOIN_TEAM_INFO_NOTI	// Red and blue team info participating in the game
 class	FLSnapshotEventArenaGameJoinTeamInfoNoti : public FLPacket
 {
 public:
@@ -249,22 +249,22 @@ private:
 
 };
 
-// SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_NOTI		// 전투 결과 통보
+// SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_NOTI		// Battle result notification
 class	FLSnapshotEventArenaBattleResultNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaBattleResultNoti();
 
-	int		nBattleWinTeam;							// 승리팀
+	int		nBattleWinTeam;							// Winning team
 
-	TCHAR	szRedName[MAX_EVENT_ARENA_TEAM_NAME];	// 레드팀 이름
-	int		nRedWinCount;							// 레드팀 승수
+	TCHAR	szRedName[MAX_EVENT_ARENA_TEAM_NAME];	// Red team name
+	int		nRedWinCount;							// Red team wins
 
-	TCHAR	szBlueName[MAX_EVENT_ARENA_TEAM_NAME];	// 블루팀 이름
-	int		nBlueWinCount;							// 블루팀 승수
+	TCHAR	szBlueName[MAX_EVENT_ARENA_TEAM_NAME];	// Blue team name
+	int		nBlueWinCount;							// Blue team wins
 
-	DWORD	dwWinnerDisplayTime;					// 승자표시 시간(단위 초)
+	DWORD	dwWinnerDisplayTime;					// Winner display time (in seconds)
 
 private:
 
@@ -273,22 +273,22 @@ private:
 
 };
 
-// SNAPSHOTTYPE_EVENT_ARENA_GAME_RESULT_NOTI			// 게임 결과(최종 승리) 통보
+// SNAPSHOTTYPE_EVENT_ARENA_GAME_RESULT_NOTI			// Game result (final victory) notification
 class	FLSnapshotEventArenaGameResultNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaGameResultNoti();
 
-	int		nGameWinTeam;							// 최종 승리팀
+	int		nGameWinTeam;							// Final winning team
 
-	TCHAR	szRedName[MAX_EVENT_ARENA_TEAM_NAME];	// 레드팀 이름
-	int		nRedWinCount;							// 레드팀 승수
+	TCHAR	szRedName[MAX_EVENT_ARENA_TEAM_NAME];	// Red team name
+	int		nRedWinCount;							// Red team wins
 
-	TCHAR	szBlueName[MAX_EVENT_ARENA_TEAM_NAME];	// 블루팀 이름
-	int		nBlueWinCount;							// 블루팀 승수
+	TCHAR	szBlueName[MAX_EVENT_ARENA_TEAM_NAME];	// Blue team name
+	int		nBlueWinCount;							// Blue team wins
 
-	DWORD	dwWinnerDisplayTime;					// 승자표시 시간(단위 초)
+	DWORD	dwWinnerDisplayTime;					// Winner display time (in seconds)
 
 private:
 
@@ -298,25 +298,25 @@ private:
 };
 
 
-//SNAPSHOTTYPE_EVENT_ARENA_GAME_SCOREBOARD_NOTI		// 게임 전광판 통보
+//SNAPSHOTTYPE_EVENT_ARENA_GAME_SCOREBOARD_NOTI		// Game scoreboard notification
 class	FLSnapshotEventArenaGameScoreboardNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaGameScoreboardNoti();
 
-	TCHAR	szTonementName[MAX_EVENT_ARENA_TONEMENT_NAME];	// 토너먼트 이름
-	TCHAR	szTonementDesc[MAX_EVENT_ARENA_TONEMENT_DESC];	// 설명
+	TCHAR	szTonementName[MAX_EVENT_ARENA_TONEMENT_NAME];	// Tournament name
+	TCHAR	szTonementDesc[MAX_EVENT_ARENA_TONEMENT_DESC];	// Description
 
-	BYTE	byGameState;									// 상태
+	BYTE	byGameState;									// State
 
-	TCHAR	szRedTeamName[MAX_EVENT_ARENA_TEAM_NAME];		// 레드팀 이름
-	int		nRedWinCount;									// 레드팀 승수
-	int		nRedSurvivalMembers;							// 레드팀 생존자 수
+	TCHAR	szRedTeamName[MAX_EVENT_ARENA_TEAM_NAME];		// Red team name
+	int		nRedWinCount;									// Red team wins
+	int		nRedSurvivalMembers;							// Red team survivor count
 
-	TCHAR	szBlueTeamName[MAX_EVENT_ARENA_TEAM_NAME];		// 블루팀 이름
-	int		nBlueWinCount;									// 블루팀 승수
-	int		nBlueSurvivalMembers;							// 블루팀 생존자 수
+	TCHAR	szBlueTeamName[MAX_EVENT_ARENA_TEAM_NAME];		// Blue team name
+	int		nBlueWinCount;									// Blue team wins
+	int		nBlueSurvivalMembers;							// Blue team survivor count
 
 private:
 
@@ -326,7 +326,7 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_LOG_NOTI	// 전투 결과 로그 통보
+// SNAPSHOTTYPE_EVENT_ARENA_BATTLE_RESULT_LOG_NOTI	// Battle result log notification
 class	FLSnapshotEventArenaBattleResultLogNoti : public FLPacket
 {
 public:
@@ -347,9 +347,9 @@ private:
 // Client -> Server
 //////////////////////////////////////////////////////////////////////////
 
-// =========================== 참가 선수 ============================ //
+// =========================== Participating players ============================ //
 
-// PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI	// NPC 이용 선수대기 지역 이동 요청
+// PACKETTYPE_EVENT_ARENA_MOVE_BATTLE_WAIT_NOTI	// Request to move to the player waiting area via NPC
 class	FLPacketEventArenaMoveBattleWaitNoti : public FLPacket
 {
 public:
@@ -365,25 +365,25 @@ private:
 
 
 
-// =========================== 관리자 ============================ //
+// =========================== Administrator ============================ //
 
 //////////////////////////////////////////////////////////////////////////
 // Server -> Client
 //////////////////////////////////////////////////////////////////////////
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_OPEN_NOTI	// 관리창 오픈 통보
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_OPEN_NOTI	// Management window open notification
 class	FLSnapshotEventArenaManageWindowNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaManageWindowNoti();
 
-	// 설정된 데이터
-	T_EVENT_ARENA_GAME_INFO					tGameInfo;		// 게임 설정 정보
+	// Configured data
+	T_EVENT_ARENA_GAME_INFO					tGameInfo;		// Game setting info
 
-	// 스펙
-	std::vector< T_EVENT_ARENA_TONEMENT >	vecTonements;	// 토너먼트 리스트
-	std::vector< T_EVENT_ARENA_TEAM_INFO >	vecTeams;		// 팀 리스트
+	// Spec
+	std::vector< T_EVENT_ARENA_TONEMENT >	vecTonements;	// Tournament list
+	std::vector< T_EVENT_ARENA_TEAM_INFO >	vecTeams;		// Team list
 
 private:
 
@@ -392,7 +392,7 @@ private:
 
 };
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_CLOSE_NOTI			// 관리창 닫기 통보
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WINDOW_CLOSE_NOTI			// Management window close notification
 class	FLSnapshotEventArenaManageWindowCloseNoti : public FLPacket
 {
 public:
@@ -407,14 +407,14 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_GAME_INFO_SYNC_NOTI		// 게임 정보 동기 요청
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_GAME_INFO_SYNC_NOTI		// Game info sync request
 class	FLSnapshotEventArenaManageGameInfoSyncNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaManageGameInfoSyncNoti();
 
-	T_EVENT_ARENA_GAME_INFO	tGameInfo;		// 게임 설정 정보
+	T_EVENT_ARENA_GAME_INFO	tGameInfo;		// Game setting info
 
 private:
 
@@ -424,14 +424,14 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_CALL_PLAYERS_NOTI		// 선수소환 대기 통보
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_CALL_PLAYERS_NOTI		// Waiting-for-player-summon notification
 class	FLSnapshotEventArenaManageWaitCallPlayersNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaManageWaitCallPlayersNoti();
 
-	DWORD	dwWaitTimeout;	// 대기 시간(단위 초)
+	DWORD	dwWaitTimeout;	// Wait time (in seconds)
 
 private:
 
@@ -441,7 +441,7 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_NOTI	// 레드, 블루 팀 정보 통보(주기적으로 전송)
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_NOTI	// Red and blue team info notification (sent periodically)
 class	FLSnapshotEventArenaManageRedBlueTeamInfoNoti : public FLPacket
 {
 public:
@@ -459,7 +459,7 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_CLOSE_NOTI	// 레드, 블루 팀 정보 창 닫기 통보
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_CLOSE_NOTI	// Red and blue team info window close notification
 class	FLSnapshotEventArenaManageRedBlueTeamInfoCloseNoti : public FLPacket
 {
 public:
@@ -474,14 +474,14 @@ private:
 };
 
 
-// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_JOIN_PLAYERS_NOTI		// 선수입장 대기 통보
+// SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_JOIN_PLAYERS_NOTI		// Waiting-for-player-entrance notification
 class	FLSnapshotEventArenaManageWaitJoinPlayersNoti : public FLPacket
 {
 public:
 
 	FLSnapshotEventArenaManageWaitJoinPlayersNoti();
 
-	DWORD	dwWaitTimeout;	// 대기 시간(단위 초)
+	DWORD	dwWaitTimeout;	// Wait time (in seconds)
 
 private:
 
@@ -495,14 +495,14 @@ private:
 // Client -> Server
 //////////////////////////////////////////////////////////////////////////
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI		// 토너먼트 설정 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_SET_TONEMENT_NOTI		// Tournament setting notice
 class	FLPacketEventArenaManageSetTonementNoti : public FLPacket
 {
 public:
 
 	FLPacketEventArenaManageSetTonementNoti();
 
-	DWORD	dwTonementID;		// 토너먼트 아이디
+	DWORD	dwTonementID;		// Tournament ID
 
 private:
 
@@ -511,14 +511,14 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI		// 레드팀 설정 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_SET_RED_TEAM_NOTI		// Red team setting notice
 class	FLPacketEventArenaManageSetRedTeamNoti : public FLPacket
 {
 public:
 
 	FLPacketEventArenaManageSetRedTeamNoti();
 
-	DWORD	dwRedTeamID;		// 레드팀 아이디
+	DWORD	dwRedTeamID;		// Red team ID
 
 private:
 
@@ -527,14 +527,14 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI		// 블루팀 설정 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_SET_BLUE_TEAM_NOTI		// Blue team setting notice
 class	FLPacketEventArenaManageSetBlueTeamNoti : public FLPacket
 {
 public:
 
 	FLPacketEventArenaManageSetBlueTeamNoti();
 
-	DWORD	dwBlueTeamID;		// 블루팀 아이디
+	DWORD	dwBlueTeamID;		// Blue team ID
 
 private:
 
@@ -543,7 +543,7 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI		// 선수소환 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_CALL_PLAYERS_NOTI		// Player summon notice
 class	FLPacketEventArenaManageCallPlayersNoti : public FLPacket
 {
 public:
@@ -557,7 +557,7 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI		// 선수입장 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_JOIN_PLAYERS_NOTI		// Player entrance notice
 class	FLPacketEventArenaManageJoinPlayersNoti : public FLPacket
 {
 public:
@@ -571,7 +571,7 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI		// 전투 시작 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_BATTLE_START_NOTI		// Battle start notice
 class	FLPacketEventArenaManageBattleStartNoti : public FLPacket
 {
 public:
@@ -585,7 +585,7 @@ private:
 
 };
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI			// 게임 종료 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_GAME_END_NOTI			// Game end notice
 class	FLPacketEventArenaManageGameEndNoti : public FLPacket
 {
 public:
@@ -600,7 +600,7 @@ private:
 };
 
 
-// PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI			// 게임 중지 통지
+// PACKETTYPE_EVENT_ARENA_MANAGE_GAME_STOP_NOTI			// Game stop notice
 class	FLPacketEventArenaManageGameStopNoti : public FLPacket
 {
 public:

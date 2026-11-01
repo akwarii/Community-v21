@@ -57,7 +57,7 @@ void CHelperWebBox::Initialize( void )
 	HINSTANCE hInstance = GetModuleHandle( NULL );
 	m_hDialog = CreateDialog( hInstance, MAKEINTRESOURCE( IDD_WEBDLG ), m_hParent, HelperWebDialogProc );
 	
-	//gmpbigsun(20100630): Alt+F4막음, SetClassLong은 32Bit전용이라 확장성를 고려해 Ptr버젼을 사용했다.
+	//gmpbigsun(20100630): Blocked Alt+F4; SetClassLong is 32-bit only, so the Ptr version was used for extensibility.
 	SetClassLongPtr( m_hDialog, GCL_STYLE, (LONG_PTR)CS_NOCLOSE );
 
 	m_hDialogBox = CreateWindow( 
@@ -77,7 +77,7 @@ void CHelperWebBox::Initialize( void )
 
 	ShowWindow( m_hDialogBox, SW_SHOW );
 
-	//gmpbigsun:웹 페이지 스크롤 등장
+	//gmpbigsun: Web page scroll appears
 	CWebCtrl *pthis = (CWebCtrl *) GetProp( m_hDialogBox, "this" );
 	if( pthis )
 		pthis->ShowScroll( TRUE );
@@ -88,7 +88,7 @@ void CHelperWebBox::Process( void )
 	if( m_hDialogBox )
 	{
 		static BOOL bBackKeySwitch = FALSE;
-		if( GetAsyncKeyState( VK_CONTROL ) & 0x80000 )	//gmpbigsun: 웹페이지에서 ( CTRL+VK_BACK ) == Back to the page
+		if( GetAsyncKeyState( VK_CONTROL ) & 0x80000 )	//gmpbigsun: In a web page ( CTRL+VK_BACK ) == Back to the page
 		{
 			if( GetAsyncKeyState( VK_BACK ) & 0x8000 )
 			{
@@ -208,7 +208,7 @@ const HWND& CHelperWebBox::GetDialogBoxHandle( void ) const
 //-----------------------------------------------------------------------------
 void CHelperWebBox::AutoPostion( )
 {
-	//gmpbigsun : 웹박스의 위치를 잡아준다.
+	//gmpbigsun : Set the position of the web box.
 	CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
 	int nHelperWebSizeX = m_iSizeX;
 	int nHelperWebSizeY = m_iSizeY;
@@ -219,7 +219,7 @@ void CHelperWebBox::AutoPostion( )
 	int xLeft = ( rcCenter.left + rcCenter.right ) / 2 - nHelperWebSizeX / 2;
 	int yTop = ( rcCenter.top + rcCenter.bottom ) / 2 - nHelperWebSizeY / 2;
 
-	//부모윈도
+	//Parent window
 	CWndHelperWebBox* pWndHelperWebBox = ( CWndHelperWebBox* )g_WndMng.GetApplet( APP_WEBBOX2 );
 	if( pWndHelperWebBox )
 	{

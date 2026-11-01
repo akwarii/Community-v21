@@ -81,7 +81,7 @@ void MakeItemLogInfo( LogItemInfo & o_info, const char * pszAction, const char *
 	}
 
 
-	// º¸Á¤
+	// Correction
 // 	if( _tcslen( o_info.szItemName ) == 0 )
 // 	{
 // 		FLSPrintf( o_info.szItemName, _countof( o_info.szItemName ), "%d", -1 );

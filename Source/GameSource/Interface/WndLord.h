@@ -1,6 +1,6 @@
 #ifndef __WNDLORD__H
 #define __WNDLORD__H
-//sun: 12, 군주
+//sun: 12, Lord
 #include "clord.h"
 
 
@@ -112,8 +112,8 @@ public:
 class CWndLordEvent : public CWndNeuz 
 { 
 private:
-	int m_nEEvent;	// 사용자가 선택한 경험치 이벤트 인덱스, 초기값 0
-	int m_nDEvent;	// 사용자가 선택한 드롭률 이벤트 인덱스, 초기값 0
+	int m_nEEvent;	// Experience event index selected by the user, initial value 0
+	int m_nDEvent;	// Drop rate event index selected by the user, initial value 0
 public: 
 	CWndLordEvent(); 
 	~CWndLordEvent(); 

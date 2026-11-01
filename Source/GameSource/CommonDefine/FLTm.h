@@ -6,9 +6,9 @@ union FLTm;
 #include "../CommonDefine/FLSingleton.h"
 
 //neodeath comment
-//	: DateTime 과 Date 와 Time으로 분리
-//	: distance 구하기 함수 추가 (second 단위)
-//	: time_t 와 마찬가지로 3000년 12월 31일 23시 59분 59초가 최대치 ( time_t와 호환성 및 해당 함수들에 의존하므로 )
+//	: Split into DateTime, Date and Time
+//	: Added distance calculation function (in seconds)
+//	: Like time_t, the maximum is December 31, 3000 23:59:59 ( for compatibility with time_t and because these functions depend on it )
 
 //localtime : time_t to tm
 //time		: get time
@@ -34,8 +34,8 @@ public:
 
 	
 	WORD					GetTimeSpeed_DebugMode() const;
-	//Debug 모드에서만 써라. 안그러면 예정된 시간보다 빨리 시간 한계치가 넘어감.
-	void					SetTimeSpeed_DebugMode( const WORD wMultiple );		//현재 시간부터 byMultiple 배수 만큼 시간이 빨리 돌아감.
+	//Use only in Debug mode. Otherwise the time limit is exceeded sooner than scheduled.
+	void					SetTimeSpeed_DebugMode( const WORD wMultiple );		//From the current time, time runs byMultiple times faster.
 
 private:
 	__time64_t				m_tStart;
@@ -71,7 +71,7 @@ union FLTm
 
 	struct 
 	{
-		unsigned __int64	padding		: 24;	//	패딩
+		unsigned __int64	padding		: 24;	//	Padding
 		//unsigned __int64	milisec		: 10;		
 	
 		unsigned __int64	second		: 6;	
@@ -98,11 +98,11 @@ union FLTm
 
 
 // calculation
-BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond );				// YYYYMMDD과 HHMMSS 포맷은 지원이 안됨. 
+BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond );				// YYYYMMDD and HHMMSS formats are not supported.
 //__time64_t					FLGetDistance( const FLTm & left, const FLTm & right );
 
 // convert 
-BOOL						FLDateTimeToTimeT( __time64_t & o_timet, const FLTm fltm );			// YYYYMMDD과 HHMMSS 포맷은 지원이 안됨. 내부적으로 _mktime64을 쓰므로
+BOOL						FLDateTimeToTimeT( __time64_t & o_timet, const FLTm fltm );			// YYYYMMDD and HHMMSS formats are not supported. Because _mktime64 is used internally
 BOOL						FLTimeTToDateTime( FLTm & o_fltm, const __time64_t t );
 FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStrFormat );
 tstring						FLTmToString( const FLTm & tm, const FLTm::E_FORMAT::E eFormat );		

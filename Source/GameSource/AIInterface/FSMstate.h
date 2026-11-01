@@ -5,7 +5,7 @@ struct FSM_STATE
 {
 	int		nInput;
 	int		nOutput;
-	DWORD	dwExtra;						// 스크립트에서 읽은 범용 데이타
+	DWORD	dwExtra;						// General-purpose data read from the script
 };
 
 class CFSMstate  
@@ -13,7 +13,7 @@ class CFSMstate
 private:
 	std::vector< FSM_STATE* >	m_array;
 	int						m_nStateID;						
-	int						m_nPolling;						// 주기적 검사 갯수 
+	int						m_nPolling;						// Number of periodic checks 
 
 public:
 	CFSMstate( int nStateID );

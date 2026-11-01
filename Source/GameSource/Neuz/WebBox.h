@@ -86,7 +86,7 @@ private:
 
 	DWORD       m_Status ; 
 
-	//          시작관련 
+	//          Start related 
 	bool        m_bStartWeb  ; 
 	bool        m_bStart ;
 	bool        m_bEnd   ;

@@ -14,7 +14,7 @@ char		g_szVersion[128] = { NULL, };
 #define		DWCOLOR_WHITE				0xFFFFFFFF
 
 //---------------------------------------------------------------------------------------------
-// 생성자 
+// Constructor 
 //---------------------------------------------------------------------------------------------
 CTheme::CTheme()
 :	m_pd3dDevice( NULL )	
@@ -77,7 +77,7 @@ CTheme::CTheme()
 }
 
 //---------------------------------------------------------------------------------------------
-// 파괴자 
+// Destructor 
 //---------------------------------------------------------------------------------------------
 CTheme::~CTheme()
 {
@@ -86,15 +86,15 @@ CTheme::~CTheme()
 
 
 //---------------------------------------------------------------------------------------------
-// Set Detail Font Info ( 폰트 세부 정보 설정하기 )
-// param	:	strFontName ( 폰트이름 : ex) gulim )
-//				nFontSize	( 폰트크기 )
-//				pConnectFont( 생성 된 폰트와 연결 될 포인터 )
-//				strFontID	( 폰트만의 고유한 이름 )
-//				nOutLine	( 외각선 라인의 개수 )
-//				dwColor		( 폰트 색상 )
-//				dwBgColor	( 외각선의 색상 )
-//				dwFlags		( 폰트 옵션 : ex) D3DFONT_BOLD )
+// Set Detail Font Info ( set font detail info )
+// param	:	strFontName ( font name : ex) gulim )
+//				nFontSize	( font size )
+//				pConnectFont( pointer to be linked with the created font )
+//				strFontID	( unique name of the font )
+//				nOutLine	( number of outline lines )
+//				dwColor		( font color )
+//				dwBgColor	( outline color )
+//				dwFlags		( font option : ex) D3DFONT_BOLD )
 // return	:	bool
 //---------------------------------------------------------------------------------------------
 bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnectFont, CString strFontID, UINT nOutLine, DWORD dwColor, DWORD dwBgColor, DWORD dwFlags )
@@ -109,7 +109,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 
 	CString strResultFontID( _T("") );
 
-	// 특별한 폰트 아이디가 없다면 기본 폰트 이름 + 크기로 이름을 만든다
+	// If there is no special font ID, create the name from default font name + size
 	if( 0 == _tcslen( strFontID ) )
 	{
 		TCHAR szBuffer[256] = { NULL, };
@@ -132,7 +132,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 
 
 //---------------------------------------------------------------------------------------------
-// Init Font ( 폰트 생성 및 초기화 )
+// Init Font ( create and initialize font )
 // param	: nMainLanguage
 // return	: bool
 //---------------------------------------------------------------------------------------------
@@ -170,7 +170,7 @@ bool CTheme::InitFont( int nMainLanguage )
 
 
 //---------------------------------------------------------------------------------------------
-// LoadTheme ( 테마 불러오기 )
+// LoadTheme ( load theme )
 // param	: pd3dDevice, lpszFileName
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -448,7 +448,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
 
-	// 프로젝션 
+	// Projection 
 	FLOAT fAspect = (FLOAT)viewport.Width / (FLOAT)viewport.Height;
 	float fFov = D3DX_PI / 4.0f;
 	float fNear = CWorld::m_fNearPlane;
@@ -459,7 +459,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	DWORD dwColor = CWorld::GetDiffuseColor();
 	p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, dwColor /*D3DCOLOR_ARGB( 255, 255, 255, 255 )*/, 1.0f, 0 ) ;
 
-	// 필드 출력 
+	// Field output 
 	if(m_pTitleWorld != NULL)
 	{
 		//static float fCameraPositionX = 445.0f;
@@ -542,7 +542,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 		}
 	}
 #else //__FLYFF_INITPAGE_EXT
-//sun: Wide및 고해상도 추가
+//sun: Wide and high resolution added
 	int xOffset = 0;
 	int rectWidth = 0;
 	BOOL isWide = FALSE;
@@ -552,9 +552,9 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	texture.SetAutoFree( FALSE );
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	CRect rectWindow = p2DRender->m_clipRect;
-	if( m_dwWallPaperType == WPT_STRETCH ) // 전체 늘리기 
+	if( m_dwWallPaperType == WPT_STRETCH ) // Stretch whole 
 	{
-//sun: Wide및 고해상도 추가
+//sun: Wide and high resolution added
 		if(rectWindow.Width() == 1280 && (rectWindow.Height() == 720 || rectWindow.Height() == 768 || rectWindow.Height() == 800)) //Wide
 		{
 			rectWidth = 960;
@@ -596,14 +596,14 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 
 	}
 	else
-	if( m_dwWallPaperType == WPT_CENTER ) // 중앙 정렬 
+	if( m_dwWallPaperType == WPT_CENTER ) // Center align 
 	{
 		CPoint pt( ( rectWindow.Width() / 2 ) - ( texture.m_size.cx / 2 ), ( rectWindow.Height() / 2 ) - ( texture.m_size.cy / 2 ) );
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
 	else
-	if( m_dwWallPaperType == WPT_CENTERSTRETCH ) // 중앙 늘리기  
+	if( m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch  
 	{
 		if(( (int) rectWindow.Width() - texture.m_size.cx ) < ( (int)rectWindow.Height() - texture.m_size.cy ) )
 		{
@@ -623,7 +623,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 		p2DRender->RenderTexture( pt, &texture );
 	}
 	else
-	if( m_dwWallPaperType == WPT_TILE ) // 타일 정렬 
+	if( m_dwWallPaperType == WPT_TILE ) // Tile align 
 	{
 		FLOAT fu = (FLOAT)rectWindow.Width()  / texture.m_size.cx;
 		FLOAT fv = (FLOAT)rectWindow.Height() / texture.m_size.cy;
@@ -638,7 +638,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	}
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-//sun: Wide및 고해상도 추가
+//sun: Wide and high resolution added
 	p2DRender->TextOut( 1 + xOffset, 1, "Version", 0xffffffff  );
 	p2DRender->TextOut( 50 + xOffset, 1, g_szVersion, 0xffffffff  );
 
@@ -655,7 +655,7 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 	texture.SetAutoFree( FALSE );
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	CRect rectWindow = p2DRender->m_clipRect;
-	if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_STRETCH ) // 전체 늘리기 
+	if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_STRETCH ) // Stretch whole 
 	{
 		if(rectWindow.Width() == 1280 && (rectWindow.Height() == 720 || rectWindow.Height() == 768 || rectWindow.Height() == 800)) //Wide
 		{
@@ -696,13 +696,13 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( CPoint( xOffset, 0 ), &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTER ) // 중앙 정렬 
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTER ) // Center align 
 	{
 		CPoint pt( ( rectWindow.Width() / 2 ) - ( texture.m_size.cx / 2 ), ( rectWindow.Height() / 2 ) - ( texture.m_size.cy / 2 ) );
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTERSTRETCH ) // 중앙 늘리기  
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch  
 	{
 		if(( (int) rectWindow.Width() - texture.m_size.cx ) < ( (int)rectWindow.Height() - texture.m_size.cy ) )
 		{
@@ -721,7 +721,7 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_TILE ) // 타일 정렬 
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_TILE ) // Tile align 
 	{
 		FLOAT fu = (FLOAT)rectWindow.Width()  / texture.m_size.cx;
 		FLOAT fv = (FLOAT)rectWindow.Height() / texture.m_size.cy;
@@ -764,7 +764,7 @@ void CTheme::GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t,
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 타이틀 바에 타이틀 텍스트 그리기 ( 그라데이션 그림 )
+// Draw title text on window title bar ( with gradient )
 // param	: p2DRender, pRect, nX, nY, lpszTitle, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -784,7 +784,7 @@ void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, 
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 타이틀 바에 타이틀 텍스트 그리기 ( 그라데이션 안 그림 )
+// Draw title text on window title bar ( without gradient )
 // param	: p2DRender, nX, nY, lpszTitle, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -961,7 +961,7 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 	}
 	///////////////////////////////////////////////
 //return;
-	// 테두리 박스 
+	// Border box 
 	p2DRender->RenderRoundRect( *pRect, dwColor1 );
 	pRect->DeflateRect(1,1);
 	p2DRender->RenderRoundRect( *pRect, dwColor3 );
@@ -1000,7 +1000,7 @@ void CTheme::RenderWndBaseBkgr( C2DRender* p2DRender, CRect* pRect  )
 {
 	if( m_bNudeSkin  == FALSE )
 	{
-		// 테두리 박스 
+		// Border box 
 		DWORD dwColor1t = D3DCOLOR_ARGB( 155, 100, 100, 100 );//D3DCOLOR_ARGB( 255, 250, 250, 255 );//
 		DWORD dwColor1b = D3DCOLOR_ARGB( 155,  70,  70,  70 );//D3DCOLOR_ARGB( 255, 200, 200, 210 );//
 		DWORD dwColor2b = D3DCOLOR_ARGB( 155,  43,  73, 45 );//D3DCOLOR_ARGB( 255, 143, 173, 245 );//
@@ -1091,7 +1091,7 @@ POINT CTheme::GetButtonTextPos( C2DRender* p2DRender, CWndButton* pWndButton  )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 버튼 그리기
+// Draw window button
 // param	: p2DRender, pRect, nX, nY, lpszTitle, dwColor
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -1114,12 +1114,12 @@ void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 		switch( _GetContentState( CT_NEWUI_19 ) )
 		{
 		case CS_VER1 : 
-			//이미지를 쓰지만 강제로 title을 출력해야 하는경우, by gmpbigsun( 20110620 )
+			//Use an image but the title must be forcibly output, by gmpbigsun( 20110620 )
 			if( FALSE == pWndButton->m_bForcedDrawTitle )
 				return;
 
 		case CS_VER2:
-			//타이틀이 없다면 패스 ( 이미지 보호 )
+			//Pass if there is no title ( image protection )
 			if( true == (pWndButton->GetTitle( )).IsEmpty() )
 				return;
 		}
@@ -1159,7 +1159,7 @@ void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 
 		p2DRender->SetFont( pOldFont );
 
-		// 이미 유효한 texture로 그렸기때문에 Text 만 출력하고 return
+		// Already drew with a valid texture, so only output Text and return
 		if( pWndButton->m_pTexture )
 			return;
 	}
@@ -1379,7 +1379,7 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 체크 박스 버튼 그리기
+// Draw window check box button
 // param	: p2DRender, pWndButton
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -1415,7 +1415,7 @@ void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton 
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 라디오 버튼 그리기
+// Draw window radio button
 // param	: p2DRender, pWndButton
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -1481,7 +1481,7 @@ void CTheme::RenderWndTaskBar( C2DRender* p2DRender, CRect* pRect )
 	texture.m_fuRB = fu  ; texture.m_fvRB = fv  ;
 	p2DRender->RenderTexture( CPoint( 0, 0), &texture );
 
-	// 테두리 박스 
+	// Border box 
 	/*
 	DWORD dwColor1t = D3DCOLOR_ARGB( 255,  91, 104, 205 );
 	DWORD dwColor2t = D3DCOLOR_ARGB( 255, 116, 128, 220 );
@@ -1524,7 +1524,7 @@ void CTheme::RenderWndMenu( C2DRender* p2DRender, CRect* pRect )
 	RenderWndBaseFrame( p2DRender, pRect );
 	/*
 	CRect rect = *pRect;
-	// 테두리 박스 
+	// Border box 
 	p2DRender->RenderRoundRect( rect, D3DCOLOR_ARGB( 155, 100, 100, 200 ) );
 	rect.DeflateRect(1,1);
 	p2DRender->RenderRoundRect( rect, D3DCOLOR_ARGB( 155, 180, 180, 220 ) );
@@ -1554,7 +1554,7 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 
 	int nWidth = ( pRect->Width() / nTexWidth );// - 2;
 
-	// 기본 패턴으로 완성될 수 있는건 2이다. 2보다 작으면 이미지가 깨질 수 있으니 리턴.
+	// Only 2 can be completed with the default pattern. If less than 2 the image may break, so return.
 	if( nWidth < 2 )
 		return FALSE;
 	
@@ -1777,9 +1777,9 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	FLOAT right  = (FLOAT)( pt.x + nTexWidth );//( pTexture->m_size.cx );
 	FLOAT bottom = (FLOAT)( pt.y + nTexHeight );//( pTexture->m_size.cy );
 
-	int nWidth = (int)( (FLOAT)pRect->Width() / (FLOAT)nTexWidth + 0.5f );// - 2;		//반올림? 반내림?
+	int nWidth = (int)( (FLOAT)pRect->Width() / (FLOAT)nTexWidth + 0.5f );// - 2;		//Round up? Round down?
 
-	// 기본 패턴으로 완성될 수 있는건 2이다. 2보다 작으면 이미지가 깨질 수 있으니 리턴.
+	// Only 2 can be completed with the default pattern. If less than 2 the image may break, so return.
 	if( nWidth < 2 )
 		return;
 	

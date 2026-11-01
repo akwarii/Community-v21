@@ -3,7 +3,7 @@
 #include "WndSelectCh.h"
 
 /****************************************************
-  WndId : APP_SELECT_CHANNEL - 채널 선택
+  WndId : APP_SELECT_CHANNEL - Select channel
   CtrlId : WIDC_LISTBOX1 - Listbox
   CtrlId : WIDC_STATIC1 - GroupBox
 ****************************************************/
@@ -29,11 +29,11 @@ void CWndSelectCh::OnInitialUpdate()
 	m_pWndListBox_Channel = NULL;
 	m_pWndListBox_World = NULL;
 
-	// 여기에 코딩하세요
+	// Write your code here
  	m_pWndListBox_Channel = (CWndListBox*)GetDlgItem( WIDC_LB_CHANNEL );
 	m_pWndListBox_World = (CWndListBox*)GetDlgItem( WIDC_LB_WORLD );
  
-	//하나라도 세팅이 안되있으면 에러로그!
+	//If even one is not set, log an error!
 	if( !( m_pWndListBox_World && 
 		m_pWndListBox_Channel) )
 	{	
@@ -75,17 +75,17 @@ void CWndSelectCh::OnInitialUpdate()
 		m_pWndListBox_Channel->SetStyleState(TRUE);
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSelectCh::Initialize( CWndBase* pWndParent, DWORD nType ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), nType, 0, CPoint( 0, 0 ), pWndParent );
 } 
 void CWndSelectCh::ReceivedPacket( FLSnapshotChargeZoneTicketEnteranceNoti* pkOpenTicketEnterance)

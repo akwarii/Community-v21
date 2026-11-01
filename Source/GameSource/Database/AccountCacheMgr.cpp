@@ -11,8 +11,8 @@
 #endif
 
 
-// TODO: list와 map을 두개 두고 하지 말고, 하나로 하는 것이 좋을 것 같다.
-//       그리고, m_2AccountPtr도 제거하자. ( 찾은 것을 앞으로 두면 검색도 빠를 수 있을 것 같다. )
+// TODO: Rather than keeping both a list and a map, it seems better to use just one.
+//       And let's remove m_2AccountPtr too. ( Moving the found one to the front may also make searching faster. )
 CAccountCacheMgr::CAccountCacheMgr()
 {
 	m_nAlloc = 0;
@@ -82,7 +82,7 @@ ACCOUNT_CACHE* CAccountCacheMgr::GetAccount( LPCTSTR szAccount, BOOL *pbCacheHit
 		std::list< ACCOUNT_CACHE* >::iterator wherr = std::find( m_list.begin(), m_list.end(), pCache );
 		FLASSERT( wherr != m_list.end() );
 		m_list.erase( wherr );
-		m_list.push_front( pCache );					// 가장 최신에 사용한 것으로 설정 
+		m_list.push_front( pCache );					// Set as most recently used 
 		pCache->m_tmLastAccess	= ::time( NULL );
 	}
 	else
@@ -108,10 +108,10 @@ ACCOUNT_CACHE* CAccountCacheMgr::GetAccount( LPCTSTR szAccount, BOOL *pbCacheHit
 			if( cbList == 0 )
 				pCache	= new ACCOUNT_CACHE;
 		}
-		m_list.push_front( pCache );					// 가장 최신에 사용한 것으로 설정 
+		m_list.push_front( pCache );					// Set as most recently used 
 
 		pCache->m_strAccount = szAccount; 
-		pCache->Init();									// 뱅크 메모리 해제
+		pCache->Init();									// Free bank memory 
 	}
 
 	return pCache;

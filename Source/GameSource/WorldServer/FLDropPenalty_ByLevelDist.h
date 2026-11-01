@@ -23,7 +23,7 @@ public:
 
 	void					Load();
 
-	//적용된 적용될 DeclineProb을 리턴한다
+	//Returns the DeclineProb that was applied
 	float					GetDeclineProb_Item( const int nAttackerLevel, const int nDroperLevel );
 	float					GetDeclineProb_Gold( const int nAttackerLevel, const int nDroperLevel );
 

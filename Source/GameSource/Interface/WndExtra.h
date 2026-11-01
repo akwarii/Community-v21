@@ -18,7 +18,7 @@ public:
 }; 
 
 
-//gmpbigsun: 앞으로 이벤트등의 본 컨텐츠이외의 윈도는 여기다 만들자
+//gmpbigsun: From now on, create windows other than the main content, such as events, here
 
 class CWndCoupon100722 : public CWndNeuz
 {

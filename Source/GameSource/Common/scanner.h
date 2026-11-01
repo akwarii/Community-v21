@@ -30,7 +30,7 @@ enum TokenType
 
 ////////////////////////////////////////////////////////////////////////////////
 //
-// Token : 토큰을 구분하여 읽어드림.
+// Token : reads while separating tokens.
 //
 class CScanner 
 {
@@ -42,8 +42,8 @@ public:
 
 protected:
 
-	BOOL		m_bComma;			// 구분자가 콤마인가?
-	BYTE		m_bMemFlag;			// 0은 로드, 1은 외부 포인트 
+	BOOL		m_bComma;			// Is the delimiter a comma?
+	BYTE		m_bMemFlag;			// 0 is load, 1 is external point
 	int			m_nProgSize;
 	DWORD		m_dwDef;
 
@@ -59,7 +59,7 @@ public:
 	CHAR*		m_pProg;						
 	CHAR*		m_pBuf;	
 
-	CString		m_strStore;			//gmpbigsun : SetProg를 위한 저장소
+	CString		m_strStore;			//gmpbigsun : Storage for SetProg
 	
 	CString		Token;
 	char*		token;							
@@ -79,7 +79,7 @@ public:
 	
 	void			SetErrorCheck( BOOL bErrorCheck ) { m_bErrorCheck = bErrorCheck; } 
 	BOOL			GetErrorCheck() { return m_bErrorCheck; }
-	void			GetLastFull(); // 현재부터 끝까지 한번에 읽는다.
+	void			GetLastFull(); // Read from the current position to the end at once.
 	void			Free();
 
 	BOOL			LoadMemory( const BYTE * pBuffer, const int nBufferSize );

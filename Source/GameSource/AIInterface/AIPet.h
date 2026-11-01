@@ -8,10 +8,10 @@
 class CAIPet : public CAIInterface
 {
 private:
-	OBJID m_idOwner;		// 주인님
-	BOOL	m_bLootMove;				// 루팅하러 가는중.
-	DWORD	m_idLootItem;				// 루팅할 아이템.
-	int		m_nState;					// 현재 상태.
+	OBJID m_idOwner;		// Master
+	BOOL	m_bLootMove;				// On the way to loot.
+	DWORD	m_idLootItem;				// Item to loot.
+	int		m_nState;					// Current state.
 	
 	void MoveToDst(	OBJID idTarget );
 	void MoveToDst(	D3DXVECTOR3 vDst );
@@ -42,19 +42,19 @@ public:
 #endif // PAT_LOOTOPTION
 	BOOL SubItemLoot( void );
 
-	// 주인과 먹펫 아이템 설정, 설정 시 각성 효과 적용
+	// Set owner and eat pet item; awakening effect is applied on setting
 	void	SetItem( CMover* pPlayer, FLItemElem* pItem );
-	// 주인으로부터 먹펫 각성 효과 제거
+	// Remove the eat pet awakening effect from the owner
 	void	ResetItem( void );
-	// 해당 먹펫 아이템 식별자 반환
+	// Return the identifier of the eat pet item
 	OBJID	GetPetItemId( void )	{	return m_idPetItem;		}
 private:
-	void	SetSkillId( DWORD dwSkill )		{ m_dwSkillId = dwSkill; }	// 사용 예 없음
-	DWORD	GetSkillId()	{	return m_dwSkillId;	}	// 사용 예 없음
-	void	SetSkill( CMover* pPlayer, PT_ITEM_SPEC pProp );	// 사용 예 없음
-	void	ResetSkill( CMover* pPlayer );	// 사용 예 없음
-	DWORD	m_dwSkillId;	// 사용 예 없음
-	OBJID	m_idPetItem;	// 먹펫 아이템 식별자
+	void	SetSkillId( DWORD dwSkill )		{ m_dwSkillId = dwSkill; }	// No usage example
+	DWORD	GetSkillId()	{	return m_dwSkillId;	}	// No usage example
+	void	SetSkill( CMover* pPlayer, PT_ITEM_SPEC pProp );	// No usage example
+	void	ResetSkill( CMover* pPlayer );	// No usage example
+	DWORD	m_dwSkillId;	// No usage example
+	OBJID	m_idPetItem;	// Eat pet item identifier
 
 private:
 	BOOL	NotOwnedPetInactivated();

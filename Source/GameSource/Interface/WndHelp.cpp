@@ -4,7 +4,7 @@
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 도움말
+// Help
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -63,14 +63,14 @@ BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case 1: // wnd2
 			g_WndMng.OpenCharacter();
 			break;
-		case 2: // 챗 
+		case 2: // chat 
 			g_WndMng.OpenChat();
 			break;
 		case 3:
 			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"fuck");
 			break;
 		case 9:
-			g_WndMng.OpenCustomBox("종료하시겠습니까?",new CWndExitBox);
+			g_WndMng.OpenCustomBox("Exit?",new CWndExitBox);
 			break;
 	}
 	*/
@@ -155,7 +155,7 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 도움말
+// Help
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -221,7 +221,7 @@ void CWndHelpFAQ::OnInitialUpdate()
 	//m_wndText.Create( 0, rect, this, 10 );
 	//rect = m_wndText.GetClientRect();
 
-	//m_wndText.m_string.SetString( _T("나는\n 자랑스러운\n 태극기 앞에 조국과 민족의 무궁한 영광을 위하여 몸과 마음을 바쳐 충성을 다할 것을 굳게 다짐합니다.\n 할랠루야 ") );
+	//m_wndText.m_string.SetString( _T("I\n proud\n before the Taegeukgi, I firmly pledge to devote body and mind in loyalty for the eternal glory of my country and people.\n Hallelujah ") );
 	//m_wndText.m_string.Reset( m_pFont, &rect );
 
 	//pWndTreeCtrl->m_nFontColor = 0xff000000;
@@ -251,14 +251,14 @@ BOOL CWndHelpFAQ::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case 1: // wnd2
 			g_WndMng.OpenCharacter();
 			break;
-		case 2: // 챗 
+		case 2: // chat 
 			g_WndMng.OpenChat();
 			break;
 		case 3:
 			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"fuck");
 			break;
 		case 9:
-			g_WndMng.OpenCustomBox("종료하시겠습니까?",new CWndExitBox);
+			g_WndMng.OpenCustomBox("Exit?",new CWndExitBox);
 			break;
 	}
 	*/
@@ -400,7 +400,7 @@ BOOL CWndHelp::Initialize(CWndBase* pWndParent)
 	};
 	if(IsOpenWnd())
 		return FALSE;
-	m_strTitle = "도움말";
+	m_strTitle = "Help";
 	Create(WBS_MOVE|WBS_SOUND,CRect(100,100,230,230),g_pWndMgr,WID_HELP,g_pWndMgr->m_pSprWndDialog1,CSize(13,9),tileTable);
 	if(g_pFieldWnd) MoveRectCenter(RECT_FIELD);
 	else MoveRectCenter(RECT_CLIENT);
@@ -408,8 +408,8 @@ BOOL CWndHelp::Initialize(CWndBase* pWndParent)
 }
 void CWndHelp::OnInitialUpdate()
 {
-	m_wndButton.Create("확인",WBS_SPRITE,CRect(0,0,0,0),this,1002,m_pSprPack,9);
-	// 마지막 nSprIdx를 -1로 넣는 것은 m_pSprPack의 세팅은 필요하지만 출력은 하지 말아야 하기 때문이다.
+	m_wndButton.Create("OK",WBS_SPRITE,CRect(0,0,0,0),this,1002,m_pSprPack,9);
+	// Passing -1 as the last nSprIdx is because m_pSprPack must be set but nothing should be drawn.
 	CRect rect = GetClientRect();
 	m_wndViewCtrl.Create(WBS_CHILD,CRect(40,60,210,rect.bottom-55),this,1005,m_pSprPack,-1);//m_pSprPack,16);
 	m_wndViewCtrl.SetFont(&g_pMainFrame->m_fontStatus);
@@ -561,27 +561,27 @@ void CWndHelpInstant::OnDraw( C2DRender* p2DRender )
 void CWndHelpInstant::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetString( prj.GetHelp( m_strHelpKey ) );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HELP_INSTANT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

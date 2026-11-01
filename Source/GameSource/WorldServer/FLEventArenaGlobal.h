@@ -32,12 +32,12 @@ public:
 
 private:
 
-	bool					m_bIsArenaChannel;			// 아레나 채널인가?
-	TCHAR					m_szConfigFile[MAX_PATH];	// 아레나 설정 파일
+	bool					m_bIsArenaChannel;			// Is this an arena channel?
+	TCHAR					m_szConfigFile[MAX_PATH];	// Arena settings file
 
-	FLEventArenaSpec		m_kSpec;					// 아레나 스펙
-	FLEventArenaTeamManager	m_kTeamManager;				// 팀 리스트
-	FLEventArena*			m_pEventArena;				// 아레나
+	FLEventArenaSpec		m_kSpec;					// Arena spec
+	FLEventArenaTeamManager	m_kTeamManager;				// Team list
+	FLEventArena*			m_pEventArena;				// Arena
 
 };
 

@@ -23,11 +23,11 @@ public:
 	virtual ~CUserTaskBar();
 
 public:
-	SHORTCUT	m_aSlotApplet[ MAX_SLOT_APPLET ]; // 1 ~ 20		// TODO : 19차에서는 사용 안함.
+	SHORTCUT	m_aSlotApplet[ MAX_SLOT_APPLET ]; // 1 ~ 20		// TODO : Not used in round 19.
 	SHORTCUT	m_aSlotItem  [ MAX_SLOT_ITEM_COUNT ][ MAX_SLOT_ITEM   ]; // 1 ~ 0(10)
 	SHORTCUT	m_aSlotQueue [ MAX_SLOT_QUEUE  ];
-	int			m_nActionPoint;		// TODO : 19차에서는 사용 안함.
-	int			m_nUsedSkillQueue;	// -1:실행중이지 않음 0~4:현재 실행중인 스킬큐 인덱스.
+	int			m_nActionPoint;		// TODO : Not used in round 19.
+	int			m_nUsedSkillQueue;	// -1: not running, 0~4: index of the currently running skill queue.
 
 public:
 	void	Serialize(CAr &ar);

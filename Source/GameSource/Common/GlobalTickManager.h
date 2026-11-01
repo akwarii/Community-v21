@@ -7,7 +7,7 @@
 
 class GlobalTickManager
 {
-	/// 프레임간 시간차 관리자
+	/// Inter-frame time difference manager
 public:
 	GlobalTickManager( );
 	virtual ~GlobalTickManager( );
@@ -22,7 +22,7 @@ public:
 protected:
 
 	DWORD _dwLastTime;
-	DWORD _dwDelta;		//전 프레임과의 시간차
+	DWORD _dwDelta;		//Time difference from the previous frame
 };
 
 _inline DWORD	_GetDeltaTime( ) 	{ return GlobalTickManager::GetThisPtr()->GetDelta(); }
@@ -40,9 +40,9 @@ class EAPlayers
 public:
 	enum
 	{
-		EA_NOTEAM,			//관전자
-		EA_REDTEAM,			//경기참석중(할) 레드팀
-		EA_BLUETEAM			//경기참석중(할) 블루팀
+		EA_NOTEAM,			//Spectator
+		EA_REDTEAM,			//Red team participating (or about to participate) in the match
+		EA_BLUETEAM			//Blue team participating (or about to participate) in the match
 	};
 
 	EAPlayers( ) { }
@@ -56,7 +56,7 @@ public:
 	void SetRedTeam( const StringContainer& vecPlayers )	{ m_vecRedTeamMembers = vecPlayers; }
 	void SetBlueTeam( const StringContainer& vecPlayers )	{ m_vecBlueTeamMembers = vecPlayers; }
 
-	void Update( );		//현재정보를 가지고 갱신
+	void Update( );		//Refresh using the current info
 	void UpdatePlayer( CMover* pMover );
 
 	BOOL IsEnemy( const int nTeam, CMover* pMover );

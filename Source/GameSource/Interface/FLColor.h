@@ -6,22 +6,22 @@
 
 
 //---------------------------------------------------------------------------------------------
-// 되도록 구조체 이름은 폰트 칼라를 쓰는 클레스와 동일하게 해주세요 :)
+// Please make struct names the same as the class that uses the font color :)
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 버튼 컨트롤
+// Window button control
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndButton
 {
 
-	CFLColorInfo	m_stHighLightFill;							// 하이라이트 채움 색상
-	CFLColorInfo	m_stHighLightRound;							// 하이라이트 테두리 색상
-	CFLColorInfo	m_stMenuTriangleFill;						// 메뉴 삼각형 채움 색상
-	CFLColorInfo	m_stTopDownMenuTriangleFill;				// 탑 다운 메뉴 삼각형 채움 색상
+	CFLColorInfo	m_stHighLightFill;							// Highlight fill color
+	CFLColorInfo	m_stHighLightRound;							// Highlight border color
+	CFLColorInfo	m_stMenuTriangleFill;						// Menu triangle fill color
+	CFLColorInfo	m_stTopDownMenuTriangleFill;				// Top-down menu triangle fill color
 
-	CFLColorInfo	m_stMainMenuCheckIcon;						// 메인 메뉴 체크 아이콘 색상
+	CFLColorInfo	m_stMainMenuCheckIcon;						// Main menu check icon color
 
 	stFLWndButton()
 	{
@@ -51,19 +51,19 @@ typedef struct stFLWndButton
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 파티 정보 ( 극단 정보 )
+// Window party info ( party info )
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndPartyInfo
 {
 
-	CFLColorInfo	m_stStatusBoxOutLine;					// 상태 박스 테두리 색상
-	CFLColorInfo	m_stStatusBoxFill_Normal;				// 상태 박스 채움 색상_보통
-	CFLColorInfo	m_stStatusBoxFill_Die;					// 상태 박스 채움 색상_죽음
-	CFLColorInfo	m_stStatusBoxFill_LowHP;				// 상태 박스 채움 색상_생명력 낮음
-	CFLColorInfo	m_stStatusBoxFill_NotFoundFromAround;	// 상태 박스 채움 색상_주위에서 찾을 수 없음
-	CFLColorInfo	m_stStatusBoxFill_Disconnect;			// 상태 박스 채움 색상_서버에 없음
+	CFLColorInfo	m_stStatusBoxOutLine;					// Status box border color
+	CFLColorInfo	m_stStatusBoxFill_Normal;				// Status box fill color_normal
+	CFLColorInfo	m_stStatusBoxFill_Die;					// Status box fill color_dead
+	CFLColorInfo	m_stStatusBoxFill_LowHP;				// Status box fill color_low HP
+	CFLColorInfo	m_stStatusBoxFill_NotFoundFromAround;	// Status box fill color_not found nearby
+	CFLColorInfo	m_stStatusBoxFill_Disconnect;			// Status box fill color_not on server
 
-	CFLColorInfo	m_stSelectMember;						// 극단 원 선택 색상
+	CFLColorInfo	m_stSelectMember;						// Party circle selection color
 
 
 	stFLWndPartyInfo()
@@ -99,11 +99,11 @@ typedef struct stFLWndPartyInfo
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 하우징
+// Window guild housing
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndGuildHousing
 {
-	CFLColorInfo	m_stSelectBoxFill;						// 선택박스 채움색상
+	CFLColorInfo	m_stSelectBoxFill;						// Selection box fill color
 
 	stFLWndGuildHousing()
 	{
@@ -123,11 +123,11 @@ typedef struct stFLWndGuildHousing
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 하우징에서 가구 설치 중 
+// Placing furniture in window guild housing 
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndGHousingShowOneUnit
 {
-	CFLColorInfo	m_stBoxFill;							// 박스 채움색상
+	CFLColorInfo	m_stBoxFill;							// Box fill color
 
 	stFLWndGHousingShowOneUnit()
 	{
@@ -146,14 +146,14 @@ typedef struct stFLWndGHousingShowOneUnit
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 길드 대전 개인 순위
+// Window guild battle personal ranking
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndGuildCombatRank_Class
 {
-	CFLColorInfo	m_stLineUp;							// 선 위에 줄 채움색상
-	CFLColorInfo	m_stLineDown;						// 선 아래 줄 채움색상
+	CFLColorInfo	m_stLineUp;							// Fill color of line above
+	CFLColorInfo	m_stLineDown;						// Fill color of line below
 
-	CFLColorInfo	m_stSelectBoxFill;					// 선택박스 채움색상
+	CFLColorInfo	m_stSelectBoxFill;					// Selection box fill color
 
 	stFLWndGuildCombatRank_Class()
 	{
@@ -178,14 +178,14 @@ typedef struct stFLWndGuildCombatRank_Class
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물
+// Madrigal's Gift
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndMadrigalGift
 {
-	CFLColorInfo	m_stRoundGuage_StepNone;			// 원 게이지 단계 없을 때 채움 색상
-	CFLColorInfo	m_stRoundGuage_Step1;				// 원 게이지 1단계 채움색상
-	CFLColorInfo	m_stRoundGuage_Step2;				// 원 게이지 2단계 채움색상
-	CFLColorInfo	m_stRoundGuage_Step3;				// 원 게이지 3단계 채움색상
+	CFLColorInfo	m_stRoundGuage_StepNone;			// Fill color when circle gauge has no stage
+	CFLColorInfo	m_stRoundGuage_Step1;				// Circle gauge stage 1 fill color
+	CFLColorInfo	m_stRoundGuage_Step2;				// Circle gauge stage 2 fill color
+	CFLColorInfo	m_stRoundGuage_Step3;				// Circle gauge stage 3 fill color
 
 	stFLWndMadrigalGift()
 	{
@@ -199,13 +199,13 @@ typedef struct stFLWndMadrigalGift
 
 
 //---------------------------------------------------------------------------------------------
-// 프리프 조각 시스템
+// Flyff Piece system
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndFlyffPieceSystem
 {
-	CFLColorInfo	m_stListBoxLineColor;				// 리스트 박스 선 색상
-	CFLColorInfo	m_stListBoxSelectRect;				// 리스트 선택 테두리 색상
-	CFLColorInfo	m_stListBoxSelectFillRect;			// 리스트 선택 채움 색상
+	CFLColorInfo	m_stListBoxLineColor;				// List box line color
+	CFLColorInfo	m_stListBoxSelectRect;				// List selection border color
+	CFLColorInfo	m_stListBoxSelectFillRect;			// List selection fill color
 
 
 	stFLWndFlyffPieceSystem()
@@ -219,13 +219,13 @@ typedef struct stFLWndFlyffPieceSystem
 
 
 //---------------------------------------------------------------------------------------------
-// 범용 아이템 교환 윈도우
+// General-purpose item exchange window
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndCommonItemExchange
 {
-	CFLColorInfo	m_stListBoxLineColor;				// 리스트 박스 선 색상
-	CFLColorInfo	m_stListBoxSelectRect;				// 리스트 선택 테두리 색상
-	CFLColorInfo	m_stListBoxSelectFillRect;			// 리스트 선택 채움 색상
+	CFLColorInfo	m_stListBoxLineColor;				// List box line color
+	CFLColorInfo	m_stListBoxSelectRect;				// List selection border color
+	CFLColorInfo	m_stListBoxSelectFillRect;			// List selection fill color
 
 	stFLWndCommonItemExchange()
 	{

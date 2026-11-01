@@ -27,7 +27,7 @@ void CWantedListSnapshot::Read( CAr& ar )
 {
 	m_wantedList.clear();
 
-	int nCount;				// 리스트의 갯수 
+	int nCount;				// Number of items in the list 
 
 	ar >> m_lRecvTime;
 	ar >> nCount;						
@@ -58,7 +58,7 @@ void CWantedListSnapshot::Write( CAr& ar )
 	}
 }
 
-// nIndex에 해당되는 플레이어의 이름을 얻는다.
+// Get the name of the player corresponding to nIndex.
 int CWantedListSnapshot::GetPlayerIndex( LPCTSTR szPlayer )
 {
 	int nCount = m_wantedList.size();

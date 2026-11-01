@@ -170,7 +170,7 @@ void CWndMapEx::OnDraw( C2DRender* p2DRender )
 			CD3DFont* pOldFont = p2DRender->GetFont();
 			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWorld );
 
-			LPCTSTR szTemp = prj.GetText( TID_MMI_CASHMAP_MAPCLOSE01); //"암흑의 기운으로 인해 해당지역의 정보를 볼수없습니다";
+			LPCTSTR szTemp = prj.GetText( TID_MMI_CASHMAP_MAPCLOSE01); //"Information about this area cannot be viewed because of the dark energy";
 			CRect rect = GetWndRect();
 			CSize sizeText = p2DRender->GetFont()->GetTextExtent( szTemp );
 			p2DRender->TextOut( (rect.Width() - sizeText.cx)/2, rect.Height()/2, szTemp, 0xffff1111 );
@@ -378,7 +378,7 @@ BOOL CWndMapEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					m_bShowMonsterInformation = !m_bShowMonsterInformation;
 
-					//gmpbigsun( 20100823 ) : 몬스터 버튼 토글상태에따라 버튼상태 바꿈
+					//gmpbigsun( 20100823 ) : Change button state according to the monster button toggle state
 					CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON_MONSTER_INFO );
 					if( pBtn )
 					{
@@ -435,7 +435,7 @@ void CWndMapEx::OnLButtonDown( UINT nFlags, CPoint point )
 		m_dwSelectedUserMarkID = 0;
 		m_WndMenuUserMark.SetVisible( FALSE );
 
-		//gmpbigsun: 우클릭으로 변경
+		//gmpbigsun: Changed to right-click
 		//if( g_WndMng.m_pWndWorld->m_bCtrlPushed == TRUE )
 		//{
 		//	D3DXVECTOR3 vReconvertedPosition( 0.0F, 0.0F, 0.0F );
@@ -537,7 +537,7 @@ void CWndMapEx::OnRButtonDown( UINT nFlags, CPoint point )
 			
 			if( IsPositionInSelectedMapArea( vReconvertedPosition ) == TRUE )
 			{
-				//gmpbigsun: 추가된 좌표의 아이디를 선택한 좌표로 인식하게 해서 곧바로 채팅창 링크될수 있게...
+				//gmpbigsun: Make the ID of the added coordinate be recognized as the selected coordinate so it can be linked to the chat window right away...
 				m_dwSelectedUserMarkID = prj.m_MapInformationManager.InsertUserMarkPositionInfo( 
 					prj.GetText( TID_GAME_MAP_EX_MARK_INITIAL_TITLE_NAME ), vReconvertedPosition.x, vReconvertedPosition.z );
 			}
@@ -546,7 +546,7 @@ void CWndMapEx::OnRButtonDown( UINT nFlags, CPoint point )
 				g_WndMng.PutString( prj.GetText( TID_ERROR_MAP_EX_MARK_INVALID_POSITION ), NULL, prj.GetTextColor( TID_ERROR_MAP_EX_MARK_INVALID_POSITION ) );
 			}
 
-			//곧바로 채팅창 링크
+			//Link to chat window right away
 			OnCommand( ID_USER_MARK_MENU_INSERT_CHATTING_WINDOW, 0, &m_WndMenuUserMark );
 
 			return;
@@ -750,8 +750,8 @@ void CWndMapEx::ResetNPCPosition( void )
 			continue;
 		}
 
-		//@@ 버그 : 월드맵에서 NPC 위치를 제대로 표시하는 버그.
-		//@@ [2012/10/22 ]수정 KYT  : ID와 ParentID까지 같이 검사함.
+		//@@ Bug: bug where NPC positions were not displayed correctly on the world map.
+		//@@ [2012/10/22] Modified by KYT: also check ID and ParentID together.
 
 		// if( dwSelectedNPCNameItemData == pMapComboBoxData->GetID() )
 		if( dwSelectedNPCNameItemData == pMapComboBoxData->GetID() &&
@@ -1151,13 +1151,13 @@ void CWndMapEx::ProcessIconTextureAlpha( void )
 //-----------------------------------------------------------------------------
 void CWndMapEx::ProcessVisualSetting( void )
 {
-	//gmpbigsun( 20101028 ) : 보여줄것이 있을때 등장
+	//gmpbigsun( 20101028 ) : Appears when there is something to show
 	CWndComboBox* pWndComboBoxNpcName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_NPC_NAME );
 	if( 1 > pWndComboBoxNpcName->GetListBoxSize( ) )
 		pWndComboBoxNpcName->SetVisible( FALSE );
 	else pWndComboBoxNpcName->SetVisible( TRUE );
 
-	//gmpbigsun: 아래는 쓰지 않는기능으로 주석처리함
+	//gmpbigsun: Commented out the code below because it is an unused feature
 	//if( prj.m_bMapTransparent == FALSE )
 	//{
 	//	m_byTransparentStateAlpha = NORMAL_STATE_ALPHA;
@@ -1378,8 +1378,8 @@ void CWndMapEx::RenderNPCPosition( C2DRender* p2DRender )
 		m_pNPCPositionTexture, 
 		NPC_POSITION_TEXTURE_SIZE_RATIO );
 
-	//gmpbigsun( 20111125 ) : 마크 깜빡거림, 사이즈 약간 키움.
-	//frame 대비 일정한 수치로!
+	//gmpbigsun( 20111125 ) : Mark blinks, size increased slightly.
+	//Use a constant value relative to the frame!
 	static int nAlpha = 0; 
 	static BOOL bToggle = TRUE;
 	float fFrameUP = ( g_Neuz.m_fFPS / 60.0f  );
@@ -1423,7 +1423,7 @@ void CWndMapEx::RenderUserMarkPosition( C2DRender* p2DRender )
 		return;
 	}
 
-	//BEGIN --gmpbigsun: 포지션 마크 깜빡거리는 효과
+	//BEGIN --gmpbigsun: position mark blinking effect
 	static float fAddedDelta = 0.0f;
 	static BOOL bReverse = FALSE;
 	
@@ -1509,7 +1509,7 @@ void CWndMapEx::RenderHyperlinkMarkPosition( C2DRender* p2DRender )
 		return;
 	}
 
-	//BEGIN --gmpbigsun: 포지션 마크 깜빡거리는 효과
+	//BEGIN --gmpbigsun: position mark blinking effect
 	static float fAddedDelta = 0.0f;
 	static BOOL bReverse = FALSE;
 	
@@ -1592,7 +1592,7 @@ void CWndMapEx::RenderPlayerPosition( C2DRender* p2DRender,
 	if( IsPositionInSelectedMapArea( vPlayerPosition ) == FALSE )
 		return;
 
-	// 위치 출력
+	// Draw position
 	D3DXVECTOR3 vConvertedPosition( 0.0F, 0.0F, 0.0F );
 	ConvertPosition( vConvertedPosition, vPlayerPosition, m_bySelectedMapLocationID );
 	CPoint pointConvertedPosition( static_cast< int >( vConvertedPosition.x ), static_cast< int >( vConvertedPosition.z ) );
@@ -1622,13 +1622,13 @@ void CWndMapEx::RenderPlayerPosition( C2DRender* p2DRender,
 		fRevisedPCArrowTextureSizeRatio, 
 		fRevisedPCArrowTextureSizeRatio );
 
-	// 이름 출력
+	// Draw name
 	CD3DFont* pOldFont = p2DRender->GetFont();
 	p2DRender->SetFont( CWndBase::m_Theme.m_pFontWorld );
 	static const int FONT_REVISING_VALUE = 2;
 
 	CSize sizeNameText = p2DRender->GetFont()->GetTextExtent( strName );
-	// 폰트가 변경되어 원래 크기보다 FONT_REVISING_VALUE 만큼 더 늘어남 (가로 세로 모두 )
+	// The font was changed, so it grows larger than the original size by FONT_REVISING_VALUE (both width and height)
 	sizeNameText.cx += ( FONT_REVISING_VALUE * 2 );
 	sizeNameText.cy += ( FONT_REVISING_VALUE * 2 );
 
@@ -1815,11 +1815,11 @@ FLOAT CWndMapEx::CalculateQuestIconStartPosition(	CPoint&					ptDestinationPosit
 	}
 
 	FLOAT fRevisedIconSizeRatio( fIconSizeRatio * m_fRevisedMapSizeRatio );
-	FLOAT fRevisedIconSizeX( static_cast< float >( pIconTexture->m_size.cx ) * fRevisedIconSizeRatio );	// 아이콘 가로 사이즈 * 맵 비율
-	FLOAT fRevisedIconSizeY( static_cast< float >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio ); // 아이콘 세로 사이즈 * 맵 비율
+	FLOAT fRevisedIconSizeX( static_cast< float >( pIconTexture->m_size.cx ) * fRevisedIconSizeRatio );	// Icon width * map ratio
+	FLOAT fRevisedIconSizeY( static_cast< float >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio ); // Icon height * map ratio
 
 	ptDestinationPosition.SetPoint(	FtoInt( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ),		
-									FtoInt( fIconPositionY - ( fRevisedIconSizeY ) ) );					// 시작 위치가 아이콘의 맨 밑에 위치하게 한다... 기획이 부탁함
+									FtoInt( fIconPositionY - ( fRevisedIconSizeY ) ) );					// Make the start position be at the very bottom of the icon... requested by design team
 
 	return fRevisedIconSizeRatio;
 }
@@ -1865,8 +1865,8 @@ const D3DXVECTOR3& CWndMapEx::ReconvertPosition( D3DXVECTOR3& vDestination,
 const CRect& CWndMapEx::ReviseScriptRectInformation( CRect& rectDestination, 
 													 const CRect& rectSource )
 {
-	// 스크립트의 원본 위치 데이터는 모두 1280 * 960 해상도를 기준으로 작성되어 있음
-	// 새로운 맵 시스템에서는 맵 크기를 마음대로 변경할 수 있으므로, 그에 맞게끔 보정 계산을 해서 보정된 위치 데이터를 사용해야 함
+	// The original position data in the script is all written based on a 1280 * 960 resolution
+	// In the new map system the map size can be changed freely, so correction must be calculated accordingly and the corrected position data used
 	FLOAT fRevisedPositionXRatio = static_cast< FLOAT >( rectSource.left ) / SOURCE_MAP_SIZE_X * static_cast< FLOAT >( m_rectRevisedMapPosition.Width() );
 	FLOAT fRevisedPositionYRatio = static_cast< FLOAT >( rectSource.top ) / SOURCE_MAP_SIZE_Y * static_cast< FLOAT >( m_rectRevisedMapPosition.Height() );
 	FLOAT fRevisedWidthRatio = static_cast< FLOAT >( rectSource.Width() ) * m_fRevisedMapSizeRatio;
@@ -1880,8 +1880,8 @@ const CRect& CWndMapEx::ReviseScriptRectInformation( CRect& rectDestination,
 //-----------------------------------------------------------------------------
 BOOL CWndMapEx::IsPositionInSelectedMapArea( const D3DXVECTOR3& vPosition )
 {
-	// 타운과 지역이 겹칠수 있기 때문에 타운 검사후 지역검사까지 2번 검사.
-	// 타운안에 있지만 선택한곳(m_bySelectedMapLocationID)이 타운을 포함하는 지역이라면 TRUE가 되어야 한다.
+	// Towns and regions can overlap, so check twice: town check, then region check.
+	// If inside a town but the selected place (m_bySelectedMapLocationID) is a region that contains the town, it must be TRUE.
 	BYTE byLocationID = GetMapArea( vPosition, FALSE, TRUE );
 	if( m_bySelectedMapLocationID != CONT_NODATA && byLocationID != m_bySelectedMapLocationID )
 	{
@@ -1894,11 +1894,11 @@ BOOL CWndMapEx::IsPositionInSelectedMapArea( const D3DXVECTOR3& vPosition )
 //-----------------------------------------------------------------------------
 BYTE CWndMapEx::GetMapArea( const D3DXVECTOR3& vPosition, BOOL bTownFirst, BOOL bTownOnly )
 {
-	//bTownFirst : TRUE 가장 작은단위 부터 검출함, TRUE일경우 bCity는 무시.
-	//bTownOnly는 bTownFirst가 FALSE일경우만 이용.
-	//bTownOnly : TRUE 타운만 검색, FALSE 지역검색
+	//bTownFirst : TRUE detects from the smallest unit first; if TRUE, bCity is ignored.
+	//bTownOnly is used only when bTownFirst is FALSE.
+	//bTownOnly : TRUE searches towns only, FALSE searches regions
 
-	//SUNOTE: WI_WORLD_MADRIGAL를 제외한 전채맵 추가될때마다 추가해줘야 함. 
+	//SUNOTE: Must be added every time a map other than WI_WORLD_MADRIGAL is added.
 
 	BYTE byLocationID( CONT_NODATA );
 
@@ -1915,7 +1915,7 @@ BYTE CWndMapEx::GetMapArea( const D3DXVECTOR3& vPosition, BOOL bTownFirst, BOOL 
 
 	if( bTownFirst )
 	{
-		//타운이 현재 가장 작은 검출단위로, 타운먼저 검색후 지역검색 ex)타운안에서 전채맵을 오픈하면 마을지도가 먼져 나오게됨
+		//The town is currently the smallest detection unit; search town first, then region. ex) opening the full map inside a town shows the town map first
 		byLocationID = CContinent::GetInstance()->GetTown( vPosition );
 		if( byLocationID == CONT_NODATA )
 			byLocationID = CContinent::GetInstance()->GetContinent( vPosition );
@@ -1960,8 +1960,8 @@ BOOL CWndMapEx::ScanQuest( )
 	if( _GetContentState( CT_RENDER_QUESTEMOTICON ) == CS_VER1 )
 		return FALSE;
 
-	//모든 퀘스트에 대하여, 시작-진행-완료대기 인 퀘스트를 수집
-	//레벨이 변화하면 불려야 한다.
+	//Collect quests that are start-in progress-awaiting completion, for all quests
+	//Must be called when the level changes.
 	
 	QuestProp* pQuestProp = NULL;
 	int nTotalSize = prj.m_aPropQuest.GetSize();
@@ -1970,28 +1970,28 @@ BOOL CWndMapEx::ScanQuest( )
 		pQuestProp = (QuestProp*)prj.m_aPropQuest.GetAt( i );
 		if( pQuestProp )
 		{
-			//flyff에 존재하는 npc인지 체크, 퀘스트가 존재하지만 주체가 없을경우는 현재 동작안하는 퀘스트로 봐야함.
+			//Check whether it is an NPC that exists in flyff; if a quest exists but has no owner, treat it as a currently inactive quest.
 			LPCHARACTER pCharacter = prj.GetCharacter( pQuestProp->m_szCharacterKey );
 			if( NULL == pCharacter )
 				continue;
 
-			//우선순위 : 완료 > 신규 > 진행
+			//Priority: complete > new > in progress
 			int nQuest = pQuestProp->m_wId;
 			QUEST* pQuest = g_pPlayer->FindQuest( nQuest);
 			BOOL bComplete = g_pPlayer->IsCompleteQuest( nQuest );
 			BOOL bProcessing = FALSE;
 
-			if( pQuest && bComplete == FALSE && pQuest->m_nState != QS_END )	//진행중이나, 완료인지는 추가검사 필요
+			if( pQuest && bComplete == FALSE && pQuest->m_nState != QS_END )	//In progress, but an additional check is needed to see whether it is complete
 			{
 				if( __IsEndQuestCondition( g_pPlayer, nQuest ) )
 				{
-					//완료됨.
+					//Completed.
 					m_mapMyQuestForEmoticon.insert( std::map<int, int>::value_type( nQuest, eState_Complete ) );
 					continue;
 				}
 				else 
 				{
-					//진행중
+					//In progress
 					bProcessing = TRUE;
 				//	m_mapQuestEmoData.insert( std::map<int, int>::value_type( nQuest, 2 ) );
 				//	continue;
@@ -2000,10 +2000,10 @@ BOOL CWndMapEx::ScanQuest( )
 			
 			if( pQuest == NULL && bComplete == FALSE )
 			{
-				//시작조건에 부합하는가?
+				//Does it meet the start conditions?
 				if( __IsBeginQuestCondition( g_pPlayer, nQuest ) ) 
 				{
-					//시작가능
+					//Can start
 					m_mapMyQuestForEmoticon.insert( std::map<int,int>::value_type( nQuest, eState_PossibleStart ) );
 					continue;
 				}
@@ -2011,7 +2011,7 @@ BOOL CWndMapEx::ScanQuest( )
 			
 			if( bProcessing )
 			{
-				//진행중
+				//In progress
 				m_mapMyQuestForEmoticon.insert( std::map<int,int>::value_type( nQuest, eState_Progress ) );
 				continue;
 			}
@@ -2024,9 +2024,9 @@ BOOL CWndMapEx::ScanQuest( )
 
 
 //---------------------------------------------------------------------------------------------
-// 월드맵 아이디로 지역 맵 아이디를 얻어온다
-// param	: 월드맵 아이디
-// return	: 지역맵 아이디
+// Get the region map ID from the world map ID
+// param	: world map ID
+// return	: region map ID
 //---------------------------------------------------------------------------------------------
 BYTE CWndMapEx::GetMapLocationIDFromWorldID( const DWORD dwWorldID )
 {
@@ -2058,10 +2058,10 @@ BYTE CWndMapEx::GetMapLocationIDFromWorldID( const DWORD dwWorldID )
 		case WI_WORLD_HEAVEN03:				return DUNGEON_WdHeaven03;
 		case WI_WORLD_HEAVEN04:				return DUNGEON_WdHeaven04;
 		case WI_WORLD_HEAVEN05:				return DUNGEON_WdHeaven05;
-		case WI_DUNGEON_VOLCANE:			return DUNGEON_VOLCANE;			// 볼케인
-		case WI_WORLD_DARKRARTESIA:			return CASHAREA_DARKRARTESIA;	// 어둠의 라르테시아
+		case WI_DUNGEON_VOLCANE:			return DUNGEON_VOLCANE;			// Volcane
+		case WI_WORLD_DARKRARTESIA:			return CASHAREA_DARKRARTESIA;	// Dark Larthesia
 
-		case WI_INSTANCE_CONTAMINTRAILS:	return DUNGEON_ContaminatedTrails;	// 오염된 리시스의 산책길
+		case WI_INSTANCE_CONTAMINTRAILS:	return DUNGEON_ContaminatedTrails;	// Polluted Lisis Promenade
 
 		default:
 			break;
@@ -2073,9 +2073,9 @@ BYTE CWndMapEx::GetMapLocationIDFromWorldID( const DWORD dwWorldID )
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트의 목표 지점의 위치를 얻어낸다.
-// param	: 위치기 담길 백터( OUT ), 퀘스트 상태, 퀘스트 속성
-// return	: 위치 얻기 성공 / 실패
+// Get the position of the quest's target point.
+// param	: vector to hold the position (OUT), quest state, quest attribute
+// return	: success / failure of getting the position
 //---------------------------------------------------------------------------------------------
 bool CWndMapEx::GetQuestEmoticonPosition( D3DXVECTOR3& vPos, DWORD& dwWorldID, const int nQuestState, const QuestProp* const pQuestProp )
 {
@@ -2122,9 +2122,9 @@ bool CWndMapEx::GetQuestEmoticonPosition( D3DXVECTOR3& vPos, DWORD& dwWorldID, c
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트 NPC가 현재 선택 된 맵에 존재하는가 ?
-// 설명		: 이미 그려야 할 퀘스트는 ScanQuest에서 걸러져서 Container에 담겨져 있다...
-//			: 별로 좋지 않게 담겨 있음.	
+// Does the quest NPC exist on the currently selected map?
+// Description	: Quests that need to be drawn have already been filtered by ScanQuest and put into the Container...
+//			: They are not stored very well.
 //---------------------------------------------------------------------------------------------
 bool CWndMapEx::IsQuestNpcInSelectMapArea( const D3DXVECTOR3 vPos, const DWORD dwGoalWorldID )
 {
@@ -2174,9 +2174,9 @@ bool CWndMapEx::IsQuestNpcInSelectMapArea( const D3DXVECTOR3 vPos, const DWORD d
 
 
 //---------------------------------------------------------------------------------------------
-// 월드맵에 퀘스트 마크 그리기
-// 설명		: 이미 그려야 할 퀘스트는 ScanQuest에서 걸러져서 Container에 담겨져 있다...
-//			: 별로 좋지 않게 담겨 있음.	
+// Draw quest marks on the world map
+// Description	: Quests that need to be drawn have already been filtered by ScanQuest and put into the Container...
+//			: They are not stored very well.
 //---------------------------------------------------------------------------------------------
 void CWndMapEx::RenderQuestEmoticon( C2DRender* p2DRender )
 {

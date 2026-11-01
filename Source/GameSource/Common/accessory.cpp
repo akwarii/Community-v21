@@ -51,7 +51,7 @@ BOOL CAccessoryProperty::LoadScript( LPCTSTR szFile )
 	s.GetToken();	// subject or FINISHED
 	while( s.tok != FINISHED )
 	{
-		if( s.Token == _T( "Probability" ) )	// 아이템 각성
+		if( s.Token == _T( "Probability" ) )	// Item awakening
 		{
 			int i	= 0;
 			s.GetToken();	// {

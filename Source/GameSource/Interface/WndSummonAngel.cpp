@@ -2,7 +2,7 @@
 #include "WndManager.h"
 #include "WndSummonAngel.h"
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndSummonAngel
@@ -42,7 +42,7 @@ void CWndSummonAngel::OnDestroy()
 	}
 
 	if(m_pWndInventory != NULL)
-		m_pWndInventory->CISetDieFlag_ItemCtrl( FALSE );		//왜 TRUE?
+		m_pWndInventory->CISetDieFlag_ItemCtrl( FALSE );		//Why TRUE?
 	
 // 	if(m_pWndInventory != NULL)
 // 		m_pWndInventory->m_wndItemCtrl.SetDieFlag(FALSE);
@@ -122,7 +122,7 @@ void CWndSummonAngel::OnDraw( C2DRender* p2DRender )
 void CWndSummonAngel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Write your code here
 	//Ctrl Initialize.
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 
@@ -201,10 +201,10 @@ void CWndSummonAngel::SetQuestText( CHAR* szChar )
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens the first time this function is called.
 BOOL CWndSummonAngel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_ANGEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -327,7 +327,7 @@ void CWndSummonAngel::SetDie(FLItemElem* pItemElem)
 				
 				if(extslotcount > 0 && usableitemnum > 0)
 				{
-					if(extslotcount > usableitemnum) //남은 Slot과 사용가능한 Item갯 수를 파악하여 한번에 넣을 갯 수를 지정.
+					if(extslotcount > usableitemnum) //Determines the number to insert at once based on the remaining Slots and the number of usable Items.
 						insertnum = usableitemnum;
 					else
 						insertnum = extslotcount;
@@ -538,22 +538,22 @@ void CWndSummonAngel::SummonAngel()
 	{
 		if(m_CreateAngel.Compare("WHITEANGEL") == 0)
 		{
-			strCommand.Format( "/ci %s", "\"화이트엔젤\"" );
+			strCommand.Format( "/ci %s", "\"White Angel\"" );
 			g_DPlay.SendChat( strCommand );
 		}
 		else if(m_CreateAngel.Compare("GREENANGEL") == 0)
 		{
-			strCommand.Format( "/ci %s", "\"그린엔젤\"" );
+			strCommand.Format( "/ci %s", "\"Green Angel\"" );
 			g_DPlay.SendChat( strCommand );
 		}
 		else if(m_CreateAngel.Compare("BLUEANGEL") == 0)
 		{
-			strCommand.Format( "/ci %s", "\"블루엔젤\"" );
+			strCommand.Format( "/ci %s", "\"Blue Angel\"" );
 			g_DPlay.SendChat( strCommand );
 		}
 		else if(m_CreateAngel.Compare("REDANGEL") == 0)
 		{
-			strCommand.Format( "/ci %s", "\"레드엔젤\"" );
+			strCommand.Format( "/ci %s", "\"Red Angel\"" );
 			g_DPlay.SendChat( strCommand );
 		}
 

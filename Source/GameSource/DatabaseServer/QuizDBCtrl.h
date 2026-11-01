@@ -66,7 +66,7 @@ private:
 	void		PostPrizeItem( u_long idPlayer, DWORD dwItemId, int nItemNum );
 
 
-	int		m_nQuizEventId;						// 퀴즈 이벤트 회차
+	int		m_nQuizEventId;						// Quiz event round
 	DWORD	m_dwQuizSendTick;
 
 	std::map<DPID, WORLDDATA>	m_mapWorldData;

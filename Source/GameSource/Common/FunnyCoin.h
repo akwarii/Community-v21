@@ -21,14 +21,14 @@ public:
 	~CFunnyCoin();
 	static CFunnyCoin* GetInstance();
 
-	BOOL	DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem );		// 퍼니코인을 사용한다.
-	void	OnFunnyCoinAckUse( CAr & ar );	// 퍼니코인 사용에 대한 응답을 TranServer로 부터 받았다.
+	BOOL	DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem );		// Use Funny Coin.
+	void	OnFunnyCoinAckUse( CAr & ar );	// Received the response to the Funny Coin use from the TranServer.
 		
 private:
-	BOOL	IsUsable( FLWSUser* pUser );		// 퍼니코인을 상용할 수 있는 Player인가?
-	BOOL	IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove = FALSE );	// 퍼니코인을 사용한 후 DB응답을 기다리고 있는 플레이어 인가?
-																		// bRemove가 TRUE이면 해당 사용자를 리스트에서 제거한다.
-	std::vector<DWORD> m_vecAckWaitPlayer;				// 퍼니코인 사용 후 DB응답을 기다리는 플레이어 목록
+	BOOL	IsUsable( FLWSUser* pUser );		// Is this a Player who can use Funny Coin?
+	BOOL	IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove = FALSE );	// Is this a player waiting for the DB response after using Funny Coin?
+																		// If bRemove is TRUE, remove that user from the list.
+	std::vector<DWORD> m_vecAckWaitPlayer;				// List of players waiting for the DB response after using Funny Coin
 };
 #endif // __WORLDSERVER
 
@@ -49,7 +49,7 @@ public:
 	virtual void Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey );
 
 private:
-	int InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALNUMBER iSerialNumber );	// 사용한 퍼니코인을 DB에 저장한다.
+	int InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALNUMBER iSerialNumber );	// Save the used Funny Coin to the DB.
 };
 
 

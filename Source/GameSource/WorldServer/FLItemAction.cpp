@@ -12,20 +12,20 @@
 //public:
 //	static FLContextSwitch &	GetInstance();
 //
-//	FLContextSwitch();				// map사이즈가 컨텐츠 사이즈랑 틀리다면
+//\tFLContextSwitch();\t\t\t\t// If the map size differs from the content size
 //
 //	bool					Regist( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );
 //	bool					UnRegist( const size_t uMainVer, const ContentType eCT );
 //
-//	bool					VersionUp( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );	//in 0이아니고 기존 버젼보다 높아야함
-//	bool					VersionDown( const size_t uMainVer, const ContentType eCT, const size_t uCTVer );	//in 0이아니고 기존 버젼보다 낮아야함		
+//\tbool\t\t\t\t\tVersionUp( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be higher than the existing version
+//\tbool\t\t\t\t\tVersionDown( const size_t uMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be lower than the existing version\t\t
 //
 //	bool					IsActive( const ContentType eCT, const size_t uCTVer );
 //
 //private:
-//	// 맵을 0~지금 버건까지 배열로 만들고 
-//	// regist할때 지금 버젼부터 최종 버젼까지 넣는거지
-//	// UnRegist할때 빼는거지
+//\t// Make the map an array from 0 to the current version and
+//\t// on regist, insert from the current version to the final version
+//\t// on UnRegist, remove them
 //		//eCT(key)  uCTVer(value)
 //};
 
@@ -97,7 +97,7 @@ bool FLItemAction::ItemUseHandler( FLWSUser & kUser, CAr & ar )
 
 	const DWORD dwInvenIndex = static_cast< DWORD >( HIWORD( dwData ) );
 
-	//1. 유효성 체크
+	//1. Validity check
 	FLItemElem* pItemElem	= kUser.m_Inventory.GetAtId( dwInvenIndex );
 	if( pItemElem == NULL )
 		return true;
@@ -110,7 +110,7 @@ bool FLItemAction::ItemUseHandler( FLWSUser & kUser, CAr & ar )
 	if( p == NULL )
 		return false;
 
-	//3. 실행
+	//3. Execute
 	if( isItemValid_Common( kUser, dwInvenIndex ) == false )
 		return true;
 
@@ -151,7 +151,7 @@ bool FLItemAction::ItemApplyHandler( FLWSUser & kUser, CAr & ar )
 
 bool FLItemAction::isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenIndex )
 {
-	// 1. 사용 가능
+	// 1. Usable
 	if( IsValidObj( &kUser ) == FALSE )
 		return false;
 
@@ -163,7 +163,7 @@ bool FLItemAction::isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenInde
 		return false;
 
 
-	// 2. 체크 아이템 
+	// 2. Check item
 	if( kUser.IsUsableState( dwInvenIndex ) == FALSE )
 		return false;
 
@@ -197,19 +197,19 @@ bool FLItemAction::isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenInde
 		return false;
 	}
 
-	// 기간 만료
+	// Period expired
 	if( pItemSpec && pItemSpec->dwParts == NULL_ID && pItemElem->IsFlag( FLItemElem::expired ) )
 	{
 		kUser.AddDefinedText( ( pItemSpec->dwItemKind3 == IK3_EGG ) ?		TID_GAME_PET_DEAD : TID_GAME_ITEM_EXPIRED );
 		return false;
 	}
 
-	// 봉인 해제 타입 체크 추가..............
+	// Added unseal type check..............
 
-	// 길드대전맵에서 선수만 사용
+	// Only players can use it in the guild war map
 	if( pWorld->GetID() == WI_WORLD_GUILDWAR && kUser.m_nGuildCombatState == 0 )
 	{
-		kUser.AddText( prj.GetText( TID_GAME_GUILDCOMBAT_STANDS_NOTUSEITEM ) );	//"수정해야함 : 관중석에서는 아이템을 사용할수 없습니다" );
+		kUser.AddText( prj.GetText( TID_GAME_GUILDCOMBAT_STANDS_NOTUSEITEM ) );	//"Needs fixing : Items cannot be used from the spectator seats" );
 		return false;
 	}
 
@@ -233,7 +233,7 @@ void FLItemAction::registApplyFunc( const DWORD dwKind1, const DWORD dwKind2, co
 
 bool FLItemCommonFunction::HasSameGroup( const int nItemGroup, const int nUseLimitGroup, CItemContainer< FLItemElem > & kInven, CPocketController & kPocket )
 {
-	if( nItemGroup <= 0 || nUseLimitGroup <= 0 )	 //그룹 업음.
+	if( nItemGroup <= 0 || nUseLimitGroup <= 0 )	 //No group.
 		return false;
 
 	for( DWORD dwObjID = 0; dwObjID < kInven.GetMax(); ++dwObjID )

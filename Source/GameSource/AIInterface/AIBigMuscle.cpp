@@ -13,26 +13,26 @@ static const TCHAR LOG_BOSS_AI_BIGMUSCLE[] = _T( "Boss(BigMuscle)" );
 #endif
 
 // Event Pattern Type
-#define		EPT_READY			0		// 아무것도 안하고 있음.
-#define		EPT_MOVING			1		// 감시/이동
-#define		EPT_ATTACKING		2		// 공격중.
-#define		EPT_TRACKING		3		// 추적중.
+#define		EPT_READY			0		// Doing nothing.
+#define		EPT_MOVING			1		// Watch/Move
+#define		EPT_ATTACKING		2		// Attacking.
+#define		EPT_TRACKING		3		// Chasing.
 
 // ClockWorks Attack Pattern
 #define		CAT_NONE					0
-#define		CAT_NORMAL					1		// 기본공격
+#define		CAT_NORMAL					1		// Basic attack
 #define		CAT_NORMAL2					2
-#define		CAT_QUAKE_ONE				3		// 한손으로 땅을 내려침
-#define		CAT_QUAKEDOUBLE				4		// 두손으로 땅을 내려침 - 스턴
+#define		CAT_QUAKE_ONE				3		// Smash the ground with one hand
+#define		CAT_QUAKEDOUBLE				4		// Smash the ground with both hands - stun
 
 enum
 {
 	STATE_INIT = 1,
-	STATE_APPEAR,		// 등장씬
-	STATE_IDLE,			// 대기상태 - 보스몹을 일반 필드에 리스폰시킬땐 이것부터 실행하면 된다.
-//	STATE_RUNAWAY,		// 도망가다.
-	STATE_RAGE,			// 공격상태.
-	STATE_SUPER_RAGE	// 졸라 화난 상태.
+	STATE_APPEAR,		// Appearance scene
+	STATE_IDLE,			// Idle state - run this first when respawning the boss mob in a normal field.
+//	STATE_RUNAWAY,		// Run away.
+	STATE_RAGE,			// Attack state.
+	STATE_SUPER_RAGE	// Extremely angry state.
 };
 BEGIN_AISTATE_MAP( CAIBigMuscle, CAIInterface )
 
@@ -85,7 +85,7 @@ void CAIBigMuscle::Destroy( void )
 void CAIBigMuscle::InitAI()
 {
 	m_vPosBegin = GetMover()->GetPos();
-	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// 최초 대기상태로 초기화.
+	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// Initialize to the initial idle state.
 
 #ifdef __INTERNALSERVER
 	FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "ClockWorks start" ) );
@@ -136,7 +136,7 @@ BOOL CAIBigMuscle::StateIdle( const AIMSG & msg )
 //			return TRUE;
 		
 ////		SendAIMsg( AIMSG_SETPROCESS, TRUE );
-		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// 보스는 IDLE패턴이 없다. 바로 공격에 들어간다.
+		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_PROCESS ) 
 		MoveProcessIdle();
@@ -169,8 +169,8 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 //	CWorld	*pWorld = GetWorld();
 //	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
-	FLOAT fRadius = pMover->GetRadiusXZ();		// this의 반지름
-	FLOAT fRadiusSq = fRadius * fRadius;		// 반지름Sq버전.
+	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
+	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
 	
 	CMover *pLastAttacker = prj.GetMover( m_idLastAttacker );
 	
@@ -180,16 +180,16 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 		pLastAttacker = NULL;
 	}
 	
-	if( pLastAttacker == NULL )			// LastAttacker가 없어졌으면 타겟 다시 잡을 수 있도록 하자.
+	if( pLastAttacker == NULL )			// If LastAttacker is gone, let it be able to pick a target again.
 	{
 		m_idLastAttacker = NULL_ID;
 	} else
 	{		
 		D3DXVECTOR3 vDist = pLastAttacker->GetPos() - pMover->GetPos();
-		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// 목표지점까지의 거리.
-		if( fDistSq >= fRadiusSq * 10.0f )				// 라스트어태커가 내 반지름의 10배이상 떨어져있으면
+		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
+		if( fDistSq >= fRadiusSq * 10.0f )				// If LastAttacker is more than 10 times my radius away
 		{
-			// 타겟 포기
+			// Give up target
 #ifdef __INTERNALSERVER
 			FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "LastAtker(%s)가 너무 멀어서(%5.2f) 타겟포기함" ), pLastAttacker->GetName(), sqrt(fDistSq) );
 #endif
@@ -201,15 +201,15 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 
 
 	m_idTarget = NULL_ID;
-	m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;	// 일단 이건 안쓰는걸로 하자.
+	m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;	// For now, let's not use this.
 
-	if( m_idLastAttacker == NULL_ID )		// 아직 날 때린쉐리가 없다.
+	if( m_idLastAttacker == NULL_ID )		// No one has hit me yet.
 	{
 		CMover* pTarget = NULL;
-		pTarget = ScanTarget( pMover, 40, JOB_ALL );		// 40미터 반경내에서 아무나 고른다.
+		pTarget = ScanTarget( pMover, 40, JOB_ALL );		// Pick anyone within a 40 meter radius.
 		if( pTarget )
 		{
-			// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+			// Attack only if this is a flying monster || the target is not flying.
 			if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
 			{
 				m_idTarget = pTarget->GetId();
@@ -219,32 +219,32 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 				
 			}
 			else
-				return FALSE;		// 못 찾았으면 걍 리턴. - 원래는 다른타겟을 찾아야겠지.
+				return FALSE;		// If not found, just return. - Originally it should find another target.
 		} else
 			return FALSE;
 	} else
-	// 날 때린 쉐리가 있다.
+	// There is someone who hit me.
 	{
-		DWORD dwNum = xRandom( 100 );		// 0 ~ 99까지으 난수.
+		DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
 		DWORD dwAggroRate = 50;
 		
 		if( IsValidObj( pLastAttacker ) )
 		{
-			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// 마지막으로 날때린 쉐리가 머서면 어그로 좀더 주자.
+			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// If the last one who hit me is strong, give a bit more aggro.
 				dwAggroRate = 70;
 		}
 		if( dwNum < dwAggroRate )		
 		{
-			// dwAggroRate% 확률로 마지막으로 날 때린넘 공격.
-			m_idTarget = m_idLastAttacker;		// 날 공격한 쉐리를 타겟으로 지정하자.
+			// With dwAggroRate% probability, attack the last one who hit me.
+			m_idTarget = m_idLastAttacker;		// Designate the one who attacked me as the target.
 		} else
 		if( dwNum < 75 )
 		{
-			// 50미터 반경내에서 가장 쎈넘을 잡자.
+			// Grab the strongest within a 50 meter radius.
 			CMover *pTarget = ScanTargetStrong( pMover, 50 );		
 			if( pTarget )
 			{
-				// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+				// Attack only if this is a flying monster || the target is not flying.
 				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
 				{
 					m_idTarget = pTarget->GetId();
@@ -253,17 +253,17 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 #endif
 				}
 				else
-					m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+					m_idTarget = m_idLastAttacker;		// If the target is hard to attack, attack the last one who hit me.
 			} else
-				m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+				m_idTarget = m_idLastAttacker;		// If the target is hard to attack, attack the last one who hit me.
 		} else
 		if( dwNum < 100 )
 		{
-			// 오버힐하는 어시를 죽이자.
+			// Kill the assist who is overhealing.
 			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );		
 			if( pTarget )
 			{
-				// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+				// Attack only if this is a flying monster || the target is not flying.
 				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
 				{
 					m_idTarget = pTarget->GetId();
@@ -272,9 +272,9 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 #endif
 				}
 				else
-					m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+					m_idTarget = m_idLastAttacker;		// If the target is hard to attack, attack the last one who hit me.
 			} else
-				m_idTarget = m_idLastAttacker;		// 타겟이 공격하기가 여의치 않으면 마지막으로 때린쉐리 공격하자.
+				m_idTarget = m_idLastAttacker;		// If the target is hard to attack, attack the last one who hit me.
 		}
 #ifdef __INTERNALSERVER
 		{
@@ -299,11 +299,11 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 #endif
 	}
 
-	// 적절한 공격대상을 정하자.
-	// .가장 마지막으로 날 때린넘 - 50%. - 골고루 공격한다는 느낌을 줌.
-	// .나에게 가장 위협적인넘(데미지를 많이 주는넘 혹은 가장 강한 넘) - 25%
-	// .오버힐 하는 어시 - 25%.
-	// .떼거리로 가장 몰려있는 구역의 중앙에 있는넘. - 10% - 일단 이건 나중에
+	// Choose an appropriate attack target.
+	// .The last one who hit me - 50%. - Gives a feeling of attacking evenly.
+	// .The one most threatening to me (dealing lots of damage or the strongest) - 25%
+	// .The assist who overheals - 25%.
+	// .The one at the center of the most crowded area. - 10% - for later
 
 	return TRUE;
 }
@@ -317,23 +317,23 @@ BOOL CAIBigMuscle::MoveProcessRage()
 //	CWorld	*pWorld = GetWorld();
 	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 /*
-	if( m_bDefenseMode == FALSE && pMover->GetHitPointPercent() <= 100 )		// 20%이하로 피가 빠지면
+	if( m_bDefenseMode == FALSE && pMover->GetHitPointPercent() <= 100 )		// When HP drops to 20% or below
 	{
 		m_bDefenseMode = TRUE;
-		pMover->SetDestParam( DST_ADJDEF_RATE, 800, NULL_CHGPARAM );			// 방어도 30%증가.
+		pMover->SetDestParam( DST_ADJDEF_RATE, 800, NULL_CHGPARAM );			// Defense +30%.
 #ifdef __INTERNALSERVER
-//		FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "보스의 방어도가 증가되었음. 엔터를 치시고 계속 즐겜을 하시오" ) );
+//		FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "Boss defense increased. Press Enter and keep enjoying the game" ) );
 #endif
 	}
 */
 	
-	// 이벤트 메세지
-	// 보스몬스터가 유저에게 말을 한다.
+	// Event message
+	// The boss monster speaks to the user.
 	CMover * pTarget = NULL;
 	
 	if( m_bEventFlag[0] == FALSE )
 	{
-		pTarget = ScanTarget( pMover, 80, JOB_ALL );		// 80미터 반경내에서 아무나 고른다.
+		pTarget = ScanTarget( pMover, 80, JOB_ALL );		// Pick anyone within an 80 meter radius.
 
 		if( pTarget )
 		{
@@ -360,116 +360,116 @@ BOOL CAIBigMuscle::MoveProcessRage()
 
 	if( m_nEvent == EPT_READY )
 	{
-		if( pMover->m_pActMover->m_bGround == 1 && pMover->m_pActMover->GetActionState() != OBJSTA_APPEAR )		// 바닥에 떨어지면..
-			pMover->SendActMsg( OBJMSG_APPEAR );		// 포효. 이게 클라에선 등장모션이 안나올꺼샤...
+		if( pMover->m_pActMover->m_bGround == 1 && pMover->m_pActMover->GetActionState() != OBJSTA_APPEAR )		// When it falls to the ground..
+			pMover->SendActMsg( OBJMSG_APPEAR );		// Roar. The appearance motion probably won't show on the client...
 		if( ++m_nAppearCnt >= PROCESS_COUNT * 5 )		// 
 		{
-			PostAIMsg( AIMSG_END_APPEAR );		// 등장씬 애니메이션이 끝났음을 알림.
+			PostAIMsg( AIMSG_END_APPEAR );		// Notify that the appearance scene animation has ended.
 			pMover->m_pActMover->ResetState( OBJSTA_ACTION_ALL );
 			m_nAppearCnt = 0;
 		}
-		// 아무것도 안함.
+		// Do nothing.
 	} else
-	// 공격중 애니.
+	// Attack animation.
 	if( m_nEvent == EPT_ATTACKING )
 	{
 		BOOL bEnd = FALSE;
 
 		if( pMover->m_dwMotion == MTI_STAND || pModel->IsEndFrame()	)
 		{
-			bEnd = TRUE;		// 공격 프레임 끝났는가. - 여기다 이걸 안넣어도 되는데 만약 공격동작의 끝을 놓치는 일이 생길때를 대비해서 넣어두면 조타.
+			bEnd = TRUE;		// Has the attack frame ended? - It is fine without this, but good to have in case the end of the attack motion is missed.
 		}
-		if( timeGetTime() >= m_tmTimeOver + SEC(15) )				// 공격시작한지 10초이상오버됐으면 걍 끝남.
+		if( timeGetTime() >= m_tmTimeOver + SEC(15) )				// If more than 10 seconds have passed since the attack started, just end.
 			bEnd = TRUE;
 		if( bEnd )
 		{
-			m_nEvent = EPT_MOVING;				// 이동상태로 전환.
-			m_tmReattack = timeGetTime();		// 리어택 타임 리셋;
-			m_tmAddReattack = 2000; // xRandom( 2000 );	// x초 범위내에서 리어택이 단축될 수 있다.
-			m_idTarget = NULL_ID;				// 타겟을 클리어.
+			m_nEvent = EPT_MOVING;				// Switch to move state.
+			m_tmReattack = timeGetTime();		// Reset re-attack time;
+			m_tmAddReattack = 2000; // xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
+			m_idTarget = NULL_ID;				// Clear the target.
 		} 
 
 	} else
-	// 공격을 위해 추격중.
+	// Chasing in order to attack.
 	if( m_nEvent == EPT_TRACKING )
 	{
-		if( timeGetTime() >= m_tmTrace + 3000 )		// 추적을 시작한지 3초가 지나면 추적을 포기
+		if( timeGetTime() >= m_tmTrace + 3000 )		// Give up the chase when 3 seconds pass since starting it
 		{
 			m_nEvent = EPT_MOVING;
-			m_idTarget = NULL;			// 여기서 이걸 클리어 해줘야 아래에서 SelectTarget()을 다시 한다 .
+			m_idTarget = NULL;			// This must be cleared here so SelectTarget() is called again below .
 			m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;
 		}
 	} else	
-	//------------- 공격중이 아님. --------------------
+	//------------- Not attacking. --------------------
 	{
 
-		if( timeGetTime() >= m_tmReattack + (2000 - m_tmAddReattack) )		// 리어택 시간이 됐는가?  기본적으로 5초간격에 AddReattack으로 줄어들 수 있음.
+		if( timeGetTime() >= m_tmReattack + (2000 - m_tmAddReattack) )		// Is it re-attack time?  Basically at 5 second intervals, can be reduced by AddReattack.
 		{
-			FLOAT fRadius = pMover->GetRadiusXZ();		// this의 반지름
-			FLOAT fRadiusSq = fRadius * fRadius;		// 반지름Sq버전.
+			FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
+			FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
 			
-			if( m_idTarget == NULL_ID &&										// 공격대상이 정해지지 않았고
-				(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// 공격위치도 정해지지 않았다.
+			if( m_idTarget == NULL_ID &&										// Attack target has not been decided and
+				(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// The attack position has not been decided either.
 			{
-				// 어떤 쉐리를 공격할까....? 를 선정함.
+				// Select which guy to attack....?
 				if( SelectTarget() == FALSE )
 					return FALSE;
 			}
 
 			D3DXVECTOR3	vTarget;
-			FLOAT	fDistSq = 0;					// 공격지점과 this의 거리.
+			FLOAT	fDistSq = 0;					// Distance between the attack point and this.
 			CMover *pTarget = NULL;
-			if( m_idTarget != NULL_ID )		// 타겟오브젝이 있을때
+			if( m_idTarget != NULL_ID )		// When there is a target object
 			{
 				pTarget = prj.GetMover( m_idTarget );
 				if( IsValidObj(pTarget) )
-					vTarget = pTarget->GetPos();		// 공격좌표는 타겟무버의 좌표
+					vTarget = pTarget->GetPos();		// Attack coordinates are the target mover's coordinates
 				else
 				{
 					m_idTarget = NULL_ID;
-					return FALSE;		// 타겟이 거시기 하면 걍리턴.
+					return FALSE;		// If something is off with the target, just return.
 				}
 			} else
-			if( m_vTarget.x && m_vTarget.y && m_vTarget.z )		// 공격 좌표로 설정되어 있을때.
+			if( m_vTarget.x && m_vTarget.y && m_vTarget.z )		// When set as attack coordinates.
 			{
 				vTarget = m_vTarget;
 			} else
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "타겟이 없다" ) );
+//				FLERROR_LOG( PROGRAM_NAME, _T( "No target" ) );
 				return FALSE;
 			}
 
 			D3DXVECTOR3 vDist = vTarget - pMover->GetPos();
-			fDistSq = D3DXVec3LengthSq( &vDist );		// 목표지점까지는 거리.
-			FLOAT fArrivalRange = fRadius;			// 얼마나 근접해야하는가? 디폴트로 반지름 길이.
+			fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
+			FLOAT fArrivalRange = fRadius;			// How close must it get? Default is the radius length.
 
-			if( fDistSq < fRadiusSq * 4.0f )		// 근거리면.
+			if( fDistSq < fRadiusSq * 4.0f )		// If melee.
 			{
-				DWORD dwNum = xRandom( 100 );		// 0 ~ 99까지으 난수.
+				DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
 				
 				if( dwNum < 85 )
 				{
 					if( xRandom( 2 ) )
-						m_nAttackType = CAT_NORMAL;		// 앞발로 밟기.
+						m_nAttackType = CAT_NORMAL;		// Stomp with the front foot.
 					else
 						m_nAttackType = CAT_NORMAL2;
 
-					fArrivalRange = 5.0f;				// 딱붙어서 밟아야 한다.
+					fArrivalRange = 5.0f;				// Must stick close and stomp.
 				}
 				else
 				{
-					m_nAttackType = CAT_QUAKEDOUBLE;	// 두손으로 내려치기 - 스턴
-					fArrivalRange = fRadius;			// 반지름 길이만큼 접근하자.
+					m_nAttackType = CAT_QUAKEDOUBLE;	// Smash down with both hands - stun
+					fArrivalRange = fRadius;			// Approach by the radius length.
 				}
 			} else
-			if( fDistSq < fRadiusSq * 6.0f )		// 반지름의 x배 이하는 쏘기.
+			if( fDistSq < fRadiusSq * 6.0f )		// Fire if within x times the radius.
 			{								
-				DWORD dwNum = xRandom( 100 );		// 0 ~ 99까지으 난수.
-				// 반지름 3배거리 이상이면 원거리.
+				DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
+				// Ranged if 3 times the radius distance or more.
 				if( dwNum < 60 )
 				{						
-					m_nAttackType = CAT_QUAKE_ONE;		// 하늘에서 돌 떨어뜨리기
-					fArrivalRange = 15.0f;			// xx미터 까지 접근하자.
+					m_nAttackType = CAT_QUAKE_ONE;		// Drop rocks from the sky
+					fArrivalRange = 15.0f;			// Approach up to xx meters.
 				}
 				else
 				{
@@ -478,17 +478,17 @@ BOOL CAIBigMuscle::MoveProcessRage()
 				}
 			} else
 			{
-				m_nAttackType = CAT_NORMAL;		// 앞발로 밟기.
+				m_nAttackType = CAT_NORMAL;		// Stomp with the front foot.
 				fArrivalRange = 10.0f;
 
-				// 엄청 멀리 떨어져있는넘은 포기.
+				// Give up on ones that are very far away.
 				//m_idTarget = NULL_ID;
 				//return FALSE;
 			}
 						
-			m_tmTrace = timeGetTime();		// 추적 시작한 시간.
-			m_nEvent = EPT_TRACKING;		// 공격추격상태 전환.
-			pMover->CMD_SetMeleeAttack( m_idTarget, fArrivalRange );		// 공격반경은 this의 반지름 크기정도가 적당하다.
+			m_tmTrace = timeGetTime();		// Time the chase started.
+			m_nEvent = EPT_TRACKING;		// Switch to attack-chase state.
+			pMover->CMD_SetMeleeAttack( m_idTarget, fArrivalRange );		// About this's radius is appropriate for the attack radius.
 
 #ifdef __INTERNALSERVER
 			{
@@ -505,9 +505,9 @@ BOOL CAIBigMuscle::MoveProcessRage()
 #endif
 			
 				
-		} else	// 리어택 타이밍에 공격.
+		} else	// Attack at re-attack timing.
 		{
-			// 공격하기 적절한 위치로 이동하자.
+			// Move to an appropriate position to attack.
 		}
 	}
 
@@ -533,7 +533,7 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_DAMAGE ) 
-		// 나에게 데미지 많이 준놈들을 기억하고 있자. 나중에 응징하자.
+		// Remember those who dealt a lot of damage to me. Punish them later.
 		m_idLastAttacker = msg.dwParam1;
 	
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -549,7 +549,7 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 		OBJMSG	dwMsg = OBJMSG_NONE;
 		DWORD	dwItemID = 0;
 		MoverProp	*pProp = pMover->GetProp();
-		// 추격하여 도착하면 선택되었던 공격방식을 적용시킨다.
+		// When arriving by chasing, apply the selected attack method.
 		switch( m_nAttackType )
 		{
 		case CAT_NORMAL:			dwMsg = OBJMSG_ATK1;	dwItemID = pProp->dwAtk1;	break;
@@ -566,14 +566,14 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 			{
 				if( pMover->DoAttackMelee( m_idTarget, dwMsg, dwItemID ) == 1 )
 				{
-					m_nEvent = EPT_ATTACKING;		// 공격상태 전환.
-					m_tmTimeOver = timeGetTime();	// 공격시작후 타임오버 계산용
+					m_nEvent = EPT_ATTACKING;		// Switch to attack state.
+					m_tmTimeOver = timeGetTime();	// For time-over calculation after attack start
 
 					CMover *pTarget = NULL;
 					pTarget = prj.GetMover( m_idTarget );
 
-					// 이벤트 메세지
-					// 보스몬스터가 유저에게 말을 한다.
+					// Event message
+					// The boss monster speaks to the user.
 					switch( m_nAttackType )
 					{
 					case CAT_NORMAL:	
@@ -582,8 +582,8 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 						break;
 					case CAT_QUAKEDOUBLE:
 						{
-							// 이벤트 메세지
-							// 보스몬스터가 유저에게 말을 한다.
+							// Event message
+							// The boss monster speaks to the user.
 							if( pTarget )
 							{
 								g_xWSUserManager->AddWorldShout( pMover->GetName(), prj.GetText(TID_GAME_BOSS_BIGMUSCLE_MSG_04),
@@ -603,28 +603,28 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 						break;
 					}					
 				} else
-					m_nEvent = EPT_MOVING;			// 공격이 실패해서 다시 대기상태로 돌아감.
+					m_nEvent = EPT_MOVING;			// The attack failed, returning to idle state.
 			}
 		} else
-			m_nEvent = EPT_MOVING;		// 비정상적인 상태. 원래대로 돌림.
+			m_nEvent = EPT_MOVING;		// Abnormal state. Restore to original.
 	}
 
 	
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ATTACK_MELEE )
-		switch( m_nAttackType )			// 선택된 공격 패턴.
+		switch( m_nAttackType )			// Selected attack pattern.
 		{
 		case CAT_NORMAL:
-			// 폭발 이펙트 생성지점 계산.
-			// 폭발 이펙트 생성;
-			// 범위 공격;
+			// Calculate the explosion effect spawn point.
+			// Create explosion effect;
+			// Area attack;
 			break;
 		case CAT_QUAKEDOUBLE:
-			// 미사일 오브젝트 생성;
+			// Create missile object;
 			break;
-		case CAT_QUAKE_ONE:		// 밟는 공격 타점.
-			// 범위 데미지;
+		case CAT_QUAKE_ONE:		// Stomp attack hit point.
+			// Area damage;
 			break;
 		case CAT_NORMAL2:
 			break;			
@@ -635,14 +635,14 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 	
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_END_APPEAR )	
-		m_nEvent = EPT_MOVING;		// 등장상태가 끝나면 감시/이동상태로 전환.
+		m_nEvent = EPT_MOVING;		// When the appearance state ends, switch to watch/move state.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_END_MELEEATTACK )	
-		m_nEvent = EPT_MOVING;				// 이동상태로 전환.
-		m_tmReattack = timeGetTime();		// 리어택 타임 리셋;
-		m_tmAddReattack = xRandom( 2000 );	// x초 범위내에서 리어택이 단축될 수 있다.
-		m_idTarget = NULL_ID;				// 타겟을 클리어.
+		m_nEvent = EPT_MOVING;				// Switch to move state.
+		m_tmReattack = timeGetTime();		// Reset re-attack time;
+		m_tmAddReattack = xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
+		m_idTarget = NULL_ID;				// Clear the target.
 				
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////

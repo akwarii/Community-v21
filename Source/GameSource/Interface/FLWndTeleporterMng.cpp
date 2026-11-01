@@ -119,8 +119,8 @@ const CRect& CFLWndTeleporterMng::ReviseScriptRectInformation( CRect& rectDestin
 																   float fRevisedMapSizeRatio,
 																   CRect rectRevisedMapPosition)
 {
-	// 스크립트의 원본 위치 데이터는 모두 1280 * 960 해상도를 기준으로 작성되어 있음
-	// 새로운 맵 시스템에서는 맵 크기를 마음대로 변경할 수 있으므로, 그에 맞게끔 보정 계산을 해서 보정된 위치 데이터를 사용해야 함
+	// All original position data in the script is written based on 1280 * 960 resolution
+	// In the new map system the map size can be changed freely, so corrected position data computed accordingly must be used
 	FLOAT fRevisedPositionXRatio = static_cast< FLOAT >( rectSource.left ) / SOURCE_MAP_SIZE_X * static_cast< FLOAT >( rectRevisedMapPosition.Width() );
 	FLOAT fRevisedPositionYRatio = static_cast< FLOAT >( rectSource.top ) / SOURCE_MAP_SIZE_Y * static_cast< FLOAT >( rectRevisedMapPosition.Height() );
 	FLOAT fRevisedWidthRatio = static_cast< FLOAT >( rectSource.Width() ) * fRevisedMapSizeRatio;
@@ -157,7 +157,7 @@ void CFLWndTeleporterMng::OnMouseWndSurface( CPoint point )
 //-------------------------------------------------------------------------------------------------
 BYTE CFLWndTeleporterMng::GetMapArea( const D3DXVECTOR3& vPosition )
 {
-	//gmpbigsun(20101111) : 던젼 추가
+	//gmpbigsun(20101111) : Dungeon added
 	if( !g_pPlayer )
 		return 0;
 
@@ -330,7 +330,7 @@ void CFLWndTeleporterMng::OnInitialUpdate( )
 	m_pTexTeleport_Use = prj.m_MapInformationManager.GetTeleportTexture_User();
 	ResetMapInfo();
 	CWndButton* pBT_PositionInvert = ( CWndButton* )GetDlgItem( WIDC_TEL_REG );
-	//아이템의 종류에 따라 버튼 활성/비활성
+	//Enable/disable buttons depending on item type
 
 	SAFE_DELETE(m_pTelGeneral);
 	m_pTelGeneral= new CFLWndTeleporter_General(m_pTexTeleport_General,m_dwItemObjID);
@@ -452,7 +452,7 @@ void CFLWndTeleporterMng::ResetMapInfo()
 		}
 
 		DWORD dwID = pMapComboBoxData->GetID();
-		//현재 선택된 맵아이디에 해당하는 CMapComboBoxData타입의 부모( 던젼, 유료.. )타입을 설정하고  , 열것인지 말것인지 결정
+		//Set the parent ( dungeon, paid.. ) type of the CMapComboBoxData type for the currently selected map ID, and decide whether to open it or not
 		if( MCD_MADRIGAL == dwID )
 		{
 			m_pMapTexture = pMapComboBoxData->GetMapTexture();

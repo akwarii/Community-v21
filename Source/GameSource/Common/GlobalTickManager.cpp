@@ -29,7 +29,7 @@ GlobalTickManager* GlobalTickManager::GetThisPtr()
 
 void GlobalTickManager::GetHMSbySec( int sec, OUT int& h, OUT int& m, OUT int& s )
 {
-	//총 시간(초)을 시간, 분, 초로 분리한다.
+	//Split total time (seconds) into hours, minutes, seconds.
 	h = sec / 3600;
 	sec = sec - h * 3600;
 	m = sec / 60;
@@ -39,7 +39,7 @@ void GlobalTickManager::GetHMSbySec( int sec, OUT int& h, OUT int& m, OUT int& s
 
 void GlobalTickManager::GetDHMbySec( int sec, OUT int& d, OUT int& h, OUT int& m )
 {
-	//총 시간(초)을 날, 시간, 분 으로 분리한다.
+	//Split total time (seconds) into days, hours, minutes.
 	d = sec / ( 3600 * 24 );
 	sec = sec - d * ( 3600 * 24 );
 	h = sec / 3600;
@@ -107,7 +107,7 @@ void EAPlayers::Update( )
 	if( m_vecBlueTeamMembers.empty() && m_vecRedTeamMembers.empty() )
 		bReset = TRUE;
 
-	//모든 플레이어에 대하여 EA team정보 업데이트
+	//Update EA team info for all players
 	CMover* pMover = NULL;
 	std::map<std::string, u_long> mapData = CPlayerDataCenter::GetInstance()->GetContainer_PlayerStringToId( );
 	for( std::map<std::string, u_long>::iterator iter = mapData.begin(); iter != mapData.end(); ++iter )
@@ -131,7 +131,7 @@ void EAPlayers::Update( )
 
 void EAPlayers::UpdatePlayer( CMover* pMover )
 {
-	//새로 만들어진 무버등의 대하여만 업데이트
+	//Update only for newly created movers, etc.
 	if( NULL == pMover )
 		return;
 	
@@ -142,8 +142,8 @@ void EAPlayers::UpdatePlayer( CMover* pMover )
 
 BOOL EAPlayers::IsEnemy( const int nTeam, CMover* pMover )
 {
-	//nteam 나의 팀
-	//pMover : 검사할 상대방
+	//nteam: my team
+	//pMover: the other party to check
 	switch( nTeam )
 	{
 	case EA_REDTEAM:

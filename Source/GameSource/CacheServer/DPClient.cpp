@@ -91,15 +91,15 @@ void CDPClient::OnQueryDestroyPlayer( CAr & ar, DPID dpid, LPVOID /*lpBuffer*/, 
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );
 	if( pPlayer )
 	{
-		// 성공적으로 찾았으니까 접속을 끊는다. 
-		g_DPCacheSrvr.DestroyPlayer( pPlayer->GetNetworkId() );	// 소켓연결이 끊기고, PACKETTYPE_LEAVE가 월드서버로 간다.
-		g_DPCoreClient.SendDestroyPlayer( pPlayer );// coresvr를 통해 loginsvr 에도 끊낌을 알려준다
+		// Found successfully, so disconnect. 
+		g_DPCacheSrvr.DestroyPlayer( pPlayer->GetNetworkId() );	// The socket connection is closed, and PACKETTYPE_LEAVE goes to the world server.
+		g_DPCoreClient.SendDestroyPlayer( pPlayer );// Also notify loginsvr of the disconnect via coresvr
 		return;	
 	}
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "idPlayer:%d GetPlayer return NULL." ), idPlayer );
 
-	// 찾지 못해도, 끊었다고 알려준다.
+	// Even if not found, report that it was disconnected.
 	BEFORESENDSOLE( out, PACKETTYPE_LEAVE, DPID_UNKNOWN );
 	out << idPlayer;
 	LPBYTE lpBuf = out.GetBuffer( &nBufSize );

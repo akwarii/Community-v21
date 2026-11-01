@@ -18,18 +18,18 @@ void CWndGuildTabPower::OnDraw( C2DRender* p2DRender )
 void CWndGuildTabPower::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	UpdateData();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 
-	//최초엔 버튼 disable 
+	//Button disabled initially 
 	CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndBtnOK->EnableWindow(m_bChanedCheckBox);
 } 
@@ -92,11 +92,11 @@ void CWndGuildTabPower::EnableButton(BOOL bEnable)
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK12);
 	pWndCheck->EnableWindow(bEnable);
 	
-	// 버튼 부분
+	// Button part
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndCheck->EnableWindow(bEnable);
 	
-	//취소버튼 일단 잠금 
+	//Lock the cancel button for now 
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON11);
 	pWndCheck->EnableWindow(FALSE);
 }
@@ -177,7 +177,7 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	if(	pGuildMember->m_nMemberLv != GUD_MASTER )
 		return FALSE;
 
-	static BOOL bChanged = FALSE;		//변화가 됐을때만 요청 
+	static BOOL bChanged = FALSE;		//Request only when something changed 
 	
 	//Kingpin
 	if( nID == WIDC_CHECK1 )
@@ -242,7 +242,7 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	}
 	
 
-	 if( WIDC_BUTTON1 == nID && bChanged )	// 보내기
+	 if( WIDC_BUTTON1 == nID && bChanged )	// Send
 	{
 		g_DPlay.SendGuildAuthority( pGuild->GetGuildId(), m_adwPower );
 		bChanged = FALSE;

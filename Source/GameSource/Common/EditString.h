@@ -18,7 +18,7 @@ class CD3DFont* pFont;
 
 
 //---------------------------------------------------------------------------------------------
-// 편집 문자열 클레스
+// Edit string class
 //---------------------------------------------------------------------------------------------
 class CEditString		: public CString
 {
@@ -110,7 +110,7 @@ public:
 
 #endif 
 
-	// 연산자
+	// Operators
 	const CEditString&	operator=( const CString& stringSrc ) { SetString( stringSrc ); return *this; } 
 	const CEditString&	operator=( LPCSTR lpsz )  { SetString( lpsz ); return *this; } 
 	const CEditString&	operator=( const CEditString& stringSrc );
@@ -152,7 +152,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 인라인 함수
+// Inline functions
 //---------------------------------------------------------------------------------------------
 inline BOOL IsWhite(TCHAR c)
 {

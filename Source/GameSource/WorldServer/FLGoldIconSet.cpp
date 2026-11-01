@@ -36,7 +36,7 @@ void FLGoldIconSet::Load()
 		const int nGoldMax		= ( strGoldRange == "MAX" ) ? std::numeric_limits< int >::max() : atoi( kScript.Token );
 		const DWORD dwItemID 	= kScript.GetNumber( TRUE );
 
-		//		if( line == 1 )					// 제목 스킵
+		//\t\tif( line == 1 )\t\t\t\t\t// Skip title
 		//			continue;
 
 		//2. insert
@@ -49,7 +49,7 @@ void FLGoldIconSet::Load()
 		m_vecIconSet.push_back( FLIconSet( nGoldMax, dwItemID ) );
 	}
 
-	//검증
+	//Validation
 	int nOldGoldMax				= 0;
 	for( IconSetVec::const_iterator it = m_vecIconSet.begin(); it != m_vecIconSet.end(); ++it )
 	{

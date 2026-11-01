@@ -1,11 +1,11 @@
 #pragma once
 
-//sun: 12, 세금
+//sun: 12, Tax
 #include "Continent.h"
 
-#define TAX_SALES		(BYTE)0	// 판매 세금
-#define	TAX_PURCHASE	(BYTE)1 // 구매 세금
-#define	TAX_ADMISSION	(BYTE)2 // 입장료(천상의 탑)
+#define TAX_SALES		(BYTE)0	// Sales tax
+#define	TAX_PURCHASE	(BYTE)1 // Purchase tax
+#define	TAX_ADMISSION	(BYTE)2 // Entrance fee (Heavenly Tower)
 
 #ifdef __DBSERVER
 #include "../DatabaseServer/dbcontroller.h"
@@ -29,14 +29,14 @@ public:
 	virtual void	OnTimer();
 
 private:
-	void PayTaxToPost();	// 당일 세금 수입을 우편으로 보낸다.
-	void LoadTaxInfo();		// DB에 저장된 세금 정보를 로딩 후 월드 서버로 전송
-	void InsertToDB();		// 변경된 정보를 DB에 추가
-	void UpdateToDB( BYTE nContinent ); // 해당 대륙의 세금 정보를 저장
+	void PayTaxToPost();	// Send the day's tax income by mail.
+	void LoadTaxInfo();		// Load the tax info saved in the DB and send to the world server
+	void InsertToDB();		// Add the changed info to the DB
+	void UpdateToDB( BYTE nContinent ); // Save the tax info of the continent
 	void UpdateAllToDB();
 
-	int m_nTimes;			// 회차
-	BOOL m_bLoadTaxInfo;		// DB로 부터 로딩했는가?
+	int m_nTimes;			// Round
+	BOOL m_bLoadTaxInfo;		// Was it loaded from the DB?
 };
 #endif // __DBSERVER
 
@@ -74,8 +74,8 @@ struct __TAXINFO
 	{
 		dwCurrPlayerID	= NULL_ID;
 		bSetTaxRate		= TRUE;
-		mapTaxDetail.insert(std::make_pair( TAX_SALES, new __TAXDETAIL ) );			// 구매 세금은 기본
-		mapTaxDetail.insert(std::make_pair( TAX_PURCHASE, new __TAXDETAIL ) );		// 판매 세금은 기본
+		mapTaxDetail.insert(std::make_pair( TAX_SALES, new __TAXDETAIL ) );			// Purchase tax is the default
+		mapTaxDetail.insert(std::make_pair( TAX_PURCHASE, new __TAXDETAIL ) );		// Sales tax is the default
 		dwNextPlayerID	= NULL_ID;
 	}
 };
@@ -91,16 +91,16 @@ public:
 	static CTax* GetInstance( void );
 	void Serialize( CAr & ar );
 	
-	int m_nMinTaxRate;					// 최소 세율
-	int m_nMaxTaxRate;					// 최대 세율
+	int m_nMinTaxRate;					// Minimum tax rate
+	int m_nMaxTaxRate;					// Maximum tax rate
 
-	TAXINFOMAP m_mapTaxInfo;	// 각 대륙별 점령길드 세율 정보 및 세금 수입
+	TAXINFOMAP m_mapTaxInfo;	// Occupying guild tax rate info and tax income for each continent
 
 	__TAXINFO* GetTaxInfo( BYTE nContinent );
 	void SetNextSecretRoomGuild( BYTE nCont, DWORD dwGuildId );
 	void SetNextLord( DWORD dwIdPlayer );
 	void SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate );
-	void SetApplyTaxRateNow();	// GM명령으로 강제로 다음 세율을 적용한다.
+	void SetApplyTaxRateNow();	// Force the next tax rate to apply with a GM command.
 	
 	void	UpdateTaxRate( const int nTaxRate );
 
@@ -113,27 +113,27 @@ public:
 
 #ifdef __DBSERVER
 	void LoadScript();
-	BOOL CheckPayTime();		// 세금 수입 지급 시간 검사		
-	void CheckChangeTime( BOOL bPay, BOOL bGameMaster = FALSE );		// 다음 세율 변경 시간 검사
-	void SetChangeNextTax();	// 다음 세율 변경
-	float GetEarningRate( BYTE nCont, BYTE nTaxKind ); // 수익률
+	BOOL CheckPayTime();		// Check tax income payout time		
+	void CheckChangeTime( BOOL bPay, BOOL bGameMaster = FALSE );		// Check next tax rate change time
+	void SetChangeNextTax();	// Change to next tax rate
+	float GetEarningRate( BYTE nCont, BYTE nTaxKind ); // Profit rate
 	void LoadTaxInfo( DWORD dpId );
 
 	void	SetUpdateTaxRate( const int nTaxRate );
 
-	int m_nTaxSecretRoomRate;		// 비밀의 방 점령길드 수익률
-	int m_nTaxLordRate;				// 군주 세금 수익률
-	int m_nAdmissionSecretRoomRate;	// 동부 점령길드 입장료 수익률
-	int m_nAdmissionLordRate;		// 군주 입장료 수익률
-	int m_nDBSaveCount;				// DB에 저장 빈도(건수)
+	int m_nTaxSecretRoomRate;		// Secret Room occupying guild profit rate
+	int m_nTaxLordRate;				// Lord tax profit rate
+	int m_nAdmissionSecretRoomRate;	// Eastern occupying guild entrance fee profit rate
+	int m_nAdmissionLordRate;		// Lord entrance fee profit rate
+	int m_nDBSaveCount;				// Frequency of saving to DB (number of entries)
 	
 	CLuaBase m_Lua;
 	CTaxDBController m_taxDBController;
-	std::string	m_strChangedDate;		// 마지막으로 세율이 변경된 시간
+	std::string	m_strChangedDate;		// Time the tax rate was last changed
 #endif // __DBSERVER
 
 #ifndef __DBSERVER
-	// 아래 모든 pMover는 전부 판매자이다.( 판매자가 NPC인 경우 pMover는 NPC이다. )
+	// All pMover below are the seller. ( If the seller is an NPC, pMover is the NPC. )
 	BYTE	GetContinent( CMover* pMover );
 	float	GetSalesTaxRate( BYTE nContinent );
 	float	GetSalesTaxRate( CMover* pMover );
@@ -142,7 +142,7 @@ public:
 	bool	IsApplyPurchaseTaxRate( CMover* pMover, FLItemElem* pItemElem );
 	bool	IsApplySalesTaxRate( CMover* pMover, FLItemElem* pItemElem );
 private:
-	bool	IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem );	// 세율적용이 가능한 아이템인가?
+	bool	IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem );	// Is it an item the tax rate can be applied to?
 public:
 #endif // __DBSERVER
 

@@ -1,6 +1,6 @@
 #include "stdafx.h"
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 
 #include "RainbowRace.h"
 #ifdef __CLIENT
@@ -160,15 +160,15 @@ void CRainbowRace::SetMiniGame( int nGameNum )
 
 void CRainbowRace::OnMiniGamePacket( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket )
 {
-	if( m_wNowGame != pMiniGamePacket->wNowGame )	// 클라로 부터 받은 패킷에 지정된 미니게임이 서버와 다르면..
+	if( m_wNowGame != pMiniGamePacket->wNowGame )	// If the mini-game specified in the packet received from the client differs from the server..
 	{
 		pUser->AddDefinedText( TID_GAME_RAINBOWRACE_ISNOTNOWMINIGAME );
 		return;
 	}
 
-	if( m_pMiniGame && m_pMiniGame->Excute( pUser, pMiniGamePacket ) )	// 이번 미니게임이 완료되었으면...
+	if( m_pMiniGame && m_pMiniGame->Excute( pUser, pMiniGamePacket ) )	// If this mini-game is completed...
 	{
-		SetNowGameComplete( pUser );	// 이번 게임을 완료상태로 만들고 다음 게임을 셋팅한다.
+		SetNowGameComplete( pUser );	// Mark this game as completed and set up the next game.
 	}
 }
 
@@ -180,10 +180,10 @@ void CRainbowRace::SetNowGameComplete( FLWSUser* pUser )
 	if( IsAllCompleted() )
 		DestroyGame();
 	else
-		SetNextMiniGame();			// 다음 게임 세팅
+		SetNextMiniGame();			// Set up next game
 
-	pUser->AddRainbowRaceState( this );	// 클라에 알려준다.
-	CRainbowRaceMng::GetInstance()->SetMiniGamePrizeList( pUser->m_idPlayer, GetCompletedGameNum(), GetTickCount() );	// 미니게임 상품지급
+	pUser->AddRainbowRaceState( this );	// Notify the client.
+	CRainbowRaceMng::GetInstance()->SetMiniGamePrizeList( pUser->m_idPlayer, GetCompletedGameNum(), GetTickCount() );	// Mini-game prize payout
 }
 
 int	CRainbowRace::GetCompletedGameNum()
@@ -287,7 +287,7 @@ void CRainbowRaceMng::Process()
 
 	DWORD dwTick = GetTickCount();
 
-	switch( GetState() )		// 현재 State에서 다음 State로 넘어갈때 처리, m_nState는 현재 State
+	switch( GetState() )		// Handling when moving from the current State to the next State; m_nState is the current State
 	{
 		case RR_CLOSED:
 		{
@@ -311,7 +311,7 @@ void CRainbowRaceMng::Process()
 		{
 			if( !IsApplicationTime() )
 			{
-				//g_DPCoreClient.SendCaption( "레인보우 신청 시간이 끝났어!!" );	
+				//g_DPCoreClient.SendCaption( "The Rainbow application time has ended!!" );	
 				
 				SetNextTime( 0 );
 				SetState( RR_CLOSED );
@@ -360,14 +360,14 @@ void CRainbowRaceMng::Process()
 		{
 			if( GetNextTime() < dwTick )
 			{
-//				SetNPC();	// 진행 NPC를 생성
+//				SetNPC();	// Create the progress NPC
 				if( SetNPC() == false )
 				{
 					RemoveNPC();
 					SetNextTime( 0 );
 					SetState( RR_CLOSED );
-					// TODO : 텍스트 대체. 시스템상 문제로 인하여 레인보우 레이스가 종료되는 상황.
-					g_DPCoreClient.SendCaption( GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH01 /*레인보우 레이스가 종료되었습니다.*/ ) );
+					// TODO : Replace text. Situation where the Rainbow Race ends due to a system problem.
+					g_DPCoreClient.SendCaption( GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH01 /*The Rainbow Race has ended.*/ ) );
 					break;
 				}
 
@@ -389,17 +389,17 @@ void CRainbowRaceMng::Process()
 			if( GetNextTime() < dwTick )
 			{
 				RemoveNPC();
-				SetMiniGamePrize( 0 );	// 미니게임 상품지급 예약 된거 먼저 지급
+				SetMiniGamePrize( 0 );	// Pay out reserved mini-game prizes first
 				g_DPCoreClient.SendCaption( GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH01 ) );
-				if( m_vecdwRankingId.size() > 0 ) // 우승자 출력
+				if( m_vecdwRankingId.size() > 0 ) // Output winner
 				{
 					char szFinish[256] = {0,};
 					FLSPrintf( szFinish, _countof( szFinish ), GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH02 ), 
-							CPlayerDataCenter::GetInstance()->GetPlayerString( m_vecdwRankingId[0] ) ); // 우승자 이름
+							CPlayerDataCenter::GetInstance()->GetPlayerString( m_vecdwRankingId[0] ) ); // Winner name
 					g_DPCoreClient.SendCaption( szFinish );
 				}
 				SetPrize();
-				g_dpDBClient.SendRainbowRaceRanking( NULL_ID, 0 ); // 레인보우 레이스 종료 - 완주자 랭킹 및 패배자들을 DB에 저장한다.
+				g_dpDBClient.SendRainbowRaceRanking( NULL_ID, 0 ); // Rainbow Race ended - save finisher rankings and losers to the DB.
 				SetPrevRanking( m_vecdwRankingId );
 				Clear();
 			}
@@ -501,7 +501,7 @@ void CRainbowRaceMng::SetApplicationUser( FLWSUser* pUser )
 
 	if( GetState() != RR_APPLICATION )
 	{
-		// GM은 CLOSE 상태에서도 신청 가능함(테스트 용)
+		// GMs can apply even in CLOSE state (for testing)
 		if( pUser->IsAuthHigher( AUTH_GAMEMASTER ) && GetState() == RR_CLOSED )
 			pUser->AddText( "GM Application..." );
 		else
@@ -528,12 +528,12 @@ void CRainbowRaceMng::SetApplicationUser( FLWSUser* pUser )
 		return;
 	}
 
-	if( IsApplicant( pUser->m_idPlayer ) )	// 이미 신청한 놈이면...
+	if( IsApplicant( pUser->m_idPlayer ) )	// If already applied...
 	{
 		pUser->AddDefinedText( TID_GAME_RAINBOWRACE_ISAPPLICATIONED );
 		return;
 	}
-	else	// 처음 신청하는 놈이면...
+	else	// If applying for the first time...
 	{
 		SetApplication( pUser->m_idPlayer );
 		pUser->AddGold( -nPayPenya );
@@ -560,7 +560,7 @@ void CRainbowRaceMng::SetApplication( DWORD dwPlayerId )
 
 BOOL CRainbowRaceMng::SetDropOut( DWORD dwPlayerId )
 {
-	// 현재 참가자이고 완주하지 않은 놈은 탈락!!
+	// Current participants who have not finished are eliminated!!
 	if( GetState() != RR_PROGRESS )
 		return FALSE;
 	
@@ -715,7 +715,7 @@ void CRainbowRaceMng::SetRanking( FLWSUser* pUser )
 		{
 			if( pRainbowRace->IsAllCompleted() )
 			{
-				pRainbowRace->SetFinish();	// 완주 설정...
+				pRainbowRace->SetFinish();	// Set finish...
 				pUser->AddRainbowRaceState( pRainbowRace );
 				m_vecdwRankingId.push_back( pUser->m_idPlayer );
 				g_dpDBClient.SendRainbowRaceRanking( pUser->m_idPlayer, m_vecdwRankingId.size() );
@@ -760,22 +760,22 @@ void CRainbowRaceMng::SetPrize()
 // 			itemElem.m_bCharged = itemElem.GetProp()->bCharged;
 // 		}
 // 		nPenya = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nPenya" ) * GetApplicantNum() );
-// 		if( nPenya < 0 ) // overflow이면 0페냐
+// 		if( nPenya < 0 ) // if overflow, 0 Penya
 // 			nPenya = 0;
 // 		
-// 		if( (int)( m_vecdwRankingId.size() ) <= nCount )	// 순위안에 든 사람이 상품 받을 수보다 적으면 중지.
+// 		if( (int)( m_vecdwRankingId.size() ) <= nCount )	// Stop if fewer ranked players than prizes.
 // 			break;
 // 
 // 		char szTitle[100] = {0,}, szText[255] = {0,}, szTemp[100] = {0,};
 // 		FLSPrintf( szTitle, _countof( szTitle ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TITLE ) );
 // 		FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_RANKING ), nCount+1 );
-// 		if( nPenya > 0 )	// 페냐가 지급되면 우편 내용에 페냐 금액 표시
+// 		if( nPenya > 0 )	// If Penya is given, show the Penya amount in the mail body
 // 		{
 // 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_PENYA ), nPenya );
 // 			FLStrcat( szText, _countof( szText ), szTemp );
 // 		}
 // 
-// 		if( dwItemId != NULL_ID )	// 아이템이 지급되면 우편 내용에 아이템명과 개수 표시
+// 		if( dwItemId != NULL_ID )	// If an item is given, show the item name and count in the mail body
 // 		{
 // 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_ITEM ), itemElem.GetName(), itemElem.m_nItemNum );
 // 			FLStrcat( szText, _countof( szText ), szTemp );
@@ -805,7 +805,7 @@ void CRainbowRaceMng::SetPrize()
 
 	for( nsRainbowRaceData::PrizeDataVec::const_iterator pos = itr->second.begin(); pos != itr->second.end(); ++pos )
 	{
-		if( RankingSize < (*pos).Ranking )	// 순위안에 든 사람이 상품 받을 수보다 적으면 중지.
+		if( RankingSize < (*pos).Ranking )	// Stop if fewer ranked players than prizes.
 		{
 			break;
 		}
@@ -832,13 +832,13 @@ void CRainbowRaceMng::SetPrize()
 		FLSPrintf( szTitle, _countof( szTitle ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TITLE ) );
 		FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_RANKING ), (*pos).Ranking );
 		
-		if( PayPenya > 0 )	// 페냐가 지급되면 우편 내용에 페냐 금액 표시
+		if( PayPenya > 0 )	// If Penya is given, show the Penya amount in the mail body
 		{
 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_PENYA ), PayPenya );
 			FLStrcat( szText, _countof( szText ), szTemp );
 		}
 
-		if( pItemSpec != NULL )	// 아이템이 지급되면 우편 내용에 아이템명과 개수 표시
+		if( pItemSpec != NULL )	// If an item is given, show the item name and count in the mail body
 		{
 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_ITEM ), pItemSpec->szName, itemElem.m_nItemNum );
 			FLStrcat( szText, _countof( szText ), szTemp );
@@ -928,7 +928,7 @@ void CRainbowRaceMng::SetPrevRanking( std::vector<DWORD> & vecPrevRanking )
 std::vector<DWORD>	CRainbowRaceMng::GetPrevRanking()
 {
 	std::vector<DWORD> vecPrevRanking;
-	for( DWORD i=0; (i<5 && i<m_vecPrevRanking.size()); i++ )		// 상위 5위까지만...
+	for( DWORD i=0; (i<5 && i<m_vecPrevRanking.size()); i++ )		// Top 5 only...
 		vecPrevRanking.push_back( m_vecPrevRanking[i] );
 
 	return vecPrevRanking;
@@ -962,42 +962,42 @@ bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
 		return false;
 	}
 
-	ReadState LastRead	= ReadState::None;		// 마지막으로 인서트한 데이터가 공용 설정인지 해당 국가 설정인지 체크 하는 변수.
+	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
 
 	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
 
-	int	Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
 
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
 		std::string strDay							= Scanner.Token;
-		const int	Day								= DayStringToDefine( strDay );													// 요일
+		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_APPLICATION_DATA	ApplicationData;
 
 		Scanner.GetToken( TRUE );
 		const std::string strApplicationStartDate	= Scanner.Token;
-		ApplicationData.PeriodData.StartTime		= FLStringToFLTm( strApplicationStartDate.c_str(), FLTm::E_FORMAT::HHMMSS );	// 신청 시작 시간
+		ApplicationData.PeriodData.StartTime		= FLStringToFLTm( strApplicationStartDate.c_str(), FLTm::E_FORMAT::HHMMSS );	// Application start time
 
 		Scanner.GetToken( TRUE );
 		const std::string strApplicationEndDate		= Scanner.Token;
-		ApplicationData.PeriodData.EndTime			= FLStringToFLTm( strApplicationEndDate.c_str(), FLTm::E_FORMAT::HHMMSS );		// 신청 종료 시간
+		ApplicationData.PeriodData.EndTime			= FLStringToFLTm( strApplicationEndDate.c_str(), FLTm::E_FORMAT::HHMMSS );		// Application end time
 
 		Scanner.GetToken( TRUE );
 		const std::string strOpenTime				= Scanner.Token;
-		ApplicationData.PeriodData.OpenTime			= FLStringToFLTm( strOpenTime.c_str(), FLTm::E_FORMAT::HHMMSS );				// 오픈 시간
+		ApplicationData.PeriodData.OpenTime			= FLStringToFLTm( strOpenTime.c_str(), FLTm::E_FORMAT::HHMMSS );				// Open time
 
-		const DWORD	WaitingTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 준비 대기 시간(분단위)
+		const DWORD	WaitingTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Preparation wait time (minutes)
 		ApplicationData.ProgressData.WaitingTick	= MIN( WaitingTime );
 
-		const DWORD ReadyTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 준비 시간(분단위)
+		const DWORD ReadyTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Preparation time (minutes)
 		ApplicationData.ProgressData.ReadyTick		= MIN( ReadyTime );
 
-		const DWORD	ProgressTime					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 진행 시간(분단위)
+		const DWORD	ProgressTime					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Progress time (minutes)
 		ApplicationData.ProgressData.ProgressTick	= MIN( ProgressTime );
 
-		ApplicationData.ApplicationPenya			= Scanner.GetNumber( TRUE );													// 신청 시 필요 페냐
+		ApplicationData.ApplicationPenya			= Scanner.GetNumber( TRUE );													// Penya required to apply
 
 		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
 		{
@@ -1018,7 +1018,7 @@ bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
 			}
 		}
 
-		Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+		Lang										= Scanner.GetNumber( TRUE );													// Country setting
 	}
 
 	return true;
@@ -1053,7 +1053,7 @@ bool	CRainbowRaceMng::LoadScript_NPC( const TCHAR* _pFileName )
 
 		NPCData.WorldID								= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// World ID
 
-		NPCData.Pos.x								= Scanner.GetFloat( TRUE );														// 좌표
+		NPCData.Pos.x								= Scanner.GetFloat( TRUE );														// Coordinates
 		NPCData.Pos.y								= Scanner.GetFloat( TRUE );
 		NPCData.Pos.z								= Scanner.GetFloat( TRUE );
 
@@ -1083,29 +1083,29 @@ bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
 		return false;
 	}
 
-	ReadState LastRead	= ReadState::None;		// 마지막으로 인서트한 데이터가 공용 설정인지 해당 국가 설정인지 체크 하는 변수.
+	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
 
 	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
 
-	int	Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
 
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
 		std::string strDay							= Scanner.Token;
-		const int	Day								= DayStringToDefine( strDay );													// 요일
+		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_PRIZE_DATA	PrizeData;
 
-		PrizeData.Ranking							= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 순위
+		PrizeData.Ranking							= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Rank
 		
-		PrizeData.ItemData.ItemID					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 아이템 아이디
+		PrizeData.ItemData.ItemID					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Item ID
 
-		PrizeData.ItemData.Quantity					= Scanner.GetNumber( TRUE );													// 지급 개수
+		PrizeData.ItemData.Quantity					= Scanner.GetNumber( TRUE );													// Payout count
 
-		PrizeData.ItemData.Bind						= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// 귀속 여부
+		PrizeData.ItemData.Bind						= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// Binding status
 
-		PrizeData.ReturnRate						= Scanner.GetFloat( TRUE );														// 신청 페냐 반환 비율
+		PrizeData.ReturnRate						= Scanner.GetFloat( TRUE );														// Application Penya refund ratio
 
 		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
 		{
@@ -1126,7 +1126,7 @@ bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
 			}
 		}
 
-		Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+		Lang										= Scanner.GetNumber( TRUE );													// Country setting
 	}
 
 	return true;
@@ -1145,27 +1145,27 @@ bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const TCHAR* _pFileName )
 		return false;
 	}
 
-	ReadState LastRead	= ReadState::None;		// 마지막으로 인서트한 데이터가 공용 설정인지 해당 국가 설정인지 체크 하는 변수.
+	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
 
 	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
 
-	int	Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
 
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
 		std::string strDay							= Scanner.Token;
-		const int	Day								= DayStringToDefine( strDay );													// 요일
+		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_MINIGAME_PRIZE_DATA	MiniGameData;
 
-		MiniGameData.CompleteCount					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 완료 회수
+		MiniGameData.CompleteCount					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Completion count
 
-		MiniGameData.ItemData.ItemID				= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// 아이템 아이디
+		MiniGameData.ItemData.ItemID				= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Item ID
 
-		MiniGameData.ItemData.Quantity				= Scanner.GetNumber( TRUE );													// 지급 개수
+		MiniGameData.ItemData.Quantity				= Scanner.GetNumber( TRUE );													// Payout count
 
-		MiniGameData.ItemData.Bind					= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// 귀속 여부
+		MiniGameData.ItemData.Bind					= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// Binding status
 
 		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
 		{
@@ -1186,7 +1186,7 @@ bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const TCHAR* _pFileName )
 			}
 		}
 
-		Lang										= Scanner.GetNumber( TRUE );													// 국가 설정
+		Lang										= Scanner.GetNumber( TRUE );													// Country setting
 	}
 
 	return true;
@@ -1202,7 +1202,7 @@ bool	CRainbowRaceMng::InsertApplicationData( const int _Day, const nsRainbowRace
 		return false;
 	}
 
-	// 시작 시간 및 종료 시간 체크.
+	// Check start time and end time.
 	if( _ApplicationData.PeriodData.StartTime >= _ApplicationData.PeriodData.EndTime
 		|| _ApplicationData.PeriodData.EndTime >= _ApplicationData.PeriodData.OpenTime )
 	{
@@ -1210,7 +1210,7 @@ bool	CRainbowRaceMng::InsertApplicationData( const int _Day, const nsRainbowRace
 		return false;
 	}
 
-	// 진행 시간 간격 체크.
+	// Check progress time interval.
 	if( _ApplicationData.ProgressData.WaitingTick <= 0 || _ApplicationData.ProgressData.ReadyTick <= 0 || _ApplicationData.ProgressData.ProgressTick <= 0 )
 	{
 		FLASSERT( 0 );
@@ -1233,7 +1233,7 @@ bool	CRainbowRaceMng::InsertPrizeData( const int _Day, const nsRainbowRaceData::
 {
 	/************************************************************************/
 	/*
-	순위에 따라 지급되는 아이템은 없을수도 있다. 하지만 랭킹에 의해 반환되는 페냐는 있기 때문에 아이템 설정이 없어도 에러는 아님.
+	There may be no item given by rank. However, Penya is returned by ranking, so having no item setting is not an error.
 	*/
 	/************************************************************************/
 	const PT_ITEM_SPEC pItemSpec	= g_xSpecManager->GetSpecItem( _PrizeData.ItemData.ItemID );
@@ -1320,14 +1320,14 @@ void	CRainbowRaceMng::InitializeMiniGamePrizeData()
 
 bool	CRainbowRaceMng::CheckLoadScript() const
 {
-	// 시간 설정이 안되어 있는 경우 체크.
+	// Check if time is not set.
 	if( m_ApplicationData.empty() == true )
 	{
 		FLASSERT( 0 );
 		return false;
 	}
 
-	// NPC 설정이 안되어 있거나 미니 게임 수 보다 NPC 수가 모자랄 경우 체크.
+	// Check if NPCs are not set or there are fewer NPCs than mini-games.
 	if( m_NPCData.empty() == true || m_NPCData.size() < RMG_MAX )
 	{
 		FLASSERT( 0 );
@@ -1336,7 +1336,7 @@ bool	CRainbowRaceMng::CheckLoadScript() const
 	
 	for( nsRainbowRaceData::PrizeDataMap::const_iterator pos = m_PrizeData.begin(); pos != m_PrizeData.end(); ++pos )
 	{
-		// 랭킹 체크.
+		// Ranking check.
 		DWORD RankingNth	= 0;
 		for( nsRainbowRaceData::PrizeDataVec::const_iterator pos2 = pos->second.begin(); pos2 != pos->second.end(); ++pos2 )
 		{
@@ -1350,7 +1350,7 @@ bool	CRainbowRaceMng::CheckLoadScript() const
 
 	for( nsRainbowRaceData::MiniGamePrizeDataMap::const_iterator pos = m_MiniGamePrizeData.begin(); pos != m_MiniGamePrizeData.end(); ++pos )
 	{
-		// 미니게임 완료 회수 체크.
+		// Check mini-game completion count.
 		for( nsRainbowRaceData::MiniGamePrizeDataVec::const_iterator pos2 = pos->second.begin(); pos2 != pos->second.end(); ++pos2 )
 		{
 			if( (*pos2).CompleteCount <= 0 || (*pos2).CompleteCount > RMG_MAX )

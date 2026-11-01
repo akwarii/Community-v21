@@ -2,7 +2,7 @@
 #include "WndGuildTabInfo.h"
 #include "WndManager.h"
 #include "MsgHdr.h"
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, character info integration
 #include "guild.h"
 extern	CGuildMng	g_GuildMng;
 #include "eveschool.h"
@@ -23,17 +23,17 @@ void CWndGuildDisMiss::OnDraw( C2DRender* p2DRender )
 void CWndGuildDisMiss::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildDisMiss::Initialize( CWndBase* pWndParent ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_DISMISS );
@@ -62,7 +62,7 @@ BOOL CWndGuildDisMiss::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		case WIDC_YES:
 			{
 				if( g_GuildCombatMng.m_bRequest )
-					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_DISSOLVE_GUILD ) );	// "수정해야함 : 길드대전에 신청한길드는 길드해체를 할수 없습니다" );
+					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_DISSOLVE_GUILD ) );	// "Needs fixing: a guild that applied for guild battle cannot be disbanded" );
 				else
 					g_DPlay.SendDestroyGuild( g_pPlayer->m_idPlayer );
 				Destroy();
@@ -95,7 +95,7 @@ void CWndGuildNotice::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 여기에 코딩하세요
+	// Code here
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
@@ -107,22 +107,22 @@ void CWndGuildNotice::OnInitialUpdate()
 		if(pWndCtrl)
 			pNotice->SetWndRect(pWndCtrl->rect);
 
-		pNotice->SetString( pGuild->m_szNotice );		// 공지 출력.
+		pNotice->SetString( pGuild->m_szNotice );		// Output notice.
 	}
 		
 /*	pNotice->EnableModeChange( FALSE );
 	//pNotice->AddWndStyle( WBS_NODRAWFRAME );
 	pNotice->SetTabStop( TRUE );
-	pNotice->SetString( "공지돠" );
+	pNotice->SetString( "Notice" );
 	pNotice->SetFocus(); */
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildNotice::Initialize( CWndBase* pWndParent ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_NOTICE );
@@ -150,14 +150,14 @@ BOOL CWndGuildNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 	switch( nID )
 	{
-	case WIDC_BUTTON2:		// 공지 개시
+	case WIDC_BUTTON2:		// Start notice
 		{
 			LPCTSTR szNotice = pNotice->GetString();
 
 			if( strlen(szNotice) < MAX_BYTE_NOTICE )
 			{
 				g_DPlay.SendGuildNotice( szNotice );
-				Destroy();		// 창 닫음.
+				Destroy();		// Close window.
 			}
 			else
 			{
@@ -165,11 +165,11 @@ BOOL CWndGuildNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 		}
-	case WIDC_BUTTON1:		// 새공지.
-		pNotice->SetString( "" );		// 에디트 박스 내용을 클리어
+	case WIDC_BUTTON1:		// New notice.
+		pNotice->SetString( "" );		// Clear edit box contents
 		break;
 	case WIDC_BUTTON3:
-		pNotice->SetFocus();			// 내용은 건드리지 않고 포커스만 에디트 박스로 이동.
+		pNotice->SetFocus();			// Leave the contents alone and only move focus to the edit box.
 		break;
 	}
 		
@@ -216,7 +216,7 @@ void CWndGuildSetLogo::OnDraw( C2DRender* p2DRender )
 		
 		if( pWndWorld )
 		{
-			for( int i=0; i<CUSTOM_LOGO_MAX - 7; i++ )  // GM Guild Log 출력 막음
+			for( int i=0; i<CUSTOM_LOGO_MAX - 7; i++ )  // GM Guild Log output blocked
 			{
 				CPoint pt = CPoint( m_rect[i].left, m_rect[i].top );
 				p2DRender->RenderTexture( pt, &pWndWorld->m_pTextureLogo[i] );
@@ -240,7 +240,7 @@ void CWndGuildSetLogo::OnInitialUpdate()
 		if( pWndWorld == NULL )
 			return;
 
-		// 출력위치 지정
+		// Specify output position
 		CPoint pt;
 		int index = 0;
 		
@@ -276,7 +276,7 @@ void CWndGuildSetLogo::OnInitialUpdate()
 		rectWindow.bottom = 208;
 		SetWndRect(rectWindow);
 	}
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -284,7 +284,7 @@ void CWndGuildSetLogo::OnInitialUpdate()
 	MoveParentCenter();
 	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildSetLogo::Initialize( CWndBase* pWndParent ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_SETLOGO );
@@ -304,7 +304,7 @@ void CWndGuildSetLogo::OnSize( UINT nType, int cx, int cy ) \
 void CWndGuildSetLogo::OnLButtonUp( UINT nFlags, CPoint point ) 
 { 
 	{
-		for( int i=0; i<CUSTOM_LOGO_MAX - 7; i++ ) // GM Guild Log 선택 막음
+		for( int i=0; i<CUSTOM_LOGO_MAX - 7; i++ ) // GM Guild Log selection blocked
 		{
 			if( PtInRect( &m_rect[i], point) )
 			{
@@ -418,28 +418,28 @@ void CWndGuildTabInfo::UpdateData()
 		CWndBase *pWndText;
 		
 		pWndText = GetDlgItem( WIDC_GUILDNAME );
-		pWndText->SetTitle( pGuild->m_szGuild );		// 길드명
+		pWndText->SetTitle( pGuild->m_szGuild );		// Guild name
 		pWndText = GetDlgItem( WIDC_GUILDLEVEL );
 		strText.Format( "%d", pGuild->m_nLevel );
-		pWndText->SetTitle( strText );					// 길드 레벨.
+		pWndText->SetTitle( strText );					// Guild level.
 		pWndText = GetDlgItem( WIDC_GUILDMASTER );
 
-		LPCTSTR szMaster	= CPlayerDataCenter::GetInstance()->GetPlayerString( pGuild->m_idMaster );	//sun: 11, 캐릭터 정보 통합
+		LPCTSTR szMaster	= CPlayerDataCenter::GetInstance()->GetPlayerString( pGuild->m_idMaster );	//sun: 11, character info integration
 		
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		pWndText->SetTitle( szMaster );
 
 		pWndText = GetDlgItem( WIDC_GUILDNUMBER );
 		
 		strText.Format( "%d / %d", pGuild->GetSize(), CGuildTable::GetInstance().GetMaxMemeber(pGuild->m_nLevel) );	
 //		strText.Format( "%d / %d", pGuild->GetSize(), prj.GetExpCompany(pGuild->m_nLevel-1)->nMaxMember );	
-		pWndText->SetTitle( strText );  // 길드 인원
+		pWndText->SetTitle( strText );  // Guild members
 		pWndText = GetDlgItem( WIDC_GUILDEXPMERIT );
 		strText.Format( "%u", pGuild->m_dwContributionPxp );
-		pWndText->SetTitle( strText );	// 공헌도 pxp
+		pWndText->SetTitle( strText );	// Contribution pxp
 		pWndText = GetDlgItem( WIDC_GUILDPENYAMERIT );
 		strText.Format( "%u", pGuild->m_nGoldGuild );
-		pWndText->SetTitle( strText );	// 공헌페냐
+		pWndText->SetTitle( strText );	// Contribution Penya
 		
 		CWndText* pNotice = (CWndText*) GetDlgItem( WIDC_TEXT1 );
 		if( pNotice )
@@ -451,17 +451,17 @@ void CWndGuildTabInfo::UpdateData()
 		CWndBase *pWndText;
 		
 		pWndText = GetDlgItem( WIDC_GUILDNAME );
-		pWndText->SetTitle( "" );		// 길드명
+		pWndText->SetTitle( "" );		// Guild name
 		pWndText = GetDlgItem( WIDC_GUILDLEVEL );
-		pWndText->SetTitle( "" );					// 길드 레벨.
+		pWndText->SetTitle( "" );					// Guild level.
 		pWndText = GetDlgItem( WIDC_GUILDMASTER );
-		pWndText->SetTitle( "" );		// 길드 장.
+		pWndText->SetTitle( "" );		// Guild leader.
 		pWndText = GetDlgItem( WIDC_GUILDNUMBER );
-		pWndText->SetTitle( "" );  // 길드 인원
+		pWndText->SetTitle( "" );  // Guild members
 		pWndText = GetDlgItem( WIDC_GUILDEXPMERIT );
-		pWndText->SetTitle( "" );	// 공헌도 pxp
+		pWndText->SetTitle( "" );	// Contribution pxp
 		pWndText = GetDlgItem( WIDC_GUILDPENYAMERIT );
-		pWndText->SetTitle( "" );	// 공헌페냐
+		pWndText->SetTitle( "" );	// Contribution Penya
 		
 		CWndText* pNotice = (CWndText*) GetDlgItem( WIDC_TEXT1 );
 		if( pNotice )
@@ -471,17 +471,17 @@ void CWndGuildTabInfo::UpdateData()
 void CWndGuildTabInfo::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	UpdateData();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildTabInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABINFO, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndGuildTabInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -515,7 +515,7 @@ BOOL CWndGuildTabInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 	switch( nID )
 	{
-	case WIDC_BUTTON4:		// 길드 이름 변경
+	case WIDC_BUTTON4:		// Change guild name
 		{
 			if( strlen(pGuild->m_szGuild) == 0 )
 			{
@@ -532,18 +532,18 @@ BOOL CWndGuildTabInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			
 		}
 		break;
-	case WIDC_BUTTON1:		// 공지
+	case WIDC_BUTTON1:		// Notice
 		{
 			SAFE_DELETE(m_pwndGuildNotice);
 			m_pwndGuildNotice = new CWndGuildNotice;
 			m_pwndGuildNotice->Initialize( this );
 		}
 		break;
-	case WIDC_BUTTON2:		// 로고 지정
+	case WIDC_BUTTON2:		// Set logo
 		{
 			if( g_pPlayer->m_idWar )
 			{
-				// 전쟁중엔 로고 못바꿈다.
+				// Cannot change the logo during war.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDWARERRORLOGO), MB_OK, this );
 				return FALSE;
 			}
@@ -563,7 +563,7 @@ BOOL CWndGuildTabInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			m_pwndGuildSetLogo->Initialize( this );
 		}
 		break;
-	case WIDC_BUTTON3:		// 길드 뽀개기.
+	case WIDC_BUTTON3:		// Break up guild.
 		{
 			if( g_WndMng.m_pWndGuildBank )
 			{
@@ -571,12 +571,12 @@ BOOL CWndGuildTabInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			}
 			if( g_pPlayer->m_idWar )
 			{
-				// 전쟁중엔 길드 못뽀갭니다.
+				// Cannot break up the guild during war.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDWARERRORDISBAND), MB_OK, this );
 				return FALSE;
 			} else
 
-			if( pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL && pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) )->nState == QS_BEGIN )	// 클락워크 퀘스트면 길드 해체 안됨
+			if( pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) ) != NULL && pGuild->GetQuest( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) )->nState == QS_BEGIN )	// Cannot disband the guild during a Clockworks quest
 			{
 				QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( QUEST_INDEX( 1, QUEST_WARMON_LV1 ) );
 				if( pQuestProp )

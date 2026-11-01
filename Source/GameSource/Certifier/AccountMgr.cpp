@@ -40,7 +40,7 @@ ACCOUNT_CHECK CAccountMgr::Check( const AUTH_INFO & kAuthInfo )
 {
 	time_t	tmCur = time( NULL );
 
-	// 캐쉬에서 찾는다.
+	// Look in the cache.
 	std::list< ACCOUNT_CACHE* >::iterator it;
 	for( it = m_cache.begin(); it != m_cache.end(); ++it )
 	{
@@ -63,22 +63,22 @@ ACCOUNT_CHECK CAccountMgr::Check( const AUTH_INFO & kAuthInfo )
 			}
 
 			m_cache.erase( it );
-			m_cache.push_front( pInfo );		// 사용된 것은 앞으로 
+			m_cache.push_front( pInfo );		// Move the used one to the front 
 			return result;
 		}
 	}
 	
-	// MAX보다 크면 - LRU를 재사용 
-	//     or       - new로 넣는다. 
+	// If larger than MAX - reuse the LRU 
+	//     or       - insert with new. 
 	ACCOUNT_CACHE* pInfo = NULL;
 	if( m_cache.size() < 3 )
 		pInfo = new ACCOUNT_CACHE;
 	else
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// 15분이 지나지 않은 캐시를 재사용할 가능성이 있다.
-		// 요구사항을 정확하게 만족하지 않는다. 의도적인지 잘모르겠다.
-		pInfo = m_cache.back();					// 가장 덜 사용된 것은 맨 뒤에 남아 있다.
+		// There is a possibility of reusing a cache entry that is not yet 15 minutes old.
+		// It does not exactly satisfy the requirements. Not sure if intentional.
+		pInfo = m_cache.back();					// The least used one remains at the very back.
 		m_cache.pop_back();
 	}
 
@@ -98,8 +98,8 @@ void	CAccountMgr::IncErrorCount()
 	{
 		return;
 	}
-	// 에러를 낸 클라이언트가 m_cache의 맨 처음에 있다는 가정이 깔려있다.
-	// 스레드당 한개의 AccountMgr이 존재하기 때문에 이상없다.
+	// Assumes the client that caused the error is at the very front of m_cache.
+	// Fine, because there is one AccountMgr per thread.
 	if( m_cache.empty() == false )
 	{
 		ACCOUNT_CACHE* pInfo = m_cache.front();		// MRU
@@ -111,8 +111,8 @@ void	CAccountMgr::IncErrorCount()
 
 void	CAccountMgr::ResetErrorCount()
 {
-	// 에러를 낸 클라이언트가 m_cache의 맨 처음에 있다는 가정이 깔려있다.
-	// 스레드당 한개의 AccountMgr이 존재하기 때문에 이상없다.
+	// Assumes the client that caused the error is at the very front of m_cache.
+	// Fine, because there is one AccountMgr per thread.
 	if( m_cache.empty() == false )
 	{
 		ACCOUNT_CACHE* pInfo = m_cache.front();		// MRU

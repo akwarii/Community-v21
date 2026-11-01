@@ -53,8 +53,8 @@ AutoSynchronizer::Check_Result AutoSynchronizer::CheckValidSynchronize()
 	const D3DXVECTOR3 vDistance = m_pMover->GetPos() - vSyncPos;
 	const float fDistance = ::D3DXVec3LengthSq( &vDistance );
 	const float fAllowedFrame = 60.0f;	// 1 sec
-	const float fLimitDistance = m_pMover->IsFly() == TRUE	?	::pow( ( 500000.0f / ( 60.0f* 60.0f * 60.0f ) ) * fAllowedFrame, 2 )	/*시속500km일때*/
-															:	::pow( m_pMover->GetSpeed( m_pMover->m_pActMover->m_fSpeed ) * fAllowedFrame, 2 ); // 동기 제한 거리
+	const float fLimitDistance = m_pMover->IsFly() == TRUE	?	::pow( ( 500000.0f / ( 60.0f* 60.0f * 60.0f ) ) * fAllowedFrame, 2 )	/*At 500km per hour*/
+															:	::pow( m_pMover->GetSpeed( m_pMover->m_pActMover->m_fSpeed ) * fAllowedFrame, 2 ); // Sync limit distance
 	return fDistance <= fLimitDistance ? valid : replace;
 }
 #endif // __WORLDSERVER
@@ -107,7 +107,7 @@ void AutoSynchronizer::Synchronize()
 			m_pMover->SetAngleX( fAngleX );
 			m_pMover->m_pActMover->m_vDelta = vDelta;
 			
-			m_pMover->m_pActMover->__ForceSetState( dwState );	// 여기 이외엔 이함수 사용하지 말것.
+			m_pMover->m_pActMover->__ForceSetState( dwState );	// Do not use this function anywhere other than here.
 			m_pMover->m_pActMover->ClearStateFlag();
 			m_pMover->m_pActMover->AddStateFlag( dwStateFlag );
 			m_pMover->m_pActMover->m_nMotionEx = nMotionEx;
@@ -136,18 +136,18 @@ void AutoSynchronizer::Synchronize()
 void AutoSynchronizer::UpdateGhostPos()
 {
 	if( m_pMover->IsPlayer() )	{
-		if( m_pMover->m_pActMover->IsActAttack() && m_pMover->m_pActMover->m_vDeltaE == null_vec3 )	// 플레이어는 공격중일때 동기하지 않는다.
+		if( m_pMover->m_pActMover->IsActAttack() && m_pMover->m_pActMover->m_vDeltaE == null_vec3 )	// Players do not sync while attacking
 			return;
 	}
 	else	{
-		if( m_pMover->GetProp() && m_pMover->GetProp()->dwAI == AII_PET && !m_pMover->m_pActMover->IsMove() )	// 펫은 움직일때만 동기
+		if( m_pMover->GetProp() && m_pMover->GetProp()->dwAI == AII_PET && !m_pMover->m_pActMover->IsMove() )	// Pets sync only when moving
 			return;
 	}
 				
 	D3DXVECTOR3 vPos = m_pMover->GetPos();
-	vPos.y += 0.07f;	// 구두 굽 높이만큼 올린다.
+	vPos.y += 0.07f;	// Raise by the height of the shoe heel.
 	
-	const float criteria = 0.2f * 0.2f;	// 차이가 0.2 미터 이하면 순간 이동 한다.
+	const float criteria = 0.2f * 0.2f;	// If the difference is 0.2 meters or less, teleport.
 	const float distance = ::D3DXVec3LengthSq( &D3DXVECTOR3( vPos - m_vSyncPos ) );
 	const bool bGhostUpdate =	(	!m_pMover->IsActiveMover() 
 								&&	( m_pMover->m_pActMover->IsMove() || distance > criteria )
@@ -156,8 +156,8 @@ void AutoSynchronizer::UpdateGhostPos()
 								
 	
 	if( bGhostUpdate )	{
-		const float rate = m_pMover->IsFly() ? 0.05f : 0.2f;		// 동기 가중치 - 비행중일때 더 느리게 한다.
-		::D3DXVec3Lerp( &m_vSyncPos, &m_vSyncPos, &vPos, rate );	// 위에서 설정한 가중치로 동기화 한다.
+		const float rate = m_pMover->IsFly() ? 0.05f : 0.2f;		// Sync weight - make it slower while flying.
+		::D3DXVec3Lerp( &m_vSyncPos, &m_vSyncPos, &vPos, rate );	// Sync using the weight set above.
 	}
 	else	{
 		m_vSyncPos	= vPos;

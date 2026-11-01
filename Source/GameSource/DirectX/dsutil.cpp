@@ -34,7 +34,7 @@ BOOL CSoundManager::Play( int nId, const D3DXVECTOR3* pvPosition, D3DXVECTOR3* p
 	}
 	return FALSE;
 }
-// 사운드 프로퍼티를 위한 것들 
+// Things for sound properties 
 BOOL CSoundManager::LoadScript( LPCTSTR lpszFileName )
 {
 	if( !m_bSuccess )
@@ -141,11 +141,11 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 	if( m_nSoundVolume == -5000 )
 		return FALSE;
 
-	FLOAT fVolume = 0.0f;		// <- 이거 왜 FLOAT로 했는가?
+	FLOAT fVolume = 0.0f;		// <- Why was this made FLOAT?
 
 	fVolume = (FLOAT)( m_nSoundVolume );
 
-	// 음성이면 최대 출력
+	// If voice, maximum output
 	if( bIsVoice )
 	{
 #ifdef __CLIENT
@@ -173,8 +173,8 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 			CObj* pObj = (CObj*)m_world.m_arySelect.at( i );
 			CPoint pt = point - m_ptOrg;
 			D3DXVECTOR3 vPos = pObj->GetPos();
-			// 오브젝트 회전 
-			// 객체와 중심 사이의 길이. 반지름.
+			// Rotate object 
+			// Length between object and center. Radius.
 			FLOAT fRadian = sqrt( 
 				fabs ( vPos.x - m_world.m_vCenter.x ) * fabs ( vPos.x - m_world.m_vCenter.x ) +
 				fabs ( vPos.z - m_world.m_vCenter.z ) * fabs ( vPos.z - m_world.m_vCenter.z ) 
@@ -185,19 +185,19 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 			// Nomralize Vectors
 			FLOAT vlength = sqrt( ( Line2.x * Line2.x ) + ( Line2.z * Line2.z ) ); 
 			Line2 = Line2 / vlength;
-			// 라디안 구하기 
+			// Get radian 
 			FLOAT a = acos( D3DXVec3Dot( &Line1, &Line2 ) );
 			//a = ( D3DX_PI * 2.0f ) - a;
 			if( vPos.x < m_world.m_vCenter.x )
 				a = ( D3DX_PI * 2.0f ) - a;
-			// 마우스가 위아래로 움직였으면 돌기 시작함.(pt.y를 검사하면 알 수 있음)
+			// If the mouse moved up/down, start rotating. (can be known by checking pt.y)
 			if( pt.y )
 			{
-				// 마우스 이동에 따른 가변폭 구하기.
+				// Get variable width according to mouse movement.
 				FLOAT b = (FLOAT) ( pt.y < 0 ? -pt.y : -pt.y ) / 50.f;
-				// 가변폭을 라디안에 더하기.
+				// Add variable width to radian.
 				a += b;
-				// 오브젝트가 이동이 없고 원점에서 돌기만 하는 경우라면 vPos를 변경할 필요가 없다.
+				// If the object does not move and only rotates at the origin, vPos need not be changed.
 				if( vlength )
 				{
 					FLTRACE_LOG( PROGRAM_NAME, _T( "a %f" ), a );
@@ -225,25 +225,25 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 		// Nomralize Vectors
 		FLOAT vlength = sqrt( ( Line2.x * Line2.x ) + ( Line2.z * Line2.z ) ); 
 		
-		//gmpbigsun( 20111114 ) : #20583 스킬사용 효과음 
+		//gmpbigsun( 20111114 ) : #20583 skill use sound effect 
 		if( vlength > 0.0f )
 			Line2 = Line2 / vlength;
-		// 라디안 구하기 
+		// Get radian 
 		FLOAT a = acos( D3DXVec3Dot( &Line1, &Line2 ) );
 		//a = ( D3DX_PI * 2.0f ) - a;
 		if( vPos.x < 0 )
 			a = ( D3DX_PI * 2.0f ) - a;
 		a += -m_fTheta;
 
-		vPos.x = (float)( (int)(sin( a ) * fRadian ) );	// 여기 (int)캐스팅 바꾸지 말것. (int)안하면 컴터 리붓됨.
+		vPos.x = (float)( (int)(sin( a ) * fRadian ) );	// Do not change the (int) cast here. Without (int) the computer reboots.
 		vPos.z = (float)( (int)(cos( a ) * fRadian ) );
 		vPos.y = (float)( (int) vPos.y );
 
 		D3DVECTOR v;
-		v.x = vPos.x;	// 혹시 몰라 이렇게 해봤다.
+		v.x = vPos.x;	// I tried it like this just in case.
 		v.y = vPos.y;
 		v.z = vPos.z;
-		pSound->m_pBufferParams[dwIndex].vPosition = v;	// D3XVECTOR3를 D3DVECTOR에 그대로 넣어도 되나?
+		pSound->m_pBufferParams[dwIndex].vPosition = v;	// Is it OK to put D3XVECTOR3 directly into D3DVECTOR?
 	}
 	else
 	{

@@ -3,7 +3,7 @@
 
 
 /****************************************************
-  WndId : APP_COMM_ITEM - 상용 ITEM 지속일자
+  WndId : APP_COMM_ITEM - Commercial ITEM duration (days)
   CtrlId : WIDC_TABCTRL1 - 
 ****************************************************/
 
@@ -19,7 +19,7 @@ void CWndCommItem::OnDraw( C2DRender* p2DRender )
 void CWndCommItem::OnInitialUpdate() 
 {
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	CRect rect = GetClientRect();
@@ -35,17 +35,17 @@ void CWndCommItem::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_wndCommItemCtrl;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCommItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMM_ITEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -161,16 +161,16 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 			str.AddString( pItemProp->szName, pFontColorWndCommItemCtrl->m_stItemName.GetFontColor(), ESSTY_BOLD );
 			str += strEnter;
 
-			// 툴팁에 용도만 뿌리기로 기획과 협의됨
+			// It was agreed with planning to show only the usage in the tooltip
 //			if( pItemProp->dwID == ITEM_INDEX( 10430, II_SYS_SYS_SCR_BLESSING ) )
 //			{
-//				strTemp.Format( prj.GetText( TID_GAME_COND_USE ) );	// 지속시간 : 
+//				strTemp.Format( prj.GetText( TID_GAME_COND_USE ) );	// Duration : 
 //				str += strTemp;
 //			}
 //			else if( pItemProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) || pItemProp->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING )
 //				|| pItemProp->dwID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING )
-//				|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10차 제련 __ULTIMATE
-////sun: 11, 채집 시스템
+//				|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10th Refining __ULTIMATE
+////sun: 11, Gathering system
 //				|| pItemProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
 //				|| pItemProp->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 )
 //			)
@@ -179,7 +179,7 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //				str += strTemp;
 //			}
 //
-//			//sun: 8차 엔젤 소환 Neuz, World, Trans
+//			//sun: 8th Angel summon Neuz, World, Trans
 //			else if( pItemProp->dwItemKind3 == IK3_ANGEL_BUFF )
 //			{
 //				strTemp.Format( "%s", prj.GetText( TID_GAME_TIP_ANGEL_PLAIN ) );
@@ -213,7 +213,7 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //					if( t > 0 )
 //					{
 //						CTimeSpan time( t );
-////sun: 11, 기간제 아이템 지속시간 초단위 표기
+////sun: 11, Rental item duration shown in seconds
 //						str1.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(time.GetDays()), time.GetHours(), time.GetMinutes(), time.GetSeconds() );
 //					}
 //
@@ -225,10 +225,10 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //					//str		= "";
 //				}
 //			}
-////sun: 9차 전승관련 Clienet
+////sun: 9th Succession related Clienet
 //			else if( pItemProp->dwID == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )
 //			{
-//				//검색해서 활성화 된 먹이 주머니를 찾는다.
+//				//Search for the activated feed pouch.
 //				FLItemElem* ptr;
 //				FLItemElem* pItemElem = NULL;
 //
@@ -237,7 +237,7 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //				{
 //					ptr	= g_pPlayer->m_Inventory.GetAtId( i );
 //					if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) &&
-//						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// 활성화한 먹이 주머니일 경우
+//						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// Case of an activated feed pouch
 //					{						
 //						pItemElem = ptr;
 //						i = nMax;
@@ -246,7 +246,7 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //				if(pItemElem != NULL)
 //				{
 //					CString strTemp;
-//					//사용 제한 시한
+//					//Usage time limit
 //					time_t t = pItemElem->m_dwKeepTime - time_null();
 ////					if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 //					{
@@ -256,19 +256,19 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //
 //							if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 //							{
-//								strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+//								strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 //								str += strTemp;
 //								strTemp.Format( " : " );
 //								str += strTemp;
 //							}
 //							
-//							strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+//							strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
 //							str += strTemp;
 //						}
 //					}
 //				}
 //			}
-////sun: 11, 채집 시스템
+////sun: 11, Gathering system
 //			else if( pItemProp->IsAbsoluteTime() == TRUE )
 //			{
 //				IBuff* pBuff	= g_pPlayer->m_buffs.GetBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ) );
@@ -288,18 +288,18 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //
 //				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 //				{
-//					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+//					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 //					str += strTemp;
 //					strTemp.Format( " : " );
 //					str += strTemp;
 //				}
 //				
-//				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// 지속시간 : 
+//				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// Duration : 
 //				str += strTemp;
 //			}
 //			else
 //			{
-//				//TODO_미송님
+//				//TODO_Misong
 //				long lData;
 //
 //				if( pItemProp->dwCircleTime != NULL_ID )
@@ -312,12 +312,12 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //				}
 //
 //				CTimeSpan ct( lData );
-//				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+//				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 //				str += strTemp;
 //				strTemp.Format( " : " );
 //				str += strTemp;
 //
-//				//gmpbigsun : 지속시간이 999999999 이상이고, 다른 유지시간이 없을경우 무제한처리
+//				//gmpbigsun : If the duration is 999999999 or more and there is no other retention time, treat as unlimited
 //				if( pItemProp->dwSkillTime >= 0x3b9ac9ff && 
 //					pItemProp->dwCircleTime == NULL_ID && 
 //					pItemProp->dwAbilityMin == NULL_ID )		
@@ -327,13 +327,13 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //				}
 //				else
 //				{
-//					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+//					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
 //	  				str += strTemp;
 //				}
 //			}
 //				
 //			str += strEnter;
-			strTemp.Format( prj.GetText( TID_TOOLTIP_USE ), pItemProp->szCommand );	// 용도 :
+			strTemp.Format( prj.GetText( TID_TOOLTIP_USE ), pItemProp->szCommand );	// Purpose :
 			str += strTemp;
 			g_toolTip.PutToolTip( m_dwDraw[i], str, rectHittest, point, 0 );
 		}
@@ -429,7 +429,7 @@ void	CWndCommItemCtrl::DrawTicket( C2DRender* p2DRender, CPoint* pPoint, int x, 
 						continue;
 					if( pProp->dwItemKind3 == IK3_EGG )
 						continue;
-					//sun: 13, 하우징 시스템
+					//sun: 13, Housing system
 					if( pProp->dwItemKind1 == IK1_HOUSING )
 						continue;
 
@@ -476,8 +476,8 @@ void	CWndCommItemCtrl::DrawTicket( C2DRender* p2DRender, CPoint* pPoint, int x, 
 }
 
 //---------------------------------------------------------------------------------------------
-// 엘딘의 항아리 지속시간 그리기
-// param	: 렌더러, 위치... 
+// Draw the duration of Eldin's jar
+// param	: renderer, position... 
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommItemCtrl::DrawElldinsJar( C2DRender* p2DRender, CPoint* pPoint, int x, int &nScroll )
@@ -572,13 +572,13 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 
 		if( pMainProp->dwItemKind3 == IK3_EXP_RATE )
 		{
-			//gmpbigsun( 20111028 ) : 버프내용 그대로 다 보여주는걸로 수정됨. #20187
+			//gmpbigsun( 20111028 ) : Changed to show all buff content as is. #20187
 			bool	bRenderBuff = false;
-			//bRenderBuff = IsRenderBuff( (WORD)pMainProp->dwID );	// 중복검사 제거
+			//bRenderBuff = IsRenderBuff( (WORD)pMainProp->dwID );	// Duplicate check removed
 
 			if( bRenderBuff == true )
 			{
-				//	벌써 렌더링한 버프.
+				//	Buff already rendered.
 				continue;
 			}
 			else
@@ -591,7 +591,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 			continue;
 		if( pMainProp->dwItemKind3 == IK3_EGG )
 			continue;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 		if( pMainProp->dwItemKind1 == IK1_HOUSING )
 			continue;
 
@@ -636,9 +636,9 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 		}
 		else if( pMainProp->dwItemKind3 == IK3_EXP_RATE )
 		{
-			//gmpbigsun( 20111109, #20187 ) : 각 아이템별로 시간 설정
-			//기존엔 중복되는 버프는 한개만 출력하고있었고, 그래서 종복되는녀석들만 따로 선별해서 소팅하는 코드가 있었으나 제거함.
-			//중복 여부에 관계없이 모든 버프 출력.
+			//gmpbigsun( 20111109, #20187 ) : Set time per item
+			//Previously only one of the duplicate buffs was shown, so there was code that separately selected and sorted the duplicates, but it was removed.
+			//Show all buffs regardless of duplication.
 			DWORD dwTimeThis = 0;
 			if( pMainProp->IsAbsoluteTime() == TRUE )
 			{
@@ -653,19 +653,19 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 				dwTimeThis = (DWORD)( ( ptr1->GetTotal() - ( g_tmCurrent - ptr1->GetInst() ) ) / 1000.0f );
 			}
 
-			CTimeSpan ct( (long)(dwTimeThis) );		// 남은시간을 초단위로 변환해서 넘겨줌
+			CTimeSpan ct( (long)(dwTimeThis) );		// Convert the remaining time to seconds and pass it on
 				
 			CString strTemp, str;
 
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 			{
-				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 				str += strTemp;
 				strTemp.Format( " : " );
 				str += strTemp;
 			}
 
-			strTemp.Format( prj.GetText( TID_MMI_BUFF_TIME ), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+			strTemp.Format( prj.GetText( TID_MMI_BUFF_TIME ), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
 			str += strTemp;
 			string	= str;	
 		}
@@ -686,13 +686,13 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 				
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )				
 				{
-					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 					str += strTemp;
 					strTemp.Format( " : " );
 					str += strTemp;
 				}
 				
-				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// 지속시간 : 
+				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// Duration : 
 				str += strTemp;
 				string	= str;	
 			}
@@ -737,7 +737,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 			}
 			else if( pMainProp->dwID == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )
 			{
-				//검색해서 활성화 된 먹이 주머니를 찾는다.
+				//Search for the activated feed pouch.
 				FLItemElem* ptr;
 				FLItemElem* pItemElem = NULL;
 
@@ -746,7 +746,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 				{
 					ptr	= g_pPlayer->m_Inventory.GetAtId( i );
 					if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) &&
-						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// 활성화한 먹이 주머니일 경우
+						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// Case of an activated feed pouch
 					{						
 						pItemElem = ptr;
 						i = nMax;
@@ -755,7 +755,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 				if(pItemElem != NULL)
 				{
 					CString strTemp;
-					//사용 제한 시한
+					//Usage time limit
 					time_t t = pItemElem->m_dwKeepTime - time_null();
 //					if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 					{
@@ -770,26 +770,26 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 			else
 			{
 
- 				if( pMainProp->dwSkillTime >= 0x3b9ac9ff )		//gmpbigsun : (999999999) 시간제한 없음 
+ 				if( pMainProp->dwSkillTime >= 0x3b9ac9ff )		//gmpbigsun : (999999999) No time limit 
  				{
- 					string = prj.GetText( TID_GAME_TOOLTIP_PERMANENTTIME_1 ); // 시간 무제한
+ 					string = prj.GetText( TID_GAME_TOOLTIP_PERMANENTTIME_1 ); // Unlimited time
  				}
  				else
  				{
 					DWORD dwOddTime = ptr1->GetTotal() - ( g_tmCurrent - ptr1->GetInst() );
-					CTimeSpan ct( (dwOddTime / 1000 ) );		// 남은시간을 초단위로 변환해서 넘겨줌
+					CTimeSpan ct( (dwOddTime / 1000 ) );		// Convert the remaining time to seconds and pass it on
 
 					CString strTemp, str;
 
 					if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					{
-						strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// 지속시간 : 
+						strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
 						str += strTemp;
 						strTemp.Format( " : " );
 						str += strTemp;
 					}
 					
-					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>( ct.GetDays() ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// 지속시간 : 
+					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>( ct.GetDays() ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
 					str += strTemp;
 					string	= str;	
 
@@ -821,7 +821,7 @@ void CWndCommItemCtrl::OnDraw( C2DRender* p2DRender )
 	int		x( NULL );
 	int		nWidth( m_rectClient.Width() );
 
-		// 눈에 보이는 갯수가 페이지라인수 보다 크면 보이는 갯수를 페이지라인수로 조정 
+		// If the visible count is greater than the page line count, adjust the visible count to the page line count 
 	//if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
 	//	nMax = m_wndScrollBar.GetScrollPage() + m_wndScrollBar.GetScrollPos();
 	//if( nMax < m_wndScrollBar.GetScrollPos() )
@@ -901,7 +901,7 @@ void	CWndCommItemCtrl::InsertRenderBuffList( WORD wRendBuffID )
 
 	if( bRenderBuff == true )
 	{
-		//gmpbigsun( 20111109 ) : 중복해서 들어올수있음.
+		//gmpbigsun( 20111109 ) : May come in duplicated.
 		//FLERROR_LOG( PROGRAM_NAME, _T( "IsRendBuff[%d]" ), wRendBuffID );
 	}
 	else
@@ -939,10 +939,10 @@ bool	CWndCommItemCtrl::IsRenderBuff( WORD wRendBuffID )
 //////////////////////////////////////////////////////////////////////////
 
 /****************************************************
-  WndId : APP_COMMERCIAL_ELEM - 상용 속성 아이템 사용
-  CtrlId : WIDC_STATIC1 - 속성 능력
-  CtrlId : WIDC_STATIC3 - 아이템
-  CtrlId : WIDC_STATIC4 - 속성 아이템
+  WndId : APP_COMMERCIAL_ELEM - Use commercial attribute item
+  CtrlId : WIDC_STATIC1 - Attribute ability
+  CtrlId : WIDC_STATIC3 - Item
+  CtrlId : WIDC_STATIC4 - Attribute item
   CtrlId : WIDC_EDIT1 - 
   CtrlId : WIDC_EDIT2 - 
   CtrlId : WIDC_CUSTOM1 - Custom
@@ -992,7 +992,7 @@ void CWndCommercialElem::OnDraw( C2DRender* p2DRender )
 void CWndCommercialElem::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	InitSetting();
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_CUSTOM1 );
@@ -1000,7 +1000,7 @@ void CWndCommercialElem::OnInitialUpdate()
 	pCustom = GetWndCtrl( WIDC_CUSTOM2 );
 	m_Rect[1] = pCustom->rect;	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CWndInventory* pWndInventory = (CWndInventory*)g_WndMng.CreateApplet( APP_INVENTORY );
 	
 	CRect rcInventory	= pWndInventory->GetWindowRect( TRUE );
@@ -1014,14 +1014,14 @@ void CWndCommercialElem::OnInitialUpdate()
 	
 	Move( point );
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMMERCIAL_ELEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -1109,7 +1109,7 @@ BOOL CWndCommercialElem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
 	
-	// 아이템이 인벤토리에서 왔는가?
+	// Did the item come from the inventory?
 	if( pShortcut->m_dwShortcut == SHORTCUT_ITEM && pWndFrame->GetWndId() == APP_INVENTORY )
 	{
 		BOOL bbid = FALSE;
@@ -1154,7 +1154,7 @@ BOOL CWndCommercialElem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 BOOL CWndCommercialElem::IsRestrictionItem( FLItemElem* pItemElem, BOOL bMessage )
 {
-	// 장착되어 있는지? 유니크 아이템인지 검사
+	// Is it equipped? Check whether it is a unique item
 	if( g_pPlayer->m_Inventory.IsEquip( pItemElem->m_dwObjId ) )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor(TID_GAME_EQUIPPUT) );
@@ -1172,7 +1172,7 @@ BOOL CWndCommercialElem::IsRestrictionItem( FLItemElem* pItemElem, BOOL bMessage
 
 BOOL CWndCommercialElem::IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage )
 {
-	// 방어구(슈트만), 무기류가 아니면 제련불가능
+	// Armor (suits only) and non-weapons cannot be refined
 	if( !( ( pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 		pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ) ||
 		( ( pItemElem->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem->GetProp()->dwItemKind2 == IK2_ARMORETC ) 
@@ -1188,15 +1188,15 @@ BOOL CWndCommercialElem::IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage )
 	if( pItemElem->m_byItemResist <= SAI79::NO_PROP || SAI79::END_PROP <= pItemElem->m_byItemResist )
 	{
 //		CString str;
-//		str.Format( "%s 속성값이 적용되어 있어야 합니다", pItemElem->GetProp()->szName );
+//		str.Format( "%s must have the attribute value applied", pItemElem->GetProp()->szName );
 		g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );		
 		return FALSE;
 	}
 
-	if( pItemElem->m_nResistSMItemId != 0 ) // 이미적용한 아이템이면 불가능
+	if( pItemElem->m_nResistSMItemId != 0 ) // Impossible if the item is already applied
 	{
 //		CString str;
-//		str.Format( "%s 이미 적용되어 있는 아이템 이므로 적용시킬수 없습니다", pItemElem->GetProp()->szName );
+//		str.Format( "%s is already applied, so it cannot be applied", pItemElem->GetProp()->szName );
 		g_WndMng.PutString( prj.GetText(TID_GAME_ALREADYELEM), NULL, prj.GetTextColor(TID_GAME_ALREADYELEM) );
 		return FALSE;
 	}
@@ -1243,7 +1243,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 			break;
 		}
 		
-		// 속성 공격력 추가
+		// Add attribute attack power
 		if( pItemElem->m_dwItemId == ITEM_INDEX( 10277, II_CHR_SYS_SCR_FIREASTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10278, II_CHR_SYS_SCR_WATEILSTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10279, II_CHR_SYS_SCR_WINDYOSTONE ) ||
@@ -1272,7 +1272,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 				return FALSE;
 			}
 		}
-		else // 속성 방어력 추가
+		else // Add attribute defense
 		if(	pItemElem->m_dwItemId == ITEM_INDEX( 10282, II_CHR_SYS_SCR_DEFIREASTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10283, II_CHR_SYS_SCR_DEWATEILSTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10284, II_CHR_SYS_SCR_DEWINDYOSTONE ) ||
@@ -1300,7 +1300,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 				return FALSE;
 			}
 		}
-		else // 속성 제거
+		else // Remove attribute
 		if( pItemElem->m_dwItemId == ITEM_INDEX( 10276, II_CHR_SYS_SCR_TINEINEDSTONE ) )
 		{
 			if( m_pItemElem[0]->m_nResistAbilityOption <= 0 )
@@ -1316,7 +1316,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 }
 
 /****************************************************
-  WndId : APP_REMOVE_ELEM - 속성 적용
+  WndId : APP_REMOVE_ELEM - Attribute application
   CtrlId : WIDC_STATIC_MESSAGE - 
   CtrlId : WIDC_BTN_ELEMOK - 
   CtrlId : WIDC_BTN_ELEMCANCEL - Button
@@ -1351,7 +1351,7 @@ void CWndRemoveElem::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate();
 	m_bSetting = FALSE;
-	// 여기에 코딩하세요
+	// Code here
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT_MESSAGE );
 	if( pWndText )
 	{
@@ -1360,21 +1360,21 @@ void CWndRemoveElem::OnInitialUpdate()
 		pWndText->m_string = string;
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_REMOVE_ELEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

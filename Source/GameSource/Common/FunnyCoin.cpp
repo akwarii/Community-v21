@@ -34,7 +34,7 @@ CFunnyCoin* CFunnyCoin::GetInstance()
 	return & sFunnyCoin;
 }
 
-BOOL CFunnyCoin::DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem )	// 퍼니코인을 사용한다.
+BOOL CFunnyCoin::DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem )	// Use Funny Coin.
 {
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
@@ -45,13 +45,13 @@ BOOL CFunnyCoin::DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem )	// 퍼�
 		return FALSE;
 	
 	m_vecAckWaitPlayer.push_back( pUser->m_idPlayer );
-	g_dpDBClient.SendFunnyCoinReqUse( pUser->m_idPlayer, pItemElem );	// Trans Server 로 전송
+	g_dpDBClient.SendFunnyCoinReqUse( pUser->m_idPlayer, pItemElem );	// Send to Trans Server
 	g_DPSrvr.PutItemLog( pUser, "M", "FUNNYCOIN_USE", pItemElem );
 	
 	return TRUE;
 }
 
-void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// 퍼니코인 사용에 대한 응답을 TranServer로 부터 받았다.
+void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// Received the response to the Funny Coin use from the TranServer.
 {
 	DWORD dwPlayerId = 0, dwItemId = 0;
 	SERIALNUMBER iSerialNumber = 0;
@@ -84,17 +84,17 @@ void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// 퍼니코인 사용에 대한 응답을 Tr
 					FLItemElem itemElem;
 					itemElem.m_dwItemId = dwItemId;
 					itemElem.m_nItemNum = 1;
-					itemElem.SetSerialNumber( iSerialNumber );		// 기존 시리얼 넘버로 복구한다.
+					itemElem.SetSerialNumber( iSerialNumber );		// Restore the original serial number.
 					if( pUser->CreateItem( &itemElem ) )	
 						g_DPSrvr.PutItemLog( pUser, "M", "FUNNYCOIN_REPAIR_SUCCESS", &itemElem );
-					else	// 인벤토리가 가득차는 등의 이유로 아이템 복구 실패!!
+					else	// Item restore failed because the inventory is full, etc.!!
 					{
 						g_DPSrvr.PutItemLog( pUser, "M", "FUNNYCOIN_REPAIR_FAILED", &itemElem );
 						FLERROR_LOG( PROGRAM_NAME, _T( "FunnyCoin Repair Failed! [PlayerId:%07d], [Item:%d], [SerialNumber:%d]" ),
 								dwPlayerId, dwItemId, iSerialNumber );
 					}
 				}
-				else	// 해당 플레이어가 접속 중이지 않다.
+				else	// That player is not connected.
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "FunnyCoin Repair Failed!(Invalid User) [PlayerId:%07d], [Item:%d], [SerialNumber:%d]" ),
 							dwPlayerId, dwItemId, iSerialNumber );
@@ -110,14 +110,14 @@ void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// 퍼니코인 사용에 대한 응답을 Tr
 			break;
 		}
 	}
-	else	// 퍼니코인 사용 응답 대기 플레이어가 아니다.
+	else	// Not a player waiting for a Funny Coin use response.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Is Not AckWait Player [PlayerId:%07d]" ), dwPlayerId );
 	}
 }
 
-BOOL CFunnyCoin::IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove )	// 퍼니코인을 사용한 후 DB응답을 기다리고 있는 플레이어 인가?
-{																	// bRemove가 TRUE이면 해당 사용자를 삭제한다.
+BOOL CFunnyCoin::IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove )	// Is this a player waiting for the DB response after using Funny Coin?
+{																	// If bRemove is TRUE, delete that user.
 	for( std::vector<DWORD>::iterator it=m_vecAckWaitPlayer.begin(); it!=m_vecAckWaitPlayer.end(); it++ )
 	{
 		if( (*it) == dwPlayerId )
@@ -148,7 +148,7 @@ BOOL CFunnyCoin::IsUsable( FLWSUser* pUser )
 
 				if( IsAckWaitPlayer( pUser->m_idPlayer ) )
 				{
-					//pUser->AddText( "잠시후에 다시 사용하게나..." );
+					//pUser->AddText( "Please try again in a moment..." );
 					return FALSE;
 				}
 
@@ -197,7 +197,7 @@ void CFunnyCoinDbCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 	}
 }
 
-int CFunnyCoinDbCtrl::InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALNUMBER iSerialNumber )	// 사용한 퍼니코인을 DB에 저장한다.
+int CFunnyCoinDbCtrl::InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALNUMBER iSerialNumber )	// Save the used Funny Coin to the DB.
 {
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
@@ -218,7 +218,7 @@ int CFunnyCoinDbCtrl::InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALN
 	if( pQuery->Fetch() )
 	{
 		int nResult = pQuery->GetInt( "result" );
-		if( nResult != FC_DBSUCCESS )	// 실패chipi	
+		if( nResult != FC_DBSUCCESS )	// Failure chipi
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "usp_FunnyCoin_input Result is Fail - ErrorCode : %d, %07d, %d, %d" ), nResult, dwPlayerId, dwItemId, iSerialNumber );
 			return nResult;
@@ -229,7 +229,7 @@ int CFunnyCoinDbCtrl::InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALN
 		return FC_DBFAILED;
 	}
 
-	// 성공 했다!!
+	// Success!!
 	return FC_DBSUCCESS;
 }
 

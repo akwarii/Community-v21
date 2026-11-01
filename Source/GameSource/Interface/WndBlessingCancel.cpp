@@ -2,7 +2,7 @@
 #include "WndBlessingCancel.h"
 
 /****************************************************
-  WndId : APP_CALCEL_BLESSING - 아이템 각성
+  WndId : APP_CALCEL_BLESSING - Item Awakening
   CtrlId : WIDC_CHANGE - 
   CtrlId : WIDC_DESC - 
   CtrlId : WIDC_START - 
@@ -32,7 +32,7 @@ void CWndBlessingCancel::OnDraw( C2DRender* p2DRender )
 void CWndBlessingCancel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -46,21 +46,21 @@ void CWndBlessingCancel::OnInitialUpdate()
 
 	SetDescription();
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CANCEL_BLESSING, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -97,14 +97,14 @@ BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 
 	if( nID == WIDC_START )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL)
 		{
 			CWndButton* pButton;
 			pButton = (CWndButton*)GetDlgItem( WIDC_START );
 			pButton->EnableWindow(FALSE);
 
-			// 서버에 처리 요청하는 함수 호출해야함
+			// Must call the function that requests processing from the server
 			if(m_pItemElem)
 			{
 //				g_DPlay.SendBlessednessCancel(m_pItemElem->m_dwObjId);
@@ -154,7 +154,7 @@ BOOL  CWndBlessingCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //     if( g_xRandomOptionProperty->GetRandomOptionKind( pTempElem ) == CRandomOptionProperty::eBlessing
 // 		&& g_xRandomOptionProperty->GetRandomOptionSize( pTempElem->GetRandomOptItemId() ))
 	{
-		// 하락 상태가 된 아이템만 올릴 수 있다. 
+		// Only items in a degraded state can be placed. 
 		if(pTempElem != NULL)
 		{
 			if(m_pItemElem) m_pItemElem->SetExtra(0);

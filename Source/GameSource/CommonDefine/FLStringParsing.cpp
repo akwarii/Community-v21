@@ -46,7 +46,7 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 
 		tSkillData.wId			= (WORD)GetIntFromStr( pszSkillString, &nCount );
 		//////////////////////////////////////////////////////////////////////////
-		//	BEGIN101109	경험치 증가 중복 사용때문에 만들어졌던 ID 변경
+		//	BEGIN101109	Changed the ID that was created because of duplicate use of EXP increase
 		
 		if( tSkillData.wType == BUFF_ITEM )
 		{
@@ -72,15 +72,15 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 			}
 		}
 		//////////////////////////////////////////////////////////////////////////
-		// BEGIN110217 절대시간버프타입 삭제. item spec 의 bAbsoluteTime 사용.
+		// BEGIN110217 Removed absolute-time buff type. Use bAbsoluteTime of item spec.
 		else if( tSkillData.wType == BUFF_ITEM2 )
 		{
 			tSkillData.wType = BUFF_ITEM;
 		}
-		// END110217 절대시간버프타입 삭제. item spec 의 bAbsoluteTime 사용.
+		// END110217 Removed absolute-time buff type. Use bAbsoluteTime of item spec.
 		//////////////////////////////////////////////////////////////////////////
 
-		//	END101109	경험치 증가 중복 사용때문에 만들어졌던 ID 변경
+		//	END101109	Changed the ID that was created because of duplicate use of EXP increase
 		//////////////////////////////////////////////////////////////////////////
 		tSkillData.dwLevel		= (DWORD)GetIntFromStr( pszSkillString, &nCount );
 		tSkillData.dwTotal		= (DWORD)GetInt64FromStr( pszSkillString, &nCount );
@@ -94,7 +94,7 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 		}
 
 		//////////////////////////////////////////////////////////////////////////
-		// 기존 티켓 버프 삭제
+		// Delete existing ticket buff
 		if( tSkillData.wType == BUFF_ITEM )
 		{
 			PT_ITEM_SPEC pSpec	= g_xSpecManager->GetSpecItem( tSkillData.wId );

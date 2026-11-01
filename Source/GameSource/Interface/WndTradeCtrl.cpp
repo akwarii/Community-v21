@@ -124,13 +124,13 @@ BOOL CWndTradeCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		FLItemBase* pItemBase = g_pPlayer->GetItemId( pShortcut->m_dwId );
 		if( pItemBase ) 
 		{
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 //			PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
 			FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 			if( pItemElem->IsFlag( FLItemElem::expired ) )
 				return FALSE;
 /*
-			if(pItemProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //사망한 펫은 거래 불가
+			if(pItemProp->dwItemKind3 == IK3_EGG && pItemElem->m_pPet) //Dead pets cannot be traded
 			{
 				if(pItemElem->m_pPet->GetLife() <= 0)
 					return FALSE;
@@ -225,7 +225,7 @@ BOOL CWndTradeCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 BOOL CWndTradeCtrl::SetItem( const LVITEM* pItem )
 {
 	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
-		return FALSE; // 존재하지 않는다.
+		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	memcpy( &pItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
 
@@ -237,7 +237,7 @@ BOOL CWndTradeCtrl::SetItem( const LVITEM* pItem )
 int CWndTradeCtrl::InsertItem( const LVITEM* pItem )
 {
 	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
-		return -1; // 이미 존재한다.
+		return -1; // Already exists.
 	LVITEM* pNewItems = new LVITEM[ 3 ]; // m_aColumns.GetSize()
 	memcpy( &pNewItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
 
@@ -260,7 +260,7 @@ int CWndTradeCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
 	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
-		return -1; // 이미 존재한다.
+		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
 	return nCol;
 }

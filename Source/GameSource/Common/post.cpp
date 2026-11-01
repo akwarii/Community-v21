@@ -109,7 +109,7 @@ void CMail::Serialize( CAr & ar, BOOL bData )
 		{
 			ar >> m_nMail >> m_idSender;
 
-			// 메일 로그
+			// Mail log
 //			//	BEGINTEST
 // 			FLINFO_LOG( PROGRAM_NAME, _T( "m_nMail:%d, m_idSender:%d" ), m_nMail, m_idSender );
 
@@ -212,8 +212,8 @@ u_long CMailBox::AddMail( CMail* pMail )
 	FLINFO_LOG( PROGRAM_NAME, _T( "nMail:%d sMail:%d" ), pMail->m_nMail, CMail::s_nMail );
 #endif
 
-	// 康: POST: m_nMail이 같은 메일이 이미 없는지 확인해야 한다.
-	// 이미 있다면 별도의 예외 처리를 하자.
+	// Kang: POST: must check that no mail with the same m_nMail already exists.
+	// If one already exists, let's add separate exception handling.
 
 	push_back( pMail );
 #ifdef __DBSERVER
@@ -361,7 +361,7 @@ void CMailBox::Serialize( CAr & ar, BOOL bData )
 		int nSize;
 		ar >> nSize;
 
-#ifdef __CLIENT	// 메일 요청 박스
+#ifdef __CLIENT	// Mail request box
 		if( g_WndMng.m_bWaitRequestMail && nSize <= 0 )
 			g_DPlay.SendQueryMailBox();
 

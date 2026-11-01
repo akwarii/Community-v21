@@ -78,10 +78,10 @@ static const TCHAR	LOG_QUERY[]	= _T( "query" );
 static const TCHAR	LOG_QUERY_RESTORE_PET[]	= _T( "queryRestorePet" );
 
 
-CDbManager & g_DbManager = CDbManager::GetInstance();							// CDbManager 클래스 생성
+CDbManager & g_DbManager = CDbManager::GetInstance();							// Create CDbManager class
 
-// MAX_TASKBAR 300일경우 MAX_APPLETTASKBAR = 5400, MAX_ITEMTASKBAR = 10800
-// MAX_TASKBAR 172일경우 MAX_APPLETTASKBAR = 3096, MAX_ITEMTASKBAR = 6192
+// When MAX_TASKBAR is 300, MAX_APPLETTASKBAR = 5400, MAX_ITEMTASKBAR = 10800
+// When MAX_TASKBAR is 172, MAX_APPLETTASKBAR = 3096, MAX_ITEMTASKBAR = 6192
 extern const int MAX_TASKBAR; 
 extern const int MAX_APPLETTASKBAR; 
 extern const int MAX_ITEMTASKBAR;   
@@ -110,9 +110,9 @@ CDbManager::CDbManager()
 	m_dwGuildBankUseWorldKey = NULL_ID;
 
 	m_idPlayer	= 0;
-	//	mulcom	BEGIN100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+	//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	m_pDbIOData		= new FLMemPooler<DB_OVERLAPPED_PLUS>( 1024 );
-	//	mulcom	END100415	DB_OVERLAPPED_PLUS 메모리 풀 사용.
+	//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 
 
 #ifdef __S1108_BACK_END_SYSTEM
@@ -163,7 +163,7 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 
 	//	 CHARACTER_STR 'I1',@im_idPlayer,@iserverindex,@iaccount,@im_szName,@iplayerslot,@idwWorldID,@im_dwIndex,@im_vPos_x,@im_vPos_y,@im_vPos_z,
 	//	 @im_szCharacterKey,@im_dwSkinSet,@im_dwHairMesh,@im_dwHairColor,@im_dwHeadMesh,@im_dwSex
-	// 	 CHARACTER_STR 'I1','','01','beat','샛별공주',0,0,0,0,0,0,'',0,0,0,0,0
+	// 	 CHARACTER_STR 'I1','','01','beat','Saetbyeol Gongju',0,0,0,0,0,0,'',0,0,0,0,0
 	arRead >> nSlot;
 	if( nSlot < 0 || nSlot >= MAX_CHARACTER_SLOT )
 	{
@@ -172,7 +172,7 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	}
 	arRead.ReadString( lpDbOverlappedPlus->AccountInfo.szPlayer, _countof( lpDbOverlappedPlus->AccountInfo.szPlayer ) );
 
-	// 해킹이므로 무시
+	// Hacking, so ignore
 	if( prj.IsInvalidName( lpDbOverlappedPlus->AccountInfo.szPlayer ) || prj.IsAllowedLetter( lpDbOverlappedPlus->AccountInfo.szPlayer ) == FALSE )
 	{
 		return;
@@ -231,7 +231,7 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 
 	// BEGIN110520
 	arRead >> lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage;
-	// 현재로선 캐릭터 수 3개가 기본정책이므로 3개를 넘어가면 생성못함..
+	// Currently the basic policy is 3 characters, so creation is not allowed beyond 3..
 	if( lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage != 0 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Character Select Page is not default:[%d]" ), lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage );
@@ -321,7 +321,7 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 		int nError;
 		u_long nidPlayer;
 		nError = qry->GetInt( "fError" );
-		if( nError == 1 )	// 캐릭터 생성 ok
+		if( nError == 1 )	// Character creation ok
 		{
 			nidPlayer = qry->GetInt( "m_idPlayer" );	
 
@@ -356,18 +356,18 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 				return;
 			}
 		}
-		else if( nError == 0 )	// 캐릭터 이름 중복
+		else if( nError == 0 )	// Duplicate character name
 		{
 			g_dpLoginSrvr.SendError( ERROR_USER_EXISTS, lpDbOverlappedPlus->dpid );
 		}
-		else if( nError == 2 )	// 캐릭터 생성 수 초과
+		else if( nError == 2 )	// Character creation count exceeded
 		{
 			g_dpLoginSrvr.SendError( ERROR_USER_OVERFLOW, lpDbOverlappedPlus->dpid );
 		}
 	}
 }
 
-// 캐릭터 삭제 
+// Delete character 
 void CDbManager::RemovePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -432,17 +432,17 @@ void CDbManager::RemovePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 		nError = qry->GetInt( "fError" );
 		switch( nError )
 		{
-			case 1:	// 주민번호틀림
+			case 1:	// Wrong resident registration number
 				g_dpLoginSrvr.SendError( ERROR_NO_SUCH_GROUP, lpDbOverlappedPlus->dpid );
 				return;
-			case 2:	// 계정없음
+			case 2:	// No account
 				return;
-			case 3:	// 길드전 참가
+			case 3:	// Guild war participation
 				{
 					g_dpLoginSrvr.SendError( ERROR_WARTIME, lpDbOverlappedPlus->dpid );
 					return;
 				}
-			case 4:	// 길드 소속
+			case 4:	// Guild membership
 				{					
 					u_long idGuild	= qry->GetInt( "fText" );
 					g_dpCoreSrvr.SendDelPlayer( idPlayer, idGuild );
@@ -480,7 +480,7 @@ void CDbManager::RemovePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	}
 
 	// BEGIN110520
-	// 캐릭터 삭제 후 디폴트 페이지로 전송.. 
+	// Send to default page after character deletion.. 
 	g_dpLoginSrvr.SendPlayerList( lpDbOverlappedPlus->AccountInfo.szAccount, lpDbOverlappedPlus->AccountInfo.szPassword, lpDbOverlappedPlus->dpid, dwAuthKey );
 	// END110520
 }
@@ -533,7 +533,7 @@ void CDbManager::ChangeBankPass( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	//////////////////////////////////////////////////////////////////////////
 }
 
-// 플레이어 리스트를 보냄(한계정에 있는 모든 플레이어)
+// Send the player list (all players in one account)
 void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_PLAYER_LIST, lpDbOverlappedPlus->dpid );
@@ -604,8 +604,8 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	//	mulcom	END100218	S2 Patch
 
 	// BEGIN110520
-	BYTE byTotalCharNum		= 0;		// 총 캐릭터 수
-	BYTE byLastPlayerSlot	= 0;		// 마지막 캐릭터의 슬롯 넘버..
+	BYTE byTotalCharNum		= 0;		// Total number of characters
+	BYTE byLastPlayerSlot	= 0;		// Slot number of the last character..
 	// END110520
 
 	while( qry->Fetch() )
@@ -645,7 +645,7 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 
 		int nError = 0;
 		nError = qry->GetInt( "fError" );
-		if( nError == 1 || nError == 2 )	// 1 : 암호틀림 2 : 계정없음
+		if( nError == 1 || nError == 2 )	// 1 : wrong password 2 : no account
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s, %d" ), Mover.m_szAccount, Mover.m_szName, nError );
 //			qry->Clear();
@@ -724,7 +724,7 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 		CTime NowTime = CTime::GetCurrentTime();
 		if( NowTime > tEnd_Time )
 		{
-			// 접속이 가능한 상태
+			// Connection possible
 			nBlock = 1;
 		}
 
@@ -885,12 +885,12 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	}
 
 	// BEGIN110520
-	ar << byTotalCharNum;			// 총 보유 캐릭터 수
+	ar << byTotalCharNum;			// Total number of characters owned
 
 	const BYTE byTotalCharSelectPage = GET_PLAYER_PAGE( byLastPlayerSlot );
-	ar << byTotalCharSelectPage;	// 총 캐릭터 선택 페이지
+	ar << byTotalCharSelectPage;	// Total character selection pages
 
-	ar << lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage;	// 현재 선택한 페이지
+	ar << lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage;	// Currently selected page
 	// END110520
 #ifdef PASSWORD_RESET_2ND
 
@@ -928,7 +928,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 	}
 	
 	char szQuery[40960] = { 0, };
-	// 인덱스 얻어오기
+	// Get index
 	FLSPrintf( szQuery, _countof( szQuery ), "uspLoadMaxCombatID '%02d'", g_appInfo.dwSys );
 	if( FALSE == qry.Exec( szQuery ) )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return FALSE; }
@@ -937,7 +937,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 	{
 		m_nGuildCombatIndex = qry.GetInt( "MaxNum" );
 		
-		// 가지고온 컴벳 인덱스가 종료한 인덱스 인지 확인
+		// Check whether the fetched combat index is a finished index
 		FLSPrintf( szQuery, _countof( szQuery ), "uspLoadCombatInfo %d, '%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 		if( FALSE == qry.Exec( szQuery ) )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return FALSE; }
@@ -946,7 +946,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 		{
 			int nClose = qry.GetInt( "Status" );
 			
-			if( nClose == 30 || nClose == -100 ) // 길드대전 종료
+			if( nClose == 30 || nClose == -100 ) // Guild war ended
 			{
 				++m_nGuildCombatIndex;
 				FLSPrintf( szQuery, _countof( szQuery ), "uspAddNewCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
@@ -961,7 +961,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 			{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return FALSE; }
 		}
 		
-		// 최종 승리길드 및 연승 얻어오기
+		// Get the final winning guild and win streak
 		FLSPrintf( szQuery, _countof( szQuery ), "uspLoadWinnerGuildInfo %d,'%02d'", m_nGuildCombatIndex-1, g_appInfo.dwSys );
 		if( FALSE == qry.Exec( szQuery ) )
 		{	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );	return FALSE; }
@@ -971,7 +971,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 			m_nWinGuildCount = qry.GetInt( "StraightWin" );
 		}
 
-		// 최종 베스트 플레이어 얻어오기
+		// Get the final best player
 		FLSPrintf( szQuery, _countof( szQuery ), "uspLoadCombatBestPlayer %d,'%02d'", m_nGuildCombatIndex-1, g_appInfo.dwSys );
 		if( FALSE == qry.Exec( szQuery ) )
 		{	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );	return FALSE; }
@@ -980,7 +980,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 			m_uBestPlayer = qry.GetInt( "PlayerID" );
 		}
 		
-		// 참가길드 얻어오기
+		// Get participating guilds
 		FLSPrintf( szQuery, _countof( szQuery ), "uspLoadCombatGuildList %d, '%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 		if( FALSE == qry.Exec( szQuery ) )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return FALSE; }
@@ -1001,7 +1001,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 			}
 		}
 		
-		// 지금 까지 보상 및 참여금을 안받은 길드 및 베스트 플레이어 얻어오기
+		// Get guilds and best players that have not yet received rewards and participation fees
 		m_GCResultValueGuild.clear();
 		m_GCResultValuePlayer.clear();
 		FLSPrintf( szQuery, _countof( szQuery ), "uspLoadCombatUnpaidList '%02d'", g_appInfo.dwSys );
@@ -1011,7 +1011,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 		{
 			char cFlag;
 			cFlag = qry.GetChar( "Flag" );
-			if( cFlag == 'G' )	// 길드
+			if( cFlag == 'G' )	// Guild
 			{
 				__GCRESULTVALUEGUILD ResultValueGuild;
 				ResultValueGuild.nCombatID = qry.GetInt( "CombatID" );
@@ -1020,7 +1020,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 				ResultValueGuild.nReward = qry.GetInt64( "Reward" );
 				m_GCResultValueGuild.push_back( ResultValueGuild );
 			}
-			else				// 플레이어
+			else				// Player
 			{
 				__GCRESULTVALUEPLAYER ResultValuePlayer;
 				ResultValuePlayer.nCombatID = qry.GetInt( "CombatID" );
@@ -1159,8 +1159,8 @@ BOOL CDbManager::GetMyPartyName( CQuery* qry, LPDB_OVERLAPPED_PLUS /*lpDbOverlap
 //          @pAccount       varchar(32),
 //          @pWorldID       int,
 //          @pGold          bigint,
-//          @pLevel         int,  -- 캐릭터 레벨
-//          @pJob           int, -- 캐릭터 직업
+//          @pLevel         int,  -- character level
+//          @pJob           int, -- character job
 //          @pStartDt       char(14),
 //          @pTotalPlayTime int,
 //          @pRemoteIP      varchar(16)
@@ -1171,11 +1171,11 @@ void CDbManager::LogPlayConnect( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	int		iServer_No;				// 서버 번호
-	DWORD	iMap_No;				// 맵 번호
-	char	cIP[16] = { 0, };		// 접속한 넘의 아이피
+	int		iServer_No;				// Server number
+	DWORD	iMap_No;				// Map number
+	char	cIP[16] = { 0, };		// IP of the connecting user
 	DWORD	dConnectTime;
-	DWORD	dSeed;					// 돈
+	DWORD	dSeed;					// Money
 	SYSTEMTIME	siIn;
 	u_long	uidPlayer;
 	char szAccount[MAX_ACCOUNT];
@@ -1302,9 +1302,9 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 
 		FLItemElem* pItemElem = &kSendItem.itemElem;
 
-		if( 0 == strcmp( kSendItem.OneItem, "penya" ) )				// 페냐인지 확인
+		if( 0 == strcmp( kSendItem.OneItem, "penya" ) )				// Check whether it is Penya
 		{
-			// Penya 지급
+			// Give Penya
 			if( SendPenya( qry1, pMover, kSendItem.Item_Count, kSendItem.nNo ) == TRUE )
 			{
 				bResult		= TRUE;
@@ -1314,7 +1314,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 
 				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 				aLogItem.idSendPlayer = pMover->m_idPlayer;
 				aLogItem.idRecvPlayer = 0;
 				//////////////////////////////////////////////////////////////////////////
@@ -1334,7 +1334,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 #endif 
 			}
 		}
-		else	// 아이템 지급
+		else	// Give item
 		{
 			SERIALNUMBER iSerialNumber = SendItem( qry1, pMover, kSendItem );
 			if( iSerialNumber != 0 )
@@ -1345,7 +1345,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 
 				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 				aLogItem.idSendPlayer = pMover->m_idPlayer;
 				aLogItem.idRecvPlayer = 0;
 				//////////////////////////////////////////////////////////////////////////
@@ -1414,9 +1414,9 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 // 			continue;
 // 		}
 // 
-// 		if( 0 == strcmp( SendItemContents.OneItem, "penya" ) )				// 페냐인지 확인
+// 		if( 0 == strcmp( SendItemContents.OneItem, "penya" ) )				// Check whether it is Penya
 // 		{
-// 			// Penya 지급
+// 			// Give Penya
 // 			if( SendPenya( qry1, pMover, SendItemContents.Item_Count, SendItemContents.nNo ) == FALSE )
 // 			{
 // 				FLERROR_LOG( PROGRAM_NAME, _T( "CDbManager::SendItemtoCharacter. PlayerName = %s, Item_Count = %d" )
@@ -1433,7 +1433,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 // 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 // 
 // 			//////////////////////////////////////////////////////////////////////////
-// 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 			aLogItem.idSendPlayer = pMover->m_idPlayer;
 // 			aLogItem.idRecvPlayer = 0;
 // 			//////////////////////////////////////////////////////////////////////////
@@ -1456,7 +1456,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 // 			}
 // #endif 
 // 		}
-// 		else	// 아이템 지급
+// 		else	// Give item
 // 		{
 // 			SERIALNUMBER iSerialNumber = SendItem( qry1, pMover, SendItemContents );
 // 			if( iSerialNumber != 0 )
@@ -1469,7 +1469,7 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 // 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+// 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 				aLogItem.idSendPlayer = pMover->m_idPlayer;
 // 				aLogItem.idRecvPlayer = 0;
 // 				//////////////////////////////////////////////////////////////////////////
@@ -1530,10 +1530,10 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 
 BOOL CDbManager::GetSendItem( CQuery *pQry, __SendItemContents * pSendItemContents )
 {
-	pSendItemContents->nNo = pQry->GetInt( "m_nNo" );										// 유니크 넘버
-	pQry->GetStr( "Item_Name", pSendItemContents->OneItem, _countof( pSendItemContents->OneItem ) );								// 이름
+	pSendItemContents->nNo = pQry->GetInt( "m_nNo" );										// Unique number
+	pQry->GetStr( "Item_Name", pSendItemContents->OneItem, _countof( pSendItemContents->OneItem ) );								// Name
 	
-	pSendItemContents->Item_Count				= pQry->GetInt( "Item_count" );				// 갯수
+	pSendItemContents->Item_Count				= pQry->GetInt( "Item_count" );				// Count
 
 	int nIndex = atoi( pSendItemContents->OneItem );
 	PT_ITEM_SPEC pItemProp = NULL;
@@ -1589,7 +1589,7 @@ BOOL CDbManager::GetSendItem( CQuery *pQry, __SendItemContents * pSendItemConten
 	pSendItemContents->m_dwKeepTime		= pQry->GetInt64( "m_dwKeepTime" ) <= CQuery::CQUERYNULL ? 0 : pQry->GetInt64( "m_dwKeepTime" );
 	
 	//////////////////////////////////////////////////////////////////////////
-	// mirchang_101215 기간제 아이템인데 기간셋팅이 안되어 있는 경우..
+	// mirchang_101215 Case of a time-limited item whose duration is not set..
 	if( pItemElem->IsPeriod() == TRUE && pSendItemContents->m_dwKeepTime == 0 )
 	{
 		PT_ITEM_SPEC pItemPropTmp = pItemElem->GetProp();
@@ -1783,7 +1783,7 @@ SERIALNUMBER CDbManager::SendItem( CQuery *pQry, CMover* pMover, __SendItemConte
 	FLItemElem* pItemElem = &SendItemContents.itemElem;
 	pItemElem->SetSerialNumber();
 
-	// 유지시간 검사
+	// Check duration
 	DWORD dwKeepTime = (DWORD)SendItemContents.m_dwKeepTime;
 	if( pItemElem->IsPeriod() == FALSE && dwKeepTime > 0 )
 	{
@@ -1819,10 +1819,10 @@ SERIALNUMBER CDbManager::SendItem( CQuery *pQry, CMover* pMover, __SendItemConte
 		pItemElem->m_dwKeepTime = dwKeepTime;
 	}
 
-	// 피어싱 검사
+	// Check piercing
 	if( pItemElem->IsSetGeneralPiercingOption() == true )
 	{
-		for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )		// 일반 아이템
+		for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )		// Normal item
 		{
 			if( pItemElem->GetGeneralPiercingItemID( i ) != 0 )
 			{
@@ -1840,7 +1840,7 @@ SERIALNUMBER CDbManager::SendItem( CQuery *pQry, CMover* pMover, __SendItemConte
 
 	if( pItemElem->IsSetUltimatePiercingOption() == true )
 	{
-		for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )		// 얼터멋 웨폰
+		for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )		// Ultimate weapon
 		{
 			if( pItemElem->GetUltimatePiercingItemID( i ) != 0 )
 			{
@@ -1855,10 +1855,10 @@ SERIALNUMBER CDbManager::SendItem( CQuery *pQry, CMover* pMover, __SendItemConte
 			}
 		}
 	}
-	// 피어싱 검사
+	// Check piercing
 
 	//////////////////////////////////////////////////////////////////////////
-	// 현재 타고 있는 비행체 아이템의 자리 보장.
+	// Guarantee a slot for the flying item currently being ridden.
 	if( pMover->m_Inventory.GetEquip( PARTS_RIDE ) != NULL
 		&& pMover->m_Inventory.GetEquip( PARTS_RIDE )->GetProp()->GetInventoryType() == pItemElem->GetProp()->GetInventoryType()
 		&& pMover->m_Inventory.GetEmptyCountByInventoryType( pItemElem->GetProp()->GetInventoryType() ) <= 1 ) {
@@ -1996,7 +1996,7 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 		SERIALNUMBER iSerialNumber = 0;
 		BOOL bIsPenya = FALSE;
 
-		if( 0 == strcmp( item.OneItem, "penya" ) )				// 페냐인지 확인
+		if( 0 == strcmp( item.OneItem, "penya" ) )				// Check whether it is Penya
 		{
 			if( RemovePenya( qry1, pMover, item.Item_Count, item.nNo, item.chState ) == FALSE )
 			{
@@ -2006,12 +2006,12 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 			}
 			bIsPenya = TRUE;
 		}
-		else												// 아이템 삭제
+		else												// Delete item
 		{
 			iSerialNumber	= RemoveItem( qry1, item.nNo, pMover, item.OneItem, item.Item_Count, item.nAbilityOption, item.nItemResist, item.nResistAbilityOption, item.chState );
 		}
 
-		if( bIsPenya )				// 페냐인지 확인
+		if( bIsPenya )				// Check whether it is Penya
 		{
 			//sprintf( OneItem, "SEED" );
 			FLSPrintf( item.OneItem, _countof( item.OneItem ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
@@ -2044,7 +2044,7 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID 추가
+		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 		aLogItem.idSendPlayer = pMover->m_idPlayer;
 		aLogItem.idRecvPlayer = 0;
 		//////////////////////////////////////////////////////////////////////////
@@ -2162,7 +2162,7 @@ BOOL CDbManager::CreateDbWorkers( void )
 			FLTRACE_LOG( PROGRAM_NAME, _T( "DATABASESERVER.EXE\t// TIMEOUT\t// ODBC" ) );
 	}
 
-	m_hIOCPGuild = CreateIoCompletionPort( INVALID_HANDLE_VALUE, NULL, 0, 0 );	// 길드용
+	m_hIOCPGuild = CreateIoCompletionPort( INVALID_HANDLE_VALUE, NULL, 0, 0 );	// For guild
 	m_hThreadGuild = chBEGINTHREADEX( NULL, 0, _GuildThread, (LPVOID)this, 0, &dwThreadId ); 
 
 	if( WaitForSingleObject( s_hHandle, SEC( 3 ) ) == WAIT_TIMEOUT )
@@ -2426,7 +2426,7 @@ void CDbManager::PutThread( void )	// log
 	if( CSerialNumber::GetInstance()->IsInit() == false )
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// TODO 시리얼 넘버를 먼저 할당 받는다.(나중에 구조적으로 이쁘게 수정하자)
+		// TODO Allocate the serial number first. (Let's clean up the structure later)
 		static bool bInitSerialNumber = false;
 		static CMclCritSec csInitSerialNumber;
 
@@ -2594,13 +2594,13 @@ void CDbManager::PutThread( void )	// log
 				SelectSerialNumber( pQueryChar, lpDbOverlappedPlus );
 				break;
 
-			case QM_TELEPORT_MAP_ADD_POINT:			// 텔레포트맵 등록 지점 추가
+			case QM_TELEPORT_MAP_ADD_POINT:			// Add teleport map registration point
 				TeleportMapAddPoint( pQueryChar, pQueryLog, lpDbOverlappedPlus );
 				break;
-			case QM_TELEPORT_MAP_CHG_POINT_NAME:	// 텔레포트맵 등록 지점 이름 변경
+			case QM_TELEPORT_MAP_CHG_POINT_NAME:	// Rename teleport map registration point
 				TeleportMapChgPointName( pQueryChar, pQueryLog, lpDbOverlappedPlus );
 				break;
-			case QM_TELEPORT_MAP_DEL_POINT:			// 텔레포트맵 등록 지점 삭제
+			case QM_TELEPORT_MAP_DEL_POINT:			// Delete teleport map registration point
 				TeleportMapDelPoint( pQueryChar, pQueryLog, lpDbOverlappedPlus );
 				break;
 
@@ -3039,7 +3039,7 @@ void CDbManager::OpenGuild( void )
 	}
 
 	char szSql[1024];		
-	//  길드 가져오기 모두 다~~~
+	//  Get all guilds~~~
 	DBQryGuild( szSql, _countof( szSql ), "S1" );	// ORDER BY
 	if( FALSE == pQuery->Exec( szSql ) )
 	{
@@ -3056,14 +3056,14 @@ void CDbManager::OpenGuild( void )
 		pGuild->m_nLevel						= pQuery->GetInt( "m_nLevel" );
 		pGuild->m_dwContributionPxp				= (DWORD)pQuery->GetInt( "m_nGuildPxp" );
 		pGuild->m_dwLogo						= (DWORD)pQuery->GetInt( "m_dwLogo" );
-		//  권한
+		//  Authority
 		pGuild->m_adwPower[GUD_MASTER]			= 0x000000FF;
 		pGuild->m_adwPower[GUD_KINGPIN]			= (DWORD)pQuery->GetInt( "Lv_1" );
 		pGuild->m_adwPower[GUD_CAPTAIN]			= (DWORD)pQuery->GetInt( "Lv_2" );
 		pGuild->m_adwPower[GUD_SUPPORTER]		= (DWORD)pQuery->GetInt( "Lv_3" );
 		pGuild->m_adwPower[GUD_ROOKIE]			= (DWORD)pQuery->GetInt( "Lv_4" );
 		
-		//  월급량
+		//  Salary amount
 		pGuild->m_adwPenya[GUD_MASTER]			= (DWORD)pQuery->GetInt( "Pay_0" );
 		pGuild->m_adwPenya[GUD_KINGPIN]			= (DWORD)pQuery->GetInt( "Pay_1" );
 		pGuild->m_adwPenya[GUD_CAPTAIN]			= (DWORD)pQuery->GetInt( "Pay_2" );
@@ -3082,7 +3082,7 @@ void CDbManager::OpenGuild( void )
 		pGuild->m_nLose	= pQuery->GetInt( "m_nLose" );
 		g_GuildMng.AddGuild( pGuild );
 	}
-	// 길드 멤버 가지고 오기 ~~ 길드에 따른 멤버들의 정보
+	// Get guild members ~~ member info per guild
 	DBQryGuild( szSql, _countof( szSql ), "S2" );
 	if( FALSE == pQuery->Exec( szSql ) )
 	{
@@ -3124,7 +3124,7 @@ void CDbManager::OpenGuild( void )
 		}
 	}
 #ifdef __GUILDVOTE
-	//	 GUILD 투표 전부 가져오기  GUILD_VOTE_STR 'S1',	@iserverindex
+	//	 Get all GUILD votes  GUILD_VOTE_STR 'S1',	@iserverindex
 	VOTE_QUERYINFO info("S1");
 	DBQryVote( szSql, _countof( szSql ), info );
 	if( pQuery->Exec( szSql ) )
@@ -3146,7 +3146,7 @@ void CDbManager::OpenGuild( void )
 				continue;
 			}
 
-			cbStatus =  static_cast< BYTE >( pQuery->GetInt( "m_cbStatus" ) ); // cbStatus - 투표중:1, 투표완료:2  
+			cbStatus =  static_cast< BYTE >( pQuery->GetInt( "m_cbStatus" ) ); // cbStatus - voting:1, vote completed:2  
 			pQuery->GetStr( "m_szTitle", vote_info.szTitle, _countof( vote_info.szTitle ) );	
 			pQuery->GetStr( "m_szQuestion", vote_info.szQuestion, _countof( vote_info.szQuestion ) );	
 			pQuery->GetStr( "m_szString1", vote_info.szSelections[0], _countof( vote_info.szSelections[0] ) );
@@ -3168,7 +3168,7 @@ void CDbManager::OpenGuild( void )
 	}
 #endif // __GUILDVOTE
 
-	// 길드 랭킹정보 받아오기
+	// Get guild ranking info
 	CGuildRank* pGuildRank = CGuildRank::Instance();
 	pGuildRank->GetRanking(rankingQuery, szSql, _countof( szSql ) );
 
@@ -3244,7 +3244,7 @@ void CDbManager::UpdateGuildLogo( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverl
 
 void CDbManager::UpdateGuildContribution( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
-	BYTE nLevelUp;  // 레벨업 1 : 0( 했으면 1 )
+	BYTE nLevelUp;  // Level up 1 : 0( 1 if done )
 	LONG nMemberLv;
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 	CONTRIBUTION_CHANGED_INFO cci;
@@ -3253,13 +3253,13 @@ void CDbManager::UpdateGuildContribution( CQuery* pQuery, CQuery* pQueryLog, LPD
 	ar >> nMemberLv;
 
 	GUILD_QUERYINFO info("U4");
-	info.idGuild	= cci.idGuild;          // 길드 업뎃 
-	info.nGuildPxp	= cci.dwGuildPxpCount;	// 길드 Pxp
-	info.nGuildGold = cci.dwGuildPenya;		// 길드 Penya
-	info.nLevel		= cci.nGuildLevel;		// 길드 레벨
-	info.idPlayer	= cci.idPlayer;			// 길드멤버 업뎃 
-	info.dwLv1		= cci.dwPenya;			// 공헌 Penya
-	info.dwLv2		= cci.dwPxpCount;		// 공헌 Pxp
+	info.idGuild	= cci.idGuild;          // Guild update 
+	info.nGuildPxp	= cci.dwGuildPxpCount;	// Guild Pxp
+	info.nGuildGold = cci.dwGuildPenya;		// Guild Penya
+	info.nLevel		= cci.nGuildLevel;		// Guild level
+	info.idPlayer	= cci.idPlayer;			// Guild member update 
+	info.dwLv1		= cci.dwPenya;			// Contribution Penya
+	info.dwLv2		= cci.dwPxpCount;		// Contribution Pxp
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	DBQryGuild( szQuery, _countof( szQuery ), info);
@@ -3270,8 +3270,8 @@ void CDbManager::UpdateGuildContribution( CQuery* pQuery, CQuery* pQueryLog, LPD
 
 	if( info.dwLv1 != 0 )	
 	{
-		// 돈을 넣었을경우
-		GUILDLOG_QUERYINFO qi( "L2" );	// 길드 창고 로그
+		// When money was deposited
+		GUILDLOG_QUERYINFO qi( "L2" );	// Guild bank log
 		qi.idGuild = info.idGuild;
 		qi.idPlayer = info.idPlayer;
 		qi.nGuildGold = info.nGuildGold;
@@ -3289,7 +3289,7 @@ void CDbManager::UpdateGuildContribution( CQuery* pQuery, CQuery* pQueryLog, LPD
 		{
 			return;
 		}
-		GUILDLOG_QUERYINFO qi1( "L4" );	// 길드 공헌 로그
+		GUILDLOG_QUERYINFO qi1( "L4" );	// Guild contribution log
 		qi1.idGuild = info.idGuild;
 		qi1.idPlayer = info.idPlayer;
 		qi1.nGuildGold = info.nGuildGold;
@@ -3312,7 +3312,7 @@ void CDbManager::UpdateGuildContribution( CQuery* pQuery, CQuery* pQueryLog, LPD
 	}
 	else
 	{
-		// Pxp를 넣었을 경우
+		// When Pxp was deposited
 		GUILDLOG_QUERYINFO qi2( "L4" );
 		qi2.idGuild = info.idGuild;
 		qi2.idPlayer = info.idPlayer;
@@ -3495,7 +3495,7 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 2. 쿼리문을 생성후 실행한다.
+	// 2. Create the query and execute it.
 	char szSql[128] = { 0, };
 	FLSPrintf(szSql, _countof( szSql ), "GUILD_BANK_STR 'S1','0','%02d'", g_appInfo.dwSys);
 	if( FALSE == pQuery->Exec( szSql ) )
@@ -3531,23 +3531,23 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 
 	do
 	{
-		// 3. 월드 서버에 전송할 패킷을 생성한다.
+		// 3. Create the packet to send to the world server.
 		BEFORESENDDUAL( ar2, PACKETTYPE_GUILD_BANK, DPID_UNKNOWN, DPID_UNKNOWN );
 
-		// 4. 로딩할 길드창고 데이터를 스택에 생성한다.
-	//	CItemContainer<FLItemElem>	GuildBank;	// 길드 창고
-		int							nGoldGuild; // 길드 Credit
+		// 4. Create the guild bank data to load on the stack.
+	//	CItemContainer<FLItemElem>	GuildBank;	// Guild bank
+		int							nGoldGuild; // Guild Credit
 		int							nGuildId	= 0;
 //		int							nBufsize	= 0;
 		int							nCount		= 0;
 		ptrdiff_t					nCountTag	= ar2.ReserveSpace( sizeof( nCount ) );
 
-		// 5. 쿼리한 결과를 저장한다.
+		// 5. Store the query result.
 		//while( bFetch = pQuery->Fetch() )
 		for( bFetch = pQuery->Fetch(); bFetch == TRUE ; bFetch = pQuery->Fetch() )
 		{
 			nCount++;
-			CItemContainer<FLItemElem>	GuildBank;	// 길드 창고
+			CItemContainer<FLItemElem>	GuildBank;	// Guild bank
 			GuildBank.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_GUILD_BANK, MAX_GUILDBANK );
 	//		GuildBank.Clear();
 			
@@ -3586,7 +3586,7 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 // 				IndexItem = GetOneItem( &BufItemElem, Bank, &CountStr );
 // 				if( IndexItem == -1 )
 // 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 없음. %d, %d" ), nGuildId, BufItemElem.m_dwItemId );
+// 					FLERROR_LOG( PROGRAM_NAME, _T( "No property. %d, %d" ), nGuildId, BufItemElem.m_dwItemId );
 // 				}
 // 				else
 // 				{
@@ -3706,10 +3706,10 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 			if( nCount >= 1000 )
 				break;
 		}
-		// 패킷 헤더를 설정한다.
+		// Set the packet header.
 		ar2.WriteReservedSpace( nCountTag, &nCount, sizeof( nCount ) );
 
-		// 패킷을 월드서버에 전송한다.
+		// Send the packet to the world server.
 		SEND( ar2, CDPTrans::GetInstance(), lpDbOverlappedPlus->dpid );
 
 // 		if( bFetch == FALSE )
@@ -3722,24 +3722,24 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 void CDbManager::UpdateGuildBankUpdate( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr							ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
-	CItemContainer<FLItemElem>	GuildBank;	// 길드 창고
-	int							nGoldGuild; // 길드 Credit
+	CItemContainer<FLItemElem>	GuildBank;	// Guild bank
+	int							nGoldGuild; // Guild Credit
 	int							nGuildId	= 0;
 	BYTE						cbUpdateContribution;
 	u_long						idPlayer, idLogPlayer;
 	int							nMode;		// GUILD_PUT_ITEM, GUILD_GET_ITEM, GUILD_PUT_PENYA, GUILD_GET_PENYA, GUILD_CLOAK
-	DWORD						dwItemId;	// 아이템 아이디
-	int							nItemCount; // 아이템 갯수
-	int							nAbilityOption;	// 옵션
-	SERIALNUMBER				iSerialNumber;	// 유니크 넘버
-	DWORD						dwPenya;	// 거래 페냐량
+	DWORD						dwItemId;	// Item ID
+	int							nItemCount; // Item count
+	int							nAbilityOption;	// Option
+	SERIALNUMBER				iSerialNumber;	// Unique number
+	DWORD						dwPenya;	// Trade Penya amount
 	GuildBank.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_GUILD_BANK, MAX_GUILDBANK );
 
 	ar >> nGuildId;
 	ar >> nGoldGuild;
 	GuildBank.Deserialize(ar);
-	ar >> cbUpdateContribution;	// 길드멤버 공헌페냐를 변경해야 하는가?
-	ar >> idPlayer;				// 뱅크를 업뎃한 플레이어
+	ar >> cbUpdateContribution;	// Should the guild member's contributed Penya be changed?
+	ar >> idPlayer;				// Player who updated the bank
 	ar >> nMode;
 	ar >> dwItemId;
 	ar >> nAbilityOption;
@@ -3747,8 +3747,8 @@ void CDbManager::UpdateGuildBankUpdate( CQuery* pQuery, CQuery* pQueryLog, LPDB_
 	ar >> nItemCount;
 	ar >> dwPenya;
 
-	idLogPlayer = idPlayer;		// 로그에 남길 주체자
-	if( cbUpdateContribution != 1 )	// 망토를 산경우에는 공헌도를 감소하지 않는다.
+	idLogPlayer = idPlayer;		// Actor to record in the log
+	if( cbUpdateContribution != 1 )	// Contribution is not reduced when a cloak was bought.
 		idPlayer = 0;
 
 //	ItemContainerStruct icsGuildBank;
@@ -3775,28 +3775,28 @@ void CDbManager::UpdateGuildBankUpdate( CQuery* pQuery, CQuery* pQueryLog, LPDB_
 	switch( nMode )
 	{
 	case GUILD_PUT_ITEM:
-		qi.pszState = "A";		// 아이템 넣기
+		qi.pszState = "A";		// Put item in
 		qi.nItem	= dwItemId;
 		qi.nAbilityOption = nAbilityOption;
 		qi.iUniqueNo = iSerialNumber;
 		qi.nItem_count = nItemCount;
 		break;
 	case GUILD_GET_ITEM:
-		qi.pszState = "D";		// 아이템 빼기
+		qi.pszState = "D";		// Take item out
 		qi.nItem	= dwItemId;
 		qi.nAbilityOption = nAbilityOption;
 		qi.iUniqueNo = iSerialNumber;
 		qi.nItem_count = nItemCount;
 		break;
 	case GUILD_CLOAK:
-		qi.pszState = "C";		// 망토 생성
+		qi.pszState = "C";		// Create cloak
 		qi.nItem	= dwItemId;
 		qi.nAbilityOption = nAbilityOption;
 		qi.iUniqueNo = iSerialNumber;
 		qi.nItem_count = nItemCount;
 		break;
 	case GUILD_GET_PENYA:
-		qi.pszState = "O";		// 돈 빼기
+		qi.pszState = "O";		// Take money out
 		qi.nItem	= dwPenya;
 		break;
 	case GUILD_QUERY_REMOVE_GUILD_BANK:
@@ -3854,7 +3854,7 @@ void CDbManager::AddGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 			idVote = (u_long)pQuery->GetInt( "m_idVote" );
 		}
 	}
-	// 성공이던지, 실패이던지 패킷을 보낸다.
+	// Send the packet whether it succeeded or failed.
 	VOTE_INSERTED_INFO	info;
 	info.idGuild = idGuild;
 	info.idVote = idVote;
@@ -3865,7 +3865,7 @@ void CDbManager::AddGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 	g_dpCoreSrvr.SendAddVoteResult( info );
 }
 
-// 투표제거 
+// Remove vote 
 void CDbManager::RemoveGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -3880,7 +3880,7 @@ void CDbManager::RemoveGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverl
 	pQuery->Exec( szQuery );
 }
 
-// 투표 종료 
+// End vote 
 void CDbManager::CloseGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -3895,7 +3895,7 @@ void CDbManager::CloseGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverla
 	pQuery->Exec( szQuery );
 }
 
-//투표하기 
+//Cast vote 
 void CDbManager::CastGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -3977,7 +3977,7 @@ void CDbManager::WarEnd( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS
 
 //	@im_idGuild,@im_idPlayer(f_idPlayer),@iserverindex,@im_nGuildGold(m_nCurExp),@im_nLevel(m_nGetExp), 
 //	@im_GuildLv(m_nCurPenya),@iGuildPoint(m_nGetPenya),'',@iState,@im_Item(m_idWar),'',0,0,0,@is_date
-//	LOG_GUILD_STR 'L5','000001', '000001','01',100,10,100,10,'','1',9,'',0,0,0,'20040717123012' @iState : 1 승 2
+//	LOG_GUILD_STR 'L5','000001', '000001','01',100,10,100,10,'','1',9,'',0,0,0,'20040717123012' @iState : 1 win 2
 	LPCTSTR szState[2];
 
 	switch( nType )
@@ -4085,14 +4085,14 @@ void CDbManager::UpdateGuildRanking( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 {
 	CAr	ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	// 길드 랭크 정보를 받아온다.
+	// Get guild rank info.
 	CGuildRank* pGuildRank = CGuildRank::Instance();
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	pGuildRank->GetRanking( pQuery, szQuery, _countof( szQuery ) );
 	
-	// 길드 랭크 정보가 Refresh 되었을때..
-	// Core서버에게 정보를 보내준다.
+	// When guild rank info was refreshed..
+	// Send the info to the Core server.
 	CDPTrans::GetInstance()->SendUpdateGuildRankFinish();
 }
 
@@ -4101,7 +4101,7 @@ void CDbManager::UpdateGuildRankingDB( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDb
 {
 	CAr	ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 	
-	// 길드 랭크 정보를 받아온다.
+	// Get guild rank info.
 	CGuildRank* pGuildRank = CGuildRank::Instance();
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
@@ -4109,13 +4109,13 @@ void CDbManager::UpdateGuildRankingDB( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDb
 	pGuildRank->RankingDBUpdate( pQuery, szQuery, _countof( szQuery ) );
 	pGuildRank->GetRanking( pQuery, szQuery, _countof( szQuery ) );
 	
-	// 길드 랭크 정보가 Refresh 되었을때..
-	// Core서버에게 정보를 보내준다.
+	// When guild rank info was refreshed..
+	// Send the info to the Core server.
 	CDPTrans::GetInstance()->SendUpdateGuildRankFinish();	
 }
 
 
-// 쪽지를 ar에 기록한다.
+// Record the note in ar.
 void CDbManager::WriteTag(CAr &ar, int count, const TAG_ENTRY* tags)
 {
 	short nTagCount = static_cast< short >( count );
@@ -4126,9 +4126,9 @@ void CDbManager::WriteTag(CAr &ar, int count, const TAG_ENTRY* tags)
 	{
 		pEntry = &tags[i];
 
-		ar << pEntry->idFrom;					// 보낸사람 
-		ar << pEntry->dwDate;					// 보낸시각 
-		ar.WriteString( pEntry->szString );		// 쪽지 내용 
+		ar << pEntry->idFrom;					// Sender 
+		ar << pEntry->dwDate;					// Send time 
+		ar.WriteString( pEntry->szString );		// Note content 
 	}
 }
 
@@ -4152,9 +4152,9 @@ int CDbManager::SelectTag( CQuery* qry, LPDB_OVERLAPPED_PLUS /*lpDbOverlappedPlu
 	{
 		TAG_ENTRY *pEntry = &tags[count];
 
-		pEntry->idFrom = qry->GetInt( "f_idPlayer" );	// 보낸사람 
-		pEntry->dwDate = qry->GetInt( "CreateTime" );	// 보낸시각 
-		qry->GetStr( "m_Message", pEntry->szString, _countof( pEntry->szString ) );	// 메세지 
+		pEntry->idFrom = qry->GetInt( "f_idPlayer" );	// Sender 
+		pEntry->dwDate = qry->GetInt( "CreateTime" );	// Send time 
+		qry->GetStr( "m_Message", pEntry->szString, _countof( pEntry->szString ) );	// Message 
 
 		if( ++count >= MAX_TAGS )
 			break;
@@ -4173,7 +4173,7 @@ void CDbManager::InsertTag( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	arRead.ReadString( szString, _countof( szString ) );
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d %d %s" ), idFrom, idTo, szString );
-	//TAG_STR 'A1','000001','01','000002','안녕하세요?'
+	//TAG_STR 'A1','000001','01','000002','Hello?'
 	
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ),
@@ -4194,9 +4194,9 @@ void CDbManager::InsertTag( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	{
 		int nError = qry->GetInt( "fError" );
 		if (nError == 1)	
-			g_dpCoreSrvr.SendTagResult(idFrom, 0);	// 쪽지가 20개를 초과했어요
+			g_dpCoreSrvr.SendTagResult(idFrom, 0);	// Notes exceeded 20
 		else
-			g_dpCoreSrvr.SendTagResult(idFrom, 1);	// 성공 
+			g_dpCoreSrvr.SendTagResult(idFrom, 1);	// Success 
 	}
 }
 
@@ -4234,10 +4234,10 @@ void CDbManager::SchoolReport( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 	SCHOOL_ENTRY school[MAX_SCHOOL];
 	ar.Read( &school, sizeof(SCHOOL_ENTRY) * MAX_SCHOOL );
 /*
-	[200407_1_SCHOOL_TBL]  저장하기
+	[200407_1_SCHOOL_TBL]  Save
 	 ex ) 
 	 [200407_1_SCHOOL_STR] @iranking,@im_szGuild,@isurvivor
-	 [200407_1_SCHOOL_STR] 1,'대원외국어고등학교',12
+	 [200407_1_SCHOOL_STR] 1,'Daewon Foreign Language High School',12
 */
 	for( int i = 0; i < MAX_SCHOOL; i++ )
 	{
@@ -4253,7 +4253,7 @@ void CDbManager::SchoolReport( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 	}
 }
 
-// szDst에 comma를 붙이고 16진수로 변환된 문자열을 붙인다.
+// Append a comma to szDst and then append the string converted to hexadecimal.
 void CDbManager::SetStrDBFormat( char* szDst, size_t cchDst, const char* szSrc )
 {
 	size_t nDstLen = strlen( szDst );
@@ -4842,9 +4842,9 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 //			"%d, %d, %d, %d, %d"
 //			",%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
 //			",%d"
-//			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-//			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-//			",%d"	// 추가 피어싱 사이즈
+//			",%d, %d, %d, %d, %d"	// additional piercing items
+//			",%d, %d, %d, %d, %d"	// additional piercing items
+//			",%d"	// additional piercing size
 //			")}",
 //
 //			pMail->m_nMail, g_appInfo.dwSys, idReceiver, pMail->m_idSender, pMail->m_nGold, pMail->m_tmCreate, pMail->m_byRead,
@@ -4869,9 +4869,9 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 //			"%d, %d, %d, %d, %d"
 //			",%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
 //			",%d"
-//			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-//			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-//			",%d"	// 추가 피어싱 사이즈
+//			",%d, %d, %d, %d, %d"	// additional piercing items
+//			",%d, %d, %d, %d, %d"	// additional piercing items
+//			",%d"	// additional piercing size
 //			")}",
 //
 //			pMail->m_nMail, g_appInfo.dwSys, idReceiver, pMail->m_idSender, pMail->m_nGold, pMail->m_tmCreate, pMail->m_byRead,
@@ -4956,9 +4956,9 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 // 			"%d, %d, %d, %d, %d"
 // 			",%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
 // 			",%d"
-// 			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-// 			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-// 			",%d"	// 추가 피어싱 사이즈
+// 			",%d, %d, %d, %d, %d"	// additional piercing items
+// 			",%d, %d, %d, %d, %d"	// additional piercing items
+// 			",%d"	// additional piercing size
 // 			")}",
 // 
 // 			pMail->m_nMail, g_appInfo.dwSys, idReceiver, pMail->m_idSender, pMail->m_nGold, pMail->m_tmCreate, pMail->m_byRead,
@@ -4983,9 +4983,9 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 // 			"%d, %d, %d, %d, %d"
 // 			",%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d"
 // 			",%d"
-// 			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-// 			",%d, %d, %d, %d, %d"	// 추가 피어싱 아이템
-// 			",%d"	// 추가 피어싱 사이즈
+// 			",%d, %d, %d, %d, %d"	// additional piercing items
+// 			",%d, %d, %d, %d, %d"	// additional piercing items
+// 			",%d"	// additional piercing size
 // 			")}",
 // 
 // 			pMail->m_nMail, g_appInfo.dwSys, idReceiver, pMail->m_idSender, pMail->m_nGold, pMail->m_tmCreate, pMail->m_byRead,
@@ -5553,7 +5553,7 @@ void CDbManager::SerializeGuildCombat( CAr & ar )
 }
 void CDbManager::SerializeResultValue( CAr & ar )
 {
-	// 길드 보상 관련 정보 주기
+	// Give guild reward info
 	ar << (u_long)m_GCResultValueGuild.size();
 	for( DWORD veci = 0 ; veci < m_GCResultValueGuild.size() ; ++veci )
 	{
@@ -5563,7 +5563,7 @@ void CDbManager::SerializeResultValue( CAr & ar )
 		ar << ResultValueGuild.nReturnCombatFee;
 		ar << ResultValueGuild.nReward;
 	}
-	// 베스트 플레이어 보상 관련 정보 주기
+	// Give best player reward info
 	ar << (u_long)m_GCResultValuePlayer.size();
 	for( DWORD veci = 0 ; veci < m_GCResultValuePlayer.size() ; ++veci )
 	{
@@ -5576,7 +5576,7 @@ void CDbManager::SerializeResultValue( CAr & ar )
 }
 void CDbManager::SerializePlayerPoint( CAr & ar )
 {
-	// 길드대전 개인 포인트
+	// Guild war personal points
 	ar << (u_long)m_vecGCPlayerPoint.size();
 	for( DWORD veci = 0 ; veci < m_vecGCPlayerPoint.size() ; ++veci )
 	{
@@ -5614,13 +5614,13 @@ void CDbManager::SerializeWanted( CQuery* pQuery, CAr& out )
 	while( pQuery->Fetch() )
 	{
 		idPlayer = pQuery->GetInt( "m_idPlayer" );		// 
-		pQuery->GetStr( "m_szName", szPlayer, _countof( szPlayer ) );			// 현상범 이름 
-		penya = pQuery->GetInt64( "penya" );			// 현상금액 
-		pQuery->GetStr( "s_date", szDate, _countof( szDate ) );				// 만기일 
-		pQuery->GetStr( "szMsg", szBuffer, _countof( szBuffer ) );			// 십자평 
+		pQuery->GetStr( "m_szName", szPlayer, _countof( szPlayer ) );			// Wanted criminal name 
+		penya = pQuery->GetInt64( "penya" );			// Bounty amount 
+		pQuery->GetStr( "s_date", szDate, _countof( szDate ) );				// Expiration date 
+		pQuery->GetStr( "szMsg", szBuffer, _countof( szBuffer ) );			// Ten-character comment 
 
 		GetStrTime( &date, szDate );
-		memcpy( szMsg, szBuffer, WANTED_MSG_MAX );		// 잘못된 데이타를 막기위한 코드 
+		memcpy( szMsg, szBuffer, WANTED_MSG_MAX );		// Code to prevent invalid data 
 		szMsg[WANTED_MSG_MAX] = '\0';
 
 		out << idPlayer;
@@ -5676,10 +5676,10 @@ BOOL CDbManager::OpenWanted( CAr& ar )
 }
 
 //	WANTED_STR @iGu,@m_idPlayer,@serverindex,@penya,@szMsg
-//	@iGu = 'S1' 현상범 리스트 얻기 (@m_idPlayer,@serverindex ) 
-//	@iGu = 'A1' 현상금 걸기 (@m_idPlayer,@serverindex,@penya,@szMsg ) 
-//	@iGu = 'D1' 현상범 제거 (@m_idPlayer,@serverindex) 
-//	현상금 시스템 디비 처리를 한다.
+//	@iGu = 'S1' Get wanted criminal list (@m_idPlayer,@serverindex ) 
+//	@iGu = 'A1' Place bounty (@m_idPlayer,@serverindex,@penya,@szMsg ) 
+//	@iGu = 'D1' Remove wanted criminal (@m_idPlayer,@serverindex) 
+//	Handle the bounty system DB processing.
 void CDbManager::WantedOperation( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -5693,7 +5693,7 @@ void CDbManager::WantedOperation( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverl
 	ar >> byReqType;
 	ar >> idPlayer;
 	ar >> nGold;
-	ar >> nEnd;					// 사용하지 않는다.
+	ar >> nEnd;					// Not used.
 	ar.ReadString( szMsg, _countof( szMsg ) );
 
 	WANTED_QUERYINFO info( NULL );
@@ -5806,7 +5806,7 @@ void CDbManager::OutGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverla
 void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
-	// 길드 보상 및 출전 페냐 소멸
+	// Guild reward and entry Penya forfeited
 	for( DWORD veci = 0 ; veci < m_GCResultValueGuild.size() ; ++veci )
 	{
 		__GCRESULTVALUEGUILD ResultValueGuild = m_GCResultValueGuild.at( veci );
@@ -5819,7 +5819,7 @@ void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 	}
 	m_GCResultValueGuild.clear();
 
-	// 베스트 플레이어 보상
+	// Best player reward
 	for( DWORD veci = 0 ; veci < m_GCResultValuePlayer.size() ; ++veci )
 	{
 		__GCRESULTVALUEPLAYER ResultValuePlayer = m_GCResultValuePlayer.at( veci );
@@ -5831,7 +5831,7 @@ void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 	}
 	m_GCResultValueGuild.clear();
 	
-	// 대전 전쟁 시작
+	// Guild war start
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspStartCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
@@ -5841,13 +5841,13 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 
-	// 대전 종료
+	// Guild war end
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspEndCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
 	
-/*	// 베스트 플레이어 저장
+/*	// Save best player
 	u_long uBestPlayer;
 	u_long uBestPlayerGuild;
 	DWORD dwBestPlayerPrize;
@@ -5871,7 +5871,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	u_long uidGuild, uSizeGuild;
 	__int64 nPrize;
 	DWORD dwReturnPenya;
-	// 길드 저장
+	// Save guild
 	ar >> uSizeGuild;
 	for( DWORD i = 0 ; i < uSizeGuild ; ++i )
 	{
@@ -5886,7 +5886,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 		if( FALSE == pQuery->Exec( szQuery ) )
 		{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
 
-		// 플레이어 저장
+		// Save player
 		u_long uSizePlayer;
 		u_long uidPlayer;
 		int nPlayerPoint;
@@ -5913,13 +5913,13 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	m_vecGuildCombat.clear();
 	++m_nGuildCombatIndex;
 
-	// 다음대전 시작
+	// Start next war
 	memset( szQuery, 0, sizeof( szQuery ) );
 	FLSPrintf( szQuery, _countof( szQuery ), "uspAddNewCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
 
-	// 보상 및 참여금을 안받은 길드 및 베스트 플레이어 얻어오기
+	// Get guilds and best players that have not received rewards and participation fees
 	m_GCResultValueGuild.clear();
 	m_GCResultValuePlayer.clear();
 	memset( szQuery, 0, sizeof( szQuery ) );
@@ -5930,7 +5930,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	{
 		char cFlag;
 		cFlag = pQuery->GetChar( "Flag" );
-		if( cFlag == 'G' )	// 길드
+		if( cFlag == 'G' )	// Guild
 		{
 			__GCRESULTVALUEGUILD ResultValueGuild;
 			ResultValueGuild.nCombatID = pQuery->GetInt( "CombatID" );
@@ -5939,7 +5939,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 			ResultValueGuild.nReward = pQuery->GetInt64( "Reward" );
 			m_GCResultValueGuild.push_back( ResultValueGuild );
 		}
-		else				// 플레이어
+		else				// Player
 		{
 			__GCRESULTVALUEPLAYER ResultValuePlayer;
 			ResultValuePlayer.nCombatID = pQuery->GetInt( "CombatID" );
@@ -5950,7 +5950,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 		}
 	}	
 	
-	// 개인 포인트 가지고 오기
+	// Get personal points
 	m_vecGCPlayerPoint.clear();
 	memset( szQuery, 0, sizeof( szQuery ) );
 	FLSPrintf( szQuery, _countof( szQuery ), "uspRankGuildCombatPlayer '%02d'", g_appInfo.dwSys );
@@ -6065,8 +6065,8 @@ BOOL CDbManager::CanJoin( LPCTSTR szAccount, ACCOUNT_CACHE* pAccountCache )
 	time_t t	= ::time( NULL );
 	if( pAccountCache->IsPlaying() )
 	{
-		// 멀티 서버 번호가 초기화되지 않는 경우가 있다.
-		// 종료 후 시간이 3분 이상 경과 되었다면 허용한다.
+		// The multi server number may not be initialized.
+		// Allow if 3 minutes or more have passed since the end.
 		if( t > pAccountCache->m_tmPrevent + 180 )
 		{
 			pAccountCache->ChangeMultiServer( 0 );
@@ -6078,7 +6078,7 @@ BOOL CDbManager::CanJoin( LPCTSTR szAccount, ACCOUNT_CACHE* pAccountCache )
 		}
 	}
 
-	if( t > pAccountCache->m_tmPrevent )	// 일반 
+	if( t > pAccountCache->m_tmPrevent )	// Normal 
 	{
 		return TRUE;
 	}
@@ -6687,7 +6687,7 @@ BOOL CDbManager::LoadPost( void )
 		return FALSE;
 	}
 
-	// 우편 무결성 검사
+	// Mail integrity check
 	std::set<int>	setnMail;
 	int	nTotal	= 0;
 
@@ -6716,7 +6716,7 @@ BOOL CDbManager::LoadPost( void )
 
 		if( !CPlayerDataCenter::GetInstance()->GetPlayerData( idReceiver ) )
 		{
-			idReceiver	= pMail->m_idSender;	// pMail->m_idSender가 없는 경우는?
+			idReceiver	= pMail->m_idSender;	// What if pMail->m_idSender does not exist?
 			pMail->m_idSender	= 0;
 		}
 
@@ -7775,21 +7775,21 @@ void CDbManager::LoadGC1to1TenderGuild( CQuery* pQuery, LPDB_OVERLAPPED_PLUS /*l
 	std::vector< CGuildCombat1to1Mng::__GC1TO1TENDER > vecTenderFailGuild;
 	
 	char szQuery[MAX_QUERY_SIZE] = {0,};
-	// 인덱스 얻어오기
+	// Get index
 	FLSPrintf( szQuery, _countof( szQuery ), "usp_Guild_Combat_1to1_CombatID '%02d'", g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 	
 	if( pQuery->Fetch() )
 	{
-		prj.m_GuildCombat1to1.m_nCombatId = pQuery->GetInt( "CombatID" );	// 가장 최근 combatId
+		prj.m_GuildCombat1to1.m_nCombatId = pQuery->GetInt( "CombatID" );	// Most recent combatId
 		
-		// 입찰 길드
+		// Bidding guild
 		FLSPrintf( szQuery, _countof( szQuery ), "usp_Guild_Combat_1to1_Tender '%02d', %d, '%06d', %d, '%c', '%s'",
 				g_appInfo.dwSys, prj.m_GuildCombat1to1.m_nCombatId, 0, 0, ' ', "S1" );
 		if( FALSE == pQuery->Exec( szQuery ) )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
-		while( pQuery->Fetch() )	// 입찰 길드 목록
+		while( pQuery->Fetch() )	// Bidding guild list
 		{
 			CGuildCombat1to1Mng::__GC1TO1TENDER gc1to1Tender;
 			gc1to1Tender.ulGuildId = pQuery->GetInt( "m_idGuild" );
@@ -7797,7 +7797,7 @@ void CDbManager::LoadGC1to1TenderGuild( CQuery* pQuery, LPDB_OVERLAPPED_PLUS /*l
 
 			vecTenderGuild.push_back( gc1to1Tender );
 		}
-		for( DWORD i=0; i<vecTenderGuild.size(); i++ )	// 입찰 길드 선수 목록
+		for( DWORD i=0; i<vecTenderGuild.size(); i++ )	// Bidding guild player list
 		{
 			FLSPrintf( szQuery, _countof( szQuery ), "usp_Guild_Combat_1to1_Battle_Person '%02d', %d, '%06d', '%07d', %d, '%c', '%s'",
 					g_appInfo.dwSys, prj.m_GuildCombat1to1.m_nCombatId, vecTenderGuild.at( i ).ulGuildId, 0, 0, ' ', "S1" );
@@ -7807,7 +7807,7 @@ void CDbManager::LoadGC1to1TenderGuild( CQuery* pQuery, LPDB_OVERLAPPED_PLUS /*l
 				vecTenderGuild.at( i ).vecMemberId.push_back( pQuery->GetInt( "m_idPlayer" ) );
 		}
 
-		// 입찰 실패 길드
+		// Failed bidding guilds
 		FLSPrintf( szQuery, _countof( szQuery ), "usp_Guild_Combat_1to1_Tender '%02d', %d, '%06d', %d, '%c', '%s'",
 				g_appInfo.dwSys, prj.m_GuildCombat1to1.m_nCombatId, 0, 0, ' ', "S2" );
 		if( FALSE == pQuery->Exec( szQuery ) )
@@ -8026,7 +8026,7 @@ void CDbManager::GuildBankLogView( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 	}
 }
 
-// 봉인을 하겠다고 요청. 계정 내 캐릭이 2개 이상 있는지 체크.
+// Request to seal. Check whether there are 2 or more characters in the account.
 void CDbManager::SealChar( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -8412,15 +8412,15 @@ void	CDbManager::ExecCooperativeContributions_Contribute( CQuery* pQuery, LPDB_O
 
 			BEFORESENDDUAL( out, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK, DPID_UNKNOWN, DPID_UNKNOWN );
 			ack.dwContiributionCount	= pQuery->GetInt( "dwContributedCount" );
-			const /*T_W2DB_PACKET_CONTRIBUTE_ACK::*/E_DB_REWARD_ITEM_RESULT eRewardItem_ret= static_cast< E_DB_REWARD_ITEM_RESULT >( pQuery->GetInt( "iRewardSP_Return" ) );				// iReturn 은 usp_CooperativeContributions_TryRewardItem의 리턴값을 가공한 것이다.
+			const /*T_W2DB_PACKET_CONTRIBUTE_ACK::*/E_DB_REWARD_ITEM_RESULT eRewardItem_ret= static_cast< E_DB_REWARD_ITEM_RESULT >( pQuery->GetInt( "iRewardSP_Return" ) );				// iReturn is a processed version of the return value of usp_CooperativeContributions_TryRewardItem.
 			out.Write( &ack, sizeof( ack ) );
 
 			switch( eRewardItem_ret )
 			{
-			case DBRST_FAIL:				//보상 시도 실패
-			case DBRST_SUCCESS:				//보상 시도 성공
-			case DBRST_ALREADY_REWARD:		//이미 보상
-			case DBRST_IGNORE:				//보상 시도 실패
+			case DBRST_FAIL:				//Reward attempt failed
+			case DBRST_SUCCESS:				//Reward attempt succeeded
+			case DBRST_ALREADY_REWARD:		//Already rewarded
+			case DBRST_IGNORE:				//Reward attempt failed
 				__noop;
 				break;
 			default:
@@ -8612,7 +8612,7 @@ void	CDbManager::ExecRecord_DungeonBestCompleteTime( CQuery* pQuery, CQuery * pQ
 	req.nWeeklyRank		= 0;
 
 
-	//완료 시간 기록( 랭킹DB )
+	//Record completion time ( ranking DB )
 	if( req.bSuccess == TRUE )
 	{
 		char szQuery[ MAX_QUERY_SIZE ] = { 0 };
@@ -8641,14 +8641,14 @@ void	CDbManager::ExecRecord_DungeonBestCompleteTime( CQuery* pQuery, CQuery * pQ
 		CDPTrans::GetInstance()->SendDungeonBestCompleteTimeAck( lpDbOverlappedPlus->dpid, req );
 	}
 
-	//LogDB 기록
+	//Record in LogDB
 	if( req.tmStartedDate == INVALID_DATETIME || req.tmFinishedDate == INVALID_DATETIME )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATETIME s(%I64u), f(%I64u) ]" ), req.tmStartedDate.value, req.tmFinishedDate.value );
 		return;
 	}
 
-	//로그 기록
+	//Record log
 	char szLogQuery[ MAX_QUERY_SIZE ] = { 0 };
 	FLSPrintf( szLogQuery, _countof( szLogQuery ), "uspRecord_DungeonBestPlayTime_Log '%06d', '%02d', %u, %d, %u, '%s', '%s', %d"
 		, req.dwGuildID, g_appInfo.dwSys, req.dwWorldID, req.eDungeonLevel, req.dwCompleteTimeTick
@@ -8681,7 +8681,7 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 
 	for( int eDungeonLevel = 0; eDungeonLevel < T_PACKET_COLOSSEUM_GET_RANKING_INFO::DUNGEON_LEVEL_MAX; ++eDungeonLevel )
 	{
-		//랭킹 가져오기		tblDungeonTimeTopRecord_Weekly
+		//Get ranking		tblDungeonTimeTopRecord_Weekly
 		for( int kind = 0; kind < RANKING_KIND_MAX; ++kind )
 		{
 			char szQuery[ MAX_QUERY_SIZE ] = { 0 };
@@ -8698,7 +8698,7 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 				continue;
 			}
 
-			//자신 정보 가져오기
+			//Get own info
 			//pQuery->GetInt( "m_rank" );
 			char szGuild[ MAX_G_NAME ] = { 0 };
 			pQuery->GetStr( "m_szGuild", szGuild, _countof( szGuild ) );
@@ -8728,7 +8728,7 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 				continue;
 			}
 
-			//top 5 가져오기
+			//Get top 5
 			for( int i = 0; ( pQuery->Fetch() != FALSE ) && i < T_COLOSSEUM_RANKING::RANKING_MAX; ++i )
 			{
 				pQuery->GetInt( "m_rank" );
@@ -10186,7 +10186,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 //
 //	//const int nError		= pQuery->GetInt( "nError" );
-//	//if( nError != CQuery::CQUERYNOCOL )		//에러가 있다면
+//	//if( nError != CQuery::CQUERYNOCOL )		//if there is an error
 //	//{
 //	//	switch ( nError )
 //	//	{
@@ -10280,7 +10280,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	FLPacketWDB_RegistedInfoListAck ack;
 //	ack.m_uPlayerID				= req.m_uPlayerID;
 //
-//	// 첫번째 쿼리결과를 채운다.
+//	// Fill in the first query result.
 //	while( pQuery->Fetch() == TRUE )		// NO_DATA
 //	{ 
 //		int nSerialNumberStatus			= 0;
@@ -10344,7 +10344,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //
 //	if( pQuery->Fetch() == FALSE )		// NO_DATA
 //	{ 
-//		////이미 삭제된 데이터 입니다.
+//		////This data has already been deleted.
 //		//ack.m_eResult		= FLPacketWDB_GetPriceAck::E_ALREADY_DELETE;
 //		//CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
@@ -10358,7 +10358,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 //
 //	//const int nError		= pQuery->GetInt( "nError" );
-//	//if( nError != CQuery::CQUERYNOCOL )		//에러가 있다면
+//	//if( nError != CQuery::CQUERYNOCOL )		//if there is an error
 //	//{
 //	//	switch ( nError )
 //	//	{
@@ -10480,7 +10480,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//	ack.m_eResult				= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
 //	//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
-//		// Logging & 골드 복구
+//		// Logging & restore gold
 //		LogItemInfo info;
 //		FLItemElem kItemElem;
 //		MakeItemLogInfo( info, "s", "ConsignmentSale Buy-RecoverPrice", req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, req.m_nPrice );
@@ -10497,7 +10497,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
 //		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
-//		// Logging & 골드 복구
+//		// Logging & restore gold
 //		LogItemInfo info;
 //		FLItemElem kItemElem;
 //		MakeItemLogInfo( info, "s", "ConsignmentSale Buy-RecoverPrice", req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, req.m_nPrice );
@@ -10510,7 +10510,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //
 //
 //	//const int nError		= pQuery->GetInt( "nError" );
-//	//if( nError != CQuery::CQUERYNOCOL )		//에러가 있다면
+//	//if( nError != CQuery::CQUERYNOCOL )		//if there is an error
 //	//{
 //	//	switch ( nError )
 //	//	{
@@ -10528,7 +10528,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //
 //	//	FLERROR_LOG( PROGRAM_NAME, _T( "[ CRITICAL - PROCESSING TIME 40SEC OVER(%s) ]" ), szQuery );
 //
-//	//	// Logging & 골드 복구
+//	//	// Logging & restore gold
 //	//	LogItemInfo info;
 //	//	FLItemElem kItemElem;
 //	//	MakeItemLogInfo( info, "s", "ConsignmentSale Buy-RecoverPrice", req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, req.m_nPrice );
@@ -10541,7 +10541,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//	return;
 //	//}
 //
-//	//메일을 보내기위해 아이템 정보를 가져옴
+//	//Get item info in order to send mail
 //	FLItemElem kItemElem;
 //	int nSerialNumberStatus = 0;
 //
@@ -10575,7 +10575,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 
 //void CDbManager::ConsignmentSale_BuyItem( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 //{
-//	//FLPacket_CancelRegistedReq 재활용
+//	//Reuse FLPacket_CancelRegistedReq
 //	using namespace nsConsignmentSale;
 //
 //	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
@@ -10629,7 +10629,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //		return;
 //	}
 //
-//	//메일을 보내기위해 아이템 정보를 가져옴
+//	//Get item info in order to send mail
 //	FLItemElem kItemElem;
 //	int nSerialNumberStatus = 0;
 //	LoadOneItemCommon( *pQuery, "", 0, 0, kItemElem, nSerialNumberStatus );
@@ -10693,7 +10693,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //
 //
 //	//const int nError			= pQuery->GetInt( "nError" );
-//	//if( nError != CQuery::CQUERYNOCOL )		//에러가 있다면
+//	//if( nError != CQuery::CQUERYNOCOL )		//if there is an error
 //	//{		
 //	//	switch ( nError )
 //	//	{
@@ -10714,7 +10714,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	ack.m_u64SaleGoldSRL		= req.m_u64SaleGoldSRL;//->GetInt64( "u64SaleGoldSRL" );
 //	ack.m_nGold					= pQuery->GetInt( "nGold" );
 //
-//	//골드 로그
+//	//Gold log
 //	//(x)MakeItemLogInfo( info, "s", "ConsignmentSale RegistEnd"
 //	//	, req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, req.m_nGold, 0 );
 //	//@@@@@@@@@@@@@@@@@@@@@
@@ -10791,7 +10791,7 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	ack.m_dwCountMax		= pQuery->GetInt( "nTotCount" );
 //	ack.m_dwPage			= min( req.m_dwPage, ack.m_dwCountMax / LIST_COUNT_MAX );
 //
-//	// 첫번째 쿼리결과를 채운다.
+//	// Fill in the first query result.
 //
 //	if( pQuery->MoreResults() == TRUE )
 //	{
@@ -10931,7 +10931,7 @@ void	CDbManager::CharacterServerTransform( CQuery* pQuery, LPDB_OVERLAPPED_PLUS 
 BOOL	CDbManager::GetSerialNumberStatus( int nSerialNumberStatus )
 {
 	//////////////////////////////////////////////////////////////////////////
-	// 시리얼넘버 변환 테그 확인
+	// Check serial number conversion tag
 	BOOL bNewSerialNumber = FALSE;
 
 	if( CSerialNumber::GetInstance()->IsManaged() == false )
@@ -11102,7 +11102,7 @@ void CDbManager::LoadOneItemCommon( CQuery & kQuery/*, const char * pszTableName
 	}
 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	// mirchang_101215 기간제 아이템인데 기간셋팅이 안되어 있는 경우..
+// 	// mirchang_101215 Case of a time-limited item whose duration is not set..
 // 	if( o_kItemElem.m_dwKeepTime == 0 )
 // 	{
 // 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( o_kItemElem.m_dwItemId );
@@ -11448,7 +11448,7 @@ bool	CDbManager::ModifyItemElem( const CMover & kMover, FLItemElem & kItemElem )
 	bool bModify	= false;
 
 	//////////////////////////////////////////////////////////////////////////
-	// 기간제 아이템 체크
+	// Check time-limited item
 	if( kItemElem.m_dwKeepTime == 0 )
 	{
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( kItemElem.m_dwItemId );
@@ -11466,7 +11466,7 @@ bool	CDbManager::ModifyItemElem( const CMover & kMover, FLItemElem & kItemElem )
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 외형변경 체크
+	// Check appearance change
 	const DWORD dwLooksChangeMaterialItemID	= kItemElem.GetLooksChangeItemID();
 	if( dwLooksChangeMaterialItemID > 0 )
 	{
@@ -11622,7 +11622,7 @@ bool CDbManager::GetMover_FromAccountCacheMgrA( CMover & io_mover, const BOOL br
 		{
 			if( pCache->pMover[byProgramDataSlot]->m_idPlayer == io_mover.m_idPlayer )
 			{
-				bExists		= TRUE;		// 캐시에 남아있는 캐릭터면 캐시 정보를 사용한다
+				bExists		= TRUE;		// If the character remains in the cache, use the cache info
 			}
 			else
 			{
@@ -11649,8 +11649,8 @@ bool CDbManager::GetMover_FromAccountCacheMgrA( CMover & io_mover, const BOOL br
 		bRefresh = TRUE;
 	}
 
-	// 처음 접속하는 계정이거나 새로고침이 설정되어 있는
-	// 캐릭터의 경우 어카운트 캐시에 은행을 복사한다
+	// For a character of an account connecting for the first time or with refresh set,
+	// copy the bank to the account cache
 	if( bCacheHit == FALSE || bRefresh == TRUE )
 	{
 		for( int j = 0 ; j < MAX_CHARACTER_SLOT ; j++ )
@@ -11663,10 +11663,10 @@ bool CDbManager::GetMover_FromAccountCacheMgrA( CMover & io_mover, const BOOL br
 	}
 
 	pMover->Lock();
-	// 캐릭터가 캐시에 없거나 새로고침이 설정되어 있으면
-	// 모든 정보를 복사한다
+	// If the character is not in the cache or refresh is set,
+	// copy all info
 	pMover->Copy( &io_mover, !bExists || bRefresh );
-	// 캐릭터에 은행을 복사한다
+	// Copy the bank to the character
 	for( int j = 0; j < MAX_CHARACTER_SLOT; j++ )
 	{
 		pMover->m_Bank[j].Copy( pCache->m_Bank[j] );
@@ -11676,8 +11676,8 @@ bool CDbManager::GetMover_FromAccountCacheMgrA( CMover & io_mover, const BOOL br
 	memcpy( pMover->m_dwGoldBank, pCache->m_dwGoldBank, sizeof(DWORD) * MAX_CHARACTER_SLOT );
 
 	pMover->PeriodTick();
-	// 임시 변수에 모든 정보를 복사한다.
-	// 이것은 락이 없는 상태에서 쿼리를 실행하기 위해서이다
+	// Copy all info to temporary variables.
+	// This is to run the query without holding a lock
 	io_mover.Copy( pMover, TRUE );
 	pMover->Unlock();
 
@@ -11727,7 +11727,7 @@ void	CDbManager::GuildBankInputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVE
 	GUILDLOG_QUERYINFO qi( "L2" );
 	qi.idGuild					= fromWorld.dwGuildID;
 	qi.idPlayer					= fromWorld.dwPlayerID;
-	qi.pszState					= "A";		// 아이템 넣기
+	qi.pszState					= "A";		// Put item in
 	qi.nItem					= fromWorld.kInputItemElem.m_dwItemId;
 	qi.nAbilityOption			= fromWorld.kInputItemElem.GetAbilityOption();
 	qi.iUniqueNo				= fromWorld.kInputItemElem.GetSerialNumber();
@@ -11767,7 +11767,7 @@ void	CDbManager::GuildBankOutputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 	GUILDLOG_QUERYINFO qi( "L2" );
 	qi.idGuild					= fromWorld.dwGuildID;
 	qi.idPlayer					= fromWorld.dwPlayerID;
-	qi.pszState					= "D";		// 아이템 빼기
+	qi.pszState					= "D";		// Take item out
 	qi.nItem					= fromWorld.kOutputItemElem.m_dwItemId;
 	qi.nAbilityOption			= fromWorld.kOutputItemElem.GetAbilityOption();
 	qi.iUniqueNo				= fromWorld.kOutputItemElem.GetSerialNumber();
@@ -11796,14 +11796,14 @@ void	CDbManager::GuildBankOutputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 // 
 // 	/************************************************************************/
 // 	/* 
-// 	길드 골드가 0 보다 크고 플레이어 아이디가 0 이 아닐 경우
-// 	GUILD_MEMBER_TBL 에서 공헌 페냐를 갱신 시킨다.
-// 	그러므로 GUILD_BANK_STR 호출 시 플레이어 아이디는 0 일 수도 있다.
+// 	When guild gold is greater than 0 and player ID is not 0
+// 	Update the contributed Penya in GUILD_MEMBER_TBL.
+// 	Therefore the player ID may be 0 when calling GUILD_BANK_STR.
 // 	*/
 // 	/************************************************************************/
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	// 길드 골드 업데이트. 
+// 	// Update guild gold. 
 // 	const DWORD dwPlayerID_Contribution	= fromWorld.bUpdateContribution == true ? fromWorld.dwPlayerID : NULL_PLAYER_ID;
 // 	TCHAR szQuery[ MAX_QUERY_SIZE ]		= { 0, };
 // 	FLSPrintf( szQuery, _countof( szQuery ), "GUILD_BANK_STR 'U1','%06d','%02d','%d','%s','%s','%s','%07d','%s','%s','%s'",
@@ -11832,9 +11832,9 @@ void	CDbManager::GuildBankOutputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 
 	/************************************************************************/
 	/* 
-	길드 골드가 0 보다 크고 플레이어 아이디가 0 이 아닐 경우
-	GUILD_MEMBER_TBL 에서 공헌 페냐를 갱신 시킨다.
-	그러므로 GUILD_BANK_STR 호출 시 플레이어 아이디는 0 일 수도 있다.
+	When guild gold is greater than 0 and player ID is not 0,
+	update the contributed Penya in GUILD_MEMBER_TBL.
+	Therefore the player ID may be 0 when calling GUILD_BANK_STR.
 	*/
 	/************************************************************************/
 
@@ -11861,7 +11861,7 @@ void	CDbManager::GuildBankOutputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 	qi.idGuild				= fromWorld.dwGuildID;
 	qi.idPlayer				= fromWorld.dwPlayerID;
 	qi.nItem				= fromWorld.dwOutputGold;
-	qi.pszState				= "O";		// 돈 빼기
+	qi.pszState				= "O";		// Take money out
 
 	TCHAR szLogQuery[ MAX_QUERY_SIZE ]	= { 0, };
 	DBQryGuildLog( szLogQuery, _countof( szLogQuery ), qi );

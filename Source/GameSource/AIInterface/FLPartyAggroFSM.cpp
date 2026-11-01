@@ -29,7 +29,7 @@ FLAggro * FLPartyAggroSubMonsterFSM::GetAggroMng()
 
 void FLPartyAggroSubMonsterFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 )
 {
-	// 파티 장이 살아 있다면
+	// If the party leader is alive
 	CMover * pOwner = prj.GetMover( m_dwPartyOwnerOBJID );
 	if( IsValidObj( pOwner ) == TRUE && pOwner->IsLive() == TRUE && pOwner->GetAggroMng() != NULL )
 	{
@@ -60,7 +60,7 @@ void FLPartyAggroSubMonsterFSM::sendAIMsg( const DWORD dwMessage, const DWORD dw
 		return;
 	}
 
-	// 파티장이 없다면
+	// If there is no party leader
 	FLAggroNormalFSM::sendAIMsg( dwMessage, dwParam1, dwParam2 );
 }
 

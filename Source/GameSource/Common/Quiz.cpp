@@ -213,14 +213,14 @@ int CQuiz::EntranceQuizEvent( FLWSUser* pUser )
 	
 	else if( m_nState == QE_OPEN || m_nState == QE_WATCHINGZONE_OPEN )
 	{
-		// 퀴즈 존 입장
+		// Enter quiz zone
 		if( !TeleportToQuizEvent( pUser, ZONE_QUIZ ) )
 			g_dpDBClient.SendQuizEventEntrance( pUser->m_idPlayer, g_uIdofMulti );
 		return 0;
 	}
 	else
 	{
-		// 대기 존 입장
+		// Enter waiting zone
 		if( !TeleportToQuizEvent( pUser, ZONE_WATCHING ) )
 			g_dpDBClient.SendQuizEventEntrance( pUser->m_idPlayer, g_uIdofMulti );
 		return 0;
@@ -305,7 +305,7 @@ void CQuiz::Process()
 	switch( m_nState )
 	{
 	case QE_CLOSE:
-		// 퀴즈 이벤트 종료. 모든 유저 밖으로 이동
+		// Quiz event ended. Move all users out
 		if( dwTick > GetNextTime() )
 			CloseQuizEvent();
 
@@ -356,7 +356,7 @@ void CQuiz::Process()
 		break;
 
 	case QE_QUESTION:
-		// 문제 출제
+		// Pose question
 		if( dwTick > GetNextTime() )
 		{
 			// UI
@@ -382,10 +382,10 @@ void CQuiz::Process()
 		break;
 		
 	case QE_CORRECT_ANSWER:
-		// 정답 공개
+		// Reveal answer
 		if( dwTick > GetNextTime() )
 		{
-/*			// 유저 이동 불가 - object
+/*			// Users cannot move - object
 			DWORD dwId	= NULL;
 			
 			if( GetType() == TYPE_OX )
@@ -417,11 +417,11 @@ void CQuiz::Process()
 					pWorld->ADDOBJ( m_pHObj, TRUE, nDefaultLayer );
 			}*/
 
-			// 문제 풀이 종료 메세지
+			// Question solving end message
 			CString str_Message;
 			str_Message.Format( prj.GetText( TID_GAME_QUIZ_END_SOLVE_QUESTION ), m_nQuizCount );
 
-			// 정답 메세지
+			// Correct answer message
 			CString strMessage;
 			if( GetType() == TYPE_OX )
 			{
@@ -459,7 +459,7 @@ void CQuiz::Process()
 	case QE_DROP_OUT:
 		if( dwTick > GetNextTime() )
 		{
-			// 탈락자 대기존으로 이동
+			// Move eliminated players to the waiting zone
 			DropOutWrongUser( (*it).nQuizId, (*it).nCorrect );
 			m_vecQuizList.erase( it );
 		}
@@ -468,7 +468,7 @@ void CQuiz::Process()
 		
 	case QE_CLOSE_WAIT:
 		{
-			// 문제가 요구치 보다 많이 남아있을 시 대기존 개방
+			// Open waiting zone if more questions remain than required
 			if( m_vecQuizList.size() > REMAIN_QUIZ )
 			{
 				CWorld* pWorld = g_WorldMng.GetWorld( WI_WORLD_QUIZ );
@@ -490,7 +490,7 @@ void CQuiz::Process()
 				m_nQuizCount = 0;
 				g_dpDBClient.SendQuizEventState( QE_WATCHINGZONE_OPEN, g_uIdofMulti );
 			}
-			// 문제가 요구치 보다 적을 시 퀴즈 이벤트 종료
+			// End quiz event if fewer questions remain than required
 			else
 			{
 				g_DPCoreClient.SendQuizSystemMessage( TID_GAME_QUIZ_CLOSING, TRUE, g_uIdofMulti );
@@ -503,7 +503,7 @@ void CQuiz::Process()
 		break;
 
 	case QE_WATCHINGZONE_OPEN:
-		// 대기존 개방
+		// Open waiting zone
 		if( dwTick > GetNextTime() )
 		{
 			BOOL bAble = FALSE;
@@ -563,8 +563,8 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 				if( PtInCorrectZoneRect( static_cast<FLWSUser*>( pWorld->m_apObject[i] ), nCorrect ) )
 				{
 					++nCorrectUser;
-					// 091014 - mirchang : 시스템 부하 발생 가능성이 있어 보류
-					//if( nItemId > 0 )	// Item Id가 있을시 정답자에게 해당 아이템 지급
+					// 091014 - mirchang : on hold due to possible system load
+					//if( nItemId > 0 )	// If there is an Item Id, give that item to correct answerers
 					//	g_dpDBClient.SendPostPrizeItem( static_cast<FLWSUser*>( pWorld->m_apObject[i] )->m_idPlayer, nItemId, nItemNum );
 				}
 			}
@@ -572,14 +572,14 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 		if( nCorrectUser <= LIMIT_USER_COUNT )
 			m_bSelectLog = TRUE;
 	}
-	// 정답자 수가 2명 이상이고 문제가 남아있으면 문제 풀이 단계로 이동
+	// If there are 2 or more correct answerers and questions remain, go to the question solving stage
 	if( nCorrectUser > 1 && m_vecQuizList.size() > 1 )
 	{
 		SetNextTime( GetTickCount() + m_dwWaitTime );
 		SetState( QE_QUESTION );
 		g_dpDBClient.SendQuizEventState( QE_QUESTION, g_uIdofMulti );
 	}
-	// 우승자 상금 지급 후 진행 여부 판단
+	// Decide whether to continue after paying the winner's prize
 	else
 	{
 		CString strMessage;
@@ -591,7 +591,7 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 				if( IsInQuizEventPlayer( pWorld, nDefaultLayer, i ) )
 				{
 					static_cast<FLWSUser*>( pWorld->m_apObject[i] )->AddQuizEventMessage( strMessage, QE_CLOSE_WAIT );
-					// 스크립트에 정해진 아이템 지급
+					// Give the item specified in the script
 					if( PtInCorrectZoneRect( static_cast<FLWSUser*>( pWorld->m_apObject[i] ), nCorrect ) )
 						g_dpDBClient.SendPostPrizeItem( static_cast<FLWSUser*>( pWorld->m_apObject[i] )->m_idPlayer, m_dwPrizeItemId, m_nPrizeItemNum );
 				}
@@ -600,7 +600,7 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 		}
 		SetState( QE_CLOSE_WAIT );
 	}
-/*	// 유저 이동 가능 - object
+/*	// Users can move - object
 	pWorld->DeleteObj( m_pVObj );
 	m_pVObj = NULL;
 	if( GetType() == TYPE_4C )
@@ -621,7 +621,7 @@ BOOL CQuiz::PtInCorrectZoneRect( FLWSUser* pUser, int nCorrect )
 		return TRUE;
 	else
 	{
-		// 퀴즈존에 있는 오답자는 대기존으로 이동
+		// Move wrong answerers in the quiz zone to the waiting zone
 		if( GetZoneType( pUser ) == ZONE_QUIZ )
 			TeleportToQuizEvent( pUser, ZONE_WATCHING );
 	}
@@ -689,13 +689,13 @@ void CQuiz::InitQuizData( int nType )
 	
 	if( nType == TYPE_OX )
 	{
-		m_sQuizData.vQuizZonePos = D3DXVECTOR3( 800.0f, 100.0f, 752.0f );				// 퀴즈존 좌표
-		m_sQuizData.vWatchingZonePos = D3DXVECTOR3( 798.747f, 100.0f, 705.266f );		// 대기존 좌표
-		m_sQuizData.aExamplePos[0] = D3DXVECTOR3( 783.500f, 100.0f, 752.0f );			// O 좌표
-		m_sQuizData.aExamplePos[1] = D3DXVECTOR3( 816.500f, 100.0f, 752.0f );			// X 좌표
-		m_sQuizData.aExampleRect[0] = CRect( 768, 736, 799, 768 );						// O 구역
-		m_sQuizData.aExampleRect[1] = CRect( 801, 736, 832, 768 );						// X 구역
-		m_sQuizData.QuizEventRect = CRect( 768, 736, 832, 768 );						// 퀴즈존 구역
+		m_sQuizData.vQuizZonePos = D3DXVECTOR3( 800.0f, 100.0f, 752.0f );				// Quiz zone coordinates
+		m_sQuizData.vWatchingZonePos = D3DXVECTOR3( 798.747f, 100.0f, 705.266f );		// Waiting zone coordinates
+		m_sQuizData.aExamplePos[0] = D3DXVECTOR3( 783.500f, 100.0f, 752.0f );			// O coordinates
+		m_sQuizData.aExamplePos[1] = D3DXVECTOR3( 816.500f, 100.0f, 752.0f );			// X coordinates
+		m_sQuizData.aExampleRect[0] = CRect( 768, 736, 799, 768 );						// O area
+		m_sQuizData.aExampleRect[1] = CRect( 801, 736, 832, 768 );						// X area
+		m_sQuizData.QuizEventRect = CRect( 768, 736, 832, 768 );						// Quiz zone area
 	}
 	
 	else if( nType == TYPE_4C )

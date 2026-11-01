@@ -1,4 +1,4 @@
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 
 #ifndef __WNDRAINBOWRACE__H
 #define __WNDRAINBOWRACE__H
@@ -181,24 +181,24 @@ class CWndRRMiniGameKawiBawiBo : public CWndNeuz
 	enum MyPosition {KAWI, BAWI, BO};
 public:
 	CWndText* m_pText;
-	int m_nWinningCount;			//연승 수
-	int m_nMyChoice;				//내가 선택한 카드 (가위, 바위, 보)
-	int m_nComChoice;				//Com이 선택한 카드
+	int m_nWinningCount;			//Win streak count
+	int m_nMyChoice;				//Card I selected (scissors, rock, paper)
+	int m_nComChoice;				//Card Com selected
 	int m_nCount;
-	int m_nDelay;					//Com 상태를 회전시키는 Delay값
-	int m_nResult;					//서버로 부터 결과가 온 상태
-	int m_nStatus;					//현재의 상태 (Delay관련 적용 위해 사용)
+	int m_nDelay;					//Delay value for rotating the Com state
+	int m_nResult;					//State where the result came from the server
+	int m_nStatus;					//Current state (used to apply Delay)
 	int m_nItemCount;
 	int m_nNextItemCount;
 	
 	DWORD m_dwRItemId;
 	DWORD m_dwRNextItemId;
 
-	CString m_strChoice[3];			//가위, 바위, 보 Text
+	CString m_strChoice[3];			//Scissors, rock, paper Text
 	
-	CWndStatic*	m_pStWinningCount;	//연승 표시
-	CWndStatic*	m_pStMyChoice;		//내가 선택한 카드 표시
-	CWndStatic*	m_pStComChoice;		//Com이 선택한 카드 표시
+	CWndStatic*	m_pStWinningCount;	//Show win streak
+	CWndStatic*	m_pStMyChoice;		//Show card I selected
+	CWndStatic*	m_pStComChoice;		//Show card Com selected
 	
 public: 
 	CWndRRMiniGameKawiBawiBo(); 
@@ -224,12 +224,12 @@ public:
 	int m_nTargetNum;
 	int m_nTargetNumBackup;
 	int m_nDiceNum1, m_nDiceNum2;
-	int m_nResultDiceNum1, m_nResultDiceNum2;	//서버로 부터 받은 결과 값
+	int m_nResultDiceNum1, m_nResultDiceNum2;	//Result value received from the server
 	CString m_strPathDice[6];
 	int m_nResult;
 	int m_nCount1, m_nCount2;
-	int m_nDelay1, m_nDelay2;					//Com 상태를 회전시키는 Delay값
-	int m_nStatus1, m_nStatus2;					//현재의 상태 (Delay관련 적용 위해 사용)
+	int m_nDelay1, m_nDelay2;					//Delay value for rotating the Com state
+	int m_nStatus1, m_nStatus2;					//Current state (used to apply Delay)
 	BOOL m_bFinishStatus1;
 
 	CTexturePack m_texTargetNum;

@@ -4,12 +4,12 @@
 
 #include "stdafx.h"
 #include "clipboard.h"
-// 경고!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-// 이 클레스는 기본 윈도 베이스 콘토롤이다. 이 콘트롤을 개조하기 위해 매인프레임의 펑션을 부른다거나
-// 애플랫 단위에 접근을 시도하는 행위는 엄격히 금지함!!! 이미 몇부분 그러한 행각이 발생했으므로 
-// 작성자는 수정하기 바람!!!! 기본 윈도 코딩에서 윈도의 콘트롤 박스나 리스트 박스가 맘에 안든다고
-// API 자체를 수정하는 행위는 불가능하다. 윈도에서는 콜백, 훅. 오버라이드 같은 방식으로 기능에 변형을 가한다.
-// 여기서는 클레스를 계승받아 오버라이드하여 재작성하는 방법이 적당하다.
+// WARNING!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+// This class is the basic window base control. Calling mainframe functions or
+// trying to access the applet level in order to modify this control is strictly forbidden!!! Some such cases have already occurred, so 
+// the author should fix them!!!! In basic window coding, being unhappy with the window's control box or list box
+// is no reason to modify the API itself. In Windows, functionality is altered through callbacks, hooks, and overrides.
+// Here, the appropriate approach is to inherit from the class and rewrite it by overriding.
 
 #include "WndGuildHouse.h"
 
@@ -20,7 +20,7 @@
 CWndStatic::CWndStatic() 
 { 
 	m_byWndType = WTYPE_STATIC; 
-	m_dwColor = D3DCOLOR_ARGB(255,46,112,169);//원래 기본폰트색
+	m_dwColor = D3DCOLOR_ARGB(255,46,112,169);//Original default font color
 	m_strTexture = DEF_CTRL_GROUP;
 	m_bTile = TRUE;
 	m_nOffsetX = 0;
@@ -175,7 +175,7 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 			str = GetNumberFormatEx(m_strTitle);
 
 			int nOffset = 0;
-			//gmpbigsun( 20110804 ) : 우측정렬일경우 ','때문에 다시 계산
+			//gmpbigsun( 20110804 ) : Recalculate because of ',' when right-aligned
 			if( IsWndStyle( WSS_ALIGNHRIGHT ) )
 			{
 				CSize kOrgSize = p2DRender->m_pFont->GetTextExtent( m_strTitle );
@@ -371,7 +371,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 	CPoint pt( 3, 3 );
 	m_nFontHeight = GetFontHeight();
 	//
-	// 리포트 출력 
+	// Report output 
 	//
 //	if( IsWndStyle( WLVS_REPORT ) )
 	{
@@ -390,7 +390,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 			}
 			pt.y += m_nFontHeight + 3;
 		}
-		// 스크롤바 관련 
+		// Scroll bar related 
 		int nPage = GETRANGE;//GetClientRect().Height() / (m_nFontHeight + 3);
 		int nRange = m_aItems.GetSize();// - nPage;
 
@@ -404,7 +404,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 			m_wndScrollBar.SetVisible( FALSE );
 	}
 	//
-	// 아이콘 출력
+	// Icon output
 	// CCtrllist
 	if( IsWndStyle( WLVS_ICON ) )
 	{
@@ -424,7 +424,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 				p2DRender->RenderFillRect( CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 ), 0xffffffff );
 			//p2DRender->TextOut( x * 32, y * 32, pItems->pszText, 0xff000000 );
 		}
-		// 스크롤바 관련 
+		// Scroll bar related 
 		int nPage = nHeight;
 		int nRange = m_aItems.GetSize() / nWidth;// - nPage;
 		if(nRange - nPage <= 0)
@@ -457,7 +457,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 	CPoint pt( 3, 3 );
 	CRect rect;
 	//
-	// 리포트 출력 
+	// Report output 
 	//
 	//if( IsWndStyle( WLVS_REPORT ) )
 	{
@@ -470,7 +470,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 			{
 				if(m_pFocusItem == pItems)
 				{
-					// 부모가 차일드 윈도가 아니어야 OnCommand 메시지를 받는다.
+					// The parent must not be a child window to receive the OnCommand message.
 					CWndBase* pWnd = m_pParentWnd;
 					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem); 
 					return;
@@ -480,7 +480,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		}
 	}
 	//
-	// 아이콘 출력
+	// Icon output
 	// CCtrllist
 	if( IsWndStyle( WLVS_ICON ) )
 	{
@@ -499,7 +499,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 			{
 				if(m_pFocusItem == pItems)
 				{
-					// 부모가 차일드 윈도가 아니어야 OnCommand 메시지를 받는다.
+					// The parent must not be a child window to receive the OnCommand message.
 					CWndBase* pWnd = m_pParentWnd;
 					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem); 
 					return;
@@ -513,7 +513,7 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	CPoint pt( 3, 3 );
 	CRect rect;
 	//
-	// 리포트 출력 
+	// Report output 
 	//
 	//if( IsWndStyle( WLVS_REPORT ) )
 	{
@@ -532,7 +532,7 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		}
 	}
 	//
-	// 아이콘 출력
+	// Icon output
 	// CCtrllist
 	if( IsWndStyle( WLVS_ICON ) )
 	{
@@ -590,8 +590,8 @@ void CWndListCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		int nPage = GETRANGE;//GetClientRect().Height() / (m_nFontHeight + 3);
 		int nRange = m_aItems.GetSize();// - nPage;
 		if( !( nRange - nPage <= 0 ) )
-			m_rectClient.right -= 15; // 스크롤 바가 보이면 
-		m_rectClient.top += 15; // 리포트 칼럼 
+			m_rectClient.right -= 15; // When the scroll bar is visible 
+		m_rectClient.top += 15; // Report column 
 	}
 	if( IsWndStyle( WLVS_ICON ) )
 	{
@@ -601,7 +601,7 @@ void CWndListCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		int nPage = nHeight;
 		int nRange = m_aItems.GetSize() / nWidth;// - nPage;
 		if( !( nRange - nPage <= 0 ) )
-			m_rectClient.right -= 15; // 스크롤 바가 보이면 
+			m_rectClient.right -= 15; // When the scroll bar is visible 
 	}
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
@@ -613,7 +613,7 @@ void CWndListCtrl::PaintFrame( C2DRender* p2DRender )
 
 	//if( IsWndStyle( WLVS_REPORT ) )
 	{
-		// 컬럼 출력
+		// Column output
 		int x = 0;
 		for( int i = 0; i < m_aColumns.GetSize(); i++ )
 		{
@@ -668,7 +668,7 @@ BOOL CWndListCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 BOOL CWndListCtrl::SetItem( const LVITEM* pItem )
 {
 	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
-		return FALSE; // 존재하지 않는다.
+		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	if( pItems )
 	{
@@ -686,7 +686,7 @@ int CWndListCtrl::InsertItem( const LVITEM* pItem )
 {
 //	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
 	if( pItem->iItem > m_aItems.GetSize() ) 
-			return -1; // 이미 존재한다.
+			return -1; // Already exists.
 	LVITEM* pNewItems = new LVITEM[ m_aColumns.GetSize() ];
 	ZeroMemory( pNewItems, sizeof( LVITEM ) * m_aColumns.GetSize() );
 	memcpy( &pNewItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
@@ -710,9 +710,9 @@ int CWndListCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
 	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
-		return -1; // 이미 존재한다.
+		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
-	// 컬럼 버튼 생성 
+	// Create column button 
 	/*
 	CPtrArray m_aWndColumns;
 	CRect rect;// = GetWindowRect();

@@ -203,7 +203,7 @@ BOOL FLGoldEndCondition_Global::Query_Contribute( const DWORD dwContributionID, 
 
 FLJobBeginCondition_User::FLJobBeginCondition_User()
 {
-	m_vecJob.reserve( MAX_JOB );				//퍼포먼스 향상 -_-
+	m_vecJob.reserve( MAX_JOB );				//Performance improvement -_-
 }
 
 FLJobBeginCondition_User::~FLJobBeginCondition_User()

@@ -5,9 +5,9 @@
 #include <boost/static_assert.hpp>
 
 
-//퍼포먼스를 위해 _Type을 pointer 타입으로 밖에 못 받음
+//For performance, _Type can only be received as a pointer type
 
-template < class _Key, class _Ptr >		//DELETER 가 필요해~
+template < class _Key, class _Ptr >		//A DELETER is needed~
 class FLPriorityQueue
 {
 	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Ptr >::value == true ) );

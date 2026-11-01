@@ -46,8 +46,8 @@ HRESULT CTextureManager::DeleteDeviceObjects()
 	return  S_OK;
 }	
 
-// pTexture를 사용하는 매터리얼을 찾아 삭제한다.
-// 공유되어 있는 텍스쳐라면 사용카운터를 보고 1인것만 삭제한다..
+// Find and delete the material that uses pTexture.
+// If the texture is shared, check the use counter and delete only if it is 1..
 int CTextureManager::DeleteMaterial( LPDIRECT3DTEXTURE9 pTexture )
 {
 	int		i;
@@ -59,12 +59,12 @@ int CTextureManager::DeleteMaterial( LPDIRECT3DTEXTURE9 pTexture )
 	{
 		if( m_pMaterial[i].m_bActive )
 		{
-			if( m_pMaterial[i].m_pTexture == pTexture )		// pTexture를 찾았다.
+			if( m_pMaterial[i].m_pTexture == pTexture )		// Found pTexture.
 			{
-				if( m_pMaterial[i].m_nUseCnt == 1 )			// 공유된게 아니다(usecnt == 1)
+				if( m_pMaterial[i].m_nUseCnt == 1 )			// Not shared (usecnt == 1)
 				{
-					SAFE_RELEASE( m_pMaterial[i].m_pTexture );	// 삭제.
-					m_pMaterial[i].m_bActive = FALSE;			// 텍스쳐 관리자에서도 삭제.
+					SAFE_RELEASE( m_pMaterial[i].m_pTexture );	// Delete.
+					m_pMaterial[i].m_bActive = FALSE;			// Also delete from the texture manager.
 					m_pMaterial[i].strBitMapFileName[0] = 0;
 					m_nMaxTexture --;
 					return TRUE;
@@ -86,14 +86,14 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	MATERIAL	*pMList = m_pMaterial;
 	LPDIRECT3DTEXTURE9      pTexture = NULL;
 
-	// 이미 읽은건지 검사.
+	// Check whether it was already read.
 	for( i = 0; i < MAX_MATERIAL; i ++ )
 	{
 		if( pMList->m_bActive )
 		{
-			if( _strcmpi(strFileName, pMList->strBitMapFileName) == 0 && pMList->m_pd3dDevice == pd3dDevice )	// 이미 읽은건 다시 읽지 않음.  역시 땜빵 -_-;;
+			if( _strcmpi(strFileName, pMList->strBitMapFileName) == 0 && pMList->m_pd3dDevice == pd3dDevice )	// Do not re-read what was already read.  Also a stopgap -_-;;
 			{
-				pMList->m_nUseCnt ++;	// 이미로딩한걸 공유하고 있다면 카운트 올림.
+				pMList->m_nUseCnt ++;	// If sharing something already loaded, increase the count.
 				return pMList;
 			}
 		}
@@ -118,7 +118,7 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	}
 	else
 	{
-		strPath = MakePath( szPath, strFileName );		// 경로가 지정되어 있을땐 그걸쓴다.
+		strPath = MakePath( szPath, strFileName );		// If a path is specified, use it.
 	}
 	
 	if( FAILED( LoadTextureFromRes( pd3dDevice, strPath, 
@@ -131,7 +131,7 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s texture bitmap" ), strPath );
 	}
 
-	// 빈 슬롯이 있는지 검사.
+	// Check whether there is an empty slot.
 	pMList = m_pMaterial;
 	for( i = 0; i < MAX_MATERIAL; i ++ )
 	{
@@ -161,13 +161,13 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	pMaterial->Power = 0.0f;
 
 	pMList->m_Material = *pMaterial;
-//	memcpy( &pMList->m_Material, pMaterial, sizeof(D3DMATERIAL9) );				// 매터리얼내용 카피
-//	memcpy( pMList->strBitMapFileName, strFileName, strlen(strFileName) );		// 텍스쳐 파일명 카피
+//	memcpy( &pMList->m_Material, pMaterial, sizeof(D3DMATERIAL9) );  // Copy material contents
+//	memcpy( pMList->strBitMapFileName, strFileName, strlen(strFileName) );  // Copy texture filename
 
-	FLStrcpy( pMList->strBitMapFileName, _countof( pMList->strBitMapFileName ), strFileName );		// 텍스쳐 파일명 카피
+	FLStrcpy( pMList->strBitMapFileName, _countof( pMList->strBitMapFileName ), strFileName );		// Copy texture filename
 	pMList->m_pTexture = pTexture;
 	pMList->m_pd3dDevice = pd3dDevice;
-	pMList->m_nUseCnt = 1;	// 처음 등록된것이기땜에 1부터 시작.
+	pMList->m_nUseCnt = 1;	// Starts from 1 because this is the first registration.
 	m_nMaxTexture ++;
 
 

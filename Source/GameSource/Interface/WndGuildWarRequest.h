@@ -9,7 +9,7 @@ public:
 	CWndGuildWarRequest(); 
 	~CWndGuildWarRequest(); 
 
-	// Initialize하기전에 적길드아이디랑 적길마 이름을 받아둠.
+	// Receive the enemy guild ID and enemy guild master name before Initialize.
 	void	Set( DWORD idEnemyGuild, LPCTSTR szMaster ) 
 	{ 
 		m_idEnemyGuild = idEnemyGuild; 

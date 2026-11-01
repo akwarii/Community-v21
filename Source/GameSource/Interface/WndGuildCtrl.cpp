@@ -7,7 +7,7 @@
 #include "WndMessenger.h"
 #include "WndManager.h"
 #include "guild.h"
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, character info integration
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndPartyCtrl
@@ -98,32 +98,32 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 		BOOL bReturn = FALSE;
 		memset( m_nServerCount, 0, sizeof( m_nServerCount ) );
 
-		// 먼저 출력해야 될것을 추려냄
+		// Pick out what should be drawn first
 		for( ; iter != pGuild->m_mapPMember.end() ; ++iter )
 		{
 			CGuildMember * pGuildMember = (CGuildMember*)iter->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 			PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer );
 			if( pPlayerData->data.uLogin == 0 )
 			{
 				m_uServerPlayerId[10][m_nServerCount[10]] = pGuildMember->m_idPlayer ;
 				++m_nServerCount[10];
 			}
-			else	// 먼저 출력해야 될것 모아둠 // 멀티서버 별로 모아둠
+			else	// Collect what should be drawn first // collected per multi-server
 			{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 				m_uServerPlayerId[pPlayerData->data.uLogin-1][m_nServerCount[pPlayerData->data.uLogin-1]] = pGuildMember->m_idPlayer;
 				++m_nServerCount[pPlayerData->data.uLogin-1];
 			}
 		}
 
-		// 나의 멀티서버 먼저 출력
+		// Draw my multi-server first
 		for( int j = 0 ; j < m_nServerCount[g_Neuz.m_uIdofMulti-1] && i < nMax; ++j, ++i )
 		{
 			u_long uGuildMemberId = m_uServerPlayerId[g_Neuz.m_uIdofMulti-1][j];
 			CGuildMember * pGuildMember = pGuild->GetMember( uGuildMemberId );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 			PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer );
 			LPCSTR szMember		= pPlayerData->szPlayer;
 			int nJob	= pPlayerData->data.nJob;
@@ -131,7 +131,7 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 
 			if( szMember )
 			{
-				// 상태에 따라 색 변경
+				// Change color by state
 				DWORD dwColor = 0xff000000;
 				if( i == m_nCurSelect )
 					dwColor = 0xff6060ff; 
@@ -141,12 +141,12 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 				CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
 				rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 ); 
 				
-				p2DRender->TextOut( x + 40, pt.y + 3, szMember, dwColor );	// 이름 출력
+				p2DRender->TextOut( x + 40, pt.y + 3, szMember, dwColor );	// Draw name
 
-				// 직업과 성별 아이템 생성
+				// Create job and gender item
 				if( MAX_EXPERT <= nJob )
 				{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 					if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 						pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * dwSex ), &pVertices, 0xffffffff );
 					else if( MAX_MASTER <= nJob )
@@ -158,8 +158,8 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 				{
 					pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ), 12 + nJob + ( 6 * dwSex ), &pVertices, 0xffffffff );
 				}
-				// 멀티 서버 아이템 생성
-//sun: 11, 캐릭터 정보 통합
+				// Create multi-server item
+//sun: 11, character info integration
 				pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 21, pt.y ), 38 + pPlayerData->data.uLogin, &pVertices, 0xffffffff );
 			}
 			pt.y += m_nFontHeight;// + 3;
@@ -169,7 +169,7 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 		}
 
 
-		// 다른 서버 출력
+		// Draw other servers
 		for( int j = 0 ; j < 11 ; ++j )
 		{
 			if( j == g_Neuz.m_uIdofMulti -1 )
@@ -181,7 +181,7 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 				u_long uGuildMemberId = m_uServerPlayerId[j][k];
 				CGuildMember * pGuildMember = pGuild->GetMember( uGuildMemberId );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 				PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( uGuildMemberId );
 				LPCSTR szMember	= pPlayerData->szPlayer;
 				int nJob	= pPlayerData->data.nJob;
@@ -189,7 +189,7 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 
 				if( szMember )
 				{
-					// 상태에 따라 색 변경
+					// Change color by state
 					DWORD dwColor = 0xff000000;
 					if( j == m_nCurSelect )
 						dwColor = 0xff6060ff; 
@@ -203,10 +203,10 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 					
 					if( j == 10 )	// OFFLINE
 					{
-						// 직업과 성별 아이템 생성
+						// Create job and gender item
 						if( MAX_EXPERT <= nJob )
 						{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 							if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 								pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * dwSex ), &pVertices, 0xffff6464 );
 							else if( MAX_MASTER <= nJob )
@@ -221,10 +221,10 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 					}
 					else
 					{
-						// 직업과 성별 아이템 생성
+						// Create job and gender item
 						if( MAX_EXPERT <= nJob )
 						{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 							if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 								pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * dwSex ), &pVertices, 0xffffffff );
 							else if( MAX_MASTER <= nJob )
@@ -237,8 +237,8 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 						{
 							pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ), 12 + nJob + ( 6 * dwSex ), &pVertices, 0xffffffff );
 						}
-						// 멀티 서버 아이템 생성
-//sun: 11, 캐릭터 정보 통합
+						// Create multi-server item
+//sun: 11, character info integration
 						pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 21, pt.y ), 38 + pPlayerData->data.uLogin, &pVertices, 0xffffffff );
 					}
 				}
@@ -392,15 +392,15 @@ void CWndGuildCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 	int nSelect = GetSelect( point, &pGuildMember );
 	if( nSelect != -1 )
 	{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, character info integration
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer );
 		if( pPlayerData->data.uLogin > 0 )
-//		if( pGuildMember->m_nLogin == 1 )	//sun: 11, 캐릭터 정보 통합
+//		if( pGuildMember->m_nLogin == 1 )	//sun: 11, character info integration
 		{
 			m_nCurSelect = nSelect;
 			if( pGuildMember->m_idPlayer != g_pPlayer->m_idPlayer )
 			{
-				const char* szMember	= pPlayerData->szPlayer;		//sun: 11, 캐릭터 정보 통합
+				const char* szMember	= pPlayerData->szPlayer;		//sun: 11, character info integration
 				if( szMember )
 				{
 					CWndMessage* pWndMessage = g_WndMng.OpenMessage( szMember );
@@ -409,7 +409,7 @@ void CWndGuildCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 			else
 			{
 				CString szMessage;
-				szMessage = prj.GetText(TID_GAME_MSGSELFSENDERROR);                               //szMessage += "자신에게는 메세지를 보낼수 없음";
+				szMessage = prj.GetText(TID_GAME_MSGSELFSENDERROR);                               //szMessage += "Cannot send a message to yourself";
 				g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_MSGSELFSENDERROR) );
 			}
 		}

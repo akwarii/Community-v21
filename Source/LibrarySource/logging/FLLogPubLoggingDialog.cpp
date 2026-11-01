@@ -195,7 +195,7 @@ void	FLLogPubLoggingDialog::MoveUnderOfParent()
 
 bool	FLLogPubLoggingDialog::InitListView()
 {
-	// 리스트 초기화
+	// Initialize list
 	if( m_cListView.Create( m_hWnd, IDC_FLRESOURCE_LOGGING_LIST ) == false )
 	{
 		return false;

@@ -9,7 +9,7 @@ CModel::~CModel()
 	DeleteDeviceObjects();
 }
 
-// fSpeed : 애니메이션 속도를 조절하고 싶을때. 1.0이 기본값 2.0은 두배 빨라짐.
+// fSpeed: when you want to adjust animation speed. 1.0 is default, 2.0 is twice as fast.
 void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 {
 	if( m_nPause != 0 || m_nFrameMax <= 0 )		
@@ -17,12 +17,12 @@ void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 		return;
 	}
 
-	m_fFrameOld = m_fFrameCurrent;			// 바로 이전 프레임 번호를 받아둠.
+	m_fFrameOld = m_fFrameCurrent;			// Save the immediately previous frame number.
 
 // 	if( m_bSlow )
-// 		m_fFrameCurrent += 0.1f;			// 애니메이션 진행
+// 		m_fFrameCurrent += 0.1f;		// Advance animation
 // 	else
-// 		m_fFrameCurrent += (m_fPerSlerp * fSpeed);			// 애니메이션 진행
+// 		m_fFrameCurrent += (m_fPerSlerp * fSpeed);		// Advance animation
 
 	const float fAddFrame	= m_bSlow == TRUE ? 0.1f : m_fPerSlerp * fSpeed;
 
@@ -41,19 +41,19 @@ void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 		m_fFrameOld = 0.0f;
 	}
 
-	int nCurrFrame = static_cast<int>( m_fFrameCurrent );				// 소숫점 떼내고 정수부만..
+	int nCurrFrame = static_cast<int>( m_fFrameCurrent );				// Strip the fractional part, keeping only the integer part..
 
-	m_fSlp = m_fFrameCurrent - static_cast<float>( nCurrFrame );	// 소숫점 부분만 가져옴
+	m_fSlp = m_fFrameCurrent - static_cast<float>( nCurrFrame );	// Take only the fractional part
 
-// 	if( m_nLoop & ANILOOP_LOOP )		// 루핑모드일때
+// 	if( m_nLoop & ANILOOP_LOOP )	// In looping mode
 // 	{
 // 		if( m_fFrameCurrent > (float)(m_nFrameMax - 1) )
 // 		{
 // 			m_bEndFrame = TRUE;
-// 			nCurrFrame %= m_nFrameMax;		// 처음으로 되돌림
+// 			nCurrFrame %= m_nFrameMax;	// Return to the beginning
 // 		}
 // 	} 
-// 	else		// 루핑모드가 아니라면 마지막 프레임에서 멈춘다.
+// 	else	// If not looping mode, stop at the last frame.
 // 	{
 // 		if( m_fFrameCurrent > (float)(m_nFrameMax - 1) )
 // 		{
@@ -78,7 +78,7 @@ void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 		}
 	}
 
-	m_fFrameCurrent = static_cast<float>( nCurrFrame ) + m_fSlp;	// 편의상 시각적으로 보기 쉽도록 수치 보정
+	m_fFrameCurrent = static_cast<float>( nCurrFrame ) + m_fSlp;	// Adjust values for convenience so they are visually easy to read
 }
 
 void CModel::AddFrame( FLOAT /*fAddFrame*/ )
@@ -99,7 +99,7 @@ BOOL CModel::IsAniable()
 }
 
 //
-//	현재 프레임의 다음 프레임번호를 리턴
+//	Returns the next frame number after the current frame
 //
 int	CModel::GetNextFrame( void )
 {
@@ -110,16 +110,16 @@ int	CModel::GetNextFrame( void )
 	if( nNextFrm >= m_nFrameMax )		
 	{
 		if( m_nLoop & ANILOOP_LOOP )	
-			nNextFrm = 0;			// 루핑애니메이션이면 처음프레임과 연결될수 있도록 한다.
+			nNextFrm = 0;			// For a looping animation, make it connect to the first frame.
 		else													
-			nNextFrm = m_nFrameMax - 1;		// 아니면 마지막 프레임에서 멈춘다
+			nNextFrm = m_nFrameMax - 1;		// Otherwise stop at the last frame
 	}
 
 	return nNextFrm;
 }
 
 //
-//	바운드박스 vMin,vMax를 기준으로 반지름을 돌려줌
+//	Returns the radius based on bounding box vMin, vMax
 //
 float CModel::GetRadius( void )
 {

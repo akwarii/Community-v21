@@ -253,7 +253,7 @@ BOOL CMapInformationManager::CanOpenMap( const DWORD worldID, const DWORD wndID,
 		return FALSE;
 
 	DWORD wndWorldID = worldID;
-	//찾을수 없는경우는 맵네임 속한것이 아닐뿐 카테고리거나 다은종류 일수있기때문에 열수있음으로 판단.
+	//If not found, it is merely not under a map name and may be a category or another kind, so it is judged as openable.
 	if( bNeedConverting )
 		 wndWorldID = CContinent::GetInstance()->GetMapComboID_byWorldID( worldID, g_pPlayer->GetPos() );
 
@@ -261,7 +261,7 @@ BOOL CMapInformationManager::CanOpenMap( const DWORD worldID, const DWORD wndID,
 	if( !pData )
 		return TRUE;
 
-	//현재 던젼과 유료맵의 경우 버프가 유효하다면 열어준다.
+	//For the current dungeon and paid maps, open it if the buff is valid.
 	if( MCD_DUNGEON == pData->GetParentID() )
 	{
 		return ( TRUE == g_pPlayer->HasBuffByIk3( IK3_MAPOPEN_DUNGEON ) );
@@ -269,7 +269,7 @@ BOOL CMapInformationManager::CanOpenMap( const DWORD worldID, const DWORD wndID,
 	else if( MCD_CASHAREA == pData->GetParentID() )
 	{
 		if( APP_NAVIGATOR == wndID )
-			return TRUE; //유료맵인경우 navigator는 무조건 오픈
+			return TRUE; //For paid maps, the navigator is always open
 
 		return ( TRUE == g_pPlayer->HasBuffByIk3( IK3_MAPOPEN_DUNGEON ) );
 	}
@@ -339,7 +339,7 @@ BOOL CMapInformationManager::LoadMapIconTexture( void )
 //-----------------------------------------------------------------------------
 BOOL CMapInformationManager::LoadPropMapComboBoxData( void )
 {
-	//gmpbigsun: debug에서는 이함수가 한번이상 불리므로, 초기화 시켜줘야한다.
+	//gmpbigsun: in debug this function is called more than once, so it must be reset
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_MapCategoryVector );
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_MapNameVector );
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_NPCNameVector );

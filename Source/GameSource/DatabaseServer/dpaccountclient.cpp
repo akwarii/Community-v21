@@ -119,7 +119,7 @@ void CDPAccountClient::OnJoin( CAr & ar, LPBYTE lpBuf, u_long uBufSize )
 //	DWORD dwAuthKey = 0;
 //	ar >> dwAuthKey;	// o
 //	char szAccount[ MAX_ACCOUNT ] = { 0 };
-//	ar.ReadString( szAccount, _countof( szAccount ) );		//@@@@@@@@@@@@@@@@@@@@@@@@@ FLQuery_LoadPlayer에서 또읽는다. 
+//	ar.ReadString( szAccount, _countof( szAccount ) );		//@@@@@@@@@@@@@@@@@@@@@@@@@ It is read again in FLQuery_LoadPlayer. 
 	if( fromA.m_eResult == E_LOGIN_SHUTDOWN_RULE )
 	{
 		BEFORESENDDUAL( ar, PACKETTYPE_JOIN, fromA.m_kDpids.dpidCache, fromA.m_kDpids.dpidUser )

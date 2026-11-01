@@ -4,7 +4,7 @@
 #include "FLShortcutKeyManager.h"
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 FLShortcutKeyManager::FLShortcutKeyManager()
 {
@@ -13,7 +13,7 @@ FLShortcutKeyManager::FLShortcutKeyManager()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 FLShortcutKeyManager::~FLShortcutKeyManager()
 {
@@ -21,7 +21,7 @@ FLShortcutKeyManager::~FLShortcutKeyManager()
 
 
 //---------------------------------------------------------------------------------------------
-// 인스턴스 얻기
+// Get instance
 //---------------------------------------------------------------------------------------------
 FLShortcutKeyManager* FLShortcutKeyManager::GetInstance()
 {
@@ -31,7 +31,7 @@ FLShortcutKeyManager* FLShortcutKeyManager::GetInstance()
 
 
 //---------------------------------------------------------------------------------------------
-// 단축키 설정 (프랑스)
+// Shortcut key setup (France)
 //---------------------------------------------------------------------------------------------
 void FLShortcutKeyManager::SetShortcutKey_French()
 {

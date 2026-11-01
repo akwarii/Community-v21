@@ -1,6 +1,6 @@
 #ifndef __WNDBLESSINGCANCEL__H
 #define __WNDBLESSINGCANCEL__H
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 class CWndBlessingCancel : public CWndNeuz 
 { 
 public: 

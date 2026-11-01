@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "tax.h"
 
-//sun: 12, 세금
+//sun: 12, Tax
 
 #ifdef __DBSERVER
 #include "../DatabaseServer/dptrans.h"
@@ -22,10 +22,10 @@ CTax::CTax(void)
 	m_nMinTaxRate = 0;
 	m_nMaxTaxRate = 0;
 	
-	m_mapTaxInfo.insert(std::make_pair(CONT_EAST, new __TAXINFO) );		// 동부 점령 길드 - 입장료도 포함
+	m_mapTaxInfo.insert(std::make_pair(CONT_EAST, new __TAXINFO) );		// Eastern occupying guild - includes entrance fee
 	m_mapTaxInfo.find( CONT_EAST )->second->mapTaxDetail.insert(std::make_pair( TAX_ADMISSION, new __TAXDETAIL ) );
-	m_mapTaxInfo.insert(std::make_pair(CONT_WEST, new __TAXINFO) );		// 서부 점령 길드
-	m_mapTaxInfo.insert(std::make_pair(CONT_ALL, new __TAXINFO) );		// 군주 - 입장료도 포함
+	m_mapTaxInfo.insert(std::make_pair(CONT_WEST, new __TAXINFO) );		// Western occupying guild
+	m_mapTaxInfo.insert(std::make_pair(CONT_ALL, new __TAXINFO) );		// Lord - includes entrance fee
 	m_mapTaxInfo.find( CONT_ALL )->second->mapTaxDetail.insert(std::make_pair( TAX_ADMISSION, new __TAXDETAIL ) );
 
 #ifdef __DBSERVER
@@ -36,8 +36,8 @@ CTax::CTax(void)
 	m_nDBSaveCount = 1;
 //	m_strChangedDate.clear();
 
-	// DBController thread 생성
-	if( !m_taxDBController.CreateDbHandler( MIN(1) ) )	// 1분에 한번 OnTimer()를 call한다.
+	// Create DBController thread
+	if( !m_taxDBController.CreateDbHandler( MIN(1) ) )	// Calls OnTimer() once per minute.
 		FLERROR_LOG( PROGRAM_NAME, _T( "m_Controller.CreateDbHandler()" ) );
 #endif // __DBSERVER
 }
@@ -75,7 +75,7 @@ CTax* CTax::GetInstance( void )
 	return &sTax;
 }
 
-__TAXINFO* CTax::GetTaxInfo( BYTE nContinent )	// 해당 대륙의 세율 정보
+__TAXINFO* CTax::GetTaxInfo( BYTE nContinent )	// Tax rate info of the continent
 {
 	if( m_mapTaxInfo.find( nContinent ) != m_mapTaxInfo.end() )
 		return m_mapTaxInfo.find( nContinent )->second;
@@ -93,7 +93,7 @@ BYTE CTax::GetContinent( CMover* pMover )
 	return CContinent::GetInstance()->GetArea( pMover );
 }
 
-float CTax::GetSalesTaxRate( BYTE nContinent )	// 해당 대륙의 판매 세율
+float CTax::GetSalesTaxRate( BYTE nContinent )	// Sales tax rate of the continent
 {
 	if( nContinent == CONT_NODATA )
 		return 0.0f;
@@ -113,7 +113,7 @@ float CTax::GetSalesTaxRate( CMover* pMover )
 	return GetSalesTaxRate( nContinent );
 }
 
-float CTax::GetPurchaseTaxRate( BYTE nContinent )	// 해당 대륙의 구매 세율
+float CTax::GetPurchaseTaxRate( BYTE nContinent )	// Purchase tax rate of the continent
 {
 	if( nContinent == CONT_NODATA )
 		return 0.0f;
@@ -133,7 +133,7 @@ float CTax::GetPurchaseTaxRate( CMover* pMover )
 	return GetPurchaseTaxRate( nContinent );
 }
 
-// 세율적용이 가능한 아이템인가?
+// Is it an item the tax rate can be applied to?
 bool CTax::IsApplyPurchaseTaxRate( CMover* pMover, FLItemElem* pItemElem )
 {
 	if( !IsApplyTaxRate( pMover, pItemElem ) )
@@ -163,10 +163,10 @@ bool CTax::IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem )
 	
 	switch( pItemElem->m_dwItemId )
 	{
-		case ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) :			// 페린
-		case ITEM_INDEX( 26460, II_CHP_RED ) :					// 레드칩
-		case ITEM_INDEX( 26461, II_SYS_SYS_SCR_AWAKE ) :			// 각성의 두루마리
-		case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ) :		// 리어펫 각성의 두루마리
+		case ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) :			// Penya
+		case ITEM_INDEX( 26460, II_CHP_RED ) :					// Red Chip
+		case ITEM_INDEX( 26461, II_SYS_SYS_SCR_AWAKE ) :			// Scroll of Awakening
+		case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ) :		// Rear Pet Scroll of Awakening
 			return false;
 	}
 
@@ -215,29 +215,29 @@ void CTax::LoadScript()
 
 void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
 {
-	// 세율 변경 시간을 검사해서 세율을 변경한다.
-	// bPay가 FALSE인경우 지급되지 않은 경우이므로 변경전에 지급한다.
-	// bGameMaster의 기본값은 FALSE이나 GM이 강제로 다음 세율을 적용할 경우 시간에 관계없이 변경한다.
+	// Check the tax rate change time and change the tax rate.
+	// If bPay is FALSE, payment has not been made, so pay out before the change.
+	// bGameMaster defaults to FALSE, but if a GM forces the next tax rate to apply, it changes regardless of time.
 	
-	// 군주가 선출되는 주(2주일에 한번)인경우...
+	// If it is a week when the lord is elected (once every 2 weeks)...
 	IElection* pElection	= CTLord::Instance()->GetElection();
-	if( pElection->GetState() == IElection::eVote ) // 투표중인 상태
-		return;	// 아직 군주가 선출이 되지 않았으므로 다음 TimeOut때 다시 검사한다.
+	if( pElection->GetState() == IElection::eVote ) // In voting state
+		return;	// The lord has not been elected yet, so check again at the next TimeOut.
 	
 	if( m_Lua.GetLuaFunction( "CheckChangeTime" ) )
 	{
 		m_Lua.PushString( m_strChangedDate.c_str() );
 		m_Lua.CallLuaFunction( 1, 2 );
-		if( m_Lua.ToBool( -2 ) || bGameMaster )		// 세율이 변경될 시간이면...
+		if( m_Lua.ToBool( -2 ) || bGameMaster )		// If it is time for the tax rate to change...
 		{
-			// 섭다 등의 이유로 지급이 이루어지지 않은경우 먼저 지급한다.
+			// If payment was not made due to a reason such as a server crash, pay out first.
 			if( !bPay )
 				m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
 
-			// 현재 또는 새로 선출된 군주를 설정한다.
+			// Set the current or newly elected lord.
 			m_taxDBController.PostRequest( QUERY_TAX_SETNEXT_LORD, 0, 0, CTLord::Instance()->Get() );			
 			
-			// 변경 시간을 현재 시간으로 설정하고 변경된 세율을 적용한다.
+			// Set the change time to the current time and apply the changed tax rate.
 			m_strChangedDate = m_Lua.ToString( -1 );
 			m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
 		}
@@ -245,34 +245,34 @@ void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
 	m_Lua.Pop(0);
 }
 
-void CTax::SetChangeNextTax()	// 변경될 세율을 적용
+void CTax::SetChangeNextTax()	// Apply the tax rate to be changed
 {
-	//각 대륙별 점령길드(CONT_대륙)와 군주(CONT_ALL)를 모두 포함한다.
+	//Includes both the occupying guild of each continent (CONT_continent) and the lord (CONT_ALL).
 	for( TAXINFOMAP::iterator it=m_mapTaxInfo.begin(); it!=m_mapTaxInfo.end(); it++ )
 	{
 		__TAXINFO* taxInfo = it->second;
 		taxInfo->dwCurrPlayerID = taxInfo->dwNextPlayerID;
-		taxInfo->dwNextPlayerID = NULL_ID; // 다음 주 초기화
+		taxInfo->dwNextPlayerID = NULL_ID; // Reset for next week
 		
 		if( taxInfo->bSetTaxRate )
 		{
-			if( it->first != CONT_ALL )		// 군주는 세율과 관계없다.
+			if( it->first != CONT_ALL )		// The lord is unrelated to the tax rate.
 			{
 				taxInfo->mapTaxDetail.find( TAX_SALES )->second->nTaxRate = taxInfo->mapTaxDetail.find( TAX_SALES )->second->nNextTaxRate;
 				taxInfo->mapTaxDetail.find( TAX_PURCHASE )->second->nTaxRate = taxInfo->mapTaxDetail.find( TAX_PURCHASE )->second->nNextTaxRate;
 			}
 		}
-		else	// 세율 변경을 하지 않았을 경우 기본 세율로 설정
+		else	// If the tax rate was not changed, set it to the default tax rate.
 		{
-			taxInfo->bSetTaxRate = TRUE;	// 더이상 세율 설정 창이 안뜨도록 설정한 것으로 만든다.
-			if( it->first != CONT_ALL )		// 군주는 세율과 관계없다.
+			taxInfo->bSetTaxRate = TRUE;	// Treat it as set so the tax rate setting window no longer pops up.
+			if( it->first != CONT_ALL )		// The lord is unrelated to the tax rate.
 			{
 				taxInfo->mapTaxDetail.find( TAX_SALES )->second->nTaxRate = m_nMinTaxRate;
 				taxInfo->mapTaxDetail.find( TAX_PURCHASE )->second->nTaxRate = m_nMinTaxRate;
 			}
 		}
 		
-		// 세금을 모두 초기화 한다.
+		// Reset all taxes.
 		for( TAXDETAILMAP::iterator it2=taxInfo->mapTaxDetail.begin(); it2!=taxInfo->mapTaxDetail.end(); it2++ )
 		{
 			__TAXDETAIL* taxDetail = it2->second;
@@ -310,11 +310,11 @@ void	CTax::SetUpdateTaxRate( const int nTaxRate )
 #endif // __INTERNALSERVER
 }
 
-BOOL CTax::CheckPayTime()	// 당일 세금 수입금을 우편으로 보낸다.
+BOOL CTax::CheckPayTime()	// Send the day's tax income by mail.
 {
-	// 지급시간 검사 -	지급 시간은 "시:분"이 반드시 일치해야 한다.(섭다 등의 이유로 충분히 실패할 수 있다)
-	//					만약 시간이 지나서 지급이 안된경우 다음날 다시 검사해서 같이 지급한다.
-	//					다음 세율로 변경할 시간이면 bPay를 참조하여 FALSE인 경우 변경전에 지급한다.
+	// Check payout time -	The payout time must match "hour:minute" exactly. (It can easily fail due to a server crash, etc.)
+	//					If the payout was missed because the time passed, check again the next day and pay it together.
+	//					If it is time to change to the next tax rate, refer to bPay and if FALSE, pay out before the change.
 	BOOL bPay = FALSE;
 	if( m_Lua.GetLuaFunction( "CheckPayTime" ) )
 	{
@@ -330,20 +330,20 @@ BOOL CTax::CheckPayTime()	// 당일 세금 수입금을 우편으로 보낸다.
 	return bPay;
 }
 
-float CTax::GetEarningRate( BYTE nCont, BYTE nTaxKind )	// 각 세금에 대해 군주와 점령길드의 수익률
+float CTax::GetEarningRate( BYTE nCont, BYTE nTaxKind )	// Profit rate of the lord and the occupying guild for each tax
 {
 	int nEarningRate = 0;
 	switch( nTaxKind )
 	{
-	case TAX_ADMISSION :	// 입장료
-		if( nCont == CONT_ALL )		// 군주인 경우
+	case TAX_ADMISSION :	// Entrance fee
+		if( nCont == CONT_ALL )		// If lord
 			nEarningRate = m_nAdmissionLordRate;
 		else
 			nEarningRate = m_nAdmissionSecretRoomRate;
 		break;
 
 	default :
-		if( nCont == CONT_ALL )		// 군주인 경우
+		if( nCont == CONT_ALL )		// If lord
 			nEarningRate = m_nTaxLordRate;
 		else
 			nEarningRate = m_nTaxSecretRoomRate;
@@ -359,7 +359,7 @@ void CTax::LoadTaxInfo( DWORD dpId )
 }
 #endif // __DBSERVER
 
-void CTax::SetNextSecretRoomGuild( BYTE nCont, DWORD dwGuildId )	// 담주 점령길드 설정
+void CTax::SetNextSecretRoomGuild( BYTE nCont, DWORD dwGuildId )	// Set next week's occupying guild
 {
 #ifdef __WORLDSERVER
 	g_dpDBClient.SendSecretRoomWinGuild( nCont, dwGuildId );
@@ -370,18 +370,18 @@ void CTax::SetNextSecretRoomGuild( BYTE nCont, DWORD dwGuildId )	// 담주 점령길�
 	if( !taxInfo )
 		return;
 
-	if( dwGuildId == NULL_ID )	// 점령길드가 없는 경우 세율을 설정한 것으로 한다.
+	if( dwGuildId == NULL_ID )	// If there is no occupying guild, treat the tax rate as set.
 		taxInfo->bSetTaxRate = TRUE;
 	else
 		taxInfo->bSetTaxRate = FALSE;
-	// 다음 ID등록 및 세율 초기화
+	// Register next ID and reset tax rate
 	taxInfo->dwNextPlayerID = dwGuildId;
 	for( TAXDETAILMAP::iterator it=taxInfo->mapTaxDetail.begin(); it!=taxInfo->mapTaxDetail.end(); it++ )
 		it->second->nNextTaxRate = 0;
 #endif // __DBSERVER
 }
 
-void CTax::SetNextLord( DWORD dwIdPlayer )	// 다음 군주 설정
+void CTax::SetNextLord( DWORD dwIdPlayer )	// Set next lord
 {
 #ifdef __WORLDSERVER
 	g_dpDBClient.SendLord( dwIdPlayer );
@@ -393,19 +393,19 @@ void CTax::SetNextLord( DWORD dwIdPlayer )	// 다음 군주 설정
 		return;
 	
 	taxInfo->bSetTaxRate = TRUE;
-	// 다음 ID등록 및 세율 초기화
+	// Register next ID and reset tax rate
 	taxInfo->dwNextPlayerID = dwIdPlayer;
 	for( TAXDETAILMAP::iterator it=taxInfo->mapTaxDetail.begin(); it!=taxInfo->mapTaxDetail.end(); it++ )
-		it->second->nNextTaxRate = 0; // 군주는 세율이 무의미 하지만 초기화...
+		it->second->nNextTaxRate = 0; // The tax rate is meaningless for the lord, but reset it...
 #endif // __DBSERVER
 }
 
-void CTax::SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate )	// 다음 세율을 적용한다.
+void CTax::SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate )	// Apply the next tax rate.
 {
 #ifdef __WORLDSERVER
 	if( nSalesTaxRate < m_nMinTaxRate || nSalesTaxRate > m_nMaxTaxRate
 		|| nPurchaseTaxRate < m_nMinTaxRate || nPurchaseTaxRate > m_nMaxTaxRate )
-		return;	// 최소, 최대 범위 벗어나면 그냥 리턴...
+		return;	// If outside the min/max range, just return...
 
 	g_dpDBClient.SendTaxRate( nCont, nSalesTaxRate, nPurchaseTaxRate );
 #endif // __WORLDSERVER
@@ -420,14 +420,14 @@ void CTax::SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate )
 #endif // __DBSERVER
 }
 
-void CTax::SetApplyTaxRateNow()		// GM명령으로 세율 변경을 할 경우
+void CTax::SetApplyTaxRateNow()		// When changing the tax rate with a GM command
 {
 #ifdef __WORLDSERVER
 	g_dpDBClient.SendApplyTaxRateNow();
 #endif // __WORLDSERVER
 #ifdef __DBSERVER
 	//m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
-	CheckChangeTime( FALSE, TRUE );	// FALSE - 지급이 안되었고, TRUE - GM명령으로 강제 세율 변경한다.
+	CheckChangeTime( FALSE, TRUE );	// FALSE - not paid out yet, TRUE - force tax rate change by GM command.
 #endif // __DBSERVER
 }
 
@@ -442,7 +442,7 @@ void	CTax::UpdateTaxRate( const int nTaxRate )
 #endif // __DBSERVER
 }
 
-void CTax::Serialize( CAr & ar )	// 세율에 필요한 모든 정보를 전송한다.
+void CTax::Serialize( CAr & ar )	// Send all information needed for the tax rate.
 {
 	if( ar.IsStoring() )
 	{
@@ -494,7 +494,7 @@ void CTax::Serialize( CAr & ar )	// 세율에 필요한 모든 정보를 전송한다.
 	}
 }
 
-BOOL CTax::AddTax( BYTE nCont, int nTax, BYTE nTaxKind )	// 판매, 구매, 입장료에 대한 세금을 적립한다.
+BOOL CTax::AddTax( BYTE nCont, int nTax, BYTE nTaxKind )	// Accumulate taxes for sales, purchases, and entrance fees.
 {
 	BOOL bUpdateToDB = FALSE;
 #ifdef __WORLDSERVER
@@ -523,7 +523,7 @@ BOOL CTax::AddTax( BYTE nCont, int nTax, BYTE nTaxKind )	// 판매, 구매, 입장료에
 					taxDetail->nTaxPerin += nTaxTemp/PERIN_VALUE;
 					taxDetail->nTaxGold = nTaxTemp%PERIN_VALUE;
 				}
-				// m_nDBSaveCount건이 채워지지 않으면 DB에 저장하지 않는다.
+				// Do not save to DB until m_nDBSaveCount entries are filled.
 				if( (taxDetail->nTaxCount % m_nDBSaveCount) == 0 )
 					bUpdateToDB = TRUE;
 			}
@@ -534,7 +534,7 @@ BOOL CTax::AddTax( BYTE nCont, int nTax, BYTE nTaxKind )	// 판매, 구매, 입장료에
 }
 
 #ifdef __WORLDSERVER
-void CTax::SendSetTaxRateOpenWnd( BYTE nCont, DWORD dwGuildId )		// 점령길드에게 세율 정보창을 열도록 한다.
+void CTax::SendSetTaxRateOpenWnd( BYTE nCont, DWORD dwGuildId )		// Have the occupying guild open the tax rate info window.
 {
 	CGuild* pGuild = g_GuildMng.GetGuild( dwGuildId );
 	if( pGuild )
@@ -545,7 +545,7 @@ void CTax::SendSetTaxRateOpenWnd( BYTE nCont, DWORD dwGuildId )		// 점령길드에게
 	}
 }
 
-void CTax::SendNoSetTaxRateOpenWnd( FLWSUser* pUser )	// 세율 설정을 하지 않은경우 접속시 세율 설정창을 열도록...
+void CTax::SendNoSetTaxRateOpenWnd( FLWSUser* pUser )	// If the tax rate was not set, open the tax rate setting window on login...
 {
 	CGuild* pGuild = pUser->GetGuild();
 	if( pGuild )
@@ -608,7 +608,7 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 	{
 		case QUERY_TAX_LOAD :
 			{
-				if( !m_bLoadTaxInfo )	// DB에서 로딩은 한번만...
+				if( !m_bLoadTaxInfo )	// Load from DB only once...
 				{
 					LoadTaxInfo();
 					m_bLoadTaxInfo = TRUE;
@@ -620,15 +620,15 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 		case QUERY_TAX_PAY :	
 			{
 				PayTaxToPost();
-				UpdateAllToDB(); // 모든 대륙의 세금 정보를 저장한다.
+				UpdateAllToDB(); // Save the tax info of all continents.
 			}
 			break;
 		
 		case QUERY_TAX_CHANGENEXT :
 			{
 				CTax::GetInstance()->SetChangeNextTax();
-				CDPTrans::GetInstance()->SendTaxInfo( DPID_ALLPLAYERS, FALSE, TRUE ); // WorldServer로 전송
-				InsertToDB();		// 변경된 정보를 DB에 추가 
+				CDPTrans::GetInstance()->SendTaxInfo( DPID_ALLPLAYERS, FALSE, TRUE ); // Send to WorldServer
+				InsertToDB();		// Add the changed info to the DB
 			}
 			break;
 
@@ -783,16 +783,16 @@ void CTaxDBController::LoadTaxInfo()
 	CQuery* pQuery = GetQueryObject();
 
 	char szQuery[MAX_QUERY_SIZE] = {0,};
-	// 인덱스 얻어오기
+	// Get index
 	FLSPrintf( szQuery, _countof( szQuery ), "TAX_INFO_STR 'S1', '%02d', 0, 0, '0', '0', 0, '0'", g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 	if( pQuery->Fetch() )
 		m_nTimes = pQuery->GetInt( "nTimes" );
 	
-	if( m_nTimes <= 0 ) // DB에 아무것도 저장되지 않은경우
+	if( m_nTimes <= 0 ) // If nothing is saved in the DB
 	{
-		// 현재 시간을 가져온다.
+		// Get the current time.
 		if( tax->m_Lua.GetLuaFunction( "GetNowDate" ) )
 		{
 			tax->m_Lua.CallLuaFunction( 0, 1 );
@@ -800,13 +800,13 @@ void CTaxDBController::LoadTaxInfo()
 		}
 		tax->m_Lua.Pop(0);
 
-		InsertToDB();	// dummy값(초기값)을 insert 한다.
+		InsertToDB();	// Insert a dummy value (initial value).
 		return;
 	}
 
 	for( TAXINFOMAP::iterator it=tax->m_mapTaxInfo.begin(); it!=tax->m_mapTaxInfo.end(); it++ )
 	{
-		// DB에 저장된 row가 있으면 정보를 읽어온다.
+		// If there are rows saved in the DB, read the info.
 		BYTE nContinent = it->first;
 		__TAXINFO* taxInfo = it->second;
 		
@@ -824,7 +824,7 @@ void CTaxDBController::LoadTaxInfo()
 			tax->m_strChangedDate = szDate;
 		}
 	
-		// 상세 정보
+		// Detailed info
 		FLSPrintf( szQuery, _countof( szQuery ), "TAX_DETAIL_STR 'S2', '%02d', %d, %d, 0, 0, 0, 0, 0, 0", g_appInfo.dwSys, m_nTimes, nContinent );
 		if( pQuery->Exec( szQuery ) == FALSE )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }

@@ -4,14 +4,14 @@
 #include "WndRoomList.h"
 #include "playerdata.h"
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 /****************************************************
-  WndId : APP_MINIROOM_LIST - 미니룸 목록
+  WndId : APP_MINIROOM_LIST - Mini room list
   CtrlId : WIDC_BUTTON1 - Button
   CtrlId : WIDC_BUTTON2 - Button
   CtrlId : WIDC_BUTTON3 - Button
   CtrlId : WIDC_LISTBOX1 - Listbox
-  CtrlId : WIDC_TEXT1 - 현재 입장이 가능한 미니룸의 캐릭터 목록입니다.
+  CtrlId : WIDC_TEXT1 - List of characters in mini rooms that can currently be entered.
 ****************************************************/
 
 CWndRoomList::CWndRoomList() 
@@ -27,7 +27,7 @@ void CWndRoomList::OnDraw( C2DRender* p2DRender )
 
 void CWndRoomList::Refresh()
 {
-	// 리스트를 새로 갱신
+	// Refresh the list
 	CWndListBox*				pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	std::vector<DWORD>::iterator		iter		= CHousing::GetInstance()->m_vecVisitable.begin();
 	int							nIndex		= 0;
@@ -51,28 +51,28 @@ void CWndRoomList::Refresh()
 void CWndRoomList::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CHousing::GetInstance()->m_vecVisitable.clear();
 	g_DPlay.SendHousingReqVisitableList();
 
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndListBox->m_nSelectColor = D3DCOLOR_ARGB(255, 255, 0, 0);
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndRoomList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MINIROOM_LIST, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndRoomList::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -100,7 +100,7 @@ BOOL CWndRoomList::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	switch(nID)
 	{
-		case WIDC_BUTTON1:// ok 버튼
+		case WIDC_BUTTON1:// ok button
 			if(pWndListBox->GetCurSel() >= 0)
 			{
 				
@@ -111,11 +111,11 @@ BOOL CWndRoomList::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 
-		case WIDC_BUTTON2:// refresh 버튼
+		case WIDC_BUTTON2:// refresh button
 			g_DPlay.SendHousingReqVisitableList();
 			break;
 
-		case WIDC_BUTTON3:// cancel 버튼
+		case WIDC_BUTTON3:// cancel button
 			Destroy();
 			break;
 	};

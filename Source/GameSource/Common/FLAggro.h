@@ -53,7 +53,7 @@ public:
 	const FLData *			GetProp( const DWORD dwAggroID );
 	DWORD					StringToAggroID( const char * szAggroName );
 
-	//const FLAggroProp &	m() const;				/// member의 약자 m -_-
+	//const FLAggroProp &\tm() const;\t\t\t\t/// abbreviation of member m -_-
 
 private:
 	typedef					std::map< std::string, DWORD >			StringToID;
@@ -68,23 +68,23 @@ inline static				FLAggroProp & AGGRO_PROP()		{		return FLAggroProp::GetInstance(
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------//
 
-///AGGRO 등수 정렬과  등수 random access가 가능하게 추가하기
+///Add AGGRO rank sorting and rank random access support
 
 class FLAggro
 {
 public: 
 	enum					{ AGGRO_UNIT_VALUE = 100 };
 
-	typedef					std::map< OBJID, int /* 안쓰임 무조건0 */ >				
+	typedef					std::map< OBJID, int /* Not used, always 0 */ >				
 							MapAggroOwner;	
 
 public:	
 	FLAggro( const DWORD dwAggroID );
 	virtual ~FLAggro();
 
-	void					Initialize( const OBJID ownerOBJID );							//사용시 반드시 실행
+	void					Initialize( const OBJID ownerOBJID );							//Must be executed when used
 
-	////프리프 용 외부 노출 함수.
+	////Externally exposed function for Flyff.
 	OBJID					GetOwnerObjID() const;
 	BOOL					GetMaxAggro( OBJID & o_objid );
 
@@ -111,15 +111,15 @@ public:
 	static BOOL			SumAggro( CMover & Monster, const OBJID objid, const UINT64 u64Aggro );						//
 
 protected: 
-	//Aggro 전용 함수
+	//Aggro-only function
 	static BOOL				sumAggro_autoLink( CMover & Monster, CMover & Player, const UINT64 u64Aggro );				//
 
 	UINT64					getMaxAggro() const;
 	BOOL					getAggro( const OBJID objid, UINT64 & o_u64Aggro );
 	BOOL					initAggro( const OBJID objid );
-	BOOL					sumAggro_autoInsert( const OBJID objid, const UINT64 u64Aggro );			// virtual로 변경하여 
+	BOOL					sumAggro_autoInsert( const OBJID objid, const UINT64 u64Aggro );			// Changed to virtual so that
 
-	//map 쪽 래핑 가능한 제너릭한 함수들
+	//Generic functions that can wrap the map
 	BOOL					insertMover( const OBJID objid );
 	BOOL					removeMover(  const OBJID objid );
 	BOOL					findMover(  const OBJID objid );
@@ -135,8 +135,8 @@ private:
 	MapOBJIDToAggroValue	m_OBJIDToAggroValueMap;
 	OBJID					m_OwnerOBJID;
 
-	OBJID					m_nFirstTargetObjID;		/// 상대가 첫 타겟이 된 경우
-	OBJID					m_nFirstAttackerObjID;		/// 상대가 첫 타격을 한 경우.
+	OBJID					m_nFirstTargetObjID;		/// When the opponent became the first target
+	OBJID					m_nFirstAttackerObjID;		/// When the opponent made the first hit.
 };
 
 //#include <boost/shared_ptr.hpp>

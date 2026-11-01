@@ -16,7 +16,7 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 		return 0;
 	if( g_pPlayer->m_dwMode & DONMOVE_MODE )
 		return 0;
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 
 //	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
 
@@ -28,7 +28,7 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 	if( g_WndMng.m_bAllAction == FALSE )
 		return 0;
 
-	if( g_WndMng.m_pLogOutWaitting ) // 종료중이면 플레이어 컨트롤 불가
+	if( g_WndMng.m_pLogOutWaitting ) // Player control disabled while exiting
 		return 0;
 
 	if( g_WndMng.GetWndBase(APP_WEBBOX) )
@@ -44,9 +44,9 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 	if( g_WndMng.GetWndBase(APP_MINIGAME_PUZZLE) )
 		return 0;
 
-	if( g_pPlayer->m_dwReqFlag & REQ_USESKILL )	return 0;		// 서버로부터 useskill응답이 오기전까진 액션해선 안됨.
+	if( g_pPlayer->m_dwReqFlag & REQ_USESKILL )	return 0;		// No action allowed until the useskill response arrives from the server.
 	
-	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//텔레포트 지도아이템을 쓰고 있으면 컨트롤불가 
+	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//Cannot control while using a teleport map item 
 		return 0;
 
 /*	if( pWndChat && bWhisper )
@@ -67,7 +67,7 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 	}
 }
 //
-//		오브젝트를 움직이는데 필요한 메시지를 발생
+//		Generate messages needed to move the object
 //
 int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 {
@@ -101,7 +101,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	const PFLSHORTCUTKEY_UI			pShortcutKey_UI( g_xKeyManager->GetShortcutKey_UI() );
 	const PFLSHORTCUTKEY_SYSTEM		pShortcutKey_System( g_xKeyManager->GetShortcutKey_System() );
 
-	// 전진/후진/스톱
+	// Forward/backward/stop
 	CWndBase* pWndBaseFocus = (CWndBase*) g_WndMng.GetFocusWnd();
 	if( g_Neuz.m_bActiveNeuz == FALSE || ( pWndChat && pWndBaseFocus && pWndBaseFocus == pWndChat ) )
 	{
@@ -121,7 +121,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
  		m_bLButtonDown = FALSE;
  	}
 
-	//gmpbigsun : 키보드 조작중에는 마우스이동 불가 
+	//gmpbigsun : Mouse movement is not possible during keyboard control 
 	if( bUp || bDown )
 		m_bLButtonDown = FALSE;
 
@@ -163,7 +163,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	if( g_WndMng.m_bAutoRun )
 		bUp = TRUE;
 
-	// 좌/우 회전	//05
+	// Turn left/right	//05
 #ifdef	KEYBOARD_SET
 	if ( g_pPlayer->IsMode( OLD_KEYBOARD_MODE ) )
 	{
@@ -197,7 +197,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	if( m_bLButtonDown )
 		pAct->m_dwCtrlMsg |= CTRLMSG_LDOWN;
 
-//sun: 12, 몬스터 생성 Neuz, World
+//sun: 12, Monster spawn Neuz, World
 	D3DXVECTOR3 vec3Tri[3];
 	pWorld->ClientPointToVector( vec3Tri, rect, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, &vRayEnd, TRUE );
 	g_Neuz.m_vCursorPos = vRayEnd;
@@ -210,7 +210,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			if( m_bLButtonDown )
 			{
 				D3DXVECTOR3 vDist2 = g_pPlayer->GetPos() - g_Neuz.m_vCursorPos;
-				float fDist = D3DXVec3Length( &vDist2 );			// 두좌표간의 거리
+				float fDist = D3DXVec3Length( &vDist2 );			// Distance between the two coordinates
 				if( 15.f < fDist )
 				{
 					g_WndMng.PutString( prj.GetText( TID_GAME_CREATEMON_F_15 ), NULL, prj.GetTextColor( TID_GAME_CREATEMON_F_15 ) );
@@ -218,9 +218,9 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 				}
 				if( bSendCM )
 				{
-					int nAttr = g_pPlayer->GetWorld()->GetHeightAttribute( g_Neuz.m_vCursorPos.x, g_Neuz.m_vCursorPos.z );		// 이동할 위치의 속성 읽음.
+					int nAttr = g_pPlayer->GetWorld()->GetHeightAttribute( g_Neuz.m_vCursorPos.x, g_Neuz.m_vCursorPos.z );		// Read the attribute of the position to move to.
 					if( nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE 
-						|| g_pPlayer->IsRegionAttr( RA_SAFETY ) || g_pPlayer->GetWorld()->GetID() == WI_WORLD_GUILDWAR )		// 못 움직이는 곳이거나 안전지역이면 Pass
+						|| g_pPlayer->IsRegionAttr( RA_SAFETY ) || g_pPlayer->GetWorld()->GetID() == WI_WORLD_GUILDWAR )		// Pass if it is a place that cannot be moved to or a safe zone
 					{
 						g_WndMng.PutString( prj.GetText( TID_GAME_CREATEMON_F_AREA ), NULL, prj.GetTextColor( TID_GAME_CREATEMON_F_AREA ) );
 						bSendCM = FALSE;
@@ -244,8 +244,8 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		}		
 	}
 
-	//TODO:ata3k님 꼭 고쳐주세요. 왜 그런지 아무도 몰라!
-	// 이동금지 상태가 아닐때만 클릭으로 이동할수 있다.
+	//TODO:ata3k please fix this. Nobody knows why!
+	// Click-to-move is possible only when not in a movement-prohibited state.
 #ifdef __Y_INTERFACE_VER3
 	bool *bpButton;
 
@@ -272,14 +272,14 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		D3DXVECTOR3 vec3Tri[3];
 		if( pWorld->ClientPointToVector( vec3Tri, rect, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, &vRayEnd, TRUE ) ) 
 		{
-			// 이동 포인트를 얻어 목표 세팅 
+			// Get the move point and set the target 
 			if( m_bFreeMove )
 			{
-	//			if( m_bLButtonDown )	// 이동금지 상태가 아닐때만 클릭으로 이동할수 있다.
+	//			if( m_bLButtonDown )	// Click-to-move is possible only when not in a movement-prohibited state.
 				{
 					{
 						if( m_pWndGuideSystem  && m_pWndGuideSystem->IsVisible())
-							//sun: 12, 튜토리얼 개선
+							//sun: 12, Tutorial improvements
 							m_pWndGuideSystem->m_Condition.bIsClickOnLand = true;
 
 	#ifdef __IAOBJ0622					
@@ -337,18 +337,18 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	//if( !pMover->IsEmptyDestPos() || !pMover->IsEmptyDestObj() )
 	//	return nMsg;
 #ifdef __Y_INTERFACE_VER3
-	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// 이동 키조작이 들어가면 자동공격 멈춤.
+	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
 #else //__Y_INTERFACE_VER3
 #ifdef	KEYBOARD_SET
-	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// 이동 키조작이 들어가면 자동공격 멈춤.
+	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
 #else
-	if( bUp || bDown || bLeft || bRight || bSpace )	// 이동 키조작이 들어가면 자동공격 멈춤.
+	if( bUp || bDown || bLeft || bRight || bSpace )	// Auto attack stops when movement key input occurs.
 #endif	// KEYBOARD_SET
 #endif //__Y_INTERFACE_VER3
 	{
 
 		if( bUp || bDown )
-	//sun: 12, 튜토리얼 개선
+	//sun: 12, Tutorial improvements
 		{
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
@@ -474,12 +474,12 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}	
 #endif //__Y_INTERFACE_VER3
 	else 
-//	if( (bUp == FALSE && s_bUped == TRUE) || (bDown == FALSE && s_bDowned == TRUE) )	// 키를 뗀 순간에만 처리해보자..
+//	if( (bUp == FALSE && s_bUped == TRUE) || (bDown == FALSE && s_bDowned == TRUE) )	// Let's process only at the moment the key is released..
 	if( bUp == FALSE || bDown == FALSE )
 	{
 		if( pMover->IsEmptyDest() ) 
 		{
-			if( pMover->m_pActMover->IsActJump() == FALSE && (pMover->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) == FALSE )	// 앉아있을땐 실행하면 안된다.
+			if( pMover->m_pActMover->IsActJump() == FALSE && (pMover->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) == FALSE )	// Must not execute while sitting.
 			{
 				if( pMover->SendActMsg( OBJMSG_STAND ) == 1 )
 				{
@@ -520,7 +520,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 //	jump
 	if( bSpace ) 
 	{
-	//sun: 12, 튜토리얼 개선
+	//sun: 12, Tutorial improvements
 		if( m_pWndGuideSystem )
 			m_pWndGuideSystem->SendGuideMessage(GUIDE_EVENT_KEY_JUMP);
 	
@@ -557,7 +557,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 #else //__Y_INTERFACE_VER3	
 	bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];	
 #endif //__Y_INTERFACE_VER3	
-	if( bWalk && !s_bWalk2 )		// 걷기 모드 토글.
+	if( bWalk && !s_bWalk2 )		// Toggle walk mode.
 	{
 		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_WALK ) )
 		{
@@ -567,7 +567,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			}
 		} else
 		{
-		//sun: 12, 튜토리얼 개선
+		//sun: 12, Tutorial improvements
 			if(m_pWndGuideSystem)
 				m_pWndGuideSystem->SendGuideMessage(GUIDE_EVENT_KEY_RUN);
 		
@@ -585,13 +585,13 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		g_DPlay.SendPlayerBehavior();
 	}
 
-	if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) && fCastCancel ) // 캐스트 취소
+	if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) && fCastCancel ) // Cast cancel
 	{
 		g_DPlay.SendStateModeCancel( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );
 	}
 
 
-	// 운영자가 쓰는 키. 서버로부터 좌표받아오기.
+	// Key used by GMs. Get coordinates from the server.
 	if( bTempKey = g_bKeyTable[ pShortcutKey_System->Key8 ] )
 	{
 		if( !m_bTemp3ed )
@@ -601,25 +601,25 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}
 	m_bTemp3ed	= bTempKey;
 
-//------------ 비공정 타기
+//------------ Ride the airship
 	if( bBoard )
 	{
-		if( !s_bBoarded )		// 플레이어가 비공정에 올라타있는 상태에서. 탑승키를 누르면.
+		if( !s_bBoarded )		// When the player is aboard the airship and presses the boarding key.
 		{
 			if( g_pShip == NULL )
 			{
 				if( g_pPlayer->GetIAObjLink() && g_pPlayer->GetIAObjLink()->GetType() == OT_SHIP && g_pPlayer->GetIAObjLink()->GetIndex() == 3 )
 				{
 					CShip *pShip = (CShip *)g_pPlayer->GetIAObjLink();
-					if( pShip->GetMover() == NULL )		// 쥔장이 없는 배일때.
+					if( pShip->GetMover() == NULL )		// When the ship has no owner.
 					{
-						pShip->SetMover( g_pPlayer );	// 쥔장을 g_pPlayer로 설정.
+						pShip->SetMover( g_pPlayer );	// Set the owner to g_pPlayer.
 						g_pShip = pShip;
 							
 					}
 				}
 			} else
-			// 이미 배를 조종하고 있을때
+			// When already piloting a ship
 			{
 				g_pShip->SetMover( NULL );
 				g_pShip = NULL;
@@ -630,7 +630,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 	
 #ifdef _DEBUG
-	// 디버깅용 키
+	// Debug key
 	if( bTempKey = g_bKeyTable[ pShortcutKey_System->KeyF2 ] )
 	{
 		if( !s_bTempKeyed )
@@ -655,8 +655,8 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 }
 DWORD m_dwIdTarget = NULL_ID;
 //
-//		오브젝트를 움직이는데 필요한 메시지를 발생
-//		빗자루 비행모드
+//		Generate messages needed to move the object
+//		Broom flight mode
 //
 extern	int	g_nDrift;
 int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
@@ -677,12 +677,12 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	bUp	  = g_bKeyTable[ pShortcutKey_Control->KeyUp		];
 	bDown = g_bKeyTable[ pShortcutKey_Control->KeyDown		];
 
-	// 좌/우 회전
+	// Turn left/right
 	bLeft  = g_bKeyTable[ pShortcutKey_Control->KeyLeft		];
 	bRight = g_bKeyTable[ pShortcutKey_Control->KeyRight	];
 	
 
-	// 가속 상태면 전진 명령 계속 보냄
+	// If accelerating, keep sending the forward command
 	bool fMoved	= false;
 	bool fBehavior	= false;
 	
@@ -699,11 +699,11 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	//
 
 	bAcc	= g_bKeyTable[ pShortcutKey_Control->KeyJump ];
-	if( bAcc && !s_bAccKeyed ) 		// 키 누른순간에만 토글시킴.
+	if( bAcc && !s_bAccKeyed ) 		// Toggle only at the moment the key is pressed.
 	{
-		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_ACC ) ) 		// 가속중이었다면 
+		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_ACC ) ) 		// If was accelerating 
 		{
-			pMover->SendActMsg( OBJMSG_ACC_STOP );		// 가속 멈춤
+			pMover->SendActMsg( OBJMSG_ACC_STOP );		// Stop acceleration
 			if( pMover->m_pActMover->IsActTurn() )
 			{
 				fMoved	= true;
@@ -711,7 +711,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 		else 
 		{
-			// 가속중이 아니었다면 가속 시킴.
+			// If not accelerating, accelerate.
 			if( pMover->SendActMsg( OBJMSG_ACC_START ) == 0 )		
 				g_WndMng.PutString( prj.GetText( TID_GAME_AIRFUELEMPTY ) );
 			else
@@ -724,7 +724,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	s_bAccKeyed = bAcc;
 
 	bTurbo = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];
-	if( bTurbo && !s_bTurbo2 )		// 토글 방식.
+	if( bTurbo && !s_bTurbo2 )		// Toggle method.
 	{
 		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_TURBO ) )
 		{
@@ -746,28 +746,28 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 			if( pFocusObj && pFocusObj->GetType() == OT_MOVER )
 			{
 				CMover* pFocusMover = (CMover*)pFocusObj;
-				if( pMover->m_dwFlag & MVRF_TRACKING )	// 이미 실행중이면 해제.
+				if( pMover->m_dwFlag & MVRF_TRACKING )	// If already running, release.
 				{
-					pMover->m_dwFlag &= (~MVRF_TRACKING);		// 추적모드해제.
+					pMover->m_dwFlag &= (~MVRF_TRACKING);		// Release chase mode.
 					pMover->m_idTracking = NULL_ID;
 				} else
 				{
-					// 비행중 추적모드.
-					pMover->m_dwFlag |= MVRF_TRACKING;		// 추적모드.
+					// Chase mode while flying.
+					pMover->m_dwFlag |= MVRF_TRACKING;		// Chase mode.
 					pMover->m_idTracking = pFocusMover->GetId();
 				}
 			} else
-			{	// 타겟이 없을때 Z키를 누르면 자동추적이 풀린다.
-				pMover->m_dwFlag &= (~MVRF_TRACKING);		// 추적모드해제.
+			{	// Pressing Z with no target releases auto chase.
+				pMover->m_dwFlag &= (~MVRF_TRACKING);		// Release chase mode.
 				pMover->m_idTracking = NULL_ID;
 			}
 		}
 		s_bTraceKeyed = g_bKeyTable[ pShortcutKey_Control->KeyTrace ];
 
-		// 타겟선택 키
+		// Target selection key
 		if( g_bKeyTable[ pShortcutKey_Control->KeySelectNearByTarget ] && !s_bSelectKeyed )
 		{
-			if( m_aFlyTarget.GetSize() > 0 )		// 선택된 타겟있을때.
+			if( m_aFlyTarget.GetSize() > 0 )		// When there is a selected target.
 			{
 				if( m_nSelect >= m_aFlyTarget.GetSize() )
 					m_nSelect = 0;
@@ -778,8 +778,8 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 					CWorld *pWorld = pMover->GetWorld();
 					if( pWorld )
 					{
-						pWorld->SetObjFocus( pSelectMover );			// 이놈을 타겟으로 설정함.
-						pMover->m_idTracking = pSelectMover->GetId();	// 탭으로 타겟을 바꾸면 자동추적타겟도 그놈으로 바뀐다.
+						pWorld->SetObjFocus( pSelectMover );			// Set this one as the target.
+						pMover->m_idTracking = pSelectMover->GetId();	// Changing the target with tab also changes the auto-chase target to that one.
 					}
 				}
 			}
@@ -791,10 +791,10 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 
 	if( /*m_bFlyMove &&*/ m_bLButtonDown || g_bKeyTable[VK_INSERT] )	// 192 = `
 	{
-		CObj *pObj = pMover->GetWorld()->GetObjFocus();		// 타겟잡힌놈이 있을때만 휘두를수 있다.
+		CObj *pObj = pMover->GetWorld()->GetObjFocus();		// Can swing only when a target is locked.
 		if( pObj && pObj->GetType() == OT_MOVER )
 		{
-			if( pMover->IsAttackAble( pObj ) )	// 공격 가능한지 검사.
+			if( pMover->IsAttackAble( pObj ) )	// Check whether attack is possible.
 			{
 				OBJID	idTarget = ((CMover *)pObj)->GetId();
 				PT_ITEM_SPEC pWeapon = pMover->GetActiveHandItemProp();
@@ -807,11 +807,11 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 						D3DXVECTOR3 vFront, vTarget;
 						AngleToVector( &vFront, g_pPlayer->GetAngle(), -g_pPlayer->GetAngleX(), 1.0f );
 						vTarget = pObj->GetPos() - g_pPlayer->GetPos();
-						D3DXVec3Normalize( &vTarget, &vTarget );		// 타겟쪽으로의 벡터의 유닛벡터.
+						D3DXVec3Normalize( &vTarget, &vTarget );		// Unit vector of the vector toward the target.
 						FLOAT fDot = D3DXVec3Dot( &vFront, &vTarget );
-						if( fDot >= cosf(D3DXToRadian(60.0f)) )	// 타겟이 내가 보는 방향의 +-30도 안에 있으면 발사할수 있다.
+						if( fDot >= cosf(D3DXToRadian(60.0f)) )	// Can fire if the target is within +-30 degrees of the direction I am facing.
 						{
-							if( pMover->IsRangeObj( pObj, 64.0f ) )		// 사정거리에 들어오면 발사.
+							if( pMover->IsRangeObj( pObj, 64.0f ) )		// Fire when within range.
 							{
 								pMover->DoAttackMagic( pObj, 0 );
 							}
@@ -889,7 +889,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 	}
 
-	// 오른쪽 버튼 드래그는 빗자루 움직임
+	// Right button drag is broom movement
 	if( dwMessage == WM_MOUSEMOVE /*&& m_bRButtonDown*/ )
 	{
 		float fAng = pMover->GetAngle();
@@ -941,7 +941,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 }
 
 //
-//		배를 움직이는데 필요한 메시지를 발생
+//		Generate messages needed to move the ship
 //
 int		CWndWorld::ControlShip( DWORD dwMessage, CPoint point )
 {

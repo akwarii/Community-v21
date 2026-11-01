@@ -14,7 +14,7 @@ extern	CDPClient	g_DPlay;
 #include "..\AIInterface\AIInterface.h"
 #endif
 
-#include "honor.h"		//sun: 13, 달인
+#include "honor.h"		//sun: 13, Master
 
 #include "party.h"
 extern	CParty g_Party;
@@ -24,7 +24,7 @@ extern	CParty g_Party;
 
 //
 //	State process
-//	가급적 이곳에선 pMover->SetMotion을 하지 말것
+//	Avoid calling pMover->SetMotion here if possible
 //
 void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 {
@@ -39,9 +39,9 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 	switch( dwState )
 	{
-	// 제자리 대기
+	// Idle in place
 	case OBJSTA_STAND:
-		if( GetState() == OBJSTA_STAND )		// 오직 서있는 상태에서만 서있는 동작을 수행
+		if( GetState() == OBJSTA_STAND )		// Perform the standing motion only while standing
 		{
 			if( GetStateFlag() & OBJSTAF_ETC )
 			{
@@ -54,7 +54,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					break;
 				case ANILOOP_CONT:
 				case ANILOOP_LOOP:
-					if( pMover->IsActiveMover() && g_WndMng.m_pWndWorld->m_bLButtonDown )		// 마우스 클릭하면 풀림.
+					if( pMover->IsActiveMover() && g_WndMng.m_pWndWorld->m_bLButtonDown )		// Released on mouse click.
 					{
 						if( pModel->IsEndFrame() )
 							RemoveStateFlag( OBJSTAF_ETC );
@@ -72,35 +72,35 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				{
 					if( pMover->IsStateMode( STATE_BASEMOTION_MODE ) )
 					{
-						pMover->SetMotion( MTI_STAND );		// 평화모드 서있기
+						pMover->SetMotion( MTI_STAND );		// Standing in peace mode
 					}
 					else
 					{
 						if( xRandom( 5000 ) < 2 )
-							pMover->SetMotion( MTI_IDLE2, ANILOOP_1PLAY ); // idle2 액션 
+							pMover->SetMotion( MTI_IDLE2, ANILOOP_1PLAY ); // idle2 action 
 						else
 						if( xRandom( 2000 ) < 2 )
-							pMover->SetMotion( MTI_IDLE1, ANILOOP_1PLAY ); // idle2 액션 
+							pMover->SetMotion( MTI_IDLE1, ANILOOP_1PLAY ); // idle2 action 
 						else
-							pMover->SetMotion( MTI_STAND );		// 평화모드 서있기
+							pMover->SetMotion( MTI_STAND );		// Standing in peace mode
 					}
 				}
 			}
 		}
 
-		if( m_bGround && m_vDelta.y <= 0 )		// 땅에 서있을때 STAND가 들어오면 멈춤, 상승중일땐 Ground상태가 아님.
+		if( m_bGround && m_vDelta.y <= 0 )		// Stop if STAND comes in while on the ground; not in Ground state while ascending.
 		{
 			m_vDelta.x = m_vDelta.z = 0;
 		}
 		break;
 
 #ifdef __Y_INTERFACE_VER3		
-		// 좌측전진
+		// Forward-left
 	case OBJSTA_LMOVE:
 		{
 			if( pMover->m_dwFlag & MVRF_NOMOVE )	
-				break;		// 이동금지 상태면 걍 리턴.
-//sun: 10차 전승시스템	Neuz, World, Trans
+				break;		// If movement is prohibited, just return.
+//sun: 10th Succession system	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
 
 			FLOAT fT = pMover->GetAngle();
@@ -110,16 +110,16 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 			fT = D3DXToRadian(fT);
 
-			if( IsStateFlag( OBJSTAF_WALK ) )		// 걷는모드
+			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
 			{				
 				m_vDelta.x	= sinf( fT ) * (fSpeed/4.0f);
 				m_vDelta.z	= -cos( fT ) * (fSpeed/4.0f);
 
-				if( GetState() != OBJSTA_LMOVE )	break;		// 전진중일때만 동작 나옴
-				if( IsStateFlag( OBJSTAF_COMBAT ) )	// 전투모드
-					pMover->SetMotion( MTI_WALK );		// 전투모드로 걷기
+				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
+				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
 				else
-					pMover->SetMotion( MTI_WALK );		// 걍 걷기
+					pMover->SetMotion( MTI_WALK );		// Just walk
 			}
 			else
 			{
@@ -135,7 +135,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					m_vDelta.z = -cosf(fT) * fSpeed;
 				}
 
-				if( GetState() != OBJSTA_LMOVE )	break;		// 전진중일때만 동작 나옴
+				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
 				pMover->SetMotion( MTI_RUN );
 			}
 #ifdef __CLIENT		
@@ -146,13 +146,13 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 
-		// 우측전진
+		// Forward-right
 	case OBJSTA_RMOVE:
 		{
 			if( pMover->m_dwFlag & MVRF_NOMOVE )	
-				break;		// 이동금지 상태면 걍 리턴.
+				break;		// If movement is prohibited, just return.
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
 
 			FLOAT fT = pMover->GetAngle();
@@ -162,16 +162,16 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 			fT = D3DXToRadian(fT);			
 			
-			if( IsStateFlag( OBJSTAF_WALK ) )		// 걷는모드
+			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
 			{
-				m_vDelta.x = sinf(fT) * (fSpeed/4.0f);		// 걷는다....
+				m_vDelta.x = sinf(fT) * (fSpeed/4.0f);		// Walking....
 				m_vDelta.z = -cosf(fT) * (fSpeed/4.0f);
 				
-				if( GetState() != OBJSTA_RMOVE )	break;		// 전진중일때만 동작 나옴
-				if( IsStateFlag( OBJSTAF_COMBAT ) )	// 전투모드
-					pMover->SetMotion( MTI_WALK );		// 전투모드로 걷기
+				if( GetState() != OBJSTA_RMOVE )	break;		// Motion only plays while moving forward
+				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
 				else
-					pMover->SetMotion( MTI_WALK );		// 걍 걷기
+					pMover->SetMotion( MTI_WALK );		// Just walk
 			}
 			else
 			{
@@ -187,7 +187,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					m_vDelta.z = -cosf(fT) * fSpeed;
 				}
 
-				if( GetState() != OBJSTA_RMOVE )		break;		// 전진중일때만 동작 나옴
+				if( GetState() != OBJSTA_RMOVE )		break;		// Motion only plays while moving forward
 				pMover->SetMotion( MTI_RUN );
 			}
 #ifdef __CLIENT	
@@ -199,15 +199,15 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		break;
 #endif //__Y_INTERFACE_VER3
 
-	// 전진
+	// Forward
 	case OBJSTA_FMOVE:
 		{
 			if( pMover->m_dwFlag & MVRF_NOMOVE )	
-				break;		// 이동금지 상태면 걍 리턴.
-//sun: 10차 전승시스템	Neuz, World, Trans
+				break;		// If movement is prohibited, just return.
+//sun: 10th Succession system	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			break;
 
-			if( IsStateFlag( OBJSTAF_WALK ) )		// 걷는모드
+			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
 			{
 				if( pMover->m_dwTypeFlag & OBJTYPE_FLYING )
 				{
@@ -217,14 +217,14 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				}
 				else
 				{
-					m_vDelta.x = sinf(fTheta) * (fSpeed/4.0f);		// 걷는다....
+					m_vDelta.x = sinf(fTheta) * (fSpeed/4.0f);		// Walking....
 					m_vDelta.z = -cosf(fTheta) * (fSpeed/4.0f);
 				}
-				if( GetState() != OBJSTA_FMOVE )		break;		// 전진중일때만 동작 나옴
-				if( IsStateFlag( OBJSTAF_COMBAT ) )	// 전투모드
-					pMover->SetMotion( MTI_WALK );		// 전투모드로 걷기
+				if( GetState() != OBJSTA_FMOVE )		break;		// Motion only plays while moving forward
+				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
 				else
-					pMover->SetMotion( MTI_WALK );		// 걍 걷기
+					pMover->SetMotion( MTI_WALK );		// Just walk
 			}
 			else
 			{
@@ -257,7 +257,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					break;
 				}
 #else
-				if( GetState() != OBJSTA_FMOVE )	 break;		// 전진중일때만 동작 나옴
+				if( GetState() != OBJSTA_FMOVE )	 break;		// Motion only plays while moving forward
 #endif					
 				
 							
@@ -271,7 +271,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 
-	// 제자리 뛰기
+	// Run in place
 #ifdef __CLIENT
 	case OBJSTA_STOP_RUN:
 		if( IsActDamage() )	break;
@@ -282,26 +282,26 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		break;
 #endif //__CLIENT
 		
-	// 후진
+	// Backward
 	case OBJSTA_BMOVE:
 		if( IsActDamage() )	break;
 		m_vDelta.x =  sinf(fTheta) * (-fSpeed/5.0f);
 		m_vDelta.z = -cosf(fTheta) * (-fSpeed/5.0f);
-		if( GetState() != OBJSTA_BMOVE )		break;		// 전진중일때만 동작 나옴
+		if( GetState() != OBJSTA_BMOVE )		break;		// Motion only plays while moving forward
 		if( IsStateFlag( OBJSTAF_COMBAT ) )		
-			pMover->SetMotion( MTI_BACK );	// 전투모드로 걷기
+			pMover->SetMotion( MTI_BACK );	// Walk in combat mode
 		else
-			pMover->SetMotion( MTI_BACK );			// 걍 걷기
+			pMover->SetMotion( MTI_BACK );			// Just walk
 		break;
-	// 수평이동
+	// Horizontal movement
 	//case OBJSTA_LEFT:
 	//case OBJSTA_RIGHT:
 	//	break;
-	// 앉아있는 모션중.
+	// In sitting motion.
 	case OBJSTA_SIT:
-		if( pMover->m_dwMotion == MTI_SIT )		// 앉는중
+		if( pMover->m_dwMotion == MTI_SIT )		// Sitting down
 		{
-			if( pModel->IsEndFrame() )		// 앉는모션 끝남.
+			if( pModel->IsEndFrame() )		// Sit motion finished.
 			{
 				pMover->SetMotion( MTI_SITSTAND, ANILOOP_LOOP );
 #ifdef __CLIENT
@@ -311,7 +311,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					
 					SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
 					
-					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// 머리위에 sfx생성.
+					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
 					
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
@@ -319,16 +319,16 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #endif	// __CLIENT
 			}
 		}
-		else if( pMover->m_dwMotion == MTI_GETUP )		// 일어나는중
+		else if( pMover->m_dwMotion == MTI_GETUP )		// Standing up
 		{
 			if( pModel->IsEndFrame() )
 			{
-				ResetState( OBJSTA_MOVE_ALL );		// 앉는상태 끝
+				ResetState( OBJSTA_MOVE_ALL );		// End of sitting state
 			}
 		}
 		else if( pMover->m_dwMotion != MTI_SITSTAND )
 		{
-			pMover->SetMotion( MTI_SITSTAND, ANILOOP_LOOP );	// 에러났을경우에.
+			pMover->SetMotion( MTI_SITSTAND, ANILOOP_LOOP );	// In case of an error.
 		}
 		break;
 
@@ -343,34 +343,34 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		/*
 		if( pMover->IsNPC() )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTA_COLLECT : 웬 몬스터가 채집으로 들어왔다 %s" ), pMover->GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTA_COLLECT : a monster entered collecting %s" ), pMover->GetName() );
 			break;
 		}
  #ifdef __WORLDSERVER
-		if( pMover->OnActCollecting() == TRUE || IsMove() )		// 채집동작이 끝나면 / 채집하다 움직이면.
+		if( pMover->OnActCollecting() == TRUE || IsMove() )		// When the collect motion ends / when moving while collecting.
 		{
-			ResetState( OBJSTA_ACTION_ALL );			// 해제
-			g_xWSUserManager->AddHdr( (FLWSUser *)pMover, SNAPSHOTTYPE_STOP_COLLECT );	// 채집끝남.
+			ResetState( OBJSTA_ACTION_ALL );			// Release
+			g_xWSUserManager->AddHdr( (FLWSUser *)pMover, SNAPSHOTTYPE_STOP_COLLECT );	// Collecting finished.
 		}
  #elif defined(__CLIENT)
 		pMover->OnActCollecting();
  #endif
 		*/
-		// 모션은 조건이 끝날때까지 계속 반복됨.
+		// The motion repeats until the condition ends.
 		break;
 
 	case OBJSTA_STUN:
-		if( pMover->m_dwMotion != MTI_GROGGY )		// 그로기 모션이 돌고 있지 않을때
-			if( (GetState() & (~OBJSTA_ACTION_ALL)) != OBJSTA_NOT_STAND )		// 아무것도 안하고 대기하는 상태에선 그로기 모션으로 다시 되돌려 놓자.
+		if( pMover->m_dwMotion != MTI_GROGGY )		// When the groggy motion is not playing
+			if( (GetState() & (~OBJSTA_ACTION_ALL)) != OBJSTA_NOT_STAND )		// When idle doing nothing, put it back to the groggy motion.
 				pMover->SetMotion( MTI_GROGGY, ANILOOP_LOOP, MOP_FIXED );
 
-		if( (pMover->GetAdjParam( DST_CHRSTATE ) & CHS_STUN) == 0 )		// 스턴상태가 끝났으면
+		if( (pMover->GetAdjParam( DST_CHRSTATE ) & CHS_STUN) == 0 )		// If the stun state has ended
 		{
-			pMover->m_wStunCnt = 0;						// 스턴카운트 해제.
+			pMover->m_wStunCnt = 0;						// Release stun count.
 			if( ( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_SLEEPING ) == 0 )
 			{
-				pMover->m_dwFlag &= (~MVRF_NOACTION);		// 액션금지도 해제하고
-				ResetState( OBJSTA_ACTION_ALL );			// 액션상태도 해제한다.
+				pMover->m_dwFlag &= (~MVRF_NOACTION);		// Also release the action prohibition
+				ResetState( OBJSTA_ACTION_ALL );			// Also release the action state.
 			}
 		}
 		break;
@@ -394,24 +394,24 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 		
-	case OBJSTA_APPEAR:  // 등장씬.
+	case OBJSTA_APPEAR:  // Appearance scene.
 		if( pModel->IsEndFrame() )
 		{
 #ifdef __WORLDSERVER
-			pMover->PostAIMsg( AIMSG_END_APPEAR );		// 등장씬 애니메이션이 끝났음을 알림.
+			pMover->PostAIMsg( AIMSG_END_APPEAR );		// Notify that the appearance scene animation has ended.
 #endif
 			ResetState( OBJSTA_ACTION_ALL );
 		}
 		break;
 
-		// 좌/우 돌기
+		// Turn left/right
 	case OBJSTA_LTURN:
 		if( IsActAttack() )		break;
 		pMover->AddAngle( 4 );
 //		{
 //			if( pMover->m_dwFlag & MVRF_NOMOVE )	
-//				break;		// 이동금지 상태면 걍 리턴.
-////sun: 10차 전승시스템	Neuz, World, Trans
+//				break;		// If movement is prohibited, just return.
+////sun: 10th Succession system	Neuz, World, Trans
 //			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
 //
 //			FLOAT fT = pMover->GetAngle();
@@ -434,16 +434,16 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 //
 //			fT = D3DXToRadian(fT2);
 //
-//			if( IsStateFlag( OBJSTAF_WALK ) )		// 걷는모드
+//			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
 //			{				
 //				m_vDelta.x	= sinf( fT ) * (fSpeed/4.0f);
 //				m_vDelta.z	= -cos( fT ) * (fSpeed/4.0f);
 //
-//				if( GetState() != OBJSTA_LMOVE )	break;		// 전진중일때만 동작 나옴
-//				if( IsStateFlag( OBJSTAF_COMBAT ) )	// 전투모드
-//					pMover->SetMotion( MTI_WALK );		// 전투모드로 걷기
+//				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
+//				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+//					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
 //				else
-//					pMover->SetMotion( MTI_WALK );		// 걍 걷기
+//					pMover->SetMotion( MTI_WALK );		// Just walk
 //			}
 //			else
 //			{
@@ -459,7 +459,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 //					m_vDelta.z = -cosf(fT) * fSpeed;
 //				}
 //
-//				//if( GetState() != OBJSTA_LMOVE )	break;		// 전진중일때만 동작 나옴
+//				//if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
 //				pMover->SetMotion( MTI_RUN );
 //			}
 //#ifdef __CLIENT		
@@ -477,7 +477,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		if( IsActAttack() )		break;
 		pMover->AddAngle( -4 );
 		break;
-	// 피치들어올리기
+	// Pitch up
 	case OBJSTA_LOOKUP:
 		if( IsActAttack() )		break;
 		if( pMover->GetAngleX() > -45.0f )
@@ -490,28 +490,28 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 			pMover->AddAngleX( 1 );
 		break;
 		
-	// 점프-발구름
+	// Jump - take-off
 	case OBJSTA_SJUMP1:
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
-			break;		// 이동금지 상태면 걍 리턴.
+			break;		// If movement is prohibited, just return.
 		SetJumpState( OBJSTA_SJUMP2 );
 		m_vDelta.y = 0.2f + (pMover->GetParam( DST_JUMPING, 0 ) / 1000.0f);
 		if( (GetState() & OBJSTA_COLLECT)== 0 )
 		{
-			pMover->SetMotion( MTI_JUMP2, ANILOOP_CONT );	// 상승동작 전환
+			pMover->SetMotion( MTI_JUMP2, ANILOOP_CONT );	// Switch to ascending motion
 		}
 		pModel->SetMotionBlending( FALSE );
 		break;
 
-	// 점프-상승
+	// Jump - ascend
 	case OBJSTA_SJUMP2:
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
-			break;		// 이동금지 상태면 걍 리턴.
+			break;		// If movement is prohibited, just return.
 		if( (GetState() & OBJSTA_COLLECT)== 0 )
 		{
-			pMover->SetMotion( MTI_JUMP2, ANILOOP_CONT );	// 상승동작 전환
+			pMover->SetMotion( MTI_JUMP2, ANILOOP_CONT );	// Switch to ascending motion
 		}
-		if( m_vDelta.y <= 0 )		// 아래로 떨어지기 시작했으면 하강으로 전환
+		if( m_vDelta.y <= 0 )		// If it started falling down, switch to descending
 		{
 			SetJumpState( OBJSTA_SJUMP3 );
 			if( (GetState() & OBJSTA_COLLECT)== 0 ) pMover->SetMotion( MTI_JUMP3, ANILOOP_CONT );
@@ -519,42 +519,42 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 
-	// 점프-하강
+	// Jump - descend
 	case OBJSTA_SJUMP3:
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
-			break;		// 이동금지 상태면 걍 리턴.
-		if( (GetState() & OBJSTA_DMG_ALL) == 0 || (GetState() & OBJSTA_COLLECT)== 0 )			// 데미지중이 아닐때만 하강동작 변환.
+			break;		// If movement is prohibited, just return.
+		if( (GetState() & OBJSTA_DMG_ALL) == 0 || (GetState() & OBJSTA_COLLECT)== 0 )			// Switch to descending motion only when not taking damage.
 		{
-			if( TRUE == pMover->SetMotion( MTI_JUMP3, ANILOOP_CONT ) )	// 하강동작 전환
+			if( TRUE == pMover->SetMotion( MTI_JUMP3, ANILOOP_CONT ) )	// Switch to descending motion
 				pModel->SetMotionBlending( FALSE );
 		}
-		if( m_bGround )		// 바닥에 닿았으면 착지상태로 넘어감
+		if( m_bGround )		// If it touched the ground, move to landing state
 		{
-			SetJumpState( OBJSTA_SJUMP4 );	// 착지 - SetAction( OBJMSG_JUMP4 ); 와 같은식으로 바꾸자.
-			pMover->OnActLanding();			// 착지 핸들러 콜.
-			if( GetState() & OBJSTA_DMG_ALL)	break;		// 데미지상태라면 착지 동작 하지 않음.
-			if( TRUE == pMover->SetMotion( MTI_JUMP4, ANILOOP_1PLAY ) )	// 착지동작 전환
+			SetJumpState( OBJSTA_SJUMP4 );	// Landing - change it the same way as SetAction( OBJMSG_JUMP4 );
+			pMover->OnActLanding();			// Call landing handler.
+			if( GetState() & OBJSTA_DMG_ALL)	break;		// No landing motion if in damage state.
+			if( TRUE == pMover->SetMotion( MTI_JUMP4, ANILOOP_1PLAY ) )	// Switch to landing motion
 			{
-				pModel->SetMotionBlending( FALSE );		// 착지 동작은 블렌딩을 하지 않는게 자연스럽다.
+				pModel->SetMotionBlending( FALSE );		// It looks natural not to blend the landing motion.
 			}
 		}
 		break;
 
-	// 점프-착지
+	// Jump - land
 	case OBJSTA_SJUMP4:
-		//if( pMover->m_dwFlag & MVRF_NOMOVE )	break;		// 이동금지 상태면 걍 리턴.
+		//if( pMover->m_dwFlag & MVRF_NOMOVE )	break;		// If movement is prohibited, just return.
 		ResetState( OBJSTA_JUMP_ALL );
-		if( pModel->IsEndFrame() || ( GetState() & OBJSTA_DMG_ALL ) )	// 착지동작 다 끝났거나, 데미지 중이었으면 착지 상태 해제시키고 끝냄.
+		if( pModel->IsEndFrame() || ( GetState() & OBJSTA_DMG_ALL ) )	// If the landing motion is finished or it was taking damage, release the landing state and finish.
 		{
 			ResetState( OBJSTA_JUMP_ALL );
 #ifdef __CLIENT
-			// OnActLanding() 으로부터 이전 // chipi_2012/09/12
+			// OnActLanding() moved from // chipi_2012/09/12
 			//if( pMover->IsActiveMover() )
 			//	g_DPlay.SendPlayerBehavior();
 #endif // __CLIENT
 			break;
 		}
-//sun: 13, 달인
+//sun: 13, Master
 #ifdef __WORLDSERVER
 #ifndef __MAINSERVER
 		if(!pMover->IsPlayer())
@@ -565,7 +565,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #endif	// __WORLDSERVER
 		break;
 
-	//--------- 공격 ---------------------------
+	//--------- Attack ---------------------------
 	case OBJSTA_ATK1:
 	case OBJSTA_ATK2:
 	case OBJSTA_ATK3:
@@ -579,12 +579,12 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		ProcessStateAttackSP( dwState, nParam );
 		break;
 
-	//--------- 마법 ---------------------------
+	//--------- Magic ---------------------------
 	case OBJSTA_ATK_MAGIC1:
 		ProcessStateAttackMagic( dwState, nParam );
 		break;
 
-	//--------- 원거리 물리공격 ------------------
+	//--------- Ranged physical attack ------------------
 	case OBJSTA_ATK_RANGE1:
 		ProcessStateAttackRange( dwState, nParam );
 		break;
@@ -602,7 +602,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		ProcessStateMagicSkill( dwState, nParam );
 		break;
 		
-	//----------- 데미지 -------------------------
+	//----------- Damage -------------------------
 	case OBJSTA_DMG:
 		if( pModel->IsEndFrame() )	
 		{
@@ -615,76 +615,76 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		{
 			if( (GetState() & OBJSTA_STUN) )
 			{
-				ResetState( OBJSTA_DMG_FLY );			// 액션상태도 해제한다.
+				ResetState( OBJSTA_DMG_FLY );			// Also release the action state.
 				break;
 			}
 			
-			if( m_vDelta.y == 0 )	// 처음 뜰때도 m_bGround가 1이기땜에 하강하고 있을때 바닥에 닿은것만 유효!
+			if( m_vDelta.y == 0 )	// m_bGround is also 1 when first rising, so only touching the ground while descending is valid!
 			{
-				m_vDelta.x = m_vDelta.z = 0;	// 떨어지면 걍 속도 없애자.
-				m_vDeltaE.x = m_vDelta.x;	// m_vDeltaE는 자동적으로 마찰이 계산된다.
+				m_vDelta.x = m_vDelta.z = 0;	// When it falls, just remove the speed.
+				m_vDeltaE.x = m_vDelta.x;	// Friction is calculated automatically for m_vDeltaE.
 				m_vDeltaE.z = m_vDelta.z;
 				m_vDelta.y = 0.04f;
 				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_DIE );	
-				pMover->SetMotion( MTI_DMGDIE, ANILOOP_CONT );		// 털썩! 떨어진후 쓰러져있는 모습
+				pMover->SetMotion( MTI_DMGDIE, ANILOOP_CONT );		// Thud! Lying down after falling
 				break;
 			}
 		}
 		break;
 
-	// 땅에 털썩 떨어지고 난후 미끄러지는 중
+	// Sliding after thudding onto the ground
 	case OBJSTA_DMG_DIE:
 		m_vDelta.x = 0;
 		m_vDelta.z = 0;
 		
-		if( pModel->IsEndFrame() )		// 프레임이 끝나면 죽어 널부러진 상태. 모션은 현재 모션 그대로 이어짐.
+		if( pModel->IsEndFrame() )		// When the frame ends, it is lying dead. The motion continues as the current motion.
 		{
-			if( pMover->m_nHitPoint > 0 )	// 바닥에 떨어지고 난후 HP가 남아 있으면 
+			if( pMover->m_nHitPoint > 0 )	// If HP remains after falling to the ground 
 			{
-				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_LIVE );	// 다시 일어나고
-				pMover->SetMotion( MTI_DMGLIVE, ANILOOP_1PLAY );	// 일어나는 모션
+				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_LIVE );	// get up again
+				pMover->SetMotion( MTI_DMGLIVE, ANILOOP_1PLAY );	// Getting-up motion
 			} 
 			else
 			{
-				SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );		// HP가 없으면 바로 죽음.
+				SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );		// If there is no HP, die immediately.
 			}
 		}
 		break;
 
-	// 쓰러졌다 일어나는 상태 - 데미지 중으로 처리.
+	// Falling down and getting up state - treated as taking damage.
 	case OBJSTA_DMG_LIVE:
 		if( pModel->IsEndFrame() )
 		{
-			pMover->m_dwFlag &= (~MVRF_NOACTION);		// 액션금지도 해제하고
-			ResetState( OBJSTA_DMG_ALL );	// 프레임 끝나면 클리어.
+			pMover->m_dwFlag &= (~MVRF_NOACTION);		// Also release the action prohibition
+			ResetState( OBJSTA_DMG_ALL );	// Clear when the frame ends.
 			ResetState( OBJSTA_ATK_ALL );
 		}
 		break;
 
-	case OBJSTA_DEAD:	// 죽어 널부러진 상태
-		if( pModel->m_nLoop != ANILOOP_CONT )	// 계속 죽어널부러지는 현상땜에 땜빵처리 했다 우하하하하
+	case OBJSTA_DEAD:	// Lying dead state
+		if( pModel->m_nLoop != ANILOOP_CONT )	// Patched this as a workaround for the lying-dead-forever issue, hahaha
 			pModel->m_nLoop = ANILOOP_CONT;
 
-		pMover->m_dwFlag &= (~MVRF_NOACTION);		// 액션금지도 해제하고
+		pMover->m_dwFlag &= (~MVRF_NOACTION);		// Also release the action prohibition
  #ifdef __WORLDSERVER
-		// 클라에선 오브젝트 지우는게 따로 오므로 이부분을 수행할 필요 없다.
+		// On the client, object removal comes separately, so this part need not run.
 		if( !pMover->IsPlayer() ) 
 		{
 			m_nDeadCnt--;
 			/*
-			if( pMover->IsResourceMonster() )		// 자원이 있는 몬스터냐
+			if( pMover->IsResourceMonster() )		// Is it a monster with resources
 			{				
-				if( pMover->m_nResource == 0 )		// 자원이 다 떨어졌냐
+				if( pMover->m_nResource == 0 )		// Are the resources used up
 				{
-					if( m_nDeadCnt > 10800 - 200 )	// 나타난지 얼마 안된건데 벌써 자원이 떨어졌다면 뭔가 잘못된거다.
+					if( m_nDeadCnt > 10800 - 200 )	// It just appeared, so if resources are already used up, something is wrong.
 						FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTA_DEAD:%d %s" ), m_nDeadCnt, pMover->GetName() );
-					m_nDeadCnt = 0;			// 자원이 다 떨어졌으면 이제 없어져야줴~
+					m_nDeadCnt = 0;			// If the resources are used up, it must disappear now~
 				}
 			}
 			*/
 			if( m_nDeadCnt <= 0 )
 			{
-				SetState( OBJSTA_DMG_ALL, OBJSTA_DISAPPEAR );	// 사라지는 상태로 전환
+				SetState( OBJSTA_DMG_ALL, OBJSTA_DISAPPEAR );	// Switch to disappearing state
 				m_nCount = 0;
 			}
 		} 
@@ -693,7 +693,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #ifdef __CLIENT
 		if( pMover->IsNPC() )
 		{
-			if( pModel->IsAttrQuake() )	// 죽을때 쿵.
+			if( pModel->IsAttrQuake() )	// Thud on death.
 			{
 				if( pMover->GetProp()->dwClass == RANK_MATERIAL )
 					GetWorld()->m_pCamera->SetQuake( 60, 1.0f );
@@ -704,9 +704,9 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #endif	// __CLIENT
 		break;
 
-	case OBJSTA_DISAPPEAR:	// 사라지는 상태
+	case OBJSTA_DISAPPEAR:	// Disappearing state
 #ifndef __CLIENT
-		if( m_nCount > FRAME_PER_SEC )	// 1초후 사라짐
+		if( m_nCount > FRAME_PER_SEC )	// Disappears after 1 second
 //		if( m_nCount++ > SEC1 )
 		{
 			pMover->Delete();
@@ -714,7 +714,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #endif	//__CLIENT
 		break;
 
-	case OBJSTA_RESURRECTION:		// 부활 하는 중.
+	case OBJSTA_RESURRECTION:		// Resurrecting.
 		if( pModel->IsEndFrame() )
 		{
 			ResetState( OBJSTA_DMG_ALL );
@@ -731,7 +731,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 }
 
 //
-//	전사들의 근접 전투스킬류....
+//	Warriors' melee combat skills....
 //
 
 void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
@@ -741,10 +741,10 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 
 	int nSkill = pMover->GetActParam(0);
 
-	if( nSkill == SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ) )	// 싸이런 스트라이크는 예외다.
+	if( nSkill == SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ) )	// Siren Strike is an exception.
 	{
 	}
-	else if( nSkill == SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ) )	// 싸이런 스트라이크는 예외다.
+	else if( nSkill == SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ) )	// Siren Strike is an exception.
 	{
 		if( pModel->IsEndFrame() )
 		{
@@ -754,9 +754,9 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 	} 
 	else
 	{
-		if( pModel->m_fFrameCurrent >= (pModel->m_nFrameMax * 0.65f) )	// 동작캔슬 할때 이방법말고 다른방법으로 하자!!!!!!!!!!!!!!!!!!!!!
+		if( pModel->m_fFrameCurrent >= (pModel->m_nFrameMax * 0.65f) )	// Use a different method than this when canceling motions!!!!!!!!!!!!!!!!!!!!!
 		{
-			pModel->m_bEndFrame = TRUE;		// 애니를 중간에 중단시켰으므로 반드시 이걸 TRUE로 해줘야 한다.
+			pModel->m_bEndFrame = TRUE;		// The animation was interrupted midway, so this must be set to TRUE.
 			ResetState( OBJSTA_ATK_ALL );
 			return;
 		}
@@ -764,10 +764,10 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 
 	if( (g_nProcessCnt & 3) == 0 )
 	{
-		if( m_nShootCnt > 0 )			// 연속발사가 세팅되면
+		if( m_nShootCnt > 0 )			// If continuous fire is set
 		{
-			g_cSkillSystem->OnMeleeSkill( pMover, 0 );	// 다시 발사시키고
-			m_nShootCnt--;				// 개수 하나씩 뺌.
+			g_cSkillSystem->OnMeleeSkill( pMover, 0 );	// fire again
+			m_nShootCnt--;				// Decrease the count by one.
 		}
 	}
 	
@@ -778,30 +778,30 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 	} 
 	else
 	{
-		if( pModel->IsAttrHit() )	// 현재 프레임에 타격속성이 있는가?
+		if( pModel->IsAttrHit() )	// Is there a hit attribute in the current frame?
 		{
-			if( nSkill == SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ) )	// 싸이런 스트라이크는 예외다.
+			if( nSkill == SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ) )	// Siren Strike is an exception.
 			{
 				D3DXVECTOR3 vForce;
-				AngleToVectorXZ( &vForce, pMover->GetAngle(), 0.75f );		// 앞쪽으로 돌진하는 힘 설정.
+				AngleToVectorXZ( &vForce, pMover->GetAngle(), 0.75f );		// Set the forward charging force.
 				SetExternalForce( vForce );
 			} 
-			else if( nSkill == SKILL_INDEX( 152, SI_BIL_KNU_BELIALSMESHING ) )	// 베리알 스매싱도 앞으로 전진.
+			else if( nSkill == SKILL_INDEX( 152, SI_BIL_KNU_BELIALSMESHING ) )	// Belial Smashing also moves forward.
 			{
 				D3DXVECTOR3 vForce;
-				AngleToVectorXZ( &vForce, pMover->GetAngle(), 0.35f );		// 앞쪽으로 돌진하는 힘 설정.
+				AngleToVectorXZ( &vForce, pMover->GetAngle(), 0.35f );		// Set the forward charging force.
 				SetExternalForce( vForce );
 			}
 
-			g_cSkillSystem->OnMeleeSkill( pMover, 0, m_nMotionHitCount );	// 무버의 핸들러를 호출.
+			g_cSkillSystem->OnMeleeSkill( pMover, 0, m_nMotionHitCount );	// Call the mover's handler.
 			m_nMotionHitCount++;
 
 #ifdef __CLIENT			
-			pModel->m_nPause = 4;	// frame 멈춤 - 클라일경우만 멈추자.
+			pModel->m_nPause = 4;	// Frame stop - stop only on the client.
 #endif
 
 			if( pMover->GetAct() != OBJACT_USESKILL )	
-				return;	// 스킬사용후 타점이 되기전에 다른 명령으로 바뀐경우. 이런상황이 와선 안된다.
+				return;	// Switched to another command after skill use before the hit point. This situation must not happen.
 
 			int		nSkill = pMover->GetActParam(0);
 			OBJID	idTarget = pMover->GetActParam(1);
@@ -815,35 +815,35 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 			if( bRet == FALSE )
 				return;
 			
-			if( pAddSkillProp->nSkillCount > 0 )		// 마법스킬의 경우 발사체개수가 있을때.
+			if( pAddSkillProp->nSkillCount > 0 )		// For magic skills, when there is a projectile count.
 			{
-				m_nShootCnt = pAddSkillProp->nSkillCount;		// 캐스팅발사동작 이후 xx프레임에 한번씩 차례로 발사.
-				m_nShootCnt --;		// 여기서 이미 하나 발사했으니 하나 빼주는게 맞다.
+				m_nShootCnt = pAddSkillProp->nSkillCount;		// Fire in turn once every xx frames after the casting fire motion.
+				m_nShootCnt --;		// One was already fired here, so it is right to subtract one.
 			}
 		}
 	}
 }
 
 //
-//	마법사들의 마법공격동작 중....
+//	During mages' magic attack motions....
 //
 
-// 캐스팅 동작중.
+// During casting motion.
 void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 	
-	if( dwState == OBJSTA_ATK_CASTING1 )	// 팔을 들어올리는 중
+	if( dwState == OBJSTA_ATK_CASTING1 )	// Raising the arm
 	{
-		if( pModel->IsEndFrame() )	// 애니메이션이 끝났다면 다음.
+		if( pModel->IsEndFrame() )	// If the animation has ended, next.
 		{
-			pMover->SetMotion( pMover->m_dwMotion + 1, ANILOOP_LOOP, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// 다음 동작으로
+			pMover->SetMotion( pMover->m_dwMotion + 1, ANILOOP_LOOP, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// To the next motion
 //			m_nCount = 0;
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_CASTING2 );
 		}
 	} 
-	else if( dwState == OBJSTA_ATK_CASTING2 )	// 시전시간 딜레이중
+	else if( dwState == OBJSTA_ATK_CASTING2 )	// In cast time delay
 	{
 //		if( ++m_nCount >= m_nCastingTime )
 		if( m_nCount >= ( m_nCastingTime ) )
@@ -853,7 +853,7 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 			if( pMover->HasBuffByIk3( IK3_TEXT_DISGUISE ) )
 				dwMotion = MTI_ATK1;
 		#endif
-			pMover->SetMotion( dwMotion, ANILOOP_1PLAY, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// 다음 동작으로
+			pMover->SetMotion( dwMotion, ANILOOP_1PLAY, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// To the next motion
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_MAGICSKILL );
 		}
 	}
@@ -871,13 +871,13 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 }
 
 
-// 신버전. - 마법 발사동작중.
+// New version. - During magic fire motion.
 void	CActionMover::ProcessStateMagicSkill( DWORD /*dwState*/, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject* pModel = (CModelObject *)pMover->m_pModel;
 
-	if( pModel->IsEndFrame() )	// 애니메이션이 끝났다면 상태 해제
+	if( pModel->IsEndFrame() )	// If the animation has ended, release the state
 	{
 		ResetState( OBJSTA_ATK_ALL );
 		return;
@@ -885,20 +885,20 @@ void	CActionMover::ProcessStateMagicSkill( DWORD /*dwState*/, int /*nParam*/ )
 
 	if( (g_nProcessCnt & 3) == 0 )
 	{
-		if( m_nShootCnt > 0 )		// 연속발사가 세팅되면
+		if( m_nShootCnt > 0 )		// If continuous fire is set
 		{
-			g_cSkillSystem->OnMagicSkill( pMover, 0 );	// 다시 발사시키고
-			m_nShootCnt--;		// 개수 하나씩 뺌.
+			g_cSkillSystem->OnMagicSkill( pMover, 0 );	// fire again
+			m_nShootCnt--;		// Decrease the count by one.
 		}
 	}
 
-	if( pModel->IsAttrHit() )	// 현재 프레임에 타점이 있는가?
+	if( pModel->IsAttrHit() )	// Is there a hit point in the current frame?
 	{
-		g_cSkillSystem->OnMagicSkill( pMover, 0, m_nMotionHitCount );	// 무버의 핸들러를 호출.
+		g_cSkillSystem->OnMagicSkill( pMover, 0, m_nMotionHitCount );	// Call the mover's handler.
 		m_nMotionHitCount++;
 		
 		if( pMover->GetAct() != OBJACT_USESKILL )	
-			return;	// 스킬사용후 타점이 되기전에 다른 명령으로 바뀐경우. 이런상황이 와선 안된다.
+			return;	// Switched to another command after skill use before the hit point. This situation must not happen.
 
 		int		nSkill = pMover->GetActParam(0);
 		OBJID	idTarget = pMover->GetActParam(1);
@@ -912,17 +912,17 @@ void	CActionMover::ProcessStateMagicSkill( DWORD /*dwState*/, int /*nParam*/ )
 		if( bRet == FALSE )
 			return;
 		
-		if( pAddSkillProp->nSkillCount > 0 )		// 마법스킬의 경우 발사체개수가 있을때.
+		if( pAddSkillProp->nSkillCount > 0 )		// For magic skills, when there is a projectile count.
 		{
-			m_nShootCnt = pAddSkillProp->nSkillCount;		// 캐스팅발사동작 이후 xx프레임에 한번씩 차례로 발사.
-			m_nShootCnt --;		// 여기서 이미 하나 발사했으니 하나 빼주는게 맞다.
+			m_nShootCnt = pAddSkillProp->nSkillCount;		// Fire in turn once every xx frames after the casting fire motion.
+			m_nShootCnt --;		// One was already fired here, so it is right to subtract one.
 		}
 		
 	}
 }
 
 //
-//		공격 액션 처리
+//		Attack action processing
 //
 void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 {
@@ -936,10 +936,10 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 	case OBJSTA_ATK3:
 	case OBJSTA_ATK4:
 	case OBJSTA_ATK5:
-		// 공격동작이 끝나면 공격상태 해제
+		// Release the attack state when the attack motion ends
 		if( pMover->IsPlayer() )
 		{
-			int		nReqLevel = 0;		// 다음 연타로 넘어가기 위한 필요레벨.
+			int		nReqLevel = 0;		// Level required to move on to the next combo hit.
 			OBJMSG	dwNextMsg = OBJMSG_ATK2;
 
 			switch( dwState )
@@ -950,7 +950,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			case OBJSTA_ATK4:	nReqLevel = 15;		dwNextMsg = OBJMSG_ATK5;	break;
 			case OBJSTA_ATK5:	nReqLevel = 999;	dwNextMsg = OBJMSG_ATK1;	break;
 			}
-			if( pModel->IsEndFrame() )		// 애니메이션이 끝났다. 연타로 넘어갈껀지 말껀지.
+			if( pModel->IsEndFrame() )		// The animation has ended. Whether to move on to the combo or not.
 			{
 #ifdef __WORLDSERVER					
 				m_objidHit = NULL_ID;
@@ -959,7 +959,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 #ifdef __CLIENT
 				if( GetMover()->IsActiveMover() )
 				{
-					if( (pMover->GetLevel() >= nReqLevel) && ((m_dwCtrlMsg & CTRLMSG_LDOWN) || ((CWndWorld *)g_WndMng.m_pWndWorld)->m_bAutoAttack) )	// 직업레벨 X이상이면 다음연타가능
+					if( (pMover->GetLevel() >= nReqLevel) && ((m_dwCtrlMsg & CTRLMSG_LDOWN) || ((CWndWorld *)g_WndMng.m_pWndWorld)->m_bAutoAttack) )	// Next combo hit is possible if job level is X or higher
 					{
 						PT_ITEM_SPEC pItemProp = pMover->GetActiveHandItemProp();
 						if( pItemProp && pItemProp->dwItemKind3 == IK3_YOYO )
@@ -969,9 +969,9 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 						}
 
 						CMover* pHitObj	= prj.GetMover( m_objidHit );
-						if( IsValidObj( (CObj*)pHitObj ) &&		// 다음 스킬이 예약되어있으면 여기서 끝낸다.
+						if( IsValidObj( (CObj*)pHitObj ) &&		// If the next skill is reserved, end here.
 							g_WndMng.m_pWndWorld->GetNextSkill() == NEXTSKILL_NONE
-							&& pMover->IsRangeObj( pHitObj, pMover->GetAttackRange( pItemProp != NULL ? pItemProp->dwAttackRange : AR_SHORT ) ) == TRUE )	// 공격 가능 거리 내에 있는지 검사.
+							&& pMover->IsRangeObj( pHitObj, pMover->GetAttackRange( pItemProp != NULL ? pItemProp->dwAttackRange : AR_SHORT ) ) == TRUE )	// Check whether within attackable range.
 						{
 							
 							pMover->DoAttackMelee( pHitObj, dwNextMsg, 0 );
@@ -999,9 +999,9 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			{
 				if( dwState == OBJSTA_ATK3 )
 				{
-					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// 레이저충전 이펙트가 아직 생성 안되었음.
+					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// The laser charging effect has not been created yet.
 					{
-						// 이마에서 기 모으기 이펙트.
+						// Energy-gathering effect at the forehead.
 						CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1611, XI_NPCSP1DIRAMP ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
 						if( pSfx )
 						{
@@ -1021,9 +1021,9 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			{
 				if( dwState == OBJSTA_ATK3 )
 				{
-					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// 레이저충전 이펙트가 아직 생성 안되었음.
+					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// The laser charging effect has not been created yet.
 					{
-						// 이마에서 기 모으기 이펙트.
+						// Energy-gathering effect at the forehead.
 						CSfxMushmootCharge *pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
@@ -1035,10 +1035,10 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 				}
 				else if( dwState == OBJSTA_ATK4 )
 				{
-					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// 레이저충전 이펙트가 아직 생성 안되었음.
+					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// The laser charging effect has not been created yet.
 					{
 						CSfxMushmootCharge *pSfx = NULL;
-						// 이마에서 기 모으기 이펙트.
+						// Energy-gathering effect at the forehead.
 						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
 						if( pSfx )
 						{
@@ -1077,13 +1077,13 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			if( pModel->IsEndFrame() )
 			{
 				pMover->OnEndMeleeAttack( dwState );
-				pMover->m_dwFlag &= (~MVRF_HITCONT);		// 애니끝났으면 플랙 해제.
-				pMover->m_dwFlag &= (~MVRF_LASERCHARGE);	// 애니끝났으면 플랙 해제.
+				pMover->m_dwFlag &= (~MVRF_HITCONT);		// Release the flag if the animation has ended.
+				pMover->m_dwFlag &= (~MVRF_LASERCHARGE);	// Release the flag if the animation has ended.
 				m_objidHit	= NULL_ID;
 				ResetState( OBJSTA_ATK_ALL );
 #ifdef __CLIENT
 				extern CPartsLaser g_Laser;
-				g_Laser.m_bActive = FALSE;		// 애니 끝나면 레이저 해제(땜빵)
+				g_Laser.m_bActive = FALSE;		// Release the laser when the animation ends (workaround)
 #endif
 				pMover->m_pActMover->m_nMotionHitCount = 0;
 			}
@@ -1096,13 +1096,13 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 
 			D3DXVECTOR3 vDist = pMover->GetPos() - CMover::GetActiveMover()->GetPos();
 			float fDistSq = D3DXVec3LengthSq( &vDist );
-			if( pHitObj && pMover->IsPlayer() && fDistSq < 32.0f * 32.0f )		// 멀리있는놈은 파티클 생성안함.
+			if( pHitObj && pMover->IsPlayer() && fDistSq < 32.0f * 32.0f )		// Do not create particles for distant ones.
 			{
 				int i;
 				D3DXVECTOR3	vPos = pHitObj->GetPos();
 
 				D3DXVECTOR3 vLocal;
-				AngleToVectorXZ( &vLocal, pMover->GetAngle(), 1.0f );		// 모션 방향쪽으로 1미터지점에 파티클 생성.
+				AngleToVectorXZ( &vLocal, pMover->GetAngle(), 1.0f );		// Create a particle 1 meter away in the motion direction.
 				vLocal += pMover->GetPos();
 				vPos = vLocal;
 
@@ -1122,7 +1122,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 					if( pItemElem )
 						nOption = pItemElem->GetAbilityOption();
 				} else
-				{	// 타 플레이어는 페이크아이템이므로 여기서에서 값을 빼온다.
+				{	// Other players have fake items, so take the value from here.
 					nOption = pMover->m_aEquipInfo[PARTS_RWEAPON].nOption & 0xFF;
 				}
 
@@ -1166,13 +1166,13 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			}
 #endif // CLIENT
 		
-		// 포즈카운트가 다 끝나면 뒤로 밀리기 시작
-		// 2006.09.16 raiders 막아둠. 이유: CActionMover의 m_fAccAng는 사용하지 않는 변수
+		// When the pose count ends, start being pushed back
+		// 2006.09.16 raiders blocked. Reason: m_fAccAng of CActionMover is an unused variable
 			--pModel->m_nPause; 
 //			if( --pModel->m_nPause == 0 )		
 //			{
 //				if( pHitObj )
-//					pHitObj->m_pActMover->m_fAccAng = pMover->GetAngle();				// 때린놈이 보고있는 방향으로 밀림
+//					pHitObj->m_pActMover->m_fAccAng = pMover->GetAngle();				// Pushed in the direction the attacker is facing
 //			}
 		// Pause > 0 
 		}
@@ -1181,9 +1181,9 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 #if defined(__CLIENT)
 			PT_ITEM_SPEC pItemProp = pMover->GetActiveHandItemProp();
 
-			// 요요는 일반 밀리 평타와는 다르게
-			// 흔들림효과(Quake)를 기준으로 발사체를 발사하고
-			// 실제 효과처리(데메지, 이펙트)는 타격속성에서 처리한다.
+			// Unlike a normal melee basic attack, the yoyo
+			// fires a projectile based on the Quake (shake) effect
+			// and the actual effect processing (damage, effects) is handled in the hit attribute.
 			if( pMover->IsPlayer() && pItemProp && pItemProp->dwItemKind3 == IK3_YOYO && pModel->IsAttrQuake() )
 			{
 				CMover* pHitObj	= prj.GetMover( m_idTarget );
@@ -1197,8 +1197,8 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 				
 				D3DXVECTOR3 vPos;
 				D3DXVECTOR3 vLocal;
-				D3DXVECTOR3 vPosSrc   = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 발사 지점을 임의로 올려준다. 땜빵 
-				D3DXVECTOR3 vPosDest  = pHitObj->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // 목표 지점을 임의로 올려준다. 땜빵 
+				D3DXVECTOR3 vPosSrc   = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the fire point. Workaround 
+				D3DXVECTOR3 vPosDest  = pHitObj->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the target point. Workaround 
 				
 				CSfx* pSfx = NULL;
 				
@@ -1218,14 +1218,14 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			}
 #endif //__CLIENT
 
-			if( pModel->IsAttrHit() )	// 현재 프레임에 타격속성이 있는가?
+			if( pModel->IsAttrHit() )	// Is there a hit attribute in the current frame?
 			{
 				pMover->m_dwFlag |= MVRF_HITCONT;
 				
 				CMover* pHitObj	= prj.GetMover( m_idTarget );
 				if( IsValidObj( (CObj*)pHitObj ) && pHitObj->IsLive() )
 				{
-					// 핸들러 호출.
+					// Call handler.
 					pMover->OnAttackMelee( dwState, pHitObj );
 				}
 			} // is hitattr ?
@@ -1250,7 +1250,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 }
 
 //
-//		특수공격동작중.
+//		During special attack motion.
 //
 void	CActionMover::ProcessStateAttackSP( DWORD dwState, int /*nParam*/ )
 {
@@ -1265,9 +1265,9 @@ void	CActionMover::ProcessStateAttackSP( DWORD dwState, int /*nParam*/ )
 		{
 			ResetState( OBJSTA_ATK_ALL );
 		}
-		if( pModel->IsAttrHit() )			// 현재 프레임에 타격속성이 있는가? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
 		{
-			pMover->OnAttackSP();		// 무버의 특수공격 핸들러를 호출.
+			pMover->OnAttackSP();		// Call the mover's special attack handler.
 		}
 		break;
 	}
@@ -1275,7 +1275,7 @@ void	CActionMover::ProcessStateAttackSP( DWORD dwState, int /*nParam*/ )
 
 
 //
-//		완드공격동작
+//		Wand attack motion
 //
 void	CActionMover::ProcessStateAttackMagic( DWORD dwState, int /*nParam*/ )
 {
@@ -1288,9 +1288,9 @@ void	CActionMover::ProcessStateAttackMagic( DWORD dwState, int /*nParam*/ )
 		if( pModel->IsEndFrame() )
 			ResetState( OBJSTA_ATK_ALL );
 
-		if( pModel->IsAttrHit() )			// 현재 프레임에 타격속성이 있는가? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
 		{
-			pMover->OnAttackMagic();		// 무버의 완드공격 핸들러를 호출.
+			pMover->OnAttackMagic();		// Call the mover's wand attack handler.
 		}
 		break;
 	}
@@ -1298,7 +1298,7 @@ void	CActionMover::ProcessStateAttackMagic( DWORD dwState, int /*nParam*/ )
 
 
 //
-//		원거리공격동작
+//		Ranged attack motion
 //
 void	CActionMover::ProcessStateAttackRange( DWORD dwState, int /*nParam*/ )
 {
@@ -1308,12 +1308,12 @@ void	CActionMover::ProcessStateAttackRange( DWORD dwState, int /*nParam*/ )
 	switch( dwState )
 	{
 	case OBJSTA_ATK_RANGE1:
-		// 동작이 끝나면 상태 해제
+		// Release the state when the motion ends
 		if( pModel->IsEndFrame() )
 		{
 			ResetState( OBJSTA_ATK_ALL );
 		}
-		if( pModel->IsAttrHit() )			// 현재 프레임에 타격속성이 있는가? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
 		{
 			pMover->m_dwFlag |= MVRF_HITCONT;	
 			CMover* pHitObj	= prj.GetMover( m_idTarget );

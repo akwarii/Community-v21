@@ -40,7 +40,7 @@ void CWnd2ndPassword::OnInitialUpdate( void )
 
 	MoveParentCenter();
 
-#ifdef _DEBUG	//gmpbigsun( 20100812 ) : 디버그환경에서는 그냥 입력받자.
+#ifdef _DEBUG	//gmpbigsun( 20100812 ) : In the debug environment, just accept input.
 	pWndEdit->DelWndStyle( EBS_READONLY );
 	pWndEdit->SetFocus(); 
 #endif 
@@ -111,7 +111,7 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			CString str2ndPasswordNumber = pWndEdit->GetString();
 			
-// PASSWORD_RESET_2ND 옵션 들어간 후 여기로 변경
+// Changed to here after the PASSWORD_RESET_2ND option was added
 			CWndSelectChar* pWndSelectChar = (CWndSelectChar*)g_WndMng.GetWndBase( APP_SELECT_CHAR );
 			if( pWndSelectChar == NULL )
 				break;
@@ -134,7 +134,7 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					{
 						temp2 = str2ndPasswordNumber.GetAt(i);
 						BYTE temp = atoi( temp2 );
-						FLIntToString( m_byPassTable[temp], szTemp, _countof( szTemp ), 10 );	//arg3: 진법
+						FLIntToString( m_byPassTable[temp], szTemp, _countof( szTemp ), 10 );	//arg3: radix
 						strNewPassword.Insert( strNewPassword.GetLength(), szTemp );
 					}
 					str2ndPasswordNumber = strNewPassword;
@@ -147,7 +147,7 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				else
 				{
 					g_WndMng.CloseMessageBox();
-					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_NEW_PASSWORD_INPUT_ERROR ) );	// 새로운 2차 비밀번호가 동일하지 않습니다. 다시 입력하여 주십시오.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_NEW_PASSWORD_INPUT_ERROR ) );	// The new 2nd password does not match. Please enter it again.
 				}
 				g_Neuz.m_strNewPasswordNumber = "";
 			}
@@ -159,7 +159,7 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				if( strcmp( str2ndPasswordNumber, _T( "" ) ) == 0 )
 				{
 					g_WndMng.CloseMessageBox();
-					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR01 ) );	// 2차 비밀번호를 입력하여 주십시오.
+					g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_INPUT_ERROR01 ) );	// Please enter the 2nd password.
 				}
 				else
 				{
@@ -170,7 +170,7 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						break;
 
 					int m_nSelectCharacter = pWndSelectChar->m_nSelectCharacter;
-					*/ // 위로 이동
+					*/ // Move up
 					g_WndMng.OpenCustomBox( _T( prj.GetText(TID_DIAG_0064) ), new CWndConnectingBox );
 					// test start
 					/*m_nSelectCharacter = 2;

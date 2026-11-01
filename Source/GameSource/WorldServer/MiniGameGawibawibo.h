@@ -17,5 +17,5 @@ private:
 	int m_nDrawProb;
 	int m_nLostProb;
 	
-	int m_nWinCount;	// ¿¬½Â
+	int m_nWinCount;	// Win streak
 };

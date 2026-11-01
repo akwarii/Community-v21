@@ -10,27 +10,27 @@
 	#define __INTERNALSERVER
 #endif
 
-#define		__SERVER					// 클라이언트 전용코드를 빌드하지 않기 위한 define
+#define		__SERVER					// define to avoid building client-only code
 
-#define		__S1108_BACK_END_SYSTEM		// 백앤드시스템 Trans, World, Neuz TODO CoreServer 미사용
-#define		__SKILL_0205				// 스킬 변경 부분만 저장 TODO DatabaseServer만 사용
-#define		__VENDOR_1106				// 개인상점 제목 허용 문자 TODO CoreServer 미사용
-#define		__LAYER_1015				// 레이어 저장
-#define		__PERIN_BUY_BUG				// 페냐 반복구매 버그 확인용 코드 TODO 클라이언트 미사용
+#define		__S1108_BACK_END_SYSTEM		// Back-end system Trans, World, Neuz TODO not used by CoreServer
+#define		__SKILL_0205				// Save only the skill-changed part TODO used only by DatabaseServer
+#define		__VENDOR_1106				// Characters allowed in a personal shop title TODO not used by CoreServer
+#define		__LAYER_1015				// Save layer
+#define		__PERIN_BUY_BUG				// Code for checking the Penya repeated-purchase bug TODO not used by client
 
 #define		DAILY_QUEST
 
 #define		PASSWORD_RESET_2ND
 
-// 16차
+// 16th
 #if __VER >= 16
-	#define		__GUILD_HOUSE_MIDDLE		// 길드하우스 중형
-	#define		__ENCHANT_BARUNA16			// 신제련 ( 바루나 )
+	#define		__GUILD_HOUSE_MIDDLE		// Guild house medium
+	#define		__ENCHANT_BARUNA16			// New refinement ( Varuna )
 #endif
 
-// 20차
+// 20th
 #if __VER >= 20
-#define	INVENTORY_GENERAL54		// 인벤토리 42->54
+#define	INVENTORY_GENERAL54		// Inventory 42->54
 #endif
 
 
@@ -41,14 +41,14 @@
 #endif
 
 
-#if	  defined(__INTERNALSERVER)			// 내부 사무실 테스트서버
+#if	  defined(__INTERNALSERVER)			// Internal office test server
 
-	#define		__GUILDVOTE				// 길드 투표 
+	#define		__GUILDVOTE				// Guild vote 
 
-#elif defined(__MAINSERVER)				// 외부 본섭 
+#elif defined(__MAINSERVER)				// External live server 
 
 	#define		__IDC
 
-#endif	// end - 서버종류별 define 
+#endif	// end - defines per server type 
 
 #endif

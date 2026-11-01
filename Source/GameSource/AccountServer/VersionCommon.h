@@ -9,18 +9,18 @@
 	#define __INTERNALSERVER
 #endif
 
-// 공통 설정
+// Common settings
 
-#define		__SERVER			// 클라이언트 전용코드를 빌드하지 않기 위한 define
-
-
-
-#if	  defined(__INTERNALSERVER)	// 내부 사무실 테스트서버
+#define		__SERVER			// define to avoid building client-only code
 
 
-#elif defined(__MAINSERVER)		// 외부 본섭
+
+#if	  defined(__INTERNALSERVER)	// Internal office test server
 
 
-#endif	// end - 서버종류별 define 
+#elif defined(__MAINSERVER)		// External live server
+
+
+#endif	// end - define per server type 
 
 #endif	// __VERSION_COMMON_H__

@@ -15,7 +15,7 @@ typedef struct GUIDE_STRUCT
 	BOOL    m_bFlag;
 	BOOL    m_bIsClear;
 	int		m_nShowLevel;
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	int		m_nSequence;
 	int		m_nVicCondition;
 	int		m_nLevel;
@@ -55,7 +55,7 @@ public:
 
 
 	void AddGuideText( GUIDE_STRUCT guide );
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	void _SetGuideText( GUIDE_STRUCT guide, bool bIsNext);
 
 	CWndGuideTextMgr(); 
@@ -90,7 +90,7 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 	virtual void OnRButtonDown( UINT nFlags, CPoint point );
 };
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	typedef std::map<int, GUIDE_STRUCT>::value_type mgValType;
 	typedef std::map<int, GUIDE_STRUCT>::iterator mgMapItor;
 
@@ -148,7 +148,7 @@ public:
 	DWORD				 m_dwGuideLevel;
 	DWORD				 m_dwTime;
 	BYTE				 m_bAniState;
-//sun: 12, 튜토리얼 개선
+//sun: 12, tutorial improvements
 	std::vector<GUIDE_STRUCT>	m_vecEventGuide;
 	std::map<int, GUIDE_STRUCT>  m_mapGuide;
 	mgMapItor				m_CurrentIter;

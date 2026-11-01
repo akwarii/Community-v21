@@ -19,7 +19,7 @@ using namespace WndMadrigalGift;
 
 
 //---------------------------------------------------------------------------------------------
-// 마드리갈의 선물
+// Madrigal's gift
 //---------------------------------------------------------------------------------------------
 class CWndMadrigalGift		:	public CWndNeuz
 {
@@ -76,12 +76,12 @@ private:
 	CPoint					m_ptRoundGaugeCenter;
 	WORD					m_wRoundGaugeRadius;
 
-	eGiftStep				m_eStep;					// 현재 단계
-	BYTE					m_byPointPercent;			// 현재 포인트 퍼센트
-	WORD					m_wLevelForCompensation;	// 보상을 위한 측정레벨
+	eGiftStep				m_eStep;					// Current stage
+	BYTE					m_byPointPercent;			// Current point percent
+	WORD					m_wLevelForCompensation;	// Level measured for the reward
 	
 	CTexture*				m_pTexRoundArrow;
-	CTexture*				m_pTexGiftBox[eStep_Max];	// 0번 택스쳐는 사용하지 않습니다.
+	CTexture*				m_pTexGiftBox[eStep_Max];	// Texture 0 is not used.
 
 	DWORD					m_dwRoundGaugeColor;
 	bool					m_bSendPacket;

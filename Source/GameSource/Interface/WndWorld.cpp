@@ -9,7 +9,7 @@
 
 #include "../Neuz/WorldMap.h"
 #include "Commonctrl.h"
-#include "SecretRoom.h"		//sun: 12, 비밀의 방
+#include "SecretRoom.h"		//sun: 12, Secret Room
 
 extern	CGuildMng	g_GuildMng;
 
@@ -25,8 +25,8 @@ extern CGuildCombat g_GuildCombatMng;
 #include "yUtil.h"
 extern CFLASH g_Flash;
 
-#include "playerdata.h"		//sun: 11, 캐릭터 정보 통합
-#include "honor.h"			//sun: 13, 달인
+#include "playerdata.h"		//sun: 11, Character info integration
+#include "honor.h"			//sun: 13, Master
 #include "wndchangeface.h"
 #include "PCBang.h"
 #include "Quiz.h"
@@ -150,10 +150,10 @@ void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 
 		CSize size = lpCaption->m_size;
 
-		FLOAT fXScale = ( 7.0f - lpCaption->m_fXScale * 6.0f ); // 최대 7배 사이즈 
-		FLOAT fYScale = ( 7.0f - lpCaption->m_fYScale * 6.0f ); // 최대 7배 사이즈 
+		FLOAT fXScale = ( 7.0f - lpCaption->m_fXScale * 6.0f ); // Up to 7x size 
+		FLOAT fYScale = ( 7.0f - lpCaption->m_fYScale * 6.0f ); // Up to 7x size 
 
-		//gmpbigsun( 20110926 ) : safety, 가끔 캡션이 깨진것처럼 보이는경우가 있는데 재현은 안되고....
+		//gmpbigsun( 20110926 ) : safety, the caption sometimes looks broken but it cannot be reproduced....
 		if( fXScale < 1.0f || fYScale < 1.0f )
 		{
 			fXScale = 1.0f;
@@ -164,7 +164,7 @@ void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 		//point.y -= ( size.cy / 2 ) * fYScale;
 		point += ptBegin;
 
-		//gmpbigsun(20111027) : 화면사이즈를 넘어갈경우 보정
+		//gmpbigsun(20111027) : Correction when exceeding the screen size
 		if( point.x < 1 )
 			point.x = 1;
 
@@ -197,9 +197,9 @@ void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 }
 void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLog, DWORD dwColor )
 {
-	//note : #16032, gmpbigsun(20111019) : 가끔 깨진형상의 이미지가 출력되는데
-	// 글씨가 깨진것처럼보이기도 하고... 쓰레기 이미지인것같기도 한.. 이유가 멀까? 일단 로그남기고, 
-	//아마 텍스쳐 생성을 성공했으나, beginscene에서 실패한경우일것이다.
+	//note : #16032, gmpbigsun(20111019) : A broken-looking image is sometimes output
+	// It looks like garbled text, or maybe a garbage image.. why? For now, leave a log, 
+	//Probably texture creation succeeded but failed in beginscene.
 	BOOL bRenderOK = FALSE;
 
 	if( m_bEnd && m_timer.IsTimeOut() )
@@ -227,7 +227,7 @@ void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLo
 
 	m_aCaption.Add( lpCaption );
 
-	//sun: 시스템 메세지 윈도우화
+	//sun: System message as a window
 	if( bChatLog && g_WndMng.m_pWndChatLog )
 	{
 		g_WndMng.m_pWndChatLog->PutString( lpszCaption );
@@ -247,11 +247,11 @@ void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLo
 
 	LPDIRECT3DDEVICE9 pd3dDevice = g_Neuz.m_pd3dDevice;
 
-	// 여분을 만들자 
+	// Let's make some spare 
 	size.cx += 16 + 64; 
 	size.cy += 16;
 
-	// 일단 2048이상의 texture는 생성을 막자.
+	// For now, prevent creating textures of 2048 or more.
 	if( size.cx > 2048 )
 		size.cx = 2048;
 
@@ -278,9 +278,9 @@ void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLo
 
 	if( hr == D3D_OK )
 	{
-		//@@ 버그 : /알림 기능에서 문자열을 길게 쳤을경우 화면에 표시되지 않는 문제.
-		//@@ [2012/10/22 ]수정 KYT : RenderTarget을 할때 DepthStencil버퍼의 사이즈가 
-		//							 RenderTarget텍스쳐의 사이즈보다 같거나 커야한다.
+		//@@ Bug : With the /notice feature, a long string typed in is not displayed on screen.
+		//@@ [2012/10/22 ] Fix KYT : When using RenderTarget, the DepthStencil buffer size must be 
+		//							 equal to or larger than the RenderTarget texture size.
 
 		DWORD renderState_Zenable;
 		IDirect3DSurface9* pPrev_RenderTarget = NULL;
@@ -319,8 +319,8 @@ void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLo
 			}
 			else 
 			{
-				//만약 그리기를 실패할경우 초기화 해줘야한다.
-				//그래야만 내부로직에서 직쩝 찍어준다.
+				//If drawing fails, it must be reinitialized.
+				//Only then does the internal logic draw it directly.
 				FLASSERT( 0 );
 				FLERROR_LOG( PROGRAM_NAME, _T( "[CAPTION]:failed BeginScene" ) ); 
 				lpCaption->m_texture.m_pTexture->Release();
@@ -397,7 +397,7 @@ void CCapTime::Render( CPoint ptBegin, C2DRender* p2DRender )
 			return;
 	}
 
-	// CEditString에서 폰트 class가 다르기 때문에 Init를 할 수 없다. 
+	// Init cannot be done because the font class differs in CEditString. 
 	CEditString strTemp;
 	CString strTime;
 	strTime.Format( GETTEXT( TID_QUEST_LIMIT_TIME ), m_nTime );
@@ -407,8 +407,8 @@ void CCapTime::Render( CPoint ptBegin, C2DRender* p2DRender )
 	//p2DRender->SetFont( lpCaption->m_pFont );
 	CRect rect = p2DRender->m_clipRect;//GetWndRect();
 	CPoint point = CPoint( rect.Width() / 2, 0 );
-	FLOAT fXScale = m_fXScale; // 최대 7배 사이즈 
-	FLOAT fYScale = m_fYScale; // 최대 7배 사이즈 
+	FLOAT fXScale = m_fXScale; // Up to 7x size 
+	FLOAT fYScale = m_fYScale; // Up to 7x size 
 	point.x	= (LONG)( point.x - ( ( m_size.cx / 2 ) * fXScale ) );
 	point.y	= (LONG)( point.y - ( ( m_size.cy / 2 ) * fYScale ) );
 	point += ptBegin;
@@ -685,20 +685,20 @@ CWndWorld::CWndWorld()
 
 	m_rcCheck.reserve( 4 );
 
-	m_pWndBuffStatus = NULL;	// sun 8차 버프창 관련 적용
+	m_pWndBuffStatus = NULL;	// sun 8th buff window related application
 
-	m_bShiftPushed = FALSE;		//sun: 8차 엔젤 소환 Neuz, World, Trans
-	m_bAngelFinish = FALSE;		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	m_bShiftPushed = FALSE;		//sun: 8th Angel summon Neuz, World, Trans
+	m_bAngelFinish = FALSE;		//sun: 8th Angel summon Neuz, World, Trans
 
 	m_bTabPushed = FALSE;
 
-	m_bGuildCombat1to1Wait = FALSE;	//sun: 11, 일대일 길드 대전
+	m_bGuildCombat1to1Wait = FALSE;	//sun: 11, One-on-one guild battle
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	m_pNextTargetObj = NULL;
 	m_pRenderTargetObj = NULL;
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 	memset( m_szSecretRoomStr, 0, sizeof(m_szSecretRoomStr) );
 	
 	for(int i=0; i<MAX_KILLCOUNT_CIPHERS; i++)
@@ -713,7 +713,7 @@ CWndWorld::CWndWorld()
 
 	m_bFlashBackground = FALSE;
 
-	m_bSetQuestNPCDest = FALSE;		//sun: 13, 퀘스트 NPC위치 알림
+	m_bSetQuestNPCDest = FALSE;		//sun: 13, Quest NPC location notification
 
 	m_vDestinationArrow = D3DXVECTOR3( -1.0F, 0.0F, -1.0F );
 
@@ -753,8 +753,8 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 	p2DRender->TextOut( 2, 20 , str , D3DCOLOR_ARGB( 255, 255, 0, 255 ) );
 	p2DRender->TextOut( g_Option.m_nResWidth - 250, 10, "< DEBUG >" );
 
-	// game time 모니터링
-	DEBUG_EXCUTE( DATE_TIMER().SetTimeSpeed_DebugMode( 330 ) );		//테스트를 위한 배속 세팅  
+	// game time monitoring
+	DEBUG_EXCUTE( DATE_TIMER().SetTimeSpeed_DebugMode( 330 ) );		//Speed multiplier setting for testing  
 	static int nHour = 0;
 	if( nHour != g_GameTimer.m_nHour )
 	{
@@ -776,17 +776,17 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 #ifdef _DEBUG
 	if( g_pPlayer )
 	{
-		_stprintf( strDebug, _T("전기저항 %d" ), g_pPlayer->GetParam( DST_RESIST_ELECTRICITY, 0 )  );
+		_stprintf( strDebug, _T("Electricity resist %d" ), g_pPlayer->GetParam( DST_RESIST_ELECTRICITY, 0 )  );
 		p2DRender->TextOut( 2, 180, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-		_stprintf( strDebug, _T("불저항 %d" ), g_pPlayer->GetParam( DST_RESIST_FIRE, 0 )  );
+		_stprintf( strDebug, _T("Fire resist %d" ), g_pPlayer->GetParam( DST_RESIST_FIRE, 0 )  );
 		p2DRender->TextOut( 2, 195, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-		_stprintf( strDebug, _T("바람저항 %d" ), g_pPlayer->GetParam( DST_RESIST_WIND, 0 )  );
+		_stprintf( strDebug, _T("Wind resist %d" ), g_pPlayer->GetParam( DST_RESIST_WIND, 0 )  );
 		p2DRender->TextOut( 2, 210, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-		_stprintf( strDebug, _T("물저항 %d" ), g_pPlayer->GetParam( DST_RESIST_WATER, 0 )  );
+		_stprintf( strDebug, _T("Water resist %d" ), g_pPlayer->GetParam( DST_RESIST_WATER, 0 )  );
 		p2DRender->TextOut( 2, 225, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-		_stprintf( strDebug, _T("땅저항 %d" ), g_pPlayer->GetParam( DST_RESIST_EARTH, 0 )  );
+		_stprintf( strDebug, _T("Earth resist %d" ), g_pPlayer->GetParam( DST_RESIST_EARTH, 0 )  );
 		p2DRender->TextOut( 2, 240, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-		_stprintf( strDebug, _T("시련모드 %d" ), g_pPlayer->IsMode(RECOVERCHAO_MODE)  );
+		_stprintf( strDebug, _T("Trial mode %d" ), g_pPlayer->IsMode(RECOVERCHAO_MODE)  );
 		p2DRender->TextOut( 2, 255, strDebug, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
 	}
 #endif // DEBUG	
@@ -824,21 +824,21 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 	}
 #endif
 
-	//콜로세움 스테이지 시작시 texture effect
+	//Texture effect at Colosseum stage start
 	if( m_fEffectTime_StateStart > 0.0f )
 		RenderEffect_StageStart( p2DRender );
 	
 /*
-	// 비행중 십자선.
+	// Crosshair while flying.
 	if( g_pPlayer->m_pActMover->IsFly() && g_Neuz.m_camera.m_fZoom <= 2.0f )
 	{
 		CPoint pt1, pt2;
 		int		nCx = g_Neuz.GetCreationWidth() / 2;
 		int		nCy = g_Neuz.GetCreationHeight() / 2;
-		pt1.x = nCx - 8;		pt1.y = nCy;		// 가로선
+		pt1.x = nCx - 8;		pt1.y = nCy;		// Horizontal line
 		pt2.x = nCx + 8;		pt2.y = pt1.y;
 		p2DRender->RenderLine( pt1, pt2, D3DCOLOR_ARGB( 192, 255, 0, 0) );
-		pt1.x = nCx - 0;		pt1.y = nCy - 8;	// 세로선
+		pt1.x = nCx - 0;		pt1.y = nCy - 8;	// Vertical line
 		pt2.x = pt1.x;			pt2.y = nCy + 8;
 		p2DRender->RenderLine( pt1, pt2, D3DCOLOR_ARGB( 192, 255, 0, 0) );
 	}
@@ -854,7 +854,7 @@ void CWndWorld::ProjectionAndView( LPDIRECT3DDEVICE9 pd3dDevice )
 */
 void CWndWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice )
 {
-	// Frame Window와 관련된 Viewport 세팅 
+	// Viewport setting related to Frame Window 
 	CRect rectRoot = m_pWndRoot->GetWindowRect();
 	D3DVIEWPORT9 viewport;
 	viewport.X      = 0;
@@ -884,14 +884,14 @@ void CWndWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice )
 		viewport.Height = rect.Height();
 		//m_pd3dDevice->SetViewport(&viewport);
 	}
-	// 프로젝션 
+	// Projection 
 	g_WorldMng.Get()->Projection( pd3dDevice, viewport.Width, viewport.Height );
 }
 
 BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 {
 	Projection( D3DDEVICE );
-	// CNeuzApp:Render()에도 Clear가 있어 중복되므로 지웠음. -XuZhu-
+	// Removed because Clear also exists in CNeuzApp:Render() and is redundant. -XuZhu-
 	//p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, CWorld::m_dwBgColor, 1.0f, 0 ) ;
 	//if( m_nWinSize != WSIZE_MAX )
 		//p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 90, 146, 222 ), 1.0f, 0 ) ;
@@ -903,7 +903,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 
 	CWorld* pWorld = g_WorldMng.Get();
-	// 필드 출력 
+	// Field output 
 	pWorld->SetCamera( &g_Neuz.m_camera );
 /*
 	if( pFocus  )
@@ -932,10 +932,10 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	BOOL bRenderGauge = FALSE;
 	DWORD dwShootItemKind = 0;
 
-	// 완드나 스테프를 들고 있을 때는 마법 게이지 출력 
+	// Show the magic gauge when holding a wand or staff 
 	FLItemElem* pItemElem = g_pPlayer->GetWeaponItem();
 
-	// 보우 공격
+	// Bow attack
 	if( pItemElem )
 	{
 		DWORD dwKind = pItemElem->GetProp()->dwItemKind3;
@@ -946,13 +946,13 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		if( dwKind == IK3_BOW ) 
 #endif
 		{
-			// 그리고 왼쪽 버튼을 누르고 포커스가 있어야한다. 그래야 마법 타이밍 작동하니까.
+			// And the left button must be held with focus. Only then does the magic timing work.
 			if( pFocus && pFocus->GetType() == OT_MOVER && g_pPlayer->IsLive() )
 			{
 				bRenderGauge = TRUE;
 				if( m_bLButtonDown && m_bSelectTarget )
 				{
-					if( nPower >= MAX_CHARGE_LEVEL )			// 맥스치가 되면 자동으로 발사됨.
+					if( nPower >= MAX_CHARGE_LEVEL )			// Fires automatically when it reaches max.
 						dwShootItemKind = dwKind;
 				}
 			}
@@ -961,7 +961,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 	if( pItemElem &&  pItemElem->GetProp()->dwItemKind3 == IK3_WAND )
 	{
-		// 그리고 왼쪽 버튼을 누르고 포커스가 있어야한다. 그래야 마법 타이밍 작동하니까.
+		// And the left button must be held with focus. Only then does the magic timing work.
 		if( pFocus && pFocus->GetType() == OT_MOVER && g_pPlayer->IsLive() )
 		{
 			bRenderGauge = TRUE;
@@ -969,11 +969,11 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			{
 				if( g_pPlayer->GetManaPoint() >= 5 )
 				{
-					if( nPower >= MAX_CHARGE_LEVEL )	// 최고 단계
+					if( nPower >= MAX_CHARGE_LEVEL )	// Highest level
 						dwShootItemKind = IK3_WAND;
 				} 
 				else
-				{	// 마나가 모자른상황이면 최고 단계까지 올라가지 않고 최고 -1단계 짜리를 쏜다. 
+				{	// If mana is insufficient, it does not go up to the highest level and fires the highest -1 level one. 
 					if( nPower >= (MAX_CHARGE_LEVEL-1) )	
 						dwShootItemKind = IK3_WAND;
 				}
@@ -1010,18 +1010,18 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 	if( bRenderGauge )
 	{
-		if( nPower == -1 )	// 초고단계 공격 후 딜레이 상태?
-			nPower = MAX_CHARGE_LEVEL;		// 풀 게이지로 그린다
+		if( nPower == -1 )	// Delay state after the highest level attack?
+			nPower = MAX_CHARGE_LEVEL;		// Draw as a full gauge
 		else if( m_bLButtonDown == FALSE || m_bSelectTarget == FALSE)	
-			nPower = 0;					// 그리지 않는다.
+			nPower = 0;					// Do not draw.
 
 		g_pPlayer->RenderGauge( pd3dDevice, nPower );	// 0-4
 	}
 
-	// 비행시 터보게이지
+	// Turbo gauge while flying
 	if( g_pPlayer->IsFly() )
 	{
-		// 최대 12초 가속을 기준으로한 가속 게이지.
+		// Acceleration gauge based on a maximum of 12 seconds of acceleration.
 		g_pPlayer->RenderTurboGauge( pd3dDevice, 0xff0000ff, g_pPlayer->m_tmAccFuel, 12 * 1000 );
 	}
 	
@@ -1057,17 +1057,17 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			g_pPlayer->RenderCasting( g_Neuz.m_pd3dDevice );
 			g_pPlayer->RenderPVPCount( g_Neuz.m_pd3dDevice );
 			g_pPlayer->RenderCtrlCasting( g_Neuz.m_pd3dDevice );
-			g_pPlayer->RenderSkillCasting( g_Neuz.m_pd3dDevice );	//sun: 10차 전승시스템	Neuz, World, Trans
+			g_pPlayer->RenderSkillCasting( g_Neuz.m_pd3dDevice );	//sun: 10th Succession system	Neuz, World, Trans
 
-//sun: 11, 채집 시스템
+//sun: 11, Gathering system
 			g_pPlayer->RenderCltGauge( g_Neuz.m_pd3dDevice );
 		}
 	}
 	
 	if( pFocus && pFocus->GetType() == OT_MOVER )
 	{
-		if( ((CMover *)pFocus)->IsMode( TRANSPARENT_MODE ) )		// 상대가 투명화 상태면
-			pWorld->SetObjFocus( NULL );							// 타겟잡은거 풀림.
+		if( ((CMover *)pFocus)->IsMode( TRANSPARENT_MODE ) )		// If the opponent is invisible
+			pWorld->SetObjFocus( NULL );							// The target lock is released.
 	}
 
 	RenderSelectObj( p2DRender, pWorld->GetObjFocus() );	
@@ -1080,7 +1080,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		}
 	}
 
-	// 날기 모드가 아니면 고도계 출력 안하고 종료 
+	// If not in fly mode, do not draw the altimeter and exit 
 	if( g_pPlayer && g_pPlayer->m_pActMover->IsFly() == TRUE )
 		RenderAltimeter();
 
@@ -1093,13 +1093,13 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	g_Neuz.m_camera.Transform( g_Neuz.m_pd3dDevice, g_WorldMng.Get() );
 
 #ifdef __CLIENT
-	// 머리위에 뜨는 데미지 숫자를 위해 게임화면 뷰표트를 받아둠.
+	// Save the game screen viewport for the damage numbers shown above the head.
 	g_DamageNumMng.m_matView = g_Neuz.m_camera.m_matView;
 	g_DamageNumMng.m_matProj = g_WorldMng.Get()->m_matProj;
 	pd3dDevice->GetViewport( &g_DamageNumMng.m_viewport );
 #endif
 	
-	if( g_pPlayer->IsDie() )	// 죽었을땐 타겟팅을 못하도록 하자. 이것땜에 팅기더라.
+	if( g_pPlayer->IsDie() )	// Disable targeting when dead. This was causing crashes.
 		CObj::m_pObjHighlight = NULL;
 	else
 		HighlightObj( GetMousePoint() );
@@ -1122,8 +1122,8 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	m_pApp->m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	m_pApp->m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 
-	// LIGHT / FOG가 꺼진상태에서 드로우 되어야 한다,.
-	// 비행중 사경반경이내에 들어오는 플레이어들은 사각테두리가 쳐진다.
+	// Must be drawn with LIGHT / FOG turned off.
+	// While flying, players within shooting range get a square border.
 	{
 		int	i, nSize = m_aFlyTarget.GetSize();
 		CRect rect;
@@ -1136,7 +1136,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			pMover = prj.GetMover( idMover );
 			if( IsValidObj(pMover) )
 			{
-				GetBoundRect( pMover, &rect );		// 화면상에서의 바운드 렉트를 구함.
+				GetBoundRect( pMover, &rect );		// Get the bounding rect on screen.
 				g_Neuz.m_2DRender.RenderRect( rect, D3DCOLOR_ARGB(0xff, 255, 32, 32) );
 			}
 		}
@@ -1144,7 +1144,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 	g_Flash.RenderFlash( p2DRender );
 
-	//sun: 8차, 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off Neuz, 화면 Clear시 버프도 안보이게 함.
+	//sun: 8th, use of 'T' key, hide opponent level, toggle all on-screen windows Neuz, buffs are also hidden on screen Clear.
 	if(!g_WndMng.m_clearFlag)
 		RenderBuff( p2DRender );
 
@@ -1185,7 +1185,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 		char szMsg[256] = { 0 };			
 		
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 		if(m_bGuildCombat1to1Wait)
 		{
 			CString strMsg, strSec;
@@ -1209,7 +1209,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		g_Neuz.m_2DRender.SetFont( pOldFont );		
 	}
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 	if( g_pPlayer && g_pPlayer->GetWorld() && g_GuildCombat1to1Mng.IsPossibleMover(g_pPlayer) )
 	{
 //		if(g_GuildCombat1to1Mng.m_nState == CGuildCombat1to1Mng::GC1TO1_ENTRANCE || g_GuildCombat1to1Mng.m_nState == CGuildCombat1to1Mng::GC1TO1_WAR)
@@ -1220,7 +1220,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		}
 	}
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 	DWORD dwSecretTime = CSecretRoomMng::GetInstance()->m_dwRemainTime;
 
 	if( dwSecretTime != 0 )
@@ -1264,7 +1264,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		CPoint  cPoint = CPoint(GetClientRect().Width() - 150, 200);
 	
 		
-		// 길드순위 출력
+		// Display guild ranking
 		CRect crBoard;
 
 		crBoard.left = cPoint.x - 10;
@@ -1338,7 +1338,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			nOldPoint = nPoint;
 		}
 
-		// 개인순위 출력
+		// Display personal ranking
 		dwFontColor = 0xFFFFFF99;
 		nOldPoint = 0xffffffff;
 		nRate = 0;
@@ -1391,7 +1391,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 //			if( nPoint > 0 )
 			{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				str	= CPlayerDataCenter::GetInstance()->GetPlayerString( uiPlayer );
 
 				//memset( szBuf, 0, sizeof(szBuf) );
@@ -1468,7 +1468,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		}
 	}
 		
-	// 길드원들 리스트 & 부활 정보
+	// Guild member list & revival info
 	if( g_pPlayer && g_pPlayer->GetGuild() )
 	{
 		int nState = IsGCStatusPlayerWar(g_pPlayer->m_idPlayer);
@@ -1512,7 +1512,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 				nRate++;
 
-				str	= CPlayerDataCenter::GetInstance()->GetPlayerString( GuildRate.m_uidPlayer );	//sun: 11, 캐릭터 정보 통합
+				str	= CPlayerDataCenter::GetInstance()->GetPlayerString( GuildRate.m_uidPlayer );	//sun: 11, Character info integration
 				
 				//memset( szBuf, 0, sizeof(szBuf) );
 				char szBuf[MAX_NAME] = {0,};	
@@ -1532,7 +1532,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 				{
 					dwFontColor = 0xFF9ED3FF;
 
-					// 주인공이고 들어갈 차례이면서 라이프가 남아 있으면 메세지 출력
+					// If you are the protagonist, it is your turn to enter, and life remains, display a message
 					if( GuildRate.bJoinReady == TRUE && GuildRate.nLife > 0 )
 						bJoinMessage = TRUE;
 				}
@@ -1541,14 +1541,14 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 					dwFontColor = 0xFFFFFF99;
 				}
 				
-				// 다음차례에 출전할 경우라면 메세지를 띄워준다.
+				// If entering next turn, display a message.
 				if( GuildRate.bJoinReady && GuildRate.nLife > 0 )
 				{
 					cPoint.y += nGap;
 					bJoinReady = TRUE;
 				}
 				
-				// 부활기회가 없는 사람들은 이름을 회색으로 표시한다.
+				// People with no revival chance have their names shown in gray.
 				if( GuildRate.nLife <= 0 && bSpace == FALSE )
 				{
 					cPoint.y += nGap;
@@ -1588,7 +1588,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 				strFormat.Format( "%d", nLeftTemp );
 				p2DRender->TextOut( cPoint.x+110, cPoint.y,strFormat, dwFontColor, 0xFF000000 );
 
-				// HP바를 그린다.
+				// Draw the HP bar.
 				pObjMember = prj.GetUserByID( GuildRate.m_uidPlayer );
 				FLOAT fPersent	= ( IsValidObj( pObjMember ) ? (FLOAT)pObjMember->GetHitPoint() / (FLOAT)pObjMember->GetMaxHitPoint() : 0 );
 				
@@ -1715,7 +1715,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	return TRUE;
 }
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 bool prKCountAsce(__SRGUILDINFO guild1, __SRGUILDINFO guild2)
 {
 	bool rtn_val = false;
@@ -1748,7 +1748,7 @@ void CWndWorld::RenderEffect_StageStart( C2DRender* p2DRender )
 	if( !m_pTextureStageStart )
 		m_pTextureStageStart = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoCountDesign.tga"), 0xffff00ff );
 
-	//중앙 설정
+	//Center setting
 	int sX = (g_Option.m_nResWidth  - m_pTextureStageStart->m_size.cx) / 2;
 	int sY = (g_Option.m_nResHeight - m_pTextureStageStart->m_size.cy) / 2;
 
@@ -2148,7 +2148,7 @@ void CWndWorld::DrawSecretRoomInfo(C2DRender *p2DRender)
 #endif //__CLIENT
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 void CWndWorld::DrawGuildCombat1to1Info(C2DRender *p2DRender)
 {
 #ifdef __CLIENT
@@ -2233,7 +2233,7 @@ void CWndWorld::DrawGuildCombat1to1PlayerInfo(C2DRender *p2DRender)
 			
 			nRate++;
 
-			strTemp		= CPlayerDataCenter::GetInstance()->GetPlayerString( stPlayerInfo.m_uidPlayer );	//sun: 11, 캐릭터 정보 통합
+			strTemp		= CPlayerDataCenter::GetInstance()->GetPlayerString( stPlayerInfo.m_uidPlayer );	//sun: 11, Character info integration
 
 			if( strTemp.GetLength() > 10 ) 
 			{
@@ -2376,10 +2376,10 @@ void CWndWorld::DrawGuildCombat1ot1GuildInfo(C2DRender *p2DRender)
 
 void CWndWorld::RenderArrow()
 {
-	// 타겟의 방향을 가리키는 화살표를 그린다.
+	// Draw an arrow pointing in the direction of the target.
 	CWorld* pWorld = g_WorldMng();
 	if( !g_pPlayer || !pWorld ) 
-		return; // 플레이어가 없으면 렌더 안한다
+		return; // Do not render if there is no player
 	D3DXVECTOR3 vSrc = g_pPlayer->GetPos();
 	D3DXVECTOR3 vDest( 0.0F, 0.0F, 0.0F );
 	LPDIRECT3DDEVICE9 pd3dDevice = m_pApp->m_pd3dDevice;
@@ -2414,7 +2414,7 @@ void CWndWorld::RenderArrow()
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity( &matWorld );
 
-	// 화살표의 위치, 회전값을 결정한다.
+	// Determine the position and rotation of the arrow.
 	D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	D3DXMatrixInverse (&matWorld,NULL,&matWorld);
 
@@ -2435,7 +2435,7 @@ void CWndWorld::RenderArrow()
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
-//sun: 13, 퀘스트 NPC위치 알림
+//sun: 13, Quest NPC location notification
 	m_meshArrow.SetBlendFactor( nBlend );
 	m_meshArrow.Render( pd3dDevice, &matWorld );
 
@@ -2446,7 +2446,7 @@ void CWndWorld::RenderArrow()
 
 void CWndWorld::RenderArrow_Text( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3& vDest, const D3DXMATRIX& matWorld  )
 {
-	// 월드 좌표를 스크린 좌표로 프로젝션 한다.
+	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos, vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_meshArrow.GetBBVector();
@@ -2569,13 +2569,13 @@ BOOL CWndWorld::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 		if( g_WndMng.GetWndBase(APP_MINIGAME_KAWIBAWIBO) || g_WndMng.GetWndBase(APP_MINIGAME_DICE) )
 			dwCursor = CUR_NO;
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 		if( g_WndMng.GetWndBase(APP_RR_MINIGAME_KAWIBAWIBO) || g_WndMng.GetWndBase(APP_RR_MINIGAME_DICE) || g_WndMng.GetWndBase(APP_RR_MINIGAME_ARITHMETIC) 
 			|| g_WndMng.GetWndBase(APP_RR_MINIGAME_STOPWATCH) || g_WndMng.GetWndBase(APP_RR_MINIGAME_TYPING) || g_WndMng.GetWndBase(APP_RR_MINIGAME_CARD)
 			|| g_WndMng.GetWndBase(APP_RR_MINIGAME_LADDER) )
 			dwCursor = CUR_NO;
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 		if( g_WndMng.GetWndBase(APP_SMELT_JEWEL) )
 			dwCursor = CUR_NO;
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -2600,7 +2600,7 @@ void CWndWorld::GetBoundRect( CObj* pObj, CRect* pRect )
 	D3DXVECTOR3 vMin, vMax, vPos;
 
 	/*
-	//소환수만 GetScrPos로 위치를 구한다.
+	//Only summoned creatures get their position via GetScrPos.
 	if(pObj->GetType() == OT_ITEM)
 		vPos = pObj->GetPos();
 	else
@@ -2662,7 +2662,7 @@ void CWndWorld::RenderSelectObj( C2DRender* p2DRender, CObj* pObj )
 
 	//Target info window
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
-		RenderSelectObj_TargetWnd( p2DRender, pObj );		//구방식 타겟정보창
+		RenderSelectObj_TargetWnd( p2DRender, pObj );		//Old-style target info window
 	else if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		if( pObj && pObj->GetType() == OT_MOVER )
@@ -2673,7 +2673,7 @@ void CWndWorld::RenderSelectObj( C2DRender* p2DRender, CObj* pObj )
 	pObj = pWorld->GetObjFocus();
 	if( pObj && pObj->GetType() != OT_CTRL )
 	{
-		if( pObj->IsCull() == TRUE )	// 재조정할것도 없고 컬링되서 안보이면 안찍음.
+		if( pObj->IsCull() == TRUE )	// If nothing needs readjusting and it is culled and invisible, do not draw.
 		{
 		} 
 		else
@@ -2682,14 +2682,14 @@ void CWndWorld::RenderSelectObj( C2DRender* p2DRender, CObj* pObj )
 			{
 				CRect rectBound;
 				GetBoundRect( pObj, &rectBound );
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 				RenderFocusObj( pObj, rectBound, D3DCOLOR_ARGB( 100, 255,  0,  0 ), 0xffffff00 );
 
 			}
 		}
 	}
 
-	//gmpbigsun: 길드하우스 안에서는 선택된 가구에 대해서 표시를 해야한다.
+	//gmpbigsun: Inside the guild house, the selected furniture must be marked.
 	if( IsValidObjID( GuildHouse->m_dwSelectedObjID ) )
 	{
 		CCtrl* pCtrl = prj.GetCtrl( GuildHouse->m_dwSelectedObjID );
@@ -2702,10 +2702,10 @@ void CWndWorld::RenderSelectObj( C2DRender* p2DRender, CObj* pObj )
 	}
 	
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	if( m_bAutoAttack && m_pNextTargetObj && m_pNextTargetObj->GetType() != OT_CTRL )
 	{
-		if( m_pNextTargetObj->IsCull() == TRUE )	// 재조정할것도 없고 컬링되서 안보이면 안찍음.
+		if( m_pNextTargetObj->IsCull() == TRUE )	// If nothing needs readjusting and it is culled and invisible, do not draw.
 		{
 		} 
 		else
@@ -2720,8 +2720,8 @@ void CWndWorld::RenderSelectObj( C2DRender* p2DRender, CObj* pObj )
 	}
 
 
-/* chipi_090814 - 핑 출력을 디버그 창으로 이동
-	// 핑(Ping) 출력
+/* chipi_090814 - Ping output moved to the debug window
+	// Ping output
 	if( g_pPlayer && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 	{
 		CD3DFont* pOldFont = p2DRender->GetFont();
@@ -2745,12 +2745,12 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 	{
 		CMover* pMover = (CMover*)pObj;
 		//		if( pMover->m_pActMover->IsDie() )		
-		//			pObj = NULL;	// 무버가 죽은상태면 타겟팅 표시 안되게 함
+		//			pObj = NULL;	// Do not show targeting mark if the mover is dead
 		if( IsValidObj( pMover ) && ( pMover->IsPeaceful() == FALSE || pMover->IsPlayer() ) )
 		{
 			BOOL bSkip = FALSE;
 
-			// 운영자이고 변신중이면 HP바 안그린다.
+			// If a GM and transformed, do not draw the HP bar.
 			if( pMover->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 			{
 				bSkip = TRUE;
@@ -2759,13 +2759,13 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 					bSkip = TRUE;
 			}
 
-			// 자신이 운영자 이면 모두 그린다.
+			// If you are a GM, draw everything.
 			if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 				bSkip = FALSE;
 				
 			if( bSkip == FALSE )
 			{
-				// 게이지 출력
+				// Gauge output
 				CRect rect;// = GetClientRect();
 				//	pMover->m_nHitPoint = 50;
 				int nWidthClient = 200;
@@ -2803,10 +2803,10 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 					TCHAR	szText[128];
 					if( pMover->IsPlayer() )
 					{
-						//sun: 8차, 'T'키 사용, 상대방 레벨 안보이기, 화면 모든 창 On/Off Neuz
-						// 8차 GM일 경우를 제외하고 상대방의 레벨을 볼수 없음 
+						//sun: 8th, use of 'T' key, hide opponent level, toggle all on-screen windows Neuz
+						// From the 8th, except for GMs, the opponent's level cannot be seen 
 						if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 						{
 							if(pMover->IsMaster())
 								FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_SELECT_OBJECT_LEVEL_PLAYER_MASTER ), pMover->GetName(), pMover->GetLevel() );
@@ -2816,14 +2816,14 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 								FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_SELECT_OBJECT_LEVEL_PLAYER ), pMover->GetName(), pMover->GetLevel() );
 						}
 
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, removed <Level??>, chat window changes, removed Penya trade cancel button
 						else
 							 FLSPrintf( szText, _countof( szText ), "%s", pMover->GetName() );
 					}
 					else
 					{
 						BOOL bViewLevel = TRUE;
-						if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pMover->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// 태국의 경우	// 괴수 미스터펌킨은
+						if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pMover->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// In Thailand's case	// the monster Mr. Pumpkin is
 							bViewLevel = FALSE;
 						
 						if( pMover->GetProp()->dwHideLevel == 1 )
@@ -2836,8 +2836,8 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 					}
 					if( pMover->IsPlayer() )
 					{
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
-						// 중앙 정렬
+//sun: 11, removed <Level??>, chat window changes, removed Penya trade cancel button
+						// Center alignment
 						int n = 0;
 						int ntextlen = _tcsclen(szText);
 						if(ntextlen <= 16)
@@ -2861,16 +2861,16 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 						nLevelIntv = pMover->GetLevel() - g_pPlayer->GetLevel();
 					else
 						nLevelIntv = pMover->GetProp()->dwLevel - g_pPlayer->GetLevel();
-					// 타겟이 플레이어가 아닐 경우 레벨 화실표 표시 
+					// Show a level arrow when the target is not a player 
 					if( pMover->IsPlayer() == FALSE )
 					{
 						BOOL bAble = TRUE;
-						if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pMover->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// 태국의 경우	// 괴수 미스터펌킨은
-							bAble = FALSE;		// 화살표 표시 안함.
+						if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pMover->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// In Thailand's case	// the monster Mr. Pumpkin is
+							bAble = FALSE;		// Do not show arrow.
 
 						if( bAble )
 						{
-							if( nLevelIntv > 0 )	// 높은쪽은 1이라도 높으면 표시
+							if( nLevelIntv > 0 )	// For higher, show if higher by even 1
 							{
 								if( nLevelIntv > 5 )
 									p2DRender->RenderTexture( CPoint( point.x+30, point.y - 20 ), &m_texLvUp2 );
@@ -2878,7 +2878,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 									p2DRender->RenderTexture( CPoint( point.x+30, point.y - 20 ), &m_texLvUp );
 							}
 							else
-							if( nLevelIntv < -1 )	// 낮은쪽은 2단계 이상 차이나야 표시
+							if( nLevelIntv < -1 )	// For lower, show only if the difference is 2 levels or more
 							{
 								if( nLevelIntv < -5 )
 									p2DRender->RenderTexture( CPoint( point.x+30, point.y - 20 ), &m_texLvDn2 );
@@ -2897,7 +2897,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 							}
 						}
 					}
-					// 운영자라면 선택된 캐릭터의 최대HP와 현재 남은 HP를 표시해준다.
+					// If a GM, show the selected character's max HP and current remaining HP.
 					if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 					{
 						CString string;
@@ -2941,11 +2941,11 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 				{
 					CString strName;					
 
-					strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, 캐릭터 정보 통합
+					strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
 
 					str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName );
 		
-					// 게이지 출력
+					// Gauge output
 					CRect rect;
 					int nWidthClient = 200;
 					int nWidth;
@@ -2983,7 +2983,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 	}
 }
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dwColor2 )
 {
 	BOOL bFly = g_pPlayer->m_pActMover->IsFly();		
@@ -3006,20 +3006,20 @@ void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dw
 	CWorld* pWorld = g_WorldMng.Get();
 
 
-	// 타겟표시의 4귀퉁이 그림.
-//sun: 11, 타겟 표시 방법 변경
+	// Draw the 4 corners of the target mark.
+//sun: 11, Target display method change
 	if( pObj && pObj != m_pNextTargetObj && (m_bSelectTarget || m_bAutoAttack || g_pPlayer->GetCmd() == OBJACT_USESKILL) && 
-		 pObj->GetType() == OT_MOVER && (((CMover*)pObj)->IsPeaceful() == FALSE || ((CMover*)pObj)->IsPlayer()) ) // 플레이어 PK시에도 붉은색 표시 가능
+		 pObj->GetType() == OT_MOVER && (((CMover*)pObj)->IsPeaceful() == FALSE || ((CMover*)pObj)->IsPlayer()) ) // Red mark is also possible on player PK
 	{
 		if( bFly )
 		{
-			m_texTargetFly.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// 붉은색 표시.
+			m_texTargetFly.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// Red mark.
 			m_texTargetFly.GetAt( 9 )->Render( &g_Neuz.m_2DRender, pt2 );
 			m_texTargetFly.GetAt( 10)->Render( &g_Neuz.m_2DRender, pt3 );
 			m_texTargetFly.GetAt( 11)->Render( &g_Neuz.m_2DRender, pt4 );
 		} else
 		{
-			m_texTarget.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// 붉은색 표시.
+			m_texTarget.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// Red mark.
 			m_texTarget.GetAt( 9 )->Render( &g_Neuz.m_2DRender, pt2 );
 			m_texTarget.GetAt( 10)->Render( &g_Neuz.m_2DRender, pt3 );
 			m_texTarget.GetAt( 11)->Render( &g_Neuz.m_2DRender, pt4 );
@@ -3029,7 +3029,7 @@ void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dw
 	{
 		if( g_pPlayer->m_pActMover->IsFly() )
 		{
-			m_texTargetFly.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// 흰색표시
+			m_texTargetFly.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// White mark
 			m_texTargetFly.GetAt( 1 )->Render( &g_Neuz.m_2DRender, pt2 );
 			m_texTargetFly.GetAt( 2 )->Render( &g_Neuz.m_2DRender, pt3 );
 			m_texTargetFly.GetAt( 3 )->Render( &g_Neuz.m_2DRender, pt4 );
@@ -3038,14 +3038,14 @@ void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dw
 		{
 			if( GUILDHOUSE_PCKTTYPE_RESET == GuildHouse->m_iMode )
 			{
-				m_texTargetFly.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// 붉은색 표시.
+				m_texTargetFly.GetAt( 8 )->Render( &g_Neuz.m_2DRender, pt1 );		// Red mark.
 				m_texTargetFly.GetAt( 9 )->Render( &g_Neuz.m_2DRender, pt2 );
 				m_texTargetFly.GetAt( 10)->Render( &g_Neuz.m_2DRender, pt3 );
 				m_texTargetFly.GetAt( 11)->Render( &g_Neuz.m_2DRender, pt4 );
 
 			}else
 			{
-				m_texTargetFly.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// 흰색표시
+				m_texTargetFly.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// White mark
 				m_texTargetFly.GetAt( 1 )->Render( &g_Neuz.m_2DRender, pt2 );
 				m_texTargetFly.GetAt( 2 )->Render( &g_Neuz.m_2DRender, pt3 );
 				m_texTargetFly.GetAt( 3 )->Render( &g_Neuz.m_2DRender, pt4 );	
@@ -3053,7 +3053,7 @@ void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dw
 		}
 		else 
 		{
-			m_texTarget.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// 흰색표시
+			m_texTarget.GetAt( 0 )->Render( &g_Neuz.m_2DRender, pt1 );		// White mark
 			m_texTarget.GetAt( 1 )->Render( &g_Neuz.m_2DRender, pt2 );
 			m_texTarget.GetAt( 2 )->Render( &g_Neuz.m_2DRender, pt3 );
 			m_texTarget.GetAt( 3 )->Render( &g_Neuz.m_2DRender, pt4 );
@@ -3061,7 +3061,7 @@ void CWndWorld::RenderFocusObj( CObj* pObj, CRect rect, DWORD dwColor1, DWORD dw
 	}
 }
 
-// 화면중심에서 pt방향으로 화살표 표시.
+// Display an arrow from screen center toward pt.
 void CWndWorld::RenderFocusArrow( CPoint pt )
 {
 	CWorld* pWorld	= g_WorldMng.Get();
@@ -3070,45 +3070,45 @@ void CWndWorld::RenderFocusArrow( CPoint pt )
 	pObj = pWorld->GetObjFocus();
 	if( pObj == NULL )	return;
 
-	BOOL bAdjust = FALSE;		// 타겟방향 화살표 표시검사 대상이다.
-	BOOL bAdjust2 = FALSE;		// 방향 화살표를 표시해야하는 상황이냐.
-	CPoint	ptOut;				// 타겟이 화면을 벗어났을경우 화면테두리 좌표.
+	BOOL bAdjust = FALSE;		// This is subject to the target direction arrow display check.
+	BOOL bAdjust2 = FALSE;		// Is this a situation where the direction arrow must be displayed?
+	CPoint	ptOut;				// Screen border coordinates when the target leaves the screen.
 	CRect rectBound;
-	if( g_pPlayer->m_pActMover->IsFly() )	// 주인공이 비행중이고
+	if( g_pPlayer->m_pActMover->IsFly() )	// The protagonist is flying and
 	{
-		if( pObj->GetType() == OT_MOVER || pObj->GetType() == OT_SHIP ) // 잡은 타겟이 무버라면.
-			bAdjust = TRUE;		// 타겟이 화면을 벗어나지 않게 함.
+		if( pObj->GetType() == OT_MOVER || pObj->GetType() == OT_SHIP ) // if the locked target is a mover.
+			bAdjust = TRUE;		// Keep the target from leaving the screen.
 	}
 	if( bAdjust )
 	{
 		GetBoundRect( pObj, &rectBound );
-		int nWidth = (rectBound.right - rectBound.left);	// 타겟사각형의 가로세로 폭.
+		int nWidth = (rectBound.right - rectBound.left);	// Width and height of the target rectangle.
 		int nHeight = (rectBound.bottom - rectBound.top);
-		// 타겟의 중심좌표.
+		// Center coordinates of the target.
 		ptOut = CPoint( rectBound.left + nWidth / 2, rectBound.top + nHeight / 2 );	
-		if( (int)ptOut.x > (int)g_Neuz.GetCreationWidth() )	// 오른쪽으로 벗어남.
+		if( (int)ptOut.x > (int)g_Neuz.GetCreationWidth() )	// Went off to the right.
 		{
-			bAdjust2 = TRUE;		// 화면을 벗어났으므로 화살표로 표시함.
-			ptOut.x = (LONG)g_Neuz.GetCreationWidth() - 32;		// 경계좌표를 설정.
+			bAdjust2 = TRUE;		// Since it left the screen, show it as an arrow.
+			ptOut.x = (LONG)g_Neuz.GetCreationWidth() - 32;		// Set the boundary coordinates.
 		}
-		if( (int)ptOut.x < 0 )	// 왼쪽으로 벗어났을때.
+		if( (int)ptOut.x < 0 )	// When it went off to the left.
 		{
-			bAdjust2 = TRUE;		// 화면을 벗어났으므로 화살표로 표시함.
+			bAdjust2 = TRUE;		// Since it left the screen, show it as an arrow.
 			ptOut.x = 32;
 		}
 		if( (int)ptOut.y > (int)g_Neuz.GetCreationHeight() )
 		{
-			bAdjust2 = TRUE;		// 화면을 벗어났으므로 화살표로 표시함.
+			bAdjust2 = TRUE;		// Since it left the screen, show it as an arrow.
 			ptOut.y = (int)g_Neuz.GetCreationHeight() - 32;
 		}
-		if( (int)rectBound.top < 0 )		// 위로 벗어났을때.
+		if( (int)rectBound.top < 0 )		// When it went off the top.
 		{
-			bAdjust2 = TRUE;		// 화면을 벗어났으므로 화살표로 표시함.
+			bAdjust2 = TRUE;		// Since it left the screen, show it as an arrow.
 			ptOut.y = 32;
 		}
 	}
 	
-	if( bAdjust2 == FALSE)	// 타겟이 화면내에 있으면 안찍음.
+	if( bAdjust2 == FALSE)	// If the target is within the screen, do not draw.
 		return;
 
 	pt = ptOut;
@@ -3123,11 +3123,11 @@ void CWndWorld::RenderFocusArrow( CPoint pt )
 	FLOAT fAng = D3DXToDegree( fTheta );
 #endif
 	
-	// 가장큰 화살표
+	// Largest arrow
 	m_texTargetArrow.GetAt( 0 )->RenderRotate( &g_Neuz.m_2DRender, pt, fTheta );
 
-	D3DXVECTOR2 vOut, vPt;	// 실제 화살표가 찍힐 좌표
-//	CPoint	ptOut;			// 실제 화살표가 찍힐 좌표 CPoint버전.
+	D3DXVECTOR2 vOut, vPt;	// Coordinates where the actual arrow will be drawn
+//	CPoint	ptOut;			// Coordinates where the actual arrow will be drawn, CPoint version.
 	vPt.x = (FLOAT)( pt.x );
 	vPt.y = (FLOAT)( pt.y );
 
@@ -3143,7 +3143,7 @@ void CWndWorld::RenderGauFlight( C2DRender* p2DRender )
 void CWndWorld::RenderAltimeter()
 {
 	return;
-	// 고도계
+	// Altimeter
 	CRect rect = GetClientRect();
 
 	if( m_nWinSize == WSIZE_MAX )
@@ -3235,7 +3235,7 @@ void CWndWorld::RenderAltimeter()
 			if( g_WndMng.m_nObjectFilter == OBJFILTER_NPC && ( pMover->IsPlayer() == TRUE || pMover->IsPeaceful() ) )
 				continue;
 				*/
-			if( pMover->IsMode( TRANSPARENT_MODE ) )	// 대상이 투명모드일땐 타겟 안됨.			
+			if( pMover->IsMode( TRANSPARENT_MODE ) )	// Cannot target when the target is in invisible mode.			
 				continue;	
 			DWORD dwColor = 0xffffffff;
 			if( pObj == g_pPlayer )
@@ -3303,17 +3303,17 @@ void CWndWorld::RenderAltimeter()
 /*
 TCHAR g_aszMoverMenu[ MAX_MOVER_MENU ][ 32 ] =
 {
-	_T( "대화" ),
-	_T( "퀘스트" ),
-	_T( "거래" ),
-	_T( "대전" ),
-	_T( "메시지" ),
-	_T( "메신저 추가" ),
-	_T( "극단 초청" ),
-	_T( "컴퍼니 초청" ),
-	_T( "장소 지정" ),
-	_T( "보관" ),
-	_T( "듀얼신청" )
+	_T( "Talk" ),
+	_T( "Quest" ),
+	_T( "Trade" ),
+	_T( "Battle" ),
+	_T( "Message" ),
+	_T( "Add messenger" ),
+	_T( "Invite to party" ),
+	_T( "Invite to company" ),
+	_T( "Set location" ),
+	_T( "Storage" ),
+	_T( "Duel request" )
 
 };
 */
@@ -3377,12 +3377,12 @@ void CWndWorld::OnInitialUpdate()
 	m_wndMenuMover.CreateMenu( this );	
 
 	m_texTarget.LoadScript( D3DDEVICE, MakePath( DIR_ICON, "icon_target.inc" ) );
-	m_texTargetFly.LoadScript( D3DDEVICE, MakePath( DIR_ICON, "icon_FlightTargetB.inc" ) );			// 비행모드시 타겟 4귀퉁이.		sun!!
-	m_texTargetArrow.LoadScript( D3DDEVICE, MakePath( DIR_ICON, "icon_FlightTargetArrow.inc" ) );	// 비행모드시 타겟방향을 가르키는 화살표
+	m_texTargetFly.LoadScript( D3DDEVICE, MakePath( DIR_ICON, "icon_FlightTargetB.inc" ) );			// 4 corners of target in fly mode.		sun!!
+	m_texTargetArrow.LoadScript( D3DDEVICE, MakePath( DIR_ICON, "icon_FlightTargetArrow.inc" ) );	// Arrow pointing to the target direction in fly mode
 	m_texTargetArrow.GetAt(0)->m_ptCenter.x += 32;
 	m_texTargetArrow.GetAt(0)->m_ptCenter.y += 32;
-	m_texGauFlight.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_GauFlight.inc" ) );		// 비행모드시 게이지 인터페이스
-	m_texFontDigital.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_FontDigital1.inc" ) );		// 디지탈모양의 폰트.
+	m_texGauFlight.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_GauFlight.inc" ) );		// Gauge interface in fly mode
+	m_texFontDigital.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_FontDigital1.inc" ) );		// Digital-style font.
 	
 	//m_texFlaris.LoadTexture( D3DDEVICE, MakePath( DIR_EFFECT, "WelcomeToFlaris.tga" ), 0xff000000 );
 	//m_texFlaris.m_ptCenter = CPoint( m_texFlaris.m_size.cx / 2, m_texFlaris.m_size.cy / 2 );
@@ -3455,14 +3455,14 @@ void CWndWorld::OnInitialUpdate()
 			const DWORD dwSkillTime		= pItemProp->IsAbsoluteTime() == TRUE ? pItemProp->dwAbilityMin : pItemProp->dwSkillTime;
 			if( dwSkillTime != NULL_ID
 				|| pItemProp->dwDestParam[0] == DST_GIFTBOX || pItemProp->dwDestParam[1] == DST_GIFTBOX || pItemProp->dwDestParam[2] == DST_GIFTBOX 
-				|| pItemProp->dwItemKind3 == IK3_EGG		//sun: 9, 9-10차 펫
+				|| pItemProp->dwItemKind3 == IK3_EGG		//sun: 9, 9th-10th Pet
 				|| pItemProp->dwItemKind3 == IK3_PET
 			)
 			{
 				buffskill.m_bFlsh    = 0;
 				buffskill.m_nAlpha  = 192;
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th Pet
 				CString strIcon	= pItemProp->szIcon;
 				if( pItemProp->dwItemKind3 == IK3_EGG && pItemProp->dwID != ITEM_INDEX( 21029, II_PET_EGG ) )
 				{
@@ -3488,7 +3488,7 @@ void CWndWorld::OnInitialUpdate()
 
 #ifdef DAILY_QUEST
 //#ifndef __INTERNALSERVER
-						if ( pItemProp->dwItemKind3 != IK3_DAILY_QUEST )	// 일일퀘스트용 버프아이템이면 보이지 않도록 합니다.
+						if ( pItemProp->dwItemKind3 != IK3_DAILY_QUEST )	// Hide it if it is a buff item for daily quests.
 //#endif // !__INTERNALSERVER
 #endif // DAILY_QUEST
 						{
@@ -3517,7 +3517,7 @@ void CWndWorld::OnInitialUpdate()
 		case 1280:
 			m_nLimitBuffCount = 13;
 			break;
-	//sun: Wide및 고해상도 추가
+	//sun: Added Wide and high resolution
 		case 1360:
 			m_nLimitBuffCount = 14;
 			break;
@@ -3550,7 +3550,7 @@ void CWndWorld::OnInitialUpdate()
 		case 1280:
 			m_nLimitBuffCount = 8;
 			break;
-	//sun: Wide및 고해상도 추가
+	//sun: Added Wide and high resolution
 		case 1360:
 			m_nLimitBuffCount = 10;
 			break;
@@ -3569,7 +3569,7 @@ void CWndWorld::OnInitialUpdate()
 		}
 	}
 
-	// 아이콘 텍스쳐 로딩
+	// Load icon texture
 	CString str;
 	for( i=0; i<CUSTOM_LOGO_MAX; i++ )
 	{
@@ -3600,7 +3600,7 @@ void CWndWorld::OnInitialUpdate()
 	
 	m_texAttrIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\Icon_MonElemantkind.inc" );
 	
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvements
 	m_texPlayerDataIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\icon_PlayerData.inc" );
 	for( int j = 0 ; j < SM_MAX ; ++j )
 	{
@@ -3649,7 +3649,7 @@ void CWndWorld::OnInitialUpdate()
 
 	if( g_pPlayer->m_dwMode & FRESH_MODE )
 	{
-	//sun: 12, 튜토리얼 개선
+	//sun: 12, Tutorial improvements
 		m_pWndGuideSystem->m_dwGuideLevel = *g_Option.m_pGuide = 0;
 		if(g_pPlayer->m_nLevel <= 5) m_pWndGuideSystem->GuideStart(FALSE);
 	}
@@ -3663,10 +3663,10 @@ void CWndWorld::OnInitialUpdate()
 		if(g_pPlayer->m_nLevel <= 5) m_pWndGuideSystem->GuideStart(FALSE);
 	}
 
-	g_nSkillCurSelect = -1;		//sun: 9차 전승관련 Clienet
+	g_nSkillCurSelect = -1;		//sun: 9th Succession system related Client
 
 	if( g_pPlayer && g_pPlayer->m_nSkillPoint > 0 )
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 	{
 #ifdef __SKILL_UI16
 		CWndBase* pWndBase = (CWndBase*)g_WndMng.GetWndBase( APP_SKILL4 );
@@ -3688,7 +3688,7 @@ void CWndWorld::OnInitialUpdate()
 		if( pWndInstantMsg )
 		{
 			pWndInstantMsg->AddPostMessage(prj.GetText(TID_MAIL_RECEIVE));
-			pWndInstantMsg->m_timer.Set( MIN(1) );		//chipi_080808 - 우편 메세지 창 유지 1분으로 변경
+			pWndInstantMsg->m_timer.Set( MIN(1) );		//chipi_080808 - Changed mail message window retention to 1 minute
 		}
 
 	}
@@ -3697,7 +3697,7 @@ void CWndWorld::OnInitialUpdate()
 	m_mmapGuildCombat_GuildPrecedence.clear();
 	m_mmapGuildCombat_PlayerPrecedence.clear();
 	m_vecGuildCombat_GuildStatus.clear();
-	// 일단 노가다다...추후 비스트 고쳐서 해야함...-_-
+	// For now it is grunt work... must fix it later with the Beast...-_-
 	m_bViewMap = FALSE;	
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 	pWorldMap->Init(); 
@@ -3709,7 +3709,7 @@ void CWndWorld::OnInitialUpdate()
 
 	InitEyeFlash();
 
-	// 8차 키/마우스 X축 회전시 보간으로 회전하기
+	// 8th: interpolate rotation on key/mouse X-axis rotation
 	g_Neuz.m_camera.m_fCurRotx = -g_pPlayer->GetAngle();
 
 	//v19 main menu
@@ -3785,7 +3785,7 @@ u_long CWndWorld::GetGCStatusDefender( u_long uidDefender )
 
 int CWndWorld::IsGCStatusPlayerWar( u_long uidPlayer )
 {
-	// 아무것도 없을시..-2 리턴
+	// Return -2 if nothing exists...
 	if( m_mapGC_GuildStatus.size() == 0 )
 		return -2;
 
@@ -3800,14 +3800,14 @@ int CWndWorld::IsGCStatusPlayerWar( u_long uidPlayer )
 
 			if( gcTemp.m_uidPlayer == uidPlayer )
 			{
-				// 1이면 전쟁중, 0이면 대기자
+				// 1 means at war, 0 means waiting
 				return gcTemp.m_bWar;
 			}
 		}
 
 		++i;
 	}
-	// 일반유저다...	
+	// Normal user...	
 	return -1;
 }
 
@@ -3864,39 +3864,39 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 
 		switch( nID )
 		{
-		// 길드대전 신청
+		// Guild battle application
 		case MMI_GUILDWAR_APP:
 			{
 				g_DPlay.SendGuildCombatWindow();
 			}
 			break;
-		// 신청현황
+		// Application status
 		case  MMI_GUILDWAR_STATE:
 			{
 				g_DPlay.SendGCRequestStatusWindow();
 			}
 			break;
-		// 취소하기
+		// Cancel
 		case MMI_GUILDWAR_CANCEL:
 			{
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				CWndGuildWarCancelConfirm* pWndGuildCombat = new CWndGuildWarCancelConfirm(0);
 
 				if(pWndGuildCombat)
 					pWndGuildCombat->Initialize( NULL );
 			}
 			break;
-		// 입장하기
+		// Enter
 		case MMI_GUILDWAR_JOIN:
 			{
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				CWndGuildWarJoinConfirm* pWndGuildCombat = new CWndGuildWarJoinConfirm(0);
 				
 				if(pWndGuildCombat)
 					pWndGuildCombat->Initialize( NULL );
 			}
 			break;
-		// 랭킹
+		// Ranking
 		case MMI_GUILDCOMBAT_RANKING:
 			{
 				g_DPlay.SendGCPlayerPoint();
@@ -3904,17 +3904,17 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				//g_DPlay.SendGuildCombatRanking( g_pPlayer->GetId() );
 			}
 			break;
-		// 출전자 구성
+		// Composition of participants
 		case MMI_GUILDCOMBAT_SELECTION:
 			{
 				g_DPlay.SendGCSelectPlayerWindow();				
 			}
 			break;
-		// 수수료 안내
+		// Fee information
 		case MMI_GUILDCOMBAT_INFO_TEX:
 			{
 				SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				g_WndMng.m_pWndGuildCombatBoard = new CWndGuildCombatBoard(0);
 				
 				if( g_WndMng.m_pWndGuildCombatBoard )
@@ -3935,12 +3935,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}								
 			}
 			break;
-		// 신청금 반환
+		// Application fee refund
 		case MMI_GUILDCOMBAT_PENYA_RETURN:
 			{
 			}
 			break;
-		// 상금받기
+		// Receive prize
 		case MMI_GUILDCOMBAT_JACKPOT:
 			{
 				CGuild* pGuild = g_pPlayer->GetGuild();
@@ -3952,12 +3952,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-		// 상금&상품 안내
+		// Prize & item information
 		case MMI_GUILDCOMBAT_JACKPOT2:
 			{
 				SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				g_WndMng.m_pWndGuildCombatBoard = new CWndGuildCombatBoard(0);
 
 				if( g_WndMng.m_pWndGuildCombatBoard )
@@ -3978,18 +3978,18 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-		// 베스트 플레이어 상금받기
+		// Best player prize collection
 		case MMI_GUILDCOMBAT_BESTPLAYER:
 			{
 				g_DPlay.SendGCGetPenyaPlayer();
 			}
 			break;
-		// 참가안내
+		// Participation guide
 		case MMI_GUILDCOMBAT_INFO_BOARD1:
 			{
 				SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 				
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				g_WndMng.m_pWndGuildCombatBoard = new CWndGuildCombatBoard(0);
 				
 				if( g_WndMng.m_pWndGuildCombatBoard )
@@ -4010,12 +4010,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-		// 기본규칙
+		// Basic rules
 		case MMI_GUILDCOMBAT_INFO_BOARD2:
 			{
 				SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 				
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				g_WndMng.m_pWndGuildCombatBoard = new CWndGuildCombatBoard(0);
 				
 				if( g_WndMng.m_pWndGuildCombatBoard )
@@ -4036,12 +4036,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-		// 승리조건
+		// Victory conditions
 		case MMI_GUILDCOMBAT_INFO_BOARD3:
 			{
 				SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 				
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 				g_WndMng.m_pWndGuildCombatBoard = new CWndGuildCombatBoard(0);
 				
 				if( g_WndMng.m_pWndGuildCombatBoard )
@@ -4062,7 +4062,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 		case MMI_GUILDCOMBAT_1TO1_OFFER:
 			g_DPlay.SendGC1to1TenderOpenWnd();
 			break;
@@ -4208,7 +4208,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				g_DPlay.SendGC1to1TenderFailed();
 			}
 			break;
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 		case MMI_SECRET_OFFER:
 			{
 				g_DPlay.SendSecretRoomTenderOpenWnd();
@@ -4272,14 +4272,14 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.m_pWndSecretRoomCheckTaxRate->Initialize(NULL);
 			}
 			break;
-//sun: 12, 세금
+//sun: 12, Tax
 		case MMI_SECRET_ENTRANCE_1:
 			{
 				g_DPlay.SendTeleportToSecretRoomDungeon();
 			}
 			break;
 
-//sun: 11, 각성, 축복
+//sun: 11, Awakening, Blessing
 		case MMI_LVREQDOWN_CANCEL:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_LVREQDOWN );
@@ -4343,7 +4343,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				g_WndMng.m_pPetRes->Initialize( &g_WndMng, APP_PET_RES );
 			}
 			break;
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 		case MMI_LORD_RAINBOWAPPLICATION:
 			{
 				g_DPlay.SendRainbowRaceApplicationOpenWnd();
@@ -4463,14 +4463,14 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BANK_PASSWORD );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 은행을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using the bank", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_BANKSTILLUSING ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING ) );
 					break;
 				}				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_REPAIR );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "아이템 수리중이므로 이용할수가 없습니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "Cannot use while repairing items", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_REPAIR_NOACTION ), NULL, prj.GetTextColor(TID_GAME_REPAIR_NOACTION  ) );
 					break;
 				}
@@ -4492,29 +4492,29 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "상거래중이므로 헤어샵을 이용할수가 없습니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "Cannot use the hair shop during a transaction", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_TRADENOTBEAUTYSHOP ), NULL, prj.GetTextColor(TID_GAME_TRADENOTBEAUTYSHOP ) );
 					break;
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 메이크업을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 헤어샵을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using the hair shop", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BEAUTYSHOPUSING), NULL, prj.GetTextColor(TID_GAME_BEAUTYSHOPUSING) );
 					break;
 				}
 				
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -4564,7 +4564,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.PutString( prj.GetText( TID_GAME_TRADENOTBEAUTYSHOP ), NULL, prj.GetTextColor(TID_GAME_TRADENOTBEAUTYSHOP ) );
 					break;
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
@@ -4572,7 +4572,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -4580,7 +4580,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 		
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -4589,18 +4589,18 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				BYTE pbyFlag;
 				if(g_pPlayer->GetEquipFlag(PARTS_HAT, &pbyFlag) || g_pPlayer->GetEquipFlag(PARTS_CAP, &pbyFlag))
 				{
-					//가발 및 기타 머리에 쓰는 아이템 착용 시 진입이 안됨.
+					//Cannot enter while wearing a wig or other head items.
 					g_WndMng.PutString( prj.GetText(TID_GAME_NOTREADY_USESHOP), NULL, prj.GetTextColor(TID_GAME_NOTREADY_USESHOP) );
 					break;					
 				}
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				/*
-				//헤어 체인지 교환권을 소지하였을 경우.
+				//If the player has a hair change voucher.
 				if(g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 26410, II_SYS_SYS_SCR_HAIRCHANGE ) ))
 				{
 					if(g_WndMng.m_pWndUseCouponConfirm == NULL)
@@ -4619,14 +4619,14 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.m_pWndBeautyShop->Initialize( NULL, APP_BEAUTY_SHOP_EX );
 				}
 
-				// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 				//g_WndMng.CreateApplet( APP_INVENTORY );				
 				//SAFE_DELETE( g_WndMng.m_pWndBeautyShop );				
 				//g_WndMng.m_pWndBeautyShop = new CWndBeautyShop;
 				//g_WndMng.m_pWndBeautyShop->Initialize( NULL, APP_BEAUTY_SHOP );
 			}
 			break;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		case MMI_BEAUTYSHOP_SKIN:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_TRADE );
@@ -4674,7 +4674,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -4686,13 +4686,13 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				BYTE pbyFlag;
 				if(g_pPlayer->GetEquipFlag(PARTS_HAT, &pbyFlag) || g_pPlayer->GetEquipFlag(PARTS_CAP, &pbyFlag))				
 				{
-					//가발 및 기타 머리에 쓰는 아이템 착용 시 진입이 안됨.
+					//Cannot enter while wearing a wig or other head items.
 					g_WndMng.PutString( prj.GetText(TID_GAME_NOTREADY_USESHOP), NULL, prj.GetTextColor(TID_GAME_NOTREADY_USESHOP) );
 					break;					
 				}
 
 				/*
-				//메이크업 무료 이용권을 소지하였을 경우.
+				//If the player has a free makeup pass.
 				if(g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 26411, II_SYS_SYS_SCR_FACEOFFFREE ) ))
 				{
 					if(g_WndMng.m_pWndUseCouponConfirm == NULL)
@@ -4714,7 +4714,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			break;
 
 
-		case MMI_SUMMON_ANGEL:	//sun: 8차 엔젤 소환 Neuz, World, Trans
+		case MMI_SUMMON_ANGEL:	//sun: 8th Angel summon Neuz, World, Trans
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_TRADE );
 				if( pWndBaseBuf )
@@ -4887,7 +4887,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 		case MMI_SMELT_MIXJEWEL:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_SMELT_MIXJEWEL );
@@ -5043,7 +5043,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				g_WndMng.m_pWndChangeWeapon->Initialize();					
 			}
 			break;
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 		case MMI_LEGEND_SKILLUP:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_HERO_SKILLUP );
@@ -5059,7 +5059,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, Removed attribute refining (changed to 10th)
 			case MMI_ATTRIBUTE:
 			{
 				CWndBase* pWndBase = g_WndMng.GetWndBase( APP_REMOVE_ATTRIBUTE );
@@ -5075,10 +5075,10 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-//sun: 11, 피어싱 옵션 제거
+//sun: 11, Removed piercing option
 			case MMI_SMELT_REMOVE_PIERCING:
 			{
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_SMELT_REMOVE_PIERCING_EX );
 				if( pWndBaseBuf )
 				{
@@ -5107,7 +5107,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 #endif
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 			case MMI_SMELT_REMOVE_JEWEL:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_SMELT_REMOVE_JEWEL );
@@ -5153,7 +5153,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, Added pet egg conversion feature
 			case MMI_PET_EGG01:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_PET_TRANS_EGGS );
@@ -5171,7 +5171,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-//sun: 12, 심연의 탑
+//sun: 12, Abyssal Tower
 			case MMI_HEAVEN_TOWER:
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_HEAVEN_TOWER );
@@ -5209,7 +5209,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 			}
 			break;
-		case MMI_MARKING: // 장소 마킹 
+		case MMI_MARKING: // Location marking 
 			g_DPlay.SendHdr( PACKETTYPE_SETLODELIGHT );
 			break;
 		case MMI_DIALOG: // dialog
@@ -5227,7 +5227,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			g_WndMng.m_pWndDialog->m_idMover = ((CMover*)pFocusObj)->GetId();
 			g_WndMng.m_pWndDialog->Initialize( &g_WndMng, APP_DIALOG_EX );
 			break;
-//sun: 12, 군주
+//sun: 12, Lord
 	case MMI_LORD_STATE:
 		SAFE_DELETE( g_WndMng.m_pWndLordState );
 		g_WndMng.m_pWndLordState = new CWndLordState;
@@ -5259,7 +5259,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		g_WndMng.m_pWndLordRPInfo->Initialize(&g_WndMng);
 		break;
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	case MMI_VISIT_FRIEND:
 		SAFE_DELETE( g_WndMng.m_pWndRoomList );
 		g_WndMng.m_pWndRoomList = new CWndRoomList;
@@ -5275,7 +5275,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			g_DPlay.SendHousingVisitRoom(g_pPlayer->m_idPlayer);
 		break;
 
-//sun: 12, 펫 각성
+//sun: 12, Pet awakening
 	case MMI_PET_AWAK_CANCEL:
 		SAFE_DELETE( g_WndMng.m_pWndPetAwakCancel );
 		g_WndMng.m_pWndPetAwakCancel = new CWndPetAwakCancel;
@@ -5287,7 +5287,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		g_DPlay.SendClearPetName();
 		break;
 
-		case MMI_QUERYEQUIP: // 살펴보기
+		case MMI_QUERYEQUIP: // Inspect
 			{
 				if( pFocusMover && pFocusMover->IsPlayer() )
 				{					
@@ -5296,7 +5296,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		case MMI_TRADE: //  거래 
+		case MMI_TRADE: //  Trade 
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_COMMON_BANK );
 								
@@ -5326,31 +5326,31 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BANK_PASSWORD );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 은행을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using the bank", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BANKSTILLUSING ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING ) );
 					break;
 				}
 
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 메이크업을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 헤어샵을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using the hair shop", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BEAUTYSHOPUSING ), NULL, prj.GetTextColor(TID_GAME_BEAUTYSHOPUSING ) );
 					break;
 				}
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -5363,7 +5363,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "아이템 수리중이므로 이용할수가 없습니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "Cannot use while repairing items", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_REPAIR_NOACTION ), NULL, prj.GetTextColor( TID_GAME_REPAIR_NOACTION ) );
 					break;
 				}
@@ -5447,7 +5447,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_TAKESHOP  ), NULL, prj.GetTextColor(TID_GAME_REPAIR_TAKESHOP  ) );
 					break;
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
@@ -5456,7 +5456,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5464,7 +5464,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -5551,7 +5551,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.PutString( prj.GetText(TID_GAME_BANKSTILLUSING ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING   ) );
 					break;
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
@@ -5559,7 +5559,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5567,7 +5567,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -5649,17 +5649,17 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					g_WndMng.PutString( prj.GetText(TID_GAME_BANKSTILLUSING   ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING   ) );
 					break;
 				}
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "이미 메이크업을 이용중입니다", NULL, 0xffffff00 );
+					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가. ( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5667,7 +5667,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 				if( pWndBaseBuf )
 				{
@@ -5707,7 +5707,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				g_DPlay.SendGuildRank( CGuildRank::Instance()->m_Version );
 				break;
 			}
-		case MMI_INVITE_PARTY: // 파티참여
+		case MMI_INVITE_PARTY: // Join party
 			{ 
 				if( pFocusMover->IsPlayer() )
 					InviteParty( pFocusMover->m_idPlayer );
@@ -5724,7 +5724,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			{
 				if( pFocusMover->IsDie() )
 					break;
-				g_DPlay.SendDuelRequest( g_pPlayer, pFocusMover );		// 상대에게 맞짱뜨자고 메시지 날림.
+				g_DPlay.SendDuelRequest( g_pPlayer, pFocusMover );		// Send a message challenging the opponent to a fight.
 			}
 			break;
 		case MMI_DUEL_PARTY:
@@ -5732,7 +5732,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			{
 				if( pFocusMover->IsDie() )
 					break;
-				g_DPlay.SendDuelPartyRequest( g_pPlayer, pFocusMover );		// 상대에게 한판뜨자고 메시지 날림.
+				g_DPlay.SendDuelPartyRequest( g_pPlayer, pFocusMover );		// Send a message to the opponent proposing a match.
 			}
 			break;
 		case MMI_TRACE:
@@ -5791,12 +5791,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_GUILD_BANK );
 				if( pWndBaseBuf )
 					break;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -5857,12 +5857,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_GUILD_BANK );
 				if( pWndBaseBuf )
 					break;
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -5928,12 +5928,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( pWndBaseBuf )
 					break;
 				
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.( < 8 )
+				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -5957,21 +5957,21 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		case MMI_INPUT_REWARD: // 현상금 걸기
+		case MMI_INPUT_REWARD: // Place a bounty
 			{
-			// 현상범 리스트 요청 패킷
+			// Bounty list request packet
 				g_DPlay.SendWantedName();
 			}
 			break;
-		case MMI_SHOW_REWARD:  // 현상범 목록보기
+		case MMI_SHOW_REWARD:  // View bounty list
 			{
 				SAFE_DELETE( g_WndMng.m_pWanted );
-			// 현상범 리스트 요청 패킷
+			// Bounty list request packet
 				g_DPlay.SendWantedList();
 			}
 			break;
-//sun: 9, 9-10차 펫
-		case MMI_PET_FOODMILL:	//먹이 제조기
+//sun: 9, 9th-10th Pet
+		case MMI_PET_FOODMILL:	//Feed maker
 			{
 				CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_PET_FOODMILL );
 				if( pWndBaseBuf )
@@ -6059,7 +6059,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndMapEx->SetConstructionMode( CWndMapEx::TELEPORTATION );
 				pWndMapEx->InitializeTeleportationInformation( pFocusMover );
 #else // __IMPROVE_MAP_SYSTEM
-				//sun!! DO: 전체맵을 띄우고 원하는 지역을 클릭 -> 해당 인덱스 전송 
+				//sun!! DO: Show the full map and click the desired area -> send the corresponding index 
 				CWorldMap::GetInstance()->SetTelMode( TRUE );
 				CWorldMap::GetInstance()->LoadWorldMap();
 				CWorldMap::GetInstance()->ProcessingTeleporter( pFocusMover );
@@ -6212,27 +6212,27 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				break;
 			}
 
-		case MMI_GUILDHOUSE_CHARGE:	//유지비 
+		case MMI_GUILDHOUSE_CHARGE:	//Maintenance cost 
 			{
 				BOOL bAuthority = FALSE;
 				CGuild* pGuild = g_pPlayer->GetGuild( );
 				if( pGuild )
 					bAuthority = pGuild->IsAuthority( g_pPlayer->m_idPlayer, PF_GUILDHOUSE_UPKEEP );
 
-				if( !bAuthority )		//유지비 권한이 없으면 
+				if( !bAuthority )		//If there is no maintenance cost permission 
 				{
 					g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_TAX_LEVEL ) );
 					break;
 				}
 
-				//기존창 있으면 날려버리고 
+				//If an existing window exists, blow it away 
 				if( g_WndMng.m_pWndUpkeep )
 					SAFE_DELETE( g_WndMng.m_pWndUpkeep );
 
 				if( !g_WndMng.m_pWndUpkeep )
 				{
 					g_WndMng.m_pWndUpkeep = new CWndGHUpkeep;
-					g_WndMng.m_pWndUpkeep->Initialize( &g_WndMng, APP_CONFIRM_BUY_);	//gmpbigsun( 2010_05_12 ) : 종료버그수정 , 이녀석의 부모가 월드mng여서 접속종료하다 뻗음.
+					g_WndMng.m_pWndUpkeep->Initialize( &g_WndMng, APP_CONFIRM_BUY_);	//gmpbigsun( 2010_05_12 ) : Fixed exit bug, this one's parent is the world mng so it crashed on disconnect.
 					
 				}
 			}
@@ -6250,13 +6250,13 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		case MMI_GUILDHOUSE_SALE:		//길드하우스 구입
+		case MMI_GUILDHOUSE_SALE:		//Buy guild house
 			{
 				g_DPlay.SendBuyGuildHouse();
 			}
 			break;
 #ifdef __GUILD_HOUSE_MIDDLE
-		case MMI_GUILDHOUSE_AUCTION01:	//중형 길드하우스 입찰
+		case MMI_GUILDHOUSE_AUCTION01:	//Bid on a medium guild house
 			{
 				if( g_WndMng.m_pWndGHBid )
 					SAFE_DELETE( g_WndMng.m_pWndGHBid );
@@ -6264,7 +6264,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			//	g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;
 			//	g_WndMng.m_pWndGHBid->Initialize( );
 
-				//요청패킷을 보내고 , 응답받은후 윈도우 생성
+				//Send the request packet, then create the window after receiving the response
 				g_DPlay.SendReqGuildHouseTenderMainWnd( WI_GUILDHOUSE_MIDDLE, pFocusMover->GetIndex() );
 			}
 			break;
@@ -6294,7 +6294,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			break;
 #endif //__GUILD_HOUSE_MIDDLE
 	
-		case MMI_INVITE_CAMPUS:			// 사제 맺기
+		case MMI_INVITE_CAMPUS:			// Form a master-disciple relationship
 			{
 				g_DPlay.SendInviteCampusMember( pFocusMover->m_idPlayer );
 				g_DPlay.SendQueryPlayerData( pFocusMover->m_idPlayer );
@@ -6320,31 +6320,31 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 
 #ifdef __ENCHANT_BARUNA16
-			// 신제련 메뉴 처리
-		case MMI_SUMMON_SMELT:		//바루나 제련
+			// Handle new refine menu
+		case MMI_SUMMON_SMELT:		//Varuna refine
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_BARUNA );
 			break;
-		case MMI_SUMMON_EXTRACTOPER:	//오퍼 추출
+		case MMI_SUMMON_EXTRACTOPER:	//Offer extraction
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_EXTRACT_OPER );
 			break;
 
-		case MMI_SUMMON_MAKEOPER:		//오퍼 제작
+		case MMI_SUMMON_MAKEOPER:		//Offer crafting
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_OPER );
 			break;
 
-		case MMI_SUMMON_UPGRADECID:		//시드 업글
+		case MMI_SUMMON_UPGRADECID:		//Seed upgrade
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_CID );
 			break;
 
-		case MMI_SUMMON_MAKECID:		//시드 제작
+		case MMI_SUMMON_MAKECID:		//Seed crafting
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_CID );
 			break;
-		case MMI_SUMMON_MAKEOPERCID:	//오퍼시드 제작
+		case MMI_SUMMON_MAKEOPERCID:	//Offer-Seed crafting
 			if( g_WndMng.m_pWndBarunaNPC )
 				g_WndMng.m_pWndBarunaNPC->CreateWnd( CWndBarunaNPC::BW_OPERCID );
 			break;
@@ -6372,7 +6372,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 #endif
 #endif //__ENCHANT_BARUNA16
 
-			//콜로세움
+			//Colosseum
 		case MMI_COLOSSEUM_COLOENTER01:
 			if( _GetContentState( CT_COLOSSEUM ) == CS_NOT_SUPPORTED )
 				break;
@@ -6381,18 +6381,18 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			{
 				if( g_Party.GetSizeofMember() < 2 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_COLONOWPLAYING01 ) );	//극단에 가입하지 않은 상태에서 콜로세움 입장 시도시
+					g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_COLONOWPLAYING01 ) );	//When trying to enter the Colosseum without being in a party
 					break;
 				}
 
-				//파티장이면 UI생성
+				//If party leader, create UI
 				if( TRUE == g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 				{
 					SAFE_DELETE( g_WndMng.m_pWndColosseumJoin );
 					g_WndMng.m_pWndColosseumJoin = new CWndColosseumJoin;
 					g_WndMng.m_pWndColosseumJoin->Initialize( &g_WndMng );
 				}
-				//파티원들은 바로 입장요청
+				//Party members request entry immediately
 				else
 				{
 					T_PACKET_COLOSSEUM_ENTER_REQ kData;
@@ -6406,12 +6406,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case MMI_COLOSSEUM_COLOENTER02:
 			if( _GetContentState( CT_COLOSSEUM ) == CS_VER1 )
 			{
-				//g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_COLORANKERROR01 ) );	//랭킹 지원 아직 안댐
+				//g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_COLORANKERROR01 ) );	//Ranking not supported yet
 				g_DPlay.SendColosseumGetRankingInfo( );
 			}
 			break;
 
-		//협동기부
+		//Cooperative donation
 		case MMI_DONATION :
 			if( _GetContentState( CT_DONATION ) == CS_VER1 )
 			{
@@ -6436,7 +6436,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		//코스튬 
+		//Costume 
 		case MMI_COSTUMEBUY01:
 			{
 				
@@ -6465,7 +6465,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		//중개거래
+		//Brokered trade
 		case MMI_MARKET_TRADE:
 			{
 				FLPacket_UserInfoReq kPacket;
@@ -6474,7 +6474,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		//양손무기합성
+		//Two-handed weapon synthesis
 		case MMI_TWOHANDEDWEAPONMERGE:
 			{
 				SAFE_DELETE( g_WndMng.m_pWndComposeTwoWeapon );
@@ -6493,7 +6493,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 			break;
 
-		//외형변경
+		//Appearance change
 		case  MMI_LOOKCHANGE:
 			{
 				SAFE_DELETE( g_WndMng.m_pWndChangeLook );
@@ -6523,7 +6523,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					}
 				}
 			}
-			break;*/ // 텔레포트 코드 이벤트로 인해 잠시 주석
+			break;*/ // Temporarily commented out due to the teleport code event
 		case MMI_MARKETJOIN:
 		case MMI_MARKETEXIT:
 			{
@@ -6565,7 +6565,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			break;
 
 		} // switch
-		// 포커스를 윈도로 돌려주어야 매뉴가 닫힌다.
+		// Focus must be returned to the window for the menu to close.
 		SetFocus();
 	}
 
@@ -6605,20 +6605,20 @@ LRESULT CWndWorld::WndMsgProc(UINT message, WPARAM wParam, LPARAM lParam)
 
 BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 {
-	if( g_pPlayer->m_pActMover->IsFly() )	return FALSE;	// 날고있는중이었으면 취소
-	if( g_pPlayer->m_pActMover->IsActJump() )	return FALSE;	// 점프중이면 취소
-	if( g_pPlayer->m_pActMover->IsActAttack() )	return FALSE;	// 어택 동작중이면 취소.
-	if( g_pPlayer->m_pActMover->IsDie() )		return FALSE;	// 플레이어가 죽은상태면 취소.
-	if( IsInvalidObj(pFocusObj) )			return FALSE;	// 타겟이 거시기한 상태면 취소
-	if( pFocusObj->GetType() == OT_OBJ )	return FALSE;	// 타겟이 OT_OBJ면 취소
-	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	return FALSE;	// 돈무브 모드면 암것도 못함.
-//sun: 10차 전승시스템	Neuz, World, Trans
+	if( g_pPlayer->m_pActMover->IsFly() )	return FALSE;	// Cancel if flying
+	if( g_pPlayer->m_pActMover->IsActJump() )	return FALSE;	// Cancel if jumping
+	if( g_pPlayer->m_pActMover->IsActAttack() )	return FALSE;	// Cancel if attack motion in progress.
+	if( g_pPlayer->m_pActMover->IsDie() )		return FALSE;	// Cancel if the player is dead.
+	if( IsInvalidObj(pFocusObj) )			return FALSE;	// Cancel if the target is in some odd state
+	if( pFocusObj->GetType() == OT_OBJ )	return FALSE;	// Cancel if target is OT_OBJ
+	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	return FALSE;	// In money-move mode, nothing can be done.
+//sun: 10th Succession system	Neuz, World, Trans
 
 //	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	return FALSE;
 
 	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE)	return FALSE;
 
-//	DEBUG_CHATMSG( "타겟사용", NULL, 0xffffffff );
+//	DEBUG_CHATMSG( "Target use", NULL, 0xffffffff );
 	
 	CWorld* pWorld = g_WorldMng();
 	CRect rect = GetClientRect();
@@ -6626,7 +6626,7 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 	if( pFocusObj->GetType() == OT_ITEM || pFocusObj->GetType() == OT_CTRL )
 	{
 		if( m_bLButtonDown && !m_bLButtonDowned )
-			g_pPlayer->CMD_SetUseItem( (CCtrl*)pFocusObj );	// 목표가 주어지면 자동 이동 
+			g_pPlayer->CMD_SetUseItem( (CCtrl*)pFocusObj );	// If a target is given, move automatically 
 		m_bLButtonDowned = m_bLButtonDown;
 	}
 	else if( pFocusObj->GetType() == OT_MOVER )
@@ -6634,7 +6634,7 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 		CMover* pMover = (CMover*)pFocusObj;
 		MoverProp* pMoverProp = pMover->GetProp();
 
-		// 여기는 무조건 공격인데.. 단거리 공격은 목표만 세팅해주고 장거리 공격은 실제 공격 코드 삽입 
+		// This is unconditionally an attack.. for short-range attacks only set the target, for long-range attacks insert the actual attack code 
 
 		FLItemElem* pItemElem = g_pPlayer->GetWeaponItem();
 		FLItemElem* pItemElem2 = g_pPlayer->GetWeaponItem(PARTS_LWEAPON);
@@ -6644,11 +6644,11 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 		}
 		if( pItemElem && pItemElem->GetProp()->dwItemKind3 == IK3_WAND ) 
 		{
-			// 만약 플레이어가 완드류를 들고 있었다면 여기서 처리하지 않고 LBUTTON_UP, 자동공격 이모티콘에서 처리해준다. 
+			// If the player was holding a wand, it is not handled here but at LBUTTON_UP, the auto-attack emoticon. 
 		}
 		else
 		{
-			if( g_pPlayer->m_pActMover->IsSit() )	// 앉아있는 상태였으면 해제
+			if( g_pPlayer->m_pActMover->IsSit() )	// Release if sitting
 			{
 				if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
 					FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
@@ -6661,7 +6661,7 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 			} 
 			else
 			{
-				// 연속공격을 여기서 시작 
+				// Start continuous attack here 
 #ifdef __ADDWEAPON_CROSSBOW16
 				if( pItemElem && pItemElem->GetProp()->dwItemKind3 == IK3_BOW || ( pItemElem && pItemElem->GetProp()->dwItemKind3 == IK3_CROSSBOW ) )
 #else
@@ -6669,16 +6669,16 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 #endif
 				{
 					if( !m_bLButtonDown )
-						g_pPlayer->CMD_SetRangeAttack( pFocusObj->GetId(), 0 );		// 원거리공격 패턴에 들어감 
+						g_pPlayer->CMD_SetRangeAttack( pFocusObj->GetId(), 0 );		// Enter the ranged attack pattern 
 				}
 				else
-					g_pPlayer->CMD_SetMeleeAttack( pFocusObj->GetId() );		// 근접패턴공격 들어감.
+					g_pPlayer->CMD_SetMeleeAttack( pFocusObj->GetId() );		// Enter the melee pattern attack.
 			}
 		}
 	}
 	else
 	{
-		return FALSE;	// 그외의 오브젝트타입은 일단 실패로 하자.
+		return FALSE;	// Treat other object types as failure for now.
 	}
 
 	return TRUE;
@@ -6701,12 +6701,12 @@ BOOL CWndWorld::UseSkillToFocusObj( CCtrl* pFocusObj )
 				if(pSkill != NULL)				
 					pSkillProp = prj.GetSkillProp( pSkill->dwSkill );
 
-				// 손에 들고 있는게 스태프나 치어스틱이 아닐때만 자동공격.
+				// Auto attack only if what is held in hand is not a staff or cheer stick.
 				if( pItemProp->dwItemKind3 != IK3_STAFF && pItemProp->dwItemKind3 != IK3_CHEERSTICK && 
 					pSkillProp != NULL && pSkillProp->dwExeTarget != EXT_SELFCHGPARAMET )
 				{
-					if( g_Option.m_bAutoAttack )		// 여기야여기 - 자동공격 ON
-						m_bAutoAttack = TRUE;		// 스킬공격 시작되면 자동공격도 시작.
+					if( g_Option.m_bAutoAttack )		// Here it is - auto attack ON
+						m_bAutoAttack = TRUE;		// When a skill attack starts, auto attack starts too.
 				}
 			}
 		}
@@ -6721,10 +6721,10 @@ CObj* CWndWorld::PickObj( POINT point, BOOL bOnlyNPC )
 	CRect rectClient = GetClientRect();
 	CObj* pObj = NULL;
 
-// 	//gmpbigsun( 20100827 ) #9971 : 마우스 포인터를 캡춰한 UI가 월드일경우만( 다른UI상에 마우스가 없는경우 ) 피킹시도
+// 	//gmpbigsun( 20100827 ) #9971 : Try picking only when the UI that captured the mouse pointer is the world ( when the mouse is not over another UI )
 // 	if( m_pWndOnSetCursor && m_pWndOnSetCursor->GetWndId() == APP_WORLD )
 // 	{
-		// 박스 피킹먼저.
+		// Box picking first.
 		pObj = pWorld->PickObject_Fast( rectClient, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, 
 				OF_MOVER|OF_ITEM|OF_CTRL,  CMover::GetActiveMover(), TRUE, bOnlyNPC );
 //	}
@@ -6747,7 +6747,7 @@ CObj* CWndWorld::PickObj( POINT point, BOOL bOnlyNPC )
 			case RANK_SUPER:
 			case RANK_BOSS:
 			case RANK_MATERIAL:
-				// 대형몹의 경우엔 정밀피킹을 한번더 한다
+				// For large mobs, do precise picking once more
 				pObj = pWorld->PickObject( rectClient, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, OF_MOVER|OF_ITEM, CMover::GetActiveMover(), NULL, FALSE, bOnlyNPC );
 				break;
 			}
@@ -6755,7 +6755,7 @@ CObj* CWndWorld::PickObj( POINT point, BOOL bOnlyNPC )
 	#if defined(__CLIENT)
 			if( pObj && pObj->GetType() == OT_MOVER )
 			{
-				// 길드컴뱃 피킹 옵션...
+				// Guild combat picking option...
 				CMover* pSelectMover = (CMover *)pObj;
 				
 				if( pSelectMover->IsMode( GCWAR_NOT_CLICK_MODE ) )
@@ -6779,7 +6779,7 @@ CObj* CWndWorld::SelectObj( POINT point )
 	CWorld* pWorld = g_WorldMng();
 
 	BOOL bOnlyNPC = FALSE;
-	if( GetAsyncKeyState( VK_TAB ) & 0x8000 )	// 탭키를 누르고 있으면 NPC만 셀렉트 된다.
+	if( GetAsyncKeyState( VK_TAB ) & 0x8000 )	// While holding the Tab key, only NPCs are selected.
 		bOnlyNPC = TRUE;
 	
 	CObj* pObj = PickObj( point, bOnlyNPC );
@@ -6787,19 +6787,19 @@ CObj* CWndWorld::SelectObj( POINT point )
 	{
 		if( pObj->GetType() == OT_MOVER )
 		{
-			// 길드컴뱃중에는 죽은케릭을 피킹 금지
+			// No picking of dead characters during guild combat
 			if( pWorld->GetID() == WI_WORLD_GUILDWAR )
 			{
 				if( ((CMover*)pObj)->IsDie() )
 					return NULL;
 			}
-			if( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE )	) // 대상이 투명모드일땐 타겟 안됨.
+			if( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE )	) // Cannot target when the target is in invisible mode.
 			{
 				return NULL;
 			}			
 		}
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 		if(!m_bAutoAttack)
 			pWorld->SetObjFocus( pObj );
 
@@ -6807,7 +6807,7 @@ CObj* CWndWorld::SelectObj( POINT point )
 	return pObj;
 }
 
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 void CWndWorld::SetNextTarget()
 {
 	CWorld* pWorld = g_WorldMng();
@@ -6816,13 +6816,13 @@ void CWndWorld::SetNextTarget()
 	{
 		if( m_pNextTargetObj->GetType() == OT_MOVER )
 		{
-			// 길드컴뱃중에는 죽은케릭을 피킹 금지
+			// No picking of dead characters during guild combat
 			if( pWorld->GetID() == WI_WORLD_GUILDWAR )
 			{
 				if( ((CMover*)m_pNextTargetObj)->IsDie() )
 					return;
 			}
-			if( ((CMover*)m_pNextTargetObj)->IsMode( TRANSPARENT_MODE )	) // 대상이 투명모드일땐 타겟 안됨.
+			if( ((CMover*)m_pNextTargetObj)->IsMode( TRANSPARENT_MODE )	) // Cannot target when the target is in invisible mode.
 			{
 				return;
 			}			
@@ -6851,7 +6851,7 @@ CObj* CWndWorld::HighlightObj( POINT point )
 		*/
 
 	BOOL bOnlyNPC = FALSE;
-	if( GetAsyncKeyState( VK_TAB ) & 0x8000 )	// 탭키를 누르고 있으면 NPC만 셀렉트 된다.
+	if( GetAsyncKeyState( VK_TAB ) & 0x8000 )	// While holding the Tab key, only NPCs are selected.
 		bOnlyNPC = TRUE;
 	CObj* pObj = PickObj( point, bOnlyNPC );	
 	CObj::m_pObjHighlight = pObj;
@@ -6864,7 +6864,7 @@ CObj* CWndWorld::HighlightObj( POINT point )
 	
 		if( m_pWndOnSetCursor )	//_SUN_PICKING_WITH_WND
 		{
-			// APP_WORLD ( 화면사이즈와 같다 ) 로 커서가 검출되었다면, 그 자식들 위에 커서가 없는것임
+			// If the cursor is detected on APP_WORLD ( same as screen size ), then the cursor is not over any of its children
 			if( APP_WORLD == m_pWndOnSetCursor->GetWndId( ) )
 				g_WndMng.PutToolTip_Item( ((CItem*)pObj)->m_pItemBase, point, &rect );
 		}
@@ -6873,15 +6873,15 @@ CObj* CWndWorld::HighlightObj( POINT point )
 			
 	}
 	
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	if(pObj == NULL)
 		m_pSelectRenderObj = NULL;
 
 	return pObj;
 }
 
-// 누적된 공격게이지를 구한다. ( 게이지 단계:0, 1, 2, 3, 4)
-// 예외:  0  - 모으지 않은 상태, -1 - 3단계 발사후 딜레이 상태
+// Get the accumulated attack gauge. ( gauge level: 0, 1, 2, 3, 4)
+// Exceptions:  0  - not charged, -1 - delay state after firing level 3
 int CWndWorld::GetGaugePower( int* pnValue )
 {
 	int nTime = GetTickCount() - m_dwPowerTick;
@@ -6910,11 +6910,11 @@ void CWndWorld::OnLButtonUp(UINT nFlags, CPoint point)
 	CWorld* pWorld = g_WorldMng.Get();
 	m_bFlyMove = FALSE;
 
-	// 완드,활 어택 
+	// Wand, bow attack 
 	CObj* pFocusObj = pWorld->GetObjFocus();
 	if( pFocusObj && m_bSelectTarget && m_timerFocusAttack.IsTimeOut() == TRUE )
 	{
-		if( g_pPlayer->IsAttackAble(pFocusObj) )	// pFocusObj를 공격할수있는지 검사.
+		if( g_pPlayer->IsAttackAble(pFocusObj) )	// Check whether pFocusObj can be attacked.
 		{
 			if( pFocusObj->GetType() == OT_MOVER )
 			{
@@ -6944,17 +6944,17 @@ void CWndWorld::OnLButtonUp(UINT nFlags, CPoint point)
 		}
 	}
 
-	if(!CDeployManager::GetInstance()->IsReady())	//sun: 13, 하우징 시스템
+	if(!CDeployManager::GetInstance()->IsReady())	//sun: 13, Housing system
 		ControlPlayer( WM_LBUTTONUP, point );
 
 	m_bSelectTarget = FALSE;
 }
 
 
-// pTarget에 맞는 메뉴를 띄운다.
+// Show the menu appropriate for pTarget.
 void CWndWorld::ShowMoverMenu( CMover* pTarget )
 {
-	// 메뉴를 띄우기에 적당한 거리인지 확인.
+	// Check whether the distance is suitable for showing the menu.
 	D3DXVECTOR3 vDist = pTarget->GetPos() - g_pPlayer->GetPos();
 	FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
 	if( (fDistSq < 20.0f * 20.0f) && ( m_bRButtonDown == FALSE || ( pTarget->IsPlayer() && m_bRButtonDown == TRUE ) ) )
@@ -6963,14 +6963,14 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 		m_wndMenuMover.DeleteAllMenu();
 		m_wndMenuMover.SetLargeWidth( 0 );
 
-		// 이걸 안해주면 이미 SetCapture가 된 상태라서 매시지가 매뉴에 안간다.
-		// 처음 눌렀을 때 그냥 닫혀버리게 된다.
+		// Without this, SetCapture is already in effect so messages do not reach the menu.
+		// It would just close on the first press.
 		ReleaseCapture();
 		BOOL bView = FALSE;
 
 		if( pTarget->IsPlayer() )
 		{
-//sun: 12, 개인상점 중 플레이어 살펴보기
+//sun: 12, Inspect player during personal shop
 			if( pTarget->m_vtInfo.IsVendorOpen() )
 			{
 				m_wndMenuMover.AppendMenu( 0,  MMI_QUERYEQUIP , prj.GetText(TID_MMI_QUERYEQUIP) );
@@ -6993,8 +6993,8 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 			}
 
 
-//sun: 8,     // 8차 듀얼존에 관계없이 PVP가능하게함   Neuz, World
-			if( !g_pPlayer->IsBaseJob() && pTarget->IsDie() == FALSE )	// 레벨이 15이상일때만 메뉴가 나타남.
+//sun: 8,     // 8th: allow PVP regardless of Duel zone   Neuz, World
+			if( !g_pPlayer->IsBaseJob() && pTarget->IsDie() == FALSE )	// Menu appears only when level is 15 or higher.
 			{
 				BOOL bInsert = TRUE;
 				if(g_pPlayer && g_pPlayer->GetWorld() && g_pPlayer->GetWorld()->GetID() == WI_WORLD_GUILDWAR)
@@ -7024,7 +7024,7 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 					m_wndMenuMover.AppendMenu( 0, MMI_INVITE_CAMPUS , prj.GetText(TID_GAME_MENU_CAMPUS_INVITATION) );
 				}
 			}
-//sun: 12, 개인상점 중 플레이어 살펴보기
+//sun: 12, Inspect player during personal shop
 			}
 
 			bView = TRUE;
@@ -7057,13 +7057,13 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 					{
 						if( i == MMI_QUEST )
 						{
-							// 이 캐릭터에게 퀘스트가 있나?
-							// 퀘스트prop를 뒤져서 동일 이름의 prop이 있는지 확인.
-							// 확인 되었으면 일단 퀘스트는 존재하는 것.
-							// prop에서 해당 캐릭터에 해당하는 퀘스트를 수집한다.
-							// 수집이 완료되면, 내기수행한 퀘스트 갯수와 비교한다.
-							// 내가 해당 캐릭터에 해당하는 퀘스트보다 적은 갯수이면 더 할 수 있으므로
-							// 퀘스트 메뉴 활성화. 
+							// Does this character have a quest?
+							// Search quest props to check whether a prop with the same name exists.
+							// If confirmed, the quest exists for now.
+							// Collect quests corresponding to that character from props.
+							// When collection is done, compare with the number of quests I have performed.
+							// If I have fewer than the quests for that character, I can do more, so
+							// Enable quest menu. 
 						}
 						if( lpCharacter->m_abMoverMenu[ i ] )
 						{
@@ -7099,7 +7099,7 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 				else
 				{
 					//new style=================================================================================
-					//메뉴가 한개일때 메뉴를 여는것만드로 바로 동작하게되어있었으나 m_bForecdMenu라면 바로동작하지 않고 메뉴를 보여주고 끝냄.
+					//When there is a single menu, opening the menu used to act immediately, but with m_bForecdMenu it does not act immediately and just shows the menu.
 					if( lpCharacter->m_bForcedMenu )
 					{
 						for( int i = 0; i < MAX_MOVER_MENU; ++i )
@@ -7108,7 +7108,7 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 							{
 								m_wndMenuMover.AppendMenu( 0, i, prj.GetText( TID_MMI_DIALOG + i ) );
 								bView = TRUE;
-								break; //무조건 한개만이닷.
+								break; //Only one, unconditionally!
 							}
 						}
 					}
@@ -7136,7 +7136,7 @@ void CWndWorld::ShowMoverMenu( CMover* pTarget )
 	else
 	{
 		if( g_pPlayer->m_pActMover->IsFly() == FALSE )
-			g_pPlayer->SetDestObj( pTarget );	// 목표가 주어지면 자동 이동 
+			g_pPlayer->SetDestObj( pTarget );	// If a target is given, move automatically 
 	}
 }
 
@@ -7155,9 +7155,9 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 		return;
 	if( g_WndMng.GetWndVendorBase() )
 		return;
-	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	// 돈무브 모드면 암것도 못함.
+	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	// In money-move mode, nothing can be done.
 		return;
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 
 //	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return;
 
@@ -7169,7 +7169,7 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 	if( g_WndMng.GetWndBase(APP_MINIGAME_DICE) )
 		return;
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_KAWIBAWIBO) )
 		return;
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_DICE) )
@@ -7185,16 +7185,16 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_LADDER) )
 		return;	
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 	if( g_WndMng.GetWndBase(APP_SMELT_JEWEL) )
 		return;
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	if( g_WndMng.GetWndBase(APP_SMELT_JEWEL_NEW) )
 		return;
 #endif
-	if( GetBuffIconRect( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), point ) )	// 귀환의 두루마리 아이콘을 클릭하면 더블클릭까지 검사 
+	if( GetBuffIconRect( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), point ) )	// When the Scroll of Return icon is clicked, also check double-click 
 		return;
-	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) )	// 귀환의 두루마리 아이콘을 클릭하면 더블클릭까지 검사 
+	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) )	// When the Scroll of Return icon is clicked, also check double-click 
 		return;
 
 //sun: 10, __PKSERVER_USE_ANGEL
@@ -7212,7 +7212,7 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 	}
 
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th Pet
 	if( GetBuffIconRect(ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ), point) )
 		return;		
 
@@ -7220,10 +7220,10 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 		return;
 
 	m_timerLButtonDown.Set( 0 );
-	// R버튼클릭 200ms이내라면 동시에 눌러진 것으로 판단 -> 스킬 사용 또는 포커싱을 스킵함.
+	// If within 200ms of R button click, judged as pressed simultaneously -> skip skill use or focusing.
 	if( m_timerRButtonDown.GetLeftTime() < 200 )
 		return;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(CDeployManager::GetInstance()->IsReady())	
 	{
 		if(CDeployManager::GetInstance()->IsCollide())
@@ -7259,9 +7259,9 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 	CWorld* pWorld = g_WorldMng.Get();
 
 	CObj* pSelectOld = pWorld->GetObjFocus();
-	CObj* pSelectObj = CObj::m_pObjHighlight;	// 현재 커서 대고 있는 오브젝트.
+	CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over.
 
-	//sun: 11, 타겟 표시 방법 변경
+	//sun: 11, Target display method change
 	if(m_pNextTargetObj == NULL && pSelectOld == NULL)
 		m_bAutoAttack = FALSE;
 
@@ -7269,8 +7269,8 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 	if( pSelectObj && pSelectObj->GetType() == OT_MOVER )
 	{
 		CMover* pSelectMover = (CMover *)pSelectObj;
-		if( m_bRButtonDown || m_nMouseMode == 1 )	// 우버튼 누르고 있거나 / 마우스 커서 사라진 모드일땐 무조건 안잡힌다.
-//sun: 11, 타겟 표시 방법 변경
+		if( m_bRButtonDown || m_nMouseMode == 1 )	// Never selected while holding the right button / in cursor-hidden mode.
+//sun: 11, Target display method change
 		{
 			m_bAutoAttack = FALSE;
 			pSelectObj = NULL;
@@ -7279,47 +7279,47 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 		{
 			if( g_pPlayer->m_pActMover->IsFly() )
 			{
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 				m_bAutoAttack = FALSE;
 				if( pSelectMover->IsNPC() )
 				{
 					if( pSelectMover->IsPeaceful() == FALSE && pSelectMover->IsFlyingNPC() == FALSE )	
-						pSelectObj = NULL;			// 비행못하는 몬스터는 셀렉트 안됨.
+						pSelectObj = NULL;			// Monsters that cannot fly cannot be selected.
 				}
 				else if( pSelectMover->IsPlayer() )		
-					pSelectObj = NULL;			// 플레이어도 셀렉트 안됨.
+					pSelectObj = NULL;			// Players cannot be selected either.
 				else
 					pSelectObj = SelectObj( point ); 
 			} 
 			else
 			{
 				pSelectObj = SelectObj( point );
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 				CMover* pMover = (CMover*)pSelectObj;
-				if(pMover && (pMover->IsPlayer() || pMover->IsPeaceful() == FALSE)) //NPC를 제외한 몬스터 or 플레이어만 다음 타겟으로 지정
+				if(pMover && (pMover->IsPlayer() || pMover->IsPeaceful() == FALSE)) //Only monsters or players excluding NPCs are designated as next target
 					m_pRenderTargetObj = pSelectObj;
 
-				if( pSelectOld && pSelectOld == pSelectObj )  // 이미 셀렉트 되어 있고 새로 셀렉트한게 그넘이면
+				if( pSelectOld && pSelectOld == pSelectObj )  // If already selected and the newly selected one is that guy
 				{
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 					m_bAutoAttack = FALSE;
-					if(m_pNextTargetObj != NULL) //다음 타겟이 있을 경우 공격하는 놈을 다시 선택하면 다음 타겟 제거
+					if(m_pNextTargetObj != NULL) //If there is a next target, selecting the attacking one again removes the next target
 						m_pNextTargetObj = NULL;
 
-					//if( g_Option.m_bAutoAttack )		// 여기야여기 - 자동공격 ON
-					//	m_bAutoAttack = TRUE;					  // 자동 공격.
+					//if( g_Option.m_bAutoAttack )		// Here it is - auto attack ON
+					//	m_bAutoAttack = TRUE;					  // Auto attack.
 					PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 					if( pItemProp )
 					{   
-						if( pItemProp->dwItemKind3 != IK3_WAND ) //Wand일 경우 AutoAttack을 하지 않음.
+						if( pItemProp->dwItemKind3 != IK3_WAND ) //Do not AutoAttack for Wand.
 						{
-							if( g_Option.m_bAutoAttack )		// 여기야여기 - 자동공격 ON
-								m_bAutoAttack = TRUE;		// 스킬공격 시작되면 자동공격도 시작.
+							if( g_Option.m_bAutoAttack )		// Here it is - auto attack ON
+								m_bAutoAttack = TRUE;		// When a skill attack starts, auto attack starts too.
 						}
 					}	
 				}
-//sun: 11, 타겟 표시 방법 변경
-				else if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pSelectObj ) //이미 타겟이 잡혀 공격상태에서 다른 타겟을 잡을 경우
+//sun: 11, Target display method change
+				else if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pSelectObj ) //When a target is already locked and attacking, and another target is locked
 				{
 					m_pNextTargetObj = pSelectObj;
 				}
@@ -7338,16 +7338,16 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 
 //!		pSelectObj = SelectObj( point );
 
-	m_dwNextSkill = NEXTSKILL_NONE;	// 왼쪽버튼 누르면 스킬예약 취소.
+	m_dwNextSkill = NEXTSKILL_NONE;	// Pressing the left button cancels the skill reservation.
 
 #ifdef __CLIENT
-	// 스킬바 실행중에 왼쪽버튼 클릭했다면 스킬바 실행 취소
+	// If the left button is clicked while the skill bar is running, cancel the skill bar
 	CWndTaskBar* pTaskBar = (CWndTaskBar*)g_WndMng.m_pWndTaskBar;
 	if( pTaskBar->m_nExecute )
-		g_DPlay.SendEndSkillQueue();		// 스킬큐 실행 중단하라고 서버로 보냄.
+		g_DPlay.SendEndSkillQueue();		// Send to server to stop the skill queue execution.
 #endif // Client
 
-	// 스킬바 사용중에 이동하면 취소된다.
+	// Moving while using the skill bar cancels it.
 	if( g_pPlayer->m_dwFlag & MVRF_SKILL )		
 		g_pPlayer->m_dwFlag &= (~MVRF_SKILL);
 
@@ -7372,7 +7372,7 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			}
 
 			CMover* pMover = (CMover*)pSelectObj;
-//sun: 11, 줌옵션 추가
+//sun: 11, Added zoom option
 			float	fDistant;
 
 			if(g_Option.m_bZoomLimit)
@@ -7380,13 +7380,13 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			else
 				fDistant = 40.0f;
 
-//sun: 12, 개인상점 중 플레이어 살펴보기
+//sun: 12, Inspect player during personal shop
 			if( pMover->IsPlayer() &&
 				!pMover->IsActiveMover() &&
 				pMover->m_vtInfo.IsVendorOpen() &&
 				CMover::GetActiveMover()->m_vtInfo.GetOther() == NULL &&
 				pMover->m_fDistCamera < fDistant &&
-				!(GetAsyncKeyState(VK_MENU) & 0x8000) ) //Alt Key 안 눌렀을 경우에만 진입
+				!(GetAsyncKeyState(VK_MENU) & 0x8000) ) //Enter only when Alt Key is not pressed
 			{
 				if( pMover->IsRegionAttr( RA_SAFETY ) )
 				{
@@ -7399,7 +7399,7 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			}
 			else if( pMover->IsPlayer() && FALSE == pMover->IsActiveMover() && g_bKeyTable[ g_xKeyManager->GetShortcutKey_Control()->KeyTrace ] )
 			{
-				if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// 비행중이 아닐때만 따라가기 된다.
+				if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// Follow works only when not flying.
 				{	
 					m_objidTracking	= pMover->GetId();
 					g_pPlayer->SetDestObj( pMover );
@@ -7408,12 +7408,12 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			else
 			{
 				PLAYSND( pMover->GetProp()->dwSndIdle1 );
-				// 메뉴를 띄우기
+				// Show the menu
 				if( pMover->IsPeaceful() && !g_pPlayer->IsFly() &&
 				   ( pMover->IsPlayer() == FALSE || ( pMover->IsPlayer() && (GetAsyncKeyState(VK_MENU) & 0x8000) ) ) ) 
 				{
-//sun: 11, 일대일 길드 대전
-					// 1:1길드 대전장 안에서는 플레이어 메뉴 사용 불가
+//sun: 11, One-on-one guild battle
+					// Player menu cannot be used inside the 1:1 guild battle arena
 					if(g_GuildCombat1to1Mng.IsPossibleMover(g_pPlayer) && g_GuildCombat1to1Mng.IsPossibleMover(pMover))
 					{
 						if(!pMover->IsPlayer())
@@ -7456,13 +7456,13 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 
 void CWndWorld::OnRButtonUp(UINT nFlags, CPoint point)
 {
-	if( m_nMouseMode == 0 )	// 모드1일땐 릴리즈 해선 안된다.
+	if( m_nMouseMode == 0 )	// Must not release in mode 1.
 		ReleaseCapture();
 	ControlPlayer( WM_RBUTTONUP, point );
 
 	if( point == m_ptMouseSpot && MenuException( point ) == TRUE )
 	{
-		CObj* pSelectObj = CObj::m_pObjHighlight;	// 현재 커서 대고 있는 오브젝트
+		CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over
 		CMover* pMover = ( CMover* )pSelectObj;
 		if( IsValidObj( pSelectObj ) && pSelectObj->GetType() == OT_MOVER && pMover->IsPlayer() )
 		{
@@ -7475,7 +7475,7 @@ void CWndWorld::OnRButtonUp(UINT nFlags, CPoint point)
 	}
 
 	CMover* pMover = CMover::GetActiveMover();
-//	pMover->SendActMsg( OBJMSG_ACC_STOP );	// 가속중지
+//	pMover->SendActMsg( OBJMSG_ACC_STOP );	// Stop acceleration
 #ifndef __VRCAMERA
 	if( g_pPlayer && g_pPlayer->m_pActMover->IsFly() && !g_Neuz.m_camera.IsLock() )
 		g_Neuz.m_camera.Unlock();
@@ -7491,7 +7491,7 @@ void CWndWorld::OnRButtonUp(UINT nFlags, CPoint point)
 }
 void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 {
-	if( g_Option.m_nInterface == 0 )	// 구버전일때만
+	if( g_Option.m_nInterface == 0 )	// Only for the old version
 		ClearTracking();
 
 	if( IsFullMax() && m_wndTitleBar.GetWindowRect( TRUE ).PtInRect( point ) )
@@ -7518,15 +7518,15 @@ void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 	m_ptMouseSpot = point;
 	SetCapture();
 	m_timerRButtonDown.Set( 0 );;
-	// 좌측 버튼이 눌러진지 1000분의 200초 내라면 동시에 눌러진 것으로 판단, 동시 눌러진 것은 점프, 
-	// 따라서 스킬 사용 또는 포커싱을 스킵함.
+	// If within 200/1000 sec of the left button press, judged as pressed simultaneously; simultaneous presses are a jump, 
+	// so skip skill use or focusing.
 	if( m_timerLButtonDown.GetLeftTime() < 200 )
 		return;
 //	CRect rect = GetClientRect();
-	if( g_Option.m_nInterface == 0 )	// 구버전인터페이스 방식에서만 우클릭이 스킬.
+	if( g_Option.m_nInterface == 0 )	// Right-click is skill only in the old interface mode.
 	{
 		CWorld* pWorld = g_WorldMng();
-		CObj* pTargetObj = CObj::m_pObjHighlight;		// 커서를 대고 있던 오브젝트가 하이라이트 오브젝이다.
+		CObj* pTargetObj = CObj::m_pObjHighlight;		// The object the cursor was over is the highlight object.
 		if( g_pPlayer->m_pActMover->IsFly() == FALSE )
 		{
 			if( pTargetObj )
@@ -7582,18 +7582,18 @@ void CWndWorld::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	ClearTracking();
 
-	if(!CDeployManager::GetInstance()->IsReady())	//sun: 13, 하우징 시스템
+	if(!CDeployManager::GetInstance()->IsReady())	//sun: 13, Housing system
 		ControlPlayer( WM_LBUTTONDBLCLK, point );
 	CRect rect = GetClientRect();
 	CWorld* pWorld = g_WorldMng.Get();
 	CObj* pFocusObj	= g_WorldMng.Get()->GetObjFocus();
 	if( pFocusObj && CObj::m_pObjHighlight == pFocusObj )
-//sun: 11, 타겟 표시 방법 변경
+//sun: 11, Target display method change
 	{
 		PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 		if( pItemProp )
 		{   
-			if( pItemProp->dwItemKind3 != IK3_WAND ) //Wand일 경우 AutoAttack을 하지 않음.
+			if( pItemProp->dwItemKind3 != IK3_WAND ) //Do not AutoAttack for Wand.
 			{
 				m_bAutoAttack = TRUE;
 			}
@@ -7603,7 +7603,7 @@ void CWndWorld::OnLButtonDblClk( UINT nFlags, CPoint point)
 	if( GetBuffIconRect( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), point ) )
 		g_DPlay.SendReturnScroll( -1 );
 
-	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) ) // "단장의 부름" 버프 더블클릭
+	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) ) // Double-click the "Captain's Call" buff
 	{
 		if( g_Neuz.m_dwSummonPartyObjid == 0 || g_pPlayer->GetId() == g_Neuz.m_dwSummonPartyObjid )
 			return;
@@ -7615,8 +7615,8 @@ void CWndWorld::OnLButtonDblClk( UINT nFlags, CPoint point)
 			pWndSummonPartyUse->Initialize( &g_WndMng );
 		}
 	}		
-//sun: 9, 9-10차 펫
-	if( GetBuffIconRect( ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ), point ) )	// II_SYS_SYS_SCR_PET_FEED_POCKET 버프 더블 클릭
+//sun: 9, 9th-10th Pet
+	if( GetBuffIconRect( ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ), point ) )	// II_SYS_SYS_SCR_PET_FEED_POCKET buff double click
 		g_DPlay.SendFeedPocketInactive();
 }
 
@@ -7642,23 +7642,23 @@ void CWndWorld::OnRButtonDblClk( UINT nFlags, CPoint point)
 	CMover* pMover = CMover::GetActiveMover();
 //	CRect rect = GetClientRect();
 	CWorld* pWorld = g_WorldMng.Get();
-	// 포커스 타겟 해제
+	// Release focus target
 	CObj* pTargetObj = CObj::m_pObjHighlight;
 
 	if( g_pPlayer->m_pActMover->IsFly() )
 	{
-		m_nMouseMode ^= 1;		// 비행중 마우스 이동모드 토글.
+		m_nMouseMode ^= 1;		// Toggle mouse move mode while flying.
 		if( m_nMouseMode == 0 )
 		{
 			ReleaseCapture();
-			ClipCursor( NULL ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+			ClipCursor( NULL ); // Keep the window from leaving rcWindow.
 		}
 		else
 		{
 			SetCapture();
 			RECT rcWindow;
 			::GetWindowRect( g_Neuz.GetSafeHwnd(), &rcWindow );
-			ClipCursor( &rcWindow ); // 윈도우를 rcWindow를 벗어나지 않게 한다.
+			ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
 		}
 	}
 	else
@@ -7676,7 +7676,7 @@ BOOL CWndWorld::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 	if( CWorld::m_nZoomLevel != 0 )
 		return FALSE;
 
-	if(CDeployManager::GetInstance()->IsReady())		//sun: 13, 하우징 시스템
+	if(CDeployManager::GetInstance()->IsReady())		//sun: 13, Housing system
 		return FALSE;
 
 	// zoom
@@ -7685,7 +7685,7 @@ BOOL CWndWorld::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 		g_Neuz.m_camera.m_fZoom -= 0.5f;
 
 		if( g_Neuz.m_camera.m_fZoom > 2 )
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 		{
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
@@ -7700,7 +7700,7 @@ BOOL CWndWorld::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 		g_Neuz.m_camera.m_fZoom += 0.5f;
 
 		if( g_Neuz.m_camera.m_fZoom > 5 )
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 		{
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
@@ -7711,7 +7711,7 @@ BOOL CWndWorld::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 	if(g_Neuz.m_camera.m_fZoom > 15)
 		g_Neuz.m_camera.m_fZoom = 15;
 #else //_DEBUG
-	//sun: 11, 줌옵션 추가
+	//sun: 11, Added zoom option
 	if(g_Option.m_bZoomLimit)
 	{
 		if(g_Neuz.m_camera.m_fZoom > 7)
@@ -7733,7 +7733,7 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 	if( g_pPlayer == NULL )
 		return;
 
-	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//텔레포트 지도아이템을 쓰고 있으면 컨트롤불가 
+	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//Cannot control while using a teleport map item 
 		return ;
 
 
@@ -7771,9 +7771,9 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 
 #else // VRCAMERA
 	CPoint pt2 = point;
-	// m_nMouseMove==0 이면 우버튼 누르고 있어야 하고
-	// m_nMouseMove==1 이면 안누르고 있으도 움직인다.
-	// 신/구 버전에 관계 없다.
+	// If m_nMouseMove==0, the right button must be held, and
+	// if m_nMouseMove==1, it moves even without holding.
+	// Regardless of new/old version.
 #ifdef __Y_INTERFACE_VER3
 
 	bool* bpButtonDown;
@@ -7795,7 +7795,7 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 			int nWidth = (int)g_Neuz.GetCreationWidth();
 			int nHeight = (int)g_Neuz.GetCreationHeight();
 			int nLeft = 0, nTop = 0;
-			if( g_Neuz.IsWindow() )	// 윈도우 모드로 실행중이면.
+			if( g_Neuz.IsWindow() )	// If running in windowed mode.
 			{
 				RECT rrr;
 				::GetWindowRect( g_Neuz.GetSafeHwnd(), &rrr ); 
@@ -7832,30 +7832,30 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 	
 	BOOL bCamera     = FALSE;
 	BOOL bLockCamera = FALSE;
-	// 휠버튼드래그는 카메라만 회전.
+	// Wheel button drag only rotates the camera.
 	if( g_pPlayer->m_pActMover->IsFly() )
 	{
-		if( m_bMButtonDown )	// 비행중엔 무조건 휠이 카메라회전이다.
+		if( m_bMButtonDown )	// While flying, the wheel always rotates the camera.
 			bCamera = TRUE;
 	} else
-	{	// 지상에서만.
-		if( g_Option.m_nInterface == 0 )	// 구 버전.
+	{	// On the ground only.
+		if( g_Option.m_nInterface == 0 )	// Old version.
 		{
-			if( m_bMButtonDown )		// 휠로 카메라를 돌림.
+			if( m_bMButtonDown )		// Rotate the camera with the wheel.
 				bCamera = TRUE;
 		} 
 		else
-		if( g_Option.m_nInterface == 1 )	// 구 버전.
+		if( g_Option.m_nInterface == 1 )	// Old version.
 		{		
-			if( m_bRButtonDown )		// 우클릭으로 카메라를 돌림.
+			if( m_bRButtonDown )		// Rotate the camera with right-click.
 				bCamera = TRUE;
 		} 
-		// 신버전.
+		// New version.
 #ifdef __Y_INTERFACE_VER3
 		else
 		if( g_Option.m_nInterface == 2 )
 		{		
-			if( m_bLButtonDown )		// 좌클릭으로 카메라를 돌림.
+			if( m_bLButtonDown )		// Rotate the camera with left-click.
 			{
 				bCamera = TRUE;
 			}
@@ -7870,7 +7870,7 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 	}
 	if( bCamera )
 	{
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 		CWndGuideSystem* pWndGuide = NULL;
 		pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 		if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamMove = true;
@@ -7904,7 +7904,7 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 		if(g_Neuz.m_camera.m_fRoty<-80) 
 			g_Neuz.m_camera.m_fRoty=-80;
 
-// 키보드이동 변경
+// Keyboard movement change
 #ifdef	KEYBOARD_SET
 		/*if ( g_pPlayer->IsMode( NEW_KEYBOARD_MODE ) )
 		{
@@ -7990,7 +7990,7 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 //		CWorld* pWorld = g_WorldMng.Get();
 //		CMover* pMover = NULL;
 //
-//// 탭키 수정
+//// Tab key fix
 //		if( n_nMoverSelectCount > MAX_MOVERSELECT )
 //			n_nMoverSelectCount = 0;
 //
@@ -8024,19 +8024,19 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 //		{
 //			if ( pMover->IsPlayer() )
 //			{
-//				if( !pMover->IsMode( TRANSPARENT_MODE )	&& !pMover->IsDie() ) // 대상이 투명모드일땐 타겟 안됨.
+//				if( !pMover->IsMode( TRANSPARENT_MODE )	&& !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
 //					pWorld->SetObjFocus( pMover );
 //			}
 //			else if ( pMover->IsPeaceful() == FALSE )
 //			{
 //				CObj* pSelectOld = pWorld->GetObjFocus();
-//				CObj* pSelectObj = CObj::m_pObjHighlight;	// 현재 커서 대고 있는 오브젝트.
+//				CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over.
 //				if ( !pSelectOld ) m_bAutoAttack = FALSE;
-//				if(!m_bAutoAttack && !pMover->IsMode( TRANSPARENT_MODE ) && !pMover->IsDie() ) // 대상이 투명모드일땐 타겟 안됨.
+//				if(!m_bAutoAttack && !pMover->IsMode( TRANSPARENT_MODE ) && !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
 //					pWorld->SetObjFocus( pMover );
 //
 //				m_pRenderTargetObj = pMover;
-//				if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pMover ) //이미 타겟이 잡혀 공격상태에서 다른 타겟을 잡을 경우
+//				if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pMover ) //When a target is already locked and attacking, and another target is locked
 //				{
 //					m_pNextTargetObj = pMover;
 //				}
@@ -8047,7 +8047,7 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 //		
 //		
 //	}
-//sun: 9, 스타트메뉴에 전체지도 메뉴 추가
+//sun: 9, Added full map menu to the start menu
 	if( nChar == VK_ESCAPE )	
 	{
 		CWorldMap* pWorldMap = CWorldMap::GetInstance();
@@ -8057,15 +8057,15 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 
 	CWorld* pWorld = g_WorldMng.Get();
 
-	if( g_Option.m_nInterface == 1 )		// 신버전 인터페이스 방식은 X 가 스킬사용이다.
+	if( g_Option.m_nInterface == 1 )		// In the new interface mode, X is skill use.
 	{
 		if( nChar == 'C' )	
 		{
-			//			CObj* pTargetObj = CObj::m_pObjHighlight;		// 커서를 대고 있던 오브젝트가 하이라이트 오브젝이다.
-			CObj* pTargetObj = pWorld->GetObjFocus();		// 선택된 오브젝트.
+			//			CObj* pTargetObj = CObj::m_pObjHighlight;		// The object the cursor was over is the highlight object.
+			CObj* pTargetObj = pWorld->GetObjFocus();		// Selected object.
 			if( g_pPlayer->m_pActMover->IsFly() == FALSE )
 			{
-				if( pTargetObj )	// 커서를 대고 있던 오브젝트가 있으면
+				if( pTargetObj )	// If there was an object under the cursor
 				{
 					CMover* pMover = (CMover*)pTargetObj;
 					if( pMover->GetType() == OT_MOVER )
@@ -8083,13 +8083,13 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 }
 void CWndWorld::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	// 키 이동시 오토어택상태 풀림
+	// Auto attack state is released on key movement
 	if(nChar == 'A' || nChar == 'S' || nChar == 'D' || nChar == 'W') 
 		m_bAutoAttack = FALSE;
 	if( nChar == VK_CONTROL )
 		m_bCtrlPushed = TRUE;
 
-	if( nChar == VK_SHIFT )		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	if( nChar == VK_SHIFT )		//sun: 8th Angel summon Neuz, World, Trans
 		m_bShiftPushed = TRUE;	
 
 	if( nChar == VK_TAB && m_bTabPushed == FALSE )
@@ -8098,7 +8098,7 @@ void CWndWorld::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		CWorld* pWorld = g_WorldMng.Get();
 		CMover* pMover = NULL;
 
-// 탭키 수정
+// Tab key fix
 		if( n_nMoverSelectCount > MAX_MOVERSELECT )
 			n_nMoverSelectCount = 0;
 
@@ -8132,19 +8132,19 @@ void CWndWorld::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		{
 			if ( pMover->IsPlayer() )
 			{
-				if( !pMover->IsMode( TRANSPARENT_MODE )	&& !pMover->IsDie() ) // 대상이 투명모드일땐 타겟 안됨.
+				if( !pMover->IsMode( TRANSPARENT_MODE )	&& !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
 					pWorld->SetObjFocus( pMover );
 			}
 			else if ( pMover->IsPeaceful() == FALSE )
 			{
 				CObj* pSelectOld = pWorld->GetObjFocus();
-				CObj* pSelectObj = CObj::m_pObjHighlight;	// 현재 커서 대고 있는 오브젝트.
+				CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over.
 				if ( !pSelectOld ) m_bAutoAttack = FALSE;
-				if(!m_bAutoAttack && !pMover->IsMode( TRANSPARENT_MODE ) && !pMover->IsDie() ) // 대상이 투명모드일땐 타겟 안됨.
+				if(!m_bAutoAttack && !pMover->IsMode( TRANSPARENT_MODE ) && !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
 					pWorld->SetObjFocus( pMover );
 
 				m_pRenderTargetObj = pMover;
-				if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pMover ) //이미 타겟이 잡혀 공격상태에서 다른 타겟을 잡을 경우
+				if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pMover ) //When a target is already locked and attacking, and another target is locked
 				{
 					m_pNextTargetObj = pMover;
 				}
@@ -8163,7 +8163,7 @@ void CWndWorld::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 
-	// 유럽 아이템 복제 이슈로 인해 드랍불가 코드 추가
+	// Added no-drop code due to the Europe item duplication issue
 	//g_WndMng.PutString( prj.GetText(TID_GAME_DIALOGNODROPITEM), NULL, prj.GetTextColor(TID_GAME_DIALOGNODROPITEM) );
 	//return FALSE;
 	if ( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
@@ -8190,10 +8190,10 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		g_WndMng.GetWndBase( APP_GUILD_MERIT1 ) ||
 		g_WndMng.GetWndBase( APP_GUILD_BANK ) ||
 		g_WndMng.GetWndBase( APP_COMMON_BANK ) ||
-// sun: 8차 헤어샵관련 수정 및 성형수술 기능 추가.
+// sun: 8th hair shop related changes and added plastic surgery feature.
 		g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX ) ||
 		g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN ) ||
-		g_WndMng.GetWndBase( APP_SUMMON_ANGEL ) ||	//sun: 8차 엔젤 소환 Neuz, World, Trans
+		g_WndMng.GetWndBase( APP_SUMMON_ANGEL ) ||	//sun: 8th Angel summon Neuz, World, Trans
 		g_WndMng.GetWndBase( APP_TRADE )||
 		g_WndMng.GetWndBase( APP_REPAIR )||
 		g_WndMng.GetWndBase(APP_BARUNA_NPC))
@@ -8201,7 +8201,7 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pWndFrame && pWndFrame->GetWndId() == APP_INVENTORY )
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_DIALOGNODROPITEM), NULL, prj.GetTextColor(TID_GAME_TRADELIMITITEM) );
-			//g_WndMng.PutString( "거래중에 아이템을 버릴수 없어요.", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "You cannot discard items during a trade.", NULL, 0xffff0000 );
 			SetForbid( TRUE );
 			return FALSE;
 		}
@@ -8214,15 +8214,15 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		CWorld* pWorld	= g_WorldMng.Get();
 		D3DXVECTOR3 vPos, vOut;
 		pWorld->ClientPointToVector( NULL, rect, point, &pWorld->m_matProj, &pWorld->m_pCamera->m_matView, &vPos, FALSE );
-		vOut = vPos - g_pPlayer->GetPos();	// 플레이어에서 찍은곳을 향하는 벡터
-		D3DXVec3Normalize( &vPos, &vOut );	// 그 것을 노말라이즈.
-		vPos += g_pPlayer->GetPos();			// 절대좌표로 변환.
-		vPos.y += 1000.0f;		// 최상위 높이를 검사하기 위해.
-		FLOAT fHeight	= pWorld->GetFullHeight( vPos );	// 절대좌표의 y높이 구함.
-		if( fabs(fHeight - g_pPlayer->GetPos().y) > 1.0f )	// 아이템놓을곳과 플레이어의 좌표가 1미터 이상차이가 나면
-			vPos = g_pPlayer->GetPos();		// 걍 제자리에 놓음.
+		vOut = vPos - g_pPlayer->GetPos();	// Vector from the player toward the clicked spot
+		D3DXVec3Normalize( &vPos, &vOut );	// Normalize it.
+		vPos += g_pPlayer->GetPos();			// Convert to absolute coordinates.
+		vPos.y += 1000.0f;		// To check the topmost height.
+		FLOAT fHeight	= pWorld->GetFullHeight( vPos );	// Get the y height of the absolute coordinates.
+		if( fabs(fHeight - g_pPlayer->GetPos().y) > 1.0f )	// If the item drop spot and the player's coordinates differ by 1 meter or more
+			vPos = g_pPlayer->GetPos();		// Just place it in place.
 		else
-			vPos.y	= fHeight + 0.2f;	// 경사면에선 땅에 파묻히는 현상이 약간 있어서 좀 올려 놓이게 했다.
+			vPos.y	= fHeight + 0.2f;	// On slopes it sometimes sinks into the ground, so it is placed slightly higher.
 		
 		// _JIN_SHOP_CART
 		switch( _GetContentState(CT_SHOP_CART_17) )
@@ -8252,7 +8252,7 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			PLAYSND( SND_INF_GROUNDDROP );
 			if( pShortcut->m_dwData == 0 )
 			{
-//sun: 8,  	//8차게임내돈드롭금지
+//sun: 8,  	//8th: no dropping in-game money
 				g_WndMng.PutString( prj.GetText(TID_GAME_CANNOT_DROPMONEY), NULL, prj.GetTextColor(TID_GAME_CANNOT_DROPMONEY) );
 				SetForbid( TRUE );
 				return FALSE;
@@ -8298,7 +8298,7 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				}
 				else
 				{
-					if( pItemElem->m_nItemNum == 1 )	// 갯수가 하나라면 그냥 떨군다.
+					if( pItemElem->m_nItemNum == 1 )	// If the count is one, just drop it.
 					{
 						g_WndMng.m_pWndDropConfirm = new CWndDropConfirm;
 						g_WndMng.m_pWndDropConfirm->m_pItemElem = pItemElem;
@@ -8332,11 +8332,11 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else
 		{
-			//인벤토리가 아닌곳에서 아이콘 드랍처리
-			//gmpbigsun: 아래방식은 너무 하드코어적인데?
+			//Icon drop handling from outside the inventory
+			//gmpbigsun: The method below is too hardcore, isn't it?
 
-			// 드래그 앤 드랍 으로 인벤이 아닌곳으로 드랍됨
-			if( pWndFrame && APP_BUFFPET_STATUS == pWndFrame->GetWndId( ) ) // 버프펫 윈도우로부터 드랍됨.
+			// Dropped outside the inventory by drag and drop
+			if( pWndFrame && APP_BUFFPET_STATUS == pWndFrame->GetWndId( ) ) // Dropped from the buff pet window.
 			{
 				CWndBuffPetStatus* pWnd = (CWndBuffPetStatus*)pWndFrame;
 				pWnd->DoModal_ConfirmQuestion( 0, 0, pShortcut->m_dwIndex, pShortcut->m_dwData, CWndConfirmVis::CVS_UNEQUIP_VIS );
@@ -8344,7 +8344,7 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			//콜로세움 시작창으로부터 드랍됨
+			//Dropped from the Colosseum start window
 			if( pWndFrame && APP_NEWCOLOSTART == pWndFrame->GetWndId() )
 			{
 				CWndColosseumReadyToStart* pWnd = ( CWndColosseumReadyToStart*)pWndFrame;
@@ -8353,28 +8353,28 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			//무기합성
+			//Weapon synthesis
 			if( pWndFrame && APP_WEAPONMERGE == pWndFrame->GetWndId() )
 			{
 				CWndComposeTwohandWeapon* pWnd = (CWndComposeTwohandWeapon*)pWndFrame;
 				pWnd->DropedIcon( pShortcut->m_dwId );
 			}
 
-			//무기합성 취소
+			//Cancel weapon synthesis
 			if( pWndFrame && APP_WEAPONMERGE_CANCEL == pWndFrame->GetWndId( ) )
 			{
 				CWndCancel_ComposeWeapon* pWnd = ( CWndCancel_ComposeWeapon* )pWndFrame;
 				pWnd->DropedIcon( pShortcut->m_dwId );
 			}
 
-			//외형변경
+			//Appearance change
 			if( pWndFrame && APP_LOOKCHANGE == pWndFrame->GetWndId( ) )
 			{
 				CWndChangeLook* pWnd = ( CWndChangeLook* )pWndFrame;
 				pWnd->DropedIcon( pShortcut->m_dwId );
 			}
 
-			//각성 재굴림
+			//Awakening reroll
 			if( pWndFrame && APP_RANDOMOPTIONRETRY == pWndFrame->GetWndId() )
 			{
 				CWndReawakening* pWnd = ( CWndReawakening* )pWndFrame;
@@ -8424,7 +8424,7 @@ int CWndWorld::GetGMLogoIndex()
 
 void ProcessQuestEmoticon()
 {
-	// 퀘스트 아이콘 확축 프로세스 
+	// Quest icon expand/shrink process 
 	if( CMover::m_bQuestEmoticonAdd )
 	{
 		CMover::m_fQuestEmoticonScale += 0.01f;
@@ -8442,7 +8442,7 @@ void ProcessQuestEmoticon()
 
 
 //---------------------------------------------------------------------------------------------
-// 캐릭터가 움직일 때 열려져 있는 UI를 닫는다.
+// Close open UIs when the character moves.
 // param	: void
 // return	: void 
 //---------------------------------------------------------------------------------------------
@@ -8577,7 +8577,7 @@ void CWndWorld::CloseUIWhenCharacterMove()
 	}
 
 
-	// 이건 대체 뭐지...
+	// What on earth is this...
 	if( g_pPlayer->m_vtInfo.GetOther() )
 	{
 		if( g_pPlayer->m_vtInfo.GetOther()->IsPlayer() )	
@@ -8614,9 +8614,9 @@ void CWndWorld::CloseUIWhenCharacterMove()
 
 
 //---------------------------------------------------------------------------------------------
-// 열려져 있는 UI 닫기
+// Close open UIs
 // param	: void
-// return	: 지웠음 (true) / UI 없음 (false) 
+// return	: removed (true) / no UI (false) 
 //---------------------------------------------------------------------------------------------
 bool CWndWorld::CheckOpenedUI( UINT nUIID )
 {
@@ -8638,7 +8638,7 @@ BOOL CWndWorld::Process()
 
 		if( 
 #ifdef	KEYBOARD_SET
-			g_pPlayer->IsMode( OLD_KEYBOARD_MODE ) &&		// 키보드 설정을 할 경우에는 카메라 락이 설정이 적용되지 않습니다.
+			g_pPlayer->IsMode( OLD_KEYBOARD_MODE ) &&		// Camera lock setting is not applied when keyboard settings are used.
 #endif			
 			g_Option.m_bCameraLock && !m_bRButtonDown && 
 			(	g_bKeyTable[ pShortcutKey_Control->KeyUp	] ||
@@ -8649,12 +8649,12 @@ BOOL CWndWorld::Process()
 		{
 			g_Neuz.m_camera.m_fRotx = -g_pPlayer->GetAngle();
 			
-#ifdef	KEYBOARD_SET		// 여기는 카메라 락설정.
-		//g_pPlayer->SetAngle(-g_Neuz.m_camera.m_fRotx);	//카메라 락 부분 변경 
+#ifdef	KEYBOARD_SET		// Camera lock setting is here.
+		//g_pPlayer->SetAngle(-g_Neuz.m_camera.m_fRotx);	//Changed camera lock part 
 #endif
 			 
 		}
-		// 퀘스트 제한 시간 체크 및 시간 출력 세팅 
+		// Check quest time limit and set time display 
 		::ProcessQuestEmoticon();
 
 		if( m_dwIdBgmMusic )
@@ -8691,14 +8691,14 @@ BOOL CWndWorld::Process()
 		}
 
 		CWorld* pWorld = g_WorldMng();
-		// 캐릭터가 움직이면 대화, 상인, 거래 창을 무조건 닫는다.
+		// When the character moves, always close the talk, merchant, and trade windows.
 		if( g_pPlayer->m_pActMover->IsState( OBJSTA_STAND ) == FALSE || g_pPlayer->m_pActMover->GetMoveState() == OBJSTA_BMOVE )
 		{
 			if(CWndBase::m_GlobalShortcut.IsEmpty() == FALSE)
 			{
 				CWndBase* pWndFrame = CWndBase::m_GlobalShortcut.m_pFromWnd->GetFrameWnd();
 
-				if(pWndFrame && pWndFrame->GetWndId() != APP_INVENTORY) // 인벤토리 제외 다른 창에서 드래그된 아이템이 있다면 지워준다.
+				if(pWndFrame && pWndFrame->GetWndId() != APP_INVENTORY) // If there is an item dragged from a window other than the inventory, remove it.
 					CWndBase::m_GlobalShortcut.Empty();
 			}
 
@@ -8710,39 +8710,39 @@ BOOL CWndWorld::Process()
 			}
 			m_wndMenuMover.SetVisible(FALSE);
 
-			// 열려져 있는 UI를 닫는다.
+			// Close open UIs.
 			CloseUIWhenCharacterMove();
 		}
 
 		g_SoundMng.SetListener( g_pPlayer->GetPos(), g_Neuz.m_camera.m_fCurRotx );
 		g_WorldMng()->SetCamera( &g_Neuz.m_camera );
-		g_WorldMng()->Process(); // 월드를 처리함 (오브젝트, 기타 등등 )
+		g_WorldMng()->Process(); // Process the world (objects, etc. )
 
-		// 지상에서 상대를 공격하거나 해당 오브젝트 사용하기.
+		// Attack an opponent on the ground or use the object.
 		if( g_pPlayer->m_pActMover && g_pPlayer->m_pActMover->IsFly() == FALSE )
 		{
 			CObj* pObj = pWorld->GetObjFocus();
-			if( m_dwNextSkill == NEXTSKILL_ACTIONSLOT )	// 걍 1이면 액션슬롯 사용 
+			if( m_dwNextSkill == NEXTSKILL_ACTIONSLOT )	// If simply 1, use the action slot 
 			{
-				UseSkillToFocusObj( (CCtrl*)pObj );		// 스킬을 사용함.
+				UseSkillToFocusObj( (CCtrl*)pObj );		// Use the skill.
 			} else
-			if( m_dwNextSkill != NEXTSKILL_NONE )		// 그외는 예약된 스킬을 실행.
+			if( m_dwNextSkill != NEXTSKILL_NONE )		// Otherwise, execute the reserved skill.
 			{
 				g_WndMng.UseSkillShortCut( 0, m_dwNextSkill );
 			} else
-			{	// 일반 공격.
-				if( (m_bLButtonDown || m_bAutoAttack) && (g_pPlayer->GetCmd() != OBJACT_USESKILL) )	// 누른 순간에만 처리하기 위해서...
+			{	// Normal attack.
+				if( (m_bLButtonDown || m_bAutoAttack) && (g_pPlayer->GetCmd() != OBJACT_USESKILL) )	// To process only at the moment of the press...
 				{
 					if( m_bAutoAttack || (m_bSelectTarget && m_timerFocusAttack.IsTimeOut() == TRUE ) )
 					{
 						if( pObj )
 						{
-							// 컨트롤/무버/아이템 일 경우만...
+							// Only for control/mover/item...
 							if( pObj->GetType() == OT_CTRL || pObj->GetType() == OT_MOVER || pObj->GetType() == OT_ITEM )
-							{	// 걍 일반 공격/사용 들어감.  스킬응답중일땐 실행하지 말자.
+							{	// Just do a normal attack/use.  Do not execute while waiting for a skill response.
 								if( g_pPlayer->IsAttackAble(pObj) && (g_pPlayer->m_dwReqFlag & REQ_USESKILL) == 0 )	
 								{					
-									UseFocusObj( (CCtrl*) pObj );	// 대상을 Use한다.
+									UseFocusObj( (CCtrl*) pObj );	// Use the target.
 								}
 							}
 						} else
@@ -8751,7 +8751,7 @@ BOOL CWndWorld::Process()
 				} 
 				else
 				{
-					// 플레이어 마우스 및 키보드 조작 처리 
+					// Player mouse and keyboard control handling 
 					ControlPlayer( 0, GetMousePoint() );
 					m_bSelectTarget = FALSE;
 				}
@@ -8767,13 +8767,13 @@ BOOL CWndWorld::Process()
 // 					if( pObj->GetType() == OT_ITEM || pObj->GetType() == OT_CTRL )
 // 					{
 // 						if( m_bLButtonDown && !m_bLButtonDowned )
-// 							g_pPlayer->CMD_SetUseItem( (CCtrl*)pObj );	// 목표가 주어지면 자동 이동 
+// 							g_pPlayer->CMD_SetUseItem( (CCtrl*)pObj );	// If a target is given, move automatically 
 // 						m_bLButtonDowned = m_bLButtonDown;
 // 					}
 // 				}
 			} else
 			{
-				// 플레이어 마우스 및 키보드 조작 처리 
+				// Player mouse and keyboard control handling 
 				ControlPlayer( 0, GetMousePoint() );
 				m_bSelectTarget = FALSE;
 			}
@@ -8806,7 +8806,7 @@ BOOL CWndWorld::Process()
 					}
 //					if( IsStopMusic()  ) //|| lpRegionElem->m_bDirectMusic ) ) //&& !lpRegionElem->m_bPlayDirectMusic )
 					{
-						//gmpbigsun( 20100906 ) : 뮤직실패시 해당월드 뮤직으로
+						//gmpbigsun( 20100906 ) : On music failure, fall back to the world's music
 						BOOL bOK = PlayMusic( lpRegionElem->m_dwIdMusic );
 						if( !bOK )
 						{
@@ -8909,7 +8909,7 @@ BOOL CWndWorld::Process()
 			g_Neuz.m_camera.m_fRotx -= 4;
 			if(g_Neuz.m_camera.m_fRotx > 360 ) g_Neuz.m_camera.m_fRotx = g_Neuz.m_camera.m_fRotx - 360;
 			if(g_Neuz.m_camera.m_fRotx < 0) g_Neuz.m_camera.m_fRotx = 360 + g_Neuz.m_camera.m_fRotx;
-		//sun: 12, 튜토리얼 개선
+		//sun: 12, Tutorial improvements
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamMove = true;
@@ -8919,7 +8919,7 @@ BOOL CWndWorld::Process()
 			g_Neuz.m_camera.m_fRotx += 4;
 			if(g_Neuz.m_camera.m_fRotx > 360 ) g_Neuz.m_camera.m_fRotx = g_Neuz.m_camera.m_fRotx - 360;
 			if(g_Neuz.m_camera.m_fRotx < 0) g_Neuz.m_camera.m_fRotx = 360 + g_Neuz.m_camera.m_fRotx;
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamMove = true;
@@ -8929,7 +8929,7 @@ BOOL CWndWorld::Process()
 			g_Neuz.m_camera.m_fRoty += 2;
 			if(g_Neuz.m_camera.m_fRoty>80-g_Neuz.m_camera.m_fZoom*4) g_Neuz.m_camera.m_fRoty=80-g_Neuz.m_camera.m_fZoom*4;
 			if(g_Neuz.m_camera.m_fRoty<-80) g_Neuz.m_camera.m_fRoty=-80;
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamMove = true;
@@ -8939,7 +8939,7 @@ BOOL CWndWorld::Process()
 			g_Neuz.m_camera.m_fRoty -= 2;
 			if(g_Neuz.m_camera.m_fRoty>80-g_Neuz.m_camera.m_fZoom*4) g_Neuz.m_camera.m_fRoty=80-g_Neuz.m_camera.m_fZoom*4;
 			if(g_Neuz.m_camera.m_fRoty<-80) g_Neuz.m_camera.m_fRoty=-80;
-//sun: 12, 튜토리얼 개선( < 12 )
+//sun: 12, Tutorial improvements( < 12 )
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamMove = true;
@@ -8947,12 +8947,12 @@ BOOL CWndWorld::Process()
 
 		if( g_bKeyTable[ pShortcutKey_Control->KeyCameraZoomIn ])
 		{
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamZoomed = true;
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 			if(!CDeployManager::GetInstance()->IsReady())
 			if( !GuildDeploy()->IsReady( ) )
 				g_Neuz.m_camera.m_fZoom-=0.6f;
@@ -8961,12 +8961,12 @@ BOOL CWndWorld::Process()
 		}
 		if( g_bKeyTable[ pShortcutKey_Control->KeyCameraZoomOut ])
 		{
-//sun: 12, 튜토리얼 개선
+//sun: 12, Tutorial improvements
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsCamZoomed = true;
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 			if(!CDeployManager::GetInstance()->IsReady())
 			if( !GuildDeploy()->IsReady( ) )
 				g_Neuz.m_camera.m_fZoom+=0.6f;
@@ -8993,14 +8993,14 @@ BOOL CWndWorld::Process()
 		*/
 	}
 
-	//	c.12/31일 11시59분 부터 프리프 인터페이스에 공지처럼 시간이 나오는것.
-	//	예)23시59분때 게임창에 59초 58초 57초 56초 55초 54초........01초 happy new year
+	//	c. From 11:59 on 12/31, the time is shown like a notice in the Flyff Piece system.
+	//	Ex) At 23:59, the game window shows 59 sec 58 sec 57 sec 56 sec 55 sec 54 sec........01 sec happy new year
 	if( g_DPlay.m_nCountdown > 0 && ( g_nProcessCnt & 63 ) == 0 )
 	{
 		g_DPlay.m_nCountdown--;
 		if( g_DPlay.m_nCountdown == 0 )
 		{
-			//			게임창에 happy new year
+			//			In the game window: happy new year
 			g_Caption1.RemoveAll();
 			g_Caption1.AddCaption( "Happy New Year", m_pFontAPITitle );
 			D3DXVECTOR3	vPos	= g_pPlayer->GetPos();
@@ -9009,7 +9009,7 @@ BOOL CWndWorld::Process()
 		}
 		else
 		{
-			//			게임창에 59초 58초 57초 56초 55초 54초........01초
+			//			In the game window: 59 sec 58 sec 57 sec 56 sec 55 sec 54 sec........01 sec
 			
 			char buffer[64];
 			FLIntToString( g_DPlay.m_nCountdown, buffer, _countof( buffer ), 10 );
@@ -9058,7 +9058,7 @@ BOOL CWndWorld::Process()
 	}
 #endif
 
-	// sun 8차 버프창 관련 적용
+	// sun 8th buff window related application
 	BOOL buffstatus = FALSE;
 	if( g_pPlayer )
 	{
@@ -9091,7 +9091,7 @@ BOOL CWndWorld::Process()
 	}
 
 	
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 	if( g_pPlayer && CRainbowRace::GetInstance()->m_dwRemainTime != 0 )
 	{
 		if(g_WndMng.m_pWndRainbowRaceMiniGameButton == NULL)
@@ -9169,7 +9169,7 @@ BOOL CWndWorld::Process()
 			SAFE_DELETE( g_WndMng.m_pWndQuizEventQuestion4C );
 	}
 
-	//이벤트아레나 
+	//Event Arena 
 	if( m_pEAShow )
 	{
 		BOOL bRst = m_pEAShow->Update( _GetDeltaTimeSec() );
@@ -9284,13 +9284,13 @@ void CWndWorld::UseSkill()
 {
 	CWorld* pWorld = g_WorldMng.Get();
 	
-//	CObj* pTargetObj = CObj::m_pObjHighlight;		// 커서를 대고 있던 오브젝트가 하이라이트 오브젝이다.
-	CObj* pTargetObj = pWorld->GetObjFocus();		// 선택되어 있는타겟에게 사용
+//	CObj* pTargetObj = CObj::m_pObjHighlight;		// The object the cursor was over is the highlight object.
+	CObj* pTargetObj = pWorld->GetObjFocus();		// Use on the selected target
 	if( g_pPlayer->m_pActMover->IsFly() == FALSE )
 	{
-		if( pTargetObj )	// 커서를 대고 있던 오브젝트가 있으면
+		if( pTargetObj )	// If there was an object under the cursor
 		{
-			pWorld->SetObjFocus( pTargetObj );	// 그놈을 셀렉트 하는 동시에.
+			pWorld->SetObjFocus( pTargetObj );	// Select that one at the same time.
 			
 			CMover* pMover = (CMover*)pTargetObj;
 			if( pMover->GetType() == OT_MOVER )
@@ -9319,8 +9319,8 @@ DWORD CWndWorld::GetSystemPetTextureKey( IBuff* pBuff )
 
 
 //---------------------------------------------------------------------------------------------
-// PK 패널티 감소 아이템 툴팁 출력 (남은 횟수)
-// param	: 아이템, 문자열
+// Output PK penalty reduction item tooltip (remaining uses)
+// param	: item, string
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndWorld::PutRemainPKPenaltyCount( PT_ITEM_SPEC pItemProp, IBuff* pBuff, CEditString* pEdit )
@@ -9401,7 +9401,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 		if( pBuff->GetTotal() > 0 )
 		{	
 			dwOddTime	= pBuff->GetTotal() - ( g_tmCurrent - pBuff->GetInst() );
-			bFlash	= ( dwOddTime < 20 * 1000 );	// 20초 이하 남았으면 깜빡거림
+			bFlash	= ( dwOddTime < 20 * 1000 );	// Blinks when 20 seconds or less remain
 		}
 
 		int nAngel = 100;
@@ -9432,8 +9432,8 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 				}
 			}
 
-			if( pSkillProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// 빨간 색 
+			if( pSkillProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// red 
 			else
 				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 255, 255 );
 
@@ -9441,15 +9441,15 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 		}
 		else
 		{
-			if( pSkillProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// 빨간 색 
+			if( pSkillProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// red 
 			else
 				color =  D3DCOLOR_ARGB( 192, 255, 255, 255 );
 
 			p2DRender->RenderTexture2( pInfo->pt, pp->second.m_pTexture, 1, 1, color );
 		}
 
-		//지속시간이 있는 Buff의 경우 현재 남은 시간을 항상 표시하도록 변경
+		//Changed so the remaining time is always shown for Buffs that have a duration
 		if( dwOddTime > 0 && pSkillProp->dwSkillTime != 999999999
 			&& pBuff->GetType() != BUFF_EQUIP
 			)
@@ -9504,8 +9504,8 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 		if( pBuff->GetTotal() > 0 )
 		{	
 			dwOddTime	= pBuff->GetTotal() - ( g_tmCurrent - pBuff->GetInst() );
-			bFlash	= ( dwOddTime < 20 * 1000 );	// 20초 이하 남았으면 깜빡거림
-			if( pItemProp->dwID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )	// 귀환의 두루마리는 깜빡거림
+			bFlash	= ( dwOddTime < 20 * 1000 );	// Blinks when 20 seconds or less remain
+			if( pItemProp->dwID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )	// Scroll of Return blinks
 				bFlash	= TRUE;
 		}
 
@@ -9519,7 +9519,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 			{
 				PT_ITEM_SPEC pItemProperty = g_xSpecManager->GetSpecItem( ptr->GetId() );
 				if( pItemProperty )
-					nAngel = (int)( (float)pItemProperty->nAdjParamVal[0] );	// TODO : 효과수치로 빼자
+					nAngel = (int)( (float)pItemProperty->nAdjParamVal[0] );	// TODO : move it out to effect value
 			}
 			if( nAngel <= 0 || 100 < nAngel  )
 				nAngel = 100;
@@ -9567,8 +9567,8 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 				}
 			}
 
-			if( pItemProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// 빨간 색 
+			if( pItemProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// red 
 			else
 				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 255, 255 );
 
@@ -9576,15 +9576,15 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 		}
 		else
 		{
-			if( pItemProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// 빨간 색 
+			if( pItemProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// red 
 			else
 				color =  D3DCOLOR_ARGB( 192, 255, 255, 255 );
 
 			p2DRender->RenderTexture2( pInfo->pt, pp->second.m_pTexture, 1, 1, color );
 		}
 
-		//지속시간이 있는 Buff의 경우 현재 남은 시간을 항상 표시하도록 변경
+		//Changed so the remaining time is always shown for Buffs that have a duration
 		if( dwOddTime > 0 && pItemProp->dwSkillTime != 999999999
 			&& pBuff->GetType() != BUFF_EQUIP
 			)
@@ -9642,7 +9642,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					bItemKind3	= TRUE;
 				}
 			}
-			//sun: 13, 커플 보상
+			//sun: 13, Couple reward
 			else if( pItemProp->dwItemKind3 == IK3_COUPLE_BUFF )
 			{
 				bItemKind3	= TRUE;
@@ -9701,29 +9701,29 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					info.dwID = pItemProp->dwID;
 					m_rcCheck.push_back( info );
 					CString strTime,strTemp;
-					strTemp.Format( "\n%s",prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );	//남은시간
+					strTemp.Format( "\n%s",prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );	//Remaining time
 	
-					CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
+					CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it
 					if( ct.GetHours() >= 1 )
 					{
 						strTime.Format(prj.GetText( TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01 ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
 					}
 					else
 					{
-						strTime.Format( prj.GetText( TID_MMI_BUFFTIME_MINUTE_SECOND01 ), ct.GetMinutes(), ct.GetSeconds() );						// 분초
+						strTime.Format( prj.GetText( TID_MMI_BUFFTIME_MINUTE_SECOND01 ), ct.GetMinutes(), ct.GetSeconds() );						// min:sec
 					}
 					str.Format("\n%s%s",strTime,strTemp);
 
 // 					if( ct.GetHours() >= 1 )
-// 						str.Format( "\n%.2d:%.2d:%.2d\n%s", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );	//시분초 
+// 						str.Format( "\n%.2d:%.2d:%.2d\n%s", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );	//h:m:s 
 // 					else
-// 						str.Format( "\n%.2d:%.2d\n%s", ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );						// 분초
+// 						str.Format( "\n%.2d:%.2d\n%s", ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );						// min:sec
 					RenderOptBuffTime( p2DRender, pInfo->pt, ct, D3DCOLOR_XRGB( 240, 240, 0 ) );
 				}
 				break;
 			case ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ):
 				{
-					//검색해서 활성화 된 먹이 주머니를 찾는다.
+					//Search to find the activated feed pouch.
 					FLItemElem* ptr;
 					FLItemElem* pItemElem = NULL;
 	
@@ -9732,7 +9732,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					{
 						ptr	= g_pPlayer->m_Inventory.GetAtId( i );
 						if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) &&
-							ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )		// 활성화한 먹이 주머니일 경우
+							ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )		// If it is an activated feed pouch
 						{
 							BUFFICONRECT_INFO info;
 							CopyRect( &info.rc, &rectHittest );
@@ -9747,7 +9747,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					if(pItemElem != NULL)
 					{
 						CString strTemp;
-						//사용 제한 시한
+						//Usage time limit
 						time_t t = pItemElem->m_dwKeepTime - time_null();
 						{
 							if( t > 0 )
@@ -9766,11 +9766,11 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 							strEdit.AddString( "\n" );
 							strEdit.AddString( strTemp, D3DCOLOR_XRGB( 255, 20, 20 ) );
 						}
-						//사료 개수
+						//Feed count
 						strEdit.AddString( "\n" );	
 						strTemp.Format( "%s %d", prj.GetText( TID_GAME_PET_FEED_COUNT ), g_pPlayer->GetItemNumForClient( ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) ) );
 						strEdit.AddString( strTemp, D3DCOLOR_XRGB( 50, 50, 205 ) );
-						//설명
+						//Description
 						strEdit.AddString( "\n" );
 						strTemp.Format( "%s", pItemProp->szCommand );
 						strEdit.AddString( strTemp, D3DCOLOR_XRGB( 178, 0, 255 ) ); 
@@ -9783,7 +9783,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 
 			default:
 				{
-					if( bItemKind3 )	// 위쪽에서 처리
+					if( bItemKind3 )	// Handled above
 						break;
 					if( pBuff->GetType() == BUFF_EQUIP )
 						break;
@@ -9791,7 +9791,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					{
 						CString strTime;
 
-						CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
+						CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it
 						if( ct.GetDays() != 0 )
 						{
 							strTime.Format(prj.GetText(TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
@@ -9872,7 +9872,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 				strTemp.Format( prj.GetText( TID_GAME_PCBANGINFO_ITEMDROP ),( CPCBangInfo::GetInstance()->GetPieceItemDropFactor()-1.0f ) * 100.0f );
 				strTemp = '\n' + strTemp;	strEdit.AddString( strTemp, prj.GetTextColor( TID_GAME_PCBANGINFO_ITEMDROP ) );
 			}
-			//	mulcom	BEGIN100315	베트남 시간 제한
+			//	mulcom	BEGIN100315	Vietnam time limit
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
 			{
 				if( g_pPlayer->m_nAccountPlayTime > -1 && pItemProp->dwID == ITEM_INDEX( 26811, II_VIETNAM_BUFF01 ) )
@@ -9915,11 +9915,11 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					}
 				}
 			}
-			//	mulcom	END100315	베트남 시간 제한
+			//	mulcom	END100315	Vietnam time limit
 
 			if( pItemProp->dwItemKind3 == IK3_PET )
 			{
-				// 각성 정보 출력 
+				// Output awakening info 
 				FLItemElem* pItemElem = g_pPlayer->GetVisPetItem( );
 				if( pItemElem && ( pItemElem->m_dwItemId == pItemProp->dwID ) )
 					g_WndMng.PutAwakeningBlessing( pItemElem, &strEdit );
@@ -9941,7 +9941,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 	}
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Client
 void CWndWorld::PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if( pItemElem == NULL || pEdit == NULL )
@@ -10048,7 +10048,7 @@ void CWndWorld::PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit )
 
 void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_INFO* pInfo, CPoint ptMouse, DWORD dwItemID )
 {
-	// 경험치 중복 아이템 : 루프를 돌아서 몇개인지 확인. 버프아이콘은 한개, 설명은 3개면 3개.
+	// Duplicate experience items: loop to count how many. One buff icon, but 3 descriptions if there are 3.
 	int nExpCount = 0;
 	int nValue = 0;
 	DWORD dwExpTime[_MAX_ES_SCROLL_NUM];
@@ -10172,7 +10172,7 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 	//	strTemp.Format( "X %d", nExpCount );
 	//	p2DRender->TextOut(  pInfo->pt.x+5, pInfo->pt.y+32, strTemp, dwColor );
 	strEdit.AddString( '\n' );
-//sun: 11, 경험치 아이템 표기 방법 변경
+//sun: 11, Changed experience item display method
 	
 	int nPercent = nValue;
 	strEdit.AddString( prj.GetText( TID_GAME_EXPITEM_TOOLTIP ) );
@@ -10225,19 +10225,19 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 		
 		CString strTime;
 		DWORD dwOddTime = dwExpTime[i];		
-		CTimeSpan ct( (long)(dwOddTime) );		// 남은시간을 초단위로 변환해서 넘겨줌
+		CTimeSpan ct( (long)(dwOddTime) );		// Convert the remaining time to seconds and pass it
 
 		if( ct.GetDays() >= 1 )
 		{
-			strTime.Format( prj.GetText(TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND01), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );//나중에
+			strTime.Format( prj.GetText(TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND01), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );//Later
 		}
 		else if( ct.GetHours() >= 1 )
 		{
-			strTime.Format( prj.GetText(TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+			strTime.Format( prj.GetText(TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s 
 		}
 		else
 		{
-			strTime.Format(prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );						// 분초
+			strTime.Format(prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );						// min:sec
 		}
 
 // 		if( ct.GetDays() >= 1 )
@@ -10246,11 +10246,11 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 // 		}
 // 		else if( ct.GetHours() >= 1 )
 // 		{
-// 			strTime.Format( " %.2d:%.2d:%.2d ", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+// 			strTime.Format( " %.2d:%.2d:%.2d ", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s 
 // 		}
 // 		else
 // 		{
-// 			strTime.Format( " %.2d:%.2d ", ct.GetMinutes(), ct.GetSeconds() );						// 분초
+// 			strTime.Format( " %.2d:%.2d ", ct.GetMinutes(), ct.GetSeconds() );						// min:sec
 // 		}
 		strEdit.AddString( strTime );
 		//		if( i+1 < nExpCount )
@@ -10273,7 +10273,7 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 	}
 }
 
-//TODO m_rcCheck를 넣을 것. 
+//TODO put in m_rcCheck. 
 void CWndWorld::RenderSMBuff( C2DRender *p2DRender, BUFFICON_INFO* pInfo, CPoint ptMouse )
 {
 	RECT rectHittest;
@@ -10305,7 +10305,7 @@ void CWndWorld::RenderSMBuff( C2DRender *p2DRender, BUFFICON_INFO* pInfo, CPoint
 			{
 				pInfo->pt.x += (32+5);
 				
-				if( g_pPlayer->m_dwSMTime[i] < 60 && ( i != SM_REVIVAL && i != SM_REVIVAL2 ))		// 20초 이하 남았으면 깜빡거림.
+				if( g_pPlayer->m_dwSMTime[i] < 60 && ( i != SM_REVIVAL && i != SM_REVIVAL2 ))		// Blinks when 20 seconds or less remain.
 				{
 					if( i == SM_RESIST_ATTACK_LEFT || i == SM_RESIST_ATTACK_RIGHT || i == SM_RESIST_DEFENSE )
 						p2DRender->RenderTexture( pInfo->pt, m_dwSMResistItemTexture[nResistTexture], m_nSMAlpha[i] );
@@ -10365,12 +10365,12 @@ void CWndWorld::RenderSMBuff( C2DRender *p2DRender, BUFFICON_INFO* pInfo, CPoint
 // 					else
 // 						str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );
 
-					str = CString("\n") + str;		//gmpbigsun( 20110608 ) : 줄넘김
+					str = CString("\n") + str;		//gmpbigsun( 20110608 ) : Line break
 				}
 				
 				strEdit += str;
 
-				//시간
+				//Time
 				g_toolTip.PutToolTip( g_AddSMMode.dwSMItemID[i], strEdit, rectHittest, ptMouse, 1 );
 				
 				pInfo->nCount++;
@@ -10440,7 +10440,7 @@ bool	CWndWorld::IsRenderBuff( WORD wRendBuffID )
 //////////////////////////////////////////////////////////////////////////
 
 
-// 스킬버프는 모두 왼쪽에, 아이템 버프는 오른쪽에 표시한다.
+// Skill buffs are all shown on the left, item buffs on the right.
 void CWndWorld::RenderBuff(C2DRender *p2DRender)
 {
 	m_rcCheck.clear();
@@ -10512,7 +10512,7 @@ void CWndWorld::RenderBuff(C2DRender *p2DRender)
 
 				if( bRenderBuff == true )
 				{
-					//	벌써 렌더링한 버프.
+					//	Buff already rendered.
 				}
 				else
 				{
@@ -10534,7 +10534,7 @@ void CWndWorld::RenderBuff(C2DRender *p2DRender)
 		}
 	}
 
-//sun: 12, 파스킬 아이템 수정
+//sun: 12, Party skill item changes
 	BOOL	bNearByLeader = false;
 	CMover *pLeader = prj.GetUserByID( g_Party.m_aMember[0].m_uPlayerId );
 	if( IsValidObj( (CObj*)pLeader )/* && pLeader->IsNearPC( (CUser*)pAttacker ) && IsOrigin()*/ )
@@ -10556,14 +10556,14 @@ void CWndWorld::RenderBuff(C2DRender *p2DRender)
 		}
 	}
 
-	// 상용화 아이템 버프
+	// Commercial (cash) item buff
 	RenderSMBuff( p2DRender, &right, ptMouse );
 
-//sun: 12, 군주
+//sun: 12, Lord
 	RenderEventIcon( p2DRender, &right, ptMouse );
 }
 
-//sun: 12, 군주
+//sun: 12, Lord
 #define	TTI_LORD_EVENT	123456789
 void CWndWorld::RenderEventIcon( C2DRender* p2DRender, BUFFICON_INFO* pInfo, CPoint ptMouse )
 {
@@ -10576,7 +10576,7 @@ void CWndWorld::RenderEventIcon( C2DRender* p2DRender, BUFFICON_INFO* pInfo, CPo
 		p2DRender->RenderTexture( pInfo->pt, pComponent->GetTexture(), 192 );
 		SetRect( &rectHittest, pInfo->pt.x, pInfo->pt.y, pInfo->pt.x + 32, pInfo->pt.y + 32 );
 		ClientToScreen( &rectHittest );
-		// 군주 %s님이 경험치 %3.1f%%, 드롭률 %3.1f%% 상승 이벤트를 진행 중 입니다."
+		// Lord %s is running an event with experience up %3.1f%% and drop rate up %3.1f%%."
 		CEditString editString;
 		char szTooltip[255]	= { 0,};
 		FLSPrintf( szTooltip, _countof( szTooltip ), prj.GetText( TID_GAME_LORD_EVENT_TOOLTIP ),
@@ -10611,7 +10611,7 @@ void CWndWorld::RenderCasting(C2DRender *p2DRender)
 			if( pItemElem )
 			{
 				DWORD dwTime = g_tmCurrent - g_pPlayer->m_nReadyTime;
-				// 게이지 출력
+				// Gauge output
 				CRect rect;// = GetClientRect();
 				int nWidthClient = 200;
 				int nWidth;
@@ -10643,7 +10643,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 	
 	CPoint Lpoint = CPoint( ( GetClientRect().Width() - 200 ) / 2 - 20, 44 );
 
-	//Target정보창 바로밑에 표현됨.
+	//Displayed right below the Target info window.
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		if( g_WndMng.m_pWndTargetHUD && g_WndMng.m_pWndTargetHUD->IsVisible() )
@@ -10660,7 +10660,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 
 	BOOL bExpRander = FALSE;
 	
-	// 일반 스킬 버프 표시
+	// Display normal skill buffs
 	for( BuffItr i = pMover->m_buffs.m_listBuffs.begin(); i != pMover->m_buffs.m_listBuffs.end(); ++i )
 	{
 		IBuff* pBuff	= *i;
@@ -10671,7 +10671,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 		WORD wType	= pBuff->GetType();
 		DWORD dwSkillID	= pBuff->GetId();
 
-		if( dwSkillID == ITEM_INDEX( 26790, II_PCBANG_BUFF01 ) )	// PC방 버프가 안보이도록 처리
+		if( dwSkillID == ITEM_INDEX( 26790, II_PCBANG_BUFF01 ) )	// Hide PC room buffs
 			continue;
 
 		if( dwSkillID == ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA ) || dwSkillID == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || dwSkillID == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 ) )
@@ -10713,7 +10713,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 			if(m_pBuffTexture[2].find(dwSkillID) != m_pBuffTexture[2].end())
 				pp = &(*(m_pBuffTexture[2].find(dwSkillID)));
 		}
-		else if( wType == BUFF_PET )	//sun: 9, 9-10차 펫
+		else if( wType == BUFF_PET )	//sun: 9, 9th-10th Pet
 		{
 			if(m_pBuffTexture[2].find(dwSkillID) != m_pBuffTexture[2].end())
 				pp = &(*(m_pBuffTexture[2].find(dwSkillID)));
@@ -10735,10 +10735,10 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 			PT_ITEM_SPEC pItemProperty = g_xSpecManager->GetSpecItem( dwSkillID );
 			if( pItemProperty )
 			{
-				if( pItemProperty->bCharged )	// 상용화 아이템 이면 안그려줌
+				if( pItemProperty->bCharged )	// Do not draw if it is a commercial item
 					bCharged = TRUE;
-//sun: 13, 하우징 시스템
-				else if( pItemProperty->dwItemKind1 == IK1_HOUSING )	// 하우징 버프는 안그린다.
+//sun: 13, Housing system
+				else if( pItemProperty->dwItemKind1 == IK1_HOUSING )	// Housing buffs are not drawn.
 					bCharged = TRUE;
 			}
 		}
@@ -10765,8 +10765,8 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 			{
 				Lpoint.x += nIconSize;
 			
-			//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
-				if( pBuff->GetTotal() > 0 && dwOddTime < 20 * 1000 )		// 20초 이하 남았으면 깜빡거림.					
+			//sun: Applied toggle buffs for pets and transformation items... Neuz, World
+				if( pBuff->GetTotal() > 0 && dwOddTime < 20 * 1000 )		// Blinks when 20 seconds or less remain.					
 				{
 					pp->second.m_pTexture->Render( p2DRender, Lpoint, CPoint(nIconSize,nIconSize), pp->second.m_nAlpha );
 					
@@ -10850,8 +10850,8 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 				BOOL bTime = TRUE;
 				if( dwSkillID == ITEM_INDEX( 10473, II_SYS_SYS_SCR_AMPES ) || dwSkillID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) || dwSkillID == ITEM_INDEX( 10487, II_SYS_SYS_SCR_SMELPROT2 ) 
 					|| dwSkillID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) || dwSkillID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) || dwSkillID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING )
-					|| dwSkillID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )	//sun: 9,10차 제련 __ULTIMATE
-//sun: 11, 채집 시스템
+					|| dwSkillID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )	//sun: 9,10th refine __ULTIMATE
+//sun: 11, Gathering system
 					|| dwSkillID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
 					|| dwSkillID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )
 					|| dwSkillID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 )
@@ -10862,15 +10862,15 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 					)
 					bTime = FALSE;
 				
-			//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+			//sun: Applied toggle buffs for pets and transformation items... Neuz, World
 				if( bTime && pBuff->GetTotal() > 0  )					
 				{
-					CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
-					//str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );		// 남은시간을 분/초 형태로 출력.
-					str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND), ct.GetMinutes(), ct.GetSeconds() );		// 남은시간을 분/초 형태로 출력.
+					CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it
+					//str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );		// Output remaining time in min/sec form.
+					str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND), ct.GetMinutes(), ct.GetSeconds() );		// Output remaining time in min/sec form.
 					strEdit += str;
 				}
-				//sun: 팻, 변신 아이템 토글버프 적용... Neuz, World
+				//sun: Applied toggle buffs for pets and transformation items... Neuz, World
 				else
 				{
 					if( wType == BUFF_SKILL )
@@ -10913,7 +10913,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 				{
 					Lpoint.x = ( GetClientRect().Width() - 200 ) / 2 - 20;
 				
-					//Target정보창 바로밑에 표현됨.
+					//Displayed right below the Target info window.
 					if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 					{
 						if( g_WndMng.m_pWndTargetHUD )
@@ -10932,7 +10932,7 @@ void CWndWorld::RenderWantedArrow()
 {
 	CWorld* pWorld = g_WorldMng();
 	if( !g_pPlayer || !pWorld ) 
-		return; // 플레이어가 없으면 렌더 안한다
+		return; // Do not render if there is no player
 
 	if( !m_bRenderArrowWanted )
 		return;
@@ -10962,7 +10962,7 @@ void CWndWorld::RenderWantedArrow()
 		D3DXMATRIX matWorld;
 		D3DXMatrixIdentity( &matWorld );
 
-		// 화살표의 위치, 회전값을 결정한다.
+		// Determine the position and rotation of the arrow.
 		D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 		D3DXMatrixInverse (&matWorld,NULL,&matWorld);
 		matWorld._41 = g_pPlayer->GetPos().x; matWorld._42 = g_pPlayer->GetPos().y + 2.0f; matWorld._43 = g_pPlayer->GetPos().z;
@@ -11023,7 +11023,7 @@ void CWndWorld::InviteParty( u_long uidPlayer )
 {
 	if( g_pPlayer->m_nDuel == 2 )
 	{
-		DWORD dwText = TID_GAME_PPVP_ADDPARTY;	// 극단 듀얼중 초청불갑니다~
+		DWORD dwText = TID_GAME_PPVP_ADDPARTY;	// Cannot invite during a party duel~
 		g_WndMng.PutString( prj.GetText(dwText), NULL, prj.GetTextColor(dwText) );
 	}
 	else
@@ -11056,8 +11056,8 @@ void CWndWorld::InviteCompany( OBJID objId )
 	if( pGuild )
 	{
 		if( g_GuildCombatMng.m_bRequest && g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE && g_GuildCombatMng.m_nGCState != CGuildCombat::WAR_CLOSE_STATE )
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_INVITATION_GUILD) ); //길드대전에 신청한 길드는 대전중에는 길드원 초대를 할 수 없습니다.
-//sun: 11, 일대일 길드 대전
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_INVITATION_GUILD) ); //A guild that has applied for guild battle cannot invite guild members during the battle.
+//sun: 11, One-on-one guild battle
 		else if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_CLOSE )
 			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_NOTINVITEGUILD) );
 		else
@@ -11129,7 +11129,7 @@ void CAdvMgr::SetVisible( BOOL bVisible )
 }
 
 
-// 도움말 버튼을 추가한다.
+// Add help button.
 void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 {	
 	if( m_pParentWnd == NULL )
@@ -11141,14 +11141,14 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 		return;
 	}
 
-	// 기존 같은 버튼기능의 버튼이 존재하면 그냥 리턴
+	// If a button with the same function already exists, just return
 	BUTTON_INFO* pButton;
 	pButton = FindRunWindowButton( dwid );
 
 	if( pButton )
 		return;
 
-	// 버튼이 실행할 창이 이미 띄워져 있으면 버튼추가를 안한다.
+	// If the window the button would open is already shown, do not add the button.
 	if( FALSE == bForced && g_WndMng.GetWndBase(dwid) )
 		return;
 
@@ -11158,7 +11158,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 	y += 90;
 
 	LPWNDAPPLET lpWndApplet = CWndBase::m_resMng.GetAt ( dwid );
-	//공지 알림 아이콘 지정된 이미지로 교체
+	//Replace notice icon with the designated image
 	CWndBase* pWndBase = NULL;
 	pWndBase = new CWndButton;
 	int nX = 0, nY = 0;
@@ -11170,7 +11170,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 													   _T( "ButtAdvPlus.bmp" )), 
 													   TRUE );	
 
-		//gmpbigsun( 20110728 ) : 이미지가 없다면 생성취소
+		//gmpbigsun( 20110728 ) : Cancel creation if there is no image
 		if( NULL == pWndBase->m_pTexture )
 		{
 			SAFE_DELETE( pWndBase );
@@ -11192,7 +11192,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 													   lpWndApplet->strDefaultImg), 
 													   TRUE );
 
-		//gmpbigsun( 20110728 ) : 이미지가 없다면 생성취소
+		//gmpbigsun( 20110728 ) : Cancel creation if there is no image
 		if( NULL == pWndBase->m_pTexture )
 		{
 			SAFE_DELETE( pWndBase );
@@ -11214,14 +11214,14 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 	m_vecButton.push_back(button);
 	m_nIndex++;		
 
-	// 버튼을 추가한후 소팅을 한다...
+	// Sort after adding the button...
 	SortButton();	
 }
 void CAdvMgr::DeleteButton(DWORD dwID)
 {
 	LPWNDAPPLET lpWndApplet = CWndBase::m_resMng.GetAt ( dwID );
 
-	//단축키 등으로 해당창을 호출했을때 해당 버튼을 지워준다.
+	//Remove the button when the window is called via a hotkey, etc.
 	std::vector<BUTTON_INFO>::iterator i = m_vecButton.begin();
 	for( ; i != m_vecButton.end(); ++i )
 	{
@@ -11240,7 +11240,7 @@ void CAdvMgr::DeleteButton(DWORD dwID)
 	}
 }
 
-// 해당버튼을 눌렀을경우 연결된 창을 화면에 띄운후 버튼은 삭제된다.
+// When the button is pressed, the linked window is shown on screen and the button is deleted.
 BOOL CAdvMgr::RunButton( DWORD dwID )
 {
 	std::vector<BUTTON_INFO>::iterator i = m_vecButton.begin();
@@ -11266,7 +11266,7 @@ BOOL CAdvMgr::RunButton( DWORD dwID )
 	return FALSE;
 }
 
-// 버튼의 실행할 창을 검색한다.
+// Search for the window the button executes.
 BUTTON_INFO* CAdvMgr::FindRunWindowButton( DWORD dwID )
 {
 	std::vector<BUTTON_INFO>::iterator i = m_vecButton.begin();
@@ -11283,7 +11283,7 @@ BUTTON_INFO* CAdvMgr::FindRunWindowButton( DWORD dwID )
 	return NULL;
 }
 
-// 버튼 위치를 소팅한다...기준은 화면 아래로 부터 위로 정렬
+// Sort the button positions... sorted from the bottom of the screen upward
 void CAdvMgr::SortButton()
 {
 	for( int i=0; i<(int)( m_vecButton.size() ); i++ )
@@ -11299,7 +11299,7 @@ void CAdvMgr::SortButton()
 
 void CWndWorld::InitEyeFlash()
 {
-	//sun: 눈깜박거리기... Neuz
+	//sun: Eye blinking... Neuz
 	CObject3D* pObject3D;
 	GMOBJECT*  pGmObj;
 	CString str1;
@@ -11340,10 +11340,10 @@ void CWndWorld::ShowCCtrlMenu( CCtrl* pCCtrl )
 	if( !pProp )
 		return;
 
-	if( !pProp->IsGuildHousingObj( ) ) //길드 하우징 가구일경우만!		//sun!!
+	if( !pProp->IsGuildHousingObj( ) ) //Only for guild housing furniture!		//sun!!
 		return;
 
-	//gmpbigsun : 콘트롤에 대한 pop-up menu로 15차 길드하우스관련해서 추가댐 
+	//gmpbigsun : pop-up menu for controls, added for the 15th guild house related feature 
 	m_wndMenuMover.DeleteAllMenu();
 	ReleaseCapture();
 
@@ -11353,7 +11353,7 @@ void CWndWorld::ShowCCtrlMenu( CCtrl* pCCtrl )
 		return;
 
 	int slotIndex = GuildHouse->FindIndex( objId );
-	if( slotIndex < 0 )			//해당 아이디를 가진 녀석을 못찾음
+	if( slotIndex < 0 )			//Could not find the one with that ID
 		return;
 
 	m_wndMenuMover.AppendMenu( slotIndex, MMI_GHOUSE_INFO, GETTEXT(TID_APP_INFOMATION) ); 
@@ -11378,9 +11378,9 @@ BOOL CWndWorld::MenuException( CPoint point )
 		return FALSE;
 	if( g_WndMng.GetWndVendorBase() )
 		return FALSE;
-	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	// 돈무브 모드면 암것도 못함.
+	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	// In money-move mode, nothing can be done.
 		return FALSE;
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE)
 		return FALSE;
 
@@ -11390,7 +11390,7 @@ BOOL CWndWorld::MenuException( CPoint point )
 	if( g_WndMng.GetWndBase(APP_MINIGAME_DICE) )
 		return FALSE;
 
-//sun: 13, 레인보우 레이스
+//sun: 13, Rainbow Race
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_KAWIBAWIBO) )
 		return FALSE;
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_DICE) )
@@ -11406,7 +11406,7 @@ BOOL CWndWorld::MenuException( CPoint point )
 	if( g_WndMng.GetWndBase(APP_RR_MINIGAME_LADDER) )
 		return FALSE;
 
-	if( g_WndMng.GetWndBase(APP_SMELT_JEWEL) )	//sun: 9차 전승관련 Clienet
+	if( g_WndMng.GetWndBase(APP_SMELT_JEWEL) )	//sun: 9th Succession system related Client
 		return FALSE;
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -11414,12 +11414,12 @@ BOOL CWndWorld::MenuException( CPoint point )
 		return FALSE;
 #endif
 
-	if( GetBuffIconRect( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), point ) )	// 귀환의 두루마리 아이콘을 클릭하면 더블클릭까지 검사
+	if( GetBuffIconRect( ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ), point ) )	// When the Scroll of Return icon is clicked, also check double-click
 		return FALSE;
-	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) )	// 귀환의 두루마리 아이콘을 클릭하면 더블클릭까지 검사
+	if( GetBuffIconRect( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ), point ) )	// When the Scroll of Return icon is clicked, also check double-click
 		return FALSE;
 
-//sun: 8차 엔젤 소환 Neuz, World, Trans
+//sun: 8th Angel summon Neuz, World, Trans
 //sun: 10, __PKSERVER_USE_ANGEL
 	if(g_eLocal.GetState( EVE_PK ))
 	{
@@ -11434,13 +11434,13 @@ BOOL CWndWorld::MenuException( CPoint point )
 		}
 	}
 
-//sun: 9, 9-10차 펫
+//sun: 9, 9th-10th Pet
 	if( GetBuffIconRect(ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ), point) )
 		return FALSE;
 
 	if( g_WndMng.GetWndBase(APP_WEBBOX) || g_WndMng.GetWndBase(APP_WEBBOX2) )
 		return FALSE;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(CDeployManager::GetInstance()->IsReady())
 	{
 		if(CDeployManager::GetInstance()->IsCollide())
@@ -11469,7 +11469,7 @@ BOOL CWndWorld::MenuException( CPoint point )
 		return FALSE;
 	}
 
-	CObj* pSelectObj = CObj::m_pObjHighlight;	// 현재 커서 대고 있는 오브젝트.
+	CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over.
 	if( pSelectObj )
 	{
 		if( pSelectObj->GetType() == OT_MOVER )

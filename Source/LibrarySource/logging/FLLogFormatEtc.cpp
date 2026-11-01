@@ -65,7 +65,7 @@ bool	FLLogGenericFormat::DoFormat( const FLLogEvent* pEvent, TCHAR* szBuffer, si
 bool	FLLogCSVFormat::DoFormat( const FLLogEvent* pEvent, TCHAR* szBuffer, size_t cchCount )
 {
 	//////////////////////////////////////////////////////////////////////////
-	// TODO 변환자 변경
+	// TODO Change converter
 	TCHAR szTempText[FLLOG_MAX_LOG_STRING] = { 0, };
 	FLStrcpy( szTempText, _countof( szTempText ), pEvent->szText );
 	FLStrConvertChars( szTempText, _T( "\"" ), _T( "`" ) );

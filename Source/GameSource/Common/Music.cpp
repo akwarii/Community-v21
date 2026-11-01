@@ -20,7 +20,7 @@
 
 #include "StdAfx.h"
 
-#if __VER < 15 // __MUSIC2		//music2가 아닐경우만 
+#if __VER < 15 // __MUSIC2		//only when it is not music2 
 
 #define _MUSIC_LIB_MILES	0		//use Miles lib
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
@@ -1096,9 +1096,9 @@ void UnInitCustomSound()
 }
 BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
-	if( g_bEnableMusic == FALSE )		// 사운드 카드가 없거나 껐을때
+	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
 		return FALSE;
-	// 음악이 연주중인데, 연주중인 파일과 동일한 파일이 플레이를 요청했다면 캔슬 
+	// if music is playing and a request comes to play the same file as the one playing, cancel 
 	if( _tcscmp( lpszFileName, filename ) == 0 && IsPlayingMusic() )
 		return FALSE;
 	filtered=1;
@@ -1108,7 +1108,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	chans=2;//GetProfileInt(SECTION,"Channels",(UINT)chans);
 	forceDLS=0;//GetProfileInt(SECTION,"ForceDLS",(UINT)forceDLS);
 	
-	// 아직 음악이 연주중이라면, 볼륨을 서서히 낮춰줄 세팅을 한다.
+	// if music is still playing, set it up to fade the volume down gradually.
 	if( IsPlayingMusic() )
 	{
 		_tcscpy( g_szFileName, lpszFileName );
@@ -1134,7 +1134,7 @@ BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
 		return FALSE;
 	return PlayMusic_( lpszFileName, nLoopCount );
 }	
-// 주로 중간에 곡이 끊겼을 때 끊기는 곡을 부드럽게 끊기 위해서.
+// mainly to cut off a track smoothly when it is interrupted midway.
 void ProcessFadeMusic()
 {
 	if( g_bFadeOutMusic )
@@ -1158,8 +1158,8 @@ void ProcessFadeMusic()
 			g_bLockMusic = FALSE;
 	}
 }
-// 이 함수를 호출하면 다른 어떤 음악이 플레이가 시도 되더라도 무시한다.
-// 즉 완주를 보장하는 것이다.
+// once this function is called, any attempt to play other music is ignored.
+// i.e. it guarantees the track plays to the end.
 void LockMusic()
 {
 	g_bLockMusic = TRUE;
@@ -1256,7 +1256,7 @@ void AIL_set_digital_master_volume_level(
 
 //------------------------------------------------------------------------------------------------------------------------------
 // FMOD here 
-// gmpbigsun : FMOD , 기존의 Sound Interface를 그대로 유지 
+// gmpbigsun : FMOD , keep the existing Sound Interface as is 
 //------------------------------------------------------------------------------------------------------------------------------
 
 #include <fmod/fmod.h>
@@ -1280,12 +1280,12 @@ struct FModData
 	int _iChannel;
 };
 
-FModData g_FModData;		// bgm을 2곡이상 동시에 플레이시킬일이 없으므로...
+FModData g_FModData;		// since there is no need to play 2 or more BGM tracks at the same time...
 
 
 void ProcessFadeMusic()
 {
-	// 이기능이 필요한가?
+	// is this feature needed?
 /*	static CTime kOldTime;
 	static bool bFirst = true;
 	if( g_bFadeOutMusic )
@@ -1313,20 +1313,20 @@ void ProcessFadeMusic()
 
 BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
-	if( g_bEnableMusic == FALSE )		// 사운드 카드가 없거나 껐을때
+	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
 		return FALSE;
 
-	// 이미 로드된 Stream이 있다면..
+	// if a Stream is already loaded..
 	if( g_FModData._stream )
 	{
 		if( g_FModData._filename == string( lpszFileName ) && IsPlayingMusic( ) )
 			return FALSE;
 	}
 
-	// 제거 !
+	// remove!
 	FSOUND_Stream_Close( g_FModData._stream );
 
-	// 새로운 스트림으로!
+	// switch to the new stream!
 	g_FModData._stream = FSOUND_Stream_Open( lpszFileName,  FSOUND_NORMAL | FSOUND_MPEGACCURATE, 0, 0);
 	if( !g_FModData._stream )
 	{
@@ -1343,7 +1343,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 	g_FModData._iChannel = FSOUND_Stream_Play( FSOUND_FREE, g_FModData._stream );
 
-	// 볼륨은 원래대로
+	// volume back to original
 	SetVolume( g_fMusicVolume );
 	
 	return FALSE;
@@ -1396,7 +1396,7 @@ void StopMusic()
 
 void SetVolume( FLOAT fVolume )
 {
-	g_fMusicVolume = fVolume;	//Miles는 0.0 ~ 1.0f 를 쓰는관계로 이값을 255로 곱해줘야 실제 FMOD volum 수치가 된다.
+	g_fMusicVolume = fVolume;	//Miles uses 0.0 ~ 1.0f, so this value must be multiplied by 255 to get the actual FMOD volume value.
 	int iFModVolum = g_fMusicVolume * 255.0f;
 	FSOUND_SetVolume( g_FModData._iChannel, iFModVolum );
 }

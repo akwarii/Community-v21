@@ -305,7 +305,7 @@ bool	FLSpecManager::LoadSpecItem()
 
 #ifdef __WORLDSERVER
 #ifdef __INTERNALSERVER
-		tItemSpec.nLog = -1;			// 로그 안남김..
+		tItemSpec.nLog = -1;			// Do not leave a log..
 #endif // __INTERNALSERVER
 		
 		if( g_eLocal.GetState( EVE_SCHOOL ) )
@@ -492,11 +492,11 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 		PT_WORLD_EXPAND_LAYER pSpec	= GetSpecWorldExpandLayer( kWorld.dwWorldID );
 		if( pSpec != NULL )
 		{
-			kWorld.byChannelCount	= pSpec->byExpandLayerCount + 1;	// 확장 레이어 수 이므로 디폴트 레이어를 더해준다.
+			kWorld.byChannelCount	= pSpec->byExpandLayerCount + 1;	// This is the number of extension layers, so add the default layer.
 		}
 		else
 		{
-			kWorld.byChannelCount	= 1;	// 확장 레이어가 없으므로 디폴트 레이어만 있다.
+			kWorld.byChannelCount	= 1;	// There are no extension layers, so only the default layer exists.
 		}
 
 		bool bResult = m_mapChargeZoneWorldByPointID.insert( SpecChargeZoneWorldMap::value_type( kWorld.dwIndex, kWorld ) ).second;
@@ -543,7 +543,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 			return false;
 		}
 
-		// 유료 지역 월드 데이터가 있는지 체크
+		// Check whether paid area world data exists
 		PT_CHARGE_ZONE_WORLD pSpec	= GetSpecChargeZoneWorldByPointID( kTicket.dwPointID );
 		if( pSpec == NULL )
 		{
@@ -619,7 +619,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 			return false;
 		}
 
-		// 최대 수량 체크
+		// Check the maximum quantity
 		if( kKey.dwMaxQuantity == 0 || kKey.dwMaxQuantity > pItemSpec->dwPackMax )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Item Max Quantity Invalid. ItemID:[%d], MaxQuantity:[%d], PackMax:[%d]" )
@@ -627,7 +627,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 			return false;
 		}
 
-		// 굴림 횟수 체크
+		// Check the roll count
 		if( kKey.dwLoopCount == 0 || kKey.dwLoopCount > MAX_TREASURE_ITEM_COUNT )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Loop Count Invalid. ItemID:[%d], LoopCount:[%d]" )
@@ -635,7 +635,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 			return false;
 		}
 
-		// 제한 수량 체크
+		// Check the limit quantity
 		if( kKey.dwLimitCount == 0 || kKey.dwLimitCount > kKey.dwLoopCount )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Item Limit Count Overflow. ItemID:[%d], LimitCount:[%d], LoopCount:[%d]" )
@@ -646,14 +646,14 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 		SpecTreasureKeyMapItr kItr	= m_mapTreasureKey.find( kKey.dwItemID );
 		if( kItr != m_mapTreasureKey.end() )
 		{
-			// 굴림 횟수 설정 체크
+			// Check the roll count setting
 			if( kItr->second.begin()->dwLoopCount == kKey.dwLoopCount )
 			{
 				T_TREASURE_KEY kTreasureKey	= kItr->second.back();
 
 				kKey.dwProb	= kKey.dwProb + kTreasureKey.dwProb;
 
-				// 확률 체크
+				// Check the probability
 				if( kKey.dwProb > MAX_TREASURE_KEY_PROB )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Prob Invalid. ItemID:[%d], CurrentProb:[%d], MaxProb:[%d]" )
@@ -687,7 +687,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
 
-	// 확률 체크
+	// Check the probability
 	if( CheckProbTreasureKey() == false )
 	{
 		return false;
@@ -730,7 +730,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 		{
 			kChest.arrKeyItemID[ dwGrade ]	= static_cast<DWORD>( kScanner.GetNumber() );
 
-			// 키가 설정이 되어있다면
+			// If a key is set
 			if( kChest.arrKeyItemID[ dwGrade ] != NULL_ID )
 			{
 				pItemSpec	= GetSpecItem( kChest.arrKeyItemID[ dwGrade ] );
@@ -748,7 +748,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 					return false;
 				}
 
-				// 키 등급 체크
+				// Check the key grade
 				if( pItemSpec->dwItemLV != dwGrade )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Item Grade Invalid. ChestItemID:[%d], KeyItemID:[%d], KeyGrade:[%d], PropKeyGrade:[%d]" )
@@ -760,7 +760,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 			}
 		}
 
-		// 키 설정이 하나도 없다
+		// There is no key setting at all
 		if( dwKeySize == 0 )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest Key Size is Zero. ChestItemID:[%d]" ), kChest.dwItemID );
@@ -784,9 +784,9 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 
 
 /************************************************************************/
-// 일  자 : 2012. 05. 17
-// 작업자 : imParkth
-// 설  명 : VisGroupList.txt 파일 Load
+// Date    : 2012. 05. 17
+// Author  : imParkth
+// Description : Load the VisGroupList.txt file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisGroupList()
 {
@@ -814,7 +814,7 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 			dwData = static_cast<DWORD>( kScanner.GetNumber() );
 			kVisGroup.dwVisID[iIndex] = dwData;
 
-			// NULL_ID면 m_mapVisGroupListByVistItemID에 넣지 않는다
+			// If NULL_ID, do not put it in m_mapVisGroupListByVistItemID
 			if( NULL_ID == dwData )
 				continue;
 
@@ -843,9 +843,9 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 
 
 /************************************************************************/
-// 일  자 : 2012. 05. 17
-// 작업자 : imParkth
-// 설  명 : VisCheckList.txt 파일 Load
+// Date    : 2012. 05. 17
+// Author  : imParkth
+// Description : Load the VisCheckList.txt file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisCheckList()
 {

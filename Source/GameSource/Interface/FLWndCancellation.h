@@ -18,8 +18,8 @@ protected:
 	OBJID	m_objID;
 
 private:
-	FLItemElem* m_pSlotItem; //귀속 해제 할 아이템
-	FLItemElem* m_pScrItem;  //귀속 해제 스크롤 
+	FLItemElem* m_pSlotItem; //Item to unbind
+	FLItemElem* m_pScrItem;  //Unbind scroll 
 	void ItemClear();
 
 };

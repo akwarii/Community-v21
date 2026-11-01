@@ -4,22 +4,22 @@
 #include <map>
 #include <list>
 
-//	mulcom	BEGIN100420	메일 관련 사이즈 변경.
+//\tmulcom\tBEGIN100420\tMail-related size change.
 //#define	MAX_MAILTITLE	128
 #define	MAX_MAILTITLE	32
-//	mulcom	END100420	메일 관련 사이즈 변경.
+//\tmulcom\tEND100420\tMail-related size change.
 #define	MAX_MAILTEXT	256
 
 //#define MAX_MAIL_ITEM	15
 
 #ifdef __INTERNALSERVER
-// 내부
-#define MAX_KEEP_MAX_DAY		7   // 최대 보관일수 5일
-#define MAX_KEEP_BASIC_DAY		2   // 기본 보관일수 1일
+// Internal
+#define MAX_KEEP_MAX_DAY		7   // Max retention 5 days
+#define MAX_KEEP_BASIC_DAY		2   // Default retention 1 day
 #else //__INTERNALSERVER
-// 정섭
-#define MAX_KEEP_MAX_DAY		15  // 최대 보관일수 15일
-#define MAX_KEEP_BASIC_DAY		7	// 기본 보관일수 7일
+// Live server
+#define MAX_KEEP_MAX_DAY		15  // Max retention 15 days
+#define MAX_KEEP_BASIC_DAY		7	// Default retention 7 days
 #endif //__INTERNALSERVER
 
 class CAr;
@@ -122,10 +122,10 @@ public:
 #endif	// __WORLDSERVER
 };
 
-//	mulcom	BEGIN100420	메일 관련 사이즈 변경.
+//\tmulcom\tBEGIN100420\tMail-related size change.
 //#define	MAX_MAIL	100
 #define	MAX_MAIL	50
-//	mulcom	END100420	메일 관련 사이즈 변경.
+//\tmulcom\tEND100420\tMail-related size change.
 class CPost
 {
 public:

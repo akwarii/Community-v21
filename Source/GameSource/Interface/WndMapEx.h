@@ -55,7 +55,7 @@ public:
 		FLOAT fHyperlinkMarkPositionY );
 	void InitializeTeleportationInformation( CMover* const pFocusMover );
 
-	void OnBlindBuff( );	//닫혀진 지도 열기
+	void OnBlindBuff( );	//Open closed map
 	static BYTE GetMapArea( const D3DXVECTOR3& vPosition, BOOL bTownFirst = TRUE, BOOL bTownOnly = TRUE );
 
 private:
@@ -114,7 +114,7 @@ private:
 	void CalculateMaximumWindowTileLength( void );
 
 	//_SUN_RENDER_QUESTEMOTICON
-	BOOL ScanQuest( );		//모든 퀘스트에 대하여 현재 수행가능, 수행중, 완료 상태에 해당하는 퀘스트들을 모두 모은다.
+	BOOL ScanQuest( );		//Collect all quests that are currently startable, in progress, or completed, for all quests.
 	void RenderQuestEmoticon( C2DRender* p2DRender );
 	std::map< int, int > m_mapMyQuestForEmoticon;	// queset index, queset state
 	CTexturePack m_kTexPackQuest;

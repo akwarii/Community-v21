@@ -12,7 +12,7 @@
 
 
 //-------------------------------------------------------------------------------------------------
-//				텔레포트 유저 등록형 아이템 
+//				Teleport user-registered item 
 //-------------------------------------------------------------------------------------------------
 CFLWndTeleporter_Use::CFLWndTeleporter_Use(CTexture* pTexMap, DWORD dwItemObjID,std::vector< T_TELEPORTMAP_POINT > vecUserPoint):
 m_nTelID(-1),
@@ -69,10 +69,10 @@ void CFLWndTeleporter_Use::InitializeAddPointInformation( )
 	{
 		tTelPoint = (*itr_UserPoint);
 		TeleportationIconInfo* pTeleportationIconInfo = new TeleportationIconInfo;
-		pTeleportationIconInfo->SetIndex( tTelPoint.dwIndex );	// 인덱스
-		pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( tTelPoint.tPosition.tPos.x ), static_cast< LONG >( tTelPoint.tPosition.tPos.z ) ) );//위치
-		pTeleportationIconInfo->SetMapName( tTelPoint.szName );//설명 
-		pTeleportationIconInfo->SetWorldID( tTelPoint.tPosition.dwWorldID );//월드 ID
+		pTeleportationIconInfo->SetIndex( tTelPoint.dwIndex );	// Index
+		pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( tTelPoint.tPosition.tPos.x ), static_cast< LONG >( tTelPoint.tPosition.tPos.z ) ) );//Position
+		pTeleportationIconInfo->SetMapName( tTelPoint.szName );//Description 
+		pTeleportationIconInfo->SetWorldID( tTelPoint.tPosition.dwWorldID );//World ID
 		m_vecTeleportationPositionRect_User.push_back( pTeleportationIconInfo );
 	}	
 }
@@ -139,7 +139,7 @@ void CFLWndTeleporter_Use::OnMouseWndSurface( CPoint point )
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SendPacket()
 {
-	//텔레포트 이동 요청 
+	//Teleport move request 
 	m_kTeleporter.dwItemObjID		= m_dwItemObjID;
 	m_kTeleporter.byType			= TELEPORT_MAP_TYPE_USER;
 	m_kTeleporter.dwTeleportID		= m_nTelID;
@@ -290,7 +290,7 @@ void CFLWndTeleporter_Use::SetChangeUserPointName(T_TELEPORTMAP_POINT tUsePoint)
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SendPacket_AddPoint()
 {
-	//위치 등록 요청
+	//Position registration request
 	m_kAddMyPoint.dwItemObjID		= m_dwItemObjID;
 	if( g_WndMng.m_pWndTeleporterMng != NULL )
 	{
@@ -305,7 +305,7 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 												CRect rectRevisedMapPosition,
 												float fRevisedMapSizeRatio )
 {
-	//텔레포트 아이콘 그려줌 
+	//Draw teleport icon 
 	if( m_pTexTeleport_User == NULL )
 	{
 		return;
@@ -341,7 +341,7 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 			m_pTexTeleport_User, 
 			TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO, 
 			fRevisedMapSizeRatio);
-		//텔레 포트 아이콘을 그릴때 마우스 포인트반응으로 크게 그린다.
+		//When drawing the teleport icon, draw it larger on mouse-over.
 		if( rectTeleportationPositionIcon.PtInRect( pointMouse ) == TRUE )
 		{
 			m_rectIconPT = rectTeleportationPositionIcon;
@@ -379,13 +379,13 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SetAddUserPoint(T_TELEPORTMAP_POINT tUsePoint)
 {
-	//위치 등록 받은 값 
+	//Value received from registration 
 	m_tUserPoint = tUsePoint;
 	TeleportationIconInfo* pTeleportationIconInfo = new TeleportationIconInfo;
-	pTeleportationIconInfo->SetIndex( m_tUserPoint.dwIndex );	// 인덱스	
-	pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( m_tUserPoint.tPosition.tPos.x ), static_cast< LONG >( m_tUserPoint.tPosition.tPos.z ) ) );//위치
-	pTeleportationIconInfo->SetMapName( m_tUserPoint.szName );//설명 
-	pTeleportationIconInfo->SetWorldID( m_tUserPoint.tPosition.dwWorldID );//월드 ID
+	pTeleportationIconInfo->SetIndex( m_tUserPoint.dwIndex );	// Index	
+	pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( m_tUserPoint.tPosition.tPos.x ), static_cast< LONG >( m_tUserPoint.tPosition.tPos.z ) ) );//Position
+	pTeleportationIconInfo->SetMapName( m_tUserPoint.szName );//Description 
+	pTeleportationIconInfo->SetWorldID( m_tUserPoint.tPosition.dwWorldID );//World ID
 	m_vecTeleportationPositionRect_User.push_back( pTeleportationIconInfo );
 }
 

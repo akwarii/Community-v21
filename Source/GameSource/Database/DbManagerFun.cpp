@@ -160,7 +160,7 @@ void CDbManager::SetDBFormatStr( char* szDst, size_t cchDst, const char* szSrc )
 }
 
 
-// szSrc - 16진수로 변환된 문자열, szDst - ascii문자열, n - szSrc에서 현재작업 index 
+// szSrc - string converted to hexadecimal, szDst - ascii string, n - current work index in szSrc 
 void CDbManager::GetStrFromDBFormat( char* szDst, const char* szSrc, int& n )
 {
 	char szDigit[3] = {0, };
@@ -168,7 +168,7 @@ void CDbManager::GetStrFromDBFormat( char* szDst, const char* szSrc, int& n )
 	int ch2;
 	
 	const char* pCur = szSrc + n;
-	while( *pCur != '/' && *pCur )		// 문자열은 '/' 로 끝난다. 안전하게 NULL도 검사 
+	while( *pCur != '/' && *pCur )		// The string ends with '/'. Check for NULL as well to be safe 
 	{
 		szDigit[0] = pCur[0];
 		szDigit[1] = pCur[1];
@@ -183,7 +183,7 @@ void CDbManager::GetStrFromDBFormat( char* szDst, const char* szSrc, int& n )
 		*szDst++ = ch;
 	}
 	*szDst = '\0';
-	n = (pCur - szSrc) + 1;				// +1은 '/'를 무시하기 위해서 
+	n = (pCur - szSrc) + 1;				// +1 is to skip the '/' 
 }
 
 BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, int nSlot )
@@ -543,7 +543,7 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 		pMover->m_Inventory.m_apItem[nExtInven].m_dwKeepTime				= (DWORD)GetIntPaFromStr( ExtInven, &CountStr );
 
 		//////////////////////////////////////////////////////////////////////////
-		// mirchang_101215 기간제 아이템인데 기간셋팅이 안되어 있는 경우..
+		// mirchang_101215 Case of a time-limited item whose duration is not set..
 		if( pMover->m_Inventory.m_apItem[nExtInven].m_dwKeepTime == 0 )
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pMover->m_Inventory.m_apItem[nExtInven].m_dwItemId );
@@ -650,10 +650,10 @@ void CDbManager::LoadPiercingInfo( FLItemElem & itemElem, char* szPirecingInven,
 	}
 }
 
-// 얼터멋 웨폰의 경우 nPiercedSize가 얼터멋 피어싱 사이즈이고 dwItemId1 ~ 5 까지는 얼터멋 피어싱 아이템(보석)이다.
-// nPiercedSize2가 일반 피어싱 사이즈이고 dwItemId6 ~ 15 까지가 일반 피어싱 아이템(카드)이다.
-// 얼터멋 웨폰이 아닌 경우에는 nPiercedSize가 피어싱 사이즈이고 dwItemId1~10 까지가 피어싱 아이템(카드)이다.
-// 이는 MakeQueryAddMail() 함수에도 동일하게 적용된다.
+// For an ultimate weapon, nPiercedSize is the ultimate piercing size and dwItemId1 ~ 5 are ultimate piercing items (jewels).
+// nPiercedSize2 is the normal piercing size and dwItemId6 ~ 15 are normal piercing items (cards).
+// For a non-ultimate weapon, nPiercedSize is the piercing size and dwItemId1~10 are piercing items (cards).
+// The same applies to the MakeQueryAddMail() function.
 void CDbManager::GetPiercingInfoFromMail( CQuery* pQuery, FLItemElem* pItemElem )
 {
 	int nAddCount = 1;
@@ -886,7 +886,7 @@ void CDbManager::GetBaseCharacter( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_
 
 void	CDbManager::GetHonor( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*lpDbOverlappedPlus*/ )
 {
-	// 내가 등록한 아이디 가지고 오기
+	// Get the IDs I registered
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ),
 		"usp_Master_Select '%02d','%07d'",
@@ -991,10 +991,10 @@ BOOL CDbManager::GetSkill( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 {
 	/************************************************************************/
 	/*
-	배우지 않은 스킬정보도 DB에 있다.  m_aJobSkill 에 대한 유효성 체크가 없기 때문에 DB 데이터가 잘못됐을 시 문제가 발생한다.
-	그래서 DB에서 데이터를 가져오기 전에 먼저 초기화를 시켜주고 DB데이터 중 실제로 스킬포인트를 사용 하여 습득한 스킬에 대한 정보만
-	업데이트 시켜준다. 그리고 선행 스킬에 대한 데이터 누락이 있는지 체크하여 누락된 데이터가 있을 시엔 플레이어의 스킬 정보를
-	초기화 시켜버린다. 스킬 포인트는 월드서버에 진입했을때 재분배 해준다.
+	Skill info for skills not learned is also in the DB.  Since m_aJobSkill has no validity check, problems occur if the DB data is wrong.
+	So initialize first before fetching data from the DB, and update only the info of skills actually acquired using skill points from the DB data.
+	Then check whether data for prerequisite skills is missing, and if any is missing, the player's skill info
+	is reset. Skill points are redistributed when entering the world server.
 	*/
 	/************************************************************************/
 	
@@ -1007,7 +1007,7 @@ BOOL CDbManager::GetSkill( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 
 	memset( pMover->m_abUpdateSkill, 0, sizeof( pMover->m_abUpdateSkill ) );
 
-	// 내가 등록한 아이디 가지고 오기
+	// Get the IDs I registered
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ),
 		"uspLoadCharacterSkill '%02d','%07d'",
@@ -1054,7 +1054,7 @@ BOOL CDbManager::GetSkill( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 			continue;
 		}
 
-		// 이건 에러는 아니고 배우지 않은 스킬이므로 업데이트 하지 않을뿐임. 마스터 스킬은 특정 레벨 도달시 주어지므로 초기화에서 셋팅된 레벨로 그냥 사용.
+		// This is not an error; the skill is simply not learned so it is not updated. Master skills are given upon reaching a certain level, so just use the level set at initialization.
 		if( dwSkillLevel <= 0 || pSkillProp->dwSkillKind1 == JTYPE_MASTER )
 		{
 			continue;
@@ -1137,7 +1137,7 @@ BOOL CDbManager::GetQuest( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpD
 	}
 	pMover->m_nCheckedQuestSize = IndexQuest;
 
-	// 기존 것중에 완료된것을 완료 배열에 넣는다.
+	// Put the completed ones among the existing ones into the completed array.
 	for( size_t i = 0; i < nQuestSize; i++ )
 	{
 		if( pMover->m_aQuest[ i ].m_nState == QS_END )
@@ -1385,7 +1385,7 @@ void CDbManager::GetOneQuest( LPQUEST pQuest, char* pstrQuest, int *pLocation )
 BOOL	CDbManager::GetSerialNumberStatus( char* pstrInven, int* pLocation )
 {
 	//////////////////////////////////////////////////////////////////////////
-	// 시리얼넘버 변환 테그 확인
+	// Check serial number conversion tag
 	BOOL bNewSerialNumber = FALSE;
 
 	if( CSerialNumber::GetInstance()->IsManaged() == false )
@@ -1442,14 +1442,14 @@ void	CDbManager::SaveSerialNumberStatus( char* pstrInven, size_t cchInven, BOOL 
 
 BOOL CDbManager::GetRemoveItem( CQuery *pQry, int &nNo, char* pOneItem, size_t nOneItemCount, int &nItem_Count, int &nAbilityOption, int &nItemResist, int &nResistAbilityOption, char &chState )
 {
-	nNo = pQry->GetInt( "m_nNo" );									// 유니크 넘버
-	pQry->GetStr( "Item_Name", pOneItem, nOneItemCount );							// 이름
+	nNo = pQry->GetInt( "m_nNo" );									// Unique number
+	pQry->GetStr( "Item_Name", pOneItem, nOneItemCount );							// Name
 	
-	nItem_Count	= pQry->GetInt( "Item_count" );						// 갯수
+	nItem_Count	= pQry->GetInt( "Item_count" );						// Count
 	nAbilityOption = pQry->GetInt( "m_nAbilityOption" );			// AbilityOption ( + ) Option
 	chState = pQry->GetChar( "State" );
-	nItemResist = pQry->GetInt( "m_bItemResist" );					// 속성값	
-	nResistAbilityOption = pQry->GetInt( "m_nResistAbilityOption" );// 속성에 대한 Option값
+	nItemResist = pQry->GetInt( "m_bItemResist" );					// Attribute value	
+	nResistAbilityOption = pQry->GetInt( "m_nResistAbilityOption" );// Option value for the attribute
 	
 	if( 0 == strcmp( pOneItem, "NULL") )
 	{
@@ -1559,12 +1559,12 @@ SERIALNUMBER CDbManager::RemoveItemInventory( PT_ITEM_SPEC pItemProp, CMover* pM
 	SERIALNUMBER iSerialNumber = 0;
 	FLItemElem *pItemElem = pMover->m_Inventory.GetItem( pItemProp, nAbilityOption, nItemResist, nResistAbilityOption );
 	
-	if( pItemElem != NULL ) // 인벤토리에 아이템이 있음을 검사.
+	if( pItemElem != NULL ) // Check that the item is in the inventory.
 	{
 		iSerialNumber = pItemElem->GetSerialNumber();
-		if( pMover->m_Inventory.IsEquip( pItemElem->m_dwObjId ) )	// 장비를 착용하고 있는지 검사
+		if( pMover->m_Inventory.IsEquip( pItemElem->m_dwObjId ) )	// Check whether the equipment is being worn
 		{
-			if( !pMover->m_Inventory.UnEquip( pItemProp->dwParts ) ) // 장비 해제
+			if( !pMover->m_Inventory.UnEquip( pItemProp->dwParts ) ) // Unequip
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "Not UnEquip : %s, %s" ), pMover->m_szName, pItemProp->szName );
 				return (SERIALNUMBER)0;

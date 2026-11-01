@@ -8,7 +8,7 @@
 typedef	struct	tagACCOUNT_INFO
 {
 	DWORD	dwPCBangClass;
-	int		nSiteValue;	//	일본 인증 관련 변수
+	int		nSiteValue;	//	Japan authentication related variables
 
 	char	szAccount[MAX_ACCOUNT];
 	char	szPassword[MAX_ENCRYPT_PWD];

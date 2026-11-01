@@ -41,16 +41,16 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 			{
 				if( pQuery->Fetch() )
 				{
-					nPlayTime = pQuery->GetInt( "PlayTime" ) * SEC( 1 );	// 초단위를 ms단위로 변환
+					nPlayTime = pQuery->GetInt( "PlayTime" ) * SEC( 1 );	// Convert seconds to ms
 					DWORD dwLastPlayDate	= static_cast<DWORD>( pQuery->GetInt( "PlayDate" ) );
 					int nYear = dwLastPlayDate/10000;	dwLastPlayDate%=10000;
 					int nMonth = dwLastPlayDate/100;	dwLastPlayDate%=100;
 					int nDay = dwLastPlayDate;
-					CTime time( nYear, nMonth, nDay+1, 0, 0, 0 );	// 하루를 더한 값이 더 작으면 초기화..
+					CTime time( nYear, nMonth, nDay+1, 0, 0, 0 );	// If the value with one day added is smaller, reset..
 					if( time < CTime::GetCurrentTime() )
 						nPlayTime = 0;
 					
-					if( !prj.m_EventLua.IsTimeLimit() )		// 루아이벤트 스크립트에 베트남 제한 여부 설정
+					if( !prj.m_EventLua.IsTimeLimit() )		// Set the Vietnam restriction flag in the Lua event script
 						nPlayTime = 0;
 				}
 			}
@@ -68,7 +68,7 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 
 			ar.ReadString( szAccount, _countof( szAccount ) );
 			ar >> nPlayTime;
-			nPlayTime /= SEC( 1 );	// ms 단위를 초단위로 변환
+			nPlayTime /= SEC( 1 );	// Convert ms to seconds
 
 			CTime time = CTime::GetCurrentTime();
 			DWORD dwLastDate = (time.GetYear()*10000) + (time.GetMonth()*100) + time.GetDay();

@@ -62,9 +62,9 @@ public:
 	~CFLWndCostume_NPC();
 	enum COSTUME_WND
 	{	
-		COSTUME_BUY,		//재료 구입
-		COSTUME_SELL,		//재료 판매
-		COSTUME_MIX,		//합성 
+		COSTUME_BUY,		//Buy materials
+		COSTUME_SELL,		//Sell materials
+		COSTUME_MIX,		//Synthesis 
 	};
 	virtual void OnRButtonDown  ( UINT nFlags, CPoint point );
 	CWndNeuz* CreateWnd		( COSTUME_WND  eWnd );

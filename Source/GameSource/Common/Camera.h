@@ -15,26 +15,26 @@ class CCamera
 {
 //protected:
 public:
-	D3DXVECTOR3    m_vPos        ; // 카메라가 있는 위치 
-	//D3DXVECTOR3    m_vPos2       ; // 카메라가 있는 위치 2
+	D3DXVECTOR3    m_vPos        ; // Position of the camera
+	//D3DXVECTOR3    m_vPos2       ; // Position 2 of the camera
 
-	D3DXMATRIX     m_matView     ; // View 행렬 저장 
-	D3DXMATRIX     m_matInvView  ; // View 역행렬 저장 
+	D3DXMATRIX     m_matView     ; // Store View matrix
+	D3DXMATRIX     m_matInvView  ; // Store View inverse matrix
 
-	D3DXVECTOR3    m_vLookAt     ; // 카메라가 보는 방향
+	D3DXVECTOR3    m_vLookAt     ; // Direction the camera is looking
 
-	D3DXVECTOR3    m_vPosDest    ; // 카메라 이동 목표
-	D3DXVECTOR3    m_vLookAtDest ; // 카메라 보는 위치 이동 목표 
+	D3DXVECTOR3    m_vPosDest    ; // Camera movement target
+	D3DXVECTOR3    m_vLookAtDest ; // Camera look-at position movement target
 
-	D3DXVECTOR3    m_vOffset     ; // 캐릭터 위치에서 카메라 상대 위치
-	D3DXVECTOR3    m_vOffsetDest ; // 캐릭터 위치에서 카메라 상대 위치 이동 목표
+	D3DXVECTOR3    m_vOffset     ; // Camera position relative to the character position
+	D3DXVECTOR3    m_vOffsetDest ; // Movement target of the camera position relative to the character position
 
 	DWORD          m_dwCamStyle  ;
-	FLOAT m_fRotx,m_fRoty; // 마우스 조작에 의한 x,y축 회전값의 목표점
-	FLOAT m_fCurRotx,m_fCurRoty; // 현재 마우스 조작에 의한 x,y축 회전값. 서서히 목표값에 가까와진다.
+	FLOAT m_fRotx,m_fRoty; // Target point of the x,y axis rotation values from mouse control
+	FLOAT m_fCurRotx,m_fCurRoty; // Current x,y axis rotation values from mouse control. Gradually approaches the target value.
 	
 	int		m_nQuakeSec;
-	float	m_fQuakeSize;		// 진동크기. 진동폭을 넣는다. 1.0f는 1미터폭으로 흔들린다.
+	float	m_fQuakeSize;		// Vibration magnitude. Enter the vibration amplitude. 1.0f shakes with a 1 meter width.
 
 	CCamera();
 
@@ -60,7 +60,7 @@ public:
 	BOOL  m_bStart;
 	FLOAT m_fZoom;
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #define CM_NORMAL	0
 #define CM_MYROOM	1
 
@@ -85,8 +85,8 @@ public:
 class CFlyCamera : public CCamera
 {
 	BOOL m_bLock;
-	FLOAT	m_fAngle;		// 카메라가 보는 좌/우 방향.
-	FLOAT	m_fAngleY;		// 카메라가 보는 위/아래 방향
+	FLOAT	m_fAngle;		// Left/right direction the camera is looking.
+	FLOAT	m_fAngleY;		// Up/down direction the camera is looking
 	
 public:
 	CObj* pObjTarget;

@@ -3,7 +3,7 @@
 
 const int MAX_COOLTIME_TYPE = 17;
 
-// 쿨타임 정보를 관리하는 클래스 
+// Class that manages cooltime info
 class CCooltimeMgr 
 {
 public:
@@ -27,8 +27,8 @@ public:
 	}
 
 protected:
-	DWORD				m_times[MAX_COOLTIME_TYPE];		// 최종 사용가능 시각 	
-	DWORD				m_bases[MAX_COOLTIME_TYPE];		// 이벤트 발생 시각 ( 아이템을 먹은 시각 ) 
+	DWORD				m_times[MAX_COOLTIME_TYPE];		// Final usable time
+	DWORD				m_bases[MAX_COOLTIME_TYPE];		// Event occurrence time ( time the item was picked up )
 };
 
 #endif	__COOLTIMEMGR_H__

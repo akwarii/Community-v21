@@ -8,7 +8,7 @@
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
-//sun: 11, 일대일 길드 대전
+//sun: 11, 1:1 guild combat
 
 #ifdef __WORLDSERVER
 	#include "worldmng.h"
@@ -22,7 +22,7 @@
 //// CGuildCombat1To1 ////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 #ifdef __WORLDSERVER
-// 1:1길드대전장 생성시 각 대전장별 저장할 정보
+// Info to store per arena when creating 1:1 guild combat arenas
 CGuildCombat1to1::CGuildCombat1to1( std::vector<CGuildCombat1to1Mng::__GC1TO1TENDER>& vecTenderGuild, int nStageId )
 {
 	ClearTime();
@@ -38,7 +38,7 @@ CGuildCombat1to1::CGuildCombat1to1( std::vector<CGuildCombat1to1Mng::__GC1TO1TEN
 		{
 			m_nIndex[nIndex] = i;
 			m_vecTenderGuild.at( i ).nPosition = nIndex;
-			m_vecTenderGuild.at( i ).nNowPlayerLife = g_GuildCombat1to1Mng.m_nPlayerLife;	// 생명수 초기화
+			m_vecTenderGuild.at( i ).nNowPlayerLife = g_GuildCombat1to1Mng.m_nPlayerLife;	// Reset life count
 			nIndex = 1;
 			if( (int)( m_vecTenderGuild.at( i ).vecMemberId.size() ) > m_nTotalWarCount )
 				m_nTotalWarCount = m_vecTenderGuild.at( i ).vecMemberId.size();		
@@ -71,7 +71,7 @@ void	CGuildCombat1to1::Process()
 		case GC1TO1WAR_CLOSE :	// 
 			break;
 		
-		case GC1TO1WAR_WAIT :	// 현재 순번의 선수 대전 대기중...
+		case GC1TO1WAR_WAIT :	// Current-order player waiting for combat...
 		{
 			if( m_nWaitTime <=0 )
 			{
@@ -81,7 +81,7 @@ void	CGuildCombat1to1::Process()
 			break;
 		}
 
-		case GC1TO1WAR_WAR :	// 현재 순선의 선수 대전 중...
+		case GC1TO1WAR_WAR :	// Current-order player in combat...
 		{
 			if( m_nWaitTime <= 0 )
 			{
@@ -91,7 +91,7 @@ void	CGuildCombat1to1::Process()
 			break;
 		}
 		
-		case GC1TO1WAR_FINISH :		// 현재 순번의 선수 대전 종료(결과 처리)
+		case GC1TO1WAR_FINISH :		// Current-order player combat ended (result processing)
 		{
 			ClearTime();
 			SendNowStateAllPlayer();
@@ -102,7 +102,7 @@ void	CGuildCombat1to1::Process()
 			break;
 		}
 
-		case GC1TO1WAR_CLOSEWAIT:	// 현재 대전장의 대전이 모두 종료되고 마을로 텔로포트 하기전 대기 시간..
+		case GC1TO1WAR_CLOSEWAIT:	// Wait time after all combat in the current arena ends, before teleporting to town..
 		{
 			if( m_nWaitTime <= 0 )
 				GuildCombat1to1Close();
@@ -111,7 +111,7 @@ void	CGuildCombat1to1::Process()
 	}
 }
 
-// 현재 대전장에 존재하는 모든 유저에게 상태 전달
+// Send state to all users in the current arena
 void	CGuildCombat1to1::SendNowStateAllPlayer()
 {
 	FLWSUser* pUser = NULL;
@@ -126,7 +126,7 @@ void	CGuildCombat1to1::SendNowStateAllPlayer()
 	}
 }
 
-// 현재 상태 전달
+// Send current state
 void	CGuildCombat1to1::SendNowState( FLWSUser* pUser )
 {
 	switch( m_nState )
@@ -156,7 +156,7 @@ void	CGuildCombat1to1::SendNowState( FLWSUser* pUser )
 	}
 }
 
-// 현재 대전의 경기 시작과 결과를 대전장의 모든 유저에게 전달
+// Send the start and result of the current match to all users in the arena
 void	CGuildCombat1to1::SendWarResultAllPlayer()
 {
 	FLWSUser* pUser = NULL;
@@ -175,28 +175,28 @@ void	CGuildCombat1to1::SendWarResultAllPlayer()
 
 				switch( m_nState )
 				{
-					case GC1TO1WAR_WAR :	// 경기 시작시
+					case GC1TO1WAR_WAR :	// At match start
 					{
 						pUser->AddGC1to1WarResult( g_GuildCombat1to1Mng.GC1TO1_PLAYER_WAR, uIdPlayer, 0, 0 );
 						break;
 					}
 
-					case GC1TO1WAR_FINISH :		// 경기 종료시
+					case GC1TO1WAR_FINISH :		// At match end
 					{
 						int nOurWinCount = m_vecTenderGuild.at( m_nIndex[i] ).nWinCount;
 						int nOtherWinCount = m_vecTenderGuild.at( m_nIndex[(i+1)%2] ).nWinCount;
 						
 						pUser->AddGC1to1WarResult( m_vecTenderGuild.at( m_nIndex[i] ).nLastWinState, uIdPlayer, nOurWinCount, nOtherWinCount );
 						
-						// 전체 메세지 출력
-						int nIndex = 2;	// 비겼을 때 
+						// Output global message
+						int nIndex = 2;	// When drawn
 						if( m_vecTenderGuild.at( m_nIndex[0] ).nLastWinState == g_GuildCombat1to1Mng.GC1TO1_PLAYER_WIN )
-							nIndex = 0; // 0길드가 승리했을 때
+							nIndex = 0; // When guild 0 wins
 						else if( m_vecTenderGuild.at( m_nIndex[1] ).nLastWinState == g_GuildCombat1to1Mng.GC1TO1_PLAYER_WIN )
-							nIndex = 1;	// 1길드가 승리했을 때
+							nIndex = 1;	// When guild 1 wins
 						
-						// 대전장의 모든 선수에게 메세지 출력	
-						if( nIndex == 2 ) // 비겼을 때
+						// Output message to all players in the arena
+						if( nIndex == 2 ) // When drawn
 							pUser->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT1TO1_DRAWMSG, "%d", m_nProgWarCount+1 );
 						else
 						{
@@ -218,7 +218,7 @@ void	CGuildCombat1to1::SendWarResultAllPlayer()
 	} // for i
 }
 
-// 대전 가능한 대상인가?
+// Is this a valid combat target?
 BOOL	CGuildCombat1to1::IsPossibleUser( FLWSUser* pUser )
 {
 	if( !pUser )
@@ -235,18 +235,18 @@ BOOL	CGuildCombat1to1::IsPossibleUser( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 승리시 보상받는 칩갯수(루아 스크립트로)
+// Number of chips rewarded on victory (via Lua script)
 int		CGuildCombat1to1::GetChipNum()
 {
 	return (int)g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WinChipNum" );
 }
 
-// 승자에게 칩지급하고 메세지 출력(패자는 메세지만 출력)
+// Give chips to the winner and output message (loser only gets the message)
 void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL bDraw, BOOL bDiag )
 {
-	if( bDraw )	// 비겼을 때(칩 지급 안하고 메세지만 출력)
+	if( bDraw )	// When drawn (no chips given, message only)
 	{
-		if( bDiag )	// 개인 승패만 메세지 박스 출력
+		if( bDiag )	// Show message box for individual win/loss only
 		{
 			if( IsPossibleUser( pUserWin ) )
 				pUserWin->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT_1TO1_WARDRAW ) );
@@ -295,7 +295,7 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 			if( !bDiag )
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_G_CHIP" );
 		}
-		else	// 지급 실패시(인벤토리가 꽉찼거나 등의 이유로...) 메일로 지급
+		else	// If payout fails (inventory full, etc.), pay by mail
 		{
 			g_dpDBClient.SendQueryPostMail( pUserWin->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, (char*)GETTEXT( TID_GAME_GUILDCOMBAT1TO1_WINCHIPPOST ) );
 			//pUserWin->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST );
@@ -307,7 +307,7 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CHIP_G_POST" );
 		}
 		
-		if( bDiag ) // 개인 승패만 메세지 박스 출력
+		if( bDiag ) // Show message box for individual win/loss only
 		{
 			CString strTemp;
 			strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT_1TO1_WARWIN ), GetChipNum() );
@@ -321,7 +321,7 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 		pUserLost->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT_1TO1_WARLOST ) );
 }
 
-// 현재 대전장의 대전이 모두 끝나고 텔레포트전 대기 시간...
+// Wait time after all combat in the current arena ends, before teleport...
 void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 {
 	ClearTime();
@@ -330,14 +330,14 @@ void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 	m_dwTime = GetTickCount();
 	SendNowStateAllPlayer();
 
-	// 승리 길드 판별
+	// Determine winning guild
 	int nWinIndex = NULL_ID;
 	if( m_vecTenderGuild.at( m_nIndex[0] ).nWinCount > m_vecTenderGuild.at( m_nIndex[1] ).nWinCount )
 		nWinIndex = m_nIndex[0];
 	else if( m_vecTenderGuild.at( m_nIndex[0] ).nWinCount < m_vecTenderGuild.at( m_nIndex[1] ).nWinCount )
 		nWinIndex = m_nIndex[1];
 	
-	// 길드 승패 메세지 출력(승리 길드는 칩 추가 지급)
+	// Output guild win/loss message (winning guild gets extra chips)
 	FLWSUser* pUser = NULL;
 	for( int i=0; i<2; i++ )
 	{
@@ -346,18 +346,18 @@ void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 			pUser = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[i] ).vecMemberId.at( j ) );
 			if( IsPossibleUser( pUser ) )
 			{
-				if( m_nIndex[i] == nWinIndex )	// 승리 길드
+				if( m_nIndex[i] == nWinIndex )	// Winning guild
 				{
 					SetWinChip( pUser, NULL, FALSE, FALSE );
 					pUser->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT1TO1_WARGUILDWIN, "" );
 					pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_WARGUILDWINCHIP, "%d", GetChipNum() );
 				}
-				else if( nWinIndex == NULL_ID ) // 비김
+				else if( nWinIndex == NULL_ID ) // Draw
 				{
 					SetWinChip( pUser, NULL, TRUE, FALSE );
 					pUser->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT1TO1_WARGUILDDRAW, "" );
 				}
-				else							// 패배 길드
+				else							// Losing guild
 				{
 					SetWinChip( NULL, pUser, FALSE, FALSE );
 					pUser->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT1TO1_WARGUILDLOST, "" );
@@ -373,7 +373,7 @@ void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 	g_dpDBClient.SendGC1to1WarGuild( m_vecTenderGuild.at( m_nIndex[0] ).dwWorldId, 0, 0, 'E' );
 }
 
-// 현재 대전장 종료하고 마을로 텔레포트
+// End the current arena and teleport to town
 void	CGuildCombat1to1::GuildCombat1to1Close()
 {
 	ClearTime();
@@ -394,10 +394,10 @@ void	CGuildCombat1to1::GuildCombat1to1Close()
 	}
 }
 
-// 대전하기전 대기시간.. 대전자가 없을 때의 승패처리도 같이 한다.
+// Wait time before combat.. also handles win/loss when there are no combatants.
 void	CGuildCombat1to1::GuildCombat1to1WarWait()
 {
-	// 모든 대전이 끝났을 때
+	// When all combat has ended
 	if( (m_nProgWarCount >= m_nTotalWarCount) || (m_nProgWarCount >= g_GuildCombat1to1Mng.m_nMaxJoinPlayer) )
 	{
 		GuildCombat1to1CloseWait();
@@ -407,7 +407,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 	FLWSUser* pUser0 = NULL;
 	FLWSUser* pUser1 = NULL;
 	
-	// 한쪽 인원수가 많은 경우
+	// When one side has more members
 
 	if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount )
 	{
@@ -419,7 +419,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 		pUser1 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ) );
 	}
 		
-	// 양쪽 대전자가 모두 존재할 경우 전투대기
+	// If both combatants exist, wait for battle
 	if( IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
 	{
 		m_nState = GC1TO1WAR_WAIT;
@@ -427,11 +427,11 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 		m_dwTime	= GetTickCount();
 		SendNowStateAllPlayer();
 	}
-	else	// 한쪽 대전자가 없을 경우 승패처리
+	else	// If one side has no combatant, process win/loss
 		GuildCombat1to1WarResultCheck();
 }
 
-// 현재 대전자가 모두 존재하면 대전 시작
+// Start combat if all current combatants exist
 void	CGuildCombat1to1::GuildCombat1to1War()
 {
 	FLWSUser* pUser0 = NULL;
@@ -442,26 +442,26 @@ void	CGuildCombat1to1::GuildCombat1to1War()
 	if( (int)( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.size() ) > m_nProgWarCount	)
 		pUser1 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ) );
 
-	// 양쪽 대전자가 모두 존재하면 대전 시작
+	// Start combat if both combatants exist
 	if( IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
 	{
 		g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[0] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ), 'N' );
 		g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[1] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ), 'N' );
-		SetTeleportToWarStage( pUser0 );	// 대전장으로 텔레포트
-		SetTeleportToWarStage( pUser1 );	// 대전장으로 텔레포트 
+		SetTeleportToWarStage( pUser0 );	// Teleport to the arena
+		SetTeleportToWarStage( pUser1 );	// Teleport to the arena
 
 		m_nState = GC1TO1WAR_WAR;
 		m_nWaitTime = (int)g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WarTime" );
 		m_dwTime = GetTickCount();
 		SendNowStateAllPlayer();
-		SendWarResultAllPlayer();	// 대전 시작 알림
+		SendWarResultAllPlayer();	// Notify combat start
 	}
 	else
 		GuildCombat1to1WarWait();
 
 }
 
-// 대전 결과 처리 및 대전중 로그 아웃시 처리
+// Process combat result and handle logout during combat
 void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pUserLogOut )
 {
 	FLWSUser* pUser0 = NULL;
@@ -471,7 +471,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 	if( (int)( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.size() ) > m_nProgWarCount	)
 		pUser1 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ) );
 
-	// 로그 아웃 상황일 때
+	// When a logout situation occurs
 	if( bLogOut )
 	{
 		if( pUser0 == pUserLogOut )
@@ -480,7 +480,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 			pUser1 = NULL;
 	}
 
-	// 양쪽 선수가 모두 존재할 때
+	// When both players exist
 	if( IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
 	{
 		for( int i=0; i<2; i++ )
@@ -490,7 +490,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 				m_vecTenderGuild.at( m_nIndex[(i+1)%2] ).nWinCount++;
 				SetLastWinState( (i+1)%2 );
 				m_nState = GC1TO1WAR_FINISH;
-				// 승리( 칩 지급 )
+				// Victory (give chips)
 				if( (i+1)%2 == 0 )
 					SetWinChip( pUser0, pUser1 );
 				else
@@ -499,25 +499,25 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 			}
 		}
 		
-		// 전쟁 시간이 종료되었을 때
+		// When the war time has ended
 		if( m_nWaitTime <= 0 )
 		{
 			if( m_vecTenderGuild.at( m_nIndex[0] ).nNowPlayerLife > m_vecTenderGuild.at( m_nIndex[1] ).nNowPlayerLife )
 			{
 				m_vecTenderGuild.at( m_nIndex[0] ).nWinCount++;
 				SetLastWinState( 0 );
-				SetWinChip( pUser0, pUser1 );	// 칩 지급
+				SetWinChip( pUser0, pUser1 );	// Give chips
 			}
 			else if( m_vecTenderGuild.at( m_nIndex[0] ).nNowPlayerLife < m_vecTenderGuild.at( m_nIndex[1] ).nNowPlayerLife )
 			{
 				m_vecTenderGuild.at( m_nIndex[1] ).nWinCount++;
 				SetLastWinState( 1 );
-				SetWinChip( pUser1, pUser0 );	// 칩 지급
+				SetWinChip( pUser1, pUser0 );	// Give chips
 			}
 			else
 			{
-				SetLastWinState( 2 );	// 2는 비겼을 때
-				SetWinChip( pUser0, pUser1, TRUE );	// 칩 지급하지 않고 비김 메세지 출력
+				SetLastWinState( 2 );	// 2 means a draw
+				SetWinChip( pUser0, pUser1, TRUE );	// Output draw message without giving chips
 			}
 				
 			m_nState = GC1TO1WAR_FINISH;
@@ -528,7 +528,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 		m_vecTenderGuild.at( m_nIndex[0] ).nWinCount++;
 		SetLastWinState( 0 );
 		m_nState = GC1TO1WAR_FINISH;
-		SetWinChip( pUser0, pUser1 );	// 승리( 칩 지급 )
+		SetWinChip( pUser0, pUser1 );	// Victory (give chips)
 		pUser0->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_WARNOOTHER );
 	}
 	else if( !IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
@@ -536,27 +536,27 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 		m_vecTenderGuild.at( m_nIndex[1] ).nWinCount++;
 		SetLastWinState( 1 );
 		m_nState = GC1TO1WAR_FINISH;
-		SetWinChip( pUser1, pUser0 );	// 승리( 칩 지급 )
+		SetWinChip( pUser1, pUser0 );	// Victory (give chips)
 		pUser1->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_WARNOOTHER );
 	}
 	else
 	{
-		SetLastWinState( 2 );	// 2는 비겼을 때
+		SetLastWinState( 2 );	// 2 means a draw
 		m_nState = GC1TO1WAR_FINISH;
-		SetWinChip( pUser0, pUser1, TRUE );	// 비김
+		SetWinChip( pUser0, pUser1, TRUE );	// Draw
 	}
 }
 
-// 최근 경기 결과를 저장한다.
+// Save the latest match result.
 void	CGuildCombat1to1::SetLastWinState( int nIndex )
 {
-	// 생명수 초기화
+	// Reset life count
 	for( int i=0; i<2; i++ )
 		m_vecTenderGuild.at( m_nIndex[i] ).nNowPlayerLife = g_GuildCombat1to1Mng.m_nPlayerLife;
 
 	switch( nIndex )
 	{
-		case 0 :	// 0이 이겼을 때
+		case 0 :	// When 0 won
 			m_vecTenderGuild.at( m_nIndex[0] ).nLastWinState = g_GuildCombat1to1Mng.GC1TO1_PLAYER_WIN;
 			if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount	)
 				g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[0] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ), 'W' );
@@ -565,7 +565,7 @@ void	CGuildCombat1to1::SetLastWinState( int nIndex )
 				g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[1] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ), 'L' );
 			break;
 
-		case 1 :	// 1이 이겼을 때
+		case 1 :	// When 1 won
 			m_vecTenderGuild.at( m_nIndex[0] ).nLastWinState = g_GuildCombat1to1Mng.GC1TO1_PLAYER_LOSE;
 			if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount	)
 				g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[0] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ), 'L' );
@@ -574,7 +574,7 @@ void	CGuildCombat1to1::SetLastWinState( int nIndex )
 				g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[1] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ), 'W' );
 			break;
 
-		case 2 :	// 비겼을 때
+		case 2 :	// When drawn
 			m_vecTenderGuild.at( m_nIndex[0] ).nLastWinState = g_GuildCombat1to1Mng.GC1TO1_PLAYER_DRAW;
 			if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount	)
 				g_dpDBClient.SendGC1to1WarPerson( m_vecTenderGuild.at( m_nIndex[0] ).ulGuildId, m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ), 'D' );
@@ -585,7 +585,7 @@ void	CGuildCombat1to1::SetLastWinState( int nIndex )
 	}
 }
 
-// 졌을 때 생명감소 처리
+// Handle life reduction on loss
 void	CGuildCombat1to1::SetLost( FLWSUser* pUserDef )
 {
 	FLWSUser* pUser0 = NULL;
@@ -607,7 +607,7 @@ void	CGuildCombat1to1::SetLost( FLWSUser* pUserDef )
 	GuildCombat1to1WarResultCheck();
 }
 
-// 최근 대전자를 대전장에서 대기실로 텔레포트 한다.
+// Teleport the latest combatants from the arena to the waiting room.
 void	CGuildCombat1to1::SetTeleportToWaitStageNowPlayers()
 {
 	FLWSUser* pUser0 = NULL;
@@ -624,7 +624,7 @@ void	CGuildCombat1to1::SetTeleportToWaitStageNowPlayers()
 		SetTeleportToWaitStage( pUser1 );
 }
 
-// 대기실로 텔레포트(입장시, 대전종료시)
+// Teleport to waiting room (on entry, on combat end)
 void	CGuildCombat1to1::SetTeleportToWaitStage( FLWSUser* pUser )
 {
 	int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( pUser );
@@ -633,7 +633,7 @@ void	CGuildCombat1to1::SetTeleportToWaitStage( FLWSUser* pUser )
 		pUser->AddText( "Not Exist World" );
 		return;
 	}
-	pUser->m_nGuildCombatState = 2; // 관전자 모드
+	pUser->m_nGuildCombatState = 2; // Spectator mode
 	g_xWSUserManager->AddGuildCombatUserState( pUser );
 	
 	int nRandx = xRandom(4) - 2;
@@ -650,12 +650,12 @@ void	CGuildCombat1to1::SetTeleportToWaitStage( FLWSUser* pUser )
 	}
 }
 
-// 대전장으로 텔레포트
+// Teleport to the arena
 void	CGuildCombat1to1::SetTeleportToWarStage( FLWSUser* pUser )
 {
 	int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( pUser );
 
-	pUser->m_nGuildCombatState = 1; // 길드대전 모드
+	pUser->m_nGuildCombatState = 1; // Guild combat mode
 	g_xWSUserManager->AddGuildCombatUserState( pUser );
 	if( m_vecTenderGuild.at( nIndex ).nPosition == 0 )
 	{
@@ -741,7 +741,7 @@ void CGuildCombat1to1Mng::SetGuildCombat1to1State(int nState, u_long nPlayer, in
 	}
 }
 
-// 클라용 대전 가능한 유저인가?
+// Is this a user who can fight (for client)?
 BOOL	CGuildCombat1to1Mng::IsPossibleMover( CMover* pMover )
 {
 	if( !pMover )
@@ -770,7 +770,7 @@ void	CGuildCombat1to1Mng::ClearTime()
 }
 
 #ifdef __DBSERVER
-// 길드대전 오픈 시간 체크
+// Check guild combat open time
 int		CGuildCombat1to1Mng::CheckOpenTIme()
 {
 	int nReturnValue = 0;
@@ -788,7 +788,7 @@ int		CGuildCombat1to1Mng::CheckOpenTIme()
 
 #include "defineitem.h"
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
-// 스크립트 로딩 (월드, 데이터베이스)
+// Script loading (world, database)
 BOOL CGuildCombat1to1Mng::LoadScript()
 {
 	const TCHAR szFileName[]	= _T( "GuildCombat1TO1.lua" );
@@ -845,7 +845,7 @@ BOOL CGuildCombat1to1Mng::LoadScript()
 #endif // __WORLDSERVER || __DBSERVER
 
 #ifdef __WORLDSERVER
-// 1:1길드대전 오픈시 각 대전장 생성
+// Create each arena when 1:1 guild combat opens
 void	CGuildCombat1to1Mng::CreateGuildCombat1to1()
 {
 	multimap<int, int> mapRandom;
@@ -860,7 +860,7 @@ void	CGuildCombat1to1Mng::CreateGuildCombat1to1()
 	for( multimap<int, int>::iterator it=mapRandom.begin(); it!=mapRandom.end(); it++ )
 	{
 		m_vecTenderGuild.at( i ).nStageId = it->second;
-		// 각 대전장의 WorldID를 저장
+		// Save the WorldID of each arena
 		m_vecTenderGuild.at( i ).dwWorldId = WI_WORLD_GUILDWAR1TO1_0 + it->second;
 		i++;
 	}
@@ -873,7 +873,7 @@ void	CGuildCombat1to1Mng::CreateGuildCombat1to1()
 	}
 }
 
-// 입찰 길드(m_vecTenderGuild)의 인덱스 값
+// Index value in the bidding guilds (m_vecTenderGuild)
 int		CGuildCombat1to1Mng::GetTenderGuildIndexByUser( FLWSUser* pUser )
 {
 	CGuild* pGuild = pUser->GetGuild();
@@ -889,7 +889,7 @@ int		CGuildCombat1to1Mng::GetTenderGuildIndexByUser( FLWSUser* pUser )
 	return NULL_ID;
 }
 
-// 상대 길드의 index 값
+// Index value of the opposing guild
 int		CGuildCombat1to1Mng::GetTargetTenderGuildIndexByUser( FLWSUser* pUser )
 {
 	int nIndex = GetTenderGuildIndexByUser( pUser );
@@ -902,7 +902,7 @@ int		CGuildCombat1to1Mng::GetTargetTenderGuildIndexByUser( FLWSUser* pUser )
 	return NULL_ID;
 }
 
-// 참가자 구성에 포함된 유저인가?
+// Is this a user included in the participant list?
 BOOL	CGuildCombat1to1Mng::IsLineUpMember( FLWSUser* pUser )
 {
 	int nIndex = GetTenderGuildIndexByUser( pUser );
@@ -918,7 +918,7 @@ BOOL	CGuildCombat1to1Mng::IsLineUpMember( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 길드마스터 인가?
+// Is this the guild master?
 BOOL	CGuildCombat1to1Mng::IsGuildMaster( FLWSUser* pUser )
 {
 	CGuild* pGuild = pUser->GetGuild();
@@ -928,7 +928,7 @@ BOOL	CGuildCombat1to1Mng::IsGuildMaster( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 이미 길드대전에 신청한 길드인가?
+// Is this a guild that has already applied for guild combat?
 BOOL	CGuildCombat1to1Mng::IsGCTenderGuild( FLWSUser* pUser )
 {
 	if( g_GuildCombatMng.FindGuildCombatMember( pUser->m_idGuild ) &&
@@ -938,7 +938,7 @@ BOOL	CGuildCombat1to1Mng::IsGCTenderGuild( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 현재 대전장의 대전 가능한 유저인가?
+// Is this a user who can fight in the current arena?
 BOOL	CGuildCombat1to1Mng::IsPossibleUser( FLWSUser* pUser )
 {
 	if( !pUser )
@@ -968,10 +968,10 @@ void	CGuildCombat1to1Mng::Process()
 	
 	switch( m_nState )
 	{
-		case GC1TO1_CLOSE :	// 모든 대전장의 대전이 종료되었거나 오픈되지 않은 상태
+		case GC1TO1_CLOSE :	// State where all arenas' combat has ended or has not been opened
 			break;
 		
-		case GC1TO1_OPEN : // 1:1 길드대전 오픈된 상태...(참가자 구성시간)
+		case GC1TO1_OPEN : // 1:1 guild combat is open... (participant composition time)
 		{
 			if( m_nWaitTime <= 0 )
 			{
@@ -982,7 +982,7 @@ void	CGuildCombat1to1Mng::Process()
 			break;
 		}
 
-		case GC1TO1_ENTRANCE :	// 입장 대기 시간
+		case GC1TO1_ENTRANCE :	// Entry wait time
 		{
 			if( m_nWaitTime <=0 )
 			{
@@ -992,17 +992,17 @@ void	CGuildCombat1to1Mng::Process()
 			break;
 		}
 
-		case GC1TO1_WAR :	// 모든 대전장 오픈 및 대전 중
+		case GC1TO1_WAR :	// All arenas open and in combat
 		{
 			int nCloseCount=0;
 			for( int i=0; i<(int)( m_vecGuilCombat1to1.size() ); i++ )
 			{
-				m_vecGuilCombat1to1.at( i ).Process();	// 각 대전장별 process
+				m_vecGuilCombat1to1.at( i ).Process();	// Process for each arena
 				if( m_vecGuilCombat1to1.at( i ).IsClosed() )
 					nCloseCount++;
 			}
 
-			if( nCloseCount >= (int)( m_vecGuilCombat1to1.size() ) )	// 모든 대전장의 대전이 종료되었을 때 처리
+			if( nCloseCount >= (int)( m_vecGuilCombat1to1.size() ) )	// Handling when all arenas' combat has ended
 			{
 				ClearTime();
 				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_ALLCLOSE ) );
@@ -1013,7 +1013,7 @@ void	CGuildCombat1to1Mng::Process()
 	}
 }
 
-// 현재 State를 Client에 전송한다.(접속시, state 변경시)
+// Send the current State to the Client. (on connect, on state change)
 void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
@@ -1057,7 +1057,7 @@ void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 	}
 }
 
-// 1대1 길드대전 오픈
+// Open 1:1 guild combat
 void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
@@ -1068,16 +1068,16 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 	{
 		for( it=m_vecTenderFailGuild.begin(); it!=m_vecTenderFailGuild.end(); it++ )
 		{
-			// 이전 1:1길드대전에 입찰 실패 길드가 신청금을 수령하지 않았을 경우
+			// If a guild that failed the previous 1:1 guild combat bid did not collect its application fee
 			g_dpDBClient.SendGC1to1Tender( 'U', (*it).ulGuildId, (*it).nPenya, 'N' );
 		}
 		m_vecTenderFailGuild.clear();
 	}
 	
-	// 신청한  길드수가 최소 참여 길드수보다 적을 때
+	// When the number of applied guilds is less than the minimum number of participating guilds
 	if( (int)( m_vecTenderGuild.size() ) < m_nMinJoinGuild )
 	{
-		// 1대1 길드대전 취소 및 연장 처리
+		// Handle cancellation and extension of 1:1 guild combat
 		CString strTemp;
 		strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOGAME ), m_nMinJoinGuild );
 		g_DPCoreClient.SendCaption( strTemp );	
@@ -1086,23 +1086,23 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 		return;
 	}
 	
-	// 1:1길드대전 오픈 메세지..
+	// 1:1 guild combat open message..
 	g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_OPEN ) );
 	g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_LINEUP ) );
 	
-	// 참가자 구성 시간 설정
+	// Set participant composition time
 	m_nState = GC1TO1_OPEN;
 	m_nWaitTime = (int)m_Lua.GetGlobalNumber( "MemberLineUpTime" );
 	m_dwTime = GetTickCount();	
 
-	// 입찰 순위에 들지 못한 길드 제거
+	// Remove guilds that did not make the bid ranking
 	int nCount = 0;
 	for( it=m_vecTenderGuild.begin(); it!=m_vecTenderGuild.end(); )
 	{
 		nCount++;
 		if( nCount <= m_nMaxJoinGuild )
 			it++;
-		else // 입찰 순위에서 밀려난 경우
+		else // When pushed out of the bid ranking
 		{
 			CGuild* pGuild = g_GuildMng.GetGuild( (*it).ulGuildId );
 			if( pGuild )
@@ -1118,10 +1118,10 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 		}
 	}		
 
-	// 입찰 순위에는 들어갔지만 상대 길드가 없는 경우(홀수)
+	// Made the bid ranking but has no opposing guild (odd count)
 	if( m_vecTenderGuild.size() % 2 != 0 )
 	{
-		it = m_vecTenderGuild.end(); it--;	// 마지막 순위		// 노트 :  rbegin()을 사용하시오.
+		it = m_vecTenderGuild.end(); it--;	// Last rank  // Note: use rbegin().
 		CGuild* pGuild = g_GuildMng.GetGuild( (*it).ulGuildId );
 		if( pGuild )
 		{
@@ -1135,7 +1135,7 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 		m_vecTenderGuild.erase( it );
 	}
 
-	// 출전 가능한 길드의 모든 길드원에게 OPEN STATE 알림(길드 마스터는 참가자 구성 시간 출력)
+	// Notify OPEN STATE to all members of eligible guilds (guild master gets the participant composition time)
 	for( it=m_vecTenderGuild.begin(); it!=m_vecTenderGuild.end(); it++ )
 	{
 		CGuild* pGuild = g_GuildMng.GetGuild( (*it).ulGuildId );
@@ -1150,10 +1150,10 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 		}
 	}
 
-	g_dpDBClient.SendGC1to1StateToDBSrvr();	// 1:1길드대전이 오픈되었다고 DBServer에 알림
+	g_dpDBClient.SendGC1to1StateToDBSrvr();	// Notify DBServer that 1:1 guild combat has opened
 }
 
-// 각 대전장의 1:1길드대전 시작
+// Start 1:1 guild combat in each arena
 void	CGuildCombat1to1Mng::GuildCombat1to1War()
 {
 	ClearTime();
@@ -1179,7 +1179,7 @@ void	CGuildCombat1to1Mng::GuildCombat1to1War()
 	}
 }
 
-// 모든 대전장의 길드대전이 끝났다.
+// Guild combat in all arenas has ended.
 void	CGuildCombat1to1Mng::GuildCombat1to1AllClose()
 {
 	ClearTime();
@@ -1203,33 +1203,33 @@ void	CGuildCombat1to1Mng::GuildCombat1to1AllClose()
 	g_dpDBClient.SendGC1to1StateToDBSrvr();
 }
 
-// 입찰 신청 윈도우를 오픈할때 
+// When opening the bid application window
 void	CGuildCombat1to1Mng::SendTenderGuildOpenWnd( FLWSUser* pUser )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 		return;
 	
-	if( m_nState != GC1TO1_CLOSE )	// 입찰할 수 없다.
+	if( m_nState != GC1TO1_CLOSE )	// Cannot bid.
 	{
 		pUser->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOTENDER ) );
 		return;
 	}
 	
-	// 길드마스터만 입찰 가능
+	// Only the guild master can bid
 	if( !IsGuildMaster( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOTMASTER );
 		return;
 	}
 
-	// 길드대전에 입찰한 길드는 입찰할 수 없다.
+	// A guild that already bid in guild combat cannot bid.
 	if( IsGCTenderGuild( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_ISGCTENDER );
 		return;
 	}
 
-	// 참가할 수 있는 최소 길드레벨 검사...
+	// Check the minimum guild level to participate...
 	if( pUser->GetGuild()->m_nLevel < m_nGuildLevel )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LOWGUILDLEVEL, "%d", m_nGuildLevel );
@@ -1243,7 +1243,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildOpenWnd( FLWSUser* pUser )
 		pUser->AddGC1to1TenderOpenWnd( 0 );
 }
 
-// 입찰 현황 보기
+// View bid status
 void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
@@ -1258,7 +1258,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 	int nTenderPenya = 0;
 	int nTenderRanking = 0;
 
-	// 입찰된 길드의 길드원이면..
+	// If a member of a bidding guild..
 	int nIndex = GetTenderGuildIndexByUser( pUser );
 	if( nIndex != NULL_ID )
 	{
@@ -1267,7 +1267,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 	}
 		
 	time_t t = 0;
-	if( m_Lua.GetLuaFunction( "GetRemainNextTime" ) )	// 오픈까지 남은 시간 얻어옴(루아)
+	if( m_Lua.GetLuaFunction( "GetRemainNextTime" ) )	// Get the time remaining until open (Lua)
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
 		t = (time_t)( m_Lua.ToNumber( -1 ) );
@@ -1277,7 +1277,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 	pUser->AddGC1to1TenderGuildView( nTenderPenya, nTenderRanking, t, m_vecTenderGuild );
 }
 
-// 입찰 및 입찰금 순서로 정렬
+// Sort by bid and bid amount
 void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
@@ -1289,35 +1289,35 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 		return;
 	}
 	
-	// 길드대전에 입찰한 길드는 입찰할 수 없다.
+	// A guild that already bid in guild combat cannot bid.
 	if( IsGCTenderGuild( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_ISGCTENDER );
 		return;
 	}
 	
-	// 길드마스터만 입찰 가능
+	// Only the guild master can bid
 	if( !IsGuildMaster( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOTMASTER );
 		return;
 	}
 
-	// 참가할 수 있는 최소 길드레벨 검사...
+	// Check the minimum guild level to participate...
 	if( pUser->GetGuild()->m_nLevel < m_nGuildLevel )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LOWGUILDLEVEL, "%d", m_nGuildLevel );
 		return;
 	}
 	
-	// 최소 입찰 페냐 보다 많아야 한다.
+	// Must be more than the minimum bid Penya.
 	if( nPenya < m_nJoinPenya )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LIMIT_MIN );
 		return;
 	}
 
-	// 로그 남길 준비(아이템로그)
+	// Prepare to write log (item log)
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "9";
 	//aLogItem.SendName = pUser->GetName();
@@ -1330,13 +1330,13 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	
 	int nIndex = GetTenderGuildIndexByUser( pUser );
-	if( nIndex != NULL_ID ) // 이미 입찰한 길드는 더많은 금액으로 입찰해야 한다.
+	if( nIndex != NULL_ID ) // A guild that already bid must bid a larger amount.
 	{
 		if( m_vecTenderGuild.at( nIndex ).nPenya < nPenya )
 		{
 			if( (__int64)( nPenya ) > (__int64)( pUser->GetGold() + m_vecTenderGuild.at( nIndex ).nPenya ) )
 			{
-				pUser->AddDefinedText( TID_GAME_LACKMONEY );	// 페냐가 부족하다.
+				pUser->AddDefinedText( TID_GAME_LACKMONEY );	// Not enough Penya.
 				return;
 			}
 
@@ -1345,22 +1345,22 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 			strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_MORETENDER ), nPenya - m_vecTenderGuild.at( nIndex ).nPenya, nPenya );
 			pUser->AddDiagText( strTemp );
 			m_vecTenderGuild.at( nIndex ).nPenya = nPenya;
-			// 로그 남김
+			// Write log
 			aLogItem.Gold = pUser->GetGold() + (nPenya - m_vecTenderGuild.at( nIndex ).nPenya) ;
 			aLogItem.Gold2 = pUser->GetGold();
 			aLogItem.Gold_1 = m_vecTenderGuild.at( nIndex ).nPenya - nPenya;
 			g_DPSrvr.OnLogItem( aLogItem );
 			g_dpDBClient.SendGC1to1Tender( 'U', pUser->m_idGuild, nPenya, 'T' );
 		}
-		else // 기존보다 더 많은 페냐 입찰 요구
+		else // Requires a bid of more Penya than before
 		{
 			pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST );
 			return;
 		}
 	}
-	else	// 처음 입찰하는 길드이면..
+	else	// If this is the guild's first bid..
 	{
-//		if( nPenya > pUser->GetGold() )	// 페냐 부족
+//		if( nPenya > pUser->GetGold() )	// Not enough Penya
 		if( pUser->CheckUserGold( nPenya, false ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -1375,7 +1375,7 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 		CString strTemp;
 		strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_TENDERPENYA ), nPenya );
 		pUser->AddDiagText( strTemp );
-		// 로그 남김
+		// Write log
 		aLogItem.Gold = pUser->GetGold() + nPenya;
 		aLogItem.Gold2 = pUser->GetGold();
 		aLogItem.Gold_1 = -nPenya;
@@ -1383,7 +1383,7 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 		g_dpDBClient.SendGC1to1Tender( 'I', pUser->m_idGuild, nPenya, 'T' );
 	}
 
-	// 입찰금 순서로 정렬
+	// Sort by bid amount
 	if( m_vecTenderGuild.size() < 2 )
 		return;
 	for( int i=0; i<(int)( m_vecTenderGuild.size()-1 ); i++ )
@@ -1400,7 +1400,7 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 	}
 }
 
-// 입찰 취소 
+// Cancel bid
 void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 {
 	if( m_nState != GC1TO1_CLOSE )
@@ -1409,7 +1409,7 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 		return;
 	}
 
-	// 길드마스터만 입찰 취소 가능
+	// Only the guild master can cancel a bid
 	if( !IsGuildMaster( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOTMASTER );
@@ -1424,7 +1424,7 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 			if( (*it).ulGuildId == pGuild->GetGuildId() )
 			{
 				int nReturnGold = (int)( (*it).nPenya * ( (float)m_nCancelReturnRate / 100 ) );
-				//인벤 꽉 찼을때 예외처리 해야함..
+				//Need to handle the exception when the inventory is full..
 //				int nTotal = pUser->GetGold() + nReturnGold;
 //				if( nReturnGold > 0 && nTotal < 0 )	// overflow
 				if( pUser->CheckUserGold( nReturnGold, true ) == false )
@@ -1442,7 +1442,7 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 				strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_CANCELTENDER ), nReturnGold );
 				pUser->AddDiagText( strTemp );
 
-				// 로그 남김(아이템로그)
+				// Write log (item log)
 				LogItemInfo aLogItem;
 				//aLogItem.Action = "9";
 				//aLogItem.SendName = pUser->GetName();
@@ -1463,10 +1463,10 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 	}
 }
 
-// 입찰 실패 길드의 신청금 수령
+// Collect the application fee of a guild that failed the bid
 void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 {
-	// 길드마스터만 입찰 수령 가능
+	// Only the guild master can collect the bid
 	if( !IsGuildMaster( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOTMASTER );
@@ -1491,7 +1491,7 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 				}
 				const int nReturnGold		= ( int )nnReturnGold;
 
-				//인벤 꽉 찼을때 예외처리 해야함..
+				//Need to handle the exception when the inventory is full..
 // 				int nTotal = pUser->GetGold() + nReturnGold;
 // 				if( nReturnGold > 0 && nTotal < 0 )	// overflow
 				if( pUser->CheckUserGold( nReturnGold, true ) == false )
@@ -1509,7 +1509,7 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 				strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_FAILRETURN ), nReturnGold );
 				pUser->AddDiagText( strTemp );
 
-				// 로그 남김(아이템로그)
+				// Write log (item log)
 				LogItemInfo aLogItem;
 				//aLogItem.Action = "9";
 				//aLogItem.SendName = pUser->GetName();
@@ -1533,7 +1533,7 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 	}
 }
 
-// 참가 구성원 작성 윈도우 오픈...
+// Open the participant roster window...
 void	CGuildCombat1to1Mng::SendMemberLineUpOpenWnd( FLWSUser* pUser )
 {
 	if( m_nState != GC1TO1_OPEN )
@@ -1549,7 +1549,7 @@ void	CGuildCombat1to1Mng::SendMemberLineUpOpenWnd( FLWSUser* pUser )
 		return;
 	}
 	
-	// 길드마스터 또는 킹핀급만 가능
+	// Only the guild master or kingpin rank can do this
 	if( !IsGuildMaster( pUser ) )
 	{
 		CGuild* pGuild = pUser->GetGuild();
@@ -1567,23 +1567,23 @@ void	CGuildCombat1to1Mng::SendMemberLineUpOpenWnd( FLWSUser* pUser )
 	pUser->AddGC1to1MemberLineUpOpenWnd( m_vecTenderGuild.at( nIndex ).vecMemberId );
 }
 
-// 참가자 구성
+// Participant composition
 void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>& vecMemberId )
 {
-	if( m_nState != GC1TO1_OPEN )	// 참가자 구성 시간이 아니다.
+	if( m_nState != GC1TO1_OPEN )	// Not the participant composition time.
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOLINEUP );
 		return;
 	}
 
 	int nIndex = GetTenderGuildIndexByUser( pUser );
-	if( nIndex == NULL_ID )	// 입찰되지 않았거나 순위에서 밀린 길드
+	if( nIndex == NULL_ID )	// Guild that did not bid or was pushed out of the ranking
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP );
 		return;
 	}
 
-	if( (int)( vecMemberId.size() ) < m_nMinJoinPlayer )	// 최소 참가자 수보다 적다.
+	if( (int)( vecMemberId.size() ) < m_nMinJoinPlayer )	// Fewer than the minimum number of participants.
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LOWMINPLAYER, "%d", m_nMinJoinPlayer );
 		return;
@@ -1595,7 +1595,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 		return;
 	}
 
-	// 길드마스터 또는 킹핀급만 가능
+	// Only the guild master or kingpin rank can do this
 	CGuild* pGuild = pUser->GetGuild();
 	if( pGuild )
 	{
@@ -1611,7 +1611,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 	}
 			
 	BOOL bMasterOrKingpin = FALSE;
-	// 최소 참가 레벨 검사
+	// Check minimum participation level
 	for( int i=0; i<(int)( vecMemberId.size() ); i++ )
 	{
 		FLWSUser* pUserTemp = (FLWSUser*)prj.GetUserByID( vecMemberId.at( i ) );
@@ -1640,7 +1640,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 	g_dpDBClient.SendGC1to1LineUp( m_vecTenderGuild.at( nIndex ).ulGuildId, vecMemberId );
 }
 
-// 입장전 대기...
+// Waiting before entry...
 void	CGuildCombat1to1Mng::GuildCombat1to1EntranceWait()
 {
 	m_nState = GC1TO1_ENTRANCE;
@@ -1669,7 +1669,7 @@ void	CGuildCombat1to1Mng::GuildCombat1to1EntranceWait()
 	}
 }
 
-// 입장하기 위해 NPC에게 텔레포트
+// Teleport to the NPC in order to enter
 void	CGuildCombat1to1Mng::SetTeleportToNPC( FLWSUser* pUser )
 {
 	if( m_nState != GC1TO1_ENTRANCE )
@@ -1683,7 +1683,7 @@ void	CGuildCombat1to1Mng::SetTeleportToNPC( FLWSUser* pUser )
 		pUser->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, D3DXVECTOR3( 6983.0f, 0.0f, 3326.0f ), REPLACE_NORMAL, nDefaultLayer );
 }
 
-// 대전장 대기실로 입장
+// Enter the arena waiting room
 void	CGuildCombat1to1Mng::SetTeleportToStage( FLWSUser* pUser )
 {
 	if( m_nState != GC1TO1_ENTRANCE )
@@ -1706,10 +1706,10 @@ void	CGuildCombat1to1Mng::SetTeleportToStage( FLWSUser* pUser )
 		return;
 	m_vecGuilCombat1to1.at( nStageId ).SetTeleportToWaitStage( pUser );
 	
-	// 버프 없애기
+	// Remove buffs
 	pUser->RemoveCommonBuffs();
 	g_xWSUserManager->AddRemoveAllSkillInfluence( pUser );
-	// 파티 탈퇴
+	// Leave party
 	if( pUser->GetPartyId() > 0 )
 		g_DPCoreClient.SendGCRemoveParty( pUser->GetPartyId(), pUser->m_idPlayer );
 }	

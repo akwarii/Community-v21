@@ -998,32 +998,32 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemRandomOptionGenerateRetry( FLWSUser* pU
 
 	if( pMainItem->IsSetRandomOptionExtension() == false )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// 부여된 랜덤 옵션이 없다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 );	// There is no assigned random option.
 		return false;
 	}
 
 	const size_t nRandomOptionSize	= pMainItem->GetRandomOptionExtensionSize();
 	if( nRandomOptionSize < MIN_SIZE_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// 부여된 랜덤 옵션이 적다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03 );	// There are few assigned random options.
 		return false;
 	}
 
 	if( pMainItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// 각성 보호 상태이다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04 );	// In awakening protection state.
 		return false;
 	}
 
 	if( nRandomOptionSize <= pMsg->byIndex )
 	{
-		// 재굴림 할 옵션 인덱스가 사이즈를 넘어선다.
+		// The option index to reroll exceeds the size.
 		return false;
 	}
 
 	if( pMaterialProp->dwItemKind3 != IK3_RANDOMOPTION_RETRY )
 	{
-		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// 각성 재굴림의 두루마리가 아니다.
+		pUser->AddDefinedText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01 );	// Not an awakening reroll scroll.
 		return false;
 	}
 
@@ -1200,21 +1200,21 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCombine( FLWSUser* pUser, const FLPacke
 		return false;
 	}
 
-	// 이미 합성된 아이템
+	// Already combined item
 	if( pMainItem->IsSetCombinedOption() == true || pMaterialItem->IsSetCombinedOption() == true )
 	{
 		pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT01 );
 		return false;
 	}
 
-	// 둘 다 양손무기인가
+	// Are both two-handed weapons?
 	if( pMainProp->dwHanded != HD_TWO || pMaterialProp->dwHanded != HD_TWO )
 	{
 		pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03 );
 		return false;
 	}
 
-	// 합성이 불가능한 아이템일 경우
+	// If the item cannot be combined
 	const T_COMBINE_DATA* pCombineData = GetCombineData( pMainProp, m_vecCombineData );
 	if( pCombineData == NULL )
 	{
@@ -1228,7 +1228,7 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCombine( FLWSUser* pUser, const FLPacke
 		return false;
 	}
 
-	// 종류가 다른 아이템일 경우
+	// If the items are of different types
 	if( pMainProp->dwItemKind1 != pMaterialProp->dwItemKind1
 		|| pMainProp->dwItemKind2 != pMaterialProp->dwItemKind2
 		|| pMainProp->dwItemKind3 != pMaterialProp->dwItemKind3 )
@@ -1237,14 +1237,14 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCombine( FLWSUser* pUser, const FLPacke
 		return false;
 	}
 
-	// 재료아이템이 거래 불가능인 경우
+	// If the material item cannot be traded
 	if( pMaterialItem->IsOwnState() == TRUE )
 	{
 		pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT06 );
 		return false;
 	}
 
-	// 재료아이템의 레벨이 더 높은 경우
+	// If the material item's level is higher
 	if( pMainProp->dwItemJob <= pMaterialProp->dwItemJob && pMainProp->nMinLimitLevel < pMaterialProp->nMinLimitLevel )
 	{
 		pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT07 );
@@ -1339,7 +1339,7 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 			return false;
 		}*/
 
-		// 클라이언트에서 이미 올라갈 수 있는 아이템을 처리했기 때문에 다른 메세지 없이 리턴시킵니다.
+		// The client already handled items that can be raised, so return without any other message.
 		if( pProtectionItem->m_dwItemId != ITEM_INDEX( 24843, II_SYS_SYS_SCR_SMELPROT5 ) )
 		{
 			//pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT10 );
@@ -1349,19 +1349,19 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 
 
 
-	// 합성이 불가능한 아이템일 경우
+	// If the item cannot be combined
 	const T_CARD_COMBINE_DATA* pCombineCardData = GetCardCombineData( pMainProp, m_vecCardCombineData );
 	if( pCombineCardData == NULL )
 	{
 		//pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03 );
-		// 메세지 변경해야 합니다.
+		// The message needs to be changed.
 		return false;
 	}
 	int nConsumption = pMainProp->dwReferTarget2;
 
 	if( ( pUser->GetGold() - nConsumption ) < 0)
 	{
-		pUser->AddDefinedText( TID_GAME_LACKMONEY );	// 페냐가 부족하다.
+		pUser->AddDefinedText( TID_GAME_LACKMONEY );	// Not enough Penya.
 		return false;
 	}
 
@@ -1382,7 +1382,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	bool bDestroyProtect			= false;
 	DWORD dwAddSuccessProb			= 0;
 	//////////////////////////////////////////////////////////////////////////
-	// 안전 제련 여부 확인
+	// Check whether it is a safe refine
 	if( pMsg->bSafetyUpgrade == true )
 	{
 		FLStrcpy( szConText, _countof( szConText ), "UPGRADEITEM_SMELTSAFETY" );
@@ -1471,7 +1471,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", szConText, pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1488,7 +1488,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, cons
 	const int nResistAbilityOption	= pMainItem->GetResistAbilityOption();
 
 	//////////////////////////////////////////////////////////////////////////
-	// 보호의 두루마리 체크
+	// Check protection scroll
 	bool bDestroyProtect	= false;
 
 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) ) )
@@ -1499,11 +1499,11 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, cons
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 확률 증가 체크
+	// Check probability increase
 	DWORD dwAddSuccessProb	= 0;
 	dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueAttributeEnchantRateBuff( pUser, pMainItem, IK3_GEN_ATT_ENCHANT_RATE, true );
 
-	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) ) )	// 속성 제련의 두루마리
+	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) ) )	// Attribute refining scroll
 	{
 		if( nResistAbilityOption < 10 )
 		{
@@ -1560,7 +1560,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, cons
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_ATT_ENCHANT_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1576,7 +1576,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemAttributeChange( FLWSUser* pUser, const
 
 	g_DPSrvr.PutItemLog( pUser, "O", "CHANGE_ATTRIBUTE_TARGET", pMainItem );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "O", "CHANGE_ATTRIBUTE_MATERIAL", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1594,7 +1594,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemAttributeRemove( FLWSUser* pUser, const
 
 	const T_ENCHANT_DATA* pEnchantData	= GetEnchantData( pMainItem->GetProp(), m_vecAttributeEnchantData );
 
-	// 페냐 제거
+	// Remove Penya
 	pUser->AddGold( -( pEnchantData->nAttributeRemovePenya ) );
 	g_DPSrvr.PutPenyaLog( pUser, "O", "REMOVE_ATTRIBUTE", pEnchantData->nAttributeRemovePenya );
 
@@ -1658,11 +1658,11 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemPiercingSizeIncrease( FLWSUser* pUser, 
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_FAIL;
 	}
 
-	// 페냐 제거
+	// Remove Penya
 	pUser->AddGold( -( pPiercingData->nSizeIncreasePenya ) );
 	g_DPSrvr.PutPenyaLog( pUser, "!", "PIERCING", pPiercingData->nSizeIncreasePenya );
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "!", "PIERCING", pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
@@ -1681,7 +1681,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemPiercingItemInsert( FLWSUser* pUser, co
 		g_DPSrvr.PutItemLog( pUser, "$", "PIERCING", pMainItem );
 		g_DPSrvr.PutItemLog( pUser, "!", "PIERCING", pMaterialItem );
 
-		// 재료 아이템 제거
+		// Remove material items
 		pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
@@ -1705,7 +1705,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemPiercingItemRemove( FLWSUser* pUser, co
 			pUser->UpdateItem( pMainItem->m_dwObjId, UI_PIERCING, MAKELONG( nNth, 0 ) );
 			g_DPSrvr.PutItemLog( pUser, "$", "PIERCING_REMOVE", pMainItem );
 
-			// 페냐 제거
+			// Remove Penya
 			const T_PIERCING_DATA* pPiercingData	= GetPiercingData( pMainItem->GetProp(), m_vecPiercingData );
 			
 			pUser->AddGold( -( pPiercingData->nItemRemovePenya ) );
@@ -2005,7 +2005,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 	const DWORD dwRandomProb = ::xRandom( MAX_UPGRADE_PROB );
 
 
-	// 페냐 소비
+	// Consume Penya
 	int nConsumption = pMainItem->GetProp()->dwReferTarget2;
 
 	if( dwRandomProb < pCombineCardData->dwSuccessProb )	// success

@@ -4,22 +4,22 @@
 #include "WndManager.h"
 
 /****************************************************
-  WndId : APP_CHAT_FILTER - 채팅 필터
-  CtrlId : WIDC_CHECK1 - 일반 채팅
-  CtrlId : WIDC_CHECK2 - 귓속말
-  CtrlId : WIDC_CHECK3 - 외치기
-  CtrlId : WIDC_CHECK4 - 파티
-  CtrlId : WIDC_CHECK5 - 길드
-  CtrlId : WIDC_CHECK6 - 도움말, 화면
-  CtrlId : WIDC_CHECK7 - 도움말, 챗 
+  WndId : APP_CHAT_FILTER - Chat Filter
+  CtrlId : WIDC_CHECK1 - General chat
+  CtrlId : WIDC_CHECK2 - Whisper
+  CtrlId : WIDC_CHECK3 - Shout
+  CtrlId : WIDC_CHECK4 - Party
+  CtrlId : WIDC_CHECK5 - Guild
+  CtrlId : WIDC_CHECK6 - Help, screen
+  CtrlId : WIDC_CHECK7 - Help, chat 
 
-  CtrlId : WIDC_RADIO1 - 게임, 화면 
-  CtrlId : WIDC_RADIO2 - 게임, 챗 
-  CtrlId : WIDC_RADIO3 - 알림, 화면 
-  CtrlId : WIDC_RADIO4 - 알림, 챗 
+  CtrlId : WIDC_RADIO1 - Game, screen 
+  CtrlId : WIDC_RADIO2 - Game, chat 
+  CtrlId : WIDC_RADIO3 - Notice, screen 
+  CtrlId : WIDC_RADIO4 - Notice, chat 
 
-  CtrlId : WIDC_STATIC1 - 채팅 채널
-  CtrlId : WIDC_STATIC2 - 매시지 필터
+  CtrlId : WIDC_STATIC1 - Chat channel
+  CtrlId : WIDC_STATIC2 - Message filter
 ****************************************************/
 CWndChatFilter::CWndChatFilter() 
 { 
@@ -33,10 +33,10 @@ void CWndChatFilter::OnDraw( C2DRender* p2DRender )
 void CWndChatFilter::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	SetButtonStatus();
 
-	//sun: 시스템 메세지 윈도우화... Neuz
+	//sun: System message windowing... Neuz
 	CRect rect = GetClientRect();
 	SetWndRect( CRect(0, 0, rect.right, rect.bottom - 130));
 
@@ -44,7 +44,7 @@ void CWndChatFilter::OnInitialUpdate()
 	if( pWndGroup )
 		pWndGroup->SetVisible(FALSE);	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -58,7 +58,7 @@ void CWndChatFilter::SetButtonStatus()
 	CWndButton* pWndCheck3 = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	CWndButton* pWndCheck4 = (CWndButton*)GetDlgItem( WIDC_CHECK4 );
 	CWndButton* pWndCheck5 = (CWndButton*)GetDlgItem( WIDC_CHECK5 );
-//sun: 시스템 메세지 윈도우화... Neuz, #if 내용없음.
+//sun: System message windowing... Neuz, #if has no content.
 
 	int nChannel = 0;
 	switch( CWndChat::m_nChatChannel )
@@ -77,7 +77,7 @@ void CWndChatFilter::SetButtonStatus()
 	if( dwChatFilter & CHATSTY_PARTY         ) pWndCheck4->SetCheck( TRUE );
 	if( dwChatFilter & CHATSTY_GUILD         ) pWndCheck5->SetCheck( TRUE );
 
-//sun: 시스템 메세지 윈도우화... Neuz, #if 내용없음.
+//sun: System message windowing... Neuz, #if has no content.
 
 	if( CWndChat::m_nChatChannel == CHATSTY_GENERAL ) pWndCheck1->EnableWindow( FALSE );
 	if( CWndChat::m_nChatChannel == CHATSTY_WHISPER ) pWndCheck2->EnableWindow( FALSE );
@@ -86,14 +86,14 @@ void CWndChatFilter::SetButtonStatus()
 	if( CWndChat::m_nChatChannel == CHATSTY_GUILD   ) pWndCheck5->EnableWindow( FALSE );
 
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is first called.
 BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHAT_FILTER, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -123,7 +123,7 @@ BOOL CWndChatFilter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CWndButton* pWndCheck3 = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	CWndButton* pWndCheck4 = (CWndButton*)GetDlgItem( WIDC_CHECK4 );
 	CWndButton* pWndCheck5 = (CWndButton*)GetDlgItem( WIDC_CHECK5 );
-//sun: 시스템 메세지 윈도우화... Neuz, #if 내용없음.
+//sun: System message windowing... Neuz, #if has no content.
 
 	CWndChat* pWndChat = (CWndChat*)g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 	int nChannel = 0;

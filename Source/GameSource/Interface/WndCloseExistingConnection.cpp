@@ -38,7 +38,7 @@ void CWndCloseExistingConnection::OnInitialUpdate()
 
 	m_wndText.Create( WBS_NODRAWFRAME, rect, this, 0 );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0065) ) );//prj.GetTextColor(TID_DIAG_0065) );
-	//m_wndText.SetString( _T( "접속중인 계정입니다. 기존 접속을 해제하시겠습니까?" ), 0xff000000 );
+	//m_wndText.SetString( _T( "This account is currently connected. Do you want to disconnect the existing connection?" ), 0xff000000 );
 	m_wndText.ResetString();
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();

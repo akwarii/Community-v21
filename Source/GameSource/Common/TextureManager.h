@@ -7,7 +7,7 @@ typedef CMapTexture::iterator		MapTexItor;
 typedef std::vector<std::string>				VEC_LOADFAILED_FILENAME;
 
 //---------------------------------------------------------------------------------------------
-// 텍스쳐 메니져
+// Texture manager
 //---------------------------------------------------------------------------------------------
 class CTextureMng
 {

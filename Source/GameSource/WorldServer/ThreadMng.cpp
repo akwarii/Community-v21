@@ -156,7 +156,7 @@ BOOL CRunObject::Init( void )
 		return FALSE;
 
 	//////////////////////////////////////////////////////////////////////////
-	// 시리얼 넘버 초기화
+	// Initialize serial number
 	if( CSerialNumber::GetInstance()->Init( CNetSerialNumberRequest::GetInstance() ) == false )
 	{
 		return FALSE;
@@ -345,7 +345,7 @@ void CRunObject::Run( void )
 
 //				g_PartyMng.PartyMapInfo();
 
-				// 랜덤 이벤트 몬스터 초당 1회 틱
+				// Random event monster, ticks once per second
 				CRangdaController::Instance()->OnTimer();
 
 	#ifdef __EVENTLUA_SPAWN
@@ -353,7 +353,7 @@ void CRunObject::Run( void )
 	#endif // __EVENTLUA_SPAWN
 			}
 
-			if( timeoutCallTheRoll.TimeoutReset( g_tmCurrent ) )	// 1분당 
+			if( timeoutCallTheRoll.TimeoutReset( g_tmCurrent ) )	// Per minute
 			{
 				CEventGeneric::GetInstance()->CallTheRoll();
 				CCreateMonster::GetInstance()->ProcessRemoveMonster();
@@ -366,13 +366,13 @@ void CRunObject::Run( void )
 			CEventGeneric::GetInstance()->Spawn();
 #endif	// __EVENT_0117
 
-			//neodeath 알람
+			//neodeath alarm
 			//DATETIME_ALARMCLOCK().Update( DATE_TIMER().GetCurrentTime() );
 			PERIOD_REPETITION_ALARM_MNG().Update();
 
-//			//협동기부
+//			//Cooperative donation
 			if( _GetContentState( CT_DONATION ) == CS_VER1 )
-				COOPERATIVE_CONTRIBUTIONS().TryClean_ExpiredGlobalReward();				//만료 체크
+				COOPERATIVE_CONTRIBUTIONS().TryClean_ExpiredGlobalReward();				//Expiration check
 
 			if( g_pEventArenaGlobal->IsArenaChannel() )
 			{

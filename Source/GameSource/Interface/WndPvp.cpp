@@ -53,10 +53,10 @@ void CWndPvp::OnInitialUpdate()
 	Move( point );
 	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function the first time opens the window.
 BOOL CWndPvp::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PVP, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -83,7 +83,7 @@ BOOL CWndPvp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// PVP정보
+// PVP info
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -160,7 +160,7 @@ void CWndPvpBase::OnInitialUpdate()
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 		m_wndChangeJob.Create( ">", 0, CRect( 135, y, 135+40, y + 13 ), this, 10  ); 
 
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 	SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T( "WndPvP2.tga" ) ), TRUE );
 
 	FitTextureSize();
@@ -187,7 +187,7 @@ BOOL CWndPvpBase::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			{
 				if( nID != g_pPlayer->GetJob() )
 				{
-					//"자신의 직업만 올릴수 있습니다"
+					//"You can only raise your own job"
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0037) ) );
 				}
 				if( m_fWaitingConfirm == FALSE ) 
@@ -197,8 +197,8 @@ BOOL CWndPvpBase::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				}
 				break;
 			}
-		case 10: // 전직 
-			// 방랑자의 레벨이 15이상인것을 찾음
+		case 10: // Job change 
+			// Find a Vagrant whose level is 15 or higher
 			if( g_pPlayer->GetLevel() >= MAX_JOB_LEVEL )
 			{
 				SAFE_DELETE(m_pWndChangeJob);

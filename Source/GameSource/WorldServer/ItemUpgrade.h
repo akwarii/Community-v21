@@ -87,7 +87,7 @@ public:
 
 
 	//////////////////////////////////////////////////////////////////////////
-	// item의 종류에 따른 제련 최대 수치
+	// Max refine value by item type
 	int		GetMaxEnchantSize( FLItemElem* pItemElem );
 	//////////////////////////////////////////////////////////////////////////
 private:
@@ -122,7 +122,7 @@ public:
 	void	EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial );
 	int		GetAttributeEnchantProb( int nAbilityOption );
 	
-	DWORD	WhatEleCard( DWORD dwItemType );	// 곧 삭제
+	DWORD	WhatEleCard( DWORD dwItemType );	// To be deleted soon
 
 	std::map<int, int>	m_mapGeneralEnchant;
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM

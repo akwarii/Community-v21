@@ -34,9 +34,9 @@ int		FLCommonFunction::GetGeneralSkillPoint( const DWORD dwJob, const DWORD dwLe
 int		FLCommonFunction::GetTotalSkillPoint( const DWORD dwJob, const DWORD dwLevel )
 {
 	/*
-	// 		현재 마스터, 히어로 일때는 스킬포인트를 지급 하지 않는다.
-	// 		3차 전직을 했을 경우에는 스킬포인트를 지급 한다.
-	//		그리하여 마스터, 히어로 구간의 스킬포인트를 계산에서 빼고 적용..
+	// 		Skill points are not granted when currently Master or Hero.
+	// 		Skill points are granted when the 3rd job change has been done.
+	//		Therefore, skill points for the Master/Hero range are excluded from the calculation..
 	*/
 
 	//////////////////////////////////////////////////////////////////////////
@@ -45,17 +45,17 @@ int		FLCommonFunction::GetTotalSkillPoint( const DWORD dwJob, const DWORD dwLeve
 	int nSkillPoint = 0;
 
 	//////////////////////////////////////////////////////////////////////////
-	// BEGIN 일반 클래스 캐릭터 레벨 계산
+	// BEGIN Normal class character level calculation
 
 	nSkillPoint = GetGeneralSkillPoint( dwJob, dwLevel );
 
-	// END 일반 클래스 캐릭터 레벨 계산
+	// END Normal class character level calculation
 	//////////////////////////////////////////////////////////////////////////
 
 	switch( dwJob )
 	{
 		//////////////////////////////////////////////////////////////////////////
-		// BEGIN 1차 전직 퀘스트 보상
+		// BEGIN 1st job change quest reward
 	case JOB_MERCENARY:
 		nSkillPoint += 40;
 		break;
@@ -71,11 +71,11 @@ int		FLCommonFunction::GetTotalSkillPoint( const DWORD dwJob, const DWORD dwLeve
 	case JOB_MAGICIAN:
 		nSkillPoint += 90;
 		break;
-		// END 1차 전직 퀘스트 보상
+		// END 1st job change quest reward
 		//////////////////////////////////////////////////////////////////////////
 
 		//////////////////////////////////////////////////////////////////////////
-		// BEGIN 2차 전직 퀘스트 보상
+		// BEGIN 2nd job change quest reward
 	case JOB_KNIGHT:
 	case JOB_BLADE:
 	case JOB_KNIGHT_MASTER:
@@ -132,21 +132,21 @@ int		FLCommonFunction::GetTotalSkillPoint( const DWORD dwJob, const DWORD dwLeve
 
 	default:
 		break;
-		// END 2차 전직 퀘스트 보상
+		// END 2nd job change quest reward
 		//////////////////////////////////////////////////////////////////////////
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// BEGIN 마스터 전승 시 퀘스트 보상 스킬 포인트
+	// BEGIN Quest reward skill points on Master transcendence
 	if( dwJob >= MAX_PROFESSIONAL )
 	{
 		nSkillPoint += 400;
 	}
-	// END 마스터 전승 시 퀘스트 보상 스킬 포인트
+	// END Quest reward skill points on Master transcendence
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// BEGIN 3차 전직
+	// BEGIN 3rd job change
 
 	if( dwJob >= MAX_HERO )
 	{
@@ -214,7 +214,7 @@ int		FLCommonFunction::GetTotalSkillPoint( const DWORD dwJob, const DWORD dwLeve
 		}
 	}
 
-	// END 3차 전직
+	// END 3rd job change
 	//////////////////////////////////////////////////////////////////////////
 
 	return nSkillPoint;
@@ -324,13 +324,13 @@ bool	FLCommonFunction::IsMasterJob( const DWORD dwJob )
 // 
 // 	int SumStatPoint	= 0;
 // 
-// 	// 기본.
+// \t// Default.
 // 	for( DWORD Nth = 2; Nth <= _Level; ++Nth )
 // 	{
 // 		SumStatPoint	+= prj.m_aExpCharacter[ Nth ].dwLPPoint;
 // 	}
 // 
-// 	// 마스터 이상일때.
+// \t// When Master or above.
 // 	if( _Job >= MAX_PROFESSIONAL )
 // 	{
 // 		for( DWORD Nth = 61; Nth <= _Level; ++Nth )
@@ -339,7 +339,7 @@ bool	FLCommonFunction::IsMasterJob( const DWORD dwJob )
 // 		}
 // 	}
 // 
-// 	// 히어로 전승 퀘스트 보상.
+// \t// Hero transcendence quest reward.
 // 	if( _Job >= MAX_MASTER )
 // 	{
 // 		SumStatPoint	+= 12;

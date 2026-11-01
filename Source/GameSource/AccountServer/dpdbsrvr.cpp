@@ -102,7 +102,7 @@ void CDPDBSrvr::OnRemovePlayer( CAr & ar, DPID dpid, LPBYTE lpBuf, u_long uBufSi
 	ar >> nSize;
 	for( size_t i=0; i<nSize; i++ )
 	{
-		ar >> uTemp;	// 그냥 받기만 한다.(쓸모없음)
+		ar >> uTemp;	// Just receive only. (useless)
 	}
 
 	// BEGIN110520
@@ -236,7 +236,7 @@ void CDPDBSrvr::OnJoin( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uBufSize
 		SendPacket( dpid, &toDB );
 		FLTRACE_LOG( PROGRAM_NAME, _T( "ACCOUNTSERVER.EXE\t// PACKETTYPE_JOIN" ) );
 		
-		// 동접을 보낸다.
+		// Send the concurrent user count.
 		long lConnectionCount = g_pServerDescription->IncreaseConnectionCount( pAccount->m_dwIdofServer, pAccount->m_uIdofMulti );
 		g_dpSrvr.SendPlayerCount( pAccount->m_dwIdofServer, pAccount->m_uIdofMulti, lConnectionCount );
 	}
@@ -423,13 +423,13 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 			CBuyingInfoManager::GetInstance()->Remove( bi2.dwKey );
 			SAFE_DELETE( pbi3 );
 			/*
-			bi2.szBxaid		// 구매 번호
-			bi2.dwItemId	// 아이템 인덱스
-			bi2.dwItemNum	// 아이템 개수
-			bi2.dwServerIndex	// 서버 인덱스
-			bi2.dwPlayerId		// 플레이어 식별자
-			bi2.dwRetVal	// 지급 성공 여부, 성공 : 1, 실패 : 0
-			iSerialNumber		// 시리얼 번호
+			bi2.szBxaid		// Purchase number
+			bi2.dwItemId	// Item index
+			bi2.dwItemNum	// Item count
+			bi2.dwServerIndex	// Server index
+			bi2.dwPlayerId		// Player identifier
+			bi2.dwRetVal	// Whether the delivery succeeded, success: 1, failure: 0
+			iSerialNumber		// Serial number
 			*/
 
 			PT_AS_DBOVERLAPPED lpDbOverlappedPlus = g_xASDBManager->m_pDbIOData->Alloc();
@@ -440,7 +440,7 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 		}
 		else
 		{
-			// 치명적 오류 : 어카운트 서버에는 지급 명령에 대한 정보가 없다.
+			// Fatal error: the account server has no information about the delivery command.
 			FLERROR_LOG( "BillingLog", _T( "BUYING_INFO3 Not Exist. Key:[%d]" ), bi2.dwKey );
 		}
 	}
@@ -450,12 +450,12 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 //
 //bool CDPDBSrvr::inShutDownRule( const CTime & tmBirthDate )
 //{
-//	//16살 이상이면
+//	//If 16 years old or older
 //	const CTime tmExpired		= tmBirthDate + CTimeSpan( FLShutdownRule::SHUTDOWN_AGE * 365, 0, 0, 0 );
 //	if( tmExpired >= CTime::GetCurrentTime() )
 //		return false;
 //
-//	//셧다운 시간이면
+//	//If it is shutdown time
 //	const CTime & tmCurr		= CTime::GetCurrentTime();
 //	if( FLShutdownRule::SHUTDOWN_START_HOUR > FLShutdownRule::SHUTDOWN_END_HOUR )
 //	{

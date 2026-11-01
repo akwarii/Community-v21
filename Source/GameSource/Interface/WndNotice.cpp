@@ -5,7 +5,7 @@
 /****************************************************
   WndId : APP_INFO_NOTICE - Notice
   CtrlId : WIDC_TEXT1 - 
-  CtrlId : WIDC_CHECK1 - 다시 열지 않음
+  CtrlId : WIDC_CHECK1 - Do not open again
 ****************************************************/
 
 CWndInfoNotice::CWndInfoNotice() 
@@ -24,7 +24,7 @@ void CWndInfoNotice::OnDraw( C2DRender* p2DRender )
 void CWndInfoNotice::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pWndCheck = NULL;
 	CWndText* pWndText = NULL;
@@ -110,7 +110,7 @@ void CWndInfoNotice::OnInitialUpdate()
 	}
 #endif //__YNOTICE_UNI1026
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -118,7 +118,7 @@ void CWndInfoNotice::OnInitialUpdate()
 	MoveParentCenter();
 
 /////////////////////////////////////////////////////////////////////////////////////////
-//  flyingjin :배너 삭제
+//  flyingjin :Banner removed
 // 	int nCount = 0;	
 // 	CScript script;
 // 	if( script.Load(MakePath(DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "TexBannerList.inc" )) )
@@ -144,7 +144,7 @@ void CWndInfoNotice::OnInitialUpdate()
 // 				
 // 				if( nCount <= 0 )
 // 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "TexBannerList.inc의 갯수가 0이다" ) );
+// 					FLERROR_LOG( PROGRAM_NAME, _T( "The count of TexBannerList.inc is 0" ) );
 // 					return;
 // 				}
 // 				
@@ -169,7 +169,7 @@ void CWndInfoNotice::OnInitialUpdate()
 
 void CWndInfoNotice::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat )
 {
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	CPoint pt;
 // 	LPWNDCTRL lpWndCtrl;
 // 	
@@ -184,7 +184,7 @@ void CWndInfoNotice::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFo
 
 BOOL CWndInfoNotice::Process()
 {
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	if( g_tmCurrent > m_dwChangeBannerTime )
 // 	{
 // 		m_dwChangeBannerTime = g_tmCurrent+SEC(10);
@@ -197,11 +197,11 @@ BOOL CWndInfoNotice::Process()
 	return TRUE;
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// The window opens when this function is called for the first time.
 BOOL CWndInfoNotice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	DWORD	dwWndID;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set in Daisy.
 	switch(_GetContentState(CT_INFO_NOTICE))	
 	{
 	case CS_VER1:
@@ -226,7 +226,7 @@ void CWndInfoNotice::OnLButtonUp( UINT nFlags, CPoint point )
 } 
 BOOL CWndInfoNotice::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 // 	{
 // 		DWORD dwCursor = 0xffffffff;
@@ -247,7 +247,7 @@ BOOL CWndInfoNotice::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT messag
 }
 void CWndInfoNotice::OnLButtonDown( UINT nFlags, CPoint point ) 
 {
-//  flyingjin : 배너 삭제
+//  flyingjin : Banner removed
 // 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 // 	{
 // 		LPWNDCTRL pCustom = NULL;

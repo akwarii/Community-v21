@@ -197,7 +197,7 @@ BOOL	FLItemUsing::CheckUseItem( FLWSUser* pUser, DWORD dwItemObjId )
 		return FALSE;
 	}
 
-	// 기간 만료
+	// Period expired
 	if( pItemElem->IsFlag( FLItemElem::expired ) ) {
 		const DWORD textID	= pItemSpec->dwItemKind3 == IK3_EGG ? TID_GAME_PET_DEAD : TID_GAME_ITEM_EXPIRED;
 		pUser->AddDefinedText( textID );
@@ -230,13 +230,13 @@ BOOL	FLItemUsing::DoUseItem( FLWSUser* pUser, DWORD dwData, DWORD /*dwFocusId*/,
 		return FALSE;
 	}
 
-	// 길드대전맵에서 선수만 사용
+	// Only players can use it in the guild war map
 	CWorld* pWorld	= pUser->GetWorld();
 	if( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
 	{
 		if( pUser->m_nGuildCombatState == 0 )
 		{
-			pUser->AddText( prj.GetText( TID_GAME_GUILDCOMBAT_STANDS_NOTUSEITEM ) );	//"수정해야함 : 관중석에서는 아이템을 사용할수 없습니다" );
+			pUser->AddText( prj.GetText( TID_GAME_GUILDCOMBAT_STANDS_NOTUSEITEM ) );	//"Needs fixing : Items cannot be used from the spectator seats" );
 			return FALSE;
 		}
 	}
@@ -247,13 +247,13 @@ BOOL	FLItemUsing::DoUseItem( FLWSUser* pUser, DWORD dwData, DWORD /*dwFocusId*/,
 	if( pItemProp->dwParts != NULL_ID )
 	{
 		// armor, weapon
-		if( pUser->m_pActMover->IsActAttack() == FALSE )	// 공격중엔 장비 못바꿈.
+		if( pUser->m_pActMover->IsActAttack() == FALSE )	// Cannot change equipment while attacking.
 		{
 			DoUseEquipmentItem( pUser, pItemElem, dwId, nPart );
 		}
-		// 장착 아이템은 탈착 가능해야하므로 기간 만료에 의한 사용 제한 없음.
+		// Equipped items must be removable, so there is no use restriction due to period expiry.
 	}
-	else	// 일반적인 아이템 사용
+	else	// General item use
 	{
 		if( DoUseGenericItem( pUser, pItemElem, dwId, nPart ) == FALSE )
 		{
@@ -266,15 +266,15 @@ BOOL	FLItemUsing::DoUseItem( FLWSUser* pUser, DWORD dwData, DWORD /*dwFocusId*/,
 	return TRUE;
 }
 
-// 장비아이템을 사용한다.( 장착 -> 탈착, 탈착 -> 장착 )
-// 주의: pItemElem은 IsUsableItem으로 검사된 상태라고 가정한다.
+// Use equipment item. ( equip -> unequip, unequip -> equip )
+// Note: assume pItemElem has been checked with IsUsableItem.
 BOOL	FLItemUsing::DoUseEquipmentItem( FLWSUser* pUser, FLItemElem* pItemElem, DWORD dwId, int nPart )
 {
 	BOOL bEquip	= !pUser->m_Inventory.IsEquip( dwId );	// equip
 	if( bEquip && pUser->IsItemRedyTime( pItemElem->GetProp(), pItemElem->m_dwObjId, TRUE ) == FALSE )
 		return FALSE;
 
-	// chipi_090731 - 클라이언트 변조시 문제 발생
+	// chipi_090731 - Problem occurs when the client is tampered with
 	PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 	if( !pItemProp )
 		return FALSE;
@@ -285,7 +285,7 @@ BOOL	FLItemUsing::DoUseEquipmentItem( FLWSUser* pUser, FLItemElem* pItemElem, DW
 		if( !pTempElem || pTempElem->GetProp()->dwParts != pItemProp->dwParts )
 			return FALSE;
 	}
-	// END chipi_090731 - 클라이언트 변조시 문제 발생
+	// END chipi_090731 - Problem occurs when the client is tampered with
 
 	pUser->EquipItem( pItemElem, bEquip, nPart );
 
@@ -348,7 +348,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 	}
 	else
 	{
-		// 비 상용화 아이템
+		// Non-commercial item
 		switch( pItemProp->dwItemKind2 )
 		{
 		case IK2_GUILDHOUSE_FURNITURE:
@@ -375,13 +375,13 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			}
 			break;
 
-			//sun: 13, 하우징 시스템
+			//sun: 13, Housing system
 		case IK2_FURNITURE:
 		case IK2_PAPERING:
 			{
 				if(	CHousingMng::GetInstance()->ReqSetFurnitureList( pUser, pItemElem->m_dwItemId ) )
 				{
-					// 하우징 리스트 추가 로그
+					// Housing list add log
 					LogItemInfo aLogItem;
 					//aLogItem.Action	= "f";
 					//aLogItem.SendName	= pUser->GetName();
@@ -410,7 +410,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 
 		case IK2_WARP:
 			return DoUseItemWarp( pUser, pItemProp, pItemElem );
-			//sun: 11, 채집 시스템
+			//sun: 11, Gathering system
 
 		case IK2_BUFF2:
 			{
@@ -421,12 +421,12 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 				time_t t	= (time_t)( tm.GetTime() );
 				// wID: dwItemId
 				// dwLevel
-				// t 값이 왜 level로 들어가지? 올바른건가?
+				// Why does the t value go in as level? Is that correct?
 				pUser->AddBuff( BUFF_ITEM, (WORD)( pItemElem->m_dwItemId ), t, 0, 0, BT_TICK );	// TODO
 			}
 			break;
 
-		case IK2_BUFF_TOGIFT:	// 버프 시간 만료되면 아이템 지급하는 시스템(IK2_BUFF_TOGIFT)
+		case IK2_BUFF_TOGIFT:	// System that gives an item when the buff time expires (IK2_BUFF_TOGIFT)
 		case IK2_BUFF:
 			{
 				if( pUser->IsDoUseBuff( pItemProp ) != 0 )
@@ -434,12 +434,12 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 
 				g_xApplyItemEffect->DoApplyEffect( pUser, pUser, pItemProp );
 
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				if( pItemProp->dwItemKind3 == IK3_ANGEL_BUFF )
 				{
 					pUser->m_nAngelExpLog = 0;
 
-					// 엔젤 관련 로그
+					// Angel related log
 					LogItemInfo aLogItem;
 					//aLogItem.Action = "&";
 					//aLogItem.SendName = pUser->GetName();
@@ -461,8 +461,8 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			}
 			break;
 
-		case IK2_TEXT: //텍스트 문서 처리 
-			// 퀘스트가 있으면 퀘스트 시작 
+		case IK2_TEXT: //Text document handling
+			// If there is a quest, start the quest
 			if( pItemProp->dwQuestId && pItemElem->m_byItemResist == FALSE )
 			{
 				::__SetQuest( pUser->GetId(), pItemProp->dwQuestId );
@@ -480,11 +480,11 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 					{
 						if( nResult == 2 )
 						{
-							pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // 사용중이어서 사용할수 없음
+							pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // Cannot use because it is in use
 						}
 						else if( nResult == 3 )
 						{
-							pUser->AddDefinedText( TID_GAME_NOTOVERLAP_USE, "" ); // 이 아이템과는 중복하여 사용할 수 없습니다
+							pUser->AddDefinedText( TID_GAME_NOTOVERLAP_USE, "" ); // Cannot be used together with this item
 						}
 						return FALSE;
 					}
@@ -496,8 +496,8 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						}
 
 						//////////////////////////////////////////////////////////////////////////
-						//	mulcom	BEGIN100125	이벤트용 리스킬 및 이벤트용 리스테트 사용 내역에 대한 로그 추가
-						//						( e-mail : [유럽] 아이템 로그 추가 ( 2010-01-25 17:33 ) 참고 )
+						//\tmulcom\tBEGIN100125\tAdded log for usage of event re-skill and event re-stat
+						//\t\t\t\t\t\t( e-mail : [Europe] Item log added ( 2010-01-25 17:33 ) reference )
 						else if( pItemElem->m_dwItemId == ITEM_INDEX( 10434, II_SYS_SYS_SCR_RECCURENCE ) && pItemElem->m_bCharged != TRUE )
 						{
 							g_DPSrvr.PutItemLog( pUser, "w", "USE_RECCURENCE_ITEM", pItemElem, 1 );
@@ -506,7 +506,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						{
 							g_DPSrvr.PutItemLog( pUser, "w", "USE_RESTATE_ITEM", pItemElem, 1 );
 						}
-						//	mulcom	END100125	이벤트용 리스킬 및 이벤트용 리스테트 사용 내역에 대한 로그 추가
+						//\tmulcom\tEND100125\tAdded log for usage of event re-skill and event re-stat
 						//////////////////////////////////////////////////////////////////////////
 					}
 				}
@@ -555,7 +555,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			break;
 
 		case IK2_POTION:
-			if( pItemProp->dwCircleTime != (DWORD)-1 )	// 상용아이템은 dwCircleTime을 썼더라. 나중에 dwSkillTime으로 통합예정.
+			if( pItemProp->dwCircleTime != (DWORD)-1 )	// Commercial items used dwCircleTime. To be unified into dwSkillTime later.
 			{
 				if( pUser->IsSMMode( SM_MAINTAIN_FP ) == FALSE && pUser->SetSMMode( SM_MAINTAIN_FP, pItemProp->dwCircleTime ) )
 				{
@@ -605,32 +605,32 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			}
 			break;
 
-		case IK2_AIRFUEL:	// 비행연료류
+		case IK2_AIRFUEL:	// Flight fuel types
 			{
-				PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( pUser->m_dwRideItemIdx );	// 빗자루 프로퍼티
+				PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( pUser->m_dwRideItemIdx );	// Broom property
 				if( pRideProp && pUser->m_pActMover->IsFly() )
 				{
-					if( pItemProp->dwItemKind3 == IK3_ACCEL )	// 가속 연료
+					if( pItemProp->dwItemKind3 == IK3_ACCEL )	// Acceleration fuel
 					{
-						pUser->m_tmAccFuel = pItemProp->dwAFuelReMax * 1000;;	// 몇초간 가속할수 있냐.
+						pUser->m_tmAccFuel = pItemProp->dwAFuelReMax * 1000;;	// How many seconds can it accelerate.
 					}
 					else
-					{	// 비행연료
-						if( pRideProp->dwItemKind3 == IK3_BOARD && pItemProp->dwItemKind3 == IK3_CFLIGHT )	// 타고있는건 보드 / 사용하려는건 빗자루용
+					{	// Flight fuel
+						if( pRideProp->dwItemKind3 == IK3_BOARD && pItemProp->dwItemKind3 == IK3_CFLIGHT )	// Riding a board / trying to use one for a broom
 						{
-							pUser->AddDefinedText( TID_GAME_COMBFUEL, "" );	// 이건 빗자루용이여~
+							pUser->AddDefinedText( TID_GAME_COMBFUEL, "" );	// This one is for brooms~
 							return FALSE;
 						}
-						else if( pRideProp->dwItemKind3 == IK3_STICK && pItemProp->dwItemKind3 == IK3_BFLIGHT )	// 타고있는건 빗자루 / 사용하려는건 보드용
+						else if( pRideProp->dwItemKind3 == IK3_STICK && pItemProp->dwItemKind3 == IK3_BFLIGHT )	// Riding a broom / trying to use one for a board
 						{
-							pUser->AddDefinedText( TID_GAME_BOARDFUEL, "" );	// 이건 보드용이여~
+							pUser->AddDefinedText( TID_GAME_BOARDFUEL, "" );	// This one is for boards~
 							return FALSE;
 						}
-						pUser->m_nFuel += pItemProp->dwFuelRe;		// 충전량.
-						if( (DWORD)( pUser->m_nFuel ) >= pRideProp->dwFFuelReMax )	// 빗자루 연료통보다 크면 끝.
+						pUser->m_nFuel += pItemProp->dwFuelRe;		// Charge amount.
+						if( (DWORD)( pUser->m_nFuel ) >= pRideProp->dwFFuelReMax )	// If larger than the broom fuel tank, done.
 							pUser->m_nFuel = pRideProp->dwFFuelReMax;
 					}
-					pUser->AddSetFuel( pUser->m_nFuel, pUser->m_tmAccFuel );		// 변화된 량을 전송. - SetPointParam에다 합쳐도 괜찮을듯?
+					pUser->AddSetFuel( pUser->m_nFuel, pUser->m_tmAccFuel );		// Send the changed amount. - might be fine to merge into SetPointParam?
 				}
 				else
 				{
@@ -642,13 +642,13 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 		case IK2_GMTEXT:
 			{
 				BOOL bGMTime = TRUE;
-				if( pItemProp->dwSkillTime != NULL_ID )		// 지속시간이 있는 아이템
+				if( pItemProp->dwSkillTime != NULL_ID )		// Item with a duration
 				{
-					if( pItemProp->dwItemKind3 == IK3_TEXT_DISGUISE )	// 변신 아이템은 비행중에는 사용할수 없음.
+					if( pItemProp->dwItemKind3 == IK3_TEXT_DISGUISE )	// Transformation items cannot be used while flying.
 					{
 						if( pUser->IsFly() )
 						{
-							pUser->AddDefinedText( TID_PK_FLIGHT_NOUSE, "" ); // 비행 중에는 사용할 수 없습니다.
+							pUser->AddDefinedText( TID_PK_FLIGHT_NOUSE, "" ); // Cannot be used while flying.
 							bGMTime = FALSE;
 						}
 						else if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pUser->GetWorld()->GetID() ) )
@@ -665,7 +665,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						}
 						else
 						{
-							pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // 사용중이어서 사용할수 없음
+							pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); // Cannot use because it is in use
 							bGMTime = FALSE;
 						}
 					}
@@ -708,26 +708,26 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			{
 //				BOOL bUseItem = FALSE;
 				DWORD dwActiveSkill = pItemProp->dwActiveSkill;
-				if( dwActiveSkill != NULL_ID )		// 추가 발동 스킬이 있다.
+				if( dwActiveSkill != NULL_ID )		// There is an additional activation skill.
 				{
-					if( pItemProp->dwActiveSkillRate == NULL_ID || xRandom(100) < pItemProp->dwActiveSkillRate )	// 발동확률에 걸렸는가.
+					if( pItemProp->dwActiveSkillRate == NULL_ID || xRandom(100) < pItemProp->dwActiveSkillRate )	// Did the activation probability hit?
 					{
 						SkillProp* pSkillProp;
 						pSkillProp = (SkillProp *)prj.GetSkillProp( dwActiveSkill );
 						if( pSkillProp )
 						{
-							if( pSkillProp->dwUseChance == WUI_TARGETINGOBJ )	// 타겟에게 사용하는 방식.
+							if( pSkillProp->dwUseChance == WUI_TARGETINGOBJ )	// Method used on the target.
 							{
 								DWORD idTarget = pUser->m_idSetTarget;
 								CMover *pTarget = prj.GetMover( idTarget );
 								if( IsValidObj( pTarget ) )
 								{
-									g_cSkillSystem->DoActiveSkill( pUser, dwActiveSkill, pItemProp->dwActiveSkillLv, pTarget );	// dwActiveSkill 발동.
+									g_cSkillSystem->DoActiveSkill( pUser, dwActiveSkill, pItemProp->dwActiveSkillLv, pTarget );	// dwActiveSkill activated.
 								}
 							}
-							else if( pSkillProp->dwUseChance == WUI_NOW )		// 자신에게만 사용하는 방식.
+							else if( pSkillProp->dwUseChance == WUI_NOW )		// Method used only on oneself.
 							{
-								g_cSkillSystem->DoActiveSkill( pUser, dwActiveSkill, pItemProp->dwActiveSkillLv, pUser );	// 발동
+								g_cSkillSystem->DoActiveSkill( pUser, dwActiveSkill, pItemProp->dwActiveSkillLv, pUser );	// Activation
 							}
 						}
 						else
@@ -739,7 +739,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			}
 			break;
 
-		case IK2_TELEPORTMAP:	// 텔레포트지도 아이템
+		case IK2_TELEPORTMAP:	// Teleport map item
 			{
 				if( g_pTeleportMapUserPointMng->OnDoUseTeleportMapItem( pUser, dwID, pItemProp ) == false )
 				{
@@ -748,7 +748,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			}
 			break;
 
-		default:	// @@@@ TODO 카인드 정리 후 버프생성 및 버프타입에 대한 컬럼 추가
+		default:	// @@@@ TODO After cleaning up kinds, add buff creation and a column for buff type
 			{
 				switch( pItemProp->dwItemKind3 )
 				{
@@ -762,7 +762,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 					DoUseSummonNPC( pUser, *pItemElem );
 					break;
 				default:
-					if( pItemProp->dwSkillTime != NULL_ID )		// 지속시간이 있는 아이템
+					if( pItemProp->dwSkillTime != NULL_ID )		// Item with a duration
 					{
 						g_xApplyItemEffect->DoApplyEffect( pUser, pUser, pItemProp );
 					}
@@ -791,8 +791,8 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 	return TRUE;
 }
 
-// pItemElem을 사용하는데 과련 정보는 PACKITEMELEM을 참조한다.
-// pItemElem은 사용한 아이템 
+// Uses pItemElem; related info refers to PACKITEMELEM.
+// pItemElem is the used item
 void	FLItemUsing::DoUsePackItem( FLWSUser* pUser, FLItemElem* pItemElem, FLPackItemProp::_T_ELEM * pPackItemElem )
 {
 	time_t t	= 0;
@@ -832,12 +832,12 @@ void	FLItemUsing::DoUsePackItem( FLWSUser* pUser, FLItemElem* pItemElem, FLPackI
 		itemElem.m_bCharged		= itemElem.GetProp()->bCharged;
 		itemElem.m_dwKeepTime	= (DWORD)t;
 
-		if ( itemElem.IsPet() ) // packItem에 펫 아이템이 들어있을 때 처리합니다.
+		if ( itemElem.IsPet() ) // Handling for when a pet item is in packItem.
 		{
 			SAFE_DELETE( itemElem.m_pPet );
 			itemElem.m_pPet= new CPet;
 			int nPetLevel = itemElem.m_nAbilityOption;
-			int nItemKind = itemElem.m_pPet->GetKind(itemElem.m_dwItemId);		// 호랑이 0, 사자 1, 토끼 2, 구미호 3, 비용 4, 그리핀 5, 말 6
+			int nItemKind = itemElem.m_pPet->GetKind(itemElem.m_dwItemId);		// Tiger 0, Lion 1, Rabbit 2, Nine-tailed fox 3, Biyong 4, Griffin 5, Horse 6
 			itemElem.m_pPet->SetKind(nItemKind);
 			itemElem.m_pPet->SetLevel(nPetLevel);
 			itemElem.m_pPet->SetExp(0);
@@ -1011,7 +1011,7 @@ BOOL	FLItemUsing::DoUseItemFood( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 			nHPMax = pUser->GetMaxPoint( pItemProp->dwDestParam[i]);
 			nMax   = pItemProp->dwAbilityMin;
 
-			if( pItemProp->dwCircleTime != -1)	// 유료아이템만 dwCircleTime으로 다 썼더라....
+			if( pItemProp->dwCircleTime != -1)	// Only paid items used dwCircleTime....
 			{
 				BOOL bRet = DoUseItemFood_SM( pUser, pItemProp, pItemElem );
 				if( bRet == FALSE )
@@ -1049,7 +1049,7 @@ BOOL	FLItemUsing::DoUseItemFood( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 						}
 						else
 						{
-							if( nHP + nPoint >= nHPMax )	// 포인트 더했을때 오바되는걸 처리.
+							if( nHP + nPoint >= nHPMax )	// Handle overflow when points are added.
 								nHP = nHPMax;
 							else
 								nHP = nHP + nPoint;
@@ -1069,10 +1069,10 @@ BOOL	FLItemUsing::DoUseItemFood( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 	return TRUE;
 }
 
-// 소스보기 헷갈리니까 유료아이템만 따로 뺏다.
+// Source was confusing to read, so paid items were separated out.
 BOOL	FLItemUsing::DoUseItemFood_SM( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItemElem* /*pItemElem*/ )
 {
-	if( !( pUser->IsSMMode( SM_MAX_HP ) || pUser->IsSMMode( SM_MAX_HP50 ) ) )		// MAXHP 버프가 없을때만 사용됨.
+	if( !( pUser->IsSMMode( SM_MAX_HP ) || pUser->IsSMMode( SM_MAX_HP50 ) ) )		// Used only when there is no MAXHP buff.
 	{
 		int nAdjParamVal = 0;
 		int nType;
@@ -1099,7 +1099,7 @@ BOOL	FLItemUsing::DoUseItemFood_SM( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLI
 	}
 	else
 	{
-		pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" );	// 사용중인 상용 아이템
+		pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" );	// Commercial item in use
 		return FALSE;
 	}
 
@@ -1139,7 +1139,7 @@ void	FLItemUsing::DoUseSummonNPC( FLWSUser* pUser, FLItemElem & ItemElem )
 		return;
 	}
 
-	if( pUser->m_oiEatPet != NULL_ID && pUser->m_dwPetId != NULL_ID )		//@ 2마리이상 펫이 소환되어있으면 소환할수 없다 ( 하드 코딩 )
+	if( pUser->m_oiEatPet != NULL_ID && pUser->m_dwPetId != NULL_ID )		//@ Cannot summon if 2 or more pets are summoned ( hard coded )
 	{
 		pUser->AddDefinedText( TID_GAME_SUMMON_NPC_FULL );
 		return;
@@ -1186,7 +1186,7 @@ BOOL	FLItemUsing::DoUseItemWarp( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 			if( idCouple > 0 )
 			{
 				// teleport
-				//sun: 11, 캐릭터 정보 통합
+				//sun: 11, Character info integration
 				const char* lpszPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerString( idCouple );
 
 				if( lpszPlayer )
@@ -1203,14 +1203,14 @@ BOOL	FLItemUsing::DoUseItemWarp( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 							return FALSE;
 						if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 							return FALSE;
-						//sun: 11, 일대일 길드 대전
+						//sun: 11, One-on-one guild war
 						if( pUser->GetWorld() && pUser->GetWorld()->GetID() >= WI_WORLD_GUILDWAR1TO1_0
 							&& pUser->GetWorld()->GetID() <= WI_WORLD_GUILDWAR1TO1_L )
 							return FALSE;
 						if( pDestUser->GetWorld() && pDestUser->GetWorld()->GetID() >= WI_WORLD_GUILDWAR1TO1_0
 							&& pDestUser->GetWorld()->GetID() <= WI_WORLD_GUILDWAR1TO1_L )
 							return FALSE;
-						//sun: 13, 레인보우 레이스
+						//sun: 13, Rainbow Race
 						if( CRainbowRaceMng::GetInstance()->IsEntry( pUser->m_idPlayer )
 							|| CRainbowRaceMng::GetInstance()->IsEntry( idCouple ) )
 						{
@@ -1241,7 +1241,7 @@ BOOL	FLItemUsing::DoUseItemWarp( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 			else
 			{
 				// carve
-				//sun: 11, 각성, 축복
+				//sun: 11, Awakening, blessing
 				pItemElem->SetCoupleId( pUser->m_idPlayer );
 
 				if( ITEM_INDEX( 3600, II_GEN_WARP_COUPLERING ) == pItemProp->dwID )
@@ -1397,7 +1397,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 		}
 		break;
-		//sun: 9, 9-10차 펫
+		//sun: 9, 9-10th pet
 	case ITEM_INDEX( 21034, II_SYS_SYS_SCR_PET_LIFE ):
 	case ITEM_INDEX( 26562, II_SYS_SYS_SCR_PET_LIFE02 ):
 		{
@@ -1487,7 +1487,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 	case ITEM_INDEX( 30057, II_CHR_SYS_SCR_PSKILLFULL1 ):
 		{
 			if( !( pUser->IsSMMode( SM_PARTYSKILL1 ) || pUser->IsSMMode( SM_PARTYSKILL15 ) || pUser->IsSMMode( SM_PARTYSKILL30 ) ) )
-				//sun: 12, 파스킬 아이템 수정
+				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL1, pItemProp->dwCircleTime );
 //				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
@@ -1504,7 +1504,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 	case ITEM_INDEX( 10214, II_CHR_SYS_SCR_PSKILLFULL15 ):
 		{
 			if( !( pUser->IsSMMode( SM_PARTYSKILL1 ) || pUser->IsSMMode( SM_PARTYSKILL15 ) || pUser->IsSMMode( SM_PARTYSKILL30 ) ) )
-				//sun: 12, 파스킬 아이템 수정
+				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL15, pItemProp->dwCircleTime );
 //				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
@@ -1521,7 +1521,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 	case ITEM_INDEX( 10215, II_CHR_SYS_SCR_PSKILLFULL30 ):
 		{
 			if( !( pUser->IsSMMode( SM_PARTYSKILL1 ) || pUser->IsSMMode( SM_PARTYSKILL15 ) || pUser->IsSMMode( SM_PARTYSKILL30 ) ) )
-				//sun: 12, 파스킬 아이템 수정
+				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL30, pItemProp->dwCircleTime );
 //				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
@@ -1623,7 +1623,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			pParty = g_PartyMng.GetParty( pUser->GetPartyId() );
 			if( pParty )
 			{
-				if( pParty->m_nLevel < MAX_PARTYLEVEL )	// 단막극단일때만 사용가능
+				if( pParty->m_nLevel < MAX_PARTYLEVEL )	// Usable only with a short-term party
 					pParty->SetPartyLevel( pUser, 10, 180, 0 );
 				else
 					nResult = 1;
@@ -1698,17 +1698,17 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		}
 		break;
 
-	case ITEM_INDEX( 10467, II_SYS_SYS_SCR_GLVCHEER ):	// 응원의 흰 장갑
-	case ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ):	// "보호의 두루마리"		
-		//sun: 9,10차 제련 __ULTIMATE
-	case ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ): // " 보호의 두루마리(최상급)
-		//sun: 11, 채집 시스템
-	case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):	// "제련의 두루마리"	
-	case ITEM_INDEX( 26200, II_SYS_SYS_SCR_SUPERLEADERPARTY ):	// "단장의 축복"		
-	case ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ):	// "제련 두루마리(진)"
+	case ITEM_INDEX( 10467, II_SYS_SYS_SCR_GLVCHEER ):	// White Gloves of Cheer
+	case ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ):	// "Protection Scroll"\t\t
+		//sun: 9,10th refine __ULTIMATE
+	case ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ): // "Protection Scroll (Highest grade)"
+		//sun: 11, Gathering system
+	case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):	// "Refine Scroll"\t
+	case ITEM_INDEX( 26200, II_SYS_SYS_SCR_SUPERLEADERPARTY ):	// "Leader's Blessing"\t\t
+	case ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ):	// "Refine Scroll (True)"
 	case ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ):	// "Font Edit"		
-	case ITEM_INDEX( 10477, II_SYS_SYS_SCR_SKLINSTRUCT ):	// "기술의 전수자"
-	case ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ):	// 속성 제련의 두루마리
+	case ITEM_INDEX( 10477, II_SYS_SYS_SCR_SKLINSTRUCT ):	// "Skill Transferor"
+	case ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ):	// Attribute refining scroll
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	case ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT ):
 #endif
@@ -1723,7 +1723,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 		}
 		break;
-		//	mulcom	BEGIN100405	각성 보호의 두루마리
+		//\tmulcom\tBEGIN100405\tAwakening Protection Scroll
 	case	ITEM_INDEX( 26961, II_SYS_SYS_SCR_AWAKESAFE ):
 		{
 			if( pUser->HasBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ) ) )
@@ -1736,13 +1736,13 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 		}
 		break;
-		//	mulcom	END100405	각성 보호의 두루마리
+		//\tmulcom\tEND100405\tAwakening Protection Scroll
 
-		//sun: 9, 9-10차 펫
+		//sun: 9, 9-10th pet
 	case ITEM_INDEX( 21032, ITEM_INDEX( 21032, II_SYS_SYS_SCR_PET_TONIC_A ) ):
 	case ITEM_INDEX( 21033, ITEM_INDEX( 21033, II_SYS_SYS_SCR_PET_TONIC_B ) ):
-		//sun: 12, 펫 각성
-		nResult		= DoUseItemPetTonic( pUser, pItemElem );	// 펫 영양제 사용
+		//sun: 12, Pet awakening
+		nResult		= DoUseItemPetTonic( pUser, pItemElem );	// Use pet nutrient
 		break;
 
 	case ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ):
@@ -1767,7 +1767,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		}
 		break;
 
-	case ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ):		// "귀환의 두루마리"		
+	case ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ):		// "Scroll of Return"\t\t
 		{
 			if( pUser->IsPlayer() )
 			{
@@ -1782,14 +1782,14 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 						return 0;
 
 					D3DXVECTOR3 vPos = pUser->GetPos();
-					//클락워크 돔/ 케바라스에서는 이 아이템을 사용할 수 없으며 만약 사용하려 시도 시 '이 지역은 제한 지역이므로 아이템을 사용할 수 없습니다.'라는 메시지를 출력한다
+					//This item cannot be used in Clockworks Dome / Kebaras, and if use is attempted, the message 'This is a restricted area, so items cannot be used.' is output
 					if( pWorld->GetID() == WI_WORLD_GUILDWAR || pWorld->GetID() == WI_WORLD_KEBARAS || prj.IsGuildQuestRegion( pWorld->GetID(), vPos ) )
 					{			
 						pUser->AddDefinedText( TID_GAME_LIMITZONE_USE );
 						return 0;
 					}
 
-					//sun: 11, 일대일 길드 대전
+					//sun: 11, One-on-one guild war
 					if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 					{
 						pUser->AddDefinedText( TID_GAME_LIMITZONE_USE );
@@ -1798,9 +1798,9 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 
 					pUser->SetReturnPos( vPos );
 
-					//1.귀환모드로 설정 
+					//1. Set to return mode
 					g_xApplyItemEffect->DoApplyEffect( pUser, pUser, pItemProp );
-					//2. 선택된 마을로 이동 
+					//2. Move to the selected town
 					LPCTSTR lpszKey = pUser->m_lpszVillage;
 					if( lpszKey )
 					{
@@ -1861,20 +1861,20 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			if( nState != 0 )
 			{
 				DWORD dwMsgId = 0;
-				if( nState == 1 )	// 거래중
+				if( nState == 1 )	// Trading
 					dwMsgId = TID_GAME_TRADE_NOTUSE;
-				else if( nState == 2 ) // 죽음
+				else if( nState == 2 ) // Dead
 					dwMsgId = TID_GAME_DIE_NOTUSE;
-				else if( nState == 3 ) // 개인상점 중
+				else if( nState == 3 ) // In a private shop
 					dwMsgId = TID_GAME_VENDOR_NOTUSE;
-				else if( nState == 4 ) // 전투중
+				else if( nState == 4 ) // In combat
 					dwMsgId = TID_GAME_ATTACK_NOTUSE;
-				else if( nState == 5 ) // 비행중
+				else if( nState == 5 ) // Flying
 					dwMsgId = TID_GAME_FLY_NOTUSE;
 
 				pUser->AddDefinedText( TID_GAME_STATE_NOTUSE , "\"%s\"", prj.GetText( dwMsgId ) );
 			}
-			//sun: 11, 일대일 길드 대전
+			//sun: 11, One-on-one guild war
 			else if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 			{
 				pUser->AddDefinedText( TID_GAME_STATE_NOTUSE , "\"%s\"", prj.GetText( TID_GAME_ATTACK_NOTUSE ) );
@@ -1887,22 +1887,22 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		}
 		break;
 
-		//sun: 수표 기능 페린 관련
+		//sun: Check function Perin related
 	case ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ):
 		{
 			int nState = pUser->GetSummonState();
 			if( nState != 0 )
 			{
 				DWORD dwMsgId = 0;
-				if( nState == 1 )	// 거래중
+				if( nState == 1 )	// Trading
 					dwMsgId = TID_GAME_TRADE_NOTUSE;
-				else if( nState == 2 ) // 죽음
+				else if( nState == 2 ) // Dead
 					dwMsgId = TID_GAME_DIE_NOTUSE;
-				else if( nState == 3 ) // 개인상점 중
+				else if( nState == 3 ) // In a private shop
 					dwMsgId = TID_GAME_VENDOR_NOTUSE;
-				else if( nState == 4 ) // 전투중
+				else if( nState == 4 ) // In combat
 					dwMsgId = TID_GAME_ATTACK_NOTUSE;
-				else if( nState == 5 ) // 비행중
+				else if( nState == 5 ) // Flying
 					dwMsgId = TID_GAME_FLY_NOTUSE;
 
 				pUser->AddDefinedText( TID_GAME_STATE_NOTUSE , "\"%s\"", prj.GetText( dwMsgId ) );
@@ -1920,7 +1920,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				{
 					pUser->AddGold(100000000,true);
 
-					// chipi080711 - 페린사용 로그
+					// chipi080711 - Perin usage log
 					LogItemInfo aLogItem;
 					//aLogItem.Action = "C";
 					//aLogItem.SendName = pUser->GetName();
@@ -1986,8 +1986,8 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				pUser->ReStateOneLow( 3 );
 		}
 		break;
-	case ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ):	// 악세사리 보호의 두루마리
-	case ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ):	// 악세사리 보호의 두루마리
+	case ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ):	// Accessory protection scroll
+	case ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ):	// Accessory protection scroll
 		{
 			if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) ) ||
 				pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) ) )
@@ -2067,8 +2067,8 @@ BOOL	FLItemUsing::DoUseItemSexChange( FLWSUser* pUser, int nFace )
 	pUser->SetTypeIndex( D3DDEVICE, OT_MOVER, dwIndex );
 	pUser->ResetScale();
 	pUser->SetMotion( MTI_WALK );
-	//RedoEquip( FALSE );		// chipi_091125 제거
-	pUser->RedoEquip( FALSE, FALSE );	// chipi_091125 추가 - 악세사리, 무기 등의 아이템은 착용 상태로 트랜지가 가능한데 능력치를 다시(중복) 적용시키는 문제가 있었다.
+	//RedoEquip( FALSE );\t\t// chipi_091125 removed
+	pUser->RedoEquip( FALSE, FALSE );	// chipi_091125 added - Items like accessories and weapons can be transformed while equipped, but there was a problem of reapplying (duplicating) the stats.
 	pUser->UpdateLocalMatrix();
 
 	// 3.
@@ -2078,16 +2078,16 @@ BOOL	FLItemUsing::DoUseItemSexChange( FLWSUser* pUser, int nFace )
 	pUser->m_dwHeadMesh	= (DWORD)nFace;
 	g_xWSUserManager->AddChangeFace( pUser->m_idPlayer, (DWORD)nFace );
 
-	//sun: 11, 캐릭터 정보 통합
+	//sun: 11, Character info integration
 	g_dpDBClient.SendUpdatePlayerData( pUser );
 
 	return TRUE;
 }
 
-// IK2_BLINKWING의 처리.
+// Handling of IK2_BLINKWING.
 BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, BOOL bUse )
 {
-	if( pUser->m_pActMover->IsSit() ) // 2005.12.08 raiders 앉아 있으면 안되게 
+	if( pUser->m_pActMover->IsSit() ) // 2005.12.08 raiders must not work while sitting
 		return FALSE;
 
 	if( pUser->IsStateMode( STATE_BASEMOTION_MODE ) ) 
@@ -2102,7 +2102,7 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 // 	if( pUser->GetWorld()->m_dwWorldID == WI_WORLD_GUILDWAR )
 // 		return FALSE;
 // 
-// 	//sun: 11, 일대일 길드 대전
+// \t//sun: 11, One-on-one guild war
 // 	if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
 // 	{
 // 		if( pUser->IsPlayer() )
@@ -2110,7 +2110,7 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 // 		return FALSE;
 // 	}
 // 
-// 	//sun: 12, 비밀의 방
+// \t//sun: 12, Secret Room
 // 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( pUser ) )
 // 	{
 // 		if( pUser->IsPlayer() )
@@ -2118,7 +2118,7 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 // 		return FALSE;
 // 	}
 // 
-// 	//sun: 13, 레인보우 레이스
+// \t//sun: 13, Rainbow Race
 // 	if( CRainbowRaceMng::GetInstance()->IsEntry( pUser->m_idPlayer ) )
 // 	{
 // 		if( pUser->IsPlayer() )
@@ -2126,8 +2126,8 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 // 		return FALSE;
 // 	}
 // 
-// 	//sun: 13, 하우징 시스템
-// 	if( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )	// 하우징에서는 블링크윙 금지.
+// \t//sun: 13, Housing system
+// \tif( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )\t// Blinkwing prohibited in housing.
 // 		return FALSE;
 
 	if( !canUseTeleportation( pUser ) ) {
@@ -2218,11 +2218,11 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 	return TRUE;
 }
 
-//sun: 12, 펫 각성
-// 펫 영양제 사용
+//sun: 12, Pet awakening
+// Use pet nutrient
 int		FLItemUsing::DoUseItemPetTonic( FLWSUser* pUser, FLItemElem* pItemElem )
 {
-	// 펫 영양제 두 종류를 섞어서 사용할 수 없다
+	// The two kinds of pet nutrient cannot be mixed
 	if( ( pItemElem->m_dwItemId == ITEM_INDEX( 21032, II_SYS_SYS_SCR_PET_TONIC_A ) && pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 21033, II_SYS_SYS_SCR_PET_TONIC_B ) ) )
 		|| ( pItemElem->m_dwItemId == ITEM_INDEX( 21033, II_SYS_SYS_SCR_PET_TONIC_B ) && pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 21032, II_SYS_SYS_SCR_PET_TONIC_A ) ) )
 		)
@@ -2230,13 +2230,13 @@ int		FLItemUsing::DoUseItemPetTonic( FLWSUser* pUser, FLItemElem* pItemElem )
 		return 2;
 	}
 
-	// 시간 오버플로우 막기
+	// Prevent time overflow
 	DWORD dwCurr	= ::timeGetTime();
 	IBuff* pBuff	= pUser->m_buffs.GetBuff( BUFF_ITEM, (WORD)( pItemElem->m_dwItemId ) );
 	if( pBuff && static_cast<int>( pItemElem->GetProp()->dwSkillTime ) > static_cast<int>( pItemElem->GetProp()->dwSkillTime + ( pBuff->GetTotal() - ( dwCurr - pBuff->GetInst() ) ) ) )
 		return 1;
 
-	// 효과 적용
+	// Apply effect
 	g_xApplyItemEffect->DoApplyEffect( pUser, pUser, pItemElem->GetProp() );
 	return 0;
 }
@@ -2250,7 +2250,7 @@ int		FLItemUsing::DoUseItemFeedPocket( FLWSUser* pUser, FLItemElem* pPocket )
 		pUser->AddDefinedText( TID_GAME_DONOTUSE_PETPOCKET );
 		return	4;
 	}
-	// 활성화 검사
+	// Activation check
 	if( pUser->HasBuff( BUFF_ITEM, (WORD)( pPocket->m_dwItemId ) ) )
 	{
 		if( pPocket->m_dwKeepTime != 0 )
@@ -2264,7 +2264,7 @@ int		FLItemUsing::DoUseItemFeedPocket( FLWSUser* pUser, FLItemElem* pPocket )
 	else
 	{
 		PT_ITEM_SPEC pProp	= pPocket->GetProp();
-		if( pPocket->m_dwKeepTime == 0 )	// 만료 시간이 설정되어 있지 않으므로 최초 사용이다.
+		if( pPocket->m_dwKeepTime == 0 )	// No expiry time is set, so this is the first use.
 		{
 			DWORD dwMax	= pUser->m_Inventory.GetMax();
 			FLItemElem* pItemElem;
@@ -2277,7 +2277,7 @@ int		FLItemUsing::DoUseItemFeedPocket( FLWSUser* pUser, FLItemElem* pPocket )
 					&& !pItemElem->IsFlag( FLItemElem::expired )
 					)
 				{
-					// 기간이 만료되지 않은 동일 아이템이 존재하여 사용할 수 없다.
+					// Cannot use because an identical item whose period has not expired exists.
 					pUser->AddDefinedText( TID_GAME_DONOTUSE_PETPOCKET, "" );
 					nResult = 4;
 					return nResult;
@@ -2323,7 +2323,7 @@ bool	FLItemUsing::canUseTeleportation( FLWSUser* pUser ) const
 
 	/************************************************************************/
 	/*
-	사용할 수 없는 지역인가..
+	Is this an area where it cannot be used..
 	*/
 	const DWORD userWorldID	= pWorld->GetID();
 
@@ -2347,7 +2347,7 @@ bool	FLItemUsing::canUseTeleportation( FLWSUser* pUser ) const
 
 	/************************************************************************/
 	/*
-	사용할 수 없는 상태인가..
+	Is this a state where it cannot be used..
 	*/
 	if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) ) {
 		pUser->AddDefinedText( TID_MMI_NOT_USE_GUILDBATTLE );
@@ -2368,16 +2368,16 @@ bool	FLItemUsing::canUseTeleportation( FLWSUser* pUser ) const
 	return true;
 }
 
-// 아이템을 사용하는 시점에 호출된다. 
+// Called at the moment the item is used.
 void	FLItemUsing::OnAfterUseItem( FLWSUser* pUser, const PT_ITEM_SPEC pItemProp )
 {
 	if( pItemProp == NULL )
 		return;
 
 	D3DXVECTOR3 sPos = D3DXVECTOR3(0.0f,0.0f,0.0f);
-	DWORD dwSfxID = pItemProp->dwSfxObj3;		// 아이템 사용시에 생성될 이펙트
+	DWORD dwSfxID = pItemProp->dwSfxObj3;		// Effect generated when the item is used
 
-	if(	pItemProp->dwItemKind3 == IK3_MAGICTRICK ) // 이펙트 아이템류
+	if(	pItemProp->dwItemKind3 == IK3_MAGICTRICK ) // Effect item types
 	{
 		float	fTheta = D3DXToRadian( pUser->GetAngle() );
 		switch( pItemProp->dwID )
@@ -2387,7 +2387,7 @@ void	FLItemUsing::OnAfterUseItem( FLWSUser* pUser, const PT_ITEM_SPEC pItemProp 
 		case ITEM_INDEX( 10221, II_CHR_MAG_TRI_ROCKETBOMB ):
 		case ITEM_INDEX( 10222, II_CHR_MAG_TRI_HEARTBOMB ):
 		case ITEM_INDEX( 10224, II_CHR_MAG_TRI_TWISTERBOMB ):
-			sPos.x = pUser->GetPos().x + sinf(fTheta) * 3.0f;			// 바라보는 방향 1미터 앞에다 발생시킴.
+			sPos.x = pUser->GetPos().x + sinf(fTheta) * 3.0f;			// Generate 1 meter in front of the facing direction.
 			sPos.z = pUser->GetPos().z + -cosf(fTheta) * 3.0f;
 			sPos.y = pUser->GetPos().y + 1.5f;
 			sPos.y = pUser->GetWorld()->GetUnderHeight( D3DXVECTOR3(sPos.x,sPos.y,sPos.z) );
@@ -2404,7 +2404,7 @@ void	FLItemUsing::OnAfterUseItem( FLWSUser* pUser, const PT_ITEM_SPEC pItemProp 
 	}
 
 	if( dwSfxID != NULL_ID )		
-		g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxID, sPos.x, sPos.y, sPos.z );	// 절대좌표로 하자.
+		g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxID, sPos.x, sPos.y, sPos.z );	// Use absolute coordinates.
 
 	pUser->SetHonorAdd(pItemProp->dwID,HI_USE_ITEM);
 }
@@ -2423,12 +2423,12 @@ void	FLItemUsing::CompleteUseItem( FLWSUser* pUser, DWORD dwId )
 	}
 
 	//////////////////////////////////////////////////////////////////////////
-	// 아이템 사용 후 동작
+	// Behavior after item use
 	OnAfterUseItem( pUser, pItemProp );	// raiders 06.04.20
 
 	pItemElem->UseItem();			// --m_nItemNum;
 
-	if( pItemElem->m_bCharged == TRUE || pItemProp->bCharged == TRUE )		// 상용화 아이템 로그
+	if( pItemElem->m_bCharged == TRUE || pItemProp->bCharged == TRUE )		// Commercial item log
 	{
 		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );		
 	}
@@ -2436,15 +2436,15 @@ void	FLItemUsing::CompleteUseItem( FLWSUser* pUser, DWORD dwId )
 	CHAR cUIParam = UI_NUM;
 
 	DWORD dwGroup = pUser->m_cooltimeMgr.GetGroup( pItemProp );
-	if( dwGroup )	// 쿨타임 아이템이면 사용시각을 기록한다.
+	if( dwGroup )	// If it is a cooldown item, record the time of use.
 	{
 		pUser->m_cooltimeMgr.SetTime( dwGroup, pItemProp->GetCoolTime() );	
 		cUIParam = UI_COOLTIME;
 	}
 
-	pUser->UpdateItem( (BYTE)( dwId ), cUIParam, pItemElem->m_nItemNum );	// 갯수가 0이면  아이템 삭제 , 전송 
+	pUser->UpdateItem( (BYTE)( dwId ), cUIParam, pItemElem->m_nItemNum );	// If the count is 0, delete item, send
 
-	// 사용시 귀속 처리
+	// Bind on use
 	if( pItemElem != NULL && pItemElem->m_nItemNum > 0 )
 	{
 		if( pItemProp->nBindCondition == BIND_CONDITION_USE
@@ -2478,7 +2478,7 @@ bool FLItemUsing::UnbindPeriodLock( FLWSUser & kUser, FLItemElem & kItemElem )
 
 	if( kItemElem.m_dwKeepTime != 0 )
 	{
-		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );	//이미 해제 되어 있거나 해제 할수 없는 아이템 입니다.
+		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );	//This item is already unsealed or cannot be unsealed.
 		return false;
 	}
 

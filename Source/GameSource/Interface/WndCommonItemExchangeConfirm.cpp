@@ -4,7 +4,7 @@
 #include "WndCommonItemExchangeConfirm.h"
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndCommonItemExchangeConfirm::CWndCommonItemExchangeConfirm()
 :	m_pWndEditCount( NULL )
@@ -16,7 +16,7 @@ CWndCommonItemExchangeConfirm::CWndCommonItemExchangeConfirm()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndCommonItemExchangeConfirm::~CWndCommonItemExchangeConfirm()
 {
@@ -24,8 +24,8 @@ CWndCommonItemExchangeConfirm::~CWndCommonItemExchangeConfirm()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, created window ID
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchangeConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -36,8 +36,8 @@ BOOL CWndCommonItemExchangeConfirm::Initialize( CWndBase* pWndParent, DWORD dwWn
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Update initialization
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchangeConfirm::OnInitialUpdate() 
@@ -60,9 +60,9 @@ void CWndCommonItemExchangeConfirm::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 교환 정보 설정
-// param	: MMI 정의 인덱스
-// return	: 예 / 아니요
+// Set item exchange info
+// param	: MMI definition index
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchangeConfirm::SetItemExchangeInfo(const DWORD dwMMIDefineIndex, const int nSelectedIndex, const int PossibleMaxExchangeCount)
 {
@@ -94,7 +94,7 @@ bool CWndCommonItemExchangeConfirm::SetItemExchangeInfo(const DWORD dwMMIDefineI
 
 
 //---------------------------------------------------------------------------------------------
-// 아이템 개수 입력 처리
+// Handle item quantity input
 // param	: void
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
@@ -114,8 +114,8 @@ BOOL CWndCommonItemExchangeConfirm::ProcessInputCount()
 
 
 //---------------------------------------------------------------------------------------------
-// 자식으로 부터 메시지 전달
-// param	: 메시지, 아이디, 결과
+// Message passed from child
+// param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchangeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 

@@ -115,7 +115,7 @@ void CWndTooltip::OnInitialUpdate()
 	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 	if( pWndChat )
 	{
-		//최초 위치
+		//Initial position
 		CRect rect = pWndChat->GetWndRect( );
 		Move( rect.right + 10, rect.top );
 	}
@@ -123,10 +123,10 @@ void CWndTooltip::OnInitialUpdate()
 	InitTexture( );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndTooltip::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TOOLTIP_LINKEDITEM, WBS_KEY, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -134,7 +134,7 @@ BOOL CWndTooltip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	switch( nID )
 	{
-	case WTBID_CLOSE:	//툴팁은 종료메세지를 후킹해서 실제로 Destroy하지않고 감춘다.
+	case WTBID_CLOSE:	//The tooltip hooks the close message and hides itself instead of actually destroying.
 		SetVisible( FALSE );
 		nID = 0;
 		break;
@@ -156,14 +156,14 @@ CWndTooltip* CWndTooltip::_GetThis( )
 	{
 		stWnd.Initialize();
 		bInit = TRUE;
-	//	stWnd.SetVisible( FALSE );	//최초는 감춰둔다.
+	//	stWnd.SetVisible( FALSE );	//Hide it initially.
 	}
 	return &stWnd;
 }
 
 BOOL CWndTooltip::ShowTooltip( FLItemBase* pItemBase )
 {
-	SetVisible( TRUE );	//이렇게 해줘야 사이즈 변경이 제대로 먹는다.--;
+	SetVisible( TRUE );	//Must do it this way for the size change to take effect properly.--;
 
 	if( FALSE == UpdateData( pItemBase ) )
 	{
@@ -194,14 +194,14 @@ BOOL CWndTooltip::UpdateData( FLItemBase* pItemBase )
 	
 	m_rectRender = CRect( 0, 0, size.cx + 20, size.cy + 80 + ( 2 * ( size.cy / CWndBase::m_Theme.m_pFontText->GetMaxHeight() ) ) );
 
-	//적은 설명으로 인해 윈도가 너무 작아지는걸 방지
+	//Prevents the window from becoming too small due to a short description
 	if( m_rectRender.Width() < 160 )
 		m_rectRender.right = m_rectRender.left + 160;
 	if( m_rectRender.Height() < 100 )
 		m_rectRender.bottom = m_rectRender.top + 100;
 	this->SetWndSize( m_rectRender.Width(), m_rectRender.Height() );
 
-	//채팅윈도 Bottom을 기준으로 본윈도 높이만큼 y조정
+	//Adjust y by this window's height, based on the chat window Bottom
 	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 	if( pWndChat )
 	{
@@ -257,7 +257,7 @@ void CWndTooltip::CheckExtraInfo( FLItemBase* pItemBase )
 
 		m_nAdded = 1;
 
-		//무기 피어싱
+		//Weapon piercing
 		m_nSlot = ((FLItemElem*)pItemBase)->GetUltimatePiercingSize();
 		for(int i=0; i<m_nSlot; i++)
 		{
@@ -309,7 +309,7 @@ void CWndTooltip::CheckExtraInfo( FLItemBase* pItemBase )
 
 	if( m_nSlot > 0  )
 	{
-		m_rectRender.bottom += 40; // 보석슬롯만큼 늘려준다.
+		m_rectRender.bottom += 40; // Extend by the number of jewel slots.
 		this->SetWndSize( m_rectRender.Width(), m_rectRender.Height() );
 	}
 }

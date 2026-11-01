@@ -250,22 +250,22 @@ BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )
 	if( !IsValidObj( pRequest ) || !IsValidObj( pTarget ) )
 		return FALSE;
 
-	// 나의 사제포인트가 0 미만이면 안됨
+	// My master-disciple points must not be below 0
 	if( pRequest->GetCampusPoint() < 0 )
 	{
 		pRequest->AddDefinedText( TID_GAME_TS_WANTMYTSP );
 		return FALSE;
 	}
-	// 상대방의 사제포인트가 0 미만이면 안됨
+	// The other party's master-disciple points must not be below 0
 	if( pTarget->GetCampusPoint() < 0 )
 	{
 		pRequest->AddDefinedText( TID_GAME_TS_WANTYOURTSP );
 		return FALSE;
 	}
-	// 사제맺기를 신청한 유저가 스승일 때
+	// When the user who requested the master-disciple bond is the master
 	if( IsMasterLevel( pRequest ) && IsPupilLevel( pTarget ) )
 	{
-		// 사제 퀘스트를 안했다면 안됨
+		// Not allowed if the master-disciple quest was not done
 		if( !IsCompleteCampusQuest( pRequest ) )
 		{
 			pRequest->AddDefinedText( TID_GAME_TS_NOTQUEST, "\"%s\"", pRequest->GetName() );
@@ -274,14 +274,14 @@ BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )
 		CCampus* pCampus = GetCampus( pRequest->GetCampusId() );
 		if( pCampus )
 		{
-			// 동시에 받을 수 있는 제자의 수를 넘으면 안됨
+			// Not allowed if the number of disciples that can be accepted at once is exceeded
 			if( pCampus->GetPupilNum() >= GetMaxPupilNum( pRequest ) )
 			{
 				pRequest->AddDefinedText( TID_GAME_TS_FULLSTUDENT, "\"%s\"", pRequest->GetName() );
 				return FALSE;
 			}
 		}
-		// 상대방이 사제관계를 맺고 있으면 안됨
+		// Not allowed if the other party already has a master-disciple relationship
 		if( GetCampus( pTarget->GetCampusId() ) )
 		{
 			pRequest->AddDefinedText( TID_GAME_TS_ALREADY, "\"%s\"", pTarget->GetName() );
@@ -289,16 +289,16 @@ BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )
 		}
 		return TRUE;
 	}
-	// 사제맺기를 신청한 유저가 제자일 때
+	// When the user who requested the master-disciple bond is the disciple
 	else if( IsPupilLevel( pRequest ) && IsMasterLevel( pTarget ) )
 	{
-		// 사제관계를 맺고 있으면 안됨
+		// Not allowed if already in a master-disciple relationship
 		if( GetCampus( pRequest->GetCampusId() ) )
 		{
 			pRequest->AddDefinedText( TID_GAME_TS_ALREADY, "\"%s\"", pRequest->GetName() );
 			return FALSE;
 		}
-		// 상대방이 사제 퀘스트를 안했다면 안됨
+		// Not allowed if the other party has not done the master-disciple quest
 		if( !IsCompleteCampusQuest( pTarget ) )
 		{
 			pRequest->AddDefinedText( TID_GAME_TS_NOTQUEST, "\"%s\"", pTarget->GetName() );
@@ -307,7 +307,7 @@ BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )
 		CCampus* pCampus = GetCampus( pTarget->GetCampusId() );
 		if( pCampus )
 		{
-			// 상대방이 동시에 받을 수 있는 제자의 수를 넘으면 안됨
+			// Not allowed if the other party exceeds the number of disciples they can accept at once
 			if( pCampus->GetPupilNum() >= GetMaxPupilNum( pTarget ) )
 			{
 				pRequest->AddDefinedText( TID_GAME_TS_FULLSTUDENT, "\"%s\"", pTarget->GetName() );
@@ -316,7 +316,7 @@ BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )
 		}
 		return TRUE;
 	}
-	// 이도 저도 아닐때...
+	// Neither case...
 	else
 		pRequest->AddDefinedText( TID_GAME_TS_NOTLEVEL );
 	return FALSE;
@@ -441,7 +441,7 @@ void CCampusHelper::SetLevelUpReward( FLWSUser* pUser )
 			g_dpDBClient.SendUpdateCampusPoint( pCampus->GetMaster(), pReward->nMasterReward, TRUE, 'L' );
 			g_dpDBClient.SendUpdateCampusPoint( pUser->m_idPlayer, pReward->nPupilReward, TRUE, 'L' );
 		}
-		// 제자의 레벨이 졸업가능한 레벨이 되는 경우 사제관계 해지
+		// Dissolve the master-disciple relationship if the disciple's level reaches the graduation level
 		if( pUser->GetLevel() >= COMPLETE_PUPIL_LEVEL )
 			g_dpDBClient.SendRemoveCampusMember( pCampus->GetCampusId(), pUser->m_idPlayer );
 	}

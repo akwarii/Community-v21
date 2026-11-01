@@ -1,7 +1,7 @@
 
 #pragma once
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 #include "Housing.h"
 
 struct HOUSING_ITEM
@@ -12,9 +12,9 @@ struct HOUSING_ITEM
 	BOOL		m_bDeploy;
 	int			m_nType;
 	int			m_nIndex;
-	DWORD		dwItemId;		// 아이템 ID
+	DWORD		dwItemId;		// Item ID
 
-	int			m_nSlotIndex;		//서버에서 관리하는 가구벡터 인덱스 
+	int			m_nSlotIndex;		//Furniture vector index managed by the server
 	D3DXVECTOR3 m_vPos;
 	float		m_fAngle;
 	int			m_nTeleIndex;
@@ -29,11 +29,11 @@ struct HOUSING_ITEM
 class CWndHousing : public CWndNeuz 
 {
 private:
-	// 서버에서 주는 정보
+	// Information given by the server
 	std::vector<HOUSINGINFO>		m_vecItem;
-	// 실제 창에서 쓰일 정보들
+	// Information used in the actual window
 	std::vector<HOUSING_ITEM>	m_mapItem;
-	// 소팅 타입
+	// Sort type
 	int						m_nSortType;
 	BOOL					m_bIsGreater;
 	int						m_nSelected;
@@ -62,7 +62,7 @@ public:
 
 class CWndGHouseShowOneUnit : public CWndNeuz			
 {
-	// 설치 재설치중 대상정보를 출력해주는 ...
+	// Outputs target info during install / reinstall ...
 public:
 	CWndGHouseShowOneUnit( );
 	virtual ~CWndGHouseShowOneUnit( );
@@ -78,12 +78,12 @@ protected:
 };
 
 
-static const int GH_MAX_VIEW_CAPACITY = 7;	//리스트에서 보여줄 최대 허용량
+static const int GH_MAX_VIEW_CAPACITY = 7;	//Maximum number allowed to be shown in the list
 
 class CWndGuildHousing : public CWndNeuz
 {
 public:
-	enum GH_SECTION		// 구분 ( 해당 속성만 리스트에서 보여준다. )
+	enum GH_SECTION		// Category ( only items with that attribute are shown in the list. )
 	{
 		GS_ALL, 
 		GS_FURNITURE,
@@ -112,7 +112,7 @@ protected:
 	void UpdateIRButton( );			//IR: Install/Recall
 	void UpdateSortTextColor( int oldType, int newType );
 	void SetEnableInstallBtns( BOOL bEnable );
-	void CheckChannel( );	// 설치 해체등이 가능한 채널인지 검사 & 출력 
+	void CheckChannel( );	// Checks whether the channel allows install / removal etc. & outputs the result
 	void FixScrollBar( const int nSelected );
 	void AutoAddingComboItems( );
 
@@ -140,7 +140,7 @@ protected:
 };
 
 
-struct GHBidData	//길드하우스 입찰 데이터
+struct GHBidData	//Guild house bid data
 {
 	GHBidData( ) { Init(); }
 	void Init() { _id = 0, _name.Empty(), _cGuildList.clear(), _nBidMinPenya = 0; }
@@ -148,8 +148,8 @@ struct GHBidData	//길드하우스 입찰 데이터
 	DWORD _id;
 	CString _name;
 
-	std::vector< DWORD > _cGuildList;	//입찰한 길드목록
-	int _nBidMinPenya;				//최소 입찰금액
+	std::vector< DWORD > _cGuildList;	//List of guilds that bid
+	int _nBidMinPenya;				//Minimum bid amount
 };
 
 typedef std::vector<GHBidData>				GHBidDataContainer;
@@ -157,7 +157,7 @@ typedef GHBidDataContainer::iterator	GHBidDataIter;
 
 class CWndGuildHouseBid : public CWndNeuz			
 {
-	//길드하우스 입찰 
+	//Guild house bid
 public:
 	CWndGuildHouseBid( );
 	virtual ~CWndGuildHouseBid( );
@@ -168,11 +168,11 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
 
 	void SetEnableWindow_Apply( BOOL bEnable, BOOL bWait = FALSE );
-	void ResetInputMoneyWindows( );				//입력창 "0"으로 초기화
-	void RequestCurrHouseInfo( );				//현재 보고있는 하우스 세부정보 요청
+	void ResetInputMoneyWindows( );				//Reset the input box to "0"
+	void RequestCurrHouseInfo( );				//Request details of the house currently being viewed
 
-	void RefreshWnd_HouseList( );	//메인정보 갱신 및 그 외의 윈도우 초기화
-	void RefreshWnd_HouseInfo( );	//메인정보 이외의 정보 갱신
+	void RefreshWnd_HouseList( );	//Refresh main info and reset the other windows
+	void RefreshWnd_HouseInfo( );	//Refresh info other than the main info
 	void UpdateData_HouseList( DWORD houseID, const TCHAR* szName );
 	void UpdateData_HouseInfo( DWORD houseID, const int nMinPenya, __int64 nTnederPenya, std::vector< DWORD >& guildIDs );
 
@@ -182,7 +182,7 @@ public:
 
 protected:
 	GHBidDataContainer _cBidDatas;
-	__int64 m_n64TenderPenya;	//내 길드의 입찰금 
+	__int64 m_n64TenderPenya;	//My guild's bid amount
 	BOOL m_bMaster;
 
 	BOOL m_bWaitResult;
@@ -191,7 +191,7 @@ protected:
 
 class CWndGHNoticeEdit : public CWndNeuz
 {
-	//길드하우스 표지판 알림글수정
+	//Edit the guild house signboard notice
 public:
 	CWndGHNoticeEdit();
 	virtual ~CWndGHNoticeEdit();
@@ -207,7 +207,7 @@ public:
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 중형 길드 하우스 표지판 공지
+// Medium-size window: guild house signboard notice
 //---------------------------------------------------------------------------------------------
 class CWndGuildHouseNotice : public CWndNeuz
 {

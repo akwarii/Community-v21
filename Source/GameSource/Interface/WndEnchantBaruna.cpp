@@ -136,7 +136,7 @@ void CWndEnchantBaruna::OnInitialUpdate()
 //	pWndSlot3->m_strTexture	= "back_Slotitem.tga";
 //#endif	
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -145,10 +145,10 @@ void CWndEnchantBaruna::OnInitialUpdate()
 	InitCtrl();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndEnchantBaruna::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_ENCHANT, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -189,8 +189,8 @@ void CWndEnchantBaruna::DoModalConfirm( )
 //	else
 //	{
 //#endif
-	//flyingjin : +3이상부터 경고메세지 출력
-	if( nEnchantCount >= _EBARUNA_SAFE_LEVEL && m_pItem[ N_CHASHITEM ] == NULL )		//제련+2이상이고 제련보호 캐쉬아이템을 안쓸경우 경고메시지("뽀개질수있음") 발생
+	//flyingjin : Show a warning message from +3 and above
+	if( nEnchantCount >= _EBARUNA_SAFE_LEVEL && m_pItem[ N_CHASHITEM ] == NULL )		//If refinement is +2 or higher and no refinement-protection cash item is used, a warning message ("may break") is shown
 	{
 		SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 		g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -222,9 +222,9 @@ BOOL CWndEnchantBaruna::SendPacket( )
 
 	FLPacketItemUpgradeGeneralEnchantReq kPacket;
 	
-	kPacket.dwMainItemObjID			= m_pItem[N_ITEM]->m_dwObjId;			//아이템
-	kPacket.dwMaterialItemObjID		= m_pItem[N_OFFERSEED]->m_dwObjId;		//재료
-	kPacket.dwProtectionItemObjID	= m_pItem[N_CHASHITEM] == NULL ? NULL_ID : m_pItem[N_CHASHITEM]->m_dwObjId;	//캐시 
+	kPacket.dwMainItemObjID			= m_pItem[N_ITEM]->m_dwObjId;			//Item
+	kPacket.dwMaterialItemObjID		= m_pItem[N_OFFERSEED]->m_dwObjId;		//Material
+	kPacket.dwProtectionItemObjID	= m_pItem[N_CHASHITEM] == NULL ? NULL_ID : m_pItem[N_CHASHITEM]->m_dwObjId;	//Cash
 
 	if( m_pParentWnd )
 	{
@@ -246,9 +246,9 @@ BOOL CWndEnchantBaruna::SendPacket( )
 //
 //	FLPacketItemUpgradeUltimateTransReq kPacket;
 //	
-//	kPacket.dwMainItemObjID			= m_objID_EnchantBaruna[N_ITEM];			//아이템
-//	kPacket.dwMaterialItemObjID1	= m_objID_EnchantBaruna[N_OFFERSEED];		//재료1
-//	kPacket.dwMaterialItemObjID2	= m_objID_EnchantBaruna[N_CHASHITEM];	//재료2
+//	kPacket.dwMainItemObjID			= m_objID_EnchantBaruna[N_ITEM];			//Item
+//	kPacket.dwMaterialItemObjID1	= m_objID_EnchantBaruna[N_OFFERSEED];		//Material1
+//	kPacket.dwMaterialItemObjID2	= m_objID_EnchantBaruna[N_CHASHITEM];	//Material2
 //
 //	if( m_pParentWnd )
 //	{
@@ -341,8 +341,8 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
+	// Allow only items from the inventory
+	//gmpbigsun( 20101116 ) : Added portable bag check
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )			
 	{
 		return FALSE;
@@ -369,7 +369,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //		if ( !pMainItem )
 //		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
 //			return FALSE; 
 //		}
 //
@@ -384,7 +384,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //바루나의 가호 등록
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //Register Baruna's Protection
 			return FALSE;
 		}
 	}
@@ -401,7 +401,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else						
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item
 			return FALSE; 
 		}
 	}
@@ -411,7 +411,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //		if ( !pMainItem )
 //		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
 //			return FALSE; 
 //		}
 //#endif
@@ -422,7 +422,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else								
 		{ 
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //오퍼시드 아이템을 등록해라이 
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //Register the Offer Seed item!
 			return FALSE;
 		}
 	}
@@ -567,7 +567,7 @@ void CWndBarunaUltimateTrans::OnInitialUpdate()
 	m_rectSlot_Baruna[N_JEWELRY] = pWndSlot3->GetWndRect( );
 
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -576,10 +576,10 @@ void CWndBarunaUltimateTrans::OnInitialUpdate()
 	InitCtrl();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndBarunaUltimateTrans::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_ULTIMATETRANS, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -632,9 +632,9 @@ BOOL CWndBarunaUltimateTrans::SendPacket()
 
 	FLPacketItemUpgradeUltimateTransReq kPacket;
 	
-	kPacket.dwMainItemObjID			= m_objID_Baruna[N_ITEM];			//아이템
-	kPacket.dwMaterialItemObjID1	= m_objID_Baruna[N_OFFERSEED];		//재료1
-	kPacket.dwMaterialItemObjID2	= m_objID_Baruna[N_JEWELRY];		//재료2
+	kPacket.dwMainItemObjID			= m_objID_Baruna[N_ITEM];			//Item
+	kPacket.dwMaterialItemObjID1	= m_objID_Baruna[N_OFFERSEED];		//Material1
+	kPacket.dwMaterialItemObjID2	= m_objID_Baruna[N_JEWELRY];		//Material2
 
 	if( m_pParentWnd )
 	{
@@ -671,8 +671,8 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
+	// Allow only items from the inventory
+	//gmpbigsun( 20101116 ) : Added portable bag check
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )			
 	{
 		return FALSE;
@@ -698,7 +698,7 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_objID_Baruna[N_JEWELRY] = pShortcut->m_dwId;
 		/*else
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //바루나의 가호 등록
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //Register Baruna's Protection
 			return FALSE;
 		}*/
 	}
@@ -709,7 +709,7 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_objID_Baruna[N_ITEM] = pShortcut->m_dwId;
 		else						
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item
 			return FALSE; 
 		}
 	}
@@ -721,7 +721,7 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_objID_Baruna[N_OFFERSEED] = pShortcut->m_dwId; 
 		else								
 		{ 
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //오퍼시드 아이템을 등록해라이 
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //Register the Offer Seed item!
 			return FALSE;
 		}
 	}
@@ -828,7 +828,7 @@ void CWndProduceOfferSeed::OnInitialUpdate()
 	m_rectSlot[N_CID] = pWndSlot2->GetWndRect( );
 	m_rectSlot[N_MEAL] = pWndSlot3->GetWndRect( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -846,10 +846,10 @@ void CWndProduceOfferSeed::OnInitialUpdate()
 	pBtnOK->EnableWindow( FALSE );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndProduceOfferSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_OFFERSEED, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -962,8 +962,8 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId( ) )	// 인벤에서 온 아이템은 조건검사 
+	//gmpbigsun( 20101116 ) : Added portable bag check
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId( ) )	// Check conditions for items from the inventory
 	{
 		FLItemElem* pItem;
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
@@ -988,7 +988,7 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else									
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID01) );		//오퍼를 등록해야함
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID01) );		//Offer must be registered
 				return FALSE; 
 			}
 		}
@@ -1004,11 +1004,11 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else									
 			{ 
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID02) );		//시드를 등록해야함 
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID02) );		//Seed must be registered
 				return FALSE; 
 			}
 		}
-		else if( PtInRect( &m_rectSlot[N_MEAL], point ) )	//바륨의 가루
+		else if( PtInRect( &m_rectSlot[N_MEAL], point ) )	//Barium Powder
 		{
 			if( IK3_MEAL == pProp->dwItemKind3 )
 			{
@@ -1020,7 +1020,7 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else									
 			{ 
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID03) );		//바륨의가루를 등록해야함 
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID03) );		//Barium Powder must be registered
 				return FALSE; 
 			}
 		}
@@ -1131,7 +1131,7 @@ void CWndProduceOffer::OnInitialUpdate()
 	m_rectSlot[N_OFFER] = pWndSlot1->GetWndRect( );
 	m_rectSlot[N_OFFERMIX] = pWndSlot2->GetWndRect( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1149,10 +1149,10 @@ void CWndProduceOffer::OnInitialUpdate()
 	pBtnOK->EnableWindow( FALSE );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndProduceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_OFFER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1247,8 +1247,8 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// 인벤에서 온 아이템은 조건검사 
+	//gmpbigsun( 20101116 ) : Added portable bag check
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// Check conditions for items from the inventory
 	{
 		FLItemElem* pItem;
 	
@@ -1262,7 +1262,7 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 
        	//check slot
-		if( PtInRect( &m_rectSlot[N_OFFER], point ) )		// offer결정체
+		if( PtInRect( &m_rectSlot[N_OFFER], point ) )		// offer crystal
 		{	
 			if( IK3_OPERCRYSTAL == pProp->dwItemKind3 )
 			{
@@ -1273,11 +1273,11 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else										
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERPIECE) );	//등록 할 수 없는 아이템입니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERPIECE) );	//This item cannot be registered.
 				return FALSE; 
 			}
 		}
-		else if( PtInRect( &m_rectSlot[N_OFFERMIX], point ) )	//오퍼융합제
+		else if( PtInRect( &m_rectSlot[N_OFFERMIX], point ) )	//Offer fusion agent
 		{
 			if( IK3_OPERMIX == pProp->dwItemKind3 )
 			{
@@ -1288,7 +1288,7 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else									
 			{
-				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_GHOUSE_OPERMIX) );	//등록 할 수 없는 아이템입니다.
+				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_GHOUSE_OPERMIX) );	//This item cannot be registered.
 				return FALSE; 
 			}
 		}
@@ -1411,7 +1411,7 @@ void CWndProduceSeed::OnInitialUpdate()
 	m_rectSlot[N_CID] = pWndSlot1->GetWndRect( );
 	m_rectSlot[N_CIDMIX] = pWndSlot2->GetWndRect( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1429,10 +1429,10 @@ void CWndProduceSeed::OnInitialUpdate()
 	pBtnOK->EnableWindow( FALSE );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndProduceSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_SEED, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1469,7 +1469,7 @@ BOOL CWndProduceSeed::SendPacket( )
 	if( !pProp )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndProduceSeed::SendPacket" ) );
 
-	//아이템 레벨이 1보다 크면 상위단계로 업그레이드 요청
+	//If the item level is greater than 1, request an upgrade to the next tier
 	if( pProp->dwItemLV > 1 )	
 	{
 		T_PACKET_CIDPIECE_UPGRADE kPacket = { 0 };
@@ -1478,7 +1478,7 @@ BOOL CWndProduceSeed::SendPacket( )
 		kPacket.dwCidPieceCombineObjid = m_pItem[N_CIDMIX]->m_dwObjId;
 		g_DPlay.SendReqCidPieceUpgrade( &kPacket );
 	}
-	// 1이면 시드제작으로 요청
+	// If it is 1, request seed creation
 	else if ( pProp->dwItemLV == 1 )
 	{
 		T_PACKET_CID_CREATE kPacket = { 0 };
@@ -1488,7 +1488,7 @@ BOOL CWndProduceSeed::SendPacket( )
 
 		g_DPlay.SendReqCidCreate( &kPacket );
 	}
-	//이리 들어오면 데이터 오류
+	//If it comes in here, it is a data error
 	else 
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndProduceSeed::SendPacket" ) );
@@ -1520,13 +1520,13 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 	{		
 		if( !pItem )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//수량 부족( 10개여야함 )
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
 			return FALSE;
 		}
 
 		if( pProp->dwItemLV > 1 && 10 > pItem->m_nItemNum )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//수량 부족( 10개여야함 )
+			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
 			return FALSE;
 		}
 
@@ -1537,7 +1537,7 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 	}
 	else if( IK3_CIDMIX == pProp->dwItemKind3 )	
 	{
-		// 결정체가 등록되어있다면 등급을 체크
+		// If a crystal is registered, check the grade
 		if( m_pItem[N_CID] )
 		{
 			PT_ITEM_SPEC pPropCry = m_pItem[N_CID]->GetProp();
@@ -1545,10 +1545,10 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 			if( !(pPropCry && pProp) )
 				return FALSE;
 
-			//결정체의 레벨과 융합제의 레벨이 틀리면 등록불가
+			//Cannot register if the crystal level and the fusion agent level differ
 			if( pPropCry->dwItemLV != pProp->dwItemLV )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID06) ); //등록되어진 시드 결정체에 사용할 수 없는 등급의 시드 융합제입니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID06) ); //This is a seed fusion agent of a grade that cannot be used with the registered seed crystal.
 				return FALSE;
 			}
 
@@ -1581,8 +1581,8 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// 인벤에서 온 아이템은 조건검사 
+	//gmpbigsun( 20101116 ) : Added portable bag check
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// Check conditions for items from the inventory
 	{
 		FLItemElem* pItem;
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
@@ -1595,7 +1595,7 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 
        	//check slot
-		if( PtInRect( &m_rectSlot[N_CID], point ) )		// cid결정체
+		if( PtInRect( &m_rectSlot[N_CID], point ) )		// cid crystal
 		{	
 			if( IK3_CIDCRYSTAL == pProp->dwItemKind3 )	
 			{
@@ -1605,13 +1605,13 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				
 				if( !pItem )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//수량 부족( 10개여야함 )
+					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
 					return FALSE;
 				}
 
 				if( pProp->dwItemLV > 1 && 10 > pItem->m_nItemNum )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//수량 부족( 10개여야함 )
+					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
 					return FALSE;
 				}
 
@@ -1622,15 +1622,15 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else								
 			{ 
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//등록할수 없는 아이템
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//Item that cannot be registered
 				return FALSE; 
 			}
 		}
-		else if( PtInRect( &m_rectSlot[N_CIDMIX], point ) )	//cid융합제
+		else if( PtInRect( &m_rectSlot[N_CIDMIX], point ) )	//cid fusion agent
 		{
 			if( IK3_CIDMIX == pProp->dwItemKind3 )	
 			{
-                // 결정체가 등록되어있다면 등급을 체크
+                // If a crystal is registered, check the grade
 			
 				if( m_pItem[N_CID] )
 				{
@@ -1639,10 +1639,10 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					if( !(pPropCry && pProp) )
 						return FALSE;
 
-					//결정체의 레벨과 융합제의 레벨이 틀리면 등록불가
+					//Cannot register if the crystal level and the fusion agent level differ
 					if( pPropCry->dwItemLV != pProp->dwItemLV )
 					{
-						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID06) ); //등록되어진 시드 결정체에 사용할 수 없는 등급의 시드 융합제입니다.
+						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID06) ); //This is a seed fusion agent of a grade that cannot be used with the registered seed crystal.
 						return FALSE;
 					}
 
@@ -1656,7 +1656,7 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			
 			else							
 			{ 
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//등록할수 없는 아이템
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//Item that cannot be registered
 				return FALSE; 
 			}
 		}
@@ -1775,7 +1775,7 @@ void CWndExtractOffer::OnInitialUpdate()
 
 	m_rectSlot[N_EXTOFFER] = pWndSlot1->GetWndRect( );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -1793,10 +1793,10 @@ void CWndExtractOffer::OnInitialUpdate()
 	pBtnOK->EnableWindow( FALSE );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndExtractOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_EXTRACT_OFFER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -1884,8 +1884,8 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// 인벤에서 온 아이템은 조건검사 
+	//gmpbigsun( 20101116 ) : Added portable bag check
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// Check conditions for items from the inventory
 	{
 		FLItemElem* pItem;
 
@@ -1899,12 +1899,12 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 
        	//check slot
-		if( PtInRect( &m_rectSlot[N_EXTOFFER], point ) )		// 일반 아이템
+		if( PtInRect( &m_rectSlot[N_EXTOFFER], point ) )		// Normal item
 		{	
 			if( pProp->dwItemKind1 == IK1_ARMOR || pProp->dwReferStat1 == WEAPON_GENERAL)
 			{
 				if( pItem->IsAccessory( ) == TRUE || pProp->IsAccessory() == TRUE )
-					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERENCHANT) );	//유니크 이하의 무기및 방어구 만 추출이 가능
+					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERENCHANT) );	//Only weapons and armor of Unique grade or below can be extracted
 				else
 				{
 					if( m_pItem[N_EXTOFFER] )
@@ -1915,7 +1915,7 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERENCHANT) );	//유니크 이하의 무기및 방어구 만 추출이 가능
+				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERENCHANT) );	//Only weapons and armor of Unique grade or below can be extracted
 			}
 		}
 	
@@ -2023,17 +2023,17 @@ void CWndBarunaNPC::OnInitialUpdate()
 		pWndLevel->SetTitle( "0" );
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 //	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 //	CRect rectWindow = GetWindowRect();
 	CPoint point( 0, 110 );
 	Move( point );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndBarunaNPC::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_NPC, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -2044,7 +2044,7 @@ BOOL CWndBarunaNPC::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 BOOL CWndBarunaNPC::Process()
 {
-	//윈도우가 만들어진후 객체가 생성되므로 객체가 생성되면 관련정보를 갱신한다.
+	//The object is created after the window is created, so once the object is created, update the related info.
 	if( m_bWait )
 	{
 		CMover* pBaruna = prj.GetMover( m_idNPC );
@@ -2060,8 +2060,8 @@ BOOL CWndBarunaNPC::Process()
 
 BOOL CWndBarunaNPC::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	//main window는 처리할것이없다.
-	//혹시나 자식윈도우에서 ::OnDropIcon 에서 FALSE을 뱉을경우 이함수가 불린다.
+	//The main window has nothing to handle.
+	//This function is called if a child window's ::OnDropIcon returns FALSE.
 	return FALSE;
 }
 
@@ -2111,7 +2111,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
@@ -2123,20 +2123,20 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetViewport(&viewport);
 
-	// 프로젝션 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
 
-	//gmpbigsun(20110114)모델 반지름, fov값을 모델 크기비율로 설정
+	//gmpbigsun(20110114) Set the model radius and fov value according to the model size ratio
 	float fRadius = pModelNPC->GetRadius( );
 
-	// 너무 작을경우 보정
+	// Correct it if it is too small
 	if( fRadius < 0.8f )
 		fRadius = 0.8f;
 
 	fRadius *= 3.0f;
-	if( fRadius <= 0.0f || fRadius > 10.0f )		//무효인값일땐 걍 4.0
+	if( fRadius <= 0.0f || fRadius > 10.0f )		//If the value is invalid, just use 4.0
 		fRadius = 4.0f;
 
 	FLOAT fov = D3DX_PI/fRadius;//(4.0f) 796.0f;
@@ -2147,20 +2147,20 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	D3DXMATRIX  matView;
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 //	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot1, matRot2;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialize
 //	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot1);
 	D3DXMatrixIdentity(&matRot2);
 	D3DXMatrixIdentity(&matTrans);
 	D3DXMatrixIdentity(&matWorld);
 
-	//펫 종류에 따라 설정.
+	//Set according to the pet type.
 	D3DXVECTOR3 vecEye( .0f, .0f, .0f );
 	D3DXVECTOR3 vecLookAt;
 //	float fScale = 1.0f;
@@ -2186,7 +2186,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// 랜더링 
+	// Rendering
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, CWorld::m_dwBgColor, 1.0f, 0 ) ;
@@ -2194,7 +2194,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 
-	//gmpbigsun : 윈도 페이스 고정라이트
+	//gmpbigsun : window face fixed light
  	::SetLight( FALSE );
  	::SetFog( FALSE );
  	SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -2223,10 +2223,10 @@ void CWndBarunaNPC::SetNPCInfo( const OBJID id, DWORD level, DWORD expratio )
 		return;
 	}
 
-	//윈도우 타이틀
+	//Window title
 	SetTitle( pBaruna->GetName( ) );
 
-	//레벨
+	//Level
 	CWndStatic* pWndLevel = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 	if( pWndLevel )
 	{
@@ -2240,7 +2240,7 @@ void CWndBarunaNPC::SetNPCInfo( const OBJID id, DWORD level, DWORD expratio )
 
 CWndNeuz* CWndBarunaNPC::CreateWnd( BARUNA_WNDS eWnd )
 {
-	//본인의 정령인지 확인하고 아닐경우는 생성하지 않음
+	//Check whether it is the player's own spirit, and do not create it if it is not
 	if( !g_pPlayer )
 		return NULL;
 
@@ -2259,7 +2259,7 @@ CWndNeuz* CWndBarunaNPC::CreateWnd( BARUNA_WNDS eWnd )
 	if( pFocusNpc->GetId() != m_idNPC )
 		return NULL;
 	
-	//기존창을 없애고 새로 만든다.
+	//Remove the existing window and create a new one.
 	switch( eWnd )
 	{
 	case BW_BARUNA:		
@@ -2327,7 +2327,7 @@ CWndNeuz* CWndBarunaNPC::CreateWnd( BARUNA_WNDS eWnd )
 
 void CWndBarunaNPC::ReceivedPacket( BARUNA_WNDS eWnd, const DWORD dwResult )
 {
-	//성공 실패에 따라 효과음 연출
+	//Play a sound effect depending on success or failure
 	//rst ? 
 
 	PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -2426,7 +2426,7 @@ HRESULT CWndBarunaNPC::DeleteDeviceObjects()
 }
 //---------------------------------------------------------------------------------------------------------
 //
-//					바루나 피어싱
+//					Baruna piercing
 //			  _JIN_NEW_BARUNA_PEARCING			
 //
 //---------------------------------------------------------------------------------------------------------
@@ -2510,13 +2510,13 @@ BOOL FLWndBarunaPearcing::SendPacket( )
 	m_bSendPacket = TRUE;
 	FLPacketItemUpgradePiercingItemInsertReq kPacket;
 
-	kPacket.dwMainItemObjID			= m_pItem[N_PEARCINGITEM]->m_dwObjId;		//피어싱할 아템
-	kPacket.dwMaterialItemObjID		= m_pItem[N_RUNE]->m_dwObjId;				//고대 문자석
-	kPacket.dwProtectionItemObjID	= m_pItem[N_PROTECT] == NULL ? NULL_ID : m_pItem[N_PROTECT]->m_dwObjId;			//문자석 보호아템 
+	kPacket.dwMainItemObjID			= m_pItem[N_PEARCINGITEM]->m_dwObjId;		//Item to pierce
+	kPacket.dwMaterialItemObjID		= m_pItem[N_RUNE]->m_dwObjId;				//Ancient rune stone
+	kPacket.dwProtectionItemObjID	= m_pItem[N_PROTECT] == NULL ? NULL_ID : m_pItem[N_PROTECT]->m_dwObjId;			//Rune stone protection item
 	
 	if(m_pItem[N_ITEM])
 	{
-		kPacket.dwProbIncreaseItemObjID = m_pItem[N_ITEM]->m_dwObjId;	//성공확률증가아템
+		kPacket.dwProbIncreaseItemObjID = m_pItem[N_ITEM]->m_dwObjId;	//Success rate increase item
 	}
 
 	if( m_pParentWnd )
@@ -2666,7 +2666,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 
 	if( pProp->IsBaruna( ) )	
 	{
-		//피어싱가능한지 남은 피어싱횟수체크 
+		//Check the remaining piercing count to see whether piercing is possible
 		int nPRSize = pItem->GetGeneralPiercingSize();
 		int nCount = 0;
 		for( size_t j = 0; j < pItem->GetGeneralPiercingSize(); j++ )
@@ -2682,14 +2682,14 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 				return FALSE;
 			}
 		}			
-		else//피어싱할아이템 슬롯에 올렸는데
+		else//The item to pierce was placed in the slot, and
 		{
-			if(m_pItem[N_RUNE])//고대 문자석이 슬롯에 있으면 
+			if(m_pItem[N_RUNE])//If an ancient rune stone is in the slot
 			{
 				PT_ITEM_SPEC pProp_Slot = m_pItem[N_RUNE]->GetProp();
 				switch(pProp->dwItemKind1)
 				{
-				case IK1_WEAPON: //무기이고 
+				case IK1_WEAPON: //If it is a weapon and
 					{
 						if(pProp_Slot->dwItemKind3 == IK3_BARUNAWEA_PIERCE_RUNE)
 						{
@@ -2706,7 +2706,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 						}
 					}
 					break;
-				case IK1_ARMOR://방어구 
+				case IK1_ARMOR://Armor
 					{
 						if(pProp_Slot->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE)
 						{
@@ -2725,7 +2725,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 					break;
 				}
 			}
-			else//고대 문자석이 슬롯에없으면 그냥 슬롯을 채운다
+			else//If there is no ancient rune stone in the slot, just fill the slot
 			{
 				m_pItem[N_PEARCINGITEM] = pItem;
 				PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -2825,7 +2825,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -2844,11 +2844,11 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 
 	//check slot
-	if( PtInRect( &m_rectSlot_Pearcing[N_PEARCINGITEM], point ) )		// 피어싱할아이템
+	if( PtInRect( &m_rectSlot_Pearcing[N_PEARCINGITEM], point ) )		// Item to pierce
 	{
 		if( pProp->IsBaruna( ) )	
 		{
-			//피어싱가능한지 남은 피어싱횟수체크 
+			//Check the remaining piercing count to see whether piercing is possible
 			int nPRSize = pItem->GetGeneralPiercingSize();
 			int nCount = 0;
 			for( size_t j = 0; j < pItem->GetGeneralPiercingSize(); j++ )
@@ -2864,14 +2864,14 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					return FALSE;
 				}
 			}			
-			else//피어싱할아이템 슬롯에 올렸는데
+			else//The item to pierce was placed in the slot, and
 			{
-				if(m_pItem[N_RUNE])//고대 문자석이 슬롯에 있으면 
+				if(m_pItem[N_RUNE])//If an ancient rune stone is in the slot
 				{
 					PT_ITEM_SPEC pProp_Slot = m_pItem[N_RUNE]->GetProp();
 					switch(pProp->dwItemKind1)
 					{
-					case IK1_WEAPON: //무기이고 
+					case IK1_WEAPON: //If it is a weapon and
 						{
 							if(pProp_Slot->dwItemKind3 == IK3_BARUNAWEA_PIERCE_RUNE)
 							{
@@ -2888,7 +2888,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							}
 						}
 						break;
-					case IK1_ARMOR://방어구 
+					case IK1_ARMOR://Armor
 						{
 							if(pProp_Slot->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE)
 							{
@@ -2907,7 +2907,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						break;
 					}
 				}
-				else//고대 문자석이 슬롯에없으면 그냥 슬롯을 채운다
+				else//If there is no ancient rune stone in the slot, just fill the slot
 				{
 					m_pItem[N_PEARCINGITEM] = pItem;
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -2916,12 +2916,12 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else						
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) ); //"바루나 아이템을 등록해야합니다 
+			g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) ); //"You must register a Baruna item
 			return FALSE; 
 		}		
 		
 	}
-	else if( PtInRect( &m_rectSlot_Pearcing[N_RUNE], point ) )		//고대문자석
+	else if( PtInRect( &m_rectSlot_Pearcing[N_RUNE], point ) )		//Ancient rune stone
 	{
 		if(pProp->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE ||  
 			pProp->dwItemKind3 == IK3_BARUNAWEA_PIERCE_RUNE )
@@ -2982,7 +2982,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE; 
 		}
 	}
-	else if( PtInRect( &m_rectSlot_Pearcing[N_PROTECT], point ) )		//문자석 보호 아이템
+	else if( PtInRect( &m_rectSlot_Pearcing[N_PROTECT], point ) )		//Rune stone protection item
 	{
 		if(pItem->GetProp()->dwItemKind3 == IK3_BARUNA_PROTECTION_RUNE)
 		{
@@ -2993,7 +2993,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 		}
 	}
-	else if( PtInRect( &m_rectSlot_Pearcing[N_ITEM], point ) )		//성공확률증가 아이템
+	else if( PtInRect( &m_rectSlot_Pearcing[N_ITEM], point ) )		//Success rate increase item
 	{
 		if(pItem->GetProp()->dwItemKind3 == IK3_BARUNA_PIERCE_RATE)
 		{
@@ -3017,7 +3017,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	return TRUE;
 }
 //---------------------------------------------------------------------------------------------------------
-//			바루나 각성
+//			Baruna awakening
 //---------------------------------------------------------------------------------------------------------
 CFLWndBaruna_Wakeup::CFLWndBaruna_Wakeup():
 m_pVertexBufferGauge(NULL),
@@ -3055,7 +3055,7 @@ void CFLWndBaruna_Wakeup::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	if(m_bGauageBarState == FALSE)
 	{
-		if( PtInRect( &m_rectSlot_BrunaITem, point ) )// 각성할 아이템
+		if( PtInRect( &m_rectSlot_BrunaITem, point ) )// Item to awaken
 		{
 			InitCtrl();
 		}
@@ -3143,7 +3143,7 @@ void CFLWndBaruna_Wakeup::OnDraw			( C2DRender* p2DRender )
 
 	FLItemElem* pItemElem = NULL;
 	CPoint pointMouse = GetMousePoint();
-	//슬롯에 툴팁 띄우기
+	//Show tooltip on the slot
 
 	if(m_rectSlot_BrunaITem.PtInRect(pointMouse))
 	{
@@ -3216,7 +3216,7 @@ void CFLWndBaruna_Wakeup::OnInitialUpdate( )
 	CWndNeuz::OnInitialUpdate(); 
 
 
-	//------------- 딜레이 게이지 세팅 ----------------
+	//------------- Delay gauge setup ----------------
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
 
 	if( !m_pTexGuage )
@@ -3232,35 +3232,35 @@ void CFLWndBaruna_Wakeup::OnInitialUpdate( )
 	}
 	//--------------------------------------------------
 
-    // ------------ UI컨트롤 세팅 ----------------------
-	CWndStatic* pWndBarunaItem = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA02 );	// 아이템 슬롯
-	m_pWndBarunaPenya = (CWndStatic*)GetDlgItem( WIDC_ST_PENYA );				// 필요 페냐
+    // ------------ UI control setup ----------------------
+	CWndStatic* pWndBarunaItem = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA02 );	// Item slot
+	m_pWndBarunaPenya = (CWndStatic*)GetDlgItem( WIDC_ST_PENYA );				// Required Penya
 	
-	//하나라도 세팅이 안되있으면 에러로그!
+	//If even one is not set, error log!
 	if( !( pWndBarunaItem && m_pWndBarunaPenya ) )
 	{	
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup::OnInitialUpdate()" ) );
 	}
 
-	// 각성할 아이템 슬롯 위치 
+	// Position of the slot for the item to awaken
 	m_rectSlot_BrunaITem = pWndBarunaItem->GetWndRect( );
 
-	// UI창을 화면 중앙에 놓음
+	// Place the UI window at the center of the screen
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 
-	//필요페냐 초기화
+	//Initialize the required Penya
 	m_strPenya.Format("0");
 
-	// 버튼은 비활성화 
+	// Disable the button
 	CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 	if( !pBtnOK )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup::OnInitialUpdate()" ) );
 
-	// 슬롯의 아이템은 비운다.
+	// Empty the item in the slot.
 	m_pItem = NULL;
 
 	pBtnOK->EnableWindow( FALSE );
@@ -3290,7 +3290,7 @@ BOOL CFLWndBaruna_Wakeup::SetItem(FLItemElem* pItem)
 		{
 			switch(pProp->dwItemKind1)
 			{
-			case IK1_WEAPON: //무기이고 
+			case IK1_WEAPON: //If it is a weapon and
 				{
 					m_pItem = pItem;
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -3305,20 +3305,20 @@ BOOL CFLWndBaruna_Wakeup::SetItem(FLItemElem* pItem)
 				}
 				break;
 			default:
-				//무기랑 방어구만 등록가능함
+				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
 		else 
 		{
-			//	이미 각성되어있는 아이템입니다. 각성 취소 후 사용해 주세요.
+			//	This item is already awakened. Please cancel the awakening and then use it.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT04) );
 		}
 	}
 	else
 	{
-		//바루나 아이템만 등록 가능합니다. 아이템 확인후 다시 시도해 주세요.
+		//Only Baruna items can be registered. Please check the item and try again.
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) );
 	}
 	
@@ -3342,7 +3342,7 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -3358,7 +3358,7 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 	PT_ITEM_SPEC pProp = pItem->GetProp();
 	if( NULL == pProp )
 		return FALSE;
-	if( PtInRect( &m_rectSlot_BrunaITem, point ) )// 각성할 아이템
+	if( PtInRect( &m_rectSlot_BrunaITem, point ) )// Item to awaken
 	{
 		if(m_pItem == NULL)
 		{
@@ -3368,7 +3368,7 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				{
 					switch(pProp->dwItemKind1)
 					{
-					case IK1_WEAPON: //무기이고 
+					case IK1_WEAPON: //If it is a weapon and
 						{
 							m_pItem = pItem;
 							PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -3383,26 +3383,26 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						}
 						break;
 					default:
-						//무기랑 방어구만 등록가능함
+						//Only weapons and armor can be registered
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 						break;
 					}
 				}
 				else 
 				{
-					//	이미 각성되어있는 아이템입니다. 각성 취소 후 사용해 주세요.
+					//	This item is already awakened. Please cancel the awakening and then use it.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT04) );
 				}
 			}
 			else
 			{
-				//바루나 아이템만 등록 가능합니다. 아이템 확인후 다시 시도해 주세요.
+				//Only Baruna items can be registered. Please check the item and try again.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) );
 			}
 		}
 		else
 		{
-			//이미 아이템이 있음
+			//There is already an item
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT02) );
 		}
 	}
@@ -3430,7 +3430,7 @@ void CFLWndBaruna_Wakeup::ReceivedPacket()
 }
 
 //---------------------------------------------------------------------------------------------------------
-//			바루나 각성 취소
+//			Baruna awakening cancel
 //---------------------------------------------------------------------------------------------------------
 CFLWndBaruna_Wakeup_Cancel::CFLWndBaruna_Wakeup_Cancel():
 m_nCurrGauage(0),
@@ -3474,7 +3474,7 @@ void CFLWndBaruna_Wakeup_Cancel::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	if( m_bGauageBarState == FALSE )
 	{
-		if( PtInRect( &m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL], point ) )// 각성 취소할 아이템
+		if( PtInRect( &m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL], point ) )// Item to cancel awakening
 		{
 			if(m_pItem[N_WAKEUP_CANCEL])
 				m_pItem[N_WAKEUP_CANCEL]->SetExtra ( 0 );
@@ -3520,7 +3520,7 @@ void CFLWndBaruna_Wakeup_Cancel::OnDraw			( C2DRender* p2DRender )
 
 	FLItemElem* pItemElem = NULL;
 	CPoint pointMouse = GetMousePoint();
-	//슬롯에 툴팁 띄우기
+	//Show tooltip on the slot
 	for( int i = 0; i <= N_OBLIVION; ++i )
 	{
 		if(m_rectSlot_BrunaITem_Cancel[i].PtInRect(pointMouse))
@@ -3632,7 +3632,7 @@ void CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate( )
 {
 	CWndNeuz::OnInitialUpdate(); 
 
-	//------------- 딜레이 게이지 세팅 ----------------
+	//------------- Delay gauge setup ----------------
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
 
 	if( !m_pTexGuage )
@@ -3648,33 +3648,33 @@ void CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate( )
 	}
 	//--------------------------------------------------
 
-	// ------------ UI컨트롤 세팅 ----------------------
-	CWndStatic* pWndBarunaItem = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA );		// 바루나 장비슬롯
-	CWndStatic* pWndBarunaItem_Oblivion = (CWndStatic*)GetDlgItem( WIDC_PC_OBLIVION );	// 망각제
+	// ------------ UI control setup ----------------------
+	CWndStatic* pWndBarunaItem = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA );		// Baruna equipment slot
+	CWndStatic* pWndBarunaItem_Oblivion = (CWndStatic*)GetDlgItem( WIDC_PC_OBLIVION );	// Oblivion agent
 
-	//하나라도 세팅이 안되있으면 에러로그!
+	//If even one is not set, error log!
 	if( !( pWndBarunaItem && pWndBarunaItem_Oblivion ) )
 	{	
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
 	}
 
-	// 각성할 아이템 슬롯 위치 
+	// Position of the slot for the item to awaken
 	m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL] = pWndBarunaItem->GetWndRect( );
 	m_rectSlot_BrunaITem_Cancel[N_OBLIVION] = pWndBarunaItem_Oblivion->GetWndRect( );
 
-	// UI창을 화면 중앙에 놓음
+	// Place the UI window at the center of the screen
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 
-	// 버튼은 비활성화 
+	// Disable the button
 	CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 	if( !pBtnOK )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
 
-	// 슬롯의 아이템은 비운다.
+	// Empty the item in the slot.
 	for( int i = 0; i <= N_OBLIVION; ++i )
 	{
 		m_pItem[i] = NULL;
@@ -3718,7 +3718,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::SetItem(FLItemElem* pItem)
 		{
 			switch(pProp->dwItemKind1)
 			{
-			case IK1_WEAPON: //무기이고 
+			case IK1_WEAPON: //If it is a weapon and
 				{
 					m_pItem[N_WAKEUP_CANCEL] = pItem;
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -3731,14 +3731,14 @@ BOOL CFLWndBaruna_Wakeup_Cancel::SetItem(FLItemElem* pItem)
 				}
 				break;
 			default:
-				//무기랑 방어구만 등록가능함
+				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
 		else 
 		{
-			//	각성된 장비만 등록 가능합니다. 아이템을 확인해 주세요.
+			//	Only awakened equipment can be registered. Please check the item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01) );
 		}
 	}
@@ -3771,7 +3771,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -3788,7 +3788,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 	if( NULL == pProp )
 		return FALSE;
 	
-	if( PtInRect( &m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL], point ) )// 각성할 아이템
+	if( PtInRect( &m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL], point ) )// Item to awaken
 	{
 		if(m_pItem[N_WAKEUP_CANCEL] == NULL)
 		{
@@ -3798,7 +3798,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 				{
 					switch(pProp->dwItemKind1)
 					{
-					case IK1_WEAPON: //무기이고 
+					case IK1_WEAPON: //If it is a weapon and
 						{
 							m_pItem[N_WAKEUP_CANCEL] = pItem;
 							PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
@@ -3811,30 +3811,30 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 						}
 						break;
 					default:
-						//무기랑 방어구만 등록가능함
+						//Only weapons and armor can be registered
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 						break;
 					}
 				}
 				else 
 				{
-					//	각성된 장비만 등록 가능합니다. 아이템을 확인해 주세요.
+					//	Only awakened equipment can be registered. Please check the item.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01) );
 				}
 			}
 			else
 			{
-				//바루나 아이템만 등록 가능합니다. 아이템 확인후 다시 시도해 주세요.
+				//Only Baruna items can be registered. Please check the item and try again.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) );
 			}
 		}
 		else
 		{
-			//이미 아이템이 있음
+			//There is already an item
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT02) );
 		}
 	}
-	else if(PtInRect( &m_rectSlot_BrunaITem_Cancel[N_OBLIVION], point ))//망각제
+	else if(PtInRect( &m_rectSlot_BrunaITem_Cancel[N_OBLIVION], point ))//Oblivion agent
 	{
 		if(m_pItem[N_OBLIVION] == NULL)
 		{
@@ -3869,7 +3869,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnCommand		( UINT nID, DWORD dwMessage, CWndBas
 }
 
 //---------------------------------------------------------------------------------------------------------
-//			바루나 속성 제련 
+//			Baruna element refinement
 //---------------------------------------------------------------------------------------------------------
 CFLWndBaruna_Element_Smelt::CFLWndBaruna_Element_Smelt():
 m_nCurrGauage(0),
@@ -3947,8 +3947,8 @@ void	CFLWndBaruna_Element_Smelt::StartSmelt()
 		return;
 
 	int nEnchantCount = m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption( );
-	//flyingjin : +3이상부터 경고메세지 출력
-	if( nEnchantCount >= _EBARUNA_SAFE_LEVEL && m_pItem[ N_GRACE ] == NULL )		//제련+2이상이고 제련보호 캐쉬아이템을 안쓸경우 경고메시지("뽀개질수있음") 발생
+	//flyingjin : Show a warning message from +3 and above
+	if( nEnchantCount >= _EBARUNA_SAFE_LEVEL && m_pItem[ N_GRACE ] == NULL )		//If refinement is +2 or higher and no refinement-protection cash item is used, a warning message ("may break") is shown
 	{
 		SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 		g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -4049,7 +4049,7 @@ void CFLWndBaruna_Element_Smelt::OnDraw			( C2DRender* p2DRender )
 	CRect rect;
 
 	CPoint pointMouse = GetMousePoint();
-	//슬롯에 툴팁 띄우기
+	//Show tooltip on the slot
 	for( int i = 0; i < N_MAX; ++i )
 	{
 		if(m_rect_Element_Smelt[i].PtInRect(pointMouse))
@@ -4117,25 +4117,25 @@ void CFLWndBaruna_Element_Smelt::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	if( m_bGauageBarState == FALSE )
 	{
-		if( PtInRect( &m_rect_Element_Smelt[N_BARUNA_ITEM], point ) )//바루나 장비
+		if( PtInRect( &m_rect_Element_Smelt[N_BARUNA_ITEM], point ) )//Baruna equipment
 		{
 			if( m_pItem[N_BARUNA_ITEM] )
 				m_pItem[N_BARUNA_ITEM]->SetExtra ( 0 );
 			m_pItem[N_BARUNA_ITEM] = NULL;
 		}
-		else if( PtInRect( &m_rect_Element_Smelt[N_ORB], point ) )//속성오브
+		else if( PtInRect( &m_rect_Element_Smelt[N_ORB], point ) )//Element orb
 		{
 			if( m_pItem[N_ORB] )
 				m_pItem[N_ORB]->SetExtra ( 0 );
 			m_pItem[N_ORB] = NULL;
 		}
-		else if( PtInRect( &m_rect_Element_Smelt[N_GRACE], point ) )//바루나의 은총
+		else if( PtInRect( &m_rect_Element_Smelt[N_GRACE], point ) )//Baruna's Grace
 		{
 			if( m_pItem[N_GRACE] )
 				m_pItem[N_GRACE]->SetExtra ( 0 );
 			m_pItem[N_GRACE] = NULL;
 		}
-		else if( PtInRect( &m_rect_Element_Smelt[N_REJU], point ) )//원소 활력제
+		else if( PtInRect( &m_rect_Element_Smelt[N_REJU], point ) )//Elemental Vitalizer
 		{
 			if( m_pItem[N_REJU] )
 				m_pItem[N_REJU]->SetExtra ( 0 );
@@ -4161,7 +4161,7 @@ void CFLWndBaruna_Element_Smelt::OnLButtonDblClk( UINT nFlags, CPoint point)
 void CFLWndBaruna_Element_Smelt::OnInitialUpdate( )
 {
 	CWndNeuz::OnInitialUpdate(); 
-	//------------- 딜레이 게이지 세팅 ----------------
+	//------------- Delay gauge setup ----------------
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
 
 	if( !m_pTexGuage )
@@ -4177,13 +4177,13 @@ void CFLWndBaruna_Element_Smelt::OnInitialUpdate( )
 	}
 	//--------------------------------------------------
 
-	// ------------ UI컨트롤 세팅 ----------------------
-	CWndStatic* pWndBarunaItem			= (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA );	// 바루나 장비슬롯
-	CWndStatic* pWndBarunaItem_Orb		= (CWndStatic*)GetDlgItem( WIDC_PC_ORB );		// 속성오브
-	CWndStatic* pWndBarunaItem_Grace	= (CWndStatic*)GetDlgItem( WIDC_PC_GRACE );		// 바루나의 은총
-	CWndStatic* pWndBarunaItem_Reju		= (CWndStatic*)GetDlgItem( WIDC_PC_REJU );		// 원소활력제
+	// ------------ UI control setup ----------------------
+	CWndStatic* pWndBarunaItem			= (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA );	// Baruna equipment slot
+	CWndStatic* pWndBarunaItem_Orb		= (CWndStatic*)GetDlgItem( WIDC_PC_ORB );		// Element orb
+	CWndStatic* pWndBarunaItem_Grace	= (CWndStatic*)GetDlgItem( WIDC_PC_GRACE );		// Baruna's Grace
+	CWndStatic* pWndBarunaItem_Reju		= (CWndStatic*)GetDlgItem( WIDC_PC_REJU );		// Elemental Vitalizer
 
-	//하나라도 세팅이 안되있으면 에러로그!
+	//If even one is not set, error log!
 	if( !( pWndBarunaItem && 
 		   pWndBarunaItem_Orb &&
 	       pWndBarunaItem_Grace &&
@@ -4192,25 +4192,25 @@ void CFLWndBaruna_Element_Smelt::OnInitialUpdate( )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Element_Smelt::OnInitialUpdate( )" ) );
 	}
 
-	// 각성할 아이템 슬롯 위치 
+	// Position of the slot for the item to awaken
 	m_rect_Element_Smelt[N_BARUNA_ITEM]	= pWndBarunaItem->GetWndRect( );
 	m_rect_Element_Smelt[N_ORB]			= pWndBarunaItem_Orb->GetWndRect( );
 	m_rect_Element_Smelt[N_GRACE]		= pWndBarunaItem_Grace->GetWndRect( );
 	m_rect_Element_Smelt[N_REJU]		= pWndBarunaItem_Reju->GetWndRect( );
 
-	// UI창을 화면 중앙에 놓음
+	// Place the UI window at the center of the screen
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 
-	// 버튼은 비활성화 
+	// Disable the button
 	CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 	if( !pBtnOK )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
 
-	// 슬롯의 아이템은 비운다.
+	// Empty the item in the slot.
 	for( int i = 0; i <= N_REJU; ++i )
 	{
 		m_pItem[i] = NULL;
@@ -4243,7 +4243,7 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 
 		if(pItemBaruna->m_byItemResist == SAI79::NO_PROP)
 		{
-			//속성오브아이템과 바루나아이템 속성이 같다면 
+			//If the element of the element orb item and the Baruna item is the same
 			switch(pPropBaruna->dwItemKind1)
 			{
 			case IK1_WEAPON:
@@ -4259,20 +4259,20 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 					}
 					else
 					{
-						//  해당 슬롯은 바루나 방어구 중 슈트만 등록할 수 있습니다.
+						//  Only a suit among Baruna armor can be registered in this slot.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT12) );
 					}
 				}
 				break;
 			default: 
-				//무기랑 방어구만 등록가능함
+				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
 		else if(pPropOrb->eItemType == pItemBaruna->m_byItemResist)
 		{									
-			//속성오브아이템과 바루나아이템 속성이 같다면 
+			//If the element of the element orb item and the Baruna item is the same
 			switch(pPropBaruna->dwItemKind1)
 			{
 			case IK1_WEAPON:
@@ -4288,28 +4288,28 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 					}
 					else
 					{
-						//  해당 슬롯은 바루나 방어구 중 슈트만 등록할 수 있습니다.
+						//  Only a suit among Baruna armor can be registered in this slot.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT12) );
 					}
 				}
 				break;
 			default: 
-				//무기랑 방어구만 등록가능함
+				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
 		else 
 		{
-			//	이미 등록되어 있는 속성 오브와 해당 아이템의 속성이 동일하지 않습니다. 확인 후 다시 시도해 주세요
+			//	The element of this item differs from the already registered element orb. Please check and try again
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT05) );
 			return;
 		}
 		
 	}
-	else// 속성 오브 슬롯에 아이템이 없다면  
+	else// If there is no item in the element orb slot
 	{
-		//속성오브아이템과 바루나아이템 속성이 같다면 
+		//If the element of the element orb item and the Baruna item is the same
 		switch(pPropBaruna->dwItemKind1)
 		{
 		case IK1_WEAPON:
@@ -4325,13 +4325,13 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 				}
 				else
 				{
-					//  해당 슬롯은 바루나 방어구 중 슈트만 등록할 수 있습니다.
+					//  Only a suit among Baruna armor can be registered in this slot.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT12) );
 				}
 			}
 			break;
 		default: 
-			//무기랑 방어구만 등록가능함
+			//Only weapons and armor can be registered
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 			break;
 		}
@@ -4350,15 +4350,15 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 
 	m_objID_Confirm = pItem->m_dwObjId;
 
-	if(pProp->IsBaruna())//바루나 아이템인가?
+	if(pProp->IsBaruna())//Is it a Baruna item?
 	{
-		if(pProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == TRUE)//속성제련가능한지?
+		if(pProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == TRUE)//Can element refinement be done?
 		{
 			if(pItem->GetResistAbilityOption() < 20)
 			{
 				if( pItem->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )
 				{
-					if( m_pItem[N_GRACE] )//은총있다면 
+					if( m_pItem[N_GRACE] )//If there is a Grace
 					{
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
 					}
@@ -4367,11 +4367,11 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 						Element_Smelt_Check_Orb( pItem );
 					}
 				}
-				else //제련수치 3 이상이면
+				else //If the refinement value is 3 or more
 				{
-					if(m_pItem[N_REJU])//원소 활력제가 등록되어있으면 
+					if(m_pItem[N_REJU])//If an Elemental Vitalizer is registered
 					{
-						if(pItem->GetResistAbilityOption() >= 10)//제련수치 체크함 10이상이면
+						if(pItem->GetResistAbilityOption() >= 10)//Check the refinement value; if it is 10 or more
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT11) );
 							return FALSE;
@@ -4390,43 +4390,43 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 			}
 			else 
 			{
-				//	해당 아이템은 이미 속성 제련을 20까지 한 아이템으로 더 이상 제련이 불가능합니다.
+				//	This item has already been element-refined up to 20 and cannot be refined any further.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT04) );
 				return FALSE;
 			}
 		}
 		else 
 		{
-			//	해당 아이템은 제련 가능한 아이템이 아닙니다. 아이템 정보를 확인하세요.
+			//	This item cannot be refined. Please check the item info.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT03) );
 			return FALSE;
 		}
 	}
-	else if(pProp->dwItemKind3 == IK3_ELEORB)//속성오브인가
+	else if(pProp->dwItemKind3 == IK3_ELEORB)//Is it an element orb
 	{
-		if( m_pItem[N_BARUNA_ITEM] )// 바루나 아이템이 등록되어있다면 
+		if( m_pItem[N_BARUNA_ITEM] )// If a Baruna item is registered
 		{
 			if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == SAI79::NO_PROP)
 			{
 				ItemRegister(N_ORB, pItem);
 			}
-			else if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == pProp->eItemType)//속성이 같은지 체크
+			else if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == pProp->eItemType)//Check whether the elements are the same
 			{
 				ItemRegister(N_ORB, pItem);
 			}
 			else
 			{
-				//	등록되어 있는 장비 아이템과 해당 아이템의 속성이 동일하지 않습니다. 확인 후 다시 시도해 주세요
+				//	The element of this item differs from the registered equipment item. Please check and try again
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT08) );
 				return FALSE;
 			}			
 		}
-		else // 바루나 아이템 슬롯이 비어있으면 그냥 등록 
+		else // If the Baruna item slot is empty, just register it
 		{
 			ItemRegister(N_ORB, pItem);
 		}
 	}
-	else if(pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION || pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION_KEEP )//은총아이템인가?
+	else if(pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION || pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION_KEEP )//Is it a Grace item?
 	{
 		if( m_pItem[N_BARUNA_ITEM] )
 		{
@@ -4444,18 +4444,18 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 			ItemRegister(N_GRACE, pItem);
 		}				
 	}
-	else if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE)//원소활력제 아이템인가?
+	else if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE)//Is it an Elemental Vitalizer item?
 	{
 		if( m_pItem[N_BARUNA_ITEM] )
 		{
-			if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() >= 10 )//제련수치 10이상이면 
+			if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() >= 10 )//If the refinement value is 10 or more
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT06) );
 				return FALSE;
 			}
 			else
 			{
-				if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )// 제련수치 3미만이면 쓸필요없다는 메세지
+				if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )// If the refinement value is below 3, a message saying there is no need to use it
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_TEXT01 ) );
 
@@ -4492,7 +4492,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
+	// Allow only items from the inventory
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
@@ -4511,19 +4511,19 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 
 	m_objID_Confirm = pShortcut->m_dwId;
 	
-	if( PtInRect( &m_rect_Element_Smelt[N_BARUNA_ITEM], point ) )//바루나 장비
+	if( PtInRect( &m_rect_Element_Smelt[N_BARUNA_ITEM], point ) )//Baruna equipment
 	{
-		if(m_pItem[N_BARUNA_ITEM] == NULL)// 슬롯이 비어있는지
+		if(m_pItem[N_BARUNA_ITEM] == NULL)// Whether the slot is empty
 		{	
-			if(pProp->IsBaruna())//바루나 아이템인가?
+			if(pProp->IsBaruna())//Is it a Baruna item?
 			{
-				if(pProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == TRUE)//속성제련가능한지?
+				if(pProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == TRUE)//Can element refinement be done?
 				{
 					if(pItem->GetResistAbilityOption() < 20)
 					{
 						if( pItem->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )
 						{
-							if( m_pItem[N_GRACE] )//은총있다면 
+							if( m_pItem[N_GRACE] )//If there is a Grace
 							{
 								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
 							}
@@ -4532,11 +4532,11 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 								Element_Smelt_Check_Orb( pItem );
 							}
 						}
-						else //제련수치 3 이상이면
+						else //If the refinement value is 3 or more
 						{
-							if(m_pItem[N_REJU])//원소 활력제가 등록되어있으면 
+							if(m_pItem[N_REJU])//If an Elemental Vitalizer is registered
 							{
-								if(pItem->GetResistAbilityOption() >= 10)//제련수치 체크함 10이상이면
+								if(pItem->GetResistAbilityOption() >= 10)//Check the refinement value; if it is 10 or more
 								{
 									g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT11) );
 									return FALSE;
@@ -4555,79 +4555,79 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 					}
 					else 
 					{
-						//	해당 아이템은 이미 속성 제련을 20까지 한 아이템으로 더 이상 제련이 불가능합니다.
+						//	This item has already been element-refined up to 20 and cannot be refined any further.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT04) );
 						return FALSE;
 					}
 				}
 				else 
 				{
-					//	해당 아이템은 제련 가능한 아이템이 아닙니다. 아이템 정보를 확인하세요.
+					//	This item cannot be refined. Please check the item info.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT03) );
 					return FALSE;
 				}
 			}
 			else 
 			{
-				//	해당 슬롯은 바루나 아이템만 등록할 수 있습니다.
+				//	Only Baruna items can be registered in this slot.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT01) );
 				return FALSE;
 			}
 		}
 		else 
 		{
-			//	이미 등록되어 있는 아이템이 있습니다. 
+			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
 			return FALSE;
 		}
 	}
-	else if(PtInRect( &m_rect_Element_Smelt[N_ORB], point ))//속성오브
+	else if(PtInRect( &m_rect_Element_Smelt[N_ORB], point ))//Element orb
 	{
-		if(m_pItem[N_ORB] == NULL)// 슬롯이 비어있는지
+		if(m_pItem[N_ORB] == NULL)// Whether the slot is empty
 		{
-			if(pProp->dwItemKind3 == IK3_ELEORB)//속성오브인가
+			if(pProp->dwItemKind3 == IK3_ELEORB)//Is it an element orb
 			{
-				if( m_pItem[N_BARUNA_ITEM] )// 바루나 아이템이 등록되어있다면 
+				if( m_pItem[N_BARUNA_ITEM] )// If a Baruna item is registered
 				{
 					if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == SAI79::NO_PROP)
 					{
 						ItemRegister(N_ORB, pItem);
 					}
-					else if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == pProp->eItemType)//속성이 같은지 체크
+					else if(m_pItem[N_BARUNA_ITEM]->m_byItemResist == pProp->eItemType)//Check whether the elements are the same
 					{
 						ItemRegister(N_ORB, pItem);
 					}
 					else
 					{
-						//	등록되어 있는 장비 아이템과 해당 아이템의 속성이 동일하지 않습니다. 확인 후 다시 시도해 주세요
+						//	The element of this item differs from the registered equipment item. Please check and try again
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT08) );
 						return FALSE;
 					}			
 				}
-				else // 바루나 아이템 슬롯이 비어있으면 그냥 등록 
+				else // If the Baruna item slot is empty, just register it
 				{
 					ItemRegister(N_ORB, pItem);
 				}
 			}
 			else
 			{
-				//	해당 슬롯은 속성 오브만 등록 할 수 있습니다.
+				//	Only element orbs can be registered in this slot.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT07) );
 				return FALSE;
 			}
 		}
 		else
 		{
-			//	이미 등록되어 있는 아이템이 있습니다. 
+			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
 			return FALSE;
 		}
 	}
-	else if(PtInRect( &m_rect_Element_Smelt[N_GRACE], point ))//은총
+	else if(PtInRect( &m_rect_Element_Smelt[N_GRACE], point ))//Grace
 	{
-		if(m_pItem[N_GRACE] == NULL)// 슬롯이 비어있는지
+		if(m_pItem[N_GRACE] == NULL)// Whether the slot is empty
 		{
-			if(pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION || pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION_KEEP )//은총아이템인가?
+			if(pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION || pProp->dwItemKind3 == IK3_BARUNA_ELE_PROPTECTION_KEEP )//Is it a Grace item?
 			{
 				if( m_pItem[N_BARUNA_ITEM] )
 				{
@@ -4647,34 +4647,34 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 			}
 			else 
 			{
-				//	해당 아이템은 바루나의 은총 or 축복받은 바루나의 은총만 등록 가능합니다.
+				//	Only Baruna's Grace or Blessed Baruna's Grace can be registered for this item.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT09) );
 				return FALSE;
 			}
 		}
 		else 
 		{
-			//	이미 등록되어 있는 아이템이 있습니다. 
+			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
 			return FALSE;
 		}
 	}
-	else if(PtInRect( &m_rect_Element_Smelt[N_REJU], point ))//원소활력제
+	else if(PtInRect( &m_rect_Element_Smelt[N_REJU], point ))//Elemental Vitalizer
 	{
-		if( m_pItem[N_REJU] == NULL )// 슬롯이 비어있는지
+		if( m_pItem[N_REJU] == NULL )// Whether the slot is empty
 		{
 			if( m_pItem[N_BARUNA_ITEM] )
 			{
-				if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() >= 10 )//제련수치 10이상이면 
+				if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() >= 10 )//If the refinement value is 10 or more
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT06) );
 					return FALSE;
 				}
 				else 
 				{
-					if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//원소활력제 아이템인가?
+					if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//Is it an Elemental Vitalizer item?
 					{
-						if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )// 제련수치 3미만이면 쓸필요없다는 메세지
+						if( m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )// If the refinement value is below 3, a message saying there is no need to use it
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_TEXT01 ) );
 
@@ -4683,7 +4683,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 					}
 					else 
 					{
-						//	해당 아이템은 원소 활력제 종류만 등록 가능합니다.
+						//	Only Elemental Vitalizer types can be registered for this item.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT10) );
 						return FALSE;
 					}
@@ -4691,7 +4691,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 			}
 			else 
 			{
-				if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//원소활력제 아이템인가?
+				if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//Is it an Elemental Vitalizer item?
 				{
 					ItemRegister(N_REJU, pItem);
 				}
@@ -4699,7 +4699,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 		}
 		else 
 		{
-			//	이미 등록되어 있는 아이템이 있습니다. 
+			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
 			return FALSE;
 		}
@@ -4761,14 +4761,14 @@ void	CFLWndBaruna_Element_Smelt::ItemConfirmRegister(DWORD dwItemID)
 				}
 				else
 				{
-					//  해당 슬롯은 바루나 방어구 중 슈트만 등록할 수 있습니다.
+					//  Only a suit among Baruna armor can be registered in this slot.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT12) );
 					return;
 				}
 			}
 			break;
 		default: 
-			//무기랑 방어구만 등록가능함
+			//Only weapons and armor can be registered
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 			break;
 		}

@@ -8,8 +8,8 @@
 
 BOOL CReturnScrollMsgBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	// 아이템 사용 후 4시간 안에 저장된 위치로 돌아오지 않으면 아이템의 효력은 
-	//사라집니다. 아이템을 사용하시겠습니까?
+	// If you do not return to the saved location within 4 hours of using the item, the effect of the item
+	//disappears. Do you want to use the item?
 	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_RETURN_USEITEM), 
 	                                   pWndParent, 
 									   MB_OKCANCEL );

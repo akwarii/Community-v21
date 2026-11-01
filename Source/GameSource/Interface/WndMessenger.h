@@ -5,7 +5,7 @@
 #include "WndPartyCtrl.h"
 #include "WndGuildCtrl.h"
 
-#include "WndMessengerCtrl.h"		//sun: 11, 메신저창 개선
+#include "WndMessengerCtrl.h"		//sun: 11, Messenger window improvement
 
 class CWndMessenger : public CWndNeuz 
 { 
@@ -17,7 +17,7 @@ public:
 	CWndFriendCtrl	m_wndFriend;
 	CWndPartyCtrl	m_wndParty;
 	CWndGuildCtrl	m_wndGuild;
-	CString			m_strTooltip;	// 접속표시 툴팁문자열 
+	CString			m_strTooltip;	// Connection status tooltip string
 	CTexture		m_TexMail;
 	int				m_nFlashCounter;
 	int				m_nSwitch;
@@ -36,7 +36,7 @@ public:
 	virtual void OnMouseWndSurface( CPoint point );
 };
 
-//sun: 11, 메신저창 개선
+//sun: 11, Messenger window improvement
 class CWndMessengerEx : public CWndNeuz 
 { 
 public: 

@@ -149,7 +149,7 @@ bool	FLItemUpgradeAccessory::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 
 		if( pMsg->dwProbIncreaseItemObjID != NULL_ID )
 		{
-			// 악세사리 안전제련에는 사용 가능한 확률 증가 아이템이 없음.
+			// No usable probability-increase item exists for accessory safe refining.
 			return false;
 		}
 	}
@@ -169,7 +169,7 @@ DWORD	FLItemUpgradeAccessory::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 	TCHAR szConText[64]				= { 0, };
 	bool bDestroyProtect			= false;
 	//////////////////////////////////////////////////////////////////////////
-	// 안전 제련 여부 확인
+	// Check whether it is a safe refine
 	if( pMsg->bSafetyUpgrade == true )
 	{
 		FLStrcpy( szConText, _countof( szConText ), "UPGRADEITEM_SMELTSAFETY" );
@@ -245,7 +245,7 @@ DWORD	FLItemUpgradeAccessory::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 	}
 	//////////////////////////////////////////////////////////////////////////
 
-	// 재료 아이템 제거
+	// Remove material items
 	g_DPSrvr.PutItemLog( pUser, "N", szConText, pMaterialItem );
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 

@@ -4,15 +4,15 @@
 #include "user.h"
 
 
-// 랜드스케이프의 길이 = 512미터
-// 512미터 * 30개의 랜드스케이프 = 15360미터 ( 하나의 랜드스케이프 = 512미터 )
-// 맵: 15360미터 * 15360미터 
+// Landscape length = 512 meters
+// 512 meters * 30 landscapes = 15360 meters ( one landscape = 512 meters )
+// Map: 15360 meters * 15360 meters
 
-// FOR_LINKMAP은 충돌 검출을 위해서 범위를 0으로 주어도 루프를 2 * 2 를 돈다.
-// 지형과의 충돌 검출은 octree로, 그외의 객체는 기존 링크맵을 이용하고 싶다. ( 2*2를 돌지 않게끔 수정 후)
+// For collision detection, FOR_LINKMAP loops 2 * 2 even if the range is given as 0.
+// I want to use the octree for terrain collision detection and the existing link map for other objects. ( after fixing it so it does not loop 2*2)
 
 static float g_table[MAX_LINKLEVEL] = { 32.0f, 64.0f, 128.0f, 256.0f, 512.0f, 512.0f, 512.0f };    
-static float fDynamicGrid[MAX_LINKLEVEL] = { 512.0f, 512.0f, 512.0f, 512.0f, 512.0f, 512.0f, 512.0f };	// 강제로 0레벨에 넣기 위한 테이블 
+static float fDynamicGrid[MAX_LINKLEVEL] = { 512.0f, 512.0f, 512.0f, 512.0f, 512.0f, 512.0f, 512.0f };	// Table to force insertion at level 0
 static float fStaticGrid[MAX_LINKLEVEL]  = { 4.0f, 8.0f, 16.0f, 32.0f, 64.0f, 128.0f, 256.0f };
 
 
@@ -51,7 +51,7 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 	//int nLevel, nType;
 	//int nLandscape = MAP_SIZE * m_iMPU;	
 
-	//int nCX = nLandscape * nLandWidth;  // 맵의 한변의 길이 (미터 단위) = 랜드스케이프 길이 * 맵의 한변 랜드스케이프 갯수 
+	//int nCX = nLandscape * nLandWidth;  // Length of one side of the map (in meters) = landscape length * number of landscapes per side of the map
 	//float* fDivisor;
 
 	//for( nType = 0; nType < MAX_LINKTYPE; nType++  )
@@ -66,8 +66,8 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 	//	{
 	//		int reviseGrid = (int)(fDivisor[ nLevel ] * fMulGrid);
 	//		FLASSERT( reviseGrid > 0 );
-	//		//pInfo->nWidth[nLevel]  = nLandscape / (int)fDivisor[nLevel];  // 랜드스케이프의 크기를 그리드의 크기로 나누면 
-	//		pInfo->nWidth[nLevel]  = nLandscape / reviseGrid;  // 랜드스케이프의 크기를 그리드의 크기로 나누면 
+	//\t\t//pInfo->nWidth[nLevel]  = nLandscape / (int)fDivisor[nLevel];  // Dividing the landscape size by the grid size gives
+	//\t\tpInfo->nWidth[nLevel]  = nLandscape / reviseGrid;  // Dividing the landscape size by the grid size gives
 
 	//		int nCount = ( nCX / reviseGrid  ) * ( nCX / reviseGrid );
 	//		pInfo->apObj[nLevel] = new CObj*[ nCount ];
@@ -106,7 +106,7 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 //			SAFE_DELETE_ARRAY( m_infos[nType].apObj[nLevel] );
 //}
 
-// vPos위치, dwLinkType, nLinkLevel에 위치한 obj포인터의 포인터를 리턴 
+// Returns a pointer to the obj pointer located at vPos, dwLinkType, nLinkLevel
 //CObj** CLinkMap::GetObjPtr( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel )
 //{
 //	CObj** aObjLinkMap	= GetObj( dwLinkType, nLinkLevel );
@@ -132,7 +132,7 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 //		{
 //			if( pObj->m_pNext || pObj->m_pPrev )
 //			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "헉 InsertObjWorld 새로 추가된 오브젝트가 Next와 Prev에 값이 있네?? Type = %d" ), pObj->GetType());
+//\t\t\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsertObjWorld: the newly added object has values in Next and Prev?? Type = %d" ), pObj->GetType());
 //			}
 //			pBegObj->InsNextNode(pObj);
 //		}
@@ -141,13 +141,13 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 //			*ppObj = pObj;
 //			if( pObj->m_pNext || pObj->m_pPrev )
 //			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "헉 InsertObjWorld 새로 추가된 오브젝트가 Next와 Prev에 값이 있네?? Type = %d" ), pObj->GetType());
+//\t\t\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsertObjWorld: the newly added object has values in Next and Prev?? Type = %d" ), pObj->GetType());
 //			}
 //		}
 //	}
 //	else
 //	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "헉 InsObjInFld에서 범위를 벗어난게 추가되려고 하네?" ) );
+//\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsObjInFld: something out of range is about to be added?" ) );
 //		return FALSE;
 //	}
 //
@@ -708,7 +708,7 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 //	m_infos[dwLinkType].nMaxLevel = nLevel;
 //}
 //
-//// 링크레벨을 계산한다.
+//// Calculate the link level.
 //DWORD CLinkMap::CalcLinkLevel( CObj* pObj, float fObjWidth )
 //{
 //	float* fGrid = NULL;

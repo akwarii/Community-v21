@@ -193,7 +193,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 			return FALSE;
 		}
 		SetTimer(hWnd, 1, SEC(1), NULL);
-		SetTimer(hWnd, NPROTECT_UPDATE_TIMER, MIN(5), NULL);	//5분 주기 권장
+		SetTimer(hWnd, NPROTECT_UPDATE_TIMER, MIN(5), NULL);	//5-minute interval recommended
 	}
 	//	END100616
 	//////////////////////////////////////////////////////////////////////////

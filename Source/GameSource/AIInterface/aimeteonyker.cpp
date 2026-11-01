@@ -26,7 +26,7 @@ enum
 #define RANGE_MOVE	30.0f
 #define	RANGE_RETURN_TO_BEGIN	120.0F
 
-static DWORD s_tmAttack = SEC(20);	//  m_tmAttack 20초 
+static DWORD s_tmAttack = SEC(20);	//  m_tmAttack 20 seconds 
 
 BEGIN_AISTATE_MAP( CAIMeteonyker, CAIInterface )
 	ON_STATE( STATE_INIT, StateInit )
@@ -54,17 +54,17 @@ void CAIMeteonyker::Destroy( void )
 	m_mapDamage.clear();
 }
 
-#define	CB_RETALIATION	10	// 30초당 1회
+#define	CB_RETALIATION	10	// Once per 30 seconds
 void CAIMeteonyker::Init( void )
 {
 	SetTarget( NULL_ID, 0 );
-	m_cbRetaliation	= CB_RETALIATION;	// 30초당 1회 발동
-//	m_bHeal		= FALSE;	// 치유했나?
+	m_cbRetaliation	= CB_RETALIATION;	// Triggers once per 30 seconds
+//	m_bHeal		= FALSE;	// Healed?
 	m_dwAtk		= OBJMSG_NONE;
 	m_idLastAttacker	= NULL_ID;
 
 	m_bReturnToBegin	= FALSE;
-	m_tmAttack	= g_tmCurrent + s_tmAttack;	// 공격 후 20초간 추적해옴.
+	m_tmAttack	= g_tmCurrent + s_tmAttack;	// Chase for 20 seconds after attacking.
 	m_vOldPos.x	= m_vOldPos.y	= m_vOldPos.z	= 0;
 	m_tmRecovery	= m_tmAttackDelay	= m_tmMove = m_tmReturnToBegin	= g_tmCurrent;
 	m_vPosDamage	= D3DXVECTOR3( 0, 0, 0 );
@@ -239,7 +239,7 @@ BOOL CAIMeteonyker::MoveProcessIdle( void )
 			CMover* pTarget		= GetTarget( m_dwIdTarget );
 			if( IsValidObj( (CObj*)pTarget ) )
 			{
-				if( pMover->IsFlyingNPC() == FALSE || pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() || pProp->dwClass == RANK_GUARD )	// 가드는 무조건 공격.
+				if( pMover->IsFlyingNPC() == FALSE || pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() || pProp->dwClass == RANK_GUARD )	// Guards always attack.
 				{
 					if( pTarget )	
 					{
@@ -346,7 +346,7 @@ BOOL CAIMeteonyker::StateRage( const AIMSG & msg )
 		m_idLastAttacker	= msg.dwParam1;
 		AddDamage( msg.dwParam1, msg.dwParam2 );
 
-		//   '일반 공격2' 추가 사항 : 불의 메테오니커 HP 80%, 50%, 30%,10%마다 '원킬'
+		//   'Normal Attack 2' addition: Fire Meteonyker 'one-kill' at every HP 80%, 50%, 30%, 10%
 		DWORD dwHPCur	= (DWORD)( ( pMover->GetHitPoint() / ( pMover->GetMaxHitPoint() * 0.01F ) ) );
 		if( dwHPCur != m_dwHPOld )
 		{
@@ -371,7 +371,7 @@ BOOL CAIMeteonyker::StateRage( const AIMSG & msg )
 		{
 			DWORD dwItemId	= 0;
 			MoverProp* pProp	= pMover->GetProp();
-			// 준비된 공격 타입에 의한 공격 개시
+			// Start attack by the prepared attack type
 			switch( m_dwAtk )
 			{
 				case OBJMSG_ATK1:	dwItemId	= pProp->dwAtk1;	break;
@@ -381,8 +381,8 @@ BOOL CAIMeteonyker::StateRage( const AIMSG & msg )
 			}
 			if( pMover->DoAttackMelee( m_dwIdTarget, (OBJMSG)m_dwAtk, dwItemId ) == 1 )
 			{
-				// 연출
-				m_tmAttack	= g_tmCurrent + s_tmAttack;	// 공격 후 20초간 추적해옴.
+				// Presentation
+				m_tmAttack	= g_tmCurrent + s_tmAttack;	// Chase for 20 seconds after attacking.
 				m_dwAtk		= OBJMSG_NONE;
 			}
 		}
@@ -423,7 +423,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 		}
 		return TRUE;
 	}
-	if( pTarget->IsRegionAttr( RA_SAFETY ) )	// 타겟 안전 영역 內
+	if( pTarget->IsRegionAttr( RA_SAFETY ) )	// Target inside safe zone
 	{
 		DoReturnToBegin();
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
@@ -495,7 +495,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 	}
 	else
 	{
-		// 공격 시작하면 공격 지연 재설정
+		// Reset attack delay when the attack starts
 		if( g_tmCurrent > (DWORD)( m_tmAttackDelay ) )
 		{
 			CMover* pMover	= GetMover();
@@ -505,11 +505,11 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 
 			if( ProcessSPAttack() )
 				return TRUE;
-//			//	4. 자신의 HP가 30%이하가 되었을 시 1회에 한해 HP를 50% 회복 한다.
+//			//	4. When own HP drops to 30% or below, recover 50% HP once only.
 //			if( ProcessHeal() )
 //				return TRUE;
-			//	5. 자신의 HP가 2%가 되었을 시 모든 공격력 2배 증가	- propMoverEx.inc
-			// 일반 공격
+			//	5. When own HP reaches 2%, all attack power increases 2x	- propMoverEx.inc
+			// Normal attack
 			if( m_dwIdTarget == NULL_ID )
 				SelectTarget();
 			if( m_dwIdTarget != NULL_ID )
@@ -528,8 +528,8 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 		}
 #ifdef METEONYKER_SUBSUMMON
 		MoverProp *pProp = pMover->GetProp();
-		// 소환 AI
-		if( pProp && pProp->m_nSummProb )	// 값이 있으면 소환 AI가 있다.
+		// Summon AI
+		if( pProp && pProp->m_nSummProb )	// If there is a value, it has a summon AI.
 		{
 			int nHpPercent = pMover->GetHitPointPercent( 100 );
 
@@ -590,11 +590,11 @@ BOOL	CAIMeteonyker::ProcessRetaliation( void )
 		{
 			CMover* pMover	= GetMover();
 			// Mvr_Meteonyker_dmg3.ani
-			// 3번째 공격 패턴 시작
-			// 대상은 objid
+			// Start of the 3rd attack pattern
+			// Target is objid
 			CMover* pDealer	= GetTarget( objid );
 
-			// 30초 최고 딜러 공격 신호
+			// 30-second top dealer attack signal
 			char szText[256]	= { 0,};
 			FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_03 ), pDealer->GetName() );
 			g_DPCoreClient.SendCaption( szText, pMover->GetWorld()->GetID(), FALSE, pDealer->m_idparty );	
@@ -603,7 +603,7 @@ BOOL	CAIMeteonyker::ProcessRetaliation( void )
 			m_dwAtk		= OBJMSG_ATK3;
 			pMover->CMD_SetMeleeAttack( m_dwIdTarget, 0.0F );
 			
-			//   '일반 공격2' 추가 사항 : 불의 메테오니커 HP 80%, 50%, 30%,10%마다 '원킬'
+			//   'Normal Attack 2' addition: Fire Meteonyker 'one-kill' at every HP 80%, 50%, 30%, 10%
 			if( m_bCritical )
 			{
 				pMover->SetMode( ONEKILL_MODE );
@@ -622,11 +622,11 @@ BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional )
 	if( IsValidObj( pTarget ) == FALSE || pTarget->IsDie() )
 		return FALSE;
 
-	// 30m 범위 내의 모든 캐릭터를 소환하여 공격한다. 매 공격 시 5%의 확률로 발동.
+	// Summons all characters within a 30m range and attacks. Triggers with a 5% chance on every attack.
 	DWORD dwRand	= xRandom( 1, 101 );	// 1 ~ 100
 	if( bUnconditional || dwRand <= 5 )
 	{
-		// 여기서 공격 타입을 설정한다.
+		// Set the attack type here.
 		CMover* pMover	= GetMover();
 		CWorld* pWorld	= pMover->GetWorld();
 		D3DXVECTOR3 vPos	= pMover->GetPos();
@@ -643,13 +643,13 @@ BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional )
 		CMover* pPlayer	= NULL;
 		CObj* pObj;
 
-		// 반경 30 모든 사용자 소환
+		// Summon all users within radius 30
 		FOR_LINKMAP( pWorld, vPos, pObj, 15, CObj::linkPlayer, pMover->GetLayer() )
 		{
 			pPlayer	= (CMover*)pObj;
 			if( pPlayer->IsLive() )
 			{
-				// 플레이어 링크맵 기본 단위가 32미터이므로 거리 재검사
+				// The player linkmap base unit is 32 meters, so re-check the distance
 				D3DXVECTOR3 vDist	= pMover->GetPos() - pPlayer->GetPos();
 				FLOAT fDistSq	= D3DXVec3LengthSq( &vDist );
 				if( fDistSq <= 225.0F )
@@ -661,13 +661,13 @@ BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional )
 						vPos.y += 7.0f;
 					}
 
-					pPlayer->REPLACE( g_uIdofMulti, pWorld->GetID(), vPos, REPLACE_NORMAL, pMover->GetLayer() );	// 일단 몬스터 좌표로 워프 시키자.
+					pPlayer->REPLACE( g_uIdofMulti, pWorld->GetID(), vPos, REPLACE_NORMAL, pMover->GetLayer() );	// For now, warp them to the monster's coordinates.
 				}
 			}
 		}
 		END_LINKMAP
 		// Mvr_Meteonyker_dmg2.ani
-		// 공격 패턴은 주변 사용자에 대한 광역이다.
+		// The attack pattern is an area attack on nearby users.
 		m_dwAtk		= OBJMSG_ATK2;
 		MoveToDst( pMover->GetPos() );
 //		pMover->PostAIMsg( AIMSG_ARRIVAL );
@@ -682,15 +682,15 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 	if( IsValidObj( pTarget ) == FALSE || pTarget->IsDie() )
 		return FALSE;
 
-	// WdVolcaneRed 맵에 존재하는 모든 캐릭터에게 데미지를 주며, '화상'에 걸리게 한다. 메테오니커R 
-	// 자신의 HP가 20%가 이하가 되었을 시 부터 매 공격 시 2% 확률로 발동된다.
+	// Damages all characters in the WdVolcaneRed map and inflicts 'burn'. Meteonyker R 
+	// Once own HP drops to 20% or below, triggers with a 2% chance on every attack.
 	CMover* pMover	= GetMover();
 	if( bUnconditional || pMover->GetHitPointPercent( 100 ) <= 20 )
 	{
 		DWORD dwRand	= xRandom( 1, 101 );	// 1 ~ 100
 		if( bUnconditional || dwRand <= 2 )
 		{
-			// 광역 공격 X 130%
+			// Area attack X 130%
 			// Mvr_Meteonyker_dmg4.ani 
 			m_dwAtk	= OBJMSG_ATK4;
 //			PostAIMsg( AIMSG_ARRIVAL );
@@ -705,7 +705,7 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 BOOL	CAIMeteonyker::ProcessHeal( void )
 {
 	CMover* pMover	= GetMover();
-	// 자신의 HP가 30%이하가 되었을 시 1회에 한해 HP를 50% 회복 한다.
+	// When own HP drops to 30% or below, recover 50% HP once only.
 	if( m_bHeal	== FALSE && pMover->GetHitPointPercent() <= 30 )
 	{
 		m_bHeal	= TRUE;
@@ -718,13 +718,13 @@ BOOL	CAIMeteonyker::ProcessHeal( void )
 */
 void	CAIMeteonyker::ProcessRecovery( void )
 {
-// idle 상태에서만 동작
-// 마지막 피격 60초 후 2초 당 50의 HP가 회복 된다.
-//	m_tmAttack은 마지막 공격 후, 20초 경과 시간
-//	time_t	tm	= m_tmAttack + SEC( 40 );	// 마지막 공격 후, 1분 경과 시간이다.
-//	if( g_tmCurrent > tm )	// 마지막 공격 후, 1분이 경과 되었다면, 회복 가능하다.
+// Works only in idle state
+// 60 seconds after the last hit, 50 HP is recovered every 2 seconds.
+//	m_tmAttack is the elapsed time of 20 seconds after the last attack
+//	time_t	tm	= m_tmAttack + SEC( 40 );	// Elapsed time of 1 minute after the last attack.
+//	if( g_tmCurrent > tm )	// If 1 minute has passed since the last attack, recovery is possible.
 //	{
-		if( g_tmCurrent > (DWORD)( m_tmRecovery ) )	// 회복 틱 2초가 경과한 상태라면,
+		if( g_tmCurrent > (DWORD)( m_tmRecovery ) )	// If the 2-second recovery tick has elapsed,
 		{
 			m_tmRecovery	= g_tmCurrent + SEC( 2 );
 			CMover* pMover	= GetMover();
@@ -776,7 +776,7 @@ BOOL CAIMeteonyker::SelectTarget( void )
 	}
 	else
 	{
-		DWORD dwNum	= xRandom( 100 );		// 0 ~ 99까지으 난수.
+		DWORD dwNum	= xRandom( 100 );		// Random number from 0 to 99.
 		DWORD dwAggroRate	= 50;
 		if( IsValidObj( pLastAttacker ) )
 		{
@@ -843,24 +843,24 @@ BOOL CAIMeteonyker::ProcessSPAttack( void )
 {
 	++m_cbAttack;
 	int nCount	= m_cbAttack % 20;
-	if( nCount == 19 )	// 광역 예고
+	if( nCount == 19 )	// Area attack notice
 	{
 		CMover* pMover	= GetMover();
 
 		m_nSPAttackType	= xRand() % 2;
 		
-		CMover * pTarget = ScanTarget( pMover, 60, JOB_ALL );		// 80미터 반경내에서 아무나 고른다.
+		CMover * pTarget = ScanTarget( pMover, 60, JOB_ALL );		// Pick anyone within an 80 meter radius.
 
 		if( IsValidObj(pTarget) )
 		{
 			if( m_nSPAttackType == 0 )
 			{
-				// 소환 공격 예고
+				// Summon attack notice
 				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_01 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
 			}
 			else
 			{
-				// 광역 버프 예고
+				// Area buff notice
 				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_02 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
 			}
 		}
@@ -892,10 +892,10 @@ CMover* CAIMeteonyker::GetTarget( OBJID objid )
 	return NULL;
 }
 #ifdef METEONYKER_SUBSUMMON
-// SummonAI가 있을때 소환을 시도한다. xx초 마다.
+// Try to summon when there is a SummonAI. Every xx seconds.
 void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 {
-	//if( TIMEGETTIME - m_tmSummon < SEC(10) )		// 20초마다 한번씩 소환을 시도.
+	//if( TIMEGETTIME - m_tmSummon < SEC(10) )		// Try to summon once every 20 seconds.
 	//	return;
 
 	//m_tmSummon = TIMEGETTIME;
@@ -903,13 +903,13 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
-	// 소환 AI
-	if( pProp && pProp->m_nSummProb )	// 값이 있으면 소환 AI가 있다.
+	// Summon AI
+	if( pProp && pProp->m_nSummProb )	// If there is a value, it has a summon AI.
 	{
 		//for( std::vector<OBJID>::iterator it = m_vecIdSummon.begin(); it!=m_vecIdSummon.end(); )
 		//{
 		//	CMover *pZako = prj.GetMover( (*it) );
-		//	if( IsValidObj(pZako) && pZako->IsLive() )	// 그넘들이 살아있는지까지도 검사해야한다.
+		//	if( IsValidObj(pZako) && pZako->IsLive() )	// We must also check whether those guys are alive.
 		//		it++;
 		//	else
 		//		it = m_vecIdSummon.erase( it );
@@ -917,7 +917,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 		
 		//if( pProp->m_nSummNum > (int)( m_vecIdSummon.size() ) )
 		{
-			if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// 소환 시도.
+			if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// Try to summon.
 			{
 				D3DXVECTOR3 vLocal, vPos;
 
@@ -932,7 +932,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 						FLERROR_LOG( PROGRAM_NAME, _T( "소환 실패 %d" ), pProp->m_nSummID );
 						return;
 					}
-					vLocal.x = 1.5f - xRandomF( 13.0f );		// 보스 주위에 랜덤으로 생성.
+					vLocal.x = 1.5f - xRandomF( 13.0f );		// Create randomly around the boss.
 					vLocal.y = 0;
 					vLocal.z = 1.5f - xRandomF( 13.0f );
 					vPos = pMover->GetPos();
@@ -940,7 +940,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 					pObj->SetPos( vPos );
 					pObj->InitMotion( MTI_STAND );
 					pObj->UpdateLocalMatrix();
-					((CMover*)pObj)->m_bActiveAttack = TRUE;	// 부하는 선공 형으로 소환하자.
+					((CMover*)pObj)->m_bActiveAttack = TRUE;	// Summon subordinates as aggressive type.
 					((CMover*)pObj)->AddItToGlobalId();
 					if( pWorld->ADDOBJ( pObj, FALSE, pMover->GetLayer() ) == TRUE )
 					{

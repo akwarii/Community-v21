@@ -12,44 +12,44 @@ extern	CWorldMng	g_WorldMng;
 
 /*  
 //
-// 자원 채집 시작
+// Start resource gathering
 //
 BOOL FLWSUser::DoCollect( CMover *pTarget )
 {
 	BOOL bAble = TRUE;
 
-	if( pTarget->m_idCollecter != NULL_ID )	// pTarget이 주인이 있는 몹이고 
+	if( pTarget->m_idCollecter != NULL_ID )	// pTarget is a mob that has an owner and 
 	{
 		CMover *pCollecter = prj.GetMover( pTarget->m_idCollecter );
 		if( IsValidObj(pCollecter) )
 		{
-			if( m_idparty )		// 채집하려는 사람이 파티가 있는가?
+			if( m_idparty )		// Does the person trying to gather have a party?
 			{
-				if( m_idparty != pCollecter->m_idparty )		// 몹 주인과 같은 파티가 아니다.
-					if( pTarget->m_nCollectOwnCnt > 0 )			// 아직 시간이 덜풀렸는가?
-						bAble = FALSE;		// 못먹음.
+				if( m_idparty != pCollecter->m_idparty )		// Not in the same party as the mob owner.
+					if( pTarget->m_nCollectOwnCnt > 0 )			// Has the time not yet fully elapsed?
+						bAble = FALSE;		// Cannot take it.
 			} else
-			// 파티가 없을때
+			// When there is no party
 			{
-				if( pTarget->m_idCollecter != GetId() )			// 몹 주인이 내가 아니냐?
-					if( pTarget->m_nCollectOwnCnt > 0 )			// 아직 시간이 덜풀렸는가?
-						bAble = FALSE;		// 못먹음.
+				if( pTarget->m_idCollecter != GetId() )			// Is the mob owner not me?
+					if( pTarget->m_nCollectOwnCnt > 0 )			// Has the time not yet fully elapsed?
+						bAble = FALSE;		// Cannot take it.
 			}
 		}
 //		else
-			// 주인이 사라졌으면 걍 먹을 수 있음.
+			// If the owner is gone, it can simply be taken.
 //
-//		if( pTarget->m_idCollecter != GetId() )	// 그 주인이 내가 아니고
+//		if( pTarget->m_idCollecter != GetId() )	// That owner is not me, and
 //		{
 //			CMover *pCollecter = prj.GetMover( pTarget->m_idCollecter );
 //			if( IsValidObj( pCollecter ) )
 //			{
-//				if( m_idparty && m_idparty != pCollecter->m_idparty )	// 같은 파티원도 아니고
+//				if( m_idparty && m_idparty != pCollecter->m_idparty )	// not a party member either, and
 //				{
-//					if( pTarget->m_nCollectOwnCnt > 0 ) // 아직 시간이 덜 풀렸으면
+//					if( pTarget->m_nCollectOwnCnt > 0 ) // If the time has not yet fully elapsed
 //					{
 //						AddDefinedText( TID_COLLECT_ERROROTHER );
-//						return FALSE;				// pTarget은 this가 못 먹는다.
+//						return FALSE;				// this cannot take pTarget.
 //					}
 //				}
 //			}
@@ -57,11 +57,11 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 
 	}
 
-	// 채집이 허용되지 않는 상황이면
+	// If gathering is not allowed
 	if( bAble == FALSE )
 	{
-		AddDefinedText( TID_COLLECT_ERROROTHER );		// 에러메시지 출력하고
-		return FALSE;				// pTarget은 this가 못 먹는다.
+		AddDefinedText( TID_COLLECT_ERROROTHER );		// print an error message and
+		return FALSE;				// this cannot take pTarget.
 	}
 	
 
@@ -71,8 +71,8 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 				
 	if( CMover::DoCollect( pTarget ) == TRUE )
 	{
-		m_idTargetCollect = pTarget->GetId();	// pTarget을 채집중이라는것을 표시함.
-//		pTarget->m_idCollecter = GetId();		// 타겟에다 내꺼라는 표시함.
+		m_idTargetCollect = pTarget->GetId();	// Mark that pTarget is being gathered.
+//		pTarget->m_idCollecter = GetId();		// Mark the target as mine.
 		m_nCollect = 0;
 		m_tmCollect = g_tmCurrent;
 	} else
@@ -85,14 +85,14 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 /*
 //
 //
-// this가 pTarget을 채집한다.
+// this gathers pTarget.
 int		FLWSUser::OnActCollecting( void )
 {
-	CMover *pTarget = prj.GetMover( m_idTargetCollect );		// 채집대상의 포인터 꺼냄.
-	if( IsInvalidObj( pTarget ) )	// 채집중 시간이 다되서 오브젝트가 사라지거나 거시기한 오브젝트면 걍 리턴.
-		return TRUE;		// 채집 동작 해제하라.
+	CMover *pTarget = prj.GetMover( m_idTargetCollect );		// Get the pointer of the gathering target.
+	if( IsInvalidObj( pTarget ) )	// If the object disappeared because its time ran out during gathering, or is otherwise invalid, just return.
+		return TRUE;		// Release the gathering action.
 
-	// 채집 모션이 진행되는동안 계속 들어온다.
+	// Called continuously while the gathering motion is in progress.
 	if( g_tmCurrent > m_tmCollect + 1000.0f )
 	{
 		m_tmCollect = g_tmCurrent;
@@ -102,19 +102,19 @@ int		FLWSUser::OnActCollecting( void )
 			FLERROR_LOG( PROGRAM_NAME, _T( "pHandProp==NULL" ) );
 			return TRUE;
 		}
-		if( pHandProp->dwItemKind3 != IK3_COLLECTER )		// 채집중 도구를 없애면 채집 취소.
+		if( pHandProp->dwItemKind3 != IK3_COLLECTER )		// Gathering is canceled if the tool is removed during gathering.
 			return TRUE;
 		
-		m_nCollect += (int)pHandProp->dwLoadingTime;				// 아이템의 채집능력에 따라 채집량을 누적.
-		pTarget->m_nResource -= (int)pHandProp->dwLoadingTime;		// 채집한 만큼 타겟의 리소스에서 뺌.
+		m_nCollect += (int)pHandProp->dwLoadingTime;				// Accumulate the gathered amount according to the item's gathering ability.
+		pTarget->m_nResource -= (int)pHandProp->dwLoadingTime;		// Subtract the gathered amount from the target's resource.
 		if( pTarget->m_nResource < 0 )
 			pTarget->m_nResource = 0;
-		if( m_nCollect >= pHandProp->nShellQuantity )	// 채집양이 맥스치를 넘어가면.
+		if( m_nCollect >= pHandProp->nShellQuantity )	// If the gathered amount exceeds the max.
 		{
-			//보조석 1개 생성;
+			//Create 1 sub-stone;
 			BYTE bID;
 			FLItemElem itemElem;
-			itemElem.m_dwItemId	= pTarget->GetProp()->dwSourceMaterial;		// 자원 생성.
+			itemElem.m_dwItemId	= pTarget->GetProp()->dwSourceMaterial;		// Create resource.
 			itemElem.m_nItemNum		= 1;
 			if( itemElem.m_dwItemId != NULL_ID )
 			{
@@ -134,10 +134,10 @@ int		FLWSUser::OnActCollecting( void )
 					g_DPSrvr.OnLogItem( aLogItem );
 				}
 			} else
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s가 dwSourceMaterial이 -1" ), pTarget->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s has dwSourceMaterial of -1" ), pTarget->GetName() );
 
-			FLOAT fResRatio = (float)pTarget->m_nResource / pTarget->GetProp()->dwMaterialAmount;		// 몇퍼센트 남았는지 ...
-			FLOAT fScale = pTarget->m_pModel->m_pModelElem->m_fScale;		// mdlDyna에 있던 scale값이 100%
+			FLOAT fResRatio = (float)pTarget->m_nResource / pTarget->GetProp()->dwMaterialAmount;		// How many percent remain ...
+			FLOAT fScale = pTarget->m_pModel->m_pModelElem->m_fScale;		// The scale value from mdlDyna is 100%
 			if( fResRatio > 1.0f )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%f %d %d" ), fResRatio, pTarget->m_nResource, (int)pTarget->GetProp()->dwMaterialAmount );
@@ -153,21 +153,21 @@ int		FLWSUser::OnActCollecting( void )
 			g_xWSUserManager->AddSetScale( pTarget, fResRatio );
 			
 
-			m_nCollect -= pHandProp->nShellQuantity;	// 오버된것 재조정.
+			m_nCollect -= pHandProp->nShellQuantity;	// Readjust the overflow.
 		}
-		if( pTarget->m_nResource <= 0 )							// 타겟의 리소스가 다떨어졌으면.
+		if( pTarget->m_nResource <= 0 )							// If the target's resource has run out.
 		{
-			// 채집끝
-			pTarget->m_nResource = 0;							// 0으로만 해두고 타겟이 없어지는건 그쪽에서 알아서 한다.
-			AddDefinedText( TID_COLLECT_EMPTY );	// 채집이 끝났습니다
-			return TRUE;	// 채집동작 해제하라.
+			// Gathering finished
+			pTarget->m_nResource = 0;							// Just set it to 0; the target's removal is handled on that side.
+			AddDefinedText( TID_COLLECT_EMPTY );	// Gathering is finished
+			return TRUE;	// Release the gathering action.
 		}			
 	}
 	return 0;
 }
 */
 
-// tmMaxEscape : 탈출의 쿨타임
+// tmMaxEscape : escape cooldown
 void FLWSUser::AddEscape( DWORD tmMaxEscape )
 {
 	if( IsDelete() )	return;
@@ -178,7 +178,7 @@ void FLWSUser::AddEscape( DWORD tmMaxEscape )
 	m_Snapshot.ar << tmMaxEscape;
 }
 
-// 액션포인트 갱신.
+// Update action points.
 void FLWSUser::AddSetActionPoint( int nAP )
 {
 	if( IsDelete() )	return;
@@ -243,7 +243,7 @@ void	FLWSUserManager::AddCreateSkillEffect( CMover *pAttacker, OBJID idTarget, D
 	NEXT_VISIBILITYRANGE( pAttacker )
 }
 
-// pMover가 스턴 된것을 주위 유저클라에 알림.
+// Notify nearby user clients that pMover has been stunned.
 void	FLWSUserManager::AddSetStun( CMover *pMover, int nMaxTime )
 {
 	if( pMover == NULL )
@@ -286,7 +286,7 @@ void	FLWSUserManager::AddDoApplySkill( CCtrl *pCtrl, OBJID idTarget, DWORD dwSki
 	NEXT_VISIBILITYRANGE( pCtrl )
 }
 
-// SendActMsg를 주위 유저들에게 보냄 .
+// Send SendActMsg to nearby users.
 void	FLWSUserManager::AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1, int nParam2, int nParam3 )
 {
 	if( pMover == NULL )
@@ -314,12 +314,12 @@ void	FLWSUserManager::AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1, 
 	NEXT_VISIBILITYRANGE( pMover )
 }
 
-// Mover를 어느방향으로 밀리게 하다.
-// pMover : 밀리는 무버
-// vPos : 밀리는 시점에서의 vPos - 정확한 동기화때문에 좌표와 각도까지 필요하다.
-// fAngle : 밀리는 시점에서의 Angle - 
-// fPushAngle : 미는 각도.
-// fPower : 미는 힘.
+// Push the Mover in some direction.
+// pMover : the mover being pushed
+// vPos : vPos at the moment of being pushed - coordinates and angle are needed for exact synchronization.
+// fAngle : Angle at the moment of being pushed - 
+// fPushAngle : push angle.
+// fPower : push force.
 void	FLWSUserManager::AddPushPower( CMover *pMover, D3DXVECTOR3 vPos, FLOAT fAngle, FLOAT fPushAngle, FLOAT fPower )
 {
 	if( pMover == NULL )
@@ -327,7 +327,7 @@ void	FLWSUserManager::AddPushPower( CMover *pMover, D3DXVECTOR3 vPos, FLOAT fAng
 		return;
 	}
 
-	if( (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) || pMover->m_pActMover->GetState() & OBJSTA_STUN ) // 데미지 플라이중이면 리턴
+	if( (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) || pMover->m_pActMover->GetState() & OBJSTA_STUN ) // Return if in damage fly
 		return;
 
 	CAr ar;

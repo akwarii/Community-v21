@@ -14,8 +14,8 @@
 #include "wndvendor.h"
 #include "wndwebbox.h"
 
-#include "WndBagEx.h"	//sun: 11, 주머니
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "WndBagEx.h"	//sun: 11, pouch
+#include "playerdata.h"	//sun: 11, character info integration
 
 #include "GuildHouse.h"
 
@@ -49,10 +49,10 @@ extern DWORD FULLSCREEN_HEIGHT;
 
 //////////////////////////////////////////////////////////////////////////
 BOOL	IsNeedTarget( PT_ITEM_SPEC pItemProp )
-{	// 아이템을 사용하기 위해 더블 클릭 했을 때
-	// 커서가 바뀌면서 인벤토리 내 다른 아이템 클릭이 필요한 아이템인가?
-	//sun: 12, 펫 각성
-	// 아이템 식별자 추가가 번거로와 속성 확인으로 변경
+{	// When double-clicked to use an item
+	// Is it an item that changes the cursor and requires clicking another item in the inventory?
+	//sun: 12, pet awakening
+	// Adding item identifiers is cumbersome, so changed to attribute checking
 	return( pItemProp->dwExeTarget == EXT_ITEM );
 }
 //////////////////////////////////////////////////////////////////////////
@@ -60,14 +60,14 @@ BOOL	IsNeedTarget( PT_ITEM_SPEC pItemProp )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 애플렛 
+// Applet
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 드롭아이템
+// Drop item
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 CWndDropItem::CWndDropItem() 
@@ -102,7 +102,7 @@ void CWndDropItem::OnDraw( C2DRender* p2DRender )
 			char szNumberbuf[8] = {0, };
 			FLStrncpy( szNumberbuf, _countof( szNumberbuf ), szNumber, 8 );
 			
-			// 0 : 공백, 48 : 숫자 0, 57 : 숫자 9
+			// 0 : blank, 48 : digit 0, 57 : digit 9
 			if( 47 >= szNumberbuf[i] || szNumberbuf[i] >= 58 )
 			{
 				if( szNumberbuf[i] != 0 )
@@ -119,7 +119,7 @@ void CWndDropItem::OnDraw( C2DRender* p2DRender )
 void CWndDropItem::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_EDIT1 );
 	CWndButton* pWndOk = (CWndButton *)GetDlgItem( WIDC_OK );	
@@ -138,17 +138,17 @@ void CWndDropItem::OnInitialUpdate()
 		m_pEdit->SetString( szNumber );
 	}	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndDropItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DROP_ITEM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndDropItem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -207,7 +207,7 @@ BOOL CWndDropItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 드롭확인
+// Drop confirm
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 CWndDropConfirm::CWndDropConfirm() 
@@ -225,18 +225,18 @@ void CWndDropConfirm::OnDraw( C2DRender* p2DRender )
 void CWndDropConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pWndOk = (CWndButton *)GetDlgItem( WIDC_YES );	
 	pWndOk->SetDefault( TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndDropConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DROP_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndDropConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -278,7 +278,7 @@ BOOL CWndDropConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-  WndId : APP_RANDOMSCROLL_CONFIRM - 랜덤 옵션
+  WndId : APP_RANDOMSCROLL_CONFIRM - Random option
   CtrlId : WIDC_TEXT1 - 
   CtrlId : WIDC_YES - Button
   CtrlId : WIDC_NO - Button
@@ -305,7 +305,7 @@ void CWndRandomScrollConfirm::OnDraw( C2DRender* p2DRender )
 void CWndRandomScrollConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	FLItemElem* pItemElem0;
 	FLItemElem* pItemElem1;
 
@@ -329,21 +329,21 @@ void CWndRandomScrollConfirm::OnInitialUpdate()
 		Destroy();
 	}
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRandomScrollConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANDOMSCROLL_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndRandomScrollConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -378,7 +378,7 @@ BOOL CWndRandomScrollConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 } 
 
 /****************************************************
-WndId : APP_QUEITMWARNING - 아이템 경고
+WndId : APP_QUEITMWARNING - Item warning
 CtrlId : WIDC_CONTEXT - 
 CtrlId : WIDC_BTN_YES - Button
 CtrlId : WIDC_BTN_NO - Button
@@ -399,7 +399,7 @@ void CWndQuestItemWarning::OnDraw( C2DRender* p2DRender )
 void CWndQuestItemWarning::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndEdit* pWndEdit	= (CWndEdit*)GetDlgItem( WIDC_CONTEXT );
 	
 	if( pWndEdit )
@@ -408,17 +408,17 @@ void CWndQuestItemWarning::OnInitialUpdate()
 		pWndEdit->EnableWindow( FALSE );	
 	}
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndQuestItemWarning::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUEITMWARNING, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-직접 윈도를 열때 사용 
+Used when opening the window directly 
 BOOL CWndQuestItemWarning::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -445,7 +445,7 @@ BOOL CWndQuestItemWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 { 
 	if( nID == WIDC_BTN_YES || message == EN_RETURN )
 	{
-		if( m_pItemElem->m_nItemNum == 1 )	// 갯수가 하나라면 그냥 떨군다.
+		if( m_pItemElem->m_nItemNum == 1 )	// If the count is one, just drop it.
 		{
 			g_WndMng.m_pWndDropConfirm = new CWndDropConfirm;
 			g_WndMng.m_pWndDropConfirm->m_pItemElem = m_pItemElem;
@@ -473,7 +473,7 @@ BOOL CWndQuestItemWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 인벤토리 
+// Inventory
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -522,7 +522,7 @@ void CWndQueryEquip::OnMouseWndSurface( CPoint point )
 		CRect DrawRect = m_InvenRect[i];
 		
 		CPoint point = GetMousePoint();
-		// 툴팁
+		// Tooltip
 		if( DrawRect.PtInRect( point ) )
 		{
 			CPoint point2 = point;
@@ -544,7 +544,7 @@ void CWndQueryEquip::OnMouseWndSurface( CPoint point )
 //			itemElem.SetRandomOptionOriginID( m_aEquipInfoAdd[i].wRandomOptionOriginId );
 //			itemElem.SetLevelDown( m_aEquipInfoAdd[i].nLevelDown );
 			
-			// 장비창에 있는것 툴팁
+			// Tooltip for items in the equipment window
 			g_WndMng.PutToolTip_Item( (FLItemBase*)&itemElem, point2, &DrawRect, APP_QUERYEQUIP );
 		}
 	}
@@ -558,7 +558,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 	
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + 5;//100;// + 5;
@@ -589,9 +589,9 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 		if( m_aEquipInfoAdd[i].m_pTexture == NULL )
 			continue;
 
-		if( i == PARTS_LWEAPON )		// 왼손무기 그릴타이밍일때
+		if( i == PARTS_LWEAPON )		// When it is time to draw the left-hand weapon
 		{
-			if( pItemProp->dwHanded == HD_TWO )	// 투핸드 무기면
+			if( pItemProp->dwHanded == HD_TWO )	// If it is a two-handed weapon
 			{
 				dwAlpha   = 100;
 			}
@@ -649,13 +649,13 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
@@ -669,7 +669,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 	SetLightVec( vDir );
 	#endif //__YENV
 	
-	// 왼쪽 원본 모델 랜더링
+	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM20 );
 
@@ -711,7 +711,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
 		
@@ -741,7 +741,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 			nVisibleParts = PARTS_CAP;
 			nInVisibleParts = 0;
 		}	
-	// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 없는경우
+	// Should the helmet hide the hair?  // When there is no inventory
 			DWORD dwId	= pMover->m_aEquipInfo[nInVisibleParts].dwItemID;
 			O3D_ELEMENT*	pElement = NULL;
 			PT_ITEM_SPEC		pItemProp = NULL;
@@ -757,11 +757,11 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 					pElement = m_pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 				}
 				
-				// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+				// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 				DWORD dwParts = nVisibleParts;
 				dwId	= pMover->m_aEquipInfo[dwParts].dwItemID;
 
-				//gmpbigsun( 20111212 ) : 기획요청 CAP룰
+				//gmpbigsun( 20111212 ) : Design request CAP rule
 				if( 0 == dwId )
 				{
 					dwParts = nInVisibleParts;
@@ -791,7 +791,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 			}
 			else
 			{
-				// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+				// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 				dwId	= pMover->m_aEquipInfo[nVisibleParts].dwItemID;
 				if( dwId != 0 )
 				{
@@ -956,7 +956,7 @@ BOOL CWndQueryEquip::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	CRect rect( 792, 130, 792 + 232, 130 + 405 + 20 ); // 1024 768
 
-	// 인벤토리 출력 위치 지정
+	// Specify the inventory output position
 	memset( m_InvenRect, 0, sizeof(m_InvenRect) );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 792, 130 ), pWndParent );
 }
@@ -967,13 +967,13 @@ BOOL CWndQueryEquip::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 인벤토리
+// Window inventory
 //---------------------------------------------------------------------------------------------
 
 
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndInventory::CWndInventory()
 :	m_pModel( NULL )
@@ -1000,7 +1000,7 @@ CWndInventory::CWndInventory()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndInventory::~CWndInventory()
 {
@@ -1013,12 +1013,12 @@ CWndInventory::~CWndInventory()
 		m_pSfxUpgrade = NULL;
 	}
 
-	SAFE_DELETE( m_pWndRemoveJewelConfirm );	//sun: 9차 전승관련 Client
+	SAFE_DELETE( m_pWndRemoveJewelConfirm );	//sun: 9th Succession related Client
 }
 
 
 //---------------------------------------------------------------------------------------------
-// 봉인 해제를 실행한다.
+// Execute unsealing.
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -1037,7 +1037,7 @@ void CWndInventory::DoUnSeal()
 
 
 //---------------------------------------------------------------------------------------------
-// 봉인 해제를 취소한다.
+// Cancel unsealing.
 // param	: void
 // return	: void
 //---------------------------------------------------------------------------------------------
@@ -1053,7 +1053,7 @@ void CWndInventory::OnDestroy( void )
 	SAFE_DELETE( m_pModel );
 	SAFE_DELETE( m_pWndConfirmBuy );	
 
-	CWndSummonAngel* pWndAngel = (CWndSummonAngel*)GetWndBase( APP_SUMMON_ANGEL );		//sun: 8차 엔젤 소환 Neuz, World, Trans
+	CWndSummonAngel* pWndAngel = (CWndSummonAngel*)GetWndBase( APP_SUMMON_ANGEL );		//sun: 8th Angel summon Neuz, World, Trans
 	if(pWndAngel != NULL)
 		pWndAngel->Destroy();
 
@@ -1066,7 +1066,7 @@ void CWndInventory::OnDestroy( void )
 	if(pWndPuzzleGame != NULL)
 		pWndPuzzleGame->Destroy();
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	CWndMixJewel* pWndMixJewel = (CWndMixJewel*)GetWndBase( APP_SMELT_MIXJEWEL );
 	if(pWndMixJewel != NULL)
 		pWndMixJewel->Destroy();
@@ -1167,7 +1167,7 @@ void CWndInventory::OnMouseWndSurface( CPoint point )
 		CRect DrawRect = m_InvenRect[i];
 		
 		CPoint point = GetMousePoint();
-		// 툴팁
+		// Tooltip
 		if( DrawRect.PtInRect( point ) )
 		{
 			nTemp = i;
@@ -1195,14 +1195,14 @@ void CWndInventory::OnMouseWndSurface( CPoint point )
 				ClientToScreen( &point2 );
 				ClientToScreen( &DrawRect );
 				
-				// 장비창에 있는것 툴팁
+				// Tooltip for items in the equipment window
 				g_toolTip.SetSubToolTipNumber( 0 );
 				g_WndMng.PutToolTip_Item( pItemBase, point2, &DrawRect, APP_INVENTORY );
 				break;
 			}
 			else
 			{
-				// 장비창에 없는것 툴팁
+				// Tooltip for items not in the equipment window
 				
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
@@ -1283,7 +1283,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + 5;
@@ -1346,12 +1346,12 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 	{
 		DWORD dwAlpha = 255;
 		FLItemBase* pItemBase = g_pPlayer->GetEquipItem( i );
-		if( i == PARTS_LWEAPON )		// 왼손무기 그릴타이밍일때
+		if( i == PARTS_LWEAPON )		// When it is time to draw the left-hand weapon
 		{
-			FLItemBase* pRWeapon = g_pPlayer->GetEquipItem( PARTS_RWEAPON );		// 오른손 무기를 꺼내보고
-			if( pRWeapon && pRWeapon->GetProp()->dwHanded == HD_TWO )	// 투핸드 무기면
+			FLItemBase* pRWeapon = g_pPlayer->GetEquipItem( PARTS_RWEAPON );		// Take out the right-hand weapon and check it
+			if( pRWeapon && pRWeapon->GetProp()->dwHanded == HD_TWO )	// If it is a two-handed weapon
 			{
-				pItemBase = pRWeapon;	// 오른손무기랑 같은걸 그리자.
+				pItemBase = pRWeapon;	// Let's draw the same one as the right-hand weapon.
 				dwAlpha   = 100;
 			}
 		}
@@ -1391,7 +1391,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 			}
 
 			FLItemElem *pItemElem = (FLItemElem *)pItemBase;
-			if( pItemElem->GetProp()->dwPackMax > 1 )		// 묶음 아이템이냐?
+			if( pItemElem->GetProp()->dwPackMax > 1 )		// Is it a bundled item?
 			{
 				int nItemNum	= pItemElem->m_nItemNum;
 
@@ -1428,13 +1428,13 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 카메라 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
@@ -1489,7 +1489,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// 랜더링 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
 		
@@ -1520,7 +1520,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 		nVisibleParts = PARTS_CAP;
 		nInVisibleParts = 0;
 	}	
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 있는 경우 
+		// Should the helmet hide the hair?  // When there is an inventory
 		FLItemElem* pItemElem	= g_pPlayer->GetEquipItem( nInVisibleParts );
 
 		O3D_ELEMENT* pElement = NULL;
@@ -1531,13 +1531,13 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 		if( pItemElem )
 		{
 			PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 
 			if( pItemProp && pItemProp->dwBasePartsIgnore != -1 )
 			{
-				//외형변경이 아닌경우만 적용시켜야함.
-				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )	//gmpbigsun( 20120604 ), #24885 : 얼굴사라짐 버그수정
+				//It must be applied only when it is not an appearance change.
+				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )	//gmpbigsun( 20120604 ), #24885 : Fixed the face disappearing bug
 					pElement = m_pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
 
@@ -1550,7 +1550,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
 					
-					//외형변경인 경우 해당아이템으로!
+					//For an appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
 					else 
@@ -1583,7 +1583,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 		}
 		else
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 			
 			if( pItemElemOvercoat )
@@ -1592,7 +1592,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
 
-					//외형변경인 경우 해당아이템으로!
+					//For an appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
 					else 
@@ -1712,13 +1712,13 @@ void CWndInventory::OnInitialUpdate()
 	{
 	case CS_VER1:
 		{
-			//기존버전 -------------------------------
+			//Old version -------------------------------
 			m_wndItemCtrl.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), m_pTabCtrl, 11 );
 			m_wndItemCtrl.InitItem( &g_pPlayer->m_Inventory, APP_INVENTORY );
 
 			WTCITEM tabTabItem;
 			tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-			tabTabItem.pszText = GETTEXT( TID_GAME_ITEM );//"아이템";
+			tabTabItem.pszText = GETTEXT( TID_GAME_ITEM );//"Item";
 			tabTabItem.pWndBase = &m_wndItemCtrl;
 			m_pTabCtrl->InsertItem( 0, &tabTabItem );
 			//----------------------------------------
@@ -1726,7 +1726,7 @@ void CWndInventory::OnInitialUpdate()
 		break;
 	case CS_VER2:
 		{
-			//17차버전----------------------------------
+			//17th version----------------------------------
 			m_pTabCtrl->SetTabTitleAlign( CWndTabCtrl::ALIGN_CENTER );
 			WTCITEM tabTabItem_;
 			tabTabItem_.mask = WTCIF_TEXT | WTCIF_PARAM;
@@ -1781,13 +1781,13 @@ BOOL CWndInventory::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
 	CRect rect( 792, 130, 792 + 232, 130 + 405 + 20 ); // 1024 768
 
-	// 인벤토리 출력 위치 지정
+	// Specify the inventory output position
 	memset( m_InvenRect, 0, sizeof(m_InvenRect) );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 792, 130 ), pWndParent );
 //	return CWndNeuz::Create( WBS_VIEW | WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_THICKFRAME, rect, pWndParent, dwWndId );
 }
 
-// 인벤토리에서 재료아이템을 클릭 후 대상 아이템으로 강화할때 시간 딜레이를 준 후 강화가 될떄 사용됩니다.
+// Used when enhancing the target item, after clicking a material item in the inventory, with a time delay before the enhancement takes place.
 BOOL CWndInventory::Process()
 {
 	if( m_pModel )
@@ -1807,11 +1807,11 @@ BOOL CWndInventory::Process()
 		if( pItemElem && m_pUpgradeMaterialItem )
 		{
 			FLItemElem* pItemMaterialElem = (FLItemElem*)m_pUpgradeMaterialItem;
-			// 패킷 전송
+			// Send packet
 			
 			if( pItemMaterialElem->GetProp() )
 			{
-				// 인첸트에 관한 아이템이냐?
+				// Is it an item related to enchant?
 				if( pItemMaterialElem->GetProp()->dwItemKind3 == IK3_SMELT_ULTIMATE_MATERIAL )
 				{
 					g_DPlay.SendUltimateEnchantWeapon( pItemElem->m_dwObjId, m_pUpgradeMaterialItem->m_dwObjId );
@@ -1847,7 +1847,7 @@ BOOL CWndInventory::Process()
 
 // 				if( pItemMaterialElem->GetProp()->dwItemKind3 == IK3_ELECARD 
 // 					|| pItemMaterialElem->GetProp()->dwItemKind3 == IK3_ENCHANT
-// 					|| pItemMaterialElem->GetProp()->dwItemKind3 == IK3_PIERDICE	//sun: 9,10차 제련 __ULTIMATE
+// 					|| pItemMaterialElem->GetProp()->dwItemKind3 == IK3_PIERDICE	//sun: 9,10th refinement __ULTIMATE
 // 					)
 // 				{
 // 					if(pItemMaterialElem->m_dwItemId == ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 ))
@@ -1866,7 +1866,7 @@ BOOL CWndInventory::Process()
 // 						g_DPlay.SendEnchant( pItemElem->m_dwObjId, m_pUpgradeMaterialItem->m_dwObjId );
 // 					}
 // 				}
-				// 피어싱에 관한 아이템이냐?
+				// Is it an item related to piercing?
 				else if( pItemMaterialElem->GetProp()->dwItemKind3 == IK3_SOCKETCARD
 					|| pItemMaterialElem->GetProp()->dwItemKind3 == IK3_SOCKETCARD2
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
@@ -1911,7 +1911,7 @@ BOOL CWndInventory::Process()
 					}
 					else if( pItemMaterialElem->GetProp()->dwItemKind3 == IK3_LOOKRESTOREITEM )
 					{
-						//added by gmpbigsun( 20111129 ) : 외형변경 취소
+						//added by gmpbigsun( 20111129 ) : appearance change cancel
 						FLPacketItemUpgradeLooksInitializeReq kPacket;
 
 						kPacket.dwMainItemObjID = pItemElem->m_dwObjId;
@@ -1947,7 +1947,7 @@ BOOL CWndInventory::Process()
 
 BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
-	// 인벤토리로 아이템이 Drop되었다. 어디서 왔는지 확인한후 적절히 대응하라.
+	// An item was dropped into the inventory. Check where it came from and respond appropriately.
 	if( message == WIN_ITEMDROP )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT)pLResult;
@@ -1971,7 +1971,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				return FALSE;
 			}
 			
-			// 장착과 탈착이 이루어질 것이다.
+			// Equipping and unequipping will take place.
 			if( pWndFrame->GetWndId() == GetWndId() && lpShortcut->m_dwIndex != ITEM_INDEX( 12, II_GOLD_SEED1 ) )
 			{
 
@@ -1982,7 +1982,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				g_DPlay.SendDoUseItem( MAKELONG( ITYPE_ITEM, lpShortcut->m_dwId ), 0, nPart );
 				bForbid = FALSE;
 			}
-			else if( pWndFrame->GetWndId() == APP_SHOP_ )// 숍에서 온거라면 구입 
+			else if( pWndFrame->GetWndId() == APP_SHOP_ )// If it came from a shop, purchase it
 			{
 				CWndItemCtrl* pWndItemCtrl = (CWndItemCtrl*)lpShortcut->m_pFromWnd;
 				for( int i = 0; i < (int)( pWndItemCtrl->GetSelectedCount() ); i++ )
@@ -1990,14 +1990,14 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					int nItem = pWndItemCtrl->GetSelectedItem( i );
 					pWndItemCtrl->GetItem( nItem );
 				}
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using the shop with chips (guild war related)
 				CWndShop* pwndShop = (CWndShop*)g_WndMng.GetWndBase(APP_SHOP_);
 				if(pwndShop)
 				{
 					LPCHARACTER lpCharacter = pwndShop->m_pMover->GetCharacter();
 					if(lpCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
 					{
-						if(g_pPlayer->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) ) - (int)((FLItemElem*)lpShortcut->m_dwData)->GetChipCost() >= 0) //구매하려는 품목의 칩개수 이상을 가지고 있는지 확인.
+						if(g_pPlayer->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) ) - (int)((FLItemElem*)lpShortcut->m_dwData)->GetChipCost() >= 0) //Check whether you have at least as many chips as the item to purchase costs.
 						{
 							SAFE_DELETE( m_pWndConfirmBuy );
 							m_pWndConfirmBuy = new CWndConfirmBuy;
@@ -2013,7 +2013,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					else if(lpCharacter->m_nVenderType == VENDOR_TYPE_PENYA)
 					{
 						if( g_pPlayer->GetGold() - ( ( ( FLItemElem* )lpShortcut->m_dwData )->GetCost() * prj.m_fShopBuyRate ) >= 0 )
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using the shop with chips (guild war related)
 //						if( g_pPlayer->GetGold() - ((FLItemElem*)lpShortcut->m_dwData)->GetCost() >= 0)
 						{
 							SAFE_DELETE( m_pWndConfirmBuy );
@@ -2025,7 +2025,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 						else
 							g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0048) ) );
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+//sun: 11, Using the shop with chips (guild war related)
 					}
 				}
 
@@ -2049,7 +2049,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				bForbid		= FALSE;
 			}
 			else
-			// 뱅크에서 온거라면 빼옴
+			// If it came from the bank, withdraw it
 			if( pWndFrame->GetWndId() == APP_COMMON_BANK )
 			{
 				CWndBase* pWndTaget = pWndFrame->m_pCurFocus;
@@ -2085,19 +2085,19 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 						memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 						g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
-						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_GOLD; // 인벤토리 인데 쓰고 있어서 Gold로 씀.
+						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_GOLD; // This is the inventory but the name is already in use, so Gold is used.
 						g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 						g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
 						
 						g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 						g_WndMng.m_pWndTradeGold->MoveParentCenter();
-						//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+						//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 						g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 
 						CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 						CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-						CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"몇개를 이동하시겠습니까?";
-						CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" 갯수 : ";
+						CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"How many do you want to move?";
+						CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" Count : ";
 						pStatic->m_strTitle = strMain;
 						pStaticCount->m_strTitle = strCount;
 					}
@@ -2121,30 +2121,30 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						nSlot = 2;
 					}
 
-					// 페냐 (돈)
+					// Penya (money)
 					g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 					memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 					g_WndMng.m_pWndTradeGold->m_dwGold = g_pPlayer->m_dwGoldBank[nSlot];
-					g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_GOLD;	// 인벤토리 인데 쓰고 있어서 Gold로 씀.
+					g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_GOLD;	// This is the inventory but the name is already in use, so Gold is used.
 					g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 					g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
 					
 					g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 					g_WndMng.m_pWndTradeGold->MoveParentCenter();
-					//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+					//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 					g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
 
 					CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 					CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-					CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"얼마를 이동하시겠습니까?";
+					CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"How much do you want to move?";
 					CString strCount = prj.GetText(TID_GAME_PENYACOUNT);//" SEED : ";
 					pStatic->m_strTitle = strMain;
 					pStaticCount->m_strTitle = strCount;
 				}
 				bForbid = FALSE;
 			}
-//sun: 11, 주머니
-			// 휴대가방에서 온 경우
+//sun: 11, pouch
+			// If it came from the portable bag
 			if( pWndFrame->GetWndId() == APP_BAG_EX )
 			{
 				
@@ -2183,20 +2183,20 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 						memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 						g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
-						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_BAG_EX; // 인벤토리 인데 쓰고 있어서 Gold로 씀.
+						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_BAG_EX; // This is the inventory but the name is already in use, so Gold is used.
 						g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 						g_WndMng.m_pWndTradeGold->m_nSlot = -1;
 						g_WndMng.m_pWndTradeGold->m_nPutSlot = nSlot;
 						
 						g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 						g_WndMng.m_pWndTradeGold->MoveParentCenter();
-						//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+						//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 						g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 
 						CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 						CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-						CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"몇개를 이동하시겠습니까?";
-						CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" 갯수 : ";
+						CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"How many do you want to move?";
+						CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" Count : ";
 						pStatic->m_strTitle = strMain;
 						pStaticCount->m_strTitle = strCount;
 					}
@@ -2249,17 +2249,17 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 							memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 							g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
-							g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_MESSENGER;	// ****중요****
+							g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_MESSENGER;	// ****Important****
 							g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 							
 							g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
-							//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+							//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 							g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 							CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 							CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-							CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"몇개를 이동하시겠습니까?";
-							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" 갯수 : ";
+							CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"How many do you want to move?";
+							CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" Count : ";
 							pStatic->m_strTitle = strMain;
 							pStaticCount->m_strTitle = strCount;
 						}
@@ -2274,20 +2274,20 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					CGuild* pGuild = g_pPlayer->GetGuild();
 					if( pGuild && pGuild->IsGetPenya( g_pPlayer->m_idPlayer ))
 					{
-						// 페냐 (돈)
+						// Penya (money)
 						g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 						memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 						g_WndMng.m_pWndTradeGold->m_dwGold = pGuild->m_nGoldGuild;
-						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_MESSENGER;	// 인벤토리 인데 쓰고 있어서 Gold로 씀.
+						g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_MESSENGER;	// This is the inventory but the name is already in use, so Gold is used.
 						g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 						
 						g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 						g_WndMng.m_pWndTradeGold->MoveParentCenter();
-						//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+						//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 						g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
 						CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 						CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-						CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"얼마를 이동하시겠습니까?";
+						CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"How much do you want to move?";
 						CString strCount = prj.GetText(TID_GAME_PENYACOUNT);//" SEED : ";
 						pStatic->m_strTitle = strMain;
 						pStaticCount->m_strTitle = strCount;
@@ -2299,7 +2299,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		SetForbid( bForbid );
 	}
 	else
-	// 차일드로부터 더블클릭 알림 메시지가 왔다. 아이템 콘트롤에서 아이템을 사용하겠다는 메시지다. ( 20111109: R버튼 클릭도 똑같은 동작으로 추가댐 )
+	// A double-click notification message arrived from a child. It is a message that the item control wants to use an item. ( 20111109: R-button click was also added with the same behavior )
 	if( WIN_DBLCLK == message ) //|| WIN_RCLK == message )
 	{
 		if( nID == 11 ) // item
@@ -2331,18 +2331,18 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( pFocusItem )
 			{
 				PT_ITEM_SPEC pProp = pFocusItem->GetProp();
-				// 소비아이템이 1개 남았을때 더블클릭하고 서버로 갔다가 
-				// 삭제되기 전에 또 더블클릭하면 pFocusItem->m_dwItemId가 0이 되면서
-				// 프로퍼티가 널되서 죽는다.
+				// When one consumable item is left, and you double-click it and it goes to the server and back,
+				// if you double-click again before it is deleted, pFocusItem->m_dwItemId becomes 0
+				// and the property becomes null and it crashes.
 				if( pProp )
 				{	
-					//gmpbigsun( 20111110 ) : 사용의사를 밝힌 아이템에 대해서 처리를 하고 슬롯에 올려졌다는등의 행위로 바로 
-					//패킷을 보내지 말아야 하는경우 리턴해버려야 함.
+					//gmpbigsun( 20111110 ) : Handle the item the user declared intent to use, and for actions such as it being placed on a slot, immediately
+					//return in cases where the packet must not be sent.
 					BOOL bExcuted = ExcuteItem( pFocusItem );
 					if( TRUE == bExcuted )
 						return TRUE;
 
-					//sun: 8차 엔젤 소환 Neuz, World, Trans
+					//sun: 8th Angel summon Neuz, World, Trans
 					if(g_WndMng.GetWndBase( APP_SUMMON_ANGEL ))
 					{
 						if(pProp->dwID == ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ) || pProp->dwID == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) ||
@@ -2380,7 +2380,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 					}
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, element refinement removed (changed to 10th)
 					if(g_WndMng.GetWndBase( APP_REMOVE_ATTRIBUTE ))
 					{
 						if( FLItemElem::IsEleRefineryAble(pProp) )
@@ -2394,8 +2394,8 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 					}
 
-//sun: 11, 피어싱 옵션 제거
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 11, piercing option removed
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 					if(g_WndMng.GetWndBase( APP_SMELT_REMOVE_PIERCING_EX ))
 					{
 						if( FLItemElem::IsEleRefineryAble(pProp) 
@@ -2407,14 +2407,14 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 //							if(pFocusItem->GetExtra() < ((FLItemElem*)pFocusItem)->m_nItemNum)
 							if( IsUsableItem( pFocusItem ) )
 							{			
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 								CWndRemovePiercing* pWndRemovePiercing = (CWndRemovePiercing*)GetWndBase( APP_SMELT_REMOVE_PIERCING_EX );
 								pWndRemovePiercing->SetItem((FLItemElem*)pFocusItem);
 								return TRUE;
 							}
 						}
 					}
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 					if(g_WndMng.GetWndBase( APP_SMELT_REMOVE_JEWEL ))
 					{
 						if( pProp->dwReferStat1 == WEAPON_ULTIMATE || pProp->dwItemKind2 == IK2_MATERIAL 
@@ -2435,7 +2435,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 						}
 					}
-//sun: 12, 펫 알 변환 기능 추가
+//sun: 12, pet egg conversion feature added
 					if(g_WndMng.GetWndBase( APP_PET_TRANS_EGGS ))
 					{	
 						if(g_pPlayer->IsUsing((FLItemElem*)pFocusItem))
@@ -2573,7 +2573,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 					
 					
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 					if(g_WndMng.GetWndBase( APP_SMELT_MIXJEWEL ))
 					{
 						if(pProp->dwID == ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ) || pProp->dwID == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) ||
@@ -2659,7 +2659,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 						}
 					}
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 					if(g_WndMng.GetWndBase( APP_HERO_SKILLUP ))
 					{
 						if( pProp->dwID == ITEM_INDEX( 2029, II_GEN_MAT_DIAMOND ) ||
@@ -2689,7 +2689,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 						}
 					}
-					// 속성카드나 주나위를 더블클릭했을경우 인첸트모드로 변경한다.
+					// When an element card or dice is double-clicked, switch to enchant mode.
 					if( (pFocusItem->GetExtra() < ((FLItemElem*)pFocusItem)->m_nItemNum) 
 						&& ( 
 							pProp->dwItemKind3 == IK3_ELECARD
@@ -2698,7 +2698,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							|| pProp->dwItemKind3 == IK3_RANDOM_SCROLL
 							|| pProp->dwItemKind3 == IK3_PIERDICE 
 							|| IsNeedTarget( pProp )					//sun: 11,
-							|| pProp->dwItemKind3 == IK3_SOCKETCARD2	//sun: 12, 무기 피어싱
+							|| pProp->dwItemKind3 == IK3_SOCKETCARD2	//sun: 12, weapon piercing
 							|| pProp->dwItemKind3 == IK3_SMELT_ULTIMATE_MATERIAL 
 							|| pProp->dwItemKind3 == IK3_SMELT_GENERAL_MATERIAL 
 							|| pProp->dwItemKind3 == IK3_SMELT_ACCESSORY_MATERIAL 
@@ -2725,16 +2725,16 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							m_pSfxUpgrade = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1716, XI_INT_INCHANT ), g_pPlayer->GetPos(), g_pPlayer->GetId(), g_pPlayer->GetPos(), g_pPlayer->GetId(), -1 );
 					}
 					
-					if( pProp->dwItemKind1 == IK1_RIDE )	// 사용한 아이템이 탈것인가.
+					if( pProp->dwItemKind1 == IK1_RIDE )	// Is the used item a mount?
 					{
-						if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// Ground상태인가?
-							if( g_pPlayer->m_pActMover->m_bGround == 0 )		// 땅에 발을 안붙이고 있다면 못탄다.
-								bAble = FALSE;	// 아이템사용 실패.
+						if( g_pPlayer->m_pActMover->IsFly() == FALSE )		// Is it in the Ground state?
+							if( g_pPlayer->m_pActMover->m_bGround == 0 )		// Cannot ride if the feet are not on the ground.
+								bAble = FALSE;	// Item use failed.
 					}
 
 					if( pFocusItem->m_dwItemId == ITEM_INDEX( 4801, II_SYS_SYS_MAP_FLARIS ) )
 					{
-						g_WndMng.OpenMap( "map_flaris.tga" );	// 파일이 없어서 잠시 막아둠
+						g_WndMng.OpenMap( "map_flaris.tga" );	// Temporarily blocked because the file is missing
 					}
 					else
 					if( pFocusItem->m_dwItemId == ITEM_INDEX( 4802, II_SYS_SYS_MAP_SAINTMORNING ) )
@@ -2742,7 +2742,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						g_WndMng.OpenMap( "map_saintmorning.tga" );
 					}
 					
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, refinement expansion (element, normal)
 					if( pFocusItem->m_dwItemId == ITEM_INDEX( 20037, II_SYS_SYS_SCR_SOKCHANG ) )
 					{
 						if(g_WndMng.m_pWndChangeAttribute)
@@ -2755,7 +2755,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 
 					if(pProp && pProp->dwID == ITEM_INDEX( 10434, II_SYS_SYS_SCR_RECCURENCE ) || pProp->dwID == ITEM_INDEX( 26316, II_SYS_SYS_SCR_RECCURENCE_LINK ) )
-					{	// 리스킬 아이템은 모두 확인 창 띄운다.
+					{	// All re-skill items show a confirmation window.
 						if(g_pPlayer->m_nSkillPoint < g_pPlayer->GetCurrentMaxSkillPoint())
 						{
 							SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
@@ -2787,7 +2787,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						bAble = FALSE;
 					}
 
-					// 엘딘의 항아리 ( 이프문 토한다 ... 함수로 빼자... )
+					// Eldin's Jar ( messy code ... let's move it into a function... )
 					if( CS_VER1 == _GetContentState( CT_ELLDINS_JAR ) )
 					{
 						FLERROR_ASSERT_LOG_RETURN( pFocusItem, FALSE, _T("[윈도우 인벤토리] 선택되어 있는 아이템이 없습니다.") );
@@ -2905,7 +2905,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 #endif
 			}
-			if( bAble )	// 성공판정 났을때만 보냄.
+			if( bAble )	// Sent only when the success check passes.
 			{
 				if( g_WndMng.GetWndBase( APP_SHOP_ )  ||
 					g_WndMng.GetWndBase( APP_BANK )  ||
@@ -2913,7 +2913,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.GetWndBase( APP_SHOP_CART_ )||
 					g_WndMng.GetWndBase( APP_VENDOR_REVISION ))
              	{
-					//g_WndMng.PutString( "거래중에 아이템 사용은 불가능해요.", NULL, 0xffff0000 );
+					//g_WndMng.PutString( "Cannot use items while trading.", NULL, 0xffff0000 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
 				}
 				else if(g_WndMng.GetWndBase(APP_INVEN_REMOVE_ITEM)||
@@ -2923,7 +2923,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_USE), NULL, 0xffff0000 );				
 				}
-				//sun: 8차 엔젤 소환 Neuz, World, Trans
+				//sun: 8th Angel summon Neuz, World, Trans
 				else if(g_WndMng.GetWndBase( APP_SUMMON_ANGEL ))
 				{
 					g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
@@ -2951,7 +2951,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.PutString( prj.GetText(TID_SBEVE_NOTUSEITEM), NULL, prj.GetTextColor(TID_SBEVE_NOTUSEITEM) );
 				}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 				else if(g_WndMng.GetWndBase( APP_SMELT_EXTRACTION ))
 				{
 					g_WndMng.PutString( prj.GetText(TID_SBEVE_NOTUSEITEM), NULL, prj.GetTextColor(TID_SBEVE_NOTUSEITEM) );
@@ -2990,7 +2990,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				else if( g_WndMng.GetWndBase( APP_REPAIR ) )
 				{
-					//g_WndMng.PutString( "수리중에 아이템 사용은 불가능해요.", NULL, 0xffff0000 );
+					//g_WndMng.PutString( "Cannot use items while repairing.", NULL, 0xffff0000 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTUSE), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
 				}
 				else
@@ -3024,16 +3024,16 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 							else
 							{
-								// 탈착 명령일 경우, nPart는 실제 장착되어 있는 부분과 일치해야 하므로 프로퍼티에서 꺼내지 않는다.
+								// For an unequip command, nPart must match the part actually equipped, so it is not taken from the property.
 								int nPart	= pItemProp->dwParts;
 
 								BOOL bEquiped	= g_pPlayer->m_Inventory.IsEquip( pFocusItem->m_dwObjId );
 								if( bEquiped )
 									nPart	= pFocusItem->m_dwObjIndex;// - g_pPlayer->m_Inventory.m_dwIndexNum;
 								
-								if( !g_WndMng.CheckConfirm( pFocusItem ) )		//gmpbigsun: 패킷보내기전 확인등의 처리담당 
+								if( !g_WndMng.CheckConfirm( pFocusItem ) )		//gmpbigsun: Handles checks etc. before sending the packet
 								{
-									//장비장착을 위해 더블클릭한 경우도 여기서 보낸다.
+									//It is also sent here when double-clicked to equip equipment.
 									g_DPlay.SendDoUseItem( MAKELONG( ITYPE_ITEM, pFocusItem->m_dwObjId ), dwObjId, nPart );
 								}
 							}
@@ -3109,14 +3109,14 @@ BOOL CWndInventory::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case 1: // wnd2
 			g_WndMng.OpenCharacter();
 			break;
-		case 2: // 챗 
+		case 2: // chat 
 			g_WndMng.OpenChat();
 			break;
 		case 3:
 			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"fuck");
 			break;
 		case 9:
-			g_WndMng.OpenCustomBox("종료하시겠습니까?",new CWndExitBox);
+			g_WndMng.OpenCustomBox("Do you want to quit?",new CWndExitBox);
 			break;
 	}
 	*/
@@ -3214,9 +3214,9 @@ void CWndInventory::OnLButtonDblClk( UINT nFlags, CPoint point)
 			
 			if( pItemElem )
 			{
-				g_DPlay.SendDoEquip( pItemElem, i );		// 파츠번호를 같이 보낸다. 쌍칼땜시.
-				// 장착인벤 영역을 더블클릭해서 벗기거나
-				// 드래그&드롭으로 장착하려 하거나 벗기려고 할때 파츠번호를 보낸다.
+				g_DPlay.SendDoEquip( pItemElem, i );		// Send the part number together. Because of dual blades.
+				// Unequip by double-clicking the equipped-inventory area, or
+				// send the part number when trying to equip or unequip by drag & drop.
 			}
 		}
 	}
@@ -3241,7 +3241,7 @@ void CWndInventory::ChangeMouseCursor()
 		return;
 	}
 
-	if( m_bIsUpgradeMode )			// 인벤창이 열려있고 인첸트 모드이면 커서모양 변경
+	if( m_bIsUpgradeMode )			// If the inventory window is open and in enchant mode, change the cursor shape
 	{
 		SetMouseCursor( CUR_HAMMER );
 		return;
@@ -3296,7 +3296,7 @@ BOOL CWndInventory::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pWndFrame->GetWndId() == APP_INVENTORY )
 		{
 			SetForbid( TRUE );
-			//g_WndMng.PutString( "거래중에 아이템 사용은 불가능해요.", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "Cannot use items while trading.", NULL, 0xffff0000 );
 			g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
 			
 			return FALSE;
@@ -3307,7 +3307,7 @@ BOOL CWndInventory::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pWndFrame->GetWndId() == APP_INVENTORY )
 		{
 			SetForbid( TRUE );
-			//g_WndMng.PutString( "수리중에 아이템 사용은 불가능해요.", NULL, 0xffff0000 );
+			//g_WndMng.PutString( "Cannot use items while repairing.", NULL, 0xffff0000 );
 			g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTUSE), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
 			
 			return FALSE;
@@ -3320,7 +3320,7 @@ BOOL CWndInventory::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			LPWNDCTRL lpWndCtrl1 = GetWndCtrl( WIDC_CUSTOM21 );
 			if( lpWndCtrl1->rect.PtInRect( point ) )
 			{
-				if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData ) // dwData가 0이면 골드
+				if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData ) // If dwData is 0 it is gold
 				{
 					FLItemElem* pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 					if( !pItemElem )
@@ -3339,7 +3339,7 @@ BOOL CWndInventory::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						return FALSE;
 					}
 
-					//sun, 11 케릭터 봉인 거래 기능 world,database,neuz
+					//sun, 11 Character sealing trade feature world,database,neuz
 					if( pItemElem && pItemElem->m_dwItemId == ITEM_INDEX( 26476,II_SYS_SYS_SCR_SEALCHARACTER )  )
 						return FALSE;
 
@@ -3355,12 +3355,12 @@ BOOL CWndInventory::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	
 	if( pShortcut->m_dwShortcut == SHORTCUT_ITEM && pShortcut->m_pFromWnd != this && pWndFrame->GetWndId() == APP_INVENTORY )
 	{
-		if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData ) // dwData가 0이면 골드 
+		if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData ) // If dwData is 0 it is gold
 		{
 			FLItemElem* pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 			if( pItemElem && pItemElem->GetProp()->dwParts != NULL_ID ) //&& pItemElem->GetProp()->dwParts == i * 3 + j )
 			{
-				//인벤토리 테두리에 올려지는 아이템은 장착이 되지 않도록 수정.
+				//Modified so that items placed on the inventory border are not equipped.
 				CRect rect;
 				LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM5 );
 				rect = lpWndCtrl->rect;
@@ -3456,10 +3456,10 @@ void CWndInventory::CISetDieFlag_ItemCtrl( const BOOL bFlag )
 
 BOOL CWndInventory::ExcuteItem( FLItemBase* pItem )
 {
-	//SWORD : 더블클릭, 등록
-	//처리가 된경우 return TRUE
+	//SWORD : double-click, register
+	//Return TRUE if it was handled
 
-	//경매장 ( 등록창 ) 이용중인가? 
+	//Is the auction house ( registration window ) in use?
 	BOOL bRst = FALSE;
 
 	BOOL bOK = g_WndMng.IsConsignmentMarket_Register( );
@@ -3469,14 +3469,14 @@ BOOL CWndInventory::ExcuteItem( FLItemBase* pItem )
 		return bRst;
 	}
 
-	//양손무기 합성
+	//Two-handed weapon synthesis
 	if( NULL != g_WndMng.m_pWndComposeTwoWeapon )
 	{
 		bRst = g_WndMng.m_pWndComposeTwoWeapon->RegItem( pItem->m_dwObjId );
 		return bRst;
 	}
 
-	//외형변경
+	//Appearance change
 	if( NULL != g_WndMng.m_pWndChangeLook )
 	{
 		bRst = g_WndMng.m_pWndChangeLook->RegItem( pItem->m_dwObjId );
@@ -3486,11 +3486,11 @@ BOOL CWndInventory::ExcuteItem( FLItemBase* pItem )
 	return FALSE;
 }
 
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 캐릭터 통합 정보
+// Integrated character info
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -3544,7 +3544,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 	CRect rect = GetClientRect();
 	rect.bottom -= 30;
 	int			y = 0, nNext = 15, nyAdd3 = 21;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	BYTE		checkhero = g_pPlayer->GetLegendChar();
 	int			xpos = 0;
 	int			ypos = 0;
@@ -3559,7 +3559,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 	{
 		p2DRender->TextOut( 80, y, g_pPlayer->GetName()       , m_dwPropertyNumberColor); y += nNext;
 		p2DRender->TextOut( 80, y, g_pPlayer->GetJobString()  , m_dwPropertyNumberColor ); y += nNext;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ypos = y;
 		if(checkhero == LEGEND_CLASS_MASTER)
 		{
@@ -3585,7 +3585,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 	{
 		p2DRender->TextOut( 50, y, g_pPlayer->GetName()       , m_dwPropertyNumberColor); y += nNext;
 		p2DRender->TextOut( 50, y, g_pPlayer->GetJobString()  , m_dwPropertyNumberColor ); y += nNext;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ypos = y;
 		if(checkhero == LEGEND_CLASS_MASTER)
 		{
@@ -3602,12 +3602,12 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 		y = 81 + nyAdd3;
 	}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	point.x = xpos;
 	point.y = ypos - 2;
-	if(checkhero == LEGEND_CLASS_MASTER) //전승을 했을 경우.
+	if(checkhero == LEGEND_CLASS_MASTER) //When Succession was done.
 	{
-		if(/*g_pPlayer->m_nLevel >= 60 && */g_pPlayer->m_nLevel < 70) //Level Down될 경우를 생각해서 주석처리
+		if(/*g_pPlayer->m_nLevel >= 60 && */g_pPlayer->m_nLevel < 70) //Commented out in consideration of Level Down.
 			strPath = MakePath( DIR_ICON, "Icon_MasterMark1.dds");
 		else if(g_pPlayer->m_nLevel >= 70 && g_pPlayer->m_nLevel < 80)
 			strPath = MakePath( DIR_ICON, "Icon_MasterMark2.dds");
@@ -3625,7 +3625,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 			pTexture->Render( p2DRender, point );			
 		
 	}
-	else if(checkhero == LEGEND_CLASS_HERO) //영웅일 경우.
+	else if(checkhero == LEGEND_CLASS_HERO) //For a Hero.
 	{
 		strPath = MakePath( DIR_ICON, "Icon_HeroMark.dds");
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
@@ -3656,10 +3656,10 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 
 
 	
-//	이름
-//	레벨
-//	직업레벨
-//	비행 레벨
+//	Name
+//	Level
+//	Job level
+//	Flight level
 
 
 	y = 10+ nyAdd3;
@@ -3677,12 +3677,12 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 
 	x = 55; y = 10 + nyAdd;
 	nNext = 15;
-	// 공격력
+	// Attack power
 	RenderATK( p2DRender, x, y );
 	y += nNext;
 
-	//방어력
-	if(	m_nStaCount != 0 && GetVirtualDEF() != g_pPlayer->GetShowDefense( FALSE ) ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	//Defense
+	if(	m_nStaCount != 0 && GetVirtualDEF() != g_pPlayer->GetShowDefense( FALSE ) ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -3725,9 +3725,9 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 #endif
 	x = 155; y = 10 + nyAdd;
 
-	//크리티컬
+	//Critical
 
-	if(	m_nDexCount != 0 && GetVirtualCritical() != g_pPlayer->GetCriticalProb() ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	m_nDexCount != 0 && GetVirtualCritical() != g_pPlayer->GetCriticalProb() ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -3750,10 +3750,10 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 	}
 
 
-	//공격속도	
+	//Attack speed	
 	float fAttackSpeed;
 
-	if(	m_nDexCount != 0 && GetVirtualATKSpeed() != g_pPlayer->GetAttackSpeed() ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	m_nDexCount != 0 && GetVirtualATKSpeed() != g_pPlayer->GetAttackSpeed() ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -3793,7 +3793,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 #endif
 	
 	x =15; nNextX = 60;
-	// 아래부터 능력치 관련 
+	// Below is ability related
 #ifdef ADD_CHARACTER_INFO_DISPLAY
 	y = 112 + nyAdd;
 #else
@@ -3935,7 +3935,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 
 	CRect rectTemp;
 	CPoint ptTemp;
-	// 툴팁 나오게 하기( Str, Sta, Dex, Int, GP )
+	// Show tooltip ( Str, Sta, Dex, Int, GP )
 	CPoint ptMouse = GetMousePoint();
 	for( int iC = 0 ; iC < 5 ; ++iC )
 	{
@@ -4027,7 +4027,7 @@ void CWndCharInfo::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 7, y, prj.GetText(TID_TOOLTIP_INT),			m_dwPropertyNameColor ); y += nNext;
 	p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHARACTER_07),	m_dwPropertyNameColor ); y += nNext;
 	
-	//능력치 상태 Tooltip
+	//Ability status Tooltip
 #ifdef ADD_CHARACTER_INFO_DISPLAY
 	rect.SetRect( 7, 70+ nyAdd, 160, 98 + nyAdd);
 #else
@@ -4154,7 +4154,7 @@ void CWndCharInfo::OnInitialUpdate()
  	CWndBase::OnInitialUpdate();
 	SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T( "WndNewCharacter01.tga" ) ), TRUE );
 
-	// 아래부터 능력치 관련 
+	// Below is ability related
 #ifdef ADD_CHARACTER_INFO_DISPLAY
 	int nyAdd = 181;
 #else
@@ -4220,7 +4220,7 @@ void CWndCharInfo::OnInitialUpdate()
 	}
 
  	m_nGpPoint = g_pPlayer->GetRemainGP();
-	//스탯 증가량 한적 없으므로 Minus Button Default는 False
+	//Since the stats have never been increased, the Minus Button default is False
 	m_wndStrMinus.EnableWindow(FALSE);
 	m_wndStaMinus.EnableWindow(FALSE);
 	m_wndDexMinus.EnableWindow(FALSE);
@@ -4350,7 +4350,7 @@ BOOL CWndCharInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				{
 					if( nID != g_pPlayer->GetJob() )
 					{
-						//"자신의 직업만 올릴수 있습니다"
+						//"You can only raise your own job"
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0037) ) );
 					}
 					if( m_fWaitingConfirm == FALSE ) 
@@ -4360,8 +4360,8 @@ BOOL CWndCharInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					}
 					break;
 				}
-			case 10: // 전직 
-				// 방랑자의 레벨이 15이상인것을 찾음
+			case 10: // Job change
+				// Find a Vagrant whose level is 15 or higher
 				if( g_pPlayer->GetLevel() >= MAX_JOB_LEVEL )
 				{
 					SAFE_DELETE(m_pWndChangeJob);
@@ -4546,7 +4546,7 @@ void CWndCharInfo::GetVirtualATK(int* pnMin, int* pnMax)
 				break;
 		}
 		
-		nATK += g_pPlayer->GetPlusWeaponATK( pItemProp->dwWeaponType );	// 무기의 추가 공격력를 구한다.
+		nATK += g_pPlayer->GetPlusWeaponATK( pItemProp->dwWeaponType );	// Get the weapon's additional attack power.
 
 		int nPlus = nATK + g_pPlayer->GetParam( DST_CHR_DMG, 0 );
 
@@ -4609,13 +4609,13 @@ int CWndCharInfo::GetVirtualCritical()
 	int nCritical;
 	nCritical	= ((g_pPlayer->GetDex() + m_nDexCount) / 10);
 	nCritical	= (int)( nCritical * g_pPlayer->GetJobPropFactor( JOB_PROP_CRITICAL ) );
-	nCritical	= g_pPlayer->GetParam( DST_CHR_CHANCECRITICAL, nCritical );	// 크리티컬 확률을 높여주는 스킬관련 
+	nCritical	= g_pPlayer->GetParam( DST_CHR_CHANCECRITICAL, nCritical );	// Related to skills that raise the critical probability
 	if( nCritical < 0 )
 		nCritical	= 0;
 	
 	if( g_pPlayer )
 	{
-		if( g_pPlayer->m_idparty && (g_pPlayer->m_dwFlag & MVRF_CRITICAL) )	// 파티 && 1회 크리티컬 발동?
+		if( g_pPlayer->m_idparty && (g_pPlayer->m_dwFlag & MVRF_CRITICAL) )	// Party && critical triggered once?
 		{
 			if( g_Party.IsMember( g_pPlayer->m_idPlayer ) )
 				nCritical += (g_Party.m_nSizeofMember / 2);	
@@ -4638,8 +4638,8 @@ float CWndCharInfo::GetVirtualATKSpeed()
 	JobProp* pProperty = prj.GetJobProp( g_pPlayer->GetJob() ); 
 	FLASSERT( pProperty );
 	
-	// A = int( 캐릭터의 공속 + ( 무기의 공속 * ( 4 * 덱스 + ( 레벨 / 8 ) ) ) - 3 )
-	// 공격속도 = ( ( 50 / 200 - A ) / 2 ) + 가중치 
+	// A = int( character's attack speed + ( weapon's attack speed * ( 4 * dex + ( level / 8 ) ) ) - 3 )
+	// Attack speed = ( ( 50 / 200 - A ) / 2 ) + weight
 	int A = int( pProperty->fAttackSpeed + ( fItem * ( 4.0f * (g_pPlayer->GetDex() + m_nDexCount) + g_pPlayer->GetLevel() / 8.0f ) ) - 3.0f );
 
 	if( 187.5f <= A )
@@ -4689,7 +4689,7 @@ void CWndCharInfo::RenderATK( C2DRender* p2DRender, int x, int y )
 	GetVirtualATK(&nTemp1, &nTemp2);
 	g_pPlayer->GetHitMinMax( &nMin, &nMax );
 
-	if(	(m_nStrCount != 0 || m_nDexCount != 0 || m_nIntCount != 0) && (nTemp1 != nMin || nTemp2 != nMax) ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	(m_nStrCount != 0 || m_nDexCount != 0 || m_nIntCount != 0) && (nTemp1 != nMin || nTemp2 != nMax) ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -4743,7 +4743,7 @@ CWndHonor::~CWndHonor()
 
 void CWndHonor::OnDraw( C2DRender* p2DRender )
 {
-//sun: 13, 달인
+//sun: 13, Master
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	LPWNDCTRL	pCustom = NULL;
 	int			nIndex = 0;
@@ -4757,7 +4757,7 @@ void CWndHonor::OnDraw( C2DRender* p2DRender )
 void CWndHonor::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	// 타이틀을 검색해서 리스트에 추가하고, 없으면 없다는 메시지 출력
+	// Search for the title and add it to the list; if there is none, output a message saying there is none
 	RefreshList();
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndListBox->m_nSelectColor = D3DCOLOR_ARGB(255, 255, 0, 0);
@@ -4765,7 +4765,7 @@ void CWndHonor::OnInitialUpdate()
 
 void CWndHonor::RefreshList()
 {
-//sun: 13, 달인
+//sun: 13, Master
 	CWndButton* pWndButton1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndListBox->ResetContent();
@@ -4806,7 +4806,7 @@ BOOL CWndHonor::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase)
 
 BOOL CWndHonor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
-//sun: 13, 달인
+//sun: 13, Master
 	CWndButton* pWndButton1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	switch(nID)
 	{
@@ -4825,7 +4825,7 @@ BOOL CWndHonor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 		}
-	case WIDC_BUTTON1:// 선택된 타이틀을 사용하게 한다
+	case WIDC_BUTTON1:// Make the selected title be used
 		if(g_pPlayer)
 		{
 			pWndButton1->EnableWindow(FALSE);
@@ -4863,7 +4863,7 @@ void CWndHonor::OnLButtonDown( UINT nFlags, CPoint point )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 캐릭터 정보  
+// Character info
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -4885,7 +4885,7 @@ void CWndCharacter::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	{
 		int nCurSel;
 		ar >> nCurSel;
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 		if(nCurSel > 1) 
 			nCurSel = 0;
 
@@ -4914,7 +4914,7 @@ void CWndCharacter::OnInitialUpdate()
 		lpTapCtrl->SetTabTitleAlign( CWndTabCtrl::ALIGN_CENTER );
 
 	//m_wndTabCtrl.Create( WBS_NOFRAME, rect, this, 12 );
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 	m_wndCharInfo.Create(WBS_CHILD | WBS_NOFRAME , rect, lpTapCtrl, 100000);
 	m_wndHonor.Create(WBS_CHILD | WBS_NOFRAME , rect, lpTapCtrl, APP_HONOR);
 	m_wndHonor.AddWndStyle( WBS_NOFRAME );
@@ -4924,11 +4924,11 @@ void CWndCharacter::OnInitialUpdate()
 	WTCITEM tabTabItem;
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-	tabTabItem.pszText = prj.GetText(TID_GAME_TITLE_CHAR_INFO);//"기본";
+	tabTabItem.pszText = prj.GetText(TID_GAME_TITLE_CHAR_INFO);//"Basic";
 	tabTabItem.pWndBase = &m_wndCharInfo;
 	lpTapCtrl->InsertItem( 0, &tabTabItem );
 	
-	tabTabItem.pszText = prj.GetText(TID_GAME_TITLE_HONOR);//"달인";
+	tabTabItem.pszText = prj.GetText(TID_GAME_TITLE_HONOR);//"Master";
 	tabTabItem.pWndBase = &m_wndHonor;
 	lpTapCtrl->InsertItem( 1, &tabTabItem );
 	lpTapCtrl->SetCurSel( 0 );
@@ -5013,19 +5013,19 @@ void CWndStateConfirm::OnSetState( UINT nId )
 void CWndStateConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 //	strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST)
 	CString strMessage;
 
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 	strMessage.Format( prj.GetText( TID_GAME_CHARSTATUS_APPLY_Q ) );
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
-	// 1차 전직인지 확인
+	// Check whether it is the 1st job change
 	if( g_pPlayer->IsBaseJob() == TRUE )
 	{
-		// 방랑자
+		// Vagrant
 		CString strAddMessage;
 		strAddMessage.Format( prj.GetText( TID_DIAG_0082 ) );
 		strMessage += '\n';
@@ -5034,17 +5034,17 @@ void CWndStateConfirm::OnInitialUpdate()
 	pWndText->SetString( strMessage );
 	pWndText->EnableWindow( FALSE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndStateConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_STATE_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Used when opening the window directly 
 BOOL CWndStateConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -5069,7 +5069,7 @@ void CWndStateConfirm::OnLButtonDown( UINT nFlags, CPoint point )
 } 
 BOOL CWndStateConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 {
-//sun: 13, 캐릭터정보창 리뉴얼
+//sun: 13, Character info window renewal
 	if( nID == WIDC_YES )
 	{
 		CWndCharacter* pWndBase = (CWndCharacter*)g_WndMng.GetWndBase( APP_CHARACTER3 );
@@ -5121,7 +5121,7 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 //	p2DRender->RenderFillRect( rect, 0xff00ffff );
 	int y = 0, nNext = 15;
 	DWORD dwColor = D3DCOLOR_ARGB(255,0,0,0);
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	BYTE checkhero = g_pPlayer->GetLegendChar();
 	int xpos = 0;
 	int ypos = 0;
@@ -5145,7 +5145,7 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 	{
 		p2DRender->TextOut( 80, y, g_pPlayer->GetName()       , dwColor); y += nNext;
 		p2DRender->TextOut( 80, y, g_pPlayer->GetJobString()  , dwColor ); y += nNext;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ypos = y;
 		if(checkhero == LEGEND_CLASS_MASTER)
 		{
@@ -5163,7 +5163,7 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 	{
 		p2DRender->TextOut( 50, y, g_pPlayer->GetName()       , dwColor); y += nNext;
 		p2DRender->TextOut( 50, y, g_pPlayer->GetJobString()  , dwColor ); y += nNext;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ypos = y;
 		if(checkhero == LEGEND_CLASS_MASTER)
 		{
@@ -5177,12 +5177,12 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 		y = 81;
 	}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	point.x = xpos;
 	point.y = ypos - 2;
-	if(checkhero == LEGEND_CLASS_MASTER) //전승을 했을 경우.
+	if(checkhero == LEGEND_CLASS_MASTER) //When Succession was done.
 	{
-		if(/*g_pPlayer->m_nLevel >= 60 && */g_pPlayer->m_nLevel < 70) //Level Down될 경우를 생각해서 주석처리
+		if(/*g_pPlayer->m_nLevel >= 60 && */g_pPlayer->m_nLevel < 70) //Commented out in consideration of Level Down.
 			strPath = MakePath( DIR_ICON, "Icon_MasterMark1.dds");
 		else if(g_pPlayer->m_nLevel >= 70 && g_pPlayer->m_nLevel < 80)
 			strPath = MakePath( DIR_ICON, "Icon_MasterMark2.dds");
@@ -5200,16 +5200,16 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 			pTexture->Render( p2DRender, point );			
 		
 	}
-	else if(checkhero == LEGEND_CLASS_HERO) //영웅일 경우.
+	else if(checkhero == LEGEND_CLASS_HERO) //For a Hero.
 	{
-		// 15차 히어로 레벨확장
+		// 15th Hero level expansion
 		strPath = MakePath( DIR_ICON, "Icon_Hero.dds");
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
 		if(pTexture != NULL)
 			pTexture->Render( p2DRender, point );
 	}
 
-	// 서버 정보
+	// Server info
 	y = 55;
 	const T_SERVER_DESC* pServerDesc = g_pServerDescription->FindByNth( NULL_ID, g_Option.m_nSer );
 	if( pServerDesc != NULL )
@@ -5225,7 +5225,7 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 			y += nNext;
 		}
 
-		// 채널 정보
+		// Channel info
 		const T_SERVER_DESC* pChannelDesc = g_pServerDescription->FindByNth( pServerDesc->dwMyID, g_Option.m_nMSer );
 		if( pChannelDesc != NULL )
 		{
@@ -5256,7 +5256,7 @@ void CWndCharacterBase::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 7, y, prj.GetText(TID_APP_CHARACTER_JOB), dwColor ); y += nNext;
 	p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHARACTER_02), dwColor ); y += nNext;
 	//p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHARACTER_03), dwColor ); y += nNext;
-	//직업레벨 -> 서버/채널 정보
+	//Job level -> Server/channel info
 	p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHAR_SERVER), dwColor ); y += nNext;
 	p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHAR_SERVERNAME), dwColor ); y += nNext;
 	
@@ -5269,7 +5269,7 @@ void CWndCharacterBase::OnInitialUpdate()
 {
 	CWndBase::OnInitialUpdate();
 
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 	SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T( "WndCharacter2_1.tga" ) ), TRUE );
 
 	FitTextureSize();
@@ -5364,23 +5364,23 @@ void CWndCharacterDetail::OnDraw(C2DRender* p2DRender)
 	int x = 5, nNextX = 100;
 
 	x = 50; y = 10;
-	RenderATK( p2DRender, x, y );		// 공격력
+	RenderATK( p2DRender, x, y );		// Attack power
 	y += nNext;
 
-	p2DRender->TextOut( x , y, g_pPlayer->GetShowDefense( FALSE ), dwColor ); y += nNext; //방어력
+	p2DRender->TextOut( x , y, g_pPlayer->GetShowDefense( FALSE ), dwColor ); y += nNext; //Defense
 	x = 100; y = 5;
 
 	x = 130; y = 10;
 	CString strMsg;
 	strMsg.Format( "%d%%", g_pPlayer->GetCriticalProb() );
-	p2DRender->TextOut( x , y, strMsg, dwColor ); y += nNext;		// 크리티컬
+	p2DRender->TextOut( x , y, strMsg, dwColor ); y += nNext;		// Critical
 	
 	float fAttackSpeed = g_pPlayer->GetAttackSpeed();
 	strMsg.Format( "%d%%", int( fAttackSpeed*100.0f ) /2 );
 	p2DRender->TextOut( x , y, strMsg, dwColor ); y += nNext;
 
 	x =15; y = 40; nNextX = 60;
-	// 아래부터 능력치 관련 
+	// Below is ability related
 	y = 52;
 
 	if( g_pPlayer->m_Stat.GetOriginStr() == g_pPlayer->GetStr() )
@@ -5446,9 +5446,9 @@ void CWndCharacterDetail::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 135, y, 1, dwColor ); y += nNext;
 
 	//
-	// m_nCnt같은 글로벌성 카운터는 g_nRenderCnt나 g_nProcessCnt를 쓰면 됩니다.
-	// g_nProcessCnt는 매 프로세스(1/60)마다 한번씩 올라가는 카운트고
-	// g_nRenderCnt는 매 렌더화면마다 한번씩 카운팅 되는 값입니다.  -xuzhu-
+	// For global counters like m_nCnt, you can use g_nRenderCnt or g_nProcessCnt.
+	// g_nProcessCnt is a count that goes up once every process (1/60),
+	// and g_nRenderCnt is a value that is counted once every render frame.  -xuzhu-
 	// 
 	if( g_pPlayer->GetRemainGP() )
 	{
@@ -5470,7 +5470,7 @@ void CWndCharacterDetail::OnDraw(C2DRender* p2DRender)
 
 	CRect rectTemp;
 	CPoint ptTemp;
-	// 툴팁 나오게 하기( Str, Sta, Dex, Int, GP )
+	// Show tooltip ( Str, Sta, Dex, Int, GP )
 	CPoint ptMouse = GetMousePoint();
 	for( int iC = 0 ; iC < 5 ; ++iC )
 	{
@@ -5575,7 +5575,7 @@ void CWndCharacterDetail::OnInitialUpdate()
 	CRect rect3_3( x + ( size.cx / 2) + 10          , y, (x + ( size.cx / 2) + 10          ) + size.cx, y + size.cy );
 
 
-	// 아래부터 능력치 관련 
+	// Below is ability related
 	y = 52;
 
 	m_wndStr.Create  ( "<", 0, CRect( 100,   y, 145 + 20, y + 16 ), this, 100 ); y += 14;
@@ -5648,7 +5648,7 @@ void CWndCharacterDetail::OnLButtonDown(UINT nFlags, CPoint point)
 }
 void CWndCharacterDetail::OnMouseWndSurface( CPoint point )
 {
-	// 직업 아이콘 위치에 커서를 가져가면 접속한 서버의 정보(서버이름과 멀티서버 번호)를 보여준다.
+	// Hovering the cursor over the job icon position shows info about the connected server (server name and multi-server number).
 /*	CRect rectHittest( 10, 52, 100, 64 );	
 	if( rectHittest.PtInRect( point ) )
 	{
@@ -5667,7 +5667,7 @@ void CWndCharacterDetail::OnMouseWndSurface( CPoint point )
 // CWndCharacterDetail2 Class
 //////////////////////////////////////////////////////////////////////////
 	
-//sun: 9차 상태창 변경 관련 Neuz
+//sun: 9th status window change related Neuz
 	
 CWndCharacterDetail2::CWndCharacterDetail2()
 {
@@ -5697,7 +5697,7 @@ void CWndCharacterDetail2::RenderATK( C2DRender* p2DRender, int x, int y )
 	GetVirtualATK(&nTemp1, &nTemp2);
 	g_pPlayer->GetHitMinMax( &nMin, &nMax );
 
-	if(	(m_nStrCount != 0 || m_nDexCount != 0 || m_nIntCount != 0) && (nTemp1 != nMin || nTemp2 != nMax) ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	(m_nStrCount != 0 || m_nDexCount != 0 || m_nIntCount != 0) && (nTemp1 != nMin || nTemp2 != nMax) ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -5740,12 +5740,12 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 	int x = 5, nNextX = 100;
 
 	x = 50; y = 10;
-	// 공격력
+	// Attack power
 	RenderATK( p2DRender, x, y );
 	y += nNext;
 
-	//방어력
-	if(	m_nStaCount != 0 && GetVirtualDEF() != g_pPlayer->GetShowDefense( FALSE ) ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	//Defense
+	if(	m_nStaCount != 0 && GetVirtualDEF() != g_pPlayer->GetShowDefense( FALSE ) ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -5758,10 +5758,10 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 
 	x = 130; y = 10;
 
-	//크리티컬
+	//Critical
 	CString strMsg;
 	dwColor = D3DCOLOR_ARGB(255,0,0,0);
-	if(	m_nDexCount != 0 && GetVirtualCritical() != g_pPlayer->GetCriticalProb() ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	m_nDexCount != 0 && GetVirtualCritical() != g_pPlayer->GetCriticalProb() ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -5773,10 +5773,10 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 		strMsg.Format( "%d%%", g_pPlayer->GetCriticalProb() );
 	p2DRender->TextOut( x , y, strMsg, dwColor ); y += nNext;
 
-	//공격속도	
+	//Attack speed	
 	float fAttackSpeed;
 	dwColor = D3DCOLOR_ARGB(255,0,0,0);
-	if(	m_nDexCount != 0 && GetVirtualATKSpeed() != g_pPlayer->GetAttackSpeed() ) //임의 스탯이 변경되고 현재 능력치랑 다를 경우
+	if(	m_nDexCount != 0 && GetVirtualATKSpeed() != g_pPlayer->GetAttackSpeed() ) //When an arbitrary stat has been changed and differs from the current ability value
 	{
 		if( (g_nRenderCnt / 8) & 1 )	
 		{
@@ -5791,7 +5791,7 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( x , y, strMsg, dwColor ); y += nNext;
 
 	x =15; y = 40; nNextX = 60;
-	// 아래부터 능력치 관련 
+	// Below is ability related
 	y = 52;
 	int StatYPos = 50;
 
@@ -5868,7 +5868,7 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 
 	CRect rectTemp;
 	CPoint ptTemp;
-	// 툴팁 나오게 하기( Str, Sta, Dex, Int, GP )
+	// Show tooltip ( Str, Sta, Dex, Int, GP )
 	CPoint ptMouse = GetMousePoint();
 	for( int iC = 0 ; iC < 5 ; ++iC )
 	{
@@ -5947,7 +5947,7 @@ void CWndCharacterDetail2::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 7, y, prj.GetText(TID_TOOLTIP_INT), dwColor ); y += nNext;
 	p2DRender->TextOut( 7, y, prj.GetText(TID_GAME_CHARACTER_07), dwColor ); y += nNext;
 	
-	//능력치 상태 Tooltip
+	//Ability status Tooltip
 	CRect rect;
 	rect.SetRect( 7, 10, 160, 38 );
 	if( rect.PtInRect( ptMouse ) )
@@ -6012,7 +6012,7 @@ void CWndCharacterDetail2::OnInitialUpdate()
 	CRect rect3_2( x - ( size.cx / 2)               , y, (x - ( size.cx / 2)               ) + size.cx, y + size.cy );
 	CRect rect3_3( x + ( size.cx / 2) + 10          , y, (x + ( size.cx / 2) + 10          ) + size.cx, y + size.cy );
 
-	// 아래부터 능력치 관련 
+	// Below is ability related
 	int posY = 49;
 	int posX = 128;
 
@@ -6056,7 +6056,7 @@ void CWndCharacterDetail2::OnInitialUpdate()
 		m_wndReset.SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),_T( "ButtCharReset.tga" ) ), TRUE );
 	}
 
-	//모든 스탯의 증가량 1로 고정이므로 아래 삭제
+	//Delete the below since the increase of all stats is fixed to 1
 	/*
 	LPJOBABILITY pJobAbillity;
 	if( g_pPlayer->IsExpert() )
@@ -6071,7 +6071,7 @@ void CWndCharacterDetail2::OnInitialUpdate()
 	*/
 
 	m_nGpPoint = g_pPlayer->GetRemainGP();
-	//스탯 증가량 한적 없으므로 Minus Button Default는 False
+	//Since the stats have never been increased, the Minus Button default is False
 	m_wndStrMinus.EnableWindow(FALSE);
 	m_wndStaMinus.EnableWindow(FALSE);
 	m_wndDexMinus.EnableWindow(FALSE);
@@ -6214,7 +6214,7 @@ void CWndCharacterDetail2::GetVirtualATK(int* pnMin, int* pnMax)
 				break;
 		}
 		
-		nATK += g_pPlayer->GetPlusWeaponATK( pItemProp->dwWeaponType );	// 무기의 추가 공격력를 구한다.
+		nATK += g_pPlayer->GetPlusWeaponATK( pItemProp->dwWeaponType );	// Get the weapon's additional attack power.
 
 		int nPlus = nATK + g_pPlayer->GetParam( DST_CHR_DMG, 0 );
 
@@ -6274,13 +6274,13 @@ int CWndCharacterDetail2::GetVirtualCritical()
 	int nCritical;
 	nCritical	= ((g_pPlayer->GetDex() + m_nDexCount) / 10);
 	nCritical	= (int)( nCritical * g_pPlayer->GetJobPropFactor( JOB_PROP_CRITICAL ) );
-	nCritical	= g_pPlayer->GetParam( DST_CHR_CHANCECRITICAL, nCritical );	// 크리티컬 확률을 높여주는 스킬관련 
+	nCritical	= g_pPlayer->GetParam( DST_CHR_CHANCECRITICAL, nCritical );	// Related to skills that raise the critical probability
 	if( nCritical < 0 )
 		nCritical	= 0;
 	
 	if( g_pPlayer )
 	{
-		if( g_pPlayer->m_idparty && (g_pPlayer->m_dwFlag & MVRF_CRITICAL) )	// 파티 && 1회 크리티컬 발동?
+		if( g_pPlayer->m_idparty && (g_pPlayer->m_dwFlag & MVRF_CRITICAL) )	// Party && critical triggered once?
 		{
 			if( g_Party.IsMember( g_pPlayer->m_idPlayer ) )
 				nCritical += (g_Party.m_nSizeofMember / 2);	
@@ -6302,8 +6302,8 @@ float CWndCharacterDetail2::GetVirtualATKSpeed()
 	JobProp* pProperty = prj.GetJobProp( g_pPlayer->GetJob() ); 
 	FLASSERT( pProperty );
 	
-	// A = int( 캐릭터의 공속 + ( 무기의 공속 * ( 4 * 덱스 + ( 레벨 / 8 ) ) ) - 3 )
-	// 공격속도 = ( ( 50 / 200 - A ) / 2 ) + 가중치 
+	// A = int( character's attack speed + ( weapon's attack speed * ( 4 * dex + ( level / 8 ) ) ) - 3 )
+	// Attack speed = ( ( 50 / 200 - A ) / 2 ) + weight
 	int A = int( pProperty->fAttackSpeed + ( fItem * ( 4.0f * (g_pPlayer->GetDex() + m_nDexCount) + g_pPlayer->GetLevel() / 8.0f ) ) - 3.0f );
 
 	if( 187.5f <= A )
@@ -6495,7 +6495,7 @@ void CWndCharacterDetail2::OnMouseWndSurface( CPoint point )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 직업  
+// Job
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -6538,7 +6538,7 @@ BOOL CWndChangeJob::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
 	CRect rect( 50 ,50, 300, 300 ); 
-	//SetTitle( _T( "전직" ) ); 
+	//SetTitle( _T( "Job change" ) );
 	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_MODAL, rect, pWndParent, dwWndId ); 
 } 
 BOOL CWndChangeJob::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -6597,7 +6597,7 @@ BOOL CWndChangeJob::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 인벤토리 
+// Inventory
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -6649,7 +6649,7 @@ CWndSkillTreeEx::CWndSkillTreeEx()
 	m_bSlot[1] = TRUE;
 	m_bSlot[2] = TRUE;
 
-	m_bSlot[3] = TRUE;	//sun: 9차 전승관련 Clienet
+	m_bSlot[3] = TRUE;	//sun: 9th Succession related Clienet
 	m_bLegend = FALSE;
 
 	m_nCurrSkillPoint = 0;
@@ -6664,7 +6664,7 @@ void CWndSkillTreeEx::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
 	if( ar.IsLoading() )
 	{
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ar >> m_bSlot[0] >> m_bSlot[1] >> m_bSlot[2] >> m_bSlot[3];
 		BOOL bFlag[4];
 
@@ -6692,7 +6692,7 @@ void CWndSkillTreeEx::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	else
 	{
 		dwVersion = 0;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		ar << m_bSlot[0] << m_bSlot[1] << m_bSlot[2] << m_bSlot[3];
 
 	}
@@ -6736,7 +6736,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			lpWndStatic = (CWndStatic*) GetDlgItem( WIDC_STATIC6 );
 			crect = lpWndStatic->GetWindowRect(TRUE);
 			lpWndStatic->Move( crect.left, crect.top+dwValue );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6776,7 +6776,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			crect = lpWndStatic->GetWindowRect(TRUE);
 			lpWndStatic->Move( crect.left, crect.top-dwValue );
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6817,7 +6817,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			crect = lpWndStatic->GetWindowRect(TRUE);
 			lpWndStatic->Move( crect.left, crect.top+dwValue );
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6844,7 +6844,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			crect = lpWndStatic->GetWindowRect(TRUE);
 			lpWndStatic->Move( crect.left, crect.top-dwValue );
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6875,7 +6875,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			lpWndStatic = (CWndStatic*) GetDlgItem( WIDC_STATIC7 );
 			lpWndStatic->SetVisible(TRUE);
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				CRect crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6893,7 +6893,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 			lpWndStatic = (CWndStatic*) GetDlgItem( WIDC_STATIC7 );
 			lpWndStatic->SetVisible(FALSE);
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(m_bLegend)
 			{
 				CRect crect = m_pWndHeroStatic[0]->GetWindowRect(TRUE);
@@ -6910,7 +6910,7 @@ void CWndSkillTreeEx::SetActiveSlot(int nSlot, BOOL bFlag)
 		
 		m_bSlot[2] = bFlag;
 	}
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	else if(nSlot == 3)
 	{
 		if( m_bSlot[3] == bFlag )
@@ -7076,7 +7076,7 @@ BOOL CWndSkillTreeEx::CheckSkill( int i )
 	if( pSkillProp == NULL )
 		return FALSE;
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 
 	if( g_pPlayer->GetLevel() < (int)( pSkillProp->dwReqDisLV )
 		&& g_pPlayer->IsMaster() == FALSE && g_pPlayer->IsHero() == FALSE && g_pPlayer->IsLegendHero() == FALSE )
@@ -7191,7 +7191,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( "" );
 		break;			
 	case JOB_KNIGHT:
-	case JOB_KNIGHT_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_KNIGHT_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_KNIGHT_HERO:
 		m_nCount  = 26;
 		strTex[0] = "Back_Me.TGA";
@@ -7201,7 +7201,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( prj.m_aJob[JOB_KNIGHT].szName );
 		break;			
 	case JOB_BLADE:
-	case JOB_BLADE_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_BLADE_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_BLADE_HERO:
 		m_nCount  = 26;
 		strTex[0] = "Back_Me.TGA";
@@ -7219,7 +7219,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( "" );
 		break;			
 	case JOB_BILLPOSTER:
-	case JOB_BILLPOSTER_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_BILLPOSTER_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_BILLPOSTER_HERO:
 		m_nCount  = 28;
 		strTex[0] = "Back_As.TGA";
@@ -7229,7 +7229,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( prj.m_aJob[JOB_BILLPOSTER].szName );
 		break;			
 	case JOB_RINGMASTER:
-	case JOB_RINGMASTER_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_RINGMASTER_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_RINGMASTER_HERO:
 		m_nCount  = 28;
 		strTex[0] = "Back_As.TGA";
@@ -7247,7 +7247,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( "" );
 		break;			
 	case JOB_ELEMENTOR:
-	case JOB_ELEMENTOR_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_ELEMENTOR_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_ELEMENTOR_HERO:
 		m_nCount  = 39;
 		strTex[0] = "Back_Ma.TGA";
@@ -7257,7 +7257,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( prj.m_aJob[JOB_ELEMENTOR].szName );
 		break;			
 	case JOB_PSYCHIKEEPER:
-	case JOB_PSYCHIKEEPER_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_PSYCHIKEEPER_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_PSYCHIKEEPER_HERO:
 		m_nCount  = 28;
 		strTex[0] = "Back_Ma.TGA";
@@ -7283,7 +7283,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( "" );
 		break;	
 	case JOB_JESTER:
-	case JOB_JESTER_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_JESTER_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_JESTER_HERO:
 		m_nCount  = 20;
 		strTex[0] = "Back_Acr.tga";
@@ -7293,7 +7293,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		lpWndStatic3->SetTitle( prj.m_aJob[JOB_JESTER].szName );
 		break;	
 	case JOB_RANGER:
-	case JOB_RANGER_MASTER:	//sun: 9차 전승관련 Clienet
+	case JOB_RANGER_MASTER:	//sun: 9th Succession related Clienet
 	case JOB_RANGER_HERO:
 		m_nCount  = 20;
 		strTex[0] = "Back_Acr.tga";
@@ -7308,8 +7308,8 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		return;
 	}
 	
-//sun: 9차 전승관련 Clienet
-	//Master Skill은 시작부터 1Lv이므로 배경 이미지 제외.
+//sun: 9th Succession related Clienet
+	//Master Skill is Lv1 from the start, so exclude the background image.
 	switch( m_nJob )
 	{
 		case JOB_KNIGHT_HERO:
@@ -7358,7 +7358,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	}
 	AdjustWndBase();
 	
-	// 소스 아이템을 입력
+	// Enter the source item
 	LoadTextureSkillicon();
 
 	g_nSkillCurSelect = -1;
@@ -7402,7 +7402,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			}
 			break;
 
-//머서너리
+//Mercenary
 		case SI_MER_ONE_SPLMASH:		rect = CRect( 34, 109, 58, 133 ); break;
 		case SI_MER_SHIELD_PROTECTION:	rect = CRect( 34, 161, 58, 185 ); break;
 		case SI_MER_ONE_KEENWHEEL:		rect = CRect( 84, 97, 108, 121 ); break;
@@ -7418,7 +7418,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_MER_ONE_GUILOTINE:		rect = CRect( 184, 123, 208, 147 ); break;
 		case SI_MER_SUP_AXEMASTER:		rect = CRect( 184, 175, 208, 199 ); break;
 		case SI_MER_SUP_SWORDMASTER:	rect = CRect( 184, 201, 208, 225 ); break;
-// 나이트
+// Knight
 		case SI_KNT_TWOSW_CHARGE:		rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_KNT_TWOAX_PAINDEALER:	rect = CRect( 34, 286, 58, 310 ); break;
 		case SI_KNT_SUP_GUARD:			rect = CRect( 34, 312, 58, 336 ); break;
@@ -7427,7 +7427,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_KNT_SUP_RAGE:			rect = CRect( 84, 312, 108, 336 ); break;
 		case SI_KNT_TWO_POWERSWING:		rect = CRect( 134, 272, 158, 296 ); break;
 		case SI_KNT_SUP_PAINREFLECTION:	rect = CRect( 134, 312, 158, 336 ); break;
-// 블레이드
+// Blade
 		case SI_BLD_DOUBLESW_SILENTSTRIKE:	rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_BLD_DOUBLEAX_SPRINGATTACK:	rect = CRect( 34, 286, 58, 310 ); break;
 		case SI_BLD_DOUBLE_ARMORPENETRATE:	rect = CRect( 34, 312, 58, 336 ); break;
@@ -7438,7 +7438,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_BLD_DOUBLE_SONICBLADE:		rect = CRect( 134, 312, 158, 336 ); break;
 		
 			
-// 어시스트	
+// Assist	
 		case SI_ASS_HEAL_HEALING:			rect = CRect( 18, 136, 42, 160 ); break;
 		case SI_ASS_HEAL_PATIENCE:			rect = CRect( 64, 110, 88, 134 ); break;
 		case SI_ASS_CHEER_QUICKSTEP:		rect = CRect( 64, 136, 88, 160 ); break;
@@ -7456,7 +7456,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_ASS_CHEER_CANNONBALL:		rect = CRect( 202, 136, 226, 160 ); break;
 		case SI_ASS_CHEER_ACCURACY:			rect = CRect( 202, 162, 226, 186 ); break;
 		case SI_ASS_KNU_POWERFIST:			rect = CRect( 202, 188, 226, 212 ); break;		
-//링마스터
+//Ringmaster
 		case SI_RIN_SUP_PROTECT:            rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_RIN_SUP_HOLYCROSS:			rect = CRect( 34, 286, 58, 310 ); break;
 		case SI_RIN_HEAL_GVURTIALLA:		rect = CRect( 34, 312, 58, 336 ); break;
@@ -7465,7 +7465,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_RIN_HEAL_HEALRAIN:			rect = CRect( 84, 312, 108, 336 ); break;
 		case SI_RIN_SQU_GEBURAHTIPHRETH:	rect = CRect( 134, 272, 158, 296 ); break;
 		case SI_RIN_SUP_MERKABAHANZELRUSHA:	rect = CRect( 134, 312, 158, 336 ); break;
-//빌포스터
+//Billposter
 		case SI_BIL_KNU_BELIALSMESHING:		rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_BIL_PST_ASMODEUS:			rect = CRect( 34, 286, 58, 310 ); break;
 		case SI_BIL_KNU_BLOODFIST:			rect = CRect( 84, 260, 108, 284 ); break;
@@ -7476,7 +7476,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_BIL_PST_ASALRAALAIKUM:		rect = CRect( 184, 312, 208, 336 ); break;
 			
 			
-// 매지션
+// Magician
 		case SI_MAG_MAG_MENTALSTRIKE:			rect = CRect( 34, 96, 58, 120 );	break;
 		case SI_MAG_MAG_BLINKPOOL: 				rect = CRect( 34, 148, 58, 172 );	break;
 		case SI_MAG_FIRE_BOOMERANG:				rect = CRect( 84, 96, 108, 120 );   break;
@@ -7494,7 +7494,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_MAG_WATER_SPRINGWATER:			rect = CRect( 184, 148, 208, 172 );		break;		
 		case SI_MAG_ELECTRICITY_LIGHTINGSHOCK:	rect = CRect( 184, 174, 208, 198 );		break;		
 		case SI_MAG_EARTH_LOOTING:				rect = CRect( 184, 200, 208, 224 );		break;
-// 엘리멘터
+// Elementor
 		case SI_ELE_FIRE_FIREBIRD:				rect = CRect( 34, 234, 58, 258 ); break;
 		case SI_ELE_EARTH_STONESPEAR:			rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_ELE_WIND_VOID:					rect = CRect( 34, 286, 58, 310 ); break;
@@ -7514,7 +7514,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 		case SI_ELE_WIND_WINDMASTER:			rect = CRect( 184, 286, 208, 310 ); break;
 		case SI_ELE_ELECTRICITY_LIGHTINGMASTER:	rect = CRect( 184, 312, 208, 336 ); break;
 		case SI_ELE_WATER_WATERMASTER:			rect = CRect( 184, 338, 208, 362 ); break;
-// 사이키퍼
+// Psykeeper
 		case SI_PSY_NLG_DEMONOLGY:				rect = CRect( 34, 260, 58, 284 ); break;
 		case SI_PSY_PSY_PSYCHICBOMB:			rect = CRect( 34, 286, 58, 310 ); break;
 		case SI_PSY_NLG_CRUCIOSPELL:			rect = CRect( 34, 312, 58, 336 ); break;
@@ -7551,14 +7551,14 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case JTYPE_BASE  : pt = 0; break;
 			case JTYPE_EXPERT: pt = lpWndCtrlUpper->rect.TopLeft(); break;
 			case JTYPE_PRO   : pt = lpWndCtrlLower->rect.TopLeft(); break;
-			case JTYPE_MASTER : pt = 0; break;	//sun: 9차 전승관련 Clienet
+			case JTYPE_MASTER : pt = 0; break;	//sun: 9th Succession related Clienet
 			case JTYPE_HERO  : pt = 0; break;
 		}
 		int nRectX, nRectY, nJobKind;
 		nRectX = nRectY = 0;
 		nJobKind = MAX_JOBBASE;
 
-		int nLegendSkill = 0;	//sun: 9차 전승관련 Clienet
+		int nLegendSkill = 0;	//sun: 9th Succession related Clienet
 
 		switch(dwSkillID)
 		{
@@ -7583,7 +7583,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 					rect.top += 1;
 				}
 				break;
-	//머서너리
+	//Mercenary
 			case SKILL_INDEX( 4, SI_MER_ONE_SPLMASH ):				nRectX =  34, nRectY = 109, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 9, SI_MER_SHIELD_PROTECTION ):			nRectX =  34, nRectY = 161, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 5, SI_MER_ONE_KEENWHEEL ):				nRectX =  84, nRectY =  97, nJobKind = MAX_EXPERT; break;
@@ -7599,7 +7599,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 12, SI_MER_ONE_GUILOTINE ):				nRectX = 184, nRectY = 123, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 8, SI_MER_SUP_AXEMASTER ):				nRectX = 184, nRectY = 175, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 7, SI_MER_SUP_SWORDMASTER ):			nRectX = 184, nRectY = 201, nJobKind = MAX_EXPERT; break;
-	// 나이트
+	// Knight
 			case SKILL_INDEX( 133, SI_KNT_TWOSW_CHARGE ):				nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 134, SI_KNT_TWOAX_PAINDEALER ):			nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 128, SI_KNT_SUP_GUARD ):					nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7608,7 +7608,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 130, SI_KNT_SUP_RAGE ):					nRectX =  84, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 131, SI_KNT_TWO_POWERSWING ):				nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 129, SI_KNT_SUP_PAINREFLECTION ):			nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
-	// 블레이드
+	// Blade
 			case SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ):		nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 140, SI_BLD_DOUBLEAX_SPRINGATTACK ):		nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 137, SI_BLD_DOUBLE_ARMORPENETRATE ):		nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7618,7 +7618,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 136, SI_BLD_DOUBLE_CROSSSTRIKE ):			nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 142, SI_BLD_DOUBLE_SONICBLADE ):			nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 				
-	// 어시스트	
+	// Assist	
 			case SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ):				nRectX =  18, nRectY = 135, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 46, SI_ASS_HEAL_PATIENCE ):				nRectX =  64, nRectY = 109, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 114, SI_ASS_CHEER_QUICKSTEP ):			nRectX =  64, nRectY = 135, nJobKind = MAX_EXPERT; break;
@@ -7636,7 +7636,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 50, SI_ASS_CHEER_CANNONBALL ):			nRectX = 202, nRectY = 135, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 116, SI_ASS_CHEER_ACCURACY ):				nRectX = 202, nRectY = 161, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 117, SI_ASS_KNU_POWERFIST ):				nRectX = 202, nRectY = 187, nJobKind = MAX_EXPERT; break;
-	//링마스터
+	//Ringmaster
 			case SKILL_INDEX( 146, SI_RIN_SUP_PROTECT ):				nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 145, SI_RIN_SUP_HOLYCROSS ):				nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 149, SI_RIN_HEAL_GVURTIALLA ):			nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7645,7 +7645,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 144, SI_RIN_HEAL_HEALRAIN ):				nRectX =  84, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 150, SI_RIN_SQU_GEBURAHTIPHRETH ):		nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 151, SI_RIN_SUP_MERKABAHANZELRUSHA ):		nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
-	//빌포스터
+	//Billposter
 			case SKILL_INDEX( 152, SI_BIL_KNU_BELIALSMESHING ):			nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 156, SI_BIL_PST_ASMODEUS ):				nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 154, SI_BIL_KNU_BLOODFIST ):				nRectX =  84, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
@@ -7655,7 +7655,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 155, SI_BIL_KNU_SONICHAND ):				nRectX = 184, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ):			nRectX = 184, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 								
-	// 매지션
+	// Magician
 			case SKILL_INDEX( 121, SI_MAG_MAG_MENTALSTRIKE ):			nRectX =  34, nRectY =  96, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ): 				nRectX =  34, nRectY = 148, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 64, SI_MAG_FIRE_BOOMERANG ):				nRectX =  84, nRectY =  96, nJobKind = MAX_EXPERT; break;
@@ -7673,7 +7673,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 33, SI_MAG_WATER_SPRINGWATER ):			nRectX = 184, nRectY = 148, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 35, SI_MAG_ELECTRICITY_LIGHTINGSHOCK ):	nRectX = 184, nRectY = 174, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 37, SI_MAG_EARTH_LOOTING ):				nRectX = 184, nRectY = 200, nJobKind = MAX_EXPERT; break;
-	// 엘리멘터
+	// Elementor
 			case SKILL_INDEX( 168, SI_ELE_FIRE_FIREBIRD ):				nRectX =  34, nRectY = 234, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 174, SI_ELE_EARTH_STONESPEAR ):			nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 180, SI_ELE_WIND_VOID ):					nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
@@ -7693,7 +7693,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 181, SI_ELE_WIND_WINDMASTER ):			nRectX = 184, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 172, SI_ELE_ELECTRICITY_LIGHTINGMASTER ):	nRectX = 184, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 178, SI_ELE_WATER_WATERMASTER ):			nRectX = 184, nRectY = 338, nJobKind = MAX_PROFESSIONAL; break;
-	// 사이키퍼
+	// Psykeeper
 			case SKILL_INDEX( 160, SI_PSY_NLG_DEMONOLGY ):				nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 162, SI_PSY_PSY_PSYCHICBOMB ):			nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 165, SI_PSY_NLG_CRUCIOSPELL ):			nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7703,7 +7703,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ):			nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 167, SI_PSY_PSY_PSYCHICSQUARE ):			nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 	////////////////////////////////////////////////////////////////////////////////////
-	// 아크로벳
+	// Acrobat
 			case SKILL_INDEX( 206, SI_ACR_YOYO_PULLING ):				nRectX =  34, nRectY =  97, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 197, SI_ACR_SUP_SLOWSTEP ):				nRectX =  34, nRectY = 123, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 194, SI_ACR_BOW_JUNKBOW ):				nRectX =  34, nRectY = 175, nJobKind = MAX_EXPERT; break;
@@ -7720,7 +7720,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ):				nRectX = 184, nRectY = 149, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 202, SI_ACR_BOW_AUTOSHOT ):				nRectX = 184, nRectY = 174, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 200, SI_ACR_BOW_ARROWRAIN ):				nRectX = 184, nRectY = 200, nJobKind = MAX_EXPERT; break;
-	//제스터
+	//Jester
 			case SKILL_INDEX( 208, SI_JST_SUP_POISON ):					nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 209, SI_JST_SUP_BLEEDING ):				nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 213, SI_JST_YOYO_ESCAPE ):				nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7729,7 +7729,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 210, SI_JST_SUP_ABSORB ):					nRectX =  84, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):				nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 212, SI_JST_YOYO_HITOFPENYA ):			nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
-	//레인저
+	//Ranger
 			case SKILL_INDEX( 216, SI_RAG_BOW_ICEARROW ):				nRectX =  34, nRectY = 260, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 217, SI_RAG_BOW_FLAMEARROW ):				nRectX =  34, nRectY = 286, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 219, SI_RAG_BOW_POISONARROW ):			nRectX =  34, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
@@ -7739,8 +7739,8 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 222, SI_RAG_BOW_TRIPLESHOT ):				nRectX = 134, nRectY = 272, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 220, SI_RAG_BOW_SILENTARROW ):			nRectX = 134, nRectY = 312, nJobKind = MAX_PROFESSIONAL; break;
 
-			//sun: 9차 전승관련 Clienet				
-			//마스터 스킬
+			//sun: 9th Succession related Clienet				
+			//Master skill
 			case SKILL_INDEX( 309, SI_BLD_MASTER_ONEHANDMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 310, SI_KNT_MASTER_TWOHANDMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 311, SI_JST_MASTER_YOYOMASTER ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
@@ -7749,7 +7749,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 314, SI_PSY_MASTER_INTMASTER ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 315, SI_BIL_MASTER_KNUCKLEMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 316, SI_RIG_MASTER_BLESSING ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
-			//영웅 스킬			
+			//Hero skill			
 			case SKILL_INDEX( 237, SI_BLD_HERO_DEFFENCE ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
 			case SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
 			case SKILL_INDEX( 239, SI_JST_HERO_SILENCE ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
@@ -7766,7 +7766,7 @@ BOOL CWndSkillTreeEx::GetSkillPoint(DWORD dwSkillID, CRect& rect )
 			rect = CRect(  nRectX-nExpertGapX ,  nRectY-nExpertGapY, nRectX+24-nExpertGapX, nRectY+24-nExpertGapY );
 		else if( nJobKind == MAX_PROFESSIONAL )
 			rect = CRect(  nRectX-nProGapX,  nRectY-nProGapY, nRectX+24-nProGapX, nRectY+24-nProGapY );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		else if( nJobKind == MAX_MASTER || nJobKind == MAX_HERO )
 		{
 			LPWNDCTRL lpWndCtrl;
@@ -7845,7 +7845,7 @@ void CWndSkillTreeEx::OnMouseMove(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_dwType  = 0;
 		m_GlobalShortcut.m_dwIndex = dwSkill;
 		m_GlobalShortcut.m_dwData = 0;
-		m_GlobalShortcut.m_dwId       = g_nSkillCurSelect; // 컬런트 셀렉트가 곧 ID나 마찬가지임.
+		m_GlobalShortcut.m_dwId       = g_nSkillCurSelect; // The current select is effectively the ID.
 		m_GlobalShortcut.m_pTexture = m_atexSkill[ g_nSkillCurSelect ];//L;//pItemElem->m_pTexture;
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pSkillProp->szName);
 	}
@@ -7856,7 +7856,7 @@ BOOL CWndSkillTreeEx::Process()
 	if( m_apSkill == NULL || g_pPlayer == NULL)
 		return FALSE;
 	
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	if(!m_bLegend)
 	{
 		if(g_pPlayer->GetLegendChar() >= LEGEND_CLASS_MASTER)
@@ -7941,7 +7941,7 @@ BOOL CWndSkillTreeEx::Process()
 			m_pWndButton[3]->EnableWindow( TRUE );
 		}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 		pSkillProp = prj.GetSkillProp( m_pFocusItem->dwSkill );
 		if(pSkillProp->dwSkillKind1 == JTYPE_MASTER || pSkillProp->dwSkillKind1 == JTYPE_HERO )
 		{
@@ -7985,7 +7985,7 @@ void CWndSkillTreeEx::OnMouseWndSurface( CPoint point )
 				if( pSkillProp->dwSkillKind1 == JTYPE_PRO )
 					continue;
 			}
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if( !m_bSlot[3] )
 			{
 				if( pSkillProp->dwSkillKind1 == JTYPE_HERO )
@@ -8060,7 +8060,7 @@ int CWndSkillTreeEx::GetCalcImagePos(int nIndex)
 			}
 		}
 	}
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	if( m_bSlot[3] )
 	{
 		if( nIndex == JTYPE_MASTER || nIndex == JTYPE_HERO )
@@ -8114,10 +8114,10 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 	CPoint pt;
 	LPWNDCTRL lpWndCtrl;
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	if(m_bLegend && m_bSlot[3])
 	{
-		//Master Skill은 시작부터 1Lv이므로 배경 이미지 제외.
+		//Master Skill is Lv1 from the start, so exclude the background image.
 /*		if( !m_strHeroSkilBg[0].IsEmpty() )
 		{
 			CTexture* pTexture;
@@ -8184,7 +8184,7 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 				if( pSkillProp->dwSkillKind1 == JTYPE_PRO )
 					continue;
 			}		
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if( !m_bSlot[3] )
 			{
 				if( pSkillProp->dwSkillKind1 == JTYPE_MASTER || pSkillProp->dwSkillKind1 == JTYPE_HERO )
@@ -8195,7 +8195,7 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 		
 		if( pSkillProp && dwSkill != NULL_ID )
 		{
-			// 스킬 아이콘 출력 
+			// Output skill icon
 			if( m_atexSkill[ i ] && CheckSkill( i ) && 0 < pSkill->dwLevel )
 			{
 				CRect rect;
@@ -8232,7 +8232,7 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 	strSP.Format( "%d", m_nCurrSkillPoint );
 	lpWndStatic9->SetTitle( strSP );
 
-	// 선택된 스킬이 있을시 위 창에 출력
+	// If there is a selected skill, output it in the upper window
 	if( m_pFocusItem && g_nSkillCurSelect > -1 )
 	{
 		if( m_pFocusItem->dwSkill == -1 )
@@ -8292,7 +8292,7 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 		m_atexTopDown[ 1 ]->Render( p2DRender, rect.TopLeft(), CPoint( 20, 20 ) );
 	
 	///////////////////////////////////////////////////////////////////////////////////////
-//sun: 9차 전승관련 Clienet	
+//sun: 9th Succession related Clienet	
 	if(m_bLegend)
 	{
 		pStatic = (CWndStatic *)GetDlgItem( WIDC_STATIC1 );
@@ -8350,17 +8350,17 @@ void CWndSkillTreeEx::OnInitialUpdate()
 	m_bSlot[0] = TRUE;
 	m_bSlot[1] = TRUE;
 	m_bSlot[2] = TRUE;
-	m_bSlot[3] = TRUE;		//sun: 9차 전승관련 Clienet
+	m_bSlot[3] = TRUE;		//sun: 9th Succession related Clienet
 	
 	if( g_nSkillCurSelect >= 0 )
 		m_pFocusItem = &m_apSkill[ g_nSkillCurSelect ];
 
-	m_pWndButton[0] = (CWndButton*) GetDlgItem( WIDC_BUTTON1 );	// + 버튼
-	m_pWndButton[1] = (CWndButton*) GetDlgItem( WIDC_BUTTON2 );	// - 버튼
-	m_pWndButton[2] = (CWndButton*) GetDlgItem( WIDC_BUTTON3 );	// Reset 버튼
-	m_pWndButton[3] = (CWndButton*) GetDlgItem( WIDC_BUTTON4 );	// Finish 버튼
+	m_pWndButton[0] = (CWndButton*) GetDlgItem( WIDC_BUTTON1 );	// + button
+	m_pWndButton[1] = (CWndButton*) GetDlgItem( WIDC_BUTTON2 );	// - button
+	m_pWndButton[2] = (CWndButton*) GetDlgItem( WIDC_BUTTON3 );	// Reset button
+	m_pWndButton[3] = (CWndButton*) GetDlgItem( WIDC_BUTTON4 );	// Finish button
 	
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	if(g_pPlayer->GetLegendChar() >= LEGEND_CLASS_MASTER)
 		m_bLegend = TRUE;
 	else
@@ -8416,7 +8416,7 @@ BOOL CWndSkillTreeEx::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			int nPoint = prj.GetSkillPoint( pSkillProp );
 			switch( nID )
 			{
-			case WIDC_BUTTON1:	// + 버튼
+			case WIDC_BUTTON1:	// + button
 				{
 					if( nPoint <= m_nCurrSkillPoint )
 					{
@@ -8432,7 +8432,7 @@ BOOL CWndSkillTreeEx::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					}					
 				}
 				break;
-			case WIDC_BUTTON2:	// - 버튼
+			case WIDC_BUTTON2:	// - button
 				{
 					if( IsDownPoint(m_pFocusItem->dwSkill) )
 					{
@@ -8442,14 +8442,14 @@ BOOL CWndSkillTreeEx::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					}
 				}
 				break;
-			case WIDC_BUTTON3:	// Reset 버튼
+			case WIDC_BUTTON3:	// Reset button
 				{
 					if( m_nCurrSkillPoint != g_pPlayer->m_nSkillPoint )
 						InitItem(g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill, TRUE );
 					m_pFocusItem = NULL;
 				}
 				break;
-			case WIDC_BUTTON4:	// Finish 버튼
+			case WIDC_BUTTON4:	// Finish button
 				{
 					if( m_nCurrSkillPoint != g_pPlayer->m_nSkillPoint )
 					{
@@ -8521,7 +8521,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 		if( m_bSlot[1] )
 		{
 			SetActiveSlot(1, FALSE );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(FULLSCREEN_HEIGHT == 600 && m_bLegend)
 			{
 				SetActiveSlot(2, TRUE );
@@ -8537,7 +8537,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 		else
 		{
 			SetActiveSlot(1, TRUE );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(FULLSCREEN_HEIGHT == 600 && m_bLegend)
 			{
 				SetActiveSlot(2, FALSE );
@@ -8559,7 +8559,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 		if( m_bSlot[2] )
 		{
 			SetActiveSlot(2, FALSE );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(FULLSCREEN_HEIGHT == 600 && m_bLegend)
 			{
 				SetActiveSlot(1, TRUE );
@@ -8575,7 +8575,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 		else
 		{
 			SetActiveSlot(2, TRUE );
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if(FULLSCREEN_HEIGHT == 600 && m_bLegend)
 			{
 				SetActiveSlot(1, FALSE );
@@ -8590,7 +8590,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 		}
 	}
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 	if(m_bLegend)
 	{
 		pStatic	= (CWndStatic *)GetDlgItem( WIDC_STATIC1 );
@@ -8633,7 +8633,7 @@ void CWndSkillTreeEx::OnLButtonDown(UINT nFlags, CPoint point)
 					continue;
 			}		
 			
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if( !m_bSlot[3] )
 			{
 				if( pSkillProp->dwSkillKind1 == JTYPE_MASTER || pSkillProp->dwSkillKind1 == JTYPE_HERO )
@@ -8672,11 +8672,11 @@ void CWndSkillTreeEx::OnRButtonDblClk( UINT nFlags, CPoint point)
 
 void CWndSkillTreeEx::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	// 스킬바 등록 및 스킬레벨 업
+	// Register on the skill bar and skill level up
 	if( m_apSkill == NULL )
 		return;
 
-	// 스킬창에서 더블클릭하면 자동으로 스킬바에 등록된다.
+	// Double-clicking in the skill window automatically registers it on the skill bar.
 	for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
 	{
 		LPSKILL pSkill = GetSkill( i );
@@ -8705,7 +8705,7 @@ void CWndSkillTreeEx::OnLButtonDblClk( UINT nFlags, CPoint point)
 				if( pSkillProp->dwSkillKind1 == JTYPE_PRO )
 					continue;
 			}		
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			if( !m_bSlot[3] )
 			{
 				if( pSkillProp->dwSkillKind1 == JTYPE_MASTER || pSkillProp->dwSkillKind1 == JTYPE_HERO )
@@ -8737,7 +8737,7 @@ void CWndSkillTreeEx::OnLButtonDblClk( UINT nFlags, CPoint point)
 					if( g_pPlayer->CheckSkill( m_pFocusItem->dwSkill ) == FALSE )
 						return;
 					CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
-					if( pTaskBar->m_nExecute == 0 )		// 스킬큐가 사용되지 않을때만 등록됨.
+					if( pTaskBar->m_nExecute == 0 )		// Registered only when the skill queue is not in use.
 						pTaskBar->SetSkillQueue( pTaskBar->m_nCurQueueNum, 0, i, m_atexSkill[i] );
 					break;
 				}			
@@ -8778,7 +8778,7 @@ void CWndSkillTreeEx::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dF
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 돈 거래 
+// Money trade
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -8865,7 +8865,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		else
 		if( m_nIdWndTo == APP_TRADE )
 		{
-			if( m_Shortcut.m_dwData == 0 ) // 돈
+			if( m_Shortcut.m_dwData == 0 ) // Money
 			{
 				if( nCost > g_pPlayer->GetGold() )
 					nCost = g_pPlayer->GetGold();
@@ -8879,7 +8879,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					// error message
 				}
 			}
-			else // 아이템
+			else // Item
 			{
 				FLItemBase* pItemBase = g_pPlayer->GetItemId( m_Shortcut.m_dwId );
 				if( pItemBase )
@@ -8897,14 +8897,14 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		else
 		if( m_nIdWndTo == APP_BANK )
 		{
-			if( m_Shortcut.m_dwData == 0 ) // 돈
+			if( m_Shortcut.m_dwData == 0 ) // Money
 			{
 				if( nCost > g_pPlayer->GetGold() )
 					nCost = g_pPlayer->GetGold();
 
 				g_DPlay.SendPutGoldBank( m_nSlot, nCost );
 			}
-			else // 아이템
+			else // Item
 			{
 				FLItemBase* pItemBase = g_pPlayer->GetItemId( m_Shortcut.m_dwId );
 				if( pItemBase )
@@ -8918,7 +8918,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 		}
-//sun: 11, 주머니
+//sun: 11, pouch
 		else
 		if( m_nIdWndTo == APP_BAG_EX )
 		{
@@ -8935,11 +8935,11 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				
 			}
 		}
-		// 자신의 인벤토리에서 길드창고로 아이템을 이동
+		// Move an item from your own inventory to the guild bank
 		else
 		if (m_nIdWndTo == APP_GUILD_BANK)
 		{
-			if( m_Shortcut.m_dwData != 0 ) // 아이템
+			if( m_Shortcut.m_dwData != 0 ) // Item
 			{
 				FLItemBase* pItemBase = g_pPlayer->GetItemId( m_Shortcut.m_dwId );
 				if( pItemBase )
@@ -8956,24 +8956,24 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 		}
-		//	길드창고에서 자신의 인벤으로 가져올때
-		//	APP_MESSENGER로 그냥 설정
+		//	When bringing from the guild bank to your own inventory
+		//	Just set it to APP_MESSENGER
 		else
 		if (m_nIdWndTo == APP_MESSENGER)
 		{
 			if (g_pPlayer->GetGuild())
 			{
-				if( m_Shortcut.m_dwData == 0 ) // 돈
+				if( m_Shortcut.m_dwData == 0 ) // Money
 				{
 					if( (DWORD)nCost > ( g_pPlayer->GetGuild()->m_nGoldGuild ) )
 						nCost = g_pPlayer->GetGuild()->m_nGoldGuild;
 					
 					if( nCost > 0 )
 					{
-						g_DPlay.SendGetItemGuildBank( (BYTE)( m_Shortcut.m_dwId ), nCost, 0); // 0은 페냐가 변경됐다는 것을 의미한다.
+						g_DPlay.SendGetItemGuildBank( (BYTE)( m_Shortcut.m_dwId ), nCost, 0); // 0 means that Penya was changed.
 					}
 				}
-				else // 아이템
+				else // Item
 				{
 					FLItemBase* pItemBase = NULL;
 					if( m_Shortcut.m_dwType == ITYPE_ITEM )
@@ -8993,17 +8993,17 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 						
 						m_Shortcut.m_dwData -= 100;
-						g_DPlay.SendGetItemGuildBank( (BYTE)( m_Shortcut.m_dwId ), nCost, 1 ); // 1은 아이템이 변경됐다는 것을 의미한다.
+						g_DPlay.SendGetItemGuildBank( (BYTE)( m_Shortcut.m_dwId ), nCost, 1 ); // 1 means that an item was changed.
 					}
 				}
 			}
 		}
 
 		else
-		// 인벤토리 인데 쓰고 있어서 Gold로 씀.
-		if( m_nIdWndTo == APP_GOLD ) // 뱅크에서 인벤토리로 빼옴
+		// This is the inventory but the name is already in use, so Gold is used.
+		if( m_nIdWndTo == APP_GOLD ) // Withdraw from the bank to the inventory
 		{
-			if( m_Shortcut.m_dwData == 0 ) // 돈
+			if( m_Shortcut.m_dwData == 0 ) // Money
 			{
 				if( nCost > (int)( g_pPlayer->m_dwGoldBank[m_nSlot] ) )
 					nCost = g_pPlayer->m_dwGoldBank[m_nSlot];
@@ -9017,7 +9017,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					// error message
 				}
 			}
-			else // 아이템
+			else // Item
 			{
 				FLItemBase* pItemBase = NULL;
 				if( m_Shortcut.m_dwType == ITYPE_ITEM )
@@ -9044,7 +9044,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		else
 		if( m_nIdWndTo == APP_COMMON_BANK )
 		{
-			if( m_Shortcut.m_dwData == 0 ) // 돈
+			if( m_Shortcut.m_dwData == 0 ) // Money
 			{
 				if( nCost > (int)( g_pPlayer->m_dwGoldBank[m_nPutSlot] ) )
 					nCost = g_pPlayer->m_dwGoldBank[m_nPutSlot];
@@ -9058,7 +9058,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					// error message
 				}
 			}
-			else // 아이템
+			else // Item
 			{
 				FLItemBase* pItemBase = NULL;
 				if( m_Shortcut.m_dwType == ITYPE_ITEM )
@@ -9084,14 +9084,14 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		else
 		if( m_nIdWndTo == APP_POST_SEND )
 		{
-			if( m_Shortcut.m_dwData == 0 ) // 돈
+			if( m_Shortcut.m_dwData == 0 ) // Money
 			{
 				if( nCost > g_pPlayer->GetGold()  )
 					nCost = g_pPlayer->GetGold();
 				
 				if( nCost > 0 ) 
 				{
-					// 보내기 창에 넣는다.
+					// Put it into the send window.
 					if( g_WndMng.m_pWndPost )
 					{
 						g_WndMng.m_pWndPost->m_PostTabSend.SetCost(nCost);
@@ -9102,7 +9102,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					// error message
 				}
 			}
-			else // 아이템
+			else // Item
 			{
 				FLItemBase* pItemBase = NULL;
 				if( m_Shortcut.m_dwType == ITYPE_ITEM )
@@ -9149,7 +9149,7 @@ BOOL CWndTradeGold::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 거래 확인
+// Trade confirmation
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9166,7 +9166,7 @@ void CWndConfirmTrade::OnSetName( const char* szName, OBJID objid )
 	CWndStatic *m_pName   = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 	CString sName;
 	sName = szName;
-	sName.Format( prj.GetText(TID_GAME_FROM),  szName ); // " 님에게"
+	sName.Format( prj.GetText(TID_GAME_FROM),  szName ); // " to "
 	m_pName->SetTitle( sName );
 }
 void CWndConfirmTrade::OnDraw( C2DRender* p2DRender ) 
@@ -9181,11 +9181,11 @@ void CWndConfirmTrade::OnInitialUpdate()
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndConfirmTrade::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	m_objid = 0;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_TRADE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -9212,7 +9212,7 @@ BOOL CWndConfirmTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		{
 			g_DPlay.SendTrade( pTrader );
 		}
-		Destroy();		// 수동파괴로 바꿈.
+		Destroy();		// Changed to manual destruction.
 	}
 	else 
 	if( nID == WIDC_CANCEL || nID == WTBID_CLOSE )
@@ -9226,7 +9226,7 @@ BOOL CWndConfirmTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 거래 최종 확인
+// Final trade confirmation
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9242,7 +9242,7 @@ void CWndTradeConfirm::OnDraw( C2DRender* p2DRender )
 void CWndTradeConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndButton * pWndButtonOk = (CWndButton*)GetDlgItem( WIDC_YES );
 	pWndButtonOk->SetVisible( TRUE );
 	CWndButton * pWndButtonNO = (CWndButton*)GetDlgItem( WIDC_NO );
@@ -9253,13 +9253,13 @@ void CWndTradeConfirm::OnInitialUpdate()
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	pWndStatic->SetTitle( prj.GetText( TID_DIAG_0083 ) );
 					
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndTradeConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -9284,7 +9284,7 @@ BOOL CWndTradeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		return( TRUE );
 	}
 
-	if( nID == WIDC_NO || nID == WTBID_CLOSE ) // 취소 
+	if( nID == WIDC_NO || nID == WTBID_CLOSE ) // Cancel
 	{
 		g_DPlay.SendTradeCancel();
 	}
@@ -9298,7 +9298,7 @@ BOOL CWndTradeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 거래 
+// Trade
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9381,7 +9381,7 @@ void CWndTrade::OnInitialUpdate()
 	
 	CWndNeuz::OnInitialUpdate();
 
-//sun: 11, <레벨??> 삭제, 채팅창 수정, 페냐거래 취소버튼 삭제
+//sun: 11, Removed <Level??>, modified the chat window, removed the Penya trade cancel button
 	CWndButton* pClearButton = (CWndButton*)GetDlgItem(WIDC_CLEAR);
 	if(pClearButton)
 	{
@@ -9389,7 +9389,7 @@ void CWndTrade::OnInitialUpdate()
 		pClearButton->SetVisible(FALSE);
 	}
 
-//sun: 11, 주머니
+//sun: 11, pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -9407,12 +9407,12 @@ void CWndTrade::OnInitialUpdate()
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndTrade::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	CWorld* pWorld = g_WorldMng.Get();
 	CMover* pMover	= g_pPlayer->m_vtInfo.GetOther();
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -9429,12 +9429,12 @@ BOOL CWndTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 		g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 		memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
-		if( g_WndMng.m_pWndTradeGold->m_Shortcut.m_dwData == 0 ) // 돈
+		if( g_WndMng.m_pWndTradeGold->m_Shortcut.m_dwData == 0 ) // Money
 		{
 			TradeGold = TRUE;
  			g_WndMng.m_pWndTradeGold->m_dwGold = g_pPlayer->GetGold();
 		}
-		else // 아이템
+		else // Item
 		{
 			FLItemBase* pItemBase = g_pPlayer->GetItemId( g_WndMng.m_pWndTradeGold->m_Shortcut.m_dwId );
 			g_WndMng.m_pWndTradeGold->m_dwGold = ( (FLItemElem*)pItemBase )->m_nItemNum;
@@ -9450,9 +9450,9 @@ BOOL CWndTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				g_WndMng.m_pWndTradeGold->MoveParentCenter();
 				CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 				CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-				//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+				//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 				g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEMONEY ) );
-				CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"얼마를 이동하시겠습니까?";
+				CString strMain = prj.GetText( TID_GAME_MOVEPENYA );//"How much do you want to move?";
 				CString strCount = prj.GetText(TID_GAME_PENYACOUNT);//" SEED : ";
 				pStatic->m_strTitle = strMain;
 				pStaticCount->m_strTitle = strCount;
@@ -9468,10 +9468,10 @@ BOOL CWndTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_WndMng.m_pWndTradeGold->MoveParentCenter();
 			CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 			CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-			//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+			//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 			g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
-			CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"몇개를 이동하시겠습니까?";
-			CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" 갯수 : ";
+			CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"How many do you want to move?";
+			CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" Count : ";
 			pStatic->m_strTitle = strMain;
 			pStaticCount->m_strTitle = strCount;
 		}
@@ -9483,11 +9483,11 @@ BOOL CWndTrade::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		else
 		{
-			if( nID == WIDC_OK_I )	// 확인
+			if( nID == WIDC_OK_I )	// Confirm
 			{
 				g_DPlay.SendTradeOk();
 			}
-			else if( nID == WIDC_CANCEL || nID == WTBID_CLOSE ) // 취소 
+			else if( nID == WIDC_CANCEL || nID == WTBID_CLOSE ) // Cancel
 			{
 				g_DPlay.SendTradeCancel();
 				return( TRUE );
@@ -9542,7 +9542,7 @@ void CWndTrade::OnLButtonDown(UINT nFlags, CPoint point)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 게이지 
+// Gauge
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -9733,7 +9733,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 		else
 			m_bExpVisible = TRUE;
 
-//sun: 8, // 8차 스킬경험치다운변경
+//sun: 8, // 8th skill exp down change
 		if( m_bVBEXPGauge )
 		{
 			m_pTheme->RenderGauge( p2DRender->m_pd3dDevice, m_pVBEXPGauge, &m_texGauFillNormal );
@@ -9875,7 +9875,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 		EXPINTEGER	nExpResult = pMover->GetExp1() * (EXPINTEGER)10000 / pMover->GetMaxExp1();
 		float fExp = (float)nExpResult / 100.0f;
 		if( fExp >= 99.99f )
-			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "99.99%%" );		// sprintf함수 내부에서 반올림되어 100.00으로 표시되는 것을 막기 위해서 
+			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "99.99%%" );		// To prevent sprintf from rounding internally and displaying 100.00
 		else
 			nCharEXP = FLSPrintf( cbufExp, _countof( cbufExp ), "%.2f%%", fExp );
 
@@ -9909,7 +9909,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 //	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255,255,255,255) );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;//2;
@@ -9921,7 +9921,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 
 	pd3dDevice->SetViewport(&viewport);
 
-	// 프로젝션 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -9937,13 +9937,13 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 
 	D3DXMATRIX  matView;
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot1, matRot2;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialize
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot1);
 	D3DXMatrixIdentity(&matRot2);
@@ -9968,23 +9968,23 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
 	/*
-	// 프로젝션 
+	// Projection 
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 
-	// 카메라 
+	// Camera 
 	D3DXMATRIX  matView;
 	D3DXMatrixIdentity( &matView );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
-	// 월드 
+	// World 
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// 초기화 
+	// Initialize 
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot);
 	D3DXMatrixIdentity(&matTrans);
@@ -9998,7 +9998,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 */
-	// 랜더링 
+	// Rendering
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
@@ -10070,7 +10070,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 		nVisibleParts = PARTS_CAP;
 		nInVisibleParts = 0;
 	}		
-		// 헬멧이 머리카락 날려야하는것이냐?  // 인벤이 있는 경우 
+		// Should the helmet hide the hair?  // When there is an inventory
 		O3D_ELEMENT* pElement   = NULL;
 		FLItemElem* pItemElem	= g_pPlayer->GetEquipItem( nInVisibleParts );
 		pElement = g_pBipedMesh->GetParts(PARTS_HAIR);
@@ -10080,13 +10080,13 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 		{
 			PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 
 			if( pItemProp && pItemProp->dwBasePartsIgnore != -1 )
 			{
-				//외형변경이 아닌경우만 적용시켜야함.
-				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )	//gmpbigsun( 20120604 ), #24885 : 얼굴사라짐 버그수정
+				//It must be applied only when it is not an appearance change.
+				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )	//gmpbigsun( 20120604 ), #24885 : Fixed the face disappearing bug
 					pElement = g_pBipedMesh->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
 			/*else
@@ -10097,7 +10097,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 			}*/
 
 			
-			//gmpbigsun( 20111212 ) : 기획요청 CAP룰
+			//gmpbigsun( 20111212 ) : Design request CAP rule
 			if( NULL == pItemElemOvercoat )
 			{
 				pItemElemOvercoat = pItemElem;	
@@ -10108,7 +10108,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
 					
-					//외형변경인 경우 해당아이템으로!
+					//For an appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
 					else 
@@ -10143,7 +10143,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 		}
 		else
 		{
-			// 외투의상을 입었을경우 머리날릴것인가의 기준을 외투 모자를 기준으로 바꾼다
+			// When an overcoat costume is worn, change the criterion for hiding the hair to be based on the overcoat hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
 			
 			if( pItemElemOvercoat )
@@ -10163,7 +10163,7 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 							
 		}
 
-//gmpbigsun : 윈도 페이스 고정라이트
+//gmpbigsun : window face fixed light
 	::SetLight( FALSE );
  	::SetFog( FALSE );
  	SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -10239,7 +10239,7 @@ void CWndStatus::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor,
 
 	int nWidth = ( pRect->Width() / nTexWidth );// - 2;
 
-	// 기본 패턴으로 완성될 수 있는건 2이다. 2보다 작으면 이미지가 깨질 수 있으니 리턴.
+	// The basic pattern can only be completed with 2. If it is less than 2 the image may break, so return.
 	if( nWidth < 2 )
 		return;
 	
@@ -10457,7 +10457,7 @@ void CWndStatus::OnInitialUpdate()
 	//m_texGauFillNormal  
 	//m_texGauFillSmall   
 		
-	// 장착, 게이지에 나올 캐릭터 오브젝트 설정 
+	// Set the character object to appear in the equipment and gauge
 	if( g_pBipedMesh == NULL )
 	{
 		int nMover = (g_pPlayer->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
@@ -10480,7 +10480,7 @@ void CWndStatus::OnInitialUpdate()
 
 	m_bLocalizeNoTileIMG = TRUE;	//_SUN_LOCALIZE_WNDSTATUS
 
-	// 19차를 위해서 임시로 그리지 않는다.
+	// Temporarily not drawn for the 19th.
 //	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 //		SetVisible(FALSE);//05
 }
@@ -10566,7 +10566,7 @@ void CWndStatus::OnMouseWndSurface( CPoint point )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 퀘스트 아이템 정보
+// Quest item info
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10612,7 +10612,7 @@ void CWndQuestItemInfo::OnDraw(C2DRender* p2DRender)
 	CEditString	string = "";
 	string.Init( m_pFont, &rectCtrl );
 	string = m_pItemBase->GetProp()->szCommand;
-	p2DRender->TextOut_EditString( rectCtrl.left , rectCtrl.top + 40/* '+40'의 의미는 아이콘있는 곳에서 한줄 아래에 찍겠다는 의미 */, string);
+	p2DRender->TextOut_EditString( rectCtrl.left , rectCtrl.top + 40/* '+40' means to draw one line below where the icon is */, string);
 }
 
 void CWndQuestItemInfo::OnInitialUpdate()
@@ -10647,7 +10647,7 @@ void CWndQuestItemInfo::OnLButtonDown( UINT nFlags, CPoint point )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 매크로
+// Macro
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10695,7 +10695,7 @@ BOOL CWndMacro::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 스타일
+// Style
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10743,7 +10743,7 @@ BOOL CWndStyle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 내정보
+// My info
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10791,7 +10791,7 @@ BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 단축키
+// Shortcut keys
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10799,7 +10799,7 @@ BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10817,12 +10817,12 @@ void CWndEmotion::OnDraw( C2DRender* p2DRender )
 /*
 	CD3DFont* pFont = p2DRender->m_pFont;//GetFont();
 	p2DRender->m_pFont = m_pTheme->m_pFontGameTitle;
-	p2DRender->TextOut( 5, 10, _T( "Lv.0 기본 제스춰" ) );
-	p2DRender->TextOut( 5, 40, _T( "Lv.1 생활 표현" ) );
-	p2DRender->TextOut( 5, 70, _T( "Lv.2 도발" ) );
-	p2DRender->TextOut( 5,100, _T( "Lv.3 춤" ) );
-	p2DRender->TextOut( 5,130, _T( "Lv.4 곡예" ) );
-	p2DRender->TextOut( 5,160, _T( "Lv.5 무술" ) );
+	p2DRender->TextOut( 5, 10, _T( "Lv.0 Basic gestures" ) );
+	p2DRender->TextOut( 5, 40, _T( "Lv.1 Daily life expressions" ) );
+	p2DRender->TextOut( 5, 70, _T( "Lv.2 Taunt" ) );
+	p2DRender->TextOut( 5,100, _T( "Lv.3 Dance" ) );
+	p2DRender->TextOut( 5,130, _T( "Lv.4 Acrobatics" ) );
+	p2DRender->TextOut( 5,160, _T( "Lv.5 Martial arts" ) );
 
 	p2DRender->m_pFont = pFont;
 	*/
@@ -10869,7 +10869,7 @@ BOOL CWndEmotion::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
 	CRect rect( 50 ,50, 300, 300 ); 
-	//SetTitle( _T( "감정표현" ) ); 
+	//SetTitle( _T( "Emotions" ) );
 	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
 } 
 BOOL CWndEmotion::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -10937,7 +10937,7 @@ BOOL CWndEmotion::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -10945,178 +10945,138 @@ BOOL CWndEmotion::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndFriend, _T( "친구" ) )
+//EMPTY_WNDCLASSMEMBER( CWndFriend, _T( "Friend" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndGuild, _T( "길드" ) )
+//EMPTY_WNDCLASSMEMBER( CWndGuild, _T( "Guild" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndClub, _T( "클럽" ) )
+//EMPTY_WNDCLASSMEMBER( CWndClub, _T( "Club" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndMessage, _T( "매신저" ) )
+//EMPTY_WNDCLASSMEMBER( CWndMessage, _T( "Messenger" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndEMail, _T( "이메일" ) )
+//EMPTY_WNDCLASSMEMBER( CWndEMail, _T( "E-mail" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndBBS, _T( "게시판" ) )
+//EMPTY_WNDCLASSMEMBER( CWndBBS, _T( "Bulletin board" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndSearchPeople, _T( "사람찾기" ) )
+//EMPTY_WNDCLASSMEMBER( CWndSearchPeople, _T( "Find people" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndSearchGuild, _T( "길드찾기" ) )
+//EMPTY_WNDCLASSMEMBER( CWndSearchGuild, _T( "Find guild" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndSearchClub, _T( "클럽찾기" ) )
+//EMPTY_WNDCLASSMEMBER( CWndSearchClub, _T( "Find club" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndSearchShop, _T( "상점찾기" ) )
+//EMPTY_WNDCLASSMEMBER( CWndSearchShop, _T( "Find shop" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
-//
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-//EMPTY_WNDCLASSMEMBER( CWndInfoEvent, _T( "이벤트" ) )
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-//
-// 테마
-//
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-//EMPTY_WNDCLASSMEMBER( CWndInfoVersion, _T( "버전" ) )
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-//
-// 테마
-//
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-//EMPTY_WNDCLASSMEMBER( CWndInfoSchedule, _T( "개발 스케쥴" ) )
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-//
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-//
-// 테마
-//
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-/////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-//EMPTY_WNDCLASSMEMBER( CWndJoinVote, _T( "전자투표" ) )
+//EMPTY_WNDCLASSMEMBER( CWndInfoEvent, _T( "Event" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndJoinEvent, _T( "이벤트 참여 신청" ) )
+//EMPTY_WNDCLASSMEMBER( CWndInfoVersion, _T( "Version" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 테마
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-//EMPTY_WNDCLASSMEMBER( CWndSequence, _T( "시퀀스" ) )
-
+//EMPTY_WNDCLASSMEMBER( CWndInfoSchedule, _T( "Development schedule" ) )
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 카드 
+// Theme
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -11125,7 +11085,47 @@ BOOL CWndEmotion::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// CWndLogOut : 계정 화면으로, 캐릭터 선택 화면으로 
+// Theme
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//EMPTY_WNDCLASSMEMBER( CWndJoinVote, _T( "E-voting" ) )
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// Theme
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//EMPTY_WNDCLASSMEMBER( CWndJoinEvent, _T( "Event participation application" ) )
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// Theme
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//EMPTY_WNDCLASSMEMBER( CWndSequence, _T( "Sequence" ) )
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// Card
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+// CWndLogOut : to the account screen, to the character select screen
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -11144,8 +11144,8 @@ BOOL CWndLogOut::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
-	Create( _T( "매시지 박스" ), MB_OKCANCEL, rect, APP_MESSAGEBOX );//dwWndId );
-	m_wndText.SetString( _T( "접속을 종료하시겠습니까?" ) );
+	Create( _T( "Message box" ), MB_OKCANCEL, rect, APP_MESSAGEBOX );//dwWndId );
+	m_wndText.SetString( _T( "Do you want to disconnect?" ) );
 */
 	switch(m_nType)
 	{
@@ -11166,12 +11166,12 @@ BOOL CWndLogOut::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 	}
 	
 	
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
@@ -11295,20 +11295,20 @@ void CWndLogOutWaitting::OnInitialUpdate()
 	
 	dwTime = g_tmCurrent+SEC(TIMEWAIT_CLOSE);
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );
 
-	// 종료 패킷 서버 전송
+	// Send the quit packet to the server
 	g_DPlay.SendReqLeave();	
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// CWndQuit  : 프로그램 종료
+// CWndQuit  : Quit the program
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -11317,18 +11317,18 @@ BOOL CWndQuit::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 	/*
-	Create( _T( "매시지 박스" ), MB_OKCANCEL, rect, APP_MESSAGEBOX );//dwWndId );
-	m_wndText.SetString( _T( "프로그램을 종료하시겠습니까?" ) );
+	Create( _T( "Message box" ), MB_OKCANCEL, rect, APP_MESSAGEBOX );//dwWndId );
+	m_wndText.SetString( _T( "Do you want to quit the program?" ) );
 	*/
 	Create( _T( prj.GetText(TID_DIAG_0068) ), MB_OKCANCEL, rect, APP_MESSAGEBOX );//dwWndId );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0070) ) );
 	m_wndText.ResetString();
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
@@ -11396,7 +11396,7 @@ BOOL CWndQuit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// CWndRevival : 부활 
+// CWndRevival : Revival
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -11406,7 +11406,7 @@ CWndRevival::CWndRevival()
 	m_pLodeLight = NULL;
 	m_pLodeStar = NULL;
 	m_pRevival = NULL;
-	m_pShop = NULL;		//sun: 9차 추가분
+	m_pShop = NULL;		//sun: 9th additions
 	m_pReChallenge = NULL;
 
 	m_bColosseumAllDie = FALSE;
@@ -11425,17 +11425,17 @@ void CWndRevival::OnInitialUpdate()
 	m_pLodeLight = (CWndButton*)GetDlgItem( WIDC_REVIVAL_TO_LODELIGHT );
 	m_pLodeStar = (CWndButton*)GetDlgItem( WIDC_REVIVAL_TO_LODESTAR );
 	m_pRevival = (CWndButton*)GetDlgItem( WIDC_REVIVAL_STAND );
-	m_pShop = (CWndButton*)GetDlgItem( WIDC_REVIVAL_SHOP );		//sun: 9차 추가분
+	m_pShop = (CWndButton*)GetDlgItem( WIDC_REVIVAL_SHOP );		//sun: 9th additions
 	m_pReChallenge = (CWndButton*)GetDlgItem( WIDC_REVIVAL_RECHALLENGE );	
 
-	m_pLodeLight->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_LODELIGHT) );//"로드라이트는 여행자가 직접 지정한 부활 위치입니다." );
-	m_pLodeStar->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_LODESTAR) );//"로드스타는 인근 마을의 부활 위치입니다." );
+	m_pLodeLight->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_LODELIGHT) );//"Lodelight is a revival location designated directly by the traveler." );
+	m_pLodeStar->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_LODESTAR) );//"Lodestar is the revival location of a nearby town." );
 	m_pRevival->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_OGNPOINT) );
-	m_pShop->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_SHOP) );		//sun: 9차 추가분
+	m_pShop->m_strToolTip = _T( prj.GetText(TID_GAME_TOOLTIP_SHOP) );		//sun: 9th additions
 
 	BOOL	bArena	= g_pPlayer->GetWorld() && g_pPlayer->GetWorld()->IsArena(); 
 	BOOL	bRevivalItem = g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 10431, II_SYS_SYS_SCR_RESURRECTION ) ) || g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 25196, II_SYS_SYS_SCR_RESURRECTION_02 ) );
-	if ( !bRevivalItem || bArena )		// 부활 두루마리 아이템이 없거나 아레나일때 제자리 부활 버튼을 disable시킵니다.
+	if ( !bRevivalItem || bArena )		// Disable the revive-in-place button if there is no revival scroll item or if in the Arena.
 		m_pRevival->EnableWindow( FALSE );
 	else
 		m_pRevival->EnableWindow( TRUE );
@@ -11452,7 +11452,7 @@ void CWndRevival::OnInitialUpdate()
 
 	m_wndTitleBar.SetVisible( FALSE );
 
-//sun: 9차 추가분
+//sun: 9th additions
 	if( m_pLodeLight )
 	{
 		CRect RevivalRect = m_pRevival->GetWindowRect(TRUE);
@@ -11464,7 +11464,7 @@ void CWndRevival::OnInitialUpdate()
 		m_pLodeLight->SetVisible( FALSE );		
 	}
 	
-	//콜로세움, 재도전 버튼은 평상시 나오면 안되고 콜로세움 월드에서만 보여야 한다.
+	//The Colosseum and retry buttons must not normally appear and should be shown only in the Colosseum world.
 	if( g_pPlayer )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld( );
@@ -11487,7 +11487,7 @@ void CWndRevival::OnInitialUpdate()
 		}
 	}
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
@@ -11497,7 +11497,7 @@ BOOL CWndRevival::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_REVIVAL, WBS_MODAL );
 
-	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// FPS모드일때
+	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );
 	}
@@ -11559,7 +11559,7 @@ void CWndRevival::SetRemainTime( float fTime )
 
 BOOL CWndRevival::Process()
 {
-	// 음 기존코드, 부활유료아이템이 있을경우만 활성화
+	// Hmm, existing code, enabled only when there is a paid revival item
 	BOOL	bArena	= g_pPlayer->GetWorld() && g_pPlayer->GetWorld()->IsArena(); 
 	BOOL	bRevivalItem = g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 10431, II_SYS_SYS_SCR_RESURRECTION ) ) || g_pPlayer->m_Inventory.GetAtByItemId( ITEM_INDEX( 25196, II_SYS_SYS_SCR_RESURRECTION_02 ) );
 
@@ -11568,13 +11568,13 @@ BOOL CWndRevival::Process()
 	else
 		m_pRevival->EnableWindow( TRUE );
 
-	//콜로세움으로 인한 추가코드
+	//Additional code due to the Colosseum
 	if( m_fTime > 0.0f )
 	{
 		m_fTime -= _GetDeltaTimeSec( );
 
 		int nTotalSec = (int)m_fTime;
-		FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//하루를 넘길수없다고 가정함.
+		FLASSERT( nTotalSec < ( 24 * 60 * 60 ) );		//Assume that it cannot exceed a day.
 
 		DWORD dwColor = m_dwColor;
 		if( nTotalSec < 11 )
@@ -11584,7 +11584,7 @@ BOOL CWndRevival::Process()
 		_GetHMS_bySec( nTotalSec, nHour, nMin, nSec );
 
 		CString str;
-		str.Format( "%s %02d:%02d", prj.GetText( TID_COLOSSEUM_OUTTIMEMASSAGE ), nMin, nSec );	//남은시간
+		str.Format( "%s %02d:%02d", prj.GetText( TID_COLOSSEUM_OUTTIMEMASSAGE ), nMin, nSec );	//Remaining time
 
 		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 		if( pWndStatic )
@@ -11594,13 +11594,13 @@ BOOL CWndRevival::Process()
 		}
 	}
 
-	//콜로세움 : 파티장이고, 메르데르의 가보 아이템이 있다면 재도전 버튼 활성화
+	//Colosseum : If you are the party leader and have the Merder's Heirloom item, enable the retry button
 	CWorld* pWorld = g_pPlayer->GetWorld();
 	if( pWorld )
 	{
 		if( pWorld->GetID() == WI_WORLD_COLOSSEUM && m_bColosseumAllDie )
 		{
-			//콜로세움 전원사망일경우 부활아이템 사용금지
+			//Colosseum: if all members are dead, prohibit the use of revival items
 			if( m_pRevival )
 				m_pRevival->EnableWindow( FALSE );
 
@@ -11609,7 +11609,7 @@ BOOL CWndRevival::Process()
 				FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtByItemKind3( IK3_COLOSSEUM_RETRY );
 				if( pItem )
 				{
-					//메르데르의 가보가 있다면 재도전 활성
+					//If there is a Merder's Heirloom, enable retry
 					m_pReChallenge->EnableWindow( TRUE );
 				}
 				else
@@ -11618,7 +11618,7 @@ BOOL CWndRevival::Process()
 			}
 			else
 			{
-				//파티원들은 재도전 버튼 비활성
+				//Party members have the retry button disabled
 				if( m_pReChallenge )
 					m_pReChallenge->EnableWindow( FALSE );
 			}
@@ -11670,7 +11670,7 @@ BOOL CWndRevival::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				break;
 			}
-//sun: 9차 추가분
+//sun: 9th additions
 		case WIDC_REVIVAL_SHOP:
 			{
 				bClose = FALSE;
@@ -11678,11 +11678,11 @@ BOOL CWndRevival::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				break;
 			}
 
-		//콜로세움
+		//Colosseum
 		case WIDC_REVIVAL_RECHALLENGE:
 			{
 				bClose = TRUE;
-				//버튼 비활성화 및 Sendpacket, 응답패킷 받아서 성공일때 Destroy!
+				//Disable the button and Sendpacket, receive the response packet and Destroy on success!
 				
 				//IK3_COLOSSEUM_RETRY
 
@@ -11767,7 +11767,7 @@ void CWndReWanted::OnInitialUpdate()
 
 	GetDlgItem( WIDC_STATIC_TARGETNAME )->SetTitle( m_strWanted );
 
-	MoveParentCenter();	// 윈도를 중앙으로 옮기는 부분.
+	MoveParentCenter();	// Move the window to the center.
 } 
 
 BOOL CWndReWanted::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
@@ -11843,19 +11843,19 @@ BOOL CWndReWanted::CheckWantedInfo( int nGold, LPCTSTR szMsg )
 		return FALSE;
 	}
 
-	if( nGold < MIN_INPUT_REWARD || nGold > MAX_INPUT_REWARD )			// 현상금은 최소 1000패냐에서 최대 2억 패냐까지 걸 수 있다. 
+	if( nGold < MIN_INPUT_REWARD || nGold > MAX_INPUT_REWARD )			// A bounty can be placed from a minimum of 1000 Penya up to a maximum of 200 million Penya.
 	{
 		char szWarning[256];
-//		wsprintf( szWarning, "입력한 금액이 범위(%d - %d)를 벗어났습니다.", MIN_INPUT_REWARD, MAX_INPUT_REWARD );		
+//		wsprintf( szWarning, "The entered amount is out of range (%d - %d).", MIN_INPUT_REWARD, MAX_INPUT_REWARD );		
 		FLSPrintf( szWarning, _countof( szWarning ), prj.GetText(TID_PK_MONEY_RANGE), MIN_INPUT_REWARD, MAX_INPUT_REWARD );		
 		g_WndMng.OpenMessageBoxUpper( szWarning );
 		return FALSE;
 	}
 
-	int nTax = MulDiv( nGold, 10, 100 );					// 건 현상금의 10%는 수수료로 지급된다. 
+	int nTax = MulDiv( nGold, 10, 100 );					// 10% of the bounty placed is paid as a fee.
 	if( g_pPlayer->GetGold() < (nGold + nTax) ) 
 	{
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_GAME_LACKMONEY) );	// 인벤에 돈이부족
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_GAME_LACKMONEY) );	// Not enough money in the inventory
 		return FALSE;
 	}
 
@@ -11879,7 +11879,7 @@ void CWndWantedConfirm::OnDraw( C2DRender* p2DRender )
 void CWndWantedConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndWantedConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
@@ -11998,11 +11998,11 @@ void CWndWanted::OnInitialUpdate()
 
 	CString strTitle = GetTitle();
 	CTime tm( m_recvTime );
-//	strTitle += tm.Format( " - %H시 %M분 %S초의 데이타입니다." );
+//	strTitle += tm.Format( " - %Hh %Mm %Ss, this is the data." );
 	strTitle += tm.Format( prj.GetText(TID_PK_DATA_SHOWTIME) );
 	SetTitle( strTitle );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -12025,13 +12025,13 @@ void CWndWanted::OnLButtonUp( UINT nFlags, CPoint point )
 { 
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndWanted::GetSelectIndex( const CPoint& point )
 {
 	int nBase = m_wndScrollBar.GetScrollPos();
 	int nIndex = (point.y - 32) / 18;
 
-	if( 0 <= nIndex && nIndex < MAX_WANTED_PER_PAGE ) // 0 - 19사이 
+	if( 0 <= nIndex && nIndex < MAX_WANTED_PER_PAGE ) // Between 0 - 19
 	{
 		int nSelect = nBase + nIndex;
 		if( 0 <= nSelect && nSelect < m_nMax )
@@ -12052,14 +12052,14 @@ void CWndWanted::OnLButtonDown( UINT nFlags, CPoint point )
 
 void CWndWanted::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	// 현재 더블클릭된 좌표가 선택된 인덱스인가?
+	// Is the currently double-clicked coordinate the selected index?
 	if( m_nSelect >= 0 && GetSelectIndex( point ) == m_nSelect )	
 	{
 		SAFE_DELETE(m_pWantedConfirm);
 		m_pWantedConfirm = new CWndWantedConfirm;
 		m_pWantedConfirm->Initialize( this, 0 );
 
-		// 표시할 이름, 현상금정보 전달
+		// Pass the name to display and the bounty info
 		m_pWantedConfirm->SetInfo( m_aList[m_nSelect].szName, (int)( m_aList[m_nSelect].nGold ) );
 	}
 }
@@ -12180,7 +12180,7 @@ void CWndResurrectionConfirm::OnInitialUpdate()
 	
 	m_wndTitleBar.SetVisible( FALSE );
 
-	// 게이지 위쪽으로 나오게 하기
+	// Make it appear above the gauge
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
@@ -12229,7 +12229,7 @@ BOOL CWndResurrectionConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 
 
 /****************************************************
-  WndId : APP_COMMITEM_DIALOG - 아이템 사용
+  WndId : APP_COMMITEM_DIALOG - Use item
   CtrlId : WIDC_EDIT_COMMUSE - 
   CtrlId : WIDC_BUTTON_OK - Button
 ****************************************************/
@@ -12249,7 +12249,7 @@ void CWndCommItemDlg::OnDraw( C2DRender* p2DRender )
 void CWndCommItemDlg::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT_COMMUSE );
 	if( m_pWndEdit )
 		m_pWndEdit->EnableWindow( FALSE );
@@ -12257,7 +12257,7 @@ void CWndCommItemDlg::OnInitialUpdate()
 	CWndButton* pOk   = (CWndButton*)GetDlgItem( WIDC_BUTTON_OK );
 	pOk->SetDefault( TRUE );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 }
 void CWndCommItemDlg::SetItem( DWORD dwDefindText, DWORD dwObjId, DWORD dwCtrlId )
@@ -12266,10 +12266,10 @@ void CWndCommItemDlg::SetItem( DWORD dwDefindText, DWORD dwObjId, DWORD dwCtrlId
 	m_dwObjId = dwObjId;
 	m_dwCtrlId = dwCtrlId;
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndCommItemDlg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
  	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMMITEM_DIALOG, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -12330,7 +12330,7 @@ BOOL CWndCommItemDlg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.m_pWndChangeClass2->Initialize( &g_WndMng, APP_CHANGECLASS_2 );
 				}
 			}
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 			else if( m_dwCtrlId == ITEM_INDEX( 21030, II_SYS_SYS_SCR_PET_TAMER_MISTAKE ) )
 			{
 				g_DPlay.SendPetTamerMistake(m_dwObjId);
@@ -12354,13 +12354,13 @@ BOOL CWndCommItemDlg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 
 /****************************************************
-WndId : APP_CHANGECLASS_1 - 직업변경(1차)
-CtrlId : WIDC_RADIO_MER - 머서너리
-CtrlId : WIDC_RADIO_ACR - 아크로뱃
-CtrlId : WIDC_RADIO_MAG - 매지션
-CtrlId : WIDC_RADIO_ASS - 어시스트
-CtrlId : WIDC_STATIC1 - 변경을 원하는 직업을 선택하십시요
-CtrlId : WIDC_STATIC2 - 직업 목록
+WndId : APP_CHANGECLASS_1 - Class change (1st)
+CtrlId : WIDC_RADIO_MER - Mercenary
+CtrlId : WIDC_RADIO_ACR - Acrobat
+CtrlId : WIDC_RADIO_MAG - Magician
+CtrlId : WIDC_RADIO_ASS - Assist
+CtrlId : WIDC_STATIC1 - Select the class you want to change to
+CtrlId : WIDC_STATIC2 - Class list
 CtrlId : WIDC_BUTTON_OK - Button
 CtrlId : WIDC_BUTTON_CANCEL - 
 ****************************************************/
@@ -12377,7 +12377,7 @@ void CWndChangeClass1::OnDraw( C2DRender* p2DRender )
 void CWndChangeClass1::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	nJob = g_pPlayer->GetJob();
 	SetJob();
 
@@ -12394,7 +12394,7 @@ void CWndChangeClass1::OnInitialUpdate()
 
 	pWndButton->EnableWindow( FALSE );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -12415,10 +12415,10 @@ void CWndChangeClass1::SetJob()
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO_MAG );
 	pWndButton->SetCheck( bJob[3] );
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndChangeClass1::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGECLASS_1, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -12478,17 +12478,17 @@ BOOL CWndChangeClass1::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 } 
 
 /****************************************************
-WndId : APP_CHANGECLASS_2 - 직업변경(2차)
-CtrlId : WIDC_STATIC1 - 변경을 원하는 직업을 선택하십시요
-CtrlId : WIDC_STATIC2 - 직업 목록
-CtrlId : WIDC_RADIO_KNI - 나이트
-CtrlId : WIDC_RADIO_BLA - 블레이드
-CtrlId : WIDC_RADIO_RIN - 링마스터
-CtrlId : WIDC_RADIO_PSY - 사이키퍼
-CtrlId : WIDC_RADIO_ELE - 엘리멘터
-CtrlId : WIDC_RADIO_JES - 제스터
-CtrlId : WIDC_RADIO_RAN - 레인저
-CtrlId : WIDC_RADIO_BIL - 빌포스터
+WndId : APP_CHANGECLASS_2 - Class change (2nd)
+CtrlId : WIDC_STATIC1 - Select the class you want to change to
+CtrlId : WIDC_STATIC2 - Class list
+CtrlId : WIDC_RADIO_KNI - Knight
+CtrlId : WIDC_RADIO_BLA - Blade
+CtrlId : WIDC_RADIO_RIN - Ringmaster
+CtrlId : WIDC_RADIO_PSY - Psykeeper
+CtrlId : WIDC_RADIO_ELE - Elementor
+CtrlId : WIDC_RADIO_JES - Jester
+CtrlId : WIDC_RADIO_RAN - Ranger
+CtrlId : WIDC_RADIO_BIL - Billposter
 CtrlId : WIDC_BUTTON_OK2 - Button
 CtrlId : WIDC_BUTTON_CANCEL2 - Button
 ****************************************************/
@@ -12505,7 +12505,7 @@ void CWndChangeClass2::OnDraw( C2DRender* p2DRender )
 void CWndChangeClass2::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	nJob = g_pPlayer->GetJob();
 	SetJob();
 
@@ -12530,7 +12530,7 @@ void CWndChangeClass2::OnInitialUpdate()
 	
 	pWndButton->EnableWindow( FALSE );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 void CWndChangeClass2::SetJob()
@@ -12558,10 +12558,10 @@ void CWndChangeClass2::SetJob()
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO_ELE );
 	pWndButton->SetCheck( bJob[7] );	
 }
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndChangeClass2::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGECLASS_2, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndChangeClass2::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -12658,7 +12658,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 		if( !pItemProp )
 			return;
 
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 		if( pItemProp->dwItemKind3 == IK3_SOCKETCARD || pItemProp->dwItemKind3 == IK3_SOCKETCARD2
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
  || pItemProp->dwItemKind3 == IK3_SOCKETCARD3
@@ -12679,7 +12679,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 					nCount++;
 			}
 
-			// 빈곳이 없으면 중단
+			// Stop if there is no empty spot
 			if( nCount == ( (FLItemElem*)pItem )->GetGeneralPiercingSize() )
 			{
 				g_WndMng.PutString( prj.GetText(TID_PIERCING_ERROR_NOPIERCING), NULL, prj.GetTextColor(TID_PIERCING_ERROR_NOPIERCING));
@@ -12708,7 +12708,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 			DWORD dwWantedCard	= 0;
 			DWORD dwItemAO	= pItemElem->m_nResistAbilityOption;
 
-//sun: 12, 각성, 축복 가능 파츠 추가
+//sun: 12, Added parts that can be awakened and blessed
 			switch( pItemProp->eItemType )
 			{
 			case SAI79::FIRE:
@@ -12791,13 +12791,13 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 			return;
 		}
 
-//sun: 9차 전승관련 Clienet // __CSC_VER9_1 //오리칼쿰, 문스톤 얼터멋 웨폰 제련 관련 변경.
+//sun: 9th Succession related Clienet // __CSC_VER9_1 //Changes related to Orichalcum and Moonstone Ultimate Weapon refinement.
 //		else if( pItemProp->dwItemKind3 == IK3_PIERDICE )
 		else if( pItemProp->dwItemKind3 == IK3_SMELT_ACCESSORY_MATERIAL )
 		{
 			if(m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) || m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ))
 			{
-//sun: 11, 채집 시스템
+//sun: 11, gathering system
 				if( ( static_cast<FLItemElem*>( pItem ) )->IsCollector( TRUE ) || pItem->GetProp()->dwItemKind2 == IK2_JEWELRY )
 				{
 					m_pUpgradeItem = pItem;
@@ -12805,7 +12805,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 					return;
 				}
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 				g_WndMng.PutString( prj.GetText( TID_GAME_NOTEQUALITEM ), NULL, prj.GetTextColor( TID_GAME_NOTEQUALITEM ) );
 				BaseMouseCursor();
 				return;			
@@ -12814,7 +12814,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 					
 				for(int i=0; i<5; i++)
 				{
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 					if(((FLItemElem*)pItem)->GetUltimatePiercingItemID( i ) != 0)
 						checkJewel = TRUE;
 				}
@@ -12881,7 +12881,7 @@ void CWndInventory::RunUpgrade( FLItemBase* pItem )
 		}
 #endif
 
-		// 인첸트가 되는 아이템 - 방어구 등등
+		// Items that can be enchanted - armor, etc.
 		m_pUpgradeItem = pItem;
 		m_dwEnchantWaitTime = g_tmCurrent + ENCHANTWAITTIME;
 	}
@@ -12914,7 +12914,7 @@ void CWndInventory::UpdateParts()
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// 스킬 재분배 
+// Skill redistribution
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -12931,7 +12931,7 @@ void CWndReSkillControl::OnDraw( C2DRender* p2DRender )
 void CWndReSkillControl::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	
@@ -12939,10 +12939,10 @@ void CWndReSkillControl::OnInitialUpdate()
 	m_wndTitleBar.SetVisible( FALSE );	
 	pWndText->ResetString();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndReSkillControl::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RESKILL_CONTROL1, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndReSkillControl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -12965,7 +12965,7 @@ BOOL CWndReSkillControl::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 	{
 #ifdef __SKILL_UI16
 		CWndSkill_16* pSkillTree = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession related Clienet
 		CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 		
@@ -13005,7 +13005,7 @@ void CWndReSkillWarning::OnDestroy()
 	{
 #ifdef __SKILL_UI16
 		CWndBase* pWndBase1 = ( CWndBase* )g_WndMng.GetWndBase( APP_SKILL4 );
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession related Clienet
 		CWndBase* pWndBase1 = (CWndBase*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
 		pWndBase1->Destroy();
@@ -13017,7 +13017,7 @@ void CWndReSkillWarning::OnDraw( C2DRender* p2DRender )
 void CWndReSkillWarning::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndEdit* pWndEdit	= (CWndEdit*)GetDlgItem( WIDC_CONTEXT );
 	
 	if( pWndEdit )
@@ -13028,7 +13028,7 @@ void CWndReSkillWarning::OnInitialUpdate()
 
 	m_bParentDestroy = FALSE;
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndReSkillWarning::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -13056,7 +13056,7 @@ BOOL CWndReSkillWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 #ifdef __SKILL_UI16
 		CWndSkill_16* pSkillTree = (CWndSkill_16*)g_WndMng.GetWndBase( APP_SKILL4 );
 		g_WndMng.m_pWndWorld->GetAdvMgr()->DeleteButton(APP_SKILL4);
-#else //sun: 9차 전승관련 Clienet
+#else //sun: 9th Succession related Clienet
 		CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 		g_WndMng.m_pWndWorld->GetAdvMgr()->DeleteButton(APP_SKILL3);
 #endif //__SKILL_UI16
@@ -13099,7 +13099,7 @@ void CWndPostItemWarning::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -13114,7 +13114,7 @@ void CWndPostItemWarning::SetString( char* string )
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndPostItemWarning::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_QUEITMWARNING );
@@ -13172,13 +13172,13 @@ void CWndPost::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	//	여기에 코딩하면 됩니다
+	//	Code can be written here
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	CRect rect = GetClientRect();
 	rect.left = 5;
 	rect.top = 0;
 
-//sun: 11, 주머니
+//sun: 11, pouch
 	if(GetWndBase( APP_BAG_EX )) 
 		GetWndBase( APP_BAG_EX )->Destroy();
 
@@ -13200,7 +13200,7 @@ void CWndPost::OnInitialUpdate()
 
 	MoveParentCenter();	
 
-	// 도착한 편지 목록 요청
+	// Request the list of arrived letters
 	g_DPlay.SendQueryMailBox();	
 
 	EnableWindow( FALSE );
@@ -13217,7 +13217,7 @@ void CWndPost::OnInitialUpdate()
 	m_pWndMailRequestingBox = new CWndMailRequestingBox;
 	m_pWndMailRequestingBox->Initialize();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndPost::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
@@ -13425,7 +13425,7 @@ void CWndPostSend::ClearData()
 	
 	if(pItemElem)
 	{
-		// 트레이드에 걸린 아이템은 무시
+		// Ignore items that are in a trade
 		if( !g_pPlayer->m_vtInfo.IsTrading( pItemElem ) )
 			pItemElem->SetExtra( 0 );
 	}
@@ -13515,9 +13515,9 @@ void CWndPostSend::OnInitialUpdate()
 	pNotice->AddWndStyle( EBS_WANTRETURN );
 	pNotice->AddWndStyle( EBS_AUTOVSCROLL );
 
-	// 아래는 가라로 막은것이다. CWndEdit의 SetWndRect에서 스크롤바의 visible상태에 따라 셋팅하고 나서
-	// 부모클래스인 CWndText의 OnInitialUpdate 호출되어 스크롤바의 visible상태를 설정한다. 그래서 SetWndRect를 재호출....ㅡㅡ;;;; 길드공지도 동일하게 막았다.
-	// 정상동작하는 메신저 메세지 창의 경우 OnSize에서 SetWndRect를 호출해서 정상적으로 동작했던 것.
+	// The following is a hack. In CWndEdit's SetWndRect, it sets things according to the visible state of the scroll bar, and then
+	// the parent class CWndText's OnInitialUpdate is called and sets the scroll bar's visible state. So SetWndRect is called again....(sigh);;;; The guild notice is blocked in the same way.
+	// In the messenger message window, which works normally, it worked correctly because SetWndRect is called in OnSize.
 	LPWNDCTRL pWndCtrl = GetWndCtrl( WIDC_EDIT3 );
 	if(pWndCtrl)
 		pNotice->SetWndRect(pWndCtrl->rect);
@@ -13536,7 +13536,7 @@ void CWndPostSend::OnInitialUpdate()
 		Friend* pFriend	= &i->second;
 //		if( pFriend )
 		{
-			pWndCombo->AddString( CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );	//sun: 11, 캐릭터 정보 통합
+			pWndCombo->AddString( CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );	//sun: 11, Character info integration
 		}
 	}
 
@@ -13557,7 +13557,7 @@ void CWndPostSend::OnInitialUpdate()
 
 	//pWndCombo->SetFocus();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndPostSend::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_POST_SEND, 0, CPoint( 0, 0 ), pWndParent );
@@ -13580,7 +13580,7 @@ void CWndPostSend::OnLButtonDown( UINT nFlags, CPoint point )
 
 void CWndPostSend::SetItemId( BYTE nId )
 { 
-	// 기존 아이템이 있었으면 확장 데이타를 초기화 한다.
+	// If there was an existing item, initialize the extension data.
 	if( nId != m_nItem && m_nItem != 0xff )
 	{
 		FLItemElem* pItemElem;
@@ -13599,7 +13599,7 @@ BOOL CWndPostSend::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
 	
-	// 아이템이 인벤토리에서 왔는가?
+	// Did the item come from the inventory?
 	if( !(pShortcut->m_dwShortcut == SHORTCUT_ITEM) && !(pWndFrame->GetWndId() == APP_INVENTORY) )
 		return FALSE;
 
@@ -13624,7 +13624,7 @@ BOOL CWndPostSend::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	
-	// 아이템( 방어구, 무기구 )
+	// Item ( armor, weapon )
 	if( PtInRect(&(pCustom->rect), point) )
 	{
 		if( pItemElem->IsCharged() )//&& pItemElem->GetProp()->dwItemRare == 200 || pItemElem->GetProp()->dwItemRare == 300 )
@@ -13641,19 +13641,19 @@ BOOL CWndPostSend::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 			memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pShortcut, sizeof(SHORTCUT) );
 			g_WndMng.m_pWndTradeGold->m_dwGold = pItemElem->m_nItemNum;
-			g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_POST_SEND; // 인벤토리 인데 쓰고 있어서 Gold로 씀.
+			g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_POST_SEND; // This is the inventory but the name is already in use, so Gold is used.
 			g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 			g_WndMng.m_pWndTradeGold->m_nSlot = 0;
 			
 			g_WndMng.m_pWndTradeGold->Initialize( &g_WndMng, APP_TRADE_GOLD );
 			g_WndMng.m_pWndTradeGold->AddWndStyle( WBS_MODAL );
 			g_WndMng.m_pWndTradeGold->MoveParentCenter();
-			//flyingjin : 아이템 이동시 페냐 이동으로 보여지는 현상 수정
+			//flyingjin : Fixed the phenomenon where moving an item was displayed as moving Penya
 			g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
 			CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 			CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-			CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"몇개를 이동하시겠습니까?";
-			CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" 갯수 : ";
+			CString strMain = prj.GetText( TID_GAME_MOVECOUNT );//"How many do you want to move?";
+			CString strCount = prj.GetText(TID_GAME_NUMCOUNT);//" Count : ";
 			pStatic->m_strTitle = strMain;
 			pStaticCount->m_strTitle = strCount;
 			if( pItemElem->GetProp() )
@@ -13687,7 +13687,7 @@ void CWndPostSend::OnRButtonUp( UINT nFlags, CPoint point )
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	
-	// 아이템( 방어구, 무기구 )
+	// Item ( armor, weapon )
 	if( PtInRect(&(pCustom->rect), point) )
 	{
 		FLItemElem* pItemElem;
@@ -13727,19 +13727,19 @@ BOOL CWndPostSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			LPCTSTR szstr3 = pWndEdit3->GetString();
 			LPCTSTR szstr4 = pWndEdit4->GetString();
 			
-			// 제목과 받는사람이 없으면 못보냄
+			// Cannot send without a title and a recipient
 			if( strlen( szstr1 ) <=0 || strlen( szstr2 ) <=0 )
 			{
 				return FALSE;
 			}
 			
-			// 아이템과 페냐 두개중 하나가 없어도 못보냄
+			// Cannot send if either the item or the Penya is missing
 			if( m_nItem == NULL_ID && strlen( szstr4 ) <=0 )
 			{
 				return FALSE;
 			}
 
-			// 금액란에 숫자가 아니면 못보냄
+			// Cannot send if the amount field is not a number
 			int nlen = strlen(szstr4);
 			BOOL bisdigit = TRUE;
 
@@ -13770,12 +13770,12 @@ BOOL CWndPostSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			
 			if( strlen(szstr1) < 3 || strlen(szstr1) > 16 )
 			{
-				//이름이 너무 깁니다. 다시 입력해주십시오.
+				//The name is too long. Please enter it again.
 				g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0057) );
 				return FALSE;				
 			}
 
-			if( strlen(szstr3) > ( MAX_MAILTEXT - 1 ) )		//gmpbigsun: 허용범위 오류수정 
+			if( strlen(szstr3) > ( MAX_MAILTEXT - 1 ) )		//gmpbigsun: Fixed allowed range error
 			{
 				CString str;
 				str.Format( prj.GetText(TID_GAME_MAILBOX_TEXT_MAX), MAX_MAILTEXT );
@@ -13783,7 +13783,7 @@ BOOL CWndPostSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				return FALSE;				
 			}
 
-			if( strlen(szstr2) > ( MAX_MAILTITLE - 1 ) )	//gmpbigsun: 허용범위 오류수정
+			if( strlen(szstr2) > ( MAX_MAILTITLE - 1 ) )	//gmpbigsun: Fixed allowed range error
 			{
 				CString str;
 				str.Format( prj.GetText(TID_GAME_MAILBOX_TITLE_MAX), MAX_MAILTITLE );
@@ -13932,7 +13932,7 @@ void CWndPostRead::OnInitialUpdate()
 	
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndPostRead::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_POST_READ );
@@ -13969,7 +13969,7 @@ void CWndPostRead::OnLButtonDown( UINT nFlags, CPoint point )
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	
-	// 아이템( 방어구, 무기구 )
+	// Item ( armor, weapon )
 	if( PtInRect(&(pCustom->rect), point) )
 	{
 		m_bDrag = TRUE;
@@ -13992,7 +13992,7 @@ void CWndPostRead::SetValue( int nMailIndex )
 	CWndEdit* pWndEdit3	= (CWndEdit*)GetDlgItem( WIDC_EDIT3 );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	LPCSTR lpszPlayerString		= CPlayerDataCenter::GetInstance()->GetPlayerString( pMail->m_idSender );
 	char lpszPlayer[MAX_PLAYER]		= { 0,};
 	if( pMail->m_idSender == 0 )
@@ -14084,7 +14084,7 @@ void CWndPostRead::OnRButtonUp( UINT nFlags, CPoint point )
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC3 );
 	
-	// 아이템( 방어구, 무기구 )
+	// Item ( armor, weapon )
 	if( PtInRect(&(pCustom->rect), point) )
 	{
 		MailReceiveItem();
@@ -14099,7 +14099,7 @@ void CWndPostRead::OnRButtonUp( UINT nFlags, CPoint point )
 }
 void CWndPostRead::MailReceiveItem()
 {
-	// 해당 아이템을 메일에서 갖고온다.
+	// Take the item from the mail.
 	if( m_nMailIndex == -1 )
 		return;
 	
@@ -14110,12 +14110,12 @@ void CWndPostRead::MailReceiveItem()
 				
 	if( pMail && pMail->m_pItemElem )
 	{
-		// 기본 보관일수 지났는지를 검사하여 보관료 부과한다.
+		// Check whether the default storage days have passed and charge a storage fee.
 		int nDay = 0;
 		DWORD dwTime = 0;
 		pMail->GetMailInfo( &nDay, &dwTime );
 
-		// 기본 보관일수가 지났다!!!
+		// The default storage days have passed!!!
 		if( (MAX_KEEP_MAX_DAY*24) - dwTime > (MAX_KEEP_BASIC_DAY*24) )
 		{
 			FLOAT fCustody = 0.0f;
@@ -14145,7 +14145,7 @@ void CWndPostRead::MailReceiveItem()
 }
 void CWndPostRead::MailReceiveGold()
 {
-	// 해당 페냐를 메일에서 갖고온다.
+	// Take the Penya from the mail.
 	if( m_nMailIndex == -1 )
 		return;
 	
@@ -14156,11 +14156,11 @@ void CWndPostRead::MailReceiveGold()
 	
 	if( pMail && pMail->m_nMail > 0 && pMail->m_nGold > 0 )
 	{
-		//gmpbigsun( 20100803 ) : 인벤토리 합산금액이 MAX_PEYNA_PERSON을 넘을경우 메세지 출력하고 return
+		//gmpbigsun( 20100803 ) : If the inventory total amount exceeds MAX_PEYNA_PERSON, print a message and return
 		DWORD dwCheckGold = pMail->m_nGold + g_pPlayer->GetGold( );
 		if( MAX_PEYNA_PERSON < dwCheckGold )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_TOOLTIP_PENAERROR01 ) ); //인벤소지금과 메일합산금액이 최대금액을 넘어섬
+			g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_TOOLTIP_PENAERROR01 ) ); //The inventory money plus the mail total exceeds the maximum amount
 			return;
 		}
 
@@ -14194,7 +14194,7 @@ BOOL CWndPostRead::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if(pMail->m_pItemElem && pMail->m_pItemElem->m_dwItemId == ITEM_INDEX( 26476,II_SYS_SYS_SCR_SEALCHARACTER ) )
 				return FALSE;
 
-			//요청중이면 pass
+			//Pass if a request is in progress
 			if( m_bRequested )
 				break;
 
@@ -14228,7 +14228,7 @@ BOOL CWndPostRead::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)pWndPost->GetDlgItem( WIDC_TABCTRL1 );
 				pWndTabCtrl->SetCurSel(0);	
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				LPCSTR lpszPlayerString		= CPlayerDataCenter::GetInstance()->GetPlayerString( pMail->m_idSender );
 				char	lpszPlayer[MAX_PLAYER]	= { 0, };
 				if( pMail->m_idSender == 0 )
@@ -14424,7 +14424,7 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 
 	p2DRender->RenderTexture( CPoint(sx+4, sy - 4), &m_Texture[0], 150  );
 
-	// 기간 색상 변화
+	// Period color change
 	D3DXVECTOR2 v2_1 = D3DXVECTOR2( 255, 0 );
 	D3DXVECTOR2 v2_2 = D3DXVECTOR2( 0, 150 );
 	D3DXVECTOR2 v2Result;
@@ -14452,7 +14452,7 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 			p2DRender->RenderFillRect( rc , D3DCOLOR_ARGB( 32, 190, 0 , 0 ) );
 		}
 		
-		// 아이템이 있으면 출력
+		// Output it if there is an item
 		if( mailbox[i]->m_pItemElem && mailbox[i]->m_pItemElem->m_pTexture )
 		{
 			p2DRender->RenderTexture( CPoint( sx + 10,  sy+2 ), mailbox[i]->m_pItemElem->m_pTexture );
@@ -14474,19 +14474,19 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 			}
 		}
 		else
-		// 아이템은 없고 돈만 있으면 돈모양 출력
+		// If there is no item and only money, output a money shape
 		if( mailbox[i]->m_pItemElem == NULL && mailbox[i]->m_nGold > 0 )
 		{
 			p2DRender->RenderTexture( CPoint( sx + 10,  sy+2 ), &m_Texture[2] );
 		}
 
-		// 편지를 읽었다면 읽은 표시
+		// If the letter has been read, show a read mark
 		if( mailbox[i]->m_byRead )
 		{
 			p2DRender->RenderTexture( CPoint( sx+10, sy+1 ), &m_Texture[1], 110 );
 		}		
 
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 		const char* lpszPlayerString	= CPlayerDataCenter::GetInstance()->GetPlayerString( mailbox[i]->m_idSender );
 		char lpszPlayer[MAX_PLAYER]	= { 0, };
 		if( mailbox[i]->m_idSender == 0 )
@@ -14511,11 +14511,11 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 
 		int nDay = 0;
 		DWORD dwTime = 0;
-		mailbox[i]->GetMailInfo( &nDay, &dwTime );  // 보관일자 검사
+		mailbox[i]->GetMailInfo( &nDay, &dwTime );  // Check the storage date
 
 		CString szDay;
 
-		// 하루 이하 남으면 시간으로 표시해준다.
+		// If less than a day remains, display it in hours.
 		if( nDay <= 1 )
 		{
 			szDay.Format( prj.GetText(TID_PK_LIMIT_HOUR), dwTime );
@@ -14680,7 +14680,7 @@ void CWndPostReceive::OnInitialUpdate()
 	m_wndScrollBar.AddWndStyle( WBS_DOCKING );
 	m_wndScrollBar.Create( WBS_VERT, rect, this, 1000 );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 	
 	m_Texture[0].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndPostTable.tga" ), 0xffff00ff );	
@@ -14688,7 +14688,7 @@ void CWndPostReceive::OnInitialUpdate()
 	m_Texture[2].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( "item\\", "itm_GolGolSeed.dds" ), 0xffff00ff );	
 	
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndPostReceive::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_POST_RECEIVE, 0, CPoint( 0, 0 ), pWndParent );
@@ -14784,7 +14784,7 @@ BOOL CWndGuildCombatOfferMessageBox::OnChildNotify( UINT message, UINT nID, LRES
 
 
 
-// 길드 컴뱃 신청하기
+// Apply for Guild Combat
 CWndGuildCombatOffer::CWndGuildCombatOffer() 
 {
 	m_dwMinGold    = 0;
@@ -14900,7 +14900,7 @@ BOOL CWndGuildCombatOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			{
 				if( nCost <= m_dwBackupGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_CURRENT_REQUEST) ); //기존 페냐보다 더 많은 금액으로 신청을 하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_CURRENT_REQUEST) ); //Please apply with a larger amount than the existing Penya.
 					return FALSE;
 				}
 				
@@ -14909,7 +14909,7 @@ BOOL CWndGuildCombatOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			{
 				if( nCost < m_dwMinGold )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_LIMIT_MIN) ); //최소금액보다 더 많은 페냐로 신청하시기 바랍니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_LIMIT_MIN) ); //Please apply with more Penya than the minimum amount.
 					return FALSE;
 				}
 			}
@@ -14923,11 +14923,11 @@ BOOL CWndGuildCombatOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 				if( m_dwReqGold == 0 )
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_REQUEST), 0, nCost ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_REQUEST), 0, nCost ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 				else
 				{
-					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //기존에 신청된 %d페냐에서 추가로 %d페냐를 신청하겠습니까?
+					str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_MORE_REQUEST), m_dwBackupGold, nCost-m_dwBackupGold ); //Do you want to apply for an additional %d Penya on top of the previously applied %d Penya?
 				}
 
 				pMsg->SetValue( str, nCost );
@@ -14943,8 +14943,8 @@ BOOL CWndGuildCombatOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }
 
-// 길드 정보출력
-//sun: 11, 일대일 길드 대전
+// Output guild info
+//sun: 11, one-on-one guild war
 CWndGuildCombatBoard::CWndGuildCombatBoard(int nCombatType)
 {
 	m_nCombatType = nCombatType;
@@ -14954,12 +14954,12 @@ CWndGuildCombatBoard::~CWndGuildCombatBoard()
 {
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CWndGuildCombatBoard::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is output
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -15038,8 +15038,8 @@ void CWndGuildCombatBoard::SetString( CHAR* szChar )
 	pWndText->ResetString();	
 }
 
-// 길드컴뱃 관련 정보창...시간별 뜨는 메세지창...
-//sun: 11, 일대일 길드 대전
+// Guild combat related info window... message window that pops up by time...
+//sun: 11, one-on-one guild war
 CGuildCombatInfoMessageBox::CGuildCombatInfoMessageBox(int nCombatType)
 {
 	m_nCombatType = nCombatType;
@@ -15050,12 +15050,12 @@ CGuildCombatInfoMessageBox::~CGuildCombatInfoMessageBox()
 {
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CGuildCombatInfoMessageBox::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is output
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -15087,7 +15087,7 @@ BOOL CGuildCombatInfoMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT*
 	{
 	case WIDC_YES:
 		{
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 			if(m_nCombatType == 0)
 				g_DPlay.SendGCTele();
 			else if(m_nCombatType == 1)
@@ -15116,7 +15116,7 @@ void CGuildCombatInfoMessageBox::SetString( CHAR* szChar )
 	pWndText->ResetString();	
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CGuildCombatInfoMessageBox::SetString( CString strMsg )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -15134,7 +15134,7 @@ void CGuildCombatInfoMessageBox::OnInitialUpdate()
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-// 길드컴뱃 관련 정보창...시간별 뜨는 메세지창...
+// Guild combat related info window... message window that pops up by time...
 CGuildCombatInfoMessageBox2::CGuildCombatInfoMessageBox2()
 {
 }
@@ -15183,10 +15183,10 @@ void CGuildCombatInfoMessageBox2::SetString( CHAR* szChar  )
 
 
 
-// 길드 참가자 구성 리셋 컨펌
+// Guild participant composition reset confirm
 BOOL CGuildCombatSelectionClearMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_GUILDCOMBAT_REMAKE_MAKEUP), //명단작성을 다시 하시겠습니까?
+	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_GUILDCOMBAT_REMAKE_MAKEUP), //Do you want to redo the roster?
 		pWndParent, 
 		MB_OKCANCEL );
 }
@@ -15216,7 +15216,7 @@ BOOL CGuildCombatSelectionClearMessageBox::OnChildNotify( UINT message, UINT nID
 
 
 
-// 길드 컴뱃 참가자 구성
+// Guild Combat participant composition
 CWndGuildCombatSelection::CWndGuildCombatSelection() 
 {
 	m_vecGuildList.clear();
@@ -15249,7 +15249,7 @@ void CWndGuildCombatSelection::AddCombatPlayer( u_long uiPlayer )
 	CGuildMember* pMember = i->second;
 				
 	CString str;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -15280,7 +15280,7 @@ void CWndGuildCombatSelection::AddGuildPlayer( u_long uiPlayer )
 	CGuildMember* pMember = i->second;
 				
 	CString str;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 	PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
@@ -15329,28 +15329,28 @@ void CWndGuildCombatSelection::UpDateGuildListBox()
 		CGuild* pGuild = g_pPlayer->GetGuild();
 		if( pGuild )
 		{
-			// 레벨별로 소팅
+			// Sort by level
 			CGuildMember* pMember;
 			for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 			{
 				pMember		= i->second;
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
 					m_mapSelectPlayer.insert(std::make_pair( pPlayerData->data.nLevel, pMember) );
 
 			}
 
-			// 리스트에 추가			
+			// Add to the list			
 			CString str;
 			for(std::multimap<int, CGuildMember*>::iterator j = m_mapSelectPlayer.begin(); j != m_mapSelectPlayer.end(); ++j )
 			{
 				pMember		= j->second;		
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
 				{
-					//sun: 11, 캐릭터 정보 통합
+					//sun: 11, Character info integration
 					str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
 					pWndList->AddString( str );	
@@ -15441,10 +15441,10 @@ void CWndGuildCombatSelection::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 시간 지났는지를 판단
+	// Determine whether the time has passed
 	if( g_GuildCombatMng.m_nGCState != CGuildCombat::NOTENTER_COUNT_STATE )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //The roster cannot be made right now.
 		Destroy();
 		return;
 	}
@@ -15489,7 +15489,7 @@ void CWndGuildCombatSelection::Reset()
 
 BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-	// 출전자 등록
+	// Register participants
 	if( nID == WIDC_BUTTON1 )
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
@@ -15514,16 +15514,16 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 			if( pGuildMember )
 			{
-//sun: 11, 캐릭터 정보 통합
+//sun: 11, Character info integration
 				if( CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer )->data.nLevel < 30 )
 				{
-					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_LIMIT_LEVEL_NOTICE) ); //출전자 등록은 레벨 30이상이 되어야 합니다.
+					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_LIMIT_LEVEL_NOTICE) ); //Participant registration requires level 30 or higher.
 					return FALSE;
 				}
 			}	
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_GUILD_MEMBER) );	//길드대전에 참가하는 길드의 맴버가 아닙니다.			
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_GUILD_MEMBER) );	//You are not a member of a guild participating in the guild war.			
 				return FALSE;
 			}
 		}
@@ -15533,7 +15533,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 		if( uiPlayer != -1 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_ALREADY_ENTRY) ); //이미 등록되어 있습니다. 다시 등록해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_ALREADY_ENTRY) ); //Already registered. Please register again.
 			return FALSE;
 		}
  
@@ -15541,7 +15541,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		RemoveGuildPlayer( nCurSel );		
 	}
 	else
-	// 출전자 취소
+	// Cancel participant
 	if( nID == WIDC_BUTTON2 )
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
@@ -15555,7 +15555,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		
 		if( uiPlayer == -1 )
 		{
-			// 길드리스트에 없다면 추가 
+			// If it is not in the guild list, add it
 			AddGuildPlayer( m_vecSelectPlayer[nCurSel] );		
 			RemoveCombatPlayer( nCurSel );		
 		}
@@ -15565,7 +15565,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		}		
 	}
 	else
-	// 출전자 순서 위로
+	// Move the participant order up
 	if( nID == WIDC_BUTTON3 )
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
@@ -15590,7 +15590,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		m_nDefenderIndex = nCurSel-1;
 	}
 	else
-	// 출전자 순서 아래
+	// Move the participant order down
 	if( nID == WIDC_BUTTON4 )
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
@@ -15626,22 +15626,22 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 #ifndef _DEBUG
 		if( m_uidDefender == -1 || m_uidDefender == 0 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_ASSIGN_DEFENDER) ); //디펜더가 지정되지 않았습니다. 길드마스터를 제외한 1명의 디펜더를 지정해 주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_ASSIGN_DEFENDER) ); //No defender has been designated. Please designate one defender other than the guild master.
 			return FALSE;
 		}
 #endif //_DEBUG
 
-		// 시간 지났는지를 판단
+		// Determine whether the time has passed
 		if( g_GuildCombatMng.m_nGCState != CGuildCombat::NOTENTER_COUNT_STATE )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //지금은 명단작성을 할 수 없습니다.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //The roster cannot be made right now.
 			Destroy();
 			return FALSE;
 		}
 		
 		if( m_vecSelectPlayer.size() == 0 )
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_HAVENOT_PLAYER) ); //출전자가 없습니다. 출전자를 선택해주세요.
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_HAVENOT_PLAYER) ); //There are no participants. Please select participants.
 			return FALSE;
 		}
 		
@@ -15652,8 +15652,8 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		{
 			BOOL bSkip = FALSE;
 
-			// 출전자 맴버중에 마스터가 킹핀이 있는지 검사를한다.
-			// 둘중 하나라도 없으면 출전 불가능...
+			// Check whether the master or the kingpin is among the participant members.
+			// If either one is missing, participation is not possible...
 			for( int i=0; i<(int)( m_vecSelectPlayer.size() ); i++ )
 			{
 				pGuildMemberl = pGuild->GetMember( m_vecSelectPlayer[i] );
@@ -15675,13 +15675,13 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_HAVENOT_MASTER) ); //출전자 명단에 길드마스터나 킹핀이 존재하지 않습니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_HAVENOT_MASTER) ); //The guild master or the kingpin is not in the participant roster.
 				return FALSE;
 			}
 		}
 	}
 	else
-	// 디펜더 지정
+	// Designate defender
 	if( nID == WIDC_BUTTON7 )
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
@@ -15696,7 +15696,7 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		{
 			if( m_vecSelectPlayer.size() > 1 &&  pGuild->IsMaster( m_vecSelectPlayer[nCurSel] ) )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_MASTER_NOT_ASSIGN_DEFENDER) ); //길드마스터는 디펜더가 될 수 없습니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_MASTER_NOT_ASSIGN_DEFENDER) ); //The guild master cannot be a defender.
 				return FALSE;
 			}
 		}
@@ -15715,8 +15715,8 @@ BOOL CWndGuildCombatSelection::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 
 
-//길드대전 참가 길드 명단 출력
-//sun: 11, 일대일 길드 대전
+//Output the list of guilds participating in the guild war
+//sun: 11, one-on-one guild war
 CWndGuildCombatState::CWndGuildCombatState(int nCombatType)
 { 
 	Init( 0 );
@@ -15731,12 +15731,12 @@ CWndGuildCombatState::~CWndGuildCombatState()
 { 
 } 
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CWndGuildCombatState::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is output
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -15765,7 +15765,7 @@ void CWndGuildCombatState::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -15778,7 +15778,7 @@ void CWndGuildCombatState::InsertTitle( const char szTitle[] )
 
 BOOL CWndGuildCombatState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 {
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDCOMBAT_1TO1_OFFERSTATE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -15796,7 +15796,7 @@ void CWndGuildCombatState::OnLButtonUp( UINT nFlags, CPoint point )
 { 
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndGuildCombatState::GetSelectIndex( const CPoint& point )
 {
 	return -1;
@@ -15828,7 +15828,7 @@ BOOL CWndGuildCombatState::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	if( nID == WIDC_BUTTON1 )
 	{
 		Destroy();
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 		if(m_nCombatType == 0)
 			g_DPlay.SendGuildCombatWindow();
 		else if(m_nCombatType == 1)
@@ -15837,7 +15837,7 @@ BOOL CWndGuildCombatState::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	else
 	if( nID == WIDC_BUTTON2 )
 	{
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 		if(m_nCombatType == 0)
 			g_DPlay.SendGCRequestStatusWindow();
 		else if(m_nCombatType == 1)
@@ -15929,7 +15929,7 @@ void CWndGuildCombatState::SetGold( int nGold )
 
 
 
-// 길드전장 입장지역 선택 창
+// Guild battlefield entry area selection window
 CWndGuildCombatJoinSelection::CWndGuildCombatJoinSelection() 
 {
 	m_nMapNum = 99;
@@ -16067,7 +16067,7 @@ BOOL CWndGuildCombatJoinSelection::OnChildNotify( UINT message, UINT nID, LRESUL
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-// 길드대전 신청
+// Apply for guild war
 CWndGuildWarAppConfirm::CWndGuildWarAppConfirm() 
 {
 }
@@ -16136,8 +16136,8 @@ BOOL CWndGuildWarAppConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }
 
-// 길드대전 취소
-//sun: 11, 일대일 길드 대전
+// Cancel guild war
+//sun: 11, one-on-one guild war
 CWndGuildWarCancelConfirm::CWndGuildWarCancelConfirm(int nCombatType)
 {
 	m_nCombatType = nCombatType;
@@ -16147,12 +16147,12 @@ CWndGuildWarCancelConfirm::~CWndGuildWarCancelConfirm()
 {
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CWndGuildWarCancelConfirm::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is output
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -16221,7 +16221,7 @@ BOOL CWndGuildWarCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* 
 { 
 	if( nID == WIDC_YES )
 	{
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 		if(m_nCombatType == 0)
 		{
 			if( g_pPlayer )
@@ -16242,8 +16242,8 @@ BOOL CWndGuildWarCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }
 
-// 길드대전 입장
-//sun: 11, 일대일 길드 대전
+// Enter guild war
+//sun: 11, one-on-one guild war
 CWndGuildWarJoinConfirm::CWndGuildWarJoinConfirm(int nCombatType) 
 {
 	m_nCombatType = nCombatType;
@@ -16253,12 +16253,12 @@ CWndGuildWarJoinConfirm::~CWndGuildWarJoinConfirm()
 {	
 }
 
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 void CWndGuildWarJoinConfirm::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// 여기는 타이틀 바의 텍스트를 출력하는 곳 
+	// This is where the title bar text is output
 	if( IsWndStyle( WBS_CAPTION ) )	
 	{
 		int y = 4;
@@ -16294,7 +16294,7 @@ void CWndGuildWarJoinConfirm::OnInitialUpdate()
 	rect.bottom	/= 2;
 	
 	m_wndText.Create( WBS_NODRAWFRAME, rect, this, 0 );
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 	if(m_nCombatType == 0)
 		m_wndText.SetString( _T( prj.GetText(TID_GAME_GUILDWAR_JOIN) ), prj.GetTextColor(TID_GAME_GUILDWAR_JOIN) );
 	else if(m_nCombatType == 1)
@@ -16336,11 +16336,11 @@ BOOL CWndGuildWarJoinConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		{
 			if( g_pPlayer->IsBaseJob() )
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOTENTER_VAGRANT) ); //방랑자는 입장할수 없습니다. 1차 전직 후에 입장을 해주시기 바랍니다.
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_NOTENTER_VAGRANT) ); //Vagrants cannot enter. Please enter after the 1st job change.
 				Destroy( TRUE );
 				return FALSE;
 			}
-//sun: 11, 일대일 길드 대전
+//sun: 11, one-on-one guild war
 			if(m_nCombatType == 0)
 				g_DPlay.SendGCJoin();
 			else if(m_nCombatType == 1)
@@ -16362,7 +16362,7 @@ BOOL CWndGuildWarJoinConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 }
 	
 
-//길드대전 참가 길드 명단 출력
+//Output the list of guilds participating in the guild war
 
 CWndGuildWarState::CWndGuildWarState() 
 { 
@@ -16407,7 +16407,7 @@ void CWndGuildWarState::OnInitialUpdate()
 	m_wndScrollBar.AddWndStyle( WBS_DOCKING );
 	m_wndScrollBar.Create( WBS_VERT, rect, this, 1000 );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -16437,13 +16437,13 @@ void CWndGuildWarState::OnLButtonUp( UINT nFlags, CPoint point )
 { 
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndGuildWarState::GetSelectIndex( const CPoint& point )
 {
 	int nBase = m_wndScrollBar.GetScrollPos();
 	int nIndex = (point.y - 32) / 18;
 
-	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_LIST_PER_PAGE ) // 0 - 19사이 
+	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_LIST_PER_PAGE ) // Between 0 - 19
 	{
 		int nSelect = nBase + nIndex;
 		if( 0 <= nSelect && nSelect < m_nMax )
@@ -16581,7 +16581,7 @@ BOOL CWndGuildWarState::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 
 
 
-//길드컴뱃 랭킹
+//Guild Combat ranking
 
 CWndGuildCombatRanking::CWndGuildCombatRanking() 
 { 
@@ -16626,7 +16626,7 @@ void CWndGuildCombatRanking::OnInitialUpdate()
 	m_wndScrollBar.AddWndStyle( WBS_DOCKING );
 	m_wndScrollBar.Create( WBS_VERT, rect, this, 1000 );
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 
@@ -16649,13 +16649,13 @@ void CWndGuildCombatRanking::OnLButtonUp( UINT nFlags, CPoint point )
 { 
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndGuildCombatRanking::GetSelectIndex( const CPoint& point )
 {
 	int nBase = m_wndScrollBar.GetScrollPos();
 	int nIndex = (point.y - 32) / 18;
 
-	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_LIST_PER_PAGE ) // 0 - 19사이 
+	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_LIST_PER_PAGE ) // Between 0 - 19
 	{
 		int nSelect = nBase + nIndex;
 		if( 0 <= nSelect && nSelect < m_nMax )
@@ -16828,7 +16828,7 @@ void CWndGuildCombatRanking::SortRanking()
 
 
 /****************************************************
-  WndId : APP_GUILDCOMBAT_RESULT_POINT - 길드대전 결과창
+  WndId : APP_GUILDCOMBAT_RESULT_POINT - Guild war result window
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
 CWndGuildCombatResult::CWndGuildCombatResult() 
@@ -16844,7 +16844,7 @@ void CWndGuildCombatResult::OnDraw( C2DRender* p2DRender )
 void CWndGuildCombatResult::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	CRect rect = GetClientRect();
@@ -16869,7 +16869,7 @@ void CWndGuildCombatResult::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_WndGuildCombatTabResultLog;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 
 	{
@@ -16951,9 +16951,9 @@ void CWndGuildCombatTabResultRate::OnDraw( C2DRender* p2DRender )
 void CWndGuildCombatTabResultRate::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndGuildCombatTabResultRate::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -16986,7 +16986,7 @@ void CWndGuildCombatTabResultLog::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndGuildCombatTabResultLog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -17026,7 +17026,7 @@ BOOL CWndGuildCombatTabResultLog::OnChildNotify( UINT message, UINT nID, LRESULT
 
 
 /****************************************************
-  WndId : APP_GUILDCOMBAT_RANK_P - 길드대전 랭킹창
+  WndId : APP_GUILDCOMBAT_RANK_P - Guild war ranking window
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
 CWndGuildCombatRank_Person::CWndGuildCombatRank_Person() 
@@ -17043,7 +17043,7 @@ void CWndGuildCombatRank_Person::OnDraw( C2DRender* p2DRender )
 void CWndGuildCombatRank_Person::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	CRect rect = GetClientRect();
@@ -17083,7 +17083,7 @@ void CWndGuildCombatRank_Person::OnInitialUpdate()
 	pWndTabCtrl->InsertItem( 4, &tabTabItem );
 
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndGuildCombatRank_Person::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -17136,11 +17136,11 @@ void CWndGuildCombatRank_Person::DivisionList()
 	CWndGuildCombatRank_Class * pRankTot;
 	CWndGuildCombatRank_Class * pRank;
 
-	// 전체목록에 등록
+	// Register in the overall list
 	pRankTot = &(m_WndGuildCombatTabClass_Tot);
 	std::multimap< int, __GUILDCOMBAT_RANK_INFO >::reverse_iterator i;
 
-	// 각지업별 등록
+	// Register by each job
 	pRank = NULL;
 	for( i = m_mTotalRanking.rbegin(); i != m_mTotalRanking.rend(); ++i )
 	{ 
@@ -17360,7 +17360,7 @@ void CWndGuildCombatRank_Class::OnDraw( C2DRender* p2DRender )
 		nOldRanking = GCRankInfo.nPoint;					
 	}	
 
-	// 나의 랭킹 표시...
+	// Show my ranking...
 	if( bMyRanking )
 	{
 		FLSPrintf( szNum, _countof( szNum ), "%3d", nMyRanking );
@@ -17376,13 +17376,13 @@ void CWndGuildCombatRank_Class::OnDraw( C2DRender* p2DRender )
 	}
 } 
 
-// 선택된 인덱스를 얻는다.
+// Get the selected index.
 int CWndGuildCombatRank_Class::GetSelectIndex( const CPoint& point )
 {
 	int nBase = m_wndScrollBar.GetScrollPos();
 	int nIndex = (point.y - 32) / 18;
 	
-	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_RANK_PER_PAGE ) // 0 - 19사이 
+	if( 0 <= nIndex && nIndex < MAX_GUILDCOMBAT_RANK_PER_PAGE ) // Between 0 - 19
 	{
 		int nSelect = nBase + nIndex;
 		if( 0 <= nSelect && nSelect < m_nMax )
@@ -17423,7 +17423,7 @@ void CWndGuildCombatRank_Class::OnLButtonDown( UINT nFlags, CPoint point )
 void CWndGuildCombatRank_Class::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CRect rect = GetWindowRect();
 	rect.top    += 30;
@@ -17448,7 +17448,7 @@ void CWndGuildCombatRank_Class::OnInitialUpdate()
 	m_wndScrollBar.AddWndStyle( WBS_DOCKING );
 	m_wndScrollBar.Create( WBS_VERT, rect, this, 1000 );
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndGuildCombatRank_Class::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -17471,7 +17471,7 @@ void CWndGuildCombatRank_Class::InsertRank( int nJob, u_long uidPlayer, int nPoi
 		return;
 	}
 
-	m_listRank[m_nMax].strName    = CPlayerDataCenter::GetInstance()->GetPlayerString( uidPlayer );		//sun: 11, 캐릭터 정보 통합
+	m_listRank[m_nMax].strName    = CPlayerDataCenter::GetInstance()->GetPlayerString( uidPlayer );		//sun: 11, Character info integration
 
 	m_listRank[m_nMax].strJob     = prj.m_aJob[ nJob ].szName;	
 	m_listRank[m_nMax].uidPlayer  = uidPlayer;
@@ -17538,7 +17538,7 @@ void CWndFontEdit::OnInitialUpdate()
 
 	ReSetBar( m_fColor[0], m_fColor[1], m_fColor[2] );	
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	MoveParentCenter();
 } 
 BOOL CWndFontEdit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -17717,7 +17717,7 @@ void CWndFontEdit::ReSetBar( FLOAT r, FLOAT g, FLOAT b )
 	m_ColorScrollBar[2].y = m_ColorRect[2].top - 20;
 }
 
-// sun 8차 버프창 관련 적용
+// sun 8th buff window related applied
 CWndBuffStatus::CWndBuffStatus() 
 { 
 	m_BuffIconViewOpt = g_Option.m_BuffStatusMode;
@@ -18017,9 +18017,9 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 		if( pBuff->GetTotal() > 0 )
 		{	
 			dwOddTime = pBuff->GetTotal() - ( g_tmCurrent - pBuff->GetInst() );
-			bFlash = ( dwOddTime < 20 * 1000 );		// 20초 이하 남았으면 깜빡거림
+			bFlash = ( dwOddTime < 20 * 1000 );		// Blinks when 20 seconds or less remain
 
-			if( pBuff->GetTotal() < ( g_tmCurrent - pBuff->GetInst() ) ) // - 가 되면 0으로 처리
+			if( pBuff->GetTotal() < ( g_tmCurrent - pBuff->GetInst() ) ) // If it becomes negative, treat it as 0
 				dwOddTime = 0;
 		}
 
@@ -18048,8 +18048,8 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 				}
 			}
 
-			if( pSkillProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// 빨간 색 
+			if( pSkillProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// Red
 			else
 				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 255, 255 );
 
@@ -18057,8 +18057,8 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 		}
 		else
 		{
-			if( pSkillProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// 빨간 색 
+			if( pSkillProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// Red
 			else
 				color =  D3DCOLOR_ARGB( 192, 255, 255, 255 );
 
@@ -18104,7 +18104,7 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 				pBuff->GetId() != SKILL_INDEX( 316, SI_RIG_MASTER_BLESSING ) && 
 				pBuff->GetId() != SKILL_INDEX( 113, SI_ASS_CHEER_STONEHAND ) && 
 				pBuff->GetId() != SKILL_INDEX( 37, SI_MAG_EARTH_LOOTING ) && 
-				pBuff->GetId() != SKILL_INDEX( 48, SI_ASS_HEAL_PREVENTION ) ) //현자의 축복, 스톤 핸드, 루팅, 프리벤션 제외
+				pBuff->GetId() != SKILL_INDEX( 48, SI_ASS_HEAL_PREVENTION ) ) //Excluding Sage's Blessing, Stone Hand, Looting, Prevention
 			{
 				AddSkillProp* pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, pBuff->GetLevel() );
 
@@ -18120,21 +18120,21 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 
 		if( pBuff->GetTotal() > 0 )
 		{
-			CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
+			CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it on
 
 			if( ct.GetDays() != 0 )
 			{
-				str.Format( prj.GetText( TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+				str.Format( prj.GetText( TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s
 			}
 			else
 			{
 				if( ct.GetHours() >= 1 )
 				{
-					str.Format( prj.GetText( TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01 ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+					str.Format( prj.GetText( TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01 ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s
 				}
 				else
 				{
-					str.Format( prj.GetText( TID_MMI_BUFFTIME_MINUTE_SECOND01 ), ct.GetMinutes(), ct.GetSeconds() );						// 분초
+					str.Format( prj.GetText( TID_MMI_BUFFTIME_MINUTE_SECOND01 ), ct.GetMinutes(), ct.GetSeconds() );						// m:s
 				}
 			}
 			RenderOptBuffTime( p2DRender, pInfo->pt, ct, pFontColorWndBuffStatus->m_stBuffSkillTime.GetFontColor() );
@@ -18174,9 +18174,9 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 		if( pBuff->GetTotal() > 0 )
 		{	
 			dwOddTime = pBuff->GetTotal() - ( g_tmCurrent - pBuff->GetInst() );
-			bFlash = ( dwOddTime < 20 * 1000 );		// 20초 이하 남았으면 깜빡거림
+			bFlash = ( dwOddTime < 20 * 1000 );		// Blinks when 20 seconds or less remain
 
-			if( pBuff->GetTotal() < ( g_tmCurrent - pBuff->GetInst() ) ) // - 가 되면 0으로 처리
+			if( pBuff->GetTotal() < ( g_tmCurrent - pBuff->GetInst() ) ) // If it becomes negative, treat it as 0
 				dwOddTime = 0;
 		}
 
@@ -18205,8 +18205,8 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 				}
 			}
 
-			if( pItemProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// 빨간 색 
+			if( pItemProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 120, 255 );		// Red
 			else
 				color =  D3DCOLOR_ARGB( pp->second.m_nAlpha, 255, 255, 255 );
 
@@ -18214,8 +18214,8 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 		}
 		else
 		{
-			if( pItemProp->IsDebuff() == TRUE )							// 나쁜마법은
-				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// 빨간 색 
+			if( pItemProp->IsDebuff() == TRUE )							// Bad magic is
+				color =  D3DCOLOR_ARGB( 192, 255, 120, 255 );		// Red
 			else
 				color =  D3DCOLOR_ARGB( 192, 255, 255, 255 );
 
@@ -18250,23 +18250,23 @@ void CWndBuffStatus::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bP
 
 		if( pBuff->GetTotal() > 0 )
 		{
-			CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// 남은시간을 초단위로 변환해서 넘겨줌
+			CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it on
 
 			if( ct.GetDays() != 0 )
 			{
-				//str.Format( "\n%.2d:%.2d:%.2d:%.2d", static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
-				str.Format( prj.GetText(TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+				//str.Format( "\n%.2d:%.2d:%.2d:%.2d", static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s 
+				str.Format( prj.GetText(TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s
 			}
 			else
 			{
 // 				if( ct.GetHours() >= 1 )
-// 					str.Format( "\n%.2d:%.2d:%.2d", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+// 					str.Format( "\n%.2d:%.2d:%.2d", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s 
 // 				else
-// 					str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );						// 분초
+// 					str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );						// m:s
 				if( ct.GetHours() >= 1 )
-					str.Format( prj.GetText(TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//시분초 
+					str.Format( prj.GetText(TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s
 				else
-					str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );						// 분초
+					str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );						// m:s
 
 			}
 			RenderOptBuffTime( p2DRender, pInfo->pt, ct, pFontColorWndBuffStatus->m_stBuffSkillTime.GetFontColor() );
@@ -18303,7 +18303,7 @@ void CWndBuffStatus::RenderOptBuffTime(C2DRender *p2DRender, CPoint& point, CTim
 	}
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession related Clienet
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndMixJewel
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18417,7 +18417,7 @@ void CWndMixJewel::OnDraw( C2DRender* p2DRender )
 void CWndMixJewel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	//Ctrl Initialize.
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 
@@ -18467,10 +18467,10 @@ void CWndMixJewel::SetDescription( CHAR* szChar )
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndMixJewel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_MIXJEWEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -18585,7 +18585,7 @@ void CWndMixJewel::SetJewel(FLItemElem* pItemElem)
 				
 				if(extslotcount > 0 && usableitemnum > 0)
 				{
-					if(extslotcount > usableitemnum) //남은 Slot과 사용가능한 Item갯 수를 파악하여 한번에 넣을 갯 수를 지정.
+					if(extslotcount > usableitemnum) //Determine the number to insert at once by checking the remaining Slots and the number of usable Items.
 						insertnum = usableitemnum;
 					else
 						insertnum = extslotcount;
@@ -18727,8 +18727,8 @@ int CWndMixJewel::HitTest( CPoint point )
 
 void CWndMixJewel::ReceiveResult(int nResult)
 {
-	//Server에서 결과를 받으면 초기화를 진행하고 창을 띄운다.
-	//초기화
+	//When the result is received from the Server, initialize and show the window.
+	//Initialize
 	for(int i=0; i<MAX_JEWEL; i++)
 	{
 		m_MatJewel[i].isUse = FALSE;
@@ -18809,16 +18809,16 @@ void CWndMixJewelConfirm::OnDraw( C2DRender* p2DRender )
 void CWndMixJewelConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndText* pText = (CWndText*)GetDlgItem(WIDC_TEXT1);
 	pText->SetString(prj.GetText( TID_GAME_MIXJEWEL_SUCCESS ));
 	
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndMixJewelConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_MIXJEWEL_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndMixJewelConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -18950,7 +18950,7 @@ void CWndItemMix::OnDraw( C2DRender* p2DRender )
 void CWndItemMix::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	//Ctrl Initialize.
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 
@@ -19013,10 +19013,10 @@ void CWndItemMix::SetDescription( CHAR* szChar )
 	}
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndItemMix::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_MIXCOSTUME, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -19220,8 +19220,8 @@ void CWndItemMix::SendPacket()
 
 void CWndItemMix::ReceiveResult(int nResult, int nItemID)
 {
-	//Server에서 결과를 받으면 초기화를 진행하고 창을 띄운다.
-	//초기화
+	//When the result is received from the Server, initialize and show the window.
+	//Initialize
 	for(int i=0; i<MAX_MIXCOSTUME; i++)
 	{
 		m_Material[i].isUse = FALSE;
@@ -19319,17 +19319,17 @@ void CWndItemMixConfirm::OnDraw( C2DRender* p2DRender )
 void CWndItemMixConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_nResultItemID );
 	CWndText* pText = (CWndText*)GetDlgItem(WIDC_TEXT1);
 	pText->SetString( pItemProp->szName );
 	
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndItemMixConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_MIXJEWEL_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndItemMixConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -19399,7 +19399,7 @@ void CWndExtraction::OnDraw( C2DRender* p2DRender )
 void CWndExtraction::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 
@@ -19437,10 +19437,10 @@ void CWndExtraction::OnInitialUpdate()
 */
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndExtraction::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_EXTRACTION, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndExtraction::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -19483,7 +19483,7 @@ BOOL CWndExtraction::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	rect = wndCtrl->rect;
 	if( rect.PtInRect( point ) )
 	{		
-		//무기 아이템만 올려놓을 수 있다.
+		//Only weapon items can be placed.
 		PT_ITEM_SPEC pItemProp;
 		FLItemElem* pTempElem;
 		pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
@@ -19531,7 +19531,7 @@ BOOL CWndExtraction::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	if( nID == WIDC_START )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL)
 		{
 			CWndButton* pButton;
@@ -19560,17 +19560,17 @@ void CWndExtraction::SetDescription( CHAR* szChar )
 
 void CWndExtraction::ReceiveResult(int result, int nCount)
 {
-	//결과 값에 따른 처리
-	//1. 성공 : Destroy Window
-	//2. 실패 : Destroy Window
-	//3. 취소 : 인벤토리 여유 공간 부족 및 기타 에러 사항.
+	//Handling according to the result value
+	//1. Success : Destroy Window
+	//2. Failure : Destroy Window
+	//3. Cancel : Insufficient inventory space and other error cases.
 	
-	// ULTIMATE_SUCCESS : 성공
-	// ULTIMATE_FAILED : 실패
-	// ULTIMATE_CANCEL : 예외 처리
-	// ULTIMATE_ISULTIMATE : 무기가 아니거나 일반, 유니크가 아닐 때
-	// ULTIMATE_INVENTORY : 인벤토리가 부족 할 때
-	// ULTIMATE_ISNOTULTIMATE : 얼터멋 웨폰이 아닐 때
+	// ULTIMATE_SUCCESS : success
+	// ULTIMATE_FAILED : failure
+	// ULTIMATE_CANCEL : exception handling
+	// ULTIMATE_ISULTIMATE : when it is not a weapon, or it is not normal or unique
+	// ULTIMATE_INVENTORY : when the inventory is insufficient
+	// ULTIMATE_ISNOTULTIMATE : when it is not an Ultimate Weapon
 
 	
 	switch(result) 
@@ -19631,7 +19631,7 @@ CWndSmeltJewel::CWndSmeltJewel(WndMode eWndMode) : m_eWndMode(eWndMode)
 
 CWndSmeltJewel::~CWndSmeltJewel()
 {
-// Todo::Model 초기화 필요
+// Todo::Model initialization needed
 //	if(m_pMainItem != NULL)
 //		SAFE_DELETE(m_pMainItem);
 }
@@ -19654,7 +19654,7 @@ void CWndSmeltJewel::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	m_nJewelSlot[0] = WIDC_STATIC1;
 	m_nJewelSlot[1] = WIDC_STATIC2;
 	m_nJewelSlot[2] = WIDC_STATIC3;
@@ -19684,10 +19684,10 @@ void CWndSmeltJewel::OnInitialUpdate()
 	MoveParentCenter();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndSmeltJewel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_JEWEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -19730,14 +19730,14 @@ BOOL CWndSmeltJewel::Process()
 
 	if(m_nStatus == 1) //Start!
 	{
-		if(m_nStatus == 1) //Start버튼 누를 경우 컴퓨터의 선택이 회전하도록 함.
+		if(m_nStatus == 1) //When the Start button is pressed, make the computer's selection rotate.
 		{
 			if(m_nCount > m_nDelay)
 			{
 				m_fAddRot += 4.0f;
 				//( m_fRotate < 1 ) ? m_fRotate = 1 : m_fRotate;
 				
-				if(m_nDelay <= 25 && m_nDelay > 16) //회전이 끊기는 부분에서 플래쉬를 주자.
+				if(m_nDelay <= 25 && m_nDelay > 16) //Give a flash at the point where the rotation stops.
 					m_bFlash = TRUE;
 				
 				if(m_nDelay < 10)
@@ -19795,10 +19795,10 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 	
 	CRect rect = GetClientRect();
 
-	// 뷰포트 세팅 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
-	// 월드 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
@@ -19807,7 +19807,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 	// Color
 	D3DXCOLOR color;
 	
-	// 초기화
+	// Initialize
 	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matTrans);
 	D3DXMatrixIdentity(&matWorld);
@@ -19816,7 +19816,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 	D3DXVECTOR3 vLookatPt(0.0f, 0.0f, 0.0f);
 	D3DXVECTOR3 vUpVec(0.0f, 1.0f, 0.0f);
 
-	// 무기에 따른 Camera Angle조정
+	// Adjust the Camera Angle according to the weapon.
 	if(m_pItemElem->GetProp()->dwItemKind3 == IK3_AXE ||
 		m_pItemElem->GetProp()->dwItemKind3 == IK3_SWD)
 	{
@@ -19879,7 +19879,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 		vLookatPt.z = 0.0f;
 	}
 
-	if(m_nStatus == 1) //Start후 이미지 회전 시 시점을 당기기 위함.
+	if(m_nStatus == 1) //To pull the viewpoint in when the image rotates after Start.
 	{
 		vEyePt.y += m_nEyeYPos;
 	}
@@ -19901,7 +19901,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 
 	LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM1 );
 
-	// 렌더링 위치 설정
+	// Set the rendering position
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
 	viewport.Y      = p2DRender->m_ptOrigin.y + lpFace->rect.top;
 	viewport.Width  = lpFace->rect.Width();
@@ -19918,7 +19918,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 	
-	// 랜더링 
+	// Rendering
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 		
@@ -19932,7 +19932,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 	
-/*	if(m_nStatus == 1) //깜빡임.
+/*	if(m_nStatus == 1) //flashing.
 	{
 		if(m_bFlash)
 		{
@@ -19963,12 +19963,12 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 		for(size_t i=0; i<5; i++)
 		{
 			LPWNDCTRL pWndCtrl = GetWndCtrl( m_nJewelSlot[i] );
-//sun: 12, 무기 피어싱
-			if( i < m_pItemElem->GetUltimatePiercingSize() ) //뚫린 소켓
+//sun: 12, weapon piercing
+			if( i < m_pItemElem->GetUltimatePiercingSize() ) //Drilled socket
 			{
-				if(m_dwJewel[i] != -1) //박힌 보석
+				if(m_dwJewel[i] != -1) //Inserted jewel
 				{
-					if(i != m_nUsableSlot) //새로 박은 보석위에는 색칠하지 않음.
+					if(i != m_nUsableSlot) //Do not color over the newly inserted jewel.
 					{
 						pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndDisableBlue.bmp"), 0xffff00ff );
 						if(pTexture != NULL)
@@ -19986,7 +19986,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 				}
 				else
 				{
-					if(i != m_nUsableSlot) //뚫린 소켓 중 보석을 박을 수 있는 첫번째 슬롯만 빼고 나머지는 회색으로.
+					if(i != m_nUsableSlot) //Of the drilled sockets, gray out all except the first slot into which a jewel can be inserted.
 					{
 						pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndDisableBlack.bmp"), 0xffff00ff );
 						if(pTexture != NULL)
@@ -19995,7 +19995,7 @@ void CWndSmeltJewel::OnDraw( C2DRender* p2DRender )
 					}
 				}
 			}
-			else //안 뚫린 소켓
+			else //Undrilled socket
 			{
 				pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndDisableRed.bmp"), 0xffff00ff );
 				if(pTexture != NULL)
@@ -20050,7 +20050,7 @@ void CWndSmeltJewel::OnUltimateDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{	
 		if( wndCtrl->rect.PtInRect( point ) )
 		{
-			//초기화.
+			//Initialize.
 			if(m_pItemElem != NULL)
 				m_pItemElem->SetExtra(0);
 
@@ -20065,7 +20065,7 @@ void CWndSmeltJewel::OnUltimateDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	 
 	//SetJewel
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 	if(m_pItemElem != NULL && m_pItemElem->GetUltimatePiercingSize() > 0)
 	{
 		if( m_pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE )
@@ -20135,7 +20135,7 @@ void CWndSmeltJewel::OnBarunaDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{	
 		if( wndCtrl->rect.PtInRect( point ) )
 		{
-			//초기화.
+			//Initialize.
 			if(m_pItemElem != NULL)
 				m_pItemElem->SetExtra(0);
 
@@ -20150,7 +20150,7 @@ void CWndSmeltJewel::OnBarunaDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	 
 	//SetJewel
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 	if(m_pItemElem != NULL && m_pItemElem->GetUltimatePiercingSize() > 0)
 	{
 		if( m_pItemElem->GetProp()->dwReferStat1 == BARUNA_D )
@@ -20183,7 +20183,7 @@ void CWndSmeltJewel::OnBarunaDropIcon( LPSHORTCUT pShortcut, CPoint point )
 void CWndSmeltJewel::SetJewel(FLItemElem* pItemElem)
 {
 	//SetJewel
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 	if( m_nStatus == 0 && m_pItemElem != NULL && m_pItemElem->GetUltimatePiercingSize() > 0 )
 	{
 		if( m_eWndMode == WND_ULTIMATE && m_pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE )
@@ -20275,23 +20275,23 @@ BOOL CWndSmeltJewel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 void CWndSmeltJewel::ReceiveResult(int result)
 {
-	//결과 값에 따른 처리
-	//1. 성공 : 초기화
-	//2. 실패 : 초기화
-	//3. 취소 : 기타.
+	//Handling according to the result value
+	//1. Success : Initialize
+	//2. Failure : Initialize
+	//3. Cancel : Other.
 	
 	switch(result) 
 	{
 	case CUltimateWeapon::ULTIMATE_SUCCESS:
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_SUCCESS ) );
 		PLAYSND( "InfUpgradeSuccess.wav" );
-		//초기화.
+		//Initialize.
 		InitializeJewel(m_pItemElem);
 		Destroy();
 		break;
 	case CUltimateWeapon::ULTIMATE_FAILED:
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_FAIL ) );
-		//초기화.
+		//Initialize.
 		InitializeJewel(m_pItemElem);		
 		break;
 	case CUltimateWeapon::ULTIMATE_CANCEL:
@@ -20302,7 +20302,7 @@ void CWndSmeltJewel::ReceiveResult(int result)
 
 void CWndSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 {
-	//기존 데이타 초기화.
+	//Initialize the existing data.
 	m_nJewelCount = 0;
 	m_nUsableSlot = -1;
 	m_objJewelId = -1;
@@ -20312,7 +20312,7 @@ void CWndSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 	for(size_t i=0; i<5; i++)
 	{
 		m_dwJewel[i] = -1;
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 		if(i < m_pItemElem->GetUltimatePiercingSize() )
 		{
 			if(m_pItemElem->GetUltimatePiercingItemID( i ) != 0)
@@ -20323,10 +20323,10 @@ void CWndSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 		}
 	}
 
-	//빈 슬롯이 남았는지 확인하여 사용가능 슬롯 번호 저장.
+	//Check whether empty slots remain and save the usable slot number.
 	int m_nSlot = pItemElem->GetUltimatePiercingSize();
 
-	////빈 슬롯이 남았는지 확인하여 사용가능 슬롯 번호 저장.
+	////Check whether empty slots remain and save the usable slot number.
 	//int m_nSlot = pItemElem->GetGeneralPiercingSize();
 
 	if(m_nJewelCount < m_nSlot)
@@ -20373,7 +20373,7 @@ CWndNewSmeltJewel::CWndNewSmeltJewel(WndMode eWndMode) : m_eWndMode(eWndMode)
 
 CWndNewSmeltJewel::~CWndNewSmeltJewel()
 {
-// Todo::Model 초기화 필요
+// Todo::Model initialization needed
 //	if(m_pMainItem != NULL)
 //		SAFE_DELETE(m_pMainItem);
 }
@@ -20396,7 +20396,7 @@ void CWndNewSmeltJewel::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	m_nJewelSlot[0] = WIDC_STATIC1;
 	m_nJewelSlot[1] = WIDC_STATIC2;
 	m_nJewelSlot[2] = WIDC_STATIC3;
@@ -20429,10 +20429,10 @@ void CWndNewSmeltJewel::OnInitialUpdate()
 	MoveParentCenter();
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndNewSmeltJewel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_JEWEL_NEW, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -20505,12 +20505,12 @@ void CWndNewSmeltJewel::OnDraw( C2DRender* p2DRender )
 	for(size_t i=0; i<5; i++)
 	{
 		LPWNDCTRL pWndCtrl = GetWndCtrl( m_nJewelSlot[i] );
-//sun: 12, 무기 피어싱
-		if( i < m_pItemElem->GetUltimatePiercingSize() ) //뚫린 소켓
+//sun: 12, weapon piercing
+		if( i < m_pItemElem->GetUltimatePiercingSize() ) //Drilled socket
 		{
-			if(m_dwJewel[i] != -1) //박힌 보석
+			if(m_dwJewel[i] != -1) //Inserted jewel
 			{
-				if(i != m_nUsableSlot) //새로 박은 보석위에는 색칠하지 않음.
+				if(i != m_nUsableSlot) //Do not color over the newly inserted jewel.
 				{
 					pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndDisableBlue.bmp"), 0xffff00ff );
 					if(pTexture != NULL)
@@ -20530,7 +20530,7 @@ void CWndNewSmeltJewel::OnDraw( C2DRender* p2DRender )
 			}
 			else
 			{
-				if(i != m_nUsableSlot) //뚫린 소켓 중 보석을 박을 수 있는 첫번째 슬롯만 빼고 나머지는 회색으로.
+				if(i != m_nUsableSlot) //Of the drilled sockets, gray out all except the first slot into which a jewel can be inserted.
 				{
 					pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndDisableBlack.bmp"), 0xffff00ff );
 					if(pTexture != NULL)
@@ -20539,7 +20539,7 @@ void CWndNewSmeltJewel::OnDraw( C2DRender* p2DRender )
 				}
 			}
 		}
-		else //안 뚫린 소켓
+		else //Undrilled socket
 		{
 			/*pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndDisableRed.bmp"), 0xffff00ff );
 			if(pTexture != NULL)
@@ -20573,7 +20573,7 @@ void CWndNewSmeltJewel::OnCostumeDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{	
 		if( wndMainCtrl->rect.PtInRect( point ) )
 		{
-			//초기화.
+			//Initialize.
 			if(m_pItemElem != NULL)
 				m_pItemElem->SetExtra(0);
 
@@ -20591,7 +20591,7 @@ void CWndNewSmeltJewel::OnCostumeDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	 
 	
 	//SetJewel
-// 코스튬 피어싱
+// Costume piercing
 	if(m_pItemElem != NULL && m_pItemElem->GetUltimatePiercingSize() > 0)
 	{
 		if(pItemElem && (pItemElem->m_dwItemId == ITEM_INDEX( 25338, II_GEN_MAT_GARNET ) || 
@@ -20628,7 +20628,7 @@ void CWndNewSmeltJewel::SetJewel(FLItemElem* pItemElem)
 	{
 		if(pItemElem->GetProp()->IsCostumeEnhanceParts())
 		{	
-			//초기화.
+			//Initialize.
 			if(m_pItemElem != NULL)
 				m_pItemElem->SetExtra(0);
 
@@ -20746,23 +20746,23 @@ void CWndNewSmeltJewel::SendPacket()
 
 void CWndNewSmeltJewel::ReceiveResult(int result)
 {
-	//결과 값에 따른 처리
-	//1. 성공 : 초기화
-	//2. 실패 : 초기화
-	//3. 취소 : 기타.
+	//Handling according to the result value
+	//1. Success : Initialize
+	//2. Failure : Initialize
+	//3. Cancel : Other.
 	
 	//switch(result) 
 	//{
 	//case CUltimateWeapon::ULTIMATE_SUCCESS:
 	//	g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_SUCCESS ) );
 	//	PLAYSND( "InfUpgradeSuccess.wav" );
-	//	//초기화.
+	//	//Initialize.
 	//	InitializeJewel(m_pItemElem);
 	//	Destroy();
 	//	break;
 	//case CUltimateWeapon::ULTIMATE_FAILED:
 	//	g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_FAIL ) );
-	//	//초기화.
+	//	//Initialize.
 	//	InitializeJewel(m_pItemElem);		
 	//	break;
 	//case CUltimateWeapon::ULTIMATE_CANCEL:
@@ -20773,21 +20773,21 @@ void CWndNewSmeltJewel::ReceiveResult(int result)
 	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_SUCCESS ) );
 		PLAYSND( "InfUpgradeSuccess.wav" );
-		//	//초기화.
+		//	//Initialize.
 		InitializeJewel(m_pItemElem);
 		Destroy();
 	}
 	else
 	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SMELTJEWEL_FAIL ) );
-	//	//초기화.
+	//	//Initialize.
 		InitializeJewel(m_pItemElem);
 	}
 }
 
 void CWndNewSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 {
-	//기존 데이타 초기화.
+	//Initialize the existing data.
 	m_nJewelCount = 0;
 	m_nUsableSlot = -1;
 	m_objJewelId = -1;
@@ -20797,7 +20797,7 @@ void CWndNewSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 	for(size_t i=0; i<5; i++)
 	{
 		m_dwJewel[i] = -1;
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 		if(i < m_pItemElem->GetUltimatePiercingSize() )
 		{
 			if(m_pItemElem->GetUltimatePiercingItemID( i ) != 0)
@@ -20808,10 +20808,10 @@ void CWndNewSmeltJewel::InitializeJewel(FLItemElem* pItemElem)
 		}
 	}
 
-	//빈 슬롯이 남았는지 확인하여 사용가능 슬롯 번호 저장.
+	//Check whether empty slots remain and save the usable slot number.
 	int m_nSlot = pItemElem->GetUltimatePiercingSize();
 
-	////빈 슬롯이 남았는지 확인하여 사용가능 슬롯 번호 저장.
+	////Check whether empty slots remain and save the usable slot number.
 	//int m_nSlot = pItemElem->GetGeneralPiercingSize();
 
 	if(m_nJewelCount < m_nSlot)
@@ -20905,7 +20905,7 @@ void CWndChangeWeapon::OnDraw( C2DRender* p2DRender )
 void CWndChangeWeapon::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 
@@ -20948,10 +20948,10 @@ void CWndChangeWeapon::OnInitialUpdate()
 */
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndChangeWeapon::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_CHANGEWEAPON, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndChangeWeapon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -21052,13 +21052,13 @@ BOOL CWndChangeWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		{
 			pItemProp = pTempElem->GetProp();
 
-			if( pItemProp->dwItemKind1 == IK1_WEAPON && pItemProp->nMinLimitLevel >= 60 ) //60레벨 제한 이상 무기만 적용
+			if( pItemProp->dwItemKind1 == IK1_WEAPON && pItemProp->nMinLimitLevel >= 60 ) //Applies only to weapons at or above the level 60 limit
 			{
-				if(m_nWeaponType == pItemProp->dwReferStat1) //창에 따라 유니크인지 일반인지를 확인한다.
+				if(m_nWeaponType == pItemProp->dwReferStat1) //Check whether it is unique or normal depending on the window.
 				{
 					if(m_nWeaponType == WEAPON_UNIQUE)
 					{
-						if(pTempElem->GetAbilityOption() >= 10) //유니크 무기의 경우 +10 이상인지를 확인 한다.
+						if(pTempElem->GetAbilityOption() >= 10) //For unique weapons, check whether it is +10 or higher.
 						{
 							m_pWItemElem = pTempElem;
 							m_pWItemElem->SetExtra(m_pWItemElem->GetExtra()+1);
@@ -21110,13 +21110,13 @@ void CWndChangeWeapon::SetItem(FLItemElem* pItemElem)
 		
 		if(m_pWItemElem == NULL && pProp->dwItemKind1 == IK1_WEAPON)
 		{
-			if(pProp->nMinLimitLevel >= 60) //60레벨 제한 이상 무기만 적용
+			if(pProp->nMinLimitLevel >= 60) //Applies only to weapons at or above the level 60 limit
 			{
-				if(m_nWeaponType == pProp->dwReferStat1) //창에 따라 유니크인지 일반인지를 확인한다.
+				if(m_nWeaponType == pProp->dwReferStat1) //Check whether it is unique or normal depending on the window.
 				{
 					if(m_nWeaponType == WEAPON_UNIQUE)
 					{
-						if(pItemElem->GetAbilityOption() >= 10) //유니크 무기의 경우 +10 이상인지를 확인 한다.
+						if(pItemElem->GetAbilityOption() >= 10) //For unique weapons, check whether it is +10 or higher.
 						{
 							m_pWItemElem = pItemElem;
 							m_pWItemElem->SetExtra(m_pWItemElem->GetExtra()+1);
@@ -21169,7 +21169,7 @@ BOOL CWndChangeWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 { 
 	if( nID == WIDC_START )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(!m_bIsSendChange && m_pWItemElem != NULL && m_pJItemElem[0] != NULL && m_pJItemElem[1] != NULL)
 		{
 			CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
@@ -21217,10 +21217,10 @@ void CWndChangeWeapon::SetDescription( CHAR* szChar )
 
 void CWndChangeWeapon::ReceiveResult(int result)
 {
-	//결과 값에 따른 처리
-	//1. 성공 : Destroy Window
-	//2. 실패 : Destroy Window
-	//3. 취소 : 인벤토리 여유 공간 부족 및 기타 에러 사항.
+	//Handling according to the result value
+	//1. Success : Destroy Window
+	//2. Failure : Destroy Window
+	//3. Cancel : Insufficient inventory space and other error cases.
 	
 	switch(result) 
 	{
@@ -21286,17 +21286,17 @@ void CWndRemoveJewelConfirm::OnDraw( C2DRender* p2DRender )
 void CWndRemoveJewelConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pText->m_string.AddParsingString( prj.GetText( TID_GAME_REMOVEJEWEL ) );
 	pText->ResetString();
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRemoveJewelConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 {
 	m_pInventory = (CWndInventory*)pWndParent;
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_REMOVE_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndRemoveJewelConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -21319,7 +21319,7 @@ BOOL CWndRemoveJewelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 	{
 		if(m_pInventory != NULL)
 		{
-			// 인첸트가 되는 아이템 - 방어구 등등
+			// Items that can be enchanted - armor, etc.
 			m_pInventory->m_pUpgradeItem = m_pUpgradeItem;
 			m_pInventory->m_dwEnchantWaitTime = g_tmCurrent + ENCHANTWAITTIME;
 		}
@@ -21340,7 +21340,7 @@ void CWndRemoveJewelConfirm::SetItem(FLItemBase*	m_pItem)
 }
 
 
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndHeroSkillUp Class
@@ -21430,7 +21430,7 @@ void CWndHeroSkillUp::OnDraw( C2DRender* p2DRender )
 void CWndHeroSkillUp::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_OK);
 	pButton->EnableWindow(FALSE);
@@ -21477,10 +21477,10 @@ void CWndHeroSkillUp::OnInitialUpdate()
 */
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndHeroSkillUp::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HERO_SKILLUP, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndHeroSkillUp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -21534,7 +21534,7 @@ BOOL CWndHeroSkillUp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if(!m_bSendHeroSkillup)
 		{
-			//서버로 시작을 알린다.
+			//Notify the server of the start.
 			BOOL checkall = TRUE;
 			OBJID itemobjId[5];
 			for(int i=0; i<5; i++)
@@ -21688,7 +21688,7 @@ void CWndHeavenTower::OnDraw( C2DRender* p2DRender )
 		
 		rect.top += m_nChoiceNum * m_nGap + m_nListOffset;
 		rect.bottom += m_nChoiceNum * m_nGap + m_nListOffset;
-		//영어 때문에 창 크기 늘임
+		//Increased the window size because of English
 		rect.right += 80;
 		p2DRender->RenderFillRect( rect, color );
 	}
@@ -21752,7 +21752,7 @@ void CWndHeavenTower::InitText()
 void CWndHeavenTower::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	InitText();
 
@@ -21765,10 +21765,10 @@ void CWndHeavenTower::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndHeavenTower::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HEAVEN_TOWER, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -21849,7 +21849,7 @@ void CWndHeavenTower::InitWnd()
 		rect.bottom = rect.top + m_nListCount * m_nGap + 10;
 		nListBoxBottom = rect.bottom;
 		nListBoxHeight = rect.bottom - rect.top;
-		//영어 때문에 창 크기 늘임
+		//Increased the window size because of English
 		rect.right += 80;
 
 		pWndList->SetWndRect(rect);
@@ -21861,7 +21861,7 @@ void CWndHeavenTower::InitWnd()
 		SetWndRect(rect);
 	}
 
-	//영어 때문에 창 크기 늘임
+	//Increased the window size because of English
 	//Window
 	rect = GetWindowRect(TRUE);
 	rect.right += 80;
@@ -21918,7 +21918,7 @@ BOOL CWndHeavenTowerEntranceConfirm::OnChildNotify( UINT message, UINT nID, LRES
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }
 
-//sun: 10, 속성제련 제거(10차로 변경)
+//sun: 10, element refinement removed (changed to 10th)
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndRemoveAttribute Class
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -21968,7 +21968,7 @@ void CWndRemoveAttribute::OnDraw( C2DRender* p2DRender )
 void CWndRemoveAttribute::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 
@@ -21985,10 +21985,10 @@ void CWndRemoveAttribute::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRemoveAttribute::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_REMOVE_ATTRIBUTE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -22033,7 +22033,7 @@ BOOL CWndRemoveAttribute::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	rect = wndCtrl->rect;
 	if( rect.PtInRect( point ) )
 	{		
-		//속성제련이 된 무기만 올려놓을 수 있다.
+		//Only weapons that have been element-refined can be placed.
 		PT_ITEM_SPEC pItemProp;
 		FLItemElem* pTempElem;
 		pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
@@ -22148,16 +22148,16 @@ void CWndRemoveAttributeConfirm::OnDraw( C2DRender* p2DRender )
 void CWndRemoveAttributeConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pText->m_string.AddParsingString( prj.GetText( TID_GAME_REMOVE_ATTRIBUTE ) );
 	pText->ResetString();	
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRemoveAttributeConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 {
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_REMOVE_ATTRIBUTE_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndRemoveAttributeConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -22195,7 +22195,7 @@ BOOL CWndRemoveAttributeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT*
 
 
 
-//sun: 11, 피어싱 옵션 제거
+//sun: 11, piercing option removed
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndRemovePiercing Class
@@ -22248,7 +22248,7 @@ void CWndRemovePiercing::OnDraw( C2DRender* p2DRender )
 			if(m_pTexture != NULL)
 				m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top + nPlusY ) );
 			
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 			size_t nMaxPiercing;
 			CRect rect;
 			LPWNDCTRL lpWndCtrl;
@@ -22331,7 +22331,7 @@ void CWndRemovePiercing::OnDraw( C2DRender* p2DRender )
 void CWndRemovePiercing::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	if(m_eWndMode == WND_GENERAL )
 	{
@@ -22358,7 +22358,7 @@ void CWndRemovePiercing::OnInitialUpdate()
 	SetDescription(NULL);
 
 	
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 	m_nInfoSlot[0] = WIDC_STATIC_PIERCING1;
 	m_nInfoSlot[1] = WIDC_STATIC_PIERCING2;
 	m_nInfoSlot[2] = WIDC_STATIC_PIERCING3;
@@ -22372,11 +22372,11 @@ void CWndRemovePiercing::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRemovePiercing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+	// Open the window with the resource set up in Daisy.
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_REMOVE_PIERCING_EX, 0, CPoint( 0, 0 ), pWndParent );
 
 } 
@@ -22437,7 +22437,7 @@ void CWndRemovePiercing::OnLButtonDblClk( UINT nFlags, CPoint point )
 #endif
 }
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 void CWndRemovePiercing::OnMouseWndSurface(CPoint point)
 {
 	CRect rect;
@@ -22477,7 +22477,7 @@ BOOL CWndRemovePiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					return FALSE;
 			}
 #endif
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 			if( pTempElem->IsPierceAble() && pTempElem->GetGeneralPiercingItemID( 0 ) != 0 && !pTempElem->IsEatPet() )
 			{
 				m_pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
@@ -22488,7 +22488,7 @@ BOOL CWndRemovePiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else
 			{
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 				g_WndMng.PutString( prj.GetText( TID_GAME_REMOVE_PIERCING_ERROR_EX ), NULL, prj.GetTextColor( TID_GAME_REMOVE_PIERCING_ERROR_EX ) );
 				return FALSE;
 			}
@@ -22509,7 +22509,7 @@ BOOL CWndRemovePiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if(m_pItemElem != NULL && pTempElem != NULL)
 			{
 				pItemProp = pTempElem->GetProp();
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 				if( pTempElem->GetProp()->dwItemKind3 == IK3_BARUNA_GEN_PIC_MAT_CANCEL )
 				{
 					m_pMaterial = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
@@ -22519,7 +22519,7 @@ BOOL CWndRemovePiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				}
 				else
 				{
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 					g_WndMng.PutString( prj.GetText( TID_GAME_REMOVE_PIERCING_ERROR_EX ), NULL, prj.GetTextColor( TID_GAME_REMOVE_PIERCING_ERROR_EX ) );
 					return FALSE;
 				}
@@ -22546,7 +22546,7 @@ BOOL CWndRemovePiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	return TRUE;
 }
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 void CWndRemovePiercing::SetItem(FLItemElem* pItemElem)
 {
 	if(m_pItemElem == NULL && pItemElem != NULL)
@@ -22564,7 +22564,7 @@ void CWndRemovePiercing::SetItem(FLItemElem* pItemElem)
 				return;
 		}
 #endif
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 		if( pItemElem->IsPierceAble() && pItemElem->GetGeneralPiercingItemID( 0 ) != 0 )
 		{
 			m_pItemElem = pItemElem;
@@ -22575,7 +22575,7 @@ void CWndRemovePiercing::SetItem(FLItemElem* pItemElem)
 		}
 		else
 		{
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 			g_WndMng.PutString( prj.GetText( TID_GAME_REMOVE_PIERCING_ERROR_EX ), NULL, prj.GetTextColor( TID_GAME_REMOVE_PIERCING_ERROR_EX ) );			
 			return;
 		}
@@ -22585,7 +22585,7 @@ void CWndRemovePiercing::SetItem(FLItemElem* pItemElem)
 	{
 		if(m_pItemElem != NULL && pItemElem != NULL)
 		{
-//sun: 12, 무기 피어싱
+//sun: 12, weapon piercing
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_BARUNA_GEN_PIC_MAT_CANCEL )
 			{
 				m_pMaterial = pItemElem;
@@ -22619,7 +22619,7 @@ BOOL CWndRemovePiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 { 
 	if( nID == WIDC_START )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL && !m_pItemElem->IsEatPet() )
 		{
 			CWndButton* pButton;
@@ -22653,7 +22653,7 @@ void CWndRemovePiercing::SetDescription( CHAR* szChar )
 	}
 }
 
-//sun: 12, 피어싱 제거 창 개선 및 얼터멋 보석 제거 창 추가
+//sun: 12, Improved piercing removal window and added Ultimate jewel removal window
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndRemoveJewel Class
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -22745,47 +22745,47 @@ void CWndRemoveJewel::DrawUltimate( C2DRender* p2DRender )
 				CString DstText;
 				DWORD dwColorbuf;
 				
-				if(m_nJewelID[i] >= ITEM_INDEX( 2037, II_GEN_MAT_DIAMOND01 ) && m_nJewelID[i] <= ITEM_INDEX( 2041, II_GEN_MAT_TOPAZ01 ) ) //HP 상승
+				if(m_nJewelID[i] >= ITEM_INDEX( 2037, II_GEN_MAT_DIAMOND01 ) && m_nJewelID[i] <= ITEM_INDEX( 2041, II_GEN_MAT_TOPAZ01 ) ) //HP increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt1;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_HP_MAX) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2042, II_GEN_MAT_DIAMOND02 ) && m_nJewelID[i] <= ITEM_INDEX( 2046, II_GEN_MAT_TOPAZ02) ) //공격력 상승
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2042, II_GEN_MAT_DIAMOND02 ) && m_nJewelID[i] <= ITEM_INDEX( 2046, II_GEN_MAT_TOPAZ02) ) //Attack power increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt2;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_ATKPOWER) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2047, II_GEN_MAT_DIAMOND03 ) && m_nJewelID[i] <= ITEM_INDEX( 2051, II_GEN_MAT_TOPAZ03 ) ) //방어력 상승
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2047, II_GEN_MAT_DIAMOND03 ) && m_nJewelID[i] <= ITEM_INDEX( 2051, II_GEN_MAT_TOPAZ03 ) ) //Defense increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt3;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_ADJDEF) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2052, II_GEN_MAT_DIAMOND04 ) && m_nJewelID[i] <= ITEM_INDEX( 2056, II_GEN_MAT_TOPAZ04 ) ) //흡혈
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2052, II_GEN_MAT_DIAMOND04 ) && m_nJewelID[i] <= ITEM_INDEX( 2056, II_GEN_MAT_TOPAZ04 ) ) //Life steal
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt4;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_MELEE_STEALHP) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2057, II_GEN_MAT_DIAMOND05 ) && m_nJewelID[i] <= ITEM_INDEX( 2061, II_GEN_MAT_TOPAZ05 ) ) //PvP시 대미지 증가
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2057, II_GEN_MAT_DIAMOND05 ) && m_nJewelID[i] <= ITEM_INDEX( 2061, II_GEN_MAT_TOPAZ05 ) ) //Damage increase in PvP
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt5;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_PVP_DMG) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2062, II_GEN_MAT_DIAMOND06 ) && m_nJewelID[i] <= ITEM_INDEX( 2066, II_GEN_MAT_TOPAZ06 ) ) //힘증가
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2062, II_GEN_MAT_DIAMOND06 ) && m_nJewelID[i] <= ITEM_INDEX( 2066, II_GEN_MAT_TOPAZ06 ) ) //Strength increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt6;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_STR) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX(2067, II_GEN_MAT_DIAMOND07 ) && m_nJewelID[i] <= ITEM_INDEX( 2071, II_GEN_MAT_TOPAZ07 ) ) //체력증가
+				else if(m_nJewelID[i] >= ITEM_INDEX(2067, II_GEN_MAT_DIAMOND07 ) && m_nJewelID[i] <= ITEM_INDEX( 2071, II_GEN_MAT_TOPAZ07 ) ) //Stamina increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt7;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_STA) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2072, II_GEN_MAT_DIAMOND08 ) && m_nJewelID[i] <= ITEM_INDEX( 2076, II_GEN_MAT_TOPAZ08 ) ) //민첩증가
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2072, II_GEN_MAT_DIAMOND08 ) && m_nJewelID[i] <= ITEM_INDEX( 2076, II_GEN_MAT_TOPAZ08 ) ) //Dexterity increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt8;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DEX) );
 				}
-				else if(m_nJewelID[i] >= ITEM_INDEX( 2077, II_GEN_MAT_DIAMOND09 ) && m_nJewelID[i] <= ITEM_INDEX( 2081, II_GEN_MAT_TOPAZ09 ) ) //지능증가
+				else if(m_nJewelID[i] >= ITEM_INDEX( 2077, II_GEN_MAT_DIAMOND09 ) && m_nJewelID[i] <= ITEM_INDEX( 2081, II_GEN_MAT_TOPAZ09 ) ) //Intelligence increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_INT) );
@@ -22845,62 +22845,62 @@ void CWndRemoveJewel::DrawCostume( C2DRender* p2DRender )
 				CString DstText;
 				DWORD dwColorbuf;
 				
-				if(m_nJewelID[i] == DST_ATKPOWER ) //공격력 상승
+				if(m_nJewelID[i] == DST_ATKPOWER ) //Attack power increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt2;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_ATKPOWER) );
 				}
-				else if(m_nJewelID[i] == DST_ADJDEF ) //방어력 상승
+				else if(m_nJewelID[i] == DST_ADJDEF ) //Defense increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt3;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_ADJDEF) );
 				}
-				else if(m_nJewelID[i] == DST_MELEE_STEALHP ) //흡혈
+				else if(m_nJewelID[i] == DST_MELEE_STEALHP ) //Life steal
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt4;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_MELEE_STEALHP) );
 				}
-				else if(m_nJewelID[i] == DST_PVP_DMG ) //PvP시 대미지 증가
+				else if(m_nJewelID[i] == DST_PVP_DMG ) //Damage increase in PvP
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt5;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_PVP_DMG) );
 				}
-				else if(m_nJewelID[i] == DST_STR ) //힘증가
+				else if(m_nJewelID[i] == DST_STR ) //Strength increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt6;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_STR) );
 				}
-				else if(m_nJewelID[i] == DST_STA ) //체력증가
+				else if(m_nJewelID[i] == DST_STA ) //Stamina increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt7;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_STA) );
 				}
-				else if(m_nJewelID[i] == DST_DEX ) //민첩증가
+				else if(m_nJewelID[i] == DST_DEX ) //Dexterity increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt8;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DEX) );
 				}
-				else if(m_nJewelID[i] == DST_INT ) //지능증가
+				else if(m_nJewelID[i] == DST_INT ) //Intelligence increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_INT) );
 				}
-				else if(m_nJewelID[i] == DST_ATTACKSPEED_RATE ) //공격속도증가
+				else if(m_nJewelID[i] == DST_ATTACKSPEED_RATE ) //Attack speed increase
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_ATTACKSPEED_RATE) );
 				}
-				else if(m_nJewelID[i] == DST_SPELL_RATE ) //마법 시전 시간 감소율
+				else if(m_nJewelID[i] == DST_SPELL_RATE ) //Magic casting time reduction rate
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_TOOLTIP_DST_SPELL_RATE) );
 				}
-				else if(m_nJewelID[i] == DST_BLOCK_RANGE ) //원거리 블록율
+				else if(m_nJewelID[i] == DST_BLOCK_RANGE ) //Ranged block rate
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_GAME_TOOLTIP_BLOCKRANGE) );
 				}
-				else if(m_nJewelID[i] == DST_BLOCK_MELEE ) //근거리 블록율
+				else if(m_nJewelID[i] == DST_BLOCK_MELEE ) //Melee block rate
 				{
 					dwColorbuf = g_WndMng.dwItemColor[g_Option.m_nToolTipText].dwAddedOpt9;
 					DstText.Format( "%s", prj.GetText(TID_GAME_TOOLTIP_BLOCK) );
@@ -22917,7 +22917,7 @@ void CWndRemoveJewel::DrawCostume( C2DRender* p2DRender )
 void CWndRemoveJewel::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	PT_ITEM_SPEC pItemProp;
 
@@ -22976,10 +22976,10 @@ void CWndRemoveJewel::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndRemoveJewel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_REMOVE_JEWEL, 0, CPoint( 0, 0 ), pWndParent );
 } 
 BOOL CWndRemoveJewel::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
@@ -23049,7 +23049,7 @@ void CWndRemoveJewel::OnMouseWndSurface(CPoint point)
 	{
 		ClientToScreen( &point );
 		ClientToScreen( &rect );
-		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText), rect, point );	// 얼터멋 웨폰 보석 옵션 제거를 원하는 아이템을 올려놓으세요.
+		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText), rect, point );	// Place the item from which you want to remove the Ultimate Weapon jewel options.
 	}
 
 	wndCtrl = GetWndCtrl( WIDC_PIC_SLOT1 );
@@ -23058,7 +23058,7 @@ void CWndRemoveJewel::OnMouseWndSurface(CPoint point)
 	{
 		ClientToScreen( &point );
 		ClientToScreen( &rect );
-		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText+1), rect, point );	// 보석옵션 제거를 위해서 문스톤을 올려놓는 공간입니다.
+		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText+1), rect, point );	// This is the space where you place a moonstone to remove the jewel options.
 	}
 
 	wndCtrl = GetWndCtrl( WIDC_JEWEL_SLOT1 );
@@ -23071,7 +23071,7 @@ void CWndRemoveJewel::OnMouseWndSurface(CPoint point)
 	{		
 		ClientToScreen( &point );
 		ClientToScreen( &rect );
-		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText+2), rect, point );	// 해당 얼터멋 웨폰에 적용되어 있는 옵션의 순서이며, 아래쪽에 있을수록 최근에 적용시킨 옵션 입니다.
+		g_toolTip.PutToolTip( (DWORD)this, prj.GetText(nText+2), rect, point );	// This is the order of the options applied to that Ultimate Weapon; the lower ones are the most recently applied options.
 	}
 }
 
@@ -23330,7 +23330,7 @@ BOOL CWndRemoveJewel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	if( nID == WIDC_START )
 	{
-		//서버로 시작을 알린다.
+		//Notify the server of the start.
 		if(m_pItemElem != NULL && m_pMaterial != NULL)
 		{
 			CWndButton* pButton;
@@ -23392,7 +23392,7 @@ void CWndRemoveJewel::SendPacket()
 }
 
 
-//sun:13, 제련 확장(속성, 일반)
+//sun:13, refinement expansion (element, normal)
 
 //////////////////////////////////////////////////////////////////////////
 // Change Attribute Window
@@ -23418,7 +23418,7 @@ CWndChangeAttribute::~CWndChangeAttribute()
 void CWndChangeAttribute::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -23450,7 +23450,7 @@ void CWndChangeAttribute::OnInitialUpdate()
 
 BOOL CWndChangeAttribute::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGE_ATTRIBUTE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -23652,7 +23652,7 @@ void CWndChangeAttribute::OnLButtonDblClk( UINT nFlags, CPoint point )
 }
 
 
-//sun: 13, 커플 시스템
+//sun: 13, couple system
 
 //////////////////////////////////////////////////////////////////////////
 // Couple Message Window
@@ -23785,7 +23785,7 @@ BOOL CWndCoupleTabInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	{
 		if(m_pCouple)
 		{
-			// 프러포즈 해제 메세지 창 출력
+			// Show the proposal-cancel message window
 			if(g_WndMng.m_pWndCoupleMessage)
 				SAFE_DELETE(g_WndMng.m_pWndCoupleMessage);
 
@@ -23884,7 +23884,7 @@ void CWndCoupleTabInfo::OnDraw(C2DRender* p2DRender)
 				if( prj.m_aJob[ pData->data.nJob ].dwJobType == JTYPE_MASTER )
 				{
 					int nMasterIndex = 27;
-					if(/*m_nLevel >= 60 && */pData->data.nLevel < 70) //Level Down될 경우를 생각해서 주석처리.
+					if(/*m_nLevel >= 60 && */pData->data.nLevel < 70) //Commented out in consideration of Level Down.
 						nMasterIndex = 27;
 					else if(pData->data.nLevel >= 70 && pData->data.nLevel < 80)
 						nMasterIndex = 28;
@@ -23908,7 +23908,7 @@ void CWndCoupleTabInfo::OnDraw(C2DRender* p2DRender)
 
 		float fRate = CCoupleProperty::Instance()->GetExperienceRate( m_pCouple->GetLevel(), m_pCouple->GetExperience() );
 
-		//처음에 게이지 안차서 보정
+		//Correction because the gauge was not full at first
 		if(fRate > 0.00f && fRate < 0.04f)
 			fRate = 0.05f;
 		else if(fRate >= 0.04f && fRate <= 0.075f)
@@ -23968,7 +23968,7 @@ CWndCoupleTabSkill::~CWndCoupleTabSkill()
 void CWndCoupleTabSkill::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
 	
 	CScript scanner;
@@ -23989,7 +23989,7 @@ void CWndCoupleTabSkill::OnInitialUpdate()
 
 BOOL CWndCoupleTabSkill::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COUPLE_TAB_SKILL, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -24086,7 +24086,7 @@ CWndCoupleManager::~CWndCoupleManager()
 void CWndCoupleManager::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	if(pWndTabCtrl)
 	{
@@ -24117,7 +24117,7 @@ void CWndCoupleManager::OnInitialUpdate()
 
 BOOL CWndCoupleManager::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COUPLE_MAIN, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -24140,7 +24140,7 @@ CWndFunnyCoinConfirm::~CWndFunnyCoinConfirm()
 void CWndFunnyCoinConfirm::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 
 	if(m_pItemElem != NULL)
 	{
@@ -24160,10 +24160,10 @@ void CWndFunnyCoinConfirm::OnInitialUpdate()
 
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndFunnyCoinConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_FUNNYCOIN_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -24249,17 +24249,17 @@ CWndSmeltSafety::~CWndSmeltSafety()
 		pWndInventory->CISetDieFlag_ItemCtrl( FALSE );
 }
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndSmeltSafety::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 {
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SMELT_SAFETY, 0, CPoint( 0, 0 ), pWndParent );
 }
 
 void CWndSmeltSafety::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	// 여기에 코딩하세요
+	// Code here
 
 	int StaticMaterialID[SMELT_MAX] = {WIDC_STATIC11, WIDC_STATIC12, WIDC_STATIC13, WIDC_STATIC14, WIDC_STATIC15, WIDC_STATIC16,
 								WIDC_STATIC17, WIDC_STATIC18, WIDC_STATIC19, WIDC_STATIC20};
@@ -24622,7 +24622,7 @@ BOOL CWndSmeltSafety::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 			if(m_pItemElem == NULL)
 			{
-				// 먼저 안전 제련을 시도할 아이템을 등록해야 합니다.
+				// You must first register the item you want to try safe refinement on.
 				g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR07), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR07));
 				break;
 			}
@@ -24657,12 +24657,12 @@ BOOL CWndSmeltSafety::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				if(GetNowSmeltValue() == GetDefaultMaxSmeltValue())
 				{
-					// 이미 최대치까지 제련되어 더 이상 제련할 수 없습니다.
+					// It has already been refined to the maximum and cannot be refined any further.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR13), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR13));
 				}
 				else if(m_nCurrentSmeltNumber >= SMELT_MAX)
 				{
-					// 제련 공간이 부족합니다. 계속 제련하기를 원하시면 Reset 버튼을 눌러 초기화해야 합니다.
+					// There is not enough refinement space. To continue refining, you must press the Reset button to initialize.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR15), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR15));
 				}
 				else if(m_nMaterialCount <= m_nCurrentSmeltNumber || m_nScroll1Count <= m_nCurrentSmeltNumber)
@@ -24673,38 +24673,38 @@ BOOL CWndSmeltSafety::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						{
 							if(m_pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE)
 							{
-								// 오리칼쿰과 일반 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+								// This cannot be performed unless at least one each of Orichalcum and a normal protection scroll is registered.
 								g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR08), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR08));
 							}
 							else
 							{
-								// 빛나는 오리칼쿰과 최상급 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+								// This cannot be performed unless at least one each of Shining Orichalcum and a top-grade protection scroll is registered.
 								g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR09), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR09));
 							}
 							break;
 						}
 					case WND_ACCESSARY:
 						{
-							// 문스톤과 액세서리 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+							// This cannot be performed unless at least one each of Moonstone and an accessory protection scroll is registered.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR10), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR10));
 							break;
 						}
 					case WND_PIERCING:
 						{
-							// 문스톤과 피어싱 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+							// This cannot be performed unless at least one each of Moonstone and a piercing protection scroll is registered.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR11), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR11));
 							break;
 						}
 					case WND_ELEMENT:
 						{
-							// 속성 카드와 일반 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+							// This cannot be performed unless at least one each of an element card and a normal protection scroll is registered.
 							g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR20 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR20 ) );
 							break;
 						}
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 					case WND_COSTUME:
 						{
-							// 번개석과 코스튬 보호의 두루마리가 하나라도 등록된 상태가 아니면 수행할 수 없습니다.
+							// This cannot be performed unless at least one each of a lightning stone and a costume protection scroll is registered.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR21), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR21));
 							break;
 						}
@@ -24714,7 +24714,7 @@ BOOL CWndSmeltSafety::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				else if(GetNowSmeltValue() >= atoi(pWndEdit->GetString()))
 				{
-					// 제련을 수행할 수 없는 조건입니다.
+					// These are conditions under which refinement cannot be performed.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR14), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR14));
 				}
 			}
@@ -24827,7 +24827,7 @@ void CWndSmeltSafety::OnLButtonDblClk( UINT nFlags, CPoint point )
 	CRect rect = pWndStatic->GetWndRect();
 	if(rect.PtInRect(point))
 	{
-		// 제련 아이템을 더블클릭하면 Reset 버튼으로 포커스를 강제로 옮긴다
+		// When the refinement item is double-clicked, the focus is forcibly moved to the Reset button
 		CWndBase* pWndResetButtonBase = GetDlgItem(WIDC_BUTTON_RESET);
 		FLASSERT(pWndResetButtonBase != NULL);
 		pWndResetButtonBase->SetFocus();
@@ -24986,7 +24986,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 
 	if(m_bStart != FALSE)
 	{
-		// 안전 제련 도중에는 아이템을 등록할 수 없습니다.
+		// Items cannot be registered during safe refinement.
 		g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR12), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR12));
 		return;
 	}
@@ -24997,7 +24997,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 
 	
 
-	if(m_pItemElem == NULL) // 제련 아이템이 올려져 있지 않으면
+	if(m_pItemElem == NULL) // If there is no refinement item placed
 	{
 		BOOL bAcceptableItem = FALSE;
 		switch(m_eWndMode)
@@ -25009,7 +25009,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				{
 					if( !pItemProp->IsBaruna() )
 					{
-						// 제련할 수 없는 아이템입니다.
+						// This item cannot be refined.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 						return;
 					}
@@ -25018,7 +25018,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				{
 					if( pItemProp->IsBaruna() )
 					{
-						// 제련할 수 없는 아이템입니다.
+						// This item cannot be refined.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 						return;
 					}
@@ -25030,21 +25030,21 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				}
 				else
 				{
-					// 제련할 수 없는 아이템입니다.
+					// This item cannot be refined.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 				}
 				break;
 			}
 		case WND_ACCESSARY:
 			{
-				//if( pItemElem->IsCollector(TRUE) || pItemProp->dwItemKind2 == IK2_JEWELRY)		//gmpbigsun( 20111129 ) : 콜렉터 제외됨.
+				//if( pItemElem->IsCollector(TRUE) || pItemProp->dwItemKind2 == IK2_JEWELRY)		//gmpbigsun( 20111129 ) : Collector excluded.
 				if( pItemProp->dwItemKind2 == IK2_JEWELRY)
 				{
 					bAcceptableItem = TRUE;
 				}
 				else
 				{
-					// 제련할 수 없는 아이템입니다.
+					// This item cannot be refined.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 				}
 				break;
@@ -25056,7 +25056,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				{
 					if( !pItemProp->IsBarunaArmor() )
 					{
-						// 제련할 수 없는 아이템입니다.
+						// This item cannot be refined.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 						return;
 					}
@@ -25065,7 +25065,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				{
 					if( pItemProp->IsBaruna() )
 					{
-						// 제련할 수 없는 아이템입니다.
+						// This item cannot be refined.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 						return;
 					}
@@ -25077,7 +25077,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				}
 				else
 				{
-					// 피어싱 할 수 없는 아이템입니다.
+					// This item cannot be pierced.
 					g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR02), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR02));
 				}
 				break;
@@ -25088,7 +25088,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 					bAcceptableItem = TRUE;
 				else
 				{
-					// 제련할 수 없는 아이템입니다.
+					// This item cannot be refined.
 					g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR01 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR01 ) );
 				}
 				break;
@@ -25101,7 +25101,7 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 			}
 			else
 			{
-				// 제련할 수 없는 아이템입니다.
+				// This item cannot be refined.
 				g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR01), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR01));
 			}
 #endif
@@ -25178,12 +25178,12 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 					{
 						if(m_pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE)
 						{
-							// 먼저 오리칼쿰을 등록해야 합니다.
+							// You must register Orichalcum first.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR03), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR03));
 						}
 						else
 						{
-							// 먼저 빛나는 오리칼쿰을 등록해야 합니다.
+							// You must register Shining Orichalcum first.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR04), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR04));
 						}
 						break;
@@ -25191,20 +25191,20 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				case WND_ACCESSARY:
 				case WND_PIERCING:
 					{
-						// 먼저 문스톤을 등록해야 합니다.
+						// You must register a Moonstone first.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR05), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR05));
 						break;
 					}
 				case WND_ELEMENT:
 					{
-						// 먼저 속성 카드를 등록해야 합니다.
+						// You must register an element card first.
 						g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR17 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR17 ) );
 						break;
 					}
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 				case WND_COSTUME:
 					{
-						// 먼저 번개석을 등록해야 합니다.
+						// You must register a lightning stone first.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR22), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR22));
 						break;
 					}
@@ -25243,12 +25243,12 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 					{
 						if(m_pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE)
 						{
-							// 먼저 오리칼쿰을 등록해야 합니다.
+							// You must register Orichalcum first.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR03), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR03));
 						}
 						else
 						{
-							// 먼저 빛나는 오리칼쿰을 등록해야 합니다.
+							// You must register Shining Orichalcum first.
 							g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR04), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR04));
 						}
 						break;
@@ -25256,20 +25256,20 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 				case WND_ACCESSARY:
 				case WND_PIERCING:
 					{
-						// 먼저 문스톤을 등록해야 합니다.
+						// You must register a Moonstone first.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR05), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR05));
 						break;
 					}
 				case WND_ELEMENT:
 					{
-						// 먼저 속성 카드를 등록해야 합니다.
+						// You must register an element card first.
 						g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR17 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR17 ) );
 						break;
 					}
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 				case WND_COSTUME:
 					{
-						// 먼저 번개석을 등록해야 합니다.
+						// You must register a lightning stone first.
 						g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR22), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR22));
 						break;
 					}
@@ -25283,18 +25283,18 @@ void CWndSmeltSafety::SetItem(FLItemElem* pItemElem)
 			{
 				if( m_pItemElem->GetItemResist() != SAI79::NO_PROP )
 				{
-					// 이미 아이템에 속성 제련이 되어 있습니다. 한 아이템에 두 속성이 들어갈 수 없습니다.
+					// This item already has an element refinement. Two elements cannot go into one item.
 					g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR18 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR18 ) );
 				}
 				else if( pItemProp != m_pSelectedElementalCardItemProp )
 				{
-					// 이미 다른 종류의 속성 카드가 등록되어 있습니다.
+					// A different type of element card is already registered.
 					g_WndMng.PutString( prj.GetText( TID_GAME_SMELT_SAFETY_ERROR19 ), NULL, prj.GetTextColor( TID_GAME_SMELT_SAFETY_ERROR19 ) );
 				}
 			}
 			else
 			{
-				// 제련 아이템에 맞는 재료나 두루마리가 아닙니다.
+				// This is not a material or scroll suitable for the refinement item.
 				g_WndMng.PutString(prj.GetText(TID_GAME_SMELT_SAFETY_ERROR06), NULL, prj.GetTextColor(TID_GAME_SMELT_SAFETY_ERROR06));
 			}
 		}
@@ -25326,7 +25326,7 @@ void CWndSmeltSafety::RefreshText(void)
 
 void CWndSmeltSafety::RefreshValidSmeltCounter(void)
 {
-	// 유효한 제련 카운터를 (다시) 계산하여 갱신하는 코드
+	// Code that (re)calculates and updates the valid refinement counter
 	m_nValidSmeltCounter = m_nMaterialCount;
 	m_nValidSmeltCounter = (m_nScroll1Count < m_nValidSmeltCounter) ? m_nScroll1Count : m_nValidSmeltCounter;
 	m_nValidSmeltCounter -= m_nCurrentSmeltNumber;
@@ -26214,7 +26214,7 @@ void CWndCampusInvitationConfirm::OnInitialUpdate( void )
 	if( pWndText )
 	{
 		CString strMessage = _T( "" );
-		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_INVITATION_CONFIRM ), m_strSenderName ); // %s 님이 사제 신청을 하셨습니다. 수락하시겠습니까?
+		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_INVITATION_CONFIRM ), m_strSenderName ); // %s has applied for a master-disciple relationship. Do you accept?
 		pWndText->AddString( strMessage );
 	}
 
@@ -26230,7 +26230,7 @@ void CWndCampusInvitationConfirm::OnInitialUpdate( void )
 	AddWndStyle( WBS_MODAL );
 	pOk->SetDefault( TRUE );
 
-	//에디트창을 안 보이는 곳으로 보내 버리고 ENTER 받을 준비
+	//Move the edit window out of sight and get ready to receive ENTER
 	pEdit->Move( -100, -100 );
 	pEdit->SetFocus( );
 
@@ -26287,7 +26287,7 @@ void CWndCampusSeveranceConfirm::OnInitialUpdate( void )
 	if( pWndText )
 	{
 		CString strMessage = _T( "" );
-		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_SEVERANCE_CONFIRM ), m_strTargetName ); // %s 님과 사제 관계를 끊겠습니까?
+		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_SEVERANCE_CONFIRM ), m_strTargetName ); // Do you want to end the master-disciple relationship with %s?
 		pWndText->AddString( strMessage );
 	}
 
@@ -26305,7 +26305,7 @@ void CWndCampusSeveranceConfirm::OnInitialUpdate( void )
 	AddWndStyle( WBS_MODAL );
 	pOk->SetDefault( TRUE );
 
-	//에디트창을 안 보이는 곳으로 보내 버리고 ENTER 받을 준비
+	//Move the edit window out of sight and get ready to receive ENTER
 	pEdit->Move( -100, -100 );
 	pEdit->SetFocus( );
 
@@ -26386,10 +26386,10 @@ void CWndSkill_16::OnInitialUpdate( void )
 
 	InitItem( g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill );
 
-	m_pWndButton[0] = (CWndButton*) GetDlgItem( WIDC_BUTTON_PLUS );			// + 버튼
-	m_pWndButton[1] = (CWndButton*) GetDlgItem( WIDC_BUTTON_MINUS );		// - 버튼
-	m_pWndButton[2] = (CWndButton*) GetDlgItem( WIDC_BUTTON_OK );			// ok 버튼
-	m_pWndButton[3] = (CWndButton*) GetDlgItem( WIDC_BUTTON_BACK );			// cancel 버튼( 초기화 )
+	m_pWndButton[0] = (CWndButton*) GetDlgItem( WIDC_BUTTON_PLUS );			// + button
+	m_pWndButton[1] = (CWndButton*) GetDlgItem( WIDC_BUTTON_MINUS );		// - button
+	m_pWndButton[2] = (CWndButton*) GetDlgItem( WIDC_BUTTON_OK );			// ok button
+	m_pWndButton[3] = (CWndButton*) GetDlgItem( WIDC_BUTTON_BACK );			// cancel button ( reset )
 
 	if(g_pPlayer->GetLegendChar() >= LEGEND_CLASS_MASTER)
 		m_bLegend = TRUE;
@@ -26435,7 +26435,7 @@ BOOL CWndSkill_16::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 	case WIDC_BUTTON_C1:	
 		m_nSelectedClassLevel = MAX_JOBBASE;	
-		InitItem( -2, g_pPlayer->m_aJobSkill );		//-2는 의미없는 값이다라는 의미임.  
+		InitItem( -2, g_pPlayer->m_aJobSkill );		//-2 means a meaningless value.
 		break;
 	case WIDC_BUTTON_C2:	
         m_nSelectedClassLevel = MAX_EXPERT;
@@ -26459,7 +26459,7 @@ BOOL CWndSkill_16::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			int nPoint = prj.GetSkillPoint( pSkillProp );
 			switch( nID )
 			{
-			case WIDC_BUTTON_PLUS:	// + 버튼
+			case WIDC_BUTTON_PLUS:	// + button
 				if( nPoint <= m_nCurrSkillPoint )
 				{
 					if( m_pFocusItem->dwLevel < pSkillProp->dwExpertMax )
@@ -26474,24 +26474,24 @@ BOOL CWndSkill_16::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}					
 				break;
 
-			case WIDC_BUTTON_MINUS:	// - 버튼
+			case WIDC_BUTTON_MINUS:	// - button
 				if( CanDownPoint(m_pFocusItem->dwSkill) )
 				{
 					m_nCurrSkillPoint += nPoint;
 					--m_pFocusItem->dwLevel;
 
-					//이 버젼에서는 선택된 스킬만 조작할수있다. 즉 조작하는 스킬을 레벨다운 시켜도 연결된 스킬은 무시함.
+					//In this version only the selected skill can be manipulated. That is, even if the skill being manipulated is leveled down, the linked skills are ignored.
 					//SubSkillPointDown( m_pFocusItem );
 				}
 				break;
 
-			case WIDC_BUTTON_BACK:	// Reset 버튼
+			case WIDC_BUTTON_BACK:	// Reset button
 				if( m_nCurrSkillPoint != g_pPlayer->m_nSkillPoint )
 					InitItem(g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill, TRUE );
 				m_pFocusItem = NULL;
 				break;
 
-			case WIDC_BUTTON_OK:	// Finish 버튼
+			case WIDC_BUTTON_OK:	// Finish button
 				{
 					if( m_nCurrSkillPoint != g_pPlayer->m_nSkillPoint )
 					{
@@ -26513,8 +26513,8 @@ BOOL CWndSkill_16::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 {
 	//nJob 
-	//-1 : 잘못된 값
-	//-2 : 의도적인 의미없는 값( 현재 직업을 바꾸지 말고 세팅하라는 의미 )
+	//-1 : invalid value
+	//-2 : intentionally meaningless value ( means set it without changing the current job )
 	if( NULL == g_pPlayer )
 		return;
 
@@ -26538,19 +26538,19 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 
 	if( -2 == nJob )
 	{
-		//-2는 의미가 없는 값이며, UI 상에서 선택한 잡이다.
+		//-2 is a meaningless value, and it is the job selected in the UI.
 	}
 	else if( m_nJob != nJob )
 	{
-		//직업이 바뀌엇다.
-		m_nSelectedClassLevel = GetJobLevelByJob( nJob );		//선택된 잡 레벨 현재직업에 맞게
+		//The job has changed.
+		m_nSelectedClassLevel = GetJobLevelByJob( nJob );		//Selected job level according to the current job
 		m_nJob = nJob;
 	}
 
-	//현재 선택되어진 Job을 뽑아내서 출력해줘야 한다.
+	//The currently selected Job must be extracted and displayed.
 	int nSelectdJob = GetJobByJobLevel( m_nSelectedClassLevel );
 
-	//선택한 클래스 이름 
+	//Selected class name
 	CWndStatic* lpWndStatic1 = (CWndStatic*) GetDlgItem( WIDC_STATIC_CLASSNAME );
 	FLASSERT( lpWndStatic1 );
 
@@ -26565,7 +26565,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	m_nMaxCurrJob = 0;
 	CString strTex;
 
-	//스킬트리 이미지 파일명 뽑아냄
+	//Extracted skill tree image file name
 	switch( nSelectdJob )
 	{
 	case JOB_VAGRANT:
@@ -26649,8 +26649,8 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		strTex = "Back_Rag.TGA";
 		break;
 
-	//3차 직업
-	//gmpbigsun : 아무 tga로 넣어서 테스트 할것
+	//3rd job
+	//gmpbigsun : Put in any tga to test
 	case JOB_LORDTEMPLER_HERO:
 		m_nMaxCurrJob  = 0;
 		strTex = "SkillTreeLord.tga";
@@ -26697,7 +26697,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	}
 
 	
-	//클래스 이름 채움
+	//Fill in the class name
 	switch( m_nJob )
 	{
 	case JOB_VAGRANT:
@@ -26869,7 +26869,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	}
 	
 	m_strHeroSkilBg.Empty();
-	//Master Skill은 시작부터 1Lv이므로 배경 이미지 제외. ( 스킬 아이콘 이미지다... )
+	//Master Skill is Lv1 from the start, so exclude the background image. ( these are skill icon images... )
 	switch( nSelectdJob )
 	{
 		case JOB_KNIGHT_HERO:
@@ -26918,13 +26918,13 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	
 	AdjustWndBase();
 	
-	//아이콘 읽기
+	//Read icon
 	LoadTextureSkillIcon();
 
-	//클래스 버튼 설정 
+	//Set class button
 	AutoControlClassBtn();
 
-	//선택된 스킬 -1이면 선택없음( 빈슬롯 )
+	//Selected skill -1 means no selection ( empty slot )
 	g_nSkillCurSelect = -1;
 
 	m_pFocusItem = NULL;
@@ -26948,14 +26948,14 @@ void CWndSkill_16::LoadTextureSkillIcon()
 		}
 	}
 
-	//1 2 3 4 ~~max 아이콘 불러오기 
+	//Load the 1 2 3 4 ~~max icons
 	m_kTexLevel.DeleteDeviceObjects( );
 	m_kTexLevel.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_IconSkillLevel.inc" ) ) );
 }
 //-----------------------------------------------------------------------------
 BOOL CWndSkill_16::CheckToLearnSkill( int nSkill )
 {
-	//이 스킬을 배울수 있는가?
+	//Can this skill be learned?
 
 	LPSKILL pSkill = &m_apSkill[ nSkill ];
 
@@ -26969,7 +26969,7 @@ BOOL CWndSkill_16::CheckToLearnSkill( int nSkill )
 	if( pSkillProp == NULL )
 		return FALSE;
 
-	// 9차 전승시스템	Neuz, World, Trans
+	// 9th Succession system	Neuz, World, Trans
 	if( g_pPlayer->GetLevel() < (int)( pSkillProp->dwReqDisLV ) && !g_pPlayer->IsMaster() && !g_pPlayer->IsHero() )
 		return FALSE;
 				
@@ -27031,7 +27031,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 2, SI_VAG_ONE_BRANDISH ): nRectX = 144, nRectY = 149, nJobKind = MAX_JOBBASE; break;
 			case SKILL_INDEX( 3, SI_VAG_ONE_OVERCUTTER ): nRectX = 194, nRectY = 149, nJobKind = MAX_JOBBASE; break;
 	
-	//머서너리
+	//Mercenary
 			case SKILL_INDEX( 4, SI_MER_ONE_SPLMASH ):				nRectX =  34, nRectY = 109, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 9, SI_MER_SHIELD_PROTECTION ):			nRectX =  34, nRectY = 161, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 5, SI_MER_ONE_KEENWHEEL ):				nRectX =  84, nRectY =  97, nJobKind = MAX_EXPERT; break;
@@ -27047,7 +27047,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 12, SI_MER_ONE_GUILOTINE ):				nRectX = 184, nRectY = 123, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 8, SI_MER_SUP_AXEMASTER ):				nRectX = 184, nRectY = 175, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 7, SI_MER_SUP_SWORDMASTER ):			nRectX = 184, nRectY = 201, nJobKind = MAX_EXPERT; break;
-	// 나이트
+	// Knight
 			case SKILL_INDEX( 133, SI_KNT_TWOSW_CHARGE ):				nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 134, SI_KNT_TWOAX_PAINDEALER ):			nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 128, SI_KNT_SUP_GUARD ):					nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27056,7 +27056,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 130, SI_KNT_SUP_RAGE ):					nRectX =  84, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 131, SI_KNT_TWO_POWERSWING ):				nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 129, SI_KNT_SUP_PAINREFLECTION ):			nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
-	// 블레이드
+	// Blade
 			case SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ):		nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 140, SI_BLD_DOUBLEAX_SPRINGATTACK ):		nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 137, SI_BLD_DOUBLE_ARMORPENETRATE ):		nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27066,7 +27066,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 136, SI_BLD_DOUBLE_CROSSSTRIKE ):			nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 142, SI_BLD_DOUBLE_SONICBLADE ):			nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 				
-	// 어시스트	
+	// Assist	
 			case SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ):				nRectX =  18, nRectY = 135, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 46, SI_ASS_HEAL_PATIENCE ):				nRectX =  64, nRectY = 109, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 114, SI_ASS_CHEER_QUICKSTEP ):			nRectX =  64, nRectY = 135, nJobKind = MAX_EXPERT; break;
@@ -27084,7 +27084,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 50, SI_ASS_CHEER_CANNONBALL ):			nRectX = 202, nRectY = 135, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 116, SI_ASS_CHEER_ACCURACY ):				nRectX = 202, nRectY = 161, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 117, SI_ASS_KNU_POWERFIST ):				nRectX = 202, nRectY = 187, nJobKind = MAX_EXPERT; break;
-	//링마스터
+	//Ringmaster
 			case SKILL_INDEX( 146, SI_RIN_SUP_PROTECT ):				nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 145, SI_RIN_SUP_HOLYCROSS ):				nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 149, SI_RIN_HEAL_GVURTIALLA ):			nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27093,7 +27093,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 144, SI_RIN_HEAL_HEALRAIN ):				nRectX =  84, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 150, SI_RIN_SQU_GEBURAHTIPHRETH ):		nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 151, SI_RIN_SUP_MERKABAHANZELRUSHA ):		nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
-	//빌포스터
+	//Billposter
 			case SKILL_INDEX( 152, SI_BIL_KNU_BELIALSMESHING ):			nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 156, SI_BIL_PST_ASMODEUS ):				nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 154, SI_BIL_KNU_BLOODFIST ):				nRectX =  84, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27103,7 +27103,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 155, SI_BIL_KNU_SONICHAND ):				nRectX = 184, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ):			nRectX = 184, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 								
-	// 매지션
+	// Magician
 			case SKILL_INDEX( 121, SI_MAG_MAG_MENTALSTRIKE ):			nRectX =  34, nRectY =  96, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ): 				nRectX =  34, nRectY = 148, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 64, SI_MAG_FIRE_BOOMERANG ):				nRectX =  84, nRectY =  96, nJobKind = MAX_EXPERT; break;
@@ -27121,7 +27121,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 33, SI_MAG_WATER_SPRINGWATER ):			nRectX = 184, nRectY = 148, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 35, SI_MAG_ELECTRICITY_LIGHTINGSHOCK ):	nRectX = 184, nRectY = 174, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 37, SI_MAG_EARTH_LOOTING ):				nRectX = 184, nRectY = 200, nJobKind = MAX_EXPERT; break;
-	// 엘리멘터
+	// Elementor
 			case SKILL_INDEX( 168, SI_ELE_FIRE_FIREBIRD ):				nRectX =  34, nRectY = 234 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 174, SI_ELE_EARTH_STONESPEAR ):			nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 180, SI_ELE_WIND_VOID ):					nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27141,7 +27141,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 181, SI_ELE_WIND_WINDMASTER ):			nRectX = 184, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 172, SI_ELE_ELECTRICITY_LIGHTINGMASTER ):	nRectX = 184, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 178, SI_ELE_WATER_WATERMASTER ):			nRectX = 184, nRectY = 338 - 138, nJobKind = MAX_PROFESSIONAL; break;
-	// 사이키퍼
+	// Psykeeper
 			case SKILL_INDEX( 160, SI_PSY_NLG_DEMONOLGY ):				nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 162, SI_PSY_PSY_PSYCHICBOMB ):			nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 165, SI_PSY_NLG_CRUCIOSPELL ):			nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27151,7 +27151,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ):			nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 167, SI_PSY_PSY_PSYCHICSQUARE ):			nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 	////////////////////////////////////////////////////////////////////////////////////
-	// 아크로벳
+	// Acrobat
 			case SKILL_INDEX( 206, SI_ACR_YOYO_PULLING ):				nRectX =  34, nRectY =  97, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 197, SI_ACR_SUP_SLOWSTEP ):				nRectX =  34, nRectY = 123, nJobKind = MAX_EXPERT; break;
 			case SKILL_INDEX( 194, SI_ACR_BOW_JUNKBOW ):				nRectX =  34, nRectY = 175, nJobKind = MAX_EXPERT; break;
@@ -27168,7 +27168,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ):				nRectX = 184, nRectY = 149, nJobKind = MAX_EXPERT; break;		
 			case SKILL_INDEX( 202, SI_ACR_BOW_AUTOSHOT ):				nRectX = 184, nRectY = 174, nJobKind = MAX_EXPERT; break;		
 			case SKILL_INDEX( 200, SI_ACR_BOW_ARROWRAIN ):				nRectX = 184, nRectY = 200, nJobKind = MAX_EXPERT; break;		
-	//제스터
+	//Jester
 			case SKILL_INDEX( 208, SI_JST_SUP_POISON ):					nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 209, SI_JST_SUP_BLEEDING ):				nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 213, SI_JST_YOYO_ESCAPE ):				nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27177,7 +27177,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 210, SI_JST_SUP_ABSORB ):					nRectX =  84, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):				nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 212, SI_JST_YOYO_HITOFPENYA ):			nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
-	//레인저
+	//Ranger
 			case SKILL_INDEX( 216, SI_RAG_BOW_ICEARROW ):				nRectX =  34, nRectY = 260 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 217, SI_RAG_BOW_FLAMEARROW ):				nRectX =  34, nRectY = 286 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 219, SI_RAG_BOW_POISONARROW ):			nRectX =  34, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
@@ -27187,8 +27187,8 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 222, SI_RAG_BOW_TRIPLESHOT ):				nRectX = 134, nRectY = 272 - 138, nJobKind = MAX_PROFESSIONAL; break;
 			case SKILL_INDEX( 220, SI_RAG_BOW_SILENTARROW ):			nRectX = 134, nRectY = 312 - 138, nJobKind = MAX_PROFESSIONAL; break;
 				
-//sun: 9차 전승관련 Clienet
-			//마스터 스킬
+//sun: 9th Succession related Clienet
+			//Master skill
 			case SKILL_INDEX( 309, SI_BLD_MASTER_ONEHANDMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 310, SI_KNT_MASTER_TWOHANDMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 311, SI_JST_MASTER_YOYOMASTER ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
@@ -27197,7 +27197,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 314, SI_PSY_MASTER_INTMASTER ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 315, SI_BIL_MASTER_KNUCKLEMASTER ):		nLegendSkill = 0, nJobKind = MAX_MASTER; break;
 			case SKILL_INDEX( 316, SI_RIG_MASTER_BLESSING ):			nLegendSkill = 0, nJobKind = MAX_MASTER; break;
-			//영웅 스킬			
+			//Hero skill			
 			case SKILL_INDEX( 237, SI_BLD_HERO_DEFFENCE ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
 			case SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
 			case SKILL_INDEX( 239, SI_JST_HERO_SILENCE ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
@@ -27207,8 +27207,8 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 243, SI_BIL_HERO_DISENCHANT ):			nLegendSkill = 1, nJobKind = MAX_HERO; break;
 			case SKILL_INDEX( 244, SI_RIG_HERO_RETURN ):				nLegendSkill = 1, nJobKind = MAX_HERO; break;
 
-			//gmpbigsun_WKG: 3차 스킬 추가 
-			//로드 템플러
+			//gmpbigsun_WKG: Added 3rd skills
+			//Lord Templar
 			case SKILL_INDEX( 400, SI_LOD_SUP_PULLING ):				nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 401, SI_LOD_ONE_GRANDRAGE ):				nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 404, SI_LOD_SUP_HOLYARMOR ):				nRectX = 34, nRectY = 174, nJobKind = MAX_LEGEND_HERO; break;
@@ -27216,25 +27216,25 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 403, SI_LOD_SUP_ANGER ):					nRectX = 84, nRectY = 174, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 402, SI_LOD_ONE_SHILDSTRIKE ):			nRectX = 134, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 
-			//스톰 블레이드
+			//Storm Blade
 			case SKILL_INDEX( 406, SI_STORM_DOUBLE_CROSSBLOOD ):		nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 408, SI_STORM_SUP_POWERINCREASE ):		nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 407, SI_STORM_DOUBLE_STORMBLAST ):		nRectX = 84, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 436, SI_STORM_DOUBLE_HOLDINGSTORM ):		nRectX = 84, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 
-			//윈드러커
+			//Windlurker
 			case SKILL_INDEX( 410, SI_WIN_SUP_EVASIONINCREASE ):		nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 409, SI_WIN_YOYO_MADHURRICANE ):			nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 411, SI_WIN_SUP_CONTROLINCREASE ):		nRectX = 84, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 412, SI_WIN_YOYO_BACKSTEP ):				nRectX = 84, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 
-			//크랙슈터
+			//Crackshooter
 			case SKILL_INDEX( 414, SI_CRA_SUP_POWERINCREASE ):			nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 413, SI_CRA_CRBOW_RANGESTRIKE ):			nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 415, SI_CRA_SUP_CONTROLINCREASE ):		nRectX = 84, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 416, SI_CRA_SUP_HAWKEYE ):				nRectX = 134, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 
-			//플로리스트
+			//Florist
 			case SKILL_INDEX( 417, SI_FLO_HEAL_DOT ):					nRectX = 34, nRectY = 122 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 418, SI_FLO_SQU_BLESSSTEP ):				nRectX = 84 - 4, nRectY = 96 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 419, SI_FLO_SQU_BLESSBODY ):				nRectX = 84 - 4, nRectY = 122 + 13, nJobKind = MAX_LEGEND_HERO; break;
@@ -27242,20 +27242,20 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 			case SKILL_INDEX( 422, SI_FLO_CHEER_PATTERS ):				nRectX = 84 - 4, nRectY = 174 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 421, SI_FLO_SUP_ABSOLUTE ):				nRectX = 134 - 8, nRectY = 174 + 13, nJobKind = MAX_LEGEND_HERO; break;
 
-			//포스마스터
+			//Forcemaster
 			case SKILL_INDEX( 423, SI_FOR_SQU_FORCETENACITY ):			nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 424, SI_FOR_SQU_FORCEANGER ):				nRectX = 84, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 425, SI_FOR_SQU_FORCESPEED ):				nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 426, SI_FOR_SQU_FORCEMAD ):				nRectX = 84, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 
-			//멘탈리스트
+			//Mentalist
 			case SKILL_INDEX( 427, SI_MEN_WAN_FEARSCREAM ):				nRectX = 34 - 0, nRectY = 122 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 429, SI_MEN_WAN_ATKDECREASE ):			nRectX = 84 - 4, nRectY = 96 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 430, SI_MEN_WAN_DEFDECREASE ):			nRectX = 84 - 4, nRectY = 122 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 431, SI_MEN_WAN_SPEDECREASE ):			nRectX = 84 - 4, nRectY = 148 + 13, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 428, SI_MEN_WAN_DARKNESSLAKE ):			nRectX = 84 - 4, nRectY = 174 + 13, nJobKind = MAX_LEGEND_HERO; break;
 													
-			//엘리멘탈로드
+			//Elementalist
 			case SKILL_INDEX( 433, SI_ELE_STF_FINALSPEAR ):				nRectX = 34, nRectY = 122, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 434, SI_ELE_STF_COSMICELEMENT ):			nRectX = 34, nRectY = 148, nJobKind = MAX_LEGEND_HERO; break;
 			case SKILL_INDEX( 432, SI_ELE_STF_THUNDERBOLT ):			nRectX = 84, nRectY = 122 + 13, nJobKind = MAX_LEGEND_HERO; break;
@@ -27271,14 +27271,14 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 		int iGapX = lpWndCtrl->rect.left;
 		int iGapY = lpWndCtrl->rect.top;
 
-		//현재 선택 직업레벨이 아니면 해당사항 없음
+		//Not applicable unless it is the currently selected job level
 		if( m_nSelectedClassLevel != nJobKind )
 		{
 			iGapX = 10000;
 			iGapY = 10000;
 		}
 
-		//음....
+		//Um....
 		iGapX -= 13;
 		iGapY -= 88;
 	
@@ -27292,7 +27292,7 @@ BOOL CWndSkill_16::GetSkillIconRect(DWORD dwSkillID, CRect& rect )
 		{
 			LPWNDCTRL lpWndCtrl = NULL; 
 
-			//오른쪽 마스터, 히어로 슬롯 2개
+			//Two Master and Hero slots on the right
 			if(nLegendSkill == 0)
 				lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
 			else if(nLegendSkill == 1)
@@ -27327,7 +27327,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 			CPoint point;
 			LPWNDCTRL lpWndCtrl = NULL;
 			
-			//히어로 슬롯
+			//Hero slot
 			lpWndCtrl = GetWndCtrl( WIDC_CUSTOM3 );
 			rect = lpWndCtrl->rect;
 		
@@ -27351,7 +27351,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 		if( !pSkillProp )
 			FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp is NULL, dwSkill %d" ), dwSkill );
 
-		//선택된 스킬의 백그라운드 출력
+		//Output the background of the selected skill
 		BOOL bDrawSelectedIcon = FALSE;		
 		if( g_nSkillCurSelect == i )
 		{
@@ -27359,14 +27359,14 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 			if( GetSkillIconRect( pSkillProp->dwID, backRect ) )
 				m_pTexSeletionBack->Render( p2DRender, backRect.TopLeft() - CPoint( 4, 4 ), CPoint( 31, 31 ) );
 
-			//만일 선택된 스킬이 아직 배우지 않았지만 배울수 있는 경우는 아이콘 출력
+			//If the selected skill has not been learned yet but can be learned, output the icon
 			if( CheckToLearnSkill( i ) && pSkill->dwLevel == 0 )
 				bDrawSelectedIcon = TRUE;
 		}
 	
 		if( pSkillProp && ( dwSkill != NULL_ID || bDrawSelectedIcon ) )
 		{
-			// 스킬 아이콘 출력 
+			// Output skill icon
 			if( m_pTexSkill[ i ] && ( CheckToLearnSkill( i ) || g_pPlayer->isLearnSkill( i ) ) && ( 0 < pSkill->dwLevel || bDrawSelectedIcon ) )
 			{
 				CRect rect;
@@ -27380,7 +27380,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 					if( pSkillUser && pSkill->dwLevel != pSkillUser->dwLevel )
 						nAddNum = 20;
 
-					//스킬 레벨 찍자
+					//Draw the skill level
 					if( pSkill->dwLevel != 0 )
 					{
 						if( pSkill->dwLevel < pSkillProp->dwExpertMax )
@@ -27402,13 +27402,13 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 		}
 	}
 
-	//남은 스킬 포인트
+	//Remaining skill points
 	CWndStatic* lpWndStaticSP = (CWndStatic*)GetDlgItem( WIDC_STATIC_SP );
 	CString strTemp;
 	strTemp.Format( "%d", m_nCurrSkillPoint );
 	lpWndStaticSP->SetTitle( strTemp );
 
-	// 선택된 스킬이 있을시 위 창에 출력
+	// If there is a selected skill, output it in the upper window
 	if( m_pFocusItem && g_nSkillCurSelect > -1 )
 	{
 		if( m_pFocusItem->dwSkill == -1 )
@@ -27418,7 +27418,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 			FLERROR_LOG( PROGRAM_NAME, str );
 		}
 
-		//선택한 스킬 표현슬롯
+		//Slot that shows the selected skill
 		lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 		m_pTexSkill[ g_nSkillCurSelect ]->Render( p2DRender, lpWndCtrl->rect.TopLeft() - CPoint( 0, 2 ), CPoint( 36, 36 ) );
 
@@ -27430,14 +27430,14 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 			if( pSkillUser && m_pFocusItem->dwLevel != pSkillUser->dwLevel )
 				nAddNum = 20;
 
-			//스킬당 레벨 표시
+			//Display the level per skill
 			if( m_pFocusItem->dwLevel < pSkillProp->dwExpertMax )
 				m_kTexLevel.Render( p2DRender, lpWndCtrl->rect.TopLeft(), m_pFocusItem->dwLevel-1 + nAddNum );
 			else
 				m_kTexLevel.Render( p2DRender, lpWndCtrl->rect.TopLeft(), 19 + nAddNum );
 		}
 
-		//선택한 스킬의 필요sp 출력
+		//Output the required sp of the selected skill
 		CWndStatic* lpWndStaticSP = (CWndStatic*)GetDlgItem( WIDC_STATIC_NEEDSP );
 		DWORD dwNeedSp = prj.GetSkillPoint( m_pFocusItem->GetProp() );
 		strTemp.Format( "%d", dwNeedSp );
@@ -27494,7 +27494,7 @@ BOOL CWndSkill_16::Process()
 			m_pWndButton[3]->EnableWindow( TRUE );
 		}
 
-		//전승 스킬의 레벨업은 NPC를 통해서 하기 때문에 막자.
+		//Block it because leveling up Succession skills is done through the NPC.
 		pSkillProp = prj.GetSkillProp( m_pFocusItem->dwSkill );
 		if(pSkillProp->dwSkillKind1 == JTYPE_MASTER || pSkillProp->dwSkillKind1 == JTYPE_HERO)
 		{
@@ -27512,10 +27512,10 @@ void CWndSkill_16::OnMouseWndSurface( CPoint point )
 {
 	DWORD dwMouseSkill = NULL_ID;
 
-	//포커스 슬롯 처리
+	//Focus slot handling
 	if( m_pFocusItem )
 	{
-		LPWNDCTRL lpWndCtrl1 = GetWndCtrl( WIDC_CUSTOM1 );  //포커스 슬롯
+		LPWNDCTRL lpWndCtrl1 = GetWndCtrl( WIDC_CUSTOM1 );  //Focus slot
 		if( lpWndCtrl1 )
 		{
 			CRect rectFocus = lpWndCtrl1->rect;
@@ -27528,12 +27528,12 @@ void CWndSkill_16::OnMouseWndSurface( CPoint point )
 				g_WndMng.PutToolTip_Skill( m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, point, &rectFocus, TRUE );
 				
 				m_dwMouseSkill = dwMouseSkill;
-				return; //포커스 슬롯에 마우스가 온경우는 해당 스킬의 도움말을 보여주고 끝임. 트리쪽 검사 불필요
+				return; //If the mouse is over the focus slot, just show that skill's help and finish. No need to check the tree side
 			}
 		}
 	}
 
-	//스킬 트리 처리
+	//Skill tree handling
 	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		LPSKILL pSkill = GetSkill( i );
@@ -27639,7 +27639,7 @@ void CWndSkill_16::OnMouseMove(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_dwType  = 0;
 		m_GlobalShortcut.m_dwIndex = dwSkill;
 		m_GlobalShortcut.m_dwData = 0;
-		m_GlobalShortcut.m_dwId       = g_nSkillCurSelect;				// 컬런트 셀렉트가 곧 ID나 마찬가지임.
+		m_GlobalShortcut.m_dwId       = g_nSkillCurSelect;				// The current select is effectively the ID.
 		m_GlobalShortcut.m_pTexture = m_pTexSkill[ g_nSkillCurSelect ];	//L;//pItemElem->m_pTexture;
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pSkillProp->szName);
 	}
@@ -27679,7 +27679,7 @@ BOOL CWndSkill_16::CanDownPoint( DWORD dwSkill )
 //-----------------------------------------------------------------------------
 void CWndSkill_16::SubSkillPointDown( LPSKILL lpSkill )
 {
-	//이 스킬이 내가 가지고 있는 스킬의 선행스킬일 경우, 선행스킬의 레벨이 필요량보다 적으면 ( 마이너스 시키다 보면 ) 내스킬 자동 취소시킴
+	//If this skill is a prerequisite of a skill I have, and the prerequisite's level is less than the required amount ( while decrementing ), my skill is automatically canceled
 
 	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
 	{
@@ -27752,7 +27752,7 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 		return JOB_VAGRANT;
 	else if( MAX_EXPERT == jobLevel )
 	{
-		//1차 직업군중에 머냐고 물었는데 방랑자임
+		//Asked which one among the 1st job group, and it is Vagrant
 		if( JOB_VAGRANT == m_nJob )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "jobLevel %d, m_nJob %d" ), jobLevel, m_nJob );
@@ -27761,7 +27761,7 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 
 		if( MAX_EXPERT > m_nJob ) 
 		{
-			//현재 1차 직업군임, 이경우는 걍 m_nJob이 1단계 직업
+			//It is currently the 1st job group; in this case m_nJob is simply the 1st-stage job
 			return m_nJob;
 		}
 
@@ -27822,13 +27822,13 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 	{
 		if( MAX_EXPERT > m_nJob )
 		{
-			//2차 직업군중에 머냐고 물었는데 현재 직업이 1차이하다.
+			//Asked which one among the 2nd job group, but the current job is 1st or lower.
 			FLERROR_LOG( PROGRAM_NAME, _T( "joblevel %d, m_nJob %d" ), jobLevel, m_nJob );
 			return -1;
 		}
 		else if( MAX_HERO > m_nJob )
 		{
-			//2차 직업군이 머냐고 물었는데 현재 2차직업이다. 이경우는 걍 m_nJob ( 전승 포함 )
+			//Asked which one among the 2nd job group and the current job is 2nd. In this case, simply m_nJob ( including Succession )
 			return m_nJob;
 		}
 		else if( MAX_LEGEND_HERO > m_nJob )
@@ -27863,7 +27863,7 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 	}
 	else if ( MAX_LEGEND_HERO == jobLevel )
 	{
-		//3차 직업군을 요청했는데 2차 직업군이다.
+		//Requested the 3rd job group but it is the 2nd job group.
 		if( MAX_HERO > m_nJob )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "joblevel %d, m_nJob %d" ), jobLevel, m_nJob );
@@ -27894,7 +27894,7 @@ void CWndSkill_16::AutoControlClassBtn( )
 	
 	CString strBuffer;
 
-	//뚫리지 않는 직업에 대해 기본이미지 적용
+	//Apply the default image to jobs that are not unlocked
 	switch( jobLevel )
 	{
 	case MAX_JOBBASE: pWndButton2->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "SlotVan.bmp" ) );
@@ -27956,14 +27956,14 @@ BOOL CWndSkill_16::GetFileNameClassBtn( const int nJobLevel, OUT CString& strBuf
 
 	switch( nJob )
 	{
-	//0차
+	//0th
 	case JOB_VAGRANT:		strBuffer = "SlotVan.bmp";	break;
-	//1차
+	//1st
 	case JOB_MERCENARY:		strBuffer = "SlotMer.bmp";	break;
 	case JOB_ACROBAT:		strBuffer = "SlotArc.bmp";	break;
 	case JOB_ASSIST:		strBuffer = "SlotAs.bmp";	break;
 	case JOB_MAGICIAN:		strBuffer = "SlotMag.bmp";	break;
-	case JOB_PUPPETEER:		//없어진 직업
+	case JOB_PUPPETEER:		//Removed job
 		return FALSE;		
 	
 	case JOB_KNIGHT:		
@@ -28014,9 +28014,9 @@ BOOL CWndSkill_16::GetFileNameClassBtn( const int nJobLevel, OUT CString& strBuf
 		strBuffer = "SlotElem.bmp";		
 		break;
 
-	case JOB_GATEKEEPER:	//없어진 직업
+	case JOB_GATEKEEPER:	//Removed job
 		return FALSE;	
-	case JOB_DOPPLER:		//없어진 직업
+	case JOB_DOPPLER:		//Removed job
 		return FALSE;
 
 	case JOB_LORDTEMPLER_HERO:		strBuffer = "SlotLord.bmp";		break;
@@ -28204,7 +28204,7 @@ void CWndStatDice::OnDraw( C2DRender* p2DRender )
 
 	if( IsFinish() )
 	{
- 		/// 캐릭터창 업데이트 반영
+ 		/// Reflect the character window update
 		CWndCharacter* pWndCHAR = (CWndCharacter*)g_WndMng.GetWndBase( APP_CHARACTER3 );
 			if( pWndCHAR )
 				pWndCHAR->m_wndCharInfo.m_RenderStat = g_pPlayer->m_Stat;
@@ -28239,10 +28239,10 @@ void CWndStatDice::OnInitialUpdate()
 	m_tmStartTab.Set( 1000 );
 } 
 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndStatDice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_STAT_DICE, 0, CPoint( 0, 0 ), pWndParent );
 } 
 
@@ -28397,7 +28397,7 @@ void CWndCardUpgrade::InitCtrl()
 void CWndCardUpgrade::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
+	// Code here
 	
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
@@ -28415,21 +28415,21 @@ void CWndCardUpgrade::OnInitialUpdate()
 		pWndInventory->CISetDieFlag_ItemCtrl( TRUE );
 	
 
-	// 윈도를 중앙으로 옮기는 부분.
+	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndCardUpgrade::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CARD_UPGRADE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-  //직접 윈도를 열때 사용 
+  //Used when opening the window directly
 /*BOOL CWndCardUpgrade::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
@@ -28477,14 +28477,14 @@ void CWndCardUpgrade::ReceivedPacket(const DWORD dwResult)
 {
 	if( FSC_ITEMUPGRADE_UPGRADE_SUCCESS == dwResult )
 	{
-		//합성결과 : 성공
+		//Synthesis result : success
 		/*ResetSlot( SLOT_1 );
 		ResetSlot( SLOT_2 );
 		ResetSlot( SLOT_3 );*/
 	}
 	else if( FSC_ITEMUPGRADE_UPGRADE_FAIL == dwResult )
 	{
-		//합성결과 : 실패
+		//Synthesis result : failure
 		//if( NULL_ID != m_dwSlotItem[ SLOT_3 ] )
 		//{
 		//	//ok
@@ -28524,8 +28524,8 @@ BOOL CWndCardUpgrade::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	// 인벤에서 온 아이템만 허용
-	//gmpbigsun( 20101116 ) : 휴대가방 검사 추가
+	// Allow only items from the inventory
+	//gmpbigsun( 20101116 ) : Added portable bag check
 	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )			
 	{
 		return FALSE;
@@ -28544,7 +28544,7 @@ BOOL CWndCardUpgrade::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	
 	//check slot
-	if( pProp->dwReferTarget1 != NULL_ID && pItem->m_nItemNum >=10 && PtInRect( &m_rectSlot_Item[N_COMBINE], point ) )		// 합성아이템
+	if( pProp->dwReferTarget1 != NULL_ID && pItem->m_nItemNum >=10 && PtInRect( &m_rectSlot_Item[N_COMBINE], point ) )		// Synthesis item
 	{
 		CWndStatic* pWnd = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 		pWnd->m_strTitle = pProp->szName;
@@ -28553,7 +28553,7 @@ BOOL CWndCardUpgrade::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			//m_objID_Item[N_RESULT= pProp
 		//else
 		//{
-		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //바루나의 가호 등록
+		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //Register Baruna's Protection
 		//	return FALSE;
 		//}
 		if ( m_pItemElem )
@@ -28580,7 +28580,7 @@ BOOL CWndCardUpgrade::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_objID_Item[N_CASH] = pShortcut->m_dwId;
 		//else						
 		//{
-		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
 		//	return FALSE; 
 		//}
 	}
@@ -28607,7 +28607,7 @@ void CWndCardUpgrade::SetItem(FLItemElem* pItemElem)
 		return;
 	
 	//check slot
-	if( pProp->dwReferTarget1 != NULL_ID && pItemElem->m_nItemNum >=10 && ( IK3_SOCKETCARD == pProp->dwItemKind3 || IK3_SOCKETCARD2 == pProp->dwItemKind3 ) )		// 합성아이템
+	if( pProp->dwReferTarget1 != NULL_ID && pItemElem->m_nItemNum >=10 && ( IK3_SOCKETCARD == pProp->dwItemKind3 || IK3_SOCKETCARD2 == pProp->dwItemKind3 ) )		// Synthesis item
 	{
 		CWndStatic* pWnd = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 		pWnd->m_strTitle = pProp->szName;
@@ -28615,7 +28615,7 @@ void CWndCardUpgrade::SetItem(FLItemElem* pItemElem)
 			m_objID_Item[N_COMBINE] = pItemElem->m_dwObjId;
 		//else
 		//{
-		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //바루나의 가호 등록
+		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_BARUNASMELPROT) ); //Register Baruna's Protection
 		//	return FALSE;
 		//}
 		if ( m_pItemElem )
@@ -28640,7 +28640,7 @@ void CWndCardUpgrade::SetItem(FLItemElem* pItemElem)
 			m_objID_Item[N_CASH] = pItemElem->m_dwObjId;
 		//else						
 		//{
-		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"바루나 아이템을 등록해야합니다 
+		//	g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
 		//	return FALSE; 
 		//}
 	}

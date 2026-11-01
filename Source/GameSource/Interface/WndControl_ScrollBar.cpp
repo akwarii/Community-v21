@@ -59,7 +59,7 @@ int CWndScrollBar::GetScrollAbiliableRange()
 	int nPadHeight = ( m_nScrollPage * nHeight / GetScrollRange() );
 	if( nPadHeight < 6 ) nPadHeight = 6;
 	rect.bottom = rect.top + nPadHeight;
-	// 역산해서 길이를 조정하자.
+	// Compute backwards to adjust the length.
 	return nHeight * m_nScrollPage / nPadHeight;
 }
 int CWndScrollBar::GetScrollAbiliablePos() 
@@ -155,7 +155,7 @@ void CWndScrollBar::OnInitialUpdate()
 
 
 //---------------------------------------------------------------------------------------------
-// Paint Frame ( 그리는 프레임 )
+// Paint Frame ( frame to draw )
 // param	: p2DRender
 // return	: void
 //---------------------------------------------------------------------------------------------

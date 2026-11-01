@@ -100,9 +100,9 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 		pWndApplet->dwWndStyle = scanner.GetNumber();
 		pWndApplet->d3dFormat = (D3DFORMAT)scanner.GetNumber();
 
-		// 타이틀 
+		// Title 
 		pWndApplet->strTitle = GetLangApplet( scanner, pWndApplet, FALSE );
-		// 핼프 키 
+		// Help key 
 		pWndApplet->strToolTip = GetLangApplet( scanner, pWndApplet, TRUE );
 
 		
@@ -145,9 +145,9 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 			pWndCtrl->m_nFontColorG = scanner.GetNumber();
 			pWndCtrl->m_nFontColorB = scanner.GetNumber();
 
-			// 타이틀 
+			// Title 
 			pWndCtrl->strTitle = GetLangCtrl( scanner, pWndCtrl, FALSE );
-			// 핼프 키 
+			// Help key 
 			pWndCtrl->strToolTip = GetLangCtrl( scanner, pWndCtrl, TRUE );
 			
 			pWndApplet->ptrCtrlArray.Add( pWndCtrl );

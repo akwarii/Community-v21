@@ -5,11 +5,11 @@
 #if !defined(__REMOVE_SCIRPT_060712)
 
 
-// 1. 클라이언트가 스크립트를 실행를 서버로 실행 명령를 보낸다
-// 2. 서버는 각 키 리스트와 상태 값을 클라이언트로 보낸다.
-// 3. 클라이언트는 키 리스트가 도착하는 즉시 #init를 키로 해서 서버로 #init에 대한 스크립트를 요청한다.
-// 4. 서버는 #init의 스크립트를 클라이언트로 보낸다.
-// 5. 클라이언트에서는 #init 또는 특정 키의 스트립트를 받아서 인터프리트 한다.
+// 1. The client sends a command to the server to run the script
+// 2. The server sends each key list and state value to the client.
+// 3. As soon as the key list arrives, the client requests the script for #init from the server using #init as the key.
+// 4. The server sends the #init script to the client.
+// 5. The client receives the script for #init or a specific key and interprets it.
 
 
 char	CScriptDialog::s_pszName[64];
@@ -103,7 +103,7 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			}
 			lpScript = new SCRIPT;
 			ZeroMemory( lpScript, sizeof( SCRIPT ) );
-			pScript = new CHAR[ nBlockCount + 10 ]; // 10은 그냥 여분 
+			pScript = new CHAR[ nBlockCount + 10 ]; // 10 is just spare
 			lpScript->m_pScript = pScript;
 			_tcscpy( lpScript->m_szKey, szSubKey );
 			
@@ -137,7 +137,7 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 	if( smc.Load( lpszFileName, TRUE, nProcess ) == TRUE )
 	{
 		strcpy( m_szFileName, lpszFileName );
-		// 첫 키가 발견될 때까지 스킵하기.
+		// Skip until the first key is found.
 		smc.SetErrorCheck( FALSE );
 		while( smc.tokenType != STRING ) 
 			smc.GetToken();

@@ -202,7 +202,7 @@ BOOL CWndChangePetName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0020) ) );
 			return TRUE;
 		}
-		// 펫 이름을 바꾸도록 요청하는 함수를 호출한다
+		// Call the function that requests changing the pet name
 		 g_DPlay.SendDoUseItemInput(m_dwId, (LPSTR)(LPCSTR)string);
 		Destroy();
 	}

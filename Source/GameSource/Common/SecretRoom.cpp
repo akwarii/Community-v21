@@ -10,13 +10,13 @@
 extern	CGuildMng	g_GuildMng;
 #include "worldmng.h"
 extern	CWorldMng	g_WorldMng;
-#include "Tax.h"		//sun: 12, 세금
+#include "Tax.h"		//sun: 12, tax
 #endif // __WORLDSERVER
 
 
-//sun: 12, 비밀의 방
+//sun: 12, Secret Room
 //////////////////////////////////////////////////////////////////////
-// 비밀의 방 전체 관리
+// Overall Secret Room management
 //////////////////////////////////////////////////////////////////////
 CSecretRoomMng::CSecretRoomMng()
 {
@@ -123,7 +123,7 @@ void CSecretRoomMng::Process()
 {
 	DWORD dwTick = GetTickCount();
 	
-	switch( m_nState )		// 현재 State에서 다음 State로 넘어갈때 처리, m_nState는 현재 State
+	switch( m_nState )		// Handling when moving from the current State to the next State; m_nState is the current State
 	{
 		case SRMNG_CLOSE:
 			{
@@ -148,7 +148,7 @@ void CSecretRoomMng::Process()
 							CGuild* pGuild  = g_GuildMng.GetGuild( pSRCont->m_vecSecretRoomTender[i].dwGuildId );
 							if( pGuild )
 							{
-								// 길마가 등록되어 있지 않으면 자동등록
+								// Auto-register the guild master if not registered
 								/*
 								BOOL bLineUpMaster = FALSE;
 								for( int j=0; j<pSRCont->m_vecSecretRoomTender[i].vecLineUpMember.size(); j++ )
@@ -162,7 +162,7 @@ void CSecretRoomMng::Process()
 								if( !bLineUpMaster )
 								{
 									pSRCont->m_vecSecretRoomTender[i].vecLineUpMember.push_back( pGuild->m_idMaster );
-									// DB에 Update
+									// Update in DB
 									g_dpDBClient.SendSecretRoomInsertLineUpToDB( pSRCont->m_nContinent, pSRCont->m_vecSecretRoomTender[i] );
 								}
 								*/
@@ -245,7 +245,7 @@ void CSecretRoomMng::Process()
 	}
 }
 
-// 입찰 가능한 길드 인가?
+// Is it a guild that can bid?
 BOOL CSecretRoomMng::IsPossibleGuild( FLWSUser* pUser )
 {
 	CGuild* pGuild = pUser->GetGuild();
@@ -255,7 +255,7 @@ BOOL CSecretRoomMng::IsPossibleGuild( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 길드 마스터 인가?
+// Is it the guild master?
 BOOL CSecretRoomMng::IsGuildMaster( FLWSUser* pUser )
 {
 	CGuild* pGuild = pUser->GetGuild();
@@ -265,7 +265,7 @@ BOOL CSecretRoomMng::IsGuildMaster( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 다른 대륙에 입찰한 길드인가?
+// Is it a guild that bid on another continent?
 BOOL CSecretRoomMng::IsOtherTenderGuild( FLWSUser* pUser )
 {
 	std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
@@ -279,13 +279,13 @@ BOOL CSecretRoomMng::IsOtherTenderGuild( FLWSUser* pUser )
 	return FALSE;
 }
 
-// 현재 비밀의 방 진행 상태를 해당 유저에게 전달한다.
+// Send the current Secret Room progress state to that user.
 void CSecretRoomMng::SendNowState( FLWSUser* pUser, int nState, DWORD dwRemainTime )
 {
 	pUser->AddSecretRoomMngState( nState, dwRemainTime );
 }
 
-// 현재 비밀의 방 진행 상태를 참가신청한 모든 유저에게 전달한다.
+// Send the current Secret Room progress state to all users who applied.
 void CSecretRoomMng::SendNowStateAllMember( BYTE nCont, int nState, DWORD dwRemainTime )
 {
 	std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
@@ -318,7 +318,7 @@ void CSecretRoomMng::SendNowStateAllMember( BYTE nCont, int nState, DWORD dwRema
 	}	
 }
 
-// 참가 가능한 유저가 로그인시 현재 진행 상태를 전달한다.
+// When an eligible user logs in, send the current progress state.
 void CSecretRoomMng::GetAllInfo( FLWSUser* pUser )
 {
 	if( m_nState == SRMNG_CLOSE )
@@ -356,7 +356,7 @@ void CSecretRoomMng::GetAllInfo( FLWSUser* pUser )
 	}
 }
 
-// 오픈 시간인가?
+// Is it open time?
 BOOL CSecretRoomMng::CheckOpenTime()
 {
 	BOOL bOpen = FALSE;
@@ -370,7 +370,7 @@ BOOL CSecretRoomMng::CheckOpenTime()
 	return bOpen;
 }
 
-// 모든 대륙의 비밀의 방을 오픈한다.
+// Open the Secret Room of every continent.
 void CSecretRoomMng::SecretRoomOpen()
 {
 	if( !g_eLocal.GetState( EVE_SECRETROOM ) )
@@ -441,7 +441,7 @@ void CSecretRoomMng::SetTenderOpenWnd( FLWSUser* pUser )
 	pUser->AddSecretRoomTenderOpenWnd( nTenderPenya );
 }
 
-// 입찰 신청
+// Bid application
 void CSecretRoomMng::SetTender( FLWSUser* pUser, int nPenya )
 {
 	if( m_nState != SRMNG_CLOSE )
@@ -472,7 +472,7 @@ void CSecretRoomMng::SetTender( FLWSUser* pUser, int nPenya )
 		pSRCont->SetContTender( pUser, nPenya );
 }
 
-// 입찰 취소
+// Bid cancellation
 void CSecretRoomMng::SetTenderCancelReturn( FLWSUser* pUser )
 {
 	if( m_nState != SRMNG_CLOSE )
@@ -496,7 +496,7 @@ void CSecretRoomMng::SetTenderCancelReturn( FLWSUser* pUser )
 		pSRCont->SetContTenderCancelReturn( pUser );
 }
 
-// 참가자 구성창을 오픈할때 정보를 전달한다.
+// Send info when the participant composition window is opened.
 void CSecretRoomMng::SetLineUpOpenWnd( FLWSUser* pUser )
 {
 	if( m_nState != SRMNG_LINEUP )
@@ -528,7 +528,7 @@ void CSecretRoomMng::SetLineUpOpenWnd( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", CContinent::GetInstance()->GetContinentName( nCont ) );
 }
 
-// 참가자 구성 신청
+// Participant composition application
 void CSecretRoomMng::SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMemeber )
 {
 	if( m_nState != SRMNG_LINEUP )
@@ -555,7 +555,7 @@ void CSecretRoomMng::SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMem
 
 }
 
-// 입찰 현황 정보
+// Bid status info
 void CSecretRoomMng::GetTenderView( FLWSUser* pUser )
 {
 	if( m_nState != SRMNG_CLOSE )
@@ -592,7 +592,7 @@ void CSecretRoomMng::GetTenderView( FLWSUser* pUser )
 	}
 }
 
-// 해당 대륙의 비밀의 방으로 텔레포트 시킨다.
+// Teleport to the Secret Room of that continent.
 void CSecretRoomMng::SetTeleportSecretRoom( FLWSUser* pUser )
 {
 	if( m_nState != SRMNG_ENTRANCE && m_nState != SRMNG_WARWAIT && m_nState != SRMNG_WAR )
@@ -662,7 +662,7 @@ D3DXVECTOR3 CSecretRoomMng::GetRevivalPos( FLWSUser* pUser )
 
 
 //////////////////////////////////////////////////////////////////////
-// 비밀의 방 대륙별 관리
+// Secret Room management per continent
 //////////////////////////////////////////////////////////////////////
 
 CSecretRoomContinent::CSecretRoomContinent( BYTE nCont )
@@ -706,7 +706,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 				m_dwRemainTime = dwTick + (DWORD)CSecretRoomMng::GetInstance()->m_Lua.GetGlobalNumber( "WarTime" );
 				CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState, m_dwRemainTime - dwTick );
 				
-				// 길드마스터가 입장하지 않은 길드는 탈락시킨다.
+				// Eliminate guilds whose guild master has not entered.
 				/*
 				for( int i=0; i<m_vecSecretRoomTender.size(); i++ )
 				{
@@ -736,7 +736,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 				}
 				else 
 				{
-					ProcessInGuildMaster();		// 길마가 해당 비밀의 방에 존재하는지 검사해서 없으면 탈락!!!
+					ProcessInGuildMaster();		// Check whether the guild master is in that Secret Room and eliminate if not!!!
 					CreateMonster();
 				}
 			}
@@ -780,7 +780,7 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 		return;
 	}
 	
-	// 로그 남길 준비
+	// Prepare to log
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "h";
 	//aLogItem.SendName = pUser->GetName();
@@ -794,7 +794,7 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 	aLogItem.Gold = pUser->GetGold();
 
 	int nIndex = GetTenderGuild( pUser->m_idGuild );
-	// 처음 입찰한 길드
+	// Guild bidding for the first time
 	
 	if( nIndex == NULL_ID )
 	{
@@ -811,18 +811,18 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 		srTender.nPenya = nPenya;
 		
 		m_vecSecretRoomTender.push_back( srTender );
-		// DB에 Insert
+		// Insert into DB
 		g_dpDBClient.SendSecretRoomInsertToDB( m_nContinent, srTender );
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_TENDERCOMPLETE );
-		// 로그
+		// Log
 		aLogItem.Gold2 = pUser->GetGold();
 		aLogItem.Gold_1 = -nPenya;
 	}
-	else	// 이미 입찰한 길드
+	else	// Guild that has already bid
 	{
 		if( m_vecSecretRoomTender[nIndex].nPenya < nPenya )
 		{
-			// 소지한 페냐가 부족하면
+			// If the held Penya is insufficient
 //			if( pUser->GetGold() < (nPenya - m_vecSecretRoomTender[nIndex].nPenya) )
 			if( pUser->CheckUserGold( nPenya - m_vecSecretRoomTender[nIndex].nPenya, false ) == false )
 			{
@@ -833,10 +833,10 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 			{
 				pUser->AddGold( m_vecSecretRoomTender[nIndex].nPenya - nPenya );
 				m_vecSecretRoomTender[nIndex].nPenya = nPenya;
-				// DB에 Update
+				// Update in DB
 				g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'T' );
 				pUser->AddDefinedText( TID_GAME_SECRETROOM_TENDERCOMPLETE );
-				// 로그
+				// Log
 				//aLogItem.RecvName = "SECRETROOM_ADD";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "SECRETROOM_ADD" );
 				aLogItem.Gold2 = pUser->GetGold();
@@ -865,7 +865,7 @@ struct TenderCompare :	public binary_function< __SECRETROOM_TENDER, __SECRETROOM
 
 void CSecretRoomContinent::SortTenderGuild()
 {
-	// 입찰금 순서로 정렬
+	// Sort by bid amount
 	//std::sort( m_vecSecretRoomTender.begin(), m_vecSecretRoomTender.end(), TenderCompare() );
 	
 	if( m_vecSecretRoomTender.size() < 2 )
@@ -903,7 +903,7 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 		return;
 	}
 
-	// 로그 남길 준비
+	// Prepare to log
 	LogItemInfo aLogItem;
 	//aLogItem.Action = "h";
 	//aLogItem.SendName = pUser->GetName();
@@ -916,13 +916,13 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.Gold = pUser->GetGold();
 
-	// DB에 Update - 'C'
+	// Update in DB - 'C'
 	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'C' );	
 	m_vecSecretRoomTender.erase( remove( m_vecSecretRoomTender.begin(), m_vecSecretRoomTender.end(), pUser->m_idGuild ) );
 	pUser->AddGold( nPenya );
 	pUser->AddDefinedText( TID_GAME_SECRETROOM_CANCELRETURN, "%d", nPenya );
 
-	//로그
+	//Log
 	aLogItem.Gold2 = pUser->GetGold();
 	aLogItem.Gold_1 = nPenya;
 	g_DPSrvr.OnLogItem( aLogItem );
@@ -963,7 +963,7 @@ void CSecretRoomContinent::SetContLineUp( FLWSUser* pUser, std::vector<DWORD> ve
 
 	m_vecSecretRoomTender[nIndex].vecLineUpMember = vecLineUpMember;
 	pUser->AddDefinedText( TID_GAME_SECRETROOM_LINEUPCOMPLETE );
-	// DB에 참가자 목록 저장 - 기존에 저장된 목록은 delete하고 새로 Insert한다.
+	// Save participant list to DB - delete the previously saved list and Insert anew.
 	g_dpDBClient.SendSecretRoomInsertLineUpToDB( m_nContinent, m_vecSecretRoomTender[nIndex] );
 }
 
@@ -974,13 +974,13 @@ void CSecretRoomContinent::SecretRoomContOpen()
 	std::vector<__SECRETROOM_TENDER>::iterator it = m_vecSecretRoomTender.begin();
 	for( int nCount=1; it!=m_vecSecretRoomTender.end(); nCount++ )
 	{
-		// 순위에서 밀려난 길드 처리
+		// Handle guilds pushed out of the ranking
 		if( nCount > CSecretRoomMng::GetInstance()->m_nMaxGuildNum )
 		{
 			CGuild* pGuild = g_GuildMng.GetGuild( (*it).dwGuildId );
 			if( pGuild )
 			{
-				// 우편으로 발송
+				// Send by mail
 				int nPenya = (*it).nPenya;
 				nPenya	= (int)( nPenya - ( nPenya * static_cast<float>(CSecretRoomMng::GetInstance()->m_nDropoutReturnRate/100.0f) ) );
 				FLItemElem itemElem;
@@ -990,16 +990,16 @@ void CSecretRoomContinent::SecretRoomContOpen()
 				FLSPrintf( szSub, _countof( szSub ), prj.GetText( TID_GAME_SECRETROOM_RETURNPENYA_POST_SUBSTANCE ) );
 				g_dpDBClient.SendQueryPostMail( pGuild->m_idMaster, 0, itemElem, nPenya, szTitle, szSub );
 				
-				// 현재 길마가 접속중이면 시스템 메세지 출력
+				// If the guild master is currently online, output a system message
 				FLWSUser* pUserTemp = (FLWSUser*)prj.GetUserByID( pGuild->m_idMaster );
 				if( IsValidObj( pUserTemp ) )
 					pUserTemp->AddDefinedText( TID_GAME_SECRETROOM_TENDERFAILED );
 			}
-			// DB에 Update - 'F'
+			// Update in DB - 'F'
 			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, (*it), 'F' );	
 			it	= m_vecSecretRoomTender.erase( it );
 		}
-		else // 순위안에 들었으면 각 비밀의 방에 출현시킬 몬스터 목록을 준비한다.
+		else // If ranked, prepare the list of monsters to spawn in each Secret Room.
 		{
 			(*it).nWarState = MONSTER_NORMAL;
 			(*it).vecMonster.assign( CSecretRoomMng::GetInstance()->m_vecNormalMonster.begin(), CSecretRoomMng::GetInstance()->m_vecNormalMonster.end() );
@@ -1040,29 +1040,29 @@ void CSecretRoomContinent::SetTeleportSecretRoomCont( FLWSUser* pUser )
 		return;
 	}
 
-	// 패배한 길드
+	// Defeated guild
 	if( m_vecSecretRoomTender[nIndex].nWarState == MONSTER_FAILED )
 	{
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_ISLOSTGUILD );
 		return;
 	}
 	
-	// 보스 몹일때
+	// When it is a boss mob
 	if( m_vecSecretRoomTender[nIndex].nWarState == MONSTER_BOSS )
 		SetTeleportBossRoom( pUser, nIndex );
 	else
 		SetTeleportNormalRoom( pUser, nIndex );
 	
-	// 버프 없애기
+	// Remove buffs
 	pUser->RemoveCommonBuffs();
 	
-	// 파티 탈퇴
+	// Leave party
 	if( pUser->GetPartyId() > 0 )
 		g_DPCoreClient.SendGCRemoveParty( pUser->GetPartyId(), pUser->m_idPlayer );
 }
 
-// 해당 길드가 보스 몬스터와 전투하지 않는 경우 비밀의 방 입구로 이동
-// 정해진 좌표에서 특정 범위안에 랜덤하게 위치한다.
+// If that guild is not fighting the boss monster, move to the Secret Room entrance
+// Placed randomly within a certain range of the given coordinates.
 void CSecretRoomContinent::SetTeleportNormalRoom( FLWSUser* pUser, int nIndex )
 {
 	int nRandx = xRandom(4) - 2;
@@ -1072,8 +1072,8 @@ void CSecretRoomContinent::SetTeleportNormalRoom( FLWSUser* pUser, int nIndex )
 	pUser->REPLACE( g_uIdofMulti, m_vecSecretRoomTender[nIndex].dwWorldId, D3DXVECTOR3( (float)( 295 + nRandx ), (float)( 102 ), (float)( 530 + nRandz ) ), REPLACE_NORMAL, nDefaultLayer );
 }
 
-// 해당 길드가 보스 몬스터와 전투중인 경우 보스룸으로 이동
-// 정해진 좌표에서 특정 범위안에 랜덤하게 위치한다.
+// If that guild is fighting the boss monster, move to the boss room
+// Placed randomly within a certain range of the given coordinates.
 void CSecretRoomContinent::SetTeleportBossRoom( FLWSUser* pUser, int nIndex )
 {
 	int nRandx = xRandom(4) - 2;
@@ -1083,8 +1083,8 @@ void CSecretRoomContinent::SetTeleportBossRoom( FLWSUser* pUser, int nIndex )
 	pUser->REPLACE( g_uIdofMulti, m_vecSecretRoomTender[nIndex].dwWorldId, D3DXVECTOR3( (float)( 600 + nRandx ), (float)( 102 ), (float)( 310 + nRandz ) ), REPLACE_NORMAL, nDefaultLayer );
 }
 
-// state에 따라 몬스터 출현시킴(초당 nCount만큼 순차적으로 출현)
-// 스크립트에서 정해진 영역안에 랜덤한 위치에 출현
+// Spawn monsters according to state (nCount spawn sequentially per second)
+// Spawn at a random position within the area set in the script
 void CSecretRoomContinent::CreateMonster()
 {
 	int nCount = CSecretRoomMng::GetInstance()->m_nMonsterGenNum;
@@ -1135,7 +1135,7 @@ void CSecretRoomContinent::CreateMonster()
 	}
 }
 
-// 월드내 모든 몬스터 제거
+// Remove all monsters in the world
 void CSecretRoomContinent::RemoveAllSecretRoomObj( DWORD dwWorldId )
 {
 	CWorld* pWorld = g_WorldMng.GetWorld( dwWorldId );
@@ -1151,9 +1151,9 @@ void CSecretRoomContinent::RemoveAllSecretRoomObj( DWORD dwWorldId )
 	}
 }
 
-// 비밀의 방에서 몬스터가 죽었을 때 처리
-// 현재 state의 몬스터를 모두 잡으면 다음 state로 넘긴다.
-// 보스 몬스터를 kill한 경우 승리하고 해당 대륙 비밀의 방이 종료된다.
+// Handling when a monster dies in the Secret Room
+// When all monsters of the current state are killed, advance to the next state.
+// If the boss monster is killed, that guild wins and the Secret Room of that continent ends.
 void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonsterId, BOOL bKill )
 {
 	if( m_nState != SRCONT_WAR )
@@ -1164,7 +1164,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 		if( m_vecSecretRoomTender[i].dwWorldId != dwWorldId )
 			continue;
 
-		if( bKill )	// 실제 몬스터가 죽었을 때 비밀의 방 설정 몬스터 인지 확인해서 킬카운트 증가
+		if( bKill )	// When a monster actually dies, check whether it is a Secret Room configured monster and increase the kill count
 		{
 			if( !IsSecretRoomMonster( dwMonsterId, m_vecSecretRoomTender[i].nWarState ) )
 				return;
@@ -1173,7 +1173,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 			UpdateInfoToAllMember( SECRETROOM_KILLCOUNT, i );
 		}
 
-		// 현재 monster state의 모든 몬스터를 kill 한 경우...
+		// If all monsters of the current monster state were killed...
 		if( m_vecSecretRoomTender[i].nKillCount >= CSecretRoomMng::GetInstance()->m_mapMonsterNum.find(m_vecSecretRoomTender[i].nWarState)->second )
 		{
 			m_vecSecretRoomTender[i].nKillCount = 0;
@@ -1193,7 +1193,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 						m_vecSecretRoomTender[i].nWarState = MONSTER_BOSS;
 						m_vecSecretRoomTender[i].vecMonster.assign( CSecretRoomMng::GetInstance()->m_vecBossMonster.begin(), CSecretRoomMng::GetInstance()->m_vecBossMonster.end() );
 						UpdateInfoToAllMember( SECRETROOM_WARSTATE, i );
-						// 모든 구성원을 보스 방으로 텔레포트
+						// Teleport all members to the boss room
 						for( DWORD j=0; j<m_vecSecretRoomTender[i].vecLineUpMember.size(); j++ )
 						{
 							FLWSUser* pUserTemp = (FLWSUser*)prj.GetUserByID( m_vecSecretRoomTender[i].vecLineUpMember[j] );
@@ -1206,7 +1206,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 
 				case MONSTER_BOSS :
 					{
-						//종료처리
+						//End handling
 						m_vecSecretRoomTender[i].nWarState = MONSTER_WIN;
 						UpdateInfoToAllMember( SECRETROOM_WARSTATE, i );
 						CGuild* pGuild = g_GuildMng.GetGuild( m_vecSecretRoomTender[i].dwGuildId );
@@ -1224,7 +1224,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 	}
 }
 
-// 비밀의 방이 종료되고 마을로 가기 위해 대기한다.
+// The Secret Room ends and waits to go to town.
 void CSecretRoomContinent::SetContCloseWait()
 {
 	m_nState = SRCONT_CLOSEWAIT;
@@ -1233,7 +1233,7 @@ void CSecretRoomContinent::SetContCloseWait()
 	CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState, m_dwRemainTime - GetTickCount() );
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )
 	{
-		// 여기서 맵의 몬스터가 전부 제거된다.
+		// All monsters on the map are removed here.
 //		if( m_vecSecretRoomTender[i].nWarState == MONSTER_FAILED )
 //			continue;
 //		else
@@ -1241,26 +1241,26 @@ void CSecretRoomContinent::SetContCloseWait()
 
 		if( m_vecSecretRoomTender[i].nWarState == MONSTER_WIN )
 		{
-	//sun: 12, 세금
+	//sun: 12, tax
 			CTax::GetInstance()->SetNextSecretRoomGuild( m_nContinent, m_vecSecretRoomTender[i].dwGuildId );
 			CTax::GetInstance()->SendSetTaxRateOpenWnd( m_nContinent, m_vecSecretRoomTender[i].dwGuildId );
 	
-			// DB에 Update - 'W' : 우승 길드
+			// Update in DB - 'W' : winning guild
 			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[i], 'W' );
 		}
 		else
-			// DB에 Update - 'L' : 나머지는 전부 패배 길드로 저장
+			// Update in DB - 'L' : all the rest are saved as defeated guilds
 			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[i], 'L' );
 	}
 }
 
-// 비밀의 방이 완전 종료되고 모든 플레이어를 마을로 이동시킨다.
+// The Secret Room fully ends and all players are moved to town.
 void CSecretRoomContinent::SetContClose()
 {
 	m_nState = SRCONT_CLOSE;
 	m_dwRemainTime = 0;
 	CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState );
-	// 여기서 모든 플레이어를 nWarState != MONSTER_FAILED 인 유저를 전부 밖으로 내보낸다.
+	// Here, of all players, every user with nWarState != MONSTER_FAILED is sent outside.
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )
 	{
 		if( m_vecSecretRoomTender[i].nWarState == MONSTER_FAILED )
@@ -1277,14 +1277,14 @@ void CSecretRoomContinent::SetContClose()
 	m_vecSecretRoomTender.clear();
 }
 
-// 현재 대륙의 비밀의 방 상태를 플레이어에게 전달한다.
+// Send the current continent's Secret Room state to the player.
 void CSecretRoomContinent::UpdateInfoToMember( FLWSUser* pUser, BYTE nType, int nIndex )
 {
 	if( IsValidObj( pUser ) )
 		pUser->AddSecretRoomContInfo( m_nContinent, nType, m_vecSecretRoomTender, nIndex );
 }
 
-// 현재 대륙의 비밀의 방 상태를 참가한 모든 플레이어에게 전송한다.
+// Send the current continent's Secret Room state to all participating players.
 void CSecretRoomContinent::UpdateInfoToAllMember( BYTE nType, int nIndex )
 {
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )
@@ -1300,7 +1300,7 @@ void CSecretRoomContinent::UpdateInfoToAllMember( BYTE nType, int nIndex )
 	}
 }
 
-// 길마가 해당 비밀의 방안에 존재하는지 검사
+// Check whether the guild master is inside that Secret Room
 void CSecretRoomContinent::ProcessInGuildMaster()
 {
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )
@@ -1321,15 +1321,15 @@ void CSecretRoomContinent::ProcessInGuildMaster()
 	}
 }
 
-// 길마가 죽거나 로그 아웃하는 등의 패배 요인이 발생하여 해당 길드를 패배 처리한 후 
-// 마을로 이동시킨다. 해당 비밀의 방의 모든 몬스터도 제거된다.
+// After treating that guild as defeated because a defeat factor occurred, such as the guild master dying or logging out, 
+// move them to town. All monsters in that Secret Room are also removed.
 void CSecretRoomContinent::SetContFailGuild( DWORD dwGuildId )
 {
 	int nIndex = GetTenderGuild( dwGuildId );
 	if( nIndex == NULL_ID )
 		return;
 
-	// DB에 Update - 'L'
+	// Update in DB - 'L'
 	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'L' );	
 	
 	m_vecSecretRoomTender[nIndex].nWarState = MONSTER_FAILED;
@@ -1347,11 +1347,11 @@ void CSecretRoomContinent::SetContFailGuild( DWORD dwGuildId )
 		}
 	}
 
-	// 모든 비밀의 방 몬스터 제거
+	// Remove all Secret Room monsters
 	RemoveAllSecretRoomObj( m_vecSecretRoomTender[nIndex].dwWorldId );
 }
 
-// 몬스터가 kill당했을 경우 해당 몬스터가 비밀의 방 몬스터인지를 판별한다.
+// When a monster is killed, determine whether it is a Secret Room monster.
 BOOL CSecretRoomContinent::IsSecretRoomMonster( DWORD dwMonsterId, int nWarState )
 {
 	if( dwMonsterId == NULL_ID )

@@ -13,66 +13,66 @@
 
 #define		D3DDEVICE	NULL
 
-#define		__SERVER					// 클라이언트 전용코드를 빌드하지 않기 위한 define
+#define		__SERVER					// define to avoid building client-only code
 #define		__X15
 
-#define		__S1108_BACK_END_SYSTEM		// 백앤드시스템 Trans, World, Neuz
-#define		__RES0807					// 리스폰 개선
-#define		__CPU_UTILDOWN_060502		// CPU 사용률 감소작업 
-#define		__SLIDE_060502				// 땅으로 꺼지는 문제 수정 
+#define		__S1108_BACK_END_SYSTEM		// Back-end system Trans, World, Neuz
+#define		__RES0807					// Respawn improvement
+#define		__CPU_UTILDOWN_060502		// CPU usage reduction work 
+#define		__SLIDE_060502				// Fix for sinking into the ground 
 
 
-#define		__VENDOR_1106				// 개인상점 허용 문자
+#define		__VENDOR_1106				// Characters allowed in private shops
 
-#define		__EVENTLUA_GIFT				// 특정 레벨로 레벨업시 아이템 지급 TODO worldserver만 정의
-#define		__EVENTLUA_CHEEREXP			// 루아 이벤트 - 응원 경험치 설정 TODO worldserver만 정의
-#define		__EVENTLUA_SPAWN			// 아이템 및 몬스터 스폰 이벤트
-#define		__EVENTLUA_KEEPCONNECT		// 누적 접속 아이템 지급 이벤트
-
-
-#define		__EVENT_MONSTER				// 이벤트 몬스터(WorldServer) TODO worldserver만 정의
+#define		__EVENTLUA_GIFT				// Give item on level-up to a specific level TODO defined only in worldserver
+#define		__EVENTLUA_CHEEREXP			// Lua event - cheer experience setting TODO defined only in worldserver
+#define		__EVENTLUA_SPAWN			// Item and monster spawn event
+#define		__EVENTLUA_KEEPCONNECT		// Cumulative login item reward event
 
 
-#define		__LAYER_1015				// 동적 객체 층
-#define		__LAYER_1021				// __LAYER_1015 리스폰
+#define		__EVENT_MONSTER				// Event monster (WorldServer) TODO defined only in worldserver
 
 
-#define		__PERIN_BUY_BUG				// 페냐 반복구매 버그 확인용 코드
-#define		__GLOBAL_COUNT_0705			// 타이머가 timeGetTime()을 직접 호출하지 않도록 수정
-#define		__EVENT_0117				// 구정 이벤트 TODO worldserver만 정의
+#define		__LAYER_1015				// Dynamic object layer
+#define		__LAYER_1021				// __LAYER_1015 respawn
+
+
+#define		__PERIN_BUY_BUG				// Code for checking the Penya repeated-purchase bug
+#define		__GLOBAL_COUNT_0705			// Changed so timers do not call timeGetTime() directly
+#define		__EVENT_0117				// Lunar New Year event TODO defined only in worldserver
 
 
 
-// 16차
+// 16th
 #if __VER >= 16
-	#define		__GUILD_HOUSE_MIDDLE		// 길드하우스 중형
-	#define		__MOVER_STATE_EFFECT		// 무버 상태값 변화에 따른 이펙트 적용
-	#define		__ENCHANT_BARUNA16			// 신제련 ( 바루나 )
-	#define		__HYPERLINK_ITEM16			// 아이템 링크..
-	#define		__AGGRO16					// 어그로 추가
-	#define		__ADDWEAPON_CROSSBOW16		// 16차 추가무기 크로스보우
+	#define		__GUILD_HOUSE_MIDDLE		// Guild house medium
+	#define		__MOVER_STATE_EFFECT		// Apply effects according to mover state value changes
+	#define		__ENCHANT_BARUNA16			// New refining ( Baruna )
+	#define		__HYPERLINK_ITEM16			// Item link..
+	#define		__AGGRO16					// Add aggro
+	#define		__ADDWEAPON_CROSSBOW16		// 16th additional weapon crossbow
 #endif
 
-// 20차
+// 20th
 #if __VER >= 20
 
-#define METEONYKER_SUBSUMMON		// meteonyker몬스터의 서버몬스터 소환가능
-#define	PARTY_WARP			// PartyDungeon.lua에 SetPartyWarp( 1 )로 셋팅 시 파티단위로 워프가능
-#define SCRIPT_ENTER_INSTANCEDUNGEON	// 스크립트에서 던전 입장
-#define	DAILY_QUEST			// 일일 퀘스트 관련
-#define	INVENTORY_GENERAL54		// 인벤토리 42->54
-#define	INVENTORY_ITEM_ALIGN		// 인벤토리 아이템 정렬
-#define CARD_UPGRADE_SYSTEM			// 카드 업그레이드 시스템 
+#define METEONYKER_SUBSUMMON		// Can summon server monsters of meteonyker monsters
+#define	PARTY_WARP			// Party-wide warp is possible when set with SetPartyWarp( 1 ) in PartyDungeon.lua
+#define SCRIPT_ENTER_INSTANCEDUNGEON	// Enter dungeon from script
+#define	DAILY_QUEST			// Daily quest related
+#define	INVENTORY_GENERAL54		// Inventory 42->54
+#define	INVENTORY_ITEM_ALIGN		// Inventory item sorting
+#define CARD_UPGRADE_SYSTEM			// Card upgrade system 
 #define KEYBOARD_SET
-//#define PAT_LOOTOPTION			// 펫 옵션추가
-//#define	NEW_GUILD_WINLOG		// 새로운 길드대전 승리자
-//#define	SKILL_BUFF21			// 스킬버프증가 14->21
-//#define BARUNA_ULTIMATE_UPDATE		// 바루나 얼터멋 추가
+//#define PAT_LOOTOPTION			// Add pet option
+//#define	NEW_GUILD_WINLOG		// New guild war winner
+//#define	SKILL_BUFF21			// Skill buff increase 14->21
+//#define BARUNA_ULTIMATE_UPDATE		// Add Baruna Ultimate
 #define		PASSWORD_RESET_2ND
 #endif
 
 #if __VER >= 21
-#define PAT_LOOTOPTION			// 펫 옵션추가
+#define PAT_LOOTOPTION			// Add pet option
 #define	SKILL_BUFF21
 #define COSTUME_UPGRADE_ENHANCEMENT_GEM
 #define COSTUME_UPGRADE_MIX
@@ -80,7 +80,7 @@
 #define ENCHANT_ABSOLUTE_MIX
 #define BATTERY_PREMIUM
 // 21.2 Version
-#define GUILD_WINNER_BUFF		// 21차 길드전 버프 테스트
+#define GUILD_WINNER_BUFF		// 21st guild war buff test
 #define BARUNA_UPGRADE_ENHANCEMENT_GEM
 #define BARUNA_UPGRADE_SUIT_PIERCING
 #define BARUNA_UPGRADE_SMELT_SAFETY
@@ -88,11 +88,11 @@
 
 #endif
 
-#if	  defined(__INTERNALSERVER)	// 내부 사무실 테스트서버
+#if	  defined(__INTERNALSERVER)	// Internal office test server
 
-	#define		__GUILDVOTE					// 길드 투표
+	#define		__GUILDVOTE					// Guild vote
 
-	#define		__IAOBJ0622					// 상대 목표 좌표 전송	// 월드, 뉴즈
+	#define		__IAOBJ0622					// Send opponent target coordinates	// World, Neuz
 	#define		__SKILL0517
 
 	#define		__Y_HAIR_BUG_FIX
@@ -100,15 +100,15 @@
 
 	#define		__PERF_0226
 
-#elif defined(__MAINSERVER)	// 외부 본섭
+#elif defined(__MAINSERVER)	// External live server
  
-	// 해외 국내 공통 정의
+	// Common definitions for overseas and domestic
 	#define		__ON_ERROR
 	#define		__IDC
 
-#endif	// end - 서버종류별 define 
+#endif	// end - defines per server type 
 
-// 임시 - 여기다 넣지 말것 
+// Temporary - do not put anything here 
 #define		__REMOVE_SCIRPT_060712		 
 
 #endif

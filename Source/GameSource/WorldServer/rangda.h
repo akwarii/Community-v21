@@ -1,59 +1,59 @@
 #ifndef __RANGDA_H__
 #define	__RANGDA_H__
 
-// 랜덤 이벤트 몬스터가 나타나는 지점을 나타내는 구조체
+// Structure representing a location where a random event monster appears
 typedef	struct	_RANGDA_POS
 {
-	DWORD	dwWorldId;	// 나타날 수 있는 곳의 월드 식별자
-	D3DXVECTOR3 vPos;	// 나타날 수 있는 곳의 좌표
+	DWORD	dwWorldId;	// World identifier of the place where it can appear
+	D3DXVECTOR3 vPos;	// Coordinates of the place where it can appear
 }	RANGDA_POS,	*PRANGDA_POS;
 
 typedef	std::vector<RANGDA_POS>	VRP;
-// 단일 랜덤 이벤트 몬스터를 제어하는 클래스
+// Class that controls a single random event monster
 class CRangda
 {
 public:
 	CRangda( DWORD dwMonster );
 	CRangda( DWORD dwMonster, int nInterval, int nReplace, BOOL bActiveAttack );
 	virtual	~CRangda();
-	void	AddPos( const RANGDA_POS & vPos );	// 좌표 추가
-	void	OnTimer();	// 틱 처리
-	void	SetInterval( int nInterval )	{	m_nInterval	= nInterval;	}	// 재생 간격 설정
-	void	SetReplace( int nReplace )	{	m_nReplace	= nReplace;		}	// 이동 간격 설정
-	void	SetActiveAttack( BOOL bActiveAttack )	{	m_bActiveAttack		= bActiveAttack;	}	// 선공 여부 설정
+	void	AddPos( const RANGDA_POS & vPos );	// Add coordinates
+	void	OnTimer();	// Tick processing
+	void	SetInterval( int nInterval )	{	m_nInterval	= nInterval;	}	// Set respawn interval
+	void	SetReplace( int nReplace )	{	m_nReplace	= nReplace;		}	// Set move interval
+	void	SetActiveAttack( BOOL bActiveAttack )	{	m_bActiveAttack		= bActiveAttack;	}	// Set whether aggressive
 
 private:
-	RANGDA_POS	GetRandomPos( void );	// 임의 좌표 반환
-	void	SetObj( OBJID objid );		// 실 객체 설정
-	BOOL	HavetoGenerate( void );		// 재생 조건을 만족하는가?
-	BOOL	HavetoReplace( void );		// 이동 조건을 만족하는가?
-	void	CreateMonster( void );	// 실 객체 생성
-	BOOL	IsDamaged( CMover* pMonster );	// 상처 입었나?
-	void	ProcessReplace( CMover* pMonster );		// 이동 처리
-	void	ProcessGenerate( void );	// 재생 처리
-	CMover*		GetMonster( void );		// 실 객체 반환
+	RANGDA_POS	GetRandomPos( void );	// Return random coordinates
+	void	SetObj( OBJID objid );		// Set real object
+	BOOL	HavetoGenerate( void );		// Is the respawn condition met?
+	BOOL	HavetoReplace( void );		// Is the move condition met?
+	void	CreateMonster( void );	// Create real object
+	BOOL	IsDamaged( CMover* pMonster );	// Is it wounded?
+	void	ProcessReplace( CMover* pMonster );		// Move processing
+	void	ProcessGenerate( void );	// Respawn processing
+	CMover*		GetMonster( void );		// Return real object
 private:
-	const DWORD	m_dwMonster;	// 생성할 몬스터 종류 식별자
-	int		m_nInterval;	// 재생 간격
-	int		m_nReplace;		// 이동 간격
-	BOOL	m_bActiveAttack;	// 선공 여부
-	VRP	m_vvPos;	// 나타날 수 있는 좌표 집합
-	int		m_nGenerateCountdown;	// 재생 대기 시간 틱당 1 감소
-	int		m_nReplaceCountdown;	// 이동 대기 시간, 틱당 1 감소
-	BOOL	m_bReplaceable;		// 이동 가능 플래그
-	int		m_nOldPos;		// 이전 좌표
-	OBJID	m_objid;	// 실 객체 식별자
+	const DWORD	m_dwMonster;	// Identifier of the monster type to create
+	int		m_nInterval;	// Respawn interval
+	int		m_nReplace;		// Move interval
+	BOOL	m_bActiveAttack;	// Whether aggressive
+	VRP	m_vvPos;	// Set of coordinates where it can appear
+	int		m_nGenerateCountdown;	// Respawn wait time, decreases by 1 per tick
+	int		m_nReplaceCountdown;	// Move wait time, decreases by 1 per tick
+	BOOL	m_bReplaceable;		// Movable flag
+	int		m_nOldPos;		// Previous coordinates
+	OBJID	m_objid;	// Real object identifier
 };
 
 typedef	std::vector<CRangda*>	VR;
-// 모든 랜덤 이벤트 몬스터에 대한 제어 클래스
+// Control class for all random event monsters
 class CRangdaController
 {
 public:
 	virtual	~CRangdaController();
 	static	CRangdaController*	Instance( void );
-	void	AddRangda( CRangda* pRangda );	// 랜덤 이벤트 몬스터 추가
-	void	OnTimer( void );	// 틱
+	void	AddRangda( CRangda* pRangda );	// Add random event monster
+	void	OnTimer( void );	// Tick
 	BOOL	LoadScript( const char* szFile );
 private:
 	CRangdaController();

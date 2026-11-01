@@ -139,7 +139,7 @@ void	FLAccepter::DoAccept()
 	handle[1]	= m_hListen;
 
 #pragma	warning( push )
-#pragma warning( disable : 4127 )	// 조건식이 상수입니다.
+#pragma warning( disable : 4127 )	// The conditional expression is constant.
 	while( 1 )
 #pragma	warning( pop )
 	{

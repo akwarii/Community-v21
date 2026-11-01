@@ -22,9 +22,9 @@ public:
 
 	struct __ITEMGAME
 	{
-		DWORD	dwItemId;	// 아이디
-		int		nItemCount;	// 갯수
-		DWORD	dwPer;		// 퍼센트
+		DWORD	dwItemId;	// ID
+		int		nItemCount;	// Count
+		DWORD	dwPer;		// Percent
 		__ITEMGAME()
 		{
 			dwItemId = 0;
@@ -35,10 +35,10 @@ public:
 	
 	struct __ALPHABET
 	{
-		int		nPublic;	// 공개 글자 위치
-		CString strWord;	// 제시 단어
-		CString	strQuestion;	// 문제
-		std::vector<__ITEMGAME>	vecItem;	// 지급 아이템
+		int		nPublic;	// Revealed letter positions
+		CString strWord;	// Presented word
+		CString	strQuestion;	// Question
+		std::vector<__ITEMGAME>	vecItem;	// Reward item
 		__ALPHABET():nPublic(1),strWord(_T("")), strQuestion(_T("")) {}
 	};
 	
@@ -51,11 +51,11 @@ public:
 
 	struct __KAWIBAWIBO
 	{
-		DWORD	dwDraw;		// 비김 확률
-		DWORD	dwLost;		// 패배 확률
-		DWORD	dwWin;		// 승리 확률
-		DWORD	dwItemId;	// 아이디
-		int		nItemCount;	// 아이템 갯수
+		DWORD	dwDraw;		// Draw probability
+		DWORD	dwLost;		// Loss probability
+		DWORD	dwWin;		// Win probability
+		DWORD	dwItemId;	// ID
+		int		nItemCount;	// Item count
 		__KAWIBAWIBO()
 		{
 			dwDraw = 0;		
@@ -66,10 +66,10 @@ public:
 		};
 	};
 
-	struct __FIVESYSTEM		// (오곱) 입찰금 상위 순위별 확률
+	struct __FIVESYSTEM		// (Five Bet) Probability by top bid rank
 	{
-		DWORD	dwMin;		// Min 확률
-		DWORD	dwMax;		// Max 확률
+		DWORD	dwMin;		// Min probability
+		DWORD	dwMax;		// Max probability
 		__FIVESYSTEM()
 		{
 			dwMin = 0;
@@ -83,11 +83,11 @@ public:
 	CMiniGame();
 	virtual ~CMiniGame();
 
-	BOOL Load_Alphabet();	// 알파벳 단어 맞추기
-	BOOL Load_KawiBawiBo();	// 가위, 바위, 보
-	BOOL Load_FiveSystem();	// 오곱
-	BOOL Load_Reassemble(); // 퍼즐 
-	char GetCharacter( DWORD ItemId ); // 아이템 ID 맞는 알파벳 한 글자 리턴
+	BOOL Load_Alphabet();	// Alphabet word guessing
+	BOOL Load_KawiBawiBo();	// Rock, paper, scissors
+	BOOL Load_FiveSystem();	// Five Bet
+	BOOL Load_Reassemble(); // Puzzle
+	char GetCharacter( DWORD ItemId ); // Returns a single alphabet letter matching the item ID
 	int	GetKawibawiboYou( int nMy, int nResult );
 #ifdef __WORLDSERVER
 	int Result_Kawibawibo( FLWSUser* pUser );
@@ -112,13 +112,13 @@ public:
 	BOOL ResultPenya_FiveSystem( FLWSUser* pUser, int nResult );
 #endif // __WORLDSERVER
 	
-	int m_nBetMinPenya;				// 오곱 - 최소 입찰 금액
-	int m_nBetMaxPenya;				// 오곱 - 최대 입찰 금액
-	int m_nMultiple;				// 오곱 - 상금 지급 배수
+	int m_nBetMinPenya;				// Five Bet - minimum bid amount
+	int m_nBetMaxPenya;				// Five Bet - maximum bid amount
+	int m_nMultiple;				// Five Bet - prize payout multiplier
 	
-	int m_nPayPenya;				// 알파벳 지출 페냐
+	int m_nPayPenya;				// Penya spent on alphabet
 	
-	int nKawiBawiBo_MaxWin;			// 가위바위보 최대 연승 인덱스
+	int nKawiBawiBo_MaxWin;			// Rock-paper-scissors max win streak index
 
 	std::vector<__ALPHABET>		m_vecAlphabet;	
 	std::map<int, __KAWIBAWIBO>  m_mapKawiBawiBo;

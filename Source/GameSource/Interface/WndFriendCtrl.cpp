@@ -10,7 +10,7 @@ extern CParty g_Party;
 
 #include "WndManager.h"
 
-#include "playerdata.h"	//sun: 11, 캐릭터 정보 통합
+#include "playerdata.h"	//sun: 11, character info integration
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndFriendCtrl
@@ -183,7 +183,7 @@ void CWndFriendCtrl::OnDraw( C2DRender* p2DRender )
 		{
 			if( MAX_EXPERT <= nJob )
 			{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 				if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 					pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * nSex ), &pVertices, 0xffff6464 );
 				else if( MAX_MASTER <= nJob )
@@ -200,7 +200,7 @@ void CWndFriendCtrl::OnDraw( C2DRender* p2DRender )
 		{
 			if( MAX_EXPERT <= nJob )
 			{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 				if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 					pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * nSex ), &pVertices, 0xffffffff );
 				else if( MAX_MASTER <= nJob )
@@ -290,7 +290,7 @@ void CWndFriendCtrl::OnDraw( C2DRender* p2DRender )
 			{
 				if( MAX_EXPERT <= nJob )
 				{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 				if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 					pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * nSex ), &pVertices, 0xffff6464 );
 				else if( MAX_MASTER <= nJob )
@@ -308,7 +308,7 @@ void CWndFriendCtrl::OnDraw( C2DRender* p2DRender )
 			{
 				if( MAX_EXPERT <= nJob )
 				{
-//sun: 10차 전승시스템	Neuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 				if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER )
 					pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 2, pt.y ),  ( 70 + nJob - 16 ) + ( 8 * nSex ), &pVertices, 0xffffffff );
 				else if( MAX_MASTER <= nJob )
@@ -396,9 +396,9 @@ void CWndFriendCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 		{
 			CString szMessage;
 			if( pFriend->dwState == FRS_OFFLINE )
-				szMessage	= prj.GetText(TID_GAME_NOTLOGIN);	//szMessage += "님은 접속되어 있지 않습니다";
+				szMessage	= prj.GetText(TID_GAME_NOTLOGIN);	//szMessage += " is not connected";
 			else
-				szMessage.Format( prj.GetText( TID_GAME_MSGBLOCKCHR ), pPlayerDataCenter->GetPlayerString( idFriend ) );  //szMessage += "님은 차단되어 있어 메세지를 보낼수 없습니다";
+				szMessage.Format( prj.GetText( TID_GAME_MSGBLOCKCHR ), pPlayerDataCenter->GetPlayerString( idFriend ) );  //szMessage += " is blocked so a message cannot be sent";
 			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_NOTLOGIN) );
 		}
 	}	
@@ -559,13 +559,13 @@ int CWndFriendCtrl::GetSelect( CPoint point, u_long & idPlayer, Friend** ppFrien
 
 BOOL CWndFriendCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
 { 
-	CPlayerDataCenter*	pPlayerDataCenter	= CPlayerDataCenter::GetInstance();		//sun: 11, 캐릭터 정보 통합
+	CPlayerDataCenter*	pPlayerDataCenter	= CPlayerDataCenter::GetInstance();		//sun: 11, character info integration
 
 	m_menu.SetVisible(FALSE);
 
 	switch( nID )
 	{
-	case 0:		// 메시지
+	case 0:		// Message
 		{
 			u_long idPlayer	= 0;
 			Friend* pFriend;
@@ -574,21 +574,21 @@ BOOL CWndFriendCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				CWndMessage* pWndMessage	= g_WndMng.OpenMessage( pPlayerDataCenter->GetPlayerString( idPlayer ) );
 		}
 		break;
-	case 1:		// 차단 / 차단해제
+	case 1:		// Block / Unblock
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
 				g_DPlay.SendFriendInterceptState( uidPlayer );		
 		}
 		break;
-	case 2:		// 삭제
+	case 2:		// Delete
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
 				g_DPlay.SendRemoveFriend( uidPlayer );
 		}
 		break;
-	case 3: // 이동
+	case 3: // Move
 		{
 			u_long idPlayer;
 			Friend* pFriend;
@@ -602,7 +602,7 @@ BOOL CWndFriendCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 		}
 		break;
-	case 4:	// 극단 초청
+	case 4:	// Party invite
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
@@ -613,11 +613,11 @@ BOOL CWndFriendCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			}
 		}
 		break;
-	case 5: // 컴퍼니 초청
+	case 5: // Company invite
 		{
 		}
 		break;
-	case 6: // 쪽지 보내기
+	case 6: // Send note
 		{
 			u_long idPlayer;
 			Friend* pFriend;

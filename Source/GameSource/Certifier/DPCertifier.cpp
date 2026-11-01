@@ -23,7 +23,7 @@ CLoginLimit::CLoginLimit()
 	m_nRequestPerSecond	= 0;
 }
 
-// 초당 login시도가 제한을 넘는지 체크한다.  ( true - 제한을 넘는다 )
+// Check whether login attempts per second exceed the limit. ( true - exceeds the limit )
 bool CLoginLimit::Check()
 {
 	m_nRequestPerSecond++;
@@ -96,10 +96,10 @@ void CDPCertifier::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 		( this->*( pfn ) )( ar, dpid, (LPBYTE)lpMsg + sizeof(DWORD), dwMsgSize - sizeof(DWORD) );
 }
 
-// 태국의 경우 돌아오는 22:00시까지의 남은 시간을 초단위로 보낸다.
+// For Thailand, send the remaining time until the coming 22:00 in seconds.
 long GetPlayLeftTime( BYTE cbAccountFlag )
 {
-	if( cbAccountFlag & ACCOUNT_FLAG_18 )	// 성인은 남은 22:00시에 끊기지 않기에, 시간을 알리지 않게함 
+	if( cbAccountFlag & ACCOUNT_FLAG_18 )	// Adults are not cut off at 22:00, so do not notify the time 
 		return 0;		
 
 	CTime cur = CTime::GetCurrentTime();
@@ -119,7 +119,7 @@ long GetPlayLeftTime( BYTE cbAccountFlag )
 		span += ts;
 	}
 
-	return max( (long)( span.GetTotalSeconds() ), 1 );	// 적어도 1초 이상 ( 0 과 구분하기 위해서 )
+	return max( (long)( span.GetTotalSeconds() ), 1 );	// At least 1 second or more ( to distinguish from 0 )
 }
 
 void CDPCertifier::SendCertifyAck( DPID dpId, DWORD dwAuthKey, BYTE cbAccountFlag, long /*lTimeSpan*/, const char* szGPotatoNo, const char* szCheck, const char* szBak,const int nGPotatoNo )
@@ -140,7 +140,7 @@ void CDPCertifier::SendCertifyAck( DPID dpId, DWORD dwAuthKey, BYTE cbAccountFla
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 	{
-		long lTimeLeft = GetPlayLeftTime( cbAccountFlag );	// 태국의 경우 돌아오는 22:00시까지의 남은 시간을 보낸다.
+		long lTimeLeft = GetPlayLeftTime( cbAccountFlag );	// For Thailand, send the remaining time until the coming 22:00.
 		ar << lTimeLeft;
 	}
 	//  [10/22/2014 ChangSeop.Kim]
@@ -155,7 +155,7 @@ void CDPCertifier::SendError( LONG lError, DPID dpId )
 	BEFORESEND( ar, PACKETTYPE_ERROR );
 	ar << lError;
 	SEND( ar, this, dpId );
-//	DestroyPlayer( dpId ); shutdown을 호출하지 못하는 이 아픔 
+//	DestroyPlayer( dpId ); the pain of being unable to call shutdown 
 }
 
 void CDPCertifier::SendErrorString( const char* szError, DPID dpid )

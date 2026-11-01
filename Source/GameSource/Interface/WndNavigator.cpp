@@ -8,7 +8,7 @@
 using namespace WndMapEx;
 
 //---------------------------------------------------------------------------------------------
-// 생성자
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndNavigator::CWndNavigator()
 :	m_bObjFilterPlayer( TRUE )
@@ -37,7 +37,7 @@ CWndNavigator::CWndNavigator()
 
 
 //---------------------------------------------------------------------------------------------
-// 파괴자
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndNavigator::~CWndNavigator()
 {
@@ -45,8 +45,8 @@ CWndNavigator::~CWndNavigator()
 
 
 //---------------------------------------------------------------------------------------------
-// 초기화
-// param	: 부모 윈도우, 생성 윈도우 아이디
+// Initialization
+// param	: parent window, ID of the window to create
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndNavigator::Initialize( CWndBase* pWndParent, DWORD dwWndId )
@@ -72,8 +72,8 @@ BOOL CWndNavigator::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 
 //---------------------------------------------------------------------------------------------
-// 메뉴 초기화
-// param	: 없음
+// Initialize menu
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::InitializeMenu()
@@ -95,8 +95,8 @@ void CWndNavigator::InitializeMenu()
 
 
 //---------------------------------------------------------------------------------------------
-// 윈도우 위치를 계산하여 설정한다.
-// param	: 없음
+// Calculate and set the window position.
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::CalculationWindowPosition()
@@ -111,8 +111,8 @@ void CWndNavigator::CalculationWindowPosition()
 
 
 //---------------------------------------------------------------------------------------------
-// 업데이트 초기화
-// param	: 없음
+// Initialize update
+// param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::OnInitialUpdate() 
@@ -185,15 +185,15 @@ void CWndNavigator::OnInitialUpdate()
 		m_pTexAlpha = m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("alphacircle.tga") ), WNDCOLOR_DEFAULT_KEY, TRUE );
 		m_pTexBlind = m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("map3_1.tga") ), WNDCOLOR_DEFAULT_KEY, TRUE );
 
-		// 최적의 사이즈 160 * 148
-		// D3DPOOL_DEFAULT이므로 Restore에서!
+		// Optimal size 160 * 148
+		// This is D3DPOOL_DEFAULT, so do it in Restore!
 	//	m_kTexRenderTarget.CreateTexture( pd3dDevice, m_kSizeCircle.cx, m_kSizeCircle.cy, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT );
 	}
 }  
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 삭제 
+// Delete device objects
 // param	: void
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -211,7 +211,7 @@ HRESULT CWndNavigator::DeleteDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 무효화
+// Invalidate device objects
 // param	: void
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -230,7 +230,7 @@ HRESULT CWndNavigator::InvalidateDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 장치 오브젝트 복구
+// Restore device objects
 // param	: void
 // return	: BOOL 
 //---------------------------------------------------------------------------------------------
@@ -251,8 +251,8 @@ HRESULT CWndNavigator::RestoreDeviceObjects()
 
 
 //---------------------------------------------------------------------------------------------
-// 지역이름 설정
-// param	: 지역 이름
+// Set region name
+// param	: region name
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::SetRegionName( TCHAR *tszName )
@@ -267,13 +267,13 @@ void CWndNavigator::SetRegionName( TCHAR *tszName )
 
 
 //---------------------------------------------------------------------------------------------
-// 레인보우 레이스 시간 그리기
-// param	: 렌더러
+// Draw Rainbow Race time
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::RenderRainbowRaceTime( C2DRender* p2DRender )
 {
-	// 레인보우 레이스 시간 출력
+	// Output Rainbow Race time
 	DWORD dwRainbowRaceTime = CRainbowRace::GetInstance()->m_dwRemainTime;
 	if(dwRainbowRaceTime > 0)
 	{
@@ -287,8 +287,8 @@ void CWndNavigator::RenderRainbowRaceTime( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리기
-// param	: 렌더러
+// Draw
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::OnDraw( C2DRender* p2DRender )
@@ -302,13 +302,13 @@ void CWndNavigator::OnDraw( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 그리는 프레임
-// param	: 렌더러
+// Frame being drawn
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::PaintFrame( C2DRender* p2DRender )
 {
-	// 지명 출력
+	// Output place name
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19  ) )
 	{
 		CD3DFont* pOldFont = p2DRender->GetFont();
@@ -328,8 +328,8 @@ void CWndNavigator::PaintFrame( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 지형 그리기
-// param	: 렌더러
+// Draw terrain
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
@@ -350,7 +350,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 	CRect	rect( GetClientRect() );
 	BOOL	bOpen( prj.m_MapInformationManager.CanOpenMap( pWorld->GetID(), GetWndId(), TRUE ) );
 
-	// 18차
+	// 18th
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		if( FALSE == bOpen )
@@ -422,11 +422,11 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 		}
 	}
 
-	// 19차
+	// 19th
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		//_SUN_CIRCLE_MINIMAP
-		//m_kTexRenderTarget 는 미리 Process타임에 만들어져있다.
+		//m_kTexRenderTarget is already created in advance at Process time.
 		if( bOpen )
 		{
 			p2DRender->RenderTextureForMinimap( m_rectWindow, &m_kTexRenderTarget, m_pTexAlpha, m_kSizeCircle );
@@ -444,9 +444,9 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 위치가 미니맵 원 안에 존재하는가?
-// param	: 위치
-// return	: 예 / 아니요
+// Is the position inside the minimap circle?
+// param	: position
+// return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndNavigator::IsPointInNavigationCircle( const CPoint ptDestPos )
 {
@@ -457,7 +457,7 @@ bool CWndNavigator::IsPointInNavigationCircle( const CPoint ptDestPos )
 		float			fLength( 0.0f );
 		float			fNaviRadius( (float)GetClientRect().Width() * 0.3f );
 		
-		//원형맵, 거리안쪽일경우만 표현한다.
+		//Circular map; display only when within range.
 		D3DXVECTOR2 vDestPos( D3DXVECTOR2( (float)ptDestPos.x, (float)ptDestPos.y ) );
 		D3DXVECTOR2 vDir( vNaviCenter - vDestPos );
 		fLength = D3DXVec2Length( &vDir );
@@ -474,8 +474,8 @@ bool CWndNavigator::IsPointInNavigationCircle( const CPoint ptDestPos )
 
 
 //---------------------------------------------------------------------------------------------
-// 일반 오브젝트 정점 만들기
-// param	: 렌더러, 가온데 위치, 퀘스트 개수 ...
+// Build general object vertices
+// param	: renderer, center position, number of quests ...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint ptCenter, int& nQuestNum, CMover** ppQuest, WORD& wCurrentObjCount, TEXTUREVERTEX*& pVertices )
@@ -511,12 +511,12 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 				if( NULL == pMover )
 					continue;
 
-				if( g_pPlayer->m_idMurderer != pMover->m_idPlayer )	// 찍을 타겟이 날 죽인넘이면 조건없이 무조건 찍는다.
+				if( g_pPlayer->m_idMurderer != pMover->m_idPlayer )	// If the target to mark is the one that killed me, always mark it unconditionally.
 				{
-					// 플레이어 필터가 아닌데, 플레이어라면 
+					// If it is not the player filter but it is a player
 					if( m_bObjFilterPlayer == FALSE && pMover->IsPlayer() == TRUE )
 					{
-						// 게다가 파티필터도 아니라면 스킵 
+						// and also not the party filter, skip
 						if( m_bObjFilterParty == FALSE )
 							continue;
 						if( g_Party.IsMember( pMover->m_idPlayer ) == FALSE ) 
@@ -527,14 +527,14 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 					
 					if( m_bObjFilterNPC == FALSE && ( pMover->IsPlayer() == FALSE && pMover->IsPeaceful() == TRUE ) )
 					{
-						// 상점이 아니라면 컨티뉴.
+						// If it is not a shop, continue.
 						LPCHARACTER lpCharacter = pMover->GetCharacter();
 						if( lpCharacter == NULL || lpCharacter->m_nStructure == -1 ) 
 							continue;
 					}
 
 					if( pMover->IsMode( TRANSPARENT_MODE ) ||
-						pMover->IsAuthHigher( AUTH_GAMEMASTER ) )	// 대상이 투명모드이거나 GM일경우 타겟 안됨.
+						pMover->IsAuthHigher( AUTH_GAMEMASTER ) )	// A target in transparent mode or a GM cannot be targeted.
 						continue;
 				}
 				
@@ -562,10 +562,10 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 
 				int nQuestIndex( pMover->m_nQuestEmoticonIndex >> 8 );
 
-				// 퀘스트 이모티콘 
+				// Quest emoticon
 				if( pMover->IsNPC() && pMover->m_nQuestEmoticonIndex != -1 )
 					ppQuest[nQuestNum++] = pMover;
-				else if( g_pPlayer->m_idMurderer && g_pPlayer->m_idMurderer == pMover->m_idPlayer )		// 찍을 타겟이 날 죽인넘이면 빨갛게 표시
+				else if( g_pPlayer->m_idMurderer && g_pPlayer->m_idMurderer == pMover->m_idPlayer )		// If the target to mark is the one that killed me, show it in red
 					nIndex = 5;
 				else if( pMover->IsNPC() && pMover->IsPeaceful() )
 					nIndex = 1;
@@ -602,7 +602,7 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 					m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 8, point.y - 8 ), 6 + lpCharacter->m_nStructure, &pVertices );
 				else
 				{
-					// 퀘스트가 없는 것만 출력
+					// Output only those without quests
 					if( pMover->m_nQuestEmoticonIndex == -1 )
 						m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 2, point.y - 2 ), nIndex, &pVertices );
 				}
@@ -617,8 +617,8 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 
 
 //---------------------------------------------------------------------------------------------
-// 퀘스트 이모티콘 정점 만들기
-// param	: 렌더러, 가온데 위치, 퀘스트 개수 ...
+// Build quest emoticon vertices
+// param	: renderer, center position, number of quests ...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint ptCenter, const int nQuestNum, CMover** ppQuest, WORD& wCurrentObjCount, TEXTUREVERTEX*& pVertices )
@@ -720,8 +720,8 @@ void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint 
 
 
 //---------------------------------------------------------------------------------------------
-// 범위 오브젝트 정점 만들기 
-// param	: 렌더러
+// Build range object vertices
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::MakeVertexRegionObject( C2DRender* p2DRender, const CPoint ptCenter, WORD& wCurrentObjCount, TEXTUREVERTEX*& pVertices )
@@ -772,8 +772,8 @@ void CWndNavigator::MakeVertexRegionObject( C2DRender* p2DRender, const CPoint p
 
 
 //---------------------------------------------------------------------------------------------
-// 선택 된 오브젝트 정점 만들기
-// param	: 렌더러
+// Build selected object vertices
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::MakeVertexFocusObject( C2DRender* p2DRender, const CPoint ptCenter, WORD& wCurrentObjCount, TEXTUREVERTEX*& pVertices )
@@ -823,8 +823,8 @@ void CWndNavigator::MakeVertexFocusObject( C2DRender* p2DRender, const CPoint pt
 
 
 //---------------------------------------------------------------------------------------------
-// 목적지 화살표 그리기
-// param	: 렌더러
+// Draw destination arrow
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::RenderDestinationArrow( C2DRender* p2DRender, const CPoint ptCenter )
@@ -861,8 +861,8 @@ void CWndNavigator::RenderDestinationArrow( C2DRender* p2DRender, const CPoint p
 
 
 //---------------------------------------------------------------------------------------------
-// 플레이어 화살표 그리기
-// param	: 렌더러
+// Draw player arrow
+// param	: renderer
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
@@ -872,7 +872,7 @@ void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
 	if( NULL == pd3dDevice )
 		return ;
 
-	// 화면 비율 때문에 임의로 정사각형 뷰포트를 지정해 놓는다. 안그러면 화살표 모양이 찌그러짐.
+	// Because of the screen ratio, a square viewport is set arbitrarily. Otherwise the arrow shape gets distorted.
 
 	D3DVIEWPORT9	viewport;
 
@@ -929,7 +929,7 @@ void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
 	DWORD dwOldAlphaTestEnable( NULL );
 	pd3dDevice->GetRenderState( D3DRS_ALPHATESTENABLE, &dwOldAlphaTestEnable );
 
-	// 화살표 출력 
+	// Output arrow
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
 	m_billArrow.Render( pd3dDevice );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, dwOldAlphaTestEnable );
@@ -937,8 +937,8 @@ void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// 배경 지울 때 
-// param	: 렌더러
+// When erasing the background
+// param	: renderer
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndNavigator::OnEraseBkgnd( C2DRender* p2DRender )
@@ -965,7 +965,7 @@ BOOL CWndNavigator::OnEraseBkgnd( C2DRender* p2DRender )
 	if( false == RenderLandScape( p2DRender ) )
 		return FALSE;
 
-	AccuFrame();	//	간단한 프레임 계산을 해준다.
+	AccuFrame();	//	Performs a simple frame calculation.
 
 	D3DXVECTOR3		vCenter( g_pPlayer->GetPos() );
 
@@ -988,7 +988,7 @@ BOOL CWndNavigator::OnEraseBkgnd( C2DRender* p2DRender )
 	MakeVertexFocusObject( p2DRender, CPoint( xCenter, yCenter ), wObjectCount, pVertices );
 	MakeVertexQuestEmoticon( p2DRender, CPoint( xCenter, yCenter ), nQuestNum, &apQuest[0], wObjectCount, pVertices );
 
-	// 등록 된 모든 오브젝트 그리기
+	// Draw all registered objects
 	m_texNavObjs.Render( m_pApp->m_pd3dDevice, m_arrayObjVertex, wObjectCount * VERTEXCOUNT_OF_ONE_RECTANGLE );
 
 	RenderDestinationArrow( p2DRender, CPoint( xCenter, yCenter ) );
@@ -1035,7 +1035,7 @@ void CWndNavigator::RenderMark( C2DRender* p2DRender, CMover* Player )
 	}
 }
 
-//	이걸 넣어 준다음에 정리를 위해서 NaviPoint형을 참조나 포인터로 받는 형태로 다시 만들어 주어야 할것이다.
+//	After putting this in, it will have to be rebuilt to take NaviPoint by reference or pointer for cleanup.
 void CWndNavigator::RenderMarkAll( C2DRender* p2DRender , CMover * Player )
 {
 	RenderMark( p2DRender, Player );
@@ -1121,8 +1121,8 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 	//rectWnd.bottom = rectWnd.top + 256;
 	//SetWndRect( rectWnd, TRUE );
 
-	//gmpbigsun: 미리설정한 RenderTarget Texture에 4가지 미니맵을 조합한 결과를 랜더링 해놓는다.
-	//추후 Draw타임에 조합한결과를 알파맵과 조합해서 그려줌.
+	//gmpbigsun: Render the result of combining the 4 minimaps onto the preset RenderTarget Texture.
+	//Later, at Draw time, the combined result is combined with the alpha map and drawn.
 
 	CWorld* pWorld	= g_WorldMng();
 	if( !pWorld )
@@ -1164,7 +1164,7 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 	IDirect3DSurface9* pOldSurface = NULL;
 	IDirect3DSurface9* pDstSurface = NULL;
 
-	//랜더타겟을 텍스쳐와 연결된 임의의 surface로 바꾼다.
+	//Switch the render target to an arbitrary surface linked to the texture.
 	pd3dDevice->GetRenderTarget( 0, &pOldSurface );
 	m_kTexRenderTarget.m_pTexture->GetSurfaceLevel( 0, &pDstSurface );
 	pd3dDevice->SetRenderTarget( 0, pDstSurface );//, pOldSurfaceZ );
@@ -1172,7 +1172,7 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, 0x00000000/*CWorld::m_dwBgColor*/, 1.0f, 0);
 	if( pd3dDevice->BeginScene() == S_OK )
 	{
-		//아래 4가지 이미지를 조합(각자 그리는) 하는건 기존코드를 차용함.
+		//Combining (each drawing) the 4 images below borrows the existing code.
 		CLandscape* pLand = pWorld->GetLandscape( pWorld->m_pCamera->m_vPos );
 		if( pLand == NULL ) 
 			return FALSE;
@@ -1282,7 +1282,7 @@ BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 	{
 		switch(nID)
 		{
-			case 100000: // 장소 찾기
+			case 100000: // Find place
 				{
 					CRect rectRootLayout = m_pWndRoot->GetLayoutRect();
 					int nMenuPlaceLeft = rect.left - m_wndMenuPlace.GetWindowRect().Width();
@@ -1294,7 +1294,7 @@ BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					m_wndMenuPlace.SetFocus();
 				}
 				break;
-			case 100001: // 장소 찾기
+			case 100001: // Find place
 				{
 					m_wndMenuMover.DeleteAllMenu();
 					CWorld* pWorld	= g_WorldMng();
@@ -1483,11 +1483,11 @@ void CWndNavigator::OnRButtonDown(UINT nFlags, CPoint point)
 		FOR_OBJ( pLand, pObj, OT_MOVER )
 		{
 			pMover = ( CMover* )pObj;
-			if( !pMover->IsPlayer( ) && pMover->GetCharacter( ) )		//NPC인경우만 
+			if( !pMover->IsPlayer( ) && pMover->GetCharacter( ) )		//Only for NPCs
 			{
-				//gmpbigsun( 20100917, #0009821 ) : npc중 pet금지
+				//gmpbigsun( 20100917, #0009821 ) : Pets prohibited among NPCs
 				MoverProp* pProp = pMover->GetProp();
-				if( pProp->dwUseable != 1 ) //펫 및 몬스터는 1
+				if( pProp->dwUseable != 1 ) //1 for pets and monsters
 				{
 					pWndButton = m_wndMenuMover.AppendMenu( i++, ((CMover*)pObj)->GetId() , ((CMover*)pObj)->GetName( TRUE ) );
 					pWndButton->m_shortcut.m_dwShortcut = SHORTCUT_OBJECT;
@@ -1519,7 +1519,7 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		//사각형 -> 원 
+		//Rectangle -> circle
 		CPoint kCenter = rect.CenterPoint();
 		D3DXVECTOR3 kPosA( (float)kCenter.x, 0.0f, (float)kCenter.y );
 		D3DXVECTOR3 kPosB( (float)point.x, 0.0f, (float)point.y );
@@ -1539,7 +1539,7 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 
 	g_pPlayer->m_nvPoint.Pos.x = vCenter.x + ( (float)( point.x - (rect.right / 2) ) / fx );
 	g_pPlayer->m_nvPoint.Pos.z = vCenter.z - ( (float)( point.y - (rect.bottom / 2) ) / fy );
-	//	이 시간은 네비게이터에 남아 있는 시간으로 디파인이나 파일로 뺄수도 있을듯하지만 우선 하드 코딩이닷
+	//	This is the time remaining in the navigator; it could be moved to a define or file, but for now it is hard-coded.
 	g_pPlayer->m_nvPoint.Time = 200;	
 	if( pWorld )
 	{

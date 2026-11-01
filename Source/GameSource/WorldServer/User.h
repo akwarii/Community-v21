@@ -52,7 +52,7 @@ namespace nsCooperativeContributions		{
 
 
 class CLordSkill;
-/// 플레이어를 나타내는 클래스 
+/// Class representing the player
 
 // typedef	struct	_T_HACK_CHECK_DATA
 // {
@@ -100,53 +100,53 @@ public:
 	T_MENU_INPUT_CHECK_DATA	m_kMenuInputCheck;
 
 
-	DWORD			m_dwSerial;							/// 캐쉬서버가 발급한 유저의 순차적 번호
-	BOOL			m_bValid;							/// db server에서 join packet받고, 맵에 Add된후 TRUE
-	CSnapshot		m_Snapshot;							/// SNAPSHOTTYPE_류 송신 누적 버퍼( Notify()에서 보내진다. )
-	std::map<DWORD, CCtrl*>	m_2npc;							/// 주변 NPC를 담고 있는 container
-	DWORD			m_dwTickSFS;						/// SubSMMode, Finite, SavePlyer()용 타이머 
-	DWORD			m_dwTickNotify;						/// Notify()용 타이머 
-	DWORD			m_dwTimeout4Save;					/// db 저장용 타이머 
-	DWORD			m_dwLeavePenatyTime;				/// 종료요청 시각 	
-	DWORD			m_dwDestroyTime;					/// Destory예약 시각 
+	DWORD			m_dwSerial;							/// Sequential number of the user issued by the cache server
+	BOOL			m_bValid;							/// TRUE after the join packet is received from the db server and added to the map
+	CSnapshot		m_Snapshot;							/// Accumulated send buffer for SNAPSHOTTYPE_* ( sent in Notify() )
+	std::map<DWORD, CCtrl*>	m_2npc;							/// Container holding nearby NPCs
+	DWORD			m_dwTickSFS;						/// Timer for SubSMMode, Finite, SavePlyer() 
+	DWORD			m_dwTickNotify;						/// Timer for Notify() 
+	DWORD			m_dwTimeout4Save;					/// Timer for db saving 
+	DWORD			m_dwLeavePenatyTime;				/// Termination request time 	
+	DWORD			m_dwDestroyTime;					/// Destory reservation time 
 
-	DWORD			m_dwAuthKey;						/// 인증용 key
-	PLAY_ACCOUNT	m_playAccount;						/// Account정보 
-	CUserTaskBar	m_playTaskBar;						/// player의 taskbar class(큇슬롯)
-	OBJID			m_idSetTarget;						/// 이 유저가 잡고있는 타겟
+	DWORD			m_dwAuthKey;						/// Authentication key
+	PLAY_ACCOUNT	m_playAccount;						/// Account info 
+	CUserTaskBar	m_playTaskBar;						/// player's taskbar class (quick slots)
+	OBJID			m_idSetTarget;						/// Target this user is holding
 	CRTMessenger	m_RTMessenger;
-	char			m_szPartyName[32];					/// 파티 이름 
-	char			m_szBankPass[5];					/// 은행 비빌번호 
+	char			m_szPartyName[32];					/// Party name 
+	char			m_szBankPass[5];					/// Bank password 
 
-	int				m_nOverHeal;						/// 오버힐 한 어시에게는 이 카운트가 붙는다.	
-	CObj			*m_pWall[2];						/// 사이킥 월을 생성하면 여기에 저장
+	int				m_nOverHeal;						/// This count is attached to an assist who overhealed.	
+	CObj			*m_pWall[2];						/// Stored here when a psychic wall is created
 
-	u_long			m_idChatting;						/// 채팅방에 들어갔을 때의 채팅방 id
-	u_long			m_idSnoop;							/// 나를 감청하는자 id 
-	BOOL			m_bInstantBank;						/// 즉시 사용 뱅크 사용중? 
-	CCooltimeMgr	m_cooltimeMgr;						/// 아이템 쿨타임 관리자 
-	DWORD			m_tmEscape;							/// 탈출 인터페이스 시작시각
-	D3DXVECTOR3		m_vReturnPos;						/// '귀환 두루마리' - 목표지점  
-	DWORD			m_dwReturnWorldID;					/// '귀환 두루마리' - 월드 id
-	LPCTSTR			m_lpszVillage;						/// '귀환 두루마리' - 마을 이름 
+	u_long			m_idChatting;						/// Chat room id when entering a chat room
+	u_long			m_idSnoop;							/// id of the one wiretapping me 
+	BOOL			m_bInstantBank;						/// Is the instant-use bank in use? 
+	CCooltimeMgr	m_cooltimeMgr;						/// Item cooldown manager 
+	DWORD			m_tmEscape;							/// Escape interface start time
+	D3DXVECTOR3		m_vReturnPos;						/// 'Return Scroll' - destination point  
+	DWORD			m_dwReturnWorldID;					/// 'Return Scroll' - world id
+	LPCTSTR			m_lpszVillage;						/// 'Return Scroll' - town name 
 
-	DWORD			m_dwPlayerTime;						/// DB저장용 총 플레이 시간 
-	DWORD			m_dwSavePlayerTime;					/// 마지막 저장 플레이 시간의 총합 
+	DWORD			m_dwPlayerTime;						/// Total play time for DB saving 
+	DWORD			m_dwSavePlayerTime;					/// Sum of the last saved play time 
 
-//	OBJID			m_idTargetCollect;					/// 자원몬스터 채집대상 - 채집중에 타겟을 바꿀 수도 있기때문
-//	int				m_nCollect;							/// 현재 자원 채집량
-//	DWORD			m_tmCollect;						/// 자원채집 타이머 - 1초에 한번씩
+//	OBJID			m_idTargetCollect;					/// Resource monster gathering target - because the target can change during gathering
+//	int				m_nCollect;							/// Current resource gathering amount
+//	DWORD			m_tmCollect;						/// Resource gathering timer - once per second
 
 	__int64	m_nEventFlag;
-	DWORD	m_dwEventTime;	// 분 단위 계수
-	DWORD	m_dwEventElapsed;	// 경과 일
+	DWORD	m_dwEventTime;	// Minute-unit coefficient
+	DWORD	m_dwEventElapsed;	// Elapsed days
 	__int64	GetEventFlagBit( int nBit );
 	int		SetEventFlagBit( int nBit );
 	void	AddCallTheRoll( void );
 
 	DWORD	m_tmDuelRequest;
 
-	DWORD	m_tickScript;		// 스크립트 패킷 처리 제한
+	DWORD	m_tickScript;		// Script packet processing limit
 
 	BOOL	m_bAllAction;
 	
@@ -179,7 +179,7 @@ public:
 
 public:
 	virtual void	Process();
-	BOOL			TryRemoveNotUsingItem( const DWORD dwItemID, const int nItemCount );		//not using에는 장착개념도 포함
+	BOOL			TryRemoveNotUsingItem( const DWORD dwItemID, const int nItemCount );		//not using includes the concept of equipping
 	void			DoSMItemEquip( FLItemElem* pItemElem, DWORD dwParts );
 	void			DoSMItemUnEquip( FLItemElem* pItemElem, DWORD dwParts );
 	void			CheckFiniteItem();
@@ -200,7 +200,7 @@ public:
 
 	void			Open( DWORD dwWorldId );
 //	void			Notify();
-	int		Notify( void );													//Snapshot을 보낸다.
+	int		Notify( void );													//Send the Snapshot.
 	//int				FlushSnapshot();
 
 
@@ -332,12 +332,12 @@ public:
 	void			AddDuelRequest( u_long uidSrc, u_long uidDst );
 	void			AddDuelStart( u_long uidTarget, int bStart = 0 );
 	void			AddDuelNo( OBJID idTarget );
-	void			AddDuelCancel( OBJID idTarget );	// 듀얼중 취소시킴
+	void			AddDuelCancel( OBJID idTarget );	// Cancel during duel
 	void			AddDuelPartyRequest( u_long uidSrc, u_long uidDst );
 	void			AddDuelPartyStart( LPCTSTR szPartyName, int nMax, OBJID *pMembers, u_long idParty, int bFlag = 0 );
 	void			AddDuelPartyNo( OBJID idTarget );
-	void			AddDuelPartyCancel( CParty *pDuelOther );	// 듀얼중 취소시킴
-	void			AddDuelPartyResult( CParty *pDuelOther, BOOL bWin );		// 듀얼결과 통보.
+	void			AddDuelPartyCancel( CParty *pDuelOther );	// Cancel during duel
+	void			AddDuelPartyResult( CParty *pDuelOther, BOOL bWin );		// Notify duel result.
 
 	void			AddQueryPlayerData( u_long idPlayer, PlayerData* pPlayerData );
 	void			AddPlayerData( void );
@@ -388,8 +388,8 @@ public:
 
 	void			AddQueryGetDestObj( OBJID objid );
 	void			AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange );
-//	BOOL			DoCollect( CMover *pTarget );		// 채집시작.
-//	int				OnActCollecting();					// 채집중 계속 호출.
+//	BOOL			DoCollect( CMover *pTarget );		// Start gathering.
+//	int				OnActCollecting();					// Called continuously while gathering.
 	void			AddCommonSkill( DWORD dwSkill, DWORD dwLevel );
 	void			AddExpBoxCoolTime( OBJID objid, DWORD dwTime );
 	void			AddPlaySound2( const char* szSound );
@@ -626,7 +626,7 @@ public:
 	DWORD	GetCampusTick()	{	return m_dwCampusTick;	}
 	void	SetCampusTick( DWORD dwTick )		{	m_dwCampusTick = dwTick;	}
 	
-	int		GetPointByType( int nType );	// 100122 define.h 에 정의되어 있는 포인트 타입에 따른 유저의 포인트 리턴
+	int		GetPointByType( int nType );	// 100122 Returns the user's points according to the point type defined in define.h
 
 private:
 	DWORD	m_dwCampusTick;
@@ -684,16 +684,16 @@ public:
 	void	AddPacket( const FLPacket* pPacket );
 	//////////////////////////////////////////////////////////////////////////
 
-	//협동 기부
+	//Cooperative donation
 	void	AddCooperativeContributions_Info( nsCooperativeContributions::FLContribution & contribution );
     void	AddCooperativeContributions_Contribute( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult );
 	void	AddCooperativeContributions_GetRanking( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK::E_RESULT eResult, const T_W2DB_PACKET_CONTRIBUTION_GET_RANKING_ACK * pRanking );
 
 	void	AddCooperativeContributions_SetGlobalBuffReward( const E_REWARD_TYPE eRewardType );
 
-	//협동 기부
+	//Cooperative donation
 
-	//콜로세움
+	//Colosseum
 	void	AddColosseum_Enter( const T_PACKET_COLOSSEUM_ENTER_ACK::E_RESULT eResult );
 	void	AddColosseum_Retry( const T_PACKET_COLOSSEUM_RETRY_ACK::E_RESULT eResult );
 
@@ -719,7 +719,7 @@ public:
 
 	//void	AddColosseum_RewardInfo( CInstanceDungeonBase::DUNGEON_DATA::RewardVec & vecReward );
 	//void	AddColosseum_RewardItemInfo( CInstanceDungeonBase::DUNGEON_DATA::RewardVec & vecReward );
-	//-콜로세움
+	//-Colosseum
 
 	//////////////////////////////////////////////////////////////////////////
 	void	AddCombinedOption( FLItemElem* pItemElem );
@@ -733,10 +733,10 @@ private:
 	u_long	m_idProposer;
 	int		m_cbProcessCouple;
 
-	//	mulcom	BEGIN100405	각성 보호의 두루마리
+	//	mulcom	BEGIN100405	Awakening Protection Scroll
 public:
 	void	SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumber, BYTE bySelectFlag );
-	//	mulcom	END100405	각성 보호의 두루마리
+	//	mulcom	END100405	Awakening Protection Scroll
 
 	BOOL	ReallocSerialNumber();
 
@@ -818,7 +818,7 @@ class FLWSUserManager
 		void			AddDlgEmoticon( CCtrl* pCtrl, int nIdx );
 		void			AddDamage( CMover* pMover, OBJID objidAttacker, DWORD dwHit, DWORD dwAtkFlags, DWORD dwFakeDamage = 0 );
 		void			AddDoEquip( CMover* pMover, int nPart, DWORD dwItemObjID, const EQUIP_INFO & rEquipInfo, BYTE fEquip );
-		void			AddDoEquip( CMover* pMover, int nPart, FLItemElem *pItemElem, BYTE fEquip );	// 간단 파라메터 버전.
+		void			AddDoEquip( CMover* pMover, int nPart, FLItemElem *pItemElem, BYTE fEquip );	// Simple parameter version.
 		void			AddVendor( CMover* pVendor );
 		void			AddUpdateVendor( CMover* pVendor, CHAR cTab, DWORD dwItemObjID, int nNum );
 		void			AddSetDestParam( CMover* pMover, int nDstParameter, int nAdjParameterValue, int nChgParameterValue );

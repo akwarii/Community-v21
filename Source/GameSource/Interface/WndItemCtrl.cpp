@@ -74,7 +74,7 @@ void CWndItemCtrl::OnInitialUpdate()
 	m_pTexItemCheck = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndItemCheck.bmp" ), 0xffff00ff );
 }
 
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 void CWndItemCtrl::UpdateTooltip( void )
 {
 	CRect rect = GetClientRect();
@@ -84,7 +84,7 @@ void CWndItemCtrl::UpdateTooltip( void )
 	CPoint point= GetMousePoint();
 //	ClientToScreen( &point );
 
-	// 스크롤바 관련   
+	// Scrollbar related
 	CPoint pt;
 	pt.y = 0;
 	pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
@@ -114,11 +114,11 @@ void CWndItemCtrl::UpdateTooltip( void )
 // 					CPoint point2 = point;
 // 					ClientToScreen( &point2 );
 // 					ClientToScreen( &rectHittest );
-// 					if( m_dwFrame == APP_SHOP_ )		// 상점
+// 					if( m_dwFrame == APP_SHOP_ )		// >Shop
 // 						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 // 					else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
 // 						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );
-// 					else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// 나의 인벤토리
+// 					else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// >My inventory
 // 					{
 // 						if( g_WndMng.GetWndBase( APP_REPAIR ) )
 // 						{
@@ -176,11 +176,11 @@ void CWndItemCtrl::UpdateTooltip( void )
 			CPoint point2 = point;
 			ClientToScreen( &point2 );
 			ClientToScreen( &rectHittest );
-			if( m_dwFrame == APP_SHOP_ )		// 상점
+			if( m_dwFrame == APP_SHOP_ )		// Shop
 				g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 			else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
 				g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );
-			else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// 나의 인벤토리
+			else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// My inventory
 			{
 				if( g_WndMng.GetWndBase( APP_REPAIR ) )
 				{
@@ -206,7 +206,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 	CRect rect = GetClientRect();
 	int nWidth = rect.Width() / 32;
 	int nHeight = rect.Height() / 32;
-	// 스크롤바 관련   
+	// Scrollbar related
 	CPoint pt;
 	pt.y = nItemRender;
 	pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
@@ -229,8 +229,8 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 	}
 
 	// _JIN_SHOP_CART
-	// 아이템이 선택되지 않을때에도 아이콘이 활성화 되어있는 버그 수정 
-	// 임시로 장바구니의 기능만 수정함 
+	// Fixed a bug where the icon was active even when no item was selected
+	// Temporarily modified only the shopping cart function
 	if(g_WndMng.m_pWndShop_Cart != NULL)
 	{
 		CRect rectCtrl = g_WndMng.m_pWndShop_Cart->GetWndShopList()->m_rectCurrentClient;
@@ -263,11 +263,11 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 // 						ClientToScreen( &point2 );
 // 						ClientToScreen( &rectHittest );
 // 
-// 						if( m_dwFrame == APP_SHOP_ )		// 상점
+// 						if( m_dwFrame == APP_SHOP_ )		// >Shop
 // 							g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 // 						else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
 // 							g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );			
-// 						else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// 나의 인벤토리
+// 						else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// >My inventory
 // 						{
 // 							if( g_WndMng.GetWndBase( APP_REPAIR ) )
 // 							{
@@ -326,11 +326,11 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				ClientToScreen( &point2 );
 				ClientToScreen( &rectHittest );
 
-				if( m_dwFrame == APP_SHOP_ )		// 상점
+				if( m_dwFrame == APP_SHOP_ )		// Shop
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 				else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );			
-				else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// 나의 인벤토리
+				else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// My inventory
 				{
 					if( g_WndMng.GetWndBase( APP_REPAIR ) )
 					{
@@ -346,7 +346,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 			}
 		}
 	}
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if( nParent == APP_BAG_EX )
 	{
 		for( DWORD i = pt.y; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
@@ -386,14 +386,14 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				ClientToScreen( &point2 );
 				ClientToScreen( &rectHittest );
 				
-				if( m_dwFrame == APP_SHOP_ )		// 상점
+				if( m_dwFrame == APP_SHOP_ )		// Shop
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 				if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );		
 				else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK
 				 || m_dwFrame == APP_GUILD_BANK
 				 || m_dwFrame == APP_COMMON_BANK
-					)	// 나의 인벤토리
+					)	// My inventory
 				{
 					if( g_WndMng.GetWndBase( APP_REPAIR ) )
 					{
@@ -436,7 +436,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			case IK2_CLOTHETC:
 			{
 					
-				// 무기 : 직업, 능력치 스텟, 가격
+				// Weapon: class, stats, price
 				if( pItemProp->dwItemSex != 0xffffffff && pItemProp->dwItemSex != g_pPlayer->GetSex() )
 				{
 					bRander = 1;
@@ -462,7 +462,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 //			case IK2_BOARDING:
 //			case IK2_HATCH:
 			{
-				// 비행 : 비행레벨
+				// Flying: flying level
 				if( g_pPlayer->GetFlightLv() < (int)( pItemProp->dwFlightLimit ) )
 				{
 					bRander = 1;
@@ -472,8 +472,8 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			}
 		}
  
-		// 모든아이템 가격 비교
-//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		// Compare prices of all items
+//sun: 11, Using the shop with chips (guild war related)
 		if( nParent == APP_SHOP_ )
 		{
 			CWndShop* pWndBase = (CWndShop*)g_WndMng.GetWndBase( APP_SHOP_ );
@@ -508,7 +508,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 		case IK2_CLOTHETC:
 			{
 
-				// 무기 : 직업, 능력치 스텟, 가격
+				// Weapon: class, stats, price
 				if( pItemProp->dwItemSex != 0xffffffff && pItemProp->dwItemSex != g_pPlayer->GetSex() )
 				{
 					bRander = 1;
@@ -534,7 +534,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			//			case IK2_BOARDING:
 			//			case IK2_HATCH:
 			{
-				// 비행 : 비행레벨
+				// Flying: flying level
 				if( g_pPlayer->GetFlightLv() < (int)( pItemProp->dwFlightLimit ) )
 				{
 					bRander = 1;
@@ -544,8 +544,8 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			}
 		}
 
-		// 모든아이템 가격 비교
-		//sun: 11, 칩으로 상점 이용 하기 (길드 대전 관련)
+		// Compare prices of all items
+		//sun: 11, Using the shop with chips (guild war related)
 		if( nParent == APP_SHOP_CART_ )// _JIN_SHOP_CART
 		{
 			CFLWndShop_Cart* pWndBase = (CFLWndShop_Cart*)g_WndMng.GetWndBase( APP_SHOP_CART_ );
@@ -576,7 +576,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			pItemElem->GetTexture()->Render( p2DRender, CPoint( x, y ), nalpha );
 		}
 		else
-		if( bRander == 1 )	// 사용할수 없는것
+		if( bRander == 1 )	// Unusable
 		{
 			pItemElem->GetTexture()->Render2( p2DRender, CPoint( x, y ), D3DCOLOR_ARGB( nalpha, 255, 100, 100 ) );
 		}
@@ -584,7 +584,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 	else
 		pItemElem->GetTexture()->Render( p2DRender, CPoint( x, y ), nalpha );
 #ifdef ADD_INVENTORY_EDGE
-	// 테두리 추가 예정
+	// Border to be added
 	CTexture* pTexture;
 	if( pItemElem->GetProp()->dwItemGrade == ITEM_GRADE_UNIQUE )
 	{
@@ -642,7 +642,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		return;
 	}
 
-	// 리포트 출력 
+	// Output report
 	//
 	if( 0 ) //m_dwListCtrlStyle == WLVS_REPORT )
 	{
@@ -678,7 +678,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		}
 	}
 	//
-	// 아이콘 출력
+	// Output icon
 	// CCtrllist
 	if( 1 ) //m_dwListCtrlStyle == WLVS_ICON )
 	{
@@ -686,7 +686,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		CRect rect = GetClientRect();
 		int nWidth = rect.Width() / 32;
 		int nHeight = rect.Height() / 32;
-		//탭에 따라 출력되는 아이콘이 틀려야함 
+		//The icon output must differ depending on the tab
 		int nPage;
 		int nRange;
 		int nItemRender = 0;
@@ -814,10 +814,10 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 
 				if( pItemElem->GetTexture() )
 				{
-					//sun: 8차 엔젤 소환 Neuz, World, Trans
+					//sun: 8th Angel summon Neuz, World, Trans
 					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag ) 
 						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair 
-						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9-10차 펫
+						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9th-10th pets
 						|| pItemElem->IsFlag( FLItemElem::is_using ) != FALSE ) )
 					{
 						RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 180 );
@@ -826,13 +826,13 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 							m_pTexItemCheck->Render( p2DRender, CPoint( x * SLOTSIZE, y * SLOTSIZE_SY ) );
 
 					}
-//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: 8차 엔젤 소환 Neuz, World, Trans
+//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: >8th Angel summon Neuz, World, Trans
 
 					else if( m_nOnSelect == i )
 					{
 						pItemElem->GetTexture()->m_size.cx += 4;
 						pItemElem->GetTexture()->m_size.cy += 4;
-//sun: 9차 전승관련 Clienet
+//sun: 9th Succession system related Clienet
 						if( ( pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0 )
 							|| ( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false && pItemElem->IsFlag( FLItemElem::is_using ) != FALSE )
 							)
@@ -846,8 +846,8 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					}
 					else
 					{
-//sun: 9차 전승관련 Clienet
-						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //먹이 주머니 아이템이 사용안된 상태인가?
+//sun: 9th Succession system related Clienet
+						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //Is the feed pouch item in an unused state?
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 100 );
 						else						
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent );
@@ -869,10 +869,10 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							CPoint pt( x * SLOTSIZE, y * SLOTSIZE_SY );
 							RenderRadar( p2DRender, pt, dwCur - dwBase, dwEnd - dwBase );
 						}
@@ -904,7 +904,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			int nHeight = rect.Height() / 32;
 			m_wndScrollBar.SetScrollRange( 0, 0 );
 			m_wndScrollBar.SetScrollPage( 0 );
-			// 스크롤바 관련   
+			// Scrollbar related
 			pt_bag.y = 0;
 			pt_bag.y += m_wndScrollBar.GetScrollPos() * nWidth;
 
@@ -919,20 +919,20 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 
 				if( pItemElem->GetTexture() )
 				{
-					//sun: 8차 엔젤 소환 Neuz, World, Trans
+					//sun: 8th Angel summon Neuz, World, Trans
 					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag ) 
 						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair 
-						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9-10차 펫
+						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9th-10th pets
 						|| ( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false && pItemElem->IsFlag( FLItemElem::is_using ) != FALSE ) ))
 						RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 60 );
 
-					//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: 8차 엔젤 소환 Neuz, World, Trans
+					//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: >8th Angel summon Neuz, World, Trans
 
 					else if( m_nOnSelect == i )
 					{
 						pItemElem->GetTexture()->m_size.cx += 4;
 						pItemElem->GetTexture()->m_size.cy += 4;
-						//sun: 9차 전승관련 Clienet
+						//sun: 9th Succession system related Clienet
 						if( ( pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0 )
 							|| ( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false && pItemElem->IsFlag( FLItemElem::is_using ) != FALSE )
 							)
@@ -946,8 +946,8 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					}
 					else
 					{
-						//sun: 9차 전승관련 Clienet
-						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //먹이 주머니 아이템이 사용안된 상태인가?
+						//sun: 9th Succession system related Clienet
+						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //Is the feed pouch item in an unused state?
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 100 );
 						else						
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent );
@@ -968,10 +968,10 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
 					if( dwGroup )
 					{
-						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// 이벤트 종료 시각 
+						DWORD dwEnd = g_pPlayer->m_cooltimeMgr.GetTime( dwGroup );		// Event end time
 						if( dwEnd != 0 && dwEnd > dwCur )
 						{
-							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// 이벤트 시작 시각 
+							DWORD dwBase = g_pPlayer->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
 							CPoint pt( x * SLOTSIZE, y * SLOTSIZE_SY );
 							RenderRadar( p2DRender, pt, dwCur - dwBase, dwEnd - dwBase );
 						}
@@ -1145,16 +1145,16 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			int nPage_Cart = nHeight;
 			int nRange_Cart = 0;
 			
-			//gmpbigsun( 20110819 ) : 개인창고(뱅크)의 경우 최대 저장량까지 비어있대래도 보여줘야한다.( #16112 )
-			//기존에는 MAX_SHOP_BASESLOT를 기준값으로 사용했으나, 어떤경우에는 현재수량과 상관없이 맥스량만큼 보여줘야하는경우 
-			//처리가 안되어있었다.( 위쪽코드를 보면 인벤도 아니고, BAK_EX도 아닌경우다 )
+			//gmpbigsun( 20110819 ) : The personal storage (bank) must be shown up to the maximum capacity even when empty.( #16112 )
+			//Previously MAX_SHOP_BASESLOT was used as the reference, but in some cases the max amount must be shown regardless of the current quantity,
+			//which was not handled.( looking at the code above, it is neither the inventory nor BAK_EX )
 			int nMaxBaseSlot = MAX_SHOP_BASESLOT;
 			if( APP_COMMON_BANK == nParent )
 				nMaxBaseSlot = MAX_BANK;
 
-			if(m_nArrayCount < nMaxBaseSlot)		//아이템갯수가 ShopPage의 고정값보다 작으면 
+			if(m_nArrayCount < nMaxBaseSlot)		//If the item count is smaller than the fixed value of ShopPage,
 			{
-				nRange_Cart = nMaxBaseSlot / nWidth; //고정값으로 계산을한다. 그렇지 않으면 페이지의 길이가 늘어남
+				nRange_Cart = nMaxBaseSlot / nWidth; //calculate with the fixed value. Otherwise the page length grows
 				if( nMaxBaseSlot % nWidth )
 					nRange_Cart++;
 			}	
@@ -1172,7 +1172,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 
 			for( int i = 0; i < m_nArrayCount; i++ ) 
 			{
-				// 스크롤바 관련   
+				// Scrollbar related
 				int x = ( i - pt_cart.y ) % nWidth;
 				int y = ( i - pt_cart.y ) / nWidth;
 				FLItemElem* pItemElem = m_pArrayItemElem[i];
@@ -1216,8 +1216,8 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 }
 
 //---------------------------------------------------------------------------------------------
-// 마우스 왼쪽 버튼 눌름
-// param	: nFlags, point ( 마우스 좌표 )
+// Left mouse button pressed
+// param	: nFlags, point ( mouse coordinates )
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
@@ -1263,7 +1263,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	FLItemElem* pItemElem = NULL;
 
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if( nParent == APP_INVENTORY || nParent == APP_BAG_EX)
 	{
 		if(!(nParent == APP_BAG_EX)) 
@@ -1303,7 +1303,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		}
 
 #ifdef __HYPERLINK_ITEM16
-		//gmpbigsun(20101116) : 인벤아이템만 링크허용
+		//gmpbigsun(20101116) : Only inventory items are allowed to be linked
 		if( ( GetAsyncKeyState( VK_CONTROL ) & 0x8000 ) && ( nParent == APP_INVENTORY ) ) //|| GetAsyncKeyState( VK_RSHIFT ) & 0x8000 )
 		{
 			CWndChat* pWndChat = (CWndChat*)g_WndMng.CreateApplet( APP_COMMUNICATION_CHAT );
@@ -1312,7 +1312,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 				return;
 			}
 
-			pWndChat->SetVisible( TRUE );		//링크를 시도함과 동시에 채팅창을 활성화 한다.
+			pWndChat->SetVisible( TRUE );		//Activates the chat window at the same time as attempting the link.
 
 			CString strFullItemName = _T( "" );
 			CString strItemName = pItemElem->GetName();
@@ -1323,18 +1323,18 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 				strItemName += strAbilityOption;
 			}
 
-			/// 아이템 링크도 색상을 쓰기 때문에 걸러진다.
-			/// 아래와 같이 아이템링크시에는 $a, $na로 안걸러지게 처리한다.
+			/// Item links also use colors, so they get filtered out.
+			/// As below, handle item links so that $a, $na do not filter them.
 			DWORD dwItemNameTextColor = g_WndMng.GetItemTitleTextColor( pItemElem );
 			strFullItemName.Format( _T( "$a$i%x%0.8d%0.4d<%s>$ni$na" ), dwItemNameTextColor, g_pPlayer->m_idPlayer, pItemElem->m_dwObjId, strItemName );
 			
-			//아이템 링크를 시도함
-			//gmpbigsun(100719)_WKG BEGIN: 채팅 문자열을 보내는 주체는 엔터와 동시에 해당글을 클라side에서 바로 채팅윈도로 올린다
-			// 원본 문자열만 보존해놓고 보내는 주체이기에 ( 채팅을 받았다고 치고 파싱 ) 그대로 AddString한다.
+			//Attempting an item link
+			//gmpbigsun(100719)_WKG BEGIN: The sender of a chat string posts the text to the chat window immediately on the client side when Enter is pressed
+			// Since the sender keeps only the original string ( parse as if chat was received ), AddString it as is.
 			HLITEM_DATA& pData = pWndChat->m_kTempHLData_Send;
 			if( 0 != pData._masterID )
 			{
-//				g_WndMng.OpenMessageBox( "일단 한개만 하세요 ㅠ_ㅠ" );
+//				g_WndMng.OpenMessageBox( ">Just do one for now T_T" );
 				return;
 			}
 
@@ -1342,17 +1342,17 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			if( !pProp )
 				return;
 
-			pData._szOrg = strFullItemName;		// < 소라의검+3 > => $i< ffffffff(masterid)(itemoid)소라의검+3 >$ni
+			pData._szOrg = strFullItemName;		// < >ConchSword+3 > => $i< ffffffff(masterid)(itemoid)>ConchSword+3 >$ni
 			pData._masterID = g_pPlayer->m_idPlayer;
 			//END
 
-			pWndChat->m_wndEdit.AddString( strFullItemName );	//AddString안에서 파싱된다.
+			pWndChat->m_wndEdit.AddString( strFullItemName );	//Parsed inside AddString.
 			pWndChat->m_wndEdit.SetFocus();
 			return;
 		}
 #endif // __HYPERLINK_ITEM16
 
-		//sun: 8차 엔젤 소환 Neuz, World, Trans
+		//sun: 8th Angel summon Neuz, World, Trans
 		if( (pItemElem->m_nItemNum != pItemElem->GetExtra() && m_useDieFlag) || 
 			( IsUsingItem( pItemElem ) == FALSE && pItemElem->m_bRepair == FALSE) )
 		{
@@ -1369,8 +1369,8 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		if( OnLButtonDownEventProcess_UnSeal( nParent ) )
 			return ;
 
-		// 인첸트할 아이템을 선택하였다면 실행한다.
-		// 클라에서 4초정도 이펙트 출력후 패킷을 날린다..
+		// Execute if the item to enchant was selected.
+		// The client plays the effect for about 4 seconds and then sends the packet..
 		if( nParent == APP_INVENTORY && pWndInventory )
 		{
 			CPoint pt( 3, 3 );
@@ -1379,7 +1379,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			int nWidth = rect.Width() / 32;
 			int nHeight = rect.Height() / 32;
 
-			// 인첸, 피어싱관련 이펙트 출력위치   
+			// Output position of the enchant and piercing effects
 			int nPage = nHeight;
 			int nRange = 0;
 			if(_GetContentState(CT_NEW_INVENTORY) == CS_VER2)
@@ -1507,7 +1507,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 
 
 //---------------------------------------------------------------------------------------------
-// 마우스 왼쪽 버튼 눌름 이벤트 처리 : 봉인 해제
+// Left mouse button pressed event handling : unseal
 // param	: nParent, pWndInventory 
 // return	: bool
 //---------------------------------------------------------------------------------------------
@@ -1556,8 +1556,8 @@ bool CWndItemCtrl::OnLButtonDownEventProcess_UnSeal( int nParent )
 
 
 //---------------------------------------------------------------------------------------------
-// 명령이 왔을 때의 이벤트 처리
-// param	: 윈도우 아이디, 메시지, 기본 윈도우
+// Event handling when a command arrives
+// param	: window ID, message, base window
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndItemCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -1620,7 +1620,7 @@ void CWndItemCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 
 	FLItemElem* pItemElem = NULL;
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	// _JIN_SHOP_CART
 	if( nParent == APP_INVENTORY || nParent == APP_BAG_EX|| nParent == APP_SHOP_CART_)
 		pItemElem = GetItem( nItem );
@@ -1695,16 +1695,16 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 
 	FLItemElem* pItemElem = NULL;
 
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if( nParent == APP_INVENTORY || nParent == APP_BAG_EX )// _JIN_SHOP_CART
 		pItemElem = GetItem( m_nCurSelect ); //
 	else
 		pItemElem = m_pArrayItemElem[m_nCurSelect];
 	
-//sun: 8차 엔젤 소환 Neuz, World, Trans
-//sun: 9차 전승관련 Clienet
+//sun: 8th Angel summon Neuz, World, Trans
+//sun: 9th Succession system related Clienet
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
-//sun: 11, 주머니
+//sun: 11, Pouch
 	if(!pWndInventory && nParent == APP_BAG_EX && pItemElem != NULL)
 	{
 		if(IsUsableItem( pItemElem ))
@@ -1774,7 +1774,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 	int nItemRender = 0;
 	DWORD dwItemSize = 0;
 	//
-	// 리포트  
+	// Report
 	//
 	if( 0 ) //m_dwListCtrlStyle == WLVS_REPORT )
 	{
@@ -1836,7 +1836,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		}
 	}
 	//
-	// 아이콘 
+	// Icon
 	//
 	if( 1 ) //m_dwListCtrlStyle == WLVS_ICON )
 	{
@@ -1864,7 +1864,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 			return nDstId;
 		}
 		
-	//sun: 11, 주머니
+	//sun: 11, Pouch
 		if( nParent == APP_INVENTORY)
 		{
 			switch(_GetContentState(CT_NEW_INVENTORY))
@@ -2160,20 +2160,20 @@ void CWndItemCtrl::OnRButtonUp( UINT nFlags, CPoint point )
 		pParent->OnChildNotify( WIN_RCLK,m_nIdWnd,(LRESULT*)pItemElem); 
 	}
 
-	////중개거래
+	////Brokered trade
 	//DoConsignmentMarketWorking( point );
 
-	////양손무기합성
+	////Two-handed weapon synthesis
 	//DoComposeTwohandWeaponWorking( point );
 
-	////외형변경
+	////Appearance change
 	//DoChangeLookWorking( point );
 	return;
 }
 
 void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 {
-	// 인벤창이 열려있고 인첸트 모드이면 커서모양 변경
+	// If the inventory is open and in enchant mode, change the cursor shape
 	CWndInventory* pWndInventory	= (CWndInventory*)GetWndBase( APP_INVENTORY );
 
 	if( pWndInventory && pWndInventory->m_dwEnchantWaitTime == 0xffffffff )
@@ -2317,7 +2317,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 }
 BOOL CWndItemCtrl::OnSetCursor ( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
-	// 인벤창이 열려있고 인첸트 모드이면 커서모양 변경
+	// If the inventory is open and in enchant mode, change the cursor shape
 	CWndInventory* pWndInventory	= (CWndInventory*)GetWndBase( APP_INVENTORY );	
 	if( pWndInventory )
 		pWndInventory->ChangeMouseCursor();
@@ -2432,8 +2432,8 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nPage = GetClientRect().Height() / (m_nFontHeight + 3);
 					int nRange = m_pInvenSlotPorc->m_pItemContainer->GetSize();// - nPage;
 					if( !( nRange - nPage <= 0 ) )
-						m_rectClient.right -= 15; // 스크롤 바가 보이면 
-					m_rectClient.top += 15; // 리포트 칼럼 
+						m_rectClient.right -= 15; // If the scroll bar is visible
+					m_rectClient.top += 15; // Report column
 				}
 				if( 1 ) //m_dwListCtrlStyle == WLVS_ICON )
 				{
@@ -2443,7 +2443,7 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nPage = nHeight;
 					int nRange = m_pInvenSlotPorc->m_pItemContainer->GetSize() / nWidth;// - nPage;
 					//if( !( nRange - nPage <= 0 ) )
-					m_rectClient.right -= 15; // 스크롤 바가 보이면 
+					m_rectClient.right -= 15; // If the scroll bar is visible
 				}
 			}
 
@@ -2458,8 +2458,8 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nPage = GetClientRect().Height() / (m_nFontHeight + 3);
 					int nRange = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetSize();// - nPage;
 					if( !( nRange - nPage <= 0 ) )
-						m_rectClient.right -= 15; // 스크롤 바가 보이면 
-					m_rectClient.top += 15; // 리포트 칼럼 
+						m_rectClient.right -= 15; // If the scroll bar is visible
+					m_rectClient.top += 15; // Report column
 				}
 				if( 1 ) //m_dwListCtrlStyle == WLVS_ICON )
 				{
@@ -2469,7 +2469,7 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nPage = nHeight;
 					int nRange = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetSize() / nWidth;// - nPage;
 					//if( !( nRange - nPage <= 0 ) )
-					m_rectClient.right -= 15; // 스크롤 바가 보이면 
+					m_rectClient.right -= 15; // If the scroll bar is visible
 				}
 			}
 		}
@@ -2542,7 +2542,7 @@ void CWndItemCtrl::PaintFrame( C2DRender* p2DRender )
 
 	if( 0 ) //m_dwListCtrlStyle == WLVS_REPORT )
 	{
-		// 컬럼 출력
+		// Output columns
 		int x = 0;
 		for( int i = 0; i < m_aColumns.GetSize(); i++ )
 		{
@@ -2597,7 +2597,7 @@ BOOL CWndItemCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 BOOL CWndItemCtrl::SetItem( const LVITEM* pItem )
 {
 	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
-		return FALSE; // 존재하지 않는다.
+		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	memcpy( &pItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
 
@@ -2610,7 +2610,7 @@ BOOL CWndItemCtrl::SetItem( const LVITEM* pItem )
 int CWndItemCtrl::InsertItem( const LVITEM* pItem )
 {
 	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
-		return -1; // 이미 존재한다.
+		return -1; // >Already exists.
 	LVITEM* pNewItems = new LVITEM[ 3 ]; // m_aColumns.GetSize()
 	memcpy( &pNewItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
 	pNewItems[ pItem->iSubItem ].pszText = new _TCHAR[ _tcslen( pItem->pszText ) + sizeof( _TCHAR ) ];
@@ -2632,9 +2632,9 @@ int CWndItemCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
 	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
-		return -1; // 이미 존재한다.
+		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
-	// 컬럼 버튼 생성 
+	// Create column buttons
 	/*
 	CPtrArray m_aWndColumns;
 	CRect rect;// = GetWindowRect();

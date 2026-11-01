@@ -23,7 +23,7 @@ extern	CPartyMng	g_PartyMng;
 
 void CMover::PlayCombatMusic()
 {
-	//gmpbigsun: 전투음악 on off
+	//gmpbigsun: battle music on off
 
 	if( g_Option.m_bBattleBGM == FALSE )
 		return;
@@ -57,14 +57,14 @@ void CMover::PlayCombatMusic()
 }
 //
 //
-// 클라이언트용
+// For client
 void CMover::ProcessMoveArrival( CCtrl *pObj )
 {
-	// 클라이언트 처리
+	// Client handling
 	if( IsActiveMover() )
 	{
 		BOOL bSendUseSkill = FALSE;
-		switch( m_oaCmd )	// 목표에 도착한 후의 명령 처리.
+		switch( m_oaCmd )	// Handle the command after arriving at the target.
 		{
 		case OBJACT_USESKILL:
 			if( pObj->GetType() == OT_MOVER && ( m_SkillTimerStop || m_SkillTimer.TimeOut() ) )
@@ -85,9 +85,9 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				int nSkillIdx = GetCmdParam(0);
 				OBJID idTarget = (OBJID)GetCmdParam(1);
 				SKILLUSETYPE sutType = (SKILLUSETYPE)GetCmdParam(2);
-				if( (m_dwReqFlag & REQ_USESKILL) == 0 )	// 응답 요청중일땐 다시 보내선 안된다.
+				if( (m_dwReqFlag & REQ_USESKILL) == 0 )	// Must not send again while waiting for a response.
 				{
-					LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// this가 가진 스킬중 nIdx에 해당하는 스킬을 꺼낸다.
+					LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// Get the skill matching nIdx from the skills this has.
 					if( pSkill == NULL )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "%s skill(%d) not found" ), m_szName, nSkillIdx );
@@ -125,26 +125,26 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 						}
 					}
 
-					// 뒤에서 공격가능한 스킬인지 판단한다
-					// 강탈 스킬은 뒤에서 사용가능(일단 클라에서 판정하자~)
+					// Determine whether it is a skill that can attack from behind
+					// The plunder skill can be used from behind (let us decide it on the client for now~)
 					if( pSkill->GetProp() && pSkill->GetProp()->dwAtkStyle == AS_BACK )
 					{						
 						D3DXVECTOR3 v3Pos;
 						D3DXVECTOR3 v3PosSrc;
 						D3DXVECTOR3 v3PosDest;
 						
-						// 방향벡터 1
+						// Direction vector 1
 						v3PosSrc = pObj->GetPos() - GetPos();
 						D3DXVec3Normalize( &v3PosSrc, &v3PosSrc );
 						
-						// 방향벡터 2
+						// Direction vector 2
 						AngleToVectorXZ( &v3Pos, pObj->GetAngle(), 3.0f );
 						v3PosDest = (pObj->GetPos()+v3Pos) - pObj->GetPos();
 						D3DXVec3Normalize( &v3PosDest, &v3PosDest );
 						
 						FLOAT fDir = D3DXVec3Dot( &v3PosSrc, &v3PosDest );
 
-						// 뒤가 아니면 스킬 사용 불가!
+						// Cannot use the skill unless behind!
 						if( fDir < 0.3f )
 						{
 							g_WndMng.PutString( prj.GetText(TID_GAME_NEVERKILLSTOP) );
@@ -152,13 +152,13 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 						}
 					}
 					
-					// 카오에게 좋은 스킬을 사용할때는 Control 키를 눌러야 함
+					// Must hold the Control key when using a beneficial skill on a chao
 					if( g_eLocal.GetState( EVE_PK ) )
 					{
 						CMover * pMover;
 						pMover = prj.GetMover( idTarget );
 						if( IsValidObj(pMover) && pMover != g_pPlayer && pMover->IsPlayer() && pMover->IsChaotic() )
-							if( pSkill->GetProp()->IsDebuff() == FALSE ) // 좋은 스킬
+							if( pSkill->GetProp()->IsDebuff() == FALSE ) // Beneficial skill
 								if( !(GetAsyncKeyState(VK_CONTROL) & 0x8000) )
 									break;
 					}
@@ -167,13 +167,13 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 					
 					ClearDestObj();
 					g_DPlay.SendPlayerBehavior();
-					SendActMsg( OBJMSG_STOP );		// 제자리 멈춤.
+					SendActMsg( OBJMSG_STOP );		// Stop in place.
 					
 					BOOL bControl = ((GetAsyncKeyState(VK_CONTROL) & 0x8000)? TRUE:FALSE);
-					g_DPlay.SendUseSkill( 0, nSkillIdx, idTarget, sutType, bControl );	// 목표지점에 도착하면 스킬쓴다고 알림.
+					g_DPlay.SendUseSkill( 0, nSkillIdx, idTarget, sutType, bControl );	// Notify that the skill will be used once the destination is reached.
 					bSendUseSkill = TRUE;
 
-					m_dwReqFlag |= REQ_USESKILL;	// 응답 요청중
+					m_dwReqFlag |= REQ_USESKILL;	// Waiting for response
 					
 				}
 				if( !m_SkillTimerStop )
@@ -200,7 +200,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				
 				ClearDestObj();
 				g_DPlay.SendPlayerBehavior();
-				DoAttackMelee( (CMover *)pObj );		// pObj를 일반공격.
+				DoAttackMelee( (CMover *)pObj );		// Normal attack on pObj.
 			}
 			break;
 		//---------------------------------------------
@@ -211,8 +211,8 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 
 				OBJID	idTarget = GetCmdParam(0);
 				int		nMagicPower = GetCmdParam(1);
-				CMover *pTarget = prj.GetMover( idTarget );		// 타겟의 아이디를 포인터로 읽음.
-				if( IsInvalidObj(pTarget) )		break;			// 타겟이 거시기한 포인터면 취소시킴.
+				CMover *pTarget = prj.GetMover( idTarget );		// Read the target ID as a pointer.
+				if( IsInvalidObj(pTarget) )		break;			// Cancel if the target is a bogus pointer.
 				
 				ClearDestObj();
 				g_DPlay.SendPlayerBehavior();
@@ -227,38 +227,38 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 
 					OBJID	idTarget = GetCmdParam(0);
 					int		nPower = GetCmdParam(1);
-					CMover *pTarget = prj.GetMover( idTarget );		// 타겟의 아이디를 포인터로 읽음.
-					if( IsInvalidObj(pTarget) )		break;			// 타겟이 거시기한 포인터면 취소시킴.
+					CMover *pTarget = prj.GetMover( idTarget );		// Read the target ID as a pointer.
+					if( IsInvalidObj(pTarget) )		break;			// Cancel if the target is a bogus pointer.
 					
 					ClearDestObj();
 					g_DPlay.SendPlayerBehavior();
-					DoAttackRange( pTarget, nPower, 0 );			// nPower를 dwItemID에 넣는다.
+					DoAttackRange( pTarget, nPower, 0 );			// Put nPower into dwItemID.
 				}				
 			}
 			break;
 		//---------------------------------------------
 		case OBJACT_USEITEM:
-			ClearDestObj();	// 그외는 목표에 도착하면 멈춤.
+			ClearDestObj();	// Otherwise stop when the target is reached.
 			SendActMsg( OBJMSG_STOP );
-			SetAngle( GetDegree(pObj->GetPos(), GetPos()) );		// 목표쪽으로 몸을 돌림.
+			SetAngle( GetDegree(pObj->GetPos(), GetPos()) );		// Turn toward the target.
 			break;
 		//---------------------------------------------
 		case OBJACT_COLLECT:
-//			ClearDestObj();	// 그외는 목표에 도착하면 멈춤.
+//			ClearDestObj();	// Otherwise stop when the target is reached.
 //			SendActMsg( OBJMSG_STOP );
-//			SetAngle( GetDegree(pObj->GetPos(), GetPos()) );		// 목표쪽으로 몸을 돌림.
-//			g_DPlay.SendDoCollect( pObj );						// 서버로 보냄.
+//			SetAngle( GetDegree(pObj->GetPos(), GetPos()) );		// Turn toward the target.
+//			g_DPlay.SendDoCollect( pObj );						// Send to the server.
 			break;
 		//---------------------------------------------
 		default:
-			ClearDestObj();	// 그외는 목표에 도착하면 멈춤.
+			ClearDestObj();	// Otherwise stop when the target is reached.
 			SendActMsg( OBJMSG_STOP );
 			g_DPlay.SendPlayerBehavior();
 			break;
 			
 		}
 
-		//gmpbigsun( 20110417, #23623 ActionSlot bug ) : 클라자체로 Actionslot 을 대기상태로 만들었으나  Send 실패시 원상태로 복귀
+		//gmpbigsun( 20110417, #23623 ActionSlot bug ) : client set Actionslot to the waiting state by itself, but restore it if Send fails
 		if( OBJACT_USESKILL == m_oaCmd && FALSE == bSendUseSkill )
 		{
 			if( g_WndMng.m_pWndTaskBar )
@@ -276,7 +276,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 #else // Client
 //
 //
-// 월드서버용
+// For world server
 void CMover::ProcessMoveArrivalBySynchronizer()
 {
 	CCtrl* pObj = GetDestObj();
@@ -286,16 +286,16 @@ void CMover::ProcessMoveArrivalBySynchronizer()
 
 void CMover::ProcessMoveArrival( CCtrl *pObj )
 {
-	switch( m_oaCmd )	// 목표에 도착한 후의 명령 처리.
+	switch( m_oaCmd )	// Handle the command after arriving at the target.
 	{
 	case OBJACT_USESKILL:
-		if( pObj->GetType() == OT_MOVER )	// 타겟이 무버일때면 처리함.
+		if( pObj->GetType() == OT_MOVER )	// Handle only when the target is a mover.
 		{
 			int nSkillIdx = GetCmdParam(0);
 			OBJID idTarget = (OBJID)GetCmdParam(1);
 			SKILLUSETYPE sutType = (SKILLUSETYPE)GetCmdParam(2);
 
-			LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// this가 가진 스킬중 nIdx에 해당하는 스킬을 꺼낸다.
+			LPSKILL pSkill	= GetSkill( 0, nSkillIdx );		// Get the skill matching nIdx from the skills this has.
 			if( pSkill == NULL )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "mover:%s skill(%d) not found." ), m_szName, nSkillIdx );
@@ -303,7 +303,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 			}
 
 			if( pSkill->dwSkill == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) || pSkill->dwSkill == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) )
-				return;		// 아직 서버명령으로는 블링크풀 사용못함.
+				return;		// Blinkpool cannot be used via server command yet.
 
 			if( pSkill->dwSkill == SKILL_INDEX( 412, SI_WIN_YOYO_BACKSTEP ) )
 			{
@@ -314,27 +314,27 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 			D3DXVECTOR3 vStart = GetPos();			vStart.y += 0.5f;
 			D3DXVECTOR3 vEnd   = pObj->GetPos();	vEnd.y += 0.5f;
  
-			if( pWorld->IntersectObjLine( NULL, vStart, vEnd, FALSE, FALSE ) )	// 시전자와 타겟사이 장애물을 검사.
+			if( pWorld->IntersectObjLine( NULL, vStart, vEnd, FALSE, FALSE ) )	// Check for obstacles between caster and target.
 			{
 				if( IsPlayer() )
 					((FLWSUser *)this)->AddDefinedText( TID_GAME_BLOCKTARGETING, "" );
 				break;
 			}
 
-// 			BOOL bSuccess = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// 목표지점에 도착하면 스킬 사용시작.
+// 			BOOL bSuccess = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// Start using the skill once the destination is reached.
 // 
 // 			if( bSuccess == FALSE )
 // 				if( IsPlayer() )
 // 					((FLWSUser *)this)->m_playTaskBar.OnEndSkillQueue( (FLWSUser *)this );
 
-			const DWORD dwResult = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// 목표지점에 도착하면 스킬 사용시작.
+			const DWORD dwResult = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// Start using the skill once the destination is reached.
 
 			if( IsPlayer() == TRUE && dwResult != FSC_SKILLUSE_SUCCESS )
 			{
 				static_cast<FLWSUser*>( this )->m_playTaskBar.OnEndSkillQueue( static_cast<FLWSUser*>( this ) );
 			}
 
-			//ClearDestObj();		// 목표에 도달하면 추적을 멈춤.
+			//ClearDestObj();		// Stop chasing when the target is reached.
 			//SendActMsg( OBJMSG_STOP );
 			//g_xWSUserManager->AddMoverBehavior( this, TRUE );
 		}
@@ -353,7 +353,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 }
 #endif // not CLIENT
 
-// 이 함수.. 오브젝트 서브 클래스로 분리 예정.. 
+// This function.. to be split into an object subclass.. 
 void CMover::ProcessMove()
 {
 	if( m_pActMover->IsSit() )//|| m_pActMover->GetMoveState() == OBJSTA_STAND )	
@@ -367,12 +367,12 @@ void CMover::ProcessMove()
 	D3DXVECTOR3 vPos     = GetPos(); 
 	D3DXVECTOR3 vDestPos = m_vDestPos; 
 
-	if( !IsEmptyDestPos() )	// 좌표
+	if( !IsEmptyDestPos() )	// Coordinates
 	{
 		bool bPositiveX = ( (vPos.x - vDestPos.x) > 0.0f );
 		bool bPositiveZ = ( (vPos.z - vDestPos.z) > 0.0f );
 
-#ifdef __CLIENT		// 마우스 목적좌표 이동시 절대축과 같은경우 중간에 멈추는 현상이 있었다.
+#ifdef __CLIENT		// When moving to a mouse destination coordinate, it stopped midway if aligned with an absolute axis.
 		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) ) 
 		{
 			if( IsActiveMover( ) )
@@ -388,7 +388,7 @@ void CMover::ProcessMove()
 				if( fAngle > 0.0f )
 				{
 					OnArriveAtPos( );
-					g_DPlay.SendPlayerBehavior();	// 목표점에 도착하면 동기한다. // chipi_2012-09-14
+					g_DPlay.SendPlayerBehavior();	// Sync when the destination is reached. // chipi_2012-09-14
 					return;
 				}
 			}
@@ -401,12 +401,12 @@ void CMover::ProcessMove()
 #else //__CLIENT
 		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) ) 
 		{
-			OnArriveAtPos();									// 좌표에 도착했을 때의 처리
+			OnArriveAtPos();									// Handling on arriving at the coordinates
 			return;
 		}
 #endif //__CLIENT
 	}
-	else					// 오브젝트
+	else					// Object
 	{
 		CCtrl* pObj = prj.GetCtrl( m_idDest );
 		if( IsValidObj( pObj ) == FALSE )
@@ -422,7 +422,7 @@ void CMover::ProcessMove()
 			
 			if( bRangeObj == TRUE )
 			{
-				ClearDestObj();									// 그외는 목표에 도착하면 멈춤.
+				ClearDestObj();									// Otherwise stop when the target is reached.
 			#ifdef __WORLDSERVER
 				OnArrive( pObj->GetId(), 0 );
 			#endif	// __WORLDSERVER
@@ -430,7 +430,7 @@ void CMover::ProcessMove()
 		}
 		else 
 		{			
-			if( bRangeObj == TRUE )		// 3D 충돌에 실패했지만
+			if( bRangeObj == TRUE )		// 3D collision failed, but
 			{
 				ProcessMoveArrival( pObj );
 				return;		
@@ -438,7 +438,7 @@ void CMover::ProcessMove()
 		}
 	}
 
-	// 공중 추적 
+	// Aerial chase 
 	if( m_pActMover->IsFly() )
 	{
 		D3DXVECTOR3 v	= vDestPos - vPos;
@@ -454,18 +454,18 @@ void CMover::ProcessMove()
 	}
 } 
 
-// 패턴이동중.
+// Moving in pattern.
 void	CMover::ProcessMovePattern( void )
 {
-	if( m_nMovePattern == 1 )	// 8자이동 패턴.
+	if( m_nMovePattern == 1 )	// Figure-eight movement pattern.
 	{
 		switch( m_nMoveEvent )
 		{
 		case 0:			
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
-			// break;		// break 넣지 말것.
-		case 1:		// S - 1 구간 : n초간 좌회전중.
+			// break;		// do not add break.
+		case 1:		// Section S - 1: turning left for n seconds.
 			SendActMsg( OBJMSG_FORWARD );
 			if( (m_nMoveEventCnt & 3) == 0 )
 				SendActMsg( OBJMSG_LTURN );
@@ -479,7 +479,7 @@ void	CMover::ProcessMovePattern( void )
 //				SendActMsg( OBJMSG_STOP );
 			}
 			break;
-		case 2:		// 1 - 2구간 : n초간 우회전하며 상승했다 하강.
+		case 2:		// Section 1 - 2: turning right for n seconds, rising then descending.
 			SendActMsg( OBJMSG_FORWARD );
 			if( (m_nMoveEventCnt & 3) == 0 )
 				SendActMsg( OBJMSG_RTURN );
@@ -492,7 +492,7 @@ void	CMover::ProcessMovePattern( void )
 			if( m_nMoveEventCnt == (SEC1 * 5) / 2 )
 			{
 				SendActMsg( OBJMSG_STOP_LOOK );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			} else
 			{
 				SendActMsg( OBJMSG_LOOKDOWN );
@@ -505,10 +505,10 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
 				SendActMsg( OBJMSG_STOP );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
-		case 3:		// 2 - 3구간 : 우회전 하다가 좌회전.
+		case 3:		// Section 2 - 3: turn right, then turn left.
 			SendActMsg( OBJMSG_FORWARD );
 			if( m_nMoveEventCnt < (SEC1 * 5) / 2 )		// 
 			{
@@ -530,10 +530,10 @@ void	CMover::ProcessMovePattern( void )
 				m_nMoveEvent ++;
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
-		case 4:	// 3 - S구간 : 좌회전하면서 하강하다 상승
+		case 4:	// Section 3 - S: turning left, descending then rising
 			SendActMsg( OBJMSG_FORWARD );
 			if( (m_nMoveEventCnt & 3) == 0 )
 				SendActMsg( OBJMSG_LTURN );
@@ -546,7 +546,7 @@ void	CMover::ProcessMovePattern( void )
 			if( m_nMoveEventCnt == (SEC1 * 5) / 2 )
 			{
 				SendActMsg( OBJMSG_STOP_LOOK );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			} else
 			{
 				SendActMsg( OBJMSG_LOOKUP );
@@ -559,7 +559,7 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
 				SendActMsg( OBJMSG_STOP );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
 				
@@ -567,18 +567,18 @@ void	CMover::ProcessMovePattern( void )
 			break;
 		}
 	} else	// movePattern 1
-	if( m_nMovePattern == 2 )		// 비행 패턴 2
+	if( m_nMovePattern == 2 )		// Flight pattern 2
 	{
 		switch( m_nMoveEvent )
 		{
 		case 0:			
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
-			// break;		// break 넣지 말것.
-		case 1:		// S - 1 구간중 직진 코스
+			// break;		// do not add break.
+		case 1:		// Straight course within section S - 1
 			SendActMsg( OBJMSG_FORWARD );
 			
-			if( ++m_nMoveEventCnt > SEC1 )		// 1초가 지나면 급 우회전.
+			if( ++m_nMoveEventCnt > SEC1 )		// After 1 second, sharp right turn.
 			{
 				FLOAT fAngle = GetAngle();
 				SetAngle( fAngle + 135.0f );
@@ -586,10 +586,10 @@ void	CMover::ProcessMovePattern( void )
 				m_nMoveEvent ++;
 			}
 			break;
-		case 2:		// 1구간중 우/하로 이동
+		case 2:		// Move right/down within section 1
 			SendActMsg( OBJMSG_FORWARD );
 
-			if( ++m_nMoveEventCnt > SEC1 * 2 )		// 2초간 직진하다가 다시 좌로 90도 회전.
+			if( ++m_nMoveEventCnt > SEC1 * 2 )		// Go straight for 2 seconds, then turn left 90 degrees again.
 			{
 				FLOAT fAngle = GetAngle();
 				SetAngle( fAngle - 90.0f );
@@ -598,10 +598,10 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
 				SendActMsg( OBJMSG_STOP );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
-		case 3:		// 1구간중 3번째 구간
+		case 3:		// Third segment within section 1
 			SendActMsg( OBJMSG_FORWARD );
 				
 			if( ++m_nMoveEventCnt > SEC1 * 2 )
@@ -612,10 +612,10 @@ void	CMover::ProcessMovePattern( void )
 				m_nMoveEvent ++;
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
-		case 4:	// 2-1 구간
+		case 4:	// Section 2-1
 			SendActMsg( OBJMSG_FORWARD );
 				
 			if( ++m_nMoveEventCnt > SEC1 * 1 )
@@ -627,10 +627,10 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
 				SendActMsg( OBJMSG_STOP );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
-		case 5:	// 2-2 구간
+		case 5:	// Section 2-2
 			SendActMsg( OBJMSG_FORWARD );
 			
 			if( ++m_nMoveEventCnt > SEC1 * 3 )
@@ -642,7 +642,7 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_STOP_LOOK );
 				SendActMsg( OBJMSG_STOP_TURN );
 				SendActMsg( OBJMSG_STOP );
-				SetAngleX( 0 );		// 수평으로 맞춤.
+				SetAngleX( 0 );		// Level out.
 			}
 			break;
 			

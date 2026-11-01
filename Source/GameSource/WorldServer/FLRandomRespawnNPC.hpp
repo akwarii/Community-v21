@@ -46,7 +46,7 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::SetData( const std::string & szAlarm
 template< class _BaseClass >
 BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnStart()
 {
-	//예외 처리
+	//Exception handling
 	if( m_data.m_dwMoverIndex == NULL_ID )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "[ INVALID MOVER INDEX ][ MoverIndex(%u), sdate(%s), edate(%s), stime(%s), etime(%s) ]" ), m_data.m_dwMoverIndex
@@ -64,18 +64,18 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnStart()
 		return FALSE;
 	}
 
-	// 몬스터가 아직 살아있으면 end알람만 호출 하면 됨( 기획적으로 리스폰 안해두 된다 )
+	// If the monster is still alive, just call the end alarm ( by design, no respawn is needed )
 	if( m_objid != NULL_ID )
 	{
 		CMover * pMover			= prj.GetMover( m_objid );
 		if( pMover != NULL )
 		{
-			pMover->SetDelete_IntoIdleMode( FALSE );			//전투후 삭제 예약 된거 취소
+			pMover->SetDelete_IntoIdleMode( FALSE );			//Cancel the deletion scheduled after battle
 			return TRUE;
 		}
 	}
 
-	// spawn 처리
+	// spawn handling
 	const size_t index	= ::xRandom( m_data.m_vecRandomPos.size() );
 	FLRandomRespawnNPC_Data::Pos & flpos		= m_data.m_vecRandomPos.at( index );
 
@@ -98,14 +98,14 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnStart()
 
 	default:
 		{
-			pMover = static_cast< CMover * >( CreateObj( D3DDEVICE, OT_MOVER, m_data.m_dwMoverIndex ) );		//AI알아서 집어넣음.
+			pMover = static_cast< CMover * >( CreateObj( D3DDEVICE, OT_MOVER, m_data.m_dwMoverIndex ) );		//AI inserts itself.
 			if( NULL == pMover )	
 				break;
 
 			pMover->SetPos( flpos.pos );
 			pMover->InitMotion( MTI_STAND );
 			pMover->UpdateLocalMatrix();
-			pMover->m_bActiveAttack		= m_data.m_bActiveAttack;			//MoverProp에 없음
+			pMover->m_bActiveAttack		= m_data.m_bActiveAttack;			//Not in MoverProp
 			pMover->AddItToGlobalId();
 
 			const int DEFAULT_LAYER_ID	= 0;		//@@@@@@@@@@
@@ -147,20 +147,20 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnEnd()
 	}
 	else 
 	{
-		// ai가 없는 경우
+		// When there is no ai
 		if( pMover->m_pAIInterface == NULL )
 		{
 			pMover->Delete();
 			m_objid					= NULL_ID;
 		}	
-		else	//ai가 있는 경우. 
+		else	//When there is an ai.
 		{
-			if( pMover->m_pAIInterface->IsIdleMode() == TRUE )		// 전투중이 아니라면
+			if( pMover->m_pAIInterface->IsIdleMode() == TRUE )		// If not in combat
 			{
 				pMover->Delete();
 				m_objid					= NULL_ID;
 			}
-			else													// 전투중이라면
+			else													// If in combat
 			{
 				pMover->SetDelete_IntoIdleMode( TRUE );
 			}

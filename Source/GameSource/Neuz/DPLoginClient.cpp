@@ -85,7 +85,7 @@ void CDPLoginClient::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize
 				g_DPlay.DeleteDPObject();
 
 				if( m_bShowDisconnectMsg )
-					g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//서버로부터 접속이 해제되었습니다.		  
+					g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		  
 				m_bShowDisconnectMsg = TRUE;
 				break;
 			}
@@ -201,13 +201,13 @@ void CDPLoginClient::OnPreJoin( CAr & ar )
 {
 	CNetwork::GetInstance().OnEvent( LOGIN_ACK_PREJOIN );
 
-	// ata2k - (1)시간 해제
+	// ata2k - (1) release time
 	g_Neuz.m_dwTimeOutDis = 0xffffffff;
 	
 	// Open world here.	
 	g_DPlay.SendJoin( (BYTE)m_nSlot, g_Neuz.m_adwWorldID[m_nSlot], g_Neuz.m_apPlayer[m_nSlot], &g_Neuz.m_aRTMessenger[m_nSlot], g_Neuz.m_uIdofMulti );	
 
-	// ata2k - (2)시간 저장
+	// ata2k - (2) save time
 	// todo: lower timeout?
 	g_Neuz.m_dwTimeOutDis = GetTickCount() + MIN( 5 );
 	
@@ -253,13 +253,13 @@ void CDPLoginClient::OnError( CAr & ar )
 	case ERROR_DUPLICATE_ACCOUNT:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0042) ) );
-//				g_WndMng.OpenMessageBox( _T( "접속중인 계정입니다." ) );
+//				g_WndMng.OpenMessageBox( _T( "This account is currently connected." ) );
 			break;
 		}
 	case ERROR_USER_EXISTS:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0034) ) );
-//				g_WndMng.OpenMessageBox( _T( "이미 사용중인 캐릭터 이름입니다" ) );
+//				g_WndMng.OpenMessageBox( _T( "This character name is already in use" ) );
 			CWndCreateChar* pWnd = (CWndCreateChar*)g_WndMng.GetWndBase( APP_CREATE_CHAR );
 			if( pWnd )
 			{
@@ -275,19 +275,19 @@ void CDPLoginClient::OnError( CAr & ar )
 				( (CWndCreateChar*)pWndBase )->Destroy();
 			g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_SELECT_CHAR );
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0018) ) );
-//				g_WndMng.OpenMessageBox( _T( "사용중인 슬롯 입니다." ) );
+//				g_WndMng.OpenMessageBox( _T( "This slot is in use." ) );
 			break;
 		}
 	case ERROR_ILLEGAL_VER:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0035) ) );
-//				g_WndMng.OpenMessageBox( _T( "이전 버전의 클라이언트입니다" ) );
+//				g_WndMng.OpenMessageBox( _T( "This client is an older version" ) );
 			break;
 		}
 	case ERROR_INVALID_NAME_CHARACTER:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0020) ) );
-//				g_WndMng.OpenMessageBox( _T( "사용할수 없는 이름입니다" ) );
+//				g_WndMng.OpenMessageBox( _T( "This name cannot be used" ) );
 			CWndCreateChar* pWnd = (CWndCreateChar*)g_WndMng.GetWndBase( APP_CREATE_CHAR );
 			if( pWnd )
 				pWnd->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
@@ -296,7 +296,7 @@ void CDPLoginClient::OnError( CAr & ar )
 	case ERROR_NO_SUCH_GROUP:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0039) ) );
-//				g_WndMng.OpenMessageBox( _T( "잘못입력하였습니다. 다시 입력하여 주십시요" ) );
+//				g_WndMng.OpenMessageBox( _T( "Invalid input. Please enter again" ) );
 			CWndDeleteChar* pWnd = (CWndDeleteChar*)g_WndMng.GetWndBase( APP_DELETE_CHAR );
 			if( pWnd )
 			{
@@ -324,18 +324,18 @@ void CDPLoginClient::OnError( CAr & ar )
 			}
 			break;
 		}
-	case ERROR_BILLING_TIME_OVER:			// 플레이 도중 사용기간 만료
-		m_bShowDisconnectMsg = FALSE;       // 서버로 부터 접속이 종료되었습니다를 표시하지 않음 
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_PLAYNOCHARGING), MB_OK, TRUE );  // TRUE - 메세지 표시후 로그인화면으로 
+	case ERROR_BILLING_TIME_OVER:			// Usage period expired during play
+		m_bShowDisconnectMsg = FALSE;       // Do not display 'You have been disconnected from the server' 
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_PLAYNOCHARGING), MB_OK, TRUE );  // TRUE - Show message then go to the login screen 
 		break;
-	case ERROR_15MIN_PREVENT:	// 2차 비밀번호 3회이상 틀렸을 경우
+	case ERROR_15MIN_PREVENT:	// When the 2nd password is wrong 3 or more times
 		{
 			g_WndMng.CloseMessageBox();
 			g_WndMng.OpenMessageBox( _T( prj.GetText( TID_15MIN_PREVENT ) ) );
 			g_Neuz.m_dwTimeOutDis = 0xffffffff;
 			break;
 		}
-	case ERROR_USER_OVERFLOW:	// 캐릭터 생성 수 초과
+	case ERROR_USER_OVERFLOW:	// Character creation count exceeded
 		{
 			CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CREATE_CHAR );
 			if( pWndBase )
@@ -409,7 +409,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 	DWORD dwIndex;
 	for( int i = 0 ; i < MAX_CHARACTER_SLOT ; i++ )
 	{
-		g_Neuz.m_nCharacterBlock[i] = 2; // 모두 빈슬롯으로 함
+		g_Neuz.m_nCharacterBlock[i] = 2; // Make all of them empty slots
 		SAFE_DELETE( g_Neuz.m_apPlayer[i] );
 	}
 	
@@ -476,12 +476,12 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%d아이템 프로퍼티 없음" ), dwItemId );
 
 			nParts = (int)pItemProp->dwParts;
-			// 오른손 무기장착할 차례인데 이미 오른손에 뭔가 장착되어 있으면 
+			// If it is time to equip the right-hand weapon but something is already equipped in the right hand 
 			if( nParts == PARTS_RWEAPON && g_Neuz.m_apPlayer[bySlot]->m_aEquipInfo[nParts].dwItemID != 0 )
 			{
-				// 오른손에걸 왼손으로 옮김. - 순서가 거꾸로 들어가있어서 이렇게 했다.
+				// Move the right-hand item to the left hand. - Done this way because the order was reversed.
 				g_Neuz.m_apPlayer[bySlot]->m_aEquipInfo[PARTS_LWEAPON].dwItemID = g_Neuz.m_apPlayer[bySlot]->m_aEquipInfo[PARTS_RWEAPON].dwItemID;
-				// 새로 읽은 무기는 오른손에 쥠.
+				// The newly read weapon is held in the right hand.
 			}
 			g_Neuz.m_apPlayer[bySlot]->m_aEquipInfo[nParts].dwItemID	= dwItemId;
 		}
@@ -527,13 +527,13 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 	}
 
 	// BEGIN110520
-	// 총 캐릭터 수
+	// Total character count
 	ar >> g_Neuz.m_byTotalCharNum;
 
-	// 캐릭터 선택 페이지 수
+	// Character select page count
 	ar >> g_Neuz.m_byTotalCharSelectPage;
 
-	// 현재 선택한 페이지
+	// Currently selected page
 	ar >> g_Neuz.m_byCurrentCharSelectPage;
 	// END110520
 
@@ -567,8 +567,8 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			}
 		}
 		pWndSelectChar->SelectCharacter( pWndSelectChar->m_nSelectCharacter );
-//		g_WndMng.OpenCustomBox( _T( "접속할수 없는 계정입니다"), new CWndAllCharBlockBox );
-		// 모든 캐릭터가 블럭되어 있습니다.		
+//		g_WndMng.OpenCustomBox( _T( "This account cannot connect"), new CWndAllCharBlockBox );
+		// All characters are blocked.		
 	}
 }
 
@@ -588,8 +588,8 @@ void CDPLoginClient::OnAuthQuery( CAr & /*ar*/ )
 // 	GetNProtect()->Auth2( &s_AuthData );
 // 
 // #ifdef NO_GAMEGUARD
-// 	// 클라는 NO_GAMEGUARD인데 서버는 게임가드로 돌아가는 중이다 
-// 	// 게임가드가 설치되지 않았다는 메시지와 함께 OK를 누르면 클라는 종료된다.
+// 	// The client is NO_GAMEGUARD but the server is running with GameGuard 
+// 	// If OK is pressed with the message that GameGuard is not installed, the client exits.
 // 
 // 	SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 // 	g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -626,8 +626,8 @@ void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
 	}
 
 #ifdef NO_GAMEGUARD
-	// 클라는 NO_GAMEGUARD인데 서버는 게임가드로 돌아가는 중이다 
-	// 게임가드가 설치되지 않았다는 메시지와 함께 OK를 누르면 클라는 종료된다.
+	// The client is NO_GAMEGUARD but the server is running with GameGuard 
+	// If OK is pressed with the message that GameGuard is not installed, the client exits.
 
 	SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
 	g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
@@ -647,7 +647,7 @@ void CDPLoginClient::OnCacheAddr( CAr & ar )
 {	
 	ar.ReadString( g_Neuz.m_lpCacheAddr, _countof( g_Neuz.m_lpCacheAddr ) );
 	
-	// 독일 테스트 서버의 현지 접속이면, 사설 주소로 대체
+	// If it is a local connection to the German test server, replace with the private address
 	CString strAddr	= g_xFlyffConfig->GetCertifierAddr();
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_GER && strAddr.Find( "192.168", 0 ) == 0 )
 		FLStrcpy( g_Neuz.m_lpCacheAddr, _countof( g_Neuz.m_lpCacheAddr ), g_xFlyffConfig->GetCertifierAddr() );
@@ -678,7 +678,7 @@ void CDPLoginClient::OnLoginProtect( CAr & ar )
 		if( bLogin == FALSE )
 		{
 			g_WndMng.CloseMessageBox();
-			g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_CONNECTING_FAIL_ERROR ) );	// 2차 비밀번호가 틀렸습니다.
+			g_WndMng.OpenMessageBox( prj.GetText( TID_2ND_PASSWORD_CONNECTING_FAIL_ERROR ) );	// The 2nd password is wrong.
 			m_idNumberPad = idNumPad;
 			pWndSelectChar->m_pWnd2ndPassword->ResetNumberpad( idNumPad );
 			pWndSelectChar->m_pWnd2ndPassword->DeletePassword();

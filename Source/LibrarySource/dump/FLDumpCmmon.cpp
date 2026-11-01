@@ -17,12 +17,12 @@ HMODULE	FLLoadDll( HANDLE hProcess, const TCHAR* szDll )
 	HMODULE hDll = NULL;
 	TCHAR szPath[MAX_PATH] = { 0, };
 
-	// 실행파일이 있는 곳의 dbghelp.dll을 먼저 로드한다.
+	// Load the dbghelp.dll next to the executable first.
 	FLGetProcessFolder( hProcess, szPath, _countof( szPath ) );
 	::PathAppend( szPath, szDll );
 	hDll = ::LoadLibrary( szPath );
 
-	// 실패하면 기본 dll을 로드한다.
+	// If that fails, load the default dll.
 	if( hDll == NULL )
 	{
 		hDll = ::LoadLibrary( szDll );
@@ -138,18 +138,18 @@ void	FLMakeFileNameByProcess( TCHAR* szOutput, size_t cchOutput, HANDLE hProcess
 {
 	if( szOutput != NULL && cchOutput > 0 )
 	{
-		// 폴더 얻기
+		// Get folder
 		TCHAR szTempDir[MAX_PATH] = { 0, };
 		if( szDestFolder != NULL )
 		{
 			FLStrcpy( szTempDir, _countof( szTempDir ), szDestFolder );
 		}
-		else	// 폴더가 지정되지 않았다면 프로세스가 존재하는 폴더를 선택한다.
+		else	// If no folder is specified, choose the folder where the process resides.
 		{
 			FLGetProcessFolder( hProcess, szTempDir, _countof( szTempDir ) );
 		}
 
-		// 프로세스 이름 얻기
+		// Get process name
 		TCHAR szProcessName[_MAX_FNAME]	= { 0, };
 		FLGetProcessName( hProcess, szProcessName, _countof( szProcessName ) );
 

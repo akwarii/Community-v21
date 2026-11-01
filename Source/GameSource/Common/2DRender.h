@@ -66,7 +66,7 @@ struct TEXTUREVERTEX2
 	FLOAT u, v;
 };
 
-#define D3DFVF_DRAWVERTEX (D3DFVF_XYZRHW|D3DFVF_DIFFUSE/*|D3DFVF_TEX1*/)	// FVF가 맞지않아 경고가 떠서 지웠음.-xuzhu-
+#define D3DFVF_DRAWVERTEX (D3DFVF_XYZRHW|D3DFVF_DIFFUSE/*|D3DFVF_TEX1*/)	// Removed because the FVF mismatch caused a warning. -xuzhu-
 #define D3DFVF_TEXTUREVERTEX (D3DFVF_XYZRHW|D3DFVF_TEX1)
 #define D3DFVF_TEXTUREVERTEX2 (D3DFVF_XYZRHW|D3DFVF_DIFFUSE|D3DFVF_TEX1)
 
@@ -117,7 +117,7 @@ public:
 	LPDIRECT3DDEVICE9 m_pd3dDevice; // The D3D rendering device
 	DWORD      m_dwTextColor;
 	CD3DFont*  m_pFont;
- 	CPoint     m_ptOrigin ; // 뷰포트 시작 지점 
+ 	CPoint     m_ptOrigin ; // Viewport start point
 	CRectClip  m_clipRect;
 
 	C2DRender(); 
@@ -126,7 +126,7 @@ public:
 	CD3DFont* GetFont() { return m_pFont; }
 	void SetFont( CD3DFont* pFont ) { m_pFont = pFont; }
 
-	// 뷰포트 관련 
+	// Viewport related
 	CPoint GetViewportOrg() const { return m_ptOrigin; }
 	void SetViewportOrg(POINT pt) { m_ptOrigin = pt; }
 	void SetViewportOrg(int x,int y) { m_ptOrigin = CPoint(x,y); }
@@ -160,7 +160,7 @@ public:
 	BOOL RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fScaleX , FLOAT fScaleY, FLOAT fRadian );
 
 	//_SUN_CIRCLE_MINIMAP
-	//Alpha Texture와 혼합 ( 0 stage color, 1stage alpha )
+	//Blend with Alpha Texture ( 0 stage color, 1stage alpha )
 	BOOL RenderTextureWithAlpha( const CPoint& rPt, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize, DWORD dwColor = 0xffffffff ); 
 	BOOL RenderTextureForMinimap( const CRect& kRect, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize  ); 
 	BOOL RenderTextureUV( CPoint pt, CPoint size, CTexture* pSrcTex, float l, float t, float r, float b ); 
@@ -168,7 +168,7 @@ public:
 	BOOL RenderTextureWithEffect1( CPoint pt, CTexture* pSrc, DWORD dwBlendFactorAlhpa = 255, float fScaleX = 1.0f, float fScaleY = 1.0f );
 	BOOL RenderTextureWithEffect2( CPoint pt, CTexture* pSrc, CTexture* pEff, D3DXMATRIX* pMat, DWORD dwBlendFactorAlhpa = 255 );
 	
-	//added by gmpbigsun: 회전축 변경 
+	//added by gmpbigsun: change rotation axis
 	BOOL RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fRadian, BOOL bCenter, FLOAT fScaleX, FLOAT fScaleY );
 	
 	BOOL RenderTexture2( CPoint pt, CTexture* pTexture, FLOAT fScaleX = 1.0, FLOAT fScaleY = 1.0, D3DCOLOR coolor = 0xffffffff );
@@ -236,7 +236,7 @@ public:
 		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa , fscalX, fscalY, fRadian ); 
 	}
 
-	//added by gmpbigsun : 회전축 변경가능 ( center or start point )
+	//added by gmpbigsun : rotation axis changeable ( center or start point )
 	void RenderRotate( C2DRender* p2DRender, CPoint pt, FLOAT fRadian, BOOL bCenter, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0 ) {
 		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa, fRadian, bCenter, fscalX, fscalY ); 
 	}
@@ -274,7 +274,7 @@ public:
 	void Render( LPDIRECT3DDEVICE9 pd3dDevice, TEXTUREVERTEX* pVertices, int nVertexNum );
 	void Render( LPDIRECT3DDEVICE9 pd3dDevice, TEXTUREVERTEX2* pVertices, int nVertexNum );
 
-//sun: 13, WorldMap 몬스터 표시
+//sun: 13, WorldMap monster display
 	virtual BOOL LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName );
 
 	CTexture* LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor );
@@ -299,7 +299,7 @@ typedef CMapTexture::iterator MapTexItor;
 
 
 #ifdef __CLIENT
-// 몹, 플레이어 데미지 출력
+// Mob/player damage output
 class CDamageNum
 {
 public:
@@ -322,7 +322,7 @@ public:
 #endif	// __CLIENT
 };
 
-// 데미지 숫자 관리자
+// Damage number manager
 class CDamageNumMng
 {
 public:
@@ -339,9 +339,9 @@ public:
 
 	BOOL DeleteDeviceObjects();
 	void LoadTexture(LPDIRECT3DDEVICE9 pd3dDevice);
-	void AddNumber(D3DXVECTOR3 vPos,DWORD nNumber,DWORD nAttribute); // 새로운 데미지 표시를 생성시킨다.
-	void Process(); // 현재 생성된 데미지 표시들을 처리한다.
-	void Render(); // 현재 생성된 데미지 표시들을 출력한다.
+	void AddNumber(D3DXVECTOR3 vPos,DWORD nNumber,DWORD nAttribute); // Create a new damage display.
+	void Process(); // Process the currently created damage displays.
+	void Render(); // Render the currently created damage displays.
 };
 #endif
 #endif

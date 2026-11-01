@@ -158,7 +158,7 @@ void CQuizDBCtrl::DeleteWorldData( DPID dpId, int nState )
 		CQuiz::GetInstance()->SetRun( FALSE );
 		CQuiz::GetInstance()->m_vecQuizList.clear();
 		CQuiz::GetInstance()->m_nQuizSize = 0;
-		// 퀴즈 문제 사용 안함 업데이트
+		// Update quiz questions as not used
 		CQuery* pQuery = GetQueryObject();
 		char szQuery[MAX_QUERY_SIZE] = {0, };
 		

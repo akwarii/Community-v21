@@ -16,7 +16,7 @@ public:
 
 	FLPacketItemOptionRandomOptionSyncReq();
 
-	DWORD	dwItemObjID;					// 옵션 동기화 할 아이템
+	DWORD	dwItemObjID;					// Item to synchronize options
 
 
 private:
@@ -39,8 +39,8 @@ public:
 
 	FLSnapshotItemUpgradeRandomOptionSyncAck();
 
-	DWORD	dwItemObjID;					// 옵션 동기화 할 아이템
-	bool	bSuccess;						// 동기화 여부
+	DWORD	dwItemObjID;					// Item to synchronize options
+	bool	bSuccess;						// Whether synchronized
 
 
 private:

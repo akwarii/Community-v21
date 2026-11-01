@@ -26,7 +26,7 @@ public:
 	void	Deserialize( CAr & ar );
 
 	//////////////////////////////////////////////////////////////////////////
-	// Equip 관련 
+	// Equip related
 	BOOL	DoEquip( DWORD dwSrcObjIndex, DWORD dwDestObjIndex );
 	BOOL	UnEquip( DWORD dwObjIndex );
 	BOOL	IsEquip( DWORD dwObjId );
@@ -34,7 +34,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 장착을 포함한 인벤내에서..
+	// Within the inventory including equipment..
 	T*		GetAt( DWORD dwObjIndex )  const;
 	T*		GetAtId( DWORD dwObjId ) const;
 	DWORD	GetObjIdByObjIndex( DWORD dwObjIndex );
@@ -48,7 +48,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 
 	//////////////////////////////////////////////////////////////////////////
-	// 장착을 제외한 인벤내에서..
+	// Within the inventory excluding equipment..
 	T*		GetAtByItemId( DWORD dwItemId );
 	T*		GetAtByItemKind3( DWORD dwItemKind3 );
 	int		GetItemNumByItemId( DWORD dwItemId );
@@ -114,17 +114,17 @@ private:
 
 
 public:
-	T*			m_apItem;					// dwObjId를 가지고 아이템을 찾는다.
-	LPDWORD		m_apIndex;					// dwObjIndex를 가지고 dwObjId를 찾는다.
+	T*			m_apItem;					// Find the item using dwObjId.
+	LPDWORD		m_apIndex;					// Find dwObjId using dwObjIndex.
 
 
 private:
-	DWORD		m_dwIndexNum;				// equp을 제외한 순수 콘테이너 사이즈 
-	DWORD		m_dwItemMax;				// equp을 포함한 전체 사이즈 
+	DWORD		m_dwIndexNum;				// Pure container size excluding equip
+	DWORD		m_dwItemMax;				// Total size including equip
 	
-	BOOL		m_bAllocedSerialNumber;		// 시리얼넘버 변환을 위한 변수
+	BOOL		m_bAllocedSerialNumber;		// Variable for serial number conversion
 
-	int			m_nContainerType;			// 타입
+	int			m_nContainerType;			// Type
 };
 
 template <class T> CItemContainer<T>::CItemContainer()
@@ -977,18 +977,18 @@ template <class T> bool CItemContainer<T>::Swap( DWORD dwSrcObjIndex, DWORD dwDe
 
 	if( pSrFLItemElem != NULL )
 	{
-		if( pDestItemElem != NULL )										// 아이템이 있는 곳으로..
+		if( pDestItemElem != NULL )										// To where an item is..
 		{
-			if( pDestItemElem->IsStackable( pSrFLItemElem ) == true )	// 아이템이 합쳐진다..
+			if( pDestItemElem->IsStackable( pSrFLItemElem ) == true )	// Items are merged..
 			{
 				return AddItemToItem( dwSrcObjIndex, dwDestObjIndex );
 			}
-			else														// 아이템끼리 자리 교환
+			else														// Swap positions between items
 			{
 				return ChangeItemToItem( dwSrcObjIndex, dwDestObjIndex );
 			}
 		}
-		else															// 아이템이 없는 곳으로..
+		else															// To where there is no item..
 		{
 			return MoveItemToEmpty( dwSrcObjIndex, dwDestObjIndex );
 		}
@@ -1136,7 +1136,7 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem )
 		for( DWORD dwObjId = 0; dwObjId < m_dwItemMax; ++dwObjId )
 		{
 			pElemtmp = (FLItemElem*)&m_apItem[ dwObjId ];
-			if( pElemtmp->IsEmpty() )	// 빈공간인지 검사
+			if( pElemtmp->IsEmpty() )	// Check whether the space is empty
 			{
 				volatile DWORD dwObjIndex = NULL_ID;
 				for( DWORD j = dwStart; j < dwEnd; ++j )
@@ -1239,7 +1239,7 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem, DWORD* pItemObjID, int
 
 			pElemtmp	= (FLItemElem*)&m_apItem[ dwObjId ];
 
-			if( pElemtmp->IsEmpty() == FALSE && pElemtmp->IsStackable( (FLItemElem*)pElem ) == true )	// 해당 인벤이 비어있지않고 겹칠 수 있을 때
+			if( pElemtmp->IsEmpty() == FALSE && pElemtmp->IsStackable( (FLItemElem*)pElem ) == true )	// When the target inventory slot is not empty and stacking is possible
 			{
 				if( pElemtmp->m_nItemNum + nNumtmp > (int)pItemProp->dwPackMax )
 				{
@@ -1270,7 +1270,7 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem, DWORD* pItemObjID, int
 		for( DWORD dwObjId = 0; dwObjId < m_dwItemMax; ++dwObjId )
 		{
 			pElemtmp = (FLItemElem*)&m_apItem[ dwObjId ];
-			if( pElemtmp->IsEmpty() )	// 빈공간인지 검사
+			if( pElemtmp->IsEmpty() )	// Check whether the space is empty
 			{
 				volatile DWORD dwObjIndex = NULL_ID;
 				for( DWORD j = dwStart; j < dwEnd; ++j )
@@ -1426,23 +1426,23 @@ template <class T> void CItemContainer<T>::SetAllocedSerialNumber( BOOL bAlloced
 
 //////////////////////////////////////////////////////////////////////////
 #ifdef __DBSERVER
-// 17차 인벤토리 확장
-// 기존 인벤의 순서는 인벤 -> 장착 순이다.
-// 인벤토리가 확장되면서 차후 확장을 용이하게 하기 위해 장착 -> 인벤 순으로 변경
+// 17th inventory expansion
+// The order of the existing inventory is inventory -> equipment.
+// As the inventory is expanded, changed to equipment -> inventory order to make future expansion easier
 template <class T> void CItemContainer<T>::ConvertInventoryIndex( DWORD dwOldInvenSize, DWORD dwOldPartsSize )
 {
 	if( m_nContainerType == CONTAINER_TYPE_INVENTORY )
 	{
 		Init();
 
-		// 인벤 -> 장착 순에서 장착 -> 인벤 순으로 변경
+		// Changed from inventory -> equipment order to equipment -> inventory order
 		for( DWORD dwObjId = 0; dwObjId < m_dwItemMax; ++dwObjId )
 		{
 			if( m_apItem[ dwObjId ].IsEmpty() == FALSE && m_apItem[ dwObjId ].m_dwObjIndex != NULL_ID )
 			{
 				DWORD dwNewObjIndex = 0;
 				
-				// 장착중인 아이템인가..
+				// Is it an equipped item..
 				if( m_apItem[ dwObjId ].m_dwObjIndex >= dwOldInvenSize && m_apItem[ dwObjId ].m_dwObjIndex < ( dwOldInvenSize + dwOldPartsSize ) )
 				{
 					dwNewObjIndex = m_apItem[ dwObjId ].m_dwObjIndex - dwOldInvenSize;
@@ -1450,7 +1450,7 @@ template <class T> void CItemContainer<T>::ConvertInventoryIndex( DWORD dwOldInv
 					m_apItem[ dwObjId ].m_dwObjIndex = dwNewObjIndex;
 					m_apIndex[ dwNewObjIndex ] = dwObjId;
 				}
-				// 인벤에 있는 아이템인가..
+				// Is it an item in the inventory..
 				else if( m_apItem[ dwObjId ].m_dwObjIndex < dwOldInvenSize )
 				{
 					dwNewObjIndex = m_apItem[ dwObjId ].m_dwObjIndex + MAX_HUMAN_PARTS;
@@ -1474,7 +1474,7 @@ template <class T> void CItemContainer<T>::RefreshIndex()
 
 	if( m_nContainerType == CONTAINER_TYPE_INVENTORY )
 	{
-		// 탭 분류에 맞게 dwObjIndex 변경..
+		// Change dwObjIndex to match the tab classification..
 		for( DWORD dwObjIndex = ( m_dwItemMax - m_dwIndexNum ); dwObjIndex < m_dwItemMax; ++dwObjIndex )
 		{
 			DWORD dwObjId = m_apIndex[ dwObjIndex ];
@@ -1701,7 +1701,7 @@ template <class T> bool CItemContainer<T>::GetObjIndexRange( int nInventoryType,
 	return true;
 }
 
-// 아이템을 합치는 경우
+// When merging items
 template <class T> bool CItemContainer<T>::AddItemToItem( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
 {
 	FLItemElem* pSrFLItemElem		= (FLItemElem*)GetAtId( m_apIndex[ dwSrcObjIndex ] );
@@ -1722,14 +1722,14 @@ template <class T> bool CItemContainer<T>::AddItemToItem( DWORD dwSrcObjIndex, D
 
 	if( nMoveNum > 0 )
 	{
-		if( nMoveNum >= pSrFLItemElem->m_nItemNum )		// 완전 합체
+		if( nMoveNum >= pSrFLItemElem->m_nItemNum )		// Complete merge
 		{
 			pDestItemElem->m_nItemNum += pSrFLItemElem->m_nItemNum;
 			RemoveAtId( pSrFLItemElem->m_dwObjId );
 
 			return true;
 		}
-		else											// 이동할 개수만..
+		else											// Only the number to move..
 		{
 			pDestItemElem->m_nItemNum	+= nMoveNum;
 			pSrFLItemElem->m_nItemNum	-= nMoveNum;
@@ -1767,7 +1767,7 @@ template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
 				{
 					{
 						if ( !pSrFLItemElem )
-							MoveItemToEmpty( j, i );		// 아이템이 없는 곳으로..
+							MoveItemToEmpty( j, i );		// To where there is no item..
 						else	
 							ChangeItemToItem( i, j );
 					}
@@ -1782,7 +1782,7 @@ template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
 					}
 					else if ( pSrFLItemElem->GetItemIndex() == pDestItemElem->GetItemIndex() )
 					{
-						if( pDestItemElem->IsStackable( pSrFLItemElem ) == true )	// 아이템이 합쳐진다..
+						if( pDestItemElem->IsStackable( pSrFLItemElem ) == true )	// Items are merged..
 						{
 							AddItemToItem( i, j );
 						}
@@ -1818,7 +1818,7 @@ template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
 
 }
 #endif	// INVENTORY_ITEM_ALIGN
-// 아이템간의 자리 교환 - 인벤일 경우 아이템 종류에 따라 이동 불가
+// Swap positions between items - for inventory, movement may be impossible depending on the item type
 template <class T> bool CItemContainer<T>::ChangeItemToItem( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
 {
 	FLItemElem* pSrFLItemElem		= (FLItemElem*)GetAtId( m_apIndex[ dwSrcObjIndex ] );
@@ -1870,7 +1870,7 @@ template <class T> bool CItemContainer<T>::ChangeItemToItem( DWORD dwSrcObjIndex
 //	return false;
 }
 
-// 아이템이 빈곳으로 옮겨지는 경우 - 인벤일 경우 아이템 종류에 따라 이동 불가
+// When an item is moved to an empty slot - for inventory, movement may be impossible depending on the item type
 template <class T> bool CItemContainer<T>::MoveItemToEmpty( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
 {
 	FLItemElem* pSrFLItemElem		= (FLItemElem*)GetAtId( m_apIndex[ dwSrcObjIndex ] );

@@ -297,7 +297,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	kSaleInfo.eRegistMode			= req.m_eRegistMode;		
 
 
-	//만료 시간
+	//Expiration time
 	//const FLTm tmCurr				= DATE_TIMER().GetCurrentTime();
 	//const long nCurrSec				= FLTimeToSecond( tmCurr.year, tmCurr.hour, tmCurr.minute, tmCurr.second );
 	const long nPeriodSec			= req.m_uRemainHour * FLTm::ONE_HOUR_SECOND;
@@ -462,7 +462,7 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 		ack.m_eResult			= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 
-		// Logging & 골드 복구
+		// Logging & restore gold
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
 		return false;
 	}
@@ -473,7 +473,7 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 		ack.m_eResult			= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 
-		// Logging & 골드 복구
+		// Logging & restore gold
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
 		return true;
 	}

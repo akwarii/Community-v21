@@ -113,13 +113,13 @@ bool	FLKeyGenerator::SetHeadKey( TCHAR* pHeadKey )
 		wNumberData = (WORD)( byHi + byLo );
 	}
 
-	//	BEGINTEST	우선 이렇게 사용.
+	//	BEGINTEST	Use it like this for now.
 	m_szHeadKey[0]	= GetSmallLetter( wNumberData );
 	m_szHeadKey[1]	= GetNumeral( wNumberData );
 	m_szHeadKey[2]	= GetSpecificFirst( wNumberData );
 	m_szHeadKey[3]	= GetCapitalLetter( wNumberData );
 	m_szHeadKey[4]	= GetSpecificSecond( wNumberData );
-	//	ENDTEST	우선 이렇게 사용.
+	//	ENDTEST	Use it like this for now.
 
 	return	true;
 }
@@ -151,13 +151,13 @@ bool	FLKeyGenerator::SetTailKey( TCHAR* pTailKey )
 		wNumberData = (WORD)( byHi + byLo );
 	}
 
-	//	BEGINTEST	우선 이렇게 사용.
+	//	BEGINTEST	Use it like this for now.
 	m_szTailKey[0]	= GetCapitalLetter( wNumberData );
 	m_szTailKey[1]	= GetSpecificSecond( wNumberData );
 	m_szTailKey[2]	= GetNumeral( wNumberData );
 	m_szTailKey[3]	= GetSmallLetter( wNumberData );
 	m_szTailKey[4]	= GetSpecificFirst( wNumberData );
-	//	ENDTEST	우선 이렇게 사용.
+	//	ENDTEST	Use it like this for now.
 
 	return	true;
 }

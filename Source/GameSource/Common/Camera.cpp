@@ -53,7 +53,7 @@ void CCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 
 	pd3dDevice->SetTransform( D3DTS_VIEW, &m_matView );
 	pWorld->UpdateCullInfo( &m_matView, &pWorld->m_matProj );
-	// 거대한 오브젝트의 컬링을 위해 카메라를 실제보다 뒤로 조금 뺀다.
+	// Pull the camera back a little from its actual position for culling of huge objects.
 	/*
 	D3DXVECTOR3 vTempLook = m_vLookAt;
 	D3DXVec3Normalize(&(vTempLook),&(vTempLook));
@@ -62,7 +62,7 @@ void CCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 	D3DXMatrixLookAtLH( &mTempView, &vTempPos, &m_vLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	pWorld->UpdateCullInfo( &mTempView, &pWorld->m_matProj );
 	*/
-	// 현재 카메라의 역함수를 구한다. 이것은 여기저기서 다목적으로 사용한다.
+	// Get the inverse of the current camera. This is used in many places for multiple purposes.
 	D3DXMatrixInverse( &m_matInvView, NULL, &m_matView );
 	m_matInvView._41 = 0.0f; m_matInvView._42 = 0.0f; m_matInvView._43 = 0.0f;
 	g_matInvView = m_matInvView;
@@ -108,7 +108,7 @@ void CBackCamera::Unlock()
 	m_bLock = FALSE;
 	m_fRotx = 0;
 	m_fRoty = 0;
-	m_nCamMode = CM_NORMAL;		//sun: 13, 하우징 시스템
+	m_nCamMode = CM_NORMAL;		//sun: 13, Housing system
 
 }
 
@@ -181,7 +181,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 {
 #ifdef __CLIENT
 	CMover *pMover = CMover::GetActiveMover();
-	// 여기서 카메라 세팅!!!!!
+	// Camera setup here!!!!!
 	if( pMover == NULL )	return;
 
 	CWorld* pWorld = pMover->GetWorld();
@@ -194,7 +194,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	
 	vPos.y += 0.9f;
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(m_nCamMode == CM_MYROOM)
 	{
 		if(m_fZoom <= 0.5f) m_fZoom = 0.5f;
@@ -204,8 +204,8 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	CMover* pMoverTarget = (CMover*)g_WorldMng.Get()->GetObjFocus() ;
 	D3DXVECTOR3 vTarget,vTemp;
 	if( pMoverTarget && pMover->m_pActMover->IsFly() && (pMover->m_dwFlag & MVRF_TRACKING) ) 
-	{	// 날고 있는 경우 타겟이 있다면
-		// 타겟쪽으로 카메라 방향을 수정한다.
+	{	// If flying and there is a target
+		// Adjust the camera direction toward the target.
 		vTemp = vPos - pMoverTarget->GetPos();
 		if( vTemp.z > 0 ) 
 		{
@@ -217,7 +217,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 		}
 		D3DXVECTOR3	vDistXZ = vTemp;
 		vDistXZ.y = 0;
-		float fDistSq = D3DXVec3Length( &vDistXZ );		// XZ평면에서의 길이
+		float fDistSq = D3DXVec3Length( &vDistXZ );		// Length on the XZ plane
 		fAngleY = atan2( fDistSq, vTemp.y/* * vTemp.y*/ );
 		fAngleY = D3DXToDegree( fAngleY );
 
@@ -253,12 +253,12 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	m_fCurRoty += fAdjAng;
 	m_fCurRoty += pMover->GetAngleX();
 	
-	if( pMover->m_pActMover->IsFly() )	// 비행할땐 조금 들어주자
+	if( pMover->m_pActMover->IsFly() )	// Raise it a little when flying
 		m_fCurRoty += 0.0f;
 	if( m_fCurRoty > 80.0f ) 
 		m_fCurRoty = 80.0f;
 
-//sun: 13, 하우징 시스템
+//sun: 13, Housing system
 	if(m_nCamMode == CM_MYROOM)
 	{
 		if(m_fCurRoty <= 10.0f) 
@@ -272,7 +272,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	fAngle = m_fCurRotx - fAngle + 180.0f;
 
 	D3DXMATRIX matTemp;
-	// zoom 상태에 따라 카메라 위치를 조정
+	// Adjust the camera position according to the zoom state
 	extern float fDiv;
 	
 	if( fDiv == 2.0f )
@@ -307,17 +307,17 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	D3DXVECTOR3 m_vOutPos = m_vPos;
 
 	m_vLookAt.y += 0.4f;
-//sun: 11, 일대일 길드 대전
+//sun: 11, One-on-one guild battle
 	if( g_pPlayer && g_GuildCombat1to1Mng.IsPossibleMover( g_pPlayer ) )
 		bCrash = FALSE;
 	else
 		bCrash = pWorld->CheckBound( &m_vPos, &m_vLookAt, &m_vOutPos, &fLength );
 
-	// 충돌이있다면 마지막으로 충돌했던 거리를 저장
+	// If there is a collision, store the distance of the last collision
 	if( bCrash )
 		m_fLength2 = fLength;
 
-	// 전프레임에 충돌, 현재는 충돌이 아닐때...즉, 서서히 뒤로 가게하는 시점..
+	// Collided on the previous frame, not colliding now... i.e., the point where the camera slowly moves back..
 	if( m_bOld && bCrash == FALSE )
 	{
 		m_fLength1 = fLength;
@@ -330,7 +330,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 		D3DXVECTOR3 vDir  = vCPos - m_vLookAt;
 		D3DXVec3Normalize(&vDir, &vDir);
 
-		m_fLength2 += 0.37f;		//sun: 12, 카메라 복원속도 증가
+		m_fLength2 += 0.37f;		//sun: 12, Increased camera restore speed
 
 		if( m_fLength2 > fLength )
 			m_bStart = FALSE;

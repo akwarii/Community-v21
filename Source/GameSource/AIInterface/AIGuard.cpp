@@ -37,7 +37,7 @@ END_AISTATE_MAP()
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 MEMPOOLER_IMPLEMENT( CAIGuard, 16 );
 
-static DWORD s_tmAttack = SEC(10);		//  m_tmAttack 10초 
+static DWORD s_tmAttack = SEC(10);		//  m_tmAttack 10 sec 
 
 CAIGuard::CAIGuard()
 {
@@ -52,7 +52,7 @@ CAIGuard::~CAIGuard()
 
 void CAIGuard::InitAI()
 {
-	// 상위클래스 InitAI()부르는지 확인할 것
+	// Check that the parent class InitAI() is called
 }
 
 BOOL CAIGuard::IsIdleMode()
@@ -75,40 +75,40 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 //	CWorld* pWorld = GetWorld();
 //	MoverProp *pProp = pMover->GetProp();
 
-	// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+	// Skip movement processing when in damage state or dead 
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
 /*
-	if( 이동경로 있는가? )
+	if( has movement path? )
 	{
-		비스트상의 이동경로 노드를 따라서 이동을 시킴(마을 순찰)
+		Move along the movement path nodes in the beast data (town patrol)
 	} else
-		현재 자리에서 대기;
+		wait at the current position;
 */
 
 	{
-		// 루팅옵션이 있는 몹이다.
+		// Mob with looting option.
 /*		if( pProp->m_nLoot )
 		{
-			if( (pMover->GetCount() & 63) == 0 )		// 가끔씩 주변을 스캔해서.(63이면 약 4.2초)
+			if( (pMover->GetCount() & 63) == 0 )		// Occasionally scan the surroundings. (63 is about 4.2 sec)
 			{	
-				if( pProp->m_nLootProb == 0 || xRandom(100) < pProp->m_nLootProb  )	// 디폴트값(0)은 100% / 이거나 루팅확률에 들어가면 루팅시도
-					if( m_bLootMove == FALSE )		// 루팅하러 가고 있을때 또 체크하면 안뒘
-						SubItemLoot();		// 아이템을 루팅함.
+				if( pProp->m_nLootProb == 0 || xRandom(100) < pProp->m_nLootProb  )	// Default value (0) is 100% / or if within the loot probability, try looting
+					if( m_bLootMove == FALSE )		// Do not check again while on the way to loot
+						SubItemLoot();		// Loot the item.
 			}
 		}
 
 		if( m_bLootMove == TRUE )
 		{
-			CCtrl *pCtrl = prj.GetCtrl( m_idLootItem );		// 그아이템이 사라졌을수 있으니까 검사함.
-			if( IsInvalidObj(pCtrl) )		// 아이템 집으러 이동중에 아템이 없어지면
+			CCtrl *pCtrl = prj.GetCtrl( m_idLootItem );		// Check, since that item may have disappeared.
+			if( IsInvalidObj(pCtrl) )		// If the item disappears while moving to pick it up
 			{
-				MoveToDst( pMover->GetPos() );	// 제자리에 섬.
+				MoveToDst( pMover->GetPos() );	// Stand still.
 			}
 		} */
 
-		// 선공속성이면 주변을 늘 감시한다.
+		// If it has the aggressive attribute, always watch the surroundings.
 		if( GetMover()->m_bActiveAttack )
 		{
 			int nAttackFirstRange = pMover->GetProp()->m_nAttackFirstRange;
@@ -120,14 +120,14 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 			}
 
 			MoverProp *pProp = GetMover()->GetProp();
-			CMover* pTarget = ScanTarget( pMover, nAttackFirstRange, pProp->m_nScanJob );		// 자기 카르마와 반대되는 유저 검색기능을 추가.
+			CMover* pTarget = ScanTarget( pMover, nAttackFirstRange, pProp->m_nScanJob );		// Added a function to search for users opposite to own karma.
 			if( IsValidObj( (CObj*)pTarget ) )
 			{
-				// this가 비행형 몬스터거나 || 타겟이 비행중이 아닐때만 공격.
+				// Attack only if this is a flying monster || the target is not flying.
 				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
 				{
 					m_dwIdTarget = pTarget->GetId();
-					// 타겟이 존재하면 추적 모드로 변경 
+					// If a target exists, switch to chase mode 
 					if( m_dwIdTarget != NULL_ID )	
 					{
 						g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
@@ -169,13 +169,13 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_DAMAGE ) 
-		//분노 모드로 변경!
+		//Switch to rage mode!
 		if( m_bReturnToBegin == FALSE || (m_bReturnToBegin && (int)(g_tmCurrent - m_tmReturnToBegin) > SEC(5)) )
 		{
 			m_dwIdTarget = msg.dwParam1;
 			MoveToDst( m_dwIdTarget );
 			SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
-			m_tmAttack = timeGetTime() + s_tmAttack;	// 대기중일때 공격받으면 10초 타이머 시작
+			m_tmAttack = timeGetTime() + s_tmAttack;	// If attacked while idle, start 10 sec timer
 		}
 
 
@@ -191,32 +191,32 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 	OnMessage( AIMSG_ARRIVAL )
 		if( pMover->IsFlyingNPC() )		
 		{
-			// 비행몹은 도착하고 나서 멈추지 않는다. 8자비행으로 이동패턴이 바뀐다.
+			// Flying mobs do not stop after arriving. The movement pattern changes to figure-8 flight.
 			if( msg.dwParam2 == 1 )
 			{
 				int nPattern = 2;
 				pMover->SetMovePattern( nPattern );
-				// 클라로 전송
+				// Send to client
 				g_xWSUserManager->AddSetMovePattern( pMover, nPattern, pMover->GetPos(), pMover->GetAngle(), pMover->GetAngleX() );
 			}
 		} else
 		{
 			if( m_bReturnToBegin )
-				SetStop( xRandom( SEC( 1 ) ) ); // 1초 동안 멈춰라 
+				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second 
 			else
-				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // 1초 동안 멈춰라 
+				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second 
 
 			// --------
-			// 이부분은 CAIMonster의 루틴을 그대로 쓸수 있게 하자.
-/*			if( m_bLootMove )	// 아이템 루팅모드였음.
+			// Let this part use the CAIMonster routine as is.
+/*			if( m_bLootMove )	// Was in item looting mode.
 			{
-				CCtrl *pCtrl = prj.GetCtrl( m_idLootItem );		// 그아이템이 사라졌을수 있으니까 검사함.
+				CCtrl *pCtrl = prj.GetCtrl( m_idLootItem );		// Check, since that item may have disappeared.
 				if( IsValidObj(pCtrl) )
 				{
 					CItem *pItem = (CItem *)pCtrl;
 					D3DXVECTOR3 vDist = pCtrl->GetPos() - pMover->GetPos();
 					FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < 3.0f * 3.0f )		// 도착해서 거리 검사 한번더 해서 
+					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more 
 					{
 						pItem->Lock();	// lock
 						if( pItem->IsDelete() )
@@ -227,25 +227,25 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 						FLItemElem* pItemElem = (FLItemElem *)pItem->m_pItemBase;
 						PT_ITEM_SPEC pItemProp = pItem->GetProp();
 						BOOL bSuccess = FALSE;
-						if( pItemProp->dwItemKind1 == IK1_GOLD )	// 주은아이템이 돈이냐?
+						if( pItemProp->dwItemKind1 == IK1_GOLD )	// Is the picked-up item money?
 						{
-							//pMover->SetPointParam( DST_GOLD, pMover->GetGold() + pItemElem->m_nItemNum );	// 돈증가.
-							pMover->AddGold( pItemElem->m_nItemNum );	// 돈증가.
+							//pMover->SetPointParam( DST_GOLD, pMover->GetGold() + pItemElem->m_nItemNum );	// Increase money.
+							pMover->AddGold( pItemElem->m_nItemNum );	// Increase money.
 							bSuccess = TRUE;
 						} else
 						// not GOLD
 						{
-							bSuccess = pMover->CreateItem( pItemElem );			// 주은 아이템 생성.
+							bSuccess = pMover->CreateItem( pItemElem );			// Create the picked-up item.
 						}
 
 						if( bSuccess )
 						{
-							pItem->Delete();		// 인벤에까지 넣는데 성공하면 바닥의 아이템은 지움.
+							pItem->Delete();		// If it was successfully put into the inventory, delete the item on the ground.
 						}
 						pItem->Unlock();	// unlock
 					}
 				}
-				m_bLootMove = FALSE;		// this가 아이템 집는중이라는거 해제.
+				m_bLootMove = FALSE;		// Clear the flag that this is picking up an item.
 				m_idLootItem = NULL_ID;
 			} */
 		}
@@ -270,10 +270,10 @@ BOOL CAIGuard::StateEvade( const AIMSG & /*msg*/ )
 
 
 
-// 전투모드에서의 프로세스.
+// Process in combat mode.
 BOOL CAIGuard::MoveProcessRage( const AIMSG & msg )
 {
-	CAIMonster::MoveProcessRage( msg );		// 몬스터의 전투패턴을 그대로 사용.
+	CAIMonster::MoveProcessRage( msg );		// Use the monster's combat pattern as is.
 	return TRUE;
 }
 
@@ -290,12 +290,12 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 		if( msg.dwParam2 != NULL_ID )
 			m_dwIdTarget = msg.dwParam2;
 		m_tmAttack = timeGetTime() + s_tmAttack;
-		m_tmAttackDelay = timeGetTime(); // 공격 딜레이를 초기화. 그렇지 않으면 처음 공격이 딜레이 먹고 들어간다.
-		SetStop( 0 ); // 0으로 세팅하면 정지 상태가 바로 끝나게 되어 공격이 가능하게 된다. 
-		              // 정지 상태에서는 정지 상태를 일정 시간동안 유지해주어야하는데, 그렇게 되면 공격을 못할 수 있다.
+		m_tmAttackDelay = timeGetTime(); // Initialize the attack delay. Otherwise the first attack is delayed.
+		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible. 
+		              // In the stopped state, it must be maintained for a certain time, which may prevent attacking.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT_TARGETCLEAR )		// 타겟을 클리어하고 대기모드로 돌아감.
+	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
 		m_dwIdTarget = NULL_ID;
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 		
@@ -307,34 +307,34 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 	OnMessage( AIMSG_DAMAGE ) 
 		if( IsMove() && m_bGoTarget == FALSE )
 		{
-			if( xRandom( 2 ) == 0 )		// 1/2확률로 공격자를 때림.
+			if( xRandom( 2 ) == 0 )		// 50% chance to hit the attacker.
 			{
 				m_dwIdTarget = msg.dwParam1;
-				// 공격자에게 목표를 설정 
+				// Set the target to the attacker 
 				MoveToDst( m_dwIdTarget );
 			}
 			m_bGoTarget = TRUE;
 		}
 		MoverProp* pMoverProp = pMover->GetProp();
 		int nHPPercent = pMover->GetHitPointPercent( 100 );
-		// 도주 HP 퍼센트보다 현재 HP퍼센트가 작을 경우 도망가자.
+		// If current HP percent is lower than the flee HP percent, run away.
 		if( nHPPercent < pMoverProp->m_nRunawayHP )
 		{
-			// 도주 모드로 세팅 
+			// Set to flee mode 
 			SendAIMsg( AIMSG_SETSTATE, STATE_RUNAWAY );
 			g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_EVADE );
 		}
-		// Call HP 퍼센트보다 현재 HP퍼센트가 작을 경우 동료를 부르자.
-		if( pMoverProp->m_bHelpWho )	// 헬프AI가 있을경우.
+		// If current HP percent is lower than the Call HP percent, call allies.
+		if( pMoverProp->m_bHelpWho )	// If there is Help AI.
 		{
-			if( timeGetTime() - m_tmHelp > pMoverProp->m_tmUnitHelp )	// 최초 m_tmHelp는 0이므로 헬프를 한다.
+			if( timeGetTime() - m_tmHelp > pMoverProp->m_tmUnitHelp )	// The initial m_tmHelp is 0, so help is called.
 			{
 				if( m_bCallHelper == FALSE )
 				{
 					CallHelper( pMoverProp );
 					g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_HELPER );
 					m_tmHelp = timeGetTime();
-					if( pMoverProp->m_tmUnitHelp == 0 )		// 0이면 한번만 부르고 안부름.
+					if( pMoverProp->m_tmUnitHelp == 0 )		// If 0, call only once and never again.
 						m_bCallHelper = TRUE;
 				}
 			}
@@ -378,13 +378,13 @@ BOOL CAIGuard::MoveProcessRunaway()
 	CMover* pMover = GetMover();
 //	CWorld* pWorld = GetWorld();
 
-	// 데미지 상태거나 죽었을 경우 이동 처리 수행 않음 
+	// Skip movement processing when in damage state or dead 
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL))
 		return FALSE;
 
-	CCtrl* pTarget = prj.GetCtrl( m_dwIdTarget ); // 목표를 재설정해준다.
+	CCtrl* pTarget = prj.GetCtrl( m_dwIdTarget ); // Reset the target.
 
-	// 타겟이 무효인가?
+	// Is the target invalid?
 	if( IsValidObj( pTarget ) == FALSE )
 	{
 		m_dwIdTarget = NULL_ID;
@@ -403,14 +403,14 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-		// 이경우 정상적인 옵션에 의한 도주가 아니라, 상대가 공격할 수 없는, 지리상 잇점이 있는 장소에
-		// 있기 때문에 줄행랑을 치는 경우다. 
+		// In this case it is not fleeing due to a normal option, but fleeing because the opponent is at a location it cannot attack, with a geographic advantage
+		// so it flees. 
 		m_bTargetNoMovePos	= msg.dwParam2;
-		// 현재의 반대 방향으로 도주 시작 
-		// 5도 폭을 가지고 각도 변경. 폭이 크면 클수록 지그재그 형태로 움직인다.
+		// Start fleeing in the opposite direction of the current one 
+		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
-		// 각도를 꺼낸 후에 연장선에 있는 좌표를 구한다.
-		CMover* pMoverTarget = (CMover*)prj.GetCtrl( m_dwIdTarget ); // 목표를 재설정해준다.
+		// After taking the angle, find the coordinates on its extension line.
+		CMover* pMoverTarget = (CMover*)prj.GetCtrl( m_dwIdTarget ); // Reset the target.
 		if( IsValidObj(pMoverTarget) )
 		{
 			DWORD dwAttackRange = pMoverTarget->GetActiveHandItemProp()->dwAttackRange;
@@ -419,7 +419,7 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 			D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, fRange );
 			MoveToDst( vDst );
 //			SendAIMsg( AIMSG_SETPROCESS, TRUE );
-			m_bFirstRunaway = TRUE; // 처음 도주인가?
+			m_bFirstRunaway = TRUE; // Is this the first time fleeing?
 		}
 		else
 			SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
@@ -433,14 +433,14 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-		// 현재의 반대 방향으로 도주 시작 
-		// 5도 폭을 가지고 각도 변경. 폭이 크면 클수록 지그재그 형태로 움직인다.
+		// Start fleeing in the opposite direction of the current one 
+		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
-		// 각도를 꺼낸 후에 연장선에 있는 좌표를 구한다.
+		// After taking the angle, find the coordinates on its extension line.
 		FLOAT fAngle = pMover->GetAngle();
 		D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, 5 );
 		MoveToDst( vDst );
-		// m_bFirstRunaway = FALSE; <-- 04.10.08 데드락을 유발하는 것으로 생각됨.
+		// m_bFirstRunaway = FALSE; <-- 04.10.08 thought to cause deadlock.
 	
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_DIE ) 
@@ -452,10 +452,10 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 
 	OnMessage( AIMSG_ARRIVAL )
 		m_bFirstRunaway = FALSE;
-		//SetStop( xRandom( SEC( 2 ) ) + SEC( 1 ) ); // 2초~3초 동안 멈춰라 
+		//SetStop( xRandom( SEC( 2 ) ) + SEC( 1 ) ); // Stop for 2 to 3 seconds 
 		MoverProp* pMoverProp = pMover->GetProp();
 		if( pMoverProp->m_dwRunawayDelay )
-			SetStop( pMover->GetProp()->m_dwRunawayDelay + xRandom( SEC( 1 ) ) ); // + xRandom은 약간의 가변 차이를 주기 위한 것.
+			SetStop( pMover->GetProp()->m_dwRunawayDelay + xRandom( SEC( 1 ) ) ); // + xRandom is to give a slight variable difference.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	

@@ -9,27 +9,27 @@ class CWndKawiBawiBoGame : public CWndNeuz
 {
 	enum MyPosition {KAWI, BAWI, BO};
 public:
-	int m_nWinningCount;			//연승 수
-	int m_nWinningMaxCount;			//연승 최대치
-	int m_nMyChoice;				//내가 선택한 카드 (가위, 바위, 보)
-	int m_nComChoice;				//Com이 선택한 카드
+	int m_nWinningCount;			//Win streak count
+	int m_nWinningMaxCount;			//Win streak maximum
+	int m_nMyChoice;				//Card I selected (rock, paper, scissors)
+	int m_nComChoice;				//Card the Com selected
 	int m_nCount;
-	int m_nDelay;					//Com 상태를 회전시키는 Delay값
-	int m_nResult;					//서버로 부터 결과가 온 상태
+	int m_nDelay;					//Delay value for rotating the Com state
+	int m_nResult;					//State where the result came from the server
 	int m_nPrevResult;
-	int m_nStatus;					//현재의 상태 (Delay관련 적용 위해 사용)
+	int m_nStatus;					//Current state (used to apply the Delay)
 	int m_nItemCount;
 	int m_nNextItemCount;
-	BOOL m_bCheckCoupon;			//가위바위보 쿠폰을 필요로하는지 확인
+	BOOL m_bCheckCoupon;			//Check whether a rock-paper-scissors coupon is required
 	
 	DWORD m_dwRItemId;
 	DWORD m_dwRNextItemId;
 
-	CString m_strChoice[3];			//가위, 바위, 보 Text
+	CString m_strChoice[3];			//Rock, paper, scissors Text
 	
-	CWndStatic*	m_pStWinningCount;	//연승 표시
-	CWndStatic*	m_pStMyChoice;		//내가 선택한 카드 표시
-	CWndStatic*	m_pStComChoice;		//Com이 선택한 카드 표시
+	CWndStatic*	m_pStWinningCount;	//Win streak display
+	CWndStatic*	m_pStMyChoice;		//Display the card I selected
+	CWndStatic*	m_pStComChoice;		//Display the card the Com selected
 	
 	CWndKawiBawiBoGameWin* m_pWndGameWin;
 public: 
@@ -109,16 +109,16 @@ public:
 class CWndFindWordGame : public CWndNeuz 
 {
 public:
-	int m_nPublic;				//힌트로 주어지는 글자의 위치
-	OBJID m_firstwordID;		//힌트로 주어지는 첫번째 글자
-	OBJID m_itemID[5];			//각 글자의 Object ID
-	FLItemElem* m_pItemElem[5];	//아이템 정보 저장.
-	int m_pStaticID[5];			//5개의 WndID -> Picture (ondropicon 사용을 위해)
-	int m_nSelectCtrl;			//선택된 Wnd 기억.
+	int m_nPublic;				//Position of the character given as a hint
+	OBJID m_firstwordID;		//First character given as a hint
+	OBJID m_itemID[5];			//Object ID of each character
+	FLItemElem* m_pItemElem[5];	//Save item info.
+	int m_pStaticID[5];			//5 WndIDs -> Picture (to use ondropicon)
+	int m_nSelectCtrl;			//Remember the selected Wnd.
 	CWndText* m_pText;
-	BOOL m_bGetFirst;			//힌트로 주어지는 글자를 받았다.
+	BOOL m_bGetFirst;			//Received the character given as a hint.
 	BOOL m_bStart;
-	int m_nQuestionID;			// 문제 번호
+	int m_nQuestionID;			// Question number
 	
 	CWndInventory* m_pWndInventory;
 public: 
@@ -152,33 +152,33 @@ class CWndDiceGame : public CWndNeuz
 {
 	enum DiceNum {DICE_ONE, DICE_TWO, DICE_THREE, DICE_FOUR, DICE_FIVE, DICE_SIX};
 public:
-	int m_nPenya[6];		//각 번호에 입찰한 금액
-	int m_nSelectCtrl;		//선택한 번호
-	int m_nDiceChoiceNum;	//선택된 주사위의 결과값
-	int m_nDiceNum;			//주사위 번호
-	int m_pBtnID[6];		//Penya 올라갈 Ctrl의 ID
+	int m_nPenya[6];		//Amount bid on each number
+	int m_nSelectCtrl;		//Selected number
+	int m_nDiceChoiceNum;	//Result value of the selected dice
+	int m_nDiceNum;			//Dice number
+	int m_pBtnID[6];		//ID of the Ctrl where Penya goes up
 	int m_nCount;
-	int m_nDelay;			//Com 상태를 회전시키는 Delay값
-	int m_nStatus;			//현재의 상태 (Delay관련 적용 위해 사용)
-	int m_nMaxPenya;		//최대 입찰금액
-	int m_nMinPenya;		//최소 입찰금액
-	int m_nMultiple;		//상금지급 배수
-	int m_nPrizePenya;		//상금지급 액수
+	int m_nDelay;			//Delay value for rotating the Com state
+	int m_nStatus;			//Current state (used to apply the Delay)
+	int m_nMaxPenya;		//Maximum bid amount
+	int m_nMinPenya;		//Minimum bid amount
+	int m_nMultiple;		//Prize payout multiplier
+	int m_nPrizePenya;		//Prize payout amount
 	int m_pStaticID[6];
 	int m_pStaticRID[6];
 	int m_pStaticNum[6];
 	int m_nAlpha;
 
-	BOOL m_bSendStart;		//서버로 결과를 요청 함
-	BOOL m_bReciveResult;	//서버로 부터 결과를 받았는지 확인
-	BOOL m_bEnd;			//주사위 게임이 끝난 시점
+	BOOL m_bSendStart;		//Request the result from the server
+	BOOL m_bReciveResult;	//Check whether the result was received from the server
+	BOOL m_bEnd;			//Point at which the dice game ended
 	BOOL m_bFlsh;
 
 	CString m_strPathDice[6];
 	CString m_strPathDiceNum[6];
 	
-	CWndText* m_pCost[6];	//Penya 올릴 Ctrl
-	CWndText* m_pRCost[6];	//Penya 결과 Ctrl
+	CWndText* m_pCost[6];	//Ctrl to raise Penya
+	CWndText* m_pRCost[6];	//Penya result Ctrl
 	CWndText* m_pText;
 	
 	CWndDiceGameTender* m_pWndDiceTender;
@@ -200,10 +200,10 @@ public:
 	virtual BOOL Process ();
 	
 	void RefreshInfo();
-	void SetMinMaxPenya(int nMinPenya, int nMaxPenya, int nMultiple);	//최소/최대 입찰금액, 상품지급 배수를 적용
-	void CheckPenyaUsuable(int nPenya, int nSelect);	//입찰되는 금액이 가능한 금액인지를 확인
-	void SetTenderPenya(int nSelect, int nPenya);		//가능한 금액이라면 적용한다.
-	void ReceiveResult(int nDiceNum, int nPenya);		//서버로 부터 주사위의 결과 값을 받음
+	void SetMinMaxPenya(int nMinPenya, int nMaxPenya, int nMultiple);	//Apply the minimum/maximum bid amount and prize payout multiplier
+	void CheckPenyaUsuable(int nPenya, int nSelect);	//Check whether the bid amount is a valid amount
+	void SetTenderPenya(int nSelect, int nPenya);		//Apply it if it is a valid amount.
+	void ReceiveResult(int nDiceNum, int nPenya);		//Receive the dice result value from the server
 	void SetDescription(CHAR* szChar);
 	void RefreshCtrl();
 	void ResetPenya();
@@ -262,11 +262,11 @@ public:
 class CWndPuzzleGame : public CWndNeuz 
 {
 public:
-	DWORD m_itemID[9];			//각 글자의 Object ID
+	DWORD m_itemID[9];			//Object ID of each character
 	OBJID m_objItemID[9];
-	FLItemElem* m_pItemElem[9];	//아이템 정보 저장.
-	int m_pStaticID[9];			//5개의 WndID -> Picture (ondropicon 사용을 위해)
-	int m_nSelectCtrl;			//선택된 Wnd 기억.
+	FLItemElem* m_pItemElem[9];	//Save item info.
+	int m_pStaticID[9];			//5 WndIDs -> Picture (to use ondropicon)
+	int m_nSelectCtrl;			//Remember the selected Wnd.
 	CWndText* m_pText;
 	BOOL m_bStart;
 

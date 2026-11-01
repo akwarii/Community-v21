@@ -3,11 +3,11 @@
 #include "WndGuildWarDecl.h"
 
 /****************************************************
-  WndId : APP_GUILD_WAR - 길드전선언창
+  WndId : APP_GUILD_WAR - Guild war declaration window
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
-  CtrlId : WIDC_STATIC1 - 상대길드
-  CtrlId : WIDC_STATIC2 - 대전페냐
+  CtrlId : WIDC_STATIC1 - Opponent guild
+  CtrlId : WIDC_STATIC2 - Battle Penya
   CtrlId : WIDC_EDIT1 - 
   CtrlId : WIDC_EDIT2 - 
 ****************************************************/
@@ -25,29 +25,29 @@ void CWndGuildWarDecl::OnDraw( C2DRender* p2DRender )
 void CWndGuildWarDecl::OnInitialUpdate() 
 { 
 	CWndNeuz::OnInitialUpdate(); 
-	// 여기에 코딩하세요
-	CWndEdit *pWndName = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );	// 상대길드명.
-	CWndEdit *pWndPenya = (CWndEdit *)GetDlgItem( WIDC_EDIT2 );	// 전쟁자금.
+	// Code here
+	CWndEdit *pWndName = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );	// Opponent guild name.
+	CWndEdit *pWndPenya = (CWndEdit *)GetDlgItem( WIDC_EDIT2 );	// War funds.
 
 	pWndName->SetTabStop( TRUE );
 	pWndPenya->SetTabStop( TRUE );
 	pWndName->SetFocus();
 	
-	// 윈도를 중앙으로 옮기는 부분.
+	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
 } 
-// 처음 이 함수를 부르면 윈도가 열린다.
+// Calling this function for the first time opens the window.
 BOOL CWndGuildWarDecl::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
 { 
-	// Daisy에서 설정한 리소스로 윈도를 연다.
+	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_WAR, 0, CPoint( 0, 0 ), pWndParent );
 } 
 /*
-  직접 윈도를 열때 사용 
+  Use when opening the window directly 
 BOOL CWndGuildWarDecl::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
 { 
 	CRect rectWindow = m_pWndRoot->GetWindowRect(); 

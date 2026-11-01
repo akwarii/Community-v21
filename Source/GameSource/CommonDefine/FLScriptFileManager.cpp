@@ -106,11 +106,11 @@ bool	FLScriptFileManager::CreateDir( const TCHAR* pszPath, const TCHAR* pszDirNa
 	TCHAR szCreateDirPath[ _MAX_PATH ]	= { 0, };
 	FLStrcpy( szCreateDirPath, _countof( szCreateDirPath ), pszPath );
 
-	// 생성 할 디렉토리의 하위 폴더 유무 확인.
+	// Check whether the directory to create has subfolders.
 	CString strDirName	= pszDirName;
 
 	const bool bExistSubDir	= ( strDirName.Find( "\\") < 0 && strDirName.Find( "/") < 0 ) ? false : true;
-	if( bExistSubDir == true )		// 하위 폴더가 존재 한다.
+	if( bExistSubDir == true )		// A subfolder exists.
 	{
 		TCHAR szDirName[ _MAX_PATH ]	= { 0, };
 		FLStrcpy( szDirName, _countof( szDirName ), pszDirName );
@@ -132,7 +132,7 @@ bool	FLScriptFileManager::CreateDir( const TCHAR* pszPath, const TCHAR* pszDirNa
 			pszToken	= _tcstok_s( NULL, szSeps, &pszNextToken );
 		}
 	}
-	else							// 그냥 단일 디렉토리..
+	else							// Just a single directory..
 	{
 		FLSPrintf( szCreateDirPath, _countof( szCreateDirPath ), "%s\\%s", szCreateDirPath, pszDirName );
 		if( ::CreateDirectory( szCreateDirPath, NULL ) == FALSE && ::GetLastError() != ERROR_ALREADY_EXISTS )

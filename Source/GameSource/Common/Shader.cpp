@@ -20,7 +20,7 @@ void CShader::Init( void )
 
 void CShader::Destroy( void )
 {
-	// 이곳에 파괴 코드를 넣으시오.
+	// Put the destruction code here.
 	DeleteDeviceObjects();
 	Init();
 }

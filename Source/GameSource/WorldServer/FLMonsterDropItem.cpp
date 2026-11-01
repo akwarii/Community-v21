@@ -31,7 +31,7 @@ void FLMonsterDropSet_Mng::DropItem( CMover & kMonster, FLWSUser & kAttacker )
 
 void FLMonsterDropSet_Mng::DropGold( CMover & kMonster, FLWSUser & kAttacker )
 {
-	//1. 외부 드랍률 계산
+	//1. Calculate external drop rate
 	const DWORD dwMainProb	= static_cast< DWORD >( m_dwGoldMainProb * FLDoDrop::GetGoldDropRateFactor( kMonster, kAttacker ) );
 
 	const DWORD dwRand		= xRandom( DROP_PROB_MAX );
@@ -63,7 +63,7 @@ FLMonsterDropItem_Mng & FLMonsterDropItem_Mng::GetInstance()
 
 void FLMonsterDropItem_Mng::Load()
 {
-	//몬스터와 아이템이 로드된 후
+	//After monsters and items are loaded
 
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterName.csv" );
 
@@ -113,7 +113,7 @@ void FLMonsterDropItem_Mng::Load()
 		const int nItemCountMax	= kScript.GetNumber( TRUE );
 		const int nQuestID		= kScript.GetNumber( TRUE );
 
-		//if( line == 1 )				//제목 스킵
+		//if( line == 1 )\t\t\t\t//Skip title
 		//	continue;
 
 		//2. insert
@@ -203,7 +203,7 @@ void FLMonsterDropItem_Mng::Load()
 		}
 	}
 
-	//검증
+	//Validation
 	for( DropSetMngMap::const_iterator it = m_mapDropSetMng.begin(); it != m_mapDropSetMng.end(); ++it )
 	{
 		const FLMonsterDropSet_Mng & kDropSetMng	= it->second;
