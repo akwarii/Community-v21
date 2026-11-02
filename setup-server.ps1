@@ -121,13 +121,14 @@ foreach ($db in $databases) {
 }
 
 # ---------------------------------------------------------------- 2. logins
+# us_english matters: the stored procedures compare getdate() with 'yyyy-mm-dd' literals, which fail on day-first server languages.
 function Set-DbLogin([string]$Name, [string]$Password, [string[]]$Databases) {
     $p = SqlQuote $Password
     Invoke-Sql @"
 IF EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'$Name')
-    ALTER LOGIN [$Name] WITH PASSWORD = N'$p', CHECK_POLICY = OFF, CHECK_EXPIRATION = OFF
+    ALTER LOGIN [$Name] WITH PASSWORD = N'$p', CHECK_POLICY = OFF, CHECK_EXPIRATION = OFF, DEFAULT_LANGUAGE = us_english
 ELSE
-    CREATE LOGIN [$Name] WITH PASSWORD = N'$p', CHECK_POLICY = OFF, CHECK_EXPIRATION = OFF
+    CREATE LOGIN [$Name] WITH PASSWORD = N'$p', CHECK_POLICY = OFF, CHECK_EXPIRATION = OFF, DEFAULT_LANGUAGE = us_english
 "@ | Out-Null
     foreach ($db in $Databases) {
         Invoke-Sql @"
