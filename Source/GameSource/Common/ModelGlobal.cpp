@@ -917,10 +917,10 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		float fSize = m_fSize[i];
 		
 		
-		D3DXVec3TransformCoord( &m_vList[i * 4 + 0].pos, &(D3DXVECTOR3( -fSize, 0, 0 )), &m1 );
-		D3DXVec3TransformCoord( &m_vList[i * 4 + 1].pos, &(D3DXVECTOR3(  fSize, 0, 0 )), &m1 );
-		D3DXVec3TransformCoord( &m_vList[i * 4 + 2].pos, &(D3DXVECTOR3( -fSize, 0, 0 )), &m2 );
-		D3DXVec3TransformCoord( &m_vList[i * 4 + 3].pos, &(D3DXVECTOR3(  fSize, 0, 0 )), &m2 );
+		D3DXVec3TransformCoord( &m_vList[i * 4 + 0].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m1 );
+		D3DXVec3TransformCoord( &m_vList[i * 4 + 1].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m1 );
+		D3DXVec3TransformCoord( &m_vList[i * 4 + 2].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m2 );
+		D3DXVec3TransformCoord( &m_vList[i * 4 + 3].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m2 );
 
 		float f2 = 1.0f; //m_fScale[i];
 //		D3DXMATRIX /*mScale,*/ mTrans;
@@ -1050,10 +1050,10 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 
 		FLOAT fSize = m_fSize;
 		
-		D3DXVec3TransformCoord( &m_vList[0].pos, &(D3DXVECTOR3( -fSize, 0, 0 )), &m1 );
-		D3DXVec3TransformCoord( &m_vList[1].pos, &(D3DXVECTOR3(  fSize, 0, 0 )), &m1 );
-		D3DXVec3TransformCoord( &m_vList[2].pos, &(D3DXVECTOR3( -fSize, 0, 0 )), &m2 );
-		D3DXVec3TransformCoord( &m_vList[3].pos, &(D3DXVECTOR3(  fSize, 0, 0 )), &m2 );
+		D3DXVec3TransformCoord( &m_vList[0].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m1 );
+		D3DXVec3TransformCoord( &m_vList[1].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m1 );
+		D3DXVec3TransformCoord( &m_vList[2].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m2 );
+		D3DXVec3TransformCoord( &m_vList[3].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m2 );
 
 		float f2 = 1.0f;
 		

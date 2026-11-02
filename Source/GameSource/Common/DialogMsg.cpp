@@ -219,8 +219,8 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 					D3DXMatrixIdentity(&matWorld);
 					D3DXMatrixTranslation( &matTrans, vPos.x, vPos.y , vPos.z);
 
-					D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixScale() );
-					D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixRotation() );
+					D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixScale() ) );
+					D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixRotation() ) );
 					D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
 
 					vPosHeight = pBB->m_vPos[0];
@@ -266,8 +266,8 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				D3DXMatrixIdentity(&matWorld);
 				D3DXMatrixTranslation( &matTrans, vPos.x, vPos.y , vPos.z);
 
-				D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixScale() );
-				D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixRotation() );
+				D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixScale() ) );
+				D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixRotation() ) );
 				D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
 
 				vPosHeight = pBB->m_vPos[0];
@@ -497,8 +497,8 @@ g_ShoutChat:
 			D3DXMatrixIdentity(&matWorld);
 			D3DXMatrixTranslation( &matTrans, vPos.x, vPos.y , vPos.z);
 
-			D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixScale() );
-			D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixRotation() );
+			D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixScale() ) );
+			D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixRotation() ) );
 			D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
 
 			vPosHeight = pBB->m_vPos[0];
@@ -738,14 +738,14 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 		cx = 160;
 		cy = 160; // This value is meaningless. Recalculated from the line count after Reset
 		
-		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
+		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
 	}
 	else
 	{
 		cx = size.cx + 16; 
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
 		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
-		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
+		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
 	}
 
 
@@ -814,7 +814,7 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 		cx = size.cx + 16; 
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
 		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
-		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
+		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
 	}
 	if( lpCustomText->m_bInfinite )
 	{

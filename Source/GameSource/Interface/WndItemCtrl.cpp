@@ -2432,13 +2432,13 @@ void CWndItemCtrl::PaintFrame( C2DRender* p2DRender )
 		{
 			LVCOLUMN* pColumn = (LVCOLUMN*)m_aColumns.GetAt( i );
 			p2DRender->TextOut( x + 4, 4, pColumn->pszText ); 
-			m_pTheme->GradationRect( p2DRender, &CRect( x, 0, x + pColumn->cx + 5, 20 ), 
+			m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, x + pColumn->cx + 5, 20 ) ), 
 				D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 				D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 				D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );
 			x += pColumn->cx + 6;
 		}
-		m_pTheme->GradationRect( p2DRender, &CRect( x, 0, rect.Width(), 20 ), 
+		m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, rect.Width(), 20 ) ), 
 			D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 			D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 			D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );

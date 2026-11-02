@@ -93,7 +93,7 @@ void CWndText::OnInitialUpdate()
 		SetWndRect( Rect, TRUE );
 	}
 
-	m_string.Init( m_pFont, &GetClientRect() );
+	m_string.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 
 	CRect Rect = GetClientRect();
 	m_wndScrollBar.Create( WBS_DOCKING | WBS_VERT, Rect, this, 1000 );
@@ -190,7 +190,7 @@ void CWndText::SetString( LPCTSTR pszString )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[Window Text] String pointer is invalid") );
 
-	m_string.Init( m_pFont, &GetClientRect() );
+	m_string.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	m_string.SetParsingString( pszString, m_dwColor );
 
 	if( IsWndStyle( WBS_VSCROLL ) )
@@ -214,7 +214,7 @@ void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[Window Text] String pointer is invalid") );
 
-	m_string.Init( m_pFont, &GetClientRect() );
+	m_string.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	m_string.SetParsingString( pszString, dwColor );
 
 	if( IsWndStyle( WBS_VSCROLL ) )

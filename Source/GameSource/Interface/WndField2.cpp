@@ -8191,7 +8191,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
 
-	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
 	// World

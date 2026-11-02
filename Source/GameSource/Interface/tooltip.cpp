@@ -209,7 +209,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CP
 
 	if( NULL != lpszString )
 	{
-		m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, &CRect( 0, 0, 200, 0 ) );
+		m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, FLTempAddr( CRect( 0, 0, 200, 0 ) ) );
 		m_strToolTip = lpszString;
 
 		PFONTCOLOR_WNDTOOLTIP pWndToolTip = g_WndFontColorManager->GetWndToolTip();
@@ -262,7 +262,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, CEditString& string, CRect rect, C
 	}
 
 	m_strToolTip = string;
-	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, &CRect( 0, 0, 200, 0 ) );
+	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, FLTempAddr( CRect( 0, 0, 200, 0 ) ) );
 
 	CSize size		= CWndBase::m_Theme.m_pFontText->GetTextExtent_EditString( m_strToolTip );
 	m_rectRender	= CRect( 0, 0, size.cx + 6, size.cy + 3 + ( 2 * ( size.cy / CWndBase::m_Theme.m_pFontText->GetMaxHeight() ) ) );
@@ -322,7 +322,7 @@ void CToolTip::PutToolTipEx( DWORD dwToolTipId, CEditString& string, CRect rect,
 	}
 
 	m_strToolTip = string;
-	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, &CRect( 0, 0, 200, 0 ) );
+	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, FLTempAddr( CRect( 0, 0, 200, 0 ) ) );
 
 	CSize size			= CWndBase::m_Theme.m_pFontText->GetTextExtent_EditString( m_strToolTip );
 	m_rectRender		= CRect( 0, 0, size.cx + 6, size.cy + 3 + ( 2 * ( size.cy / CWndBase::m_Theme.m_pFontText->GetMaxHeight() ) ) );

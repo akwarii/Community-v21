@@ -124,7 +124,7 @@ void CWndComboBox::PaintFrame( C2DRender* p2DRender )
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 #ifdef __IMPROVE_MAP_SYSTEM
-		m_pTheme->RenderWndEditFrame( p2DRender, &GetWindowRect() );
+		m_pTheme->RenderWndEditFrame( p2DRender, FLTempAddr( GetWindowRect() ) );
 #else 
 		CWndEdit::PaintFrame( p2DRender);
 #endif

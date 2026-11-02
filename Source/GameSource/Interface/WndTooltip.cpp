@@ -188,7 +188,7 @@ BOOL CWndTooltip::UpdateData( FLItemBase* pItemBase )
 	g_WndMng.MakeToolTipText( pItemBase, strItem, APP_INVENTORY );
 
 	m_strToolTip = strItem;
-	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, &CRect( 0, 0, 200, 0 ) );
+	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, FLTempAddr( CRect( 0, 0, 200, 0 ) ) );
 	CSize size = CWndBase::m_Theme.m_pFontText->GetTextExtent_EditString( m_strToolTip );
 	
 	m_rectRender = CRect( 0, 0, size.cx + 20, size.cy + 80 + ( 2 * ( size.cy / CWndBase::m_Theme.m_pFontText->GetMaxHeight() ) ) );

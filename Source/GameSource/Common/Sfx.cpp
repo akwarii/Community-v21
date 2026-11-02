@@ -1133,7 +1133,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 
 	FLOAT fLength;
 	
-	fLength = D3DXVec3LengthSq( &D3DXVECTOR3(m_vPosDest - GetPos()) );
+	fLength = D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3(m_vPosDest - GetPos()) ) );
 
 	if( fLength > 7.0f * 7.0f )  // Cannot fly 7 meters or more
 		fLength = 49.0f;
@@ -1268,7 +1268,7 @@ void CSfxItemYoyoAtk::Process()
 			m_pSfxObj->m_vPos = vPos;
 			SetPos( vPos );
 			
-			FLOAT fLen = D3DXVec3LengthSq( &D3DXVECTOR3(m_aSpline[0] - vPos) );
+			FLOAT fLen = D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3(m_aSpline[0] - vPos) ) );
 			if( fLen <= 0.05f )
 			{
 				m_nStep = 1;
@@ -1306,7 +1306,7 @@ void CSfxItemYoyoAtk::Process()
 			m_pSfxObj->m_vPos = vPos;
 			SetPos( vPos );
 
-			FLOAT fLen = D3DXVec3LengthSq( &D3DXVECTOR3(v3SrcPos - vPos) );
+			FLOAT fLen = D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3(v3SrcPos - vPos) ) );
 			if( fLen <= 0.1f )
 			{
 				if( m_dwSndHit != NULL_ID )
@@ -2342,7 +2342,7 @@ void CSfxNpcDirSteam::Process()
 					CModelObject *pModel = (CModelObject *)pObjSrc->m_pModel;
 					D3DXVECTOR3 v;
 					pModel->GetEventPos( &v, 0 );
-					D3DXVec3TransformCoord( &m_pSfxObj->m_vPos, &v, &pObjSrc->GetMatrixWorld() );
+					D3DXVec3TransformCoord( &m_pSfxObj->m_vPos, &v, FLTempAddr( pObjSrc->GetMatrixWorld() ) );
 
 					if( pMoverProp->dwClass == RANK_BOSS )
 						m_pSfxObj->m_vScale = D3DXVECTOR3( 2.0f, 2.0f, 2.0f );
@@ -3893,22 +3893,22 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( m_nPartsLink == 0 )		// Right shoulder
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(15)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(15)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	} 
 	else
 	if( m_nPartsLink == 1 )		// Left shoulder
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(11)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(11)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 2 )    // Right elbow
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(16)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(16)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 3 )	   // Left elbow
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(12)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(12)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 4 )   // Right shoulder + elbow interpolation
@@ -3916,8 +3916,8 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		D3DXMATRIX  mMatrix1;
 		D3DXMATRIX  mMatrix2;
 
-		D3DXMatrixMultiply( &mMatrix1, (pModel->GetMatrixBone(15)), &(pMover->GetMatrixWorld()) );
-		D3DXMatrixMultiply( &mMatrix2, (pModel->GetMatrixBone(16)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mMatrix1, (pModel->GetMatrixBone(15)), FLTempAddr( pMover->GetMatrixWorld() ) );
+		D3DXMatrixMultiply( &mMatrix2, (pModel->GetMatrixBone(16)), FLTempAddr( pMover->GetMatrixWorld() ) );
 
 		D3DXVECTOR3 vPos1 = D3DXVECTOR3( mMatrix1._41, mMatrix1._42, mMatrix1._43 );
 		D3DXVECTOR3 vPos2 = D3DXVECTOR3( mMatrix2._41, mMatrix2._42, mMatrix2._43 );
@@ -3936,8 +3936,8 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		D3DXMATRIX  mMatrix1;
 		D3DXMATRIX  mMatrix2;
 		
-		D3DXMatrixMultiply( &mMatrix1, (pModel->GetMatrixBone(11)), &(pMover->GetMatrixWorld()) );
-		D3DXMatrixMultiply( &mMatrix2, (pModel->GetMatrixBone(12)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mMatrix1, (pModel->GetMatrixBone(11)), FLTempAddr( pMover->GetMatrixWorld() ) );
+		D3DXMatrixMultiply( &mMatrix2, (pModel->GetMatrixBone(12)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		
 		D3DXVECTOR3 vPos1 = D3DXVECTOR3( mMatrix1._41, mMatrix1._42, mMatrix1._43 );
 		D3DXVECTOR3 vPos2 = D3DXVECTOR3( mMatrix2._41, mMatrix2._42, mMatrix2._43 );
@@ -3953,12 +3953,12 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	else
 	if( m_nPartsLink == 6 )    // Middle of the body
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 7 )	   // Lower body
 	{
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(3)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(3)), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 8 )    // Right hand

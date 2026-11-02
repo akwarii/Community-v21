@@ -148,7 +148,7 @@ void AutoSynchronizer::UpdateGhostPos()
 	vPos.y += 0.07f;	// Raise by the height of the shoe heel.
 	
 	const float criteria = 0.2f * 0.2f;	// If the difference is 0.2 meters or less, teleport.
-	const float distance = ::D3DXVec3LengthSq( &D3DXVECTOR3( vPos - m_vSyncPos ) );
+	const float distance = ::D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3( vPos - m_vSyncPos ) ) );
 	const bool bGhostUpdate =	(	!m_pMover->IsActiveMover() 
 								&&	( m_pMover->m_pActMover->IsMove() || distance > criteria )
 								&&	m_vSyncPos != null_vec3

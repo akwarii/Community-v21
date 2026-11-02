@@ -749,7 +749,7 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 
 	D3DXMatrixScaling(&matScale, fScale, fScale, fScale);
 	
-	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
 	D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
@@ -2587,7 +2587,7 @@ void CWndBuffPetStatus::DrawPetModelObject( C2DRender* p2DRender )
 		}
 	}
 
-	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );

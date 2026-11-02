@@ -2371,7 +2371,7 @@ void CWndWorld::RenderArrow()
 	D3DXMatrixIdentity( &matWorld );
 
 	// Determine the position and rotation of the arrow.
-	D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	D3DXMatrixInverse (&matWorld,NULL,&matWorld);
 
 	matWorld._41 = g_pPlayer->GetPos().x; 
@@ -2580,8 +2580,8 @@ void CWndWorld::GetBoundRect( CObj* pObj, CRect* pRect )
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
 	D3DXMatrixTranslation( &matTrans, vPos.x, vPos.y , vPos.z);
-	D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixScale() );
-	D3DXMatrixMultiply( &matWorld, &matWorld, &pObj->GetMatrixRotation() );
+	D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixScale() ) );
+	D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( pObj->GetMatrixRotation() ) );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
 
 	const BOUND_BOX* pBB = pModel->GetBBVector();
@@ -10736,7 +10736,7 @@ void CWndWorld::RenderWantedArrow()
 		D3DXMatrixIdentity( &matWorld );
 
 		// Determine the position and rotation of the arrow.
-		D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+		D3DXMatrixLookAtLH( &matWorld, &vDest, &vSrc, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 		D3DXMatrixInverse (&matWorld,NULL,&matWorld);
 		matWorld._41 = g_pPlayer->GetPos().x; matWorld._42 = g_pPlayer->GetPos().y + 2.0f; matWorld._43 = g_pPlayer->GetPos().z;
 

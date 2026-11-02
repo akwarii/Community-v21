@@ -1704,7 +1704,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vecPos(  0.0f, 0.5f, -3.5f );
 
-			D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+			D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 
 			pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
@@ -2571,7 +2571,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 
 	}
 	*/
-	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 

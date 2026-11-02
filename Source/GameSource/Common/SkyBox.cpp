@@ -266,7 +266,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	vecLookAt.y+=pWorld->m_pCamera->GetPos().y;//m_vPos2.y;
 	vecPos.y+=pWorld->m_pCamera->GetPos().y;//m_vPos2.y;
 	vecTempLookAt=vecLookAt;
-	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	matView._41=0;matView._42=0;matView._43=0;
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
@@ -747,7 +747,7 @@ BOOL CSkyBox::CheckSun(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixRotationX( &mat,m_fSunAngle);
 	D3DXVec3TransformCoord(&vSun,&vSun,&mat);
 	vSun+=vPos;
-	D3DXMatrixLookAtLH( &matView, &vPos, &vSun, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vPos, &vSun, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 
 	CRect rect(0,0,800,600);
 
@@ -805,7 +805,7 @@ void CSkyBox::DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice)
 	vecLookAt.y+=m_pWorld->m_pCamera->GetPos().y;//m_vPos2.y;
 	vecPos.y+=m_pWorld->m_pCamera->GetPos().y;//m_vPos2.y;
 	vecTempLookAt=vecLookAt;
-	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	matView._41=0;matView._42=0;matView._43=0;
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 
@@ -946,7 +946,7 @@ void CSkyBox::DrawRain(LPDIRECT3DDEVICE9 pd3dDevice)
 		D3DXVECTOR3 vLookAt = m_pWorld->m_pCamera->m_vLookAt;
 		vPos.y = 0;
 		vLookAt.y = 0;
-		D3DXMatrixLookAtLH( &matWorld, &vPos, &vLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+		D3DXMatrixLookAtLH( &matWorld, &vPos, &vLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 		float fTemp;
 		D3DXMatrixInverse(&matWorld,&fTemp,&matWorld);
 		for(int i=0;i<(int)( m_nFall );i++) 

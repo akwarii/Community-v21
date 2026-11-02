@@ -2049,7 +2049,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	vecEye.y += 0.5f;
 	vecEye.z -= 3.0f; //* fRadius );
 
-	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
 	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot1);

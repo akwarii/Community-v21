@@ -600,7 +600,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			FOR_OBJARRAY( pLand, pObj )
 			{
 				// Calculate distance, and separate what to output from what not to based on distance.
-				pvCamera = &(m_pCamera->GetPos());//;m_vPos2);	// camera coordinates
+				pvCamera = FLTempAddr( m_pCamera->GetPos() );//;m_vPos2);	// camera coordinates
 				pv = &(pObj->GetPos());	// CObj coordinates
 				xDist = (pv->x - pvCamera->x);
 				yDist = (pv->y - pvCamera->y);
@@ -1081,7 +1081,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			( lpWaterHeight->byWaterTexture & (byte)(~MASK_WATERFRAME)) == WTYPE_WATER )
 		{
 
-			D3DXMatrixLookAtLH( &mat, &D3DXVECTOR3(0.0f,0.0f,-1.0f), &D3DXVECTOR3(0.0f,0.0f,1.0f), &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+			D3DXMatrixLookAtLH( &mat, FLTempAddr( D3DXVECTOR3(0.0f,0.0f,-1.0f) ), FLTempAddr( D3DXVECTOR3(0.0f,0.0f,1.0f) ), FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 			m_pd3dDevice->SetTransform( D3DTS_VIEW, &mat );
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1 );
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
@@ -1395,7 +1395,7 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	vLightPos += vLookAt;				// A point 28m from the player in the light direction.
 
 	// Set the view/projection matrices as seen from the light.
-	D3DXMatrixLookAtLH( &g_mViewLight, &vLightPos, &vLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
+	D3DXMatrixLookAtLH( &g_mViewLight, &vLightPos, &vLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	D3DXMatrixPerspectiveFovLH( &g_mShadowProj, D3DX_PI/4, 1.0f, 1.0f, 1000.0f );		// gmpbigsun: 0.5f, 128.0f -> 1.0f, 1000.0f
 
 	pd3dDevice->SetTransform( D3DTS_VIEW, &g_mViewLight );

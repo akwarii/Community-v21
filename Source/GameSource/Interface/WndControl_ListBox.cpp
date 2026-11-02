@@ -550,7 +550,7 @@ int CWndListBox::AddString(LPCTSTR lpszItem)
 {
 	LPLISTITEM lpListItem = new LISTITEM;
 	lpListItem->m_strWord = lpszItem;
-	lpListItem->m_strWord.Init( m_pFont, &GetClientRect() );
+	lpListItem->m_strWord.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	lpListItem->m_strWord.SetParsingString( lpszItem, m_dwColor, 0x00000000, 0, 0x00000001, TRUE );
 	m_listItemArray.Add(lpListItem);
 	return m_listItemArray.GetSize()-1;
@@ -560,7 +560,7 @@ int CWndListBox::AddString(LPCTSTR lpszItem, DWORD color, DWORD style )
 {
 	LPLISTITEM lpListItem = new LISTITEM;
 	lpListItem->m_strWord = lpszItem;
-	lpListItem->m_strWord.Init( m_pFont, &GetClientRect() );
+	lpListItem->m_strWord.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	lpListItem->m_strWord.SetParsingString( lpszItem, color, style, 0, 0x00000001, TRUE );
 	m_listItemArray.Add(lpListItem);
 	return m_listItemArray.GetSize()-1;
@@ -910,7 +910,7 @@ void CWndComboListBox::LoadBackgroundTexture()
 void CWndComboListBox::PaintFrame( C2DRender* p2DRender )
 {
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
-		m_pTheme->RenderWndEditFrame( p2DRender, &GetWindowRect() );
+		m_pTheme->RenderWndEditFrame( p2DRender, FLTempAddr( GetWindowRect() ) );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		DrawBackground( p2DRender );

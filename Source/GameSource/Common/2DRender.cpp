@@ -2114,7 +2114,7 @@ void CDamageNum::Process()
 		D3DXVECTOR3 vTemp;
 		g_DamageNumMng.m_viewport.X = 0;
 		g_DamageNumMng.m_viewport.Y = 0;
-		D3DXVec3Project( &vTemp, &(m_vPos + D3DXVECTOR3(0, 1.0f, 0)), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
+		D3DXVec3Project( &vTemp, FLTempAddr( m_vPos + D3DXVECTOR3(0, 1.0f, 0) ), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
 		m_fY = vTemp.y;
 		m_fDy = 10.0f;
 		m_nState ++;
@@ -2174,7 +2174,7 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 	if( vTemp.z < 0 )	return;
 	g_DamageNumMng.m_viewport.X = 0;
 	g_DamageNumMng.m_viewport.Y = 0;
-	D3DXVec3Project( &vTemp, &(m_vPos + D3DXVECTOR3(0, 1.0f, 0)), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
+	D3DXVec3Project( &vTemp, FLTempAddr( m_vPos + D3DXVECTOR3(0, 1.0f, 0) ), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
 	// Set position, size, opacity, etc. according to the current animation progress.
 	fX = vTemp.x;
 //	fY = vTemp.y - m_nFrame * 3;`

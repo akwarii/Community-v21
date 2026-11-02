@@ -258,4 +258,11 @@ const float		decimalOneinHundred					= 0.01f;
 const float		decimalOneinThousand				= 0.001f;
 const float		decimalOneinTenThousand				= 0.0001f;
 
+// Address of a temporary, valid until the end of the full expression. MSVC accepts a plain &Type( ... ); standard C++ does not.
+template< typename T >
+inline T*		FLTempAddr( const T& kTemp )
+{
+	return const_cast< T* >( &kTemp );
+}
+
 #endif	//__FLYFFCOMMONDEFINE_H__

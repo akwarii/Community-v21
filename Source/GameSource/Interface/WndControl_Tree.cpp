@@ -330,11 +330,11 @@ LPTREEELEM CWndTreeCtrl::FindTreeElem( CPtrArray& ptrArray, LPCTSTR lpszKeyword 
 
 LPTREEELEM CWndTreeCtrl::InsertItem( LPTREEELEM lpParent, LPCTSTR lpString, DWORD dwData, BOOL bForbidChecking, BOOL bCheck )
 {
-	LPTREEELEM lpTreeElem = new TREEELEM( &GetClientRect() );
+	LPTREEELEM lpTreeElem = new TREEELEM( FLTempAddr( GetClientRect() ) );
 	lpTreeElem->m_lpParent = lpParent;
 	lpTreeElem->m_dwColor = m_nFontColor;
 	lpTreeElem->m_dwSelectColor = m_nSelectColor;
-	lpTreeElem->m_strKeyword.Init( m_pFont, &GetClientRect() );
+	lpTreeElem->m_strKeyword.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	lpTreeElem->m_strKeyword.SetParsingString( lpString, m_nFontColor, 0x00000000, 0, 0x00000001, TRUE );
 	lpTreeElem->m_dwData = dwData;
 	lpTreeElem->m_bOpen = FALSE;
@@ -367,11 +367,11 @@ LPTREEELEM CWndTreeCtrl::InsertItem( LPTREEELEM lpParent, LPCTSTR lpString, DWOR
 
 LPTREEELEM CWndTreeCtrl::InsertItem( LPTREEELEM lpParent, LPCTSTR lpString, DWORD dwData, BOOL bForbidChecking, BOOL bCheck, DWORD dwFontColor, DWORD dwSelectColor )
 {
-	LPTREEELEM lpTreeElem = new TREEELEM( &GetClientRect() );
+	LPTREEELEM lpTreeElem = new TREEELEM( FLTempAddr( GetClientRect() ) );
 	lpTreeElem->m_lpParent = lpParent;
 	lpTreeElem->m_dwColor = dwFontColor;
 	lpTreeElem->m_dwSelectColor = dwSelectColor;
-	lpTreeElem->m_strKeyword.Init( m_pFont, &GetClientRect() );
+	lpTreeElem->m_strKeyword.Init( m_pFont, FLTempAddr( GetClientRect() ) );
 	lpTreeElem->m_strKeyword.SetParsingString( lpString, dwFontColor, 0x00000000, 0, 0x00000001, TRUE );
 	lpTreeElem->m_dwData = dwData;
 	lpTreeElem->m_bOpen = FALSE;
