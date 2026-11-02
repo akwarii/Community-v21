@@ -1290,23 +1290,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 		file.Read( pLayer->m_aPatchEnable, sizeof( BOOL ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
 		D3DLOCKED_RECT rectLock;
 		pLayer->m_pLightMap->LockRect( 0, &rectLock, 0, 0 );
-#ifdef __16BITLIGHT
-		DWORD dwLightMap[ MAP_SIZE*MAP_SIZE ];
-		file.Read( dwLightMap, sizeof( DWORD ), MAP_SIZE * MAP_SIZE );
-		for( int i = 0; i < MAP_SIZE * MAP_SIZE; i++ )
-		{
-			((WORD *)rectLock.pBits)[i] = 
-			D3DCOLOR_ARGB16
-			( 
-				( dwLightMap[ i ] & 0xff000000 ) >> ( 24 ), 
-				( dwLightMap[ i ] & 0x00ff0000 ) >> ( 16 ),
-				( dwLightMap[ i ] & 0x0000ff00 ) >> (  8 ),
-				( dwLightMap[ i ] & 0x000000ff )
-			);
-		}
-#else	//!__16BITLIGHT
 		file.Read(((DWORD *)rectLock.pBits),sizeof(DWORD),MAP_SIZE*MAP_SIZE);
-#endif	//!__16BITLIGHT
 		pLayer->m_pLightMap->UnlockRect(0);
 	}
 	// Delete if there is no texture in the layer
@@ -1673,22 +1657,12 @@ CLandLayer::CLandLayer(LPDIRECT3DDEVICE9 pd3dDevice,WORD nTex)
 
 	if( pd3dDevice ) 
 	{
-	#ifdef __16BITLIGHT
-		pd3dDevice->CreateTexture( MAP_SIZE, MAP_SIZE, 1, 0, D3DFMT_A4R4G4B4, D3DPOOL_MANAGED,
-										   &m_pLightMap, NULL );
-	#else
 		pd3dDevice->CreateTexture( MAP_SIZE, MAP_SIZE, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED,
 										   &m_pLightMap, NULL );
-	#endif
 		D3DLOCKED_RECT rectLock;
 		m_pLightMap->LockRect( 0, &rectLock, 0, 0 );
-	#ifdef __16BITLIGHT
-		for( int i = 0; i < MAP_SIZE * MAP_SIZE; i++ )
-			((WORD *)rectLock.pBits)[i] = D3DCOLOR_ARGB16( 0, 127, 127, 127 );
-	#else
 		for( int i = 0; i < MAP_SIZE * MAP_SIZE; i++ )
 			((DWORD *)rectLock.pBits)[i] = D3DCOLOR_ARGB16( 0, 127, 127, 127 );
-	#endif
 		m_pLightMap->UnlockRect( 0 );
 
 		for( int i = 0; i < NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE; i++ ) 

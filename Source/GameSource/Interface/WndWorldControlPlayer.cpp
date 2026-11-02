@@ -246,28 +246,8 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 	//TODO:ata3k please fix this. Nobody knows why!
 	// Click-to-move is possible only when not in a movement-prohibited state.
-#ifdef __Y_INTERFACE_VER3
-	bool *bpButton;
-
-	if( g_Option.m_nInterface == 2 )
-		bpButton = &m_bLButtonUp;
-	else
-		bpButton = &m_bLButtonDown;
-	
-	if( *bpButton )	
-#else //__Y_INTERFACE_VER3
 	if( m_bLButtonDown )				
-#endif //__Y_INTERFACE_VER3
 	{
-	#ifdef __Y_INTERFACE_VER3	
-		if( g_Option.m_nInterface == 2 )
-		{
-			*bpButton = FALSE;
-
-			if( m_timerLButtonDown.GetLeftTime() > 200 )
-				return nMsg;		
-		}
-	#endif //__Y_INTERFACE_VER3
 
 		D3DXVECTOR3 vec3Tri[3];
 		if( pWorld->ClientPointToVector( vec3Tri, rect, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, &vRayEnd, TRUE ) ) 
@@ -336,15 +316,11 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	
 	//if( !pMover->IsEmptyDestPos() || !pMover->IsEmptyDestObj() )
 	//	return nMsg;
-#ifdef __Y_INTERFACE_VER3
-	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
-#else //__Y_INTERFACE_VER3
 #ifdef	KEYBOARD_SET
 	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
 #else
 	if( bUp || bDown || bLeft || bRight || bSpace )	// Auto attack stops when movement key input occurs.
 #endif	// KEYBOARD_SET
-#endif //__Y_INTERFACE_VER3
 	{
 
 		if( bUp || bDown )
@@ -458,21 +434,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			fCastCancel	= true;
 		}
 	}
-#ifdef __Y_INTERFACE_VER3
-	else
-	if( bLForward ) {
-		if( pMover->SendActMsg( OBJMSG_LFORWARD ) == 1 ) {
-			fMoved	= true;
-			fCastCancel	= true;
-		}
-	}
-	else if( bRForward ) {
-		if( pMover->SendActMsg( OBJMSG_RFORWARD ) == 1 ) {
-			fMoved	= true;
-			fCastCancel	= true;
-		}
-	}	
-#endif //__Y_INTERFACE_VER3
 	else 
 //	if( (bUp == FALSE && s_bUped == TRUE) || (bDown == FALSE && s_bDowned == TRUE) )	// Let's process only at the moment the key is released..
 	if( bUp == FALSE || bDown == FALSE )
@@ -538,25 +499,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			}
 		}
 	}
-#ifdef __Y_INTERFACE_VER3	
-	if( g_Option.m_nInterface == 2 )
-	{
-		if( g_bKeyTable[VK_DIVIDE] || g_bKeyTable[191] )
-		{
-			bWalk = TRUE;		
-		}
-		else
-		{
-			bWalk = FALSE;			
-		}	
-	}
-	else
-	{
-		bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];	
-	}
-#else //__Y_INTERFACE_VER3	
 	bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];	
-#endif //__Y_INTERFACE_VER3	
 	if( bWalk && !s_bWalk2 )		// Toggle walk mode.
 	{
 		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_WALK ) )

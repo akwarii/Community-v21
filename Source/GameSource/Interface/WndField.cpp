@@ -664,10 +664,6 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 	
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
-	#ifdef __YENV
-	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
-	SetLightVec( vDir );
-	#endif //__YENV
 	
 	// Render the original model on the left
 	{
@@ -725,11 +721,7 @@ void CWndQueryEquip::OnDraw(C2DRender* p2DRender)
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
-	#ifdef __YENV
-		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-	#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 	
@@ -1443,10 +1435,6 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 	
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
-	#ifdef __YENV
-	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
-	SetLightVec( vDir );
-	#endif //__YENV
 	
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM20 );
@@ -1503,11 +1491,7 @@ void CWndInventory::OnDraw(C2DRender* p2DRender)
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
-	#ifdef __YENV
-		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-	#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 	
@@ -10024,42 +10008,16 @@ void CWndStatus::OnDraw(C2DRender* p2DRender)
 			D3DXVECTOR3 vDir( 0.0f, 1.0f, 0.0f );
 			::SetLight( TRUE );
 			SetDiffuse( 1.0f, 0.3f, 0.3f );
-#ifdef __YENV
-			SetAmbient( 0.9f, 0.9f, 0.9f );
-#else //__YENV
 			SetAmbient( 0.3f, 0.3f, 0.3f );
-#endif //__YENV
 			SetLightVec( vDir );		}
 		else
 		{	
 			{	
-#ifdef __YENV
-				D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
-				SetLightVec( vDir );
-				SetDiffuse( 1.0f, 1.0f, 1.0f );
-#else //__YENV
 				SetDiffuse( 0.0f, 0.0f, 0.0f );
-#endif //__YENV
 				
 				SetAmbient( 1.0f, 1.0f, 1.0f );
 			}			
 		}
-#ifdef __YENV
-		if( g_pPlayer->m_pModel )
-		{
-			O3D_ELEMENT *pElem = ((CModelObject*)g_pPlayer->m_pModel)->GetParts( PARTS_HAIR );
-			
-			if( pElem )
-			{
-				if( pElem->m_pObject3D )
-				{
-					pElem->m_pObject3D->m_fAmbient[0] = g_pPlayer->m_fHairColorR;
-					pElem->m_pObject3D->m_fAmbient[1] = g_pPlayer->m_fHairColorG;
-					pElem->m_pObject3D->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
-				}
-			}
-		}	
-#endif //__YENV
 
 	if( g_pPlayer )
 		g_pPlayer->OverCoatItemRenderCheck(g_pBipedMesh);

@@ -229,9 +229,6 @@ void CWndOption::OnInitialUpdate()
 	// Interface mode (old version is default)
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO7 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO8 );
-#ifdef __Y_INTERFACE_VER3
-	pWndButton[ 2 ] = (CWndButton*)GetDlgItem( WIDC_RADIO12 );
-#endif //__Y_INTERFACE_VER3
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ g_Option.m_nInterface ]->SetCheck( TRUE );
 
@@ -359,11 +356,6 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_RADIO8:	// New style: right-click for camera / left-click+X for skill.
 		g_Option.m_nInterface = 1;
 		break;
-#ifdef __Y_INTERFACE_VER3
-	case WIDC_RADIO12:
-		g_Option.m_nInterface = 2;
-		break;
-#endif //__Y_INTERFACE_VER3
 	case WIDC_RADIO9:
 		*g_Option.m_pGuide = 0;
 		break;
@@ -847,27 +839,6 @@ void CWndOptVideo::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck(!g_Option.m_bSFXRenderOff);
 
 #endif
-#ifdef __YENV
-	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_SEPCBUMPCHECK );
-
-	if( g_bUsableVS && g_dwUsablePS_Level == 2 )
-	{
-		pWndButton[0]->EnableWindow( TRUE );
-	}
-	else
-	{
-		pWndButton[0]->EnableWindow( FALSE );
-	}
-
-	if( g_Option.m_bSpecBump )
-	{
-		pWndButton[0]->SetCheck( TRUE );
-	}
-	else
-	{
-		pWndButton[0]->SetCheck( FALSE );
-	}
-#endif //__YENV	
 	
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK6 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nPlayerName);
@@ -1276,20 +1247,6 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		g_Option.m_MouseSpeed = 2;
 		break;
 #endif // !__SFX_OPT
-#ifdef __YENV
-	case WIDC_SEPCBUMPCHECK:
-		// Settings are applied on exit rather than immediately
-		// Variables for options that only apply after a restart.. ( bump map... )
-		pWndButton = (CWndButton*)GetDlgItem( WIDC_SEPCBUMPCHECK );
-		if( pWndButton->GetCheck() != g_Option.m_bSpecBump )
-		{
-			g_Option.m_bExitChange = TRUE;
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GAME_RESETTING), MB_OK, this );
-		}
-		else
-			g_Option.m_bExitChange = FALSE;
-		break;
-#endif //__YENV
 	case WIDC_CHECK2:
 		pWndButton = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 		g_Option.m_bDamageRender = pWndButton->GetCheck();

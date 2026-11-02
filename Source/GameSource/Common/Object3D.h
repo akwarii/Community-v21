@@ -49,17 +49,6 @@ struct SKINVERTEX
     FLOAT       tu, tv;		// The texture coordinates
 };
 
-#ifdef __YENV
-struct SKINVERTEX_BUMP
-{
-    D3DXVECTOR3 position;	// The 3D position for the vertex
-	FLOAT		w1, w2;		// vertex weight
-	DWORD		matIdx;
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-	D3DXVECTOR3 tangent;	
-	FLOAT       tu, tv;		// The texture coordinates
-};
-#endif //__YENV
 
 struct NORMALVERTEX
 {
@@ -68,15 +57,6 @@ struct NORMALVERTEX
     FLOAT       tu, tv;		// The texture coordinates
 };
 
-#ifdef __YENV
-struct NORMALVERTEX_BUMP
-{
-    D3DXVECTOR3 position;	// The 3D position for the vertex
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-	D3DXVECTOR3 tangent;	
-	FLOAT       tu, tv;		// The texture coordinates
-};
-#endif //__YENV
 
 struct	MATERIAL_BLOCK
 {
@@ -125,11 +105,6 @@ struct GMOBJECT		// base object
 	MATERIAL_BLOCK	*m_pMtrlBlk;			// read
 	LPDIRECT3DTEXTURE9	*m_pMtrlBlkTexture;		// texture pointer in the material block
 
-#ifdef __YENV
-	VBTYPE		m_VBType;
-	LPDIRECT3DTEXTURE9	*m_pNormalTexture;		// normal map (for bump)
-	LPDIRECT3DTEXTURE9	*m_pNoSpecTexture;		// no-specular map (for bump)
-#endif //__YENV
 	
 	TM_ANIMATION	*m_pFrame;				// if there is an animation, there are as many as the frame count
 
@@ -267,11 +242,6 @@ private:
 
 public:
 
-#ifdef __YENV
-	LPDIRECT3DVERTEXDECLARATION9 m_pNormalDecl;
-	HRESULT						ExtractBuffers( int nType, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, GMOBJECT *pObject );
-	LPDIRECT3DTEXTURE9			CreateNormalMap( int nType, LPDIRECT3DDEVICE9 m_pd3dDevice, LPDIRECT3DTEXTURE9* pTexture, LPCTSTR strFileName, LPCTSTR szPath = NULL );
-#endif //__YENV
 	
 	CObject3D();
 	~CObject3D();

@@ -11,9 +11,6 @@
 
 //	mulcom	BEGIN100409	NPROTECT
 //#include "ggsrv.h"
-#ifdef __gameguard
-#include <gameguard/ggsrv30.h>
-#endif
 //	mulcom	END100409	NPROTECT
 #ifdef _xtrap
 #include "../Common/FLXTrap_Server.h"
@@ -50,9 +47,6 @@ public:
 	int			m_nRead;
 	BOOL		m_bAuth;
 
-#ifdef __xtrap
-	FLXTrap_Server::FLSession	m_XTrapSession;
-#endif
 
 public:
 	// Constructions

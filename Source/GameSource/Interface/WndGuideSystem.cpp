@@ -137,14 +137,7 @@ void CWndGuideSystem::OnDraw( C2DRender* p2DRender )
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 		
-#ifdef __YENV	
-		D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
-		SetLightVec( vDir );
-	
-		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV
 		
 		::SetTransformView( matView );		
 		::SetTransformProj( matProj );

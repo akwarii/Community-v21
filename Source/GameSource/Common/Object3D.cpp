@@ -9,9 +9,6 @@
 #include "ModelObject.h"
 #include "../Common/SeasonEffect.h"
 
-#ifdef __BS_TEST_MTE
-#include "Console.h"
-#endif
 
 
 LPDIRECT3DTEXTURE9	g_pReflectMap = NULL;
@@ -390,9 +387,6 @@ void	CObject3D :: Init( void )
 
 	m_nTextureEx = 0;
 	m_pAttr = NULL;
-#ifdef __YENV
-	m_pNormalDecl	= NULL;
-#endif //__YENV	
 
 #ifdef __BS_EFFECT_LUA
 	m_dwEffect_EX = 0;
@@ -418,22 +412,11 @@ void	CObject3D :: Destroy( void )
 				g_TextureMng.DeleteMaterial( pObject[i].m_pMtrlBlkTexture[k] );	// delete the texture that was in use. Do not delete if shared.
 			#endif // !__WORLDSERVER
 
-#ifdef __YENV
-				if( g_Option.m_bSpecBump )
-				{
-					SAFE_RELEASE( pObject[i].m_pNormalTexture[k] );
-					SAFE_RELEASE( pObject[i].m_pNoSpecTexture[k] );
-				}
-#endif //__YENV
 			}
 			SAFE_DELETE_ARRAY( pObject[i].m_pMtrlBlk );
 			SAFE_DELETE_ARRAY( pObject[i].m_pMtrlBlkTexture );
 			SAFE_DELETE_ARRAY( pObject[i].m_pFrame );
 
-#ifdef __YENV
-			SAFE_DELETE_ARRAY( pObject[i].m_pNormalTexture );		
-			SAFE_DELETE_ARRAY( pObject[i].m_pNoSpecTexture );		
-#endif //__YENV
 
 			SAFE_DELETE_ARRAY( pObject[i].m_pVB );
 			SAFE_DELETE_ARRAY( pObject[i].m_pIB );
@@ -457,10 +440,6 @@ void	CObject3D :: Destroy( void )
 	DeleteDeviceObjects();	// m_pObject[].m_pd3d_VB
 	// to delete m_pObject, DeleteDeviceObjets() must be called first.
 
-#ifdef __YENV
-	SAFE_DELETE_ARRAY( m_CollObject.m_pNormalTexture );		
-	SAFE_DELETE_ARRAY( m_CollObject.m_pNoSpecTexture );		
-#endif //__YENV
 	
 	
 	SAFE_DELETE_ARRAY( m_Group[0].m_pObject );		// it is a single contiguous memory pool, so deleting only [0] is enough.
@@ -525,12 +504,6 @@ HRESULT CObject3D::RestoreDeviceObjects( LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DP
 			if( pObj->m_Type == GMT_SKIN )	
 			{
 
-				#ifdef __YENV
-				if( pObj->m_bBump && g_Option.m_bSpecBump )
-				{
-					ExtractBuffers( GMT_SKIN, &ppd3d_VB[i], pObj );
-				}
-				#endif //__YENV
 
 				// skin needs a separate vertex buffer, so receive the vertex buffer into the specified external pointer.
 				CreateDeviceBuffer( pObj, &ppd3d_VB[i], pool );
@@ -540,10 +513,6 @@ HRESULT CObject3D::RestoreDeviceObjects( LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DP
 				if( pObj->m_pd3d_VB )	
 					continue;
 
-				#ifdef __YENV
-				if( pObj->m_bBump && g_Option.m_bSpecBump )
-					ExtractBuffers( GMT_NORMAL, NULL, pObj );
-				#endif //__YENV
 
 				CreateDeviceBuffer( pObj, NULL, pool );
 
@@ -577,28 +546,12 @@ HRESULT CObject3D::DeleteDeviceObjects()
 			SAFE_RELEASE( pObj->m_pd3d_VB );
 			SAFE_RELEASE( pObj->m_pd3d_IB );
 			
-#ifdef __YENV
-			if( g_Option.m_bSpecBump )
-			{
-				for( int k=0; k < pObj->m_nMaxMtrlBlk; k++ )
-				{
-					if( pObj->m_pNormalTexture )
-						SAFE_RELEASE( pObj->m_pNormalTexture[k] );
-					
-					if( pObj->m_pNoSpecTexture )
-						SAFE_RELEASE( pObj->m_pNoSpecTexture[k] );
-				}
-			}
-#endif //__YENV
 			
 			
 			// m_pTexture of MtrlBlk is not deleted here.
 		}
 	}
 
-#ifdef __YENV	
-	SAFE_RELEASE( m_pNormalDecl );		// vertex declaration
-#endif //__YENV
 
 	return  S_OK;
 }	
@@ -634,15 +587,9 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 			// for Indexed Primitive
 			g_MaxVB += (pObject->m_nMaxVB * nVertexSize);
 
-	#ifdef __YENV_WITHOUT_BUMP
-			hr = m_pd3dDevice->CreateVertexBuffer(  pObject->m_nMaxVB * nVertexSize,
-													dwUsage, dwFVF,
-													pool, &pObject->m_pd3d_VB, NULL );
-	#else //__YENV_WITHOUT_BUMP
 			hr = m_pd3dDevice->CreateVertexBuffer(  pObject->m_nMaxVB * nVertexSize,
 				dwUsage, dwFVF,
 				pool, &pObject->m_pd3d_VB, NULL );
-	#endif //__YENV_WITHOUT_BUMP
 
 			if( FAILED(hr) )
 			{
@@ -668,15 +615,9 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 			// for Indexed Primitive
 			g_MaxVB += (pObject->m_nMaxVB * nVertexSize);
 
-	#ifdef __YENV_WITHOUT_BUMP
-			hr = m_pd3dDevice->CreateVertexBuffer(  pObject->m_nMaxVB * nVertexSize,
-													dwUsage, dwFVF,
-													pool, ppd3d_VB, NULL );
-	#else //__YENV_WITHOUT_BUMP
 			hr = m_pd3dDevice->CreateVertexBuffer(  pObject->m_nMaxVB * nVertexSize,
 				dwUsage, dwFVF,
 				pool, ppd3d_VB, NULL );			
-	#endif //__YENV_WITHOUT_BUMP
 
 			if( FAILED(hr) )
 			{
@@ -948,47 +889,15 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 			// load geometry
 			LoadGMObject( &resFp, pObject );			// read Mesh section
 
-#ifdef __YENV
-			// set vertex buffer type to normal..
-			// the size of the bump buffer changes when the ExtractBuffers function is called
-			if( g_Option.m_bSpecBump )
-				pObject->m_VBType = VBT_NORMAL;
-#endif //__YENV
 			
 			if( pObject->m_Type == GMT_SKIN )
 			{
-#ifdef __YENV
-				if( pObject->m_bBump && g_Option.m_bSpecBump )
-				{
-	#ifdef __YENV_WITHOUT_BUMP
-					pObject->m_nVertexSize = sizeof(SKINVERTEX);
-					pObject->m_dwFVF	   = D3DFVF_SKINVERTEX;
-	#else //__YENV_WITHOUT_BUMP
-					pObject->m_nVertexSize = sizeof(SKINVERTEX_BUMP);
-					pObject->m_dwFVF	   = D3DFVF_SKINVERTEX_BUMP;
-	#endif //__YENV_WITHOUT_BUMP
-				}
-				else
-#endif //__YENV
 				{
 					pObject->m_nVertexSize = sizeof(SKINVERTEX);
 					pObject->m_dwFVF	   = D3DFVF_SKINVERTEX;
 				}
 			} else
 			{
-#ifdef __YENV
-				if( pObject->m_bBump && g_Option.m_bSpecBump )
-				{
-	#ifdef __YENV_WITHOUT_BUMP
-					pObject->m_nVertexSize = sizeof(NORMALVERTEX);
-					pObject->m_dwFVF	   = D3DFVF_NORMALVERTEX;
-	#else //__YENV_WITHOUT_BUMP
-					pObject->m_nVertexSize = sizeof(NORMALVERTEX_BUMP);
-					pObject->m_dwFVF	   = D3DFVF_NORMALVERTEX_BUMP;
-	#endif //__YENV_WITHOUT_BUMP
-				}
-				else
-#endif //__YENV
 				{
 					pObject->m_nVertexSize = sizeof(NORMALVERTEX);
 					pObject->m_dwFVF	   = D3DFVF_NORMALVERTEX;
@@ -1137,9 +1046,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 	file->Read( &pObject->m_bRigid,		4, 1 );
 	file->Seek( 28, SEEK_CUR );		// reserved
 	
-#ifdef __YENV_WITHOUT_BUMP
-	pObject->m_bBump = TRUE;
-#endif //__YENV_WITHOUT_BUMP
 
 	// size of list
 	file->Read( &pObject->m_nMaxVertexList,	4, 1 );		// vertex count
@@ -1252,18 +1158,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 		file->Read( pObject->m_pMtrlBlk, sizeof(MATERIAL_BLOCK) * pObject->m_nMaxMtrlBlk, 1 );
 #ifndef __WORLDSERVER
 
-#ifdef __YENV
-		if( g_Option.m_bSpecBump )
-		{
-			// normal map	
-			pObject->m_pNormalTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk ];
-			memset( pObject->m_pNormalTexture, 0, sizeof(LPDIRECT3DTEXTURE9) * (pObject->m_nMaxMtrlBlk) );
-
-			// no-specular map	
-			pObject->m_pNoSpecTexture = new LPDIRECT3DTEXTURE9[ pObject->m_nMaxMtrlBlk ];
-			memset( pObject->m_pNoSpecTexture, 0, sizeof(LPDIRECT3DTEXTURE9) * (pObject->m_nMaxMtrlBlk) );
-		}
-#endif //__YENV
 		
 		
 		for( i = 0; i < pObject->m_nMaxMtrlBlk; i ++ )
@@ -1274,71 +1168,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 				{
 					pObject->m_pMtrlBlkTexture[i] = mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->m_pTexture;
 						
-			#ifdef __YENV
-				#ifdef __YENV_WITHOUT_BUMP
-					if( g_Option.m_bSpecBump )
-				#else //__YENV_WITHOUT_BUMP
-					if( pObject->m_pMtrlBlk[i].m_dwEffect & XE_BUMP && g_Option.m_bSpecBump )
-				#endif //__YENV_WITHOUT_BUMP
-					{
-						char	szTexture[MAX_PATH], szFileExt[MAX_PATH];
-						char	strFileName[64];
-						//char*	strFileName = mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName;
-						FLStrcpy( strFileName, _countof( strFileName ), mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName );		
-					
-						::GetFileTitle( strFileName, szTexture, _countof( strFileName ) );
-						lstrcat( szTexture, "-n." );
-						::GetFileExt( strFileName, szFileExt, _countof( strFileName ) );
-						lstrcat( szTexture, szFileExt );
-							
-						if( IsEmpty(szTexture) == FALSE )
-						{
-							 CreateNormalMap( pObject->m_Type, m_pd3dDevice, &(pObject->m_pNormalTexture[i]), szTexture );
-						}
-					}
-
-				#ifdef __YENV_WITHOUT_BUMP
-					if( g_Option.m_bSpecBump )
-				#else //__YENV_WITHOUT_BUMP
-					// no-specular map
-					if( pObject->m_pMtrlBlk[i].m_dwEffect & XE_BUMP && g_Option.m_bSpecBump )
-				#endif //__YENV_WITHOUT_BUMP
-					{
-						char	szTexture[MAX_PATH], szFileExt[MAX_PATH];
-						char	strFileName[64];
-						FLStrcpy( strFileName, _countof( strFileName ), mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName );		
-					//	char*	strFileName		= mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName;
-						
-						::GetFileTitle( strFileName, szTexture, _countof( strFileName ) );
-						lstrcat( szTexture, "-s." );
-						::GetFileExt( strFileName, szFileExt, _countof( strFileName ) );
-						lstrcat( szTexture, szFileExt );
-	
-						if( IsEmpty(szTexture) == FALSE )
-						{
-					#ifdef _DEBUG
-							if( (_access( MakePath( DIR_MODELTEX, szTexture ), 0 )) != -1 )
-								LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, szTexture ), &(pObject->m_pNoSpecTexture[i] ) );
-					#else //_DEBUG
-							char szSerchPath[MAX_PATH];
-							GetCurrentDirectory( sizeof( szSerchPath ), szSerchPath );
-							TCHAR drive[_MAX_DRIVE], dir[_MAX_DIR], name[ _MAX_FNAME ], ext[_MAX_EXT];
-							_splitpath( szTexture, drive, dir, name, ext );
-							
-							TCHAR szFileName[ _MAX_PATH ];
-							RESOURCE* lpRes;
-							strcpy( szFileName, MakePath( DIR_MODELTEX, szTexture ) );
-							strlwr( szFileName );
-							
-							if( CResFile::m_mapResource.Lookup( szFileName, (void*&) lpRes ) )
-							{								
-								LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, szTexture ), &(pObject->m_pNoSpecTexture[i] ) );
-							}							
-					#endif //_DEBUG
-						}
-					}
-					
-			#endif //__YENV
 				}
 //				if( (pObject->m_pMtrlBlk[i].m_nReflect & 0xfffffffe) == 0 )	// if there is no value in anything except the last 1 bit, it may be an old version.
 //				{
@@ -3013,37 +2842,16 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 			idx = pObj->m_UseBone[i];
 			m1 = pmBonesInv[idx] * pBone[idx];
 
-#ifdef	__YENV		
-			CString str;
-			str.Format( "mBoneMatrix[%d]", i );
-			HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &m1 );
-#else //__YENV
 			D3DXMatrixTranspose( &m1, &m1 );		// after transposing/rotating the matrix.
 			pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// put into the constant registers.
-#endif //__YENV
 
 		}
 	}
 //	pd3dDevice->SetVertexShader( D3DFVF_SKINVERTEX );
 	pd3dDevice->SetVertexDeclaration( g_pSkinVertexDeclaration );
 //	return;
-#ifndef __YENV	
 	HRESULT hr = pd3dDevice->SetVertexShader( g_pSkiningVS );
-#endif //__YENV
 
-#ifdef __YENV
-	if( pObj->m_bBump && g_Option.m_bSpecBump )
-	{
-	#ifdef __YENV_WITHOUT_BUMP
-		pd3dDevice->SetFVF( D3DFVF_SKINVERTEX );
-		pd3dDevice->SetStreamSource( 0, pd3d_VB, 0,sizeof(SKINVERTEX) );
-	#else 
-		pd3dDevice->SetFVF( D3DFVF_SKINVERTEX_BUMP );
-		pd3dDevice->SetStreamSource( 0, pd3d_VB, 0, sizeof(SKINVERTEX_BUMP) );
-	#endif 
-	}
-	else
-#endif //__YENV
 	{
 		pd3dDevice->SetStreamSource( 0, pd3d_VB, 0,sizeof(SKINVERTEX) );
 	}
@@ -3070,14 +2878,8 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				idx = pBlock->m_UseBone[i];
 				m1 = pmBonesInv[idx] * pBone[idx];
 
-	#ifdef	__YENV		
-				CString str;
-				str.Format( "mBoneMatrix[%d]", i );
-				HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &m1 );
-	#else //__YENV
 				D3DXMatrixTranspose( &m1, &m1 );		// after transposing/rotating the matrix.
 				pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&m1, 3 );		// put into the constant registers.
-	#endif //__YENV
 
 			}
 		}
@@ -3097,175 +2899,9 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				pd3dDevice->SetTexture( 0, *pBlkTexture );
 		}
 
-#ifdef	__YENV
-		LPDIRECT3DTEXTURE9	pNoSpecTexture;
-		LPDIRECT3DTEXTURE9	pNormalTexture;
-		if( g_Option.m_bSpecBump )
-		{
-			pNoSpecTexture = (pObj->m_pNoSpecTexture[0]);
-			pNormalTexture = (pObj->m_pNormalTexture[0]);
-		}
-#endif //__YENV
 		
-#ifdef	__YENV		
-		if( g_Option.m_bSpecBump )
-		{
-			//if( pNoSpecTexture )
-				g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, pNoSpecTexture );
-				g_Neuz.m_pEffect->SetTexture( "Tex_EnvironmentMap", g_Neuz.m_pEnvTex );
-				
-				//else
-			//	g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, *pBlkTexture );
-		}
-#endif //__YENV			
 
-#ifdef	__YENV	
-		if( g_Neuz.m_pEffect != NULL )
-		{
-			g_Neuz.m_pEffect->SetTechnique(g_Neuz.m_hTechnique);
-			g_Neuz.m_pEffect->Begin( NULL, 0 );
-
-	#ifdef __YENV_WITHOUT_BUMP
-			if( pNoSpecTexture && g_Option.m_bSpecBump )
-	#else //__YENV_WITHOUT_BUMP
-			if( pBlock->m_dwEffect & XE_BUMP && g_Option.m_bSpecBump )
-	#endif //__YENV_WITHOUT_BUMP
-			{
-				if( dwBlendFactor != 0xff000000 )
-				//	g_Neuz.m_pEffect->Pass(5);
-					g_Neuz.m_pEffect->BeginPass( 5 );
-				else
-				//	g_Neuz.m_pEffect->Pass(4);
-					g_Neuz.m_pEffect->BeginPass( 4 );
-					
-				D3DXMATRIX mWorld2 = *mWorld;
-				D3DXMATRIX m;
-				m = mWorld2 * s_mView * s_mProj;
-				
-				// projection setup...
-				g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
-				
-				if( m_nNoTexture )
-				{
-				//	g_Neuz.m_pEffect->Pass(3);
-					g_Neuz.m_pEffect->BeginPass( 3 );
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, NULL );
-			#ifndef __YENV_WITHOUT_BUMP			
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, NULL );
-			#endif //__YENV_WITHOUT_BUMP
-				}
-				else
-				{
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
-					
-					
-					// set light position
-					D3DXVECTOR4 v;
-					D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
-					D3DXMATRIX mLocal;
-					D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
-					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
-					
-					// set light direction
-
-//					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &D3DXVECTOR4( 0.0f, -1.0f, 0.0f, 1.0f) );
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
-					
-					// fog
-					D3DXVECTOR4 vFog;
-					vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
-					vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
-					
-					if( g_Neuz.m_hvFog != NULL ) 
-						g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vFog );
-					
-					DWORD dwColor = CWorld::GetDiffuseColor();
-					pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
-								
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
-					
-					// camera position
-					m = mWorld2 * s_mView ;
-					D3DXMatrixInverse( &m, NULL, &m );						
-					v = D3DXVECTOR4( 0, 0, 0, 1 );
-					D3DXVec4Transform( &v, &v, &m );
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvEyePos, &v );
-					
-					// normal map
-			#ifndef __YENV_WITHOUT_BUMP			
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, pNormalTexture );
-			#endif //__YENV_WITHOUT_BUMP
-				}
-				
-				// vertex declaration
-				m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
-			}
-			else
-			{
-				g_Neuz.m_pEffect->BeginPass( 3 );
-			//	g_Neuz.m_pEffect->Pass(3);
-
-				D3DXMATRIX mWorld2 = *mWorld;
-				D3DXMATRIX m;
-				m = mWorld2 * s_mView * s_mProj;
-				
-				// projection setup...
-				g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
-				g_Neuz.m_pEffect->SetMatrix( "mView", &s_mView );
-				g_Neuz.m_pEffect->SetMatrix( "mProj", &s_mProj );
-				
-				if( m_nNoTexture && pObj->m_bOpacity == 0 )
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, NULL );
-				else
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
-				
-				// set light position
-				D3DXVECTOR4 v;
-				D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
-				D3DXMATRIX mLocal;
-				D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-				D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
-				D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
-				
-				// set light direction
-				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
-			
-				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
-				g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
-				
-				// fog
-				D3DXVECTOR4 vFog;
-				vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
-				vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
-				
-				if( g_Neuz.m_hvFog != NULL ) 
-					g_Neuz.m_pEffect->SetVector( "vFog", &vFog );
-				
-				DWORD dwColor = CWorld::GetDiffuseColor();
-				pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
-				
-				m_pd3dDevice->SetVertexDeclaration( g_pSkinVertexDeclaration );
-			}
-
-			HRESULT hr;
-			hr = pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-
-			g_Neuz.m_pEffect->EndPass( );
-
-/*
-	#ifdef __YENV_WITHOUT_BUMP
-			g_Neuz.m_pEffect->Pass(6);		
-			pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-	#endif //__YENV_WITHOUT_BUMP
-/**/
-
-			g_Neuz.m_pEffect->End();
-		}
-#else //__YENV
 		pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-#endif //__YENV
 
 		ResetState( pBlock, nEffect, dwBlendFactor );
 
@@ -3327,19 +2963,6 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 	if( m_nTextureEx )
 		pBlkTexture += (pObj->m_nMaxMtrlBlk * m_nTextureEx);
 	
-#ifdef	__YENV
-	if( pObj->m_bBump && g_Option.m_bSpecBump )
-	{
-	#ifdef __YENV_WITHOUT_BUMP
-		pd3dDevice->SetFVF( D3DFVF_NORMALVERTEX );
-		pd3dDevice->SetStreamSource( 0, pObj->m_pd3d_VB, 0, sizeof(NORMALVERTEX) );
-	#else //__YENV_WITHOUT_BUMP
-		pd3dDevice->SetFVF( D3DFVF_NORMALVERTEX_BUMP );
-		pd3dDevice->SetStreamSource( 0, pObj->m_pd3d_VB, 0, sizeof(NORMALVERTEX_BUMP) );
-	#endif //__YENV_WITHOUT_BUMP
-	}
-	else
-#endif //__YENV
 	{
 		pd3dDevice->SetFVF( D3DFVF_NORMALVERTEX );
 		pd3dDevice->SetStreamSource( 0, pObj->m_pd3d_VB, 0, sizeof(NORMALVERTEX) );
@@ -3384,134 +3007,7 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 				pd3dDevice->SetTexture( 0, *pBlkTexture );
 		}
 
-#ifdef	__YENV
-		
-		LPDIRECT3DTEXTURE9	pNoSpecTexture;
-		LPDIRECT3DTEXTURE9	pNormalTexture;
-
-		if( g_Option.m_bSpecBump )
-		{
-			pNoSpecTexture = pObj->m_pNoSpecTexture[0];
-			pNormalTexture = pObj->m_pNormalTexture[0];
-			
-			//if( pNoSpecTexture )
-			g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, pNoSpecTexture );
-#ifdef __YENV
-			g_Neuz.m_pEffect->SetTexture( "Tex_EnvironmentMap", g_Neuz.m_pEnvTex );
-#endif //__YENV				
-		}			
-
-		if( g_dwUsablePS_Level == 2 && !(nEffect & XE_REFLECT) )
-		{
-			if( g_Neuz.m_pEffect != NULL )
-			{
-				if( !m_nNoTexture )
-				{
-					g_Neuz.m_pEffect->SetTechnique(g_Neuz.m_hTechnique);
-					g_Neuz.m_pEffect->Begin( NULL, 0 );
-
-					D3DXMATRIX mWorld2 = *mWorld;
-					D3DXMATRIX m;
-					m = mWorld2 * s_mView * s_mProj;
-					
-					// projection setup...
-					g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &m );
-					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, *pBlkTexture );
-					
-					// set light position
-					D3DXVECTOR4 v;
-					D3DXVECTOR4 vLight_Dir = s_vLight;//D3DXVECTOR4( 0.0f, 0.0f, -0.05f, 0 );
-					D3DXMATRIX mLocal;
-					D3DXMatrixInverse( &mLocal, NULL, &mWorld2 );						
-					D3DXVec4Transform( &v, &vLight_Dir, &mLocal );						// convert to local coordinates
-					D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
-					v.w = -0.6f;														// ambient light brightness (Ambint) Def : -0.3f
-					
-					// set light direction
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
-					
-					// fog
-					D3DXVECTOR4 vFog;
-					vFog.x = s_fFogEnd/(s_fFogEnd-s_fFogStart);
-					vFog.y = -1.0f/(s_fFogEnd-s_fFogStart);
-					
-					if( g_Neuz.m_hvFog != NULL ) 
-						g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vFog );
-					
-					DWORD dwColor = CWorld::GetDiffuseColor();
-					pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
-					
-					//g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, &D3DXVECTOR4( 1.0f, 0.0f, 0.0f, 0.0f) );	
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
-					
-					// camera position
-					m = mWorld2 * s_mView ;
-					D3DXMatrixInverse( &m, NULL, &m );						
-					v = D3DXVECTOR4( 0, 0, 0, 1 );
-					D3DXVec4Transform( &v, &v, &m );
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvEyePos, &v );
-					
-					// the vertex shader must support 1.1 and the pixel shader must be 2.0 or higher...
-					if( nEffect & XE_NOBUMP )
-						g_Neuz.m_pEffect->BeginPass(0);		
-					//	g_Neuz.m_pEffect->Pass(0);		
-					else				
-		#ifdef __YENV_WITHOUT_BUMP
-					if( pNoSpecTexture && g_Option.m_bSpecBump  )
-					{
-						if( nBlendFactor != 0xff000000 )
-							g_Neuz.m_pEffect->BeginPass(2);
-						//	g_Neuz.m_pEffect->Pass(2);
-						else
-							g_Neuz.m_pEffect->BeginPass(1);
-						//	g_Neuz.m_pEffect->Pass(1);					
-
-						m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
-					}
-					else
-						g_Neuz.m_pEffect->Pass(0);		
-		#else //__YENV_WITHOUT_BUMP
-					if( pBlock->m_dwEffect & XE_BUMP && g_Option.m_bSpecBump  )
-					{
-						if( nBlendFactor != 0xff000000 )
-							g_Neuz.m_pEffect->BeginPass(2);
-						//	g_Neuz.m_pEffect->Pass(2);
-						else
-							g_Neuz.m_pEffect->BeginPass(1);
-						//	g_Neuz.m_pEffect->Pass(1);
-						
-						// normal map
-						g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, pNormalTexture );				
-						
-						// vertex declaration
-						m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
-					}
-					else
-						g_Neuz.m_pEffect->BeginPass(0);
-					//	g_Neuz.m_pEffect->Pass(0);		
-		#endif //__YENV_WITHOUT_BUMP
-				}
-
-				pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );			
-	/*
-		#ifdef __YENV_WITHOUT_BUMP
-				g_Neuz.m_pEffect->Pass(6);		
-				pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-		#endif //__YENV_WITHOUT_BUMP
-	/**/
-				g_Neuz.m_pEffect->EndPass( );
-
-				if( !m_nNoTexture )
-					g_Neuz.m_pEffect->End();
-			}
-		}
-		else
-			pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-
-#else //__YENV
 		pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, 0, 0, nMaxVB, pBlock->m_nStartVertex, pBlock->m_nPrimitiveCount );
-#endif //__YENV
 
 		// state restore 
 		if( pObj->m_bLight )
@@ -3558,14 +3054,8 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 		{
 			mWorldTranspose = pmBonesInv[i] * pmBones[i];
 
-#ifdef	__YENV		
-			CString str;
-			str.Format( "mBoneMatrix[%d]", i );
-			HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &mWorldTranspose );
-#else //__YENV
 			D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// after transposing/rotating the matrix.
 			m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// put into the constant registers.
-#endif //__YENV
 
 		}
 	}
@@ -3597,27 +3087,6 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 //	D3DXVec4Transform( &vEyePos, &vEyePos, &mInvWorld );
 	D3DXVec4Normalize( &vLight, &vLight );
 	
-#ifdef __YENV	
-	/*
-	// projection setup...
-	g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &mViewProjTranspose );
-	
-	// set light position
-	D3DXVECTOR4 v;
-	D3DXVECTOR4 vLight_Pos = s_vLight;
-	D3DXMATRIX mLocal;
-	D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );						
-	D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// convert to local coordinates
-	D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// normalize
-	v.w = -0.6f;														// ambient light brightness (Ambint) Def : -0.3f
-	
-	// set light direction
-	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
-	
-	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
-	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );	
-	*/
-#else //__YENV
 	m_pd3dDevice->SetVertexShaderConstantF( 84, (float*)&mViewProjTranspose, 4 );
 	//		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&mWorldTranspose, 4 );
 //	m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&vEyePos,  1 );
@@ -3627,7 +3096,6 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 	m_pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 	m_pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
 	//		m_pd3dDevice->SetVertexShaderConstant( 95, &vConst, 1 );
-#endif //__YENV
 
 }
 
@@ -3680,33 +3148,10 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 
 		} else
 		{
-#ifdef __BS_TEST_MTE
-			BOOL bMode_A = FALSE;
-			if( gConsole()->_bTestMTE && NULL != strstr( this->m_szFileName, "item_" ) )
-				bMode_A = TRUE;
-
-			if( bMode_A )
-			{
-				//test
-				D3DXMATRIX tempMat;
-				D3DXMatrixScaling( &tempMat, gConsole()->_fTestMTE, 1.0f, gConsole()->_fTestMTE ); //, gConsole()->_fTestMTE, gConsole()->_fTestMTE ); //gConsole()->_fTestMTE, gConsole()->_fTestMTE );
-
-				tempMat = tempMat * (*mWorld);
-				mWorld = &tempMat;
-			}
-#endif //__BS_TEST_MTE
 
 			m1 = m_pGroup->_mUpdate[i] * *mWorld;
 			if( pObj->m_bLight && s_bNight == FALSE && s_bOutDoor )	// light objects are not rendered during the day.
 				continue;
-#ifdef __BS_TEST_MTE
-			//test
-			if( bMode_A )
-			{
-				RenderNormal( pd3dDevice, pObj, &m1, XE_MTE_NOSKIN, dwBlendFactor );
-			}
-			else
-#endif //__BS_TEST_MTE
 				RenderNormal( pd3dDevice, pObj, &m1, nEffect, dwBlendFactor );
 		}
 	}
@@ -3722,351 +3167,6 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 //
 //
 
-#ifdef __YENV
-HRESULT CObject3D::ExtractBuffers( int nType, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, GMOBJECT *pObject )
-{
-	#ifdef __YENV_WITHOUT_BUMP
-	return S_OK;
-	#endif //__YENV_WITHOUT_BUMP
-
-	int		nMax;
-	GMOBJECT* pObj = pObject;
-	WORD		*pIB;
-	int		 j;
-
-	if( pObj->m_VBType == VBT_BUMP )
-		return S_OK;
-
-	if( nType == GMT_SKIN )
-	{
-		SKINVERTEX_BUMP*  pVB_BUMP;
-
-		{
-			SKINVERTEX *pVB;
-			nMax = pObj->m_nMaxFaceList;
-
-			pVB	= (SKINVERTEX*)(pObj->m_pVB);
-			pIB	= pObj->m_pIB;
-
-			pVB_BUMP = new SKINVERTEX_BUMP[ pObj->m_nMaxVB ];
-
-			for( j = 0; j < nMax; j++ )
-			{
-				int nIndex = *pIB++;
-				pVB_BUMP[nIndex].position	= pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal		= pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].w1			= pVB[ nIndex ].w1;
-				pVB_BUMP[nIndex].w2			= pVB[ nIndex ].w2;
-				pVB_BUMP[nIndex].matIdx		= pVB[ nIndex ].matIdx;
-				pVB_BUMP[nIndex].tu			= pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv			= pVB[ nIndex ].tv;
-				SKINVERTEX_BUMP *pVertex1	= &pVB_BUMP[nIndex];
-				nIndex = *pIB++;
-				pVB_BUMP[nIndex].position	= pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal		= pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].w1			= pVB[ nIndex ].w1;
-				pVB_BUMP[nIndex].w2			= pVB[ nIndex ].w2;
-				pVB_BUMP[nIndex].matIdx		= pVB[ nIndex ].matIdx;
-				pVB_BUMP[nIndex].tu			= pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv			= pVB[ nIndex ].tv;
-				SKINVERTEX_BUMP *pVertex2	= &pVB_BUMP[nIndex];
-				nIndex = *pIB++;
-				pVB_BUMP[nIndex].position	= pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal		= pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].w1			= pVB[ nIndex ].w1;
-				pVB_BUMP[nIndex].w2			= pVB[ nIndex ].w2;
-				pVB_BUMP[nIndex].matIdx		= pVB[ nIndex ].matIdx;
-				pVB_BUMP[nIndex].tu			= pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv			= pVB[ nIndex ].tv;
-				SKINVERTEX_BUMP *pVertex3	= &pVB_BUMP[nIndex];
-
-				//Compute the U and V in terms of X gradients
-				D3DXVECTOR3 Side1 = D3DXVECTOR3(pVertex2->position.x - pVertex1->position.x, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				D3DXVECTOR3 Side2 = D3DXVECTOR3(pVertex3->position.x - pVertex1->position.x, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				//Get the cross product to find the X component of the U and V vectors
-				D3DXVECTOR3 CrossProduct;
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				D3DXVECTOR3 U;
-				D3DXVECTOR3 V;
-				
-				//Set the X components
-				U.x = -CrossProduct.y / CrossProduct.x;
-				V.x = -CrossProduct.z / CrossProduct.x;
-				
-				//repeat for y
-				Side1 = D3DXVECTOR3(pVertex2->position.y - pVertex1->position.y, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				Side2 = D3DXVECTOR3(pVertex3->position.y - pVertex1->position.y, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				//Get the cross product to find the Y component of the U and V vectors
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				//Set the Y components
-				U.y = -CrossProduct.y / CrossProduct.x;
-				V.y = -CrossProduct.z / CrossProduct.x;
-				
-				
-				//repeat for z
-				Side1 = D3DXVECTOR3(pVertex2->position.z - pVertex1->position.z, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				Side2 = D3DXVECTOR3(pVertex3->position.z - pVertex1->position.z, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				U.z = -CrossProduct.y / CrossProduct.x;
-				V.z = -CrossProduct.z / CrossProduct.x;
-				
-				//Normalize the U and V vectors		
-				D3DXVec3Normalize(&U, &U);
-				D3DXVec3Normalize(&V, &V);
-				
-				//Now, compute the UxV vector
-				D3DXVECTOR3 UxV;
-				D3DXVec3Cross(&UxV, &U, &V);
-				
-				//Make sure UxT is in the same direction as the normal
-				if (D3DXVec3Dot(&UxV, &D3DXVECTOR3(pVertex1->normal.x, pVertex1->normal.y, pVertex1->normal.z)) < 0.0f)
-					UxV = -UxV;
-				
-				D3DXVec3Normalize( &pVertex1->normal, &pVertex1->normal );
-				D3DXVec3Normalize( &pVertex2->normal, &pVertex2->normal );
-				D3DXVec3Normalize( &pVertex3->normal, &pVertex3->normal );
-				
-				//Now, set each vertex component to the vectors
-				pVertex1->tangent.x = pVertex2->tangent.x = pVertex3->tangent.x = UxV.x;
-				pVertex1->tangent.y = pVertex2->tangent.y = pVertex3->tangent.y = UxV.y;
-				pVertex1->tangent.z = pVertex2->tangent.z = pVertex3->tangent.z = UxV.z;
-			}
-			SAFE_DELETE_ARRAY( pObj->m_pVB );
-
-			pObj->m_pVB = new SKINVERTEX_BUMP[ pObj->m_nMaxVB ];
-			memcpy( pObj->m_pVB, pVB_BUMP, sizeof(SKINVERTEX_BUMP) * pObj->m_nMaxVB );
-
-			pObj->m_nVertexSize = sizeof(SKINVERTEX_BUMP);		
-			//SendVertexBuffer( pObj, *ppd3d_VB );
-
-
-			SAFE_DELETE_ARRAY( pVB_BUMP );
-
-		}
-	}
-	else
-	if( nType == GMT_NORMAL )
-	{
-		NORMALVERTEX_BUMP*  pVB_BUMP;
-
-		{
-			NORMALVERTEX *pVB;
-			nMax = pObj->m_nMaxFaceList;
-			pVB	= (NORMALVERTEX*)(pObj->m_pVB);
-			pIB	= pObj->m_pIB;
-
-			pVB_BUMP = new NORMALVERTEX_BUMP[ pObj->m_nMaxVB ];
-
-			for( j = 0; j < nMax; j++ )
-			{
-				int nIndex = *pIB++;
-				pVB_BUMP[nIndex].position = pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal = pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].tu = pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv = pVB[ nIndex ].tv;
-				NORMALVERTEX_BUMP *pVertex1 = &pVB_BUMP[nIndex];
-				nIndex = *pIB++;
-				pVB_BUMP[nIndex].position = pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal = pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].tu = pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv = pVB[ nIndex ].tv;
-				NORMALVERTEX_BUMP *pVertex2 = &pVB_BUMP[nIndex];
-				nIndex = *pIB++;
-				pVB_BUMP[nIndex].position = pVB[ nIndex ].position;
-				pVB_BUMP[nIndex].normal = pVB[ nIndex ].normal;
-				pVB_BUMP[nIndex].tu = pVB[ nIndex ].tu;
-				pVB_BUMP[nIndex].tv = pVB[ nIndex ].tv;
-				NORMALVERTEX_BUMP *pVertex3 = &pVB_BUMP[nIndex];
-
-				//Compute the U and V in terms of X gradients
-				D3DXVECTOR3 Side1 = D3DXVECTOR3(pVertex2->position.x - pVertex1->position.x, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				D3DXVECTOR3 Side2 = D3DXVECTOR3(pVertex3->position.x - pVertex1->position.x, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				//Get the cross product to find the X component of the U and V vectors
-				D3DXVECTOR3 CrossProduct;
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				D3DXVECTOR3 U;
-				D3DXVECTOR3 V;
-				
-				//Set the X components
-				U.x = -CrossProduct.y / CrossProduct.x;
-				V.x = -CrossProduct.z / CrossProduct.x;
-				
-				//repeat for y
-				Side1 = D3DXVECTOR3(pVertex2->position.y - pVertex1->position.y, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				Side2 = D3DXVECTOR3(pVertex3->position.y - pVertex1->position.y, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				//Get the cross product to find the Y component of the U and V vectors
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				//Set the Y components
-				U.y = -CrossProduct.y / CrossProduct.x;
-				V.y = -CrossProduct.z / CrossProduct.x;
-				
-				
-				//repeat for z
-				Side1 = D3DXVECTOR3(pVertex2->position.z - pVertex1->position.z, 
-					pVertex2->tu - pVertex1->tu, 
-					pVertex2->tv - pVertex1->tv);
-				
-				Side2 = D3DXVECTOR3(pVertex3->position.z - pVertex1->position.z, 
-					pVertex3->tu - pVertex1->tu, 
-					pVertex3->tv - pVertex1->tv);
-				
-				D3DXVec3Cross(&CrossProduct, &Side1, &Side2);
-				
-				U.z = -CrossProduct.y / CrossProduct.x;
-				V.z = -CrossProduct.z / CrossProduct.x;
-				
-				//Normalize the U and V vectors		
-				D3DXVec3Normalize(&U, &U);
-				D3DXVec3Normalize(&V, &V);
-				
-				//Now, compute the UxV vector
-				D3DXVECTOR3 UxV;
-				D3DXVec3Cross(&UxV, &U, &V);
-				
-				//Make sure UxT is in the same direction as the normal
-				if (D3DXVec3Dot(&UxV, &D3DXVECTOR3(pVertex1->normal.x, pVertex1->normal.y, pVertex1->normal.z)) < 0.0f)
-					UxV = -UxV;
-				
-				D3DXVec3Normalize( &pVertex1->normal, &pVertex1->normal );
-				D3DXVec3Normalize( &pVertex2->normal, &pVertex2->normal );
-				D3DXVec3Normalize( &pVertex3->normal, &pVertex3->normal );
-				
-				//Now, set each vertex component to the vectors
-				pVertex1->tangent.x = pVertex2->tangent.x = pVertex3->tangent.x = UxV.x;
-				pVertex1->tangent.y = pVertex2->tangent.y = pVertex3->tangent.y = UxV.y;
-				pVertex1->tangent.z = pVertex2->tangent.z = pVertex3->tangent.z = UxV.z;
-			}
-			SAFE_DELETE_ARRAY( pObj->m_pVB );
-
-			pObj->m_pVB = new NORMALVERTEX_BUMP[ pObj->m_nMaxVB ];
-			memcpy( pObj->m_pVB, pVB_BUMP, sizeof(NORMALVERTEX_BUMP) * pObj->m_nMaxVB );
-
-			pObj->m_nVertexSize = sizeof(NORMALVERTEX_BUMP);		
-			//SendVertexBuffer( pObj, pObj->m_pd3d_VB );
-
-
-			SAFE_DELETE_ARRAY( pVB_BUMP );
-		}
-	}
-			
-	pObj->m_VBType = VBT_BUMP;
-
-	return S_OK;
-}
-
-LPDIRECT3DTEXTURE9 CObject3D::CreateNormalMap( int nType, LPDIRECT3DDEVICE9 m_pd3dDevice, LPDIRECT3DTEXTURE9* pTexture, LPCTSTR strFileName, LPCTSTR szPath )
-{
-	HRESULT hr;
-	
-#ifdef __YENV_WITHOUT_BUMP
-	D3DVERTEXELEMENT9 decl1[] =
-	{
-		{0,  0, D3DDECLTYPE_FLOAT3,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_POSITION, 0},
-		{0, 12, D3DDECLTYPE_FLOAT3,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_NORMAL,	0},
-		{0, 24, D3DDECLTYPE_FLOAT2,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TEXCOORD, 0},
-		D3DDECL_END()
-	};
-	
-	D3DVERTEXELEMENT9 decl2[] =
-	{
-		{ 0,   0, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_POSITION     , 0}, 
-		{ 0,  12, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_BLENDWEIGHT  , 0}, 
-		{ 0,  20, D3DDECLTYPE_SHORT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_BLENDINDICES , 0}, 
-		{ 0,  24, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_NORMAL       , 0}, 
-		{ 0,  36, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_TEXCOORD     , 0}, 
-		
-		D3DDECL_END()
-	};
-#else //__YENV_WITHOUT_BUMP
-	D3DVERTEXELEMENT9 decl1[] =
-	{
-		{0,  0, D3DDECLTYPE_FLOAT3,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_POSITION, 0},
-		{0, 12, D3DDECLTYPE_FLOAT3,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_NORMAL,	0},
-		{0, 24, D3DDECLTYPE_FLOAT3,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TANGENT,	0},
-		{0, 36, D3DDECLTYPE_FLOAT2,   D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TEXCOORD, 0},
-		D3DDECL_END()
-	};
-
-	D3DVERTEXELEMENT9 decl2[] =
-	{
-		{ 0,   0, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_POSITION     , 0}, 
-		{ 0,  12, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_BLENDWEIGHT  , 0}, 
-		{ 0,  20, D3DDECLTYPE_SHORT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_BLENDINDICES , 0}, 
-		{ 0,  24, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_NORMAL       , 0}, 
-		{ 0,  36, D3DDECLTYPE_FLOAT3, D3DDECLMETHOD_DEFAULT, D3DDECLUSAGE_TANGENT		, 0},
-		{ 0,  48, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_TEXCOORD     , 0}, 
-		
-		D3DDECL_END()
-	};
-#endif //__YENV_WITHOUT_BUMP	
-	
-	if( !m_pNormalDecl )
-	{
-		if( nType == GMT_NORMAL )
-		{
-			if( FAILED( hr = m_pd3dDevice->CreateVertexDeclaration(
-				decl1, &m_pNormalDecl )))
-				return NULL;
-		}
-		else
-		if( nType == GMT_SKIN )
-		{
-			if( FAILED( hr = m_pd3dDevice->CreateVertexDeclaration(
-				decl2, &m_pNormalDecl )))
-				return NULL;
-		}
-	}
-
-#ifndef __YENV_WITHOUT_BUMP
-	{
-		LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, strFileName ), pTexture );
-	}
-#endif //__YENV_WITHOUT_BUMP	
-
-#ifdef __YENV_WITHOUT_BUMP
-	if( pTexture == NULL )
-		return NULL;
-#endif //__YENV_WITHOUT_BUMP
-
-	return *pTexture;
-}
-
-#endif //__YENV
 
 #endif // __WORLDSERVER
 

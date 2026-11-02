@@ -2,9 +2,6 @@
 #include "StdAfx.h"
 #include "langman.h"
 
-#ifdef __FLYFF_INITPAGE_EXT
-	#include "ResData.h"
-#endif 
 
 char		g_szVersion[128] = { NULL, };	
 
@@ -63,16 +60,6 @@ CTheme::CTheme()
 ,	m_bNudeSkin( FALSE )
 {
 
-#ifdef __FLYFF_INITPAGE_EXT
-	m_pTitleWorld			= NULL;
-	m_bLoadTerrainScript	= FALSE;
-	m_bRenderTitleWorld		= FALSE;
-	m_dwTexturAlpha1		= 0;
-	m_dwTexturAlpha2		= 0;
-	m_dwStartTime			= 0;
-	m_dwEndTime				= 0;
-	m_bStartCameraWork		= FALSE;
-#endif 
 
 }
 
@@ -220,9 +207,6 @@ BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 	InitFont( nMainLanguage );
 	SetVersion( nMainLanguage ); 
 
-#ifdef __FLYFF_INITPAGE_EXT
-	ReadTitleWorld();
-#endif 
 
 	FLINFO_LOG( PROGRAM_NAME, "[테마] 테마 불러오기 완료" );
 	return TRUE;
@@ -286,14 +270,6 @@ HRESULT CTheme::DeleteDeviceObjects()
 	}
 	m_mapFont.RemoveAll();
 
-#ifdef __FLYFF_INITPAGE_EXT
-	if(m_pTitleWorld != NULL)
-	{
-		m_pTitleWorld->InvalidateDeviceObjects();
-		m_pTitleWorld->DeleteDeviceObjects();
-		SAFE_DELETE(m_pTitleWorld);
-	}
-#endif //__FLYFF_INITPAGE_EXT
 
 	return h;
 }
@@ -315,123 +291,9 @@ HRESULT CTheme::RestoreDeviceObjects( )
 	return hr;
 }
 
-#ifdef __FLYFF_INITPAGE_EXT
-void CTheme::ReadTitleWorld()
-{
-	if(m_pTitleWorld == NULL)
-	{
-		m_pTitleWorld = new CWorld;
-		if(m_pTitleWorld != NULL)
-		{
-			if(!m_bLoadTerrainScript)
-				m_bLoadTerrainScript = prj.m_terrainMng.LoadScript("terrain.inc");
-			
-			if(m_bLoadTerrainScript)
-			{
-				if(m_pTitleWorld->InitDeviceObjects( m_pd3dDevice ) == S_OK)
-				{
-					if(m_pTitleWorld->OpenWorld( MakePath( DIR_WORLD, "WdArena" ), TRUE ))
-					{
-						D3DXVECTOR3 vecWorld(128.0f, 128.0f, 128.0f);
-						m_pTitleWorld->ReadWorld(vecWorld);
-
-						D3DXVECTOR3 vecPos(149.0f, 105.0f, 170.0f);
-						D3DXVECTOR3 vecLookat(213.0f, 116.0f, 184.0f);
-						CCamera camera;
-						camera.SetPos(vecPos);
-						camera.m_vLookAt = vecLookat;
-						m_pTitleWorld->SetCamera(&camera);
-
-						m_pFlyffLogo = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "flyfftitletest.bmp" ) ), 0xffff00ff );
-						m_pGameGrade = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "gamegradetest.bmp" ) ), 0xffff00ff );
-						m_pAeonLogo = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "aeonsoftlogotest.bmp" ) ), 0xffff00ff );
-						m_pGalaLogo = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "galalogotest.bmp" ) ), 0xffff00ff );
-						
-						m_bRenderTitleWorld = TRUE;
-					}
-					else
-						SAFE_DELETE(m_pTitleWorld);
-				}
-			}
-		}
-	}
-}
-
-void CTheme::DestoryTitleWorld()
-{
-	if(m_pTitleWorld != NULL)
-	{
-		m_pTitleWorld->InvalidateDeviceObjects();
-		m_pTitleWorld->DeleteDeviceObjects();
-		SAFE_DELETE(m_pTitleWorld);
-	}
-
-	m_dwTexturAlpha1 = 0;
-	m_dwTexturAlpha2 = 0;
-}
-#endif //__FLYFF_INITPAGE_EXT
 
 HRESULT CTheme::FrameMove()
 {
-#ifdef __FLYFF_INITPAGE_EXT
-	if(m_pTitleWorld != NULL)
-	{
-		m_pTitleWorld->Process();
-
-		if(!m_bStartCameraWork)
-		{
-			static const DWORD MAX_ALPHA = 255;
-			static const DWORD EVENT_ALPHA = 155;
-			static const DWORD EFFECT_ALPHA = 100;
-			static const float ALPHA_FRAME = 2.0f;
-
-			static bool bEffect = false;
-
-			if( bEffect == false )
-			{
-				if(m_dwTexturAlpha1 < MAX_ALPHA)
-				{
-					m_dwTexturAlpha1 += static_cast<DWORD>(ALPHA_FRAME);
-					if(m_dwTexturAlpha1 > MAX_ALPHA)
-						m_dwTexturAlpha1 = MAX_ALPHA;
-				}
-
-				if(m_dwTexturAlpha1 > EVENT_ALPHA && m_dwTexturAlpha2 < MAX_ALPHA)
-				{
-					m_dwTexturAlpha2 += static_cast<DWORD>(ALPHA_FRAME);
-					if(m_dwTexturAlpha2 > MAX_ALPHA)
-						m_dwTexturAlpha2 = MAX_ALPHA;
-				}
-			}
-			else
-			{
-				if(m_dwTexturAlpha1 > EFFECT_ALPHA)
-				{
-					m_dwTexturAlpha1 -= static_cast<DWORD>(ALPHA_FRAME);
-					if(m_dwTexturAlpha1 < EFFECT_ALPHA)
-						m_dwTexturAlpha1 = EFFECT_ALPHA;
-				}
-
-				if(m_dwTexturAlpha2 > EFFECT_ALPHA)
-				{
-					m_dwTexturAlpha2 -= static_cast<DWORD>(ALPHA_FRAME);
-					if(m_dwTexturAlpha2 < EFFECT_ALPHA)
-						m_dwTexturAlpha2 = EFFECT_ALPHA;
-				}
-			}
-
-			if( m_dwTexturAlpha1 == MAX_ALPHA && m_dwTexturAlpha2 == MAX_ALPHA )
-			{
-				bEffect = true;
-			}
-
-			if( m_dwTexturAlpha1 == EFFECT_ALPHA && m_dwTexturAlpha2 == EFFECT_ALPHA )
-			{
-				bEffect = false;
-			}
-		}
-	}
-#endif //__FLYFF_INITPAGE_EXT
 	return S_OK;
 }
 void CTheme::RenderTitle( C2DRender* p2DRender )
@@ -439,109 +301,6 @@ void CTheme::RenderTitle( C2DRender* p2DRender )
 }
 void CTheme::RenderDesktop( C2DRender* p2DRender )
 {
-#ifdef __FLYFF_INITPAGE_EXT
-	D3DVIEWPORT9 viewport;
-	viewport.X      = 0;
-	viewport.Y      = 0;
-	viewport.Width  = 1360;
-	viewport.Height = 768;
-	viewport.MinZ   = 0.0f;
-	viewport.MaxZ   = 1.0f;
-
-	// Projection 
-	FLOAT fAspect = (FLOAT)viewport.Width / (FLOAT)viewport.Height;
-	float fFov = D3DX_PI / 4.0f;
-	float fNear = CWorld::m_fNearPlane;
-
-	D3DXMatrixPerspectiveFovLH( &m_pTitleWorld->m_matProj, fFov, fAspect, fNear - 0.01f, CWorld::m_fFarPlane );
-	p2DRender->m_pd3dDevice->SetTransform( D3DTS_PROJECTION, &m_pTitleWorld->m_matProj );
-
-	DWORD dwColor = CWorld::GetDiffuseColor();
-	p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, dwColor /*D3DCOLOR_ARGB( 255, 255, 255, 255 )*/, 1.0f, 0 ) ;
-
-	// Field output 
-	if(m_pTitleWorld != NULL)
-	{
-		//static float fCameraPositionX = 445.0f;
-		//static float fCameraPositionY = 160.0f;
-		//static float fCameraPositionY = 572.0f;
-		static const float START_X = 345.0f;
-		static const float END_X = 445.0f;
-		static const float START_TO_END_X = END_X - START_X;
-		static const float START_Y = 110.0f;
-		static const float END_Y = 160.0f;
-		static const float START_TO_END_Y = END_Y - START_Y;
-		static const float START_Z = 572.0f;
-		static const float END_Z = 572.0f;
-		static const float START_TO_END_Z = END_Z - START_Z;
-		static const float SPEED_RATE = 500.0f;
-
-		static float fCameraPositionX = START_X;
-		static float fCameraSpeedX = START_TO_END_X / SPEED_RATE;
-		if( fCameraPositionX <= END_X )
-		{
-			fCameraPositionX += fCameraSpeedX;
-		}
-		static float fCameraPositionY = START_Y;
-		static float fCameraSpeedY = START_TO_END_Y / SPEED_RATE;
-		if( fCameraPositionY <= END_Y )
-		{
-			fCameraPositionY += fCameraSpeedY;
-		}
-		static float fCameraPositionZ = START_Z;
-		static float fCameraSpeedZ = START_TO_END_Z / SPEED_RATE;
-		if( fCameraPositionZ <= END_Z )
-		{
-			fCameraPositionZ += fCameraSpeedZ;
-		}
-		D3DXVECTOR3 vecPos( fCameraPositionX, fCameraPositionY, fCameraPositionZ );
-		D3DXVECTOR3 vecLookat(663.0f, 123.0f, 632.0f);
-		CCamera camera;
-		camera.SetPos(vecPos);
-		camera.m_vLookAt = vecLookat;
-		m_pTitleWorld->SetCamera( &camera );
-
-		m_pTitleWorld->Render( p2DRender->m_pd3dDevice, m_pFontWorld );
-
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0x08 );
-
-		if(m_pFlyffLogo != NULL)
-		{
-			CPoint ptPos;
-			ptPos.x = (g_Option.m_nResWidth / 2) - (m_pFlyffLogo->m_size.cx / 2);
-			ptPos.y = g_Option.m_nResHeight / 9;
-			m_pFlyffLogo->Render( p2DRender, ptPos, m_dwTexturAlpha1 );
-		}
-		if(m_pGameGrade != NULL)
-		{
-			CPoint ptPos;
-			ptPos.x = (g_Option.m_nResWidth - 10) - m_pGameGrade->m_size.cx;
-			ptPos.y = 20;
-			m_pGameGrade->Render( p2DRender, ptPos, m_dwTexturAlpha2 );
-		}
-		if(m_pAeonLogo != NULL)	
-		{
-			CPoint ptPos;
-			ptPos.x = (g_Option.m_nResWidth - 10) - m_pAeonLogo->m_size.cx;
-			ptPos.y = g_Option.m_nResHeight - m_pAeonLogo->m_size.cy - 10;
-			m_pAeonLogo->Render( p2DRender, ptPos, m_dwTexturAlpha2 );
-		}
-		if(m_pGalaLogo != NULL)
-		{
-			CPoint ptPos;
-			ptPos.x = 10;
-			ptPos.y = g_Option.m_nResHeight - m_pGalaLogo->m_size.cy - 10;
-			m_pGalaLogo->Render( p2DRender, ptPos, m_dwTexturAlpha2 );
-		}
-	}
-#else //__FLYFF_INITPAGE_EXT
 //sun: Wide and high resolution added
 	int xOffset = 0;
 	int rectWidth = 0;
@@ -642,7 +401,6 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	p2DRender->TextOut( 1 + xOffset, 1, "Version", 0xffffffff  );
 	p2DRender->TextOut( 50 + xOffset, 1, g_szVersion, 0xffffffff  );
 
-#endif //__FLYFF_INITPAGE_EXT
 }
 
 void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )

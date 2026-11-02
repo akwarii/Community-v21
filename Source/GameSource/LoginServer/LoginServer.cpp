@@ -17,14 +17,6 @@
 
 
 //#include <vld/vld.h>
-#ifdef __gameguard
-#include <gameguard/ggsrv30.h>
-#ifdef	_DLL
-#pragma comment( lib, "ggsrv30lib_x86_MD.lib" )
-#else
-#pragma comment( lib, "ggsrv30lib_x86_MT.lib" )
-#endif
-#endif
 
 
 
@@ -178,26 +170,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	//////////////////////////////////////////////////////////////////////////
 	//	BEGIN100616
-#ifdef __gameguard
-	if (g_dpLoginSrvr.IsUseGameGuard() == true)
-	{
-//		DWORD dw = InitGameguardAuth( NULL, 5, true, 0x3 );
-//		DWORD dw = InitGameguardAuth( NULL, 1000, true, 0 );
-//		DWORD dw = InitGameguardAuth( NULL, 1000, true, 0x03 );
-		const UINT32 dw = InitCSAuth3("./");
-		if (dw != ERROR_SUCCESS)
-		{
-			char s[128];
-			FLSPrintf(s, _countof(s), "InitGameguardAuth//%d - check ggauth*.dll", dw);
-			MessageBox(hWnd, s, "", MB_OK);
-			return FALSE;
-		}
-		SetTimer(hWnd, 1, SEC(1), NULL);
-		SetTimer(hWnd, NPROTECT_UPDATE_TIMER, MIN(5), NULL);	//5-minute interval recommended
-	}
-	//	END100616
-	//////////////////////////////////////////////////////////////////////////
-#endif
 
 #ifdef _xtrap
 	if (FLXTrap_Server::GetInstance().IsActive() == TRUE)
@@ -215,13 +187,6 @@ void ExitInstance(void)
 {
 	//////////////////////////////////////////////////////////////////////////
 	//	BEGIN100616
-#ifdef __gameguard
-	if (g_dpLoginSrvr.IsUseGameGuard() == true)
-	{
-		CloseCSAuth3();
-		//CleanupGameguardAuth();
-	}
-#endif
 	//	END100616
 	//////////////////////////////////////////////////////////////////////////
 
@@ -275,21 +240,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					g_UserMng.DestroyAbnormalPlayer();
 				}
 				break;
-#ifdef __gameugard
-				case	1:
-				{
-					if (g_dpLoginSrvr.IsUseGameGuard() == true)
-					{
-						g_UserMng.CheckAll();
-					}
-				}
-				break;
-				case	NPROTECT_UPDATE_TIMER:
-				{
-					//GGAuthUpdateTimer();
-				}
-				break;
-#endif
 #ifdef _xtrap
 				case	XTRAP_UPDATE_TIMER:
 				{
@@ -368,36 +318,6 @@ BOOL Script(LPCSTR lpszFileName)
 				g_dpLoginSrvr.AddCahce(s.Token);
 				s.GetToken();	// )
 			}
-#ifdef __gameguard
-			else if (s.Token == "NPROTECT")
-			{
-				if (FLXTrap_Server::GetInstance().IsActive() == TRUE)
-				{
-					FLERROR_LOG(PROGRAM_NAME, _T("[ NPROTECT : XTRAP LOADED ]"));
-					return false;
-				}
-				g_dpLoginSrvr.SetUseGameGuard();
-			}
-#endif
-#ifdef __xtrap
-			else if (s.Token == "XTRAP")
-			{
-				if (g_dpLoginSrvr.IsUseGameGuard() == TRUE)
-				{
-					FLERROR_LOG(PROGRAM_NAME, _T("[ XTRAP : NPROTECT LOADED ]"));
-					return FALSE;
-				}
-#ifndef _DEBUG
-				FLXTrap_Server::GetInstance().SetActive(TRUE);
-				const BOOL bRet = FLXTrap_Server::GetInstance().Start();
-				if (bRet == FALSE)
-				{
-					FLERROR_LOG(PROGRAM_NAME, _T("[ FAIL - XTRAP START ]"));
-					return FALSE;
-				}
-#endif //_DEBUG
-			}
-#endif
 			s.GetToken();
 		}
 		return true;

@@ -24,10 +24,6 @@
 #include "D3DRes.h"
 #include "lang.h"
 
-#ifdef __Gameguard
-#include "../Neuz/NPGameLib.h"
-extern BOOL CheckNProtect();
-#endif
 
 DWORD FULLSCREEN_WIDTH  = 800;//1024;
 DWORD FULLSCREEN_HEIGHT = 600;
@@ -1512,14 +1508,6 @@ HRESULT CD3DApplication::Render3DEnvironment()
 
 #ifdef _USE_XTRAP
 #else
-#ifdef __Gameguard
-	if( ::CheckNProtect() == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "npgl" ) );
-		::PostMessage( GetSafeHwnd(), WM_CLOSE, TRUE, 0 );
-		return S_FALSE;
-	}
-#endif
 #endif //_USE_XTRAP
 
 #endif	// __CLIENT

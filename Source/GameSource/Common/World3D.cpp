@@ -314,7 +314,6 @@ int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 )
 // Sort from far to near
 int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 {
-#ifndef __CSC_UPDATE_WORLD3D
     D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
     D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
 	D3DXVECTOR3 vDir = (*(CObj**)arg1)->GetWorld()->m_pCamera->GetPos();//m_vPos2;
@@ -334,19 +333,7 @@ int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
         return +1;
 
     return -1;
-#endif //__CSC_UPDATE_WORLD3D
 
-#ifdef __CSC_UPDATE_WORLD3D
-	float	fDist1 = (*(CObj**)arg1)->m_fDistCamera;
-	float	fDist2 = (*(CObj**)arg2)->m_fDistCamera;
-	
-    if (fDist1 < fDist2)
-        return 1; 
-	else if( fDist1 > fDist2 )
-		return -1; 
-	else
-		return 0;
-#endif //__CSC_UPDATE_WORLD3D
 }
 
 // Sort from far to near - version that compares using precomputed distance values.
@@ -355,19 +342,10 @@ int ObjSortFarToNear2( const VOID* arg1, const VOID* arg2 )
 	float	fDist1 = (*(CObj**)arg1)->m_fDistCamera;
 	float	fDist2 = (*(CObj**)arg2)->m_fDistCamera;
 
-#ifdef __CSC_UPDATE_WORLD3D
-	if (fDist1 < fDist2)
-        return -1;
-	else if(fDist1 > fDist2)
-		return 1;
-	else
-		return 0;
-#else //__CSC_UPDATE_WORLD3D
     if (fDist1 < fDist2)
        return 1;
 	
     return -1;
-#endif //__CSC_UPDATE_WORLD3D
 }
 
 void CWorld::RenderTerrain()
@@ -522,41 +500,6 @@ void CWorld::RenderWater()
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, m_bViewLight );
 }
 
-#ifdef __CSC_UPDATE_WORLD3D
-void CWorld::RenderObj(CObj* pObj)
-{
-	if( m_bViewFog )
-	{
-		if( pObj->m_pModel->m_bSkin )	// Skinned ones
-		{
-			D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
-			m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-			// Those using a vertex shader need fog applied manually, hence this.
-			vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
-#ifdef __YENV
-			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-			SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );
-#else //__YENV						
-			m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV
-			// Skinned background
-			SetLightVec( m_light.Direction );
-		}
-		else 			
-		{     
-			// Non-skinned ones
-			SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );
-		}		
-	}
-	
-	pObj->Render( m_pd3dDevice );
-	if( m_bViewBoundBox )
-	{
-		SetBoundBoxVertex( pObj );
-		RenderBoundBoxVertex( pObj );
-	}
-}
-#endif //__CSC_UPDATE_WORLD3D
 //////////////////////////////////////////////////////////////////
 // Render objects
 //
@@ -849,9 +792,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				}
 				// Tab Test End
 #endif //__CLIENT
-#ifdef __CSC_UPDATE_WORLD3D
-				RenderObj(pObj);
-#else //__CSC_UPDATE_WORLD3D
 				if( m_bViewFog )
 				{
 					//m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
@@ -862,12 +802,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					{
 //						m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 						vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
-		#ifdef __YENV
-						g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-						SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );						
-		#else //__YENV						
 						m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-		#endif //__YENV
 						if( 0 )//pObj->GetType() == OT_MOVER )	// skinned character
 						{
 							SetDiffuse( 0, 0, 0 );
@@ -890,7 +825,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				{
 					pObj->Render( m_pd3dDevice );
 				}
-#endif //__CSC_UPDATE_WORLD3D
 				// Moved object names to be drawn last.
 				if( m_bViewBoundBox )
 				{
@@ -940,12 +874,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 							// Those using a vertex shader need fog applied manually, hence this.
 							vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
-#ifdef __YENV
-							g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-							SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );													
-#else //__YENV						
 							m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV
 							{	// Skinned background
 								SetLightVec( m_light.Direction );
 							}
@@ -955,9 +884,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
 //							m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
 //							m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
-#ifdef __YENV
-							SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );						
-#endif //__YENV						
 						}
 					}
 					if( pObj->m_pModel->m_bSkin )
@@ -1225,18 +1151,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	//   Effects must be visible beneath semi-transparent objects, so objects turning semi-transparent are output last.
 //	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, TRUE );
 //	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
-#ifdef __CSC_UPDATE_WORLD3D
-	i = m_nObjCullSize;
-	while(i--)
-#else //__CSC_UPDATE_WORLD3D
 	for( i = 0; i < m_nObjCullSize; i++ )
-#endif //__CSC_UPDATE_WORLD3D
 	{
 		pObj = m_aobjCull[ i ];
 		if( pObj->m_wBlendFactor < 255 )
-#ifdef __CSC_UPDATE_WORLD3D
-			RenderObj(pObj);
-#else //__CSC_UPDATE_WORLD3D
 		{
 			if( m_bViewFog )
 			{
@@ -1244,11 +1162,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				{
 					// Those using a vertex shader need fog applied manually, hence this.
 					vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
-#ifdef __YENV
-					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
 					m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV
 					{	// Skinned background
 						SetLightVec( m_light.Direction );
 					}
@@ -1261,7 +1175,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				RenderBoundBoxVertex( pObj );
 			}
 		}
-#endif //__CSC_UPDATE_WORLD3D
 	}					
 //	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 //	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
@@ -1425,11 +1338,7 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	int		i;
 	CObj *pObj;
 	static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
-#ifdef __YENV
-	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
 	pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV	
 	
 	g_pRenderToSurface->BeginScene( g_pShadowSurface, NULL );
 	pd3dDevice->Clear( 0, NULL, D3DCLEAR_TARGET , D3DCOLOR_ARGB(0,255,255,255), 0, 0 );
@@ -1926,19 +1835,6 @@ void CWorld::SetLight( BOOL bLight )
 			HookUpdateLight( pLight ); 
 			memcpy( &m_lightFogSky, pLight, sizeof( m_lightFogSky ) );
 
-#ifdef __YENV
-			pLight->Diffuse.r  *= 1.1f;
-			pLight->Diffuse.g  *= 1.1f;
-			pLight->Diffuse.b  *= 1.1f;
-			// No change
-			pLight->Specular.r = 2.0f;
-			pLight->Specular.g = 2.0f;
-			pLight->Specular.b = 2.0f;
-			// Ambient
-			pLight->Ambient.r  *= 1.0f;
-			pLight->Ambient.g  *= 1.0f;
-			pLight->Ambient.b  *= 1.0f;
-#else //__YENV
 			pLight->Diffuse.r  *= 1.1f;
 			pLight->Diffuse.g  *= 1.1f;
 			pLight->Diffuse.b  *= 1.1f;
@@ -1950,7 +1846,6 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Ambient.r  *= 0.7f;
 			pLight->Ambient.g  *= 0.7f;
 			pLight->Ambient.b  *= 0.7f;
-#endif //__YENV 
 			
 			memcpy( &m_light, pLight, sizeof( m_light ) );
 			
@@ -2857,9 +2752,6 @@ CULLSTATE CullObject( CULLINFO* pCullInfo, D3DXVECTOR3* pVecBounds, D3DXPLANE* p
     {
         return CS_OUTSIDE;
     }
-#ifdef __CSC_UPDATE_WORLD3D
-	return CS_INSIDE;
-#else
 //    return CS_OUTSIDE;
 
     // Now see if any of the frustum edges penetrate any of the faces of
@@ -2963,7 +2855,6 @@ CULLSTATE CullObject( CULLINFO* pCullInfo, D3DXVECTOR3* pVecBounds, D3DXPLANE* p
 
     // Bounding box must contain the frustum, so render the object
     return CS_INSIDE_SLOW;
-#endif //__CSC_UPDATE_WORLD3D
 }
 //-----------------------------------------------------------------------------
 // Name: EdgeIntersectsFace()
@@ -2973,7 +2864,6 @@ CULLSTATE CullObject( CULLINFO* pCullInfo, D3DXVECTOR3* pVecBounds, D3DXPLANE* p
 //       D3DXPlaneFromPoints, but it is precomputed in advance for greater
 //       speed.
 //-----------------------------------------------------------------------------
-#ifndef __CSC_UPDATE_WORLD3D
 BOOL EdgeIntersectsFace( D3DXVECTOR3* pEdges, D3DXVECTOR3* pFacePoints, D3DXPLANE* pPlane )
 {
     // If both edge points are on the same side of the plane, the edge does
@@ -3087,7 +2977,6 @@ BOOL EdgeIntersectsFace( D3DXVECTOR3* pEdges, D3DXVECTOR3* pFacePoints, D3DXPLAN
     // so it's inside the face.
     return TRUE;
 }
-#endif //__CSC_UPDATE_WORLD3D
 
 void CWorld::CalculateBound()
 {

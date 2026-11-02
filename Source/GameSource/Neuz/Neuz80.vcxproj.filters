@@ -1603,9 +1603,6 @@
     <ClCompile Include="clord.cpp">
       <Filter>Source Files\Neuz</Filter>
     </ClCompile>
-    <ClCompile Include="Cloth.cpp">
-      <Filter>Source Files\Neuz</Filter>
-    </ClCompile>
     <ClCompile Include="couplehelper.cpp">
       <Filter>Source Files\Neuz</Filter>
     </ClCompile>
@@ -1650,9 +1647,6 @@
     </ClCompile>
     <ClCompile Include="DPLoginClient.cpp">
       <Filter>Source Files\Neuz\DPClient</Filter>
-    </ClCompile>
-    <ClCompile Include="NPGameLib.cpp">
-      <Filter>Source Files\Neuz\보안\N Protect</Filter>
     </ClCompile>
     <ClCompile Include="NeuzMsgProc.cpp">
       <Filter>Source Files\Neuz\메시지 프로시져</Filter>
@@ -2644,9 +2638,6 @@
       <Filter>Source Files\Neuz</Filter>
     </ClInclude>
     <ClInclude Include="clord.h">
-      <Filter>Source Files\Neuz</Filter>
-    </ClInclude>
-    <ClInclude Include="Cloth.h">
       <Filter>Source Files\Neuz</Filter>
     </ClInclude>
     <ClInclude Include="CNTREVNT.h">

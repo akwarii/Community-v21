@@ -101,18 +101,6 @@ private:
 #define	g_cLogFacade	FLLogFacade::GetInstance()
 
 
-#ifdef	__FLLOG_NOT_LOGGING
-
-#define	FLLOG_ADD( szName )								__noop
-#define	FLLOG_ADD_NETWORK( szName )						__noop
-#define	FLLOG_ADD_PUBLISHER( szName, pPublisher )		__noop
-#define	FLLOG_DEL_PUBLISHER( szName, pPublisher )		__noop
-#define	FLLOG_LEVEL( szName, nLevel )					__noop
-#define	FLLOG_FLUSH()									__noop
-#define	FLLOG_IMPL( nLevel, szFunction, szFile, nLine )	__noop
-#define	FLLOG( nLevel )									__noop
-
-#else
 
 #define	FLLOG_ADD( szName )								g_cLogFacade->Add( szName )
 #define	FLLOG_ADD_NETWORK( szName )						g_cLogFacade->AddNetworkLog( szName )
@@ -123,7 +111,6 @@ private:
 #define	FLLOG_IMPL( nLevel, szFunction, szFile, nLine )	FLLogPoster( nLevel, szFunction, szFile, nLine )
 #define	FLLOG( nLevel )									FLLOG_IMPL( nLevel, _T( __FUNCTION__ ), _T( __FILE__ ), __LINE__ )
 
-#endif
 
 
 

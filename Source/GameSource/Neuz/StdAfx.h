@@ -229,9 +229,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "FLShortcutKeyManager.h"
 
 
-#ifdef __YCLOTH
-#include "cloth.h"
-#endif
 
 // Application
 #include "DialogMsg.h"

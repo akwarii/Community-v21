@@ -588,9 +588,6 @@ CCaption g_Caption1;
 ///////////////////////////////////////////////////////////////////////////////////
 D3DXVECTOR3 CWndWorld::m_vTerrainPoint;
 
-#ifdef __YCLOTH
-CCloth g_Cloth;
-#endif
 
 CWndWorld::CWndWorld()
 {
@@ -620,9 +617,6 @@ CWndWorld::CWndWorld()
 
 	m_dwIdBgmMusic = 0;
 
-#ifdef __VRCAMERA
-	m_bCameraMode = FALSE;
-#endif
 
 	m_pVBGauge = NULL;
 	m_vTerrainPoint = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
@@ -810,19 +804,6 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 	//p2DRender->TextOut( 0, 500, strTime );
 #endif	
 
-#ifdef __YCLOTH
-	if( g_pPlayer )
-	{
-		D3DXMATRIX matWorld;
-
-		D3DXMatrixScaling( &matWorld, 0.1f, 0.1f, 0.1f );
-		//matWorld *= g_pPlayer->GetMatrixTrans();
-
-		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZENABLE,      TRUE );
-
-		g_Cloth.Render(p2DRender->m_pd3dDevice, &matWorld );
-	}
-#endif
 
 	//Texture effect at Colosseum stage start
 	if( m_fEffectTime_StateStart > 0.0f )
@@ -2500,11 +2481,7 @@ void CWndWorld::RenderArrow_Text( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR
 BOOL CWndWorld::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
 	DWORD dwCursor = 0xffffffff;
-#ifdef __VRCAMERA
-	if( m_bRButtonDown &&/* m_bCameraMode &&*/ g_WorldMng()->GetObjFocus() != CObj::m_pObjHighlight )
-#else
 	if( m_bMButtonDown )
-#endif
 	{
 		dwCursor = CUR_CAMERA;
 	}
@@ -3581,20 +3558,6 @@ void CWndWorld::OnInitialUpdate()
 		}
 	}
 
-#ifdef __YCLOTH
-	if( g_pPlayer )
-	{
-		D3DXMATRIX  mat1;
-		
-		mat1 = ((CModelObject*)g_pPlayer->m_pModel)->m_mUpdateBone[10];
-
-		mat1 = mat1 * g_pPlayer->GetMatrixTrans();
-
-		g_Cloth.DeleteDeviceObjects();
-		g_Cloth.Init( 13, D3DXVECTOR3( 0.0f, -0.98f, 0.0f), 2.0f, 0.1f, 0.03f, 0.9f, 5, m_pTextureLogo[0].m_pTexture, &mat1 );
-		
-	}
-#endif
 	
 	m_texMsgIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\icon_IconMessenger.inc" );
 	
@@ -5371,18 +5334,14 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_CONFIRM_TRADE );
 				if( pWndBaseBuf )
 				{
-			#ifndef __THAI_0525VER
 					g_WndMng.PutString( prj.GetText( TID_GAME_YETTRADE ), NULL, prj.GetTextColor( TID_GAME_YETTRADE ) );
-			#endif//__THAI_0525VER
 					break;
 				}
 
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_TRADE );	
 				if( pWndBaseBuf )
 				{
-			#ifndef __THAI_0525VER
 					g_WndMng.PutString( prj.GetText( TID_GAME_YETTRADE ), NULL, prj.GetTextColor( TID_GAME_YETTRADE ) );
-			#endif//__THAI_0525VER
 					break;
 				}
 				
@@ -7476,18 +7435,8 @@ void CWndWorld::OnRButtonUp(UINT nFlags, CPoint point)
 
 	CMover* pMover = CMover::GetActiveMover();
 //	pMover->SendActMsg( OBJMSG_ACC_STOP );	// Stop acceleration
-#ifndef __VRCAMERA
 	if( g_pPlayer && g_pPlayer->m_pActMover->IsFly() && !g_Neuz.m_camera.IsLock() )
 		g_Neuz.m_camera.Unlock();
-#endif
-#ifdef __VRCAMERA
-	if( m_bCameraMode == TRUE )
-	{
-		if( g_pPlayer && g_pPlayer->m_pActMover->IsFly() && !g_Neuz.m_camera.IsLock() )
-			g_Neuz.m_camera.Unlock();
-		m_bCameraMode = FALSE;
-	}
-#endif
 }
 void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 {
@@ -7506,14 +7455,6 @@ void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 		return;
 	
 
-#ifdef __VRCAMERA
-	if( CObj::m_pObjHighlight == NULL )
-	{
-		SetCapture();
-		m_ptMouseOld = point;
-		m_bCameraMode = TRUE;
-	}
-#endif
 //	m_bAutoAttack = FALSE;
 	m_ptMouseSpot = point;
 	SetCapture();
@@ -7548,19 +7489,15 @@ void CWndWorld::OnMButtonUp(UINT nFlags, CPoint point)
 {
 	if( m_nMouseMode == 0 )
 		ReleaseCapture();
-#ifndef __VRCAMERA
 	if( g_pPlayer->m_pActMover->IsFly() && !g_Neuz.m_camera.IsLock() )
 		g_Neuz.m_camera.Unlock();
-#endif
 }
 void CWndWorld::OnMButtonDown(UINT nFlags, CPoint point)
 {
 	if( IsFullMax() && m_wndTitleBar.GetWindowRect( TRUE ).PtInRect( point ) )
 		return;
-#ifndef __VRCAMERA
 	SetCapture();
 	m_ptMouseOld = point;
-#endif
 }
 
 BOOL CWndWorld::GetBuffIconRect( DWORD dwID, const CPoint& point )
@@ -7737,56 +7674,11 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 		return ;
 
 
-#ifdef __VRCAMERA
-	if( m_bRButtonDown ) //&& m_bCameraMode )
-	{
-		g_Neuz.m_camera.m_fRotx += point.x - m_ptMouseOld.x;
-		if(g_Neuz.m_camera.m_fRotx > 360 ) g_Neuz.m_camera.m_fRotx = g_Neuz.m_camera.m_fRotx - 360;
-		if(g_Neuz.m_camera.m_fRotx < 0) g_Neuz.m_camera.m_fRotx = 360 + g_Neuz.m_camera.m_fRotx;
-
-		//if(g_Neuz.m_camera.m_fRotx>180) g_Neuz.m_camera.m_fRotx=-180;
-		//if(g_Neuz.m_camera.m_fRotx<-180) g_Neuz.m_camera.m_fRotx=180;
-
-		g_Neuz.m_camera.m_fRoty += point.y - m_ptMouseOld.y;
-		if(g_Neuz.m_camera.m_fRoty>80-g_Neuz.m_camera.m_fZoom*4) g_Neuz.m_camera.m_fRoty=80-g_Neuz.m_camera.m_fZoom*4;
-		if(g_Neuz.m_camera.m_fRoty<-80) g_Neuz.m_camera.m_fRoty=-80;
-	}
-	else
-	if( m_bLButtonDown )
-	{
-		if( g_pPlayer->m_pActMover->IsFly() )
-		{
-			CRect rect= GetClientRect();
-			// rect.Height() : 100 = point.y : x
-			int a = 100 * point.y / rect.Height();
-			g_Neuz.m_camera.m_fRoty = a - 60;
-			FLTRACE_LOG( PROGRAM_NAME, _T( "%f" ),g_Neuz.m_camera.m_fRoty );
-
-		}
-		else
-		{
-
-		}
-	}	
-
-#else // VRCAMERA
 	CPoint pt2 = point;
 	// If m_nMouseMove==0, the right button must be held, and
 	// if m_nMouseMove==1, it moves even without holding.
 	// Regardless of new/old version.
-#ifdef __Y_INTERFACE_VER3
-
-	bool* bpButtonDown;
-
-	if( g_Option.m_nInterface == 2 )
-		bpButtonDown = &m_bLButtonDown;
-	else
-		bpButtonDown = &m_bRButtonDown;
-	
-	if( (m_nMouseMode == 0 && (*bpButtonDown)) || (m_nMouseMode == 1) )
-#else //__Y_INTERFACE_VER3
 	if( (m_nMouseMode == 0 && m_bRButtonDown) || (m_nMouseMode == 1) )			
-#endif //__Y_INTERFACE_VER3
 	{
 		SetCapture();
 		CMover *pPlayer = CMover::GetActiveMover();
@@ -7851,22 +7743,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 				bCamera = TRUE;
 		} 
 		// New version.
-#ifdef __Y_INTERFACE_VER3
-		else
-		if( g_Option.m_nInterface == 2 )
-		{		
-			if( m_bLButtonDown )		// Rotate the camera with left-click.
-			{
-				bCamera = TRUE;
-			}
-			
-			if( m_bRButtonDown )
-			{
-				bCamera = TRUE;
-				bLockCamera = TRUE;
-			}
-		}
-#endif //__Y_INTERFACE_VER3
 	}
 	if( bCamera )
 	{
@@ -7912,13 +7788,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 			g_DPlay.SendPlayerBehavior();
 		}*/
 #endif
-#ifdef __Y_INTERFACE_VER3
-		if( bLockCamera )
-		{
-			g_pPlayer->SetAngle( -g_Neuz.m_camera.m_fRotx );
-			g_DPlay.SendPlayerBehavior();
-		}
-#endif //__Y_INTERFACE_VER3
 
 	}
 	else
@@ -7931,7 +7800,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 		{
 		}
 	}	
-#endif // not VRCAMERA
 	m_ptMouseOld = point;
 }
 
@@ -9039,24 +8907,6 @@ BOOL CWndWorld::Process()
 		}
 	}
 
-#ifdef __YCLOTH
-	if( g_pPlayer )
-	{
-		D3DXMATRIX  mat1, mat2;
-		D3DXVECTOR3 Pos1, Pos2;
-
-		mat1 = ((CModelObject*)g_pPlayer->m_pModel)->m_mUpdateBone[10];
-		mat2 = ((CModelObject*)g_pPlayer->m_pModel)->m_mUpdateBone[14];
-
-		mat1 = mat1 * g_pPlayer->GetMatrixWorld();
-		mat2 = mat2 * g_pPlayer->GetMatrixWorld();
-		
-		Pos1 = D3DXVECTOR3( mat1._41, mat1._42, mat1._43 );
-		Pos2 = D3DXVECTOR3( mat2._41, mat2._42, mat2._43 );
-
-		g_Cloth.Process(0,Pos2, Pos1);
-	}
-#endif
 
 	// sun 8th buff window related application
 	BOOL buffstatus = FALSE;
