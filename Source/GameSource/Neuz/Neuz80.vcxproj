@@ -289,6 +289,7 @@
     <ClCompile Include="..\Common\rtmessenger.cpp" />
     <ClCompile Include="..\Common\scanner.cpp" />
     <ClCompile Include="..\Common\Script.cpp" />
+    <ClCompile Include="..\Common\FLTextCatalog.cpp" />
     <ClCompile Include="..\Common\SeasonEffect.cpp" />
     <ClCompile Include="..\Common\SecretRoom.cpp" />
     <ClCompile Include="..\Common\serialnumber.cpp" />

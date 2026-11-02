@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 #include "lang.h"
 #include "langman.h"
+#include "FLTextCatalog.h"
 
 #if !( defined(__DBSERVER) )
 	#include "Project.h"
@@ -533,8 +534,48 @@ CString CProject::GetLangScript( CScript& script )
 	return string;
 }
 
+// Test hook: with FLYFF_TEXT_DUMP=<file> the loaded string map is written sorted (key<TAB>text) for comparisons.
+static void DumpStringMap()
+{
+	const char* szFile = getenv( "FLYFF_TEXT_DUMP" );
+	if( szFile == NULL || szFile[ 0 ] == '\0' )
+		return;
+
+	char szPath[ MAX_PATH ] = { 0, };
+	_snprintf_s( szPath, _countof( szPath ), _TRUNCATE, "%s.%s", szFile, PROGRAM_NAME );
+
+	FILE* fp = NULL;
+	if( fopen_s( &fp, szPath, "wb" ) != 0 || fp == NULL )
+		return;
+
+	for( std::map<std::string, std::string>::const_iterator it = CScript::m_mapString.begin(); it != CScript::m_mapString.end(); ++it )
+		fprintf( fp, "%s\t%s\n", it->first.c_str(), it->second.c_str() );
+	fclose( fp );
+}
+
 bool CProject::LoadStrings()
 {
+	if( getenv( "FLYFF_TEXT_OLD" ) == NULL )
+	{
+#ifdef __SERVER
+		const bool bServer = true;
+#else
+		const bool bServer = false;
+#endif
+		std::vector< FLTextCatalog::Entry > vecEntries;
+		const std::string strLanguage = FLTextCatalog::LanguageFolder( g_xFlyffConfig->GetMainLanguage() );
+		if( FLTextCatalog::Load( strLanguage.c_str(), bServer, vecEntries ) == true && vecEntries.empty() == false )
+		{
+			for( size_t i = 0; i < vecEntries.size(); ++i )
+				CScript::AddString( vecEntries[ i ].key, vecEntries[ i ].text );
+
+			const BOOL bRet = LoadText( "textClient.script" );
+			DumpStringMap();
+			return ( bRet == TRUE ) ? true : false;
+		}
+		FLWARNING_LOG( PROGRAM_NAME, _T( "[ TEXT CATALOG not available, loading the *.strings tables ]" ) );
+	}
+
 	CScript kScanner;
 
 	const TCHAR* pszPreLoadFileName	= _T( "PreLoadText.txt" );
@@ -581,6 +622,7 @@ bool CProject::LoadStrings()
 	}
 
 	const BOOL bRet = LoadText( "textClient.script" );
+	DumpStringMap();
 
 	return ( dwLine > 0 && bRet == TRUE ) ? true : false;
 }

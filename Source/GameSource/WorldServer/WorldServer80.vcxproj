@@ -298,6 +298,7 @@
     <ClCompile Include="..\Common\rtmessenger.cpp" />
     <ClCompile Include="..\Common\scanner.cpp" />
     <ClCompile Include="..\Common\script.cpp" />
+    <ClCompile Include="..\Common\FLTextCatalog.cpp" />
     <ClCompile Include="..\Common\scriptdialog.cpp" />
     <ClCompile Include="..\Common\ScriptHelper.cpp" />
     <ClCompile Include="..\Common\scriptlib.cpp" />

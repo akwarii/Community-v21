@@ -122,6 +122,14 @@ void CScript::LoadString( void )
 	}
 }
 
+bool CScript::AddString( const std::string& strKey, const std::string& strText )
+{
+	const bool bResult = m_mapString.insert( std::map<std::string, std::string>::value_type( strKey, strText ) ).second;
+	if( !bResult )
+		FLERROR_LOG( PROGRAM_NAME, _T( "string error: %s" ), strKey.c_str() );
+	return bResult;
+}
+
 void CScript::SntxErr( LPCTSTR lpszHeader, int /*error*/)
 {
 	if( m_bErrorCheck == FALSE )

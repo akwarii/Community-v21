@@ -33,5 +33,5 @@ while ($t -lt 60) {
 Start-Sleep -Seconds 6
 
 # password field, login button, then the server / character screens
-& $act -Steps 'c:830,551;t:test;c:797,614;w:9000;c:645,493;c:860,493;c:856,732;w:9000;c:615,650;w:1000;c:972,767;w:3000' -Out "$Out-pin.png" -After 2 | Out-Null
+& $act -Steps 't:test;c:797,614;w:9000;c:856,732;w:9000;c:972,767;w:3000' -Out "$Out-pin.png" -After 2 | Out-Null
 "at pin pad: $Out-pin.png"

@@ -144,6 +144,9 @@ protected:
 public:
 	static std::map<std::string, int>		m_defines;
 	static std::map<std::string, std::string>	m_mapString;
+public:
+	// Adds a text (key IDS_...) to the string map; the first definition of a key wins, a duplicate is logged.
+	static bool		AddString( const std::string& strKey, const std::string& strText );
 
 #if !defined(__REMOVE_SCIRPT_060712)
 	CTimer*						m_paTimer;

@@ -9,7 +9,7 @@ Prerequisites: a successful `build.ps1` (binaries copied), the SQL Server databa
 `Data\Resource`. Test account `test` / `test`, character `Tester`, PIN `7777`. The client needs `Data\Resource` as working directory.
 
 1. `scripts\dev\client-run.ps1 -Out <prefix>` stops old processes, starts the 7 servers (about 80 s), starts `Client\Neuz.exe`, logs in
-   (only the password is typed, the account is prefilled from `neuz.ini`) and clicks through server and character selection.
+   (the account is prefilled from `neuz.ini`; the password field, server, channel and leftmost character are preselected, so it only types the password and clicks the OK / Accept buttons).
    It writes `<prefix>-pin.png` at the PIN pad. The click coordinates assume the 1600x1200 window of this machine (`Data\Resource\neuz.ini`);
    without `neuz.ini` the client starts at 1024x768 and they are wrong.
 2. **Read the screenshot** (Read tool on the PNG). The PIN pad is shuffled for every try and after every failed try: find the button labelled
