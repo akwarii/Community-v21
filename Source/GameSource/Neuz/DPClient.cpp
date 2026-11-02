@@ -6975,7 +6975,7 @@ void CDPClient::OnGCLog( CAr & ar )
 				strTemp += prj.GetText(TID_GAME_GC_LOG5);
 			}
 			
-				strTemp2.Format( "< %s >", 	strTemp );
+				strTemp2.Format( "< %s >", 	strTemp.GetString() );
 
 			strTemp2+="\n";
 			
@@ -7060,7 +7060,7 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 	}
 	else
 	{	
-		FLSPrintf( szChat, _countof( szChat ), "%s %s %s %s %s %s %s", szTempGuild, strGuild1, strAtk, szTempGuildDef, strGuild2, strDef, szTempPoint) ;
+		FLSPrintf( szChat, _countof( szChat ), "%s %s %s %s %s %s %s", szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString(), szTempPoint.GetString()) ;
 	}
 
 	g_WndMng.PutString( (LPCTSTR)szChat, NULL, 0xffffffff, CHATSTY_GENERAL );
@@ -7739,7 +7739,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 			if( lpCurQuest->m_bDialog != quest.m_bDialog )
 			{
 				LPCHARACTER lpCharacter = prj.GetCharacter( pQuestProp->m_szEndCondDlgCharKey );
-				strTemp.Format( GETTEXT( TID_QUEST_DIALOG ), lpCharacter->m_strName );
+				strTemp.Format( GETTEXT( TID_QUEST_DIALOG ), lpCharacter->m_strName.GetString() );
 				g_WndMng.PutString( strTemp );
 			}
 			pMover->SetQuest( &quest );
@@ -10488,7 +10488,7 @@ void CDPClient::OnSay( CAr & ar )
 			pWndMessage = g_WndMng.OpenMessage( strFrom );
 			if( pWndMessage == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "pWndMessage is NULL %s %s %s" ), strFrom, strTo, lpString );
+				FLERROR_LOG( PROGRAM_NAME, _T( "pWndMessage is NULL %s %s %s" ), strFrom.GetString(), strTo.GetString(), lpString );
 			}
 				
 			pWndMessage->AddMessage( strTo, lpString );
@@ -14190,7 +14190,7 @@ void CDPClient::OnMailBoxReq( CAr & ar )
 		strFileName.Format( "%s_MailData.Temp", g_pPlayer->GetName() );
 		if( DeleteFile( strFileName ) == FALSE)
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Fail Delete %s" ), strFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Fail Delete %s" ), strFileName.GetString() );
 		}
 	}
 
@@ -15218,9 +15218,9 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 			}
 
 			if(byListType == GI_LOG_VIEW_ITEM_ADD)
-				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_ADD), szDate, strCharName, strItemName, nItem_count);
+				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_ADD), szDate, strCharName.GetString(), strItemName.GetString(), nItem_count);
 			else if(byListType == GI_LOG_VIEW_ITEM_REMOVE)
-				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_REMOVE), szDate, strCharName, strItemName, nItem_count);
+				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_REMOVE), szDate, strCharName.GetString(), strItemName.GetString(), nItem_count);
 	
 			if(pvString)
 				pvString->push_back(strLog);
@@ -16862,7 +16862,7 @@ void CDPClient::OnQuizSystemMessage( CAr & ar )
 	}
 
 	CString str;
-	str.Format( prj.GetText( TID_ADMIN_ANNOUNCE ), strMessage );		// [Notice] %s
+	str.Format( prj.GetText( TID_ADMIN_ANNOUNCE ), strMessage.GetString() );		// [Notice] %s
 	g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_ADMIN_ANNOUNCE ), CHATSTY_SYSTEM );
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_GER && g_xFlyffConfig->GetMainLanguage() != LANG_FRE )
 	{
