@@ -1,7 +1,17 @@
-# These resource files contain bare LF characters inside multi-line string entries. The scanner treats CR as the
-# end of a value, so git must not normalize their line endings (core.autocrlf would rewrite the bare LFs).
-Data/Resource/InvalidName_CHI.inc -text
-Data/Resource/InvalidName_THA.inc -text
-Data/Resource/InvalidName_TWN.inc -text
-Data/Resource/textClient.inc -text
+# The repository stores and checks out LF line endings (core.autocrlf is overridden by eol=lf).
+# The scanner (Source/GameSource/Common/scanner.cpp) expands LF-only data files to CRLF in memory.
+* text=auto eol=lf
+
+# Windows tools that expect CRLF.
+*.sln text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.rc text eol=crlf
+
+# These resource files contain bare LF characters inside multi-line string entries (CRLF ends the lines).
+# The scanner treats CR as the end of a value, so git must not normalize their line endings.
+Data/Resource/Language/InvalidName_CHI.txt -text
+Data/Resource/Language/InvalidName_THA.txt -text
+Data/Resource/Language/InvalidName_TWN.txt -text
+Data/Resource/textClient.script -text
 Data/Resource/textClient.strings -text
