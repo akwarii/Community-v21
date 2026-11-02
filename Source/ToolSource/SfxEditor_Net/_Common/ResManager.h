@@ -118,6 +118,6 @@ public:
 //#define RESDATA_INC    _T( "ResDataNew.inc" )
 //#else
 #define RESDATA_HEADER _T( "ResData.h" )
-#define RESDATA_INC    _T( "ResData.inc" )
+#define RESDATA_INC    _T( "resdata.script" )
 //#endif
 #endif

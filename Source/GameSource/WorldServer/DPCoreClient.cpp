@@ -387,7 +387,7 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 
 		if( lpWorld == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ LOAD WORLD FAILED. Check world.inc file. WORLD_ID(%d) ]" ), pJurisdiction->m_dwWorldID);
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ LOAD WORLD FAILED. Check World.script file. WORLD_ID(%d) ]" ), pJurisdiction->m_dwWorldID);
 			continue;
 		}
 
@@ -2530,7 +2530,7 @@ void CDPCoreClient::OnGameRate( CAr & ar, DPID, DPID, OBJID )
 
 void CDPCoreClient::OnLoadConstant( CAr & /*ar*/, DPID, DPID, OBJID )
 {
-	CProject::LoadConstant( "Constant.inc" );
+	CProject::LoadConstant( "Constant.script" );
 	g_xWSUserManager->AddGameSetting();
 }
 

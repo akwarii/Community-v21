@@ -81,12 +81,12 @@ localDef   "defineSkill.h"
 localDef   "defineText.h"
 localDef   "defineSound.h"
 
-textClient "textClient.inc" 
+textClient "textClient.script" 
 textServer "textServer.inc" 
-model      "mdlObj.inc" 
-model      "mdlDyna.inc" 
-world      "world.inc"
-terrain    "terrain.inc" 
+model      "mdlObj.script" 
+model      "mdlDyna.script" 
+world      "World.script"
+terrain    "Terrain.script" 
 beginItem  "beginItem.inc" 
 
 propMover  "propMover.txt"
@@ -101,21 +101,21 @@ propJob   "propJob.txt"
 propCtrl   "propCtrl.txt"
 propSkillAdd "propSkillAdd.csv"
 
-character "character.inc"
-character "character-etc.inc"
-character "character-school.inc"
+character "character.script"
+character "character-etc.script"
+character "character-school.script"
 
-propQuest "propQuest.inc"
-propQuest "propQuest-RequestBox.inc"
-propQuest "propQuest-Scenario.inc"
-propQuest "propQuest-RequestBox2.inc"
+propQuest "propQuest.script"
+propQuest "propQuest-RequestBox.script"
+propQuest "propQuest-Scenario.script"
+propQuest "propQuest-RequestBox2.script"
 // 누가 아이디 충돌한 상태로 넣어놓으라고 했어!!!!!!!!!!
 // RequestBox2에 있는 id랑 똑같아서 문제 생겼자나!! 그래서 한시간 동안 삽질했어!!!
 // 누구야 대체!!!!!!
-propQuest "propQuest-DungeonandPK.inc" 
+propQuest "propQuest-DungeonandPK.script" 
 
 
-expTable   "ExpTable.inc"
+expTable   "expTable.script"
 help       "Client\help.inc"
 
 // Event

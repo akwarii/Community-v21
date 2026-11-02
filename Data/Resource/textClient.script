@@ -2,7 +2,7 @@
 //유니코드 부분에 충돌이 있습니다.
 //메모장을 사용하여 주십시오.
 // textServer.inc : Multi language text
-// textClient.inc : Multi language text
+// textClient.script : Multi language text
 // 이야기식 변수 표현 : %s
 // 수치 변수 표현 : %d
 

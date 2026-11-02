@@ -324,7 +324,7 @@ void CTheme::ReadTitleWorld()
 		if(m_pTitleWorld != NULL)
 		{
 			if(!m_bLoadTerrainScript)
-				m_bLoadTerrainScript = prj.m_terrainMng.LoadScript("terrain.inc");
+				m_bLoadTerrainScript = prj.m_terrainMng.LoadScript("Terrain.script");
 			
 			if(m_bLoadTerrainScript)
 			{

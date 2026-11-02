@@ -393,7 +393,7 @@ void CMainFrame::OnClose()
 			if( pModelView->SaveModelTerrain() == FALSE )
 			{
 				//if( AfxMessageBox( _T( "프로젝트 저장에 문제가 생겼습니다. 그래도 종료하시겠습니까?" ), MB_OKCANCEL ) == IDCANCEL )
-				if( AfxMessageBox( _T( "mdldyna.inc에 저장되어야 할 항목이 있습니다. 수동으로 넣어줘야 합니다!! \r 종료하시겠습니까?" ), MB_OKCANCEL ) == IDCANCEL )
+				if( AfxMessageBox( _T( "mdlDyna.script에 저장되어야 할 항목이 있습니다. 수동으로 넣어줘야 합니다!! \r 종료하시겠습니까?" ), MB_OKCANCEL ) == IDCANCEL )
 					return;
 			}
 		}
@@ -431,10 +431,10 @@ void CMainFrame::OnFileSaveProject()
 	CModelView* pModelView = (CModelView*)m_wndWorkspaceBar.GetView( RUNTIME_CLASS( CModelView ) );
 	pModelView->SaveModelTerrain();
 	
-	AfxMessageBox( "프로젝트 관련파일( mdlobj.inc 또는 terrain.inc )이 저장되었습니다" );
+	AfxMessageBox( "프로젝트 관련파일( mdlObj.script 또는 Terrain.script )이 저장되었습니다" );
 
 	if( pModelView->m_bModifiedMdlDyna )
-		AfxMessageBox( "mdldyna.inc에 저장되어야 할 항목이 감지되었습니다. 수동으로 반드시 넣어줘야 합니다!!" );
+		AfxMessageBox( "mdlDyna.script에 저장되어야 할 항목이 감지되었습니다. 수동으로 반드시 넣어줘야 합니다!!" );
 }
 
 void CMainFrame::OnUpdateFileSaveProject(CCmdUI* pCmdUI) 

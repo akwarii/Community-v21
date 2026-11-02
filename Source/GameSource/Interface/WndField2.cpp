@@ -6053,7 +6053,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 	pWndTree->DeleteAllItems( );
 
 	//Read script fist!!
-	BOOL bReadOK = ReadTreeFile( "propMediation.inc" );
+	BOOL bReadOK = ReadTreeFile( "propMediation.script" );
 	if( FALSE == bReadOK )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "Read error" );

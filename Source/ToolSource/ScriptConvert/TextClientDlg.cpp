@@ -284,7 +284,7 @@ BOOL CTextClientDlg::Save( LPCTSTR lpszFileName )
 	string = "// textServer.inc : Multi language text\r\n";
 	_mbstowcsz( wszBuff, string, string.GetLength() + 1 );
 	file.Write( wszBuff, wcslen( wszBuff) * 2 );
-	string = "// textClient.inc : Multi language text\r\n";
+	string = "// textClient.script : Multi language text\r\n";
 	_mbstowcsz( wszBuff, string, string.GetLength() + 1 );
 	file.Write( wszBuff, wcslen( wszBuff) * 2 );
 	string = "// 이야기식 변수 표현 : %s\r\n";

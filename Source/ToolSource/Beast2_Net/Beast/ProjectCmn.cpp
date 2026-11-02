@@ -109,7 +109,7 @@ JobProp* CProject::GetJobProp( int nIndex )
 	return &m_aPropJob[nIndex];
 }
 
-// propJob.inc를 읽어들인다.
+// propJob.script를 읽어들인다.
 BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 {
 	CScript scanner;

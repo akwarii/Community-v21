@@ -9880,7 +9880,7 @@ void CDPSrvr::OnKawibawiboStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.script file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_KAWIBAWIBO, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -9921,7 +9921,7 @@ void CDPSrvr::OnReassembleStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 
-	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.script file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_REASSEMBLE, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -9978,7 +9978,7 @@ void CDPSrvr::OnAlphabetStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 		return;
 	}
 
-	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.script file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_FINDWORD, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 
@@ -10057,7 +10057,7 @@ void CDPSrvr::OnFiveSystemStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		return;
 	}
 
-	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.inc file
+	// chipi_130709 Fixed an issue where an unused exchange menu could be used by tampering with the character.script file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( MMI_FIVESYSTEM, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 

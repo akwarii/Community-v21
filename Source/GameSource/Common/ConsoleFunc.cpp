@@ -629,7 +629,7 @@ void _update_console( )
 			}
 			else
 			{
-				//Normally one registered in mdldyna.inc should be created, but since this is a test it loads by file name
+				//Normally one registered in mdlDyna.script should be created, but since this is a test it loads by file name
 				g_pPlayer->CreateEnchantEffect_NEW( 1, "fly_sfx_fire_level5" );
 				g_Console._bTestMTE = FALSE;
 			}

@@ -169,8 +169,8 @@ HCURSOR CSExtDlg::OnQueryDragIcon()
 void CSExtDlg::OnButtonRun() 
 {
 // #1
-	FromtextClient( _T( "textClient.inc" ) );
-	FromtextClient( _T( "resData.inc" ) );
+	FromtextClient( _T( "textClient.script" ) );
+	FromtextClient( _T( "resdata.script" ) );
 	FromtextClient( _T( "World//WdMadrigal//wdMadrigal.rgn" ) );
 	FromtextClient( _T( "Client//faq.inc" ) );
 	FromtextClient( _T( "Client//GameGuard.inc" ) );
@@ -181,17 +181,17 @@ void CSExtDlg::OnButtonRun()
 	FromtextClient( _T( "Client//treeHelp.inc" ) );
 //FromtextClient( _T( "Client//PatchClient.inc" ) );
 // #2
-	FrompropItemEtc( _T( "etc.inc" ) );
-	FrompropItemEtc( _T( "propItemEtc.inc" ) );
+	FrompropItemEtc( _T( "etc.script" ) );
+	FrompropItemEtc( _T( "propItemEtc.script" ) );
 	FrompropItemEtc( _T( "textEmotion.txt" ) );
 // #3
-	FrompropQuest( _T( "propQuest.inc" ) );
-	FrompropQuest( _T( "propQuest-Scenario.inc" ) );
-	FrompropQuest( _T( "propQuest-DungeonandPK.inc" ) );
-	FrompropQuest( _T( "propQuest-RequestBox.inc" ) );
-	FrompropQuest( _T( "character.inc" ) );
-	FrompropQuest( _T( "character-etc.inc" ) );
-	FrompropQuest( _T( "character-school.inc" ) );
+	FrompropQuest( _T( "propQuest.script" ) );
+	FrompropQuest( _T( "propQuest-Scenario.script" ) );
+	FrompropQuest( _T( "propQuest-DungeonandPK.script" ) );
+	FrompropQuest( _T( "propQuest-RequestBox.script" ) );
+	FrompropQuest( _T( "character.script" ) );
+	FrompropQuest( _T( "character-etc.script" ) );
+	FrompropQuest( _T( "character-school.script" ) );
 // #4
 	FrompropItem(  _T( "propKarma.txt" ) );
 	FrompropItem(  _T( "propCtrl.txt" ) );
@@ -201,8 +201,8 @@ void CSExtDlg::OnButtonRun()
 	FrompropItem(  _T( "propSkill.txt" ), 2 );
 	FrompropItem(  _T( "propTroupeSkill.txt" ), 2 );
 // #?
-//propGuildQuest.inc
-//propPartyQuest.inc
+//propGuildQuest.script
+//propPartyQuest.script
 }
 
 BOOL CSExtDlg::FromtextClient( LPCTSTR sFile )

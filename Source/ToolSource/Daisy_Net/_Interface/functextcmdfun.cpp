@@ -3168,7 +3168,7 @@ BOOL TextCmd_LoadScript( CScanner & scanner )
 //  #endif
 
 #else // __WORLDSERVER
-	//prj.LoadWordToolTip( "wordToolTip.inc" );
+	//prj.LoadWordToolTip( "wordToolTip.script" );
 #	ifndef __ONLINE
 	g_WorldMng()->LoadAllMoverDialog();
 #	endif

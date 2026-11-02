@@ -12,7 +12,7 @@
 class CWndDialog;
 
 #define RESDATA_HEADER		_T( "ResData.h" )
-#define RESDATA_INC			_T( "ResData.inc" )
+#define RESDATA_INC			_T( "resdata.script" )
 
 //---------------------------------------------------------------------------------------------
 // Applet Information Struct

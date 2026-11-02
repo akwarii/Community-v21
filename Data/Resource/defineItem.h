@@ -5765,7 +5765,7 @@
 #define	II_SYS_SYS_EVE_DUAL	30136
 
 // 2007 일본 짝홀수 상자 이벤트
-#define	II_SYS_SYS_EVE_NUMBERBOX1J	30137	// 홀수 상자	// 드롭	// propEvent.inc
+#define	II_SYS_SYS_EVE_NUMBERBOX1J	30137	// 홀수 상자	// 드롭	// propEvent.script
 #define	II_SYS_SYS_EVE_NUMBERBOX2J	30138	// 짝수 상자	// 판매	// IK3_EVENTSUB	// 190
 // 2007 대만 사랑의 선물상자
 #define	II_SYS_SYS_SCR_BXLOVE02	30139

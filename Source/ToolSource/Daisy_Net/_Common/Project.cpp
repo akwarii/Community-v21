@@ -376,7 +376,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == _T( "propJob" ) )
 		{
 			scanner.GetToken();
-			LoadPropJob( "propJob.inc" );
+			LoadPropJob( "propJob.script" );
 		}
 		else
 		if( scanner.Token == _T( "propSkill" ) )
@@ -508,25 +508,25 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #ifndef __BEAST
 
 	LoadMotionProp( _T( "propMotion.txt" ) );
-	LoadPropMoverEx( _T( "PropMoverEx.inc" ) );
-	LoadJobItem( _T( "jobItem.inc" ) );
-	LoadEtc( _T( "etc.inc" ) );
+	LoadPropMoverEx( _T( "propMoverEx.script" ) );
+	LoadJobItem( _T( "jobItem.script" ) );
+	LoadEtc( _T( "etc.script" ) );
 
 #ifdef __WORLDSERVER
 	#ifndef __S1108_BACK_END_SYSTEM
-		LoadConstant( "Constant.inc" );
+		LoadConstant( "Constant.script" );
 	#endif // __S1108_BACK_END_SYSTEM
-	LoadPropGuildQuest( _T( "propGuildQuest.inc" ) );
-	LoadDropEvent( _T( "propDropEvent.inc" ) );
-	LoadGiftbox( _T( "propGiftbox.inc" ) );
+	LoadPropGuildQuest( _T( "propGuildQuest.script" ) );
+	LoadDropEvent( _T( "propDropEvent.script" ) );
+	LoadGiftbox( _T( "propGiftbox.script" ) );
 #endif	// __WORLDSERVER
 
 #ifdef __J0524
-	LoadPackItem( _T( "propPackItem.inc" ) );
+	LoadPackItem( _T( "propPackItem.script" ) );
 #endif	// __J0524
 
 #ifdef __PIERCING_SM_TIME
-	LoadPiercingAvail( _T( "propItemEtc.inc" ) );
+	LoadPiercingAvail( _T( "propItemEtc.script" ) );
 #endif	// __PIERCING_SM_TIME
 
 #ifdef __CLIENT
@@ -535,7 +535,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	strFilter = GetLangFileName( g_Option.m_nLanguage, FILE_FILTER );
 
 	LoadFilter( _T( strFilter ) );
-	//LoadWordToolTip( _T( "wordToolTip.inc") );
+	//LoadWordToolTip( _T( "wordToolTip.script") );
 #endif
 
 	// 배열 최적화 시작 (한꺼번에 한다.)

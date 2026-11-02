@@ -101,12 +101,12 @@ int CModelView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	CTreeCtrl* pTree = &GetTreeCtrl();
 	HTREEITEM hRootItem = pTree->InsertItem( _T( "Object" ), IMAGE_ROOT, IMAGE_ROOT );
 	m_hRootObject = hRootItem;
-	LoadModelScript( hRootItem, _T( "MdlObj.inc" ) );
-	LoadModelScript( hRootItem, _T( "MdlDyna.inc" ) );
+	LoadModelScript( hRootItem, _T( "mdlObj.script" ) );
+	LoadModelScript( hRootItem, _T( "mdlDyna.script" ) );
 
 	pTree->ModifyStyle(0, TVS_HASBUTTONS|TVS_LINESATROOT|TVS_HASLINES|TVS_SHOWSELALWAYS);
 
-	LoadTerrainScript( _T( "Terrain.inc" ) );
+	LoadTerrainScript( _T( "Terrain.script" ) );
 	/*
 	// TODO: Add extra initialization here
 	CFixedArray< tagMODELELEM >* apModelElem; 	
@@ -1024,26 +1024,26 @@ BOOL CModelView::SaveModelTerrain()
 
 //	if( m_bModifiedMdlObj )
 	{
-		if( SaveModelScript( MakePath( _T( "MdlObj.inc" ) ), OF_OBJ ) )
+		if( SaveModelScript( MakePath( _T( "mdlObj.script" ) ), OF_OBJ ) )
 			m_bModifiedMdlObj = FALSE;
 		else
-			AfxMessageBox( _T( "MdlObj.inc를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
+			AfxMessageBox( _T( "mdlObj.script를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
 	}
 	/*
 	if( m_bModifiedMdlDyna )
 	{
-		if( SaveModelScript( MakePath( _T( "MdlDyna.inc" ) ), OF_CTRL | OF_SFX | OF_ITEM | OF_MOVER | OF_REGION ) )
+		if( SaveModelScript( MakePath( _T( "mdlDyna.script" ) ), OF_CTRL | OF_SFX | OF_ITEM | OF_MOVER | OF_REGION ) )
 			m_bModifiedMdlDyna = FALSE;
 		else
-			AfxMessageBox( _T( "MdlDyna.inc를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
+			AfxMessageBox( _T( "mdlDyna.script를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
 	}
 	*/
 	if( m_bModifiedTerrain )
 	{
-		if( SaveTerrainScript( MakePath( _T( "Terrain.inc" ) ) ) )
+		if( SaveTerrainScript( MakePath( _T( "Terrain.script" ) ) ) )
 			m_bModifiedTerrain = FALSE;
 		else
-			AfxMessageBox( _T( "Terrain.inc를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
+			AfxMessageBox( _T( "Terrain.script를 저장할 수 없습니다. Read Only로 되어 있는게 아닌지 확인하십시오." ) );
 	}
 	return m_bModifiedMdlObj == FALSE && m_bModifiedMdlDyna == FALSE && m_bModifiedTerrain == FALSE; 
 }

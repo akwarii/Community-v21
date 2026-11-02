@@ -2,9 +2,9 @@
 /*
 /*
 이 스크립트는 모든 몬스터에게 떨어뜨릴 아이템을 설정하는 곳이다.
-형식은 propMoverEx.inc에서 사용하는 Dropitem()과 같은 형식으로 사용한다.
+형식은 propMoverEx.script에서 사용하는 Dropitem()과 같은 형식으로 사용한다.
 최대개수는 해당 몬스터의 Dropitem() 개수와 연계되므로 특정레벨에 너무 많은
-Dropitem()을 설정하면 안됨 이 아이템 드랍은 PropMoverEx.inc와 같이 
+Dropitem()을 설정하면 안됨 이 아이템 드랍은 propMoverEx.script와 같이 
 몬스터와 캐릭터의 레벨을 비교하여 몬스터의 레벨이 낮을 경우 확률을 감소시킨다.
 
 형식)

@@ -551,7 +551,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propJob" )
 		{
 			scanner.GetToken();
-			LoadPropJob( "propJob.inc" );
+			LoadPropJob( "propJob.script" );
 		}
 		else if( scanner.Token == "propSkill" )
 		{	
@@ -613,33 +613,33 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 	LoadMotionProp( "propMotion.txt" );
-	LoadPropMoverEx( "PropMoverEx.inc" );
-	LoadJobItem( "jobItem.inc" );
-	LoadEtc( "etc.inc" );
+	LoadPropMoverEx( "propMoverEx.script" );
+	LoadJobItem( "jobItem.script" );
+	LoadEtc( "etc.script" );
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "propEnchant.inc" );
+	LoadPropEnchant( "propEnchant.script" );
 
 #ifdef __WORLDSERVER
 
 
 
-	LoadConstant( "Constant.inc" );
-	LoadPropGuildQuest( "propGuildQuest.inc" );
-	LoadPropPartyQuest( "propPartyQuest.inc" );
+	LoadConstant( "Constant.script" );
+	LoadPropGuildQuest( "propGuildQuest.script" );
+	LoadPropPartyQuest( "propPartyQuest.script" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-		LoadDropEvent( "propDropEvent.inc" );
+		LoadDropEvent( "propDropEvent.script" );
 
-	LoadGiftbox( "propGiftbox.inc" );
-	LoadPackItem( "propPackItem.inc" );
+	LoadGiftbox( "propGiftbox.script" );
+	LoadPackItem( "propPackItem.script" );
 
-	LoadScriptDiePenalty( "DiePenalty.inc" );	//sun: 8,
+	LoadScriptDiePenalty( "DiePenalty.script" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
-	LoadScriptPK( "PKSetting.inc" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "propItemEtc.inc" );
+	LoadScriptPK( "PKSetting.script" );			//sun: 8, // __S8_PK
+	LoadPiercingAvail( "propItemEtc.script" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
@@ -647,12 +647,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __EVENT_0117
 #ifdef __WORLDSERVER
-	CEventGeneric::GetInstance()->LoadScript( "propEvent.inc" );
+	CEventGeneric::GetInstance()->LoadScript( "propEvent.script" );
 #endif	// __WORLDSERVER
 #endif	// __EVENT_0117
 
 #ifdef __CLIENT	// load on client only
-	CEventGeneric::GetInstance()->LoadScript( "propEvent.inc" );
+	CEventGeneric::GetInstance()->LoadScript( "propEvent.script" );
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
 
@@ -663,11 +663,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "pet.inc" );		//sun: 9, 9th-10th pets
+	CPetProperty::GetInstance()->LoadScript( "pet.script" );		//sun: 9, 9th-10th pets
 
 	//sun: 11, collecting system
-	CCollectingProperty::GetInstance()->LoadScript( "collecting.inc" );
-	CAccessoryProperty::GetInstance()->LoadScript( "accessory.inc" );
+	CCollectingProperty::GetInstance()->LoadScript( "collecting.script" );
+	CAccessoryProperty::GetInstance()->LoadScript( "accessory.script" );
 
 	m_aPropQuest.Optimize();
 
@@ -733,8 +733,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __WORLDSERVER
 	//sun: 12, // __RANGDA_0521
-	CRangdaController::Instance()->LoadScript( "randomeventmonster.inc" );
-	CTransformItemProperty::Instance()->LoadScript( "transformitem.inc" );
+	CRangdaController::Instance()->LoadScript( "randomeventmonster.script" );
+	CTransformItemProperty::Instance()->LoadScript( "transformitem.script" );
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
@@ -1352,7 +1352,7 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 
 					if( nErrCnt > 1000 )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "propPartyQuest.inc = %s Error" ), prop.szTitle );
+						FLERROR_LOG( PROGRAM_NAME, _T( "propPartyQuest.script = %s Error" ), prop.szTitle );
 						return FALSE;
 					}
 				}				
@@ -5096,7 +5096,7 @@ BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 	CScript scanner;
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PKSetting.inc not found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "PKSetting.script not found" ) );
 		return FALSE;
 	}
 

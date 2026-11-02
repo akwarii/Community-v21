@@ -432,7 +432,7 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 {
 	CScript kScanner;
 
-	if( kScanner.Load( "layer.inc", FALSE ) == FALSE )
+	if( kScanner.Load( "layer.script", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "World Expand Layer Property Load Failed." ) );
 		return false;

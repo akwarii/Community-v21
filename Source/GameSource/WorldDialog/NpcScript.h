@@ -41,7 +41,7 @@ public:
 	int						GetDstId();
 	int						NpcId();
 
-	void					Say( DWORD  szMsg );							// Output to dialog window    Dialog // WorldDialog.txt line number  ->  IDC_ character.inc
+	void					Say( DWORD  szMsg );							// Output to dialog window    Dialog // WorldDialog.txt line number  ->  IDC_ character.script
 	void					Speak(int nId,DWORD szStr);							// Speech bubble..  line number
 	int						Random( int n );									// random function
 	void					Replace( int nWorld, float x, float y, float z );	// npc movement

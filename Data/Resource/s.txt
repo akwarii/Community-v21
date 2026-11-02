@@ -1,4 +1,4 @@
-// accessory.inc		
+// accessory.script		
 // 제련 확률		
 Accessory_Probability	// 1 / 10000 기준	
 {		
@@ -24,7 +24,7 @@ Accessory_Probability	// 1 / 10000 기준
 	10	// 19 - 20	
 }			
 
-// collecting.inc			
+// collecting.script			
 // 채집기 제련 확률			
 Collecting_Enchant			
 {			
@@ -115,7 +115,7 @@ Collecting_Item
 }
 */
 
-// pet.inc									
+// pet.script									
 Pet_LevelupAvail	// 레벨업에 의한 능력치 상승 확률								
 {									
 //	1	2	3	4	5	6	7	8	9

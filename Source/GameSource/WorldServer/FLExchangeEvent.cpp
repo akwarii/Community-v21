@@ -33,7 +33,7 @@ void	FLExchangeEvent::OnDoExchange( FLWSUser* pUser, const FLPacketItemExchangeR
 		return;
 	}
 
-	// chipi_130709 Fix issue where an unused exchange menu could be used by tampering with the character.inc file
+	// chipi_130709 Fix issue where an unused exchange menu could be used by tampering with the character.script file
 	if( CNpcChecker::GetInstance()->IsCloseNpc( pMsg->dwMenuID, pUser->GetWorld(), pUser->GetPos() ) == FALSE )
 		return;
 

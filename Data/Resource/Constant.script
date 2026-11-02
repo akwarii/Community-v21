@@ -7,7 +7,7 @@
 // monsterExpRate = 1.0 // 몬스터 경험치률 
 // monsterHitRate = 1.0 // 몬스터 히트률 (몬스터의 공격력)
 
-// 파일의 위치 ; resource\constant.inc
+// 파일의 위치 ; resource\Constant.script
 // Constant.txt는 월드 서버의 스크립트이며 내용 수정한 후에 반드시 월드 서버를 리붓해야한다.
 
 // 운영자 명령어 ; 동일 수치를 게임내에서도 실시간 수정 가능함. 비율을 입력하지 않고 그냥 엔터치면 현재 상태 출력

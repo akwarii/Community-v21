@@ -508,7 +508,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 //			//	4. When own HP drops to 30% or below, recover 50% HP once only.
 //			if( ProcessHeal() )
 //				return TRUE;
-			//	5. When own HP reaches 2%, all attack power increases 2x	- propMoverEx.inc
+			//	5. When own HP reaches 2%, all attack power increases 2x	- propMoverEx.script
 			// Normal attack
 			if( m_dwIdTarget == NULL_ID )
 				SelectTarget();

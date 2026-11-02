@@ -1208,7 +1208,7 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 	return TRUE;
 }
 
-// Set in the script so it is output only for specific countries [character.inc - SetLang(LANG_...)]
+// Set in the script so it is output only for specific countries [character.script - SetLang(LANG_...)]
 BOOL CWorld::IsUsableDYO2( LPCHARACTER pCharacter )
 {
 	if( pCharacter->m_vecdwLanguage.empty() )

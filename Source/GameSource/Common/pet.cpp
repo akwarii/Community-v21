@@ -331,7 +331,7 @@ void CPet::Serialize( CAr & ar )
 void CPet::SetEnergy( WORD wEnergy )
 {
 #ifdef __DBSERVER
-	m_wEnergy	= wEnergy;		// The trans server does not read pet.inc.
+	m_wEnergy	= wEnergy;		// The trans server does not read pet.script.
 #else	// __DBSERVER
 	WORD wMaxEnergy		= GetMaxEnergy();
 	m_wEnergy	= wEnergy > wMaxEnergy? wMaxEnergy: wEnergy;

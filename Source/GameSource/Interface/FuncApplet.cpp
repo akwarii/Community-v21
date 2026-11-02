@@ -48,7 +48,7 @@
 //	  DECLAREAPPLETis a define that simply defines creating an AppMain function. Usage is as follows.
 //	  DECLAREAPPLET( function name, new className ); 
 //	
-//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.inc. 
+//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.script. 
 //---------------------------------------------------------------------------------------------
   
 #pragma region DeclareApplet

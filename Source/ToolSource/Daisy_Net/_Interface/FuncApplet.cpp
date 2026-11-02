@@ -34,7 +34,7 @@
 	   DECLAREAPPLET은 AppMain 함수를 만드는 것을 간단하게 정의한 define이다. 용법은 다음과 같다.
 	   DECLAREAPPLET( 함수명, new className ); 
 
-	 Step. 3 - map에 Add하기. 마지막 필드의 툴팁 세팅은 Resource\textClient.inc를 참고. 
+	 Step. 3 - map에 Add하기. 마지막 필드의 툴팁 세팅은 Resource\textClient.script를 참고. 
 */
    
 #ifdef _DEBUG

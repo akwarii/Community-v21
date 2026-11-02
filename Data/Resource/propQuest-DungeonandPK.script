@@ -3,7 +3,7 @@
 //유니코드 부분에 충돌이 있습니다.
 //메모장을 사용하여 주십시요.
 /*
-	PropQuest-RequestBox2.inc에 있는거 참고할것
+	propQuest-RequestBox2.script에 있는거 참고할것
 */
 1995 // 일반 퀘스트 : SetHeadQuest가 설정안된 퀘스트는 0을 해더로 한다.
 {

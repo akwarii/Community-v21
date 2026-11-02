@@ -174,7 +174,7 @@ void CModelMng::MakeMotionName( TCHAR* pszMotionName, DWORD dwType, DWORD dwInde
 		// 공란일 경우 MTI_STAND(정지상태)로 강제 세팅 
 		dwMotion = MTI_STAND;
 		//_tcscat( pszMotionName, "GenStand" );
-		//Error( "MakeMotionName에 %s가 강제로 GenStand를 만들었음. mdlDyna.inc에 Motion이 없다. Type = %d, Index = %d, Motion = %d", pszMotionName, dwType, dwIndex, dwMotion );
+		//Error( "MakeMotionName에 %s가 강제로 GenStand를 만들었음. mdlDyna.script에 Motion이 없다. Type = %d, Index = %d, Motion = %d", pszMotionName, dwType, dwIndex, dwMotion );
 	}
 	//_tcscat( pszMotionName, lpModelElem->m_motionAry[ dwMotion ] );
 	//_tcscat( pszMotionName, lpModelElem->m_aMotion.GetAt( dwMotion ) );

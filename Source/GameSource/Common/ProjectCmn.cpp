@@ -540,7 +540,7 @@ bool CProject::LoadStrings()
 {
 	CScript kScanner;
 
-	const TCHAR* pszPreLoadFileName	= _T( "PreLoadText.inc" );
+	const TCHAR* pszPreLoadFileName	= _T( "PreLoadText.txt" );
 	if( kScanner.Load( pszPreLoadFileName, FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT LIST. FileName:(%s) ]" ), pszPreLoadFileName );
@@ -583,7 +583,7 @@ bool CProject::LoadStrings()
 		kScanner.GetToken();	// COMMON, SERVER, CLIENT
 	}
 
-	const BOOL bRet = LoadText( "textClient.inc" );
+	const BOOL bRet = LoadText( "textClient.script" );
 
 	return ( dwLine > 0 && bRet == TRUE ) ? true : false;
 
@@ -696,14 +696,14 @@ bool CProject::LoadStrings()
 // 			s.LoadString();
 // 	}		
 // 
-// 	LoadText( "textClient.inc" );
+// 	LoadText( "textClient.script" );
 }
 
 bool	CProject::LoadDefines()
 {
 	CScript kScanner;
 
-	const TCHAR* pszPreLoadFileName	= _T( "PreLoadDefine.inc" );
+	const TCHAR* pszPreLoadFileName	= _T( "PreLoadDefine.txt" );
 	if( kScanner.Load( pszPreLoadFileName, FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD DEFINE LIST. FileName:(%s) ]" ), pszPreLoadFileName );

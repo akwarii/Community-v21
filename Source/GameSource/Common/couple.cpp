@@ -247,7 +247,7 @@ CCoupleProperty::~CCoupleProperty()
 BOOL CCoupleProperty::Initialize()
 {
 	CScript s;
-	if( s.Load( "couple.inc" ) == FALSE )
+	if( s.Load( "couple.script" ) == FALSE )
 		return FALSE;
 	s.GetToken();
 	while( s.tok != FINISHED )
