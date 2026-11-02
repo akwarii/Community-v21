@@ -498,7 +498,7 @@ void CWndDialog::ParsingString( LPCTSTR lpszString )
 				{
 					LPCHARACTER lpCharacter = pMover->GetCharacter();
 					CString string;
-					string.Format( "In %s, there are stray characters between [%s] and [] or they are not connected.", lpCharacter->m_szDialog, strWord );
+					string.Format( "In %s, there are stray characters between [%s] and [] or they are not connected.", lpCharacter->m_szDialog, strWord.GetString() );
 					AfxMessageBox( string );
 				}
 				strOriginal += editString[ i ];

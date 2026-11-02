@@ -853,9 +853,9 @@ int CScanner::GetToken( BOOL bComma )
 			{
 				CString string;
 				if( ( pszCur - token ) >= MAX_TOKENSTR )
-					string.Format( "line(%d) in file %s : string \"%s\" exceeds %d bytes.", GetLineNum(), m_strFileName, token, MAX_TOKENSTR );
+					string.Format( "line(%d) in file %s : string \"%s\" exceeds %d bytes.", GetLineNum(), m_strFileName.GetString(), token, MAX_TOKENSTR );
 				else
-					string.Format( "line(%d) in file %s : string \"%s\" does not end with a quotation mark.", GetLineNum(), m_strFileName, token );
+					string.Format( "line(%d) in file %s : string \"%s\" does not end with a quotation mark.", GetLineNum(), m_strFileName.GetString(), token );
 
 				FLERROR_LOG( PROGRAM_NAME, string );
 			}

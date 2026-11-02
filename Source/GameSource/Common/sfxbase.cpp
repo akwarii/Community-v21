@@ -1761,7 +1761,7 @@ BOOL CSfxBase::Load(void)
 	}
 	else 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), strFilename );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), strFilename.GetString() );
 		return FALSE;
 	}
 	file.Close();
@@ -3106,7 +3106,7 @@ LPDIRECT3DTEXTURE9 CSfxTexture::AddTex(CString str)
 		
 	if( hr != D3D_OK ) 
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "CSfxTexture::AddTex : no texture %s" ), str );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "CSfxTexture::AddTex : no texture %s" ), str.GetString() );
 		return NULL;
 	}
 	m_apTexture[str]=pTex;

@@ -35,7 +35,7 @@ void CTextureMng::Invalidate()
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first.c_str() );
 
 		pTexture->Invalidate();
 	}
@@ -55,7 +55,7 @@ BOOL CTextureMng::DeleteDeviceObjects()
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first.c_str() );
 
 		SAFE_DELETE( pTexture );
 		(*i).second = NULL;
@@ -228,7 +228,7 @@ BOOL CTextureMng::SetInvalidate(LPDIRECT3DDEVICE9 pd3dDevice)
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first.c_str() );
 
 		pTexture->SetInvalidate(pd3dDevice);
 	}

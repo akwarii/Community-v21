@@ -287,14 +287,14 @@ void FLDBConsignmentSale::ToOneSaleInfo( nsConsignmentSale::FLOneSaleInfo & o_kO
 	__time64_t tExpired				= 0;
 	if( FLDateTimeToTimeT( tExpired, o_kOneSaleInfo.tmExpiredDate ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TM(%s) ]" ), FLTmToString( o_kOneSaleInfo.tmExpiredDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TM(%s) ]" ), ( FLTmToString( o_kOneSaleInfo.tmExpiredDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ) ).c_str() );
 	}
 
 	__time64_t tCurr				= 0;
 	const FLTm tmCurr				= DATE_TIMER().GetCurrentTime();
 	if( FLDateTimeToTimeT( tCurr, tmCurr ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TM(%s) ]" ), FLTmToString( tmCurr, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TM(%s) ]" ), ( FLTmToString( tmCurr, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ) ).c_str() );
 	}
 
 	o_kOneSaleInfo.dwRemainSec		= ( tExpired > tCurr ) ? ( DWORD )( tExpired - tCurr ) : 0;

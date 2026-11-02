@@ -5791,7 +5791,7 @@ void CDbManager::SnoopGuild( CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlap
 	FLTRACE_LOG( PROGRAM_NAME, _T( "DATABASESERVER.EXE\t// QM_SNOOPGUILD" ) );
 	// LOG_GAMEMASTER_STR '%s','%s','%s'
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
-	FLSPrintf( szQuery, _countof( szQuery ), "LOG_GAMEMASTER_STR  '@im_idPlayer=%07d',@iserverindex='%02d',@iszWords='%s',@im_idGuild='%06d'", idPlayer, g_appInfo.dwSys, strChat, idGuild );
+	FLSPrintf( szQuery, _countof( szQuery ), "LOG_GAMEMASTER_STR  '@im_idPlayer=%07d',@iserverindex='%02d',@iszWords='%s',@im_idGuild='%06d'", idPlayer, g_appInfo.dwSys, strChat.GetString(), idGuild );
 	if ( FALSE == pQueryLog->Exec( szQuery ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 }

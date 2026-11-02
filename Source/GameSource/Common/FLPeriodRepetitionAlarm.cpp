@@ -589,7 +589,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		script.GetToken();		//skip next
 		if( script.Token != "{" )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token.GetString() );
 			return;
 		}
 
@@ -625,13 +625,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				script.GetToken();	
 				const FLTm sDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	script.Token;							//","
 				script.GetToken();	
 				const FLTm eDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD  );	//end date
 				if( eDate == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();												//")"
 				RELEASE_ASSERT( script.Token == ")" );
@@ -667,13 +667,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				script.GetToken();	
 				data.startTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	script.Token;								//","
 				script.GetToken();	
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();												//")"
 				RELEASE_ASSERT( script.Token == ")" );
@@ -707,13 +707,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				script.GetToken();	
 				data.startTime		 = FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	script.Token;								//","
 				script.GetToken();	
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();												//")"
 				RELEASE_ASSERT( script.Token == ")" );
@@ -756,7 +756,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID FUNTION (\"%s\") ]" ), script.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID FUNTION (\"%s\") ]" ), script.Token.GetString() );
 			}
 		}
 

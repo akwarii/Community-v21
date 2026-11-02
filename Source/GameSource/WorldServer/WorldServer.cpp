@@ -308,7 +308,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	SetTimer( g_hMainWnd, 1, MIN( 60 ), NULL );	// 3600
 
 	CTime time = CTime::GetCurrentTime();
-	SetLogInfo( LOGTYPE_TIME, "%s", time.Format( "%Y/%m/%d %H:%M:%S" ) );
+	SetLogInfo( LOGTYPE_TIME, "%s", (LPCTSTR)( time.Format( "%Y/%m/%d %H:%M:%S" ) ) );
 
 	ShowWindow(hWnd, nCmdShow);
 	UpdateWindow(hWnd);
@@ -478,7 +478,7 @@ BOOL Script( LPCSTR lpszFileName )
 			s.GetToken();
 			if( !SetCurrentDirectory( s.Token ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Folder not found, %s" ), s.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Folder not found, %s" ), s.Token.GetString() );
 				return FALSE;
 			}
 		}

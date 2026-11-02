@@ -95,7 +95,7 @@ int APIENTRY AddKey( NPCDIALOG_INFO* pInfo, LPCTSTR szWord, LPCTSTR szKey, DWORD
 
 	if( HasKey( pInfo, strKey ) == FALSE ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddKey %s %s" ), pInfo->GetName(), strKey );
+		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddKey %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
 	}
 	__AddKey( pInfo->GetPcId(), strWord, strKey, dwParam );
@@ -115,7 +115,7 @@ int APIENTRY AddCondKey( NPCDIALOG_INFO* pInfo, LPCTSTR szWord, LPCTSTR szKey, D
 
 	if( HasKey( pInfo, strKey ) == FALSE ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "key error %s %s" ), pInfo->GetName(), strKey );
+		FLERROR_LOG( PROGRAM_NAME, _T( "key error %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
 	}
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
@@ -155,7 +155,7 @@ int APIENTRY AddAnswer( NPCDIALOG_INFO*  pInfo, LPCTSTR szWord, LPCTSTR szKey, D
 
 	if( HasKey( pInfo, strKey ) == FALSE ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddAnswer %s %s" ), pInfo->GetName(), strKey );
+		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddAnswer %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
 	}
 	return __AddAnswer( pInfo->GetPcId(), strWord, strKey, nParam1, nParam2 );
@@ -202,7 +202,7 @@ int APIENTRY AddQuestKey( NPCDIALOG_INFO* pInfo, int nQuest, LPCTSTR szKey )
 
 	if( HasKey( pInfo, strKey ) == FALSE ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddQuestKey %s %s" ), pInfo->GetName(), strKey );
+		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddQuestKey %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
 	}
 

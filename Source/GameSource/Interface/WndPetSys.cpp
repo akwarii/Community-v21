@@ -379,7 +379,7 @@ void CWndPetStatus::PaintFrame( C2DRender* p2DRender )
 				if( m_pPetElem->m_pPet->HasName() )
 					strName		= m_pPetElem->m_pPet->GetName();
 
-				FLSPrintf( szNameLevel, _countof( szNameLevel ), "%s", strName );
+				FLSPrintf( szNameLevel, _countof( szNameLevel ), "%s", strName.GetString() );
 				SetTitle( szNameLevel );
 				
 				p2DRender->SetFont( pOldFont );

@@ -1161,7 +1161,7 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		{
 			CString strMsg, strSec;
 			strSec.Format(prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_WAITSEC), ct.GetSeconds());
-			strMsg.Format("%s %s", m_szGuildCombatStr, strSec);				
+			strMsg.Format("%s %s", m_szGuildCombatStr, strSec.GetString());				
 			FLSPrintf( szMsg, _countof( szMsg ), strMsg );
 		}
 		else
@@ -2889,7 +2889,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 
 					strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
 
-					str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName );
+					str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName.GetString() );
 		
 					// Gauge output
 					CRect rect;
@@ -2914,7 +2914,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 					p2DRender->TextOut( point.x + 50, point.y - 18, str, COLOR_MONSTER );
 					
 					strTime.Format( prj.GetText(TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
-					str.Format("%s %s",prj.GetText(TID_GAME_EXP_COUTMSG0),strTime);
+					str.Format("%s %s",prj.GetText(TID_GAME_EXP_COUTMSG0),strTime.GetString());
 					
 					p2DRender->TextOut( rect.left, rect.top + 12, str );
 
@@ -3517,7 +3517,7 @@ void CWndWorld::OnInitialUpdate()
 		
 		if( !m_pTextureLogo[i].LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_ICON, str ), D3DCOLOR_XRGB(0,0,0), FALSE ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to load guild logo texture : %s" ), str );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to load guild logo texture : %s" ), str.GetString() );
 		}
 	}
 
@@ -9517,7 +9517,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					{
 						strTime.Format( prj.GetText( TID_MMI_BUFFTIME_MINUTE_SECOND01 ), ct.GetMinutes(), ct.GetSeconds() );						// min:sec
 					}
-					str.Format("\n%s%s",strTime,strTemp);
+					str.Format("\n%s%s",strTime.GetString(),strTemp.GetString());
 
 					RenderOptBuffTime( p2DRender, pInfo->pt, ct, D3DCOLOR_XRGB( 240, 240, 0 ) );
 				}
@@ -9609,7 +9609,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 							}
 						}
 
-						str.Format( "\n%s", strTime );
+						str.Format( "\n%s", strTime.GetString() );
 					}
 					else if( g_xSpecManager->GetSpecItem( pBuff->GetId() )->IsAbsoluteTime() == TRUE )
 					{
@@ -9635,7 +9635,7 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 							}
 						}
 
-						str.Format( "\n%s", strTime );
+						str.Format( "\n%s", strTime.GetString() );
 					}
 				}
 				break;
@@ -10946,7 +10946,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 		if( NULL == pWndBase->m_pTexture )
 		{
 			SAFE_DELETE( pWndBase );
-			FLERROR_LOG( PROGRAM_NAME, "Not found AdvButton img %s", lpWndApplet->strDefaultImg );
+			FLERROR_LOG( PROGRAM_NAME, "Not found AdvButton img %s", lpWndApplet->strDefaultImg.GetString() );
 			return;
 		}
 
@@ -10968,7 +10968,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 		if( NULL == pWndBase->m_pTexture )
 		{
 			SAFE_DELETE( pWndBase );
-			FLERROR_LOG( PROGRAM_NAME, "Not found AdvButton img %s", lpWndApplet->strDefaultImg );
+			FLERROR_LOG( PROGRAM_NAME, "Not found AdvButton img %s", lpWndApplet->strDefaultImg.GetString() );
 			return;
 		}
 

@@ -286,7 +286,7 @@ BOOL CWndMapEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				CString strUserMarkText = _T( "" );
 				strUserMarkText.Format( 
 					_T( "[%s:%d,%d]" ), 
-					pUserMarkPositionInfo->GetName(), 
+					(LPCTSTR)( pUserMarkPositionInfo->GetName() ), 
 					static_cast< int >( pUserMarkPositionInfo->GetPositionX() ), 
 					static_cast< int >( pUserMarkPositionInfo->GetPositionY() ) );
 				pUserMarkPositionInfo->GetPositionX();

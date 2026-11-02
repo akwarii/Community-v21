@@ -195,7 +195,7 @@ bool	FLExchange::LoadScript()
 		DWORD dwMenuID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
 		if( dwMenuID == NULL_ID || dwMenuID >= MAX_MOVER_MENU )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ MMI ID INVALID. MMI_ID:(%s) ]" ), kScanner.Token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MMI ID INVALID. MMI_ID:(%s) ]" ), kScanner.Token.GetString() );
 			return false;
 		}
 
@@ -221,7 +221,7 @@ bool	FLExchange::LoadScript()
 					if( dwTextID == NULL_ID )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ DESCRIPTION TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-							, szMMIID, kScanner.Token );
+							, szMMIID, kScanner.Token.GetString() );
 						return false;
 					}
 
@@ -256,7 +256,7 @@ bool	FLExchange::LoadScript()
 							if( dwTextID == NULL_ID )
 							{
 								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token );
+									, szMMIID, kScanner.Token.GetString() );
 								return false;
 							}
 
@@ -447,7 +447,7 @@ bool	FLExchange::LoadScript()
 							if( dwTextID == NULL_ID )
 							{
 								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token );
+									, szMMIID, kScanner.Token.GetString() );
 								return false;
 							}
 
@@ -694,7 +694,7 @@ bool	FLExchange::LoadScript()
 							if( dwTextID == NULL_ID )
 							{
 								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token );
+									, szMMIID, kScanner.Token.GetString() );
 								return false;
 							}
 

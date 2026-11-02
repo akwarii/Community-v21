@@ -59,7 +59,7 @@ BOOL FLAggroProp::Load()
 		script.GetToken();		//skip next
 		if( script.Token != "{" )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token.GetString() );
 			return FALSE;
 		}
 

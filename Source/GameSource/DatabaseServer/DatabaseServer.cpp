@@ -334,7 +334,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	g_MyTrace.Initialize( hWnd, "SquireD", RGB( 0xff, 0xff, 0xff ), RGB( 0x00, 0x00, 0x00 ) );
 
 	CTime time	= CTime::GetCurrentTime();
-	g_MyTrace.Add( 0, FALSE, "%s", time.Format( "%Y/%m/%d %H:%M:%S" ) );
+	g_MyTrace.Add( 0, FALSE, "%s", (LPCTSTR)( time.Format( "%Y/%m/%d %H:%M:%S" ) ) );
 	g_MyTrace.AddLine( '\0' );
 
 	ShowWindow(hWnd, nCmdShow);
@@ -508,7 +508,7 @@ BOOL Script( LPCSTR lpszFileName )
 				s.GetToken();
 				if( !SetCurrentDirectory( s.Token ) )
 				{
-					g_MyTrace.Add( FLMyTrace::Key( "status" ), FALSE, "Folder not found, %s", s.Token );
+					g_MyTrace.Add( FLMyTrace::Key( "status" ), FALSE, "Folder not found, %s", s.Token.GetString() );
 					return FALSE;
 				}
 			}

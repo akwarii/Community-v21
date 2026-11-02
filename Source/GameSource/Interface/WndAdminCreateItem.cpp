@@ -171,7 +171,7 @@ BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		{
 			CString str2;
 			str2 = pWndItemName->m_string;
-			string.Format( "/ci %s %d",str2, dwNum);
+			string.Format( "/ci %s %d",str2.GetString(), dwNum);
 
 			ParsingCommand( string.LockBuffer(), g_pPlayer );
 			string.UnlockBuffer();

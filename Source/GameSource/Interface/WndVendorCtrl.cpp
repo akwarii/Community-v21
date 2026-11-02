@@ -74,10 +74,10 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 	// Item name and price
 	CString strItem;
 	if( pItemElem->GetAbilityOption() )
-		strItem.Format( "%s +%d", pItemElem->GetName(), pItemElem->GetAbilityOption());
+		strItem.Format( "%s +%d", (LPCTSTR)( pItemElem->GetName() ), pItemElem->GetAbilityOption());
 	else
 	{
-		strItem.Format( "%s", pItemElem->GetName() );
+		strItem.Format( "%s", (LPCTSTR)( pItemElem->GetName() ) );
 	}
 	
 	int nLen	= strItem.GetLength();

@@ -1341,7 +1341,7 @@ BOOL CWndDiceGame::Process()
 					CString strPenya;
 					strPenya.Format("%d", m_nPrizePenya);
 					strPenya = GetNumberFormatEx(strPenya);
-					message.Format(prj.GetText( TID_GAME_DICEGAME_SUCCESS ), m_nDiceChoiceNum + 1, strPenya );				
+					message.Format(prj.GetText( TID_GAME_DICEGAME_SUCCESS ), m_nDiceChoiceNum + 1, strPenya.GetString() );				
 					PlayMusic( BGM_IN_FITUP );
 				}
 				else

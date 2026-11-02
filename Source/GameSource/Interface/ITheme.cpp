@@ -101,7 +101,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 {
 	CD3DFont* pNewFont( NULL );
 	pNewFont = new CD3DFont( strFontName, nFontSize, dwFlags );
-	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[Theme] Failed to create font [ %s ]."), strFontName );	
+	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[Theme] Failed to create font [ %s ]."), strFontName.GetString() );	
 
 	pNewFont->m_nOutLine	= nOutLine;
 	pNewFont->m_dwColor		= dwColor;
@@ -113,7 +113,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 	if( 0 == _tcslen( strFontID ) )
 	{
 		TCHAR szBuffer[256] = { NULL, };
-		_sntprintf_s(szBuffer, _countof(szBuffer), _TRUNCATE, _T("%s%d"), strFontName, nFontSize );
+		_sntprintf_s(szBuffer, _countof(szBuffer), _TRUNCATE, _T("%s%d"), strFontName.GetString(), nFontSize );
 		
 		m_mapFont.SetAt( szBuffer, pNewFont );
 		strResultFontID = szBuffer;
@@ -126,7 +126,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 
 	m_mapFont.Lookup( strFontID, (void*&)pConnectFont );
 
-	FLINFO_LOG( PROGRAM_NAME, _T("[Theme] Font created : font name - [%s], font size - [%u], font ID - [%s]"), strFontName, nFontSize, strFontID );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Theme] Font created : font name - [%s], font size - [%u], font ID - [%s]"), strFontName.GetString(), nFontSize, strFontID.GetString() );
 	return true;
 }
 

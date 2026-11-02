@@ -713,7 +713,7 @@ BOOL CWndGuideSystem::LoadGuide( LPCTSTR lpszFileName )
 				script.GetToken();	// }
 				while(*script.token  != '}')
 				{
-					guidestruct.m_strInput.Format("%s%s", guidestruct.m_strInput, script.token);
+					guidestruct.m_strInput.Format("%s%s", guidestruct.m_strInput.GetString(), script.token);
 					script.GetToken();	// }
 				}
 			}

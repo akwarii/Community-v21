@@ -58,7 +58,7 @@ void CWndTabCtrl::LoadTabTexture()
 	{
 		strTexture.Format( _T("WndTabTile%02d.bmp"), nIndex );
 		BOOL bResult = m_TextureTab[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create tab texture - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create tab texture - [ %s ]."), strTexture.GetString() );	
 
 		strTexture = _T("");
 	}
@@ -76,7 +76,7 @@ void CWndTabCtrl::LoadTabTexture()
 	{
 		strTexture.Format( _T("WndTabTile%d.bmp"), nIndex + 10 );
 		BOOL bResult = m_TextureTabSelect[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create selected tab texture - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create selected tab texture - [ %s ]."), strTexture.GetString() );	
 
 		strTexture = _T("");
 	}
@@ -568,10 +568,10 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create image [ %s ]."), strFileName );	
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create image [ %s ]."), strFileName.GetString() );	
 			
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load image [ %s ]."), strFileName );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load image [ %s ]."), strFileName.GetString() );	
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
@@ -653,10 +653,10 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName );	
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName.GetString() );	
 			
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName.GetString() );	
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}

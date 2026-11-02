@@ -545,7 +545,7 @@ void CWndQuest::InsertQuestItem( const DWORD dwQuestID, CDWordArray& raOldHeadQu
 				CString strState = _T( "" );
 				if( g_Option.m_bOperator || g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 					strState.Format( "(%d, %d)", lpQuest->m_nState, lpQuest->m_wId );
-				strFullQuestTitle.Format( "%s%s", strQuestTitle, strState );
+				strFullQuestTitle.Format( "%s%s", strQuestTitle.GetString(), strState.GetString() );
 				if( bCompleteQuest )
 					pQuestTreeCtrl->InsertItem( lpTreeElem, strFullQuestTitle, dwQuestID, TRUE )->m_dwColor = 0xffc0c0c0;
 				else
@@ -557,7 +557,7 @@ void CWndQuest::InsertQuestItem( const DWORD dwQuestID, CDWordArray& raOldHeadQu
 			}
 			else
 			{
-				strFullQuestTitle.Format( "%s", strQuestTitle );
+				strFullQuestTitle.Format( "%s", strQuestTitle.GetString() );
 				LPTREEELEM pFolderTreeElem = pQuestTreeCtrl->InsertItem( lpTreeElem, strFullQuestTitle, dwQuestID );
 				if( nNewQuestId != -1 && prj.m_aPropQuest.GetAt( nNewQuestId )->m_nHeadQuest == dwQuestID )
 				{
@@ -1040,7 +1040,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 		}
 		if( pQuestProp->m_dwEndCondPatrolWorld )
 		{
-			strTemp.Format( GETTEXT( TID_QUEST_PATROL ), prj.GetPatrolDestination( pQuestProp->m_dwPatrolDestinationID ) );
+			strTemp.Format( GETTEXT( TID_QUEST_PATROL ), (LPCTSTR)( prj.GetPatrolDestination( pQuestProp->m_dwPatrolDestinationID ) ) );
 			DWORD dwCompleteColor = 0;
 			if( lpQuest->m_bPatrol )
 			{
@@ -1341,7 +1341,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 		if( pQuestProp->m_szEndCondDlgCharKey[ 0 ] )
 		{
 			LPCHARACTER lpCharacter = prj.GetCharacter( pQuestProp->m_szEndCondDlgCharKey );
-			strTemp.Format( GETTEXT( TID_QUEST_DIALOG ), lpCharacter->m_strName );
+			strTemp.Format( GETTEXT( TID_QUEST_DIALOG ), lpCharacter->m_strName.GetString() );
 			pWndTreeCtrl->InsertItem( lpTreeElem, MakeString( strTemp, lpQuest->m_bDialog ), pQuestProp->m_DialogCharacterGoalData.m_dwGoalIndex, TRUE, FALSE, dwEndColor, dwSelectColor );
 		}
 		if( pQuestProp->m_szEndCondCharacter[ 0 ] )
@@ -1352,7 +1352,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 
 			if( lpCharacter )
 			{
-				strTemp.Format( GETTEXT( TID_QUEST_DESTINATION ), lpCharacter->m_strName );
+				strTemp.Format( GETTEXT( TID_QUEST_DESTINATION ), lpCharacter->m_strName.GetString() );
 				pWndTreeCtrl->InsertItem( lpTreeElem, strTemp, pQuestProp->m_MeetCharacterGoalData.m_dwGoalIndex, TRUE, FALSE, dwEndColor, dwSelectColor );
 	//sun: 13, Quest NPC location notification
 				if( bClick ) // Request coordinates only when updated by a click
@@ -1385,7 +1385,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 						{
 							if( g_pPlayer->GetItemNum( lpCharacter->m_anDstQuestItem.GetAt( j ) ) )
 							{
-								strTemp.Format( GETTEXT( TID_QUEST_DESTINATION ), lpCharacter->m_strName );
+								strTemp.Format( GETTEXT( TID_QUEST_DESTINATION ), lpCharacter->m_strName.GetString() );
 								i = 10;
 								pWndTreeCtrl->InsertItem( lpTreeElem, strTemp, 0, TRUE, FALSE, dwEndColor, dwSelectColor );
 								break;

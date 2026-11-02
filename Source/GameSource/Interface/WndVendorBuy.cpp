@@ -287,7 +287,7 @@ void CWndVendorBuy::OnChar(UINT nChar)
 			m_bIsFirst = TRUE;
 		}
 
-		(str != "0") ? str.Format("%s%c", str, nChar) : str.Format("%c", nChar);
+		(str != "0") ? str.Format("%s%c", str.GetString(), nChar) : str.Format("%c", nChar);
 		pWndStatic->SetTitle(str);
 	}
 	

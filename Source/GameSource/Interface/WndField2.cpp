@@ -10360,7 +10360,7 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 
 				strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
 
-				str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName );
+				str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName.GetString() );
 	
 				DrawObjectName( p2DRender, strName, COLOR_MONSTER );
 			}

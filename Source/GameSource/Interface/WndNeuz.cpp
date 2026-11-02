@@ -366,13 +366,13 @@ void CWndNeuz::AdditionalSkinTexture( LPWORD pDest, CSize size1, D3DFORMAT d3dFo
 	{
 		CString strTemp1 = m_strTexture.Left( m_strTexture.GetLength() - 6 );
 		CString strTemp2 = m_strTexture.Right( 4 );
-		strFileName.Format( "%s%02d%s", strTemp1, i, strTemp2 );
+		strFileName.Format( "%s%02d%s", strTemp1.GetString(), i, strTemp2.GetString() );
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[i] ) == FALSE )
 		{
 			lpImage[i] = new IMAGE;
 			lpImage[i]->size.cx = 99;
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[i] ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strFileName.GetString() );
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[i] );
 		}

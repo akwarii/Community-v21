@@ -157,7 +157,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	g_MyTrace.Initialize( hWnd, "SquireD", RGB( 0x00, 0x00, 0x00 ), RGB( 0xff, 0xff, 0xff ) );
 
 	CTime time	= CTime::GetCurrentTime();
-	g_MyTrace.Add( 0, FALSE, "%s", time.Format( "%Y/%m/%d %H:%M:%S" ) );
+	g_MyTrace.Add( 0, FALSE, "%s", (LPCTSTR)( time.Format( "%Y/%m/%d %H:%M:%S" ) ) );
 	g_MyTrace.AddLine( '\0' );
 
 	FLLOG_ADD_NETWORK( NETWORK_LOG_NAME );

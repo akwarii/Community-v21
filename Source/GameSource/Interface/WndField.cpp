@@ -7231,7 +7231,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_atexJobPannel[0] = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTex[0] ), m_atexJobPannel[0] ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[0] );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[0].GetString() );
 
 	}
 
@@ -7239,7 +7239,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_atexJobPannel[1] = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTex[1] ), m_atexJobPannel[1] ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[1] );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[1].GetString() );
 
 	}
 	AdjustWndBase();
@@ -14360,7 +14360,7 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
-					strDateTime.Format( prj.GetText( TID_GAME_MAIL_RECEIVE_DATE ), dt.Format() );
+					strDateTime.Format( prj.GetText( TID_GAME_MAIL_RECEIVE_DATE ), (LPCTSTR)( dt.Format() ) );
 					g_toolTip.PutToolTip( (DWORD)this, strDateTime, rect, point );
 				}
 			}		
@@ -14416,7 +14416,7 @@ void CWndPostReceive::OnMouseWndSurface( CPoint point )
 			{
 				ClientToScreen( &cpoint );
 				ClientToScreen( &rc );
-				strDateTime.Format( prj.GetText( TID_GAME_MAIL_RECEIVE_DATE ), dt.Format() );
+				strDateTime.Format( prj.GetText( TID_GAME_MAIL_RECEIVE_DATE ), (LPCTSTR)( dt.Format() ) );
 				g_toolTip.PutToolTip( (DWORD)this, strDateTime, rc, cpoint );
 			}
 			break;
@@ -15577,7 +15577,7 @@ void CWndGuildCombatState::OnInitialUpdate()
 void CWndGuildCombatState::InsertTitle( const char szTitle[] )
 {
 	CString strTitle;
-	strTitle.Format( "%s - %s", GetTitle(), szTitle );
+	strTitle.Format( "%s - %s", (LPCTSTR)( GetTitle() ), szTitle );
 	SetTitle( strTitle );
 }
 
@@ -15681,7 +15681,7 @@ void CWndGuildCombatState::OnDraw( C2DRender* p2DRender )
 		str3.Format(prj.GetText(TID_PK_LIMIT_MINUTE), m_ct.GetMinutes() );
 		str4.Format(prj.GetText(TID_PK_LIMIT_SECOND), m_ct.GetSeconds() );
 
-		str.Format( "%s %s %s %s", str1, str2, str3, str4 );
+		str.Format( "%s %s %s %s", str1.GetString(), str2.GetString(), str3, str4 );
 		pStatic->SetTitle(str);
 	}
 } 

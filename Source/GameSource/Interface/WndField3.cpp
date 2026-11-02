@@ -501,7 +501,7 @@ void CWndReawakening::ReceivedPacket_Sync( )
 	DATA kTempData( m_kSavedPacket.vecDummyRandomOption[ m_kSavedPacket.byDummyIndex ] );
 	CString strNotice;
 
-	strNotice.Format( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ), m_strSelectedOption, kTempData._strOption );
+	strNotice.Format( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ), m_strSelectedOption.GetString(), kTempData._strOption.GetString() );
 	g_WndMng.OpenMessageBox( strNotice.GetString() ); //prj.GetText( TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01 ) );	//Change complete
 
 	DWORD dwKeepingSlotItem = m_dwSlotItem;

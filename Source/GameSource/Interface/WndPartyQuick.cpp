@@ -243,9 +243,9 @@ void CWndPartyQuick::OnDraw( C2DRender* p2DRender )
 				strTemp2.Format( "%d", nLevel );
 
 			if(g_Party.IsLeader(nLeadMember)) //Leader Set must be bold...
-				strMember.Format( "%s. %s", strTemp2,pszPlayer );
+				strMember.Format( "%s. %s", strTemp2.GetString(),pszPlayer );
 			else
-				strMember.Format( "%s. %s", strTemp2,pszPlayer );
+				strMember.Format( "%s. %s", strTemp2.GetString(),pszPlayer );
 
 		}
 		//Member - Level, Name Draw

@@ -120,7 +120,7 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 
 	{
 		if( !IsEmpty(strFileName) )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s texture bitmap" ), strPath );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s texture bitmap" ), strPath.GetString() );
 	}
 
 	// Check whether there is an empty slot.

@@ -268,7 +268,7 @@ BOOL CWorld::LoadPatrol()
 	CString strLandName = m_szFileName;
 	CString strLandTemp;
 	strLandName.Delete( strLandName.GetLength() - 4, 4 );
-	strLandTemp.Format( "%s%s.pat", m_szFilePath, strLandName );
+	strLandTemp.Format( "%s%s.pat", m_szFilePath, strLandName.GetString() );
 	return CPatrolPath::GetInstance()->LoadPatrol( strLandTemp );
 }
 
@@ -296,7 +296,7 @@ BOOL CWorld::LoadObject()
 	CString strLandName = m_szFileName;
 	CString strLandTemp;
 	strLandName.Delete( strLandName.GetLength() - 4, 4 );
-	strLandTemp.Format( "%s%s.dyo", m_szFilePath, strLandName );
+	strLandTemp.Format( "%s%s.dyo", m_szFilePath, strLandName.GetString() );
 	CResFile file;
 
 	if( file.Open( strLandTemp,"rb" ) == FALSE )
@@ -782,7 +782,7 @@ BOOL CWorld::LoadRegion()
 	CString strLandName = m_szFileName;
 	CString strLandTemp;
 	strLandName.Delete( strLandName.GetLength() - 4, 4 );
-	strLandTemp.Format( "%s%s.rgn", m_szFilePath, strLandName );
+	strLandTemp.Format( "%s%s.rgn", m_szFilePath, strLandName.GetString() );
 
 	CScript s;
 	if( s.Load( strLandTemp, FALSE ) )
@@ -833,7 +833,7 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 	{
 		for( int x = 0; x < m_nLandWidth; x++ )
 		{
-			strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName, x , y );
+			strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName.GetString(), x , y );
 
 			CFileIO f;
 			if( f.Open( strLandTemp, "rb" ) )
@@ -967,7 +967,7 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 				{
 					//! gmpbigsun : pLand has already been allocated; why was it not deleted;;;
 
-					strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName, j , i );
+					strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName.GetString(), j , i );
 					pLand = new CLandscape;
 					pLand->m_nWorldX = j * MAP_SIZE;
 					pLand->m_nWorldY = i * MAP_SIZE;

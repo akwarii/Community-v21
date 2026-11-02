@@ -649,7 +649,7 @@ void CWndVendorMessage::AddChattingMemver(LPCTSTR lpszName)
 		str.Format( prj.GetText(TID_GAME_VENCHATIN), lpszName );
 
 		CString strMessage;
-		strMessage.Format( "#cffff0000%s\n", str );
+		strMessage.Format( "#cffff0000%s\n", str.GetString() );
 		
 		m_wndInfo.AddString( strMessage );
 		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();	
@@ -666,7 +666,7 @@ void CWndVendorMessage::WriteBuyInfo(char *pBuyerName, CString strItem, int nIte
 		str.Format( prj.GetText(TID_GAME_BUY_INFO), pBuyerName, (LPSTR)(LPCSTR)strItem, nItemNum, nTotalCost);
 
 		CString strMessage;
-		strMessage.Format( "#cff0000ff%s\n", str );
+		strMessage.Format( "#cff0000ff%s\n", str.GetString() );
 		
 		m_wndInfo.AddString( strMessage );
 		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();
@@ -682,7 +682,7 @@ void CWndVendorMessage::RemoveChattingMemver(LPCTSTR lpszName)
 		str.Format( prj.GetText(TID_GAME_VENCHATOUT), lpszName );
 
 		CString strMessage;
-		strMessage.Format( "#cffff0000%s\n", str );
+		strMessage.Format( "#cffff0000%s\n", str.GetString() );
 		
 		m_wndInfo.AddString( strMessage );
 		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();

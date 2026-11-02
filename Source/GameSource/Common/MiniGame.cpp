@@ -330,7 +330,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 
 	char szTemp[32] = {0,};
-	FLSPrintf( szTemp, _countof( szTemp ), "ALPHABET_USE_%s", strWord );
+	FLSPrintf( szTemp, _countof( szTemp ), "ALPHABET_USE_%s", strWord.GetString() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), szTemp );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold() + m_nPayPenya;
@@ -686,7 +686,7 @@ BOOL CMiniGame::Load_Alphabet()
 			if( it != mapQuestion.end() )
 				Alpabet.strQuestion = it->second;
 			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token.GetString() );
 			
 			s.GetToken();	// {
 			s.GetToken();

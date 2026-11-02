@@ -108,7 +108,7 @@ void CScript::LoadString( void )
 		CString str	= Token;
 		if( str.Find( "IDS", 0 ) != 0 )
 		{
-			FLINFO_LOG( PROGRAM_NAME, _T( "LoadString: %s" ), m_strFileName );
+			FLINFO_LOG( PROGRAM_NAME, _T( "LoadString: %s" ), m_strFileName.GetString() );
 			GetToken();
 			continue;
 		}
@@ -116,7 +116,7 @@ void CScript::LoadString( void )
 		
 		bool bResult = m_mapString.insert( std::map<std::string, std::string>::value_type( (LPCTSTR)str, (LPCTSTR)Token ) ).second;
 		if( !bResult )
-			FLERROR_LOG( PROGRAM_NAME, _T( "string error: %s" ), str );
+			FLERROR_LOG( PROGRAM_NAME, _T( "string error: %s" ), str.GetString() );
 
 		CScanner::GetToken();
 	}
@@ -138,9 +138,9 @@ void CScript::SntxErr( LPCTSTR lpszHeader, int /*error*/)
 	str[i] = 0; 
 	CString string; 
 	if( lpszHeader )
-		string.Format( "FileName %s(%d) : %s : %s", m_strFileName, GetLineNum(), lpszHeader, str );
+		string.Format( "FileName %s(%d) : %s : %s", m_strFileName.GetString(), GetLineNum(), lpszHeader, str );
 	else
-		string.Format( "FileName %s(%d) : %s", m_strFileName, GetLineNum(), str );
+		string.Format( "FileName %s(%d) : %s", m_strFileName.GetString(), GetLineNum(), str );
 
 	FLERROR_LOG( PROGRAM_NAME, string );
 	GoMark();
@@ -344,7 +344,7 @@ void CScript::PreScan()
 				}
 				
 				if( m_defines.insert(std::make_pair( Token, eNum ) ).second == false )
-					FLTRACE_LOG( PROGRAM_NAME, _T( "Enum %s dup." ), Token );
+					FLTRACE_LOG( PROGRAM_NAME, _T( "Enum %s dup." ), Token.GetString() );
 				eNum++;
 			} 
 			while(*token!='}');
@@ -428,7 +428,7 @@ void CScript::ExecDefine()
 
 	if( m_defines.insert(std::make_pair( str, n ) ).second == false )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "define %s dup" ), Token);
+		FLTRACE_LOG( PROGRAM_NAME, _T( "define %s dup" ), Token.GetString());
 	}
 }
 

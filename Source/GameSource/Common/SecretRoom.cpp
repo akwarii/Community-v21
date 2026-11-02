@@ -389,7 +389,7 @@ void CSecretRoomMng::SecretRoomOpen()
 			continue;
 		
 		CString strTemp;
-		strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_CONTOPEN ), CContinent::GetInstance()->GetContinentName( it->first ) );
+		strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_CONTOPEN ), (LPCTSTR)( CContinent::GetInstance()->GetContinentName( it->first ) ) );
 		g_DPCoreClient.SendCaption( strTemp );
 		
 		bOpen = TRUE;
@@ -522,10 +522,10 @@ void CSecretRoomMng::SetLineUpOpenWnd( FLWSUser* pUser )
 		if( nIndex != NULL_ID )
 			pUser->AddSecretRoomLineUpOpenWnd( pSRCont->m_vecSecretRoomTender[nIndex].vecLineUpMember );
 		else
-			pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDERGUILD, "\"%s\"", CContinent::GetInstance()->GetContinentName( nCont ) );
+			pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDERGUILD, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( nCont ) ) );
 	}
 	else
-		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", CContinent::GetInstance()->GetContinentName( nCont ) );
+		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( nCont ) ) );
 }
 
 // Participant composition application
@@ -551,7 +551,7 @@ void CSecretRoomMng::SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMem
 	if( pSRCont && pSRCont->m_nState == SRCONT_OPEN )
 		pSRCont->SetContLineUp( pUser, vecLineUpMemeber );
 	else
-		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", CContinent::GetInstance()->GetContinentName( nCont ) );
+		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( nCont ) ) );
 
 }
 
@@ -609,7 +609,7 @@ void CSecretRoomMng::SetTeleportSecretRoom( FLWSUser* pUser )
 	if( pSRCont && pSRCont->m_nState != SRCONT_CLOSE )
 		pSRCont->SetTeleportSecretRoomCont( pUser );
 	else
-		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", CContinent::GetInstance()->GetContinentName( nCont ) );
+		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTOPENCONT, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( nCont ) ) );
 }
 
 void CSecretRoomMng::SetSecretRoomKill( DWORD dwWorldId, DWORD dwMonsterId )
@@ -730,7 +730,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 				if( m_dwRemainTime < dwTick || (DWORD)( m_nFailedGuild ) >= m_vecSecretRoomTender.size() )
 				{
 					CString strTemp;
-					strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_NOWINNER ), CContinent::GetInstance()->GetContinentName( m_nContinent ) );
+					strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_NOWINNER ), (LPCTSTR)( CContinent::GetInstance()->GetContinentName( m_nContinent ) ) );
 					g_DPCoreClient.SendCaption( strTemp );
 					SetContCloseWait();
 				}
@@ -881,7 +881,7 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 	int nIndex = GetTenderGuild( pUser->m_idGuild );
 	if( nIndex == NULL_ID )
 	{
-		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDERGUILD, "\"%s\"", CContinent::GetInstance()->GetContinentName( m_nContinent ) );
+		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDERGUILD, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( m_nContinent ) ) );
 		return;
 	}
 	
@@ -1200,7 +1200,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 						CString strTemp;
 						if( pGuild )
 							strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_WINNER ),
-								CContinent::GetInstance()->GetContinentName( m_nContinent ), pGuild->m_szGuild );
+								(LPCTSTR)( CContinent::GetInstance()->GetContinentName( m_nContinent ) ), pGuild->m_szGuild );
 						
 						g_DPCoreClient.SendCaption( strTemp );
 						SetContCloseWait();

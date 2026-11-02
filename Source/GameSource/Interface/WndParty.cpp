@@ -713,7 +713,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 
 		if( !bSummary )
 		{
-			strTemp.Format( "%s", strClass );
+			strTemp.Format( "%s", strClass.GetString() );
 			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// Leader, member
 			strTemp.Format( "%s", pMember->GetJobString() );
 			p2DRender->TextOut( nString3rd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );			// Job
@@ -750,7 +750,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 		
 		if( !bSummary )
 		{
-			strTemp.Format( "%s", strClass );
+			strTemp.Format( "%s", strClass.GetString() );
 			p2DRender->TextOut( nString2nd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor);
 			strTemp.Format( "%s",prj.m_aJob[nJob].szName);
 			p2DRender->TextOut( nString3rd_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor);
@@ -780,7 +780,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 		strName+="...";								// Add ...
 	}
 
-	strTemp.Format("%s",strName);
+	strTemp.Format("%s",strName.GetString());
 	p2DRender->TextOut( nString4th_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );
 }
 

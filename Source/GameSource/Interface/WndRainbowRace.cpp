@@ -1861,7 +1861,7 @@ void CWndRRMiniGameStopWatch::SetTargetTime(DWORD dwTargetTime)
 		strUSec.Format("0%d", nUSec);
 
 
-	strText.Format("%s : %s", strSec, strUSec);
+	strText.Format("%s : %s", strSec.GetString(), strUSec.GetString());
 
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC3);
 	if(pWndStatic)

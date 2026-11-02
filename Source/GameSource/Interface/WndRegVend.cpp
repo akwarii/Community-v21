@@ -459,7 +459,7 @@ void CWndRegVend::OnChar(UINT nChar)
 		if(str != "0") 
 		{
 			if(strlen(str) <= 9)
-				str.Format("%s%c", str, nChar);
+				str.Format("%s%c", str.GetString(), nChar);
 		}
 		else
 			str.Format("%c", nChar);

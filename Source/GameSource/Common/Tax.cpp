@@ -737,15 +737,15 @@ void CTaxDBController::PayTaxToPost()
 			{
 			case TAX_SALES :
 				FLSPrintf( szMailTitle, _countof( szMailTitle ), prj.GetText(TID_GAME_TAX_PAY_SALES_TITLE),
-					CContinent::GetInstance()->GetContinentName(it->first) );
+					(LPCTSTR)( CContinent::GetInstance()->GetContinentName(it->first) ) );
 				break;
 			case TAX_PURCHASE :
 				FLSPrintf( szMailTitle, _countof( szMailTitle ), prj.GetText(TID_GAME_TAX_PAY_PURCHASE_TITLE),
-					CContinent::GetInstance()->GetContinentName(it->first) );
+					(LPCTSTR)( CContinent::GetInstance()->GetContinentName(it->first) ) );
 				break;
 			case TAX_ADMISSION :
 				FLSPrintf( szMailTitle, _countof( szMailTitle ), prj.GetText(TID_GAME_TAX_PAY_ADMISSION_TITLE),
-					CContinent::GetInstance()->GetContinentName(it->first) );
+					(LPCTSTR)( CContinent::GetInstance()->GetContinentName(it->first) ) );
 				break;
 			} // switch
 			char strDate[100]={0,};

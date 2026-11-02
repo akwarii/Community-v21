@@ -190,7 +190,7 @@ HRESULT CTailEffectBelt::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTST
 								D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, &m_pTexture );
 	if( hr == E_FAIL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), MakePath( DIR_MODELTEX, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), (LPCTSTR)( MakePath( DIR_MODELTEX, szFileName ) ) );
 		m_bActive = FALSE;
 	}
 	 

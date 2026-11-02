@@ -903,7 +903,7 @@ void CWndSecretRoomOfferState::OnInitialUpdate()
 void CWndSecretRoomOfferState::InsertTitle( const char szTitle[] )
 {
 	CString strTitle;
-	strTitle.Format( "%s - %s", GetTitle(), szTitle );
+	strTitle.Format( "%s - %s", (LPCTSTR)( GetTitle() ), szTitle );
 	SetTitle( strTitle );
 }
 
@@ -995,7 +995,7 @@ void CWndSecretRoomOfferState::OnDraw( C2DRender* p2DRender )
 		str3.Format(prj.GetText(TID_PK_LIMIT_MINUTE), m_ct.GetMinutes() );
 		str4.Format(prj.GetText(TID_PK_LIMIT_SECOND), m_ct.GetSeconds() );
 
-		str.Format( "%s %s %s %s", str1, str2, str3, str4 );
+		str.Format( "%s %s %s %s", str1.GetString(), str2.GetString(), str3.GetString(), str4.GetString() );
 		pStatic->SetTitle(str);
 	}
 } 
@@ -2046,9 +2046,9 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 					strTemp2.Format( "%d", nLevel );
 
 				if(i==0) //GuildMaster Set must be bold...
-					strMember.Format( "%s. %s", strTemp2, pPlayerData->szPlayer );
+					strMember.Format( "%s. %s", strTemp2.GetString(), pPlayerData->szPlayer );
 				else
-					strMember.Format( "%s. %s", strTemp2, pPlayerData->szPlayer );
+					strMember.Format( "%s. %s", strTemp2.GetString(), pPlayerData->szPlayer );
 			}
 			//Member - Level, Name Draw
 			//Long names become ...

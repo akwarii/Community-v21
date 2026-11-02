@@ -379,7 +379,7 @@ CString CModelObject::GetMotionFileName( const CString& rstrMotion ) const
 	if( m_pBone == NULL || m_pModelElem == NULL )
 		return strBoneFileName;
 
-	strBoneFileName.Format( _T("%s_%s_%s.ani"), s_szRoot[ m_pModelElem->m_dwType ], m_pModelElem->getName(), rstrMotion );
+	strBoneFileName.Format( _T("%s_%s_%s.ani"), s_szRoot[ m_pModelElem->m_dwType ], m_pModelElem->getName(), rstrMotion.GetString() );
 	return strBoneFileName;
 }
 
@@ -653,7 +653,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 	pObject3D = g_Object3DMng.LoadObject3D( m_pd3dDevice, szFileName );
 	if( pObject3D == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), MakePath( DIR_MODEL, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), (LPCTSTR)( MakePath( DIR_MODEL, szFileName ) ) );
 		return FAIL;
 	}
 
@@ -698,7 +698,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 	if( pObject3D->GetGMOBJECT() == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Crashed : file name read %s" ), MakePath( DIR_MODEL, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Crashed : file name read %s" ), (LPCTSTR)( MakePath( DIR_MODEL, szFileName ) ) );
 		return FAIL;
 	}
 	

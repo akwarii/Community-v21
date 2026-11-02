@@ -279,7 +279,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 		if( pData->_dwType[0] && pData->_dwType[1] )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] The script tree data has more than one type.\n Only one type may exist." ) );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle.GetString() );
 			SAFE_DELETE( pData );
 			FLASSERT( 0 );
 		}
@@ -287,7 +287,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 		if( NULL == pData->_dwType[0] && NULL == pData->_dwType[1] )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] The script tree data has no type." ) );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle.GetString() );
 			SAFE_DELETE( pData );
 			FLASSERT( 0 );
 		}
@@ -297,7 +297,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 			std::pair< mapTreeDataIter, bool > rst = m_mapTreeData.insert( mapTreeDataContainer::value_type( pData->_dwKey, pData ) );
 			if( false == rst.second )
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[Flyff Piece System] Duplicate ID. Insert failed! ID - [%u], Title - [%s]", pData->_dwKey, pData->_strTitle );
+				FLERROR_LOG( PROGRAM_NAME, "[Flyff Piece System] Duplicate ID. Insert failed! ID - [%u], Title - [%s]", pData->_dwKey, pData->_strTitle.GetString() );
 				FLASSERT( 0 );
 				SAFE_DELETE( pData );
 			}

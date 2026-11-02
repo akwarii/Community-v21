@@ -47,7 +47,7 @@ void CWndEditChat::OnSetFocus(CWndBase* pOldWnd)
 				if(  pWndChat->m_strCharName.IsEmpty() )
 					string.Format( "/w " );
 				else
-					string.Format( "/w %s ", pWndChat->m_strCharName );
+					string.Format( "/w %s ", pWndChat->m_strCharName.GetString() );
 				SetString( string );
 			}
 			else
@@ -2522,7 +2522,7 @@ BOOL CFLWndChatNotice::Process()
 		{
 			if(m_vecNotice.size() > 0)
 			{
-				str.Format("%s",m_vecNotice[0]);
+				str.Format("%s",m_vecNotice[0].GetString());
 			}
 		}				
 	}	

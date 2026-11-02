@@ -742,7 +742,7 @@ HRESULT CPartsFireDragon::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( hr == E_FAIL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), MakePath( DIR_SFXTEX, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), (LPCTSTR)( MakePath( DIR_SFXTEX, szFileName ) ) );
 	}
 	return S_OK;
 }

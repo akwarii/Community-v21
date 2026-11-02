@@ -3191,7 +3191,7 @@ void CWndBeautyShopConfirm::OnInitialUpdate()
 		TotalCost = pWndBeautyShop->m_nHairCost + pWndBeautyShop->m_nHairColorCost;
 		strNum.Format("%d", TotalCost);
 		strText.Format("%s %s %s %s %s %s", prj.GetText(TID_GAME_SHOP_CHOICE), prj.GetText(TID_GAME_CHANGE_HAIR), prj.GetText(TID_GAME_SHOP_COST),
-			GetNumberFormatEx(strNum), prj.GetText(TID_GAME_SHOP_PENYA), prj.GetText(TID_GAME_CHANGE_HAIR_QUESTION) );
+			(LPCTSTR)( GetNumberFormatEx(strNum) ), prj.GetText(TID_GAME_SHOP_PENYA), prj.GetText(TID_GAME_CHANGE_HAIR_QUESTION) );
 	}
 	else if(m_ParentId == APP_BEAUTY_SHOP_SKIN)
 	{
@@ -3199,7 +3199,7 @@ void CWndBeautyShopConfirm::OnInitialUpdate()
 		TotalCost = pWndFaceShop->m_nCost;
 		strNum.Format("%d", TotalCost);
 		strText.Format("%s %s %s %s %s %s", prj.GetText(TID_GAME_SHOP_CHOICE), prj.GetText(TID_GAME_CHANGE_FACE), prj.GetText(TID_GAME_SHOP_COST),
-			GetNumberFormatEx(strNum), prj.GetText(TID_GAME_SHOP_PENYA), prj.GetText(TID_GAME_CHANGE_FACE_QUESTION) );
+			(LPCTSTR)( GetNumberFormatEx(strNum) ), prj.GetText(TID_GAME_SHOP_PENYA), prj.GetText(TID_GAME_CHANGE_FACE_QUESTION) );
 	}
 
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );

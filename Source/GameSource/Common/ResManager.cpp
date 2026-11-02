@@ -121,7 +121,7 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 				if( ((LPWNDCTRL)pWndApplet->ptrCtrlArray.GetAt( z ) )->strDefine == pWndCtrl->strDefine )
 				{
 					CString string;
-					string.Format( "ID conflict in %s %s ", pWndApplet->strDefine, pWndCtrl->strDefine );
+					string.Format( "ID conflict in %s %s ", pWndApplet->strDefine.GetString(), pWndCtrl->strDefine.GetString() );
 					AfxMessageBox( string );
 				}
 			}

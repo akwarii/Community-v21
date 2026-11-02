@@ -206,7 +206,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 		script.GetToken();		//skip next
 		if( script.Token != "{" )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token.GetString() );
 			return;
 		}
 
@@ -288,7 +288,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				const FLTm sDate	= FLStringToFLTm( strStartDate.c_str(), ( strStartDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token.GetString() );
 					RELEASE_BREAK;
 				}
 
@@ -299,7 +299,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				FLTm eDate			= FLStringToFLTm( strEndDate.c_str(), ( strEndDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );	//end date
 				if( eDate == INVALID_DATETIME )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token.GetString() );
 					RELEASE_BREAK;
 				}
 
@@ -307,7 +307,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				{
 					if( FLAddDateTime( eDate, FLTm::ONE_DAY_SECOND ) == FALSE )							
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate 2(%s) ]" ), script.Token );
+						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate 2(%s) ]" ), script.Token.GetString() );
 						RELEASE_BREAK;
 					}
 				}
@@ -502,7 +502,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN(%s) ]" ), script.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN(%s) ]" ), script.Token.GetString() );
 				RELEASE_BREAK;
 			}
 		}

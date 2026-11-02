@@ -220,7 +220,7 @@ void CDbManager::ChangeQuestUpdate( CQuery* pQuery )
 		CString	strQuest	= (*i).second.c_str();
 		strQuest.Replace( "'", " " );
 		FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'I4', %d,'%s'",
-			(*i).first, strQuest );
+			(*i).first, strQuest.GetString() );
 		
 		if( FALSE == pQuery->Exec( szSQL ) )
 		{

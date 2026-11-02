@@ -203,7 +203,7 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 		{
 			lpImage = new IMAGE;
 			if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), m_strTexture ), lpImage ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), m_strTexture );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), m_strTexture.GetString() );
 			m_strWndTileMap.SetAt( m_strTexture, lpImage );
 		}
 		///////////////////////////////////////////////////////
@@ -223,12 +223,12 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 	{
 		CString strTemp1 = strTile.Left( strTile.GetLength() - 6 );
 		CString strTemp2 = strTile.Right( 4 );
-		strFileName.Format( "%s%02d%s", strTemp1, i, strTemp2 );
+		strFileName.Format( "%s%02d%s", strTemp1.GetString(), i, strTemp2.GetString() );
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[i] ) == FALSE )
 		{
 			lpImage[i] = new IMAGE;
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[i] ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open2 failed" ), strFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open2 failed" ), strFileName.GetString() );
 			m_strWndTileMap.SetAt( strFileName, lpImage[i] );
 		}
 	}

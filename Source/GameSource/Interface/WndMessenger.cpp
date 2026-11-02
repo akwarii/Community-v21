@@ -1081,7 +1081,7 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					CString strFormat = pWndText->m_string;					
 					pWndText->m_string.GetTextFormat(strFormat);
 					CString string;
-					string.Format( "/say \"%s\" %s", m_strPlayer, strFormat );
+					string.Format( "/say \"%s\" %s", m_strPlayer.GetString(), strFormat.GetString() );
 					
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
@@ -1098,7 +1098,7 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					pWndText->m_string.GetTextFormat(strFormat);
 
 					CString string;
-					string.Format( "/say \"%s\" %s", m_strPlayer, strFormat );					
+					string.Format( "/say \"%s\" %s", m_strPlayer.GetString(), strFormat.GetString() );					
 					
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
@@ -1153,7 +1153,7 @@ void CWndMessageNote::OnInitialUpdate()
 	m_pEdit->SetNativeMode();
 	m_pEdit->SetFocus();
 	CString strTitle;
-	strTitle.Format( "%s - %s", GetTitle(), m_szName );
+	strTitle.Format( "%s - %s", (LPCTSTR)( GetTitle() ), m_szName );
 	SetTitle( strTitle );
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();

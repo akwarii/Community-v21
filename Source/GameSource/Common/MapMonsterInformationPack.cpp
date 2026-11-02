@@ -18,7 +18,7 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 	CScript scanner;
 	if( scanner.Load( strFileName ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), strFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), strFileName.GetString() );
 		return FALSE;
 	}
 
@@ -87,7 +87,7 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 		{
 			if( dwCount >= m_dwNumber )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), strFileName, m_dwNumber, dwCount );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), strFileName.GetString(), m_dwNumber, dwCount );
 				return FALSE;
 			}
 			int nCount = 0;
@@ -110,7 +110,7 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 					{
 						if( dwCount >= m_dwNumber )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), strFileName, m_dwNumber, dwCount );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), strFileName.GetString(), m_dwNumber, dwCount );
 							return FALSE;
 						}
 

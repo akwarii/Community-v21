@@ -2620,7 +2620,7 @@ void CWndMgr::ParsingChat( CString string )
 //sun: 12, Tutorial improvement
 	CWndGuideSystem* pWndGuide = NULL;
 	pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-	if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.strInput.Format("%s", string); 
+	if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.strInput.Format("%s", string.GetString()); 
 
 	string.TrimLeft( ' ' );
 	if( string.IsEmpty() == TRUE )
@@ -3123,9 +3123,9 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 		{
 			strstr.Format( prj.GetText(TID_GAME_SKILLDIS), pskill->GetProp()->szName, pSkillProp->dwReqSkillLevel1 );
 			if( pskill->dwLevel < pSkillProp->dwReqSkillLevel1 )
-				str.Format( "\n#cffff0000%s#nc", strstr );
+				str.Format( "\n#cffff0000%s#nc", strstr.GetString() );
 			else
-				str.Format( "\n%s#nc", strstr );
+				str.Format( "\n%s#nc", strstr.GetString() );
 			string += str;
 		}
 	}
@@ -3137,9 +3137,9 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 		{
 			strstr.Format( prj.GetText(TID_GAME_SKILLDIS), pskill->GetProp()->szName, pSkillProp->dwReqSkillLevel2 );
 			if( pskill->dwLevel < pSkillProp->dwReqSkillLevel2 )
-				str.Format( "\n#cffff0000%s#nc", strstr );
+				str.Format( "\n#cffff0000%s#nc", strstr.GetString() );
 			else
-				str.Format( "\n%s#nc", strstr );
+				str.Format( "\n%s#nc", strstr.GetString() );
 			string += str;
 		}
 	}
@@ -3148,9 +3148,9 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 
 //sun: 10th Succession system Neuz, World, Trans
 	if( g_pPlayer->GetLevel() < (int)( pSkillProp->dwReqDisLV ) && dwLevel <= 0 && !g_pPlayer->IsMaster() && !g_pPlayer->IsHero() )
-		str.Format( "\n#cffff0000%s#nc", strstr );
+		str.Format( "\n#cffff0000%s#nc", strstr.GetString() );
 	else
-		str.Format( "\n%s", strstr );
+		str.Format( "\n%s", strstr.GetString() );
 	string += str;
 
 	if( strcmp( pSkillProp->szCommand, "=" ) )
@@ -3561,13 +3561,13 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 
 #ifdef __ENCHANT_BARUNA16
 	if( pItemElem->GetProp()->IsBaruna() )
-		stredit.Format("             %s", strTemp);
+		stredit.Format("             %s", strTemp.GetString());
 	else
 #endif //__ENCHANT_BARUNA16
 	if( pItemElem->GetProp()->IsUltimate() ) //Margin for the Ultimate icon
-		stredit.Format("             %s", strTemp);
+		stredit.Format("             %s", strTemp.GetString());
 	else
-		stredit.Format("%s", strTemp);
+		stredit.Format("%s", strTemp.GetString());
 
 	pEdit->AddString( stredit, dwColorbuf, ESSTY_BOLD );
 	
@@ -3666,7 +3666,7 @@ void CWndMgr::PutItemResist( FLItemElem* pItemElem, CEditString* pEdit )
 		if( !str.IsEmpty() )
 		{
 			BOOL bBold = FALSE;
-			strTemp.Format( "\n%s%+d", str, pItemElem->m_nResistAbilityOption );
+			strTemp.Format( "\n%s%+d", str.GetString(), pItemElem->m_nResistAbilityOption );
 			if( pItemElem->m_nResistSMItemId != 0 )
 				bBold = TRUE;
 
@@ -3678,7 +3678,7 @@ void CWndMgr::PutItemResist( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 	else
 	{
-		strTemp.Format( "\n%s %s%d", str, prj.GetText(TID_SKILL_BUFFICONLEVEL01), pItemElem->GetProp()->dwItemLV );
+		strTemp.Format( "\n%s %s%d", str.GetString(), prj.GetText(TID_SKILL_BUFFICONLEVEL01), pItemElem->GetProp()->dwItemLV );
 		pEdit->AddString( strTemp, dwResistColor );
 	}
 }
@@ -3978,7 +3978,7 @@ void CWndMgr::PutEnchantOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 			if( psa->nBlock > 0 )
 			{
 				str = prj.GetText( TID_GAME_TOOLTIPBLOCKRATE );
-				strTemp.Format( "\n%s+%d%%", str, (int)psa->nBlock );
+				strTemp.Format( "\n%s+%d%%", str.GetString(), (int)psa->nBlock );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwEnchantOption );
 			}
 			if( psa->nMaxHitPointRate > 0 )

@@ -311,7 +311,7 @@ void CPartyQuestProcessor::SetPartyQuest( int nQuestId, int nState, int ns, int 
 		}
 	}
 
-	FLINFO_LOG( LOG_START_PARTY_QUEST_INFO, _T( "%s%s%s" ), strDateTime, strQuestInfo, strMemberName );
+	FLINFO_LOG( LOG_START_PARTY_QUEST_INFO, _T( "%s%s%s" ), strDateTime.GetString(), strQuestInfo.GetString(), strMemberName.GetString() );
 	////////////////////////////////////////////////////////////////////////////////////////////
 }
 

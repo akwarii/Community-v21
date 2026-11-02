@@ -195,7 +195,7 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 			FLDropSet & kDropSet		= kDropSetMng.m_vecDropSet.at( nLastDropSet_Index );
 			if( strItemID != "NONE" && kDropSet.Check_Item( dwItemID, nQuestID ) == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ FAIL - CHECK ITEM : strItemID(%s) line(%d) ]" ), strItemID, line );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ FAIL - CHECK ITEM : strItemID(%s) line(%d) ]" ), strItemID.c_str(), line );
 			}
 
 			if( nItemCountMax <= 0 )

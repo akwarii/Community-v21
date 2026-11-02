@@ -363,7 +363,7 @@ BOOL CTElection::Restore( CQuery* pQuery )
 	if( !GetBegin() || GetState() == eExpired )	// If it is the first run or an expired election
 	{
 		PrepareNext();
-		if( !pQuery->Execute( "uspElectionInitialize %d, %d, %s", g_appInfo.dwSys, GetId(), CTElection::ttos( GetBegin() ) ) )
+		if( !pQuery->Execute( "uspElectionInitialize %d, %d, %s", g_appInfo.dwSys, GetId(), (LPCTSTR)( CTElection::ttos( GetBegin() ) ) ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionInitialize" ) );
 			return FALSE;

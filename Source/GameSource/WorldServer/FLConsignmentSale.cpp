@@ -144,7 +144,7 @@ void FLConsignmentSale_Spec::loadVendibleWorldList()
 	{
 		if( dwWorldID == WI_WORLD_NONE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%s) ]" ), script.Token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%s) ]" ), script.Token.GetString() );
 			continue;
 		}
 

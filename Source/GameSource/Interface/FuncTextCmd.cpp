@@ -1338,7 +1338,7 @@ BOOL TextCmd_GuildStat( CScanner & scanner )
 	if( strstat == "notice" )
 	{
 		scanner.GetToken();
-		FLTRACE_LOG( PROGRAM_NAME, _T( "guild notice:%s" ), scanner.Token);
+		FLTRACE_LOG( PROGRAM_NAME, _T( "guild notice:%s" ), scanner.Token.GetString());
 		g_DPCoreClient.SendGuildStat( pUser, GUILD_STAT_NOTICE, (DWORD)(LPCTSTR)scanner.Token);
 	}
 	else
@@ -3142,12 +3142,12 @@ BOOL TextCmd_PartyInvite( CScanner& scanner )
 		}
 		else
 		{
-			pUser->AddDefinedText( TID_DIAG_0060, "\"%s\"", scanner.Token );
+			pUser->AddDefinedText( TID_DIAG_0060, "\"%s\"", scanner.Token.GetString() );
 		}
 	}
 	else
 	{
-		pUser->AddDefinedText( TID_DIAG_0061, "\"%s\"", scanner.Token );
+		pUser->AddDefinedText( TID_DIAG_0061, "\"%s\"", scanner.Token.GetString() );
 	}
 #endif // __WORLDSERVER
 
@@ -3169,11 +3169,11 @@ BOOL TextCmd_GuildInvite( CScanner& scanner )
 			g_DPSrvr.InviteCompany( pUser, pUser2->GetId() );
 		}
 		else
-			pUser->AddDefinedText( TID_DIAG_0060, "\"%s\"", scanner.Token );
+			pUser->AddDefinedText( TID_DIAG_0060, "\"%s\"", scanner.Token.GetString() );
 	}
 	else
 	{
-		pUser->AddDefinedText( TID_DIAG_0061, "\"%s\"", scanner.Token );
+		pUser->AddDefinedText( TID_DIAG_0061, "\"%s\"", scanner.Token.GetString() );
 	}
 #endif // __WORLDSERVER
 
@@ -3948,7 +3948,7 @@ BOOL TextCmd_QuestState( CScanner & s )
 			pUser	= g_xWSUserManager->GetUserByPlayerID( idPlayer );
 		if( pUser == NULL )
 		{
-			pAdmin->AddDefinedText( TID_DIAG_0061, "%s", s.Token );
+			pAdmin->AddDefinedText( TID_DIAG_0061, "%s", s.Token.GetString() );
 			return TRUE;
 		}
 	}
@@ -4015,7 +4015,7 @@ BOOL TextCmd_RemoveQuest( CScanner & s )
 			pUser	= g_xWSUserManager->GetUserByPlayerID( idPlayer );
 		if( pUser == NULL )
 		{
-			pAdmin->AddDefinedText( TID_DIAG_0061, "%s", s.Token );
+			pAdmin->AddDefinedText( TID_DIAG_0061, "%s", s.Token.GetString() );
 			return TRUE;
 		}
 	}
@@ -5249,10 +5249,10 @@ BOOL TextCmd_CampusInvite( CScanner& s )
 		}
 
 		else
-			pRequest->AddDefinedText( TID_DIAG_0061, "\"%s\"", s.Token );
+			pRequest->AddDefinedText( TID_DIAG_0061, "\"%s\"", s.Token.GetString() );
 	}
 	else
-		pRequest->AddDefinedText( TID_DIAG_0060, "\"%s\"", s.Token );
+		pRequest->AddDefinedText( TID_DIAG_0060, "\"%s\"", s.Token.GetString() );
 #endif // __WORLDSERVER
 
 	return TRUE;
@@ -5272,7 +5272,7 @@ BOOL TextCmd_RemoveCampusMember( CScanner& s )
 		CCampusHelper::GetInstance()->OnRemoveCampusMember( pRequest, idTarget );
 		
 	else
-		pRequest->AddDefinedText( TID_DIAG_0060, "\"%s\"", s.Token );
+		pRequest->AddDefinedText( TID_DIAG_0060, "\"%s\"", s.Token.GetString() );
 
 #endif // __WORLDSERVER
 	return TRUE;

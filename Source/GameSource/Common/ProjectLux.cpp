@@ -442,7 +442,7 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 					return FALSE;
 			} else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d sector block name is strange (%s)" ), szFileName, script.GetLineNum(), nVal, script.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d sector block name is strange (%s)" ), szFileName, script.GetLineNum(), nVal, script.Token.GetString() );
 				return FALSE;
 			}
 		} else

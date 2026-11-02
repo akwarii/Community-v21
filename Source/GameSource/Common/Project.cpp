@@ -2704,7 +2704,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		MoverProp* pProp = GetMoverProp( nVal );
 		if(pProp == NULL)
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "Base property %s that must exist in MoverAddProp is missing. %s" ), script.Token );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "Base property %s that must exist in MoverAddProp is missing. %s" ), script.Token.GetString() );
 			continue;
 		}
 
@@ -3204,7 +3204,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 					const bool bResult = lpCharacter->m_mapTeleportMenu.insert( std::map< DWORD, T_WORLD_POSITION >::value_type( nMMI, kPos ) ).second;
 					if( bResult == false )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ EXIST MENU INDEX. NPC(%s), MMI_ID(%d) ]" ), strName, nMMI );
+						FLERROR_LOG( PROGRAM_NAME, _T( "[ EXIST MENU INDEX. NPC(%s), MMI_ID(%d) ]" ), strName.GetString(), nMMI );
 						return FALSE;
 					}
 				}

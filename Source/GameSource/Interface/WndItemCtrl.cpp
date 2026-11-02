@@ -1250,7 +1250,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			/// Item links also use colors, so they get filtered out.
 			/// As below, handle item links so that $a, $na do not filter them.
 			DWORD dwItemNameTextColor = g_WndMng.GetItemTitleTextColor( pItemElem );
-			strFullItemName.Format( _T( "$a$i%x%0.8d%0.4d<%s>$ni$na" ), dwItemNameTextColor, g_pPlayer->m_idPlayer, pItemElem->m_dwObjId, strItemName );
+			strFullItemName.Format( _T( "$a$i%x%0.8d%0.4d<%s>$ni$na" ), dwItemNameTextColor, g_pPlayer->m_idPlayer, pItemElem->m_dwObjId, strItemName.GetString() );
 			
 			//Attempting an item link
 			//gmpbigsun(100719)_WKG BEGIN: The sender of a chat string posts the text to the chat window immediately on the client side when Enter is pressed

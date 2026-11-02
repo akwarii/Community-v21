@@ -174,7 +174,7 @@ BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 						if( pItemProp )
 						{
 							char lpString[260]	= { 0, };
-							FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_ERROR_SUMMONFRIEND_NOITEM ), pItemProp->szName, string );
+							FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_ERROR_SUMMONFRIEND_NOITEM ), pItemProp->szName, string.GetString() );
 							g_WndMng.PutString( lpString, NULL, prj.GetTextColor( TID_ERROR_SUMMONFRIEND_NOITEM ) );
 						}					
 					}
