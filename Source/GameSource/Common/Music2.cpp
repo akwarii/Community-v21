@@ -8,7 +8,11 @@
 #define _MUSIC_LIB_MILES	0		//use Miles lib
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
 
+#ifdef  __USE_SOUND_LIB_FMOD
+#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD ) 
+#else
 #define __MUSIC_LIB  ( _MUSIC_LIB_MILES ) 
+#endif
 
 //-------------------------------------------------------------------------------------------
 // Miles
@@ -288,7 +292,10 @@ void InitCustomSound( BOOL bEnable )
 	g_Dig = AIL_open_digital_driver( 44100, 16, MSS_MC_USE_SYSTEM_CONFIG, 0 );
 	if( !g_Dig )
 	{
+#ifdef __BUILD_FOR_MSGBOX
+#else
 		MessageBox(0,AIL_last_error(),"Music initialize error",MB_OK);		
+#endif 
 		FLERROR_LOG( PROGRAM_NAME, _T( "AIL_open_digital_driver error, Music init error" ) );
 	}
 

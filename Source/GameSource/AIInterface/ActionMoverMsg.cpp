@@ -39,11 +39,15 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 	{
 	// Peace mode, stand in place!
 	case OBJMSG_STAND:
+#ifdef __Y_INTERFACE_VER3
+		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
+#else //__Y_INTERFACE_VER3
 #ifdef KEYBOARD_SET
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
 #else
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) )	// Stand in place when moving forward/backward.
 #endif
+#endif //__Y_INTERFACE_VER3
 		{
 			ResetState( OBJSTA_MOVE_ALL );
 			m_vDelta.x = m_vDelta.z = 0;
@@ -80,11 +84,15 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 	case OBJMSG_STOP:
 	case OBJMSG_ASTOP:
+#ifdef __Y_INTERFACE_VER3
+		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
+#else //__Y_INTERFACE_VER3
 #ifdef KEYBOARD_SET
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
 #else
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) )	// Stand in place when moving forward/backward.
 #endif	// KEYBOARD_SET
+#endif //__Y_INTERFACE_VER3
 		{
 			ResetState( OBJSTA_MOVE_ALL );		
 			m_vDelta.x = m_vDelta.z = 0;
@@ -956,6 +964,50 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		
 		switch( nParam1 )
 		{
+#ifdef __BS_DEATH_ACTION
+		case OBJMSG_DAMAGE:
+		case OBJMSG_DAMAGE_FORCE:
+		{
+			int rAngle = 0;
+			int rPower = 0;
+			int nCase = rand() % 6;
+			if( nCase < 3 )
+			{
+				rAngle = -2;
+				rPower = 10 + rand() % 50;
+			}
+			else if( nCase < 4 )
+			{
+				rAngle = 10;
+				rPower = 10 + rand() % 50;
+			}
+			else if( nCase < 5 )
+			{
+				rAngle = 50;
+				rPower = 10 + rand() % 50;
+			}
+			else
+			{
+				rAngle = rand() % 30;
+				rPower = rand() % 200;
+			}
+			
+			if( OBJMSG_DAMAGE_FORCE == nParam1 )
+				rPower += 50;
+		
+			CMover *pAttacker = (CMover *)nParam2;
+			SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_FLY );
+			pMover->SetMotion( MTI_DMGFLY, ANILOOP_CONT );
+			if( pAttacker )
+			{
+				float faddPower = rPower * 0.01f;
+				float faddAngle = (float)( rAngle );
+
+				DoDamageFly( pAttacker->GetAngle(), 100.0f + faddAngle, 0.05f + faddPower );	// Send flying in the direction the attacker is facing.
+			}
+		}
+		break;
+#else
 		case OBJMSG_DAMAGE_FORCE:	// If it died from a strong attack, fly away and die
 			{
 				CMover *pAttacker = (CMover *)nParam2;
@@ -966,6 +1018,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			}
 			break;
 		case OBJMSG_DAMAGE:		// If it died from normal damage, just collapse and die
+#endif
 		default:	
 			SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );
 			pMover->SetMotion( MTI_DIE1, ANILOOP_CONT );

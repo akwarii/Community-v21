@@ -31,7 +31,11 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 	// Peace mode, broom waits in place
 	case OBJMSG_STAND:
 		{
+#ifdef __Y_INTERFACE_VER3
+			if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
+#else //__Y_INTERFACE_VER3
 			if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) )	// Stand in place when moving forward/backward.
+#endif //__Y_INTERFACE_VER3
 			{
 				ResetState( OBJSTA_MOVE_ALL );		
 			}
@@ -61,11 +65,15 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 
 	case OBJMSG_STOP:		
 	case OBJMSG_ASTOP:
+#ifdef __Y_INTERFACE_VER3
+		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
+#else //__Y_INTERFACE_VER3
 #ifdef KEYBOARD_SET
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
 #else
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) )	// Stand in place when moving forward/backward.
 #endif	// KEYBOARD_SET
+#endif //__Y_INTERFACE_VER3
 		{
 			pMover->ClearDest();				// Clear target coordinates.
 			SendActMsg( OBJMSG_ACC_STOP );		// Stop acceleration

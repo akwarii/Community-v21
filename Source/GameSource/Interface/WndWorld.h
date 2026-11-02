@@ -205,6 +205,9 @@ class CWndWorld : public CWndNeuz
 	BOOL m_bFreeMove;
 	BOOL m_bFlyMove;
 	BOOL m_bSelectTarget;
+#ifdef __VRCAMERA
+	BOOL m_bCameraMode;
+#endif
 	BOOL		m_bViewMap;
 
 public:

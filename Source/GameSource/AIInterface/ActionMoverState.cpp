@@ -94,6 +94,110 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 
+#ifdef __Y_INTERFACE_VER3		
+		// Forward-left
+	case OBJSTA_LMOVE:
+		{
+			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+				break;		// If movement is prohibited, just return.
+//sun: 10th Succession system	Neuz, World, Trans
+			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
+
+			FLOAT fT = pMover->GetAngle();
+			fT += 90.0f;
+			if( fT > 360.0f )
+				fT -= 360.0f;
+
+			fT = D3DXToRadian(fT);
+
+			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
+			{				
+				m_vDelta.x	= sinf( fT ) * (fSpeed/4.0f);
+				m_vDelta.z	= -cos( fT ) * (fSpeed/4.0f);
+
+				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
+				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
+				else
+					pMover->SetMotion( MTI_WALK );		// Just walk
+			}
+			else
+			{
+				if( pMover->m_dwTypeFlag & OBJTYPE_FLYING )
+				{
+					FLOAT fAngXZ = pMover->GetAngle();
+					FLOAT fAngH  = pMover->GetAngleX();
+					AngleToVector( &m_vDelta, fAngXZ, -fAngH, fSpeed );
+				}
+				else
+				{
+					m_vDelta.x = sinf(fT) * fSpeed;
+					m_vDelta.z = -cosf(fT) * fSpeed;
+				}
+
+				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
+				pMover->SetMotion( MTI_RUN );
+			}
+#ifdef __CLIENT		
+			if( pMover->IsNPC() )
+				if( pModel->IsAttrHit() )
+					GetWorld()->m_pCamera->SetQuake( 15 );
+#endif // CLIENT
+		}
+		break;
+
+		// Forward-right
+	case OBJSTA_RMOVE:
+		{
+			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+				break;		// If movement is prohibited, just return.
+
+//sun: 10th Succession system	Neuz, World, Trans
+			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
+
+			FLOAT fT = pMover->GetAngle();
+			fT -= 90.0f;
+			if( fT < 0 )
+				fT += 360.0f;
+
+			fT = D3DXToRadian(fT);			
+			
+			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
+			{
+				m_vDelta.x = sinf(fT) * (fSpeed/4.0f);		// Walking....
+				m_vDelta.z = -cosf(fT) * (fSpeed/4.0f);
+				
+				if( GetState() != OBJSTA_RMOVE )	break;		// Motion only plays while moving forward
+				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
+					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
+				else
+					pMover->SetMotion( MTI_WALK );		// Just walk
+			}
+			else
+			{
+				if( pMover->m_dwTypeFlag & OBJTYPE_FLYING )
+				{
+					FLOAT fAngXZ = pMover->GetAngle();
+					FLOAT fAngH  = pMover->GetAngleX();
+					AngleToVector( &m_vDelta, fAngXZ, -fAngH, fSpeed );
+				}
+				else
+				{
+					m_vDelta.x = sinf(fT) * fSpeed;
+					m_vDelta.z = -cosf(fT) * fSpeed;
+				}
+
+				if( GetState() != OBJSTA_RMOVE )		break;		// Motion only plays while moving forward
+				pMover->SetMotion( MTI_RUN );
+			}
+#ifdef __CLIENT	
+			if( pMover->IsNPC() )
+				if( pModel->IsAttrHit() )
+					GetWorld()->m_pCamera->SetQuake( 15 );
+#endif // CLIENT
+		}
+		break;
+#endif //__Y_INTERFACE_VER3
 
 	// Forward
 	case OBJSTA_FMOVE:

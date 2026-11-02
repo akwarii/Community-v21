@@ -120,6 +120,13 @@ BOOL CWndAllCharBlockBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 					pWndSelectChar->Destroy();
 				}
 				g_dpCertified.SendCertify();
+#ifdef __Gameguard
+
+#ifdef _USE_XTRAP
+#else
+				GetNProtect()->Send( (LPCSTR)g_Neuz.m_szAccount );
+#endif
+#endif
 				g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_LOGIN );
 				CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_LOGIN );
 			}
@@ -606,6 +613,14 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 
 				g_Neuz.m_certifySiteValue = 0;
 				g_dpCertified.SendCertify();
+#ifdef __Gameguard
+#ifdef _USE_XTRAP
+//				SOCKET sClient	= socket( AF_INET, SOCK_STREAM, IPPROTO_TCP );
+//				XTrap_C_SetUserInfoEx( g_Option.m_szAccount, "", "","",0,sClient );
+#else 
+				GetNProtect()->Send( (LPCSTR)g_Neuz.m_szAccount );
+#endif //_USE_XTRAP
+#endif
 
 				g_WndMng.OpenCustomBox( NULL, new CWndConnectingBox );
 				break;
@@ -1616,6 +1631,9 @@ BOOL CWndSelectChar::Process()
 
 #ifdef _USE_XTRAP
 #else
+#ifdef __Gameguard
+		GetNProtect()->Send( (LPCSTR)g_Neuz.m_szAccount );
+#endif
 #endif
 		g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_LOGIN );
 		CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_LOGIN );
@@ -1841,7 +1859,11 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			
 			//pModel->FrameMove();
 			D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 			pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 			::SetTransformView( matView );
 			::SetTransformProj( matProj );
 
@@ -1937,6 +1959,9 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				}
 			}
 
+#ifdef __YENV
+			SetLightVec( D3DXVECTOR3( 0.0f, 0.0f, 1.0f ) );
+#endif //__YENV
 			
 			pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 
@@ -2220,6 +2245,12 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				Destroy();
 				g_dpCertified.SendCertify();
 
+#ifdef __Gameguard
+#ifdef _USE_XTRAP
+#else
+				GetNProtect()->Send( (LPCSTR)g_Neuz.m_szAccount );
+#endif
+#endif
 
 				g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_LOGIN );
 				CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_LOGIN );
@@ -2732,7 +2763,11 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	
 	m_pModel->FrameMove();
 	D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 	pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 

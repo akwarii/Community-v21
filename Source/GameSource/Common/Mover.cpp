@@ -3746,7 +3746,11 @@ void CMover::ProcessWalkSound()
 {
 	if( IsPlayer() && !( IsMode( TRANSPARENT_MODE ) ) )
 	{
+#ifdef __Y_INTERFACE_VER3
+		if( m_pActMover->GetMoveState() & OBJSTA_FMOVE || m_pActMover->GetMoveState() & OBJSTA_LMOVE || m_pActMover->GetMoveState() & OBJSTA_RMOVE )
+#else //__Y_INTERFACE_VER3
 		if( m_pActMover->GetMoveState() & OBJSTA_FMOVE )							
+#endif //__Y_INTERFACE_VER3
 		{
 			CModelObject*	pModel = (CModelObject*)m_pModel;
 			if( pModel->IsAttrHit() )

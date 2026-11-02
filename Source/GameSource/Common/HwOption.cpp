@@ -132,6 +132,10 @@ void COption::Init()
 	m_nSfxLevel = 5;	
 #endif
 
+#ifdef __YENV
+	m_bExitChange = FALSE;
+	m_bSpecBump = TRUE;
+#endif //__YENV
 
 	m_bDamageRender = FALSE;
 	
@@ -830,6 +834,13 @@ int COption::Load( LPCTSTR szFileName )
 			scan.GetTokenEx();
 			FLStrcpy( m_IPAddress, _countof( m_IPAddress ), scan.Token );
 		}
+#ifdef __YENV
+		else
+		if( scan.Token == _T( "SpecBumpEffect" ) )
+		{
+			m_bSpecBump = scan.GetNumber();
+		}
+#endif //__YENV
 		else
 		if( scan.Token == _T( "DamageRender" ) )
 		{
@@ -1005,6 +1016,12 @@ int	COption::Save( LPCTSTR szFileName )
 	_ftprintf(fp, _T( "ChatFilter5 %d\n" ), m_dwChatFilter[5] );
 	_ftprintf(fp, _T( "ChatFilterEtc %d\n" ), m_dwChatFilterEtc );
 
+#ifdef __YENV
+	if( m_bExitChange )
+		_ftprintf(fp, _T( "SpecBumpEffect %d\n" ), !m_bSpecBump );
+	else
+		_ftprintf(fp, _T( "SpecBumpEffect %d\n" ), m_bSpecBump );	
+#endif //__YENV
 
 	_ftprintf(fp, _T( "ip \"%s\"\n" ), m_IPAddress);
 	_ftprintf(fp, _T( "DamageRender %d\n" ), m_bDamageRender );

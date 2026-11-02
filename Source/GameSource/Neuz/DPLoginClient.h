@@ -51,6 +51,9 @@ public:
 
 	void	OnPing( CAr & ar );
 	void	OnAuthQuery( CAr & ar );
+#ifdef __gameguard
+	void	OnAuthQueryVer30( CAr & ar );
+#endif
 
 	void	OnLoginNumPad( CAr & ar );
 	void	OnLoginProtect( CAr & ar );

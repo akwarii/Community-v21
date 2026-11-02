@@ -1450,9 +1450,16 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 		if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 		{
 			m_idGuildCloak = pItemElem->m_idGuild;			// Receive the guild id embedded in the cloak.
+#ifdef __XCLOAK
+			m_pCloakTexture = g_GuildTexture.LoadGuildTexture( pItemElem->m_idGuild );
+#endif
 		} 
 		else
 		{
+#ifdef __XCLOAK
+			m_pCloakTexture = NULL;
+			m_idGuildCloak = 0;			// Receive the guild id embedded in the cloak.
+#endif
 		}
 	}
 
@@ -1517,8 +1524,14 @@ BOOL CMover::DoFakeEquip( const EQUIP_INFO & rEquipInfo, BOOL bEquip, int nPart,
 	{
 		if( pProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 		{
+#ifdef __XCLOAK
+			m_pCloakTexture = g_GuildTexture.LoadGuildTexture( m_idGuildCloak );
+#endif
 		} else
 		{
+#ifdef __XCLOAK
+			m_pCloakTexture = NULL;
+#endif
 		}
 	}
 
@@ -1578,6 +1591,9 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				{
 					if( pItemElem )		// Server / client (active mover)
 						m_idGuildCloak = pItemElem->m_idGuild;
+ #ifdef __XCLOAK
+					m_pCloakTexture = g_GuildTexture.LoadGuildTexture( m_idGuildCloak );
+ #endif
 				}
 				if( pItemElem )
 					m_aEquipInfo[i].nOption	= pItemElem->GetAttrOption();

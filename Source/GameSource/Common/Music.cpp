@@ -25,7 +25,11 @@
 #define _MUSIC_LIB_MILES	0		//use Miles lib
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
 
+#ifdef  __USE_SOUND_LIB_FMOD
+#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD ) 
+#else
 #define __MUSIC_LIB  ( _MUSIC_LIB_MILES ) 
+#endif
 
 #if ( __MUSIC_LIB == _MUSIC_LIB_MILES )
 

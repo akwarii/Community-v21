@@ -524,7 +524,10 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
 		//return DXTRACE_ERR_MSGBOX( TEXT("DirectSoundCreate8"), hr );
 		m_bSuccess = FALSE;
 
+#ifdef __BUILD_FOR_MSGBOX
+#else
 		MessageBox( hWnd, "DirectSound init failed", "DirectSound", MB_OK );
+#endif
 		return E_FAIL;
 	}
         
@@ -534,7 +537,10 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
 	{
         //return DXTRACE_ERR_MSGBOX( TEXT("SetCooperativeLevel"), hr );
 		m_bSuccess = FALSE;
+#ifdef __BUILD_FOR_MSGBOX
+#else
 		MessageBox( hWnd, "DirectSound init failed", "DirectSound", MB_OK );
+#endif
 		return E_FAIL;
 	}
     
@@ -543,7 +549,10 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
 	{
         //return DXTRACE_ERR_MSGBOX( TEXT("SetPrimaryBufferFormat"), hr );
 		m_bSuccess = FALSE;
+#ifdef __BUILD_FOR_MSGBOX
+#else
 		MessageBox( hWnd, "SetPrimaryBufferFormat", "DirectSound", MB_OK );
+#endif
 		return E_FAIL;
 	}
 

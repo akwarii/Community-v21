@@ -159,6 +159,25 @@ public:
 	D3DXVECTOR3				m_vCursorPos;
 	FLItemElem*				m_pCreateMonItem;
 
+#ifdef __YENV
+	LPD3DXEFFECT			m_pEffect;
+	D3DXHANDLE				m_hTechnique;
+	D3DXHANDLE				m_hmWVP;
+	D3DXHANDLE				m_hvLightDir;
+
+	D3DXHANDLE				m_hTexDiffuse;
+	D3DXHANDLE				m_hTexBump;
+	D3DXHANDLE				m_hTexSpecular;
+
+	D3DXHANDLE				m_hvEyePos;
+	D3DXHANDLE				m_hvFog;
+	D3DXHANDLE				m_hvEye;
+	D3DXHANDLE				m_hvDiffuse;
+	D3DXHANDLE				m_hvSpecual;	
+	D3DXHANDLE				m_hvAmbient;
+	
+	LPDIRECT3DTEXTURE9		m_pEnvTex;
+#endif //__YENV	
 
 	CWndBase* pOldModalWindow;
 

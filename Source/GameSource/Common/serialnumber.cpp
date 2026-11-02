@@ -357,7 +357,11 @@ private:
 
 CSerialNumber*	CSerialNumber::GetInstance()
 {
+#ifdef	__MANAGED_SERIALNUMBER
+	static	CManagedSerialNumber	sSerialNumber;
+#else
 	static	CRandomSerialNumber		sSerialNumber;
+#endif
 
 	return &sSerialNumber;
 }

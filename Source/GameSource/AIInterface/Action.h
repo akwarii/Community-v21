@@ -194,11 +194,15 @@ public:
 	BOOL			IsRun() { return ((m_dwStateFlag & OBJSTAF_WALK) == 0) ? TRUE : FALSE; }
 	BOOL			IsWalk() { return (m_dwStateFlag & OBJSTAF_WALK) ? TRUE : FALSE; }
 	BOOL			IsAction() { return (m_dwState & OBJSTA_ACTION_ALL) ? TRUE : FALSE; }
+#ifdef __Y_INTERFACE_VER3
+	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }  
+#else //__Y_INTERFACE_VER3
 #ifdef KEYBOARD_SET
 	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }  
 #else
 	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT ) ? TRUE : FALSE; }  	
 #endif	// KEYBOARD_SET
+#endif //__Y_INTERFACE_VER3
 	
 	BOOL			IsActJump()		{ return m_dwState & OBJSTA_JUMP_ALL; }
 	BOOL			IsActAttack()		{ return m_dwState & OBJSTA_ATK_ALL; }

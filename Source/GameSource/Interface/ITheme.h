@@ -187,6 +187,31 @@ public:
 	BOOL								m_bNudeSkin;
 
 
+#ifdef __FLYFF_INITPAGE_EXT
+
+	public:
+
+		CWorld*							m_pTitleWorld;
+		BOOL							m_bLoadTerrainScript;
+		BOOL							m_bRenderTitleWorld;
+
+		CTexture*						m_pFlyffLogo;
+		CTexture*						m_pGameGrade;
+		CTexture*						m_pAeonLogo;
+		CTexture*						m_pGalaLogo;
+
+		DWORD							m_dwTexturAlpha1;
+		DWORD							m_dwTexturAlpha2;
+
+		DWORD							m_dwStartTime;
+		DWORD							m_dwEndTime;
+		BOOL							m_bStartCameraWork;
+	 
+
+		void							ReadTitleWorld();
+		void							DestoryTitleWorld();
+
+#endif 
 
 
 };

@@ -25,6 +25,15 @@ CUser::CUser( DPID dpid )
 
 	//////////////////////////////////////////////////////////////////////////
 	//	BEGIN100616
+#ifdef __gameguard
+	if( g_dpLoginSrvr.IsUseGameGuard() == true )
+	{
+		m_nWrite	= m_nRead	= 0;
+		SetAuth( FALSE );		// Not authenticated
+		m_csa.Init( true );
+	}
+	else
+#endif
 	{
 		SetAuth( TRUE );		// Authenticated
 	}
@@ -47,6 +56,9 @@ CUser::CUser( DPID dpid )
 
 CUser::~CUser()
 {
+#ifdef __gameguard
+	m_csa.Close();
+#endif
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -254,6 +266,75 @@ void CUserMng::DestroyAbnormalPlayer( void )
 // ggauth.dll
 
 // Function called periodically for checking on the server
+#ifdef __gameguard
+void CUserMng::CheckAll()
+{
+	time_t	t	= time( NULL );
+	CMclAutoLock	Lock( m_AddRemoveLock );
+
+	for( C2User::iterator i = m_dpid2User.begin(); i != m_dpid2User.end(); ++i )
+	{
+		CUser* pUser	= i->second;
+		if( pUser->GetAuth() )		// Check those who have been authenticated
+		{
+			if( pUser->m_tAuth < t )
+			{
+				//////////////////////////////////////////////////////////////////////////
+				//	BEGIN100616	WARNINGCODE
+				if( pUser->GetConnectLevel() == CL_DEVELOPMENT )
+				{
+					FLINFO_LOG( PROGRAM_NAME, _T( "pUser [%s][%d] is CL_DEVELOPMENT." ), pUser->m_pKey, pUser->m_idPlayer );
+					pUser->m_tAuth	= t + AUTH_PERIOD;
+				}
+				else
+				{
+					UINT32 uReturnedPacketSize = 0;
+					const UINT32 uReturn = pUser->m_csa.Get( &uReturnedPacketSize );
+					if( uReturn < 3000 ) {
+						if( 0 < uReturnedPacketSize ) {
+							if( uReturnedPacketSize <= 4096 ) {
+								pUser->m_nWrite++;
+								pUser->m_tAuth	= t + AUTH_PERIOD;
+								BEFORESEND( ar, PACKETTYPE_AUTHQUERY_VER30 );
+								ar << uReturnedPacketSize;
+								ar.Write( (void*)pUser->m_csa.packet, uReturnedPacketSize );
+								SEND( ar, &g_dpLoginSrvr, pUser->m_dpid );
+							}
+							else {
+								FLERROR_LOG( PROGRAM_NAME, _T( "[NPROTECT] invalid data : uReturnedPacketSize (%d)" ), uReturnedPacketSize );
+							}
+						}
+						else {
+							FLWARNING_LOG( PROGRAM_NAME, _T( "[NPROTECT] invalid data : uReturnedPacketSize (%d)" ), uReturnedPacketSize );
+						}
+					}
+					else {
+						FLERROR_LOG( PROGRAM_NAME, _T( "[NPROTECT] failed create CS certification query. playerID:(%d), uReturn:(%d)" ), pUser->m_idPlayer, uReturn );
+						g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
+					}
+
+// 					DWORD dwError	= pUser->m_csa.GetAuthQuery();
+// 					if( dwError == ERROR_SUCCESS )
+// 					{
+// 						pUser->m_nWrite++;
+// 						pUser->m_tAuth	= t + AUTH_PERIOD;
+// 						BEFORESEND( ar, PACKETTYPE_AUTHQUERY );
+// 						ar.Write( (void*)&pUser->m_csa.m_AuthQuery, sizeof(GG_AUTH_DATA) );
+// 						SEND( ar, &g_dpLoginSrvr, pUser->m_dpid );
+// 					}
+// 					else
+// 					{
+// 						FLERROR_LOG( PROGRAM_NAME, _T( "CSAUTH//0//%d, %d, %d//%d, %d, %d, %d" ), dwError, pUser->m_nWrite, pUser->m_nRead, pUser->m_csa.m_AuthQuery.dwIndex, pUser->m_csa.m_AuthQuery.dwValue1, pUser->m_csa.m_AuthQuery.dwValue2, pUser->m_csa.m_AuthQuery.dwValue3 );
+// 						g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
+// 					}
+				}
+				//	END100616	WARNINGCODE
+				//////////////////////////////////////////////////////////////////////////
+			}
+		}
+	}
+}
+#endif
 #ifdef _xtrap
 void CUserMng::XTrapUpdate()
 {

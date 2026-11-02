@@ -37,6 +37,9 @@
 #include <SecretRoom.h>		
 #include <GuildHouse.h>
 
+#ifdef __Y_INTERFACE_VER3
+	#include "WorldMap.h"
+#endif 
 
 #ifdef __HYPERLINK_ITEM16
 	#include "WndTooltip.h"
@@ -1238,6 +1241,9 @@ void CWndMgr::AddAppletFunc( LPVOID pAppletFunc, DWORD dwIdApplet, LPCTSTR lpszA
 	pApplet->m_pAppletName = lpszAppletName;
 	pApplet->m_pAppletDesc = lpszAppletDesc;
 	pApplet->m_pszIconName = pszIconName; 
+#ifdef __Y_INTERFACE_VER3
+	__HotKeyChange( dwIdApplet, &cHotkey );
+#endif //__Y_INTERFACE_VER3
 	pApplet->m_cHotkey = cHotkey; 
 	m_mapAppletFunc.SetAt( dwIdApplet, pApplet );
 }
@@ -2276,6 +2282,48 @@ BOOL CWndMgr::Process()
 
 	if( m_pWndTaskBar )
 	{
+#ifdef __Y_INTERFACE_VER3
+		if( g_Option.m_nInterface == 2 )
+		{
+			if( g_bKeyTable[ pShortcutKey_System->KeyF1 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF1 ] = 0;
+				m_pWndTaskBar->SetItemSlot( 0 );
+			}
+			if( g_bKeyTable[ pShortcutKey_System->KeyF2 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF2 ] = 0;
+				m_pWndTaskBar->SetItemSlot( 1 );
+			}
+			if( g_bKeyTable[ pShortcutKey_System->KeyF3 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF3 ] = 0;
+				m_pWndTaskBar->SetItemSlot( 2 );
+			}
+			if( g_bKeyTable[ pShortcutKey_System->KeyF4 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF4 ] = 0;
+				m_pWndTaskBar->SetItemSlot( 3 );
+			}
+			if( g_bKeyTable[ pShortcutKey_System->KeyF1 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF1 ] = 0;
+				ObjectExecutor( SHORTCUT_APPLET, APP_HELPER_HELP );
+			}
+			if( g_bKeyTable[ pShortcutKey_System->Key0 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->Key0 ] = 0;
+				ScreenCapture();
+			}
+			if( g_bKeyTable[ pShortcutKey_System->KeyF9 ] )
+			{
+				g_bKeyTable[ pShortcutKey_System->KeyF9 ] = 0;
+				FLINFO_LOG( LOG_POSTION, _T( "Pos x = %f, z = %f" ), g_pPlayer->GetPos().x, g_pPlayer->GetPos().z );
+				PutString( prj.GetText(TID_ADMIN_COORDINATESAVE), NULL, prj.GetTextColor(TID_ADMIN_COORDINATESAVE) );
+			}
+		}
+		else
+#else //__Y_INTERFACE_VER3
 		{
 			if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 			{
@@ -2379,6 +2427,7 @@ BOOL CWndMgr::Process()
 				}
 			}
 		}
+#endif //__Y_INTERFACE_VER3
 
 		if( GetWndBase( APP_WEBBOX ) )
 		{

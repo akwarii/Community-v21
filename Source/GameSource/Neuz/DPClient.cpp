@@ -8071,6 +8071,9 @@ void CDPClient::OnWantedList( CAr & ar )
 // Sender
 void CDPClient::SendJoin( BYTE nSlot, DWORD dwWorldID, CMover* pMover, CRTMessenger* pRTMessenger, u_long uIdofMulti )
 {
+#ifdef __FLYFF_INITPAGE_EXT
+	CWndBase::m_Theme.DestoryTitleWorld();
+#endif //__FLYFF_INITPAGE_EXT
 
 	g_Neuz.m_idPlayer	=  pMover->m_idPlayer;
 	
@@ -13027,8 +13030,10 @@ void CDPClient::FlushPlayerAngle( void )
 		CMover* pPlayer	= CMover::GetActiveMover();
 		if( pPlayer )
 		{
+#ifndef __Y_INTERFACE_VER3
 			if( FALSE == pPlayer->m_pActMover->IsFly() )
 				return;
+#endif //__Y_INTERFACE_VER3
 			SendPlayerBehavior();
 		}
 	}

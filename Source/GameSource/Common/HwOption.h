@@ -89,6 +89,10 @@ public:
 
 	TCHAR	m_IPAddress[32];
 
+#ifdef __YENV
+	BOOL	m_bExitChange;
+	BOOL	m_bSpecBump;
+#endif //__YENV
 
 	BOOL	m_bDamageRender;
 

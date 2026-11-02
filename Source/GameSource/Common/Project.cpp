@@ -594,7 +594,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		{	
 			scanner.GetToken();	
 #ifdef __CLIENT
+#ifdef __FLYFF_INITPAGE_EXT
+			if(!CWndBase::m_Theme.m_bLoadTerrainScript)
+				m_terrainMng.LoadScript( scanner.token );
+#else //__FLYFF_INITPAGE_EXT
 			m_terrainMng.LoadScript( scanner.token );
+#endif //__FLYFF_INITPAGE_EXT
 #endif
 		}
 		else if( scanner.Token == "help" )

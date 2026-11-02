@@ -1024,8 +1024,14 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer
 			{
 				mWorldTranspose = pmBonesInv[i] * pmBones[i];				
+#ifdef	__YENV		
+				CString str;
+				str.Format( "mBoneMatrix[%d]", i );
+				HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &mWorldTranspose );
+#else //__YENV
 				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// After rotating the matrix.
 				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// Put it into the constant registers.
+#endif //__YENV		
 			}
 		}
 		D3DXMATRIX	mView, mProj;
@@ -1044,6 +1050,27 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		D3DXVec4Normalize( &vLight, &vLight );
 		D3DXVec4Transform( &vLightPos, &vLightPos, &mInvWorld );
 
+#ifdef __YENV
+		/*
+		// Projection setup...
+		g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &mViewProjTranspose );
+		
+		// Light position setup
+		D3DXVECTOR4 v;
+		D3DXVECTOR4 vLight_Pos = s_vLight;
+		D3DXMATRIX mLocal;
+		D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );						
+		D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// Convert to local coordinates
+		D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// Normalize
+		v.w = -0.6f;														// Ambient light brightness (Ambint) Def : -0.3f
+		
+		// Light direction setup
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
+		
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
+		*/
+#else //__YENV
 		m_pd3dDevice->SetVertexShaderConstantF( 84, (float*)&mViewProjTranspose, 4 );
 //		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&mWorldTranspose, 4 );
 //		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&vEyePos,  1 );		// specular use
@@ -1054,6 +1081,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		m_pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 		m_pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
 //		m_pd3dDevice->SetVertexShaderConstant( 95, &vConst, 1 );
+#endif //__YENV
 	}
 
 	if( m_nNoEffect == 0 )
@@ -1123,7 +1151,9 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 			memcpy( g_fDiffuse, s_fDiffuse, sizeof(FLOAT)*4 );
 			memcpy( g_fAmbient, s_fAmbient, sizeof(FLOAT)*4 );
 
+#ifndef __YENV
 			SetDiffuse( 0, 0, 0 );
+#endif //__YENV
 			
 			if( s_bLight )
 			{
@@ -1139,9 +1169,17 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 			else
 				SetAmbient( pObject3D->m_fAmbient[0], pObject3D->m_fAmbient[1], pObject3D->m_fAmbient[2] );
 			
+#ifdef __YENV
+			SetDiffuse( pObject3D->m_fAmbient[0], pObject3D->m_fAmbient[1], pObject3D->m_fAmbient[2] );
+#endif //__YENV
 				
+#ifdef __YENV
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );			
+#else //__YENV
 			pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 			pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
+#endif //__YENV
 		} else
 		if( pElem->m_nPartsIdx == PARTS_CLOAK )
 		{
@@ -1169,8 +1207,13 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 			memcpy( s_fDiffuse, g_fDiffuse, sizeof(FLOAT)*4 );
 			memcpy( s_fAmbient, g_fAmbient, sizeof(FLOAT)*4 );
 			
+#ifdef __YENV
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );			
+#else //__YENV		
 			pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 			pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
+#endif //__YENV
 		} else
 
 		if( pElem->m_nPartsIdx == PARTS_CLOAK )

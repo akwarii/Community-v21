@@ -19,6 +19,12 @@ CDPLoginSrvr::CDPLoginSrvr()
 	ON_MSG( PACKETTYPE_QUERYTICKCOUNT, OnQueryTickCount );
 	ON_MSG( PACKETTYPE_GETPLAYERLIST, OnAddConnection );
 	ON_MSG( PACKETTYPE_AUTHQUERY, OnAuthQuery );
+#ifdef __gameguard
+	ON_MSG( PACKETTYPE_AUTHQUERY_VER30, OnAuthQueryVer30 );
+#endif
+#ifdef __xtrap
+	ON_MSG( PACKETTYPE_XTRAP_COMMAND_RESPONSE, OnXTrapCommandResponse );
+#endif
 
 	memset( m_aCache, 0, sizeof(m_aCache) );
 	m_nSizeOfCache	= 0;

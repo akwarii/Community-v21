@@ -57,6 +57,9 @@ public:
 	void	OnPing( CAr & ar, DPID dpid );
 	void	OnQueryTickCount( CAr & ar, DPID dpid );
 	void	OnAuthQuery( CAr & ar, DPID dpid );
+#ifdef __gameguard
+	void	OnAuthQueryVer30( CAr & ar, DPID dpid );
+#endif
 #ifdef _xtrap
 	void	OnXTrapCommandResponse( CAr & ar, DPID dpid );
 #endif

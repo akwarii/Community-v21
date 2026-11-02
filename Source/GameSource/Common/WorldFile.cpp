@@ -14,6 +14,10 @@
 #endif	// __WORLDSERVER
 
 extern	CWorldMng	g_WorldMng;
+#ifdef	__YENV	
+extern float s_fFogStart;
+extern float s_fFogEnd;
+#endif //__YENV
 #include "InstanceDungeonBase.h"
 
 
@@ -130,6 +134,10 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 			m_fFogEndValue   = script.GetFloat();
 			m_fFogDensity    = script.GetFloat();
 			
+			#ifdef __YENV			
+			s_fFogStart      = m_fFogStartValue;	// For passing to the shader
+			s_fFogEnd        = m_fFogEndValue;		// For passing to the shader
+			#endif //__YENV
 		#endif //__CLIENT
 		}			
 		else 
@@ -1084,6 +1092,55 @@ void	CWorld::DeleteObjects()
 
 
 /*
+#ifdef __IVERSION_NODARKON
+				// If x is 11 or less, make it completely inaccessible.
+				if( x <= 11 || ( x == 12 && y == 9 ) || ( x == 12 && y == 8 ) )
+				{
+					for( int i = 0; i < ( MAP_SIZE + 1 ) * ( MAP_SIZE + 1 ); i++ )
+					{
+						if( aHeightMap[ i ] >= HGT_DIE )
+							aHeightMap[ i ] -= HGT_DIE;
+						else
+						if( aHeightMap[ i ] >= HGT_NOMOVE )
+							aHeightMap[ i ] -= HGT_NOMOVE;
+						else
+						if( aHeightMap[ i ] >= HGT_NOFLY )
+							aHeightMap[ i ] -= HGT_NOFLY;
+						else
+						if( aHeightMap[ i ] >= HGT_NOWALK )
+							aHeightMap[ i ] -= HGT_NOWALK;
+
+						aHeightMap[ i ] += HGT_NOMOVE;
+					}
+				}
+				if( x == 12 && y == 7 ) // diagonal 
+				{
+					int x2max = 0;
+					for( int y2  = 0; y2 < ( MAP_SIZE + 1 ); y2++ )
+					{
+						for( int x2  = 0; x2 < x2max; x2++ )
+						{
+							int i = y2 * ( MAP_SIZE + 1 ) + x2;
+							if( aHeightMap[ i ] >= HGT_DIE )
+								aHeightMap[ i ] -= HGT_DIE;
+							else
+							if( aHeightMap[ i ] >= HGT_NOMOVE )
+								aHeightMap[ i ] -= HGT_NOMOVE;
+							else
+							if( aHeightMap[ i ] >= HGT_NOFLY )
+								aHeightMap[ i ] -= HGT_NOFLY;
+							else
+							if( aHeightMap[ i ] >= HGT_NOWALK )
+								aHeightMap[ i ] -= HGT_NOWALK;
+
+							aHeightMap[ i ] += HGT_NOMOVE;
+						}
+						x2max++;
+						if( x2max >= ( MAP_SIZE + 1 ) ) 
+							x2max = ( MAP_SIZE + 1 );
+					}
+				}
+#endif
 */
 
 #ifdef __WORLDSERVER

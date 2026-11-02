@@ -482,6 +482,7 @@
     <ClCompile Include="..\UnhandledException\ExceptionHandler.cpp" />
     <ClCompile Include="CampusHelper.cpp" />
     <ClCompile Include="clord.cpp" />
+    <ClCompile Include="Cloth.cpp" />
     <ClCompile Include="couplehelper.cpp" />
     <ClCompile Include="DPCertified.cpp" />
     <ClCompile Include="DPClient.cpp" />
@@ -494,6 +495,7 @@
     <ClCompile Include="Neuz.cpp" />
     <ClCompile Include="NeuzEnemy.cpp" />
     <ClCompile Include="NeuzMsgProc.cpp" />
+    <ClCompile Include="NPGameLib.cpp" />
     <ClCompile Include="StdAfx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
@@ -832,6 +834,7 @@
     <ClInclude Include="..\UnhandledException\ExceptionHandler.h" />
     <ClInclude Include="CampusHelper.h" />
     <ClInclude Include="clord.h" />
+    <ClInclude Include="Cloth.h" />
     <ClInclude Include="CNTREVNT.h" />
     <ClInclude Include="couplehelper.h" />
     <ClInclude Include="DPCertified.h" />

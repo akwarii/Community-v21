@@ -42,6 +42,9 @@ CDPLoginClient::CDPLoginClient()
 	
 	ON_MSG( PACKETTYPE_PING, OnPing );
 	ON_MSG( PACKETTYPE_AUTHQUERY, OnAuthQuery );
+#ifdef __gameguard
+	ON_MSG( PACKETTYPE_AUTHQUERY_VER30, OnAuthQueryVer30 );
+#endif
 	ON_MSG( PACKETTYPE_LOGIN_PROTECT_NUMPAD, OnLoginNumPad );
 	ON_MSG( PACKETTYPE_LOGIN_PROTECT_CERT, OnLoginProtect );
 
@@ -600,6 +603,45 @@ void CDPLoginClient::OnAuthQuery( CAr & /*ar*/ )
 // 	FLERROR_LOG( PROGRAM_NAME, _T( "====Received OnAuthQuery But not installed GAMEGUARD!!====" ) );
 // #endif //NO_GAMEGUARD
 }
+#ifdef __gameguard
+void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
+{
+#ifdef _USE_XTRAP
+	FLERROR_LOG( PROGRAM_NAME, _T( "====Received OnAuthQuery But Our system is using the XTRAP!!====" ) );
+	::AfxMessageBox( "Conflict between NProtect and XTrap!!!" );
+	::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
+	return;
+#endif 
+
+	static CSAuth3Data s_CSAuth3Data;
+	memset( s_CSAuth3Data.bPacket, 0, sizeof( s_CSAuth3Data.bPacket ) * sizeof( BYTE ) );
+	ar >> s_CSAuth3Data.dwPacketSize;
+	if( s_CSAuth3Data.dwPacketSize <= 4096 ) {
+		ar.Read( (void*)s_CSAuth3Data.bPacket, s_CSAuth3Data.dwPacketSize );
+		s_CSAuth3Data.dwServerNumber = 0;
+		GetNProtect()->Auth3( s_CSAuth3Data.bPacket, s_CSAuth3Data.dwPacketSize, s_CSAuth3Data.dwServerNumber );
+	}
+	else {
+		FLERROR_LOG( PROGRAM_NAME, _T( "[NPROTECT] invalid data : s_CSAuth3Data.dwPacketSize (%d)" ), s_CSAuth3Data.dwPacketSize );
+	}
+
+#ifdef NO_GAMEGUARD
+	// The client is NO_GAMEGUARD but the server is running with GameGuard 
+	// If OK is pressed with the message that GameGuard is not installed, the client exits.
+
+	SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
+	g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
+	CWndConfirmVis* pWnd = g_WndMng.m_pWndConfirmVis;
+	if( pWnd )
+	{
+		pWnd->m_eSection = CWndConfirmVis::ETC_GAMEGUARD_ERR;		
+		pWnd->Initialize( &g_WndMng );
+	}
+
+	FLERROR_LOG( PROGRAM_NAME, _T( "====Received OnAuthQuery But not installed GAMEGUARD!!====" ) );
+#endif //NO_GAMEGUARD
+}
+#endif
 
 void CDPLoginClient::OnCacheAddr( CAr & ar )
 {	

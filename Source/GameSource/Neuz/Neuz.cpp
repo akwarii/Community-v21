@@ -264,14 +264,107 @@ void	CNeuzApp::InitSecurity()
 #ifdef _USE_XTRAP
 	InitXTrap();
 #else // _USE_XTRAP
+#ifdef __Gameguard
+	InitNProtect();
+#endif
 #endif // _USE_XTRAP
 }
 
+#ifdef __Gameguard
+void CNeuzApp::InitNProtect()
+{
+	CScript s1;
+	if( s1.Load(MakePath( DIR_CLIENT, "GameGuard.txt.txt" ) ) )
+		s1.LoadString();
+	
+	CScript s2;
+	if( s2.Load(MakePath( DIR_CLIENT, "GameGuard.inc" ) ) )
+	{
+		s2.GetToken();
+		while( s2.tok != FINISHED )
+		{
+			m_strArray.Add( s2.Token );
+			s2.GetToken();
+		}
+	}
+
+	DWORD dwResult = GetNProtect()->Init();
+	if( dwResult != NPGAMEMON_SUCCESS )
+    {
+		TCHAR msg[256];
+		LPCSTR lpszMsg;
+		
+		switch (dwResult)
+		{
+		case NPGAMEMON_ERROR_EXIST:
+			lpszMsg	= m_strArray.GetAt(0);//"GameGuard is already running. Please reboot and try again.";
+			break;
+		case NPGAMEMON_ERROR_GAME_EXIST:
+			lpszMsg	= m_strArray.GetAt(1);//"The game was run twice or GameGuard is already running. Please exit the game and try again.";
+			break;
+		case NPGAMEMON_ERROR_INIT:
+			lpszMsg	= m_strArray.GetAt(2);//"GameGuard initialization error. Please reboot and try again, or close other programs that may conflict.";
+			break;
+		case NPGAMEMON_ERROR_AUTH_GAMEGUARD:
+		case NPGAMEMON_ERROR_NFOUND_GG:
+		case NPGAMEMON_ERROR_AUTH_INI:
+		case NPGAMEMON_ERROR_NFOUND_INI:
+			lpszMsg	= m_strArray.GetAt(3);//"GameGuard files are missing or have been tampered with. Please install the GameGuard setup file.";
+			break;
+		case NPGAMEMON_ERROR_CRYPTOAPI:
+			lpszMsg	= m_strArray.GetAt(4);//"Some Windows system files are damaged. Please reinstall Internet Explorer (IE).";
+			break;
+		case NPGAMEMON_ERROR_EXECUTE:
+			lpszMsg	= m_strArray.GetAt(5);//"GameGuard failed to run. Please reinstall the GameGuard setup file.";
+			break;
+		case NPGAMEMON_ERROR_ILLEGAL_PRG:
+			lpszMsg	= m_strArray.GetAt(6);//"An illegal program was detected. Please close unnecessary programs and try again.";
+			break;
+		case NPGMUP_ERROR_ABORT:
+			lpszMsg	= m_strArray.GetAt(7);//"You canceled the GameGuard update. If you still cannot connect, please check your Internet and firewall status.";
+			break;
+		case NPGMUP_ERROR_CONNECT:
+		case NPGMUP_ERROR_DOWNCFG:
+			lpszMsg	= m_strArray.GetAt(8);//"Failed to connect to the GameGuard update server. Please retry shortly, or check your Internet and firewall status.";
+			break;
+		case NPGMUP_ERROR_AUTH:
+			lpszMsg	= m_strArray.GetAt(9);//"The GameGuard update could not be completed. Please run a virus scan, or if you use a PC management program, adjust its settings and then run the game.";
+			break;
+		case NPGAMEMON_ERROR_NPSCAN:
+		default:
+			// Output an appropriate exit message; after UI initialization, the game UI may be used instead of MessageBox
+			//wsprintf( msg, "GameGuard execution error : %lu", dwResult );
+			FLSPrintf( msg, _countof( msg ), m_strArray.GetAt(10), dwResult );
+			lpszMsg = msg;
+			break;
+		}
+		if( lpszMsg )
+			FLERROR_LOG( PROGRAM_NAME, _T( "nProtect GameGuard : %s" ), lpszMsg );
+//			MessageBox( GetSafeHwnd(), lpszMsg, "nProtect GameGuard", MB_OK );
+
+		//ExitProcess( -1 );
+		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
+
+	}
+
+	GetNProtect()->SetHwnd( GetSafeHwnd() );
+}
+#endif
 
 
 ///////////////////////////////////////////////////////
 HRESULT CNeuzApp::RestoreDeviceObjects()
 {
+#ifdef __YENV
+	if( m_pEffect != NULL )
+		m_pEffect->OnResetDevice();
+
+	
+	if( FAILED( LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, "Env.dds" ), &m_pEnvTex ) ) )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "Env.dds 텍스쳐 못읽음" ) );
+	}
+#endif //__YENV
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects BEGIN" ) );
 	
@@ -385,6 +478,13 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 ///////////////////////////////////////////////////
 HRESULT CNeuzApp::InvalidateDeviceObjects()
 {
+#ifdef __YENV
+	if( m_pEffect != NULL )
+		m_pEffect->OnLostDevice();
+
+	SAFE_RELEASE(m_pEnvTex);	
+
+#endif //__YENV	
 
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 	pWorldMap->InvalidateDeviceObjects(); 
@@ -424,6 +524,9 @@ HRESULT CNeuzApp::InvalidateDeviceObjects()
 ///////////////////////////////////////////////////////
 HRESULT CNeuzApp::DeleteDeviceObjects()
 {
+#ifdef __YENV
+	SAFE_RELEASE(m_pEffect);
+#endif //__YENV
 
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 	pWorldMap->DeleteDeviceObjects(); 
@@ -552,6 +655,64 @@ HRESULT CNeuzApp::FinalCleanup()
  	return S_OK;
 }
 
+#ifdef __WRITEAVI
+
+#include "..\Multimedia\writeAvi.h"
+#pragma comment( lib, "vfw32.lib" ) 
+CAVIFile avi( _T( "Capture\\test.avi" ) );
+
+HRESULT CNeuzApp::CaptureBitmap()
+{
+	IDirect3DSurface8* pDestSurface;
+	m_pd3dDevice->GetBackBuffer( 0, D3DBACKBUFFER_TYPE_MONO, &pDestSurface );
+	RECT  rcSource[] = {  0,  0,  1024,  768 };
+	POINT ptDest[]   = {  0,  0 };
+
+	D3DLOCKED_RECT lockedRect;
+	CRect rectIn ( 0, 0, m_d3dsdBackBuffer.Width, m_d3dsdBackBuffer.Height );//cb.bih.biWidth, abs(cb.bih.biHeight) );
+	D3DVIEWPORT9 viewport;
+	m_pd3dDevice->GetViewport( &viewport );
+	//LPBYTE lpData = new BYTE[ viewport.Width * viewport.Height * 3 ];D3DLOCK_DISCARD 
+
+	if( pDestSurface->LockRect( &lockedRect, rectIn, D3DLOCK_READONLY  ) == D3D_OK )// Lock
+	{
+	//	LPDWORD pWord = (LPDWORD)lockedRect.pBits;
+	//	memcpy( bmp.GetData(), pWord, viewport.Width * viewport.Height * 4 );
+
+		//
+		//LPWORD pWord = (LPWORD)lockedRect.pBits;
+
+		//for(int y = 0; y < viewport.Height; y++ )
+		//{
+		//	for(int x = 0; x < viewport.Width; x++)
+		//	{
+		///		WORD wData = pWord[ y * viewport.Width + x ]; 
+		//		// 16 bit color
+		//		BYTE byData1 = ( wData & 0xf800 ) >> 8;
+		//		BYTE byData2 = ( wData & 0x07e0 ) >> 3;
+		//		BYTE byData3 = ( wData & 0x001f ) << 3 ;
+		//		DWORD dwOffset = ( y * viewport.Width + x ) * 3;
+		//		lpData[ dwOffset + 0 ] = byData3;
+		//		lpData[ dwOffset + 1 ] = byData2;
+		//		lpData[ dwOffset + 2 ] = byData1;
+		//	}
+		//}
+		//
+		
+
+
+			LPDWORD pWord = (LPDWORD)lockedRect.pBits;
+			memcpy( g_bmp.GetData(), pWord, viewport.Width * viewport.Height * 4 );
+
+		pDestSurface->UnlockRect();
+
+	}
+	pDestSurface->Release();
+	avi.AddFrame( g_bmp );
+	//SAFE_DELETE( lpData );
+	return S_OK;
+}
+#endif
 /*
 	IDirect3DSurface8* pDestSurface;
 	m_pd3dDevice->GetBackBuffer( 0, D3DBACKBUFFER_TYPE_MONO, &pDestSurface );
@@ -931,7 +1092,17 @@ NEXT:
 	g_toolTipSub1.Process( point, &m_2DRender );
 	g_toolTipSub2.Process( point, &m_2DRender );
 	g_DamageNumMng.Process();
+#ifdef __FLYFF_INITPAGE_EXT
+	if(CWndBase::m_Theme.m_bRenderTitleWorld)
+	{
+		g_GameTimer.m_bFixed = TRUE;
+		g_GameTimer.m_nHour = 10;
+	}
+	else
+		g_GameTimer.Compute();
+#else //__FLYFF_INITPAGE_EXT
 	g_GameTimer.Compute();
+#endif //__FLYFF_INITPAGE_EXT
 	ProcessFadeMusic();
 	CalcUPS();
 	g_Object3DMng.Process();
@@ -1044,7 +1215,11 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 
 	if( lpszMsg )
 	{
+#ifdef __BUILD_FOR_MSGBOX
+		FLERROR_LOG( PROGRAM_NAME, _T( lpszMsg ) );
+#else __BUILD_FOR_MSGBOX
 		MessageBox( g_Neuz.GetSafeHwnd(), lpszMsg, "nProtect GameGuard", MB_OK );
+#endif	// __BUILD_FOR_MSGBOX
 	}
 
 	if( bAppExit )
@@ -1750,6 +1925,14 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	}
 #endif 
 
+#ifdef __YENV
+	if( m_d3dCaps.PixelShaderVersion < D3DPS_VERSION(1,1) )
+		g_dwUsablePS_Level = 0;
+	else if( m_d3dCaps.PixelShaderVersion < D3DPS_VERSION(2,0) )
+		g_dwUsablePS_Level = 1;
+	else 
+		g_dwUsablePS_Level = 2;
+#endif //__YENV
 
 	if( m_d3dCaps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY )	// Cards or drivers that only support square textures will fail.
 	{
@@ -1818,6 +2001,39 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	g_toolTipSub1.InitTexture();
 	g_toolTipSub2.InitTexture();
 	
+#ifdef __YENV
+	HRESULT	hr;
+	LPD3DXBUFFER	pErr = NULL;
+
+#ifdef _DEBUG
+	if( FAILED(hr = D3DXCreateEffectFromFile( m_pd3dDevice, "hlsl.fx", NULL, NULL, 0, NULL, &m_pEffect, &pErr )))
+#else //_DEBUG
+	if( FAILED(hr = D3DXCreateEffectFromResource( D3DDEVICE, NULL, MAKEINTRESOURCE(IDR_DATA3), NULL, NULL, 0, NULL, &m_pEffect, &pErr )))
+#endif //_DEBUG
+	{
+		MessageBox( NULL, (LPCTSTR)pErr->GetBufferPointer(), "ERROR", MB_OK );
+	}
+	else
+	{
+		m_hTechnique	= m_pEffect->GetTechniqueByName( "TShader" );
+		m_hmWVP			= m_pEffect->GetParameterByName( NULL, "mWVP" );
+		m_hTexDiffuse   = m_pEffect->GetParameterByName( NULL, "Tex_Diffuse" );
+		m_hTexBump      = m_pEffect->GetParameterByName( NULL, "Tex_Bump" );
+		m_hTexSpecular  = m_pEffect->GetParameterByName( NULL, "Tex_Specular" );
+		m_hvLightDir	= m_pEffect->GetParameterByName( NULL, "vLightDir" );
+		m_hvEyePos		= m_pEffect->GetParameterByName( NULL, "vEyePos" );	
+		m_hvFog			= m_pEffect->GetParameterByName( NULL, "vFog" );	
+		m_hvDiffuse		= m_pEffect->GetParameterByName( NULL, "I_d" );	
+		m_hvAmbient		= m_pEffect->GetParameterByName( NULL, "I_a" );			
+		m_hvSpecual		= m_pEffect->GetParameterByName( NULL, "I_s" );			
+	}
+	SAFE_RELEASE( pErr );
+
+	if( g_dwUsablePS_Level < 2 )
+		g_Option.m_bSpecBump = FALSE;
+
+	m_pEnvTex = NULL;
+#endif //__YENV	
 /*
 
 	{

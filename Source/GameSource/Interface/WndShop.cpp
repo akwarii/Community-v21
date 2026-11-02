@@ -2024,6 +2024,10 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
+#ifdef __YENV
+	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
+	SetLightVec( vDir );
+#endif //__YENV
 	
 	// Render the original model on the left
 	{
@@ -2081,7 +2085,11 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 	
@@ -2217,7 +2225,11 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = m_fColor[2];
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		if( g_pPlayer )
@@ -2467,7 +2479,11 @@ void CWndBeautyShop::DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView)
 		m_pHairModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
 		
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+	#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+	#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 		
@@ -3455,6 +3471,10 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 	
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
+#ifdef __YENV
+	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
+	SetLightVec( vDir );
+#endif //__YENV
 	
 	// Render the original model on the left
 	{
@@ -3505,7 +3525,11 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		SetAmbient( 1.0f, 1.0f, 1.0f );
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 	
@@ -3559,7 +3583,11 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		::SetFog( FALSE );
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 
@@ -3676,7 +3704,11 @@ void CWndFaceShop::DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX ma
 		SetAmbient( 1.0f, 1.0f, 1.0f );
 		
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
+	#ifdef __YENV
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
+	#else //__YENV						
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
+	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 		
