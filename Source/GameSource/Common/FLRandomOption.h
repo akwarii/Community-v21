@@ -28,7 +28,7 @@ union DB_RANDOMOPTION_DST
 	struct	{	int lower_DST : 16;	int	upper_DST : 16;	};
 	int	random_option_DST;
 
-	DB_RANDOMOPTION_DST() : lower_DST( 0 ), upper_DST( 0 ), random_option_DST( 0 )	{}
+	DB_RANDOMOPTION_DST() : random_option_DST( 0 )	{}
 	DB_RANDOMOPTION_DST( const int _DST ) : random_option_DST( _DST )	{}
 	DB_RANDOMOPTION_DST( const int _lower_DST, const int _upper_DST ) : lower_DST( _lower_DST ), upper_DST( _upper_DST )	{}
 };
@@ -38,7 +38,7 @@ union DB_RANDOMOPTION_ADJ
 	struct	{	int	lower_ADJ : 16;	int	upper_ADJ : 16;	};
 	int random_option_ADJ;
 
-	DB_RANDOMOPTION_ADJ() : lower_ADJ( 0 ), upper_ADJ( 0 ), random_option_ADJ( 0 )	{}
+	DB_RANDOMOPTION_ADJ() : random_option_ADJ( 0 )	{}
 	DB_RANDOMOPTION_ADJ( const int _ADJ ) : random_option_ADJ( _ADJ )	{}
 	DB_RANDOMOPTION_ADJ( const int _lower_ADJ, const int _upper_ADJ ) : lower_ADJ( _lower_ADJ ), upper_ADJ( _upper_ADJ )	{}
 };

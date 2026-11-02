@@ -974,7 +974,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 
 					CString strItemMsg;
 					strItemMsg.Format( prj.GetText(TID_UPGRADE_SUPPORTM), itemElem.m_nItemNum );					
-					strGuildMsg.Format("  - %s %s", itemElem.GetProp()->szName, strItemMsg );
+					strGuildMsg.Format("  - %s %s", itemElem.GetProp()->szName, strItemMsg.GetString() );
 					m_vecstrGuildMsg.push_back( strGuildMsg );
 				}
 				else

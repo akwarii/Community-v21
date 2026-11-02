@@ -386,10 +386,10 @@ BOOL	CQuery::BindParameterChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize, S
 	return TRUE;
 }
 
-BOOL	CQuery::BindParameterVarChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize, SQLPOINTER ParameterValuePtr )
+BOOL	CQuery::BindParameterVarChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize, const void* ParameterValuePtr )
 {
 	SQLRETURN ret = ::SQLBindParameter( hStmt, ++ParameterNumber, ParamType, SQL_C_CHAR, SQL_VARCHAR, ColumnSize,
-		0, ParameterValuePtr, 0, &ValueLength );
+		0, const_cast< void* >( ParameterValuePtr ), 0, &ValueLength );
 
 	if( ret != SQL_SUCCESS )
 	{

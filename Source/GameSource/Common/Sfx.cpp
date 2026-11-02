@@ -3963,22 +3963,22 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	else
 	if( m_nPartsLink == 8 )    // Right hand
 	{
-		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetRHandIdx()), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetRHandIdx()), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 9 )	   // Left hand
 	{
-		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetLHandIdx()), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(pModel->GetLHandIdx()), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 26 )	   // Left hand
 	{
-		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 	else
 	if( m_nPartsLink == 29 )	   // Left hand
 	{
-		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
 		
 			
@@ -4139,10 +4139,10 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	switch( m_eHitParts )
 	{
 	case HIT_BODY : 
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		break;
 	case HIT_OVERHEAD:
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(6)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(6)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		mPartMatrix._42 += fRadius;
 
 		break;
@@ -4228,14 +4228,14 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	switch( m_eHitParts )
 	{
 	case HIT_BODY : 
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		break;
 	case HIT_OVERHEAD:
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(6)), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(6)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		mPartMatrix._42 += fRadius;
 		break;
 	case HIT_RHAND:
-		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(pModel->GetRHandIdx())), &(pMover->GetMatrixWorld()) );
+		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(pModel->GetRHandIdx())), FLTempAddr( pMover->GetMatrixWorld() ) );
 		break;
 	}
 

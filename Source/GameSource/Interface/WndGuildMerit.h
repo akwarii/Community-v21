@@ -27,7 +27,7 @@ public:
 	DWORD	m_dwListCtrlStyle;
 	std::vector<FLItemBase*>		m_pItemContainer;
 	
-	void	Create( DWORD dwListCtrlStyle, RECT & rect, CWndBase* pParentWnd, UINT nID );
+	void	Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 
 	int		HitTest( CPoint point );
 

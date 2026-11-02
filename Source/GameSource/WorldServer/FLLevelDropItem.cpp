@@ -100,24 +100,24 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		const DWORD dwLevelMax	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );
 
 		kScript.GetToken( TRUE );
-		std::string strStartDate = kScript.Token;
+		std::string strStartDate = kScript.Token.GetString();
 		strStartDate.append( _T( ":00" ) );
 		const FLTm kStartDate	= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
 		kScript.GetToken( TRUE );
-		std::string strEndDate	= kScript.Token;
+		std::string strEndDate	= kScript.Token.GetString();
 		strEndDate.append( _T( ":00" ) );
 		const FLTm kEndDate		= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
 
 		kScript.GetToken( TRUE );
-		std::string strMainProbName = kScript.Token;
+		std::string strMainProbName = kScript.Token.GetString();
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
 
 		const DWORD dwMainProb	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
 
 		kScript.GetToken( TRUE );
-		std::string strItemID = kScript.Token;
+		std::string strItemID = kScript.Token.GetString();
 		const DWORD dwItemID	= ::atoi( kScript.Token );	//const DWORD dwItemID	= CScript::GetDefineNum( kScript.Token );	//		const DWORD dwItemID	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );	//CScript::GetDefineNum( kScript.Token ) )
 
 		const DWORD dwProb		= static_cast< DWORD >( kScript.GetNumber( TRUE ) );

@@ -89,7 +89,7 @@ CWndCommItemCtrl::~CWndCommItemCtrl()
 	DeleteDeviceObjects();
 }
 
-void CWndCommItemCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndCommItemCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	m_dwListCtrlStyle = dwListCtrlStyle;
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );

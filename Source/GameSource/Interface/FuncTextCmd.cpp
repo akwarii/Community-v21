@@ -1256,7 +1256,7 @@ BOOL TextCmd_GuildChat( CScanner & scanner )
 		string = '"'+string+'"';
 
 	CString strCommand;
-	strCommand.Format( "/g %s", string );
+	strCommand.Format( "/g %s", string.GetString() );
 	g_DPlay.SendChat( strCommand );
 #endif	// __CLIENT
 	return FALSE;
@@ -2008,7 +2008,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 				else
 				{
 					CString strCommand = _T( "" );
-					strCommand.Format( "/s %s", string );
+					strCommand.Format( "/s %s", string.GetString() );
 					g_DPlay.SendChat( strCommand );
 				}
 				g_WndMng.GetShortcutWarningTimer().Reset();
@@ -2057,7 +2057,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 							else
 							{
 								CString strCommand = _T( "" );
-								strCommand.Format( "/s %s", string );
+								strCommand.Format( "/s %s", string.GetString() );
 								g_DPlay.SendChat( strCommand );
 							}
 						}
@@ -2065,7 +2065,7 @@ BOOL TextCmd_shout( CScanner& scanner )
 					else
 					{
 						CString strCommand = _T( "" );
-						strCommand.Format( "/s %s", string );
+						strCommand.Format( "/s %s", string.GetString() );
 						g_DPlay.SendChat( strCommand );
 					}
 				}
@@ -2163,7 +2163,7 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 			string = '"'+string+'"';
 		
 		CString strCommand;
-		strCommand.Format( "/p %s", string );
+		strCommand.Format( "/p %s", string.GetString() );
 		g_DPlay.SendChat( strCommand );
 	}
 	else
@@ -3881,7 +3881,7 @@ BOOL TextCmd_BlockUser( CScanner & scanner )
 
 		CString strMessage = _T( "" );
 		// Blocked chat from %s.
-		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_BLOCKING ), strUserName );
+		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_BLOCKING ), strUserName.GetString() );
 		g_WndMng.PutString( strMessage, NULL, prj.GetTextColor( TID_GAME_USER_CHATTING_BLOCKING ) );
 	}
 	return TRUE;
@@ -3903,7 +3903,7 @@ BOOL TextCmd_CancelBlockedUser( CScanner & scanner )
 
 		CString strMessage = _T( "" );
 		// Unblocked chat from %s.
-		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_UNBLOCKING ), strUserName );
+		strMessage.Format( prj.GetText( TID_GAME_USER_CHATTING_UNBLOCKING ), strUserName.GetString() );
 		g_WndMng.PutString( strMessage, NULL, prj.GetTextColor( TID_GAME_USER_CHATTING_UNBLOCKING ) );
 	}
 	else
@@ -4810,7 +4810,7 @@ BOOL TextCmd_RainbowRaceDay( CScanner & _scanner )
 	}
 
 	_scanner.GetToken();
-	std::string	strDay	= _scanner.Token;
+	std::string	strDay	= _scanner.Token.GetString();
 
 	const int nDay		= _tstoi( strDay.c_str() );
 

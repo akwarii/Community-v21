@@ -2312,7 +2312,7 @@ void CDPClient::OnReplace( CAr & ar )
 	//gmpbigsun(20100621) : If loading failed for any reason, retry with the default image.
 	if( NULL == g_Neuz.m_TexLoading.m_pTexture )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "MapLoading Texture error, filename %s" ), strPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "MapLoading Texture error, filename %s" ), strPath.GetString() );
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading2.tga" );	//Default start image name before the change
 		g_Neuz.m_TexLoading.LoadTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff, FALSE );
 	}
@@ -6926,14 +6926,14 @@ void CDPClient::OnGCLog( CAr & ar )
 			if( GCGetPoint.uidPlayerAttack == g_pPlayer->m_idPlayer )
 			{
 				strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s", 
-					szTempGuild, strGuild1, strAtk, szTempPoint, szTempAttack, szTempGuildDef, strGuild2, strDef );
+					szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 			}
 			else
 			{
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildAttack )
 				{
 					strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s", 
-						szTempGuild, strGuild1, strAtk, szTempPoint, szTempAttack, szTempGuildDef, strGuild2, strDef );
+						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef, strGuild2, strDef );
 				}
 				else
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildDefence )

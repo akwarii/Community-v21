@@ -262,17 +262,17 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 		++dwLine;
 
 		kScanner.GetToken( TRUE );
-		const std::string strStartDate		= kScanner.Token;
+		const std::string strStartDate		= kScanner.Token.GetString();
 		const FLTm tmStartDate				= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );		// Start date
 
 		kScanner.GetToken( TRUE );
-		const std::string strEndDate		= kScanner.Token;
+		const std::string strEndDate		= kScanner.Token.GetString();
 		const FLTm tmEndDate				= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );			// End date
 
 		const int	nLang					= kScanner.GetNumber( TRUE );													// Country setting
 
 		kScanner.GetToken( TRUE );
-		std::string strDay					= kScanner.Token;
+		std::string strDay					= kScanner.Token.GetString();
 		const int	nDay					= DayStringToDefine( strDay );													// Day of week
 
 		const DWORD	dwMinute				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// Connection time (in minutes)
@@ -290,11 +290,11 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 		const int	nMaxLevel				= kScanner.GetNumber( TRUE );													// Maximum give level
 
 		kScanner.GetToken( TRUE );
-		std::string strMinPlayerGrade		= kScanner.Token;
+		std::string strMinPlayerGrade		= kScanner.Token.GetString();
 		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );								// Minimum give class
 
 		kScanner.GetToken( TRUE );
-		std::string strMaxPlayerGrade		= kScanner.Token;
+		std::string strMaxPlayerGrade		= kScanner.Token.GetString();
 		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );								// Maximum give class
 
 		// Insert only the matching country setting

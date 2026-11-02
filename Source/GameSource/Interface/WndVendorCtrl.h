@@ -31,7 +31,7 @@ public:
 	CMover*		m_pMover;
 	
 	void	InitVendor( CMover* pMover );
-	void	Create( DWORD dwListCtrlStyle, RECT & rect, CWndBase* pParentWnd, UINT nID );
+	void	Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 
 	int		HitTest( CPoint point );
 	FLItemBase* GetItem( BYTE i );

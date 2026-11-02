@@ -1750,7 +1750,7 @@ void CDPCoreSrvr::OnWCWantedReward( CAr & ar, DPID dpid, DPID, DPID, u_long )
 		FLSPrintf( szGold, _countof( szGold ), "%I64d", nGold );
 
 		CString strGold = GetNumberFormatEx( szGold );
-		FLSPrintf( szMsg, _countof( szMsg ), szFormat, szReward, strGold );
+		FLSPrintf( szMsg, _countof( szMsg ), szFormat, szReward, strGold.GetString() );
 		g_DPCacheSrvr.SendSystem( szMsg );
 
 		if( bUpdatable )

@@ -15681,7 +15681,7 @@ void CWndGuildCombatState::OnDraw( C2DRender* p2DRender )
 		str3.Format(prj.GetText(TID_PK_LIMIT_MINUTE), m_ct.GetMinutes() );
 		str4.Format(prj.GetText(TID_PK_LIMIT_SECOND), m_ct.GetSeconds() );
 
-		str.Format( "%s %s %s %s", str1.GetString(), str2.GetString(), str3, str4 );
+		str.Format( "%s %s %s %s", str1.GetString(), str2.GetString(), str3.GetString(), str4.GetString() );
 		pStatic->SetTitle(str);
 	}
 } 
@@ -15763,7 +15763,7 @@ void CWndGuildCombatJoinSelection::OnDraw( C2DRender* p2DRender )
 		strstr.Format( "%d", m_nMapNum+1 );
 	}
 
-	str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_JOIN_MESSAGE), (dwLeftTime/1000)+1, strstr );
+	str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_JOIN_MESSAGE), (dwLeftTime/1000)+1, strstr.GetString() );
 	
 	pStatic->SetTitle( str );
 
@@ -16218,7 +16218,7 @@ void CWndGuildWarState::OnInitialUpdate()
 void CWndGuildWarState::InsertTitle( const char szTitle[] )
 {
 	CString strTitle;
-	strTitle.Format( "%s - %s", GetTitle(), szTitle );
+	strTitle.Format( "%s - %s", (LPCTSTR)( GetTitle() ), szTitle );
 	SetTitle( strTitle );
 }
 
@@ -16813,7 +16813,7 @@ BOOL CWndGuildCombatTabResultLog::OnChildNotify( UINT message, UINT nID, LRESULT
 		file.PutString( _T( pWndText->m_string ) ); 
 
 		CString strTemp;
-		strTemp.Format( prj.GetText(TID_GAME_GUILDCOMBAT_LOG_SAVE), str );
+		strTemp.Format( prj.GetText(TID_GAME_GUILDCOMBAT_LOG_SAVE), str.GetString() );
 
 		g_WndMng.OpenMessageBox( strTemp );
 	}
@@ -25915,7 +25915,7 @@ void CWndCampusInvitationConfirm::OnInitialUpdate( void )
 	if( pWndText )
 	{
 		CString strMessage = _T( "" );
-		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_INVITATION_CONFIRM ), m_strSenderName ); // %s has applied for a master-disciple relationship. Do you accept?
+		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_INVITATION_CONFIRM ), m_strSenderName.GetString() ); // %s has applied for a master-disciple relationship. Do you accept?
 		pWndText->AddString( strMessage );
 	}
 
@@ -25988,7 +25988,7 @@ void CWndCampusSeveranceConfirm::OnInitialUpdate( void )
 	if( pWndText )
 	{
 		CString strMessage = _T( "" );
-		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_SEVERANCE_CONFIRM ), m_strTargetName ); // Do you want to end the master-disciple relationship with %s?
+		strMessage.Format( prj.GetText( TID_GAME_CAMPUS_SEVERANCE_CONFIRM ), m_strTargetName.GetString() ); // Do you want to end the master-disciple relationship with %s?
 		pWndText->AddString( strMessage );
 	}
 
@@ -26595,7 +26595,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_pTexJobPannel = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), strTex ), m_pTexJobPannel ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex.GetString() );
 
 	}
 	

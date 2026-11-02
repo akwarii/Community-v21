@@ -1731,7 +1731,7 @@ BLENDFUNCTION g_blend;
 
 void UpdateLogoWnd( HWND hWnd )
 {
-	SIZE sizeWindow = { g_pImage->GetWidth(), g_pImage->GetHeight() };
+	SIZE sizeWindow = { (LONG)g_pImage->GetWidth(), (LONG)g_pImage->GetHeight() };
 
 	DWORD dwExStyle = ::GetWindowLong(hWnd, GWL_EXSTYLE);
 	if ((dwExStyle & 0x80000) != 0x80000)

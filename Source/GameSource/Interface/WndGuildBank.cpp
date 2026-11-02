@@ -490,7 +490,7 @@ CWndAddItemLog::~CWndAddItemLog()
 {
 }
 
-void CWndAddItemLog::Create( RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndAddItemLog::Create( const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
@@ -581,7 +581,7 @@ CWndRemoveItemLog::~CWndRemoveItemLog()
 {
 }
 
-void CWndRemoveItemLog::Create( RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndRemoveItemLog::Create( const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
@@ -671,7 +671,7 @@ CWndReceivePenyaLog::~CWndReceivePenyaLog()
 {
 }
 
-void CWndReceivePenyaLog::Create( RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndReceivePenyaLog::Create( const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
@@ -761,7 +761,7 @@ CWndInvestPenyaLog::~CWndInvestPenyaLog()
 {
 }
 
-void CWndInvestPenyaLog::Create( RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndInvestPenyaLog::Create( const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }

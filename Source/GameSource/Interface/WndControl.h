@@ -235,7 +235,7 @@ public:
 	CWndListCtrl();
 	~CWndListCtrl();
 
-	void Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void LoadListBoxScript(LPCTSTR lpFileName); 
 	int GetFontHeight() { return m_pFont->GetMaxHeight() + m_nLineSpace; }
 // Attributes

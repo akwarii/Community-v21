@@ -36,7 +36,7 @@ CWndItemCtrl::~CWndItemCtrl()
 	g_toolTipSub1.CancelToolTip();
 	g_toolTipSub2.CancelToolTip();
 }
-void CWndItemCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndItemCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( WBS_CHILD | dwListCtrlStyle, rect, pParentWnd, nID );
 }

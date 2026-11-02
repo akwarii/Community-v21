@@ -29,7 +29,7 @@ void FLGoldIconSet::Load()
 		if( kScript.Token == "" ) 
 			continue;
 
-		std::string strGoldRange	= kScript.Token;
+		std::string strGoldRange	= kScript.Token.GetString();
 		std::transform( strGoldRange.begin(), strGoldRange.end(), strGoldRange.begin(), toupper );
 
 #undef max

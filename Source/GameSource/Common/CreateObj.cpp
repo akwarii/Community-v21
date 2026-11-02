@@ -490,7 +490,7 @@ CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 
 // Yo-yo weapons always call only here
 CSfx* CreateSfxYoYo( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, 
-				 D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
+				 D3DXVECTOR3& vPosSrc, OBJID idSrc, const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
 {
 	CSfx* pObj = NULL;
 
@@ -543,7 +543,7 @@ CSfx* CreateSfxYoYo( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 }
 
 CSfxShoot* CreateShootSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, 
-						D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
+						D3DXVECTOR3& vPosSrc, OBJID idSrc, const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
 {
 	CSfxShoot* pObj = NULL;
 #ifdef _DEBUG

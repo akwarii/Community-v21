@@ -554,7 +554,7 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
 			}
 
-			pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", itemElem.GetName() );
+			pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", (LPCTSTR)( itemElem.GetName() ) );
 			
 			m_Lua.Pop(1);
 		}

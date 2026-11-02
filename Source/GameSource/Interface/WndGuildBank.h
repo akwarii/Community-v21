@@ -40,7 +40,7 @@ public:
 	CWndAddItemLog();
 	~CWndAddItemLog();
 
-	void Create( RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void Create( const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void UpdateLogList();
 	void UpdateScroll();
 
@@ -66,7 +66,7 @@ public:
 	CWndRemoveItemLog();
 	~CWndRemoveItemLog();
 
-	void Create( RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void Create( const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void UpdateLogList();
 	void UpdateScroll();
 
@@ -92,7 +92,7 @@ public:
 	CWndReceivePenyaLog();
 	~CWndReceivePenyaLog();
 
-	void Create( RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void Create( const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void UpdateLogList();
 	void UpdateScroll();
 
@@ -118,7 +118,7 @@ public:
 	CWndInvestPenyaLog();
 	~CWndInvestPenyaLog();
 
-	void Create( RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void Create( const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void UpdateLogList();
 	void UpdateScroll();
 

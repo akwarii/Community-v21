@@ -218,7 +218,7 @@ CWndGuildMeritCtrl::~CWndGuildMeritCtrl()
 	RestoreItem();
 }
 
-void CWndGuildMeritCtrl::Create( DWORD dwListCtrlStyle, RECT & rect, CWndBase* pParentWnd, UINT nID )
+void CWndGuildMeritCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	m_dwListCtrlStyle	= dwListCtrlStyle;
 	CWndBase::Create( m_dwListCtrlStyle | WBS_CHILD, rect, pParentWnd, nID );

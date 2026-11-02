@@ -653,7 +653,7 @@ void CWebCtrl::Navigate( char* szURL, char* szPostData, char* szHeaders )
 		rgsabound.lLbound	= 0;
 
 		varPostData.parray	= ::SafeArrayCreate( VT_UI1, 1, &rgsabound );
-		varPostData.vt	= unsigned short( VT_UI1 | VT_ARRAY );
+		varPostData.vt	= (unsigned short)( VT_UI1 | VT_ARRAY );
 
 		void* pvDestData;
 		::SafeArrayAccessData( varPostData.parray, &pvDestData );

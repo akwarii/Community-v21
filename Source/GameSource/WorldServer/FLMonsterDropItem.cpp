@@ -97,13 +97,13 @@ void FLMonsterDropItem_Mng::Load()
 		int nGoldMax			= kScript.GetNumber( TRUE );
 
 		kScript.GetToken( TRUE );
-		std::string strMainProbName = kScript.Token;
+		std::string strMainProbName = kScript.Token.GetString();
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
 
 		const DWORD dwMainProb	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
 
 		kScript.GetToken( TRUE );
-		std::string strItemID = kScript.Token;
+		std::string strItemID = kScript.Token.GetString();
 		const DWORD dwItemID	= ::atoi( kScript.Token );	//= static_cast< DWORD >( kScript.GetNumber( TRUE ) );	//CScript::GetDefineNum( kScript.Token ) )
 
 		const DWORD dwProb		= static_cast< DWORD >( kScript.GetNumber( TRUE ) );

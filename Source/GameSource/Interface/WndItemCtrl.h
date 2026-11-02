@@ -36,7 +36,7 @@ public:
 
 	static CTextureMng	m_textureMng;
 
-	void	Create( DWORD m_dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID );
+	void	Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 	void	InitItem( CItemContainer<FLItemElem>* pItemContainer, DWORD SendToId );
 	FLItemElem* GetItem( DWORD dwIndex );
 	COLORREF GetBkColor() const;

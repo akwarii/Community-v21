@@ -44,7 +44,7 @@ void FLDropPenalty_ByLevelDist::Load()
 		if( kScript.Token == "" ) 
 			continue;
 
-		std::string strLevel	= kScript.Token;
+		std::string strLevel	= kScript.Token.GetString();
 		std::transform( strLevel.begin(), strLevel.end(), strLevel.begin(), toupper );
 
 		const int nLevelMax		= ( strLevel == "MAX" ) ? MAX_3RD_LEGEND_LEVEL : atoi( kScript.Token );

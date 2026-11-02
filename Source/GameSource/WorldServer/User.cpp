@@ -1994,7 +1994,7 @@ void FLWSUser::AddGoldText( int nPlus )
 	CString strPlus = GetNumberFormatEx( szPlus );
 	CString strGold = GetNumberFormatEx( szGold );
 
-	AddDefinedText( TID_GAME_REAPMONEY, "%s %s", strPlus, strGold );
+	AddDefinedText( TID_GAME_REAPMONEY, "%s %s", strPlus.GetString(), strGold.GetString() );
 }
 
 void FLWSUser::AddRemoveGuildBankItem( u_long idGuild, DWORD dwId, DWORD dwItemNum )

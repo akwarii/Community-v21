@@ -283,7 +283,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				script.GetToken();	script.Token;							//","
 				script.GetToken();	
-				const std::string strStartDate = script.Token;
+				const std::string strStartDate = script.Token.GetString();
 
 				const FLTm sDate	= FLStringToFLTm( strStartDate.c_str(), ( strStartDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
@@ -294,7 +294,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				script.GetToken();	script.Token;							//","
 				script.GetToken();	
-				const std::string strEndDate = script.Token;
+				const std::string strEndDate = script.Token.GetString();
 
 				FLTm eDate			= FLStringToFLTm( strEndDate.c_str(), ( strEndDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );	//end date
 				if( eDate == INVALID_DATETIME )

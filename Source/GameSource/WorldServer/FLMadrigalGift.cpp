@@ -86,7 +86,7 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 		++dwLine;
 
 		kScanner.GetToken( TRUE );
-		std::string strPlayerGrade	= kScanner.Token;
+		std::string strPlayerGrade	= kScanner.Token.GetString();
 		const DWORD dwGrade			= PlayerGradeStringToDefine( strPlayerGrade );
 		const int	nMinLevel		= kScanner.GetNumber( TRUE );
 		const int	nMaxLevel		= kScanner.GetNumber( TRUE );

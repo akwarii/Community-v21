@@ -819,21 +819,21 @@ bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token;
+		std::string strDay							= Scanner.Token.GetString();
 		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_APPLICATION_DATA	ApplicationData;
 
 		Scanner.GetToken( TRUE );
-		const std::string strApplicationStartDate	= Scanner.Token;
+		const std::string strApplicationStartDate	= Scanner.Token.GetString();
 		ApplicationData.PeriodData.StartTime		= FLStringToFLTm( strApplicationStartDate.c_str(), FLTm::E_FORMAT::HHMMSS );	// Application start time
 
 		Scanner.GetToken( TRUE );
-		const std::string strApplicationEndDate		= Scanner.Token;
+		const std::string strApplicationEndDate		= Scanner.Token.GetString();
 		ApplicationData.PeriodData.EndTime			= FLStringToFLTm( strApplicationEndDate.c_str(), FLTm::E_FORMAT::HHMMSS );		// Application end time
 
 		Scanner.GetToken( TRUE );
-		const std::string strOpenTime				= Scanner.Token;
+		const std::string strOpenTime				= Scanner.Token.GetString();
 		ApplicationData.PeriodData.OpenTime			= FLStringToFLTm( strOpenTime.c_str(), FLTm::E_FORMAT::HHMMSS );				// Open time
 
 		const DWORD	WaitingTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Preparation wait time (minutes)
@@ -896,7 +896,7 @@ bool	CRainbowRaceMng::LoadScript_NPC( const TCHAR* _pFileName )
 		NPCData.NPCID								= NPCID;
 
 		Scanner.GetToken( TRUE );
-		std::string NPCKey							= Scanner.Token;																// NPC Key
+		std::string NPCKey							= Scanner.Token.GetString();																// NPC Key
 		FLStrcpy( NPCData.NPCKey, _countof( NPCData.NPCKey ), NPCKey.c_str() );
 
 		NPCData.WorldID								= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// World ID
@@ -940,7 +940,7 @@ bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token;
+		std::string strDay							= Scanner.Token.GetString();
 		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_PRIZE_DATA	PrizeData;
@@ -1002,7 +1002,7 @@ bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const TCHAR* _pFileName )
 	while( Scanner.tok != FINISHED )
 	{
 		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token;
+		std::string strDay							= Scanner.Token.GetString();
 		const int	Day								= DayStringToDefine( strDay );													// Day of week
 
 		nsRainbowRaceData::T_RACE_MINIGAME_PRIZE_DATA	MiniGameData;

@@ -300,7 +300,7 @@ CWndListCtrl::~CWndListCtrl()
 		SAFE_DELETE_ARRAY( pItems );
 	}
 }
-void CWndListCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
+void CWndListCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	CWndBase::Create( dwListCtrlStyle | WBS_CHILD, rect, pParentWnd, nID );
 }

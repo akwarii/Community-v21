@@ -33,12 +33,12 @@ CWndListBox::~CWndListBox()
 	ResetContent();
 }
 
-BOOL CWndListBox::Create( DWORD dwListBoxStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
+BOOL CWndListBox::Create( DWORD dwListBoxStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
 	return CWndBase::Create( dwListBoxStyle | WBS_CHILD, rect, pParentWnd, nID );
 }
 
-BOOL CWndListBox::Create( DWORD dwListBoxStyle, RECT& rect, CWndBase* pParentWnd, UINT nID, int nR, int nG, int nB )
+BOOL CWndListBox::Create( DWORD dwListBoxStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID, int nR, int nG, int nB )
 {
 	SetFontColor( nR, nG, nB );
 	return CWndBase::Create( dwListBoxStyle | WBS_CHILD, rect, pParentWnd, nID );

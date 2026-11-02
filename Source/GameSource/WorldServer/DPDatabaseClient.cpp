@@ -2192,7 +2192,7 @@ void CDPDatabaseClient::OnPing( CAr & ar, DPID, DPID )
 	CTime tmTrans( tTrans );
 
 	if( d >  10 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "ping TRANS - %d, trans:%s" ), d, tmTrans.Format( "%Y/%m/%d %H:%M:%S" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ping TRANS - %d, trans:%s" ), d, (LPCTSTR)( tmTrans.Format( "%Y/%m/%d %H:%M:%S" ) ) );
 #endif 
 
 	m_bAlive	= TRUE;

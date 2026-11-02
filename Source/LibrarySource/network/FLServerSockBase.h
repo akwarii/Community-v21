@@ -244,7 +244,7 @@ protected:
 			SAFE_DELETE( ptr );
 		}
 
-		m_mapChild.insert( CHILD_LIST::value_type( hSocket, pChild ) );
+		m_mapChild.insert( typename CHILD_LIST::value_type( hSocket, pChild ) );
 		return pChild;
 	}
 

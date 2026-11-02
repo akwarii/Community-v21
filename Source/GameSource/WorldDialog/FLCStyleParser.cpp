@@ -173,7 +173,10 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 				if( m_pBuffer[ m_uCurser ] == '"' )
 				{
 					++m_uCurser;
-					( m_uCurser <= ( uStart + 1 ) ) ? out.s.clear() : out.s.assign( &m_pBuffer[ uStart + 1 ], ( m_uCurser - uStart - 2 ) );
+					if( m_uCurser <= ( uStart + 1 ) )
+		out.s.clear();
+	else
+		out.s.assign( &m_pBuffer[ uStart + 1 ], ( m_uCurser - uStart - 2 ) );
 					out.l		= m_uLine;
 					out.e		= STRING_VALUE;
 					return true;

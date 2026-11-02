@@ -581,7 +581,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 	{
 		// Start : title
 		script.GetToken();		//skip next
-		const std::string strTitle	= script.Token;
+		const std::string strTitle	= script.Token.GetString();
 
 		if( script.Token == "" )
 			continue;

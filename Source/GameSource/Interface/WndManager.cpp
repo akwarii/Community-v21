@@ -231,7 +231,7 @@ CWndMgr::~CWndMgr()
 	while( pos )
 	{
 		m_mapAppletFunc.GetNextAssoc( pos, dwIdApplet, (void*&)pApplet );
-		SAFE_DELETE( (AppletFunc*) pApplet );
+		delete (AppletFunc*) pApplet;
 	}
 
 	Free();
@@ -4592,12 +4592,12 @@ void CWndMgr::PutSealChar( FLItemElem* pItemElem, CEditString* pEdit )
 	else 
 		strTemp2.Format( "%d", nLevel );
 
-	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARLEVEL), strTemp2 );
+	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARLEVEL), strTemp2.GetString() );
 	strTemp += str;
 	
 	strTemp3.Format("%s",prj.m_aJob[nJob].szName);
 
-	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARJOB), strTemp3 );
+	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARJOB), strTemp3.GetString() );
 	strTemp += str;
 	str.Format( "\n%s", prj.GetText(TID_TOOLTIP_CHARSTAT) );
 	strTemp += str;
@@ -4710,7 +4710,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			char szbuffer[1024];
 			FLIntToString( nCost, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
-			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str );
+			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str.GetString() );
 //sun: 11, Using the shop with chips (guild war related)
 			if(lpCharacter && lpCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
 			{
@@ -4728,7 +4728,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			{
 				FLIntToString( nBeforeTax, szbuffer, _countof( szbuffer ), 10 );
 				str = GetNumberFormatEx(szbuffer);
-				strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str );
+				strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );
 			}
@@ -4774,7 +4774,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			char szbuffer[1024];
 			FLIntToString( nCost, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
-			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str );
+			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_COST2), str.GetString() );
 			//sun: 11, Using the shop with chips (guild war related)
 			if(lpCharacter && lpCharacter->m_nVenderType == 1)
 			{
@@ -4792,7 +4792,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			{
 				FLIntToString( nBeforeTax, szbuffer, _countof( szbuffer ), 10 );
 				str = GetNumberFormatEx(szbuffer);
-				strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str );
+				strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );
 			}
@@ -4828,7 +4828,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 
 						FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
 						str = GetNumberFormatEx(szbuffer);
-						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str );
+						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str.GetString() );
 						pEdit->AddString( "\n" );
 						pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
 						//sun: 12, Tax
@@ -4836,7 +4836,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						{
 							FLIntToString( dwBeforeTax, szbuffer, _countof( szbuffer ), 10 );
 							str = GetNumberFormatEx(szbuffer);
-							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str );
+							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 							pEdit->AddString( "\n" );
 							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );	
 						}
@@ -4869,7 +4869,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 
 						FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
 						str = GetNumberFormatEx(szbuffer);
-						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str );
+						strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str.GetString() );
 						pEdit->AddString( "\n" );
 						pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
 						//sun: 12, Tax
@@ -4877,7 +4877,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 						{
 							FLIntToString( dwBeforeTax, szbuffer, _countof( szbuffer ), 10 );
 							str = GetNumberFormatEx(szbuffer);
-							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str );
+							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 							pEdit->AddString( "\n" );
 							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );	
 						}
@@ -4901,7 +4901,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
 			
-			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str );
+			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str.GetString() );
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
 		}
@@ -5292,7 +5292,7 @@ void CWndMgr::PutCommand( FLItemElem* pItemElem, CEditString* pEdit )
 
 			CString strDesc;
 			strDesc.Format( prj.GetText( TID_ITEM_COUPLERING_DESC ), pszPlayer? pszPlayer: "" );
-			strTemp.Format( prj.GetText( TID_ITEM_INFO ), strDesc );	// Description :
+			strTemp.Format( prj.GetText( TID_ITEM_INFO ), strDesc.GetString() );	// Description :
 		}
 		else
 		{
@@ -6607,7 +6607,7 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 		if( IsDst_Rate(dwDst1) )
 		{
 			if( dwDst1 == DST_ATTACKSPEED )
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj, static_cast< int >( dwAdj1 ) / 2 / 10 );
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), static_cast< int >( dwAdj1 ) / 2 / 10 );
 			else
 				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj, dwAdj1 );					
 		}

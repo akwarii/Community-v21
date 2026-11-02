@@ -31,7 +31,7 @@ public:
 	DWORD*		m_pdwIdRepair;
 	
 	void	InitItem( DWORD* pdwIdRepair );
-	void	Create( DWORD dwListCtrlStyle, RECT & rect, CWndBase* pParentWnd, UINT nID );
+	void	Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 
 	int		HitTest( CPoint point );
 

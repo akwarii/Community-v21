@@ -21,7 +21,6 @@ public:
 	struct FLNode : boost::noncopyable		//Prevent copy of inserted nodes
 	{
 		friend				FLRing< _Type >;
-		friend				std::iterator;
 	public:
 		FLNode();
 		virtual ~FLNode();

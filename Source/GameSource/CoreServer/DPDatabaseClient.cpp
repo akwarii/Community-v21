@@ -161,7 +161,7 @@ void CDPDatabaseClient::SendWarEnd( u_long idWar, u_long idDecl, u_long idAcpt, 
 {
 	char GuildWarStartTime[15] = {0,};
 	
-	FLSPrintf( GuildWarStartTime, _countof( GuildWarStartTime ), "%s", Time.Format( "%Y%m%d%H%M%S" ) );
+	FLSPrintf( GuildWarStartTime, _countof( GuildWarStartTime ), "%s", (LPCTSTR)( Time.Format( "%Y%m%d%H%M%S" ) ) );
 
 	BEFORESEND( ar, PACKETTYPE_WAR_END );
 	ar << idWar << idDecl << idAcpt << nWptDecl << nWptAcpt << nType;

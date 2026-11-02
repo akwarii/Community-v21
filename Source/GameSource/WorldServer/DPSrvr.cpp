@@ -7452,7 +7452,7 @@ void CDPSrvr::OnSummonFriend( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 				{
 					CString strtmp;
 					strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ), pUser->GetWorld()->m_szWorldName, pUsertmp->GetWorld()->m_szWorldName );
-					pUser->AddDefinedText( TID_GAME_STATE_NOTUSE, "\"%s\"", strtmp );
+					pUser->AddDefinedText( TID_GAME_STATE_NOTUSE, "\"%s\"", strtmp.GetString() );
 				}
 				else if( CRainbowRaceMng::GetInstance()->IsEntry( pUser->m_idPlayer )
 					|| CRainbowRaceMng::GetInstance()->IsEntry( pUsertmp->m_idPlayer ) )
@@ -7570,9 +7570,9 @@ void CDPSrvr::OnSummonFriendConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 				{
 					CString strtmp;
 					strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ), pUser->GetWorld()->m_szWorldName, pUsertmp->GetWorld()->m_szWorldName );
-					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp );
+					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp.GetString() );
 					strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ), pUsertmp->GetWorld()->m_szWorldName, pUser->GetWorld()->m_szWorldName );
-					pUsertmp->AddDefinedText( TID_GAME_STATE_NOTSUMMON, "\"%s\"", strtmp );
+					pUsertmp->AddDefinedText( TID_GAME_STATE_NOTSUMMON, "\"%s\"", strtmp.GetString() );
 				}
 				else if( pUser->GetWorld()->GetID() == WI_WORLD_QUIZ 
 					|| pUsertmp->GetWorld()->GetID() == WI_WORLD_QUIZ )
@@ -7788,7 +7788,7 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 					{
 						CString strtmp;
 						strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ), pUser->GetWorld()->m_szWorldName, pWorld->m_szWorldName );
-						pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp );
+						pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp.GetString() );
 					}
 				}
 				else if( pParty->m_dwWorldId != pLeader->GetWorld()->GetID() )
@@ -7798,14 +7798,14 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 					{
 						CString strtmp;
 						strtmp.Format( prj.GetText( TID_GAME_WORLDLEADER_NOTUSE ) );
-						pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp );
+						pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp.GetString() );
 					}
 				}
 				else if( pLeader->GetLayer() != pUser->GetLayer() )
 				{
 					CString strtmp;
 					strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ) );
-					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp );
+					pUser->AddDefinedText( TID_GAME_STATE_NOTSUMMONOK, "\"%s\"", strtmp.GetString() );
 				}
 				else if( CRainbowRaceMng::GetInstance()->IsEntry( pUser->m_idPlayer ) )
 				{
@@ -7872,7 +7872,7 @@ void CDPSrvr::OnRemoveInvenItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 	CString strNum;
 	strNum.Format("%d", nNum );
-	pUser->AddDefinedText( TID_GAME_SUCCESS_REMOVE_ITEM, "\"%s\" \"%s\"", pItemElem->GetProp()->szName, strNum );
+	pUser->AddDefinedText( TID_GAME_SUCCESS_REMOVE_ITEM, "\"%s\" \"%s\"", pItemElem->GetProp()->szName, strNum.GetString() );
 
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "*" );

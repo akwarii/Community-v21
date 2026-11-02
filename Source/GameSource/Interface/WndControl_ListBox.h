@@ -61,8 +61,8 @@ public:
 	CWndListBox();
 	~CWndListBox();
 
-	BOOL Create( DWORD dwListBoxStyle, RECT& rect, CWndBase* pParentWnd, UINT nID );
-	BOOL Create( DWORD dwListBoxStyle, RECT& rect, CWndBase* pParentWnd, UINT nID, int nR, int nG, int nB );
+	BOOL Create( DWORD dwListBoxStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
+	BOOL Create( DWORD dwListBoxStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID, int nR, int nG, int nB );
 	int GetFontHeight() { return m_pFont->GetMaxHeight() + m_nLineSpace; }
 	int   GetCount() const;
 	DWORD GetItemData(int nIndex) const;
