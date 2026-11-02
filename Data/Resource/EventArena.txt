@@ -1,8 +1,0 @@
-
-TEAM_LIST			"ArenaTeamList.txt"		// Team list
-TONEMENT_LIST		"ArenaSetVictory.txt"	// Tournament list
-GIVE_ITEM_LIST		"ArenaItemList.txt"		// Reward item list
-
-TIME_CONFIG			"ArenaSetTime.txt"		// Time settings
-START_POSITION_LIST	"ArenaStartWorld.txt"	// Start point list
-SUMMON_LIST			"ArenaSumon.txt"		// Summon NPC

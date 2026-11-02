@@ -707,7 +707,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
 	CScanner s;
 
-	const TCHAR szFileName[]	= _T( "Costume_GemProbability.txt" );
+	const TCHAR szFileName[]	= _T( "Probability/Costume_GemProbability.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
@@ -787,7 +787,7 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 {
 	CScanner s;
 
-	const TCHAR szFileName[]	= _T( "Costume_MixProbability.txt" );
+	const TCHAR szFileName[]	= _T( "Probability/Costume_MixProbability.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

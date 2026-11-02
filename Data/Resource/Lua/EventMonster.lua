@@ -1,6 +1,6 @@
 -- Init -------------------------------------
 -- tEventMonster initialization, function loading
-dofile( ".\\LuaFunc\\EventMonsterFunc.lua" ) -- Do not modify!!!
+dofile( ".\\Lua\\Func\\EventMonsterFunc.lua" ) -- Do not modify!!!
 ---------------------------------------------
 -- AddMonster( "Monster_ID", nLevel, nLootTime, fItemDropRate, bPet, bGiftBox )
 -- 		"Monster_ID" -> Monster ID

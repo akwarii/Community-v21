@@ -1,6 +1,6 @@
 ---Casts registered skills at random.---------------
 -- Initialization ----------------------------------------
-dofile( ".\\LuaFunc\\MonsterSkillFunc.lua" )
+dofile( ".\\Lua\\Func\\MonsterSkillFunc.lua" )
 --------------------------------------------------
 --[[
 

@@ -175,7 +175,7 @@ bool CTax::IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem )
 #ifdef __DBSERVER
 void CTax::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "Tax.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/Tax.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

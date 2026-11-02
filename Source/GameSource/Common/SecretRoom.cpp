@@ -64,7 +64,7 @@ BOOL CSecretRoomMng::IsInTheSecretRoom( CMover* pMover )
 #ifdef __WORLDSERVER
 BOOL CSecretRoomMng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "SecretRoom.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/SecretRoom.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

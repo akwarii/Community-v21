@@ -188,9 +188,9 @@ BOOL CRunObject::Init( void )
 		g_dpDBClient.SendRainbowRaceReqLoad();
 
 	g_dpDBClient.CalluspXXXMultiServer( g_uIdofMulti, NULL );
-	if( !CXMasEvent::GetInstance()->LoadScript( "spevent.txt" ) )
+	if( !CXMasEvent::GetInstance()->LoadScript( "Event/spevent.txt" ) )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read spevent.txt" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/spevent.txt" ) );
 		return FALSE;
 	}
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
@@ -205,9 +205,9 @@ BOOL CRunObject::Init( void )
 			return FALSE;
 		}
 	}
-	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) && !g_GuildCombatMng.LoadScript( "GuildCombat.txt" ) )
+	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) && !g_GuildCombatMng.LoadScript( "Guild/GuildCombat.txt" ) )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "GuildCombat.txt not found" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild/GuildCombat.txt not found" ) );
 		return FALSE;
 	}
 

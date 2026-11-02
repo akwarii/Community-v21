@@ -776,7 +776,7 @@ int		CGuildCombat1to1Mng::CheckOpenTIme()
 // Script loading (world, database)
 BOOL CGuildCombat1to1Mng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "GuildCombat1TO1.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/GuildCombat1TO1.lua" );
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
 

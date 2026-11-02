@@ -35,7 +35,7 @@ void CEventMonster::LoadScript()
 
 	CLuaBase lua;
 
-	const TCHAR szFileName[]	= _T( "EventMonster.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/EventMonster.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

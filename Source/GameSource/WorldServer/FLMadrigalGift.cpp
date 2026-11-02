@@ -48,9 +48,9 @@ void	FLMadrigalGift::Init()
 
 bool	FLMadrigalGift::LoadScript()
 {
-	const bool bRet	= (		LoadRewardItemScript( _T( "MadrigalGiftItem.csv" ) )
-						&& LoadStepPointScript( _T( "MadrigalGiftSet.csv" ) )
-						&& LoadAddPointScript( _T( "MadrigalGiftPoint.csv" ) )		);
+	const bool bRet	= (		LoadRewardItemScript( _T( "Event/MadrigalGiftItem.csv" ) )
+						&& LoadStepPointScript( _T( "Event/MadrigalGiftSet.csv" ) )
+						&& LoadAddPointScript( _T( "Event/MadrigalGiftPoint.csv" ) )		);
 
 	SetActivate( bRet );
 

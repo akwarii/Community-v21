@@ -107,7 +107,7 @@ BOOL CPCBang::LoadScript()
 {
 	CLuaBase lua;
 
-	const TCHAR szFileName[]	= _T( "PCBang.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/PCBang.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

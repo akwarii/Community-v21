@@ -2098,7 +2098,7 @@ void CMonsterSkill::LoadScript()
 {
 	CLuaBase Lua;
 
-	const TCHAR szFileName[]	= _T( "MonsterSkill.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/MonsterSkill.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

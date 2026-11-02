@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------
 ---- Loading event related Lua functions --------------------------------------
 ----------------------------------------------------------------------
-dofile(".\\LuaFunc\\EventFunc.lua")
+dofile(".\\Lua\\Func\\EventFunc.lua")
 
 ----------------------------------------------------------------------
 -- Auto announcement (only the TRANS Server of each server group needs editing ^^) ------------

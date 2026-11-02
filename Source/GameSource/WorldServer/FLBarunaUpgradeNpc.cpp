@@ -32,7 +32,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 {
 	CLuaBase kLua;
 
-	const TCHAR szFileName[]	= _T( "BarunaNpc.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/BarunaNpc.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

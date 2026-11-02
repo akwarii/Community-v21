@@ -3098,7 +3098,7 @@ void CGuildHouseMng::CheckGuildHouseQuest( FLWSUser* pUser )
 
 void CGuildHouseMng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "GuildHouseTender.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/GuildHouseTender.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

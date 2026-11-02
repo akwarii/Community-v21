@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
-dofile( ".\\LuaFunc\\RainbowRaceFunc.lua" ) -- Do not touch ^^;
+dofile( ".\\Lua\\Func\\RainbowRaceFunc.lua" ) -- Do not touch ^^;
 --------------------------------------------------------------------------------
 
 SetTime( "Sat", "12:00", "20:00", "20:30", 1000000 )	-- Day of week, application start time, application end time, open time, application Penya

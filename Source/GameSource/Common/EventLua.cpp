@@ -171,7 +171,7 @@ void CEventLua::LoadScript()
 {
 	m_bRun = FALSE;
 
-	const TCHAR szFileName[]	= _T( "Event.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/Event.lua" );
 
 	if( m_Lua.RunScript( szFileName ) == 0 )
 	{

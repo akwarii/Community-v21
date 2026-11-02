@@ -29,7 +29,7 @@ bool	FLItemExtract::LoadScript()
 {
 	CLuaBase kLua;
 
-	const TCHAR szFileName[]	= _T( "ItemExtract.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/ItemExtract.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

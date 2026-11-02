@@ -693,9 +693,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-	LoadServerScript( "AccessoryProbability.script" );
-	LoadServerScript( "CollectingProbability.script" );
-	LoadServerScript( "PetProbability.script" );
+	LoadServerScript( "Probability/AccessoryProbability.script" );
+	LoadServerScript( "Probability/CollectingProbability.script" );
+	LoadServerScript( "Probability/PetProbability.script" );
 #endif	// __WORLDSERVER
 
 #ifdef __EVENT_MONSTER
@@ -795,7 +795,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	using namespace nsFlyffPieceDailyPayment;
 	g_pFlyffPieceDailyPayment->Load();
 
-	CInstanceDungeonParty::GetInstance()->LoadScript("PartyDungeon.lua");
+	CInstanceDungeonParty::GetInstance()->LoadScript("Lua/PartyDungeon.lua");
 #endif //__WORLDSERVER
 
 	return TRUE;

@@ -196,7 +196,7 @@ void CCampusHelper::LoadScript()
 {
 	CLuaBase Lua;
 
-	const TCHAR szFileName[]	= _T( "Campus.lua" );
+	const TCHAR szFileName[]	= _T( "Lua/Campus.lua" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

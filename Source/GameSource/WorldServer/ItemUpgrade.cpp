@@ -38,7 +38,7 @@ CItemUpgrade* CItemUpgrade::GetInstance( void )
 void CItemUpgrade::LoadScript()
 {
 	CLuaBase	lua;
-	const char * szFileName = "ItemUpgrade.lua";
+	const char * szFileName = "Lua/ItemUpgrade.lua";
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
