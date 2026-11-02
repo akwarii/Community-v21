@@ -44,6 +44,7 @@ class CScanner
 {
 	int GetToken_Wide( BOOL bComma );
 	BOOL Read( CFileIO* pFile, BOOL bMultiByte );
+	void NormalizeLineEndings();
 	//DECLARE_SERIAL(CScanner)
 	BOOL m_bComma; // 구분자가 콤마인가?
 protected:

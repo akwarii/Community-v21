@@ -53,6 +53,7 @@ protected:
 private:
 
 	void		WideToMultiByte( CHAR * o_pBuffer, const int nBufferSize );
+	void		NormalizeLineEndings();
 
 public:
 	CHAR*		m_lpMark;

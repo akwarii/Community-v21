@@ -370,6 +370,42 @@ void CScanner::Free()
 		delete m_pBuf;
 	m_pProg = m_pBuf = 0;
 }
+// The scanner treats CR as the end of a line, while the repository is stored with LF line endings. Text without any
+// CR is expanded to CRLF in memory. A buffer that already contains a CR is left untouched: a few tables carry bare LFs
+// inside their strings.
+void CScanner::NormalizeLineEndings()
+{
+	if( m_bMemFlag || m_bWideChar || m_pBuf == NULL )
+		return;
+
+	size_t nLength = 0, nLF = 0;
+	for( const CHAR* p = m_pBuf; *p; ++p, ++nLength )
+	{
+		if( *p == '\r' )
+			return;
+		if( *p == '\n' )
+			++nLF;
+	}
+	if( nLF == 0 )
+		return;
+
+	CHAR* pNew = new CHAR[ nLength + nLF + 2 ];
+	CHAR* pOut = pNew;
+	for( const CHAR* p = m_pBuf; *p; ++p )
+	{
+		if( *p == '\n' )
+			*pOut++ = '\r';
+		*pOut++ = *p;
+	}
+	*pOut = '\0';
+	*( pOut + 1 ) = '\0';
+
+	const int nNewSize = static_cast< int >( pOut - pNew );
+	delete[] m_pBuf;
+	m_pProg = m_pBuf = pNew;
+	m_nProgSize = nNewSize;
+}
+
 BOOL CScanner::Read( CFileIO* pFile, BOOL bMultiByte  )
 {
 	m_bMemFlag = 0;
@@ -435,6 +471,7 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL bMultiByte  )
 	}
 #endif
 	*/
+	NormalizeLineEndings();
 	return 1;
 }
 BOOL CScanner::Load( LPCTSTR lpszFileName, BOOL bMultiByte )
