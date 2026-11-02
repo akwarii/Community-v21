@@ -1040,7 +1040,7 @@ BOOL CWorld::LoadRegion()
 	if( s.Load( strLandTemp, FALSE ) )
 	{
 #ifdef __USE_STR_TBL0407
-		m_strStrFile	= strLandTemp.Left( strLandTemp.GetLength() - 3 ) + "txt.txt";
+		m_strStrFile	= strLandTemp.Left( strLandTemp.GetLength() - 3 ) + "strings";
 		LoadString();
 #endif	// __USE_STR_TBL0407
 
@@ -1655,7 +1655,7 @@ BOOL CWorld::SaveRegion( LPCTSTR lpszFileName )
 	{
 		CString strTemp;
 		strTemp = lpszFileName;
-		m_strStrFile = strTemp.Left( strTemp.GetLength() - 3 ) + "txt.txt";
+		m_strStrFile = strTemp.Left( strTemp.GetLength() - 3 ) + "strings";
 	}
 
 	WriteString();

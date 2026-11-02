@@ -5635,7 +5635,7 @@ void CProject::OutputDropItem( void )
 BOOL CProject::LoadQuestDestination( void )
 {
 	CScanner s;
-	if( s.Load( "QuestDestination.txt.txt" ) == FALSE )
+	if( s.Load( "QuestDestination.strings" ) == FALSE )
 		return FALSE;
 
 	s.GetToken();
@@ -5662,7 +5662,7 @@ const CString& CProject::GetQuestDestination( DWORD dwKey ) const
 BOOL CProject::LoadPatrolDestination( void )
 {
 	CScanner s;
-	if( s.Load( "PatrolDestination.txt.txt" ) == FALSE )
+	if( s.Load( "PatrolDestination.strings" ) == FALSE )
 		return FALSE;
 
 	s.GetToken();

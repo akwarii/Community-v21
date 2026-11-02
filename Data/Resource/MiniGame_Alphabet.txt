@@ -5,7 +5,7 @@
 - 시도할 때마다 지출하는 페냐
 PENYA	nPenya
 
---	정답	공개글자위치	MiniGame_Alphabet.txt.txt 지정된 문제ID
+--	정답	공개글자위치	MiniGame_Alphabet.strings 지정된 문제ID
 WORD	apple	nPublic		문제ID	
 {
 	- WORD에 정의한 정답을 맞출 경우 지급되는 아이템, 개수, 지급확률

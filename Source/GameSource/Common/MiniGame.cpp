@@ -700,7 +700,7 @@ int CMiniGame::GetKawibawiboYou( int nMy, int nResult )
 BOOL CMiniGame::Load_Alphabet()
 {
 	CScanner s;
-	if( !s.Load( "MiniGame_Alphabet.txt.txt" ) )
+	if( !s.Load( "MiniGame_Alphabet.strings" ) )
 		return FALSE;
 
 	std::map< int, CString > mapQuestion;

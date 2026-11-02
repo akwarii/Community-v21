@@ -588,103 +588,103 @@ bool CProject::LoadStrings()
 	return ( dwLine > 0 && bRet == TRUE ) ? true : false;
 
 // 	char* lpszFiles[] = {
-// 		"character.txt.txt",
-// 		"character-etc.txt.txt",
-// 		"character-school.txt.txt",
-// 		"etc.txt.txt",
-// 		"propCtrl.txt.txt",
-// 		"propItem.txt.txt",
-// 		"propItemEtc.txt.txt",
-// 		"propKarma.txt.txt",
-// 		"propMotion.txt.txt",
-// 		"propMover.txt.txt",
-// 		"propQuest.txt.txt",
-// 		"propQuest-DungeonandPK.txt.txt",
-// 		"propQuest-RequestBox2.txt.txt",
-// 		"propQuest-RequestBox.txt.txt",
-// 		"propQuest-Scenario.txt.txt",
-// 		"propSkill.txt.txt",
-// 		"propTroupeSkill.txt.txt",
-// 		"resData.txt.txt",
-// 		"textClient.txt.txt",
-// 		"textEmotion.txt.txt",
-// 		"world.txt.txt",
-// 		"Client\\treeHelp.txt.txt",
-// 		"Client\\tip.txt.txt",
-// 		"Client\\PatchClient.txt.txt",
-// 		"Client\\InstantHelp.txt.txt",
-// 		"Client\\help.txt.txt",
-// 		"Client\\Guide.txt.txt",
-// 		"Client\\tutorial.txt.txt",		//sun: 12, tutorial improvements
+// 		"character.strings",
+// 		"character-etc.strings",
+// 		"character-school.strings",
+// 		"etc.strings",
+// 		"propCtrl.strings",
+// 		"propItem.strings",
+// 		"propItemEtc.strings",
+// 		"propKarma.strings",
+// 		"propMotion.strings",
+// 		"propMover.strings",
+// 		"propQuest.strings",
+// 		"propQuest-DungeonandPK.strings",
+// 		"propQuest-RequestBox2.strings",
+// 		"propQuest-RequestBox.strings",
+// 		"propQuest-Scenario.strings",
+// 		"propSkill.strings",
+// 		"propTroupeSkill.strings",
+// 		"resData.strings",
+// 		"textClient.strings",
+// 		"textEmotion.strings",
+// 		"world.strings",
+// 		"Client\\treeHelp.strings",
+// 		"Client\\tip.strings",
+// 		"Client\\PatchClient.strings",
+// 		"Client\\InstantHelp.strings",
+// 		"Client\\help.strings",
+// 		"Client\\Guide.strings",
+// 		"Client\\tutorial.strings",		//sun: 12, tutorial improvements
 // 
-// //		"Client\\GameGuard.txt.txt",
-// 		"Client\\faq.txt.txt",
-// 		"World\\WdVolcane\\WdVolcane.txt.txt",
-// 		"World\\WdMadrigal\\wdMadrigal.txt.txt",
-// 		"World\\WdKebaras\\WdKebaras.txt.txt",
-// 		"World\\WdGuildWar\\WdGuildWar.txt.txt",
-// 		"World\\WdEvent01\\WdEvent01.txt.txt",
-// 		"World\\DuMuscle\\DuMuscle.txt.txt",
-// 		"World\\DuKrr\\DuKrr.txt.txt",
-// 		"World\\DuFlMas\\DuFlMas.txt.txt",
-// 		"World\\DuDaDk\\DuDaDk.txt.txt",
-// 		"World\\DuBear\\DuBear.txt.txt",
-// 		"World\\DuSaTemple\\DuSaTemple.txt.txt",
-// 		"World\\DuSaTempleBoss\\DuSaTempleBoss.txt.txt"
+// //		"Client\\GameGuard.strings",
+// 		"Client\\faq.strings",
+// 		"World\\WdVolcane\\WdVolcane.strings",
+// 		"World\\WdMadrigal\\wdMadrigal.strings",
+// 		"World\\WdKebaras\\WdKebaras.strings",
+// 		"World\\WdGuildWar\\WdGuildWar.strings",
+// 		"World\\WdEvent01\\WdEvent01.strings",
+// 		"World\\DuMuscle\\DuMuscle.strings",
+// 		"World\\DuKrr\\DuKrr.strings",
+// 		"World\\DuFlMas\\DuFlMas.strings",
+// 		"World\\DuDaDk\\DuDaDk.strings",
+// 		"World\\DuBear\\DuBear.strings",
+// 		"World\\DuSaTemple\\DuSaTemple.strings",
+// 		"World\\DuSaTempleBoss\\DuSaTempleBoss.strings"
 // //sun: 9, // __JEFF_9
-// 		,"World\\WdVolcane\\WdVolcane.txt.txt"
-// 		,"World\\WdVolcaneRed\\WdVolcaneRed.txt.txt"
-// 		,"World\\WdVolcaneYellow\\WdVolcaneYellow.txt.txt"
+// 		,"World\\WdVolcane\\WdVolcane.strings"
+// 		,"World\\WdVolcaneRed\\WdVolcaneRed.strings"
+// 		,"World\\WdVolcaneYellow\\WdVolcaneYellow.strings"
 // 
 // #if !defined(__DBSERVER)
-// 		,"World\\WdArena\\WdArena.txt.txt"
+// 		,"World\\WdArena\\WdArena.strings"
 // #endif	// __DBSERVER
 // 
-// 		,"lordskill.txt.txt"	//sun: 12, lord
+// 		,"lordskill.strings"	//sun: 12, lord
 // 
 // //sun: 12, Secret Room
-// 		,"World\\WdHeaven01\\wdheaven01.txt.txt"
-// 		,"World\\WdHeaven02\\wdheaven02.txt.txt"
-// 		,"World\\WdHeaven03\\wdheaven03.txt.txt"
-// 		,"World\\WdHeaven04\\wdheaven04.txt.txt"
-// 		,"World\\WdHeaven05\\wdheaven05.txt.txt"
-// 		,"World\\WdHeaven06\\wdheaven06.txt.txt"
-// 		,"World\\WdHeaven06_1\\wdheaven06_1.txt.txt"
-// 		, "honorList.txt.txt"	//sun: 13, master
+// 		,"World\\WdHeaven01\\wdheaven01.strings"
+// 		,"World\\WdHeaven02\\wdheaven02.strings"
+// 		,"World\\WdHeaven03\\wdheaven03.strings"
+// 		,"World\\WdHeaven04\\wdheaven04.strings"
+// 		,"World\\WdHeaven05\\wdheaven05.strings"
+// 		,"World\\WdHeaven06\\wdheaven06.strings"
+// 		,"World\\WdHeaven06_1\\wdheaven06_1.strings"
+// 		, "honorList.strings"	//sun: 13, master
 // 
 // #if !defined(__DBSERVER)
-// 		, "World\\WdCisland\\WdCisland.txt.txt"
+// 		, "World\\WdCisland\\WdCisland.strings"
 // #endif // __DBSERVER
 // 
-// 		, "World\\DuOminous\\duominous.txt.txt"
-// 		, "World\\DuOminous_1\\duominous_1.txt.txt"
+// 		, "World\\DuOminous\\duominous.strings"
+// 		, "World\\DuOminous_1\\duominous_1.strings"
 // 
-// 		, "World\\WdGuildhousesmall\\WdGuildhousesmall.txt.txt"		// Small guild house
-// 		, "World\\WdGuildhousemiddle\\WdGuildhousemiddle.txt.txt"	// Medium guild house
-// 		, "World\\WdGuildhouselarge\\WdGuildhouselarge.txt.txt"		// Large guild house
-// 		, "World\\DuDreadfulCave\\DuDreadfulCave.txt.txt"			// Additional instance dungeon (Dreadful Cave)
-// 		, "World\\DuRustia\\DuRustia.txt.txt"						// Additional instance dungeon (Rustia normal)
-// 		, "World\\DuRustia_1\\DuRustia_1.txt.txt"					// Additional instance dungeon (Rustia master)
+// 		, "World\\WdGuildhousesmall\\WdGuildhousesmall.strings"		// Small guild house
+// 		, "World\\WdGuildhousemiddle\\WdGuildhousemiddle.strings"	// Medium guild house
+// 		, "World\\WdGuildhouselarge\\WdGuildhouselarge.strings"		// Large guild house
+// 		, "World\\DuDreadfulCave\\DuDreadfulCave.strings"			// Additional instance dungeon (Dreadful Cave)
+// 		, "World\\DuRustia\\DuRustia.strings"						// Additional instance dungeon (Rustia normal)
+// 		, "World\\DuRustia_1\\DuRustia_1.strings"					// Additional instance dungeon (Rustia master)
 // 
 // #ifdef __IMPROVE_MAP_SYSTEM
-// 		, "propMapComboBoxData.txt.txt"
+// 		, "propMapComboBoxData.strings"
 // #endif // __IMPROVE_MAP_SYSTEM
 // 
 // #ifdef __SKILL_UI16
-// 		, "World\\WdRartesia\\WdRartesia.txt.txt"			// 16th Rartesia
-// 		, "World\\DuBehamah\\DuBehamah.txt.txt"				// 16th Behemoth Temple
+// 		, "World\\WdRartesia\\WdRartesia.strings"			// 16th Rartesia
+// 		, "World\\DuBehamah\\DuBehamah.strings"				// 16th Behemoth Temple
 // #endif // __SKILL_UI16
-// 		, "World\\DuKalgas\\DuKalgas.txt.txt"				// 17th Kalgas
-// 		, "World\\WdColosseum\\WdColosseum.txt.txt"			// 17th Colosseum
-// 		, "World\\DuUpresia\\DuUpresia.txt.txt"
-// 		, "World\\DuUpresia_1\\DuUpresia_1.txt.txt"
-// 		, "World\\DuSanpres\\DuSanpres.txt.txt"
-// 		, "World\\DuSanpres_1\\DuSanpres_1.txt.txt"
-// 		, "World\\DuHerneos\\DuHerneos.txt.txt"
-// 		, "World\\DuHerneos_1\\DuHerneos_1.txt.txt"
-// 		, "World\\WdFwc\\WdFwc.txt.txt"
-// 		, "World\\WdMarket\\WdMarket.txt.txt"
-// 		, "World\\WdDarkRartesia\\WdDarkRartesia.txt.txt"
+// 		, "World\\DuKalgas\\DuKalgas.strings"				// 17th Kalgas
+// 		, "World\\WdColosseum\\WdColosseum.strings"			// 17th Colosseum
+// 		, "World\\DuUpresia\\DuUpresia.strings"
+// 		, "World\\DuUpresia_1\\DuUpresia_1.strings"
+// 		, "World\\DuSanpres\\DuSanpres.strings"
+// 		, "World\\DuSanpres_1\\DuSanpres_1.strings"
+// 		, "World\\DuHerneos\\DuHerneos.strings"
+// 		, "World\\DuHerneos_1\\DuHerneos_1.strings"
+// 		, "World\\WdFwc\\WdFwc.strings"
+// 		, "World\\WdMarket\\WdMarket.strings"
+// 		, "World\\WdDarkRartesia\\WdDarkRartesia.strings"
 // 
 // 	};
 // 

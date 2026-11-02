@@ -76,7 +76,7 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 
 #ifdef __USE_STR_TBL0407
 	CString	strFile( lpszName );
-	m_strStrFile = strFile.Left( strFile.GetLength() - 3 ) + _T( "txt.txt" );
+	m_strStrFile = strFile.Left( strFile.GetLength() - 3 ) + _T( "strings" );
 	
 	if( LoadString() == FALSE )
 		return FALSE;

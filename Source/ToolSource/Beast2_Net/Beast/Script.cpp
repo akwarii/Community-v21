@@ -351,7 +351,7 @@ int CScript::GetToken( BOOL bComma )
 //		bFound	= TRUE;
 	}
 //	CString strFile		= m_szFileName;
-//	BOOL bStrFile	= strFile.Find( ".txt.txt", 0 ) > 0;
+//	BOOL bStrFile	= strFile.Find( ".strings", 0 ) > 0;
 //	if( bStrId && !bFound && !bStrFile )
 //	{
 //	}

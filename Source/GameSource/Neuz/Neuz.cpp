@@ -274,7 +274,7 @@ void	CNeuzApp::InitSecurity()
 void CNeuzApp::InitNProtect()
 {
 	CScript s1;
-	if( s1.Load(MakePath( DIR_CLIENT, "GameGuard.txt.txt" ) ) )
+	if( s1.Load(MakePath( DIR_CLIENT, "GameGuard.strings" ) ) )
 		s1.LoadString();
 	
 	CScript s2;

@@ -7751,7 +7751,7 @@ void CNpcScript::mafl_kanane_10()
 // Script Modify Version: 1.0( Create )
 // Author		: Jimmie
 // Title		: Assist Traning Instructor
-// File			: MaFl_Kidmen.txt.txt
+// File			: MaFl_Kidmen.strings
 // Save Type		: ANSI
 // Country Code		: KR
 //----------------------------------------------------------------------------------//
