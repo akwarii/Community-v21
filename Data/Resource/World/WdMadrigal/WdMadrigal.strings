@@ -52,7 +52,7 @@ IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000050	Saint Tree sudah sangat tua\n Pohon i
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000051	Saint Morning\nAltar of Violet
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000052	Disini, seperti di tempat lainnya, ada bukti kejadian besar.
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000053	Northern Hillid Mountains 
-IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000054	Distrik Utara Hillid Mountains
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000054	
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000055	Eastern River of Weeping
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000056	Bagian timur dari River of Weeping\nAltar of Dreadpet
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000057	Altar lain para Dreadpet.\nKekuatan sihir penjinak Dreadpet menyebar di udara.
@@ -172,3 +172,109 @@ IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000170	Valley of the Risen
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000171	Pintu Masuk ke Catacomb of Anguish
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000172	Pintu Masuk ke The Wilds
 IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000173	Pintu Masuk ke The Savage Wilds
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000174	Kaillun Meadow
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000175	Elliun Village
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000176	Behemoth Temple Entrance
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000177	Behemoth Temple Entrance
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000178	Kalgas Underground Cave Entrance
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000179	Luendera Camp
+IDS_WORLD_WDMADRIGAL_WDMADRIGAL_RGN_000180	Bahara Desert
+IDS_WDMADRIGAL_WLD_000000	Darkon 3\nGuardiane
+IDS_WDMADRIGAL_WLD_000001	Darkon 3\nRoom of Guardian
+IDS_WDMADRIGAL_WLD_000002	Darkon 3\nMagmient
+IDS_WDMADRIGAL_WLD_000003	Altar of Knight
+IDS_WDMADRIGAL_WLD_000004	Altar of Jester
+IDS_WDMADRIGAL_WLD_000005	Darkon 3\nBrekin
+IDS_WDMADRIGAL_WLD_000006	Altar of Blade
+IDS_WDMADRIGAL_WLD_000007	Darkon 3\nArians
+IDS_WDMADRIGAL_WLD_000008	Altar of Billposter
+IDS_WDMADRIGAL_WLD_000009	Darkon 3\nDeadwallderness
+IDS_WDMADRIGAL_WLD_000010	Altar of Ellementor
+IDS_WDMADRIGAL_WLD_000011	Darkon 1\nErons Factory 2
+IDS_WDMADRIGAL_WLD_000012	Darkon 1\nHideout of Hanoyan
+IDS_WDMADRIGAL_WLD_000013	The Middle of Leren Mountains
+IDS_WDMADRIGAL_WLD_000014	The middle district of Leren Mountains in Flaris.\nThere is Billeting Place of the High-Dwarpets and the Plain of Bubble.
+IDS_WDMADRIGAL_WLD_000015	Darkon 3\nAcienight
+IDS_WDMADRIGAL_WLD_000016	Darkon 3\House of Laola
+IDS_WDMADRIGAL_WLD_000017	Altar of Ranger
+IDS_WDMADRIGAL_WLD_000018	Darkon 1\nErons Factory 1
+IDS_WDMADRIGAL_WLD_000019	Darkon 1\nKhipra
+IDS_WDMADRIGAL_WLD_000020	Darkon\nAltar of Violet
+IDS_WDMADRIGAL_WLD_000021	Darkon 2\nDarken
+IDS_WDMADRIGAL_WLD_000022	Darkon 2\nThe Cage of Clockworks.
+IDS_WDMADRIGAL_WLD_000023	Darkon 2\nEienble Cave
+IDS_WDMADRIGAL_WLD_000024	Darkon 2\nEienble Cave
+IDS_WDMADRIGAL_WLD_000025	Darkon 1\nKhipra
+IDS_WDMADRIGAL_WLD_000026	Darkon 1\nGouthan Mountains
+IDS_WDMADRIGAL_WLD_000027	The biggest mountains in Darkon.
+IDS_WDMADRIGAL_WLD_000028	Darkon 1\nGouthan Mountains
+IDS_WDMADRIGAL_WLD_000029	The biggest mountains in Darkon.
+IDS_WDMADRIGAL_WLD_000030	Darkon 2\nEienble Cave
+IDS_WDMADRIGAL_WLD_000031	Artificial cave.\nThe area surrounding Darken became infested with Masquerpets\nafter the ClockWork war.
+IDS_WDMADRIGAL_WLD_000032	Fallen Leaf Camp
+IDS_WDMADRIGAL_WLD_000033	Shaduwar
+IDS_WDMADRIGAL_WLD_000034	Altar of Psykeeper
+IDS_WDMADRIGAL_WLD_000035	Darkon 3\nWestern Cendil
+IDS_WDMADRIGAL_WLD_000036	Darkon 3\nHeret
+IDS_WDMADRIGAL_WLD_000037	Darkon 3\nMiddle Cendil
+IDS_WDMADRIGAL_WLD_000038	Darkon 3\nEastern Cendil
+IDS_WDMADRIGAL_WLD_000039	Altar of Ringmaster
+IDS_WDMADRIGAL_WLD_000040	Flarine\nCentral Flarine
+IDS_WDMADRIGAL_WLD_000041	Flarine\nEastern Flarine
+IDS_WDMADRIGAL_WLD_000042	Flarine\nNorthern Flarine
+IDS_WDMADRIGAL_WLD_000043	Flaris Observatory
+IDS_WDMADRIGAL_WLD_000044	Plain of Bubble
+IDS_WDMADRIGAL_WLD_000045	The South of Leren Mountains
+IDS_WDMADRIGAL_WLD_000046	The South of Leren Mountains\nAltar of Dreadpet
+IDS_WDMADRIGAL_WLD_000047	The residence in Ludviehill
+IDS_WDMADRIGAL_WLD_000048	Kyon Soldiers
+IDS_WDMADRIGAL_WLD_000049	The Middle of Leren Mountains
+IDS_WDMADRIGAL_WLD_000050	Billeting Place of High-Dwarpets
+IDS_WDMADRIGAL_WLD_000051	Haunt of Nyangnyang
+IDS_WDMADRIGAL_WLD_000052	Madren Town
+IDS_WDMADRIGAL_WLD_000053	Middle of River of Weeping
+IDS_WDMADRIGAL_WLD_000054	Madren Town\nAltar of Dreadpet
+IDS_WDMADRIGAL_WLD_000055	Northern River of Weeping
+IDS_WDMADRIGAL_WLD_000056	Fountain of Dead Person
+IDS_WDMADRIGAL_WLD_000057	Northern Leren Mountains
+IDS_WDMADRIGAL_WLD_000058	The northern district of the Leren Mountains.\nThe Mars Mine and Fountain of Dead Person is here.
+IDS_WDMADRIGAL_WLD_000059	Mars Mine
+IDS_WDMADRIGAL_WLD_000060	This Mine was found and developed by mining merchants long ago.\n However, the place is overrun with Masquerpets now.
+IDS_WDMADRIGAL_WLD_000061	Cursed Aminus Dungeon Entrance
+IDS_WDMADRIGAL_WLD_000062	Aminus Dungeon Entrance
+IDS_WDMADRIGAL_WLD_000063	Istia Canyon
+IDS_WDMADRIGAL_WLD_000064	Fantasy Desert
+IDS_WDMADRIGAL_WLD_000065	The Entrance to Fantasy Desert
+IDS_WDMADRIGAL_WLD_000066	Southern Hillid Mountains
+IDS_WDMADRIGAL_WLD_000067	Tableland of Silence\nGravity Disorder Area
+IDS_WDMADRIGAL_WLD_000068	Hill of Shade
+IDS_WDMADRIGAL_WLD_000069	Pumpkin Town\nThe Home of Mr. Pumpkin.
+IDS_WDMADRIGAL_WLD_000070	Central Hillid Mountains
+IDS_WDMADRIGAL_WLD_000071	Saint Tree
+IDS_WDMADRIGAL_WLD_000072	Saint Morning\nAltar of Violet
+IDS_WDMADRIGAL_WLD_000073	Saint City\nAncient Document Office
+IDS_WDMADRIGAL_WLD_000074	Northern Hillid Mountains
+IDS_WDMADRIGAL_WLD_000075	Eastern River of Weeping
+IDS_WDMADRIGAL_WLD_000076	The Eastern part of the River of Weeping\nAltar of Dreadpet
+IDS_WDMADRIGAL_WLD_000077	Saint Morning\nSaint Hall
+IDS_WDMADRIGAL_WLD_000078	Saint Morning
+IDS_WDMADRIGAL_WLD_000079	Saint Morning\nStation
+IDS_WDMADRIGAL_WLD_000080	Saint Morning square
+IDS_WDMADRIGAL_WLD_000081	Saint Morning\nStudy of the Forsaken Tower
+IDS_WDMADRIGAL_WLD_000082	Saint City\nLittle Theater of Pepoview
+IDS_WDMADRIGAL_WLD_000083	Flaris\nAltar of Violet
+IDS_WDMADRIGAL_WLD_000084	Lab of Wise-men
+IDS_WDMADRIGAL_WLD_000085	The Garden of Rhisis
+IDS_WDMADRIGAL_WLD_000086	The Garden of Rhisis.\nThis once used to be a beautiful place but was ruined in the war with Clockworks.
+IDS_WDMADRIGAL_WLD_000087	Base camp of the evil soul
+IDS_WDMADRIGAL_WLD_000088	Istian Canyon
+IDS_WDMADRIGAL_WLD_000089	Dreadful Cave Dungeon Entrance
+IDS_WDMADRIGAL_WLD_000090	Rustia Dungeon Entrance
+IDS_WDMADRIGAL_WLD_000091	Direction Flaris
+IDS_WDMADRIGAL_WLD_000092	The Center for Guild Combat..
+IDS_WDMADRIGAL_WLD_000093	Training camps
+IDS_WDMADRIGAL_WLD_000094	Blue stone ritual
+IDS_WDMADRIGAL_WLD_000095	Do not drink too much
+IDS_WDMADRIGAL_WLD_000096	Welcome to Fluff
+IDS_WDMADRIGAL_WLD_000097	Saint City\nMarket Place
+IDS_WDMADRIGAL_WLD_000098	Arena

@@ -18,7 +18,10 @@
 [Oo]utput/
 [Dd]ata/ResClient/
 [Dd]ata/Resource/Model/
-[Dd]ata/Resource/World/
+[Dd]ata/Resource/World/**
+![Dd]ata/Resource/World/*/
+![Dd]ata/Resource/World/*/*.strings
+[Dd]ata/Resource/World/*-bkp/**
 [Dd]ata/*.exe
 [Dd]ata/*.dll
 [Dd]ata/Config/*.exe

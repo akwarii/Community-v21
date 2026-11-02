@@ -1,18 +1,18 @@
 ﻿// Terrain Script
 
-"어둠의 라르테시아" 0
+"Dark Rartesia" 0
 {
   259 0 "DarkRartesiaBossTile_02.dds" 0 ""
   258 0 "DarkRartesiaBossTile_01.dds" 0 ""
   257 0 "DarkRartesiaGrass_01.dds" 0 ""
   256 0 "DarkRartesiaRock_01.dds" 0 ""
 }
-"플라리스_2011" 0
+"Flaris_2011" 0
 {
   255 0 "NewFlrock01.dds" 0 ""
   254 0 "Obj_FLGR01.dds" 0 ""
 }
-"헤르네오스" 0
+"Herneos" 0
 {
   253 0 "Herneos_inground01_01.dds" 0 ""
   252 0 "Herneos_SandGround05.dds" 0 ""
@@ -21,24 +21,24 @@
   250 0 "Herneos_SandGround02.dds" 0 ""
   248 0 "Herneos_SandGround01.dds" 0 ""
 }
-"유프레시아" 0
+"Eupresia" 0
 {
   247 0 "Upresia_Ground01_01.dds" 0 ""
   246 0 "Upresia_Ground01.dds" 0 ""
 }
-"월드컵콜로세움" 0
+"World Cup Colosseum" 0
 {
   245 0 "Colosseum_Ground01_01.dds" 0 ""
   244 0 "Colosseum_Ground02.dds" 0 ""
   243 0 "Colosseum_Ground01.dds" 0 ""
 }
-"칼가스" 0
+"Kalgas" 0
 {
   242 0 "Kalgas_rockground03.dds" 0 ""
   241 0 "Kalgas_rockground02.dds" 0 ""
   240 0 "Kalgas_rockground01.dds" 0 ""
 }
-"바하라사막" 0
+"Bahara Desert" 0
 {
   238 0 "Bahara_Rockwall03.dds" 0 ""
   233 0 "Bahara_Rockwall01.dds" 0 ""
@@ -47,11 +47,11 @@
   236 0 "Bahara_Sand01_02.dds" 0 ""
   235 0 "Bahara_Sand01_01.dds" 0 ""
 }
-"월드컵이벤트" 0
+"World Cup Event" 0
 {
   228 0 "soccer_tile01.dds" 0 ""
 }
-"베히모스" 0
+"Behemoth" 0
 {
   232 0 "Behe_Ground05.DDS" 0 ""
   231 0 "Behe_Ground04.dds" 0 ""
@@ -104,7 +104,7 @@
   146 0 "HarRuin_Ruin02.dds" 0 ""
   145 0 "HarRuin_Ruin01.dds" 0 ""
 }
-"하우징" 0
+"Housing" 0
 {
   144 0 "Miniroom_floor01.dds" 0 ""
 }
@@ -119,7 +119,7 @@
   138 0 "Cisland_sand_01.dds" 0 ""
   137 0 "Cisland_sand.dds" 0 ""
 }
-"심연의탑" 0
+"Abyss Tower" 0
 {
   136 0 "Heaven_Tile10.dds" 0 ""
   135 0 "Heaven_Tile09.dds" 0 ""
@@ -132,7 +132,7 @@
   127 0 "Heaven_Tile02.dds" 0 ""
   129 0 "Heaven_Tile03.dds" 0 ""
 }
-"아즈리아" 0
+"Azria" 0
 {
   126 0 "ground_n_ice05.dds" 0 ""
   125 0 "ground_n_ice04.dds" 0 ""
@@ -140,7 +140,7 @@
   123 0 "ground_n_ice02.dds" 0 ""
   122 0 "ground_n_ice01.dds" 0 ""
 }
-"볼케인" 0
+"Volcane" 0
 {
   121 0 "rock_volvic06.dds" 0 ""
   120 0 "rock_volvic05.dds" 0 ""
@@ -148,11 +148,11 @@
   119 0 "ground_n_volvic03.dds" 0 ""
   117 0 "ground_n_volvic01.dds" 0 ""
 }
-"다콘던전" 0
+"Dakon Dungeon" 0
 {
   116 0 "DuDkPrStone01.dds" 0 ""
 }
-"플라리스던젼" 0
+"Flaris Dungeon" 0
 {
   93 0 "MaFlPrStone02.dds" 0 ""
   92 0 "MaFlPrStone01.dds" 0 ""
@@ -163,7 +163,7 @@
   81 0 "Darkon2_Cave02.dds" 0 ""
   80 0 "Darkon2_Cave01.dds" 0 ""
 }
-"n흙" 0
+"n Soil" 0
 {
   91 0 "ground_n_clay008.dds" 0 ""
   87 0 "ground_n_clay007.dds" 0 ""
@@ -177,7 +177,7 @@
   64 0 "ground_n_lay_lawn002.dds" 0 ""
   57 0 "ground_n_lawn002.dds" 0 ""
 }
-"다콘" 0
+"Dakon" 0
 {
   95 0 "Darkon_magma01.dds" 0 ""
   94 0 "Darkon_magma02.dds" 0 ""
@@ -191,7 +191,7 @@
   77 0 "darkon_ClayUp.dds" 0 ""
   76 0 "darkon_ClayDown.dds" 0 ""
 }
-"잔디" 0
+"Grass" 0
 {
   86 0 "ground_lawn008.dds" 0 ""
   85 0 "ground_lawn0071.dds" 0 ""
@@ -203,7 +203,7 @@
   14 0 "ground_lawn004.dds" 0 ""
   55 0 "ground_lawn005.dds" 0 ""
 }
-"록" 0
+"Rock" 0
 {
   88 0 "rock-brown01.dds" 0 ""
   89 0 "rock-brown02.dds" 0 ""
@@ -213,14 +213,14 @@
   17 0 "rock10M.dds" 0 ""
   19 0 "rock12M.dds" 0 ""
 }
-"기타" 0
+"Etc" 0
 {
   9 0 "sky_cloud01.dds" 0 ""
   10 0 "sky_cloud02.dds" 0 ""
 }
-"물" 2
+"Water" 2
 {
-  "물1" 54
+  "Water1" 54
   {
     20 0 "water_riverAni0001.dds" 0 ""
     21 0 "water_riverAni0002.dds" 0 ""
@@ -277,7 +277,7 @@
     114 0 "water_riverAni0053.dds" 0 ""
     115 0 "water_riverAni0054.dds" 0 ""
   }
-  "물2" 54
+  "Water2" 54
   {
     147 0 "water_HarAni0001.dds" 0 ""
     148 0 "water_HarAni0002.dds" 0 ""
@@ -336,7 +336,7 @@
   }
   11 0 "water_riverAni.dds" 0 ""
 }
-"흙" 0
+"Soil" 0
 {
   3 0 "ground_clay001.dds" 0 ""
   4 0 "ground_clay002.dds" 0 ""
@@ -347,12 +347,12 @@
   59 0 "ground_clay006.dds" 0 ""
   60 0 "ground_clay007.dds" 0 ""
 }
-"밭" 0
+"Field" 0
 {
   62 0 "ground_farm01.dds" 0 ""
   63 0 "ground_farm02.dds" 0 ""
 }
-"보도블럭" 0
+"Paving Block" 0
 {
   215 0 "brick_MaFl01_new.dds" 0 ""
   90 0 "brick-MaMa01.dds" 0 ""

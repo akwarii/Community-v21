@@ -188,7 +188,7 @@ Flags are Boolean; for the other items see the comments in define.h
 "sfx" 3
 {
 
-	"수중던전 헤르네오스"    
+	"Underwater Dungeon Herneos"    
 	{
 		"sfx_herneosbubbles"			XI_HERNEOS_BUBBLES01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_herneosbubblesst"			XI_HERNEOS_BUBBLES02		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
@@ -196,36 +196,36 @@ Flags are Boolean; for the other items see the comments in define.h
 		"sfx_herneosfog"			XI_HERNEOS_FOG01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
 
-	"칼가스 동굴"    
+	"Kalgas Cave"    
 	{
 		"sfx_kalgasLight01"			XI_BAHARA_KALGASSLIGHT01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		
 	}
 
-	"바하라 사막"    
+	"Bahara Desert"    
 	{
 		"sfx_bahara_wind01"			XI_BAHARA_WIND01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_kalgassand_01"			XI_BAHARA_KALGASS01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
 
-	"베히모스"    
+	"Behemoth"    
 	{
 		"Sfx_Behefire01"		XI_BEHEFIRE01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_BossEntrance01"		XI_BEHEBOSS01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_BossEntrance02"		XI_BEHEBOSS02		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
-	"라르테시아"    
+	"Rartesia"    
 	{
 		"Sfx_RartesiaFlower01"		XI_RARFLOWER01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"Sfx_RartesiaGround01"		XI_RARGROUND01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"Sfx_RartesiaTree01"		XI_RARTREE01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"Sfx_RartesiaTree02"		XI_RARTREE02		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
-	"이스티아"    
+	"Istia"    
 	{
 		"sfx_effect01"		XI_EFFECT01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
-	"하르모닌"    
+	"Harmonin"    
 	{
 		"sfx_light01"		XI_LIGHT01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_light02"		XI_LIGHT02		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
@@ -234,16 +234,16 @@ Flags are Boolean; for the other items see the comments in define.h
 		"sfx_gate03"		XI_GATE03		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_exit01"		XI_EXIT01		MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}
-	"심연의 탑"    
+	"Abyss Tower"    
 	{
 		"sfx_heavenfire01"	XI_GEN_HEAVENFIRE01	MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 0
 		"sfx_heavenlight01"	XI_GEN_HEAVENLIGHT01	MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 0
 	}
-	"일대일 길드대전장"    
+	"1v1 Guild Arena"    
 	{
 		"sfx_guildcombatground"	XI_GEN_GUILDCOMBATGROUND	MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 0
 	}
-	"시스템 이펙트"    
+	"System Effect"    
 	{
 		"sfx_wharf"                 XI_GEN_WEARF   	MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_HitMiss01"             XI_HIT_MISS01   	MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -1603,7 +1603,7 @@ Flags are Boolean; for the other items see the comments in define.h
 	
 	
 	} 
-	"자연 이펙트" 
+	"Nature Effect" 
 	{ 
 		"sfx_waterdrop"  XI_NAT_WATERDROP  MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_NatLight01"     XI_NAT_LIGHT01      MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
@@ -1799,7 +1799,7 @@ Flags are Boolean; for the other items see the comments in define.h
 
  
 	} 
-	"몬스터 이펙트" 
+	"Monster Effect" 
 	{
 		"sfx_skelgeneral_atk1"    XI_MON_GENERAL_ATK1   MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_skelgeneral_atk2"    XI_MON_GENERAL_ATK2   MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -1843,14 +1843,14 @@ Flags are Boolean; for the other items see the comments in define.h
 		"sfx_buffpet02"		XI_BUFFPET_GRADE2	MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_buffpet03"		XI_BUFFPET_GRADE3	MODELTYPE_SFX "" 0  MD_FAR 0  1.3f 0 1 ATEX_NONE 1
 	} 
-	"배경이펙트" 
+	"Background Effect" 
 	{ 
 		"sfx_rustiagate01"	XI_GEN_RUSTIAGATE01  MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_genlodelight01"	XI_GEN_CO_LODELIGHT  MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_genlodestar01"	XI_GEN_SA_LODESTAR   MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_genlodestar02"	XI_GEN_FL_LODESTAR   MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	}		 
-	"이벤트이펙트" 
+	"Event Effect" 
 	{ 
 		"sfx_eveeventfail"   XI_EVE_EVENT_FAIL    MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_eveeventwin"    XI_EVE_EVENT_WIN     MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
@@ -1864,24 +1864,24 @@ Flags are Boolean; for the other items see the comments in define.h
 		"sfx_evelvost"       XI_EVE_EVENT_OST             MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE  1
 		"sfx_evefairlytree01"       XI_EVE_EVENT_FAIRYLY             MODELTYPE_SFX "ItemChrWAngel.wav" 0  MD_FAR 0  2.0f 0 1 ATEX_NONE  1
 	} 
-	"Pvp이펙트"
+	"Pvp Effect"
 	{
 		"sfx_genpvpflag01"       XI_GEN_PVP_FLAG01             MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE  1
 	}
-	"비행 시전 준비"
+	"Flight Casting Ready"
 	{
 		"sfx_flighteffect"       XI_FLIGHT_READY               MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE  1
 	}
-	"블링크윙 시전 준비"
+	"Blinkwing Casting Ready"
 	{
 		"sfx_blinkwingdelay"     XI_BLINKWING_READY            MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE  1
 	} 
-	"응원 관련 이펙트"
+	"Cheer Effect"
 	{ 
 		 "sfx_cheersendeffect"        XI_CHEERSENDEFFECT               MODELTYPE_SFX "ItemChrRocBomb.wav" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		 "sfx_cheerreceiveeffect"     XI_CHEERRECEIVEEFFECT            MODELTYPE_SFX "ItemChrRocBomb.wav" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	} 
-	"퀴즈 정답 이펙트"
+	"Quiz Answer Effect"
 	{ 
 		 "sfx_quizcorrectanswer"        XI_QUIZCORRECTANSWER               MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 	} 
@@ -1895,7 +1895,7 @@ Flags are Boolean; for the other items see the comments in define.h
   "GolGolSeed4"           II_GOLD_SEED4                    MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   "GolGolSeed1"           II_GOLD_REWARD                    MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-"무기"
+"Weapons"
   {
     "WeaSwoWooden"   II_WEA_SWO_WOODEN                     MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "WeaSwoNormal"   II_WEA_SWO_LONG                       MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -2477,7 +2477,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "WeaYoyRoyal"    II_WEA_YOY_ROYALUM                   MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 }
 
-  "방어구"
+  "Armor"
   {
     "GenMatSuitbox"    II_ARM_M_VAG_HELMET02    MODELTYPE_MESH "mVag02Cap"    0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_F_VAG_HELMET02    MODELTYPE_MESH "fVag02Cap"    0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -3816,7 +3816,7 @@ Flags are Boolean; for the other items see the comments in define.h
   
   }
 
-  "재련 아이템"
+  "Refine Items"
   {
 //Refining related items added from the 8.5th update
     "GenMatDiamond"         II_GEN_MAT_DIAMOND		 MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4015,7 +4015,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenTooColUltra"          II_GEN_TOO_COL_ULTRA         MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenTooColVthree"         II_GEN_TOO_COL_NORMAL        MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "패션의상"
+  "Fashion Outfits"
   {
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_GOGLE         MODELTYPE_MESH "mMasGogle/fMasGogle"      0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_HAT_STATHAT       MODELTYPE_MESH "mHatStarha/fHatStarha"    0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4138,7 +4138,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMatSuitbox"    II_ARM_F_CHR_CARD01SUIT	        MODELTYPE_MESH	"fCardgirlUpper"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_F_CHR_CARD01SHOES		MODELTYPE_MESH	"fCardgirlFoot"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "상용화의상"
+  "Commercial Outfits"
   {
     "GenMatSuitbox"    II_ARM_M_CHR_SANTAHAT        MODELTYPE_MESH "mCloSanta01Hat"           0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_M_CHR_SANTASUIT       MODELTYPE_MESH "mCloSanta01Suit"          0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4149,7 +4149,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMatSuitbox"    II_ARM_F_CHR_SANTAGLOVES     MODELTYPE_MESH "fCloSanta01Gloves"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_F_CHR_SANTASHOES      MODELTYPE_MESH "fCloSanta01Shoes"         0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "망토"
+  "Cloaks"
   {
     "GenMatSuitbox"    II_ARM_S_CLO_CLO_TEST                MODELTYPE_MESH "maleCloakSLogo00/femaleCloakSLogo00" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_CLO_BLANK               MODELTYPE_MESH "maleCloakSLogo00/femaleCloakSLogo00" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4256,7 +4256,7 @@ Flags are Boolean; for the other items see the comments in define.h
 	"GenMatSuitbox"    II_ARM_S_CLO_CLO_JP_CHARISMA_BLOG	            MODELTYPE_MESH "mCloakUSA01/fCloakUSA01" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
 
-  "물약"
+  "Potions"
   {
     "GenPotRefr01"             II_GEN_REF_REF_FIRST              MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenPotRefr02"             II_GEN_REF_REF_SECOND             MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4283,7 +4283,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenPotDriVitHig"          II_GEN_POT_DRI_VITAL900           MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenPotAntido"             II_GEN_POT_POT_POISON_IMMUNE      MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "악세사리"
+  "Accessories"
   {
     "GenJewEarEarrin"          II_GEN_JEW_EAR_ATTEARRING         MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenJewEarEarrin"          II_GEN_JEW_EAR_ATTEARRING01       MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4390,7 +4390,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenJewRinRing"            II_GEN_JEW_RIN_METEOR             MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
     "GenJewRinRing"            II_GEN_JEW_RIN_METEOFY            MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "음식"
+  "Food"
   {
     "GenFooInsLollip"          II_GEN_FOO_INS_LOLLIPOP           MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenFooInsBiscuit"         II_GEN_FOO_INS_BISCUIT            MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4435,7 +4435,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenFooCooDdukguk"         II_GEN_FOO_COO_DDUKGUKFRESH       MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenFooCooDdukguk"         II_GEN_FOO_COO_DDUKGUKSWEET       MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "마법용구"
+  "Magic Tools"
   {
     "GenMagTriBox"             II_GEN_MAG_TRI_MAGICHAT           MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMagTriBox"             II_GEN_MAG_TRI_MAGICSTICK         MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -4447,7 +4447,7 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMagTriNe2003"          II_GEN_MAG_TRI_GOODBYEBOMB        MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMagTriFiresh"          II_GEN_MAG_TRI_HWFIREWORKS        MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   }
-  "보석"
+  "Gems"
   {
     "GenGemGemPublicB"         II_GEN_GEM_GEM_TWINKLESTONE       MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenGemGemPublicB"         II_GEN_GEM_GEM_FORFORM            MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -18551,7 +18551,7 @@ Flags are Boolean; for the other items see the comments in define.h
 	}
 	
 
-	"데미안"
+	"Damian"
 	{
 		Demian    MI_DEMIAN1   MODELTYPE_ANIMATED_MESH "" 0   MD_MID 0  1.0f 0 1 ATEX_NONE 1
 		{

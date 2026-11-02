@@ -3,11 +3,11 @@
 
 "obj" 0
 {
-  "리시스이블리스지하던전"
+  "Lisis Evlis Underground Dungeon"
   {
-    "중간지역"
+    "Middle Area"
     {
-      "부숴진기둥"
+      "Broken Pillar"
       {
         "Rhisisruins_M1_Cpil42" 2050 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
         "Rhisisruins_M1_Cpil41" 2055 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
@@ -33,33 +33,33 @@
       "Rhisisruins_PGate2" 2042 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "Rhisisruins_M1_wall01" 2041 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     }
-    "천정"
+    "Ceiling"
     {
       "Rhisisruins_Cell02" 2059 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Cell01" 2038 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     }
-    "프랍"
+    "Prop"
     {
       "Rhisisruins_FlGr1" 2068 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Light01" 2025 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Lamp02" 2070 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Lamp01" 2030 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     }
-    "문"
+    "Door"
     {
       "Rhisisruins_Entrance01" 2024 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "Rhisisruins_Entrance02" 2026 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "Rhisisruins_PGateG" 2057 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_PGate" 2029 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     }
-    "바닥"
+    "Floor"
     {
       "Rhisisruins_Floor04" 2091 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Floor03" 2074 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_Floor02" 2058 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "Rhisisruins_Floor01" 2031 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "벽"
+    "Wall"
     {
       "Rhisisruins_AisleWall43" 2090 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_AisleWall42" 2089 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
@@ -73,7 +73,7 @@
       "Rhisisruins_AisleWall02" 2028 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "Rhisisruins_AisleWall01" 2027 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     }
-    "기둥"
+    "Pillar"
     {
       "Rhisisruins_Column57" 2099 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
       "Rhisisruins_Column56" 2098 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
@@ -106,7 +106,7 @@
       "Rhisisruins_Column1_1" 2032 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
     }
   }
-  "리시스이블리스유적지"
+  "Lisis Evlis Ruins"
   {
     "rhisis_fence05" 2019 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
     "rhisis_fence04" 2018 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
@@ -159,7 +159,7 @@
     "rhisistemple01_02" 1975 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     "rhisistemple01_01" 1974 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
   }
-  "어둠의라르테시아"
+  "Dark Rartesia"
   {
     "DarkRartesiaBZS04" 1972 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     "DarkRartesiaBZS08" 1971 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
@@ -185,20 +185,20 @@
     "DarkRartesiaTree02" 1952 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     "DarkRartesiaTree01" 1950 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
   }
-  "플라리스_2011"
+  "Flaris_2011"
   {
-    "노스풀"
+    "North Pool"
     {
       "NewFlNorthBT01" 1937 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlNorthCent01" 1936 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "센플라리네"
+    "Sen Flarine"
     {
       "NewFLsenCenter" 1973 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 0
       "NewFlsenCentOBJ" 1935 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlsenCent01" 1934 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "집"
+    "House"
     {
       "NewFlHouse06" 1949 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlHouse05" 1945 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
@@ -209,7 +209,7 @@
       "NewFlLUD01wall" 1932 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlLUD01" 1931 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "상점"
+    "Shop"
     {
       "NewFlMgshop_01" 1947 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlMgshop_02" 1946 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 0
@@ -218,7 +218,7 @@
       "NewFlgoodshop" 1938 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlFoodshop" 1930 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "프랍"
+    "Prop"
     {
       "NewFlHaro01" 1948 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlbrdg01" 1933 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
@@ -227,17 +227,17 @@
       "NewFlflowegarden" 1927 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlGDRL_01_01" 1926 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
-    "이스트풀"
+    "East Pool"
     {
       "NewFlEastBT01" 1925 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 0
       "NewFlEastCent01" 1924 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
   }
-  "부유성"
+  "Floating Castle"
   {
     "Indoor"
     {
-      "사령"
+      "Necromancer"
       {
         "CastleTO_light" 1923 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
         "CastleTO_ceiling" 1922 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
@@ -258,9 +258,9 @@
         "CastleTO_wall02" 1907 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
         "CastleTO_floor01" 1906 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
       }
-      "중앙"
+      "Center"
       {
-        "건물"
+        "Building"
         {
           "CastleIN_fdst" 1899 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
           "CastleIN_etst" 1898 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
@@ -321,7 +321,7 @@
       "Castle01_1" 1855 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 0
     }
   }
-  "거래시장"
+  "Trade Market"
   {
     "market_market06" 1852 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
     "market_market05" 1851 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
@@ -356,11 +356,11 @@
     "FwcRock01_01" 1827 MODELTYPE_MESH "" 0 3 0 1.000000 0 0 0 1
     "FwcRock01_00" 1828 MODELTYPE_MESH "" 0 3 0 1.000000 0 0 0 1
   }
-  "산프레스호"
+  "San Pres"
   {
-    "내부"
+    "Interior"
     {
-      "3층"
+      "3F"
       {
         "Flyship3ceiling_08" 1824 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "Flyship3ceiling_07" 1823 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -426,7 +426,7 @@
         "Flyship3SBpillar_01" 1763 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "Flyship3platform" 1762 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       }
-      "2층"
+      "2F"
       {
         "FlyshipCrewlight" 1761 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "FlyshipChair02" 1760 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -464,7 +464,7 @@
         "FlyshipCrewlight_01" 1729 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "FlyshipIronfloor2nd" 1728 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       }
-      "1층"
+      "1F"
       {
         "FlyshipInPipe_01" 1726 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "FlyshipDoorlamp" 1725 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -507,7 +507,7 @@
         "Flyship1floor_01" 1688 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       }
     }
-    "본체및갑판"
+    "Main Body and Deck"
     {
       "Flyshipentbrdg01" 1687 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "FlyshipMainback01" 1686 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -551,9 +551,9 @@
     }
   }
   "alphacollision" 1591 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
-  "헤르네오스"
+  "Herneos"
   {
-    "보스존"
+    "Boss Zone"
     {
       "HerneosBossColumn" 1645 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "HerneosColumnUnder" 1644 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -561,7 +561,7 @@
       "HerneosBossCircle" 1639 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosBosszone" 1637 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "신전내부"
+    "Temple Interior"
     {
       "Herneostreasurezone01" 1615 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "plant"
@@ -628,20 +628,20 @@
       "HerneosInWall01" 1595 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosInWall01_01" 1596 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "입구지역"
+    "Entrance Area"
     {
       "HerneosLotus01" 1593 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosLotus02" 1592 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosEntRock02" 1590 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "HerneosEntRock01" 1589 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "건물"
+    "Building"
     {
       "HerneosTemple01" 1588 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "Herneoshouse02" 1584 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "Herneoshouse01" 1583 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "유적"
+    "Ruins"
     {
       "HerneosDebris05" 1581 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosDebris04" 1580 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -652,11 +652,11 @@
       "HerneosDebris01_01" 1575 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosDebris01" 1574 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "바위류"
+    "Rocks"
     {
       "HerneosRockWall01" 1570 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "풀"
+    "Grass"
     {
       "HerneosWatergrass" 1582 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosPlant05_01" 1571 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -670,7 +670,7 @@
       "HerneosPlant03" 1544 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosPlant03_01" 1564 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "산호"
+    "Coral"
     {
       "HerneosCoral10_01" 1586 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HerneosCoral10_02" 1587 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -698,16 +698,16 @@
     "HerneosRockR01" 1555 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "HerneosLight01" 1548 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "미국5주년이벤트"
+  "US 5th Anniversary Event"
   {
     "AnniveraryLamp5" 1541 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     "AnniveraryBanner5" 1540 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "유프레시아"
+  "Eupresia"
   {
     "Uplesianet01" 1530 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "UplesiaBridge01" 1527 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
-    "보스존"
+    "Boss Zone"
     {
       "UpresiaBossWarpTree_01" 1537 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesiabossRock01_01" 1536 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -717,11 +717,11 @@
       "UpresiaBossWarpTree" 1532 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesiabossOuter" 1531 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "입구"
+    "Entrance"
     {
       "UpresiaEnt01" 1501 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "대형식물"
+    "Large Plants"
     {
       "Uplesiaplant04" 1529 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "Uplesiaplant04_01" 1528 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -733,7 +733,7 @@
       "Uplesiaplant02" 1499 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "Uplesiaplant01" 1498 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "꽃"
+    "Flower"
     {
       "UplesiaFlower01_01" 1522 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesisaFlower02" 1520 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -741,29 +741,29 @@
       "UplesiaFlower03" 1519 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesisaFlower05" 1497 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "바위"
+    "Rock"
     {
       "UpresiaRock01_03" 1506 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UpresiaRock01_02" 1505 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UpresiaRock01_01" 1490 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "나무"
+    "Tree"
     {
       "UpresiaPlant03" 1491 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "풀류"
+    "Grass"
     {
       "UplesiaAniGrass02" 1526 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesiaAniGrass01" 1525 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "UpresiaGrass01" 1489 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesiaBush01" 1496 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "나비"
+    "Butterfly"
     {
       "bf_yellow" 1495 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "bf" 1494 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "버섯류"
+    "Mushrooms"
     {
       "UplesiaMushroom08" 1517 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "UplesiaMushroom07" 1516 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -782,7 +782,7 @@
       "UplesiaMushroom03" 1492 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
   }
-  "월드컵콜로세움"
+  "World Cup Colosseum"
   {
     "ColosseumCrows" 1488 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     "ColosseumMainColl" 1487 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -819,16 +819,16 @@
     "ColosseumMainB01" 1456 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "ColosseumMainCircle01" 1455 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "중형길드하우스도어"
+  "Medium Guild House Door"
   {
     "MiniWall11_door01" 1454 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     "MiniWall11" 1453 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     "GhouseroyalDoor04" 1423 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "GhouseroyalDoor03" 1422 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "칼가스"
+  "Kalgas"
   {
-    "보스존"
+    "Boss Zone"
     {
       "KalgasBossStone" 1542 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "KalgasBossSFX" 1452 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -872,7 +872,7 @@
     "KalgasRockWall01" 1413 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "KalgasHandrail01" 1412 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "바하라사막"
+  "Bahara Desert"
   {
     "BaharaDunGate_01" 1411 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "BaharaDunGate" 1410 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -915,12 +915,12 @@
     "BaharaBush02" 1373 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "DesertBush01" 1372 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "월드컵이벤트"
+  "World Cup Event"
   {
     "GoalBench01" 1318 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "GoalPost01" 1317 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "베히모스"
+  "Behemoth"
   {
     "BeheBossCeiling01" 1368 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "BeheTele02" 1364 MODELTYPE_MESH "" 0 0 1 1.000000 0 1 0 1
@@ -1395,7 +1395,7 @@
       "HarCamp01" 954 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
   }
-  "하우징"
+  "Housing"
   {
     "MiniWall02" 953 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "MiniWall01" 952 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1403,14 +1403,14 @@
   }
   "Cisland"
   {
-    "난파선"
+    "Shipwreck"
     {
       "CislandWreck04" 946 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandWreck03" 983 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandWreck02" 982 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandWreck01" 981 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "원두막"
+    "Hut"
     {
       "CislandCabin05" 980 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandCabin04" 979 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1418,18 +1418,18 @@
       "CislandCabin02" 977 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandCabin01" 976 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "열대식물"
+    "Tropical Plants"
     {
       "CislandTree02" 975 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandTree01" 974 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "불가사리"
+    "Starfish"
     {
       "CislandStarfish05" 973 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandStarfish02" 970 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandStarfish01" 969 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "조개류"
+    "Shellfish"
     {
       "CislandShfish10" 968 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandShfish08" 966 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1441,7 +1441,7 @@
       "CislandShfish02" 960 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "CislandShfish01" 959 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "산호초"
+    "Coral Reef"
     {
       "CislandCoral19" 958 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
       "CislandCoral18" 957 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1456,9 +1456,9 @@
       "CislandCoral01" 940 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
   }
-  "심연의 탑"
+  "Abyss Tower"
   {
-    "지하6층"
+    "B6F"
     {
       "HeavenArch39" 937 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "Heavengate03" 934 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1489,7 +1489,7 @@
       "HeavenStatue05" 909 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenArch05" 908 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "지하5층"
+    "B5F"
     {
       "HeavenColumn41" 939 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenWall38" 935 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1499,7 +1499,7 @@
       "HeavenWall11" 904 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenStatue04" 903 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "지하4층"
+    "B4F"
     {
       "HeavenWall07" 898 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenWall06" 897 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1507,7 +1507,7 @@
       "HeavenStatue03" 895 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "Heavengate02" 894 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "지하3층"
+    "B3F"
     {
       "HeavenColumn40" 938 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenWall10" 902 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1518,7 +1518,7 @@
       "HeavenStatue02" 889 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenStatue01" 888 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "지하2층"
+    "B2F"
     {
       "HeavenTorch041" 936 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenTorch08" 901 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1534,7 +1534,7 @@
       "HeavenArch03" 878 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenArch02" 877 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "지하1층"
+    "B1F"
     {
       "HeavenWall09" 900 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "HeavenWall08" 899 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1555,17 +1555,17 @@
       "HeavenArch01" 862 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
   }
-  "아레나"
+  "Arena"
   {
     "DuIbPrwall03" 732 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "ArenaGround" 861 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "ArenaSculpture01" 860 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "일대일길드대전장"
+  "1v1 Guild Arena"
   {
     "GuildCombatGround" 833 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
   }
-  "아즈리아"
+  "Azria"
   {
     "Azriaice01" 859 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "Azriaice02" 858 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -1607,7 +1607,7 @@
     "AzriaStone01" 816 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "AzriaBridge" 815 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "볼케인"
+  "Volcane"
   {
     "volcane_mt_peak" 857 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "volcane_bush" 855 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -1627,7 +1627,7 @@
     "volcane_mt_little" 804 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "volcane_stone01_04" 803 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
   }
-  "이블리스 사원"
+  "Evlis Temple"
   {
     "DuIbPrGr04" 802 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "DuIbPrGr03" 801 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1666,9 +1666,9 @@
     "DuIbPrPoll" 725 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "DuIbPrSta01" 724 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
   }
-  "다콘던전"
+  "Dakon Dungeon"
   {
-    "나무벽"
+    "Wooden Wall"
     {
       "DuDkCoPrTreewall04" 713 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrTreewall05" 716 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1676,19 +1676,19 @@
       "DuDkCoPrTreewall02" 690 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrTreewall01" 689 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "식물"
+    "Plants"
     {
       "DuDkCoPrPlant02" 711 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrPlant01" 710 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "워프"
+    "Warp"
     {
       "DuDkPrWharf03" 717 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkTrPrWharf01" 707 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkRoPrWharf02" 706 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkRoPrFootHold" 705 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "로치존"
+    "Rocci Zone"
     {
       "DuDkCoPrFirePot02" 696 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrFirePot01" 695 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1698,7 +1698,7 @@
       "DuDkRoPrPrison01" 692 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkRoPrHall" 691 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "터널"
+    "Tunnel"
     {
       "DuDkCoPrTunnelColl-04" 721 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrTunnelColl-03" 720 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1714,7 +1714,7 @@
       "DuDkCoPrTunnel01-3" 687 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrTunnel01-1" 685 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "문"
+    "Door"
     {
       "DuDkRoPrironGa01" 702 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkTrPrGate01" 684 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1722,14 +1722,14 @@
       "DuDkKiStoneGateT" 682 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkKiStoneGate" 681 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "보라방돌"
+    "Purple Rock"
     {
       "DuDkCoPrRock04" 680 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrRock03" 679 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrRock02" 678 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrRock01" 677 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "알"
+    "Egg"
     {
       "DuDkRoPrGrEgg09" 704 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkRoRrGrEgg10" 703 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1748,7 +1748,7 @@
       "DuDkRoRrGrEgg02" 664 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkRoRrGrEgg01" 663 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "키쿤존"
+    "Kikun Zone"
     {
       "DuDkKiPro02" 662 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkKiPro01" 661 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1758,7 +1758,7 @@
     "DuDkCoPrFirewood" 659 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "DuDkCoPrStone01" 658 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "DuDkCoPrDaPrSignalLamp" 657 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
-    "운송수레"
+    "Transport Cart"
     {
       "DuDkCoPrCr03" 656 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrCr02" 655 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1770,7 +1770,7 @@
       "DuDkCoPrBox01_02" 651 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrBox01_01" 650 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "다콘폐광"
+    "Dakon Abandoned Mine"
     {
       "DuDkCoPrMineLight02" 649 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrMineLight01" 648 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1781,7 +1781,7 @@
       "DuDkCoPrMine02" 643 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrMine01" 642 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "철길"
+    "Railway"
     {
       "DuDkCoPrRail180" 641 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "DuDkCoPrRail90R" 640 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1791,25 +1791,25 @@
       "DuDkCoPrRail45" 636 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
   }
-  "플라리스 던전"
+  "Flaris Dungeon"
   {
-    "입구"
+    "Entrance"
     {
       "MaflPrMarseEnter" 765 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "버섯"
+    "Mushroom"
     {
       "MaFlPrMarseMu04" 787 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlPrMarseMu03" 786 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlPrMarseMu02" 785 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlPrMarseMu01" 784 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "2층"
+    "2F"
     {
       "MaFlPrMarseFirePillar" 782 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaFlPrMarseToWheel" 780 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "토템세트"
+    "Totem Set"
     {
       "MaFlPrMaTotemFStone" 778 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlPrMaTotemStone" 777 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -1833,7 +1833,7 @@
     "MaFlPrMarseMarStone04" 751 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "MaFlPrMarseTorch01" 759 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "MaFlPrMarseTorch" 758 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
-    "던전지붕.기둥.덩굴"
+    "Dungeon Roof Pillar Vine"
     {
       "MaFlPrMarseString" 630 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaFlPrMarseCeiling01" 788 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1843,7 +1843,7 @@
       "MaFlPrMarse_Pilar01" 789 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlPrMarse_Pilar" 753 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "제1방"
+    "Room 1"
     {
       "MaFlPrMarseStoneGateT" 791 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaFlPrMarseStoneGate" 790 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -1915,7 +1915,7 @@
     "MaTaPrBranch" 551 MODELTYPE_MESH "" 0 3 1 1.000000 0 0 0 1
     "MaTaPrLeaves" 548 MODELTYPE_MESH "" 0 3 0 1.000000 0 0 0 1
   }
-  "이벤트"
+  "Event"
   {
     "RainbowStart02" 948 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "RainbowStart01" 947 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2013,7 +2013,7 @@
     "MaCoPrSkySign02" 512 MODELTYPE_ANIMATED_MESH "" 0 3 0 1.000000 1 0 0 1
     "MaCoPrSkySign01" 511 MODELTYPE_ANIMATED_MESH "" 0 3 0 1.000000 1 0 0 1
   }
-  "다콘 동굴지역"
+  "Dakon Cave Area"
   {
     "MaDaPrCogwheelM-D" 531 MODELTYPE_ANIMATED_MESH "" 0 1 0 1.000000 1 1 0 1
     "MaDaPrCogwheelM" 506 MODELTYPE_ANIMATED_MESH "" 0 1 0 1.000000 1 1 0 1
@@ -2040,12 +2040,12 @@
     "MaDaPrDigMachine01c" 394 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 1 0 0 1
     "MaDaPrStairC" 393 MODELTYPE_MESH "" 0 1 1 1.000000 0 0 0 1
     "MaDaPrSupport01C" 283 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 1 0 0 1
-    "돌다리"
+    "Stone Bridge"
     {
       "MaDaPrStoneBvidge02" 499 MODELTYPE_MESH "" 0 3 1 1.000000 0 0 0 1
       "MaDaPrStoneBvidge01" 498 MODELTYPE_MESH "" 0 3 1 1.000000 0 0 0 1
     }
-    "야광버섯"
+    "Glow Mushroom"
     {
       "MaDaPrLightMushroomB02" 497 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrLightMushroomB01" 496 MODELTYPE_MESH "" 0 1 1 1.000000 1 0 0 1
@@ -2053,7 +2053,7 @@
       "MaDaPrLightMushroom02" 494 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrLightMushroom01" 493 MODELTYPE_MESH "" 0 1 1 1.000000 1 0 0 1
     }
-    "건물들"
+    "Buildings"
     {
       "MaDaGeneralStore01" 470 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaRestaurant" 469 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2061,7 +2061,7 @@
       "MadaArmory" 467 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaCoOffice" 466 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "파이프"
+    "Pipes"
     {
       "MaDaPipeTopC901" 463 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPipeTop4502" 462 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
@@ -2081,7 +2081,7 @@
       "MaDaPipeSideC02" 448 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPipeSideC01" 447 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
     }
-    "톱니"
+    "Gear"
     {
       "MaDaPrCogwheelM" 382 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrGrGe05" 472 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -2091,20 +2091,20 @@
       "MaCoPrGrGe01C-02" 444 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrGrGe01C-01" 443 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "정"
+    "Chisel"
     {
       "MaDaGeneralStore02" 471 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 1
       "madafrsteelshotC" 441 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "madafrsteellongC" 440 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "madafrsteelgroupC" 439 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "저장탱크"
+    "Storage Tank"
     {
       "MaDaPrStorage03C" 438 MODELTYPE_MESH "" 0 1 1 1.000000 1 0 0 1
       "MaDaPrStorage02C" 437 MODELTYPE_MESH "" 0 1 1 1.000000 1 0 0 1
       "MaDaPrStorage01C" 436 MODELTYPE_MESH "" 0 1 1 1.000000 1 0 0 1
     }
-    "쇠옹벽"
+    "Iron Retaining Wall"
     {
       "MaDaPrReC90L" 433 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrReC90R" 434 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2113,7 +2113,7 @@
       "MaDaPrReC1802" 430 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrReC1801" 429 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "환풍기"
+    "Ventilator"
     {
       "MaDaPrFan0103C" 503 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 0 0 1
       "MaDaPrFan0102C" 502 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 0 0 1
@@ -2122,7 +2122,7 @@
       "MaDaPrFan0202C" 427 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 0 0 1
       "MaDaPrFan0201C" 426 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 0 0 1
     }
-    "드럼통"
+    "Drum"
     {
       "MaDaPrDrum02" 486 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaDaPrDrum01" 485 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2134,14 +2134,14 @@
       "MaCoPrDr02C" 407 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrDr01C" 406 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "박스들"
+    "Boxes"
     {
       "MaDaPrMiddleBox01C" 422 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
       "MaDaPrBigBox01C" 421 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
       "MaDaPrConBox02C" 401 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
       "MaDaPrConBox01C" 400 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
     }
-    "계곡"
+    "Valley"
     {
       "MaDaPrCliff09C" 392 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrCliff08C" 391 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2153,14 +2153,14 @@
       "MaDaPrCliff02C" 385 MODELTYPE_MESH "" 0 1 1 1.000000 0 0 0 1
       "MaDaPrCliff01C" 384 MODELTYPE_MESH "" 0 1 1 1.000000 0 0 0 1
     }
-    "가로등 조명"
+    "Street Lamp Light"
     {
       "MaDaPrLightSmallC" 425 MODELTYPE_MESH "" 0 1 0 1.000000 1 1 0 1
       "MaDaPrGroundWindow01C" 416 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrLightBigC" 403 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaSaPrStLi01C" 383 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
     }
-    "철로"
+    "Railroad"
     {
       "MaDaPrRail90RC" 381 MODELTYPE_MESH "" 0 1 0 1.000000 0 0 0 1
       "MaDaPrRail90LC" 380 MODELTYPE_MESH "" 0 1 0 1.000000 0 0 0 1
@@ -2169,7 +2169,7 @@
       "MaDaPrRail45C" 377 MODELTYPE_MESH "" 0 1 0 1.000000 0 0 0 1
       "MaDaPrRail180C" 376 MODELTYPE_MESH "" 0 1 0 1.000000 0 0 0 1
     }
-    "나무지지대"
+    "Wooden Support"
     {
       "MaDaPrSupportC" 375 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrRevTreeC" 374 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
@@ -2181,7 +2181,7 @@
       "MaDaPrRevetmentC1801" 368 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrRevetmentC01" 367 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "돌"
+    "Stone"
     {
       "MaDaPrLightRock04" 491 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrLightRock03" 490 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
@@ -2214,7 +2214,7 @@
       "MaCoPrRo11C" 364 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrRo10C" 363 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "상자박스"
+    "Crate Box"
     {
       "MaCoPrBo01C" 362 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaFlPrPack03C" 361 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2224,7 +2224,7 @@
   }
   "Darkon"
   {
-    "폐광"
+    "Abandoned Mine"
     {
       "MaDaPrMineTree02" 628 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaDaPrMineTree01" 627 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2236,12 +2236,12 @@
       "MaDaPrMine03" 621 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrMine01" 620 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "건물"
+    "Building"
     {
       "MaDaReq01-01" 619 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaDaReq01" 618 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "정"
+    "Chisel"
     {
       "madafrsteelshot" 358 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
       "madafrsteellong" 357 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
@@ -2253,7 +2253,7 @@
     {
       "MaDaPrRevetmentset01" 353 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "블록"
+    "Block"
     {
       "MaDaPrRoad45L" 351 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrRoad45R" 349 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2263,7 +2263,7 @@
       "MaDaPrRoad1802" 347 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrRoad1801" 346 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "계곡"
+    "Valley"
     {
       "MaDaPrCliff09" 345 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrCliff08" 344 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2275,7 +2275,7 @@
       "MaDaPrCliff02" 338 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
       "MaDaPrCliff01" 337 MODELTYPE_MESH "" 0 1 0 1.000000 1 0 0 1
     }
-    "파이프"
+    "Pipes"
     {
       "MaDaPipeTop90" 332 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaDaPipeSideLong90" 336 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -2300,7 +2300,7 @@
       "MaDaPipeSide02" 315 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaDaPipeSide01" 316 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "나무종류"
+    "Tree Types"
     {
       "MaDaPrTree07" 314 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
       "MaDaPrTree06" 313 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
@@ -2311,7 +2311,7 @@
       "MaDaPrTree01" 309 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
     }
     "MaDaPrHeap" 308 MODELTYPE_MESH "" 0 1 1 1.000000 0 0 0 1
-    "환풍기"
+    "Ventilator"
     {
       "MaDaPrFan0103" 273 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 1 0 1
       "MaDaPrFan0102" 272 MODELTYPE_ANIMATED_MESH "" 0 1 1 1.000000 0 1 0 1
@@ -2320,7 +2320,7 @@
       "MaDaPrFan0202" 305 MODELTYPE_ANIMATED_MESH "" 0 2 1 1.000000 0 1 0 1
       "MaDaPrFan0203" 306 MODELTYPE_ANIMATED_MESH "" 0 2 1 1.000000 0 1 0 1
     }
-    "쇠옹벽"
+    "Iron Retaining Wall"
     {
       "MaDaPrRevetmentIron1802" 257 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaDaPrRevetmentIron1801" 256 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2368,7 +2368,7 @@
     "MaDaPrWagonSmall01" 300 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
     "MaDaPrWagonSmall02" 301 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
   }
-  "호박마을"
+  "Pumpkin Village"
   {
     "MaSaPuHead03" 238 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "MaSaPuFence02" 254 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2383,33 +2383,33 @@
     "MaSaPuHead04" 237 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     "MaSaPumkinPole01" 236 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
   }
-  "던젼"
+  "Dungeon"
   {
     "dunTest" 232 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
   }
-  "비공정"
+  "Airship"
   {
     "MaPrSmCr02" 255 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "MaPrSmCr01" 95 MODELTYPE_ANIMATED_MESH "" 1 0 0 1.000000 0 1 0 1
   }
-  "시계태엽"
+  "Clockwork"
   {
     "MaCoPrGrGe01-01" 92 MODELTYPE_MESH "" 1 0 0 1.000000 1 1 0 1
     "MaCoPrGrGe01-02" 91 MODELTYPE_MESH "" 1 0 0 1.000000 1 1 0 1
     "MaCoPrGrGe01-03" 90 MODELTYPE_MESH "" 1 0 0 1.000000 1 1 0 1
     "MaCoPrGrGe01-04" 89 MODELTYPE_MESH "" 1 0 0 1.000000 1 1 0 1
   }
-  "공중섬"
+  "Floating Island"
   {
     "MaFlPrFlis01" 69 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
   }
-  "공용프랍"
+  "Common Props"
   {
     "Dunprop15" 1090 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     "MaCoPrViaduct01-1" 723 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     "MaCoPrLoLl01-2" 251 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 1 0 0 1
     "MaCoPrLoLl01-1" 250 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 1 0 0 1
-    "유적지풀"
+    "Ruins Grass"
     {
       "MaCoPrGr5" 249 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaCoPrGr4" 248 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2417,7 +2417,7 @@
     }
     "MaCoPrViaduct01" 194 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     "MaCoPrLoLl01" 193 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
-    "드럼통"
+    "Drum"
     {
       "MaCoPrDr02" 105 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrDr01" 106 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2427,7 +2427,7 @@
       "MaCoPrDr04" 113 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrDr03" 114 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "바위"
+    "Rock"
     {
       "MaCoPrRo13" 205 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrRo12" 204 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -2435,7 +2435,7 @@
       "MaCoPrRo11" 203 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrRo10" 202 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "공중프랍"
+    "Aerial Props"
     {
       "MaCoPrBa01" 37 MODELTYPE_ANIMATED_MESH "" 1 2 0 1.000000 1 0 0 1
       "MaCoPrOi" 33 MODELTYPE_ANIMATED_MESH "" 1 2 0 1.000000 1 0 0 1
@@ -2443,14 +2443,14 @@
       "MaCoPrSi05" 31 MODELTYPE_ANIMATED_MESH "" 1 2 0 1.000000 1 0 0 1
       "MaCoPrSi04" 30 MODELTYPE_ANIMATED_MESH "" 1 2 0 1.000000 1 0 0 1
     }
-    "박스"
+    "Box"
     {
       "MaFlPrPack03" 83 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrBo01-02" 79 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrBo01-01" 78 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrBo01" 19 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "꽃"
+    "Flower"
     {
       "MaCoPrFl03-02" 42 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrFl02-04" 99 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2461,7 +2461,7 @@
       "MaCoPrFl03-03" 45 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrFl03-01" 41 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "나무"
+    "Tree"
     {
       "MaCoPrTr20" 234 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrTr15" 207 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
@@ -2479,7 +2479,7 @@
       "MaCoPrTr03" 43 MODELTYPE_MESH "" 0 0 0 1.500000 1 1 0 1
       "MaCoPrTr12" 199 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
     }
-    "버섯"
+    "Mushroom"
     {
       "MaCoPrMu03" 51 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
       "MaCoPrMu04" 50 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
@@ -2488,7 +2488,7 @@
       "MaCoPrMu06" 48 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
       "MaPrMu002" 23 MODELTYPE_MESH "" 0 2 0 1.000000 1 1 0 1
     }
-    "수풀류"
+    "Bushes"
     {
       "MaCoPrGr01" 58 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaCoPrGr2" 178 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2502,11 +2502,11 @@
       "MaCoPrGr07" 52 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
   }
-  "세인트모닝"
+  "Saint Morning"
   {
     "MaCoPrRo06" 46 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     "MaSaLs01-2" 253 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
-    "유적지"
+    "Ruins"
     {
       "MaRiPrFourProp03" 235 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
       "MaRiPrRootProp02" 231 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
@@ -2533,30 +2533,30 @@
       "MaRiPrCeiling02" 210 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
       "MaRiPrPrJoint01" 209 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
     }
-    "나무받침대"
+    "Wooden Pedestal"
     {
       "aaaa" 208 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "격투장"
+    "Fighting Arena"
     {
       "MaSaFightingGround" 206 MODELTYPE_MESH "" 1 0 1 1.000000 0 0 0 1
     }
-    "화단"
+    "Flower Bed"
     {
       "MaSaprFlowerBed" 196 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
     }
-    "특수집"
+    "Special House"
     {
       "MaSaReq01" 617 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaSaReq01-01" 616 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "지붕색변경집"
+    "Roof Color House"
     {
     }
-    "일반집"
+    "Normal House"
     {
     }
-    "집"
+    "House"
     {
       "MaSaHo26" 192 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
       "MaSaHo21" 191 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
@@ -2571,11 +2571,11 @@
       "MaSaHo14" 182 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
       "MaSaHo15" 181 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
     }
-    "나무"
+    "Tree"
     {
       "MaSaPrThTr01" 143 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
     }
-    "프랍"
+    "Prop"
     {
       "MaSaLs01-1" 252 MODELTYPE_ANIMATED_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaSaPrSupport01" 104 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
@@ -2591,7 +2591,7 @@
       "MaSaPrStLi01" 102 MODELTYPE_MESH "" 0 0 0 1.500000 1 0 0 1
       "MaSaPrCa01" 162 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "바위"
+    "Rock"
     {
       "MaSaPrRo02" 195 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
       "MaSaPrDoSt01" 169 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
@@ -2599,7 +2599,7 @@
       "MaSaPrRo03" 171 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
       "MaSaPrDoSt01-02" 172 MODELTYPE_MESH "" 0 0 0 1.000000 1 1 0 1
     }
-    "돌담"
+    "Stone Wall"
     {
       "MaCoPrStWa04" 156 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrStWa02" 124 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -2609,12 +2609,12 @@
       "MaCoPrStJo02" 120 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaCoPrStWa03" 119 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
     }
-    "공항"
+    "Airport"
     {
       "MaSaPrWharf02" 100 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
       "MaSaPrWharf01" 77 MODELTYPE_ANIMATED_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "비탈길"
+    "Slope"
     {
       "MaSaSlope05" 167 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
       "MaSaSlope02" 166 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
@@ -2622,9 +2622,9 @@
       "MaSaSlope04" 164 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
       "MaSaSlope01" 163 MODELTYPE_MESH "" 1 3 1 1.000000 0 0 0 1
     }
-    "보도블록"
+    "Paving Block"
     {
-      "코너"
+      "Corner"
       {
         "MaSaBkRouInRi02" 174 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "MaSaBkRouInRi01" 130 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2643,7 +2643,7 @@
         "MaSaBkOutRi01" 138 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "MaSaBkOutLe01" 137 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       }
-      "대각선"
+      "Diagonal"
       {
         "MaSaBkDiaInLe01" 115 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "MaSaBkDiaInRi01" 118 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2653,7 +2653,7 @@
         "MaSaBkDiagonal02" 161 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "MaSaBkDiagonal01" 159 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       }
-      "일자"
+      "Straight"
       {
         "MaSaBkSide01" 139 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
         "MaSaBkSide02" 140 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2675,10 +2675,10 @@
     "MaSaHo03" 132 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
     "MaSaHo05" 131 MODELTYPE_MESH "" 0 0 0 1.000000 0 1 0 1
   }
-  "플라리스"
+  "Flaris"
   {
     "genlodestar02Coll" 1219 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 0
-    "항구"
+    "Harbor"
     {
       "MaFlHala03" 94 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
       "MaFlHala02" 93 MODELTYPE_MESH "" 0 0 0 1.000000 0 0 0 1
@@ -2686,25 +2686,25 @@
       "MaFlHaro01" 87 MODELTYPE_ANIMATED_MESH "" 1 0 1 1.000000 0 0 0 1
       "MaFlHaro02" 86 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
     }
-    "프랍"
+    "Prop"
     {
-      "대장간프랍"
+      "Blacksmith Props"
       {
         "MaFlPrAnvi01" 85 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
         "MaFlPrLopa01" 84 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
         "MaFlPrRack01" 81 MODELTYPE_MESH "" 0 2 0 1.000000 0 0 0 1
       }
-      "다리"
+      "Bridge"
       {
         "MaFlPrBr03" 71 MODELTYPE_MESH "" 1 0 1 1.000000 0 1 0 1
       }
-      "천막"
+      "Tent"
       {
         "MaCoPrTe01" 44 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrTe01" 80 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrTe02" 29 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       }
-      "말뚝"
+      "Stake"
       {
         "MaFlPrFe02" 38 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrFe05" 155 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
@@ -2713,12 +2713,12 @@
         "MaFlPrFe03" 98 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrFe01" 39 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       }
-      "가로등"
+      "Street Lamp"
       {
         "MaFIPrLa02" 40 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrLa01" 28 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       }
-      "이정표"
+      "Signpost"
       {
         "MaFlPrSi03" 25 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
         "MaFlPrSi04" 70 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
@@ -2733,7 +2733,7 @@
       "MaCoLl01" 68 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
       "MaFlPrBenc01" 82 MODELTYPE_MESH "" 0 2 0 1.000000 1 0 0 1
     }
-    "집"
+    "House"
     {
       "MaFlReq01-01" 629 MODELTYPE_MESH "" 0 0 0 1.000000 1 0 0 1
       "MaFlReq01" 615 MODELTYPE_MESH "" 0 0 1 1.000000 0 0 0 1
