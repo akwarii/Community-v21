@@ -908,7 +908,6 @@
 #define APP_INVENTORY                                                   1003
 #define APP_JOB                                                         1004
 #define APP_SKILL                                                       1005
-#define APP_MACRO                                                       1006
 #define APP_STYLE                                                       1007
 #define APP_EMOTION                                                     1008
 #define APP_TRADE                                                       1009
@@ -1066,7 +1065,6 @@
 #define APP_PET_LOOT_OPTION                                             1161
 #define APP_BARUNA_ULTIMATETRANS                                        1162
 #define APP_CARD_UPGRADE                                                1163
-#define APP_REG_GXCACCOUNT                                              1164
 #define APP_STAT_DICE                                                   1169
 #define APP_SMELT_JEWEL_NEW                                             1170
 #define APP_SMELT_MIXCOSTUME                                            1171
@@ -1093,7 +1091,6 @@
 #define APP_SEAL_CHAR_SET                                               2021
 #define APP_SEARCHGXC                                               2022
 #define APP_CASHLINKER                                               2023
-#define	APP_CONFIRM_OTP							2024
 
 // Control Id
 #define WIDC_BUTTON_USER_MARK_NAME_CHANGER933000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000

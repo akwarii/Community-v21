@@ -21,7 +21,6 @@ string	"propMotion.strings"
 string	"propMover.strings"
 string	"Quest/propQuest.strings"
 string	"Quest/propQuest-DungeonandPK.strings"
-string	"Quest/propQuest-RequestBox2.strings"
 string	"Quest/propQuest-RequestBox.strings"
 string	"Quest/propQuest-Scenario.strings"
 string	"propSkill.strings"
@@ -106,8 +105,6 @@ character "Character/character-school.script"
 propQuest "Quest/propQuest.script"
 propQuest "Quest/propQuest-RequestBox.script"
 propQuest "Quest/propQuest-Scenario.script"
-propQuest "Quest/propQuest-RequestBox2.script"
-// NOTE: the ids in propQuest-RequestBox2.script overlap with this file; keep this load order.
 propQuest "Quest/propQuest-DungeonandPK.script" 
 
 

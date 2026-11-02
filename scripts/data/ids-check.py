@@ -27,9 +27,9 @@ def parse_strings(path):
             s = b.decode('cp949', 'replace')
     d = {}
     for line in s.replace('\r', '').split('\n'):
-        if '\t' in line:
-            k, v = line.split('\t', 1)
-            d[k.strip()] = v
+        m = re.match(r'(IDS_\w+)\s*(.*)$', line)      # "ID<tab>text", "ID text" (no tab) or a bare ID (empty text)
+        if m:
+            d[m.group(1)] = m.group(2)
     return d
 
 
@@ -53,7 +53,7 @@ if '--world' in sys.argv:
             print('%-24s refs %3d missing %3d  %s' % (os.path.basename(d), len(refs), len(miss), miss[:2]))
     sys.exit(0)
 
-tok = re.compile(rb'\bIDS_[A-Z0-9_]+\b')
+tok = re.compile(rb'\bIDS_[A-Z0-9_]+_\d+\b')      # game text ids end in a number (MFC ones such as IDS_APP_TITLE do not)
 refs = collections.defaultdict(list)
 files = subprocess.check_output(['git', '-C', repo, 'ls-files', 'Data/Resource', 'Source/GameSource'], text=True, encoding='utf-8').split('\n')
 for f in files:
