@@ -479,7 +479,7 @@ DWORD	m_lTime, m_dwOldTime;
 
 #ifdef __BS_EFFECT_LUA
 DWORD g_timeMTE = 0;
-#endif;
+#endif
 
 
 static BOOL	s_bFrameSkip = TRUE;

@@ -82,4 +82,4 @@ inline	float xMathCCW( float x1, float y1, float x2, float y2 )
 
 
 
-#endif		__XUTIL_H__
+#endif // __XUTIL_H__

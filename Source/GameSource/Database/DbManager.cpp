@@ -1736,7 +1736,7 @@ BOOL CDbManager::ItemLogQuery( CQuery *pQryLog, char *szQueryState, const LogIte
 	char szQuerylog[4096] = { 0, };
 
 	DBQryLog( szQuerylog, _countof( szQuerylog ), szQueryState, uIdPlayer , g_appInfo.dwSys, nNo, 0, 0, 0, 0, info.kLogItem.nItemResist,
-		info.kLogItem.nResistAbilityOption, 0, 0, 0, 0, 'A', 0, '\0',
+		info.kLogItem.nResistAbilityOption, 0, 0, 0, 0, 'A', 0, NULL,
 		0.0f, 0.0f, 0.0f, 0, 0, "\0", 0, 0, 0, szItemName, 0, info.kLogItem.nQuantity );
 			
 	if( FALSE == pQryLog->Exec( szQuerylog ) )
@@ -5696,7 +5696,7 @@ void CDbManager::PutExpLog( CQuery* pQueryLog, CMover* pMover, char ch )
 			pMover->m_nJob, 0, pMover->GetFlightLv(),
 			pMover->m_Stat.GetOriginStr(), pMover->m_Stat.GetOriginDex(), pMover->m_Stat.GetOriginInt(), pMover->m_Stat.GetOriginSta(),
 			pMover->m_Stat.GetRemainStatPoint(), 0,
-			ch, 0, '\0', 0, 0, 0, pMover->GetGold(), 0 );
+			ch, 0, NULL, 0, 0, 0, pMover->GetGold(), 0 );
 
 		if( FALSE == pQueryLog->Exec( szSql ) )
 			return;

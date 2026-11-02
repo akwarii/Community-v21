@@ -621,13 +621,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 
 				const int iLang		= script.GetNumber();					//LANG_KOR
 
-				script.GetToken();	script.Token;							//","
+				script.GetToken();	//","
 				script.GetToken();	
 				const FLTm sDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token.GetString() );
 
-				script.GetToken();	script.Token;							//","
+				script.GetToken();	//","
 				script.GetToken();	
 				const FLTm eDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD  );	//end date
 				if( eDate == INVALID_DATETIME )
@@ -657,19 +657,19 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				RELEASE_ASSERT( script.Token == "(" );
 				const int iLang		= script.GetNumber();						//LANG_KOR
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				data.dwMoverIndex	= script.GetNumber();					// MI
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				data.bActiveAttack	= ( script.GetNumber() != 0 );			//Aggressive or not
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				script.GetToken();	
 				data.startTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				script.GetToken();	
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
@@ -696,20 +696,20 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				RELEASE_ASSERT( script.Token == "(" );
 				const int iLang		= script.GetNumber();						//LANG_KOR
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				data.dwMoverIndex	= script.GetNumber();					// MI
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				script.GetToken();	
 				data.strCharacterKey = script.Token;							//CharacterKey
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				script.GetToken();	
 				data.startTime		 = FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				script.GetToken();	
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
@@ -737,13 +737,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				RELEASE_ASSERT( script.Token == "(" );
 				pos.worldID			= script.GetNumber();		//WorldIndex
 
-				script.GetToken();	script.Token;				//","
+				script.GetToken();	//","
 				pos.pos.x			= ( float )script.GetNumber();//x
 
-				script.GetToken();	script.Token;				//","
+				script.GetToken();	//","
 				pos.pos.y			= ( float )script.GetNumber();//y
 
-				script.GetToken();	script.Token;				//","
+				script.GetToken();	//","
 				pos.pos.z			= ( float )script.GetNumber();//z
 
 				script.GetToken();												//")"
@@ -770,7 +770,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		for( VecMonsterData::iterator it = vecMonsterData.begin(); it != vecMonsterData.end(); ++it )
 		{
 			MonsterData & data	= *it;
-			vecPos;
+			
 			if( data.bGameTime == TRUE )
 			{
 				GameTimeAlarm * p = new GameTimeAlarm;

@@ -56,7 +56,7 @@ class	FLASDBManager
 		void	CreateDbWorkers( void );
 
 		void	GetStrTime( CTime *time, char *strbuf );
-		void	DBQryAccount( char* qryAccount, size_t cchAccount, char* Gu, char* szAccount = '\0' );
+		void	DBQryAccount( char* qryAccount, size_t cchAccount, char* Gu, char* szAccount = NULL );
 		void	UpdateTracking( BOOL bON, LPCTSTR lpszAccount );
 		bool	AllOff();
 		void	AccountOn( CQuery & qry, PT_AS_DBOVERLAPPED lpDbOverlappedPlus );

@@ -184,4 +184,4 @@ private:
 	nsRainbowRaceData::MiniGamePrizeDataMap		m_MiniGamePrizeData;
 };
 
-#endif __WORLDSERVER
+#endif // __WORLDSERVER

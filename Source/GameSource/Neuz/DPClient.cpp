@@ -7650,7 +7650,7 @@ void CDPClient::OnSetGuildQuest( CAr & ar )
 	ar >> nQuestId >> nState;
 	CMover* pPlayer;
 
-	if( pPlayer = CMover::GetActiveMover() )
+	if(( pPlayer = CMover::GetActiveMover() ))
 	{
 		CGuild* pGuild	= pPlayer->GetGuild();
 		if( pGuild )
@@ -7668,7 +7668,7 @@ void CDPClient::OnRemoveGuildQuest( CAr & ar )
 	
 	CMover* pPlayer;
 	
-	if( pPlayer = CMover::GetActiveMover() )
+	if(( pPlayer = CMover::GetActiveMover() ))
 	{
 		CGuild* pGuild	= pPlayer->GetGuild();
 		if( pGuild )
@@ -17988,7 +17988,7 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 	ar.Read( &ack, sizeof( ack ) );
 
 	//Not within the period
-	ack.tRemainSecond;			//0 means not within the period
+	//0 means not within the period
 
 	if( g_WndMng.m_pWndDonation == NULL )
 	{
@@ -18181,7 +18181,7 @@ void CDPClient::OnCooperativeContributions_ContributeAck( CAr & ar )
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK ack;
 	ar.Read( &ack, sizeof( ack ) );
 
-	ack.eResult;
+	
 }
 
 void CDPClient::OnCooperativeContributions_GetRankingAck( CAr & ar )

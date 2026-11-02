@@ -12,7 +12,7 @@ class CMapInformationManager
 {
 #ifdef _DEBUG
 	friend class CWndMapEx;
-#endif;
+#endif
 
 public:
 	CMapInformationManager( void );

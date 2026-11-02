@@ -2417,14 +2417,14 @@ void CWndMgr::SetPlayer( CMover* pMover )
 
 	if( pMover != NULL )
 	{
-		if( pWndBase = GetApplet( APP_GAUGE ) )
+		if(( pWndBase = GetApplet( APP_GAUGE ) ))
 		{
 			pWndBase->SetTitle( pMover->GetName() );
 		}
 
 
 #ifdef __SKILL_UI16
-		if( pWndBase = GetApplet( APP_SKILL4 ) )
+		if(( pWndBase = GetApplet( APP_SKILL4 ) ))
 			( (CWndSkill_16*)pWndBase )->InitItem( pMover->GetJob(), pMover->m_aJobSkill );
 #else //sun: 9th Succession system related Clienet
 		if( pWndBase = GetApplet( APP_SKILL3 ) )
@@ -2435,7 +2435,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		{
 		case CS_VER1:
 			{
-				if( pWndBase = GetApplet( APP_INVENTORY ) )
+				if(( pWndBase = GetApplet( APP_INVENTORY ) ))
 				{
 					( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// Fixed neuz crash when replacing during refining
 					( (CWndInventory*)pWndBase )->m_wndItemCtrl.InitItem( &pMover->m_Inventory, APP_INVENTORY );
@@ -2444,7 +2444,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 			break;
 		case CS_VER2:
 			{
-				if( pWndBase = GetApplet( APP_INVENTORY ) )
+				if(( pWndBase = GetApplet( APP_INVENTORY ) ))
 				{
 					for( int i = 0; i < MAX_VENDOR_NEW_INVENTAB; i++ )
 					{
@@ -2460,7 +2460,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 			break;
 		}
 		//sun: 11, Pouch
-		if( pWndBase = GetApplet( APP_BAG_EX ) )
+		if(( pWndBase = GetApplet( APP_BAG_EX ) ))
 			( (CWndBagEx*)pWndBase )->InitItem();
 
 		g_Neuz.m_camera.SetPos( pMover->GetPos() );		//
@@ -2513,13 +2513,13 @@ void CWndMgr::SetPlayer( CMover* pMover )
 	else 
 	{
 #ifdef __SKILL_UI16
-		if( pWndBase = GetApplet( APP_SKILL4 ) )
+		if(( pWndBase = GetApplet( APP_SKILL4 ) ))
 #else //sun: 9th Succession system related Clienet
 		if( pWndBase = GetApplet( APP_SKILL3 ) )
 #endif //__SKILL_UI16
 			( (CWndSkillTreeEx*)pWndBase )->InitItem( 0, NULL );
 
-		if( pWndBase = GetApplet( APP_GAUGE ) )
+		if(( pWndBase = GetApplet( APP_GAUGE ) ))
 			SAFE_DELETE( ( (CWndStatus*)pWndBase )->m_pModel );
 
 		
@@ -2527,13 +2527,13 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		{
 		case CS_VER1:
 			{
-				if( pWndBase = GetApplet( APP_INVENTORY ) )
+				if(( pWndBase = GetApplet( APP_INVENTORY ) ))
 					( (CWndInventory*)pWndBase )->m_wndItemCtrl.InitItem( NULL, APP_INVENTORY );
 			}
 			break;
 		case CS_VER2:
 			{
-				if( pWndBase = GetApplet( APP_INVENTORY ) )
+				if(( pWndBase = GetApplet( APP_INVENTORY ) ))
 				{
 					for( int i = 0; i < MAX_VENDOR_NEW_INVENTAB; i++ )
 					{

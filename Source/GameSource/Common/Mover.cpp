@@ -67,7 +67,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "../WorldServer/FLEventArenaGlobal.h"
 #include "../WorldServer/FLMadrigalGift.h"
 #include "../WorldServer/couplehelper.h"
-#endif __WORLDSERVER
+#endif // __WORLDSERVER
 
 #ifdef __EVENT_MONSTER
 #include "EventMonster.h"
@@ -6531,9 +6531,9 @@ BOOL CMover::IsPKInspection( CMover* pOther )
 
 	int nAttackerPK, nDefenderPK;
 	nAttackerPK = nDefenderPK = 0;
-	if( nAttackerPK = IsPKPVPInspectionBase( dwRegionAttr, FALSE ) )
+	if(( nAttackerPK = IsPKPVPInspectionBase( dwRegionAttr, FALSE ) ))
 		bAble	= FALSE;
-	if( nDefenderPK = pOther->IsPKPVPInspectionBase( dwRegionAttr, FALSE ) )
+	if(( nDefenderPK = pOther->IsPKPVPInspectionBase( dwRegionAttr, FALSE ) ))
 		bAble	= FALSE;
 
 	//sun: 8, // __S8_PK
@@ -6831,7 +6831,7 @@ BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPK
 			return FALSE;
 		}
 	}
-#endif __WORLDSERVER
+#endif // __WORLDSERVER
 
 	if( IsRegionAttr( dwPKAttr ) == FALSE )	// Check whether in the same area
 	{

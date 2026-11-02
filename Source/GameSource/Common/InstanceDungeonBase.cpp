@@ -2389,7 +2389,7 @@ void	CInstanceDungeonHelper::OnDungeonBestCompleteTimeAck( const T_W2DB_PACKET_R
 // 			; ++it )
 	}
 }
-#endif __WORLDSERVER
+#endif // __WORLDSERVER
 
 
 //-------------------------------------------------- State ------------------------------------------------------------------//

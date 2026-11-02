@@ -1057,7 +1057,7 @@ BOOL CProject::LoadGuideMaxSeq()
 			script.GetToken(); // KEY
 			script.GetNumber();
 			script.GetToken();
-			script.Token;
+			
 			script.GetToken();
 			if( _strcmpi( script.token, "SEQUENCE" ) == 0 )
 			{

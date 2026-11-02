@@ -55,7 +55,7 @@ public:
 		m_nMaxSpline = 0;
 		m_nMaxDraw = 0;
 	}
-	BOOL	IsEmpty( void ) { (m_nMaxSpline == 0) ? TRUE : FALSE; }
+	BOOL	IsEmpty( void ) { return (m_nMaxSpline == 0) ? TRUE : FALSE; }
 
 	void	Add( D3DXVECTOR3 v1, D3DXVECTOR3 v2 );
 	void	Process( void );

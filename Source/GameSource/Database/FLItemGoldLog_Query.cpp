@@ -32,7 +32,7 @@ bool FLItem_LogQuery::Execute( CQuery & query )
 	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 
 	CDbManager::DBQryLog( szQuery, _countof( szQuery ), m_szQueryState, m_uPlayerID , g_appInfo.dwSys, m_nNo, 0, 0, 0, 0
-		, m_kItemInfo.kLogItem.nItemResist, m_kItemInfo.kLogItem.nResistAbilityOption, 0, 0, 0, 0, 'A', 0, '\0'
+		, m_kItemInfo.kLogItem.nItemResist, m_kItemInfo.kLogItem.nResistAbilityOption, 0, 0, 0, 0, 'A', 0, NULL
 		, 0.0f, 0.0f, 0.0f, 0, 0, "\0", 0, 0, 0, m_szItemName, 0, m_kItemInfo.kLogItem.nQuantity );
 
 	if( FALSE == query.Exec( szQuery ) )

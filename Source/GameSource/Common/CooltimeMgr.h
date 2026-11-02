@@ -31,4 +31,4 @@ protected:
 	DWORD				m_bases[MAX_COOLTIME_TYPE];		// Event occurrence time ( time the item was picked up )
 };
 
-#endif	__COOLTIMEMGR_H__
+#endif // __COOLTIMEMGR_H__

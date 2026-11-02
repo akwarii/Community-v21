@@ -630,7 +630,7 @@ public:
 public:
 	void	AddItemLinkInfo( const PT_PACKET_ITEM_LINK ptItemLink, FLItemElem* pItemElem );
 
-#endif  __HYPERLINK_ITEM16
+#endif // __HYPERLINK_ITEM16
 
 #ifdef __ENCHANT_BARUNA16
 public:

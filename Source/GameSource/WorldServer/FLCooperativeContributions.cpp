@@ -281,7 +281,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				const int iLang		= script.GetNumber();					//LANG_KOR
 
-				script.GetToken();	script.Token;							//","
+				script.GetToken();	//","
 				script.GetToken();	
 				const std::string strStartDate = script.Token.GetString();
 
@@ -292,7 +292,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 					RELEASE_BREAK;
 				}
 
-				script.GetToken();	script.Token;							//","
+				script.GetToken();	//","
 				script.GetToken();	
 				const std::string strEndDate = script.Token.GetString();
 
@@ -353,7 +353,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == "(" );
 
 				const BYTE byMin		= static_cast< BYTE >( script.GetNumber() );					//Min
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const BYTE byMax		= static_cast< BYTE >( script.GetNumber() );				//Max
 
 				script.GetToken();												//")"
@@ -391,14 +391,14 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				const DWORD dwTextID			= script.GetNumber();			// TextID
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const DWORD dwItemID			= script.GetNumber();					//ItemID
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const int nItemContributionUnit	= script.GetNumber();					//Unit
 				RELEASE_ASSERT( nItemContributionUnit > 0 );
 
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const DWORD dwItemConditionMax	= script.GetNumber();					//Max
 
 				script.GetToken();												//")"
@@ -416,11 +416,11 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == "(" );
 
 				const DWORD dwTextID		= script.GetNumber();			// TextID
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 
 				const int nContributionUnit	= script.GetNumber();					//Unit
 				RELEASE_ASSERT( nContributionUnit > 0 );
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 
 				const int nGoldMax			= script.GetNumber();					//Min
 				script.GetToken();												//")"
@@ -440,9 +440,9 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == "(" );
 
 				const DWORD dwItemID				= script.GetNumber();					//Min
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const short shRewardCount			= static_cast< short >( script.GetNumber() );					//Max
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const DWORD dwRewardTextID			= script.GetNumber();
 
 				script.GetToken();												//")"
@@ -461,7 +461,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == "(" );
 
 				const DWORD	dwRate					= script.GetNumber();
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const DWORD dwRewardTextID			= script.GetNumber();
 
 				script.GetToken();												//")"
@@ -487,7 +487,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == "(" );
 
 				const int nPower			= script.GetNumber();
-				script.GetToken();	script.Token;								//","
+				script.GetToken();	//","
 				const DWORD dwRewardTextID	= script.GetNumber();
 
 				script.GetToken();												//")"

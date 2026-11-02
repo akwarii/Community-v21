@@ -35,7 +35,7 @@ bool FLExpLog_Query::Execute( CQuery & query )
 			m_kMover.m_nJob, 0, m_kMover.GetFlightLv(),
 			m_kMover.m_Stat.GetOriginStr(), m_kMover.m_Stat.GetOriginDex(), m_kMover.m_Stat.GetOriginInt(), m_kMover.m_Stat.GetOriginSta(),
 			m_kMover.m_Stat.GetRemainStatPoint(), 0,
-			m_command, 0, '\0', 0, 0, 0, m_kMover.GetGold(), 0 );
+			m_command, 0, NULL, 0, 0, 0, m_kMover.GetGold(), 0 );
 
 		if( FALSE == query.Exec( szSql ) )
 			return false;

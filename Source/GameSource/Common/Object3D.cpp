@@ -394,7 +394,7 @@ void	CObject3D :: Init( void )
 	m_dwEffect_EX = 0;
 
 	m_pMteData = NULL;
-#endif;
+#endif
 }
 
 void	CObject3D :: Destroy( void )
@@ -473,7 +473,7 @@ void	CObject3D :: Destroy( void )
 	m_dwEffect_EX = 0;
 
 	SAFE_DELETE( m_pMteData );
-#endif;
+#endif
 
 	Init();
 }

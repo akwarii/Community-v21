@@ -478,7 +478,7 @@ void CDbManager::LogLevelUp(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	//////////////////////////////////////////////////////////////////////////
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
-	DBQryLog( szQuery, _countof( szQuery ), "L1", uidPlayer, iServer_No, iExp1, iLevel, iPlayJob, iJobLevel, iFlightLevel, _stat.GetOriginStr(), _stat.GetOriginDex(), _stat.GetOriginInt(), _stat.GetOriginSta(), _stat.GetRemainStatPoint(), iLP, cAction, 0, '\0', 0, 0, 0, dwGold, dwPlayerTime );
+	DBQryLog( szQuery, _countof( szQuery ), "L1", uidPlayer, iServer_No, iExp1, iLevel, iPlayJob, iJobLevel, iFlightLevel, _stat.GetOriginStr(), _stat.GetOriginDex(), _stat.GetOriginInt(), _stat.GetOriginSta(), _stat.GetRemainStatPoint(), iLP, cAction, 0, NULL, 0, 0, 0, dwGold, dwPlayerTime );
 
 	if ( FALSE == qry->Exec( szQuery ) )
 	{
@@ -514,8 +514,8 @@ void CDbManager::LogServerDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlapped
 // 		0, 0, 0, 0, '\0', 0, 0,
 	DBQryLog( szQuery, _countof( szQuery ), "L8", 0, iServer_No, 0, 0, 0, 0, 0,
 		0, 0, 0, 0, 0, 0, 'A',
-		0, '\0', 0.0f, 0.0f, 0.0f, 0, 0,
-		0, 0, 0, 0, '\0', 0, 0,
+		0, NULL, 0.0f, 0.0f, 0.0f, 0, 0,
+		0, 0, 0, 0, NULL, 0, 0,
 		0, (LPTSTR)(strStart.GetString()) );
 
 	if ( FALSE == qry->Exec( szQuery ) )
@@ -571,7 +571,7 @@ void CDbManager::LogUniqueItem(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	DBQryLog( szQuery, _countof( szQuery ), "L4", uidPlayer, iServer_No, 0, 0, 0, 0, 0,
 		0, 0, 0, 0, 0, 0, 'A',
-		iWorld, '\0', Pos.x, Pos.y, Pos.z, 0, 0, '\0', 0, 0, 0, cUniqueName, 0, 0, cItemAddLevel );
+		iWorld, NULL, Pos.x, Pos.y, Pos.z, 0, 0, NULL, 0, 0, 0, cUniqueName, 0, 0, cItemAddLevel );
 
 	qry->Exec( szQuery );
 }
@@ -603,8 +603,8 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 // 		DBQryLog( szQuery, "L6", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 // 			0, 0, 0, 0, 0, 0, 'C', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
 		DBQryLog( szQuery, _countof( szQuery ), "L6", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
-			0, 0, 0, 0, 0, 0, 'C', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
-			0, 0, 0, '\0', 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, '\0', nQuest );
+			0, 0, 0, 0, 0, 0, 'C', 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0,
+			0, 0, 0, NULL, 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, NULL, nQuest );
 
 		if ( FALSE == qry->Exec( szQuery ) )
 		{
@@ -619,8 +619,8 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 // 		DBQryLog( szQuery, "L7", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 // 			0, 0, 0, 0, 0, 0, 'A', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
 		DBQryLog( szQuery, _countof( szQuery ), "L7", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
-			0, 0, 0, 0, 0, 0, 'A', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
-			0, 0, 0, '\0', 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, '\0', nQuest );
+			0, 0, 0, 0, 0, 0, 'A', 0, NULL, 0.0f, 0.0f, 0.0f, 0, 0, 0,
+			0, 0, 0, NULL, 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, NULL, nQuest );
 
 		if ( FALSE == qry->Exec( szQuery ) )
 		{
@@ -765,23 +765,23 @@ void CDbManager::LogPkPvp( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus 
 	if( nSendBuf == 3 )
 	{
 		DBQryLog( szQuery, _countof( szQuery ), "LA", uidPlayer, g_appInfo.dwSys, nLoseLevel, nLevel, nPoint, dwPKPropensity, nPKValue,
-			nFame, dwLosePKPropensity, nLoseFame, 0, 0, 0, chState, 0, '\0', vPos.x, 0.0f, vPos.z, 0, 0,
-			'\0', 0, 0, 0, '\0', 0, 0, 0, 
-			'\0', 0, '\0', 0, uLoseidPlayer );
+			nFame, dwLosePKPropensity, nLoseFame, 0, 0, 0, chState, 0, NULL, vPos.x, 0.0f, vPos.z, 0, 0,
+			NULL, 0, 0, 0, NULL, 0, 0, 0, 
+			NULL, 0, NULL, 0, uLoseidPlayer );
 	}
 	else if( nSendBuf == 1 )
 	{
 		DBQryLog( szQuery, _countof( szQuery ), "LA", 0, g_appInfo.dwSys, nLoseLevel, 0, nPoint, 0, nLosePKValue,
-			0, dwLosePKPropensity, nLoseFame, 0, 0, 0, chState, 0, '\0', vLosePos.x, 0.0f, vLosePos.z, 0, 0,
-			'\0', 0, 0, 0, '\0', 0, 0, 0, 
-			'\0', 0, '\0', 0, uLoseidPlayer );
+			0, dwLosePKPropensity, nLoseFame, 0, 0, 0, chState, 0, NULL, vLosePos.x, 0.0f, vLosePos.z, 0, 0,
+			NULL, 0, 0, 0, NULL, 0, 0, 0, 
+			NULL, 0, NULL, 0, uLoseidPlayer );
 	}
 	else
 	{
 		DBQryLog( szQuery, _countof( szQuery ), "LA", uidPlayer, g_appInfo.dwSys, 0, nLevel, nPoint, dwPKPropensity, nPKValue,
-			nFame, 0, 0, 0, 0, 0, chState, 0, '\0', vPos.x, 0.0f, vPos.z, 0, 0,
-			'\0', 0, 0, 0, '\0', 0, 0, 0, 
-			'\0', 0, '\0', 0, 0 );
+			nFame, 0, 0, 0, 0, 0, chState, 0, NULL, vPos.x, 0.0f, vPos.z, 0, 0,
+			NULL, 0, 0, 0, NULL, 0, 0, 0, 
+			NULL, 0, NULL, 0, 0 );
 	}
 
 	if ( FALSE == qry->Exec( szQuery ) )

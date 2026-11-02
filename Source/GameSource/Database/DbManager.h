@@ -1713,10 +1713,10 @@ public:
 	static void	DBQryLog( char* qryLog, size_t cchLog, char* Gu, u_long idPlayer, int nserverindex, EXPINTEGER nExp1 = 0, int nLevel = 0,
 						  int nJob = 0, int JobLv = 0, int FlightLv = 0, int nStr = 0, int nDex = 0,
 						  int nInt = 0, int nSta = 0, int nRemainGP = 0, int nRemainLP = 0, char szState = 'A',
-						  int WorldID = 0, char* szkilled_szName = '\0', float vPos_x = 0.0f, float vPos_y = 0.0f, float vPos_z = 0.0f,
-						  int nAttackPower = 0, int nMax_HP = 0, char *uGetidPlayer = '\0', DWORD dwGold = 0, int nRemainGold = 0,
-						  int nItem_UniqueNo = 0, char *szItem_Name = '\0', int Item_durability = 0, int Item_count = 0, int ItemAddLv = 0,
-						  char* szStart_Time = '\0', int TotalPlayerTime = 0, char *szRemoteIP = '\0', int nQuest_Index = 0, u_long uKill_idPlayer = 0 );	
+						  int WorldID = 0, char* szkilled_szName = NULL, float vPos_x = 0.0f, float vPos_y = 0.0f, float vPos_z = 0.0f,
+						  int nAttackPower = 0, int nMax_HP = 0, char *uGetidPlayer = NULL, DWORD dwGold = 0, int nRemainGold = 0,
+						  int nItem_UniqueNo = 0, char *szItem_Name = NULL, int Item_durability = 0, int Item_count = 0, int ItemAddLv = 0,
+						  char* szStart_Time = NULL, int TotalPlayerTime = 0, char *szRemoteIP = NULL, int nQuest_Index = 0, u_long uKill_idPlayer = 0 );	
 
 	void	DBQryGuild( char* szSql, size_t cchSql, const char* szType, u_long idPlayer = 0, u_long idGuild = 0, const char* szGuild = "" );
 	void	DBQryGuild( char* szSql, size_t cchSql, const GUILD_QUERYINFO & info);
@@ -1887,9 +1887,9 @@ private:
 
 #ifdef __S1108_BACK_END_SYSTEM
 	void	GetGemeSettingtime( CQuery* pQuery, int nChat = 0 );
-	BOOL	GetBaseGameSetting( CQuery* pQuery, char* lpstrTime = '\0' );
-	void	GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespawn, int aRemoveRespawn[] = NULL, char* lpstrTime = '\0' );
-	void	GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime = '\0' );
+	BOOL	GetBaseGameSetting( CQuery* pQuery, char* lpstrTime = NULL );
+	void	GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespawn, int aRemoveRespawn[] = NULL, char* lpstrTime = NULL );
+	void	GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime = NULL );
 	BOOL	AddMonsterRespawn( MONSTER_RESPAWN BufMonsterRespawn );
 	BOOL	RemoveMonsterRespawn( int nIndex, int &nMaxRemove, int aRemoveRespawn[] );
 	BOOL	AddMonsterProp( MONSTER_PROP BufMonsterProp );

@@ -571,7 +571,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 
 	// Key used by GMs. Get coordinates from the server.
-	if( bTempKey = g_bKeyTable[ pShortcutKey_System->Key8 ] )
+	if(( bTempKey = g_bKeyTable[ pShortcutKey_System->Key8 ] ))
 	{
 		if( !m_bTemp3ed )
 		{
@@ -889,7 +889,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 
 
 	BOOL bTempKey;
-	if( bTempKey = g_bKeyTable[ pShortcutKey_System->Key8 ] )
+	if(( bTempKey = g_bKeyTable[ pShortcutKey_System->Key8 ] ))
 	{
 		if( !m_bTemp3ed )
 		{

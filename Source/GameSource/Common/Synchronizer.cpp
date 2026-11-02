@@ -24,7 +24,7 @@ void AutoSynchronizer::Initialize()
 	m_fSyncAngleX	= m_pMover->GetAngleX();
 #ifdef __CLIENT
 	UpdateGhost();
-#endif __CLIENT
+#endif // __CLIENT
 }
 
 void AutoSynchronizer::Serialize( CAr & ar )
