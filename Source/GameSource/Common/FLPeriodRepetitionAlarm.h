@@ -11,8 +11,8 @@
 //public:
 //
 //
-//\tvirtual BOOL\t\t\tOnStart() = 0;\t\t\t//If return is FALSE, the next End is not called
-//\tvirtual BOOL\t\t\tOnEnd() = 0;\t\t\t//If return is FALSE, the next Start is not called
+//	virtual BOOL			OnStart() = 0;			//If return is FALSE, the next End is not called
+//	virtual BOOL			OnEnd() = 0;			//If return is FALSE, the next Start is not called
 //
 //protected:
 //
@@ -25,6 +25,7 @@
 class IPeriodRepetitionAlarm
 {
 public:
+	virtual					~IPeriodRepetitionAlarm() {}
 	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startTime, const FLTm endTime ) = 0;
 
 	virtual BOOL			Start() = 0;

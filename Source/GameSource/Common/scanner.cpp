@@ -1,7 +1,7 @@
 //*************************************************************
 //
-//  Recursive descent parser that works with integers only\t\t
-//  Variables can be used and functions can be called,\t\t\t
+//  Recursive descent parser that works with integers only		
+//  Variables can be used and functions can be called,			
 //  and it provides features that Little C does not, such as the goto command.
 //
 //  by Travis nam
@@ -490,7 +490,7 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL )
 	*(pProg + m_nProgSize + 1 ) = '\0';
 
 	WideToMultiByte( pProg, nSize );
-	//\t// If the text is Unicode, convert to multibyte
+	//	// If the text is Unicode, convert to multibyte
 	//	int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0,
 	//		                               (LPCWSTR)(pProg + 2), -1,
 	//		                               lpMultiByte, nSize,

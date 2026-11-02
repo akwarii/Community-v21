@@ -1083,8 +1083,8 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 	DWORD	dwItemIndex = NULL_ID;
 	const DWORD dwResult		= pItemUpgradeBase->OnDoUpgradeItemMix( pUser, pMsg, dwItemIndex );
 
-	//\t//Output success message
-	//\t// Output failure message
+	//	//Output success message
+	//	// Output failure message
 
 	kPacket.dwResult					= dwResult;
 	kPacket.dwResultItemObjID			= dwItemIndex;

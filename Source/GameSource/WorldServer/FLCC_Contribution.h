@@ -30,7 +30,7 @@ public:
 	BOOL					IsEventPeriod() const;							// Is it the event period?
 	BOOL					IsExpired() const;								// Has the event expired?
 
-	//void\t\t\t\t\tQuery_TryRewardItem();\t\t\t\t\t\t\t// Due to DB limits, completion of the donation cannot be checked, so it must be attempted every time it completes
+	//void					Query_TryRewardItem();							// Due to DB limits, completion of the donation cannot be checked, so it must be attempted every time it completes
 
 //private:
 

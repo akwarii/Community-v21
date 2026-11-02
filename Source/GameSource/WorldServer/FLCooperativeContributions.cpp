@@ -273,7 +273,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == ";" );
 			}
 
-			//\t\t//Period
+			//		//Period
 			else if( script.Token == "SetPeriod" )			//::GetLanguage()
 			{
 				script.GetToken();											//"("

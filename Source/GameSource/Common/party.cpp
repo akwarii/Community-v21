@@ -1044,13 +1044,13 @@ void CPartyMng::Clear( void )
 // //	locked
 //
 //
-// \tif( NULL == GetParty( m_id ) ) // If NULL there is no party, so one must be created
+// 	if( NULL == GetParty( m_id ) ) // If NULL there is no party, so one must be created
 //
 // //		pParty->Lock();
 // //sun: 11, Character info integration
 // //			m_2Party.SetAt( m_id, pParty );
 // //			pParty->Unlock();
-// \t\telse // Belongs to a party
+// 		else // Belongs to a party
 // //			pParty->Unlock();
 
 u_long	CPartyMng::NewParty( const u_long uLeaderId, const u_long uMemberId, const u_long uPartyId )
@@ -1425,7 +1425,7 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 
 void CPartyMng::PartyMapInfo( )
 {
-	//const float PARTY_MAP_AROUND = 32.0f * 32.0f;\t// Affected by m_arrVisibilityRangeNum.
+	//const float PARTY_MAP_AROUND = 32.0f * 32.0f;	// Affected by m_arrVisibilityRangeNum.
 	const float MOVE_DIST_MIN	 = 0.0f;
 
 	//2. interval check
@@ -1489,7 +1489,7 @@ void CPartyMng::PartyMapInfo( )
 }
 
 //void CPartyMng::PartyMapInfo( )
-//\tconst float PARTY_MAP_AROUND = 32.0f * 32.0f;\t// Affected by m_arrVisibilityRangeNum.
+//	const float PARTY_MAP_AROUND = 32.0f * 32.0f;	// Affected by m_arrVisibilityRangeNum.
 //
 //// 	if( ++m_nSecCount < PARTY_MAP_SEC )
 //// 		return;

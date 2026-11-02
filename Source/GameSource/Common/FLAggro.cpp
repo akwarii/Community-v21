@@ -220,7 +220,7 @@ FLAggro::~FLAggro()
 
 void		FLAggro::Initialize( const OBJID ownerOBJID )
 {
-	FLASSERT( ownerOBJID != NULL_ID && ownerOBJID != 0 );	///Strange IDs must not come in.\t\t//&& m_OwnerOBJID == NULL_ID ); //Strange IDs must not come in. Must be initialized only once.
+	FLASSERT( ownerOBJID != NULL_ID && ownerOBJID != 0 );	///Strange IDs must not come in.		//&& m_OwnerOBJID == NULL_ID ); //Strange IDs must not come in. Must be initialized only once.
 	Clear();
 
 	m_OwnerOBJID				= ownerOBJID;

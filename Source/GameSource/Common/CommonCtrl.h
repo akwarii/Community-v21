@@ -17,17 +17,17 @@
 typedef struct CCtrlElem
 {
 	DWORD		m_dwSet;				    //- Set open conditions UA_ITEM, UA_LEVEL...
-	DWORD 		m_dwSetItem;				//- Box open condition (item)\t\t\t\t\t\t\t\t- UA_ITEM
-	DWORD		m_dwSetLevel;				//- Box open condition (level)\t\t\t\t\t\t\t\t\t- UA_LEVEL
+	DWORD 		m_dwSetItem;				//- Box open condition (item)								- UA_ITEM
+	DWORD		m_dwSetLevel;				//- Box open condition (level)									- UA_LEVEL
 	DWORD		m_dwSetQuestNum;			//- Box open condition (quest number, quest flag number)       - UA_QUEST
 	DWORD		m_dwSetFlagNum;
-	DWORD		m_dwSetGender;				//- Box open condition (gender)\t\t\t\t\t\t\t\t\t- UA_GENDER
+	DWORD		m_dwSetGender;				//- Box open condition (gender)									- UA_GENDER
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100817 Fixed size...currently not used..(by Yang Seung-il..-_-)
-	BOOL		m_bSetJob[32];				//- Box open condition (class)\t\t\t\t\t\t\t\t- UA_CLASS
+	BOOL		m_bSetJob[32];				//- Box open condition (class)								- UA_CLASS
 	//////////////////////////////////////////////////////////////////////////
 
-	DWORD		m_dwSetEndu;				//- Box durability ? applied together with hp\t
+	DWORD		m_dwSetEndu;				//- Box durability ? applied together with hp	
 
 	DWORD		m_dwMinItemNum;				//- Min number of items generated
 	DWORD		m_dwMaxiItemNum;			//- Max number of items generated

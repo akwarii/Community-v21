@@ -206,14 +206,14 @@ FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & 
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 
 		}
-		else// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
+		else// if( startTime >= tmCurrTime )		//Condition to ring the Alarm tomorrow
 		{
 			realStartDateTime		= FLMergeTm( tmCurrDate, m_startTime );
 			FLAddDateTime( realStartDateTime, FLTm::ONE_DAY_SECOND );
 
 		}
 	}
-	else //if( startTime > endTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
+	else //if( startTime > endTime )			//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 	{
 		//Starts the day after the original time
 		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmCurrTime <= m_endTime )
@@ -505,14 +505,14 @@ FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTime
 
 
 		}
-		else// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
+		else// if( startTime >= tmCurrTime )		//Condition to ring the Alarm tomorrow
 		{
 			++o_AlarmStartGameTime.wAccumulatedDay;
 			o_AlarmStartGameTime.time		= m_startTime;
 
 		}
 	}
-	else //if( m_AlarmStartGameTime > m_endGameTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
+	else //if( m_AlarmStartGameTime > m_endGameTime )			//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
 	{
 		//Starts the day after the original time
 		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )			//@@@@@ It is divided by 6, so it may be equal
@@ -865,9 +865,9 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //	// check arg
 //
 //
-//\tif( m_bStartProcess == TRUE )\t\t//Prevent duplicate alarms
+//	if( m_bStartProcess == TRUE )		//Prevent duplicate alarms
 //
-//\t// Calculate the interval between start time and end time
+//	// Calculate the interval between start time and end time
 //
 //
 //	// assign
@@ -876,37 +876,37 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //BOOL FLPeriodRepetitionAlarm_RealDateTime::Start()
 //	// check not initialize and prevent infinite loop
 //
-//\t// Check period expiry
+//	// Check period expiry
 //
-//\t// Get the actual start time
+//	// Get the actual start time
 //
-//\t// Register
+//	// Register
 //
 //void FLPeriodRepetitionAlarm_RealDateTime::OnAlarm()
 //
-//\t\t// Register end alarm
+//		// Register end alarm
 //#ifdef _DEBUG
 //#endif //_DEBUG
 //
-//\t\t// Expiry check
+//		// Expiry check
 //
-//\t\t// Register start alarm
+//		// Register start alarm
 //
 //FLTm FLPeriodRepetitionAlarm_RealDateTime::getStartAlarm_RealTime( const FLTm & tmCurr ) /*Gets the datetime to be started or the datetime that has started. */
 //
-//\t//Expiry check
+//	//Expiry check
 //
 //
 //	FLTm realStartDateTime;
-//\tif( m_startTime < m_endTime )\t\t\t\t\t//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
-//\t\tif( tmCurrTime < m_endTime )\t\t\t\t\t\t//Condition to ring the Alarm today
+//	if( m_startTime < m_endTime )					//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
+//		if( tmCurrTime < m_endTime )						//Condition to ring the Alarm today
 //
-//\t\telse// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
+//		else// if( startTime >= tmCurrTime )		//Condition to ring the Alarm tomorrow
 //
-//\telse //if( startTime > endTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
-//\t\t//Starts the day after the original time
+//	else //if( startTime > endTime )			//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
+//		//Starts the day after the original time
 //
-//\t\telse\t//If it is the day of the original start time
+//		else	//If it is the day of the original start time
 //
 //
 //
@@ -930,9 +930,9 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //	// check arg
 //
 //
-//\tif( m_bStartProcess == TRUE )\t\t//Prevent duplicate alarms
+//	if( m_bStartProcess == TRUE )		//Prevent duplicate alarms
 //
-//\t// Calculate the interval between start time and end time
+//	// Calculate the interval between start time and end time
 //
 //
 //	// assign
@@ -941,22 +941,22 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 //	// check not initialize and prevent infinite loop
 //
-//\t// Check period expiry
+//	// Check period expiry
 //
 //
-//\t// Get the actual start time
+//	// Get the actual start time
 //
-//\t// Convert to real time
-//
-//
-//\t//Does the end time pass the expiry time?
+//	// Convert to real time
 //
 //
-//\t// Register
+//	//Does the end time pass the expiry time?
+//
+//
+//	// Register
 //
 //void FLPeriodRepetitionAlarm_RealDateGameTime::OnAlarm()
 //
-//\t\t// Register end alarm
+//		// Register end alarm
 //
 //
 //#ifdef _DEBUG
@@ -964,17 +964,17 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //#ifdef _DEBUG
 //#endif //_DEBUG
 //
-//\t\t// Expiry check
+//		// Expiry check
 //
-//\t\t// Register start alarm
+//		// Register start alarm
 //
 //BOOL					FLPeriodRepetitionAlarm_RealDateGameTime::isExpired( const FLTm & tmRealCurr )
-//\tif( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )\t//Last day, last game date, last game time
+//	if( /*( m_endDate == tmCurrDate && m_endGameTime <= tmCurrTime ) ||*/ m_endDate < tmRealCurrDate )	//Last day, last game date, last game time
 //
 //
 //BOOL
 //FLPeriodRepetitionAlarm_RealDateGameTime::getStartAlarm_GameDateTime( FLGameTimerCommon::FLGameTime & o_AlarmStartGameTime, const FLGameTimerCommon::FLGameTime & tmGameCurr )
-//\t////1 If the expiry date has not been passed
+//	////1 If the expiry date has not been passed
 //
 //#ifdef _DEBUG
 //#endif //_DEBUG
@@ -982,18 +982,18 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //
-//\tif( m_startTime < m_endTime )\t\t\t\t\t//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
-//\t\tif( tmGameCurr.time < m_endTime )\t\t\t\t\t\t//Condition to ring the Alarm today
+//	if( m_startTime < m_endTime )					//If the time setting does not span past a day ex) 09:00:00 ~ 13:00:00
+//		if( tmGameCurr.time < m_endTime )						//Condition to ring the Alarm today
 //
 //
-//\t\telse// if( startTime >= tmCurrTime )\t\t//Condition to ring the Alarm tomorrow
+//		else// if( startTime >= tmCurrTime )		//Condition to ring the Alarm tomorrow
 //
-//\telse //if( m_AlarmStartGameTime > m_endGameTime )\t\t\t//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
-//\t\t//Starts the day after the original time
-//\t\tif( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )\t\t\t//@@@@@ It is divided by 6, so it may be equal
-//\t\t\t--o_AlarmStartGameTime.wAccumulatedDay;\t\t//@@@@@@@@ Dangerous.
+//	else //if( m_AlarmStartGameTime > m_endGameTime )			//If the time setting spans past a day ex) 18:00:00 ~ 03:00:00
+//		//Starts the day after the original time
+//		if( /*FLStringToFLTm( "00:00:00", FLTm::E_FORMAT::HHMMSS ) < tmCurrTime && */ tmGameCurr.time < m_endTime )			//@@@@@ It is divided by 6, so it may be equal
+//			--o_AlarmStartGameTime.wAccumulatedDay;		//@@@@@@@@ Dangerous.
 //
-//\t\telse\t//If it is the day of the original start time
+//		else	//If it is the day of the original start time
 //
 //
 //
@@ -1004,7 +1004,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //FLPeriodRepetitionAlarm_Mng::FLPeriodRepetitionAlarm_Mng()
 //
 //namespace
-//\t// Data types needed to read the NPC file
+//	// Data types needed to read the NPC file
 //	struct MonsterData
 //		FLTm				startTime;
 //		FLTm				endTime;
@@ -1015,10 +1015,10 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
-//\tconst char * szFileName\t= "NPC/PeriodRepetitionEvent.txt";\t\t//Relative to the execution folder
+//	const char * szFileName	= "NPC/PeriodRepetitionEvent.txt";		//Relative to the execution folder
 //	CScript script;
 //
-//\t\t// Start : title
+//		// Start : title
 //
 //
 //		// {
@@ -1029,25 +1029,25 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //		VecMonsterData vecMonsterData;
 //		VecDialogNPCData vecDialogNPCData;
 //
-//\t\t// Random position list
+//		// Random position list
 //		FLRandomRespawnNPC_Data::VecRandomPos vecPos;
 //
-//\t\t\t//Done }
+//			//Done }
 //
-//\t\t\t//Period
+//			//Period
 //
 //
 //
 //
 //
 //				// set period
-//\t\t\t//Data outside of time
+//			//Data outside of time
 //				MonsterData data;
 //
 //				//read
 //
 //
-//\t\t\t\tdata.bActiveAttack\t= ( script.GetNumber() != 0 );\t\t\t//Aggressive or not
+//				data.bActiveAttack	= ( script.GetNumber() != 0 );			//Aggressive or not
 //
 //
 //
@@ -1063,8 +1063,8 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //				//add
-//\t\t\t\t\t// Dialogue NPC DATA
-//\t\t\t//Position
+//					// Dialogue NPC DATA
+//			//Position
 //				//read
 //				FLRandomRespawnNPC_Data::Pos pos;
 //
@@ -1075,8 +1075,8 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //				// add
 //
-//\t\t// Register alarm
-//\t\tif( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )\t\t\t//No registered period
+//		// Register alarm
+//		if( startDate == INVALID_DATETIME || endDate == INVALID_DATETIME )			//No registered period
 //
 //
 //

@@ -96,13 +96,13 @@ BOOL CCommonCtrl::Read( CFileIO* pFile )
 	else
 	if( dwVersion == 0x90000000 )
 	{
-//sun: 10th Succession system\tNeuz, World, Trans
+//sun: 10th Succession system	Neuz, World, Trans
 		// Previous: 368
 		// Current: 432
 		pFile->Read( pCtrlElem, 88 );
 		pFile->Read( ((BYTE*)pCtrlElem + 152), sizeof(CCtrlElem) - 152 );	// 432 - 64 = 368
 
-//\t\tpFile->Read( pCtrlElem, sizeof( CCtrlElem ) );\t//sun: 10th Succession system\tNeuz, World, Trans
+//		pFile->Read( pCtrlElem, sizeof( CCtrlElem ) );	//sun: 10th Succession system	Neuz, World, Trans
 	}
 	else
 	{

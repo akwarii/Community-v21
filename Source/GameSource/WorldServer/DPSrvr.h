@@ -334,7 +334,7 @@ private:
 	void	OnLordSkillUse( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
 	void	OnTransformItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );		// Egg conversion handler
-//\tvoid\tOnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );\t\t// Cancel pickup pet awakening
+//	void	OnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );		// Cancel pickup pet awakening
 
 	void	OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 
@@ -384,9 +384,9 @@ private:
 	void	OnRemoveCampusMember( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
 
 
-	//\tmulcom\tBEGIN100405\tAwakening Protection Scroll
+	//	mulcom	BEGIN100405	Awakening Protection Scroll
 	void	OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );
-	//\tmulcom\tEND100405\tAwakening Protection Scroll
+	//	mulcom	END100405	Awakening Protection Scroll
 
 #ifdef __GUILD_HOUSE_MIDDLE
 	void	OnReqGuildHouseTenderMainWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long );

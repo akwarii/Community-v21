@@ -317,9 +317,9 @@ bool	FLCommonFunction::IsMasterJob( const DWORD dwJob )
 // int		FLCommonFunction::GetTotalStatPoint( const DWORD _Job, const DWORD _Level )
 //
 //
-// \t// Default.
+// 	// Default.
 //
-// \t// When Master or above.
+// 	// When Master or above.
 //
-// \t// Hero transcendence quest reward.
+// 	// Hero transcendence quest reward.
 //

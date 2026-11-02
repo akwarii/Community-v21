@@ -62,7 +62,7 @@
 //
 //
 //private:
-//\t__time64_t\t\t\t\tm_tStart;\t\t\t\t\t// For ToRealTime\t\tOnlyServer;
+//	__time64_t				m_tStart;					// For ToRealTime		OnlyServer;
 //
 //inline static	FLGameTimer_Server &		GAME_TIMER()		{		return FLGameTimer_Server::GetInstance();	}
 //
@@ -124,8 +124,8 @@ protected:
 
 protected:
 
-	FLTm					m_tmStart;					// For ToRealTime\t// For real time progress calculation.
-	FLGameTime				m_StartGameTime;			// For ToRealTime\t// For game time progress calculation.
+	FLTm					m_tmStart;					// For ToRealTime	// For real time progress calculation.
+	FLGameTime				m_StartGameTime;			// For ToRealTime	// For game time progress calculation.
 	DWORD					m_dwStartTick;
 };
 

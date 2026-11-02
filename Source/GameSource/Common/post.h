@@ -4,10 +4,10 @@
 #include <map>
 #include <list>
 
-//\tmulcom\tBEGIN100420\tMail-related size change.
+//	mulcom	BEGIN100420	Mail-related size change.
 //#define	MAX_MAILTITLE	128
 #define	MAX_MAILTITLE	32
-//\tmulcom\tEND100420\tMail-related size change.
+//	mulcom	END100420	Mail-related size change.
 #define	MAX_MAILTEXT	256
 
 //#define MAX_MAIL_ITEM	15
@@ -122,10 +122,10 @@ public:
 #endif	// __WORLDSERVER
 };
 
-//\tmulcom\tBEGIN100420\tMail-related size change.
+//	mulcom	BEGIN100420	Mail-related size change.
 //#define	MAX_MAIL	100
 #define	MAX_MAIL	50
-//\tmulcom\tEND100420\tMail-related size change.
+//	mulcom	END100420	Mail-related size change.
 class CPost
 {
 public:

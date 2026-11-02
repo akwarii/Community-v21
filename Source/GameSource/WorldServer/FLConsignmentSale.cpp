@@ -125,7 +125,7 @@ void FLConsignmentSale_Spec::loadConfig()
 
 void FLConsignmentSale_Spec::loadVendibleWorldList()
 {
-	//const char * szFileName\t= "/ConsignmentMarket/VendibleWorldList.txt";\t\t//Relative to the execution folder
+	//const char * szFileName	= "/ConsignmentMarket/VendibleWorldList.txt";		//Relative to the execution folder
 
 	const char * szFileName	= "\\ConsignmentMarket\\VendibleWorldList.txt";		//Relative to the execution folder
 

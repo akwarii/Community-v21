@@ -667,11 +667,11 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_CHANCESTUN:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEPOISON:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEDARK:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEBLEEDING:// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCESTEALHP:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCESTUN:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEPOISON:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEDARK:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEBLEEDING:// adj:probability		data1:skill
+		case DST_CHR_CHANCESTEALHP:	// adj:probability		data1:skill
 			pDest->SetDestParam( dwDestParam, nAdjParam, nChgParam, TRUE );
 			break;
 

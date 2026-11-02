@@ -185,7 +185,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "IncrementExp" ) )
 		{
-			//\t100\t// 0.1%\t// based on 1/100000
+			//	100	// 0.1%	// based on 1/100000
 			int	nLevel	= 0;
 			s.GetToken();	// {
 			DWORD	dwIncrementExp	= s.GetNumber();
@@ -198,7 +198,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "MaxEnergy" ) )
 		{
-			//\t250\t// D\t// Max energy
+			//	250	// D	// Max energy
 			int	nLevel	= 0;
 			s.GetToken();	// {
 			DWORD	dwMaxEnergy	= s.GetNumber();
@@ -211,7 +211,7 @@ BOOL CPetProperty::LoadScript( LPCTSTR szFile )
 		}
 		else if( s.Token == _T( "AddLifeProbability" ) )
 		{
-			// Lifespan recovery amount chance\t// When added, extend so the sum is 100
+			// Lifespan recovery amount chance	// When added, extend so the sum is 100
 			// 	50	// +1
 			s.GetToken();	// {
 			WORD wProbability	= static_cast< WORD >( s.GetNumber() );
@@ -435,8 +435,8 @@ void		CPet::InitNPC()
 	m_dwExp			= 0;
 	m_wEnergy		= 0;					//Not used
 	m_wLife				= 0;					//Not used
-	//m_anAvailLevel\t= Not used
-	//m_szName\t\t\t\t\t\t\t\t//Owner name + npc name?
+	//m_anAvailLevel	= Not used
+	//m_szName								//Owner name + npc name?
 }
 #endif //__ENCHANT_BARUNA16
 

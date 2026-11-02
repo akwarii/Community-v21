@@ -56,6 +56,7 @@ protected:
 	FLOAT	m_fFadeSpeed;
 	int		m_nMaxTail;
 public:
+	virtual ~CTailEffect() {}
 	virtual void Init( void ) { m_nType = 0; m_bActive = FALSE; };
 
 	virtual void	Create( int nType, FLOAT fFadeSpeed = 0.030f ) {};

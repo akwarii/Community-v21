@@ -131,7 +131,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	// Resurrection skills are prohibited during Guild Combat
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
-		// Succession system\tNeuz, World, Trans
+		// Succession system	Neuz, World, Trans
 		if( pSkillProp->dwID == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) || pSkillProp->dwID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) )
 		{
 			return false;
@@ -334,7 +334,7 @@ bool	FLSkillSystem::IsRemainSkillDelayTime( CMover* pUseMover, const DWORD dwSki
 	}
 }
 
-// Version usable anywhere with only dwSkill and nLevel\t
+// Version usable anywhere with only dwSkill and nLevel	
 // Usable up to monsters
 DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const int nLevel, const OBJID idFocusObj, const SKILLUSETYPE sutType, const BOOL bControl, const int nCastingTime )
 {
@@ -583,7 +583,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	// Skill check?
 	if( pUseMover->IsPlayer() )
 	{
-//sun: 10th update Succession system\tNeuz, World, Trans
+//sun: 10th update Succession system	Neuz, World, Trans
 
 		//////////////////////////////////////////////////////////////////////////
 		// mirchang_100908 For a party skill, check first whether in a party...
@@ -620,7 +620,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	if( pSkillProp->dwSkillType == KT_SKILL )
 	{
 #ifdef __WORLDSERVER
-			// Succession system\tNeuz, World, Trans
+			// Succession system	Neuz, World, Trans
 			if( pUseMover->GetReqFp( pAddSkillProp->nReqFp ) == 9999999 )
 			{
 				if( pUseMover->GetManaPoint() != pUseMover->GetMaxManaPoint() )
@@ -677,7 +677,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			return FSC_SKILLUSE_FAIL;
 		}
 
-		//sun: 10th update Succession system\tNeuz, World, Trans
+		//sun: 10th update Succession system	Neuz, World, Trans
 		if( pUseMover->GetReqMp( pAddSkillProp->nReqMp ) == 9999999 )
 		{
 			if( pUseMover->GetManaPoint() != pUseMover->GetMaxManaPoint() )
@@ -746,7 +746,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 
 	//////////////////////////////////////////////////////////////////////////
 	//--- Motion start -----------------------------------------------------------------
-	// Succession system\tNeuz, World, Trans
+	// Succession system	Neuz, World, Trans
 	int nRet = pUseMover->m_pActMover->SendActMsg( dwMsg, nMotion, idFocusObj, nCastingTime, dwSkill );
 	if( nRet == 1 )	// Skill motion start.
 	{
@@ -768,7 +768,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 				pUseMover->IncManaPoint( -nReqMp );
 			}
 		}
-		// Succession system\tNeuz, World, Trans
+		// Succession system	Neuz, World, Trans
 		if( pSkillProp->dwSkillType == KT_MAGIC )
 		{
 			if( pUseMover->GetReqMp( pAddSkillProp->nReqMp ) == 9999999 )
@@ -1126,7 +1126,7 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 
 //
-//\tCalled at the hit point of a magic skill.
+//	Called at the hit point of a magic skill.
 //  nCount: Waterball is called multiple times, so experience goes up only when nCount==0.
 //
 BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
@@ -1230,7 +1230,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 		// Mana and so on are deducted at the moment of firing.
 		int nReqMp = pUseMover->GetReqMp( pAddSkillProp->nReqMp );
 
-		//sun: 10th update Succession system\tNeuz, World, Trans
+		//sun: 10th update Succession system	Neuz, World, Trans
 		if( nReqMp != 9999999 )
 		{
 			if( pAddSkillProp->nSkillCount > 1 )
@@ -1241,7 +1241,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 				pUseMover->IncFatiguePoint( -(pUseMover->GetReqFp( pAddSkillProp->nReqFp )) );
 		}
 
-		//sun: 10th update Succession system\tNeuz, World, Trans
+		//sun: 10th update Succession system	Neuz, World, Trans
 		if( pSkillProp->dwID == SKILL_INDEX( 244, SI_RIG_HERO_RETURN ) )
 		{
 			REPLACE_TYPE type = REPLACE_NORMAL;
@@ -1342,7 +1342,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 }
 
 //
-//\tCalled when a skill with duration ends because its time ran out.
+//	Called when a skill with duration ends because its time ran out.
 //
 void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLevel )
 {
@@ -1359,13 +1359,13 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 	}
 
 	//
-	//\tswitch( dwSkill )\t// 091022 mirchang - delete sfx when Protection and Pen Barrier skill buffs are removed
+	//	switch( dwSkill )	// 091022 mirchang - delete sfx when Protection and Pen Barrier skill buffs are removed
 	//		case SKILL_INDEX( 65, SI_MAG_FIRE_HOTAIR ):
 	//		case SKILL_INDEX( 242, SI_PSY_HERO_STONE ):
 	//		case SKILL_INDEX( 10, SI_MER_SHIELD_PANBARRIER ):
 	//		case SKILL_INDEX( 9, SI_MER_SHIELD_PROTECTION ):
 	//
-	//\t\t\t//gmpbigsun( 20100823 ) Hmm .. this should be changed to be removed automatically. For now do it and...
+	//			//gmpbigsun( 20100823 ) Hmm .. this should be changed to be removed automatically. For now do it and...
 	//		default:
 	//  #endif	//
 
@@ -1395,7 +1395,7 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 			{
 				// The arrow is attached to the left hand...
 				CModelObject *pModel = (CModelObject *)pUseCtrl->GetModel();
-				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates\t\t
+				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates		
 				vPos.y -=	1.0f;
 			}
 
@@ -1404,7 +1404,7 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 			{
 				// The arrow is attached to the left hand...
 				CModelObject *pModel = (CModelObject *)pUseCtrl->GetModel();
-				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates\t\t
+				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );		// Get the fist world coordinates		
 				vPos.y -=	1.0f;
 			}
 #endif //__ADDWEAPON_CROSSBOW16
@@ -2335,7 +2335,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 					CMover * pThisMover = static_cast<CMover*>( pTarget );
 					CMover * pSrcMover = static_cast< CMover * >( pUseCtrl );
 
-					//\t\t\t\t\tconst BOOL bCanNotUseBuffInAttackMode\t= ( pSrcMover->IsAttackMode() == TRUE && ( wType == BUFF_SKILL && pSkillProp->dwID == SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) );\t\t//Buff that cannot be used in combat. Hardcode it here.
+					//					const BOOL bCanNotUseBuffInAttackMode	= ( pSrcMover->IsAttackMode() == TRUE && ( wType == BUFF_SKILL && pSkillProp->dwID == SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) );		//Buff that cannot be used in combat. Hardcode it here.
 					//#endif		//__AGGRO16
 					bNew	= pThisMover->AddBuff( wType, (WORD)( pSkillProp->dwID ), nLevel, dwSkillTime + (int)dwTime1 + (int)dwTime2, dwPainTime, pSkillProp->byBuffTickType, pUseCtrl->GetId() );
 #if defined __WORLDSERVER && defined __AGGRO16
@@ -2554,7 +2554,7 @@ BOOL	FLSkillSystem::ApplySkillHardCoding( CCtrl* pUseCtrl, CCtrl* pTarget, Skill
 #ifdef __WORLDSERVER
 	switch( pSkillProp->dwID )
 	{
-	case SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ):		// Resurrection\t
+	case SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ):		// Resurrection	
 		if( pTarget->GetType() == OT_MOVER )
 		{
 			CMover *pTargetMover = (CMover *)pTarget;
@@ -2709,11 +2709,11 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 					pTargetMover->RemoveBuffOne();
 			}
 			break;
-		case DST_CHR_CHANCESTUN:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEPOISON:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEDARK:	// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCEBLEEDING:// adj:probability\t\tdata1:skill
-		case DST_CHR_CHANCESTEALHP:	// adj:probability\t\tdata1:skill
+		case DST_CHR_CHANCESTUN:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEPOISON:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEDARK:	// adj:probability		data1:skill
+		case DST_CHR_CHANCEBLEEDING:// adj:probability		data1:skill
+		case DST_CHR_CHANCESTEALHP:	// adj:probability		data1:skill
 			pTargetMover->SetDestParam( dwDestParam, nAdjParam, nChgParam, TRUE );
 			break;
 
@@ -2796,10 +2796,10 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 				int nStealHP = nAdjParam;	// hp to be absorbed
 				if( nHP < nStealHP )	// If the blood to be drawn is more than the remaining blood.
 					nStealHP = nHP;		// Draw only the remaining blood
-				//SetDestParam( DST_HP, -nStealHP, 0 );\t\t// Blood is taken.
+				//SetDestParam( DST_HP, -nStealHP, 0 );		// Blood is taken.
 				if( pUseCtrl->GetType() == OT_MOVER )
 				{
-					//   \t\t\t\t\t\t((CMover*)this)->m_pActMover->SendDamage( AF_FORCE,\t\t// The target takes damage
+					//   						((CMover*)this)->m_pActMover->SendDamage( AF_FORCE,		// The target takes damage
 					//   													      GetId(),
 					//  														  nStealHP );
 					// chipi_080303 Bug fix - issue of a monster setting itself as its own target
@@ -3108,7 +3108,7 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 						// Output the effect only when it is not already running
 
 						//gmpbigsun(20100826) : Buff types create their sfx separately in IBuff::Process, so there is no need to create the sfx here.
-						//\t&& pSkillProp->dwID != SI_MER_SHIELD_PROTECTION && pSkillProp->dwID != SI_MER_SHIELD_PANBARRIER )\t// 091022 mirchang - A problem occurred where it is created first here and then the sfx is created again in IBuff.Process. Quick hack.
+						//	&& pSkillProp->dwID != SI_MER_SHIELD_PROTECTION && pSkillProp->dwID != SI_MER_SHIELD_PANBARRIER )	// 091022 mirchang - A problem occurred where it is created first here and then the sfx is created again in IBuff.Process. Quick hack.
 
 						//gmpbigsun(20100920, #0010102) : Issue where the sustain effect of some skills does not appear
 						//Is there no way to tell whether this is a buff or just sustain??

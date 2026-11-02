@@ -225,6 +225,7 @@ class FLWSUser;
 class IDungeonReward
 {
 public:
+	virtual					~IDungeonReward() {}
 	virtual BOOL			Reward( INDUN_INFO & Info, FLWSUser & User ) = 0;
 	virtual void			PushSnapshotTail( CAr & ar ) = 0;
 };

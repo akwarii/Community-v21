@@ -19,7 +19,7 @@ struct BONE
 
 	BONE		*m_pParent;			// Upper parent node
 
-//\tint\t\t\tm_nID;\t\t\t\t// Number assigned in hierarchy order - it seems unnecessary anyway.
+//	int			m_nID;				// Number assigned in hierarchy order - it seems unnecessary anyway.
 	int			m_nParentIdx;		// Parent index
 	char		m_szName[32];		// * Node name as a string
 	D3DXMATRIX		m_mTM;		// ase original TM
@@ -49,7 +49,7 @@ public:
 	int		m_nRArmIdx;			// Right forearm
 	int		m_nLArmIdx;			// Left forearm index.
 	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];
-//\tBONE\t*m_pEventParent[MAX_MDL_EVENT];\t// Parents of the event coordinates
+//	BONE	*m_pEventParent[MAX_MDL_EVENT];	// Parents of the event coordinates
 	int		m_nEventParentIdx[MAX_MDL_EVENT];	// Parent indices of the event coordinates.
 
 private:
@@ -60,7 +60,7 @@ public:
 	CBones();
 	~CBones();
 
-//\tBONE\t*FindBone( int nID );\t\t\t\t\t\t\t\t// Find the bone with the nID value
+//	BONE	*FindBone( int nID );								// Find the bone with the nID value
 	BONE	*GetBone( int nIdx ) { return &m_pBones[ nIdx ]; }
 
 	int		LoadBone( LPCTSTR szFileName );		// Actually read the bone file

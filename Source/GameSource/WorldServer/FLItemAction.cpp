@@ -10,17 +10,17 @@
 //class FLContextSwitch
 //public:
 //
-//\tFLContextSwitch();\t\t\t\t// If the map size differs from the content size
+//	FLContextSwitch();				// If the map size differs from the content size
 //
 //
-//\tbool\t\t\t\t\tVersionUp( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be higher than the existing version
-//\tbool\t\t\t\t\tVersionDown( const size_t uMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be lower than the existing version\t\t
+//	bool					VersionUp( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );	//in must not be 0 and must be higher than the existing version
+//	bool					VersionDown( const size_t uMainVer, const ContentType eCT, const size_t uCTVer );	//in must not be 0 and must be lower than the existing version		
 //
 //
 //private:
-//\t// Make the map an array from 0 to the current version and
-//\t// on regist, insert from the current version to the final version
-//\t// on UnRegist, remove them
+//	// Make the map an array from 0 to the current version and
+//	// on regist, insert from the current version to the final version
+//	// on UnRegist, remove them
 //		//eCT(key)  uCTVer(value)
 
 

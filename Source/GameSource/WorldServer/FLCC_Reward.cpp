@@ -78,7 +78,7 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 //	T_W2DB_PACKET_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ reward;
 //
 //
-//\t// Sequence data
+//	// Sequence data
 //	//typedef					FLCooperativeContributions::ItemCountMap	Map;
 //
 //		ar << dwItemID << dwItemCount;
@@ -103,7 +103,7 @@ void FLGlobalRewardAlarm_ExpFactor::onExpired()
 
 //void FLGlobalRewardAlarm_ExpFactor::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_EXP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
 
@@ -143,7 +143,7 @@ void FLGlobalRewardAlarm_DropRate::onExpired()
 
 //void FLGlobalRewardAlarm_DropRate::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DROP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
 
@@ -185,7 +185,7 @@ void FLGlobalRewardAlarm_ShopBuyFactor::onExpired()
 
 //void FLGlobalRewardAlarm_ShopBuyFactor::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_BUY_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////
 
@@ -227,7 +227,7 @@ void FLGlobalRewardAlarm_ShopSellFactor::onExpired()
 
 //void FLGlobalRewardAlarm_ShopSellFactor::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_SELL_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////
 
@@ -269,7 +269,7 @@ void FLGlobalRewardAlarm_DefencePower::onExpired()
 
 //void FLGlobalRewardAlarm_DefencePower::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DEFENCE_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
 
@@ -309,7 +309,7 @@ void FLGlobalRewardAlarm_AttackPower::onExpired()
 
 //void FLGlobalRewardAlarm_AttackPower::onRewardNotify( FLWSUser & User )
 //	////////////////////////////////////////////////////////////////////////////////
-//\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
+//	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_ATTACK_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
 

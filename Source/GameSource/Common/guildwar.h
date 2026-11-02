@@ -36,8 +36,8 @@ enum
 //WR_ACPT_AB : At war end, declaring side wins by having more master time
 //WR_DECL_DD : At end, declaring side wins by more kills
 //WR_ACPT_DD : At end, declaring side wins by more kills
-//WR_TRUCE\t : Truce (draw)
-//WR_DRAW\t : No winner or loser can be decided (draw)
+//WR_TRUCE	 : Truce (draw)
+//WR_DRAW	 : No winner or loser can be decided (draw)
 
 class CGuildWar
 {

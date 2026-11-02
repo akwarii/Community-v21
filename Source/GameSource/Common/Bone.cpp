@@ -424,7 +424,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 
 	resFp.Close();
 
-//\tm_vPivot = m_pMotion[0].m_vPos;\t\t\t// Receives the POS value of Bip01.  It is the reference coordinate of the pelvis.
+//	m_vPivot = m_pMotion[0].m_vPos;			// Receives the POS value of Bip01.  It is the reference coordinate of the pelvis.
 
 	return SUCCESS;
 }

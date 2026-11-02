@@ -213,7 +213,7 @@ int CLordSkillComponentExecutable::IsExecutable( FLWSUser* pUser, const char* sz
 			}
 		}
 
-		// 12-2 Kang\t- Generalization target
+		// 12-2 Kang	- Generalization target
 		if( GetId() == SKILL_INDEX( 4, LI_RAGE ) && pTarget->IsAuthHigher( AUTH_GAMEMASTER ) )
 		{
 			return TID_GAME_LORD_SKILL_USE_E004;

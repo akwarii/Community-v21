@@ -36,7 +36,7 @@ void FLGoldIconSet::Load()
 		const int nGoldMax		= ( strGoldRange == "MAX" ) ? std::numeric_limits< int >::max() : atoi( kScript.Token );
 		const DWORD dwItemID 	= kScript.GetNumber( TRUE );
 
-		//\t\tif( line == 1 )\t\t\t\t\t// Skip title
+		//		if( line == 1 )					// Skip title
 
 		//2. insert
 		if( nGoldMax == 0 )

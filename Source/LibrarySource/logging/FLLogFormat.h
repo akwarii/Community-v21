@@ -11,6 +11,8 @@ class	FLLogFormat
 {
 public:
 
+	virtual	~FLLogFormat() {}
+
 	bool	Format( const FLLogEvent* pEvent, TCHAR* szBuffer, size_t cchCount );
 
 private:

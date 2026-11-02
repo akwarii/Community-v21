@@ -18,5 +18,5 @@ public:
 };
 
 //Period expired
-//Delete // Type that is deleted on use : other type\t//\tbPermanence
+//Delete // Type that is deleted on use : other type	//	bPermanence
 //Item that must be equipped to be used

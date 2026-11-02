@@ -35,8 +35,8 @@ public:
 #ifdef __WORLDSERVER
 	LONG			m_lRespawn;			/// Respawn number
 	int	            m_nRespawnType;		/// Respawn type
-	//std::map< DWORD, FLWSUser* > m_2pc;\t\t\t/// Nearby player map
-	//int\t\t\t\tm_nOldCenter[MAX_LINKLEVEL];\t/// For link map calculation
+	//std::map< DWORD, FLWSUser* > m_2pc;			/// Nearby player map
+	//int				m_nOldCenter[MAX_LINKLEVEL];	/// For link map calculation
 #endif	// __WORLDSERVER
 
 public:

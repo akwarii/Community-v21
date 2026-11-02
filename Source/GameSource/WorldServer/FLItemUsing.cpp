@@ -489,8 +489,8 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						}
 
 						//////////////////////////////////////////////////////////////////////////
-						//\tmulcom\tBEGIN100125\tAdded log for usage of event re-skill and event re-stat
-						//\t\t\t\t\t\t( e-mail : [Europe] Item log added ( 2010-01-25 17:33 ) reference )
+						//	mulcom	BEGIN100125	Added log for usage of event re-skill and event re-stat
+						//						( e-mail : [Europe] Item log added ( 2010-01-25 17:33 ) reference )
 						else if( pItemElem->m_dwItemId == ITEM_INDEX( 10434, II_SYS_SYS_SCR_RECCURENCE ) && pItemElem->m_bCharged != TRUE )
 						{
 							g_DPSrvr.PutItemLog( pUser, "w", "USE_RECCURENCE_ITEM", pItemElem, 1 );
@@ -499,7 +499,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						{
 							g_DPSrvr.PutItemLog( pUser, "w", "USE_RESTATE_ITEM", pItemElem, 1 );
 						}
-						//\tmulcom\tEND100125\tAdded log for usage of event re-skill and event re-stat
+						//	mulcom	END100125	Added log for usage of event re-skill and event re-stat
 						//////////////////////////////////////////////////////////////////////////
 					}
 				}
@@ -1660,12 +1660,12 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		break;
 
 	case ITEM_INDEX( 10467, II_SYS_SYS_SCR_GLVCHEER ):	// White Gloves of Cheer
-	case ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ):	// "Protection Scroll"\t\t
+	case ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ):	// "Protection Scroll"		
 		//sun: 9,10th refine __ULTIMATE
 	case ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ): // "Protection Scroll (Highest grade)"
 		//sun: 11, Gathering system
-	case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):	// "Refine Scroll"\t
-	case ITEM_INDEX( 26200, II_SYS_SYS_SCR_SUPERLEADERPARTY ):	// "Leader's Blessing"\t\t
+	case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):	// "Refine Scroll"	
+	case ITEM_INDEX( 26200, II_SYS_SYS_SCR_SUPERLEADERPARTY ):	// "Leader's Blessing"		
 	case ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ):	// "Refine Scroll (True)"
 	case ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ):	// "Font Edit"
 	case ITEM_INDEX( 10477, II_SYS_SYS_SCR_SKLINSTRUCT ):	// "Skill Transferor"
@@ -1684,7 +1684,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 		}
 		break;
-		//\tmulcom\tBEGIN100405\tAwakening Protection Scroll
+		//	mulcom	BEGIN100405	Awakening Protection Scroll
 	case	ITEM_INDEX( 26961, II_SYS_SYS_SCR_AWAKESAFE ):
 		{
 			if( pUser->HasBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ) ) )
@@ -1697,7 +1697,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 		}
 		break;
-		//\tmulcom\tEND100405\tAwakening Protection Scroll
+		//	mulcom	END100405	Awakening Protection Scroll
 
 		//sun: 9, 9-10th pet
 	case ITEM_INDEX( 21032, ITEM_INDEX( 21032, II_SYS_SYS_SCR_PET_TONIC_A ) ):
@@ -1728,7 +1728,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		}
 		break;
 
-	case ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ):		// "Scroll of Return"\t\t
+	case ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ):		// "Scroll of Return"		
 		{
 			if( pUser->IsPlayer() )
 			{
@@ -2005,7 +2005,7 @@ BOOL	FLItemUsing::DoUseItemSexChange( FLWSUser* pUser, int nFace )
 	pUser->SetTypeIndex( D3DDEVICE, OT_MOVER, dwIndex );
 	pUser->ResetScale();
 	pUser->SetMotion( MTI_WALK );
-	//RedoEquip( FALSE );\t\t// chipi_091125 removed
+	//RedoEquip( FALSE );		// chipi_091125 removed
 	pUser->RedoEquip( FALSE, FALSE );	// chipi_091125 added - Items like accessories and weapons can be transformed while equipped, but there was a problem of reapplying (duplicating) the stats.
 	pUser->UpdateLocalMatrix();
 
@@ -2038,14 +2038,14 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 	}
 
 //
-// \t//sun: 11, One-on-one guild war
+// 	//sun: 11, One-on-one guild war
 //
-// \t//sun: 12, Secret Room
+// 	//sun: 12, Secret Room
 //
-// \t//sun: 13, Rainbow Race
+// 	//sun: 13, Rainbow Race
 //
-// \t//sun: 13, Housing system
-// \tif( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )\t// Blinkwing prohibited in housing.
+// 	//sun: 13, Housing system
+// 	if( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )	// Blinkwing prohibited in housing.
 
 	if( !canUseTeleportation( pUser ) ) {
 		return FALSE;

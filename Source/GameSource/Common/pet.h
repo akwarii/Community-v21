@@ -171,10 +171,10 @@ public:
 
 private:
 	BYTE	m_nKind;	// Type : 0~6
-	BYTE	m_nLevel;	// Level : e\t\t// e = 0, d = 1, c = 2, b = 3, a = 4, s = 5
+	BYTE	m_nLevel;	// Level : e		// e = 0, d = 1, c = 2, b = 3, a = 4, s = 5
 	DWORD	m_dwExp;	// Experience : 0
 	WORD	m_wEnergy;		// Energy : 0
-	WORD	m_wLife;	// Life :  0 ~ 99\t// Default : 1\t// Object removed on death when life is 0
+	WORD	m_wLife;	// Life :  0 ~ 99	// Default : 1	// Object removed on death when life is 0
 	BYTE	m_anAvailLevel[PL_MAX];	// Stats
 //sun: ?, __PET_1024
 	char	m_szName[MAX_PET_NAME];

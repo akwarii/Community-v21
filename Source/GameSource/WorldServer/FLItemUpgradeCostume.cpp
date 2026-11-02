@@ -204,7 +204,7 @@ bool	FLItemUpgradeCostume::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 		return false;
 	}
 
-	//\tIf not a costume
+	//	If not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		return false;

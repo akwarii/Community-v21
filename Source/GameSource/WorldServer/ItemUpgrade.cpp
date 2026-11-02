@@ -298,10 +298,10 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		pUser->AddDefinedText( TID_MMI_PIERCINGFAIL , "" );
 
 		if( pItemElem2 == NULL )								// If a commercial item was not used
-			pUser->RemoveItem( dwId1, 1 );	// The piercing target item is deleted.\t\t\t
+			pUser->RemoveItem( dwId1, 1 );	// The piercing target item is deleted.			
 	}
 	else
-	{	// Success\t\t\t
+	{	// Success			
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 		pUser->UpdateItem( pItemElem0->m_dwObjId, UI_PIERCING_SIZE, pItemElem0->GetGeneralPiercingSize() + 1 );
@@ -526,7 +526,7 @@ void CItemUpgrade::OnPiercingRemove( FLWSUser* pUser, DWORD objId1, DWORD objId2
 	}
 
 	int nPayPenya = 1000000; // Penya to pay
-//\tif( pUser->GetGold() < nPayPenya )\t// Not enough Penya.
+//	if( pUser->GetGold() < nPayPenya )	// Not enough Penya.
 	if( pUser->CheckUserGold( nPayPenya, false ) == false )
 	{
 		pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -637,23 +637,23 @@ BYTE	CItemUpgrade::OnSmeltSafety( FLWSUser* pUser, FLItemElem* pItemMain, FLItem
 	// Branch by material
 	switch( pMaterialProp->dwItemKind3 )
 	{
-		//\tWhen Orichalcum
+		//	When Orichalcum
 //		case IK3_ENCHANT:
 		case IK3_SMELT_ULTIMATE_MATERIAL:
 		case IK3_SMELT_GENERAL_MATERIAL:
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
 		case IK3_OPERCID:
 #endif
-			//\tNormal refine (re-check whether normal or Ultimate Weapon)
+			//	Normal refine (re-check whether normal or Ultimate Weapon)
 			return SmeltSafetyNormal( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
 
-		//\tWhen Moonstone
+		//	When Moonstone
 //		case IK3_PIERDICE:
 		case IK3_SMELT_ACCESSORY_MATERIAL:
-			//\tIs it an accessory
+			//	Is it an accessory
 			if( pItemMain->IsAccessory() || pMainProp->IsAccessory() )
 				return SmeltSafetyAccessory( pUser, pItemMain, pItemMaterial, pItemProtScr );
-			//\tIs it piercing
+			//	Is it piercing
 			else if( pItemMain->IsPierceAble( NULL_ID, TRUE ) )
 				return SmeltSafetyPiercingSize( pUser, pItemMain, pItemMaterial, pItemProtScr );
 
@@ -686,15 +686,15 @@ BYTE	CItemUpgrade::SmeltSafetyNormal( FLWSUser* pUser, FLItemElem* pItemMain, FL
 		return 0;
 	}
 
-	//\tIs it Orichalcum, or Shining Orichalcum
+	//	Is it Orichalcum, or Shining Orichalcum
 	switch( pItemMaterial->GetProp()->dwID )
 	{
-		//\tNormal refine when Orichalcum
+		//	Normal refine when Orichalcum
 		case ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ):
 		case ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ):
 			return SmeltSafetyGeneral( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
 
-		//\tUltimate Weapon refine when Shining Orichalcum
+		//	Ultimate Weapon refine when Shining Orichalcum
 		case ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 ):
 			return prj.m_UltimateWeapon.SmeltSafetyUltimate( pUser, pItemMain, pItemMaterial, pItemProtScr );
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
@@ -727,13 +727,13 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 		return 0;
 	}
 
-	//\tReturn if the item cannot be refined
+	//	Return if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
 		return 0;
 	}
 
-	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
+	//	Return if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || pProtScrProp->dwID != ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) )
 	{
 		return 0;
@@ -748,7 +748,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 
 #endif // __ENCHANT_BARUNA16
 
-	//\tReturn when the refine value exceeds the max
+	//	Return when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxGeneralEnchantSize() )
 	{
 		return 3;
@@ -757,13 +757,13 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	// Success percent in units of 1000
 	int nPercent = GetGeneralEnchantProb( pItemMain->GetAbilityOption() );
 
-	//\tIf a refining scroll was used
+	//	If a refining scroll was used
 	if( pItemSmeltScr != NULL )
 	{
-		//\tCheck that it is a refining scroll
+		//	Check that it is a refining scroll
 		if( IsUsableItem( pItemSmeltScr ) && pItemSmeltScr->GetProp()->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) )
 		{
-			//\tIs it a usable value for the refining scroll
+			//	Is it a usable value for the refining scroll
 			if( pItemMain->GetAbilityOption() < 7 )
 			{
 				nPercent += 1000;
@@ -776,7 +776,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 				pUser->RemoveItem( pItemSmeltScr->m_dwObjId, 1 );
 			}
 		}
-		//\tWhen it is not a refining scroll
+		//	When it is not a refining scroll
 		else
 			return 0;
 	}
@@ -793,7 +793,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	// Delete refining item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 
-	//\tLeave a log for the protection scroll
+	//	Leave a log for the protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
@@ -857,20 +857,20 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 		return 0;
 	}
 
-	//\tReturn if the item cannot be refined
+	//	Return if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
 		return 0;
 	}
 
-	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
+	//	Return if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || (pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION && pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION_KEEP))
 	{
 		return 0;
 	}
 
 
-	//\tReturn when the refine value exceeds the max
+	//	Return when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxBarunaGeneralEnchantSize(pMainProp->dwItemKind1) )
 	{
 		return 3;
@@ -1007,12 +1007,12 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 	{
 		return 0;
 	}
-	//\tReturn if it is not an accessory protection scroll
+	//	Return if it is not an accessory protection scroll
 	if( pProtScrProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) && pProtScrProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
 	{
 		return 0;
 	}
-	//\tReturn when the refine value exceeds the max
+	//	Return when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= _MAX_ENCHANT_LEVEL_ACCESSORY )	// 20
 	{
 		return 3;
@@ -1114,10 +1114,10 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		{
 			return 0;
 		}
-		//\tIs it a piercing protection scroll
+		//	Is it a piercing protection scroll
 		if( pItemProtScr->m_dwItemId != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 ))
 		{
-			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );\t\t\t// Not possible unless it is a commercial item
+			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
 			return 0;
 		}
 	}
@@ -1129,10 +1129,10 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		{
 			return 0;
 		}
-		//\tIs it a piercing protection scroll
+		//	Is it a piercing protection scroll
 		if( pItemProtScr->m_dwItemId != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemProtScr->m_dwItemId != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))
 		{
-			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );\t\t\t// Not possible unless it is a commercial item
+			//pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
 			return 0;
 		}
 	}
@@ -1172,7 +1172,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
-	//\tLeave a log for the piercing protection scroll
+	//	Leave a log for the piercing protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
@@ -1226,7 +1226,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 		return 0;
 	}
 
-	//\tIf not a costume
+	//	If not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		return 0;
@@ -1246,7 +1246,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 
 #endif // __ENCHANT_BARUNA16
 
-	//\tReturn when the refine value exceeds the max
+	//	Return when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxCostumeEnchantSize() )
 	{
 		return 3;
@@ -1273,7 +1273,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	// Delete refining item - whether success or failure...
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
 
-	//\tLeave a log for the protection scroll
+	//	Leave a log for the protection scroll
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemProtScr, pProtScrProp );
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
@@ -1535,17 +1535,17 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 	// Success percent in units of 10000
 	int nPercent = GetAttributeEnchantProb( pItemMain->m_nResistAbilityOption );
 
-	//\tIf an attribute refining scroll was used
+	//	If an attribute refining scroll was used
 	if( pItemSmeltScr != NULL )
 	{
-		//\tCheck that it is an attribute refining scroll
+		//	Check that it is an attribute refining scroll
 		if( IsUsableItem( pItemSmeltScr ) && pItemSmeltScr->GetProp()->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) )
 		{
-			//\tIs it a usable value for the attribute refining scroll
+			//	Is it a usable value for the attribute refining scroll
 			if( pItemMain->m_nResistAbilityOption < 10 )
 			{
 				nPercent	+= 1000;
-				//\tLeave a log for the attribute refining scroll
+				//	Leave a log for the attribute refining scroll
 				PT_ITEM_SPEC pItemProp = pItemSmeltScr->GetProp();
 				if( pItemProp )
 				{
@@ -1555,7 +1555,7 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 				pUser->RemoveItem( pItemSmeltScr->m_dwObjId, 1 );
 			}
 		}
-		//\tWhen it is not an attribute refining scroll
+		//	When it is not an attribute refining scroll
 		else
 			return 0;
 	}
@@ -1840,7 +1840,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		return;
 	}
 
-	//\tIf not a costume
+	//	If not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
 		return;
@@ -1873,7 +1873,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	//
 	//// Normal + attribute refine
 	//
-	//\t// Normal weapon refine
+	//	// Normal weapon refine
 
 //
 
@@ -2371,7 +2371,7 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 	FLItemElem ItemElemSend;
 	ItemElemSend = *pItemElemTarget;
 	ItemElemSend.m_dwItemId = pItemPropChange->dwID;
-	ItemElemSend.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;\t\t// Durability 100%
+	ItemElemSend.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;		// Durability 100%
 
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTarget, pItemElemTarget->GetProp(), "RemoveItem" );
 	g_dpDBClient.SendLogSMItemUse( "1", pUser, &ItemElemSend, ItemElemSend.GetProp(), "CreateItem" );

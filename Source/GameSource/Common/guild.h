@@ -26,7 +26,7 @@ const int MAX_GM_SIZE			= 128;
 const int MAX_SQL_G_NAME		= 16;
 
 const int MAX_BYTE_NOTICE		= 128;		// Max length of guild notice buffer
-const int MAX_GUILD_LEVEL		= 50;		// Guild max level\t
+const int MAX_GUILD_LEVEL		= 50;		// Guild max level	
 const int MAX_BYTE_VOTETITLE	= 26;		// Max length of vote title buffer
 const int MAX_BYTE_VOTEQUESTION	= 171;		// Max length of vote content buffer
 const int MAX_BYTE_VOTESELECT   = 21;		// Max length of vote option buffer
@@ -64,17 +64,17 @@ typedef struct _SGuildMsgHeader
 		DWORD		HeadA;			//
 		struct
 		{
-			WORD	HeadASub;		//\tGuild ID
-			WORD	HeadAMain;		//\tTotal number of types to be updated
+			WORD	HeadASub;		//	Guild ID
+			WORD	HeadAMain;		//	Total number of types to be updated
 		};
 	};
 
 	union
 	{
-		DWORD		HeadB;			//\tUpdate type
+		DWORD		HeadB;			//	Update type
 		struct
 		{
-			WORD	HeadBSub;		//\tSplit and use as appropriate.
+			WORD	HeadBSub;		//	Split and use as appropriate.
 			WORD	HeadBMain;
 		};
 	};
@@ -303,9 +303,9 @@ public:
 	CGuildVote* FindVote( u_long idVote );
 	bool	ModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra );
 
-	//\tCheck whether penya can be taken from the guild bank
+	//	Check whether penya can be taken from the guild bank
 	BOOL	IsGetPenya( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_PENYA; }
-	//\tCheck whether items can be taken from the guild bank
+	//	Check whether items can be taken from the guild bank
 	BOOL	IsGetItem( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_ITEM; }
 
 	// Permission check

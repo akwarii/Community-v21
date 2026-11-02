@@ -15,13 +15,13 @@
 
 // Mode (damage increase, unique, rest, item)
 // 1, 2, 4, 8, 10, 12
-// #define PARTY_LINKATTACK_MODE\t\t0\t// Link Attack state\t: damage increase
-// #define PARTY_FORTUNECIRCLE_MODE\t1\t// Fortune Circle state\t: unique drop chance
-// #define PARTY_STRETCHING_MODE\t\t2\t// Stretching state\t: rest x2 : leader assist x3
-// #define PARTY_GIFTBOX_MODE\t\t\t3\t// Gift Box state  : item amount x2
+// #define PARTY_LINKATTACK_MODE		0	// Link Attack state	: damage increase
+// #define PARTY_FORTUNECIRCLE_MODE	1	// Fortune Circle state	: unique drop chance
+// #define PARTY_STRETCHING_MODE		2	// Stretching state	: rest x2 : leader assist x3
+// #define PARTY_GIFTBOX_MODE			3	// Gift Box state  : item amount x2
 //
 // //sun: 12, Parskill item modification
-// #define PARTY_PARSKILL_MODE\t\t\t4\t// parskill state  : usable even when far from the leader
+// #define PARTY_PARSKILL_MODE			4	// parskill state  : usable even when far from the leader
 // #define MAX_PARTYMODE				5
 
 #define	PP_REMOVE	0		// ???????????? Let's delete it...
@@ -93,7 +93,7 @@ public:
 	u_long	m_uPartyId;								// Party ID
 	TCHAR	m_sParty[33];							// Party name ( Normal Party : NO, Advanced Party : YES )
 	PartyMember	m_aMember[MAX_PTMEMBER_SIZE];		// Member info of one party
-	int		m_nSizeofMember;						// Number of party members\t( 2 ~ 8 )
+	int		m_nSizeofMember;						// Number of party members	( 2 ~ 8 )
 	LONG	m_nLevel, m_nExp, m_nPoint;				// Party level, experience, points
 	int		m_nTroupsShareExp, m_nTroupeShareItem;	// Experience distribution method, item distribution method
 

@@ -47,7 +47,7 @@
 //	  the main processor. If this function is not defined, the main processor cannot run the class.
 //	  DECLAREAPPLETis a define that simply defines creating an AppMain function. Usage is as follows.
 //
-//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.script.
+//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource	extClient.script.
 //---------------------------------------------------------------------------------------------
 
 #pragma region DeclareApplet

@@ -73,6 +73,7 @@ private:
 class IExecuter
 {
 public:
+	virtual					~IExecuter() {}
 	virtual int				Execute() = 0;
 	virtual size_t			GetLine() = 0;
 };

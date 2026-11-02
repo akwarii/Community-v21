@@ -774,7 +774,7 @@ bool		FLItemElem::SelectRandomOption( BYTE bySelectFlag )
 	return	bRetValue;
 }
 
-//\tmulcom\tEND100405\tAwakening Protection Scroll
+//	mulcom	END100405	Awakening Protection Scroll
 
 //////////////////////////////////////////////////////////////////////////
 void	FLItemElem::InitializeLooksChangeItemID()

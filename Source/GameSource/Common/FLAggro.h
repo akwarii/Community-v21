@@ -53,7 +53,7 @@ public:
 	const FLData *			GetProp( const DWORD dwAggroID );
 	DWORD					StringToAggroID( const char * szAggroName );
 
-	//const FLAggroProp &\tm() const;\t\t\t\t/// abbreviation of member m -_-
+	//const FLAggroProp &	m() const;				/// abbreviation of member m -_-
 
 private:
 	typedef					std::map< std::string, DWORD >			StringToID;

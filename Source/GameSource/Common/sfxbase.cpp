@@ -3523,8 +3523,8 @@ void CSfxModelMng::Update( )
 						run_lua_sfx( nState, pMover->GetId(), pMover->GetNameO3D() );
 #endif //__BS_EFFECT_LUA
 
-//\t\t\t\tpMover->m_pActMover->RemoveStateFlag( nState );\t\t//remove
-//\t\t\t\tpMover->m_pActMover->AddStateFlag( nState );\t\t//and add, then lua fires
+//				pMover->m_pActMover->RemoveStateFlag( nState );		//remove
+//				pMover->m_pActMover->AddStateFlag( nState );		//and add, then lua fires
 			}
 		}
 

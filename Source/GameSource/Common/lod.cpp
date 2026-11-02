@@ -234,7 +234,7 @@ CLandscape::CLandscape()
 	m_nWaterVertexNum = 0;
 	m_bVisible=TRUE;
 
-	//\tCreate a vertex buffer for each kind of drawing. It means you should new WATERVERTEXBUFFER, * LPWATERVB.
+	//	Create a vertex buffer for each kind of drawing. It means you should new WATERVERTEXBUFFER, * LPWATERVB.
 	m_pWaterVB = new WATERVERTEXBUFFER[ prj.m_terrainMng.m_nWaterFrame ];
 	for ( int loop = 0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 		ZeroMemory( &m_pWaterVB[ loop ], sizeof( WATERVERTEXBUFFER ) );
@@ -926,7 +926,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	m_pd3dDevice->SetVertexShader( NULL );
 	m_pd3dDevice->SetFVF ( D3DFVF_WATERVERTEX );
-	//\tMultiple of these vertex buffers must be created so they can be drawn.
+	//	Multiple of these vertex buffers must be created so they can be drawn.
 
 	for ( int i = 0 ; i < prj.m_terrainMng.m_nWaterFrame ; i++)
 	{

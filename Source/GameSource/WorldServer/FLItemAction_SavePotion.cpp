@@ -132,7 +132,7 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 
 	kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT03, "%d %d", nFillHP, pDestSpec->nAdjParamVal[0] );
 
-	// Delete / log\t\t//Want to generalize
+	// Delete / log		//Want to generalize
 	{
 		g_DPSrvr.PutItemLog( &kUser, "*", "charge potion", &io_kUseItem, nConsumeCount );
 		kUser.RemoveItem( io_kUseItem.m_dwObjId, nConsumeCount );
@@ -167,13 +167,13 @@ bool FLItemAction_SavePotionKey::Apply( FLWSUser & kUser, FLItemElem & io_kUseIt
 	// Unseal that item.
 	if( FLItemUsing::UnbindPeriodLock( kUser, io_kDestItem ) == false )
 	{
-		//kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );\t//This item is already unsealed or cannot be unsealed.
+		//kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT07 );	//This item is already unsealed or cannot be unsealed.
 		return false;
 	}
 
 	kUser.UpdateItem( (BYTE)( io_kDestItem.m_dwObjId ), UI_HP, 0 );
 
-	// Delete / log\t\t//Want to generalize
+	// Delete / log		//Want to generalize
 	if( pSrcSpec->bPermanence != TRUE )
 	{
 		const size_t uUseCount = 1;

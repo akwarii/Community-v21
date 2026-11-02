@@ -647,7 +647,7 @@ void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)
 			}
 
 
-			//If I am a Player\t\t// Send surrounding info
+			//If I am a Player		// Send surrounding info
 			if (bSrcPlayer == true)
 			{
 				static_cast<FLWSUser*>(pSrcCtrl)->AddAddObj(pDestCtrl);
@@ -692,7 +692,7 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 				continue;
 			}
 
-			//If I am a Player\t\t// Send surrounding info
+			//If I am a Player		// Send surrounding info
 			if (bSrcPlayer == true)
 			{
 				static_cast<FLWSUser*>(pSrcCtrl)->AddRemoveObj(pDestCtrl->GetId());
@@ -709,9 +709,9 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 					--static_cast<CMover*>(pSrcCtrl)->m_nNearPCCount;
 			}
 
-			//\t\tstatic_cast< FLWSUser * >( pSrcMover )->AddRemoveObj( pDestCtrl->GetId() );\t\t\t\t\t\t\t//Get others' info
+			//		static_cast< FLWSUser * >( pSrcMover )->AddRemoveObj( pDestCtrl->GetId() );							//Get others' info
 
-			//\t\tif( pDestMover->IsPlayer() == TRUE )\t\t// Send my info
+			//		if( pDestMover->IsPlayer() == TRUE )		// Send my info
 
 
 			++it;

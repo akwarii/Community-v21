@@ -705,7 +705,7 @@ void	CDPSrvr::OnTeleportToNPC( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 
 	ar >> dwNPC_ObjID >> nMMI_ID;
 
-	//pUser->AddGold(-10000);\t\t// Penya consumed on teleport
+	//pUser->AddGold(-10000);		// Penya consumed on teleport
 
 	pUser->TeleportToNPC( dwNPC_ObjID, nMMI_ID );
 }

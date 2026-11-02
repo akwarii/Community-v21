@@ -102,7 +102,7 @@ enum ContentType
 	, CT_NEW_INVENTORY					//VER1, VER2 : 17th update inventory expansion
 	, CT_COLOSSEUM						//VER1 : 17th update Colosseum
 	, CT_LOADSEQ_IMAGEDATA				//VER1 : read resfile later, VER2 : read resfile first
-	, CT_ITEM_CHARGE					//VER1 : 17th update item monetization\t
+	, CT_ITEM_CHARGE					//VER1 : 17th update item monetization	
 	, CT_BARUNA_PEARCING				//VER1 : 17th update Varuna piercing
 	, CT_COSTUME_MIX					//VER1 : 17th update costume synthesis
 	, CT_DONATION						//VER1 : 17th update cooperative donation

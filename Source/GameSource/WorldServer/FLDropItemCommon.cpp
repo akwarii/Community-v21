@@ -379,11 +379,11 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //
 //
 //
-//\tfFactor\t\t\t\t\t*= prj.m_EventLua.GetPieceItemDropRate();\t\t//sun: 9, Event (Lua script applied)
+//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
 //
-//\t//sun: 12, Lord
+//	//sun: 12, Lord
 //
-//\t\t//sun: 13, Couple reward
+//		//sun: 13, Couple reward
 //
 //
 //
@@ -396,11 +396,11 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //
 //
 //
-//\tfFactor\t\t\t\t\t*= prj.m_EventLua.GetPieceItemDropRate();\t\t//sun: 9, Event (Lua script applied)
+//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
 //
-//\t//sun: 12, Lord
+//	//sun: 12, Lord
 //
-//\t\t//sun: 13, Couple reward
+//		//sun: 13, Couple reward
 //
 //
 //
@@ -548,7 +548,7 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		D3DVECTOR vPos			= kMonster.GetPos();
 		vPos.x					+= ( xRandomF( 2.0f ) - 1.0f );
 		vPos.z					+= ( xRandomF( 2.0f ) - 1.0f );
-// \t\tvPos.y\t\t\t\t\t+= 0.1f;\t\t\t\t\t\t\t\t\t//If checking from the monster's y, it falls to the floor. vPos.y
+// 		vPos.y					+= 0.1f;									//If checking from the monster's y, it falls to the floor. vPos.y
 		pItem->SetPos( vPos );
 
 		if( pWorld->ADDOBJ( pItem, TRUE, kAttacker.GetLayer() ) == FALSE )
@@ -607,7 +607,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		D3DVECTOR vPos			= kMonster.GetPos();
 		vPos.x					+= ( xRandomF( 2.0f ) - 1.0f );
 		vPos.z					+= ( xRandomF( 2.0f ) - 1.0f );
-// \t\tvPos.y\t\t\t\t\t+= 0.1f;\t\t\t\t\t\t\t\t\t//If checking from the monster's y, it falls to the floor. vPos.y
+// 		vPos.y					+= 0.1f;									//If checking from the monster's y, it falls to the floor. vPos.y
 		pItem->SetPos( vPos );
 		if( pWorld->ADDOBJ( pItem, TRUE, kAttacker.GetLayer() ) == FALSE )
 		{
@@ -618,49 +618,49 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 
 //
 //-- drop item
-//\tpItemElem->SetAbilityOption( lpDropItem->dwLevel );\t\t// Additional stat like +1, +2.
-//\tBOOL bJJim = TRUE;\t\t// Is this an item that must be marked as having an owner?
-//\tif( lpMoverProp->dwClass == RANK_SUPER )\t\t// Items dropped by boss mobs can be picked up by anyone.
-//\t\tbJJim = FALSE;\t\t// These are event mobs, so no need to claim. Anyone can pick up
-//\t\tpItem->m_idOwn = pAttacker->GetId();\t// Mark that this item is owned by pAttacker (the attacker).
-//\t\tpItem->m_dwDropTime = timeGetTime();\t// Record the time at which it was dropped.
-//\tpItem->m_bDropMob = TRUE;\t\t// Mark money dropped by a dead mob.
+//	pItemElem->SetAbilityOption( lpDropItem->dwLevel );		// Additional stat like +1, +2.
+//	BOOL bJJim = TRUE;		// Is this an item that must be marked as having an owner?
+//	if( lpMoverProp->dwClass == RANK_SUPER )		// Items dropped by boss mobs can be picked up by anyone.
+//		bJJim = FALSE;		// These are event mobs, so no need to claim. Anyone can pick up
+//		pItem->m_idOwn = pAttacker->GetId();	// Mark that this item is owned by pAttacker (the attacker).
+//		pItem->m_dwDropTime = timeGetTime();	// Record the time at which it was dropped.
+//	pItem->m_bDropMob = TRUE;		// Mark money dropped by a dead mob.
 //
 //#ifdef __EVENT_MONSTER
-//\t// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
-//\t\t// Event monsters always have first-claim rights.
+//	// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
+//		// Event monsters always have first-claim rights.
 //
 //#endif // __EVENT_MONSTER
 //
 //
 //
-//\t\tcase 1:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );\t// Normal item + item
-//\t\tcase 2:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );\t// Effect item
-//\t\tcase 3:\t\tg_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );\t// Unique item
+//		case 1:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, pItemElem->GetAbilityOption() );	// Normal item + item
+//		case 2:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 200 );	// Effect item
+//		case 3:		g_dpDBClient.SendLogUniqueItem( pAttacker, pItem, 100 );	// Unique item
 //
 //
 //
 //drop gold
 //// Money must always drop.
-//\tint nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );\t// Random value between Number and Number2.
+//	int nNumGold = lpDropItem->dwNumber + xRandom( lpDropItem->dwNumber2 - lpDropItem->dwNumber );	// Random value between Number and Number2.
 //#ifdef __S1108_BACK_END_SYSTEM
 //#else // __S1108_BACK_END_SYSTEM
 //#endif // __S1108_BACK_END_SYSTEM
 //
-//\tnNumGold\t= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );\t//sun: 9, Event (Lua script applied)
+//	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
 //
-//\t\t// Decide which seed shape to use depending on the money amount.
+//		// Decide which seed shape to use depending on the money amount.
 //
-//\t\tpItemElem->m_nItemNum\t= nNumGold;\t// Money amount
-//\t\tif( lpMoverProp->dwClass == RANK_SUPER )\t\t// Items dropped by boss mobs can be picked up by anyone.
-//\t\t\tbJJim = FALSE;\t\t// These are event mobs, so no need to claim. Anyone can pick up
-//\t\t\tpItem->m_idOwn = pAttacker->GetId();\t// Mark that this item is owned by pAttacker (the attacker).
-//\t\t\tpItem->m_dwDropTime = timeGetTime();\t// Record the time at which it was dropped.
-//\t\tpItem->m_bDropMob = TRUE;\t\t// Mark money dropped by a dead mob.
+//		pItemElem->m_nItemNum	= nNumGold;	// Money amount
+//		if( lpMoverProp->dwClass == RANK_SUPER )		// Items dropped by boss mobs can be picked up by anyone.
+//			bJJim = FALSE;		// These are event mobs, so no need to claim. Anyone can pick up
+//			pItem->m_idOwn = pAttacker->GetId();	// Mark that this item is owned by pAttacker (the attacker).
+//			pItem->m_dwDropTime = timeGetTime();	// Record the time at which it was dropped.
+//		pItem->m_bDropMob = TRUE;		// Mark money dropped by a dead mob.
 //
 //#ifdef __EVENT_MONSTER
-//\t\t// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
-//\t\t\t// Event monsters always have first-claim rights.
+//		// Items dropped by event monsters remember the monster's ID (so pets cannot pick them up...)
+//			// Event monsters always have first-claim rights.
 //
 //#endif // __EVENT_MONSTER
 
@@ -668,7 +668,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 
 //< CEventGeneric::GetInstance() >
 //
-//\t\t//sun: 9, Event (Lua script applied)
+//		//sun: 9, Event (Lua script applied)
 //
 //
 //
@@ -676,10 +676,10 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //
 //// Quest item drop
 //QUESTITEM* pQuestItem;
-//\tif( lpQuest && lpQuest->m_nState == pQuestItem->dwState )\t\t\t\t//If the quest exists and. the state is the same.
+//	if( lpQuest && lpQuest->m_nState == pQuestItem->dwState )				//If the quest exists and. the state is the same.
 //
 //
-//\t\t\t// When in a party
+//			// When in a party
 //
 //						FLItemElem itemElem;
 //								LogItemInfo aLogItem;
@@ -700,7 +700,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //
 //
 //< Dropping items when the mob dies >
-//\tif( pMoverProp->m_nLoot == 2 )\t// Option 2.  An option where it eats the item and then spits it out.
+//	if( pMoverProp->m_nLoot == 2 )	// Option 2.  An option where it eats the item and then spits it out.
 //#ifdef __WORLDSERVER
 //#endif
 //

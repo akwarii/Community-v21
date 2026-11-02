@@ -39,10 +39,10 @@
 //
 //
 //void		FLGameTimer_Server::Initialize( const WORD wMultiple )
-//\tconst long nGameSecond\t= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;\t\t\t//Error ( 999 millisecond * 6 )
+//	const long nGameSecond	= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;			//Error ( 999 millisecond * 6 )
 //	//m_nnStartGameTick		= nGameSecond *
 //
-//FLTm\t\tFLGameTimer_Server::ToRealTime( const FLGameTime & gameTime )\t//Error by the multiplier
+//FLTm		FLGameTimer_Server::ToRealTime( const FLGameTime & gameTime )	//Error by the multiplier
 //
 //
 //	FLTm tm;
@@ -163,9 +163,9 @@ FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//Changing so
 //FLGameTimer_Server::FLGameTimer_Server()
 ////: m_tmStart( INVALID_DATETIME )
 //	//m_tmStart				= DATE_TIMER().GetCurrentTime();
-//\t//const long nGameSecond\t= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;\t\t\t//Error ( 999 millisecond * 6 )
+//	//const long nGameSecond	= FLTimeToSecond( m_tmStart.hour, m_tmStart.minute, m_tmStart.second ) * TIME_SPEED_MULTIPLE;			//Error ( 999 millisecond * 6 )
 //	//GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
-//\t//AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );\t\t\t// Game time starts from day 1
+//	//AddSecond( m_StartGameTime, FLTm::ONE_DAY_SECOND );			// Game time starts from day 1
 //
 //FLGameTimer_Server::~FLGameTimer_Server()
 //
@@ -176,7 +176,7 @@ FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//Changing so
 ////	//m_tStart				= ::_time64( NULL );
 ////	//m_dwStartTick			= ::GetTickCount();
 ////	//const struct tm * tm	= ::_localtime64( &m_tStart );
-////\t//const long nGameSecond\t= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;\t\t\t//Error ( 999 millisecond * 6 )
+////	//const long nGameSecond	= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;			//Error ( 999 millisecond * 6 )
 ////	//GameSecondToGameDateTime( m_StartGameTime, nGameSecond );
 ////
 ////

@@ -265,7 +265,7 @@ int		CPocketController::GetEmptyCount( void )
 	return nCount;
 }
 
-//\tCheck whether the pocket is completely empty
+//	Check whether the pocket is completely empty
 BOOL	CPocketController::IsAllClean( void )
 {
 	for( int nPocket = 0; nPocket < MAX_CHARACTER_POCKET; ++nPocket )

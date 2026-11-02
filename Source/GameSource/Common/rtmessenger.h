@@ -15,7 +15,7 @@
 #define FRS_DIE		8	// Auto : dead
 #define FRS_DANGER		9	// Auto : danger
 #define FRS_OFFLINEBLOCK	10
-#define	FRS_AUTOABSENT		11	// Auto : automatic away\t
+#define	FRS_AUTOABSENT		11	// Auto : automatic away	
 #define MAX_FRIENDSTAT		12	// Max value
 
 #define MAX_FRIEND		200 // Max friend registration count
