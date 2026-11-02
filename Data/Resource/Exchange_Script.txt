@@ -5006,101 +5006,13 @@ MMI_HOLDEMEVENT03
 		}			
 	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_13			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_HAT_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_14			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_CLOTH_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_15			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_GLOVE_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_16			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_SHOES_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_17			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_HAT_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_18			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_CLOTH_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_19			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_GLOVE_GOLD_B	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT03_TEXT_20			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_K_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_SHOES_GOLD_B	1	1000000
-		}			
-	}				
 }
 
 MMI_HOLDEMEVENT04
@@ -5266,101 +5178,13 @@ MMI_HOLDEMEVENT04
 		}			
 	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_13			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_HAT_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_14			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_CLOTH_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_15			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_GLOVE_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_16			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_M_CASINO_SHOES_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_17			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_HAT_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_18			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_CLOTH_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_19			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_GLOVE_WHITE_A	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_HOLDEMEVENT04_TEXT_20			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_A_CARD_2022	300	
-		}			
-		PAY	1		
-		{			
-			II_ARM_F_CASINO_SHOES_WHITE_A	1	1000000
-		}			
-	}				
 }
 
 MMI_HOLDEMEVENT05
@@ -5427,21 +5251,6 @@ MMI_CHRISTMASFAIRY02				// Christmas Spirit exchange 50
 		TID_MMI_CHRISTMASFAIRY02
 	}
     
-	SET	TID_MMI_CHRISTMASFAIRY02_TEXT
-	{
-		CONDITION
-		{
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN			50
-		}
-		REMOVE
-		{
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN			50
-		}
-		PAY	1
-		{
-			II_PET_DOBERMAN_2020 	1	1000000
-		}
-	}
 }
 MMI_CHRISTMASFAIRY03					// Christmas Spirit exchange 100
 {
@@ -5497,22 +5306,6 @@ MMI_CHRISTMASFAIRY05				// Christmas Spirit exchange 200
 		TID_MMI_CHRISTMASFAIRY05
 	}
     
-	SET	TID_MMI_CHRISTMASFAIRY05_TEXT
-	{
-		CONDITION
-		{
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN			200
-		}
-
-		REMOVE
-		{
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN			200
-		}
-		PAY	1
-		{
-			II_PET_BABYKARGO_BLUE 	1	1000000
-		}
-	}
 }
 
 
@@ -9801,46 +9594,6 @@ MMI_CHRISTMAS_BEARDOLL
 		}
 	}
 
-	SET	TID_MMI_CHRISTMAS_BEARDOLL_COND02
-	{
-		CONDITION
-		{
-			II_SYS_DYE_ORANGE_PAINT	1
-			II_SYS_BLAKTEDDYBEAR		1
-			
-		}
-
-		REMOVE
-		{
-			II_SYS_DYE_ORANGE_PAINT	1
-			II_SYS_BLAKTEDDYBEAR		1
-		}
-
-		PAY	1
-		{
-			II_SYS_BEARDOLL_ORANGE	1	1000000
-		}
-	}
-	SET	TID_MMI_CHRISTMAS_BEARDOLL_COND03
-	{
-		CONDITION
-		{
-			II_SYS_DYE_WHITE_PAINT		1
-			II_SYS_BLAKTEDDYBEAR		1
-			
-		}
-
-		REMOVE
-		{
-			II_SYS_DYE_WHITE_PAINT		1
-			II_SYS_BLAKTEDDYBEAR		1
-		}
-
-		PAY	1
-		{
-			II_SYS_BEARDOLL_WHITE	1	1000000
-		}
-	}
 }
 
 
@@ -10312,54 +10065,8 @@ MMI_CHRISTMAS_EVENT_02_2014
 	}				
 					
 					
-SET	TID_MMI_CHRISTMAS_EVENT_02_2014_TEXT_02				
-					
-	{				
-					
-		CONDITION			
-					
-		{			
-					
-			II_SYS_DYE_ORANGE_PAINT	1	
-					
-			II_SYS_BLAKTEDDYBEAR		1
-					
-		}			
-					
-		PAY	1		
-					
-		{			
-					
-			II_SYS_BEARDOLL_ORANGE	1	1000000
-					
-		}			
-					
-	}				
 					
 					
-SET	TID_MMI_CHRISTMAS_EVENT_02_2014_TEXT_03				
-					
-	{				
-					
-		CONDITION			
-					
-		{			
-					
-			II_SYS_DYE_WHITE_PAINT		1
-					
-			II_SYS_BLAKTEDDYBEAR		1
-					
-		}			
-					
-		PAY	1		
-					
-		{			
-					
-			II_SYS_BEARDOLL_WHITE	1	1000000
-					
-		}			
-					
-	}				
 					
 }					
 														
@@ -10399,27 +10106,6 @@ MMI_CHRISTMAS_EVENT_04_2014
 	}				
 					
 					
-	SET	TID_MMI_CHRISTMAS_EVENT_04_2014_TEXT_02			
-					
-	{				
-					
-		CONDITION			
-					
-		{			
-					
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN		50
-					
-		}			
-					
-		PAY	1		
-					
-		{			
-					
-			II_PET_DOBERMAN_2020	1	1000000
-					
-		}			
-					
-	}				
 					
 					
 	SET	TID_MMI_CHRISTMAS_EVENT_04_2014_TEXT_03			
@@ -10468,27 +10154,6 @@ MMI_CHRISTMAS_EVENT_04_2014
 	}				
 					
 					
-	SET	TID_MMI_CHRISTMAS_EVENT_04_2014_TEXT_05			
-					
-	{				
-					
-		CONDITION			
-					
-		{			
-					
-			II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN		200
-					
-		}			
-					
-		PAY	1		
-					
-		{			
-					
-			II_PET_BABYKARGO_BLUE	1	1000000
-					
-		}			
-					
-	}				
 }					
 														
 														
@@ -17075,17 +16740,6 @@ MMI_GUILDWIN_COIN	// Guild War Victory Coin
 		}				
 	}					
 						
-	SET	TID_MMI_GUILDWIN_COIN_TEXT03				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN_WIN	1		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_10CARD_2020_ENH	15	1000000	0
-		}				
-	}					
 						
 	SET	TID_MMI_GUILDWIN_COIN_TEXT04				
 	{					
@@ -17144,185 +16798,20 @@ MMI_GUILD_COIN_NEW	// Guild War Coin addition
 		}				
 	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT02				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	2		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_PUMPKINJUCIE	17	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT03				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	10		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_PUMPKINLOLIPOP	15	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT04				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	3		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_HALLOWEENCANDY_YE	25	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT05				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	3		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_HALLOWEENCANDY_GR	25	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT06				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	3		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_HALLOWEENCANDY_VI	25	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT07				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	10		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_RAMEN	20	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT08				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	7		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_SPINACHPILL	15	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT09				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	7		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_CURRYPILL	15	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT10				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	7		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_REDCHILIPILL	15	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT11				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	7		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_MILIARYPILL	15	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT12				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	3		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_COOKEDFISH	30	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT13				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	5		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_BUTTERSHIRMP	50	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT14				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	3		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_GARLICCRAB	30	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT15				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	1		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_GRILLEDSQUID	17	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_GUILD_COIN_NEW_TEXT16				
-	{					
-		CONDITION				
-		{				
-			II_GUILD_COIN	10		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_ALCOHOL_RUM	25	1000000	2
-		}				
-	}					
 }						
 
 MMI_TEDDYBEAR	// Christmas exchange				
@@ -19435,50 +18924,8 @@ MMI_MOONCAKE_EVENT		// Taiwan Mooncake Event
 		TID_MMI_MOONCAKE_EVENT_01				
 	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_02				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_MUNGBEAN	1		
-			II_SYS_SYS_EVE_FLOUR	5		
-			II_SYS_SYS_EVE_NEWSUGAR	5		
-			II_SYS_SYS_EVE_COLDWATER	5		
-		}				
-		PAY	1			
-		{				
-			II_CHR_SYS_SCR_MUNGBEAN_CAKE	1	1000000	
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_03				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_FLOUR	1		
-			II_SYS_SYS_EVE_NEWSUGAR	5		
-			II_SYS_SYS_EVE_COLDWATER	5		
-			II_SYS_SYS_EVE_EGGYOLK	5		
-		}				
-		PAY	1			
-		{				
-			II_CHR_SYS_SCR_YOLK_CAKE	1	1000000	
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_04				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_FLOUR	1		
-			II_SYS_SYS_EVE_NEWSUGAR	5		
-			II_SYS_SYS_EVE_COLDWATER	5		
-			II_SYS_SYS_EVE_REDBEAN	5		
-		}				
-		PAY	1			
-		{				
-			II_CHR_SYS_SCR_REDBEAN_CAKE	1	1000000	
-		}				
-	}					
 						
 	SET	TID_MMI_MOONCAKE_EVENT_05				
 	{					
@@ -19543,70 +18990,10 @@ MMI_MOONCAKE_EVENT		// Taiwan Mooncake Event
 		}				
 	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_10				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_MOONPIECE	5		
-			II_SYS_SYS_EVE_MOONESSENCE	25		
-		}				
-		PAY	1			
-		{				
-			II_PET_MOCOMOCI_PINK	1	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_11				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_MOONPIECE	5		
-			II_SYS_SYS_EVE_MOONESSENCE	25		
-		}				
-		PAY	1			
-		{				
-			II_PET_MOCOMOCI_RAINBOW	1	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_12				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_MOONESSENCE	20		
-			II_CHR_SYS_SCR_YOLK_CAKE	10		
-		}				
-		PAY	1			
-		{				
-			II_RID_RID_STI_BIKE6	1	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_13				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_MOONESSENCE	20		
-			II_CHR_SYS_SCR_REDBEAN_CAKE	10		
-		}				
-		PAY	1			
-		{				
-			II_RID_RID_STI_BIKE7	1	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_MOONCAKE_EVENT_14				
-	{					
-		CONDITION				
-		{				
-			II_CHR_SYS_SCR_MUNGBEAN_CAKE	20		
-			II_CHR_SYS_SCR_REDBEAN_CAKE	10		
-		}				
-		PAY	1			
-		{				
-			II_RID_RID_STI_BIKE8	1	1000000	2
-		}				
-	}					
 }						
 
 MMI_1STANNIVERSARY		// North America/Europe 1st Anniversary		
@@ -19682,50 +19069,8 @@ MMI_THANKSGIVING_CAKE		// Thanksgiving Event
 		TID_MMI_THANKSGIVING_CAKE_01			
 	}				
 					
-	SET	TID_MMI_THANKSGIVING_CAKE_02			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_FLOUR	5	
-			II_SYS_SYS_EVE_NEWSUGAR	5	
-			II_SYS_SYS_EVE_COLDWATER	5	
-			II_SYS_SYS_EVE_MUNGBEAN_2021	3	
-		}			
-		PAY	1		
-		{			
-			II_CHR_SYS_SCR_MUNGBEAN_CAKE_2021	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_THANKSGIVING_CAKE_03			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_FLOUR	5	
-			II_SYS_SYS_EVE_NEWSUGAR	5	
-			II_SYS_SYS_EVE_COLDWATER	5	
-			II_SYS_SYS_EVE_EGGYOLK_2021	3	
-		}			
-		PAY	1		
-		{			
-			II_CHR_SYS_SCR_YOLK_CAKE_2021	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_THANKSGIVING_CAKE_04			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_FLOUR	5	
-			II_SYS_SYS_EVE_NEWSUGAR	5	
-			II_SYS_SYS_EVE_COLDWATER	5	
-			II_SYS_SYS_EVE_REDBEAN_2021	3	
-		}			
-		PAY	1		
-		{			
-			II_CHR_SYS_SCR_REDBEAN_CAKE_2021	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_THANKSGIVING_CAKE_05			
 	{				
@@ -19815,29 +19160,7 @@ MMI_HALLOWEENTW		// Taiwan Halloween Event
 		}				
 	}					
 						
-	SET	TID_MMI_HALLOWEENTW_05				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_SCR_HALLOWEENTICKET	20		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_PUMPKINJUCIE	1	1000000	2
-		}				
-	}					
 						
-	SET	TID_MMI_HALLOWEENTW_06				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_SCR_HALLOWEENTICKET	20		
-		}				
-		PAY	1			
-		{				
-			II_SYS_SYS_EVE_PUMPKINLOLIPOP	1	1000000	2
-		}				
-	}					
 						
 	SET	TID_MMI_HALLOWEENTW_07				
 	{					
@@ -19909,18 +19232,6 @@ MMI_HALLOWEENPH
 		}			
 	}				
 					
-	SET	TID_MMI_HALLOWEENPH_04			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_CHARM_2021_PH	500	
-			II_SYS_SYS_QUE_PUMPKIN_2021_PH	500	
-		}			
-		PAY	1		
-		{			
-			II_PET_HATSALRA_BLACK	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_HALLOWEENPH_05			
 	{				
@@ -21723,17 +21034,6 @@ MMI_NEWYEAR2022_TW_2
 		}				
 	}					
 						
-	SET	TID_MMI_NEWYEAR2022_TW_2_06				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_GEM_HAPPYNEWYEARCARD_2022	40		
-		}				
-		PAY	1			
-		{				
-			II_PET_OVERSEER	1	1000000	
-		}				
-	}					
 						
 	SET	TID_MMI_NEWYEAR2022_TW_2_07				
 	{					
@@ -24259,17 +23559,6 @@ MMI_NEWVVIP
 		}			
 	}				
 					
-	SET	TID_MMI_NEWVVIP_07			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_SCR_KORVIPTICKET_VER2	2	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_VVIPBUFF_VER2	1	1000000
-		}			
-	}				
 					
 }
 
@@ -24328,17 +23617,6 @@ MMI_NEWVIP
 		}			
 	}				
 					
-	SET	TID_MMI_NEWVIP_06			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_SCR_KORVIPTICKET	1	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_VVIPBUFF_PH_30DAY	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_NEWVIP_07			
 	{				
@@ -25741,53 +25019,9 @@ MMI_CARNATION
 		}			
 	}				
 					
-	SET	TID_MMI_CARNATION_03			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_CARNATION_2022	10	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_COOKEDFISH	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_CARNATION_04			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_CARNATION_2022	10	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_BUTTERSHIRMP	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_CARNATION_05			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_CARNATION_2022	10	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_GARLICCRAB	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_CARNATION_06			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_CARNATION_2022	10	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_GRILLEDSQUID	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_CARNATION_07			
 	{				
@@ -26700,17 +25934,6 @@ MMI_SAKURALETTER	// Warrior Event
 		}				
 	}					
 						
-	SET	TID_MMI_SAKURALETTER_04				
-	{					
-		CONDITION				
-		{				
-			II_SYS_SYS_EVE_SAKURALETTER	5		
-		}				
-		PAY	1			
-		{				
-			II_PET_SAKURASPIRIT	1	1000000	2
-		}				
-	}					
 						
 	SET	TID_MMI_SAKURALETTER_05				
 	{					
@@ -27000,29 +26223,7 @@ MMI_ANNIVERSARY01
 		}			
 	}				
 					
-	SET	TID_MMI_ANNIVERSARY01_06			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_DLTICKET	5	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_EVE_BALLOONDL_03	1	1000000
-		}			
-	}				
 					
-	SET	TID_MMI_ANNIVERSARY01_07			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_DLTICKET	5	
-		}			
-		PAY	1		
-		{			
-			II_SYS_SYS_EVE_BALLOONDL_02	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_ANNIVERSARY01_08			
 	{				
@@ -28997,17 +28198,6 @@ MMI_VEGALIGHT
 		}			
 	}				
 					
-	SET	TID_MMI_VEGALIGHT_06			
-	{				
-		CONDITION			
-		{			
-			II_SYS_SYS_EVE_VEGALIGHT	30	
-		}			
-		PAY	1		
-		{			
-			II_PET_SHIBAINU	1	1000000
-		}			
-	}				
 					
 	SET	TID_MMI_VEGALIGHT_07			
 	{				

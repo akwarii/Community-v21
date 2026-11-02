@@ -2192,125 +2192,13 @@ Accessory
 	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
 	}						
 	
-	II_ARM_M_CASINO_GLOVE_GOLD	// Philippines Casino Event					
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STA	1	}		
-	7	{	DST_STA	2	}		
-	8	{	DST_STA	3	DST_HP_MAX_RATE	1	}
-	9	{	DST_STA	4	DST_HP_MAX_RATE	1	}
-	10	{	DST_STA	6	DST_HP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_GLOVE_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STA	1	}		
-	7	{	DST_STA	2	}		
-	8	{	DST_STA	3	DST_HP_MAX_RATE	1	}
-	9	{	DST_STA	4	DST_HP_MAX_RATE	1	}
-	10	{	DST_STA	6	DST_HP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_M_CASINO_SHOES_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_DEX	1	}		
-	7	{	DST_DEX	2	}		
-	8	{	DST_DEX	3	DST_CRITICAL_BONUS	1	}
-	9	{	DST_DEX	4	DST_CRITICAL_BONUS	1	}
-	10	{	DST_DEX	6	DST_CRITICAL_BONUS	3	}
-	}						
 							
-	II_ARM_F_CASINO_SHOES_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_DEX	1	}		
-	7	{	DST_DEX	2	}		
-	8	{	DST_DEX	3	DST_CRITICAL_BONUS	1	}
-	9	{	DST_DEX	4	DST_CRITICAL_BONUS	1	}
-	10	{	DST_DEX	6	DST_CRITICAL_BONUS	3	}
-	}						
 							
-	II_ARM_M_CASINO_HAT_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_INT	1	}		
-	7	{	DST_INT	2	}		
-	8	{	DST_INT	3	DST_MP_MAX_RATE	1	}
-	9	{	DST_INT	4	DST_MP_MAX_RATE	1	}
-	10	{	DST_INT	6	DST_MP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_HAT_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_INT	1	}		
-	7	{	DST_INT	2	}		
-	8	{	DST_INT	3	DST_MP_MAX_RATE	1	}
-	9	{	DST_INT	4	DST_MP_MAX_RATE	1	}
-	10	{	DST_INT	6	DST_MP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_M_CASINO_CLOTH_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STR	1	}		
-	7	{	DST_STR	2	}		
-	8	{	DST_STR	3	DST_ATKPOWER_RATE	1	}
-	9	{	DST_STR	4	DST_ATKPOWER_RATE	1	}
-	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_CLOTH_GOLD						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STR	1	}		
-	7	{	DST_STR	2	}		
-	8	{	DST_STR	3	DST_ATKPOWER_RATE	1	}
-	9	{	DST_STR	4	DST_ATKPOWER_RATE	1	}
-	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
-	}						
 	
 	II_ARM_M_CHR_NINJA01SHOES_2020						
 	{						
@@ -2641,125 +2529,13 @@ Accessory
 	20	{	DST_PVP_DMG_RATE	7	DST_BLOCK_MELEE	8	}
 	}						
 
-	II_ARM_M_CASINO_GLOVE_GOLD_EU	// Casino Event for Europe					
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STA	1	}		
-	7	{	DST_STA	2	}		
-	8	{	DST_STA	3	DST_HP_MAX_RATE	1	}
-	9	{	DST_STA	4	DST_HP_MAX_RATE	1	}
-	10	{	DST_STA	6	DST_HP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_GLOVE_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STA	1	}		
-	7	{	DST_STA	2	}		
-	8	{	DST_STA	3	DST_HP_MAX_RATE	1	}
-	9	{	DST_STA	4	DST_HP_MAX_RATE	1	}
-	10	{	DST_STA	6	DST_HP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_M_CASINO_SHOES_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_DEX	1	}		
-	7	{	DST_DEX	2	}		
-	8	{	DST_DEX	3	DST_CRITICAL_BONUS	1	}
-	9	{	DST_DEX	4	DST_CRITICAL_BONUS	1	}
-	10	{	DST_DEX	6	DST_CRITICAL_BONUS	3	}
-	}						
 							
-	II_ARM_F_CASINO_SHOES_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_DEX	1	}		
-	7	{	DST_DEX	2	}		
-	8	{	DST_DEX	3	DST_CRITICAL_BONUS	1	}
-	9	{	DST_DEX	4	DST_CRITICAL_BONUS	1	}
-	10	{	DST_DEX	6	DST_CRITICAL_BONUS	3	}
-	}						
 							
-	II_ARM_M_CASINO_HAT_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_INT	1	}		
-	7	{	DST_INT	2	}		
-	8	{	DST_INT	3	DST_MP_MAX_RATE	1	}
-	9	{	DST_INT	4	DST_MP_MAX_RATE	1	}
-	10	{	DST_INT	6	DST_MP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_HAT_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_INT	1	}		
-	7	{	DST_INT	2	}		
-	8	{	DST_INT	3	DST_MP_MAX_RATE	1	}
-	9	{	DST_INT	4	DST_MP_MAX_RATE	1	}
-	10	{	DST_INT	6	DST_MP_MAX_RATE	3	}
-	}						
 							
-	II_ARM_M_CASINO_CLOTH_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STR	1	}		
-	7	{	DST_STR	2	}		
-	8	{	DST_STR	3	DST_ATKPOWER_RATE	1	}
-	9	{	DST_STR	4	DST_ATKPOWER_RATE	1	}
-	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
-	}						
 							
-	II_ARM_F_CASINO_CLOTH_GOLD_EU						
-	{						
-	0	{	}				
-	1	{	}				
-	2	{	}				
-	3	{	}				
-	4	{	}				
-	5	{	}				
-	6	{	DST_STR	1	}		
-	7	{	DST_STR	2	}		
-	8	{	DST_STR	3	DST_ATKPOWER_RATE	1	}
-	9	{	DST_STR	4	DST_ATKPOWER_RATE	1	}
-	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
-	}						
 
 	II_SYS_SYS_EVE_BLUEJEWEL_RING_2021			// 2021 White Day Event Ring			
 	{						

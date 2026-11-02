@@ -12618,48 +12618,16 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMatSuitbox"    		II_ARM_F_CLO_CLO_IBLIS_2020	MODELTYPE_MESH	"fIblisClown_Cloak"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
     "GenMatSuitbox"    		II_ARM_F_CLO_MAS_IBLIS_2020	MODELTYPE_MESH	"fIblisClown_Mask"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_M_CASINO_HAT_GOLD	MODELTYPE_MESH	"mGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_CLOTH_GOLD	MODELTYPE_MESH	"mGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_GLOVE_GOLD	MODELTYPE_MESH	"mGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_SHOES_GOLD	MODELTYPE_MESH	"mGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CASINO_HAT_GOLD	MODELTYPE_MESH	"fGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_CLOTH_GOLD	MODELTYPE_MESH	"fGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_GLOVE_GOLD	MODELTYPE_MESH	"fGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_SHOES_GOLD	MODELTYPE_MESH	"fGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
 												
 												
 	"RidRidWinMSylvia01"	II_ARM_WIN_FAIRIEWINGB	MODELTYPE_ANIMATED_MESH "" 0 MD_FAR 0 1.0f 0 1 ATEX_NONE 1
 	"RidRidWinFSylvia01"	II_ARM_WIN_FAIRIEWINGP	MODELTYPE_ANIMATED_MESH "" 0 MD_FAR 0 1.0f 0 1 ATEX_NONE 1
 												
-    "GenMatSuitbox"    		II_ARM_M_CLO_HAT_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_SUIT_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_GLOVES_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_SHOES_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CLO_CLO_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Cloak"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CLO_MAS_BUBBLE_ENH	MODELTYPE_MESH	"mBubbleClown_Mask"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CLO_HAT_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_SUIT_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_GLOVES_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_SHOES_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CLO_CLO_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Cloak"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CLO_MAS_BUBBLE_ENH	MODELTYPE_MESH	"fBubbleClown_Mask"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_M_CLO_HAT_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_SUIT_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_GLOVES_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CHR_SHOES_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CLO_CLO_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Cloak"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CLO_MAS_BUBBLE_NEWBIE	MODELTYPE_MESH	"mBubbleClown_Mask"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CLO_HAT_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_SUIT_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_GLOVES_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CHR_SHOES_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CLO_CLO_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Cloak"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CLO_MAS_BUBBLE_NEWBIE	MODELTYPE_MESH	"fBubbleClown_Mask"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
 "RidRidStiWoodenhorse"		II_RID_RID_STI_WOODHORSE1_S_2020	MODELTYPE_MESH	"" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    		II_PET_KIMPD_2020	MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -12960,15 +12928,7 @@ Flags are Boolean; for the other items see the comments in define.h
 	"GenMatSuitbox"		II_ARM_S_CLO_CLO_CHRISTMAS_DEX_KR		MODELTYPE_MESH	"mcloChristmasDEX_KR/fcloChristmasDEX_KR"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
-    "GenMatSuitbox"    		II_ARM_M_CASINO_HAT_GOLD_EU	MODELTYPE_MESH	"mGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_CLOTH_GOLD_EU	MODELTYPE_MESH	"mGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_GLOVE_GOLD_EU	MODELTYPE_MESH	"mGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_SHOES_GOLD_EU	MODELTYPE_MESH	"mGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CASINO_HAT_GOLD_EU	MODELTYPE_MESH	"fGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_CLOTH_GOLD_EU	MODELTYPE_MESH	"fGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_GLOVE_GOLD_EU	MODELTYPE_MESH	"fGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_SHOES_GOLD_EU	MODELTYPE_MESH	"fGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 
 	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLECLOTH_WC	        MODELTYPE_MESH "mNoble_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLEGLOVE_WC	        MODELTYPE_MESH "mNoble_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -14310,8 +14270,6 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMatSuitbox"	II_ARM_S_CLO_MAS_TIGER_KR_F	MODELTYPE_MESH	"fmaskTigertail"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
   "SysSysEveBalloonFlyffChan"		II_SYS_SYS_EVE_BALLOONDL_01			MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-  "SysSysEveBalloonMushpang"		II_SYS_SYS_EVE_BALLOONDL_02			MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-  "SysSysEveBalloonAibatt"		II_SYS_SYS_EVE_BALLOONDL_03			MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 		"SysSysScrBxCom"		II_ARM_S_CLO_CLO_ANNIVERSARY02_TW		MODELTYPE_MESH	"mcloAnniversary02/fcloAnniversary02"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1  
 
@@ -14370,25 +14328,9 @@ Flags are Boolean; for the other items see the comments in define.h
 		"GenMatSuitbox"		II_ARM_F_CASINO_SHOES_C	        MODELTYPE_MESH "fFwclook04_foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"GenMatSuitbox"		II_ARM_F_CASINO_HAT_C		        MODELTYPE_MESH "fFwclook04_cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-    "GenMatSuitbox"    		II_ARM_M_CASINO_HAT_GOLD_B	MODELTYPE_MESH	"mGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_CLOTH_GOLD_B	MODELTYPE_MESH	"mGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_GLOVE_GOLD_B	MODELTYPE_MESH	"mGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_SHOES_GOLD_B	MODELTYPE_MESH	"mGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CASINO_HAT_GOLD_B	MODELTYPE_MESH	"fGoldCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_CLOTH_GOLD_B	MODELTYPE_MESH	"fGoldCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_GLOVE_GOLD_B	MODELTYPE_MESH	"fGoldCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_SHOES_GOLD_B	MODELTYPE_MESH	"fGoldCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_M_CASINO_HAT_WHITE_A	MODELTYPE_MESH	"mWhiteCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_CLOTH_WHITE_A	MODELTYPE_MESH	"mWhiteCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_GLOVE_WHITE_A	MODELTYPE_MESH	"mWhiteCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_M_CASINO_SHOES_WHITE_A	MODELTYPE_MESH	"mWhiteCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 												
-    "GenMatSuitbox"    		II_ARM_F_CASINO_HAT_WHITE_A	MODELTYPE_MESH	"fWhiteCasino_Cap"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_CLOTH_WHITE_A	MODELTYPE_MESH	"fWhiteCasino_Upper"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_GLOVE_WHITE_A	MODELTYPE_MESH	"fWhiteCasino_Hand"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-    "GenMatSuitbox"    		II_ARM_F_CASINO_SHOES_WHITE_A	MODELTYPE_MESH	"fWhiteCasino_Foot"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL08_2022        MODELTYPE_MESH "mMasBall08/fMasBall08"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL09_2022		MODELTYPE_MESH "mMasBall09/fMasBall09"    0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
