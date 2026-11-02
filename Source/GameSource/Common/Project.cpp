@@ -689,7 +689,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-	LoadServerScript( "s.txt" );
+	LoadServerScript( "AccessoryProbability.script" );
+	LoadServerScript( "CollectingProbability.script" );
+	LoadServerScript( "PetProbability.script" );
 #endif	// __WORLDSERVER
 
 #ifdef __EVENT_MONSTER
