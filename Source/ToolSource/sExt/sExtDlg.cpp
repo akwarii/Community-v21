@@ -181,8 +181,12 @@ void CSExtDlg::OnButtonRun()
 	FromtextClient( _T( "Client//treeHelp.inc" ) );
 //FromtextClient( _T( "Client//PatchClient.inc" ) );
 // #2
-	FrompropItemEtc( _T( "etc.script" ) );
-	FrompropItemEtc( _T( "propItemEtc.script" ) );
+	FrompropItemEtc( _T( "JobTree.script" ) );
+	FrompropItemEtc( _T( "StructureType.script" ) );
+	FrompropItemEtc( _T( "GuildRank.script" ) );
+	FrompropItemEtc( _T( "PiercingAvail.script" ) );
+	FrompropItemEtc( _T( "SetItem.script" ) );
+	FrompropItemEtc( _T( "RandomOptItem.script" ) );
 	FrompropItemEtc( _T( "textEmotion.txt" ) );
 // #3
 	FrompropQuest( _T( "propQuest.script" ) );

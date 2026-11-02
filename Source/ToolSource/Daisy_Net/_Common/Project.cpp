@@ -510,7 +510,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadMotionProp( _T( "propMotion.txt" ) );
 	LoadPropMoverEx( _T( "propMoverEx.script" ) );
 	LoadJobItem( _T( "jobItem.script" ) );
-	LoadEtc( _T( "etc.script" ) );
+	LoadEtc( _T( "JobTree.script" ) );
+	LoadEtc( _T( "StructureType.script" ) );
+	LoadEtc( _T( "GuildRank.script" ) );
 
 #ifdef __WORLDSERVER
 	#ifndef __S1108_BACK_END_SYSTEM
@@ -526,7 +528,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __J0524
 
 #ifdef __PIERCING_SM_TIME
-	LoadPiercingAvail( _T( "propItemEtc.script" ) );
+	LoadPiercingAvail( _T( "PiercingAvail.script" ) );
+	LoadPiercingAvail( _T( "SetItem.script" ) );
+	LoadPiercingAvail( _T( "RandomOptItem.script" ) );
 #endif	// __PIERCING_SM_TIME
 
 #ifdef __CLIENT

@@ -611,7 +611,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadMotionProp( "propMotion.txt" );
 	LoadPropMoverEx( "propMoverEx.script" );
 	LoadJobItem( "jobItem.script" );
-	LoadEtc( "etc.script" );
+	LoadEtc( "JobTree.script" );
+	LoadEtc( "StructureType.script" );
+	LoadEtc( "GuildRank.script" );
 
 	//sun: refine effect improvement version
 	LoadPropEnchant( "propEnchant.script" );
@@ -635,7 +637,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 	LoadScriptPK( "PKSetting.script" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "propItemEtc.script" );
+	LoadPiercingAvail( "PiercingAvail.script" );
+	LoadPiercingAvail( "SetItem.script" );
+	LoadPiercingAvail( "RandomOptItem.script" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
