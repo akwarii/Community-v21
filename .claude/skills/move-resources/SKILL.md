@@ -7,11 +7,11 @@ description: Move or rename files of Data/Resource and fix every reference (code
 
 1. **Decide the group.** Folder names must not collide with the asset folders (`Icon`, `Item`, `Model`, `Music`, `SFX`, `Skill`, `Sound`,
    `Theme`, `Weather`, `World`, `Client`). Check who loads the file: `git grep -n -i "<name>" -- Source Data` and also the stem without extension
-   (names built at run time, language suffixes, `.strings` derived from the script name). Files with no reference anywhere are candidates for deletion
+   (names built at run time, language suffixes, text tables are in `Text/`). Files with no reference anywhere are candidates for deletion
    instead of a move (prove it with the smoke test and a client session).
 2. **Dry run**: `py -3 -I scripts/data/regroup.py <Folder> <file> [<file> ...]` lists the files whose references would change.
    Read the list: loader strings in `Source/GameSource`, the tool copies in `Source/ToolSource/*` (Beast, Cola, Daisy, Miranda, SfxEditor),
-   `Data/Resource/{resource.txt,Masquerade.prj,PreLoadText.txt,PreLoadDefine.txt}`, Lua `dofile`, setup scripts.
+   `Data/Resource/{resource.txt,Masquerade.prj,PreLoadDefine.txt}`, Lua `dofile`, setup scripts.
 3. **Apply**: same command with `--apply` (byte safe, `git mv`). Then edit by hand what the script cannot see:
    wildcards in `resource.txt` (`"propQuest*.script"` -> `"Quest/propQuest*.script"`), names assembled in code (e.g. `GetLangFileName` gets a prefix),
    comments that name the file.

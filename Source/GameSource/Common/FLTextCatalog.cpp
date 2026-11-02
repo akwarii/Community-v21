@@ -2,7 +2,6 @@
 
 #include "FLTextCatalog.h"
 #include "scanner.h"
-#include "langman.h"
 #include "file.h"
 
 #include <unordered_map>
@@ -145,14 +144,16 @@ namespace
 
 std::string FLTextCatalog::LanguageFolder( int nLanguage )
 {
-	const LANG_DATA* pData = CLangMan::GetInstance()->GetLangData( static_cast< DWORD >( nLanguage ) );
-	if( pData == NULL || pData->szPath[ 0 ] == '\0' )
-		return DEFAULT_LANGUAGE;
+	// Same folder names as the paths in propLang.txt. A fixed table: this runs before the language manager is loaded on some servers.
+	static const char* const FOLDERS[] =
+	{
+		"Korean", "English", "Japanese", "Chinese", "Thailand", "Taiwan", "German", "Spanish",
+		"French", "HongKong", "Portuguese", "Vietnam", "Russian", "Philippines", "Indonesia"
+	};
 
-	std::string strFolder( pData->szPath );
-	while( strFolder.empty() == false && ( strFolder.back() == '\\' || strFolder.back() == '/' ) )
-		strFolder.pop_back();
-	return strFolder.empty() ? std::string( DEFAULT_LANGUAGE ) : strFolder;
+	if( nLanguage < 0 || nLanguage >= static_cast< int >( _countof( FOLDERS ) ) )
+		return DEFAULT_LANGUAGE;
+	return FOLDERS[ nLanguage ];
 }
 
 bool FLTextCatalog::Load( const char* szLanguage, bool bServer, std::vector< Entry >& rEntries )

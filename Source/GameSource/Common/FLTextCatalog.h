@@ -23,6 +23,6 @@ public:
 	// bServer selects the SERVER scope, otherwise the CLIENT scope. Returns false if no index could be read.
 	static bool Load( const char* szLanguage, bool bServer, std::vector< Entry >& rEntries );
 
-	// Folder name of a language ("English"), from propLang.txt (CLangMan); "English" if unknown.
+	// Folder name of a language (LANG_xxx value, e.g. "English"); "English" if unknown. Same names as the paths in propLang.txt.
 	static std::string LanguageFolder( int nLanguage );
 };

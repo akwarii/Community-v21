@@ -8,7 +8,7 @@ description: Translate leftover Korean game data (strings, titles, dialogs, noti
 1. **Survey**: `py -3 -I scripts/data/hangul-survey.py [path-prefix]` lists data lines with Hangul per file. Decide per file:
    user visible (translate), identifier/label that code looks up by value (translate with care, see below), real Korean content that stays
    (`Language/*KOR*`, `credit.txt`, `propLang.txt` font names, `LANG_KOR` rows, staff names), dead data (delete instead).
-2. **Line based files** (`.strings` tables, titles, notices, tooltips):
+2. **Text catalog tables (`Text/English/*.csv`) and other line based files** (titles, notices, tooltips):
    - `py -3 -I scripts/data/translate-rows.py extract <work-dir> <chunks> <file...>` (files relative to `Data/Resource`)
    - give each agent one `chunk_N.json` (about 200 rows; model `sonnet`) with the instructions: return the SAME whole line with only the Korean
      translated, keep ids/tabs/quotes/`\n`/`%s`; write `{"<id>": "<line>"}` to `<work-dir>/out_N.json`; verify with a script file run as `py -3 -I`.
@@ -21,7 +21,8 @@ description: Translate leftover Korean game data (strings, titles, dialogs, noti
    - `WorldDialog.txt`: line number = id, line count/order must not change, the 46 key lines (`g_nKeys` in `Source/GameSource/WorldDialog/NpcScript.cpp`)
      must stay unique, `[button]` tags in dialog lines must equal the key labels, text must fit Windows-1252 (no `♪`, curly quotes) and 1000 bytes.
      The master is `Data/Resource/WorldDialog.txt`; `build.ps1` copies it to `Data/Program`.
-   - World region tables `World/*/*.strings`: ids must match what the world's `.rgn/.wld` reference (`ids-check.py --world`); one table may need two id sets.
+   - World region tables `Text/English/World/<world>/*.csv`: ids must match what the world's `.rgn/.wld` reference (`ids-check.py --world`); one table may need two id sets.
+   - A second language is a folder `Text/<Language>/` with the same `key,text` tables; keys it lacks fall back to English; `text-check.py` compares the format specifiers.
    - Model/terrain group labels are dropped by the loaders and safe to translate; character/NPC names are looked up by id.
-5. **Verify**: `verify-change` (smoke + client). Check the text in the client where it is shown; a raw `IDS_...` on screen means a missing/undefined id.
+5. **Verify**: `text-check.py`, `ids-check.py`, then `verify-change` (smoke + client). Check the text in the client where it is shown; a raw `IDS_...` on screen means a missing/undefined id.
 6. Encoding: keep each file's encoding; replace characters the code page cannot display (`♪` -> `~`, smart quotes -> ASCII).

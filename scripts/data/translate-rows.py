@@ -4,7 +4,8 @@ usage:
   py -3 -I scripts/data/translate-rows.py extract <work-dir> <chunks> <file> [<file> ...]
   py -3 -I scripts/data/translate-rows.py apply   <work-dir> [--apply]
 
- extract  files are paths relative to Data/Resource. Writes <work-dir>/rows.json and chunk_N.json
+ extract  files are paths relative to Data/Resource (line based tables or catalog tables Text/<language>/*.csv: for those the row is
+          the text cell and the key column is passed along as `key`). Writes <work-dir>/rows.json and chunk_N.json
           ({id, file, line, text}: one whole data line each). Give every agent one chunk_N.json and ask for
           <work-dir>/out_N*.json = {"<id>": "<the same whole line with only the Korean translated>"}.
  apply    validates every answer, then (with --apply) replaces the lines. Files keep their encoding (UTF-8 BOM or
@@ -14,7 +15,9 @@ usage:
 Line level translation keeps ids, tabs and quoting intact. For tables where texts are looked up by value (WorldDialog.txt
 key lines, see the translate-data skill) use a dedicated script instead.
 """
+import csv
 import glob
+import io
 import json
 import os
 import re
@@ -41,7 +44,15 @@ if sys.argv[1] == 'extract':
     chunks = int(sys.argv[3])
     rows = []
     for f in sys.argv[4:]:
-        s, _ = read(os.path.join(res, f.replace('/', os.sep)))
+        path = os.path.join(res, f.replace('/', os.sep))
+        if f.lower().endswith('.csv'):
+            # catalog table: the row is the text cell, the key stays untouched
+            with open(path, encoding='utf-8', newline='') as fh:
+                for i, row in enumerate(csv.reader(fh)):
+                    if len(row) >= 2 and hangul.search(row[1]):
+                        rows.append({'id': len(rows), 'file': f, 'line': i, 'key': row[0], 'text': row[1]})
+            continue
+        s, _ = read(path)
         for i, line in enumerate(s.split('\n')):
             line = line.rstrip('\r')
             if hangul.search(line):
@@ -86,6 +97,16 @@ print(len(problems), 'problems')
 if '--apply' in sys.argv and not problems:
     for f, lst in by_file.items():
         p = os.path.join(res, f.replace('/', os.sep))
+        if f.lower().endswith('.csv'):
+            with open(p, encoding='utf-8', newline='') as fh:
+                table = list(csv.reader(fh))
+            for ln, t in lst:
+                table[ln][1] = t
+            buf = io.StringIO()
+            csv.writer(buf, lineterminator='\n').writerows(table)
+            open(p, 'wb').write(buf.getvalue().encode('utf-8'))
+            print('wrote', f, len(lst))
+            continue
         s, enc = read(p)
         lines = s.split('\n')
         for ln, t in lst:

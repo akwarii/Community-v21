@@ -1,0 +1,33 @@
+key,text
+IDS_CLIENT_TUTORIAL_TITLE_000001,이동 방법
+IDS_CLIENT_TUTORIAL_CONTENT_000001,#b#cff0000ff■ 마우스 이동#nb#nc\n이동하고 싶은 곳을 마우스로 좌클릭 합니다.\n\n#b#cff0000ff■ 키보드 이동#nb#nc\n아래 단축키를 눌러 이동하실 수 있습니다.\n전진 : W\n후진 : S\n좌회전 : A\n우회전 : D\n\n#b#cff0000ff■ 걷는 방법#nb#nc\nX를 누릅니다. 뛰고 싶으면 X를 다시 누릅니다.\n\n#b#cff0000ff■ 점프 방법#nb#nc\n점프하기를 원하실 때 SPACE BAR를 누릅니다.
+IDS_CLIENT_TUTORIAL_TITLE_000002,카메라 조작 방법
+IDS_CLIENT_TUTORIAL_CONTENT_000002,"#b#cff0000ff■ 마우스 시점 변경#nb#nc\n마우스 우클릭을 한 상태에서 원하고자 하는 방향으로 마우스를 이동하시면 카메라가 회전을 합니다.\n\n#b#cff0000ff■ 키보드 시점 변경#nb#nc\n아래 단축키를 눌러 변경하실 수 있습니다.\n위 : ↑\n아래 : ↓\n왼쪽 : ←\n오른쪽 : →\n\n#b#cff0000ff■ 카메라 줌인 줌아웃#nb#nc\n마우스의 휠을 통해 줌인 줌아웃을 할 수 있습니다. 아울러 Page Up, Page Down 키를 이용해서 단계적으로 하실 수도 있습니다. 설정 메뉴에서 카메라 시점 확장 기능을 체크 하시면 좀 더 시점을 확장하실 수 있습니다."
+IDS_CLIENT_TUTORIAL_TITLE_000003,지도
+IDS_CLIENT_TUTORIAL_CONTENT_000003,#b#cff0000ff■ 전체 지도#nb#nc\nM키를 누르시면 마드리갈 대륙을 확인하실 수 있습니다.\n\n#b#cff0000ff■ 미니맵#nb#nc\nN키를 누르시면 오른쪽 상당에 있는 네비게이터를 숨기실 수 있습니다. 다시 보고 싶으시면 또 다시 N키를 누르시면 됩니다.
+IDS_CLIENT_TUTORIAL_TITLE_000004,채팅 방법
+IDS_CLIENT_TUTORIAL_CONTENT_000004,#b#cff0000ff■ 일반 채팅#nb#nc\n자신의 주변에 있는 유저에게만 전달이 됩니다. 하는 방법은 채팅창의 Chat버튼을 클릭 하시면 됩니다.\n\n#b#cff0000ff■ 외치기 채팅#nb#nc\n일반 채팅보다 좀 더 넓은 범위에 있는 유저에게 전달이 됩니다.하는 방법은 자신이 하고 싶은 말 앞에  #cffff0000/s #nc 를 붙이시면 됩니다.\n채팅창의 Shout버튼 클릭으로도 하실 수 있습니다.\n\n#b#cff0000ff■ 극단말 채팅#nb#nc\n자신이 극단에 속해 있을때만 사용할 수 있습니다. 하는 방법은 자신이 하고 싶은 말 앞에 #cffff0000/p #nc 를 붙이시면 됩니다.\n채팅창의 Troupe버튼 클릭으로도 하실 수 있습니다.\n\n#b#cff0000ff■ 귓속말 채팅#nb#nc\n특정 유저에게만 메시지를 보내는 방법 입니다. 하는 방법은 자신이 하고 싶은 말 앞에 #cffff0000/w 상대방 캐릭터명 #nc을 붙이시면 됩니다.\n채팅창의 Whisper버튼 클릭으로도 하실 수 있습니다.\n\n#b#cff0000ff■ 길드말 채팅#nb#nc\n자신이 길드에 속해 있을때만 사용할 수 있씁니다. 하는 방법은 자신이 하고 싶은 말 앞에  #cffff0000/g #nc를 붙이시면 됩니다.\n채팅창의 Guild버튼 클릭으로도 하실 수 있습니다.\n\n#b#cff0000ff■ 시스템 메시지#nb#nc\n채팅 메시지 이외에 모든 메시지는 시스템창에 따로 출력이 됩니다.확인 방법은 채팅창에 있는 SYSTEM버튼을 클릭 하시면 됩니다.\n\n#b#cff0000ff■ 필터 기능#nb#nc\n해당 채팅 채널에서 표기할 채팅 종류를 선택하여 원하는 채팅만 볼 수 있습니다. 하는 방법은 각 탭을 선택하고 Filter버튼을 클릭 하시면 됩니다.
+IDS_CLIENT_TUTORIAL_TITLE_000005,상태창
+IDS_CLIENT_TUTORIAL_CONTENT_000005,"#b#cff0000ff■ 상태창#nb#nc\n자신의 HP, MP, FP, Exp 등의 정보를 확인하실 수 있습니다.\n단축키는 T 입니다."
+IDS_CLIENT_TUTORIAL_TITLE_000006,캐릭터창
+IDS_CLIENT_TUTORIAL_CONTENT_000006,#b#cff0000ff■ 캐릭터창#nb#nc\n자신의 캐릭터 정보를 알 수 있는 창입니다. 캐릭터의 모든 정보를 확인  할 수 있습니다. 그래고 레벨업을 하게 되면 지급하는 GP포인트를 이 창에서 확인 후 각종 능력치를 상승시킬 수 있습니다.\n단축키는 H 입니다.
+IDS_CLIENT_TUTORIAL_TITLE_000007,인벤토리
+IDS_CLIENT_TUTORIAL_CONTENT_000007,#b#cff0000ff■ 인벤토리#nb#nc\n상단에는 자신이 장착 한 아이템을 확인 할 수 있습니다. 하단에는 소지하고 있는 아이템과 소지한 금액을 보여줍니다. 장착을 원하는 아이템은 더블클릭 하거나 장착위치로 드래그 하시면 됩니다.\n단축키는 I 입니다.
+IDS_CLIENT_TUTORIAL_TITLE_000008,퀵슬롯
+IDS_CLIENT_TUTORIAL_CONTENT_000008,"#b#cff0000ff■ 퀵슬롯#nb#nc\n빠른 사용을 원하는 아이템이나 모션들을 놓는 공간으로 F1~F9까지 사용 가능하며, 1~8까지 확장슬롯을 가지고 있습니다."
+IDS_CLIENT_TUTORIAL_TITLE_000009,퀘스트창
+IDS_CLIENT_TUTORIAL_CONTENT_000009,#b#cff0000ff■ 퀘스트창#nb#nc\n자신이 완료한 퀘스트와 현재 진행하고 있는 퀘스트의 정보를 알려주는 창입니다.\n단축키는 Q 입니다.
+IDS_CLIENT_TUTORIAL_TITLE_000010,극단
+IDS_CLIENT_TUTORIAL_CONTENT_000010,"#b#cff0000ff■ 극단#nb#nc\n프리프에서만 있는 고유 시스템으로 파티와 비슷한 개념의 소규모 커뮤니티 입니다. 일반적인 파티 구성을 하는 단막극단과 경험치 분배 방식 설정 및 각종 스킬들을 사용할 수 있는 순회극단으로 나뉘어져 있습니다.\n상대방을 극단에 초대하기 위해서는  #cffff0000/극단초청 상대방 캐릭터명 #nc으로 초대하실 수 있습니다.\n\n#b#cff0000ff■ 극단창#nb#nc\n극단원의 정보나 극단의 종류, 레벨등을 한눈에 확인하실 수 있습니다.\n단축키는 P 입니다."
+IDS_CLIENT_TUTORIAL_TITLE_000011,캐릭터메뉴
+IDS_CLIENT_TUTORIAL_CONTENT_000011,"#b#cff0000ff■ 캐릭터메뉴#nb#nc\n다른 유저에게 #cffff0000Alt + 좌클릭#nc 을 하게 되면, 그 유저에게 할 수 있는 여러가지 메뉴들이 나옵니다. 거래, 메신저 추가, 극단 초청, 길드 초청, 따라가기 살펴보기, 응원하기 등이 있으니 필요할 때 사용하세요."
+IDS_CLIENT_TUTORIAL_TITLE_000012,거래
+IDS_CLIENT_TUTORIAL_CONTENT_000012,"#b#cff0000ff■ 1:1거래#nb#nc\n상대방과 아이템이나 페냐를 주고받을때 유용하게 이용할 수 있는 거래 방법입니다.상대방에게 #cffff0000Alt + 좌클릭#nc 을 하신 후, 거래 메뉴를 클릭해 보세요. 상대방에게 자동으로 거래 의사를 물어본 후 거래 하실 수 있습니다.\n\n#b#cff0000ff■ 개인상점#nb#nc\n자신이 가지고 있는 아이템을 다른 유저에게 판매할 수 있습니다. Start버튼을 누르게 되면 나오는 시작 메뉴 중에서 개인 상점 메뉴를 클릭 하게 되면 개인 상점 창이 나오게 됩니다. 상점의 이름과 판매할 아이템을 등록 하신 후 Ok 버틀을 클릭 하시면 됩니다. 주변에 NPC가 있으면 상점이 열리지 않습니다."
+IDS_CLIENT_TUTORIAL_TITLE_000013,보관 방법
+IDS_CLIENT_TUTORIAL_CONTENT_000013,#b#cff0000ff■ 은행#nb#nc\n각 마을에 있는 관공서 NPC에게 찾아가면 은행을 이용하실 수 있습니다. 관공서 NPC의 보관 메뉴를 클릭하시면 됩니다.
+IDS_CLIENT_TUTORIAL_TITLE_000014,메신저
+IDS_CLIENT_TUTORIAL_CONTENT_000014,#b#cff0000ff■ 메신저#nb#nc\n등록한 유저의 접속상태나 채널 그리고 대화등을 편리하게 하실 수 있습니다. 등록하는 방법은 메신저 창에 있는 +버튼을 클릭 하신 후 등록하실 유저의 캐릭터명을 넣으시면 됩니다.\n단축키는 E 입니다.
+IDS_CLIENT_TUTORIAL_TITLE_000015,감정표현
+IDS_CLIENT_TUTORIAL_CONTENT_000015,#b#cff0000ff■ 감정표현#nb#nc\n대화만으로 자신의 감정을 표현 못하겠다면 행동으로 다른 유저에게 표현해 보세요. 여러 감정 표현과 이모티콘 아이콘들이 있으니 상황에 맞게 한번 사용해 보세요.\n단축키는 O 입니다.
+IDS_CLIENT_TUTORIAL_TITLE_000016,응원
+IDS_CLIENT_TUTORIAL_CONTENT_000016,#b#cff0000ff■ 응원#nb#nc\n게임 접속 시간이 1시간씩 경과할 때마다 캐릭터는 응원 포인트를 받을 수 있습니다. 타 캐릭터를 선택하고 모션창(단축키 O)에 있는 응원 아이콘이나 Alt + 좌클릭 으로 나오는 응원하기 메뉴를 통해 응원을 하실 수 있습니다 .응원을 받은 캐릭터는 10분동안 경험치가 5% 증가됩니다.

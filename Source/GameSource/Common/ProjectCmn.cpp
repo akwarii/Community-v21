@@ -555,76 +555,26 @@ static void DumpStringMap()
 
 bool CProject::LoadStrings()
 {
-	if( getenv( "FLYFF_TEXT_OLD" ) == NULL )
-	{
 #ifdef __SERVER
-		const bool bServer = true;
+	const bool bServer = true;
 #else
-		const bool bServer = false;
+	const bool bServer = false;
 #endif
-		std::vector< FLTextCatalog::Entry > vecEntries;
-		const std::string strLanguage = FLTextCatalog::LanguageFolder( g_xFlyffConfig->GetMainLanguage() );
-		if( FLTextCatalog::Load( strLanguage.c_str(), bServer, vecEntries ) == true && vecEntries.empty() == false )
-		{
-			for( size_t i = 0; i < vecEntries.size(); ++i )
-				CScript::AddString( vecEntries[ i ].key, vecEntries[ i ].text );
-
-			const BOOL bRet = LoadText( "textClient.script" );
-			DumpStringMap();
-			return ( bRet == TRUE ) ? true : false;
-		}
-		FLWARNING_LOG( PROGRAM_NAME, _T( "[ TEXT CATALOG not available, loading the *.strings tables ]" ) );
-	}
-
-	CScript kScanner;
-
-	const TCHAR* pszPreLoadFileName	= _T( "PreLoadText.txt" );
-	if( kScanner.Load( pszPreLoadFileName, FALSE ) == FALSE )
+	std::vector< FLTextCatalog::Entry > vecEntries;
+	const std::string strLanguage = FLTextCatalog::LanguageFolder( g_xFlyffConfig->GetMainLanguage() );
+	if( FLTextCatalog::Load( strLanguage.c_str(), bServer, vecEntries ) == false || vecEntries.empty() == true )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT LIST. FileName:(%s) ]" ), pszPreLoadFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT CATALOG. Language:(%s) ]" ), strLanguage.c_str() );
 		return false;
 	}
 
-	DWORD dwLine	= 0;
-
-	kScanner.GetToken();	// COMMON, SERVER, CLIENT
-
-	while( kScanner.tok != FINISHED )
-	{
-		++dwLine;
-
-		TCHAR szCategory[ 32 ] = { 0, };
-		FLStrcpy( szCategory, _countof( szCategory ), kScanner.Token );
-
-		kScanner.GetToken();	// FILE NAME
-		TCHAR szTextFileName[ _MAX_PATH + _MAX_FNAME ] = { 0, };
-		FLStrcpy( szTextFileName, _countof( szTextFileName ), kScanner.Token );
-
-#ifdef __SERVER
-		if( _tcscmp( szCategory, _T( "CLIENT" ) ) != 0 )
-#else	// !__SERVER
-		if( _tcscmp( szCategory, _T( "SERVER" ) ) != 0 )
-#endif // __SERVER
-		{
-			CScript kScript;
-			if( kScript.Load( szTextFileName ) == TRUE )
-			{
-				kScript.LoadString();
-			}
-			else
-			{
-				FLWARNING_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT FILE. FileName:(%s), Line:(%d), TextFileName:(%s) ]" )
-					, pszPreLoadFileName, dwLine, szTextFileName );
-			}
-		}
-
-		kScanner.GetToken();	// COMMON, SERVER, CLIENT
-	}
+	for( size_t i = 0; i < vecEntries.size(); ++i )
+		CScript::AddString( vecEntries[ i ].key, vecEntries[ i ].text );
 
 	const BOOL bRet = LoadText( "textClient.script" );
 	DumpStringMap();
 
-	return ( dwLine > 0 && bRet == TRUE ) ? true : false;
+	return ( bRet == TRUE ) ? true : false;
 }
 
 bool	CProject::LoadDefines()

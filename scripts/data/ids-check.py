@@ -5,6 +5,7 @@ usage: py -3 -I scripts/data/ids-check.py [--world]
 Run with -I (isolated) and never pipe a heredoc into python on this machine (it hangs): use files.
 """
 import collections
+import csv
 import glob
 import os
 import re
@@ -34,8 +35,15 @@ def parse_strings(path):
 
 
 defined = {}
-for f in glob.glob(res + '/**/*.strings', recursive=True):
+for f in glob.glob(res + '/**/*.strings', recursive=True):      # tables that are still *.strings (QuestDestination, MiniGame_Alphabet, ...)
     defined.update(parse_strings(f))
+for f in glob.glob(res + '/Text/**/*.csv', recursive=True):                 # the text catalog
+    if os.path.basename(f) == 'index.csv':
+        continue
+    with open(f, encoding='utf-8', newline='') as fh:
+        for row in csv.reader(fh):
+            if row and row[0].startswith('IDS'):
+                defined[row[0]] = row[1] if len(row) > 1 else ''
 print(len(defined), 'ids defined')
 
 if '--world' in sys.argv:
@@ -57,7 +65,7 @@ tok = re.compile(rb'\bIDS_[A-Z0-9_]+_\d+\b')      # game text ids end in a numbe
 refs = collections.defaultdict(list)
 files = subprocess.check_output(['git', '-C', repo, 'ls-files', 'Data/Resource', 'Source/GameSource'], text=True, encoding='utf-8').split('\n')
 for f in files:
-    if not f or f.startswith('Data/Resource/Sheets/') or not f.lower().endswith(('.script', '.txt', '.csv', '.lua', '.h', '.cpp')):
+    if not f or f.startswith(('Data/Resource/Sheets/', 'Data/Resource/Text/')) or not f.lower().endswith(('.script', '.txt', '.csv', '.lua', '.h', '.cpp')):
         continue
     p = os.path.join(repo, f)
     if os.path.isfile(p) and os.path.getsize(p) < 30_000_000:

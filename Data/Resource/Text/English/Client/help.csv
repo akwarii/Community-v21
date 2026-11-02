@@ -1,0 +1,711 @@
+key,text
+IDS_CLIENT_HELP_INC_000000,기본조작법
+IDS_CLIENT_HELP_INC_000001,"""프리프를 즐기기위해 필요한 기본적인 조작법으로 이동, 비행, 전투, 아이템장착, 아이템 줍기, 버리기, 채팅, NPC와의 거래, 유저간 트레이드와 같은 기본적인 조작법에 대해 도움을 드립니다."""
+IDS_CLIENT_HELP_INC_000002,더 자세한 정보를 원하시면 http://www.flyff.com/ 의 가이드나 메뉴얼을 참고하시고 더 궁금한 점이 있으시면 운영자에게 메일을 주세요.
+IDS_CLIENT_HELP_INC_000003,휴식
+IDS_CLIENT_HELP_INC_000004,"""휴식을 위해서는 모션창(단축키 O)을 열어 앉기 아이콘을 마우스 왼쪽 버튼으로 클릭하시면 됩니다.  (이때, 앉기 아이콘을 단축키 창에 등록해 놓으시면 편합니다.) 일어나려면 다시 앉기 기능을 사용하시거나 몬스터를 공격하시면 됩니다."""
+IDS_CLIENT_HELP_INC_000005,이동
+IDS_CLIENT_HELP_INC_000006,이동을 원하는 지점에 마우스 커서를 위치 시킨 후에 마우스의 왼쪽버튼을 클릭하시면 자동으로 이동합니다. 혹은 이동 하려는 위치에 마우스의 왼쪽버튼을 누르고 있으면 마우스 커서가 있는 방향으로 캐릭터가 자동 이동합니다.
+IDS_CLIENT_HELP_INC_000007,"""키보드로 이동을 원하는 사용자는 키보드의 'W', 'A', 'S', 'D' 키를 누르는 것으로도 이동이 가능합니다. 점프는 스페이스바나 마우스의 양쪽 버튼을 동시에 누르는 것으로 가능합니다."""
+IDS_CLIENT_HELP_INC_000008,카메라
+IDS_CLIENT_HELP_INC_000009,"""카메라 조작은 마우스의 휠버튼이나 오른쪽 버튼으로 조작하실 수 있습니다. 확대, 축소는 휠마우스를 위아래로 돌리면 되며, 카메라를 회전시키려면 인터페이스 신버젼의 경우 마우스 오른쪽 버튼을 누른상태에서 마우스를 움직여주시면 되며 구버전의 경우에는 마우스 휠 버튼을 누른상태에서 마우스를 움직여주시면 됩니다."""
+IDS_CLIENT_HELP_INC_000010,카메라의 회전은 키보드의 방향키로도 조작이 가능합니다.
+IDS_CLIENT_HELP_INC_000011,비행
+IDS_CLIENT_HELP_INC_000012,"""스페이스바를 누르면 비행체 속도가 증가하며 움직이고, 다시 한 번 누르면 비행체 속도가 감소하며 정지합니다."""
+IDS_CLIENT_HELP_INC_000013,마우스 오른쪽 버튼을 클릭하고 움직이면 마우스가 움직이는 방향대로 비행체가 움직입니다.
+IDS_CLIENT_HELP_INC_000014,마우스 오른쪽 버튼을 더블 클릭하면 오른쪽 버튼 클릭 없이 마우스를 움직이는 것만으로 비행체 조종이 가능합니다.
+IDS_CLIENT_HELP_INC_000015,"""키보드 사용 시에는 W, A, S, D 키를 누르는 것으로 마우스와 동일하게 비행체 조종이 가능합니다."""
+IDS_CLIENT_HELP_INC_000016,"""가속연료를 구입하여 사용한 뒤, X키를 누르면 가속 비행을 시작하고 다시 한 번 X키를 누르면 가속 비행을 중지합니다."""
+IDS_CLIENT_HELP_INC_000017,"""가속연료는 스테이션에서 구입 가능하고, 가속 연료를 사용하면 캐릭터 머리 위의 Hp바 위에 가속 연료바가 생기며 노란색으로 충전되어 있습니다."""
+IDS_CLIENT_HELP_INC_000018,가속비행을 시작하면 가속 연료바가 반전되며 반짝 거립니다.
+IDS_CLIENT_HELP_INC_000019,비행체
+IDS_CLIENT_HELP_INC_000020,비행체는 빗자루와 보드가 있습니다.
+IDS_CLIENT_HELP_INC_000021,레벨 20이상의 캐릭터만 탑승 가능합니다.
+IDS_CLIENT_HELP_INC_000022,비행체는 스테이션에서 구입 가능합니다.
+IDS_CLIENT_HELP_INC_000023,
+IDS_CLIENT_HELP_INC_000024,
+IDS_CLIENT_HELP_INC_000025,
+IDS_CLIENT_HELP_INC_000026,
+IDS_CLIENT_HELP_INC_000027,
+IDS_CLIENT_HELP_INC_000028,전투
+IDS_CLIENT_HELP_INC_000029,전투시에 필요한 기본적인 내용과 일반적인 공격을 나타내는 패턴어택의 종류에 대해서 추가로 설명합니다. 전투는 마우스 커서를 공격대상 위에 위치시킨후 마우스 왼쪽버튼으로 클릭을 하면 십자형태로 타켓이 지정됩니다.
+IDS_CLIENT_HELP_INC_000030,공격은 타켓이 지정된 상태에서 마우스의 왼쪽 버튼을 클릭합니다.
+IDS_CLIENT_HELP_INC_000031,연속된 패턴공격은 그 무기에 해당하는 직업 레벨을 어느 정도 상승시켜둬야만 사용이 가능합니다.
+IDS_CLIENT_HELP_INC_000032,직접패턴공격
+IDS_CLIENT_HELP_INC_000033,직접패턴공격은 칼과 도끼 같은 직접타격을 주는 형태의 무기에서 사용되는 공격방식입니다.
+IDS_CLIENT_HELP_INC_000034,장거리패턴공격
+IDS_CLIENT_HELP_INC_000035,장거리패턴공격은 활이나 요요 같은 원거리 무기에서 사용되는 공격방식입니다.
+IDS_CLIENT_HELP_INC_000036,마법패턴공격
+IDS_CLIENT_HELP_INC_000037,마법패턴공격은 완드와 같은 마법도구를 사용하는 공격방식으로 마우스의 왼쪽 버튼을 누르고 있으면 충전하여 발사되는 형태입니다.
+IDS_CLIENT_HELP_INC_000038,장비장착
+IDS_CLIENT_HELP_INC_000039,"""무기, 방어구, 장신구와 같이 장착이 가능한 아이템들은 그 아이템을 더블 클릭하는 것과 동시에 그 아이템에 해당하는 부위로 자동으로 장착이 되며 장착된 아이템이 있다면 교체됩니다. 장착하고 있는 아이템에 더블 클릭을 하면 장비를 해제합니다."""
+IDS_CLIENT_HELP_INC_000040,아이템사용
+IDS_CLIENT_HELP_INC_000041,"""아이템은 마우스의 왼쪽 더블 클릭으로 즉시 사용되며 아이템을 이동시키기를 원하면 이동을 원하는 아이템에 마우스 커서를 위치시키고 마우스의 왼쪽 버튼을 누른상태에서 이동을 원하는 지점에 놓으면 이동이 완료됩니다.  이 때, 인벤토리 밖에 아이템을 놓으면 바닥에 떨어지게 됩니다. """
+IDS_CLIENT_HELP_INC_000042,아이템은 인벤토리 창이 아닌 화면 아래에 있는 테스크바의 퀵슬롯에 넣어서 단축키나 마우스 클릭으로 바로 사용이 가능합니다. 퀵슬롯의 아이템제거는 마우스의 오른쪽 버튼을 누르는 것으로 가능합니다.
+IDS_CLIENT_HELP_INC_000043,
+IDS_CLIENT_HELP_INC_000044,채팅
+IDS_CLIENT_HELP_INC_000045,채팅은 키보드의 엔터키를 누르는 것과 동시에 입력가능한 상태로 전환되며 마우스로 입력부분에 왼쪽 클릭을 해도 되며 할말을 입력하고 다시 키보드의 엔터를 입력하면 창과 화면에 대화내용이 나타나게 됩니다.
+IDS_CLIENT_HELP_INC_000046,NPC 거래
+IDS_CLIENT_HELP_INC_000047,NPC와의 거래를 하기 위해서는 물품을 구입하기를 원하는 NPC에게 마우스의 왼쪽버튼을 클릭하고 거래를 선택하면 됩니다. 이때 대화를 선택하게 되면 NPC와 이런저런 세상 살아가는 이야기를 들을 수 있습니다.
+IDS_CLIENT_HELP_INC_000048,구입은 원하는 아이템을 마우스로 누른상태에서 인벤토리로 이동하여 넣으면 됩니다. 이때 거래창에서 아이템을 클릭하거나 들고 있으면 거래창 아래에 가격이 표시되며 구입이 가능한지 바로 알 수 있습니다.
+IDS_CLIENT_HELP_INC_000049,판매는 이와 반대로 아이템을 들어서 거래창위에 올려두면 되며 이때에는 아래에 판매시 얻게되는 페냐(게임상의 돈)이 표시 됩니다.
+IDS_CLIENT_HELP_INC_000050,트레이드
+IDS_CLIENT_HELP_INC_000051,트레이드는 유저간 거래를 뜻합니다. 거래를 원하는 캐릭터가 있다면 키보드의 Alt키를 누른 상태에서 상대를 선택하면 메뉴가 나오며 거래를 선택하시면 트레이드창이 열립니다.
+IDS_CLIENT_HELP_INC_000052,그리고 교환을 원하는 아이템을 넣고 페냐(돈)는 인벤토리 아래의 돈주머니를 끌어서 트레이드 창에 넣을 수 있으며 양쪽 다 승인을 누르면 트레이드가 완료됩니다.
+IDS_CLIENT_HELP_INC_000053,누구 한명이라도 승인을 선택하지 않으면 거래는 완료되지 못하며 취소를 누르면 바로 거래가 취소되고 아이템과 페냐는 원래주인에게 돌아갑니다.
+IDS_CLIENT_HELP_INC_000054,퀘스트
+IDS_CLIENT_HELP_INC_000055,"""퀘스트는 주어지는 임무를 해결하여 오로지 몬스터 퇴치만이 아닌 다른 방법으로도 경험치를 얻게 되는 것입니다. 퀘스트는 NPC와 대화를 통해서 받게되며 레벨, 직업, 상황에 따라 다양하게 받게 됩니다."""
+IDS_CLIENT_HELP_INC_000056,새로운 퀘스트가 있는지 NPC와 자주 대화를 해보시기 바랍니다.
+IDS_CLIENT_HELP_INC_000057,인터페이스
+IDS_CLIENT_HELP_INC_000058,프리프에서 사용되는 각종 창에 대해 설명해 드리겠습니다.
+IDS_CLIENT_HELP_INC_000059,상태창
+IDS_CLIENT_HELP_INC_000060,"""상태창은 게임에서 가장 필요한 정보만 보여주는 창입니다. 각종 수치중 HP(생명력)은 캐릭터의 생명을 유지시키는 것으로 0이 되면 죽게되어 게임을 계속 진행 할 수 없고 로드스타를 통해 부활을 하거나 부활의 두루마리 를 통한 부활, 어시스트 스킬 레저렉션에 의한 부활을 해야 다시 움직일 수 있습니다. 능력치중 체력을 올리면 최대 HP양이 더욱 증가합니다."""
+IDS_CLIENT_HELP_INC_000061,MP(정신력)은 매지션의 마법이나 어시스트의 보조스킬을 사용할 때 필요한 수치입니다. 능력치 중 지능을 올리면 최대 MP양이 증가합니다. FP(지구력)은 머서너리의 스킬들과 같은 물리공격계열 스킬에 필요한 수치로 능력치중 체력을 올리면 최대 FP양이 증가합니다.
+IDS_CLIENT_HELP_INC_000062,EXP(캐릭터경험치)는 캐릭터가 레벨업을 하기 위해 필요한 경험치를 의미합니다. 경험치는 몬스터를 사냥하거나 퀘스트를 완료하여 얻을 수 있습니다.
+IDS_CLIENT_HELP_INC_000063,캐릭터창
+IDS_CLIENT_HELP_INC_000064,"""캐릭터에 관련된 각종 정보들을 보여줍니다. 기본 탭에서는 캐릭터의 이름, 직업, 레벨, 서버명, 채널 정보 등 기본 설명을 보여주며 자세히 탭에서는 레벨업 할 때 얻은 GP 포인트를 사용하여 캐릭터의 능력치를 올릴 수 있으며 장비와 레벨에 따른 캐릭터의 능력치 상태를 확인 할 수 있습니다. """
+IDS_CLIENT_HELP_INC_000065,공격력은 전투시에 캐릭터가 입힐 수 있는 타격력을 의미하며 무기가 바뀔 때 실시간으로 변경됩니다. 방어력은 공격을 받을 때 피해를 얼마나 막을 수 있는가를 의미합니다. 치명타율은 치명적인 공격을 얼마나 할 수 있는가를 나타내며 공격속도는 캐릭터의 공격속도를 나타냅니다.
+IDS_CLIENT_HELP_INC_000066,GP 포인트는 레벨업을 할 때 얻을 수 있으며 이 GP 포인트를 이용하여 능력치를 상승 시킬 수 있습니다.
+IDS_CLIENT_HELP_INC_000067,"""힘은 기본적인 공격력과 완드를 제외한 무기 공격력에 영향을 주며 체력은 방어력, 최대HP양, 최대FP양 증가 및 HP, FP 회복량 증가에 영향을 줍니다. 민첩은 공격속도, 회피율, 블럭률, 치명타 확률이 증가하며 활 공격력에도 영향을 줍니다. 지능은 최대MP양, MP회복량, 마법 공격력 및 마법 방어력에 영향을 줍니다."""
+IDS_CLIENT_HELP_INC_000068,
+IDS_CLIENT_HELP_INC_000069,채팅창
+IDS_CLIENT_HELP_INC_000070,"""기본적으로 열려있으며 테스크바 바로 위에 있습니다. 게임상에서 채팅 등의 대화를 하기 위해 사용되며 엔터를 누르면 바로 내용을 입력할 수 있습니다. 일반채팅, 귓속말, 외치기, 극단채팅, 길드채팅 등을 이용할 수 있습니다. SYSTEM 항목을 클릭하여 SYSTEM창을 활성화 할 수 있으며 활성화 하면 각종 시스템에서 출력하는 메시지를 확인할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000071,같은 대화 내용을 단축키로 만들어 사용하고 싶을 때는 우선 대화 내용을 입력만 한 상태에서 입력창 앞의 말풍선 모양을 마우스로 드래그 하여 단축창에 넣으면 됩니다.
+IDS_CLIENT_HELP_INC_000072,네비게이터
+IDS_CLIENT_HELP_INC_000073,캐릭터 주변의 지리적인 상황과 캐릭터들이 어디쯤에 있는지 즉시 알 수 있게 해줍니다.
+IDS_CLIENT_HELP_INC_000074,네비게이터에서 왼쪽 상단에 있는 화살표 아이콘을 클릭하면 네비게이터에서 출력되는 대상들을 선택적으로 출력할 수 있습니다.
+IDS_CLIENT_HELP_INC_000075,"""왼쪽 하단의 +,- 버튼은 지도를 확대 및 축소를 할 수 있는 기능으로 시야에 보이지 않는 먼거리를 미리 볼 수 있습니다."""
+IDS_CLIENT_HELP_INC_000076,스킬창
+IDS_CLIENT_HELP_INC_000077,캐릭터의 직업에 해당하는 스킬들과 스킬트리가 나와있는 창입니다. 스킬들은 해당 스킬에 맞는 조건이 만족되면 획득할 수 있습니다.
+IDS_CLIENT_HELP_INC_000078,스킬을 사용하기 위해서는 스킬을 드래그하여 화면 하단 중앙에 있는 퀵슬롯에 넣고 단축키로 실행하거나 스킬창의 스킬을 더블클릭 혹은 드래그하여 화면 오른쪽 하단에 있는 액션슬롯에 넣어서 C키를 눌러 사용 할 수 있습니다.
+IDS_CLIENT_HELP_INC_000079,스킬을 레벨업 하기 위해서는 스킬포인트가 필요합니다. 스킬포인트는 레벨 업을 할 때 자동으로 획득할 수 있으며 올리고자 하는 스킬을 클릭한 후 + 및 - 버튼으로 스킬레벨을 조정한 후 Finish를 누르면 됩니다.
+IDS_CLIENT_HELP_INC_000080,인벤토리
+IDS_CLIENT_HELP_INC_000081,"""게임에서 사용되는 무기, 방어구, 퀘스트 아이템, 회복 아이템 등 다양한 아이템 및 페냐를 보관하거나 무기, 방어구, 액세서리, 캐시 의상 등을 장착하거나 해제할 할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000082,메신저
+IDS_CLIENT_HELP_INC_000083,다른 유저와 대화를 하거나 현재 상태가 어떤지를 쉽게 확인할 수 있습니다. 친구나 길드원 등을 등록하면 추가로 갱신이 됩니다. 친구 추가의 경우 추가하려는 캐릭터 근처에서 Alt키를 누르면 나오는 친구 추가 메뉴를 클릭하거나 메신저창 하단에 있는 + 아이콘을 클릭하여 친구 추가를 할 수 있습니다. 길드원은 길드에 가입하거나 길드마스터가 길드원을 추가하면 자동으로 갱신이 됩니다.
+IDS_CLIENT_HELP_INC_000084,퀘스트창
+IDS_CLIENT_HELP_INC_000085,"""게임에서 각종 퀘스트가 기록되는 창으로 진행상황과 정보를 알 수 있습니다. 퀘스트 목록, 퀘스트 내용, 보상 목록, 퀘스트 조건 으로 나뉘어 있어 퀘스트 진행과정을 쉽게 알 수 있습니다."""
+IDS_CLIENT_HELP_INC_000086,모션창
+IDS_CLIENT_HELP_INC_000087,영문키 O 키를 누르면 나오는 창으로 각종 모션(동작)들과 이모티콘이 나열되어 있는 창입니다.  사용하고자 하는 동작이나 이모티콘을 마우스 왼쪽 버튼으로 클릭하거나 단축창에 드래그하여 저장해서 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000088,
+IDS_CLIENT_HELP_INC_000089,
+IDS_CLIENT_HELP_INC_000090,극단창
+IDS_CLIENT_HELP_INC_000091,여러 사람이 모여서 결성되는 극단이라는 단체를 관리하는 창입니다. 파티와 비슷한 개념의 소규모 커뮤니티인 극단은 단막극단과 순회극단으로 나뉩니다. 단막극단 상태에서는 단원 관리만 가능하며 순회극단으로 변경 후에는 다양한 스킬 등 기능을 사용할 수 있습니다. 단막극단의 레벨이 10레벨이 되면 순회극단으로 변경할 수 있으며 순회극단의 이름을 지정할 수 있습니다.
+IDS_CLIENT_HELP_INC_000092,길드창
+IDS_CLIENT_HELP_INC_000093,"""길드는 극단보다 큰 대규모 커뮤니티 단체로 캐릭터 레벨이 40레벨 이상이면 누구나 생성할 수 있으며 세인트모닝에 있는 관공서 NPC 헬레나가 주는 퀘스트를 수행하여 완료해야 합니다. 각 탭별로 정보탭은 길드에 대한 일반적인 정보와 공지사항을 알려주며, 멤버탭에서는 길드멤버들을 관리 할 수 있으며 호칭관리는 길드멤버들을 분류하여 권한을 부여하고 월급을 지정해 줄 수 있습니다."""
+IDS_CLIENT_HELP_INC_000094,비디오&사운드
+IDS_CLIENT_HELP_INC_000095,비디오와 사운드에 관련된 사항을 설정하는 창입니다. 자신의 사양에 맞게 세팅을 맞추시고 최적의 사양에서 게임을 즐기시기 바랍니다.
+IDS_CLIENT_HELP_INC_000096,옵션
+IDS_CLIENT_HELP_INC_000097,"""게임에서 사용되는 기본적인 사항들을 설정하는 창입니다. 비디오, 게임 탭으로 분류되어 있습니다."""
+IDS_CLIENT_HELP_INC_000098,게임옵션
+IDS_CLIENT_HELP_INC_000099,"""외부에서 들어오는 각종 요청들을 허락할지를 설정하는 창입니다. 거래, 귓속말, 메신저 추가, PVP 신청, 메신저 접속 알림, 살펴보기, 자동공격 등을 ON/OFF 할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000100,공지 사항
+IDS_CLIENT_HELP_INC_000101,게임 내 업데이트나 패치 등 관련 내용을 알리거나 공지하는 창입니다. 새로 갱신된 내용이 있을 수 있으니 꼭 읽어보시기 바랍니다.
+IDS_CLIENT_HELP_INC_000102,도움말
+IDS_CLIENT_HELP_INC_000103,게임에서 사용되는 기본적인 사항들을 설명해놓은 창입니다. 모르는 것이 있으면 읽어보시기 바랍니다.
+IDS_CLIENT_HELP_INC_000104,오늘의 팁
+IDS_CLIENT_HELP_INC_000105,게임을 즐길때 혹시나 잊고 있는 부분이나 알고 있으면 좋은 것들을 기록해 놓은 창입니다. 모르는 것이 있으면 읽어보시기 바랍니다.
+IDS_CLIENT_HELP_INC_000106,FAQ
+IDS_CLIENT_HELP_INC_000107,게임에서 유저분들이 자주 물어보시는 내용을 정리해놓은 창입니다. 질문 전에 읽어보시기 바랍니다.
+IDS_CLIENT_HELP_INC_000108,게임종료
+IDS_CLIENT_HELP_INC_000109,프리프를 종료하기 위한 기능의 창입니다.
+IDS_CLIENT_HELP_INC_000110,부활창
+IDS_CLIENT_HELP_INC_000111,"""캐릭터의 생명력이 0이 되었을 때 열리는 창 입니다. 가까운 마을로 이동하는 로드스타, 캐시 아이템 부활의 두루마리를 소지했을 경우 활성화되는 제자리부활, 캐시상점을 이용할 수 있는 캐시상점 메뉴가 있습니다."""
+IDS_CLIENT_HELP_INC_000112,거래창
+IDS_CLIENT_HELP_INC_000113,유저간 아이템 및 페냐 거래를 위해 사용되는 창입니다. 거래 하는 캐릭터 쌍방이 모두 승인을 해야 거래가 완료됩니다.
+IDS_CLIENT_HELP_INC_000114,보관창
+IDS_CLIENT_HELP_INC_000115,각 마을의 관공서 NPC에게 물품을 보관하거나 보관된 물품을 꺼내는데 사용되는 창입니다. 페냐를 옮기실 때는 인벤토리 창에서 페냐 아이콘을 클릭한 후 드래그하여 넣으시기 바랍니다.
+IDS_CLIENT_HELP_INC_000116,테스크바
+IDS_CLIENT_HELP_INC_000117,"""프리프에서 사용되는 각종 기능과 아이템, 스킬들을 편리하게 즉시 사용하게 해주는 인터페이스로 화면 제일 하단에 언제나 붙어있습니다."""
+IDS_CLIENT_HELP_INC_000118,스타트메뉴
+IDS_CLIENT_HELP_INC_000119,각종 게임에 필요한 정보들을 모아놓은 메뉴로 즉시 선택할 수 있게 해주는 것으로 테스크바의 제일 왼쪽에 있는 Start라고 적힌 스타트버튼을 누르면 바로 위로 확장되어 열립니다.
+IDS_CLIENT_HELP_INC_000120,시스템슬롯
+IDS_CLIENT_HELP_INC_000121,테스크바에서 Start 오른쪽에 위치한 슬롯으로 스타트메뉴에 있는 항목들중 가장 많이 사용되는 기능들을 우선적으로 나열해 놓는 공간으로 각 공간들은 유저 임의대로 단축키를 설정할 수 있습니다.
+IDS_CLIENT_HELP_INC_000122,퀵슬롯
+IDS_CLIENT_HELP_INC_000123,테스크바에서 중앙에 위치한 슬롯으로 게임상의 아이템 및 스킬들을 놓는 공간으로 단축키를 임의로 지정하여 즉시 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000124,액션슬롯
+IDS_CLIENT_HELP_INC_000125,테스크바에서 오른쪽에 위치한 슬롯으로 각종 스킬들을 넣어서 조합하기 위한 공간입니다.
+IDS_CLIENT_HELP_INC_000126,액션슬롯사용
+IDS_CLIENT_HELP_INC_000127,액션슬롯은 마우스 커서를 공격목표에 대고 C키를 누르거나 액션슬롯구버전의 경우는 마우스 오른쪽 버튼을 누르면 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000128,액션슬롯연속사용
+IDS_CLIENT_HELP_INC_000129,액션슬롯에 들어있는 스킬들은 무조건 5개가 한꺼번에 사용이 되는 것이 아니라 일반공격인 패턴공격중 두번째 공격을 하였을 때만 일정 포인트가 상승하여 연속으로 사용할 수 있는 양이 늘어나게 됩니다.
+IDS_CLIENT_HELP_INC_000130,액션슬롯조합
+IDS_CLIENT_HELP_INC_000131,"""액션슬롯에는 아이템과 극단스킬을 제외한 일반 스킬을 올릴 수 있습니다. 그리고 일반 제너럴 스킬들을 제외한 스탭, 써클, 피니쉬 스킬들은 반드시 스탭->써클->피니쉬의 순서로 발동이 됩니다."""
+IDS_CLIENT_HELP_INC_000132,액션슬롯조합예
+IDS_CLIENT_HELP_INC_000133,"""스탭->써클->피니쉬, 스탭->피니쉬, 스탭->써클->써클->피니쉬, 제너럴->제너럴->제너럴 로 조합이 가능합니다."""
+IDS_CLIENT_HELP_INC_000134,커뮤니티
+IDS_CLIENT_HELP_INC_000135,프리프의 파티시스템인 단막극단과 순회극단에 대해 알려드립니다.
+IDS_CLIENT_HELP_INC_000136,단막극단
+IDS_CLIENT_HELP_INC_000137,단막극단에 대한 설명입니다.
+IDS_CLIENT_HELP_INC_000138,단막극단 생성
+IDS_CLIENT_HELP_INC_000139,극단은 최소 2명의 플레이어가 모여야 하며 최대 8명까지 참여할 수 있습니다. 직업이나 레벨에 대한 제한이 없이 단막극단을 생성할 수 있습니다.
+IDS_CLIENT_HELP_INC_000140,단막극단 초대
+IDS_CLIENT_HELP_INC_000141,극단원으로 초대하고 싶은 대상에게 'Alt + 마우스 좌클릭'을 하였을 때 나오는 극단초대 명령을 선택합니다. 최초 단막극단 결성시에도 동일한 방법으로 극단을 결성하게 됩니다.
+IDS_CLIENT_HELP_INC_000142,단막극단 가입
+IDS_CLIENT_HELP_INC_000143,극단원으로 가입하고 싶은 극단에 속해 있는 대상에게 'Alt + 마우스 좌클릭'을 하였을 때 나오는 극단가입 명령을 선택합니다. 해당 극단의 극단장이 가입승인을 선택하면 극단에 가입됩니다.
+IDS_CLIENT_HELP_INC_000144,단막극단 탈퇴/해체
+IDS_CLIENT_HELP_INC_000145,극단 인터페이스의 'Leave'버튼을 클릭하면 단막극단에서 탈퇴할 수 있습니다. 잔여 극단원수가 2인이 되지 않을 때 극단은 해체됩니다.
+IDS_CLIENT_HELP_INC_000146,단막극단원 추방
+IDS_CLIENT_HELP_INC_000147,단막극단장이 극단 인터페이스에서 극단원을 선택한 후 'Leave'버튼을 클릭하면 해당 극단원을 추방할 수 있습니다.
+IDS_CLIENT_HELP_INC_000148,단막극단장 변경
+IDS_CLIENT_HELP_INC_000149,단막극단장이 극단원 캐릭터를 선택한 후 Transfer 버튼을 클릭하면 해당 캐릭터가 극단장이 됩니다. 극단장이 극단을 탈퇴할 경우 극단 인터페이스에서 극단장 다음에 위치한 극단원이 극단장이 됩니다.
+IDS_CLIENT_HELP_INC_000150,순회극단으로의 전환
+IDS_CLIENT_HELP_INC_000151,단막극단의 레벨이 10레벨이 되었을 경우 순회극단으로 전환할 수 있습니다. 단막극단이 10레벨이 되면 'Change' 버튼이 활성화되며 전환이 가능합니다. 순회극단으로의 전환시 순회극단의 명칭을 정하는 창이 출력되며 순회극단 명칭을 기입할 수 있습니다.
+IDS_CLIENT_HELP_INC_000152,순회극단
+IDS_CLIENT_HELP_INC_000153,순회극단에 대한 설명입니다.
+IDS_CLIENT_HELP_INC_000154,순회극단 생성
+IDS_CLIENT_HELP_INC_000155,"""순회극단은 단막극단 레벨 10에서 단막극단장의 결정에 의해 단막극단에서 순회극단으로 전환되어 생성됩니다. 전환시 순회극단의 이름을 정할 수 있으며, 순회극단장의 선택에 따라 이름을 변경할 수 있습니다. 순회극단은 최대 8명까지 극단에 참여 할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000156,순회극단 초청
+IDS_CLIENT_HELP_INC_000157,순회극단원으로 초대하고 싶은 대상에게 'Alt + 마우스 좌클릭'을 하였을 때 나오는 극단초대 명령을 선택합니다.
+IDS_CLIENT_HELP_INC_000158,순회극단 가입
+IDS_CLIENT_HELP_INC_000159,극단원으로 가입하고 싶은 극단에 속해 있는 대상에게 'Alt + 마우스 좌클릭'을 하였을 때 나오는 극단가입 명령을 선택합니다.
+IDS_CLIENT_HELP_INC_000160,순회극단 성장
+IDS_CLIENT_HELP_INC_000161,순회극단은 극단 경험치를 취득함에 따라 성장합니다. 성장과 함께 포인트를 얻을 수 있으며 이 포인트는 극단 스킬을 사용 시 소모됩니다. 극단 레벨에 따라 사용할 수 있는 스킬 및 포인트는 다릅니다.
+IDS_CLIENT_HELP_INC_000162,순회극단 탈퇴
+IDS_CLIENT_HELP_INC_000163,극단 인터페이스의 'Leave'버튼을 클릭하면 순회극단에서 탈퇴할 수 있습니다.
+IDS_CLIENT_HELP_INC_000164,순회극단원 추방
+IDS_CLIENT_HELP_INC_000165,순회극단장이 극단 인터페이스에서 극단원을 선택한 후 'Leave'버튼을 클릭하면 해당 극단원을 추방할 수 있습니다.
+IDS_CLIENT_HELP_INC_000166,순회극단장 변경
+IDS_CLIENT_HELP_INC_000167,순회극단장이 극단원 캐릭터를 선택한 후 Transfer 버튼을 클릭하면 해당 캐릭터가 극단장이 됩니다. 극단장이 극단을 탈퇴할 경우 극단 인터페이스에서 극단장 다음에 위치한 극단원이 극단장이 됩니다.
+IDS_CLIENT_HELP_INC_000168,순회극단 해체
+IDS_CLIENT_HELP_INC_000169,순회극단의 잔여극단원이 2인이 되지 않을때 순회극단은 해체됩니다.
+IDS_CLIENT_HELP_INC_000170,순회극단 스킬
+IDS_CLIENT_HELP_INC_000171,"""순회극단 스킬은 순회극단장만이 사용할 수 있습니다. 순회극단 스킬은 해당 순회극단 레벨 도달시 습득할 수 있으며, 사용 시 극단 포인트를 소모합니다."""
+IDS_CLIENT_HELP_INC_000172,소집
+IDS_CLIENT_HELP_INC_000173,"""순회극단이 생성되면 바로 사용할 수 있으며, 단장 중심으로 모여달라는 표식을 날리는 스킬입니다. 극단 포인트를 소모하지 않습니다."""
+IDS_CLIENT_HELP_INC_000174,집중공격
+IDS_CLIENT_HELP_INC_000175,"""순회극단이 생성되면 바로 사용할 수 있으며, 단장이 타겟으로 삼고 있는 대상(캐릭터, NPC)에게 집중공격을 해달라는 표식을 날리는 스킬입니다. 극단 포인트를 소모하지 않습니다."""
+IDS_CLIENT_HELP_INC_000176,후퇴
+IDS_CLIENT_HELP_INC_000177,"""순회극단이 생성되면 바로 사용할 수 있으며, 모두 도망가자는 표식을 날리는 스킬입니다. 극단 포인트를 소모하지 않습니다."""
+IDS_CLIENT_HELP_INC_000178,
+IDS_CLIENT_HELP_INC_000179,
+IDS_CLIENT_HELP_INC_000180,스피어서클
+IDS_CLIENT_HELP_INC_000181,"""순회극단 17 레벨에 사용할  수 있으며, 일정시간 동안 단장이 타겟을 공격할 때 단원수에 맞추어 크리티컬 확률이 증가하는 스킬입니다. 극단 포인트 1을 소모합니다."""
+IDS_CLIENT_HELP_INC_000182,링크어택
+IDS_CLIENT_HELP_INC_000183,"""순회극단 20 레벨에 사용할 수 있으며, 단장이 타겟을 공격할 때 단장과 타겟이 같은 단원숫자에 맞추어 일정시간동안 타격데미지를 증가시키는 스킬입니다. 극단 포인트 1을 소모합니다."""
+IDS_CLIENT_HELP_INC_000184,포춘서클
+IDS_CLIENT_HELP_INC_000185,"""순회극단 25 레벨에 사용할 수 있으며, 일정시간 동안 몬스터에게서 나오는 유니크 아이템의 발생확률이 2배로 증가합니다. 극단 포인트 5를 소모합니다."""
+IDS_CLIENT_HELP_INC_000186,스트레칭
+IDS_CLIENT_HELP_INC_000187,"""순회극단 30 레벨에 사용할 수 있으며, 일정시간 동안 전투 중이 아닌 단장 주위의 단원들은 앉아서 쉽니다. 이때 회복속도는 각 캐릭터의 회복속도의 1.5배가 됩니다. 만약 단장의 직업이 어시스트라면 회복속도는 2배가 됩니다. 극단 포인트 2를 소모합니다."""
+IDS_CLIENT_HELP_INC_000188,기프트박스
+IDS_CLIENT_HELP_INC_000189,"""순회극단 40 레벨에 사용할 수 있으며, 몬스터가 사망 시 아이템 드롭 여부를 2번 판정합니다. 이로 인해 드롭하는 아이템의 양이 기프트박스 사용 전의 두 배가 될 수도 있습니다."""
+IDS_CLIENT_HELP_INC_000190,직업별 스킬설명
+IDS_CLIENT_HELP_INC_000191,프리프에서 선택하여 성장시킬 수 있는 직업들의 설명과 직업에 해당된 각 스킬들에 대해서 알려드립니다.
+IDS_CLIENT_HELP_INC_000192,스킬 성장
+IDS_CLIENT_HELP_INC_000193,SXP(스킬경험치)를 통해 얻은 스킬포인트를 소모하여 자신의 스킬을 성장시킬수 있습니다.
+IDS_CLIENT_HELP_INC_000194,방랑자
+IDS_CLIENT_HELP_INC_000195,방랑자는 캐릭터가 전직하기 전의 상태로 모든 직업의 기본이 되며 칼(소드)와 같은 직접공격용 무기를 사용합니다.
+IDS_CLIENT_HELP_INC_000196,크린히트
+IDS_CLIENT_HELP_INC_000197,"""방랑자 레벨 3에서 얻게 되는 스탭 스킬로 칼, 도끼를 사용하며 강하게 내리쳐서 피해를 줍니다."""
+IDS_CLIENT_HELP_INC_000198,브랜디쉬
+IDS_CLIENT_HELP_INC_000199,"""방랑자 레벨 5에서 얻게 되는 서클 스킬로 칼, 도끼를 사용하여 비오듯 찔러 공격하는 스킬입니다."""
+IDS_CLIENT_HELP_INC_000200,오버커터
+IDS_CLIENT_HELP_INC_000201,방랑자 레벨 10에서 얻게 되는 피니쉬 스킬로 힘을 최대한 모아 위로 올려치는 스킬입니다.
+IDS_CLIENT_HELP_INC_000202,머서너리
+IDS_CLIENT_HELP_INC_000203,"""근전전투와 같이 상대를 가까이 두고 부딪히는 것을 주로 하는 직업으로 강인한 힘이 기본이 되어야 하며 전투를 위해 직접공격용 무기인 칼, 도끼를 사용하는 스킬들을 배우게 되는 직업입니다."""
+IDS_CLIENT_HELP_INC_000204,
+IDS_CLIENT_HELP_INC_000205,스플매쉬
+IDS_CLIENT_HELP_INC_000206,몸을 굽혀 힘을 모은 뒤 반동을 이용하여 2회 연속으로 가격 하는 칼과 도끼를 사용한 스킬입니다.
+IDS_CLIENT_HELP_INC_000207,킨휠
+IDS_CLIENT_HELP_INC_000208,몸을 급속으로 회전하여 상대를 타격하는 스킬입니다.
+IDS_CLIENT_HELP_INC_000209,블라인드 사이드
+IDS_CLIENT_HELP_INC_000210,적의 약점을 가격하는 스킬입니다.
+IDS_CLIENT_HELP_INC_000211,스페셜 히트
+IDS_CLIENT_HELP_INC_000212,뒤로 물러섰다가 앞으로 데쉬하면서 기를 이용해 적을 베는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000213,블러디 스트라이크
+IDS_CLIENT_HELP_INC_000214,상대를 타격하며 피해의 일부를 자신의 HP로 흡수하는 스킬입니다.
+IDS_CLIENT_HELP_INC_000215,리플렉스 히트
+IDS_CLIENT_HELP_INC_000216,몬스터가 주는 데미지의 일부를 몬스터에게 되돌려서 줍니다.
+IDS_CLIENT_HELP_INC_000217,길로틴
+IDS_CLIENT_HELP_INC_000218,기를 모았다가 검기를 발사합니다.
+IDS_CLIENT_HELP_INC_000219,프로텍션
+IDS_CLIENT_HELP_INC_000220,방패를 사용한 스킬로 방어력을 상승시켜줍니다.
+IDS_CLIENT_HELP_INC_000221,팬바리어
+IDS_CLIENT_HELP_INC_000222,방패를 사용한 스킬로 장거리 공격으로부터 보호해 줍니다.
+IDS_CLIENT_HELP_INC_000223,스네어
+IDS_CLIENT_HELP_INC_000224,전사의 기로 만든 그물을 적에게 씌워 몬스터를 느리게 만듭니다.
+IDS_CLIENT_HELP_INC_000225,임파워 웨폰
+IDS_CLIENT_HELP_INC_000226,머서너리 보조 스킬로 무기에 속성 데미지를 증가시켜줍니다. 단 무기에 속성 공격력이 없으면 적용되지 않습니다.
+IDS_CLIENT_HELP_INC_000227,스마이트 엑스
+IDS_CLIENT_HELP_INC_000228,머서너리 보조 스킬로 엑스 공격력 및 방어력을 올려줍니다. 단 엑스 장착시에만 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000229,엑스 마스터리
+IDS_CLIENT_HELP_INC_000230,도끼의 숙련도를 높여 도끼류 착용시 공격력이 상승하는 마스터리 입니다.
+IDS_CLIENT_HELP_INC_000231,블레이징 소드
+IDS_CLIENT_HELP_INC_000232,머서너리 보조 스킬로 소드 공격력을 올려줍니다. 단 소드 장착시에만 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000233,소드 마스터리
+IDS_CLIENT_HELP_INC_000234,검의 숙련도를 높여 검 착용시 공격력이 상승하는 마스터리 입니다
+IDS_CLIENT_HELP_INC_000235,아크로뱃
+IDS_CLIENT_HELP_INC_000236,중거리무기인 요요와 원거리 무기인 활을 사용하여 빠른 공격을 위주로 전투하는 캐릭터 입니다.
+IDS_CLIENT_HELP_INC_000237,
+IDS_CLIENT_HELP_INC_000238,요요마스터리
+IDS_CLIENT_HELP_INC_000239,요요의 기술 숙련도를 올리는 기술로 공격력이 증가 합니다.
+IDS_CLIENT_HELP_INC_000240,보우마스터리
+IDS_CLIENT_HELP_INC_000241,활의 기술 숙련도를 올리는 기술로 공격력이 증가 합니다.
+IDS_CLIENT_HELP_INC_000242,다크일루젼
+IDS_CLIENT_HELP_INC_000243,환상을 보이며 어두운곳으로 사라집니다.
+IDS_CLIENT_HELP_INC_000244,엉터리화살
+IDS_CLIENT_HELP_INC_000245,화살을 마구 발사하는 스킬로 한번에 많은 공격을 하지만 명중률은 떨어지는 스킬입니다.
+IDS_CLIENT_HELP_INC_000246,패스트 워커
+IDS_CLIENT_HELP_INC_000247,짧은 시간동안 이동 속도를 높여줍니다.
+IDS_CLIENT_HELP_INC_000248,에임드샷
+IDS_CLIENT_HELP_INC_000249,일정 확률로 2배의 데미지를 줍니다.
+IDS_CLIENT_HELP_INC_000250,슬로우 스탭
+IDS_CLIENT_HELP_INC_000251,요요의 스킬로 타격시 일정확율로 대상의 이동속도를 하락 시킵니다.
+IDS_CLIENT_HELP_INC_000252,사일런트 샷
+IDS_CLIENT_HELP_INC_000253,빠르게 화살을 발사하는 스킬이며 다크 일루전사용후 이 스킬을 시전하면 데미지가 증폭됩니다.
+IDS_CLIENT_HELP_INC_000254,절대방어
+IDS_CLIENT_HELP_INC_000255,블럭율이 상승 합니다.
+IDS_CLIENT_HELP_INC_000256,에로우 레인
+IDS_CLIENT_HELP_INC_000257,하늘로 여러 발 쏘아올리고나면 화살비가 되어 적의 머리위에 떨어지는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000258,크로스 라인
+IDS_CLIENT_HELP_INC_000259,요요에 기를 모았다가 폭발시키며 요요를 교차하여 타격합니다.
+IDS_CLIENT_HELP_INC_000260,오토 샷
+IDS_CLIENT_HELP_INC_000261,여러 발의 화살을 일점사 하여 발사합니다. 이 때 일정확률로 적을 암흑상태로 만듭니다.
+IDS_CLIENT_HELP_INC_000262,강탈
+IDS_CLIENT_HELP_INC_000263,다크 일루전 상태에서만 가능한 스킬이며 강탈 했을경우 일정 확률로 페냐를 스틸하면서 강한 데미지를 줍니다. 대상의 뒤에서만 시전이 가능한 스킬입니다.
+IDS_CLIENT_HELP_INC_000264,역습
+IDS_CLIENT_HELP_INC_000265,1회의 타격을 회피하고 강하게 되받아 치는 카운터 기술입니다.
+IDS_CLIENT_HELP_INC_000266,데들리 스윙
+IDS_CLIENT_HELP_INC_000267,요요로 치명적인 공격을 가합니다. 이 때 일정 확률로 대상에게 출혈효과를 일으킵니다.
+IDS_CLIENT_HELP_INC_000268,풀링
+IDS_CLIENT_HELP_INC_000269,자신과 떨어져 있는 대상을 자신앞으로 끌어 당깁니다.
+IDS_CLIENT_HELP_INC_000270,어시스트
+IDS_CLIENT_HELP_INC_000271,"""타 캐릭터를 보조해주는 스킬을 구사하는 직업군인 힐링계열, 치어계열과 공격스킬을 구사하는 너클해머계열로 구분이 되어있습니다. 치어스틱이라는 곤봉 형태의 무기를 이용해 힐링 및 치어관련 스킬로 전투에 도움을 주며 너클해머를 사용한 공격스킬로 근접전투를 펼칩니다."""
+IDS_CLIENT_HELP_INC_000272,
+IDS_CLIENT_HELP_INC_000273,힐링
+IDS_CLIENT_HELP_INC_000274,힐링계열의 스킬로 시전 대상의 HP를 즉시 회복시켜 줍니다.
+IDS_CLIENT_HELP_INC_000275,페이션스
+IDS_CLIENT_HELP_INC_000276,힐링계열의 스킬로 효과가 지속되는동안 시전 대상의 최대 HP량을 늘립니다.
+IDS_CLIENT_HELP_INC_000277,레져렉션
+IDS_CLIENT_HELP_INC_000278,힐링계열의 스킬로 죽은 캐릭터를 부활시킵니다.
+IDS_CLIENT_HELP_INC_000279,써클힐링
+IDS_CLIENT_HELP_INC_000280,치어와 힐링 복합계열의 스킬로 자신 주위에 있는 단원들에게 동시에 HP를 회복시켜줍니다. 주위에 아무도 없으면 자신만 HP를 회복시킵니다.
+IDS_CLIENT_HELP_INC_000281,프리벤션
+IDS_CLIENT_HELP_INC_000282,힐링계열의 스킬로 효과가 지속되는동안 자신의 HP가 일정량 이하로 떨어지면 자동으로 HP를 회복시킵니다.
+IDS_CLIENT_HELP_INC_000283,퀵 스텝
+IDS_CLIENT_HELP_INC_000284,치어계열의 스킬로 효과가 지속되는동안 시전 대상의 이동속도를 늘립니다.
+IDS_CLIENT_HELP_INC_000285,헤이스트
+IDS_CLIENT_HELP_INC_000286,대상의 공격속도를 비약적으로 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000287,캣즈 리플렉스
+IDS_CLIENT_HELP_INC_000288,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 회피력을 늘립니다.
+IDS_CLIENT_HELP_INC_000289,캐논볼
+IDS_CLIENT_HELP_INC_000290,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 민첩을 늘립니다.
+IDS_CLIENT_HELP_INC_000291,멘탈사인
+IDS_CLIENT_HELP_INC_000292,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 지능을 늘립니다.
+IDS_CLIENT_HELP_INC_000293,힙업
+IDS_CLIENT_HELP_INC_000294,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 체력을 늘립니다.
+IDS_CLIENT_HELP_INC_000295,비프업
+IDS_CLIENT_HELP_INC_000296,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 힘을 늘립니다.
+IDS_CLIENT_HELP_INC_000297,어큐러시
+IDS_CLIENT_HELP_INC_000298,치어계열의 스킬로 효과가 지속되는 동안 시전 대상의 공격 성공률을 늘립니다.
+IDS_CLIENT_HELP_INC_000299,탬핑홀
+IDS_CLIENT_HELP_INC_000300,너클해머계열의 스킬로 너클해머에 모든 정신을 집중시켜 적을 가격하게 됩니다.
+IDS_CLIENT_HELP_INC_000301,스톤핸드
+IDS_CLIENT_HELP_INC_000302,치어계열의 스킬로 효과가 지속되는 동안 시전 대상이 공격시 일정 확률로 스턴 효과가 발생합니다.
+IDS_CLIENT_HELP_INC_000303,버스트크랙
+IDS_CLIENT_HELP_INC_000304,너클해머계열 스킬로 바닥을 타격하여 자신과 근접한 적들에게도 피해를 줍니다.
+IDS_CLIENT_HELP_INC_000305,파워 피스트
+IDS_CLIENT_HELP_INC_000306,너클해머계열의 스킬로 너클해머를 사용하여 적에게 강력한 공격을 가격하게 됩니다.
+IDS_CLIENT_HELP_INC_000307,매지션
+IDS_CLIENT_HELP_INC_000308,완드나 스태프를 이용하여 원소와 관련된 마술을 연습하는 직업으로 높은 지능을 필요로 하며 강력한 마술을 구사하는 직업입니다.
+IDS_CLIENT_HELP_INC_000309,
+IDS_CLIENT_HELP_INC_000310,멘탈 스트라이크
+IDS_CLIENT_HELP_INC_000311,대상에게 무속성 정신 데미지를 가합니다. 데미지는 시전자와 대상의 지능 차이에 따라 다릅니다.
+IDS_CLIENT_HELP_INC_000312,블링크풀
+IDS_CLIENT_HELP_INC_000313,마술로 엷은 바람구멍을 근접한 곳에 뚫어 순간적으로 이동하게 합니다.
+IDS_CLIENT_HELP_INC_000314,파이어 부메랑
+IDS_CLIENT_HELP_INC_000315,불계열 스킬로 불로된 부메랑을 날려 단일 대상인 적을 공격합니다.
+IDS_CLIENT_HELP_INC_000316,핫에어
+IDS_CLIENT_HELP_INC_000317,불계열 스킬로  뜨거운 불기운으로 단일 대상에게 지속적인 피해를 줍니다
+IDS_CLIENT_HELP_INC_000318,파이어 스트라이크
+IDS_CLIENT_HELP_INC_000319,강한 불덩어리를 쏘아 적에게 큰 데미지를 줍니다. 상대방은 불타고 있는 상태가 됩니다.
+IDS_CLIENT_HELP_INC_000320,소드윈드
+IDS_CLIENT_HELP_INC_000321,바람계열 스킬로 빠르고 날카로운 바람으로 적을 공격합니다.
+IDS_CLIENT_HELP_INC_000322,스트롱윈드
+IDS_CLIENT_HELP_INC_000323,바람계열 스킬로 강한 바람으로 대상을 공격하면서 시전자의 반대 방향으로 밀어냅니다.
+IDS_CLIENT_HELP_INC_000324,윈드 커터
+IDS_CLIENT_HELP_INC_000325,날카로운 바람의 칼날이 적을 관통하면서 데미지를 줍니다.
+IDS_CLIENT_HELP_INC_000326,아이스 미사일
+IDS_CLIENT_HELP_INC_000327,물계열 스킬로 차가운 얼음 미사일로 대상을 공격합니다.
+IDS_CLIENT_HELP_INC_000328,워터 볼
+IDS_CLIENT_HELP_INC_000329,물의기운을 응축시킨 동그란 물방울을 발사합니다. 스킬 레벨에 따라 갯수가 달라집니다.
+IDS_CLIENT_HELP_INC_000330,스프링워터
+IDS_CLIENT_HELP_INC_000331,물기둥이 솟아올라 강한 데미지를 줍니다.
+IDS_CLIENT_HELP_INC_000332,라이트닝 볼
+IDS_CLIENT_HELP_INC_000333,전기계열 스킬로 주위의 정전기를 모아 대상을 공격합니다.
+IDS_CLIENT_HELP_INC_000334,라이트닝 팜
+IDS_CLIENT_HELP_INC_000335,뇌전을 응축시킨 구체를 발사하여 강한 데미지를 줍니다.
+IDS_CLIENT_HELP_INC_000336,라이트닝 쇼크
+IDS_CLIENT_HELP_INC_000337,번개를 떨어뜨려 공격합니다. 공격 당한 적은 한동안 감전상태가 됩니다.
+IDS_CLIENT_HELP_INC_000338,스파이크 스톤
+IDS_CLIENT_HELP_INC_000339,땅계열 스킬로 단단한 돌을 대상에게 날려 데미지를 주며 일정 확률로 스턴에 걸리게 합니다.
+IDS_CLIENT_HELP_INC_000340,락 크래쉬
+IDS_CLIENT_HELP_INC_000341,거대한 바위를 떨어뜨려 공격합니다.
+IDS_CLIENT_HELP_INC_000342,루팅
+IDS_CLIENT_HELP_INC_000343,땅의 정령에 의해 일정 확률로 적의 움직임을 정지시킵니다.
+IDS_CLIENT_HELP_INC_000344,파워 스톰프
+IDS_CLIENT_HELP_INC_000345,도끼의 손잡이 부분으로 땅을 내리쳐 충격파로 주위에 있는 적들에게 공격을 가하는 동시에 일정 확률로 스턴에 걸리게 합니다.
+IDS_CLIENT_HELP_INC_000346,나이트
+IDS_CLIENT_HELP_INC_000347,거대한 크기의 양손으로 사용하는 소드와 엑스를 사용하며 중장갑을 장착하여 방어력을 높인 머서너리 계열의 2차 직업입니다.
+IDS_CLIENT_HELP_INC_000348,차지
+IDS_CLIENT_HELP_INC_000349,칼을 위로 크게 휘둘러 전방의 적을 공격합니다.
+IDS_CLIENT_HELP_INC_000350,어스 디바이더
+IDS_CLIENT_HELP_INC_000351,칼을 아래로 크게 휘둘러 전방의 적들을 공격합니다.
+IDS_CLIENT_HELP_INC_000352,페인 딜러
+IDS_CLIENT_HELP_INC_000353,도끼로 적의 갑옷을 강하게 내려찍어 대상의 방어력을 감소시킵니다.
+IDS_CLIENT_HELP_INC_000354,가드
+IDS_CLIENT_HELP_INC_000355,일시적으로 공격력이 떨어지는 대신에 방어력이 늘어납니다.
+IDS_CLIENT_HELP_INC_000356,레이지
+IDS_CLIENT_HELP_INC_000357,일시적으로 방어력과 명중률이 떨어지는 대신에 공격력과 최대 HP가 증가합니다.
+IDS_CLIENT_HELP_INC_000358,페인 리플렉션
+IDS_CLIENT_HELP_INC_000359,받은 데미지의 일부를 공격자에게 돌려줍니다.
+IDS_CLIENT_HELP_INC_000360,파워 스윙
+IDS_CLIENT_HELP_INC_000361,무기를 수평으로 크레 휘두르면서 주위의 적들을 공격하는 동시에 뒤로 물러나게 만듭니다.
+IDS_CLIENT_HELP_INC_000362,블레이드
+IDS_CLIENT_HELP_INC_000363,"""기존 머서너리의 소드와 액스를 그대로 사용하고, 이를 양손에 각각 장착하며 빠른 공격 속도를 특기로 하는 머서너리 계열의 2차 직업입니다."""
+IDS_CLIENT_HELP_INC_000364,사일런트 스트라이크
+IDS_CLIENT_HELP_INC_000365,빠른 동작으로 대상을 베고 통과합니다.
+IDS_CLIENT_HELP_INC_000366,블레이드 댄스
+IDS_CLIENT_HELP_INC_000367,양손에 있는 검을 휘두르면서 주위에 있는 모든 적을 동시에 공격합니다.
+IDS_CLIENT_HELP_INC_000368,스프링 어택
+IDS_CLIENT_HELP_INC_000369,양손에 있는 도끼를 휘두르며 총 4번을 연속으로 공격합니다.
+IDS_CLIENT_HELP_INC_000370,호크 어택
+IDS_CLIENT_HELP_INC_000371,점프해서 대상 머리 위에서 양 도끼를 내리찍어 대상에게 강한 데미지를 주며 일정 확률로 암흑 상태가 됩니다.
+IDS_CLIENT_HELP_INC_000372,아머 패너트레이트
+IDS_CLIENT_HELP_INC_000373,적의 일부 방어력을 무시한 타격을 가합니다.
+IDS_CLIENT_HELP_INC_000374,버서크
+IDS_CLIENT_HELP_INC_000375,"""일시적으로 공격력, 공격속도가 증가하는 대신에 스킬을 사용 할 수 없게 됩니다."""
+IDS_CLIENT_HELP_INC_000376,소닉 블레이드
+IDS_CLIENT_HELP_INC_000377,검이나 도끼에 기를 모아 전방의 적들을 공격합니다.
+IDS_CLIENT_HELP_INC_000378,크로스 스트라이크
+IDS_CLIENT_HELP_INC_000379,양손에 있는 무기를 X자로 교차시켜 대상에게 강한 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000380,제스터
+IDS_CLIENT_HELP_INC_000381,요요의 기술을 특화시켜 더욱 강력한 기술을 구사할 수 있는 아크로뱃 계열의 2차 직업입니다.
+IDS_CLIENT_HELP_INC_000382,
+IDS_CLIENT_HELP_INC_000383,크리티컬 스윙
+IDS_CLIENT_HELP_INC_000384,크리티컬 확율을 상승시킵니다.
+IDS_CLIENT_HELP_INC_000385,포이즌
+IDS_CLIENT_HELP_INC_000386,무기에 독 속성을 추가 시켜 일반 데미지를 상승시키고 지속적인 독 데미지 효과를 발동 시킵니다.
+IDS_CLIENT_HELP_INC_000387,출혈
+IDS_CLIENT_HELP_INC_000388,무기에 출혈속성을 추가 시켜 일반 데미지를 상승시키고 지속적인 출혈 데미지 효과를 발동 시킵니다.
+IDS_CLIENT_HELP_INC_000389,흡수
+IDS_CLIENT_HELP_INC_000390,무기에 흡수속성을 추가하여 상대방을 타격하면서 상대방의 HP를 일정확율로 스틸해 옵니다.
+IDS_CLIENT_HELP_INC_000391,백스텝
+IDS_CLIENT_HELP_INC_000392,적의 등뒤에서 강하게 일격을 가하는 스킬로 일정 확률로 스턴 상태가 됩니다.
+IDS_CLIENT_HELP_INC_000393,히트 오브 페냐
+IDS_CLIENT_HELP_INC_000394,요요와 함께 페냐를 던지며 강력한 데미지를 주는 스킬 입니다. 소량의 페냐가 소모됩니다.
+IDS_CLIENT_HELP_INC_000395,탈출
+IDS_CLIENT_HELP_INC_000396,자신의 행동을 방해하는 속박에서 빠져나오는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000397,혼신의 일격
+IDS_CLIENT_HELP_INC_000398,어둠 속에서 모습을 드러내며 전력을 다하는 기습 스킬입니다. 다크 일루전 상태에서 사용이 가능합니다.
+IDS_CLIENT_HELP_INC_000399,레인저
+IDS_CLIENT_HELP_INC_000400,활을 이용한 원거리 공격을 특화시킨 직업으로 속성을 이용한 강력한 활 공격이 특징인 아크로뱃 계열의 2차 직업입니다.
+IDS_CLIENT_HELP_INC_000401,
+IDS_CLIENT_HELP_INC_000402,속사
+IDS_CLIENT_HELP_INC_000403,일정시간동안 활을 쏘는 속도가 상승합니다.
+IDS_CLIENT_HELP_INC_000404,아이스에로우
+IDS_CLIENT_HELP_INC_000405,대상에 명중하면 그 주변의 모든 몬스터에게 냉기데미지를 입히고 일정시간동안 느리게 만드는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000406,플레임에로우
+IDS_CLIENT_HELP_INC_000407,대상에 명중하면 폭발하면서 불길이 일어나는 효과를 갖고 있는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000408,피어싱에로우
+IDS_CLIENT_HELP_INC_000409,목표를 관통하며 직선상에 있는 다수의 몬스터에게 데미지를 주는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000410,포이즌에로우
+IDS_CLIENT_HELP_INC_000411,강한 데미지와 함께 지속적인 독 데미지 효과가 발동되는 스킬 입니다.
+IDS_CLIENT_HELP_INC_000412,침묵의에로우
+IDS_CLIENT_HELP_INC_000413,강한 데미지와 함께 침묵 효과가 추가로 적용됩니다. 침묵에 걸린 대상은 마법을 시전할수 없습니다.
+IDS_CLIENT_HELP_INC_000414,자연의 도
+IDS_CLIENT_HELP_INC_000415,속성마법에 대한 저항력이 상승합니다.
+IDS_CLIENT_HELP_INC_000416,트리플 샷
+IDS_CLIENT_HELP_INC_000417,3발의 화살을 한번에 발사하여 강력한 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000418,링마스터
+IDS_CLIENT_HELP_INC_000419,"""어시스트의 스틱을 그대로 사용하며, 직접적인 전투 참여 보다는 전투 보조의 역할을 하는 어시스트 계열의 2차 직업입니다."""
+IDS_CLIENT_HELP_INC_000420,프로텍트
+IDS_CLIENT_HELP_INC_000421,자신이나 아군에게 프로텍트를 시전하게 되면 버프를 받은 캐릭터는 물리 방어력이 상승합니다.
+IDS_CLIENT_HELP_INC_000422,홀리 가드
+IDS_CLIENT_HELP_INC_000423,자신이나 아군에게 홀리가드를 시전하게 되면 버프를 받은 캐릭터는 마법 방어력이 상승합니다.
+IDS_CLIENT_HELP_INC_000424,홀리 크로스
+IDS_CLIENT_HELP_INC_000425,적 하나에 대하여 홀리 크로스를 시전 했을 경우 그 몬스터는 무조건 두 배의 데미지를 입습니다.
+IDS_CLIENT_HELP_INC_000426,스피리처 포춘
+IDS_CLIENT_HELP_INC_000427,자신이나 아군에게 스피리처 포춘을 시전하게되면 물리공격력이 일정시간 비약적으로 상승하게 됩니다.
+IDS_CLIENT_HELP_INC_000428,게브라 티파레트
+IDS_CLIENT_HELP_INC_000429,전사의 노래를 불러 일정범위의 파티원들을 광전사 상태로 만들어 줍니다. 광전사 상태가 되면 공격속도와 명중률 그리고 공격력에 영향을 미칩니다.
+IDS_CLIENT_HELP_INC_000430,그부르 티알라
+IDS_CLIENT_HELP_INC_000431,모든 상태이상을 해독 또는 정화 시킵니다.
+IDS_CLIENT_HELP_INC_000432,힐 레인
+IDS_CLIENT_HELP_INC_000433,생명의 물이 머리위에서 떨어지면서 파티가 되어있는 캐릭터 모두의 HP를 대량 회복 시켜 줍니다.
+IDS_CLIENT_HELP_INC_000434,메르카바 안젤루사
+IDS_CLIENT_HELP_INC_000435,일정 지역에 성역을 만들어 들어오는 몬스터에게 지속적인 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000436,빌포스터
+IDS_CLIENT_HELP_INC_000437,"""어시스트의 너클해머를 그대로 사용하며, 공격 속도는 약간 느리지만 일격 필살의 공격 기술을 사용하는 어시스트 계열의 2차 직업입니다. """
+IDS_CLIENT_HELP_INC_000438,베리알 스메싱
+IDS_CLIENT_HELP_INC_000439,주먹에서 불꽃이 일어나고 앞으로 대쉬 하면서 적을 가격합니다.
+IDS_CLIENT_HELP_INC_000440,블러디 피스트
+IDS_CLIENT_HELP_INC_000441,적을 가격하여 출혈을 일으킵니다. 출혈을 일으키는 몬스터는 지속적인 데미지를 입습니다.
+IDS_CLIENT_HELP_INC_000442,피어싱 서펜트
+IDS_CLIENT_HELP_INC_000443,주먹에서 불꽃이 일어나고 앞으로 대쉬 하면서 적을 가격합니다.
+IDS_CLIENT_HELP_INC_000444,아스모데우스
+IDS_CLIENT_HELP_INC_000445,너클계열의 무기를 사용할 경우 추가 공격력이 늘어납니다.
+IDS_CLIENT_HELP_INC_000446,바라키엘 에스나
+IDS_CLIENT_HELP_INC_000447,스킬이 성공했을경우 몬스터의 방어력은 하락하나 공격력이 상승합니다.
+IDS_CLIENT_HELP_INC_000448,그브르 티알볼드
+IDS_CLIENT_HELP_INC_000449,자신의 주변의 몬스터를 기의 파동으로 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000450,소닉핸드
+IDS_CLIENT_HELP_INC_000451,빠른 속도로 너클해머를 뻗어 적을 타격합니다.
+IDS_CLIENT_HELP_INC_000452,앗살라 알라이쿰
+IDS_CLIENT_HELP_INC_000453,모든 정신을 너클해머의 한 점에 집중하여 적을 타격합니다. 이 때 MP는 모두 소모됩니다.
+IDS_CLIENT_HELP_INC_000454,엘리멘터
+IDS_CLIENT_HELP_INC_000455,"""매지션이 사용하는 스태프를 그대로 사용하며, 속성을 이용하여 다수의 적을 대상으로 하는 마법 공격이 특기인 매지션 계열의 2차 직업입니다."""
+IDS_CLIENT_HELP_INC_000456,파이어 버드
+IDS_CLIENT_HELP_INC_000457,새 모양의 불 덩어리를 대상에게 날려 불공격을 가합니다.
+IDS_CLIENT_HELP_INC_000458,버닝 필드
+IDS_CLIENT_HELP_INC_000459,일정 시간동안 지정 지역 주위를 불바다로 만들어 모든 적에게 지속적인 불 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000460,파이어 마스터
+IDS_CLIENT_HELP_INC_000461,불 계열 마법의 속성 공격력을 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000462,스톤 스피어
+IDS_CLIENT_HELP_INC_000463,돌로된 창을 대상에게 날려 땅공격을 가합니다.
+IDS_CLIENT_HELP_INC_000464,어스퀘이크
+IDS_CLIENT_HELP_INC_000465,대지진을 일으켜 큰 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000466,어스 마스터
+IDS_CLIENT_HELP_INC_000467,땅 계열 마법의 속성 공격력을 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000468,보이드
+IDS_CLIENT_HELP_INC_000469,대상 주위들 진공 상태로 만들어 대상에게 바람 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000470,윈드 필드
+IDS_CLIENT_HELP_INC_000471,일정 시간동안 지정 지역 주위를 강한 바람지역으로 만들어 시전자를 제외한 몬스터 및 케릭터의 이동속도를 떨어뜨립니다.
+IDS_CLIENT_HELP_INC_000472,윈드 마스터
+IDS_CLIENT_HELP_INC_000473,바람 계얼 마법의 속성 공격력을 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000474,썬더 스트라이크
+IDS_CLIENT_HELP_INC_000475,강력한 번개를 떨어트려 전기 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000476,일렉트릭 쇼크
+IDS_CLIENT_HELP_INC_000477,강한 전기 파장을 일으켜 주위에 있는 모든 적에게 전기 공격을 가하며 일시적으로 방어력을 떨어뜨립니다.
+IDS_CLIENT_HELP_INC_000478,라이트닝 마스터
+IDS_CLIENT_HELP_INC_000479,전기 계열 마법의 속성 공격력을 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000480,아이스 샤크
+IDS_CLIENT_HELP_INC_000481,샤크 모양의 얼음 덩어리를 대상에게 날려 물 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000482,포이즌 클라우드
+IDS_CLIENT_HELP_INC_000483,독 구름을 불러 지정 주위의 적에게 바람 및 독 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000484,워터 마스터
+IDS_CLIENT_HELP_INC_000485,물 계열 마법의 속성 공격력을 상승 시킵니다.
+IDS_CLIENT_HELP_INC_000486,메테오 샤워
+IDS_CLIENT_HELP_INC_000487,운석들을 떨어트려 주위에 있는 모든 적에게 강한 불 공격및 땅 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000488,라이트닝 스톰
+IDS_CLIENT_HELP_INC_000489,주위에 있는 모든 적에게 전기 공격및 바람 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000490,샌드 스톰
+IDS_CLIENT_HELP_INC_000491,모래 포풍을 일으켜 주위에 있는 모든 적에게 바람 및 땅 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000492,아바란치
+IDS_CLIENT_HELP_INC_000493,눈사태를 일으켜 주위에 있는 모든 적에게 물 공격및 땅 공격을 가하고 스턴 상태로 만듭니다.
+IDS_CLIENT_HELP_INC_000494,사이키퍼
+IDS_CLIENT_HELP_INC_000495,"""매지션이 사용하는 완드를 그대로 사용하며, 정신적 타격을 입히는 마법 공격을 특기로 하는 매지션 계열의 2차 직업입니다. """
+IDS_CLIENT_HELP_INC_000496,데모놀로지
+IDS_CLIENT_HELP_INC_000497,악마의 환영을 만들어내 정신적인 공격을 가합니다.
+IDS_CLIENT_HELP_INC_000498,사타놀로지
+IDS_CLIENT_HELP_INC_000499,적의 눈을 혼란시켜 일정시간동안 움직이지 못하게 만듭니다.
+IDS_CLIENT_HELP_INC_000500,사이킥 봄
+IDS_CLIENT_HELP_INC_000501,정신력을 응축시킨뒤 폭발시켜 강한 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000502,스피릿 봄
+IDS_CLIENT_HELP_INC_000503,상대방의 정신을 붕괴 시켜 자신의 MP에따라 데미지를 입게 만듭니다.
+IDS_CLIENT_HELP_INC_000504,사이킥 월
+IDS_CLIENT_HELP_INC_000505,강한 염력으로 벽을 만들어 몬스터가 다가 오지 못하게 만듭니다.
+IDS_CLIENT_HELP_INC_000506,크루시오 스펠
+IDS_CLIENT_HELP_INC_000507,스킬공격이나 마법 공격에 대해 일정확율로 두배의 데미지를 돌려줍니다.
+IDS_CLIENT_HELP_INC_000508,맥시멈 크라이시스
+IDS_CLIENT_HELP_INC_000509,몬스터 머리위에서 룰렛이 돌아간뒤 성공하면 삼각한 데미지를 입히지만 실패시는 자신 데미지를 받게 됩니다.
+IDS_CLIENT_HELP_INC_000510,사이킥 스퀘어
+IDS_CLIENT_HELP_INC_000511,자신의 정신 세계로 끌여들어 범위에 들어온 몬스터 전처에 강한 데미지를 입힙니다.
+IDS_CLIENT_HELP_INC_000512,능력치설명
+IDS_CLIENT_HELP_INC_000513,캐릭터 정보와 성장을 통해 상승하게 되는 각종 능력들에 대한 설명입니다.
+IDS_CLIENT_HELP_INC_000514,이름
+IDS_CLIENT_HELP_INC_000515,캐릭터 생성시 결정한 캐릭터명을 나타냅니다.
+IDS_CLIENT_HELP_INC_000516,직업
+IDS_CLIENT_HELP_INC_000517,캐릭터가 현재 선택하고 있는 직업을 나타냅니다.
+IDS_CLIENT_HELP_INC_000518,레벨
+IDS_CLIENT_HELP_INC_000519,누적된 EXP(캐릭터경험치)에 의해서 상승되는 것으로 레벨이 오를 때마다 GP(성장포인트)를 얻게 되며 이 GP 포인트로 능력치를 상승시킬 수 있습니다.
+IDS_CLIENT_HELP_INC_000520,
+IDS_CLIENT_HELP_INC_000521,
+IDS_CLIENT_HELP_INC_000522,
+IDS_CLIENT_HELP_INC_000523,
+IDS_CLIENT_HELP_INC_000524,힘
+IDS_CLIENT_HELP_INC_000525,완드를 제외한 무기 공격력이 증가합니다.
+IDS_CLIENT_HELP_INC_000526,체력
+IDS_CLIENT_HELP_INC_000527,"""HP(생명력), FP(지구력), 방어력, HP 및 FP의 회복량에 영향을 줍니다."""
+IDS_CLIENT_HELP_INC_000528,민첩
+IDS_CLIENT_HELP_INC_000529,"""명중률, 공격속도, 회피율, 블럭률, 치명타 확률 및 활 공격력에 영향을 줍니다."""
+IDS_CLIENT_HELP_INC_000530,지능
+IDS_CLIENT_HELP_INC_000531,"""마법 공격력과 마법 방어력, MP의 최대량, MP 회복량에 영향을 줍니다."""
+IDS_CLIENT_HELP_INC_000532,HP(생명력)
+IDS_CLIENT_HELP_INC_000533,"""캐릭터의 생명력으로 모두 소모되면 더 이상 활동할 수 없게 되며, 각종 음식 및 알약으로 즉시 회복할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000534,MP(정신력)
+IDS_CLIENT_HELP_INC_000535,마법을 사용하는데 필요한 수치이며 리플레셔를 마셔 즉시 회복할 수 있습니다.
+IDS_CLIENT_HELP_INC_000536,FP(지구력)
+IDS_CLIENT_HELP_INC_000537,스킬사용 후에 오는 피로감을 나타내는 수치로 휴식을 통해서 점진적인 회복을 하거나 활력드링크를 마셔 즉시 회복할 수 있습니다.
+IDS_CLIENT_HELP_INC_000538,EXP(경험치)
+IDS_CLIENT_HELP_INC_000539,캐릭터 레벨을 상승시키는데 필요한 경험치로 전투와 퀘스트를 통해서 얻게 됩니다.
+IDS_CLIENT_HELP_INC_000540,SXP(스킬경험치)
+IDS_CLIENT_HELP_INC_000541,스킬에 필요한 경험치를 주는 저장공간으로 EXP와 함께 채워지며 해당 SXP가 100%가 되면 스킬포인트 1을 얻게 됩니다.
+IDS_CLIENT_HELP_INC_000542,GP(성장포인트)
+IDS_CLIENT_HELP_INC_000543,"""힘, 체력, 민첩, 지능과 같은 능력치를 상승시킬 수 있는 포인트로 레벨 상승 시 일정량을 얻게 됩니다."""
+IDS_CLIENT_HELP_INC_000544,추가능력치
+IDS_CLIENT_HELP_INC_000545,캐릭터의 전투에 직접적으로 연관된 항목입니다.
+IDS_CLIENT_HELP_INC_000546,공격력
+IDS_CLIENT_HELP_INC_000547,현재 장비한 무기와 캐릭터의 능력에 의한 공격력을 나타낸 수치입니다.
+IDS_CLIENT_HELP_INC_000548,방어력
+IDS_CLIENT_HELP_INC_000549,현재 장비한 방어구들에 의해 몸을 얼마나 보호할 수 있는지를 나타낸 수치입니다.
+IDS_CLIENT_HELP_INC_000550,치명타율
+IDS_CLIENT_HELP_INC_000551,전투 중 얼마나 더 치명적인 공격을 할 수 있는지를 나타낸 수치입니다.
+IDS_CLIENT_HELP_INC_000552,공격속도
+IDS_CLIENT_HELP_INC_000553,전투 중 공격을 얼마나 자주 하느냐를 나타낸 수치입니다.
+IDS_CLIENT_HELP_INC_000554,저항력
+IDS_CLIENT_HELP_INC_000555,마술에 의한 피해를 얼마나 줄일 수 있느냐를 나타낸 수치입니다.
+IDS_CLIENT_HELP_INC_000556,속성
+IDS_CLIENT_HELP_INC_000557,"""프리프에는 총 5가지 속성이 있으며, 각 속성은 강한 속성과 약한 속성이 있습니다. 따라서 특정 속성으로 강한 속성을 공격 시 데미지가 증가하지만, 반대로 약한 속성을 공격하면 데미지가 감소합니다."""
+IDS_CLIENT_HELP_INC_000558,불 속성
+IDS_CLIENT_HELP_INC_000559,불 속성은 바람에게 강하지만 물에 약합니다.
+IDS_CLIENT_HELP_INC_000560,물 속성
+IDS_CLIENT_HELP_INC_000561,물 속성은 불에게 강하지만 전기에 약합니다.
+IDS_CLIENT_HELP_INC_000562,전기 속성
+IDS_CLIENT_HELP_INC_000563,전기 속성은 물에게 강하지만 땅에 약합니다.
+IDS_CLIENT_HELP_INC_000564,땅 속성
+IDS_CLIENT_HELP_INC_000565,땅 속성은 전기에게 강하지만 바람에 약합니다.
+IDS_CLIENT_HELP_INC_000566,바람 속성
+IDS_CLIENT_HELP_INC_000567,바람 속성은 땅에게 강하지만 불에 약합니다.
+IDS_CLIENT_HELP_INC_000568,제련
+IDS_CLIENT_HELP_INC_000569,"""제련이란 특정 아이템을 보다 강력하게 만들기 위해 업그레이드하는 것을 말합니다. 각 아이템은 속성 및 일반 제련당 10단계의 레벨로 제련할 수 있습니다. 제련 실패 시 1레벨 ~ 3레벨 아이템은 페널티가 없으며, 4레벨 부터는 아이템이 소멸합니다."""
+IDS_CLIENT_HELP_INC_000570,속성 제련
+IDS_CLIENT_HELP_INC_000571,속성 제련이란 특정 아이템에 속성카드를 사용하여 해당 속성의 능력을 부여하는 것을 말합니다. 각 아이템에는 한 개의 속성으로만 제련할 수 있습니다. 속성 제련을 할 수 있는 아이템은 무기와 슈트로 한정되어 있습니다.
+IDS_CLIENT_HELP_INC_000572,불 속성 제련
+IDS_CLIENT_HELP_INC_000573,"""제련시 불 카드를 사용하여 아이템에 불 능력을 부여하는 것을 말합니다. 무기의 경우 불 공격력이 상승되며, 방어구의 경우 바람 저항력이 상승되나 물 저항력이 감소됩니다."""
+IDS_CLIENT_HELP_INC_000574,물 속성 제련
+IDS_CLIENT_HELP_INC_000575,"""제련시 물 카드를 사용하여 아이템에 물 능력을 부여하는 것을 말합니다. 무기의 경우 물 공격력이 상승되며, 방어구의 경우 불 저항력이 상승되나 전기 저항력이 감소됩니다."""
+IDS_CLIENT_HELP_INC_000576,전기 속성 제련
+IDS_CLIENT_HELP_INC_000577,"""제련시 전기 카드를 사용하여 아이템에 전기 능력을 부여하는 것을 말합니다. 무기의 경우 전기 공격력이 상승되며, 방어구의 경우 물 저항력이 상승되나 땅 저항력이 감소됩니다."""
+IDS_CLIENT_HELP_INC_000578,바람 속성 제련
+IDS_CLIENT_HELP_INC_000579,"""제련시 바람 카드를 사용하여 아이템에 바람 능력을 부여하는 것을 말합니다. 무기의 경우 바람 공격력이 상승되며, 방어구의 경우 땅 저항력이 상승되나 불 저항력이 감소됩니다."""
+IDS_CLIENT_HELP_INC_000580,땅 속성 제련
+IDS_CLIENT_HELP_INC_000581,"""제련시 땅 카드를 사용하여 아이템에 땅 능력을 부여하는 것을 말합니다. 무기의 경우 땅 공격력이 상승되며, 방어구의 경우 전기 저항력이 상승되나 바람 저항력이 감소됩니다."""
+IDS_CLIENT_HELP_INC_000582,일반 제련
+IDS_CLIENT_HELP_INC_000583,일반 제련이란 아이템의 기본 능력치를 올리는 제련을 말합니다. 제련아이템 '오리칼쿰'을 사용하여 최대 +10 까지 제련을 할 수 있습니다. 무기와 방어구류에 제련을 할 수 있습니다.
+IDS_CLIENT_HELP_INC_000584,얼터멋 웨폰 제련
+IDS_CLIENT_HELP_INC_000585,+10 제련이 된 유니크 무기는 얼터멋 웨폰 변환을 통해 더욱 강력한 얼터멋 웨폰을 만들 수 있습니다. 이 얼터멋 웨폰도 기존 제련과 마찬가지로 +10까지 제련을 할 수 있으며 제련 아이템 '빛나는 오리칼쿰'을 사용합니다. 무기에만 제련을 할 수 있으며 실패하면 제련 수치에 관계 없이 아이템이 파괴됩니다. 제련 수치가 +6 이상이 되면 각종 능력치가 있는 보석 아이템을 합성할 수 있는 소켓이 생성되며 최대 5개의 소켓에 보석 아이템을 합성할 수 있습니다.
+IDS_CLIENT_HELP_INC_000586,
+IDS_CLIENT_HELP_INC_000587,
+IDS_CLIENT_HELP_INC_000588,
+IDS_CLIENT_HELP_INC_000589,
+IDS_CLIENT_HELP_INC_000590,
+IDS_CLIENT_HELP_INC_000591,
+IDS_CLIENT_HELP_INC_000592,
+IDS_CLIENT_HELP_INC_000593,
+IDS_CLIENT_HELP_INC_000594,
+IDS_CLIENT_HELP_INC_000595,
+IDS_CLIENT_HELP_INC_000596,건물
+IDS_CLIENT_HELP_INC_000597,"""프리프에서 필요한 각종 아이템을 제공, 처리해주고 각종 기능들을 지원해주는 건물들에 대한 설명입니다."""
+IDS_CLIENT_HELP_INC_000598,로드스타
+IDS_CLIENT_HELP_INC_000599,도시와 큰 장소에 있는 구조물로 생명의 기운을 다시 한곳으로 모아서 캐릭터를 부활시켜 주는 장소로 지정이 불가능 하며 죽었을 때 가장 인접한 로드스타로 이동하게 됩니다.
+IDS_CLIENT_HELP_INC_000600,로드라이트
+IDS_CLIENT_HELP_INC_000601,로드스타와 비슷하지만 대륙의 여러곳에 널리 분포되어 있고 임의로 죽었을 경우 돌아오는 곳으로 정할 수 있습니다.
+IDS_CLIENT_HELP_INC_000602,무기상점
+IDS_CLIENT_HELP_INC_000603,"""방랑자와 머서너리, 어시스트, 아크로뱃 등의 1차 직업군, 나이트, 블레이드, 링마스터, 빌포스터, 제스터, 레인저 등의 2차 직업군의 무기들을 판매하는 곳입니다."""
+IDS_CLIENT_HELP_INC_000604,방어구점
+IDS_CLIENT_HELP_INC_000605,"""방랑자, 머서너리, 어시스트, 아크로뱃의 방어에 필요한 각종 장비들을 판매하는 곳입니다."""
+IDS_CLIENT_HELP_INC_000606,매직상점
+IDS_CLIENT_HELP_INC_000607,"""매지션의 무기, 방어구, 마법 관련 아이템들을 판매하는 곳입니다."""
+IDS_CLIENT_HELP_INC_000608,음식점
+IDS_CLIENT_HELP_INC_000609,생명력의 회복에 도움이 되는 각종 음식들을 판매하는 장소입니다.
+IDS_CLIENT_HELP_INC_000610,잡화점
+IDS_CLIENT_HELP_INC_000611,화살이나 포스터 등을 판매하는 곳입니다.
+IDS_CLIENT_HELP_INC_000612,관공서
+IDS_CLIENT_HELP_INC_000613,"""개인 창고 이용, 길드 창고 이용, 수표와 같은 아이템 페린 판매 등의 업무를 취급하는 곳입니다."""
+IDS_CLIENT_HELP_INC_000614,스테이션
+IDS_CLIENT_HELP_INC_000615,"""비행체(에어크래프트), 비행 관련 상품(가속 연료 등) 판매와 비행 가이드를 제공하는 곳입니다."""
+IDS_CLIENT_HELP_INC_000616,듀얼
+IDS_CLIENT_HELP_INC_000617,"""플레이어 캐릭터 간의 대결을 말합니다. 무분별한 PK와 달리, 듀얼 존에서 상대방과의 합의 하에 이루어지는 PvP(Player Vs Player)를 말합니다."""
+IDS_CLIENT_HELP_INC_000618,명성
+IDS_CLIENT_HELP_INC_000619,듀얼에서 많은 승리를 거두면 명성이 올라가게 됩니다. 명성이 올라감에 따라 다양한 호칭을 부여받을 수 있습니다.
+IDS_CLIENT_HELP_INC_000620,길드 컴뱃 센터
+IDS_CLIENT_HELP_INC_000621,길드대전 및 1:1길드대전에 참가신청 및 대전을 진행할 수 있는 곳입니다. 멀티 1서버에서만 이용이 가능합니다.
+IDS_CLIENT_HELP_INC_000622,기타문의사항
+IDS_CLIENT_HELP_INC_000623,기타문의사항이 있으신 분들은 www.Flyff.com으로 접속하셔서 문의해주시면 됩니다. 즐거운 하루 되시기 바랍니다.
+IDS_CLIENT_HELP_INC_000624,뷰티샵
+IDS_CLIENT_HELP_INC_000625,머리모양과 머리색깔을 바꿀 수 있습니다. 머리모양과 머리색깔에 따라 각각 다른 가격을 지불하셔야 합니다.
+IDS_CLIENT_HELP_INC_000626,개인상점
+IDS_CLIENT_HELP_INC_000627,자신이 소지한 물품을 다른 플레이어에게 팔 수 있는 개인상점입니다. 자신이 판매하고자 하는 물품과 물품의 수량 및 단가를 정할 수 있습니다.
+IDS_CLIENT_HELP_INC_000628,Start 메뉴에서 개인 상점 메뉴를 선택하면 개인 상점 창이 출력됩니다.
+IDS_CLIENT_HELP_INC_000629,인벤토리 창에서 판매하고자 하는 물건을 드래그하여 개인 상점의 판매목록 창에 옮깁니다.
+IDS_CLIENT_HELP_INC_000630,드래그 후에 판매 개수와 판매 가격을 정할 수 있습니다.
+IDS_CLIENT_HELP_INC_000631,상점 이름 창에 상점 이름을 적고 OK 버튼을 누르면 판매를 시작할 수 있습니다.
+IDS_CLIENT_HELP_INC_000632,길드생성
+IDS_CLIENT_HELP_INC_000633,길드는 캐릭터 레벨이 40이 되었을 때 세인시티의 관공서 NPC 헬레나를 통해 생성 할 수 있으며 관련된 퀘스트를 수행하면 길드가 생성되며 자신의 파티원들이 모두 길드멤버로 됩니다.
+IDS_CLIENT_HELP_INC_000634,길드성장
+IDS_CLIENT_HELP_INC_000635,길드가 성장하기 위해서는 공헌도와 공헌페냐가 필요하며 이것은 길드마스터 만이 아닌 길드멤버들의 길드창고를 통한 길드지원으로 더욱 더 빠르게 성장 할 수 있습니다. 공헌도는 길드창고에 전리품을 지원하면 증가하며 페냐를 지원하면 공헌페냐가 증가합니다. 공헌도와 공헌페냐가 일정 수치가 되면 길드레벨이 상승합니다.
+IDS_CLIENT_HELP_INC_000636,길드가입
+IDS_CLIENT_HELP_INC_000637,길드의 가입은 길드 최초 생성시에는 길드마스터만이 가능하며 길드마스터가 주는 권한에 의해 다른 길드멤버들도 타인에게 길드가입의사를 물어볼 수 있습니다. 길드가입 권유는 극단초청 방식과 동일합니다.
+IDS_CLIENT_HELP_INC_000638,길드해체
+IDS_CLIENT_HELP_INC_000639,길드창 길드정보탭의 길드해체를 의미하는 Dismiss 버튼을 누르면 되며 이는 길드마스터만 사용이 가능하며 사용하면 다시 길드를 생성하기 위해서는 2일이 지난 후에 다시 생성이 가능합니다.
+IDS_CLIENT_HELP_INC_000640,멤버관리
+IDS_CLIENT_HELP_INC_000641,"""멤버의 관리는 길드창의 멤버관리 탭을 통해서 이루어지며 길드멤버의 호칭 상승, 호칭 하락, 등급 상승, 등급 하락, 별칭 부여, 길드 탈퇴, 길드 마스터 변경 등의 기능을 사할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000642,호칭관리
+IDS_CLIENT_HELP_INC_000643,"""호칭관리는 길드창의 호칭관리탭을 통해서 이루어지며 길드호칭에 따른 각종 권한들을 설정합니다. 호칭, 등급, 가입, 페냐, 아이템 권한에 대한 설정을 지정할 수 있으며 각 호칭들에 대해 하루에 한 번 지급되는 월급 설정을 할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000644,공지사항
+IDS_CLIENT_HELP_INC_000645,공지사항은 길드창의 길드정보탭에 있는 Notice 버튼을 눌러 작성할 수 있습니다. 길드공지설정창에서 New를 선택하여 원하는 내용을 기입 후 Start를 누르면 됩니다. 게시중인 공지의 내용을 수정하려면 Edit를 눌러 수정하시면 됩니다. 이 기능은 길드마스터만 사용할 수 있습니다.
+IDS_CLIENT_HELP_INC_000646,길드로고
+IDS_CLIENT_HELP_INC_000647,길드로고는 길드마스터가 단 한번만 설정할 수 있는 것으로 길드를 나타내는 아이콘으로 사용됩니다. 길드정보탭의 Logo 버튼을 통해서 원하는 로고를 선택하면 됩니다.
+IDS_CLIENT_HELP_INC_000648,길드창고
+IDS_CLIENT_HELP_INC_000649,길드창고는 각 멀티서버 1에서만 이용할 수 있습니다. 길드창고에 아이템이나 페냐를 넣는 것은 누구나 가능하지만 길드창고에서 아이템 및 페냐를 가져갈 수 있는 것은 호칭에 의해 권한을 부여받은 길드원만 가능합니다. Suppot 버튼은 길드의 성장에 도움을 주기위해 경험치나 페냐를 지원하는 것이며 Cloak 버튼은 길드의 로고가 들어가 있는 망토를 제공합니다. 길드창고 기록창 버튼을 클릭하면 길드창고에서 아이템 및 페냐 이동에 대한 내역이 출력되며 길드마스터와 킹핀급의 권한을 가진 길드원만 열람이 가능합니다.
+IDS_CLIENT_HELP_INC_000650,자동가이드
+IDS_CLIENT_HELP_INC_000651,자동가이드는 필요한 정보를 레벨에 맞게 자동으로 보여주는 기능입니다.
+IDS_CLIENT_HELP_INC_000652,보이기
+IDS_CLIENT_HELP_INC_000653,"""자동가이드의 보이기, 않보이기 설정은 캐릭터 생성시 결정하거나 스타트-설정-옵션에서 '모든 기능 사용', '부분 기능 사용', '사용 안함' 중에서 선택하시면 됩니다."""
+IDS_CLIENT_HELP_INC_000654,숨기기
+IDS_CLIENT_HELP_INC_000655,"""자동가이드를 숨기려면 인포팡을 오른쪽 클릭하여 숨기기를 선택하거나, 스타트-설정-옵션에서 부분 기능 사용 혹은 사용 안함을 선택하시면 됩니다."""
+IDS_CLIENT_HELP_INC_000656,유저간 전투
+IDS_CLIENT_HELP_INC_000657,플레이어 캐릭터 간의 대결을 말합니다.
+IDS_CLIENT_HELP_INC_000658,PvP
+IDS_CLIENT_HELP_INC_000659,플레이어 캐릭터 간의 합의 하에 이루어지는 대결을 말합니다. PVP 명성과 PVP 포인트에 영향을 줍니다.
+IDS_CLIENT_HELP_INC_000660,PvP 신청
+IDS_CLIENT_HELP_INC_000661,"""PvP 신청은 자신이 대전을 원하는 유저를 클릭한 후, ALT+왼쪽 클릭을 한 후, 듀얼 신청 메뉴를 선택하여 상대 유저가 수락할 경우 그 유저와 PvP를 시작할 수 있습니다."""
+IDS_CLIENT_HELP_INC_000662,
+IDS_CLIENT_HELP_INC_000663,PvP 결과와 명성
+IDS_CLIENT_HELP_INC_000664,PvP 전적에 의해서 PVP 명성과 PVP 포인트가 변화합니다.
+IDS_CLIENT_HELP_INC_000665,
+IDS_CLIENT_HELP_INC_000666,
+IDS_CLIENT_HELP_INC_000667,
+IDS_CLIENT_HELP_INC_000668,
+IDS_CLIENT_HELP_INC_000669,
+IDS_CLIENT_HELP_INC_000670,
+IDS_CLIENT_HELP_INC_000671,
+IDS_CLIENT_HELP_INC_000672,
+IDS_CLIENT_HELP_INC_000673,
+IDS_CLIENT_HELP_INC_000674,
+IDS_CLIENT_HELP_INC_000675,
+IDS_CLIENT_HELP_INC_000676,
+IDS_CLIENT_HELP_INC_000677,
+IDS_CLIENT_HELP_INC_000678,
+IDS_CLIENT_HELP_INC_000679,
+IDS_CLIENT_HELP_INC_000680,
+IDS_CLIENT_HELP_INC_000681,
+IDS_CLIENT_HELP_INC_000682,
+IDS_CLIENT_HELP_INC_000683,서버 분류
+IDS_CLIENT_HELP_INC_000684,각각의 서버군에 따라 멀티 1서버와 멀티 2서버 두 서버로 나뉩니다. 멀티 2서버는 길드창고 이용이나 길드대전 등 일부 기능이 지원되지 않으며 그 외에 사항은 멀티 1서버와 동일합니다.
+IDS_CLIENT_HELP_INC_000685,타우루스 서버는 PK서버로 15세 이상만 이용이 가능합니다.
+IDS_CLIENT_HELP_INC_000686,
+IDS_CLIENT_HELP_INC_000687,
+IDS_CLIENT_HELP_INC_000688,
+IDS_CLIENT_HELP_INC_000689,
+IDS_CLIENT_HELP_INC_000690,
+IDS_CLIENT_HELP_INC_000691,
+IDS_CLIENT_HELP_INC_000692,
+IDS_CLIENT_HELP_INC_000693,
+IDS_CLIENT_HELP_INC_000694,
+IDS_CLIENT_HELP_INC_000695,
+IDS_CLIENT_HELP_INC_000696,
+IDS_CLIENT_HELP_INC_000697,
+IDS_CLIENT_HELP_INC_000698,
+IDS_CLIENT_HELP_INC_000699,
+IDS_CLIENT_HELP_INC_000700,
+IDS_CLIENT_HELP_INC_000701,
+IDS_CLIENT_HELP_INC_000702,
+IDS_CLIENT_HELP_INC_000703,
+IDS_CLIENT_HELP_INC_000704,
+IDS_CLIENT_HELP_INC_000705,
+IDS_CLIENT_HELP_INC_000706,
+IDS_CLIENT_HELP_INC_000707,
+IDS_CLIENT_HELP_INC_000708,
+IDS_CLIENT_HELP_INC_000709,

@@ -19,8 +19,6 @@
 [Dd]ata/ResClient/
 [Dd]ata/Resource/Model/
 [Dd]ata/Resource/World/**
-![Dd]ata/Resource/World/*/
-![Dd]ata/Resource/World/*/*.strings
 [Dd]ata/Resource/World/*-bkp/**
 [Dd]ata/*.exe
 [Dd]ata/*.dll
@@ -323,3 +321,4 @@ compile_commands.json
 [Dd]ata/Resource/regInfo.dat
 [Dd]ata/Resource/resolution
 [Dd]ata/Program/WorldDialog.txt
+![Dd]ata/Resource/Text/*/Client/
