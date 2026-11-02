@@ -178,7 +178,7 @@ void CWndInventoryItem::SetSelectedButtonFromItemSlot()
 // Refreshes the item list ( general )
 // param	: void
 // return	: success / failure
-// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+// Description		: Items are currently created in a one-dimensional array... so we have to access the matching array index
 //			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Normal()
@@ -209,7 +209,7 @@ bool CWndInventoryItem::UpdateItemList_Normal()
 // Refreshes the item list ( pet )
 // param	: void
 // return	: success / failure
-// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+// Description		: Items are currently created in a one-dimensional array... so we have to access the matching array index
 //			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Pet()
@@ -240,7 +240,7 @@ bool CWndInventoryItem::UpdateItemList_Pet()
 // Refreshes the item list ( costume )
 // param	: void
 // return	: success / failure
-// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+// Description		: Items are currently created in a one-dimensional array... so we have to access the matching array index
 //			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Costume()
@@ -271,7 +271,7 @@ bool CWndInventoryItem::UpdateItemList_Costume()
 // Refreshes the item list ( quest )
 // param	: void
 // return	: success / failure
-// Description		: Items are currently created in a one-dimensional array... damn.. so we have to access the matching array index
+// Description		: Items are currently created in a one-dimensional array... so we have to access the matching array index
 //			  to fetch the item and put it in.
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::UpdateItemList_Quest()

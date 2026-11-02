@@ -1890,7 +1890,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 			CWorld* pWorld = pAttacker->GetWorld( );
 			if( NULL == pWorld )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Fuck!!" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Attacker has no world" ) );
 				return;
 			}
 			
@@ -3370,7 +3370,7 @@ void CDPClient::OnSetPointParam( OBJID objid, CAr & ar )
 	{
 		if( nValue < 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, "FUCKING!! nValue %d", nValue );
+			FLERROR_LOG( PROGRAM_NAME, "Invalid negative nValue %d", nValue );
 		}
 
 		pMover->SetPointParam( nDstParameter, nValue );

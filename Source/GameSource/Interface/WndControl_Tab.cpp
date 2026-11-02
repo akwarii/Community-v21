@@ -184,7 +184,7 @@ CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
 	CRect rtRect( 0, 0 ,0 ,0 );
 	
 	rtRect = GetWindowRect();
-	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh) damn...
+	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh)...
 
 	return rtRect;
 }
@@ -708,7 +708,7 @@ void CWndTabCtrl::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFOR
 {
 	CRect rtRect = GetWindowRect( TRUE );
 	rtRect += ( m_pParentWnd->GetClientRect( TRUE ).TopLeft() - m_pParentWnd->GetWindowRect( TRUE ).TopLeft() );
-	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh) damn...
+	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh)...
 
 	AdditionalSkinTexture_Background( rtRect, pDest, sizeSurface, d3dFormat );
 }

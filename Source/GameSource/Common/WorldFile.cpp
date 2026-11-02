@@ -1071,7 +1071,7 @@ void	CWorld::DeleteObjects()
 		if( CObj::m_pObjHighlight == pObj )
 			CObj::m_pObjHighlight = NULL;
 		// Is it an object being output on screen.
-		if( pObj->m_ppViewPtr )					//sun : (Sometimes) pObj->m_ppViewPtr is already deleted. Lots of problems, damn it
+		if( pObj->m_ppViewPtr )					//sun : (Sometimes) pObj->m_ppViewPtr is already deleted. Lots of problems
 		{										//There is a problem in the object deletion process. Something is tangled somewhere; I have no time or motivation to trace it.
 			// If so, delete itself from the screen output array
 			*pObj->m_ppViewPtr = NULL;	

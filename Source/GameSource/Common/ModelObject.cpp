@@ -984,7 +984,7 @@ SetDiffuse( 1.0, 1.0, 1.0 );
 SetAmbient( 1.0, 1.0, 1.0 );
 
 Check whether you called these before rendering!!!!!!!!!!!!!!!!!!!!! Aaargh!
-What a damn ordeal!
+What an ordeal!
 
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
  */
@@ -2334,7 +2334,7 @@ void CModelObject::RenderParticle_New( CPartsWeaponEffect* pEffect, int nParts, 
 		return;
 
 	//Hmm, the part is set to the right hand but there is a problem when the actual model is worn in the left hand.
-	//Even though it is actually worn in LHAND, it is set as RWEAPON and hardcoded internally to attach to the left hand. -_-fuck
+	//Even though it is actually worn in LHAND, it is set as RWEAPON and hardcoded internally to attach to the left hand. -_-
 	if( ik3_kind == IK3_BOW )
 		nParts = PARTS_LWEAPON;
 

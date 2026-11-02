@@ -291,7 +291,7 @@ void CWndNeuz::OnInitialUpdate()
 	if( IsWndStyle( WBS_CAPTION ) )
 	{ 
 		m_wndTitleBar.Create( WBS_CHILD | WBS_DOCKING | WBS_NODRAWFRAME | WBS_NOFRAME, CRect(0,0,0,0), this, 100000 );
-		m_wndTitleBar.SetTitle( "fuck" );
+		m_wndTitleBar.SetTitle( "Title" );
 		m_wndTitleBar.Replace(); 
 	}
 //	m_wndButton.Create("OK",0,CRect(0,0,0+size.cx,0+size.cy),this,IDOK);//,m_pSprPack,9);

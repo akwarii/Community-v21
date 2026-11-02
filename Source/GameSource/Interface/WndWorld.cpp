@@ -7436,7 +7436,7 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			{
 				m_timerFocusAttack.Reset();
 				//static int a; a++;
-				//FLTRACE_LOG( PROGRAM_NAME, _T( "fuck %d" ), a );
+				//FLTRACE_LOG( PROGRAM_NAME, _T( "debug %d" ), a );
 			}
 			m_dwPowerTick = ::GetTickCount();
 		}

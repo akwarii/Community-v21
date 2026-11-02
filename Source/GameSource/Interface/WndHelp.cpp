@@ -67,7 +67,7 @@ BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			g_WndMng.OpenChat();
 			break;
 		case 3:
-			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"fuck");
+			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"Not supported");
 			break;
 		case 9:
 			g_WndMng.OpenCustomBox("Exit?",new CWndExitBox);
@@ -255,7 +255,7 @@ BOOL CWndHelpFAQ::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			g_WndMng.OpenChat();
 			break;
 		case 3:
-			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"fuck");
+			g_clientMsg.PutMessage(&g_Neuz.m_2DRender,0xffffffff,"Not supported");
 			break;
 		case 9:
 			g_WndMng.OpenCustomBox("Exit?",new CWndExitBox);

@@ -997,7 +997,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 			{
 				// When the window size is not evenly divisible by the background texture size 
 				// Move the bottom line and the line just above it up to match the background texture size
-				// A bug? Only adding + 4 makes the size fit... damn, I will find the cause and fix it later.
+				// A bug? Only adding + 4 makes the size fit... I will find the cause and fix it later.
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,

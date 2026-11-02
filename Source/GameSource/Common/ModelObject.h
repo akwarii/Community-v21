@@ -329,7 +329,7 @@ public:
 	}	// Does the current frame have a sound attribute?
 	MOTION_ATTR *IsAttrSound( float fNumFrm ) 
 	{ 
-		if( m_pMotion)	//gmpbigsun: If m_pMotion is NULL, shit ..
+		if( m_pMotion)	//gmpbigsun: If m_pMotion is NULL, we have a problem ..
 			return m_pMotion->IsAttrSound( m_fFrameOld, fNumFrm ); 	// Does frame nNumFrm have a sound attribute?
 		return NULL;
 	}

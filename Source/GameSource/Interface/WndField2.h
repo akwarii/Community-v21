@@ -1034,7 +1034,7 @@ protected:
 	BOOL m_bLevel;		// FALSE : descending, TRUE : ascending
 	BOOL m_bPrice;		// FALSE : descending, TRUE : ascending
 	BOOL m_bEachPrice;	// FALSE : descending, TRUE : ascending
-	BOOL m_bSeller;		// FUCK
+	BOOL m_bSeller;		// Whether the player is the seller
 
 	int m_nSelected;
 	BOOL m_bReceivedData; //Data was received after the search request.

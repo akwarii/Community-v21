@@ -373,7 +373,7 @@ FLOAT	CWorld::GetItemHeight( const D3DXVECTOR3 & vPos )
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorUnder( &vOut, vPos, vEnd, pObj->GetMatrixWorld(), &vIntersect ) == TRUE )
 			{
 				if( vIntersect.y > fMaxY )
-					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it very slow.
 			}
 		}
 	}
@@ -1107,7 +1107,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 					{
 						if( vIntersect.y > fMaxY )
 						{
-							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
+							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it very slow.
 							*pOut = vOut;
 							*ppObj = pObj;			// Collided object.
 						}
@@ -1129,7 +1129,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it very slow.
 					*pOut = vOut;
 					*ppObj = pObj;			// Collided object.
 				}
@@ -1149,7 +1149,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
+					fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it very slow.
 					*pOut = vOut;
 					*ppObj = pObj;			// Collided object.
 				}
@@ -1242,7 +1242,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 					{
 						if( vIntersect.y > fMaxY )
 						{
-							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it damn slow.
+							fMaxY = vIntersect.y;	// Use the highest value among colliding polygons.... this made it very slow.
 							*pOut = vOut;
 							*pObjColl = pObj;			// Collided object.
 						}
@@ -1266,7 +1266,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it damn slow.
+					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it very slow.
 					*pOut = vOut;
 					*pObjColl = pObj;	// Collided object.
 				}
@@ -1288,7 +1288,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 			{
 				if( vIntersect.y > fMaxY )
 				{
-					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it damn slow.
+					fMaxY = vIntersect.y;	// // Use the highest value among colliding polygons.... this made it very slow.
 					*pOut = vOut;
 					*pObjColl = pObj;	// Collided object.
 				}

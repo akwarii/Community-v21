@@ -364,7 +364,7 @@ int CCoupleProperty::GetLevel( int nExperience )
 
 VS& CCoupleProperty::GetSkill( int nLevel )
 {
-	//What crap is this... fixed it for now.
+	//Odd behavior here... fixed it for now.
 	static VS kTemp;
 
 	if( nLevel < 1 )

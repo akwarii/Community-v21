@@ -51,7 +51,7 @@ Command _table[] =
 
 void CParser::SntxErr( LPCTSTR /*lpszHeader*/, int /*error*/)
 {
-	throw "fuck";
+	throw "Syntax error";
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////

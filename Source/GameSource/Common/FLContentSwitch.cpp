@@ -178,7 +178,7 @@ BOOL FLContentSwitch::Init( )
 	BOOL bCheckOK = m_kContent.CheckUserContent();
 	if( FALSE == bCheckOK )
 	{
-		AfxMessageBox( "[FLContentSwitch]FUCK! Content initialize error, terminate the neuz" );
+		AfxMessageBox( "[FLContentSwitch] Content initialize error, terminate the neuz" );
 		PostQuitMessage( 0 );	
 	}
 
@@ -223,7 +223,7 @@ void FLContentSwitch::SetupAllContent( )
 
 	if( CT_MAX > m_kContent.GetSize_BaseContent( ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "FUCK! Not registered all contents" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Not registered all contents" ) );
 		PostQuitMessage( 0 );
 	}
 }

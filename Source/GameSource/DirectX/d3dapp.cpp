@@ -1908,7 +1908,7 @@ HRESULT CD3DApplication::DisplayErrorMsg( HRESULT hr, DWORD dwType )
 #ifdef __CLIENT
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), strMsg );
 #endif
-		if( hr != D3DAPPERR_RESETFAILED && bDefault == FALSE )		// Reset errors occur too often, so don't send them. Damn.
+		if( hr != D3DAPPERR_RESETFAILED && bDefault == FALSE )		// Reset errors occur too often, so don't send them.
 		{
 			FLERROR_LOG( PROGRAM_NAME, strMsg );
 			int *p = NULL;

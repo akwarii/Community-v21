@@ -7686,7 +7686,7 @@ int _GetHeadQuest( const int nQuest )
 
 		if( ++nMaxLoop > 20 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "FUCK! Cannot find headquest!!!! questindex:%d" ), pProp->m_wId );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find headquest!!!! questindex:%d" ), pProp->m_wId );
 			pProp = NULL;
 		}
 	}
