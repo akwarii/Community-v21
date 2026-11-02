@@ -1548,15 +1548,15 @@
 			>
 		</File>
 		<File
-			RelativePath="..\..\NeuroSpace\Resource\Shadow.vsh"
+			RelativePath="..\..\NeuroSpace\Resource\Shader\Shadow.vsh"
 			>
 		</File>
 		<File
-			RelativePath="..\..\NeuroSpace\Resource\skining.vsh"
+			RelativePath="..\..\NeuroSpace\Resource\Shader\skining.vsh"
 			>
 		</File>
 		<File
-			RelativePath="..\..\NeuroSpace\Resource\skining2.vsh"
+			RelativePath="..\..\NeuroSpace\Resource\Shader\skining2.vsh"
 			>
 		</File>
 		<File

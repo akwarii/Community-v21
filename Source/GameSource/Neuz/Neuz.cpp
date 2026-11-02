@@ -369,7 +369,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	if( ( m_dwCreateFlags & D3DCREATE_SOFTWARE_VERTEXPROCESSING ) || ( m_dwCreateFlags & D3DCREATE_MIXED_VERTEXPROCESSING ) ||
 		m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
 	{
-		CreateSkinningVS( m_pd3dDevice, _T("skining2.vsh") );
+		CreateSkinningVS( m_pd3dDevice, _T("Shader/skining2.vsh") );
 		FLERROR_LOG( PROGRAM_NAME, _T( "CreateSkinningVS OK" ) );
 	}
 
@@ -1953,7 +1953,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	LPD3DXBUFFER	pErr = NULL;
 
 #ifdef _DEBUG
-	if( FAILED(hr = D3DXCreateEffectFromFile( m_pd3dDevice, "hlsl.fx", NULL, NULL, 0, NULL, &m_pEffect, &pErr )))
+	if( FAILED(hr = D3DXCreateEffectFromFile( m_pd3dDevice, "Shader/hlsl.fx", NULL, NULL, 0, NULL, &m_pEffect, &pErr )))
 #else //_DEBUG
 	if( FAILED(hr = D3DXCreateEffectFromResource( D3DDEVICE, NULL, MAKEINTRESOURCE(IDR_DATA3), NULL, NULL, 0, NULL, &m_pEffect, &pErr )))
 #endif //_DEBUG

@@ -1564,14 +1564,14 @@ HRESULT CColaView::RestoreDeviceObjects()
     {
 #ifdef	__X2LINK
 //		hr = CreateSkinningVS( m_pd3dDevice, _T("../NEUROSPACE/resource/skining2.vsh") );
-		hr = CreateSkinningVS( m_pd3dDevice, _T("skining2.vsh") );
+		hr = CreateSkinningVS( m_pd3dDevice, _T("Shader/skining2.vsh") );
 		if( FAILED(hr) )
 			Error( "RestoreDeviceObjects : CreateSkinningVS 에러" );
 #else
-		CreateSkinningVS( m_pd3dDevice, _T("skining.vsh") );
+		CreateSkinningVS( m_pd3dDevice, _T("Shader/skining.vsh") );
 #endif
 #ifdef __SHADOW
-		hr = CreateShadowVS( m_pd3dDevice, _T("Shadow.vsh") );
+		hr = CreateShadowVS( m_pd3dDevice, _T("Shader/Shadow.vsh") );
 		if( FAILED(hr) )
 			Error( "RestoreDeviceObjects : CreateShadowVS 에러" );
 #endif

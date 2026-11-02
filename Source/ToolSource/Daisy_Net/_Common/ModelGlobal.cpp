@@ -1728,18 +1728,18 @@ void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferForm
 	
 #ifdef __XGLARE2
 
-	hr = g_BlurVS.Create( pd3dDevice, "blur.vs", D3DFVF_XYZRHW | D3DFVF_TEX1 );
+	hr = g_BlurVS.Create( pd3dDevice, "Shader/blur.vs", D3DFVF_XYZRHW | D3DFVF_TEX1 );
 	if( FAILED(hr) )
 	{
 		Message( "blur.vs 읽기 실패" );
 	}
-	hr = g_BlurPS.Create( pd3dDevice, "blur.ps" );
+	hr = g_BlurPS.Create( pd3dDevice, "Shader/blur.ps" );
 	if( FAILED(hr) )
 	{
 		Message( "blur.ps 읽기 실패" );
 	}
 #else
-	g_ShaderBlur.LoadEffect( pd3dDevice, "blur.fx" );
+	g_ShaderBlur.LoadEffect( pd3dDevice, "Shader/blur.fx" );
 	
 #endif // xGlare2	
 

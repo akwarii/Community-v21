@@ -1321,9 +1321,9 @@ HRESULT CWorldView::RestoreDeviceObjects()
         m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
     {
 #ifdef	__X2LINK
-		CreateSkinningVS( m_pd3dDevice, MakePath( _T( "" ), _T( "skining2.vsh" ) ) );
+		CreateSkinningVS( m_pd3dDevice, MakePath( _T( "" ), _T( "Shader/skining2.vsh" ) ) );
 #else
-		CreateSkinningVS( m_pd3dDevice, MakePath( _T( "" ), _T( "skining.vsh" ) ) );
+		CreateSkinningVS( m_pd3dDevice, MakePath( _T( "" ), _T( "Shader/skining.vsh" ) ) );
 #endif
     }
 #endif

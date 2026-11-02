@@ -1953,7 +1953,7 @@ void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferForm
 	hr = m_Surface[1].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );
 	if( FAILED(hr) )	return;
 
-	g_ShaderBlur.LoadEffect( pd3dDevice, "blur.fx" );
+	g_ShaderBlur.LoadEffect( pd3dDevice, "Shader/blur.fx" );
 
 	m_bActive = TRUE;
 	m_pd3dDevice = pd3dDevice;

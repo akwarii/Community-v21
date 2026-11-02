@@ -502,8 +502,8 @@ HRESULT CSFXEditorView::RestoreDeviceObjects()
     if( ( m_dwCreateFlags & D3DCREATE_SOFTWARE_VERTEXPROCESSING ) || ( m_dwCreateFlags & D3DCREATE_MIXED_VERTEXPROCESSING ) ||
         m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
     {
-		//CreateSkinningVS( m_pd3dDevice, _T("skining.vsh") );
-		CreateSkinningVS( m_pd3dDevice, _T("skining2.vsh") );
+		//CreateSkinningVS( m_pd3dDevice, _T("Shader/skining.vsh") );
+		CreateSkinningVS( m_pd3dDevice, _T("Shader/skining2.vsh") );
     }
 
 	m_2DRender.RestoreDeviceObjects(&m_d3dsdBackBuffer);
