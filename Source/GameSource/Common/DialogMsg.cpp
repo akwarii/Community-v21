@@ -851,7 +851,7 @@ void CDialogMsg::RemoveVendorMessage(CObj *pObj)
 bool CDialogMsg::LoadEmotion()
 {
 	CScript script;
-	if( script.Load( "textEmotion.txt" ) == FALSE )
+	if( script.Load( "Window/textEmotion.txt" ) == FALSE )
 		return FALSE;
 
 	memset( m_EmiticonCmd, 0, sizeof(m_EmiticonCmd) );
@@ -863,7 +863,7 @@ bool CDialogMsg::LoadEmotion()
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "textEmotion.txt count does not match" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Window/textEmotion.txt count does not match" ) );
 			return FALSE;
 		}
 

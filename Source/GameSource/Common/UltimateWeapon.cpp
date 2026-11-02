@@ -33,7 +33,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 {
 	CScanner s;
 
-	if( !s.Load( "Ultimate_GemAbility.txt" ) )
+	if( !s.Load( "ItemData/Ultimate_GemAbility.txt" ) )
 		return FALSE;
 
 	s.GetToken();
@@ -580,7 +580,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		nProb = m_nUni2UltiProb;
 		strTemp = "ULTIMATE_";
 	}
-	// The value in propItem.txt -> dwReferTarget2 (reference target 2) becomes the conversion probability.
+	// The value in ItemData/propItem.txt -> dwReferTarget2 (reference target 2) becomes the conversion probability.
 	// If there is no value, the value defined in ItemData/Ultimate_UltimateWeapon.txt becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;

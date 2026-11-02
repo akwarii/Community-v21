@@ -326,20 +326,20 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == _T( "propMover" ) )
 		{	
 			scanner.GetToken();	
-			if( !LoadPropMover( "propMover.txt" ) )
+			if( !LoadPropMover( "Mover/propMover.txt" ) )
 				return FALSE;
 		}
 		else if( scanner.Token == _T( "propCtrl" ) )
 		{
 			scanner.GetToken();
 
-			LoadPropCtrl( "propCtrl.txt", &m_aPropCtrl );
+			LoadPropCtrl( "Mover/propCtrl.txt", &m_aPropCtrl );
 		}
 		else
 		if( scanner.Token == _T( "propItem" ) )
 		{	
 			scanner.GetToken();	
-			LoadPropItem( "propItem.txt", &m_aPropItem );
+			LoadPropItem( "ItemData/propItem.txt", &m_aPropItem );
 			OnAfterLoadPropItem();
 		}
 		else

@@ -182,9 +182,9 @@ bool	FLExchange::LoadScript()
 {
 	CScanner kScanner;
 
-	if( kScanner.Load( "Exchange_Script.txt" ) == FALSE )
+	if( kScanner.Load( "ItemData/Exchange_Script.txt" ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ Exchange_Script.txt LOAD FAILED. ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Exchange_Script.txt LOAD FAILED. ]" ) );
 		return false;
 	}
 

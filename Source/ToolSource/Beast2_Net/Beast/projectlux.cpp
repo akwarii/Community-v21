@@ -437,7 +437,7 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 }
 
 
-// propMoverEx.script吝 AI {} 喉钒 贸府何.
+// Mover/propMoverEx.script吝 AI {} 喉钒 贸府何.
 BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	script.GetToken();		// {

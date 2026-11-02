@@ -23,9 +23,15 @@ CString GetLangFileName( int nLang, int nType )
 
 	CString fileName = CString( "Language/" ) + file[nType];
 
-	fileName	= fileName + CLangMan::GetInstance()->GetLangData( nLang )->szFileName;
+	CString strLanguageFile	= fileName + CLangMan::GetInstance()->GetLangData( nLang )->szFileName;
 
-	return fileName;
+	// a language without its own file uses the English one (same fallback as the text catalog)
+	CResFile kProbe;
+	if( kProbe.Open( strLanguageFile, "rb" ) == FALSE )
+		return fileName + CLangMan::GetInstance()->GetLangData( LANG_USA )->szFileName;
+
+	kProbe.Close();
+	return strLanguageFile;
 }
 
 BOOL CProject::LoadJobItem( LPCTSTR lpszFileName )

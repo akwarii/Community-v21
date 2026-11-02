@@ -405,7 +405,7 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 }
 
 
-// AI {} block handling in propMoverEx.script.
+// AI {} block handling in Mover/propMoverEx.script.
 BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	script.GetToken();		// {

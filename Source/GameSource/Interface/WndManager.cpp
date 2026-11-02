@@ -669,7 +669,7 @@ void CWndMgr::DestroyApplet()
 
 BOOL CWndMgr::Initialize(CWndBase* pParentWnd)
 {
-	CWndBase::m_resMng.Load( "resdata.script" );
+	CWndBase::m_resMng.Load( "Window/resdata.script" );
 	Create( WBS_NOFRAME | WBS_MANAGER | WBS_NODRAWFRAME, CRect( 0, 0, CLIENT_WIDTH, CLIENT_HEIGHT/* - TASKBAR_HEIGHT*/ ), pParentWnd, 100 );
 	return TRUE;
 }

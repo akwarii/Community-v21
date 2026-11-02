@@ -321,7 +321,7 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ WorldName Not found in <World.script> (ex : WI_WORLD_TEST   \"WdTest\")]" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ WorldName Not found in <WorldData/World.script> (ex : WI_WORLD_TEST   \"WdTest\")]" ) );
 			}
 		}
 		else

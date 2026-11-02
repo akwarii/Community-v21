@@ -1041,7 +1041,7 @@ bool CDialogMsg::LoadEmotion()
 {
 #ifdef __YEMOTICON_0223
 	CScript script;
-	if( script.Load( "textEmotion.txt" ) == FALSE )
+	if( script.Load( "Window/textEmotion.txt" ) == FALSE )
 		return FALSE;
 
 	memset( m_EmiticonCmd, 0, sizeof(EmticonCmd)*MAX_EMOTICON_NUM );
@@ -1053,7 +1053,7 @@ bool CDialogMsg::LoadEmotion()
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			Error( "textEmotion.txt 갯수가 맞지 않음" );
+			Error( "Window/textEmotion.txt 갯수가 맞지 않음" );
 			return FALSE;
 		}
 

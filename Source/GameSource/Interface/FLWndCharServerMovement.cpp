@@ -41,9 +41,9 @@ void CFLWndCharServerMovement_Warning::OnInitialUpdate()
 	}
 
 	CScript scanner;
-	if( scanner.Load( "servermoveinfo.script" ) == FALSE )
+	if( scanner.Load( "WorldData/servermoveinfo.script" ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "NoFile : [servermoveinfo.script]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "NoFile : [WorldData/servermoveinfo.script]" ) );
 		return;
 	}
 

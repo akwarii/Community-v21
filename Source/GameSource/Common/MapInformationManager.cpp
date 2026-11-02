@@ -345,7 +345,7 @@ BOOL CMapInformationManager::LoadPropMapComboBoxData( void )
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_NPCNameVector );
 
 	CScript script;
-	if( script.Load( _T( "propMapComboBoxData.script" ) ) == FALSE )
+	if( script.Load( _T( "Window/propMapComboBoxData.script" ) ) == FALSE )
 	{
 		return FALSE;
 	}

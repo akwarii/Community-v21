@@ -2,9 +2,9 @@
 /*
 /*
 This script is where the items dropped by all monsters are set.
-The format is the same as Dropitem() used in propMoverEx.script.
+The format is the same as Dropitem() used in Mover/propMoverEx.script.
 The maximum count is tied to the monster's Dropitem() count, so do not set too many
-Dropitem() entries at a specific level. Like propMoverEx.script, this item drop 
+Dropitem() entries at a specific level. Like Mover/propMoverEx.script, this item drop 
 compares the monster and character levels and lowers the chance if the monster's level is lower.
 
 Format)

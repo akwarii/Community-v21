@@ -322,7 +322,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == _T( "propTroupeSkill" ) )
 		{	
 			scanner.GetToken();	
-			LoadPropItem( "propTroupeSkill.txt", &m_aPartySkill );
+			LoadPropItem( "SkillData/propTroupeSkill.txt", &m_aPartySkill );
 		}
 		else
 		if( scanner.Token == _T( "propCard" ) )
@@ -382,7 +382,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == _T( "propSkill" ) )
 		{	
 			scanner.GetToken();	
-			LoadPropItem( "propSkill.txt", &m_aPropSkill );
+			LoadPropItem( "SkillData/propSkill.txt", &m_aPropSkill );
 			ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
 			// 각각의 스킬을 정렬해서 배열에 담자 
 			for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
@@ -458,21 +458,21 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == _T( "propMover" ) )
 		{	
 			scanner.GetToken();	
-			if( !LoadPropMover( "propMover.txt" ) )
+			if( !LoadPropMover( "Mover/propMover.txt" ) )
 				return FALSE;
 		}
 		else if( scanner.Token == _T( "propCtrl" ) )
 		{
 			scanner.GetToken();
 #if defined(__WORLDSERVER) || defined(__CLIENT)
-			LoadPropCtrl( "propCtrl.txt", &m_aPropCtrl );
+			LoadPropCtrl( "Mover/propCtrl.txt", &m_aPropCtrl );
 #endif
 		}
 		else
 		if( scanner.Token == _T( "propItem" ) )
 		{	
 			scanner.GetToken();	
-			LoadPropItem( "propItem.txt", &m_aPropItem );
+			LoadPropItem( "ItemData/propItem.txt", &m_aPropItem );
 			OnAfterLoadPropItem();
 		}
 		else
@@ -508,7 +508,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #ifndef __BEAST
 
 	LoadMotionProp( _T( "propMotion.txt" ) );
-	LoadPropMoverEx( _T( "propMoverEx.script" ) );
+	LoadPropMoverEx( _T( "Mover/propMoverEx.script" ) );
 	LoadJobItem( _T( "jobItem.script" ) );
 	LoadEtc( _T( "JobTree.script" ) );
 	LoadEtc( _T( "StructureType.script" ) );
@@ -528,9 +528,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __J0524
 
 #ifdef __PIERCING_SM_TIME
-	LoadPiercingAvail( _T( "PiercingAvail.script" ) );
-	LoadPiercingAvail( _T( "SetItem.script" ) );
-	LoadPiercingAvail( _T( "RandomOptItem.script" ) );
+	LoadPiercingAvail( _T( "ItemData/PiercingAvail.script" ) );
+	LoadPiercingAvail( _T( "ItemData/SetItem.script" ) );
+	LoadPiercingAvail( _T( "ItemData/RandomOptItem.script" ) );
 #endif	// __PIERCING_SM_TIME
 
 #ifdef __CLIENT
@@ -539,7 +539,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	strFilter = GetLangFileName( g_Option.m_nLanguage, FILE_FILTER );
 
 	LoadFilter( _T( strFilter ) );
-	//LoadWordToolTip( _T( "wordToolTip.script") );
+	//LoadWordToolTip( _T( "Window/wordToolTip.script") );
 #endif
 
 	// 배열 최적화 시작 (한꺼번에 한다.)

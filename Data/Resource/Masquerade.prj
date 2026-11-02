@@ -18,20 +18,20 @@ localDef   "defineSound.h"
 
 model      "mdlObj.script" 
 model      "mdlDyna.script" 
-world      "World.script"
+world      "WorldData/World.script"
 terrain    "Terrain.script" 
 
-propMover  "propMover.txt"
-propItem   "propItem.txt"
-propSkill  "propSkill.txt"
+propMover  "Mover/propMover.txt"
+propItem   "ItemData/propItem.txt"
+propSkill  "SkillData/propSkill.txt"
 propMotion "propMotion.txt"
-propTroupeSkill "propTroupeSkill.txt"
+propTroupeSkill "SkillData/propTroupeSkill.txt"
 propKarma  "propKarma.txt"
 
 
 propJob   "propJob.script"
-propCtrl   "propCtrl.txt"
-propSkillAdd "propSkillAdd.csv"
+propCtrl   "Mover/propCtrl.txt"
+propSkillAdd "SkillData/propSkillAdd.csv"
 
 character "Character/character.script"
 character "Character/character-etc.script"

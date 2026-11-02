@@ -5,7 +5,7 @@
 bool	FLSpecManager::LoadSpecItem()
 {
 	CScript scanner;
-	if( scanner.Load( "Spec_Item.txt", FALSE ) == FALSE )
+	if( scanner.Load( "ItemData/Spec_Item.txt", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Item Property Load Failed." ) );
 		return false;
@@ -376,7 +376,7 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 	}
 
 	CScript kScanner( TRUE );
-	if( kScanner.Load( "teleportscroll.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "ItemData/teleportscroll.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "TeleportMap Point Property Load Failed." ) );
 		return false;
@@ -419,7 +419,7 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 {
 	CScript kScanner;
 
-	if( kScanner.Load( "layer.script", FALSE ) == FALSE )
+	if( kScanner.Load( "WorldData/layer.script", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "World Expand Layer Property Load Failed." ) );
 		return false;
@@ -451,7 +451,7 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 {
 	CScript kScanner;
 
-	if( kScanner.Load( "PaidWorldSet.txt", FALSE ) == FALSE )
+	if( kScanner.Load( "WorldData/PaidWorldSet.txt", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone World Property Load Failed." ) );
 		return false;
@@ -503,7 +503,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 {
 	CScript kScanner( TRUE );
 
-	if( kScanner.Load( "PaidWorldTicket.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "WorldData/PaidWorldTicket.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone Ticket Property Load Failed." ) );
 		return false;
@@ -565,7 +565,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 {
 	CScript kScanner( TRUE );
 
-	if( kScanner.Load( "TreasureItem.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "ItemData/TreasureItem.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Property Load Failed." ) );
 		return false;
@@ -683,7 +683,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 {
 	CScript kScanner( TRUE );
 
-	if( kScanner.Load( "TreasureCombine.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "ItemData/TreasureCombine.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest Property Load Failed." ) );
 		return false;
@@ -768,13 +768,13 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 /************************************************************************/
 // Date    : 2012. 05. 17
 // Author  : imParkth
-// Description : Load the VisGroupList.csv file
+// Description : Load the ItemData/VisGroupList.csv file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisGroupList()
 {
 	CScript kScanner( TRUE );
 
-	if( kScanner.Load( "VisGroupList.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "ItemData/VisGroupList.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisGroupList Property Load Failed." ) );
 		return false;
@@ -827,13 +827,13 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 /************************************************************************/
 // Date    : 2012. 05. 17
 // Author  : imParkth
-// Description : Load the VisCheckList.csv file
+// Description : Load the ItemData/VisCheckList.csv file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisCheckList()
 {
 	CScript kScanner( TRUE );
 
-	if( kScanner.Load( "VisCheckList.csv", FALSE ) == FALSE )
+	if( kScanner.Load( "ItemData/VisCheckList.csv", FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisCheckList Property Load Failed." ) );
 		return false;

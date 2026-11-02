@@ -39,14 +39,14 @@ void CTLord::CreateColleagues( void )
 		pSkills		= new CTLordSkill( this );
 		// Script
 
-		const TCHAR szFileName[]	= _T( "election.script" );
+		const TCHAR szFileName[]	= _T( "Lord/election.script" );
 
 		TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 		g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
 
 		pElection->Initialize( szFullPath );
-		pEvent->Initialize( "lordevent.script" );
-		pSkills->Initialize( "lordskill.csv" );
+		pEvent->Initialize( "Lord/lordevent.script" );
+		pSkills->Initialize( "Lord/lordskill.csv" );
 		// Setting
 		m_pElection		= pElection;
 		m_pEvent	= pEvent;

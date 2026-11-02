@@ -35,7 +35,7 @@ DWORD FLAggroProp::StringToAggroID( const char * szAggroName )
 
 BOOL FLAggroProp::Load()
 {
-	const char * szFileName = "propAggro.txt";
+	const char * szFileName = "Mover/propAggro.txt";
 
 	CScript script;
 	if( script.Load( szFileName ) == FALSE )

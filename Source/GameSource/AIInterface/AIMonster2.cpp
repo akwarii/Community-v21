@@ -170,7 +170,7 @@ BOOL ReadAIScript()
 {
 	InitAIConst();
 
-	const char szFile[] = "AI_Script.txt";
+	const char szFile[] = "Mover/AI_Script.txt";
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFile );

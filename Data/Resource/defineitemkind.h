@@ -366,7 +366,7 @@
 
 
 #define IK3_GOLD                   227 //<- Money
-#define	IK3_USESKILL			228//Skill activation item (see magic setting columns EF~EO of spec_item.txt)
+#define	IK3_USESKILL			228//Skill activation item (see magic setting columns EF~EO of ItemData/Spec_Item.txt)
 #define IK3_MOREGETITEMSCROLL		229	//Acquisition Scroll
 
 #define IK3_DUNCOOLRESET		230	//Shade's Hourglass

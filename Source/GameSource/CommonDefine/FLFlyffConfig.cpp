@@ -35,6 +35,12 @@ bool FLFlyffConfig::LoadFlyffConfig(const TCHAR* pFileName)
 	{
 		m_language = 1;
 		m_code_page = 1252;
+
+		// Test hook for a run without config.ini: FLYFF_LANGUAGE=<LANG_xxx number> and FLYFF_CODEPAGE=<code page> select another text catalog.
+		if (const char* pLanguage = getenv("FLYFF_LANGUAGE"))
+			m_language = atoi(pLanguage);
+		if (const char* pCodePage = getenv("FLYFF_CODEPAGE"))
+			m_code_page = static_cast<WORD>(atoi(pCodePage));
 		m_use_bank_password_at_login = true;
 
 		m_main_server_certifier_ip = Settings::NEUZ_IPSET;//"127.0.0.1"; //NEUZ_IP;

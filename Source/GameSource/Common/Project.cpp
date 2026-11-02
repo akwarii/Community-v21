@@ -403,7 +403,7 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 
 void CProject::LoadSkill()
 {
-	LoadPropSkill( "propSkill.txt", &m_aPropSkill );
+	LoadPropSkill( "SkillData/propSkill.txt", &m_aPropSkill );
 	ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
 	// sort each skill and put them in the array
 	for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
@@ -523,7 +523,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == "propTroupeSkill" )
 		{
 			scanner.GetToken();
-			LoadPropSkill( "propTroupeSkill.txt", &m_aPartySkill );
+			LoadPropSkill( "SkillData/propTroupeSkill.txt", &m_aPartySkill );
 		}
 		else if( scanner.Token == "propSkillAdd" )
 		{
@@ -563,13 +563,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propMover" )
 		{
 			scanner.GetToken();
-			if( !LoadPropMover( "propMover.txt" ) )
+			if( !LoadPropMover( "Mover/propMover.txt" ) )
 				return FALSE;
 		}
 		else if( scanner.Token == "propCtrl" )
 		{
 			scanner.GetToken();
-			LoadPropCtrl( "propCtrl.txt", &m_aPropCtrl );
+			LoadPropCtrl( "Mover/propCtrl.txt", &m_aPropCtrl );
 		}
 		else if( scanner.Token == "propItem" )
 		{
@@ -609,14 +609,14 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 	LoadMotionProp( "propMotion.txt" );
-	LoadPropMoverEx( "propMoverEx.script" );
+	LoadPropMoverEx( "Mover/propMoverEx.script" );
 	LoadJobItem( "jobItem.script" );
 	LoadEtc( "JobTree.script" );
 	LoadEtc( "StructureType.script" );
 	LoadEtc( "GuildRank.script" );
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "propEnchant.script" );
+	LoadPropEnchant( "ItemData/propEnchant.script" );
 
 #ifdef __WORLDSERVER
 
@@ -637,9 +637,9 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 	LoadScriptPK( "PKSetting.script" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "PiercingAvail.script" );
-	LoadPiercingAvail( "SetItem.script" );
-	LoadPiercingAvail( "RandomOptItem.script" );
+	LoadPiercingAvail( "ItemData/PiercingAvail.script" );
+	LoadPiercingAvail( "ItemData/SetItem.script" );
+	LoadPiercingAvail( "ItemData/RandomOptItem.script" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
@@ -667,7 +667,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->LoadScript( "collecting.script" );
-	CAccessoryProperty::GetInstance()->LoadScript( "accessory.script" );
+	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/accessory.script" );
 
 	m_aPropQuest.Optimize();
 
@@ -2599,7 +2599,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 }
 
 const DWORD	dwDefault	= (DWORD)0xFFFFFFFF;
-// must be done after loading propSkill.txt.
+// must be done after loading SkillData/propSkill.txt.
 BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
 	CScript script;

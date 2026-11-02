@@ -170,7 +170,7 @@ void CSExtDlg::OnButtonRun()
 {
 // #1
 	FromtextClient( _T( "textClient.script" ) );
-	FromtextClient( _T( "resdata.script" ) );
+	FromtextClient( _T( "Window/resdata.script" ) );
 	FromtextClient( _T( "World//WdMadrigal//wdMadrigal.rgn" ) );
 	FromtextClient( _T( "Client//faq.inc" ) );
 	FromtextClient( _T( "Client//GameGuard.inc" ) );
@@ -184,10 +184,10 @@ void CSExtDlg::OnButtonRun()
 	FrompropItemEtc( _T( "JobTree.script" ) );
 	FrompropItemEtc( _T( "StructureType.script" ) );
 	FrompropItemEtc( _T( "GuildRank.script" ) );
-	FrompropItemEtc( _T( "PiercingAvail.script" ) );
-	FrompropItemEtc( _T( "SetItem.script" ) );
-	FrompropItemEtc( _T( "RandomOptItem.script" ) );
-	FrompropItemEtc( _T( "textEmotion.txt" ) );
+	FrompropItemEtc( _T( "ItemData/PiercingAvail.script" ) );
+	FrompropItemEtc( _T( "ItemData/SetItem.script" ) );
+	FrompropItemEtc( _T( "ItemData/RandomOptItem.script" ) );
+	FrompropItemEtc( _T( "Window/textEmotion.txt" ) );
 // #3
 	FrompropQuest( _T( "propQuest.script" ) );
 	FrompropQuest( _T( "propQuest-Scenario.script" ) );
@@ -198,12 +198,12 @@ void CSExtDlg::OnButtonRun()
 	FrompropQuest( _T( "character-school.script" ) );
 // #4
 	FrompropItem(  _T( "propKarma.txt" ) );
-	FrompropItem(  _T( "propCtrl.txt" ) );
-	FrompropItem(  _T( "propMover.txt" ) );
+	FrompropItem(  _T( "Mover/propCtrl.txt" ) );
+	FrompropItem(  _T( "Mover/propMover.txt" ) );
 	FrompropItem(  _T( "propMotion.txt" ), 1 );
-	FrompropItem(  _T( "propItem.txt" ), 2 );
-	FrompropItem(  _T( "propSkill.txt" ), 2 );
-	FrompropItem(  _T( "propTroupeSkill.txt" ), 2 );
+	FrompropItem(  _T( "ItemData/propItem.txt" ), 2 );
+	FrompropItem(  _T( "SkillData/propSkill.txt" ), 2 );
+	FrompropItem(  _T( "SkillData/propTroupeSkill.txt" ), 2 );
 // #?
 //propGuildQuest.script
 //propPartyQuest.script

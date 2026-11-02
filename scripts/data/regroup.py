@@ -37,7 +37,7 @@ ext = ('.cpp', '.h', '.hpp', '.c', '.inl', '.inc', '.txt', '.ini', '.lua', '.csv
 count = collections.Counter()
 seen = set()
 for f in files:
-    if not f or f in seen or not f.lower().endswith(ext) or f.startswith('Data/Resource/Sheets/') or f.startswith('Source/ThirdParty'):
+    if not f or f in seen or not f.lower().endswith(ext) or f.startswith('Data/Resource/Sheets/') or f.startswith('Data/Resource/Text/') or f.startswith('Source/ThirdParty'):
         continue
     seen.add(f)
     p = os.path.join(repo, f)
@@ -54,7 +54,9 @@ for f in files:
     if nb != b:
         print(f)
         if apply:
-            open(p, 'wb').write(nb.encode('latin1'))
+            tmp = p + '.tmp'
+            open(tmp, 'wb').write(nb.encode('latin1'))
+            os.replace(tmp, p)
 print(dict(count))
 if apply:
     os.makedirs(os.path.join(res, folder), exist_ok=True)

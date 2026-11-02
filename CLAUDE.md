@@ -9,7 +9,7 @@ The working branch is `main`. The state of the long running cleanup and its to-d
 
 - `Source/GameSource/<Project>`: server/client code; `Common` is shared. `Source/LibrarySource`, `ThirdParty`.
 - `Data/Resource`: all game data. Sub folders by domain: `Lua/` (+`Func/`), `Arena/`, `Event/`, `Guild/`, `Minigame/`, `ItemData/`,
-  `DropItem/`, `Quest/`, `Character/`, `Language/`, `Shader/`, `Probability/`, `Text/<language>/` (the text catalog); asset folders
+  `DropItem/`, `Quest/`, `Character/`, `Mover/` (monsters, AI, ctrl objects), `SkillData/`, `WorldData/`, `Lord/`, `Window/` (resdata, tooltips), `Language/`, `Shader/`, `Probability/`, `Text/<language>/` (the text catalog); asset folders
   (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...) are git-ignored downloads. `Data/Program` holds the server binaries (+ini).
 - `scripts/dev` (PowerShell: smoke test, client driver, error comparison), `scripts/data` (Python: regroup, translate, checks).
 - Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),
@@ -32,6 +32,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   keep their CRLF line ends and are marked `-text`: never convert them.
 - Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
   console commands such as `/텔레`, `SendGMSay("건의")`).
+- A language without its own `Language/<name>_<LANG>.txt` falls back to the English file (`GetLangFileName`); `FLYFF_LANGUAGE`/`FLYFF_CODEPAGE` env vars select another language when there is no config.ini (tests).
 - Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
   `Source/ToolSource` (they carry copies of the loaders), `resource.txt`, `Masquerade.prj`, then run `check-resources.ps1`.
 - The v21 client runs the new UI (`CT_NEWUI_19 = CS_VER2`): `Data/Resource/Theme/English` must be the new-UI theme (`scripts/dev/build-english-theme.ps1`);
