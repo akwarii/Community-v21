@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "collecting.h"
+#include "FLLuaData.h"
 
 CCollectingProperty::CCollectingProperty()
 {
@@ -49,69 +50,40 @@ DWORD CCollectingProperty::GetPremiumItem( void )
 
 BOOL CCollectingProperty::LoadScript( LPCTSTR szFile )
 {
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+	FLLuaData kData;
+	if( kData.Load( szFile ) == false )
 		return FALSE;
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	const FLLuaTable kRoot = kData.Root();
+
+	// Seconds
+	if( kRoot.Has( "Cool" ) )
 	{
-		if( s.Token == _T( "Cool" ) )
-		{
-			// Seconds
-			s.GetToken();	// {
-			int nCool	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_anCool.push_back( nCool );
-				nCool	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "Enchant" ) )
-		{
-			// 1 / 1000
-			s.GetToken();	// {
-			int nProb	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_anEnchant.push_back( nProb );
-				nProb	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "nMaxBattery" ) )
-		{
-			s.GetToken();	// =
-			m_nMaxBattery	= s.GetNumber();
-		}
-		else if( s.Token == _T( "Item" ) )
-		{
-			COLLECTING_ITEM item;
-			DWORD dwTotal	= 0;
-			s.GetToken();	// {
-			item.dwItemId	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwTotal		+= s.GetNumber();
-				item.dwProb	= dwTotal;
-				m_aItem.push_back( item );
-				item.dwItemId	= s.GetNumber();
-			}
-		}
-		s.GetToken();
+		const std::vector< int > anCool = kRoot.Table( "Cool" ).Ints();
+		m_anCool.insert( m_anCool.end(), anCool.begin(), anCool.end() );
 	}
-/*
-	FLTRACE_LOG( PROGRAM_NAME, _T( "cool" ) );
-	for( int i = 0; i < m_anCool.size(); i++ )
+	// 1 / 1000
+	if( kRoot.Has( "Enchant" ) )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "%d\t%d" ), i, m_anCool[i] );
+		const std::vector< int > anEnchant = kRoot.Table( "Enchant" ).Ints();
+		m_anEnchant.insert( m_anEnchant.end(), anEnchant.begin(), anEnchant.end() );
 	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "enchant" ) );
-	for( i = 0; i < m_anEnchant.size(); i++ )
+	if( kRoot.Has( "nMaxBattery" ) )
+		m_nMaxBattery	= kRoot.Int( "nMaxBattery" );
+
+	// { item, probability } rows; the probabilities are summed up
+	const FLLuaTable kItems = kRoot.Table( "Item" );
+	DWORD dwTotal	= 0;
+	for( int i = 1; i <= kItems.Size(); ++i )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "%d\t%d" ), i, m_anEnchant[i] );
+		const FLLuaTable kRow = kItems.Table( i );
+		COLLECTING_ITEM item;
+		item.dwItemId	= kRow.Int( 1 );
+		dwTotal		+= kRow.Int( 2 );
+		item.dwProb	= dwTotal;
+		m_aItem.push_back( item );
 	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "max battery = %d" ), m_nMaxBattery );
-*/
+
 	return TRUE;
 }
 
