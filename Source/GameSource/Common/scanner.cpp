@@ -545,6 +545,30 @@ void CScanner::WideToMultiByte( CHAR * o_pBuffer, const int nBufferSize )
 		}
 		SAFE_DELETE_ARRAY( lpMultiByte );
 	}
+	else if( nBufferSize >= 5 && (BYTE)*(o_pBuffer + 0 ) == 0xef && (BYTE)*(o_pBuffer + 1 ) == 0xbb && (BYTE)*(o_pBuffer + 2 ) == 0xbf ) // UTF-8 with BOM ?
+	{
+		// UTF-8 -> UTF-16 -> the configured ANSI code page; the last step is the same as for UTF-16 files.
+		// The text is NUL terminated (two NULs are appended by the callers) and the converted text is never longer than the UTF-8 input.
+		const int nWide = MultiByteToWideChar( CP_UTF8, 0, o_pBuffer + 3, -1, NULL, 0 );
+		if( nWide > 0 )
+		{
+			wchar_t* lpWide = new wchar_t[ nWide ];
+			MultiByteToWideChar( CP_UTF8, 0, o_pBuffer + 3, -1, lpWide, nWide );
+
+			char* lpMultiByte = new char[ nBufferSize ];
+			int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0,
+				lpWide, -1,
+				lpMultiByte, nBufferSize,
+				NULL, NULL );
+			if( nResult > 0 )
+			{
+				lpMultiByte[nResult-1] = 0;
+				memcpy( o_pBuffer, lpMultiByte, nResult );
+			}
+			SAFE_DELETE_ARRAY( lpMultiByte );
+			SAFE_DELETE_ARRAY( lpWide );
+		}
+	}
 }
 
 BOOL CScanner::LoadMemory( const BYTE * pBuffer, const int nBufferSize )

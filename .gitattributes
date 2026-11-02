@@ -1,0 +1,7 @@
+# These resource files contain bare LF characters inside multi-line string entries. The scanner treats CR as the
+# end of a value, so git must not normalize their line endings (core.autocrlf would rewrite the bare LFs).
+Data/Resource/InvalidName_CHI.inc -text
+Data/Resource/InvalidName_THA.inc -text
+Data/Resource/InvalidName_TWN.inc -text
+Data/Resource/textClient.inc -text
+Data/Resource/textClient.txt.txt -text
