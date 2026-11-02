@@ -141,7 +141,6 @@ foreach ($f in $map.files) {
 # runtime DLLs
 $extras = @(
     @{ From = 'Bins\ServerBins\Win32\Release\WorldDialog.dll'; To = @($program) },
-    @{ From = 'Data\Resource\WorldDialog.txt';                 To = @($program) },   # NPC dialog text, read by WorldDialog.dll from the server's working directory
     @{ From = 'ThirdParty\BugTrap\libs\BugTrap.dll';           To = @($program, $client) },
     @{ From = 'ThirdParty\miles\mss32.dll';                     To = @($client) },
     @{ From = 'Source\GameSource\Neuz\NeuzD.dll';               To = @($client) }

@@ -18,9 +18,10 @@ description: Translate leftover Korean game data (strings, titles, dialogs, noti
 3. **Reuse official English first**: `C:\Users\gaelh\Downloads\Resource` (English release) and the older tables in `Data/Resource` often
    contain the official wording; use it as a reference column for the agents (it can be shifted by a line, truncated or a placeholder such as "test 12").
 4. **Lookup-by-value tables need extra checks**:
-   - `WorldDialog.txt`: line number = id, line count/order must not change, the 46 key lines (`g_nKeys` in `Source/GameSource/WorldDialog/NpcScript.cpp`)
-     must stay unique, `[button]` tags in dialog lines must equal the key labels, text must fit Windows-1252 (no `♪`, curly quotes) and 1000 bytes.
-     The master is `Data/Resource/WorldDialog.txt`; `build.ps1` copies it to `Data/Program`.
+   - `Text/English/dialog.csv` (NPC dialogs, read by `WorldDialog.dll`): key `DLG_<n>` = the number given to `Say(n)` (the old line number, never renumber), the 46 key lines (`g_nKeys` in `Source/GameSource/WorldDialog/NpcScript.cpp`)
+     must stay unique, `[button]` tags in dialog lines must equal the key labels, text must fit Windows-1252 (no `♪`, curly quotes). `text-check.py` checks keys, key lines and the code page.
+     Another language is `Text/<Language>/dialog.csv` with only the changed `DLG_<n>` rows (the DLL falls back to English).
+   - `textClient.csv` rows are `TID_x,text,0xAARRGGBB` (the colour of the text); the TID_ must exist in `defineText.h`.
    - World region tables `Text/English/World/<world>/*.csv`: ids must match what the world's `.rgn/.wld` reference (`ids-check.py --world`); one table may need two id sets.
    - A second language is a folder `Text/<Language>/` with the same `key,text` tables; keys it lacks fall back to English; `text-check.py` compares the format specifiers.
    - Model/terrain group labels are dropped by the loaders and safe to translate; character/NPC names are looked up by id.

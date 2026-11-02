@@ -9,7 +9,7 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
 
 1. **Build** (about 3-5 min, run in the background or with a long timeout):
    `powershell -ExecutionPolicy Bypass -File build.ps1 *> $env:TEMP\build.txt; Get-Content $env:TEMP\build.txt -Tail 2`
-   `-NoCopy` builds without copying binaries. The normal run also copies `WorldDialog.dll/txt` and the exes to `Data\Program` / `Client`.
+   `-NoCopy` builds without copying binaries. The normal run also copies `WorldDialog.dll` and the exes to `Data\Program` / `Client`.
    Look for ` error ` lines (`Select-String -Path ... -Pattern ' error '`).
 2. **Static data checks** when data files or their references changed: `powershell -File check-resources.ps1` (exit 1 = something missing);
    `py -3 -I scripts/data/text-check.py` (catalog format), `py -3 -I scripts/data/ids-check.py` (undefined `IDS_`), `py -3 -I scripts/data/ids-check.py --world` (world region tables).

@@ -93,5 +93,45 @@ if 'English' in data:
                 a, b = spec.findall(en[k][1]), spec.findall(text)
                 if sorted(a) != sorted(b) or en[k][1].count('\\n') != text.count('\\n'):
                     report(lang, '%s' % k, 'format specifiers or \\n differ from English: %r vs %r' % (a, b))
+
+
+def check_dialog(lang):
+    """Text/<language>/dialog.csv (read by WorldDialog.dll): keys DLG_<line>, the key lines of NpcScript.cpp must be present and unique."""
+    path = os.path.join(root, lang, 'dialog.csv')
+    if not os.path.isfile(path):
+        return
+    texts = {}
+    with open(path, encoding='utf-8', newline='') as fh:
+        reader = csv.reader(fh)
+        if next(reader, None) != ['key', 'text']:
+            report(lang, 'dialog.csv', 'header must be key,text')
+            return
+        for n, row in enumerate(reader, 2):
+            if len(row) != 2 or not re.fullmatch(r'DLG_\d+', row[0]):
+                report(lang, 'dialog.csv:%d' % n, 'bad row %r' % row[:2])
+                continue
+            if int(row[0][4:]) in texts:
+                report(lang, 'dialog.csv:%d' % n, 'duplicate key %s' % row[0])
+            texts[int(row[0][4:])] = row[1]
+            try:
+                row[1].encode('cp1252' if lang in ('English', 'German', 'Spanish', 'French', 'Portuguese', 'Philippines', 'Indonesia') else 'utf-8')
+            except UnicodeEncodeError:
+                report(lang, 'dialog.csv:%d' % n, '%s has characters outside the code page' % row[0])
+    if lang == 'English':
+        src = open(os.path.join(repo, 'Source', 'GameSource', 'WorldDialog', 'NpcScript.cpp'), encoding='latin1').read()
+        keys = [int(k) for k in re.findall(r'^\t(\d+),$', src.split('int g_nKeys[]')[1].split('};')[0], re.M)]
+        seen = {}
+        for k in keys:
+            t = texts.get(k, '')
+            if not t:
+                report(lang, 'dialog.csv', 'key line DLG_%d is empty' % k)
+            elif t in seen:
+                report(lang, 'dialog.csv', 'key lines DLG_%d and DLG_%d have the same text %r' % (seen[t], k, t))
+            seen[t] = k
+    print('%s: dialog.csv %d texts' % (lang, len(texts)))
+
+
+for lang in languages:
+    check_dialog(lang)
 print('OK' if problems == 0 else '%d problems' % problems)
 sys.exit(1 if problems else 0)

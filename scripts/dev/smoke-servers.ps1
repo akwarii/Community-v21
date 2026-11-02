@@ -5,7 +5,7 @@
 .DESCRIPTION
     Writes status.txt, logs.txt and errors.txt into -Out. Compare two runs with compare-errors.ps1.
     Takes about 100 seconds. Stop any running Neuz / server process first (they lock Data\Resource\*.h).
-    Build first with build.ps1 (it copies the binaries and WorldDialog.txt into Data\Program).
+    Build first with build.ps1 (it copies the binaries into Data\Program).
 #>
 param([Parameter(Mandatory)][string]$Out)
 

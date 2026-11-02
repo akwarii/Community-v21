@@ -8,12 +8,12 @@ BOOL APIENTRY DllMain( HANDLE /*hModule*/,
 {
 /*	if( ul_reason_for_call == DLL_PROCESS_ATTACH )
 	{
-		if( InitDLL( "WorldDialog.txt" ) == FALSE )
+		if( InitDLL( "dialog.csv" ) == FALSE )
 		{
 		#ifdef _DEBUG
 			MessageBox( NULL, "InitDLL return FALSE", "error", MB_OK );
 		#else
-			OutputDebugString( "InitDLL(WorldDialog.txt) return FALSE" );
+			OutputDebugString( "InitDLL(dialog.csv) return FALSE" );
 		#endif
 			return FALSE;
 		}
@@ -70,13 +70,13 @@ BOOL APIENTRY InitWorldDialog()
 	FLINFO_LOG( PROGRAM_NAME, _T( "[ START - DLL LOG ]" ) );
 
 
-	if( InitDLL( "WorldDialog.txt" ) == FALSE )
+	if( InitDLL( "dialog.csv" ) == FALSE )
 	{
 #ifndef _DEBUG
 #else
-		OutputDebugString( "InitDLL(WorldDialog.txt) return FALSE" );
+		OutputDebugString( "InitDLL(dialog.csv) return FALSE" );
 #endif
-		FLERROR_LOG( PROGRAM_NAME, "[ InitDLL(WorldDialog.txt) return FALSE ]" );
+		FLERROR_LOG( PROGRAM_NAME, "[ InitDLL(dialog.csv) return FALSE ]" );
 		DEBUG_BREAK;
 		return FALSE;
 	}

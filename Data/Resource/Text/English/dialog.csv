@@ -1,0 +1,1829 @@
+key,text
+DLG_0,#auto
+DLG_1,#init
+DLG_2,#addKey
+DLG_3,#yesQuest
+DLG_4,#noQuest
+DLG_5,#questBegin
+DLG_6,#questBeginYes
+DLG_7,#questBeginNo
+DLG_8,#questEndComplete
+DLG_9,Introduction
+DLG_10,Farewell
+DLG_11,CARGO
+DLG_12,Latest news
+DLG_13,How to leave
+DLG_14,Flying Control
+DLG_15,Flying Combat
+DLG_16,IDCARD
+DLG_17,Dekanes
+DLG_18,Move
+DLG_19,Hunt monsters
+DLG_20,Just for fun
+DLG_21,It's my business
+DLG_22,Yes_Enter
+DLG_23,No_Enter
+DLG_24,Key_Original
+DLG_25,Achaben
+DLG_26,Place
+DLG_27,What is your job
+DLG_28,Are you a magician's daughter
+DLG_29,Who are you
+DLG_30,Just a feeling
+DLG_31,I heard it from someone
+DLG_32,I do
+DLG_33,I don't
+DLG_34,Here it is
+DLG_35,I don't have it
+DLG_36,Designate place
+DLG_37,Reset stat points
+DLG_38,Dekanes Mine
+DLG_39,Cell
+DLG_40,Flying Explanation
+DLG_41,Aerial Fight Info
+DLG_42,Purchase
+DLG_43,Fainting
+DLG_44,"Grrrh~ Kind-hearted humans and Kikoons, please hear my request. Grrrh~"
+DLG_45,Father's package
+DLG_46,Grrrh~ A human in here? How strange.
+DLG_47,Thank you for saving my father. But what brings you here?
+DLG_48,The prison where my father is held is in the Kikoon village on the far right. Grrrh~ Please save him quickly.
+DLG_49,"Grrrh~ I don't know how a human got in here, but you're not the one I'm looking for. Grrrh~ It's dangerous, so leave quickly."
+DLG_50,"Grrrh~ I am Drian, son of Nevil, the great chief of the Kikoon tribe. Humans call us lowly, but in our eyes humans look even lowlier."
+DLG_51,"Grrrh~ Silly. How silly. Anyway, it's dangerous here, so hurry back home."
+DLG_52,"If it's the package my father asked for, here it is. Grrrh~"
+DLG_53,Sigh~ Things never wrap up easily.
+DLG_54,Huh? A human? You've got some nerve.
+DLG_55,"Hmph! A human, here of all places... If you don't clear out quickly, I'll show you the taste of Dwarfpet kung fu."
+DLG_56,"Hmph! I have little desire to introduce myself to cruel, lying humans."
+DLG_57,"Yes, going home would be best for you. This is no place for humans to wander in."
+DLG_58,...
+DLG_59,........
+DLG_60,"Grrrh~ I don't know how many years it's been since I last met a person. Grrrh~ I am Nevil, the great chief of the Kikoon tribe."
+DLG_61,"Grrrh~ A person, after so long. Grrrh~ See you next time."
+DLG_62,"If you need magical goods, come to me."
+DLG_63,"Since you came to this island, you must be interested in magnetic field research like me. Anyway, nice to meet you."
+DLG_64,My name is Ciel. I came to research the strange magical phenomena occurring in this region.
+DLG_65,Goodbye.
+DLG_66,"Come, those who wish to be forgiven for their sins."
+DLG_67,Have you come to repent to me?
+DLG_68,Your... expression is bright. May you keep living brightly.
+DLG_69,"I am Heron, the pastor responsible for the rehabilitation of criminals like you. If you committed a crime and want forgiveness, you've come to the right person to talk to."
+DLG_70,"To leave this place, use the Warp Zone at the summit of the mountains of Kebaras Island. You need a key to enter the Warp Zone, and one of the sinful monsters probably has it."
+DLG_71,Farewell. And don't commit any more sins.
+DLG_72,Surviving in this harsh place without armor won't be easy.
+DLG_73,What is it? Do you want to talk to me?
+DLG_74,"My name is Rocbin. There's hardly anyone here without a story, and I have quite a story myself. Of course, it's hard to tell."
+DLG_75,Farewell...
+DLG_76,"Friends in need of weapons, come to me."
+DLG_77,Heh heh... You look like someone who's done plenty of bad things. What is it?
+DLG_78,"Ha ha. I'm Shun, the righteous weapon dealer who hates those who pick and choose their customers. Take a look and pick something."
+DLG_79,Heh heh... Right. Let's have a drink sometime.
+DLG_80,"I sell food, potions, posters and more."
+DLG_81,Did you want to tell me something?
+DLG_82,"I'm Yuna, and I sell food and potions in Kebaras. Let's be good friends from now on."
+DLG_83,"Welcome to Achaben's General Store, for a pleasant shopping experience. *Cough cough*"
+DLG_84,What would you like to do?
+DLG_85,Welcome. *Cough* Seeing customers enjoy their shopping is my happiness. *Cough*
+DLG_86,"My name is <Achaben Komanedot>, and I run a general store in Darkon."
+DLG_87,"I wish you good health always. When you come to Darkon, don't forget to stop by."
+DLG_88,#b#cff0000ffInformation about flying#nc#nb is provided here. This is Almani's Station.
+DLG_89,What would you like to do?
+DLG_90,"The sky is the dream of the world. Indeed it is. If my family hadn't fallen on hard times, I'd be flying up there by now..."
+DLG_91,"I am <Almani Ischenji>, and I run the Station in Darkon."
+DLG_92,"1. You have to buy a broom or board that can fly at the Station.\n 2. In the inventory window, drag the board or broom icon to the equip slot at the bottom right of the window, or double-click it, and ride it."
+DLG_93,3. Press the Space bar to launch your vehicle.
+DLG_94,"4. Hold the right mouse button and move the mouse to steer in the direction you want,\n and you can also change direction with the W, S, A and D keys, not just the mouse. Impressive, isn't it?"
+DLG_95,"5. Here's a tip. If you double-click the right mouse button, you can change direction just by moving the mouse without holding the right button. Marvelous, right? Heh heh."
+DLG_96,6. Any class can ride any type of flying vehicle.
+DLG_97,That's all of the basic flying guide. The rest is up to your own skill. Enjoy the flight.
+DLG_98," 1. While riding a flying vehicle, when you come within a certain distance of flying monsters, boxes appear around the monsters in view."
+DLG_99," 2. Press the Tab key to target them in order, or you can click the left mouse button."
+DLG_100," 3. Get close to the targeted monster and click the left mouse button or press the Insert key to attack.\n 4. With a target selected, press the Z key to follow it automatically."
+DLG_101, 5. Items obtained by winning aerial combat are automatically picked up into your inventory.
+DLG_102," 6. The pick-up action is set to F3 in the first quick slot by default, but items won in aerial combat go to your inventory automatically, so you won't need it."
+DLG_103," 7. While flying, Mercenaries and Assists make single melee attacks regardless of weapon. Magicians fire ranged homing attacks with a wand and make single melee attacks with a staff."
+DLG_104, I hope you enjoy splendid flights and thrilling battles.
+DLG_105,"Farewell. If there's anything you don't know, be sure to ask."
+DLG_106,"As long as I'm guarding this place, no one will ever dare to approach it. Indeed! That's right!"
+DLG_108,"It's dangerous here. Turn back. But don't worry, as long as I, <Amadolka>, am here. Ha ha ha!"
+DLG_109,"I am <Amadolki Libihindekinas>, in charge of security at Eronpax, this giant Eron factory."
+DLG_110,"Don't worry, and go on your adventure with a calm mind. I'll keep watch here..."
+DLG_111,Sob... I'm a coward...
+DLG_112,Don't talk to me. The curse might pass to you.
+DLG_113,Why do you want to know the name of a sinner who fled the curse in the past?
+DLG_114,"Hmph... That would be good for you, too."
+DLG_115,ID Card
+DLG_116,"Hello, hello, what is it?"
+DLG_117,Hm? Do you have something to ask me? But there's probably not much I can tell you.
+DLG_118,Are you asking how I'm doing? Thank you. But needless kindness can be poison.
+DLG_119,"Right. I don't know when we'll meet again, though..."
+DLG_120,"Ah! Do you mean the ID card that lets you into the Trillipy zone? For that, go find a fellow named Andre, who wanders the forest full of ancient trees."
+DLG_121,"Welcome! This is Bolpor's Food Shop, where food is sold, first and foremost."
+DLG_122,What'll it be?
+DLG_123,You don't know what a food shop is? Huh? We sell food. Got it? Do I have to explain even this... Honestly!
+DLG_124,"I'm <Bolpor Kentaurn>, and I run the food shop in Darkon. Got that?"
+DLG_125,Goodbye!
+DLG_126,"You who wish to follow the Knight hero <Billeien>, are you ready to bear that heavy burden and walk the path of a hero?"
+DLG_127,"When the world is dyed in bright light, they will be forgotten. But they will not vanish."
+DLG_128,"I am <Bonefer Guardian>, the Knight guardian who protects the will of the Knight hero <Billeien>."
+DLG_129,May <Billeien>'s courage always be with you...
+DLG_130,"You who wish to follow the Billposter hero <Roentel>, are you ready to uphold the will of the hero?"
+DLG_131,Those who follow them and those who revere them will perish in the end... Follow the one who stands against them.
+DLG_132,"I am <Kapape Guardian>, the Billposter guardian who protects the will of the Billposter hero <Roentel>."
+DLG_133,May only glory shine upon you by the power of <Roentel>.
+DLG_134,"In the mine there are stones, metals and more..."
+DLG_135,Do you feel drawn to danger? Then you might try lifting the hidden curse of Darkon.
+DLG_136,"How am I doing... I never thought anyone would ask. Don't be so sappy, just tell me what you want to say."
+DLG_137,Go if you want. Nobody ever cared about me before anyway.
+DLG_138,"Have you heard the name Neverant? It doesn't exist now, but in the past Neverant was the strongest mining guild on the continent. I was once one of Neverant's mine managers."
+DLG_139,"Neverant no longer exists. Neverant, swallowed up by cursed Dekanes... Poor Neverant~"
+DLG_140,"If you're looking for Dekanes to comfort the spirit of poor Neverant, it's good to go to the mining area of Darkon 1."
+DLG_141,"This is Chenbing's armor shop, with the finest armor made by the nomads."
+DLG_142,What would you like to do?
+DLG_143,"We may be a band of nomad merchants, but our <Khan> merchant guild is famous for selling the best goods in Madrigal."
+DLG_144,"I am <Chenbing Khan>, and I sell armor here in the Ainshir Knight nomad village."
+DLG_145,Enjoy your flight.
+DLG_146,Have you achieved your goal? Then will you move now?
+DLG_147,What do you want?
+DLG_148,"If you let your guard down here, you'll fall asleep for good. Always be alert."
+DLG_149,What do you want to know about me? I only guard this place.
+DLG_150,"I hope you accomplish what you wish, safely."
+DLG_151,"Hey! Somebody get me out! Please, save me!"
+DLG_152,"Hey, you standing there in a daze, why not spend that time getting me out?"
+DLG_153,"Me? As for me, I'm Peppoview's finest actor, <Colar Devoka>. I'm in this sorry state now, though... *Tsk*"
+DLG_154,Hey! You're just going to leave like that? Get me out before you go! You jerk!
+DLG_155,"<Lillip>, your wisdom... Ugh, it's tiresome to keep shouting this."
+DLG_156,"Even if all the light in the world fades and darkness covers it, never lose hope."
+DLG_157,"I am <Condram Gritus>, priest of the Elementor hero <Lillip>, one of the eight priests of the Heroes' Altar. I pass on Lillip's wisdom to those who will be successors."
+DLG_158,"I hope you gain <Lillip>'s wisdom. It doesn't matter much if you don't, though..."
+DLG_159,"<Heren>, your wish has been fulfilled upon this land."
+DLG_160,"Eight lights will rise, each bearing its own wounds, and those lights will stand against evil."
+DLG_161,"I am <Corel Anduril>, the current Blade Master, once called a Blade Dancer."
+DLG_162,May <Heren>'s protection bless you...
+DLG_163,"Psykeeper hero <Offerep>, I gladly uphold your spirit."
+DLG_164,Great it shall be... Magnificent it shall be... Their final battle will truly be eternal.
+DLG_165,"I am <Cylor Mesmer>, the Psykeeper Master. I have committed many sins, but through someone's grace I washed them away, and now I carry out the duties of a Psykeeper Master."
+DLG_166,I hope you come to resemble the strength of the <Psykeeper>.
+DLG_167,Madrigal's ecosystem is mystery itself. Please look at these beautiful sights.
+DLG_168,"Nearly all the Masquerpets here were construction equipment used to build Eronpax. But after long exposure to Eron waste, they became Masquerpets."
+DLG_169,I'm Dr. <East>. I research Madrigal's ecosystem together with my two brothers.
+DLG_170,Be careful. The Masquerpets here are ferocious.
+DLG_171,Ranger hero <Hainan>'s will shall guide you...
+DLG_172,These are the things you must do.
+DLG_173,"When they step into a new place, they will be reborn as heroes."
+DLG_174,"I am the Ranger Master, and my role is to guide you all onto the path of a hero."
+DLG_175,May <Hainan>'s will fill you...
+DLG_176,"Ringmaster hero <Eiene>, the blessing you bestowed on this land will be remembered forever."
+DLG_177,"When the world is wrapped in chaos, that chaos... Ah... I forgot again... Um... Ah! Right. Someone will surely appear to gather it all in."
+DLG_178,"I am <Ilend Eledio>, the Ringmaster Master. I was appointed Master only recently, so there's a lot I don't know. Please look after me."
+DLG_179,I hope <Eiene>'s blessing fills you.
+DLG_180,"A colossal being sleeps here, awaiting your challenge."
+DLG_181,What brings you here?\n1.[Hunt monsters][]. \n2.[Just for fun][]. \n3.[It's my business][].
+DLG_182,You failed. Will you challenge it again?\n[Yes][Yes_Enter] / [No][No_Enter]
+DLG_183,Have you achieved the ideal you were aiming for? Congratulations.
+DLG_184,You are fully qualified to take the challenge. Will you enter?\n[Yes][Yes_Enter] / [No][No_Enter]
+DLG_185,Foolish human. Do not treat this place as a game. If you value yourself...
+DLG_186,.................
+DLG_187,It seems other challengers are already fighting it. I can't let you in right now.
+DLG_188,"Unless you firmly resolve yourself, you will not surpass that being."
+DLG_189,"Are you backing down? Very well, I'll respect your wishes."
+DLG_190,"<Roentel>, grant your power as a blessing to all."
+DLG_191,Everything will remain as it was before. Do not forget the sacrifice of those who protected it.
+DLG_192,"I am <Pera Jin>, priest of the Billposter hero <Roentel>, one of the eight priests of the Heroes' Altar. I pass on Roentel's power to those who will be successors."
+DLG_193,I pray that <Roentel>'s power fills you fully.
+DLG_194,"This year too, the day Beaujolais is released is near!"
+DLG_195,"Do you know Beaujolais? The best wine. It lacks the depth of aged wine, but it's full of fresh grape aroma, like spring sunshine in a bottle."
+DLG_196,I'm Furan the enologist. I'm in charge of brewing at the Madrigal Wine Association.
+DLG_197,Wine is a sacred drink called the blood of the gods. Remember that.
+DLG_198,#b#cff0000ffWe sell supplies needed for Guild Wars.#nc#nb
+DLG_199,Prepare plenty of the supplies needed for Guild Wars.
+DLG_200,I came running from far away to sell supplies needed for Guild Wars.
+DLG_201,"If you have good news, let me know too~"
+DLG_202,We'll need to investigate in detail... Hmm... It would be better if someone helped...
+DLG_203,"Madrigal holds too many secrets, and some of them should never be discovered, they say... How funny."
+DLG_204,"As for me, I'm <Hakal Gedvas>, a historian thrown out of the Madrigal Historical Association for causing trouble."
+DLG_205,I hope you have a wonderful trip. Heh heh heh.
+DLG_206,This is a place where mystical magic dwells. Experience the world of magic with Haven.
+DLG_207,Key_Scenario5
+DLG_208,How can I help you? You seem to have something you want to ask me...\n [What is your job]? \n [Are you a magician's daughter]? \n [Who are you]?
+DLG_209,What did you need that brought you to our magic shop? We have everything. Hee hee.
+DLG_210,Hello. Welcome to Haven's magic shop. Take your time looking around and choose what you really need.
+DLG_211,"My name is Haven. I'm a Magician of Darkon. I originally lived in Saint Morning, but I liked Darkon so much that I settled here."
+DLG_212,"Hee hee, actually the person I like lives in Darkon. His name is [Achaben][], but I'm so much older that I don't know if Achaben likes me."
+DLG_213,"Still, I'm happy. I can always see him. He's frail, so I go to nurse him every day. Hee hee."
+DLG_214,"He's frail, but he's stronger than anyone. When you're by his side, you can't help but marvel at how manly he is."
+DLG_215,It's not that he only seems that way because I love him. Go meet him once. Then you'll know how manly he is. Hee hee.
+DLG_216,"Magical goods play a big role in Darkon, which is why I was needed here all the more. But the people here are always cheerful."
+DLG_217," Maybe because Darkon is so dark, people here look brighter than in other regions. Is it just me? No? Hee hee."
+DLG_218,"Anyway, for a safe adventure, it sounds odd to say, but you really need magical goods. Don't forget that."
+DLG_219,Goodbye. Drop by whenever you miss me.
+DLG_220,"Ha ha ha, as you can see, I run a small magic shop. Did you really want to know that? Hee hee, how dull..."
+DLG_221,"Oh? That's true, but how did you know?\n [Just a feeling].. \n [I heard it from someone]."
+DLG_222,"Eh?! I-I'm Ha-Haven, the magic shop owner... Why are you doing this? All of a sudden... I'm easily scared, you know... *Sniff*... *Sniff*..."
+DLG_223,"Really? Wow, you have a keen eye. I do run a magic shop, but how could you even know that... Wow... (She really believes it...)"
+DLG_224,"Some...one? Ah, you heard it from the three triplet brothers. Hmm... Those people sometimes say needless things. It can't have been easy to find those brothers, but you managed to meet them all."
+DLG_225,"If you met those brothers, they probably asked you to do something for me... Is there a request?\n [I do].\n [I don't]."
+DLG_226,"Hmm... Translating ancient language. My father was knowledgeable in it, but I only know a part, so I'm not sure I can translate it. Anyway, will you show me?\n [Here it is].\n [I don't have it]."
+DLG_227,"You really have no request? That can't be for those brothers... How strange. It seems you're hiding something from me... Hmm... It's hard to say, I see. Hee hee, if you have a request later, please come back."
+DLG_228,"The back pages of the book, you said... Let's see... Al Areca... Hm... This is... Aha... Right, yes! Al Areca Driveshi Ecuadorer..."
+DLG_229,"First, the translation of the first ancient phrase goes like this: Do not seek me, and do not try to know me. But..."
+DLG_230,"The second ancient phrase is... um... Redriveshi La Pador Eshropeia Lorador... If you truly wish to know, find my nest and break the seal. Then it will open."
+DLG_231,The last ancient phrase goes like this. Soralador Driapedo Repanendishi Ronrondoshi... That's a bit long... Mm-hm! Purekerakapo Drasif Lumiaru Wonuaus
+DLG_232,"Whoever sees my form after the door opens must erase my form within an hour. If they fail, I will vanish. Hm... That's the content. I paraphrased a little, so it's somewhat lacking."
+DLG_233,"The text is by no means easy. I'm sorry, what shall I do? This is as much as I can do... I'm sor... Oh... Come to think of it... you said it was a code? Aha... this is a spell."
+DLG_234,"Now... let me recite it once more. Hee hee, it seems like a creation spell, I wonder what will appear... Mm-hm!\nAl Areca Driveshi Ecuadorerre Driveshi La Pador Eshropeia Lorador Soralador Driapedo Repanendishi Ronrondoshi Purekerakapo Drasif Lumiaru Wonuaus!"
+DLG_235,"Oh... this is... Aha... This spell was a talisman-creation magic that can break the seal on this monster's nest entrance. Hee hee, here, the talisman! So your goal was to hunt this monster. Hee hee."
+DLG_236,"Everything is ready, so all you need to do now is find the nest. When you head to the nest, go with as many Guild members as possible. Be sure to remember that. Now, farewell."
+DLG_237,"What is this? A Mule's magic book, Everything About Wands... What is all this???"
+DLG_238,"You can't show it to just anyone? Hmm... You don't trust me. It can't be helped. If you don't trust me, there's nothing more to say. Understood. Come back when you can trust me."
+DLG_239,"<Eiene>, a single tear of yours brought peace to this world."
+DLG_240,In the final moment they will give up everything. And the price of that sacrifice will be precious.
+DLG_241,"I am <Hideu Jo>, priest of the Ringmaster hero <Eiene>, one of the eight priests of the Heroes' Altar. I give Eiene's blessing to those who will be successors."
+DLG_242,<Eiene>'s blessing will always bring you peace.
+DLG_243,"Successor of the Jester hero <Curenen>, are you ready to become a hero?"
+DLG_244,Everything depends on your choice. Even what I give you depends first on your choice.
+DLG_245,"Some people praised them, and others blamed them. But they save all of these people."
+DLG_246,"I am <Heingard>, the Jester guardian who protects the will of the Jester hero <Curenen>, one of the eight heroes."
+DLG_247,May <Curenen>'s blessing be with you...
+DLG_248,Gentlemen! Hold a dream! And wish for it earnestly! Then it will come true!
+DLG_249,This is the mission you must carry out.
+DLG_250,Behold. The 17-strike divine archery! Ah-da-da-da-dat!
+DLG_251,"As a proud Acrobat training instructor, my mission is to turn Vagrants into fine Acrobats."
+DLG_252,"Farewell, comrades! Flyff!!"
+DLG_253,"<Curenen>, our hero. I wish to follow your noble will."
+DLG_254,There is something you must do.
+DLG_255,"As the heroes entered their final battle, the sky wept and the earth trembled with fear."
+DLG_256,"I serve the Jester hero <Curenen>, one of the eight priests of the Heroes' Altar. My role is to convey the will of the Jesters to you."
+DLG_257,May <Curenen>'s blessing be with you...
+DLG_258,"Elementor hero <Lillip>, protect peace in this world with your wisdom."
+DLG_259,Eight stars will gather in one place. And those stars will become one and face the end...
+DLG_260,"I am <Horizon Kellian>, the Elementor Master. I am a descendant of the first Elementor Master and have succeeded him as Elementor Master."
+DLG_261,May you overcome trials with the wisdom of the <Elementor>...
+DLG_262,"<Heren>, let the heroic energy you hold spread across the whole land."
+DLG_263,"When the hero awakens, the sky will shed tears. And those tears will bless the hero..."
+DLG_264,"I am <Jepperdi Source>, priest of the Blade hero <Heren>, one of the eight priests of the Heroes' Altar. I convey Heren's wish to those who will be successors."
+DLG_265,May <Heren>'s grace dwell in you.
+DLG_266,"Welcome to Jinitte's restaurant, serving the finest dishes cooked by the nomads."
+DLG_267,"We may be a band of nomad merchants, but our <Khan> merchant guild is famous for selling the finest dishes in Madrigal."
+DLG_268,"I am <Jinitte Khan>, and I sell food here in the Ainshir Knight nomad village."
+DLG_269,"Welcome to Kabalok's weapon shop, with the finest weapons made by the nomads."
+DLG_270,"I am <Kabalok Khan>, and I sell weapons here in the Ainshir Knight nomad village."
+DLG_271,"You who wish to follow the Ranger hero <Hainan>, are you prepared to push through the harsh path of a hero?"
+DLG_272,"Where they passed, new buds of life sprouted. A new path of life opens, and they are heroes."
+DLG_273,"I am <Kailead>, the Ranger guardian who protects the will of the Ranger hero <Hainan>, one of the eight heroes."
+DLG_274,May <Hainan>'s glory be with you...
+DLG_275,"<Billeien>, hero of the Knights, the will you left behind will spread across the whole land..."
+DLG_276,When the eight flames are completely extinguished... then the world will find peace again.
+DLG_277,"I am <Karandur Eope> of the Eope family, the Knight Master. My role is to guide you onto the path of a hero."
+DLG_278,<Billeien>'s sword will protect you...
+DLG_279,I sell shields. Come take a look.
+DLG_280,"You won't find shields of better quality than the ones I sell anywhere. If you came to buy a shield, you've come to the right place."
+DLG_281,"I'm Krinton, owner of the <Shield Shop>, which I opened anew after taking over the shields that that incompetent Rookie couldn't sell."
+DLG_282,Come again. But no discounts.
+DLG_283,"Ho ho ho, the flowers have grown a lot today too. Ho ho ho."
+DLG_284,"Sorry, but I've probably lived over 200 years longer than you. You shouldn't judge people by their appearance."
+DLG_285,"I'm called <Laola>. People call me the Grand Magician, I hear? Ho ho. It's a title that makes me shy every time. Ho ho ho."
+DLG_286,Be careful. Your future doesn't look very smooth.
+DLG_287,I'm a man of the winds and storms. A wanderer-loving man of the winds and storms.
+DLG_288,"Hey, it's your job! What? Why should you do it? Heh heh heh, no reason. Just do it, heh heh."
+DLG_289,"The divine bow's arrow soared into the high sky and fell as rain, and the earth was dyed red."
+DLG_290,We High-Dwarpets are a cut above ordinary Dwarpets. Heh heh. What? Still lower than humans? What? Who said that? Bring them here!!
+DLG_291,"Heh heh, bye then."
+DLG_292,"<Billeien>, our hero. I wish to follow your lofty spirit."
+DLG_293,He will smile. And the world will smile along with him.
+DLG_294,"I am <Lobiet Lee>, priest of the Knight hero <Billeien>, one of the eight priests of the Heroes' Altar. I convey Billeien's will to those who will be successors."
+DLG_295,<Billeien> will always be watching over you.
+DLG_296,"Ah, I'm sleepy... Is there something you don't know? Then you should ask Pang."
+DLG_297,Decide what to do.
+DLG_298,Hello. This is where people who foolishly experienced the other world come. Heh heh heh.
+DLG_299,"I'm <Darkon Pang>, the youngest of the <Pang> family, which has managed this Lodelight resurrection point for generations."
+DLG_300,"Choose the place where you want to be resurrected and you can be resurrected at that Lodelight.\n If you want to be resurrected somewhere else, just designate that place. Got it?"
+DLG_301,"Bye. See you again. After you die, that is. Hee hee hee."
+DLG_302,"I'm <Darkon Pang>, the youngest of the <Pang> family, which has managed this Lodelight resurrection point for generations. Actually, we're twins. Heh heh."
+DLG_303,The soul of the Jester hero <Curenen> will wrap around them.
+DLG_304,They will vanish. But they will be victorious. And the world will be saved.
+DLG_305,"I am the Jester Master, and my role is to guide you onto the path of a hero."
+DLG_306,May <Curenen>'s abundant blessing be with you...
+DLG_307,Various requests are waiting for you. Adventurers of Level 51 or higher are welcome.
+DLG_308,"Hello! The following requests have been received. To carry out a request, please select the one you want to take on."
+DLG_309,There are no requests to offer at the moment. I'm sorry. Please come back later.
+DLG_310,"I'm Lurif, the broker of the Darkon Request Office. Here we collect requests from the people of Darkon and offer them to you."
+DLG_311,Entrusting my life to the flames of the crimson lotus would be a fine thing. Ha ha ha~
+DLG_312,"Hm, do you have a favor to ask me?"
+DLG_313,"Talking to me on a hot day only irritates me more, so come back to me on a cold day."
+DLG_314,"I'm Nine, a master who devoted his whole life to refining metal."
+DLG_315,"Farewell. The sun is strong, so be careful not to collapse."
+DLG_316,"Do you have something to ask the #b#cffff0000government office#nc#nb? Then come find me, Olien."
+DLG_317,Is there something you can do for me? Ho ho ho.
+DLG_318,"So, what do you want to know? I'll answer very simply and clearly, so you'd better listen well. Understood?"
+DLG_319,"I'm <Olien Hengart>, and I run the government office of Darkon."
+DLG_320,Farewell. Hm hm.
+DLG_321,"<Offerep>, strengthen this world with your resolute spirit."
+DLG_322,They will lose everything they love. And they will rage. And they will rise.
+DLG_323,"I am <Pereb Endrill>, priest of the Psykeeper hero <Offerep>, one of the eight priests of the Heroes' Altar. I convey Offerep's spirit to those who will be successors."
+DLG_324,<Offerep>'s spirit will make you strong!
+DLG_325,Hey! Hey! Some good stuff just came in. Take a look!
+DLG_326,"So, what can you do for me?"
+DLG_327,The world has become too dangerous. It wasn't like this when I was young. Tsk tsk. That's why you need this armor. Buy one.
+DLG_328,"I'm a wandering peddler, but now I sell armor here at Eronpax. Pleased to meet you, I'm <Pacham Doduri>."
+DLG_329,Bye! Don't forget me when you come here. Heh heh heh.
+DLG_330,The time has come to awaken from the darkness. That brilliant name: Acrobat.
+DLG_331,"Well, this is what you must do."
+DLG_332,"Everything is Acrobat, and Acrobat is everything. Think carefully about what that means."
+DLG_333,"I'm the Acrobat Master <Pyre>. Nice to meet you. Heh heh heh, I help Vagrants who want to become Acrobats."
+DLG_334,Farewell. Hold the Acrobat in your heart. Heh heh heh.
+DLG_335,"If you jump in knowing it's hot, no one can stop you anyway. Heh."
+DLG_336,Cell
+DLG_337,"Hmph. What is it? If you have business, say it."
+DLG_338,You're that human from before. You do seem to have the ability to match the danger.
+DLG_339,"Without ability, merely talking to me would be dangerous. If you have business, say it."
+DLG_340,"It's all the same. And what's so special about you? Tsk, everyone's like that."
+DLG_341,"Hmph... Asking about the mine behind me, do you want to die? If you want to enter that mine, talk to a fellow named Cell somewhere in the Darkon 1 village."
+DLG_342,.....
+DLG_343,"Ah, Cell! That Cell is pestering me too much. What I want to tell him is written here, so deliver it to him."
+DLG_344,Want the best weapon in Madrigal? Come this way. You won't regret it.
+DLG_345,"Come on, pick one. What would you like to do?"
+DLG_346,"Small peppers are the spiciest! I may be young, but my weapon-making skill is the best on the continent."
+DLG_347,"I'm <Remine Kraud>, and I run the weapon shop in Darkon."
+DLG_348,Please stop by again!
+DLG_349,"<Roentel>, the seeds you sowed will be fully harvested on this land."
+DLG_350,"Everything begins with them and ends with them. From beginning to end, everything was them."
+DLG_351,"I am the Billposter Master, <Ride Lopeeldilo>."
+DLG_352,May <Roentel>'s courage be passed on to you...
+DLG_353,"You who wish to follow the Ringmaster hero <Eiene>, do you firmly believe in the hero's will?"
+DLG_354,The world will be divided into two sides. Those who follow the heroes and those who follow them...
+DLG_355,"I am <Lombohet Guardian>, the Ringmaster guardian who protects the will of the Ringmaster hero <Eiene>."
+DLG_356,<Eiene>'s tears will protect your life...
+DLG_357,"Where the finest armor gathers! The armor shop of Rookie, the greatest craftsman!"
+DLG_358,"Hey! There must be something here you can do, right?"
+DLG_359,"You have quite the discerning eye. Armor like this is hard to find. Indeed it is! With armor I made, you could handle even 17 against 1!"
+DLG_360,"I run the best armor shop in Madrigal and am the finest craftsman on the continent, <Rookie Foad>."
+DLG_361,"Let's meet again, safe and sound!! Ha ha ha."
+DLG_362,"<Hainan>, our hero. I uphold your great will."
+DLG_363,"When night and day vanish, those who will save the world will come, so praise them."
+DLG_364,"I serve the Ranger hero <Hainan>, one of the eight priests of the Heroes' Altar. My role is to convey the will of the Rangers to you."
+DLG_365,May <Hainan>'s blessing be with you...
+DLG_366,"You who wish to follow the Blade hero <Heren>, are you prepared to follow the hero?"
+DLG_367,"Their game will begin. Remember, this game will destroy the world."
+DLG_368,"I am <Sencirit Guardian>, the Blade guardian who protects the will of the Blade hero <Heren>."
+DLG_369,May <Heren>'s blessing always overflow within you...
+DLG_370,"You who wish to follow the Psykeeper hero <Offerep>, are you willing to uphold the hero's will?"
+DLG_371,Everything will begin like that and end like that.
+DLG_372,"I am <Shiniff Guardian>, the Psykeeper guardian who protects the will of the Psykeeper hero <Offerep>."
+DLG_373,<Offerep>'s spirit will temper your weak heart.
+DLG_374,Everything you want is right here at Stima's weapon shop!
+DLG_375,What would you like me to take care of?
+DLG_376,"The path of a traveling peddler is really hard. That's why I settled here. It's a makeshift shop for now, but I will definitely open a proper shop."
+DLG_377,"I'm <Stima Ogonel>, a former traveling peddler who now handles weapons here at Eronpax. Please take care of me."
+DLG_378,It was nice meeting you. See you again.
+DLG_379,Vagrant Owl! Are you ready?
+DLG_380,This is the mission given to you.
+DLG_381,"One, I am a proud Madrigal training assistant!"
+DLG_382,"As a training assistant, my mission is to open the way for Vagrants to grow into fine professionals."
+DLG_383,Attention! Salute! Flyff!!
+DLG_384,Check out the finest Blinkwings and posters from the traveling merchant <Tandy>.
+DLG_385,"We may be a wandering merchant band, but our <Khan> merchant guild is famous for selling the finest goods in Madrigal. We sell top-performance Blinkwings and posters."
+DLG_386,"The <Khan> merchant guild was originally a huge organization, but after the clowns withdrew in the <Hero War>, its power declined rapidly and it turned into the wandering band it is now."
+DLG_387,"We're currently traveling and trading in Darkon Zone 3. It's surprisingly nice here, with no monsters... we might stay a while. Heh heh heh."
+DLG_388,I will always serve you with the very best. Please be sure to visit again.
+DLG_389,"You who wish to become the successor of the Elementor hero <Lillip>, do you believe in the hero's will?"
+DLG_390,You will watch seven stars fade away. Only one star... wetting the earth with drops of red dew...
+DLG_391,"I am <Wendian Guardian>, the Elementor guardian who protects the will of the Elementor hero <Lillip>."
+DLG_392,Your ignorance will vanish through <Lillip>'s wisdom.
+DLG_393,"Welcome, aspiring Mercenaries. I sincerely congratulate you on entering a world full of wonderful adventures."
+DLG_394,"If you want to obtain what you desire, you must always pay the proper price. Always keep that in mind."
+DLG_395,"I'm <Andy Kimu>, a Master of the Job Masters. I'm in charge of the Mercenary class. I haven't been in the post long, so I don't know much, but I'm doing my best."
+DLG_396,The Mercenary's sword will protect you.
+DLG_397,Hmm... Aha! Why not ask the adventurers? They might be able to solve it.
+DLG_398,I hope you have a happy Christmas this year. Merry Christmas!!
+DLG_399,"I'm <Saint Arami>, a Santa of the Madrigal Christmas Association. Nice to meet you."
+DLG_400,Hey! Merry Christmas!
+DLG_401,Hmm... Tracking the position of planet Noie in the Amedos galaxy is too hard... Maybe I should use chaos theory after all...
+DLG_402,"He will awaken. In the land of death filled with machine noise, the hero will be born anew."
+DLG_403,"I'm <Ata Millenniat>, learning astronomy with <Noie> as my master. Do you happen to know how to analyze this fractal curve?"
+DLG_404,"Well, I'm busy, so... Since this curve's angle comes out like this... hmm..."
+DLG_405,"Brothers! What should we do about this? Huh? At this rate, Christmas will be... sob sob..."
+DLG_406,I hope you have a Christmas full of happiness and warm affection.
+DLG_407,"I'm <Saint Ato>, a Santa of the Madrigal Christmas Association. Nice to meet you."
+DLG_408,Merry Christmas! Merry Christmas!
+DLG_409,Premium armor the Bobo family is proud of. You can only buy it at Boboko's armor shop.
+DLG_410,What favor should I ask of you?
+DLG_411,The secret of making armor? I can't teach you that. It's a very old secret of the Bobo family.
+DLG_412,"I'm <Boboko Bobo>, and I run an armor shop in Flaris. My older brother runs a weapon shop."
+DLG_413,Only premium armor protects your life! Don't forget these words.
+DLG_414,Weapons imbued with the Bobo family's secret technique. You can only see them at Boboku's weapon shop.
+DLG_415,Here they are. Please resolve them quickly.
+DLG_416,"As the eldest son of the Bobo family, I should be getting married now... Ha ha... Truth is, I love Juria. Isn't she so beautiful?"
+DLG_417,"I'm <Boboku Bobo>, and I run a weapon shop in Flaris. Oh, have you visited my younger brother's armor shop?"
+DLG_418,Never forget that the Bobo family is there for you! It will be reassuring.
+DLG_419,"Don't worry, brother. There must be a way. Youngest, don't you have a good idea?"
+DLG_420,"You did lots of good deeds this year? Then you'll get a very big, nice present, ho ho ho."
+DLG_421,"I'm <Saint Bruto>, a Santa of the Madrigal Christmas Association. Nice to meet you."
+DLG_422,Ho ho ho! Merry Christmas!
+DLG_423,"Mom, I'm hungry."
+DLG_424,"I moved here with my dad this time. I don't have citizenship yet, but they say it will come soon."
+DLG_425,"I'm <Jjijji Horis>, Paul Horis's daughter."
+DLG_426,Goodbye.
+DLG_427,"Magpie, magpie, the New Year's Eve was yesterday"
+DLG_428,"I feel strange, I can't remember the lyrics at all."
+DLG_429,Happy New Year!
+DLG_430,"Our, our New Year's Day is today"
+DLG_431,"With the chorus <Monaco>, the tiger's spirit rises. We are Monaco."
+DLG_432,I'll give you a lovely braid ribbon too
+DLG_433,"Ugh, seriously! I forgot how far I got. So annoying. I almost got a little upset."
+DLG_434,I'll wear the new shoes I bought too
+DLG_435,"Um... Sis (Bro), listen without misunderstanding me. Could you teach me the lyrics that come next?"
+DLG_436,"Is that so? Well, you write books so you'd think that, but I'd prefer it a bit quieter..."
+DLG_437,Soon the eight lights of fate will gather in one place... The final day is not far off.
+DLG_438,"I am <Clamb Kobonet>, a Ringmaster sage who records the life story of the Ringmaster hero Eiene."
+DLG_439,"Whatever anyone says, they are surely heroes. Don't you think so?"
+DLG_440,"For the Alliance! Enjoy a wonderful adventure. Ha ha ha, how about that?"
+DLG_441,They will leave. Each on their own path... but that path is one...
+DLG_442,I record the life story of the Psykeeper hero Offerep. I'm the Psykeeper sage <Kuarin Coexer>. Nice to meet you.
+DLG_443,A strong mind is the very symbol of the Psykeeper. Remember that!
+DLG_444,"Exactly~ the same. Truly the same. You're quite something too, heh heh heh."
+DLG_445,In their own sanctuaries they will awaken and be reborn as true heroes.
+DLG_446,"I record the life story of the Elementor hero Lillip. I'm the Elementor sage <Kurzril Rambright>, ha ha ha."
+DLG_447,Only those filled with wisdom can uphold Lillip's will. Fill yourself with wisdom.
+DLG_448,"This is Dior's Station, providing information about flying."
+DLG_449,"Whatever it is, please help me, okay?"
+DLG_450,Our family has managed this Station for generations. They were all great people. I want to become like them too.
+DLG_451,"I'm <Dior Christine>, managing the finest Station that Flaris is proud of."
+DLG_452," 1. Buy a broom or board that can fly at the Station.\n 2. In the inventory window, drag the board or broom icon to the equip slot at the bottom right of the window, or double-click it, to ride."
+DLG_453, 3. Press the Space bar to launch your vehicle.
+DLG_454," 4. Hold the right mouse button and move the mouse to steer in the direction you want.\n You can also change direction with the W, S, A and D keys, not just the mouse."
+DLG_455," 5. Here's a tip. If you double-click the right mouse button, you can change direction just by moving the mouse without holding the right button."
+DLG_456, 6. Any class can ride any type of flying vehicle.
+DLG_457, That was the basic flying guide. The rest is up to your own skill. Enjoy your flight.
+DLG_458," 1. While riding a flying vehicle, when you come within a certain distance of flying monsters, boxes appear around the monsters in view."
+DLG_459, 2. Press the Tab key to target them in order. You can also click the left mouse button.
+DLG_460," 3. Get close to the targeted monster and click the left mouse button or press the Insert key to attack.\n 4. While a target is selected, press the Z key to automatically follow it."
+DLG_461, 5. Items obtained by winning a flight battle are automatically added to your inventory.
+DLG_462," 6. The pick-up action is assigned to F3 on the first quick slot by default, but since items won in flight battles go straight to your inventory, you will never need it."
+DLG_463," 7. While flying, Mercenaries and Assists make single melee attacks regardless of weapon. Magicians fire ranged homing shots with a Wand and make single melee attacks with a Staff."
+DLG_464, I hope you enjoy a wonderful flight and thrilling battles.
+DLG_465,Safety rules are a must! Got it? Have a great flight!
+DLG_466,Heh heh. I guess I belong here. It doesn't feel awkward at all. Doesn't it? Heh heh.
+DLG_467,"Every life will fade away, one by one. Crumbling beneath their amusement."
+DLG_468,"I record the life of Roentel, the Bill Poster hero. I am the illustrious Bill Poster Sage, <Domek Ilujian>."
+DLG_469,Hope exists because there is a possibility. They must have seen that possibility too..
+DLG_470,#b#cff0000ffDo you want to see the results of the Guild War? Let me guide you!#nc#nb
+DLG_471,Your courage and wisdom will lead your Guild to victory.
+DLG_472,I am the Reward Manager of the Guild Combat Center. I manage registration fee refunds and the rankings.
+DLG_473,Good luck to everyone taking part in the Guild War.
+DLG_474,"The ecosystem of Madrigal is truly a masterpiece of the gods. The more you learn, the more mysterious it gets."
+DLG_475,Abnormal Masquerpets like the Clockworks are always a problem. They make our research take much longer.
+DLG_476,My name is Dr. <Estly>. I research the ecosystem of Madrigal together with my two brothers.
+DLG_477,Visit me any time if you want to know about Masquerpets.
+DLG_478,You don't have to help others. Help yourself first. How can you help others if you can't even help yourself!
+DLG_479,I walked a hard road to become an Assist. I hope you walk it too. It is the path to becoming a true Assist.
+DLG_480,"I am Captain <Elic Edward> of the Madrigal Job Center. If you want to be the best Assist, I will make you what you wish to be."
+DLG_481,"Don't forget to help yourself first, recruit! Fly for fun!"
+DLG_482,"Hey ho, Eoners, what a happy dance!"
+DLG_483,My Meteor Fall is so powerful that nobody believes it unless they've seen it.
+DLG_484,"My name is <Eoners Archer>, a member of the Kikoon Mercenary Corps. Nobody can keep up with me when it comes to magic! Ha ha ha."
+DLG_485,Love to Kikoon!!
+DLG_486,"Citizens of Flaris, everything will be fine, just fine.."
+DLG_487,"Flaris is more beautiful than any other city in Madrigal. It is small, but it is also the administrative center of Madrigal."
+DLG_488,"I am the mayor of Flaris, in charge of everything in the city."
+DLG_489,For Flaris!
+DLG_490,#b#cffff0000There is a Guild War every Sunday!#nc#nb\nAsk me for details~
+DLG_491,"Hello? There is a Guild War every Sunday~ They are picking the strongest Guild in Flyff~ If you want to sign up, go to the Guild War administrator in Flaris on the PvP server~ Good luck~ ^^;"
+DLG_492,Be sure to take on the Guild War~
+DLG_493,This would be good material for my next novel.. but I'm not sure how to write it.. Hmm..
+DLG_494,"A novel must be written for the public. Even if it's a bit sensational, it's fine as long as it's fun. Understand?"
+DLG_495,"I am <Gergantes Hambert>, a famous Madrigal novelist and the chairman of the Publishing Association."
+DLG_496,"Look forward to my next work! It will never disappoint you, ha ha ha."
+DLG_497,"We are one family, the Kikoon Mercenary Corps!"
+DLG_498,"I will revive Roentel's strongest sealing technique, <Shadow Avatar>, in Madrigal before anyone else. Just watch."
+DLG_499,"My name is <Ghalade Elor>, a member of the Kikoon Mercenary Corps. I'm known as a living legend in martial arts, heh heh."
+DLG_500,Victory for Kikoon!!
+DLG_501,"With the breath of Rhisis, thy body and mind shall be made whole. The tears of Rhisis drench thee, and even the dead rise again.."
+DLG_502,People tend to look down on our race because we do their work. That's because humans are ignorant and just strong. We're not inferior! Got it?
+DLG_503,Forget it! It hurts my pride that a human even tries to know me. So will you get lost?
+DLG_504,"Don't talk to me for no reason! Even if you have a reason, same thing! Never talk to me."
+DLG_505,"I await your adventure. Come, brave ones."
+DLG_506,Wait for your turn. The test is not over yet.
+DLG_507,"Cowards, do not dare to come here. If you value your lives.."
+DLG_508,Reckless. You cannot face them alone.. I cannot let you in.
+DLG_509,"Those who seek the challenge, you have not yet earned the right. Go to North Flaris."
+DLG_510,There is one there who will guide you. Find him. He is a novelist..
+DLG_511,Not enough. Not enough. Your ability falls far short of challenging them..
+DLG_512,"Do not try to know me. I exist, yet I do not. Nothing more, nothing less."
+DLG_513,"Farewell, brave one."
+DLG_514,"Heh heh, don't lament so much. Our work is not in vain, is it?"
+DLG_515,"Beyond the crimson glow of sunset, one great star set, and the remaining seven stars shone brighter."
+DLG_516,"Heh heh. I record the life of Herren, the Blade hero. Please call me the Blade Sage <Gabril Eldoradin>."
+DLG_517,They will never be forgotten by future generations.. for they are heroes.
+DLG_518,"#b#cff0000ffBrave ones, wise ones, gather here!\nThe Guild War awaits you.#nc#nb"
+DLG_519,Don't you want to test your courage and wisdom? Then test your skills here.
+DLG_520,"I am the Battle Manager of the Guild Combat Center, in charge of Guild War registration and entry."
+DLG_521,For the honor of the Guild!
+DLG_522,"The will, wrath and curse of Rhisis shall confuse all things. All things shall vanish."
+DLG_523,"Our race is far superior to humans. Of course it is. You may not like it, but you have to accept what's true, right?"
+DLG_524,I'll exercise my right to remain silent. Humans who take an interest in me are creepy. I'll never tell you. Got it?
+DLG_525,"Ugh, what a bother.. I should quit this job.. Tsk tsk."
+DLG_526,"Do not try to know me. I exist, yet I do not. Nothing more, nothing less..."
+DLG_527,Hmm.. Decades have passed since I started this job here.. Damn.
+DLG_528,"When the world is swallowed by evil, eight new lights shall rise to oppose it.. Wait for that light."
+DLG_529,"I am the Knight Sage <Hormes Kudo>, who beat an Aibatt with bare hands, chews seafood pancake like rebar, and jumped off a flying Ignis board."
+DLG_530,Recording the history of heroes is a great task. Yes it is. You can say that again.
+DLG_531,"Swing your sword and cut down everything in front of you! And advance, Mercenary!"
+DLG_532,"The most important things for a Mercenary are prudence, accuracy and speed. Only with all three can you be called a true Mercenary."
+DLG_533,I am Sergeant <Hewitt Genive> of the Madrigal Job Center. I will make you a true Mercenary. Fly for fun!
+DLG_534,"Never lose your pride, courage and hope!"
+DLG_535,Do you have any questions? Then ask me. I'll sort everything out.
+DLG_536,vocNpcIs-open1.wav
+DLG_537,vocNpcIs-open2.wav
+DLG_538,vocNpcIs-open3.wav
+DLG_539,What would you like to do first?
+DLG_540,"Hi, can I help you?"
+DLG_541,"My name is <Ice Trinity>, and I am the helper in charge of guiding people in Flaris."
+DLG_542,"If you have looked around the city, you may have noticed that there are helpers just like me in various places."
+DLG_543,"Hehe, confused? You probably are. Sometimes we get mixed up too. I wish you a pleasant day."
+DLG_544,"Flaris is a city full of the scent of spring. But however mild it looks, there are many fearsome Masquerpets outside the city, so always be careful."
+DLG_545,Gather enough information before heading out of the city.
+DLG_546,"There are many shops in the city. Where you see a rather unusual building, there are always people noisily promoting goods they made themselves."
+DLG_547,"Each shop sells different items, so make sure you know which shop sells what. That way you won't waste time buying what you need later."
+DLG_548,"Oh, and if you plan to be away from the city for a long time, it is important to stock up on enough supplies. Remember that."
+DLG_549,"If your HP runs out, you will faint, so check your HP carefully during combat."
+DLG_550,"But don't worry even if you faint. Flaris has a revival device called a Lodestar. It moves fainted people to the city,"
+DLG_551,and brings them back from the fainted state.
+DLG_552,vocNpcIs-close1.wav
+DLG_553,vocNpcIs-close2.wav
+DLG_554,I hope you have a hopeful and fun adventure.
+DLG_555,vocNpcIske-open1.wav
+DLG_556,vocNpcIske-open2.wav
+DLG_557,vocNpcIske-open3.wav
+DLG_558,"My name is <Iske Trinity>, and I am the helper in charge of guiding people in Flaris."
+DLG_559,vocNpcIske-close1.wav
+DLG_560,vocNpcIske-close2.wav
+DLG_561,vocNpcIsmeralda-open1.wav
+DLG_562,vocNpcIsmeralda-open2.wav
+DLG_563,vocNpcIsmeralda-open3.wav
+DLG_564,"My name is <Ismeralda Trinity>, and I am the helper in charge of guiding people in Flaris."
+DLG_565,vocNpcIsmeralda-close1.wav
+DLG_566,vocNpcIsmeralda-close2.wav
+DLG_567,vocNpcIspim-open1.wav
+DLG_568,vocNpcIspim-open2.wav
+DLG_569,vocNpcIspim-open3.wav
+DLG_570,"My name is <Ispim Trinity>, and I am the helper in charge of guiding people in Flaris."
+DLG_571,vocNpcIspim-close1.wav
+DLG_572,vocNpcIspim-close2.wav
+DLG_573,VocNpcIsruel-open1.WAV
+DLG_574,VocNpcIsruel-open2.WAV
+DLG_575,VocNpcIsruel-open3.WAV
+DLG_576,"My name is <Isruel Trinity>, and I am the helper in charge of guiding people in Flaris."
+DLG_577,VocNpcIsruel-close1.WAV
+DLG_578,VocNpcIsruel-close2.WAV
+DLG_579,"Now what's broken today.. let's see.. By the way, I miss Kimberley."
+DLG_580,I have a favor to ask. Will you help me?
+DLG_581,Lately I get so many calls about breakdowns of machines I sold in Saint Morning and Darkon that it's driving me crazy. They bought them without knowing much about them..
+DLG_582,"I am <Jeff Prasis>, chief machine development researcher of Flaris. Oh, and Kimberley, who works as a helper in Saint Morning, is my wife."
+DLG_583,"Next time, tell me about the world outside the city. Goodbye."
+DLG_584,"The Ddukguk.. the Ddukguk is gone.. Oh, what do I do now! Someone please help me!"
+DLG_585,"I started cooking late in life because I wanted to be a chef, but I don't think I've ever been as happy as I am now, ha ha ha."
+DLG_586,"My name is <Juglin Goliath>, a trainee chef helping Losha here at <Lalaen>."
+DLG_587,Happy New Year!
+DLG_588,All the information you need is in the #b#cffff0000Town Administration#nc#nb. Come this way if you need information.
+DLG_589,What can you take care of for me?
+DLG_590,"Boboku is manly.. strong-willed.. a good person, but his belly sticks out too much."
+DLG_591,"My name is <Juria Trinity>, and I am in charge of the town administration of Flaris. I hope I can be of much help."
+DLG_592,Spread the blessing of Rhisis across the world! Drench the whole land with the tears of Rhisis! Assist!
+DLG_593,"An Assist must first have a spirit of service. Without it, an Assist may turn into a burden that harms other classes."
+DLG_594,I am Sergeant <Kidman Nicol> of the Madrigal Job Center. I will make you a perfect Assist. Fly for fun!
+DLG_595,The spirit of service! Do not forget it.
+DLG_596,"Ha ha ha, we just have to lead them down the right path. Yes, that's right."
+DLG_597,I have a task for you. Will you do it?
+DLG_598,"They saved the world, and future generations will praise them."
+DLG_599,"I am one of the Eight Sages. By the will of the Great Sage <Radion>, I am in charge of recording the history of heroes."
+DLG_600,Heroes live in our hearts. Heh heh heh!
+DLG_601,"Everyone. This is the Plain of Bubble, which legend says was created in just 3 days by a legendary figure named Bubble."
+DLG_602,"As the giant sword plunges down, the whole land trembles with fear."
+DLG_603,"I am <Kurmin Hersan>, who currently manages the Plain of Bubble. Welcome to the Plain of Bubble."
+DLG_604,"The ringing of the sword shakes the sky, and the giant axe splits the earth. Destruction that seems to take everything is a symbol of silence.."
+DLG_605,"Hello? How have you been? Did you think I'd say that? Tsk.. Though I live like humans, I am a fundamentally different and higher race than you. Remember that!"
+DLG_606,"Me? Oh, how cute. I like your attitude of wanting to know me, heh heh. I am the High Dwarpet <Langdrong Claw>. I keep the Book of Skills (Mercenary)."
+DLG_607,Don't pester us Dwarpets for nothing. Someday you'll get into big trouble.
+DLG_608,"I am <Flari Pang>, the eldest grandson of the <Pang> family, which has managed this Lodelight for generations."
+DLG_609,"Come taste the finest food, the pride of Flaris's best food shop, <Lalaen>!"
+DLG_610,What will you do for me? Losha doesn't mind anything..
+DLG_611,"Right now there are three of us living here: my younger sister <Loya>, trainee Mr. <Sotta>, and me. I'm so glad there are more people."
+DLG_612,"I am <Losha Enclin>, who runs the Flaris food shop <Lalaen>. I may be young, but I'm a first-class chef of Madrigal. Ha ha ha."
+DLG_613,Please come again. I'll make lots of tasty things.
+DLG_614,"Taste the fantastic food made by Loya, the genius chef of Madrigal."
+DLG_615,Every dish sold in this shop has passed through my hands. It can't possibly taste bad. Ha ha
+DLG_616,"I am <Loya Enclin>, a chef who runs the food shop Lalaen together with my older sister Losha."
+DLG_617,"Goodbye, ha ha."
+DLG_618,"I sell everything for the Vagrant, plus shields."
+DLG_619,"Ha ha ha, we have a variety of goods ready, so choose to your heart's content. Ha ha ha"
+DLG_620,"I am Luda, the owner of the <Vagrant Shop>, a new shop that took over the Vagrant goods and shields from Boboku and Boboko. Heh heh heh."
+DLG_621,"Have a wonderful adventure, heh heh heh."
+DLG_622,"We have everything you need, and nothing you don't. Lui's General Store!"
+DLG_623,"Now, I'd like you to do these things.."
+DLG_624,I can't believe my younger brother Rooney got involved in that incident. He has gone far away now. He said he'd never come back. Hmm..
+DLG_625,"I am <Lui Keraldin>, who runs the general store in Flaris. They also call me handsome Lui. Ha ha ha."
+DLG_626,"Come again! If you become a regular, I'll give you a discount.."
+DLG_627,"All cadets who wish to become an Assist, from the moment you chose the Assist, you shall be filled only with blessings.."
+DLG_628,The karma you build is not erased by your own deeds. Constant self-training and discipline must follow. Please do not neglect your training.
+DLG_629,"I am <Maki Ah>, a Master of the Job Masters. I am in charge of the Assist Master."
+DLG_630,The blessing of the Assist will always be with you.
+DLG_631,A world of fantastic magic! Marche's Magic Shop makes it a reality.
+DLG_632,Please solve these matters quickly.
+DLG_633,"My teacher, Mule, got involved in a bad incident and is now on the run. I may never see him again."
+DLG_634,"I am <Marche Hordin>, who runs the fantastic Magic Shop in Flaris."
+DLG_635,Thank you for stopping by.
+DLG_636,Ah.. the history of Madrigal.. This is so strange.. Hmm.. There is something.. There's definitely something.
+DLG_637,"Hello? Do you know the history of Madrigal in detail? What? You don't? Hmm.. Well, even I, a scholar, don't know much..hmm.."
+DLG_638,"I am <Martinique Tictribet>, a historian who studies history. My name is a bit hard, isn't it? Ha ha."
+DLG_639,"Goodbye. I hope to see you again, ha ha."
+DLG_640,Various requests await you. Adventurers of Level 7 or higher are welcome.
+DLG_641,"I am Mikiel, the broker at the Flaris Request Office. We collect requests from the people of Flaris and offer them to you."
+DLG_642,"If anybody could become a Mercenary, I would never have chosen it! Ha ha, everything other than Mercenary is garbage, garbage!"
+DLG_643,"If you don't know the great Mustang Lloyd, you can't call yourself a Mercenary. Remember me well, before and after you become a Mercenary. Ha ha ha"
+DLG_644,"I am Captain <Mustang Lloyd> of the Madrigal Job Center. I am in charge of the job-change training of the strongest class, the Mercenary. Being trained by Mustang is an infinite honor. Ha ha ha"
+DLG_645,"Farewell, rookie! Fly for fun! Ha ha ha."
+DLG_646,"Be patient a little. Kids, be good, okay?"
+DLG_647,"We are about to move to Flaris to follow my husband. We have no citizenship yet, so we are immigrants. But they say citizenship is coming soon."
+DLG_648,"I am Paul's wife, <Nina Horis>."
+DLG_649,I hope you stay safe wherever you go. Goodbye.
+DLG_650,Today's... weather is... harem and roast..
+DLG_651,What can I do for you?
+DLG_652,"Ever since this Observatory was built, weather forecasts have been possible in Flaris. Heh heh heh. It is also the most rewarding thing I have done in building it."
+DLG_653,"I am <Noie Heddleton>, the astronomer who built and runs this Observatory."
+DLG_654,Goodbye.. Your future looks bright. Heh heh heh
+DLG_655,Hello. Welcome to the Flaris Town Administration.
+DLG_656,"On the left of the administration building is a library with administrative books, and on the right is a reception desk with various application forms."
+DLG_657,I am a civil servant who helps the Mayor work for the development of Flaris. Never forget that civil servants are always working hard.
+DLG_658,For Flaris!
+DLG_659,"Stretch out both legs, and you're home sweet home~"
+DLG_660,My whirlwind apple-peeling technique is truly dazzling. My hands are so fast you can't even see them.
+DLG_661,"My name is <Poho Andre>, a member of the Kikoon Mercenary Corps. Nobody can match me in greatsword skills, ha ha ha."
+DLG_662,Blessings to Kikoon!!
+DLG_663,"Mom, I'm cold."
+DLG_664,We are moving here to follow my dad. But I don't like it here. But.. but..
+DLG_665,"I am Paul Horis's son, <Pipi Horis>."
+DLG_666,"Hmm, more and more people want to become heirs of the heroes. It's a good thing, ha ha ha."
+DLG_667,"When the end of the world begins, eight meteors shall fall from the sky. That is a sign that the world will be saved, so do not miss it."
+DLG_668,"I am one of the Eight Sages. By the will of the Great Sage <Radion>, I am in charge of recording the history of heroes. Ha ha ha."
+DLG_669,The history of heroes must go on. Like flowing water.
+DLG_670,"Ha ha ha, what in this world is as easy as making money? Isn't that right, everyone! Heh heh heh."
+DLG_671,"Oh my, get away. How could you think I'd talk to a pauper? Preposterous. Heh heh heh"
+DLG_672,"Heh heh heh. I am <Rudwihill Taylors>, the billionaire of Flaris. I also have a hobby of collecting rare items."
+DLG_673,Just think. Then the money comes by itself. Heh heh heh
+DLG_674,"Blue flag of the righteous band Jeonghwa, exist for the people! Exist for the people!"
+DLG_675,"Where their steps reach, darkness will retreat. A new light will appear."
+DLG_676,"I am <Ryupang Silog>, who manages <Offerep>'s mansion and leads the Blue Flag of the righteous band Jeonghwa."
+DLG_677,Only loyalty and trust will always move our band.
+DLG_678,"Shall we conquer that peak today? Heh heh, sounds fun.."
+DLG_679,"The sky turns black and a storm rages. Then eight beams of light illuminate the land, and whoever sees it shall vanish."
+DLG_680,"I am <Segho Pesin>, a mountaineer who manages <Roentel>'s training hall. My dream is to conquer every mountain on the continent of Madrigal."
+DLG_681,"Now, today's target is over there! Ha ha"
+DLG_682,"Hmm, that cave.. I feel an uncanny energy from it."
+DLG_683,"Now, choose what you can do."
+DLG_684,"Here, with my eight disciples, I am rewriting the history of the heroes. It would be such a pity to see them fade away like that.."
+DLG_685,I am <Radion Angamel>. People call me the Great Sage. I'm just an old man who has lived many years..
+DLG_686,You.. hmm.. never mind.. Goodbye..
+DLG_687,"Let's slice the fish, the raw fish. Let's grip the rice! Chobaaaaap!!"
+DLG_688,"After slicing the fish thick like this, grab a handful of vinegared rice, spread wasabi on it and put the fish on top.. heh heh heh."
+DLG_689,"I am <Sotta Segaku>, the future best sushi chef in Madrigal. Take a good look. When I get busy later, you won't be able to see me. Heh heh heh."
+DLG_690,I am the best sushi chef! Heave-ho!
+DLG_691,"Kikoon Mercenary Corps, assemble! Hurry up and assemble! Look at your moves!"
+DLG_692,"There are eyes watching the eight heroes, and they are the eyes of those who created this world."
+DLG_693,"I am <Tesar Testarosa>, the Kikoon Mercenary Corps commander who manages <Eiene>'s mansion."
+DLG_694,Darn it! Can't you even do that properly! You darn good-for-nothings!
+DLG_695,After finishing a rewarding day's work~
+DLG_696,There is no enemy in this world that does not fly off from one blow of my Gigantic Hammer. Of course there isn't.
+DLG_697,"My name is <Tomba Hammer>, a member of the Kikoon Mercenary Corps. I'm proud to be the best at hammer skills, heh heh heh."
+DLG_698,Glory to Kikoon!!
+DLG_699,"Have you ever seen arrows pouring down from the sky? The magnificent Arrow Rain, I mean."
+DLG_700,"Now, this is what you have to do. You have no choice, heh heh."
+DLG_701,Don't look at us High Dwarpets the same as ordinary Dwarpets. I hate even being compared to them.
+DLG_702,"Me? Who am I? Heh heh, listen well. I am a Dwarpet, and why do you hate me? Heh heh heh. Happy now?"
+DLG_703,Goodbye.
+DLG_704,"Believe in ancient miracles.. what is there to believe. Whoever wants to play with me, get over here."
+DLG_705,"Go on, try anything. Can you really do it? Heh heh"
+DLG_706,"What is it? Why did you come to me? Huh? You want to play with me? Heh heh, fine, let's play."
+DLG_707,"As for me, I am the noble, elegant and refined <Ankimis>."
+DLG_708,"My name is <Ann Peltrot>. I am the helper in charge of guiding people in Saint Morning, and I also look after the Garden of Rhisis."
+DLG_709,"This is Saint Morning, the city of the holy morning.\n Isn't it peaceful and beautiful? I am so proud to have been born here.\n But there are many scary monsters outside the town."
+DLG_710,It's not too late to leave town after you've looked around and gathered enough information.\n I think it's best to meet the merchants and make thorough preparations for your journey.
+DLG_711,Everything you want is gathered right here. Come to Bill's General Store.
+DLG_712,What can you help me with?
+DLG_713,"Tina, Karin's daughter, and I love each other, but Karin and my teacher Bulrox don't get along, so we meet in secret. Sigh."
+DLG_714,"My name is <Bill Bergenas>, and I run the general store in Saint Morning."
+DLG_715,Goodbye. Please be sure to stop by again.
+DLG_716,Do you want something out of the ordinary? I have a very special Bowl.
+DLG_717,Which Bowl would you like? The Bowls here are all made by me. They are very special.
+DLG_718,"Ha ha, I am the Bowl merchant <Bowler Claw>, and I run a small Bowl shop."
+DLG_719,Come by any time if you need a special Bowl.
+DLG_720,Armor that holds strength and beauty can only be found at Bozman's Armor Shop.
+DLG_721,What would you like to do?
+DLG_722,I guess Bulrox doesn't like me. Is it so bad to pursue beauty in armor? I think it's better if it looks nice and pretty..
+DLG_723,"My name is <Bozman Hangtailor>, and I run the armor shop in Saint Morning."
+DLG_724,Thank you for visiting. Goodbye.
+DLG_725,"The best theater troupe, <Pepoview>! We present you with fun and emotion."
+DLG_726,"I love hero stories. So lately I've been collecting books about heroes. Do you know a book called <Hero Chronicles>? It's truly a great book. That book, you see... hmm, hmm. Ha ha ha."
+DLG_727,"Our <Pepoview> is a remarkable troupe, known not only in Saint Morning but across all of Madrigal. I'm the troupe leader, <Broadeye>. Nice to meet you."
+DLG_728,"Our troupe's performances are always the best! Come and see one. For you, I'll let you in free. Ha ha ha"
+DLG_729,"Experience the best weapons, made with the limitless power of the Boom Boom Stick. Bulrox will guide you into that world."
+DLG_730,What can you do for me?
+DLG_731,That Bill seems to be seeing Tina in secret.. fine by me. She's a bright and polite girl. The only problem is that stubborn fat woman.. Tsk!
+DLG_732,"I am <Bulrox Shinant>, and I run the weapon shop in Saint Morning. Heh heh heh. That Bill is my best student. He's a really bright one."
+DLG_733,"Farewell. With the weapons I make, you'll have nothing to fear."
+DLG_734,Shields for sale. Please line up.
+DLG_735,"If it's a shield you want, you've come to the right shop, <Colak>'s. I sell only top-quality shields. Ha ha"
+DLG_736,"I am Colak, the owner of the <Shield Shop>, a new shop that took over the shield business from Bozman."
+DLG_737,Please visit often.
+DLG_738,Saint Morning is the most beautiful place in Madrigal! The ecosystem here is a blessing from the gods!
+DLG_739,"Now, here is what I need you to take care of."
+DLG_740,"Saint Morning is home to the widest variety of Masquerpets. Thanks to that, I have more work. Ha ha ha."
+DLG_741,My name is Dr. <Estun>. I research the ecosystem of Madrigal together with my older and younger brothers.
+DLG_742,I hope you fully enjoy the mysteries of beautiful nature.
+DLG_743,"Ha ha ha, the more you learn about the history of Madrigal, the more mysterious it gets. Don't you think? Ha ha ha"
+DLG_744,"History is something to be revealed, not hidden. Whether it is a history of failure or of success."
+DLG_745,"I am <Godante Disretin>, the current chairman of the Madrigal Historical Society. Just call me Godante."
+DLG_746,"You should know the basics of history, shouldn't you? Don't you think? Ha ha ha"
+DLG_747,"Cadets who wish to be Magicians, welcome. I, Hee, will teach you what the best Magician is."
+DLG_748,"The Magician is the only class in the world that boasts the greatest knowledge, the greatest destructive power and the greatest splendor. Don't you think so too?"
+DLG_749,"I am <Hee Ryu>, a Master of the Job Masters. I am in charge of the Magician Master, but this job is still boring. Hmm.."
+DLG_750,The light of the Magician will always protect you!
+DLG_751,This <Saint Hall> is the greatest building in Madrigal.. blah.. blah blah.
+DLG_752,Well done. Congratulations on founding your new Guild.
+DLG_753,"Huh? Are you not the troupe leader, or do you not have 3 troupe members? Or maybe less than 2 days have passed since you left or disbanded a Guild."
+DLG_754,Saint Hall is a very important place that serves as the Saint Morning town administration. It is also the symbol of Saint Morning.
+DLG_755,"You don't have 3,000,000 Penya. Please get it ready. Without that money, I can't found a Guild for you."
+DLG_756,"My name is <Helena Obet>, and I work as the helper manager at the Saint Morning town administration."
+DLG_757,Come find me any time if you need help.
+DLG_758,Did you find a rare item? Did you discover something precious?
+DLG_759,"Do you have something precious? May I take a look? What? No? Oh, what a shame, hmm.."
+DLG_760,"I am an appraiser of rare and precious items. Right now I only provide information for the collecting hobbies of the upper class, though."
+DLG_761,Have a nice day.
+DLG_762,....
+DLG_763,"The Madrigal Lab, located inside Saint Hall, is the largest comprehensive research institute in Madrigal. Both Magicians and flight were developed in this very lab."
+DLG_764,"I am <Heltung Monduganet>, chief researcher of Project Team 2 at the Madrigal Lab."
+DLG_765,"If fate allows, we'll meet again, hee hee hee."
+DLG_766,"My name is <Herth Emaldan>, and I am the helper in charge of guiding people in Saint Morning."
+DLG_767,"My name is <Jeanne Ogriman>, and I am the helper in charge of guiding people in Saint Morning."
+DLG_768,Please find my child! Please.. please find them.. my... child.. sob sob
+DLG_769,My child is really pretty and cute.. except that the laughter was a bit loud and unique.. (smiles faintly as if reminiscing)
+DLG_770,"I am <Jeonghwa Song>, a resident of Saint Morning who moved here a few years ago. I was a stranger at first, but this is how I settled down."
+DLG_771,"My daughter's name is <Jinyoung>. If you see her, please be sure to tell me."
+DLG_772,"A healthy body makes a healthy mind, and for that, food made by Karin is just right. Indeed."
+DLG_773,What do you think you can do for me?
+DLG_774,"I don't like Bulrox, and I don't like Bill.. My daughter likes a guy like that.. it drives me crazy. After all I did to raise Tina.."
+DLG_775,"I'm <Karin Sharafoban>, and I run the food shop in Saint Morning. Tina, the greatest beauty of Saint Morning, is my daughter. Ha ha ha."
+DLG_776,"Goodbye, you have to eat everything well. That's how you get strong."
+DLG_777,"My name is <Kimberley Prasis>, and I am the helper in charge of guiding people in Saint Morning. <Jeff> of Flaris is my husband. Ha ha"
+DLG_778,Various requests await you. Adventurers of Level 27 or higher are welcome.
+DLG_779,"I am Rankomi, the broker at the Saint Morning Request Office. We collect requests from the people of Saint Morning and offer them to you."
+DLG_780,"My name is <Leen Hent>, and I am the helper in charge of guiding people in Saint Morning."
+DLG_781,"I am <Saint Pang>, the second child of the <Pang> family, which has managed this Lodelight for generations."
+DLG_782,Heed the will of Rhisis! Show the wrath of Rhisis! Carry out the curse of Rhisis! Magician.
+DLG_783,"A Magician needs a strong spirit. If you neglect your training to strengthen your spirit, you fail as a Magician."
+DLG_784,I am Sergeant <Topaz Jenip> of the Madrigal Job Center. I will lead you until you become the best Magician. Fly for fun!
+DLG_785,A strong spirit! This is the symbol of a Magician. Remember that.
+DLG_786,"Wonderful, powerful magic. To experience that, you'd have to come find me, Martin, wouldn't you?"
+DLG_787,"Now, look, there is a lot you can do for me, heh heh heh."
+DLG_788,"I hear Mule got into trouble? In terms of skill, he was better than me.. what a pity.. tsk tsk. Marche must be suffering."
+DLG_789,"I am <Martin Scorsiz>, and I run the magic shop in Saint Morning. I am also the chairman of the Saint Hall Magic Research Society. Heh heh heh."
+DLG_790,Farewell. May the dawn of magic shine upon you.
+DLG_791,Oh! Cool.. Wow! I want one of those too.
+DLG_792,"Heh heh heh. That's what I like. Unusual things, things others don't have.. and pretty girls! Heh heh."
+DLG_793,"I'm <Mayun Song>, nice to meet you. You may think I'm a rude kid, but that's my style. Get used to it."
+DLG_794,"Bye, I'm going to play a little longer."
+DLG_795,Welcome! This is Saint Morning Station! We provide kind and safe flight service.
+DLG_796,"Their blood will soak the ground and their war cries will echo in the sky, and everything will follow what they want."
+DLG_797,I am a descendant of <Lillip>. Right now I'm learning station management from Tina. My name? It's <Farine Hoavent>.
+DLG_798,We deliver customer delight with exceptional service. Saint Morning Station!
+DLG_799,Something's strange.. nothing adds up at all.. hmm.. (muttering to himself)
+DLG_800,"(startled) Oh dear! I was so deep in thought I didn't know you were beside me. Well, nice to meet you."
+DLG_801,"As for me, I am <Porgo Berldent>, chairman of the Saint Morning Lost Child Finding Association. Heh heh heh."
+DLG_802,"Why don't you work for our association? Well, if you don't want to, never mind.."
+DLG_803,"Heh heh heh, hee hee hee, he he he."
+DLG_804,There are so many rare things in this world. I'll never die until I've collected them all. Never!
+DLG_805,"I'm someone who collects every rare item in this world... or not a person? Anyway, just call me the <Bizarre Collector>. That's fine."
+DLG_806,"Bye! If you get a rare item, show it to me!"
+DLG_807,Oh dear! That must be handled with care. You shouldn't treat ancient documents so carelessly!
+DLG_808,"Ancient documents must be handled with care. They are very old, so they crumble easily."
+DLG_809,"I am <Robanet Ganelis>, in charge of ancient documents at the Saint Morning National Library."
+DLG_810,"There are many fine documents, so visit me any time you need one."
+DLG_811,"Citizens of Saint Morning, are you happy? Has life improved a bit?"
+DLG_812,Right now I'm touring the city to hear the voices of the citizens of Saint Morning. Is there anything that's inconvenient for you?
+DLG_813,"I am the mayor of the city, in charge of everything in Saint Morning."
+DLG_814,For Saint Morning!
+DLG_815,Everything about flight is here. Come to Tina's Station.
+DLG_816,I would like you to do these things..
+DLG_817,"Bill and I love each other so much, but my mother and Uncle Bulrox don't get along, so all we can do is meet in secret.."
+DLG_818,"I am <Tina Sharafoban>, and I manage the station in Saint Morning. The woman who runs the food shop is my mother."
+DLG_819,I hope you have a great flight.
+DLG_820,"Th-this is a shield. A shield? What? A shovel? Are you t-talking back to me? That's, b-betrayal, betrayal."
+DLG_821,You.. you wicked... scoundrel....ugh...argh...
+DLG_822,"Number Bayu. I told you, it's Number Bay.. Have you been fooled all your life? It's not Number Three!!"
+DLG_823,"I'm rehearsing our next play, <Number Three>. Doesn't my acting feel real?"
+DLG_824,"Our troupe <Pepoview> is the best. Sorry, but could you step aside? We're rehearsing."
+DLG_825,<Pepoview> is always with you.
+DLG_826,"Oh, <Juriat>, I now want to part from you. Please let me go. Please..."
+DLG_827,"<Juriat>, you may close your window now. I can no longer see your window."
+DLG_828,There is nothing more I can do for you. <Juriat>.... Farewell..
+DLG_829,What can you do?
+DLG_830,"We are rehearsing our next play, <Appearing with the Rain>. Doesn't my acting feel real?"
+DLG_831,Sob sob.. Did you like <Scarlet Mohana>'s diamond ring that much.. sob sob
+DLG_832,My window will always be open. So that I will know right away when you return...
+DLG_833,"Sob sob, must you really leave, <Romao>? I love you~~!"
+DLG_834,What can you do?
+DLG_835,"<Romao>, that woman is already a setting sun. Tomorrow the sun of tomorrow will rise. Now choose me, the rising one."
+DLG_836,How long will you stay? Hurry up. Let's go to our nest..
+DLG_837,"Honestly, you! Still haven't made up your mind?"
+DLG_838,What can you do?
+DLG_839,Chee~ong san~~~~ree~~ blue wa~~ve~ su-yaaa~~~
+DLG_840,"Simcheong lived there~ eolssu, a father who can't see, the hardship is something else~"
+DLG_841,"My daughter <Chunhyeong>~~ what to do, what to do. Her husband came back looking like such a beggar, what to do, what to do~"
+DLG_842,I have a favor to ask. Will you grant my request?
+DLG_843,"The Gwiban surges up, splitting the air, leaving only the sound of tearing pain."
+DLG_844,Are you confident you can live your whole life carrying a heavy burden? Are you confident you won't lose to that karma? Are you confident you can become a Magician?
+DLG_845,"What will trouble you depends on what you choose. But if it is the path you chose, the trials are nothing."
+DLG_846,"I am Major <Wingyi Spero> of the Madrigal Job Center. If you want to become a Magician and be steeped in powerful magic, you've come to exactly the right place."
+DLG_847,"Believe in your own will and follow it, recruit! Fly for fun!"
+DLG_848,"If you want to use dazzling magic, Heaven's Magic Shop is the place!!"
+DLG_849,"Whatever you choose, it will be your share."
+DLG_850,Actually.. I like Akaben. But I wonder if he'll accept me.. I'm older than him..
+DLG_851,"My name is <Heaven Begoner>, and I run the magic shop in Darkon."
+DLG_852,Take care.
+DLG_853,"This is Tandy's General Store, full of goods made by the nomads."
+DLG_854,What would you like to do?
+DLG_855,"Although we are a group of nomadic merchants, our <Khan> Merchants' Guild is famous in Madrigal for selling a wide variety of goods."
+DLG_856,"I am <Tandy Khan>, and I sell general goods here in the Ainshenight nomad village."
+DLG_857,Have a great flight.
+DLG_858,I will be responsible for the happiness of the citizens of Darkon. Trust me.
+DLG_859,What can you do for me?
+DLG_860,Right now I'm touring the city to hear the voices of the citizens of Darkon. Is there anything that's inconvenient for you?
+DLG_861,"I am the mayor of the city, in charge of everything in Darkon."
+DLG_862,For Darkon!
+DLG_863,"Hmm.. Are you not the troupe leader, or do you not have 3 troupe members? Or maybe less than 2 days have passed since you left or disbanded a Guild."
+DLG_864,"Are you ready to found a Guild? If you don't want to, please leave. I'm busy."
+DLG_865,Create Guild
+DLG_866,Continue
+DLG_868,"If you haven't trained enough, go back right now!!"
+DLG_869,Go finish the tasks you must do first!!
+DLG_870,You can't do anything alone!!
+DLG_871,"If you want to take the challenge, wait a little."
+DLG_872,"Bring all the gems that hold the emotions of joy, anger and sorrow, and you can go to a special place."
+DLG_873,"Unless you bring the three gems that hold emotions, I can do nothing for you."
+DLG_874,"Whoever brings all the Rubies, I will guide to a special place."
+DLG_875,Aren't you curious what is in the unknown region?
+DLG_876,Do not try to learn anything about me.. What I want are the three gems that hold emotions. Only the one who brings all of them can move to the special place.
+DLG_877,"Farewell, you who carry the light of hope.."
+DLG_878,Collect all the Rubies. A great challenge awaits you.
+DLG_879,Aaargh! I'm bored! Bored! Bored! Isn't there anything fun? I'm going to die of boredom!
+DLG_880,What do you want to do? Huh? Hurry up and pick. What will it be? Heh heh heh
+DLG_881,"Do you know anything fun? What? Nothing? Get lost, you!"
+DLG_882,"What's that? Is it fun? Hmm.. Introduce yourself.. judging by the name, it doesn't sound very fun.."
+DLG_883,"Thanks to you, that was fun. Heh heh heh. You have to come again next time, heh heh heh."
+DLG_884,Bring me Songpyeon and I'll give you a bead~
+DLG_885,Bring me 1000 Songpyeon and I'll give you a Red Bead~
+DLG_886,"I am Evil Toby, the eldest of the Ivillis brothers~"
+DLG_887,Happy New Year.. ugh.. isn't that it..
+DLG_888,Bring me Songpyeon and I'll give you a bead~
+DLG_889,Bring me 600 Songpyeon and I'll give you an Orange Bead~
+DLG_890,"I am Evil Dori, the second of the Ivillis brothers~"
+DLG_891,Happy New Year.. ugh.. isn't that it..
+DLG_892,Bring me Songpyeon and I'll give you a bead~
+DLG_893,Bring me 300 Songpyeon and I'll give you a Yellow Bead~
+DLG_894,"I am Evil Nana, the third of the Ivillis brothers~"
+DLG_895,Happy New Year.. ugh.. isn't that it..
+DLG_896,Bring me Songpyeon and I'll give you a bead~
+DLG_897,Bring me 100 Songpyeon and I'll give you a Green Bead~
+DLG_898,"I am Evil Tubby, the fourth of the Ivillis brothers~"
+DLG_899,Happy New Year.. ugh.. isn't that it..
+DLG_900,Bring me Songpyeon and I'll give you a bead~
+DLG_901,Bring me 50 Songpyeon and I'll give you a Blue Bead~
+DLG_902,"I am Evil Pho, the youngest of the Ivillis brothers~"
+DLG_903,Happy New Year.. ugh.. isn't that it..
+DLG_904,Bring me Leaves and I'll give you a Maple Leaf~
+DLG_905,Bring me 100 Leaves and I'll give you a Fir Seedling.
+DLG_906,My name is Fir Dryad~
+DLG_907,I hope only good things come your way~
+DLG_908,Bring me Leaves and I'll give you a Maple Leaf~
+DLG_909,Bring me 300 Leaves and I'll give you a Persimmon Seedling.
+DLG_910,My name is Persimmon Dryad~
+DLG_911,I hope only good things come your way~
+DLG_912,Bring me Leaves and I'll give you a Maple Leaf~
+DLG_913,Bring me 600 Leaves and I'll give you a Pear Seedling.
+DLG_914,My name is Pear Dryad~
+DLG_915,I hope only good things come your way~
+DLG_916,Bring me Leaves and I'll give you a Maple Leaf~
+DLG_917,Bring me 1000 Leaves and I'll give you a Pine Seedling.
+DLG_918,My name is Pine Dryad~
+DLG_919,I hope only good things come your way~
+DLG_920,"All Chaotics who seek repentance, come to me~"
+DLG_921,"If you summon and raise Angels, they will lower your sins (PK value). The more Orichalcum and Moonstones you use, the higher the chance of summoning a higher-grade Angel. To summon an Angel, you need at least 3 Orichalcum and Moonstones combined."
+DLG_922,"I am the Priest of Repentance. Once the Angel's EXP is full, give me 1,000,000 Penya and I will send the Angel back to heaven. At the same time, the Angel will lower your PK value. Of course, if your PK value is 0, you don't need to do this quest."
+DLG_923,Sins must be paid for~
+DLG_924,Sob.. sob.. Someone please help me.
+DLG_925,(wiping away tears) Have you by any chance.. seen my lost school supplies? I was going to hand them out to the students for the school anniversary..
+DLG_926,"I am a new teacher at the Madrigal Magic School. I'm a bit clumsy, but I'm proud that my magic skills and love for my students are the best."
+DLG_927,"If you see my lost school supplies, please be sure to tell me."
+DLG_928,I can't stand this! Where did all my school supplies go?
+DLG_929,Monsters! It has to be the monsters! They must have taken our students' school supplies!!
+DLG_930,"Hello there, I am the vice principal of the Madrigal Magic School. Speak up if you need something, otherwise be off with you~ Shoo~ Shoo~"
+DLG_931,"If you have no business here, be off with you~ Shoo~ Shoo~"
+DLG_932,Have you seen any school supplies by chance?
+DLG_933,I'm sure the monsters on the Madrigal continent have them...
+DLG_934,Greetings... I am the principal of the Madrigal Magic School. Would you like to attend our school to become even stronger?
+DLG_935,Think it over carefully and come back again...
+DLG_936,Give your sweetheart a gift of chocolate~
+DLG_937,Bring me Chocolate (Event) and Milk and I'll give you one White Day Chocolate Set~
+DLG_938,I'm a tomboyish apprentice cook~
+DLG_939,See you next time~!
+DLG_940,Oh my~! What am I going to do...
+DLG_941,Our apprentice cook made a mistake with you all...
+DLG_942,"Welcome, customer~ I am a cook who can make the most delicious chocolate in all of Madrigal."
+DLG_943,Aren't you curious how my chocolate tastes?
+DLG_944,"It's Arbor Day, so come and grow some trees~"
+DLG_945,The Seedlings we ordered this time have mysterious powers. Double-click one and it may turn into a gift or into a Young Seedling.
+DLG_946,Hello~ I'm in charge of looking after the Seedlings so they grow well~
+DLG_947,Please find our precious Seedlings~
+DLG_948,Nature is just like life itself...
+DLG_949,The lost Seedlings have mysterious powers. Double-click a Seedling and you may get a wonderful gift or a Young Seedling...
+DLG_950,Greetings... I am the guardian of the green forest..
+DLG_951,"If you don't want to help, then farewell."
+DLG_952,We must love and cherish nature.
+DLG_953,"These Seedlings were specially ordered... Double-click one and you may get a gift, or a Young Seedling to use for the campaign.."
+DLG_954,A clean Madrigal!! Let's love nature!!
+DLG_955,Put your love of nature into action.
+DLG_956,Enjoy a forest bath at Flyff National Park.
+DLG_957,"The Seedlings we ordered were specially ordered for the Arbor Day campaign. For fun, double-click one and you may get a gift or a Young Seedling to use in the campaign."
+DLG_958,My dream is to make Flyff Park the most famous national park.
+DLG_959,Farewell~
+DLG_960,I know how to make a delicious and invigorating drink. Ask me if you want some!
+DLG_961,Hello I am Pang~
+DLG_962,"Keep looking for the ingredients I mentioned, and come back to me when you find them. Enjoy!"
+DLG_963,Bring me a Rock-Paper-Scissors game ticket and you can play the exciting Rock-Paper-Scissors game~
+DLG_964,"If you beat me at Rock-Paper-Scissors, I'll give you a prize."
+DLG_965,Bye~ See you again soon!!
+DLG_966,"To go to the Volcane region, you have to risk your life."
+DLG_967,I can't just let anyone through to Volcane.
+DLG_968,Don't expect any answer from me.
+DLG_969,Don't ask me any questions about myself.
+DLG_970,Do you want even more power?
+DLG_971,May the blessing of the goddess Rhisis be with you~
+DLG_972,"It's impossible for me to explain about myself, and, um~ even if I did, it would be even harder to understand~ Hehe~"
+DLG_973,Am I beautiful?
+DLG_974,A Pet is an indispensable companion for adventuring across Madrigal.
+DLG_975,My family is the finest family of Pet Tamers in Madrigal. We can make any Pet your companion.
+DLG_976,"I am the best Pet Tamer, representing my family. Drop by anytime if you have any trouble."
+DLG_977,Wouldn't you like a wonderful Pet of your own?
+DLG_978,"Don't talk to me, small fry. Minnows too."
+DLG_979,You can't pass through here yet. Even I don't know when you will be able to.
+DLG_980,"Truth be told, I'm very handsome.. (Believe it or not)"
+DLG_981,"Farewell, small fry~ minnow~"
+DLG_982,Confess your feelings to the one you love.
+DLG_983,"If you have someone you love, use the Chilseok festival to show them how you feel."
+DLG_984,My job is to spread love throughout the whole world.
+DLG_985,Love is a wonderful thing~
+DLG_986,I want to be loved too~
+DLG_987,Giving can make you happier than receiving.
+DLG_988,I wish everyone in the world could live happily with love in their hearts.
+DLG_989,See you next time.
+DLG_990,"No matter what anyone says, a weapon only shows its true power once it has been refined~"
+DLG_991,"What kind of weapon do you have? If yours is weak, leave it to me.. I'll make it strong!"
+DLG_992,My job is to make existing weapons even stronger!
+DLG_993,You will become even stronger with a more powerful weapon~
+DLG_994,"Hey, pssst! Wanna get a new board? C'mere and I'll tell you!"
+DLG_995,Buy more to get more sticks! You can do it! For great justice!
+DLG_996,Hiya! I'm Pang.
+DLG_997,"We are introducing this new state-of-the art NESCAFE 3in1 Ultimate Hoverbike, employing the latest in turbo propulsion. Do you want to hear it?"
+DLG_998,"Good luck with your quest! Rest assured, it's going to be one cool ride when you obtain the requirements for the NESCAFE 3in1 Ultimate Hoverbike!"
+DLG_999,"Good day, I am from the NESCAFE Flight Academy!"
+DLG_1000,"It's so hot, and the mosquitoes are relentless too. It's terrible!"
+DLG_1001,Please catch the mosquitoes all over Madrigal! We desperately need your strength.
+DLG_1002,"Hello. We are the Mosquito Control Committee, working day and night hunting mosquitoes so that all the citizens of Madrigal can have a comfortable summer!!"
+DLG_1003,"A cool summer, with mosquito control~!!!"
+DLG_1004,"If you have any strange items, bring them all to me!"
+DLG_1005,"If you have any strange items, please give them to me. I will reward you well."
+DLG_1006,"I collect strange items. If you find any strange items on your adventures, please bring them to me."
+DLG_1007,Come by anytime~~
+DLG_1008,"#b#cff0000ffIf you want to know the true power of a Guild, take on the 1:1 Guild War.#nc#nb"
+DLG_1009,The 1:1 Guild War lets you test both your own strength and the strength of your Guild.
+DLG_1010,"I am a reward manager of the Guild Combat Center, in charge of registration and entry for the 1:1 Guild War."
+DLG_1011,Let's try a little harder to build the best Guild on the continent.
+DLG_1012,"#b#cff0000ffIf you have questions about the 1:1 Guild War or want to know the results, come to me.#nc#nb"
+DLG_1013,"In the 1:1 Guild War, you can enjoy a different kind of fun from the regular Guild War."
+DLG_1014,"I am a reward manager of the Guild Combat Center, in charge of refunding registration fees and handling rankings."
+DLG_1015,Those who take on the 1:1 Guild War are the true heroes.
+DLG_1016,All the rare treasures of the Madrigal continent are gathered right here.
+DLG_1017,Do you covet these items? Then take part in the Guild War and collect Red Chips!
+DLG_1018,"I am Waforu, a merchant who travels between Madrigal and other continents. Everything I sell can only be bought with Red Chips."
+DLG_1019,Come take a look at my goods!! I have rare items ready that you can't find anywhere else.
+DLG_1020,I am the Santa of this town.
+DLG_1021,The presents have turned into monsters...
+DLG_1022,Please help me~ There's no time!
+DLG_1023,Merry Christmas~!
+DLG_1024,Only the strong can survive here!!!
+DLG_1025,Do you think you're strong? Those who have been to the Arena even once never think that way again..
+DLG_1026,"My name is Harold, and I'm in charge of the Arena. I handle exits from the Arena. If you want to go back to the Madrigal continent, just come to me.."
+DLG_1027,Always live with the thought that you must grow stronger!
+DLG_1028,Shouldn't you prepare before you fight?
+DLG_1029,"Once you're in the Arena, you must always stay alert. You never know when or where you'll be attacked~~!"
+DLG_1030,"I'm Dick, in charge of supplies in the Arena! Shouldn't you always be prepared for battle?"
+DLG_1031,Bringing supplies from the Madrigal continent is harder than you'd think..
+DLG_1032,"Beginners, everyone come to me!"
+DLG_1033,"For everyone starting Flyff for the first time, I give beginner buffs up to level 60."
+DLG_1034,"I am Buff Pang, a beginner helper who assists those who are just starting Flyff."
+DLG_1035,Immerse yourself in the fun of Flyff!
+DLG_1036,VocNpclui-open1.wav
+DLG_1037,VocNpclui-open2.wav
+DLG_1038,VocNpclui-open3.wav
+DLG_1039,VocNpclui-close1.wav
+DLG_1040,VocNpclui-close2.wav
+DLG_1041,VocNpcbulrox-open1.wav
+DLG_1042,VocNpcbulrox-open2.wav
+DLG_1043,VocNpcbulrox-open3.wav
+DLG_1044,VocNpcbulrox-close1.wav
+DLG_1045,VocNpcbulrox-close2.wav
+DLG_1046,"If you think you're strong, why not try the Arena?"
+DLG_1047,"The Arena is a region where you can fight freely. Don't hesitate to take the challenge! Oh, and only those who have completed their first job change can go, so keep that in mind!"
+DLG_1048,"I'm Ray, in charge of the Arena. I handle entry to the Arena. You look pretty strong to me."
+DLG_1049,"Live with confidence! Go on, take the challenge~!"
+DLG_1050,Let's plant trees on the bare mountains!
+DLG_1051,Shall we work together to restore the ravaged Darkon region?
+DLG_1052,I am in charge of the forests of the Madrigal continent. I'm working to make Madrigal a good place to live!
+DLG_1053,Let's love trees~
+DLG_1054,"If you don't have a Collector, come to me~!"
+DLG_1055,"Haven't you tried collecting yet? Try it right now. Once you start collecting, you could become quite rich."
+DLG_1056,I research and manage Collectors. I'm working on making them faster and able to gather only the good stuff..
+DLG_1057,"Put down your weapon and shield, pick up a Collector, and go collecting."
+DLG_1058,They say you get a nice gift if you win the Rock-Paper-Scissors game~~!
+DLG_1059,"To play the game with Damian next to me, you need a special item.."
+DLG_1060,"To play Rock-Paper-Scissors you need a special item, and only I have it. Hoho"
+DLG_1061,Play a fun game and get a gift too~! It'll be so exciting!
+DLG_1062,"Those who wish to become stronger, come to me~"
+DLG_1063,"So, do you want to become stronger? Then gather what I ask of you~ I'll give you this chest, filled with the blessing of Rhisis, as a gift."
+DLG_1064,I am a priest who serves the goddess Rhisis. I am working to draw out greater power in the adventurers of Flyff through quests.
+DLG_1065,Don't you want to get a treasure chest?
+DLG_1066,Idle speech bubble
+DLG_1067,"I am the Hostess who is running the Prepaid Card event.\nTo celebrate the opening of our prepaid cards in Target and Staples, we are running an event!"
+DLG_1068,"Here is how the event works :\nBuy a gPotato prepaid card at Target or Staples.  Go to our website and redeem the prepaid card for gPotatoes. At the end of the redemption process, choose a bonus item.  A special gift box will be delivered to your inventory!\nOnce you get the gift box, come back to me, and tell me you wish to ""Redeem Gift"".  I will then help you open your gift box, giving you a special bonus item!"
+DLG_1069,Farewell speech bubble
+DLG_1070,What could I do for Jiknyeo...
+DLG_1071,"I went to the festival with Jiknyeo recently. They were selling all kinds of food and we were having fun. But before we could even enjoy our time, something sad happened..."
+DLG_1072,Jiknyeo's happiness is my happiness. I want to do everything I can to protect my beloved Jiknyeo's smile.
+DLG_1073,Never forget the feeling of caring for someone precious.
+DLG_1074,"When the weather is nice, the stars are easy to see and it's really beautiful."
+DLG_1075,"Soon it will be the special day when I can meet my long-distance boyfriend, once a year."
+DLG_1076,"Nice to meet you. I'm called Jiknyeo. My boyfriend is far, far away."
+DLG_1077,Yes. Goodbye~
+DLG_1078,"Brave Guilds, take on the Secret Room."
+DLG_1079,"Do you want to conquer the eastern region (Flaris, Saint Morning, Rhisis Garden, Tower of the Abyss)? The Guild that conquers it receives the eastern region's taxes and the Tower of the Abyss entrance fees."
+DLG_1080,I am in charge of the Secret Room of the eastern region. Ask me anything about the Secret Room. I can also tell you the tax rate of the eastern region.
+DLG_1081,May the blessing of Rhisis be upon the whole world...
+DLG_1082,Weak Guilds shouldn't even think about applying for the Secret Room!!
+DLG_1083,"Do you want to conquer the western region (Darkon 1, 2, 3)? Then challenge the Secret Room before the other Guilds and win. The Guild that conquers it receives the western region's taxes and an exclusive hunting ground."
+DLG_1084,"I am in charge of the Secret Room of the western region. I may not look it, but I have tremendous power! I can tell you everything about the Secret Room and the tax rate of the western region."
+DLG_1085,Rhisis! Forever and ever~
+DLG_1086,Bring all your piercing cards to me~
+DLG_1087,Do your low-stat piercing cards feel useless? Then come to me. Give me 10 cards and I'll convert them into one card of the next level up.
+DLG_1088,"I am the Card Master. It broke my heart to see low-stat piercing cards being thrown away, so I came here. Please visit often!"
+DLG_1089,There is no such thing as a useless piercing card~
+DLG_1090,I can't even imagine a world without jewels~
+DLG_1091,Only jewels can make up for your lack of strength. Come to me and I'll make you a new jewel!
+DLG_1092,"I'm Peach! Lately Bobochan has had more work, so I came to help. I handle jewels and paid items. I also sell items and Scrolls of Pet Awakening, so please visit often."
+DLG_1093,I love jewels so much! Aren't they beautiful?
+DLG_1094,Let's collect Small Toothed Wheels!!
+DLG_1095,Give me those Small Toothed Wheels that seemed so useless. I'd like to use them to make something new.
+DLG_1096,"I am an inventor who makes all sorts of things from scrap. Throw something away as useless and it becomes trash, but with a little effort it can become a fine piece of work."
+DLG_1097,Let's work hard and collect Small Toothed Wheels!!
+DLG_1098,I love marbles~!!
+DLG_1099,I've collected every marble that exists in Madrigal so far. But there's no event marble that monsters drop right now. I want one!
+DLG_1100,I'm a beautiful girl whose dream is to collect every marble!! Hoho~
+DLG_1101,I love marbles~!!
+DLG_1102,Please stay and listen to my story.
+DLG_1103,"Now you can tell this story to others too. I'll be going back to where I came from. Oh, right! Souls easily linger in objects, so be careful."
+DLG_1104,I came because I wanted to tell you a wonderful story today.
+DLG_1105,Too much affection can ruin both body and mind.
+DLG_1106,Don't you want a space of your own?
+DLG_1107,"You can now have a space of your own and decorate it beautifully. Isn't that amazing? Why not invite friends and show off your Mini Room? If you have a great Mini Room, it would even make a fine place for Guild gatherings."
+DLG_1108,I make all kinds of furniture for people who want to decorate their Mini Room!! The furniture I make is the best in all of Madrigal!!
+DLG_1109,"Decorating your Mini Room with good furniture is important, but don't forget to choose the right kinds of furniture and arrange them well~!"
+DLG_1110,I lost the pieces of my teddy bear doll. Please help me!!
+DLG_1111,I want to bring joy to everyone with cute teddy bears...
+DLG_1112,This Christmas I'm making teddy bears and giving them away~
+DLG_1113,Merry Christmas~
+DLG_1114,Happy New Year~
+DLG_1115,Happy New Year~
+DLG_1116,"I am the god of winter, in charge of winter in Madrigal."
+DLG_1117,Happy New Year~
+DLG_1118,That moment when you think of someone you like.. Isn't it wonderful?
+DLG_1119,That moment when you think of someone you love.. Isn't it wonderful?
+DLG_1120,"Hello. I'm Grahoo, and I chase after the legendary hero. They say the hero appears on White Day, and that you can't meet him on Valentine's Day."
+DLG_1121,"With Valentine's Day, a girl in love can become stronger!"
+DLG_1122,I guess being so good-looking is a sin...
+DLG_1123,"A legendary hero has to look cool, doesn't he?"
+DLG_1124,"I am Aberu, the legendary hero! On Valentine's Day I received lots of chocolate from the women of Madrigal. Being this handsome must be a sin. If any woman wants to give me chocolate, don't hesitate to give it to me."
+DLG_1125,All the women in the world are watching me.
+DLG_1126,"Hi! I'm Aberu, the legendary hero! When I collapse, the king always comes to pick me up. Being a hero isn't bad! Though when I come to my senses, I've ended up as the king's right-hand man.."
+DLG_1127,"Hello. If you're not busy, please help me."
+DLG_1128,"I have to prepare a special dish for the Lord, but I'm short on ingredients. This is terrible."
+DLG_1129,I am the best royal cook in Madrigal.
+DLG_1130,The new Lord of Madrigal will be visiting soon... and we're out of time!
+DLG_1131,"Cheer up, everyone~"
+DLG_1132,May the blessing of Rhisis be upon all players...
+DLG_1133,"I'm Alice, in charge of the Azria region."
+DLG_1134,"Cheer up, everyone~"
+DLG_1135,It's the exciting sports festival season~
+DLG_1136,"We have all kinds of events prepared. Everyone can enjoy them without pressure, so be sure to join in~"
+DLG_1137,"I heard there's a sports festival on the Madrigal continent, so I came along as a helper. I'm Oasis."
+DLG_1138,It's the exciting sports festival season~
+DLG_1139,I'm accepting quests for Shaduwar~
+DLG_1140,"Hello. I'm Jano, in charge of quests in the Shaduwar region. Lately the Masquerpets have been trampling or carrying off all our livestock and plants. Could you please wipe out those violent Masquerpets? I'll pay you generously."
+DLG_1141,I have no quests to offer you right now. I'm sorry. Please come back again later.
+DLG_1142,"I'm Jano, and I take in all the quest requests of Shaduwar."
+DLG_1143,"There are many quests, so please drop by again."
+DLG_1144,Welcome. This is a shop to feed the hungry explorers.
+DLG_1145,"Greetings. I'm supplying goods for the expedition members, but I'm short-handed and can't bring in as much as I'd like. Could you do me a favor? I'll reward you well."
+DLG_1146,"I once dreamed of joining an expedition too.. I never made it, but I run this shop to help the expeditions."
+DLG_1147,"I'm Luka, the general store merchant representing the Shaduwar merchant group, selling at the Montaru Base Camp."
+DLG_1148,It can't be helped. Please drop by again.
+DLG_1149,"Welcome, everyone. Come and feel the beauty of Shaduwar."
+DLG_1150,Aren't you curious about Shaduwar and the other new continent..? I'm looking for a few clues.. Will you look for them? I'll pay you well.
+DLG_1151,I explore the grandeur and beauty of Shaduwar and search for another continent. Ask me anything.
+DLG_1152,"I'm Vespu, leader of the Shaduwar expedition."
+DLG_1153,"Well then, go and travel beautiful Shaduwar."
+DLG_1155,Seeing you young people reminds me of old memories...
+DLG_1156,"Ahem, ahem. I have a few favors to ask. Can you help? They're simple, so spare me some time. Then I'll give you some useful information."
+DLG_1157,"I prefer scenic, beautiful forests to developed cities."
+DLG_1158,"Do you know of Aesop?.. I am Aesop the Fourth, a descendant of Aesop."
+DLG_1159,Heh heh.. Be careful on your way. The Masquerpets are swarming everywhere.
+DLG_1160,Greetings. Welcome to the continent of Shaduwar.
+DLG_1161,"I'm Ryan, and I teach the history of Shaduwar. There's one item I badly need to teach the children these days. Could you get it for me? I'll reward you generously."
+DLG_1162,"Haha, now that Shaduwar is starting to become known to the world, I can hardly hide my joy."
+DLG_1163,"I'm Ryan, a historian of Shaduwar. Ask me anything. Haha"
+DLG_1164,"Come again next time. And study a bit more history, too."
+DLG_1165,"Hello~ Shaduwar is really beautiful, isn't it~?"
+DLG_1166,"Excuse me! Adventurer, I'm holding an event these days to spread word of my grandfather's achievements!! Come and take part. There are prizes~"
+DLG_1167,"I'm so so happy since moving to Shaduwar!! You like it too, don't you, adventurer?~"
+DLG_1168,"I'm Lasa, the flower of Shaduwar."
+DLG_1169,Hmm. You must be busy. Then come again. And don't forget me!
+DLG_1170,Is there anyone who can do me a favor?
+DLG_1171,"In a few days it's my father's birthday and I have to bake a really delicious bread, but I couldn't find an important ingredient. Could you get it for me? I'll reward you generously..."
+DLG_1172,The blue sea... the white sandy beach... Ah.. I can't wait to go..
+DLG_1173,"I'm Melon, the owner of the Melon Bakery."
+DLG_1174,"If you feel better about it, please consider helping me."
+DLG_1175,Monsters stole the ingredients. Someone must have planned it!
+DLG_1176,Yesterday monsters broke into my house and stole my brewing equipment..\nAnd the festival is coming up.. ah
+DLG_1177,I'm Augustine. Please help me. My brewing skill is famous even in Madrigal. I'm too busy to leave my post.
+DLG_1178,Please reconsider. I have a reward I can give you in exchange for the ingredients. I need them quickly.
+DLG_1179,Adventurers!! Please listen to my story!!
+DLG_1180,If I don't settle things with that guy...
+DLG_1181,"My name is Pixie Rose. It's actually a secret, but I'm a magical girl.."
+DLG_1182,Let's all do our best to save the world!
+DLG_1183,Are you ready to prove your courage to the whole world? I'll show you how!
+DLG_1184,I hope more warriors will come to prove their courage...
+DLG_1185,Hello! Hero of Roika! I am a warrior of heroes.
+DLG_1186,"If you can prove your courage, come find me anytime!"
+DLG_1187,Protect yourself from the vampires!!
+DLG_1188,"Vampires are mostly active in the dark hours, so be careful.."
+DLG_1189,"Hello! I'm Van Helen, who holds back the vampire threat!"
+DLG_1190,"If you feel threatened, come find me anytime!"
+DLG_1191,Challenge your knowledge!!
+DLG_1192,Solve quizzes together with many other people..
+DLG_1193,"Hello! I'm Et, who has all the knowledge in the world."
+DLG_1194,"If you want knowledge, come find me anytime!"
+DLG_1195,Seeking the greatest wisdom in Madrigal.
+DLG_1196,Solve quizzes together with many other people..
+DLG_1197,"Hello! I'm Tong, and I help Et run the quizzes."
+DLG_1198,Study hard.
+DLG_1199,Are you confident in your own beauty?
+DLG_1200,There are many people in the world with outer beauty and inner beauty.
+DLG_1201,"Hello! I'm Miss Vietnam, chosen as the most beautiful woman in the world."
+DLG_1202,Cultivate your beauty.
+DLG_1203,We will take you there comfortably.
+DLG_1204,We'll take you to your desired destination safely and quickly.
+DLG_1205,"Hello. I'm Lorraine, and I help Guild members travel quickly and safely."
+DLG_1206,Have a pleasant trip....
+DLG_1207,"Get a Guild House, the symbol of your Guild."
+DLG_1208,Everyone wants a place of their own for gathering with friends.
+DLG_1209,"Hello! I'm the Guild House manager, providing hideouts to all Guilds."
+DLG_1210,"If you want a Guild House, come find me anytime!"
+DLG_1211,Merry Christmas!
+DLG_1212,I wonder if it will be a white Christmas...
+DLG_1213,Hello. I'm Romeo.
+DLG_1214,Have a merry Christmas!
+DLG_1215,Merry Christmas~
+DLG_1216,Christmas gets everyone in a romantic mood~
+DLG_1217,Hello. I'm Juliet.
+DLG_1218,Have a merry Christmas!
+DLG_1219,We are recruiting capable talent in Madrigal. Please show your interest.
+DLG_1220,"If you want to become a Mentor, you must do me a favor."
+DLG_1221,Finding Mentors in Madrigal doesn't seem to be easy.
+DLG_1222,I'm Isinis.
+DLG_1223,"If you want to become a Mentor, come see me again."
+DLG_1224,Welcome to the Guild House.
+DLG_1225,There's comfort in coming into the Guild House~
+DLG_1226,Hello. I manage the supplies at the Guild House.
+DLG_1227,I hope you have a restful time...
+DLG_1228,We will take you there comfortably.
+DLG_1229,We'll take you to your desired destination safely and quickly.
+DLG_1230,"Hello. I'm Velocia, and I help Guild members travel quickly and safely."
+DLG_1231,Have a pleasant trip....
+DLG_1232,"If you want a powerful weapon, come see me~"
+DLG_1233,The research into making powerful weapons seems endless.. Sigh..
+DLG_1234,"I'm Radian, a refining specialist who prides myself on techniques that make weapons even stronger."
+DLG_1235,Come again~ I'll be developing new techniques for even stronger weapons~
+DLG_1236,"Affection isn't only about romance. Thinking of family, friends and colleagues is also a kind of love, so remember that too."
+DLG_1237,I can feel it..~ Affection is swirling through this town~
+DLG_1238,I am the famous god Cupid~
+DLG_1239,Adieu
+DLG_1240,"Happy New Year, everyone~"
+DLG_1241,Do you have a Super Newbie Coupon? Come to me!
+DLG_1242,This is an event to help you adapt easily to Flyff. Please recommend it to others too~
+DLG_1243,This is an event to help you adapt easily to Flyff. Please recommend it to others too~
+DLG_1244,I'm the support officer of the Super Newbie event.\nBring me a Super Newbie Coupon and I'll exchange it for event prizes.
+DLG_1245,I hope you have a good time~
+DLG_1246,I give gifts to those who do many good deeds.
+DLG_1247,Please find the Lucky Pouch I lost~
+DLG_1248,"I'm a priest who serves Bubble, who inherited the kind heart of Evilis.\nI give gifts to those who do many good deeds."
+DLG_1249,Voodoo voodoo~
+DLG_1250,Believe in Voodoo~
+DLG_1251,Believe in Voodoo~
+DLG_1252,Believe in Voodoo~
+DLG_1253,"I am Voodoo, the leader of the Voodoo faith~!"
+DLG_1254,Make the Voodoo god happy!
+DLG_1255,"This town is always overflowing with affection, whenever you come. The form of love differs for each person, so I hope you find a love of your own."
+DLG_1256,I'll give you my passionate affection.
+DLG_1257,"I'm Cupid, and I'm back."
+DLG_1258,Adieu~
+DLG_1259,Voodoo voodoo~
+DLG_1260,Believe in Voodoo~
+DLG_1261,"I am Voodoo, the leader of the Voodoo faith~"
+DLG_1262,Believe in Voodoo~!
+DLG_1263,Welcome to the Bull Festival~! I'm the 2009 bullfighting festival champion~!
+DLG_1264,Enjoy the Bull Festival!
+DLG_1265,Enjoy the Bull Festival!
+DLG_1266,Enjoy the Bull Festival!
+DLG_1267,I guarantee there's no weapon in Kailun stronger than the ones I make!
+DLG_1268,"As for this weapon, there's no armor in the world it can't pierce. What? Can it pierce Kanrang's and Karang's armor too? If you're curious, buy all three and test it yourself."
+DLG_1269,"Weapons come to me! For armor and shields, go see my brothers next door!"
+DLG_1270,Come again!
+DLG_1271,"I am Hunturang, the eighth village chief of Elioun."
+DLG_1272,"It's been about a hundred years since the Shaduwar expedition settled in the village, and our Elioun has changed a great deal in that time."
+DLG_1273,"We who live in this village are a people called the Myurang. Since the Shaduwar expedition arrived about a hundred years ago, the Myurang, humans, and their mixed-blood children, the Rang, now live together."
+DLG_1274,Humans are very curious beings.
+DLG_1275,Elioun village needs help. Won't someone lend a hand?
+DLG_1276,"Our people hid in this Elioun forest long ago to escape the Lycans, and we have lived here ever since."
+DLG_1277,You look strong. Won't you please help our village?
+DLG_1278,"I'm the granddaughter of Hunturang, the village chief. I live a life of prayer and service for the villagers."
+DLG_1279,I'll pray for you.
+DLG_1280,Hey! Your armor looks pretty rusty. Why not swap it for something new while you're at it?
+DLG_1281,"We three brothers each handle weapons, armor and shields. The villagers call us the Kankaku brothers, you know?"
+DLG_1282,"I'm Karang, selling armor in Elioun village. We three brothers are the first weapon, armor and shield merchants of the Myurang."
+DLG_1283,Stay on your toes! You never know when a monster will show up.
+DLG_1284,"My shields are tougher than dragon scales. If you don't believe me, you can test one on your own head."
+DLG_1285,"In winter, riding a shield like a sled over the snow is the best! Shh! This is a secret from my brothers."
+DLG_1286,"I'm Kurang, the youngest of the Kankaku brothers. I handle the most important item: shields. Why are shields the most important? Could you not ask about such little details?"
+DLG_1287,"Bye, friend! Come again!"
+DLG_1288,Magic is truly amazing. Are you one of those captivated by its charm too?
+DLG_1289,"My twin brother Hauran serves as the Elemental Lord instructor. His skill with magic is better than mine, but when it comes to brains, I'm the better one."
+DLG_1290,"For anything magic-related, look to me."
+DLG_1291,Magic exists everywhere.
+DLG_1292,We have everything! Come to Mayurang's general store!
+DLG_1293,"Lergantus is the object of admiration for all the women in the village. He's a bit older, but you could call him a dignified handsome man."
+DLG_1294,"I'm Mayurang, in charge of the general store. Come see me anytime if you need something."
+DLG_1295,"You'll come again, right?"
+DLG_1296,You must have followed the smell of my cooking. I am the best cook in Elioun.
+DLG_1297,"The Myurang can cook as well as humans, you know. I baked this cake for Lergantus. Looks delicious, doesn't it?"
+DLG_1298,"If you're hungry, come find Arang anytime! I make all the food in Elioun."
+DLG_1299,"When you get hungry, think of me!"
+DLG_1300,Kailun is truly beautiful when seen from the sky.
+DLG_1301,"Everyone admires Lergantus, but I'm different. I'm a cool woman."
+DLG_1302,"I'm Heirang, in charge of the Station in Elioun. Ask me about anything to do with flying."
+DLG_1303,Isn't the sky clear today? It's a great day for flying.
+DLG_1304,Find a Pet that will be your lifelong companion.
+DLG_1305,"This is a secret, but Lergantus sometimes glances at me. He must be interested in me."
+DLG_1306,"The Myurang are close to animals, but I'm the finest tamer among them."
+DLG_1307,Traveling alone across the vast continent must be so lonely.
+DLG_1308,"If you want to duel others, use the Arena. Rule violations will not be forgiven."
+DLG_1309,Only those who have completed their first job change may use this place. I will not take pointless questions.
+DLG_1310,"I am Larvadan, in charge of managing the Arena."
+DLG_1311,Peace for Elioun!
+DLG_1312,Want to make your weapon even stronger? Then come find me!
+DLG_1313,Don't even mention the Kankaku brothers in front of me! They and I are practically sworn enemies.
+DLG_1314,"I'm Lutam, in charge of refining in Elioun. Having a weapon alone doesn't make you strong. A weapon gets stronger the more you refine it."
+DLG_1315,The back of my head is itching. The Kankaku brothers must be cursing me again.
+DLG_1316,Jewels are as powerful as they are beautiful.
+DLG_1317,"Nothing is as beautiful as a jewel, but the more beautiful it is, the harder it is to obtain."
+DLG_1318,"I handle extracting and combining jewels. Remember Raia, the jewel specialist~"
+DLG_1319,"I can't live without jewels, I really can't~"
+DLG_1320,I... build... houses... Do you have a job for me...?
+DLG_1321,"Chatting with friends... having parties... a Mini Room is a wonderful space.. Invite.. me? I'm too shy, so I won't go..."
+DLG_1322,The trees of Elioun are great for building houses.. Just say the word... and I'll build you any house.
+DLG_1323,Talking to people is so hard.. I want to go home soon..
+DLG_1324,You there! Are you still fretting outside in the cold with your Guild members?
+DLG_1325,"A Guild should have at least one Guild House, so people think, 'Oh, that Guild is doing well~', don't you think?"
+DLG_1326,You say I look easygoing? Are you saying I look plump in a roundabout way?
+DLG_1327,The Guild House is always open to Guild members~
+DLG_1328,How long has it been since you got your hair done? Why not change your hairstyle while you're at it.
+DLG_1329,"That hair of yours. It's hard for me to look at, so why not leave it to me?"
+DLG_1330,"Believe it or not, all the Myurang in this village come to me to get their fur trimmed. Fur and hair are different, you say? It's all the same to me."
+DLG_1331,Come find me whenever you want to try a new transformation.
+DLG_1332,"Skin care is a must, isn't it~?"
+DLG_1333,Men and women alike always want to look good. I'm pretty handy with a blade... How about it? Are you interested?
+DLG_1334,Don't you want to be as beautiful as me? Everyone in this village admires me.
+DLG_1335,They say confidence starts with appearance.
+DLG_1336,"Don't throw away your low-stat piercing cards, bring them all to me~"
+DLG_1337,"My sister is Huri, a makeup artist. We sisters are pretty, aren't we?"
+DLG_1338,"I'm Epi, the Card Master~ I exchange 10 low-stat cards for one card of the next level up~"
+DLG_1339,Come again~
+DLG_1340,I only deal in rare items! Come and have a look! Haha!
+DLG_1341,"Where did I get such rare things, you ask? Curious about who I am? That's a secret! Wahahaha!"
+DLG_1342,I'm Luoboru. Bring me Red Chips from the Guild War and I'll trade you my rare equipment.
+DLG_1343,Come see me again! Haha!
+DLG_1344,"With arrows like the wind, I can pierce even a soul. No one can dodge my arrowheads, can they?"
+DLG_1345,"You want to become strong? With your dull skills you can only dream of it, so you'd better give up early."
+DLG_1346,"Human, why have you come to me? You want to gain a new power? If you came here half-heartedly, you'd better give up and go home early. Do you still want to become strong?"
+DLG_1347,My father was a fine Crackshooter instructor. I'll become a perfect instructor so that my late father isn't disappointed.
+DLG_1348,The sound of the wind against the leaves is so chilling.
+DLG_1349,Wahahaha! Can you feel my blazing spirit? This is the aura of a Force Master!
+DLG_1350,"You probably think you're strong right now, but no way! External strength is not everything!"
+DLG_1351,External strength is not everything! True power surges within. I can see countless energies sleeping inside you! Do you want to know about that energy?
+DLG_1352,"I'm a Rang, born between a Myurang and a human. Don't look down on me for being mixed blood! When it comes to strength, I'm the best in Kailun!"
+DLG_1353,Those who are strong inside are strong outside too!
+DLG_1354,Everything you see and feel is made of elements. To command the elements is to command the world.
+DLG_1355,To skillfully handle the elements that dissolve in nature is to approach the power of the gods.
+DLG_1356,"I sense an extraordinary power in you. Oh, you didn't know? This tremendous power sleeping inside you? Don't you want to know what it is?"
+DLG_1357,Do you know my younger brother Maurang? He runs the magic shop in the village.
+DLG_1358,Simply breathing and living is itself the cyclical order of nature.
+DLG_1359,There are a lot of items left with me today. I'd better check them carefully.
+DLG_1360,"I'm a Rang, born between a Myurang and a human. I have the sharp mind of a human and the agility of the Myurang."
+DLG_1361,"I'm Ruidan, in charge of finance and information in Elioun village."
+DLG_1362,"Take care. I have a lot to do, so I can't see you off."
+DLG_1363,"There are so many curious creatures in Kailun, aren't there?"
+DLG_1364,I'm worried because the village chief's forgetfulness is getting worse. His temper seems to be getting sharper with age too.. I'm thinking of developing a medicine for him.
+DLG_1365,"You're not from this village, are you? I caught a glimpse of talk about you from the chief. Anyway, what brings you to me?"
+DLG_1366,I'm a descendant of the Shaduwar expedition that came to this village about ninety years ago. My goal is to carry on their work and survey this Kailun grassland.
+DLG_1367,My reward is doing research for the villagers.
+DLG_1368,"Leave the defense of the village to us, the guards!"
+DLG_1369,"My body is itching for action! Care to take me on? Wahaha! Scared, are you? Just kidding, just kidding."
+DLG_1370,So you're the human from another continent that everyone in the village has been talking about.
+DLG_1371,"It's awkward to say it myself, but I'm the one who defended the village from the Lycan invasion fifteen years ago. Haha!"
+DLG_1372,"Guards, fall in line! Do not lower your guard!"
+DLG_1373,"Hmm... A scent I haven't smelled before. You're not from this village, are you?"
+DLG_1374,Bring me the tokens you can get in the Colosseum and I can give you these things!
+DLG_1375,You can get Gladiator Tokens by completing the missions given by the manager next to me!
+DLG_1376,Collect tokens! The good stuff can only be had by conquering the Colosseum yourself!
+DLG_1377,"What are you going to do with so many tokens, you ask? Hahahaha"
+DLG_1378,Tokens are easy to get if you go to the Colosseum!
+DLG_1379,Our mission is to grant rest and mercy to countless souls through the protection of Rhisis.
+DLG_1380,"Defeating an opponent is not the only proof of great strength. The greatest strength is not killing others, but saving them."
+DLG_1381,I feel the warm wind of Rhisis blowing from you.
+DLG_1382,"I'm a descendant of the Shaduwar expedition. My ancestors and parents were ordinary people, but through the protection of Rhisis I came to stand where I am now."
+DLG_1383,Sometimes it is not strength but a warm wish that can move others.
+DLG_1384,One who slips into the darkness with the movements of the wind. That is a Windrucker.
+DLG_1385,"The stronger you become, the lonelier the world gets.. You will need to learn to befriend the darkness."
+DLG_1386,You have the same scent as me...
+DLG_1387,"I lost my parents to the Lycans and was raised by the Myurang. I look human, but my habits and ways resemble the Myurang."
+DLG_1388,Even the wind has shadows. The day you can hide within them is the day you become a true Windrucker.
+DLG_1389,"Courage, responsibility, and an upright heart! These are the three essentials of a Rod Templar."
+DLG_1390,The courage to lead your comrades at the very front! The responsibility to face the enemy in place of them all! The upright heart to stake your soul on sword and shield and fight like a true knight! These are the three elements of the Templar.
+DLG_1391,What brings you to me?
+DLG_1392,My family has walked the path of the Knight for generations. I am who I am thanks to the fine knowledge and experience of my ancestors.
+DLG_1393,"Become one as steadfast as a mountain, a shield that everyone can rely on."
+DLG_1394,Ahahaha! Can you feel this slaughter wind raging wildly?
+DLG_1395,"Can you feel this storm-like wind inside me, screaming to cut down an opponent right now?"
+DLG_1396,It seems a crimson wind is raging inside you too.
+DLG_1397,My family has had a fiery temper for generations. The Stormblade job suits my family perfectly. Heh heh heh.
+DLG_1398,Charge into the enemy lines with a blade like a storm! You won't even have time to feel fear!
+DLG_1399,Ohohoho! Exploring the mind can awaken a whole other world. Aren't you curious about a world that moves just as you think?
+DLG_1400,Have you lost your senses before my unapproachable presence?
+DLG_1401,Did you come because you want to become my fan?
+DLG_1402,"Don't judge me by my looks alone. I got to where I am through blood, sweat and pain. Honestly, I think I'm perfect in both looks and ability! Ohohoho!"
+DLG_1403,Nothing is as fearsome as strong determination. Do you think it's impossible to move the world with thought alone?
+DLG_1404,"You carry the proof of a hero! I have been waiting for you, adventurer~"
+DLG_1405,"I am Myorang, sent from the village of Elioon. The blood of a hero flows in you, doesn't it?"
+DLG_1406,Excuse me~ Adventurer passing by~
+DLG_1407,"Where is Elioon, you ask? It is a village on the Kailun Plains of the new continent beyond Istia Canyon. I am Myorang, the village chief's second granddaughter."
+DLG_1408,"I will be waiting in Elioon, the village of the Myurang."
+DLG_1409,"Sorry, I have more than one or two favors to ask! Go on, pick one~"
+DLG_1410,Please help me for the sake of Madrigal!
+DLG_1411,"Hello. I am Dark, a guardian of Madrigal. Will you help me?"
+DLG_1412,I assist Lord Radeon in guarding Madrigal. I learned a lot from his teachings.
+DLG_1413,Thank you. I hope you will help us even more.
+DLG_1414,Please help me for the sake of Madrigal!
+DLG_1415,"Hello. I am Light, a guardian of Madrigal. Will you help me?"
+DLG_1416,I assist Lord Radeon in guarding Madrigal. I learned a lot from his teachings.
+DLG_1417,Thank you. I hope you will help us even more.
+DLG_1418,Zombies tremble just at the sound of my name!
+DLG_1419,Shall I tell you how to get rid of zombies?
+DLG_1420,I used to be a mighty zombie killer. Just hearing the name Romero makes zombies shake! Wahaha!
+DLG_1421,Be careful!
+DLG_1422,Look into my eyes... You will live again.
+DLG_1423,Look into my eyes... You can fly.
+DLG_1424,"I am Dr. Frankenstein! If you believe in me, you can achieve anything! Heh heh~"
+DLG_1425,Heh heh heh~
+DLG_1426,For world peace! The zombies must disappear!
+DLG_1427,Bring me Zombie Tokens and I'll give you a splendid gift! Where do you get Zombie Tokens? Ask Mr. Romero over there~
+DLG_1428,"Oh! Seeing that chainsaw, you must have met the legendary zombie killer! He is my idol!"
+DLG_1429,"Be careful, friend!"
+DLG_1430,"I am Damian, the genius of Rock-Paper-Scissors~"
+DLG_1431,Someone always comes to challenge me like this...
+DLG_1432,I'll take my revenge someday...
+DLG_1433,Rock! Paper! Scissors!
+DLG_1434,"Hello. I am ATMA, the one who tests your worth."
+DLG_1435,I think you will become someone truly great.
+DLG_1436,I hope to see you at the top.
+DLG_1437,Go! Go!
+DLG_1438,"Hello. I am Chance, and I love pigs."
+DLG_1439,It looks like you have a pretty flower pig.
+DLG_1440,"Our pig, our pretty pig!"
+DLG_1441,Oink~~ oink~~
+DLG_1442,I have quite a few favors to ask. Will you hear me out?
+DLG_1443,Bring your Alphabet Cards to me for exchange~
+DLG_1444,"Hello. I think luck will always follow you. Now, shall we see which cards you are holding?"
+DLG_1445,"I am Jacklin Pott, and I exchange Alphabet Cards."
+DLG_1446,Come again when you have more cards~
+DLG_1447,"I must continue my expedition, but the desert wind isn't helping at all."
+DLG_1448,Hmm... I have quite a few favors to ask of you. Take your pick.
+DLG_1449,"I am Lucas, a descendant of the great Harmonin. My dream is to discover a new continent, just like Harmonin."
+DLG_1450,"I'm not the only descendant of Harmonin. Lergantus of Elioon is one too, though he has some Myurang blood mixed in."
+DLG_1451,I lost many comrades in this sandstorm.
+DLG_1452,Hoy hoy~ Hey! Look over here~
+DLG_1453,"This genius magician is asking you for quite a few favors, unintentionally. Go on, pick one."
+DLG_1454,"Don't look down on me because I'm young! If you underestimate me for being a Myurang, you'll regret it! I'm the strongest magician in the world!"
+DLG_1455,"As you can see, I'm a Myurang. I'm only 10 years old. Why doesn't my name end in rang like other Myurang? Because I'm special!"
+DLG_1456,There is nothing this genius magician's touch can't solve.
+DLG_1457,Hi! Hi! I'm Pinanoco~ Just call me Pico for short~
+DLG_1458,"Umm, I have so many favors to ask... Which will you do first~?"
+DLG_1459,"Hehe~ You're the first person I've seen who's not part of the expedition! You look so strange! (Where, exactly...)"
+DLG_1460,"That guy over there striking a pose is my dad, Lucas. And my mom? She's the best scientist in Elioon village~ Maybe you know her?"
+DLG_1461,Bye! Bye! Come find me again if you need me~
+DLG_1462,"A man's fists decide it all! Rock, paper, scissors!"
+DLG_1463,"How about a game of rock-paper-scissors with me? If you're confident, bring 5 coupons and 20,000 penya. Heh heh heh."
+DLG_1464,"Heh heh heh, I am Tobtori, the scariest NPC in the world, whose name alone makes everyone tremble."
+DLG_1465,Cowards who throw a beat late will learn why I'm the scariest NPC!
+DLG_1466,"This is the Bahara Desert, called the Land of Death! If you aren't strong, you won't survive!"
+DLG_1467,"I'm not asking because I'm weak. I have several favors, so I'll let you choose which to take care of first."
+DLG_1468,"Heh, what's with that weak body? Can you survive in this desert with a body like that?"
+DLG_1469,I'm a former Hunter who takes down monsters with wind-like movements. This camp is safe thanks to me.
+DLG_1470,Come back stronger! Haha!
+DLG_1471,I feel like I'm even forgetting who I used to be...
+DLG_1472,Please hear my request.
+DLG_1473,Who are you...? Another soul wandering the same desert as me?
+DLG_1474,I was a member of the advance party of an expedition that came to this desert decades ago. Now I'm a soul drifting through it.
+DLG_1475,The sound of the desert wind is especially loud today...
+DLG_1476,"It's the Christmas season, but it doesn't feel like it at all."
+DLG_1477,I want to gather some Christmas Spirits. Isn't there anyone who can help?
+DLG_1478,"Sigh... If only there were Christmas Spirits, we could have a joyful Christmas..."
+DLG_1479,Madrigal is short on Christmas Spirits. Will you help?
+DLG_1480,Please ask me again next time.
+DLG_1481,Have you ever seen a Golden Snow Crystal~~
+DLG_1482,Please help me. It seems my dad has melted away...
+DLG_1483,"If you have Golden Snow Crystals, I'll exchange them for useful gifts~"
+DLG_1484,"Golden Snow Crystals are so pretty, aren't they~"
+DLG_1485,Goodbye...
+DLG_1486,We who fight at the very front of the battlefield are the brave Mercenaries!
+DLG_1487,"There is no time, and there is much to do."
+DLG_1488,Do you wish to become a Mercenary? Then join our Mercenary Guild.
+DLG_1489,Don't look down on me because I'm a woman. I am the instructor who trains new Mercenaries.
+DLG_1490,The Mercenary Guild is always open.
+DLG_1491,May everyone be blessed under Rhisis's protection!
+DLG_1492,Please work for the peace of Madrigal.
+DLG_1493,"Rhisis's blessing is Madrigal's peace. Would you like to join our Church of Assist, in praise of Rhisis? We are definitely not a cult!"
+DLG_1494,"I am the ambassador and instructor of the Assist church, which spreads the will of Rhisis to the world."
+DLG_1495,May Rhisis's blessing be with you on every road you take...
+DLG_1496,Lightning-fast moves! Wind-like speed! That's us Acrobats!
+DLG_1497,"What, you're not tired already, are you?"
+DLG_1498,"Our Acrobat Guild gathers the quickest and most agile people in the world. You look a bit slow, but... if you want, I'll take you in."
+DLG_1499,What? A shorty? I'm the fastest and best Acrobat there is. Don't you know good things come in small packages?
+DLG_1500,"Hey, hey. Aren't you a bit sluggish?"
+DLG_1501,Can't believe what's in front of your eyes? Believe it. This is magic.
+DLG_1502,"The more problems you solve, the more your skills grow."
+DLG_1503,Our Magic Institute is recruiting new members. Would you like to apply?
+DLG_1504,"I am Magix, the instructor at the Magic Institute. Shall we fall for the charm of magic together? Ma~gix!"
+DLG_1505,Off to the land of dreams and fantasy~ Hohoho!
+DLG_1506,"Water, fire, wind, electricity, earth. With these elements that make up the world, you can save the world or destroy it!"
+DLG_1507,The path of a hero is long and rough.
+DLG_1508,A Magician's power is gained through endless research and training. Their power is great enough to cause natural disasters!
+DLG_1509,I am Sergeant <Linda Anniwol> of the Madrigal Job Training Center. I will make you a perfect Magician. Flyff!
+DLG_1510,Endless research and devotion are the only way to live as a Magician!
+DLG_1511,"Welcome, adventurers who aspire to be Magicians!"
+DLG_1512,"Lots to do, isn't there?"
+DLG_1513,The Magician is a fantastic job born from the research and effort of our predecessors! Be proud!
+DLG_1514,"I am Master Ria of the Magic Institute, who researches Madrigal's elements and trains new Magicians."
+DLG_1515,Magic that shakes heaven and earth will dazzlingly adorn the skies of Madrigal.
+DLG_1516,"Welcome, all brave souls who aspire to be Mercenaries!"
+DLG_1517,There's much to do.
+DLG_1518,Swords and axes are splendid weapons that show an adventurer's courage and pride! Raise your sword! Raise your battle cry!
+DLG_1519,"I am Lux, Master of the Mercenary Guild, who trains adventurers like you to become Mercenaries!"
+DLG_1520,"Cleave through rock and pierce the wind with your blade, and annihilate every enemy!"
+DLG_1521,"All you naive adventurers who aspire to be Acrobats, come here!"
+DLG_1522,I've got quite a bit to do. Take your pick.
+DLG_1523,"Lightning is our other self, and the wind is our friend. What matters is speed, speed!"
+DLG_1524,"I am Pire, the leader, no, the Master of the Acrobats, each with their own unusual personalities."
+DLG_1525,Agility enough to run on feathers! Speed enough to dodge falling raindrops! Don't forget it!
+DLG_1526,Heroes of Rhisis! This is the perfect chance to prove your valor. Take up the challenge.
+DLG_1527,What do you think valor is? What do you think of your own valor?
+DLG_1528,"I am the manager of the Colosseum, which lets you test your valor."
+DLG_1529,How can you prove your valor?
+DLG_1530,Farewell. Come back and challenge yourself whenever you wish to prove your valor.
+DLG_1531,The Rhisis server is open! Hooray~
+DLG_1532,I have quite a few favors to ask... Would you help me out?
+DLG_1533,Adventurers exploring Flyff~ Drop by once in a while and play with me~ And please don't sneak a rock throw at me. Sob... it hurts.
+DLG_1534,"I'm a bit embarrassed to say it myself, but I'm Director Kim, who leads the Flyff development team. Wh-why are you glaring at me?"
+DLG_1535,Have fun playing Flyff~
+DLG_1536,"Oh, aren't you in love right now too?"
+DLG_1537,I hope as many couples as possible are born this year...
+DLG_1538,"I am Enje, the Spirit of Love. I hope you get connected to the one you like."
+DLG_1539,I will pray that a wonderful love comes to you.
+DLG_1540,Is there really anyone waiting for Valentine's Day?!
+DLG_1541,I wish all the couples in the world would break up!
+DLG_1542,"I'm Debi. I may not look it, but I'm quite a high-ranking demon!"
+DLG_1543,Bye~
+DLG_1544,Is there anyone who can help me?
+DLG_1545,I have a favor to ask.
+DLG_1546,"I'm worried, there are too many monsters.."
+DLG_1547,"Hurry up and hunt them, then come back!"
+DLG_1548,We're so short on materials!
+DLG_1549,"Hey you! Come here, I have a favor to ask!"
+DLG_1550,We're so short on materials!
+DLG_1551,Hurry up and get them!
+DLG_1552,Have you gathered them already?
+DLG_1553,Please collect the Returns Update Commemorative Coins~
+DLG_1554,Please collect the Returns Update Commemorative Coins~
+DLG_1555,Please collect the Returns Update Commemorative Coins~
+DLG_1556,"If you want a Behemoth weapon, come to me~!"
+DLG_1557,Only the brave can obtain a Behemoth weapon.
+DLG_1558,"Hello~ Hunt just 10 Ibats and I'll give you a Behemoth weapon! There are only a few left, so please hurry!"
+DLG_1559,"If you come late they may run out, so hurry~"
+DLG_1560,Donate~ Donate~ Good things will happen if you donate.
+DLG_1561,"If you donate to me, good things will surely happen to you. Where does all that money go, you ask? That's a secret~ Hohoho!"
+DLG_1562,"I'm Angeling, an angel collecting donations. I came down from the sky, higher than this Madrigal continent~"
+DLG_1563,May luck fill every road you take~
+DLG_1564,Don't even think about cheating.
+DLG_1565,"You're a coward, aren't you?"
+DLG_1566,"For Chuseok, play wholesome Rock-Paper-Scissors instead of matching pairs. Whenever you're ready to take the challenge, go ahead."
+DLG_1567,"You're a coward, aren't you?"
+DLG_1568,"If you want Rock-Paper-Scissors coupons, come to me."
+DLG_1569,Collect Cherry Blossom Seeds.
+DLG_1570,There's so much you can do with Cherry Blossom Seeds.
+DLG_1571,Bye~
+DLG_1572,"Costumes are so pretty, aren't they? Even better if they come with their own stats~"
+DLG_1573,"I like this costume for the look, but that costume for the stats~ What to do~ In that case, come see me!"
+DLG_1574,"I'm Nerupa, a costume specialist who combines costume outfits~"
+DLG_1575,Goodbye~ Dress up nicely~
+DLG_1576,I'll take you there comfortably.
+DLG_1577,I'll take you to your destination safely and swiftly.
+DLG_1578,"Hello. I'm Belisa, and I help Guild members travel quickly and safely. I'm the twin older sister of Belocia, a 3rd-class veteran Teleporter."
+DLG_1579,Have a pleasant trip...
+DLG_1580,"Please help Euphresia, the paradise of plants. Please~"
+DLG_1581,Euphresia is a paradise of plants under the protection of Queen Entanis. But strange things have been happening there lately. Please help~
+DLG_1582,"I'm Flami, and I escaped from Euphresia."
+DLG_1583,Please help my friends~
+DLG_1584,Ugh... I can't give up my airship like this!
+DLG_1585,What am I to do! Fierce Harpies have taken over my airship. Won't someone help me?
+DLG_1586,"My name is Sanpres, captain of the airship Sanpres in front of you. My twin brother Sanchercko is also an airship captain like me."
+DLG_1587,The Sanpres is my life!
+DLG_1588,"Sob, what should I do.. Master Leo.. sob sob..."
+DLG_1589,My beloved Leo vanished into this lake. What should I do.. sob sob..
+DLG_1590,"I'm Laela. I heard a rumor that Leo went missing in this lake, so I came all the way here."
+DLG_1591,"Surely, surely there is something in the lake..."
+DLG_1592,Oh no! My airship! Oh no~!
+DLG_1593,What am I to do! Fierce Harpies have taken over my airship. Won't someone help me?
+DLG_1594,"My name is Sanchercko, captain of the airship Sanchercko in front of you. I hear my twin brother Sanpres, captain of the Sanpres, lost his airship to the Harpies too.. I don't know why this is happening to us."
+DLG_1595,Those despicable Harpies! I will take revenge for sure!
+DLG_1596,Master Rio.. Master Rio... sob...
+DLG_1597,My Rio vanished into this lake.. sob.. Please help me..
+DLG_1598,I'm not Laela. I'm Laela's older sister Layla.. My Rio is a bit more handsome and a bit more intelligent than Leo.
+DLG_1599,"I don't like water, you see.. sob.."
+DLG_1600,"Aaah! Aaah! Get away, you ugly Harpies!"
+DLG_1601,"They're all so cruel.. leaving me behind and running away.. I dozed off on the deck for a moment, and the crew had all fled and the place was swarming with Harpies!"
+DLG_1602,"I'm Thomas, a crewman of this airship Sanpres. But.. surely I'm not the only crewman on the airship, am I? Please say I'm not..."
+DLG_1603,"You're not going to leave me behind, are you? If you do, I'll hate you!"
+DLG_1604,Aaaah~~!! Save me!! I don't want to be shark food like this!!
+DLG_1605,"Isn't it amazing that you can breathe underwater? This is the legendary underwater city of Hernaeos. But first, please take care of the sharks around me~!"
+DLG_1606,"I am Leo. I'm the most handsome man in the village, but.. I came into this lake in search of a woman of my dreams."
+DLG_1607,I hate sharks~~!
+DLG_1608,Eek! These naked Harpies! Please just go away!
+DLG_1609,"They're all so cruel.. leaving me behind and running away.. I dozed off on the deck for a moment, and the crew had all fled and the place was swarming with Harpies!"
+DLG_1610,"I'm Smith, a crewman of this airship Sanchercko. But.. surely I'm not the only crewman on the airship, am I? Please say I'm not..."
+DLG_1611,Please save me.. no.. save the Sanchercko!
+DLG_1612,Where am I! Aaah! Sharks! Someone save me~!!
+DLG_1613,Surely she is..
+DLG_1614,"I am Rio, the most handsome man in the village. My lover must be at least a slender mermaid princess, right?"
+DLG_1615,Please take care of the sharks around me~~!
+DLG_1616,You there! Won't you become the savior of Madrigal?
+DLG_1617,The aura of Ibliss is reviving..
+DLG_1618,Have you just started your adventure?
+DLG_1619,"Who am I, you ask? You'll find out in time. More importantly, don't you want to become a hero?"
+DLG_1620,You who will help save Madrigal! Join me!
+DLG_1621,"Yaaah! Hiyah! Come at me, ghosts~!"
+DLG_1622,"If you want to be a hero, ghosts like these are nothing!"
+DLG_1623,What!? Mom?
+DLG_1624,"I am Nerco, the future hero of Sane City! You'd better get on my good side!"
+DLG_1625,Bye~! You have to come visit me when I become a hero~
+DLG_1626,I can't remember.. ugh..
+DLG_1627,What is it? Do you have something to say to me?
+DLG_1628,Who? What did you just say?
+DLG_1629,"My name is Hael. I'm worried about the suddenly increased monsters, and I have a feeling that something bad is about to happen.."
+DLG_1630,What is going on?
+DLG_1631,"Because of my troublemaker son, I don't have a single peaceful day. Sigh~~ Just wait till he comes in!"
+DLG_1632,"Adventurer, do you understand a mother's heart?"
+DLG_1633,"Where is that Nerco and what is he doing today? Honestly, that troublemaker. Sigh."
+DLG_1634,"Hello? I'm Luzina, the beautiful representative of housewives. Hohoho!"
+DLG_1635,Nerco is missing! I can't live with this troublemaker!
+DLG_1636,My hair tie.. sniff.. This is all my brother's fault!
+DLG_1637,"I lost my most treasured hair tie.. sniff.. It's really precious to me, what should I do?"
+DLG_1638,Um.. could you possibly do me a favor?
+DLG_1639,"I'm Nersha. I'm Nerco's younger sister, but I'm well-behaved, you know."
+DLG_1640,Please do me a favor! I lost my most treasured hairpin.. sob..
+DLG_1641,Ibliss! Casting such a curse on me! Ugh.. I'm furious!
+DLG_1642,"I may look like this now, but I was a famous hero in the past. If you look down on me carelessly, you'll regret it!"
+DLG_1643,Won't you help me break the curse?
+DLG_1644,My name is Leodos. I was a hero more outstanding than you can imagine. You don't think so? Ugh.. if only I could break Ibliss's curse!!
+DLG_1645,I hope this curse is lifted soon~~!
+DLG_1646,Why do the monsters left over from Ibliss keep getting stronger and more numerous as the days go by?
+DLG_1647,I'm investigating what is happening in the Rhisis Garden right now.
+DLG_1648,You say Leonan sent you?
+DLG_1649,I'm Handel. I'm investigating why monsters still run wild even after Ibliss has vanished.
+DLG_1650,"There are many powerful monsters in this Rhisis Garden, so please be especially careful~"
+DLG_1651,Sigh.. a hero really is a busy job.
+DLG_1652,"So busy, so busy! Helping people in trouble here and there, I'd need ten bodies! Hey you! Why are you just staring blankly?"
+DLG_1653,You're looking for the reincarnations of heroes? Is that true?
+DLG_1654,I appear whenever someone is in trouble. My name is Zorro. I really am a splendid hero. Hahaha!
+DLG_1655,You should find something worthwhile to do too~!
+DLG_1656,Wicked fools! They're destroying the forest.. The forest is something everyone needs!
+DLG_1657,"Darkon is already a desolate place, this is bad.. If they keep digging up the trees like this, it will turn into a barren desert."
+DLG_1658,Leonan? What is it?
+DLG_1659,"I'm Elaine, president of the Darkon Nature Lovers."
+DLG_1660,How terrible that they don't know everyone can coexist only when nature is healthy..!
+DLG_1661,"Hohoho! No one has followed me all the way here to pester me, right? Honestly, they always know a pretty one when they see one~"
+DLG_1662,I'm wandering around the Decanes Dungeon for some important research. Sigh.. Could you stop bothering me and move aside?
+DLG_1663,You're looking for the reincarnation of the war heroes? Really.. you're a stalker!
+DLG_1664,"I am Einher, the reincarnation of the hero Psykeeper from the past. Hohoho! In beauty and in power, I'm truly perfect~~"
+DLG_1665,"I'm busy, so move aside now! Don't bother me anymore~!"
+DLG_1666,The final training.. I just need to complete this..
+DLG_1667,"Go away! I really need to concentrate now. If I complete the final training, I think I can gain the enlightenment I've been seeking."
+DLG_1668,Why is he looking for me?
+DLG_1669,"Shuri, that's my name. Now move aside, you're in the way!"
+DLG_1670,"It's hard, this inner enlightenment.."
+DLG_1671,Sniff.. I smell ore.. You there! Have you seen any shiny ore around here? Sniff..
+DLG_1672,What!? What do you want!?
+DLG_1673,Sniff. More and more humans are starting to show up here too..
+DLG_1674,"Grrr~ I'm Driko, the second son of Neville, the great chief of the Kikoon. I don't know what you humans are here for, but you'd better be careful. Grr."
+DLG_1675,"Hmph! Hurry up and go back, lowly human.. Grrr"
+DLG_1676,Are you all ready to take part in the match?
+DLG_1677,Hello? I manage entry to the Arena. Do you have to take part in a match right now but haven't been able to get in yet?
+DLG_1678,How to win a battle..? Well.. I'm just the entry manager.. so I don't really know..
+DLG_1679,Then I wish you luck~~!!
+DLG_1680,"Anyone who wants to go to the Madrigal Market, tell me~~!!"
+DLG_1681,Curious what goods the market has?
+DLG_1682,The market is full of merchants selling rare goods. How about it? Don't you want to see it too?
+DLG_1683,"I'm Shine, and I guide people to the market and manage their transport."
+DLG_1684,Come again next time~~!
+DLG_1685,"If you have something to sell, leave it to me, nya~"
+DLG_1686,Don't leave me anything weird!
+DLG_1687,"A merchant must sell goods well, nya. And I'm the best at that, the best~ nyaa"
+DLG_1688,"I'm called Rangpang, nya"
+DLG_1689,Come again~ nya nya
+DLG_1690,"Looking for something? I have good goods, so come and have a look~!"
+DLG_1691,You have to look and judge for yourself whether the goods are good or bad!
+DLG_1692,What are you looking for? Ask me~
+DLG_1693,I'm called Ponyang~
+DLG_1694,Come again if you need anything~
+DLG_1695,Wahaha~~! My goods are as fabulous as my looks! Want to take a look!?
+DLG_1696,"Fabulous goods, aren't they?"
+DLG_1697,"If you deal with me, you may end up with fabulous looks like mine! Tempting, isn't it?"
+DLG_1698,"I must be the most handsome merchant around. Oh, my name is Leon. Nice name too, right? Hahaha!!"
+DLG_1699,Take care~
+DLG_1700,Do you have goods to sell? Leave them with me and I'll sell them at a good price~!
+DLG_1701,Do you want to become rich?
+DLG_1702,The rich are the diligent. Only the diligent can get good goods~
+DLG_1703,"I'm Tamtam, and I trade goods on your behalf."
+DLG_1704,"If you want to get rich, come find me again~"
+DLG_1705,"Welcome~! This is the Madrigal Market, the world of merchants!"
+DLG_1706,"Buying and selling isn't easy, is it?"
+DLG_1707,"Buying and selling goods is not easy. There are many excellent merchants in this market, so try asking one of them."
+DLG_1708,My name is Lango.
+DLG_1709,Come find me again if you need me.
+DLG_1710,"Line up, line up~! It's dizzying!"
+DLG_1711,"You can leave your goods in an orderly way just fine, can't you!?"
+DLG_1712,"Trading on others' behalf is really hard work. There's so much to keep track of, I get headaches.."
+DLG_1713,I'm Toto. I'm storing so many goods that my head is about to burst.
+DLG_1714,Goodbye~~!!
+DLG_1715,It seems especially noisy today!
+DLG_1716,Quest dialog line
+DLG_1717,"This market is really noisy, isn't it? I think so too. Sigh.. It really gives me a headache."
+DLG_1718,My name is Severance. I handle storage and Perin sales.
+DLG_1719,Take care~~!!
+DLG_1720,"Is your bag full? Don't worry, I'll keep things for you~~!!"
+DLG_1721,Quest dialog line
+DLG_1722,"If you're carrying too many items and have no room in your bag, just tell me! I'll gladly keep as many as you like."
+DLG_1723,My name is Don Giovanni. Don't make fun of my name!
+DLG_1724,Come back if you have something to store~~!!
+DLG_1725,"If you need Perin, come to me~!"
+DLG_1726,Quest dialog line
+DLG_1727,Perin is the symbol of the rich! Don't you want some Perin?
+DLG_1728,"I'm Mordolin, and I exchange Perin."
+DLG_1729,Bye~!
+DLG_1730,You there! What do you think you're doing!
+DLG_1731,Quest dialog line
+DLG_1732,"With so many people here, accidents never stop. Let me catch you at it! I won't let it slide!"
+DLG_1733,"I am Zarkova! Try any funny business and I won't let you off, so watch out!"
+DLG_1734,Take care!
+DLG_1735,"Welcome~ This is the Madrigal Market, the center of commerce~"
+DLG_1736,Quest dialog line
+DLG_1737,"A market is a place where many people gather to buy and sell, so all kinds of goods are gathered here. Isn't that interesting?"
+DLG_1738,Hello? I'm Moneyjoba.
+DLG_1739,Come again~
+DLG_1740,Accumulating wealth! This is the place where everyone's wishes can come true!
+DLG_1741,Quest dialog line
+DLG_1742,They say people want great power and great wealth. Which of the two would you choose?
+DLG_1743,My name is Givemoney! A name born to gain great wealth.
+DLG_1744,See you next time~~!!
+DLG_1745,"Cleaning up leaves is hard in autumn. Please help me clean~ If you help, I'll exchange it for a good item."
+DLG_1746,Someone please help~
+DLG_1747,Oh!!! Are you perhaps an adventurer?
+DLG_1748,"I'm Tipa, a yukata merchant and apprentice of the accessory merchant Bongbojue."
+DLG_1749,Goodbye.
+DLG_1750,"The zombies have shown up again, what a headache."
+DLG_1751,"I'm Snake Doc, a zombie hunter. Will you take on the zombie hunt??"
+DLG_1752,"I'm Snake Doc, a zombie hunter. Will you take on the zombie hunt??"
+DLG_1753,"Thank you, that was a great help."
+DLG_1754,You have done more than enough.
+DLG_1755,Please help me.
+DLG_1756,"If you help me, bad luck will go away. Can you get me 50 Noble Wills?"
+DLG_1757,Hit the jackpot~
+DLG_1758,Coupons!! Bring me coupons and I'll exchange them for items~~!
+DLG_1759,Quest line
+DLG_1760,"The Flyff Coupon Shop is a place where you can exchange coupons for items usable according to your job and gender. Pretty great, isn't it? Haha!"
+DLG_1761,"Hello? I'm Coupon Pang, who loves Flyff coupons! Nice to meet you~~"
+DLG_1762,"If you want even better items, collect lots of coupons~~!"
+DLG_1763,"Want to get stronger? Here are plenty of buffs to boost your power, adventurer~"
+DLG_1764,Do you want to test your valor? Then I'll give you the chance.
+DLG_1765,Only the brave can seize a powerful weapon.
+DLG_1766,Aaaah I dropped my sheet music and all my notes ran away!!!!!!!!!!!!!! Help me!!!!!!!!
+DLG_1767,Won't you help me find the notes I lost?
+DLG_1768,"I'm Handel, an apprentice musician of the Madrigal Orchestra."
+DLG_1769,I think you need to gather a little more...
+DLG_1770,Lalala! Thanks! Now it's showtime!!
+DLG_1771,"Ugh, why did I smash my guitar... I guess I got too excited... Hey, you there! If you want to hear good music, go find me a new guitar."
+DLG_1772,"If you find me a guitar so I can play again, I'll give you a gift."
+DLG_1773,"I'm Flami, an apprentice musician of the Madrigal Orchestra."
+DLG_1774,"My, aren't you quite the scholar."
+DLG_1775,"Mmm~ With Flyff users around, the music sounds even better!"
+DLG_1776,Welcome~ We have plenty of Blue Chip reward items.
+DLG_1777,Welcome. Give me your Blue Chips and I'll give you my amazing and unbelievably good items.
+DLG_1778,My name is Schnookum. Nice to meet you. Give me your Blue Chips and I'll give you my amazing and unbelievably good items.
+DLG_1779,Come again.
+DLG_1780,Please find the Light of Vega~
+DLG_1781,"Find the Light of Vega and proceed with upgrading, and I'll give you good items depending on your upgrade level."
+DLG_1782,I am the God of Summer. I came all the way here searching for the Light of Vega.
+DLG_1783,Goodbye.
+DLG_1784,I'll give you a nice gift.
+DLG_1785,Merry Christmas
+DLG_1786,I like winter the best.
+DLG_1787,Merry Christmas
+DLG_1788,Temporary
+DLG_1789,I hope only good things happen to you on Valentine's Day.
+DLG_1790,Thanks every time.
+DLG_1791,"Hello~ I'm Jessica, the beauty of Flaris."
+DLG_1792,Nice to meet you~
+DLG_1793,Have a happy Valentine's Day.
+DLG_1794,Shall I make you some chocolate?
+DLG_1795,"Hello? I'm Nana, who protects Flaris."
+DLG_1796,Thank you every time.
+DLG_1797,Hello! Welcome to Saint Morning.
+DLG_1798,Would you like some chocolate?
+DLG_1799,The girls bother me so much.
+DLG_1800,"I'm worried, I have too much chocolate."
+DLG_1801,I exchange chocolate ingredients~
+DLG_1802,I'll exchange a Bouquet of Love and Love Chocolate for a Token of Love~
+DLG_1803,"Until you see this, you won't believe my story.. And I know you won't tell anyone about it.. Until you see this.."
+DLG_1804,#b#cffff0000Happy New Year~#nc#nb Only good things will happen this year~
+DLG_1805,Bring me all the costume coupons you can get in Madrigal and I'll give you a Hanbok I made.
+DLG_1806,"I'm Handel, an apprentice musician of the Madrigal Orchestra."
+DLG_1807,Mmm~ It's even more fun with Flyff users~!
+DLG_1808,Someone please help me~~!!
+DLG_1809,I hope this year brings a good harvest~!!
+DLG_1810,"I'm Elaine, president of the Madrigal Nature Lovers."
+DLG_1811,Please visit Sane City often too~
+DLG_1812,Move to area
+DLG_1813,You need to get stronger before you can go there..
+DLG_1814,"Reckless.. You can't face them alone, so I cannot let you in.."
+DLG_1815,I cannot let in those who lack the qualifications..
+DLG_1816,You do not yet have the qualifications.. Bring the Five-Colored Jewel..
+DLG_1817,"Lacking, lacking.. You are still far too lacking to challenge this place.."
+DLG_1818,"Come, you brave ones.. Your challenge awaits.."
+DLG_1819,"If you are not prepared, do not think of going there.. If you value your lives...."
+DLG_1820,"Do not try to know me.. I exist, yet I do not exist.."
+DLG_1821,Farewell..
+DLG_1822,"Hohoho! No one has followed me all the way here, right? Honestly, they always know a pretty one when they see one~"
+DLG_1823,I'm researching a way to restore the polluted Rhisis promenade right now. Could you stop bothering me?
+DLG_1824,"I'm Einher, the reincarnation of the famous Psykeeper. I'm perfect in looks, power, everything~"
+DLG_1825,"I'm busy, so move aside now~ Don't bother me~!"
+DLG_1826,"Since the Goddess Rhisis disappeared, that place has become desolate, and polluted Masquerpets have made it a place ordinary humans cannot go.."
+DLG_1828,May you prosper from now on!
+DLG_1829,I'm Linen. I came to bless you all.
+DLG_1830,Enjoy the 12th anniversary event~
+DLG_1831,May Madrigal be blessed..

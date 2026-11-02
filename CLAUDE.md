@@ -12,7 +12,7 @@ The working branch is `main`. The state of the long running cleanup and its to-d
   `DropItem/`, `Quest/`, `Character/`, `Language/`, `Shader/`, `Probability/`, `Text/<language>/` (the text catalog); asset folders
   (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...) are git-ignored downloads. `Data/Program` holds the server binaries (+ini).
 - `scripts/dev` (PowerShell: smoke test, client driver, error comparison), `scripts/data` (Python: regroup, translate, checks).
-- Root scripts: `build.ps1` (builds everything and copies binaries + `WorldDialog.txt`), `setup-server.ps1` (database/logins/start),
+- Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),
   `check-resources.ps1` (every referenced resource file exists), `migrate-assets.ps1`.
 - `.claude/skills`: `verify-change`, `drive-client`, `move-resources`, `translate-data`, `data-file-edits`.
 
@@ -28,7 +28,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   Edit CP949/mixed files byte-safe with Python (latin1 round trip) or `scripts/data/*`; do not use the Edit tool on them.
   Line endings: the repository stores and checks out LF (`.gitattributes`: `* text=auto eol=lf`, CRLF only for `.sln/.bat/.cmd/.rc`).
   The scanner ends lines at `\r`, so `CScanner::Read` expands LF-only text to CRLF in memory (`NormalizeLineEndings`); a buffer that already
-  contains a CR is left alone. Five tables with bare LFs inside strings (`textClient.script`, `Language/InvalidName_CHI/THA/TWN.txt`)
+  contains a CR is left alone. Three tables with bare LFs inside strings (`Language/InvalidName_CHI/THA/TWN.txt`)
   keep their CRLF line ends and are marked `-text`: never convert them.
 - Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
   console commands such as `/텔레`, `SendGMSay("건의")`).
@@ -38,11 +38,12 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   the old light English theme gives white-on-white text. Asset folders are git-ignored downloads.
 - Texts live in the CSV catalog `Data/Resource/Text/<language>/*.csv` (`key,text`, UTF-8, listed in `index.csv`; English is the base, another language
   only overrides). `FLTextCatalog` loads it into `CScript::m_mapString`; there is no `PreLoadText.txt` or `.strings` table for those texts any more
-  (a few direct tables remain: QuestDestination, PatrolDestination, MiniGame_Alphabet, GameGuard). Validate with `scripts/data/text-check.py` and
+  (`textClient.script` is merged into it; a few direct tables remain: QuestDestination, PatrolDestination, MiniGame_Alphabet, GameGuard). Validate with `scripts/data/text-check.py` and
   `scripts/data/ids-check.py`; `scripts/data/text-export.py` regenerates the catalog from imported asset tables. `FLYFF_TEXT_DUMP=<file>` dumps the
   loaded string map per program (parity tests).
-- A missing text makes the client print the raw `IDS_...`/`TID_...` id. `WorldDialog.txt` is indexed by line number
-  (keep line count and order) and its key lines must stay unique.
+- A missing text makes the client print the raw `IDS_...`/`TID_...` id. NPC dialog texts are `Text/<language>/dialog.csv`
+  (`DLG_<n>` = the number a script gives to `Say(n)`; read by `WorldDialog.dll`, not by the catalog index); its 46 key lines must stay unique.
+  `textClient.csv` has a third column `color` for its `TID_` keys (the numbered client texts; numbers come from `defineText.h`).
 - Stop all Neuz/server processes before scripted edits of `Data/Resource/*.h` (they hold them open).
 - Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it
   (`clang-format.exe` is in `C:\Program Files\Microsoft Visual Studio8\Community\VC\Tools\Llvmdin`); do not mass-reformat old code (tabs, Allman).

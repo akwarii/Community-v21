@@ -47,7 +47,7 @@ foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
 # 3. literals in the game source
 $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
-    'config.ini', 'Letter1_USA.txt', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv',           # optional
+    'config.ini', 'Letter1_USA.txt', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
     'GameGuard.strings'                                                  # client asset (Client\ is not in the repo)
 )
 $extRx = '\.(txt|script|csv|strings|lua|ini)$'

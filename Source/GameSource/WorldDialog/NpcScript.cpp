@@ -1,6 +1,23 @@
 #include "StdAfx.h"
 #include "NpcScript.h"
 
+// csv-parser: single threaded and without SIMD. The game headers define macros named like constants inside the library.
+#define CSV_ENABLE_THREADS 0
+#define CSV_NO_SIMD
+#pragma push_macro( "ERROR_NAN" )
+#pragma push_macro( "ERROR_OVERFLOW" )
+#pragma push_macro( "ERROR_FLOAT_TO_INT" )
+#pragma push_macro( "ERROR_NEG_TO_UNSIGNED" )
+#undef ERROR_NAN
+#undef ERROR_OVERFLOW
+#undef ERROR_FLOAT_TO_INT
+#undef ERROR_NEG_TO_UNSIGNED
+#include "../../../ThirdParty/csv-parser/csv.hpp"
+#pragma pop_macro( "ERROR_NEG_TO_UNSIGNED" )
+#pragma pop_macro( "ERROR_FLOAT_TO_INT" )
+#pragma pop_macro( "ERROR_OVERFLOW" )
+#pragma pop_macro( "ERROR_NAN" )
+
 /////////////////////////////////////////////////////////////////////////////
 // extern functions
 /////////////////////////////////////////////////////////////////////////////
@@ -444,102 +461,124 @@ void CNpcScript::SetLang(int nLanguage)
 	g_nLanguage = nLanguage;
 }
 
+// The dialog texts are the table Text/<language>/dialog.csv (columns key,text; key DLG_<n>, n = the number a script gives to Say()).
+// English is the base, the table of the configured language only replaces texts. Texts are UTF-8 in the file and are
+// converted to the ANSI code page of the language, like the rest of the text catalog (FLTextCatalog in the servers and the client).
+namespace
+{
+	const char* DialogLanguageFolder( int nLanguage )
+	{
+		static const char* const FOLDERS[] =
+		{
+			"Korean", "English", "Japanese", "Chinese", "Thailand", "Taiwan", "German", "Spanish",
+			"French", "HongKong", "Portuguese", "Vietnam", "Russian", "Philippines", "Indonesia"
+		};
+		if( nLanguage < 0 || nLanguage >= (int)( sizeof( FOLDERS ) / sizeof( FOLDERS[0] ) ) )
+			return "English";
+		return FOLDERS[ nLanguage ];
+	}
+
+	UINT DialogCodePage( int nLanguage )
+	{
+		switch( nLanguage )
+		{
+			case LANG_KOR:	return 949;
+			case LANG_JAP:	return 932;
+			case LANG_CHI:	return 936;
+			case LANG_THA:	return 874;
+			case LANG_TWN:	return 950;
+			case LANG_VTN:	return 1258;
+			default:		return 1252;
+		}
+	}
+
+	bool ReadDialogFile( const std::string& strFolder, const char* szFile, std::string& rContent )
+	{
+		// the server runs in Data/Program or Data/Resource
+		static const char* const ROOTS[] = { "Text/", "../Resource/Text/" };
+		for( size_t i = 0; i < sizeof( ROOTS ) / sizeof( ROOTS[0] ); ++i )
+		{
+			const std::string strPath = std::string( ROOTS[ i ] ) + strFolder + "/" + szFile;
+			FILE* fp = NULL;
+			if( fopen_s( &fp, strPath.c_str(), "rb" ) != 0 || fp == NULL )
+				continue;
+
+			char szBuffer[ 4096 ];
+			size_t nRead;
+			rContent.clear();
+			while( ( nRead = fread( szBuffer, 1, sizeof( szBuffer ), fp ) ) > 0 )
+				rContent.append( szBuffer, nRead );
+			fclose( fp );
+			return true;
+		}
+		return false;
+	}
+
+	std::string DialogToAnsi( const std::string& strUtf8, UINT uCodePage )
+	{
+		const int nWide = ::MultiByteToWideChar( CP_UTF8, 0, strUtf8.c_str(), -1, NULL, 0 );
+		if( nWide <= 1 )
+			return strUtf8;
+
+		std::vector< wchar_t > vecWide( nWide );
+		::MultiByteToWideChar( CP_UTF8, 0, strUtf8.c_str(), -1, &vecWide[ 0 ], nWide );
+
+		std::vector< char > vecAnsi( nWide * 4 + 8 );
+		const int nResult = WideCharToMultiByteEx( uCodePage, 0, &vecWide[ 0 ], -1, &vecAnsi[ 0 ], (int)vecAnsi.size(), NULL, NULL );
+		if( nResult <= 1 )
+			return strUtf8;
+		return std::string( &vecAnsi[ 0 ], nResult - 1 );
+	}
+
+	bool LoadDialogTable( const std::string& strFolder, const char* szFile, UINT uCodePage, std::map< DWORD, std::string >& rTexts )
+	{
+		std::string strContent;
+		if( ReadDialogFile( strFolder, szFile, strContent ) == false )
+			return false;
+
+		try
+		{
+			csv::CSVFormat format;
+			format.delimiter( ',' ).quote( '"' ).header_row( 0 );
+			csv::CSVReader reader = csv::parse( strContent, format );
+			for( csv::CSVRow& row : reader )
+			{
+				if( row.size() < 2 )
+					continue;
+				const std::string strKey = row[ 0 ].get< std::string >();
+				if( strKey.compare( 0, 4, "DLG_" ) != 0 )
+					continue;
+				rTexts[ (DWORD)strtoul( strKey.c_str() + 4, NULL, 10 ) ] = DialogToAnsi( row[ 1 ].get< std::string >(), uCodePage );
+			}
+		}
+		catch( const std::exception& e )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ DIALOG TEXT: failed to parse %s/%s: %s ]" ), strFolder.c_str(), szFile, e.what() );
+			return false;
+		}
+		return true;
+	}
+}
+
 BOOL LoadDialogText( LPCTSTR szFile )
 {
-	FILE* fp = NULL;
-#if	defined(_MSC_VER) && (_MSC_VER >= 1400)
-	if( fopen_s( &fp, szFile, "rt" ) != 0 )
-	{
-		return FALSE;
-	}
-#else
-	fp = fopen( szFile, "rt" );
-#endif
-	if( fp == NULL )
+	const UINT uCodePage = DialogCodePage( g_nLanguage );
+
+	std::map< DWORD, std::string > mapTexts;
+	if( LoadDialogTable( "English", szFile, uCodePage, mapTexts ) == false )
 		return FALSE;
 
-	BOOL bOK = FALSE;
-	char szBuffer[1024] = { 0, };
+	const std::string strLanguage = DialogLanguageFolder( g_nLanguage );
+	if( strLanguage != "English" )
+		LoadDialogTable( strLanguage, szFile, uCodePage, mapTexts );		// optional: missing texts stay English
 
-	if(g_nLanguage == LANG_VTN)
-	{
-		int nFileLength = _filelength(_fileno(fp));
-		int nSize = nFileLength + 2;
-		char* pProg = new char[ nSize ];
-		if( !pProg )
-			return FALSE;
+	if( mapTexts.empty() == true )
+		return FALSE;
 
-		fseek( fp, 0, SEEK_SET );
-		if( fread( pProg, nFileLength, 1, fp ) )
-		{
-			*(pProg + nFileLength ) = '\0';
-			*(pProg + nFileLength + 1 ) = '\0';
-
-			if( (BYTE)*(pProg + 0 ) == 0xff && (BYTE)*(pProg + 1 ) == 0xfe ) // is unicode ?
-			{
-				char* lpMultiByte = new char[ nFileLength + 2 ];
-				int nResult = WideCharToMultiByteEx( 1258, 0, (LPWSTR)(pProg+2), -1, lpMultiByte, nFileLength, NULL, NULL );
-				if( nResult > 0 )
-				{
-					lpMultiByte[nResult-1] = 0;
-
-					std::string strBuffer;
-
-					CHAR* pCur = lpMultiByte;
-					while(*pCur != '\0')
-					{
-						if(*pCur == '\r')
-						{
-							g_strings.push_back( strBuffer );
-							strBuffer.clear();
-							pCur += 2;
-						}
-						else
-						{
-							strBuffer.push_back( *pCur );
-							pCur++;
-						}
-					}
-				}
-
-				delete [] lpMultiByte;
-				lpMultiByte = NULL;
-			}
-
-			if( ferror( fp ) )
-				bOK = FALSE;
-			else
-				bOK = TRUE;
-		}
-
-		delete [] pProg;
-		pProg = NULL;
-	}
-	else
-	{
-		for( ;; )
-		{
-			char* result = fgets( szBuffer, sizeof(szBuffer), fp );
-			if( result )
-			{
-				if( szBuffer[0] != '\0' )
-					szBuffer[ strlen( szBuffer ) - 1 ] = 0;
-
-				g_strings.push_back( std::string( szBuffer ) );
-			}
-			else
-			{
-				if( ferror( fp ) )
-					bOK = FALSE;
-				else
-					bOK = TRUE;
-				break;
-			}
-		}
-	}
-
-	fclose( fp );
-	return bOK;
+	g_strings.assign( mapTexts.rbegin()->first + 1, std::string() );
+	for( std::map< DWORD, std::string >::const_iterator it = mapTexts.begin(); it != mapTexts.end(); ++it )
+		g_strings[ it->first ] = it->second;
+	return TRUE;
 }
 
 LPCTSTR GetDialogText( DWORD dwText )
