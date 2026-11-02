@@ -49,8 +49,8 @@ void	FLMadrigalGift::Init()
 bool	FLMadrigalGift::LoadScript()
 {
 	const bool bRet	= (		LoadRewardItemScript( _T( "MadrigalGiftItem.csv" ) )
-						&& LoadStepPointScript( _T( "MadrigalGiftSet.txt" ) )
-						&& LoadAddPointScript( _T( "MadrigalGiftPoint.txt" ) )		);
+						&& LoadStepPointScript( _T( "MadrigalGiftSet.csv" ) )
+						&& LoadAddPointScript( _T( "MadrigalGiftPoint.csv" ) )		);
 
 	SetActivate( bRet );
 
@@ -186,7 +186,7 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 
 bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
 {
-	CScript kScanner;
+	CScript kScanner( TRUE );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
@@ -244,7 +244,7 @@ bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
 
 bool	FLMadrigalGift::LoadAddPointScript( const TCHAR* pszFileName )
 {
-	CScript kScanner;
+	CScript kScanner( TRUE );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
