@@ -1606,7 +1606,6 @@ Flags are Boolean; for the other items see the comments in define.h
 	"자연 이펙트" 
 	{ 
 		"sfx_waterdrop"  XI_NAT_WATERDROP  MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"sfx_NatSmokeHouse"  XI_NAT_SMOKE_HOUSE  MODELTYPE_SFX "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_NatLight01"     XI_NAT_LIGHT01      MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_NatLight02"     XI_NAT_LIGHT02      MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1
 		"sfx_NatLight03"     XI_NAT_LIGHT03      MODELTYPE_SFX "" 0  MD_FAR 0  1.0f 0 1 ATEX_NONE 1

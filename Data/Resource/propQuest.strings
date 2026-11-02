@@ -2186,7 +2186,7 @@ IDS_PROPQUEST_INC_002184	5. I will exchange the coupon for a giftbox.
 IDS_PROPQUEST_INC_002185	If you bring the event coupon, I will give a special bonus item ^^
 IDS_PROPQUEST_INC_002186	Good bye!
 IDS_PROPQUEST_INC_002187	Thank You!  I have opened your gift box!  Enjoy your gift!
-IDS_PROPQUEST_INC_002188	I am sorry, but you do not have a Prepaid Card Event Gift Box in your inventory."""
+IDS_PROPQUEST_INC_002188	I am sorry, but you do not have a Prepaid Card Event Gift Box in your inventory.
 IDS_PROPQUEST_INC_002189	Description of quest 
 IDS_PROPQUEST_INC_002190	
 IDS_PROPQUEST_INC_002191	Welcome to Madrigal!
@@ -2799,33 +2799,21 @@ IDS_PROPQUEST_INC_002789	드디어 복주머니를 모두 찾아오셨군요.\n�
 IDS_PROPQUEST_INC_002790	복주머니의 수량이 부족해요~ 조금더 노력해 주세요.
 IDS_PROPQUEST_INC_002791	잃어버린 복주머니 30개를 버블의 사제에게 가져가면 설빔 세트를 준다고 한다.
 IDS_PROPQUEST_INC_002792	
-IDS_PROPQUEST_INC_002793	"Paddy's Day!
-"
-IDS_PROPQUEST_INC_002794	"Happy St. Patrick's Day!! The filthy Leprechauns stole my precious shamrocks! Would you help me recover them?  
-"
-IDS_PROPQUEST_INC_002795	"Great! My spy told me that the Leprechauns handed them out to all Masquerpets in Madrigal. Bring me 20 Three-Leaf Clovers and I'll give you a nice reward.
-"
-IDS_PROPQUEST_INC_002796	"Well that's a shame. You could have had a wonderful reward if you weren't such a coward...
-"
-IDS_PROPQUEST_INC_002797	"Thanks a million! Here is your Saint Patrick box (M)! Keep searching if you want more!
-"
-IDS_PROPQUEST_INC_002798	"You don't have enough Three Leaf Clovers, pal. You need to bring me 20 of them if you want a reward.
-"
-IDS_PROPQUEST_INC_002799	"Find 20 Three-Leaf Clovers by hunting Masquerpets in Madrigal and Paddy will give you a Saint Patrick box (M).
-"
+IDS_PROPQUEST_INC_002793	"Paddy's Day!"
+IDS_PROPQUEST_INC_002794	"Happy St. Patrick's Day!! The filthy Leprechauns stole my precious shamrocks! Would you help me recover them?  "
+IDS_PROPQUEST_INC_002795	"Great! My spy told me that the Leprechauns handed them out to all Masquerpets in Madrigal. Bring me 20 Three-Leaf Clovers and I'll give you a nice reward."
+IDS_PROPQUEST_INC_002796	"Well that's a shame. You could have had a wonderful reward if you weren't such a coward..."
+IDS_PROPQUEST_INC_002797	"Thanks a million! Here is your Saint Patrick box (M)! Keep searching if you want more!"
+IDS_PROPQUEST_INC_002798	"You don't have enough Three Leaf Clovers, pal. You need to bring me 20 of them if you want a reward."
+IDS_PROPQUEST_INC_002799	"Find 20 Three-Leaf Clovers by hunting Masquerpets in Madrigal and Paddy will give you a Saint Patrick box (M)."
 IDS_PROPQUEST_INC_002800	
-IDS_PROPQUEST_INC_002801	"Lucky Paddy!
-"
+IDS_PROPQUEST_INC_002801	"Lucky Paddy!"
 IDS_PROPQUEST_INC_002802	Damn Leprechauns! They also stole my precious Four-Leaf Clovers! My precious!! Bring back one of them and I'll be good to you, I promise...
-IDS_PROPQUEST_INC_002803	"Good hunting my friend! Be aware, only the luckiest Madrigalians can find them, are you one of them?
-"
-IDS_PROPQUEST_INC_002804	"""Unlucky in love, lucky at play"". You should give it a shot...
-"
-IDS_PROPQUEST_INC_002805	"My precious, precious Four-Leaf Clover! As promised, here is your reward.  A St. Patrick's Day Cloak!
-"
+IDS_PROPQUEST_INC_002803	"Good hunting my friend! Be aware, only the luckiest Madrigalians can find them, are you one of them?"
+IDS_PROPQUEST_INC_002804	"""Unlucky in love, lucky at play"". You should give it a shot..."
+IDS_PROPQUEST_INC_002805	"My precious, precious Four-Leaf Clover! As promised, here is your reward.  A St. Patrick's Day Cloak!"
 IDS_PROPQUEST_INC_002806	Not lucky enough...
-IDS_PROPQUEST_INC_002807	"Find a RARE Four-Leaf Clover and bring it to Paddy for a special reward.
-"
+IDS_PROPQUEST_INC_002807	"Find a RARE Four-Leaf Clover and bring it to Paddy for a special reward."
 IDS_PROPQUEST_INC_002808	
 IDS_PROPQUEST_INC_002809	Capricious Cupid☆Love Manager
 IDS_PROPQUEST_INC_002810	Oh. long time no see. Can you do me a favor? I want you to find item for me. Can you do that?

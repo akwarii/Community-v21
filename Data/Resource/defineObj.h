@@ -734,7 +734,6 @@
 #define XI_EVE_EVENT_FAIRYLY                  810										
 										
 // Nature sfx 										
-#define XI_NAT_SMOKE_HOUSE                   1000										
 #define XI_NAT_DUST_RUN                      1005										
 #define XI_NAT_DUST_JUMP                     1010										
 #define XI_NAT_FAIRY_LIGHT                   1015										
