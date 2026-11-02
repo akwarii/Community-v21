@@ -5,7 +5,7 @@
 - Penya spent on each attempt
 PENYA	nPenya
 
--- Answer Public letter position Question ID specified in Minigame/MiniGame_Alphabet.strings
+-- Answer Public letter position Question ID specified in Text/English/Minigame/alphabet.csv
 WORD apple nPublic Question ID	
 {
 	- Item, count and payout probability given when the answer defined in WORD is guessed

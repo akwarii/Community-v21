@@ -758,8 +758,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	CTitleManager::Instance()->LoadTitle("honorList.txt");
 
 #if defined( __CLIENT )
-	LoadQuestDestination();
-	LoadPatrolDestination();
 #endif // defined( __CLIENT )
 
 #ifdef __IMPROVE_MAP_SYSTEM
@@ -5550,57 +5548,24 @@ void CProject::OutputDropItem( void )
 }
 
 #if defined( __CLIENT )
-BOOL CProject::LoadQuestDestination( void )
+// Quest and scouting destination texts are catalog entries (Text/<language>/questDestination.csv, patrolDestination.csv).
+static const CString& GetCatalogText( const char* szFormat, DWORD dwKey )
 {
-	CScanner s;
-	if( s.Load( "QuestDestination.strings" ) == FALSE )
-		return FALSE;
-
-	s.GetToken();
-	while( s.tok != FINISHED )
-	{
-		int nID = atoi( s.Token.Right( 4 ) );
-		s.GetLastFull();
-		CString strQuestion = s.Token;
-		m_mapQuestDestination.insert(std::make_pair( nID, strQuestion ) );
-		s.GetToken();
-	}
-	return TRUE;
+	static CString strText;
+	char szKey[ 64 ];
+	_snprintf_s( szKey, _countof( szKey ), _TRUNCATE, szFormat, dwKey );
+	std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( szKey );
+	strText = ( it != CScript::m_mapString.end() ) ? it->second.c_str() : "";
+	return strText;
 }
 
 const CString& CProject::GetQuestDestination( DWORD dwKey ) const
 {
-	static CString strEmpty = _T( "" );
-	std::map< int, CString >::const_iterator i = m_mapQuestDestination.find( dwKey );
-	if( i != m_mapQuestDestination.end() )
-		return i->second;
-	return strEmpty;
-}
-
-BOOL CProject::LoadPatrolDestination( void )
-{
-	CScanner s;
-	if( s.Load( "PatrolDestination.strings" ) == FALSE )
-		return FALSE;
-
-	s.GetToken();
-	while( s.tok != FINISHED )
-	{
-		int nID = atoi( s.Token.Right( 4 ) );
-		s.GetLastFull();
-		CString strQuestion = s.Token;
-		m_mapPatrolDestination.insert(std::make_pair( nID, strQuestion ) );
-		s.GetToken();
-	}
-	return TRUE;
+	return GetCatalogText( "QUEST_DESTINATION_ID_%04u", dwKey );
 }
 
 const CString& CProject::GetPatrolDestination( DWORD dwKey ) const
 {
-	static CString strEmpty = _T( "" );
-	std::map< int, CString >::const_iterator i = m_mapPatrolDestination.find( dwKey );
-	if( i != m_mapPatrolDestination.end() )
-		return i->second;
-	return strEmpty;
+	return GetCatalogText( "PATROL_DESTINATION_ID_%04u", dwKey );
 }
 #endif // defined( __CLIENT )

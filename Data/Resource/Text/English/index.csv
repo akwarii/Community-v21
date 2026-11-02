@@ -76,3 +76,6 @@ World/WdFwc/WdFwc.csv,CLIENT
 World/WdMarket/WdMarket.csv,CLIENT
 World/WdDarkRartesia/WdDarkRartesia.csv,CLIENT
 World/DuContaminatedTrails/DuContaminatedTrails.csv,CLIENT
+questDestination.csv,CLIENT
+patrolDestination.csv,CLIENT
+Minigame/alphabet.csv,COMMON

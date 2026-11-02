@@ -644,24 +644,6 @@ int CMiniGame::GetKawibawiboYou( int nMy, int nResult )
 BOOL CMiniGame::Load_Alphabet()
 {
 	CScanner s;
-	if( !s.Load( "Minigame/MiniGame_Alphabet.strings" ) )
-		return FALSE;
-
-	std::map< int, CString > mapQuestion;
-	s.GetToken();
-	while( s.tok != FINISHED )
-	{
-		int nID = atoi( s.Token.Right(4) );
-		s.GetLastFull();
-		CString strQuestion;
-		strQuestion = s.Token;
-
-		mapQuestion.insert(std::make_pair( nID, strQuestion ) );
-		s.GetToken();
-	}
-
-	s.Free();
-
 	if( !s.Load( "Minigame/MiniGame_Alphabet.txt", 0 ) )
 		return FALSE;
 
@@ -682,9 +664,11 @@ BOOL CMiniGame::Load_Alphabet()
 			Alpabet.strWord.MakeUpper();
 			Alpabet.nPublic = s.GetNumber();
 			s.GetLastFull();
-			std::map< int, CString >::iterator it = mapQuestion.find( atoi( s.Token.Right(4) ) );
-			if( it != mapQuestion.end() )
-				Alpabet.strQuestion = it->second;
+			char szQuestionKey[ 64 ];
+			_snprintf_s( szQuestionKey, _countof( szQuestionKey ), _TRUNCATE, "ALPHABET_QUESTION_ID_%04d", atoi( s.Token.Right(4) ) );
+			std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( szQuestionKey );		// Text/<language>/Minigame/alphabet.csv
+			if( it != CScript::m_mapString.end() )
+				Alpabet.strQuestion = it->second.c_str();
 			else
 				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token.GetString() );
 

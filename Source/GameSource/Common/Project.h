@@ -906,8 +906,6 @@ private:
 	CDWordArray					m_aStateQuest; // Array to check whether states are in use
 #endif
 
-	std::map< int, CString >			m_mapQuestDestination;		// Quest destination description
-	std::map< int, CString >			m_mapPatrolDestination;		// Scouting destination name
 
 public:
 	static FLOAT				m_fItemDropRate;			// Monster item drop rate
@@ -1157,9 +1155,7 @@ public:
 #endif
 
 #if defined( __CLIENT )
-	BOOL LoadQuestDestination( void );
 	const CString& GetQuestDestination( DWORD dwKey ) const;
-	BOOL LoadPatrolDestination( void );
 	const CString& GetPatrolDestination( DWORD dwKey ) const;
 #endif // defined( __CLIENT )
 

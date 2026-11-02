@@ -38,7 +38,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   the old light English theme gives white-on-white text. Asset folders are git-ignored downloads.
 - Texts live in the CSV catalog `Data/Resource/Text/<language>/*.csv` (`key,text`, UTF-8, listed in `index.csv`; English is the base, another language
   only overrides). `FLTextCatalog` loads it into `CScript::m_mapString`; there is no `PreLoadText.txt` or `.strings` table for those texts any more
-  (`textClient.script` is merged into it; a few direct tables remain: QuestDestination, PatrolDestination, MiniGame_Alphabet, GameGuard). Validate with `scripts/data/text-check.py` and
+  (`textClient.script`, the quest/patrol destination and alphabet tables are merged into it; only the disabled GameGuard table stays direct). Validate with `scripts/data/text-check.py` and
   `scripts/data/ids-check.py`; `scripts/data/text-export.py` regenerates the catalog from imported asset tables. `FLYFF_TEXT_DUMP=<file>` dumps the
   loaded string map per program (parity tests).
 - A missing text makes the client print the raw `IDS_...`/`TID_...` id. NPC dialog texts are `Text/<language>/dialog.csv`
