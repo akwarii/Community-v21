@@ -34,6 +34,8 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   console commands such as `/텔레`, `SendGMSay("건의")`).
 - Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
   `Source/ToolSource` (they carry copies of the loaders), `resource.txt`, `Masquerade.prj`, `PreLoadText.txt`, then run `check-resources.ps1`.
+- The v21 client runs the new UI (`CT_NEWUI_19 = CS_VER2`): `Data/Resource/Theme/English` must be the new-UI theme (`scripts/dev/build-english-theme.ps1`);
+  the old light English theme gives white-on-white text. Asset folders are git-ignored downloads.
 - A missing text makes the client print the raw `IDS_...`/`TID_...` id. `WorldDialog.txt` is indexed by line number
   (keep line count and order) and its key lines must stay unique.
 - Stop all Neuz/server processes before scripted edits of `Data/Resource/*.h` (they hold them open).

@@ -22,6 +22,7 @@ Prerequisites: a successful `build.ps1` (binaries copied), the SQL Server databa
 4. Read `Client\Log\Neuz_*.log` (newest) for errors; compare with the previous session using `scripts\dev\compare-errors.ps1 ... -ClientLog`.
 5. Finish with `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force`.
 
-Known rendering quirks (assets, not data): text fields white on white, NPC "Conversation" window blank (see `CLEANUP_PLAN.md`), missing icons.
+Assets: `Data\Resource\Theme\English` must be the new-UI theme (`scripts\dev\build-english-theme.ps1`); with the old light English theme text is white on white and the NPC Conversation window is blank.
+Known leftovers: Korean images in the theme (title screen rating badges), missing icons and `char\char_Rhine.tga` (see `MISSING_ASSETS.md`).
 If a screenshot step fails with "parameter is not valid" the window is gone: the client crashed or was closed; check the log.
 Contrast problem: pure white text on a white background cannot be revealed by amplifying the screenshot.
