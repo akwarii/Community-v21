@@ -1,6 +1,6 @@
 ﻿QUEST_WARMON_LV1
 {
-	Title = "등장 클락웍크"		
+	Title = "Clockworks Appears"		
 	Level = 70				
 	World = WI_WORLD_MADRIGAL	
 	Region = 3787, 4064, 4000, 3843         //Battle area Left, Top, Right, Bottom	
@@ -12,7 +12,7 @@
 	
 	State 0
 	{
-		desc = "퀘스트 시작"
+		desc = "Quest start"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -28,7 +28,7 @@
 
 	State 1
 	{
-		desc = "퀘스트 진행(몬스터 사냥 실패)"
+		desc = "Quest in progress (monster hunt failed)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -44,7 +44,7 @@
 
 	State 14
 	{
-		desc = "퀘스트 완료(몬스터 사냥 성공)"
+		desc = "Quest complete (monster hunt succeeded)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(

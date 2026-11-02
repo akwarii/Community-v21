@@ -1,6 +1,6 @@
 ﻿QUEST_BOSS_LV1
 {
-	Title = "등장 빅머슬"		
+	Title = "Big Muscle Appears"		
 	Level = 25				
 	World = 210  // Must be declared above Region!!! Otherwise... many problems... regarding replace.... ata3k	
 	WorldKey = boss1
@@ -21,7 +21,7 @@
 
 	State 0
 	{
-		desc = "퀘스트 시작"
+		desc = "Quest start"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -37,7 +37,7 @@
 
 	State 1
 	{
-		desc = "퀘스트 진행(몬스터 사냥 실패)"
+		desc = "Quest in progress (monster hunt failed)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -53,7 +53,7 @@
 
 	State 14
 	{
-		desc = "퀘스트 완료(몬스터 사냥 성공)"
+		desc = "Quest complete (monster hunt succeeded)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -70,7 +70,7 @@
 
 QUEST_BOSS_LV2
 {
-	Title = "등장 크르릉"		
+	Title = "Krrr Appears"		
 	Level = 35				
 	World = 220	
 	WorldKey = boss2
@@ -93,7 +93,7 @@ QUEST_BOSS_LV2
 	
 	State 0
 	{
-		desc = "퀘스트 시작"
+		desc = "Quest start"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -109,7 +109,7 @@ QUEST_BOSS_LV2
 
 	State 1
 	{
-		desc = "퀘스트 진행(몬스터 사냥 실패)"
+		desc = "Quest in progress (monster hunt failed)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -125,7 +125,7 @@ QUEST_BOSS_LV2
 
 	State 14
 	{
-		desc = "퀘스트 완료(몬스터 사냥 성공)"
+		desc = "Quest complete (monster hunt succeeded)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -142,7 +142,7 @@ QUEST_BOSS_LV2
 
 QUEST_BOSS_LV3
 {
-	Title = "등장 머쉬무트"		
+	Title = "Mushmoot Appears"		
 	Level = 45				
 	World = 230	
 	WorldKey = boss3
@@ -167,7 +167,7 @@ QUEST_BOSS_LV3
 	
 	State 0
 	{
-		desc = "퀘스트 시작"
+		desc = "Quest start"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -183,7 +183,7 @@ QUEST_BOSS_LV3
 
 	State 1
 	{
-		desc = "퀘스트 진행(몬스터 사냥 실패)"
+		desc = "Quest in progress (monster hunt failed)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -199,7 +199,7 @@ QUEST_BOSS_LV3
 
 	State 14
 	{
-		desc = "퀘스트 완료(몬스터 사냥 성공)"
+		desc = "Quest complete (monster hunt succeeded)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -216,7 +216,7 @@ QUEST_BOSS_LV3
 
 QUEST_IBLBOSS
 {
-	Title = "등장 이블리네스"		
+	Title = "Evilness Appears"		
 	Level = 70				
 	World = 205  // Must be declared above Region!!! Otherwise... many problems... regarding replace.... ata3k	
 	WorldKey = IBLBOSS
@@ -230,7 +230,7 @@ QUEST_IBLBOSS
 
 	State 0
 	{
-		desc = "퀘스트 시작"
+		desc = "Quest start"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -246,7 +246,7 @@ QUEST_IBLBOSS
 
 	State 1
 	{
-		desc = "퀘스트 진행(몬스터 사냥 실패)"
+		desc = "Quest in progress (monster hunt failed)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(
@@ -262,7 +262,7 @@ QUEST_IBLBOSS
 
 	State 14
 	{
-		desc = "퀘스트 완료(몬스터 사냥 성공)"
+		desc = "Quest complete (monster hunt succeeded)"
 		//For future additions////////////////////////////////////////////////////////////////
 		//SetDesc
 		//(

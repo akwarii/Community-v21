@@ -2246,21 +2246,21 @@ IDS_PROPQUEST_INC_002244	It appears there is no monster that can threaten you ar
 IDS_PROPQUEST_INC_002245	You didn’t hunt 15 Small Mushpang and 15 Mushpang yet.  
 IDS_PROPQUEST_INC_002246	Luda at the Shield Shop will give me 10,000 Penya when I hunt 15 Small Mushpang and 15 Mushpang, and then return to him.
 IDS_PROPQUEST_INC_002247	
-IDS_PROPQUEST_INC_002248	견우의 사랑
-IDS_PROPQUEST_INC_002249	직녀와 외출 한 사이에 직녀의 소중한 비단이 어떤 놈으로부터 도난 당했어요.\n몬스터가 저지른 일이라고 생각 되는데..\n모험자분들! 어떻게든 직녀를 위해 비단 조각을 모아 주실 수 없을까요?
-IDS_PROPQUEST_INC_002250	정말인가요? 고맙습니다.\n비단 조각 5개를 몬스터로부터 드롭하여 직녀에게 건네주세요.
-IDS_PROPQUEST_INC_002251	정말 안될까요? 불쌍한 직녀..\n난 어떡해야 하지..
-IDS_PROPQUEST_INC_002252	어! 이것은!? 아! 견우로부터 부탁 받으셨군요.\n고마워요, 이걸로 비단을 고칠 수가 있어요.\n원래는 견우에게 주고 싶었어요. 견우에게 전해 주실 수 있을까요?
-IDS_PROPQUEST_INC_002253	이걸로는 모자랄 것 같아요..\n죄송한데 조금 더 찾아와 주실 수 있으실까요?
-IDS_PROPQUEST_INC_002254	몬스터로부터 비단 조각 5개를 모아서 직녀에게 건네주자.
+IDS_PROPQUEST_INC_002248	Gyeonu's Love
+IDS_PROPQUEST_INC_002249	While I was out with Jingnyeo, her precious silk was stolen by someone.\nI think a monster did it...\nAdventurers! Could you please gather some pieces of silk for Jingnyeo?
+IDS_PROPQUEST_INC_002250	Really? Thank you.\nPlease collect 5 pieces of silk from monsters and give them to Jingnyeo.
+IDS_PROPQUEST_INC_002251	You really can't? Poor Jingnyeo...\nWhat am I going to do...
+IDS_PROPQUEST_INC_002252	Oh! This is...! Ah! Gyeonu asked you to do this.\nThank you, now I can mend the silk.\nI originally wanted to give it to Gyeonu. Could you deliver it to him?
+IDS_PROPQUEST_INC_002253	I don't think this is enough...\nI'm sorry, but could you find a little more?
+IDS_PROPQUEST_INC_002254	Collect 5 pieces of silk from monsters and give them to Jingnyeo.
 IDS_PROPQUEST_INC_002255	
-IDS_PROPQUEST_INC_002256	직녀의 사랑
-IDS_PROPQUEST_INC_002257	견우와 외출 한 사이에 창고에 넣어 두었던 저의 소중한 비단이 없어졌어요.\n견우에게 주려고 열심히 짠건데..\n만약에 도라지의 비단을 발견하면 견우에게 갖다 주실 수 있을까요?
-IDS_PROPQUEST_INC_002258	고맙습니다. 이 은혜는 잊지 않을께요\n<도라지 꽃의 비단> 3개가 입수되면 견우에게 가져다 주세요.\n잘 부탁 드리겠습니다.
-IDS_PROPQUEST_INC_002259	다시 같은 것을 짜려면 시간이 얼마나 걸릴려나..\n그 기간 동안, 견우와 만날 수 없는 건 저에게 너무 슬픈 일이예요.
-IDS_PROPQUEST_INC_002260	그런가요? 직녀가 저를 위해 짜 준거란 말이죠.\n정말로 감사 드립니다. 직녀와 축제에 갔었을 때 산 물건인데 받아주세요.
-IDS_PROPQUEST_INC_002261	견우는 지금쯤 모하고 있을까..
-IDS_PROPQUEST_INC_002262	도라지 꽃의 비단을 3개 모아서 견우에게 가져다 주자.
+IDS_PROPQUEST_INC_002256	Jingnyeo's Love
+IDS_PROPQUEST_INC_002257	While I was out with Gyeonu, my precious silk that I kept in the storehouse disappeared.\nI worked so hard weaving it for Gyeonu...\nIf you find the Bellflower Silk, could you bring it to Gyeonu?
+IDS_PROPQUEST_INC_002258	Thank you. I won't forget your kindness.\nOnce you obtain 3 <Bellflower Silk>, please take them to Gyeonu.\nI'm counting on you.
+IDS_PROPQUEST_INC_002259	How long will it take to weave the same thing again...\nBeing unable to see Gyeonu during that time makes me so sad.
+IDS_PROPQUEST_INC_002260	Is that so? Jingnyeo wove this for me.\nThank you so much. I bought this at the festival when I went with Jingnyeo, please accept it.
+IDS_PROPQUEST_INC_002261	I wonder what Gyeonu is doing right now...
+IDS_PROPQUEST_INC_002262	Collect 3 Bellflower Silk and take them to Gyeonu.
 IDS_PROPQUEST_INC_002263	
 IDS_PROPQUEST_INC_002264	Master of Mining!
 IDS_PROPQUEST_INC_002265	I will give you 10 Remantis Laccote if you bring me 200 small toothed wheels.
@@ -2530,14 +2530,14 @@ IDS_PROPQUEST_INC_002520	I told you - 5 Plasma Particles and 5 Takion Particles,
 IDS_PROPQUEST_INC_002521	Please bring 5 Plasma Particles and 5 Takion Particles to Peaksyrose.
 IDS_PROPQUEST_INC_002522	
 IDS_PROPQUEST_INC_002523	Bravery Challenge
-IDS_PROPQUEST_INC_002524	안녕하세요! 로이카의 영웅이여! 저는 영웅들의 전사 입니다.
-IDS_PROPQUEST_INC_002525	당신이 얼마나 용감한지 확인하는 퀘스트를 해 보시겠어요? 제 말을 잘 들어보세요. 이 퀘스트는 심장이 약한 자는 절대할 수 없는 퀘스에요. 용감한자만할 수 있는 퀘스트죠. 준비 되셨나요? 이 퀘스트를 완료하기 위해서는 꼭 3가지 조건을 달성해야 해요.
-IDS_PROPQUEST_INC_002526	첫째, 다이아몬드 50개를 저에게 가져다 주셔야 해요.\n 두번째, 메테오니커 5000마리를 사냥해야 합니다.\n마지막 세번째, 메테오니커를 사냥하여 용의 송곳니 2000개를 모아 오셔야합니다.
-IDS_PROPQUEST_INC_002527	이 모든 것을 저에게 가져다 주시면 보상을 해 드리겠습니다. 영웅 퀘스트에 도전 해 보시겠어요?
-IDS_PROPQUEST_INC_002528	아쉽네요. 당신의 용감함을 전 세계에 알리면 좋을 텐데... 다음 기회에 도전해보세요.
-IDS_PROPQUEST_INC_002529	잘하셨습니다! 당신의 용감함을 증명 하셨네요! 잠시만요 영웅의 책에 당신의 이름을 써야겠어요. 다 됐습니다. 감사의 뜻으로 이 망토를 드리겠습니다. 당신의 이름을 크게 외쳐 모든 사람들이 다 들을 수 있도록 할께요.
-IDS_PROPQUEST_INC_002530	훔... 무언가 모자라네요. 잊지 마세요. 메테오니커를 처치하여 용의 송곳니와 다이아몬드 가져오세요. 아셨죠? 당신이 곧 가지고 올 거라 믿습니다.
-IDS_PROPQUEST_INC_002531	메테오니커를 처치하여 다이아몬드, 용의송곳니를 획득하여 당신의 용감함을 증명하세요.
+IDS_PROPQUEST_INC_002524	Hello! Hero of Rhoika! I am the Warrior of Heroes.
+IDS_PROPQUEST_INC_002525	Would you like to try a quest to test how brave you are? Listen carefully. This quest can never be done by the faint of heart. Only the brave can do it. Are you ready? To complete this quest, you must meet 3 conditions.
+IDS_PROPQUEST_INC_002526	First, you must bring me 50 Diamonds.\n Second, you must hunt 5000 Meteonykers.\nLastly, third, you must hunt Meteonykers and collect 2000 Dragon Fangs.
+IDS_PROPQUEST_INC_002527	If you bring me all of this, I will reward you. Would you like to take on the Hero Quest?
+IDS_PROPQUEST_INC_002528	Too bad. It would be great to let the whole world know how brave you are... Try again next time.
+IDS_PROPQUEST_INC_002529	Well done! You have proven your bravery! Just a moment, I need to write your name in the Book of Heroes. All done. As a token of thanks, I will give you this cloak. I will shout your name loudly so that everyone can hear it.
+IDS_PROPQUEST_INC_002530	Hmm... something is missing. Don't forget. Defeat Meteonykers and bring me Dragon Fangs and Diamonds. Got it? I trust you will bring them soon.
+IDS_PROPQUEST_INC_002531	Defeat Meteonykers and obtain Diamonds and Dragon Fangs to prove your bravery.
 IDS_PROPQUEST_INC_002532	
 IDS_PROPQUEST_INC_002533	Protect yourself from Vampires!
 IDS_PROPQUEST_INC_002534	Friday the 13th is approaching!  This cursed day will give unheard of strength to the Vampire Lord Drakul.  Luckily I can help you prepare.
@@ -2582,21 +2582,21 @@ IDS_PROPQUEST_INC_002572	You finally completed 1st grade. I can see you become a
 IDS_PROPQUEST_INC_002573	You don't meet the requirement of 1st grade. You need to put more efforts.
 IDS_PROPQUEST_INC_002574	Obtain 1st grade point
 IDS_PROPQUEST_INC_002575	
-IDS_PROPQUEST_INC_002576	사랑스러운 너에게
-IDS_PROPQUEST_INC_002577	안녕하세요! 저기요, 저의 부탁을 들어주실래요? 어렸을 때부터 친구인 여자아이를 쭉 좋아했었는데 이번 크리스마스에 선물과 같이 고백하려고 해요.\n도와주실 수 있으신가요?
-IDS_PROPQUEST_INC_002578	고마워요. 하트의 열매를 사용해 물들인 털실로 여자아이를 위해서 머플러를 만들려고 생각하고 있어요. 몬스터가 드롭하므로 5개를 모아 오셨으면 해요.
-IDS_PROPQUEST_INC_002579	그렇죠... 이런 일은 자기 자신이 해야 하는 것이죠?
-IDS_PROPQUEST_INC_002580	감사합니다. 보상으로 이것을 받아주세요. 만약에 또 생기게 되면 갖다 주세요!
-IDS_PROPQUEST_INC_002581	미안한데요, 가능하면 5개씩 부탁 드려도 될까요?
-IDS_PROPQUEST_INC_002582	하트의 열매 5개를 모아 로미오에게 가져가자!
+IDS_PROPQUEST_INC_002576	To My Dear
+IDS_PROPQUEST_INC_002577	Hello! Excuse me, would you do me a favor? I've liked a girl who's been my friend since childhood for a long time, and I'm going to confess to her with a gift this Christmas.\nCan you help me?
+IDS_PROPQUEST_INC_002578	Thank you. I'm thinking of making a muffler for her with yarn dyed using Heart Fruit. Monsters drop them, so I'd like you to collect 5.
+IDS_PROPQUEST_INC_002579	I see... A thing like this is something I should do myself, right?
+IDS_PROPQUEST_INC_002580	Thank you. Please accept this as a reward. If you get more, please bring them to me!
+IDS_PROPQUEST_INC_002581	Sorry, but if possible, could I ask you for 5 at a time?
+IDS_PROPQUEST_INC_002582	Collect 5 Heart Fruit and take them to Romeo!
 IDS_PROPQUEST_INC_002583	
-IDS_PROPQUEST_INC_002584	사랑스러운 당신에게
-IDS_PROPQUEST_INC_002585	엇! 저의 부탁을 들어주실 수 있으세요? 실은 좋아하는 남자아이가 있는데, 어떻게 고백을 해야할지 몰라서... 근데 이번년도에는 결심했어요. 힘을 빌려주실 수 있으세요?
-IDS_PROPQUEST_INC_002586	고마워요~ 수작 케익을 선물 할려고 해요. 재료에 하트의 열매를 사용하고 싶으니까 몬스터로부터 5개를 모아서 가져다 주세요~
-IDS_PROPQUEST_INC_002587	흠...
-IDS_PROPQUEST_INC_002588	정말 고마워요~ 이 사랑이 잘 되도록 응원해 주세요. 만약에 열매가 더 생기면 가져다 주세요!
-IDS_PROPQUEST_INC_002589	저기요. 5개 세트로 부탁 드려도 될까요? 미안해요!
-IDS_PROPQUEST_INC_002590	하트의 열매 5개를 모아 줄리엣에게 가져가자!
+IDS_PROPQUEST_INC_002584	To My Dear You
+IDS_PROPQUEST_INC_002585	Oh! Can you do me a favor? Actually, there's a boy I like, but I don't know how to confess... But this year I've made up my mind. Can you lend me a hand?
+IDS_PROPQUEST_INC_002586	Thank you~ I'm going to give him a homemade cake as a present. I want to use Heart Fruit as an ingredient, so please collect 5 from monsters and bring them to me~
+IDS_PROPQUEST_INC_002587	Hmm...
+IDS_PROPQUEST_INC_002588	Thank you so much~ Please cheer for my love to go well. If you get more fruit, please bring it to me!
+IDS_PROPQUEST_INC_002589	Excuse me. Could I ask you for a set of 5? Sorry!
+IDS_PROPQUEST_INC_002590	Collect 5 Heart Fruit and take them to Juliet!
 IDS_PROPQUEST_INC_002591	
 IDS_PROPQUEST_INC_002592	Special Soil
 IDS_PROPQUEST_INC_002593	I would like to grow Christmas trees for everyone in Madrigal!  The only problem is, I will require help to grow that many trees in such a small time frame. Will you help me?
@@ -2662,142 +2662,142 @@ IDS_PROPQUEST_INC_002652	I appreciate you helping me spread love all over Madrig
 IDS_PROPQUEST_INC_002653	In order to help me you have to bring me 1 Valentine's Day Chocolates and 1 Valentine's Day Bouquet.
 IDS_PROPQUEST_INC_002654	Prove you are helping spread the love to Cupid by returning with 1 Valentine's Day Chocolates  and 1 Valentine's Day Bouquet.
 IDS_PROPQUEST_INC_002655	
-IDS_PROPQUEST_INC_002656	완소뉴비! 1단계(어시스트)
-IDS_PROPQUEST_INC_002657	프리프에 오신 것을 환영합니다.\n이벤트 기간 동안 완소뉴비 1단계 쿠폰을 가져오시는 분들께 사딘 방어구 +3 세트로 교환해 드립니다.
-IDS_PROPQUEST_INC_002658	완소뉴비 1단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002659	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002660	완소뉴비 1단계 쿠폰을 가져오셨군요.\n사딘 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002661	완소뉴비 1단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002662	완소뉴비 1단계 쿠폰을 뉴비 지원 담당관에게 가져가면 사딘 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002656	Ultimate Newbie! Stage 1 (Assist)
+IDS_PROPQUEST_INC_002657	Welcome to Flyff.\nDuring the event period, those who bring a Ultimate Newbie Stage 1 Coupon can exchange it for a Sadin Armor +3 set.
+IDS_PROPQUEST_INC_002658	I'll be waiting for you to bring the Ultimate Newbie Stage 1 Coupon.
+IDS_PROPQUEST_INC_002659	Please drop by again anytime.
+IDS_PROPQUEST_INC_002660	You brought the Ultimate Newbie Stage 1 Coupon.\nI will give you the Sadin Armor +3 set.
+IDS_PROPQUEST_INC_002661	Did you bring the Ultimate Newbie Stage 1 Coupon?
+IDS_PROPQUEST_INC_002662	They say that if you bring the Ultimate Newbie Stage 1 Coupon to the Newbie Support Officer, you will get a Sadin Armor +3 set.
 IDS_PROPQUEST_INC_002663	
-IDS_PROPQUEST_INC_002664	완소뉴비! 1단계(머서너리)
-IDS_PROPQUEST_INC_002665	프리프에 오신 것을 환영합니다.\n이벤트 기간 동안 완소뉴비 1단계 쿠폰을 가져오시는 분들께 페탈 방어구 +3 세트로 교환해 드립니다.
-IDS_PROPQUEST_INC_002666	완소뉴비 1단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002667	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002668	완소뉴비 1단계 쿠폰을 가져오셨군요.\n페탈 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002669	완소뉴비 1단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002670	완소뉴비 1단계 쿠폰을 뉴비 지원 담당관에게 가져가면 페탈 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002664	Ultimate Newbie! Stage 1 (Mercenary)
+IDS_PROPQUEST_INC_002665	Welcome to Flyff.\nDuring the event period, those who bring a Ultimate Newbie Stage 1 Coupon can exchange it for a Petal Armor +3 set.
+IDS_PROPQUEST_INC_002666	I'll be waiting for you to bring the Ultimate Newbie Stage 1 Coupon.
+IDS_PROPQUEST_INC_002667	Please drop by again anytime.
+IDS_PROPQUEST_INC_002668	You brought the Ultimate Newbie Stage 1 Coupon.\nI will give you the Petal Armor +3 set.
+IDS_PROPQUEST_INC_002669	Did you bring the Ultimate Newbie Stage 1 Coupon?
+IDS_PROPQUEST_INC_002670	They say that if you bring the Ultimate Newbie Stage 1 Coupon to the Newbie Support Officer, you will get a Petal Armor +3 set.
 IDS_PROPQUEST_INC_002671	
-IDS_PROPQUEST_INC_002672	완소뉴비! 1단계(매지션)
-IDS_PROPQUEST_INC_002673	프리프에 오신 것을 환영합니다.\n이벤트 기간 동안 완소뉴비 1단계 쿠폰을 가져오시는 분들께 시어 방어구 +3 세트로 교환해 드립니다.
-IDS_PROPQUEST_INC_002674	완소뉴비 1단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002675	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002676	완소뉴비 1단계 쿠폰을 가져오셨군요.\n시어 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002677	완소뉴비 1단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002678	완소뉴비 1단계 쿠폰을 뉴비 지원 담당관에게 가져가면 시어 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002672	Ultimate Newbie! Stage 1 (Magician)
+IDS_PROPQUEST_INC_002673	Welcome to Flyff.\nDuring the event period, those who bring a Ultimate Newbie Stage 1 Coupon can exchange it for a Shear Armor +3 set.
+IDS_PROPQUEST_INC_002674	I'll be waiting for you to bring the Ultimate Newbie Stage 1 Coupon.
+IDS_PROPQUEST_INC_002675	Please drop by again anytime.
+IDS_PROPQUEST_INC_002676	You brought the Ultimate Newbie Stage 1 Coupon.\nI will give you the Shear Armor +3 set.
+IDS_PROPQUEST_INC_002677	Did you bring the Ultimate Newbie Stage 1 Coupon?
+IDS_PROPQUEST_INC_002678	They say that if you bring the Ultimate Newbie Stage 1 Coupon to the Newbie Support Officer, you will get a Shear Armor +3 set.
 IDS_PROPQUEST_INC_002679	
-IDS_PROPQUEST_INC_002680	완소뉴비! 1단계(아크로뱃)
-IDS_PROPQUEST_INC_002681	프리프에 오신 것을 환영합니다.\n이벤트 기간 동안 완소뉴비 1단계 쿠폰을 가져오시는 분들께 슬레핀 방어구 +3 세트로 교환해 드립니다.
-IDS_PROPQUEST_INC_002682	완소뉴비 1단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002683	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002684	완소뉴비 1단계 쿠폰을 가져오셨군요.\n슬레핀 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002685	완소뉴비 1단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002686	완소뉴비 1단계 쿠폰을 뉴비 지원 담당관에게 가져가면 슬레핀 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002680	Ultimate Newbie! Stage 1 (Acrobat)
+IDS_PROPQUEST_INC_002681	Welcome to Flyff.\nDuring the event period, those who bring a Ultimate Newbie Stage 1 Coupon can exchange it for a Slepin Armor +3 set.
+IDS_PROPQUEST_INC_002682	I'll be waiting for you to bring the Ultimate Newbie Stage 1 Coupon.
+IDS_PROPQUEST_INC_002683	Please drop by again anytime.
+IDS_PROPQUEST_INC_002684	You brought the Ultimate Newbie Stage 1 Coupon.\nI will give you the Slepin Armor +3 set.
+IDS_PROPQUEST_INC_002685	Did you bring the Ultimate Newbie Stage 1 Coupon?
+IDS_PROPQUEST_INC_002686	They say that if you bring the Ultimate Newbie Stage 1 Coupon to the Newbie Support Officer, you will get a Slepin Armor +3 set.
 IDS_PROPQUEST_INC_002687	
-IDS_PROPQUEST_INC_002688	완소뉴비! 2단계(어시스트)
-IDS_PROPQUEST_INC_002689	어느덧 30레벨이 되셨군요\n이벤트 기간 동안 완소뉴비 2단계 쿠폰을 가져오시는 분들께 웨지 방어구 +3세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002690	완소뉴비 2단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002691	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002692	완소뉴비 2단계 쿠폰을 가져오셨군요.\n웨지 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002693	완소뉴비 2단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002694	완소뉴비 2단계 쿠폰을 뉴비 지원 담당관에게 가져가면 웨지 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002688	Ultimate Newbie! Stage 2 (Assist)
+IDS_PROPQUEST_INC_002689	You've reached level 30 already\nDuring the event period, those who bring a Ultimate Newbie Stage 2 Coupon can exchange it for a Wedge Armor +3 set
+IDS_PROPQUEST_INC_002690	I'll be waiting for you to bring the Ultimate Newbie Stage 2 Coupon.
+IDS_PROPQUEST_INC_002691	Please drop by again anytime.
+IDS_PROPQUEST_INC_002692	You brought the Ultimate Newbie Stage 2 Coupon.\nI will give you the Wedge Armor +3 set.
+IDS_PROPQUEST_INC_002693	Did you bring the Ultimate Newbie Stage 2 Coupon?
+IDS_PROPQUEST_INC_002694	They say that if you bring the Ultimate Newbie Stage 2 Coupon to the Newbie Support Officer, you will get a Wedge Armor +3 set.
 IDS_PROPQUEST_INC_002695	
-IDS_PROPQUEST_INC_002696	완소뉴비! 2단계(머서너리)
-IDS_PROPQUEST_INC_002697	어느덧 30레벨이 되셨군요\n이벤트 기간 동안 완소뉴비 2단계 쿠폰을 가져오시는 분들께 팡그릴 방어구 +3세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002698	완소뉴비 2단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002699	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002700	완소뉴비 2단계 쿠폰을 가져오셨군요.\n팡그릴 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002701	완소뉴비 2단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002702	완소뉴비 2단계 쿠폰을 뉴비 지원 담당관에게 가져가면 팡그릴 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002696	Ultimate Newbie! Stage 2 (Mercenary)
+IDS_PROPQUEST_INC_002697	You've reached level 30 already\nDuring the event period, those who bring a Ultimate Newbie Stage 2 Coupon can exchange it for a Pangril Armor +3 set
+IDS_PROPQUEST_INC_002698	I'll be waiting for you to bring the Ultimate Newbie Stage 2 Coupon.
+IDS_PROPQUEST_INC_002699	Please drop by again anytime.
+IDS_PROPQUEST_INC_002700	You brought the Ultimate Newbie Stage 2 Coupon.\nI will give you the Pangril Armor +3 set.
+IDS_PROPQUEST_INC_002701	Did you bring the Ultimate Newbie Stage 2 Coupon?
+IDS_PROPQUEST_INC_002702	They say that if you bring the Ultimate Newbie Stage 2 Coupon to the Newbie Support Officer, you will get a Pangril Armor +3 set.
 IDS_PROPQUEST_INC_002703	
-IDS_PROPQUEST_INC_002704	완소뉴비! 2단계(매지션)
-IDS_PROPQUEST_INC_002705	어느덧 30레벨이 되셨군요\n이벤트 기간 동안 완소뉴비 2단계 쿠폰을 가져오시는 분들께 테바 방어구 +3세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002706	완소뉴비 2단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002707	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002708	완소뉴비 2단계 쿠폰을 가져오셨군요.\n테바 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002709	완소뉴비 2단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002710	완소뉴비 2단계 쿠폰을 뉴비 지원 담당관에게 가져가면 테바 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002704	Ultimate Newbie! Stage 2 (Magician)
+IDS_PROPQUEST_INC_002705	You've reached level 30 already\nDuring the event period, those who bring a Ultimate Newbie Stage 2 Coupon can exchange it for a Theba Armor +3 set
+IDS_PROPQUEST_INC_002706	I'll be waiting for you to bring the Ultimate Newbie Stage 2 Coupon.
+IDS_PROPQUEST_INC_002707	Please drop by again anytime.
+IDS_PROPQUEST_INC_002708	You brought the Ultimate Newbie Stage 2 Coupon.\nI will give you the Theba Armor +3 set.
+IDS_PROPQUEST_INC_002709	Did you bring the Ultimate Newbie Stage 2 Coupon?
+IDS_PROPQUEST_INC_002710	They say that if you bring the Ultimate Newbie Stage 2 Coupon to the Newbie Support Officer, you will get a Theba Armor +3 set.
 IDS_PROPQUEST_INC_002711	
-IDS_PROPQUEST_INC_002712	완소뉴비! 2단계(아크로뱃)
-IDS_PROPQUEST_INC_002713	어느덧 30레벨이 되셨군요\n이벤트 기간 동안 완소뉴비 2단계 쿠폰을 가져오시는 분들께 하이퍼 방어구 +3세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002714	완소뉴비 2단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002715	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002716	완소뉴비 2단계 쿠폰을 가져오셨군요.\n하이퍼 방어구 +3 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002717	완소뉴비 2단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002718	완소뉴비 2단계 쿠폰을 뉴비 지원 담당관에게 가져가면 하이퍼 방어구 +3 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002712	Ultimate Newbie! Stage 2 (Acrobat)
+IDS_PROPQUEST_INC_002713	You've reached level 30 already\nDuring the event period, those who bring a Ultimate Newbie Stage 2 Coupon can exchange it for a Hyper Armor +3 set
+IDS_PROPQUEST_INC_002714	I'll be waiting for you to bring the Ultimate Newbie Stage 2 Coupon.
+IDS_PROPQUEST_INC_002715	Please drop by again anytime.
+IDS_PROPQUEST_INC_002716	You brought the Ultimate Newbie Stage 2 Coupon.\nI will give you the Hyper Armor +3 set.
+IDS_PROPQUEST_INC_002717	Did you bring the Ultimate Newbie Stage 2 Coupon?
+IDS_PROPQUEST_INC_002718	They say that if you bring the Ultimate Newbie Stage 2 Coupon to the Newbie Support Officer, you will get a Hyper Armor +3 set.
 IDS_PROPQUEST_INC_002719	
-IDS_PROPQUEST_INC_002720	완소뉴비! 3단계(빌포스터)
-IDS_PROPQUEST_INC_002721	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 아켄트 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002722	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002723	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002724	완소뉴비 3단계 쿠폰을 가져오셨군요.\n아켄트 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002725	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002726	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 아켄트 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002720	Ultimate Newbie! Stage 3 (Billposter)
+IDS_PROPQUEST_INC_002721	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for an Arkent Armor +5 set
+IDS_PROPQUEST_INC_002722	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002723	Please drop by again anytime.
+IDS_PROPQUEST_INC_002724	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Arkent Armor +5 set.
+IDS_PROPQUEST_INC_002725	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002726	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get an Arkent Armor +5 set.
 IDS_PROPQUEST_INC_002727	
-IDS_PROPQUEST_INC_002728	완소뉴비! 3단계(링마스터)
-IDS_PROPQUEST_INC_002729	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 슈폰 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002730	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002731	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002732	완소뉴비 3단계 쿠폰을 가져오셨군요.\n슈폰 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002733	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002734	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 슈폰 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002728	Ultimate Newbie! Stage 3 (Ringmaster)
+IDS_PROPQUEST_INC_002729	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for a Syupon Armor +5 set
+IDS_PROPQUEST_INC_002730	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002731	Please drop by again anytime.
+IDS_PROPQUEST_INC_002732	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Syupon Armor +5 set.
+IDS_PROPQUEST_INC_002733	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002734	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get a Syupon Armor +5 set.
 IDS_PROPQUEST_INC_002735	
-IDS_PROPQUEST_INC_002736	완소뉴비! 3단계(블레이드)
-IDS_PROPQUEST_INC_002737	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 데이스트 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002738	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002739	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002740	완소뉴비 3단계 쿠폰을 가져오셨군요.\n데이스트 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002741	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002742	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 데이스트 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002736	Ultimate Newbie! Stage 3 (Blade)
+IDS_PROPQUEST_INC_002737	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for a Daist Armor +5 set
+IDS_PROPQUEST_INC_002738	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002739	Please drop by again anytime.
+IDS_PROPQUEST_INC_002740	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Daist Armor +5 set.
+IDS_PROPQUEST_INC_002741	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002742	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get a Daist Armor +5 set.
 IDS_PROPQUEST_INC_002743	
-IDS_PROPQUEST_INC_002744	완소뉴비! 3단계(나이트)
-IDS_PROPQUEST_INC_002745	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 위스 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002746	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002747	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002748	완소뉴비 3단계 쿠폰을 가져오셨군요.\n위스 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002749	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002750	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 위스 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002744	Ultimate Newbie! Stage 3 (Knight)
+IDS_PROPQUEST_INC_002745	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for a Wis Armor +5 set
+IDS_PROPQUEST_INC_002746	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002747	Please drop by again anytime.
+IDS_PROPQUEST_INC_002748	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Wis Armor +5 set.
+IDS_PROPQUEST_INC_002749	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002750	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get a Wis Armor +5 set.
 IDS_PROPQUEST_INC_002751	
-IDS_PROPQUEST_INC_002752	완소뉴비! 3단계(엘리멘터)
-IDS_PROPQUEST_INC_002753	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 엘더 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002754	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002755	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002756	완소뉴비 3단계 쿠폰을 가져오셨군요.\n엘더 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002757	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002758	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 엘더 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002752	Ultimate Newbie! Stage 3 (Elementor)
+IDS_PROPQUEST_INC_002753	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for an Elder Armor +5 set
+IDS_PROPQUEST_INC_002754	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002755	Please drop by again anytime.
+IDS_PROPQUEST_INC_002756	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Elder Armor +5 set.
+IDS_PROPQUEST_INC_002757	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002758	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get an Elder Armor +5 set.
 IDS_PROPQUEST_INC_002759	
-IDS_PROPQUEST_INC_002760	완소뉴비! 3단계(사이키퍼)
-IDS_PROPQUEST_INC_002761	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 지니언 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002762	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002763	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002764	완소뉴비 3단계 쿠폰을 가져오셨군요.\n지니언 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002765	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002766	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 지니언 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002760	Ultimate Newbie! Stage 3 (Psykeeper)
+IDS_PROPQUEST_INC_002761	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for a Genion Armor +5 set
+IDS_PROPQUEST_INC_002762	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002763	Please drop by again anytime.
+IDS_PROPQUEST_INC_002764	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Genion Armor +5 set.
+IDS_PROPQUEST_INC_002765	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002766	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get a Genion Armor +5 set.
 IDS_PROPQUEST_INC_002767	
-IDS_PROPQUEST_INC_002768	완소뉴비! 3단계(제스터)
-IDS_PROPQUEST_INC_002769	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 리스트라 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002770	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002771	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002772	완소뉴비 3단계 쿠폰을 가져오셨군요.\n리스트라 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002773	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002774	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 리스트라 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002768	Ultimate Newbie! Stage 3 (Jester)
+IDS_PROPQUEST_INC_002769	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for a Listra Armor +5 set
+IDS_PROPQUEST_INC_002770	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002771	Please drop by again anytime.
+IDS_PROPQUEST_INC_002772	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Listra Armor +5 set.
+IDS_PROPQUEST_INC_002773	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002774	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get a Listra Armor +5 set.
 IDS_PROPQUEST_INC_002775	
-IDS_PROPQUEST_INC_002776	완소뉴비! 3단계(레인저)
-IDS_PROPQUEST_INC_002777	벌써 75레벨이 되셨다니 대단합니다.\n이벤트 기간 동안 완소뉴비 3단계 쿠폰을 가져오시는 분들께 아스렌 방어구 +5세트로 교환해 드립니다
-IDS_PROPQUEST_INC_002778	완소뉴비 3단계 쿠폰을 가져오길 기다리고 있겠습니다.
-IDS_PROPQUEST_INC_002779	다음에 언제라도 다시 들러주세요.
-IDS_PROPQUEST_INC_002780	완소뉴비 3단계 쿠폰을 가져오셨군요.\n아스렌 방어구 +5 세트를 드리겠습니다.
-IDS_PROPQUEST_INC_002781	완소뉴비 3단계 쿠폰을 가져오셨나요?
-IDS_PROPQUEST_INC_002782	완소뉴비 3단계 쿠폰을 뉴비 지원 담당관에게 가져가면 아스렌 방어구 +5 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002776	Ultimate Newbie! Stage 3 (Ranger)
+IDS_PROPQUEST_INC_002777	Level 75 already, how impressive.\nDuring the event period, those who bring a Ultimate Newbie Stage 3 Coupon can exchange it for an Asren Armor +5 set
+IDS_PROPQUEST_INC_002778	I'll be waiting for you to bring the Ultimate Newbie Stage 3 Coupon.
+IDS_PROPQUEST_INC_002779	Please drop by again anytime.
+IDS_PROPQUEST_INC_002780	You brought the Ultimate Newbie Stage 3 Coupon.\nI will give you the Asren Armor +5 set.
+IDS_PROPQUEST_INC_002781	Did you bring the Ultimate Newbie Stage 3 Coupon?
+IDS_PROPQUEST_INC_002782	They say that if you bring the Ultimate Newbie Stage 3 Coupon to the Newbie Support Officer, you will get an Asren Armor +5 set.
 IDS_PROPQUEST_INC_002783	
-IDS_PROPQUEST_INC_002784	버블의 선물
-IDS_PROPQUEST_INC_002785	저는 버블님을 모시는 버블의 사제입니다.\n이블리스의 선한 마음을 이어받아 좋은 일을 많이 한 분에게 선물을 드리려 합니다.
-IDS_PROPQUEST_INC_002786	제가 잃어버린 복주머니를 30개만 되찾아 주시면 그에 대한 보답으로 설빔을 드리고 있습니다.\n저를 도와주실래요?
-IDS_PROPQUEST_INC_002787	그럼 잃어버린 복주머니를 30개를 부탁 드립니다.\n제가 잃어버린 복주머니는 몬스터가 주웠을 테니 몬스터를 물리치고 복주머니를 되찾아 주세요
-IDS_PROPQUEST_INC_002788	이런.. 지금은 바쁘신가 보네요..\n하지만 다음에 기회가 되면 다시 찾아주세요
-IDS_PROPQUEST_INC_002789	드디어 복주머니를 모두 찾아오셨군요.\n정말 감사합니다. 그럼 선물을 드릴게요
-IDS_PROPQUEST_INC_002790	복주머니의 수량이 부족해요~ 조금더 노력해 주세요.
-IDS_PROPQUEST_INC_002791	잃어버린 복주머니 30개를 버블의 사제에게 가져가면 설빔 세트를 준다고 한다.
+IDS_PROPQUEST_INC_002784	Bubble's Gift
+IDS_PROPQUEST_INC_002785	I am a priest who serves Bubble.\nInheriting Evilis's kind heart, I wish to give gifts to those who have done many good deeds.
+IDS_PROPQUEST_INC_002786	If you recover just 30 of the Lucky Pouches I lost, I will give you New Year's clothes in return.\nWill you help me?
+IDS_PROPQUEST_INC_002787	Then please bring me 30 of the lost Lucky Pouches.\nMonsters must have picked up the Lucky Pouches I lost, so defeat monsters and recover them for me
+IDS_PROPQUEST_INC_002788	Oh dear... You seem to be busy right now...\nBut if you get the chance, please come back again
+IDS_PROPQUEST_INC_002789	You've finally found all the Lucky Pouches.\nThank you so much. Now I'll give you your gift
+IDS_PROPQUEST_INC_002790	There aren't enough Lucky Pouches~ Please try a little harder.
+IDS_PROPQUEST_INC_002791	They say that if you bring 30 lost Lucky Pouches to Bubble's Priest, you will get a New Year's clothes set.
 IDS_PROPQUEST_INC_002792	
 IDS_PROPQUEST_INC_002793	"Paddy's Day!"
 IDS_PROPQUEST_INC_002794	"Happy St. Patrick's Day!! The filthy Leprechauns stole my precious shamrocks! Would you help me recover them?  "
@@ -2831,15 +2831,15 @@ IDS_PROPQUEST_INC_002821	Now it is time to free this poor soul of their bonds…
 IDS_PROPQUEST_INC_002822	This is not good at all, you failing me and tha lost souls!  Gather the bones of the damned before it is too late.
 IDS_PROPQUEST_INC_002823	Gather a Skull, Ribs, Left Leg, Right Leg, Left Arm and Right Arm from the Valley of the Risen and bring them to Laveau.
 IDS_PROPQUEST_INC_002824	
-IDS_PROPQUEST_INC_002825	전직(3차)
-IDS_PROPQUEST_INC_002826	새로운 기술
-IDS_PROPQUEST_INC_002827	와~ 강력한 힘을 소유하고 계시군요. 보다 강력한 기술을 원하세요?
-IDS_PROPQUEST_INC_002828	저를 믿고 린크루잇 10개와 팝쉬프트 5개를 가져다 주시면 전직을 시켜드릴께요.
-IDS_PROPQUEST_INC_002829	린크루잇은 머푸린의 양념통이고, 팝쉬프트는 팝크랭크의 상자 레버인건 알고 있죠?
-IDS_PROPQUEST_INC_002830	흥!! 당장 돌아가세요. 약한 사람 같으니!! 
-IDS_PROPQUEST_INC_002831	와~ 벌써 가져오셨어요? 이제 새로운 기술을 통해 남들에게 모험이 되는 삶을 살도록 노력 해주세요.
-IDS_PROPQUEST_INC_002832	아직. 아직 이예요!! 무엇을 해야 하는지 잊었어요?!
-IDS_PROPQUEST_INC_002833	의문의 로브 소녀에게 린크루잇 10개와 팝쉬프트 5개를 가져가면 새로운 기술을 알려준다고 한다.
+IDS_PROPQUEST_INC_002825	Job Change (3rd)
+IDS_PROPQUEST_INC_002826	New Skills
+IDS_PROPQUEST_INC_002827	Wow~ You possess great power. Do you want even stronger skills?
+IDS_PROPQUEST_INC_002828	Trust me and bring me 10 Lincruits and 5 Popshifts, and I'll change your job.
+IDS_PROPQUEST_INC_002829	You know that the Lincruit is Mufurin's spice jar and the Popshift is Popcrank's box lever, right?
+IDS_PROPQUEST_INC_002830	Hmph!! Go back right now. You weakling!! 
+IDS_PROPQUEST_INC_002831	Wow~ You've already brought them? Now try to live an adventurous life for others with your new skills.
+IDS_PROPQUEST_INC_002832	Not yet. Not yet!! Did you forget what you have to do?!
+IDS_PROPQUEST_INC_002833	They say that if you bring 10 Lincruits and 5 Popshifts to the Mysterious Robed Girl, she will teach you new skills.
 IDS_PROPQUEST_INC_002834	
 IDS_PROPQUEST_INC_002835	Hero Challenge
 IDS_PROPQUEST_INC_002836	No info
@@ -3535,25 +3535,25 @@ IDS_PROPQUEST_INC_003525
 IDS_PROPQUEST_INC_003526	
 IDS_PROPQUEST_INC_003527	Let's keep going. But before that, you have to done 1 job change. Please come back to me after you have REAL job.
 IDS_PROPQUEST_INC_003528	
-IDS_PROPQUEST_INC_003529	빛의 힘(Power of light)
-IDS_PROPQUEST_INC_003530	오~용사님 대륙을 수호하려는 굳은 의지가 보이는 군요. 부디 저를 도와 마드리갈을 수호해주세요.
-IDS_PROPQUEST_INC_003531	용사님! 라이트를 도와 대륙을 지켜야 합니다. 부디 라이트에게 힘이 될 수 있도록 용맹함의 돌조각10개와 화이트 스톤5개를 구해주세요. 
-IDS_PROPQUEST_INC_003532	채집장에서 발견되는 용맹함의 돌조각과 몬스터들이 훔쳐간 화이트 스톤을 구해주세요.
-IDS_PROPQUEST_INC_003533	와! 도와 주실 줄 알았어요. 용맹함의 돌조각 10개와 화이트 스톤 5개 랍니다. 잊지마세요!
-IDS_PROPQUEST_INC_003534	흠… 누군가 도와주겠죠.
-IDS_PROPQUEST_INC_003535	고마워요. 이것으로 라이트에게 힘이 되겠군요. 이 버블의 상징을 세인트 모닝에 있는 라이트에게 전해주세요.
-IDS_PROPQUEST_INC_003536	용맹함의 돌조각 10개와 화이트 스톤 5개가 필요해요.전부 모으신 후에 다시오세요
-IDS_PROPQUEST_INC_003537	용맹함의 돌조각 10개와 화이트 스톤 5개를 라데온에게 구해주세요.
+IDS_PROPQUEST_INC_003529	Power of Light
+IDS_PROPQUEST_INC_003530	Oh~ Hero, I can see your firm will to defend the continent. Please help me protect Madrigal.
+IDS_PROPQUEST_INC_003531	Hero! We must help Light and protect the continent. Please find 10 Stone Fragments of Valor and 5 White Stones so that you can be a strength to Light. 
+IDS_PROPQUEST_INC_003532	Please find the Stone Fragments of Valor found at gathering sites and the White Stones stolen by monsters.
+IDS_PROPQUEST_INC_003533	Wow! I knew you would help. It's 10 Stone Fragments of Valor and 5 White Stones. Don't forget!
+IDS_PROPQUEST_INC_003534	Hmm... someone will help, I guess.
+IDS_PROPQUEST_INC_003535	Thank you. This will be a strength to Light. Please deliver this Symbol of Bubble to Light in Saint Morning.
+IDS_PROPQUEST_INC_003536	I need 10 Stone Fragments of Valor and 5 White Stones. Come back after you've collected them all
+IDS_PROPQUEST_INC_003537	Find 10 Stone Fragments of Valor and 5 White Stones for Radeon.
 IDS_PROPQUEST_INC_003538	
-IDS_PROPQUEST_INC_003539	어둠의 힘(Power of Dark)
-IDS_PROPQUEST_INC_003540	오~용사님 대륙을 수호하려는 굳은 의지가 보이는 군요. 부디 저를 도와 마드리갈을 수호해주세요.
-IDS_PROPQUEST_INC_003541	용사님! 다크를 도와 대륙을 지켜야 합니다. 부디 다크에게 힘이 될 수 있도록 용맹함의 돌조각10개와 블랙 스톤5개를 구해주세요. 
-IDS_PROPQUEST_INC_003542	채집장에서 발견되는 용맹함의 돌조각과 몬스터들이 훔쳐간 화이트 스톤을 구해주세요.
-IDS_PROPQUEST_INC_003543	와! 도와 주실 줄 알았어요. 용맹함의 돌조각 10개와 블랙 스톤 5개 랍니다. 잊지마세요!
-IDS_PROPQUEST_INC_003544	흠… 누군가 도와주겠죠.
-IDS_PROPQUEST_INC_003545	고마워요. 이것으로 다크에게 힘이 되겠군요. 이 버블의 상징을 세인트 모닝에 있는 다크에게 전해주세요.
-IDS_PROPQUEST_INC_003546	용맹함의 돌조각 10개와 블랙 스톤 5개가 필요해요.전부 모으신 후에 다시오세요
-IDS_PROPQUEST_INC_003547	용맹함의 돌조각 10개와 블랙 스톤 5개를 라데온에게 구해주세요.
+IDS_PROPQUEST_INC_003539	Power of Dark
+IDS_PROPQUEST_INC_003540	Oh~ Hero, I can see your firm will to defend the continent. Please help me protect Madrigal.
+IDS_PROPQUEST_INC_003541	Hero! We must help Dark and protect the continent. Please find 10 Stone Fragments of Valor and 5 Black Stones so that you can be a strength to Dark. 
+IDS_PROPQUEST_INC_003542	Please find the Stone Fragments of Valor found at gathering sites and the White Stones stolen by monsters.
+IDS_PROPQUEST_INC_003543	Wow! I knew you would help. It's 10 Stone Fragments of Valor and 5 Black Stones. Don't forget!
+IDS_PROPQUEST_INC_003544	Hmm... someone will help, I guess.
+IDS_PROPQUEST_INC_003545	Thank you. This will be a strength to Dark. Please deliver this Symbol of Bubble to Dark in Saint Morning.
+IDS_PROPQUEST_INC_003546	I need 10 Stone Fragments of Valor and 5 Black Stones. Come back after you've collected them all
+IDS_PROPQUEST_INC_003547	Find 10 Stone Fragments of Valor and 5 Black Stones for Radeon.
 IDS_PROPQUEST_INC_003548	
 IDS_PROPQUEST_INC_003549	The Light Side Event
 IDS_PROPQUEST_INC_003550	I heard about you from Radeon. Thank you. We need lots of White stone to protect Madrigal.
@@ -4174,21 +4174,21 @@ IDS_PROPQUEST_INC_004174	This is also the will of Rhisis. Even if you choose to 
 IDS_PROPQUEST_INC_004175	
 IDS_PROPQUEST_INC_004176	//First Job Quest added dialogues
 IDS_PROPQUEST_INC_004177	It seems like you have already been to another drillmaster. You cannot hold two jobs!
-IDS_PROPQUEST_INC_004178	라돌프를 타고 하늘을 날아다니며 선물을 나눠주려 했는데 하늘에 있는 몬스터들이 자꾸 방해를 해 도저히 내 일을 할 수가 없네. 자네 혹시 나를 좀 도와주겠나?
-IDS_PROPQUEST_INC_004179	오~ 고맙네. 나를 도와준다면 자네에게만 특별한 선물을 주겠네.
-IDS_PROPQUEST_INC_004180	크리스마스 선물을 받기 싫은겐가..?
-IDS_PROPQUEST_INC_004181	돌아왔군. 자~ 자네를 위한 특별 선물을 받게나. 그럼 나는 내 할 일을 마저 하러 가봐야겠네.
-IDS_PROPQUEST_INC_004182	내가 말한 몬스터는 다 처치했나? 나도 바쁜 사람이니 빨리 좀 부탁하네.
-IDS_PROPQUEST_INC_004183	크리스마스 모비스 20마리를 처치하라.
+IDS_PROPQUEST_INC_004178	I was trying to fly through the sky on Radolph handing out presents, but the monsters up there keep getting in my way and I can't do my job at all. Would you help me out?
+IDS_PROPQUEST_INC_004179	Oh~ Thank you. If you help me, I'll give a special present to you alone.
+IDS_PROPQUEST_INC_004180	Don't you want a Christmas present..?
+IDS_PROPQUEST_INC_004181	You're back. Here~ take this special present for you. Now I must go finish my work.
+IDS_PROPQUEST_INC_004182	Have you defeated all the monsters I mentioned? I'm a busy man too, so please hurry.
+IDS_PROPQUEST_INC_004183	Defeat 20 Christmas Mobis.
 IDS_PROPQUEST_INC_004184	
-IDS_PROPQUEST_INC_004185	산타의 항로를 확보하라(Korean Event)
-IDS_PROPQUEST_INC_004186	나는 크리스마스를 맞이하여 마드리갈 대륙 프리퍼들에게 선물을 주려고 온 산타클로스라고 하네.
-IDS_PROPQUEST_INC_004187	라돌프를 타고 하늘을 날아다니며 선물을 나눠주려 했는데 하늘에 있는 몬스터들이 자꾸 방해를 해 도저히 내 일을 할 수가 없네. 자네 혹시 나를 좀 도와주겠나?
-IDS_PROPQUEST_INC_004188	오~ 고맙네. 나를 도와준다면 자네에게만 특별한 선물을 주겠네.
-IDS_PROPQUEST_INC_004189	크리스마스 선물을 받기 싫은겐가..?
-IDS_PROPQUEST_INC_004190	돌아왔군. 자~ 자네를 위한 특별 선물을 받게나. 그럼 나는 내 할 일을 마저 하러 가봐야겠네.
-IDS_PROPQUEST_INC_004191	내가 말한 몬스터는 다 처치했나? 나도 바쁜 사람이니 빨리 좀 부탁하네.
-IDS_PROPQUEST_INC_004192	크리스마스 로케펠러 30마리를 처치하라.
+IDS_PROPQUEST_INC_004185	Secure Santa's Flight Path (Korean Event)
+IDS_PROPQUEST_INC_004186	I am Santa Claus, and I've come to give presents to the Flyffers of the Madrigal continent for Christmas.
+IDS_PROPQUEST_INC_004187	I was trying to fly through the sky on Radolph handing out presents, but the monsters up there keep getting in my way and I can't do my job at all. Would you help me out?
+IDS_PROPQUEST_INC_004188	Oh~ Thank you. If you help me, I'll give a special present to you alone.
+IDS_PROPQUEST_INC_004189	Don't you want a Christmas present..?
+IDS_PROPQUEST_INC_004190	You're back. Here, take this special gift for you. Now, I must get back to my own work.
+IDS_PROPQUEST_INC_004191	Have you defeated all the monsters I told you about? I'm a busy man, so please hurry.
+IDS_PROPQUEST_INC_004192	Defeat 30 Christmas Rockepellers.
 IDS_PROPQUEST_INC_004193	
 IDS_PROPQUEST_INC_004194	Supervisor Kim's Gift
 IDS_PROPQUEST_INC_004195	The time you have been waiting for has finally arrived. The 17th update has finally opened! You aren’t that excited? Haha well, this update has new fields and higher level instant dungeons. For all you middle and lower level players, do not worry. There will be an update for you as well soon.

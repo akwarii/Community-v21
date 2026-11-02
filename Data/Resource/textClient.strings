@@ -2681,9 +2681,9 @@ IDS_TEXTCLIENT_INC_002678	That item has reached the maximum upgrade value.  Plea
 IDS_TEXTCLIENT_INC_002679	Rock-Paper-Scissors Coupon
 IDS_TEXTCLIENT_INC_002680	I will exchange 5 Event Coupons and 100,000 Penya for 1 Rock-Paper-Scissors Coupon.  If you give the coupon to the Naughty Demian over there, he will play Rock-Paper-Scissors with you.  \nPressing OK below will deduct the penya and Event Coupons automatically.
 IDS_TEXTCLIENT_INC_002681	Click here and press OK to exchange
-IDS_TEXTCLIENT_INC_002682	홍콩, 대만 가위바위보 쿠폰 교환
-IDS_TEXTCLIENT_INC_002683	호박 5개와 10만페냐를 가지고 오시면 가위바위보 쿠폰으로 교환해 드립니다.
-IDS_TEXTCLIENT_INC_002684	호박 5개 + 10만페냐 → 가위바위보 쿠폰 1개
+IDS_TEXTCLIENT_INC_002682	Hong Kong/Taiwan Rock-Paper-Scissors Coupon Exchange
+IDS_TEXTCLIENT_INC_002683	Bring 5 Pumpkins and 100,000 Penya and I will exchange them for a Rock-Paper-Scissors Coupon.
+IDS_TEXTCLIENT_INC_002684	5 Pumpkins + 100,000 Penya → 1 Rock-Paper-Scissors Coupon
 IDS_TEXTCLIENT_INC_002685	You don't meet the condition of upgrading.
 IDS_TEXTCLIENT_INC_002686	You cannot use Blinkwings here.
 IDS_TEXTCLIENT_INC_002687	This item will be soul-linked once equipped.
@@ -2952,10 +2952,10 @@ IDS_TEXTCLIENT_INC_002949	Permissions
 IDS_TEXTCLIENT_INC_002950	(NEW)
 IDS_TEXTCLIENT_INC_002951	Wiki Help
 IDS_TEXTCLIENT_INC_002952	Get help from Wiki
-IDS_TEXTCLIENT_INC_002953	가위바위보 쿠폰 교환
-IDS_TEXTCLIENT_INC_002954	나른한 춘곤증을 날려버릴 가위바위보 쿠폰 교환! 가위바위보 쿠폰조각 5개와 5만페냐를 가져오면 가위바위보 쿠폰과 교환하고 있으니 많은 참여 부탁드립니다.
-IDS_TEXTCLIENT_INC_002955	가위바위보 쿠폰조각 5 + 5만 페냐 → 가위 가위바위보 쿠폰 1개
-IDS_TEXTCLIENT_INC_002956	가위바위보 쿠폰조각 50 + 50만 페냐 → 가위 가위바위보 쿠폰 10개
+IDS_TEXTCLIENT_INC_002953	Rock-Paper-Scissors Coupon Exchange
+IDS_TEXTCLIENT_INC_002954	Exchange Rock-Paper-Scissors Coupons to blow away your spring fever! Bring 5 Rock-Paper-Scissors Coupon Pieces and 50,000 Penya and I will exchange them for a Rock-Paper-Scissors Coupon. Please join in!
+IDS_TEXTCLIENT_INC_002955	Rock-Paper-Scissors Coupon Piece 5 + 50,000 Penya → 1 Scissors Rock-Paper-Scissors Coupon
+IDS_TEXTCLIENT_INC_002956	Rock-Paper-Scissors Coupon Piece 50 + 500,000 Penya → 10 Scissors Rock-Paper-Scissors Coupons
 IDS_TEXTCLIENT_INC_002957	Would you like to activate the Scroll of Awakening Protection?  This Scroll will allow you to attempt to get a better Awakening on an item without losing your current Awakening.  This Buff will protect the next Item you posses that is the target of a Reversion Scroll.
 IDS_TEXTCLIENT_INC_002958	[ %s ] Ignore List
 IDS_TEXTCLIENT_INC_002959	Ignored list : %d
@@ -3003,16 +3003,16 @@ IDS_TEXTCLIENT_INC_003000	Required Job: Seraph
 IDS_TEXTCLIENT_INC_003001	Required Job: Force Master
 IDS_TEXTCLIENT_INC_003002	Required Job: Mentalist
 IDS_TEXTCLIENT_INC_003003	Required Job: Arcanist
-IDS_TEXTCLIENT_INC_003004	일본 인증 결과 :변환한 flyff 유저(Japan)
-IDS_TEXTCLIENT_INC_003005	일본 인증 결과 :Web 페이지 호출(Japan)
-IDS_TEXTCLIENT_INC_003006	일본 인증 결과 :DATA NOT FOUND(Japan)
-IDS_TEXTCLIENT_INC_003007	일본 인증 결과 :패스워드 맞지 않음(Japan)
-IDS_TEXTCLIENT_INC_003008	일본 인증 결과 :block user(Japan)
-IDS_TEXTCLIENT_INC_003009	일본 인증 결과 :ok(Japan)
-IDS_TEXTCLIENT_INC_003010	일본 인증 결과 :Parameter Error(Japan)
-IDS_TEXTCLIENT_INC_003011	일본 인증 결과 :로그인 실패 횟수 초과로 인한 로그인 금지 상태(Japan)
-IDS_TEXTCLIENT_INC_003012	일본 인증 결과 :한게임으로부터의 리턴값이 없음(Japan)
-IDS_TEXTCLIENT_INC_003013	일본 인증 결과 :시스템 에러(Japan)
+IDS_TEXTCLIENT_INC_003004	Japan authentication result :Converted flyff user(Japan)
+IDS_TEXTCLIENT_INC_003005	Japan authentication result :Web page call(Japan)
+IDS_TEXTCLIENT_INC_003006	Japan authentication result :DATA NOT FOUND(Japan)
+IDS_TEXTCLIENT_INC_003007	Japan authentication result :Password mismatch(Japan)
+IDS_TEXTCLIENT_INC_003008	Japan authentication result :block user(Japan)
+IDS_TEXTCLIENT_INC_003009	Japan authentication result :ok(Japan)
+IDS_TEXTCLIENT_INC_003010	Japan authentication result :Parameter Error(Japan)
+IDS_TEXTCLIENT_INC_003011	Japan authentication result :Login banned due to too many failed login attempts(Japan)
+IDS_TEXTCLIENT_INC_003012	Japan authentication result :No return value from Hangame(Japan)
+IDS_TEXTCLIENT_INC_003013	Japan authentication result :System error(Japan)
 IDS_TEXTCLIENT_INC_003014	HP
 IDS_TEXTCLIENT_INC_003015	MP
 IDS_TEXTCLIENT_INC_003016	FP
@@ -3025,12 +3025,12 @@ IDS_TEXTCLIENT_INC_003022	Trading has been temporarily disabled.
 IDS_TEXTCLIENT_INC_003023	Private Shops have been temporarily disabled.
 IDS_TEXTCLIENT_INC_003024	Mail has been temporarily disabled.
 IDS_TEXTCLIENT_INC_003025	Guild Storage has been temporarily disabled.
-IDS_TEXTCLIENT_INC_003026	사랑의 꽃바구니 교환
-IDS_TEXTCLIENT_INC_003027	사랑의 사탕 5개를 사랑의 꽃바구니 1개로 교환 할 수 있습니다.
-IDS_TEXTCLIENT_INC_003028	사랑의 사랑 5개를 사랑의 꽃바구니 1개로 교환
-IDS_TEXTCLIENT_INC_003029	롯토의 선물 상자 교환
-IDS_TEXTCLIENT_INC_003030	나를 찾아 오다니 엄청난 아이템을 얻을 수 있는 쿠폰 번호를 얻은 모양이군. 좋네~!자네에게 맞는 선물이 무엇인지 찾아 볼 테니 번호를 알려주게!
-IDS_TEXTCLIENT_INC_003031	잘못된 문자를 입력 하셨습니다. 쿠폰 번호를 확인하시고 다시 입력해 주세요.
+IDS_TEXTCLIENT_INC_003026	Love Flower Basket Exchange
+IDS_TEXTCLIENT_INC_003027	You can exchange 5 Love Candies for 1 Love Flower Basket.
+IDS_TEXTCLIENT_INC_003028	Exchange 5 Love Love for 1 Love Flower Basket
+IDS_TEXTCLIENT_INC_003029	Lotto Gift Box Exchange
+IDS_TEXTCLIENT_INC_003030	You came looking for me, so you must have gotten a coupon number for an amazing item. Good~! I'll find out which gift suits you, so tell me the number!
+IDS_TEXTCLIENT_INC_003031	You entered an invalid character. Please check your coupon number and enter it again.
 IDS_TEXTCLIENT_INC_003032	You can not remove the Penya from this mail because you will then exceed the maximum limit of Penya in your inventory.  Please remove some of the Penya you are currently holding, and then try to remove the Penya from this mail.
 IDS_TEXTCLIENT_INC_003033	Baruna Upgrade
 IDS_TEXTCLIENT_INC_003034	Extract Chaos Stones
@@ -3316,11 +3316,11 @@ IDS_TEXTCLIENT_INC_003313	Only fashion items in your inventory can be combined.
 IDS_TEXTCLIENT_INC_003314	My Penya
 IDS_TEXTCLIENT_INC_003315	Price
 IDS_TEXTCLIENT_INC_003316	Red Chips
-IDS_TEXTCLIENT_INC_003317	업데이트 기념 주화 15만개를 모아라!
+IDS_TEXTCLIENT_INC_003317	Collect 150,000 Update Commemorative Coins!
 IDS_TEXTCLIENT_INC_003318	Lvl. 1~ 150. All classes are available
-IDS_TEXTCLIENT_INC_003319	업데이트 기념 주화 15만개
+IDS_TEXTCLIENT_INC_003319	150,000 Update Commemorative Coins
 IDS_TEXTCLIENT_INC_003320	Donation Setting(Penya)
-IDS_TEXTCLIENT_INC_003321	패션 종결자 상자
+IDS_TEXTCLIENT_INC_003321	Fashion Master Box
 IDS_TEXTCLIENT_INC_003322	DEF +150
 IDS_TEXTCLIENT_INC_003323	ATT +300
 IDS_TEXTCLIENT_INC_003324	Reward Item Setting 4
@@ -3408,11 +3408,11 @@ IDS_TEXTCLIENT_INC_003405	Required Level: %d ~ %d
 IDS_TEXTCLIENT_INC_003406	Result UI is open. Please close it and try again
 IDS_TEXTCLIENT_INC_003407	Please check Red/Blue team again. Same team is set
 IDS_TEXTCLIENT_INC_003408	Please select team first
-IDS_TEXTCLIENT_INC_003409	리턴즈 업데이트 기념 주화 10개를 리턴즈 기념 상자로 교환
-IDS_TEXTCLIENT_INC_003410	리턴즈 업데이트 기념 주화 1000개를 행운의 피어싱 카드 상자로 교환
-IDS_TEXTCLIENT_INC_003411	리턴즈 업데이트 기념 주화 3000개를 피어싱 카드 상자로 교환
-IDS_TEXTCLIENT_INC_003412	리턴즈 업데이트 기념 주화 4000개를 용망토(귀속)으로 교환
-IDS_TEXTCLIENT_INC_003413	리턴즈 업데이트 기념 주화로 아이템 교환
+IDS_TEXTCLIENT_INC_003409	Exchange 10 Returns Update Commemorative Coins for a Returns Commemorative Box
+IDS_TEXTCLIENT_INC_003410	Exchange 1000 Returns Update Commemorative Coins for a Lucky Piercing Card Box
+IDS_TEXTCLIENT_INC_003411	Exchange 3000 Returns Update Commemorative Coins for a Piercing Card Box
+IDS_TEXTCLIENT_INC_003412	Exchange 4000 Returns Update Commemorative Coins for a Dragon Cloak (Bound)
+IDS_TEXTCLIENT_INC_003413	Exchange Items with Returns Update Commemorative Coins
 IDS_TEXTCLIENT_INC_003414	FlyFF World Championship Card Exchange Service
 IDS_TEXTCLIENT_INC_003415	Exchange F, L, and Y Cards for a FLY Card
 IDS_TEXTCLIENT_INC_003416	Exhcnage F, O, and R Cards for a FOR Card
@@ -3453,10 +3453,10 @@ IDS_TEXTCLIENT_INC_003450	30,000 Penya can be exchanged into Flame Card
 IDS_TEXTCLIENT_INC_003451	30,000 Penya can be exchanged into Desert Card
 IDS_TEXTCLIENT_INC_003452	30,000 Penya can be exchanged into Generator Card
 IDS_TEXTCLIENT_INC_003453	30,000 Penya can be exchanged into Cyclone Card
-IDS_TEXTCLIENT_INC_003454	깃발을 책가방 아이템으로 교환
-IDS_TEXTCLIENT_INC_003455	깃발 50개를 노란책가방으로 교환
-IDS_TEXTCLIENT_INC_003456	깃발 100개를 파란책가방으로 교환
-IDS_TEXTCLIENT_INC_003457	깃발 200개를 빨간책가방으로 교환
+IDS_TEXTCLIENT_INC_003454	Exchange Flags for Schoolbag Items
+IDS_TEXTCLIENT_INC_003455	Exchange 50 Flags for a Yellow Schoolbag
+IDS_TEXTCLIENT_INC_003456	Exchange 100 Flags for a Blue Schoolbag
+IDS_TEXTCLIENT_INC_003457	Exchange 200 Flags for a Red Schoolbag
 IDS_TEXTCLIENT_INC_003458	Would like to enter Madrigal Market?
 IDS_TEXTCLIENT_INC_003459	You have transfer unavalable item. Please check.
 IDS_TEXTCLIENT_INC_003460	You cannot use it if you are in a guild, couple or mentor and pupil.
@@ -3467,7 +3467,7 @@ IDS_TEXTCLIENT_INC_003464	Unavailable to transfer to selected server. Please cho
 IDS_TEXTCLIENT_INC_003465	Reached max accommodate.
 IDS_TEXTCLIENT_INC_003466	Only up to 2.1 Billion can be transferred. Please check one more time.
 IDS_TEXTCLIENT_INC_003467	You are logged off due to successfully transferred from %s server to %s server
-IDS_TEXTCLIENT_INC_003468	꿀송편 10개와 50,000 페냐를 가위바위보 쿠폰 1장으로 교환
+IDS_TEXTCLIENT_INC_003468	Exchange 10 Honey Songpyeon and 50,000 Penya for 1 Rock-Paper-Scissors Coupon
 IDS_TEXTCLIENT_INC_003469	Purchasing item is failed due to no items you have tried to purchse. Penya will be sent to your mail. You must receive it in 15 days or it will be disappeared.
 IDS_TEXTCLIENT_INC_003470	Weapon
 IDS_TEXTCLIENT_INC_003471	Armor
@@ -4791,47 +4791,47 @@ IDS_TEXTCLIENT_INC_004786	Exchange Old Bora Ring
 IDS_TEXTCLIENT_INC_004787	Exchange Fairy Bag
 IDS_TEXTCLIENT_INC_004788	Exchange Fairy Bag
 IDS_TEXTCLIENT_INC_004789	Exchange Fairy Bag
-IDS_TEXTCLIENT_INC_004790	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004791	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004792	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004793	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004794	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004795	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004796	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004797	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004798	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004799	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004800	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004801	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004802	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004803	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004804	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004805	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004806	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004807	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004808	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004809	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004810	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004811	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004812	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004813	보라빛 목걸이 교환
-IDS_TEXTCLIENT_INC_004814	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004815	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004816	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004817	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004818	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004819	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004820	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004821	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004822	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004823	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004824	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004825	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004826	보라 악세서리 교환
-IDS_TEXTCLIENT_INC_004827	해신 티켓 교환
-IDS_TEXTCLIENT_INC_004828	해신 티켓 교환
-IDS_TEXTCLIENT_INC_004829	해신 티켓 교환
-IDS_TEXTCLIENT_INC_004830	해신 티켓 교환
+IDS_TEXTCLIENT_INC_004790	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004791	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004792	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004793	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004794	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004795	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004796	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004797	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004798	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004799	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004800	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004801	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004802	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004803	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004804	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004805	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004806	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004807	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004808	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004809	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004810	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004811	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004812	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004813	Purple Necklace Exchange
+IDS_TEXTCLIENT_INC_004814	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004815	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004816	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004817	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004818	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004819	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004820	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004821	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004822	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004823	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004824	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004825	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004826	Purple Accessory Exchange
+IDS_TEXTCLIENT_INC_004827	Sea God Ticket Exchange
+IDS_TEXTCLIENT_INC_004828	Sea God Ticket Exchange
+IDS_TEXTCLIENT_INC_004829	Sea God Ticket Exchange
+IDS_TEXTCLIENT_INC_004830	Sea God Ticket Exchange
 IDS_TEXTCLIENT_INC_004831	夢想貨幣
 IDS_TEXTCLIENT_INC_004832	夢想貨幣
 IDS_TEXTCLIENT_INC_004833	夢想貨幣
@@ -4939,8 +4939,8 @@ IDS_TEXTCLIENT_INC_004934	Exchange Pumpkin Surprise Item
 IDS_TEXTCLIENT_INC_004935	Exchange Pumpkin Surprise Item
 IDS_TEXTCLIENT_INC_004936	Exchange Pumpkin Surprise Item
 IDS_TEXTCLIENT_INC_004937	Exchange Pumpkin Surprise Item
-IDS_TEXTCLIENT_INC_004938	묘목 씨앗 교환
-IDS_TEXTCLIENT_INC_004939	묘목 씨앗 교환
+IDS_TEXTCLIENT_INC_004938	Sapling Seed Exchange
+IDS_TEXTCLIENT_INC_004939	Sapling Seed Exchange
 IDS_TEXTCLIENT_INC_004940	One-handed Weapon Exchange
 IDS_TEXTCLIENT_INC_004941	One-handed Weapon Exchange
 IDS_TEXTCLIENT_INC_004942	Two-handed Weapon Exchange

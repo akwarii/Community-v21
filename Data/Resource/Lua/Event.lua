@@ -10,35 +10,35 @@ bNotice = false		-- Whether to run the auto announcement (true or false)
 Notice( 1 )
 --{
 	SetNoticeTime( "Thu 8:50", 3 , 3 )	-- Auto announcement time, announcement interval (MIN), number of announcements
-	AddMessage( "안녕하세요. Flyff 입니다." )
-	AddMessage( "잠시후 9시 부터 정기점검이 진행될 예정이오니 " )
-	AddMessage( "안전한 장소에서 접속을 종료해 주시기 바랍니다." )	
+	AddMessage( "Hello. This is Flyff." )
+	AddMessage( "Regular maintenance will begin at 9 o'clock shortly, so " )
+	AddMessage( "please log out in a safe place." )	
 --}
 
 Notice( 2 )
 --{
 	SetNoticeTime( "Thu 10:00", 120, 99 )	-- Auto announcement time, announcement interval (MIN), number of announcements
-	AddMessage( "안녕하세요. Flyff 입니다." )
-	AddMessage( "타인에게 아이템을 빌려주거나 대여하는 행위는 복구 및 재제가 불가능 합니다." )
-	AddMessage( "절대로 타인에게 자신의 아이템을 빌려주는 행위는 삼가해 주시기 바랍니다." )
+	AddMessage( "Hello. This is Flyff." )
+	AddMessage( "Lending or loaning items to others cannot be restored or compensated." )
+	AddMessage( "Please never lend your items to others." )
 --}
 
 Notice( 3 )
 --{
 	SetNoticeTime( "Any 23:00", 1440, 99 )	-- Auto announcement time, announcement interval (MIN), number of announcements
-	AddMessage( "안녕하세요. Flyff 입니다." )
-	AddMessage( "청소년 보호 제도가 시행됨에 따라 만 16세 미만의 고객님은" )
-	AddMessage( "오후 12시부터 오전 6시 까지 접속이 제한 되오니 이 점 참고하여" )
-	AddMessage( "안전한 장소에서 접속을 종료해 주시기 바랍니다." )	
+	AddMessage( "Hello. This is Flyff." )
+	AddMessage( "Under the youth protection system, customers under the age of 16" )
+	AddMessage( "are restricted from logging in from 12 PM to 6 AM, so please note this and" )
+	AddMessage( "log out in a safe place." )	
 --}
 
 Notice( 4 )
 --{
 	SetNoticeTime( "Any 23:50", 1440, 99 )	-- Auto announcement time, announcement interval (MIN), number of announcements
-	AddMessage( "안녕하세요. Flyff 입니다." )
-	AddMessage( "청소년 보호 제도가 시행됨에 따라 만 16세 미만의 고객님은" )
-	AddMessage( "오후 12시부터 오전 6시 까지 접속이 제한 되오니 이 점 참고하여" )
-	AddMessage( "안전한 장소에서 접속을 종료해 주시기 바랍니다." )	
+	AddMessage( "Hello. This is Flyff." )
+	AddMessage( "Under the youth protection system, customers under the age of 16" )
+	AddMessage( "are restricted from logging in from 12 PM to 6 AM, so please note this and" )
+	AddMessage( "log out in a safe place." )	
 --}
 
 ----------------------------------------------------------------------

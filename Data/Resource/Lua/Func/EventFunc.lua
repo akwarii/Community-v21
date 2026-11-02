@@ -409,10 +409,10 @@ function GetItem( nTickCount, nLevel )
 					tReturn[nCount].ItemNum = nRandom
 					tItem[j].Skip = nRandom - 1
 					nCount = nCount + 1
-					TRACE( "Lua/Event.lua : GetItem() - Drop - "..tItem[j].ItemId..", "..nRandom.."개, Skip:"..tItem[j].Skip.." 시간대:"..(nHour-1).." ~ "..nHour )
+					TRACE( "Lua/Event.lua : GetItem() - Drop - "..tItem[j].ItemId..", "..nRandom.." pcs, Skip:"..tItem[j].Skip.." time slot:"..(nHour-1).." ~ "..nHour )
 				else
 					tItem[j].Skip = tItem[j].Skip - 1
-					TRACE( "Lua/Event.lua : GetItem() - Skip - "..tItem[j].ItemId..", 남은 Skip:"..tItem[j].Skip.." 시간대:"..(nHour-1).." ~ "..nHour )
+					TRACE( "Lua/Event.lua : GetItem() - Skip - "..tItem[j].ItemId..", remaining Skip:"..tItem[j].Skip.." time slot:"..(nHour-1).." ~ "..nHour )
 				end
 			end
 		end
