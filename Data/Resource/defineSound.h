@@ -2673,39 +2673,5 @@
 
 #define BGM_DU_CONTAMINATEDTRAILS	3704
 
-/*
-#else // #ifdef __V041122_MUSIC ///////////////////////////////
-
-#define BGM_TOWN01      2
-#define BGM_TOWN02      3
-#define BGM_TOWN03      4
-#define BGM_DUNGEON01   5
-#define BGM_DUNGEON02   6
-#define BGM_DUNGEON03   7
-
-#define BGM_THEME01     8
-#define BGM_THEME02     9
-#define BGM_THEME03    10
-#define BGM_THEME04    11
-#define BGM_THEME05    12
-#define BGM_THEME06    13
-#define BGM_THEME07    14
-
-#define BGM_BATTLE01   15
-#define BGM_BATTLE02   16
-
-#define BGM_EVENT01    17
-#define BGM_EVENT02    18
-#define BGM_EVENT03    19
-#define BGM_EVENT04    20
-
-#define BGM_INSTANT01  21
-#define BGM_INSTANT02  22
-#define BGM_INSTANT03  23
-#define BGM_INSTANT04  24
-#define BGM_INSTANT05  25
-#define BGM_INSTANT06  26
-#endif
-*/
 
 #endif

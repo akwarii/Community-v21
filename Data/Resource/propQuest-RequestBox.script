@@ -586,7 +586,6 @@
 		SetEndCondItem( -1, 0, -1, II_GEN_GEM_GEM_POPORAM, 10, 6856, 3822, QUEST_DESTINATION_ID_0000 );
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_POPORAM, 10 );
 		
-		//SetEndRemoveQuest( 2000, 2001, 2002, 2003, 2004 );
 		SetEndRewardHide( 1 );
 		SetEndRewardGold( 5500, 5500 );
 		SetEndRewardExp( 194, 194 );
@@ -1005,7 +1004,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_GOLDENWING, 15 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2005, 2006, 2007, 2008, 2009 );
 		SetEndRewardExp( 4860, 4860 );
 		SetEndRewardGold( 9500, 9500 );
 		SetHeadQuest( 6008 );
@@ -1421,7 +1419,6 @@
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_UNKLETTER, 30 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2010, 2011, 2012, 2013, 2014 );
 		SetEndRewardExp( 5990, 5990 );
 		SetEndRewardGold( 12500, 12500 );
 		SetHeadQuest( 6008 );
@@ -1837,7 +1834,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_BOBAND, 30 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2015, 2016, 2017, 2018, 2019 );
 		SetEndRewardExp( 96526, 96526 );
 		SetEndRewardGold( 35000, 35000 );
 		SetHeadQuest( 6009 );
@@ -2253,7 +2249,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_GOLDENFIST, 35 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2020, 2021, 2022, 2023, 2024 );
 		SetEndRewardExp( 133864, 133864 );
 		SetEndRewardGold( 45000, 45000 );
 		SetHeadQuest( 6009 );
@@ -2669,7 +2664,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_WHEESHOE, 40 );
 	
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2025, 2026, 2027, 2028, 2029 );
 		SetEndRewardExp( 1320084, 1320084 );
 		SetEndRewardGold( 171000, 171000 );
 		SetHeadQuest( 6010 );
@@ -3085,7 +3079,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_DUMPTIRE, 45 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2030, 2031, 2032, 2033, 2034 );
 		SetEndRewardExp( 130958267, 130958267 );
 		SetEndRewardGold( 135000, 135000 );
 		SetHeadQuest( 6010 );
@@ -3501,7 +3494,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_MONGTEAR, 50 );
 	
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2035, 2036, 2037, 2038, 2039 );
 		SetEndRewardExp( 16398222, 16398222 );
 		SetEndRewardGold( 213000, 213000 );
 		SetHeadQuest( 6010 );
@@ -3917,7 +3909,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_RENYKEN, 55 );
 	
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2040, 2041, 2042, 2043, 2044 );
 		SetEndRewardExp( 81369642, 81369642 );
 		SetEndRewardGold( 243000, 243000 );
 		SetHeadQuest( 6010 );
@@ -4333,7 +4324,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_HAMMAMER, 60 );
 	
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2045, 2046, 2047, 2048, 2049 );
 		SetEndRewardExp( 362154466, 362154466 );
 		SetEndRewardGold( 288000, 288000 );
 		SetHeadQuest( 6010 );
@@ -4826,7 +4816,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_DUMPTIRE, 30 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2030, 2031, 2032, 2033, 2034 );
 		SetEndRewardExp( 261916534, 261916534 );
 		SetHeadQuest( 6010 );
 	}
@@ -5232,7 +5221,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_MONGTEAR, 20 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2035, 2036, 2037, 2038, 2039 );
 		SetEndRewardExp( 28661443, 28661443 );
 		SetHeadQuest( 6010 );
 	}
@@ -5638,7 +5626,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_RENYKEN, 20 );
 		
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2040, 2041, 2042, 2043, 2044 );
 		SetEndRewardExp( 113538888, 113538888 );
 		SetHeadQuest( 6010 );
 	}
@@ -6044,7 +6031,6 @@
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_HAMMAMER, 50 );
 	
 		SetEndRewardHide( 1 );
-		//SetEndRemoveQuest( 2045, 2046, 2047, 2048, 2049 );
 		SetEndRewardExp( 362154468, 362154468 );
 		SetHeadQuest( 6010 );
 	}

@@ -48,7 +48,6 @@ MaFl_Mikyel
 	{
 		AddMenu( MMI_DIALOG );
 		m_nStructure= SRT_QUESTOFFICE;
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000000
@@ -252,23 +251,18 @@ MaFl_Boboku
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
-		//AddMenu( MMI_PIERCING_REMOVE );
-		//AddMenu( MMI_CHANGEELEM );
-		//AddMenu( MMI_QUEST );
 		AddVendorItem( 0, IK3_SWD, 1, 15, 27, 50 );
 		AddVendorItem( 0, IK3_AXE, 1, 15, 27, 50 );
 		AddVendorItem( 1, IK3_CHEERSTICK, 3, 15, 27, 50 );
 		AddVendorItem( 1, IK3_KNUCKLEHAMMER, 3, 15, 27, 50 );
 		AddVendorItem( 2, IK3_BOW, 2, 15, 27, 50 );
 		AddVendorItem( 2, IK3_YOYO, 2, 15, 27, 50 );
-		//AddVendorItem( 3, IK3_PET, -1, 0, 100, 100);
 		m_nStructure= SRT_WEAPON;
 		SetImage
 		(
 		IDS_CHARACTER_INC_000020
 		);
 		m_szDialog= "MaFl_Boboku.txt";
-		//	m_szDlgQuest = "MaFl_Boboku_q.txt";
 	}
 
 	SetName
@@ -427,11 +421,7 @@ MaFl_Losha
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
-//		AddMenuLang( LANG_JAP, MMI_CHANGTICKET01 );
-		//AddMenu( MMI_QUEST );
 		AddVendorItem( 0, IK3_INSTANT, -1, 1, 10, 100 );
-//		AddVendorItemLang( LANG_TWN, 1, IK3_EVENTSUB, -1, 200, 200, 50 );
-//		AddVendorItemLang( LANG_JAP, 1, IK3_EVENTSUB, -1, 200, 200, 99 );
 		m_nStructure= SRT_FOOD;
 		SetImage
 		(
@@ -448,8 +438,6 @@ MaFl_Losha
 	AddVendorSlot( 0,
 	IDS_CHARACTER_INC_000046
 	);
-//	 AddVendorSlotLang( LANG_TWN, 1, IDS_CHARACTER_INC_000047 );
-//	 AddVendorSlotLang( LANG_JAP, 1, IDS_CHARACTER_INC_000047 );
 
 }
 
@@ -1217,7 +1205,6 @@ MaSa_Martin
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
-		//AddMenu( MMI_CHRISTTREE  );
 		SetEquip( II_ARM_M_CLO_SANTA01HAT, II_ARM_M_CLO_SANTA01SUIT, II_ARM_M_CLO_SANTA01GLOVES, II_ARM_M_CLO_SANTA01SHOES );
 		AddVendorItem( 0, IK3_WAND, 4, 18, 54, 100 );
 		AddVendorItem( 1, IK3_STAFF, 4, 18, 54, 100 );
@@ -1345,8 +1332,6 @@ MaSa_Bulrox
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		AddMenu( MMI_PIERCING );
-		//AddMenu( MMI_PIERCING_REMOVE );
-		//AddMenu( MMI_CHANGEELEM );
 		AddVendorItem( 0, IK3_SWD, 1, 18, 54, 50 );
 		AddVendorItem( 0, IK3_AXE, 1, 18, 54, 50 );
 		AddVendorItem( 1, IK3_CHEERSTICK, 3, 18, 54, 50 );
@@ -1389,7 +1374,6 @@ MaSa_Bozman
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
-		//AddMenu( MMI_CHRISTWORK  );
 		SetEquip( II_ARM_M_CLO_SANTA01HAT, II_ARM_M_CLO_SANTA01SUIT, II_ARM_M_CLO_SANTA01GLOVES, II_ARM_M_CLO_SANTA01SHOES );
 		AddVendorItem( 0, IK3_SUIT, 1, 18, 41, 25 );
 		AddVendorItem( 0, IK3_HELMET, 1, 18, 41, 25 );
@@ -1440,7 +1424,6 @@ MaSa_Colack
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		AddVendorItem( 0, IK3_SHIELD, -1, 18, 54, 100 );
-		//AddVendorItem( 1, IK3_PET, -1, 0, 100, 100);
 		m_nStructure= SRT_BUCKLER;
 		SetImage
 		(
@@ -2514,13 +2497,6 @@ MaFl_Bolpor_Event
 		AddMenu( MMI_JP_11TH_ANNIVERSARY_PIGGY_EXCHANGE_2015 );
 		
 		SetOutput(false);
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 	
 		SetImage
 		(
@@ -2736,8 +2712,6 @@ MaDa_Remine
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		AddMenu( MMI_PIERCING );
-		//AddMenu( MMI_PIERCING_REMOVE );
-		//AddMenu( MMI_CHANGEELEM );
 		AddVendorItem( 0, IK3_SWD, 1, 55, 80, 50 );
 		AddVendorItem( 0, IK3_AXE, 1, 55, 80, 50 );
 		AddVendorItem( 0, IK3_SWD, 6, 55, 80, 50 );
@@ -2896,8 +2870,6 @@ MaDa_Kablloc
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		AddMenu( MMI_PIERCING );
-		//AddMenu( MMI_PIERCING_REMOVE );
-		//AddMenu( MMI_CHANGEELEM );
 		AddVendorItem( 0, IK3_SWD, 6, 60, 100, 25 );
 		AddVendorItem( 0, IK3_AXE, 6, 60, 100, 25 );
 		AddVendorItem( 0, IK3_SWD, 1, 80, 100, 25 );
@@ -3050,7 +3022,6 @@ MaDa_Tandy
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		m_nStructure= SRT_GENERAL;
-//		AddVendorItem( 0, IK3_COLLECTER, -1, 15, 15, 100 );
 		AddVendorItem( 0, IK3_BLINKWING, -1, 1, 10, 100 );
 		AddVendorItem( 0, IK3_TOWNBLINKWING, -1, 1, 10, 100 );
 		AddVendorItem( 1, IK3_BCHARM, -1, 20, 20, 25 );
@@ -3389,7 +3360,6 @@ KePe_Shun
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
-		//AddMenu( MMI_CHANGEELEM );
 		AddVendorItem( 0, IK3_SWD, 6, 15, 100, 25 );
 		AddVendorItem( 0, IK3_AXE, 6, 15, 100, 25 );
 		AddVendorItem( 0, IK3_SWD, 1, 15, 100, 25 );
@@ -3564,7 +3534,6 @@ KePe_Yuna
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		m_nStructure= SRT_GENERAL;
-//		AddVendorItem( 0, IK3_COLLECTER, -1, 15, 15, 100 );
 		AddVendorItem( 0, IK3_INSTANT, -1, 1, 10, 100 );
 		AddVendorItem( 1, IK3_BCHARM, -1, 20, 20, 50 );
 		AddVendorItem( 1, IK3_RCHARM, -1, 20, 20, 50 );
@@ -3926,13 +3895,6 @@ MaFl_Furan
 		AddMenu( MMI_WINE_EVENT_FLARIS_2014 );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -3955,13 +3917,6 @@ MaSa_Furan
 		AddMenu( MMI_WINE_EVENT_SAINT_2014 );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -3984,13 +3939,6 @@ MaDa_Furan
 		AddMenu( MMI_WINE_EVENT_DARKON_2014 );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -4084,7 +4032,6 @@ MaFl_Buruto
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000437
@@ -4106,7 +4053,6 @@ MaFl_Aramy
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000439
@@ -4128,7 +4074,6 @@ MaFl_Atto
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000441
@@ -4385,7 +4330,6 @@ MaFl_Mustang
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000465
@@ -4404,7 +4348,6 @@ MaFl_Andy
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000467
@@ -4423,7 +4366,6 @@ MaFl_Langdrong
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000469
@@ -4442,7 +4384,6 @@ MaFl_Hyuit
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000471
@@ -4461,7 +4402,6 @@ MaFl_Elic
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000473
@@ -4480,7 +4420,6 @@ MaFl_Maki
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000475
@@ -4499,7 +4438,6 @@ MaFl_Goripeg
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000477
@@ -4518,7 +4456,6 @@ MaFl_Kidmen
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000479
@@ -4537,7 +4474,6 @@ MaFl_Hastan
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000481
@@ -4613,13 +4549,9 @@ MaFl_FlaMayor	// 폴라리네 시장
 {
 	setting
 	{
-//		SetEquip( II_ARM_F_CHR_DRESS01HAT, II_ARM_F_CHR_DRESS01SUIT, II_ARM_F_CHR_DRESS01GLOVES, II_ARM_F_CHR_DRESS01SHOES );
-//		SetFigure( MI_FEMALE, 0, 0xffffaa88, 1);
 		
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SECRET_TAXRATES_CHECK );
-	//	AddMenu( MMI_USAKAWIBAWIBOCOUPON2011 );
-	//	AddMenu( MMI_POR_2012KAWIBAWIBOCUPONMENU );	//가위바위보 이벤트 메뉴
 
 		SetImage
 		(
@@ -4678,7 +4610,6 @@ MaSa_Wingyei
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000495
@@ -4697,7 +4628,6 @@ MaSa_Hee
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000497
@@ -4716,7 +4646,6 @@ MaSa_Lopaze
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000499
@@ -4735,7 +4664,6 @@ MaSa_Helgar
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_CHRISTMAS_EVENT_05_2014 );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000501
@@ -4847,8 +4775,6 @@ MaSa_SainMayor
 {
 	setting
 	{
-//		SetEquip( II_ARM_F_CHR_DRESS04HAT, II_ARM_F_CHR_DRESS04SUIT, II_ARM_F_CHR_DRESS04GLOVES, II_ARM_F_CHR_DRESS04SHOES );
-//		SetFigure( MI_FEMALE, 0, 0xfffe5500, 1 );
 
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SECRET_TAXRATES_CHECK );
@@ -5065,7 +4991,6 @@ MaDa_Karanduru
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_SWT_BASTAR, II_ARM_F_KIN_HELMET04, II_ARM_F_KIN_SUIT04, II_ARM_F_KIN_GAUNTLET04, II_ARM_F_KIN_BOOTS04 );
 		SetFigure( MI_FEMALE, 0, 0xff000000, 2 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000535	
@@ -5084,7 +5009,6 @@ MaFl_Hormes
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000537
@@ -5103,7 +5027,6 @@ MaFl_Kurumin
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000539
@@ -5124,7 +5047,6 @@ MaDa_Lobiet
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 0, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000541
@@ -5143,7 +5065,6 @@ MaDa_Boneper
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000543
@@ -5164,7 +5085,6 @@ MaDa_Corel
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_SWO_BLUEJADE, II_ARM_F_BLA_HELMET04, II_ARM_F_BLA_SUIT04, II_ARM_F_BLA_GAUNTLET04, II_ARM_F_BLA_BOOTS04 );
 		SetFigure( MI_FEMALE, 0, 0xff00ff00, 0 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000545
@@ -5183,7 +5103,6 @@ MaFl_Guabrill
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000547
@@ -5202,7 +5121,6 @@ MaFl_Ata
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000549
@@ -5223,7 +5141,6 @@ MaDa_Jeperdy
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 1, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000551
@@ -5242,7 +5159,6 @@ MaDa_Sencyrit
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000553
@@ -5263,7 +5179,6 @@ MaDa_Ride
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_KNU_EDOREN,  II_ARM_F_BIL_HELMET04, II_ARM_F_BIL_SUIT04, II_ARM_F_BIL_GAUNTLET04, II_ARM_F_BIL_BOOTS04 );
 		SetFigure( MI_FEMALE, 0, 0xff00ff88, 1 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000555
@@ -5282,7 +5197,6 @@ MaFl_Domek
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000557
@@ -5301,7 +5215,6 @@ MaFl_Segho
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000559
@@ -5322,7 +5235,6 @@ MaDa_Fera
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 2, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000561
@@ -5341,7 +5253,6 @@ MaDa_Capafe
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000563
@@ -5362,7 +5273,6 @@ MaDa_Ellend
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_CHEE_SHAIT, II_ARM_F_RIN_HELMET04, II_ARM_F_RIN_SUIT04, II_ARM_F_RIN_GAUNTLET04, II_ARM_F_RIN_BOOTS04 );
 		SetFigure( MI_FEMALE, 2, 0xff0f80ff, 3 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000565
@@ -5381,7 +5291,6 @@ MaFl_Clamb
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000567
@@ -5400,7 +5309,6 @@ MaFl_Teshar
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000569
@@ -5421,7 +5329,6 @@ MaDa_Heedan
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 0, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000571
@@ -5440,7 +5347,6 @@ MaDa_Romvoette
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000573
@@ -5461,7 +5367,6 @@ MaDa_Cylor
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_WAN_MOIRA,  II_ARM_F_PSY_HELMET04, II_ARM_F_PSY_SUIT04, II_ARM_F_PSY_GAUNTLET04, II_ARM_F_PSY_BOOTS04 );
 		SetFigure( MI_FEMALE, 0, 0xffff0088, 2 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000575
@@ -5480,7 +5385,6 @@ MaFl_Cuarine
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000577
@@ -5499,7 +5403,6 @@ MaFl_Ryupang
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000579
@@ -5520,7 +5423,6 @@ MaDa_Pereb
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 1, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000581
@@ -5539,7 +5441,6 @@ MaDa_Shyniff
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000583
@@ -5560,7 +5461,6 @@ MaDa_Horison
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_WEA_STA_RUOFL, II_ARM_F_ELE_HELMET04, II_ARM_F_ELE_SUIT04, II_ARM_F_ELE_GAUNTLET04, II_ARM_F_ELE_BOOTS04 );
 		SetFigure( MI_FEMALE, 0, 0xffff00ff, 0 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000585
@@ -5579,7 +5479,6 @@ MaFl_Cuzrill
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000587
@@ -5598,7 +5497,6 @@ MaSa_Parine
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000589
@@ -5619,7 +5517,6 @@ MaDa_Condram
 		AddMenu( MMI_DIALOG );
 		SetEquip( II_ARM_F_RIN_SUIT06, II_ARM_F_RIN_GAUNTLET06, II_ARM_F_RIN_BOOTS06 );
 		SetFigure( MI_FEMALE, 2, 0xffffffff, 4 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000591
@@ -5638,7 +5535,6 @@ MaDa_Wendien
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000593
@@ -5657,7 +5553,6 @@ MaFl_Tomba
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000595
@@ -5676,7 +5571,6 @@ MaFl_Eoners
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000597
@@ -5695,7 +5589,6 @@ MaFl_Ghalade
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000599
@@ -5714,7 +5607,6 @@ MaFl_Phoho
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000601
@@ -5733,8 +5625,6 @@ MaDa_DarMayor
 	
 	Setting
 	{
-//		SetEquip( II_ARM_F_CHR_DRESS01HAT, II_ARM_F_CHR_DRESS01SUIT, II_ARM_F_CHR_DRESS01GLOVES, II_ARM_F_CHR_DRESS01SHOES );
-//		SetFigure( MI_FEMALE, 0, 0xfffe5500, 1 );	
 	
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SECRET_TAXRATES_CHECK );
@@ -5756,7 +5646,6 @@ MaSa_Daz
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000605
@@ -5775,30 +5664,21 @@ MaFl_Iblis01
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 
-		//AddMenu( MMI_THANKSGIVING_CAKE );
 		AddMenu( MMI_THANKSBEAD_1 );
 		AddMenu( MMI_THANKSBEAD_2 );
 		AddMenu( MMI_THANKSBEAD_3 );
 		AddMenu( MMI_THANKSBEAD_4 );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
 		SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
 		SetLang( LANG_GER );
 		SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000607
 		);
-		//m_szDialog= "MaFl_Iblis01.txt";
 		m_szDialog= "";
 	}
 
@@ -5812,25 +5692,14 @@ MaFl_Iblis02
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_THANKSGIVING_BALL );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000609
 		);
-		//m_szDialog= "MaFl_Iblis02.txt";
 		m_szDialog= "";
 	}
 
@@ -5847,16 +5716,7 @@ MaFl_Iblis03
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000611
@@ -5877,16 +5737,7 @@ MaFl_Iblis04
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000613
@@ -5907,16 +5758,7 @@ MaFl_Iblis05
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000615
@@ -5964,7 +5806,6 @@ MaFl_AutumnEvent01
 	{
 		AddMenu( MMI_DIALOG );     
 		SetOutput( false );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000620
@@ -5984,7 +5825,6 @@ MaFl_AutumnEvent02
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000622
@@ -6004,7 +5844,6 @@ MaFl_AutumnEvent03
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false ); 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000624
@@ -6024,7 +5863,6 @@ MaFl_AutumnEvent04
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false ); 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000626
@@ -6044,7 +5882,6 @@ MaMa_PKNPC01
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SUMMON_ANGEL );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000630
@@ -6083,7 +5920,6 @@ MaFl_Teacher01
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000634
@@ -6105,7 +5941,6 @@ MaFl_Teacher02
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000636
@@ -6127,7 +5962,6 @@ MaFl_Teacher03
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000638
@@ -6149,7 +5983,6 @@ MaFl_Cooker01
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000640
@@ -6171,7 +6004,6 @@ MaFl_Cooker02
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000642
@@ -6193,7 +6025,6 @@ MaFl_Arborday01 //국립공원 관리자
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000652
@@ -6215,7 +6046,6 @@ MaFl_Arborday02 //푸른숲 파수꾼
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000654
@@ -6237,7 +6067,6 @@ MaFl_Arborday03 //묘목 관리자
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000656
@@ -6259,7 +6088,6 @@ MaFl_Arborday04 //환경운동가
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000658
@@ -6291,7 +6119,6 @@ MaFl_KAWIBAWIBO // 연습용 가위,바위,보 NPC
 	setting
 	{
 		AddMenu( MMI_KAWIBAWIBO );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000644
@@ -6313,7 +6140,6 @@ MaFl_FINDWORD // 연습용 영단어
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000646
@@ -6357,7 +6183,6 @@ MaFl_REASSEMBLE // 연습용 그림퍼즐
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000650
@@ -6383,7 +6208,6 @@ MaFl_Ultimate // 연습용 제련 NPC
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000650
@@ -6405,7 +6229,6 @@ MaFl_May // 5월 이벤트
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000650
@@ -6426,7 +6249,6 @@ MaFl_KAWIBAWIBO01  //대만 6월 이벤트 가위바위보 npc
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000664
@@ -6448,7 +6270,6 @@ MaFl_Pang //필리핀 네슬레 이벤트 (1차)
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000662
@@ -6470,7 +6291,6 @@ MaFl_Nestle02_1 //필리핀 네슬레 이벤트 (2차)
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000680
@@ -6492,7 +6312,6 @@ MaFl_Nestle02_2 //필리핀 네슬레 이벤트 (2차)
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000682
@@ -6514,7 +6333,6 @@ MaFl_Nestle02_3 //필리핀 네슬레 이벤트 (2차)
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000684
@@ -6536,7 +6354,6 @@ MaFl_Nestle03 //필리핀 네슬레 이벤트 (3차)
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000686
@@ -6555,7 +6372,6 @@ MaDa_RedRobeMan   // 의문의 로브 사내(레카스)
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000666
@@ -6575,7 +6391,6 @@ MaDa_RedRobeGirl   // 의문의 로브 소녀(리시스의 화신)
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_LEGEND_SKILLUP );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000668
@@ -6601,7 +6416,6 @@ MaFl_PetTamer  // 펫 테이머
                 AddMenu( MMI_PET_AWAK_CANCEL );
                 AddMenu( MMI_RENAME_CANCEL );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000670
@@ -6620,7 +6434,6 @@ MaDa_GateKeeper   // 게이트 키퍼
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000672
@@ -6642,7 +6455,6 @@ MaFl_July01   // 2007년 일본 칠석이벤트01
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000674
@@ -6664,7 +6476,6 @@ MaFl_July02   // 2007년 일본 칠석이벤트02
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000676
@@ -6697,7 +6508,6 @@ MaFl_Bobochan
 		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
 		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000678
@@ -6719,7 +6529,6 @@ MaFl_KAWIBAWIBO02  //국내 가위바위보 이벤트
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000664
@@ -6741,7 +6550,6 @@ MaFl_KAWIBAWIBO03  //국내 가위바위보 이벤트
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000688
@@ -6762,15 +6570,7 @@ MaFl_StrangeCollector  //국내 비공정 재료를 사수하라 이벤트 //이
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000690
@@ -6796,7 +6596,6 @@ MaFl_Amos	//1:1 길드대전 매니저 아모스
 		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_ENTRY );  //참가 안내
 		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_RULE );  //규칙 안내
 		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_WIN );  //승리조건 안내
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000692
@@ -6819,7 +6618,6 @@ MaFl_Annie	//1:1 길드대전 매니저 애니
 		AddMenu( MMI_GUILDCOMBAT_1TO1_REPAYMENT );  //신청금 반환
 		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_PRIZE );  //상품 안내
 		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_TEX );  //수수료 안내
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000694
@@ -6896,7 +6694,6 @@ MaFl_Waforu	//레드칩 상인 와포루
 		AddVenderItem2(3, 	II_ARM_S_CLO_CLO_PISCES	);
 		AddVenderItem2(3, 	II_ARM_S_CLO_CLO_OPHIUCHUS	);
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000696
@@ -6961,16 +6758,7 @@ MaFl_Santa01 //크리스마스 황금사과교환 산타
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_GOLDAPPLE );
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000700
@@ -7016,7 +6804,6 @@ MaFl_Harold
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_ARENA_EXIT );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000705
@@ -7043,7 +6830,6 @@ MaFl_Dick
 		AddVendorItem( 2, IK3_DRINK, -1, 1, 5, 50 );
 		AddVendorItem( 2, IK3_PILL, -1, 1, 3, 50 );
 		AddVendorItem( 3, IK3_ARROW, -1, 5, 5, 50 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000707
@@ -7079,7 +6865,6 @@ MaFl_Happy_TWN
 	{
 		SetOutput( false );
 		AddMenu( MMI_EVENT_HAPPY_TWN );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000709
@@ -7100,7 +6885,6 @@ MaFl_Ray
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_ARENA_ENTER );
 		SetOutput( true );
-	//	SetLang( LANG_KOR );
 		SetLang( LANG_USA );
 		SetLang( LANG_JAP );
 		SetLang( LANG_THA );
@@ -7108,7 +6892,6 @@ MaFl_Ray
 		SetLang( LANG_GER );
 		SetLang( LANG_FRE );
 		SetLang( LANG_PHP );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000711
@@ -7128,7 +6911,6 @@ MaFl_Happy_USA
 	{
 		SetOutput( false );
 		AddMenu( MMI_EVENT_HAPPY_USA2010 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000709
@@ -7147,23 +6929,9 @@ MaFl_ForestManager//숲 관리인
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-	//	AddMenu( MMI_COSTUME_EXCHANGE01 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE02 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE03 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE04 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE05 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE06 );
-	//	AddMenu( MMI_COSTUME_EXCHANGE07 );
 
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 	
 		SetImage
 		(
@@ -7184,7 +6952,6 @@ MaFl_CollectorManager
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000715
@@ -7223,20 +6990,11 @@ MaFl_Demian_EVENT//가위바위보 데미안
 {
 	setting
 	{
-		//AddMenu( MMI_EVENT_TRADE_ASIA );
 		AddMenu( MMI_KAWIBAWIBO );
-		//AddMenu( MMI_TRADE  );
 		AddVendorItem( 0, IK3_SCROLL, -1, 30, 30, 50 );
 
 		SetOutput( false );
 		
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 			
 		SetImage
@@ -7270,7 +7028,6 @@ MaFl_SecretRoom_EAST
 		AddMenu( MMI_SECRET_ENTRANCE );
 		AddMenu( MMI_SECRET_BOARD );
 		AddMenu( MMI_SECRET_CANCEL );
-		//AddMenu( MMI_TRADE );
 		AddVendorItem( 0, IK3_ULTIMATE, -1, 200, 200, 50 );
 		SetImage
 		(
@@ -7373,7 +7130,6 @@ MaFl_ForestManager02
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000727
@@ -7393,7 +7149,6 @@ MaFl_PrepaidCard
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000729
@@ -7413,7 +7168,6 @@ MaFl_July03   // 2008년 일본 칠석이벤트01
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000731
@@ -7435,7 +7189,6 @@ MaFl_July04   // 2008년 일본 칠석이벤트02
 		SetFigure( MI_FEMALE, 0, 0xffffaa88, 1);
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000733
@@ -7458,11 +7211,9 @@ MaFl_KINGAIDE  // 군주 보좌관
       		AddMenu( MMI_LORD_VOTE );        // 군주 투표 창                              
 		AddMenu( MMI_LORD_STATE );       // 후보 등록 현황 창
 		AddMenu( MMI_LORD_EVENT );       // 군주 전용 이벤트 창
-		// AddMenu( MMI_LORD_RPINFO );      // 입찰금 안내창
                 
 		SetOutput( true );
 
-               	//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000735
@@ -7481,14 +7232,10 @@ MaFl_CardMaster  // 카드 마스터
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_EXCHANGE_WEAPONCARD );     
-		//AddMenu( MMI_EXCHANGE_ARMORCARD );
 		AddMenu( MMI_CARD_UPGRADE );
 		AddMenuLang( LANG_PHP, MMI_EVENT_FITA )
-		//AddMenu( MMI_GENERATERCARD2011 ); //2011 퍼즐 이벤트 
 		
 
-                //SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000737
@@ -7507,7 +7254,6 @@ MaFl_HEAVENMAN  // 심연의 탑 관리인
 	setting
 	{
 		AddMenu( MMI_HEAVEN_TOWER );                                       
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000739
@@ -7538,7 +7284,6 @@ MaFl_Peach  // [보석 전문가] 피치
 		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // 코스튬 보석 합성
         AddMenu( MMI_BLESSING_CANCEL );  //여신의 축복 취소
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000741
@@ -7575,9 +7320,6 @@ MaFl_Helper_ver12 //초보자 도우미 버프팡
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015 );
 		
 //		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	7, 1, 120, 3600000 );
@@ -7609,9 +7351,6 @@ MaFl_Helper_ver14 //초보자 도우미 버프팡
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015 );
 		
 //		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	10, 15, 120, 3600000 );
@@ -7643,9 +7382,6 @@ MaFl_Helper_ver15 //초보자 도우미 버프팡
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015 );
 		
 //		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	12, 40, 120, 3600000 );
@@ -7677,9 +7413,6 @@ MaFl_Helper_ver16 //초보자 도우미 버프팡
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015 );
 		
 //		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	14, 65, 120, 3600000 );
@@ -7711,9 +7444,6 @@ MaFl_Helper_ver17 //초보자 도우미 버프팡
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015 );
-	//	AddMenu( MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015 );
 		
 //		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	16, 90, 120, 3600000 );
@@ -7747,7 +7477,6 @@ MaFl_MiniWheel  // 작은 톱니바퀴 수집가
   	
   		SetOutput( false );
   		
-  		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000744
@@ -7769,7 +7498,6 @@ MaFl_EventBall  // 이벤트 구슬 수집가
 		
 		SetOutput( false );
 		                     
-  		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000746
@@ -7789,7 +7517,6 @@ MaFl_FashionDesigner01  // 패션 디자이너 팡
 	{
 		SetOutput( false );
 		AddMenu( MMI_FASHION_PHP );                                      
-  		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000748
@@ -7806,24 +7533,14 @@ MaFl_RedRobeGirl   // 의문의 로브 소녀(할로윈 이벤트용)
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_HALLOWEEN_EVENT_2014 );
 		
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000750
 		);
-		//m_szDialog= "MaFl_RedRobeGirl.txt";
 		m_szDialog= "";
 	}
 
@@ -7844,7 +7561,6 @@ MaFl_RainbowStart   // 레인보우 레이스 담당자
 		AddMenu( MMI_LORD_RAINBOWWIN ); // 상금 안내
 		AddMenu( MMI_LORD_RAINBOWEND ); // 종료 확인
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000752
@@ -7866,7 +7582,6 @@ MaFl_RainbowRed   // [무지개의 정령] 레드
 			
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000754
@@ -7888,7 +7603,6 @@ MaFl_RainbowOrange   // [무지개의 정령] 오렌지
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000756
@@ -7910,7 +7624,6 @@ MaFl_RainbowYellow   // [무지개의 정령] 옐로우
 
 		SetOutput( false );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000758
@@ -7932,7 +7645,6 @@ MaFl_RainbowGreen   // [무지개의 정령] 그린
 
 		SetOutput( false );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000760
@@ -7954,7 +7666,6 @@ MaFl_RainbowBlue   // [무지개의 정령] 블루
 
 		SetOutput( false );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000762
@@ -7976,7 +7687,6 @@ MaFl_RainbowIndogo  // [무지개의 정령] 인디고
 	
 		SetOutput( false );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000764
@@ -7998,7 +7708,6 @@ MaFl_RainbowViolet  // [무지개의 정령] 바이올렛
 
 		SetOutput( false );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000766
@@ -8018,7 +7727,6 @@ NPC_Door
 		AddMenu( MMI_RETURNTO_WORLD )
 		AddMenu( MMI_VISIT_FRIEND )
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000768
@@ -8047,7 +7755,6 @@ Mafl_Charlie
 		AddVendorItem( 0, IK3_TABLE, -1, 1, 30, 50 );
 		AddVendorItem( 0, IK3_CABINET, -1, 1, 30, 50 );
 
- 		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000770
@@ -8081,29 +7788,16 @@ MaFl_Snowman01  //아기눈사람
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_CHRISTMAS_EVENT_02_2014 );
 		AddMenu( MMI_CHRISTWORK );		
 		AddMenu( MMI_CHRISTMAS_EVENT_05_2014 );		
-		//AddMenu( MMI_CHRISTMAS_EVENT_07_2014 );
-		//AddMenu( MMI_TRADE );
-		//AddVendorItem( 0, IK3_ULTIMATE, -1, 202, 202, 50 );
 
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 
 		SetImage
 		(
 		IDS_CHARACTER_INC_000776
 		);
 		m_szDialog= "";
-		//m_szDialog= "Mafl_Snowman01.txt";
 	}
 
 	SetName
@@ -8122,7 +7816,6 @@ MaFl_Snowman02
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000778
@@ -8142,7 +7835,6 @@ MaFl_Grahoo
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000788
@@ -8165,7 +7857,6 @@ MaFl_Aberoo
 		
 		SetOutput( false );
 		
-        //SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000790
@@ -8187,7 +7878,6 @@ MaFl_Cook01
 		SetFigure( MI_FEMALE, 1, 0xff0f000f, 1 );
 		SetOutput( false )
 		AddMenu( MMI_DIALOG );
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000792
@@ -8207,7 +7897,6 @@ MaFl_Alice
 	{
 		SetLang( LANG_KOR );
 		AddMenu( MMI_DIALOG );
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000794
@@ -8227,7 +7916,6 @@ MaFl_Oasis
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-            	//SetMusic( BGM_NPC_SOLEMN );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000796
@@ -8265,7 +7953,6 @@ MaFl_July05   // 2009년 일본 칠석이벤트
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000798
@@ -8286,7 +7973,6 @@ MaHa_Jano	// 자노
 	{
 		AddMenu( MMI_DIALOG );
 		m_nStructure= SRT_QUESTOFFICE;
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000800
@@ -8352,7 +8038,6 @@ MaHa_Vespu	// 베스푸
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SECRET_TAXRATES_CHECK );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000804
@@ -8371,7 +8056,6 @@ MaHa_Lasa	// 라사
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000810
@@ -8390,7 +8074,6 @@ MaHa_Ryan	// 라이언
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000812
@@ -8409,7 +8092,6 @@ MaDa_Esof	// 이소프 4세
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000814
@@ -8431,7 +8113,6 @@ MaFl_Meron // 메론    //일본 5주년 기념 이벤트
 		SetFigure( MI_FEMALE, 0, 0xffffaa88, 0);		
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-//		AddMenu( MMI_SECRET_TAXRATES_CHECK );
 
 		SetImage
 		(
@@ -8450,19 +8131,9 @@ MaFl_August //어거스틴(유럽 맥주 이벤트)
 {
 	setting
 	{
-	//	SetEquip( II_ARM_M_CHR_GERMAN01HAT, II_ARM_M_CHR_GERMAN01SUIT, II_ARM_M_CHR_GERMAN01GLOVES, II_ARM_M_CHR_GERMAN01SHOES );
-	//	SetFigure( MI_FEMALE, 0, 0xffffaa88, 0);		
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_JAP );	
 		
 		SetImage
 		(
@@ -8506,7 +8177,6 @@ MaFl_Ete // 에트
 
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_QUIZ_ENTRANCE );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000822
@@ -8527,7 +8197,6 @@ MaFl_Tonge // 통이
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_QUIZ_TELE_QUIZZONE );  
 		AddMenu( MMI_QUIZ_EXIT );  
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000824
@@ -8679,7 +8348,6 @@ NPC_GUILDHOUSE_DOOR
 	setting
 	{
 		AddMenu( MMI_GUILDHOUSE_OUT );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000836
@@ -8699,7 +8367,6 @@ MaFl_CHRISTMAS_ROMEO	// 2009 일본 크리스마스 이벤트
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000838
@@ -8718,7 +8385,6 @@ MaFl_CHRISTMAS_JULIET	// 2009 일본 크리스마스 이벤트
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000840
@@ -8879,7 +8545,6 @@ MaDa_Icinis	// 대 스승 이시니스
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000846
@@ -8912,7 +8577,6 @@ MaDa_Laydian	// 다콘 제련전문가
 		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
 		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000848
@@ -8932,7 +8596,6 @@ MaFl_Cupid	// [사랑의 천사]큐피드 신
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000850
@@ -8951,16 +8614,7 @@ MaFl_Correspondent	// 신년 특파원
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_EVENT_LUCKYBOX );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000852
@@ -8980,7 +8634,6 @@ MaFl_Newbie	// 뉴비 지원담당관
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000854
@@ -9000,7 +8653,6 @@ MaFl_Bubble	// 버블의 사제
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000856
@@ -9019,18 +8671,10 @@ MaFl_Leprechaun //세인트 성 패트릭
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_CLOVER_EVENT_2015 );
 		AddMenu( MMI_SAINT2020 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000858
@@ -9050,7 +8694,6 @@ MaFl_Cupid02
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000860
@@ -9070,16 +8713,8 @@ MaFl_EVENT_MASTER//부활절 NPC마스터
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_CHANGEGG01 );
-	//	AddMenu( MMI_BORARING_EVENT );
 		AddMenu( MMI_EASTERTICKET );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 
 		SetImage
@@ -9140,7 +8775,6 @@ MaFl_Babario //할로윈 이벤트 바바리오
 		(
 		IDS_CHARACTER_INC_000866
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Leprechaun.txt";
 	}
 
@@ -9155,20 +8789,12 @@ MaFl_WORLDCUP2010_KOR //풋볼메신저
 	setting
 	{	
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 			
 		AddMenu( MMI_EVENT_WORLDCUP10_KOR );
 		SetImage
 		(
 		IDS_CHARACTER_INC_000868
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -9184,15 +8810,7 @@ MaFl_Bullsfestival //투우사 이벤트 불소
 	{
 		AddMenu( MMI_DIALOG );	
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 	
-	//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000870 
@@ -9276,7 +8894,6 @@ MaEw_Miorang
 	{
 		AddMenu( MMI_DIALOG );
 		m_nStructure= SRT_QUESTOFFICE;
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000876 
@@ -9353,8 +8970,6 @@ MaEw_Kanrang
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE  );
 		AddMenu( MMI_PIERCING );
-		//AddMenu( MMI_PIERCING_REMOVE );
-		//AddMenu( MMI_CHANGEELEM );
 		AddVendorItem( 0, IK3_SWD, 6, 60, 100, 25 );
 		AddVendorItem( 0, IK3_AXE, 6, 60, 100, 25 );
 		AddVendorItem( 0, IK3_SWD, 1, 80, 100, 25 );
@@ -9403,7 +9018,6 @@ MaEw_Ralbadan
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_ARENA_ENTER );
 		SetOutput( true );
-	//	SetLang( LANG_KOR );
 		SetLang( LANG_USA );
 		SetLang( LANG_JAP );
 		SetLang( LANG_THA );
@@ -9411,7 +9025,6 @@ MaEw_Ralbadan
 		SetLang( LANG_GER );
 		SetLang( LANG_FRE );
 		SetLang( LANG_PHP );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000884
@@ -9788,7 +9401,6 @@ MaEw_Rutam
 		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
 		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000906
@@ -9820,7 +9432,6 @@ MaEw_Raya
 		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // 코스튬 보석 합성
                 AddMenu( MMI_BLESSING_CANCEL );  //여신의 축복 취소
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000908
@@ -9867,7 +9478,6 @@ MaEw_Harlie
 		AddVendorItem( 0, IK3_TABLE, -1, 1, 30, 50 );
 		AddVendorItem( 0, IK3_CABINET, -1, 1, 30, 50 );
 
- 		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000910
@@ -9927,12 +9537,9 @@ MaEw_Epie
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_EXCHANGE_WEAPONCARD );     
-		//AddMenu( MMI_EXCHANGE_ARMORCARD );
 		AddMenu( MMI_CARD_UPGRADE );
 		AddMenuLang( LANG_PHP, MMI_EVENT_FITA )
 
-                //SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000914
@@ -10054,7 +9661,6 @@ MaEw_Ruoboru	//레드칩 상인 루오보루
 		AddVenderItem2(3, 	II_ARM_S_CLO_CLO_PISCES	);
 		AddVenderItem2(3, 	II_ARM_S_CLO_CLO_OPHIUCHUS	);
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000920
@@ -10090,22 +9696,8 @@ MaFl_July06   // 2014년 일본 칠석이벤트01 & 2017 추석 이벤트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
-	//	AddMenu( MMI_DIALOG );
-	//	AddMenu( MMI_WEAPONBOX_EXCHANGE01 );
-	//	AddMenu( MMI_ARMORBOX_EXCHANGE01 );
-	//	AddMenu( MMI_ARMORBOX_EXCHANGE02 );
-	//	AddMenu( MMI_EVENT_LUCKYBOX );
 		AddMenu( MMI_NEWYEAR2022 );
-	//	AddMenu( MMI_STAR_EVENT );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000794
@@ -10130,7 +9722,6 @@ MaFl_Matchmaker_TWN //월하노인
 		(
 		IDS_CHARACTER_INC_000922
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -10150,7 +9741,6 @@ MaFl_Alice_PHP //어머니의 날
 		(
 		IDS_CHARACTER_INC_000924
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -10172,7 +9762,6 @@ MaFl_Rotto_KOR //롯토
 		(
 		IDS_CHARACTER_INC_000926
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -10188,7 +9777,6 @@ MaFl_Romina	// 미국 레벨업 엔피씨
 	{
 		SetOutput( false );
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000928
@@ -10216,7 +9804,6 @@ MaEw_Cheirang  // 펫 테이머
                 AddMenu( MMI_PET_AWAK_CANCEL );
                 AddMenu( MMI_RENAME_CANCEL );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000930
@@ -10349,7 +9936,6 @@ Pet_Seltpiyo //제련정령
 	setting
 	{
 		AddMenu( MMI_SUMMON_SMELT );
-		//AddMenu( MMI_BARUNA_ULTIMATETRANS );
 		AddMenu( MMI_SUMMON_EXTRACTOPER  );
 		AddMenu( MMI_SUMMON_MAKEOPER )
 		AddMenu( MMI_SUMMON_UPGRADECID )
@@ -10522,7 +10108,6 @@ MaFl_NpcKoni
 		(
 		IDS_CHARACTER_INC_000952
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -10632,7 +10217,6 @@ MaFl_GUILDHOUSDOOR_01  //호숫가의 아늑한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10650,7 +10234,6 @@ MaFl_GUILDHOUSDOOR_02 //광장 앞의 권위있는 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10668,7 +10251,6 @@ MaFl_GUILDHOUSDOOR_03 //나무 앞 그늘 진 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10687,7 +10269,6 @@ MaFl_GUILDHOUSDOOR_04 //풍차가 보이는 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10706,7 +10287,6 @@ MaFl_GUILDHOUSDOOR_05 //소외 받는 외딴 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10725,7 +10305,6 @@ MaSa_GUILDHOUSDOOR_01 //세인트 홀 갑부 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10744,7 +10323,6 @@ MaSa_GUILDHOUSDOOR_02 //잡화점 옆 시끌벅적한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10763,7 +10341,6 @@ MaSa_GUILDHOUSDOOR_03 //갑부집 옆 재벌 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10782,7 +10359,6 @@ MaSa_GUILDHOUSDOOR_04 //후미진 곳의 누추한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10801,7 +10377,6 @@ MaSa_GUILDHOUSDOOR_05 //구석에 짱박힌 조용한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10820,7 +10395,6 @@ MaSa_GUILDHOUSDOOR_06 //의뢰소 옆 평화로운 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10839,7 +10413,6 @@ MaSa_GUILDHOUSDOOR_07 //아담하고 아늑한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10858,7 +10431,6 @@ MaSa_GUILDHOUSDOOR_08 //리시스의 가호가 함께하는 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10877,7 +10449,6 @@ MaSa_GUILDHOUSDOOR_09 //공원 앞의 한가한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10896,7 +10467,6 @@ MaEw_GUILDHOUSDOOR_01 //빵 굽는 냄새가 풍기는 화목한 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10915,7 +10485,6 @@ MaEw_GUILDHOUSDOOR_02 //설렘이 가득한 미소의 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10934,7 +10503,6 @@ MaEw_GUILDHOUSDOOR_03 //풀피리 소리가 들리는 평화로운 집
 		(
 		IDS_CHARACTER_INC_000958
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10953,7 +10521,6 @@ MaFl_GUILDHOUSNOTICE_01  //호숫가의 아늑한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10971,7 +10538,6 @@ MaFl_GUILDHOUSNOTICE_02 //광장 앞의 권위있는 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -10989,7 +10555,6 @@ MaFl_GUILDHOUSNOTICE_03 //나무 앞 그늘 진 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11008,7 +10573,6 @@ MaFl_GUILDHOUSNOTICE_04 //풍차가 보이는 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11027,7 +10591,6 @@ MaFl_GUILDHOUSNOTICE_05 //소외 받는 외딴 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11046,7 +10609,6 @@ MaSa_GUILDHOUSNOTICE_01 //세인트 홀 갑부 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11065,7 +10627,6 @@ MaSa_GUILDHOUSNOTICE_02 //잡화점 옆 시끌벅적한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11084,7 +10645,6 @@ MaSa_GUILDHOUSNOTICE_03 //갑부집 옆 재벌 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11103,7 +10663,6 @@ MaSa_GUILDHOUSNOTICE_04 //후미진 곳의 누추한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11122,7 +10681,6 @@ MaSa_GUILDHOUSNOTICE_05 //구석에 짱박힌 조용한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11141,7 +10699,6 @@ MaSa_GUILDHOUSNOTICE_06 //의뢰소 옆 평화로운 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11160,7 +10717,6 @@ MaSa_GUILDHOUSNOTICE_07 //아담하고 아늑한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11179,7 +10735,6 @@ MaSa_GUILDHOUSNOTICE_08 //리시스의 가호가 함께하는 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11198,7 +10753,6 @@ MaSa_GUILDHOUSNOTICE_09 //공원 앞의 한가한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11217,7 +10771,6 @@ MaEw_GUILDHOUSNOTICE_01 //빵 굽는 냄새가 풍기는 화목한 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11236,7 +10789,6 @@ MaEw_GUILDHOUSNOTICE_02 //설렘이 가득한 미소의 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11255,7 +10807,6 @@ MaEw_GUILDHOUSNOTICE_03 //풀피리 소리가 들리는 평화로운 집
 		(
 		IDS_CHARACTER_INC_000964
 		);
-		//m_szDialog= "MaFl_guildhousesale.txt";
 	}
 
 	SetName
@@ -11296,7 +10847,6 @@ NPC_GUILDHOUSDOOR
 	setting
 	{
 		AddMenu( MMI_GUILDHOUSE_OUT );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000768
@@ -11319,13 +10869,6 @@ MaFl_Romero //할로윈 이벤트 로메로
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -11347,13 +10890,6 @@ MaFl_Frankenstein  //할로윈 이벤트 닥터 프랑켄슈타인
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -11375,18 +10911,8 @@ NPC_BROOKS  //브룩스
 		AddMenu( MMI_DIALOG );
 		
 		AddMenu( MMI_ZOMBIES_CHANGE1 );
-		//AddMenu( MMI_ZOMBIES_CHANGE2 );
-		//AddMenu( MMI_ZOMBIES_CHANGE3 );
-		//AddMenu( MMI_ZOMBIES_CHANGE4 );	
 				
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 			
 		SetImage
 		(
@@ -11406,12 +10932,8 @@ NPC_ATMA  //ATMA
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 	
 
-		//SetMusic();
 		SetOutput( false );
 		
 		SetImage
@@ -11435,7 +10957,6 @@ NPC_CHANCE  //일본 교환 NPC
 		
 		SetOutput( false );
 		
-		//SetMusic();
 		AddMenu( MMI_JAP_CHANGE );
 		
 		SetImage
@@ -11525,19 +11046,9 @@ NPC_Jacklin_Pott  //유럽 홀덤 이벤트
 		AddMenu( MMI_HOLDEMEVENT02 );
 		AddMenu( MMI_HOLDEMEVENT03 );
 		AddMenu( MMI_HOLDEMEVENT04 );
-		//AddMenu( MMI_HOLDEMEVENT05 );
 		
-		//SetMusic();
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_USA );
 	
 		SetImage
 		(
@@ -11774,7 +11285,6 @@ MaFl_KAWIBAWIBO04  //국내 가위바위보 이벤트 NPC 톱돌이
 	setting
 	{
 		AddMenu( MMI_KAWIBAWIBO );
-		//SetMusic();
 		
 		SetOutput( false );
 		
@@ -11798,15 +11308,7 @@ NPC_CHRISTMASRUBI  //크리스마스 NPC 루비
 		AddMenu( MMI_CHRISTMAS_EVENT_04_2014 );
 		AddMenu( MMI_CHRISTFAIRY );
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 	
-		//SetMusic();
 		
 		SetImage
 		(
@@ -11824,29 +11326,19 @@ NPC_CHRISTMASSNOW  //크리스마스 눈사람 NPC 스노우맨
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_CHRISTMAS_SNOW_GOLD );
 		AddMenu( MMI_TRADE );
 		SetIgnorePurchaseTax(); 
 		AddVendorItem( 0, IK3_ULTIMATE, -1, 209, 209, 50 );
 
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 	
-		//SetMusic();
 		
 		SetImage
 		(
 			IDS_CHARACTER_INC_000990
 		);
 		m_szDialog= "";
-		//m_szDialog= "MaDa_christmassnow.txt";
 	}
 
 	SetName
@@ -11923,7 +11415,6 @@ NPC_CHRISTMASRUBI01  //크리스마스 NPC 루비 교환
 		
 		SetOutput( false );
 	
-		//SetMusic();
 		
 		SetImage
 		(
@@ -11965,7 +11456,6 @@ MaSa_SELIA_EVENT
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-		//SetLang( LANG_TWN );
 		
 		SetImage
 		(
@@ -12011,13 +11501,6 @@ MaFl_Angel //화이트데이 이벤트 엔제
 		AddMenu( MMI_DIALOG );	
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -12038,13 +11521,6 @@ MaFl_Devil //화이트데이 이벤트 데비
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 				
 		SetImage
 		(
@@ -12084,26 +11560,10 @@ MaFl_BONGBO //화이트데이 이벤트 봉보야주
 	setting
 	{
 		AddMenu( MMI_WHITEDAY_EXCHANGE01 );
-	//	AddMenu( MMI_WHITEDAY_EXCHANGE02 );
-	//	AddMenu( MMI_WHITEDAY_EXCHANGE03 );
-	//	AddMenu( MMI_WHITEDAY_EXCHANGE04 );	
 		
 		AddMenu( MMI_DIALOG );	
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_SPA );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
-	//	SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );				
 		
 		
 								
@@ -12149,11 +11609,6 @@ MaFl_JAKGUI
 {
 	setting
 	{
-//		AddMenu( MMI_RIVERCARD2011 );		
-//		AddMenu( MMI_FLAMECARD2011 );
-//		AddMenu( MMI_DESERTCARD2011 );
-//		AddMenu( MMI_GENERATERCARD2011 );
-//		AddMenu( MMI_CYCLONECARD2011 );
 		SetOutput( false );
 
 		AddMenu( MMI_BEHEMOTHSMELTEVENT_TWOSWORD );
@@ -12167,15 +11622,6 @@ MaFl_JAKGUI
 		AddMenu( MMI_BEHEMOTHSMELTEVENT_WAND );
 		AddMenu( MMI_BEHEMOTHSMELTEVENT_STAFF );
 
-//		SetLang( LANG_KOR );
-//		SetLang( LANG_USA );
-//		SetLang( LANG_JAP );
-//		SetLang( LANG_PHP );
-//		SetLang( LANG_THA );
-//		SetLang( LANG_SPA );
-//		SetLang( LANG_TWN );
-//		SetLang( LANG_RUS );		
-//		SetLang( LANG_POR );		
 	
 		
 		SetImage
@@ -12262,7 +11708,6 @@ MaFl_GONI
 		AddMenu( MMI_KAWIBAWIBO );
 		
 		SetOutput( false );		
-//		SetLang( LANG_KOR );		
 		
 		SetImage
 		(
@@ -12306,7 +11751,6 @@ MASP_SANPRES
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12327,7 +11771,6 @@ MAHE_RAELRA
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12349,7 +11792,6 @@ MASP_SANCHERCO
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12370,7 +11812,6 @@ MAHE_RAILA
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12436,7 +11877,6 @@ MASP_TOMAS
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12458,7 +11898,6 @@ MAHE_REO
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12480,7 +11919,6 @@ MASP_SMITH
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12502,7 +11940,6 @@ MAHE_RIO
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12551,7 +11988,6 @@ MaFl_NERCO
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12573,7 +12009,6 @@ MaFl_HAEL
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12595,7 +12030,6 @@ MaSa_LUZINA
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12617,7 +12051,6 @@ MaSa_NERCHA
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12639,7 +12072,6 @@ MaFl_HENDEL
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12661,7 +12093,6 @@ MaFl_ZORO
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12683,7 +12114,6 @@ MaFl_ELLAIN
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12705,7 +12135,6 @@ MaFl_AINHER
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12727,7 +12156,6 @@ MaFl_REODOS
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12751,7 +12179,6 @@ MaFl_FWCENTER
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_EVENTARENA_ENTER );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12773,7 +12200,6 @@ MaFl_SURY
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -12797,7 +12223,6 @@ MaFl_DONAKIT
 		SetFigure( MI_FEMALE, 0, 0xffffaa88, 0);		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 		
 		
 						
@@ -12823,7 +12248,6 @@ MaFl_PAPATE
 		SetFigure( MI_FEMALE, 0, 0xffffaa88, 0);	
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 						
 		SetImage
 		(
@@ -12846,7 +12270,6 @@ MaFl_CARAPUCHICKS
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 						
 		SetImage
 		(
@@ -12869,7 +12292,6 @@ MaFl_PATOU
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 		
 				
 		SetImage
@@ -12893,7 +12315,6 @@ MaFl_BOBOCHU01
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 		
 				
 		SetImage
@@ -12917,7 +12338,6 @@ MaFl_BOBOCHU02
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 		
 				
 		SetImage
@@ -12941,7 +12361,6 @@ MaFl_BOBOCHU03
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 		
 				
 		SetImage
@@ -12965,7 +12384,6 @@ MaFl_BOBOCHU04
 		
 		SetOutput( false );		
 
-//		SetLang( LANG_HK );
 				
 		SetImage
 		(
@@ -12987,13 +12405,11 @@ MaFl_OLDCHAMPION	// [FWC 콜로세움 증표 교환 NPC] 콜로세움 챔피언
 	{
 		SetOutput( true );
 		AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_EXCHANGEBLOSSOM );
 		AddMenu( MMI_COLOSSEUM_REWARD_WEAPON_1 );
 		AddMenu( MMI_COLOSSEUM_REWARD_WEAPON_2 );
 		AddMenu( MMI_COLOSSEUM_REWARD_WEAPON_3 );
 		AddMenu( MMI_COLOSSEUM_REWARD_MIX );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001112
@@ -13015,7 +12431,6 @@ setting
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_CYCLONECARD2011 );
 		
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001118
@@ -13042,7 +12457,6 @@ MaFl_RETURNSCOUPON //[18차 쿠폰 NPC] 리턴즈
 		(
 		IDS_CHARACTER_INC_001120
 		);
-//		m_szDialog= "MaFl_Babario.txt";
 		m_szDialog= "MaFl_Door.txt";
 	}
 
@@ -13058,7 +12472,6 @@ DuDk_Drico
 	{
 		AddMenu( MMI_DIALOG );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -13077,7 +12490,6 @@ MaFl_PENDEKAR				//인도네시아 독립기념일 이벤트
 {
 	setting
 	{		
-		//AddMenu( MMI_INDNATIONALFALGEXCHANGE );
 		
 		SetOutput( false );		
 		
@@ -13210,7 +12622,6 @@ MaFl_Ranggo
 	{
 		AddMenu( MMI_MARKET_TRADE );
 		
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -13414,7 +12825,6 @@ MaFl_HANGAWI				//[축제담당자] 한가위
 	setting
 	{		
 		AddMenu( MMI_HANGAWI_TRADE );
-		//SetLang( LANG_KOR );
 		SetOutput( false );		
 		
 		SetImage
@@ -13435,7 +12845,6 @@ MaFl_TWOMZNPC				//대만 5주년 기념 교환 NPC
 	setting
 	{		
 			
-		//AddMenu( MMI_TWBOXTRADE01 );
 		AddMenu( MMI_TWBOXTRADE );
 		
 		SetOutput( false );
@@ -13458,7 +12867,6 @@ MaFl_MAPLE			//가을이벤트 낙엽교환 NPC
 	setting
 	{	
 		AddMenu( MMI_MAPLE_TRADE );
-		//SetLang( LANG_KOR );
 		SetOutput( false );	
 
 		SetImage
@@ -13478,9 +12886,7 @@ MaFl_TIFA			//일본 유카타 교환 NPC
 {
 	setting
 	{	
-		//AddMenu( MMI_DIALOG );
 		
-	//	SetLang( LANG_JAP );
 		SetOutput( false );		
 
 		SetImage
@@ -13501,7 +12907,6 @@ MaFl_SNAKEDAK
 	setting
 	{	
 		AddMenu( MMI_DIALOG );
-//		SetLang( LANG_KOR );
 		SetOutput( false );					
 
 		SetImage
@@ -13521,7 +12926,6 @@ MaFl_RON
 {
 	setting
 	{	
-	//	AddMenu( MMI_DIALOG );
 
 		AddMenu( MMI_TWOHANDEDWEAPONMERGE );
 		AddMenu( MMI_TWOHANDEDWEAPONMERGE_CANCEL );	
@@ -13564,25 +12968,15 @@ MaFl_SANTA2011//선물상자 교환 산타
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_SANTA );
-		//AddMenu( MMI_GOLDAPPLE );
 		
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 
 		SetImage
 		(
 		IDS_CHARACTER_INC_000361
 		);
 		m_szDialog= "";
-		//m_szDialog= "MaFl_Santa01.txt";
 	}
 
 	SetName
@@ -13598,20 +12992,6 @@ MaFl_SANTA2011SECOND
 		AddMenu( MMI_CHRISTMASENCHANTEVENTMENU );		
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_CHI );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_SPA );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
-	//	SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );
 		
 			
 		SetImage
@@ -13634,20 +13014,6 @@ MaFl_ANGEL2011 // 국내 크리스마스 연탄 이벤트
 	{
 		SetOutput( false );
 
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_CHI );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_SPA );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
-	//	SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );
 	
 		SetImage
 		(
@@ -13668,7 +13034,6 @@ MaMa_SHARON		//시장 내부 마을 이동 NPC
 	{
 		AddMenu_Teleport( MMI_MARKETEXIT, WI_WORLD_MADRIGAL, 7159, 3259 );
 		SetForceMenu();
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -13691,13 +13056,6 @@ MaFl_2012HAPPYMONEY		//2012해피머니 교환원
 		AddMenu( MMI_EVENT_2012HAPPYMONEYMENU );		
 
 		SetOutput( false );
-	//	SetLang( LANG_USA );		
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_KOR );
 		
 
 		SetImage
@@ -13740,7 +13098,6 @@ MaFl_WONMIIN		//국내 해품달 이벤트
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-		//SetLang( LANG_KOR );
 
 		SetImage
 		(
@@ -13765,20 +13122,10 @@ MaFl_COUPONPANG		//쿠폰 팡
 
 		SetOutput( true );
 
-	//	SetLang( LANG_KOR );
 		SetLang( LANG_USA );
 		SetLang( LANG_JAP );
-	//	SetLang( LANG_CHI );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
 		SetLang( LANG_GER );
-	//	SetLang( LANG_SPA );
 		SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
-	//	SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );
 
 		SetImage
 		(
@@ -13797,22 +13144,13 @@ mafl_musichandael //뮤직페스티벌 핸델
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_MUSICFESTIVALETC );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		SetImage
 		(
                 IDS_CHARACTER_INC_001180
 		);
 		m_szDialog= "";
-		//m_szDialog= "mafl_musichandael.txt";
 	}
 
 	SetName
@@ -13827,13 +13165,6 @@ mafl_musicflami //뮤직페스티벌 플라미
 	{
 		AddMenu( MMI_MUSICFESTIVALGUITAR );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		SetImage
 		(
                 IDS_CHARACTER_INC_001182
@@ -13855,21 +13186,10 @@ mafl_schnookum //미국 길드전 보상 교환 npc
  	  AddMenu( MMI_ENGGUILDEVENTWEA );
  	  AddMenu( MMI_ENGGUILDEVENTGCHIP );
 	  	  	  	  
-	//	SetOutput( false );
-	//	SetLang( LANG_KOR );
 		SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_CHI );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
 		SetLang( LANG_SPA );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
 		SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
 		SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );
 
 		SetImage
 		(
@@ -13891,20 +13211,6 @@ mafl_summerwoman //해외 제련 이벤트(12.07.31 ~ 12.09.25) NPC
 	  AddMenu( MMI_SUMMERENCHANTEVENTMENU );
 	  	  	  	  
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_CHI );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_SPA );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_HK );
-	//	SetLang( LANG_POR );
-	//	SetLang( LANG_RUS );
-	//	SetLang( LANG_PHP );
-	//	SetLang( LANG_ID );
 
 		SetImage
 		(
@@ -13933,8 +13239,6 @@ Mafl_Goobli
 		m_szDialog= "MaFl_Door.txt";
 	}
 		SetOutput( false );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_SPA );
 	
 	SetName
 	(
@@ -13965,16 +13269,8 @@ mafl_CANDYCAIN_MASTER //캔디케인 마스터 (제련 이벤트)
 	{
 		AddMenu( MMI_CHRISTMAS_EVENT_08_2014 );
 		AddMenu( MMI_CHRISTMAS_EVENT_2020 );
-		//AddMenu( MMI_PHMERGE );
 	  		  	  
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -13998,13 +13294,6 @@ mafl_Valentine_Nana // 발렌타인 이벤트 나나
 	 
 	  	  	  	  
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -14028,13 +13317,6 @@ mafl_Valentine_Jessica // 발렌타인 이벤트 제시카
 	 
 	  	  	  	  
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -14057,13 +13339,6 @@ mafl_Valentine_Rain // 발렌타인 이벤트 레인
 	 
 	  	  	  	  
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -14082,20 +13357,11 @@ mafl_Qupid // 발렌타인 큐피트
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TRADE );
 		SetIgnorePurchaseTax(); 
 		AddVendorItem( 0, IK3_ULTIMATE, -1, 211, 211, 50 );
-		//AddMenu( MMI_VALENTAINEVENT );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -14129,17 +13395,9 @@ mafl_MoodyQupid // 변덕스러운 큐피트
 {
 	setting
 	{
-		//AddMenu( MMI_DIALOG );
 		AddMenu( MMI_WHITEDAY_EXCHANGE01 );
 	  	  	  	  
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		SetImage
 		(
@@ -14161,13 +13419,6 @@ mafl_madrigalhandael //마드리갈 투어 핸델
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_MADRIGAL_TOUR_EXCHANGE );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		SetImage
 		(
                 IDS_CHARACTER_INC_001180
@@ -14190,13 +13441,6 @@ mafl_madrigalellain
 		AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );	
 				
 		SetImage
 		(
@@ -14217,7 +13461,6 @@ maew_enterredrobeman   // 의문의 로브 사내(엘리운 마을)
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001210
@@ -14235,9 +13478,7 @@ maew_ainher	// 아인헤르(엘리운 마을)
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//AddMenu( MMI_CARD_UPGRADE );
 		AddMenu( MMI_COLLECT03 );
-		//SetOutput( false );		
 				
 		SetImage
 		(
@@ -14262,13 +13503,6 @@ mafl_rine
 		AddMenu( MMI_12TH_ANNIVERSARY_EXCHANGE01 );
 		AddMenu( MMI_12TH_ANNIVERSARY_EXCHANGE02 );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 		
 		SetImage
 		(
@@ -14340,7 +13574,6 @@ MaFl_Helper_rental_premium // 프리미엄 렌탈 팡
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001178
@@ -14542,7 +13775,6 @@ MaFl_FLYcoin // 프리프 코인
 {
 	setting
 	{
-		//AddMenu( MMI_FLYCOIN_CASH_COSTUME );	// 프리프 코인
 		AddMenu( MMI_FLYCOIN_CASH_PET );
 		AddMenu( MMI_FLYCOIN_CASH_CONVENIENCE );
 		AddMenu( MMI_FLYCOIN_CASH_PARTY );
@@ -14570,22 +13802,12 @@ MaFl_DragonQueen // 필리핀 요청 용 여왕
 {
 	setting
 	{
-		//AddMenu( MMI_DRAGONQUEEN_M );
-		//AddMenu( MMI_DRAGONQUEEN_F );
 		AddMenu( MMI_HALLOWEENQUEEN );
 		SetImage
 		(
 			IDS_CHARACTER_INC_001234
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14606,14 +13828,6 @@ MaFl_Attandance_1 // 필리핀 요청 출첵 NPC
 			IDS_CHARACTER_INC_001236
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14634,14 +13848,6 @@ MaFl_Attandance_2 // 필리핀 요청 출첵 NPC
 			IDS_CHARACTER_INC_001236
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14662,14 +13868,6 @@ MaFl_RedRobemanhalloween // 필리핀 요청 할로윈 NPC
 			IDS_CHARACTER_INC_001238
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14687,16 +13885,7 @@ MaFl_SantaPH01 //필리핀 전용 산타
 		AddMenu( MMI_CHIRSTMASPH_1 );
 		AddMenu( MMI_CHIRSTMASPH_2 );
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001240
@@ -14716,16 +13905,7 @@ MaFl_SantaPH02 //필리핀 전용 산타
 	{
 		AddMenu( MMI_CHIRSTMASPH_3 );
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001240
@@ -14749,14 +13929,6 @@ MaFl_Newyear // 필리핀 2020 신년 이벤트
 			IDS_CHARACTER_INC_001242
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14778,14 +13950,6 @@ MaFl_TWOMG // 대만 신규 서버 NPC
 			IDS_CHARACTER_INC_001244
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14806,14 +13970,6 @@ MaFl_ValentinePH // 필리핀 2020 발렌타인 이벤트
 			IDS_CHARACTER_INC_001200
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "";
 	}
@@ -14834,14 +13990,6 @@ MaFl_Whitedaymonster // 2020 화이트데이
 			IDS_CHARACTER_INC_001244
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "MaFl_Whitedaymonster.txt";
 	}
@@ -14857,16 +14005,8 @@ MaFl_Leprechaun_PH //세인트 패트릭 필리핀
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
 
 		AddMenu( MMI_SAINT2020 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000858
@@ -14885,17 +14025,8 @@ MaFl_Wood_PH //2020 여름 이벤트 필리핀
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_SUMMER2020 );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001249
@@ -14914,18 +14045,8 @@ MaFl_Darklord //다크로드
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_DEVILWEAPON );
-		//AddMenu( MMI_DEVILARMOR );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001251
@@ -14944,17 +14065,8 @@ MaFl_Darkassist
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_DEVILWEAPON_QUE );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001253
@@ -14974,17 +14086,8 @@ MaFl_Gardener // 필리핀 식목일 이벤트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_GROWGREEN );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001255
@@ -15003,17 +14106,8 @@ MaFl_Wedding // 2020 웨딩 이벤트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_WEDDING );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001257
@@ -15032,17 +14126,8 @@ MaFl_SummerEVE // 2020 섬머 이벤트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_SUMMER );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001259
@@ -15061,17 +14146,8 @@ MaFl_TreasuerEVE // 필리핀 해적 이벤트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_TREASUREPH );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001261
@@ -15090,14 +14166,6 @@ MaFl_KORVIP // 한국 VIP NPC
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_DRAGONWINGVIP );
 		AddMenu( MMI_VIPHORNOR );
@@ -15112,7 +14180,6 @@ MaFl_KORVIP // 한국 VIP NPC
 		AddMenu( MMI_ALTAIRBX );
 		AddMenu( MMI_ARTIFACTBX );
 		AddMenu( MMI_DEVILCLOAK );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001263
@@ -15130,17 +14197,8 @@ MaFl_USAGI
 {
 	setting
 	{
-	//	AddMenu( MMI_DIALOG );
 		
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_NINJAEVE );
 				
@@ -15167,14 +14225,6 @@ MaFl_Guildcoin_New // 길드 코인 신규 교환원
 			IDS_CHARACTER_INC_001267
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_GUILDWIN_COIN );
 		AddMenu( MMI_GUILD_COIN_NEW );
 
@@ -15196,14 +14246,6 @@ MaFl_Bora_Event // 보라 검투사 이벤트
 			IDS_CHARACTER_INC_001269
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_BORAEGG_EVENT );
 
 		m_szDialog= "";
@@ -15224,14 +14266,6 @@ MaFl_Fairy_Event // 요정 이벤트
 			IDS_CHARACTER_INC_001271
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_FAIRY_EVENT );
 
 		m_szDialog= "";
@@ -15252,14 +14286,6 @@ MaFl_BoraJP_Open // 일본 오픈 이벤트
 			IDS_CHARACTER_INC_001273
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_BORAJAPAN_EVENT );
 
 		m_szDialog= "";
@@ -15280,14 +14306,6 @@ MaFl_BoraJP_Ticket // 일본 오픈 티켓 교환
 			IDS_CHARACTER_INC_001275
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_BORA_ACCESSORY );
 		AddMenu( MMI_BORA_DRAGON );
 
@@ -15309,14 +14327,6 @@ MaFl_TWevemt // 대만 오픈 이벤트
 			IDS_CHARACTER_INC_001275
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_TAIWANOPEN );
 
 		m_szDialog= "";
@@ -15337,14 +14347,6 @@ MaFl_Arwene // 엘프 이벤트
 			IDS_CHARACTER_INC_001278
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_ELF_EVENT );
 
 		m_szDialog= "";
@@ -15361,18 +14363,8 @@ MaFl_Devilmerchant //데빌머챈트
 	setting
 	{
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		AddMenu( MMI_DEVILWEAPON );
-		//AddMenu( MMI_DEVILARMOR );
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001280
@@ -15395,14 +14387,6 @@ MaFl_Kuzi // 사랑의 바람 이벤트
 			IDS_CHARACTER_INC_001282
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_LITA_EVENT );
 
 		m_szDialog= "";
@@ -15423,14 +14407,6 @@ MaFl_monncake // 대만 월병 이벤트
 			IDS_CHARACTER_INC_001284
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_MOONCAKE_EVENT );
 
 		m_szDialog= "";
@@ -15451,14 +14427,6 @@ MaFl_1stanniversary // 북미유럽 1주년이벤트
 			IDS_CHARACTER_INC_001286
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_1STANNIVERSARY );
 
 		m_szDialog= "";
@@ -15481,14 +14449,6 @@ MaFl_anniversary // 북미유럽 1주년이벤트
 		);
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "mafl_anniversary.txt";
 	}
@@ -15508,14 +14468,6 @@ MaFl_PINACOCO // 2021 할로윈 이벤트
 			IDS_CHARACTER_INC_001290
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_HALLOWEENPH );
 
 		m_szDialog= "";
@@ -15536,14 +14488,6 @@ MaFl_TWNOV01 // 대만 11월 이벤트 NPC
 			IDS_CHARACTER_INC_001292
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_DUNGEONTICKETONE );
 		AddMenu( MMI_DUNGEONTICKETTWO );
 
@@ -15565,14 +14509,6 @@ MaFl_TWNOV02
 			IDS_CHARACTER_INC_001294
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_LEAFEXCHANGETW );
 
 
@@ -15595,14 +14531,6 @@ MaFl_TWNOV03
 			IDS_CHARACTER_INC_001296
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 		m_szDialog= "mafl_twnovevent.txt";
 	}
@@ -15622,14 +14550,6 @@ MaFl_TWNOV04
 			IDS_CHARACTER_INC_001298
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_LOTTOTICKET );
 
 		m_szDialog= "";
@@ -15650,14 +14570,6 @@ MaFl_Farmer
 			IDS_CHARACTER_INC_001300
 		);
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 		AddMenu( MMI_FARMER );
 
 		m_szDialog= "";
@@ -15678,14 +14590,6 @@ MaFl_FARTHERBEN // 필리핀 크리스마스 이벤트
 			IDS_CHARACTER_INC_001302
 		);
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 		AddMenu( MMI_GABITOKEN );
 		AddMenu( MMI_DEATHCLOAK );
 
@@ -15708,18 +14612,8 @@ MaFl_CANDYCANE
 		);
 
 		AddMenu( MMI_CHRISTMAS_EVENT_08_2014 );
-		//AddMenu( MMI_CHRISTMAS_EVENT_2020 );
-		//AddMenu( MMI_PHMERGE );
 	  		  	  
 		SetOutput( false );
-		//SetLang( LANG_KOR );
-		//SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
-		//SetLang( LANG_GER );
-		//SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 
 
 		m_szDialog= "";
@@ -15747,12 +14641,8 @@ MaFl_floatingmanager
 		SetOutput( true );
 		SetLang( LANG_KOR );
 		SetLang( LANG_USA );
-		//SetLang( LANG_JAP );
-		//SetLang( LANG_THA );
-		//SetLang( LANG_TWN );
 		SetLang( LANG_GER );
 		SetLang( LANG_FRE );
-		//SetLang( LANG_PHP );
 
 
 		m_szDialog= "mafl_floatingmanager.txt";
@@ -15775,16 +14665,7 @@ MaFl_KORVIP_2 // 한국 VIP NPC
 		AddMenu( MMI_VIPRETURN_2 );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001308
@@ -15806,16 +14687,7 @@ MaFl_KORVIP_3 // 한국 VIP NPC
 		AddMenu( MMI_VIPVVIP );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001310
@@ -15836,16 +14708,7 @@ MaFl_Floatingwork // 부유성 조사원
 		AddMenu( MMI_FLOATINGSEARCH );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001312
@@ -15868,16 +14731,7 @@ MaFl_welcomeback // 복귀 지원 이벤트
 		AddMenu( MMI_22THWELCOMEBACK_TICKET );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001314
@@ -15898,16 +14752,7 @@ MaFl_NEWBIE2 // 신규 지원 이벤트
 		AddMenu( MMI_DIALOG );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001316
@@ -15929,16 +14774,7 @@ MaFl_MOTHERSDAY // 어버이날 NPC
 		AddMenu( MMI_CARNATION_ACCESSORY );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_000924
@@ -15963,16 +14799,7 @@ MaFl_Accesoremerchant // 필리핀 악세서리 교환 NPC
 
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001318
@@ -15998,16 +14825,7 @@ MaFl_Dakaneweapon // 큐리온 무기 교환
 		AddMenu( MMI_ELITEWEAPON_PH );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001320
@@ -16029,16 +14847,7 @@ MaFl_Dakaneaccesory // 엘리트 악세 교환
 		AddMenu( MMI_ELITEACCESORY_PH );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001322
@@ -16063,16 +14872,7 @@ MaFl_Sakura // 무사 이벤트
 		AddMenu( MMI_SAKURACLOTH );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001324
@@ -16095,16 +14895,7 @@ MaFl_1AnniversaryTW // 대만 1주년 이벤트
 		AddMenu( MMI_ANNIVERSARY01 );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001326
@@ -16127,16 +14918,7 @@ MaFl_AzuriteExchange // 필리핀 귀족 세트 교환
 		AddMenu( MMI_22THUPDATE02 );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001328
@@ -16161,16 +14943,7 @@ MaFl_PcoinExchange
 		AddVendorItem( 0, IK3_ULTIMATE, -1, 219, 219, 50 );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001330
@@ -16198,16 +14971,7 @@ MaFl_PcoinExchange_2
 		AddMenu( MMI_PMCOIN_GOTCHA );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001332
@@ -16228,16 +14992,7 @@ MaFl_Pcoinquest
 
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001334
@@ -16259,20 +15014,10 @@ MaFl_PcoinExchange_3
 		AddMenu( MMI_PMCOIN_CONSUMABLE );
 		AddMenu( MMI_PMCOIN_FASHION );
 		AddMenu( MMI_PMCOIN_FURNITURE );
-		//AddMenu( MMI_PMCOIN_GOTCHA );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001336
@@ -16297,16 +15042,7 @@ MaFl_SUMMER_2022
 		AddMenu( MMI_SUMMEREU_4 );
 
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001338
@@ -16326,16 +15062,7 @@ MaFl_HUNTINGPENG
 	{
 		AddMenu( MMI_DIALOG );
 		SetOutput( false );
-	//	SetLang( LANG_KOR );
-	//	SetLang( LANG_USA );
-	//	SetLang( LANG_JAP );
-	//	SetLang( LANG_THA );
-	//	SetLang( LANG_TWN );
-	//	SetLang( LANG_GER );
-	//	SetLang( LANG_FRE );
-	//	SetLang( LANG_PHP );
 
-		//SetMusic();
 		SetImage
 		(
 			IDS_CHARACTER_INC_001340

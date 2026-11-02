@@ -73,23 +73,6 @@
 #define WBS_HORI            0x00000001L
 #define WBS_VERT            0x00000002L
 /*
-// CWndText, edit
-#define EBS_LEFT             0x00000000L
-#define EBS_CENTER           0x00000001L
-#define EBS_RIGHT            0x00000002L
-#define EBS_MULTILINE        0x00000004L
-#define EBS_UPPERCASE        0x00000008L
-#define EBS_LOWERCASE        0x00000010L
-#define EBS_PASSWORD         0x00000020L
-#define EBS_AUTOVSCROLL      0x00000040L
-#define EBS_AUTOHSCROLL      0x00000080L
-#define EBS_NOHIDESEL        0x00000100L
-#define EBS_OEMCONVERT       0x00000400L
-#define EBS_READONLY         0x00000800L
-#define EBS_WANTRETURN       0x00001000L
-#define EBS_NUMBER           0x00002000L
-*/
-/*
  * Listbox Styles
  */
 #define WLBS_NOTIFY            0x0001L
@@ -147,33 +130,6 @@
 
 #define WTCS_TOP                 0x0001   // assumes multiline tab
 #define WTCS_BOTTOM              0x0002
-/*
-#define WTCS_SCROLLOPPOSITE      0x0001   // assumes multiline tab
-#define WTCS_BOTTOM              0x0002
-#define WTCS_RIGHT               0x0002
-#define WTCS_MULTISELECT         0x0004  // allow multi-select in button mode
-#define WTCS_FLATBUTTONS         0x0008
-#define WTCS_FORCEICONLEFT       0x0010
-#define WTCS_FORCELABELLEFT      0x0020
-#define WTCS_HOTTRACK            0x0040
-#define WTCS_VERTICAL            0x0080
-#define WTCS_TABS                0x0000
-#define WTCS_BUTTONS             0x0100
-#define WTCS_SINGLELINE          0x0000
-#define WTCS_MULTILINE           0x0200
-#define WTCS_RIGHTJUSTIFY        0x0000
-#define WTCS_FIXEDWIDTH          0x0400
-#define WTCS_RAGGEDRIGHT         0x0800
-#define WTCS_FOCUSONBUTTONDOWN   0x1000
-#define WTCS_OWNERDRAWFIXED      0x2000
-#define WTCS_TOOLTIPS            0x4000
-#define WTCS_FOCUSNEVER          0x8000
-
-// EX styles for use with TCM_SETEXTENDEDSTYLE
-#define TCS_EX_FLATSEPARATORS   0x00000001
-#define TCS_EX_REGISTERDROP     0x00000002
-#endif
-*/
 
 //////////////////////////////////////////////////////////////////////////////
 // CWndMenu

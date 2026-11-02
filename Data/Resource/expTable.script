@@ -416,15 +416,6 @@ expSkill // 1 based
 */
 }
 
-/*
-                 1  2  3 4...........  10
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-{  SI_BOW_SKILL1 0 10 20 30 40 50 ... 100 }
-*/
 attackStyle // 직접공격 스타일 가중치 (2, -1. -1)
 {
 // up          down           down

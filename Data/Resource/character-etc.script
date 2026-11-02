@@ -26,7 +26,6 @@ MaFl_Player2
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		//SetEquip( II_ARM_F_CLO_KOREAN01HAT );
 		SetEquip( II_ARM_F_VAG_HELMET02 );
 		SetFigure( MI_FEMALE, 0, 0xffff0000, 0 );
 		SetMusic( BGM_NPC_SAD );

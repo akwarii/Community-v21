@@ -77,31 +77,3 @@ Guild
 	GUD_SUPPORTER		IDS_ETC_INC_000032
 	GUD_ROOKIE		IDS_ETC_INC_000033 
 }
-/*
-messenger
-{
-//FRS_PLAY      
-//FRS_LOGOFF    
-//FRS_BLOCK     
-//FRS_ABSENT    
-//FRS_HARDPLAY  
-//FRS_EAT       
-//FRS_REST      
-//FRS_MOVE      
-//MAX_FRIENDSTAT
-}
-MMI_DIALOG        
-MMI_QUEST         
-MMI_TRADE         
-MMI_FIGHT         
-MMI_MESSAGE       
-MMI_ADD_MESSANGER 
-MMI_INVITE_PARTY  
-MMI_INVITE_COMPANY
-MMI_MARKING       
-MMI_BANKING       
-MMI_DUEL		  
-
-
-
-*/

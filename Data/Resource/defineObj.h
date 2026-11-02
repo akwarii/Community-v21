@@ -167,14 +167,6 @@
 										
 // Sfx										
 #define XI_DEFAULT								10		
-/*										
-#define XI_EXPLOSION							11			
-#define XI_DMG_EFFECT01							12			
-#define XI_DMG_EFFECT02							13			
-#define XI_DMG_EFFECT03							14			
-#define XI_DMG_EFFECT04							15			
-#define XI_PARTICLE01							16			
-*/										
 #define XI_HIT_CRITICAL01 11										
 #define XI_HIT_MISS01     12 										
 #define XI_HIT_PARRY01    13 										
@@ -265,14 +257,6 @@
 #define XI_BLINKWING_READY 						118				
 #define XI_CHR_CURSOR1							119			
 										
-/*										
-#define XI_SKILL_MER_YATTACK					200					
-#define XI_SKILL_MER_SHINING_SWING				201						
-#define XI_SKILL_MER_OVER_CUTTER				202						
-#define XI_SKILL_MAG_TRIPLE_BALL				203						
-#define XI_SKILL_MAG_SPARKLE_RAGE				204						
-#define XI_SKILL_MAG_FLASH_TORNADO				205						
-*/										
 										
 // skill										
 										
@@ -1864,76 +1848,6 @@
 #define MI_FEMALE                            12										
 //#define MI_BUFF                              15										
 //#define MI_HEROINE                           16										
-/*										
-#define MI_AIBATT1                            20										
-#define MI_AIBATT2                            21										
-#define MI_AIBATT3                            22										
-#define MI_BURUDENG1                          23										
-#define MI_BURUDENG2                          24										
-#define MI_BURUDENG3                          25										
-#define MI_PUKEPUKE1                          26										
-#define MI_PUKEPUKE2                          27										
-#define MI_PUKEPUKE3                          28										
-#define MI_DORIDOMA1                          29										
-#define MI_DORIDOMA2                          30										
-#define MI_DORIDOMA3                          31										
-#define MI_LAWOLF1                            32										
-#define MI_LAWOLF2                            33										
-#define MI_LAWOLF3                            34										
-#define MI_NYANGNYANG1                        35										
-#define MI_NYANGNYANG2                        36										
-#define MI_NYANGNYANG3                        37										
-#define MI_BANG1                              38										
-#define MI_BANG2                              39										
-#define MI_BANG3                              40										
-#define MI_WAGSAAC1                           41										
-#define MI_WAGSAAC2                           42										
-#define MI_WAGSAAC3                           43										
-#define MI_WHEELEM1                           44										
-#define MI_WHEELEM2                           45										
-#define MI_WHEELEM3                           46										
-#define MI_TOTEMIA1                           47										
-#define MI_TOTEMIA2                           48										
-#define MI_TOTEMIA3                           49										
-#define MI_FEFERN1                            50										
-#define MI_FEFERN2                            51										
-#define MI_FEFERN3                            52										
-#define MI_MRPUMPKIN1                         53										
-#define MI_MRPUMPKIN2                         54										
-#define MI_MRPUMPKIN3                         55										
-#define MI_REDMANTIS1                         56										
-#define MI_REDMANTIS2                         57										
-#define MI_REDMANTIS3                         58										
-#define MI_BASQUE1                            59										
-#define MI_BASQUE2                            60										
-#define MI_BASQUE3                            61										
-#define MI_CARDPUPPET1                        62										
-#define MI_CARDPUPPET2                        63										
-#define MI_CARDPUPPET3                        64										
-#define MI_PRANKSTER1                         65										
-#define MI_PRANKSTER2                         66										
-#define MI_PRANKSTER3                         67										
-#define MI_SCAMP1                             68										
-#define MI_SCAMP2                             69										
-#define MI_SCAMP3                             70										
-#define MI_AIBATT4                            71										
-#define MI_BURUDENG4                          72										
-#define MI_PUKEPUKE4                          73										
-#define MI_DORIDOMA4                          74										
-#define MI_LAWOLF4                            75										
-#define MI_NYANGNYANG4                        76										
-#define MI_BANG4                              77										
-#define MI_WAGSAAC4                           78										
-#define MI_WHEELEM4                           79										
-#define MI_TOTEMIA4                           80										
-#define MI_FEFERN4                            81										
-#define MI_MRPUMPKIN4                         82										
-#define MI_REDMANTIS4                         83										
-#define MI_BASQUE4                            84										
-#define MI_CARDPUPPET4                        85										
-#define MI_PRANKSTER4                         86										
-#define MI_SCAMP4                             87										
-*/										
 #define MI_AIBATT1                            20										
 #define MI_AIBATT2                            21										
 #define MI_AIBATT3                            22										

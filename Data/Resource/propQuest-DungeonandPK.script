@@ -2884,7 +2884,6 @@
 		SetQuestType( QT_GENERAL);
 		SetBeginCondExecusivQuest(4034);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondLevel(15, 129);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
@@ -3118,7 +3117,6 @@
 	
 		SetCharacter( "MaDa_Cell" );		
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondLevel(70, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Cell", WI_WORLD_MADRIGAL,5561, 3909, QUEST_DESTINATION_ID_0000 );
@@ -3128,8 +3126,6 @@
 		// 보상
 		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_DKDUIDCARD, 1 ); 
-		//SetEndRewardGold( 100000, 100000 );
-		//SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );			
 	}
 	SetDialog
@@ -3199,12 +3195,10 @@
 		
 		SetCharacter( "DuDk_Drian" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL1); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Drian", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0067 );
-		//SetEndCondDialog( "MaDa_Rankashu", "Cell" );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KEYPIECE1, 1, -1, -1, QUEST_DESTINATION_ID_0068 );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KEYPIECE2, 1, -1, -1, QUEST_DESTINATION_ID_0068 );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KEYPIECE3, 1, -1, -1, QUEST_DESTINATION_ID_0068 );
@@ -3237,7 +3231,6 @@
 		QuestItem(MI_DU_DKKEAKOON8, II_SYS_SYS_QUE_KEYPIECE3, 900000000, 1);
 		// 보상
 		SetEndRewardHide( 1 ); 
-		//SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_NEVILPRISON, 1 ); 
 		SetEndRewardGold( 100000, 100000 );
 		SetEndRewardExp( 10000000, 10000000 );	
 		SetHeadQuest( 6053 );	
@@ -3319,12 +3312,10 @@
 		
 		SetCharacter( "DuDk_Drian" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetEndCondCharacter( "DuDk_CTRL", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0069 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL2); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetEndCondDialog( "MaDa_Rankashu", "Cell" );
 		// 보상
 		SetEndRewardHide( 1 );
 		SetEndRewardGold( 100000, 100000 );
@@ -3398,7 +3389,6 @@
 	
 		SetCharacter( "DuDk_Nevil" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL3); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
@@ -3489,12 +3479,10 @@
 	
 		SetCharacter( "MaDa_Bernard" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL4); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Bernard", WI_WORLD_MADRIGAL,3826, 4548, QUEST_DESTINATION_ID_0000 );
-		//SetEndCondDialog( "DuDk_Drian", "CARGO" );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID1, 15, -1, -1, QUEST_DESTINATION_ID_0072 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID2, 15, -1, -1, QUEST_DESTINATION_ID_0073 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_ROACHFLUID1, -1);
@@ -3503,7 +3491,6 @@
 		QuestItem(MI_DU_DKROACHFL6, II_SYS_SYS_QUE_ROACHFLUID2, 1000000000, 1);
 		// 보상
 		SetEndRewardHide( 1 ); 
-		//SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_QUE_WAKEROACHWATER, 1); 
 		SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 50000000, 50000000 );	
 		SetHeadQuest( 6053 );	
@@ -3585,13 +3572,10 @@
 		
 		SetCharacter( "MaDa_Bernard" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL5); 
 		SetBeginCondLevel(85, 150);
-		//SetBeginSetAddItem( II_SYS_SYS_QUE_WAKEROACHWATER, 1 );		
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Bernard", WI_WORLD_MADRIGAL,3826, 4548, QUEST_DESTINATION_ID_0000 );
-		//SetEndCondDialog( "DuDk_Drian", "CARGO" );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID3, 10, -1, -1, QUEST_DESTINATION_ID_0074 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID4, 10, -1, -1, QUEST_DESTINATION_ID_0075 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_ROACHFLUID3, -1);
@@ -3717,7 +3701,6 @@
 		
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL6); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
@@ -3726,13 +3709,6 @@
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_CILLIN, -1);
 		// 보상
 		SetEndRewardHide( 1 ); 
-		//SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13,  II_WEA_STA_QURION, 1);
-		//SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD2, 1);  
 		SetEndRewardGold( 50000, 50000 );
 		SetEndRewardExp( 5000000, 5000000 );
 		SetHeadQuest( 6053 );		
@@ -3809,7 +3785,6 @@
 		
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL7); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
@@ -3817,17 +3792,8 @@
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30, -1, -1, QUEST_DESTINATION_ID_0078 );
 		QuestItem(MI_DU_DKTRILLIPY1, II_SYS_SYS_QUE_FAKERIBENUUM, 100000000, 1);
 		QuestItem(MI_DU_DKTRILLIPY2, II_SYS_SYS_QUE_FAKERIBENUUM, 1000000000, 1);
-		//SetEndRemoveItem( 0,  II_SYS_SYS_QUE_CILLIN, 30);
 		// 보상
 		SetEndRewardHide( 1 ); 
-		//SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13,  II_WEA_STA_QURION, 1);
-		//SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD2, 1);  
-		//SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );		
 	}
@@ -3908,7 +3874,6 @@
 		
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL8); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
@@ -3917,12 +3882,6 @@
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_PURERIBENUUM, 10);
 		// 보상 
 		SetEndRewardHide( 1 );
-		//SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13,  II_WEA_STA_QURION, 1);
 		SetEndRewardItem( -1, 0, -1,  II_GEN_JEW_NEC_PURAN, 1);  
 		SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 10000000, 10000000 );	
@@ -4005,7 +3964,6 @@
 	
 		SetCharacter( "MaDa_Nein" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetBeginCondKarmaPoint( 1, -2000 );
 		SetBeginCondPreviousQuest( 2, QUEST_DUDK_VOL9); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
@@ -4018,14 +3976,7 @@
 		QuestItem(MI_DU_DKTRILLIPY4, II_SYS_SYS_QUE_TRIDUUM, 1000000000, 1);
 		// 보상 
 		SetEndRewardHide( 1 );
-		//SetEndRewardItem( -1, 0, 6, II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13,  II_WEA_STA_QURION, 1);
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_QUE_PURERIBENUUM, 10);  
-		//SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );		
 	}
@@ -4121,20 +4072,8 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondDialog( "MaDa_Bernard", "IDCARD" );
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
-		//SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30);
-		//SetEndRemoveItem( 0,  II_SYS_SYS_QUE_FAKERIBENUUM, 30);
-		//SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_TRIDUUM, 20);
-		//SetEndRemoveItem( 1,  II_SYS_SYS_QUE_TRIDUUM, 20);
 		// 보상 
 		SetEndRewardHide( 1 );
-		//SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13,  II_WEA_STA_QURION, 1);
-		//SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_QUE_PURERIBENUUM, 10);  
-		//SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );		
 	}
@@ -4213,24 +4152,12 @@
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL11); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
-		//SetEndCondDialog( "MaDa_Bernard", "아이디 카드" );
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
-		//SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30);
-		//SetEndRemoveItem( 0,  II_SYS_SYS_QUE_FAKERIBENUUM, 30);
-		//SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_TRIDUUM, 20);
-		//SetEndRemoveItem( 1,  II_SYS_SYS_QUE_TRIDUUM, 20);
 		SetEndCondKillNPC( 0, MI_WATANGKA3, 30, 2795, 3871, QUEST_DESTINATION_ID_0000 );
 		SetEndCondKillNPC( 1, MI_WATANGKA4, 1, 2795, 3871, QUEST_DESTINATION_ID_0000 );
 		// 보상 
 		SetEndRewardHide( 1 );
-		//SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
-		//SetEndRewardItem( -1, 0, 7, II_WEA_AXE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 10,  II_WEA_CHEE_QURION, 1);
-		//SetEndRewardItem( -1, 0, 11,  II_WEA_KNU_QURION, 1);
-		//SetEndRewardItem( -1, 0, 12,  II_WEA_WAN_QURION, 1);
-		//SetEndRewardItem( -1, 0, 13, II_WEA_STA_QURION, 1);
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD3, 1);  
-		//SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 10000000, 10000000 );	
 		SetHeadQuest( 6053 );	
 	}

@@ -479,15 +479,6 @@ MCD_FLARINENOSPLE_NPC1
 	SetParentID( MCD_FLARINE );
 }
 
-/*
-MCD_FLARINENOSPLE_NPC2
-{
-	SetCategory( MCC_NPC_NAME );
-	SetTitle( IDS_PROPMAP_TXT_000018 );	 
-	SetNPCPosition( 6958, 3349 );
-	SetParentID( MCD_FLARINE );
-}
-*/
 
 MCD_FLARINENOSPLE_NPC3
 {
@@ -1722,15 +1713,6 @@ MCD_ELIUN_NPC21
 	SetParentID( MCD_ELLIUN );
 }
 
-/*
-MCD_ELIUN_NPC22
-{
-	SetCategory( MCC_NPC_NAME );
-	SetTitle( IDS_PROPMAP_TXT_000175 );	 
-	SetNPCPosition( 7187, 9143  );
-	SetParentID( MCD_ELLIUN );
-}
-*/
 
 MCD_ELIUN_NPC23
 {

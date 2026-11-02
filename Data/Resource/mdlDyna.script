@@ -43287,17 +43287,6 @@
 	"AtkAtk6-01"      MTI_ATK6_01
 	"AtkAtk7-01"      MTI_ATK7_01
 	"AtkAtk8-01"      MTI_ATK8_01
-/*
-	"GenFIdle1-A"    MTI_FIDLE1_A // new
-	"GenFIdle2-A"    MTI_FIDLE2_A // new
-	"GenFLTurn1-A"   MTI_FLTURN1_A
-	"GenFLTurn2-A"   MTI_FLTURN2_A // new
-	"GenFRTurn1-A"   MTI_FRTURN1_A 
-	"GenFRTurn2-A"   MTI_FRTURN2_A // new
-	"GenFRunning1-A" MTI_FRUNNING1_A // new
-	"GenFRunning2-A" MTI_FRUNNING2_A // new
-	"GenFStand1-A"   MTI_FSTAND1_A
-*/
 	/////////////////////////////
 	// Wand 전투 모드 동작 
 	"AtkStand-02"     MTI_STAND_02
@@ -43333,17 +43322,6 @@
 	"AtkAtk6-01"      MTI_ATK6_02
 	"AtkAtk7-01"      MTI_ATK7_02
 	"AtkAtk8-01"      MTI_ATK8_02
-/*
-	"GenFIdle1-A"    MTI_FIDLE1_A // new
-	"GenFIdle2-A"    MTI_FIDLE2_A // new
-	"GenFLTurn1-A"   MTI_FLTURN1_A
-	"GenFLTurn2-A"   MTI_FLTURN2_A // new
-	"GenFRTurn1-A"   MTI_FRTURN1_A 
-	"GenFRTurn2-A"   MTI_FRTURN2_A // new
-	"GenFRunning1-A" MTI_FRUNNING1_A // new
-	"GenFRunning2-A" MTI_FRUNNING2_A // new
-	"GenFStand1-A"   MTI_FSTAND1_A
-*/
 	//////////////////////////////////
 	// 어시스트 : 치어봉 
 	"AtkStand-03"     MTI_STAND_03
@@ -44257,17 +44235,6 @@
 	"AtkAtk6-01"      MTI_ATK6_01
 	"AtkAtk7-01"      MTI_ATK7_01
 	"AtkAtk8-01"      MTI_ATK8_01
-/*
-	"GenFIdle1-A"    MTI_FIDLE1_A // new
-	"GenFIdle2-A"    MTI_FIDLE2_A // new
-	"GenFLTurn1-A"   MTI_FLTURN1_A
-	"GenFLTurn2-A"   MTI_FLTURN2_A // new
-	"GenFRTurn1-A"   MTI_FRTURN1_A 
-	"GenFRTurn2-A"   MTI_FRTURN2_A // new
-	"GenFRunning1-A" MTI_FRUNNING1_A // new
-	"GenFRunning2-A" MTI_FRUNNING2_A // new
-	"GenFStand1-A"    MTI_FSTAND1_A
-*/
 	/////////////////////////////
 	// Wand 전투 모드 동작 
 	"AtkStand-02"     MTI_STAND_02
@@ -44303,17 +44270,6 @@
 	"AtkAtk6-01"      MTI_ATK6_02 // 없어서 중복 
 	"AtkAtk7-01"      MTI_ATK7_02 // 없어서 중복 
 	"AtkAtk8-01"      MTI_ATK8_02 // 없어서 중복 
-/*
-	"GenFIdle1-A"    MTI_FIDLE1_A // new
-	"GenFIdle2-A"    MTI_FIDLE2_A // new
-	"GenFLTurn1-A"   MTI_FLTURN1_A
-	"GenFLTurn2-A"   MTI_FLTURN2_A // new
-	"GenFRTurn1-A"   MTI_FRTURN1_A 
-	"GenFRTurn2-A"   MTI_FRTURN2_A // new
-	"GenFRunning1-A" MTI_FRUNNING1_A // new
-	"GenFRunning2-A" MTI_FRUNNING2_A // new
-	"GenFStand1-A"    MTI_FSTAND1_A
-	*/
 	//////////////////////////////////
 	// 어시스트 : 치어봉 
 	"AtkStand-03"     MTI_STAND_03
@@ -45103,42 +45059,6 @@
 	"GenAtk1-03"      MTI_ATK7_06
 	"GenAtk1-03"      MTI_ATK8_06
 
-/*
-	//////////////////////////////////
-	// 어시스트 : 너클해머 06
-	"AtkStand-06"     MTI_STAND_06
-	"AtkIdle1-06"     MTI_IDLE1_06
-	"AtkIdle2-06"     MTI_IDLE2_06
-	"AtkWalk-06"      MTI_WALK_06
-	"AtkWalk-06"      MTI_BACK_06
-	"AtkRun-06"       MTI_RUN_06
-	"AtkDmg1-06"      MTI_DMG1_06
-	"AtkDmg2-06"      MTI_DMG2_06
-	"AtkDie1-06"      MTI_DIE1_06 /////////////////////////////
-	"GenDmgLive"      MTI_DMGLIVE_06 // 중복 
-	"GenDmgDie"       MTI_DMGDIE_06 // 중복 
-	"GenDmgFly"       MTI_DMGFLY_06 // 중복 
-	"GenGroggy"       MTI_GROGGY_06 // 중복 
-	"GenJump1"        MTI_JUMP1_06 // 중복 
-	"GenJump2"        MTI_JUMP2_06 // 중복 
-	"GenJump3"        MTI_JUMP  3_06 // 중복 
-	"GenJump4"        MTI_JUMP4_06 // 중복 
-	"GenIn"           MTI_IN_06 // 중복 
-	"GenOut"          MTI_OUT_06 // 중복 
-	"GenSwim"         MTI_SWIM_06 // 중복 
-	"GenSit"          MTI_SIT_06 // 중복 
-	"GenSitStand"     MTI_SITSTAND_06 // đ복 
-	"GenGetUp"        MTI_GETUP_06 // 중복 
-	"AtkAtk1-06"      MTI_ATK1_06
-	"AtkAtk2-06"      MTI_ATK2_06
-	"AtkAtk3-06"      MTI_ATK3_06
-	"AtkAtk4-06"      MTI_ATK4_06
-	"AtkAtk3-06"      MTI_ATK5_06 // 없어서 중복 
-	"AtkAtk6-01"      MTI_ATK6_06 // 없어서 중복 
-	"AtkAtk7-01"      MTI_ATK7_06 // 없어서 중복 
-	"AtkAtk8-01"      MTI_ATK8_06 // 없어서 중복
- 
-*/
 
 	//////////////////////////////////
 	// 나이트 : 양손검 양손도끼 07

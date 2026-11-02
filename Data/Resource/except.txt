@@ -1441,16 +1441,6 @@ LANG_THA
 {
 	ItemProp
 	{
-/*
-		II_SYS_SYS_SCR_FRIENDSUMMON_A
-		{
-			dwSkillReadyType	= 0;
-		}
-		II_SYS_SYS_SCR_FRIENDSUMMON_B
-		{
-			dwSkillReadyType	= 30000;
-		}
-*/
 		II_GEN_FOO_ICE_STRAWBERRYSHAKE_TWN
 		{
 			dwShopAble	=	-1;
@@ -1756,16 +1746,6 @@ LANG_TWN
 {
 	ItemProp
 	{
-/*
-		II_SYS_SYS_SCR_FRIENDSUMMON_A
-		{
-			dwSkillReadyType	= 0;
-		}
-		II_SYS_SYS_SCR_FRIENDSUMMON_B
-		{
-			dwSkillReadyType	= 30000;
-		}
-*/
 		II_CHR_SYS_SCR_SHOUTFULL15
 		{
 			dwLimitLevel1	= 15;
@@ -2006,7 +1986,6 @@ LANG_TWN
 		II_CHR_SYS_SCR_UPCUTSTONE    
 		{
 			worldDrop	=	0;
-//			dwCircleTime	=	1200;
 		}
 		II_SYS_SYS_SCR_BLESSING
 		{

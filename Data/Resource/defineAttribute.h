@@ -4,14 +4,6 @@
 // 가상 아이템 타입 
 #define VT_ITEM                      1
 #define VT_SKILL                     2
-/*
-#define CT_START     1
-#define CT_CIRCLE    2
-#define CT_FINISH    3 
-#define CT_COUNTER   4
-#define CT_BOOSTER   5 
-#define CT_FG        6
-*/
 
 //드랍률 증가 관련 스킬 2차 그룹명 정의
 #define	SK2_DROPRATE_UP	1

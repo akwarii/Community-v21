@@ -259,14 +259,6 @@
 #define	PK_UNICORN		6
 #define PK_MAX			7
 const BYTE	PK_NPC		=	static_cast< BYTE >( -1 );
-// const BYTE	PK_TIGER	=	0;
-// const BYTE	PK_LION		=	1;
-// const BYTE	PK_RABBIT	=	2;
-// const BYTE	PK_FOX		=	3;
-// const BYTE	PK_DRAGON	=	4;
-// const BYTE	PK_GRIFFIN	=	5;
-// const BYTE	PK_UNICORN	=	6;
-// const BYTE	PK_MAX	=	7;
 
 
 // 알 변환 결과에 의해 생성되는 아이템의 타입
