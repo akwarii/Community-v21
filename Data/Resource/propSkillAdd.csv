@@ -1,4 +1,4 @@
-//변수명,명칭(메인스킬define),스킬레벨,최소능력,최대능력,대인 최대 능력,대인 최대 능력,공격속도,타격시 반동,적용확률,대인 적용확률,타운트,적용대상1,적용대상2,적용값1,적용값2,적용변화값1,적용변화값2,참조값 1,참조값 2,참조값 3,발동 마법,마법 확률,대인 마법 확률,필요MP,필요FP,쿨다운,기술 준비시간,기술 시전거리,유지시간,지속피해타임(몇초에 한번씩 피해를 입는가?),지속시간,스킬발동갯수,스킬경험치,현재경험치,콤보스킬타임
+//VariableName,Name(MainSkillDefine),SkillLevel,MinAbility,MaxAbility,MaxAbilityVsPlayer,MaxAbilityVsPlayer,AttackSpeed,HitRecoil,ApplyChance,ApplyChanceVsPlayer,Count,ApplyTarget1,ApplyTarget2,ApplyValue1,ApplyValue2,ApplyChangeValue1,ApplyChangeValue2,ReferenceValue 1,ReferenceValue 2,ReferenceValue 3,TriggerMagic,MagicChance,MagicChanceVsPlayer,RequiredMP,RequiredFP,Cooldown,SkillPreparationTime,SkillCastRange,SustainTime,DamageOverTimeInterval(how often damage is taken, in seconds?),Duration,SkillTriggerCount,SkillExp,CurrentExp,ComboSkillTime
 //dwID,dwName,dwSkillLvl,dwAbilityMin,dwAtkAbilityMax,dwAbilityMinPVP,dwAbilityMaxPVP,dwAttackSpeed,dwDmgShift,nProbability,nProbabilityPVP,dwTaunt,dwDestParam1,dwDestParam2,nAdjParamVal1,nAdjParamVal2,dwChgParamVal1,dwChgParamVal2,dwdestData1,dwdestData2,dwdestData3,dwactiveskill,dwActiveSkillRate,dwActiveSkillRatePVP,dwReqMp,dwRepFp,dwCooldown,dwCastingTime,dwSkillRange,dwCircleTime,dwPainTime,dwSkillTime,dwSkillCount,dwSkillExp,dwExp,dwComboSkillTime
 SA_CLEANHIT_L01,SI_VAG_ONE_CLEANHIT,1,10,11,=,=,150,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,5,=,=,=,=,=,=,=,4,0,600
 SA_CLEANHIT_L02,SI_VAG_ONE_CLEANHIT,2,10,11,=,=,150,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,=,5,=,=,=,=,=,=,=,3,0,600
@@ -2491,13 +2491,13 @@ SA_ELE_SLIPPING02,SI_ELE_STF_SLIPPING,2,=,=,=,=,=,=,100,100,=,DST_CHRSTATE,=,CHS
 SA_ELE_SLIPPING03,SI_ELE_STF_SLIPPING,3,=,=,=,=,=,=,100,100,=,DST_CHRSTATE,=,CHS_SLEEPING,=,20,=,=,=,=,=,=,=,400,=,0,600,=,=,=,54000,=,1,2,600
 SA_ELE_SLIPPING04,SI_ELE_STF_SLIPPING,4,=,=,=,=,=,=,100,100,=,DST_CHRSTATE,=,CHS_SLEEPING,=,25,=,=,=,=,=,=,=,450,=,0,600,=,=,=,57000,=,1,2,600
 SA_ELE_SLIPPING05,SI_ELE_STF_SLIPPING,5,=,=,=,=,=,=,100,100,=,DST_CHRSTATE,=,CHS_SLEEPING,=,30,=,=,=,=,=,=,=,500,=,0,600,=,=,=,60000,=,1,3,600
-//스톰블레이드 홀딩스톰 스킬,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+//Storm Blade Holding Storm skill,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 SA_STORM_HOLDINGSTORM01,SI_STORM_DOUBLE_HOLDINGSTORM,1,=,=,=,=,=,=,100,100,=,DST_SPEED,=,0,=,0,=,=,=,=,=,=,=,=,100,0,600,=,=,=,48000,=,1,1,600
 SA_STORM_HOLDINGSTORM02,SI_STORM_DOUBLE_HOLDINGSTORM,2,=,=,=,=,=,=,100,100,=,DST_SPEED,=,0,=,0,=,=,=,=,=,=,=,=,150,0,600,=,=,=,51000,=,1,1,600
 SA_STORM_HOLDINGSTORM03,SI_STORM_DOUBLE_HOLDINGSTORM,3,=,=,=,=,=,=,100,100,=,DST_SPEED,=,0,=,0,=,=,=,=,=,=,=,=,200,0,600,=,=,=,54000,=,1,2,600
 SA_STORM_HOLDINGSTORM04,SI_STORM_DOUBLE_HOLDINGSTORM,4,=,=,=,=,=,=,100,100,=,DST_SPEED,=,0,=,0,=,=,=,=,=,=,=,=,250,0,600,=,=,=,57000,=,1,2,600
 SA_STORM_HOLDINGSTORM05,SI_STORM_DOUBLE_HOLDINGSTORM,5,=,=,=,=,=,=,100,100,=,DST_SPEED,=,0,=,0,=,=,=,=,=,=,=,=,300,0,600,=,=,=,60000,=,1,3,600
-//문자석 스킬,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+//Rune stone skill,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 SA_SKILL_BARUNA_WEA_HPRUNE01,SI_SKILL_BARUNA_WEA_HPRUNE,1,=,=,=,=,=,=,=,=,=,DST_HEAL_HP_RATE,=,10000,=,=,=,=,=,=,=,=,=,=,=,=,600,=,=,=,=,=,1,1,600
 SA_SKILL_BARUNA_WEA_FPRUNE01,SI_SKILL_BARUNA_WEA_FPRUNE,1,=,=,=,=,=,=,=,=,=,DST_HEAL_FP_RATE,=,10000,=,=,=,=,=,=,=,=,=,=,=,=,600,=,=,=,=,=,1,1,600
 SA_SKILL_BARUNA_WEA_MPRUNE01,SI_SKILL_BARUNA_WEA_MPRUNE,1,=,=,=,=,=,=,=,=,=,DST_HEAL_MP_RATE,=,10000,=,=,=,=,=,=,=,=,=,=,=,=,600,=,=,=,=,=,1,1,600

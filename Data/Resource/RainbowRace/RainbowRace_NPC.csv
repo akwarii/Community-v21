@@ -1,4 +1,4 @@
-// NPC ÀÎµ¦½º,NPC ÀÌ¸§,¿ùµå ÀÎµ¦½º,ÁÂÇ¥,,
+// NPC index,NPC name,World index,Coordinates,,
 MI_NPC_RAINBOWNPC01,MaFl_RainbowRed,WI_WORLD_MADRIGAL,9460,150,4540
 MI_NPC_RAINBOWNPC02,MaFl_RainbowOrange,WI_WORLD_MADRIGAL,8314,190,1888
 MI_NPC_RAINBOWNPC03,MaFl_RainbowYellow,WI_WORLD_MADRIGAL,7197,182,4046

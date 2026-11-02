@@ -1,22 +1,22 @@
 tOccupationShopItem = {}
 -------------------------------------------------------------
---- 세율 변경 시간 체크 함수 --------------------------------
+--- Tax rate change time check function --------------------------------
 -------------------------------------------------------------
-function CheckChangeTime( strDate )	-- strDate 는 가장 최근에 세율이 적용된 시간
+function CheckChangeTime( strDate )	-- strDate is the time the tax rate was most recently applied
 	local strNowDate = os.date("%a %H:%M")
-	local nNowDate = tonumber( GetNowDate() )	-- 현재 날짜 및 시간 
-	local nNextDate = tonumber( GetNextDate( strDate ) ) -- 다음 적용될 날짜 및 시간 
+	local nNowDate = tonumber( GetNowDate() )	-- Current date and time 
+	local nNextDate = tonumber( GetNextDate( strDate ) ) -- Next date and time to apply 
 			
-	if( ChangeTaxTime == strNowDate ) then	-- ChangeTaxTime에 설정한 시간이면 변경
+	if( ChangeTaxTime == strNowDate ) then	-- Change if it is the time set in ChangeTaxTime
 		return true, tostring( nNowDate )
-	elseif( nNowDate >= nNextDate  ) then	-- 다음 적용할 시간이 지났으면 변경
-		return true, tostring( nNowDate )	-- (ChangeTaxTime에 군주가 아직 설정되지 않은 경우)
+	elseif( nNowDate >= nNextDate  ) then	-- Change if the next application time has passed
+		return true, tostring( nNowDate )	-- (If the ruler has not yet been set in ChangeTaxTime)
 	end
 	
 	return false, tostring( nNowDate )
 end
 
-function CheckPayTime()	-- 세금 지급시간
+function CheckPayTime()	-- Tax payment time
 	if( PayTime == os.date("%H:%M") ) then
 		return true
 	end
@@ -28,7 +28,7 @@ function GetNowDate()
 end
 
 ----------------------------------------------------------------
--- 여기부터는 lua에서만 사용하는 함수 ------------------
+-- From here on, functions used only in Lua ------------------
 ----------------------------------------------------------------
 function GetNextDate( strDate )
 	local nYear = tonumber( string.sub( strDate, 1, 4 ) )
@@ -37,7 +37,7 @@ function GetNextDate( strDate )
 	
 	local nWDay, nHour, nMin = GetCheckTime()
 	
-	-- 다음 적용될 날짜를 구한다.(strDate로 부터 다음 설정 시간)
+	-- Get the next date to apply. (next set time from strDate)
 	local temp = os.date( "*t", os.time{year=nYear, month=nMonth, day=nDay, hour=nHour, min=nMin} )
 	if( temp.wday >= nWDay ) then
 		temp.day = temp.day + ( 7 - ( temp.wday - nWDay ) )

@@ -1,9 +1,9 @@
 --[[
-m_nMaxCreateNum 	= n		-- 최대 생성 몬스터 갯수
---	 아이템ID,  자동소멸시간
+m_nMaxCreateNum = n -- Maximum number of monsters to create
+-- Item ID, Auto-despawn time
 AddItem( strItemId, dwKeepTime )	-- dwKeepTime -> SEC( n ) or MIN( n )
 --{
---		    몬스터ID,	  생성확률
+-- Monster ID, Spawn probability
 	AddMonster( strMonsterId, nProbability )
 	...
 --}

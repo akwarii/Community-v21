@@ -1,10 +1,10 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\BarunaNpcFunc.lua" )
 --------------------------------------------------------------------
 
---		레벨,	누적 경험치,	추가 제련 성공률% (%값은 n/10000)
+--		Level, Cumulative EXP, Additional refine success rate % (the % value is n/10000)
 AddBarunaLevel(	1,	100,		50	)	
 AddBarunaLevel(	2,	350,		100	)
 AddBarunaLevel(	3,	900,		250	)
@@ -12,7 +12,7 @@ AddBarunaLevel(	4,	2050,		400	)
 AddBarunaLevel(	5,	4400,		500	)
 
 
---					제련레벨,	성공경험치,	실패경험치,	감소경험치
+--					Refine level, Success EXP, Failure EXP, Reduced EXP
 AddBarunaNPCExpEnchantGeneral(		1,		1,		0,		0	)
 AddBarunaNPCExpEnchantGeneral(		2,		1,		0,		0	)
 AddBarunaNPCExpEnchantGeneral(		3,		4,		1,		1	)
@@ -35,7 +35,7 @@ AddBarunaNPCExpEnchantGeneral(		19,		43,		4,		4	)
 AddBarunaNPCExpEnchantGeneral(		20,		44,		4,		4	)
 
 
---					제련레벨,	성공경험치,	실패경험치,	감소경험치
+--					Refine level, Success EXP, Failure EXP, Reduced EXP
 AddBarunaNPCExpEnchantAttribute(	1,		1,		0,		0	)
 AddBarunaNPCExpEnchantAttribute(	2,		1,		0,		0	)
 AddBarunaNPCExpEnchantAttribute(	3,		4,		1,		1	)
@@ -58,7 +58,7 @@ AddBarunaNPCExpEnchantAttribute(	19,		43,		4,		4	)
 AddBarunaNPCExpEnchantAttribute(	20,		44,		4,		4	)
 
 
---				각성사이즈,	성공경험치,	취소경험치,	감소경험치
+--				Awakening size, Success EXP, Cancel EXP, Reduced EXP
 AddBarunaNPCExpRandomOption(	1,		1,		0,		0	)
 AddBarunaNPCExpRandomOption(	2,		1,		0,		0	)
 AddBarunaNPCExpRandomOption(	3,		2,		0,		0	)

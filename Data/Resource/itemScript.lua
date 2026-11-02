@@ -3,7 +3,7 @@ DST_DEX = 2
 DST_INT = 3
 DST_STA = 4 
 
--- II_WEA_SWO_LONG(23¹ø) ÀåÂø ÇÔ¼ö
+-- II_WEA_SWO_LONG (No. 23) equip function
 function F23_equip( pMover )
 	Trace( "LONG ¼Òµå ÀåÂø" )
 	
@@ -11,7 +11,7 @@ function F23_equip( pMover )
 	return 1
 end
 
--- II_WEA_SWO_LONG(23¹ø) Å»Âø ÇÔ¼ö
+-- II_WEA_SWO_LONG (No. 23) unequip function
 function F23_unequip( pMover )
 	Trace( "LONG ¼Òµå Å»Âø" )
 	ResetDestParam( pMover, DST_STR, 3 );

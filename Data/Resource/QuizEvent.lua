@@ -1,36 +1,36 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\QuizEventFunc.lua" )
 --------------------------------------------------------------------
 
--- !!! trans server, world server 모두 동일하게 셋팅 !!! -----------
+-- !!! Set identically on both the trans server and the world server !!! -----------
 
 
--- 자동 실행 여부( true or false )
+-- Auto start ( true or false )
 AutoMode		=	false
 
--- 퀴즈 타입( OX : TYPE_OX, 객관식 : TYPE_4C )
+-- Quiz type ( OX : TYPE_OX, multiple choice : TYPE_4C )
 QuizType		=	TYPE_4C
 
--- 진행 채널( 자동 모드 일때 0 으로 셋팅시 모든 채널 진행, 수동 모드에선 셋팅에 영향 안받음 )
+-- Channel to run ( in auto mode, 0 runs on all channels; unaffected by this setting in manual mode )
 QuizChannel		=	01
 
--- 진행 NPC설정
+-- Host NPC settings
 SetNPC( "MI_MAFL_ETE", "MaFl_Ete", 6960, 100, 3320 )
 
 --------------------------------------------------------------------
--- 진행 시간 -------------------------------------------------------
+-- Run time -------------------------------------------------------
 --------------------------------------------------------------------
-EntranceTime		=	MIN(10)		-- 입장 시간
-WaitTime		=	SEC(5)		-- 대기 시간
-QuestionTime		=	SEC(15)		-- 문제 풀이 시간
-AnswerTime		=	SEC(5)		-- 정답 공개 시간
-WatchingZoneOpenTime	=	MIN(3)		-- 대기존 개방 시간
-CloseWaitTime		=	MIN(3)		-- 퀴즈 이벤트 종료 대기 시간
+EntranceTime		=	MIN(10)		-- Entry time
+WaitTime		=	SEC(5)		-- Wait time
+QuestionTime		=	SEC(15)		-- Question answering time
+AnswerTime		=	SEC(5)		-- Answer reveal time
+WatchingZoneOpenTime	=	MIN(3)		-- Waiting zone open time
+CloseWaitTime		=	MIN(3)		-- Quiz event end wait time
 
 --------------------------------------------------------------------
--- 우승 상품 -------------------------------------------------------
+-- Winner prize -------------------------------------------------------
 --------------------------------------------------------------------
-PrizeItemId		=	"II_SYS_SYS_SCR_BXLEAGENDG01"	-- 아이템ID
-PrizeItemNum		=	1				-- 갯수
+PrizeItemId		=	"II_SYS_SYS_SCR_BXLEAGENDG01"	-- Item ID
+PrizeItemNum		=	1				-- Count

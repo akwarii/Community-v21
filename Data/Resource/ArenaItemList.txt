@@ -1,4 +1,4 @@
-//아이템 이름	개수
+//Item name Count
 //dwItemIndex	bCount
 II_ARM_S_CLO_TAEGUK	1
 II_WEA_SEC_ACR_ARROW	9999

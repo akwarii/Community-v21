@@ -1,13 +1,13 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\ItemAbilityPropertyFunc.lua" )
 --------------------------------------------------------------------
 
 --------------------------------------------------------------------
--- 속성 제련 -------------------------------------------------------
+-- Attribute refining -------------------------------------------------------
 --------------------------------------------------------------------
---	일반 속성 제련		제련값,		데미지증가율,	방어력증가율,	속성보정증가율  (제련값을 제외한 모든값은 n/10000)
+--	Normal attribute refine: refine value, damage increase rate, defense increase rate, attribute correction increase rate (all values except the refine value are n/10000)
 AddGeneralGradeAttributeProp(	1,		200,		200,		500	)
 AddGeneralGradeAttributeProp(	2,		221,		221,		522	)
 AddGeneralGradeAttributeProp(	3,		256,		256,		560	)
@@ -30,7 +30,7 @@ AddGeneralGradeAttributeProp(	19,		2726,		2726,		3207	)
 AddGeneralGradeAttributeProp(	20,		3000,		3000,		3500	)
 
 
---	바루나 속성 제련	제련값,		데미지증가율,	방어력증가율,	속성보정증가율  (제련값을 제외한 모든값은 n/10000)
+--	Baruna attribute refine: refine value, damage increase rate, defense increase rate, attribute correction increase rate (all values except the refine value are n/10000)
 AddBarunaGradeAttributeProp(	1,		200,		200,		500	)
 AddBarunaGradeAttributeProp(	2,		221,		221,		522	)
 AddBarunaGradeAttributeProp(	3,		256,		256,		560	)

@@ -1,26 +1,26 @@
 
 #pragma once
 
-// 이 파일은 마드리갈의 대륙을 정의합니다
-// 이 파일은 대륙이 추가될경우  대륙이름과 Index가 (미리)정의되어야 합니다.
-// 대륙이 정의될경우 이름규칙을 꼭 지켜야 합니다. ( 접두사 CONT_ )
+// This file defines the continents of Madrigal
+// When a continent is added, its continent name and Index must be defined (in advance) in this file.
+// When defining a continent, the naming rule must be followed. ( prefix CONT_ )
 
 #define CONT_NODATA			0
 
-#define CONT_FLARIS			1	// 플라리스 
-#define CONT_SAINTMORNING	2 // 세인트모닝
-#define CONT_RICIS			3 // 리시스의 정원
-#define CONT_ESTIA			4 // 이스티아 캐니언
-#define CONT_EAST			15 // 동부 : ( 15 > n ) -> 동부 각 대륙
+#define CONT_FLARIS			1	// Flaris 
+#define CONT_SAINTMORNING	2 // Saint Morning
+#define CONT_RICIS			3 // Lisis Garden
+#define CONT_ESTIA			4 // Istia Canyon
+#define CONT_EAST			15 // East : ( 15 > n ) -> each eastern continent
 
-#define CONT_DARKON12		241 // 다콘 1, 2
-#define CONT_DARKON3		242 // 다콘 3
-#define CONT_HARMONIN		243 // 하르모닌
-#define CONT_KAILLUN		244 // 카일룬초원
-#define CONT_BAHARA			245 // 바하라사막
-#define CONT_WEST			240 // 서부 : ( n > 240 ) -> 서부 각 대륙
+#define CONT_DARKON12		241 // Darkon 1, 2
+#define CONT_DARKON3		242 // Darkon 3
+#define CONT_HARMONIN		243 // Harmonin
+#define CONT_KAILLUN		244 // Kailun Grassland
+#define CONT_BAHARA			245 // Bahara Desert
+#define CONT_WEST			240 // West : ( n > 240 ) -> each western continent
 
-#define CONT_ALL			255 // 군주
+#define CONT_ALL			255 // Lord
 
 
 

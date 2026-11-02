@@ -1,7 +1,7 @@
-// ABILITY 적용 DST
-// 적용 DST 추가 가능, 보석 추가 가능
+// ABILITY applied DST
+// Applied DST can be added, gems can be added
 
-// 	기본보석아이템ID	기능보석아이템ID	1개	2개	3개	4개	5개
+// 	Base gem item ID | Function gem item ID | 1 | 2 | 3 | 4 | 5
 
 ABILITY	DST_HP_MAX
 {
@@ -87,10 +87,10 @@ ABILITY	DST_INT
 	II_GEN_MAT_DIAMOND	II_GEN_MAT_DIAMOND09	13	25	38	50	75
 }
 
-//아이템 레벨에 따른 보석 종류
+//Gem types by item level
 LEVEL_GEM
 {	
-	//아이템ID		최소	최대레벨
+	//Item ID | | Min | Max level
 	II_GEN_MAT_TOPAZ	60	70
 	II_GEN_MAT_RUBY		71	85
 	II_GEN_MAT_SAPPHIRE	86	100

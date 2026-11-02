@@ -1,4 +1,4 @@
-//단계	단계최소값	단계최대값	보정치
+//Stage Stage min value Stage max value Correction value
 //dwgrade	dwGradePointMin	dwGradePointMax	dwMadrigalAddLevel
 0,0,9999,0
 1,10000,22499,0

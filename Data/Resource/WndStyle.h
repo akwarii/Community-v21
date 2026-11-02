@@ -16,31 +16,31 @@
 #define WTYPE_TEXT      12
 
 
-// 윈도 스타일 
-#define WBS_MOVE            0x00010000L // 이동가능한 윈도 
-#define WBS_CHILD           0x00020000L // 버튼 같은 차일드 
-#define WBS_NODRAWFRAME     0x00040000L // 기본 윈도
-#define WBS_MODAL           0x00080000L // 다이얼로그 윈도 
-#define WBS_MANAGER         0x00100000L // 플레임 윈도. 바닥에 깔리는 것들 
-#define WBS_NOFRAME         0x00200000L // 테두리가 없다. 함수는 호출하지만 그리지도 않는다. 클라이언트 윈도 사이즈와 전체 윈도 사이즈가 같다.
-#define WBS_SOUND           0x00400000L // 열때 사운드출력 
-//#define WBS_NOCLING         0x00800000L // 가장자리에 달라붙지 않게 하기 
-#define WBS_CHILDFRAME      0x00800000L // 차일드는 차일든데 프레임이 있다. 이건 특별한 경운데, 윈도 안에 또다른 애플렛이 붙을 경우라던가 하는 경우 
-#define WBS_KEY             0x01000000L // 키보드 관련 기능 먹게 하기 
-#define WBS_CAPTION         0x02000000L // 프레임을 그릴 것인지 여부 
-#define WBS_DOCKING         0x04000000L // 프레임이 도킹된  윈도
-#define WBS_POPUP           0x08000000L // 매뉴 
-#define WBS_TOPMOST         0x10000000L // 언제나 최상위 윈도가 된다.
+// Window style 
+#define WBS_MOVE            0x00010000L // Movable window 
+#define WBS_CHILD           0x00020000L // Child like a button 
+#define WBS_NODRAWFRAME     0x00040000L // Basic window
+#define WBS_MODAL           0x00080000L // Dialog window 
+#define WBS_MANAGER         0x00100000L // Frame window. Things laid on the bottom 
+#define WBS_NOFRAME         0x00200000L // No border. Functions are called but nothing is drawn. The client window size equals the full window size.
+#define WBS_SOUND           0x00400000L // Play sound when opened 
+//#define WBS_NOCLING 0x00800000L // Prevent sticking to the edges 
+#define WBS_CHILDFRAME      0x00800000L // A child, but with a frame. This is a special case, such as when another applet is attached inside a window 
+#define WBS_KEY             0x01000000L // Enable keyboard-related functions 
+#define WBS_CAPTION         0x02000000L // Whether to draw the frame 
+#define WBS_DOCKING         0x04000000L // Window with a docked frame
+#define WBS_POPUP           0x08000000L // Menu 
+#define WBS_TOPMOST         0x10000000L // Always becomes the topmost window.
 #define WBS_VSCROLL         0x20000000L //
 #define WBS_HSCROLL         0x40000000L //
 //#define WBS_DROPICON        0x80000000L // 
 #define WBS_NOFOCUS         0x80000000L // 
 
-//#define WBS_DOCKSTATION     0x00000800L // 도킹 스테이션 윈도 (이곳에 WBS_DOCKING 윈도가 도킹한다)
-//#define WBS_DOCKED          0x00001000L // 클라이언트에 도킹된 윈도
-//#define WBS_DOCKABLE        0x00002000L // 클라이언트에 도킹할 수 있는 윈도 
+//#define WBS_DOCKSTATION 0x00000800L // Docking station window (WBS_DOCKING windows dock here)
+//#define WBS_DOCKED 0x00001000L // Window docked to the client
+//#define WBS_DOCKABLE 0x00002000L // Window that can dock to the client 
 
-// 스태틱 콘트롤 스타일 
+// Static control style 
 #define WSS_GROUPBOX     0x00000001L
 #define WSS_PICTURE      0x00000002L
 #define WSS_MONEY        0x00000004L
@@ -52,11 +52,11 @@
 #define	WSS_ALIGNVCENTER 0x00000040L
 
 //added by gmpbigsun
-#define WSS_NOPICKUP		0x00000080L		//스태틱인경우 pickup대상에서 제외시킨다 ( no tile방식에서 )
-#define WSS_TORIGHT_AXISX	0x00000100L		// 오른쪽으로 움직이는 text
-#define WSS_TOLEFT_AXISX	0x00000200L		// 왼쪽으로 움직이는 text
+#define WSS_NOPICKUP		0x00000080L		//If static, exclude from pickup targets ( in the no tile method )
+#define WSS_TORIGHT_AXISX	0x00000100L		// Text moving to the right
+#define WSS_TOLEFT_AXISX	0x00000200L		// Text moving to the left
 
-// 버튼 스타일 
+// Button style 
 #define WBS_TEXT            0x00000001L
 #define WBS_SPRITE          0x00000002L 
 #define WBS_RADIO           0x00000004L
@@ -69,7 +69,7 @@
 #define WBS_PUSHLIKE        0x00000200L
 #define WBS_NOMENUICON      0x00000400L
 
-// 스크롤바 스타일 
+// Scrollbar style 
 #define WBS_HORI            0x00000001L
 #define WBS_VERT            0x00000002L
 /*

@@ -1,49 +1,49 @@
 -----------------------------------------------------------------------------------------
 -- Begin Script -------------------------------------------------------------------------
 -----------------------------------------------------------------------------------------
--- 루아 스크립트는 "//" 대신 "--"를 사용하여 주석처리 한다.
--- 블럭 주석은 "/*, */"대신 "--[[, --]]"를 사용한다.
+-- In Lua scripts, comments use "--" instead of "//".
+-- Block comments use "--[[, --]]" instead of the C-style block comment markers.
 -----------------------------------------------------------------------------------------
 
--- 최소 참가 PENYA 설정
+-- Set minimum PENYA to participate
 MinJoinPenya = 			110000000
 
--- 최소 참가 길드 레벨 설정
+-- Set minimum guild level to participate
 MinGuildLevel =			20
 
--- 최소 참여 길드 개수
+-- Minimum number of participating guilds
 MinJoinGuild =			2
 
--- 최대 전쟁을 할수 있는 길드 개수
+-- Maximum number of guilds that can war
 MaxJoinGuild =			8
 
--- 최소 참가 인원
+-- Minimum number of participants
 MinJoinPlayer = 		6
 
--- 최대 참가 인원
+-- Maximum number of participants
 MaxJoinPlayer =			11
 
--- 최소 참가 레벨
+-- Minimum participation level
 MinJoinPlayerLevel =	30
 
--- 대전한 참가자들의 최대 생명수
+-- Maximum lives of combat participants
 PlayerLife =			1
 
--- 참가 취소 시 돌려주는 페냐 %
+-- Penya % returned on cancelling participation
 CancelReturnRate =		80
 
--- 입찰 실패 시 돌려주는 페냐 %
+-- Penya % returned on a failed bid
 FailReturnRate =		98
 
--- 참가자 작성 시간(msec)
+-- Participant registration time(msec)
 MemberLineUpTime =		3600000
 
 REWARD_ITEM = "II_CHP_RED"
 
 
-OPENTIME = {} -- 초기화(수정 금지)
--- 자동 오픈 시간 설정( 요일 순서로, index는 1부터 시작, 시간은 2자리로[예 - 07:08] )
--- 요일 순서 - Sun, Mon, Tue, Wed, Thu, Fri, Sat : 대소문자 구분함, 가장 빠른 요일이 index 1에 배정.
+OPENTIME = {} -- Initialization (do not modify)
+-- Set auto open time ( in day-of-week order, index starts at 1, time in 2 digits [e.g. 07:08] )
+-- Day order - Sun, Mon, Tue, Wed, Thu, Fri, Sat : case-sensitive, the earliest day is assigned index 1.
 OPENTIME[1] = "Sat 17:00"
 
 
@@ -66,7 +66,7 @@ function CheckOpenTime()
 	return 0
 end
 
--- 남은 시간 __WORLDSERVER
+-- Remaining time __WORLDSERVER
 function GetRemainNextTime()
 	if( #OPENTIME == 0 ) then 
 		return 0
@@ -90,13 +90,13 @@ function GetRemainNextTime()
 		end
 	end
 	
-	-- 다음이 없으면...
+	-- If there is no next...
 	local a, b, c = GetWeekDayStrToNum( OPENTIME[1] )
 	
 	return ((7-nNowDay+a)*24*3600)+((b-nNowHour)*3600)+((c-nNowMin)*60)-nNowSec
 end
 
--- 요일을 수치화
+-- Convert the day of week to a number
 function GetWeekDayStrToNum( strTime )
 	local a = 0
 	local nTemp1, nTemp2 = string.find(strTime, "%d%d:")

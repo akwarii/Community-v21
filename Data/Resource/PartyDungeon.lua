@@ -1,5 +1,5 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\InstanceDungeonBase.lua" )
 --------------------------------------------------------------------
@@ -25,7 +25,7 @@ AddDungeon( "WI_DUNGEON_FL_MAS" )
 	SetClass( CLASS_NORMAL, CLASS_MASTER, CLASS_HERO, CLASS_LEGEND_HERO )
 	SetLevel( 80, 300 )
 	SetCoolTime( MIN(1) )
-	SetTeleportPos( ID_NORMAL, 695, 90, 684 ) -- 정의하지 않으면 맵에서 설정한 좌표로 이동한다.
+	SetTeleportPos( ID_NORMAL, 695, 90, 684 ) -- if not defined, moves to the coordinates set in the map.
 	SetTeleportPos( ID_MIDBOSS, 695, 90, 684 )
 	SetTeleportPos( ID_BOSS, 695, 100, 684 )
 	SetMonster( ID_NORMAL, "MI_CAITSITH04_1", false, 695, 90, 684 )
@@ -190,7 +190,7 @@ AddDungeon( "WI_WORLD_COLOSSEUM", DUNGEON_LEVEL_NORMAL )
 	
 
 
-	--있으면 메세지
+	--Message if present
 	SetAutoStart_WaitingTick( MIN(3) )		
 	SetStartStage_WaitingTick( SEC(30) )
 	SetComplete_WaitingTick( MIN(5) )
@@ -223,7 +223,7 @@ AddDungeon( "WI_WORLD_COLOSSEUM", DUNGEON_LEVEL_HARD )
 
 	SetRandomMonster( "MI_GPOTATO01", MIN(30), true, 1291, 100, 1231 )
 
-	--있으면 메세지
+	--Message if present
 	SetAutoStart_WaitingTick( MIN(3) )		
 	SetStartStage_WaitingTick( SEC(30) )
 	SetComplete_WaitingTick( MIN(5) )

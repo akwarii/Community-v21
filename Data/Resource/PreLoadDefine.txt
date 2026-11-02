@@ -1,6 +1,6 @@
-// COMMON - 서버,클라 공용
-// SERVER - 서버에서만 사용
-// CLIENT - 클라에서만 사용
+// COMMON - shared by server and client
+// SERVER - used by the server only
+// CLIENT - used by the client only
 
 COMMON	"define.h"
 COMMON	"defineAttribute.h"

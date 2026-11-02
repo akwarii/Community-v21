@@ -179,7 +179,7 @@ MCD_ELLIUN
 	SetParentID( MCD_TOWN );
 }
 
-//던전 지도
+//Dungeon Map
 MCD_OMINOUS01
 {
 	SetCategory( MCC_MAP_NAME );
@@ -439,7 +439,7 @@ MCD_WdRhisisruins01
 }
 
 
-//유료 지역
+//Paid Area
 
 MCD_CORALICELAND
 {
@@ -470,7 +470,7 @@ MCD_DARKRARTESIA
 	SetParentID( MCD_CASHAREA );
 }
 
-// 플라리스 마을
+// Flaris Town
 MCD_FLARINENOSPLE_NPC1
 {
 	SetCategory( MCC_NPC_NAME );

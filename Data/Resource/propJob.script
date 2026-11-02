@@ -1,5 +1,5 @@
-//	직업에	따른	property를	설정하는	파일													
-//	공속	MaxHP관련	MaxMP관련	MaxFP관련	물리방어력관련	hp회복률관련	mp회복률관련	fp회복률관련	SWD	AXE	STAFF	STICK	KNUCKLE	WAND	BLOCKING	YOYO	CRITICAL	ICON
+//	File that sets properties according to job													
+//	Attack Speed MaxHP Related MaxMP Related MaxFP Related Physical Defense Related HP Recovery Rate Related MP Recovery Rate Related FP Recovery Rate Related SWD AXE STAFF STICK KNUCKLE WAND BLOCKING YOYO CRITICAL ICON
 JOB_VAGRANT	75	0.9	0.3	0.3	1	1.2	0.5	0.5	4.5	5.5	0.8	3	5	6	0.2	4.2	1	JobVagrant
 JOB_MERCENARY	80	1.5	0.5	0.7	1.35	1.6	0.5	1	4.5	5.5	0.8	3	5	6	0.8	4.2	1	JobMercenary
 JOB_ACROBAT	75	1.4	0.5	0.5	1.4	1.7	0.5	0.5	4.5	5.5	0.8	3	5	6	0.5	4.2	1	JobAcrobat

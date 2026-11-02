@@ -1,19 +1,19 @@
-// 모든 확률 - n/1000000
+// All probabilities - n/1000000
 
-// 보석 합성 확률
+// Gem synthesis probability
 SET_GEM		900000  // 90%
-// 보석 제거 확률
+// Gem removal probability
 REMOVE_GEM	1000000 // 100%
 
-// 일반->유니크 아이템으로 변환 확률
+// Probability of converting normal -> unique item
 GENERAL2UNIQUE	20000 //2%
-// 유니크->얼터멋 아이템으로 변환 확률
+// Probability of converting unique -> ultimate item
 UNIQUE2ULTIMATE 20000 //2%
 
-//보석 생성 확률 및 갯수
+//Gem creation probability and count
 MAKE_GEM
 {
-	//	일반확률	일반갯수	유니크 확률	유니크 갯수
+	//	Normal probability | Normal count | Unique probability | Unique count
 	0	  50000		1		100000		1
 	1	 100000		1		200000		1
 	2	 150000		1		300000		1
@@ -27,7 +27,7 @@ MAKE_GEM
 	10	1000000		20		1000000		40
 }
 
-//얼터멋 제련 확률
+//Ultimate refining probability
 ULTIMATE_ENCHANT
 {
 	1	111000 //11%

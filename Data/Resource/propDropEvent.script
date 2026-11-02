@@ -1,38 +1,38 @@
 
 /*
 /*
-이 스크립트는 모든 몬스터에게 떨어뜨릴 아이템을 설정하는 곳이다.
-형식은 propMoverEx.script에서 사용하는 Dropitem()과 같은 형식으로 사용한다.
-최대개수는 해당 몬스터의 Dropitem() 개수와 연계되므로 특정레벨에 너무 많은
-Dropitem()을 설정하면 안됨 이 아이템 드랍은 propMoverEx.script와 같이 
-몬스터와 캐릭터의 레벨을 비교하여 몬스터의 레벨이 낮을 경우 확률을 감소시킨다.
+This script is where the items dropped by all monsters are set.
+The format is the same as Dropitem() used in propMoverEx.script.
+The maximum count is tied to the monster's Dropitem() count, so do not set too many
+Dropitem() entries at a specific level. Like propMoverEx.script, this item drop 
+compares the monster and character levels and lowers the chance if the monster's level is lower.
 
-형식)
-DropItem(아이템ID, 확률, 추가레벨, 생성개수, 최소레벨, 최대레벨);
+Format)
+DropItem(ItemID, Probability, AdditionalLevel, SpawnCount, MinLevel, MaxLevel);
 
-!!주의사항!! 
-본 Dropitem() 함수는 몬스터의 아이템 드랍리스트에 추가되는 형식이므로 드랍최대개수 제한에
-영향받게 된다. 그리하여 발생개수는 -1로 설정하여 최대 개수에는 영향을 받지 않고 1개만 
-발생되게 예외처리를 하였다. 개수는 반드시 -1로 설정하라!!
+!!Caution!! 
+This Dropitem() function is added to the monster's item drop list, so it is affected by the maximum drop count limit.
+Therefore the spawn count is set to -1 as an exception so that it is not affected by the maximum count and only 1 
+is generated. Always set the count to -1!!
 
-예시)
+Example)
 DropItem(II_SYS_SYS_EVE_BUCKET,     24000000, 0, -1, 4, 100);
 */
 
 
-/* 20050531 ~ 20050614 아크로뱃 업데이트 이벤트
-DropItem(II_SYS_SYS_EVE_ACROGIFTBOX, 47560975, 0, -1, 5, 100);  // 확률 36585366을 1.3배 증가
+/* 20050531 ~ 20050614 Acrobat update event
+DropItem(II_SYS_SYS_EVE_ACROGIFTBOX, 47560975, 0, -1, 5, 100); // Probability 36585366 increased 1.3 times
 */
 
 
-// 1차 고유 무기
+// 1st unique weapons
 DropItem(II_WEA_SWO_BOBOKU, 100000, 0, -1,  10, 20);	// 5
 DropItem(II_WEA_AXE_LUDA, 100000, 0, -1,  10, 20);
 DropItem(II_WEA_SWO_FALL, 100000, 0, -1,  20, 25);	// 15
 DropItem(II_WEA_AXE_FALL, 100000, 0, -1,  20, 25);
 DropItem(II_WEA_KNU_FALL, 100000, 0, -1,  20, 25);
 
-// 2차 고유 무기
+// 2nd unique weapons
 DropItem(II_WEA_YOY_YOY15, 100000, 0, -1, 20, 34);	// 15
 DropItem(II_WEA_BOW_BOW15, 100000, 0, -1, 20, 34);
 DropItem(II_WEA_CHEE_CHE15, 100000, 0, -1, 20, 34);
@@ -57,65 +57,65 @@ DropItem(II_WEA_CHEE_CHE45, 80000, 0, -1, 50, 64);
 DropItem(II_WEA_WAN_WAN45,  80000, 0, -1, 50, 64);
 DropItem(II_WEA_STA_STA45,  80000, 0, -1, 50, 64);
 
-// 60,75,90,105 유니크 무기 9차 버전에 드롭 중지
+// 60,75,90,105 Unique weapons drop stopped in 9th update version
 
-// 옛날 유니크/이펙트 템들 월드드랍.
+// World drop of old Unique/Effect items.
 
-// 동렙아이템의+7정도 가치이므로 아이템레벨보다 4렙정도 높은 레벨대에서 드랍되도록 할것.
-// 방패는 실제 가치의폭이 더 크다. 라이트실드는 약 7레벨 위의 가치지만
-// 에이션트실드쯤 되면 100렙대 방패의 성능을 지닌다.
-DropItem(II_ARM_ARM_SHI_LIGHT, 2100000, 0, -1, 5, 14);  //라이트실드(7,반사광)
-DropItem(II_ARM_ARM_SHI_BATTLE,1500000, 0, -1, 15, 29);	//배틀실드(11,반사광)
-DropItem(II_ARM_ARM_SHI_FURY, 	100000, 0, -1, 30, 42);	//퓨리실드(23,반사광)
-DropItem(II_ARM_ARM_SHI_HEAVY,   80000, 0, -1, 43, 59);  //헤비실드(33,반사광)
-DropItem(II_ARM_ARM_SHI_AVALON,  60000, 0, -1, 60, 79); //아발론실드(45,반사광)
-DropItem(II_ARM_ARM_SHI_ANCIENT, 50000, 0, -1, 80, 110);//에이션트실드(57,반사광)
+// Worth about +7 of a same-level item, so make them drop at a level range about 4 levels higher than the item level.
+// Shields have a wider real value range. A Light Shield is worth about 7 levels higher, but
+// an Ancient Shield has the performance of a level 100 shield.
+DropItem(II_ARM_ARM_SHI_LIGHT, 2100000, 0, -1, 5, 14);  //Light Shield (7, reflected light)
+DropItem(II_ARM_ARM_SHI_BATTLE,1500000, 0, -1, 15, 29);	//Battle Shield (11, reflected light)
+DropItem(II_ARM_ARM_SHI_FURY, 	100000, 0, -1, 30, 42);	//Fury Shield (23, reflected light)
+DropItem(II_ARM_ARM_SHI_HEAVY,   80000, 0, -1, 43, 59);  //Heavy Shield (33, reflected light)
+DropItem(II_ARM_ARM_SHI_AVALON,  60000, 0, -1, 60, 79); //Avalon Shield (45, reflected light)
+DropItem(II_ARM_ARM_SHI_ANCIENT, 50000, 0, -1, 80, 110);//Ancient Shield (57, reflected light)
 
-DropItem(II_WEA_SWO_KEHIN,   2100000, 0, -1, 19, 30 );   // 케힌소드(15렙,옵션)
+DropItem(II_WEA_SWO_KEHIN,   2100000, 0, -1, 19, 30 );   // Kehin Sword (Lv 15, option)
 DropItem(II_WEA_CHEE_MERYL,  2100000, 0, -1, 19, 30 );
 DropItem(II_WEA_WAN_NEFUME,  2100000, 0, -1, 19, 30 );
 DropItem(II_WEA_STA_SHUPRIM, 2100000, 0, -1, 19, 30 );
 DropItem(II_WEA_KNU_PAZION,  2100000, 0, -1, 19, 30 );
 DropItem(II_WEA_AXE_GRABBER, 2100000, 0, -1, 19, 30 );
 
-DropItem(II_WEA_SWO_ARKON, 	2100000, 0, -1, 22, 32 );	// 아콘소드(18,반사광)
+DropItem(II_WEA_SWO_ARKON, 	2100000, 0, -1, 22, 32 );	// Arkon Sword (18, reflected light)
 DropItem(II_WEA_CHEE_GRIM, 	2100000, 0, -1, 22, 32 );
 DropItem(II_WEA_WAN_DIA,  	2100000, 0, -1, 22, 32 );
 DropItem(II_WEA_STA_VEGA, 	2100000, 0, -1, 22, 32 );
 DropItem(II_WEA_KNU_BABIL, 	2100000, 0, -1, 22, 32 );
 DropItem(II_WEA_AXE_KARHEM, 	2100000, 0, -1, 22, 32 );
-DropItem(II_WEA_SWO_ZIRKAN, 	2100000, 0, -1, 28, 37 );    	// 지르칸소드(24,옵션)
+DropItem(II_WEA_SWO_ZIRKAN, 	2100000, 0, -1, 28, 37 );    	// Zircan Sword (24, option)
 DropItem(II_WEA_CHEE_PAPANG, 	2100000, 0, -1, 28, 37 );
 DropItem(II_WEA_WAN_DAZZLE, 	2100000, 0, -1, 28, 37 );
 DropItem(II_WEA_STA_PAPANEW, 	2100000, 0, -1, 28, 37 );
 DropItem(II_WEA_KNU_PRENIL, 	2100000, 0, -1, 28, 37 );
 DropItem(II_WEA_AXE_CREST, 	2100000, 0, -1, 28, 37 );
-DropItem(II_WEA_SWO_STRAD, 	2100000, 0, -1, 38, 48 );	// 스트라드소드(34,옵션)
+DropItem(II_WEA_SWO_STRAD, 	2100000, 0, -1, 38, 48 );	// Strad Sword (34, option)
 DropItem(II_WEA_CHEE_DAIN, 	2100000, 0, -1, 38, 48 );
 DropItem(II_WEA_WAN_PENY , 	2100000, 0, -1, 38, 48 );
 DropItem(II_WEA_STA_PINSI, 	2100000, 0, -1, 38, 48 );
 DropItem(II_WEA_KNU_SALAMANDER, 2100000, 0, -1, 38, 48 );
 DropItem(II_WEA_AXE_CANINE, 	2100000, 0, -1, 38, 48 );
-DropItem(II_WEA_SWO_SIBAK, 	1100000, 0, -1, 43, 53 );	// 시바크소드(39,옵션)
+DropItem(II_WEA_SWO_SIBAK, 	1100000, 0, -1, 43, 53 );	// Sibak Sword (39, option)
 DropItem(II_WEA_CHEE_SEPHY, 	1100000, 0, -1, 43, 53 );
 DropItem(II_WEA_WAN_SPLHAIL, 	1100000, 0, -1, 43, 53 );	
 DropItem(II_WEA_STA_LEAFGALE, 	1100000, 0, -1, 43, 53 );
 DropItem(II_WEA_KNU_GIGATON, 	1100000, 0, -1, 43, 53 );
 DropItem(II_WEA_AXE_CRAWLER, 	1100000, 0, -1, 43, 53 );
 
-DropItem(II_WEA_SWO_FLAM,   	 300000, 0, -1, 49, 60 );    	// 플렘소드(45,불)
+DropItem(II_WEA_SWO_FLAM,   	 300000, 0, -1, 49, 60 );    	// Flame Sword (45, fire)
 DropItem(II_WEA_CHEE_BAREM, 	 300000, 0, -1, 49, 60 );
 DropItem(II_WEA_WAN_FIRE, 	 300000, 0, -1, 49, 60 );
 DropItem(II_WEA_STA_FLAM, 	 300000, 0, -1, 49, 60 );
 DropItem(II_WEA_KNU_PAIPOL, 	 300000, 0, -1, 49, 60 );
 DropItem(II_WEA_AXE_DRAKHAN, 	 300000, 0, -1, 49, 60 );
-DropItem(II_WEA_SWO_SPARKLING,   100000, 0, -1, 61, 71 );	// 스파클링소드(57,전기)
+DropItem(II_WEA_SWO_SPARKLING,   100000, 0, -1, 61, 71 );	// Sparkling Sword (57, electricity)
 DropItem(II_WEA_CHEE_HYPER, 	 100000, 0, -1, 61, 71 );
 DropItem(II_WEA_WAN_RUNE, 	 100000, 0, -1, 61, 71 );
 DropItem(II_WEA_STA_SEGE, 	 100000, 0, -1, 61, 71 );
 DropItem(II_WEA_KNU_ZIKMOON, 	 100000, 0, -1, 61, 71 );
 DropItem(II_WEA_AXE_CRITIN, 	 100000, 0, -1, 61, 71 );
- //11차 액세서리 드롭
+ //11th update accessory drop
 DropItem(II_GEN_JEW_EAR_ATTEARRING, 75000, 0, -1, 21, 40);
 DropItem(II_GEN_JEW_EAR_ATTEARRING, 187500, 0, -1, 41, 60);
 DropItem(II_GEN_JEW_EAR_ATTEARRING, 375000, 0, -1, 61, 80);
@@ -181,11 +181,11 @@ DropItem(II_GEN_JEW_RIN_STARING, 1687500, 0, -1, 131,160);
 
 
 
-DropItem(II_GEN_MAT_ELE_GENERATOR, 	4125000, 0, -1, 20, 160 ); 	//속성 카드3 
-DropItem(II_GEN_MAT_ELE_FLAME, 		4125000, 0, -1, 20, 160 ); 	//속성 카드3 
-DropItem(II_GEN_MAT_ELE_RIVER, 		4125000, 0, -1, 20, 160 ); 	//속성 카드3 
-DropItem(II_GEN_MAT_ELE_CYCLON, 	4125000, 0, -1, 20, 160 ); 	//속성 카드3 
-DropItem(II_GEN_MAT_ELE_DESERT, 	4125000, 0, -1, 20, 160 ); 	//속성 카드3 
+DropItem(II_GEN_MAT_ELE_GENERATOR, 	4125000, 0, -1, 20, 160 ); 	//Attribute Card 3 
+DropItem(II_GEN_MAT_ELE_FLAME, 		4125000, 0, -1, 20, 160 ); 	//Attribute Card 3 
+DropItem(II_GEN_MAT_ELE_RIVER, 		4125000, 0, -1, 20, 160 ); 	//Attribute Card 3 
+DropItem(II_GEN_MAT_ELE_CYCLON, 	4125000, 0, -1, 20, 160 ); 	//Attribute Card 3 
+DropItem(II_GEN_MAT_ELE_DESERT, 	4125000, 0, -1, 20, 160 ); 	//Attribute Card 3 
 
 DropItem(II_GEN_MAT_ELE_CANDLE,		2000000, 0, -1, 20, 160 ); 	//HP2% 
 DropItem(II_GEN_MAT_ELE_VOLCANO3,	 800000, 0, -1, 20, 160 ); 	//HP3%
@@ -193,34 +193,34 @@ DropItem(II_GEN_MAT_ELE_MAGMA,		 120000, 0, -1, 20, 160 ); 	//HP4%
 DropItem(II_GEN_MAT_ELE_RAIN,		2000000, 0, -1, 20, 160 ); 	//MP2%
 DropItem(II_GEN_MAT_ELE_OCEAN3,		 800000, 0, -1, 20, 160 ); 	//MP3%
 DropItem(II_GEN_MAT_ELE_FLOOD,		 120000, 0, -1, 20, 160 ); 	//MP4%
-DropItem(II_GEN_MAT_ELE_SPARK,		2000000, 0, -1, 20, 160 ); 	//공격력2%
-DropItem(II_GEN_MAT_ELE_LIGHTING3,	 800000, 0, -1, 20, 160 ); 	//공격력3%
-DropItem(II_GEN_MAT_ELE_THUNDER,	 120000, 0, -1, 20, 160 ); 	//공격력4%
-DropItem(II_GEN_MAT_ELE_SAND,		2000000, 0, -1, 20, 160 ); 	//방어력2%
-DropItem(II_GEN_MAT_ELE_EARTHQUAKE3,	 800000, 0, -1, 20, 160 ); 	//방어력3%
-DropItem(II_GEN_MAT_ELE_MOUNTAIN,	 120000, 0, -1, 20, 160 ); 	//방어력4%
+DropItem(II_GEN_MAT_ELE_SPARK,		2000000, 0, -1, 20, 160 ); 	//Attack 2%
+DropItem(II_GEN_MAT_ELE_LIGHTING3,	 800000, 0, -1, 20, 160 ); 	//Attack 3%
+DropItem(II_GEN_MAT_ELE_THUNDER,	 120000, 0, -1, 20, 160 ); 	//Attack 4%
+DropItem(II_GEN_MAT_ELE_SAND,		2000000, 0, -1, 20, 160 ); 	//Defense 2%
+DropItem(II_GEN_MAT_ELE_EARTHQUAKE3,	 800000, 0, -1, 20, 160 ); 	//Defense 3%
+DropItem(II_GEN_MAT_ELE_MOUNTAIN,	 120000, 0, -1, 20, 160 ); 	//Defense 4%
 DropItem(II_GEN_MAT_ELE_BREEZE,		2000000, 0, -1, 20, 160 ); 	//FP2%
 DropItem(II_GEN_MAT_ELE_VACCUM3,	 800000, 0, -1, 20, 160 ); 	//FP3%
 DropItem(II_GEN_MAT_ELE_STORM,		 120000, 0, -1, 20, 160 ); 	//FP4%
          
-DropItem(II_GEN_MAT_ELE_CANDLED,	4000000, 0, -1, 20, 160 );   	//파이어 카드(D)
-DropItem(II_GEN_MAT_ELE_CANDLEC,        1600000, 0, -1, 20, 160 );	//파이어 카드(C)	
-DropItem(II_GEN_MAT_ELE_CANDLEB,         240000, 0, -1, 20, 160 );	//파이어 카드(B)
-DropItem(II_GEN_MAT_ELE_RAINATKD,	4000000, 0, -1, 20, 160 );	//워터 카드(D)
-DropItem(II_GEN_MAT_ELE_RAINATKC,       1600000, 0, -1, 20, 160 );	//워터 카드(C)
-DropItem(II_GEN_MAT_ELE_RAINATKB,        240000, 0, -1, 20, 160 );	//워터 카드(B)
-DropItem(II_GEN_MAT_ELE_BREEZEATKD,	4000000, 0, -1, 20, 160 );	//윈드 카드(D)
-DropItem(II_GEN_MAT_ELE_BREEZEATKC,     1600000, 0, -1, 20, 160 );	//윈드 카드(C)
-DropItem(II_GEN_MAT_ELE_BREEZEATKB,      240000, 0, -1, 20, 160 );	//윈드 카드(B)
-DropItem(II_GEN_MAT_ELE_SPARKATKD,	4000000, 0, -1, 20, 160 );	//일랙트릭 카드(D)
-DropItem(II_GEN_MAT_ELE_SPARKATKC,      1600000, 0, -1, 20, 160 );	//일랙트릭 카드(C)
-DropItem(II_GEN_MAT_ELE_SPARKATKB,       240000, 0, -1, 20, 160 );	//일랙트릭 카드(B)
-DropItem(II_GEN_MAT_ELE_SANDATKD,	4000000, 0, -1, 20, 160 );	//랜드 카드(D)
-DropItem(II_GEN_MAT_ELE_SANDATKC,       1600000, 0, -1, 20, 160 );	//랜드 카드(C)
-DropItem(II_GEN_MAT_ELE_SANDATKB,        240000, 0, -1, 20, 160 );	//랜드 카드(B)
+DropItem(II_GEN_MAT_ELE_CANDLED,	4000000, 0, -1, 20, 160 );   	//Fire Card (D)
+DropItem(II_GEN_MAT_ELE_CANDLEC,        1600000, 0, -1, 20, 160 );	//Fire Card (C)	
+DropItem(II_GEN_MAT_ELE_CANDLEB,         240000, 0, -1, 20, 160 );	//Fire Card (B)
+DropItem(II_GEN_MAT_ELE_RAINATKD,	4000000, 0, -1, 20, 160 );	//Water Card (D)
+DropItem(II_GEN_MAT_ELE_RAINATKC,       1600000, 0, -1, 20, 160 );	//Water Card (C)
+DropItem(II_GEN_MAT_ELE_RAINATKB,        240000, 0, -1, 20, 160 );	//Water Card (B)
+DropItem(II_GEN_MAT_ELE_BREEZEATKD,	4000000, 0, -1, 20, 160 );	//Wind Card (D)
+DropItem(II_GEN_MAT_ELE_BREEZEATKC,     1600000, 0, -1, 20, 160 );	//Wind Card (C)
+DropItem(II_GEN_MAT_ELE_BREEZEATKB,      240000, 0, -1, 20, 160 );	//Wind Card (B)
+DropItem(II_GEN_MAT_ELE_SPARKATKD,	4000000, 0, -1, 20, 160 );	//Electric Card (D)
+DropItem(II_GEN_MAT_ELE_SPARKATKC,      1600000, 0, -1, 20, 160 );	//Electric Card (C)
+DropItem(II_GEN_MAT_ELE_SPARKATKB,       240000, 0, -1, 20, 160 );	//Electric Card (B)
+DropItem(II_GEN_MAT_ELE_SANDATKD,	4000000, 0, -1, 20, 160 );	//Earth Card (D)
+DropItem(II_GEN_MAT_ELE_SANDATKC,       1600000, 0, -1, 20, 160 );	//Earth Card (C)
+DropItem(II_GEN_MAT_ELE_SANDATKB,        240000, 0, -1, 20, 160 );	//Earth Card (B)
 
 
-DropItem(II_PET_EGG,  300000, 0, -1, 21, 40);  // 알
+DropItem(II_PET_EGG,  300000, 0, -1, 21, 40);  // Egg
 DropItem(II_PET_EGG,  750000, 0, -1, 41, 60);
 DropItem(II_PET_EGG, 1500000, 0, -1, 61, 80);
 DropItem(II_PET_EGG, 3000000, 0, -1, 81, 100);
@@ -359,7 +359,7 @@ DropItem(II_ARM_M_MAG_SUIT_SET_03	,  50000, 0, -1, 50, 64);
 DropItem(II_ARM_M_MAG_GAUNTLET_SET_03	, 100000, 0, -1, 50, 64);		
 DropItem(II_ARM_M_MAG_BOOTS_SET_03	, 150000, 0, -1, 50, 64);
 
-// 60렙 셋템
+// Level 60 set items
 DropItem(II_ARM_F_MER_HELMET_SET_04	, 150000, 0, -1, 65, 79);	
 DropItem(II_ARM_F_MER_SUIT_SET_04	,  50000, 0, -1, 65, 79);	
 DropItem(II_ARM_F_MER_GAUNTLET_SET_04	, 100000, 0, -1, 65, 79);		
@@ -396,7 +396,7 @@ DropItem(II_ARM_M_MAG_SUIT_SET_07	,  50000, 0, -1, 65, 79);
 DropItem(II_ARM_M_MAG_GAUNTLET_SET_07	, 100000, 0, -1, 65, 79);		
 DropItem(II_ARM_M_MAG_BOOTS_SET_07	, 150000, 0, -1, 65, 79);
 
-// 75렙 셋템
+// Level 75 set items
 DropItem(II_ARM_F_KIN_HELMET_SET_08	, 100000, 0, -1, 80, 94);	
 DropItem(II_ARM_F_KIN_SUIT_SET_08	,  30000, 0, -1, 80, 94);	
 DropItem(II_ARM_F_KIN_GAUNTLET_SET_08	,  60000, 0, -1, 80, 94);		
@@ -469,7 +469,7 @@ DropItem(II_ARM_M_ELE_SUIT_SET_29	,  30000, 0, -1, 80, 94);
 DropItem(II_ARM_M_ELE_GAUNTLET_SET_29	,  60000, 0, -1, 80, 94);		
 DropItem(II_ARM_M_ELE_BOOTS_SET_29	, 100000, 0, -1, 80, 94);
 
-// 90렙 셋템
+// Level 90 set items
 DropItem(II_ARM_F_KIN_HELMET_SET_09	,  60000, 0, -1, 95, 109);	
 DropItem(II_ARM_F_KIN_SUIT_SET_09	,  10000, 0, -1, 95, 109);	
 DropItem(II_ARM_F_KIN_GAUNTLET_SET_09	,  20000, 0, -1, 95, 109);		
@@ -542,7 +542,7 @@ DropItem(II_ARM_M_ELE_SUIT_SET_30	,  10000, 0, -1, 95, 109);
 DropItem(II_ARM_M_ELE_GAUNTLET_SET_30	,  20000, 0, -1, 95, 109);		
 DropItem(II_ARM_M_ELE_BOOTS_SET_30	,  60000, 0, -1, 95, 109);
 
-// 105렙 셋템
+// Level 105 set items
 DropItem(II_ARM_F_KIN_HELMET_SET_10	,  30000, 0, -1, 100, 130);	
 DropItem(II_ARM_F_KIN_SUIT_SET_10	,   5000, 0, -1, 100, 130);	
 DropItem(II_ARM_F_KIN_GAUNTLET_SET_10	,  10000, 0, -1, 100, 130);		
@@ -615,7 +615,7 @@ DropItem(II_ARM_M_ELE_SUIT_SET_31	,   5000, 0, -1, 100, 130);
 DropItem(II_ARM_M_ELE_GAUNTLET_SET_31	,  10000, 0, -1, 100, 130);		
 DropItem(II_ARM_M_ELE_BOOTS_SET_31	,  30000, 0, -1, 100, 130);
 
-// 105렙 셋템(3차)
+// Level 105 set items (3rd)
 DropItem(II_ARM_F_KIN_HELMET_SET_32	,  30000, 0, -1, 100, 130);	
 DropItem(II_ARM_F_KIN_SUIT_SET_32	,   5000, 0, -1, 100, 130);	
 DropItem(II_ARM_F_KIN_GAUNTLET_SET_32	,  10000, 0, -1, 100, 130);		
@@ -690,11 +690,11 @@ DropItem(II_ARM_M_ELE_BOOTS_SET_32	,  30000, 0, -1, 100, 130);
 
 //====================== SetItem End ======================
 
-//====================== 기타 아이템 =====================
+//====================== Other Items =====================
 DropItem(II_GEN_POT_POT_ANTIDOTE, 90000000, 0, -1, 30, 40 );  // 30000000 = 1% 
 
-// 6.30 10% 줄였음. 제일 낮은 등급의 확률을 기준으로 10%씩 줄일것. 
-DropItem(II_GEN_POT_DRI_VITAL100,  100000000, 0, -1, 6, 12);  //fp물약
+// 6.30 Reduced by 10%. Reduce by 10% each, based on the chance of the lowest grade. 
+DropItem(II_GEN_POT_DRI_VITAL100,  100000000, 0, -1, 6, 12);  //FP potion
 DropItem(II_GEN_POT_DRI_VITAL200,   70000000, 0, -1, 13, 28);
 DropItem(II_GEN_POT_DRI_VITAL300,   70000000, 0, -1, 29, 32);
 DropItem(II_GEN_POT_DRI_VITAL400,   70000000, 0, -1, 33, 39);
@@ -704,7 +704,7 @@ DropItem(II_GEN_POT_DRI_VITAL700,   70000000, 0, -1, 60, 69);
 DropItem(II_GEN_POT_DRI_VITAL800,   70000000, 0, -1, 70, 130);
 DropItem(II_GEN_POT_DRI_VITAL900,   70000000, 0, -1, 131, 160);
 
-DropItem(II_GEN_REF_REF_FIRST,     300000000, 0, -1, 12, 13);	// mp물약
+DropItem(II_GEN_REF_REF_FIRST,     300000000, 0, -1, 12, 13);	// MP potion
 DropItem(II_GEN_REF_REF_SECOND,    200000000, 0, -1, 14, 18);
 DropItem(II_GEN_REF_REF_THIRD,     200000000, 0, -1, 19, 20);
 DropItem(II_GEN_REF_REF_FOUTH,     200000000, 0, -1, 21, 24);
@@ -714,7 +714,7 @@ DropItem(II_GEN_REF_REF_SEVENTH,   200000000, 0, -1, 57, 69);
 DropItem(II_GEN_REF_REF_EIGHTH,    200000000, 0, -1, 70, 130);
 DropItem(II_GEN_REF_REF_NINTH,     200000000, 0, -1, 131, 160);
 
-DropItem(II_GEN_FOO_INS_LOLLIPOP,     700000000, 0, -1, 1, 4);	// 과자류
+DropItem(II_GEN_FOO_INS_LOLLIPOP,     700000000, 0, -1, 1, 4);	// Snacks
 DropItem(II_GEN_FOO_INS_BISCUIT,      500000000, 0, -1, 9, 14);
 DropItem(II_GEN_FOO_INS_CHOCOLATE,    500000000, 0, -1, 21, 24);
 DropItem(II_GEN_FOO_INS_MILK,         500000000, 0, -1, 31, 34);
@@ -723,7 +723,7 @@ DropItem(II_GEN_FOO_INS_HOTDOG,       500000000, 0, -1, 51, 56);
 DropItem(II_GEN_FOO_INS_HODDUK,       500000000, 0, -1, 63, 66);
 
 
-DropItem(II_GEN_FOO_COO_MEATSKEWER,       900000000, 0, -1, 5, 8); // 음식류
+DropItem(II_GEN_FOO_COO_MEATSKEWER,       900000000, 0, -1, 5, 8); // Food
 DropItem(II_GEN_FOO_COO_BARBECUE,         600000000, 0, -1, 15, 20);
 DropItem(II_GEN_FOO_COO_SEAFOODPANCAKE,   600000000, 0, -1, 25, 30);
 DropItem(II_GEN_FOO_COO_FISHSOUP,         600000000, 0, -1, 35, 38);
@@ -734,7 +734,7 @@ DropItem(II_GEN_FOO_COO_MEATSALAD,        600000000, 0, -1, 71, 130 );
 DropItem(II_GEN_FOO_COO_GRATIN,           600000000, 0, -1, 131, 160);
 DropItem(II_GEN_FOO_COO_SEAFOODPIZZA,     600000000, 0, -1, 131, 160);
 
-DropItem(II_GEN_FOO_ICE_ORANGEJUIICE,     500000000, 0, -1, 3, 10); // 빙과류 -_-;;
+DropItem(II_GEN_FOO_ICE_ORANGEJUIICE,     500000000, 0, -1, 3, 10); // Ice treats -_-;;
 DropItem(II_GEN_FOO_ICE_STRAWBERRYSHAKE,  400000000, 0, -1, 11, 20);
 DropItem(II_GEN_FOO_ICE_FRUITJUICE,       400000000, 0, -1, 39, 44);
 DropItem(II_GEN_FOO_ICE_FRUITICEWATER,    400000000, 0, -1, 49, 52);
@@ -744,9 +744,9 @@ DropItem(II_GEN_FOO_ICE_ICECREAMCAKE,     400000000, 0, -1, 71, 130);
 
 
 
-//====================== 기타 아이템 끝 ==================
+//====================== End of Other Items ==================
 
-//====================== 일반 무기 (85레벨 이상) ==================
+//====================== Normal Weapons (Level 85 and above) ==================
 DropItem(II_WEA_SWO_EMERYL,		30000, 0, -1, 85, 130);
 DropItem(II_WEA_SWO_CHAINSING,		30000, 0, -1, 85, 130);
 DropItem(II_WEA_SWO_HARPION,		30000, 0, -1, 85, 130);
@@ -817,9 +817,9 @@ DropItem(II_WEA_BOW_REGEN,		30000, 0, -1, 85, 130);
 DropItem(II_WEA_BOW_FIONT,		30000, 0, -1, 85, 130);
 DropItem(II_WEA_BOW_BROUTO,		30000, 0, -1, 85, 130);
 DropItem(II_WEA_BOW_SEVOY,		30000, 0, -1, 85, 130);
-//====================== 일반 무기 (85레벨 이상)  끝 ==================
+//====================== Normal Weapons (Level 85 and above) End ==================
 
-//=============================== 1레벨 비스 ==========================
+//=============================== Level 1 Vis ==========================
 DropItem(II_SYS_VIS_LV1_STR, 150000, 0, -1, 21,  40);
 DropItem(II_SYS_VIS_LV1_STR, 375000, 0, -1, 41,  60);
 DropItem(II_SYS_VIS_LV1_STR, 750000, 0, -1, 61,  80);
@@ -955,7 +955,7 @@ DropItem(II_SYS_VIS_LV1_KILLHP, 3375000, 0, -1, 131, 160);
 
 
 
-//=============================== 시드 결정체 (시작)==========================
+//=============================== Seed Crystal (Start)==========================
 DropItem(II_GEN_MAT_CIDPIEC01, 159202, 0, -1, 21,  40);
 DropItem(II_GEN_MAT_CIDPIEC01, 176891, 0, -1, 41,  60);
 DropItem(II_GEN_MAT_CIDPIEC01, 196546, 0, -1, 61,  80);
@@ -991,11 +991,11 @@ DropItem(II_GEN_MAT_CIDPIECE05, 2733750, 0, -1, 81,  100);
 DropItem(II_GEN_MAT_CIDPIECE05, 3037500, 0, -1, 101, 130);
 DropItem(II_GEN_MAT_CIDPIECE05, 3375000, 0, -1, 131, 160);
 
-//====================== 시드 결정체 (끝) ==================
+//====================== Seed Crystal (End) ==================
 
 
 //====================== PIERCING_CARD_ITEM Start ======================
-// 1번째 300000( 10000마리 1개 ), 2번째 100000( 30000마리 1개 ), 3번째 30000( 100000마리 1개 )
+// 1st 300000 ( 1 per 10000 monsters ), 2nd 100000 ( 1 per 30000 monsters ), 3rd 30000 ( 1 per 100000 monsters )
 //====================== PIERCING_CARD_ITEM End ======================
 
 */

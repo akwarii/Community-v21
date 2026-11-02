@@ -1,4 +1,4 @@
-//테이블번호,캐릭터전승,캐릭터최소레벨,캐릭터최대레벨,아이템명,확률10000,최소수량,최대수량
+//Table number, character transfer(inheritance), character min level, character max level, item name, probability 10000, min quantity, max quantity
 //dwtablenum,dwjobgrade,dwlevelmin,dwlevelmax,dwitemid,dwprob,dwitemcountmin,dwitemcountmax
 1,NORMAL,1,10,II_GOLD_SEED1,10000,100,900
 2,NORMAL,11,20,II_GOLD_SEED1,10000,200,2200

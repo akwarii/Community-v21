@@ -1,7 +1,7 @@
 expCharacter // 1 based					
 {					
 //	EXP	PXP	GP	Lim EXP	level
-	0 	0 	0 	0	//0 - 사용하지 않음
+	0 	0 	0 	0	//0 - Not used
 	0 	1 	0 	16	//1
 	14 	1 	2 	18	//2
 	20 	2 	2 	21	//3
@@ -152,11 +152,11 @@ expCharacter // 1 based
 	304780257046 	5590276 	2 	8394603185	//148
 	335745931162 	6037498	2	9247607972	//149
 	369857717768 	6520498	2	10187103688	//150
-	554786576652 	7042137	2	11222045945	//151-20차개방
+	554786576652 	7042137	2	11222045945	//151 - Round 20 opening
 	832179864978 	8213949	2	12362131481	//152
 	1248269797467 	9580750	2	13618042156	//153
 	1872404696201 	11174987	2	15001545036	//154
-	2808607044301 	13034505	2	16525602645	//155-20차
+	2808607044301 	13034505	2	16525602645	//155 - Round 20
 	3089467748731 	13164850 	2 	16857767258 	//156
 	3182151781193 	13296499 	2 	17026344931 	//157
 	3277616334629 	13695394 	2 	17196608380 	//158
@@ -207,7 +207,7 @@ expCharacter // 1 based
 
 
 
-expLPPoint // 0 based (직업레벨을 올리기 위한 것으로 초기 1Lvl로 시작)
+expLPPoint // 0 based (for raising job level, starts at initial level 1)
 {
 0     //  1
 1     //  2
@@ -251,9 +251,9 @@ expLPPoint // 0 based (직업레벨을 올리기 위한 것으로 초기 1Lvl로 시작)
 25    // 40
 }
 
-expJobLevel //직업레벨, 캐릭터레벨
+expJobLevel //Job level, character level
 {
-1      15 // 1차전직후 직업레벨시작
+1      15 // Job level starts after the 1st job change
 2      16
 3      17
 4      18
@@ -333,42 +333,42 @@ expJobLevel //직업레벨, 캐릭터레벨
 
 jobAbillity
 {
-  JOB_VAGRANT // 방랑자
+  JOB_VAGRANT // Vagrant
   {
     1 1 // str
     1 1 // sta
     1 1 // dex
     1 1 // int
   }
-  JOB_MERCENARY // 무예가 
+  JOB_MERCENARY // Martial artist 
   {
     1 1 // str
     1 1 // sta
     1 1 // dex
     1 1 // int
   }
-  JOB_ACROBAT // 예인
+  JOB_ACROBAT // Entertainer
   {
     1 1 // str
     1 1 // sta
     1 1 // dex
     1 1 // int
   }
-  JOB_ASSIST // 어시스트
+  JOB_ASSIST // Assist
   {
     1 1 // str
     1 1 // sta
     1 1 // dex
     1 1 // int
   }
-  JOB_MAGICIAN // 매지션 
+  JOB_MAGICIAN // Magician 
   {
     1 1 // str
     1 1 // sta
     1 1 // dex
     1 1 // int
   }
-  JOB_PUPPETEER // 인형술사
+  JOB_PUPPETEER // Puppeteer
   {
     1 1 // str
     1 1 // sta
@@ -379,7 +379,7 @@ jobAbillity
 
 expSkill // 1 based
 {
-0          //  0 - 사용하지 않음 
+0          //  0 - Not used 
 0          //  1
 40         //  2
 100        //  3
@@ -401,8 +401,8 @@ expSkill // 1 based
 9602       // 19
 12000      // 20
 
-/* 원래값
-0 //0 - 사용하지 않음 
+/* Original value
+0 //0 - Not used 
 0              // 1
 50            // 2
 146          // 3
@@ -416,7 +416,7 @@ expSkill // 1 based
 */
 }
 
-attackStyle // 직접공격 스타일 가중치 (2, -1. -1)
+attackStyle // Direct attack style weights (2, -1. -1)
 {
 // up          down           down
 AS_HORIZONTAL AS_DIAGONAL   AS_VERTICAL
@@ -429,10 +429,10 @@ AS_CHEST      AS_CHEST      AS_LEG
 AS_ARM        AS_CHEST      AS_HEAD
 }
 
-// 극단 경험치 누적되지 않음
+// Troupe experience does not accumulate
 expParty // 0 based
 {
-//경험치, 포인트, 레벨
+//Experience, points, level
    0	0  //  1
  200	15  //  2
  200	15  //  3
@@ -442,14 +442,14 @@ expParty // 0 based
  400	15  //  7
  450	15  //  8
  500	15  //  9 
- 500	15  // 10 // 10이상레벨에서는 경험치 50에서 1씩 더해서 계속 증가하며 포인트는 계속 2포인트씩 제공합니다.
-                 // 수정 INT((50+극단레벨)*극단레벨/13)*10
-                 // 몬스터레벨당 획득 경험치 INT((몬스터레벨/25+1)*10)
+ 500	15  // 10 // At level 10 and above, experience keeps increasing by adding 1 starting from 50, and 2 points are always granted.
+                 // Modified INT((50+troupe level)*troupe level/13)*10
+                 // Experience gained per monster level INT((monster level/25+1)*10)
 }
 
-expPartySkill // 협동스킬의 추가 경험치 현황
+expPartySkill // Additional experience status of cooperative skills
 {
-//추가경험치(%) 제공레벨
+//Additional experience (%) Provided level
 5       1
 7       5
 10      10
@@ -468,9 +468,9 @@ expPartySkill // 협동스킬의 추가 경험치 현황
 60      1000
 }
 
-expCompanyTest // 컴퍼니 경험치 테이블
+expCompanyTest // Company experience table
 {
-//경험치 페냐       최대인원           레벨
+//Experience Penya Max members Level
 0	0 		30	//	1
 24	5200 		30	//	2
 205	14625 		32	//	3
@@ -523,9 +523,9 @@ expCompanyTest // 컴퍼니 경험치 테이블
 7075777	29759885 	80	//	50	
 }
 	
-	expCompany // 컴퍼니 경험치 테이블
+	expCompany // Company experience table
 	{
-	//경험치   페냐    최대인원 레벨
+	//Experience Penya Max members Level
 0	0	16  //  1
 50	4000	16  //  2
 120	11250	18  //  3
@@ -548,9 +548,9 @@ expCompanyTest // 컴퍼니 경험치 테이블
 3800	1000000	40  // 20
 }
 
-expUpitem // +가 붙어서 상승하는 아이템의 추가 점수
+expUpitem // Additional score for items upgraded with +
 {
-// 무기(IK1_WEAPON), 헬멧(IK3_HELMET), 슈트(IK3_SUIT), 건틀렛(IK3_GAUNTLET), 부츠(IK3_BOOTS), 실드(IK3_SHIELD)
+// Weapon (IK1_WEAPON), helmet (IK3_HELMET), suit (IK3_SUIT), gauntlet (IK3_GAUNTLET), boots (IK3_BOOTS), shield (IK3_SHIELD)
  0     0     0     0     0     0    0	//  0
  2     2     2     2     2     2    1000	//  1
  4     4     4     4     4     4    2000	//  2
@@ -577,7 +577,7 @@ expUpitem // +가 붙어서 상승하는 아이템의 추가 점수
 expDropLuck //
 {
 /*
-// 3000000000 고정 확률
+// 3000000000 fixed probability
 6249999    // 1
 2083332    // 2
  520833    // 3
@@ -590,7 +590,7 @@ expDropLuck //
    2892    //10
 */
 
-//일반(0) +1         +2       +3        +4       +5       +6      +7      +8      +9     +10
+//Normal(0) +1 +2 +3 +4 +5 +6 +7 +8 +9 +10
 262500000	45937501	20416667	7350001	2050782	911459	454153	136719	81946	49219	21876
 248181818	43431819	19303031	6949091	1938921	861743	429381	129262	77477	46535	20682
 270000000	47250001	21000001	7560001	2109376	937501	467129	140626	84288	50626	22501
@@ -821,7 +821,7 @@ expFlight // 1 based
 
 Setitem
 {
-// 명중률 블럭률 추가HP률 마법공격력 추가스탯
+// Hit rate, block rate, additional HP rate, magic attack power, additional stats
 	0	0	0	0	0	// +1
 	0	0	0	0	0	// +2
 	5	3	0	3	0	// +3
@@ -836,7 +836,7 @@ Setitem
 
 RestExpFactorTable
 {
-//	최소레벨	최대레벨	추가경험치(배수)
+//	Min level Max level Additional experience (multiplier)
 	1		20		1.0
 	21		40		0.8
 	41		60		0.6

@@ -1,6 +1,6 @@
-﻿//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시요.
+﻿//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 
 
 
@@ -112,7 +112,7 @@
 
 
 
-7000 // 새로운 대륙을 찾아서
+7000 // In Search of a New Continent
 {
 	SetTitle
 	(
@@ -124,7 +124,7 @@
 	}
 }
 
-7001 // 어느 모험가의 일기장
+7001 // An Adventurer's Diary
 {
 	SetTitle
 	(
@@ -136,7 +136,7 @@
 	}
 }
 
-7002 // 광대의 기적
+7002 // The Clown's Miracle
 {
 	SetTitle
 	(
@@ -148,7 +148,7 @@
 	}
 }
 
-7003 // 통일 전쟁
+7003 // Unification War
 {
 	SetTitle
 	(
@@ -160,7 +160,7 @@
 	}
 }
 
-7004 // 신관의 고민
+7004 // The Priest's Worry
 {
 	SetTitle
 	(
@@ -173,7 +173,7 @@
 }
 
 
-7005 // 광대 전쟁
+7005 // Clown War
 {
 	SetTitle
 	(
@@ -185,7 +185,7 @@
 	}
 }
 
-7006 // 클락 워크
+7006 // Clockwork
 {
 	SetTitle
 	(
@@ -197,7 +197,7 @@
 	}
 }
 
-7007 // 서막 -의문의 시작-
+7007 // Prologue - The Beginning of Doubt -
 {
 	SetTitle
 	(
@@ -209,7 +209,7 @@
 	}
 }
 
-7008 // 1막 -초월적 존재<1장 버블의 평원>-
+7008 // Act 1 - Transcendent Being <Chapter 1 Plains of Bubble>-
 {
 	SetTitle
 	(
@@ -221,7 +221,7 @@
 	}
 }
 
-7009 // 1막 -초월적 존재<2장 쉐이드 언덕>-
+7009 // Act 1 - Transcendent Being <Chapter 2 Shade Hill>-
 {
 	SetTitle
 	(
@@ -233,7 +233,7 @@
 	}
 }
 
-7010 // 1막 -초월적 존재<3장 자색의 마법사>-
+7010 // Act 1 - Transcendent Being <Chapter 3 The Purple Mage>-
 {
 	SetTitle
 	(
@@ -245,7 +245,7 @@
 	}
 }
 
-7011 // 1막 -초월적 존재<4장 그들의 그림자>-
+7011 // Act 1 - Transcendent Being <Chapter 4 Their Shadow>-
 {
 	SetTitle
 	(
@@ -257,7 +257,7 @@
 	}
 }
 
-7012 // 하르모닌 일지 2권
+7012 // Harmonin's Journal Volume 2
 {
 	SetTitle
 	(
@@ -269,7 +269,7 @@
 	}
 }
 
-7013 // 하르모닌 일지 3권을 찾아라
+7013 // Find Harmonin's Journal Volume 3
 {
 	SetTitle
 	(
@@ -281,7 +281,7 @@
 	}
 }
 
-7014 // 새로운 동굴의 발견
+7014 // Discovery of a New Cave
 {
 	SetTitle
 	(
@@ -293,7 +293,7 @@
 	}
 }
 
-7015 // 마드리갈의 스승
+7015 // Madrigal's Teacher
 {
 	SetTitle
 	(
@@ -320,7 +320,7 @@
 
 
 
-7017 // 신 인류여 안녕한가
+7017 // Hello, New Humanity
 {
 	SetTitle
 	(
@@ -333,7 +333,7 @@
 }
 
 
-7018 // 끝나지 않은 모험
+7018 // The Unfinished Adventure
 {
 	SetTitle
 	(
@@ -345,7 +345,7 @@
 	}
 }
 
-7019 // 이 세계의 모험가
+7019 // Adventurers of This World
 {
 	SetTitle
 	(
@@ -357,7 +357,7 @@
 	}
 }
 
-7020			// 죽음의 땅 바하라
+7020			// Bahara, Land of Death
 {
 	SetTitle
 	(
@@ -369,7 +369,7 @@
 	}
 }
 
-7021			// 1장 마드리갈 붕괴의 조짐
+7021			// Chapter 1 Signs of Madrigal's Collapse
 {
 	SetTitle
 	(
@@ -381,7 +381,7 @@
 	}
 }
 
-7022			// 2장 잊혀진 기억을 찾아서
+7022			// Chapter 2 In Search of Forgotten Memories
 {
 	SetTitle
 	(
@@ -393,7 +393,7 @@
 	}
 }
 
-7023			// 3장 흩어진 영웅들의 귀환
+7023			// Chapter 3 Return of the Scattered Heroes
 {
 	SetTitle
 	(
@@ -405,7 +405,7 @@
 	}
 }
 
-7024			// 4장 격동하는 세계
+7024			// Chapter 4 A Turbulent World
 {
 	SetTitle
 	(
@@ -417,7 +417,7 @@
 	}
 }
 
-7025			// 5장 부유성
+7025			// Chapter 5 The Floating Castle
 {
 	SetTitle
 	(
@@ -2024,10 +2024,10 @@ QUEST_SCENARIO5
 		SetEndCondState( 7 );
 		SetEndRewardGold( 5550000, 5550000 );
 		
-		SetParam1( 0 ); // 다용도 전달 수치
-		SetParam2( 0 ); // 다용도 전달 수치
-		SetParam3( 0 ); // 다용도 전달 수치
-		SetParam4( 0 ); // 다용도 전달 수치
+		SetParam1( 0 ); // Multipurpose delivery value
+		SetParam2( 0 ); // Multipurpose delivery value
+		SetParam3( 0 ); // Multipurpose delivery value
+		SetParam4( 0 ); // Multipurpose delivery value
 		SetHeadQuest( 7006 );
 	}
 
@@ -2260,10 +2260,10 @@ QUEST_SCENARIO5_2
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_MONGTEAR, 5 );
 		SetBeginCondPreviousQuest( 2, QUEST_SCENARIO5 );
 		
-		SetParam1( 0 ); // 다용도 전달 수치
-		SetParam2( 0 ); // 다용도 전달 수치
-		SetParam3( 0 ); // 다용도 전달 수치
-		SetParam4( 0 ); // 다용도 전달 수치
+		SetParam1( 0 ); // Multipurpose delivery value
+		SetParam2( 0 ); // Multipurpose delivery value
+		SetParam3( 0 ); // Multipurpose delivery value
+		SetParam4( 0 ); // Multipurpose delivery value
 		SetHeadQuest( 7006 );
 	}
 
@@ -2321,10 +2321,10 @@ QUEST_SCENARIO5_3
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_BOMBTIMER, 5 );
 		SetBeginCondPreviousQuest( 2, QUEST_SCENARIO5 );
 		
-		SetParam1( 0 ); // 다용도 전달 수치
-		SetParam2( 0 ); // 다용도 전달 수치
-		SetParam3( 0 ); // 다용도 전달 수치
-		SetParam4( 0 ); // 다용도 전달 수치
+		SetParam1( 0 ); // Multipurpose delivery value
+		SetParam2( 0 ); // Multipurpose delivery value
+		SetParam3( 0 ); // Multipurpose delivery value
+		SetParam4( 0 ); // Multipurpose delivery value
 		SetHeadQuest( 7006 );
 	}
 
@@ -2364,7 +2364,7 @@ QUEST_SCENARIO5_3
 	}
 }
 
-//시나리오 퀘스트(2차)
+//Scenario Quest (2nd)
 1800
 {
 	SetTitle
@@ -2454,7 +2454,7 @@ QUEST_SCENARIO5_3
 	);
 }
 
-//서막 퀘스트
+//Prologue Quest
 QUEST_SCE_BEGINDOUT
 {
 	SetTitle
@@ -6500,7 +6500,7 @@ QUEST_SCE_MDRIGALTEACHER5
 	}
 }
 
-//16차 시나리오 퀘스트 (시작)
+//16th Scenario Quest (Start)
 
 QUEST_SCE_NEWTRIBE1
 {
@@ -8009,7 +8009,7 @@ QUEST_SCE_UNENDEDEXPEDITION7
 
 
 
-//16차 저렙 시나리오 퀘스트
+//16th low-level scenario quest
 
 
 
@@ -10151,7 +10151,7 @@ QUEST_SCE_ADVENTURER24
 	}
 }
 
-QUEST_SCE_DEADTHBAHARA01			//17차 죽음의 땅 바하라 1막
+QUEST_SCE_DEADTHBAHARA01			//17th Bahara, Land of Death Act 1
 {
 	SetTitle
 	(
@@ -10239,7 +10239,7 @@ QUEST_SCE_DEADTHBAHARA01			//17차 죽음의 땅 바하라 1막
 	}
 }
 
-QUEST_SCE_DEADTHBAHARA02						//17차 죽음의 땅 바하라 2막
+QUEST_SCE_DEADTHBAHARA02						//17th Bahara, Land of Death Act 2
 {
 	SetTitle
 	(
@@ -10335,7 +10335,7 @@ QUEST_SCE_DEADTHBAHARA02						//17차 죽음의 땅 바하라 2막
 		
 	}
 }
-QUEST_SCE_DEADTHBAHARA03						//17차 죽음의 땅 바하라 3막
+QUEST_SCE_DEADTHBAHARA03						//17th Bahara, Land of Death Act 3
 {
 	SetTitle
 	(
@@ -10427,7 +10427,7 @@ QUEST_SCE_DEADTHBAHARA03						//17차 죽음의 땅 바하라 3막
 		
 	}
 }
-QUEST_SCE_DEADTHBAHARA04						//17차 죽음의 땅 바하라 4막
+QUEST_SCE_DEADTHBAHARA04						//17th Bahara, Land of Death Act 4
 {
 	SetTitle
 	(
@@ -10508,7 +10508,7 @@ QUEST_SCE_DEADTHBAHARA04						//17차 죽음의 땅 바하라 4막
 		
 	}
 }
-QUEST_SCE_DEADTHBAHARA05						//17차 죽음의 땅 바하라 5막
+QUEST_SCE_DEADTHBAHARA05						//17th Bahara, Land of Death Act 5
 {
 	SetTitle
 	(
@@ -10597,7 +10597,7 @@ QUEST_SCE_DEADTHBAHARA05						//17차 죽음의 땅 바하라 5막
 		
 	}
 }
-QUEST_SCE_DEADTHBAHARA06						//17차 죽음의 땅 바하라 6막
+QUEST_SCE_DEADTHBAHARA06						//17th Bahara, Land of Death Act 6
 {
 	SetTitle
 	(
@@ -10686,7 +10686,7 @@ QUEST_SCE_DEADTHBAHARA06						//17차 죽음의 땅 바하라 6막
 	}
 }
 
-QUEST_SCE_MADRIGALCOLLAPSE01			//18차 시나리오 퀘스트 1장
+QUEST_SCE_MADRIGALCOLLAPSE01			//Round 18 scenario quest Chapter 1
 {
 	SetTitle
 	(
@@ -12553,7 +12553,7 @@ QUEST_SCE_MADRIGALCOLLAPSE21
 }
 
 
-//18차 시나리오 퀘스트 3장 
+//Round 18 scenario quest Chapter 3 
 
 QUEST_SCE_HEROCOMBACK01			
 {			
@@ -14728,7 +14728,7 @@ QUEST_SCE_HEROCOMBACK31
 
 
 
-//18차
+//18th
 
 							
 QUEST_SCE_FORGOTTENPAST01							
@@ -15426,7 +15426,7 @@ QUEST_SCE_FORGOTTENPAST10
 	}						
 }
 
-//// 18차 여기까지 완료 1~10단계 11~27단계
+//// 18th Completed up to here Steps 1~10 Steps 11~27
 
 							
 QUEST_SCE_FORGOTTENPAST11							
@@ -16680,7 +16680,7 @@ QUEST_SCE_FORGOTTENPAST27
 }							
 
 
-QUEST_SCE_PERCUSSIONALWORLD01			//18차 시나리오 퀘스트 4장
+QUEST_SCE_PERCUSSIONALWORLD01			//Round 18 scenario quest Chapter 4
 {
 	SetTitle
 	(
@@ -18324,7 +18324,7 @@ QUEST_SCE_PERCUSSIONALWORLD20
 	}
 }
 
-QUEST_SCE_NEWHERO01			//22차 던전 입장 시나리오 퀘스트				
+QUEST_SCE_NEWHERO01			//22nd Dungeon Entry Scenario Quest				
 {							
 	SetTitle						
 	(						

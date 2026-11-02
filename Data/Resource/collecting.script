@@ -1,7 +1,7 @@
-// 채집 대기 시간
+// Gathering wait time
 Cool
 {
-// 	대기 시간	제련레벨
+// 	Wait time | Refining level
 	105		// 0
 	90		// 1
 	75		// 2
@@ -10,5 +10,5 @@ Cool
 	30		// 5	
 }
 
-// 최대 배터리
+// Max battery
 nMaxBattery	= 1800

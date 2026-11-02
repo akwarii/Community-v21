@@ -1,7 +1,7 @@
-// ABILITY 적용 DST
-// 적용 DST 추가 가능, 보석 추가 가능
+// ABILITY applied DST
+// Applied DST can be added, gems can be added
 
-//	1개	2개	3개	4개	
+//	1 2 3 4	
 
 ABILITY	DST_STR
 {

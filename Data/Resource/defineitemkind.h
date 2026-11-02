@@ -1,102 +1,102 @@
 #ifndef __DEFINE_ITEMKIND
 #define __DEFINE_ITEMKIND
 
-// IK_2는 탭의 의미적인 구분, IK_3은 아이템 생성에 사용
+// IK_2 is the semantic classification of tabs, IK_3 is used for item creation
 
 ////////////////////////////////////////////////////////////////////////////
-// 1차 구분 
+// 1st classification 
 //////////////////////////////////////////////////////////////////////////
-#define IK1_NONE					0	// 널값
-#define IK1_WEAPON					1	// 아이템<-
-#define IK1_ARMOR					2	// 아이템<-
-#define IK1_GENERAL					3	// 아이템<-
-#define IK1_RIDE					4	// 아이템<-
+#define IK1_NONE					0	// Null value
+#define IK1_WEAPON					1	// Item<-
+#define IK1_ARMOR					2	// Item<-
+#define IK1_GENERAL					3	// Item<-
+#define IK1_RIDE					4	// Item<-
 #define IK1_SYSTEM					5	// <-
-#define IK1_CHARGED					6	// 상용화 아이템 여부 판단.
-#define IK1_HOUSING					7	// 하우징
+#define IK1_CHARGED					6	// Determine whether it is a commercial item.
+#define IK1_HOUSING					7	// Housing
 
-#define IK1_EFFECT					8	// 버프 생성 후 효과 발동
+#define IK1_EFFECT					8	// Effect activates after creating a buff
 
-#define IK1_ACTIVE					9	// 버프 생성 없이 효과 발동
-#define IK1_PASSIVE					10	// 직접 사용 불가, UI 슬롯에 넣어야 발동
-#define IK1_ACTIVEUI				11	// 아이템 사용 시 UI 창 호출됨
+#define IK1_ACTIVE					9	// Effect activates without creating a buff
+#define IK1_PASSIVE					10	// Cannot be used directly; activates when placed in a UI slot
+#define IK1_ACTIVEUI				11	// A UI window is called when the item is used
 
-#define IK1_GOLD					12	// 돈<-
+#define IK1_GOLD					12	// Money<-
 
 ////////////////////////////////////////////////////////////////////////////
-// 2차 구분 
+// 2nd classification 
 //////////////////////////////////////////////////////////////////////////
-#define IK2_NONE                   0 // 널값
-#define IK2_WEAPON_HAND            1 // 단거리<-
-#define IK2_WEAPON_DIRECT          2 // 단거리<-
-#define IK2_WEAPON_MAGIC           3 // 마법<-
-#define IK2_ARMOR                  7 // 방어구(갑옷, 방패)<-
-#define IK2_ARMORETC               8 // 주변 방어구(건틀렛 등등)<-
-#define IK2_CLOTH                  9 // 의상(일반 의상들)<-
-#define IK2_CLOTHETC              10 // 주변 의상(건틀렛 등등)<-
-#define IK2_REFRESHER             11 // 향수 형태<-
-#define IK2_POTION                12 // 물병 형태<-
-#define IK2_JEWELRY               13 // 장신구<-
-#define IK2_FOOD                  14 // 음식<-
-#define IK2_MAGIC                 15 // 마법물품<-
-#define IK2_GEM                   16 // 보석<-
-#define IK2_MATERIAL              17 // 재조 재료<-
-#define IK2_TOOLS                 18 // 도구<-
-#define IK2_SYSTEM                19 // 시스템에 사용<-
-#define IK2_RIDING                20 // 소형 비행체<-
-#define IK2_MOB                   21 // <-몬스터에게 사용되는 아이템
+#define IK2_NONE                   0 // Null value
+#define IK2_WEAPON_HAND            1 // Short range<-
+#define IK2_WEAPON_DIRECT          2 // Short range<-
+#define IK2_WEAPON_MAGIC           3 // Magic<-
+#define IK2_ARMOR                  7 // Armor (suit, shield)<-
+#define IK2_ARMORETC               8 // Peripheral armor (gauntlets, etc.)<-
+#define IK2_CLOTH                  9 // Outfit (ordinary outfits)<-
+#define IK2_CLOTHETC              10 // Peripheral outfit (gauntlets, etc.)<-
+#define IK2_REFRESHER             11 // Perfume type<-
+#define IK2_POTION                12 // Water bottle type<-
+#define IK2_JEWELRY               13 // Accessory<-
+#define IK2_FOOD                  14 // Food<-
+#define IK2_MAGIC                 15 // Magic goods<-
+#define IK2_GEM                   16 // Jewel<-
+#define IK2_MATERIAL              17 // Crafting material<-
+#define IK2_TOOLS                 18 // Tool<-
+#define IK2_SYSTEM                19 // Used for the system<-
+#define IK2_RIDING                20 // Small flying vehicle<-
+#define IK2_MOB                   21 // <-Items used on monsters
 #define IK2_BLINKWING             22 //<-
-#define IK2_AIRFUEL               23 // 비행체 연료들<-
-#define IK2_CHARM                 24 // 포스터
-#define IK2_BULLET                25 // 발사체
-#define IK2_TEXT                  26 // 문서
-#define IK2_GMTEXT				  27 // GM명령
-#define IK2_GENERAL				  28 // 장군아이템...이 아니고 걍 구분할거 없을때 이거 씀 -_-;;;;
-#define	IK2_BUFF					29	// 버프 아이템
+#define IK2_AIRFUEL               23 // Flying vehicle fuels<-
+#define IK2_CHARM                 24 // Poster
+#define IK2_BULLET                25 // Projectile
+#define IK2_TEXT                  26 // Document
+#define IK2_GMTEXT				  27 // GM command
+#define IK2_GENERAL				  28 // Not a general's item... this is just used when there is nothing to classify -_-;;;;
+#define	IK2_BUFF					29	// Buff item
 #define	IK2_WARP				30
 #define IK2_SKILL				31
-#define IK2_CLOTHWIG			32	// 머리의상(가발)
-#define	IK2_BUFF2		33	// 버프 아이템 - 만료 시간
-#define IK2_FURNITURE		34	// 하우징 - 가구
-#define IK2_PAPERING		35	// 하우징 - 도배
-#define	IK2_TOCASH		36	// 퍼니 코인
-#define	IK2_BUFF_TOGIFT		37	// 버프 완료 후 아이템 지급
-#define	IK2_GUILDHOUSE_FURNITURE		38 //길드하우스 가구
-#define	IK2_GUILDHOUSE_NPC		39 //길드하우스 NPC
-#define IK2_GUILDHOUSE_PAPERING 40 //길드하우스 도배
-#define	IK2_GUILDHOUES_COMEBACK	41 //길드하우스 귀환 주문서
+#define IK2_CLOTHWIG			32	// Hair outfit (wig)
+#define	IK2_BUFF2		33	// Buff item - expiry time
+#define IK2_FURNITURE		34	// Housing - furniture
+#define IK2_PAPERING		35	// Housing - wallpapering
+#define	IK2_TOCASH		36	// Funny Coin
+#define	IK2_BUFF_TOGIFT		37	// Item granted after the buff ends
+#define	IK2_GUILDHOUSE_FURNITURE		38 //Guild house furniture
+#define	IK2_GUILDHOUSE_NPC		39 //Guild house NPC
+#define IK2_GUILDHOUSE_PAPERING 40 //Guild house wallpapering
+#define	IK2_GUILDHOUES_COMEBACK	41 //Guild house return scroll
 
-#define IK2_KEEP					42	// IK1_EFFECT - 시간 만료 시 버프 제거
-#define IK2_ONCE					43	// IK1_EFFECT - 사용 시 버프 제거
+#define IK2_KEEP					42	// IK1_EFFECT - remove buff on time expiry
+#define IK2_ONCE					43	// IK1_EFFECT - remove buff on use
 
-#define	IK2_TELEPORTMAP				44	// 텔레포트지도 아이템
-#define	IK2_BARUNA					45	// 바루나 관련 아이템
+#define	IK2_TELEPORTMAP				44	// Teleport map item
+#define	IK2_BARUNA					45	// Baruna related item
 
-#define	IK2_DECREASE				46	// 능력(옵션) 감소 아이템
-#define	IK2_RANDOMOPTION			47	// 능력치(옵션) 랜덤 부여 아이템
-#define	IK2_RESET					48	// 능력치(옵션) 초기화 아이템
-#define	IK2_COLOSSEUM				49	// 콜로세움 아이템
+#define	IK2_DECREASE				46	// Ability (option) decrease item
+#define	IK2_RANDOMOPTION			47	// Ability (option) random grant item
+#define	IK2_RESET					48	// Ability (option) reset item
+#define	IK2_COLOSSEUM				49	// Colosseum item
 
-#define	IK2_ENCHANT					50	// 제련 관련 아이템
-#define	IK2_INCREASE				51	// 능력(옵션) 증가 아이템
-#define	IK2_UPGRADE					52	// 아이템 업그레이드 기능
-#define	IK2_MAPOPEN					53	// 지도 오픈 아이템
-#define	IK2_COSTUMESYSTEM			54	// 코스튬 시스템 아이템
+#define	IK2_ENCHANT					50	// Refining related item
+#define	IK2_INCREASE				51	// Ability (option) increase item
+#define	IK2_UPGRADE					52	// Item upgrade function
+#define	IK2_MAPOPEN					53	// Map opening item
+#define	IK2_COSTUMESYSTEM			54	// Costume system item
 
-#define	IK2_TREASURE				55	// 보물상자 시스템 아이템
-#define	IK2_TWOWEAPONMERGE			56	//양손무기 합성 아이템
-#define	IK2_LEVELDOWNSCROLL			57	//레벨다운스크롤
-#define	IK2_ELLDINPOTION			58	//엘딘항아리 관련 아이템
+#define	IK2_TREASURE				55	// Treasure chest system item
+#define	IK2_TWOWEAPONMERGE			56	//Two-handed weapon synthesis item
+#define	IK2_LEVELDOWNSCROLL			57	//Level down scroll
+#define	IK2_ELLDINPOTION			58	//Eldin Jar related item
 
-#define IK2_GOLD					59 // 돈<-
+#define IK2_GOLD					59 // Money<-
 
-#define IK2_COUNT					60 //면죄의 두루마리 버프 카운트
+#define IK2_COUNT					60 //Absolution Scroll buff count
 
 ////////////////////////////////////////////////////////////////////////////
-// 3차 구분 
+// 3rd classification 
 //////////////////////////////////////////////////////////////////////////
-#define IK3_NONE                   0 //<- 널값
-// 무기에 관련된 것 (IK_WEAPON 소속)
+#define IK3_NONE                   0 //<- Null value
+// Related to weapons (belongs to IK_WEAPON)
 #define IK3_HAND                   1 //<-
 #define IK3_SWD                    2 //<-
 #define IK3_AXE                    3 //<-
@@ -104,66 +104,66 @@
 #define IK3_KNUCKLEHAMMER          5 //<-
 #define IK3_WAND                   6 //<-
 #define IK3_STAFF                  7 //<-
-#define IK3_THSWD                  8 // 양손 소드
-#define IK3_THAXE                  9 // 양손 엑스
-#define IK3_VIRTUAL               10 //<-몬스터가 사용하는 가상 아이템
-#define IK3_YOYO                  11 //요요
-#define IK3_BOW                   12 //활
-#define IK3_YOBO				  13 //요요와 활을 동시에 사용
-#define IK3_CROSSBOW              14 //크로스보우
+#define IK3_THSWD                  8 // Two-handed Sword
+#define IK3_THAXE                  9 // Two-handed Axe
+#define IK3_VIRTUAL               10 //<-Virtual items used by monsters
+#define IK3_YOYO                  11 //Yoyo
+#define IK3_BOW                   12 //Bow
+#define IK3_YOBO				  13 //Use yoyo and bow at the same time
+#define IK3_CROSSBOW              14 //Crossbow
 
-// 방어구에 관련된 것 (IK_ARMOR 소속)
-#define IK3_SHIELD                16 // 방패<-
-#define IK3_HELMET                17 // 머리 보호 방어구<-
-#define IK3_SUIT                  18 // 상체(통짜) 보호 방어구<-
-#define IK3_GAUNTLET              19 // 손 보호 방어구<-
-#define IK3_BOOTS                 20 // 발 보호 방어구<-
+// Related to armor (belongs to IK_ARMOR)
+#define IK3_SHIELD                16 // Shield<-
+#define IK3_HELMET                17 // Head protection armor<-
+#define IK3_SUIT                  18 // Upper body (one-piece) protection armor<-
+#define IK3_GAUNTLET              19 // Hand protection armor<-
+#define IK3_BOOTS                 20 // Foot protection armor<-
 
-// 의상에 관련된 것 (IK2_CLOTH 소속)
-#define IK3_HAT                   21 // 모자 의상<-
-#define IK3_MASK                  22 // 신발 의상<-
-#define IK3_SHOES                 23 // 신발 의상<-
-#define IK3_CLOAK                 24 // 망토 의상<-
-#define IK3_CLOTH                 57 // 옷
-#define IK3_GLOVE                 58 // 장갑
+// Related to outfits (belongs to IK2_CLOTH)
+#define IK3_HAT                   21 // Hat outfit<-
+#define IK3_MASK                  22 // Shoe outfit<-
+#define IK3_SHOES                 23 // Shoe outfit<-
+#define IK3_CLOAK                 24 // Cloak outfit<-
+#define IK3_CLOTH                 57 // Clothes
+#define IK3_GLOVE                 58 // Gloves
 
-// 일반 아이템들
-#define IK3_REFRESHER             25 // 정신력 치료<-
-#define IK3_POTION                26 // 각종 물병<-
-#define IK3_EARRING               27 // 귀걸이<-
-#define IK3_NECKLACE              28 // 목걸이<-
-#define IK3_RING                  29 // 반지<-
-#define IK3_INSTANT               30 // 즉석으로 먹을수 있게 만들어진 음식<-
-#define IK3_COOKING               31 // 요리된 음식(음식)<-
-#define IK3_ICECEARM              32 // 만들어진 아이스크림2<-
-#define IK3_PILL                  59 // 영양 보조 알약
-#define IK3_MAGICTRICK            33 // 각종 마법용품<-
-#define IK3_GEM                   34 // 그냥 보석<-
-#define IK3_DRINK                 35 // 활력제<-
-#define IK3_COLLECTER		      36 // 콜렉터<-
-#define IK3_ELECARD		          37 // 속성 카드<-
-#define IK3_DICE		          38 // 파워 주사위<-
-#define IK3_SUPSTONE		      39 // 보조석<-
+// General items
+#define IK3_REFRESHER             25 // Mental power recovery<-
+#define IK3_POTION                26 // Various water bottles<-
+#define IK3_EARRING               27 // Earring<-
+#define IK3_NECKLACE              28 // Necklace<-
+#define IK3_RING                  29 // Ring<-
+#define IK3_INSTANT               30 // Food made to be eaten instantly<-
+#define IK3_COOKING               31 // Cooked food (food)<-
+#define IK3_ICECEARM              32 // Made ice cream 2<-
+#define IK3_PILL                  59 // Nutritional supplement pill
+#define IK3_MAGICTRICK            33 // Various magic supplies<-
+#define IK3_GEM                   34 // Plain jewel<-
+#define IK3_DRINK                 35 // Vitalizer<-
+#define IK3_COLLECTER		      36 // Collector<-
+#define IK3_ELECARD		          37 // Attribute card<-
+#define IK3_DICE		          38 // Power dice<-
+#define IK3_SUPSTONE		      39 // Auxiliary stone<-
  
-// 탈것
-#define IK3_BOARD                 40 // 보드 형태의 탈 것(손사용가능)<-
-#define IK3_STICK                 41 // 올라 타는 것(손사용불능)<-
-#define IK3_EVENTMAIN             42 // <-이벤트용 아이템  지급자동, 판매, 트레이드, 타임줍기 불가
-#define IK3_QUEST                 43 // 퀘스트용 아이템<-
-#define IK3_MAP                   44 // 퀘스트용 아이템<-
-#define IK3_BLINKWING             45 // 퀘스트용 아이템<-
-#define IK3_EVENTSUB              46 // <-이벤트용 아이템  지급자동, 일반아이템과 동일
-#define IK3_TOWNBLINKWING         47 // <-마을로만 돌아가게 되는 블링크윙
+// Mount
+#define IK3_BOARD                 40 // Board-type mount (hands usable)<-
+#define IK3_STICK                 41 // Ridden type (hands unusable)<-
+#define IK3_EVENTMAIN             42 // <-Event item: auto-granted, cannot be sold, traded, or picked up on a timer
+#define IK3_QUEST                 43 // Quest item<-
+#define IK3_MAP                   44 // Quest item<-
+#define IK3_BLINKWING             45 // Quest item<-
+#define IK3_EVENTSUB              46 // <-Event item: auto-granted, same as general items
+#define IK3_TOWNBLINKWING         47 // <-Blinkwing that only returns to the village
 
-//유럽 신규 자동차
-#define IK3_CAR					86		// 자동차
+//Europe New Car
+#define IK3_CAR					86		// Car
 
 
-//비행체 아이템2
-#define IK3_ACCEL		         48 // 가속 연료 아이템<-
-#define IK3_DELETE		         49 // <-dwItemkind3가 이것으로 설정되면 캐릭터가 로딩될 때 자동으로 지운다.
+//Flying vehicle item 2
+#define IK3_ACCEL		         48 // Acceleration fuel item<-
+#define IK3_DELETE		         49 // <-If dwItemkind3 is set to this, it is deleted automatically when the character loads.
 
-//상용화 아이템
+//Commercial item
 #define IK3_SCROLL		        50 //<-
 #define IK3_ENCHANTWEAPON		51
 #define IK3_CFLIGHT		        52
@@ -174,17 +174,17 @@
 #define IK3_ARROW		        60
 
 
-//소켓 카드 와 피어싱 주사위
+//Socket card and piercing dice
 #define IK3_PIERDICE			61
 #define IK3_SOCKETCARD			62
 #define IK3_SOCKETCARD2			63
 
-//문서 구분
-#define IK3_TEXT_BOOK          	70 // 문서
-#define IK3_TEXT_SCROLL	       	71 // 문서
-#define IK3_TEXT_LETTER        	72 // 문서
+//Document classification
+#define IK3_TEXT_BOOK          	70 // Document
+#define IK3_TEXT_SCROLL	       	71 // Document
+#define IK3_TEXT_LETTER        	72 // Document
 
-//운영자 명령 아이템화
+//Operator command as an item
 #define	IK3_TEXT_UNDYING		80
 #define	IK3_TEXT_DISGUISE		81
 #define IK3_TEXT_INVISIBLE		82
@@ -193,62 +193,62 @@
 // BINDS
 #define	IK3_BINDS				84
 
-// 몬스터 소환
+// Monster summon
 #define IK3_CREATE_MONSTER		85
 
 
 
-#define IK3_POTION_BUFF_STR		90		// 버프 물약
-#define IK3_POTION_BUFF_DEX		91		// 버프 물약
-#define IK3_POTION_BUFF_INT		92		// 버프 물약
-#define IK3_POTION_BUFF_STA		93		// 버프 물약
-#define IK3_POTION_BUFF_DEFENSE	94		// 버프 물약
+#define IK3_POTION_BUFF_STR		90		// Buff potion
+#define IK3_POTION_BUFF_DEX		91		// Buff potion
+#define IK3_POTION_BUFF_INT		92		// Buff potion
+#define IK3_POTION_BUFF_STA		93		// Buff potion
+#define IK3_POTION_BUFF_DEFENSE	94		// Buff potion
 
-#define IK3_ANGEL_BUFF					95		// 엔젤 버프
+#define IK3_ANGEL_BUFF					95		// Angel buff
 
 // PET
-#define IK3_PET							100		// 펫소환 아이템
-#define IK3_RANDOM_SCROLL		101		// 랜덤 스클롤
+#define IK3_PET							100		// Pet summon items
+#define IK3_RANDOM_SCROLL		101		// Random scroll
 
-#define IK3_ULTIMATE			102		// 얼터멋 웨폰 보석
+#define IK3_ULTIMATE			102		// Ultimate weapon jewel
 
 #define	IK3_LINK				104
 // General
-#define IK3_GENERAL			118		// 아무 구분이 없는 일반.
+#define IK3_GENERAL			118		// General, with no classification.
 
 #define IK3_ENCHANT			119
 
-#define IK3_EGG					120		// 성장 펫
+#define IK3_EGG					120		// Growth pet
 #define	IK3_FEED				121
 
-#define	IK3_TICKET					122		// 입장권
-#define	IK3_POCKET					123		// 주머니
+#define	IK3_TICKET					122		// Admission ticket
+#define	IK3_POCKET					123		// Pouch
 
-#define IK3_BED							124		// 하우징 - 가구 - 침대
-#define IK3_SOFA							125		// 하우징 - 가구 - 소파
-#define IK3_WARDROBE				126		// 하우징 - 가구 - 옷장
-#define IK3_CLOSET						127		// 하우징 - 가구 - 화장대
-#define IK3_TABLE						128		// 하우징 - 가구 - 탁자
-#define IK3_CABINET					129		// 하우징 - 가구 - 장식장
-#define IK3_PROPS						130		// 하우징 - 가구 - 소품
-#define IK3_WALLPAPER				131		// 하우징 - 도배 - 벽지
-#define IK3_CARPET						132		// 하우징 - 도배 - 장판
-#define	IK3_COUPLE_BUFF			133		// 커플 효과
-#define	IK3_FUNNYCOIN				134		// 퍼니 코인
-#define	IK3_FLOWER					135		// 겹침 방지를 위한 아이템. 같은 종류 사용 안됨
-#define IK3_BALLOON					136		// 풍선
-#define IK3_WING							137		// 날개
+#define IK3_BED							124		// Housing - furniture - bed
+#define IK3_SOFA							125		// Housing - furniture - sofa
+#define IK3_WARDROBE				126		// Housing - furniture - wardrobe
+#define IK3_CLOSET						127		// Housing - furniture - dressing table
+#define IK3_TABLE						128		// Housing - furniture - table
+#define IK3_CABINET					129		// Housing - furniture - display cabinet
+#define IK3_PROPS						130		// Housing - furniture - prop
+#define IK3_WALLPAPER				131		// Housing - wallpapering - wallpaper
+#define IK3_CARPET						132		// Housing - wallpapering - flooring
+#define	IK3_COUPLE_BUFF			133		// Couple effect
+#define	IK3_FUNNYCOIN				134		// Funny Coin
+#define	IK3_FLOWER					135		// Item to prevent overlap. The same kind cannot be used
+#define IK3_BALLOON					136		// Balloon
+#define IK3_WING							137		// Wings
 
-#define IK3_VIS							138		// 비스
+#define IK3_VIS							138		// Vis
 #define	IK3_TS_BUFF					139
 
-#define IK3_TELEPORTER				140 //길드하우스 텔레포터
-#define IK3_REST							141	//휴식의 기운
-#define	IK3_DESK						142	// 하우징 - 가구 - 책상
-#define	IK3_CHAIR						143	// 하우징 - 가구 - 의자
-#define	IK3_CASE						144	// 하우징 - 가구 - 책장
-#define	IK3_BATH						145	// 하우징 - 가구 - 욕조
-#define	IK3_DRAWER					146	// 하우징 - 가구 - 협탁
+#define IK3_TELEPORTER				140 //Guild house teleporter
+#define IK3_REST							141	//Aura of rest
+#define	IK3_DESK						142	// Housing - furniture - desk
+#define	IK3_CHAIR						143	// Housing - furniture - chair
+#define	IK3_CASE						144	// Housing - furniture - bookshelf
+#define	IK3_BATH						145	// Housing - furniture - bathtub
+#define	IK3_DRAWER					146	// Housing - furniture - side table
 
 #define	IK3_CRYSTAL					147
 #define IK3_KEY							148
@@ -259,133 +259,133 @@
 #define IK3_SHILDBARUNA 			152
 
 //#define IK3_ENCHANTPET		153				//
-#define IK3_SUMMON_NPC							153			//NPC 소환 아이템
+#define IK3_SUMMON_NPC							153			//NPC summon item
 
-//3차 바루나 제련 관련 아이템
-#define IK3_OPERCID					154 // 오퍼시드
-#define IK3_OPER							155 // 오퍼
-#define IK3_CID							156 // 시드
-#define IK3_OPERCRYSTAL			157 // 오퍼 결정체
-#define IK3_CIDCRYSTAL				158 // 시드 결정체
-#define IK3_OPERMIX					159 // 오퍼 융합제
-#define IK3_CIDMIX						160 // 시드 융합제
-#define IK3_MEAL							161 // 바륨의 가루
-#define IK3_EXTRACT					162 // 추출 도구
-//상용화 분류
-#define IK3_BARUNA		        163 //바루나 8월 19일 추가 유 치훈
-
-
-#define IK3_EXP_RATE						164	// 획득 경험치 증가
-#define IK3_GENERAL_ENCHANT_RATE			165 // 일반 제련 확률 증가
-#define IK3_GEN_ATT_ENCHANT_RATE			166 // 일반 & 속성 제련 확률 증가
-#define IK3_GENERAL_WEAPON_ENCHANT_RATE		167 // 일반 무기 제련 확률 증가
-#define IK3_ULTIMATE_UPGRADE_RATE			168 // 얼터멋 무기 업글 확률 증가
-#define IK3_RESET_BIND						169 // 귀속 속성 해제
-#define IK3_BARUNA_PROTECTION				170 // 바루나의 제련 시 바루나 아이템 보호
-#define IK3_BARUNA_PROTECTION_KEEP			171 // 바루나의 제련 시 바루나 아이템 보호 및 제련수치 하락 방지
+//3rd Baruna refining related item
+#define IK3_OPERCID					154 // Offer Seed
+#define IK3_OPER							155 // Offer
+#define IK3_CID							156 // Seed
+#define IK3_OPERCRYSTAL			157 // Offer Crystal
+#define IK3_CIDCRYSTAL				158 // Seed Crystal
+#define IK3_OPERMIX					159 // Offer Fusion Agent
+#define IK3_CIDMIX						160 // Seed Fusion Agent
+#define IK3_MEAL							161 // Barium Powder
+#define IK3_EXTRACT					162 // Extraction tool
+//Commercial classification
+#define IK3_BARUNA		        163 //Baruna August 19 addition, Yu Chi-hun
 
 
-#define IK3_BARUNAWEA_PIERCE_RUNE				172 // 바루나의 피어싱 시 필요한 고대 문자석
-#define IK3_BARUNAAMO_PIERCE_RUNE				173 // 바루나의 피어싱 시 필요한 고대 문자석
-#define IK3_BARUNA_PROTECTION_RUNE			174 // 바루나의 피어싱 시 고대 문자석 파괴 방지
-#define IK3_BARUNA_PIERCE_RATE				175 // 바루나의 피어싱 시 확률 증가
-
-#define IK3_COLOSSEUM_BOSS_RATE				176 // 콜로세움 진보스 출현 확률 증가
-#define IK3_COLOSSEUM_RETRY					177 // 콜로세움 재시도 가능
-
-//코스튬 합성 파괴 방지 아이템
-#define IK3_COSTUME_DEFENDER					178 // 콜로세움 재시도 가능
-
-//유료 지도 시스템 관련 횃불 2종 (지역/던전)
-#define IK3_MAPOPEN_AREA					179 // 콜로세움 재시도 가능
-#define IK3_MAPOPEN_DUNGEON					180 // 콜로세움 재시도 가능
+#define IK3_EXP_RATE						164	// Increase EXP gained
+#define IK3_GENERAL_ENCHANT_RATE			165 // Increase normal refining chance
+#define IK3_GEN_ATT_ENCHANT_RATE			166 // Increase normal & attribute refining chance
+#define IK3_GENERAL_WEAPON_ENCHANT_RATE		167 // Increase normal weapon refining chance
+#define IK3_ULTIMATE_UPGRADE_RATE			168 // Increase ultimate weapon upgrade chance
+#define IK3_RESET_BIND						169 // Remove bound attribute
+#define IK3_BARUNA_PROTECTION				170 // Protect the Baruna item when refining Baruna
+#define IK3_BARUNA_PROTECTION_KEEP			171 // Protect the Baruna item and prevent refining value decrease when refining Baruna
 
 
-#define	IK3_TELEPORTMAP_BASIC				181	// 텔레포트지도 일반형
-#define	IK3_TELEPORTMAP_USER				182	// 텔레포트지도 유저 등록형
+#define IK3_BARUNAWEA_PIERCE_RUNE				172 // Ancient rune stone required for Baruna piercing
+#define IK3_BARUNAAMO_PIERCE_RUNE				173 // Ancient rune stone required for Baruna piercing
+#define IK3_BARUNA_PROTECTION_RUNE			174 // Prevent ancient rune stone destruction when piercing Baruna
+#define IK3_BARUNA_PIERCE_RATE				175 // Increase chance when piercing Baruna
 
-#define IK3_GENERAL_RANDOMOPTION_GEN		183	// 일반 각성의 두루마리
-#define IK3_GENERAL_RANDOMOPTION_INIT		184	// 일반 각성 취소의 두루마리
-#define IK3_GENERAL_RANDOMOPTION_SAFE		185	// 일반 각성 보호의 두루마리
+#define IK3_COLOSSEUM_BOSS_RATE				176 // Increase Colosseum true boss appearance chance
+#define IK3_COLOSSEUM_RETRY					177 // Colosseum retry possible
 
-#define IK3_SYSTEMPET_RANDOMOPTION_GEN		186	// 리어펫 각성의 두루마리
-#define IK3_SYSTEMPET_RANDOMOPTION_INIT		187	// 리어펫 각성 취소의 두루마리
+//Costume synthesis destruction prevention item
+#define IK3_COSTUME_DEFENDER					178 // Colosseum retry possible
 
-#define IK3_COSTUME_RANDOMOPTION_GEN		188	// 여신의 축복
-
-#define IK3_EATPET_RANDOMOPTION_GEN			189	// 픽업펫 각성의 두루마리
-
-#define IK3_DECREASE_EQUIP_LEVEL			190	// 아이템 착용 레벨 하락
-
-#define IK3_BARUNA_RANDOMOPTION_INIT		191	// 바루나 각성 취소의 두루마리
-
-#define IK3_BARUNA_ELE_PROPTECTION			192 // 바루나의 은총
-#define IK3_BARUNA_ELE_PROPTECTION_KEEP		193	// 축복받은 바루나의 은총
-#define IK3_BARUNA_ELE_PROP_INCREASE		194	// 원소 활력제
-#define IK3_ELEORB							195	// 속성오브
-
-#define IK3_EQUIP_LEVEL							196	// 장비 레벨
-#define IK3_GENERAL_GEN							197	// 일반 각성의 두루마리
-#define IK3_GENERAL_INIT						198	// 일반 각성 취소
-#define IK3_COSTUME_GEN							199	// 여신의 축복
-#define IK3_EATPET_GEN							200	// 픽업펫 각성 각성 두루마리
-#define IK3_SYSTEMPET_GEN						201	// 리어펫 각성 두루마리
-#define IK3_SYSTEMPET_INIT						202	// 리어펫 각성 취소
-#define IK3_SMELT_PROTECTION					203	// 제련 보호
-#define IK3_SMELT_PROTECTION_KEEP				204	// 아이템 보호 및 제련수치 하락 방지
-#define IK3_WEA_PIERCE_RUNE						205	// 무기 전용 피어싱 문자석
-#define IK3_AMO_PIERCE_RUNE						206	// 방어구 전용 피어싱 문자석
-#define IK3_PIERCE_PROTECTION					207	// 피어싱 보호 아이템
-#define IK3_PIERCE_RATE							208	// 피어싱 확률 아이템
-#define IK3_BOSS_RATE							209	// 보스 확률 증가
-#define IK3_RETRY								210	// 재도전
-#define IK3_DUNGEON								211	// 유료지도 (던전용)
-
-#define IK3_BOX								212	// 보물상자 시스템 상자
-#define IK3_BOXOPEN							213	// 보물상자 시스템 열쇠
-
-#define IK3_SERVERMOVE							214	// 캐릭터 서버 이동
-
-#define IK3_TRADEREGISTERITEM							215	// 장인의 계약서// 거래 중개용 캐시 아이템
-
-#define IK3_SAVEPOTION							216	// 체력 회복 항아리 아이템
-#define IK3_ELLDINKEY							217	// 체력 회복 항아리 포장 해제 아이템
-#define IK3_FOODELLDIN							218	// 체력 회복 항아리 전용 물약
-
-#define IK3_LOOKRESTOREITEM							219	// 아이템 외형 복구 주문서
-
-#define IK3_NOMALLEVELDOWN							220	// 일반 등급 레벨 다운 주문서
-#define IK3_MASTERLEVELDOWN							221	// 마스터 등급 레벨 다운 주문서
-#define IK3_HEROLEVELDOWN							222	// 히어로 등급 레벨 다운 주문서
-
-#define	IK3_TWOWEAPONMERGE_PROTECTION				223	// 양손무기합성 캐시아이템 (보호)
-
-#define	IK3_SMELT_ULTIMATE_MATERIAL				224 // 얼터멋 강화 재료(빛나는 오리칼쿰)
-#define	IK3_SMELT_GENERAL_MATERIAL				225	// 일반 강화 재료(오리칼쿰)
-#define	IK3_SMELT_ACCESSORY_MATERIAL			226 // 악세서리 강화 재료(문스톤)
+//Two types of torches for the paid map system (area/dungeon)
+#define IK3_MAPOPEN_AREA					179 // Colosseum retry possible
+#define IK3_MAPOPEN_DUNGEON					180 // Colosseum retry possible
 
 
-#define IK3_GOLD                   227 //<- 돈
-#define	IK3_USESKILL			228//스킬발동아이템(spec_item.txt 의 마법 설정컬럼EF~EO 참조)
-#define IK3_MOREGETITEMSCROLL		229	//획득의 두루마리
+#define	IK3_TELEPORTMAP_BASIC				181	// Teleport map normal type
+#define	IK3_TELEPORTMAP_USER				182	// Teleport map user-registered type
 
-#define IK3_DUNCOOLRESET		230	//쉐이드의 모래시계
+#define IK3_GENERAL_RANDOMOPTION_GEN		183	// Normal Awakening Scroll
+#define IK3_GENERAL_RANDOMOPTION_INIT		184	// Normal Awakening Cancel Scroll
+#define IK3_GENERAL_RANDOMOPTION_SAFE		185	// Normal Awakening Protection Scroll
 
-#define	IK3_MADRIGALBLESS		231	//마드리갈의 축복
-#define	IK3_RANDOMOPTION_RETRY	232	//각성 재굴림의 두루마리
+#define IK3_SYSTEMPET_RANDOMOPTION_GEN		186	// Rear Pet Awakening Scroll
+#define IK3_SYSTEMPET_RANDOMOPTION_INIT		187	// Rear Pet Awakening Cancel Scroll
 
-#define	IK3_PARTYSPEEDLEVELUP	233	//극단 성장의 두루마리
-#define	IK3_PARTYPOINTFREE	234	//극단 포인트 무제한의 두루마리
+#define IK3_COSTUME_RANDOMOPTION_GEN		188	// Blessing of the Goddess
 
-#define	IK3_PKPENALTYSCROLL_A	235	//면죄의 두루마리
-#define	IK3_PKPENALTYSCROLL_B	236	//속죄의 두루마리
-#define	IK3_PKPENALTYSCROLL_C	237	//면책의 두루마리
+#define IK3_EATPET_RANDOMOPTION_GEN			189	// Pickup Pet Awakening Scroll
 
-#define	IK3_ARMOREFFECTCHANGE	238	//방어구 이펙트 변경 아이템
+#define IK3_DECREASE_EQUIP_LEVEL			190	// Item equip level decrease
 
-#define	IK3_BUBBLEPOINT			239	//버블포인트 버프 표시용 아이템
+#define IK3_BARUNA_RANDOMOPTION_INIT		191	// Baruna Awakening Cancel Scroll
 
-#define IK3_STAT_DICE			240	// 스탯 다이스
+#define IK3_BARUNA_ELE_PROPTECTION			192 // Baruna's Grace
+#define IK3_BARUNA_ELE_PROPTECTION_KEEP		193	// Blessed Baruna's Grace
+#define IK3_BARUNA_ELE_PROP_INCREASE		194	// Element vitalizer
+#define IK3_ELEORB							195	// Attribute Orb
+
+#define IK3_EQUIP_LEVEL							196	// Equipment level
+#define IK3_GENERAL_GEN							197	// Normal Awakening Scroll
+#define IK3_GENERAL_INIT						198	// Normal awakening cancel
+#define IK3_COSTUME_GEN							199	// Blessing of the Goddess
+#define IK3_EATPET_GEN							200	// Pickup Pet awakening scroll
+#define IK3_SYSTEMPET_GEN						201	// Rear Pet awakening scroll
+#define IK3_SYSTEMPET_INIT						202	// Rear Pet awakening cancel
+#define IK3_SMELT_PROTECTION					203	// Refining protection
+#define IK3_SMELT_PROTECTION_KEEP				204	// Item protection and prevention of refining value decrease
+#define IK3_WEA_PIERCE_RUNE						205	// Weapon-only piercing rune stone
+#define IK3_AMO_PIERCE_RUNE						206	// Armor-only piercing rune stone
+#define IK3_PIERCE_PROTECTION					207	// Piercing protection item
+#define IK3_PIERCE_RATE							208	// Piercing chance item
+#define IK3_BOSS_RATE							209	// Boss chance increase
+#define IK3_RETRY								210	// Retry
+#define IK3_DUNGEON								211	// Paid map (for dungeons)
+
+#define IK3_BOX								212	// Treasure chest system chest
+#define IK3_BOXOPEN							213	// Treasure chest system key
+
+#define IK3_SERVERMOVE							214	// Character server transfer
+
+#define IK3_TRADEREGISTERITEM							215	// Craftsman's Contract // cash item for trade brokerage
+
+#define IK3_SAVEPOTION							216	// HP recovery jar item
+#define IK3_ELLDINKEY							217	// HP recovery jar unpacking item
+#define IK3_FOODELLDIN							218	// HP recovery jar-only potion
+
+#define IK3_LOOKRESTOREITEM							219	// Item appearance restoration scroll
+
+#define IK3_NOMALLEVELDOWN							220	// Normal grade level down scroll
+#define IK3_MASTERLEVELDOWN							221	// Master grade level down scroll
+#define IK3_HEROLEVELDOWN							222	// Hero grade level down scroll
+
+#define	IK3_TWOWEAPONMERGE_PROTECTION				223	// Two-handed weapon synthesis cash item (protection)
+
+#define	IK3_SMELT_ULTIMATE_MATERIAL				224 // Ultimate enhancement material (Shining Orichalcum)
+#define	IK3_SMELT_GENERAL_MATERIAL				225	// Normal enhancement material (Orichalcum)
+#define	IK3_SMELT_ACCESSORY_MATERIAL			226 // Accessory enhancement material (Moonstone)
+
+
+#define IK3_GOLD                   227 //<- Money
+#define	IK3_USESKILL			228//Skill activation item (see magic setting columns EF~EO of spec_item.txt)
+#define IK3_MOREGETITEMSCROLL		229	//Acquisition Scroll
+
+#define IK3_DUNCOOLRESET		230	//Shade's Hourglass
+
+#define	IK3_MADRIGALBLESS		231	//Blessing of Madrigal
+#define	IK3_RANDOMOPTION_RETRY	232	//Awakening Reroll Scroll
+
+#define	IK3_PARTYSPEEDLEVELUP	233	//Troupe Growth Scroll
+#define	IK3_PARTYPOINTFREE	234	//Troupe Points Unlimited Scroll
+
+#define	IK3_PKPENALTYSCROLL_A	235	//Absolution Scroll
+#define	IK3_PKPENALTYSCROLL_B	236	//Atonement Scroll
+#define	IK3_PKPENALTYSCROLL_C	237	//Exemption Scroll
+
+#define	IK3_ARMOREFFECTCHANGE	238	//Armor effect change item
+
+#define	IK3_BUBBLEPOINT			239	//Item for displaying the bubble point buff
+
+#define IK3_STAT_DICE			240	// Stat dice
 
 #define IK3_PATLOOT_OPTION		241
 
@@ -393,60 +393,60 @@
 #define IK3_DAILY_QUEST			242
 #endif // DAILY_QUEST
 
-#define	IK3_SMELT_COSTUME_MATERIAL			243 // 코스튬 강화 재료(번개석)
-#define IK3_LIGHTNINGSTONE_MATERIAL			244	// 번개석 재료
-#define IK3_COSTUME_GEN_MAT_CANCEL				245	// 코스튬 보석 취소 두루마리
-#define IK3_COSTUME_GEN_MAT					246	// 코스튬 보석
+#define	IK3_SMELT_COSTUME_MATERIAL			243 // Costume enhancement material (Lightning Stone)
+#define IK3_LIGHTNINGSTONE_MATERIAL			244	// Lightning Stone material
+#define IK3_COSTUME_GEN_MAT_CANCEL				245	// Costume jewel cancel scroll
+#define IK3_COSTUME_GEN_MAT					246	// Costume jewel
 
-#define IK3_BARUNA_ENCHANT_RATE			247 // 바루나 제련 확률 증가
+#define IK3_BARUNA_ENCHANT_RATE			247 // Increase Baruna refining chance
 
-#define	IK3_SOCKETCARD3					248	// 바루나 슈트 피어싱 카드
+#define	IK3_SOCKETCARD3					248	// Baruna suit piercing card
 
-#define IK3_BARUNA_GEN_PIC_MAT_CANCEL				249	// 코스튬 보석 취소 두루마리
-#define IK3_BARUNA_GEN_PIC_MAT_CANCEL2				250	// 바루나 무기 피어싱 스크롤
+#define IK3_BARUNA_GEN_PIC_MAT_CANCEL				249	// Costume jewel cancel scroll
+#define IK3_BARUNA_GEN_PIC_MAT_CANCEL2				250	// Baruna weapon piercing scroll
 
-#define IK3_REGION_BUFF					251		// 던전 버프
-#define IK3_REGION_DEBUFF					252		// 던전 디버프
+#define IK3_REGION_BUFF					251		// Dungeon buff
+#define IK3_REGION_DEBUFF					252		// Dungeon debuff
 
-#define	IK3_POCKET2					253		// 고급 주머니
+#define	IK3_POCKET2					253		// Advanced Pouch
 
-#define MAX_ITEM_KIND3			254		// ItemKind3 총 개수
+#define MAX_ITEM_KIND3			254		// Total count of ItemKind3
 
 
 #define MAX_UNIQUE_SIZE				400
 
-// 컨트롤 오브젝트 Kind
-#define CK1_CHEST				0    // <-보물상자
-#define CK1_DOOR				1    // <-문
-#define CK1_TRIGGER				2    // 동작 오브젝트
-#define CK1_HOUSING				3    // 하우징 가구 컨트롤
-#define	CK1_GUILD_HOUSE				4    // 길드 가구 컨트롤
+// Control object Kind
+#define CK1_CHEST				0    // <- Treasure chest
+#define CK1_DOOR				1    // <- Door
+#define CK1_TRIGGER				2    // Action object
+#define CK1_HOUSING				3    // Housing furniture control
+#define	CK1_GUILD_HOUSE				4    // Guild furniture control
 
-#define CK2_FADE				1    // 사라지는 컨트롤
-#define CK2_KEEP				2    // 없어지지 않는 컨트롤
+#define CK2_FADE				1    // Disappearing control
+#define CK2_KEEP				2    // Non-disappearing control
 
-#define CK3_FULL				1    // 풀에니메이션
-#define CK3_HALF				2    // 1/2 에니메이션
+#define CK3_FULL				1    // Full animation
+#define CK3_HALF				2    // 1/2 animation
 
 
-//--------------------------- 등급 start----------------------------------//
+//--------------------------- Grade start----------------------------------//
 #define PET_VIS					1	// VisPet\
 
-#define WEAPON_GENERAL			0	// 일반 무기
-#define WEAPON_UNIQUE			1	// 유니크 무기
-#define WEAPON_ULTIMATE			2	// 얼터멋 무기
+#define WEAPON_GENERAL			0	// Normal weapon
+#define WEAPON_UNIQUE			1	// Unique weapon
+#define WEAPON_ULTIMATE			2	// Ultimate weapon
 
-#define ARMOR_SET				3	// 세트 방어구
+#define ARMOR_SET				3	// Set armor
 
-#define BARUNA_D			4	// 바루나 무기 D등급
-#define BARUNA_C			5	// 바루나 무기 C등급
-#define BARUNA_B			6	// 바루나 무기 B등급
-#define BARUNA_A			7	// 바루나 무기 A등급
-#define BARUNA_S			8	// 바루나 무기 S등급
+#define BARUNA_D			4	// Barunah weapon grade D
+#define BARUNA_C			5	// Barunah weapon grade C
+#define BARUNA_B			6	// Barunah weapon grade B
+#define BARUNA_A			7	// Barunah weapon grade A
+#define BARUNA_S			8	// Barunah weapon grade S
 
-#define BARUNA_ULTIMATE		9	// 바루나 얼터멋 무기
+#define BARUNA_ULTIMATE		9	// Barunah ultimate weapon
 
-//--------------------------- 등급 end----------------------------------//
+//--------------------------- Grade end----------------------------------//
 
 
 

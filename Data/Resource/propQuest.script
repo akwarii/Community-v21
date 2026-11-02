@@ -1,10 +1,10 @@
 ﻿/*
 SetEndRewardItemWithAbilityOption
-퀘스트 보상 아이템으로 제련 아이템을 주는 함수
-SetEndRewardItem와 사용법 같으며, 마지막 파라미터에 제련수치 넣으면 됨
+Function that gives a refined item as a quest reward item
+Used the same as SetEndRewardItem; put the refine level in the last parameter
 */
 
-//퀘스트 분류
+//Quest classification
 1992
 {
 	SetTitle
@@ -408,7 +408,7 @@ SetEndRewardItem와 사용법 같으며, 마지막 파라미터에 제련수치 
 
 
 
-//퀘스트 스크립트
+//Quest script
 QUEST_CHANGEJOB1
 {
 	SetTitle
@@ -3107,39 +3107,39 @@ QUEST_MASDU1
 	}
 
 	
-	SetDialog // 로지, 첫대사
+	SetDialog // Rosie, first dialogue
 	(	
 		0,	
 		IDS_PROPQUEST_INC_000427
 	);
 
-	SetDialog //던전에 자주 출입하냐는 말에 아니오라고 대답했을 경우
+	SetDialog //When answering no to the question of whether you often visit dungeons
 	(	
 		1,	
 		IDS_PROPQUEST_INC_000428
 	);
 
-	SetDialog // 이상한 기운을 느낀 적이 있냐는 질문에 예라고 대답했을 때
+	SetDialog // When answering yes to the question of whether you have felt a strange presence
 	(	
 		2,	
 		IDS_PROPQUEST_INC_000429
 	);
-	SetDialog // 이상한 기운을 느낀 적이 있냐는 질문에 아니오라고 대답했을 때
+	SetDialog // When answering no to the question of whether you have felt a strange presence
 	(	
 		3,	
 		IDS_PROPQUEST_INC_000430
 	);
-	SetDialog // 2번에서 증거를 찾아다 달라고 했을 때 예라고 대답했을 때,
+	SetDialog // When answering yes to the request in 2 to go find evidence,
 	(	
 		4,	
 		IDS_PROPQUEST_INC_000431
 	);
-	SetDialog // 2번에서 증거를 찾아다 달라고 했을 때 아니오라고 대답했을 때,
+	SetDialog // When answering no to the request in 2 to go find evidence,
 	(	
 		5,	
 		IDS_PROPQUEST_INC_000432
 	);
-	SetDialog // 유저의 레벨이 20~50사이가 아닐때,
+	SetDialog // When the user's level is not between 20 and 50,
 	(	
 		6,	
 		IDS_PROPQUEST_INC_000433
@@ -3184,17 +3184,17 @@ QUEST_MASDU2
 		SetHeadQuest( 1995 );
 		SetHeadQuest( 6054 );
 	}
-	SetDialog // 로지, 첫 번째 퀘스트를 수행하고 이스루엘에게 편지를 전달해달라는 로지의 부탁을 거절했을 때,
+	SetDialog // Rosie, when declining Rosie's request to complete the first quest and deliver a letter to Isruel,
 	(	
 		0,	
 		IDS_PROPQUEST_INC_000438
 	);
-	SetDialog // 편지를 받고 난 이스루엘이 증거물을 가져다 달라고 요청했을 때 거절했을 때, 
+	SetDialog // When declining Isruel's request to bring evidence after receiving the letter, 
 	(	
 		1,	
 		IDS_PROPQUEST_INC_000439
 	);
-	SetDialog // 레벨 45 이상의 유저가 말을 걸었을 때 
+	SetDialog // When a user of level 45 or higher talks to them 
 	(	
 		2,	
 		IDS_PROPQUEST_INC_000440
@@ -3277,7 +3277,7 @@ QUEST_MASDU3
 	}
 
 	
-	SetDialog // 로지, 첫 번째 퀘스트를 수행하고 이스루엘에게 편지를 전달해달라는 로지의 부탁을 거절했을 때,
+	SetDialog // Rosie, when declining Rosie's request to complete the first quest and deliver a letter to Isruel,
 	(	
 		0,	
 		IDS_PROPQUEST_INC_000451
@@ -3939,7 +3939,7 @@ QUEST_WHITEDAY
 }
 
 
-//아크로뱃 1차 전직 퀘스트
+//Acrobat 1st Job Change Quest
 QUEST_VOCACR_BFTRN
 {
 	SetTitle
@@ -4213,7 +4213,7 @@ QUEST_VOCACR_TRN2
 }
 
 
-//제스터
+//Jester
 QUEST_HEROJES_TRN1
 {
 	SetTitle
@@ -4562,7 +4562,7 @@ QUEST_HEROJES_TRN4
 }
 
 
-//레인저
+//Ranger
 QUEST_HERORAN_TRN1
 {
 	SetTitle
@@ -4902,7 +4902,7 @@ QUEST_HERORAN_TRN4
 	}
 }
 
-//일본 이벤트
+//Japan Event
 QUEST_JAPEVE_BOZFL
 {
 	SetTitle
@@ -4924,57 +4924,57 @@ QUEST_JAPEVE_BOZFL
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_BIN_BOZFLARIS, 1);
 		
 						
-		//아이바트
+		//Aibatt
 		QuestItem(MI_AIBATT1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_AIBATT2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_AIBATT3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_AIBATT4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);	
-		//머슈팡
+		//Mushpang
 		QuestItem(MI_MUSHPANG1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_MUSHPANG2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_MUSHPANG3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_MUSHPANG4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//부루뎅
+		//Burudeng
 		QuestItem(MI_BURUDENG1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_BURUDENG2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_BURUDENG3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_BURUDENG4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//푸케푸케
+		//Pukepuke
 		QuestItem(MI_PUKEPUKE1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PUKEPUKE2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PUKEPUKE3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PUKEPUKE4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//피키터틀
+		//Pickyturtle
 		QuestItem(MI_PEAKYTURTLE1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PEAKYTURTLE2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PEAKYTURTLE3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_PEAKYTURTLE4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//데미안
+		//Damian
 		QuestItem(MI_DEMIAN1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DEMIAN2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DEMIAN3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DEMIAN4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//도리도마
+		//Doridoma
 		QuestItem(MI_DORIDOMA1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DORIDOMA2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DORIDOMA3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_DORIDOMA4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//라울프
+		//Raulf
 		QuestItem(MI_LAWOLF1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_LAWOLF2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_LAWOLF3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_LAWOLF4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//페페른
+		//Peperen
 		QuestItem(MI_FEFERN1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_FEFERN2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_FEFERN3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_FEFERN4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//냥냥
+		//Nyangnyang
 		QuestItem(MI_NYANGNYANG1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_NYANGNYANG2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_NYANGNYANG3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_NYANGNYANG4, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
-		//뱅
+		//Bang
 		QuestItem(MI_BANG1, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_BANG2, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
 		QuestItem(MI_BANG3, II_SYS_SYS_QUE_GRPFLARIS, 750000000, 1);
@@ -5086,92 +5086,92 @@ QUEST_JAPEVE_BOZSA
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_BIN_BOZSAINT, 1);
 		
 		
-		//와그작
+		//Wagujak
 		QuestItem(MI_WAGSAAC1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WAGSAAC2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WAGSAAC3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WAGSAAC4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//미아
+		//Mia
 		QuestItem(MI_MIA1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MIA2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MIA3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MIA4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//미스터 펌킨
+		//Mr. Pumpkin
 		QuestItem(MI_MRPUMPKIN1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MRPUMPKIN2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MRPUMPKIN3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_MRPUMPKIN4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//레드맨티스
+		//Red Mantis
 		QuestItem(MI_REDMANTIS1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_REDMANTIS2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_REDMANTIS3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_REDMANTIS4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//잭더해머
+		//Jack the Hammer
 		QuestItem(MI_JACKTHEHAMMER1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_JACKTHEHAMMER2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_JACKTHEHAMMER3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_JACKTHEHAMMER4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//기글박스
+		//Giggle Box
 		QuestItem(MI_GIGGLEBOX1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_GIGGLEBOX2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_GIGGLEBOX3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_GIGGLEBOX4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//락머슬
+		//Rock Muscle
 		QuestItem(MI_ROCKMUSCLE1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_ROCKMUSCLE2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_ROCKMUSCLE3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_ROCKMUSCLE4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//호우보우
+		//Hoobow
 		QuestItem(MI_HOBO1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_HOBO2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_HOBO3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_HOBO4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//덤불
+		//Thicket
 		QuestItem(MI_DUMBBULL1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_DUMBBULL2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_DUMBBULL3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_DUMBBULL4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//토테미아
+		//Totemia
 		QuestItem(MI_TOTEMIA1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOTEMIA2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOTEMIA3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOTEMIA4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//카드퍼펫
+		//Card Puppet
 		QuestItem(MI_CARDPUPPET1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_CARDPUPPET2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_CARDPUPPET3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_CARDPUPPET4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//툼스톤베어러
+		//Tombstone Bearer
 		QuestItem(MI_TOMBSTONEBEARER1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOMBSTONEBEARER2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOMBSTONEBEARER3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_TOMBSTONEBEARER4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//바스크
+		//Basque
 		QuestItem(MI_BASQUE1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_BASQUE2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_BASQUE3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_BASQUE4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//프랭스터
+		//Frankster
 		QuestItem(MI_PRANKSTER1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_PRANKSTER2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_PRANKSTER3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_PRANKSTER4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//휠렘
+		//Wheelem
 		QuestItem(MI_WHEELEM1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WHEELEM2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WHEELEM3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_WHEELEM4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//스카피컨
+		//Scarpicon
 		QuestItem(MI_SCOPICON1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_SCOPICON2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_SCOPICON3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_SCOPICON4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//플라바트
+		//Flabat
 		QuestItem(MI_FLYBAT1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_FLYBAT2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_FLYBAT3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_FLYBAT4, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
-		//버크로
+		//Burcro
 		QuestItem(MI_BUCROW1, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_BUCROW2, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
 		QuestItem(MI_BUCROW3, II_SYS_SYS_QUE_GRPSAINT, 750000000, 1);
@@ -5283,152 +5283,152 @@ QUEST_JAPEVE_BOZDA
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_BIN_BOZDARKON, 1);
 		
 				
-		//레이에나
+		//Raiena
 		QuestItem(MI_LEYENA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LEYENA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LEYENA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LEYENA4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//스팀워커
+		//Steam Walker
 		QuestItem(MI_STEAMWALKER1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEAMWALKER2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEAMWALKER3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEAMWALKER4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//스틸나이트
+		//Steel Knight
 		QuestItem(MI_STEELKNIGHT1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEELKNIGHT2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEELKNIGHT3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_STEELKNIGHT4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//너티휠
+		//Naughty Wheel
 		QuestItem(MI_NUTTYWHEEL1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUTTYWHEEL2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUTTYWHEEL3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUTTYWHEEL4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//드릴러
+		//Driller
 		QuestItem(MI_DRILLER1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DRILLER2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DRILLER3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DRILLER4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//볼트
+		//Bolt
 		QuestItem(MI_VOLT1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_VOLT2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_VOLT3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_VOLT4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//엘더가드
+		//Elder Guard
 		QuestItem(MI_ELDERGUARD1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ELDERGUARD2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ELDERGUARD3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ELDERGUARD4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//가베즈파이더
+		//Garbage Spider
 		QuestItem(MI_GARBAGEPIDER1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GARBAGEPIDER2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GARBAGEPIDER3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GARBAGEPIDER4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//크레인머쉬너리
+		//Crane Machinery
 		QuestItem(MI_CRANEMACHINERY1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CRANEMACHINERY2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CRANEMACHINERY3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CRANEMACHINERY4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//시일라카
+		//Ciela
 		QuestItem(MI_SYLIACA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SYLIACA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SYLIACA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SYLIACA4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//그리몽
+		//Grimong
 		QuestItem(MI_GREEMONG1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GREEMONG2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GREEMONG3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GREEMONG4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//캐리아봄
+		//Carribom
 		QuestItem(MI_CARRIERBOMB1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CARRIERBOMB2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CARRIERBOMB3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_CARRIERBOMB4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//낙터비클
+		//Noctubicle
 		QuestItem(MI_NUCTUVEHICLE1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUCTUVEHICLE2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUCTUVEHICLE3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NUCTUVEHICLE4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//라이젬
+		//Rizem
 		QuestItem(MI_RISEM1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_RISEM2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_RISEM3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_RISEM4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//잠비거
+		//Jambiger
 		QuestItem(MI_ZOMBIGER1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ZOMBIGER2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ZOMBIGER3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ZOMBIGER4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//그르릉
+		//Grrrr
 		QuestItem(MI_GRRR1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GRRR2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GRRR3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GRRR4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//덤프
+		//Dump
 		QuestItem(MI_DUMP1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DUMP2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DUMP3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_DUMP4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//너트레피
+		//Nutrepi
 		QuestItem(MI_NAUTREPY1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NAUTREPY2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NAUTREPY3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_NAUTREPY4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//부우
+		//Boo
 		QuestItem(MI_BOO1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_BOO2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_BOO3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_BOO4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//하프레
+		//Hafre
 		QuestItem(MI_HOPPRE1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_HOPPRE2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_HOPPRE3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_HOPPRE4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//머쉬포이
+		//Mushpoie
 		QuestItem(MI_MUSHPOIE1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_MUSHPOIE2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_MUSHPOIE3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_MUSHPOIE4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);		
-		//아이렌
+		//Iren
 		QuestItem(MI_IREN1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_IREN2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_IREN3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_IREN4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//와탕카
+		//Watangka
 		QuestItem(MI_WATANGKA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_WATANGKA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_WATANGKA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_WATANGKA4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//앤티크리
+		//Antiquery
 		QuestItem(MI_ANTIQUERY1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ANTIQUERY2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ANTIQUERY3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_ANTIQUERY4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//루이아
+		//Luia
 		QuestItem(MI_LUIA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LUIA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LUIA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_LUIA4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//공그리
+		//Gonggri
 		QuestItem(MI_GONGURY1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GONGURY2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GONGURY3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GONGURY4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//슈함마
+		//Shuhamma
 		QuestItem(MI_SHUHAMMA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SHUHAMMA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SHUHAMMA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_SHUHAMMA4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//케른
+		//Kern
 		QuestItem(MI_KERN1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_KERN2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_KERN3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_KERN4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//글라팬
+		//Glaphan
 		QuestItem(MI_GLAPHAN1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GLAPHAN2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GLAPHAN3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_GLAPHAN4, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
-		//트랭포마
+		//Trangpoma
 		QuestItem(MI_TRANGFOMA1, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_TRANGFOMA2, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
 		QuestItem(MI_TRANGFOMA3, II_SYS_SYS_QUE_GRPDARKON, 750000000, 1);
@@ -5519,8 +5519,8 @@ QUEST_JAPEVE_BOZDA
 	}
 }
 
-//1차 전직 퀘스트(변경) - 17차 수정
-//머서너리
+//1st Job Change Quest (changed) - 17th revision
+//Mercenary
 
 QUEST_VOCMER_BFTRN
 {
@@ -5789,7 +5789,7 @@ QUEST_VOCMER_TRN2
 }
 
 
-//어시스트
+//Assist
 QUEST_VOCASS_BFTRN
 {
 	SetTitle
@@ -6056,7 +6056,7 @@ QUEST_VOCASS_TRN2
 
 
 
-//매지션
+//Magician
 QUEST_VOCMAG_BFTRN
 {
 	SetTitle
@@ -6322,7 +6322,7 @@ QUEST_VOCMAG_TRN2
 }
 
 
-//일반 퀘스트(변경)
+//Normal Quest (changed)
 QUEST_FIND_REDBANGT
 {
 	SetTitle
@@ -9566,7 +9566,7 @@ QUEST_UNITYREDB
 	}
 }
 
-//일반퀘스트(보스Mob) 
+//Normal Quest (Boss Mob) 
 QUEST_DREADBIG
 {
 	SetTitle
@@ -9910,7 +9910,7 @@ QUEST_DREADMUTE
 }
 
 
-//크리스마스 이벤트
+//Christmas Event
 QUEST_EVE_LOSTXMAS1
 {
 	SetTitle
@@ -10272,7 +10272,7 @@ QUEST_EVE_GBRCSOUP
 }
 
 
-//가정의 달 이벤트
+//Family Month event
 QUEST_EVE_LOVEHOUSE
 {
 	SetTitle
@@ -10827,7 +10827,7 @@ QUEST_DORIVINIG
 	}
 }
 
-//나이트
+//Knight
 
 QUEST_HEROKNI_TRN1
 {
@@ -11184,7 +11184,7 @@ QUEST_HEROKNI_TRN4
 }
 
 
-//블레이드
+//Blade
 
 QUEST_HEROBLA_TRN1
 {
@@ -11547,7 +11547,7 @@ QUEST_HEROBLA_TRN4
 }
 
 
-// 빌포스터
+// Billposter
 
 QUEST_HEROBIL_TRN1
 {
@@ -11912,7 +11912,7 @@ QUEST_HEROBIL_TRN4
 }
 
 
-//링마스터
+//Ringmaster
 
 
 QUEST_HERORIN_TRN1
@@ -12275,7 +12275,7 @@ QUEST_HERORIN_TRN4
 }
 
 
-//사이키퍼
+//Psykeeper
 
 QUEST_HEROPSY_TRN1
 {
@@ -12632,7 +12632,7 @@ QUEST_HEROPSY_TRN4
 }
 
 
-//엘리멘터
+//Elementor
 
 QUEST_HEROELE_TRN1
 {
@@ -13835,7 +13835,7 @@ QUEST_CREGUILD
 	}
 }
 
-//한가위 이벤트
+//Chuseok Event
 QUEST_RICECAKE1
 {
 	SetTitle
@@ -15495,7 +15495,7 @@ QUEST_VOLCANETELEPORT
 	}
 }
 
-QUEST_PETTAME01 // 알 -> D급
+QUEST_PETTAME01 // Egg -> Grade D
 {
 	SetTitle
 	(
@@ -15574,7 +15574,7 @@ QUEST_PETTAME01 // 알 -> D급
 	}
 }
 
-QUEST_PETTAME02 // D급 -> C급
+QUEST_PETTAME02 // Grade D -> Grade C
 {
 	SetTitle
 	(
@@ -15653,7 +15653,7 @@ QUEST_PETTAME02 // D급 -> C급
 	}
 }
 
-QUEST_PETTAME03 // C급 -> B급
+QUEST_PETTAME03 // Grade C -> Grade B
 {
 	SetTitle
 	(
@@ -15732,7 +15732,7 @@ QUEST_PETTAME03 // C급 -> B급
 	}
 }
 
-QUEST_PETTAME04 // B급 -> A급
+QUEST_PETTAME04 // Grade B -> Grade A
 {
 	SetTitle
 	(
@@ -15811,7 +15811,7 @@ QUEST_PETTAME04 // B급 -> A급
 	}
 }
 
-QUEST_PETTAME05 // A급 -> S급
+QUEST_PETTAME05 // Grade A -> Grade S
 {
 	SetTitle
 	(
@@ -15891,7 +15891,7 @@ QUEST_PETTAME05 // A급 -> S급
 }
 
 
-QUEST_ELLIUNPETTAME01 // 알 -> D급
+QUEST_ELLIUNPETTAME01 // Egg -> Grade D
 {
 	SetTitle
 	(
@@ -15972,7 +15972,7 @@ QUEST_ELLIUNPETTAME01 // 알 -> D급
 	}
 }
 
-QUEST_ELLIUNPETTAME02 // D급 -> C급
+QUEST_ELLIUNPETTAME02 // Grade D -> Grade C
 {
 	SetTitle
 	(
@@ -16053,7 +16053,7 @@ QUEST_ELLIUNPETTAME02 // D급 -> C급
 	}
 }
 
-QUEST_ELLIUNPETTAME03 // C급 -> B급
+QUEST_ELLIUNPETTAME03 // Grade C -> Grade B
 {
 	SetTitle
 	(
@@ -16134,7 +16134,7 @@ QUEST_ELLIUNPETTAME03 // C급 -> B급
 	}
 }
 
-QUEST_ELLIUNPETTAME04 // B급 -> A급
+QUEST_ELLIUNPETTAME04 // Grade B -> Grade A
 {
 	SetTitle
 	(
@@ -16215,7 +16215,7 @@ QUEST_ELLIUNPETTAME04 // B급 -> A급
 	}
 }
 
-QUEST_ELLIUNPETTAME05 // A급 -> S급
+QUEST_ELLIUNPETTAME05 // Grade A -> Grade S
 {
 	SetTitle
 	(
@@ -16297,7 +16297,7 @@ QUEST_ELLIUNPETTAME05 // A급 -> S급
 }
 
 
-QUEST_MASTER // 1차 전승 퀘스트
+QUEST_MASTER // 1st Transcendence Quest
 {
 	SetTitle
 	(
@@ -16380,7 +16380,7 @@ QUEST_MASTER // 1차 전승 퀘스트
 	}
 }
 
-QUEST_HERO // 2차 전승 퀘스트
+QUEST_HERO // 2nd Transcendence Quest
 {
 	SetTitle
 	(
@@ -16891,7 +16891,7 @@ QUEST_NESTLE03
 		
 	}
 }
-QUEST_SANTA01//황금사과 퀘스트
+QUEST_SANTA01//Golden Apple Quest
 {
 	SetTitle
 	(
@@ -17453,7 +17453,7 @@ QUEST_PREPAIDCARD
 	}
 }
 
-//12차 버전용 튜토리얼
+//Tutorial for the 12th version
 QUEST_TUTORIAL01
 {
 	SetTitle
@@ -20161,7 +20161,7 @@ QUEST_MERON
 	}
 }
 
-QUEST_AUGUSTBEER01 //옥토버 이벤트
+QUEST_AUGUSTBEER01 //October Event
 {
 	SetTitle
 	(
@@ -20255,7 +20255,7 @@ QUEST_AUGUSTBEER01 //옥토버 이벤트
 	}
 }
 
-QUEST_AUGUSTBEER02 //옥토버 이벤트
+QUEST_AUGUSTBEER02 //October Event
 {
 	SetTitle
 	(
@@ -20432,7 +20432,7 @@ QUEST_PICKSIROSE
 	}
 }
 
-QUEST_BRAVERYCHALLENGE	//필리핀 HERO 이벤트 2탄
+QUEST_BRAVERYCHALLENGE	//Philippines HERO event part 2
 {
 	SetTitle
 	(
@@ -21189,7 +21189,7 @@ QUEST_TEACHERICINISTHR
 }
 
 
-QUEST_CHRISTMASROMEO	//2009 일본 크리스 마스 이벤트
+QUEST_CHRISTMASROMEO	//2009 Japan Christmas Event
 {
 	SetTitle
 	(
@@ -21267,7 +21267,7 @@ QUEST_CHRISTMASROMEO	//2009 일본 크리스 마스 이벤트
 	}
 }
 
-QUEST_CHRISTMASJULIET	//2009 일본 크리스 마스 이벤트
+QUEST_CHRISTMASJULIET	//2009 Japan Christmas Event
 {
 	SetTitle
 	(
@@ -21348,7 +21348,7 @@ QUEST_CHRISTMASJULIET	//2009 일본 크리스 마스 이벤트
 
 
 
-QUEST_CHRISTMAS2009_1	//2009 유럽 크리스 마스 이벤트 //나뭇가지야 뻗어라
+QUEST_CHRISTMAS2009_1	//2009 Europe Christmas Event //Branches, grow!
 {
 	SetTitle
 	(
@@ -21434,7 +21434,7 @@ QUEST_CHRISTMAS2009_1	//2009 유럽 크리스 마스 이벤트 //나뭇가지야
 }
 
 
-QUEST_CHRISTMAS2009_2	//2009 유럽 크리스 마스 이벤트 //일하러 갈시간
+QUEST_CHRISTMAS2009_2	//2009 Europe Christmas Event //Time to go to work
 {
 	SetTitle
 	(
@@ -23437,7 +23437,7 @@ QUEST_SKELETON01
 	}
 }
 
-QUEST_THRIDJOB // 3차 전직 퀘스트(TEST)
+QUEST_THRIDJOB // 3rd Job Change Quest (TEST)
 {
 	SetTitle
 	(
@@ -23520,7 +23520,7 @@ QUEST_THRIDJOB // 3차 전직 퀘스트(TEST)
 	}
 }
 
-QUEST_HEROCHALLENGE01	//필리핀 HERO 이벤트 3탄
+QUEST_HEROCHALLENGE01	//Philippines HERO Event Part 3
 {
 	SetTitle
 	(
@@ -23599,7 +23599,7 @@ QUEST_HEROCHALLENGE01	//필리핀 HERO 이벤트 3탄
 	}
 }
 
-QUEST_HEROCHALLENGE02	//필리핀 HERO 이벤트 3탄
+QUEST_HEROCHALLENGE02	//Philippines HERO Event Part 3
 {
 	SetTitle
 	(
@@ -23683,7 +23683,7 @@ QUEST_HEROCHALLENGE02	//필리핀 HERO 이벤트 3탄
 }
 
 
-QUEST_BULLSFESTIVAL01	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL01	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -23763,7 +23763,7 @@ QUEST_BULLSFESTIVAL01	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL02	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL02	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -23844,7 +23844,7 @@ QUEST_BULLSFESTIVAL02	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL03	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL03	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -23925,7 +23925,7 @@ QUEST_BULLSFESTIVAL03	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL04	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL04	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24006,7 +24006,7 @@ QUEST_BULLSFESTIVAL04	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL05	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL05	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24087,7 +24087,7 @@ QUEST_BULLSFESTIVAL05	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL06	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL06	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24168,7 +24168,7 @@ QUEST_BULLSFESTIVAL06	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL07	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL07	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24249,7 +24249,7 @@ QUEST_BULLSFESTIVAL07	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL08	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL08	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24330,7 +24330,7 @@ QUEST_BULLSFESTIVAL08	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL09	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL09	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24412,7 +24412,7 @@ QUEST_BULLSFESTIVAL09	//미국 불소축제 이벤트
 
 
 
-QUEST_BULLSFESTIVAL10	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL10	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24494,7 +24494,7 @@ QUEST_BULLSFESTIVAL10	//미국 불소축제 이벤트
 }
 
 
-QUEST_BULLSFESTIVAL11	//미국 불소축제 이벤트
+QUEST_BULLSFESTIVAL11	//US Bulso Festival Event
 {
 	SetTitle
 	(
@@ -24577,7 +24577,7 @@ QUEST_BULLSFESTIVAL11	//미국 불소축제 이벤트
 
 
 
-QUEST_SEVENTH2010 //2014일본 칠석 이벤트
+QUEST_SEVENTH2010 //2014 Japan Tanabata Event
 {
 	SetTitle
 	(
@@ -24741,7 +24741,7 @@ QUEST_EVENTSPRING
 }
 
 
-//16차 3차 전직 퀘스트 (시작)
+//16th 3rd Job Change Quest (Start)
 
 
 QUEST_HEROLORDK_TRN1
@@ -28605,7 +28605,7 @@ QUEST_HEROELEL_TRN5
 	}
 }
 
-//16차 3자 전직 퀘스트 (끝)
+//16th 3rd Job Change Quest (End)
 
 
 
@@ -29695,7 +29695,7 @@ QUEST_EVENTGOLD10
 	
 	
 
-//16차 제련 퀘스트	
+//16th Refine Quest	
 	
 
 QUEST_NEWSMELT_TRN1
@@ -29968,7 +29968,7 @@ QUEST_NEWSMELT_TRN3
 }
 
 
-//16차 레벨업 이벤트
+//Round 16 level-up event
 
 
 
@@ -30763,7 +30763,7 @@ QUEST_DARKSIDE
 	}
 }
 
-QUEST_ZOMBIES1 // 11월 16일 러시아 전용 보상으로 교체
+QUEST_ZOMBIES1 // Replaced with Russia-only reward on November 16
 {
 	SetTitle
 	(
@@ -30856,7 +30856,7 @@ QUEST_ZOMBIES1 // 11월 16일 러시아 전용 보상으로 교체
 	}
 }
 
-QUEST_ZOMBIES2 // 11월 16일 러시아 전용 보상으로 교체
+QUEST_ZOMBIES2 // Replaced with Russia-only reward on November 16
 {
 	SetTitle
 	(
@@ -30959,7 +30959,7 @@ QUEST_ZOMBIES2 // 11월 16일 러시아 전용 보상으로 교체
 	}
 }
 
-QUEST_ZOMBIES3 // 11월 16일 러시아 전용 보상으로 교체
+QUEST_ZOMBIES3 // Replaced with Russia-only reward on November 16
 {
 	SetTitle
 	(
@@ -31192,7 +31192,7 @@ QUEST_ATMAH
 	}
 }
 
-//17차 일반
+//17th Normal
 
 QUEST_BASILISK_FRUIT01
 {
@@ -31944,7 +31944,7 @@ QUEST_CHRISTMASSNOW
 }
 
 
-QUEST_CHRISTMASSANTA01			//국내 크리스마스 초보자용 퀘스트
+QUEST_CHRISTMASSANTA01			//Domestic Christmas Beginner Quest
 {
 	SetTitle
 	(
@@ -32019,7 +32019,7 @@ QUEST_CHRISTMASSANTA01			//국내 크리스마스 초보자용 퀘스트
 	}
 }
 
-QUEST_CHRISTMASSANTA02			//국내 크리스마스 퀘스트
+QUEST_CHRISTMASSANTA02			//Domestic Christmas quest
 {
 	SetTitle
 	(
@@ -32100,7 +32100,7 @@ QUEST_CHRISTMASSANTA02			//국내 크리스마스 퀘스트
 
 
 
-QUEST_KIMPDEVENT01			//17차 이벤트 퀘스트 (김감독)
+QUEST_KIMPDEVENT01			//17th Event Quest (Director Kim)
 {
 	SetTitle
 	(
@@ -32199,7 +32199,7 @@ QUEST_KIMPDEVENT01			//17차 이벤트 퀘스트 (김감독)
 		
 	}
 }
-QUEST_VALENTINEDAY01			//발렌타인 천사 이벤트 
+QUEST_VALENTINEDAY01			//Valentine Angel Event 
 {
 	SetTitle
 	(
@@ -32278,7 +32278,7 @@ QUEST_VALENTINEDAY01			//발렌타인 천사 이벤트
 		
 	}
 }
-QUEST_VALENTINEDAY02			//발렌타인 악마 이벤트 
+QUEST_VALENTINEDAY02			//Valentine Devil Event 
 {
 	SetTitle
 	(
@@ -32359,7 +32359,7 @@ QUEST_VALENTINEDAY02			//발렌타인 악마 이벤트
 }
 
 
-QUEST_WHITEDAY01			//화이트 데이 연퀘1 
+QUEST_WHITEDAY01			//White Day Quest Chain 1 
 {
 	SetTitle
 	(
@@ -32599,7 +32599,7 @@ QUEST_WHITEDAY03
 	}
 }
 
-//유럽 어린이날 퀘스트
+//Europe Children's Day Quest
 
 QUEST_CHILDRENWEEK01		
 {
@@ -33005,7 +33005,7 @@ QUEST_KIMPDNIMGIFT
 	}		
 }			
 
-QUEST_WOODDAY	//식목일 이벤트
+QUEST_WOODDAY	//Arbor Day Event
 {
 	SetTitle
 	(
@@ -37196,7 +37196,7 @@ QUEST_KOR_2011HALLOWEEN
 	}								
 }
 
-QUEST_SANTAGIFT2011		// 산타의선물							
+QUEST_SANTAGIFT2011		// Santa's Gift							
 {									
 	SetTitle								
 	(								
@@ -37276,7 +37276,7 @@ QUEST_SANTAGIFT2011		// 산타의선물
 		);							
 	}								
 }
-//2012 어린이 주간 이벤트
+//2012 Children's Week Event
 QUEST_2012CHILDRENWEEK01
 {
 	SetTitle
@@ -38864,7 +38864,7 @@ QUEST_CLOAK_EVENT_05_2015
 }
 
 
-QUEST_MADRIGALTOUR1	// 2016 마드리갈 투어 1
+QUEST_MADRIGALTOUR1	// 2016 Madrigal Tour 1
 {
 	SetTitle
 	(
@@ -38948,7 +38948,7 @@ QUEST_MADRIGALTOUR1	// 2016 마드리갈 투어 1
 	}
 }
 
-QUEST_MADRIGALTOUR2	// 2016 마드리갈 투어 2
+QUEST_MADRIGALTOUR2	// 2016 Madrigal Tour 2
 {
 	SetTitle
 	(
@@ -40121,7 +40121,7 @@ QUEST_YGG05
 	}
 }
 
-QUEST_JASMINE //태국 어버이날 이벤트
+QUEST_JASMINE //Thailand Parents' Day Event
 {
 	SetTitle
 	(
@@ -40195,7 +40195,7 @@ QUEST_JASMINE //태국 어버이날 이벤트
 	}
 }
 
-QUEST_WHITE2020 // 2020 화이트데이 이벤트
+QUEST_WHITE2020 // 2020 White Day Event
 {
 	SetTitle
 	(
@@ -41585,7 +41585,7 @@ QUEST_22TH_WELCOME
 	}		
 }			
 
-QUEST_22TH_FLOATINGBUFF	// 22차 일일 버프 퀘스트		
+QUEST_22TH_FLOATINGBUFF	// 22nd Daily Buff Quest		
 {			
 	SetTitle		
 	(		
@@ -41667,7 +41667,7 @@ QUEST_22TH_FLOATINGBUFF	// 22차 일일 버프 퀘스트
 	}		
 }			
 
-QUEST_HUNTINGPH_01	// 필리핀 사냥 이벤트			
+QUEST_HUNTINGPH_01	// Philippines Hunting Event			
 {				
 	SetTitle			
 	(			
@@ -42081,7 +42081,7 @@ QUEST_DREAMLIGHT
 	}		
 }			
 
-QUEST_ANNIVERSARYTW_01	// 대만 1주년 이벤트		
+QUEST_ANNIVERSARYTW_01	// Taiwan 1st Anniversary Event		
 {			
 	SetTitle		
 	(		
@@ -43525,7 +43525,7 @@ QUEST_PCOIN12
 	}		
 }			
 
-QUEST_TWSUMMER	// 2022 대만 여름 이벤트		
+QUEST_TWSUMMER	// 2022 Taiwan Summer Event		
 {			
 	SetTitle		
 	(		
@@ -43596,7 +43596,7 @@ QUEST_TWSUMMER	// 2022 대만 여름 이벤트
 	}		
 }			
 
-QUEST_HUNTINGTW_01	// 대만 사냥 이벤트		
+QUEST_HUNTINGTW_01	// Taiwan Hunting Event		
 {			
 	SetTitle		
 	(		

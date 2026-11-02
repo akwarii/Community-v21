@@ -1,167 +1,167 @@
 #ifndef __DEFINEATTRIBUTE
 #define __DEFINEATTRIBUTE
 
-// 가상 아이템 타입 
+// Virtual item type 
 #define VT_ITEM                      1
 #define VT_SKILL                     2
 
-//드랍률 증가 관련 스킬 2차 그룹명 정의
+//Definition of 2nd-tier group name for drop rate increase skills
 #define	SK2_DROPRATE_UP	1
 
-//드랍률 증가 관련 스킬 3차 그룹명 정의
+//Definition of 3rd-tier group name for drop rate increase skills
 #define SK3_ITEM_ALL	1
 #define	SK3_ITEM_RARE	2
 
 
-#define CT_STEP      1 // 원래 CT_START
+#define CT_STEP      1 // Originally CT_START
 #define CT_CIRCLE    2
 #define CT_FINISH    3
-#define CT_GENERAL   4 // 원래 CT_FG
+#define CT_GENERAL   4 // Originally CT_FG
 
 
 // ItemSex
-//#define IS_MALE                      1 // 남성전용사용
-//#define IS_FEMALE                    2 // 여성잔용사용
+//#define IS_MALE 1 // Male only use
+//#define IS_FEMALE 2 // Female only use
 
 // Handed
-#define HD_ONE                       1 // 한손으로
-#define HD_TWO                       2 // 양손으로 
+#define HD_ONE                       1 // One-handed
+#define HD_TWO                       2 // Two-handed 
 #define HD_DUAL                      3 // Two-Weapon
 
 // AtkType
-#define AT_SLASH                     1 // 베기
-#define AT_BLOW                      2 // 치기
-#define AT_PIERCE                    3 // 찌르기
+#define AT_SLASH                     1 // Slash
+#define AT_BLOW                      2 // Strike
+#define AT_PIERCE                    3 // Thrust
 
 // AtkStyle
-#define AS_HORIZONTAL                0 // 수평 휘두르기
-#define AS_VERTICAL                  1 // 수직 휘두르기
-#define AS_DIAGONAL                  2 // 사선 휘두르기
-#define AS_THRUST                    3 // 찌르기
-#define AS_HEAD                      4 // 머리(통제부분)
-#define AS_CHEST                     5 // 가슴(몸통)
-#define AS_ARM                       6 // 팔(공격부위)
-#define AS_LEG                       7 // 다리(이동부위)
-#define AS_BACK                      8 // 뒤에서 공격
+#define AS_HORIZONTAL                0 // Horizontal swing
+#define AS_VERTICAL                  1 // Vertical swing
+#define AS_DIAGONAL                  2 // Diagonal swing
+#define AS_THRUST                    3 // Thrust
+#define AS_HEAD                      4 // Head (control part)
+#define AS_CHEST                     5 // Chest (torso)
+#define AS_ARM                       6 // Arms (attack part)
+#define AS_LEG                       7 // Legs (movement part)
+#define AS_BACK                      8 // Attack from behind
 
 #define MAX_AS                       9 //
 
 // WeaponType
-#define WT_MELEE_SWD                 1 // 칼을 사용한 기본 패턴공격수식
-#define WT_MELEE_AXE                 2 // 도끼을 사용한 기본 패턴공격수식
-#define WT_MELEE_STICK               3 // 치어스틱을 사용한 기본 패턴공격수식
-#define WT_MELEE_KNUCKLE             4 // 너클해머를 사용한 기본 패턴공격수식
-#define WT_MELEE_STAFF               5 // 스태프를 사용한 기본 패턴공격수식
-#define WT_MAGIC_WAND                6 // 완드를 사용한 기본 패턴공격수식
+#define WT_MELEE_SWD                 1 // Basic pattern attack formula using a sword
+#define WT_MELEE_AXE                 2 // Basic pattern attack formula using an axe
+#define WT_MELEE_STICK               3 // Basic pattern attack formula using a Cheer Stick
+#define WT_MELEE_KNUCKLE             4 // Basic pattern attack formula using a Knuckle Hammer
+#define WT_MELEE_STAFF               5 // Basic pattern attack formula using a Staff
+#define WT_MAGIC_WAND                6 // Basic pattern attack formula using a Wand
 
-/* 20050329 가라추가 */
-#define WT_MELEE_YOYO               20 // 요요를 사용한 기본 패턴공격수식
-#define WT_RANGE_BOW                21 // 활를 사용한 기본 패턴공격수식
+/* 20050329 dummy added */
+#define WT_MELEE_YOYO               20 // Basic pattern attack formula using a Yoyo
+#define WT_RANGE_BOW                21 // Basic pattern attack formula using a Bow
 
-#define WT_MELEE                     7 // 기본 공격 직접공격용 수식(Str)
-#define WT_RANGE                     8 // 기본 공격 장거리공격용 수식(Dex)
-#define WT_MAGIC                     9 // 기본 공격 마법공격용 수식(Int)
-#define WT_CHEER                    10 // 기본 공격 치어스틱 공격 수식(*Sta, Int)
-#define WT_GUN                      11 // 기본 공격 총을 사용한 공격용 수식(Sta,*Dex)
-#define WT_DOLL                     12 // 기본 공격 인형공격용 수식(*Sta,Dex)
-#define WT_EQUIP                    13 // 장착한 장비에 의해서 기술의 수식적용(기술)
-#define WT_PROPERTY                 14 // 소도구 기술 사용시 수식적용(기술, Dex)
-#define WT_ACROBAT                  15 // 곡예기술 사용시 수식적용(기술, Dex)
-#define WT_THROWITEM                16 // 괴력에서 아이템 던지기 기술사용시 수식적용(아이템 무게, Sta, Dex)
-#define WT_THROWING                 17 // 괴력에서 나무,돌 던지기 기술사용시 수식적용(기술, Sta, Dex)
-#define WT_SWING                    18 // 괴력에서 나무휘두르기 기술사용시 수식적용(기술, Sta, Dex)
-#define WT_KNUCKLE                  19 // 괴력에서 나무휘두르기 기술사용시 수식적용(기술, Sta, Dex)
+#define WT_MELEE                     7 // Basic attack formula for direct attacks (Str)
+#define WT_RANGE                     8 // Basic attack formula for long-range attacks (Dex)
+#define WT_MAGIC                     9 // Basic attack formula for magic attacks (Int)
+#define WT_CHEER                    10 // Basic attack Cheer Stick attack formula (*Sta, Int)
+#define WT_GUN                      11 // Basic attack formula using a gun (Sta,*Dex)
+#define WT_DOLL                     12 // Basic attack formula using a doll (*Sta,Dex)
+#define WT_EQUIP                    13 // Skill formula applied by equipped gear (skill)
+#define WT_PROPERTY                 14 // Formula applied when using a prop tool skill (skill, Dex)
+#define WT_ACROBAT                  15 // Formula applied when using an acrobatics skill (skill, Dex)
+#define WT_THROWITEM                16 // Formula applied when using the item throw skill of Herculean Strength (item weight, Sta, Dex)
+#define WT_THROWING                 17 // Formula applied when using the tree/stone throw skill of Herculean Strength (skill, Sta, Dex)
+#define WT_SWING                    18 // Formula applied when using the tree swing skill of Herculean Strength (skill, Sta, Dex)
+#define WT_KNUCKLE                  19 // Formula applied when using the tree swing skill of Herculean Strength (skill, Sta, Dex)
 
-//속성 타입
+//Attribute type
 
-#define _NONE			0 //무속성
-#define _FIRE			1 //불속성
-#define _WATER			2 //물속성
-#define _ELECTRICITY	3 //전기속성
-#define _WIND			4 //바람속성
-#define _EARTH			5 //땅속성
+#define _NONE			0 //No attribute
+#define _FIRE			1 //Fire attribute
+#define _WATER			2 //Water attribute
+#define _ELECTRICITY	3 //Electricity attribute
+#define _WIND			4 //Wind attribute
+#define _EARTH			5 //Earth attribute
 
 // AttackRange
-#define AR_SHORT                     1 // 한손용 근접전 무기
-#define AR_LONG                      2 // 양손용 근전전 무기
-#define AR_FAR                       3 // 채찍, 창과 같은 무기
-#define AR_RANGE                     4 // 쏘는 무기
-#define AR_WAND                      5 // 완드 거리
-#define AR_HRANGE                    6 // 쏘는 무기
-#define AR_HWAND                     7 // 긴완드 거리
+#define AR_SHORT                     1 // One-handed melee weapon
+#define AR_LONG                      2 // Two-handed melee weapon
+#define AR_FAR                       3 // Weapons like whips and spears
+#define AR_RANGE                     4 // Shooting weapon
+#define AR_WAND                      5 // Wand range
+#define AR_HRANGE                    6 // Shooting weapon
+#define AR_HWAND                     7 // Long wand range
 
 // SpellAttribute
-#define SA_DIRECTDMG                 1 // 직접 데미지
-#define SA_OBJCHGPARAMET             2 // 대상의 파라미터 변경
-#define SA_SELFCHGPARAMET            3 // 자신의 파라미터 변경
-#define SA_OTHERS                    4 // 기타
+#define SA_DIRECTDMG                 1 // Direct damage
+#define SA_OBJCHGPARAMET             2 // Change target's parameter
+#define SA_SELFCHGPARAMET            3 // Change own parameter
+#define SA_OTHERS                    4 // Other
 
 //	SpellType
-// #define ST_MIND                      2 // 정신 계열		// x
-// #define ST_POISON                    3 // 독 계열		// x
-// #define ST_DARK                      9 // 어둠 계열		// x
-// #define ST_LIGHT                    10 // 빛 계열		// x
+// #define ST_MIND 2 // Mind type // x
+// #define ST_POISON 3 // Poison type // x
+// #define ST_DARK 9 // Darkness type // x
+// #define ST_LIGHT 10 // Light type // x
 
 
-#define ST_MAGIC					0x01 // 일반 마법		// resource only
+#define ST_MAGIC					0x01 // General magic // resource only
 
-#define ST_ELECTRICITY				0x02 // 전기 계열
-#define ST_FIRE						0x04 // 불 계열
-#define ST_EARTH					0x08 // 땅 계열
-#define ST_WIND						0x10 // 바람 계열
-#define ST_WATER					0x20 // 물 계열
+#define ST_ELECTRICITY				0x02 // Electricity type
+#define ST_FIRE						0x04 // Fire type
+#define ST_EARTH					0x08 // Earth type
+#define ST_WIND						0x10 // Wind type
+#define ST_WATER					0x20 // Water type
 
-#define ST_ELECFIRE					0x06 // 전기/불 계열
-#define ST_ELECEARTH				0x0a // 전기/땅 계열
-#define ST_ELECWIND					0x12 // 전기/바람 계열
-#define ST_ELECWATER				0x22 // 전기/물 계열
+#define ST_ELECFIRE					0x06 // Electricity/Fire type
+#define ST_ELECEARTH				0x0a // Electricity/Earth type
+#define ST_ELECWIND					0x12 // Electricity/Wind type
+#define ST_ELECWATER				0x22 // Electricity/Water type
 
-#define ST_FIREEARTH				0x0c // 불/땅 계열
-#define ST_FIREWIND					0x14 // 불/바람 계열
-#define ST_FIREWATER				0x24 // 불/물 계열
+#define ST_FIREEARTH				0x0c // Fire/Earth type
+#define ST_FIREWIND					0x14 // Fire/Wind type
+#define ST_FIREWATER				0x24 // Fire/Water type
 
-#define ST_EARTHWIND				0x18 // 땅/바람 계열
-#define ST_EARTHWATER				0x28 // 땅/물 계열
+#define ST_EARTHWIND				0x18 // Earth/Wind type
+#define ST_EARTHWATER				0x28 // Earth/Water type
 
-#define ST_WINDWATER				0x30 // 바람/물 계열
+#define ST_WINDWATER				0x30 // Wind/Water type
 
 
-// Skill Ready 기술준비시간
-#define SR_AFTER                     1 // 기술 사용후에 대기시간 발동
-#define SR_BEFORE                    2 // 기술 사용전에 대기시간 발동  
+// Skill Ready - skill preparation time
+#define SR_AFTER                     1 // Cooldown triggers after skill use
+#define SR_BEFORE                    2 // Cooldown triggers before skill use  
 
 //	Spell Region
-#define SRO_DIRECT                   1 // 단일 대상 100%
-#define SRO_REGION                   2 // 대상을 중심(대상 100%, 주위 100%)
-#define SRO_EXTENT                   3 // 대상을 중심(대상 100%, 주위 최소 데미지)
-#define SRO_SURROUND                 4 // 대상을 중심(대상 최소, 주위 100%)
-#define SRO_DOUBLE                   5 // 100% 재판정
-#define SRO_LINE                     6 // 대상과 직선 거리에 있는 적들(대상 100%, 주위 100%)
-#define SRO_AROUND                   7 // 대상을 중심(대상 0%, 주위 100%)
-#define SRO_TROUPE					 8 // 파티원들이 대상.
+#define SRO_DIRECT                   1 // Single target 100%
+#define SRO_REGION                   2 // Centered on target (target 100%, surroundings 100%)
+#define SRO_EXTENT                   3 // Centered on target (target 100%, surroundings minimum damage)
+#define SRO_SURROUND                 4 // Centered on target (target minimum, surroundings 100%)
+#define SRO_DOUBLE                   5 // 100% re-judgment
+#define SRO_LINE                     6 // Enemies in a straight line from the target (target 100%, surroundings 100%)
+#define SRO_AROUND                   7 // Centered on target (target 0%, surroundings 100%)
+#define SRO_TROUPE					 8 // Party members are the target.
 
 //	Skill Type
 #define KT_MAGIC                     1 // 
 #define KT_SKILL                     2 // 
 
 // Buff Tick Type
-#define	BT_START					1	// Buff 시작과 동시에 적용(매 틱시에도 적용)
-#define	BT_TICK						2	// Buff 틱에만 적용
+#define	BT_START					1	// Applied at Buff start (also applied on every tick)
+#define	BT_TICK						2	// Applied on Buff ticks only
 
 // CardType
-#define CT_TELEPORT                  1 // 특정 지역으로 이동
-#define CT_SUMMON                    2 // 특정 대상을 소환
+#define CT_TELEPORT                  1 // Move to a specific area
+#define CT_SUMMON                    2 // Summon a specific target
 
 // Race
-#define RACE_HUMAN                   1 // 인간
-#define RACE_ANIMAL                  2 // 동물
-#define RACE_HUMANOID                3 // 인간 동류
-#define RACE_MONSTER                 4 // 일반 몬스터
-#define RACE_UNDEAD                  5 // 언데드
-#define RACE_GHOST                   6 // 육체가 없는 유령
-#define RACE_INSECT                  7 // 곤충
-#define RACE_MECHANIC                8 // 기계로 작동하는 생명체
-#define RACE_ELEMENTAL               9 // 원소계 생명체
+#define RACE_HUMAN                   1 // Human
+#define RACE_ANIMAL                  2 // Animal
+#define RACE_HUMANOID                3 // Human-like
+#define RACE_MONSTER                 4 // Normal monster
+#define RACE_UNDEAD                  5 // Undead
+#define RACE_GHOST                   6 // Bodiless ghost
+#define RACE_INSECT                  7 // Insect
+#define RACE_MECHANIC                8 // Mechanical creature
+#define RACE_ELEMENTAL               9 // Elemental creature
 
 
 // Size
@@ -178,78 +178,78 @@
 #define RANK_NORMAL                  2 //
 #define RANK_CAPTAIN                 3 //
 #define RANK_BOSS                    4 //
-#define RANK_MIDBOSS				 5 // 빅머슬,크르릉,머쉬무트 중간보스들
+#define RANK_MIDBOSS				 5 // Mid-bosses such as Big Muscle, Krrr, and Mushmoot
 #define RANK_MATERIAL                6 //
 #define RANK_SUPER                   7 //
 #define RANK_GUARD                   8 //
 #define RANK_CITIZEN                 9 //
-#define RANK_MAX					 10 // 몬스터 랭크가 추가 될 경우 증가시킨다. propskill.csv 에 몬스터 적용 등급 값을 위한 파라미터
+#define RANK_MAX					 10 // Increases when a monster rank is added. Parameter for the monster applicable grade value in propskill.csv
 
 //dwAreaColor
-#define AREA_NORMAL		1 // 일반 지역
-#define AREA_CASH		2 // 유료 맵 지역
-#define AREA_DUNGEON		3 // 일반 던전 지역
-#define AREA_INSTANCE		4 // 인스턴스 던전 지역
+#define AREA_NORMAL		1 // Normal area
+#define AREA_CASH		2 // Paid map area
+#define AREA_DUNGEON		3 // Normal dungeon area
+#define AREA_INSTANCE		4 // Instance dungeon area
 
 
-// Character State(캐릭터 상태변경)
-#define CHS_NORMAL				0			// 일반
-#define CHS_GUARDARROW			0x00000001	// 화살을 막는 상태
-#define CHS_GUARDBULLET			0x00000002	// 총알을 막는 상태
-#define CHS_GROGGY				0x00000004	// 타격받은 상태(억!!)
-#define CHS_STUN				0x00000008	// 기절한 상태 - nProbability:확률 dwSkillTime:지속시간
-#define CHS_ANOMY				0x00000010	// 정신적 혼란상태(억!!)
-#define CHS_STARVE				0x00000020	// 굶주린 상태
-#define CHS_PLASYARM			0x00000040	// 손떨림으로 인한 공격불능상태
-#define CHS_MISSING				0x00000080	// 특정한 상황에 의해 헛손질한 상태
-#define CHS_DARK				0x00000100	// 명중률 저하 nProbability:확률 dwDestData2:수정될 명중치.
-#define CHS_LITHOSKIN			0x00000200	// 방어하는 량을 피해 입는다. 방어구에 심각한 피해를 준다.
-#define CHS_INVISIBILITY		0x00000400	// 방어하는 량을 피해 입는다. 방어구에 심각한 피해를 준다.
-#define CHS_POISON				0x00000800	// 독걸린 상태. nProbability:확률(CHANCE로 사용한것이면 =를함)  dwPainTime:몇초마다?  nDestData1 : 틱당데미지: dwSkilltime:지속시간
-#define CHS_SLOW				0x00001000	// 느려진 상태.
-#define CHS_DMGREFLECT			0x00002000	// 데미지 반사. 리플렉히트는 이걸로 안한다. 버프형태가 아니기 때문
-#define CHS_DOUBLE				0x00004000	// 2배 데미지 .
-#define CHS_BLEEDING			0x00008000	// 출혈 : 사용법은 독과 같음
-#define CHS_SILENT				0x00010000	// 침묵
-#define CHS_DMG_COUNTERATTACK	0x00020000	// 반격 대기중 : 가격당했을때 지정된확률(destData1)로 지정된스킬(destData2)이 발동됨.
-#define CHS_ATK_COUNTERATTACK	0x00040000	// 반격 대기중 : 공격당했을때 지정된확률(destData1)로 지정된스킬(destData2)이 발동됨.
-#define CHS_LOOT				0x00080000	// 이동불가 상태.
+// Character State (character state change)
+#define CHS_NORMAL				0			// Normal
+#define CHS_GUARDARROW			0x00000001	// State that blocks arrows
+#define CHS_GUARDBULLET			0x00000002	// State that blocks bullets
+#define CHS_GROGGY				0x00000004	// Struck state (ouch!!)
+#define CHS_STUN				0x00000008	// Stunned state - nProbability: probability dwSkillTime: duration
+#define CHS_ANOMY				0x00000010	// Mentally confused state (ouch!!)
+#define CHS_STARVE				0x00000020	// Starving state
+#define CHS_PLASYARM			0x00000040	// Unable to attack due to shaking hands
+#define CHS_MISSING				0x00000080	// Missed swing due to a specific situation
+#define CHS_DARK				0x00000100	// Hit rate reduction nProbability: probability dwDestData2: hit rate to be modified.
+#define CHS_LITHOSKIN			0x00000200	// Takes damage equal to the amount defended. Seriously damages armor.
+#define CHS_INVISIBILITY		0x00000400	// Takes damage equal to the amount defended. Seriously damages armor.
+#define CHS_POISON				0x00000800	// Poisoned state. nProbability: probability (use = if used as CHANCE) dwPainTime: every how many seconds? nDestData1: damage per tick: dwSkilltime: duration
+#define CHS_SLOW				0x00001000	// Slowed state.
+#define CHS_DMGREFLECT			0x00002000	// Damage reflection. Reflect Hit does not use this, because it is not a buff type
+#define CHS_DOUBLE				0x00004000	// Double damage .
+#define CHS_BLEEDING			0x00008000	// Bleeding: used the same way as poison
+#define CHS_SILENT				0x00010000	// Silence
+#define CHS_DMG_COUNTERATTACK	0x00020000	// Counterattack standby: when hit, the specified skill (destData2) triggers with the specified probability (destData1).
+#define CHS_ATK_COUNTERATTACK	0x00040000	// Counterattack standby: when attacked, the specified skill (destData2) triggers with the specified probability (destData1).
+#define CHS_LOOT				0x00080000	// Immobile state.
 
-#define CHS_SETSTONE			0x00100000	// 석화 상태.
-
-
-
-#define CHS_SLEEPING			0x00200000	// 잠자는 상태.
-//#define CHS_DEBUFFALL			0x00400000	// 모든 상태영향 해제.
-
-#define	CHS_ATTACKSPEED_DOWN	0x00400000	// 공격속도 감소
-#define	CHS_CRITICALRATE_DOWN	0x00800000	// 치명타 확률 감소
-#define	CHS_CRITICALDMG_DOWN	0x01000000	//	치명타 추가 데미지 감소
+#define CHS_SETSTONE			0x00100000	// Petrified state.
 
 
 
-// 위에꺼 조합한 형태...
-// 윈도우 계산기 hex 로 설정하고 더함.
-#define CHS_DARK_POISON								0x00000900	// 독과 암흑
-#define CHS_DARK_POISON_STUN						0x00000908	// 독과 암흑과 스턴 
-#define CHS_LOOT_SLOW								0x00081000	// 이동장애상태 총집합(룻,스네어,슬로우등)
-#define	CHS_DARK_POISON_STUN_BLEEDING				0x00008908	// 독, 암흑, 스턴, 출혈
-#define CHS_DARK_POISON_STUN_BLEEDING_DEBUFFALL		0x0039D908	// 독, 암흑, 스턴, 출혈, 침묵, 석화, 2배, 감속, 슬리핑, 루팅   <----- 모든 디버프 해제하도록 변경 11.11.04 정도영
+#define CHS_SLEEPING			0x00200000	// Sleeping state.
+//#define CHS_DEBUFFALL 0x00400000 // Removes all status effects.
+
+#define	CHS_ATTACKSPEED_DOWN	0x00400000	// Attack speed decrease
+#define	CHS_CRITICALRATE_DOWN	0x00800000	// Critical hit chance decrease
+#define	CHS_CRITICALDMG_DOWN	0x01000000	//	Critical hit extra damage decrease
+
+
+
+// A combination of the above...
+// Set the Windows calculator to hex and add them up.
+#define CHS_DARK_POISON								0x00000900	// Poison and Darkness
+#define CHS_DARK_POISON_STUN						0x00000908	// Poison, Darkness and Stun 
+#define CHS_LOOT_SLOW								0x00081000	// All movement impairment states (Root, Snare, Slow, etc.)
+#define	CHS_DARK_POISON_STUN_BLEEDING				0x00008908	// Poison, Darkness, Stun, Bleeding
+#define CHS_DARK_POISON_STUN_BLEEDING_DEBUFFALL		0x0039D908	// Poison, Darkness, Stun, Bleeding, Silence, Petrification, Double, Slow, Sleeping, Rooting <----- changed to remove all debuffs 11.11.04 Jeong Do-young
 
 // Belligerence
-#define BELLI_PEACEFUL                1 // 평화 - 공격 받아도 반격 안함 
-#define BELLI_CAUTIOUSATTACK          2 // 공격 받으면 반격
-#define BELLI_ACTIVEATTACK            3 // 무조건 공격 
+#define BELLI_PEACEFUL                1 // Peace - does not retaliate even when attacked 
+#define BELLI_CAUTIOUSATTACK          2 // Retaliates when attacked
+#define BELLI_ACTIVEATTACK            3 // Always attacks 
 #define BELLI_ALLIANCE                4
-#define BELLI_ACTIVEATTACK_MELEE2X    5 // 무조건 공격하는 직접공격만 가진 캐릭(직접만 가짐)
-#define BELLI_ACTIVEATTACK_MELEE      6 // 무조건 공격하는 직접/ 장거리을 가진 캐릭(직접 중심)
-#define BELLI_ACTIVEATTACK_RANGE      7 // 무조건 공격하는 장거리/ 직접을 가진 캐릭(장거리 중심)
-#define BELLI_CAUTIOUSATTACK_MELEE2X  8 // 공격받으면 반격하는 직접공격만 가진 캐릭(직접만 가짐)
-#define BELLI_CAUTIOUSATTACK_MELEE    9 // 공격받으면 반격하는 직접/ 장거리을 가진 캐릭(직접 중심)
-#define BELLI_CAUTIOUSATTACK_RANGE   10 // 공격받으면 반격하는 장거리/ 직접을 가진 캐릭(장거리 중심)
-#define BELLI_MELEE2X                11 // 무조건 공격하는 직접공격만 가진 캐릭(직접만 가짐)
-#define BELLI_MELEE                  12 // 무조건 공격하는 직접/ 장거리을 가진 캐릭(직접 중심)
-#define BELLI_RANGE                  13 // 무조건 공격하는 장거리/ 직접을 가진 캐릭(장거리 중심)
+#define BELLI_ACTIVEATTACK_MELEE2X    5 // Character that always attacks and has only direct attacks (direct only)
+#define BELLI_ACTIVEATTACK_MELEE      6 // Character that always attacks and has direct/long-range attacks (direct focused)
+#define BELLI_ACTIVEATTACK_RANGE      7 // Character that always attacks and has long-range/direct attacks (long-range focused)
+#define BELLI_CAUTIOUSATTACK_MELEE2X  8 // Character that retaliates when attacked and has only direct attacks (direct only)
+#define BELLI_CAUTIOUSATTACK_MELEE    9 // Character that retaliates when attacked and has direct/long-range attacks (direct focused)
+#define BELLI_CAUTIOUSATTACK_RANGE   10 // Character that retaliates when attacked and has long-range/direct attacks (long-range focused)
+#define BELLI_MELEE2X                11 // Character that always attacks and has only direct attacks (direct only)
+#define BELLI_MELEE                  12 // Character that always attacks and has direct/long-range attacks (direct focused)
+#define BELLI_RANGE                  13 // Character that always attacks and has long-range/direct attacks (long-range focused)
 
 // BloodColor
 #define BLOOD_RED                    1
@@ -282,96 +282,96 @@
 #define RT_HEAL                      3
 
 
-// DestParam1 추가
-// 캐릭터 관련
+// DestParam1 added
+// Character related
 #define DST_NONE					0
-#define DST_STR                      1   // Str			<-사용중
-#define DST_DEX                      2   // Dex			<-사용중
-#define DST_INT                      3   // Int			<-사용중
-#define DST_STA                      4   // Sta			<-사용중
-#define DST_YOY_DMG		             5   // 요요 데미지
-#define DST_BOW_DMG		             6   // 보우 데미지
-#define DST_CHR_RANGE                7   // 공격 범위							<-사용안함
-#define DST_BLOCK_RANGE              8   // 블럭율상승(원거리공격에 대한)
+#define DST_STR                      1   // Str <-in use
+#define DST_DEX                      2   // Dex <-in use
+#define DST_INT                      3   // Int <-in use
+#define DST_STA                      4   // Sta <-in use
+#define DST_YOY_DMG		             5   // Yoyo damage
+#define DST_BOW_DMG		             6   // Bow damage
+#define DST_CHR_RANGE                7   // Attack range <-unused
+#define DST_BLOCK_RANGE              8   // Block rate increase (against ranged attacks)
 #define DST_CHR_CHANCECRITICAL       9   // 
 #define DST_CHR_BLEEDING            10	//
-#define DST_SPEED                   11  // 		<-사용중
+#define DST_SPEED                   11  // 		<-in use
 #define DST_ABILITY_MIN             12  // AbilityMin
 #define DST_ABILITY_MAX             13  // AbilityMax
-#define DST_BLOCK_MELEE             14  // 블럭율상승(근접공격에 대한)
+#define DST_BLOCK_MELEE             14  // Block rate increase (against melee attacks)
 #define DST_MASTRY_EARTH            15  // 
-#define DST_STOP_MOVEMENT           16  // 대상 이동 불가(공격은 가능)			 <-사용안함
+#define DST_STOP_MOVEMENT           16  // Target cannot move (can still attack) <-unused
 #define DST_MASTRY_FIRE             17  // 
 #define DST_MASTRY_WATER            18  // 
 #define DST_MASTRY_ELECTRICITY      19  // 
 #define DST_MASTRY_WIND             20  //
-#define DST_KNUCKLE_DMG             21  // 너클 공격력 증가
-#define DST_PVP_DMG_RATE			22	// PVP시 받은 최종 데미지 감소 Rate //#define DST_ARM_RATE                22  // Diagonal Rate
+#define DST_KNUCKLE_DMG             21  // Knuckle attack power increase
+#define DST_PVP_DMG_RATE			22	// Final damage taken reduction rate in PVP //#define DST_ARM_RATE 22 // Diagonal Rate
 //#define DST_LEG_RATE                23  // Thrust Rate
-#define DST_ATTACKSPEED             24  // Attack Speed		<-사용중
-#define DST_SWD_DMG                 25  // 추가 데미지			<-사용중
-#define DST_ADJDEF                  26  // Adjestment Defense	<-사용중
-#define DST_RESIST_MAGIC            27  // Resist Magic 마법의 전체저항수치
+#define DST_ATTACKSPEED             24  // Attack Speed <-in use
+#define DST_SWD_DMG                 25  // Extra damage <-in use
+#define DST_ADJDEF                  26  // Adjestment Defense <-in use
+#define DST_RESIST_MAGIC            27  // Resist Magic - total magic resistance value
 #define DST_RESIST_ELECTRICITY      28  // Resist Electticity
-#define DST_REFLECT_DAMAGE          29  // 공격자에게 데미지 반사(%), nAdj 돌려주는 데미지의 비율(100%=100) dwDestData1 확률(=는100%)
+#define DST_REFLECT_DAMAGE          29  // Reflect damage to the attacker (%), nAdj ratio of damage returned (100%=100) dwDestData1 probability (= is 100%)
 #define DST_RESIST_FIRE             30  // Resist Fire
 #define DST_RESIST_WIND             31  // Resist Wind
 #define DST_RESIST_WATER            32  // Resist Water
 #define DST_RESIST_EARTH            33  // Resist Earth
-#define DST_AXE_DMG                 34  // 추가 데미지			<-사용중									
-#define DST_HP_MAX                  35  // HP			<-사용중
+#define DST_AXE_DMG                 34  // Extra damage <-in use									
+#define DST_HP_MAX                  35  // HP <-in use
 #define DST_MP_MAX                  36  // MP			
 #define DST_FP_MAX                  37  // FP
-#define DST_HP                      38  // HP			<-사용중
-#define DST_MP                      39  // MP			<-사용중
-#define DST_FP                      40  // FP			<-사용중
+#define DST_HP                      38  // HP <-in use
+#define DST_MP                      39  // MP <-in use
+#define DST_FP                      40  // FP <-in use
 #define DST_HP_RECOVERY             41  // HPRecovery
 #define DST_MP_RECOVERY             42  // MPRecovery
 #define DST_FP_RECOVERY             43  // FPRecovery
-#define DST_KILL_HP					44	// 적을 죽였을시 HP 회복량
-#define DST_KILL_MP					45	// 적을 죽였을시 MP 회복량
-#define DST_KILL_FP					46	// 적을 죽였을시 FP 회복량
-#define DST_ADJ_HITRATE             47  // AdjHitRate			<-사용중
+#define DST_KILL_HP					44	// HP recovery amount when killing an enemy
+#define DST_KILL_MP					45	// MP recovery amount when killing an enemy
+#define DST_KILL_FP					46	// FP recovery amount when killing an enemy
+#define DST_ADJ_HITRATE             47  // AdjHitRate <-in use
 //#define DST_ADJ_SPELLRATE           48  // AdjSpellRate
-#define DST_CLEARBUFF				49  // 버프 파괴.
-#define DST_CHR_STEALHP_IMM         50  // 대상으로부터 지정된 양의 hp를 흡수
-#define DST_ATTACKSPEED_RATE		51	// 공격속도 증가율 //#define DST_ABRASION                51  // Abrasion
-#define DST_HP_MAX_RATE				52	// DST_HP_MAX 퍼센트 버전		//#define DST_ADJROLL                 52  // AdjRoll
-#define DST_MP_MAX_RATE				53	// 동일							//#define DST_AP                      53  // 최대치까지 상승하게 되면 공격이 저지된다.(연속공격이 저지되며 ReAttackDelay 적용)	<-사용중
-#define DST_FP_MAX_RATE				54	// 동일							//#define DST_GROGGY                  54  // 피해동작 발생에 필요한 수치(공격이 정지되면서 피해동작을 취하게 된다. ReAttackDelay 동시 적용)
-#define DST_CHR_WEAEATKCHANGE	    55	// 케릭터의 속성 공격력을 올려줌(무기에 속성 공격력이 없거나 무기를 바꿀시 해제됨)
-#define DST_CHR_STEALHP				56  // 가격한 데미지의 일정비율의HP를 흡수(흡혈)
-#define DST_CHR_CHANCESTUN			57  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-#define DST_AUTOHP					58  // 케릭터가 일정양 이상 HP가 줄어들면 HP가 자동으로 회복됨 Adj:남은 HP의 퍼센테이지 Chg:회복 HP의 퍼센테이지
-#define DST_CHR_CHANCEDARK			59  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-//#define DST_CHR_CHANCESKILL	    60  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-#define DST_CHR_CHANCEPOISON	    60  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-#define DST_IMMUNITY	 			61  // 면역
-#define DST_ADDMAGIC				62 	// 마법 추가
-#define DST_CHR_DMG                 63  // 추가 데미지			<-사용중
-#define DST_CHRSTATE                64  // 캐릭터의 상태를 변경		<-사용중 Adj:CHR_시리즈 Chg:사용금지.  nProbability:확률 dwSkillTime:시간.
-#define DST_PARRY                   65  // 피할 확률을 추가한다.	<-사용중
-#define DST_ATKPOWER_RATE			66  // 공격력(%로 사용)
-#define DST_EXPERIENCE				67  // 경험치 //#define DST_REATTACKDELAY           67  // 재공격 속도를 변경
-#define DST_JUMPING                 68  // 캐릭터의 점프 높이 변경
-#define DST_CHR_CHANCESTEALHP		69  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-#define DST_CHR_CHANCEBLEEDING      70  // 효과가 지속되는동안 공격시 (일정확률로Adj) 지정된 스킬(Chg) 발동.
-#define DST_RECOVERY_EXP            71  // 캐릭터 사망시에 부활을 통해서 살아날 경우 Exp 손실 부분의 회복 퍼센트	<-사용중
-#define DST_ADJDEF_RATE				72	// ADJDEF 퍼센트로 쓰는 버전.
+#define DST_CLEARBUFF				49  // Buff destruction.
+#define DST_CHR_STEALHP_IMM         50  // Absorbs the specified amount of HP from the target
+#define DST_ATTACKSPEED_RATE		51	// Attack speed increase rate //#define DST_ABRASION 51 // Abrasion
+#define DST_HP_MAX_RATE				52	// DST_HP_MAX percent version //#define DST_ADJROLL 52 // AdjRoll
+#define DST_MP_MAX_RATE				53	// Same //#define DST_AP 53 // When it rises to the maximum, attacks are interrupted. (continuous attacks are interrupted and ReAttackDelay applies) <-in use
+#define DST_FP_MAX_RATE				54	// Same //#define DST_GROGGY 54 // Value required to trigger the hit reaction (attacks stop and a hit reaction is performed. ReAttackDelay applies at the same time)
+#define DST_CHR_WEAEATKCHANGE	    55	// Raises the character's attribute attack power (released if the weapon has no attribute attack power or the weapon is changed)
+#define DST_CHR_STEALHP				56  // Absorbs a certain percentage of the damage dealt as HP (life steal)
+#define DST_CHR_CHANCESTUN			57  // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+#define DST_AUTOHP					58  // When the character's HP drops by a certain amount, HP is recovered automatically Adj: percentage of remaining HP Chg: percentage of HP recovered
+#define DST_CHR_CHANCEDARK			59  // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+//#define DST_CHR_CHANCESKILL 60 // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+#define DST_CHR_CHANCEPOISON	    60  // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+#define DST_IMMUNITY	 			61  // Immunity
+#define DST_ADDMAGIC				62 	// Magic addition
+#define DST_CHR_DMG                 63  // Extra damage <-in use
+#define DST_CHRSTATE                64  // Changes the character's state <-in use Adj: CHR_ series Chg: do not use. nProbability: probability dwSkillTime: time.
+#define DST_PARRY                   65  // Adds evasion probability. <-in use
+#define DST_ATKPOWER_RATE			66  // Attack power (used as %)
+#define DST_EXPERIENCE				67  // Experience //#define DST_REATTACKDELAY 67 // Changes the re-attack speed
+#define DST_JUMPING                 68  // Changes the character's jump height
+#define DST_CHR_CHANCESTEALHP		69  // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+#define DST_CHR_CHANCEBLEEDING      70  // While the effect lasts, when attacking (with a certain probability Adj) the specified skill (Chg) triggers.
+#define DST_RECOVERY_EXP            71  // Percentage of lost Exp recovered when the character is revived after death <-in use
+#define DST_ADJDEF_RATE				72	// ADJDEF version used as a percentage.
 
-#define	DST_MP_DEC_RATE				73	// MP 소모 감소율
-#define	DST_FP_DEC_RATE				74	// FP 소모 감소율
-#define	DST_SPELL_RATE				75	// 스펠 속도 증가율
-#define	DST_CAST_CRITICAL_RATE		76	// 주문 극대화 확률 증가		<-- 사용안함
-#define	DST_CRITICAL_BONUS			77	// 치명타 적중시 추가 타격
-#define	DST_SKILL_LEVEL				78	// 스킬레벨 업
-#define DST_MONSTER_DMG				79	// 몬스터 사냥시 데미지 증가
-#define DST_PVP_DMG					80	// PVP시 데미지 증가
-#define DST_MELEE_STEALHP			81	// 평타시 흡혈
-#define	DST_HEAL					82	// 자동 치유
-#define DST_ATKPOWER				83	// 공격력
+#define	DST_MP_DEC_RATE				73	// MP consumption reduction rate
+#define	DST_FP_DEC_RATE				74	// FP consumption reduction rate
+#define	DST_SPELL_RATE				75	// Spell speed increase rate
+#define	DST_CAST_CRITICAL_RATE		76	// Spell critical chance increase <-- unused
+#define	DST_CRITICAL_BONUS			77	// Extra hit on critical hit
+#define	DST_SKILL_LEVEL				78	// Skill level up
+#define DST_MONSTER_DMG				79	// Damage increase when hunting monsters
+#define DST_PVP_DMG					80	// Damage increase in PVP
+#define DST_MELEE_STEALHP			81	// Life steal on normal attacks
+#define	DST_HEAL					82	// Auto heal
+#define DST_ATKPOWER				83	// Attack power
 
-//	10차 전승 마스터 스킬 
+//	10th Legacy Master skill 
 #define DST_ONEHANDMASTER_DMG       85	
 #define DST_TWOHANDMASTER_DMG       86
 #define DST_YOYOMASTER_DMG          87
@@ -381,46 +381,46 @@
 #define DST_RESIST_MAGIC_RATE       91
 #define DST_GIFTBOX					92
 
-#define	DST_RESTPOINT_RATE			93	// 15차 휴식의 기운 증가율(%)
+#define	DST_RESTPOINT_RATE			93	// 15th Rest Energy increase rate (%)
 
-#define DST_IGNORE_DMG_PVP			94	// PVP 데미지 무시(절대치)
+#define DST_IGNORE_DMG_PVP			94	// PVP damage ignore (absolute value)
 
 
-// 19차 신규옵션
-#define	DST_TAKE_PVP_DMG_PHYSICAL_RATE		95		// PVP 시 받는 물리 데미지 변화 (입력값 -10 이면 10% 감소 적용)
-#define	DST_TAKE_PVP_DMG_MAGIC_RATE			96		// PVP 시 받는 마법 데미지 변화 (입력값 -10 이면 10% 감소 적용)
-#define	DST_TAKE_PVE_DMG_PHYSICAL_RATE		97		// PVE 시 받는 물리 데미지 변화 (입력값 -10 이면 10% 감소 적용)
-#define	DST_TAKE_PVE_DMG_MAGIC_RATE			98		// PVE 시 받는 마법 데미지 변화 (입력값 -10 이면 10% 감소 적용)
-#define	DST_DROP_ITEM_ALLGRADE_RATE			99		// 아이템 드롭률 변화 (입력값 -10 이면 10% 감소 적용)
-#define	DST_DROP_ITEM_ONEMORE_CHANCE		100		// 드롭 판정 재검사 (입력값 10 이면 10% 확률로 한번 더 굴림)
-#define	DST_GIVE_PVE_DMG_ELEMENT_FIRE_RATE		101	//	불속성 몬스터에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_PVE_DMG_ELEMENT_WATER_RATE		102	//	물속성 몬스터에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_PVE_DMG_ELEMENT_ELECT_RATE		103	//	전기속성 몬스터에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_PVE_DMG_ELEMENT_WIND_RATE		104	//	바람속성 몬스터에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_PVE_DMG_ELEMENT_EARTH_RATE		105	//	땅속성 몬스터에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_ADJ_ITEM_EQUIP_LEVEL				106	//	아이템 착용 레벨 변화(입력값 -1이면 레벨 1 하락)
-#define	DST_SKILL_LEVELUP_ALL					107	//	모든 스킬 레벨 증가
-#define	DST_GIVE_DMG_RATE_ENEMY_STUN			108	//	기절한 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_DARK			109	//	암흑 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_POISON			110	//	독 걸린 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_SLOW			111	//	느려진 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_BLEEDING		112	//	출혈 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_SILENT			113	//	침묵 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_LOOT			114	//	이동 불가 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_SETSTONE		115	//	석화 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
-#define	DST_GIVE_DMG_RATE_ENEMY_SLEEPING		116	//	잠자는 상태의 몹에게 추가 피해 변화(입력값 10이면 10% 증가 적용)
+// 19th new option
+#define	DST_TAKE_PVP_DMG_PHYSICAL_RATE		95		// Physical damage taken change in PVP (an input value of -10 applies a 10% reduction)
+#define	DST_TAKE_PVP_DMG_MAGIC_RATE			96		// Magic damage taken change in PVP (an input value of -10 applies a 10% reduction)
+#define	DST_TAKE_PVE_DMG_PHYSICAL_RATE		97		// Physical damage taken change in PVE (an input value of -10 applies a 10% reduction)
+#define	DST_TAKE_PVE_DMG_MAGIC_RATE			98		// Magic damage taken change in PVE (an input value of -10 applies a 10% reduction)
+#define	DST_DROP_ITEM_ALLGRADE_RATE			99		// Item drop rate change (an input value of -10 applies a 10% reduction)
+#define	DST_DROP_ITEM_ONEMORE_CHANCE		100		// Drop roll re-check (an input value of 10 gives a 10% chance to roll once more)
+#define	DST_GIVE_PVE_DMG_ELEMENT_FIRE_RATE		101	//	Extra damage change against fire attribute monsters (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_PVE_DMG_ELEMENT_WATER_RATE		102	//	Extra damage change against water attribute monsters (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_PVE_DMG_ELEMENT_ELECT_RATE		103	//	Extra damage change against electricity attribute monsters (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_PVE_DMG_ELEMENT_WIND_RATE		104	//	Extra damage change against wind attribute monsters (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_PVE_DMG_ELEMENT_EARTH_RATE		105	//	Extra damage change against earth attribute monsters (an input value of 10 applies a 10% increase)
+#define	DST_ADJ_ITEM_EQUIP_LEVEL				106	//	Item equip level change (an input value of -1 lowers the level by 1)
+#define	DST_SKILL_LEVELUP_ALL					107	//	Increase all skill levels
+#define	DST_GIVE_DMG_RATE_ENEMY_STUN			108	//	Extra damage change against stunned mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_DARK			109	//	Extra damage change against mobs in Darkness (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_POISON			110	//	Extra damage change against poisoned mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_SLOW			111	//	Extra damage change against slowed mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_BLEEDING		112	//	Extra damage change against bleeding mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_SILENT			113	//	Extra damage change against silenced mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_LOOT			114	//	Extra damage change against immobilized mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_SETSTONE		115	//	Extra damage change against petrified mobs (an input value of 10 applies a 10% increase)
+#define	DST_GIVE_DMG_RATE_ENEMY_SLEEPING		116	//	Extra damage change against sleeping mobs (an input value of 10 applies a 10% increase)
 
 
 #define MAX_ADJPARAMARY             117
 
-// ADJPARAMARRAY에는 추가되지 않고, 현재값의 설정과 반환( GetPointParam, SetPointParam )에 사용하기 위한 식별자
+// Identifier not added to ADJPARAMARRAY, used for setting and returning the current value ( GetPointParam, SetPointParam )
 #define	DST_GOLD				10000
 #define	DST_PXP					10001
-#define DST_RESIST_ALL			10002	// Resist ALL - (MAX_ADJPARAMARY + 3)과 같은 방식은 프로퍼티에서 인식하지 못함.
-#define DST_STAT_ALLUP			10003	//모든 Status를 +1만큼 올려준다.
+#define DST_RESIST_ALL			10002	// Resist ALL - forms like (MAX_ADJPARAMARY + 3) are not recognized by the property.
+#define DST_STAT_ALLUP			10003	//Raises all Status by +1.
 #define DST_HPDMG_UP			10004
 #define DST_DEFHITRATE_DOWN		10005
-#define DST_CURECHR				10006		// DST_CHRSTATE 상태 제거
+#define DST_CURECHR				10006		// Remove DST_CHRSTATE state
 #define DST_HP_RECOVERY_RATE	10007		// HPRecovery Rate
 #define DST_MP_RECOVERY_RATE	10008		// MPRecovery Rate
 #define DST_FP_RECOVERY_RATE	10009		// FPRecovery Rate
@@ -435,29 +435,29 @@
 #define DST_KILL_ALL_RATE		10018
 #define DST_ALL_DEC_RATE		10019
 
-#define	DST_FORCE_DAMAGE_MAX_HP_RATE		10020		// 최대 HP의 x%만큼 데미지를 입힌다. AdjParam 비율(최대10000%)
-#define	DST_FORCE_DAMAGE_SAFE_HP_RATE		10021		// 최대 HP의 x%의 HP가 남게 데미지를 입힌다. AdjParam 비율(최대10000%)
-#define	DST_FORCE_DAMAGE_VALUE				10022		// 절대치 데미지 주기 AdjParam(데미지)
+#define	DST_FORCE_DAMAGE_MAX_HP_RATE		10020		// Deals damage equal to x% of max HP. AdjParam ratio (max 10000%)
+#define	DST_FORCE_DAMAGE_SAFE_HP_RATE		10021		// Deals damage so that x% of max HP remains. AdjParam ratio (max 10000%)
+#define	DST_FORCE_DAMAGE_VALUE				10022		// Deal absolute damage AdjParam (damage)
 
-#define DST_HEAL_HP_RATE					10030		// HP 비율 회복 AdjParam(최대 10000%)
-#define DST_HEAL_MP_RATE					10031		// MP 비율 회복 AdjParam(최대 10000%)
-#define DST_HEAL_FP_RATE					10032		// FP 비율 회복 AdjParam(최대 10000%)
-#define DST_HEAL_HP_VALUE					10033		// HP 절대치 회복 AdjParam
-#define DST_HEAL_MP_VALUE					10034		// MP 절대치 회복 AdjParam
-#define DST_HEAL_FP_VALUE					10035		// FP 절대치 회복 AdjParam
+#define DST_HEAL_HP_RATE					10030		// HP percentage recovery AdjParam (max 10000%)
+#define DST_HEAL_MP_RATE					10031		// MP percentage recovery AdjParam (max 10000%)
+#define DST_HEAL_FP_RATE					10032		// FP percentage recovery AdjParam (max 10000%)
+#define DST_HEAL_HP_VALUE					10033		// HP absolute recovery AdjParam
+#define DST_HEAL_MP_VALUE					10034		// MP absolute recovery AdjParam
+#define DST_HEAL_FP_VALUE					10035		// FP absolute recovery AdjParam
 
 #define DST_DEBUFF_ALL_CLEAR				10036
 
-//11.10.04 사용된 버프 스킬 유지 조건 컬럼용 파라미터 추가(해당 사항 없는 스킬은 = 로 표기)
-#define	KEEP_EQUIP_YOYO					1				// 착용된 요요를 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_BOW					2				// 착용된 보우를 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_SWD					3				// 착용된 검을 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_AXE					4				// 착용된 도끼를 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_KNUCKLE				5				// 착용된 너클을 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_SHILED				6				// 착용된 방패를 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_DUALWEAPON			7				// 착용된 2개의 무기 중 1개를 착용 해제하면 풀리는 버프
-#define	KEEP_EQUIP_TWOHANDEDWEAPON		8				// 착용된 양손 무기를 해제하면 풀리는 버프
-#define	KEEP_EQUIP_ELEMENTALWEAPON		9				// 착용된 속성 무기를 해제하면 풀리는 버프
+//11.10.04 Added parameter for the used buff skill maintenance condition column (skills that do not apply are marked with =)
+#define	KEEP_EQUIP_YOYO					1				// Buff removed when the equipped Yoyo is unequipped
+#define	KEEP_EQUIP_BOW					2				// Buff removed when the equipped Bow is unequipped
+#define	KEEP_EQUIP_SWD					3				// Buff removed when the equipped sword is unequipped
+#define	KEEP_EQUIP_AXE					4				// Buff removed when the equipped axe is unequipped
+#define	KEEP_EQUIP_KNUCKLE				5				// Buff removed when the equipped Knuckle is unequipped
+#define	KEEP_EQUIP_SHILED				6				// Buff removed when the equipped shield is unequipped
+#define	KEEP_EQUIP_DUALWEAPON			7				// Buff removed when one of the two equipped weapons is unequipped
+#define	KEEP_EQUIP_TWOHANDEDWEAPON		8				// Buff removed when the equipped two-handed weapon is unequipped
+#define	KEEP_EQUIP_ELEMENTALWEAPON		9				// Buff removed when the equipped attribute weapon is unequipped
 
 
 #endif

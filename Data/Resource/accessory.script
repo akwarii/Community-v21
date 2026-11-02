@@ -1,4 +1,4 @@
-// 등록
+// Register
 Accessory
 {
 	II_SYS_SYS_EVE_BROKENMOONSTONEBOX
@@ -49,7 +49,7 @@ Accessory
 		19	{	}
 		20	{	}
 	}
-	II_GEN_JEW_RIN_STRRING //뷔거링
+	II_GEN_JEW_RIN_STRRING //Vigor Ring
 	{
 		0	{	DST_STR	1	}
 		1	{	DST_STR	2	}
@@ -74,7 +74,7 @@ Accessory
 		20	{	DST_STR	40	}
 	}
 
-	II_GEN_JEW_RIN_STARING	//스탬링
+	II_GEN_JEW_RIN_STARING	//Stam Ring
 	{
 		0	{	DST_STA	1	}
 		1	{	DST_STA	2	}
@@ -99,7 +99,7 @@ Accessory
 		20	{	DST_STA	40	}
 	}
 
-	II_GEN_JEW_RIN_DEXRING //어렉링
+	II_GEN_JEW_RIN_DEXRING //Arec Ring
 	{
 		0	{	DST_DEX	1	}
 		1	{	DST_DEX	2	}
@@ -124,7 +124,7 @@ Accessory
 		20	{	DST_DEX	40	}
 	}
 
-	II_GEN_JEW_RIN_INTRING //인텔링
+	II_GEN_JEW_RIN_INTRING //Intel Ring
 	{
 		0	{	DST_INT	1	}
 		1	{	DST_INT	2	}
@@ -149,7 +149,7 @@ Accessory
 		20	{	DST_INT	40	}
 	}
 
-	II_GEN_JEW_EAR_ATTEARRING //디몰이어링
+	II_GEN_JEW_EAR_ATTEARRING //Dimol Earring
 	{
 		0	{	DST_CHR_DMG	10	}
 		1	{	DST_CHR_DMG	15	}
@@ -174,7 +174,7 @@ Accessory
 		20	{	DST_CHR_DMG	375	}
 	}
 
-	II_GEN_JEW_EAR_DEFEARRING //플럭이어링
+	II_GEN_JEW_EAR_DEFEARRING //Fluc Earring
 	{
 		0	{	DST_ADJDEF	44	}
 		1	{	DST_ADJDEF	49	}
@@ -200,7 +200,7 @@ Accessory
 
 	}
 
-	II_GEN_JEW_NEC_HPNECKLACE //고어네클리스
+	II_GEN_JEW_NEC_HPNECKLACE //Gore Necklace
 	{
 		0	{	DST_HP_MAX	82	}
 		1	{	DST_HP_MAX	118	}
@@ -225,7 +225,7 @@ Accessory
 		20	{	DST_HP_MAX	1018	}
 	}
 
-	II_GEN_JEW_NEC_MPNECKLACE //멘탈네클리스
+	II_GEN_JEW_NEC_MPNECKLACE //Mental Necklace
 	{
 		0	{	DST_MP_MAX	57	}
 		1	{	DST_MP_MAX	65	}
@@ -250,7 +250,7 @@ Accessory
 		20	{	DST_MP_MAX	227	}
 	}
 
-	II_GEN_JEW_NEC_FPNECKLACE //페이션네클리스
+	II_GEN_JEW_NEC_FPNECKLACE //Patience Necklace
 	{
 		0	{	DST_FP_MAX	57	}
 		1	{	DST_FP_MAX	65	}
@@ -570,7 +570,7 @@ Accessory
 
 	}							
 
-	II_GEN_JEW_RIN_SANTAEVENTRING	//신비로워 보이는 반지
+	II_GEN_JEW_RIN_SANTAEVENTRING	//Mysterious-looking Ring
 	{
 		0	{		}
 		1	{		}
@@ -595,7 +595,7 @@ Accessory
 		20	{		}
 	}
 
-	II_GEN_JEW_RIN_RUDOLPHRING	//루돌프 반지
+	II_GEN_JEW_RIN_RUDOLPHRING	//Rudolph Ring
 	{
 		0	{		}
 		1	{		}
@@ -620,7 +620,7 @@ Accessory
 		20	{		}
 	}
 
-	II_GEN_JEW_NEC_RUDOLPHNECKLACE	//루돌프 목걸이
+	II_GEN_JEW_NEC_RUDOLPHNECKLACE	//Rudolph Necklace
 	{
 		0	{		}
 		1	{		}
@@ -645,7 +645,7 @@ Accessory
 		20	{		}
 	}
 
-	II_GEN_JEW_EAR_RUDOLPHEARRING	//루돌프 귀걸이
+	II_GEN_JEW_EAR_RUDOLPHEARRING	//Rudolph Earring
 	{
 		0	{		}
 		1	{		}
@@ -670,7 +670,7 @@ Accessory
 		20	{		}
 	}
 	
-	II_GEN_JEW_RIN_SUMMEREVENTRING	//베가의 빛
+	II_GEN_JEW_RIN_SUMMEREVENTRING	//Vega's Light
 	{
 		0	{		}
 		1	{		}
@@ -695,7 +695,7 @@ Accessory
 		20	{		}
 	}
 	
-	II_GEN_JEW_RIN_SUMMERSETRING	//베가의 링
+	II_GEN_JEW_RIN_SUMMERSETRING	//Vega's Ring
 	{
 		0	{		}
 		1	{		}
@@ -720,7 +720,7 @@ Accessory
 		20	{		}
 	}
 	
-	II_GEN_JEW_NEC_SUMMERSETNECKLACE	//베가의 네클리스
+	II_GEN_JEW_NEC_SUMMERSETNECKLACE	//Vega's Necklace
 	{
 		0	{		}
 		1	{		}
@@ -745,7 +745,7 @@ Accessory
 		20	{		}
 	}
 	
-	II_GEN_JEW_EAR_SUMMERSETEARRING	//베가의 이어링
+	II_GEN_JEW_EAR_SUMMERSETEARRING	//Vega's Earring
 	{
 		0	{		}
 		1	{		}
@@ -769,7 +769,7 @@ Accessory
 		19	{		}
 		20	{		}
 	}
-		II_GEN_JEW_RIN_CHRISTMAS_RING	//크리스마스 반지
+		II_GEN_JEW_RIN_CHRISTMAS_RING	//Christmas Ring
 	{
 		0	{		}		
 		1	{	DST_DEX	1	}		
@@ -793,7 +793,7 @@ Accessory
 		19	{	DST_DEX	10	DST_ATTACKSPEED_RATE	4	}
 		20	{	DST_DEX	10	DST_ATTACKSPEED_RATE	5	}
 	}
-		II_GEN_JEW_NEC_CHRISTMAS_NECKLACE	//크리스마스 목걸이
+		II_GEN_JEW_NEC_CHRISTMAS_NECKLACE	//Christmas Necklace
 	{
 		0	{		}		
 		1	{	DST_STR	1	}		
@@ -817,7 +817,7 @@ Accessory
 		19	{	DST_STR	19	DST_PVP_DMG	4	}
 		20	{	DST_STR	20	DST_PVP_DMG	5	}
 	}
-		II_GEN_JEW_EAR_CHRISTMAS_EARRING	//크리스마스 이어링
+		II_GEN_JEW_EAR_CHRISTMAS_EARRING	//Christmas Earring
 	{
 		0	{		}		
 		1	{	DST_INT	1	}		
@@ -841,7 +841,7 @@ Accessory
 		19	{	DST_INT	10	DST_ATKPOWER_RATE	4}	
 		20	{	DST_INT	10	DST_ATKPOWER_RATE	5}	
 	}
-	II_GEN_JEW_RIN_JESSICA	//제시카의 반지
+	II_GEN_JEW_RIN_JESSICA	//Jessica's Ring
 	{
 		0	{		}		
 		1	{	DST_CHR_DMG	30	}		
@@ -865,7 +865,7 @@ Accessory
 		19	{	DST_CHR_DMG	840	DST_ADJDEF_RATE	9}	
 		20	{	DST_CHR_DMG	900	DST_ADJDEF_RATE	10}	
 	}
-	II_GEN_JEW_RIN_NANA	//나나의 반지
+	II_GEN_JEW_RIN_NANA	//Nana's Ring
 	{
 		0	{		}		
 		1	{	DST_ADJDEF	30	}		
@@ -889,7 +889,7 @@ Accessory
 		19	{	DST_ADJDEF	840	DST_ATKPOWER_RATE	9}	
 		20	{	DST_ADJDEF	900	DST_ATKPOWER_RATE	10}	
 	}
-	II_GEN_JEW_RIN_NEWCHRISTMAS_RING	//신규 크리스마스 반지
+	II_GEN_JEW_RIN_NEWCHRISTMAS_RING	//New Christmas Ring
 	{
 		0	{		}		
 		1	{	DST_DEX	1	}		
@@ -913,7 +913,7 @@ Accessory
 		19	{	DST_DEX	10	DST_ATTACKSPEED_RATE	4	}
 		20	{	DST_DEX	10	DST_ATTACKSPEED_RATE	5	}
 	}
-	II_GEN_JEW_NEC_NEWCHRISTMAS_NECKLACE	//신규 크리스마스 목걸이
+	II_GEN_JEW_NEC_NEWCHRISTMAS_NECKLACE	//New Christmas Necklace
 	{
 		0	{		}		
 		1	{	DST_STR	1	}		
@@ -937,7 +937,7 @@ Accessory
 		19	{	DST_STR	19	DST_PVP_DMG	4	}
 		20	{	DST_STR	20	DST_PVP_DMG	5	}
 	}
-	II_GEN_JEW_EAR_NEWCHRISTMAS_EARRING	//신규 크리스마스 이어링
+	II_GEN_JEW_EAR_NEWCHRISTMAS_EARRING	//New Christmas Earring
 	{
 		0	{		}		
 		1	{	DST_INT	1	}		
@@ -961,7 +961,7 @@ Accessory
 		19	{	DST_INT	10	DST_ATKPOWER_RATE	4}	
 		20	{	DST_INT	10	DST_ATKPOWER_RATE	5}	
 	}
-	// 크리스마스 이벤트
+	// Christmas Event
 	II_SYS_SYS_CHRISTMAS_EARRING_2014
 	{
 		0	{		}		
@@ -1034,7 +1034,7 @@ Accessory
 		19	{	DST_DEX	10	DST_ATTACKSPEED_RATE	4	}
 		20	{	DST_DEX	10	DST_ATTACKSPEED_RATE	5	}
 	}
-	II_SYS_SYS_EVE_JESSICAS_RING_2015	//제시카의 반지
+	II_SYS_SYS_EVE_JESSICAS_RING_2015	//Jessica's Ring
 	{
 		0	{		}		
 		1	{	DST_CHR_DMG	30	}		
@@ -1058,7 +1058,7 @@ Accessory
 		19	{	DST_CHR_DMG	840	DST_ADJDEF_RATE	14	}	
 		20	{	DST_CHR_DMG	900	DST_ADJDEF_RATE	15	}	
 	}
-	II_SYS_SYS_EVE_NANAS_RING_2015	//나나의 반지
+	II_SYS_SYS_EVE_NANAS_RING_2015	//Nana's Ring
 	{
 		0	{		}		
 		1	{	DST_ADJDEF	30	}		
@@ -1083,7 +1083,7 @@ Accessory
 		20	{	DST_ADJDEF	900	DST_ATKPOWER_RATE	15	}	
 	}
 
-		II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2015	//크리스마스 케익 반지
+		II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2015	//Christmas Cake Ring
 	{
 		0	{		}
 		1	{	DST_STA	1	}
@@ -1107,7 +1107,7 @@ Accessory
 		19	{	DST_STA	25	DST_BLOCK_RANGE	4	}
 		20	{	DST_STA	30	DST_BLOCK_RANGE	5	}
 	}
-		II_GEN_JEW_NEC_CHRISTMAS_COOKIE_NECKLACE_2015		//크리스마스 로스트치킨 목걸이
+		II_GEN_JEW_NEC_CHRISTMAS_COOKIE_NECKLACE_2015		//Christmas Roast Chicken Necklace
 	{
 		0	{		}
 		1	{	DST_SPELL_RATE	1	}
@@ -1131,7 +1131,7 @@ Accessory
 		19	{	DST_SPELL_RATE	6	DST_ATKPOWER_RATE	6	}
 		20	{	DST_SPELL_RATE	8	DST_ATKPOWER_RATE	8	}
 	}
-		II_GEN_JEW_EAR_CHRISTMAS_CHICKEN_EARRING_2015		//크리스마스 쿠키 귀걸이
+		II_GEN_JEW_EAR_CHRISTMAS_CHICKEN_EARRING_2015		//Christmas Cookie Earring
 	{
 		0	{		}
 		1	{	DST_STR	1	}
@@ -1156,7 +1156,7 @@ Accessory
 		20	{	DST_STR	30	DST_BLOCK_MELEE	5	}
 	}
 
-	II_GEN_JEW_RIN_FIRERING_EVENT	//귀속 된 영혼의 루비 반지
+	II_GEN_JEW_RIN_FIRERING_EVENT	//Bound Soul Ruby Ring
 	{
 		0	{	DST_STR	1	}
 		1	{	DST_STR	2	}
@@ -1180,7 +1180,7 @@ Accessory
 		19	{	DST_STR	35	DST_CRITICAL_BONUS	4	}
 		20	{	DST_STR	40	DST_CRITICAL_BONUS	5	}
 	}
-	II_GEN_JEW_RIN_LANDRING_EVENT	//귀속 된 다이아몬드 반지
+	II_GEN_JEW_RIN_LANDRING_EVENT	//Bound Diamond Ring
 	{
 		0	{	DST_STA	1	}
 		1	{	DST_STA	2	}
@@ -1204,7 +1204,7 @@ Accessory
 		19	{	DST_STA	35	DST_ADJDEF_RATE	4	}
 		20	{	DST_STA	40	DST_ADJDEF_RATE	5	}
 	}
-	II_GEN_JEW_RIN_ELECTRICRING_EVENT	//귀속 된 영혼의 에메랄드 반지
+	II_GEN_JEW_RIN_ELECTRICRING_EVENT	//Bound Soul Emerald Ring
 	{
 		0	{	DST_DEX	1	}
 		1	{	DST_DEX	2	}
@@ -1228,7 +1228,7 @@ Accessory
 		19	{	DST_DEX	35	DST_PARRY	4	}
 		20	{	DST_DEX	40	DST_PARRY	5	}
 	}
-	II_GEN_JEW_RIN_WATERRING_EVENT		//귀속 된 영혼의 사파이어 반지
+	II_GEN_JEW_RIN_WATERRING_EVENT		//Bound Soul Sapphire Ring
 	{
 		0	{	DST_INT	1	}
 		1	{	DST_INT	2	}
@@ -1252,7 +1252,7 @@ Accessory
 		19	{	DST_INT	35	DST_SPELL_RATE	4	}
 		20	{	DST_INT	40	DST_SPELL_RATE	5	}
 	}
-	II_GEN_JEW_EAR_ATTEARRINGEST_EVENT	//귀속 된 영혼의 디몰이어링
+	II_GEN_JEW_EAR_ATTEARRINGEST_EVENT	//Bound Soul Dmol Earring
 	{
 		0	{	DST_CHR_DMG	10	}
 		1	{	DST_CHR_DMG	17	}
@@ -1276,7 +1276,7 @@ Accessory
 		19	{	DST_CHR_DMG	352	}
 		20	{	DST_CHR_DMG	413	}
 	}
-	II_GEN_JEW_EAR_MAGICRINGEST_EVENT	//귀속 된 영혼의 매직이어링
+	II_GEN_JEW_EAR_MAGICRINGEST_EVENT	//Bound Soul Magic Earring
 	{
 		0	{	DST_ADDMAGIC	10	}
 		1	{	DST_ADDMAGIC	17	}
@@ -1300,7 +1300,7 @@ Accessory
 		19	{	DST_ADDMAGIC	352	}
 		20	{	DST_ADDMAGIC	413	}
 	}
-	II_GEN_JEW_EAR_RANGERINGEST_EVENT	//귀속 된 영혼의 레인지이어링
+	II_GEN_JEW_EAR_RANGERINGEST_EVENT	//Bound Soul Range Earring
 	{
 		0	{	DST_YOY_DMG	10	DST_BOW_DMG	10	}
 		1	{	DST_YOY_DMG	17	DST_BOW_DMG	17	}
@@ -1324,7 +1324,7 @@ Accessory
 		19	{	DST_YOY_DMG	352	DST_BOW_DMG	352	}
 		20	{	DST_YOY_DMG	413	DST_BOW_DMG	413	}
 	}
-	II_GEN_JEW_EAR_DEFEARRINGEST_EVENT	//귀속 된 영혼의 플럭이어링
+	II_GEN_JEW_EAR_DEFEARRINGEST_EVENT	//Bound Soul Pluck Earring
 	{
 		0	{	DST_ADJDEF	54	}
 		1	{	DST_ADJDEF	59	}
@@ -1348,7 +1348,7 @@ Accessory
 		19	{	DST_ADJDEF	341	}
 		20	{	DST_ADJDEF	370	}
 	}
-	II_GEN_JEW_NEC_HPNECKLACEMR_EVENT	//귀속 된 영혼의 고어네클리스
+	II_GEN_JEW_NEC_HPNECKLACEMR_EVENT	//Bound Soul Gore Necklace
 	{
 		0	{	DST_HP_MAX	82	DST_RESIST_MAGIC	10	}
 		1	{	DST_HP_MAX	118	DST_RESIST_MAGIC	20	}
@@ -1372,7 +1372,7 @@ Accessory
 		19	{	DST_HP_MAX	946	DST_RESIST_MAGIC	270	}
 		20	{	DST_HP_MAX	1018	DST_RESIST_MAGIC	300	}
 	}
-	II_GEN_JEW_NEC_MPNECKLACEMR_EVENT	//귀속 된 영혼의 멘탈네클리스
+	II_GEN_JEW_NEC_MPNECKLACEMR_EVENT	//Bound Soul Mental Necklace
 	{
 		0	{	DST_MP_MAX	57	DST_RESIST_MAGIC	10	}
 		1	{	DST_MP_MAX	65	DST_RESIST_MAGIC	20	}
@@ -1396,7 +1396,7 @@ Accessory
 		19	{	DST_MP_MAX	218	DST_RESIST_MAGIC	270	}
 		20	{	DST_MP_MAX	227	DST_RESIST_MAGIC	300	}
 	}
-	II_GEN_JEW_NEC_FPNECKLACEMR_EVENT	//귀속 된 영혼의 페이션네클리스
+	II_GEN_JEW_NEC_FPNECKLACEMR_EVENT	//Bound Soul Patience Necklace
 	{
 		0	{	DST_FP_MAX	57	DST_RESIST_MAGIC	10	}
 		1	{	DST_FP_MAX	65	DST_RESIST_MAGIC	20	}
@@ -1420,7 +1420,7 @@ Accessory
 		19	{	DST_FP_MAX	218	DST_RESIST_MAGIC	270	}
 		20	{	DST_FP_MAX	227	DST_RESIST_MAGIC	300	}
 	}
-	II_GEN_JEW_NEC_HPMPNECKLACE_EVENT	//귀속 된 영혼의 고어멘탈네클리스
+	II_GEN_JEW_NEC_HPMPNECKLACE_EVENT	//Bound Soul Gore Mental Necklace
 	{
 		0	{	DST_HP_MAX	82	DST_MP_MAX	57	}
 		1	{	DST_HP_MAX	118	DST_MP_MAX	65	}
@@ -1445,7 +1445,7 @@ Accessory
 		20	{	DST_HP_MAX	1018	DST_MP_MAX	227	}
 	}
 	
-		II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016	// 크리스마스 날개링
+		II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016	// Christmas Wing Ring
 	{
 		0	{		}
 		1	{	DST_STR	1	DST_ATKPOWER_RATE 	1	}
@@ -1470,7 +1470,7 @@ Accessory
 		20	{	DST_STR	20	DST_ATKPOWER_RATE	5	}
 	}
 
-		II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016		//크리스마스 하프 귀걸이
+		II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016		//Christmas Harp Earring
 	{
 		0	{		}
 		1	{	DST_MP_MAX	100	}
@@ -1494,7 +1494,7 @@ Accessory
 		19	{	DST_MP_MAX	2000	DST_BLOCK_MELEE	4	}
 		20	{	DST_MP_MAX	3000	DST_BLOCK_MELEE	5	}
 	}	
-		II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016		//크리스마스 엔젤 목걸이
+		II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016		//Christmas Angel Necklace
 	{
 		0	{		}
 		1	{	DST_DEX	1	}
@@ -1519,7 +1519,7 @@ Accessory
 		20	{	DST_DEX	10	DST_PVP_DMG	5	}
 	}
 
-		II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016_02	// 크리스마스 날개링
+		II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016_02	// Christmas Wing Ring
 	{
 		0	{		}
 		1	{	DST_STA	1	DST_ATKPOWER_RATE 	1	}
@@ -1544,7 +1544,7 @@ Accessory
 		20	{	DST_STA	20	DST_ATKPOWER_RATE	5	}
 	}
 	
-			II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016_02		//크리스마스 하프 귀걸이
+			II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016_02		//Christmas Harp Earring
 	{
 		0	{		}
 		1	{	DST_MP_RECOVERY	100	}
@@ -1568,7 +1568,7 @@ Accessory
 		19	{	DST_MP_RECOVERY	2000	DST_BLOCK_MELEE	4	}
 		20	{	DST_MP_RECOVERY	3000	DST_BLOCK_MELEE	5	}
 	}	
-		II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016_02		//크리스마스 엔젤 목걸이
+		II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016_02		//Christmas Angel Necklace
 	{
 		0	{		}
 		1	{	DST_DEX	1	}
@@ -1593,7 +1593,7 @@ Accessory
 		20	{	DST_DEX	10	DST_PVP_DMG	5	}
 	}
 
-	II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2017	// 크리스마스 날개링 2017					
+	II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2017	// Christmas Wing Ring 2017					
 	{							
 		0	{		}			
 		1	{	DST_DEX	5	}		
@@ -1618,7 +1618,7 @@ Accessory
 		20	{	DST_DEX	25	DST_ATKPOWER_RATE	8	}
 	}							
 							
-	II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2017		//크리스마스 하프 귀걸이 2017			
+	II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2017		//Christmas Harp Earring 2017			
 	{							
 		0	{		}			
 		1	{	DST_HP_MAX	100	}		
@@ -1643,7 +1643,7 @@ Accessory
 		20	{	DST_HP_MAX	3000	DST_BLOCK_RANGE	5	}
 	}							
 
-	II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2017		//크리스마스 엔젤 목걸이 2017				
+	II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2017		//Christmas Angel Necklace 2017				
 	{							
 		0	{		}			
 		1	{	DST_STR	5	}		
@@ -1764,7 +1764,7 @@ Accessory
 		19	{	DST_CHR_CHANCECRITICAL	11	DST_ATKPOWER_RATE	19	}
 		20	{	DST_CHR_CHANCECRITICAL	12	DST_ATKPOWER_RATE	20	}
 	}	
-	II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2019			//딸기 케이크 링			
+	II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2019			//Strawberry Cake Ring			
 	{							
 	0	{		}			
 	1	{		}			
@@ -1788,7 +1788,7 @@ Accessory
 	19	{	DST_BLOCK_RANGE	6	DST_BLOCK_MELEE	6	}
 	20	{	DST_BLOCK_RANGE	7	DST_BLOCK_MELEE	7	}
 	}							
-	II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_2019			//칠면조 목걸이			
+	II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_2019			//Turkey Necklace			
 	{							
 	0	{		}			
 	1	{		}			
@@ -1813,7 +1813,7 @@ Accessory
 	20	{	DST_ATKPOWER_RATE	15	DST_PVP_DMG	10	}
 	}							
 							
-	II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_2019			// 쿠키 귀걸이			
+	II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_2019			// Cookie Earring			
 	{							
 	0	{		}			
 	1	{	DST_STAT_ALLUP	5	DST_HP_MAX	100	}
@@ -1838,7 +1838,7 @@ Accessory
 	20	{	DST_STAT_ALLUP	25	DST_HP_MAX	3000	}
 	}							
 
-	II_SYS_SYS_EVE_REDJEWEL_RING_2020			// 빨간 보석사탕			
+	II_SYS_SYS_EVE_REDJEWEL_RING_2020			// Red Gem Candy			
 	{						
 	0	{		}			
 	1	{		}			
@@ -1863,7 +1863,7 @@ Accessory
 	20	{	DST_BLOCK_RANGE	8	DST_ATKPOWER_RATE	20	}
 	}						
 							
-	II_SYS_SYS_EVE_GREENJEWEL_RING_2020			// 초록 보석사탕			
+	II_SYS_SYS_EVE_GREENJEWEL_RING_2020			// Green Gem Candy			
 	{						
 	0	{		}			
 	1	{		}			
@@ -1888,7 +1888,7 @@ Accessory
 	20	{	DST_BLOCK_MELEE	8	DST_HP_MAX_RATE	20	}
 	}						
 
-	II_ARM_S_CLO_HAT_GREENHAT01			// 필리핀 식목일
+	II_ARM_S_CLO_HAT_GREENHAT01			// Philippines Arbor Day
 	{						
 	0	{		}			
 	1	{		}			
@@ -1933,7 +1933,7 @@ Accessory
 	10	{	DST_ATKPOWER_RATE	10	DST_PVP_DMG	10	}
 	}	
 
-	II_SYS_SYS_EVE_WEDDING_A_RING_2020	// 2020 웨딩링						
+	II_SYS_SYS_EVE_WEDDING_A_RING_2020	// 2020 Wedding Ring						
 	{							
 		0	{		}			
 		1	{	DST_CHR_DMG	50	DST_CRITICAL_BONUS	1	}
@@ -1958,7 +1958,7 @@ Accessory
 		20	{	DST_CHR_DMG	1000	DST_CRITICAL_BONUS	12	}
 	}							
 	
-	II_SYS_SYS_EVE_WEDDING_B_RING_2020	//2020 웨딩링 2						
+	II_SYS_SYS_EVE_WEDDING_B_RING_2020	//2020 Wedding Ring 2						
 	{							
 		0	{		}			
 		1	{	DST_HP_MAX	50	DST_CHR_CHANCECRITICAL	1	}
@@ -1983,7 +1983,7 @@ Accessory
 		20	{	DST_HP_MAX	1000	DST_CHR_CHANCECRITICAL	12	}
 	}							
 
-	II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW			//대만 딸기링			
+	II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW			//Taiwan Strawberry Ring			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2007,7 +2007,7 @@ Accessory
 	19	{	DST_BLOCK_RANGE	8	DST_BLOCK_MELEE	8	}
 	20	{	DST_BLOCK_RANGE	10	DST_BLOCK_MELEE	10	}
 	}						
-	II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_TW			//대만 칠면조			
+	II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_TW			//Taiwan Turkey			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2032,7 +2032,7 @@ Accessory
 	20	{	DST_ATKPOWER_RATE	20	DST_PVP_DMG	10	}
 	}						
 							
-	II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW			//대만 쿠키 귀걸이			
+	II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW			//Taiwan Cookie Earring			
 	{						
 	0	{		}			
 	1	{	DST_STAT_ALLUP	5	DST_HP_MAX	100	}
@@ -2057,7 +2057,7 @@ Accessory
 	20	{	DST_STAT_ALLUP	25	DST_HP_MAX	3000	}
 	}						
 
-	II_ARM_S_CLO_HAT_STATHAT01_2020		// 2020 칠석 이벤트				
+	II_ARM_S_CLO_HAT_STATHAT01_2020		// 2020 Qixi Event				
 	{						
 	0	{		}			
 	1	{		}			
@@ -2072,7 +2072,7 @@ Accessory
 	10	{	DST_ADJDEF_RATE	5	DST_ATKPOWER_RATE	10	}
 	}						
 
-	II_ARM_M_PIRATEKING_HAT_ENH		// 필리핀 해적 이벤트				
+	II_ARM_M_PIRATEKING_HAT_ENH		// Philippines Pirate Event				
 	{						
 	0	{	}				
 	1	{	}				
@@ -2192,7 +2192,7 @@ Accessory
 	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
 	}						
 	
-	II_ARM_M_CASINO_GLOVE_GOLD	// 필리핀 카지노 이벤트					
+	II_ARM_M_CASINO_GLOVE_GOLD	// Philippines Casino Event					
 	{						
 	0	{	}				
 	1	{	}				
@@ -2551,7 +2551,7 @@ Accessory
 	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
 	}						
 	
-	II_WEA_SWO_WOODEN_CHIRSTMAS		// 크리스마스 이속검		
+	II_WEA_SWO_WOODEN_CHIRSTMAS		// Christmas Speed Sword		
 	{				
 	0	{			}
 	1	{	DST_SPEED	1	}
@@ -2566,7 +2566,7 @@ Accessory
 	10	{	DST_SPEED	10	}
 	}				
 	
-	II_SYS_SYS_CHRISTMAS_RING_2020			//2020 크리스마스 반지			
+	II_SYS_SYS_CHRISTMAS_RING_2020			//2020 Christmas Ring			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2591,7 +2591,7 @@ Accessory
 	20	{	DST_PVP_DMG	7	DST_BLOCK_RANGE	8	}
 	}	
 	
-	II_SYS_SYS_CHRISTMAS_NECKLACE_2020			//2020 크리스마스 목걸이			
+	II_SYS_SYS_CHRISTMAS_NECKLACE_2020			//2020 Christmas Necklace			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2616,7 +2616,7 @@ Accessory
 	20	{	DST_CHR_DMG	3200	DST_ADJDEF_RATE	15	}
 	}						
 							
-	II_SYS_SYS_CHRISTMAS_EARRING_2020			//2020 크리스마스 귀걸이			
+	II_SYS_SYS_CHRISTMAS_EARRING_2020			//2020 Christmas Earring			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2641,7 +2641,7 @@ Accessory
 	20	{	DST_PVP_DMG_RATE	7	DST_BLOCK_MELEE	8	}
 	}						
 
-	II_ARM_M_CASINO_GLOVE_GOLD_EU	// 유럽용 카지노 이벤트					
+	II_ARM_M_CASINO_GLOVE_GOLD_EU	// Casino Event for Europe					
 	{						
 	0	{	}				
 	1	{	}				
@@ -2761,7 +2761,7 @@ Accessory
 	10	{	DST_STR	6	DST_ATKPOWER_RATE	3	}
 	}						
 
-	II_SYS_SYS_EVE_BLUEJEWEL_RING_2021			// 2021 화이트데이 이벤트 반지			
+	II_SYS_SYS_EVE_BLUEJEWEL_RING_2021			// 2021 White Day Event Ring			
 	{						
 	0	{		}			
 	1	{		}			
@@ -2936,7 +2936,7 @@ Accessory
 	20	{	DST_SPEED	12	DST_ATKPOWER_RATE	15	}
 	}						
 
-	II_ARM_M_CLO_HAT_FAIRYROYAL_PRIN	// 요정 이벤트 코스튬
+	II_ARM_M_CLO_HAT_FAIRYROYAL_PRIN	// Fairy Event Costume
 	{						
 	0	{	}				
 	1	{	}				
@@ -3176,7 +3176,7 @@ Accessory
 	10	{	DST_STR	10	}
 	}				
 
-	II_SYS_SYS_BORA_JP_RING		// 보라 일본 오픈 악세
+	II_SYS_SYS_BORA_JP_RING		// Purple Japan Open Accessory
 	{						
 	0	{		}			
 	1	{	DST_ADJDEF	5	}		
@@ -3251,7 +3251,7 @@ Accessory
 	20	{	DST_STAT_ALLUP	20	}		
 	}						
 
-	II_ARM_M_CLO_HAT_ELVEN_ENH	// 엘프 이벤트 코스튬					
+	II_ARM_M_CLO_HAT_ELVEN_ENH	// Elf Event Costume					
 	{						
 	0	{	}				
 	1	{	}				
@@ -3491,7 +3491,7 @@ Accessory
 	10	{	DST_STR	10	}
 	}				
 
-	II_ARM_M_CHR_YELLOWBASKETSHOES_KR	// 2021 여름 이벤트 코스튬					
+	II_ARM_M_CHR_YELLOWBASKETSHOES_KR	// 2021 Summer Event Costume					
 	{						
 	0	{	}				
 	1	{	DST_STR	1	}		
@@ -3611,7 +3611,7 @@ Accessory
 	10	{	DST_STA	10	DST_HP_MAX_RATE	5	}
 	}						
 
-	II_ARM_M_CHR_YELLOWBASKETSHOES_EU	// 2021 여름 이벤트 코스튬			
+	II_ARM_M_CHR_YELLOWBASKETSHOES_EU	// 2021 Summer Event Costume			
 	{				
 	0	{	}		
 	1	{	DST_STR	1	}
@@ -3731,7 +3731,7 @@ Accessory
 	10	{	DST_STA	10	}
 	}				
 
-	II_ARM_S_CLO_HAT_STATHAT01_2021_M		// 2021 칠석 이벤트				
+	II_ARM_S_CLO_HAT_STATHAT01_2021_M		// 2021 Qixi Event				
 	{						
 	0	{		}			
 	1	{		}			
@@ -3851,7 +3851,7 @@ Accessory
 	10	{	DST_STA	10	DST_HP_MAX_RATE	5	}
 	}						
 
-	II_ARM_S_CLO_HAT_STATHAT01_2021_M_EU		// 2021 북미유럽 칠석 이벤트		
+	II_ARM_S_CLO_HAT_STATHAT01_2021_M_EU		// 2021 North America/Europe Qixi Event		
 	{				
 	0	{		}	
 	1	{	DST_INT	1	}
@@ -4091,7 +4091,7 @@ Accessory
 	10	{	DST_STA	10	DST_HP_MAX_RATE	10	}
 	}						
 	
-	II_ARM_S_CLO_HAT_STATHAT01_2021_M_TH		// 2021 태국 칠석 이벤트				
+	II_ARM_S_CLO_HAT_STATHAT01_2021_M_TH		// 2021 Thailand Qixi Event				
 	{						
 	0	{		}			
 	1	{		}			
@@ -4211,7 +4211,7 @@ Accessory
 	10	{	DST_STA	10	DST_HP_MAX_RATE	5	}
 	}						
 
-	II_ARM_M_CHR_SUIT_SOL_ENH_EU	// 유럽 사랑의 바람 이벤트			
+	II_ARM_M_CHR_SUIT_SOL_ENH_EU	// Europe Wind of Love Event			
 	{				
 	0	{	}		
 	1	{	DST_STR	1	}
@@ -4331,7 +4331,7 @@ Accessory
 	10	{	DST_STA	10	}
 	}				
 
-	II_ARM_M_MDEMONKORDRES_HAT_2021	// 2021 추석 이벤트					
+	II_ARM_M_MDEMONKORDRES_HAT_2021	// 2021 Chuseok Event					
 	{						
 	0	{	}				
 	1	{	}				
@@ -4451,7 +4451,7 @@ Accessory
 	10	{	DST_STA	10	DST_HP_MAX_RATE	10	}
 	}						
 
-	II_ARM_M_MDEMONKORDRES_HAT_2021_EU	// 2021 추수감사절 이벤트					
+	II_ARM_M_MDEMONKORDRES_HAT_2021_EU	// 2021 Thanksgiving Event					
 	{						
 	0	{	}				
 	1	{	DST_STR	1	}		
@@ -4571,7 +4571,7 @@ Accessory
 	10	{	DST_STA	10	DST_BLOCK_MELEE	5	}
 	}						
 
-	II_SYS_SYS_EVE_VANHARLENNECKLACE_2021		// 2021 할로윈 이벤트				
+	II_SYS_SYS_EVE_VANHARLENNECKLACE_2021		// 2021 Halloween Event				
 	{						
 	0	{	}				
 	1	{	DST_STAT_ALLUP	3	}		
@@ -5691,7 +5691,7 @@ Accessory
 	10	{	DST_DEX	10	DST_BLOCK_RANGE	3	}
 	}						
 
-	II_GEN_JEW_EAR_JESSICAEARRING_2022		// 2022 발렌타인 이벤트				
+	II_GEN_JEW_EAR_JESSICAEARRING_2022		// 2022 Valentine Event				
 	{						
 	0	{	}				
 	1	{	DST_INT	1	}		
@@ -5981,7 +5981,7 @@ Accessory
 	10	{	DST_DEX	10	DST_BLOCK_RANGE	5	}
 	}						
 
-	II_GEN_JEW_EAR_JESSICAEARRING_2022_KR		// 2022 발렌타인 이벤트 한국				
+	II_GEN_JEW_EAR_JESSICAEARRING_2022_KR		// 2022 Valentine Event Korea				
 	{						
 	0	{	}				
 	1	{	}				
@@ -6031,7 +6031,7 @@ Accessory
 	20	{	DST_MONSTER_DMG	12	DST_CHR_CHANCECRITICAL	12	}
 	}						
 
-	II_ARM_M_CHR_LEPRECHAUN01SUIT_2022	// 2022 세인트 패트릭 이벤트					
+	II_ARM_M_CHR_LEPRECHAUN01SUIT_2022	// 2022 Saint Patrick Event					
 	{						
 	0	{	}				
 	1	{	DST_STR	1	}		
@@ -6151,7 +6151,7 @@ Accessory
 	10	{	DST_DEX	15	DST_ATKPOWER_RATE	4	}
 	}						
 
-	II_ARM_M_CHR_RONINHAT_EHN			// 필리핀 낭인 이벤트			
+	II_ARM_M_CHR_RONINHAT_EHN			// Philippines Ronin Event			
 	{						
 	0	{	}				
 	1	{	}				
@@ -6271,7 +6271,7 @@ Accessory
 	10	{	DST_DEX	10	DST_CHR_CHANCECRITICAL	10	}
 	}						
 
-	II_ARM_M_CHR_SHARK_SHOES_EHN			// 대만 상어 세트			
+	II_ARM_M_CHR_SHARK_SHOES_EHN			// Taiwan Shark Set			
 	{						
 	0	{	}				
 	1	{	DST_STR	1	}		
@@ -6391,7 +6391,7 @@ Accessory
 	10	{	DST_DEX	15	DST_CRITICAL_BONUS	7	}
 	}						
 
-	II_ARM_M_CHR_RABBIT03GLOVES_2022	// 2022 부활절 이벤트					
+	II_ARM_M_CHR_RABBIT03GLOVES_2022	// 2022 Easter Event					
 	{						
 	0	{	}				
 	1	{	DST_STR	1	}		
@@ -6751,7 +6751,7 @@ Accessory
 	10	{	DST_DEX	10	DST_CRITICAL_BONUS	10	}
 	}						
 
-	II_GEN_JEW_EAR_CARNATION_ANCIENT	// 대만 5월 카네이션 이벤트					
+	II_GEN_JEW_EAR_CARNATION_ANCIENT	// Taiwan May Carnation Event					
 	{						
 	0	{	}				
 	1	{	DST_HP_MAX_RATE	1	}		

@@ -1,17 +1,17 @@
 
-//LANG_REGISTED_ALL -> LANG_MAX로 변경 ( 있는 define 쓰기 위해 ) 
+//Changed LANG_REGISTED_ALL -> LANG_MAX ( to use the existing define ) 
 
 
 
 RANDOM_RESPAWN_BAHARA01
 {
-	//기간
+	//Period
 	Period( LANG_MAX, "2010-10-10", "3000-01-01" );
 
-	//시간
+	//Time
 	AddDialogNPC_GameTime( LANG_MAX, MI_MaEw_GIGAKA, "MaEw_Gigaka", "18:00:00", "06:00:00" );
 
-	//위치
+	//Location
 	AddRandomPos( 1, 5758, 88, 8165 );		
 
 }

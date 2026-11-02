@@ -1,18 +1,18 @@
 
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\GuildHouseFunc.lua" )
 --------------------------------------------------------------------
 
 --[[
-SetNoticeTime( 2, "15:00", 4, "15:00" )		-- 공지 시작, 종료
-SetTenderTime( 4, "15:00", 0, "15:00" )		-- 입찰 시작, 종료
+SetNoticeTime( 2, "15:00", 4, "15:00" ) -- notice start, end
+SetTenderTime( 4, "15:00", 0, "15:00" ) -- bidding start, end
 
 SetTenderInfo( "WI_GUILDHOUSE_MIDDLE" )
 --{
-	SetMaxTender( 5 )				-- 회차당 최대 물량
-	SetMinTenderPenya( 100000000 )			-- 입찰 최소 페냐
-	SetChargeRate( 1 )				-- 반환 수수료율( % )
+	SetMaxTender( 5 ) -- maximum quantity per round
+	SetMinTenderPenya( 100000000 ) -- minimum bid penya
+	SetChargeRate( 1 ) -- refund fee rate( % )
 	SetNpc( strNpcId, nAreaIndex )
 			:
 --}

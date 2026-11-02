@@ -1,4 +1,4 @@
- // 랜덤 움직임 + 맞으면 반격
+ // Random movement + counterattack when hit
 TYPE 0
 {
 	AI2_IDLE 1
@@ -27,7 +27,7 @@ TYPE 0
 	}
 }
 
-// 머쉬무트 흉내 
+// Mushmoot imitation 
 TYPE 1
 {
 	AI2_IDLE 1

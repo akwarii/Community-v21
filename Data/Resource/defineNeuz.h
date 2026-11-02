@@ -23,15 +23,15 @@
 
 #define AII_VER2_TYPE0		100
 
-// group 그룹 설정 
+// group Group Settings 
 #define GRP_ALL               0
 #define GRP_SOLO              1
 #define GRP_PARTY             2
 #define GRP_GUILD             3
 
 //////////////////////////////////////////////////////////////////////////
-#define	PARTS_HEAD				0  // 장비에서 제외 
-#define	PARTS_HAIR				1  // 장비에서 제외 
+#define	PARTS_HEAD				0  // Excluded from equipment 
+#define	PARTS_HAIR				1  // Excluded from equipment 
 #define	PARTS_UPPER_BODY		2
 #define	PARTS_LOWER_BODY		3
 #define	PARTS_HAND				4
@@ -43,32 +43,32 @@
 #define	PARTS_RWEAPON			10
 #define	PARTS_SHIELD  			11
 #define	PARTS_MASK              12
-#define	PARTS_RIDE              13 // 장비에서 제외 - 이건 16번 이후로 가야하는건데 컨버트를 해야하기땜시 이대로 해결했다.
-// 여기까지 동시 출력 파츠 
-// 16이상으로 수치를 늘이려면 xuzhu에게 꼭 얘기할것. 안그러면 에러남.
-#define	PARTS_CAP2              14 // 장비에서 제외 
-#define	PARTS_UPPER2            15 // 장비에서 제외 
+#define	PARTS_RIDE              13 // Excluded from equipment - this should go after 16, but it had to be converted, so it was solved this way.
+// Simultaneously rendered parts up to here 
+// If you increase the value beyond 16, be sure to tell xuzhu. Otherwise it will error.
+#define	PARTS_CAP2              14 // Excluded from equipment 
+#define	PARTS_UPPER2            15 // Excluded from equipment 
 
-// 실제 화면상에서 렌더링되지 않는 파츠는 16번 이상을 쓴다. 귀걸이,반지 같은것들.
+// Parts not rendered on the actual screen use 16 or above. Things like earrings and rings.
 #define	PARTS_LOWER2            16
 #define	PARTS_HAND2             17
 #define	PARTS_FOOT2             18
-// 여기까지 장착은 하지만 이것을 장착하므로서 다른 파츠가 눈에 안보이게 한다.(익스크루시브랑은 다르다.)
-#define	PARTS_NECKLACE1         19 // 목걸이
-#define	PARTS_RING1             20 // 반지
+// Equipped up to here, but equipping this makes other parts invisible. (Different from exclusive.)
+#define	PARTS_NECKLACE1         19 // Necklace
+#define	PARTS_RING1             20 // Ring
 #define	PARTS_RING2             21
-#define	PARTS_EARRING1          22 // 귀걸이
+#define	PARTS_EARRING1          22 // Earring
 #define	PARTS_EARRING2          23
-#define	PARTS_PROPERTY          24 //목걸이, 반지, 귀걸이를 제외한 소도구들을 착용할 공간
-#define	PARTS_BULLET            25 //각종총알 슬롯
+#define	PARTS_PROPERTY          24 //Space for wearing small accessories other than necklaces, rings, and earrings
+#define	PARTS_BULLET            25 //Various bullet slots
 
 
-#define	PARTS_HAT				26 // 패션아템 모자
-#define	PARTS_CLOTH				27 // 패션 의상 
-#define	PARTS_GLOVE				28 // 패션 장갑
-#define	PARTS_BOOTS				29 // 패션 부츠
-#define	PARTS_CLOAK2			30 // 패션 망토
-// 파츠가 추가될 때 프로그램팀에 알려주세요
+#define	PARTS_HAT				26 // Fashion Item Hat
+#define	PARTS_CLOTH				27 // Fashion Outfit 
+#define	PARTS_GLOVE				28 // Fashion Gloves
+#define	PARTS_BOOTS				29 // Fashion Boots
+#define	PARTS_CLOAK2			30 // Fashion Cloak
+// Notify the programming team when parts are added
 //////////////////////////////////////////////////////////////////////////
 
 
@@ -93,36 +93,36 @@
 #define MAX_STRUCTURE            20
 
 
-// 퀘스트 스테이트
+// Quest State
 #define QS_BEGIN                0
 
 
-// 주의!! 이 부분에 추가할 때는 해당 텍스트도 입력해야함.
-// 텍스트는 defineText.h와 texClient.txt를 수정해야함.
-// defineText.h의 순서와 MMI의 순서가 일치해야함.
-#define MMI_DIALOG		0 // "대화" ),
-#define MMI_QUEST		1 // 퀘스트 
-#define MMI_TRADE		2 // "거래" ),
-#define MMI_FIGHT		3 // "대전" ),
-#define MMI_MESSAGE		4 // "메시지" ),
-#define MMI_ADD_MESSENGER	5 // "메신저 추가" ),
-#define MMI_INVITE_PARTY	6 // "파티 참여" )
-#define MMI_INVITE_COMPANY	7 // "파티 참여" )
-#define MMI_MARKING		8 // "장소 지정" )
-#define MMI_BANKING		9 // "은행
-#define MMI_DUEL		10 // 듀얼신청
-#define MMI_DUEL_PARTY		11 // 파티 듀얼.
-#define MMI_TRACE			12 // 개인거래
-#define MMI_BEAUTYSHOP		13 // 뷰티샵
-#define MMI_REPAIR  		14 // 수리창
-#define MMI_GUILDBANKING	15 // 길드창고
-#define MMI_RANK_GUILD		16 // 길드 랭킹
-#define MMI_RANK_WAR		17 // 길드전승패 랭킹
-#define MMI_RANK_INFO		18 // 길드기타 랭킹
-#define MMI_UPGRADE			19 // 재련창
-#define MMI_CHANGEELEM		20 // 속성 변경
-#define MMI_INPUT_REWARD	21 // 현상금 걸기
-#define MMI_SHOW_REWARD		22 // 현상금 보기
+// Caution!! When adding to this section, the corresponding text must also be entered.
+// The text requires editing defineText.h and texClient.txt.
+// The order in defineText.h and the order of MMI must match.
+#define MMI_DIALOG		0 // "Talk" ),
+#define MMI_QUEST		1 // Quest 
+#define MMI_TRADE		2 // "Trade" ),
+#define MMI_FIGHT		3 // "Duel" ),
+#define MMI_MESSAGE		4 // "Message" ),
+#define MMI_ADD_MESSENGER	5 // "Add Messenger" ),
+#define MMI_INVITE_PARTY	6 // "Join Party" )
+#define MMI_INVITE_COMPANY	7 // "Join Party" )
+#define MMI_MARKING		8 // "Set Location" )
+#define MMI_BANKING		9 // "Bank
+#define MMI_DUEL		10 // Duel Request
+#define MMI_DUEL_PARTY		11 // Party Duel.
+#define MMI_TRACE			12 // Personal Trade
+#define MMI_BEAUTYSHOP		13 // Beauty Shop
+#define MMI_REPAIR  		14 // Repair Window
+#define MMI_GUILDBANKING	15 // Guild Warehouse
+#define MMI_RANK_GUILD		16 // Guild Ranking
+#define MMI_RANK_WAR		17 // Guild War Win/Loss Ranking
+#define MMI_RANK_INFO		18 // Guild Other Ranking
+#define MMI_UPGRADE			19 // Refine Window
+#define MMI_CHANGEELEM		20 // Change Attribute
+#define MMI_INPUT_REWARD	21 // Place Bounty
+#define MMI_SHOW_REWARD		22 // View Bounties
 #define MMI_PIERCING		23
 #define MMI_QUERYEQUIP		24
 #define MMI_POST			25
@@ -143,51 +143,51 @@
 #define MMI_GUILDCOMBAT_INFO_BOARD3	39
 #define MMI_GUILDCOMBAT_INFO_TEX	40
 #define MMI_GUILDCOMBAT_PENYA_RETURN 	41
-#define MMI_BEAUTYSHOP_SKIN		42 // 성형수술
-#define MMI_SUMMON_ANGEL		43 // 엔젤소환
-#define MMI_KAWIBAWIBO			44 //가위바위보 게임
-#define MMI_FINDWORD			45 //단어맞추기 게임
-#define MMI_FIVESYSTEM 			46 //오곱(주사위) 게임
-#define MMI_REASSEMBLE 			47 //퍼즐 게임
+#define MMI_BEAUTYSHOP_SKIN		42 // Plastic Surgery
+#define MMI_SUMMON_ANGEL		43 // Summon Angel
+#define MMI_KAWIBAWIBO			44 //Rock Paper Scissors Game
+#define MMI_FINDWORD			45 //Word Guessing Game
+#define MMI_FIVESYSTEM 			46 //Dice Game
+#define MMI_REASSEMBLE 			47 //Puzzle Game
 
-#define	MMI_PET_FEED			48 //펫 먹이 주기
-#define	MMI_PET_STATUS			49 //펫 상태
-#define	MMI_PET_RELEASE			50 //펫 해제
+#define	MMI_PET_FEED			48 //Feed Pet
+#define	MMI_PET_STATUS			49 //Pet Status
+#define	MMI_PET_RELEASE			50 //Release Pet
 
-#define MMI_SMELT_MIXJEWEL		51 //제련 : 오리칼쿰, 문스톤 합성
-#define MMI_SMELT_JEWEL			52 //제련 : 얼터멋 아이템 보석 제련
-#define MMI_SMELT_EXTRACTION	53 //제련 : 보석추출
-#define MMI_SMELT_CHANGEGWEAPON	54 //제련 : 무기 변경 (일반 -> 유니크)
-#define MMI_SMELT_CHANGEUWEAPON	55 //제련 : 무기 변경 (유니크 -> 얼터멋)
+#define MMI_SMELT_MIXJEWEL		51 //Smelting: Orichalcum, Moonstone Synthesis
+#define MMI_SMELT_JEWEL			52 //Smelting: Ultimate Item Jewel Smelting
+#define MMI_SMELT_EXTRACTION	53 //Smelting: Jewel Extraction
+#define MMI_SMELT_CHANGEGWEAPON	54 //Smelting: Weapon Change (Normal -> Unique)
+#define MMI_SMELT_CHANGEUWEAPON	55 //Smelting: Weapon Change (Unique -> Ultimate)
 
-#define MMI_LEGEND_SKILLUP		56 //영웅 스킬업
+#define MMI_LEGEND_SKILLUP		56 //Hero Skill Up
 
-#define MMI_EVENT_MAY			57 //5월 이벤트 - 행복한 가정의 달 만들기 대 작전
+#define MMI_EVENT_MAY			57 //May Event - Operation Create a Happy Family Month
 #define MMI_PET_FOODMILL		58
 #define MMI_ATTRIBUTE			59
 
-#define MMI_GUILDCOMBAT_1TO1_OFFER			60 // 1:1길드대전 신청하기
-#define MMI_GUILDCOMBAT_1TO1_CANCEL			61 // 1:1길드대전 취소하기
-#define MMI_GUILDCOMBAT_1TO1_OFFERSTATE		62 // 1:1길드대전 신청현황
-#define MMI_GUILDCOMBAT_1TO1_SELECTION		63 // 1:1길드대전 참가자 구성
-#define MMI_GUILDCOMBAT_1TO1_ENTRANCE		64 // 1:1길드대전 입장
-#define MMI_GUILDCOMBAT_1TO1_GUIDE_TEX		65 // 1:1길드대전 수수료 안내
-#define MMI_GUILDCOMBAT_1TO1_GUIDE_PRIZE	66 // 1:1길드대전 상금&상품 안내
-#define MMI_GUILDCOMBAT_1TO1_GUIDE_ENTRY	67 // 1:1길드대전 참가 안내
-#define MMI_GUILDCOMBAT_1TO1_GUIDE_RULE		68 // 1:1길드대전 규칙 안내
-#define MMI_GUILDCOMBAT_1TO1_GUIDE_WIN		69 // 1:1길드대전 승리조건 안내
-#define MMI_GUILDCOMBAT_1TO1_REPAYMENT		70 // 1:1길드대전 신청금 반환
+#define MMI_GUILDCOMBAT_1TO1_OFFER			60 // Apply for 1:1 Guild Battle
+#define MMI_GUILDCOMBAT_1TO1_CANCEL			61 // Cancel 1:1 Guild Battle
+#define MMI_GUILDCOMBAT_1TO1_OFFERSTATE		62 // 1:1 Guild Battle Application Status
+#define MMI_GUILDCOMBAT_1TO1_SELECTION		63 // 1:1 Guild Battle Participant Setup
+#define MMI_GUILDCOMBAT_1TO1_ENTRANCE		64 // 1:1 Guild Battle Entry
+#define MMI_GUILDCOMBAT_1TO1_GUIDE_TEX		65 // 1:1 Guild Battle Fee Info
+#define MMI_GUILDCOMBAT_1TO1_GUIDE_PRIZE	66 // 1:1 Guild Battle Prize Money and Prize Info
+#define MMI_GUILDCOMBAT_1TO1_GUIDE_ENTRY	67 // 1:1 Guild Battle Participation Info
+#define MMI_GUILDCOMBAT_1TO1_GUIDE_RULE		68 // 1:1 Guild Battle Rules Info
+#define MMI_GUILDCOMBAT_1TO1_GUIDE_WIN		69 // 1:1 Guild Battle Victory Conditions Info
+#define MMI_GUILDCOMBAT_1TO1_REPAYMENT		70 // 1:1 Guild Battle Application Fee Refund
 
-#define MMI_LVREQDOWN_CANCEL			71 // 착용레벨 하락 해지 메뉴
-#define MMI_SMELT_REMOVE_PIERCING		72 // 슈트의 피어싱 옵션 제거
-#define MMI_ITEM_AWAKENING				73 // 아이템 각성 메뉴
-#define MMI_NPC_BUFF					74 // NPC한테 Buff받기
-#define MMI_COLLECT01                  	75 // 일반 조각 교환
-#define MMI_COLLECT02                  	76 // 카드 조각 교환
-#define MMI_PET_RES                   	77 // 펫을 부활의 조각으로 교환 
-#define MMI_PET_RES01					78 // 부활의 조각을 두루마리로 교환
+#define MMI_LVREQDOWN_CANCEL			71 // Cancel Equip Level Reduction Menu
+#define MMI_SMELT_REMOVE_PIERCING		72 // Remove Suit Piercing Option
+#define MMI_ITEM_AWAKENING				73 // Item Awakening Menu
+#define MMI_NPC_BUFF					74 // Receive Buff from NPC
+#define MMI_COLLECT01                  	75 // Exchange Normal Fragments
+#define MMI_COLLECT02                  	76 // Exchange Card Fragments
+#define MMI_PET_RES                   	77 // Exchange Pet for Resurrection Fragment 
+#define MMI_PET_RES01					78 // Exchange Resurrection Fragments for Scroll
 
-#define MMI_BLESSING_CANCEL				79 // 여신의 축복 취소
+#define MMI_BLESSING_CANCEL				79 // Cancel Goddess Blessing
 
 #define	MMI_ARENA_ENTER					80
 #define	MMI_ARENA_EXIT					81
@@ -195,100 +195,100 @@
 #define MMI_EVENT_HAPPY_TWN				82
 #define MMI_EVENT_HAPPY_USA				83
 
-#define MMI_SECRET_OFFER				84 // 비밀의 방 신청
-#define MMI_SECRET_OFFERSTATE			85 // 비밀의 방 신청현황
-#define MMI_SECRET_SELECTION			86 // 비밀의 방 참가자 구성
-#define MMI_SECRET_ENTRANCE				87 // 비밀의 방 입장
-#define MMI_SECRET_TAXRATES_CHANGE		88 // 세율 변경 창
-#define MMI_SECRET_TAXRATES_CHECK		89 // 세율 확인 창
-#define MMI_SECRET_BOARD				90 // 비밀의 방 안내
+#define MMI_SECRET_OFFER				84 // Apply for Secret Room
+#define MMI_SECRET_OFFERSTATE			85 // Secret Room Application Status
+#define MMI_SECRET_SELECTION			86 // Secret Room Participant Setup
+#define MMI_SECRET_ENTRANCE				87 // Secret Room Entry
+#define MMI_SECRET_TAXRATES_CHANGE		88 // Change Tax Rate Window
+#define MMI_SECRET_TAXRATES_CHECK		89 // Check Tax Rate Window
+#define MMI_SECRET_BOARD				90 // Secret Room Guide
 
-#define MMI_LORD_STATE					91 // 군주 후보 상태창
-#define MMI_LORD_TENDER					92 // 군주 입찰 창
-#define MMI_LORD_VOTE					93 // 군주 투표 창
-#define MMI_LORD_EVENT					94 // 군주 이벤트 창
+#define MMI_LORD_STATE					91 // Lord Candidate Status Window
+#define MMI_LORD_TENDER					92 // Lord Bidding Window
+#define MMI_LORD_VOTE					93 // Lord Voting Window
+#define MMI_LORD_EVENT					94 // Lord Event Window
 
-#define MMI_SMELT_REMOVE_JEWEL			95 // 얼터멋 웨폰 보석 제거 창
-#define MMI_PET_EGG01					96 // 알 변환 창
-#define MMI_HEAVEN_TOWER				97 // 심연의 탑
-#define	MMI_EXCHANGE_WEAPONCARD			98 // 무기 카드 교환
-#define	MMI_EXCHANGE_ARMORCARD			99 // 방어구 카드 교환
+#define MMI_SMELT_REMOVE_JEWEL			95 // Ultimate Weapon Jewel Removal Window
+#define MMI_PET_EGG01					96 // Egg Conversion Window
+#define MMI_HEAVEN_TOWER				97 // Abyss Tower
+#define	MMI_EXCHANGE_WEAPONCARD			98 // Weapon Card Exchange
+#define	MMI_EXCHANGE_ARMORCARD			99 // Armor Card Exchange
 
 
-#define	MMI_SECRET_ENTRANCE_1			100 // 전용 사냥터 입장
+#define	MMI_SECRET_ENTRANCE_1			100 // Private Hunting Ground Entry
 
-#define	MMI_LORD_INFO					101 // 군주 정보창
-#define	MMI_LORD_RPINFO					102 // 군주 반환금 정보창
+#define	MMI_LORD_INFO					101 // Lord Info Window
+#define	MMI_LORD_RPINFO					102 // Lord Refund Info Window
 
-#define MMI_SECRET_CANCEL				103 // 비밀의 방 취소
+#define MMI_SECRET_CANCEL				103 // Cancel Secret Room
 
-#define MMI_PET_AWAK_CANCEL				104 // 펫각성 취소
+#define MMI_PET_AWAK_CANCEL				104 // Cancel Pet Awakening
 
-#define	MMI_FASHION_PHP					105 // 패션 쿠폰 이벤트
+#define	MMI_FASHION_PHP					105 // Fashion Coupon Event
 
-#define	MMI_EVENT_CARD_KOR				106 // 국내 카드 교환 이벤트
+#define	MMI_EVENT_CARD_KOR				106 // Domestic Card Exchange Event
 
-#define MMI_LORD_RAINBOWAPPLICATION		107 // 레인보우 레이스 참가 신청
-#define MMI_LORD_RAINBOWWAIT			108 // 레인보우 레이스 란?
-#define MMI_LORD_RAINBOWRULE			109 // 레인보우 레이스의 규칙
-#define MMI_LORD_RAINBOWTOPTEN			110 // 레인보우 레이스 지난 순위
-#define MMI_LORD_RAINBOWWIN				111	// 레인보우 레이스 상금 소개
-#define MMI_LORD_RAINBOWEND				112 // 레인보우 레이스 종료 확인
-#define MMI_LORD_RAINBOW_KAWIBAWIBO		113 // 레인보우 레이스 - 가위,바위,보 게임
-#define MMI_LORD_RAINBOW_DICE			114 // 레인보우 레이스 - 주사위 굴려! 굴려!
-#define MMI_LORD_RAINBOW_ARITHMETIC		115 // 레인보우 레이스 - 사칙연산
-#define MMI_LORD_RAINBOW_STOPWATCH		116 // 레인보우 레이스 - 스톱워치 순발력 게임
-#define MMI_LORD_RAINBOW_TYPING			117 // 레인보우 레이스 - 황당 타자 치기
-#define MMI_LORD_RAINBOW_CARD			118 // 레인보우 레이스 - 기억해! 카드 맞추기
-#define MMI_LORD_RAINBOW_LADDER			119 // 레인보우 레이스 - 알 수 없는 사다리 타기
+#define MMI_LORD_RAINBOWAPPLICATION		107 // Rainbow Race Registration
+#define MMI_LORD_RAINBOWWAIT			108 // What is the Rainbow Race?
+#define MMI_LORD_RAINBOWRULE			109 // Rainbow Race Rules
+#define MMI_LORD_RAINBOWTOPTEN			110 // Rainbow Race Past Rankings
+#define MMI_LORD_RAINBOWWIN				111	// Rainbow Race Prize Money Introduction
+#define MMI_LORD_RAINBOWEND				112 // Rainbow Race End Confirmation
+#define MMI_LORD_RAINBOW_KAWIBAWIBO		113 // Rainbow Race - Rock Paper Scissors Game
+#define MMI_LORD_RAINBOW_DICE			114 // Rainbow Race - Roll the Dice!
+#define MMI_LORD_RAINBOW_ARITHMETIC		115 // Rainbow Race - Arithmetic
+#define MMI_LORD_RAINBOW_STOPWATCH		116 // Rainbow Race - Stopwatch Reflex Game
+#define MMI_LORD_RAINBOW_TYPING			117 // Rainbow Race - Absurd Typing
+#define MMI_LORD_RAINBOW_CARD			118 // Rainbow Race - Remember! Match the Cards
+#define MMI_LORD_RAINBOW_LADDER			119 // Rainbow Race - Mystery Ladder
 
-#define	MMI_RENAME_CANCEL			120 // 펫 작명 취소
+#define	MMI_RENAME_CANCEL			120 // Cancel Pet Naming
 
-#define	MMI_EVENT_TRADE_KOR			121  //가위 바위 보 쿠폰 교환
+#define	MMI_EVENT_TRADE_KOR			121  //Exchange Rock Paper Scissors Coupon
 
-#define	MMI_VISIT_MYROOM			122 // 마이룸 가기
-#define	MMI_VISIT_FRIEND			123 // 친구방 가기
-#define	MMI_RETURNTO_WORLD			124 // 마이룸에서 월드로 귀환
+#define	MMI_VISIT_MYROOM			122 // Go to My Room
+#define	MMI_VISIT_FRIEND			123 // Go to Friend's Room
+#define	MMI_RETURNTO_WORLD			124 // Return from My Room to World
 
-#define	MMI_EVENT_RESTATE01			125 // 리스테트 쿠폰 교환
+#define	MMI_EVENT_RESTATE01			125 // Exchange Reset Coupon
 
-#define MMI_ITEM_TRANSY				126 // 아이템 트렌지
+#define MMI_ITEM_TRANSY				126 // Item Transfer
 
-#define MMI_EVENT_FIRSTTERM01			127 // 새학기 이벤트
+#define MMI_EVENT_FIRSTTERM01			127 // New Semester Event
 
-#define	MMI_EVENT_ALICE01			128 // 국내 활성화 이벤트
+#define	MMI_EVENT_ALICE01			128 // Domestic Revitalization Event
 
-#define	MMI_EVENT_OASIS01			129 // 달려라 운동회
-#define	MMI_EVENT_FLOWER01			130 // 사랑의 카네이션
+#define	MMI_EVENT_OASIS01			129 // Run! Sports Day
+#define	MMI_EVENT_FLOWER01			130 // Carnation of Love
 
-#define	MMI_EVENT_ALICE02			131 // 일본, 대만, 홍콩 봄이벤트
+#define	MMI_EVENT_ALICE02			131 // Japan, Taiwan, Hong Kong Spring Event
 
-#define MMI_EVENT_TRADE_USA			132 // 미국 가위바위보 쿠폰 교환
+#define MMI_EVENT_TRADE_USA			132 // US Rock Paper Scissors Coupon Exchange
 
-#define MMI_EVENT_TRADE_ASIA			133 // 홍콩, 대만 가위바위보 쿠폰 교환
+#define MMI_EVENT_TRADE_ASIA			133 // Hong Kong, Taiwan Rock Paper Scissors Coupon Exchange
 
-#define	MMI_SMELT_SAFETY_GENERAL		134 // 안전제련(일반)
-#define	MMI_SMELT_SAFETY_ACCESSORY		135 // 안전제련(액세서리)
-#define	MMI_SMELT_SAFETY_PIERCING		136 // 안전제련(피어싱)
+#define	MMI_SMELT_SAFETY_GENERAL		134 // Safe Refining (General)
+#define	MMI_SMELT_SAFETY_ACCESSORY		135 // Safe Refining (Accessory)
+#define	MMI_SMELT_SAFETY_PIERCING		136 // Safe Refining (Piercing)
 
-#define	MMI_QUIZ_ENTRANCE			137 // 퀴즈이벤트 입장
-#define	MMI_QUIZ_TELE_QUIZZONE		138 // 대기존에서 퀴즈존으로 이동
-#define	MMI_QUIZ_EXIT				139 // 대기존에서 마을로 이동
-#define MMI_CHANGTICKET01			140 // 일본 로사뽕 이벤트
-#define MMI_BUFFPET_STATUS			141	// 버프펫 상태
-#define MMI_BUFFPET_RELEASE			142 // 버프펫 해제 
-#define MMI_GHOUSE_INFO				143	// 가구 정보 
-#define MMI_GHOUSE_REINSTALL		144	// 가구 재설치 
-#define MMI_GHOUSE_RECALL			145	// 가구 회수 
+#define	MMI_QUIZ_ENTRANCE			137 // Enter Quiz Event
+#define	MMI_QUIZ_TELE_QUIZZONE		138 // Move from Waiting Zone to Quiz Zone
+#define	MMI_QUIZ_EXIT				139 // Move from Waiting Zone to Town
+#define MMI_CHANGTICKET01			140 // Japan Rosapong Event
+#define MMI_BUFFPET_STATUS			141	// Buff Pet Status
+#define MMI_BUFFPET_RELEASE			142 // Release Buff Pet 
+#define MMI_GHOUSE_INFO				143	// Furniture Info 
+#define MMI_GHOUSE_REINSTALL		144	// Reinstall Furniture 
+#define MMI_GHOUSE_RECALL			145	// Retrieve Furniture 
 
-#define MMI_TELEPORTER				146 // 텔레포터 
+#define MMI_TELEPORTER				146 // Teleporter 
 
-#define MMI_GUILDHOUSE_SALE			147 // 길드하우스 판매 NPC
-#define MMI_GUILDHOUSE_CHARGE		148 // 길드하우스 유지비
-#define MMI_GUILDHOUSE_ENTER		149 // 길드하우스 입장
-#define MMI_GUILDHOUSE_OUT			150 // 길드하우스 퇴장
-#define MMI_INVITE_CAMPUS			151 // 사제 맺기
-#define MMI_REMOVE_CAMPUS			152 // 사제 끊기
+#define MMI_GUILDHOUSE_SALE			147 // Guild House Sales NPC
+#define MMI_GUILDHOUSE_CHARGE		148 // Guild House Upkeep
+#define MMI_GUILDHOUSE_ENTER		149 // Guild House Entry
+#define MMI_GUILDHOUSE_OUT			150 // Leave Guild House
+#define MMI_INVITE_CAMPUS			151 // Form Master-Disciple Bond
+#define MMI_REMOVE_CAMPUS			152 // Break Master-Disciple Bond
 
 #define	MMI_CHANGE_CHRISTMAS01		153
 
@@ -307,7 +307,7 @@
 
 #define MMI_EVENT_FITA				166
 
-#define	MMI_SMELT_SAFETY_ELEMENT		167 // 안전제련(속성)
+#define	MMI_SMELT_SAFETY_ELEMENT		167 // Safe Refining (Attribute)
 
 #define	MMI_EVENT_LUCKYBOX			168
 
@@ -325,7 +325,7 @@
 
 #define	MMI_EVENT_ALICE_PHP_FOR	176
 
-#define	MMI_EVENT_AROTTO_KOR	177 //롯토
+#define	MMI_EVENT_AROTTO_KOR	177 //Lotto
 
 
 #define MMI_SUMMON_SMELT				178
@@ -335,7 +335,7 @@
 #define MMI_SUMMON_MAKECID				182
 #define MMI_SUMMON_MAKEOPERCID			183
 
-//16차 추가
+//16th Addition
 #define MMI_GHOUSE_BARUNASMELPROT			184
 #define MMI_GHOUSE_OPERPIECE				185
 #define MMI_GHOUSE_OPERMIX					186
@@ -344,183 +344,183 @@
 #define MMI_ERRORSENCHANT_BARUNA					189
 
 #define MMI_EVENT_TRADE_TWN					190
-//중형 길드하우스 문 매뉴
+//Medium Guild House Door Menu
 #define MMI_GUILDHOUSE_ENTER_DOOR			191
-//중형 길드하우스 표지판
+//Medium Guild House Sign
 #define MMI_GUILDHOUSE_NOTICE			192
 
-//교환매뉴 MMI
+//Exchange Menu MMI
 #define MMI_ZOMBIES_CHANGE1			193
 #define MMI_ZOMBIES_CHANGE2			194
 #define MMI_ZOMBIES_CHANGE3			195
 #define MMI_ZOMBIES_CHANGE4			196
 
-//교환매뉴 MMI
+//Exchange Menu MMI
 #define MMI_JAP_CHANGE			197
 
-//유럽 홀덤 이벤트 교환 메뉴
-#define MMI_HOLDEMEVENT01		198 // A카드 4장 교환
-#define MMI_HOLDEMEVENT02		199 // K카드 4장 교환
-#define MMI_HOLDEMEVENT03		200 // Q카드 4장 교환
-#define MMI_HOLDEMEVENT04		201 // J카드 4장 교환
-#define MMI_HOLDEMEVENT05		202 // A/K/Q/J 카드 1장씩 교환
+//Europe Hold'em Event Exchange Menu
+#define MMI_HOLDEMEVENT01		198 // Exchange 4 A Cards
+#define MMI_HOLDEMEVENT02		199 // Exchange 4 K Cards
+#define MMI_HOLDEMEVENT03		200 // Exchange 4 Q Cards
+#define MMI_HOLDEMEVENT04		201 // Exchange 4 J Cards
+#define MMI_HOLDEMEVENT05		202 // Exchange 1 each of A/K/Q/J Cards
 
-#define MMI_SUMMON_PEARCING		203 //바루나 피어싱
+#define MMI_SUMMON_PEARCING		203 //Varuna Piercing
 
-#define MMI_COOPERATIVE_CONTRIBUTIONS 204 // 협동 기부
+#define MMI_COOPERATIVE_CONTRIBUTIONS 204 // Cooperative Donation
 
-#define MMI_COLOSSEUM_COLOENTER01 205 // 협동 기부
-#define MMI_COLOSSEUM_COLOENTER02 206 // 협동 기부
+#define MMI_COLOSSEUM_COLOENTER01 205 // Cooperative Donation
+#define MMI_COLOSSEUM_COLOENTER02 206 // Cooperative Donation
 
-#define MMI_CHRISTMASFAIRY01	207 // 크리스마스 정령 토큰 교환 1개
-#define MMI_CHRISTMASFAIRY02	208 // 크리스마스 정령 토큰 교환 25개
-#define MMI_CHRISTMASFAIRY03	209 // 크리스마스 정령 토큰 교환 50개
-#define MMI_CHRISTMASFAIRY04	210 // 크리스마스 정령 토큰 교환 75개
-#define MMI_CHRISTMASFAIRY05	211 // 크리스마스 정령 토큰 교환 100개
+#define MMI_CHRISTMASFAIRY01	207 // Exchange Christmas Spirit Token x1
+#define MMI_CHRISTMASFAIRY02	208 // Exchange Christmas Spirit Token x25
+#define MMI_CHRISTMASFAIRY03	209 // Exchange Christmas Spirit Token x50
+#define MMI_CHRISTMASFAIRY04	210 // Exchange Christmas Spirit Token x75
+#define MMI_CHRISTMASFAIRY05	211 // Exchange Christmas Spirit Token x100
 
-#define MMI_COSTUMEBUY01	212 // 코스튬 재료 구입
-#define MMI_COSTUMESELL01	213 // 코스튬 재료 판매
-#define MMI_COSTUMEMIX01	214 // 코스튬 합성
+#define MMI_COSTUMEBUY01	212 // Buy Costume Materials
+#define MMI_COSTUMESELL01	213 // Sell Costume Materials
+#define MMI_COSTUMEMIX01	214 // Costume Synthesis
 
-#define MMI_DONATION		215 // 협동 기부 메뉴
-#define MMI_DONATION_RANK	216 // 협동 기부 랭킹 보기
+#define MMI_DONATION		215 // Cooperative Donation Menu
+#define MMI_DONATION_RANK	216 // View Cooperative Donation Ranking
 
-#define MMI_WHITEDAY_EXCHANGE01		217 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE02		218 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE03		219 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE04		220 //화이트 데이 교환
+#define MMI_WHITEDAY_EXCHANGE01		217 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE02		218 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE03		219 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE04		220 //White Day Exchange
 
-#define MMI_GHOUSE_CABINET			221// 길드 카테고리 장식장
-#define MMI_GHOUSE_CRYSTAL			222// 길드 카테고리 크리스탈
+#define MMI_GHOUSE_CABINET			221// Guild Category Display Case
+#define MMI_GHOUSE_CRYSTAL			222// Guild Category Crystal
 
-#define MMI_FIRSEED2011					223//전나무 교환
-#define	MMI_PEARSEED2011				224//배나무 교환
-#define	MMI_PINESEED2011				225//소나무 교환
-#define	MMI_PERSIMSEED2011				226//감나무 교환
+#define MMI_FIRSEED2011					223//Fir Tree Exchange
+#define	MMI_PEARSEED2011				224//Pear Tree Exchange
+#define	MMI_PINESEED2011				225//Pine Tree Exchange
+#define	MMI_PERSIMSEED2011				226//Persimmon Tree Exchange
 
-#define	MMI_RIVERCARD2011				227//리버카드 교환
-#define	MMI_FLAMECARD2011				228//플레임카드 교환
-#define	MMI_DESERTCARD2011				229//데저트카드 교환
-#define	MMI_GENERATERCARD2011			230//제너레이터카드 교환
-#define	MMI_CYCLONECARD2011				231//싸이클론 카드
-#define	MMI_EXCHANGEBLOSSOM				232//벚꽃씨앗-가위바위보 쿠폰 교환
-
-
-#define	MMI_TELEPORTPOINTMENU01			233//삭제
-#define	MMI_TELEPORTPOINTMENU02			234//전체삭제
-#define	MMI_TELEPORTPOINTMENU03			235//이름변경
-#define	MMI_TELEPORTPOINTMENU04			236//닫기
-
-#define MMI_BARUNA_ELEMENT_SMELT		237//바루나속성제련
-#define MMI_BARUNA_WAKEUP				238//바루나각성
-#define MMI_BARUNA_WAKEUP_CANCEL		239//바루나각성취소
-
-#define MMI_EVENTARENA_ENTER			241//전투 지역 입장
-
-#define MMI_TWBOXTRADE01			242//깃발 교환하기
-
-#define MMI_HANGAWI_TRADE		244//꿀송편 10개와 50,000 페냐를 가위바위보 쿠폰 1장으로 교환
-
-#define MMI_MARKETJOIN				245//시장 입장 메뉴
-
-#define MMI_TWBOXTRADE				246 // 5주년 기념 상자 교환
-
-#define	MMI_BEHEMOTHSMELTEVENT_TWOSWORD			247	// 속성제련된 베히모스의 우든 투핸드 소드를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_TWOAXE			248	// 속성제련된 베히모스의 우든 투핸드 엑스를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_ONESWORD			249	// 속성제련된 베히모스의 우든소드를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_ONEAXE			250	// 속성제련된 베히모스의 우든 엑스를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_BOW				251	// 속성제련된 베히모스의 우든 보우를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_YOYO				252	// 속성제련된 베히모스의 우든 요요를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_KNUCKLE			253	// 속성제련된 베히모스의 우든 너클을 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_STICK			254	// 속성제련된 베히모스의 우든 스틱을 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_WAND				255	// 속성제련된 베히모스의 우든 완드를 보상아이템으로 교환
-#define	MMI_BEHEMOTHSMELTEVENT_STAFF			256	// 속성제련된 베히모스의 우든 스태프를 보상아이템으로 교환
-
-#define	MMI_MAPLE_TRADE					257	// 낙엽 교환하기
-#define	MMI_MARKET_TRADE				258	// 거래 중개 메뉴
-
-#define	MMI_USAKAWIBAWIBOCOUPON2011			259	// 호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
-
-#define	MMI_TWOHANDEDWEAPONMERGE			260	// 양손 무기 합성
-#define	MMI_TWOHANDEDWEAPONMERGE_CANCEL		261	// 양손 무기 합성 취소
-
-#define	MMI_ELLDINPOTION			262	// 항아리 전용 UI
+#define	MMI_RIVERCARD2011				227//River Card Exchange
+#define	MMI_FLAMECARD2011				228//Flame Card Exchange
+#define	MMI_DESERTCARD2011				229//Desert Card Exchange
+#define	MMI_GENERATERCARD2011			230//Generator Card Exchange
+#define	MMI_CYCLONECARD2011				231//Cyclone Card
+#define	MMI_EXCHANGEBLOSSOM				232//Cherry Blossom Seed - Rock Paper Scissors Coupon Exchange
 
 
-#define	MMI_COLOSSEUM_REWARD_MIX		263	//증표로 기타 보상 아이템 교환
-#define	MMI_COLOSSEUM_REWARD_WEAPON_1	264	// 증표로 초급 투사의 무기 교환
-#define	MMI_COLOSSEUM_REWARD_WEAPON_2	265	// 증표로 중급 투사의 무기 교환
-#define	MMI_COLOSSEUM_REWARD_WEAPON_3	266	// 증표로 고급 투사의 무기 교환
+#define	MMI_TELEPORTPOINTMENU01			233//Delete
+#define	MMI_TELEPORTPOINTMENU02			234//Delete All
+#define	MMI_TELEPORTPOINTMENU03			235//Change Name
+#define	MMI_TELEPORTPOINTMENU04			236//Close
 
-#define	MMI_CRISTMASRUBETRADEMENU		267 //크리스 마스 토큰으로 아이템 교환
+#define MMI_BARUNA_ELEMENT_SMELT		237//Varuna Attribute Smelting
+#define MMI_BARUNA_WAKEUP				238//Varuna Awakening
+#define MMI_BARUNA_WAKEUP_CANCEL		239//Cancel Varuna Awakening
+
+#define MMI_EVENTARENA_ENTER			241//Enter Battle Zone
+
+#define MMI_TWBOXTRADE01			242//Exchange Flags
+
+#define MMI_HANGAWI_TRADE		244//Exchange 10 Honey Songpyeon and 50,000 Penya for 1 Rock Paper Scissors Coupon
+
+#define MMI_MARKETJOIN				245//Market Entry Menu
+
+#define MMI_TWBOXTRADE				246 // 5th Anniversary Commemorative Box Exchange
+
+#define	MMI_BEHEMOTHSMELTEVENT_TWOSWORD			247	// Exchange Attribute-Smelted Behemoth's Wooden Two-handed Sword for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_TWOAXE			248	// Exchange Attribute-Smelted Behemoth's Wooden Two-handed Axe for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_ONESWORD			249	// Exchange Attribute-Smelted Behemoth's Wooden Sword for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_ONEAXE			250	// Exchange Attribute-Smelted Behemoth's Wooden Axe for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_BOW				251	// Exchange Attribute-Smelted Behemoth's Wooden Bow for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_YOYO				252	// Exchange Attribute-Smelted Behemoth's Wooden Yoyo for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_KNUCKLE			253	// Exchange Attribute-Smelted Behemoth's Wooden Knuckle for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_STICK			254	// Exchange Attribute-Smelted Behemoth's Wooden Stick for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_WAND				255	// Exchange Attribute-Smelted Behemoth's Wooden Wand for a Reward Item
+#define	MMI_BEHEMOTHSMELTEVENT_STAFF			256	// Exchange Attribute-Smelted Behemoth's Wooden Staff for a Reward Item
+
+#define	MMI_MAPLE_TRADE					257	// Exchange Fallen Leaves
+#define	MMI_MARKET_TRADE				258	// Trade Brokerage Menu
+
+#define	MMI_USAKAWIBAWIBOCOUPON2011			259	// Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
+
+#define	MMI_TWOHANDEDWEAPONMERGE			260	// Two-handed Weapon Synthesis
+#define	MMI_TWOHANDEDWEAPONMERGE_CANCEL		261	// Cancel Two-handed Weapon Synthesis
+
+#define	MMI_ELLDINPOTION			262	// Jar-only UI
+
+
+#define	MMI_COLOSSEUM_REWARD_MIX		263	//Exchange other reward items for Tokens
+#define	MMI_COLOSSEUM_REWARD_WEAPON_1	264	// Exchange Novice Fighter's Weapons for Tokens
+#define	MMI_COLOSSEUM_REWARD_WEAPON_2	265	// Exchange Intermediate Fighter's Weapons for Tokens
+#define	MMI_COLOSSEUM_REWARD_WEAPON_3	266	// Exchange Advanced Fighter's Weapons for Tokens
+
+#define	MMI_CRISTMASRUBETRADEMENU		267 //Exchange Items with Christmas Tokens
 
 #define	MMI_LOOKCHANGE					268
 
-#define	MMI_CHRISTMASENCHANTEVENTMENU		269	//크리스마스 제련 이벤트 교환 메뉴
+#define	MMI_CHRISTMASENCHANTEVENTMENU		269	//Christmas Smelting Event Exchange Menu
 
-#define	MMI_MARKETEXIT				270	//시장에서 마을로 이동 메뉴
+#define	MMI_MARKETEXIT				270	//Move from Market to Town Menu
 
-#define	MMI_EVENT_2012HAPPYMONEYMENU		271	//2012해피머니 이벤트 메뉴
+#define	MMI_EVENT_2012HAPPYMONEYMENU		271	//2012 Happy Money Event Menu
 
-#define	MMI_POR_2012KAWIBAWIBOCUPONMENU		272	//2012가위바위보 이벤트_쿠폰 교환 메뉴
+#define	MMI_POR_2012KAWIBAWIBOCUPONMENU		272	//2012 Rock Paper Scissors Event - Coupon Exchange Menu
 
-#define	MMI_SEAKINGLOOKCHANGEMENU		273	//용왕의상 성별 교환 메뉴
+#define	MMI_SEAKINGLOOKCHANGEMENU		273	//Dragon King Outfit Gender Exchange Menu
 
-#define	MMI_SEAKINGMASKCHANGEMENU		274	//용왕가면(남) 옵션 교환 메뉴
-#define	MMI_SEAKINGMASKCHANGEMENU_1		275	//용왕가면(여) 옵션 교환 메뉴
+#define	MMI_SEAKINGMASKCHANGEMENU		274	//Dragon King Mask (Male) Option Exchange Menu
+#define	MMI_SEAKINGMASKCHANGEMENU_1		275	//Dragon King Mask (Female) Option Exchange Menu
 
-#define	MMI_FLYFFCOUPONSHOP			276	//프리프 쿠폰 교환 UI
+#define	MMI_FLYFFCOUPONSHOP			276	//Free Coupon Exchange UI
 
 #define	MMI_FLYFFPIECE_CHANGE		277
 
-#define	MMI_MUSICFESTIVALETC		278	//뮤직페스티벌 음표
-#define	MMI_MUSICFESTIVALGUITAR		279	//뮤직페스티벌 기타
+#define	MMI_MUSICFESTIVALETC		278	//Music Festival Note
+#define	MMI_MUSICFESTIVALGUITAR		279	//Music Festival Guitar
 
-//미국 길드전 이벤트(12.07.25 ~ 12.08.28)
-#define MMI_ENGGUILDEVENTARMOR     280  //방어구 랜덤박스 교환
-#define MMI_ENGGUILDEVENTWEA     281  //무기 랜덤박스 교환
-#define MMI_ENGGUILDEVENTGCHIP     282 //기타 아이템 교환
+//USA Guild War Event (12.07.25 ~ 12.08.28)
+#define MMI_ENGGUILDEVENTARMOR     280  //Armor Random Box Exchange
+#define MMI_ENGGUILDEVENTWEA     281  //Weapon Random Box Exchange
+#define MMI_ENGGUILDEVENTGCHIP     282 //Other Item Exchange
 
-#define MMI_SUMMERENCHANTEVENTMENU     283  //해외 제련 이벤트(12.07.31 ~ 12.09.25)
+#define MMI_SUMMERENCHANTEVENTMENU     283  //Overseas Refine Event (12.07.31 ~ 12.09.25)
 
-//크리스마스 곰인형
-#define MMI_CHRISTMAS_BEARDOLL		284 // 크리스마스 곰인형 교환
+//Christmas Teddy Bear
+#define MMI_CHRISTMAS_BEARDOLL		284 // Christmas Teddy Bear Exchange
 
-#define MMI_CHRISTMAS_SNOW_GOLD		285 // 크리스마스 황금 눈의결정 교환
+#define MMI_CHRISTMAS_SNOW_GOLD		285 // Christmas Golden Snowflake Exchange
 
-//크리스마스 제련 이벤트
+//Christmas Refine Event
 
-#define MMI_CHRISTMASENCHANTEVENT		286 // 황금종 교환
+#define MMI_CHRISTMASENCHANTEVENT		286 // Golden Bell Exchange
 
-//발렌타인 이벤트
-#define MMI_VALENTAINEVENT		287 // 발렌타인 이벤트
-#define MMI_VALENTAIN_QUPID		288 // 발렌타인 이벤트(변덕스러운 큐피드)
+//Valentine Event
+#define MMI_VALENTAINEVENT		287 // Valentine Event
+#define MMI_VALENTAIN_QUPID		288 // Valentine Event (Capricious Cupid)
 
-//화이트데이 남성 교환메뉴 추가
-#define MMI_WHITEDAY_EXCHANGE05		289 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE06		290 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE07		291 //화이트 데이 교환
-#define MMI_WHITEDAY_EXCHANGE08		292 //화이트 데이 교환
+//Added White Day Male Exchange Menu
+#define MMI_WHITEDAY_EXCHANGE05		289 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE06		290 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE07		291 //White Day Exchange
+#define MMI_WHITEDAY_EXCHANGE08		292 //White Day Exchange
 
-// 2014 할로윈 이벤트
+// 2014 Halloween Event
 #define	MMI_HALLOWEEN_EVENT_2014	293
 
-// 2014 와인 이벤트
+// 2014 Wine Event
 #define	MMI_WINE_EVENT_FLARIS_2014		294
 #define	MMI_WINE_EVENT_SAINT_2014		295
 #define	MMI_WINE_EVENT_DARKON_2014		296
 
-// 2014 크리스마스 이벤트
+// 2014 Christmas Event
 #define	MMI_CHRISTMAS_EVENT_02_2014		297
 #define	MMI_CHRISTMAS_EVENT_04_2014		298
 #define	MMI_CHRISTMAS_EVENT_05_2014		299
 #define	MMI_CHRISTMAS_EVENT_07_2014		300
 #define	MMI_CHRISTMAS_EVENT_08_2014		301
 
-// 2015 클로버 이벤트
+// 2015 Clover Event
 #define	MMI_CLOVER_EVENT_2015			302
 
-// 2015 웹젠.com 6주년 이벤트
+// 2015 Webzen.com 6th Anniversary Event
 #define	MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015			303
 #define	MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015		304
 #define	MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015	305
@@ -533,13 +533,13 @@
 
 #define		MMI_CARD_UPGRADE			309
 
-#define 	MMI_COLLECT03                  	310 	// 카드 조각 교환
+#define 	MMI_COLLECT03                  	310 	// Exchange Card Fragments
 
 #define 	MMI_12TH_ANNIVERSARY_EXCHANGE01          	311
 #define 	MMI_12TH_ANNIVERSARY_EXCHANGE02          	312
 
 
-#define		MMI_COSTUME_EXCHANGE01		313		// 코스튬 교환
+#define		MMI_COSTUME_EXCHANGE01		313		// Costume Exchange
 #define		MMI_COSTUME_EXCHANGE02		314
 #define		MMI_COSTUME_EXCHANGE03		315
 #define		MMI_COSTUME_EXCHANGE04		316
@@ -547,54 +547,54 @@
 #define		MMI_COSTUME_EXCHANGE06		318
 #define		MMI_COSTUME_EXCHANGE07		319
 
-#define		MMI_WEAPONBOX_EXCHANGE01		320		// 2017 추석 아이템 교환
+#define		MMI_WEAPONBOX_EXCHANGE01		320		// 2017 Chuseok Item Exchange
 #define		MMI_ARMORBOX_EXCHANGE01		321		
 #define		MMI_ARMORBOX_EXCHANGE02		322	
 
 #define		MMI_SMELT_SAFETY_COSTUME	323
 
-#define		MMI_SMELT_JEWEL_COSTUME		324 //제련 : 코스튬 아이템 보석 제련	
+#define		MMI_SMELT_JEWEL_COSTUME		324 //Smelting: Costume Item Jewel Smelting	
 
-#define 	MMI_NPC_BUFF2					325 // 프리미엄 버프
+#define 	MMI_NPC_BUFF2					325 // Premium Buff
 
-#define		MMI_SMELT_REMOVE_JEWEL_COSTUME		326 	//제련 : 코스튬 아이템 보석 제거	
+#define		MMI_SMELT_REMOVE_JEWEL_COSTUME		326 	//Smelting: Costume Item Jewel Removal	
 
-#define		MMI_SMELT_MIXCOSTUME			327 //제련 : 코스튬 합성
+#define		MMI_SMELT_MIXCOSTUME			327 //Smelting: Costume Synthesis
 
-#define		MMI_SMELT_MIXMATERIAL			328	//제련 : 재료 합성
+#define		MMI_SMELT_MIXMATERIAL			328	//Smelting: Material Synthesis
 
-#define		MMI_155_LORDK_F_CHANGE		329	//여성용 로드 템플러 방어구 아이템 교환
-#define		MMI_155_LORDK_M_CHANGE		330	//남성용 로드 템플러 방어구 아이템 교환
-#define		MMI_155_STORMB_F_CHANGE		331	//여성용 스톰 블레이드 템플러 방어구 아이템 교환
-#define		MMI_155_STORMB_M_CHANGE		332	//남성용 스톰 블레이드 템플러 방어구 아이템 교환
-#define		MMI_155_CRACKS_F_CHANGE		333	//여성용 크랙슈터 방어구 아이템 교환
-#define		MMI_155_CRACKS_M_CHANGE		334	//남성용 크랙슈터 방어구 아이템 교환
-#define		MMI_155_WINDL_F_CHANGE		335	//여성용 윈드러커 방어구 아이템 교환
-#define		MMI_155_WINDL_M_CHANGE		336	//남성용 윈드러커 방어구 아이템 교환
-#define		MMI_155_FLOR_F_CHANGE		337	//여성용 플로리스트 방어구 아이템 교환
-#define		MMI_155_FLOR_M_CHANGE		338	//남성용 플로리스트 방어구 아이템 교환
-#define		MMI_155_FORCEM_F_CHANGE		339	//여성용 포스마스터 방어구 아이템 교환
-#define		MMI_155_FORCEM_M_CHANGE		340	//남성용 포스마스터 방어구 아이템 교환
-#define		MMI_155_MENT_F_CHANGE		341	//여성용 멘탈리스트 방어구 아이템 교환
-#define		MMI_155_MENT_M_CHANGE		342	//남성용 멘탈리스트 방어구 아이템 교환
-#define		MMI_155_ELEL_F_CHANGE		343	//여성용 엘리멘탈 로드 방어구 아이템 교환
-#define		MMI_155_ELEL_M_CHANGE		344	//남성용 엘리멘탈 로드 방어구 아이템 교환
-#define		MMI_155_LORDK_WEA_CHANGE	345	//로드 템플러 전용 무기 교환
-#define		MMI_155_STORMB_WEA_CHANGE	346	//스톰 블레이드 전용 무기 교환
-#define		MMI_155_CRACKS_WEA_CHANGE	347	//크랙슈터 전용 무기 교환
-#define		MMI_155_WINDL_WEA_CHANGE	348	//윈드러커 전용 무기 교환
-#define		MMI_155_FLOR_WEA_CHANGE		349	//플로리스트 전용 무기 교환
-#define		MMI_155_FORCEM_WEA_CHANGE	350	//포스마스터 전용 무기 교환
-#define		MMI_155_MENT_WEA_CHANGE		351	//멘탈리스트 전용 무기 교환
-#define		MMI_155_ELEL_WEA_CHANGE		352	//엘리멘탈 로드 전용 무기 교환
-#define		MMI_155_SHEILD_BOOK_CHANGE		353	//방패 및 책 교환
-#define		MMI_GUILD_COIN		354	//길드 대전 코인
+#define		MMI_155_LORDK_F_CHANGE		329	//Female Lord Templar Armor Item Exchange
+#define		MMI_155_LORDK_M_CHANGE		330	//Male Lord Templar Armor Item Exchange
+#define		MMI_155_STORMB_F_CHANGE		331	//Female Storm Blade Templar Armor Item Exchange
+#define		MMI_155_STORMB_M_CHANGE		332	//Male Storm Blade Templar Armor Item Exchange
+#define		MMI_155_CRACKS_F_CHANGE		333	//Female Crackshooter Armor Item Exchange
+#define		MMI_155_CRACKS_M_CHANGE		334	//Male Crackshooter Armor Item Exchange
+#define		MMI_155_WINDL_F_CHANGE		335	//Female Windlurker Armor Item Exchange
+#define		MMI_155_WINDL_M_CHANGE		336	//Male Windlurker Armor Item Exchange
+#define		MMI_155_FLOR_F_CHANGE		337	//Female Florist Armor Item Exchange
+#define		MMI_155_FLOR_M_CHANGE		338	//Male Florist Armor Item Exchange
+#define		MMI_155_FORCEM_F_CHANGE		339	//Female Forcemaster Armor Item Exchange
+#define		MMI_155_FORCEM_M_CHANGE		340	//Male Forcemaster Armor Item Exchange
+#define		MMI_155_MENT_F_CHANGE		341	//Female Mentalist Armor Item Exchange
+#define		MMI_155_MENT_M_CHANGE		342	//Male Mentalist Armor Item Exchange
+#define		MMI_155_ELEL_F_CHANGE		343	//Female Elemental Lord Armor Item Exchange
+#define		MMI_155_ELEL_M_CHANGE		344	//Male Elemental Lord Armor Item Exchange
+#define		MMI_155_LORDK_WEA_CHANGE	345	//Lord Templar Exclusive Weapon Exchange
+#define		MMI_155_STORMB_WEA_CHANGE	346	//Storm Blade Exclusive Weapon Exchange
+#define		MMI_155_CRACKS_WEA_CHANGE	347	//Crackshooter Exclusive Weapon Exchange
+#define		MMI_155_WINDL_WEA_CHANGE	348	//Windlurker Exclusive Weapon Exchange
+#define		MMI_155_FLOR_WEA_CHANGE		349	//Florist Exclusive Weapon Exchange
+#define		MMI_155_FORCEM_WEA_CHANGE	350	//Forcemaster Exclusive Weapon Exchange
+#define		MMI_155_MENT_WEA_CHANGE		351	//Mentalist Exclusive Weapon Exchange
+#define		MMI_155_ELEL_WEA_CHANGE		352	//Elemental Lord Exclusive Weapon Exchange
+#define		MMI_155_SHEILD_BOOK_CHANGE		353	//Shield and Book Exchange
+#define		MMI_GUILD_COIN		354	//Guild War Coin
 
 #define		MMI_SMELT_SAFETY_GENERAL_BARUNA	355
 #define		MMI_SMELT_SAFETY_PIERCING_BARUNA	356
 #define		MMI_SMELT_JEWEL_BARUNA				357
 
-#define MMI_SMELT_REMOVE_PIERCING_BARUNA		358 // 슈트의 피어싱 옵션 제거
+#define MMI_SMELT_REMOVE_PIERCING_BARUNA		358 // Remove Suit Piercing Option
 
 #define MMI_SMELT_REMOVE_JEWEL_BARUNA			359
 
@@ -612,44 +612,44 @@
 #define	MMI_FLYCOIN_CASH_FECOSTUME	370
 #define	MMI_FLYCOIN_CASH_BARUNA	371
 
-#define	MMI_DRAGONQUEEN_M	372	// 필리핀 옥토버 페스티벌
+#define	MMI_DRAGONQUEEN_M	372	// Philippines October Festival
 #define	MMI_DRAGONQUEEN_F	373
 
-#define	MMI_HALLOWEENQUEEN	374	// 2019년 할로윈 이벤트
+#define	MMI_HALLOWEENQUEEN	374	// 2019 Halloween Event
 
-#define	MMI_OCTORBERPH_1	375	// 필리핀 10월 출석
-#define	MMI_OCTORBERPH_2	376	// 필리핀 10월 출석
-#define	MMI_HALLOWEENQUEEN_PH	377	// 2019년 필리핀 할로윈 이벤트
+#define	MMI_OCTORBERPH_1	375	// Philippines October Attendance
+#define	MMI_OCTORBERPH_2	376	// Philippines October Attendance
+#define	MMI_HALLOWEENQUEEN_PH	377	// 2019 Philippines Halloween Event
 
-#define	MMI_CHIRSTMASPH_1	378	// 2019 필리핀 크리스마스 교환
-#define	MMI_CHIRSTMASPH_2	379	// 2019 필리핀 크리스마스 교환
-#define	MMI_CHIRSTMASPH_3	380	// 2019 필리핀 크리스마스 교환
+#define	MMI_CHIRSTMASPH_1	378	// 2019 Philippines Christmas Exchange
+#define	MMI_CHIRSTMASPH_2	379	// 2019 Philippines Christmas Exchange
+#define	MMI_CHIRSTMASPH_3	380	// 2019 Philippines Christmas Exchange
 
-#define	MMI_NEWYEAR2020	381	// 필리핀 2020 신년 이벤트
+#define	MMI_NEWYEAR2020	381	// Philippines 2020 New Year Event
 
-#define	MMI_TWNEWSERVER1	382	// 대만 신규 서버 이벤트
-#define	MMI_TWNEWSERVER2	383	// 대만 신규 서버 이벤트
+#define	MMI_TWNEWSERVER1	382	// Taiwan New Server Event
+#define	MMI_TWNEWSERVER2	383	// Taiwan New Server Event
 
 #define	MMI_VALENTINE2020	384
 
 #define	MMI_SAINT2020	385
 
-#define	MMI_SUMMER2020	386	// 필리핀 2020 여름 이벤트
+#define	MMI_SUMMER2020	386	// Philippines 2020 Summer Event
 
-#define	MMI_DEVILWEAPON	387	// 데빌 웨폰 교환
-#define	MMI_DEVILWEAPON_QUE	388	// 데빌 웨폰 교환(퀘재료)
+#define	MMI_DEVILWEAPON	387	// Devil Weapon exchange
+#define	MMI_DEVILWEAPON_QUE	388	// Devil Weapon Exchange (Quest Materials)
 
-#define	MMI_GROWGREEN	389	// 필리핀 식목일
+#define	MMI_GROWGREEN	389	// Philippines Arbor Day
 
-#define	MMI_WEDDING	390	// 2020 웨딩 이벤트
+#define	MMI_WEDDING	390	// 2020 Wedding Event
 
-#define	MMI_SUMMER	391	// 2020 섬머 이벤트
+#define	MMI_SUMMER	391	// 2020 Summer Event
 
-#define	MMI_TREASUREPH	392	// 2020 섬머 이벤트
+#define	MMI_TREASUREPH	392	// 2020 Summer Event
 
-#define	MMI_DEVILARMOR	393	// 데빌 아머 교환
+#define	MMI_DEVILARMOR	393	// Devil Armor exchange
 
-#define	MMI_DRAGONWINGVIP	394	// VIP 교환 메뉴
+#define	MMI_DRAGONWINGVIP	394	// VIP exchange menu
 #define	MMI_VIPHORNOR	395	
 #define	MMI_VIIPSUNGLASS	396	
 #define	MMI_DEVILWPTIKET	397	
@@ -663,14 +663,14 @@
 #define	MMI_ARTIFACTBX	405	
 #define	MMI_DEVILCLOAK	406	
 
-#define	MMI_NINJAEVE	407	// 필리핀 닌자 이벤트
+#define	MMI_NINJAEVE	407	// Philippines Ninja Event
 
-#define	MMI_CHRISTMAS_EVENT_2020	408	// 2020 크리스마스 제련 이벤트
+#define	MMI_CHRISTMAS_EVENT_2020	408	// 2020 Christmas Smelting Event
 
-#define	MMI_GUILDWIN_COIN	409	// 길드 우승
-#define	MMI_GUILD_COIN_NEW		410	//길드 대전 코인 추가
+#define	MMI_GUILDWIN_COIN	409	// Guild Victory
+#define	MMI_GUILD_COIN_NEW		410	//Guild War Coin addition
 
-#define	MMI_TEDDYBEAR		411	//크리스마스 교환
+#define	MMI_TEDDYBEAR		411	//Christmas exchange
 #define	MMI_CHRISTTREE		412
 #define	MMI_CHRISTWORK		413
 #define	MMI_GOLDAPPLE		414
@@ -744,18 +744,18 @@
 
 #define	MMI_CATEVENT	454
 
-// 필리핀 로닌 이벤트		
+// Philippines Ronin Event		
 #define	MMI_RONIN	455
 #define	MMI_SAKURA	456
 #define	MMI_TIMETICKET	457
 
-// 2022 부활절
+// 2022 Easter
 #define	MMI_EASTERTICKET	458
 
-// 던전 방어구 티켓
+// Dungeon Armor Ticket
 #define	MMI_DUNGEONTICKETARMOR	459
 
-// VIP 보상
+// VIP Reward
 #define	MMI_NEWVVIP	460
 
 #define	MMI_NEWVIP	461
@@ -768,40 +768,40 @@
 
 #define	MMI_VIPRETURN_2	465
 
-// 22차 업데이트 이벤트
+// 22nd Update Event
 #define	MMI_FLOATINGSEARCH	466
 #define	MMI_22THWELCOMEBACK_TOKEN	467
 #define	MMI_22THWELCOMEBACK_TICKET	468
 
-// 대만 어버이날 이벤트
+// Taiwan Parents' Day Event
 #define	MMI_CARNATION	469
 #define	MMI_CARNATION_ACCESSORY	470
 
-// 필리핀 5월 악세서리 이벤트
+// Philippines May Accessory Event
 #define	MMI_MAYACCESORY_PH	471
 
-// 필리핀 엘리트 무기 교환
+// Philippines Elite Weapon Exchange
 #define	MMI_ELITEWEAPON_PH	472
 
-// 필리핀 엘리트 악세 교환
+// Philippines Elite Accessory Exchange
 #define	MMI_ELITEACCESORY_PH	473
 
-// 필리핀 사냥 이벤트
+// Philippines Hunting Event
 #define	MMI_HUNTING_PH	474
 
-// 무사 이벤트
+// Warrior Event
 #define	MMI_SAKURALETTER	475
 #define	MMI_SAKURAPETAL	476
 #define	MMI_SAKURACLOTH	477
 
-// 대만 1주년 이벤트
+// Taiwan 1st Anniversary Event
 #define	MMI_ANNIVERSARY01	478
 #define	MMI_ANNIVERSARY02	479
 #define	MMI_ANNIVERSARY03	480
 #define	MMI_ANNIVERSARY04	481
 #define	MMI_ANNIVERSARY05	482
 
-// 필리핀 22차 업데이트
+// Philippines 22nd Update
 #define	MMI_22THUPDATE01	483
 #define	MMI_22THUPDATE02	484
 
@@ -830,34 +830,34 @@
 
 #define	MMI_GUILDWAR_TW	500
 
-// 2022 추석 이벤트		
+// 2022 Chuseok Event		
 #define	MMI_THANKSBEAD_1	501
 #define	MMI_THANKSBEAD_2	502
 #define	MMI_THANKSBEAD_3	503
 #define	MMI_THANKSBEAD_4	504
 
-// 대만 개학 이벤트
+// Taiwan Back-to-School Event
 #define	MMI_SCHOOLSTART	505
 
-#define MAX_MOVER_MENU				800	// MMI를 추가시킬 일이 있다면 이 수치를 상승시켜야 한다.
+#define MAX_MOVER_MENU				800	// If an MMI needs to be added, this value must be increased.
 
 /*
 ====================================================================================================
-MMI 메뉴 종료
+End of MMI Menu
 ====================================================================================================
 */
 
-#define MGI_APPELL_UP		0	// 호칭 업
+#define MGI_APPELL_UP		0	// Title Up
 #define MGI_APPELL_DOWN		1
-#define MGI_CLASS_UP		2	// 등급 업
+#define MGI_CLASS_UP		2	// Rank Up
 #define MGI_CLASS_DOWN		3
-#define MGI_GUILD_LEAVE		4	// 탈퇴
-#define MGI_NICKNAME		5	// 별칭 부여.
-#define MGI_CHG_MASTER		6	// 길드마스터 변경
+#define MGI_GUILD_LEAVE		4	// Withdraw
+#define MGI_NICKNAME		5	// Grant Nickname.
+#define MGI_CHG_MASTER		6	// Change Guild Master
 
 #define MGI_GUILD_MENU		7
 
-// 모션과 액션
+// Motion and Action
 #define MOT_BASE_NONE            0
 #define MOT_BASE_BATTLE          1
 #define MOT_BASE_SIT             2
@@ -889,7 +889,7 @@ MMI 메뉴 종료
 #define MOT_BASE_COUPLE			28
 
 
-// 일반 동작 
+// General Actions 
 #define	MTI_STAND               0
 #define	MTI_IDLE1               1
 #define	MTI_IDLE2               2 
@@ -964,7 +964,7 @@ MMI 메뉴 종료
 #define MTI_FATK2_C            102
 #define MTI_FATK3_C            103
 
-#define MTI_PICKUP             121 // 모션인덱스도 현재 저장하므로 번호를 바꿀수가 없다. 위에 끼워넣을곳도 없다. -xuzhu-
+#define MTI_PICKUP             121 // The motion index is also saved now, so the numbers cannot be changed. There is no place to insert above either. -xuzhu-
 #define MTI_HANDSHAKE          122
 #define MTI_AMBIGUOUS          123
 #define MTI_YES                124
@@ -985,11 +985,11 @@ MMI 메뉴 종료
 #define MTI_JAB                139
 #define MTI_HEAD               140
 #define MTI_RISESWORD          141
-#define MTI_COLLECT			   142 // 채집 모션
-#define MTI_APPEAR			   143 // 등장 모션
-#define MTI_APPEAR2			   144 // 등장 모션2
-#define MTI_CHEERSAME		   145 //동성 응원 모션
-#define MTI_CHEEROTHER		   146 //이성 응원 모션
+#define MTI_COLLECT			   142 // Gathering Motion
+#define MTI_APPEAR			   143 // Entrance Motion
+#define MTI_APPEAR2			   144 // Entrance Motion 2
+#define MTI_CHEERSAME		   145 //Same-sex Cheering Motion
+#define MTI_CHEEROTHER		   146 //Opposite-sex Cheering Motion
 #define MTI_FALL			   147 
 
 
@@ -999,12 +999,12 @@ MMI 메뉴 종료
 #define	MTI_CLAPDOWN           196
 #define	MTI_CLAPUP             197
 #define	MTI_LEVELUP            198
-#define	MTI_STAND2             199 // 캐릭터 선택화면에서 포니테일을 캐릭터 뒤로 나오게 하기 위해 별도로 입력
-#define MTI_FLYWALK	       231 // 사이키퍼 엘레멘터 이동
-#define MTI_FLYBACK	       232 // 사이키퍼 엘레멘터 이동
-#define MTI_FLYRUN	       233 // 사이키퍼 엘레멘터 이동
+#define	MTI_STAND2             199 // Entered separately so the ponytail comes out behind the character on the character selection screen
+#define MTI_FLYWALK	       231 // Psykeeper Elementor Movement
+#define MTI_FLYBACK	       232 // Psykeeper Elementor Movement
+#define MTI_FLYRUN	       233 // Psykeeper Elementor Movement
 
-// Sworld 전투 모드 동작 
+// Sword Battle Mode Motion 
 #define	MTI_STAND_01           200
 #define	MTI_IDLE1_01           201
 #define	MTI_IDLE2_01           202
@@ -1037,7 +1037,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_01            229
 #define	MTI_ATK8_01            230 
 
-// 완드 전투 모드 동작 
+// Wand Battle Mode Motion 
 #define	MTI_STAND_02           300
 #define	MTI_IDLE1_02           301
 #define	MTI_IDLE2_02           302
@@ -1070,7 +1070,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_02            329
 #define	MTI_ATK8_02            330
 
-// 치어봉 전투 모드 동작 
+// Cheer Stick Battle Mode Motion 
 #define	MTI_STAND_03           400
 #define	MTI_IDLE1_03           401
 #define	MTI_IDLE2_03           402
@@ -1103,7 +1103,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_03            429
 #define	MTI_ATK8_03            430
 
-// 엑스 전투 모드 동작 
+// Axe Battle Mode Motion 
 #define	MTI_STAND_04           500
 #define	MTI_IDLE1_04           501
 #define	MTI_IDLE2_04           502
@@ -1136,7 +1136,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_04            529
 #define	MTI_ATK8_04            530
 
-// 스태프 전투 모드 동작 
+// Staff Battle Mode Motion 
 #define	MTI_STAND_05           600
 #define	MTI_IDLE1_05           601
 #define	MTI_IDLE2_05           602
@@ -1169,7 +1169,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_05            629
 #define	MTI_ATK8_05            630
 
-// 너클해머 전투 모드 동작 
+// Knuckle Hammer Battle Mode Motion 
 #define	MTI_STAND_06           700
 #define	MTI_IDLE1_06           701
 #define	MTI_IDLE2_06           702
@@ -1202,7 +1202,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_06            729
 #define	MTI_ATK8_06            730
 
-// 양손  양손도끼 전투 동작
+// Two-handed Two-handed Axe Battle Motion
 #define	MTI_STAND_07           800
 #define	MTI_IDLE1_07           801
 #define	MTI_IDLE2_07           802
@@ -1235,7 +1235,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_07            829
 #define	MTI_ATK8_07            830
 
-// 이도류 전투동작
+// Dual Wield Battle Motion
 #define	MTI_STAND_08           900
 #define	MTI_IDLE1_08           901
 #define	MTI_IDLE2_08           902
@@ -1268,7 +1268,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_08            929
 #define	MTI_ATK8_08            930
 
-// 링마스터 스틱 전투동작
+// Ringmaster Stick Battle Motion
 #define	MTI_STAND_09           2000
 #define	MTI_IDLE1_09           2001
 #define	MTI_IDLE2_09           2002
@@ -1300,7 +1300,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_09            2028
 #define	MTI_ATK8_09            2029
 
-// 빌 포스터 너클 전투동작
+// Billposter Knuckle Battle Motion
 #define	MTI_STAND_10           2100
 #define	MTI_IDLE1_10           2101
 #define	MTI_IDLE2_10           2102
@@ -1333,7 +1333,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_10            2129
 #define	MTI_ATK8_10            2130
 
-// 사이키퍼 완드 전투동작
+// Psykeeper Wand Battle Motion
 #define	MTI_STAND_11           2200
 #define	MTI_IDLE1_11           2201
 #define	MTI_IDLE2_11           2202
@@ -1363,7 +1363,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_11            2226
 #define	MTI_ATK8_11            2227
 
-// 엘레멘터 스태프 전투동작
+// Elementor Staff Battle Motion
 #define	MTI_STAND_12           2300
 #define	MTI_IDLE1_12           2301
 #define	MTI_IDLE2_12           2302
@@ -1393,7 +1393,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_12            2326
 #define	MTI_ATK8_12            2327
 
-// 아크로뱃 활 전투동작
+// Acrobat Bow Battle Motion
 #define	MTI_STAND_13	       2328
 #define	MTI_IDLE1_13	       2329
 #define	MTI_IDLE2_13	       2330
@@ -1423,7 +1423,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_13	       2354
 #define	MTI_ATK8_13	       2355
 
-//아크로뱃 요요 전투동작
+//Acrobat Yoyo Battle Motion
 #define	MTI_STAND_14	       2356
 #define	MTI_IDLE1_14	       2357
 #define	MTI_IDLE2_14	       2358
@@ -1454,7 +1454,7 @@ MMI 메뉴 종료
 #define	MTI_ATK7_14	       2383
 #define	MTI_ATK8_14	       2384
 
-//크랙슈터 석궁 전투동작
+//Crackshooter Crossbow Battle Motion
 #define	MTI_STAND_15	2385
 #define	MTI_IDLE1_15	2386
 #define	MTI_IDLE2_15	2387
@@ -1486,7 +1486,7 @@ MMI 메뉴 종료
 #define	MTI_ATK8_15		2413
 
 
-// 특정 동작에 추가적으로 더해져서 완성된 모션 인덱스를 만든다.
+// Added on top of a specific motion to create the finished motion index.
 // MTI_FDOWN1 = MTI_FSTAND1 + MTA_FDOWN
 #define	MTA_FSTAND1         0 
 #define	MTA_FIDLE1          1
@@ -1502,13 +1502,13 @@ MMI 메뉴 종료
 #define MTA_FATK2			11
 #define MTA_FATK3			12
 
-// 여기부터 스킬 동작 추가
-// 방랑자 계열 
+// Skill motions are added from here
+// Vagrant Line 
 #define MTI_VAG_ONE_CLEANHIT                1000
 #define MTI_VAG_ONE_BRANDISH                1001
 #define MTI_VAG_ONE_OVERCUTTER              1002
 
-// 머서너리 계열 
+// Mercenary Line 
 #define MTI_MER_ONE_SPLMASH                 1003
 #define MTI_MER_ONE_KEENWHEEL               1004
 #define MTI_MER_ONE_BLINDSIDE               1005
@@ -1519,7 +1519,7 @@ MMI 메뉴 종료
 #define MTI_MER_ONE_BLOODYSTRIKE            1010 
 
 
-// 어시스트 계열 
+// Assist Line 
 #define MTI_ASS_HEAL_CASTING01              1043
 #define MTI_ASS_HEAL_CASTING02              1044
 #define MTI_ASS_HEAL_CASTING03              1045
@@ -1532,7 +1532,7 @@ MMI 메뉴 종료
 #define MTI_ASS_RES_CASTING03		    1052
 #define MTI_ASS_KNU_POWERFIST		    1053
 
-//  매지션 계열 
+//  Magician Line 
 #define MTI_MAG_FIRE_CASTING01		1063
 #define MTI_MAG_FIRE_CASTING02		1064
 #define MTI_MAG_FIRE_CASTING03		1065
@@ -1543,11 +1543,11 @@ MMI 메뉴 종료
 
 
 
-#define MTI_ASS_KNU_BURSTCRACK              1103 // 추가 어시스트 너클스킬
-#define MTI_ASS_KNU_TAMPINGHOLE             1104 // 추가 어시스트 너클스킬
+#define MTI_ASS_KNU_BURSTCRACK              1103 // Additional Assist Knuckle Skill
+#define MTI_ASS_KNU_TAMPINGHOLE             1104 // Additional Assist Knuckle Skill
 
 
-//나이트
+//Knight
 #define	MTI_KNT_SUP_CASTING01			1105
 #define	MTI_KNT_TWO_POWERSWING01		1106
 #define	MTI_KNT_TWOSW_EARTHDIVIDER01	1107
@@ -1555,7 +1555,7 @@ MMI 메뉴 종료
 #define	MTI_KNT_TWOAX_PAINDEALER01		1109
 #define	MTI_KNT_TWOAX_POWERSTUMP01		1110
 
-//블레이드
+//Blade
 #define	MTI_BLD_DOUBLE_CROSSSTRIKE01		1111
 #define	MTI_BLD_DOUBLE_ARMORPENETRATE01		1112
 #define	MTI_BLD_DOUBLESW_SILENTSTRIKE01		1113
@@ -1565,7 +1565,7 @@ MMI 메뉴 종료
 #define	MTI_BLD_DOUBLE_SONICBLADE01		1117
 #define	MTI_BLD_SUP_CASTING01			1118
 
-//링마스터
+//Ringmaster
 #define	MTI_RIN_HEAL_CASTING01			1119
 #define	MTI_RIN_HEAL_CASTING02			1120
 #define	MTI_RIN_HEAL_CASTING03			1121
@@ -1579,7 +1579,7 @@ MMI 메뉴 종료
 #define	MTI_RIN_SQU_CASTING02			1129
 #define	MTI_RIN_SQU_CASTING03			1130
 				
-//빌포스터				
+//Billposter				
 #define	MTI_BIL_KNU_BELIALSMESHING01			1131
 #define	MTI_BIL_KNU_PIERCINGSERPENT01			1132
 #define	MTI_BIL_KNU_BLOODFIST01			1133
@@ -1591,7 +1591,7 @@ MMI 메뉴 종료
 #define	MTI_BIL_PST_SQUARE02			1139
 #define	MTI_BIL_PST_SQUARE03			1140
 
-//사이키퍼				
+//Psykeeper				
 #define	MTI_PSY_NLG_CASTING01			1145
 #define	MTI_PSY_NLG_CASTING02			1146
 #define	MTI_PSY_NLG_CASTING03			1147
@@ -1602,7 +1602,7 @@ MMI 메뉴 종료
 #define	MTI_PSY_PSY_SQUARE02			1152
 #define	MTI_PSY_PSY_SQUARE03			1153
 				
-//엘리멘터				
+//Elementor				
 #define	MTI_ELE_FIRE_CASTING01			1160
 #define	MTI_ELE_FIRE_CASTING02			1161
 #define	MTI_ELE_FIRE_CASTING03			1162
@@ -1622,7 +1622,7 @@ MMI 메뉴 종료
 #define	MTI_ELE_MULTI_CASTING02			1176
 #define	MTI_ELE_MULTI_CASTING03			1177
 
-//아크로뱃
+//Acrobat
 #define	MTI_ACR_SUP_CASTING01			1178
 #define	MTI_ACR_BOW_JUNKBOW01			1179
 #define	MTI_ACR_BOW_AIMEDSHOT01			1180
@@ -1638,7 +1638,7 @@ MMI 메뉴 종료
 #define	MTI_ACR_YOYO_PULLING01			1190
 #define MTI_ACR_YOYO_COUNTER02			1205
 
-//제스터
+//Jester
 #define	MTI_JST_SUP_CRITICALSWING01		1191
 #define	MTI_JST_SUP_ENCHANT				1192
 #define	MTI_JST_YOYO_BACKSTAB01			1193
@@ -1646,7 +1646,7 @@ MMI 메뉴 종료
 #define	MTI_JST_YOYO_ESCAPE01			1195
 #define	MTI_JST_YOYO_VATALSTAB01		1196
 
-//레인저
+//Ranger
 #define	MTI_RAG_SUP_FASTATTACK01		1197
 #define	MTI_RAG_BOW_ICEARROW01			1198
 #define	MTI_RAG_BOW_FLAMEARROW01		1199
@@ -1656,9 +1656,9 @@ MMI 메뉴 종료
 #define	MTI_RAG_SUP_NATURE01			1203
 #define	MTI_RAG_BOW_TRIPLESHOT01		1204
 
-//3차 전직 클래스 스킬
+//3rd Job Class Skills
 
-//로드템플러
+//Lord Templar
 #define	MTI_LORDK_SUP_TEMPLARPULLING01	1235
 #define	MTI_LORDK_ONE_GRANDRAGE01		1236
 #define	MTI_LORDK_ONE_SHILDSTRIKE01		1237
@@ -1666,26 +1666,26 @@ MMI 메뉴 종료
 #define	MTI_LORDK_SUP_HOLYARMOR01		1239
 #define	MTI_LORDK_TWO_SCOPESTRIKE01		1240
 
-//스톰블레이드
+//Storm Blade
 #define	MTI_STORMB_DOUBLE_CROSSOFBLOOD01	1241
 #define	MTI_STORMB_DOUBLE_CROSSOFBLOOD02	1242
 #define	MTI_STORMB_DOUBLE_STORMBLASTE01		1243
 #define	MTI_STORMB_DOUBLE_HOLDINGSTORM01	1244
 #define	MTI_STORMB_DOUBLE_POWERINCREASE01	1245
 
-//크랙슈터
+//Crackshooter
 #define	MTI_CRA_BOW_RANGESTRIKE01			1246
 #define	MTI_CRA_SUP_POWERINCREASE01			1247
 #define	MTI_CRA_SUP_CONTROLINCREASE01		1248
 #define	MTI_CRA_SUP_HAWKEYE01				1249
 
-//윈드러커
+//Windlurker
 #define	MTI_WINDL_YOYO_MADHURRICANE01		1250
 #define	MTI_WINDL_YOYO_EVASIONINCREASE01	1251
 #define	MTI_WINDL_YOYO_CONTROLINCREASE01	1252
 #define	MTI_WINDL_YOYO_BACKSTEP01			1253
 
-//플로리스트
+//Florist
 #define	MTI_FLO_HEAL_PLAYEROFTHEREVIVAL01		1254
 #define	MTI_FLO_HEAL_PLAYEROFTHEREVIVAL02		1255
 #define	MTI_FLO_HEAL_PLAYEROFTHEREVIVAL03		1256
@@ -1705,7 +1705,7 @@ MMI 메뉴 종료
 #define	MTI_FLO_SUP_FETTERS02					1270
 #define	MTI_FLO_SUP_FETTERS03					1271
 
-//포스마스터
+//Forcemaster
 #define	MTI_FORCEM_SUP_AURORAOFTHERAGE01		1272
 #define	MTI_FORCEM_SUP_AURORAOFTHERAGE02		1273
 #define	MTI_FORCEM_SUP_AURORAOFTHERAGE03		1274
@@ -1719,7 +1719,7 @@ MMI 메뉴 종료
 #define	MTI_FORCEM_SUP_AURORAOFTHEMAD02			1282
 #define	MTI_FORCEM_SUP_AURORAOFTHEMAD03			1283
 
-//멘탈리스트
+//Mentalist
 #define	MTI_MENT_PSY_DARKNESSSCREAM01		1284
 #define	MTI_MENT_PSY_DARKNESSSCREAM02		1285
 #define	MTI_MENT_PSY_DARKNESSSCREAM03		1286
@@ -1736,7 +1736,7 @@ MMI 메뉴 종료
 #define	MTI_MENT_PSY_SPEEDDECREASE02		1297
 #define	MTI_MENT_PSY_SPEEDDECREASE03		1298
 
-//엘리멘탈로드
+//Elemental Lord
 #define	MTI_ELE_MULTI_THUNDERBOLTS01		1299
 #define	MTI_ELE_MULTI_THUNDERBOLTS02		1300
 #define	MTI_ELE_MULTI_THUNDERBOLTS03		1301
@@ -1751,7 +1751,7 @@ MMI 메뉴 종료
 #define	MTI_ELE_MULTI_SLEEPING03			1310
 
 
-//크랙슈터 크로스보우 
+//Crackshooter Crossbow 
 
 #define	MTI_ACR_SUP_BOWMASTER_CRA			1378
 #define	MTI_ACR_BOW_JUNKBOW01_CRA			1379
@@ -1777,7 +1777,7 @@ MMI 메뉴 종료
 
 
 
-//날개모션
+//Wing Motion
 #define	MTI_FSTAND1_D				1206
 #define	MTI_FIDLE1_D				1207
 #define	MTI_FIDLE2_D				1208
@@ -1792,7 +1792,7 @@ MMI 메뉴 종료
 #define MTI_FATK2_D				1217
 #define MTI_FATK3_D				1218
 
-//유럽 신규 자동차 
+//Europe New Car 
 
 #define	MTI_GENFSTAND1_D				1223
 #define	MTI_GENFLTURN1_D				1226
@@ -1802,7 +1802,7 @@ MMI 메뉴 종료
 #define	MTI_GENFATK1_D					1233
 #define	MTI_GENFATK2_D					1234
 
-//동물 탈 것
+//Animal Mounts
 #define	MTI_FSTAND1_F						1457
 #define	MTI_GENFLTURN1_F					1460
 #define	MTI_GENFRTURN1_F					1462

@@ -1,4 +1,4 @@
-// 레벨, 디파인, 아이템명, 확률
+// Level, Define, Item name, Probability
 2	II_ARM_M_VAG_SUIT01	"코튼 슈트"	1
 2	II_ARM_M_VAG_GAUNTLET01	"코튼 건틀렛"	1
 2	II_ARM_M_VAG_BOOTS01	"코튼 부츠"	1

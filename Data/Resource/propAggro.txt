@@ -1,23 +1,23 @@
-// 보정치 : 몬스터MAX HP의 비율
+// Correction value : ratio of monster MAX HP
 
 
 NORMAL_AGGRO
 {
-	BUFF_AGGRO_RATE		= 3		//버프 어그로 보정치%	 		
-	DEBUFF_AGGRO_RATE		= 10		//디버프 어그로 보정치% 	
-	FIRST_ATTACK_AGGRO_RATE 	= 5		//최초 공격자 어그로 보정치%
-	FIRST_TARGET_AGGRO_RATE 	= 1		//최초 목표 어그로 보정치%
+	BUFF_AGGRO_RATE		= 3		//Buff aggro correction %	 		
+	DEBUFF_AGGRO_RATE		= 10		//Debuff aggro correction % 	
+	FIRST_ATTACK_AGGRO_RATE 	= 5		//First attacker aggro correction %
+	FIRST_TARGET_AGGRO_RATE 	= 1		//First target aggro correction %
 
-	HEAL_RATE			= 10		//오버힐 어그로 보정치%
+	HEAL_RATE			= 10		//Overheal aggro correction %
 
-	SINGLE_HEAL_DICE			= 1		//일반힐 주사위%
-	GROUP_HEAL_DICE			= 3		//그룹힐 주사위%
-	OVER_HEAL_ADDISION_DICE		= 2		//오버힐 주사위%
+	SINGLE_HEAL_DICE			= 1		//Normal heal dice %
+	GROUP_HEAL_DICE			= 3		//Group heal dice %
+	OVER_HEAL_ADDISION_DICE		= 2		//Overheal dice %
 
 
-	// 스킬 어그로 하드 코딩???
-	"SI_LOD_SUP_ANGER"		= 5		//로드 템플러 : 적대치 증폭 스킬 보정치%
-	"SI_LOD_SUP_PULLING"		= 3		//로드 템플러 : 풀링 스킬 보정치%
+	// Skill aggro hard coding???
+	"SI_LOD_SUP_ANGER"		= 5		//Lord Templar : Hostility amplification skill correction %
+	"SI_LOD_SUP_PULLING"		= 3		//Lord Templar : Pulling skill correction %
 }
 
 
@@ -35,7 +35,7 @@ SINGLE_AGGRO
 	OVER_HEAL_ADDISION_DICE		= 0	
 
 
-	// 스킬 어그로 하드 코딩???
+	// Skill aggro hard coding???
 	"SI_LOD_SUP_ANGER"		= 0	
 	"SI_LOD_SUP_PULLING"		= 0	
 

@@ -1,4 +1,4 @@
-//이름	승수	설명
+//Name Wins Description
 //dwTonement	bVictory	dwVictory
 "16강"	2	"3판 2승제"
 "8강"	3	"5판 3승제"

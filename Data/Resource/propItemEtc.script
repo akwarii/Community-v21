@@ -1,15 +1,15 @@
 ﻿// Ex
 /*
-Piercing 아이템 dwID
+Piercing Item dwID
 {
-	DST_ ...	적용값(%)
+	DST_ ... Application Value (%)
 	...
 	...
 }
 */
 
 
-//불계열 카드
+//Fire Type Card
 Piercing II_GEN_MAT_ELE_CANDLE
 {
 	DST_HP_MAX_RATE		2
@@ -45,7 +45,7 @@ Piercing II_GEN_MAT_ELE_PIERCECARD_15_VOLCANO
 	DST_HP_MAX_RATE		15
 }
 
-//물계열 카드
+//Water Type Card
 Piercing II_GEN_MAT_ELE_RAIN
 {
 	DST_MP_MAX_RATE		2
@@ -81,7 +81,7 @@ Piercing II_GEN_MAT_ELE_PIERCECARD_15_OCEAN
 	DST_MP_MAX_RATE		15
 }
 
-//전기
+//Electricity
 Piercing II_GEN_MAT_ELE_SPARK                
 {
 	DST_ATKPOWER_RATE	2
@@ -117,7 +117,7 @@ Piercing II_GEN_MAT_ELE_PIERCECARD_15_LIGHTING
 	DST_ATKPOWER_RATE	15
 }
 
-//땅 계열 카드
+//Earth Type Card
 Piercing II_GEN_MAT_ELE_SAND              
 {
 	DST_ADJDEF_RATE		2
@@ -153,7 +153,7 @@ Piercing II_GEN_MAT_ELE_PIERCECARD_15_EARTHQUAKE
 	DST_ADJDEF_RATE		15
 }
 
-//바람 계열 카드
+//Wind Type Card
 Piercing II_GEN_MAT_ELE_BREEZE              
 {
 	DST_FP_MAX_RATE		2
@@ -188,7 +188,7 @@ Piercing II_GEN_MAT_ELE_PIERCECARD_15_VACCUM
 	DST_FP_MAX_RATE		15
 }
 
-// 12차 무기 피어싱 카드 옵션
+// 12th Update Weapon Piercing Card Options
 Piercing II_GEN_MAT_ELE_RAINATKD
 {
 	DST_INT 2
@@ -534,7 +534,7 @@ Piercing II_GEN_MAP_ELE_ALL_STATE_1
 	DST_STAT_ALLUP			2
 }
 
-// 22차 피어싱 아이템
+// 22nd Update Piercing Items
 Piercing II_GEN_MAT_ELE_PIERCECARD_SR_WATER
 {
 	DST_INT 18
@@ -730,21 +730,21 @@ Piercing	II_SYS_SYS_SCR_BARUNARUNE07_STA
 // seghope - PIERCING_CARD_ITEM End
 
 /* 
-세트아이템
+Set Items
 
 SetItem		1	IDS_PROPITEMETC_INC_000000 
 {
 	Elem
 	{
-		II_용맹의_투구		PARTS_CAP
-		II_용맹의_갑옷		PARTS_UPPER_BODY
+		II_Valor_Helmet PARTS_CAP
+		II_Valor_Armor PARTS_UPPER_BODY
 		...	
 	}
 	Avail
 	{
-		DST_	수치	1
-		DST_	수치	1
-		DST_	수치	3
+		DST_ Value 1
+		DST_ Value 1
+		DST_ Value 3
 		...
 	}
 }
@@ -3511,7 +3511,7 @@ SetItem		205	IDS_PROPITEMETC_INC_000205
 	}
 }
 
-SetItem		206	IDS_PROPITEMETC_INC_000206    // 베가 액세서리 세트
+SetItem		206	IDS_PROPITEMETC_INC_000206    // Vega Accessory Set
 {
 	Elem
 	{
@@ -3532,7 +3532,7 @@ SetItem		206	IDS_PROPITEMETC_INC_000206    // 베가 액세서리 세트
 	}
 }
 
-SetItem		207	IDS_PROPITEMETC_INC_000207    // 크리스마스의 축복 세트
+SetItem		207	IDS_PROPITEMETC_INC_000207    // Christmas Blessing Set
 {
 	Elem
 	{
@@ -3556,7 +3556,7 @@ SetItem		207	IDS_PROPITEMETC_INC_000207    // 크리스마스의 축복 세트
 }
 
 
-SetItem		208	IDS_PROPITEMETC_INC_000208    //발렌타인데이 세트
+SetItem		208	IDS_PROPITEMETC_INC_000208    //Valentine's Day Set
 {
 	Elem
 	{
@@ -3574,7 +3574,7 @@ SetItem		208	IDS_PROPITEMETC_INC_000208    //발렌타인데이 세트
 	}
 }
 
-SetItem		209	IDS_PROPITEMETC_INC_000209    // 2013 크리스마스 선물 악세서리 박스
+SetItem		209	IDS_PROPITEMETC_INC_000209    // 2013 Christmas Gift Accessory Box
 {
 	Elem
 	{
@@ -3856,7 +3856,7 @@ SetItem		224	IDS_PROPITEMETC_INC_000228
 		DST_SPELL_RATE		5	4
 	}				
 }					
-SetItem		225	IDS_PROPITEMETC_INC_000229	//대만 크리스마스 의상 남자
+SetItem		225	IDS_PROPITEMETC_INC_000229	//Taiwan Christmas Costume Male
 {					
 	Elem				
 	{				
@@ -3873,7 +3873,7 @@ SetItem		225	IDS_PROPITEMETC_INC_000229	//대만 크리스마스 의상 남자
 		DST_ADJ_HITRATE		5	4
 	}				
 }					
-SetItem		226	IDS_PROPITEMETC_INC_000230	//대만 크리스마스 의상 여자
+SetItem		226	IDS_PROPITEMETC_INC_000230	//Taiwan Christmas Costume Female
 {					
 	Elem				
 	{				
@@ -3891,7 +3891,7 @@ SetItem		226	IDS_PROPITEMETC_INC_000230	//대만 크리스마스 의상 여자
 	}				
 }					
 
-SetItem		227	IDS_PROPITEMETC_INC_000231	// 2015 크리스마스 만찬 악세서리 세트
+SetItem		227	IDS_PROPITEMETC_INC_000231	// 2015 Christmas Feast Accessory Set
 {
 	Elem
 	{
@@ -3911,7 +3911,7 @@ SetItem		227	IDS_PROPITEMETC_INC_000231	// 2015 크리스마스 만찬 악세서
 	}
 }
 
-SetItem		228	IDS_PROPITEMETC_INC_000232	//2015 겨울 의상 세트 여자
+SetItem		228	IDS_PROPITEMETC_INC_000232	//2015 Winter Costume Set Female
 {
 	Elem
 	{
@@ -3929,7 +3929,7 @@ SetItem		228	IDS_PROPITEMETC_INC_000232	//2015 겨울 의상 세트 여자
 		DST_STAT_ALLUP	5	5
 	}
 }
-SetItem		229	IDS_PROPITEMETC_INC_000233	//2015 겨울 의상 세트 남자
+SetItem		229	IDS_PROPITEMETC_INC_000233	//2015 Winter Costume Set Male
 {
 	Elem
 	{
@@ -3947,7 +3947,7 @@ SetItem		229	IDS_PROPITEMETC_INC_000233	//2015 겨울 의상 세트 남자
 		DST_STAT_ALLUP	5	5
 	}
 }
-SetItem		230	IDS_PROPITEMETC_INC_000234	//2016 닌자 세트(남) 대만요청
+SetItem		230	IDS_PROPITEMETC_INC_000234	//2016 Ninja Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -3964,7 +3964,7 @@ SetItem		230	IDS_PROPITEMETC_INC_000234	//2016 닌자 세트(남) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		231	IDS_PROPITEMETC_INC_000235	//2016 닌자 세트(여) 대만요청
+SetItem		231	IDS_PROPITEMETC_INC_000235	//2016 Ninja Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -3981,7 +3981,7 @@ SetItem		231	IDS_PROPITEMETC_INC_000235	//2016 닌자 세트(여) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		232	IDS_PROPITEMETC_INC_000236	//2016 사무라이 세트(남) 대만요청
+SetItem		232	IDS_PROPITEMETC_INC_000236	//2016 Samurai Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -3998,7 +3998,7 @@ SetItem		232	IDS_PROPITEMETC_INC_000236	//2016 사무라이 세트(남) 대만�
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		233	IDS_PROPITEMETC_INC_000237	//2016 사무라이 세트(여) 대만요청
+SetItem		233	IDS_PROPITEMETC_INC_000237	//2016 Samurai Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -4015,7 +4015,7 @@ SetItem		233	IDS_PROPITEMETC_INC_000237	//2016 사무라이 세트(여) 대만�
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		234	IDS_PROPITEMETC_INC_000238	//2016 설빔 세트(남) 대만요청
+SetItem		234	IDS_PROPITEMETC_INC_000238	//2016 New Year Outfit Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -4032,7 +4032,7 @@ SetItem		234	IDS_PROPITEMETC_INC_000238	//2016 설빔 세트(남) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		235	IDS_PROPITEMETC_INC_000239	//2016 설빔 세트(여) 대만요청
+SetItem		235	IDS_PROPITEMETC_INC_000239	//2016 New Year Outfit Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -4049,7 +4049,7 @@ SetItem		235	IDS_PROPITEMETC_INC_000239	//2016 설빔 세트(여) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		236	IDS_PROPITEMETC_INC_000240	//2016 스위티 세트(남) 대만요청
+SetItem		236	IDS_PROPITEMETC_INC_000240	//2016 Sweetie Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -4066,7 +4066,7 @@ SetItem		236	IDS_PROPITEMETC_INC_000240	//2016 스위티 세트(남) 대만요�
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		237	IDS_PROPITEMETC_INC_000241	//2016 스위티 세트(여) 대만요청
+SetItem		237	IDS_PROPITEMETC_INC_000241	//2016 Sweetie Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -4083,7 +4083,7 @@ SetItem		237	IDS_PROPITEMETC_INC_000241	//2016 스위티 세트(여) 대만요�
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		238	IDS_PROPITEMETC_INC_000242	//2016 웨딩세트(남) 대만요청
+SetItem		238	IDS_PROPITEMETC_INC_000242	//2016 Wedding Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -4100,7 +4100,7 @@ SetItem		238	IDS_PROPITEMETC_INC_000242	//2016 웨딩세트(남) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		239	IDS_PROPITEMETC_INC_000243	//2016 웨딩 세트(여) 대만요청
+SetItem		239	IDS_PROPITEMETC_INC_000243	//2016 Wedding Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -4117,7 +4117,7 @@ SetItem		239	IDS_PROPITEMETC_INC_000243	//2016 웨딩 세트(여) 대만요청
 		DST_SPELL_RATE	5	4
 	}
 }
-SetItem		240	IDS_PROPITEMETC_INC_000244	//2016 삼바 세트(남) 대만요청
+SetItem		240	IDS_PROPITEMETC_INC_000244	//2016 Samba Set (Male) Taiwan Request
 {
 	Elem
 	{
@@ -4134,7 +4134,7 @@ SetItem		240	IDS_PROPITEMETC_INC_000244	//2016 삼바 세트(남) 대만요청
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		241	IDS_PROPITEMETC_INC_000245	//2016 삼바 세트(여) 대만요청
+SetItem		241	IDS_PROPITEMETC_INC_000245	//2016 Samba Set (Female) Taiwan Request
 {
 	Elem
 	{
@@ -4151,7 +4151,7 @@ SetItem		241	IDS_PROPITEMETC_INC_000245	//2016 삼바 세트(여) 대만요청
 		DST_ADJ_HITRATE	5	4
 	}
 }
-SetItem		242	IDS_PROPITEMETC_INC_000246	//2016신년이벤트 마드리갈 투어 설빔의상세트(남)
+SetItem		242	IDS_PROPITEMETC_INC_000246	//2016 New Year Event Madrigal Tour New Year Outfit Set (Male)
 {
 	Elem
 	{
@@ -4169,7 +4169,7 @@ SetItem		242	IDS_PROPITEMETC_INC_000246	//2016신년이벤트 마드리갈 투�
 		DST_ADJDEF_RATE		5	5
 	}
 }
-SetItem		243	IDS_PROPITEMETC_INC_000247	//2016신년이벤트 마드리갈 투어 설빔의상세트(여)
+SetItem		243	IDS_PROPITEMETC_INC_000247	//2016 New Year Event Madrigal Tour New Year Outfit Set (Female)
 {
 	Elem
 	{
@@ -4190,7 +4190,7 @@ SetItem		243	IDS_PROPITEMETC_INC_000247	//2016신년이벤트 마드리갈 투�
 
 
 
-SetItem		244	IDS_PROPITEMETC_INC_000248	//블러디 나이트(남) 세트(30일)
+SetItem		244	IDS_PROPITEMETC_INC_000248	//Bloody Knight (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4208,7 +4208,7 @@ SetItem		244	IDS_PROPITEMETC_INC_000248	//블러디 나이트(남) 세트(30일)
 	}
 }
 
-SetItem		245	IDS_PROPITEMETC_INC_000249	//블러디 나이트(여) 세트(30일)
+SetItem		245	IDS_PROPITEMETC_INC_000249	//Bloody Knight (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4226,7 +4226,7 @@ SetItem		245	IDS_PROPITEMETC_INC_000249	//블러디 나이트(여) 세트(30일)
 	}
 }
 
-SetItem		246	IDS_PROPITEMETC_INC_000250	//블러디 블레이드(남) 세트(30일)
+SetItem		246	IDS_PROPITEMETC_INC_000250	//Bloody Blade (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4245,7 +4245,7 @@ SetItem		246	IDS_PROPITEMETC_INC_000250	//블러디 블레이드(남) 세트(30�
 	}
 }
 
-SetItem		247	IDS_PROPITEMETC_INC_000251	//블러디 블레이드(여) 세트(30일)
+SetItem		247	IDS_PROPITEMETC_INC_000251	//Bloody Blade (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4263,7 +4263,7 @@ SetItem		247	IDS_PROPITEMETC_INC_000251	//블러디 블레이드(여) 세트(30�
 	}
 }
 
-SetItem		248	IDS_PROPITEMETC_INC_000252	//블러디 제스터(남) 세트(30일)
+SetItem		248	IDS_PROPITEMETC_INC_000252	//Bloody Jester (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4281,7 +4281,7 @@ SetItem		248	IDS_PROPITEMETC_INC_000252	//블러디 제스터(남) 세트(30일)
 	}
 }
 
-SetItem		249	IDS_PROPITEMETC_INC_000253	//블러디 제스터(여) 세트(30일)
+SetItem		249	IDS_PROPITEMETC_INC_000253	//Bloody Jester (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4299,7 +4299,7 @@ SetItem		249	IDS_PROPITEMETC_INC_000253	//블러디 제스터(여) 세트(30일)
 	}
 }
 
-SetItem		250	IDS_PROPITEMETC_INC_000254	//블러디 레인저(남) 세트(30일)
+SetItem		250	IDS_PROPITEMETC_INC_000254	//Bloody Ranger (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4317,7 +4317,7 @@ SetItem		250	IDS_PROPITEMETC_INC_000254	//블러디 레인저(남) 세트(30일)
 	}
 }
 
-SetItem		251	IDS_PROPITEMETC_INC_000255	//블러디 레인저(여) 세트(30일)
+SetItem		251	IDS_PROPITEMETC_INC_000255	//Bloody Ranger (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4335,7 +4335,7 @@ SetItem		251	IDS_PROPITEMETC_INC_000255	//블러디 레인저(여) 세트(30일)
 	}
 }
 
-SetItem		252	IDS_PROPITEMETC_INC_000256	//블러디 링마스터(남) 세트(30일)
+SetItem		252	IDS_PROPITEMETC_INC_000256	//Bloody Ringmaster (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4353,7 +4353,7 @@ SetItem		252	IDS_PROPITEMETC_INC_000256	//블러디 링마스터(남) 세트(30�
 	}
 }
 
-SetItem		253	IDS_PROPITEMETC_INC_000257	//블러디 링마스터(여) 세트(30일)
+SetItem		253	IDS_PROPITEMETC_INC_000257	//Bloody Ringmaster (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4371,7 +4371,7 @@ SetItem		253	IDS_PROPITEMETC_INC_000257	//블러디 링마스터(여) 세트(30�
 	}
 }
 
-SetItem		254	IDS_PROPITEMETC_INC_000258	//블러디 빌포스터(남) 세트(30일)
+SetItem		254	IDS_PROPITEMETC_INC_000258	//Bloody Billposter (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4389,7 +4389,7 @@ SetItem		254	IDS_PROPITEMETC_INC_000258	//블러디 빌포스터(남) 세트(30�
 	}
 }
 
-SetItem		256	IDS_PROPITEMETC_INC_000259	//블러디 빌포스터(여) 세트(30일)
+SetItem		256	IDS_PROPITEMETC_INC_000259	//Bloody Billposter (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4407,7 +4407,7 @@ SetItem		256	IDS_PROPITEMETC_INC_000259	//블러디 빌포스터(여) 세트(30�
 	}
 }
 
-SetItem		257	IDS_PROPITEMETC_INC_000260	//블러디 사이키퍼(남) 세트(30일)
+SetItem		257	IDS_PROPITEMETC_INC_000260	//Bloody Psykeeper (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4425,7 +4425,7 @@ SetItem		257	IDS_PROPITEMETC_INC_000260	//블러디 사이키퍼(남) 세트(30�
 	}
 }
 
-SetItem		258	IDS_PROPITEMETC_INC_000261	//블러디 사이키퍼(여) 세트(30일)
+SetItem		258	IDS_PROPITEMETC_INC_000261	//Bloody Psykeeper (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4443,7 +4443,7 @@ SetItem		258	IDS_PROPITEMETC_INC_000261	//블러디 사이키퍼(여) 세트(30�
 	}
 }
 
-SetItem		259	IDS_PROPITEMETC_INC_000262	//블러디 엘리멘터(남) 세트(30일)
+SetItem		259	IDS_PROPITEMETC_INC_000262	//Bloody Elementor (Male) Set (30 days)
 {
 	Elem
 	{
@@ -4461,7 +4461,7 @@ SetItem		259	IDS_PROPITEMETC_INC_000262	//블러디 엘리멘터(남) 세트(30�
 	}
 }
 
-SetItem		260	IDS_PROPITEMETC_INC_000263	//블러디 엘리멘터(여) 세트(30일)
+SetItem		260	IDS_PROPITEMETC_INC_000263	//Bloody Elementor (Female) Set (30 days)
 {
 	Elem
 	{
@@ -4479,7 +4479,7 @@ SetItem		260	IDS_PROPITEMETC_INC_000263	//블러디 엘리멘터(여) 세트(30�
 	}
 }
 
-SetItem		261	IDS_PROPITEMETC_INC_000264	//드라이어드 나이트(남) 세트
+SetItem		261	IDS_PROPITEMETC_INC_000264	//Dryad Knight (Male) Set
 {
 	Elem
 	{
@@ -4501,7 +4501,7 @@ SetItem		261	IDS_PROPITEMETC_INC_000264	//드라이어드 나이트(남) 세트
 	}
 }
 
-SetItem		262	IDS_PROPITEMETC_INC_000265	//드라이어드 나이트(여) 세트
+SetItem		262	IDS_PROPITEMETC_INC_000265	//Dryad Knight (Female) Set
 {
 	Elem
 	{
@@ -4523,7 +4523,7 @@ SetItem		262	IDS_PROPITEMETC_INC_000265	//드라이어드 나이트(여) 세트
 	}
 }
 
-SetItem		263	IDS_PROPITEMETC_INC_000266	//드라이어드 블레이드(남) 세트
+SetItem		263	IDS_PROPITEMETC_INC_000266	//Dryad Blade (Male) Set
 {
 	Elem
 	{
@@ -4544,7 +4544,7 @@ SetItem		263	IDS_PROPITEMETC_INC_000266	//드라이어드 블레이드(남) 세�
 	}
 }
 
-SetItem		264	IDS_PROPITEMETC_INC_000267	//드라이어드 블레이드(여) 세트
+SetItem		264	IDS_PROPITEMETC_INC_000267	//Dryad Blade (Female) Set
 {
 	Elem
 	{
@@ -4565,7 +4565,7 @@ SetItem		264	IDS_PROPITEMETC_INC_000267	//드라이어드 블레이드(여) 세�
 	}
 }
 
-SetItem		265	IDS_PROPITEMETC_INC_000268	//드라이어드 제스터(남) 세트
+SetItem		265	IDS_PROPITEMETC_INC_000268	//Dryad Jester (Male) Set
 {
 	Elem
 	{
@@ -4587,7 +4587,7 @@ SetItem		265	IDS_PROPITEMETC_INC_000268	//드라이어드 제스터(남) 세트
 	}
 }
 
-SetItem		266	IDS_PROPITEMETC_INC_000269	//드라이어드 제스터(여) 세트
+SetItem		266	IDS_PROPITEMETC_INC_000269	//Dryad Jester (Female) Set
 {
 	Elem
 	{
@@ -4609,7 +4609,7 @@ SetItem		266	IDS_PROPITEMETC_INC_000269	//드라이어드 제스터(여) 세트
 	}
 }
 
-SetItem		267	IDS_PROPITEMETC_INC_000270	//드라이어드 레인저(남) 세트
+SetItem		267	IDS_PROPITEMETC_INC_000270	//Dryad Ranger (Male) Set
 {
 	Elem
 	{
@@ -4631,7 +4631,7 @@ SetItem		267	IDS_PROPITEMETC_INC_000270	//드라이어드 레인저(남) 세트
 	}
 }
 
-SetItem		268	IDS_PROPITEMETC_INC_000271	//드라이어드 레인저(여) 세트
+SetItem		268	IDS_PROPITEMETC_INC_000271	//Dryad Ranger (Female) Set
 {
 	Elem
 	{
@@ -4653,7 +4653,7 @@ SetItem		268	IDS_PROPITEMETC_INC_000271	//드라이어드 레인저(여) 세트
 	}
 }
 
-SetItem		269	IDS_PROPITEMETC_INC_000272	//드라이어드 링마스터(남) 세트
+SetItem		269	IDS_PROPITEMETC_INC_000272	//Dryad Ringmaster (Male) Set
 {
 	Elem
 	{
@@ -4675,7 +4675,7 @@ SetItem		269	IDS_PROPITEMETC_INC_000272	//드라이어드 링마스터(남) 세�
 	}
 }
 
-SetItem		270	IDS_PROPITEMETC_INC_000273	//드라이어드 링마스터(여) 세트
+SetItem		270	IDS_PROPITEMETC_INC_000273	//Dryad Ringmaster (Female) Set
 {
 	Elem
 	{
@@ -4697,7 +4697,7 @@ SetItem		270	IDS_PROPITEMETC_INC_000273	//드라이어드 링마스터(여) 세�
 	}
 }
 
-SetItem		271	IDS_PROPITEMETC_INC_000274	//드라이어드 빌포스터(남) 세트
+SetItem		271	IDS_PROPITEMETC_INC_000274	//Dryad Billposter (Male) Set
 {
 	Elem
 	{
@@ -4719,7 +4719,7 @@ SetItem		271	IDS_PROPITEMETC_INC_000274	//드라이어드 빌포스터(남) 세�
 	}
 }
 
-SetItem		272	IDS_PROPITEMETC_INC_000275	//드라이어드 빌포스터(여) 세트
+SetItem		272	IDS_PROPITEMETC_INC_000275	//Dryad Billposter (Female) Set
 {
 	Elem
 	{
@@ -4741,7 +4741,7 @@ SetItem		272	IDS_PROPITEMETC_INC_000275	//드라이어드 빌포스터(여) 세�
 	}
 }
 
-SetItem		273	IDS_PROPITEMETC_INC_000276	//드라이어드 사이키퍼(남) 세트
+SetItem		273	IDS_PROPITEMETC_INC_000276	//Dryad Psykeeper (Male) Set
 {
 	Elem
 	{
@@ -4763,7 +4763,7 @@ SetItem		273	IDS_PROPITEMETC_INC_000276	//드라이어드 사이키퍼(남) 세�
 	}
 }
 
-SetItem		274	IDS_PROPITEMETC_INC_000277	//드라이어드 사이키퍼(여) 세트
+SetItem		274	IDS_PROPITEMETC_INC_000277	//Dryad Psykeeper (Female) Set
 {
 	Elem
 	{
@@ -4785,7 +4785,7 @@ SetItem		274	IDS_PROPITEMETC_INC_000277	//드라이어드 사이키퍼(여) 세�
 	}
 }
 
-SetItem		275	IDS_PROPITEMETC_INC_000278	//드라이어드 엘리멘터(남) 세트
+SetItem		275	IDS_PROPITEMETC_INC_000278	//Dryad Elementor (Male) Set
 {
 	Elem
 	{
@@ -4807,7 +4807,7 @@ SetItem		275	IDS_PROPITEMETC_INC_000278	//드라이어드 엘리멘터(남) 세�
 	}
 }
 
-SetItem		276	IDS_PROPITEMETC_INC_000279	//드라이어드 엘리멘터(여) 세트
+SetItem		276	IDS_PROPITEMETC_INC_000279	//Dryad Elementor (Female) Set
 {
 	Elem
 	{
@@ -4830,7 +4830,7 @@ SetItem		276	IDS_PROPITEMETC_INC_000279	//드라이어드 엘리멘터(여) 세�
 }
 
 
-SetItem		277	IDS_PROPITEMETC_INC_000280	//영혼의 루비 세트
+SetItem		277	IDS_PROPITEMETC_INC_000280	//Soul Ruby Set
 {
 	Elem
 	{
@@ -4849,7 +4849,7 @@ SetItem		277	IDS_PROPITEMETC_INC_000280	//영혼의 루비 세트
 }
 
 
-SetItem		278	IDS_PROPITEMETC_INC_000281	//영혼의 에메랄드 세트
+SetItem		278	IDS_PROPITEMETC_INC_000281	//Soul Emerald Set
 {
 	Elem
 	{
@@ -4868,7 +4868,7 @@ SetItem		278	IDS_PROPITEMETC_INC_000281	//영혼의 에메랄드 세트
 }
 
 
-SetItem		279	IDS_PROPITEMETC_INC_000282	//영혼의 사파이어 세트
+SetItem		279	IDS_PROPITEMETC_INC_000282	//Soul Sapphire Set
 {
 	Elem
 	{
@@ -4886,7 +4886,7 @@ SetItem		279	IDS_PROPITEMETC_INC_000282	//영혼의 사파이어 세트
 	}
 }
 
-SetItem		280	IDS_PROPITEMETC_INC_000283	//영혼의 다이아몬드 세트
+SetItem		280	IDS_PROPITEMETC_INC_000283	//Soul Diamond Set
 {
 	Elem
 	{
@@ -4905,7 +4905,7 @@ SetItem		280	IDS_PROPITEMETC_INC_000283	//영혼의 다이아몬드 세트
 }
 
 
-SetItem		281	IDS_PROPITEMETC_INC_000284	//퍼플 유카타 세트(여)
+SetItem		281	IDS_PROPITEMETC_INC_000284	//Purple Yukata Set (Female)
 {
 	Elem
 	{
@@ -4923,7 +4923,7 @@ SetItem		281	IDS_PROPITEMETC_INC_000284	//퍼플 유카타 세트(여)
 	}
 }
 
-SetItem		282	IDS_PROPITEMETC_INC_000285	//블루 유카타 세트(남)
+SetItem		282	IDS_PROPITEMETC_INC_000285	//Blue Yukata Set (Male)
 {
 	Elem
 	{
@@ -4941,7 +4941,7 @@ SetItem		282	IDS_PROPITEMETC_INC_000285	//블루 유카타 세트(남)
 	}
 }
 
-SetItem		283	IDS_PROPITEMETC_INC_000286    // 엔젤 악세서리 세트
+SetItem		283	IDS_PROPITEMETC_INC_000286    // Angel Accessory Set
 {
 	Elem
 	{
@@ -4962,7 +4962,7 @@ SetItem		283	IDS_PROPITEMETC_INC_000286    // 엔젤 악세서리 세트
 	}
 }
 
-SetItem		284	IDS_PROPITEMETC_INC_000286    // 엔젤 악세서리 세트
+SetItem		284	IDS_PROPITEMETC_INC_000286    // Angel Accessory Set
 {
 	Elem
 	{
@@ -4982,7 +4982,7 @@ SetItem		284	IDS_PROPITEMETC_INC_000286    // 엔젤 악세서리 세트
 	}
 }
 
-SetItem		285	IDS_PROPITEMETC_INC_000287    // 엔젤 악세서리 세트 2017	
+SetItem		285	IDS_PROPITEMETC_INC_000287    // Angel Accessory Set 2017	
 {				
 	Elem			
 	{			
@@ -5003,7 +5003,7 @@ SetItem		285	IDS_PROPITEMETC_INC_000287    // 엔젤 악세서리 세트 2017
 	}			
 }				
 
-SetItem		286	IDS_PROPITEMETC_INC_000288	// 21차 신규 방어구 세트	
+SetItem		286	IDS_PROPITEMETC_INC_000288	// 21st Update New Armor Set	
 {					
 	Elem				
 	{				
@@ -5375,7 +5375,7 @@ SetItem		305	IDS_PROPITEMETC_INC_000307
 	}				
 }					
 
-// 대만 요청 2018 코스튬
+// Taiwan request 2018 costumes
 
 SetItem		306	IDS_PROPITEMETC_INC_000308		
 {					
@@ -6013,7 +6013,7 @@ SetItem		337	IDS_PROPITEMETC_INC_000339
 	}				
 }					
 			
-SetItem		338	IDS_PROPITEMETC_INC_000340	// 필리핀 요청 크리스마스 악세			
+SetItem		338	IDS_PROPITEMETC_INC_000340	// Philippines Request Christmas Accessories			
 {						
 	Elem					
 	{					
@@ -6056,7 +6056,7 @@ SetItem		339	IDS_PROPITEMETC_INC_000341
 	}					
 }						
 
-SetItem		340	IDS_PROPITEMETC_INC_000342	// 필리핀 요청 용왕 세트 7일	
+SetItem		340	IDS_PROPITEMETC_INC_000342	// Philippines Request Dragon King Set 7 Days	
 {					
 	Elem				
 	{				
@@ -6146,7 +6146,7 @@ SetItem		344	IDS_PROPITEMETC_INC_000346	// 2019 valentain
 	}
 }
 
-SetItem		345	IDS_PROPITEMETC_INC_000347	// 필리핀 요청 3월 세트	
+SetItem		345	IDS_PROPITEMETC_INC_000347	// Philippines Request March Set	
 {					
 	Elem				
 	{				
@@ -6237,7 +6237,7 @@ SetItem		349	IDS_PROPITEMETC_INC_000346	// 2019 valentain EU
 	}
 }
 
-SetItem		350	IDS_PROPITEMETC_INC_000351	// 태국 4월 신규 코스튬	
+SetItem		350	IDS_PROPITEMETC_INC_000351	// Thailand April new costumes	
 {					
 	Elem				
 	{				
@@ -6398,7 +6398,7 @@ SetItem		359	IDS_PROPITEMETC_INC_000360
 	}				
 }					
 
-SetItem		360	IDS_PROPITEMETC_INC_000361		// 필리핀 4월 코스튬
+SetItem		360	IDS_PROPITEMETC_INC_000361		// Philippines April Costume
 {					
 	Elem				
 	{				
@@ -6471,7 +6471,7 @@ SetItem		363	IDS_PROPITEMETC_INC_000364
 }					
 
 
-SetItem		364	IDS_PROPITEMETC_INC_000365	// 4월 태국 추가 의상	
+SetItem		364	IDS_PROPITEMETC_INC_000365	// April Thailand Additional Costume	
 {					
 	Elem				
 	{				
@@ -6653,7 +6653,7 @@ SetItem		373	IDS_PROPITEMETC_INC_000374
 	}				
 }					
 
-SetItem		374	IDS_PROPITEMETC_INC_000375	// 신규 용여왕 세트	
+SetItem		374	IDS_PROPITEMETC_INC_000375	// New Dragon Queen Set	
 {					
 	Elem				
 	{				
@@ -7023,7 +7023,7 @@ SetItem		391	IDS_PROPITEMETC_INC_000392
 	}				
 }					
 
-SetItem		392	IDS_PROPITEMETC_INC_000393		// 필리핀 8월 토너먼트
+SetItem		392	IDS_PROPITEMETC_INC_000393		// Philippines August tournament
 {					
 	Elem				
 	{				
@@ -7459,7 +7459,7 @@ SetItem		415	IDS_PROPITEMETC_INC_000416
 	}				
 }					
 
-SetItem		416	IDS_PROPITEMETC_INC_000417	// 한국 옥토버페스트 의상 세트
+SetItem		416	IDS_PROPITEMETC_INC_000417	// Korea Oktoberfest Costume Set
 {					
 	Elem				
 	{				
@@ -7495,7 +7495,7 @@ SetItem		417	IDS_PROPITEMETC_INC_000418
 	}				
 }	
 
-SetItem		418	IDS_PROPITEMETC_INC_000419		// 2019년 할로윈 이벤트
+SetItem		418	IDS_PROPITEMETC_INC_000419		// 2019 Halloween Event
 {					
 	Elem				
 	{				
@@ -7633,7 +7633,7 @@ SetItem		425	IDS_PROPITEMETC_INC_000426
 }					
 
 
-SetItem		426	IDS_PROPITEMETC_INC_000427	// 필리핀 PPXP 코스튬	
+SetItem		426	IDS_PROPITEMETC_INC_000427	// Philippines PPXP Costume	
 {					
 	Elem				
 	{				
@@ -7717,7 +7717,7 @@ SetItem		429	IDS_PROPITEMETC_INC_000430
 	}				
 }	
 
-SetItem		430	IDS_PROPITEMETC_INC_000431	// 2019 크리스마스 만찬 악세서리 세트	
+SetItem		430	IDS_PROPITEMETC_INC_000431	// 2019 Christmas Feast Accessory Set	
 {					
 	Elem				
 	{				
@@ -7739,7 +7739,7 @@ SetItem		430	IDS_PROPITEMETC_INC_000431	// 2019 크리스마스 만찬 악세서
 }
 		
 
-SetItem		431	IDS_PROPITEMETC_INC_000432	// 2019 필리핀 크리스마스		
+SetItem		431	IDS_PROPITEMETC_INC_000432	// 2019 Philippines Christmas		
 {					
 	Elem				
 	{				
@@ -8078,7 +8078,7 @@ SetItem		449	IDS_PROPITEMETC_INC_000450
 }					
 
 
-SetItem		450	IDS_PROPITEMETC_INC_000451	// 대만 신규 서버 코스튬	
+SetItem		450	IDS_PROPITEMETC_INC_000451	// Taiwan New Server Costume	
 {					
 	Elem				
 	{				
@@ -8242,7 +8242,7 @@ SetItem		457	IDS_PROPITEMETC_INC_000458
 	}				
 }					
 
-SetItem		458	IDS_PROPITEMETC_INC_000459	// 태국 2020 4월 코스튬	
+SetItem		458	IDS_PROPITEMETC_INC_000459	// Thailand 2020 April Costume	
 {					
 	Elem				
 	{				
@@ -8498,7 +8498,7 @@ SetItem		471	IDS_PROPITEMETC_INC_000472
 	}				
 }					
 
-SetItem		472	IDS_PROPITEMETC_INC_000473	// 한국 2020 부활절 세트		
+SetItem		472	IDS_PROPITEMETC_INC_000473	// Korea 2020 Easter Set		
 {					
 	Elem				
 	{				
@@ -8700,7 +8700,7 @@ SetItem		481	IDS_PROPITEMETC_INC_000482
 	}				
 }					
 
-SetItem		482	IDS_PROPITEMETC_INC_000483	// 메테오니커 의상	
+SetItem		482	IDS_PROPITEMETC_INC_000483	// Meteonyker costume	
 {					
 	Elem				
 	{				
@@ -8872,7 +8872,7 @@ SetItem		489	IDS_PROPITEMETC_INC_000490
 	}				
 }					
 
-SetItem		490	IDS_PROPITEMETC_INC_000491	// 2020 웨딩 이벤트	
+SetItem		490	IDS_PROPITEMETC_INC_000491	// 2020 Wedding Event	
 {					
 	Elem				
 	{				
@@ -8927,7 +8927,7 @@ SetItem		492	IDS_PROPITEMETC_INC_000493
 	}				
 }					
 
-SetItem		493	IDS_PROPITEMETC_INC_000494	// 대만 여름 만찬 세트	
+SetItem		493	IDS_PROPITEMETC_INC_000494	// Taiwan Summer Feast Set	
 {					
 	Elem				
 	{				
@@ -8946,7 +8946,7 @@ SetItem		493	IDS_PROPITEMETC_INC_000494	// 대만 여름 만찬 세트
 	}				
 }					
 
-SetItem		494	IDS_PROPITEMETC_INC_000495	// 대만 루돌프 세트	
+SetItem		494	IDS_PROPITEMETC_INC_000495	// Taiwan Rudolph Set	
 {					
 	Elem				
 	{				
@@ -8984,7 +8984,7 @@ SetItem		495	IDS_PROPITEMETC_INC_000496
 	}				
 }					
 
-SetItem		496	IDS_PROPITEMETC_INC_000497	// 2020 칠석 이벤트	
+SetItem		496	IDS_PROPITEMETC_INC_000497	// 2020 Qixi Event	
 {					
 	Elem				
 	{				
@@ -9140,7 +9140,7 @@ SetItem		504	IDS_PROPITEMETC_INC_000505
 	}				
 }					
 
-SetItem		505	IDS_PROPITEMETC_INC_000506	// 필리핀 카지노 이벤트	
+SetItem		505	IDS_PROPITEMETC_INC_000506	// Philippines Casino Event	
 {					
 	Elem				
 	{				
@@ -9323,7 +9323,7 @@ SetItem		514	IDS_PROPITEMETC_INC_000515
 }					
 
 
-SetItem		515	IDS_PROPITEMETC_INC_000516	// 필리핀 데빌 아머	
+SetItem		515	IDS_PROPITEMETC_INC_000516	// Philippines Devil Armor	
 {					
 	Elem				
 	{				
@@ -9832,7 +9832,7 @@ SetItem		541	IDS_PROPITEMETC_INC_000542
 	}				
 }					
 
-SetItem		542	IDS_PROPITEMETC_INC_000543	// 크리스마스 강화 요정	
+SetItem		542	IDS_PROPITEMETC_INC_000543	// Christmas Enhancement Fairy	
 {					
 	Elem				
 	{				
@@ -9906,7 +9906,7 @@ SetItem		544	IDS_PROPITEMETC_INC_000545
 	}				
 }					
 
-SetItem		545	IDS_PROPITEMETC_INC_000506	// 한국 유럽용 카지노 이벤트	
+SetItem		545	IDS_PROPITEMETC_INC_000506	// Korea Europe Casino Event	
 {					
 	Elem				
 	{				
@@ -9942,7 +9942,7 @@ SetItem		546	IDS_PROPITEMETC_INC_000507
 	}				
 }					
 
-SetItem		547	IDS_PROPITEMETC_INC_000546	// 유럽 복귀 이벤트
+SetItem		547	IDS_PROPITEMETC_INC_000546	// Europe Return Event
 {				
 	Elem			
 	{			
@@ -10085,7 +10085,7 @@ SetItem		554	IDS_PROPITEMETC_INC_000553
 	}				
 }					
 
-SetItem		555	IDS_PROPITEMETC_INC_000554		// 필리핀 프론트라이너 히어로 세트
+SetItem		555	IDS_PROPITEMETC_INC_000554		// Philippines Frontliner Hero Set
 {					
 	Elem				
 	{				
@@ -10127,7 +10127,7 @@ SetItem		556	IDS_PROPITEMETC_INC_000555
 	}				
 }					
 
-SetItem		557	IDS_PROPITEMETC_INC_000556		// 필리핀 자켓 세트
+SetItem		557	IDS_PROPITEMETC_INC_000556		// Philippines Jacket Set
 {					
 	Elem				
 	{				
@@ -10177,7 +10177,7 @@ SetItem		558	IDS_PROPITEMETC_INC_000557
 	}				
 }					
 
-SetItem		559	IDS_PROPITEMETC_INC_000558	// 2021 부활절 이벤트
+SetItem		559	IDS_PROPITEMETC_INC_000558	// 2021 Easter Event
 {				
 	Elem			
 	{			
@@ -10351,7 +10351,7 @@ SetItem		567	IDS_PROPITEMETC_INC_000566
 	}			
 }				
 
-SetItem		568	IDS_PROPITEMETC_INC_000567	// 보라 일본 이벤트	
+SetItem		568	IDS_PROPITEMETC_INC_000567	// Bora Japan Event	
 {					
 	Elem				
 	{				
@@ -10750,7 +10750,7 @@ SetItem		588	IDS_PROPITEMETC_INC_000410
 	}				
 }
 
-SetItem		589	IDS_PROPITEMETC_INC_000584	// 대만 9월 이벤트	
+SetItem		589	IDS_PROPITEMETC_INC_000584	// Taiwan September Event	
 {					
 	Elem				
 	{				
@@ -10771,7 +10771,7 @@ SetItem		589	IDS_PROPITEMETC_INC_000584	// 대만 9월 이벤트
 	}				
 }					
 
-SetItem		590	IDS_PROPITEMETC_INC_000585	// 대만 10월 이벤트
+SetItem		590	IDS_PROPITEMETC_INC_000585	// Taiwan October Event
 {				
 	Elem			
 	{			
@@ -10811,7 +10811,7 @@ SetItem		591	IDS_PROPITEMETC_INC_000586
 	}			
 }				
 
-SetItem		592	IDS_PROPITEMETC_INC_000587	// 대만 11월 이벤트	
+SetItem		592	IDS_PROPITEMETC_INC_000587	// Taiwan November Event	
 {					
 	Elem				
 	{				

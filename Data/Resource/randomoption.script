@@ -1,9 +1,9 @@
-// 모든 옵션은 1/1000000000(10억) 확률을 가진다.			
+// Every option has a probability out of 1/1000000000 (one billion).			
 
-// 아이템 각성			
-Awakening	35	35	30     // 옵션이 1,2,3개 붙을 확률
+// Item Awakening			
+Awakening	35	35	30     // Probability of 1, 2, or 3 options being attached
 {			
-	DST_STR		7             // 해당 DST값이 붙을 확률
+	DST_STR		7             // Probability of that DST value being attached
 	{
 	-28	100000	
 	-25	2938270	
@@ -337,7 +337,7 @@ Awakening	35	35	30     // 옵션이 1,2,3개 붙을 확률
         }		
 }								
 
-// 여신의 축복								
+// Blessing of the Goddess								
 Blessing		100	0     0					
 {								
 	DST_STR				6			
@@ -426,10 +426,10 @@ Blessing		100	0     0
         }				
 }				
 
-// 12차 리어펫 각성
-SystemPet	35	35	30     // 옵션이 1,2,3개 붙을 확률
+// 12th Rear Pet Awakening
+SystemPet	35	35	30     // Probability of 1, 2, or 3 options being attached
 {			
-	DST_STR		6             // 해당 DST값이 붙을 확률
+	DST_STR		6             // Probability of that DST value being attached
 	{
 	-28	100000	
 	-25	2938270	
@@ -763,8 +763,8 @@ SystemPet	35	35	30     // 옵션이 1,2,3개 붙을 확률
         }		
 }
 
-//12차 픽업펫 각성
-EatPet	100	0	0     // 옵션이 1,2,3개 붙을 확률
+//12th Pickup Pet Awakening
+EatPet	100	0	0     // Probability of 1, 2, or 3 options being attached
 {								
 	DST_STR				6			
 	{							

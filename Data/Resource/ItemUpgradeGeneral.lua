@@ -1,19 +1,19 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\ItemUpgradeBaseFunc.lua" )
 --------------------------------------------------------------------
 
 
 --------------------------------------------------------------------
--- 일반 제련 -------------------------------------------------------
+-- Normal refine -------------------------------------------------------
 --------------------------------------------------------------------
 
 AddGeneralEnchant( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )
 --{
 	SetGeneralMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_GENERAL_MATERIAL" )
 
---					제련값,	성공 확률%,	실패/파괴확률%,	마이너스 1 제련값 확률%( 10000 - 성공 확률 - 실패 확률 ) (%값은 n/10000)
+--					Refine value, success rate%, failure/destroy rate%, minus 1 refine value rate% ( 10000 - success rate - failure rate ) (% values are n/10000)
 	SetGeneralEnchantProb( 		1, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		2, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		3, 	7000,		3000	)	-- auto --
@@ -30,7 +30,7 @@ AddGeneralEnchant( "IK1_ARMOR", "IK2_ARMOR", "IK3_NONE" )
 --{
 	SetGeneralMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_GENERAL_MATERIAL" )
 
---					제련값,	성공 확률%,	실패/파괴확률%,	마이너스1 제련값 확률%( 10000 - 성공 확률 - 실패 확률 )	(%값은 n/10000)
+--					Refine value, success rate%, failure/destroy rate%, minus 1 refine value rate% ( 10000 - success rate - failure rate ) (% values are n/10000)
 	SetGeneralEnchantProb( 		1, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		2, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		3, 	7000,		3000	)	-- auto --
@@ -47,7 +47,7 @@ AddGeneralEnchant( "IK1_ARMOR", "IK2_ARMORETC", "IK3_NONE" )
 --{
 	SetGeneralMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_GENERAL_MATERIAL" )
 
---					제련값,	성공 확률%,	실패/파괴확률%,	마이너스1 제련값 확률%( 10000 - 성공 확률 - 실패 확률 )	(%값은 n/10000)
+--					Refine value, success rate%, failure/destroy rate%, minus 1 refine value rate% ( 10000 - success rate - failure rate ) (% values are n/10000)
 	SetGeneralEnchantProb( 		1, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		2, 	10000,		0	)	-- auto --
 	SetGeneralEnchantProb( 		3, 	7000,		3000	)	-- auto --
@@ -61,7 +61,7 @@ AddGeneralEnchant( "IK1_ARMOR", "IK2_ARMORETC", "IK3_NONE" )
 --}
 
 --------------------------------------------------------------------
--- 속성 제련 -------------------------------------------------------
+-- Attribute refining -------------------------------------------------------
 --------------------------------------------------------------------
 
 AddAttributeEnchant( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )
@@ -70,7 +70,7 @@ AddAttributeEnchant( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )
 
 	SetAttributeRemovePenya( 100000 )
 
---					제련값,	성공 확률%,	실패 확률%,	데미지증가율,	방어력증가율,	속성보정증가율  (제련값을 제외한 모든값은 n/10000)
+--					Refine value, success rate%, failure rate%, damage increase rate, defense increase rate, attribute correction increase rate (all values except the refine value are n/10000)
 	SetAttributeEnchantProb( 	1, 	10000,		0,		200,		200,		500	)
 	SetAttributeEnchantProb( 	2, 	10000,		0,		221,		221,		522	)
 	SetAttributeEnchantProb( 	3, 	9200,		800,		256,		256,		560	)
@@ -99,7 +99,7 @@ AddAttributeEnchant( "IK1_ARMOR", "IK2_ARMOR", "IK3_SUIT" )
 
 	SetAttributeRemovePenya( 100000 )
 
---					제련값,	성공 확률%,	실패 확률%,	데미지증가율,	방어력증가율,	속성보정증가율  (제련값을 제외한 모든값은 n/10000)
+--					Refine value, success rate%, failure rate%, damage increase rate, defense increase rate, attribute correction increase rate (all values except the refine value are n/10000)
 	SetAttributeEnchantProb( 	1, 	10000,		0,		200,		200,		500	)
 	SetAttributeEnchantProb( 	2, 	10000,		0,		221,		221,		522	)
 	SetAttributeEnchantProb( 	3, 	9200,		800,		256,		256,		560	)
@@ -124,20 +124,20 @@ AddAttributeEnchant( "IK1_ARMOR", "IK2_ARMOR", "IK3_SUIT" )
 
 
 --------------------------------------------------------------------
--- 피어싱 ----------------------------------------------------------
+-- Piercing ----------------------------------------------------------
 --------------------------------------------------------------------
 
-AddPiercing( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )		-- 피어싱 할 아이템의 MainCategory, SubCategory
+AddPiercing( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )		-- MainCategory, SubCategory of the item to pierce
 --{
-	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- 피어싱 사이즈를 늘릴때 사용할 아이템의 MainCategory, SubCategory
+	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- MainCategory, SubCategory of the item used to increase the piercing size
 
-	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD2" )	-- 소켓에 박을 아이템의 MainCategory, SubCategory
+	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD2" )	-- MainCategory, SubCategory of the item to insert into the socket
 
-	SetPiercingSizeIncreasePenya( 100000 )			-- 피어싱 사이즈를 늘릴때 소비되는 페냐
+	SetPiercingSizeIncreasePenya( 100000 )			-- Penya spent when increasing the piercing size
 
-	SetPiercedItemRemovePenya( 1000000 )		-- 피어싱된 아이템을 제거할때 소비되는 페냐
+	SetPiercedItemRemovePenya( 1000000 )		-- Penya spent when removing a pierced item
 
---				사이즈,	성공 확률%( 1/10000 )
+--				Size, success rate%( 1/10000 )
 	SetPiercingSizeProb( 	1, 	5000	)
 	SetPiercingSizeProb( 	2, 	2500	)
 	SetPiercingSizeProb( 	3, 	1250	)
@@ -150,17 +150,17 @@ AddPiercing( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )		-- 피어싱 할 아이템의 MainC
 	SetPiercingSizeProb( 	10, 	10	)
 --}
 
-AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SHIELD" )	-- 피어싱 할 아이템의 MainCategory, SubCategory
+AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SHIELD" )	-- MainCategory, SubCategory of the item to pierce
 --{
-	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- 피어싱 사이즈를 늘릴때 사용할 아이템의 MainCategory, SubCategory
+	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- MainCategory, SubCategory of the item used to increase the piercing size
 
-	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD" )	-- 소켓에 박을 아이템의 MainCategory, SubCategory
+	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD" )	-- MainCategory, SubCategory of the item to insert into the socket
 
-	SetPiercingSizeIncreasePenya( 100000 )			-- 피어싱 사이즈를 늘릴때 소비되는 페냐
+	SetPiercingSizeIncreasePenya( 100000 )			-- Penya spent when increasing the piercing size
 
-	SetPiercedItemRemovePenya( 1000000 )		-- 피어싱된 아이템을 제거할때 소비되는 페냐
+	SetPiercedItemRemovePenya( 1000000 )		-- Penya spent when removing a pierced item
 
---				사이즈,	성공 확률%( 1/10000 )
+--				Size, success rate%( 1/10000 )
 	SetPiercingSizeProb( 	1, 	5000	)
 	SetPiercingSizeProb( 	2, 	2500	)
 	SetPiercingSizeProb( 	3, 	1250	)
@@ -173,17 +173,17 @@ AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SHIELD" )	-- 피어싱 할 아이템의 Main
 	SetPiercingSizeProb( 	10, 	10	)
 --}
 
-AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SUIT" )	-- 피어싱 할 아이템의 MainCategory, SubCategory
+AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SUIT" )	-- MainCategory, SubCategory of the item to pierce
 --{
-	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- 피어싱 사이즈를 늘릴때 사용할 아이템의 MainCategory, SubCategory
+	SetPiercingMaterial( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SMELT_ACCESSORY_MATERIAL" )	-- MainCategory, SubCategory of the item used to increase the piercing size
 
-	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD" )	-- 소켓에 박을 아이템의 MainCategory, SubCategory
+	SetPiercedItem( "IK1_GENERAL", "IK2_MATERIAL", "IK3_SOCKETCARD" )	-- MainCategory, SubCategory of the item to insert into the socket
 
-	SetPiercingSizeIncreasePenya( 100000 )			-- 피어싱 사이즈를 늘릴때 소비되는 페냐
+	SetPiercingSizeIncreasePenya( 100000 )			-- Penya spent when increasing the piercing size
 
-	SetPiercedItemRemovePenya( 1000000 )		-- 피어싱된 아이템을 제거할때 소비되는 페냐
+	SetPiercedItemRemovePenya( 1000000 )		-- Penya spent when removing a pierced item
 
---				사이즈,	성공 확률%( 1/10000 )
+--				Size, success rate%( 1/10000 )
 	SetPiercingSizeProb( 	1, 	8000	)
 	SetPiercingSizeProb( 	2, 	5000	)
 	SetPiercingSizeProb( 	3, 	2000	)
@@ -192,9 +192,9 @@ AddPiercing( "IK1_ARMOR", "IK2_ARMOR", "IK3_SUIT" )	-- 피어싱 할 아이템의 MainCa
 
 
 --------------------------------------------------------------------
--- 각성 ------------------------------------------------------------
+-- Awakening ------------------------------------------------------------
 --------------------------------------------------------------------
---20120308 각성 재굴림확률은 방어력, FP, 이속, HP 확률을 각성확률2배로 설정--
+--20120308 Awakening reroll probability: set the defense, FP, speed and HP probabilities to 2x the awakening probability--
 
 
 
@@ -343,10 +343,10 @@ AddRandomOptionExtension( "IK1_ARMOR", "IK2_ARMORETC", "IK3_BOOTS" )
 --}
 
 --------------------------------------------------------------------
--- 각 파라미터들의 적용 수치와 확률 --------------------------------
+-- Applied value and probability of each parameter --------------------------------
 --------------------------------------------------------------------
--- 재굴림 확률은 음수가 2배 잘나오게 더미는 양수가 2배잘나오게------
--- 확률 1/10억
+-- Reroll probability: negative values appear 2x as often, dummy values appear 2x as often as positive ones------
+-- Probability 1/1 billion
 AddDstParameter( "DST_STR" )
 --{
 	SetAdjValueProb( -28, 100000	,	150000	,	50000	)
@@ -686,7 +686,7 @@ AddDstParameter( "DST_SPELL_RATE" )
 --}
 
 --------------------------------------------------------------------
--- 합성 ------------------------------------------------------------
+-- Synthesis ------------------------------------------------------------
 --------------------------------------------------------------------
 
 AddCombine( "IK1_WEAPON", "IK2_NONE", "IK3_NONE" )

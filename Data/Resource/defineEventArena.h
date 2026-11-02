@@ -3,16 +3,16 @@
 #define	__DEFINE_EVENT_ARENA_H__
 
 
-#define	EVENT_ARENA_START			1	// 관람지역(시작)
-#define	EVENT_ARENA_STANDBY			2	// 선수대기지역
-#define	EVENT_ARENA_FIGHT			3	// 선수전투지역
-#define	EVENT_ARENA_MONSTERSPAWN	4	// 사신 소환 지점
-#define	EVENT_ARENA_TRANSWALL		5	// 투명벽2 소환 지점
+#define	EVENT_ARENA_START			1	// Spectator area (start)
+#define	EVENT_ARENA_STANDBY			2	// Player waiting area
+#define	EVENT_ARENA_FIGHT			3	// Player battle area
+#define	EVENT_ARENA_MONSTERSPAWN	4	// Grim Reaper summon point
+#define	EVENT_ARENA_TRANSWALL		5	// Invisible Wall 2 summon point
 
 
-#define	EVENT_ARENA_ALL		1	// 모두
-#define	EVENT_ARENA_RED		2	// 레드팀
-#define	EVENT_ARENA_BLUE	3	// 블루팀
+#define	EVENT_ARENA_ALL		1	// Everyone
+#define	EVENT_ARENA_RED		2	// Red Team
+#define	EVENT_ARENA_BLUE	3	// Blue Team
 
 
 

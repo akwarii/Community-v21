@@ -1,4 +1,4 @@
-//팀 이름	극단 번호	캐릭터 이름
+//Team name Party number Character name
 //dwTeamName	bPartyNum	dwCharacterName
 "Fly"	1	FWC서효진
 "Fly"	1	FWC홍인표

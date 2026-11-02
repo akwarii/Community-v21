@@ -1,4 +1,4 @@
-// 소켓 확률
+// Socket chance
 PiercingPersent
 {
 	SUIT_PERSENT
@@ -14,7 +14,7 @@ PiercingPersent
 			UP	66	12			// 6/3
 		PROFESSIONAL
 			DOWN	28	3		
-			UP	33	6		 	// 기준
+			UP	33	6		 	// Criterion
 	WEAPON_TWO_PERSENT
 		JOBBASE
 			DOWN	95	85	25	7
@@ -24,10 +24,10 @@ PiercingPersent
 			UP	100	60	20	8	// 6/3
 		PROFESSIONAL
 			DOWN	45	25	5	2
-			UP	50	30	10	4 	// 기준
+			UP	50	30	10	4 	// Criterion
 }
 
-// 피어싱 할때 Penya
+// Penya for piercing
 PiercingPenya
 {
 	SUIT		200
@@ -39,8 +39,8 @@ PiercingPenya
 	200		60000
 }
 
-// 카드 제거시 Penya
-// PiercingPenya의 배수로 들어감 
+// Penya for card removal
+// Applied as a multiple of PiercingPenya 
 PiercingRemovePenya
 {
 	SUIT		10

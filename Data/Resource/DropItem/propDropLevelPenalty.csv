@@ -1,5 +1,5 @@
-//최대 레벨 차이,적용 아이템 드랍률,적용 골드 드랍률
-// 막타때린 캐릭터 레벨- 몬스터 레벨로 계산되는 레벨 페널티이다. 보정치는 드랍 테이블의 대표확률에 곱해진다. 좀 더 세밀하게 하고 싶으면 항목을 늘린다음 마지막 항목을 MAX로 두면 된다.,,
+//Max level difference,Applied item drop rate,Applied gold drop rate
+// This is the level penalty calculated as (level of the character who landed the last hit) - (monster level). The correction value is multiplied with the representative probability of the drop table. For finer control, add more entries and set the last entry to MAX.,,
 1,1,1
 2,0.8,1
 4,0.6,0.8

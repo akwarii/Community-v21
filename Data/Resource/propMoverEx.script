@@ -1,52 +1,52 @@
 /*						
 06.04.07 -xuzhu-						
-일반적인 아이템 습득의 기본 정책 변경.						
-1.일반적인 무기/방어구의 기본장비들은 모든 몬스터에게서 드랍되게 변경되었다.						
-2.떨어지는 무기/방어구의 레벨은 몬스터레벨보다 2~5레벨 낮은 아이템이 드랍되도록 하였다.						
-3.유니크급의 무기는 희박한 확률로 월드드랍으로도 구할 수 있지만 특정 몬스터에게서 구할 확률이 더 높게 한다.						
-.DropKind의 nMinUniq, nMaxUniq의 파라메터는 더이상 사용되지 않게 바꾸었다.						
-.서버에서 스크립트를 읽을때 무조건 pPropMover->dwLevel - 2 ~ -5범위로 설정되게 바꾸었다.						
-.이는 일반적으로 몬스터들이 장비를 드랍할때 몹레벨보다 2~5레벨 낮은 템이 드랍되게 하여						
-.낮은템으로 사냥은 가능하게 발란스를 설정하고, 돈이 있다면 더 좋은 아이템을 사서 사냥할 수 있도록 했다.						
+Change to the basic policy for acquiring general items.						
+1. Basic equipment of ordinary weapons/armor is now changed to drop from all monsters.						
+2. The level of dropped weapons/armor is set to items 2~5 levels lower than the monster level.						
+3. Unique-grade weapons can also be obtained as a world drop at a rare chance, but the chance from specific monsters is made higher.						
+The nMinUniq, nMaxUniq parameters of DropKind are changed to no longer be used.						
+When the server reads the script it is changed to always set the range to pPropMover->dwLevel - 2 ~ -5.						
+This means that when monsters generally drop equipment, items 2~5 levels lower than the mob level drop,						
+balanced so hunting with lower items is possible, and if you have money you can buy better items to hunt with.						
 */						
-//DropKind(아이템 3차 분류, 레어등급최소값, 레어등급최대값)						
-//DropKind은 게임에 존재하는 아이템 분류의 레어등급 구간에 해당되는 아이템을 랜덤하게 드롭 시킬때 사용하는 함수이다.						
+//DropKind(item 3rd category, rarity grade min, rarity grade max)						
+//DropKind is a function used to randomly drop items that fall in the rarity grade range of an item category existing in the game.						
 /*						
-아이템 발생 판정 O -> 발생 최대 개수에 의한 아이템 발생, 25% 돈						
-		X -> 아이템 없이 100% 돈				
+Item spawn check O -> items spawn up to the maximum spawn count, 25% money						
+		X -> 100% money with no item				
 MVI_MONSTER						
 {						
-	생성확률이 낮은 것을 제일 상위로 두어 생성확률이 적은 아이템은 무조건 발생개수에					
-	우선적으로 포함되도록 한다.					
-	QuestItem(어떤 퀘스트인가, 퀘스트 상태, 퀘스트용으로 지급되는 아이템, 확률, 지급갯수 );					
-	m_dwAttackMoveDelay = 0; // 이동시 딜레이(밀리세컨드)					
-	m_dwRunawayDelay = 1000; // 도망갈 때 딜레이(밀리세컨드)					
-	SetRunAway( HP(percent) );//, NPC Index(0이면 핼퍼 없음), 갯수(0은 몽땅) );					
-	현재 hp, 핼퍼 몬스터 index, 도움 요청할 몬스터 수(0 주변에 검색되는 놈 모두)					
-	만약 도움 요청할 몬스터가 필요 없다면 index를 0으로					
-	SetCallHelper( HP(Percent), NPC(Index), 갯수(0이면 몽땅), bParty(TRUE,FALSE, 공격 대상자를 해당 플레이어의 파티 맴버로 설정) );					
-	m_nAttackFirstRange = 10; // 선공 몹이 선공하기 위한 스캔 범위. 미터 단위,					
-				// 1. 100이상 사용할 수 없음. 선공 몹의 시야 뿐만이 아닌		
-				// 2. 동족 인식을 하는 몬스터의 헬퍼 인식 범위에도 포함됨.		
-				// 3. 기본은 10으로 하며 10이상 설정할땐 프로그램팀과 상의.		
-				// 4. 10이상 범위는 AI가 AII_AGGRO_NORMAL일 경우에만 적용 가능. (다른 AI 일 경우 프로그램팀과 상의)		
+	Place items with a lower creation chance at the top so that items with a low creation chance are always					
+	included first in the spawn count.					
+	QuestItem(which quest, quest state, item given for the quest, chance, count given );					
+	m_dwAttackMoveDelay = 0; // delay when moving (milliseconds)					
+	m_dwRunawayDelay = 1000; // delay when running away (milliseconds)					
+	SetRunAway( HP(percent) );//, NPC Index(0 means no helper), count(0 means all) );					
+	current hp, helper monster index, number of monsters to call for help (0 = everything found nearby)					
+	If no monster is needed to call for help, set the index to 0					
+	SetCallHelper( HP(Percent), NPC(Index), count(0 means all), bParty(TRUE,FALSE, sets the attack target to a party member of that player) );					
+	m_nAttackFirstRange = 10; // scan range for an aggressive mob to attack first. In meters,					
+				// 1. Cannot be used above 100. Not only the aggressive mob's sight but		
+				// 2. is also included in the helper recognition range of monsters that recognize their own kind.		
+				// 3. The default is 10; consult the programming team when setting above 10.		
+				// 4. A range above 10 can only be applied when the AI is AII_AGGRO_NORMAL. (For other AIs consult the programming team)		
 }						
 AI						
 {						
 Scan jon (jobNum) range (num) quest (QuestID) item (ItemID) chao (100,101) s						
 Attack (%) cunning (Hi,sam,low)                B						
-Recovery (%) (%) (%) (u/m/a)                   B	// 발동 체력 %, 회복 체력 %, 소비마나 (아군/자신/아군과자신)					
-Summon (%) (num) (MoverID) B  // 20초마다 한번씩 (%)확률로 소환시도. MoverID를 num마리 생성.						
-Rangeattack (X)                                B	//입력한 수치는 원거리 사정거리					
-Keeprangeattack (Range)                        B// 입력한 수치 거리 만큼 적이 근접해있을 때 도망감						
-Evade (%)                                      B // 입력한 수치 값에 몬스터의 HP가 도달했을 때 도망간다.						
+Recovery (%) (%) (%) (u/m/a) B // trigger HP %, recovery HP %, consumed mana (ally/self/ally and self)					
+Summon (%) (num) (MoverID) B // Once every 20 seconds tries to summon with (%) chance. Creates num of MoverID.						
+Rangeattack (X) B //the entered value is the ranged attack range					
+Keeprangeattack (Range) B// runs away when an enemy is within the entered distance						
+Evade (%) B // runs away when the monster's HP reaches the entered value.						
 Helper   (freq) (sr) (num) (mtype)             B						
 Berserk  (hp) (%)                              B						
-Randomtarget  제일먼저 쓰이는 경우 사용        B						
+Randomtarget use when used first B						
 teleport (freq) (X,Y or 1~5) (mana) (batt)     M						
 Loot     (d) (X,Y) (code) (?)                  M						
 }						
-숫자		확률		1개가 떨어질때 몬스터수		
+Number Chance Monsters per 1 drop		
 9375		0.00%	320000			
 18750		0.00%	160000			
 37500		0.00%	80000			
@@ -2572,7 +2572,7 @@ MI_NUTTYWHEEL4
 		    }				
    	}               					
 }						
-MI_DRILLER1    // 여기서부터 59레벨임.						
+MI_DRILLER1    // From here it is level 59.						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -3238,7 +3238,7 @@ MI_KRASECCATCHER
 MI_GURUCATCHER						
 {						
 }						
-//시일라카						
+//Ciela						
 MI_SYLIACA1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -3320,7 +3320,7 @@ MI_SYLIACA4
 		    }				
    	}               					
 }						
-//그리몽						
+//Grimong						
 MI_GREEMONG1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -3401,7 +3401,7 @@ MI_GREEMONG4
 		    }				
    	}               					
 }						
-//캐리아봄						
+//Carribom						
 MI_CARRIERBOMB1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -3482,7 +3482,7 @@ MI_CARRIERBOMB4
 		    }				
    	}               					
 }						
-//라이젬						
+//Rizem						
 MI_RISEM1						
 {						
 	SetCallHelper( 100, MI_RISEM3, 1, TRUE);					
@@ -3571,7 +3571,7 @@ MI_RISEM4
 		    }				
    	}               					
 }						
-//낙터비클						
+//Noctubicle						
 MI_NUCTUVEHICLE1						
 {						
 	SetCallHelper( 100, MI_NUCTUVEHICLE3, 1, TRUE);					
@@ -3662,7 +3662,7 @@ MI_NUCTUVEHICLE4
 		    }				
    	}               					
 }						
-//잠비거						
+//Jambiger						
 MI_ZOMBIGER1						
 {						
 	SetCallHelper( 100, MI_ZOMBIGER3, 1, TRUE);					
@@ -3752,7 +3752,7 @@ MI_ZOMBIGER4
 		    }				
    	}               					
 }						
-//극단 사냥용 몬스터						
+//Monsters for party hunting						
 MI_FLYBAT1						
 {						
 	SetCallHelper( 100, MI_FLYBAT3, 1, TRUE);					
@@ -4134,8 +4134,8 @@ MI_CLOCKWORK1
 		    }				
    	}               					
 }						
-// 다콘세션3용 몬스터 아이템 리스폰						
-MI_GRRR1	// 그르릉					
+// Monster item respawn for Dacon Session 3						
+MI_GRRR1	// Grrrr					
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -4272,7 +4272,7 @@ MI_SMALL_MUSHPOIE
 		    }				
    	}               					
 }						
-MI_DUMP1	//덤프					
+MI_DUMP1	//Dump					
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -5281,8 +5281,8 @@ MI_GLAPHAN4
 		    }				
    	}               					
 }						
-//신규 상위레벨 몬스터						
-MI_KIMERADON1	//키메라돈					
+//New higher level monsters						
+MI_KIMERADON1	//Chimeradon					
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -5377,7 +5377,7 @@ MI_KIMERADON5
 		    }				
    	}               					
 }						
-MI_BEARNUCKY1	// 베어너키					
+MI_BEARNUCKY1	// Bearnaki					
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -5472,7 +5472,7 @@ MI_BEARNUCKY5
 		    }				
    	}               					
 }						
-MI_MUFFRIN1	//머푸린					
+MI_MUFFRIN1	//Muffrin					
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -5662,7 +5662,7 @@ MI_POPCRANK5
 		    }				
    	}               					
 }						
-//던전용 몬스터						
+//Dungeon Monster						
 MI_DUFEFERN1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -5907,7 +5907,7 @@ MI_VICEVEDUQUE
 		    }				
    	}               					
 }						
-//퀘스트 몬스터 설정						
+//Quest monster settings						
 MI_GUARDMON1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -6148,7 +6148,7 @@ MI_KYNSY
 		    }				
    	}   					
 }						
-//일반 퀘스트 몬스터						
+//Normal Quest Monster						
 MI_RBANG1						
 {						
 	m_nAttackFirstRange = 10;					
@@ -6257,7 +6257,7 @@ MI_CLOCKS
 		    }				
    	}   					
 }						
-//시나리오 퀘스트(2차) 몬스터						
+//Scenario quest (2nd) monsters						
 MI_VIOLMAGICION						
 {						
 	m_nAttackFirstRange = 10;					
@@ -6330,7 +6330,7 @@ MI_EMERALDMANTIS
 		    }				
    	}   					
 }						
-//일반 퀘스트(보스Mob) 몬스터						
+//Normal quest (boss mob) monsters						
 MI_ORGANIGOR						
 {						
 	m_nAttackFirstRange = 10;					
@@ -6385,7 +6385,7 @@ MI_HADESEOR
 		    }				
    	}   					
 }						
-//P.K 관련 경비병 및 몬스터 세팅						
+//P.K related guard and monster settings						
 MI_MaEw_GUARDIAN01						
 {						
 	m_nAttackFirstRange = 10;					
@@ -6830,7 +6830,7 @@ MI_ANTTURTLE
 		    }				
    	}               					
 }						
-//데카네스 던전관련 몬스터						
+//Decanes dungeon related monsters						
 MI_DU_DKKEAKOON1						
 {						
 	
@@ -7340,7 +7340,7 @@ MI_DU_METEONYKER2
 		}				
 	}					
 }						
-// 이벤트용 몬스터 세팅						
+// Event monster settings						
 MI_DEMIAN5						
 {						
 	m_nAttackFirstRange = 8;					
@@ -7353,7 +7353,7 @@ MI_MUFFRIN5
 {						
 	m_nAttackFirstRange = 8;					
 }						
-// 미국 이벤트 몬스터						
+// US Event Monster						
 MI_LOADCLOCKWORK						
 {						
 	m_nAttackFirstRange = 10;					
@@ -7455,7 +7455,7 @@ MI_GLYPHAXZ
 		    }				
    	}               					
 }						
-//이블리스의 사원 몬스터						
+//Evilis Temple Monster						
 MI_IBLCRASHER						
 {						
 
@@ -7975,7 +7975,7 @@ MI_EVENT04
 		    }				
    	}               					
 }						
-//12차 버전 추가 몬스터(임시버전)						
+//12th update version additional monsters (temporary version)						
 MI_CAITSITH01						
 {						
 	m_nAttackFirstRange = 8;					
@@ -10495,7 +10495,7 @@ MI_MOCOMOCHI1
 		    }				
    	}                					
 }						
-//15차 몬스터						
+//Round 15 monsters						
 MI_SKELWOLF						
 {						
 	m_nAttackFirstRange = 8;					
@@ -11342,7 +11342,7 @@ MI_TUTTLEKING01
 		    }				
    	}               					
 }						
-//16차 카일룬 초원						
+//16th Update Kailun Meadow						
 MI_PUPPETWOLF						
 {						
 	m_nAttackFirstRange = 8;					
@@ -11551,7 +11551,7 @@ MI_DUMBBULL5
 		    }				
    	}                					
 }						
-//16차 베히모스						
+//16th Update Behemoth						
 MI_STATUE						
 {						
 	m_nAttackFirstRange = 8;					
@@ -11760,7 +11760,7 @@ MI_TGLUIA01
 		    }				
    	}               					
 }						
-//17차 몬스터						
+//17th Update Monsters						
 MI_RUGALHEAT01						
 {						
 	m_nAttackFirstRange = 8;					
@@ -11953,8 +11953,8 @@ MI_BASILISK
 		    }				
    	}                					
 }						
-//17차 인던						
-MI_KALGASKUMA01  //지하의 망령 쿠마						
+//17th Update Instance Dungeon						
+MI_KALGASKUMA01  //Underground Specter Kuma						
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -11975,7 +11975,7 @@ MI_KALGASKUMA01  //지하의 망령 쿠마
 		    }				
    	}               					
 }						
-MI_KALGASRIMA01		//지하의 망령 리마				
+MI_KALGASRIMA01		//Underground Specter Lima				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -11997,7 +11997,7 @@ MI_KALGASRIMA01		//지하의 망령 리마
 		    }				
    	}               					
 }						
-MI_KALGASBABY01		//베이비 카르고				
+MI_KALGASBABY01		//Baby Cargo				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12018,7 +12018,7 @@ MI_KALGASBABY01		//베이비 카르고
 		    }				
    	}               					
 }						
-MI_KALGASFLY01		//플라이 카르고				
+MI_KALGASFLY01		//Fly Cargo				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12040,7 +12040,7 @@ MI_KALGASFLY01		//플라이 카르고
 		    }				
    	}               					
 }						
-MI_KALGASLESSER01		//레서 칼가스				
+MI_KALGASLESSER01		//Lesser Kalgas				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12062,7 +12062,7 @@ MI_KALGASLESSER01		//레서 칼가스
 		    }				
    	}               					
 }						
-MI_KALGASAKIN01		//에킨				
+MI_KALGASAKIN01		//Ekin				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12085,7 +12085,7 @@ MI_KALGASAKIN01		//에킨
 		    }				
    	}               					
 }						
-MI_KALGASBALT01		//발트				
+MI_KALGASBALT01		//Balt				
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12107,7 +12107,7 @@ MI_KALGASBALT01		//발트
 		    }				
    	}               					
 }						
-MI_KALGASBOSS		//칼가스				
+MI_KALGASBOSS		//Kalgas				
 {						
 	
 	m_nAttackFirstRange = 60;					
@@ -12130,7 +12130,7 @@ MI_KALGASBOSS		//칼가스
 		    }				
    	}                					
 }						
-MI_KALGASSTELE01			//에킨 석상			
+MI_KALGASSTELE01			//Ekin Statue			
 {						
 	AI					
 	{					
@@ -12145,7 +12145,7 @@ MI_KALGASSTELE01			//에킨 석상
 		    }				
    	}               					
 }						
-MI_KALGASSTELE02			//발트 석상			
+MI_KALGASSTELE02			//Balt Statue			
 {						
 	AI					
 	{					
@@ -12160,7 +12160,7 @@ MI_KALGASSTELE02			//발트 석상
 		    }				
    	}               					
 }						
-MI_KALGASEGG01			// 칼가스 알			
+MI_KALGASEGG01			// Kalgas Egg			
 {						
 	AI					
 	{					
@@ -12175,7 +12175,7 @@ MI_KALGASEGG01			// 칼가스 알
 		    }				
    	}               					
 }						
-MI_COLOBANG // 거대뱅						
+MI_COLOBANG // Giant Bang						
 {						
 SetLevelDropPanalty_Off 						
 	m_dwAttackMoveDelay = 0;					
@@ -12200,7 +12200,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOWAGJAK // 거대 와그작						
+MI_COLOWAGJAK // Giant Wagjak						
 {						
 SetLevelDropPanalty_Off 						
 	m_dwAttackMoveDelay = 0;					
@@ -12225,7 +12225,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOREDMANTIS // 거대 레드맨티스						
+MI_COLOREDMANTIS // Giant Red Mantis						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -12247,7 +12247,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOJACKTHEHAMMER // 거대 잭더해머						
+MI_COLOJACKTHEHAMMER // Giant Jack the Hammer						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -12269,7 +12269,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOBERKRO // 거대 버크로						
+MI_COLOBERKRO // Giant Bucrow						
 {						
 SetLevelDropPanalty_Off 						
 	SetCallHelper( 100, MI_BUCROW2, 5, TRUE);					
@@ -12295,7 +12295,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOHOWBOW // 거대 호우보우						
+MI_COLOHOWBOW // Giant Howbow						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -12317,7 +12317,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOROKEPELER // 거대 로케펠러						
+MI_COLOROKEPELER // Giant Rockepeller						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12340,7 +12340,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOSTIMEWORK // 거대 스팀워커						
+MI_COLOSTIMEWORK // Giant Steam Walker						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12365,7 +12365,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOGRREUNG // 거대 그르릉						
+MI_COLOGRREUNG // Giant Grrrr						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12389,7 +12389,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOGRIMONG // 거대 그리몽						
+MI_COLOGRIMONG // Giant Grimong						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12411,7 +12411,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOLUIA // 거대 루이아						
+MI_COLOLUIA // Giant Luia						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12434,7 +12434,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOGONGRI // 거대 공그리						
+MI_COLOGONGRI // Giant Gongri						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12457,7 +12457,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOKEREUN // 거대 케른						
+MI_COLOKEREUN // Giant Kern						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12480,7 +12480,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOMATEONIKER // 메테오니커						
+MI_COLOMATEONIKER // Meteonyker						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -12499,7 +12499,7 @@ MI_COLOMATEONIKER // 메테오니커
 		    }				
    	}               					
 }						
-MI_COLOCYCLOPSX // 싸이클롭스 X						
+MI_COLOCYCLOPSX // Cyclops X						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -12518,7 +12518,7 @@ MI_COLOCYCLOPSX // 싸이클롭스 X
 		    }				
    	}               					
 }						
-MI_COLODIEOPNIS // 죽음의 정령 옵니스						
+MI_COLODIEOPNIS // Spirit of Death Omnis						
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12539,7 +12539,7 @@ MI_COLODIEOPNIS // 죽음의 정령 옵니스
 		    }				
    	}               					
 }						
-MI_COLORACCOUN // 거대 라쿤						
+MI_COLORACCOUN // Giant Raccoon						
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -12559,7 +12559,7 @@ MI_COLORACCOUN // 거대 라쿤
 		    }				
    	}               					
 }						
-MI_COLOMATEONIKER01 // 불의 메테오니커						
+MI_COLOMATEONIKER01 // Fire Meteonyker						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -12570,7 +12570,7 @@ MI_COLOMATEONIKER01 // 불의 메테오니커
 		}				
 	}					
 }						
-MI_COLOCLOCKWORK // 클락워크						
+MI_COLOCLOCKWORK // Clockwork						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -12590,7 +12590,7 @@ MI_COLOCLOCKWORK // 클락워크
 		    }				
    	}               					
 }						
-MI_COLOBIGFOOT // 악령의 빅풋						
+MI_COLOBIGFOOT // Evil Spirit Bigfoot						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -12611,7 +12611,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOLUCIFER // 루시퍼						
+MI_COLOLUCIFER // Lucifer						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12633,7 +12633,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOLYCANOS // 죽음의 라이카노스						
+MI_COLOLYCANOS // Lycanos of Death						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12653,7 +12653,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSOULVAMPAIN // 영혼의 뱀파인						
+MI_COLOSOULVAMPAIN // Soul Vampine						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12674,7 +12674,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSKELGENERAL // 스켈튼 제너럴						
+MI_COLOSKELGENERAL // Skeleton General						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12695,7 +12695,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSKELDEVIL // 스켈튼 데빌						
+MI_COLOSKELDEVIL // Skeleton Devil						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12716,7 +12716,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOTUTTLEKING // 터틀킹						
+MI_COLOTUTTLEKING // Turtle King						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -12737,7 +12737,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLORYCANBARGA // 라이칸 바르가						
+MI_COLORYCANBARGA // Lycan Barga						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12760,7 +12760,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOANGRYBEHEMOTH // 분노한 베히모스						
+MI_COLOANGRYBEHEMOTH // Enraged Behemoth						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 40;					
@@ -12783,7 +12783,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOBASILISK // 바실리스크						
+MI_COLOBASILISK // Basilisk						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -12803,7 +12803,7 @@ MI_COLOBASILISK // 바실리스크
 		    }				
    	}                					
 }						
-MI_COLOKALGAS		//칼가스				
+MI_COLOKALGAS		//Kalgas				
 {						
 	m_nAttackFirstRange = 60;					
 	AI					
@@ -12825,7 +12825,7 @@ MI_COLOKALGAS		//칼가스
 		    }				
    	}                					
 }						
-MI_COLOBANG_1 // 거대뱅						
+MI_COLOBANG_1 // Giant Bang						
 {						
 	SetLevelDropPanalty_Off 					
 	m_dwAttackMoveDelay = 0;					
@@ -12850,7 +12850,7 @@ MI_COLOBANG_1 // 거대뱅
 		    }				
    	}               					
 }						
-MI_COLOWAGJAK_1 // 거대 와그작						
+MI_COLOWAGJAK_1 // Giant Wagjak						
 {						
 	SetLevelDropPanalty_Off 					
 	m_dwAttackMoveDelay = 0;					
@@ -12875,7 +12875,7 @@ MI_COLOWAGJAK_1 // 거대 와그작
 		    }				
    	}               					
 }						
-MI_COLOREDMANTIS_1 // 거대 레드맨티스						
+MI_COLOREDMANTIS_1 // Giant Red Mantis						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 8;					
@@ -12897,7 +12897,7 @@ MI_COLOREDMANTIS_1 // 거대 레드맨티스
 		    }				
    	}               					
 }						
-MI_COLOJACKTHEHAMMER_1 // 거대 잭더해머						
+MI_COLOJACKTHEHAMMER_1 // Giant Jack the Hammer						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 8;					
@@ -12919,7 +12919,7 @@ MI_COLOJACKTHEHAMMER_1 // 거대 잭더해머
 		    }				
    	}               					
 }						
-MI_COLOBERKRO_1 // 거대 버크로						
+MI_COLOBERKRO_1 // Giant Bucrow						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 10;					
@@ -12943,7 +12943,7 @@ MI_COLOBERKRO_1 // 거대 버크로
 		    }				
    	}               					
 }						
-MI_COLOHOWBOW_1 // 거대 호우보우						
+MI_COLOHOWBOW_1 // Giant Howbow						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 8;					
@@ -12965,7 +12965,7 @@ MI_COLOHOWBOW_1 // 거대 호우보우
 		    }				
    	}               					
 }						
-MI_COLOROKEPELER_1 // 거대 로케펠러						
+MI_COLOROKEPELER_1 // Giant Rockepeller						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -12988,7 +12988,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOSTIMEWORK_1 // 거대 스팀워커						
+MI_COLOSTIMEWORK_1 // Giant Steam Walker						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 10;					
@@ -13013,7 +13013,7 @@ MI_COLOSTIMEWORK_1 // 거대 스팀워커
 		    }				
    	}               					
 }						
-MI_COLOGRREUNG_1 // 거대 그르릉						
+MI_COLOGRREUNG_1 // Giant Grrrr						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13037,7 +13037,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOGRIMONG_1 // 거대 그리몽						
+MI_COLOGRIMONG_1 // Giant Grimong						
 {						
 	SetLevelDropPanalty_Off 					
 	m_nAttackFirstRange = 10;					
@@ -13059,7 +13059,7 @@ MI_COLOGRIMONG_1 // 거대 그리몽
 		    }				
    	}               					
 }						
-MI_COLOLUIA_1 // 거대 루이아						
+MI_COLOLUIA_1 // Giant Luia						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13082,7 +13082,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOGONGRI_1 // 거대 공그리						
+MI_COLOGONGRI_1 // Giant Gongri						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13105,7 +13105,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOKEREUN_1 // 거대 케른						
+MI_COLOKEREUN_1 // Giant Kern						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13128,7 +13128,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOMATEONIKER_1 // 메테오니커						
+MI_COLOMATEONIKER_1 // Meteonyker						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -13147,7 +13147,7 @@ MI_COLOMATEONIKER_1 // 메테오니커
 		    }				
    	}               					
 }						
-MI_COLOCYCLOPSX_1 // 싸이클롭스 X						
+MI_COLOCYCLOPSX_1 // Cyclops X						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -13166,7 +13166,7 @@ MI_COLOCYCLOPSX_1 // 싸이클롭스 X
 		    }				
    	}               					
 }						
-MI_COLODIEOPNIS_1 // 죽음의 정령 옵니스						
+MI_COLODIEOPNIS_1 // Spirit of Death Omnis						
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -13187,7 +13187,7 @@ MI_COLODIEOPNIS_1 // 죽음의 정령 옵니스
 		    }				
    	}               					
 }						
-MI_COLORACCOUN_1 // 거대 라쿤						
+MI_COLORACCOUN_1 // Giant Raccoon						
 {						
 	m_nAttackFirstRange = 8;					
 	AI					
@@ -13207,7 +13207,7 @@ MI_COLORACCOUN_1 // 거대 라쿤
 		    }				
    	}               					
 }						
-MI_COLOMATEONIKER01_1 // 불의 메테오니커						
+MI_COLOMATEONIKER01_1 // Fire Meteonyker						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -13218,7 +13218,7 @@ MI_COLOMATEONIKER01_1 // 불의 메테오니커
 		}				
 	}					
 }						
-MI_COLOCLOCKWORK_1 // 클락워크						
+MI_COLOCLOCKWORK_1 // Clockwork						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -13238,7 +13238,7 @@ MI_COLOCLOCKWORK_1 // 클락워크
 		    }				
    	}               					
 }						
-MI_COLOBIGFOOT_1 // 악령의 빅풋						
+MI_COLOBIGFOOT_1 // Evil Spirit Bigfoot						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -13259,7 +13259,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOLUCIFER_1 // 루시퍼						
+MI_COLOLUCIFER_1 // Lucifer						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13281,7 +13281,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOLYCANOS_1 // 죽음의 라이카노스						
+MI_COLOLYCANOS_1 // Lycanos of Death						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13301,7 +13301,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSOULVAMPAIN_1 // 영혼의 뱀파인						
+MI_COLOSOULVAMPAIN_1 // Soul Vampine						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13322,7 +13322,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSKELGENERAL_1 // 스켈튼 제너럴						
+MI_COLOSKELGENERAL_1 // Skeleton General						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13343,7 +13343,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOSKELDEVIL_1 // 스켈튼 데빌						
+MI_COLOSKELDEVIL_1 // Skeleton Devil						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13364,7 +13364,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}                					
 }						
-MI_COLOTUTTLEKING_1 // 터틀킹						
+MI_COLOTUTTLEKING_1 // Turtle King						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 8;					
@@ -13385,7 +13385,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLORYCANBARGA_1 // 라이칸 바르가						
+MI_COLORYCANBARGA_1 // Lycan Barga						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 10;					
@@ -13408,7 +13408,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOANGRYBEHEMOTH_1 // 분노한 베히모스						
+MI_COLOANGRYBEHEMOTH_1 // Enraged Behemoth						
 {						
 SetLevelDropPanalty_Off 						
 	m_nAttackFirstRange = 40;					
@@ -13431,7 +13431,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_COLOBASILISK_1 // 바실리스크						
+MI_COLOBASILISK_1 // Basilisk						
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -13451,7 +13451,7 @@ MI_COLOBASILISK_1 // 바실리스크
 		    }				
    	}                					
 }						
-MI_COLOKALGAS_1 // 약간 부족한 콜로세움 정예 날카로운 송곳니의 칼가스						
+MI_COLOKALGAS_1 // Slightly Lacking Colosseum Elite Sharp Fang Kalgas						
 {						
 	m_nAttackFirstRange = 60;					
 	AI					
@@ -13661,7 +13661,7 @@ SetLevelDropPanalty_Off
 		    }				
    	}               					
 }						
-MI_SHIPHARPINEES		//하피니스				
+MI_SHIPHARPINEES		//Harpinis				
 {						
 	DropItem(II_GEN_JEW_NEC_HPNECKLACE,3000000000, 18, 1);
 	DropItem(II_GEN_JEW_NEC_MPNECKLACE,3000000000, 18, 1);
@@ -13948,7 +13948,7 @@ MI_DREAMNIGHTMIST01
 		    }				
    	}                					
 }						
-MI_DREAMQEEN01		//퀸 엔타니스				
+MI_DREAMQEEN01		//Queen Entanis				
 {						
 	DropItem(II_GEN_JEW_NEC_HPNECKLACE,3000000000, 12, 1);
 	DropItem(II_GEN_JEW_NEC_MPNECKLACE,3000000000, 12, 1);
@@ -14114,7 +14114,7 @@ MI_HERNSIREN01
 		    }				
    	}                					
 }						
-MI_HERNKRAKEN01		//크라켄				
+MI_HERNKRAKEN01		//Kraken				
 {						
 	DropItem(II_GEN_JEW_NEC_HPNECKLACE,3000000000, 18, 1);
 	DropItem(II_GEN_JEW_NEC_MPNECKLACE,3000000000, 18, 1);
@@ -14141,7 +14141,7 @@ MI_HERNKRAKEN01		//크라켄
 		    }				
    	}                					
 }						
-MI_SHIPHARPINEES_1		//하피니스				
+MI_SHIPHARPINEES_1		//Harpinis				
 {						
 	m_nAttackFirstRange = 60;					
 	AI					
@@ -14423,7 +14423,7 @@ MI_DREAMNIGHTMIST01_1
 		    }				
    	}                					
 }						
-MI_DREAMQEEN01_1		//퀸 엔타니스				
+MI_DREAMQEEN01_1		//Queen Entanis				
 {						
 	m_nAttackFirstRange = 60;					
 	AI					
@@ -14585,7 +14585,7 @@ MI_HERNSIREN01_1
 		    }				
    	}                					
 }						
-MI_HERNKRAKEN01_1		//크라켄				
+MI_HERNKRAKEN01_1		//Kraken				
 {						
 	m_nAttackFirstRange = 60;					
 	AI					
@@ -14607,7 +14607,7 @@ MI_HERNKRAKEN01_1		//크라켄
 		    }				
    	}                					
 }						
-MI_EVENT_FWCMONSTER		//아레나 사신 몬스터				
+MI_EVENT_FWCMONSTER		//Arena Reaper Monster				
 {						
 	m_nAttackFirstRange = 10;					
 	AI					
@@ -14927,7 +14927,7 @@ MI_GRAYEARL01
 
 
 				
-//이 이하는 사용하지 않음. 추가 작업은 바로 위에서 부터..						
+//Nothing below this is used. Do additional work starting right above..						
 MI_PUKEPUKE5						
 {						
 	m_nAttackFirstRange = 8;					
@@ -16052,7 +16052,7 @@ MI_TAIGA02_2022
    	}               					
 }
 
-// 22차 몬스터
+// 22nd Update Monster
 MI_REDMANTIS1_FC						
 {						
 	SetLevelDropPanalty_Off

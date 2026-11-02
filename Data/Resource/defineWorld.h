@@ -8,7 +8,7 @@
 #define	WI_WORLD_RARTESIA	4
 #define	WI_WORLD_DARKRARTESIA	5
 
-//심연의 탑(테스트용)
+//Abyss Tower (for testing)
 #define WI_WORLD_HEAVEN01		21
 #define WI_WORLD_HEAVEN02		22
 #define WI_WORLD_HEAVEN03		23
@@ -21,7 +21,7 @@
 #define	WI_WORLD_LUX	102
 #define	WI_WORLD_LUX2	103
 
-// 인스턴스 던전용 맵 (121 ~ 150 인던으로만 사용)
+// Map for instance dungeons (used only for instance dungeons 121 ~ 150)
 #define	WI_INSTANCE_OMINOUS			121
 #define	WI_INSTANCE_OMINOUS_1		122
 #define	WI_INSTANCE_DREADFULCAVE	123
@@ -38,9 +38,9 @@
 #define	WI_INSTANCE_HERNEOS_1		134
 #define	WI_INSTANCE_SANPRES_1		135
 
-#define	WI_INSTANCE_LAST_ID			135// 마지막 인던 아이디와 동일하게..
+#define	WI_INSTANCE_LAST_ID			135// Same as the last instance dungeon ID..
 
-// 151 ~ 170번 까지는 비밀의방 전용
+// 151 ~ 170 are reserved for secret rooms
 #define WI_DUNGEON_SECRET_0		151
 #define WI_DUNGEON_SECRET_1		152
 #define WI_DUNGEON_SECRET_2		153
@@ -66,41 +66,41 @@
 #define	WI_DUNGEON_FL_MAS   200
 #define	WI_DUNGEON_DA_DK    201
 #define WI_WORLD_GUILDWAR	202
-#define WI_DUNGEON_VOLCANE	203     // 볼케인 지역 
+#define WI_DUNGEON_VOLCANE	203     // Volcane area 
 #define WI_DUNGEON_SA_TA        204
 #define WI_DUNGEON_SA_TA2       205
-#define WI_DUNGEON_VOLCANERED	206 // 볼케인 지역 RED
-#define WI_DUNGEON_VOLCANEYELLOW	207 // 볼케인 지역 YELLOW
-#define WI_WORLD_ARENA				208 // 아레나 지역
-#define	WI_WORLD_MINIROOM			209  // 미니룸(하우징시스템)
-#define	WI_WORLD_QUIZ			211  //Quiz 지역
+#define WI_DUNGEON_VOLCANERED	206 // Volcane area RED
+#define WI_DUNGEON_VOLCANEYELLOW	207 // Volcane area YELLOW
+#define WI_WORLD_ARENA				208 // Arena area
+#define	WI_WORLD_MINIROOM			209  // Mini room (housing system)
+#define	WI_WORLD_QUIZ			211  //Quiz area
 
-#define	WI_GUILDHOUSE_SMALL			212  //길드 하우스 소형
-#define	WI_GUILDHOUSE_MIDDLE			213  //길드 하우스 중형
-#define	WI_GUILDHOUSE_LARGE			214  //길드 하우스 대형
+#define	WI_GUILDHOUSE_SMALL			212  //Guild house small
+#define	WI_GUILDHOUSE_MIDDLE			213  //Guild house medium
+#define	WI_GUILDHOUSE_LARGE			214  //Guild house large
 
 #define WI_DUNGEON_MUSCLE	210
 #define WI_DUNGEON_KRRR		220
 #define WI_DUNGEON_BEAR		230
 
 #define WI_WORLD_COLOSSEUM		231
-#define WI_WORLD_ARENA_1			232 // 아레나 지역
-#define WI_WORLD_FWC			233 // 월드챔피언십 경기장
-#define WI_WORLD_MARKET			234 // 중개거래시장
-#define WI_WORLD_RICHCASTLE		235	//부유성
+#define WI_WORLD_ARENA_1			232 // Arena area
+#define WI_WORLD_FWC			233 // World Championship stadium
+#define WI_WORLD_MARKET			234 // Trade brokerage market
+#define WI_WORLD_RICHCASTLE		235	//Floating castle
 
-#define	WI_WORLD_RHISISRUINS01	236	//리시스 유적 지하 1층
+#define	WI_WORLD_RHISISRUINS01	236	//Lisis Ruins basement 1
 
 #define WI_INSTANCE_CONTAMINTRAILS	237
 
 
-//241번 부터는 1:1길드대전장만 추가 해야 함.
+//From number 241 onward, only 1:1 guild battle arenas must be added.
 #define WI_WORLD_GUILDWAR1TO1_0	241
 #define WI_WORLD_GUILDWAR1TO1_1	242
 #define WI_WORLD_GUILDWAR1TO1_2	243
 #define WI_WORLD_GUILDWAR1TO1_3	244
 
-#define WI_WORLD_GUILDWAR1TO1_L	244	// 마지막 1:1길드대전장 ID
+#define WI_WORLD_GUILDWAR1TO1_L	244	// Last 1:1 guild battle arena ID
 
 #endif  
   

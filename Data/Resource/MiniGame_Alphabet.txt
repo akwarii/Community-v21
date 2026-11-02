@@ -1,15 +1,15 @@
 /*
 =========================================================================
-	알파벳 단어 맞추기 스크립트 작성
+	Write the alphabet word guessing script
 =========================================================================
-- 시도할 때마다 지출하는 페냐
+- Penya spent on each attempt
 PENYA	nPenya
 
---	정답	공개글자위치	MiniGame_Alphabet.strings 지정된 문제ID
-WORD	apple	nPublic		문제ID	
+-- Answer Public letter position Question ID specified in MiniGame_Alphabet.strings
+WORD apple nPublic Question ID	
 {
-	- WORD에 정의한 정답을 맞출 경우 지급되는 아이템, 개수, 지급확률
-	아이템ID			개수	확률(n/1000000)
+	- Item, count and payout probability given when the answer defined in WORD is guessed
+	Item ID Count Probability(n/1000000)
 	II_GEN_FOO_INS_LOLLIPOP		10	500000
 	II_GEN_FOO_INS_BISCUIT		10	500000
 	...	...	...
@@ -20,8 +20,8 @@ WORD	Axxxx
 	...	...	...
 }
 
--- 문항 수는 995개를 넘으면 안된다.
--- 각 단어당 아이템지급 확률의 합은 1000000이 되도록 한다.
+-- The number of questions must not exceed 995.
+-- The sum of the item payout probabilities for each word must be 1000000.
 =========================================================================
 */
 

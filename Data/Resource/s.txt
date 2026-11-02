@@ -1,6 +1,6 @@
 // accessory.script		
-// 제련 확률		
-Accessory_Probability	// 1 / 10000 기준	
+// Refine probability		
+Accessory_Probability	// Based on 1 / 10000	
 {		
 	10000	// 0 - 1
 	10000	// 1 - 2
@@ -25,11 +25,11 @@ Accessory_Probability	// 1 / 10000 기준
 }			
 
 // collecting.script			
-// 채집기 제련 확률			
+// Collector refine probability			
 Collecting_Enchant			
 {			
 // 1 / 1000			
-//	확률		제련 레벨
+//	Probability Refine Level
 	100		// 0
 	100		// 1
 	100		// 2
@@ -37,11 +37,11 @@ Collecting_Enchant
 	100		// 4
 }			
 
-// 채집 아이템			
+// Gathering item			
 Collecting_Item	
 	
 {			
-// 1 / 1000000000 (10억)
+// 1 / 1000000000 (one billion)
 	II_SYS_SYS_SCR_MINIWHEEL		144120000
 	II_SYS_SYS_SCR_SCRAPBREEZE		98040000
 	II_SYS_SYS_SCR_SCRAPRAIN		98040000
@@ -78,7 +78,7 @@ Collecting_Item
 
 
 // pet.script									
-Pet_LevelupAvail	// 레벨업에 의한 능력치 상승 확률								
+Pet_LevelupAvail	// Stat increase probability on level up								
 {									
 //	1	2	3	4	5	6	7	8	9
 	10000	0	0	0	0	0	0	0	0
@@ -88,7 +88,7 @@ Pet_LevelupAvail	// 레벨업에 의한 능력치 상승 확률
 	2700	2100	1700	1300	900	600	400	200	100
 }									
 
-Pet_AddLifeProbability	// 수명 회복액 확률	// 추가 될 경우 합이 100이 되도록 확장
+Pet_AddLifeProbability	// Lifespan recovery amount probability // when adding more, extend so the sum is 100
 {		
 	35	// +1
 	30	// +2

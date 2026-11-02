@@ -1,42 +1,42 @@
-﻿//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시요.
+﻿//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 
 /*
-국가별 NPC 출력 설정 방법
-SetLang( 국가 디파인 )
-SetLang( 국가 디파인, 국가 서브 디파인 )
+How to configure NPC output per country
+SetLang( country define )
+SetLang( country define, country sub define )
 SetOutput( truth )g
 
-setLang으로 국가 설정. SetOutput으로 설정된 국가에만 NPC를 출력 할지(ture), 출력 안할지(false) 설정.
-기본값은 truth임
+Set the country with setLang. SetOutput sets whether the NPC is output only for the configured country (true) or not (false).
+The default is true
 */
 
 /*
-국가별 MMI 출력 설정 방법
+How to configure MMI output per country
 AddMenuLang( LANG_KOR, MMI_XXXX )
-가운데 0은 SUB LANG 
-여러국가에서 나와야 하는경우엔 여러개 써야함 
+The 0 in the middle is SUB LANG 
+If it must appear in several countries, write several entries 
 
 AddVendorSlotLang
 
-	설명	: AddVendorSlot( 0, IDS_CHARACTER_INC_000022 );의 확장입니다.
-	사용법	: AddVendorSlotLang( LANG_JAP, 0, IDS_CHARACTER_INC_000022 );
-	// 뒤 2개 인자는 AddVendorSlot과 동일 하고 앞의 두개는
-	// 국가 디파인, 국가 서브 디파인입니다.
+	Description : An extension of AddVendorSlot( 0, IDS_CHARACTER_INC_000022 );
+	Usage : AddVendorSlotLang( LANG_JAP, 0, IDS_CHARACTER_INC_000022 );
+	// The last 2 arguments are the same as AddVendorSlot, and the first two are
+	// the country define and country sub define.
 
 AddVendorItemLang
-	// 위와 같은 형태의 확장입니다.
+	// It is an extension of the same form as above.
 
 
-	국가 디파인, lang.h를 참조하시기 바랍니다
+	For the country defines, please refer to lang.h
 */
 
 /*
-NPC에 세율(세금) 미적용 방법
+How to exempt an NPC from tax rates (tax)
 
-사용법 : SetIgnorePurchaseTax() 
-설명 : 해당 명령어를 스크립트에 추가하면 해당npc가 판매하는 아이템에 대한 세금이 부여되지 않는다. (단. 판매시는 적용)
+Usage : SetIgnorePurchaseTax() 
+Description : If this command is added to the script, no tax is applied to items that NPC sells. (However, tax still applies when selling to the NPC)
 
 
 */
@@ -492,9 +492,9 @@ MaFl_Juria
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_BANKING );
 		AddMenu( MMI_GUILDBANKING );
-		AddMenu( MMI_RANK_GUILD ); // 길드랭킹1
-		AddMenu( MMI_RANK_WAR ); // 길드랭킹2
-		AddMenu( MMI_RANK_INFO ); // 길드랭킹3
+		AddMenu( MMI_RANK_GUILD ); // Guild Ranking 1
+		AddMenu( MMI_RANK_WAR ); // Guild Ranking 2
+		AddMenu( MMI_RANK_INFO ); // Guild Ranking 3
 		AddMenu( MMI_TRADE  );
  		AddVendorItem( 0, IK3_SCROLL, -1, 150, 150, 1 );
 		m_nStructure= SRT_PUBLICOFFICE;
@@ -1178,9 +1178,9 @@ MaSa_Helena
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_BANKING );
 		AddMenu( MMI_GUILDBANKING );
-		AddMenu( MMI_RANK_GUILD ); // 길드랭킹1
-		AddMenu( MMI_RANK_WAR ); // 길드랭킹2
-		AddMenu( MMI_RANK_INFO ); // 길드랭킹3
+		AddMenu( MMI_RANK_GUILD ); // Guild Ranking 1
+		AddMenu( MMI_RANK_WAR ); // Guild Ranking 2
+		AddMenu( MMI_RANK_INFO ); // Guild Ranking 3
 		AddMenu( MMI_TRADE  );
  		AddVendorItem( 0, IK3_SCROLL, -1, 150, 150, 1 );
 		m_nStructure= SRT_PUBLICOFFICE;
@@ -2624,9 +2624,9 @@ MaDa_Ollien
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_BANKING );
 		AddMenu( MMI_GUILDBANKING );
-		AddMenu( MMI_RANK_GUILD ); // 길드랭킹1
-		AddMenu( MMI_RANK_WAR ); // 길드랭킹2
-		AddMenu( MMI_RANK_INFO ); // 길드랭킹3
+		AddMenu( MMI_RANK_GUILD ); // Guild Ranking 1
+		AddMenu( MMI_RANK_WAR ); // Guild Ranking 2
+		AddMenu( MMI_RANK_INFO ); // Guild Ranking 3
 		AddMenu( MMI_TRADE  );
  		AddVendorItem( 0, IK3_SCROLL, -1, 150, 150, 1 );
 		m_nStructure= SRT_PUBLICOFFICE;
@@ -3799,7 +3799,7 @@ MaFl_InstantBank
 	);
 }
 
-Mada_Guildcombatshop // 길드대전 상인
+Mada_Guildcombatshop // Guild War Merchant
 {
 	setting
 	{
@@ -3845,7 +3845,7 @@ Mada_Guildcombatshop // 길드대전 상인
 	);
 }
 
-Mafl_Guildcombatshop // 일대일 길드대전 상인
+Mafl_Guildcombatshop // One-on-one Guild War Merchant
 {
 	setting
 	{
@@ -4023,7 +4023,7 @@ MaFl_Donaris
 	);
 }
 
-//크리스마스 이벤트
+//Christmas Event
 MaFl_Buruto
 {
 	setting
@@ -4087,7 +4087,7 @@ MaFl_Atto
 	);
 }
 
-//설 이벤트 NPC
+//Lunar New Year Event NPC
 MaFl_Juglin
 {
 	setting
@@ -4266,7 +4266,7 @@ MaDa_Laloa
 }
 
 
-//보스 몬스터 캐릭터
+//Boss Monster Character
 MaFl_Himadel
 {
 	setting
@@ -4324,7 +4324,7 @@ MaFl_Kanane
 	);
 }
 
-//1차 전직 퀘스트(변경)NPC 추가
+//Added NPC for 1st Job Change Quest (changed)
 MaFl_Mustang
 {
 	setting
@@ -4545,7 +4545,7 @@ MaFl_Martinyc
 	);
 }
 
-MaFl_FlaMayor	// 폴라리네 시장
+MaFl_FlaMayor	// Polarine Market
 {
 	setting
 	{
@@ -4604,7 +4604,7 @@ MaFl_Gergantes
 	);
 }
 
-//1차 전직 퀘스트(변경) 추가 NPC
+//Additional NPC for 1st Job Change Quest (changed)
 MaSa_Wingyei
 {
 	setting
@@ -4865,7 +4865,7 @@ MaDa_Amadolka
 	);
 }
 
-//가정의 달 이벤트 NPC
+//Family Month Event NPC
 MaFl_Nina
 {
 	setting
@@ -5659,7 +5659,7 @@ MaSa_Daz
 	);
 }
 
-// 이블리스 5형제
+// Evilis 5 Brothers
 MaFl_Iblis01
 {
 	setting
@@ -5799,7 +5799,7 @@ MaFl_Colabear
 	);
 }
 
-// 해외 가을 이벤트
+// Overseas Autumn Event
 MaFl_AutumnEvent01
 {
 	setting
@@ -6017,7 +6017,7 @@ MaFl_Cooker02
 	);
 }
 
-MaFl_Arborday01 //국립공원 관리자
+MaFl_Arborday01 //National Park Manager
 {
 	setting
 	{
@@ -6038,7 +6038,7 @@ MaFl_Arborday01 //국립공원 관리자
 	);
 }
 
-MaFl_Arborday02 //푸른숲 파수꾼
+MaFl_Arborday02 //Green Forest Guard
 {
 	setting
 	{
@@ -6059,7 +6059,7 @@ MaFl_Arborday02 //푸른숲 파수꾼
 	);
 }
 
-MaFl_Arborday03 //묘목 관리자
+MaFl_Arborday03 //Sapling Manager
 {
 	setting
 	{
@@ -6080,7 +6080,7 @@ MaFl_Arborday03 //묘목 관리자
 	);
 }
 
-MaFl_Arborday04 //환경운동가
+MaFl_Arborday04 //Environmental Activist
 {
 	setting
 	{
@@ -6114,7 +6114,7 @@ MaFl_Pet
 	}
 }
 
-MaFl_KAWIBAWIBO // 연습용 가위,바위,보 NPC
+MaFl_KAWIBAWIBO // Practice Rock-Paper-Scissors NPC
 {
 	setting
 	{
@@ -6132,7 +6132,7 @@ MaFl_KAWIBAWIBO // 연습용 가위,바위,보 NPC
 	);
 }
 
-MaFl_FINDWORD // 연습용 영단어
+MaFl_FINDWORD // Practice English Words
 {
 	setting
 	{
@@ -6153,7 +6153,7 @@ MaFl_FINDWORD // 연습용 영단어
 	);
 }
 
-MaFl_FIVESYSTEM  // 오곱NPC
+MaFl_FIVESYSTEM  // Ogob NPC
 {
 	setting
 	{
@@ -6175,7 +6175,7 @@ MaFl_FIVESYSTEM  // 오곱NPC
 }
 
 
-MaFl_REASSEMBLE // 연습용 그림퍼즐
+MaFl_REASSEMBLE // Practice Picture Puzzle
 {
 	setting
 	{
@@ -6196,7 +6196,7 @@ MaFl_REASSEMBLE // 연습용 그림퍼즐
 	);
 }
 
-MaFl_Ultimate // 연습용 제련 NPC
+MaFl_Ultimate // Practice Refining NPC
 {
 	setting
 	{
@@ -6221,7 +6221,7 @@ MaFl_Ultimate // 연습용 제련 NPC
 	);
 }
 
-MaFl_May // 5월 이벤트 
+MaFl_May // May Event 
 {
 	setting
 	{
@@ -6241,7 +6241,7 @@ MaFl_May // 5월 이벤트
 	);
 }
 
-MaFl_KAWIBAWIBO01  //대만 6월 이벤트 가위바위보 npc
+MaFl_KAWIBAWIBO01  //Taiwan June Event Rock-Paper-Scissors NPC
 {
 	setting
 	{
@@ -6262,7 +6262,7 @@ MaFl_KAWIBAWIBO01  //대만 6월 이벤트 가위바위보 npc
 	);
 }
 
-MaFl_Pang //필리핀 네슬레 이벤트 (1차)
+MaFl_Pang //Philippines Nestle Event (1st)
 {
 	setting
 	{
@@ -6283,7 +6283,7 @@ MaFl_Pang //필리핀 네슬레 이벤트 (1차)
 	);
 }
 
-MaFl_Nestle02_1 //필리핀 네슬레 이벤트 (2차)
+MaFl_Nestle02_1 //Philippines Nestle Event (2nd)
 {
 	setting
 	{
@@ -6304,7 +6304,7 @@ MaFl_Nestle02_1 //필리핀 네슬레 이벤트 (2차)
 	);
 }
 
-MaFl_Nestle02_2 //필리핀 네슬레 이벤트 (2차)
+MaFl_Nestle02_2 //Philippines Nestle Event (2nd)
 {
 	setting
 	{
@@ -6325,7 +6325,7 @@ MaFl_Nestle02_2 //필리핀 네슬레 이벤트 (2차)
 	);
 }
 
-MaFl_Nestle02_3 //필리핀 네슬레 이벤트 (2차)
+MaFl_Nestle02_3 //Philippines Nestle Event (2nd)
 {
 	setting
 	{
@@ -6346,7 +6346,7 @@ MaFl_Nestle02_3 //필리핀 네슬레 이벤트 (2차)
 	);
 }
 
-MaFl_Nestle03 //필리핀 네슬레 이벤트 (3차)
+MaFl_Nestle03 //Philippines Nestle Event (3rd)
 {
 	setting
 	{
@@ -6367,7 +6367,7 @@ MaFl_Nestle03 //필리핀 네슬레 이벤트 (3차)
 	);
 }
 
-MaDa_RedRobeMan   // 의문의 로브 사내(레카스)  
+MaDa_RedRobeMan   // Mysterious Robed Man (Rekas)  
 {
 	setting
 	{
@@ -6385,7 +6385,7 @@ MaDa_RedRobeMan   // 의문의 로브 사내(레카스)
 	);
 }
 
-MaDa_RedRobeGirl   // 의문의 로브 소녀(리시스의 화신)  
+MaDa_RedRobeGirl   // Mysterious Robed Girl (Incarnation of Lysis)  
 {
 	setting
 	{
@@ -6404,7 +6404,7 @@ MaDa_RedRobeGirl   // 의문의 로브 소녀(리시스의 화신)
 	);
 }
 
-MaFl_PetTamer  // 펫 테이머
+MaFl_PetTamer  // Pet Tamer
 {
 	setting
 	{
@@ -6429,7 +6429,7 @@ MaFl_PetTamer  // 펫 테이머
 	);
 }
 
-MaDa_GateKeeper   // 게이트 키퍼
+MaDa_GateKeeper   // Gate Keeper
 {
 	setting
 	{
@@ -6447,7 +6447,7 @@ MaDa_GateKeeper   // 게이트 키퍼
 	);
 }
 
-MaFl_July01   // 2007년 일본 칠석이벤트01
+MaFl_July01   // 2007 Japan Qixi Event 01
 {
 	setting
 	{
@@ -6468,7 +6468,7 @@ MaFl_July01   // 2007년 일본 칠석이벤트01
 	);
 }
 
-MaFl_July02   // 2007년 일본 칠석이벤트02
+MaFl_July02   // 2007 Japan Qixi Event 02
 {
 	setting
 	{
@@ -6494,19 +6494,19 @@ MaFl_Bobochan
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // 유니크 웨폰 변환
-		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // 얼터멋 웨폰 변환
-		AddMenu( MMI_ATTRIBUTE );  // 속성제련 제거
-		AddMenu( MMI_PIERCING );  // 피어싱
-		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // 피어싱 옵션 제거
-		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // 얼터멋웨폰 보석 제거
-		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // 안전제련(일반)
-		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // 안전제련(액세서리)
-		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // 안전제련(피어싱)
-		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //안전제련(속성)
-		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // 안전제련(코스튬)
-		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
-		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
+		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // Unique Weapon Conversion
+		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // Ultimate Weapon Conversion
+		AddMenu( MMI_ATTRIBUTE );  // Remove Attribute Refining
+		AddMenu( MMI_PIERCING );  // Piercing
+		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // Remove Piercing Option
+		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // Remove Ultimate Weapon Gem
+		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // Safe Refining (General)
+		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // Safe Refining (Accessory)
+		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // Safe Refining (Piercing)
+		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //Safe Refining (Attribute)
+		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // Safe Refining (Costume)
+		AddMenu( MMI_SMELT_MIXCOSTUME ); // Costume Synthesis
+		AddMenu( MMI_SMELT_MIXMATERIAL ); // Enhancement Scroll Synthesis
 
 		SetImage
 		(
@@ -6521,7 +6521,7 @@ MaFl_Bobochan
 	);
 }
 
-MaFl_KAWIBAWIBO02  //국내 가위바위보 이벤트
+MaFl_KAWIBAWIBO02  //Domestic Rock-Paper-Scissors Event
 {
 	setting
 	{
@@ -6542,7 +6542,7 @@ MaFl_KAWIBAWIBO02  //국내 가위바위보 이벤트
 	);
 }
 
-MaFl_KAWIBAWIBO03  //국내 가위바위보 이벤트
+MaFl_KAWIBAWIBO03  //Domestic Rock-Paper-Scissors Event
 {
 	setting
 	{
@@ -6563,7 +6563,7 @@ MaFl_KAWIBAWIBO03  //국내 가위바위보 이벤트
 	);
 }
 
-MaFl_StrangeCollector  //국내 비공정 재료를 사수하라 이벤트 //이상한 수집가
+MaFl_StrangeCollector  //Domestic Defend the Airship Materials Event //Strange Collector
 {
 	setting
 	{
@@ -6584,18 +6584,18 @@ MaFl_StrangeCollector  //국내 비공정 재료를 사수하라 이벤트 //이
 	);
 }
 
-MaFl_Amos	//1:1 길드대전 매니저 아모스
+MaFl_Amos	//1:1 Guild War Manager Amos
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDCOMBAT_1TO1_OFFER );  //신청하기
-		AddMenu( MMI_GUILDCOMBAT_1TO1_OFFERSTATE );  //신청현황
-		AddMenu( MMI_GUILDCOMBAT_1TO1_ENTRANCE );  //입장
-		AddMenu( MMI_GUILDCOMBAT_1TO1_SELECTION );  //참가자 구성
-		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_ENTRY );  //참가 안내
-		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_RULE );  //규칙 안내
-		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_WIN );  //승리조건 안내
+		AddMenu( MMI_GUILDCOMBAT_1TO1_OFFER );  //Apply
+		AddMenu( MMI_GUILDCOMBAT_1TO1_OFFERSTATE );  //Application Status
+		AddMenu( MMI_GUILDCOMBAT_1TO1_ENTRANCE );  //Enter
+		AddMenu( MMI_GUILDCOMBAT_1TO1_SELECTION );  //Participant Composition
+		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_ENTRY );  //Participation Guide
+		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_RULE );  //Rules Guide
+		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_WIN );  //Victory Conditions Guide
 		SetImage
 		(
 			IDS_CHARACTER_INC_000692
@@ -6609,15 +6609,15 @@ MaFl_Amos	//1:1 길드대전 매니저 아모스
 	);
 }
 	
-MaFl_Annie	//1:1 길드대전 매니저 애니
+MaFl_Annie	//1:1 Guild War Manager Annie
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDCOMBAT_1TO1_CANCEL );  //취소하기
-		AddMenu( MMI_GUILDCOMBAT_1TO1_REPAYMENT );  //신청금 반환
-		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_PRIZE );  //상품 안내
-		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_TEX );  //수수료 안내
+		AddMenu( MMI_GUILDCOMBAT_1TO1_CANCEL );  //Cancel
+		AddMenu( MMI_GUILDCOMBAT_1TO1_REPAYMENT );  //Application Fee Refund
+		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_PRIZE );  //Prize Guide
+		AddMenu( MMI_GUILDCOMBAT_1TO1_GUIDE_TEX );  //Fee Guide
 		SetImage
 		(
 			IDS_CHARACTER_INC_000694
@@ -6631,7 +6631,7 @@ MaFl_Annie	//1:1 길드대전 매니저 애니
 	);
 }
 
-MaFl_Waforu	//레드칩 상인 와포루
+MaFl_Waforu	//Red Chip Merchant Wapolu
 {
 	setting
 	{
@@ -6724,7 +6724,7 @@ MaFl_Waforu	//레드칩 상인 와포루
 
 }
 
-MaFl_COLINSE  // 채집관리인 콜린스
+MaFl_COLINSE  // Gathering Manager Collins
 {
 	setting
 	{
@@ -6751,7 +6751,7 @@ MaFl_COLINSE  // 채집관리인 콜린스
 	);
 }
 
-MaFl_Santa01 //크리스마스 황금사과교환 산타
+MaFl_Santa01 //Christmas Golden Apple Exchange Santa
 {
 	setting
 	{
@@ -6780,7 +6780,7 @@ MaFl_Helper
 
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_GEN_EVE_QUICKSTEP, 2, 1, 30, 3600000 );
 		SetBuffSkill( SI_GEN_EVE_HASTE, 2, 1, 30, 3600000 );
 		SetBuffSkill( SI_GEN_EVE_HEAPUP, 1, 1, 30, 3600000 );
@@ -6924,7 +6924,7 @@ MaFl_Happy_USA
 	);
 }
 
-MaFl_ForestManager//숲 관리인
+MaFl_ForestManager//Forest Keeper
 {
 	setting
 	{
@@ -6986,7 +6986,7 @@ MaSa_Karin_EVENT
 	);
 }
 
-MaFl_Demian_EVENT//가위바위보 데미안
+MaFl_Demian_EVENT//Rock-Paper-Scissors Damian
 {
 	setting
 	{
@@ -7102,7 +7102,7 @@ MaDa_SecretRoom_WEST
 	);
 }
 
-MaFl_Priest	//(독일, 프랑스 퍼즐 이벤트)
+MaFl_Priest	//(Germany, France Puzzle Event)
 {
 	setting
 	{
@@ -7162,7 +7162,7 @@ MaFl_PrepaidCard
 	);
 }
 
-MaFl_July03   // 2008년 일본 칠석이벤트01
+MaFl_July03   // 2008 Japan Qixi Event 01
 {
 	setting
 	{
@@ -7181,7 +7181,7 @@ MaFl_July03   // 2008년 일본 칠석이벤트01
 	);
 }
 
-MaFl_July04   // 2008년 일본 칠석이벤트02 
+MaFl_July04   // 2008 Japan Qixi Event 02 
 {
 	setting
 	{
@@ -7202,15 +7202,15 @@ MaFl_July04   // 2008년 일본 칠석이벤트02
 	);
 }
 
-MaFl_KINGAIDE  // 군주 보좌관
+MaFl_KINGAIDE  // Lord Aide
 {
 	setting
 	{
-		AddMenu( MMI_LORD_INFO );        // 군주 안내 창
-		AddMenu( MMI_LORD_TENDER );      // 군주 후보 입찰 창
-      		AddMenu( MMI_LORD_VOTE );        // 군주 투표 창                              
-		AddMenu( MMI_LORD_STATE );       // 후보 등록 현황 창
-		AddMenu( MMI_LORD_EVENT );       // 군주 전용 이벤트 창
+		AddMenu( MMI_LORD_INFO );        // Lord Guide Window
+		AddMenu( MMI_LORD_TENDER );      // Lord Candidate Bidding Window
+      		AddMenu( MMI_LORD_VOTE );        // Lord Voting Window                              
+		AddMenu( MMI_LORD_STATE );       // Candidate Registration Status Window
+		AddMenu( MMI_LORD_EVENT );       // Lord-only Event Window
                 
 		SetOutput( true );
 
@@ -7227,7 +7227,7 @@ MaFl_KINGAIDE  // 군주 보좌관
 	);
 }
 
-MaFl_CardMaster  // 카드 마스터
+MaFl_CardMaster  // Card Master
 {
 	setting
 	{
@@ -7249,7 +7249,7 @@ MaFl_CardMaster  // 카드 마스터
 	);
 }
 
-MaFl_HEAVENMAN  // 심연의 탑 관리인
+MaFl_HEAVENMAN  // Abyss Tower Manager
 {
 	setting
 	{
@@ -7267,7 +7267,7 @@ MaFl_HEAVENMAN  // 심연의 탑 관리인
 	);
 }
 
-MaFl_Peach  // [보석 전문가] 피치
+MaFl_Peach  // [Gem Expert] Peach
 {
 	setting
 	{
@@ -7276,13 +7276,13 @@ MaFl_Peach  // [보석 전문가] 피치
 		AddVendorItem( 0, IK3_GENERAL_RANDOMOPTION_GEN, -1, 190, 190, 100 );
 		AddVendorItem( 0, IK3_SYSTEMPET_RANDOMOPTION_GEN, -1, 190, 190, 100 );
 		AddVendorItem( 0, IK3_STAT_DICE, -1, 200, 200, 999 );
-		AddMenu( MMI_SMELT_EXTRACTION );  // 보석 추출
-		AddMenu( MMI_SMELT_MIXJEWEL );  // 빛나는 오리칼쿰 생성
-		AddMenu( MMI_SMELT_JEWEL );  // 얼터멋 웨폰 보석 합성
-		AddMenu( MMI_LVREQDOWN_CANCEL );  // 착용 레벨 하락 취소
-		AddMenu( MMI_SMELT_REMOVE_JEWEL_COSTUME ); // 코스튬 보석 제거
-		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // 코스튬 보석 합성
-        AddMenu( MMI_BLESSING_CANCEL );  //여신의 축복 취소
+		AddMenu( MMI_SMELT_EXTRACTION );  // Gem Extraction
+		AddMenu( MMI_SMELT_MIXJEWEL );  // Create Shining Orichalcum
+		AddMenu( MMI_SMELT_JEWEL );  // Ultimate Weapon Gem Synthesis
+		AddMenu( MMI_LVREQDOWN_CANCEL );  // Cancel Equip Level Reduction
+		AddMenu( MMI_SMELT_REMOVE_JEWEL_COSTUME ); // Remove Costume Gem
+		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // Synthesize Costume Gem
+        AddMenu( MMI_BLESSING_CANCEL );  //Cancel Goddess Blessing
 
 		SetImage
 		(
@@ -7313,7 +7313,7 @@ MaFl_Peach  // [보석 전문가] 피치
 	);
 }
 
-MaFl_Helper_ver12 //초보자 도우미 버프팡
+MaFl_Helper_ver12 //Beginner Helper Buffpang
 {
 	setting
 	{
@@ -7321,7 +7321,7 @@ MaFl_Helper_ver12 //초보자 도우미 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 		
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	7, 1, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	7, 1, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	7, 1, 120, 3600000 );
@@ -7344,7 +7344,7 @@ MaFl_Helper_ver12 //초보자 도우미 버프팡
 	);
 }
 
-MaFl_Helper_ver14 //초보자 도우미 버프팡
+MaFl_Helper_ver14 //Beginner Helper Buffpang
 {
 	setting
 	{
@@ -7352,7 +7352,7 @@ MaFl_Helper_ver14 //초보자 도우미 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 		
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	10, 15, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	10, 15, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	10, 15, 120, 3600000 );
@@ -7375,7 +7375,7 @@ MaFl_Helper_ver14 //초보자 도우미 버프팡
 	);
 }
 
-MaFl_Helper_ver15 //초보자 도우미 버프팡
+MaFl_Helper_ver15 //Beginner Helper Buffpang
 {
 	setting
 	{
@@ -7383,7 +7383,7 @@ MaFl_Helper_ver15 //초보자 도우미 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 		
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	12, 40, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	12, 40, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	12, 40, 120, 3600000 );
@@ -7406,7 +7406,7 @@ MaFl_Helper_ver15 //초보자 도우미 버프팡
 	);
 }
 
-MaFl_Helper_ver16 //초보자 도우미 버프팡
+MaFl_Helper_ver16 //Beginner Helper Buffpang
 {
 	setting
 	{
@@ -7414,7 +7414,7 @@ MaFl_Helper_ver16 //초보자 도우미 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 		
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	14, 65, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	14, 65, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	14, 65, 120, 3600000 );
@@ -7437,7 +7437,7 @@ MaFl_Helper_ver16 //초보자 도우미 버프팡
 	);
 }
 
-MaFl_Helper_ver17 //초보자 도우미 버프팡
+MaFl_Helper_ver17 //Beginner Helper Buffpang
 {
 	setting
 	{
@@ -7445,7 +7445,7 @@ MaFl_Helper_ver17 //초보자 도우미 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 		
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	16, 90, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	16, 90, 120, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	16, 90, 120, 3600000 );
@@ -7468,7 +7468,7 @@ MaFl_Helper_ver17 //초보자 도우미 버프팡
 	);
 }
 
-MaFl_MiniWheel  // 작은 톱니바퀴 수집가
+MaFl_MiniWheel  // Small Gear Collector
 {
 	setting
 	{
@@ -7490,7 +7490,7 @@ MaFl_MiniWheel  // 작은 톱니바퀴 수집가
 	);
 }
 
-MaFl_EventBall  // 이벤트 구슬 수집가
+MaFl_EventBall  // Event Bead Collector
 {
 	setting
 	{
@@ -7511,7 +7511,7 @@ MaFl_EventBall  // 이벤트 구슬 수집가
 	);
 }
 
-MaFl_FashionDesigner01  // 패션 디자이너 팡
+MaFl_FashionDesigner01  // Fashion Designer Pang
 {
 	setting
 	{
@@ -7529,7 +7529,7 @@ MaFl_FashionDesigner01  // 패션 디자이너 팡
 	);
 }
 
-MaFl_RedRobeGirl   // 의문의 로브 소녀(할로윈 이벤트용)  
+MaFl_RedRobeGirl   // Mysterious Robed Girl (for Halloween Event)  
 {
 	setting
 	{
@@ -7550,16 +7550,16 @@ MaFl_RedRobeGirl   // 의문의 로브 소녀(할로윈 이벤트용)
 	);
 }
 
-MaFl_RainbowStart   // 레인보우 레이스 담당자
+MaFl_RainbowStart   // Rainbow Race Manager
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOWAPPLICATION ); // 참가 신청
-		AddMenu( MMI_LORD_RAINBOWWAIT ); // 정의
-		AddMenu( MMI_LORD_RAINBOWRULE ); // 규칙
-		AddMenu( MMI_LORD_RAINBOWTOPTEN ); // 지난 순위
-		AddMenu( MMI_LORD_RAINBOWWIN ); // 상금 안내
-		AddMenu( MMI_LORD_RAINBOWEND ); // 종료 확인
+		AddMenu( MMI_LORD_RAINBOWAPPLICATION ); // Apply to Participate
+		AddMenu( MMI_LORD_RAINBOWWAIT ); // Definition
+		AddMenu( MMI_LORD_RAINBOWRULE ); // Rules
+		AddMenu( MMI_LORD_RAINBOWTOPTEN ); // Past Rankings
+		AddMenu( MMI_LORD_RAINBOWWIN ); // Prize Money Guide
+		AddMenu( MMI_LORD_RAINBOWEND ); // Confirm End
 
 		SetImage
 		(
@@ -7574,11 +7574,11 @@ MaFl_RainbowStart   // 레인보우 레이스 담당자
 	);
 }
 
-MaFl_RainbowRed   // [무지개의 정령] 레드
+MaFl_RainbowRed   // [Rainbow Spirit] Red
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_KAWIBAWIBO ); // 가위,바위,보
+		AddMenu( MMI_LORD_RAINBOW_KAWIBAWIBO ); // Rock, Paper, Scissors
 			
 		SetOutput( false );
 		
@@ -7595,11 +7595,11 @@ MaFl_RainbowRed   // [무지개의 정령] 레드
 	);
 }
 
-MaFl_RainbowOrange   // [무지개의 정령] 오렌지
+MaFl_RainbowOrange   // [Rainbow Spirit] Orange
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_DICE ); // 주사위 굴려 굴려
+		AddMenu( MMI_LORD_RAINBOW_DICE ); // Roll the Dice
 		
 		SetOutput( false );
 		
@@ -7616,11 +7616,11 @@ MaFl_RainbowOrange   // [무지개의 정령] 오렌지
 	);
 }
 
-MaFl_RainbowYellow   // [무지개의 정령] 옐로우
+MaFl_RainbowYellow   // [Rainbow Spirit] Yellow
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_ARITHMETIC ); // 사칙연산
+		AddMenu( MMI_LORD_RAINBOW_ARITHMETIC ); // Four Arithmetic Operations
 
 		SetOutput( false );
 
@@ -7637,11 +7637,11 @@ MaFl_RainbowYellow   // [무지개의 정령] 옐로우
 	);
 }
 
-MaFl_RainbowGreen   // [무지개의 정령] 그린
+MaFl_RainbowGreen   // [Rainbow Spirit] Green
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_STOPWATCH ); // 스톱워치
+		AddMenu( MMI_LORD_RAINBOW_STOPWATCH ); // Stopwatch
 
 		SetOutput( false );
 
@@ -7658,11 +7658,11 @@ MaFl_RainbowGreen   // [무지개의 정령] 그린
 	);
 }
 
-MaFl_RainbowBlue   // [무지개의 정령] 블루
+MaFl_RainbowBlue   // [Rainbow Spirit] Blue
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_TYPING ); // 황당 타자치기
+		AddMenu( MMI_LORD_RAINBOW_TYPING ); // Crazy Typing
 
 		SetOutput( false );
 
@@ -7679,11 +7679,11 @@ MaFl_RainbowBlue   // [무지개의 정령] 블루
 	);
 }
 
-MaFl_RainbowIndogo  // [무지개의 정령] 인디고
+MaFl_RainbowIndogo  // [Rainbow Spirit] Indigo
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_CARD ); // 기억해! 카드 맞추기 게임
+		AddMenu( MMI_LORD_RAINBOW_CARD ); // Remember! Card Matching Game
 	
 		SetOutput( false );
 		
@@ -7700,11 +7700,11 @@ MaFl_RainbowIndogo  // [무지개의 정령] 인디고
 	);
 }
 
-MaFl_RainbowViolet  // [무지개의 정령] 바이올렛
+MaFl_RainbowViolet  // [Rainbow Spirit] Violet
 {
 	setting
 	{
-		AddMenu( MMI_LORD_RAINBOW_LADDER ); // 기억해! 카드 맞추기 게임
+		AddMenu( MMI_LORD_RAINBOW_LADDER ); // Remember! Card Matching Game
 
 		SetOutput( false );
 
@@ -7784,7 +7784,7 @@ Mafl_Charlie
 	);
 }
 
-MaFl_Snowman01  //아기눈사람
+MaFl_Snowman01  //Baby Snowman
 {
 	setting
 	{
@@ -7947,7 +7947,7 @@ MaFl_Karin
 	);
 }
 
-MaFl_July05   // 2009년 일본 칠석이벤트
+MaFl_July05   // 2009 Japan Qixi Event
 {
 	setting
 	{
@@ -7966,8 +7966,8 @@ MaFl_July05   // 2009년 일본 칠석이벤트
 	);
 }
 
-// 14차 신규 NPC
-MaHa_Jano	// 자노
+// Update 14 New NPC
+MaHa_Jano	// Zano
 {
 	setting
 	{
@@ -7986,7 +7986,7 @@ MaHa_Jano	// 자노
 	);
 }
 
-MaHa_Luca	// 루카
+MaHa_Luca	// Luca
 {
 	setting
 	{
@@ -8032,7 +8032,7 @@ MaHa_Luca	// 루카
 	);
 }
 
-MaHa_Vespu	// 베스푸
+MaHa_Vespu	// Vespu
 {
 	setting
 	{
@@ -8051,7 +8051,7 @@ MaHa_Vespu	// 베스푸
 	);
 }
 
-MaHa_Lasa	// 라사
+MaHa_Lasa	// Rasa
 {
 	setting
 	{
@@ -8069,7 +8069,7 @@ MaHa_Lasa	// 라사
 	);
 }
 
-MaHa_Ryan	// 라이언
+MaHa_Ryan	// Ryan
 {
 	setting
 	{
@@ -8087,7 +8087,7 @@ MaHa_Ryan	// 라이언
 	);
 }
 
-MaDa_Esof	// 이소프 4세
+MaDa_Esof	// Aesop IV
 {
 	setting
 	{
@@ -8105,7 +8105,7 @@ MaDa_Esof	// 이소프 4세
 	);
 }
 
-MaFl_Meron // 메론    //일본 5주년 기념 이벤트
+MaFl_Meron // Melon //Japan 5th Anniversary Event
 {
 	setting
 	{
@@ -8127,7 +8127,7 @@ MaFl_Meron // 메론    //일본 5주년 기념 이벤트
 	);
 }
 
-MaFl_August //어거스틴(유럽 맥주 이벤트)
+MaFl_August //Augustine (Europe Beer Event)
 {
 	setting
 	{
@@ -8149,7 +8149,7 @@ MaFl_August //어거스틴(유럽 맥주 이벤트)
 }
 
 
-MaFl_Picksirose // 일본 할로윈 이벤트
+MaFl_Picksirose // Japan Halloween Event
 {
 	setting
 	{ 
@@ -8170,7 +8170,7 @@ MaFl_Picksirose // 일본 할로윈 이벤트
 	);
 }
 
-MaFl_Ete // 에트
+MaFl_Ete // Et
 {
 	setting
 	{	
@@ -8190,7 +8190,7 @@ MaFl_Ete // 에트
 	);
 }
 
-MaFl_Tonge // 통이
+MaFl_Tonge // Tongi
 {
 	setting
 	{	
@@ -8219,7 +8219,7 @@ MaFl_BuffPet
 	}
 }
 
-MaFl_Heroevent01 // 필리핀 Hero 이벤트 2탄
+MaFl_Heroevent01 // Philippines Hero Event Part 2
 {
 	setting
 	{
@@ -8238,7 +8238,7 @@ MaFl_Heroevent01 // 필리핀 Hero 이벤트 2탄
 	);
 }
 
-MaFl_MISSVTN // 미스베트남
+MaFl_MISSVTN // Miss Vietnam
 {
 	setting
 	{
@@ -8257,7 +8257,7 @@ MaFl_MISSVTN // 미스베트남
 	);
 }
 
-MaFl_VANHARLEN // 유럽 뱀파이어 퀘스트 이벤트 npc
+MaFl_VANHARLEN // Europe Vampire Quest Event NPC
 {
 	setting
 	{
@@ -8292,18 +8292,18 @@ MaFl_VANHARLEN // 유럽 뱀파이어 퀘스트 이벤트 npc
 }
 
 
-MaFl_TELEPORTER // 3급일반 길드하우스 텔레포터 npc
+MaFl_TELEPORTER // Grade 3 Normal Guild House Teleporter NPC
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TELEPORTER ); 
-		AddTeleport( 7161, 3264 ); //플라리스
-		AddTeleport( 8321, 3720 ); //세인트 모닝
-		AddTeleport( 5593, 3920 ); //다콘 1
-		AddTeleport( 3896, 4378 ); //다콘 2
-		AddTeleport( 3221, 3416 ); //다콘 3
-		AddTeleport( 5933, 5393 ); //하르모닌
+		AddTeleport( 7161, 3264 ); //Flaris
+		AddTeleport( 8321, 3720 ); //Saint Morning
+		AddTeleport( 5593, 3920 ); //Darkon 1
+		AddTeleport( 3896, 4378 ); //Darkon 2
+		AddTeleport( 3221, 3416 ); //Darkon 3
+		AddTeleport( 5933, 5393 ); //Harmonin
 		
 		SetOutput( false );
 
@@ -8326,10 +8326,10 @@ MaFl_GUILDHOUSESALE
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDHOUSE_CHARGE );	// 길드하우스 유지비
-		AddMenu( MMI_GUILDHOUSE_SALE   );	// 길드하우스 구입
-		AddMenu( MMI_GUILDHOUSE_ENTER   );	// 길드하우스 입장
-		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // 길드하우스 중형 입찰
+		AddMenu( MMI_GUILDHOUSE_CHARGE );	// Guild House Upkeep
+		AddMenu( MMI_GUILDHOUSE_SALE   );	// Guild House Purchase
+		AddMenu( MMI_GUILDHOUSE_ENTER   );	// Guild House Entry
+		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // Guild House Medium Bidding
 		SetImage
 		(
 		IDS_CHARACTER_INC_000834
@@ -8362,7 +8362,7 @@ NPC_GUILDHOUSE_DOOR
 }
 
 
-MaFl_CHRISTMAS_ROMEO	// 2009 일본 크리스마스 이벤트
+MaFl_CHRISTMAS_ROMEO	// 2009 Japan Christmas Event
 	setting
 	{
 		AddMenu( MMI_DIALOG );
@@ -8380,7 +8380,7 @@ MaFl_CHRISTMAS_ROMEO	// 2009 일본 크리스마스 이벤트
 	);
 }
 
-MaFl_CHRISTMAS_JULIET	// 2009 일본 크리스마스 이벤트
+MaFl_CHRISTMAS_JULIET	// 2009 Japan Christmas Event
 	setting
 	{
 		AddMenu( MMI_DIALOG );
@@ -8398,32 +8398,32 @@ MaFl_CHRISTMAS_JULIET	// 2009 일본 크리스마스 이벤트
 	);
 }
 
-MaFl_TELEPORTER_3VETERAN // 3급 베테랑 길드하우스 텔레포터 npc
+MaFl_TELEPORTER_3VETERAN // Grade 3 Veteran Guild House Teleporter NPC
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TELEPORTER ); 
-		AddTeleport( 7161, 3264 ); //플라리스
-		AddTeleport( 8321, 3720 ); //세인트 모닝
-		AddTeleport( 5593, 3920 ); //다콘 1
-		AddTeleport( 3896, 4378 ); //다콘 2
-		AddTeleport( 3221, 3416 ); //다콘 3
-		AddTeleport( 5933, 5393 ); //하르모닌 마을
-		AddTeleport( 7593, 4246 ); //마스던전
-		AddTeleport( 9273, 3720 ); //리시스정원
-		AddTeleport( 8629, 2178 ); //이블리스 던전
-		AddTeleport( 3846, 3264 ); //데드월드니스 사막
-		AddTeleport( 5076, 3958 ); //데카네스 던전
-		AddTeleport( 3341, 1886 ); //볼케인 던전
-		AddTeleport( 6644, 6450 ); //아미너스(일반)
-		AddTeleport( 6781, 6062 ); //아미너스(전승)
-		AddTeleport( 5270, 4722 ); //러스티아(일반)
-		AddTeleport( 4909, 3456 ); //러스티아(전승)
-		AddTeleport( 7086, 7097 ); //이스티아 캐니언
-		AddTeleport( 6386, 8045 ); //드래드풀 던전 입구
-		AddTeleport( 7248, 9137 ); //엘리운
-		AddTeleport( 8258, 9398 ); //베히모스의 신전
+		AddTeleport( 7161, 3264 ); //Flaris
+		AddTeleport( 8321, 3720 ); //Saint Morning
+		AddTeleport( 5593, 3920 ); //Darkon 1
+		AddTeleport( 3896, 4378 ); //Darkon 2
+		AddTeleport( 3221, 3416 ); //Darkon 3
+		AddTeleport( 5933, 5393 ); //Harmonin Village
+		AddTeleport( 7593, 4246 ); //Mas Dungeon
+		AddTeleport( 9273, 3720 ); //Lysis Garden
+		AddTeleport( 8629, 2178 ); //Evilis Dungeon
+		AddTeleport( 3846, 3264 ); //Deadworldness Desert
+		AddTeleport( 5076, 3958 ); //Decanes Dungeon
+		AddTeleport( 3341, 1886 ); //Volcane Dungeon
+		AddTeleport( 6644, 6450 ); //Aminus (Normal)
+		AddTeleport( 6781, 6062 ); //Aminus (Legacy)
+		AddTeleport( 5270, 4722 ); //Rustia (Normal)
+		AddTeleport( 4909, 3456 ); //Rustia (Legacy)
+		AddTeleport( 7086, 7097 ); //Istia Canyon
+		AddTeleport( 6386, 8045 ); //Dreadful Dungeon Entrance
+		AddTeleport( 7248, 9137 ); //Elioon
+		AddTeleport( 8258, 9398 ); //Behemoth's Temple
 		SetImage
 		(
 		IDS_CHARACTER_INC_000842
@@ -8438,40 +8438,40 @@ MaFl_TELEPORTER_3VETERAN // 3급 베테랑 길드하우스 텔레포터 npc
 }
 
 
-MaFl_TELEPORTER_2 // 2급 일반 길드하우스 텔레포터 npc
+MaFl_TELEPORTER_2 // Grade 2 Normal Guild House Teleporter NPC
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_TELEPORTER ); 
-		AddTeleport( 7161, 3264 ); //플라리스
-		AddTeleport( 8321, 3720 ); //세인트 모닝
-		AddTeleport( 5593, 3920 ); //다콘 1
-		AddTeleport( 3896, 4378 ); //다콘 2
-		AddTeleport( 3221, 3416 ); //다콘 3
-		AddTeleport( 5933, 5393 ); //하르모닌 마을
-		AddTeleport( 7593, 4246 ); //마스던전
-		AddTeleport( 9273, 3720 ); //리시스정원
-		AddTeleport( 8629, 2178 ); //이블리스 던전
-		AddTeleport( 3846, 3264 ); //데드월드니스 사막
-		AddTeleport( 5076, 3958 ); //데카네스 던전
-		AddTeleport( 3341, 1886 ); //볼케인 던전
-		AddTeleport( 6644, 6450 ); //아미너스(일반)
-		AddTeleport( 6781, 6062 ); //아미너스(전승)
-		AddTeleport( 5270, 4722 ); //러스티아(일반)
-		AddTeleport( 4909, 3456 ); //러스티아(전승)
-		AddTeleport( 2698, 5227 );//유프레시아 일반
-		AddTeleport( 2831, 5241 );//유프레시아 전승
-		AddTeleport( 1842, 2753 );//헤르네오스 일반
-		AddTeleport( 2035, 2261 );//헤르네오스 전승
-		AddTeleport( 5178, 5279 );//산체르코호
-		AddTeleport( 6567, 5081 );//산프레스호
-		AddTeleport( 7086, 7097 ); //이스티아 캐니언
-		AddTeleport( 6386, 8045 ); //드래드풀 던전 입구
-		AddTeleport( 7248, 9137 ); //엘리운
-		AddTeleport( 8258, 9398 ); //베히모스의 신전
-		AddTeleport( 6010, 9254 ); //루엔데라 야영지
-		AddTeleport( 5731, 8168 ); //지하동굴 칼가스 입구
+		AddTeleport( 7161, 3264 ); //Flaris
+		AddTeleport( 8321, 3720 ); //Saint Morning
+		AddTeleport( 5593, 3920 ); //Darkon 1
+		AddTeleport( 3896, 4378 ); //Darkon 2
+		AddTeleport( 3221, 3416 ); //Darkon 3
+		AddTeleport( 5933, 5393 ); //Harmonin Village
+		AddTeleport( 7593, 4246 ); //Mas Dungeon
+		AddTeleport( 9273, 3720 ); //Lysis Garden
+		AddTeleport( 8629, 2178 ); //Evilis Dungeon
+		AddTeleport( 3846, 3264 ); //Deadworldness Desert
+		AddTeleport( 5076, 3958 ); //Decanes Dungeon
+		AddTeleport( 3341, 1886 ); //Volcane Dungeon
+		AddTeleport( 6644, 6450 ); //Aminus (Normal)
+		AddTeleport( 6781, 6062 ); //Aminus (Legacy)
+		AddTeleport( 5270, 4722 ); //Rustia (Normal)
+		AddTeleport( 4909, 3456 ); //Rustia (Legacy)
+		AddTeleport( 2698, 5227 );//Eufresia Normal
+		AddTeleport( 2831, 5241 );//Eufresia Legacy
+		AddTeleport( 1842, 2753 );//Hernaeos Normal
+		AddTeleport( 2035, 2261 );//Hernaeos Legacy
+		AddTeleport( 5178, 5279 );//Sanchercoho
+		AddTeleport( 6567, 5081 );//Sanfresho
+		AddTeleport( 7086, 7097 ); //Istia Canyon
+		AddTeleport( 6386, 8045 ); //Dreadful Dungeon Entrance
+		AddTeleport( 7248, 9137 ); //Elioon
+		AddTeleport( 8258, 9398 ); //Behemoth's Temple
+		AddTeleport( 6010, 9254 ); //Ruendera Camp
+		AddTeleport( 5731, 8168 ); //Underground Cave Kalgas Entrance
 		SetImage
 		(
 		IDS_CHARACTER_INC_001044
@@ -8540,7 +8540,7 @@ MaFl_COMMONER04
 }
 
 
-MaDa_Icinis	// 대 스승 이시니스
+MaDa_Icinis	// Grand Master Isinis
 {
 	setting
 	{
@@ -8558,24 +8558,24 @@ MaDa_Icinis	// 대 스승 이시니스
 	);
 }
 
-MaDa_Laydian	// 다콘 제련전문가
+MaDa_Laydian	// Darkon Refining Expert
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // 유니크 웨폰 변환
-		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // 얼터멋 웨폰 변환
-		AddMenu( MMI_ATTRIBUTE );  // 속성제련 제거
-		AddMenu( MMI_PIERCING );  // 피어싱
-		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // 피어싱 옵션 제거
-		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // 얼터멋웨폰 보석 제거
-		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // 안전제련(일반)
-		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // 안전제련(액세서리)
-		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // 안전제련(피어싱)
-		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //안전제련(속성)
-		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // 안전제련(코스튬)
-		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
-		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
+		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // Unique Weapon Conversion
+		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // Ultimate Weapon Conversion
+		AddMenu( MMI_ATTRIBUTE );  // Remove Attribute Refining
+		AddMenu( MMI_PIERCING );  // Piercing
+		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // Remove Piercing Option
+		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // Remove Ultimate Weapon Gem
+		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // Safe Refining (General)
+		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // Safe Refining (Accessory)
+		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // Safe Refining (Piercing)
+		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //Safe Refining (Attribute)
+		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // Safe Refining (Costume)
+		AddMenu( MMI_SMELT_MIXCOSTUME ); // Costume Synthesis
+		AddMenu( MMI_SMELT_MIXMATERIAL ); // Enhancement Scroll Synthesis
 
 		SetImage
 		(
@@ -8590,7 +8590,7 @@ MaDa_Laydian	// 다콘 제련전문가
 	);
 }
 
-MaFl_Cupid	// [사랑의 천사]큐피드 신
+MaFl_Cupid	// [Angel of Love] Cupid
 {
 	setting
 	{
@@ -8609,7 +8609,7 @@ MaFl_Cupid	// [사랑의 천사]큐피드 신
 	);
 }
 
-MaFl_Correspondent	// 신년 특파원
+MaFl_Correspondent	// New Year Correspondent
 {
 	setting
 	{
@@ -8628,7 +8628,7 @@ MaFl_Correspondent	// 신년 특파원
 	);
 }
 
-MaFl_Newbie	// 뉴비 지원담당관
+MaFl_Newbie	// Newbie Support Officer
 {
 	setting
 	{
@@ -8647,7 +8647,7 @@ MaFl_Newbie	// 뉴비 지원담당관
 	);
 }
 
-MaFl_Bubble	// 버블의 사제
+MaFl_Bubble	// Bubble Priest
 {
 	setting
 	{
@@ -8666,7 +8666,7 @@ MaFl_Bubble	// 버블의 사제
 	);
 }
 
-MaFl_Leprechaun //세인트 성 패트릭
+MaFl_Leprechaun //Saint Patrick
 {
 	setting
 	{
@@ -8707,7 +8707,7 @@ MaFl_Cupid02
 	);
 }
 
-MaFl_EVENT_MASTER//부활절 NPC마스터
+MaFl_EVENT_MASTER//Easter NPC Master
 {
 	setting
 	{
@@ -8750,7 +8750,7 @@ MaFl_LASA_EVENT
 }
 
 
-MaFl_Babario //할로윈 이벤트 바바리오
+MaFl_Babario //Halloween Event Barbario
 {
 	setting
 	{		
@@ -8784,7 +8784,7 @@ MaFl_Babario //할로윈 이벤트 바바리오
 	);
 }
 
-MaFl_WORLDCUP2010_KOR //풋볼메신저
+MaFl_WORLDCUP2010_KOR //Football Messenger
 {
 	setting
 	{	
@@ -8804,7 +8804,7 @@ MaFl_WORLDCUP2010_KOR //풋볼메신저
 	);
 }
 
-MaFl_Bullsfestival //투우사 이벤트 불소
+MaFl_Bullsfestival //Bullfighter Event Bulso
 {	
 	setting
 	{
@@ -8826,7 +8826,7 @@ MaFl_Bullsfestival //투우사 이벤트 불소
 
 
 
-//16차 NPC
+//Update 16 NPC
 
 
 MaEw_Ruidan
@@ -8836,9 +8836,9 @@ MaEw_Ruidan
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_BANKING );
 		AddMenu( MMI_GUILDBANKING );
-		AddMenu( MMI_RANK_GUILD ); // 길드랭킹1
-		AddMenu( MMI_RANK_WAR ); // 길드랭킹2
-		AddMenu( MMI_RANK_INFO ); // 길드랭킹3
+		AddMenu( MMI_RANK_GUILD ); // Guild Ranking 1
+		AddMenu( MMI_RANK_WAR ); // Guild Ranking 2
+		AddMenu( MMI_RANK_INFO ); // Guild Ranking 3
 		AddMenu( MMI_TRADE  );
  		AddVendorItem( 0, IK3_SCROLL, -1, 150, 150, 1 );
 		m_nStructure= SRT_PUBLICOFFICE;
@@ -9387,19 +9387,19 @@ MaEw_Rutam
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // 유니크 웨폰 변환
-		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // 얼터멋 웨폰 변환
-		AddMenu( MMI_ATTRIBUTE );  // 속성제련 제거
-		AddMenu( MMI_PIERCING );  // 피어싱
-		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // 피어싱 옵션 제거
-		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // 얼터멋웨폰 보석 제거
-		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // 안전제련(일반)
-		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // 안전제련(액세서리)
-		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // 안전제련(피어싱)
-		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //안전제련(속성)
-		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // 안전제련(코스튬)
-		AddMenu( MMI_SMELT_MIXCOSTUME ); // 코스튬 합성
-		AddMenu( MMI_SMELT_MIXMATERIAL ); // 강화스크롤 합성
+		AddMenu( MMI_SMELT_CHANGEGWEAPON );  // Unique Weapon Conversion
+		AddMenu( MMI_SMELT_CHANGEUWEAPON );  // Ultimate Weapon Conversion
+		AddMenu( MMI_ATTRIBUTE );  // Remove Attribute Refining
+		AddMenu( MMI_PIERCING );  // Piercing
+		AddMenu( MMI_SMELT_REMOVE_PIERCING );  // Remove Piercing Option
+		AddMenu( MMI_SMELT_REMOVE_JEWEL );  // Remove Ultimate Weapon Gem
+		AddMenu( MMI_SMELT_SAFETY_GENERAL );   // Safe Refining (General)
+		AddMenu( MMI_SMELT_SAFETY_ACCESSORY );  // Safe Refining (Accessory)
+		AddMenu( MMI_SMELT_SAFETY_PIERCING );  // Safe Refining (Piercing)
+		AddMenu( MMI_SMELT_SAFETY_ELEMENT ); //Safe Refining (Attribute)
+		AddMenu( MMI_SMELT_SAFETY_COSTUME ); // Safe Refining (Costume)
+		AddMenu( MMI_SMELT_MIXCOSTUME ); // Costume Synthesis
+		AddMenu( MMI_SMELT_MIXMATERIAL ); // Enhancement Scroll Synthesis
 
 		SetImage
 		(
@@ -9424,13 +9424,13 @@ MaEw_Raya
 		AddVendorItem( 0, IK3_GENERAL_RANDOMOPTION_GEN, -1, 190, 190, 100 );
 		AddVendorItem( 0, IK3_SYSTEMPET_RANDOMOPTION_GEN, -1, 190, 190, 100 );
 		AddVendorItem( 0, IK3_STAT_DICE, -1, 200, 200, 999 );
-		AddMenu( MMI_SMELT_EXTRACTION );  // 보석 추출
-		AddMenu( MMI_SMELT_MIXJEWEL );  // 빛나는 오리칼쿰 생성
-		AddMenu( MMI_SMELT_JEWEL );  // 얼터멋 웨폰 보석 합성
-		AddMenu( MMI_LVREQDOWN_CANCEL );  // 착용 레벨 하락 취소
-		AddMenu( MMI_SMELT_REMOVE_JEWEL_COSTUME ); // 코스튬 보석 제거
-		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // 코스튬 보석 합성
-                AddMenu( MMI_BLESSING_CANCEL );  //여신의 축복 취소
+		AddMenu( MMI_SMELT_EXTRACTION );  // Gem Extraction
+		AddMenu( MMI_SMELT_MIXJEWEL );  // Create Shining Orichalcum
+		AddMenu( MMI_SMELT_JEWEL );  // Ultimate Weapon Gem Synthesis
+		AddMenu( MMI_LVREQDOWN_CANCEL );  // Cancel Equip Level Reduction
+		AddMenu( MMI_SMELT_REMOVE_JEWEL_COSTUME ); // Remove Costume Gem
+		AddMenu( MMI_SMELT_JEWEL_COSTUME ); // Synthesize Costume Gem
+                AddMenu( MMI_BLESSING_CANCEL );  //Cancel Goddess Blessing
 
 		SetImage
 		(
@@ -9513,10 +9513,10 @@ MaEw_Rodella
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDHOUSE_CHARGE );	// 길드하우스 유지비
-		AddMenu( MMI_GUILDHOUSE_SALE   );	// 길드하우스 구입
-		AddMenu( MMI_GUILDHOUSE_ENTER   );	// 길드하우스 입장
-		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // 길드하우스 중형 입찰
+		AddMenu( MMI_GUILDHOUSE_CHARGE );	// Guild House Upkeep
+		AddMenu( MMI_GUILDHOUSE_SALE   );	// Guild House Purchase
+		AddMenu( MMI_GUILDHOUSE_ENTER   );	// Guild House Entry
+		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // Guild House Medium Bidding
 		SetImage
 		(
 		IDS_CHARACTER_INC_000912
@@ -9598,7 +9598,7 @@ MaEw_Gelga
 
 
 
-MaEw_Ruoboru	//레드칩 상인 루오보루
+MaEw_Ruoboru	//Red Chip Merchant Luoboru
 {
 	setting
 	{
@@ -9691,7 +9691,7 @@ MaEw_Ruoboru	//레드칩 상인 루오보루
 
 }
 
-MaFl_July06   // 2014년 일본 칠석이벤트01 & 2017 추석 이벤트
+MaFl_July06   // 2014 Japan Qixi Event 01 & 2017 Chuseok Event
 {
 	setting
 	{
@@ -9711,7 +9711,7 @@ MaFl_July06   // 2014년 일본 칠석이벤트01 & 2017 추석 이벤트
 	);
 }
 
-MaFl_Matchmaker_TWN //월하노인
+MaFl_Matchmaker_TWN //Matchmaker Old Man
 {
 	setting
 	{		
@@ -9731,7 +9731,7 @@ MaFl_Matchmaker_TWN //월하노인
 	);
 }
 
-MaFl_Alice_PHP //어머니의 날
+MaFl_Alice_PHP //Mother's Day
 {
 	setting
 	{		
@@ -9750,7 +9750,7 @@ MaFl_Alice_PHP //어머니의 날
 	);
 }
 
-MaFl_Rotto_KOR //롯토
+MaFl_Rotto_KOR //Lotto
 {
 	setting
 	{		
@@ -9771,7 +9771,7 @@ MaFl_Rotto_KOR //롯토
 	);
 }
 
-MaFl_Romina	// 미국 레벨업 엔피씨
+MaFl_Romina	// US Level-up NPC
 {
 	setting
 	{
@@ -9792,7 +9792,7 @@ MaFl_Romina	// 미국 레벨업 엔피씨
 
 
 
-MaEw_Cheirang  // 펫 테이머
+MaEw_Cheirang  // Pet Tamer
 {
 	setting
 	{
@@ -9931,7 +9931,7 @@ MaEw_Emblum
 
 
 
-Pet_Seltpiyo //제련정령
+Pet_Seltpiyo //Refining Spirit
 {
 	setting
 	{
@@ -10117,7 +10117,7 @@ MaFl_NpcKoni
 	);
 }
 
-MaSa_LIGHT //라이트
+MaSa_LIGHT //Light
 {
 	setting
 	{
@@ -10139,7 +10139,7 @@ MaSa_LIGHT //라이트
 	);
 }
 
-MaDa_DARK //다크
+MaDa_DARK //Dark
 {
 	setting
 	{
@@ -10166,10 +10166,10 @@ MaSa_GUILDHOUSESALEROA
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDHOUSE_CHARGE );	// 길드하우스 유지비
-		AddMenu( MMI_GUILDHOUSE_SALE   );	// 길드하우스 구입
-		AddMenu( MMI_GUILDHOUSE_ENTER   );	// 길드하우스 입장
-		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // 길드하우스 중형 입찰
+		AddMenu( MMI_GUILDHOUSE_CHARGE );	// Guild House Upkeep
+		AddMenu( MMI_GUILDHOUSE_SALE   );	// Guild House Purchase
+		AddMenu( MMI_GUILDHOUSE_ENTER   );	// Guild House Entry
+		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // Guild House Medium Bidding
 		SetImage
 		(
 		IDS_CHARACTER_INC_000834
@@ -10187,10 +10187,10 @@ MaEw_GUILDHOUSESALETROY
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_GUILDHOUSE_CHARGE );	// 길드하우스 유지비
-		AddMenu( MMI_GUILDHOUSE_SALE   );	// 길드하우스 구입
-		AddMenu( MMI_GUILDHOUSE_ENTER   );	// 길드하우스 입장
-		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // 길드하우스 중형 입찰
+		AddMenu( MMI_GUILDHOUSE_CHARGE );	// Guild House Upkeep
+		AddMenu( MMI_GUILDHOUSE_SALE   );	// Guild House Purchase
+		AddMenu( MMI_GUILDHOUSE_ENTER   );	// Guild House Entry
+		AddMenu( MMI_GUILDHOUSE_AUCTION01 ); // Guild House Medium Bidding
 		
 		SetOutput( false );
 		
@@ -10208,11 +10208,11 @@ MaEw_GUILDHOUSESALETROY
 }
 
 
-MaFl_GUILDHOUSDOOR_01  //호숫가의 아늑한 집
+MaFl_GUILDHOUSDOOR_01  //Cozy House by the Lake
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10225,11 +10225,11 @@ MaFl_GUILDHOUSDOOR_01  //호숫가의 아늑한 집
 	);
 }
 
-MaFl_GUILDHOUSDOOR_02 //광장 앞의 권위있는 집 
+MaFl_GUILDHOUSDOOR_02 //Prestigious House in Front of the Plaza 
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10242,29 +10242,11 @@ MaFl_GUILDHOUSDOOR_02 //광장 앞의 권위있는 집
 	);
 }
 
-MaFl_GUILDHOUSDOOR_03 //나무 앞 그늘 진 집
+MaFl_GUILDHOUSDOOR_03 //Shady House in Front of a Tree
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
-		SetImage
-		(
-		IDS_CHARACTER_INC_000958
-		);
-	}
-
-	SetName
-	(
-	IDS_CHARACTER_INC_000959
-	);
-}
-
-
-MaFl_GUILDHOUSDOOR_04 //풍차가 보이는 집
-{
-	setting
-	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10278,11 +10260,11 @@ MaFl_GUILDHOUSDOOR_04 //풍차가 보이는 집
 }
 
 
-MaFl_GUILDHOUSDOOR_05 //소외 받는 외딴 집
+MaFl_GUILDHOUSDOOR_04 //House with a View of the Windmill
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10296,11 +10278,11 @@ MaFl_GUILDHOUSDOOR_05 //소외 받는 외딴 집
 }
 
 
-MaSa_GUILDHOUSDOOR_01 //세인트 홀 갑부 집
+MaFl_GUILDHOUSDOOR_05 //Neglected Secluded House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10314,11 +10296,11 @@ MaSa_GUILDHOUSDOOR_01 //세인트 홀 갑부 집
 }
 
 
-MaSa_GUILDHOUSDOOR_02 //잡화점 옆 시끌벅적한 집
+MaSa_GUILDHOUSDOOR_01 //Saint Hall Tycoon's House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10332,11 +10314,11 @@ MaSa_GUILDHOUSDOOR_02 //잡화점 옆 시끌벅적한 집
 }
 
 
-MaSa_GUILDHOUSDOOR_03 //갑부집 옆 재벌 집
+MaSa_GUILDHOUSDOOR_02 //Noisy House Next to the General Store
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10350,11 +10332,11 @@ MaSa_GUILDHOUSDOOR_03 //갑부집 옆 재벌 집
 }
 
 
-MaSa_GUILDHOUSDOOR_04 //후미진 곳의 누추한 집
+MaSa_GUILDHOUSDOOR_03 //Conglomerate House Next to the Tycoon's House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10368,11 +10350,11 @@ MaSa_GUILDHOUSDOOR_04 //후미진 곳의 누추한 집
 }
 
 
-MaSa_GUILDHOUSDOOR_05 //구석에 짱박힌 조용한 집
+MaSa_GUILDHOUSDOOR_04 //Shabby House in a Remote Corner
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10386,11 +10368,11 @@ MaSa_GUILDHOUSDOOR_05 //구석에 짱박힌 조용한 집
 }
 
 
-MaSa_GUILDHOUSDOOR_06 //의뢰소 옆 평화로운 집
+MaSa_GUILDHOUSDOOR_05 //Quiet House Tucked in a Corner
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10404,11 +10386,11 @@ MaSa_GUILDHOUSDOOR_06 //의뢰소 옆 평화로운 집
 }
 
 
-MaSa_GUILDHOUSDOOR_07 //아담하고 아늑한 집
+MaSa_GUILDHOUSDOOR_06 //Peaceful House Next to the Request Office
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10422,11 +10404,11 @@ MaSa_GUILDHOUSDOOR_07 //아담하고 아늑한 집
 }
 
 
-MaSa_GUILDHOUSDOOR_08 //리시스의 가호가 함께하는 집
+MaSa_GUILDHOUSDOOR_07 //Small and Cozy House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10440,11 +10422,11 @@ MaSa_GUILDHOUSDOOR_08 //리시스의 가호가 함께하는 집
 }
 
 
-MaSa_GUILDHOUSDOOR_09 //공원 앞의 한가한 집
+MaSa_GUILDHOUSDOOR_08 //House with Lysis's Blessing
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10458,11 +10440,11 @@ MaSa_GUILDHOUSDOOR_09 //공원 앞의 한가한 집
 }
 
 
-MaEw_GUILDHOUSDOOR_01 //빵 굽는 냄새가 풍기는 화목한 집
+MaSa_GUILDHOUSDOOR_09 //Leisurely House in Front of the Park
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10476,11 +10458,11 @@ MaEw_GUILDHOUSDOOR_01 //빵 굽는 냄새가 풍기는 화목한 집
 }
 
 
-MaEw_GUILDHOUSDOOR_02 //설렘이 가득한 미소의 집
+MaEw_GUILDHOUSDOOR_01 //Harmonious House with the Smell of Baking Bread
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10494,11 +10476,11 @@ MaEw_GUILDHOUSDOOR_02 //설렘이 가득한 미소의 집
 }
 
 
-MaEw_GUILDHOUSDOOR_03 //풀피리 소리가 들리는 평화로운 집
+MaEw_GUILDHOUSDOOR_02 //House with a Smile Full of Excitement
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// 중형 길드하우스 입장
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
 		SetImage
 		(
 		IDS_CHARACTER_INC_000958
@@ -10511,12 +10493,30 @@ MaEw_GUILDHOUSDOOR_03 //풀피리 소리가 들리는 평화로운 집
 	);
 }
 
-MaFl_GUILDHOUSNOTICE_01  //호숫가의 아늑한 집
+
+MaEw_GUILDHOUSDOOR_03 //Peaceful House with the Sound of a Grass Flute
+{
+	setting
+	{
+		AddMenu( MMI_GUILDHOUSE_ENTER_DOOR   );	// Medium Guild House Entry
+		SetImage
+		(
+		IDS_CHARACTER_INC_000958
+		);
+	}
+
+	SetName
+	(
+	IDS_CHARACTER_INC_000959
+	);
+}
+
+MaFl_GUILDHOUSNOTICE_01  //Cozy House by the Lake
 {
 	setting
 	{
 
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10529,11 +10529,11 @@ MaFl_GUILDHOUSNOTICE_01  //호숫가의 아늑한 집
 	);
 }
 
-MaFl_GUILDHOUSNOTICE_02 //광장 앞의 권위있는 집 
+MaFl_GUILDHOUSNOTICE_02 //Prestigious House in Front of the Plaza 
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10546,47 +10546,11 @@ MaFl_GUILDHOUSNOTICE_02 //광장 앞의 권위있는 집
 	);
 }
 
-MaFl_GUILDHOUSNOTICE_03 //나무 앞 그늘 진 집
+MaFl_GUILDHOUSNOTICE_03 //Shady House in Front of a Tree
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
-		SetImage
-		(
-		IDS_CHARACTER_INC_000964
-		);
-	}
-
-	SetName
-	(
-	IDS_CHARACTER_INC_000965
-	);
-}
-
-
-MaFl_GUILDHOUSNOTICE_04 //풍차가 보이는 집
-{
-	setting
-	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
-		SetImage
-		(
-		IDS_CHARACTER_INC_000964
-		);
-	}
-
-	SetName
-	(
-	IDS_CHARACTER_INC_000965
-	);
-}
-
-
-MaFl_GUILDHOUSNOTICE_05 //소외 받는 외딴 집
-{
-	setting
-	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10600,11 +10564,11 @@ MaFl_GUILDHOUSNOTICE_05 //소외 받는 외딴 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_01 //세인트 홀 갑부 집
+MaFl_GUILDHOUSNOTICE_04 //House with a View of the Windmill
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10618,11 +10582,11 @@ MaSa_GUILDHOUSNOTICE_01 //세인트 홀 갑부 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_02 //잡화점 옆 시끌벅적한 집
+MaFl_GUILDHOUSNOTICE_05 //Neglected Secluded House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10636,11 +10600,11 @@ MaSa_GUILDHOUSNOTICE_02 //잡화점 옆 시끌벅적한 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_03 //갑부집 옆 재벌 집
+MaSa_GUILDHOUSNOTICE_01 //Saint Hall Tycoon's House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10654,11 +10618,11 @@ MaSa_GUILDHOUSNOTICE_03 //갑부집 옆 재벌 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_04 //후미진 곳의 누추한 집
+MaSa_GUILDHOUSNOTICE_02 //Noisy House Next to the General Store
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10672,11 +10636,11 @@ MaSa_GUILDHOUSNOTICE_04 //후미진 곳의 누추한 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_05 //구석에 짱박힌 조용한 집
+MaSa_GUILDHOUSNOTICE_03 //Conglomerate House Next to the Tycoon's House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10690,11 +10654,11 @@ MaSa_GUILDHOUSNOTICE_05 //구석에 짱박힌 조용한 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_06 //의뢰소 옆 평화로운 집
+MaSa_GUILDHOUSNOTICE_04 //Shabby House in a Remote Corner
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10708,11 +10672,11 @@ MaSa_GUILDHOUSNOTICE_06 //의뢰소 옆 평화로운 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_07 //아담하고 아늑한 집
+MaSa_GUILDHOUSNOTICE_05 //Quiet House Tucked in a Corner
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10726,11 +10690,11 @@ MaSa_GUILDHOUSNOTICE_07 //아담하고 아늑한 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_08 //리시스의 가호가 함께하는 집
+MaSa_GUILDHOUSNOTICE_06 //Peaceful House Next to the Request Office
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10744,11 +10708,11 @@ MaSa_GUILDHOUSNOTICE_08 //리시스의 가호가 함께하는 집
 }
 
 
-MaSa_GUILDHOUSNOTICE_09 //공원 앞의 한가한 집
+MaSa_GUILDHOUSNOTICE_07 //Small and Cozy House
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10762,11 +10726,11 @@ MaSa_GUILDHOUSNOTICE_09 //공원 앞의 한가한 집
 }
 
 
-MaEw_GUILDHOUSNOTICE_01 //빵 굽는 냄새가 풍기는 화목한 집
+MaSa_GUILDHOUSNOTICE_08 //House with Lysis's Blessing
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10780,11 +10744,11 @@ MaEw_GUILDHOUSNOTICE_01 //빵 굽는 냄새가 풍기는 화목한 집
 }
 
 
-MaEw_GUILDHOUSNOTICE_02 //설렘이 가득한 미소의 집
+MaSa_GUILDHOUSNOTICE_09 //Leisurely House in Front of the Park
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10798,11 +10762,11 @@ MaEw_GUILDHOUSNOTICE_02 //설렘이 가득한 미소의 집
 }
 
 
-MaEw_GUILDHOUSNOTICE_03 //풀피리 소리가 들리는 평화로운 집
+MaEw_GUILDHOUSNOTICE_01 //Harmonious House with the Smell of Baking Bread
 {
 	setting
 	{
-		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// 중형 길드하우스 표지판 열람
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
 		SetImage
 		(
 		IDS_CHARACTER_INC_000964
@@ -10815,14 +10779,50 @@ MaEw_GUILDHOUSNOTICE_03 //풀피리 소리가 들리는 평화로운 집
 	);
 }
 
-MaFl_Helper_ver13 //이벤트 버프 도우미 버프파앙
+
+MaEw_GUILDHOUSNOTICE_02 //House with a Smile Full of Excitement
+{
+	setting
+	{
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
+		SetImage
+		(
+		IDS_CHARACTER_INC_000964
+		);
+	}
+
+	SetName
+	(
+	IDS_CHARACTER_INC_000965
+	);
+}
+
+
+MaEw_GUILDHOUSNOTICE_03 //Peaceful House with the Sound of a Grass Flute
+{
+	setting
+	{
+		AddMenu( MMI_GUILDHOUSE_NOTICE   );	// View Medium Guild House Signboard
+		SetImage
+		(
+		IDS_CHARACTER_INC_000964
+		);
+	}
+
+	SetName
+	(
+	IDS_CHARACTER_INC_000965
+	);
+}
+
+MaFl_Helper_ver13 //Event Buff Helper Buffpaang
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
 		AddMenu( MMI_NPC_BUFF );
 		SetOutput( false );	
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	10, 60, 140, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_CANNONBALL,	10, 60, 140, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_MENTALSIGN,	10, 60, 140, 3600000 );
@@ -10862,7 +10862,7 @@ NPC_GUILDHOUSDOOR
 
 
 
-MaFl_Romero //할로윈 이벤트 로메로
+MaFl_Romero //Halloween Event Romero
 {
 	setting
 	{
@@ -10883,7 +10883,7 @@ MaFl_Romero //할로윈 이벤트 로메로
 	);
 }
 
-MaFl_Frankenstein  //할로윈 이벤트 닥터 프랑켄슈타인
+MaFl_Frankenstein  //Halloween Event Dr. Frankenstein
 {
 	setting
 	{
@@ -10904,7 +10904,7 @@ MaFl_Frankenstein  //할로윈 이벤트 닥터 프랑켄슈타인
 	);
 }
 
-NPC_BROOKS  //브룩스
+NPC_BROOKS  //Brooks
 {
 	setting
 	{
@@ -10949,7 +10949,7 @@ NPC_ATMA  //ATMA
 	);
 }
 
-NPC_CHANCE  //일본 교환 NPC
+NPC_CHANCE  //Japan Exchange NPC
 {
 	setting
 	{
@@ -10972,7 +10972,7 @@ NPC_CHANCE  //일본 교환 NPC
 	);
 }
 
-MaEw_Rukas						//17차 시나리오 NPC 루카스
+MaEw_Rukas						//Update 17 Scenario NPC Lucas
 {
 	setting
 	{
@@ -10991,7 +10991,7 @@ MaEw_Rukas						//17차 시나리오 NPC 루카스
 	);
 }
 
-MaEw_Pinanoco					//17차 시나리오 NPC 피나노코
+MaEw_Pinanoco					//Update 17 Scenario NPC Pinanoco
 {
 	setting
 	{
@@ -11036,7 +11036,7 @@ MaEw_Pinanoco					//17차 시나리오 NPC 피나노코
 	);
 }
 
-NPC_Jacklin_Pott  //유럽 홀덤 이벤트
+NPC_Jacklin_Pott  //Europe Hold'em Event
 {
 	setting
 	{
@@ -11062,7 +11062,7 @@ NPC_Jacklin_Pott  //유럽 홀덤 이벤트
 		IDS_CHARACTER_INC_000975
 	);
 }
-MaEw_Raundas					//17차 시나리오 NPC 라운다스
+MaEw_Raundas					//Update 17 Scenario NPC Raundas
 {
 	setting
 	{
@@ -11080,7 +11080,7 @@ MaEw_Raundas					//17차 시나리오 NPC 라운다스
 	IDS_CHARACTER_INC_000981
 	);
 }
-MaEw_Idelruna					//17차 시나리오 NPC 아이델루나
+MaEw_Idelruna					//Update 17 Scenario NPC Aideluna
 {
 	setting
 	{
@@ -11098,7 +11098,7 @@ MaEw_Idelruna					//17차 시나리오 NPC 아이델루나
 	IDS_CHARACTER_INC_000985
 	);
 }
-MaEw_Gigaka					//17차 시나리오 NPC 지자카
+MaEw_Gigaka					//Update 17 Scenario NPC Jizaka
 {
 	setting
 	{
@@ -11118,7 +11118,7 @@ MaEw_Gigaka					//17차 시나리오 NPC 지자카
 }
 
 
-//1차 전직 훈련 교관
+//1st Job Change Training Instructor
 
 MaFl_Zandark					
 {
@@ -11280,7 +11280,7 @@ MaFl_Pire
 }
 
 
-MaFl_KAWIBAWIBO04  //국내 가위바위보 이벤트 NPC 톱돌이
+MaFl_KAWIBAWIBO04  //Domestic Rock-Paper-Scissors Event NPC Topdori
 {
 	setting
 	{
@@ -11300,7 +11300,7 @@ MaFl_KAWIBAWIBO04  //국내 가위바위보 이벤트 NPC 톱돌이
 		IDS_CHARACTER_INC_000983
 	);
 }
-NPC_CHRISTMASRUBI  //크리스마스 NPC 루비
+NPC_CHRISTMASRUBI  //Christmas NPC Ruby
 {
 	setting
 	{
@@ -11322,7 +11322,7 @@ NPC_CHRISTMASRUBI  //크리스마스 NPC 루비
 		IDS_CHARACTER_INC_000989
 	);
 }
-NPC_CHRISTMASSNOW  //크리스마스 눈사람 NPC 스노우맨
+NPC_CHRISTMASSNOW  //Christmas Snowman NPC Snowman
 {
 	setting
 	{
@@ -11349,7 +11349,7 @@ AddVendorSlot( 0,
 	IDS_CHARACTER_INC_001190
 	);
 }
-NPC_SANTACLAUS // 2010년 국내 크리스마스 NPC
+NPC_SANTACLAUS // 2010 Domestic Christmas NPC
 {
 	setting
 	{
@@ -11379,13 +11379,13 @@ NPC_SANTACLAUS // 2010년 국내 크리스마스 NPC
 	);
 }
 
-MAFL_COLONPC // 콜롯세움 입장 NPC
+MAFL_COLONPC // Colosseum Entrance NPC
 {
 	setting
 	{
 		AddMenu( MMI_DIALOG );
-		AddMenu( MMI_COLOSSEUM_COLOENTER01 ); // 콜롯세움 입장
-		AddMenu( MMI_COLOSSEUM_COLOENTER02 ); // 랭킹
+		AddMenu( MMI_COLOSSEUM_COLOENTER01 ); // Colosseum Entry
+		AddMenu( MMI_COLOSSEUM_COLOENTER02 ); // Ranking
 				
 		
 		
@@ -11401,7 +11401,7 @@ MAFL_COLONPC // 콜롯세움 입장 NPC
 	IDS_CHARACTER_INC_001011
 	);
 }
-NPC_CHRISTMASRUBI01  //크리스마스 NPC 루비 교환
+NPC_CHRISTMASRUBI01  //Christmas NPC Ruby Exchange
 {
 	setting
 	{
@@ -11429,7 +11429,7 @@ NPC_CHRISTMASRUBI01  //크리스마스 NPC 루비 교환
 	);
 }
 
-NPC_FLYFFKIMPD // 감독님 NPC
+NPC_FLYFFKIMPD // Director NPC
 {
 	setting
 	{
@@ -11470,7 +11470,7 @@ MaSa_SELIA_EVENT
 	);
 }
 
-Mafl_CostumeNerupa // 의상전문가 네루파 - 개발 중
+Mafl_CostumeNerupa // Costume Expert Nerupa - Under Development
 {
 	setting
 	{
@@ -11494,7 +11494,7 @@ Mafl_CostumeNerupa // 의상전문가 네루파 - 개발 중
 	);
 }
 
-MaFl_Angel //화이트데이 이벤트 엔제
+MaFl_Angel //White Day Event Enje
 {
 	setting
 	{
@@ -11514,7 +11514,7 @@ MaFl_Angel //화이트데이 이벤트 엔제
 	IDS_CHARACTER_INC_001023
 	);
 }
-MaFl_Devil //화이트데이 이벤트 데비
+MaFl_Devil //White Day Event Debbie
 {
 	setting
 	{
@@ -11534,7 +11534,7 @@ MaFl_Devil //화이트데이 이벤트 데비
 	IDS_CHARACTER_INC_001025
 	);
 }
-MaFl_DONATION // 협동기부 NPC
+MaFl_DONATION // Cooperative Donation NPC
 {
 	setting
 	{
@@ -11555,7 +11555,7 @@ MaFl_DONATION // 협동기부 NPC
 	);
 }
 
-MaFl_BONGBO //화이트데이 이벤트 봉보야주
+MaFl_BONGBO //White Day Event Bongboyaju
 {
 	setting
 	{
@@ -12399,7 +12399,7 @@ MaFl_BOBOCHU04
 	
 }
 
-MaFl_OLDCHAMPION	// [FWC 콜로세움 증표 교환 NPC] 콜로세움 챔피언
+MaFl_OLDCHAMPION	// [FWC Colosseum Token Exchange NPC] Colosseum Champion
 {
 	setting
 	{
@@ -12422,7 +12422,7 @@ MaFl_OLDCHAMPION	// [FWC 콜로세움 증표 교환 NPC] 콜로세움 챔피언
 		IDS_CHARACTER_INC_001113
 	);
 }
-MaFl_RETURNSUPDATE//리턴즈 업데이트 기념품 상인
+MaFl_RETURNSUPDATE//Returns Update Souvenir Merchant
 {
 
 setting
@@ -12445,7 +12445,7 @@ setting
 
 }
 
-MaFl_RETURNSCOUPON //[18차 쿠폰 NPC] 리턴즈
+MaFl_RETURNSCOUPON //[Update 18 Coupon NPC] Returns
 {
 	setting
 	{		
@@ -12486,7 +12486,7 @@ DuDk_Drico
 	);
 	
 }
-MaFl_PENDEKAR				//인도네시아 독립기념일 이벤트
+MaFl_PENDEKAR				//Indonesia Independence Day Event
 {
 	setting
 	{		
@@ -12506,7 +12506,7 @@ MaFl_PENDEKAR				//인도네시아 독립기념일 이벤트
 	);
 }
 
-MaFl_Shain		//시장 이동 NPC
+MaFl_Shain		//Market Transfer NPC
 {
 	setting
 	{
@@ -12528,7 +12528,7 @@ MaFl_Shain		//시장 이동 NPC
 	
 }
 
-MaFl_Rangpang		//거래 중개인 NPC
+MaFl_Rangpang		//Trade Broker NPC
 {
 	setting
 	{
@@ -12659,7 +12659,7 @@ MaFl_Toto
 	
 }
 
-MaFl_Sebrance		//페린 교환 NPC
+MaFl_Sebrance		//Penya Exchange NPC
 {
 	setting
 	{
@@ -12820,7 +12820,7 @@ MaFl_Givemoney
 	);	
 
 }
-MaFl_HANGAWI				//[축제담당자] 한가위
+MaFl_HANGAWI				//[Festival Manager] Hangawi
 {
 	setting
 	{		
@@ -12840,7 +12840,7 @@ MaFl_HANGAWI				//[축제담당자] 한가위
 	);
 }
 
-MaFl_TWOMZNPC				//대만 5주년 기념 교환 NPC
+MaFl_TWOMZNPC				//Taiwan 5th Anniversary Commemorative Exchange NPC
 {
 	setting
 	{		
@@ -12862,7 +12862,7 @@ MaFl_TWOMZNPC				//대만 5주년 기념 교환 NPC
 	);
 }
 
-MaFl_MAPLE			//가을이벤트 낙엽교환 NPC
+MaFl_MAPLE			//Autumn Event Fallen Leaf Exchange NPC
 {
 	setting
 	{	
@@ -12882,7 +12882,7 @@ MaFl_MAPLE			//가을이벤트 낙엽교환 NPC
 	);
 }
 
-MaFl_TIFA			//일본 유카타 교환 NPC
+MaFl_TIFA			//Japan Yukata Exchange NPC
 {
 	setting
 	{	
@@ -12964,7 +12964,7 @@ MaFl_MEWRANG
 	);
 }
 
-MaFl_SANTA2011//선물상자 교환 산타
+MaFl_SANTA2011//Gift Box Exchange Santa
 {
 	setting
 	{
@@ -13008,7 +13008,7 @@ MaFl_SANTA2011SECOND
 }
 
 
-MaFl_ANGEL2011 // 국내 크리스마스 연탄 이벤트
+MaFl_ANGEL2011 // Domestic Christmas Coal Briquette Event
 {
 	setting
 	{
@@ -13028,7 +13028,7 @@ MaFl_ANGEL2011 // 국내 크리스마스 연탄 이벤트
 	);
 }
 
-MaMa_SHARON		//시장 내부 마을 이동 NPC
+MaMa_SHARON		//Market Internal Town Transfer NPC
 {
 	setting
 	{
@@ -13049,7 +13049,7 @@ MaMa_SHARON		//시장 내부 마을 이동 NPC
 	
 }
 
-MaFl_2012HAPPYMONEY		//2012해피머니 교환원
+MaFl_2012HAPPYMONEY		//2012 Happy Money Exchanger
 {
 	setting
 	{
@@ -13071,7 +13071,7 @@ MaFl_2012HAPPYMONEY		//2012해피머니 교환원
 	);
 }
 
-MaFl_2012DICEDEALER		//2012주사위 이벤트 npc
+MaFl_2012DICEDEALER		//2012 Dice Event NPC
 {
 	setting
 	{
@@ -13092,7 +13092,7 @@ MaFl_2012DICEDEALER		//2012주사위 이벤트 npc
 	);
 }
 
-MaFl_WONMIIN		//국내 해품달 이벤트
+MaFl_WONMIIN		//Domestic Moon Embracing the Sun Event
 {
 	setting
 	{
@@ -13112,7 +13112,7 @@ MaFl_WONMIIN		//국내 해품달 이벤트
 	);
 }
 
-MaFl_COUPONPANG		//쿠폰 팡
+MaFl_COUPONPANG		//Coupon Pang
 {
 	setting
 	{
@@ -13140,7 +13140,7 @@ MaFl_COUPONPANG		//쿠폰 팡
 	);
 }
 
-mafl_musichandael //뮤직페스티벌 핸델
+mafl_musichandael //Music Festival Handel
 {
 	setting
 	{
@@ -13159,7 +13159,7 @@ mafl_musichandael //뮤직페스티벌 핸델
 	);
 }
 
-mafl_musicflami //뮤직페스티벌 플라미
+mafl_musicflami //Music Festival Flamy
 {
 	setting
 	{
@@ -13177,7 +13177,7 @@ mafl_musicflami //뮤직페스티벌 플라미
         IDS_CHARACTER_INC_001183
 	);
 }
-mafl_schnookum //미국 길드전 보상 교환 npc
+mafl_schnookum //US Guild War Reward Exchange NPC
 {
 	setting
 	{
@@ -13203,7 +13203,7 @@ mafl_schnookum //미국 길드전 보상 교환 npc
         IDS_CHARACTER_INC_001185
 	);
 }
-mafl_summerwoman //해외 제련 이벤트(12.07.31 ~ 12.09.25) NPC
+mafl_summerwoman //Overseas Refining Event (12.07.31 ~ 12.09.25) NPC
 {
 	setting
 	{
@@ -13263,7 +13263,7 @@ Mafl_Goobli
 }
 
 
-mafl_CANDYCAIN_MASTER //캔디케인 마스터 (제련 이벤트)
+mafl_CANDYCAIN_MASTER //Candy Cane Master (Refining Event)
 {
 	setting
 	{
@@ -13285,7 +13285,7 @@ mafl_CANDYCAIN_MASTER //캔디케인 마스터 (제련 이벤트)
 	);
 }
 
-mafl_Valentine_Nana // 발렌타인 이벤트 나나
+mafl_Valentine_Nana // Valentine Event Nana
 {
 	setting
 	{
@@ -13308,7 +13308,7 @@ mafl_Valentine_Nana // 발렌타인 이벤트 나나
 	);
 }
 
-mafl_Valentine_Jessica // 발렌타인 이벤트 제시카
+mafl_Valentine_Jessica // Valentine Event Jessica
 {
 	setting
 	{
@@ -13331,7 +13331,7 @@ mafl_Valentine_Jessica // 발렌타인 이벤트 제시카
 	);
 }
 
-mafl_Valentine_Rain // 발렌타인 이벤트 레인
+mafl_Valentine_Rain // Valentine Event Rain
 {
 	setting
 	{
@@ -13353,7 +13353,7 @@ mafl_Valentine_Rain // 발렌타인 이벤트 레인
 	);
 }
 
-mafl_Qupid // 발렌타인 큐피트
+mafl_Qupid // Valentine Cupid
 {
 	setting
 	{
@@ -13391,7 +13391,7 @@ mafl_Qupid // 발렌타인 큐피트
 	);
 }
 
-mafl_MoodyQupid // 변덕스러운 큐피트
+mafl_MoodyQupid // Capricious Cupid
 {
 	setting
 	{
@@ -13412,7 +13412,7 @@ mafl_MoodyQupid // 변덕스러운 큐피트
 	);
 }
 
-mafl_madrigalhandael //마드리갈 투어 핸델
+mafl_madrigalhandael //Madrigal Tour Handel
 {
 	setting
 	{
@@ -13456,7 +13456,7 @@ mafl_madrigalellain
 	
 }
 
-maew_enterredrobeman   // 의문의 로브 사내(엘리운 마을)
+maew_enterredrobeman   // Mysterious Robed Man (Elioon Village)
 {
 	setting
 	{
@@ -13473,7 +13473,7 @@ maew_enterredrobeman   // 의문의 로브 사내(엘리운 마을)
 		IDS_CHARACTER_INC_001211
 	);
 }
-maew_ainher	// 아인헤르(엘리운 마을)
+maew_ainher	// Einherjar (Elioon Village)
 {
 	setting
 	{
@@ -13518,7 +13518,7 @@ mafl_rine
 }
 
 
-MaFl_Helper_premium //프리미엄 버프팡
+MaFl_Helper_premium //Premium Buffpang
 {
 	setting
 	{
@@ -13526,7 +13526,7 @@ MaFl_Helper_premium //프리미엄 버프팡
 		AddMenu( MMI_NPC_BUFF );
 		
 	
-//		( SKILL ID, 스킬레벨, 가능한 플레이어 최소, 최대 레벨, 지속시간(ms) )
+//		( SKILL ID, skill level, minimum and maximum player level allowed, duration (ms) )
 		SetBuffSkill( SI_ASS_HEAL_PATIENCE,	20, 1, 190, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_QUICKSTEP,	20, 1, 190, 3600000 );
 		SetBuffSkill( SI_ASS_CHEER_HASTE, 	20, 1, 190, 3600000 );
@@ -13550,7 +13550,7 @@ MaFl_Helper_premium //프리미엄 버프팡
 }
 
 
-MaFl_Helper_rental // 렌탈 팡
+MaFl_Helper_rental // Rental Pang
 {
 	setting
 	{
@@ -13569,7 +13569,7 @@ MaFl_Helper_rental // 렌탈 팡
 	);
 }
 
-MaFl_Helper_rental_premium // 프리미엄 렌탈 팡
+MaFl_Helper_rental_premium // Premium Rental Pang
 {
 	setting
 	{
@@ -13588,7 +13588,7 @@ MaFl_Helper_rental_premium // 프리미엄 렌탈 팡
 }
 
 
-Mafl_baurang // 열쇠 판매 상인
+Mafl_baurang // Key Merchant
 {
 	setting
 	{
@@ -13614,7 +13614,7 @@ Mafl_baurang // 열쇠 판매 상인
 }
 
 
-Mafl_Cashshop // 임시 캐시
+Mafl_Cashshop // Temporary Cash
 {
 	setting
 	{
@@ -13661,7 +13661,7 @@ Mafl_Cashshop // 임시 캐시
 	);
 }
 
-Mafl_Cashshop_two // 임시 캐시
+Mafl_Cashshop_two // Temporary Cash
 {
 	setting
 	{
@@ -13702,7 +13702,7 @@ Mafl_Cashshop_two // 임시 캐시
 	);
 }
 
-Mafl_Demianz // 편의상점
+Mafl_Demianz // Convenience Store
 {
 	setting
 	{
@@ -13730,7 +13730,7 @@ Mafl_Demianz // 편의상점
 	);
 }
 
-MaFl_Guildcoin // 길드 코인 교환원
+MaFl_Guildcoin // Guild Coin Exchanger
 {
 	setting
 	{
@@ -13750,7 +13750,7 @@ MaFl_Guildcoin // 길드 코인 교환원
 	);
 }
 
-MaFl_Cardchanger // 소켓 카드 교환원
+MaFl_Cardchanger // Socket Card Exchanger
 {
 	setting
 	{
@@ -13771,7 +13771,7 @@ MaFl_Cardchanger // 소켓 카드 교환원
 	);
 }
 
-MaFl_FLYcoin // 프리프 코인
+MaFl_FLYcoin // Prep Coin
 {
 	setting
 	{
@@ -13798,7 +13798,7 @@ MaFl_FLYcoin // 프리프 코인
 	);
 }
 
-MaFl_DragonQueen // 필리핀 요청 용 여왕
+MaFl_DragonQueen // Philippines Requested Queen
 {
 	setting
 	{
@@ -13818,7 +13818,7 @@ MaFl_DragonQueen // 필리핀 요청 용 여왕
 	);
 }
 
-MaFl_Attandance_1 // 필리핀 요청 출첵 NPC
+MaFl_Attandance_1 // Philippines Requested Attendance Check NPC
 {
 	setting
 	{
@@ -13838,7 +13838,7 @@ MaFl_Attandance_1 // 필리핀 요청 출첵 NPC
 	);
 }
 
-MaFl_Attandance_2 // 필리핀 요청 출첵 NPC
+MaFl_Attandance_2 // Philippines Requested Attendance Check NPC
 {
 	setting
 	{
@@ -13858,7 +13858,7 @@ MaFl_Attandance_2 // 필리핀 요청 출첵 NPC
 	);
 }
 
-MaFl_RedRobemanhalloween // 필리핀 요청 할로윈 NPC
+MaFl_RedRobemanhalloween // Philippines Requested Halloween NPC
 {
 	setting
 	{
@@ -13878,7 +13878,7 @@ MaFl_RedRobemanhalloween // 필리핀 요청 할로윈 NPC
 	);
 }
 
-MaFl_SantaPH01 //필리핀 전용 산타
+MaFl_SantaPH01 //Philippines-exclusive Santa
 {
 	setting
 	{
@@ -13899,7 +13899,7 @@ MaFl_SantaPH01 //필리핀 전용 산타
 	);
 }
 
-MaFl_SantaPH02 //필리핀 전용 산타
+MaFl_SantaPH02 //Philippines-exclusive Santa
 {
 	setting
 	{
@@ -13919,7 +13919,7 @@ MaFl_SantaPH02 //필리핀 전용 산타
 	);
 }
 
-MaFl_Newyear // 필리핀 2020 신년 이벤트
+MaFl_Newyear // Philippines 2020 New Year Event
 {
 	setting
 	{
@@ -13939,7 +13939,7 @@ MaFl_Newyear // 필리핀 2020 신년 이벤트
 	);
 }
 
-MaFl_TWOMG // 대만 신규 서버 NPC
+MaFl_TWOMG // Taiwan New Server NPC
 {
 	setting
 	{
@@ -13960,7 +13960,7 @@ MaFl_TWOMG // 대만 신규 서버 NPC
 	);
 }
 
-MaFl_ValentinePH // 필리핀 2020 발렌타인 이벤트
+MaFl_ValentinePH // Philippines 2020 Valentine Event
 {
 	setting
 	{
@@ -13980,7 +13980,7 @@ MaFl_ValentinePH // 필리핀 2020 발렌타인 이벤트
 	);
 }
 
-MaFl_Whitedaymonster // 2020 화이트데이
+MaFl_Whitedaymonster // 2020 White Day
 {
 	setting
 	{
@@ -14000,7 +14000,7 @@ MaFl_Whitedaymonster // 2020 화이트데이
 	);
 }
 
-MaFl_Leprechaun_PH //세인트 패트릭 필리핀
+MaFl_Leprechaun_PH //Saint Patrick Philippines
 {
 	setting
 	{
@@ -14020,7 +14020,7 @@ MaFl_Leprechaun_PH //세인트 패트릭 필리핀
 	);
 }
 
-MaFl_Wood_PH //2020 여름 이벤트 필리핀
+MaFl_Wood_PH //2020 Summer Event Philippines
 {
 	setting
 	{
@@ -14040,7 +14040,7 @@ MaFl_Wood_PH //2020 여름 이벤트 필리핀
 	);
 }
 
-MaFl_Darklord //다크로드
+MaFl_Darklord //Dark Lord
 {
 	setting
 	{
@@ -14081,7 +14081,7 @@ MaFl_Darkassist
 }
 
 
-MaFl_Gardener // 필리핀 식목일 이벤트 
+MaFl_Gardener // Philippines Arbor Day Event 
 {
 	setting
 	{
@@ -14101,7 +14101,7 @@ MaFl_Gardener // 필리핀 식목일 이벤트
 	);
 }
 
-MaFl_Wedding // 2020 웨딩 이벤트
+MaFl_Wedding // 2020 Wedding Event
 {
 	setting
 	{
@@ -14121,7 +14121,7 @@ MaFl_Wedding // 2020 웨딩 이벤트
 	);
 }
 
-MaFl_SummerEVE // 2020 섬머 이벤트
+MaFl_SummerEVE // 2020 Summer Event
 {
 	setting
 	{
@@ -14141,7 +14141,7 @@ MaFl_SummerEVE // 2020 섬머 이벤트
 	);
 }
 
-MaFl_TreasuerEVE // 필리핀 해적 이벤트
+MaFl_TreasuerEVE // Philippines Pirate Event
 {
 	setting
 	{
@@ -14161,7 +14161,7 @@ MaFl_TreasuerEVE // 필리핀 해적 이벤트
 	);
 }
 
-MaFl_KORVIP // 한국 VIP NPC
+MaFl_KORVIP // Korea VIP NPC
 {
 	setting
 	{
@@ -14216,7 +14216,7 @@ MaFl_USAGI
 	
 }
 
-MaFl_Guildcoin_New // 길드 코인 신규 교환원
+MaFl_Guildcoin_New // New Guild Coin Exchanger
 {
 	setting
 	{
@@ -14237,7 +14237,7 @@ MaFl_Guildcoin_New // 길드 코인 신규 교환원
 	);
 }
 
-MaFl_Bora_Event // 보라 검투사 이벤트
+MaFl_Bora_Event // Bora Gladiator Event
 {
 	setting
 	{
@@ -14257,7 +14257,7 @@ MaFl_Bora_Event // 보라 검투사 이벤트
 	);
 }
 
-MaFl_Fairy_Event // 요정 이벤트
+MaFl_Fairy_Event // Fairy Event
 {
 	setting
 	{
@@ -14277,7 +14277,7 @@ MaFl_Fairy_Event // 요정 이벤트
 	);
 }
 
-MaFl_BoraJP_Open // 일본 오픈 이벤트
+MaFl_BoraJP_Open // Japan Open Event
 {
 	setting
 	{
@@ -14297,7 +14297,7 @@ MaFl_BoraJP_Open // 일본 오픈 이벤트
 	);
 }
 
-MaFl_BoraJP_Ticket // 일본 오픈 티켓 교환
+MaFl_BoraJP_Ticket // Japan Open Ticket Exchange
 {
 	setting
 	{
@@ -14318,7 +14318,7 @@ MaFl_BoraJP_Ticket // 일본 오픈 티켓 교환
 	);
 }
 
-MaFl_TWevemt // 대만 오픈 이벤트
+MaFl_TWevemt // Taiwan Open Event
 {
 	setting
 	{
@@ -14338,7 +14338,7 @@ MaFl_TWevemt // 대만 오픈 이벤트
 	);
 }
 
-MaFl_Arwene // 엘프 이벤트
+MaFl_Arwene // Elf Event
 {
 	setting
 	{
@@ -14358,7 +14358,7 @@ MaFl_Arwene // 엘프 이벤트
 	);
 }
 
-MaFl_Devilmerchant //데빌머챈트
+MaFl_Devilmerchant //Devil Merchant
 {
 	setting
 	{
@@ -14378,7 +14378,7 @@ MaFl_Devilmerchant //데빌머챈트
 	);
 }
 
-MaFl_Kuzi // 사랑의 바람 이벤트
+MaFl_Kuzi // Wind of Love Event
 {
 	setting
 	{
@@ -14398,7 +14398,7 @@ MaFl_Kuzi // 사랑의 바람 이벤트
 	);
 }
 
-MaFl_monncake // 대만 월병 이벤트
+MaFl_monncake // Taiwan Mooncake Event
 {
 	setting
 	{
@@ -14418,7 +14418,7 @@ MaFl_monncake // 대만 월병 이벤트
 	);
 }
 
-MaFl_1stanniversary // 북미유럽 1주년이벤트
+MaFl_1stanniversary // North America/Europe 1st Anniversary Event
 {
 	setting
 	{
@@ -14438,7 +14438,7 @@ MaFl_1stanniversary // 북미유럽 1주년이벤트
 	);
 }
 
-MaFl_anniversary // 북미유럽 1주년이벤트
+MaFl_anniversary // North America/Europe 1st Anniversary Event
 {
 	setting
 	{
@@ -14459,7 +14459,7 @@ MaFl_anniversary // 북미유럽 1주년이벤트
 	);
 }
 
-MaFl_PINACOCO // 2021 할로윈 이벤트
+MaFl_PINACOCO // 2021 Halloween Event
 {
 	setting
 	{
@@ -14479,7 +14479,7 @@ MaFl_PINACOCO // 2021 할로윈 이벤트
 	);
 }
 
-MaFl_TWNOV01 // 대만 11월 이벤트 NPC
+MaFl_TWNOV01 // Taiwan November Event NPC
 {
 	setting
 	{
@@ -14581,7 +14581,7 @@ MaFl_Farmer
 	);
 }
 
-MaFl_FARTHERBEN // 필리핀 크리스마스 이벤트
+MaFl_FARTHERBEN // Philippines Christmas Event
 {
 	setting
 	{
@@ -14654,7 +14654,7 @@ MaFl_floatingmanager
 	);
 }
 
-MaFl_KORVIP_2 // 한국 VIP NPC
+MaFl_KORVIP_2 // Korea VIP NPC
 {
 	setting
 	{
@@ -14679,7 +14679,7 @@ MaFl_KORVIP_2 // 한국 VIP NPC
 	);
 }
 
-MaFl_KORVIP_3 // 한국 VIP NPC
+MaFl_KORVIP_3 // Korea VIP NPC
 {
 	setting
 	{
@@ -14701,7 +14701,7 @@ MaFl_KORVIP_3 // 한국 VIP NPC
 	);
 }
 
-MaFl_Floatingwork // 부유성 조사원
+MaFl_Floatingwork // Floating Castle Investigator
 {
 	setting
 	{
@@ -14722,7 +14722,7 @@ MaFl_Floatingwork // 부유성 조사원
 	);
 }
 
-MaFl_welcomeback // 복귀 지원 이벤트
+MaFl_welcomeback // Returning Player Support Event
 {
 	setting
 	{
@@ -14745,7 +14745,7 @@ MaFl_welcomeback // 복귀 지원 이벤트
 	);
 }
 
-MaFl_NEWBIE2 // 신규 지원 이벤트
+MaFl_NEWBIE2 // New Player Support Event
 {
 	setting
 	{
@@ -14766,7 +14766,7 @@ MaFl_NEWBIE2 // 신규 지원 이벤트
 	);
 }
 
-MaFl_MOTHERSDAY // 어버이날 NPC
+MaFl_MOTHERSDAY // Parents' Day NPC
 {
 	setting
 	{
@@ -14788,7 +14788,7 @@ MaFl_MOTHERSDAY // 어버이날 NPC
 	);
 }
 
-MaFl_Accesoremerchant // 필리핀 악세서리 교환 NPC
+MaFl_Accesoremerchant // Philippines Accessory Exchange NPC
 {
 	setting
 	{
@@ -14818,7 +14818,7 @@ MaFl_Accesoremerchant // 필리핀 악세서리 교환 NPC
 }
 
 
-MaFl_Dakaneweapon // 큐리온 무기 교환
+MaFl_Dakaneweapon // Curion Weapon Exchange
 {
 	setting
 	{
@@ -14839,7 +14839,7 @@ MaFl_Dakaneweapon // 큐리온 무기 교환
 	);
 }
 
-MaFl_Dakaneaccesory // 엘리트 악세 교환
+MaFl_Dakaneaccesory // Elite Accessory Exchange
 {
 	setting
 	{
@@ -14861,7 +14861,7 @@ MaFl_Dakaneaccesory // 엘리트 악세 교환
 	);
 }
 
-MaFl_Sakura // 무사 이벤트
+MaFl_Sakura // Warrior Event
 {
 	setting
 	{
@@ -14886,7 +14886,7 @@ MaFl_Sakura // 무사 이벤트
 	);
 }
 
-MaFl_1AnniversaryTW // 대만 1주년 이벤트
+MaFl_1AnniversaryTW // Taiwan 1st Anniversary Event
 {
 	setting
 	{
@@ -14909,7 +14909,7 @@ MaFl_1AnniversaryTW // 대만 1주년 이벤트
 	);
 }
 
-MaFl_AzuriteExchange // 필리핀 귀족 세트 교환
+MaFl_AzuriteExchange // Philippines Noble Set Exchange
 {
 	setting
 	{

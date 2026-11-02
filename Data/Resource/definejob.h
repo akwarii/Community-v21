@@ -26,23 +26,23 @@
 
 
 #define MAX_MONSTER_LEVEL			200	
-#define MAX_GENERAL_LEVEL			120			// 일반, 마스터 캐릭 최고 레벨
-#define MAX_LEGEND_LEVEL			130			// 히어로 캐릭 최고 레벨
-#define MAX_3RD_LEGEND_LEVEL		190			// 3차 전직 캐릭 최고 레벨 ( 139 -> 190 확장 )
-#define MAX_CHARACTER_LEVEL			190			// 기존 MAX_LEVEL 을 대체..캐릭터가 가질 수 있는 최고 레벨.. ( 139 -> 190 확장 )
+#define MAX_GENERAL_LEVEL			120			// Max level for normal and master characters
+#define MAX_LEGEND_LEVEL			130			// Max level for hero characters
+#define MAX_3RD_LEGEND_LEVEL		190			// Max level for 3rd job characters ( expanded from 139 to 190 )
+#define MAX_CHARACTER_LEVEL			190			// Replaces the old MAX_LEVEL. Max level a character can have. ( expanded from 139 to 190 )
 
 
 
 //-------------------------------------------------------
-// 직업 번호를 마음대로 바꾸면 안됩니다.
-// 바꾸고 싶으시면 seghope 상담을.. ㅋㅋ
+// Do not change job numbers arbitrarily.
+// If you want to, consult seghope. lol
 //-------------------------------------------------------
 // Job
 #define JOB_VAGRANT                 0 
 #define MAX_JOBBASE                 1
   
 // Expert
-#define JOB_MERCENARY               1 // 기본 직업들
+#define JOB_MERCENARY               1 // Basic jobs
 #define JOB_ACROBAT                 2
 #define JOB_ASSIST                  3
 #define JOB_MAGICIAN                4
@@ -84,7 +84,7 @@
 #define JOB_ELEMENTOR_HERO		31
 #define MAX_HERO	             32
 
-// 3차 직업
+// 3rd jobs
 #define	JOB_LORDTEMPLER_HERO	32
 #define JOB_STORMBLADE_HERO		33
 #define JOB_WINDLURKER_HERO		34
@@ -110,20 +110,20 @@
 #define DIS_YOYO                    5 //
 #define DIS_RIFLE                   6 //
 #define DIS_MARIONETTE              7 //
-#define DIS_BOW			    32 // 새로 추가된 것
-#define DIS_CROSSBOW		33 // 크로스보우 3차직업
+#define DIS_BOW			    32 // Newly added
+#define DIS_CROSSBOW		33 // Crossbow 3rd job
 
-#define DIS_MAGICBARUNA 		34 //3차 전직 새로운 보조 무기
-#define DIS_ZEMBARUNA 			35 //3차 전직 새로운 보조 무기
-#define DIS_SHILDBARUNA 		36 //3차 전직 새로운 보조 무기
+#define DIS_MAGICBARUNA 		34 //New sub weapon for 3rd job
+#define DIS_ZEMBARUNA 			35 //New sub weapon for 3rd job
+#define DIS_SHILDBARUNA 		36 //New sub weapon for 3rd job
 
 
-// 방어기술군
+// Defense skill group
 #define DIS_SHIELD                  8 //
 #define DIS_DANCE                   9 //
 #define DIS_ACROBATIC              10 //
-#define DIS_SUPPORT                23 //머서너리용 보조스킬
-// 마법연계 기술군   
+#define DIS_SUPPORT                23 //Sub skill for Mercenary
+// Magic combo skill group   
 #define DIS_HEAL                   11 //
 #define DIS_CHEER                  12 //
 #define DIS_ACTING                 13 //
@@ -133,7 +133,7 @@
 #define DIS_WATER                  17 //
 #define DIS_EARTH                  18 //
 #define DIS_ELECTRICITY            24 //
-// 특수 기술    
+// Special skill    
 #define DIS_STRINGDANCE            19 //
 #define DIS_GIGAPUPPET             20 //
 #define DIS_KNUCKLE                21 //
@@ -151,16 +151,16 @@
 
 
 
-// 극단 소속
-#define TRO_MASTER                  0 // 단장
-#define TRO_MEMBERE                 1 // 멤버
+// Troupe member
+#define TRO_MASTER                  0 // Troupe leader
+#define TRO_MEMBERE                 1 // Member
 
-// 길드소속
-#define GUD_MASTER                  0 // 마스터
-#define GUD_KINGPIN                 1 // 킹핀
-#define GUD_CAPTAIN                 2 // 캡틴
-#define GUD_SUPPORTER               3 // 서포터
-#define GUD_ROOKIE                  4 // 루키
+// Guild member
+#define GUD_MASTER                  0 // Master
+#define GUD_KINGPIN                 1 // Kingpin
+#define GUD_CAPTAIN                 2 // Captain
+#define GUD_SUPPORTER               3 // Supporter
+#define GUD_ROOKIE                  4 // Rookie
 
-// 일반 기술 종류.... 캐릭터 내부에 저장되지 않음
+// General skill types.... not saved inside the character
 #endif

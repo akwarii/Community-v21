@@ -1,5 +1,5 @@
-tEvent = {}   -- 이벤트 저장 테이블
-tNotice = {} -- 점검 자동 공지
+tEvent = {}   -- Event storage table
+tNotice = {} -- Maintenance auto notice
 bNotice = false
       
 function SEC( n )
@@ -125,9 +125,9 @@ function GetNoticeMessage()
 end
 
 -----------------------------------------------------------------------------------
-------- C에서 호출할 루아 함수 ----------------------------------------------------
+------- Lua functions called from C ----------------------------------------------------
 -----------------------------------------------------------------------------------
--- 변경된 이벤트 리스트 (DBSERVER)
+-- Changed event list (DBSERVER)
 function GetEventState()
 	local tReturn = {}
 	local nCount = 1
@@ -158,7 +158,7 @@ function GetEventState()
 	return tReturn
 end
 
--- WORLDSERVER에서 실행된 스크립트 파일에도 변경된 state를 적용하기 위한 함수
+-- Function to apply the changed state to script files running on the WORLDSERVER as well
 function SetState( nId, nState )
 	if( tEvent[nId] == nil ) then
 		TRACE( string.format( "Have Not Event - ID:%d", nId ) )
@@ -171,7 +171,7 @@ function SetState( nId, nState )
 	return true;
 end
 
--- 진행중인 이벤트 리스트
+-- List of events in progress
 function GetEventList()
 	local tList = {}
 	local nCount = 1
@@ -185,7 +185,7 @@ function GetEventList()
 	return tList
 end
 
--- 이벤트 테이블에 있는 모든 리스트
+-- All lists in the event table
 function GetAllEventList()
 	local tAllList = {}
 	local nCount = 1
@@ -200,7 +200,7 @@ function GetAllEventList()
 	return tAllList
 end
 
--- 이벤트 상세 정보 테이블을 리턴
+-- Return the event detail table
 function GetEventInfo( nId )
 	local tEventInfo = {}
 	if( tEvent[nId] == nil ) then
@@ -302,14 +302,14 @@ function GetEventInfo( nId )
 	return tEventInfo
 end
 
--- 이벤트 설명
+-- Event description
 function GetDesc( nId )
 	local strDesc = tEvent[nId].Desc
 	
 	return strDesc
 end		
 
--- 시간을 숫자로 바꿔주는 함수
+-- Function that converts time to a number
 function GetTimeToNumber( strTime )
 	local strTemp = ""
 	local j = 0
@@ -324,10 +324,10 @@ function GetTimeToNumber( strTime )
 end
 
 ---------------------------------------------------------------------------
------- 데이터 추가 함수 ---------------------------------------------------
+------ Data add function ---------------------------------------------------
 ---------------------------------------------------------------------------
 
--- 새로운 이벤트 추가
+-- Add a new event
 function AddEvent( strDesc )
 	local nEventId = #tEvent + 1
 	
@@ -355,7 +355,7 @@ function AddEvent( strDesc )
 	tEvent[nEventId].tDailyKeepConnectEvent = {}
 end
 
--- 시작시간, 끝시간
+-- Start time, end time
 function SetTime( strStart, strEnd )
 	local nEventId = #tEvent
 	local nSize = #tEvent[nEventId].Time + 1
@@ -365,7 +365,7 @@ function SetTime( strStart, strEnd )
 	tEvent[nEventId].Time[nSize].nEnd = GetTimeToNumber( strEnd )
 end
 
--- 아이템
+-- Item
 function SetItem( ItemId, nItemMaxNum, nItemNum, nMinLevel, nMaxLevel )
 	local nEventId = #tEvent
 	local nSize = #tEvent[nEventId].Item
@@ -391,7 +391,7 @@ function SetItem( ItemId, nItemMaxNum, nItemNum, nMinLevel, nMaxLevel )
 	tEvent[nEventId].Item[nSize+1].tInterval = tInterval
 end
 
--- 드롭될 아이템 목록
+-- List of items to drop
 function GetItem( nTickCount, nLevel )
 	local nHour = tonumber(os.date("%H")) + 1
 	local tList = GetEventList()
@@ -419,7 +419,7 @@ function GetItem( nTickCount, nLevel )
 	end
 	return tReturn
 end
--- 경험치 배수
+-- Experience multiplier
 function SetExpFactor( fExpFactor )
 	local nEventId = #tEvent
 	tEvent[nEventId].fExpFactor = fExpFactor
@@ -437,7 +437,7 @@ function GetExpFactor()
 	return fExpFactor
 end
 
--- 아이템 드롭률 배수
+-- Item drop rate multiplier
 function SetItemDropRate( fItemDropRate )
 	local nEventId = #tEvent
 	tEvent[nEventId].fItemDropRate = fItemDropRate
@@ -455,7 +455,7 @@ function GetItemDropRate()
 	return fItemDropRate
 end
 
--- 개별 아이템 드롭률 배수
+-- Individual item drop rate multiplier
 function SetPieceItemDropRate( fPieceItemDropRate )
 	local nEventId = #tEvent
 	tEvent[nEventId].fPieceItemDropRate = fPieceItemDropRate
@@ -473,7 +473,7 @@ function GetPieceItemDropRate()
 	return fPieceItemDropRate
 end
 
--- 페냐 드롭 배수
+-- Penya drop multiplier
 function SetGoldDropFactor( fGoldDropFactor )
 	local nEventId = #tEvent
 	tEvent[nEventId].fGoldDropFactor = fGoldDropFactor
@@ -492,7 +492,7 @@ function GetGoldDropFactor()
 end
 
 
--- 공격력 증가
+-- Attack power increase
 function SetAttackPower( nAttackPower )
 	local nEventId = #tEvent
 	tEvent[nEventId].nAttackPower = nAttackPower
@@ -511,7 +511,7 @@ function GetAttackPower()
 end
 
 
--- 방어력 증가
+-- Defense increase
 function SetDefensePower( nDefensePower )
 	local nEventId = #tEvent
 	tEvent[nEventId].nDefensePower = nDefensePower
@@ -529,7 +529,7 @@ function GetDefensePower()
 	return nDefensePower
 end
 
--- 쿠폰 이벤트
+-- Coupon event
 function SetCouponEvent( nTime )
 	local nEventId = #tEvent
 	tEvent[nEventId].nCouponEvent = nTime
@@ -617,7 +617,7 @@ function GetSpawn( nId )
 	return tEvent[nId].tSpawn, #tEvent[nId].tSpawn
 end
 
--- 접속시간 누적 아이템 지급 이벤트
+-- Cumulative connection time item reward event
 function SetKeepConnectEvent( nTime, strItemId, nItemNum, byFlag )
 	local nEventId = #tEvent
 	local nSize = #tEvent[nEventId].tKeepConnectEvent
@@ -746,7 +746,7 @@ function GetTroupeExpUpEvent()
 	return tReturn
 end
 
--- 접속시간 누적 아이템 일별 지급 이벤트
+-- Cumulative connection time daily item reward event
 function SetDailyKeepConnectEvent( nDay, dwKeepTime, strItemID, nMinQuantity, nMaxQuantity, byFlag )
 	local nEventId = #tEvent
 	local nIndex = #tEvent[nEventId].tDailyKeepConnectEvent + 1

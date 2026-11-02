@@ -2,9 +2,9 @@
 #define __DEFINE_SKILL
 
 // Skill
-// 스킬번호 0번은 쓰지 말것. - 없는것으로 간주함
+// Do not use skill number 0. It is treated as nonexistent.
 
-// 극단 스킬
+// Troupe Skill
 #define ST_CALL                            1
 #define ST_BLITZ                           2
 #define ST_RETREAT                         3
@@ -15,7 +15,7 @@
 #define ST_STRETCHING                      7
 #define ST_GIFTBOX                         8
 
-// 직업 스킬
+// Job Skill
 #define SI_VAG_ONE_CLEANHIT                1
 #define SI_VAG_ONE_BRANDISH                2
 #define SI_VAG_ONE_OVERCUTTER              3
@@ -73,7 +73,7 @@
 #define SI_MAG_EARTH_ROCKCRASH            36
 #define SI_MAG_EARTH_LOOTING              37
 
-//스킬들 추가
+//Skills Added
 
 #define SI_ASS_KNU_TAMPINGHOLE           104
 #define SI_ASS_KNU_BURSTCRACK            105
@@ -145,13 +145,13 @@
 #define SI_ELE_MULTY_SANDSTORM		185
 #define SI_ELE_MULTY_AVALANCHE		186
 
-// 트랩용
+// For Traps
 #define SI_GEN_FLASH				187
 #define SI_GEN_DAMAGE				188
 #define SI_GEN_STUNSINGLE			189
 #define SI_GEN_STUNGROUP			190
 
-//아크로뱃 시작
+//Acrobat Start
 #define SI_ACR_SUP_YOYOMASTER		191
 #define SI_ACR_SUP_BOWMASTER		192
 #define SI_ACR_SUP_DARKILLUSION		193
@@ -187,65 +187,65 @@
 #define SI_RAG_SUP_NATURE		221
 #define SI_RAG_BOW_TRIPLESHOT		222
 
-// 범용 스킬들
-#define SI_GEN_ATK_COUNTER			223			// 역습공격
-#define SI_GEN_KNOCK_BACK			224			// 밀어내기.
-#define SI_GEN_FRAMEARROW_BURN		225			// 플레임애로우의 버닝필드.
-#define SI_GEN_POISON				226			// 독(dog 아님 -_-;;;)
-#define SI_GEN_STONEHAND			227			// 스톤핸드의 발동효과
-#define SI_GEN_BLEEDING				228			// 출혈
-#define SI_GEN_STEALHP				229			// 흡혈
+// General Skills
+#define SI_GEN_ATK_COUNTER			223			// Counterattack
+#define SI_GEN_KNOCK_BACK			224			// Knockback.
+#define SI_GEN_FRAMEARROW_BURN		225			// Flame Arrow's Burning Field.
+#define SI_GEN_POISON				226			// Poison (not dog -_-;;;)
+#define SI_GEN_STONEHAND			227			// Stone Hand's Trigger Effect
+#define SI_GEN_BLEEDING				228			// Bleeding
+#define SI_GEN_STEALHP				229			// Life steal
 #define SI_GEN_SWORDCROSS			230
-#define SI_GEN_POISONSTING			231			// 독침
-#define SI_MOB_BLEEDING				232			// 출혈(몹이사용)
+#define SI_GEN_POISONSTING			231			// Poison Needle
+#define SI_MOB_BLEEDING				232			// Bleeding (used by mobs)
 
-#define SI_GEN_ATKSPELL_RATESINGLE  233			// 공격/시전 속도 저하 단일 객체
-#define SI_GEN_ATKSPELL_RATEGROUP   234			// 공격/시전 속도 저하 범위
+#define SI_GEN_ATKSPELL_RATESINGLE  233			// Attack/Cast Speed Reduction, Single Target
+#define SI_GEN_ATKSPELL_RATEGROUP   234			// Attack/Cast Speed Reduction, Area
 
-#define SI_GEN_BUFFBREAK			235			// 버프 파괴.
-#define SI_GEN_BUFFBREAK_X			236			// 모든 버프 파괴.
+#define SI_GEN_BUFFBREAK			235			// Buff destruction.
+#define SI_GEN_BUFFBREAK_X			236			// Destroy All Buffs.
 
-// 10차 영웅전승스킬
-#define SI_BLD_HERO_DEFFENCE			237			// 방어력 급증가, 이동불가.
-#define SI_KNT_HERO_DRAWING			238			// 타겟을 자신의 앞으로 소환하고, 타겟을 타겟팅이 해제
-#define SI_JST_HERO_SILENCE			239			// 대상의 모든 스킬 사용불가.
-#define SI_RAG_HERO_HAWKEYE			240			// 기존의 1.3배 사거리 증가
-#define SI_ELE_HERO_CURSEMIND			241			// 대상의 모든 방어력을 50% 하락.
-#define SI_PSY_HERO_STONE			242			// 대상의 석화.
-#define SI_BIL_HERO_DISENCHANT			243			// 상대방의 버프 제거..
-#define SI_RIG_HERO_RETURN			244			// 가까운 마을로 이동.
+// 10th Update Hero Legacy Skill
+#define SI_BLD_HERO_DEFFENCE			237			// Greatly increases defense, immobile.
+#define SI_KNT_HERO_DRAWING			238			// Summons the target in front of oneself and clears targeting
+#define SI_JST_HERO_SILENCE			239			// Disables all of the target's skills.
+#define SI_RAG_HERO_HAWKEYE			240			// Increases range to 1.3 times the original
+#define SI_ELE_HERO_CURSEMIND			241			// Lowers all of the target's defense by 50%.
+#define SI_PSY_HERO_STONE			242			// Petrifies the target.
+#define SI_BIL_HERO_DISENCHANT			243			// Removes the opponent's buffs..
+#define SI_RIG_HERO_RETURN			244			// Moves to the nearest town.
 
 
-//보스몹 전용
-#define SI_BIGMUSCLE_STUNGROUP		300			// 빅머슬 광역스턴.
-#define SI_KRRR_POISON				301			// 크르릉 왼손 독공격.
-#define SI_KRRR_STUNGROUP			302			// 크르릉 광역 스턴.
-#define SI_MUSHMOOT_BERSERK			303			// 독버섯의 광기.
-#define SI_MUSHMOOT_WOODENSKIN		304			// 나무껍질로 보호.
+//Boss Mob Only
+#define SI_BIGMUSCLE_STUNGROUP		300			// Big Muscle Area Stun.
+#define SI_KRRR_POISON				301			// Krrr Left Hand Poison Attack.
+#define SI_KRRR_STUNGROUP			302			// Krrr Area Stun.
+#define SI_MUSHMOOT_BERSERK			303			// Poison Mushroom's Madness.
+#define SI_MUSHMOOT_WOODENSKIN		304			// Protected by tree bark.
 
-#define SI_GEN_TG_BUFF_01				305			// ON/OFF형 DST버프...DST적용 종류는 AddSkill에서 레벨로 한다.
-#define SI_GEN_TG_BUFF_02				306			// ON/OFF형 DST버프...DST적용 종류는 AddSkill에서 레벨로 한다.
-#define SI_GEN_TG_BUFF_03				307			// ON/OFF형 DST버프...DST적용 종류는 AddSkill에서 레벨로 한다.
+#define SI_GEN_TG_BUFF_01				305			// ON/OFF type DST buff... The DST types applied are set by level in AddSkill.
+#define SI_GEN_TG_BUFF_02				306			// ON/OFF type DST buff... The DST types applied are set by level in AddSkill.
+#define SI_GEN_TG_BUFF_03				307			// ON/OFF type DST buff... The DST types applied are set by level in AddSkill.
 
-#define SI_GEN_BURN		308			// 화상
+#define SI_GEN_BURN		308			// Burn
 
-// 10차 master전승스킬
-#define SI_BLD_MASTER_ONEHANDMASTER			309			// 한손 무기 착용시 공격력 상승.
-#define SI_KNT_MASTER_TWOHANDMASTER			310			// 양손 무기 착용시 공격력 상승.
-#define SI_JST_MASTER_YOYOMASTER			311			// 요요 무기 착용시 공격력 상승.
-#define SI_RAG_MASTER_BOWMASTER			312			// 보우 무기 착용시 공격력 상승.
-#define SI_ELE_MASTER_INTMASTER			313			// 지능 상승.
-#define SI_PSY_MASTER_INTMASTER			314			// 지능 상승.
-#define SI_BIL_MASTER_KNUCKLEMASTER			315			// 너클 무기 착용시 공격력 상승.
-#define SI_RIG_MASTER_BLESSING			316			// 파티원의 디버프 제거.
+// 10th Update Master Legacy Skill
+#define SI_BLD_MASTER_ONEHANDMASTER			309			// Increases attack power when wielding a one-handed weapon.
+#define SI_KNT_MASTER_TWOHANDMASTER			310			// Increases attack power when wielding a two-handed weapon.
+#define SI_JST_MASTER_YOYOMASTER			311			// Increases attack power when wielding a yoyo.
+#define SI_RAG_MASTER_BOWMASTER			312			// Increases attack power when wielding a bow.
+#define SI_ELE_MASTER_INTMASTER			313			// Increases intelligence.
+#define SI_PSY_MASTER_INTMASTER			314			// Increases intelligence.
+#define SI_BIL_MASTER_KNUCKLEMASTER			315			// Increases attack power when wielding a knuckle weapon.
+#define SI_RIG_MASTER_BLESSING			316			// Removes debuffs from party members.
 
-// 이벤트버프
+// Event Buff
 #define SI_GEN_EVE_QUICKSTEP			317
 #define SI_GEN_EVE_HASTE				318
 #define SI_GEN_EVE_HEAPUP				319
 #define SI_GEN_EVE_ACCURACY				320
 
-// 3차 전직스킬
+// 3rd Job Skill
 #define	SI_LOD_SUP_PULLING			400
 #define	SI_LOD_ONE_GRANDRAGE		401
 #define	SI_LOD_ONE_SHILDSTRIKE		402
@@ -284,7 +284,7 @@
 #define	SI_ELE_STF_SLIPPING			435
 #define	SI_STORM_DOUBLE_HOLDINGSTORM	436
 
-//바루나 피어싱 스킬
+//Varuna Piercing Skill
 #define	SI_SKILL_BARUNA_WEA_HPRUNE		437
 #define	SI_SKILL_BARUNA_WEA_FPRUNE		438
 #define	SI_SKILL_BARUNA_WEA_MPRUNE		439
@@ -439,7 +439,7 @@
 
 
 
-// 스킬 추가레벨
+// Skill Additional Level
 #define SA_CLEANHIT_L01                 5
 #define SA_CLEANHIT_L02                 6
 #define SA_CLEANHIT_L03                 7
@@ -1038,7 +1038,7 @@
 #define SA_STRONGWIND_L19            1373
 #define SA_STRONGWIND_L20            1374
 
-#define SA_TAMPINGHOLE_L01             2035 // 어시스트 너클 스킬 추가
+#define SA_TAMPINGHOLE_L01             2035 // Assist Knuckle Skill Added
 #define SA_TAMPINGHOLE_L02             2036
 #define SA_TAMPINGHOLE_L03             2037
 #define SA_TAMPINGHOLE_L04             2038
@@ -1058,7 +1058,7 @@
 #define SA_TAMPINGHOLE_L18             2052
 #define SA_TAMPINGHOLE_L19             2053
 #define SA_TAMPINGHOLE_L20             2054
-#define SA_BURSTCRACK_L01              2055 // 어시스트 너클 스킬 추가
+#define SA_BURSTCRACK_L01              2055 // Assist Knuckle Skill Added
 #define SA_BURSTCRACK_L02              2056
 #define SA_BURSTCRACK_L03              2057
 #define SA_BURSTCRACK_L04              2058
@@ -1079,7 +1079,7 @@
 #define SA_BURSTCRACK_L19              2073
 #define SA_BURSTCRACK_L20              2074
 
-#define SA_BLINKPOOL_L01               2095 // 매지션 스킬 추가
+#define SA_BLINKPOOL_L01               2095 // Magician Skill Added
 #define SA_BLINKPOOL_L02               2096
 #define SA_BLINKPOOL_L03               2097
 #define SA_BLINKPOOL_L04               2098
@@ -2565,90 +2565,90 @@
 #define SA_ATKSPELL_GROUP_L04 3834
 #define SA_ATKSPELL_GROUP_L05 3835
 
-// ON/OFF형 DST버프...DST적용 종류는 AddSkill에서 레벨로 한다.
+// ON/OFF type DST buff... The DST types applied are set by level in AddSkill.
 #define SA_GEN_TG_BUFF_01_LV01 3836
 #define SA_GEN_TG_BUFF_02_LV01 3837
 #define SA_GEN_TG_BUFF_03_LV01 3838
 
-#define SA_DEFENCE_LV01			3839			// 방어력 급증가, 이동불가.
+#define SA_DEFENCE_LV01			3839			// Greatly increases defense, immobile.
 #define SA_DEFENCE_LV02			3840
 #define SA_DEFENCE_LV03			3841
 #define SA_DEFENCE_LV04			3842
 #define SA_DEFENCE_LV05			3843
-#define SA_DRAWING_LV01			3844			// 타겟을 자신의 앞으로 소환하고, 타겟을 타겟팅이 해제
+#define SA_DRAWING_LV01			3844			// Summons the target in front of oneself and clears targeting
 #define SA_DRAWING_LV02			3845
 #define SA_DRAWING_LV03			3846
 #define SA_DRAWING_LV04			3847
 #define SA_DRAWING_LV05			3848
-#define SA_SILENCE_LV01			3849			// 대상의 모든 스킬 사용불가.
+#define SA_SILENCE_LV01			3849			// Disables all of the target's skills.
 #define SA_SILENCE_LV02			3850
 #define SA_SILENCE_LV03			3851
 #define SA_SILENCE_LV04			3852
 #define SA_SILENCE_LV05			3853
-#define SA_HAWKEYE_LV01			3854			// 기존의 1.3배 사거리 증가.
+#define SA_HAWKEYE_LV01			3854			// Increases range to 1.3 times the original.
 #define SA_HAWKEYE_LV02			3855
 #define SA_HAWKEYE_LV03			3856
 #define SA_HAWKEYE_LV04			3857
 #define SA_HAWKEYE_LV05			3858
-#define SA_CURSEMIND_LV01			3859			// 대상의 모든 방어력을 50% 하락.
+#define SA_CURSEMIND_LV01			3859			// Lowers all of the target's defense by 50%.
 #define SA_CURSEMIND_LV02			3860
 #define SA_CURSEMIND_LV03			3861
 #define SA_CURSEMIND_LV04			3862
 #define SA_CURSEMIND_LV05			3863
-#define SA_STONE_LV01			3864			// 대상의 석화.
+#define SA_STONE_LV01			3864			// Petrifies the target.
 #define SA_STONE_LV02			3865
 #define SA_STONE_LV03			3866
 #define SA_STONE_LV04			3867
 #define SA_STONE_LV05			3868
-#define SA_DISENCHANT_LV01			3869			// 상대방의 버프 제거.
+#define SA_DISENCHANT_LV01			3869			// Removes the opponent's buffs.
 #define SA_DISENCHANT_LV02			3870
 #define SA_DISENCHANT_LV03			3871
 #define SA_DISENCHANT_LV04			3872
 #define SA_DISENCHANT_LV05			3873
-#define SA_RETURN_LV01			3874			// 가까운 마을로 이동.
+#define SA_RETURN_LV01			3874			// Moves to the nearest town.
 #define SA_RETURN_LV02			3875
 #define SA_RETURN_LV03			3876
 #define SA_RETURN_LV04			3877
 #define SA_RETURN_LV05			3878
 
-#define SA_BURN_LV01			3879	// 화상
+#define SA_BURN_LV01			3879	// Burn
 
-#define SA_ONEHANDMASTER_LV01			3880			// 한손 무기 착용시 공격력 상승.
+#define SA_ONEHANDMASTER_LV01			3880			// Increases attack power when wielding a one-handed weapon.
 #define SA_ONEHANDMASTER_LV02			3881			
 #define SA_ONEHANDMASTER_LV03			3882			
 #define SA_ONEHANDMASTER_LV04			3883			
 #define SA_ONEHANDMASTER_LV05			3884			
-#define SA_TWOHANDMASTER_LV01			3885			// 양손 무기 착용시 공격력 상승.
+#define SA_TWOHANDMASTER_LV01			3885			// Increases attack power when wielding a two-handed weapon.
 #define SA_TWOHANDMASTER_LV02			3886
 #define SA_TWOHANDMASTER_LV03			3887
 #define SA_TWOHANDMASTER_LV04			3888
 #define SA_TWOHANDMASTER_LV05			3889
-#define SA_YOYOMASTER2_LV01			3890			// 요요 무기 착용시 공격력 상승.
+#define SA_YOYOMASTER2_LV01			3890			// Increases attack power when wielding a yoyo.
 #define SA_YOYOMASTER2_LV02			3891
 #define SA_YOYOMASTER2_LV03			3892
 #define SA_YOYOMASTER2_LV04			3893
 #define SA_YOYOMASTER2_LV05			3894
-#define SA_BOWMASTER2_LV01			3895			// 보우 무기 착용시 공격력 상승.
+#define SA_BOWMASTER2_LV01			3895			// Increases attack power when wielding a bow.
 #define SA_BOWMASTER2_LV02			3896
 #define SA_BOWMASTER2_LV03			3897
 #define SA_BOWMASTER2_LV04			3898
 #define SA_BOWMASTER2_LV05			3899
-#define SA_ELEINTMASTER_LV01			3900			// 지능 상승.
+#define SA_ELEINTMASTER_LV01			3900			// Increases intelligence.
 #define SA_ELEINTMASTER_LV02			3901
 #define SA_ELEINTMASTER_LV03			3902
 #define SA_ELEINTMASTER_LV04			3903
 #define SA_ELEINTMASTER_LV05			3904
-#define SA_PSYINTMASTER_LV01			3905			// 지능 상승.
+#define SA_PSYINTMASTER_LV01			3905			// Increases intelligence.
 #define SA_PSYINTMASTER_LV02			3906
 #define SA_PSYINTMASTER_LV03			3907
 #define SA_PSYINTMASTER_LV04			3908
 #define SA_PSYINTMASTER_LV05			3909
-#define SA_KNUCKLEMASTER_LV01			3910			// 너클 무기 착용시 공격력 상승.
+#define SA_KNUCKLEMASTER_LV01			3910			// Increases attack power when wielding a knuckle weapon.
 #define SA_KNUCKLEMASTER_LV02			3911
 #define SA_KNUCKLEMASTER_LV03			3912
 #define SA_KNUCKLEMASTER_LV04			3913
 #define SA_KNUCKLEMASTER_LV05			3914
-#define SA_RIGBLESSING_LV01			3915			// 파티원의 디버프 제거.
+#define SA_RIGBLESSING_LV01			3915			// Removes debuffs from party members.
 #define SA_RIGBLESSING_LV02			3916
 #define SA_RIGBLESSING_LV03			3917
 #define SA_RIGBLESSING_LV04			3918

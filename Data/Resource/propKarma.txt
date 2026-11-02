@@ -1,4 +1,4 @@
-﻿//등급	한글명칭	포인트	카오등급	색깔	카르마 회복 수치	상점 물품 구입 할인	상점 물품 판매 패널티	경비병 반응	경험치 추가 하락율	소지 패냐 드롭비율	드롭할 아이템 갯수	아이템 드롭할 확률	카르마 회복 수치	스탯 제한 시간	제한 스탯 개수	스탯 제한 비율	한글설명												
+﻿//Grade Korean Name Points Chaotic Grade Color Karma Recovery Value Shop Purchase Discount Shop Sale Penalty Guard Reaction Additional EXP Loss Rate Carried Penya Drop Ratio Number of Items to Drop Item Drop Chance Karma Recovery Value Stat Restriction Time Number of Restricted Stats Stat Restriction Ratio Korean Description												
 //nGrade	szName	dwKarmaPoint	dwGrade	dwColor	dwKarmaRecoverPoint	dwDiscountRate	dwSellPenaltyRate	dwGuardReaction	nSubtractExpRate	nDropGoldPercent	nDropItem	nDropPercent	dwKarmaRecoverNum	dwStatLimitTime	dwStatLimitNum	dwStatLimitRate	szComment												
 6	IDS_PROPKARMA_TXT_000000	50000	0	0xFF00237E	0	0.95	1.05	0	-30	0	0	0	0	0	0	0	IDS_PROPKARMA_TXT_000001												
 5	IDS_PROPKARMA_TXT_000002	30000	0	0xFF0047B6	0	0.97	1.03	0	-20	0	0	0	0	0	0	0	IDS_PROPKARMA_TXT_000003												

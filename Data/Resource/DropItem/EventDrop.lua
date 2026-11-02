@@ -1,17 +1,17 @@
 ----------------------------------------------------------------------
----- 이벤트 드랍 관련 루아 함수 로딩 --------------------------------------
+---- Loading event drop related Lua functions --------------------------------------
 ----------------------------------------------------------------------
 dofile(".\\LuaFunc\\EventDropFunc.lua")
 
 
 
 ----------------------------------------------------------------------------------------------------------------
-----  1. AddEvent( szDesc )				-- 이벤트 추가 및 설명 등록
-----  2. SetLang( KANG_KOR, LANG_JAP, .... )		-- 국가 설정
-----  3. SetTime( szStartTime, szEndTime )		-- 해당 이벤트의 시작 시간, 종료 시간 등록(여러개 설정 가능)
-----						   ( 시간 형식 -- "2007-05-03 17:53" )
-----  4. SetMonsterLevel( dwLevelMin, dwLevelMax )		-- 몬스터 레벨 구간 설정
-----  5. SetItem( szItemId, dwprop, dwNumPerOneDay )	-- 이벤트용 드롭 아이템, 드롭확률(10000 = 100%), 드롭 갯수(하루당),
+----  1. AddEvent( szDesc ) -- Add an event and register its description
+----  2. SetLang( KANG_KOR, LANG_JAP, .... ) -- Set country
+----  3. SetTime( szStartTime, szEndTime ) -- Register the start and end time of the event (multiple can be set)
+----						   ( time format -- "2007-05-03 17:53" )
+----  4. SetMonsterLevel( dwLevelMin, dwLevelMax ) -- Set the monster level range
+----  5. SetItem( szItemId, dwprop, dwNumPerOneDay ) -- Event drop item, drop probability (10000 = 100%), drop count (per day),
 ----------------------------------------------------------------------------------------------------------------
 --[[ SAMPLE
 AddEventDrop( "EVENT TEST 01" )

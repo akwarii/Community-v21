@@ -1,7 +1,7 @@
-//이벤트 아이디는 인덱스 번호이며 중복 불가이다. 최소 레벨과 최대 레벨은 드랍할 몬스터의 레벨 구간이다.,,,,,,,,,,,
-//영구적으로 드랍할 아이템은 종료시간을 3000-01-01 12:00 으로 설정하면 된다.,,,,,,,,,,,
-// 나머지 내용은 propDropMonsterName의 설명을 참조.,,,,,,,,,,,
-//이벤트 ID,최소 레벨,최대 레벨,시작 시간,종료 시간,대표 확률 이름,대표 확률10000,아이템ID,확률10000,아이템 드랍 개수최소,아이템 드랍 개수최대,퀘스트ID
+//The event ID is an index number and cannot be duplicated. Min level and max level are the level range of the monsters that will drop the item.,,,,,,,,,,,
+//For an item that should drop permanently, set the end time to 3000-01-01 12:00 .,,,,,,,,,,,
+// For the rest, see the explanation in propDropMonsterName.,,,,,,,,,,,
+//Event ID,Min level,Max level,Start time,End time,Representative probability name,Representative probability 10000,Item ID,Probability 10000,Item drop count min,Item drop count max,Quest ID
 //dwEventID,dwLevelMin,dwLevelMax,szStartDate,szEndDate,szMainProbName,dwMainProb,dwItemID,dwProb,dwItemCountMin,dwItemCountMax,nQuestID
 1,10,20,2010-03-03 10:00,3000-01-01 12:00,-,-,-,-,-,-,-
 -,-,-,-,-,WEAPON,1,-,-,-,-,-

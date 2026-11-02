@@ -1,8 +1,8 @@
-// 국가 : LANG_KOR / LANG_USA / LANG_JAP / LANG_THA / LANG_TWN / LANG_GER / LANG_SPA / LANG_FRE / LANG_POR / LANG_VTN / LANG_RUS / LANG_PHP / LANG_ID,,,,,,
-// 요일 : SUN / MON / TUE / WED / THU / FRI / SAT,,,,,,
-// 귀속여부 : 0 - 일반 / 1 - 귀속,,,,,,
-// 국가,요일,순위,아이템 인덱스,아이템 개수,귀속 여부,신청 페냐 반환 비율
-//공통,,,,,,
+// Country : LANG_KOR / LANG_USA / LANG_JAP / LANG_THA / LANG_TWN / LANG_GER / LANG_SPA / LANG_FRE / LANG_POR / LANG_VTN / LANG_RUS / LANG_PHP / LANG_ID,,,,,,
+// Day of week : SUN / MON / TUE / WED / THU / FRI / SAT,,,,,,
+// Bound : 0 - normal / 1 - bound,,,,,,
+// Country,Day of week,Rank,Item index,Item quantity,Bound,Application Penya refund rate
+//Common,,,,,,
 =,SAT,1,=,=,=,50
 =,SAT,2,=,=,=,24
 =,SAT,3,=,=,=,12

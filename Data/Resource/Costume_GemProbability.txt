@@ -1,6 +1,6 @@
-// ¸ðµç È®·ü - n/10000
+// All probabilities - n/10000
 
-//´É·ÂÄ¡ È®·ü
+//Stat probability
 PART_ABILITY_PROB	IK3_HAT
 {	
 	DST_STR			2250

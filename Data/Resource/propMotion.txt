@@ -1,4 +1,4 @@
-﻿// 모션인덱스        	모션인덱스    	모션아이콘               	마지막프레임정지	한글 출력텍스트	한글 설명	
+﻿// Motion Index Motion Index Motion Icon Stop at Last Frame Korean Output Text Korean Description	
 //dwID	dwMotion	szIconName	dwPlay	szName	szDesc	
 6	 MOT_BASE_BATTLE     	0	"""mot_baseBattle.dds"""	0	IDS_PROPMOTION_TXT_000000	IDS_PROPMOTION_TXT_000001
 6	 MOT_BASE_SIT        	MTI_SIT       	"""mot_baseSit.dds"""	0	IDS_PROPMOTION_TXT_000002	IDS_PROPMOTION_TXT_000003
@@ -27,4 +27,4 @@
 6	 MOT_BASE_CHEER	0	"""mot_baseCheer.dds"""	0	IDS_PROPMOTION_TXT_000050	IDS_PROPMOTION_TXT_000051
 8	 MOT_BASE_AUTOATTACK	0	"""mot_baseAutoAttack.dds"""	0	IDS_PROPMOTION_TXT_000052	IDS_PROPMOTION_TXT_000053
 13	 MOT_BASE_COUPLE	0	"""mot_baseCouple.dds"""	0	IDS_PROPMOTION_TXT_000054	IDS_PROPMOTION_TXT_000055
-// 출력 텍스트  모션을 취할 때 이 텍스트가 플레이어가 말하는 것 처럼 출력된다. 즉 가위를 누르면 플레이어는 가위!라고 말하며 동작을 취하는 것이다.		모션을 취할 때 이 텍스트가 플레이어가 말하는 것 처럼 출력된다. 즉 가위를 누르면 플레이어는 가위!라고 말하며 동작을 취하는 것이다.				
+// Output text: when the motion is performed, this text is displayed as if the player were speaking. That is, pressing Scissors makes the player say "Scissors!" while performing the motion. When the motion is performed, this text is displayed as if the player were speaking. That is, pressing Scissors makes the player say "Scissors!" while performing the motion.				

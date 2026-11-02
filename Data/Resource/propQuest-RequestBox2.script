@@ -1,6 +1,6 @@
-﻿//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시요.
+﻿//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 
 505
 {
@@ -23,18 +23,18 @@
 		SetQuestType( QT_GENERAL);
 		SetHeadQuest( 505 );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		SetBeginCondDisguise( -1 ); // 변신하지 않은 상태. 변신 중복 퀘스트를 방지한다.
+		SetBeginCondDisguise( -1 ); // Not transformed state. Prevents duplicate transformation quests.
 		SetBeginCondItem( -1, 0, JOB_VAGRANT, II_GEN_GEM_GEM_CHUPIM, 1 );
-		// Quest 시작시 세팅 상황
+		// Settings at quest start
  		SetBeginSetAddGold( 1000 );
-		SetBeginSetDisguise( MI_AIBATT2 ); // 아이바트로 변신. 종료시 자동 해제
+		SetBeginSetDisguise( MI_AIBATT2 ); // Transform into Aibatt. Automatically released at end
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
-		SetEndCondLimitTime( 3 ) // 시간 제한 : 분단위
-		SetEndCondKillNPC( 0, MI_AIBATT2, 1 ); // 죽일 NPC 설정 : nIdx (0~1) 두개까지 세팅 가능 
+		SetEndCondLimitTime( 3 ) // Time limit: in minutes
+		SetEndCondKillNPC( 0, MI_AIBATT2, 1 ); // Set NPCs to kill: nIdx (0~1) up to two can be set 
 		SetEndRemoveItem( 0,  II_GEN_GEM_GEM_CHUPIM, 5 );
-		// 제거 
+		// Remove 
 		SetEndRemoveItem( 0, II_GEN_GEM_GEM_CHUPIM, 5 );
-		// 보상 
+		// Reward 
 		SetEndRewardHide( 0 );
 		SetEndRewardGold( 3500, 3600 );
 		SetEndRewardExp( 70, 210 );
@@ -108,12 +108,12 @@
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 0, 19 );
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
-		SetEndCondCharacter( "MaFl_Series2" ); // 종료 판정 : 목표 NPC
+		SetEndCondCharacter( "MaFl_Series2" ); // End check: target NPC
 		SetEndCondItem( -1, 0, -1,  II_GEN_GEM_GEM_CHUPIM, 5 );
 		SetEndCondDialog( "MaFl_Series2", "FUCK" );
 		SetEndRemoveItem( 0,  II_GEN_GEM_GEM_CHUPIM, 5 );
 		SetEndRemoveQuest( 500 );
-		// 퀘스트 성공 보상
+		// Quest success reward
 		SetEndRewardItem( -1, 0, -1, II_WEA_SWO_OUTLAW, 2 );
 		SetEndRewardItem( -1, 0, -1, II_WEA_SWO_OUTLAW, 1 );
 		SetEndRewardItem( -1, 0, -1, II_WEA_SWO_OUTLAW, 1 );
@@ -200,7 +200,7 @@
 		SetEndCondItem( -1, 0, -1,  II_GEN_GEM_GEM_CHUPIM, 5 );
 		SetEndRemoveItem( 0,  II_GEN_GEM_GEM_CHUPIM, 5 );
 		SetEndRemoveQuest( 500 );
-		// 퀘스트 성공 보상
+		// Quest success reward
 		SetEndRewardItem( -1, 1, II_WEA_SWO_WOODEN , II_WEA_SWO_PARMIL  , 1 );
 		SetEndRewardItem( -1, 1, II_WEA_SWO_LONG , II_WEA_SWO_PARMIL, 1 );
 		SetEndRewardItem( -1, 1, II_WEA_SWO_LONG   , II_WEA_SWO_CRIMSON , 1 );

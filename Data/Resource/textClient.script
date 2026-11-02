@@ -1,10 +1,10 @@
-﻿//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시오.
+﻿//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 // textServer.inc : Multi language text
 // textClient.script : Multi language text
-// 이야기식 변수 표현 : %s
-// 수치 변수 표현 : %d
+// Narrative variable expression: %s
+// Numeric variable expression: %d
 
 
 
@@ -5799,7 +5799,7 @@ TID_PIERCING_ERROR_NOPIERCING 0xffff0000
 	IDS_TEXTCLIENT_INC_001157
 }
 
-//상용 아이템 3차
+//Commercial Item 3rd
 TID_GAME_CHANGENAME 0xff99cc00
 {
 	IDS_TEXTCLIENT_INC_001158
@@ -14876,358 +14876,358 @@ TID_GAME_WND_STATUS_TEXT_BT		0xff4047a9
 	IDS_TEXTCLIENT_INC_003018
 }
 
-//칠석이벤트
-TID_MMI_EVENT_MATCHMAKER_FOR		0xffffffff //메뉴제목
+//Tanabata Event
+TID_MMI_EVENT_MATCHMAKER_FOR		0xffffffff //Menu title
 {
 	IDS_TEXTCLIENT_INC_003019
 }
 
-TID_MMI_EVENT_MATCHMAKER_TEXT		0xffffffff //UI대사
+TID_MMI_EVENT_MATCHMAKER_TEXT		0xffffffff //UI dialogue
 {
 	IDS_TEXTCLIENT_INC_003020
 }
 
-TID_MMI_EVENT_MATCHMAKER_COND			0xffffffff //UI교환 메뉴
+TID_MMI_EVENT_MATCHMAKER_COND			0xffffffff //UI exchange menu
 {
 	IDS_TEXTCLIENT_INC_003021
 }
 
-// 기능 삭제 요청 메시지
+// Feature removal request message
 
-TID_GAME_TOOLTIP_TRADEERROR01			0xffffffff //유저간 1:1 거래 메시지
+TID_GAME_TOOLTIP_TRADEERROR01			0xffffffff //1:1 trade messages between users
 {
 	IDS_TEXTCLIENT_INC_003022
 }
 
-TID_GAME_TOOLTIP_TRADEERROR02			0xffffffff //개인 상점 오류 메시지
+TID_GAME_TOOLTIP_TRADEERROR02			0xffffffff //Personal shop error messages
 {
 	IDS_TEXTCLIENT_INC_003023
 }
 
-TID_GAME_TOOLTIP_MAILERROR01			0xffffffff //메일 보내기 오류 메시지
+TID_GAME_TOOLTIP_MAILERROR01			0xffffffff //Mail sending error messages
 {
 	IDS_TEXTCLIENT_INC_003024
 }
 
-TID_GAME_TOOLTIP_GUILDBANKERROR01		0xffffffff //길드 창고 오류 메시지
+TID_GAME_TOOLTIP_GUILDBANKERROR01		0xffffffff //Guild bank error messages
 {
 	IDS_TEXTCLIENT_INC_003025
 }
 
-//어머니의날
-TID_MMI_EVENT_ALICE_PHP_FOR		0xffffffff //메뉴제목
+//Mother's Day
+TID_MMI_EVENT_ALICE_PHP_FOR		0xffffffff //Menu title
 {
 	IDS_TEXTCLIENT_INC_003026
 }
 
-TID_MMI_EVENT_ALICE_PHP_FOR_TEXT		0xffffffff //UI대사
+TID_MMI_EVENT_ALICE_PHP_FOR_TEXT		0xffffffff //UI dialogue
 {
 	IDS_TEXTCLIENT_INC_003027
 }
 
-TID_MMI_EVENT_ALICE_PHP_FOR_COND			0xffffffff //UI교환 메뉴
+TID_MMI_EVENT_ALICE_PHP_FOR_COND			0xffffffff //UI exchange menu
 {
 	IDS_TEXTCLIENT_INC_003028
 }
 
-//롯토
-TID_MMI_EVENT_AROTTO_KOR		0xffffffff //메뉴제목
+//Lotto
+TID_MMI_EVENT_AROTTO_KOR		0xffffffff //Menu title
 {
 	IDS_TEXTCLIENT_INC_003029
 }
 
-TID_MMI_EVENT_AROTTO_KOR_TEXT		0xffffffff //UI대사
+TID_MMI_EVENT_AROTTO_KOR_TEXT		0xffffffff //UI dialogue
 {
 	IDS_TEXTCLIENT_INC_003030
 }
 
-TID_MMI_EVENT_AROTTO_KOR_COND			0xffffffff //UI교환 메뉴
+TID_MMI_EVENT_AROTTO_KOR_COND			0xffffffff //UI exchange menu
 {
 	IDS_TEXTCLIENT_INC_003031
 }
 
-TID_GAME_TOOLTIP_PENAERROR01			0xffffffff //페냐 소지한도 에러 메시지
+TID_GAME_TOOLTIP_PENAERROR01			0xffffffff //Penya holding limit error message
 {
 	IDS_TEXTCLIENT_INC_003032
 }
 
-TID_MMI_SUMMON_SMELT			0xffffffff //바루나 제련
+TID_MMI_SUMMON_SMELT			0xffffffff //Baruna Refining
 {
 	IDS_TEXTCLIENT_INC_003033
 }
 
 
-TID_MMI_SUMMON_EXTRACTOPER			0xffffffff //오퍼 추출
+TID_MMI_SUMMON_EXTRACTOPER			0xffffffff //Extract Offer
 {
 	IDS_TEXTCLIENT_INC_003034
 }
 
 
-TID_MMI_SUMMON_MAKEOPER			0xffffffff //오퍼 제작
+TID_MMI_SUMMON_MAKEOPER			0xffffffff //Craft Offer
 {
 	IDS_TEXTCLIENT_INC_003035
 }
 
 
-TID_MMI_SUMMON_UPGRADECID			0xffffffff //시드 결정체 업그레이드
+TID_MMI_SUMMON_UPGRADECID			0xffffffff //Upgrade Seed Crystal
 {
 	IDS_TEXTCLIENT_INC_003036
 }
 
 
-TID_MMI_SUMMON_MAKECID			0xffffffff //시드 제작
+TID_MMI_SUMMON_MAKECID			0xffffffff //Craft Seed
 {
 	IDS_TEXTCLIENT_INC_003037
 }
 
 
-TID_MMI_SUMMON_MAKEOPERCID			0xffffffff //오퍼시드 제작
+TID_MMI_SUMMON_MAKEOPERCID			0xffffffff //Craft Offer Seed
 {
 	IDS_TEXTCLIENT_INC_003038
 }
 
-//3차 신규 제련
-TID_MMI_NEWSMELT_CID01			0xffffffff //시드 제작 시스템
+//3rd New Refine
+TID_MMI_NEWSMELT_CID01			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003039
 }
 
-TID_MMI_NEWSMELT_CID02			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID02			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003040
 }
 
-TID_MMI_NEWSMELT_CID03			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID03			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003041
 }
 
-TID_MMI_NEWSMELT_CID04			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID04			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003042
 }
 
-TID_MMI_NEWSMELT_CID05			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID05			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003043
 }
 
-TID_MMI_NEWSMELT_CID06			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID06			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003044
 }
 
-TID_MMI_NEWSMELT_CID07			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID07			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003045
 }
 
-TID_MMI_NEWSMELT_CID08			0xffffffff //시드 제작 시스템
+TID_MMI_NEWSMELT_CID08			0xffffffff //Seed crafting system
 {
 	IDS_TEXTCLIENT_INC_003046
 }
 
-TID_MMI_NEWSMELT_OPER01			0xffffffff //오퍼 제작 시스템
+TID_MMI_NEWSMELT_OPER01			0xffffffff //Offer crafting system
 {
 	IDS_TEXTCLIENT_INC_003039
 }
 
-TID_MMI_NEWSMELT_OPER02			0xffffffff //오퍼 제작 시스템
+TID_MMI_NEWSMELT_OPER02			0xffffffff //Offer crafting system
 {
 	IDS_TEXTCLIENT_INC_003040
 }
 
-TID_MMI_NEWSMELT_OPER03			0xffffffff //오퍼 제작 시스템
+TID_MMI_NEWSMELT_OPER03			0xffffffff //Offer crafting system
 {
 	IDS_TEXTCLIENT_INC_003041
 }
 
-TID_MMI_NEWSMELT_OPER04			0xffffffff //오퍼 제작 시스템
+TID_MMI_NEWSMELT_OPER04			0xffffffff //Offer crafting system
 {
 	IDS_TEXTCLIENT_INC_003047
 }
 
-TID_MMI_NEWSMELT_OPEREXTRACT01			0xffffffff //오퍼 추출 시스템
+TID_MMI_NEWSMELT_OPEREXTRACT01			0xffffffff //Offer extraction system
 {
 	IDS_TEXTCLIENT_INC_003048
 }
 
-TID_MMI_NEWSMELT_OPEREXTRACT02			0xffffffff //오퍼 추출 시스템
+TID_MMI_NEWSMELT_OPEREXTRACT02			0xffffffff //Offer extraction system
 {
 	IDS_TEXTCLIENT_INC_003049
 }
 
-TID_MMI_NEWSMELT_OPEREXTRACT03			0xffffffff //오퍼 추출 시스템
+TID_MMI_NEWSMELT_OPEREXTRACT03			0xffffffff //Offer extraction system
 {
 	IDS_TEXTCLIENT_INC_003050
 }
 
-TID_MMI_NEWSMELT_OPEREXTRACT04			0xffffffff //오퍼 추출 시스템
+TID_MMI_NEWSMELT_OPEREXTRACT04			0xffffffff //Offer extraction system
 {
 	IDS_TEXTCLIENT_INC_003051
 }
 
-TID_MMI_NEWSMELT_OPEREXTRACT05			0xffffffff //오퍼 추출 시스템
+TID_MMI_NEWSMELT_OPEREXTRACT05			0xffffffff //Offer extraction system
 {
 	IDS_TEXTCLIENT_INC_003052
 }
 
-TID_MMI_NEWSMELT_OPERCID01			0xffffffff //오퍼 시드 시스템
+TID_MMI_NEWSMELT_OPERCID01			0xffffffff //Offer seed system
 {
 	IDS_TEXTCLIENT_INC_003053
 }
 
-TID_MMI_NEWSMELT_OPERCID02			0xffffffff //오퍼 시드 시스템
+TID_MMI_NEWSMELT_OPERCID02			0xffffffff //Offer seed system
 {
 	IDS_TEXTCLIENT_INC_003054
 }
 
-TID_MMI_NEWSMELT_OPERCID03			0xffffffff //오퍼 시드 시스템
+TID_MMI_NEWSMELT_OPERCID03			0xffffffff //Offer seed system
 {
 	IDS_TEXTCLIENT_INC_003055
 }
 
-TID_MMI_NEWSMELT_OPERCID04			0xffffffff //오퍼 시드 시스템
+TID_MMI_NEWSMELT_OPERCID04			0xffffffff //Offer seed system
 {
 	IDS_TEXTCLIENT_INC_003056
 }
 
-TID_MMI_NEWSMELT_NEWSMELT01			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT01			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003057
 }
-TID_MMI_NEWSMELT_NEWSMELT02			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT02			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003058
 }
-TID_MMI_NEWSMELT_NEWSMELT03			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT03			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003059
 }
-TID_MMI_NEWSMELT_NEWSMELT04			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT04			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003060
 }
-TID_MMI_NEWSMELT_NEWSMELT05			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT05			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003061
 }
-TID_MMI_NEWSMELT_NEWSMELT06			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT06			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003062
 }
-TID_MMI_NEWSMELT_NEWSMELT07			0xffffffff //신 제련 시스템
+TID_MMI_NEWSMELT_NEWSMELT07			0xffffffff //New refining system
 {
 	IDS_TEXTCLIENT_INC_003063
 }
 
 
-TID_MMI_GHOUSE_NOTBIDTERM			0xffffffff //입찰기간이 아닙니다.
+TID_MMI_GHOUSE_NOTBIDTERM			0xffffffff //It is not the bidding period.
 {
 	IDS_TEXTCLIENT_INC_003069
 }
 
-TID_MMI_GHOUSE_NOTBIDTWON			0xffffffff //입찰 가능한 마을이 아님
+TID_MMI_GHOUSE_NOTBIDTWON			0xffffffff //Not a town available for bidding
 {
 	IDS_TEXTCLIENT_INC_003070
 }
 
-TID_MMI_GHOUSE_NOTGUILDNOTMASTER			0xffffffff //길드가 없거나 길드마스터가 아님
+TID_MMI_GHOUSE_NOTGUILDNOTMASTER			0xffffffff //No guild, or not the guild master
 {
 	IDS_TEXTCLIENT_INC_003071
 }
 
-TID_MMI_GHOUSE_ALREADYBID			0xffffffff //이미 입찰했음
+TID_MMI_GHOUSE_ALREADYBID			0xffffffff //Already bid
 {
 	IDS_TEXTCLIENT_INC_003072
 }
 
-TID_MMI_GHOUSE_ALREADYGHOUSE			0xffffffff //이미 동급이상 길드 하우스 소유
+TID_MMI_GHOUSE_ALREADYGHOUSE			0xffffffff //Already owns a guild house of the same grade or higher
 {
 	IDS_TEXTCLIENT_INC_003073
 }
 
-TID_MMI_GHOUSE_GHOUSTNOTFOUND			0xffffffff //소유한 길드하우스가 없음
+TID_MMI_GHOUSE_GHOUSTNOTFOUND			0xffffffff //Do not own a guild house
 {
 	IDS_TEXTCLIENT_INC_003074
 }
 
-TID_MMI_GHOUSE_NOTBIDGHOUSE			0xffffffff //입찰 가능한 길드하우스가 아님
+TID_MMI_GHOUSE_NOTBIDGHOUSE			0xffffffff //Not a guild house available for bidding
 {
 	IDS_TEXTCLIENT_INC_003075
 }
 
-TID_MMI_GHOUSE_SMALLMONEY			0xffffffff //최소 입찰 금액보다 적음
+TID_MMI_GHOUSE_SMALLMONEY			0xffffffff //Less than the minimum bid amount
 {
 	IDS_TEXTCLIENT_INC_003076
 }
 
-TID_MMI_GHOUSE_BIDSUCCESS			0xffffffff //입찰 성공
+TID_MMI_GHOUSE_BIDSUCCESS			0xffffffff //Bid successful
 {
 	IDS_TEXTCLIENT_INC_003077
 }
 
-TID_MMI_GHOUSE_BIDFAILED			0xffffffff //입찰 실패
+TID_MMI_GHOUSE_BIDFAILED			0xffffffff //Bid failed
 {
 	IDS_TEXTCLIENT_INC_003078
 }
 
-TID_MMI_GHOUSE_GHOUSELEVELUP			0xffffffff //길드 하우스 레벨업 성공
+TID_MMI_GHOUSE_GHOUSELEVELUP			0xffffffff //Guild House Level Up Successful
 {
 	IDS_TEXTCLIENT_INC_003079
 }
-//16차 추가
-TID_MMI_GHOUSE_BARUNASMELPROT			0xffffffff //바루나 가호 등록 메시지
+//16th Addition
+TID_MMI_GHOUSE_BARUNASMELPROT			0xffffffff //Baruna blessing registration message
 {
 	IDS_TEXTCLIENT_INC_003080
 }
-TID_MMI_GHOUSE_OPERPIECE			0xffffffff //오퍼 결정체 등록 메시지
+TID_MMI_GHOUSE_OPERPIECE			0xffffffff //Offer crystal registration message
 {
 	IDS_TEXTCLIENT_INC_003081
 }
-TID_MMI_GHOUSE_OPERMIX			0xffffffff //오퍼 융합제 등록 메시지
+TID_MMI_GHOUSE_OPERMIX			0xffffffff //Offer fusion agent registration message
 {
 	IDS_TEXTCLIENT_INC_003082
 }
-TID_MMI_GHOUSE_OPERENCHANT			0xffffffff //오퍼 추출 가능여부메시지
+TID_MMI_GHOUSE_OPERENCHANT			0xffffffff //Offer extraction availability message
 {
 	IDS_TEXTCLIENT_INC_003083
 }
-TID_MMI_GHOUSE_UNSKILL			0xffffffff //전투중 스킬사용제한메시지
+TID_MMI_GHOUSE_UNSKILL			0xffffffff //Skill use restriction message during combat
 {
 	IDS_TEXTCLIENT_INC_003084
 }
-TID_MMI_ERRORSENCHANT_BARUNA			0xffffffff //바루나 일반 제련 불가 메시지
+TID_MMI_ERRORSENCHANT_BARUNA			0xffffffff //Baruna normal refine not possible message
 {
 	IDS_TEXTCLIENT_INC_003085
 }
 
-TID_MMI_ABSOLUTEBERRIER01			0xffffffff //앱솔루트 베리어 메시지
+TID_MMI_ABSOLUTEBERRIER01			0xffffffff //Absolute Barrier message
 {
 	IDS_TEXTCLIENT_INC_003086
 }
 
-TID_MMI_USING_QUEST_GIFT_ITEM			0xffffffff //퀘스트 완료 불가능 메시지.
+TID_MMI_USING_QUEST_GIFT_ITEM			0xffffffff //Quest cannot be completed message.
 {
 	IDS_TEXTCLIENT_INC_003087
 }
 
 
-TID_GAME_EXP_COUTMSG4 				0xffff0000 // ES증폭 4번째 겹침 메시지
+TID_GAME_EXP_COUTMSG4 				0xffff0000 // ES amplification 4th stacking message
 {
 	IDS_TEXTCLIENT_INC_003089
 }
 
-TID_GAME_EXP_COUTMSG5 				0xffff0000 // ES증폭 5번째 겹침 메시지
+TID_GAME_EXP_COUTMSG5 				0xffff0000 // ES amplification 5th stacking message
 {
 	IDS_TEXTCLIENT_INC_003090
 }
 
-TID_GAME_EXP_LEVELEXCESS01				0xffff0000 // ES증폭 5번째 겹침 메시지
+TID_GAME_EXP_LEVELEXCESS01				0xffff0000 // ES amplification 5th stacking message
 {
 	IDS_TEXTCLIENT_INC_003091
 }
-//플라리스 중형 길드 하우스 네임
+//Flaris Medium Guild House Name
 TID_MMI_MAFL_GUILDHOUSE_DOOR_01		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003088
@@ -15253,7 +15253,7 @@ TID_MMI_MAFL_GUILDHOUSE_DOOR_05		0xffff0000
 	IDS_TEXTCLIENT_INC_003095
 }
 
-//세인시티 중형 길드 하우스 네임
+//Sain City Medium Guild House Name
 TID_MMI_MASA_GUILDHOUSE_DOOR_01		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003096
@@ -15299,7 +15299,7 @@ TID_MMI_MASA_GUILDHOUSE_DOOR_09		0xffff0000
 	IDS_TEXTCLIENT_INC_003104
 }
 
-//엘리움 중형 길드 하우스 네임
+//Elliun Medium Guild House Name
 TID_MMI_MAEW_GUILDHOUSE_DOOR_01		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003105
@@ -15314,334 +15314,334 @@ TID_MMI_MAEW_GUILDHOUSE_DOOR_03		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003107
 }
-//길드원이 아닌 경우에 도어 동작 시 에러 메시지
+//Error message when a non-guild member operates a door
 TID_MMI_GUILD_NOTGUILDWON		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003108
 }
 
-//표지판 길드 미보유
+//Signboard guild not owned
 TID_MMI_GUILD_NOTGUILD		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003109
 }
 
-//매뉴 대사
+//Menu dialogue
 TID_MMI_ZOMBIES_CHANGE2_FOR_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003110
 }
 
-//토큰교환
+//Token exchange
 TID_MMI_ZOMBIES_CHANGE1		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003111
 }
 
-//토큰교환
+//Token exchange
 TID_MMI_ZOMBIES_CHANGE2		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003112
 }
 
-//토큰교환
+//Token exchange
 TID_MMI_ZOMBIES_CHANGE3		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003113
 }
 
-//토큰교환
+//Token exchange
 TID_MMI_ZOMBIES_CHANGE4		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003114
 }
 
-//일본 교환매뉴 대사
+//Japan exchange menu dialogue
 TID_MMI_JAP_CHANGE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003115
 }
 
-//일본 아이템 교환
+//Japan item exchange
 TID_MMI_JAP_CHANGE_FOR_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003116
 }
 
-//길드 하우스 중형 퇴장 메시지
+//Medium guild house exit message
 TID_MMI_GHOUSE_GUILDHOUSEOUT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003117
 }
 
 
-//길드 하우스 중형 낙찰 메시지
+//Medium guild house winning bid message
 TID_MMI_GHOUSE_GUILDHOUSESUCCESSFUL		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003118
 }
 
-//길드 하우스 중형 입찰 어느 마을 예정 알림 메시지
+//Notice message for which town the guild house medium-size bidding is scheduled in
 TID_MMI_GHOUSE_GUILDHOUSEBIDNOTICE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003119
 }
 
-//길드 하우스 중형 현재 어느 마을에서 진행중임을 알리는 메시지
+//Message stating which town the guild house medium-size bidding is currently running in
 TID_MMI_GHOUSE_GUILDHOUSEENDNOTICE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003120
 }
 
-//길드 하우스 입찰 길드 없음 메시지
+//No bidding guild for guild house message
 TID_MMI_GHOUSE_GUILDNOTBID		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003121
 }
 
-//금주 입찰 길드 하우스 없다는 메시지
+//Message that there is no guild house bidding this week
 TID_MMI_GHOUSE_NOTWEEKBIDGUILDHOUSE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003122
 }
 
-//길드하우스 입찰 종료 메시지
+//Guild house bidding ended message
 TID_MMI_GHOUSE_GUILDBIDENDMASSAGE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003123
 }
 
-//입찰 종료 메일 타이틀
+//Bidding ended mail title
 TID_MMI_GHOUSE_BIDENDMAILTITLE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003124
 }
 
-//입찰 종료 메일 안내문
+//Bidding ended mail notice
 TID_MMI_GHOUSE_BIDENDMAILTITLE01		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003125
 }
 
-//길드 하우스 설명 변경 완료 메시지
+//Guild house description change success message
 TID_MMI_GHOUSE_GUILDCHANGECOMPLETE		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003126
 }
 
-//길드 하우스 설명 변경 실패 메시지
+//Guild house description change failure message
 TID_MMI_GHOUSE_GUILDCHANGEFAILED		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003127
 }
 
-//길드 하우스 레벨업 실패 메시지
+//Guild house level up failure message
 TID_MMI_GHOUSE_GUILDLEVELUPFAILED		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003128
 }
 
-//입찰 기간이 아니거나 입찰 목록이 없음
+//Not the bidding period or no bid list
 TID_MMI_GHOUSE_NOTBIDTURMNOTLIST		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003129
 }
 
-//잘못 된 금액을 입력했을 경우
+//When an invalid amount is entered
 TID_MMI_GHOUSE_NOTMONEYCONDITION		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003130
 }
 
-//21억 페냐를 초과하였을 경우
+//When 2.1 billion Penya is exceeded
 TID_MMI_GHOUSE_MONEYEXCESS			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003131
 }
 
-//최소 입찰금보다 낮은 금액을 입력했을 경우
+//When an amount lower than the minimum bid is entered
 TID_MMI_GHOUSE_MINIMUMMONEYBID			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003132
 }
 
-// 입찰한 길드가 없습니다
+// There is no guild that has bid
 TID_MMI_GHOUSE_NOTFOUNDBIDGUILD			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003133
 }
 
-//엘리운 마을
+//Elioon Village
 TID_GAME_CONT_ELIUN				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003134
 }
 
 
-//장바구니 슬롯이 모두 찬 경우
+//When the shopping cart slots are all full
 TID_CART_ERROR_MSG_1				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003135
 }
 
-//장바구니 슬롯이 부족함
+//Not enough shopping cart slots
 TID_CART_ERROR_MSG_2				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003136
 }
 
-//소지금액이 부족함
+//Not enough money on hand
 TID_CART_ERROR_MSG_3				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003137
 }
 
-//인벤 여유 슬롯이 부족함
+//Not enough free inventory slots
 TID_CART_ERROR_MSG_4				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003138
 }
 
-//구입완료
+//Purchase complete
 TID_CART_NOTICE_BUY				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003139
 }
 
-//장바구니에 아이템이 있는 상태에서 NPC 상점나가기 
+//Leaving the NPC shop with items in the shopping cart 
 TID_CART_NOTICE_CLOSE				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003140
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT01		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003141
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT02		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003142
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT03		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003143
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT04		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003144
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT05		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003145
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT01_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003141
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT02_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003142
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT03_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003143
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT04_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003144
 }
-//유럽 홀덤 이벤트 NPC 메뉴
+//Europe Hold'em event NPC menu
 TID_MMI_HOLDEMEVENT05_TEXT		0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003145
 }
 
-//해제완료 _ 착용
+//Unbinding complete _ equip
 TID_ITEM_CANCEL_CLEAR_EQUIP				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003146
 }
-//해제 완료 _ 사용
+//Unbinding complete _ use
 TID_ITEM_CANCEL_CLEAR_USE				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003147
 }
 
-//귀속상태아님
+//Not in bound state
 TID_ITEM_CANCEL_ERROR1				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003148
 }
 
-// 속성값 되돌리기 불가
+// Attribute value cannot be reverted
 TID_ITEM_CANCEL_ERROR2				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003149
 }
 
-//이미 아이템 등록
+//Item already registered
 TID_ITEM_CANCEL_ERROR3				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003150
 }
-//인벤토리 확장 탭_아이템
+//Inventory expansion tab_Item
 TID_INVEN_NEWITEM				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003202
 }
 
-//인벤토리 확장 탭_펫
+//Inventory expansion tab_Pet
 TID_INVEN_PET				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003151
 }
 
-//인벤토리 확장 탭_코스튬
+//Inventory expansion tab_Costume
 TID_INVEN_COSTUME			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003152
 }
 
-//인벤토리 확장 탭_퀘스트
+//Inventory expansion tab_Quest
 TID_INVEN_QUEST				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003153
 }
-//제련 성공 스크롤 사용 안내 메시지
+//Refining success scroll usage notice message
 TID_SMELTING_NOTICE			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003154
 }
 
-//제련 성공 스크롤 중복 사용 불가 메시지
+//Refining success scroll duplicate use not allowed message
 TID_SMELTING_ERROR1			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003155
 }
 
-//아이디 또는 패스워드가 틀렸을 경우 메시지
+//Message for wrong ID or password
 TID_INDONESIA_IDPASSERROR01			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003156
 }
 
-//다른 게임에서 로그인했을 경우 메시지
+//Message for logging in from another game
 TID_INDONESIA_LOGINERROR01			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003157
 }
 
 
-//--------------- 바루나 피어싱 관련 TEXT -----------------
-TID_MMI_SUMMON_PEARCING			0xffffffff //바루나 제련
+//--------------- Baruna piercing related TEXT -----------------
+TID_MMI_SUMMON_PEARCING			0xffffffff //Baruna Refining
 {
 	IDS_TEXTCLIENT_INC_003158
 }
@@ -15696,19 +15696,19 @@ TID_BW_PEARCING_ERROR_MSG_8			0xffffffff
 	IDS_TEXTCLIENT_INC_003170
 }
 
-TID_MMI_COLOSSEUM_COLOENTER01		0xffffffff //콜롯세움 입장 메시지 [콜로세움 입장]
+TID_MMI_COLOSSEUM_COLOENTER01		0xffffffff //Colosseum entry message [Enter Colosseum]
 {
 	IDS_TEXTCLIENT_INC_003176
 }
 
-TID_MMI_COLOSSEUM_COLOENTER02		0xffffffff //콜롯세움 입장 메시지 [랭킹]
+TID_MMI_COLOSSEUM_COLOENTER02		0xffffffff //Colosseum entry message [Ranking]
 {
 	IDS_TEXTCLIENT_INC_003177
 }
 
 //------------------------------------------------------
 
-//협동 기부 이벤트 관련 메시지
+//Cooperative donation event related message
 
 TID_MMI_COOPERATION_DONATION01		0xffffffff 
 {
@@ -15757,7 +15757,7 @@ TID_MMI_COOPERATION_DONATION11		0xffffffff
 
 //-------------------------------------------------
 
-//콜로세움 시스템 관련 메시지
+//Colosseum system related message
 
 TID_COLOSSEUM_NOTENTERTIME01		0xffffffff 
 {
@@ -15825,106 +15825,106 @@ TID_COLOSSEUM_COLONOTPLAYINGPARTY01		0xffffffff
 	IDS_TEXTCLIENT_INC_003185
 }
 
-TID_COLOSSEUM_COLORANKERROR01		0xffffffff //콜로세움 랭킹 지원안된다는 메시지
+TID_COLOSSEUM_COLORANKERROR01		0xffffffff //Message that Colosseum ranking is not supported
 {
 	IDS_TEXTCLIENT_INC_003194
 }
 
-TID_COLOSSEUM_HIGHCOLORANKING01		0xffffffff //콜로세움 랭킹UI 콜로세움 랭킹
+TID_COLOSSEUM_HIGHCOLORANKING01		0xffffffff //Colosseum ranking UI Colosseum Ranking
 {
 	IDS_TEXTCLIENT_INC_003208
 }
 
-TID_COLOSSEUM_LOWCOLORANKING01		0xffffffff //콜로세움 랭킹UI 저 레벨 콜로세움 랭킹
+TID_COLOSSEUM_LOWCOLORANKING01		0xffffffff //Colosseum ranking UI Low Level Colosseum Ranking
 {
 	IDS_TEXTCLIENT_INC_003209
 }
 
-TID_COLOSSEUM_DAYTIMERANKING01		0xffffffff //콜로세움 랭킹UI 주간
+TID_COLOSSEUM_DAYTIMERANKING01		0xffffffff //Colosseum ranking UI Weekly
 {
 	IDS_TEXTCLIENT_INC_003210
 }
 
-TID_COLOSSEUM_MONTHLYRANKING01		0xffffffff //콜로세움 랭킹UI 월간
+TID_COLOSSEUM_MONTHLYRANKING01		0xffffffff //Colosseum ranking UI Monthly
 {
 	IDS_TEXTCLIENT_INC_003211
 }
 
-TID_COLOSSEUM_HALLOFFAME01		0xffffffff //콜로세움 랭킹UI 명예의 전당
+TID_COLOSSEUM_HALLOFFAME01		0xffffffff //Colosseum ranking UI Hall of Fame
 {
 	IDS_TEXTCLIENT_INC_003212
 }
 
-TID_MMI_CHRISTMASFAIRY01		0xffffffff  //크리스마스 정령 토큰 교환 1개
+TID_MMI_CHRISTMASFAIRY01		0xffffffff  //Exchange Christmas Spirit Token x1
 {
 	IDS_TEXTCLIENT_INC_003195
 }
-TID_MMI_CHRISTMASFAIRY02		0xffffffff  //크리스마스 정령 토큰 교환 25개
+TID_MMI_CHRISTMASFAIRY02		0xffffffff  //Exchange Christmas Spirit Token x25
 {
 	IDS_TEXTCLIENT_INC_003196
 }
-TID_MMI_CHRISTMASFAIRY03		0xffffffff  //크리스마스 정령 토큰 교환 50개
+TID_MMI_CHRISTMASFAIRY03		0xffffffff  //Exchange Christmas Spirit Token x50
 {
 	IDS_TEXTCLIENT_INC_003197
 }
-TID_MMI_CHRISTMASFAIRY04		0xffffffff  //크리스마스 정령 토큰 교환 75개
+TID_MMI_CHRISTMASFAIRY04		0xffffffff  //Exchange Christmas Spirit Token x75
 {
 	IDS_TEXTCLIENT_INC_003198
 }
-TID_MMI_CHRISTMASFAIRY05		0xffffffff  //크리스마스 정령 토큰 교환 100개
+TID_MMI_CHRISTMASFAIRY05		0xffffffff  //Exchange Christmas Spirit Token x100
 {
 	IDS_TEXTCLIENT_INC_003199
 }
-TID_MMI_CHRISTMASFAIRY01_TEXT		0xffffffff  //크리스마스 정령 토큰 교환 1개
+TID_MMI_CHRISTMASFAIRY01_TEXT		0xffffffff  //Exchange Christmas Spirit Token x1
 {
 	IDS_TEXTCLIENT_INC_003195
 }
-TID_MMI_CHRISTMASFAIRY02_TEXT		0xffffffff  //크리스마스 정령 토큰 교환 25개
+TID_MMI_CHRISTMASFAIRY02_TEXT		0xffffffff  //Exchange Christmas Spirit Token x25
 {
 	IDS_TEXTCLIENT_INC_003196
 }
-TID_MMI_CHRISTMASFAIRY03_TEXT		0xffffffff  //크리스마스 정령 토큰 교환 50개
+TID_MMI_CHRISTMASFAIRY03_TEXT		0xffffffff  //Exchange Christmas Spirit Token x50
 {
 	IDS_TEXTCLIENT_INC_003197
 }
-TID_MMI_CHRISTMASFAIRY04_TEXT		0xffffffff  //크리스마스 정령 토큰 교환 75개
+TID_MMI_CHRISTMASFAIRY04_TEXT		0xffffffff  //Exchange Christmas Spirit Token x75
 {
 	IDS_TEXTCLIENT_INC_003198
 }
-TID_MMI_CHRISTMASFAIRY05_TEXT		0xffffffff  //크리스마스 정령 토큰 교환 100개
+TID_MMI_CHRISTMASFAIRY05_TEXT		0xffffffff  //Exchange Christmas Spirit Token x100
 {
 	IDS_TEXTCLIENT_INC_003199
 }
-TID_COLOSSEUM_CANT_USE_ITEM		0xffffffff // 지금은 사용 할 수 없습니다.
+TID_COLOSSEUM_CANT_USE_ITEM		0xffffffff // It cannot be used right now.
 {
 	IDS_TEXTCLIENT_INC_003200
 }
-//장바구니 구매 한도(21억4천)를 초과한 경우
+//When the shopping cart purchase limit (2.14 billion) is exceeded
 TID_CART_ERROR_MSG_5				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003201
 }
 
-TID_COLOSSEUM_ALREADYPLAYNG				0xffff0000 //콜로세움 미리 진행중일 때 극단원에게 발생되는 메시지
+TID_COLOSSEUM_ALREADYPLAYNG				0xffff0000 //Message shown to troupe members when the Colosseum is already in progress
 {
 	IDS_TEXTCLIENT_INC_003203
 }
 
-TID_COLOSSEUM_NOTPARTYREADERENGER				0xffff0000 //극단장이 아닌 극단원이 콜로세움 입장을 시도했을 경우 메시지
+TID_COLOSSEUM_NOTPARTYREADERENGER				0xffff0000 //Message when a troupe member who is not the leader attempts to enter the Colosseum
 {
 	IDS_TEXTCLIENT_INC_003204
 }
-TID_CART_ERROR_MSG_6				0xffff0000 //구매 예상 금액이 구매 한도이고 추가로 더 구매를 시도하려는 경우
+TID_CART_ERROR_MSG_6				0xffff0000 //When the expected purchase amount is at the purchase limit and a further purchase is attempted
 {
 	IDS_TEXTCLIENT_INC_003205
 }
 
-TID_COLOSSEUM_OUTTIMEMASSAGE				0xffff0000 //퇴장예정시간 :
+TID_COLOSSEUM_OUTTIMEMASSAGE				0xffff0000 //Scheduled exit time :
 {
 	IDS_TEXTCLIENT_INC_003206
 }
 
-TID_BARUNAPEARCING_ERRORMSG			0xffff0000 //인벤토리에 있는 아이템만 등록 가능합니다.
+TID_BARUNAPEARCING_ERRORMSG			0xffff0000 //Only items in the inventory can be registered.
 {
 	IDS_TEXTCLIENT_INC_003207
 }
@@ -15935,132 +15935,132 @@ TID_BARUNAPEARCING_ERRORMSG			0xffff0000 //인벤토리에 있는 아이템만 �
 
 
 
-TID_COSTUME_REGISTERNOTITEM			0xffff0000 //등록할 수 없는 아이템입니다.
+TID_COSTUME_REGISTERNOTITEM			0xffff0000 //This item cannot be registered.
 {
 	IDS_TEXTCLIENT_INC_003213
 }
 
-TID_COSTUME_REGISTERNOTSLOT			0xffff0000 //등록 가능한 슬롯이 아닙니다.
+TID_COSTUME_REGISTERNOTSLOT			0xffff0000 //This is not a registrable slot.
 {
 	IDS_TEXTCLIENT_INC_003214
 }
 
-TID_COSTUME_ITEMOVERLAP				0xffff0000 //이미 등록되어 있어 중복 등록이 불가능 합니다.
+TID_COSTUME_ITEMOVERLAP				0xffff0000 //Already registered, so duplicate registration is not possible.
 {
 	IDS_TEXTCLIENT_INC_003215
 }
 
-TID_COSTUME_NOTSAMEITEM				0xffff0000 //등록 된 코스튬이 동일한 코스튬이 아닙니다. 확인 후 다시 시도 해 주세요
+TID_COSTUME_NOTSAMEITEM				0xffff0000 //The registered costumes are not the same costume. Please check and try again.
 {
 	IDS_TEXTCLIENT_INC_003216
 }
 
-TID_COSTUME_NOTINVENTORYSPACE			0xffff0000 //인벤토리 공간이 존재하지 않습니다. 확인 후 다시 시도 해 주세요.
+TID_COSTUME_NOTINVENTORYSPACE			0xffff0000 //There is no inventory space. Please check and try again.
 {
 	IDS_TEXTCLIENT_INC_003217
 }
 
-TID_COSTUME_COSTUMEMIXCOMPLETE			0xffff0000 //[****]의 합성이 성공적으로 이루어졌습니다.
+TID_COSTUME_COSTUMEMIXCOMPLETE			0xffff0000 //[****] was synthesized successfully.
 {
 	IDS_TEXTCLIENT_INC_003218
 }
 
 
 
-TID_COLOSSEUM_NOTENTER_FLYING			0xffff0000 //비행 중에는 콜로세움 입장을 할 수 없습니다.	
+TID_COLOSSEUM_NOTENTER_FLYING			0xffff0000 //You cannot enter the Colosseum while flying.	
 {
 	IDS_TEXTCLIENT_INC_003219
 }
 
-TID_GAME_INSTANCE_NOT_TELEPORT			0xffff0000 //인던에 텔레포트하지 못했습니다.
+TID_GAME_INSTANCE_NOT_TELEPORT			0xffff0000 //Failed to teleport to the instance dungeon.
 {
 	IDS_TEXTCLIENT_INC_003220
 }
 
 
 
-TID_MMI_COSTUMEBUY01			0xffff0000 //코스튬 재료 구입
+TID_MMI_COSTUMEBUY01			0xffff0000 //Buy Costume Materials
 {
 	IDS_TEXTCLIENT_INC_003221
 }
 
-TID_MMI_COSTUMESELL01			0xffff0000 //코스튬 재료 판매
+TID_MMI_COSTUMESELL01			0xffff0000 //Sell Costume Materials
 {
 	IDS_TEXTCLIENT_INC_003222
 }
 
-TID_MMI_COSTUMEMIX01			0xffff0000 //코스튬 합성
+TID_MMI_COSTUMEMIX01			0xffff0000 //Costume Synthesis
 {
 	IDS_TEXTCLIENT_INC_003223
 }
-TID_MMI_DONATION			0xffff0000 //기부하기
+TID_MMI_DONATION			0xffff0000 //Donate
 {
 	IDS_TEXTCLIENT_INC_003232
 }
 
-TID_MMI_DONATION_RANK			0xffff0000 //기부자 순위 보기
+TID_MMI_DONATION_RANK			0xffff0000 //View Donor Rankings
 {
 	IDS_TEXTCLIENT_INC_003233
 }
-TID_MMI_COOPERATION_DONATION12			0xffff0000 //기부 시 경험치 부족 메시지
+TID_MMI_COOPERATION_DONATION12			0xffff0000 //Insufficient experience for donation message
 {
 	IDS_TEXTCLIENT_INC_003234
 }
 
-TID_MMI_COSTUME_SAFEMIXITEM01			0xffff0000 //%s 를 사용하지 않을 경우 아이템이 소멸될 수 있습니다. 그래도 합성을 진행하시겠습니까?
+TID_MMI_COSTUME_SAFEMIXITEM01			0xffff0000 //If you do not use %s, the item may disappear. Do you still want to proceed with the synthesis?
 {
 	IDS_TEXTCLIENT_INC_003235
 }
 
-TID_MMI_COSTUME_COSTUMEMIXFAILED			0xffff0000 //합성에 실패하여 모든 아이템이 소멸되었습니다.
+TID_MMI_COSTUME_COSTUMEMIXFAILED			0xffff0000 //The synthesis failed and all items were destroyed.
 
 {
 	IDS_TEXTCLIENT_INC_003236
 }
 
 
-TID_MMI_CASHMAP_MAPOPEN01			0xffff0000 //신의 기운으로 인하여 암흑의 기운이 모두 사라져 해당 지역이 밝게 비춰짐을 느낍니다.
+TID_MMI_CASHMAP_MAPOPEN01			0xffff0000 //The divine energy has dispelled all the dark energy, and you feel the area being brightly lit.
 
 {
 	IDS_TEXTCLIENT_INC_003237
 }
 
-TID_MMI_CASHMAP_ITEMOVERLAB01			0xffff0000 //해당 아이템은 이미 사용중입니다. 다시 확인하여 주십시요.
+TID_MMI_CASHMAP_ITEMOVERLAB01			0xffff0000 //This item is already in use. Please check again.
 
 {
 	IDS_TEXTCLIENT_INC_003238
 }
 
-TID_MMI_CASHMAP_MAPITEMUSE01			0xffff0000 //%s 아이템을 사용할 경우 해당 지도가 팝업되며 아이템은 소멸 됩니다. 사용하시겠습니까?
+TID_MMI_CASHMAP_MAPITEMUSE01			0xffff0000 //If you use the %s item, the map will pop up and the item will disappear. Do you want to use it?
 
 {
 	IDS_TEXTCLIENT_INC_003239
 }
 
 
-TID_MMI_COSTUME_SAFEMIXITEM02			0xffff0000 //코스튬 파괴 방지 주문서를 사용하였습니다. 안전하게 합성 진행이 가능합니다.
+TID_MMI_COSTUME_SAFEMIXITEM02			0xffff0000 //You used a costume destruction prevention scroll. The synthesis can proceed safely.
 
 {
 	IDS_TEXTCLIENT_INC_003240
 }
 
-TID_MMI_COSTUME_SAFEMIXITEM03			0xffff0000 //코스튬 합성이 실패하였으나 코스튬 파괴 방지 주문서를 통해 보호되었습니다.
+TID_MMI_COSTUME_SAFEMIXITEM03			0xffff0000 //The costume synthesis failed, but it was protected by the costume destruction prevention scroll.
 
 {
 	IDS_TEXTCLIENT_INC_003241
 }
 
-TID_MMI_CASHMAP_MAPCLOSE01			0xffff0000 //암흑의 기운으로 인하여 해당 지역을 볼 수 없습니다.
+TID_MMI_CASHMAP_MAPCLOSE01			0xffff0000 //You cannot see this area because of the dark energy.
 
 {
 	IDS_TEXTCLIENT_INC_003242
 }
-TID_MMI_DONATION_TITLE			0xffff0000 //암흑의 기운으로 인하여 해당 지역을 볼 수 없습니다.
+TID_MMI_DONATION_TITLE			0xffff0000 //You cannot see this area because of the dark energy.
 
 {
 	IDS_TEXTCLIENT_INC_003317
 }
-TID_MMI_DONATION_GOAL			0xffff0000 //암흑의 기운으로 인하여 해당 지역을 볼 수 없습니다.
+TID_MMI_DONATION_GOAL			0xffff0000 //You cannot see this area because of the dark energy.
 
 {
 	IDS_TEXTCLIENT_INC_003318
@@ -16075,63 +16075,63 @@ TID_MMI_DONATION_REWARD02			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003322
 }
-TID_MMI_WHITEDAY_EXCHANGE01			0xffff0000 //플라스틱 조각 500개 -> 코르사주 핑크
+TID_MMI_WHITEDAY_EXCHANGE01			0xffff0000 //500 Plastic Pieces -> Pink Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003983
 }
-TID_MMI_WHITEDAY_EXCHANGE02			0xffff0000 //푹신한 꽃잎 500개 -> 코르사주 화이트
+TID_MMI_WHITEDAY_EXCHANGE02			0xffff0000 //500 Fluffy Petals -> White Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003248
 }
-TID_MMI_WHITEDAY_EXCHANGE03			0xffff0000 //마법의 실타래500개 -> 코르사주 옐로우
+TID_MMI_WHITEDAY_EXCHANGE03			0xffff0000 //500 Magic Thread Skeins -> Yellow Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003249
 }
-TID_MMI_WHITEDAY_EXCHANGE04			0xffff0000 //연탄 조각 10개 -> 사랑의 연탄 1개로 교환//염색제 500개 -> 코르사주 블루
+TID_MMI_WHITEDAY_EXCHANGE04			0xffff0000 //10 Coal Briquette Pieces -> 1 Briquette of Love exchange//500 Dyes -> Blue Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003250					//IDS_TEXTCLIENT_INC_003250
 }
-TID_MMI_WHITEDAY_EXCHANGE01_TEXT			0xffff0000 //플라스틱 조각 500개 -> 코르사주 핑크
+TID_MMI_WHITEDAY_EXCHANGE01_TEXT			0xffff0000 //500 Plastic Pieces -> Pink Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003983
 }
-TID_MMI_WHITEDAY_EXCHANGE02_TEXT			0xffff0000 //푹신한 꽃잎 500개 -> 코르사주 화이트
+TID_MMI_WHITEDAY_EXCHANGE02_TEXT			0xffff0000 //500 Fluffy Petals -> White Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003248
 }
-TID_MMI_WHITEDAY_EXCHANGE03_TEXT			0xffff0000 //마법의 실타래500개 -> 코르사주 옐로우
+TID_MMI_WHITEDAY_EXCHANGE03_TEXT			0xffff0000 //500 Magic Thread Skeins -> Yellow Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003249
 }
-TID_MMI_WHITEDAY_EXCHANGE04_TEXT			0xffff0000 //염색제 500개 -> 코르사주 블루
+TID_MMI_WHITEDAY_EXCHANGE04_TEXT			0xffff0000 //500 Dyes -> Blue Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003250				//IDS_TEXTCLIENT_INC_003250
 }
-// 남성 아이템 교환 메뉴 추가 5~8
-TID_MMI_WHITEDAY_EXCHANGE05_TEXT			0xffff0000 //플라스틱 조각 500개 -> 코르사주 핑크
+// Added male item exchange menu 5~8
+TID_MMI_WHITEDAY_EXCHANGE05_TEXT			0xffff0000 //500 Plastic Pieces -> Pink Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003983
 }
-TID_MMI_WHITEDAY_EXCHANGE06_TEXT			0xffff0000 //푹신한 꽃잎 500개 -> 코르사주 화이트
+TID_MMI_WHITEDAY_EXCHANGE06_TEXT			0xffff0000 //500 Fluffy Petals -> White Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003248
 }
-TID_MMI_WHITEDAY_EXCHANGE07_TEXT			0xffff0000 //마법의 실타래500개 -> 코르사주 옐로우
+TID_MMI_WHITEDAY_EXCHANGE07_TEXT			0xffff0000 //500 Magic Thread Skeins -> Yellow Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003249
 }
-TID_MMI_WHITEDAY_EXCHANGE08_TEXT			0xffff0000 //염색제 500개 -> 코르사주 블루
+TID_MMI_WHITEDAY_EXCHANGE08_TEXT			0xffff0000 //500 Dyes -> Blue Corsage
 
 {
 	IDS_TEXTCLIENT_INC_003250				//IDS_TEXTCLIENT_INC_003250
@@ -16145,25 +16145,25 @@ TID_MMI_COSTUME_UNCONDITIONALINCHANT			0xffff0000 //
 }
 
 
-TID_SKILL_BUFFICONLEVEL01		0xffff0000 // 스킬 아이콘 Lv. 표기
+TID_SKILL_BUFFICONLEVEL01		0xffff0000 // Skill icon Lv. display
 
 {
 	IDS_TEXTCLIENT_INC_003252
 }
 
-TID_MMI_BANK_SAVEMONEY		0xffff0000 // 스킬 아이콘 Lv. 표기
+TID_MMI_BANK_SAVEMONEY		0xffff0000 // Skill icon Lv. display
 
 {
 	IDS_TEXTCLIENT_INC_003253
 }
 
-TID_MMI_BANK_SAVEITEM		0xffff0000 // 스킬 아이콘 Lv. 표기
+TID_MMI_BANK_SAVEITEM		0xffff0000 // Skill icon Lv. display
 
 {
 	IDS_TEXTCLIENT_INC_003254
 }
 
-TID_MMI_BUFF_TIME		0xffff0000 // 스킬 아이콘 Lv. 표기
+TID_MMI_BUFF_TIME		0xffff0000 // Skill icon Lv. display
 
 {
 	IDS_TEXTCLIENT_INC_003255
@@ -16179,72 +16179,72 @@ TID_MMI_GHOUSE_CRYSTAL			0xffffffff
 	IDS_TEXTCLIENT_INC_003256
 }
 
-TID_MMI_BUFFTIME_MINUTE_SECOND			0xffffffff // 버프 시간 표시 - %d분 %d초
+TID_MMI_BUFFTIME_MINUTE_SECOND			0xffffffff // Buff time display - %d min %d sec
 {
 	IDS_TEXTCLIENT_INC_003279
 }
 
-TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND			0xffffffff // 버프 시간 표시 - %d시 %d분 %d초
+TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND			0xffffffff // Buff time display - %d hr %d min %d sec
 {
 	IDS_TEXTCLIENT_INC_003280
 }
 
-TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01			0xffffffff // 버프 시간 표시 - %.2d시 %.2d분 %.2d초
+TID_MMI_BUFFTIME_HOUR_MINUTE_SECOND01			0xffffffff // Buff time display - %.2d hr %.2d min %.2d sec
 {
 	IDS_TEXTCLIENT_INC_003281
 }
 
-TID_MMI_BUFFTIME_MINUTE_SECOND01			0xffffffff // 버프 시간 표시 - %.2d분 %.2d초
+TID_MMI_BUFFTIME_MINUTE_SECOND01			0xffffffff // Buff time display - %.2d min %.2d sec
 {
 	IDS_TEXTCLIENT_INC_003282
 }
 
-TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND			0xffffffff // 버프 시간 표시 - %.2d일 %.2d시 %.2d분 %.2d초
+TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND			0xffffffff // Buff time display - %.2d day %.2d hr %.2d min %.2d sec
 {
 	IDS_TEXTCLIENT_INC_003283
 }
 
-TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND01			0xffffffff // 버프 시간 표시 - %.2I64d일 %.2d시 %.2d분 %.2d초
+TID_MMI_BUFFTIME_DAY_HOUR_MINUTE_SECOND01			0xffffffff // Buff time display - %.2I64d day %.2d hr %.2d min %.2d sec
 {
 	IDS_TEXTCLIENT_INC_003284
 }
 
-TID_MMI_FIRSEED2011			0xffff0000 //전나무씨앗 200개, 물통 200개 -> 전나무 묘목
+TID_MMI_FIRSEED2011			0xffff0000 //200 Fir Seeds, 200 Water Buckets -> Fir Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003285
 }
-TID_MMI_PEARSEED2011			0xffff0000 //배나무씨앗 400개, 물통 400개 -> 배나무 묘목
+TID_MMI_PEARSEED2011			0xffff0000 //400 Pear Seeds, 400 Water Buckets -> Pear Tree Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003286
 }
-TID_MMI_PINESEED2011			0xffff0000 //소나무씨앗 1000개, 물통 1000개 -> 소나무 묘목
+TID_MMI_PINESEED2011			0xffff0000 //1000 Pine Seeds, 1000 Water Buckets -> Pine Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003287
 }
-TID_MMI_PERSIMSEED2011			0xffff0000 //감나무씨앗 300개, 물통 300개 -> 감나무 묘목
+TID_MMI_PERSIMSEED2011			0xffff0000 //300 Persimmon Seeds, 300 Water Buckets -> Persimmon Tree Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003288
 }
-TID_MMI_FIRSEED2011_TEXT			0xffff0000 //전나무씨앗 200개, 물통 200개 -> 전나무 묘목
+TID_MMI_FIRSEED2011_TEXT			0xffff0000 //200 Fir Seeds, 200 Water Buckets -> Fir Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003285
 }
-TID_MMI_PEARSEED2011_TEXT			0xffff0000 //배나무씨앗 400개, 물통 400개 -> 배나무 묘목
+TID_MMI_PEARSEED2011_TEXT			0xffff0000 //400 Pear Seeds, 400 Water Buckets -> Pear Tree Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003286
 }
-TID_MMI_PINESEED2011_TEXT			0xffff0000 //소나무씨앗 1000개, 물통 1000개 -> 소나무 묘목
+TID_MMI_PINESEED2011_TEXT			0xffff0000 //1000 Pine Seeds, 1000 Water Buckets -> Pine Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003287
 }
-TID_MMI_PERSIMSEED2011_TEXT			0xffff0000 //감나무씨앗 300개, 물통 300개 -> 감나무 묘목
+TID_MMI_PERSIMSEED2011_TEXT			0xffff0000 //300 Persimmon Seeds, 300 Water Buckets -> Persimmon Tree Sapling
 
 {
 	IDS_TEXTCLIENT_INC_003288
@@ -16253,100 +16253,100 @@ TID_MMI_PERSIMSEED2011_TEXT			0xffff0000 //감나무씨앗 300개, 물통 300개
 
 
 
-TID_MMI_RIVERCARD2011			0xffff0000 // 50,000 페냐를 낡은 수호무기로 교환
+TID_MMI_RIVERCARD2011			0xffff0000 // Exchange 50,000 Penya for an Old Guardian Weapon
 
 {
 	IDS_TEXTCLIENT_INC_003289
 }
-TID_MMI_FLAMECARD2011			0xffff0000 // 30,000 페냐를 속성 카드로 교환
+TID_MMI_FLAMECARD2011			0xffff0000 // Exchange 30,000 Penya for an Attribute Card
 
 {
 	IDS_TEXTCLIENT_INC_003290
 }
-TID_MMI_DESERTCARD2011			0xffff0000 //5000 페냐 -> 카드
+TID_MMI_DESERTCARD2011			0xffff0000 //5000 Penya -> Card
 
 {
 	IDS_TEXTCLIENT_INC_003291
 }
-TID_MMI_GENERATERCARD2011			0xffff0000 //글자 조각으로 보상 아이템 교환
+TID_MMI_GENERATERCARD2011			0xffff0000 //Exchange Letter Fragments for Reward Items
 
 {
 	IDS_TEXTCLIENT_INC_003414
 }
-TID_MMI_CYCLONECARD2011			0xffff0000 //	리턴즈 업데이트 기념 주화로 아이템 교환
+TID_MMI_CYCLONECARD2011			0xffff0000 //	Exchange Items with Returns Update Commemorative Coins
 
 {
 	IDS_TEXTCLIENT_INC_003413
 }
-TID_MMI_RIVERCARD2011_TEXT			0xffff0000 //5000 페냐 -> 카드
+TID_MMI_RIVERCARD2011_TEXT			0xffff0000 //5000 Penya -> Card
 
 {
 	IDS_TEXTCLIENT_INC_003289
 }
-TID_MMI_FLAMECARD2011_TEXT			0xffff0000 //5000 페냐 -> 카드
+TID_MMI_FLAMECARD2011_TEXT			0xffff0000 //5000 Penya -> Card
 
 {
 	IDS_TEXTCLIENT_INC_003290
 }
-TID_MMI_DESERTCARD2011_TEXT			0xffff0000 //5000 페냐 -> 카드
+TID_MMI_DESERTCARD2011_TEXT			0xffff0000 //5000 Penya -> Card
 
 {
 	IDS_TEXTCLIENT_INC_003291
 }
-TID_MMI_GENERATERCARD2011_TEXT			0xffff0000 //글자 조각으로 보상 아이템 교환
+TID_MMI_GENERATERCARD2011_TEXT			0xffff0000 //Exchange Letter Fragments for Reward Items
 
 {
 	IDS_TEXTCLIENT_INC_003414
 }
-TID_MMI_CYCLONECARD2011_TEXT			0xffff0000 //리턴즈 업데이트 기념 주화로 아이템 교환
+TID_MMI_CYCLONECARD2011_TEXT			0xffff0000 //Exchange Items with Returns Update Commemorative Coins
 
 {
 	IDS_TEXTCLIENT_INC_003413
 }
-TID_MMI_SMELTING01_TEXT			0xffff0000 //아이템 제련 가능
+TID_MMI_SMELTING01_TEXT			0xffff0000 //Item can be refined
 
 {
 	IDS_TEXTCLIENT_INC_003294
 }
 
-TID_MMI_SMELTING02_TEXT			0xffff0000 //아이템 제련 불가능
+TID_MMI_SMELTING02_TEXT			0xffff0000 //Item cannot be refined
 
 {
 	IDS_TEXTCLIENT_INC_003295
 }
 
-TID_MMI_EXCHANGEBLOSSOM				0xffff0000 //용맹함의 증표를 보상 아이템으로 교환
+TID_MMI_EXCHANGEBLOSSOM				0xffff0000 //Exchange Tokens of Valor for reward items
 
 {
 	IDS_TEXTCLIENT_INC_003300
 }
-TID_MMI_EXCHANGEBLOSSOM_TEXT		0xffff0000 //용맹함의 증표를 보상 아이템으로 교환
+TID_MMI_EXCHANGEBLOSSOM_TEXT		0xffff0000 //Exchange Tokens of Valor for reward items
 
 {
 	IDS_TEXTCLIENT_INC_003300
 }
 
-TID_MMI_TELEPORTERRORTEXT01			0xffff0000 //등록 가능 지역이 아닙니다.
+TID_MMI_TELEPORTERRORTEXT01			0xffff0000 //This is not a registrable area.
 
 {
 	IDS_TEXTCLIENT_INC_003296
 }
-TID_MMI_TELEPORTERRORTEXT02			0xffff0000 //최대 등록 수량을 초과하였습니다. (5개)
+TID_MMI_TELEPORTERRORTEXT02			0xffff0000 //The maximum registration count has been exceeded. (5)
 
 {
 	IDS_TEXTCLIENT_INC_003297
 }
-TID_MMI_TELEPORTERRORTEXT03			0xffff0000 //이름 입력 규칙에 위배되었습니다. 한글 8자, 영문 16자까지 가능합니다.
+TID_MMI_TELEPORTERRORTEXT03			0xffff0000 //The name violates the input rules. Up to 8 Korean characters or 16 English characters are allowed.
 
 {
 	IDS_TEXTCLIENT_INC_003298
 }
-TID_MMI_TELEPORTERRORTEXT04			0xffff0000 //이동이 불가능한 지점입니다.
+TID_MMI_TELEPORTERRORTEXT04			0xffff0000 //This is a location you cannot move to.
 
 {
 	IDS_TEXTCLIENT_INC_003299
 }
-TID_MMI_TELEPORTERRORTEXT05			0xffff0000 //이미 등록된 지점과 너무 가까워서 등록 할 수 없습니다.
+TID_MMI_TELEPORTERRORTEXT05			0xffff0000 //It is too close to an already registered point to be registered.
 
 {
 	IDS_TEXTCLIENT_INC_003325
@@ -16355,202 +16355,202 @@ TID_MMI_TELEPORTERRORTEXT05			0xffff0000 //이미 등록된 지점과 너무 가
 
 
 
-TID_MMI_TELEPORTPOINTMENU01			0xffff0000 //삭제
+TID_MMI_TELEPORTPOINTMENU01			0xffff0000 //Delete
 
 {
 	IDS_TEXTCLIENT_INC_003301
 }
-TID_MMI_TELEPORTPOINTMENU02			0xffff0000 //전체삭제
+TID_MMI_TELEPORTPOINTMENU02			0xffff0000 //Delete All
 
 {
 	IDS_TEXTCLIENT_INC_003302
 }
-TID_MMI_TELEPORTPOINTMENU03			0xffff0000 //이름변경
+TID_MMI_TELEPORTPOINTMENU03			0xffff0000 //Change Name
 
 {
 	IDS_TEXTCLIENT_INC_003303
 }
-TID_MMI_TELEPORTPOINTMENU04			0xffff0000 //닫기
+TID_MMI_TELEPORTPOINTMENU04			0xffff0000 //Close
 
 {
 	IDS_TEXTCLIENT_INC_003304
 }
 
-TID_MMI_TELEPORTUSERPOINT			0xffff0000 //등록한 위치
+TID_MMI_TELEPORTUSERPOINT			0xffff0000 //Registered location
 {
 	IDS_TEXTCLIENT_INC_003305
 }
 
-TID_MMI_SMELTING03_TEXT			0xffff0000 //제련:
+TID_MMI_SMELTING03_TEXT			0xffff0000 //Refine:
 
 {
 	IDS_TEXTCLIENT_INC_003306
 }
 
-TID_MMI_SMELTING04_TEXT			0xffff0000 //속성제련:
+TID_MMI_SMELTING04_TEXT			0xffff0000 //Attribute Refine:
 
 {
 	IDS_TEXTCLIENT_INC_003307
 }
-TID_MMI_SMELTING05_TEXT			0xffff0000 //보석제련:
+TID_MMI_SMELTING05_TEXT			0xffff0000 //Jewel Refine:
 
 {
 	IDS_TEXTCLIENT_INC_003308
 }
 
-TID_MMI_SMELTING06_TEXT			0xffff0000 //피어싱:
+TID_MMI_SMELTING06_TEXT			0xffff0000 //Piercing:
 
 {
 	IDS_TEXTCLIENT_INC_003309
 }
 
-TID_MMI_SMELTING07_TEXT			0xffff0000 //각성:
+TID_MMI_SMELTING07_TEXT			0xffff0000 //Awakening:
 
 {
 	IDS_TEXTCLIENT_INC_003310
 }
 
-TID_MMI_COSTUME_MIXLEVELDIFFERENT	0xffff0000 //등록 될 아이템의 합성 단계 수치가 달라 등록할 수 없습니다. 같은 단계의 아이템을 등록해 주십시요.
+TID_MMI_COSTUME_MIXLEVELDIFFERENT	0xffff0000 //The synthesis level of the item to register differs, so it cannot be registered. Please register items of the same level.
 
 {
 	IDS_TEXTCLIENT_INC_003311
 }
 
-TID_MMI_COSTUME_MIXLEVELOVER	0xffff0000 //코스튬 합성 옵션의 최대 개수를 초과하였습니다.
+TID_MMI_COSTUME_MIXLEVELOVER	0xffff0000 //The maximum number of costume synthesis options has been exceeded.
 
 {
 	IDS_TEXTCLIENT_INC_003312
 }
 
-TID_MMI_COSTUME_SELFBAGDRAGDROP		0xffff0000 //인벤토리에 있는 코스튬만 등록이 가능합니다.
+TID_MMI_COSTUME_SELFBAGDRAGDROP		0xffff0000 //Only costumes in the inventory can be registered.
 
 {
 	IDS_TEXTCLIENT_INC_003313
 }
 
-TID_MMI_POSSESSIONMONEY		0xffff0000 //소지한 금액
+TID_MMI_POSSESSIONMONEY		0xffff0000 //Money on hand
 
 {
 	IDS_TEXTCLIENT_INC_003314
 }
-TID_MMI_PRICE		0xffff0000 //가격
+TID_MMI_PRICE		0xffff0000 //Price
 
 {
 	IDS_TEXTCLIENT_INC_003315
 }
-TID_MMI_REDCHIP		0xffff0000 //레드칩
+TID_MMI_REDCHIP		0xffff0000 //Red Chip
 
 {
 	IDS_TEXTCLIENT_INC_003316
 }
 
 
-TID_MMI_DONATION_CONITEM		0xffff0000 //기부 아이템 설정
+TID_MMI_DONATION_CONITEM		0xffff0000 //Donation item setting
 
 {
 	IDS_TEXTCLIENT_INC_003319
 }
 
-TID_MMI_DONATION_CONMONEY		0xffff0000 //기부 페냐 설정
+TID_MMI_DONATION_CONMONEY		0xffff0000 //Donation Penya setting
 
 {
 	IDS_TEXTCLIENT_INC_003320
 }
-TID_MMI_DONATION_REWARD03		0xffff0000 //기부 보상 아이템 설정3
+TID_MMI_DONATION_REWARD03		0xffff0000 //Donation reward item setting 3
 
 {
 	IDS_TEXTCLIENT_INC_003323
 }
-TID_MMI_DONATION_REWARD04		0xffff0000 //기부 보상 아이템 설정4
+TID_MMI_DONATION_REWARD04		0xffff0000 //Donation reward item setting 4
 
 {
 	IDS_TEXTCLIENT_INC_003324
 }
 
 
-TID_MMI_COSTUME_UNCONDITIONALINCHANT02		0xffff0000 //협동기부 메세지
+TID_MMI_COSTUME_UNCONDITIONALINCHANT02		0xffff0000 //Cooperative donation message
 
 {
 	IDS_TEXTCLIENT_INC_003326 
 }
 
-TID_MMI_BARUNA_ELEMENT_SMELT		0xffff0000 //바루나속성제련
+TID_MMI_BARUNA_ELEMENT_SMELT		0xffff0000 //Varuna Attribute Smelting
 
 {
 	IDS_TEXTCLIENT_INC_003327
 }
-TID_MMI_BARUNA_WAKEUP				0xffff0000 //바루나각성
+TID_MMI_BARUNA_WAKEUP				0xffff0000 //Varuna Awakening
 
 {
 	IDS_TEXTCLIENT_INC_003328
 }
-TID_MMI_BARUNA_WAKEUP_CANCEL		0xffff0000 //바루나각성취소
+TID_MMI_BARUNA_WAKEUP_CANCEL		0xffff0000 //Cancel Varuna Awakening
 
 {
 	IDS_TEXTCLIENT_INC_003329
 }
 
-TID_MMI_EVENTARENA_CALLADMIN		0xffff0000 // 선수 소환이 진행 중입니다.
+TID_MMI_EVENTARENA_CALLADMIN		0xffff0000 // Player summoning is in progress.
 {
 	IDS_TEXTCLIENT_INC_003330
 }
-TID_MMI_EVENTARENA_CALLADMIN_TITLE		0xffff0000 // 선수 소환창 타이틀
+TID_MMI_EVENTARENA_CALLADMIN_TITLE		0xffff0000 // Player summon window title
 {
 	IDS_TEXTCLIENT_INC_003331
 }
-TID_MMI_EVENTARENA_MEMBERENTER		0xffff0000 // 선수 입장이 진행 중입니다.
+TID_MMI_EVENTARENA_MEMBERENTER		0xffff0000 // Player entry is in progress.
 {
 	IDS_TEXTCLIENT_INC_003332
 }
-TID_MMI_EVENTARENA_MEMBERENTER_TITLE		0xffff0000 // 선수 입장창 타이틀
+TID_MMI_EVENTARENA_MEMBERENTER_TITLE		0xffff0000 // Player entry window title
 {
 	IDS_TEXTCLIENT_INC_003333
 }
-TID_MMI_EVENTARENA_CALLMEMBER		0xffff0000 // 아레나의 대기 지역으로 소환됩니다.
+TID_MMI_EVENTARENA_CALLMEMBER		0xffff0000 // You will be summoned to the arena waiting area.
 {
 	IDS_TEXTCLIENT_INC_003334
 }
-TID_MMI_EVENTARENA_MATCHSTOP		0xffff0000 // 지금 진행 중인 경기를 중단하시겠습니까? 중단 하시려면 입력 창에 [경기 중단]을 입력해주세요.
+TID_MMI_EVENTARENA_MATCHSTOP		0xffff0000 // Do you want to stop the match currently in progress? To stop it, type [Stop Match] in the input window.
 {
 	IDS_TEXTCLIENT_INC_003335
 }
-TID_MMI_EVENTARENA_MATCHSTOP_MESSAGE		0xffff0000 // 경기가 중단되어 선수들은 관람 지역으로 이동됩니다.
+TID_MMI_EVENTARENA_MATCHSTOP_MESSAGE		0xffff0000 // The match has been stopped and the players are moved to the spectator area.
 {
 	IDS_TEXTCLIENT_INC_003336
 }
-TID_MMI_EVENTARENA_STARTCOUNT		0xffff0000 // 경기 시작 %d 전 입니다.
+TID_MMI_EVENTARENA_STARTCOUNT		0xffff0000 // The match starts in %d.
 {
 	IDS_TEXTCLIENT_INC_003337
 }
-TID_MMI_EVENTARENA_WINNER		0xffff0000 // %s 팀이 승리하였습니다.
+TID_MMI_EVENTARENA_WINNER		0xffff0000 // Team %s has won.
 {
 	IDS_TEXTCLIENT_INC_003338
 }
-TID_MMI_EVENTARENA_FINALWINNER		0xffff0000 // %s 팀이 최종 승리하였습니다.
+TID_MMI_EVENTARENA_FINALWINNER		0xffff0000 // Team %s has won the final victory.
 {
 	IDS_TEXTCLIENT_INC_003339
 }
 
-TID_MMI_EVENTARENA_DUPLICATIONADMIN		0xffff0000 // 관리창을 다른 운영자가 오픈 중에 있습니다.
+TID_MMI_EVENTARENA_DUPLICATIONADMIN		0xffff0000 // Another operator has the management window open.
 {
 	IDS_TEXTCLIENT_INC_003340
 }
 
-TID_MMI_EVENTARENA_TEAMCHECK		0xffff0000 // %s 팀을 선택해야 체크가 가능합니다.
+TID_MMI_EVENTARENA_TEAMCHECK		0xffff0000 // You must select team %s to check.
 {
 	IDS_TEXTCLIENT_INC_003341
 }
 
-TID_MMI_EVENTARENA_CLOSEADMIN		0xffff0000 // 아레나 경기 관리 창을 닫겠습니까? 창을 닫을 경우 경기가 중단되며 UI 설정이 초기화됩니다.
+TID_MMI_EVENTARENA_CLOSEADMIN		0xffff0000 // Do you want to close the arena match management window? Closing the window stops the match and resets the UI settings.
 {
 	IDS_TEXTCLIENT_INC_003342
 }
 
-TID_MMI_EVENTARENA_REDTEAM		0xffff0000 // 레드
+TID_MMI_EVENTARENA_REDTEAM		0xffff0000 // Red
 {
 	IDS_TEXTCLIENT_INC_003343
 }
-TID_MMI_EVENTARENA_BLUETEAM		0xffff0000 // 블루
+TID_MMI_EVENTARENA_BLUETEAM		0xffff0000 // Blue
 {
 	IDS_TEXTCLIENT_INC_003344
 }
@@ -16562,247 +16562,247 @@ TID_MMI_EVENTARENA_MATCHSTOPWORD		0xffff0000 // START
 {
 	IDS_TEXTCLIENT_INC_003346
 }
-TID_MMI_BARUNA_ELESMELT_TEXT01		0xffff0000 // 	해당 속성 제련 수치는 속성 제련 시 100% 성공하기 때문에 현재 등록된 원소 활력제는 제거하시는 것이 좋습니다.
+TID_MMI_BARUNA_ELESMELT_TEXT01		0xffff0000 // 	This attribute refine level always succeeds when refining attributes, so it is better to remove the currently registered Elemental Vitality item.
 {			
 	IDS_TEXTCLIENT_INC_003347		
 }			
-TID_MMI_BARUNA_ELESMELT_TEXT02		0xffff0000 // 	제련에 성공하여 속성 제련 수치가 + 1 증가하였습니다.
+TID_MMI_BARUNA_ELESMELT_TEXT02		0xffff0000 // 	Refining succeeded and the attribute refining value increased by +1.
 {			
 	IDS_TEXTCLIENT_INC_003348		
 }			
-TID_MMI_BARUNA_ELESMELT_TEXT03		0xffff0000 // 	제련에 실패하여 속성 제련 수치가 -1 감소하였습니다.
+TID_MMI_BARUNA_ELESMELT_TEXT03		0xffff0000 // 	Refining failed and the attribute refining value decreased by 1.
 {			
 	IDS_TEXTCLIENT_INC_003349		
 }			
-TID_MMI_BARUNA_ELESMELT_TEXT04		0xffff0000 // 	제련에 실패하여 바루나 아이템이 파괴되었습니다.
+TID_MMI_BARUNA_ELESMELT_TEXT04		0xffff0000 // 	Refining failed and the Baruna item was destroyed.
 {			
 	IDS_TEXTCLIENT_INC_003350		
 }
-TID_MMI_BARUNA_ELESMELT_TEXT05		0xffff0000 // 	해당 속성 제련 수치는 속성 제련 시 아이템이 파괴되지 않기 때문에 현재 등록된 바루나의 은총은 제거하시는 것이 좋습니다.
+TID_MMI_BARUNA_ELESMELT_TEXT05		0xffff0000 // 	This attribute refine level does not destroy the item when refining attributes, so it is better to remove the currently registered Baruna's Grace.
 {			
 	IDS_TEXTCLIENT_INC_003380		
 }
-TID_MMI_BARUNA_ELESMELT_Q_TEXT01		0xffff0000 // 	해당 속성 제련 수치는 속성 제련 시 아이템이 파괴되지 않기 때문에 본 아이템을 사용할 필요가 없습니다. 그래도 사용하시겠습니까?
+TID_MMI_BARUNA_ELESMELT_Q_TEXT01		0xffff0000 // 	This attribute refine level does not destroy the item when refining attributes, so there is no need to use this item. Do you still want to use it?
 {			
 	IDS_TEXTCLIENT_INC_003351		
 }			
-TID_MMI_BARUNA_ELESMELT_Q_TEXT02		0xffff0000 // 	바루나의 은총이 등록되지 않아, 제련 실패 시 해당 아이템이 파괴될 수 있습니다. 그래도 계속 진행하시겠습니까?
+TID_MMI_BARUNA_ELESMELT_Q_TEXT02		0xffff0000 // 	Baruna's Grace is not registered, so the item may be destroyed if refining fails. Do you still want to continue?
 {			
 	IDS_TEXTCLIENT_INC_003352		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT01		0xffff0000 // 	해당 슬롯은 바루나 아이템만 등록할 수 있습니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT01		0xffff0000 // 	Only Baruna items can be registered in this slot.
 {			
 	IDS_TEXTCLIENT_INC_003353		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT02		0xffff0000 // 	이미 등록되어 있는 아이템이 있습니다. 
+TID_MMI_BARUNA_ELESMELT_E_TEXT02		0xffff0000 // 	There is already a registered item. 
 {			
 	IDS_TEXTCLIENT_INC_003354		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT03		0xffff0000 // 	해당 아이템은 제련 가능한 아이템이 아닙니다. 아이템 정보를 확인하세요.
+TID_MMI_BARUNA_ELESMELT_E_TEXT03		0xffff0000 // 	This item cannot be refined. Please check the item information.
 {			
 	IDS_TEXTCLIENT_INC_003355		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT04		0xffff0000 // 	해당 아이템은 이미 속성 제련을 20까지 한 아이템으로 더 이상 제련이 불가능합니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT04		0xffff0000 // 	This item has already been attribute-refined to 20 and cannot be refined any further.
 {			
 	IDS_TEXTCLIENT_INC_003356		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT05		0xffff0000 // 	이미 등록되어 있는 속성 오브와 해당 아이템의 속성이 동일하지 않습니다. 확인 후 다시 시도해 주세요
+TID_MMI_BARUNA_ELESMELT_E_TEXT05		0xffff0000 // 	The attribute of the item does not match the registered attribute orb. Please check and try again.
 {			
 	IDS_TEXTCLIENT_INC_003357		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT06		0xffff0000 // 	등록되어 있는 원소 활력제의 사용 가능 속성 제련 수치보다 높은 아이템을 등록하셨습니다. 확인 후 다시 시도해 주세요.
+TID_MMI_BARUNA_ELESMELT_E_TEXT06		0xffff0000 // 	You registered an item higher than the usable attribute refining value of the registered element vitalizer. Please check and try again.
 {			
 	IDS_TEXTCLIENT_INC_003358		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT07		0xffff0000 // 	해당 슬롯은 속성 오브만 등록 할 수 있습니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT07		0xffff0000 // 	Only attribute orbs can be registered in this slot.
 {			
 	IDS_TEXTCLIENT_INC_003359		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT08		0xffff0000 // 	등록되어 있는 장비 아이템과 해당 아이템의 속성이 동일하지 않습니다. 확인 후 다시 시도해 주세요
+TID_MMI_BARUNA_ELESMELT_E_TEXT08		0xffff0000 // 	The attribute of the item does not match the registered equipment item. Please check and try again.
 {			
 	IDS_TEXTCLIENT_INC_003360		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT09		0xffff0000 // 	해당 아이템은 바루나의 은총 or 축복받은 바루나의 은총만 등록 가능합니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT09		0xffff0000 // 	Only Baruna's Grace or Blessed Baruna's Grace can be registered for this item.
 {			
 	IDS_TEXTCLIENT_INC_003361		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT10		0xffff0000 // 	해당 아이템은 원소 활력제 종류만 등록 가능합니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT10		0xffff0000 // 	Only element vitalizer types can be registered for this item.
 {			
 	IDS_TEXTCLIENT_INC_003362		
 }			
-TID_MMI_BARUNA_ELESMELT_E_TEXT11		0xffff0000 // 	등록되어 있는 바루나 장비의 속성 제련 수치가 높아 해당 아이템으로는 효과를 보지 못함으로 등록에 실패하였습니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT11		0xffff0000 // 	Registration failed because the attribute refining value of the registered Baruna equipment is high and this item would have no effect.
 {			
 	IDS_TEXTCLIENT_INC_003363		
 }	
-TID_MMI_BARUNA_ELESMELT_E_TEXT12		0xffff0000 //  해당 슬롯은 바루나 방어구 중 슈트만 등록할 수 있습니다.
+TID_MMI_BARUNA_ELESMELT_E_TEXT12		0xffff0000 //  Only the suit among Baruna armor can be registered in this slot.
 {			
 	IDS_TEXTCLIENT_INC_003378		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT01		0xffff0000 // 	바루나 무기 및 방어구만 등록 가능합니다.
+TID_MMI_BARUNA_WAKEUP_E_TEXT01		0xffff0000 // 	Only Baruna weapons and armor can be registered.
 {			
 	IDS_TEXTCLIENT_INC_003364		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT02		0xffff0000 // 	이미 등록 된 아이템이 있습니다.
+TID_MMI_BARUNA_WAKEUP_E_TEXT02		0xffff0000 // 	There is already a registered item.
 {			
 	IDS_TEXTCLIENT_INC_003365		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT03		0xffff0000 // 	각성 가능한 아이템이 아닙니다. 아이템을 확인해 주세요.
+TID_MMI_BARUNA_WAKEUP_E_TEXT03		0xffff0000 // 	This item cannot be awakened. Please check the item.
 {			
 	IDS_TEXTCLIENT_INC_003366		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT04		0xffff0000 // 	이미 각성되어있는 아이템입니다. 각성 취소 후 사용해 주세요.
+TID_MMI_BARUNA_WAKEUP_E_TEXT04		0xffff0000 // 	This item is already awakened. Please cancel the awakening before using.
 {			
 	IDS_TEXTCLIENT_INC_003367		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT05		0xffff0000 // 	각성을 하기 위해서는 10만 페냐가 필요합니다. 
+TID_MMI_BARUNA_WAKEUP_E_TEXT05		0xffff0000 // 	100,000 Penya is required for awakening. 
 {			
 	IDS_TEXTCLIENT_INC_003368		
 }			
-TID_MMI_BARUNA_WAKEUP_TEXT01		0xffff0000 // 	%s 아이템이 각성되었습니다.
+TID_MMI_BARUNA_WAKEUP_TEXT01		0xffff0000 // 	The %s item has been awakened.
 {			
 	IDS_TEXTCLIENT_INC_003369		
 }			
-TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01		0xffff0000 // 	각성된 장비만 등록 가능합니다. 아이템을 확인해 주세요.
+TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01		0xffff0000 // 	Only awakened equipment can be registered. Please check the item.
 {			
 	IDS_TEXTCLIENT_INC_003370		
 }			
-TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT02		0xffff0000 // 	해당 슬롯은 바루나의 망각제만 등록 가능합니다.
+TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT02		0xffff0000 // 	Only Baruna's Oblivion can be registered in this slot.
 {			
 	IDS_TEXTCLIENT_INC_003371		
 }			
-TID_MMI_BARUNA_WAKEUPCANCEL_TEXT01		0xffff0000 // 	%s 아이템의 각성이 취소되었습니다.
+TID_MMI_BARUNA_WAKEUPCANCEL_TEXT01		0xffff0000 // 	The awakening of the %s item has been canceled.
 {			
 	IDS_TEXTCLIENT_INC_003372		
 }			
-TID_MMI_BARUNA_WAKEUP_E_TEXT06		0xffff0000 //	해당 아이템은 바루나 등급이 아니라서 등록할 수 없습니다.
+TID_MMI_BARUNA_WAKEUP_E_TEXT06		0xffff0000 //	This item is not Baruna grade, so it cannot be registered.
 {			
 	IDS_TEXTCLIENT_INC_003373		
 }			
 
-TID_MMI_EVENTARENA_NPCENTERERROR		0xffff0000 //	소속한 팀의 경기가 있는 경우에만 입장이 가능합니다.
+TID_MMI_EVENTARENA_NPCENTERERROR		0xffff0000 //	You can enter only when your team has a match.
 {			
 	IDS_TEXTCLIENT_INC_003374		
 }			
-TID_MMI_EVENTARENA_PARTYNUMBER		0xffff0000 //	극단 %d
+TID_MMI_EVENTARENA_PARTYNUMBER		0xffff0000 //	Troupe %d
 {			
 	IDS_TEXTCLIENT_INC_003375	
 }	
-TID_MMI_CREATECHAR_OVERFLOW		0xffff0000 //	더 이상 캐릭터를 생성할 수 없습니다.
+TID_MMI_CREATECHAR_OVERFLOW		0xffff0000 //	You can no longer create characters.
 {			
 	IDS_TEXTCLIENT_INC_003376	
 }		
-TID_MMI_EVENTARENA_ENTER		0xffff0000 //	전투 지역 입장
+TID_MMI_EVENTARENA_ENTER		0xffff0000 //	Enter Battle Zone
 {			
 	IDS_TEXTCLIENT_INC_003377	
 }		
-TID_MMI_DELETECHAR_ERROR		0xffff0000 //	해당 캐릭터를 삭제할 수 없습니다.
+TID_MMI_DELETECHAR_ERROR		0xffff0000 //	This character cannot be deleted.
 {			
 	IDS_TEXTCLIENT_INC_003379	
 }		
 
 
-TID_MMI_EVENTARENA_STANDBY		0xffff0000 // 경기 준비 중입니다.
+TID_MMI_EVENTARENA_STANDBY		0xffff0000 // The match is being prepared.
 {			
 	IDS_TEXTCLIENT_INC_003381	
 }	
-TID_MMI_EVENTARENA_PLAYERCALL		0xffff0000 // 경기 시작을 위해 선수들이 대기 지역으로 입장하였습니다.
+TID_MMI_EVENTARENA_PLAYERCALL		0xffff0000 // The players have entered the waiting area to start the match.
 {			
 	IDS_TEXTCLIENT_INC_003382	
 }	
-TID_MMI_EVENTARENA_PLAYERENTER		0xffff0000 // 경기 진행을 위해 선수들이 전투 지역에 입장하였습니다.
+TID_MMI_EVENTARENA_PLAYERENTER		0xffff0000 // The players have entered the battle area to proceed with the match.
 {			
 	IDS_TEXTCLIENT_INC_003383	
 }	
-TID_MMI_EVENTARENA_PLAYERFIGHT		0xffff0000 // 경기가 시작되었습니다.
+TID_MMI_EVENTARENA_PLAYERFIGHT		0xffff0000 // The match has started.
 {			
 	IDS_TEXTCLIENT_INC_003384	
 }	
-TID_MMI_EVENTARENA_REINSTATEERROR		0xffff0000 // 경기가 종료되어 부활할 수 없습니다.
+TID_MMI_EVENTARENA_REINSTATEERROR		0xffff0000 // The match has ended, so you cannot be resurrected.
 {			
 	IDS_TEXTCLIENT_INC_003385	
 }	
 
-TID_MMI_GUILDHOUSE_TELEPORTER		0xffff0000 // TELEPORTER 길드하우스 가구 텔레포터 폰트
+TID_MMI_GUILDHOUSE_TELEPORTER		0xffff0000 // TELEPORTER Guild house furniture teleporter font
 {
 	IDS_TEXTCLIENT_INC_003386	
 }
-TID_MMI_TREASURE_ERRORTKEY		0xffff0000 // 보물 상자는 열쇠 아이템으로만 열 수 있습니다.
+TID_MMI_TREASURE_ERRORTKEY		0xffff0000 // A treasure chest can only be opened with a key item.
 {
 	IDS_TEXTCLIENT_INC_003387	
 }
 
-TID_MMI_TREASURE_ERRORCOMBINE		0xffff0000 // 이 열쇠는 해당 보물 상자와 맞지 않습니다. 다시 한번 확인해주세요.
+TID_MMI_TREASURE_ERRORCOMBINE		0xffff0000 // This key does not fit that treasure chest. Please check again.
 {
 	IDS_TEXTCLIENT_INC_003388	
 }
 
-TID_MMI_TREASURE_TREASUREITEM		0xffff0000 // 축하합니다~! 보물 상자에서 [ %s ] 아이템을 획득하였습니다.
+TID_MMI_TREASURE_TREASUREITEM		0xffff0000 // Congratulations! You obtained the [ %s ] item from the treasure chest.
 {
 	IDS_TEXTCLIENT_INC_003389	
 }
-TID_MMI_TREASURE_NOTICETREASUREITEM		0xffff0000 // [ %s ] 님이 보물 상자에서 [ %s ] 아이템을 획득하였습니다.
+TID_MMI_TREASURE_NOTICETREASUREITEM		0xffff0000 // [ %s ] obtained the [ %s ] item from the treasure chest.
 {
 	IDS_TEXTCLIENT_INC_003390	
 }
-TID_MMI_FWCCHIPTRADE				0xffff0000 // 용맹함의 증표를 보상 아이템으로 교환
+TID_MMI_FWCCHIPTRADE				0xffff0000 // Exchange Tokens of Valor for reward items
 {
 	IDS_TEXTCLIENT_INC_003391
 }
-TID_MMI_FWCCHIPTRADE_TEXT01		0xffff0000	//	용맹함의 증표 3000 개를 수호 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT01		0xffff0000	//	Exchange 3000 Tokens of Valor for a Guardian Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003392				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT02		0xffff0000	//	용맹함의 증표 4500 개를 유서 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT02		0xffff0000	//	Exchange 4500 Tokens of Valor for a Legacy Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003393				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT03		0xffff0000	//	용맹함의 증표 5500 개를 천사 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT03		0xffff0000	//	Exchange 5500 Tokens of Valor for an Angel Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003394				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT04		0xffff0000	//	용맹함의 증표 6500 개를 전설 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT04		0xffff0000	//	Exchange 6500 Tokens of Valor for a Legendary Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003395				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT05		0xffff0000	//	용맹함의 증표 22500 개를 루지카 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT05		0xffff0000	//	Exchange 22500 Tokens of Valor for a Rujika Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003396				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT06		0xffff0000	//	용맹함의 증표 27000 개를 루지카 무기(M) 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT06		0xffff0000	//	Exchange 27000 Tokens of Valor for a Rujika Weapon (M) Random Box
 {				
 	IDS_TEXTCLIENT_INC_003397				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT07		0xffff0000	//	용맹함의 증표 25000 개를 뱀파이어 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT07		0xffff0000	//	Exchange 25000 Tokens of Valor for a Vampire Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003398				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT08		0xffff0000	//	용맹함의 증표 30000 개를 고대 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT08		0xffff0000	//	Exchange 30000 Tokens of Valor for an Ancient Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003399				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT09		0xffff0000	//	용맹함의 증표 33500 개를 베히모스 무기 랜덤 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT09		0xffff0000	//	Exchange 33500 Tokens of Valor for a Behemoth Weapon Random Box
 {				
 	IDS_TEXTCLIENT_INC_003400				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT10		0xffff0000	//	용맹함의 증표 250 개를 오리칼쿰 10개 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT10		0xffff0000	//	Exchange 250 Tokens of Valor for a Box of 10 Orichalcum
 {				
 	IDS_TEXTCLIENT_INC_003401				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT11		0xffff0000	//	용맹함의 증표 250 개를 문스톤 10개 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT11		0xffff0000	//	Exchange 250 Tokens of Valor for a Box of 10 Moonstones
 {				
 	IDS_TEXTCLIENT_INC_003402				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT12		0xffff0000	//	용맹함의 증표 4000 개를 오퍼시드 10개 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT12		0xffff0000	//	Exchange 4000 Tokens of Valor for a Box of 10 Offer Seeds
 {				
 	IDS_TEXTCLIENT_INC_003403				
 }				
-TID_MMI_FWCCHIPTRADE_TEXT13		0xffff0000	//	용맹함의 증표 2000 개를 빛나는 오리칼쿰 10개 박스로 교환
+TID_MMI_FWCCHIPTRADE_TEXT13		0xffff0000	//	Exchange 2000 Tokens of Valor for a Box of 10 Shining Orichalcum
 {				
 	IDS_TEXTCLIENT_INC_003404				
 }				
 
 
-TID_MMI_TREASURE_NOTCLOSEDUI		0xffff0000	//	결과창이 열려있습니다. 창을 닫고 다시 시도해주시기 바랍니다. 
+TID_MMI_TREASURE_NOTCLOSEDUI		0xffff0000	//	The result window is open. Please close the window and try again. 
 {				
 	IDS_TEXTCLIENT_INC_003406				
 }				
@@ -16811,84 +16811,84 @@ TID_MMI_TOOLTIP_LEVEL		0xffff0000	//	%d ~ %d
 {				
 	IDS_TEXTCLIENT_INC_003405				
 }	
-TID_MMI_EVENTARENA_SELECTSAMETEAM		0xffff0000	//	레드/블루팀을 다시 한번 확인해주세요. 같은 팀이 설정되어 있습니다!!
+TID_MMI_EVENTARENA_SELECTSAMETEAM		0xffff0000	//	Please check the Red/Blue teams again. The same team is set!!
 {				
 	IDS_TEXTCLIENT_INC_003407				
 }	
-TID_MMI_EVENTARENA_SELECTTEAM		0xffff0000	//	팀을 선택해야 체크가 가능합니다.
+TID_MMI_EVENTARENA_SELECTTEAM		0xffff0000	//	You must select a team to check.
 {				
 	IDS_TEXTCLIENT_INC_003408				
 }			
 			
-TID_GAME_SUMMON_NPC_FULL						0xffff0000	//소환할수 있는  NPC가 초과 되었습니다.
+TID_GAME_SUMMON_NPC_FULL						0xffff0000	//The number of NPCs that can be summoned has been exceeded.
 {
 IDS_TEXTCLIENT_INC_003064
 }
-TID_GAME_CANNOT_SUMMON_NPC_ON_FLYING			0xffff0000	//비행중에는 소환할 수 없습니다.
+TID_GAME_CANNOT_SUMMON_NPC_ON_FLYING			0xffff0000	//Cannot summon while flying.
 {
 IDS_TEXTCLIENT_INC_003065
 }
-TID_GAME_CALLED_NPC_NOW_USE						0xffff0000	//소환된 NPC가 사용중 입니다.
+TID_GAME_CALLED_NPC_NOW_USE						0xffff0000	//The summoned NPC is in use.
 {
 IDS_TEXTCLIENT_INC_003066
 }
-TID_GAME_CALLED_NPC_IS_NOT_MINE					0xffff0000	//소환된 NPC가 내것이 아닙니다.
+TID_GAME_CALLED_NPC_IS_NOT_MINE					0xffff0000	//The summoned NPC is not yours.
 {
 IDS_TEXTCLIENT_INC_003067
 }
-TID_GAME_ALREADY_CALLED_NPC						0xffff0000	//이미 소환 되어있습니다.
+TID_GAME_ALREADY_CALLED_NPC						0xffff0000	//Already summoned.
 {
 IDS_TEXTCLIENT_INC_003068
 }
 
-TID_MMI_RETURNSUPDATE				0xffff0000		//리턴즈 업데이트 기념 주화로 아이템 교환
+TID_MMI_RETURNSUPDATE				0xffff0000		//Exchange Items with Returns Update Commemorative Coins
 {
 IDS_TEXTCLIENT_INC_003413
 }
-TID_MMI_RETURNSUPDATE_TEXT01		0xffff0000	 //리턴즈 업데이트 기념 주화 10개를 리턴즈 기념 상자로 교환
+TID_MMI_RETURNSUPDATE_TEXT01		0xffff0000	 //Exchange 10 Returns Update Commemorative Coins for a Returns Commemorative Box
 {
 IDS_TEXTCLIENT_INC_003409
 }
-TID_MMI_RETURNSUPDATE_TEXT02		0xffff0000	 //리턴즈 업데이트 기념 주화 1000개를 행운의 피어싱 카드 상자로 교환
+TID_MMI_RETURNSUPDATE_TEXT02		0xffff0000	 //Exchange 1000 Returns Update Commemorative Coins for a Lucky Piercing Card Box
 {
 IDS_TEXTCLIENT_INC_003410
 }
-TID_MMI_RETURNSUPDATE_TEXT03		0xffff0000	 //리턴즈 업데이트 기념 주화 3000개를 피어싱 카드 상자로 교환
+TID_MMI_RETURNSUPDATE_TEXT03		0xffff0000	 //Exchange 3000 Returns Update Commemorative Coins for a Piercing Card Box
 {
 IDS_TEXTCLIENT_INC_003411
 }
-TID_MMI_RETURNSUPDATE_TEXT04		0xffff0000	 //리턴즈 업데이트 기념 주화 4000개를 용망토(귀속)으로 교환
+TID_MMI_RETURNSUPDATE_TEXT04		0xffff0000	 //Exchange 4000 Returns Update Commemorative Coins for a Dragon Cloak (Bound)
 {
 IDS_TEXTCLIENT_INC_003412
 }
 
 
-TID_MMI_FWCWORDEVENT_TEXT01			0xffff0000	//글자 조각 F, L, Y 각각 1개씩 -> FLY 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT01			0xffff0000	//Letter pieces F, L, Y, 1 each -> exchange for FLY card
 {
 IDS_TEXTCLIENT_INC_003415
 }
-TID_MMI_FWCWORDEVENT_TEXT02			0xffff0000	//글자 조각 F, O, R 각각 1개씩 -> FOR 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT02			0xffff0000	//Letter pieces F, O, R, 1 each -> exchange for FOR card
 {
 IDS_TEXTCLIENT_INC_003416
 }
-TID_MMI_FWCWORDEVENT_TEXT03			0xffff0000	//글자 조각 F, U, N 각각 1개씩 -> FUN 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT03			0xffff0000	//Letter pieces F, U, N, 1 each -> exchange for FUN card
 {
 IDS_TEXTCLIENT_INC_003417
 }
-TID_MMI_FWCWORDEVENT_TEXT04			0xffff0000	//글자 조각 20, 11  각각 1개씩 -> 2011 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT04			0xffff0000	//Letter pieces 20, 11, 1 each -> exchange for 2011 card
 {
 IDS_TEXTCLIENT_INC_003418
 }
-TID_MMI_FWCWORDEVENT_TEXT05			0xffff0000	//글자 조각 F, W, C 각각 1개씩 -> FWC 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT05			0xffff0000	//Letter pieces F, W, C, 1 each -> exchange for FWC card
 {
 IDS_TEXTCLIENT_INC_003419
 }
-TID_MMI_FWCWORDEVENT_TEXT06			0xffff0000	//글자 조각 20, 11, F, W, C 각각 1개씩 -> 2011 FWC 카드로 교환
+TID_MMI_FWCWORDEVENT_TEXT06			0xffff0000	//Letter pieces 20, 11, F, W, C, 1 each -> exchange for 2011 FWC card
 {
 IDS_TEXTCLIENT_INC_003420
 }
 
-TID_MMI_EVENT_AROTTO_KOR_COND_CLOSE		0xffff0000	//쿠폰 입력창을 닫으시겠습니까?
+TID_MMI_EVENT_AROTTO_KOR_COND_CLOSE		0xffff0000	//Do you want to close the coupon input window?
 {
 IDS_TEXTCLIENT_INC_003421
 }
@@ -16982,139 +16982,139 @@ IDS_TEXTCLIENT_INC_003438
 
 
 
-TID_MMI_BADSUHOWEAPONTRADE_TEXT01		0xffff0000	//50,000 페냐로 낡은 수호의 검 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT01		0xffff0000	//Buy a Worn Guardian Sword for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003439
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT02		0xffff0000	//50,000 페냐로 낡은 수호의 양손검 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT02		0xffff0000	//Buy a Worn Guardian Two-handed Sword for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003440
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT03		0xffff0000	//50,000 페냐로 낡은 수호의 도끼 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT03		0xffff0000	//Buy a Worn Guardian Axe for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003441
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT04		0xffff0000	//50,000 페냐로 낡은 수호의 양손도끼 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT04		0xffff0000	//Buy a Worn Guardian Two-handed Axe for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003442
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT05		0xffff0000	//50,000 페냐로 낡은 수호의 너클 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT05		0xffff0000	//Buy a Worn Guardian Knuckle for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003443
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT06		0xffff0000	//50,000 페냐로 낡은 수호의 스틱 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT06		0xffff0000	//Buy a Worn Guardian Stick for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003444
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT07		0xffff0000	//50,000 페냐로 낡은 수호의 완드 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT07		0xffff0000	//Buy a Worn Guardian Wand for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003445
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT08		0xffff0000	//50,000 페냐로 낡은 수호의 스태프 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT08		0xffff0000	//Buy a Worn Guardian Staff for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003446
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT09		0xffff0000	//50,000 페냐로 낡은 수호의 보우 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT09		0xffff0000	//Buy a Worn Guardian Bow for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003447
 }
-TID_MMI_BADSUHOWEAPONTRADE_TEXT10		0xffff0000	//50,000 페냐로 낡은 수호의 요요 구입
+TID_MMI_BADSUHOWEAPONTRADE_TEXT10		0xffff0000	//Buy a Worn Guardian Yoyo for 50,000 Penya
 {
 IDS_TEXTCLIENT_INC_003448
 }
 
-TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT01		0xffff0000	//30,000 페냐로 리버 카드 구입
+TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT01		0xffff0000	//Buy a River Card for 30,000 Penya
 {
 IDS_TEXTCLIENT_INC_003449
 }
-TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT02		0xffff0000	//30,000 페냐로 플레임 카드 구입
+TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT02		0xffff0000	//Buy a Flame Card for 30,000 Penya
 {
 IDS_TEXTCLIENT_INC_003450
 }
-TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT03		0xffff0000	//30,000 페냐로 데저트 카드 구입
+TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT03		0xffff0000	//Buy a Desert Card for 30,000 Penya
 {
 IDS_TEXTCLIENT_INC_003451
 }
-TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT04		0xffff0000	//30,000 페냐로 제너레이터 카드 구입
+TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT04		0xffff0000	//Buy a Generator Card for 30,000 Penya
 {
 IDS_TEXTCLIENT_INC_003452
 }
-TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT05		0xffff0000	//30,000 페냐로 사이클론 카드 구입
+TID_MMI_BADSUHOEVENTELECARDTRADE_TEXT05		0xffff0000	//Buy a Cyclone Card for 30,000 Penya
 {
 IDS_TEXTCLIENT_INC_003453
 }
 
 
-TID_MMI_TWBOXTRADE01			0xffff0000	//깃발을 책가방 아이템으로 교환
+TID_MMI_TWBOXTRADE01			0xffff0000	//Exchange Flags for Schoolbag Item
 {
 IDS_TEXTCLIENT_INC_003510
 }
-TID_MMI_INDNATIONALFALGEXCHANGE_TEXT01			0xffff0000	//깃발 50개를 노란책가방으로 교환
+TID_MMI_INDNATIONALFALGEXCHANGE_TEXT01			0xffff0000	//Exchange 50 flags for a yellow school bag
 {
 IDS_TEXTCLIENT_INC_003455
 }
-TID_MMI_INDNATIONALFALGEXCHANGE_TEXT02			0xffff0000	//깃발 100개를 파란책가방으로 교환
+TID_MMI_INDNATIONALFALGEXCHANGE_TEXT02			0xffff0000	//Exchange 100 flags for a blue school bag
 {
 IDS_TEXTCLIENT_INC_003456
 }
-TID_MMI_INDNATIONALFALGEXCHANGE_TEXT03			0xffff0000	//깃발 200개를 빨간책가방으로 교환
+TID_MMI_INDNATIONALFALGEXCHANGE_TEXT03			0xffff0000	//Exchange 200 flags for a red school bag
 {
 IDS_TEXTCLIENT_INC_003457
 }
-TID_MMI_MARKETJOIN_TEXT01				0xffff0000	//시장으로 입장
+TID_MMI_MARKETJOIN_TEXT01				0xffff0000	//Enter Market
 {
 IDS_TEXTCLIENT_INC_003458
 }
-TID_MMI_MARKETJOIN				0xffff0000	//시장으로 입장
+TID_MMI_MARKETJOIN				0xffff0000	//Enter Market
 {
 IDS_TEXTCLIENT_INC_003722
 }
-TID_MMI_WORLDCHANGEERROR_TEXT01			0xffff0000	//이동 불가 아이템 보유
+TID_MMI_WORLDCHANGEERROR_TEXT01			0xffff0000	//Holding an item that cannot be moved
 {
 IDS_TEXTCLIENT_INC_003459
 }
-TID_MMI_WORLDCHANGEERROR_TEXT02			0xffff0000	//길드,커플,사제 맺으면 사용 불가
+TID_MMI_WORLDCHANGEERROR_TEXT02			0xffff0000	//Cannot be used when in a guild, couple, or master-disciple relationship
 {
 IDS_TEXTCLIENT_INC_003460
 }
-TID_MMI_WORLDCHANGEERROR_TEXT03			0xffff0000	//군주 집권 기간 사용 불가
+TID_MMI_WORLDCHANGEERROR_TEXT03			0xffff0000	//Cannot be used during the lord's reign
 {
 IDS_TEXTCLIENT_INC_003461
 }
-TID_MMI_WORLDCHANGEERROR_TEXT04			0xffff0000	//중복 아이디 입력시 생성 불가
+TID_MMI_WORLDCHANGEERROR_TEXT04			0xffff0000	//Cannot be created when a duplicate ID is entered
 {
 IDS_TEXTCLIENT_INC_003462
 }
-TID_MMI_WORLDCHANGEERROR_TEXT05			0xffff0000	//아이디 최소 2글자 입력
+TID_MMI_WORLDCHANGEERROR_TEXT05			0xffff0000	//Enter an ID of at least 2 characters
 {
 IDS_TEXTCLIENT_INC_003463
 }
-TID_MMI_WORLDCHANGEERROR_TEXT06			0xffff0000	//서버 선택이 잘못되었습니다.
+TID_MMI_WORLDCHANGEERROR_TEXT06			0xffff0000	//The server selection is invalid.
 {
 IDS_TEXTCLIENT_INC_003464
 }
-TID_MMI_COLOMAX					0xffff0000	//콜로세움 입장 인원 제한
+TID_MMI_COLOMAX					0xffff0000	//Colosseum entry headcount limit
 {
 IDS_TEXTCLIENT_INC_003465
 }
-TID_MMI_WORLDCHANGEERROR_TEXT07			0xffff0000	//이동 페냐 제한
+TID_MMI_WORLDCHANGEERROR_TEXT07			0xffff0000	//Transfer Penya limit
 {
 IDS_TEXTCLIENT_INC_003466
 }
-TID_MMI_WORLDCHANGEERROR_TEXT08			0xffff0000	//서버 이동완료 메시지
+TID_MMI_WORLDCHANGEERROR_TEXT08			0xffff0000	//Server transfer complete message
 {
 IDS_TEXTCLIENT_INC_003467
 }
-TID_MMI_HANGAWI_TRADE					0xffff0000	//꿀송편 10개와 50,000 페냐를 가위바위보 쿠폰 1장으로 교환
+TID_MMI_HANGAWI_TRADE					0xffff0000	//Exchange 10 Honey Songpyeon and 50,000 Penya for 1 Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003468
 }
-TID_MMI_HANGAWI_TRADE_TEXT01			0xffff0000	//꿀송편 10개와 50,000 페냐를 가위바위보 쿠폰 1장으로 교환
+TID_MMI_HANGAWI_TRADE_TEXT01			0xffff0000	//Exchange 10 Honey Songpyeon and 50,000 Penya for 1 Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003468
 }
 
-TID_MMI_TRADESYSTEM_ITEMBUTNOTFOUND			0xffff0000	//구매를 시도한 물품이 없어 구매를 완료하지 못하였습니다. 구매에 사용 된 페냐는 우편으로 지급되며 15일 이내에 찾아가지 않을 경우 소멸 됩니다.
+TID_MMI_TRADESYSTEM_ITEMBUTNOTFOUND			0xffff0000	//The purchase could not be completed because the item you tried to buy no longer exists. The Penya used for the purchase is delivered by mail and will disappear if not collected within 15 days.
 {
 IDS_TEXTCLIENT_INC_003469
 }
@@ -17333,585 +17333,585 @@ TID_MMI_TWBOXTRADE_TEXT02			0xffff0000
 {
 IDS_TEXTCLIENT_INC_003512
 }
-TID_MMI_EXCHAGESCRIPTSMELT_TEXT01		0xffff0000	//조건에 맞는 아이템을 보유하고 있지 않습니다.
+TID_MMI_EXCHAGESCRIPTSMELT_TEXT01		0xffff0000	//You do not have an item that meets the conditions.
 {
 IDS_TEXTCLIENT_INC_003513
 }
 
-TID_MMI_BEHEMOTHSMELTEVENT_TWOSWORD					0xffff0000	//	속성제련된 베히모스의 우든 투핸드 소드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_TWOSWORD					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Two-handed Sword for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003514							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_TWOAXE					0xffff0000	//	속성제련된 베히모스의 우든 투핸드 엑스를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_TWOAXE					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Two-handed Axe for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003515							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_ONESWORD					0xffff0000	//	속성제련된 베히모스의 우든소드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_ONESWORD					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Sword for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003516							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_ONEAXE					0xffff0000	//	속성제련된 베히모스의 우든 엑스를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_ONEAXE					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Axe for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003517							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_BOW					0xffff0000	//	속성제련된 베히모스의 우든 보우를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_BOW					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Bow for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003518							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_YOYO					0xffff0000	//	속성제련된 베히모스의 우든 요요를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_YOYO					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Yoyo for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003519							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_KNUCKLE					0xffff0000	//	속성제련된 베히모스의 우든 너클을 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_KNUCKLE					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Knuckle for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003520							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_STICK					0xffff0000	//	속성제련된 베히모스의 우든 스틱을 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_STICK					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Stick for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003521							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_WAND					0xffff0000	//	속성제련된 베히모스의 우든 완드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_WAND					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Wand for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003522							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_STAFF					0xffff0000	//	속성제련된 베히모스의 우든 스태프를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_STAFF					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Staff for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003523							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_5_9_TEXT					0xffff0000	//	속성제련 값 5 ~ 9 -> 강화비전서(B) 1개로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_5_9_TEXT					0xffff0000	//	Attribute refining value 5 ~ 9 -> exchange for 1 Enhancement Tome (B)
 {							
 IDS_TEXTCLIENT_INC_003524							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_10_14_TEXT					0xffff0000	//	속성제련 값 10 ~ 14 -> 행운의 안경상자 1개로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_10_14_TEXT					0xffff0000	//	Attribute refining value 10 ~ 14 -> exchange for 1 Lucky Glasses Box
 {							
 IDS_TEXTCLIENT_INC_003525							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_15_19_TEXT					0xffff0000	//	속성제련 값 15 ~ 19 -> 용맹한 라쿤 우리 1개로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_15_19_TEXT					0xffff0000	//	Attribute refining value 15 ~ 19 -> exchange for 1 Brave Raccoon Cage
 {							
 IDS_TEXTCLIENT_INC_003526							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_20_TEXT					0xffff0000	//	속성제련 값 20 -> +20 속성제련 된 베히모스 무기로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_20_TEXT					0xffff0000	//	Attribute refining value 20 -> exchange for a +20 attribute-refined Behemoth weapon
 {							
 IDS_TEXTCLIENT_INC_003527							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_TWOSWORD_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 투핸드 소드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_TWOSWORD_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Two-handed Sword for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003514							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_TWOAXE_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 투핸드 엑스를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_TWOAXE_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Two-handed Axe for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003515							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_ONESWORD_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든소드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_ONESWORD_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Sword for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003516							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_ONEAXE_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 엑스를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_ONEAXE_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Axe for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003517							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_BOW_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 보우를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_BOW_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Bow for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003518							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_YOYO_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 요요를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_YOYO_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Yoyo for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003519							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_KNUCKLE_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 너클을 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_KNUCKLE_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Knuckle for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003520							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_STICK_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 스틱을 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_STICK_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Stick for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003521							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_WAND_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 완드를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_WAND_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Wand for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003522							
 }							
-TID_MMI_BEHEMOTHSMELTEVENT_STAFF_DESCRIPTION					0xffff0000	//	속성제련된 베히모스의 우든 스태프를 보상아이템으로 교환
+TID_MMI_BEHEMOTHSMELTEVENT_STAFF_DESCRIPTION					0xffff0000	//	Exchange Attribute-Smelted Behemoth's Wooden Staff for a Reward Item
 {							
 IDS_TEXTCLIENT_INC_003523							
 }							
-TID_MMI_MAPLE_TRADE					0xffff0000	//	나뭇잎을 보상아이템으로 교환
+TID_MMI_MAPLE_TRADE					0xffff0000	//	Exchange leaves for reward items
 {							
 IDS_TEXTCLIENT_INC_003532							
 }
-TID_MMI_MAPLE_TRADE_TEXT01				0xffff0000	//	나뭇잎 10개를 PC zone상자 1개로 교환
+TID_MMI_MAPLE_TRADE_TEXT01				0xffff0000	//	Exchange 10 leaves for 1 PC zone Box
 {							
 IDS_TEXTCLIENT_INC_003528							
 }
-TID_MMI_MAPLE_TRADE_TEXT02				0xffff0000	//	나뭇잎 1000개를 OMG 카멜레온 모자(초록)(7일) 1개로 교환
+TID_MMI_MAPLE_TRADE_TEXT02				0xffff0000	//	Exchange 1000 leaves for 1 OMG Chameleon Hat (Green) (7 days)
 {							
 IDS_TEXTCLIENT_INC_003529							
 }
-TID_MMI_MAPLE_TRADE_TEXT03				0xffff0000	//	나뭇잎 5000개를 수습생의 상자(1일) 1개로 교환
+TID_MMI_MAPLE_TRADE_TEXT03				0xffff0000	//	Exchange 5000 leaves for 1 Apprentice's Box (1 day)
 {							
 IDS_TEXTCLIENT_INC_003530							
 }
-TID_MMI_MAPLE_TRADE_TEXT04				0xffff0000	//	나뭇잎 7000개를 피어싱 카드 상자 1개로 교환
+TID_MMI_MAPLE_TRADE_TEXT04				0xffff0000	//	Exchange 7000 leaves for 1 Piercing Card Box
 {							
 IDS_TEXTCLIENT_INC_003531							
 }
-TID_MMI_MAPLE_TRADE_TEXT05					0xffff0000	//	나뭇잎을 보상아이템으로 교환
+TID_MMI_MAPLE_TRADE_TEXT05					0xffff0000	//	Exchange leaves for reward items
 {							
 IDS_TEXTCLIENT_INC_003532							
 }
-TID_MMI_MARKET_TRADE					0xffff0000	//	거래 중개창
+TID_MMI_MARKET_TRADE					0xffff0000	//	Trade brokerage window
 {
 IDS_TEXTCLIENT_INC_003533
 }
-TID_MMI_TRADESYSTEM_ITEMRESEARCH01					0xffff0000	//	거래 중개창
+TID_MMI_TRADESYSTEM_ITEMRESEARCH01					0xffff0000	//	Trade brokerage window
 {
 IDS_TEXTCLIENT_INC_003534
 }
 
-TID_MMI_TRADESYSTEM_ITEMREGISTERERROR01					0xffff0000	//	거래 중개창
+TID_MMI_TRADESYSTEM_ITEMREGISTERERROR01					0xffff0000	//	Trade brokerage window
 {
 IDS_TEXTCLIENT_INC_003535
 }
 
-TID_MMI_TRADESYSTEM_ITEMREGISTERERROR02					0xffff0000	//	거래 중개창
+TID_MMI_TRADESYSTEM_ITEMREGISTERERROR02					0xffff0000	//	Trade brokerage window
 {
 IDS_TEXTCLIENT_INC_003536
 }
-TID_MMI_TWBOXTRADE_TEXT03					0xffff0000	//	OMG 용사의 의상(남)으로 교환
+TID_MMI_TWBOXTRADE_TEXT03					0xffff0000	//	Exchange for OMG Hero's Outfit (M)
 {
 IDS_TEXTCLIENT_INC_003537
 }
-TID_MMI_TWBOXTRADE_TEXT04					0xffff0000	//	OMG 용사의 장갑(남)으로 교환
+TID_MMI_TWBOXTRADE_TEXT04					0xffff0000	//	Exchange for OMG Hero's Gloves (M)
 {
 IDS_TEXTCLIENT_INC_003538
 }
-TID_MMI_TWBOXTRADE_TEXT05					0xffff0000	//	OMG 용사의 신발(남)으로 교환
+TID_MMI_TWBOXTRADE_TEXT05					0xffff0000	//	Exchange for OMG Hero's Shoes (M)
 {
 IDS_TEXTCLIENT_INC_003540
 }
-TID_MMI_TWBOXTRADE_TEXT06					0xffff0000	//	OMG 용사의 장갑(남)으로 교환
+TID_MMI_TWBOXTRADE_TEXT06					0xffff0000	//	Exchange for OMG Hero's Gloves (M)
 {
 IDS_TEXTCLIENT_INC_003541
 }
-TID_MMI_TWBOXTRADE_TEXT07					0xffff0000	//	OMG 용사의 의상(여)으로 교환
+TID_MMI_TWBOXTRADE_TEXT07					0xffff0000	//	Exchange for OMG Hero's Outfit (F)
 {
 IDS_TEXTCLIENT_INC_003542
 }
-TID_MMI_TWBOXTRADE_TEXT08					0xffff0000	//	OMG 용사의 장갑(여)으로 교환
+TID_MMI_TWBOXTRADE_TEXT08					0xffff0000	//	Exchange for OMG Hero's Gloves (F)
 {
 IDS_TEXTCLIENT_INC_003543
 }
-TID_MMI_TWBOXTRADE_TEXT09					0xffff0000	//	OMG 용사의 신발(여)으로 교환
+TID_MMI_TWBOXTRADE_TEXT09					0xffff0000	//	Exchange for OMG Hero's Shoes (F)
 {
 IDS_TEXTCLIENT_INC_003544
 }
-TID_MMI_TWBOXTRADE_TEXT10					0xffff0000	//	OMG 용사의 모자(여)으로 교환
+TID_MMI_TWBOXTRADE_TEXT10					0xffff0000	//	Exchange for OMG Hero's Hat (F)
 {
 IDS_TEXTCLIENT_INC_003545
 }
-TID_MMI_USAKAWIBAWIBOCOUPON2011				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_USAKAWIBAWIBOCOUPON2011				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003546
 }
-TID_MMI_TRADEREGISTERITEM				0xffff0000	//	장인의 계약서가 정상적으로 사용되어 등록 개수가 증가되었습니다.
+TID_MMI_TRADEREGISTERITEM				0xffff0000	//	The Craftsman's Contract was used successfully and the registration count has increased.
 {
 IDS_TEXTCLIENT_INC_003547
 }
-TID_MMI_USAKAWIBAWIBOCOUPON2011_DESCRIPTION				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_USAKAWIBAWIBOCOUPON2011_DESCRIPTION				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003546
 }
 
 
-TID_MMI_LOOKCHANGE01				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE01				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003548
 }
 
 
-TID_MMI_LOOKCHANGE02				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE02				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003549
 }
 
 
-TID_MMI_LOOKCHANGE03				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE03				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003550
 }
 
 
-TID_MMI_LOOKCHANGE04				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE04				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003551
 }
 
 
-TID_MMI_LOOKCHANGE05				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE05				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003552
 }
 
 
-TID_MMI_LOOKCHANGE06				0xffff0000	//	호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_LOOKCHANGE06				0xffff0000	//	Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 IDS_TEXTCLIENT_INC_003553
 }
 
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT01	0xffff0000	//	합성 옵션이 부여된 양손 무기 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT01	0xffff0000	//	Two-handed weapon items that already have a synthesis option cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003554			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT02	0xffff0000	//	기간제 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT02	0xffff0000	//	Time-limited items cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003555			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03		0xffff0000	//	양손 무기가 아닌 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03		0xffff0000	//	Items that are not two-handed weapons cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003556			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT04		0xffff0000	//	바루나 등급의 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT04		0xffff0000	//	Baruna grade items cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003557			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT05		0xffff0000	//	합성 옵션을 부여할 아이템과 다른 종류의 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT05		0xffff0000	//	Items of a different type from the item to receive the synthesis option cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003558			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT06		0xffff0000	//	거래 불가능한 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT06		0xffff0000	//	Untradable items cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003559			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT07		0xffff0000	//	합성 옵션을 부여할 아이템보다 레벨이 높은 아이템은 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT07		0xffff0000	//	Items with a higher level than the item to receive the synthesis option cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003560			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT08		0xffff0000	//	합성 옵션을 부여할 아이템보다 전승 등급이 높아 등록 할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT08		0xffff0000	//	It cannot be registered because its inheritance grade is higher than the item to receive the synthesis option.
 {			
 IDS_TEXTCLIENT_INC_003561			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT09		0xffff0000	//	합성 옵션을 부여할 아이템을 먼저 등록하여야 합니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT09		0xffff0000	//	You must first register the item to receive the synthesis option.
 {			
 IDS_TEXTCLIENT_INC_003562			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT10		0xffff0000	//	마법의 연마석만 등록할 수 있습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT10		0xffff0000	//	Only Magic Whetstones can be registered.
 {			
 IDS_TEXTCLIENT_INC_003563			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT11		0xffff0000	//	합성 옵션이 부여되지 않은 아이템을 등록할 수 없습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT11		0xffff0000	//	Items without a synthesis option cannot be registered.
 {			
 IDS_TEXTCLIENT_INC_003564			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT12		0xffff0000	//	합성옵션을 제거하려면 %d 페냐가 필요합니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT12		0xffff0000	//	%d Penya is required to remove the synthesis option.
 {			
 IDS_TEXTCLIENT_INC_003565			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_FAILTEXT01		0xffff0000	//	양손 무기 합성에 실패하여 등록된 %s 가 파괴 되었습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_FAILTEXT01		0xffff0000	//	The two-handed weapon synthesis failed and the registered %s was destroyed.
 {			
 IDS_TEXTCLIENT_INC_003566			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_FAILTEXT02		0xffff0000	//	양손 무기 합성에 실패하였습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_FAILTEXT02		0xffff0000	//	The two-handed weapon synthesis failed.
 {			
 IDS_TEXTCLIENT_INC_003567			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_SUCCESSTEXT01		0xffff0000	//	양손 무기 합성에 성공하였습니다!
+TID_MMI_TWOHANDEDWEAPONMERGE_SUCCESSTEXT01		0xffff0000	//	The two-handed weapon synthesis succeeded!
 {			
 IDS_TEXTCLIENT_INC_003568			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_SUCCESSTEXT02		0xffff0000	//	합성 옵션이 성공적으로 제거 되었습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_SUCCESSTEXT02		0xffff0000	//	The synthesis option was removed successfully.
 {			
 IDS_TEXTCLIENT_INC_003569			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE		0xffff0000	//	양손 무기 합성
+TID_MMI_TWOHANDEDWEAPONMERGE		0xffff0000	//	Two-handed Weapon Synthesis
 {			
 IDS_TEXTCLIENT_INC_003570			
 }			
-TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL		0xffff0000	//	양손 무기 합성 취소
+TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL		0xffff0000	//	Cancel Two-handed Weapon Synthesis
 {			
 IDS_TEXTCLIENT_INC_003571			
 }			
-TID_MMI_ELLDINPOTION_LOCKCLEAR			0xffff0000	//	포장이 해제되면 교환불가 상태가 되고 사용기간이 소모됩니다. 포장을 해제 하시겠습니까?
+TID_MMI_ELLDINPOTION_LOCKCLEAR			0xffff0000	//	Once unpacked, the item becomes untradable and its usage period starts running. Do you want to unpack it?
 {			
 IDS_TEXTCLIENT_INC_003572			
 }
-TID_MMI_ELLDINPOTION				0xffff0000	//	엘딘의 항아리
+TID_MMI_ELLDINPOTION				0xffff0000	//	Eldin's Jar
 {			
 IDS_TEXTCLIENT_INC_003578			
 }
-TID_MMI_ELLDINPOTION_TEXT01			0xffff0000	//	저장된 체력이 부족해 치료할 수 없습니다.
+TID_MMI_ELLDINPOTION_TEXT01			0xffff0000	//	You cannot heal because the stored HP is insufficient.
 {			
 IDS_TEXTCLIENT_INC_003573			
 }
-TID_MMI_ELLDINPOTION_TEXT02			0xffff0000	//	등록할 수 없는 아이템입니다. 다시 확인해 주세요.
+TID_MMI_ELLDINPOTION_TEXT02			0xffff0000	//	This item cannot be registered. Please check again.
 {			
 IDS_TEXTCLIENT_INC_003574			
 }
-TID_MMI_ELLDINPOTION_TEXT03			0xffff0000	//	%d / 1,000,000	체력을 저장했습니다.
+TID_MMI_ELLDINPOTION_TEXT03			0xffff0000	//	%d / 1,000,000 HP stored.
 {			
 IDS_TEXTCLIENT_INC_003575			
 }
-TID_MMI_ELLDINPOTION_TEXT04			0xffff0000	//	1,000,000 / 1,000,000	저장된 체력이 가득해 더 이상 저장할 수 없습니다.
+TID_MMI_ELLDINPOTION_TEXT04			0xffff0000	//	1,000,000 / 1,000,000 The stored HP is full, so no more can be stored.
 {			
 IDS_TEXTCLIENT_INC_003576			
 }
-TID_MMI_ELLDINPOTION_TEXT05			0xffff0000	//	%d / 1,000,000	체력이 치료되었습니다.
+TID_MMI_ELLDINPOTION_TEXT05			0xffff0000	//	%d / 1,000,000 HP was healed.
 {			
 IDS_TEXTCLIENT_INC_003577			
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM			0xffff0000	//	정말로 UI를 닫으시겠습니까?
+TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM			0xffff0000	//	Are you sure you want to close the UI?
 {			
 IDS_TEXTCLIENT_INC_003579			
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL_CONFIRM			0xffff0000	//	제거된 합성 옵션은 되돌릴 수 없습니다. 계속하시겠습니까?
+TID_MMI_TWOHANDEDWEAPONMERGE_CANCEL_CONFIRM			0xffff0000	//	A removed synthesis option cannot be restored. Do you want to continue?
 {			
 IDS_TEXTCLIENT_INC_003580			
 }
-TID_MMI_COLOSSEUM_REWARD_MIX					0xffff0000	//	증표로 기타 보상 아이템 교환
+TID_MMI_COLOSSEUM_REWARD_MIX					0xffff0000	//	Exchange other reward items for Tokens
 {
 IDS_TEXTCLIENT_INC_003581
 }
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1				0xffff0000	//	증표로 초급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1				0xffff0000	//	Exchange Novice Fighter's Weapons for Tokens
 {
 IDS_TEXTCLIENT_INC_003582
 }
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2				0xffff0000	//	증표로 중급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2				0xffff0000	//	Exchange Intermediate Fighter's Weapons for Tokens
 {
 IDS_TEXTCLIENT_INC_003583
 }
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3				0xffff0000	//	증표로 고급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3				0xffff0000	//	Exchange Advanced Fighter's Weapons for Tokens
 {
 IDS_TEXTCLIENT_INC_003584
 }
-TID_MMI_COLOSSEUM_REWARD_MIX_DESCRIPTION		0xffff0000	//	증표로 기타 보상 아이템 교환
+TID_MMI_COLOSSEUM_REWARD_MIX_DESCRIPTION		0xffff0000	//	Exchange other reward items for Tokens
 {				
 IDS_TEXTCLIENT_INC_003585				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT01		0xffff0000	//	푸른 증표 150개 -> 오리칼쿰 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT01		0xffff0000	//	Blue Token 150 -> Orichalcum 1
 {				
 IDS_TEXTCLIENT_INC_003586				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT02		0xffff0000	//	푸른 증표 150개 -> 문스톤 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT02		0xffff0000	//	Blue Token 150 -> Moonstone 1
 {				
 IDS_TEXTCLIENT_INC_003587				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT03		0xffff0000	//	푸른 증표 75개 ->  속성 카드 무작위 종류 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT03		0xffff0000	//	Blue Token 75 -> 1 random type of Attribute Card
 {				
 IDS_TEXTCLIENT_INC_003588				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT04		0xffff0000	//	푸른 증표 50개, 붉은 증표 10개 -> 3등급 시드 결정체 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT04		0xffff0000	//	Blue Token 50, Red Token 10 -> 1 Grade 3 Seed Crystal
 {				
 IDS_TEXTCLIENT_INC_003589				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT05		0xffff0000	//	푸른 증표 900개, 붉은 증표 180개 -> 3% 카드 무작위 종류 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT05		0xffff0000	//	900 Blue Tokens, 180 Red Tokens -> 1 random 3% card
 {				
 IDS_TEXTCLIENT_INC_003590				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT06		0xffff0000	//	푸른 증표 900개, 붉은 증표 180개 -> C 등급 카드 무작위 종류 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT06		0xffff0000	//	900 Blue Tokens, 180 Red Tokens -> 1 random C-grade card
 {				
 IDS_TEXTCLIENT_INC_003591				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT07		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개 -> 속성 오브 무작위 종류 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT07		0xffff0000	//	1800 Blue Tokens, 360 Red Tokens -> 1 random Attribute Orb
 {				
 IDS_TEXTCLIENT_INC_003592				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT08		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 10개 -> 토파즈 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT08		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 10 -> 1 Topaz
 {				
 IDS_TEXTCLIENT_INC_003593				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT09		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 25개 -> 루비 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT09		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 25 -> 1 Ruby
 {				
 IDS_TEXTCLIENT_INC_003594				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT10		0xffff0000	//	푸른 증표 9000개, 붉은 증표 1800개, 투사의 증표 80개 -> 사파이어 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT10		0xffff0000	//	Blue Token 9000, Red Token 1800, Fighter's Token 80 -> 1 Sapphire
 {				
 IDS_TEXTCLIENT_INC_003595				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT11		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 96개  -> 에메랄드 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT11		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 96 -> 1 Emerald
 {				
 IDS_TEXTCLIENT_INC_003596				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT12		0xffff0000	//	푸른 증표 18000개, 붉은 증표 3600개, 투사의 증표 112개 -> 다이아몬드 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT12		0xffff0000	//	Blue Token 18000, Red Token 3600, Fighter's Token 112 -> 1 Diamond
 {				
 IDS_TEXTCLIENT_INC_003597				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT13		0xffff0000	//	푸른 증표 27000개, 붉은 증표 5400개, 투사의 증표 128개 -> 영혼의 악세서리 랜덤 박스 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT13		0xffff0000	//	Blue Token 27000, Red Token 5400, Fighter's Token 128 -> 1 Soul Accessory Random Box
 {				
 IDS_TEXTCLIENT_INC_003598				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT14		0xffff0000	//	푸른 증표 18000개, 붉은 증표 3600개, 투사의 증표 120개 -> 용망토(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT14		0xffff0000	//	Blue Token 18000, Red Token 3600, Fighter's Token 120 -> 1 Dragon Cape (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003599				
 }				
-TID_MMI_COLOSSEUM_REWARD_MIX_TEXT15		0xffff0000	//	푸른 증표 37800개, 붉은 증표 7560개, 투사의 증표 360개 -> 도전의 용망토(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_MIX_TEXT15		0xffff0000	//	Blue Token 37800, Red Token 7560, Fighter's Token 360 -> 1 Challenge Dragon Cape (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003600				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_DESCRIPTION		0xffff0000	//	증표로 초급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_DESCRIPTION		0xffff0000	//	Exchange Novice Fighter's Weapons for Tokens
 {				
 IDS_TEXTCLIENT_INC_003601				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT01		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 한손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT01		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's One-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003602				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT02		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 양손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT02		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Two-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003603				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT03		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 한손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT03		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's One-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003604				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT04		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 양손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT04		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Two-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003605				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT05		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 너클(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT05		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Knuckle (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003606				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT06		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 스틱(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT06		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Stick (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003607				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT07		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 완드(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT07		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Wand (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003608				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT08		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 스태프(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT08		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Staff (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003609				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT09		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 활(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT09		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Bow (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003610				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT10		0xffff0000	//	푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 요요(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT10		0xffff0000	//	Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Yo-Yo (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003611				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_DESCRIPTION		0xffff0000	//	증표로 중급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_DESCRIPTION		0xffff0000	//	Exchange Intermediate Fighter's Weapons for Tokens
 {				
 IDS_TEXTCLIENT_INC_003612				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT01		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 한손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT01		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's One-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003613				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT02		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 양손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT02		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Two-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003614				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT03		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 한손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT03		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's One-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003615				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT04		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 양손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT04		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Two-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003616				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT05		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 너클(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT05		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Knuckle (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003617				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT06		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 스틱(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT06		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Stick (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003618				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT07		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 완드(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT07		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Wand (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003619				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT08		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 스태프(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT08		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Staff (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003620				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT09		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 활(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT09		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Bow (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003621				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT10		0xffff0000	//	푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 요요(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT10		0xffff0000	//	Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Yo-Yo (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003622				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_DESCRIPTION		0xffff0000	//	증표로 고급 투사의 무기 교환
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_DESCRIPTION		0xffff0000	//	Exchange Advanced Fighter's Weapons for Tokens
 {				
 IDS_TEXTCLIENT_INC_003623				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT01		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 한손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT01		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's One-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003624				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT02		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 양손검(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT02		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Two-Handed Sword (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003625				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT03		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 한손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT03		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's One-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003626				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT04		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 양손도끼(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT04		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Two-Handed Axe (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003627				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT05		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 너클(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT05		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Knuckle (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003628				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT06		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 스틱(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT06		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Stick (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003629				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT07		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 완드(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT07		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Wand (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003630				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT08		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 스태프(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT08		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Staff (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003631				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT09		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 활(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT09		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Bow (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003632				
 }				
-TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT10		0xffff0000	//	푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 요요(귀속) 1개
+TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT10		0xffff0000	//	Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Yo-Yo (Soulbound)
 {				
 IDS_TEXTCLIENT_INC_003633				
 }				
-TID_MMI_QUEST_ESCESS		0xffff0000	//	퀘스트 습득이 불가능합니다. 퀘스트 습득은 60개를 초과할 수 없습니다.
+TID_MMI_QUEST_ESCESS		0xffff0000	//	You cannot accept the quest. You cannot accept more than 60 quests.
 {				
 IDS_TEXTCLIENT_INC_003634				
 }
-TID_MMI_SHUTDOWNNOTICE01		0xffff0000	//	퀘스트 습득이 불가능합니다. 퀘스트 습득은 60개를 초과할 수 없습니다.
+TID_MMI_SHUTDOWNNOTICE01		0xffff0000	//	You cannot accept the quest. You cannot accept more than 60 quests.
 {				
 IDS_TEXTCLIENT_INC_003635				
 }
-TID_MMI_SHUTDOWNNOTICE02		0xffff0000	//	퀘스트 습득이 불가능합니다. 퀘스트 습득은 60개를 초과할 수 없습니다.
+TID_MMI_SHUTDOWNNOTICE02		0xffff0000	//	You cannot accept the quest. You cannot accept more than 60 quests.
 {				
 IDS_TEXTCLIENT_INC_003636				
 }
-TID_MMI_SHUTDOWNNOTICE03		0xffff0000	//	퀘스트 습득이 불가능합니다. 퀘스트 습득은 60개를 초과할 수 없습니다.
+TID_MMI_SHUTDOWNNOTICE03		0xffff0000	//	You cannot accept the quest. You cannot accept more than 60 quests.
 {				
 IDS_TEXTCLIENT_INC_003637				
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT13		0xffff0000	//	각성 보호 상태인 아이템은 등록할 수 없습니다.	
+TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT13		0xffff0000	//	Items under awakening protection cannot be registered.	
 {				
 IDS_TEXTCLIENT_INC_003638				
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_RESULTTEXT01		0xffff0000	//	[양손 무기 합성 옵션]
+TID_MMI_TWOHANDEDWEAPONMERGE_RESULTTEXT01		0xffff0000	//	[Two-handed weapon synthesis option]
 {				
 IDS_TEXTCLIENT_INC_003639				
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM02		0xffff0000	//	마법의 연마석 아이템이 없어 양손 무기 합성 실패 시 아이템이 파괴될 수 있습니다. 계속 진행 하시겠습니까?
+TID_MMI_TWOHANDEDWEAPONMERGE_CONFIRM02		0xffff0000	//	Without a Magic Whetstone item, the item may be destroyed if the two-handed weapon synthesis fails. Do you want to continue?
 {				
 IDS_TEXTCLIENT_INC_003640				
 }
 
 
-TID_MMI_TRADESYSTEM_ITEMBUY01		0xffff0000	//	%s 아이템을 구매하시겠습니까? 구매시 수수료는 %d 페냐입니다. 
+TID_MMI_TRADESYSTEM_ITEMBUY01		0xffff0000	//	Do you want to buy the %s item? The purchase fee is %d Penya. 
 {				
 IDS_TEXTCLIENT_INC_003641				
 }
-TID_MMI_TRADESYSTEM_ADMITITEMNUMBER		0xffff0000	//	등록한물품(%d/%d)
+TID_MMI_TRADESYSTEM_ADMITITEMNUMBER		0xffff0000	//	Registered items (%d/%d)
 {				
 IDS_TEXTCLIENT_INC_003645				
 }
@@ -17931,317 +17931,317 @@ TID_MMI_LOOKCHANGE09		0xffff0000	//
 IDS_TEXTCLIENT_INC_003648				
 }
 
-TID_MMI_ELLDINPOTION_TEXT06		0xffff0000	//	포장된 아이템입니다. 포장을 해제 후 사용해주세요.
+TID_MMI_ELLDINPOTION_TEXT06		0xffff0000	//	This is a packaged item. Please unpack it before use.
 {				
 IDS_TEXTCLIENT_INC_003642				
 }
-TID_MMI_ELLDINPOTION_TEXT07		0xffff0000	//	이미 포장이 해제되었거나 해제할 수 없는 아이템입니다.
+TID_MMI_ELLDINPOTION_TEXT07		0xffff0000	//	This item is already unpacked or cannot be unpacked.
 {				
 IDS_TEXTCLIENT_INC_003643				
 }
-TID_MMI_ELLDINPOTION_TEXT08		0xffff0000	//	저장할 수 없는 아이템입니다. 다시 확인해 주세요.
+TID_MMI_ELLDINPOTION_TEXT08		0xffff0000	//	This item cannot be stored. Please check again.
 {				
 IDS_TEXTCLIENT_INC_003644				
 }
-TID_MMI_ELLDINPOTION_TEXT09		0xffff0000	//	아이템을 사용하기 위해서는 전용창에 등록해야 합니다. 전용창은 단축키 (Z)를 누르면 불러올 수 있습니다.
+TID_MMI_ELLDINPOTION_TEXT09		0xffff0000	//	To use the item, you must register it in the dedicated window. You can open the dedicated window with the hotkey (Z).
 {				
 IDS_TEXTCLIENT_INC_003649				
 }
-TID_MMI_ELLDINPOTION_TEXT10		0xffff0000	//	체력이 회복되어있습니다.
+TID_MMI_ELLDINPOTION_TEXT10		0xffff0000	//	Your HP is already restored.
 {				
 IDS_TEXTCLIENT_INC_003650				
 }
 
-TID_TOOLTIP_TAKE_PVP_DMG_PHYSICAL_RATE		0xffff0000	//	PvP 시 받은 물리 데미지
+TID_TOOLTIP_TAKE_PVP_DMG_PHYSICAL_RATE		0xffff0000	//	Physical damage received in PvP
 {				
 IDS_TEXTCLIENT_INC_003651				
 }				
-TID_TOOLTIP_TAKE_PVP_DMG_MAGIC_RATE		0xffff0000	//	PvP 시 받은 마법 데미지
+TID_TOOLTIP_TAKE_PVP_DMG_MAGIC_RATE		0xffff0000	//	Magic damage received in PvP
 {				
 IDS_TEXTCLIENT_INC_003652				
 }				
-TID_TOOLTIP_TAKE_PVE_DMG_PHYSICAL_RATE		0xffff0000	//	PvE 시 받은 물리 데미지
+TID_TOOLTIP_TAKE_PVE_DMG_PHYSICAL_RATE		0xffff0000	//	Physical damage received in PvE
 {				
 IDS_TEXTCLIENT_INC_003653				
 }				
-TID_TOOLTIP_TAKE_PVE_DMG_MAGIC_RATE		0xffff0000	//	PvE 시 받은 마법 데미지
+TID_TOOLTIP_TAKE_PVE_DMG_MAGIC_RATE		0xffff0000	//	Magic damage received in PvE
 {				
 IDS_TEXTCLIENT_INC_003654				
 }				
-TID_TOOLTIP_DROP_ITEM_ALLGRADE_RATE		0xffff0000	//	아이템 드롭률
+TID_TOOLTIP_DROP_ITEM_ALLGRADE_RATE		0xffff0000	//	Item drop rate
 {				
 IDS_TEXTCLIENT_INC_003655				
 }				
-TID_TOOLTIP_DROP_ITEM_ONEMORE_CHANCE		0xffff0000	//	아이템 드롭 판정 재 검사 확률 증가
+TID_TOOLTIP_DROP_ITEM_ONEMORE_CHANCE		0xffff0000	//	Increased chance of re-rolling the item drop check
 {				
 IDS_TEXTCLIENT_INC_003656				
 }				
-TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_FIRE_RATE		0xffff0000	//	불 속성 몬스터에게 추가 피해
+TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_FIRE_RATE		0xffff0000	//	Additional damage to fire attribute monsters
 {				
 IDS_TEXTCLIENT_INC_003657				
 }				
-TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_WATER_RATE		0xffff0000	//	물 속성 몬스터에게 추가 피해
+TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_WATER_RATE		0xffff0000	//	Additional damage to water attribute monsters
 {				
 IDS_TEXTCLIENT_INC_003658				
 }				
-TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_ELECT_RATE		0xffff0000	//	전기 속성 몬스터에게 추가 피해
+TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_ELECT_RATE		0xffff0000	//	Additional damage to electric attribute monsters
 {				
 IDS_TEXTCLIENT_INC_003659				
 }				
-TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_WIND_RATE		0xffff0000	//	바람 속성 몬스터에게 추가 피해
+TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_WIND_RATE		0xffff0000	//	Additional damage to wind attribute monsters
 {				
 IDS_TEXTCLIENT_INC_003660				
 }				
-TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_EARTH_RATE		0xffff0000	//	땅 속성 몬스터에게 추가 피해
+TID_TOOLTIP_GIVE_PVE_DMG_ELEMENT_EARTH_RATE		0xffff0000	//	Additional damage to earth attribute monsters
 {				
 IDS_TEXTCLIENT_INC_003661				
 }				
-TID_TOOLTIP_ADJ_ITEM_EQUIP_LEVEL		0xffff0000	//	착용 요구 레벨
+TID_TOOLTIP_ADJ_ITEM_EQUIP_LEVEL		0xffff0000	//	Required equip level
 {				
 IDS_TEXTCLIENT_INC_003662				
 }				
-TID_TOOLTIP_SKILL_LEVELUP_EACH		0xffff0000	//	%s 스킬 레벨 증가
+TID_TOOLTIP_SKILL_LEVELUP_EACH		0xffff0000	//	%s skill level increase
 {				
 IDS_TEXTCLIENT_INC_003663				
 }				
-TID_TOOLTIP_SKILL_LEVELUP_ALL		0xffff0000	//	모든 스킬 레벨 증가
+TID_TOOLTIP_SKILL_LEVELUP_ALL		0xffff0000	//	Increase all skill levels
 {				
 IDS_TEXTCLIENT_INC_003664				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_STUN		0xffff0000	//	기절한 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_STUN		0xffff0000	//	Additional damage to stunned targets
 {				
 IDS_TEXTCLIENT_INC_003665				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_DARK		0xffff0000	//	암흑 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_DARK		0xffff0000	//	Additional damage to blinded targets
 {				
 IDS_TEXTCLIENT_INC_003666				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_POISON		0xffff0000	//	중독된 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_POISON		0xffff0000	//	Additional damage to poisoned targets
 {				
 IDS_TEXTCLIENT_INC_003667				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLOW		0xffff0000	//	느려진 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLOW		0xffff0000	//	Additional damage to slowed targets
 {				
 IDS_TEXTCLIENT_INC_003668				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_BLEEDING		0xffff0000	//	출혈 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_BLEEDING		0xffff0000	//	Additional damage to bleeding targets
 {				
 IDS_TEXTCLIENT_INC_003669				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLILENT		0xffff0000	//	침묵 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLILENT		0xffff0000	//	Additional damage to silenced targets
 {				
 IDS_TEXTCLIENT_INC_003670				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_LOOT		0xffff0000	//	이동 불가 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_LOOT		0xffff0000	//	Additional damage to immobilized targets
 {				
 IDS_TEXTCLIENT_INC_003671				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SETSTONE		0xffff0000	//	석화 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SETSTONE		0xffff0000	//	Additional damage to petrified targets
 {				
 IDS_TEXTCLIENT_INC_003672				
 }				
-TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLEEPING		0xffff0000	//	수면 상태의 대상에게 추가 피해
+TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLEEPING		0xffff0000	//	Additional damage to sleeping targets
 {				
 IDS_TEXTCLIENT_INC_003673				
 }				
-TID_TOOLTIP_ATTACKSPEED_DOWN		0xffff0000	//	공격 속도 감소
+TID_TOOLTIP_ATTACKSPEED_DOWN		0xffff0000	//	Attack speed decrease
 {				
 IDS_TEXTCLIENT_INC_003674				
 }				
-TID_TOOLTIP_CRITICALRATE_DOWN		0xffff0000	//	치명타 확률 감소
+TID_TOOLTIP_CRITICALRATE_DOWN		0xffff0000	//	Critical hit chance decrease
 {				
 IDS_TEXTCLIENT_INC_003675				
 }				
-TID_TOOLTIP_CRITICALDMG_DOWN		0xffff0000	//	치명타 추가 피해 감소
+TID_TOOLTIP_CRITICALDMG_DOWN		0xffff0000	//	Critical additional damage decrease
 {				
 IDS_TEXTCLIENT_INC_003676				
 }			
-TID_MMI_CRISTMASRUBETRADEMENU	0xffff0000	//	크리스 마스 토큰으로 아이템 교환
+TID_MMI_CRISTMASRUBETRADEMENU	0xffff0000	//	Exchange Items with Christmas Tokens
 {			
 IDS_TEXTCLIENT_INC_003677			
 }				
-TID_MMI_CRISTMASRUBETRADEMENU_DESCRIPTION	0xffff0000	//	크리스 마스 토큰으로 아이템 교환
+TID_MMI_CRISTMASRUBETRADEMENU_DESCRIPTION	0xffff0000	//	Exchange Items with Christmas Tokens
 {			
 IDS_TEXTCLIENT_INC_003677			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT01	0xffff0000	//	크리스 마스 토큰 1개로 GM 과일 케이크 5개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT01	0xffff0000	//	Exchange 1 Christmas Token for 5 GM Fruit Cakes
 {			
 IDS_TEXTCLIENT_INC_003678			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT02	0xffff0000	//	크리스 마스 토큰 25개로 GM 과일 케이크 30개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT02	0xffff0000	//	Exchange 25 Christmas Tokens for 30 GM Fruit Cakes
 {			
 IDS_TEXTCLIENT_INC_003679			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT03	0xffff0000	//	크리스 마스 토큰 25개로 산타의 선물 상자 5개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT03	0xffff0000	//	Exchange 25 Christmas Tokens for 5 Santa's Gift Boxes
 {			
 IDS_TEXTCLIENT_INC_003680			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT04	0xffff0000	//	크리스 마스 토큰 50개로 산타의 선물 상자 10개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT04	0xffff0000	//	Exchange 50 Christmas Tokens for 10 Santa's Gift Boxes
 {			
 IDS_TEXTCLIENT_INC_003681			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT05	0xffff0000	//	크리스 마스 토큰 50개로 각성 변환 패키지 3개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT05	0xffff0000	//	Exchange 50 Christmas Tokens for 3 Awakening Conversion Packages
 {			
 IDS_TEXTCLIENT_INC_003682			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT06	0xffff0000	//	크리스 마스 토큰 75개로 각성 변환 패키지 5개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT06	0xffff0000	//	Exchange 75 Christmas Tokens for 5 Awakening Conversion Packages
 {			
 IDS_TEXTCLIENT_INC_003683			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT07	0xffff0000	//	크리스 마스 토큰 75개로 놀라운 주머니 3개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT07	0xffff0000	//	Exchange 75 Christmas Tokens for 3 Amazing Pouches
 {			
 IDS_TEXTCLIENT_INC_003684			
 }			
-TID_MMI_CRISTMASRUBETRADEMENU_TEXT08	0xffff0000	//	크리스 마스 토큰 100개로 크리스마스 요정 펫 1개 교환
+TID_MMI_CRISTMASRUBETRADEMENU_TEXT08	0xffff0000	//	Exchange 100 Christmas Tokens for 1 Christmas Fairy Pet
 {			
 IDS_TEXTCLIENT_INC_003685			
 }			
-TID_MMI_LOOKCHANGE10					0xffff0000	//	%s 아이템의 외형 적용중
+TID_MMI_LOOKCHANGE10					0xffff0000	//	Applying the appearance of the %s item
 {			
 IDS_TEXTCLIENT_INC_003686			
 }	
-TID_MMI_LOOKCHANGE					0xffff0000	//	외형 변경
+TID_MMI_LOOKCHANGE					0xffff0000	//	Change Appearance
 {			
 IDS_TEXTCLIENT_INC_003687			
 }					
 
-TID_MMI_TRADESYSTEM_MYITEMREGISTBUYFAILD01					0xffff0000	//	거래중개 자신이 등록한 아이템 구매 불가
+TID_MMI_TRADESYSTEM_MYITEMREGISTBUYFAILD01					0xffff0000	//	Trade brokerage: cannot buy an item you registered yourself
 {			
 IDS_TEXTCLIENT_INC_003688			
 }
 
-TID_MMI_TRADESYSTEM_ITEMREGIST01					0xffff0000	//	%s 아이템을 판매 등록하시겠습니까? 판매 등록 수수료는 %d 페냐입니다. 
+TID_MMI_TRADESYSTEM_ITEMREGIST01					0xffff0000	//	Do you want to register the %s item for sale? The sale registration fee is %d Penya. 
 {			
 IDS_TEXTCLIENT_INC_003689			
 }
 
-TID_MMI_TRADESYSTEM_ITEMREGIST02					0xffff0000	//	인벤토리를 제외한 다른 곳에서는 아이템을 등록할 수 없습니다.
+TID_MMI_TRADESYSTEM_ITEMREGIST02					0xffff0000	//	Items cannot be registered from anywhere other than the inventory.
 {			
 IDS_TEXTCLIENT_INC_003690			
 }
-TID_MMI_LOOKCHAGE11									0xffff0000	//	추출 아이템 슬롯에 등록한 아이템이 파괴됩니다. 계속하시겠습니까?
+TID_MMI_LOOKCHAGE11									0xffff0000	//	The item registered in the extraction item slot will be destroyed. Do you want to continue?
 {			
 IDS_TEXTCLIENT_INC_003691			
 }
 
-TID_MMI_CHRISTMASENCHANTEVENTMENU_DESCRIPTION		0xffff0000	//	제련된 신비로워 보이는 반지로 아이템 교환
+TID_MMI_CHRISTMASENCHANTEVENTMENU_DESCRIPTION		0xffff0000	//	Exchange Items with Smelted Mysterious-looking Ring
 {			
 IDS_TEXTCLIENT_INC_003692
 }
-TID_MMI_CHRISTMASENCHANTEVENTMENU_8_14_TEXT		0xffff0000	//	+ 8 ~ 14 -> ES증폭의 두루마리S 5개로 교환
+TID_MMI_CHRISTMASENCHANTEVENTMENU_8_14_TEXT		0xffff0000	//	+ 8 ~ 14 -> exchange for 5 ES Amplification Scroll S
 {			
 IDS_TEXTCLIENT_INC_003693			
 }
-TID_MMI_CHRISTMASENCHANTEVENTMENU_15_18_TEXT		0xffff0000	//	+ 15 ~ 18 -> ES증폭의 두루마리R (30일) 1개로 교환
+TID_MMI_CHRISTMASENCHANTEVENTMENU_15_18_TEXT		0xffff0000	//	+ 15 ~ 18 -> exchange for 1 ES Amplification Scroll R (30 days)
 {			
 IDS_TEXTCLIENT_INC_003694			
 }
-TID_MMI_CHRISTMASENCHANTEVENTMENU_19_TEXT		0xffff0000	//	+ 19 -> ES증폭의 두루마리Q 2개, 패션 종결자 선글라스 1개로 교환
+TID_MMI_CHRISTMASENCHANTEVENTMENU_19_TEXT		0xffff0000	//	+ 19 -> exchange for 2 ES Amplification Scroll Q and 1 Fashion Finisher Sunglasses
 {			
 IDS_TEXTCLIENT_INC_003695			
 }
-TID_MMI_CHRISTMASENCHANTEVENTMENU_20_TEXT		0xffff0000	//	+ 20 -> 루돌프 액세서리 상자 1개, ES증폭의 두루마리Q 5개로 교환
+TID_MMI_CHRISTMASENCHANTEVENTMENU_20_TEXT		0xffff0000	//	+ 20 -> exchange for 1 Rudolph Accessory Box and 5 ES Amplification Scroll Q
 {			
 IDS_TEXTCLIENT_INC_003696
 }
-TID_MMI_LOOKCHAGE12									0xffff0000	//	외형 변경을 위해선 적용 아이템과 추출 아이템의 성별이 동일해야 합니다.
+TID_MMI_LOOKCHAGE12									0xffff0000	//	To change the appearance, the applied item and the extracted item must be of the same gender.
 {			
 IDS_TEXTCLIENT_INC_003697			
 }
-TID_MMI_ELLDINPOTION_TEXT11							0xffff0000	//	포장이 해제되면 교환불가 상태가 되고 사용기간이 소모되기 시작합니다. 포장을 해제 하시겠습니까?
+TID_MMI_ELLDINPOTION_TEXT11							0xffff0000	//	Once unpacked, the item becomes untradable and its usage period starts to run. Do you want to unpack it?
 {			
 IDS_TEXTCLIENT_INC_003698			
 }
 
-TID_MMI_LOCKTYPE_TEXT01					0xffff0000	//	봉인이 해제된 동일한 아이템이 존재하여 더 이상 봉인을 해제할 수 없습니다.
+TID_MMI_LOCKTYPE_TEXT01					0xffff0000	//	An identical item with its seal removed already exists, so you can no longer remove the seal.
 {			
 IDS_TEXTCLIENT_INC_003699			
 }
 
-TID_MMI_CRISTMASEVENTKOREA2011_TEXT01	0xffff0000	//연탄 조각 15만개를 모아라!
+TID_MMI_CRISTMASEVENTKOREA2011_TEXT01	0xffff0000	//Collect 150,000 briquette pieces!
 {			
 IDS_TEXTCLIENT_INC_003701			
 }
-TID_MMI_CRISTMASEVENTKOREA2011_TEXT02	0xffff0000	//연탄 조각 15만개
+TID_MMI_CRISTMASEVENTKOREA2011_TEXT02	0xffff0000	//150,000 briquette pieces
 {			
 IDS_TEXTCLIENT_INC_003702			
 }
 
-TID_MMI_ELLDINPOTION_TEXT12	0xffff0000	//엘딘의 항아리가 등록되어있지 않습니다.
+TID_MMI_ELLDINPOTION_TEXT12	0xffff0000	//Eldin's Jar is not registered.
 {			
 IDS_TEXTCLIENT_INC_003703			
 }
 
-TID_MMI_ELLDINPOTIONTOOLTIP_TEXT01	0xffff0000	//저장된 체력: %d
+TID_MMI_ELLDINPOTIONTOOLTIP_TEXT01	0xffff0000	//Stored Stamina: %d
 {			
 IDS_TEXTCLIENT_INC_003704			
 }
 
-TID_MMI_CHARACTERINFO_BUTTON01	0xffff0000	//적용
+TID_MMI_CHARACTERINFO_BUTTON01	0xffff0000	//Apply
 {			
 IDS_TEXTCLIENT_INC_003705			
 }
 
-TID_MMI_CHARACTERINFO_BUTTON02	0xffff0000	//재분배
+TID_MMI_CHARACTERINFO_BUTTON02	0xffff0000	//Redistribute
 {			
 IDS_TEXTCLIENT_INC_003706			
 }
 
-TID_MMI_INFOPANGTIP_BUTTON01	0xffff0000	//다음
+TID_MMI_INFOPANGTIP_BUTTON01	0xffff0000	//Next
 {			
 IDS_TEXTCLIENT_INC_003707			
 }
 
-TID_MMI_INFOPANGTIP_BUTTON02	0xffff0000	//닫기
+TID_MMI_INFOPANGTIP_BUTTON02	0xffff0000	//Close
 {			
 IDS_TEXTCLIENT_INC_003708			
 }
 
-TID_MMI_UIBUTTON_BUTTON01	0xffff0000	//이전
+TID_MMI_UIBUTTON_BUTTON01	0xffff0000	//Previous
 {			
 IDS_TEXTCLIENT_INC_003709			
 }
 
-TID_MMI_UIBUTTON_BUTTON02	0xffff0000	//확인
+TID_MMI_UIBUTTON_BUTTON02	0xffff0000	//OK
 {			
 IDS_TEXTCLIENT_INC_003710			
 }
 
-TID_MMI_UIBUTTON_BUTTON03	0xffff0000	//취소
+TID_MMI_UIBUTTON_BUTTON03	0xffff0000	//Cancel
 {			
 IDS_TEXTCLIENT_INC_003711			
 }
 
-TID_MMI_TRADESYSTEM_ITEMREGISTADDMESSAGE	0xffff0000	//개수 확장을 위해선 장인의 계약서를 구매하여 사용해야 합니다.
+TID_MMI_TRADESYSTEM_ITEMREGISTADDMESSAGE	0xffff0000	//To expand the count, you must buy and use a Craftsman's Contract.
 {			
 IDS_TEXTCLIENT_INC_003712			
 }
 
-TID_MMI_UIEXPTOOLTIP		0xffff0000	//보유 경험치: %d  /  필요 경험치: %d
+TID_MMI_UIEXPTOOLTIP		0xffff0000	//EXP owned: %d / EXP required: %d
 {			
 IDS_TEXTCLIENT_INC_003713			
 }
 
-TID_MMI_TRADESYSTEM_ITEMSEARCHINCLUSION01		0xffff0000	//보유 경험치: %d  /  필요 경험치: %d
+TID_MMI_TRADESYSTEM_ITEMSEARCHINCLUSION01		0xffff0000	//EXP owned: %d / EXP required: %d
 {			
 IDS_TEXTCLIENT_INC_003714			
 }
 
-TID_MMI_TRADESYSTEM_ITEMSEARCHACCORD01		0xffff0000	//보유 경험치: %d  /  필요 경험치: %d
+TID_MMI_TRADESYSTEM_ITEMSEARCHACCORD01		0xffff0000	//EXP owned: %d / EXP required: %d
 {			
 IDS_TEXTCLIENT_INC_003715			
 }
 
-TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT01		0xffff0000	//일반 제련, 아이템 각성, 카드 피어싱, 접두 옵션만 추출 가능 합니다
+TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT01		0xffff0000	//Only normal refining, item awakening, card piercing, and prefix options can be extracted.
 {			
 IDS_TEXTCLIENT_INC_003716			
 }
-TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT02		0xffff0000	//등록된 %s 아이템으로부터 얻을 수 있는 옵션이 존재 하지 않습니다.
+TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT02		0xffff0000	//There are no options obtainable from the registered %s item.
 {			
 IDS_TEXTCLIENT_INC_003717			
 }
 
-TID_MMI_ELLDINPOTION_TEXT13		0xffff0000	//이미 등록된 아이템입니다.
+TID_MMI_ELLDINPOTION_TEXT13		0xffff0000	//This item is already registered.
 {			
 IDS_TEXTCLIENT_INC_003718			
 }
@@ -18306,470 +18306,470 @@ TID_MMI_TRADESYSTEM_ITEMNOTREGISTER01		0xffff0000	//
 IDS_TEXTCLIENT_INC_003736			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEYMENU		0xffff0000	//해피머니 교환
+TID_MMI_EVENT_2012HAPPYMONEYMENU		0xffff0000	//Happy Money Exchange
 {
 IDS_TEXTCLIENT_INC_003737			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_DESCRIPTION	0xffff0000	//안녕
+TID_MMI_EVENT_2012HAPPYMONEY_DESCRIPTION	0xffff0000	//Hello
 {
 IDS_TEXTCLIENT_INC_003738			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT01		0xffff0000	//10개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT01		0xffff0000	//10
 {
 IDS_TEXTCLIENT_INC_003739			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT02		0xffff0000	//50개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT02		0xffff0000	//50
 {
 IDS_TEXTCLIENT_INC_003740			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT03		0xffff0000	//100개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT03		0xffff0000	//100
 {
 IDS_TEXTCLIENT_INC_003741			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT04		0xffff0000	//300개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT04		0xffff0000	//300
 {
 IDS_TEXTCLIENT_INC_003742			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT05		0xffff0000	//500개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT05		0xffff0000	//500
 {
 IDS_TEXTCLIENT_INC_003743			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT06		0xffff0000	//1000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT06		0xffff0000	//1000
 {
 IDS_TEXTCLIENT_INC_003744			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT07		0xffff0000	//5000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT07		0xffff0000	//5000
 {
 IDS_TEXTCLIENT_INC_003745			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT08		0xffff0000	//5000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT08		0xffff0000	//5000
 {
 IDS_TEXTCLIENT_INC_003746			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT09		0xffff0000	//20000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT09		0xffff0000	//20000
 {
 IDS_TEXTCLIENT_INC_003747			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT10		0xffff0000	//20000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT10		0xffff0000	//20000
 {
 IDS_TEXTCLIENT_INC_003748			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT11		0xffff0000	//20000개
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT11		0xffff0000	//20000
 {
 IDS_TEXTCLIENT_INC_003749			
 }
 
-TID_MMI_EVENT_2012HAPPYMONEY_TEXT12		0xffff0000	//해피머니 추가
+TID_MMI_EVENT_2012HAPPYMONEY_TEXT12		0xffff0000	//Add Happy Money
 {
 IDS_TEXTCLIENT_INC_004412			
 }
 
-TID_MMI_POR_2012KAWIBAWIBO_DESCRIPTION		0xffff0000	//가위바위보 쿠폰이 필요하시다구요?
+TID_MMI_POR_2012KAWIBAWIBO_DESCRIPTION		0xffff0000	//Do you need a Rock Paper Scissors coupon?
 {
 IDS_TEXTCLIENT_INC_003750			
 }
 
-TID_MMI_POR_2012KAWIBAWIBO_TEXT01		0xffff0000	//호박 5개와 50,000페냐를 가위바위보 쿠폰으로 교환
+TID_MMI_POR_2012KAWIBAWIBO_TEXT01		0xffff0000	//Exchange 5 pumpkins and 50,000 Penya for a rock-paper-scissors coupon
 {
 IDS_TEXTCLIENT_INC_003751			
 }
 
-TID_MMI_POR_2012KAWIBAWIBOCUPONMENU		0xffff0000	//가위바위보 쿠폰 교환
+TID_MMI_POR_2012KAWIBAWIBOCUPONMENU		0xffff0000	//Rock Paper Scissors Coupon Exchange
 {
 IDS_TEXTCLIENT_INC_003752			
 }
 
-TID_MMI_DUNGEONCOOLTIME_TEXT01			0xffff0000	//아이템의 사용 횟수가 부족합니다. (남은 횟수: %s)
+TID_MMI_DUNGEONCOOLTIME_TEXT01			0xffff0000	//The item has too few uses left. (Remaining uses: %s)
 {
 IDS_TEXTCLIENT_INC_003753			
 }
 
-TID_MMI_DUNGEONCOOLTIME_TEXT02			0xffff0000	//초기화할 수 있는 인스턴스 던전이 존재하지 않습니다.
+TID_MMI_DUNGEONCOOLTIME_TEXT02			0xffff0000	//There is no instance dungeon that can be reset.
 {
 IDS_TEXTCLIENT_INC_003754			
 }
 
-TID_MMI_DUNGEONCOOLTIME_TEXT03			0xffff0000	//%d의 재입장 시간이 초기화 되었습니다. (남은 횟수: %s)
+TID_MMI_DUNGEONCOOLTIME_TEXT03			0xffff0000	//The re-entry time of %d has been reset. (Remaining count: %s)
 {
 IDS_TEXTCLIENT_INC_003755			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU			0xffff0000	//용왕의상 교환
+TID_MMI_SEAKINGLOOKCHANGEMENU			0xffff0000	//Dragon King Outfit Exchange
 {
 IDS_TEXTCLIENT_INC_003756			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_DESCRIPTION	0xffff0000	//기존의 용왕의상을 성별이 적용된 의상으로 교환해드립니다.
+TID_MMI_SEAKINGLOOKCHANGEMENU_DESCRIPTION	0xffff0000	//I will exchange your existing Dragon King outfits for gender-specific outfits.
 {
 IDS_TEXTCLIENT_INC_003757			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT01		0xffff0000	//파괴의 용왕 망토 -> 파괴의 용왕 망토(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT01		0xffff0000	//Destruction Dragon King Cloak -> Destruction Dragon King Cloak (M)
 {
 IDS_TEXTCLIENT_INC_003758			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT02		0xffff0000	//파괴의 용왕 망토 -> 파괴의 용왕 망토(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT02		0xffff0000	//Destruction Dragon King Cloak -> Destruction Dragon King Cloak (F)
 {
 IDS_TEXTCLIENT_INC_003759			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT03		0xffff0000	//신속한 용왕 망토 -> 신속한 용왕 망토(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT03		0xffff0000	//Swift Dragon King Cloak -> Swift Dragon King Cloak (M)
 {
 IDS_TEXTCLIENT_INC_003760			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT04		0xffff0000	//신속한 용왕 망토 -> 신속한 용왕 망토(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT04		0xffff0000	//Swift Dragon King Cloak -> Swift Dragon King Cloak (F)
 {
 IDS_TEXTCLIENT_INC_003761			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT05		0xffff0000	//전능한 용왕 망토 -> 전능한 용왕 망토(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT05		0xffff0000	//Omnipotent Dragon King Cloak -> Omnipotent Dragon King Cloak (M)
 {
 IDS_TEXTCLIENT_INC_003762			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT06		0xffff0000	//전능한 용왕 망토 -> 전능한 용왕 망토(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT06		0xffff0000	//Omnipotent Dragon King Cloak -> Omnipotent Dragon King Cloak (F)
 {
 IDS_TEXTCLIENT_INC_003763			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT07		0xffff0000	//파괴의 용왕 가면 -> 파괴의 용왕 가면(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT07		0xffff0000	//Destruction Dragon King Mask -> Destruction Dragon King Mask (M)
 {
 IDS_TEXTCLIENT_INC_003764			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT08		0xffff0000	//파괴의 용왕 가면 -> 파괴의 용왕 가면(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT08		0xffff0000	//Destruction Dragon King Mask -> Destruction Dragon King Mask (F)
 {
 IDS_TEXTCLIENT_INC_003765			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT09		0xffff0000	//신속한 용왕 가면 -> 신속한 용왕 가면(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT09		0xffff0000	//Swift Dragon King Mask -> Swift Dragon King Mask (M)
 {
 IDS_TEXTCLIENT_INC_003766			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT10		0xffff0000	//신속한 용왕 가면 -> 신속한 용왕 가면(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT10		0xffff0000	//Swift Dragon King Mask -> Swift Dragon King Mask (F)
 {
 IDS_TEXTCLIENT_INC_003767			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT11		0xffff0000	//전능한 용왕 가면 -> 전능한 용왕 가면(남)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT11		0xffff0000	//Omnipotent Dragon King Mask -> Omnipotent Dragon King Mask (M)
 {
 IDS_TEXTCLIENT_INC_003768			
 }
 
-TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT12		0xffff0000	//전능한 용왕 가면 -> 전능한 용왕 가면(여)
+TID_MMI_SEAKINGLOOKCHANGEMENU_TEXT12		0xffff0000	//Omnipotent Dragon King Mask -> Omnipotent Dragon King Mask (F)
 {
 IDS_TEXTCLIENT_INC_003769			
 }
 
-TID_MMI_DUNGEONCOOLTIME_TEXT04			0xffff0000	//%d의 재입장 시간이 초기화 되었습니다. (남은 횟수: %s)
+TID_MMI_DUNGEONCOOLTIME_TEXT04			0xffff0000	//The re-entry time of %d has been reset. (Remaining count: %s)
 {
 IDS_TEXTCLIENT_INC_003770			
 }
 
-TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01	0xffff0000	//각성 재굴림의 두루마리를 보유하고 있지 않습니다.
+TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT01	0xffff0000	//You do not have an Awakening Reroll Scroll.
 {
 IDS_TEXTCLIENT_INC_003771			
 }
-TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02	0xffff0000	//각성 옵션이 부여되지 않은 아이템은 등록할 수 없습니다.
+TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02	0xffff0000	//Items without an awakening option cannot be registered.
 {
 IDS_TEXTCLIENT_INC_003772			
 }
-TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03	0xffff0000	//각성 옵션이 2개 이상인 아이템만 등록 가능합니다.
+TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT03	0xffff0000	//Only items with 2 or more awakening options can be registered.
 {
 IDS_TEXTCLIENT_INC_003773			
 }
-TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01	0xffff0000	//%s %d 값이 %s %d 값으로 변경되었습니다.
+TID_MMI_RANDOMOPTIONRETRY_SUCCESSTEXT01	0xffff0000	//The %s %d value has been changed to the %s %d value.
 {
 IDS_TEXTCLIENT_INC_003774			
 }
-TID_MMI_MADRIGALGIFT_TEXT01	0xffff0000	//안씀
+TID_MMI_MADRIGALGIFT_TEXT01	0xffff0000	//Not used
 {
 IDS_TEXTCLIENT_INC_003775			
 }
-TID_MMI_MADRIGALGIFT_TEXT02	0xffff0000	//선물 포인트를 가득 채우면 %d 단계 보상 획득이 가능합니다. \n선물 포인트 획득 방법 및 상황 별 획득량
+TID_MMI_MADRIGALGIFT_TEXT02	0xffff0000	//When the gift points are completely filled, you can obtain the stage %d reward. \nHow to earn gift points and amounts earned in each situation
 {
 IDS_TEXTCLIENT_INC_003776	
 }
-TID_MMI_MADRIGALGIFT_TEXT03	0xffff0000	//현재 단계 : %d단계 \n
+TID_MMI_MADRIGALGIFT_TEXT03	0xffff0000	//Current stage: stage %d \n
 {
 IDS_TEXTCLIENT_INC_003777	
 }
-TID_MMI_MADRIGALGIFT_TEXT04	0xffff0000	//포인트 : %d%% / 100%% \n
+TID_MMI_MADRIGALGIFT_TEXT04	0xffff0000	//Points: %d%% / 100%% \n
 {
 IDS_TEXTCLIENT_INC_003778	
 }
-TID_MMI_MADRIGALGIFT_TEXT05	0xffff0000	//마드리갈의 선물은 %s입니다!
+TID_MMI_MADRIGALGIFT_TEXT05	0xffff0000	//Madrigal's gift is %s!
 {
 IDS_TEXTCLIENT_INC_003779	
 }
-TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04	0xffff0000	//각성 보호 된 아이템은 등록 할 수 없습니다.
+TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT04	0xffff0000	//Awakening-protected items cannot be registered.
 {
 IDS_TEXTCLIENT_INC_003780	
 }
-TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT05	0xffff0000	//소환 중인 리어펫은 각성 재굴림을 시도 할 수 없습니다.
+TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT05	0xffff0000	//A summoned Rear Pet cannot attempt an awakening reroll.
 {
 IDS_TEXTCLIENT_INC_003781	
 }
-TID_MMI_RANDOMOPTIONRETRY_STOP	0xffff0000	//정지
+TID_MMI_RANDOMOPTIONRETRY_STOP	0xffff0000	//Stop
 {
 IDS_TEXTCLIENT_INC_003782	
 }
-TID_MMI_PARTYSPEEDLEVELUP01	0xffff0000	//극단 성장의 두루마리를 정상적으로 사용하였습니다. 극단의 레벨이 40으로 극단 포인트가 일정량 지급됩니다.
+TID_MMI_PARTYSPEEDLEVELUP01	0xffff0000	//The Troupe Growth Scroll was used successfully. The troupe level becomes 40 and a certain amount of troupe points is granted.
 {
 IDS_TEXTCLIENT_INC_003783	
 }
-TID_MMI_PARTYPOINTFREE01	0xffff0000	//극단 포인트의 두루마리를 정상적으로 사용하였습니다. 일정 시간동안 무제한으로 극단 포인트 사용이 가능합니다.
+TID_MMI_PARTYPOINTFREE01	0xffff0000	//The Troupe Point Scroll was used successfully. You can use unlimited troupe points for a set time.
 {
 IDS_TEXTCLIENT_INC_003784	
 }
-TID_MMI_PARTYPOINTFREE02	0xffff0000	//극단 포인트의 두루마리를 이미 사용하고 있습니다. 모든 효과가 만료 된 후 재 사용하시길 바랍니다.
+TID_MMI_PARTYPOINTFREE02	0xffff0000	//You are already using a Troupe Point Scroll. Please use it again after all effects have expired.
 {
 IDS_TEXTCLIENT_INC_003785	
 }
-TID_MMI_MADRIGALGIFT_TEXT06		0xffff0000	//현재 단계 : %d 단계 / %d 레벨의 보상 \n
+TID_MMI_MADRIGALGIFT_TEXT06		0xffff0000	//Current stage: stage %d / reward for level %d \n
 {
 IDS_TEXTCLIENT_INC_003786
 }
-TID_MMI_MADRIGALGIFT_TEXT07		0xffff0000	//다음 단계 : %d 단계 / %d 레벨의 보상 \n
+TID_MMI_MADRIGALGIFT_TEXT07		0xffff0000	//Next stage: stage %d / reward for level %d \n
 {
 IDS_TEXTCLIENT_INC_003787
 }
-TID_MMI_MADRIGALGIFT_TEXT08		0xffff0000	//마우스 왼쪽 버튼을 클릭하여 %d 단계 보상을 받을 수 있습니다. \n보상 획득시 0단계로 초기화 됩니다.
+TID_MMI_MADRIGALGIFT_TEXT08		0xffff0000	//Left-click to receive the stage %d reward. \nThe stage resets to 0 when the reward is obtained.
 {
 IDS_TEXTCLIENT_INC_003788
 }
-TID_MMI_PARTYMASSAGEERROR01		0xffff0000	//극단장이 아닐 경우 해당 아이템이 사용이 불가능합니다.
+TID_MMI_PARTYMASSAGEERROR01		0xffff0000	//This item cannot be used unless you are the troupe leader.
 {
 IDS_TEXTCLIENT_INC_003789
 }
-TID_MMI_PARTYMASSAGEERROR02		0xffff0000	//극단에 소속되어 있지 않아 아이템 사용이 불가능합니다. 극단에 가입 후 아이템을 사용하시길 바랍니다.
+TID_MMI_PARTYMASSAGEERROR02		0xffff0000	//You cannot use the item because you do not belong to a troupe. Please join a troupe before using the item.
 {
 IDS_TEXTCLIENT_INC_003790
 }
-TID_MMI_MADRIGALGIFT_TEXT09		0xffff0000	//포인트가 부족하여 보상 아이템을 받을 수 없습니다.
+TID_MMI_MADRIGALGIFT_TEXT09		0xffff0000	//You cannot receive the reward item because you do not have enough points.
 {
 IDS_TEXTCLIENT_INC_003791
 }
-TID_MMI_MADRIGALGIFT_TEXT10		0xffff0000	//인벤토리의 공간이 부족하여 보상 아이템을 받을 수 없습니다. 공간 확보 후 다시 시도해 주십시오.
+TID_MMI_MADRIGALGIFT_TEXT10		0xffff0000	//You cannot receive the reward item because there is not enough space in your inventory. Please make space and try again.
 {
 IDS_TEXTCLIENT_INC_003792
 }
-TID_MMI_MADRIGALGIFT_TEXT11		0xffff0000	//마드리갈의 선물로 %d 페냐를 획득하셨습니다.
+TID_MMI_MADRIGALGIFT_TEXT11		0xffff0000	//You obtained %d Penya from Madrigal's gift.
 {
 IDS_TEXTCLIENT_INC_003793
 }
-TID_MMI_PENYAOVERFLOW		0xffff0000	//21억 페냐 이상을 소지할 수 없습니다.
+TID_MMI_PENYAOVERFLOW		0xffff0000	//You cannot hold more than 2.1 billion Penya.
 {
 IDS_TEXTCLIENT_INC_003794
 }
-TID_MMI_PARTYPOINTINFINITE		0xffff0000	//21억 페냐 이상을 소지할 수 없습니다.
+TID_MMI_PARTYPOINTINFINITE		0xffff0000	//You cannot hold more than 2.1 billion Penya.
 {
 IDS_TEXTCLIENT_INC_003795
 }
-TID_MMI_PARTYMASSAGEERROR03		0xffff0000	////극단 레벨이 40에 도달하여 사용할 수 없습니다.
+TID_MMI_PARTYMASSAGEERROR03		0xffff0000	////It cannot be used because the troupe level has reached 40.
 {
 IDS_TEXTCLIENT_INC_003796
 }
-TID_MMI_JOBGRADE_MASTER_TEXT		0xffff0000	////마스터
+TID_MMI_JOBGRADE_MASTER_TEXT		0xffff0000	////Master
 {
 IDS_TEXTCLIENT_INC_003797
 }
-TID_MMI_JOBGRADE_HERO_TEXT		0xffff0000	////히어로
+TID_MMI_JOBGRADE_HERO_TEXT		0xffff0000	////Hero
 {
 IDS_TEXTCLIENT_INC_003798
 }
-TID_MMI_FLYFFPIECE_TEXT01		0xffff0000	//%s아이템은 %s쿠폰 %d개가 소모됩니다. 교환할 경우 취소가 불가능 합니다. 교환 하시겠습니까?
+TID_MMI_FLYFFPIECE_TEXT01		0xffff0000	//The %s item costs %d %s coupons. Once exchanged, it cannot be canceled. Do you want to exchange?
 {
 IDS_TEXTCLIENT_INC_003799
 }
-TID_MMI_FLYFFPIECE_TEXT02		0xffff0000	//보유한 쿠폰이 부족하여 아이템을 교환할 수 없습니다.
+TID_MMI_FLYFFPIECE_TEXT02		0xffff0000	//You cannot exchange the item because you do not have enough coupons.
 {
 IDS_TEXTCLIENT_INC_003800
 }
-TID_MMI_FLYFFPIECE_TEXT03		0xffff0000	//레벨이 낮아 사용할 수 없습니다.
+TID_MMI_FLYFFPIECE_TEXT03		0xffff0000	//Your level is too low to use it.
 {
 IDS_TEXTCLIENT_INC_003801
 }
-TID_MMI_FLYFFPIECE_TEXT04		0xffff0000	//%s아이템이 우편으로 지급되었습니다.
+TID_MMI_FLYFFPIECE_TEXT04		0xffff0000	//The %s item was delivered by mail.
 {
 IDS_TEXTCLIENT_INC_003802
 }
-TID_MMI_FLYFFPIECE_TEXT05		0xffff0000	//%s아이템 교환이 완료되었습니다.
+TID_MMI_FLYFFPIECE_TEXT05		0xffff0000	//The %s item exchange is complete.
 {
 IDS_TEXTCLIENT_INC_003803
 }
-TID_MMI_FLYFFPIECE_TEXT06		0xffff0000	//프리프 조각 버닝타임 시작~~!!
+TID_MMI_FLYFFPIECE_TEXT06		0xffff0000	//Flyff piece burning time start!!
 {
 IDS_TEXTCLIENT_INC_003804
 }
-TID_MMI_FLYFFPIECE_TEXT07		0xffff0000	//프리프 조각 버닝타임 종료~~!!
+TID_MMI_FLYFFPIECE_TEXT07		0xffff0000	//Flyff piece burning time end!!
 {
 IDS_TEXTCLIENT_INC_003805
 }
-TID_MMI_SEAKINGMASKCHANGEMENU			0xffff0000	//용왕 가면(남) 옵션 교환
+TID_MMI_SEAKINGMASKCHANGEMENU			0xffff0000	//Dragon King Mask (M) Option Exchange
 {
 IDS_TEXTCLIENT_INC_003806
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_DESCRIPTION	0xffff0000	//용왕 가면의 옵션을 원하는 성능으로 교환해드립니다. \n파괴 : 치명타 추가 피해 +5%, 추가 HP율 +10% \n신속 : 치명타 추가 피해 +5%, 공격 속도 +5% \n전능 : 올 스탯 +5%, 근거리 공격의 벌럭률 +5%
+TID_MMI_SEAKINGMASKCHANGEMENU_DESCRIPTION	0xffff0000	//We will exchange the Dragon King Mask's option for the performance you want. \nDestruction: Critical Damage +5%, Extra HP Rate +10% \nSwift: Critical Damage +5%, Attack Speed +5% \nAlmighty: All Stats +5%, Melee Block Rate +5%
 {
 IDS_TEXTCLIENT_INC_003807
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT01		0xffff0000	//파괴의 용왕 가면(남)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT01		0xffff0000	//Destruction Dragon King Mask (M) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003808
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT02		0xffff0000	//파괴의 용왕 가면(남)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT02		0xffff0000	//Destruction Dragon King Mask (M) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003809
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT03		0xffff0000	//파괴의 용왕 가면(남)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT03		0xffff0000	//Destruction Dragon King Mask (M) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003810
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT04		0xffff0000	//신속한 용왕 가면(남)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT04		0xffff0000	//Swift Dragon King Mask (M) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003811
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT05		0xffff0000	//신속한 용왕 가면(남)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT05		0xffff0000	//Swift Dragon King Mask (M) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003812
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT06		0xffff0000	//신속한 용왕 가면(남)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT06		0xffff0000	//Swift Dragon King Mask (M) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003813
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT07		0xffff0000	//전능한 용왕 가면(남)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT07		0xffff0000	//Almighty Dragon King Mask (M) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003814
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT08		0xffff0000	//전능한 용왕 가면(남)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT08		0xffff0000	//Almighty Dragon King Mask (M) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003815
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_TEXT09		0xffff0000	//전능한 용왕 가면(남)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_TEXT09		0xffff0000	//Almighty Dragon King Mask (M) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003816
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1			0xffff0000	//용왕 가면(여) 옵션 교환
+TID_MMI_SEAKINGMASKCHANGEMENU_1			0xffff0000	//Dragon King Mask (F) Option Exchange
 {
 IDS_TEXTCLIENT_INC_003817
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_DESCRIPTION	0xffff0000	//용왕 가면의 옵션을 원하는 성능으로 교환해드립니다. \n파괴 : 치명타 추가 피해 +5%, 추가 HP율 +10% \n신속 : 치명타 추가 피해 +5%, 공격 속도 +5% \n전능 : 올 스탯 +5%, 근거리 공격의 벌럭률 +5%
+TID_MMI_SEAKINGMASKCHANGEMENU_1_DESCRIPTION	0xffff0000	//We will exchange the Dragon King Mask's option for the performance you want. \nDestruction: Critical Damage +5%, Extra HP Rate +10% \nSwift: Critical Damage +5%, Attack Speed +5% \nAlmighty: All Stats +5%, Melee Block Rate +5%
 {
 IDS_TEXTCLIENT_INC_003818
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT01		0xffff0000	//파괴의 용왕 가면(여)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT01		0xffff0000	//Destruction Dragon King Mask (F) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003819
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT02		0xffff0000	//파괴의 용왕 가면(여)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT02		0xffff0000	//Destruction Dragon King Mask (F) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003820
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT03		0xffff0000	//파괴의 용왕 가면(여)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT03		0xffff0000	//Destruction Dragon King Mask (F) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003821
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT04		0xffff0000	//신속한 용왕 가면(여)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT04		0xffff0000	//Swift Dragon King Mask (F) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003822
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT05		0xffff0000	//신속한 용왕 가면(여)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT05		0xffff0000	//Swift Dragon King Mask (F) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003823
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT06		0xffff0000	//신속한 용왕 가면(여)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT06		0xffff0000	//Swift Dragon King Mask (F) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003824
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT07		0xffff0000	//전능한 용왕 가면(여)	(파괴 -> 신속)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT07		0xffff0000	//Almighty Dragon King Mask (F) (Destruction -> Swift)
 {
 IDS_TEXTCLIENT_INC_003825
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT08		0xffff0000	//전능한 용왕 가면(여)	(신속 -> 전능)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT08		0xffff0000	//Almighty Dragon King Mask (F) (Swift -> Almighty)
 {
 IDS_TEXTCLIENT_INC_003826
 }
-TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT09		0xffff0000	//전능한 용왕 가면(여)	(전능 -> 파괴)
+TID_MMI_SEAKINGMASKCHANGEMENU_1_TEXT09		0xffff0000	//Almighty Dragon King Mask (F) (Almighty -> Destruction)
 {
 IDS_TEXTCLIENT_INC_003827
 }
-TID_MMI_FLYFFCOUPONSHOP_TEXT01		0xffff0000	//FLY FOR FUN !! 쿠폰 샵에 오신걸 환영합니다.
+TID_MMI_FLYFFCOUPONSHOP_TEXT01		0xffff0000	//FLY FOR FUN !! Welcome to the Coupon Shop.
 {
 IDS_TEXTCLIENT_INC_003828
 }
-TID_MMI_FLYFFCOUPONSHOP_TEXT02		0xffff0000	//쿠폰을 통해 성별과 직업에 어울리는 아이템으로 교환할 수 있습니다.
+TID_MMI_FLYFFCOUPONSHOP_TEXT02		0xffff0000	//You can exchange coupons for items suited to your gender and class.
 {
 IDS_TEXTCLIENT_INC_003829
 }
-TID_MMI_FLYFFCOUPONSHOP_TEXT03		0xffff0000	//목록에서 원하는 아이템을 선택해보세요!
+TID_MMI_FLYFFCOUPONSHOP_TEXT03		0xffff0000	//Select the item you want from the list!
 {
 IDS_TEXTCLIENT_INC_003830
 }
-TID_MMI_FLYFFCOUPONSHOP_LOADING		0xffff0000	//아이템 리스트를 불러오는 중입니다. 잠시만 기다려주세요.
+TID_MMI_FLYFFCOUPONSHOP_LOADING		0xffff0000	//Loading the item list. Please wait a moment.
 {
 IDS_TEXTCLIENT_INC_003831
 }
-TID_MMI_FLYFFCOUPONSHOP			0xffff0000	//프리프 쿠폰 샵
+TID_MMI_FLYFFCOUPONSHOP			0xffff0000	//Flyff Coupon Shop
 {
 IDS_TEXTCLIENT_INC_003832
 }
-TID_MMI_FLYFFPIECE_CHANGE		0xffff0000	//프리프 쿠폰 교환
+TID_MMI_FLYFFPIECE_CHANGE		0xffff0000	//Flyff Coupon Exchange
 {
 IDS_TEXTCLIENT_INC_003833
 }
-TID_MMI_FLYFFPIECE_CHANGE_DESCRIPTION	0xffff0000	//프리프 조각을 쿠폰으로 교환해드립니다. \nFLY 쿠폰 : F, L, Y 조각 1개씩 소모 \nFOR 쿠폰 : F, O, R 조각 1개씩 소모 \nFUN 쿠폰 : F, U, N 조각 1개씩 소모
+TID_MMI_FLYFFPIECE_CHANGE_DESCRIPTION	0xffff0000	//I will exchange Flyff pieces for coupons. \nFLY coupon: uses 1 each of F, L, Y pieces \nFOR coupon: uses 1 each of F, O, R pieces \nFUN coupon: uses 1 each of F, U, N pieces
 {
 IDS_TEXTCLIENT_INC_003834
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT01	0xffff0000	//FLY 쿠폰 1개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT01	0xffff0000	//Exchange 1 FLY coupon
 {
 IDS_TEXTCLIENT_INC_003835
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT02	0xffff0000	//FOR 쿠폰 1개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT02	0xffff0000	//Exchange 1 FOR coupon
 {
 IDS_TEXTCLIENT_INC_003836
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT03	0xffff0000	//FUN 쿠폰 1개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT03	0xffff0000	//Exchange 1 FUN coupon
 {
 IDS_TEXTCLIENT_INC_003837
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT04	0xffff0000	//FLY 쿠폰 50개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT04	0xffff0000	//Exchange 50 FLY coupons
 {
 IDS_TEXTCLIENT_INC_003838
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT05	0xffff0000	//FOR 쿠폰 50개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT05	0xffff0000	//Exchange 50 FOR coupons
 {
 IDS_TEXTCLIENT_INC_003839
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT06	0xffff0000	//FUN 쿠폰 50개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT06	0xffff0000	//Exchange 50 FUN coupons
 {
 IDS_TEXTCLIENT_INC_003840
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT07	0xffff0000	//FLY 쿠폰 100개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT07	0xffff0000	//Exchange 100 FLY coupons
 {
 IDS_TEXTCLIENT_INC_003841
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT08	0xffff0000	//FOR 쿠폰 100개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT08	0xffff0000	//Exchange 100 FOR coupons
 {
 IDS_TEXTCLIENT_INC_003842
 }
-TID_MMI_FLYFFPIECE_CHANGE_TEXT09	0xffff0000	//FUN 쿠폰 100개 교환
+TID_MMI_FLYFFPIECE_CHANGE_TEXT09	0xffff0000	//Exchange 100 FUN coupons
 {
 IDS_TEXTCLIENT_INC_003843
 }
@@ -18789,15 +18789,15 @@ TID_MMI_FLYFFCOUPONSHOP_TEXT05		0xffff0000	//
 {
 IDS_TEXTCLIENT_INC_003847
 }
-TID_MMI_NOTSALETOVENDORTEXT01		0xffff0000	//상점판매불가
+TID_MMI_NOTSALETOVENDORTEXT01		0xffff0000	//Cannot sell to shop
 {
 IDS_TEXTCLIENT_INC_003848
 }
-TID_MMI_NOTSALETOVENDORTEXT02		0xffff0000	//상점에 판매할 수 없는 아이템 입니다.
+TID_MMI_NOTSALETOVENDORTEXT02		0xffff0000	//This item cannot be sold to a shop.
 {
 IDS_TEXTCLIENT_INC_003849
 }
-TID_MMI_GUILDHOUSERENTALSUCCESS		0xffff0000	//길드 하우스 유지비 입금이 완료되었습니다.
+TID_MMI_GUILDHOUSERENTALSUCCESS		0xffff0000	//The guild house upkeep deposit is complete.
 {
 IDS_TEXTCLIENT_INC_003850
 }
@@ -19013,158 +19013,158 @@ TID_MMI_VISGROUP_FOREVERCASTINGLV2		0xffff0000	//
 {
 IDS_TEXTCLIENT_INC_003903
 }
-TID_MMI_MUSICFESTIVALETC							0xffff0000	//음표 아이템으로 보상아이템 교환
+TID_MMI_MUSICFESTIVALETC							0xffff0000	//Exchange reward items with music note items
 {
 IDS_TEXTCLIENT_INC_003904
 }
-TID_MMI_MUSICFESTIVALGUITAR							0xffff0000	//플라미의 기타를 은하수 기타로 교환
+TID_MMI_MUSICFESTIVALGUITAR							0xffff0000	//Exchange Flami's Guitar for Milky Way Guitar
 {
 IDS_TEXTCLIENT_INC_003905
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_DESCRIPTION			0xffff0000	//음표 아이템으로 보상아이템 교환
+TID_MMI_MUSICFESTIVALETC_CHANGE_DESCRIPTION			0xffff0000	//Exchange reward items with music note items
 {
 IDS_TEXTCLIENT_INC_003906
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT01				0xffff0000	//노란음표 5개 -> 고급 텔레포트 지도 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT01				0xffff0000	//5 yellow notes -> 1 Advanced Teleport Map
 {
 IDS_TEXTCLIENT_INC_003907
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT02				0xffff0000	//노란음표 15개 -> 카드 번들 상자 1개			
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT02				0xffff0000	//15 yellow notes -> 1 Card Bundle Box			
 {
 IDS_TEXTCLIENT_INC_003908
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT03				0xffff0000	//빨간음표 5개 -> 용사의 보물 상자 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT03				0xffff0000	//5 red notes -> 1 Hero's Treasure Chest
 {
 IDS_TEXTCLIENT_INC_003909
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT04				0xffff0000	//빨간음표 15개 -> 2급 일반 텔레포터 이용권 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT04				0xffff0000	//15 red notes -> 1 Grade 2 Normal Teleporter Pass
 {
 IDS_TEXTCLIENT_INC_003910
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT05				0xffff0000	//파란음표 5개 -> 두루마리 상자 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT05				0xffff0000	//5 blue notes -> 1 Scroll Box
 {
 IDS_TEXTCLIENT_INC_003911
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT06				0xffff0000	//파란음표 15개 -> 물약 번들 상자 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT06				0xffff0000	//15 blue notes -> 1 Potion Bundle Box
 {
 IDS_TEXTCLIENT_INC_003912
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT07				0xffff0000	//초록음표 5개 -> 댄싱 펫 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT07				0xffff0000	//5 green notes -> 1 Dancing Pet
 {
 IDS_TEXTCLIENT_INC_003913
 }
-TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT08				0xffff0000	//초록음표 15개 -> 리어펫 부활의 두루마리(S) 1개
+TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT08				0xffff0000	//15 green notes -> 1 Rear Pet Resurrection Scroll (S)
 {
 IDS_TEXTCLIENT_INC_003914
 }
-TID_MMI_MUSICFESTIVALGUITAR_CHANGE_DESCRIPTION		0xffff0000	//플라미의 기타로 은하수 기타 교환
+TID_MMI_MUSICFESTIVALGUITAR_CHANGE_DESCRIPTION		0xffff0000	//Exchange Flami's Guitar for a Milky Way Guitar
 {
 IDS_TEXTCLIENT_INC_003915
 }
-TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01			0xffff0000	//플라미의 기타 1개 -> 은하수 기타 1개
+TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01			0xffff0000	//1 Flami's Guitar -> 1 Milky Way Guitar
 {
 IDS_TEXTCLIENT_INC_003916
 }
-TID_MMI_ITEMDRAGDROPERRORMESSAGE			0xffff0000	//인벤토리에 소지하고 있는 아이템만 이용할 수 있습니다.
+TID_MMI_ITEMDRAGDROPERRORMESSAGE			0xffff0000	//Only items held in the inventory can be used.
 {
 IDS_TEXTCLIENT_INC_003917
 }
-//해외 제련 이벤트(12.07.31 ~ 12.09.25)
-TID_MMI_SUMMERENCHANTEVENTMENU		0xffff0000	//	베가의 빛으로 아이템 교환
+//Overseas Refine Event (12.07.31 ~ 12.09.25)
+TID_MMI_SUMMERENCHANTEVENTMENU		0xffff0000	//	Exchange Items with Vega's Light
 {			
 IDS_TEXTCLIENT_INC_003918
 }
-TID_MMI_SUMMERENCHANTEVENTMENU_DESCRIPTION		0xffff0000	//	제련된 베가의 빛으로 보상 아이템으로 교환할 수 있습니다.
+TID_MMI_SUMMERENCHANTEVENTMENU_DESCRIPTION		0xffff0000	//	You can exchange refined Vega's Light for reward items.
 {			
 IDS_TEXTCLIENT_INC_003925
 }
 
-//미국 길드전 이벤트(12.07.25 ~ 12.08.28)
-TID_MMI_ENGGUILDEVENTARMOR		0xffff0000	//	블루칩으로 방어구 박스 교환
+//USA Guild War Event (12.07.25 ~ 12.08.28)
+TID_MMI_ENGGUILDEVENTARMOR		0xffff0000	//	Exchange armor boxes for Blue Chips
 {			
 IDS_TEXTCLIENT_INC_003919
 }
-TID_MMI_ENGGUILDEVENTARMOR_DESCRIPTION		0xffff0000	//	블루칩으로 좋은 방어구 박스를 교환할 수 있습니다.
+TID_MMI_ENGGUILDEVENTARMOR_DESCRIPTION		0xffff0000	//	You can exchange Blue Chips for a good armor box.
 {			
 IDS_TEXTCLIENT_INC_003920
 }
-TID_MMI_ENGGUILDEVENTWEA		0xffff0000	//	블루칩으로 방어구 박스 교환
+TID_MMI_ENGGUILDEVENTWEA		0xffff0000	//	Exchange armor boxes for Blue Chips
 {			
 IDS_TEXTCLIENT_INC_003921
 }
-TID_MMI_ENGGUILDEVENTWEA_DESCRIPTION		0xffff0000	//	블루칩으로 좋은 방어구 박스를 교환할 수 있습니다.
+TID_MMI_ENGGUILDEVENTWEA_DESCRIPTION		0xffff0000	//	You can exchange Blue Chips for a good armor box.
 {			
 IDS_TEXTCLIENT_INC_003922
 }
-TID_MMI_ENGGUILDEVENTGCHIP		0xffff0000	//	블루칩으로 방어구 박스 교환
+TID_MMI_ENGGUILDEVENTGCHIP		0xffff0000	//	Exchange armor boxes for Blue Chips
 {			
 IDS_TEXTCLIENT_INC_003923
 }
-TID_MMI_ENGGUILDEVENTGCHIP_DESCRIPTION		0xffff0000	//	블루칩으로 좋은 방어구 박스를 교환할 수 있습니다.
+TID_MMI_ENGGUILDEVENTGCHIP_DESCRIPTION		0xffff0000	//	You can exchange Blue Chips for a good armor box.
 {			
 IDS_TEXTCLIENT_INC_003924
 }
-TID_MMI_EXCHANGEAMOUNT_TITLE			0xffff0000	//아이템 교환 개수 입력
+TID_MMI_EXCHANGEAMOUNT_TITLE			0xffff0000	//Enter item exchange count
 {
 IDS_TEXTCLIENT_INC_003926
 }
-TID_MMI_EXCHANGEAMOUNT_TEXT				0xffff0000	//몇개를 교환 하시겠습니까?
+TID_MMI_EXCHANGEAMOUNT_TEXT				0xffff0000	//How many do you want to exchange?
 {
 IDS_TEXTCLIENT_INC_003927
 }
-TID_MMI_EXCHANGEAMOUNT_MESSAGE			0xffff0000	//재료 아이템이 부족하여 교환 할 수 없습니다.
+TID_MMI_EXCHANGEAMOUNT_MESSAGE			0xffff0000	//You cannot exchange because you lack the material items.
 {
 IDS_TEXTCLIENT_INC_003928
 }
-TID_MMI_BUBBLEPOINTTOOLTIP			0xffff0000	//버블 포인트 충전량 : %d%%
+TID_MMI_BUBBLEPOINTTOOLTIP			0xffff0000	//Bubble point charge: %d%%
 {
 IDS_TEXTCLIENT_INC_003929
 }
-TID_MMI_ITEMUSE					0xffff0000	//아이템 사용 확인
+TID_MMI_ITEMUSE					0xffff0000	//Item use confirmation
 {
 IDS_TEXTCLIENT_INC_003930
 }
-TID_MMI_NEWINVEN02				0xffff0000	//착용 장비
+TID_MMI_NEWINVEN02				0xffff0000	//Equipped gear
 {
 IDS_TEXTCLIENT_INC_003931
 }
-TID_MMI_STATDICE			0xffff0000	//스탯 주사위를 사용하면 STR, STA, DEX, INT 의 4 스탯이 랜덤으로 조정됩니다. \n계속하시겠습니까?
+TID_MMI_STATDICE			0xffff0000	//Using the stat dice randomly adjusts the 4 stats STR, STA, DEX, INT. \nDo you want to continue?
 {
 IDS_TEXTCLIENT_INC_003932
 }
-TID_MMI_STATDICE_RESET			0xffff0000	//스탯 주사위를 통해 랜덤으로 조정된 스탯이 초기화 됩니다. \n계속하시겠습니까?
+TID_MMI_STATDICE_RESET			0xffff0000	//Stats randomly adjusted by the stat dice will be reset. \nDo you want to continue?
 {
 IDS_TEXTCLIENT_INC_003933
 }
-TID_MMI_DONOTUSE_STATDICE			0xffff0000	//현재 기본 스탯 상태이므로 주사위 스탯 초기화가 불가능합니다.
+TID_MMI_DONOTUSE_STATDICE			0xffff0000	//Your stats are currently at the default state, so the dice stat reset is not possible.
 {
 IDS_TEXTCLIENT_INC_003934
 }
-TID_MMI_CHRISTMAS_BEARDOLL			0xffff0000	//곰인형교환
+TID_MMI_CHRISTMAS_BEARDOLL			0xffff0000	//Teddy Bear Exchange
 {
 IDS_TEXTCLIENT_INC_003935
 }
-TID_MMI_CHRISTMAS_BEARDOLL_DESCRIPTION			0xffff0000	//곰인형과 염료를 가져오시면 곰인형을 염색해드려요
+TID_MMI_CHRISTMAS_BEARDOLL_DESCRIPTION			0xffff0000	//Bring a teddy bear and dye and I will dye the teddy bear for you
 {
 IDS_TEXTCLIENT_INC_003936
 }
-TID_MMI_CHRISTMAS_BEARDOLL_COND01			0xffff0000	//파란색 염료 1개, 온전한 곰인형 -> 파란색 곰인형
+TID_MMI_CHRISTMAS_BEARDOLL_COND01			0xffff0000	//1 blue dye, intact teddy bear -> blue teddy bear
 {
 IDS_TEXTCLIENT_INC_003937
 }
-TID_MMI_CHRISTMAS_BEARDOLL_COND02			0xffff0000	//노란색 염료 1개, 온전한 곰인형 -> 노란색 곰인형
+TID_MMI_CHRISTMAS_BEARDOLL_COND02			0xffff0000	//1 yellow dye, intact teddy bear -> yellow teddy bear
 {
 IDS_TEXTCLIENT_INC_003938
 }
-TID_MMI_CHRISTMAS_BEARDOLL_COND03			0xffff0000	//분홍색 염료 1개, 온전한 곰인형 -> 분홍색 곰인형
+TID_MMI_CHRISTMAS_BEARDOLL_COND03			0xffff0000	//1 pink dye, intact teddy bear -> pink teddy bear
 {
 IDS_TEXTCLIENT_INC_003939
 }
-TID_MMI_CHRISTMAS_SNOW_GOLD			0xffff0000	//황금눈의 결정 교환
+TID_MMI_CHRISTMAS_SNOW_GOLD			0xffff0000	//Golden Eye Crystal Exchange
 {
 IDS_TEXTCLIENT_INC_003940
 }
-TID_MMI_CHRISTMAS_SNOW_GOLD_DESCRIPTION			0xffff0000	//황금눈의 결정과 마법가루를 가져오시면 아이템을 드려요
+TID_MMI_CHRISTMAS_SNOW_GOLD_DESCRIPTION			0xffff0000	//Bring a Golden Eye Crystal and Magic Dust and I will give you an item
 {
 IDS_TEXTCLIENT_INC_003941
 }
@@ -19204,11 +19204,11 @@ TID_MMI_CHRISTMAS_SNOW_GOLD_COND09			0xffff0000	//
 {
 IDS_TEXTCLIENT_INC_003950
 }
-TID_MMI_CHRISTMASENCHANTEVENT			0xffff0000	//캔디케인 제련 이벤트
+TID_MMI_CHRISTMASENCHANTEVENT			0xffff0000	//Candy Cane Refining Event
 {
 IDS_TEXTCLIENT_INC_003951
 }
-TID_MMI_CHRISTMASENCHANTEVENT_DESCRIPTION			0xffff0000	//제련된 켄디캐인을 보상아이템으로 교환할 수 있습니다.
+TID_MMI_CHRISTMASENCHANTEVENT_DESCRIPTION			0xffff0000	//You can exchange a refined Candy Cane for a reward item.
 {
 IDS_TEXTCLIENT_INC_003952
 }
@@ -19334,7 +19334,7 @@ TID_MMI_MUSICFESTIVALETC_CHANGE_TEXT16				0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003982
 }
-// 할로윈 이벤트 교환 메뉴
+// Halloween event exchange menu
 TID_MMI_HALLOWEEN_EVENT_2014						0xffff0000
 {
 	IDS_TEXTCLIENT_INC_003984
@@ -19636,37 +19636,37 @@ TID_MMI_MADRIGAL_TOUR_EXCHANGE_TEXT_02			0xffff0000
 {
 	IDS_TEXTCLIENT_INC_004012
 }
-TID_MMI_BARUNA_ULTIMATETRANS			0xffffffff //바루나 얼터멋 변환
+TID_MMI_BARUNA_ULTIMATETRANS			0xffffffff //Baruna Ultimate Conversion
 {
 	IDS_TEXTCLIENT_INC_004013
 }
 
-TID_MMI_CARD_UPGRADE			0xffffffff // 카드 업그레이드
+TID_MMI_CARD_UPGRADE			0xffffffff // Card Upgrade
 {
 	IDS_TEXTCLIENT_INC_004014
 }
-TID_GAME_INVENTORY_ALIGN_TOOL			0xffffffff // 아이템을 정렬합니다.
+TID_GAME_INVENTORY_ALIGN_TOOL			0xffffffff // Sorts the items.
 {
 	IDS_TEXTCLIENT_INC_004015
 }
-TID_MMI_CARDUPGRADE_FAILTEXT01		0xffff0000	//	카드 업그레이드에 실패하여 등록된 %s 가 파괴 되었습니다.
+TID_MMI_CARDUPGRADE_FAILTEXT01		0xffff0000	//	The card upgrade failed and the registered %s was destroyed.
 {			
 	IDS_TEXTCLIENT_INC_004016			
 }			
-TID_MMI_CARDUPGRADE_FAILTEXT02		0xffff0000	//	카드 업그레이드에 실패하였습니다.
+TID_MMI_CARDUPGRADE_FAILTEXT02		0xffff0000	//	The card upgrade failed.
 {			
 	IDS_TEXTCLIENT_INC_004017			
 }			
-TID_MMI_CARDUPGRADE_SUCCESSTEXT01		0xffff0000	//	카드 업그레이드에 성공하였습니다!
+TID_MMI_CARDUPGRADE_SUCCESSTEXT01		0xffff0000	//	The card upgrade succeeded!
 {			
 	IDS_TEXTCLIENT_INC_004018			
 }
-TID_GAME_DAILYQUEST_COMPLETE		0xffff0000	//	이미 일일 퀘스트를 완료하였습니다.
+TID_GAME_DAILYQUEST_COMPLETE		0xffff0000	//	You have already completed the daily quest.
 {
 	IDS_TEXTCLIENT_INC_004019			
 }
 
-TID_MMI_COLLECT03		0xffff0000	//	카드 조각 교환
+TID_MMI_COLLECT03		0xffff0000	//	Exchange Card Fragments
 {
 	IDS_TEXTCLIENT_INC_004020	
 }
@@ -21064,7 +21064,7 @@ TID_DIAG_EAC_DISCONNECT		0xffffffff
 	IDS_TEXTCLIENT_INC_004344
 }	
 
-TID_MMI_FLYCOIN_CASH_COSTUME		0xffff0000	// 프리프 코인
+TID_MMI_FLYCOIN_CASH_COSTUME		0xffff0000	// Prep Coin
 {			
 	IDS_TEXTCLIENT_INC_004345		
 }			
@@ -21701,7 +21701,7 @@ TID_MMI_HALLOWEENQUEEN_PH_05		0xffffffff
 	IDS_TEXTCLIENT_INC_004499
 }		
 
-TID_MMI_CHIRSTMASPH_1	0xffff0000	// 필리핀 2019 크리스마스 교환
+TID_MMI_CHIRSTMASPH_1	0xffff0000	// Philippines 2019 Christmas Exchange
 {	
 	IDS_TEXTCLIENT_INC_004504
 }	
@@ -21777,7 +21777,7 @@ TID_GAME_SEALCHAR_USED_VIPBUFF	0xffffffff
 	IDS_TEXTCLIENT_INC_004520
 }
 
-TID_MMI_TWNEWSERVER1	0xffff0000	// 대만 신규 서버 이벤트
+TID_MMI_TWNEWSERVER1	0xffff0000	// Taiwan New Server Event
 {		
 	IDS_TEXTCLIENT_INC_004521	
 }		
@@ -22056,7 +22056,7 @@ TID_MMI_GROWGREEN_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004587
 }	
 
-TID_MMI_WEDDING	0xffff0000	// 2020 웨딩 이벤트
+TID_MMI_WEDDING	0xffff0000	// 2020 Wedding Event
 {	
 	IDS_TEXTCLIENT_INC_004588
 }	
@@ -22069,7 +22069,7 @@ TID_MMI_WEDDING_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004590
 }	
 
-TID_MMI_SUMMER	0xffff0000	// 2020 웨딩 이벤트
+TID_MMI_SUMMER	0xffff0000	// 2020 Wedding Event
 {	
 	IDS_TEXTCLIENT_INC_004591
 }	
@@ -22082,7 +22082,7 @@ TID_MMI_SUMMER_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004593
 }	
 
-TID_MMI_TWNEWSERVER2_15	0xffffffff	// 대만 OMG 이벤트 2탄
+TID_MMI_TWNEWSERVER2_15	0xffffffff	// Taiwan OMG event part 2
 {	
 	IDS_TEXTCLIENT_INC_004594
 }	
@@ -22143,7 +22143,7 @@ TID_MMI_TWNEWSERVER2_29	0xffffffff
 	IDS_TEXTCLIENT_INC_004608
 }	
 
-TID_MMI_TREASUREPH	0xffff0000	// 필리핀 해적 이벤트
+TID_MMI_TREASUREPH	0xffff0000	// Philippines Pirate Event
 {	
 	IDS_TEXTCLIENT_INC_004609
 }	
@@ -22156,7 +22156,7 @@ TID_MMI_TREASUREPH_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004611
 }	
 
-TID_MMI_OCTORBERPH_2_10		0xffffffff	// 필리핀 추가 출석 이벤트
+TID_MMI_OCTORBERPH_2_10		0xffffffff	// Philippines Additional Attendance Event
 {		
 	IDS_TEXTCLIENT_INC_004612	
 }		
@@ -22181,7 +22181,7 @@ TID_MMI_OCTORBERPH_2_15		0xffffffff
 	IDS_TEXTCLIENT_INC_004617	
 }		
 
-TID_MMI_DEVILARMOR	0xffff0000	// 데몬 아머 교환
+TID_MMI_DEVILARMOR	0xffff0000	// Demon Armor Exchange
 {		
 	IDS_TEXTCLIENT_INC_004618	
 }		
@@ -22254,7 +22254,7 @@ TID_MMI_DEVILARMOR_17	0xffffffff
 	IDS_TEXTCLIENT_INC_004635	
 }		
 
-TID_MMI_DRAGONWINGVIP	0xffff0000	// VIP 교환 메뉴
+TID_MMI_DRAGONWINGVIP	0xffff0000	// VIP exchange menu
 {		
 	IDS_TEXTCLIENT_INC_004636	
 }		
@@ -22531,7 +22531,7 @@ TID_MMI_DEVILCLOAK_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004701
 }	
 
-TID_MMI_NINJAEVE	0xffff0000	// 필리핀 닌자 이벤트
+TID_MMI_NINJAEVE	0xffff0000	// Philippines Ninja Event
 {	
 	IDS_TEXTCLIENT_INC_004702
 }	
@@ -22544,7 +22544,7 @@ TID_MMI_NINJAEVE_02	0xffffffff
 	IDS_TEXTCLIENT_INC_004704
 }	
 
-TID_MMI_CHRISTMAS_EVENT_2020				0xffff0000	// 2020 크리스마스 제련
+TID_MMI_CHRISTMAS_EVENT_2020				0xffff0000	// 2020 Christmas Refine
 {				
 	IDS_TEXTCLIENT_INC_004705			
 }				
@@ -22557,16 +22557,16 @@ TID_MMI_CHRISTMAS_EVENT_2020_TEXT_01				0xffff0000
 	IDS_TEXTCLIENT_INC_004707			
 }				
 
-TID_MMI_VISGROUP_GUILDPVP_LV1		0xffff0000	// PVP 비스 레벨1
+TID_MMI_VISGROUP_GUILDPVP_LV1		0xffff0000	// PVP Vis Level 1
 {
 	IDS_TEXTCLIENT_INC_004708
 }
-TID_MMI_VISGROUP_GUILDPVP_LV2		0xffff0000	// PVP 비스 레벨2
+TID_MMI_VISGROUP_GUILDPVP_LV2		0xffff0000	// PVP Vis Level 2
 {
 	IDS_TEXTCLIENT_INC_004709
 }
 
-TID_MMI_GUILDWIN_COIN		0xffff0000	// 길드 대전 우승 코인
+TID_MMI_GUILDWIN_COIN		0xffff0000	// Guild War Victory Coin
 {		
 	IDS_TEXTCLIENT_INC_004710	
 }		
@@ -22607,7 +22607,7 @@ TID_MMI_GUILDWIN_COIN_TEXT08		0xffffffff
 	IDS_TEXTCLIENT_INC_004719	
 }		
 		
-TID_MMI_GUILD_COIN_NEW		0xffff0000	// 길드 대전 신규 보상
+TID_MMI_GUILD_COIN_NEW		0xffff0000	// Guild War New Rewards
 {		
 	IDS_TEXTCLIENT_INC_004720	
 }		
@@ -22680,7 +22680,7 @@ TID_MMI_GUILD_COIN_NEW_TEXT16		0xffffffff
 	IDS_TEXTCLIENT_INC_004737	
 }		
 
-TID_MMI_TEDDYBEAR		0xffff0000	// 크리스마스 이벤트 교환
+TID_MMI_TEDDYBEAR		0xffff0000	// Christmas Event Exchange
 {		
 	IDS_TEXTCLIENT_INC_004738	
 }		
@@ -22784,7 +22784,7 @@ TID_MMI_NANA_02		0xffffffff
 	IDS_TEXTCLIENT_INC_004761	
 }		
 
-TID_MMI_BORAEGG_EVENT		0xffff0000	// 보라 검투사 이벤트 메뉴
+TID_MMI_BORAEGG_EVENT		0xffff0000	// Bora Gladiator Event Menu
 {		
 	IDS_TEXTCLIENT_INC_004762	
 }		
@@ -22894,7 +22894,7 @@ TID_MMI_BORAEGG_EVENT_TEXT_20		0xffffffff
 	IDS_TEXTCLIENT_INC_004783	
 }		
 
-TID_MMI_BORARING_EVENT		0xffff0000	// 보라 검투사 이벤트 메뉴
+TID_MMI_BORARING_EVENT		0xffff0000	// Bora Gladiator Event Menu
 {		
 	IDS_TEXTCLIENT_INC_004784	
 }		
@@ -22909,7 +22909,7 @@ TID_MMI_BORARING_EVENT_02		0xffffffff
 	IDS_TEXTCLIENT_INC_004786
 }		
 
-TID_MMI_FAIRY_EVENT		0xffff0000	// 필리핀 요정 이벤트
+TID_MMI_FAIRY_EVENT		0xffff0000	// Philippines Fairy Event
 {			
 	IDS_TEXTCLIENT_INC_004787		
 }			
@@ -22924,7 +22924,7 @@ TID_MMI_FAIRY_EVENT_02		0xffffffff
 	IDS_TEXTCLIENT_INC_004789		
 }			
 
-TID_MMI_BORAJAPAN_EVENT		0xffff0000	// 보라 일본 오픈 이벤트 메뉴
+TID_MMI_BORAJAPAN_EVENT		0xffff0000	// Bora Japan Open Event Menu
 {			
 	IDS_TEXTCLIENT_INC_004790		
 }			
@@ -23179,7 +23179,7 @@ TID_MMI_TAIWANOPEN_TEXT_08		0xffffffff
 	IDS_TEXTCLIENT_INC_004840	
 }		
 
-TID_MMI_ELF_EVENT		0xffff0000	// 필리핀 엘프 이벤트
+TID_MMI_ELF_EVENT		0xffff0000	// Philippines Elf Event
 {			
 	IDS_TEXTCLIENT_INC_004841		
 }			
@@ -23194,7 +23194,7 @@ TID_MMI_ELF_EVENT_02		0xffffffff
 	IDS_TEXTCLIENT_INC_004843		
 }			
 
-TID_MMI_TAIWANOPEN_TEXT_09	0xffffffff	// 대만 OBT 꿈의 코인
+TID_MMI_TAIWANOPEN_TEXT_09	0xffffffff	// Taiwan OBT Dream Coin
 {	
 	IDS_TEXTCLIENT_INC_004840
 }	
@@ -23249,7 +23249,7 @@ TID_ERROR_FLYFF_NO_ACCOUNT	0xffffffff
 	IDS_TEXTCLIENT_INC_004851	
 }
 
-TID_MMI_STAR_EVENT		0xffff0000	// 2021 칠석 이벤트
+TID_MMI_STAR_EVENT		0xffff0000	// 2021 Qixi Event
 {			
 	IDS_TEXTCLIENT_INC_004852		
 }			
@@ -23264,7 +23264,7 @@ TID_MMI_STAR_EVENT_02		0xffffffff
 	IDS_TEXTCLIENT_INC_004854		
 }	
 
-TID_MMI_LITA_EVENT		0xffff0000	// 사랑의 바람 이벤트
+TID_MMI_LITA_EVENT		0xffff0000	// Wind of Love Event
 {			
 	IDS_TEXTCLIENT_INC_004855		
 }			
@@ -23284,7 +23284,7 @@ TID_MMI_PHMERGE		0xffff0000
 	IDS_TEXTCLIENT_INC_004858	
 }		
 		
-TID_MMI_PHMERGE_TEXT		0xffffffff	// 필리핀 통합 이벤트
+TID_MMI_PHMERGE_TEXT		0xffffffff	// Philippines Integrated Event
 {		
 	IDS_TEXTCLIENT_INC_004859	
 }		
@@ -23424,7 +23424,7 @@ TID_MMI_PHMERGE_TEXT_27		0xffffffff
 	IDS_TEXTCLIENT_INC_004886	
 }		
 
-TID_MMI_MOONCAKE_EVENT		0xffff0000	// 대만 월병 이벤트
+TID_MMI_MOONCAKE_EVENT		0xffff0000	// Taiwan Mooncake Event
 {			
 	IDS_TEXTCLIENT_INC_004887		
 }			

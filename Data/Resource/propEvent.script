@@ -3,7 +3,7 @@ Event	500
 {
 	Title
 	{
-		LANG_KOR	발렌타인 2007
+		LANG_KOR Valentine 2007
 		LANG_USA
 		LANG_PHP
 		LANG_ID
@@ -25,7 +25,7 @@ Event	500
 }
 */
 
-Event	531	// 출첵 이벤트			
+Event	531	// Attendance Check Event			
 {					
 	Title				
 	{				

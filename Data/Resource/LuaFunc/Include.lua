@@ -23,7 +23,7 @@ function include( strFile )
 		
 	local file = io.tmpfile()  -- create an empty temporary file
 	file:write( script )	
-	--fh:flush()  -- 문제가 생기면 주석을 풀어보도록 
+	--fh:flush() -- uncomment if a problem occurs 
 	file:seek( "set" )
 		
 	for line in file:lines() do				

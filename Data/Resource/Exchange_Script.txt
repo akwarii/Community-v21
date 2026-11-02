@@ -1,8 +1,8 @@
-//PAY 에 기입하는 보상 아이템의 확률 뒤에 2를 넣으면 귀속으로 지급(생략가능)
+//Putting 2 after the probability of a reward item written in PAY gives it as soulbound (can be omitted)
 
-MMI_EVENT_MAY //5월 이벤트
+MMI_EVENT_MAY //May Event
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_EVENT_MAY_TEXT01
@@ -10,300 +10,300 @@ MMI_EVENT_MAY //5월 이벤트
 		TID_GAME_EVENT_MAY_TEXT03
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_EVENT_MAY_COND01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND01_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND01_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND01_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND01_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_RID_RID_STI_BIKE2	1	1000000
 		}
 	}						
 
 	SET	TID_GAME_EVENT_MAY_COND02
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND02_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND02_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND02_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND02_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	15000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	15000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_JEW_EAR_DEFEARRING06	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND03
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND03_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND03_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND03_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND03_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	11300
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	11300
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_JEW_RIN_METEOFY		1	1000000
 		}
 	}	
 
 	SET	TID_GAME_EVENT_MAY_COND04
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND04_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND04_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND04_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND04_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	7500
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	7500
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_BXMFROG01	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND04_01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND04_01_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND04_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND04_01_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND04_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	7500
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	7500
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_BXFFROG01	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND05
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND05_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND05_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND05_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND05_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	5300
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	5300
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_PET_SOCCERBALL	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND06
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND06_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND06_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND06_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND06_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_EVENT_MAY_COND07
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND07_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND07_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND07_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON01	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND08
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND08_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND08_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND08_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND08_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3800
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON02	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_EVENT_MAY_COND09
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND09_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND09_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND09_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND09_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	750
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	750
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_PARTYSUMMON	1	1000000
 		}
 	}		
 
 	SET	TID_GAME_EVENT_MAY_COND10
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND10_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND10_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND10_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND10_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	380
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	380
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_ADDMAGIC		1	333333
 			II_SYS_SYS_SCR_CRITICALBONUS	1	333333
 			II_SYS_SYS_SCR_MPMAX		1	333334
@@ -312,81 +312,81 @@ MMI_EVENT_MAY //5월 이벤트
 
 	SET	TID_GAME_EVENT_MAY_COND11
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND11_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND11_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND11_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND11_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	230
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	230
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BXFIRECRACKER	1	1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_MAY_COND12
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND12_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND12_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND12_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND12_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	150
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	150
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_WINGS	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_EVENT_MAY_COND13
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND13_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND13_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND13_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND13_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	80
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	80
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_GM_DIS_CROWNIBLIS	1	333333
 			II_SYS_SYS_GM_DIS_CROWNSHADE	1	333333
 			II_SYS_SYS_GM_DIS_CROWNBUBBLE	1	333334
@@ -395,27 +395,27 @@ MMI_EVENT_MAY //5월 이벤트
 
 	SET	TID_GAME_EVENT_MAY_COND14
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_MAY_COND14_SUCCESS // 성공
-			TID_GAME_EVENT_MAY_COND14_FAIL // 실패
+			TID_GAME_EVENT_MAY_COND14_SUCCESS // Success
+			TID_GAME_EVENT_MAY_COND14_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	40
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	40
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAG_TRI_GOODBYEBOMB	1	1000000
 		}
 	}		
@@ -423,7 +423,7 @@ MMI_EVENT_MAY //5월 이벤트
 
 MMI_COLLECT01
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_COLLECT_TEXT01
@@ -431,242 +431,242 @@ MMI_COLLECT01
 		TID_GAME_COLLECT_TEXT03
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_COLLECT_COND01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND01_SUCCESS // 성공
-			TID_GAME_COLLECT_COND01_FAIL // 실패
+			TID_GAME_COLLECT_COND01_SUCCESS // Success
+			TID_GAME_COLLECT_COND01_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPCLOUD	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPCLOUD	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_CLOUDBOX          1     1000000
 		}
 	}						
 
 	SET	TID_GAME_COLLECT_COND02
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND02_SUCCESS // 성공
-			TID_GAME_COLLECT_COND02_FAIL // 실패
+			TID_GAME_COLLECT_COND02_SUCCESS // Success
+			TID_GAME_COLLECT_COND02_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPORICHALCUM    10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPORICHALCUM    10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ORICHALCUM01           1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND03
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND03_SUCCESS // 성공
-			TID_GAME_COLLECT_COND03_FAIL // 실패
+			TID_GAME_COLLECT_COND03_SUCCESS // Success
+			TID_GAME_COLLECT_COND03_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPMOONSTONE    10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPMOONSTONE    10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_MOONSTONE		1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND04
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND04_SUCCESS // 성공
-			TID_GAME_COLLECT_COND04_FAIL // 실패
+			TID_GAME_COLLECT_COND04_SUCCESS // Success
+			TID_GAME_COLLECT_COND04_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPTOPAZ	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPTOPAZ	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_TOPAZ	        1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND05
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND05_SUCCESS // 성공
-			TID_GAME_COLLECT_COND05_FAIL // 실패
+			TID_GAME_COLLECT_COND05_SUCCESS // Success
+			TID_GAME_COLLECT_COND05_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPRUBY	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPRUBY	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_RUBY    	1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND06
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND06_SUCCESS // 성공
-			TID_GAME_COLLECT_COND06_FAIL // 실패
+			TID_GAME_COLLECT_COND06_SUCCESS // Success
+			TID_GAME_COLLECT_COND06_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPSAPPHIRE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPSAPPHIRE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_SAPPHIRE      	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND07
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND07_SUCCESS // 성공
-			TID_GAME_COLLECT_COND07_FAIL // 실패
+			TID_GAME_COLLECT_COND07_SUCCESS // Success
+			TID_GAME_COLLECT_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPEMERALD	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPEMERALD	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_EMERALD	        1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND08
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND08_SUCCESS // 성공
-			TID_GAME_COLLECT_COND08_FAIL // 실패
+			TID_GAME_COLLECT_COND08_SUCCESS // Success
+			TID_GAME_COLLECT_COND08_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPDIAMOND	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPDIAMOND	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_DIAMOND       	1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND34
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND34_SUCCESS // 성공
-			TID_GAME_COLLECT_COND34_FAIL // 실패
+			TID_GAME_COLLECT_COND34_SUCCESS // Success
+			TID_GAME_COLLECT_COND34_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPTOPAZ	3
 			II_SYS_SYS_SCR_SCRAPRUBY	3
 			II_SYS_SYS_SCR_SCRAPSAPPHIRE	2
 			II_SYS_SYS_SCR_SCRAPEMERALD	2
 			II_SYS_SYS_SCR_SCRAPDIAMOND	1
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPTOPAZ	3
@@ -675,172 +675,172 @@ MMI_COLLECT01
 			II_SYS_SYS_SCR_SCRAPEMERALD	2
 			II_SYS_SYS_SCR_SCRAPDIAMOND	1
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_GEM_GEM_RISISGEM      	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND35				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND35_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND35_FAIL // 실패			
+			TID_GAME_COLLECT_COND35_SUCCESS // Success			
+			TID_GAME_COLLECT_COND35_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_GARNET	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_GARNET	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_GARNET	1	1000000	
 		}				
 	}					
 						
 	SET	TID_GAME_COLLECT_COND36				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND36_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND36_FAIL // 실패			
+			TID_GAME_COLLECT_COND36_SUCCESS // Success			
+			TID_GAME_COLLECT_COND36_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_TURQUOISE	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_TURQUOISE	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_TURQUOISE	1	1000000	
 		}				
 	}					
 						
 	SET	TID_GAME_COLLECT_COND37				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND37_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND37_FAIL // 실패			
+			TID_GAME_COLLECT_COND37_SUCCESS // Success			
+			TID_GAME_COLLECT_COND37_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_AQUAMARINE	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_AQUAMARINE	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_AQUAMARINE	1	1000000	
 		}				
 	}					
 						
 	SET	TID_GAME_COLLECT_COND38				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND38_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND38_FAIL // 실패			
+			TID_GAME_COLLECT_COND38_SUCCESS // Success			
+			TID_GAME_COLLECT_COND38_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_AMETHYST	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_AMETHYST	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_AMETHYST	1	1000000	
 		}				
 	}					
 						
 	SET	TID_GAME_COLLECT_COND39				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND39_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND39_FAIL // 실패			
+			TID_GAME_COLLECT_COND39_SUCCESS // Success			
+			TID_GAME_COLLECT_COND39_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_GEN_MAT_ELE_CURRENTDUST	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_GEN_MAT_ELE_CURRENTDUST	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_LIGHTNINGSTONE	1	1000000	
 		}				
 	}					
 						
 	SET	TID_GAME_COLLECT_COND40				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND40_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND40_FAIL // 실패			
+			TID_GAME_COLLECT_COND40_SUCCESS // Success			
+			TID_GAME_COLLECT_COND40_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_SCRAPORICHALCUM02	10		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_SCRAPORICHALCUM02	10		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ORICHALCUM02		1	1000000	
 		}				
 	}					
@@ -848,22 +848,22 @@ MMI_COLLECT01
 
 	SET	TID_GAME_COLLECT_COND41				
 	{					
-		//메시지 내용				
+		//Message content				
 		RESULTMSG				
 		{				
-			TID_GAME_COLLECT_COND41_SUCCESS // 성공			
-			TID_GAME_COLLECT_COND41_FAIL // 실패			
+			TID_GAME_COLLECT_COND41_SUCCESS // Success			
+			TID_GAME_COLLECT_COND41_FAIL // Failure			
 		}				
-		//조건				
+		//Condition				
 		CONDITION				
 		{				
-			//아이템 ID		갯수	
+			//Item ID Count	
 			II_SYS_SYS_SCR_SANDDUST	3		
 			II_SYS_SYS_SCR_MUD	3		
 			II_SYS_SYS_SCR_TONIC	3		
 			II_SYS_SYS_SCR_NEUTRALIZINGAGENT	3		
 		}				
-		//삭제				
+		//Delete				
 		REMOVE				
 		{				
 			II_SYS_SYS_SCR_SANDDUST	3		
@@ -871,10 +871,10 @@ MMI_COLLECT01
 			II_SYS_SYS_SCR_TONIC	3		
 			II_SYS_SYS_SCR_NEUTRALIZINGAGENT	3		
 		}				
-		//지급	지급갯수			
+		//Payout Payout count			
 		PAY	1			
 		{				
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_GOODSOIL	1	1000000	
 		}				
 	}					
@@ -883,7 +883,7 @@ MMI_COLLECT01
 
 MMI_COLLECT02
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_COLLECT_TEXT01
@@ -891,408 +891,408 @@ MMI_COLLECT02
 		TID_GAME_COLLECT_TEXT03
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_COLLECT_COND09
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND09_SUCCESS // 성공
-			TID_GAME_COLLECT_COND09_FAIL // 실패
+			TID_GAME_COLLECT_COND09_SUCCESS // Success
+			TID_GAME_COLLECT_COND09_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPSPARK	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPSPARK	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_SPARK             1     1000000
 		}
 	}						
 
 	SET	TID_GAME_COLLECT_COND10
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND10_SUCCESS // 성공
-			TID_GAME_COLLECT_COND10_FAIL // 실패
+			TID_GAME_COLLECT_COND10_SUCCESS // Success
+			TID_GAME_COLLECT_COND10_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPTHUNDER    10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPTHUNDER    10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_THUNDER           1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND11
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND11_SUCCESS // 성공
-			TID_GAME_COLLECT_COND11_FAIL // 실패
+			TID_GAME_COLLECT_COND11_SUCCESS // Success
+			TID_GAME_COLLECT_COND11_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPLIGHTING    10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPLIGHTING    10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_LIGHTING		1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND12
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND12_SUCCESS // 성공
-			TID_GAME_COLLECT_COND12_FAIL // 실패
+			TID_GAME_COLLECT_COND12_SUCCESS // Success
+			TID_GAME_COLLECT_COND12_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPSAND	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPSAND	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_SAND	        1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND13
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND13_SUCCESS // 성공
-			TID_GAME_COLLECT_COND13_FAIL // 실패
+			TID_GAME_COLLECT_COND13_SUCCESS // Success
+			TID_GAME_COLLECT_COND13_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPMOUNTAIN	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPMOUNTAIN	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_MOUNTAIN    	1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND14
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND14_SUCCESS // 성공
-			TID_GAME_COLLECT_COND14_FAIL // 실패
+			TID_GAME_COLLECT_COND14_SUCCESS // Success
+			TID_GAME_COLLECT_COND14_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPEARTHQUAKE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPEARTHQUAKE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_EARTHQUAKE      	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND15
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND15_SUCCESS // 성공
-			TID_GAME_COLLECT_COND15_FAIL // 실패
+			TID_GAME_COLLECT_COND15_SUCCESS // Success
+			TID_GAME_COLLECT_COND15_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPCANDLE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPCANDLE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_CANDLE	        1	1000000
 		}
 	}
 
 	SET	TID_GAME_COLLECT_COND16
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND16_SUCCESS // 성공
-			TID_GAME_COLLECT_COND16_FAIL // 실패
+			TID_GAME_COLLECT_COND16_SUCCESS // Success
+			TID_GAME_COLLECT_COND16_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPMAGMA	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPMAGMA	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_MAGMA       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND17
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND17_SUCCESS // 성공
-			TID_GAME_COLLECT_COND17_FAIL // 실패
+			TID_GAME_COLLECT_COND17_SUCCESS // Success
+			TID_GAME_COLLECT_COND17_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPVOLCANO	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPVOLCANO	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_VOLCANO       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND18
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND18_SUCCESS // 성공
-			TID_GAME_COLLECT_COND18_FAIL // 실패
+			TID_GAME_COLLECT_COND18_SUCCESS // Success
+			TID_GAME_COLLECT_COND18_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPBREEZE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPBREEZE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_BREEZE      	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND19
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND19_SUCCESS // 성공
-			TID_GAME_COLLECT_COND19_FAIL // 실패
+			TID_GAME_COLLECT_COND19_SUCCESS // Success
+			TID_GAME_COLLECT_COND19_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPSTORM	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPSTORM	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_STORM       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND20
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND20_SUCCESS // 성공
-			TID_GAME_COLLECT_COND20_FAIL // 실패
+			TID_GAME_COLLECT_COND20_SUCCESS // Success
+			TID_GAME_COLLECT_COND20_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPVACCUM	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPVACCUM	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_VACCUM       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND21
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND21_SUCCESS // 성공
-			TID_GAME_COLLECT_COND21_FAIL // 실패
+			TID_GAME_COLLECT_COND21_SUCCESS // Success
+			TID_GAME_COLLECT_COND21_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPRAIN	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPRAIN	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_RAIN       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND22
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND22_SUCCESS // 성공
-			TID_GAME_COLLECT_COND22_FAIL // 실패
+			TID_GAME_COLLECT_COND22_SUCCESS // Success
+			TID_GAME_COLLECT_COND22_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPFLOOD	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPFLOOD	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_FLOOD       	1	1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND23
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND23_SUCCESS // 성공
-			TID_GAME_COLLECT_COND23_FAIL // 실패
+			TID_GAME_COLLECT_COND23_SUCCESS // Success
+			TID_GAME_COLLECT_COND23_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAPOCEAN	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAPOCEAN	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_OCEAN       	1	1000000
 		}
 	}	
@@ -1300,91 +1300,91 @@ MMI_COLLECT02
 
 MMI_PET_RES01
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_PETRES_TEXT01
 		TID_GAME_PETRES_TEXT02
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_PETRES_COND01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_PETRES_COND01_SUCCESS // 성공
-			TID_GAME_PETRES_COND01_FAIL // 실패
+			TID_GAME_PETRES_COND01_SUCCESS // Success
+			TID_GAME_PETRES_COND01_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_QUE_PETRESURRECTION01_S	3
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_QUE_PETRESURRECTION01_S	3
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_QUE_PETRESURRECTION02_S	1     1000000
 		}
 	}						
 
 	SET	TID_GAME_PETRES_COND02
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_PETRES_COND02_SUCCESS // 성공
-			TID_GAME_PETRES_COND02_FAIL // 실패
+			TID_GAME_PETRES_COND02_SUCCESS // Success
+			TID_GAME_PETRES_COND02_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_QUE_PETRESURRECTION01_A	3
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_QUE_PETRESURRECTION01_A	3
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_QUE_PETRESURRECTION02_A	1	1000000
 		}
 	}
 
 	SET	TID_GAME_PETRES_COND03
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_PETRES_COND03_SUCCESS // 성공
-			TID_GAME_PETRES_COND03_FAIL // 실패
+			TID_GAME_PETRES_COND03_SUCCESS // Success
+			TID_GAME_PETRES_COND03_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_QUE_PETRESURRECTION01_B	3
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_QUE_PETRESURRECTION01_B	3
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_QUE_PETRESURRECTION02_B	1	1000000
 		}
 	}
@@ -1392,64 +1392,64 @@ MMI_PET_RES01
 
 MMI_EVENT_HAPPY_TWN
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_EVENT_HAPPY_TWN_TEXT01
 		TID_GAME_EVENT_HAPPY_TWN_TEXT02
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND01_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND01_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND01_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND01_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	50000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	50000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_RID_RID_BOR_RIDINGCLOUD02	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_USA_COND02
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_USA_COND02_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_USA_COND02_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_USA_COND02_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_USA_COND02_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_ARM_S_CLO_CLO_GAIA	1     1000000
 		}
 	}
@@ -1457,351 +1457,351 @@ MMI_EVENT_HAPPY_TWN
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND03
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND03_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND03_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND03_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND03_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	25000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	25000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_JEW_RIN_METEOFY	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND04
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND04_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND04_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND04_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND04_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	22000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	22000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_PET_PENGUIN		1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND05
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND05_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND05_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND05_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND05_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	20000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	20000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_BXMVAMPIRE01	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND06
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND06_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND06_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND06_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND06_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	20000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	20000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_BXFVAMPIRE01	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND07
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_HAIRCHANGE	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND08
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_FACEOFFFREE	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND09
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND09_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND09_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND09_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND09_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	5000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	5000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ORICHALCUM01_1	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND10
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND10_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND10_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND10_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND10_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_MOONSTONE_1	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND11
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND11_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND11_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND11_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND11_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1500
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1500
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_WARP_COUPLERING	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND12
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND12_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND12_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND12_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND12_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND13
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND13_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND13_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND13_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND13_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON01	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND14
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND14_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND14_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND14_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND14_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON02	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND15
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND15_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND15_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND15_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND15_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	250
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	250
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_WINGS	1     1000000
 		}
 	}
@@ -1809,306 +1809,306 @@ MMI_EVENT_HAPPY_TWN
 
 MMI_EVENT_HAPPY_USA
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_EVENT_HAPPY_TWN_TEXT01
 		TID_GAME_EVENT_HAPPY_TWN_TEXT02
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND01
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND01_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND01_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND01_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND01_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	50000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	50000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_RID_RID_BOR_RIDINGCLOUD02	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_USA_COND02
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_USA_COND02_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_USA_COND02_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_USA_COND02_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_USA_COND02_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	30000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_ARM_S_CLO_CLO_GAIA	1     1000000
 		}
 	}
 	SET	TID_GAME_EVENT_HAPPY_USA_COND07
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_USA_COND07_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_USA_COND07_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_HAIRCHANGE	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND08
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND07_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND07_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	8000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_SCR_FACEOFFFREE	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND09
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND09_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND09_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND09_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND09_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ORICHALCUM01_1	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND10
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND10_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND10_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND10_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND10_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	3000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_MOONSTONE_1	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND11
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND11_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND11_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND11_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND11_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1500
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1500
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_WARP_COUPLERING	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND12
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND12_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND12_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND12_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND12_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND13
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND13_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND13_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND13_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND13_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON01	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND14
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND14_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND14_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND14_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND14_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	1000
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_BALLOON02	1     1000000
 		}
 	}
 
 	SET	TID_GAME_EVENT_HAPPY_TWN_COND15
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_EVENT_HAPPY_TWN_COND15_SUCCESS // 성공
-			TID_GAME_EVENT_HAPPY_TWN_COND15_FAIL // 실패
+			TID_GAME_EVENT_HAPPY_TWN_COND15_SUCCESS // Success
+			TID_GAME_EVENT_HAPPY_TWN_COND15_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_EVE_HAPPYMONEY01	250
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_EVE_HAPPYMONEY01	250
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_SYS_SYS_EVE_WINGS	1     1000000
 		}
 	}
@@ -2121,7 +2121,7 @@ MMI_EXCHANGE_ARMORCARD
 		TID_EXCHANGE_ARMORCARD_TEXT01
 	}
 
-	// 볼케이노 2%_>3%
+	// Volcano 2%_>3%
 	SET	TID_EXCHANGE_ARMORCARD_COND01_1
 	{
 		RESULTMSG
@@ -2144,7 +2144,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
    
-	// 볼케이노 3%_>4%
+	// Volcano 3%_>4%
 	SET	TID_EXCHANGE_ARMORCARD_COND01_2
 	{
 		RESULTMSG
@@ -2167,7 +2167,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-    // 볼케이노 4%_>7%
+    // Volcano 4%_>7%
 	SET	TID_EXCHANGE_ARMORCARD_COND01_3
 	{
 		RESULTMSG
@@ -2190,7 +2190,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
     
-	// 오션 2%_>3%
+	// Ocean 2%_>3%
 	SET	TID_EXCHANGE_ARMORCARD_COND02_1
 	{
 		RESULTMSG
@@ -2213,7 +2213,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
    
-	// 오션 3%_>4%
+	// Ocean 3%_>4%
 	SET	TID_EXCHANGE_ARMORCARD_COND02_2
 	{
 		RESULTMSG
@@ -2236,7 +2236,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-    // 오션 4%_>7%
+    // Ocean 4%_>7%
 	SET	TID_EXCHANGE_ARMORCARD_COND02_3
 	{
 		RESULTMSG
@@ -2259,7 +2259,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
     
-	// 라이트닝 2%_>3%
+	// Lightning 2%_>3%
 	SET	TID_EXCHANGE_ARMORCARD_COND03_1
 	{
 		RESULTMSG
@@ -2282,7 +2282,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
    
-	// 라이트닝 3%_>4%
+	// Lightning 3%_>4%
 	SET	TID_EXCHANGE_ARMORCARD_COND03_2
 	{
 		RESULTMSG
@@ -2305,7 +2305,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-    // 라이트닝 4%_>7%
+    // Lightning 4%_>7%
 	SET	TID_EXCHANGE_ARMORCARD_COND03_3
 	{
 		RESULTMSG
@@ -2328,7 +2328,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
     
-	// 바큠 2%_>3%
+	// Vacuum 2%_>3%
 	SET	TID_EXCHANGE_ARMORCARD_COND04_1
 	{
 		RESULTMSG
@@ -2351,7 +2351,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
    
-	// 바큠 3%_>4%
+	// Vacuum 3%_>4%
 	SET	TID_EXCHANGE_ARMORCARD_COND04_2
 	{
 		RESULTMSG
@@ -2374,7 +2374,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-    // 바큠 4%_>7%
+    // Vacuum 4%_>7%
 	SET	TID_EXCHANGE_ARMORCARD_COND04_3
 	{
 		RESULTMSG
@@ -2397,7 +2397,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-	// 어스퀘이크 2%_>3%
+	// Earthquake 2%_>3%
 	SET	TID_EXCHANGE_ARMORCARD_COND05_1
 	{
 		RESULTMSG
@@ -2420,7 +2420,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
    
-	// 어스퀘이크 3%_>4%
+	// Earthquake 3%_>4%
 	SET	TID_EXCHANGE_ARMORCARD_COND05_2
 	{
 		RESULTMSG
@@ -2443,7 +2443,7 @@ MMI_EXCHANGE_ARMORCARD
 		}
 	}
 
-    // 어스퀘이크 4%_>7%
+    // Earthquake 4%_>7%
 	SET	TID_EXCHANGE_ARMORCARD_COND05_3
 	{
 		RESULTMSG
@@ -2474,7 +2474,7 @@ MMI_EXCHANGE_WEAPONCARD
 		TID_EXCHANGE_WEAPONCARD_TEXT01
 	}
 
-	// 캔들 D->C
+	// Candle D->C
 	SET	TID_EXCHANGE_WEAPONCARD_COND01_1
 	{
 		RESULTMSG
@@ -2497,7 +2497,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
    
-	// 캔들 C->B
+	// Candle C->B
 	SET	TID_EXCHANGE_WEAPONCARD_COND01_2
 	{
 		RESULTMSG
@@ -2520,7 +2520,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-    // 캔들B->A
+    // Candle B->A
 	SET	TID_EXCHANGE_WEAPONCARD_COND01_3
 	{
 		RESULTMSG
@@ -2543,7 +2543,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
     
-	// 레인 D->C
+	// Rain D->C
 	SET	TID_EXCHANGE_WEAPONCARD_COND02_1
 	{
 		RESULTMSG
@@ -2566,7 +2566,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
    
-	// 레인C->B
+	// Rain C->B
 	SET	TID_EXCHANGE_WEAPONCARD_COND02_2
 	{
 		RESULTMSG
@@ -2589,7 +2589,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-    // 레인 B->A
+    // Rain B->A
 	SET	TID_EXCHANGE_WEAPONCARD_COND02_3
 	{
 		RESULTMSG
@@ -2612,7 +2612,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
     
-	// 스파크 D->C
+	// Spark D->C
 	SET	TID_EXCHANGE_WEAPONCARD_COND03_1
 	{
 		RESULTMSG
@@ -2635,7 +2635,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
    
-	// 스파크 C->B
+	// Spark C->B
 	SET	TID_EXCHANGE_WEAPONCARD_COND03_2
 	{
 		RESULTMSG
@@ -2658,7 +2658,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-    // 스파크 B->A
+    // Spark B->A
 	SET	TID_EXCHANGE_WEAPONCARD_COND03_3
 	{
 		RESULTMSG
@@ -2681,7 +2681,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
     
-	// 브리즈 D->C
+	// Breeze D->C
 	SET	TID_EXCHANGE_WEAPONCARD_COND04_1
 	{
 		RESULTMSG
@@ -2704,7 +2704,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
    
-	// 브리즈 C->B
+	// Breeze C->B
 	SET	TID_EXCHANGE_WEAPONCARD_COND04_2
 	{
 		RESULTMSG
@@ -2727,7 +2727,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-    // 브리즈 B->A
+    // Breeze B->A
 	SET	TID_EXCHANGE_WEAPONCARD_COND04_3
 	{
 		RESULTMSG
@@ -2750,7 +2750,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-	// 쌘드 D->C
+	// Sand D->C
 	SET	TID_EXCHANGE_WEAPONCARD_COND05_1
 	{
 		RESULTMSG
@@ -2773,7 +2773,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
    
-	// 쌘드 C->B
+	// Sand C->B
 	SET	TID_EXCHANGE_WEAPONCARD_COND05_2
 	{
 		RESULTMSG
@@ -2796,7 +2796,7 @@ MMI_EXCHANGE_WEAPONCARD
 		}
 	}
 
-    // 쌘드 B->A
+    // Sand B->A
 	SET	TID_EXCHANGE_WEAPONCARD_COND05_3
 	{
 		RESULTMSG
@@ -2820,7 +2820,7 @@ MMI_EXCHANGE_WEAPONCARD
 	}    
 }
 
-MMI_FASHION_PHP //패션 쿠폰 이벤트(필리핀)
+MMI_FASHION_PHP //Fashion coupon event (Philippines)
 {
 	DESCRIPTION
 	{
@@ -3054,7 +3054,7 @@ MMI_FASHION_PHP //패션 쿠폰 이벤트(필리핀)
 	}
 }
 
-MMI_EVENT_CARD_KOR //카드 이벤트(국내)
+MMI_EVENT_CARD_KOR //Card event (Korea)
 {
 	DESCRIPTION
 	{
@@ -3708,7 +3708,7 @@ MMI_EVENT_FITA
 	}
 }
 
-MMI_EVENT_LUCKYBOX //2014대만 신규 복주머니 이벤트(기존스크립트변경)
+MMI_EVENT_LUCKYBOX //2014 Taiwan new lucky pouch event (existing script changed)
 {
 	DESCRIPTION
 	{
@@ -3821,7 +3821,7 @@ MMI_EVENT_HAPPY_USA2010
 		TID_GAME_EVENT_HAPPY_USA2010_TEXT01
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND01 //천사의날개
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND01 //Angel's Wings
 	{
 		CONDITION
 		{
@@ -3839,7 +3839,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND02 //하이브리드 라이칸
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND02 //Hybrid Lycan
 	{
 		CONDITION
 		{
@@ -3857,7 +3857,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND03 //크리스탈
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND03 //Crystal
 	{
 		CONDITION
 		{
@@ -3875,7 +3875,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND04 //아즈리아 7일
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND04 //Azria 7 days
 	{
 		CONDITION
 		{
@@ -3893,7 +3893,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND05 //샤우트풀15,경험치 증폭, 파티 스킬 증폭
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND05 //Shout Full 15, EXP Amplification, Party Skill Amplification
 	{
 		CONDITION
 		{
@@ -3911,7 +3911,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND06 // 오리칼쿰, 핑크 풍선
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND06 // Orichalcum, Pink Balloon
 	{
 		CONDITION
 		{
@@ -3929,7 +3929,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND07 // 문스톤, 블루 풍선
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND07 // Moonstone, Blue Balloon
 	{
 		CONDITION
 		{
@@ -3948,7 +3948,7 @@ MMI_EVENT_HAPPY_USA2010
 	}
 	
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND08 // 루이아 변신구 , 변신 해제구
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND08 // Luia Transformation Orb, Transformation Release Orb
 	{
 		CONDITION
 		{
@@ -3967,7 +3967,7 @@ MMI_EVENT_HAPPY_USA2010
 	}
 
 	
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND09 // 질주의 두루마리
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND09 // Scroll of Dash
 	{
 		CONDITION
 		{
@@ -3985,7 +3985,7 @@ MMI_EVENT_HAPPY_USA2010
 		}
 	}
 
-	SET	TID_GAME_EVENT_HAPPY_USA2010_COND10 // 바닐라 케익
+	SET	TID_GAME_EVENT_HAPPY_USA2010_COND10 // Vanilla Cake
 	{
 		CONDITION
 		{
@@ -5396,7 +5396,7 @@ MMI_HOLDEMEVENT05
 		}
 	}
 }
-MMI_CHRISTMASFAIRY01				// 크리스마스 정령 교환 1개
+MMI_CHRISTMASFAIRY01				// Christmas Spirit exchange 1
 {
 	DESCRIPTION
 	{
@@ -5420,7 +5420,7 @@ MMI_CHRISTMASFAIRY01				// 크리스마스 정령 교환 1개
 		}
 	}
 }
-MMI_CHRISTMASFAIRY02				// 크리스마스 정령 교환 50개
+MMI_CHRISTMASFAIRY02				// Christmas Spirit exchange 50
 {
 	DESCRIPTION
 	{
@@ -5443,7 +5443,7 @@ MMI_CHRISTMASFAIRY02				// 크리스마스 정령 교환 50개
 		}
 	}
 }
-MMI_CHRISTMASFAIRY03					// 크리스마스 정령 교환 100개
+MMI_CHRISTMASFAIRY03					// Christmas Spirit exchange 100
 {
 	DESCRIPTION
 	{
@@ -5467,7 +5467,7 @@ MMI_CHRISTMASFAIRY03					// 크리스마스 정령 교환 100개
 		}
 	}
 }
-MMI_CHRISTMASFAIRY04				// 크리스마스 정령 교환 150개
+MMI_CHRISTMASFAIRY04				// Christmas Spirit exchange 150
 {
 	DESCRIPTION
 	{
@@ -5490,7 +5490,7 @@ MMI_CHRISTMASFAIRY04				// 크리스마스 정령 교환 150개
 		}
 	}
 }
-MMI_CHRISTMASFAIRY05				// 크리스마스 정령 교환 200개
+MMI_CHRISTMASFAIRY05				// Christmas Spirit exchange 200
 {
 	DESCRIPTION
 	{
@@ -5518,7 +5518,7 @@ MMI_CHRISTMASFAIRY05				// 크리스마스 정령 교환 200개
 
 
 
-MMI_WHITEDAY_EXCHANGE01			// 화이트데이 봉보야주
+MMI_WHITEDAY_EXCHANGE01			// White Day Bonbon Boya Ju
 {
 	DESCRIPTION
 	{
@@ -5573,7 +5573,7 @@ MMI_WHITEDAY_EXCHANGE01			// 화이트데이 봉보야주
 			II_ARM_M_CHR_GIRAFFE01GLOVES_02 	1	1000000
 		}
 	}
-	SET	TID_MMI_WHITEDAY_EXCHANGE04_TEXT		//연탄 조각 10개 -> 사랑의 연탄 1개로 교환
+	SET	TID_MMI_WHITEDAY_EXCHANGE04_TEXT		//10 Briquette Pieces -> exchange for 1 Briquette of Love
 	{
 		CONDITION
 		{
@@ -5637,7 +5637,7 @@ MMI_WHITEDAY_EXCHANGE01			// 화이트데이 봉보야주
 			II_ARM_F_CHR_GIRAFFE01GLOVES_02 	1	1000000
 		}
 	}
-	SET	TID_MMI_WHITEDAY_EXCHANGE08_TEXT		//연탄 조각 10개 -> 사랑의 연탄 1개로 교환
+	SET	TID_MMI_WHITEDAY_EXCHANGE08_TEXT		//10 Briquette Pieces -> exchange for 1 Briquette of Love
 	{
 		CONDITION
 		{
@@ -5674,7 +5674,7 @@ MMI_WHITEDAY_EXCHANGE01			// 화이트데이 봉보야주
 	}
 }
 
-MMI_FIRSEED2011				// 전나무
+MMI_FIRSEED2011				// Fir Tree
 {
 	DESCRIPTION
 	{
@@ -5701,7 +5701,7 @@ MMI_FIRSEED2011				// 전나무
 		}
 	}
 }
-MMI_PEARSEED2011				// 배나무
+MMI_PEARSEED2011				// Pear Tree
 {
 	DESCRIPTION
 	{
@@ -5727,7 +5727,7 @@ MMI_PEARSEED2011				// 배나무
 		}
 	}
 }
-MMI_PINESEED2011				// 소나무
+MMI_PINESEED2011				// Pine Tree
 {
 	DESCRIPTION
 	{
@@ -5753,7 +5753,7 @@ MMI_PINESEED2011				// 소나무
 		}
 	}
 }
-MMI_PERSIMSEED2011				// 감나무
+MMI_PERSIMSEED2011				// Persimmon Tree
 {
 	DESCRIPTION
 	{
@@ -5786,7 +5786,7 @@ MMI_PERSIMSEED2011				// 감나무
 
 
 
-MMI_RIVERCARD2011				// 낡은 수호의 무기 교환
+MMI_RIVERCARD2011				// Old Guardian Weapon exchange
 {
 	DESCRIPTION
 	{
@@ -5976,7 +5976,7 @@ MMI_RIVERCARD2011				// 낡은 수호의 무기 교환
 	
 }
 
-MMI_FLAMECARD2011				// 속성카드 교환
+MMI_FLAMECARD2011				// Attribute Card exchange
 {
 	DESCRIPTION
 	{
@@ -6075,7 +6075,7 @@ MMI_FLAMECARD2011				// 속성카드 교환
 	}
 }
 
-MMI_DESERTCARD2011				// 데저트 카드
+MMI_DESERTCARD2011				// Desert Card
 {
 	DESCRIPTION
 	{
@@ -6102,7 +6102,7 @@ MMI_DESERTCARD2011				// 데저트 카드
 	}
 }
 
-MMI_GENERATERCARD2011				// FWC 퍼즐 이벤트
+MMI_GENERATERCARD2011				// FWC Puzzle Event
 {
 	DESCRIPTION
 	{
@@ -6245,7 +6245,7 @@ MMI_GENERATERCARD2011				// FWC 퍼즐 이벤트
 
 }
 
-MMI_CYCLONECARD2011				// 국내 리턴즈 이벤트 교환
+MMI_CYCLONECARD2011				// Korea Returns Event exchange
 {
 	DESCRIPTION
 	{
@@ -6318,7 +6318,7 @@ MMI_CYCLONECARD2011				// 국내 리턴즈 이벤트 교환
 	}
 }
 
-MMI_EXCHANGEBLOSSOM				// 콜로세움 증표 교환
+MMI_EXCHANGEBLOSSOM				// Colosseum Token exchange
 {
 	DESCRIPTION
 	{
@@ -6524,7 +6524,7 @@ MMI_EXCHANGEBLOSSOM				// 콜로세움 증표 교환
 	}
 }
 
-MMI_HANGAWI_TRADE			//한가위 이벤트 꿀송편 -> 가위바위보 쿠폰 교환
+MMI_HANGAWI_TRADE			//Chuseok Event Honey Songpyeon -> Rock Paper Scissors Coupon exchange
 {
 	DESCRIPTION
 	{
@@ -6551,7 +6551,7 @@ MMI_HANGAWI_TRADE			//한가위 이벤트 꿀송편 -> 가위바위보 쿠폰 교환
 	}
 }
 
-MMI_TWBOXTRADE01			// 대만 5주년 상자 교환
+MMI_TWBOXTRADE01			// Taiwan 5th Anniversary Box exchange
 {
 	DESCRIPTION
 	{
@@ -6593,7 +6593,7 @@ MMI_TWBOXTRADE01			// 대만 5주년 상자 교환
 
 }
 
-MMI_BEHEMOTHSMELTEVENT_TWOSWORD			//베히모스 우든 무기 교환 시작									
+MMI_BEHEMOTHSMELTEVENT_TWOSWORD			//Behemoth Wooden Weapon exchange start									
 {												
 	DESCRIPTION											
 	{											
@@ -7061,7 +7061,7 @@ MMI_BEHEMOTHSMELTEVENT_WAND
 	}											
 }												
 												
-MMI_BEHEMOTHSMELTEVENT_STAFF							//베히모스 우든 무기 교환 끝							
+MMI_BEHEMOTHSMELTEVENT_STAFF							//Behemoth Wooden Weapon exchange end							
 {												
 	DESCRIPTION											
 	{											
@@ -7113,7 +7113,7 @@ MMI_BEHEMOTHSMELTEVENT_STAFF							//베히모스 우든 무기 교환 끝
 	}											
 }												
 
-MMI_MAPLE_TRADE					//낙엽 교환 가을이벤트
+MMI_MAPLE_TRADE					//Fallen Leaf exchange Autumn Event
 {
 	DESCRIPTION											
 	{											
@@ -7164,7 +7164,7 @@ MMI_MAPLE_TRADE					//낙엽 교환 가을이벤트
 		}										
 	}
 }
-MMI_TWBOXTRADE			// 대만 5주년 상자 교환
+MMI_TWBOXTRADE			// Taiwan 5th Anniversary Box exchange
 {
 	DESCRIPTION
 	{
@@ -7366,7 +7366,7 @@ MMI_TWBOXTRADE			// 대만 5주년 상자 교환
 	}
 }
 
-MMI_USAKAWIBAWIBOCOUPON2011					//호박 10개와 100,000 페냐를 가위바위보 쿠폰으로 교환
+MMI_USAKAWIBAWIBOCOUPON2011					//Exchange 10 Pumpkins and 100,000 Penya for a Rock Paper Scissors Coupon
 {
 	DESCRIPTION											
 	{											
@@ -7387,13 +7387,13 @@ MMI_USAKAWIBAWIBOCOUPON2011					//호박 10개와 100,000 페냐를 가위바위보 쿠폰으로
 	
 }
 
-MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
+MMI_COLOSSEUM_REWARD_MIX				//Exchange other reward items for Tokens
 {
 	DESCRIPTION
 	{
 	TID_MMI_COLOSSEUM_REWARD_MIX_DESCRIPTION
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT01		// 푸른 증표 150개 -> 오리칼쿰 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT01		// Blue Token 150 -> Orichalcum 1
 	{
 		CONDITION
 		{
@@ -7404,7 +7404,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_ORICHALCUM01	1	1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT02		// 푸른 증표 150개 -> 문스톤 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT02		// Blue Token 150 -> Moonstone 1
 	{
 		CONDITION
 		{
@@ -7415,7 +7415,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_MOONSTONE	1	1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT03		// 푸른 증표 75개 ->  속성 카드 무작위 종류 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT03		// Blue Token 75 -> 1 random type of Attribute Card
 	{
 		CONDITION
 		{
@@ -7430,7 +7430,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_ELE_GENERATOR	1	200000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT04		//  푸른 증표 50개, 붉은 증표 10개 -> 3등급 시드 결정체 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT04		//  Blue Token 50, Red Token 10 -> 1 Grade 3 Seed Crystal
 	{
 		CONDITION
 		{
@@ -7442,7 +7442,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_CIDPIECE03	1	1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT05		//  푸른 증표 900개, 붉은 증표 180개 -> 무작위 3% 카드 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT05		//  Blue Token 900, Red Token 180 -> 1 random 3% Card
 	{
 		CONDITION
 		{
@@ -7458,7 +7458,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_ELE_VACCUM3			1		200000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT06		//  푸른 증표 900개, 붉은 증표 180개 -> 무작위 C 등급 카드 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT06		//  Blue Token 900, Red Token 180 -> 1 random Grade C Card
 	{
 		CONDITION
 		{
@@ -7474,7 +7474,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_ELE_SANDATKC			1		200000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT07		//  푸른 증표 1800개, 붉은 증표 360개 -> 무작위 속성 오브 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT07		//  Blue Token 1800, Red Token 360 -> 1 random Attribute Orb
 	{
 		CONDITION
 		{
@@ -7490,7 +7490,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_ELE_GENERATERORB		1		200000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT08		//  푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 10개 -> 토파즈 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT08		//  Blue Token 1800, Red Token 360, Fighter's Token 10 -> 1 Topaz
 	{
 		CONDITION
 		{
@@ -7503,7 +7503,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_TOPAZ				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT09		//  푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 25개 -> 루비 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT09		//  Blue Token 5400, Red Token 1080, Fighter's Token 25 -> 1 Ruby
 	{
 		CONDITION
 		{
@@ -7516,7 +7516,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_RUBY				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT10		//  푸른 증표 9000개, 붉은 증표 1800개, 투사의 증표 80개 -> 사파이어 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT10		//  Blue Token 9000, Red Token 1800, Fighter's Token 80 -> 1 Sapphire
 	{
 		CONDITION
 		{
@@ -7529,7 +7529,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_SAPPHIRE				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT11		//  푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 96개  -> 에메랄드 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT11		//  Blue Token 12600, Red Token 2520, Fighter's Token 96 -> 1 Emerald
 	{
 		CONDITION
 		{
@@ -7542,7 +7542,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_EMERALD				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT12		//  푸른 증표 18000개, 붉은 증표 3600개, 투사의 증표 112개 -> 다이아몬드 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT12		//  Blue Token 18000, Red Token 3600, Fighter's Token 112 -> 1 Diamond
 	{
 		CONDITION
 		{
@@ -7555,7 +7555,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_GEN_MAT_DIAMOND				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT13		//  푸른 증표 27000개, 붉은 증표 5400개, 투사의 증표 128개 -> 영혼의 악세서리 랜덤 박스 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT13		//  Blue Token 27000, Red Token 5400, Fighter's Token 128 -> 1 Soul Accessory Random Box
 	{
 		CONDITION
 		{
@@ -7568,7 +7568,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_SYS_SYS_BX_COLOSSEUM_SOULACCESSORY				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT14		//  푸른 증표 18000개, 붉은 증표 3600개, 투사의 증표 120개 -> 용망토(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT14		//  Blue Token 18000, Red Token 3600, Fighter's Token 120 -> 1 Dragon Cape (Soulbound)
 	{
 		CONDITION
 		{
@@ -7581,7 +7581,7 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 		II_ARM_S_CLO_CLO_DRAGON_1				1		1000000
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT15		//  푸른 증표 37800개, 붉은 증표 7560개, 투사의 증표 360개 -> 도전의 용망토(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_MIX_TEXT15		//  Blue Token 37800, Red Token 7560, Fighter's Token 360 -> 1 Challenge Dragon Cape (Soulbound)
 	{
 		CONDITION
 		{
@@ -7597,13 +7597,13 @@ MMI_COLOSSEUM_REWARD_MIX				//증표로 기타 보상 아이템 교환
 }	
 	
 	
-MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환	
+MMI_COLOSSEUM_REWARD_WEAPON_1		//Exchange Novice Fighter's Weapons for Tokens	
 {
 	DESCRIPTION
 	{
 	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_DESCRIPTION
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT01		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 한손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT01		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's One-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7616,7 +7616,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_SWO_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT02		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 양손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT02		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Two-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7629,7 +7629,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_SWT_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT03		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 한손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT03		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's One-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7642,7 +7642,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_AXE_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT04		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 양손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT04		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Two-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7655,7 +7655,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_AXT_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT05		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 너클(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT05		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Knuckle (Soulbound)
 	{
 		CONDITION
 		{
@@ -7668,7 +7668,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_KNU_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT06		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 스틱(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT06		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Stick (Soulbound)
 	{
 		CONDITION
 		{
@@ -7681,7 +7681,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_CHE_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT07		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 완드(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT07		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Wand (Soulbound)
 	{
 		CONDITION
 		{
@@ -7694,7 +7694,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_WAN_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT08		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 스태프(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT08		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Staff (Soulbound)
 	{
 		CONDITION
 		{
@@ -7707,7 +7707,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_STA_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT09		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 활(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT09		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Bow (Soulbound)
 	{
 		CONDITION
 		{
@@ -7720,7 +7720,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 		II_WEA_BOW_COLOGRADE_1	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT10		// 푸른 증표 1800개, 붉은 증표 360개, 투사의 증표 6개 -> 초급 투사의 요요(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_1_TEXT10		// Blue Token 1800, Red Token 360, Fighter's Token 6 -> 1 Novice Fighter's Yo-Yo (Soulbound)
 	{
 		CONDITION
 		{
@@ -7735,13 +7735,13 @@ MMI_COLOSSEUM_REWARD_WEAPON_1		//증표로 초급 투사의 무기 교환
 	}
 }	
 	
-MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환	
+MMI_COLOSSEUM_REWARD_WEAPON_2		//Exchange Intermediate Fighter's Weapons for Tokens	
 {
 	DESCRIPTION
 	{
 	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_DESCRIPTION
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT01		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 한손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT01		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's One-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7754,7 +7754,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_SWO_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT02		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 양손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT02		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Two-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7767,7 +7767,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_SWT_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT03		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 한손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT03		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's One-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7780,7 +7780,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_AXE_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT04		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 양손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT04		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Two-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7793,7 +7793,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_AXT_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT05		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 너클(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT05		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Knuckle (Soulbound)
 	{
 		CONDITION
 		{
@@ -7806,7 +7806,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_KNU_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT06		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 스틱(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT06		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Stick (Soulbound)
 	{
 		CONDITION
 		{
@@ -7819,7 +7819,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_CHE_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT07		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 완드(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT07		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Wand (Soulbound)
 	{
 		CONDITION
 		{
@@ -7832,7 +7832,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_WAN_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT08		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 스태프(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT08		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Staff (Soulbound)
 	{
 		CONDITION
 		{
@@ -7845,7 +7845,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_STA_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT09		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 활(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT09		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Bow (Soulbound)
 	{
 		CONDITION
 		{
@@ -7858,7 +7858,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 		II_WEA_BOW_COLOGRADE_2	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT10		// 푸른 증표 5400개, 붉은 증표 1080개, 투사의 증표 18개 -> 중급 투사의 요요(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_2_TEXT10		// Blue Token 5400, Red Token 1080, Fighter's Token 18 -> 1 Intermediate Fighter's Yo-Yo (Soulbound)
 	{
 		CONDITION
 		{
@@ -7874,13 +7874,13 @@ MMI_COLOSSEUM_REWARD_WEAPON_2		//증표로 중급 투사의 무기 교환
 }		
 	
 	
-MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환	
+MMI_COLOSSEUM_REWARD_WEAPON_3		//Exchange Advanced Fighter's Weapons for Tokens	
 {
 	DESCRIPTION
 	{
 	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_DESCRIPTION
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT01		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 한손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT01		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's One-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7893,7 +7893,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_SWO_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT02		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 양손검(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT02		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Two-Handed Sword (Soulbound)
 	{
 		CONDITION
 		{
@@ -7906,7 +7906,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_SWT_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT03		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 한손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT03		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's One-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7919,7 +7919,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_AXE_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT04		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 양손도끼(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT04		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Two-Handed Axe (Soulbound)
 	{
 		CONDITION
 		{
@@ -7932,7 +7932,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_AXT_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT05		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 너클(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT05		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Knuckle (Soulbound)
 	{
 		CONDITION
 		{
@@ -7945,7 +7945,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_KNU_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT06		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 스틱(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT06		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Stick (Soulbound)
 	{
 		CONDITION
 		{
@@ -7958,7 +7958,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_CHE_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT07		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 완드(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT07		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Wand (Soulbound)
 	{
 		CONDITION
 		{
@@ -7971,7 +7971,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_WAN_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT08		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 스태프(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT08		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Staff (Soulbound)
 	{
 		CONDITION
 		{
@@ -7984,7 +7984,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_STA_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT09		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 활(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT09		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Bow (Soulbound)
 	{
 		CONDITION
 		{
@@ -7997,7 +7997,7 @@ MMI_COLOSSEUM_REWARD_WEAPON_3		//증표로 고급 투사의 무기 교환
 		II_WEA_BOW_COLOGRADE_3	1	1000000		2
 		}
 	}
-	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT10		// 푸른 증표 12600개, 붉은 증표 2520개, 투사의 증표 40개 -> 고급 투사의 요요(귀속) 1개
+	SET	TID_MMI_COLOSSEUM_REWARD_WEAPON_3_TEXT10		// Blue Token 12600, Red Token 2520, Fighter's Token 40 -> 1 Advanced Fighter's Yo-Yo (Soulbound)
 	{
 		CONDITION
 		{
@@ -8113,7 +8113,7 @@ MMI_CRISTMASRUBETRADEMENU
 }
 
 
-MMI_CHRISTMASENCHANTEVENTMENU			//산타 제련 이벤트								
+MMI_CHRISTMASENCHANTEVENTMENU			//Santa Refine Event								
 {												
 	DESCRIPTION											
 	{											
@@ -8165,7 +8165,7 @@ MMI_CHRISTMASENCHANTEVENTMENU			//산타 제련 이벤트
 	}											
 }
 
-MMI_EVENT_2012HAPPYMONEYMENU		//미국_스패니쉬_브라질 2012해피머니 이벤트						
+MMI_EVENT_2012HAPPYMONEYMENU		//USA_Spanish_Brazil 2012 Happy Money Event						
 {								
 	DESCRIPTION							
 	{							
@@ -8300,7 +8300,7 @@ MMI_EVENT_2012HAPPYMONEYMENU		//미국_스패니쉬_브라질 2012해피머니 이벤트
 }								
 
 
-MMI_POR_2012KAWIBAWIBOCUPONMENU		//브라질,일본_가위바위보이벤트 쿠폰 교환 메뉴
+MMI_POR_2012KAWIBAWIBOCUPONMENU		//Brazil, Japan_Rock Paper Scissors Event coupon exchange menu
 {
 	DESCRIPTION
 	{
@@ -8321,7 +8321,7 @@ MMI_POR_2012KAWIBAWIBOCUPONMENU		//브라질,일본_가위바위보이벤트 쿠폰 교환 메뉴
 	}
 }
 
-MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
+MMI_SEAKINGLOOKCHANGEMENU		//Dragon King Costume exchange menu test
 {
 	DESCRIPTION
 	{
@@ -8332,12 +8332,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING01		//파괴의 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING01		//Dragon King's Cape of Destruction
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_MSEAKING01		//파괴의 용왕 망토(남)
+		II_ARM_S_CLO_CLO_MSEAKING01		//Dragon King's Cape of Destruction (M)
 		}
 	}
 
@@ -8345,12 +8345,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING01		//파괴의 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING01		//Dragon King's Cape of Destruction
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_FSEAKING01		//파괴의 용왕 망토(여)
+		II_ARM_S_CLO_CLO_FSEAKING01		//Dragon King's Cape of Destruction (F)
 		}
 	}
 
@@ -8358,12 +8358,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING02		//신속한 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING02		//Swift Dragon King's Cape
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_MSEAKING02		//신속한 용왕 망토(남)
+		II_ARM_S_CLO_CLO_MSEAKING02		//Swift Dragon King's Cape (M)
 		}
 	}
 
@@ -8371,12 +8371,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING02		//신속한 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING02		//Swift Dragon King's Cape
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_FSEAKING02		//신속한 용왕 망토(여)
+		II_ARM_S_CLO_CLO_FSEAKING02		//Swift Dragon King's Cape (F)
 		}
 	}
 
@@ -8384,12 +8384,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING03		//전능한 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING03		//Omnipotent Dragon King's Cape
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_MSEAKING03		//전능한 용왕 망토(남)
+		II_ARM_S_CLO_CLO_MSEAKING03		//Omnipotent Dragon King's Cape (M)
 		}
 	}
 
@@ -8397,12 +8397,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_CLO_SEAKING03		//전능한 용왕 망토
+		II_ARM_S_CLO_CLO_SEAKING03		//Omnipotent Dragon King's Cape
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_CLO_FSEAKING03		//전능한 용왕 망토(여)
+		II_ARM_S_CLO_CLO_FSEAKING03		//Omnipotent Dragon King's Cape (F)
 		}
 	}
 
@@ -8410,12 +8410,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN		//파괴의 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN		//Dragon King's Mask of Destruction
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_MSEAKINGCROWN		//파괴의 용왕 가면(남)
+		II_ARM_S_CLO_MAS_MSEAKINGCROWN		//Dragon King's Mask of Destruction (M)
 		}
 	}
 
@@ -8423,12 +8423,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN		//파괴의 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN		//Dragon King's Mask of Destruction
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_FSEAKINGCROWN		//파괴의 용왕 가면(여)
+		II_ARM_S_CLO_MAS_FSEAKINGCROWN		//Dragon King's Mask of Destruction (F)
 		}
 	}
 
@@ -8436,12 +8436,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN_1		//신속한 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN_1		//Swift Dragon King's Mask
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_MSEAKINGCROWN_1	//신속한 용왕 가면(남)
+		II_ARM_S_CLO_MAS_MSEAKINGCROWN_1	//Swift Dragon King's Mask (M)
 		}
 	}
 
@@ -8449,12 +8449,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN_1		//신속한 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN_1		//Swift Dragon King's Mask
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_FSEAKINGCROWN_1	//신속한 용왕 가면(여)
+		II_ARM_S_CLO_MAS_FSEAKINGCROWN_1	//Swift Dragon King's Mask (F)
 		}
 	}
 
@@ -8462,12 +8462,12 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN_2		//전능한 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN_2		//Omnipotent Dragon King's Mask
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_MSEAKINGCROWN_2	//전능한 용왕 가면(남)
+		II_ARM_S_CLO_MAS_MSEAKINGCROWN_2	//Omnipotent Dragon King's Mask (M)
 		}
 	}
 
@@ -8475,17 +8475,17 @@ MMI_SEAKINGLOOKCHANGEMENU		//용왕의상 교환 메뉴 테스트
 	{
 		CONDITION
 		{
-		II_ARM_S_CLO_MAS_SEAKINGCROWN_2		//전능한 용왕 가면
+		II_ARM_S_CLO_MAS_SEAKINGCROWN_2		//Omnipotent Dragon King's Mask
 		}
 
 		PAY	1
 		{
-		II_ARM_S_CLO_MAS_FSEAKINGCROWN_2	//전능한 용왕 가면(여)
+		II_ARM_S_CLO_MAS_FSEAKINGCROWN_2	//Omnipotent Dragon King's Mask (F)
 		}
 	}
 }
 
-MMI_SEAKINGMASKCHANGEMENU		//용왕 가면 (남) 옵션 교환 메뉴
+MMI_SEAKINGMASKCHANGEMENU		//Dragon King Mask (M) option exchange menu
 {
 	DESCRIPTION
 	{
@@ -8601,7 +8601,7 @@ MMI_SEAKINGMASKCHANGEMENU		//용왕 가면 (남) 옵션 교환 메뉴
 	}
 }
 
-MMI_SEAKINGMASKCHANGEMENU_1		//용왕 가면 (여) 옵션 교환 메뉴
+MMI_SEAKINGMASKCHANGEMENU_1		//Dragon King Mask (F) option exchange menu
 {
 	DESCRIPTION
 	{
@@ -8717,7 +8717,7 @@ MMI_SEAKINGMASKCHANGEMENU_1		//용왕 가면 (여) 옵션 교환 메뉴
 	}
 }
 
-MMI_FLYFFPIECE_CHANGE		//프리프 조각 교환 메뉴
+MMI_FLYFFPIECE_CHANGE		//Flyff Piece exchange menu
 {
 	DESCRIPTION
 	{
@@ -9061,7 +9061,7 @@ MMI_FLYFFPIECE_CHANGE		//프리프 조각 교환 메뉴
 	}
 }
 
-MMI_MUSICFESTIVALETC					// 뮤직 페스티벌 이벤트
+MMI_MUSICFESTIVALETC					// Music Festival Event
 {
 	DESCRIPTION											
 	{											
@@ -9102,7 +9102,7 @@ MMI_MUSICFESTIVALETC					// 뮤직 페스티벌 이벤트
 	}	
 }
 
-MMI_MUSICFESTIVALGUITAR					//낙엽 교환 가을이벤트
+MMI_MUSICFESTIVALGUITAR					//Fallen Leaf exchange Autumn Event
 {
 	DESCRIPTION											
 	{											
@@ -9121,7 +9121,7 @@ MMI_MUSICFESTIVALGUITAR					//낙엽 교환 가을이벤트
 	}	
 }
 
-//해외 제련이벤트(텍스트ID는 디스크립션을 제외한 기존 산타 제련 이벤트 사용)
+//Overseas refine event (text IDs use the existing Santa Refine Event except for the description)
 MMI_SUMMERENCHANTEVENTMENU
 {
 	DESCRIPTION
@@ -9174,14 +9174,14 @@ MMI_SUMMERENCHANTEVENTMENU
 	}
 }
 
-//미국 길드전 이벤트(12.07.25 ~ 12.08.28)
-MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
+//USA Guild War Event (12.07.25 ~ 12.08.28)
+MMI_ENGGUILDEVENTARMOR			//Exchange armor boxes for Blue Chips
 {
 	DESCRIPTION
 	{
 	TID_MMI_ENGGUILDEVENTARMOR_DESCRIPTION
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //스톰블레이드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Storm Blade Box
 	{
 		CONDITION
 		{
@@ -9192,7 +9192,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMSTORMBAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //로드템플러박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Lord Templar Box
 	{
 		CONDITION
 		{
@@ -9203,7 +9203,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMLORDKAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //윈드러커박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Windlurker Box
 	{
 		CONDITION
 		{
@@ -9214,7 +9214,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMWINDLAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //크랙슈터박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Crackshooter Box
 	{
 		CONDITION
 		{
@@ -9225,7 +9225,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMCRACKSAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //플로리스트박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Florist Box
 	{
 		CONDITION
 		{
@@ -9236,7 +9236,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMFLORAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //포스마스터박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Forcemaster Box
 	{
 		CONDITION
 		{
@@ -9247,7 +9247,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMFORCEMAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //맨탈리스트박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Mentalist Box
 	{
 		CONDITION
 		{
@@ -9258,7 +9258,7 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 		II_SYS_SYS_SCR_RANDOMMENTAMOR	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //엘리멘탈로드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Elementor Lord Box
 	{
 		CONDITION
 		{
@@ -9271,13 +9271,13 @@ MMI_ENGGUILDEVENTARMOR			//블루칩으로 방어구 박스 교환
 	}
 }
 
-MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
+MMI_ENGGUILDEVENTWEA			//Exchange weapon boxes for Blue Chips
 {
 	DESCRIPTION
 	{
 	TID_MMI_ENGGUILDEVENTWEA_DESCRIPTION
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //스톰블레이드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Storm Blade Box
 	{
 		CONDITION
 		{
@@ -9288,7 +9288,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMSTORMBWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //로드템플러박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Lord Templar Box
 	{
 		CONDITION
 		{
@@ -9299,7 +9299,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMLORDKWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //윈드러커박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Windlurker Box
 	{
 		CONDITION
 		{
@@ -9310,7 +9310,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMWINDLWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //크랙슈터박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Crackshooter Box
 	{
 		CONDITION
 		{
@@ -9321,7 +9321,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMCRACKSWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //플로리스트박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Florist Box
 	{
 		CONDITION
 		{
@@ -9332,7 +9332,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMFLORWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //포스마스터박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Forcemaster Box
 	{
 		CONDITION
 		{
@@ -9343,7 +9343,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMFORCEMWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //맨탈리스트박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Mentalist Box
 	{
 		CONDITION
 		{
@@ -9354,7 +9354,7 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 		II_SYS_SYS_SCR_RANDOMMENTWEA	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //엘리멘탈로드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Elementor Lord Box
 	{
 		CONDITION
 		{
@@ -9367,13 +9367,13 @@ MMI_ENGGUILDEVENTWEA			//블루칩으로 무기 박스 교환
 	}
 }
 
-MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
+MMI_ENGGUILDEVENTGCHIP			//Exchange items for Gold Chips
 {
 	DESCRIPTION
 	{
 	TID_MMI_ENGGUILDEVENTGCHIP_DESCRIPTION
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //상급골드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //High-grade Gold Box
 	{
 		CONDITION
 		{
@@ -9384,7 +9384,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_RANDOMHIGHGOLDBOX	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //중급골드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Mid-grade Gold Box
 	{
 		CONDITION
 		{
@@ -9395,7 +9395,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_RANDOMMIDGOLDBOX	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //하급골드박스
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Low-grade Gold Box
 	{
 		CONDITION
 		{
@@ -9406,7 +9406,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_RANDOMLOWGOLDBOX	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //핑크 탄자꾸
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Pink Tanjakku
 	{
 		CONDITION
 		{
@@ -9417,7 +9417,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_EVE_PINKTANZAKU	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //구름상자
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Cloud Box
 	{
 		CONDITION
 		{
@@ -9428,7 +9428,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_CLOUDBOX	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //클락바이크선물상자
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Clock Bike Gift Box
 	{
 		CONDITION
 		{
@@ -9439,7 +9439,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_EVE_COMMERGIFTBOX37	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //고글
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Goggles
 	{
 		CONDITION
 		{
@@ -9450,7 +9450,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_ARM_S_CLO_MAS_GOGLE	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //경찰곤봉
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Police Baton
 	{
 		CONDITION
 		{
@@ -9461,7 +9461,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_WEA_SWO_POLICE_CLUB	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //주황빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Orange Cotton Candy
 	{
 		CONDITION
 		{
@@ -9472,7 +9472,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYORANGE_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //회색빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Gray Cotton Candy
 	{
 		CONDITION
 		{
@@ -9483,7 +9483,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYGRAY_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //하얀빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //White Cotton Candy
 	{
 		CONDITION
 		{
@@ -9494,7 +9494,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYWHITE_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //노란빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Yellow Cotton Candy
 	{
 		CONDITION
 		{
@@ -9505,7 +9505,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYYELLOW_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //분홍빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Pink Cotton Candy
 	{
 		CONDITION
 		{
@@ -9516,7 +9516,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYPINK_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //하늘빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Sky Blue Cotton Candy
 	{
 		CONDITION
 		{
@@ -9527,7 +9527,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYBLUESKY_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //빨간빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Red Cotton Candy
 	{
 		CONDITION
 		{
@@ -9538,7 +9538,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYRED_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //초록빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Green Cotton Candy
 	{
 		CONDITION
 		{
@@ -9549,7 +9549,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYGREEN_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //파란빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Blue Cotton Candy
 	{
 		CONDITION
 		{
@@ -9560,7 +9560,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYBLUE_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //보라빛 솜사탕
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Purple Cotton Candy
 	{
 		CONDITION
 		{
@@ -9571,7 +9571,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_COTTONCANDYVIOLET_01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //드래곤 스틱
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Dragon Stick
 	{
 		CONDITION
 		{
@@ -9582,7 +9582,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_RID_RID_STI_DRAGON	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //드래곤 스틱 S
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Dragon Stick S
 	{
 		CONDITION
 		{
@@ -9593,7 +9593,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_RID_RID_STI_DRAGON_S	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //소더보드
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Sword Board
 	{
 		CONDITION
 		{
@@ -9604,7 +9604,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_RID_RID_BOR_FLYSWORD	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //소더보드 S
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Sword Board S
 	{
 		CONDITION
 		{
@@ -9615,7 +9615,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_RID_RID_BOR_FLYSWORD_S	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //철가면
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Iron Mask
 	{
 		CONDITION
 		{
@@ -9626,7 +9626,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_ARM_S_CLO_MAS_IRON	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //행운의 기린 가면 상자
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Lucky Giraffe Mask Box
 	{
 		CONDITION
 		{
@@ -9637,7 +9637,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_BXMASKGIRAFFE01	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //휴대 가방 사용권(1일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Portable Bag Pass (1 day)
 	{
 		CONDITION
 		{
@@ -9648,7 +9648,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_BAGBAG001	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //수습 원사의 비약 모조품
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Apprentice Archer's Elixir Replica
 	{
 		CONDITION
 		{
@@ -9659,7 +9659,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_GEN_POT_NEWBIE_ARC_1	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //수습 전사의 비약 모조품
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Apprentice Warrior's Elixir Replica
 	{
 		CONDITION
 		{
@@ -9670,7 +9670,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_GEN_POT_NEWBIE_WAR_1	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //수습 법사의 비약 모조품
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Apprentice Mage's Elixir Replica
 	{
 		CONDITION
 		{
@@ -9681,7 +9681,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_GEN_POT_NEWBIE_MAG_1	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //커먼뱅크(1일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Common Bank (1 day)
 	{
 		CONDITION
 		{
@@ -9692,7 +9692,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_CHR_SYS_SCR_COMMBANK001	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //꽃다발
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Bouquet
 	{
 		CONDITION
 		{
@@ -9703,7 +9703,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_EVE_FLOWER	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //은혜의 화분
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Pot of Grace
 	{
 		CONDITION
 		{
@@ -9714,7 +9714,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_EVE_FLOWERPOT03	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //고급 텔레포트 지도
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Advanced Teleport Map
 	{
 		CONDITION
 		{
@@ -9725,7 +9725,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_TELEPORTV	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //무도회 가면 상자(7일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Masquerade Mask Box (7 days)
 	{
 		CONDITION
 		{
@@ -9736,7 +9736,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_BXMASK04	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //퓨캣 가면 상자(7일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Pucat Mask Box (7 days)
 	{
 		CONDITION
 		{
@@ -9747,7 +9747,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_BXMASK03	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //블루나인 가면 상자(7일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Blue Nine Mask Box (7 days)
 	{
 		CONDITION
 		{
@@ -9758,7 +9758,7 @@ MMI_ENGGUILDEVENTGCHIP			//골드칩으로 아이템 교환
 		II_SYS_SYS_SCR_BXMASK02	1	1000000
 		}
 	}
-	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //포트린 가면 상자(7일)
+	SET	TID_MMI_MUSICFESTIVALGUITAR_CHANGE_TEXT01 //Fortrin Mask Box (7 days)
 	{
 		CONDITION
 		{
@@ -9844,7 +9844,7 @@ MMI_CHRISTMAS_BEARDOLL
 }
 
 
-MMI_CHRISTMAS_SNOW_GOLD //아기눈사람 교환메뉴						
+MMI_CHRISTMAS_SNOW_GOLD //Baby Snowman exchange menu						
 {						
 	DESCRIPTION					
 	{					
@@ -9953,7 +9953,7 @@ MMI_CHRISTMAS_SNOW_GOLD //아기눈사람 교환메뉴
 	}					
 }						
 
-//캔디케인 제련 이벤트(텍스트ID는 디스크립션을 제외한 기존 산타 제련 이벤트 사용)
+//Candy Cane Refine Event (text IDs use the existing Santa Refine Event except for the description)
 MMI_CHRISTMASENCHANTEVENT
 {
 	DESCRIPTION
@@ -10492,7 +10492,7 @@ MMI_CHRISTMAS_EVENT_04_2014
 }					
 														
 														
-MMI_CHRISTMAS_EVENT_05_2014	// 크리스마스 메달													
+MMI_CHRISTMAS_EVENT_05_2014	// Christmas Medal													
 														
 {														
 														
@@ -11073,280 +11073,280 @@ MMI_MADRIGAL_TOUR_EXCHANGE
 
 MMI_COLLECT03
 {
-	// 이벤트 설명
+	// Event description
 	DESCRIPTION
 	{
 		TID_GAME_COLLECT_TEXT04
 		TID_GAME_COLLECT_TEXT05
 	}
 
-	// 리스트 설명
+	// List description
 	SET	TID_GAME_COLLECT_COND24
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND24_SUCCESS // 성공
-			TID_GAME_COLLECT_COND24_FAIL // 실패
+			TID_GAME_COLLECT_COND24_SUCCESS // Success
+			TID_GAME_COLLECT_COND24_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_10_VOLCANO	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_10_VOLCANO	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_10_VOLCANO             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND25
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND25_SUCCESS // 성공
-			TID_GAME_COLLECT_COND25_FAIL // 실패
+			TID_GAME_COLLECT_COND25_SUCCESS // Success
+			TID_GAME_COLLECT_COND25_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_10_OCEAN	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_10_OCEAN	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_10_OCEAN            1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND26
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND26_SUCCESS // 성공
-			TID_GAME_COLLECT_COND26_FAIL // 실패
+			TID_GAME_COLLECT_COND26_SUCCESS // Success
+			TID_GAME_COLLECT_COND26_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_10_VACCUM	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_10_VACCUM	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_10_VACCUM             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND27
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND27_SUCCESS // 성공
-			TID_GAME_COLLECT_COND27_FAIL // 실패
+			TID_GAME_COLLECT_COND27_SUCCESS // Success
+			TID_GAME_COLLECT_COND27_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_10_LIGHTING	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_10_LIGHTING	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_10_LIGHTING             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND28
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND28_SUCCESS // 성공
-			TID_GAME_COLLECT_COND28_FAIL // 실패
+			TID_GAME_COLLECT_COND28_SUCCESS // Success
+			TID_GAME_COLLECT_COND28_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_10_EARTHQUAKE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_10_EARTHQUAKE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_10_EARTHQUAKE             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND29
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND29_SUCCESS // 성공
-			TID_GAME_COLLECT_COND29_FAIL // 실패
+			TID_GAME_COLLECT_COND29_SUCCESS // Success
+			TID_GAME_COLLECT_COND29_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_S_FIRE	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_S_FIRE	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_S_FIRE             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND30
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND30_SUCCESS // 성공
-			TID_GAME_COLLECT_COND30_FAIL // 실패
+			TID_GAME_COLLECT_COND30_SUCCESS // Success
+			TID_GAME_COLLECT_COND30_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_S_WATER	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_S_WATER	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_S_WATER             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND31
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND31_SUCCESS // 성공
-			TID_GAME_COLLECT_COND31_FAIL // 실패
+			TID_GAME_COLLECT_COND31_SUCCESS // Success
+			TID_GAME_COLLECT_COND31_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_S_WIND	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_S_WIND	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_S_WIND             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND32
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND32_SUCCESS // 성공
-			TID_GAME_COLLECT_COND32_FAIL // 실패
+			TID_GAME_COLLECT_COND32_SUCCESS // Success
+			TID_GAME_COLLECT_COND32_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_S_ELECTRIC	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_S_ELECTRIC	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_S_ELECTRIC             1     1000000
 		}
 	}	
 
 	SET	TID_GAME_COLLECT_COND33
 	{
-		//메시지 내용
+		//Message content
 		RESULTMSG
 		{
-			TID_GAME_COLLECT_COND33_SUCCESS // 성공
-			TID_GAME_COLLECT_COND33_FAIL // 실패
+			TID_GAME_COLLECT_COND33_SUCCESS // Success
+			TID_GAME_COLLECT_COND33_FAIL // Failure
 		}
-		//조건
+		//Condition
 		CONDITION
 		{
-			//아이템 ID		갯수
+			//Item ID Count
 			II_SYS_SYS_SCR_SCRAP_S_LAND	10
 		}
-		//삭제
+		//Delete
 		REMOVE
 		{
 			II_SYS_SYS_SCR_SCRAP_S_LAND	10
 		}
-		//지급	지급갯수
+		//Payout Payout count
 		PAY	1
 		{
-			//아이템 ID		갯수	확률(n/1000000)
+			//Item ID Count Probability(n/1000000)
 			II_GEN_MAT_ELE_PIERCECARD_S_LAND             1     1000000
 		}
 	}			
@@ -15084,7 +15084,7 @@ MMI_HALLOWEENQUEEN_PH
 	}					
 }						
 
-MMI_CHIRSTMASPH_1	// 2019 필리핀 크리스마스 이벤트					
+MMI_CHIRSTMASPH_1	// 2019 Philippines Christmas Event					
 {						
 	DESCRIPTION					
 	{					
@@ -15212,7 +15212,7 @@ MMI_NEWYEAR2020
 	}					
 }						
 					
-MMI_TWNEWSERVER1	//대만 신규 서버 이벤트
+MMI_TWNEWSERVER1	//Taiwan New Server Event
 {						
 	DESCRIPTION					
 	{					
@@ -15659,7 +15659,7 @@ MMI_TWNEWSERVER2
 	}					
 }						
 
-MMI_VALENTINE2020	// 필리핀 발렌타인				
+MMI_VALENTINE2020	// Philippines Valentine				
 {						
 	DESCRIPTION					
 	{					
@@ -15691,7 +15691,7 @@ MMI_VALENTINE2020	// 필리핀 발렌타인
 	}					
 }												
 
-MMI_SAINT2020	// 필리핀 세인트 패트릭					
+MMI_SAINT2020	// Philippines St. Patrick					
 {						
 	DESCRIPTION					
 	{					
@@ -15759,7 +15759,7 @@ MMI_SAINT2020	// 필리핀 세인트 패트릭
 	}					
 }
 
-MMI_SUMMER2020	// 필리핀 2020 여름 이벤트					
+MMI_SUMMER2020	// Philippines 2020 Summer Event					
 {						
 	DESCRIPTION					
 	{					
@@ -15780,7 +15780,7 @@ MMI_SUMMER2020	// 필리핀 2020 여름 이벤트
 	}					
 }						
 
-MMI_DEVILWEAPON	// 데빌 웨폰 교환					
+MMI_DEVILWEAPON	// Devil Weapon exchange					
 {						
 	DESCRIPTION					
 	{					
@@ -15920,7 +15920,7 @@ MMI_DEVILWEAPON	// 데빌 웨폰 교환
 	}					
 }						
 
-MMI_DEVILWEAPON_QUE	// 데빌 웨폰 재료 교환					
+MMI_DEVILWEAPON_QUE	// Devil Weapon material exchange					
 {						
 	DESCRIPTION					
 	{					
@@ -15952,7 +15952,7 @@ MMI_DEVILWEAPON_QUE	// 데빌 웨폰 재료 교환
 	}					
 }						
 
-MMI_GROWGREEN	// 2020 필리핀 식목일					
+MMI_GROWGREEN	// 2020 Philippines Arbor Day					
 {						
 	DESCRIPTION					
 	{					
@@ -15973,7 +15973,7 @@ MMI_GROWGREEN	// 2020 필리핀 식목일
 	}					
 }						
 
-MMI_WEDDING	// 2020 웨딩 이벤트
+MMI_WEDDING	// 2020 Wedding Event
 {						
 	DESCRIPTION					
 	{					
@@ -15994,7 +15994,7 @@ MMI_WEDDING	// 2020 웨딩 이벤트
 	}					
 }	
 
-MMI_SUMMER	// 2020 섬머 이벤트
+MMI_SUMMER	// 2020 Summer Event
 {						
 	DESCRIPTION					
 	{					
@@ -16015,7 +16015,7 @@ MMI_SUMMER	// 2020 섬머 이벤트
 	}					
 }	
 
-MMI_TREASUREPH	// 필리핀 해적 이벤트					
+MMI_TREASUREPH	// Philippines Pirate Event					
 {						
 	DESCRIPTION					
 	{					
@@ -16038,7 +16038,7 @@ MMI_TREASUREPH	// 필리핀 해적 이벤트
 	}					
 }						
 
-MMI_DEVILARMOR	// 데빌 아머 교환					
+MMI_DEVILARMOR	// Devil Armor exchange					
 {						
 	DESCRIPTION					
 	{					
@@ -16414,7 +16414,7 @@ MMI_DEVILARMOR	// 데빌 아머 교환
 	}					
 }						
 
-MMI_DRAGONWINGVIP	// VIP 교환 메뉴					
+MMI_DRAGONWINGVIP	// VIP exchange menu					
 {						
 	DESCRIPTION					
 	{					
@@ -16987,7 +16987,7 @@ MMI_DEVILCLOAK
 	}					
 }						
 
-MMI_NINJAEVE	// 필리핀 닌자 이벤트		
+MMI_NINJAEVE	// Philippines Ninja Event		
 {						
 	DESCRIPTION					
 	{					
@@ -17044,7 +17044,7 @@ MMI_CHRISTMAS_EVENT_2020
 	}													
 }														
 
-MMI_GUILDWIN_COIN	// 길드 대전 우승 코인					
+MMI_GUILDWIN_COIN	// Guild War Victory Coin					
 {						
 	DESCRIPTION					
 	{					
@@ -17125,7 +17125,7 @@ MMI_GUILDWIN_COIN	// 길드 대전 우승 코인
 	}					
 }						
 
-MMI_GUILD_COIN_NEW	// 길드 대전 코인 추가
+MMI_GUILD_COIN_NEW	// Guild War Coin addition
 {						
 	DESCRIPTION					
 	{					
@@ -17325,7 +17325,7 @@ MMI_GUILD_COIN_NEW	// 길드 대전 코인 추가
 	}					
 }						
 
-MMI_TEDDYBEAR	// 크리스마스 교환				
+MMI_TEDDYBEAR	// Christmas exchange				
 {					
 	DESCRIPTION				
 	{				
@@ -17373,7 +17373,7 @@ MMI_CHRISTTREE
 	}				
 }					
 					
-MMI_CHRISTWORK		// 꼬마 눈사람 크리스마스 이벤트			
+MMI_CHRISTWORK		// Little Snowman Christmas Event			
 {					
 	DESCRIPTION				
 	{				
@@ -17514,7 +17514,7 @@ MMI_NANA
 	}				
 }		
 
-MMI_BORAEGG_EVENT	//  보라 검투사 이벤트													
+MMI_BORAEGG_EVENT	//  Bora Gladiator Event													
 														
 {														
 														
@@ -18008,7 +18008,7 @@ MMI_FAIRY_EVENT
 	}				
 }					
 
-MMI_BORAJAPAN_EVENT	//  보라 일본 오픈 이벤트													
+MMI_BORAJAPAN_EVENT	//  Bora Japan Open Event													
 														
 {														
 														
@@ -18654,7 +18654,7 @@ MMI_BORA_DRAGON
 	}				
 }			
 
-MMI_TAIWANOPEN	// 대만 오픈 이벤트					
+MMI_TAIWANOPEN	// Taiwan Open Event					
 {						
 	DESCRIPTION					
 	{					
@@ -18758,7 +18758,7 @@ MMI_TAIWANOPEN	// 대만 오픈 이벤트
 	}					
 }								
 
-MMI_ELF_EVENT		// 필리핀 엘프 이벤트			
+MMI_ELF_EVENT		// Philippines Elf Event			
 {					
 	DESCRIPTION				
 	{				
@@ -18779,7 +18779,7 @@ MMI_ELF_EVENT		// 필리핀 엘프 이벤트
 	}				
 }					
 
-MMI_STAR_EVENT		// 2021 칠석 이벤트			
+MMI_STAR_EVENT		// 2021 Qixi Event			
 {					
 	DESCRIPTION				
 	{				
@@ -18800,7 +18800,7 @@ MMI_STAR_EVENT		// 2021 칠석 이벤트
 	}				
 }	
 
-MMI_LITA_EVENT		// 사랑의 바람 이벤트			
+MMI_LITA_EVENT		// Wind of Love Event			
 {					
 	DESCRIPTION				
 	{				
@@ -19428,7 +19428,7 @@ MMI_PHMERGE
 	}													
 }
 
-MMI_MOONCAKE_EVENT		// 대만 월병 이벤트				
+MMI_MOONCAKE_EVENT		// Taiwan Mooncake Event				
 {						
 	DESCRIPTION					
 	{					
@@ -19609,7 +19609,7 @@ MMI_MOONCAKE_EVENT		// 대만 월병 이벤트
 	}					
 }						
 
-MMI_1STANNIVERSARY		// 북미유럽 1주년		
+MMI_1STANNIVERSARY		// North America/Europe 1st Anniversary		
 {					
 	DESCRIPTION				
 	{				
@@ -19675,7 +19675,7 @@ MMI_1STANNIVERSARY		// 북미유럽 1주년
 	}				
 }
 
-MMI_THANKSGIVING_CAKE		// 추수감사절 이벤트			
+MMI_THANKSGIVING_CAKE		// Thanksgiving Event			
 {					
 	DESCRIPTION				
 	{				
@@ -19740,7 +19740,7 @@ MMI_THANKSGIVING_CAKE		// 추수감사절 이벤트
 	}				
 }					
 					
-MMI_THANKSGIVING_BALL		// 추수감사절 이벤트			
+MMI_THANKSGIVING_BALL		// Thanksgiving Event			
 {					
 	DESCRIPTION				
 	{				
@@ -19772,7 +19772,7 @@ MMI_THANKSGIVING_BALL		// 추수감사절 이벤트
 	}				
 }					
 
-MMI_HALLOWEENTW		// 대만 할로윈 이벤트				
+MMI_HALLOWEENTW		// Taiwan Halloween Event				
 {						
 	DESCRIPTION					
 	{					
@@ -19949,7 +19949,7 @@ MMI_HALLOWEENPH
 	}			
 }														
 
-MMI_LEAFEXCHANGETW	// 대만 11월 이벤트				
+MMI_LEAFEXCHANGETW	// Taiwan November Event				
 {					
 	DESCRIPTION				
 	{				
@@ -21614,7 +21614,7 @@ MMI_LOTTOTICKET
 	}					
 }
 
-MMI_NEWYEAR2022		// 2022 신년 이벤트
+MMI_NEWYEAR2022		// 2022 New Year Event
 {					
 	DESCRIPTION				
 	{				
@@ -21634,7 +21634,7 @@ MMI_NEWYEAR2022		// 2022 신년 이벤트
 	}				
 }
 
-MMI_NEWYEAR2022_TW_1		// 2022 대만 신년 이벤트				
+MMI_NEWYEAR2022_TW_1		// 2022 Taiwan New Year Event				
 {						
 	DESCRIPTION					
 	{					
@@ -21760,7 +21760,7 @@ MMI_NEWYEAR2022_TW_2
 	}					
 }						
 
-MMI_SRCARDCHANGE	// 22차 신규 카드 교환				
+MMI_SRCARDCHANGE	// 22nd update new card exchange				
 {					
 	DESCRIPTION				
 	{				
@@ -22544,7 +22544,7 @@ MMI_SAKURA
 	}				
 }					
 
-MMI_EASTERTICKET	// 부활절 교환 증서					
+MMI_EASTERTICKET	// Easter Exchange Certificate					
 {						
 	DESCRIPTION					
 	{					
@@ -22636,7 +22636,7 @@ MMI_EASTERTICKET	// 부활절 교환 증서
 	}					
 }						
 
-MMI_DUNGEONTICKETARMOR	// 던전 티켓 방어구				
+MMI_DUNGEONTICKETARMOR	// Dungeon Ticket Armor				
 {					
 	DESCRIPTION				
 	{				
@@ -26645,7 +26645,7 @@ MMI_ELITEACCESORY_PH
 	}				
 }					
 
-MMI_HUNTING_PH		// 사냥 이벤트			
+MMI_HUNTING_PH		// Hunting Event			
 {					
 	DESCRIPTION				
 	{				
@@ -26669,7 +26669,7 @@ MMI_HUNTING_PH		// 사냥 이벤트
 	}				
 }					
 
-MMI_SAKURALETTER	// 무사 이벤트					
+MMI_SAKURALETTER	// Warrior Event					
 {						
 	DESCRIPTION					
 	{					

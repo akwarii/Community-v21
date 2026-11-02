@@ -1,11 +1,11 @@
 ﻿
-//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시요.
+//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 /*
-	propQuest-RequestBox2.script에 있는거 참고할것
+	Refer to what is in propQuest-RequestBox2.script
 */
-1995 // 일반 퀘스트 : SetHeadQuest가 설정안된 퀘스트는 0을 해더로 한다.
+1995 // Normal quests: quests without SetHeadQuest set use 0 as the header.
 {
 	SetTitle
 	(
@@ -13,7 +13,7 @@
 	);
 
 }
-1998 // 일반 퀘스트 : SetHeadQuest가 설정안된 퀘스트는 0을 해더로 한다.
+1998 // Normal quests: quests without SetHeadQuest set use 0 as the header.
 {
 	SetTitle
 	(
@@ -130,7 +130,7 @@
 	}
 }
 
-//p.k 관련 퀘스트
+//P.K related quests
 4000
 {
 	SetTitle
@@ -150,7 +150,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WAGSAAC, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );		
 	}
@@ -227,7 +227,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_MRPUMPKIN, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 	
 		SetHeadQuest( 6053 );		
 	}
@@ -305,7 +305,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GIGGLEBOX, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );	 		
 	}
@@ -382,7 +382,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOBO, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
 		SetHeadQuest( 6053 );			
 	}
@@ -459,7 +459,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_CARDPUPPET, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );		
 	}
@@ -536,7 +536,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_BASQUE, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000);
 		SetHeadQuest( 6053 );	  		
 	}
@@ -613,7 +613,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LEYENA, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000);
 		SetHeadQuest( 6053 );	  		
 	}
@@ -690,7 +690,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_STEELKNIGHT, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
 		SetHeadQuest( 6053 );			
 	}
@@ -767,7 +767,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_VOLT, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );	 		
 	}
@@ -844,7 +844,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GARBAGEPIDER, 200 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 	
 		SetHeadQuest( 6053 );		
 	}
@@ -921,7 +921,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GREEMONG, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );			
 	}
@@ -998,7 +998,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOPPRE, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
 		SetHeadQuest( 6053 );			
 	}
@@ -1075,7 +1075,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_IREN, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );	 		
 	}
@@ -1153,7 +1153,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WATANGKA, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );	 		
 	}
@@ -1231,7 +1231,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LUIA, 200 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );			
 	}
@@ -1309,7 +1309,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_SHUHAMMA, 200 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );			
 	}
@@ -1387,7 +1387,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GLAPHAN, 200 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 
 		SetHeadQuest( 6053 );			
 	}
@@ -1466,7 +1466,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WAGSAAC, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );		
 	}
@@ -1545,7 +1545,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_MRPUMPKIN, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
 		SetHeadQuest( 6053 );			
 	}
@@ -1624,7 +1624,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GIGGLEBOX, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0);
 		SetHeadQuest( 6053 );	 	 		
 	}
@@ -1702,7 +1702,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOBO, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );			
 	}
@@ -1781,7 +1781,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_CARDPUPPET, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 
 		SetHeadQuest( 6053 );				
 	}
@@ -1860,7 +1860,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_BASQUE, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 
 		SetHeadQuest( 6053 );				
 	}
@@ -1939,7 +1939,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LEYENA, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );			
 	}
@@ -2018,7 +2018,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_STEELKNIGHT, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
 		SetHeadQuest( 6053 );		 		
 	}
@@ -2097,7 +2097,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_VOLT, 50 );
-		// 보상 		
+		// Reward 		
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );			
 	}
@@ -2176,7 +2176,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GARBAGEPIDER, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
 		SetHeadQuest( 6053 );		 		
 	}
@@ -2255,7 +2255,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GREEMONG, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
 		SetHeadQuest( 6053 );			
 	}
@@ -2334,7 +2334,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOPPRE, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );	 		
 	}
@@ -2413,7 +2413,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_IREN, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
 		SetHeadQuest( 6053 );			
 	}
@@ -2492,7 +2492,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WATANGKA, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
 		SetHeadQuest( 6053 );			
 	}
@@ -2571,7 +2571,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LUIA, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );			
 	}
@@ -2650,7 +2650,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_SHUHAMMA, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );			
 	}
@@ -2729,7 +2729,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GLAPHAN, 50 );
-		// 보상
+		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
 		SetHeadQuest( 6053 );		 		
 	}
@@ -2810,7 +2810,7 @@
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_KARMABALL, 10 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_KARMABALL, 10 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0);
 		SetHeadQuest( 6053 );			
 	}
@@ -2889,7 +2889,7 @@
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KARMABALL, 30 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_KARMABALL, 30 );
-		// 보상 	
+		// Reward 	
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_PKENTRANCE, 1 );
 		SetHeadQuest( 6053 );		
 	}
@@ -2967,7 +2967,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_FEFERN, 200 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 	
 		SetHeadQuest( 6053 );		
 	}
@@ -3045,7 +3045,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_FEFERN, 50 );
-		// 보상 
+		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
 		SetHeadQuest( 6053 );		
 	}
@@ -3104,7 +3104,7 @@
 		);
 	}
 }
-//데카네스 던전 퀘스트 시작
+//Decanes Dungeon quest start
 67
 {
 	SetTitle
@@ -3123,7 +3123,7 @@
 		SetEndCondDialog( "MaDa_Rankashu", "Cell" );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_LETTERRANKASHU, 1, -1, -1, QUEST_DESTINATION_ID_0066 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_LETTERRANKASHU, 1 );
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_DKDUIDCARD, 1 ); 
 		SetHeadQuest( 6053 );			
@@ -3229,7 +3229,7 @@
 		QuestItem(MI_DU_DKKEAKOON6, II_SYS_SYS_QUE_KEYPIECE3, 90000000, 1);
 		QuestItem(MI_DU_DKKEAKOON7, II_SYS_SYS_QUE_KEYPIECE3, 750000000, 1);
 		QuestItem(MI_DU_DKKEAKOON8, II_SYS_SYS_QUE_KEYPIECE3, 900000000, 1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardGold( 100000, 100000 );
 		SetEndRewardExp( 10000000, 10000000 );	
@@ -3316,7 +3316,7 @@
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL2); 
 		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 );
 		SetEndRewardGold( 100000, 100000 );
 		SetEndRewardExp( 10000000, 10000000 ); 
@@ -3399,7 +3399,7 @@
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_CHIEFSIGN, -1 );
 		SetEndRemoveItem( 1,  II_SYS_SYS_QUE_DRIANCARGO, -1 );
 		QuestItem(MI_DU_DKKEAKOON8, II_SYS_SYS_QUE_CHIEFSIGN, 1500000000, 1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, -1, II_GEN_JEW_RIN_SHUBRIN, 1 );
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_ROACHKEY, 1 ); 
@@ -3489,7 +3489,7 @@
 		SetEndRemoveItem( 1,  II_SYS_SYS_QUE_ROACHFLUID2, -1);
 		QuestItem(MI_DU_DKROACHFL5, II_SYS_SYS_QUE_ROACHFLUID1, 1000000000, 1);
 		QuestItem(MI_DU_DKROACHFL6, II_SYS_SYS_QUE_ROACHFLUID2, 1000000000, 1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardGold( 500000, 500000 );
 		SetEndRewardExp( 50000000, 50000000 );	
@@ -3582,7 +3582,7 @@
 		SetEndRemoveItem( 1,  II_SYS_SYS_QUE_ROACHFLUID4, -1);
 		QuestItem(MI_DU_DKROACHFL3, II_SYS_SYS_QUE_ROACHFLUID3, 1000000000, 1);
 		QuestItem(MI_DU_DKROACHFL4, II_SYS_SYS_QUE_ROACHFLUID4, 1000000000, 1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
 		SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
@@ -3707,7 +3707,7 @@
 		SetEndCondCharacter( "DuDk_Kazen", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0077 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_CILLIN, 30, -1, -1, QUEST_DESTINATION_ID_0076 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_CILLIN, -1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardGold( 50000, 50000 );
 		SetEndRewardExp( 5000000, 5000000 );
@@ -3792,7 +3792,7 @@
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30, -1, -1, QUEST_DESTINATION_ID_0078 );
 		QuestItem(MI_DU_DKTRILLIPY1, II_SYS_SYS_QUE_FAKERIBENUUM, 100000000, 1);
 		QuestItem(MI_DU_DKTRILLIPY2, II_SYS_SYS_QUE_FAKERIBENUUM, 1000000000, 1);
-		// 보상
+		// Reward
 		SetEndRewardHide( 1 ); 
 		SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );		
@@ -3880,7 +3880,7 @@
 		SetEndCondCharacter( "DuDk_Kazen", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0077 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_PURERIBENUUM, 10, -1, -1, QUEST_DESTINATION_ID_0079 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_PURERIBENUUM, 10);
-		// 보상 
+		// Reward 
 		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_GEN_JEW_NEC_PURAN, 1);  
 		SetEndRewardGold( 500000, 500000 );
@@ -3974,7 +3974,7 @@
 		SetEndRemoveItem( 1,  II_SYS_SYS_QUE_TRIDUUM, -1);
 		QuestItem(MI_DU_DKTRILLIPY3, II_SYS_SYS_QUE_TRIDUUM, 100000000, 1);
 		QuestItem(MI_DU_DKTRILLIPY4, II_SYS_SYS_QUE_TRIDUUM, 1000000000, 1);
-		// 보상 
+		// Reward 
 		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_QUE_PURERIBENUUM, 10);  
 		SetEndRewardExp( 10000000, 10000000 );
@@ -4072,7 +4072,7 @@
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondDialog( "MaDa_Bernard", "IDCARD" );
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
-		// 보상 
+		// Reward 
 		SetEndRewardHide( 1 );
 		SetEndRewardExp( 10000000, 10000000 );
 		SetHeadQuest( 6053 );		
@@ -4155,7 +4155,7 @@
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
 		SetEndCondKillNPC( 0, MI_WATANGKA3, 30, 2795, 3871, QUEST_DESTINATION_ID_0000 );
 		SetEndCondKillNPC( 1, MI_WATANGKA4, 1, 2795, 3871, QUEST_DESTINATION_ID_0000 );
-		// 보상 
+		// Reward 
 		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD3, 1);  
 		SetEndRewardExp( 10000000, 10000000 );	

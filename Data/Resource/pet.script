@@ -1,6 +1,6 @@
-﻿AvailDestParam	// 펫 종류 별 능력치 상승 파라미터
+﻿AvailDestParam	// Stat increase parameters by pet type
 {
-//	영향		레벨1	레벨2	레벨3	레벨4	레벨5	레벨6	레벨7	레벨8	레벨9	아이템			무버1			무버2			무버3			부화확률
+//	Effect Level1 Level2 Level3 Level4 Level5 Level6 Level7 Level8 Level9 Item Mover1 Mover2 Mover3 Hatch Chance
 	DST_STR		1	2	4	7	11	16	22	29	37	II_PET_WHITETIGER01	MI_PET_WHITETIGER01	MI_PET_WHITETIGER01_1	MI_PET_WHITETIGER01_2	900
 	DST_STA		1	2	4	7	11	16	22	29	37	II_PET_BARBARYLION01	MI_PET_BARBARYLION01	MI_PET_BARBARYLION01_1	MI_PET_BARBARYLION01_2	1100
 	DST_DEX		1	2	4	7	11	16	22	29	37	II_PET_RABBIT02		MI_PET_RABBIT02		MI_PET_RABBIT02_1	MI_PET_RABBIT02_2	1300
@@ -10,9 +10,9 @@
 	DST_HP_MAX	91	182	364	637	1001	1456	2002	2639	3367	II_PET_UNICORN01	MI_PET_UNICORN01	MI_PET_UNICORN01_1	MI_PET_UNICORN01_2	1675
 }
 
-FeedEnergy	0	// npc를 통한 먹이 생성
+FeedEnergy	0	// Feed creation through NPC
 {				
-//	최소 가격	최대 가격	최소 회복량	최대 회복량
+//	Min Price Max Price Min Recovery Max Recovery
 	1	575	          7	 14
 	576	823              18	 35
 	824	1175		 25	 50
@@ -25,9 +25,9 @@ FeedEnergy	0	// npc를 통한 먹이 생성
 	10000	2147483647	250	500
 }				
 
-FeedEnergy	1	// 아이템을 통한 먹이 생성
+FeedEnergy	1	// Feed creation through item
 {				
-//	최소 가격	최대 가격	최소 회복량	최대 회복량
+//	Min Price Max Price Min Recovery Max Recovery
 	1	575		28    28
 	576	823		70    70
 	824	1175	       100   100	
@@ -40,16 +40,16 @@ FeedEnergy	1	// 아이템을 통한 먹이 생성
 	10000	2147483647    1000  1000
 }
 
-IncrementExp	// 100,000분의 1 기준			
+IncrementExp	// Based on 1 in 100,000			
 {	
-//	1분당 습득 경험치
+//	EXP gained per minute
 	250	// 0.25%	// D
 	125	// 0.125%	// C
 	62	// 0.062%	// B
 	31	// 0.031%	// A
 }
 
-MaxEnergy	// 최대 HP
+MaxEnergy	// Max HP
 {
 //	HP
 	180	// D
@@ -59,9 +59,9 @@ MaxEnergy	// 최대 HP
 	1500	// S
 }
 
-Penalty	// 소환해제 시 패널티
+Penalty	// Penalty on dismissal
 {
-	// 경험치(100분율)	// 기력
+	// EXP (percentage) // Vitality
 	0.16			0	// D
 	0.08			0	// C
 	0.04			0	// B

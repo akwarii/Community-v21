@@ -1,35 +1,35 @@
 --------------------------------------------------------------------
--- 초기화 ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\ItemUpgradeFunc.lua" )
 --------------------------------------------------------------------
 
 ----------------------------------------------------------
--- 피어싱 확률( n/10000 ) --------------------------------
+-- Piercing probability ( n/10000 ) --------------------------------
 ----------------------------------------------------------
 tSuitProb = { 8000, 5000, 2000, 500 }
 tWeaponProb = { 5000, 2500, 1250, 625, 313, 156, 78, 39, 20, 10 }
 tBarunaSuitProb = { 8000, 5000, 2000, 500 }
 
 ----------------------------------------------------------
--- 일반제련 확률 -----------------------------------------
+-- Normal refine probability -----------------------------------------
 ----------------------------------------------------------
--- 해외는 +4부터 아래 값에서 10% 감소된 값이 적용된다. ( n * 0.9 )
+-- Overseas, from +4 the values below are reduced by 10% ( n * 0.9 ).
 tGeneral = { 10000, 10000, 7000, 5000, 4000, 3000, 2000, 1000, 500, 200 };
 tCostumeEnhance = {10000, 10000, 7000, 5000, 4000, 3000, 2000, 1000, 500, 200 };
 
 
 ----------------------------------------------------------
--- 아이템 트랜지 ----------------------------------------------
+-- Item Transy ----------------------------------------------
 ----------------------------------------------------------
 nItemTransyLowLevel	= 500000
 nItemTransyHighLevel	= 2000000
 
 
 ----------------------------------------------------------
--- 속성제련 ----------------------------------------------
+-- Attribute refine ----------------------------------------------
 ----------------------------------------------------------
---		제련값,		확률,		데미지증가율,		방어력증가율,		속성보정증가율  (제련값을 제외한 모든값은 n/10000)
+--		Refine value, probability, damage increase rate, defense increase rate, attribute correction increase rate (all values except the refine value are n/10000)
 AddAttribute(	1,		10000,		200,			200,			500		)
 AddAttribute(	2,		10000,		221,			221,			522		)
 AddAttribute(	3,		9200,		256,			256,			560		)
@@ -52,7 +52,7 @@ AddAttribute(	19,		120,		2726,			2726,			3207		)
 AddAttribute(	20,		100,		3000,			3000,			3500		)
 
 ----------------------------------------------------------
--- 바루나 제련 -------------------------------------------
+-- Baruna refine -------------------------------------------
 ----------------------------------------------------------
 tBarunaNPCLevel = {}
 function AddBarunaLevel( dwNum, dwExpRequired, dwAdditionalSuccessProp )
@@ -60,7 +60,7 @@ function AddBarunaLevel( dwNum, dwExpRequired, dwAdditionalSuccessProp )
 	tBarunaNPCLevel[dwNum].dwExpRequired		= dwExpRequired
 	tBarunaNPCLevel[dwNum].dwAdditionalSuccessProp  = dwAdditionalSuccessProp
 end
---			레벨,	누적 경험치,	추가 제련 성공률% (%값은 n/10000)
+--			Level, Cumulative EXP, Additional refine success rate % (the % value is n/10000)
 AddBarunaLevel( 	1,	100,		50	)	
 AddBarunaLevel(		2,	350,		100	)
 AddBarunaLevel(		3,	900,		250	)
@@ -79,8 +79,8 @@ function AddBarunaWeaponEnchant( dwNum, dwSuccessAdditionalExp, dwFailAddtionalE
 	tBarunaWeaponEnchant[dwNum].dwFailProb		= dwFailProb
 end
 
--- 항목 설명 : 성공 경험치 ( 성공시 추가 NPC 경험치 ) 	실패 경험치 ( 실패시 추가 NPC 경험치 )	마이너스 경험치 ( 마이너스시 추가 NPC 경험치 )
---			제련값,	성공 경험치, 	실패 경험치, 	마이너스 경험치,	성공 확률%,	실패/파괴확률%,	마이너스 1 제련값 확률%( 10000 - 성공 확률 - 실패 확률 ) (%값은 n/10000)
+-- Item description: success exp ( extra NPC exp on success ) failure exp ( extra NPC exp on failure ) minus exp ( extra NPC exp on minus )
+--			Refine value, success exp, failure exp, minus exp, success rate%, failure/destroy rate%, minus 1 refine value rate% ( 10000 - success rate - failure rate ) (% values are n/10000)
 AddBarunaWeaponEnchant( 1, 	1,		0,		0,			10000,		0	)	-- auto --	
 AddBarunaWeaponEnchant( 2, 	1,		0,		0,			10000,		0	)	-- auto --	
 AddBarunaWeaponEnchant( 3, 	4,		1,		1,			9000,		750	)	-- auto --	
@@ -115,8 +115,8 @@ function AddBarunaArmorEnchant( dwNum, dwSuccessAdditionalExp, dwFailAddtionalEx
 	tBarunaArmorEnchant[dwNum].dwFailProb 	= dwFailProb
 end
 
--- 항목 설명 : 성공 경험치 ( 성공시 추가 NPC 경험치 ) 	실패 경험치 ( 실패시 추가 NPC 경험치 )	마이너스 경험치 ( 마이너스시 추가 NPC 경험치 )
---			제련값,	성공 경험치, 	실패 경험치, 	마이너스 경험치,	성공 확률%,	실패/파괴확률%,	마이너스1 제련값 확률%( 10000 - 성공 확률 - 실패 확률 )	(%값은 n/10000)
+-- Item description: success exp ( extra NPC exp on success ) failure exp ( extra NPC exp on failure ) minus exp ( extra NPC exp on minus )
+--			Refine value, success exp, failure exp, minus exp, success rate%, failure/destroy rate%, minus 1 refine value rate% ( 10000 - success rate - failure rate ) (% values are n/10000)
 AddBarunaArmorEnchant( 	1, 	1,		0,		0,			10000,		0	)	-- auto --	
 AddBarunaArmorEnchant( 	2, 	1,		0,		0,			10000,		0	)	-- auto --	
 AddBarunaArmorEnchant( 	3, 	2,		1,		1,			9500,		375	)	-- auto --	

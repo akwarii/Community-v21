@@ -1,6 +1,6 @@
-// COMMON - 서버,클라 공용
-// SERVER - 서버에서만 사용
-// CLIENT - 클라에서만 사용
+// COMMON - shared by server and client
+// SERVER - used by the server only
+// CLIENT - used by the client only
 
 COMMON	"character.strings"
 COMMON	"character-etc.strings"
@@ -62,16 +62,16 @@ CLIENT	"World\WdHeaven06_1\wdheaven06_1.strings"
 CLIENT	"World\WdCisland\WdCisland.strings"
 CLIENT	"World\DuOminous\duominous.strings"
 CLIENT	"World\DuOminous_1\duominous_1.strings"
-CLIENT	"World\WdGuildhousesmall\WdGuildhousesmall.strings"		// 소형 길드하우스
-CLIENT	"World\WdGuildhousemiddle\WdGuildhousemiddle.strings"	// 중형 길드하우스
-CLIENT	"World\WdGuildhouselarge\WdGuildhouselarge.strings"		// 대형 길드하우스
-CLIENT	"World\DuDreadfulCave\DuDreadfulCave.strings"			// 추가 인던(드래드풀 케이브)
-CLIENT	"World\DuRustia\DuRustia.strings"						// 추가 인던(러스티아 일반)
-CLIENT	"World\DuRustia_1\DuRustia_1.strings"					// 추가 인던(러스티아 마스터)
-CLIENT	"World\WdRartesia\WdRartesia.strings"			// 16차 라르테시아
-CLIENT	"World\DuBehamah\DuBehamah.strings"				// 16차 베히모스 신전
-CLIENT	"World\DuKalgas\DuKalgas.strings"				// 17차 칼가스
-CLIENT	"World\WdColosseum\WdColosseum.strings"			// 17차 콜로세움
+CLIENT	"World\WdGuildhousesmall\WdGuildhousesmall.strings"		// Small Guild House
+CLIENT	"World\WdGuildhousemiddle\WdGuildhousemiddle.strings"	// Medium Guild House
+CLIENT	"World\WdGuildhouselarge\WdGuildhouselarge.strings"		// Large Guild House
+CLIENT	"World\DuDreadfulCave\DuDreadfulCave.strings"			// Additional Dungeon (Dreadful Cave)
+CLIENT	"World\DuRustia\DuRustia.strings"						// Additional Dungeon (Rustia Normal)
+CLIENT	"World\DuRustia_1\DuRustia_1.strings"					// Additional Dungeon (Rustia Master)
+CLIENT	"World\WdRartesia\WdRartesia.strings"			// Update 16 Rartesia
+CLIENT	"World\DuBehamah\DuBehamah.strings"				// Update 16 Behemoth Temple
+CLIENT	"World\DuKalgas\DuKalgas.strings"				// Update 17 Kalgas
+CLIENT	"World\WdColosseum\WdColosseum.strings"			// Update 17 Colosseum
 CLIENT	"World\DuUpresia\DuUpresia.strings"
 CLIENT	"World\DuUpresia_1\DuUpresia_1.strings"
 CLIENT	"World\DuSanpres\DuSanpres.strings"

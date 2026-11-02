@@ -1,37 +1,37 @@
-// 대분류
-#define	HI_ELASPED_TIME		1	// 시간 달성
-#define	HI_COUNT_CHECK		2	// 수치 체크
-#define	HI_EARN_TITLE		3	// 지위 획득
-#define	HI_HUNT_MONSTER		4	// 몬스터 사냥
-#define	HI_USE_ITEM			5	// 아이템 사용
+// Major category
+#define	HI_ELASPED_TIME		1	// Time achieved
+#define	HI_COUNT_CHECK		2	// Value check
+#define	HI_EARN_TITLE		3	// Rank acquired
+#define	HI_HUNT_MONSTER		4	// Monster hunting
+#define	HI_USE_ITEM			5	// Item use
 
-// 시간달성
-#define	HS_COLLECT			51	// 채집 시간
-#define	HS_TRADE			52	// 상점 시간
+// Time achieved
+#define	HS_COLLECT			51	// Gathering time
+#define	HS_TRADE			52	// Shop time
 
-// 수치 체크
-#define	HS_HATCHING_EGG		61	// 알 부화
-#define	HS_COUPLE_COUNT		62	// 커플 맺은 횟수
-#define	HS_COUPLE_LV		63	// 커플 레벨
-#define	HS_PK_COUNT			64	// PK 수치
-#define	HS_STR				65	// 능력치(힘)
-#define	HS_STA				66	// 능력치(체력)
-#define	HS_DEX				67	// 능력치(민첩)
-#define	HS_INT				68	// 능력치(지능)
-#define	HS_PVP_POINT01		70	// PVP 점수 단계 1
-#define	HS_PVP_POINT02		71	// PVP 점수 단계 2
-#define	HS_PVP_POINT03		72	// PVP 점수 단계 3
-#define	HS_PVP_POINT04		73	// PVP 점수 단계 4
-#define	HS_PVP_POINT05		74	// PVP 점수 단계 5
-#define	HS_PVP_POINT06		75	// PVP 점수 단계 6
-#define	HS_PVP_POINT07		76	// PVP 점수 단계 7
-#define	HS_PVP_POINT08		77	// PVP 점수 단계 8
-#define	HS_PVP_POINT09		78	// PVP 점수 단계 9
-#define	HS_PVP_POINT10		79	// PVP 점수 단계 10
-#define	HS_JUMP				80	// 점프수치
+// Value check
+#define	HS_HATCHING_EGG		61	// Egg hatching
+#define	HS_COUPLE_COUNT		62	// Number of couples formed
+#define	HS_COUPLE_LV		63	// Couple level
+#define	HS_PK_COUNT			64	// PK value
+#define	HS_STR				65	// Stat (Strength)
+#define	HS_STA				66	// Stat (Stamina)
+#define	HS_DEX				67	// Stat (Dexterity)
+#define	HS_INT				68	// Stat (Intelligence)
+#define	HS_PVP_POINT01		70	// PVP score tier 1
+#define	HS_PVP_POINT02		71	// PVP score tier 2
+#define	HS_PVP_POINT03		72	// PVP score tier 3
+#define	HS_PVP_POINT04		73	// PVP score tier 4
+#define	HS_PVP_POINT05		74	// PVP score tier 5
+#define	HS_PVP_POINT06		75	// PVP score tier 6
+#define	HS_PVP_POINT07		76	// PVP score tier 7
+#define	HS_PVP_POINT08		77	// PVP score tier 8
+#define	HS_PVP_POINT09		78	// PVP score tier 9
+#define	HS_PVP_POINT10		79	// PVP score tier 10
+#define	HS_JUMP				80	// Jump value
 
-// 지위 획득 - definejob에 있는거라 여긴 참고용으로 주석처리함
-#define	HS_LORD				92	// 군주
+// Rank acquired - this is in definejob so it is commented out here for reference
+#define	HS_LORD				92	// Lord
 // Master
 //#define JOB_KNIGHT_MASTER      		16
 //#define JOB_BLADE_MASTER				17
@@ -53,15 +53,15 @@
 //#define JOB_PSYCHIKEEPER_HERO			30
 //#define JOB_ELEMENTOR_HERO			31
 
-// 몬스터 사냥
-#define HS_KILL_COUNT		1	// 몬스터 사냥
+// Monster hunting
+#define HS_KILL_COUNT		1	// Monster hunting
 
-// 아이템 사용
-#define	HS_USE_COUNT		1	// 아이템 사용
+// Item use
+#define	HS_USE_COUNT		1	// Item use
 
-// 기타
-#define MONSTER_TITLE_MAX		70		// 몬스터 관련 타이틀 제한 수치
-#define ITEM_TITLE_MAX			70		// 아이템 관련 타이틀 제한 수치
+// Other
+#define MONSTER_TITLE_MAX		70		// Monster related title limit value
+#define ITEM_TITLE_MAX			70		// Item related title limit value
 
-#define	HM_SATISFIED			-1		// 리턴값 - 타이틀 획득 자격을 얻음
-#define	HM_NONE					0		// 리턴값 - 해당 타이틀이 없음
+#define	HM_SATISFIED			-1		// Return value - qualified to obtain the title
+#define	HM_NONE					0		// Return value - no such title

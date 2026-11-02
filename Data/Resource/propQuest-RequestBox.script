@@ -1,6 +1,6 @@
-﻿//이 파일 수정 시에 절대 EditPlus를 사용하시지 마십시요.
-//유니코드 부분에 충돌이 있습니다.
-//메모장을 사용하여 주십시요.
+﻿//NEVER use EditPlus when editing this file.
+//There is a conflict in the Unicode part.
+//Please use Notepad.
 
 
 
@@ -112,7 +112,7 @@
 }
 
 
-6021 // 라이칸족의 최후
+6021 // The Lycan Tribe's End
 {
 	SetTitle
 	(
@@ -125,7 +125,7 @@
 }
 
 
-6022 // 타락한 신전
+6022 // The Corrupted Temple
 {
 	SetTitle
 	(
@@ -137,7 +137,7 @@
 	}
 }
 
-6023 // 바하라 사막
+6023 // Bahara Desert
 {
 	SetTitle
 	(
@@ -4551,7 +4551,7 @@
 	}
 }
 
-// 전승 캐릭터 전용 퀘스트 추가(2008.2) kyk1236
+// Added quests for Transcendence characters only (2008.2) kyk1236
 2053
 {
 	SetTitle
@@ -6750,7 +6750,7 @@
 
 
 
-// 12차 버전 추가 의뢰소 퀘스트(글라팬 이후 퀘스트 - 105,108,111,114,117,119 레벨 대 퀘스트)
+// 12th version added request office quests (quests after Glaphan - level 105, 108, 111, 114, 117, 119 range quests)
 
 
 2080
@@ -8092,7 +8092,7 @@
 	}
 }
 
-//아미너스 인스턴스 던전용 퀘스트
+//Quests for the Aminus instance dungeon
 
 2096
 {
@@ -11057,7 +11057,7 @@
 
 
 
-//16차 의뢰소 퀘스트
+//Round 16 request office quest
 
 
 2133

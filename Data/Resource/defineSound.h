@@ -1,7 +1,7 @@
 #ifndef __SOUND_H
 #define __SOUND_H
 
-#define SND_NONE                   0 //""가상 아이디"""
+#define SND_NONE                   0 //""Virtual ID"""
 
 #define SND_INF_CLICK              1 //""InfClick.wav"""
 #define SND_INF_OPEN               2 //""InfOpen.wav"""
@@ -18,7 +18,7 @@
 #define SND_INF_UPGRADEFAIL       13 //""InfUpgradeFail.wav"""		
 #define SND_INF_UPGRADESUCCESS    14 //""InfUpgradeSuccess.wav"""		
 
-// 30 ~ 99 아이템 및 각종 배경 효과음		
+// 30 ~ 99 Item and Various Background Sound Effects		
 #define SND_ITEM_GNEATFOOD        30		
 #define SND_ITEM_GNPURFUME        31		
 #define SND_ITEM_ANIMAL           32		
@@ -35,7 +35,7 @@
 #define SND_GEN_WATER             71
 #define SND_GEN_QUAKE             72
 
-// 100 ~ 199 캐릭터 효과음
+// 100 ~ 199 Character Sound Effects
 #define SND_PC_MALEATK1           100
 #define SND_PC_MALEATK2           101
 #define SND_PC_MALEDMG1           102
@@ -59,73 +59,73 @@
 #define SND_PC_FEMFLYATK3         196
 #define SND_PC_FEMFLYDMG1         197
 
-#define SND_PC_DMGSWD             115// 칼 저급 직접피해          
-#define SND_PC_DMGSWDB            116// 칼 초급 직접피해          
-#define SND_PC_DMGSWDM            117// 칼 중급 직접피해          
-#define SND_PC_DMGSWDH            118// 칼 고급 직접피해          
-#define SND_PC_DMGSWDC            119// 칼 크리티컬 피해          
-#define SND_PC_DMGCHEB            120// 치어스틱 초급 직접피해    
-#define SND_PC_DMGCHEM            121// 치어스틱 중급 직접피해    
-#define SND_PC_DMGCHEH            122// 치어스틱 고급 직접피해    
-#define SND_PC_DMGCHEC            123// 치어스틱 크리티컬 직접피해
-#define SND_PC_DMGWANB            124// 완드 초급 피해            
-#define SND_PC_DMGWANM            125// 완드 중급 피해            
-#define SND_PC_DMGWANH            126// 완드 고급 피해            
-#define SND_PC_DMGWANC            127// 완드 크리티컬 피해        
-#define SND_PC_DMGDARB            180// 암기 초급 직접피해    
-#define SND_PC_DMGDARM            181// 암기 중급 직접피해    
-#define SND_PC_DMGDARH            182// 암기 고급 직접피해    
-#define SND_PC_DMGDARC            183// 암기 크리티컬 직접피해
-#define SND_PC_DMGMARB            184// 마리오넷 초급 직접피해    
-#define SND_PC_DMGMARM            185// 마리오넷 중급 직접피해    
-#define SND_PC_DMGMARH            186// 마리오넷 고급 직접피해    
-#define SND_PC_DMGMARC            187// 마리오넷 크리티컬 직접피해
-#define SND_PC_DMGYOYB            188// 요요 초급 직접피해    
-#define SND_PC_DMGYOYM            189// 요요 중급 직접피해    
-#define SND_PC_DMGYOYH            99// 요요 고급 직접피해    
-#define SND_PC_DMGYOYC            98// 요요 크리티컬 직접피해
-#define SND_PC_DMGBOWB            97// 활 초급 직접피해    
-#define SND_PC_DMGBOWM            96// 활 중급 직접피해    
-#define SND_PC_DMGBOWH            95// 활 고급 직접피해    
-#define SND_PC_DMGBOWC            94// 활 크리티컬 직접피해
-#define SND_PC_DMGSWDTWOB         93// 양손무기 도끼 초급 직접피해    
-#define SND_PC_DMGSWDTWOC         92// 양손무기 도끼 초급 직접피해    
-#define SND_PC_DMGAXETWOB         91// 양손무기 칼 초급 직접피해    
-#define SND_PC_DMGAXETWOC         90// 양손무기 칼 초급 직접피해    
+#define SND_PC_DMGSWD             115// Sword Low-grade Direct Damage          
+#define SND_PC_DMGSWDB            116// Sword Beginner-grade Direct Damage          
+#define SND_PC_DMGSWDM            117// Sword Intermediate-grade Direct Damage          
+#define SND_PC_DMGSWDH            118// Sword High-grade Direct Damage          
+#define SND_PC_DMGSWDC            119// Sword Critical Damage          
+#define SND_PC_DMGCHEB            120// Cheer Stick Beginner-grade Direct Damage    
+#define SND_PC_DMGCHEM            121// Cheer Stick Intermediate-grade Direct Damage    
+#define SND_PC_DMGCHEH            122// Cheer Stick High-grade Direct Damage    
+#define SND_PC_DMGCHEC            123// Cheer Stick Critical Direct Damage
+#define SND_PC_DMGWANB            124// Wand Beginner-grade Damage            
+#define SND_PC_DMGWANM            125// Wand Intermediate-grade Damage            
+#define SND_PC_DMGWANH            126// Wand High-grade Damage            
+#define SND_PC_DMGWANC            127// Wand Critical Damage        
+#define SND_PC_DMGDARB            180// Throwing Weapon Beginner-grade Direct Damage    
+#define SND_PC_DMGDARM            181// Throwing Weapon Intermediate-grade Direct Damage    
+#define SND_PC_DMGDARH            182// Throwing Weapon High-grade Direct Damage    
+#define SND_PC_DMGDARC            183// Throwing Weapon Critical Direct Damage
+#define SND_PC_DMGMARB            184// Marionette Beginner-grade Direct Damage    
+#define SND_PC_DMGMARM            185// Marionette Intermediate-grade Direct Damage    
+#define SND_PC_DMGMARH            186// Marionette High-grade Direct Damage    
+#define SND_PC_DMGMARC            187// Marionette Critical Direct Damage
+#define SND_PC_DMGYOYB            188// Yoyo Beginner-grade Direct Damage    
+#define SND_PC_DMGYOYM            189// Yoyo Intermediate-grade Direct Damage    
+#define SND_PC_DMGYOYH            99// Yoyo High-grade Direct Damage    
+#define SND_PC_DMGYOYC            98// Yoyo Critical Direct Damage
+#define SND_PC_DMGBOWB            97// Bow Beginner-grade Direct Damage    
+#define SND_PC_DMGBOWM            96// Bow Intermediate-grade Direct Damage    
+#define SND_PC_DMGBOWH            95// Bow High-grade Direct Damage    
+#define SND_PC_DMGBOWC            94// Bow Critical Direct Damage
+#define SND_PC_DMGSWDTWOB         93// Two-handed Weapon Axe Beginner-grade Direct Damage    
+#define SND_PC_DMGSWDTWOC         92// Two-handed Weapon Axe Beginner-grade Direct Damage    
+#define SND_PC_DMGAXETWOB         91// Two-handed Weapon Sword Beginner-grade Direct Damage    
+#define SND_PC_DMGAXETWOC         90// Two-handed Weapon Sword Beginner-grade Direct Damage    
 
 
 #define SND_PC_SKILLCASTWPN       130
 #define SND_PC_SKILLCASTLIGHT     131 
-#define SND_PC_SKILLFIREMAGIC1    132 // 파이어계열마법 시전음
+#define SND_PC_SKILLFIREMAGIC1    132 // Fire Magic Casting Sound
 #define SND_PC_SKILLWINDMAGIC     133
 #define SND_PC_SKILLCASTWATER     134
 #define SND_PC_SKILLCASTEARTH     135
 #define SND_PC_MAGICCASTING       136
 #define SND_PC_SKILLFIREMAGIC2    137 
 
-#define SND_ITEM_WPNSWD1          140 // 저급 칼 공격음(휘두르는 소리)         
-#define SND_ITEM_WPNSWD2          141 // 초급 칼 공격음(휘두르는 소리)         
-#define SND_ITEM_WPNSWD3          142 // 중급 칼 공격음(휘두르는 소리)         
-#define SND_ITEM_WPNSWD4          143 // 고급 칼 공격음(휘두르는 소리)         
-#define SND_ITEM_WPNCHE1          144 // 초급 치어스틱 공격음(휘두르는 소리)   
-#define SND_ITEM_WPNCHE2          145 // 중급 치어스틱 공격음(휘두르는 소리)   
-#define SND_ITEM_WPNCHE3          146 // 고급 치어스틱 공격음(휘두르는 소리)   
-#define SND_ITEM_WPNCHE4          147 // 고급 치어스틱 공격음(휘두르는 소리)   
-#define SND_ITEM_WPNDAR1          148 // 암기 초급
-#define SND_ITEM_WPNDAR2          149 // 암기 중급
-#define SND_ITEM_WPNDAR3          150 // 암기 초급
-#define SND_ITEM_WPNDAR4          151 // 암기 중급
-#define SND_ITEM_WPNMAR1          152 // 암기 고급
-#define SND_ITEM_WPNMAR2          153 // 암기 고급
-#define SND_ITEM_WPNMAR3          154 // 마리오넷 초급
-#define SND_ITEM_WPNMAR4          155 // 마리오넷 중급
-#define SND_ITEM_WPNWANB1         156 // 초급 완드 공격음(발사체 발사소리) 일반
-#define SND_ITEM_WPNWANB2         157 // 초급 완드 공격음(발사체 발사소리) 충전
-#define SND_ITEM_WPNWANM1         158 // 중급 완드 공격음(발사체 발사소리) 일반
-#define SND_ITEM_WPNWANM2         159 // 중급 완드 공격음(발사체 발사소리) 충전
-#define SND_ITEM_WPNWANH1         160 // 고급 완드 공격음(발사체 발사소리) 일반
-#define SND_ITEM_WPNWANH2         161 // 고급 완드 공격음(발사체 발사소리) 충전
-#define SND_ITEM_WPNWANAMPLIFY    162 // 완드 충전 소리                        
+#define SND_ITEM_WPNSWD1          140 // Low-grade Sword Attack Sound (swing sound)         
+#define SND_ITEM_WPNSWD2          141 // Beginner-grade Sword Attack Sound (swing sound)         
+#define SND_ITEM_WPNSWD3          142 // Intermediate-grade Sword Attack Sound (swing sound)         
+#define SND_ITEM_WPNSWD4          143 // High-grade Sword Attack Sound (swing sound)         
+#define SND_ITEM_WPNCHE1          144 // Beginner-grade Cheer Stick Attack Sound (swing sound)   
+#define SND_ITEM_WPNCHE2          145 // Intermediate-grade Cheer Stick Attack Sound (swing sound)   
+#define SND_ITEM_WPNCHE3          146 // High-grade Cheer Stick Attack Sound (swing sound)   
+#define SND_ITEM_WPNCHE4          147 // High-grade Cheer Stick Attack Sound (swing sound)   
+#define SND_ITEM_WPNDAR1          148 // Throwing Weapon Beginner-grade
+#define SND_ITEM_WPNDAR2          149 // Throwing Weapon Intermediate-grade
+#define SND_ITEM_WPNDAR3          150 // Throwing Weapon Beginner-grade
+#define SND_ITEM_WPNDAR4          151 // Throwing Weapon Intermediate-grade
+#define SND_ITEM_WPNMAR1          152 // Throwing Weapon High-grade
+#define SND_ITEM_WPNMAR2          153 // Throwing Weapon High-grade
+#define SND_ITEM_WPNMAR3          154 // Marionette Beginner-grade
+#define SND_ITEM_WPNMAR4          155 // Marionette Intermediate-grade
+#define SND_ITEM_WPNWANB1         156 // Beginner-grade Wand Attack Sound (projectile launch sound) Normal
+#define SND_ITEM_WPNWANB2         157 // Beginner-grade Wand Attack Sound (projectile launch sound) Charged
+#define SND_ITEM_WPNWANM1         158 // Intermediate-grade Wand Attack Sound (projectile launch sound) Normal
+#define SND_ITEM_WPNWANM2         159 // Intermediate-grade Wand Attack Sound (projectile launch sound) Charged
+#define SND_ITEM_WPNWANH1         160 // High-grade Wand Attack Sound (projectile launch sound) Normal
+#define SND_ITEM_WPNWANH2         161 // High-grade Wand Attack Sound (projectile launch sound) Charged
+#define SND_ITEM_WPNWANAMPLIFY    162 // Wand Charging Sound                        
 #define SND_ITEM_WPNAXE1          163
 #define SND_ITEM_WPNAXE2          164
 #define SND_ITEM_WPNAXE3          165
@@ -135,20 +135,20 @@
 #define SND_ITEM_WPNKNU3          169
 #define SND_ITEM_WPNKNU4          170
 #define SND_ITEM_GNCOLLECTOR      171
-#define SND_ITEM_WPNYOY1          172 // 요요 휘두르기1
-#define SND_ITEM_WPNYOY2          173 // 요요 휘두르기2
-#define SND_ITEM_WPNBOW1          174 // 활 쏘기
-#define SND_ITEM_WPNCASE1         175 // 양수 무기 휘두르기1
-#define SND_ITEM_WPNCASE2         176 // 양수 무기 휘두르기2
-#define SND_ITEM_WPNCASE3         177 // 양수 무기 휘두르기3
-#define SND_ITEM_WPNCASE4         178 // 양수 무기 휘두르기4
-#define SND_ITEM_WPNTWO1          179 // 양손 무기 휘두르기1
-#define SND_ITEM_WPNTWO2          89  // 양손 무기 휘두르기2
-#define SND_ITEM_WPNTWO3          88  // 양손 무기 휘두르기3
-#define SND_ITEM_WPNTWO4          87  // 양손 무기 휘두르기4
+#define SND_ITEM_WPNYOY1          172 // Yoyo Swing 1
+#define SND_ITEM_WPNYOY2          173 // Yoyo Swing 2
+#define SND_ITEM_WPNBOW1          174 // Bow Shot
+#define SND_ITEM_WPNCASE1         175 // Two-hand Weapon Swing 1
+#define SND_ITEM_WPNCASE2         176 // Two-hand Weapon Swing 2
+#define SND_ITEM_WPNCASE3         177 // Two-hand Weapon Swing 3
+#define SND_ITEM_WPNCASE4         178 // Two-hand Weapon Swing 4
+#define SND_ITEM_WPNTWO1          179 // Two-handed Weapon Swing 1
+#define SND_ITEM_WPNTWO2          89  // Two-handed Weapon Swing 2
+#define SND_ITEM_WPNTWO3          88  // Two-handed Weapon Swing 3
+#define SND_ITEM_WPNTWO4          87  // Two-handed Weapon Swing 4
 
 
-// 200 ~ 999 마술, 스킬 효과음"
+// 200 ~ 999 Magic and Skill Sound Effects"
 #define SND_PC_SKILLM_FIREBOOMERANG1  200
 #define SND_PC_SKILLM_FIREBOOMERANG2  201
 #define SND_PC_SKILLM_HOTAIR1         202
@@ -296,7 +296,7 @@
 #define SND_PC_SLOTREMOVE		343
 
 
-// 900 배경 효과음		
+// 900 Background Sound Effects		
 #define SND_BGAB_WATERFALL            900		
 #define SND_BGAB_WINDMILL             901		
 #define SND_BGAB_FOUNTAIN             902
@@ -320,20 +320,20 @@
 #define SND_BGAB_FLARISBIRD	      919
 
 
-// 950 NPC 효과음 [75%]
+// 950 NPC Sound Effects [75%]
 #define SND_NPCAB_BOBOKU              950
 #define SND_NPCAB_DWARPET             951
 
-// 1000 ~ 1099 공통사운드
-#define SND_NPC_COMSLUMP1        1000 // 작은크기
-#define SND_NPC_COMSLUMP2        1001 // 중간크기
-#define SND_NPC_COMSLUMP3        1002 // 큰 크기
+// 1000 ~ 1099 Common Sounds
+#define SND_NPC_COMSLUMP1        1000 // Small Size
+#define SND_NPC_COMSLUMP2        1001 // Medium Size
+#define SND_NPC_COMSLUMP3        1002 // Large Size
 #define SND_NPC_COMSLUMP4        1003
 #define SND_NPC_COMSLUMP5        1004
-#define SND_NPC_COMWHISTLE       1006 // 작은넘 휘슬
-#define SND_NPC_COMWHISTLE2      1007 // 중간넘 휘슬
-#define SND_NPC_COMWHISTLE3      1008 // 큰넘 휘슬
-#define SND_NPC_COMWHISTLE4      1009 // 졸라 큰넘 날아가지 않고 밀리기
+#define SND_NPC_COMWHISTLE       1006 // Small One Whistle
+#define SND_NPC_COMWHISTLE2      1007 // Medium One Whistle
+#define SND_NPC_COMWHISTLE3      1008 // Large One Whistle
+#define SND_NPC_COMWHISTLE4      1009 // Huge One Gets Pushed Back Without Flying Away
 
 #define SND_NPC_COMBLUNTSWING    1010
 #define SND_NPC_COMSWING01       1011
@@ -345,7 +345,7 @@
 #define SND_NPC_COMSWING07       1017
 #define SND_NPC_COMSWING08       1018
 #define SND_NPC_COMSWING09       1019
-#define SND_NPC_COMHIT01         1026 // 공격에 의해서 피해받을때 나는 소리
+#define SND_NPC_COMHIT01         1026 // Sound made when taking damage from an attack
 #define SND_NPC_COMHIT02         1027
 #define SND_NPC_COMHIT03         1028
 #define SND_NPC_COMHIT04         1029
@@ -376,14 +376,14 @@
 #define SND_CTRL_ITEMBOXOPEN2    1251
 
 
-// 100 부터 몬스터 관련 효과음
+// Monster Related Sound Effects from 100
 #define SND_NPC_BUFFATK1           1300
 #define SND_NPC_BUFFATK2           1301
 #define SND_NPC_BUFFDIE1           1302
-#define SND_NPC_BUFFDIE2           1303 //쿵소리와 함께
-#define SND_NPC_BUFFIDLE1          1304 //몹의 고유소리 있으면 넣고 없으면 무시
+#define SND_NPC_BUFFDIE2           1303 //With a thud
+#define SND_NPC_BUFFIDLE1          1304 //Add the mob's own sound if it has one, otherwise ignore
 #define SND_NPC_BUFFIDLE2          1305
-#define SND_NPC_BUFFDMG1           1306 //몹의 고유소리 있으면 넣고 없으면 무시
+#define SND_NPC_BUFFDMG1           1306 //Add the mob's own sound if it has one, otherwise ignore
 #define SND_NPC_BUFFDMG2           1307
 #define SND_NPC_AIBATTATK1         1308
 #define SND_NPC_AIBATTATK2         1309
@@ -529,7 +529,7 @@
 #define SND_NPC_CARDPUPPETDMG2     1449
 #define SND_NPC_CARDPUPPETIDLE1    1450
 #define SND_NPC_CARDPUPPETIDLE2    1451
-#define SND_NPC_DEMIANATK1         1452 // 데미안 
+#define SND_NPC_DEMIANATK1         1452 // Damian 
 #define SND_NPC_DEMIANATK2         1453
 #define SND_NPC_DEMIANDIE1         1454
 #define SND_NPC_DEMIANDIE2         1455
@@ -538,7 +538,7 @@
 #define SND_NPC_DEMIANDMG2         1458
 #define SND_NPC_DEMIANIDLE1        1459
 #define SND_NPC_DEMIANIDLE2        1460
-#define SND_NPC_MUSHPANGATK1       1461 // 머슈팡
+#define SND_NPC_MUSHPANGATK1       1461 // Mushpang
 #define SND_NPC_MUSHPANGATK2       1462
 #define SND_NPC_MUSHPANGDIE1       1463
 #define SND_NPC_MUSHPANGDIE2       1464
@@ -547,7 +547,7 @@
 #define SND_NPC_MUSHPANGDMG2       1467
 #define SND_NPC_MUSHPANGIDLE1      1468
 #define SND_NPC_MUSHPANGIDLE2      1469
-#define SND_NPC_ROCKMUSCLEATK1     1470 // 락머슬
+#define SND_NPC_ROCKMUSCLEATK1     1470 // Rock Muscle
 #define SND_NPC_ROCKMUSCLEATK2     1471
 #define SND_NPC_ROCKMUSCLEDIE1     1472    
 #define SND_NPC_ROCKMUSCLEDIE2     1473
@@ -556,7 +556,7 @@
 #define SND_NPC_ROCKMUSCLEDMG2     1476
 #define SND_NPC_ROCKMUSCLEIDLE1    1477
 #define SND_NPC_ROCKMUSCLEIDLE2    1478
-#define SND_NPC_TOMBSTONEBEARERATK1     1479   // 툼스톤베어러
+#define SND_NPC_TOMBSTONEBEARERATK1     1479   // Tombstone Bearer
 #define SND_NPC_TOMBSTONEBEARERATK2     1480
 #define SND_NPC_TOMBSTONEBEARERDIE1     1481    
 #define SND_NPC_TOMBSTONEBEARERDIE2     1482
@@ -565,7 +565,7 @@
 #define SND_NPC_TOMBSTONEBEARERDMG2     1485
 #define SND_NPC_TOMBSTONEBEARERIDLE1    1486
 #define SND_NPC_TOMBSTONEBEARERIDLE2    1487
-#define SND_NPC_STEAMWALKERATK1         1488 // 스팀워커
+#define SND_NPC_STEAMWALKERATK1         1488 // Steam Walker
 #define SND_NPC_STEAMWALKERATK2         1489
 #define SND_NPC_STEAMWALKERDIE1         1490
 #define SND_NPC_STEAMWALKERDIE2         1491
@@ -1201,7 +1201,7 @@
 #define SND_NPC_KIMERADONDMGLIVE1		2109	
 #define SND_NPC_KIMERADONGROOGY1		2110	
 #define SND_NPC_KIMERADONIDLE1			2111
-// 12차 추가 효과음			
+// 12th Update Additional Sound Effects			
 #define SND_NPC_ABRAXASATK1		2112	
 #define SND_NPC_ABRAXASATK2		2113	
 #define SND_NPC_ABRAXASDIE1		2114	
@@ -1722,9 +1722,9 @@
 
 
 
-//16차 카일룬 초원 몬스터				
+//16th Update Kailun Meadow Monsters				
 
-// 퍼펫 울프				
+// Puppet Wolf				
 #define	SND_NPC_PUPPETWOLFATK1			2570
 #define	SND_NPC_PUPPETWOLFATK2			2571
 #define	SND_NPC_PUPPETWOLFDIE1			2572
@@ -1733,7 +1733,7 @@
 #define	SND_NPC_PUPPETWOLFFLYDIE1		2575	
 #define	SND_NPC_PUPPETWOLFIDLE1			2576
 
-// 라이칸 보초병				
+// Lycan Sentry				
 #define	SND_NPC_RYSENTRYATK1			2577
 #define	SND_NPC_RYSENTRYATK2			2578
 #define	SND_NPC_RYSENTRYDIE1			2579
@@ -1742,7 +1742,7 @@
 #define	SND_NPC_RYSENTRYFLYDIE1			2582
 #define	SND_NPC_RYSENTRYIDLE1			2583
 
-// 라이칸 경계병					
+// Lycan Guard					
 #define	SND_NPC_RYGUARDATK1				2584
 #define	SND_NPC_RYGUARDATK2				2585
 #define	SND_NPC_RYGUARDDIE1				2586
@@ -1751,7 +1751,7 @@
 #define	SND_NPC_RYGUARDFLYDIE1			2589	
 #define	SND_NPC_RYGUARDIDLE1			2590	
 
-// 라이칸 궁사					
+// Lycan Archer					
 #define	SND_NPC_RYARCHERATK1			2591	
 #define	SND_NPC_RYARCHERATK2			2592	
 #define	SND_NPC_RYARCHERDIE1			2593	
@@ -1760,7 +1760,7 @@
 #define	SND_NPC_RYARCHERFLYDIE1			2596	
 #define	SND_NPC_RYARCHERIDLE1			2597	
 
-// 라이칸 주술사					
+// Lycan Shaman					
 #define	SND_NPC_RYMAGIATK1				2598
 #define	SND_NPC_RYMAGIATK2				2599
 #define	SND_NPC_RYMAGIDIE1				2600
@@ -1769,7 +1769,7 @@
 #define	SND_NPC_RYMAGIFLYDIE1			2603	
 #define	SND_NPC_RYMAGIIDLE1				2604
 
-// 라이칸 전투병					
+// Lycan Warrior					
 #define	SND_NPC_RYWARRIORATK1			2605	
 #define	SND_NPC_RYWARRIORATK2			2606	
 #define	SND_NPC_RYWARRIORDIE1			2607	
@@ -1779,7 +1779,7 @@
 #define	SND_NPC_RYWARRIORIDLE1			2611
 
 
-// 라이칸 바르가
+// Lycan Barga
 #define	SND_NPC_RYBARGAATK1			2612
 #define	SND_NPC_RYBARGAATK2			2613
 #define	SND_NPC_RYBARGAATK3			2614
@@ -1791,9 +1791,9 @@
 
 
 
-//16차 베히모스 몬스터				
+//16th Update Behemoth Monsters				
 
-// 저주받은 석상				
+// Cursed Statue				
 #define	SND_NPC_STATUEATK1				2620
 #define	SND_NPC_STATUEATK2				2621
 #define	SND_NPC_STATUEDIE1				2622
@@ -1802,16 +1802,16 @@
 #define	SND_NPC_STATUEFLYDIE1			2625	
 #define	SND_NPC_STATUEIDLE1				2626
 
-// 죽음의 정령 툴라				
-#define	SND_NPC_SPIRITTULAATK1			2627 //프레임 수정
-#define	SND_NPC_SPIRITTULAATK2			2628 //프레임 수정
+// Spirit of Death Tula				
+#define	SND_NPC_SPIRITTULAATK1			2627 //Frame Crystal
+#define	SND_NPC_SPIRITTULAATK2			2628 //Frame Crystal
 #define	SND_NPC_SPIRITTULADIE1			2629
 #define	SND_NPC_SPIRITTULADMG1			2630
 #define	SND_NPC_SPIRITTULADMG2			2631
-#define	SND_NPC_SPIRITTULAFLYDIE1		2632 //프레임 수정
+#define	SND_NPC_SPIRITTULAFLYDIE1		2632 //Frame Crystal
 #define	SND_NPC_SPIRITTULAIDLE1			2633
 
-// 죽음의 정령 움툴라	
+// Spirit of Death Umtula	
 #define	SND_NPC_SPIRITUMTULAATK1			2634
 #define	SND_NPC_SPIRITUMTULAATK2			2635
 #define	SND_NPC_SPIRITUMTULADIE1			2636
@@ -1821,7 +1821,7 @@
 #define	SND_NPC_SPIRITUMTULAIDLE1			2640
 
 
-// 죽음의 정령 바그니스				
+// Spirit of Death Bagnis				
 #define	SND_NPC_SPIRITBAGNISATK1		2641
 #define	SND_NPC_SPIRITBAGNISATK2		2642
 #define	SND_NPC_SPIRITBAGNISDIE1		2643
@@ -1830,7 +1830,7 @@
 #define	SND_NPC_SPIRITBAGNISFLYDIE1		2646	
 #define	SND_NPC_SPIRITBAGNISIDLE1		2647
 
-// 죽음의 정령 옵니스 ( 몬스터 목소리 고음으로 수정요청)			
+// Spirit of Death Obnis (monster voice requested to be changed to a higher pitch)			
 #define	SND_NPC_SPIRITOBNISATK1			2648
 #define	SND_NPC_SPIRITOBNISATK2			2649
 #define	SND_NPC_SPIRITOBNISDIE1			2650
@@ -1839,7 +1839,7 @@
 #define	SND_NPC_SPIRITOBNISFLYDIE1		2653	
 #define	SND_NPC_SPIRITOBNISIDLE1		2654
 
-// 베히모스 수호자				
+// Behemoth Guardian				
 #define	SND_NPC_BEGUARDIANATK1			2655
 #define	SND_NPC_BEGUARDIANATK2			2656
 #define	SND_NPC_BEGUARDIANDIE1			2657
@@ -1848,7 +1848,7 @@
 #define	SND_NPC_BEGUARDIANFLYDIE1		2660	
 #define	SND_NPC_BEGUARDIANIDLE1			2661
 
-// 베히모스				
+// Behemoth				
 
 #define	SND_NPC_BEHEMOTHATK1			2662
 #define	SND_NPC_BEHEMOTHATK2			2663
@@ -1860,9 +1860,9 @@
 #define	SND_NPC_BEHEMOTHIDLE1			2669
 
 
-//17차 바하라 사막 몬스터
+//17th Update Bahara Desert Monsters
 
-// 모래 바람의 루갈루
+// Sandstorm Lugalu
 #define	SND_NPC_BAHARARUGALWINDATK1			2670
 #define	SND_NPC_BAHARARUGALWINDATK2			2671
 #define	SND_NPC_BAHARARUGALWINDDIE1			2672
@@ -1871,7 +1871,7 @@
 #define	SND_NPC_BAHARARUGALWINDFLYDIE1		2675	
 #define	SND_NPC_BAHARARUGALWINDIDLE1		2676
 
-// 폭염의 루갈루				
+// Blazing Heat Lugalu				
 #define	SND_NPC_BAHARARUGALHEATATK1			2677
 #define	SND_NPC_BAHARARUGALHEATATK2			2678
 #define	SND_NPC_BAHARARUGALHEATDIE1			2679
@@ -1880,7 +1880,7 @@
 #define	SND_NPC_BAHARARUGALHEATFLYDIE1		2682	
 #define	SND_NPC_BAHARARUGALHEATIDLE1		2683
 
-// 사막의 정령 쿰			
+// Desert Spirit Kum			
 #define	SND_NPC_RUGALKUMAATK1			2684
 #define	SND_NPC_RUGALKUMAATK2			2685
 #define	SND_NPC_RUGALKUMADIE1			2686
@@ -1889,7 +1889,7 @@
 #define	SND_NPC_RUGALKUMAFLYDIE1		2689	
 #define	SND_NPC_RUGALKUMAIDLE1			2690
 
-// 사막의 정령 림			
+// Desert Spirit Lim			
 #define	SND_NPC_RUGALRIMAATK1			2691
 #define	SND_NPC_RUGALRIMAATK2			2692
 #define	SND_NPC_RUGALRIMADIE1			2693
@@ -1898,7 +1898,7 @@
 #define	SND_NPC_RUGALRIMAFLYDIE1		2696	
 #define	SND_NPC_RUGALRIMAIDLE1			2697
 
-// 길들여진 모래 바람의 루갈루			
+// Tamed Sandstorm Lugalu			
 #define	SND_NPC_RUGALWIND01ATK1			2698
 #define	SND_NPC_RUGALWIND01ATK2			2699
 #define	SND_NPC_RUGALWIND01DIE1			2700
@@ -1907,7 +1907,7 @@
 #define	SND_NPC_RUGALWIND01FLYDIE1		2703	
 #define	SND_NPC_RUGALWIND01IDLE1		2704
 
-// 길들여진 폭염의 루갈루			
+// Tamed Blazing Heat Lugalu			
 #define	SND_NPC_RUGALHEAT01ATK1			2705
 #define	SND_NPC_RUGALHEAT01ATK2			2706
 #define	SND_NPC_RUGALHEAT01DIE1			2707
@@ -1916,7 +1916,7 @@
 #define	SND_NPC_RUGALHEAT01FLYDIE1		2710	
 #define	SND_NPC_RUGALHEAT01IDLE1		2711
 
-// 루갈루 마스터 쿠마				
+// Lugalu Master Kuma				
 #define	SND_NPC_RUGALKUMA01ATK1			2712
 #define	SND_NPC_RUGALKUMA01ATK2			2713
 #define	SND_NPC_RUGALKUMA01DIE1			2714
@@ -1925,7 +1925,7 @@
 #define	SND_NPC_RUGALKUMA01FLYDIE1		2717	
 #define	SND_NPC_RUGALKUMA01IDLE1		2718
 
-// 루갈루 마스터 리마				
+// Lugalu Master Lima				
 #define	SND_NPC_RUGALRIMA01ATK1			2719
 #define	SND_NPC_RUGALRIMA01ATK2			2720
 #define	SND_NPC_RUGALRIMA01DIE1			2721
@@ -1934,7 +1934,7 @@
 #define	SND_NPC_RUGALRIMA01FLYDIE1		2724	
 #define	SND_NPC_RUGALRIMA01IDLE1		2725
 
-// 바실리스크				
+// Basilisk				
 #define	SND_NPC_BASILISKATK1			2726
 #define	SND_NPC_BASILISKATK2			2727
 #define	SND_NPC_BASILISKATK3			2789
@@ -1944,9 +1944,9 @@
 #define	SND_NPC_BASILISKFLYDIE1			2731	
 #define	SND_NPC_BASILISKIDLE1			2732
 
-//17차 칼가스 동굴 몬스터
+//17th Update Kalgas Cave Monsters
 
-// 지하의 망령 쿠마
+// Underground Specter Kuma
 #define	SND_NPC_KALGASKUMAATK1			2733
 #define	SND_NPC_KALGASKUMAATK2			2734
 #define	SND_NPC_KALGASKUMADIE1			2735
@@ -1955,7 +1955,7 @@
 #define	SND_NPC_KALGASKUMAFLYDIE1		2738	
 #define	SND_NPC_KALGASKUMAIDLE1			2739
 
-// 지하의 망령 리마				
+// Underground Specter Lima				
 #define	SND_NPC_KALGASRUMAATK1			2740
 #define	SND_NPC_KALGASRUMAATK2			2741
 #define	SND_NPC_KALGASRUMADIE1			2742
@@ -1964,7 +1964,7 @@
 #define	SND_NPC_KALGASRUMAFLYDIE1		2745	
 #define	SND_NPC_KALGASRUMAIDLE1			2746
 
-// 베히비 카르고			
+// Behevi Cargo			
 #define	SND_NPC_KALGASBABYATK1			2747
 #define	SND_NPC_KALGASBABYATK2			2748
 #define	SND_NPC_KALGASBABYDIE1			2749
@@ -1973,7 +1973,7 @@
 #define	SND_NPC_KALGASBABYFLYDIE1		2752	
 #define	SND_NPC_KALGASBABYIDLE1			2753
 
-// 플라이 카르고			
+// Fly Cargo			
 #define	SND_NPC_KALGASFLYATK1			2754
 #define	SND_NPC_KALGASFLYATK2			2755
 #define	SND_NPC_KALGASFLYDIE1			2756
@@ -1982,7 +1982,7 @@
 #define	SND_NPC_KALGASFLYFLYDIE1		2759	
 #define	SND_NPC_KALGASFLYIDLE1			2760
 
-// 레서 칼가스			
+// Lesser Kalgas			
 #define	SND_NPC_LESSERATK1				2761
 #define	SND_NPC_LESSERATK2				2762
 #define	SND_NPC_LESSERDIE1				2763
@@ -1991,7 +1991,7 @@
 #define	SND_NPC_LESSERFLYDIE1			2766	
 #define	SND_NPC_LESSERIDLE1				2767
 
-// 결계의 수호자 에킨			
+// Barrier Guardian Ekin			
 #define	SND_NPC_KALGASAKINATK1			2768
 #define	SND_NPC_KALGASAKINATK2			2769
 #define	SND_NPC_KALGASAKINDIE1			2770
@@ -2000,7 +2000,7 @@
 #define	SND_NPC_KALGASAKINFLYDIE1		2773	
 #define	SND_NPC_KALGASAKINIDLE1			2774
 
-// 결계의 수호자 발트				
+// Barrier Guardian Balt				
 #define	SND_NPC_KALGASBALTATK1			2775
 #define	SND_NPC_KALGASBALTATK2			2776
 #define	SND_NPC_KALGASBALTDIE1			2777
@@ -2009,7 +2009,7 @@
 #define	SND_NPC_KALGASBALTFLYDIE1		2780	
 #define	SND_NPC_KALGASBALTIDLE1			2781
 
-// 날카로운 송곳니의 칼가스				
+// Sharp-fanged Kalgas				
 #define	SND_NPC_KALGASTOOTHATK1			2782
 #define	SND_NPC_KALGASTOOTHATK2			2783
 #define	SND_NPC_KALGASTOOTHATK3			2790
@@ -2020,9 +2020,9 @@
 #define	SND_NPC_KALGASTOOTHIDLE1		2788
 
 
-// 다음 사운드 추가는 2791번부터 하시면됩니다.
+// The next sound additions should start from number 2791.
 
-//이벤트 감자보스
+//Event Potato Boss
 #define	SND_NPC_COLOBOSS01ATK1			2791
 #define	SND_NPC_COLOBOSS01ATK2			2792
 #define	SND_NPC_COLOBOSS01ATK3			2793
@@ -2032,13 +2032,13 @@
 #define	SND_NPC_COLOBOSS01FLYDIE1		2797	
 #define	SND_NPC_COLOBOSS01IDLE1			2798
 
-//17차 에킨 발트 석상 사운드
+//17th Update Ekin Balt Statue Sound
 #define	SND_NPC_KALGASSTELE01DIE1		2799
 #define	SND_NPC_KALGASSTELE02DIE1		2800
 #define SND_NPC_KALGASEGG01DIE1			2801
 
 
-//18차 유프레시아 몬스터 사운드
+//18th Update Eufresia Monster Sound
 
 #define	SND_NPC_DREAMRAPRAATK1			2802
 #define	SND_NPC_DREAMRAPRAATK2			2803
@@ -2098,7 +2098,7 @@
 #define	SND_NPC_DREAMQEENFLYDIE1		2851
 
 
-//18차 헤르네오스 몬스터 사운드
+//18th Update Hernios Monster Sound
 
 #define	SND_NPC_DREAMHERNSHARKATK1		2852
 #define	SND_NPC_DREAMHERNSHARKATK2		2853
@@ -2149,7 +2149,7 @@
 #define	SND_NPC_DREAMHERNKRAKENDMG2		2887
 #define	SND_NPC_DREAMHERNKRAKENFLYDIE1		2888
 
-//18차 산프레스호 몬스터 사운드
+//18th Update Sanpres Ship Monster Sound
 
 #define	SND_NPC_DREAMSHIPMAUGUSATK1		2889
 #define	SND_NPC_DREAMSHIPMAUGUSATK2		2890
@@ -2217,7 +2217,7 @@
 #define	SND_NPC_DREAMSHIPBLUEHARPYFLYDIE1	2944
 
 
-//헤르네오스 추가분
+//Hernios Additions
 #define	SND_NPC_DREAMHERNMERMAN02ATK1		2946
 #define	SND_NPC_DREAMHERNMERMAN02ATK2		2947
 #define	SND_NPC_DREAMHERNMERMAN02IDLE1		2948
@@ -2237,7 +2237,7 @@
 
 
 
-// 일본 음성 남성 3001, 여성=남성+500"
+// Japanese Voice Male 3001, Female = Male + 500"
 #define VOC_M_ONE_CLEANHIT                3001
 #define VOC_M_ONE_BRANDISH                3002
 #define VOC_M_ONE_OVERCUTTER              3003
@@ -2456,8 +2456,8 @@
 #define SND_PC_CHAOS                      3608
 
 
-// 16 스킬 사운드
-//로드 템플러 스 킬
+// 16 Skill Sounds
+//Lord Templar Skills
 #define SND_PC_SKILLM_PULLING1_01          3609
 #define SND_PC_SKILLM_PULLING1_02          3610
 #define SND_PC_SKILLM_PULLING1_03          3611
@@ -2472,7 +2472,7 @@
 #define SND_PC_SKILLM_HOLYARMOR_02         3620	
 #define SND_PC_SKILLM_SCOPESTRIKE_01       3621	
 #define SND_PC_SKILLM_SCOPESTRIKE_02       3622		
-//스톰블레이드
+//Storm Blade
 #define SND_PC_SKILLM_CROSSBLOOD_01        3623	
 #define SND_PC_SKILLM_CROSSBLOOD_02        3624		
 #define SND_PC_SKILLM_STORMBLAST_01        3625	
@@ -2486,13 +2486,13 @@
 #define SND_PC_SKILLM_HOLDINGSTORM_03      3633	
 #define SND_PC_SKILLM_HOLDINGSTORM_04      3634	
 #define SND_PC_SKILLM_HOLDINGSTORM_05      3635	
-//윈드러커
+//Windlurker
 #define SND_PC_SKILLM_MADHURRICANE_01      3636	
 #define SND_PC_SKILLM_EVASIONINCREASE_01   3637
 #define SND_PC_SKILLM_CONTROLINCREASE1_01  3638	
 #define SND_PC_SKILLM_BACKSTEP_01          3639	
 #define SND_PC_SKILLM_BACKSTEP_02          3640	
-//크랙슈터
+//Crackshooter
 #define SND_PC_SKILLM_RANGESTRIKE_01       3641	
 #define SND_PC_SKILLM_RANGESTRIKE_02       3642	
 #define SND_PC_SKILLM_RANGESTRIKE_03       3643	
@@ -2501,7 +2501,7 @@
 #define SND_PC_SKILLM_CONTROLINCREASE2_01  3646
 #define SND_PC_SKILLM_HAWKEYE_01           3647	
 #define SND_PC_SKILLM_HAWKEYE_02           3648	
-//플로리스트
+//Florist
 #define SND_PC_SKILLM_DOT_01               3649	
 #define SND_PC_SKILLM_DOT_02               3650	
 #define SND_PC_SKILLM_BLESSSTEP_01         3651	
@@ -2514,7 +2514,7 @@
 #define SND_PC_SKILLM_ABSOLUTE_02          3658
 #define SND_PC_SKILLM_PATTERS_01           3659
 #define SND_PC_SKILLM_PATTERS_02           3660
-//포스마스터
+//Forcemaster
 #define SND_PC_SKILLM_FORCETENACITY_01     3661
 #define SND_PC_SKILLM_FORCETENACITY_02     3662
 #define SND_PC_SKILLM_FORCEANGER_01        3663	
@@ -2523,7 +2523,7 @@
 #define SND_PC_SKILLM_FORCESPEED_02        3666	
 #define SND_PC_SKILLM_FORCEMAD_01          3667	
 #define SND_PC_SKILLM_FORCEMAD_02          3668	
-//멘탈리스트
+//Mentalist
 #define SND_PC_SKILLM_FEARSCREAM_01        3669	
 #define SND_PC_SKILLM_FEARSCREAM_02        3670	
 #define SND_PC_SKILLM_FEARSCREAM_03        3671	
@@ -2532,7 +2532,7 @@
 #define SND_PC_SKILLM_ATKDECREASE_01       3674
 #define SND_PC_SKILLM_DEFDECREASE_01       3675	
 #define SND_PC_SKILLM_SPEDECREASE_01       3676
-//엘리멘탈로드
+//Elemental Lord
 #define SND_PC_SKILLM_THUNDERBOLT_01       3677
 #define SND_PC_SKILLM_FINALSPEAR_01        3678
 #define SND_PC_SKILLM_FINALSPEAR_02        3679
@@ -2544,7 +2544,7 @@
 #define SND_PC_SKILLM_SLIPPING_02          3685
 
 
-//콜로세움 효과음
+//Colosseum Sound Effects
 #define SND_COLO_ALLSTAGECLEAR		   3691
 #define SND_COLO_BOSSAPPEAR		   3692
 #define SND_COLO_EVENTBOSSAPPEAR	   3693
@@ -2554,7 +2554,7 @@
 #define SND_COLO_TIMEOVER		   3697
 #define SND_COLO_PEOPLECHEER		   3698
 
-//아레나 효과음
+//Arena Sound Effects
 #define SND_EVENTARENA_WINNER		   3699
 
 
@@ -2617,27 +2617,27 @@
 #define BGM_IN_LEVEL         		24
 #define BGM_IN_FITUP         		25
 #define BGM_IN_COMPANY      		26
-//신규 BGM(16차)
+//New BGM (16th Update)
 #define BGM_IN_BEHEMOS       		27
 #define BGM_IN_RARTESIA      		28
 #define BGM_IN_ENRIUN        		29
 #define BGM_IN_KAILUN        		30
 
-// 추가 전투 음악
+// Additional Battle Music
 #define BGM_BA_SAINTMORNING  		50
 #define BGM_BA_DARKON        		51
 
-// 추가 던젼 음악 
+// Additional Dungeon Music 
 #define BGM_DU_INVISIBLE     		70
 
-// 추가 필드 뮤직 
+// Additional Field Music 
 #define BGM_FI_FLARIS        		120
 #define BGM_FI_SAINTMORNING  		121
 #define BGM_FI_DARKON1       		122
 #define BGM_FI_DARKON2       		123
 #define BGM_FI_DARKON3       		124
 
-// 추가 NPC 음악 
+// Additional NPC Music 
 #define BGM_NPC_HORROR       		200
 #define BGM_NPC_HORROR2      		201
 #define BGM_NPC_MILD         		202
@@ -2652,23 +2652,23 @@
 #define BGM_DU_RARTESIA01      		3688
 #define BGM_FIELD_KAILUN01    		3689
 
-//콜로세움 
+//Colosseum 
 #define BGM_DU_COLOSSEOUM     		3690
 
-//17차 BGM
+//17th Update BGM
 #define BGM_DU_KALGAS	     		3691
 #define BGM_FLELD_BAHARA	 	3692
 
-//이벤트 아레나 BGM
+//Event Arena BGM
 #define BGM_BA_FWC			3693
-//산프레스 저렙 고렙
+//Sanpres Low-level High-level
 #define BGM_DU_SANPRES			3700
-//유프레시아 저렙 고렙
+//Eufresia Low-level High-level
 #define BGM_DU_UPRESIA			3701
-//헤르네오스 저렙 고렙
+//Hernios Low-level High-level
 #define BGM_DU_HERNEOS			3702
 
-//신규 플라리스 BGM
+//New Flaris BGM
 #define BGM_TOWN_NEWFLARIS		3703
 
 #define BGM_DU_CONTAMINATEDTRAILS	3704

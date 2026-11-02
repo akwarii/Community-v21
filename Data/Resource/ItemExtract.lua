@@ -1,10 +1,10 @@
 --------------------------------------------------------------------
--- ÃÊ±âÈ­ ----------------------------------------------------------
+-- Initialization ----------------------------------------------------------
 --------------------------------------------------------------------
 dofile( ".\\LuaFunc\\ItemExtractFunc.lua" )
 --------------------------------------------------------------------
 
--- ¹«±â´Â IK1 »ç¿ë
+-- Use IK1 for weapons
 AddOperExtract( "IK1_WEAPON" )
 --{
 	SetOperProb(	1,	15,	0,	0,	0,	500,	1,	1	)
@@ -17,8 +17,8 @@ AddOperExtract( "IK1_WEAPON" )
 --}
 
 
--- ¹æ¾î±¸´Â IK3 »ç¿ë
-AddOperExtract( "IK3_HELMET" )	-- Çï¸ä
+-- Use IK3 for armor
+AddOperExtract( "IK3_HELMET" )	-- Helmet
 --{
 	SetOperProb(	1, 	43, 	0, 	0, 	0, 	500, 	1, 	1 	)
 	SetOperProb( 	44, 	58, 	0, 	0, 	0, 	7500, 	3, 	5 	)
@@ -27,7 +27,7 @@ AddOperExtract( "IK3_HELMET" )	-- Çï¸ä
 	SetOperProb( 	108, 	125, 	4000, 	1, 	2, 	10000, 	5, 	8 	)
 --}
 
-AddOperExtract( "IK3_SUIT" )	-- °©¿Ê
+AddOperExtract( "IK3_SUIT" )	-- Armor
 --{
 	SetOperProb(	1, 	33, 	0, 	0, 	0, 	500, 	1, 	1 	)
 	SetOperProb( 	34, 	53, 	0, 	0, 	0, 	7500, 	3, 	5 	)
@@ -37,7 +37,7 @@ AddOperExtract( "IK3_SUIT" )	-- °©¿Ê
 	SetOperProb( 	108, 	125, 	4000, 	1, 	2, 	10000, 	5, 	8 	)
 --}
 
-AddOperExtract( "IK3_GAUNTLET" )	-- Àå°©
+AddOperExtract( "IK3_GAUNTLET" )	-- Gloves
 --{
 	SetOperProb(	1, 	43, 	0, 	0, 	0, 	500, 	1, 	1 	)
 	SetOperProb( 	44, 	53, 	0, 	0, 	0, 	7500, 	3, 	5 	)
@@ -46,7 +46,7 @@ AddOperExtract( "IK3_GAUNTLET" )	-- Àå°©
 	SetOperProb( 	84, 	125, 	4000, 	1, 	2, 	10000, 	5, 	8 	)
 --}
 
-AddOperExtract( "IK3_BOOTS" )	-- ½Å¹ß
+AddOperExtract( "IK3_BOOTS" )	-- Shoes
 --{
 	SetOperProb(	1, 	43, 	0, 	0, 	0, 	500, 	1, 	1 	)
 	SetOperProb( 	44, 	60, 	0, 	0, 	0, 	7500, 	3, 	5 	)

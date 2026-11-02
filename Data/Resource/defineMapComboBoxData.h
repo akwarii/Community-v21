@@ -2,12 +2,12 @@
 
 #ifdef __IMPROVE_MAP_SYSTEM
 
-// 맵 콤보 박스 분류 ( 지도 종류, 지도 이름, NPC 이름 )
+// Map combo box categories ( map type, map name, NPC name )
 #define MCC_MAP_CATEGORY 0
 #define MCC_MAP_NAME 1
 #define MCC_NPC_NAME 2
 
-// 맵 콤보 박스 데이터 ID
+// Map combo box data ID
 #define MCD_NONE 0
 
 #define MCD_WORLD 1
@@ -71,12 +71,12 @@
 #define MCD_WdHeaven05		50
 
 
-//이후 지역 400 ~ 500 까지
+//Later regions 400 ~ 500
 #define	MCD_DARKRARTESIA	400
 #define MCD_DuContaminatedTrails	401
 #define MCD_WdRhisisruins01	402
 
-//플라리스 npc는 50 ~ 250까지		
+//Flaris NPCs are 50 ~ 250		
 #define MCD_FLARINENOSPLE_NPC1		51
 #define MCD_FLARINENOSPLE_NPC2		52
 #define MCD_FLARINENOSPLE_NPC3		53
@@ -137,7 +137,7 @@
 #define MCD_FLARINENOSPLE_NPC59		109
 
 
-//플라리스 지역
+//Flaris Region
 #define MCD_MCD_FLARIS_NPC53		103
 #define MCD_MCD_FLARIS_NPC54		104
 #define MCD_MCD_FLARIS_NPC55		105
@@ -165,7 +165,7 @@
 #define MCD_MCD_FLARIS_NPC77		127
 #define MCD_MCD_FLARIS_NPC78		128
 		
-//세인트모닝 npc는 251 ~ 500까지		
+//Saint Morning NPCs are 251 ~ 500		
 #define MCD_SAINCITY_NPC1		251
 #define MCD_SAINCITY_NPC2		252
 #define MCD_SAINCITY_NPC3		253
@@ -205,16 +205,16 @@
 #define MCD_SAINCITY_NPC37		287
 #define MCD_SAINCITY_NPC38		295
 
-//세인트지역
+//Saint Region
 #define MCD_SAINT_MORNING_NPC38		288
 #define MCD_SAINT_MORNING_NPC39		289
 #define MCD_SAINT_MORNING_NPC40		290
 #define MCD_SAINT_MORNING_NPC41		291
-#define MCD_SAINT_MORNING_NPC42		292 //리시스 정원 카블록
+#define MCD_SAINT_MORNING_NPC42		292 //Risis Garden Kablok
 #define MCD_SAINT_MORNING_NPC43		293
 #define MCD_SAINT_MORNING_NPC44		294
 		
-//다켄 npc는 501 ~ 750까지		
+//Darkon NPCs are 501 ~ 750		
 #define MCD_DARKEN_NPC2		502	
 #define MCD_DARKEN_NPC3		503	
 #define MCD_DARKEN_NPC4		504	
@@ -252,7 +252,7 @@
 #define MCD_DARKEN_NPC38	538	
 #define MCD_DARKEN_NPC39	539	
 
-//다콘지역
+//Darkon Region
 #define MCD_DARKON_12_NPC40	540	
 #define MCD_DARKON_12_NPC41	541	
 #define MCD_DARKON_12_NPC42	542	
@@ -285,7 +285,7 @@
 
 
 
-//엘리운 npc는 751 ~ 1000까지		
+//Eliun NPCs are 751 ~ 1000		
 #define MCD_ELIUN_NPC1		751
 #define MCD_ELIUN_NPC2		752
 #define MCD_ELIUN_NPC3		753
@@ -321,14 +321,14 @@
 
 
 
-//하르모닌 npc 1001 ~ 1100까지
+//Harmonin NPCs 1001 ~ 1100
 #define MCD_HARMONIN01		1001
 #define MCD_HARMONIN02		1002
 #define MCD_HARMONIN03		1003
 #define MCD_HARMONIN04		1004
 #define MCD_HARMONIN05		1005
 
-//루엔데라 npc 1100 ~ 1150까지
+//Ruendera NPCs 1100 ~ 1150
 
 #define MCD_BAHARA_NPC1		1101
 #define MCD_BAHARA_NPC2		1102

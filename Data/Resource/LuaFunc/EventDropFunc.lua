@@ -1,17 +1,17 @@
-tEventDrop = {}   -- 이벤트 저장 테이블
+tEventDrop = {}   -- Event storage table
 
 
--- 시간대별 아이템 드롭 가중치
+-- Item drop weight by time of day
 tHour = { 505, 409, 324, 280, 220, 203, 202, 212,
 	  227, 261, 302, 349, 571, 701, 764, 803,
 	  790, 789, 754, 849, 936, 940, 919, 720 }
 
 
 ---------------------------------------------------------------------------
------- 데이터 추가 함수 ---------------------------------------------------
+------ Data add function ---------------------------------------------------
 ---------------------------------------------------------------------------
 
--- 새로운 이벤트 추가
+-- Add a new event
 function AddEventDrop( strDesc )
 	local nEventId 	= #tEventDrop + 1
 	
@@ -24,7 +24,7 @@ function AddEventDrop( strDesc )
 	tEventDrop[nEventId].dwLevelMax = 0	
 end
 
--- 국가 등록
+-- Register country
 function SetLang( nLang )
 	local nEventId 	= #tEventDrop
 	local nSize 	= #tEventDrop[nEventId].tLang + 1
@@ -33,7 +33,7 @@ function SetLang( nLang )
 	tEventDrop[nEventId].tLang[nSize].nLang = nLang
 end
 
--- 아이템
+-- Item
 function SetItem( strItemId, limitQuantityPerOneDay, randomQuantityPerOneMonster )
 	local nEventId 	= #tEventDrop
 	local nSize 	= #tEventDrop[nEventId].tItem + 1
@@ -45,7 +45,7 @@ function SetItem( strItemId, limitQuantityPerOneDay, randomQuantityPerOneMonster
 end
 
 
--- 시작시간, 끝시간
+-- Start time, end time
 function SetTime( strStart, strEnd )
 	local nEventId 	= #tEventDrop
 	local nSize 	= #tEventDrop[nEventId].tPeriod + 1
@@ -55,7 +55,7 @@ function SetTime( strStart, strEnd )
 	tEventDrop[nEventId].tPeriod[nSize].strEnd = strEnd
 end
 
--- 몬스터 레벨
+-- Monster level
 function SetLevel( dwLevelMin, dwLevelMax )
 	local nEventId 	= #tEventDrop
 	
