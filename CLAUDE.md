@@ -32,7 +32,6 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   keep their CRLF line ends and are marked `-text`: never convert them.
 - Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
   console commands such as `/텔레`, `SendGMSay("건의")`).
-- Data tables are being moved from the old brace scripts to Lua tables (`*.lua` that `return { ... }`, read through `FLLuaData`/`FLLuaTable` in `Common/FLLuaData.h`: sandboxed state, symbols as strings resolved from the define headers); `scripts/data/script2lua.py` converts the small keyed shapes. Done: `collecting.lua`, `couple.lua`, `Probability/*.lua`. Prove each migration by dumping what the old and the new loader parsed (temporary dump code in the loader, compare the two dumps), then remove the dump code. Plan: `PROPOSAL_SCRIPTS.md`.
 - A language without its own `Language/<name>_<LANG>.txt` falls back to the English file (`GetLangFileName`); `FLYFF_LANGUAGE`/`FLYFF_CODEPAGE` env vars select another language when there is no config.ini (tests).
 - Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
   `Source/ToolSource` (they carry copies of the loaders), `resource.txt`, `Masquerade.prj`, then run `check-resources.ps1`.

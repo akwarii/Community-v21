@@ -2,7 +2,6 @@
 #define	__COUPLE_H
 
 #include "testcase.h"
-#include "FLLuaData.h"
 
 class CCoupleTestCase : public ITestCase
 {
@@ -71,10 +70,10 @@ public:
 	float	GetExperienceRate( int nLevel, int nExperience );
 	VSK&	GetSKillKinds() { return m_vSkillKinds; };
 private:
-	void	LoadLevel( const FLLuaTable & kLevel );
-	void	LoadItem( const FLLuaTable & kItems );
-	void	LoadSkillKind( const FLLuaTable & kKinds );
-	void	LoadSkillLevel( const FLLuaTable & kRows );
+	void	LoadLevel( CScript & s );
+	void	LoadItem( CScript & s );
+	void	LoadSkillKind( CScript & s );
+	void	LoadSkillLevel( CScript & s );
 	void	AddItem( int nLevel, const COUPLE_ITEM & ci );
 private:
 	VE		m_vExp;

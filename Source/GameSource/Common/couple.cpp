@@ -1,6 +1,5 @@
 #include "StdAfx.h"
 #include "couple.h"
-#include "FLLuaData.h"
 
 
 BOOL CCoupleTestCase::Test()
@@ -247,48 +246,61 @@ CCoupleProperty::~CCoupleProperty()
 
 BOOL CCoupleProperty::Initialize()
 {
-	FLLuaData kData;
-	if( kData.Load( "couple.lua" ) == false )
+	CScript s;
+	if( s.Load( "couple.script" ) == FALSE )
 		return FALSE;
-
-	const FLLuaTable kRoot = kData.Root();
-	LoadLevel( kRoot.Table( "Level" ) );
-	LoadItem( kRoot.Table( "Item" ) );
-	LoadSkillKind( kRoot.Table( "SkillKind" ) );
-	LoadSkillLevel( kRoot.Table( "SkillLevel" ) );
-
+	s.GetToken();
+	while( s.tok != FINISHED )
+	{
+		if( s.Token == _T( "Level" ) )
+			LoadLevel( s );
+		else if( s.Token == _T( "Item" ) )
+			LoadItem( s );
+		else if( s.Token == _T( "SkillKind" ) )
+			LoadSkillKind( s );
+		else if( s.Token == _T( "SkillLevel" ) )
+			LoadSkillLevel( s );
+		s.GetToken();
+	}
 	return TRUE;
 }
 
-void CCoupleProperty::LoadLevel( const FLLuaTable & kLevel )
+void CCoupleProperty::LoadLevel( CScript & s )
 {
-	for( int i = 1; i <= kLevel.Size(); ++i )
+	s.GetToken();	// {
+	int nExp	= s.GetNumber();
+	while( *s.token != '}' )
 	{
-		int nExp	= kLevel.Int( i );
 #ifndef __MAINSERVER
 		nExp	/= 100;	// If not the official server, reduce the time to 1/100 for testing.
 #endif	// __MAINSERVER
 		m_vExp.push_back( nExp );
+		nExp	= s.GetNumber();
 	}
 	m_vItems.resize( m_vExp.size() );
 	m_vSkills.resize( m_vExp.size() );
 }
 
-// [couple level] = { { item, sex, flags, life (minutes), count }, ... }
-void CCoupleProperty::LoadItem( const FLLuaTable & kItems )
+void CCoupleProperty::LoadItem( CScript & s )
 {
 	FLASSERT( m_vItems.size() > 0 );
-	const std::vector< int > anLevel	= kItems.IntKeys();
-	for( size_t i = 0; i < anLevel.size(); ++i )
+	s.GetToken();	// {
+	int nLevel	= s.GetNumber();
+	while( *s.token != '}' )
 	{
-		const int nLevel	= anLevel[ i ];
 		FLASSERT( nLevel <= (int)( m_vItems.size() ) );
-		const FLLuaTable kRows	= kItems.Table( nLevel );
-		for( int j = 1; j <= kRows.Size(); ++j )
+		s.GetToken();	// {
+		int nItem	= s.GetNumber();
+		while( *s.token != '}' )
 		{
-			const FLLuaTable kRow	= kRows.Table( j );
-			AddItem( nLevel, COUPLE_ITEM( kRow.Int( 1 ), kRow.Int( 2 ), kRow.Int( 3 ), kRow.Int( 4 ), kRow.Int( 5 ) ) );
+			int	nSex	= s.GetNumber();
+			int nFlags	= s.GetNumber();
+			int nLife	= s.GetNumber();
+			int nNum	= s.GetNumber();
+			AddItem( nLevel, COUPLE_ITEM( nItem, nSex, nFlags, nLife, nNum ) );
+			nItem	= s.GetNumber();
 		}
+		nLevel	= s.GetNumber();
 	}
 }
 
@@ -304,29 +316,34 @@ void CCoupleProperty::AddItem( int nLevel, const COUPLE_ITEM & ci )
 	vci.push_back( ci );
 }
 
-void CCoupleProperty::LoadSkillKind( const FLLuaTable & kKinds )
+void CCoupleProperty::LoadSkillKind( CScript & s )
 {
-	const std::vector< int > anSkill	= kKinds.Ints();
-	m_vSkillKinds.insert( m_vSkillKinds.end(), anSkill.begin(), anSkill.end() );
+	s.GetToken();	// {
+	int nSkill	= s.GetNumber();
+	while( *s.token != '}' )
+	{
+		m_vSkillKinds.push_back( nSkill );
+		nSkill	= s.GetNumber();
+	}
 }
 
-// { couple level, skill level of SkillKind[0], skill level of SkillKind[1], ... }
-void CCoupleProperty::LoadSkillLevel( const FLLuaTable & kRows )
+void CCoupleProperty::LoadSkillLevel( CScript & s )
 {
 	FLASSERT( m_vSkillKinds.size() > 0 );
 	FLASSERT( m_vSkills.size() > 0 );
-	for( int r = 1; r <= kRows.Size(); ++r )
+	s.GetToken();	// {
+	int nLevel	= s.GetNumber();
+	while( *s.token != '}' )
 	{
-		const FLLuaTable kRow	= kRows.Table( r );
-		const int nLevel	= kRow.Int( 1 );
 		for( int i = 0; i < (int)( m_vSkillKinds.size() ); i++ )
 		{
-			int nSkillLevel	= kRow.Int( 2 + i );
+			int nSkillLevel	= s.GetNumber();
 			int nSkill	= 0;
 			if( nSkillLevel > 0 )
 				nSkill	= m_vSkillKinds.at( i ) + nSkillLevel - 1;
 			m_vSkills.at( nLevel-1 ).push_back( nSkill );
 		}
+		nLevel	= s.GetNumber();
 	}
 	for( int i = 1; i <(int)( m_vSkills.size() ); i++ )
 	{

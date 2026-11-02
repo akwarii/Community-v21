@@ -259,7 +259,6 @@
     <ClCompile Include="..\Common\lord.cpp" />
     <ClCompile Include="..\Common\lordskill.cpp" />
     <ClCompile Include="..\Common\LuaBase.cpp" />
-    <ClCompile Include="..\Common\FLLuaData.cpp" />
     <ClCompile Include="..\Common\MiniGame.cpp" />
     <ClCompile Include="..\Common\MiniGameBase.cpp" />
     <ClCompile Include="..\Common\Model.cpp" />
