@@ -1024,8 +1024,8 @@ CWndInventory::~CWndInventory()
 //---------------------------------------------------------------------------------------------
 void CWndInventory::DoUnSeal()
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pUnSealKeyItem,	_T("[윈도우 인벤토리] 봉인해제 키 아이템 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pUnSealItem,		_T("[윈도우 인벤토리] 봉인해제 아이템 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pUnSealKeyItem,	_T("[Window Inventory] Unseal key item pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pUnSealItem,		_T("[Window Inventory] Unseal item pointer is invalid.") );
 
 	DWORD dwUnSealKeyItemIndex( m_pUnSealKeyItem->m_dwObjId );
 	DWORD dwUnSealItemIndex( m_pUnSealItem->m_dwObjId );
@@ -1953,7 +1953,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		LPSHORTCUT lpShortcut = (LPSHORTCUT)pLResult;
 		if( lpShortcut->m_pFromWnd == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "m_pFromWnd 가 NULL" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "m_pFromWnd is NULL" ) );
 			return CWndNeuz::OnChildNotify( message, nID, pLResult );
 		}
 		CWndBase* pWndFrame = lpShortcut->m_pFromWnd->GetFrameWnd();
@@ -2790,7 +2790,7 @@ BOOL CWndInventory::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					// Eldin's Jar ( messy code ... let's move it into a function... )
 					if( CS_VER1 == _GetContentState( CT_ELLDINS_JAR ) )
 					{
-						FLERROR_ASSERT_LOG_RETURN( pFocusItem, FALSE, _T("[윈도우 인벤토리] 선택되어 있는 아이템이 없습니다.") );
+						FLERROR_ASSERT_LOG_RETURN( pFocusItem, FALSE, _T("[Window Inventory] No item is selected.") );
 						
 						if( pFocusItem->m_dwItemId == ITEM_INDEX( 23773, II_GEN_MAT_ELL_ELLDINKEY ) )
 						{
@@ -7304,7 +7304,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		break;
 
 	default:
-		FLERROR_LOG( PROGRAM_NAME, _T( "알수없는 직업 : %d" ), m_nJob );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Unknown job : %d" ), m_nJob );
 		return;
 	}
 	
@@ -7345,7 +7345,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_atexJobPannel[0] = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTex[0] ), m_atexJobPannel[0] ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 실패" ), strTex[0] );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[0] );
 
 	}
 
@@ -7353,7 +7353,7 @@ void CWndSkillTreeEx::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_atexJobPannel[1] = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTex[1] ), m_atexJobPannel[1] ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 실패" ), strTex[1] );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex[1] );
 
 	}
 	AdjustWndBase();
@@ -8237,7 +8237,7 @@ void CWndSkillTreeEx::OnDraw(C2DRender* p2DRender)
 	{
 		if( m_pFocusItem->dwSkill == -1 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "스킬쓴넘 직업 %d\n스킬 인덱스가 %d인값이 나옴 : 레벨 %d, CurSelect %d" ), g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Skill user job %d\nSkill index came out as %d : level %d, CurSelect %d" ), g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
 		}
 
 		lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
@@ -10826,7 +10826,7 @@ void CWndEmotion::OnDraw( C2DRender* p2DRender )
 
 	p2DRender->m_pFont = pFont;
 	*/
-	p2DRender->TextOut( 5, rect.Height() - 50, _T( "연결 대사" ) );
+	p2DRender->TextOut( 5, rect.Height() - 50, _T( "Linked dialogue" ) );
 } 
 void CWndEmotion::OnInitialUpdate() 
 { 
@@ -11257,7 +11257,7 @@ BOOL CWndLogOutWaitting::Process()
 	else if( MSGTYPE_SHUTDOWN == m_nMsgType )
 	{
 		//str.Format( prj.GetText( TID_MMI_SHUTDOWNNOTICE02 ) );                                             
-		str.Format( "셧다운 제도로 인해 종료합니다 : %d초", dwEndWaitTime );
+		str.Format( "Shutting down due to the shutdown system : %d sec", dwEndWaitTime );
 	}
 	
 	if( dwEndWaitTime > 0 )
@@ -26692,7 +26692,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		break;
 
 	default:
-		FLERROR_LOG( PROGRAM_NAME, _T( "알수없는 직업 : %d" ), m_nJob );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Unknown job : %d" ), m_nJob );
 		return;
 	}
 
@@ -26864,7 +26864,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 		break;
 
 	default:
-		FLERROR_LOG( PROGRAM_NAME, _T( "알수없는 직업 : %d" ), m_nJob );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Unknown job : %d" ), m_nJob );
 		return;
 	}
 	
@@ -26912,7 +26912,7 @@ void CWndSkill_16::InitItem(int nJob, LPSKILL apSkill, BOOL bReset )
 	{
 		m_pTexJobPannel = new IMAGE;
 		if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), strTex ), m_pTexJobPannel ) == FALSE )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 실패" ), strTex );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strTex );
 
 	}
 	
@@ -27414,7 +27414,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 		if( m_pFocusItem->dwSkill == -1 )
 		{
 			CString str;
-			str.Format( "스킬쓴넘 직업 %d\n스킬 인덱스가 %d인값이 나옴 : 레벨 %d, CurSelect %d", g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
+			str.Format( "Skill user job %d\nSkill index value of %d found: level %d, CurSelect %d", g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
 			FLERROR_LOG( PROGRAM_NAME, str );
 		}
 
@@ -27648,7 +27648,7 @@ void CWndSkill_16::OnMouseMove(UINT nFlags, CPoint point)
 LPSKILL CWndSkill_16::GetSkill( int i )
 {
 	LPSKILL pSkill = &m_apSkill[ i ];
-	FLERROR_ASSERT_LOG_RETURN( pSkill, NULL, _T("[윈도우 스킬] 스킬 포인터가 유효하지 않습니다.") );	
+	FLERROR_ASSERT_LOG_RETURN( pSkill, NULL, _T("[Window Skill] Skill pointer is invalid.") );	
 
 	if( pSkill->dwSkill == NULL_ID ) 
 		return NULL;

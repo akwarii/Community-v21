@@ -16,7 +16,7 @@ CBuffer::CBuffer( u_long uBufSize )
 	m_lpBufStart = m_cLowPool.Alloc( uBufSize );
 	if( m_lpBufStart == NULL )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "버퍼를 할당하지 못했습니다. BufSize: %d" ), uBufSize );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Failed to allocate buffer. BufSize: %d" ), uBufSize );
 		uBufSize = 0;
 	}
 
@@ -41,7 +41,7 @@ u_long	CBuffer::GetSize()	const
 	FLASSERT( m_lpBufMax >= m_lpBufStart );
 	if( m_lpBufStart > m_lpBufMax )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 m_lpBufStart: %p, m_lpBufMax: %p" ), m_lpBufStart, m_lpBufMax );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer m_lpBufStart: %p, m_lpBufMax: %p" ), m_lpBufStart, m_lpBufMax );
 		return 0;
 	}
 
@@ -59,7 +59,7 @@ u_long	CBuffer::GetWritableBufferSize()	const
 	FLASSERT( m_lpBufMax >= m_pTail );
 	if( m_pTail > m_lpBufMax )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 m_pTail: %p, m_lpBufMax: %p" ), m_pTail, m_lpBufMax );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer m_pTail: %p, m_lpBufMax: %p" ), m_pTail, m_lpBufMax );
 		return 0;
 	}
 
@@ -77,7 +77,7 @@ u_long	CBuffer::GetReadableBufferSize()	const
 	FLASSERT( m_pTail >= m_pHead );
 	if( m_pHead > m_pTail )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 m_pHead: %p, m_pTail: %p" ), m_pHead, m_pTail );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer m_pHead: %p, m_pTail: %p" ), m_pHead, m_pTail );
 		return 0;
 	}
 
@@ -114,7 +114,7 @@ bool	CBuffer::Write( const void* pData, u_long nSize )
 		return true;
 	}
 
-	FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 복사 실패 WriteableSize: %d, Size: %d" ), GetWritableBufferSize(), nSize );
+	FLERROR_LOG( GetNetworkLogName(), _T( "Buffer copy failed WriteableSize: %d, Size: %d" ), GetWritableBufferSize(), nSize );
 	return false;
 }
 
@@ -127,7 +127,7 @@ void	CBuffer::CutTail( u_long nSize )
 	}
 	else
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 ReadableSize: %d, Size: %d" ), GetReadableBufferSize(), nSize );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer ReadableSize: %d, Size: %d" ), GetReadableBufferSize(), nSize );
 	}
 }
 
@@ -140,7 +140,7 @@ void	CBuffer::UseTail( u_long nSize )
 	}
 	else
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 GetWritableBufferSize: %d, Size: %d" ), GetWritableBufferSize(), nSize );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer GetWritableBufferSize: %d, Size: %d" ), GetWritableBufferSize(), nSize );
 	}
 }
 
@@ -153,7 +153,7 @@ void	CBuffer::CutHead( u_long nSize )
 	}
 	else
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 GetReadableBufferSize: %d, Size: %d" ), GetReadableBufferSize(), nSize );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer GetReadableBufferSize: %d, Size: %d" ), GetReadableBufferSize(), nSize );
 	}
 }
 
@@ -169,7 +169,7 @@ void	CBuffer::DropHead( u_long nSize )
 	}
 	else
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "유효하지 않은 버퍼 nReadableSize: %d, Size: %d" ), nReadableSize, nSize );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Invalid buffer nReadableSize: %d, Size: %d" ), nReadableSize, nSize );
 	}
 }
 
@@ -251,7 +251,7 @@ bool	CBufferQueue::Write( const void* pData, u_long nSize )
 			pBuffer	= CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
 			if( pBuffer == NULL )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+				FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 				return false;
 			}
 
@@ -397,7 +397,7 @@ CBuffer* CBufferFactory::CreateBuffer( u_long uBufSize )
 		SAFE_DELETE( pBuffer );
 	}
 
-	FLERROR_LOG( GetNetworkLogName(), _T( "버퍼를 할당하지 못했습니다. BufSize: %d" ), uBufSize );
+	FLERROR_LOG( GetNetworkLogName(), _T( "Failed to allocate buffer. BufSize: %d" ), uBufSize );
 	return NULL;
 }
 

@@ -123,7 +123,7 @@ void	CDbManager::Certify_Indonesia( LPDB_OVERLAPPED_PLUS pov, FLIDNAuthClient& c
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "인증 대기 객체에 추가하지 못했습니다. Account: %s" ), pov->AuthInfo.AccountInfo.szAccount );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to add to the authentication wait object. Account: %s" ), pov->AuthInfo.AccountInfo.szAccount );
 	}
 }
 

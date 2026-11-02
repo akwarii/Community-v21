@@ -148,7 +148,7 @@ void CWndPartyQuick::OnDraw( C2DRender* p2DRender )
 		dwColor = m_dwColor;
 		
 		LPWNDCTRL lpWndCtrl = GetWndCtrl( StaticID[nIndex] );
-		FLERROR_ASSERT_LOG_DO( lpWndCtrl, continue, _T("[윈도우 파티 퀵] 윈도우 컨트롤 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_DO( lpWndCtrl, continue, _T("[Window Party Quick] Window control pointer is invalid.") );
 		
 		rtMember = lpWndCtrl->rect;
 

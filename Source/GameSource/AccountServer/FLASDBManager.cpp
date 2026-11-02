@@ -188,7 +188,7 @@ bool	FLASDBManager::AllOff()
 
 	if( FALSE == qry.Exec( szQuery ) )
 	{
-		AfxMessageBox( " DB Qry : ALL_OFF 구문 실패 " );
+		AfxMessageBox( " DB Qry : ALL_OFF statement failed " );
 		return FALSE;
 	}
 

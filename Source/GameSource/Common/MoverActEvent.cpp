@@ -107,7 +107,7 @@ void	CMover::SetCoolTime( AddSkillProp* pAddSkillProp, LPCTSTR /*szCall*/ )
 	int nIdx	= GetSkillIdx( pAddSkillProp->dwSkillPropID );		// Find the skill list index.
 	
 	if( nIdx < 0 || nIdx >= MAX_SKILL_JOB )
-		FLERROR_LOG( PROGRAM_NAME, _T( "szCall SetCoolTime : %d %d스킬을 찾을 수 없음 %s" ), nIdx, pAddSkillProp->dwSkillPropID, GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "szCall SetCoolTime : %d skill %d not found %s" ), nIdx, pAddSkillProp->dwSkillPropID, GetName() );
 	else
 		m_tmReUseDelay[ nIdx ] = pAddSkillProp->dwCooldown + timeGetTime();		// In 1/1000 units
 }
@@ -1357,7 +1357,7 @@ BOOL	CMover::OnAttackSP()
 
 	if( pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 itemProp이 없다. %d" ), m_szName, nItemID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No itemProp for %s. %d" ), m_szName, nItemID );
 		return FALSE;
 	}
 

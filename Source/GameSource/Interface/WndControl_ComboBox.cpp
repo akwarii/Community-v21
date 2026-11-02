@@ -36,7 +36,7 @@ CWndComboBox::~CWndComboBox()
 void CWndComboBox::CreateButton()
 {
 	CTexture* pTexture = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtQuickListDn.tga" ), 0xFFFF00FF, TRUE );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[윈도우 콤보박스] 버튼 텍스쳐 로드 실패") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Failed to load button texture") );
 
 	CRect rtRect	= GetWindowRect();
 	rtRect.top		= ((rtRect.bottom - pTexture->m_size.cy ) / 2) - 1;
@@ -84,7 +84,7 @@ void CWndComboBox::LoadBackgroundTexture()
 		strTexture.Format( _T("WndEditTile%02d.tga"), nIndex );
 		
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[윈도우 콤보박스] 배경 텍스쳐 생성 실패 - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture );	
 		strTexture = _T("");
 	}	
 }
@@ -204,7 +204,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[윈도우 콤보박스] 배경 텍스쳐 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );	
 
 	CRect rtRect = GetWindowRect( TRUE );
 	

@@ -118,7 +118,7 @@ void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName )
 	CScript script;
 
 	if( FALSE == script.Load( lpFileName ) )
-		FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[윈도우 트리 컨트롤] 스크립트 불러오기 실패 - [ %s ]"), lpFileName );
+		FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[Window Tree Control] Failed to load script - [ %s ]"), lpFileName );
 
 	do
 	{

@@ -346,7 +346,7 @@ SIZE CWndScrollBar::GetArrowUpButtomTextureSize()
 	TextureSize.cy = 0;
 	
 	CTexture* pTexture = m_wndArrow1.GetTexture();
-	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[윈도우 스크롤 바] 올리기 스크롤 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[Window Scroll Bar] Scroll up button pointer is invalid.") );
 
 	TextureSize = pTexture->m_size;
 
@@ -361,7 +361,7 @@ SIZE CWndScrollBar::GetArrowDownButtomTextureSize()
 	TextureSize.cy = 0;
 	
 	CTexture* pTexture = m_wndArrow2.GetTexture();
-	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[윈도우 스크롤 바] 내리기 스크롤 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[Window Scroll Bar] Scroll down button pointer is invalid.") );
 
 	TextureSize = pTexture->m_size;
 

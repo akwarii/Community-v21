@@ -872,7 +872,7 @@ bool CDialogMsg::LoadEmotion()
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "textEmotion.txt 갯수가 맞지 않음" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "textEmotion.txt count does not match" ) );
 			return FALSE;
 		}
 

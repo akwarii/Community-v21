@@ -54,7 +54,7 @@ void CContDamageCtrl::Process()
 //	AddSkillProp *pAddSkillProp = m_pAddSkillProp;
 	
 	if( pSkillProp->tmContinuousPain == NULL_ID )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 SkillProp tmContinuousPain의 값이 -1" ), pSkillProp->dwID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SkillProp tmContinuousPain of %s is -1" ), pSkillProp->dwID );
 
 	if( (int)(g_tmCurrent - m_tmUpdate) > (int)pSkillProp->tmContinuousPain )		// When the unit time has passed
 	{

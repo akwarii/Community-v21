@@ -1491,7 +1491,7 @@ int GetGValue_( CScript *pScript )
 	int v = EvalExp(pScript);
 	if( v < 0 || v > 15 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "GetGValue_에서 %d(0~15) 값 이상" ), v );
+		FLERROR_LOG( PROGRAM_NAME, _T( "GetGValue_ : %d is out of range (0~15)" ), v );
 		v = 0;
 	}
 	return pScript->m_panGlobalVal[ v ];
@@ -1503,7 +1503,7 @@ int SetGValue( CScript *pScript )
 	GetToken();
 	if( v1 < 0 || v1 > 15 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "SetGValue에서 %d(0~15) 값 이상" ), v1 );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SetGValue : %d is out of range (0~15)" ), v1 );
 		v1 = 0;
 	}
 	pScript->m_panGlobalVal[ v1 ] = v2;
@@ -1516,7 +1516,7 @@ int AddGValue( CScript *pScript )
 	GetToken();
 	if( v1 < 0 || v1 > 15 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "AddGValue에서 %d(0~15) 값 이상" ), v1 );
+		FLERROR_LOG( PROGRAM_NAME, _T( "AddGValue : %d is out of range (0~15)" ), v1 );
 		v1 = 0;
 	}
 	pScript->m_panGlobalVal[ v1 ] += v2;
@@ -1656,7 +1656,7 @@ int GetParam( CScript* pScript )
 	if( v1 < 0 || v1 > 3 )
 	{
 		v1 = 0;
-		FLERROR_LOG( PROGRAM_NAME, _T( "GetParam에서 Idx 값 범위 초과(0~3)" ) ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "GetParam : Idx value out of range (0~3)" ) ); 
 	}
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( v2 );
 	if( pQuestProp )
@@ -1919,7 +1919,7 @@ int SetTimer( CScript* pScript )
 	GetToken();
 	if( nTimerId >= MAX_SCRIPT_TIMER )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Script : SetTimer에서 타이머 ID Max 초과 ( %d / %d )" ), nTimerId, MAX_SCRIPT_TIMER  );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Script : SetTimer timer ID Max exceeded ( %d / %d )" ), nTimerId, MAX_SCRIPT_TIMER  );
 		nTimerId = 0 ;
 	}
 	pScript->m_paTimer[ nTimerId ].Set( SEC( nSec ) );
@@ -1930,7 +1930,7 @@ int IsTimeOut( CScript* pScript )
 	int nTimerId = EvalExp( pScript );
 	if( nTimerId >= MAX_SCRIPT_TIMER )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Script : IsTimeOut 타이머 ID Max 초과 ( %d / %d )" ), nTimerId, MAX_SCRIPT_TIMER  );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Script : IsTimeOut timer ID Max exceeded ( %d / %d )" ), nTimerId, MAX_SCRIPT_TIMER  );
 		nTimerId = 0 ;
 	}
 	if( pScript->m_paTimer[ nTimerId ].IsTimeOut() )

@@ -85,10 +85,10 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 		std::vector<HOUSING_ITEM>::iterator iter;
 
 		CWndListBox*			pWndListBox( (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[윈도우 하우징] 리스트 박스 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[Window Housing] List box pointer is invalid.") );
 
 		LPWNDCTRL				pCustom( GetWndCtrl( WIDC_LISTBOX1 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pCustom, _T("[윈도우 하우징] 커스텀 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pCustom, _T("[Window Housing] Custom window pointer is invalid.") );
 
 		int						nListFontHeight( pWndListBox->GetFontHeight() + 1 );
 		DWORD					dwColor( m_dwColor );
@@ -674,10 +674,10 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 		std::vector<HOUSING_ITEM>::iterator iter;
 
 		CWndListBox*				pWndListBox( (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[윈도우 하우징] 리스트 박스 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[Window Housing] List box pointer is invalid.") );
 	
 		LPWNDCTRL					pCustom( GetWndCtrl( WIDC_LISTBOX1 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pCustom, _T("[윈도우 하우징] 커스텀 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pCustom, _T("[Window Housing] Custom window pointer is invalid.") );
 		
 		PFONTCOLOR_WNDGUILDHOUSING	pFontColorWndGuildHousing( g_WndFontColorManager->GetWndGuildHousing() );
 		PFLCOLOR_WNDGUILDHOUSING	pColorWndWndGuildHousing( g_FLColorManager->GetWndGuildHousing() );
@@ -697,7 +697,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 		renderBoxRect.right -= 28;
 		
 		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[윈도우 하우징] 커스텀 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Window Housing] Custom window pointer is invalid.") );
 
 		BOOL bNoSelecting( TRUE );
 
@@ -742,7 +742,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 			}
 
 			PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( kItem.m_nIndex );
-			FLERROR_ASSERT_LOG_DO( pProp, continue, _T("[윈도우 길드 하우징] 아이템의 속성 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pProp, continue, _T("[Window Guild Housing] Item property pointer is invalid.") );
 			
 			if( !pProp )
 				continue;
@@ -902,13 +902,13 @@ void CWndGuildHousing::RefreshItemList( )
 
 void CWndGuildHousing::UpdateIRButton( )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[윈도우 길드 하우징] 플레이어의 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Guild Housing] Player pointer is invalid.") );
 
 	CWorld* pWorld = g_pPlayer->GetWorld();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWorld, _T("[윈도우 길드 하우징] 월드의 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWorld, _T("[Window Guild Housing] World pointer is invalid.") );
 	
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pGuild, _T("[윈도우 길드 하우징] 길드의 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pGuild, _T("[Window Guild Housing] Guild pointer is invalid.") );
 
 	BOOL bResult( FALSE );
 	
@@ -923,7 +923,7 @@ void CWndGuildHousing::UpdateIRButton( )
 	SetEnableInstallBtns( bResult );
 
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[윈도우 길드 하우징] 리스트 박스의 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[Window Guild Housing] List box pointer is invalid.") );
 
 	int nScrollPos = pWndListBox->GetScrollPos();			// Is it the topmost?
 	if( nScrollPos < 0 )
@@ -933,7 +933,7 @@ void CWndGuildHousing::UpdateIRButton( )
 	for( int i = 0; i < GH_MAX_VIEW_CAPACITY; ++i )
 	{
 		CWndButton* pBtn = &m_wndButton[i];
-		FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[윈도우 길드 하우징] 버튼의 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[Window Guild Housing] Button pointer is invalid.") );
 
 		int top = i + nScrollPos;						//The actual data is affected by scroll position
 
@@ -986,7 +986,7 @@ void CWndGuildHousing::UpdateIRButton( )
 			for( int i = 0; i < GH_MAX_VIEW_CAPACITY; ++i )
 			{
 				CWndButton* pBtn = &m_wndButton[i];
-				FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[윈도우 길드 하우징] 버튼의 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pBtn, continue, _T("[Window Guild Housing] Button pointer is invalid.") );
 
 				int top = i + nScrollPos;						//The actual data is affected by scroll position
 
@@ -2060,7 +2060,7 @@ void CWndGuildHouseNotice::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 
-	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[윈도우 중형 길드 하우스 공지] 플레이어 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Medium Guild House Notice] Player pointer is invalid.") );
 }
 
 
@@ -2088,13 +2088,13 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 		case WIDC_BUTTON1:	//Write comment
 			{
 				CWndStatic* pWndComment = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
-				FLERROR_ASSERT_LOG_DO( pWndComment, break, _T("[윈도우 중형 길드 하우스 공지] 알림 윈도우 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pWndComment, break, _T("[Window Medium Guild House Notice] Notice window pointer is invalid.") );
 
 				CString strComment = pWndComment->GetTitle();
 
 				SAFE_DELETE( m_pEditComment );
 				m_pEditComment = new CWndGHNoticeEdit;
-				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[윈도우 중형 길드 하우스 공지] 알림 입력 윈도우 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[Window Medium Guild House Notice] Notice input window pointer is invalid.") );
 				
 				m_pEditComment->Initialize( this );
 				 m_pEditComment->SetEditString( _countof( m_kData.szGuildHouseComment ), strComment.GetString() );
@@ -2107,7 +2107,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				g_DPlay.SendChangeGuildHouseComment( &m_kData );
 
 				CWndStatic* pWndComment = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
-				FLERROR_ASSERT_LOG_DO( pWndComment, break, _T("[윈도우 중형 길드 하우스 공지] 윈도우 알림 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pWndComment, break, _T("[Window Medium Guild House Notice] Window notice pointer is invalid.") );
 				pWndComment->SetTitle( m_kData.szGuildHouseComment );
 			}
 			break;
@@ -2121,13 +2121,13 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 		case WIDC_BUTTON1:	//Write comment
 			{
 				CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-				FLERROR_ASSERT_LOG_DO( pWndText, break, _T("[윈도우 중형 길드 하우스 공지] 알림 텍스트 윈도우 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pWndText, break, _T("[Window Medium Guild House Notice] Notice text window pointer is invalid.") );
 
 				CString strComment = pWndText->m_string;
 
 				SAFE_DELETE( m_pEditComment );
 				m_pEditComment = new CWndGHNoticeEdit;
-				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[윈도우 중형 길드 하우스 공지] 알림 입력 윈도우 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[Window Medium Guild House Notice] Notice input window pointer is invalid.") );
 				
 				m_pEditComment->Initialize( this );
 				m_pEditComment->SetEditString( _countof( m_kData.szGuildHouseComment ), strComment.GetString() );
@@ -2140,7 +2140,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				g_DPlay.SendChangeGuildHouseComment( &m_kData );
 
 				CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-				FLERROR_ASSERT_LOG_DO( pWndText, break, _T("[윈도우 중형 길드 하우스 공지] 윈도우 알림 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pWndText, break, _T("[Window Medium Guild House Notice] Window notice pointer is invalid.") );
 				pWndText->m_string = m_kData.szGuildHouseComment;
 			}
 			break;
@@ -2159,15 +2159,15 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData ) 
 {
 	CWndStatic* pWndTitle = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndTitle, _T("[윈도우 중형 길드 하우스 공지] 윈도우 타이틀 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndTitle, _T("[Window Medium Guild House Notice] Window title pointer is invalid.") );
 
 	pWndTitle->SetTitle( prj.GetText( kData.dwGuildHouseTitleIndex ) );
 
 	CWndStatic* pWndGuildName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndGuildName, _T("[윈도우 중형 길드 하우스 공지] 윈도우 길드 이름 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndGuildName, _T("[Window Medium Guild House Notice] Window guild name pointer is invalid.") );
 
 	CWndButton* pWndButton1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton1, _T("[윈도우 중형 길드 하우스 공지] 공지 수정 버튼이 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton1, _T("[Window Medium Guild House Notice] Notice edit button is invalid.") );
 
 	CGuild* pGuild = g_GuildMng.GetGuild( kData.dwGuildId );
 	if( pGuild )
@@ -2187,21 +2187,21 @@ void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData )
 			pWndButton1->EnableWindow( FALSE );
 		}
 		else 
-			FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[윈도우 중형 길드 하우스 공지] 길드를 찾을 수 없음.") );
+			FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Medium Guild House Notice] Guild not found.") );
 	}
 
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CWndStatic* pWndComment = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pWndComment, _T("[윈도우 중형 길드 하우스 공지] 윈도우 알림 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pWndComment, _T("[Window Medium Guild House Notice] Window notice pointer is invalid.") );
 		pWndComment->SetTitle( kData.szGuildHouseComment );
 	}
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[윈도우 중형 길드 하우스 공지] 윈도우 알림 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Window Medium Guild House Notice] Window notice pointer is invalid.") );
 		pWndText->m_string = kData.szGuildHouseComment;
 	}
 

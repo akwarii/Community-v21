@@ -191,7 +191,7 @@ void CDbManager::SQLAddAccount( CQuery & query, char* szAccount, char* /*szPassw
 bool CDbManager::DBQryAccount( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pData )
 {
 #if __VER > 20
-#pragma message( "함수 지워라 ")
+#pragma message( "Delete this function ")
 #endif
 
 

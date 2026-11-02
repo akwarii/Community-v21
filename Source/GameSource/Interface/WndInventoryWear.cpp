@@ -39,8 +39,8 @@ CWndInventoryWear::~CWndInventoryWear()
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[윈도우 인벤토리(의상)] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[윈도우 인벤토리(의상)] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Window Inventory (Clothing)] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Window Inventory (Clothing)] Creation window ID is invalid.") );
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 }
@@ -56,7 +56,7 @@ CRect CWndInventoryWear::GetWndCtrlRect( DWORD dwWndId )
 	CRect rtWndCtrl( 0, 0, 0 ,0 );
 
 	LPWNDCTRL pWndCtrl( GetWndCtrl( dwWndId ) );
-	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[윈도우 인벤토리(의상)] 윈도우 컨트롤 포인터가 유효하지 않습니다. ID - [ %u ]"), dwWndId ); 
+	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Clothing)] Window control pointer is invalid. ID - [ %u ]"), dwWndId ); 
 
 	return pWndCtrl->rect;
 }
@@ -81,7 +81,7 @@ void CWndInventoryWear::LoadBackgroundTexture()
 	}
 	else
 	{
-		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[윈도우 인벤토리(의상)] 캐릭터의 성별이 존재하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Inventory (Clothing)] Character gender does not exist.") );
 	}
 }
 
@@ -93,15 +93,15 @@ void CWndInventoryWear::LoadBackgroundTexture()
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::SetBackgroundTextureFromWearType()
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pTexWearTypeBackground[eWearType_Normal],		_T("[윈도우 인벤토리(의상)] 배경 텍스쳐가 없습니다(일반).") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pTexWearTypeBackground[eWearType_Costume],	_T("[윈도우 인벤토리(의상)] 배경 텍스쳐가 없습니다(코스튬).") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pTexWearTypeBackground[eWearType_Normal],		_T("[Window Inventory (Clothing)] No background texture (normal).") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pTexWearTypeBackground[eWearType_Costume],	_T("[Window Inventory (Clothing)] No background texture (costume).") );
 
 	if( eWearType_Normal == m_eCurrentWearType )
 		m_pTexture = m_pTexWearTypeBackground[eWearType_Normal];
 	else if( eWearType_Costume == m_eCurrentWearType )
 		m_pTexture = m_pTexWearTypeBackground[eWearType_Costume];
 	else
-		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[윈도우 인벤토리(의상)] 존재하지 않는 의상 타입입니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Inventory (Clothing)] Nonexistent clothing type.") );
 }
 
 
@@ -112,8 +112,8 @@ void CWndInventoryWear::SetBackgroundTextureFromWearType()
 //---------------------------------------------------------------------------------------------
 void CWndInventoryWear::SetSelectedButtonFromWearType()
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Normal],	_T("[윈도우 인벤토리(의상)] 버튼 포인터가 유효하지 않습니다(일반).") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Costume],	_T("[윈도우 인벤토리(의상)] 버튼 포인터가 유효하지 않습니다(코스튬).") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Normal],	_T("[Window Inventory (Clothing)] Button pointer is invalid (normal).") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Costume],	_T("[Window Inventory (Clothing)] Button pointer is invalid (costume).") );
 
 	m_pButtonWearType[eWearType_Normal]->SetCheck( NULL );	
 	m_pButtonWearType[eWearType_Costume]->SetCheck( NULL );	
@@ -123,7 +123,7 @@ void CWndInventoryWear::SetSelectedButtonFromWearType()
 	else if( eWearType_Costume == m_eCurrentWearType )
 		m_pButtonWearType[eWearType_Costume]->SetCheck( 2 );
 	else
-		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[윈도우 인벤토리(의상)] 존재하지 않는 의상 타입입니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Inventory (Clothing)] Nonexistent clothing type.") );
 }
 
 
@@ -590,7 +590,7 @@ bool CWndInventoryWear::IsOpenRepairWindows()
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 {
-	FLERROR_ASSERT_LOG_RETURN( pShortcut, false, _T("[윈도우 인벤토리(의상)] 선택 한 아이템 정보가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pShortcut, false, _T("[Window Inventory (Clothing)] Selected item info is invalid.") );
 
 	if( SHORTCUT_ITEM != pShortcut->m_dwShortcut )
 		return false;

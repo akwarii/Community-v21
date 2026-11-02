@@ -3703,7 +3703,7 @@ void CMover::ProcessScaleSlerp()
 			D3DXVECTOR3 vScale = GetScale();
 			if( pMoverProp->dwClass != RANK_MATERIAL && pMoverProp->dwClass != RANK_SUPER && pMoverProp->dwClass != RANK_MIDBOSS )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "자원몹이 아닌데 들어왔다.%s %f, %f, %f %f %f" ), GetName(), m_fDestScaleSlerp, m_fDestScale, vScale.x, vScale.y, vScale.z );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Entered although not a resource mob.%s %f, %f, %f %f %f" ), GetName(), m_fDestScaleSlerp, m_fDestScale, vScale.x, vScale.y, vScale.z );
 				m_fDestScaleSlerp = 0;
 			}
 			else
@@ -4766,7 +4766,7 @@ void CMover::GetItemSFXIndex( IN const int nAbilityOption, OUT DWORD& dwSFXIndex
 			break;
 		default:
 			{
-				FLTRACE_LOG( PROGRAM_NAME, _T("[세트 아이템 이펙트] 없는 이펙트 단계") );
+				FLTRACE_LOG( PROGRAM_NAME, _T("[Set Item Effect] Non-existent effect stage") );
 				FLASSERT( NULL );
 			}
 			break;
@@ -6334,7 +6334,7 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 	int		nMaxList = 0;
 	int		i;
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "보스몹 죽임 %s" ), pAttacker->GetName() );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "Boss mob killed %s" ), pAttacker->GetName() );
 	fRange *= fRange;		// Changed to the Sq version.
 
 	memset( pList, 0, sizeof(pList) );
@@ -6356,7 +6356,7 @@ void CMover::SubAroundExp( CMover *pAttacker, float fRange )
 
 		if( nMaxList == 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s주위에 유저가 없다." ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "No users around %s." ), GetName() );
 			return;
 		}
 
@@ -6671,8 +6671,8 @@ void CMover::AddExperienceSolo( EXPFLOAT fExpValue, MoverProp* pMoverProp, float
 		( (FLWSUser*)this )->AddSetFxp( m_nFxp, GetFlightLv() );
 	}
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "Name : %s 얻어지는 : %I64d" ), this->GetName(), static_cast<EXPINTEGER>( fExpValue ) );
-	FLTRACE_LOG( PROGRAM_NAME, _T( "레벨업에 필요한:%I64d" ), prj.m_aExpCharacter[m_nLevel+1].nExp1 - m_nExp1 );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "Name : %s Obtained : %I64d" ), this->GetName(), static_cast<EXPINTEGER>( fExpValue ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "Needed for level up:%I64d" ), prj.m_aExpCharacter[m_nLevel+1].nExp1 - m_nExp1 );
 
 	if( AddExperience( static_cast<EXPINTEGER>( fExpValue ), TRUE, TRUE, TRUE ) )	// lv up
 		((FLWSUser*)this)->LevelUpSetting();
@@ -7953,7 +7953,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 				if( xRandom( 3000000000 ) <= dwProbability ) 
 				{
 					if( pQuestItem->dwNumber == 0 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s의 quest item drop %d번째의 dwNumber가 0" ), GetName(), i );
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s quest item drop #%d dwNumber is 0" ), GetName(), i );
 					nNum	= (int)( xRandom( pQuestItem->dwNumber ) + 1 );
 					if( pQuestItem->dwIndex == 0 )
 					{
@@ -8736,7 +8736,7 @@ void CMover::ProcessRecovery()
 						else 
 						{
 							pParty->DoDuelPartyCancel( NULL );
-							FLERROR_LOG( PROGRAM_NAME, _T( "파티멤버 %s의 정보이상. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, uidDuelParty );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal info for party member %s. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, uidDuelParty );
 						}
 					}
 				}
@@ -11164,7 +11164,7 @@ void CMover::ProcessSFXDamage( void )
 			}
 			else
 			{
-				FLTRACE_LOG( PROGRAM_NAME, _T( "예외 처리" ) );
+				FLTRACE_LOG( PROGRAM_NAME, _T( "Exception handling" ) );
 				if( si.dwTickCount > sc.dwTickCount )
 				{
 					while( qCount.size() > 0 )
@@ -11215,7 +11215,7 @@ void CMover::ProcessSFXExpire( void )
 			if( si.dwTickCount + SEC( 10 ) < dwTickCount )	// Expiry time elapsed
 			{
 				q.pop();	// Remove expiry info
-				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, INFO 만료정보 제거 됨" ), idTarget );
+				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, INFO expiration info removed" ), idTarget );
 				continue;
 			}
 			else
@@ -11224,7 +11224,7 @@ void CMover::ProcessSFXExpire( void )
 		if( q.size() == 0 )
 		{
 			m_mapSFXInfo.erase( idTarget );
-			FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, INFO 완전 삭제" ), idTarget);
+			FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, INFO completely deleted" ), idTarget);
 		}
 	}
 	// 1.2
@@ -11242,7 +11242,7 @@ void CMover::ProcessSFXExpire( void )
 			if( sc.dwTickCount + SEC( 10 ) < dwTickCount )	// Expiry time elapsed
 			{
 				q.pop();	// Remove expiry info
-				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, COUNT 만료정보 제거 됨" ), idTarget );
+				FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, COUNT expiration info removed" ), idTarget );
 				continue;
 			}
 			else
@@ -11251,7 +11251,7 @@ void CMover::ProcessSFXExpire( void )
 		if( q.size() == 0 )
 		{
 			m_mapSFXCount.erase( idTarget );
-			FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, COUNT 완전 삭제" ), idTarget);
+			FLTRACE_LOG( PROGRAM_NAME, _T( "idTarget=%d, COUNT completely deleted" ), idTarget);
 		}
 	}
 }

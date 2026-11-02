@@ -1200,7 +1200,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 		{
 			if( m_nMaxSpline >= 30 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "CSfxItemYoyoAtk Spline : 범위 초과 %d" ), m_nMaxSpline );
+				FLERROR_LOG( PROGRAM_NAME, _T( "CSfxItemYoyoAtk Spline : out of range %d" ), m_nMaxSpline );
 				break;
 			}
 			vSlp = SplineSlerp( &aNewPos[a], &aNewPos[b], &aNewPos[c], &aNewPos[d], (float)j / MAX_SF_SLERP );
@@ -2760,14 +2760,14 @@ void CSfxSkillMagHotAir::Process()
 	SkillProp *pSkillProp = prj.GetSkillProp( m_dwSkill );
 	if( pSkillProp == NULL )		// If it fails, just return.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "스킬(%d)의 프로퍼티가 없다." ), m_dwSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Skill (%d) has no property." ), m_dwSkill );
 		Delete();
 		return;
 	}
 	AddSkillProp *pAddSkillProp = prj.GetAddSkillProp( pSkillProp->dwSubDefine, m_nMagicPower );	// MagicPower is the level
 	if( pAddSkillProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "스킬(%d)의 애드 프로퍼티가 없다." ), m_dwSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Skill (%d) has no add property." ), m_dwSkill );
 		Delete();
 		return;
 	}

@@ -126,7 +126,7 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem )
 		break;
 
 	case ERR_FAIL_COLOSSEUM_RETRY:
-		pUser->AddText( "파티가 없거나 파티장이 아니거나 해서 사용 못했다는 텍스트 아이디 필요" );
+		pUser->AddText( "Text ID needed for message: could not use because there is no party or not the party leader" );
 		break;
 
 	default:							// The item cannot be used.

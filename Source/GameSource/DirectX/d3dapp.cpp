@@ -1139,7 +1139,7 @@ HRESULT CD3DApplication::Reset3DEnvironment()
 	{
 		if(D3DERR_DEVICELOST == hr)
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Reset리턴값 : D3DERR_DEVICELOST가 나왔다." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Reset return value : D3DERR_DEVICELOST occurred." ) );
 		}
 		
         return hr;
@@ -1591,7 +1591,7 @@ HRESULT CD3DApplication::Render3DEnvironment()
 		hr = m_pd3dDevice->Present( NULL, NULL, NULL, NULL );
 		if( D3DERR_DEVICELOST == hr )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Present리턴값 : D3DERR_DEVICELOST" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Present return value : D3DERR_DEVICELOST" ) );
 			m_bDeviceLost = true;
 		}
 	}
@@ -1737,7 +1737,7 @@ void CD3DApplication::Cleanup3DEnvironment()
         if( nCount > 0 )
 		{
 			TCHAR szString[ 256 ];
-			FLSPrintf( szString, _countof( szString ), "Device에서 Release되지 않은 갯수 : %d", nCount );
+			FLSPrintf( szString, _countof( szString ), "Number of unreleased objects in Device : %d", nCount );
 			MessageBox( NULL, szString, "MASQUERADE", MB_ICONERROR|MB_OK );
             //DisplayErrorMsg( D3DAPPERR_NONZEROREFCOUNT, MSGERR_APPMUSTEXIT );
 		}
@@ -1784,9 +1784,9 @@ HRESULT CD3DApplication::DisplayErrorMsg( HRESULT hr, DWORD dwType )
 				FLStrcpy( strMsg, _countof( strMsg ),
 								 _T("Could not find any compatible Direct3D\n")
 								 _T("devices.\n") 
-								 _T("그래픽 드라이버의 버전이 낮거나 그래픽카드가 Direct3D를 지원하지 않습니다.\n")
-								 _T("www.flyff.com에서 화면드라이버를 받아 설치하거나\n")
-								 _T("제조사의 홈페이지에서 다운로드 받아 설치하시기 바랍니다.")
+								 _T("Your graphics driver is outdated or your graphics card does not support Direct3D.\n")
+								 _T("Please download and install a display driver from www.flyff.com or\n")
+								 _T("download and install one from the manufacturer's website.")
 								 );
 			} 
 			else

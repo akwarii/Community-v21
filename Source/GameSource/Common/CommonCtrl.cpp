@@ -569,7 +569,7 @@ void CCommonCtrl::_CreateTrapSkill()
 
 		if( m_CtrlElem.m_dwTrapLevel[i] > pSkill->dwExpertMax )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "최대숙련 레벨보다 크다 : %s, %d" ), pSkill->szName, m_CtrlElem.m_dwTrapLevel[i] );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Greater than max proficiency level : %s, %d" ), pSkill->szName, m_CtrlElem.m_dwTrapLevel[i] );
 			continue;
 		}
 		

@@ -1788,7 +1788,7 @@ BOOL CSfxBase::Load(void)
 	}
 	else 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 찾을 수 없음" ), strFilename );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), strFilename );
 		return FALSE;
 	}
 	file.Close();
@@ -3143,7 +3143,7 @@ LPDIRECT3DTEXTURE9 CSfxTexture::AddTex(CString str)
 		
 	if( hr != D3D_OK ) 
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "CSfxTexture::AddTex에서 텍스춰 없음 %s" ), str );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "CSfxTexture::AddTex : no texture %s" ), str );
 		return NULL;
 	}
 	m_apTexture[str]=pTex;

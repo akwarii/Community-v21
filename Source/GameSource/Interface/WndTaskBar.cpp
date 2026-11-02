@@ -370,7 +370,7 @@ void CWndTaskBar::Serialize( CAr & ar )
 			m_aSlotQueue[nIndex].m_dwIndex = nIndex;
 
 			LPSKILL lpSkill = g_pPlayer->GetSkill( m_aSlotQueue[nIndex].m_dwType, m_aSlotQueue[nIndex].m_dwId );
-			FLERROR_ASSERT_LOG_DO( lpSkill, continue, _T("[윈도우 작업 바] 스킬 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( lpSkill, continue, _T("[Window Task Bar] Skill pointer is invalid.") );
 
 			m_aSlotQueue[nIndex].m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, lpSkill->GetProp()->szIcon/*pItemBase->GetProp()->szIcon*/), 0xffff00ff, FALSE );
 		}
@@ -413,7 +413,7 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 		else
 		{	
 			LPSKILL lpSkill = g_pPlayer->GetSkill( pShortcut->m_dwType, pShortcut->m_dwId );
-			FLERROR_ASSERT_LOG_RETURN_VOID( lpSkill, _T("[윈도우 작업 바] 스킬 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN_VOID( lpSkill, _T("[Window Task Bar] Skill pointer is invalid.") );
 
 			SkillProp* pSkillProp = prj.m_aPropSkill.GetAt( lpSkill->dwSkill );
 			if( pSkillProp )
@@ -424,13 +424,13 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 	else if ( pShortcut->m_dwShortcut == SHORTCUT_LORDSKILL)
 	{
 		CCLord* pLord = CCLord::Instance();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pLord, _T("[윈도우 군주 스킬] 군주 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pLord, _T("[Window Lord Skill] Lord pointer is invalid.") );
 
 		CLordSkill* pLordSkill = pLord->GetSkills();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pLordSkill, _T("[윈도우 군주 스킬] 군주 스킬 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pLordSkill, _T("[Window Lord Skill] Lord skill pointer is invalid.") );
 
 		CLordSkillComponentExecutable* pComponent = pLordSkill->GetSkill(pShortcut->m_dwId);
-		FLERROR_ASSERT_LOG_RETURN_VOID( pComponent, _T("[윈도우 군주 스킬] 군주 스킬 컴포넌트 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pComponent, _T("[Window Lord Skill] Lord skill component pointer is invalid.") );
 
 		if(pComponent) 
 			pShortcut->m_pTexture = pComponent->GetTexture();
@@ -547,12 +547,12 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 	if( pShortcut->m_dwShortcut == SHORTCUT_APPLET )
 	{
 		AppletFunc* pAppletFunc = g_WndMng.GetAppletFunc( pShortcut->m_dwId ); 
-		FLERROR_ASSERT_LOG_RETURN_VOID( pAppletFunc, _T("[윈도우 작업 바] 애플릿 함수 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pAppletFunc, _T("[Window Task Bar] Applet function pointer is invalid.") );
 		
 		CEditString strEdit;
 
 		PFONTCOLOR_WNDTASKBAR pFontColorWndTaskBar = g_WndFontColorManager->GetWndTaskBar();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pAppletFunc, _T("[윈도우 작업 바] 애플릿 함수 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pAppletFunc, _T("[Window Task Bar] Applet function pointer is invalid.") );
 
 
 		if( pAppletFunc->m_cHotkey == 0 )
@@ -594,7 +594,7 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 		else
 		{
 			LPSKILL lpSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-			FLERROR_ASSERT_LOG_RETURN_VOID( lpSkill, _T("[윈도우 작업 바] 스킬 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN_VOID( lpSkill, _T("[Window Task Bar] Skill pointer is invalid.") );
 
 			g_WndMng.PutToolTip_Skill( lpSkill->dwSkill, lpSkill->dwLevel, point, pRect );
 		}
@@ -1193,7 +1193,7 @@ void CWndTaskBar::OnInitialUpdate()
 	m_texPack.LoadScript( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "hotkey.inc" ) );
 
 	m_menuShortcut.CreateMenu( this );	
-	m_menuShortcut.AppendMenu( 0, 0 ,_T( "삭제" ) );
+	m_menuShortcut.AppendMenu( 0, 0 ,_T( "Delete" ) );
 
 	m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,  MakePath( DIR_ICON, "icon_ActionSkill.dds" ), 0xffff00ff );
 	m_aSlotSkill.m_dwShortcut = SHORTCUT_SKILLFUN;
@@ -1438,10 +1438,10 @@ BACK:
 	if( !m_aSlotQueue[ nIndex ].IsEmpty() )
 	{
 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nIndex ].m_dwId );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pSkill, _T("[윈도우 작업 바] 스킬 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pSkill, _T("[Window Task Bar] Skill pointer is invalid.") );
 		
 		SkillProp* pSkillProp = pSkill->GetProp();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pSkillProp, _T("[윈도우 작업 바] 스킬 속성 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pSkillProp, _T("[Window Task Bar] Skill property pointer is invalid.") );
 	
 		DWORD dwComboStyleSrc = pSkillProp->dwComboStyle;
 		int i = nIndex;
@@ -1801,7 +1801,7 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 	LPSHORTCUT pShortcut = NULL;
 	CRect rect = GetWindowRect();
 	LPSKILL lpSkill = g_pPlayer->GetSkill( 0, dwId );
-	FLERROR_ASSERT_LOG_RETURN( lpSkill, FALSE, _T("[윈도우 작업 바] 스킬 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( lpSkill, FALSE, _T("[Window Task Bar] Skill pointer is invalid.") );
 
 	DWORD dwSkill = lpSkill->dwSkill;
 	DWORD dwLevel = lpSkill->dwLevel;
@@ -5162,7 +5162,7 @@ BOOL CWndTaskBar_HUD::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CText
 	CRect rect = GetWindowRect();
 
 	LPSKILL lpSkill = g_pPlayer->GetSkill( 0, dwId );
-	FLERROR_ASSERT_LOG_RETURN( lpSkill, FALSE, _T("[윈도우 작업 바 HUD] 스킬 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( lpSkill, FALSE, _T("[Window Task Bar HUD] Skill pointer is invalid.") );
 
 	DWORD dwSkill = lpSkill->dwSkill;
 	DWORD dwLevel = lpSkill->dwLevel;

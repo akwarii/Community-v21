@@ -455,7 +455,7 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 			pClientSock		= pDPSock->Get( hSocket );
 			if( pClientSock == NULL )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "NEWSOCKETMSG, ClientSock 찾기 실패 Socket: %d" ), hSocket );
+				FLERROR_LOG( GetNetworkLogName(), _T( "NEWSOCKETMSG, failed to find ClientSock Socket: %d" ), hSocket );
 				continue;
 			}
 
@@ -478,7 +478,7 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 				pClientSock->m_AccessLock.Leave();	// unlock
 				if( pServerSock->SendProtocolSync( pClientSock ) == false )
 				{
-					FLERROR_LOG( GetNetworkLogName(), _T( "StartProtocol 실패 Socket: %d" ), pClientSock->GetHandle() );
+					FLERROR_LOG( GetNetworkLogName(), _T( "StartProtocol failed Socket: %d" ), pClientSock->GetHandle() );
 				}
 			}
 			continue;
@@ -486,7 +486,7 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 
 		if( (pClientSock = pDPSock->Get( hSocket )) == NULL )
 		{
-			FLERROR_LOG( GetNetworkLogName(), _T( "pDPSock->Get() 실패 Socket: %d" ), hSocket );
+			FLERROR_LOG( GetNetworkLogName(), _T( "pDPSock->Get() failed Socket: %d" ), hSocket );
 			continue;
 		}
 
@@ -539,7 +539,7 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 			else
 			{
 				pDPSock->CloseConnection( hSocket );
-				FLERROR_LOG( GetNetworkLogName(), _T( "pClientSock->Fetch() 실패" ) );
+				FLERROR_LOG( GetNetworkLogName(), _T( "pClientSock->Fetch() failed" ) );
 				continue;
 			}
 

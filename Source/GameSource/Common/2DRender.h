@@ -286,7 +286,7 @@ public:
 	{
 		if( ((int)dwIndex >= (int)m_dwNumber) || (int)dwIndex < 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "범위를 벗어남 %d" ), (int)dwIndex );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Out of range %d" ), (int)dwIndex );
 			return;
 		}
 

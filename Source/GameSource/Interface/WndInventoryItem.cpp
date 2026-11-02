@@ -48,8 +48,8 @@ CWndInventoryItem::~CWndInventoryItem()
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryItem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[윈도우 인벤토리(아이템)] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[윈도우 인벤토리(아이템)] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Window Inventory (Item)] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Window Inventory (Item)] Creation window ID is invalid.") );
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 }
@@ -65,7 +65,7 @@ CRect CWndInventoryItem::GetWndCtrlRect( DWORD dwWndId )
 	CRect rtWndCtrl( 0, 0, 0 ,0 );
 
 	LPWNDCTRL pWndCtrl( GetWndCtrl( dwWndId ) );
-	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[윈도우 인벤토리(아이템)] 윈도우 컨트롤 포인터가 유효하지 않습니다. ID - [ %u ]"), dwWndId ); 
+	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Item)] Window control pointer is invalid. ID - [ %u ]"), dwWndId ); 
 
 	return pWndCtrl->rect;
 }
@@ -133,7 +133,7 @@ void CWndInventoryItem::CalculationItemRect()
 	}
 
 	if( m_vecItemInfo.size() > MAXITEMCOUNT_OF_ONE_PAGE )
-		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[윈도우 인벤토리(아이템)] 한 페이지에서 보여줄 수 있는 아이템 개수 보다 생성 된 정보가 더 많습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Inventory (Item)] More entries were created than the number of items one page can show.") );
 }
 
 
@@ -146,7 +146,7 @@ void CWndInventoryItem::SetSelectedButtonFromItemType()
 {
 	for( BYTE byCount = eItemType_Normal; byCount < eItemType_Max; byCount++ )
 	{
-		FLERROR_ASSERT_LOG_DO( m_pButtonItemType[byCount], continue, _T("[윈도우 인벤토리(아이템)] 아이템 타입 버튼 포인터가 유효하지 않습니다 : [ %d ]"), byCount );
+		FLERROR_ASSERT_LOG_DO( m_pButtonItemType[byCount], continue, _T("[Window Inventory (Item)] Item type button pointer is invalid : [ %d ]"), byCount );
 		m_pButtonItemType[byCount]->SetCheck( NULL );
 
 		if( byCount == m_eCurrentItemType )
@@ -165,7 +165,7 @@ void CWndInventoryItem::SetSelectedButtonFromItemSlot()
 {
 	for( BYTE byCount = eItemSlot_1; byCount < eItemSlot_Max; byCount++ )
 	{
-		FLERROR_ASSERT_LOG_DO( m_pButtonItemSlot[byCount], continue, _T("[윈도우 인벤토리(아이템)] 슬롯 버튼 포인터가 유효하지 않습니다 : [ %d ]"), byCount );
+		FLERROR_ASSERT_LOG_DO( m_pButtonItemSlot[byCount], continue, _T("[Window Inventory (Item)] Slot button pointer is invalid : [ %d ]"), byCount );
 		m_pButtonItemSlot[byCount]->SetCheck( NULL );
 
 		if( byCount == m_eCurrentItemSlot )
@@ -585,7 +585,7 @@ void CWndInventoryItem::OnMouseMove( UINT nFlags, CPoint point )
 //---------------------------------------------------------------------------------------------
 bool CWndInventoryItem::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 {
-	FLERROR_ASSERT_LOG_RETURN( pShortcut, false, _T("[윈도우 인벤토리(아이템)] 선택 한 아이템 정보가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pShortcut, false, _T("[Window Inventory (Item)] Selected item info is invalid.") );
 
 	if( SHORTCUT_ITEM != pShortcut->m_dwShortcut )
 		return false;
@@ -614,7 +614,7 @@ BOOL CWndInventoryItem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	/// Let's think about whether to block this during a trade or bank transaction
 
 	if( false == IsValidShortCutInfo( pShortcut ) )
-		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[윈도우 인벤토리(아이템)] 선택 한 아이템 정보가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Window Inventory (Item)] Selected item info is invalid.") );
 
 	ProcessItemMove_FromInventoryItem( pShortcut, point );	
 	ProcessItemMove_FromPrivateBank( pShortcut, point );
@@ -684,7 +684,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 	if( APP_COMMON_BANK != pWndFrame->GetWndId() )
 		return false;
 
-	FLERROR_ASSERT_LOG_RETURN( g_WndMng.m_pWndBank, false, _T("[윈도우 인벤토리(아이템)] 은행 윈도우가 없습니다. 아이템 이동을 무시합니다.") )
+	FLERROR_ASSERT_LOG_RETURN( g_WndMng.m_pWndBank, false, _T("[Window Inventory (Item)] No bank window. Ignoring item move.") )
 
 	BYTE byBankItemSlotIndex( g_WndMng.m_pWndBank->GetCurrentItemSlotIndex() );
 	BYTE byBankMoneySlotIndex( g_WndMng.m_pWndBank->GetCurrentMoneySlotIndex() );
@@ -696,7 +696,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 		if( pItemElem->m_nItemNum > 1 )
 		{
 			CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
-			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
 				
 			pWndCommonInputCount->SetInputCountInfo( pShortcut, byBankItemSlotIndex );
 		}
@@ -709,7 +709,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
-		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
 			
 		pWndCommonInputCount->SetInputCountInfo( pShortcut, byBankMoneySlotIndex );
 		return true;
@@ -733,10 +733,10 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 	if( APP_GUILD_BANK != pWndFrame->GetWndId() )
 		return false;
 
-	FLERROR_ASSERT_LOG_RETURN( g_WndMng.m_pWndGuildBank, false, _T("[윈도우 인벤토리(아이템)] 길드은행 윈도우가 없습니다. 아이템 이동을 무시합니다.") )
+	FLERROR_ASSERT_LOG_RETURN( g_WndMng.m_pWndGuildBank, false, _T("[Window Inventory (Item)] No guild bank window. Ignoring item move.") )
 
 	CGuild* pGuild( g_pPlayer->GetGuild() );
-	FLERROR_ASSERT_LOG_RETURN( pGuild, false, _T("[윈도우 인벤토리(아이템)] 캐릭터가 길드에 속해있지 않습니다.") )
+	FLERROR_ASSERT_LOG_RETURN( pGuild, false, _T("[Window Inventory (Item)] Character does not belong to a guild.") )
 
 	if( FALSE == pGuild->IsGetItem( g_pPlayer->m_idPlayer ) )
 		return false;
@@ -748,7 +748,7 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 		if( pItemElem->m_nItemNum > 1 )
 		{
 			CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
-			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
 				
 			pWndCommonInputCount->SetInputCountInfo( pShortcut );
 		}
@@ -761,7 +761,7 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
-		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
 			
 		pWndCommonInputCount->SetInputCountInfo( pShortcut );
 		return true;
@@ -786,7 +786,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPost( const SHORTCUT* const pShortcu
 		return false;
 
 	CWndPostRead* pWndPostRead = static_cast<CWndPostRead*>( pWndFrame );
-	FLERROR_ASSERT_LOG_RETURN( pWndPostRead, false, _T("[윈도우 인벤토리(아이템)] 받은 편지 윈도우가 없습니다. 아이템 이동을 무시합니다.") )
+	FLERROR_ASSERT_LOG_RETURN( pWndPostRead, false, _T("[Window Inventory (Item)] No inbox window. Ignoring item move.") )
 
 	if( pShortcut->m_dwData != 0 )
 		pWndPostRead->MailReceiveItem();
@@ -816,7 +816,7 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 
 	DWORD dwItemElem( pShortcut->m_dwData );
 	FLItemElem* pItemElem = (FLItemElem*)(dwItemElem );
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[윈도우 인벤토리(아이템)] 단축 아이템 정보 아이템 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Window Inventory (Item)] Shortcut item info item pointer is invalid.") );
 
 	BYTE		bySlot( NULL );
 	CWndBase*	pWndSlot( pWndFrame->m_pCurFocus );
@@ -843,7 +843,7 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 	if( pItemElem->m_nItemNum > 1 )
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
-		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[윈도우 인벤토리(아이템)] 범용 개수 입력 윈도우 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
 			
 		pWndCommonInputCount->SetInputCountInfo( pShortcut, bySlot );
 	}
@@ -872,7 +872,7 @@ bool CWndInventoryItem::ProcessItemMove_FromVendor( const SHORTCUT* const pShort
 		return false;
 
 	CWndVendor* pWndVendor( static_cast<CWndVendor*>( pWndFrame ) ); 
-	FLERROR_ASSERT_LOG_RETURN( pWndVendor, false, _T("[윈도우 인벤토리(아이템)] 개인상점 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndVendor, false, _T("[Window Inventory (Item)] Personal shop window pointer is invalid.") );
 
 	if( pWndVendor->m_pVendor == g_pPlayer )
 		g_DPlay.SendUnregisterPVendorItem( static_cast<BYTE>( pShortcut->m_dwIndex ) );
@@ -880,7 +880,7 @@ bool CWndInventoryItem::ProcessItemMove_FromVendor( const SHORTCUT* const pShort
 	{
 		SAFE_DELETE( pWndVendor->m_pWndVendorBuy );
 		pWndVendor->m_pWndVendorBuy	= new CWndVendorBuy( (FLItemBase*)pShortcut->m_dwData, pShortcut->m_dwIndex );
-		FLERROR_ASSERT_LOG_RETURN( pWndVendor, false, _T("[윈도우 인벤토리(아이템)] 개인상점 구입 창 생성 실패.") );
+		FLERROR_ASSERT_LOG_RETURN( pWndVendor, false, _T("[Window Inventory (Item)] Failed to create personal shop purchase window.") );
 		pWndVendor->m_pWndVendorBuy->Initialize( pWndVendor, APP_VENDOR_BUY );
 	}
 

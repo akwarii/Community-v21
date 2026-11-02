@@ -160,7 +160,7 @@ HRESULT		CreateShadowMask( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight
 										 D3DUSAGE_WRITEONLY, D3DFVF_SHADOWMASKVERTEX,
 										 D3DPOOL_MANAGED, &g_pd3d_ShadowVB, NULL );
 	if( FAILED(hr) )
-		FLERROR_LOG( PROGRAM_NAME, _T( "버텍스 버퍼 생성 실패" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create vertex buffer" ) );
 
 	SHADOWMASK_VERTEX *pVertex;
 	hr = g_pd3d_ShadowVB->Lock(0, 4 * sizeof(SHADOWMASK_VERTEX), (void **)&pVertex, 0);
@@ -646,14 +646,14 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 
 			if( FAILED(hr) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "1 %s Object3D 버텍스 버퍼 생성 실패(%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
+				FLERROR_LOG( PROGRAM_NAME, _T( "1 %s Object3D vertex buffer creation failed (%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
 																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB, 
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
 				// load the mesh through the Object3D manager and get its pointer.
 				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// log an error if the device is poor.
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D 디바이스실패 %08x" ), m_szFileName, (int)hr );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D device failure %08x" ), m_szFileName, (int)hr );
 				}
 				int *p = NULL;
 				*p = 1;
@@ -680,13 +680,13 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 
 			if( FAILED(hr) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "2 %s Object3D 버텍스 버퍼 생성 실패(%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
+				FLERROR_LOG( PROGRAM_NAME, _T( "2 %s Object3D vertex buffer creation failed (%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
 																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB, 
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
 				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// log an error if the device is poor.
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D 디바이스실패 %08x" ), m_szFileName, (int)hr );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s CObject3D device failure %08x" ), m_szFileName, (int)hr );
 				}
 				int *p = NULL;
 				*p = 1;
@@ -706,7 +706,7 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 												D3DPOOL_MANAGED, &pObject->m_pd3d_IB, NULL );
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Object3D 인덱스 버퍼 생성 실패(%s) : m_nMaxIB=%d" ),
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Object3D index buffer creation failed (%s) : m_nMaxIB=%d" ),
 													m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxIB );
 			int *p = NULL;
 			*p = 1;
@@ -728,7 +728,7 @@ int CObject3D::IsAnimateFile( LPCTSTR szFileName )
 	BOOL bRet = resFp.Open( szFileName, "rb" );
 	if( bRet == FALSE )	
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "IsAnimateFile : %s 읽기 실패" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "IsAnimateFile : failed to read %s" ), szFileName );
 		return FAIL;
 	}
 	char c0;
@@ -779,7 +779,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	BOOL bRet = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );
 	if( bRet == FALSE )	
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 읽기 실패" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), szFileName );
 		return FAIL;
 	}
 	Init();
@@ -800,14 +800,14 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 
 	if( cLen >= 64 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 파일명이 너무 길다 %d" ), szFileName, (int)cLen );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s file name is too long %d" ), szFileName, (int)cLen );
 		return 0;
 	}
 
 	buff[cLen] = 0;	// append null at the end.
 	if( _strcmpi( szName, buff ) != 0 )	// compare with the file name in the header and raise an error if different.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "잘못된 파일 : %s, %s, %s" ), szFileName, szName, buff );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Invalid file : %s, %s, %s" ), szFileName, szName, buff );
 		return 0;
 	}
 
@@ -815,7 +815,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	resFp.Read( &nVer, 4, 1 );		// version
 	if( nVer < VER_MESH )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 버전은 %d.  최신버전은 %d" ), szFileName, nVer, VER_MESH );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Version of %s is %d.  Latest version is %d" ), szFileName, nVer, VER_MESH );
 		resFp.Close();
 		return FAIL;
 	}
@@ -875,7 +875,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	resFp.Read( &nPoolSize, 4, 1 );		// memory pool size.
 	GMOBJECT *pPool = new GMOBJECT[ nPoolSize ];	// memory pool.
 	if( pPool == NULL )
-		FLERROR_LOG( PROGRAM_NAME, _T( "메모리 할당 실패:( %s ) %d" ), m_szFileName, nPoolSize );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Memory allocation failed:( %s ) %d" ), m_szFileName, nPoolSize );
 	memset( pPool, 0, sizeof(GMOBJECT) * nPoolSize );
 	for( int i = 0; i < nMaxGroup; i ++ )
 	{
@@ -887,7 +887,7 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 
 		nDebugSize += pGroup->m_nMaxObject;
 		if( nDebugSize > nPoolSize )
-			FLERROR_LOG( PROGRAM_NAME, _T( "메모리 오버플로우 %d, %d" ), nPoolSize, nDebugSize );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Memory overflow %d, %d" ), nPoolSize, nDebugSize );
 
 		memset( pGroup->m_pObject, 0, sizeof(GMOBJECT) * pGroup->m_nMaxObject );
 		for( int j = 0; j < pGroup->m_nMaxObject; j ++ )
@@ -1218,14 +1218,14 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 			file->Read( &mMaterial, sizeof(D3DMATERIAL9), 1 );
 			file->Read( &nLen, 4, 1 );		// bitmap filename length; includes null
 			if( nLen > sizeof(szBitmap) )		
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 텍스쳐 파일명이 너무길다 : 길이 = %d" ), m_szFileName, nLen );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s texture file name is too long : length = %d" ), m_szFileName, nLen );
 			file->Read( szBitmap, nLen, 1 );
 			FLStrLowercase( szBitmap, _countof( szBitmap ) );		// convert to lowercase
 			
 			pObject->m_MaterialAry[i].m_Material = mMaterial;
 
 			if( strlen(szBitmap)+1 > sizeof(pObject->m_MaterialAry[i].strBitMapFileName) )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 길이가 너무 길다" ), szBitmap );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Length of %s is too long" ), szBitmap );
 
 			FLStrcpy( pObject->m_MaterialAry[i].strBitMapFileName, _countof( pObject->m_MaterialAry[i].strBitMapFileName ), szBitmap );
 		#if	!defined(__WORLDSERVER)
@@ -1240,7 +1240,7 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 
 	if( pObject->m_nMaxMtrlBlk >= 32 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "매터리얼 갯수가 32개를 넘었다. %s" ), m_szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Material count exceeded 32. %s" ), m_szFileName );
 		return FAIL;
 	}
 	if( pObject->m_nMaxMtrlBlk > 0 )
@@ -1488,7 +1488,7 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	for( i = 0; i < nMaxObj; i++ )
 	{
 		if( pObject->m_Type == GMT_SKIN )	
-			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorXZ:스킨오브젝트 발견. 에러%s" ), m_szFileName ); 
+			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorXZ: skin object found. Error %s" ), m_szFileName ); 
 		nMaxFace = pObject->m_nMaxFaceList;
 		pIB = pObject->m_pIB;
 		pVB = (NORMALVERTEX*)(pObject->m_pVB);
@@ -1532,7 +1532,7 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 					D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 					if( vN.x == 0 && vN.z == 0 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "The normal of the collided face is completely vertical" ) );
 
 					vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
 					D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
@@ -1592,7 +1592,7 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 	for( i = 0; i < nMaxObj; i++ )
 	{
 		if( pObject->m_Type == GMT_SKIN )	
-			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorXZ:스킨오브젝트 발견. 에러%s" ), m_szFileName ); 
+			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorXZ: skin object found. Error %s" ), m_szFileName ); 
 
 		nMaxFace = pObject->m_nMaxFaceList;
 		pIB = pObject->m_pIB;
@@ -1640,7 +1640,7 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 						D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 						if( vN.x == 0 && vN.z == 0 )
-							FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
+							FLERROR_LOG( PROGRAM_NAME, _T( "The normal of the collided face is completely vertical" ) );
 
 						vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
 						D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
@@ -1678,7 +1678,7 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 							D3DXVec3TransformCoord( &vN, &vN, &mInv );	// restore the normal of the collided face back (mWorld).
 
 							if( vN.x == 0 && vN.z == 0 )
-								FLERROR_LOG( PROGRAM_NAME, _T( "충돌한 면의 노말이 완전 수직이다" ) );
+								FLERROR_LOG( PROGRAM_NAME, _T( "The normal of the collided face is completely vertical" ) );
 
 							vN.y = 0;	// remove the y component to convert it as if it were a normal of a vertical face
 							D3DXVec3Normalize( &vN, &vN );		// convert to the final unit vector
@@ -1794,7 +1794,7 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 //	for( i = 0; i < nMaxObj; i++ )
 	{
 		if( pObject->m_Type == GMT_SKIN )	
-			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorUnder:스킨오브젝트 발견. 에러%s" ), m_szFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorUnder: skin object found. Error %s" ), m_szFileName );
 
 		nMaxFace = pObject->m_nMaxFaceList;
 		pIB = pObject->m_pIB;
@@ -1893,7 +1893,7 @@ void CObject3D::FindTouchTriLine( D3DXVECTOR3 **pTriOut, const D3DXVECTOR3 &vPos
 	for( i = 0; i < nMaxObj; i++ )
 	{
 		if( pObject->m_Type == GMT_SKIN )	
-			FLERROR_LOG( PROGRAM_NAME, _T( "FindTouchTriLine:스킨오브젝트 발견. 에러%s" ), m_szFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "FindTouchTriLine: skin object found. Error %s" ), m_szFileName );
 
 		nMaxFace = pObject->m_nMaxFaceList;
 		pVB = (NORMALVERTEX*)(pObject->m_pVB);
@@ -2260,7 +2260,7 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			nMax = pObj->m_nMaxVB;
 
 			if( nMax > sizeof(_vPool) / sizeof(D3DXVECTOR3) )
-				FLERROR_LOG( PROGRAM_NAME, _T( "버텍스버퍼의 개수가 너무 크다 %d" ), nMax );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Vertex buffer count is too large %d" ), nMax );
 
 			int	matIdx;
 			v4 = _vPool;
@@ -3552,7 +3552,7 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 	{
 		int		nMaxBone = m_nMaxBone;
 		if( nMaxBone > MAX_VS_BONE )	
-			FLERROR_LOG( PROGRAM_NAME, _T( "뼈대개수가 최대치를 초과했다. %d" ), nMaxBone );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Bone count exceeded the maximum. %d" ), nMaxBone );
 
 		for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer	
 		{
@@ -3664,12 +3664,12 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 		pObj = &m_pGroup->m_pObject[i];
 
 		if( pObj->m_nVertexSize == 0 || pObj->m_dwFVF == 0 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s : FVF가 기술되지 않았다. VertexSize=%d, FVF=%d" ), m_szFileName, pObj->m_nVertexSize, pObj->m_dwFVF );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s : FVF is not described. VertexSize=%d, FVF=%d" ), m_szFileName, pObj->m_nVertexSize, pObj->m_dwFVF );
 
 		if( pObj->m_Type == GMT_SKIN )
 		{
 			if( ppd3d_VB == NULL )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 스킨오브젝트인데 ppd3d_VB가 없다." ), m_szFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s is a skin object but has no ppd3d_VB." ), m_szFileName );
 
 			RenderSkin( pd3dDevice, ppd3d_VB[i], pObj, mWorld, nEffect, dwBlendFactor );
 

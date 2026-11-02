@@ -423,13 +423,13 @@ CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 		{
 			if( pObj->GetModel() == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModel이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModel of sfx %d is missing" ), dwSfxObj );
 				SAFE_DELETE( pObj );
 				return NULL;
 			}
 			if( pObj->GetModel()->m_pModelElem == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModelElem이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModelElem of sfx %d is missing" ), dwSfxObj );
 				SAFE_DELETE( pObj );
 				return NULL;
 			}
@@ -522,11 +522,11 @@ CSfx* CreateSfxYoYo( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 		{
 			if( pObj->GetModel() == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModel이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModel of sfx %d is missing" ), dwSfxObj );
 			}
 			if( pObj->GetModel()->m_pModelElem == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModelElem이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModelElem of sfx %d is missing" ), dwSfxObj );
 			}
 			if( pObj->GetModel()->m_pModelElem->m_szPart[0] )
 				PLAYSND( pObj->GetModel()->m_pModelElem->m_szPart, &vPosSrc );
@@ -627,7 +627,7 @@ CSfxShoot* CreateShootSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 		{
 			if( pObj->GetModel()->m_pModelElem == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModelElem이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModelElem of sfx %d is missing" ), dwSfxObj );
 			}
 			if( pObj->GetModel()->m_pModelElem->m_szPart[0] )
 				PLAYSND( pObj->GetModel()->m_pModelElem->m_szPart, &vPosSrc );
@@ -676,11 +676,11 @@ CSfx* CreateItemReadySfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 		{
 			if( pObj->GetModel() == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModel이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModel of sfx %d is missing" ), dwSfxObj );
 			}
 			if( pObj->GetModel()->m_pModelElem == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d sfx의 m_pModelElem이 없음" ), dwSfxObj );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_pModelElem of sfx %d is missing" ), dwSfxObj );
 			}
 			if( pObj->GetModel()->m_pModelElem->m_szPart[0] )
 				PLAYSND( pObj->GetModel()->m_pModelElem->m_szPart, &vPosSrc );	

@@ -30,7 +30,7 @@ CWndCommonInputCount::~CWndCommonInputCount()
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonInputCount::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[범용 개수 입력 창] 부모 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Generic Quantity Input Window] Parent window pointer is invalid.") );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_GOLD, WBS_MODAL, 0, pWndParent );
 }
 
@@ -45,12 +45,12 @@ void CWndCommonInputCount::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	CWndButton* pWndButtonOk( static_cast<CWndButton*>( GetDlgItem( WIDC_OK ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[범용 개수 입력 창] 에디트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[Generic Quantity Input Window] Edit control pointer is invalid.") );
 
 	pWndButtonOk->SetDefault( TRUE );
 
 	m_pWndEditCount = ( static_cast<CWndEdit*>( GetDlgItem( WIDC_EDIT ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[범용 개수 입력 창] 에디트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[Generic Quantity Input Window] Edit control pointer is invalid.") );
 
 	m_pWndEditCount->SetString( _T("0") );	
 	m_pWndEditCount->SetFocus();
@@ -215,7 +215,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
 		return false;
 
 	if( -1 == m_bySlot )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 슬롯 인덱스 정보가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Slot index info is invalid.") );
 
 	if( APP_COMMON_BANK != m_stShortcut.m_pFromWnd->GetFrameWnd()->GetWndId() )
 		return false;
@@ -231,7 +231,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
 	else								// Item
 	{
 		if( ITYPE_ITEM != m_stShortcut.m_dwType )
-			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 단축 아이템 정보에 아이템 타입 정보가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Item type info in shortcut item info is invalid.") );
 
 		g_DPlay.SendGetItemBank( m_bySlot, (BYTE)( m_stShortcut.m_dwId ), m_nCount );
 	}
@@ -264,7 +264,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromGuildBank()
 	else								// Item
 	{
 		if( ITYPE_ITEM != m_stShortcut.m_dwType )
-			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 단축 아이템 정보에 아이템 타입 정보가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Item type info in shortcut item info is invalid.") );
 
 		g_DPlay.SendGetItemGuildBank( static_cast<BYTE>( m_stShortcut.m_dwId ), m_nCount, 1 ); 
 	}
@@ -293,7 +293,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromMobileBag()
 		return false;
 
 	if( ITYPE_ITEM != m_stShortcut.m_dwType )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 개수 입력 창] 단축 아이템 정보에 아이템 타입 정보가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Item type info in shortcut item info is invalid.") );
 
 		g_DPlay.SendMoveItem_Pocket( m_bySlot, m_stShortcut.m_dwId, m_nCount , -1 );
 
@@ -316,8 +316,8 @@ BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 	if( nID == WIDC_OK || message == EN_RETURN )
 	{
-		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd, FALSE, _T("[범용 개수 입력 창] 단축 아이템 정보에서 From 윈도우의 포인터가 유효하지 않습니다.") );
-		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd->GetFrameWnd(), FALSE, _T("[범용 개수 입력 창] 단축 아이템 정보에서 From 윈도우의 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd, FALSE, _T("[Generic Quantity Input Window] From window pointer in shortcut item info is invalid.") );
+		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd->GetFrameWnd(), FALSE, _T("[Generic Quantity Input Window] From window pointer in shortcut item info is invalid.") );
 	
 		ProcessChildNotifyFromPrivateBank();
 		ProcessChildNotifyFromGuildBank();
@@ -348,7 +348,7 @@ BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 //---------------------------------------------------------------------------------------------
 void CWndCommonInputCount::SetInputCountInfo( const SHORTCUT* const pShortcut, const BYTE bySlot /*= 0*/ )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pShortcut, _T("[범용 개수 입력 창] 단축 아이템 정보 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pShortcut, _T("[Generic Quantity Input Window] Shortcut item info pointer is invalid.") );
 
 	m_stShortcut	= (*pShortcut);
 	m_bySlot		= bySlot;

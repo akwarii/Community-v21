@@ -51,8 +51,8 @@ CWndNavigator::~CWndNavigator()
 //---------------------------------------------------------------------------------------------
 BOOL CWndNavigator::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[네비게이터] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[네비게이터] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Navigator] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Navigator] Creation window ID is invalid.") );
 
 	m_texNavPos.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"NavPosition.inc") );
 	m_texNavObjs.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(),"Navigator.inc") );
@@ -161,7 +161,7 @@ void CWndNavigator::OnInitialUpdate()
 	}
 
 	LPDIRECT3DDEVICE9 pd3dDevice = g_Neuz.m_pd3dDevice;
-	FLERROR_ASSERT_LOG_RETURN_VOID( pd3dDevice, _T("[네비게이터] DirectX 장치 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pd3dDevice, _T("[Navigator] DirectX device pointer is invalid.") );
 		
 	m_pTexDungeonFog				= m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("NavDunFog.tga") ), NULL, TRUE );
 	m_pDestinationPositionTexture	= m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("ButtDestination.bmp") ), WNDCOLOR_DEFAULT_KEY );

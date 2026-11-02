@@ -115,7 +115,7 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 
 			if( pMover->GetProp()->m_nAttackFirstRange > 10 || pMover->GetProp()->m_nAttackFirstRange < 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange ÀÌ»ף:%d %s" ), pMover->GetProp()->m_nAttackFirstRange, pMover->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange exceeded: %d %s" ), pMover->GetProp()->m_nAttackFirstRange, pMover->GetName() );
 				return TRUE;
 			}
 

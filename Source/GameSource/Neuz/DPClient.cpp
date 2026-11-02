@@ -3977,7 +3977,7 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 			if( pMover->IsActiveMover() && g_WndMng.m_pWndTaskBar )
 				g_WndMng.m_pWndTaskBar->UsedSkill( nUseType );
 
-			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill성공 %d, " ), dwSkill );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill succeeded %d, " ), dwSkill );
 			
 			if( g_Option.m_bAutoAttack && pMover->IsActiveMover() )		// Here it is - auto attack ON
 			{
@@ -4005,7 +4005,7 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 		} 
 		else
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill실패 %d, " ), dwSkill );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill failed %d, " ), dwSkill );
 		}
 	}
 }
@@ -5841,33 +5841,33 @@ void CDPClient::OnFlyffEvent( CAr & ar )
 			{
 				case EVE_0401A:
 					{
-						g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 진행중입니다.", NULL, 0xffffff99 );
-						g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 진행중입니다.", NULL, 0xffccffcc );
+						g_WndMng.PutString( "The 'Drop Rate 100 Percent - Defend Dokdo' event is in progress.", NULL, 0xffffff99 );
+						g_WndMng.PutString( "The 'Drop Rate 100 Percent - Defend Dokdo' event is in progress.", NULL, 0xffccffcc );
 						break;
 					}
 				case EVE_SCHOOL_BATTLE:
 					{
-						g_WndMng.PutString( "'학교 대항전' 이벤트가 진행중입니다.", NULL, 0xffffff99 );
-						g_WndMng.PutString( "'학교 대항전' 이벤트가 진행중입니다.", NULL, 0xffccffcc );
+						g_WndMng.PutString( "The 'School Competition' event is in progress.", NULL, 0xffffff99 );
+						g_WndMng.PutString( "The 'School Competition' event is in progress.", NULL, 0xffccffcc );
 						break;
 					}
 
 				case EVE_EVENT1219:
 					{
-						g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 진행중입니다.", NULL, 0xffffff99 );
-						g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 진행중입니다.", NULL, 0xffccffcc );
+						g_WndMng.PutString( "The 'Happy Christmas~ Special mission!! Find the socks~!!' event is in progress.", NULL, 0xffffff99 );
+						g_WndMng.PutString( "The 'Happy Christmas~ Special mission!! Find the socks~!!' event is in progress.", NULL, 0xffccffcc );
 						break;
 					}
 				case EVE_EVENT0127:
 					{
-						g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 진행중입니다.", NULL, 0xffffff99 );
-						g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 진행중입니다.", NULL, 0xffccffcc );
+						g_WndMng.PutString( "The 'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event is in progress.", NULL, 0xffffff99 );
+						g_WndMng.PutString( "The 'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event is in progress.", NULL, 0xffccffcc );
 						break;
 					}
 				case EVE_EVENT0214:
 					{
-						g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 진행중입니다.", NULL, 0xffffff99 );
-						g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 진행중입니다.", NULL, 0xffccffcc );
+						g_WndMng.PutString( "The 'Hmph! We are the invincible Solo Squad!' event is in progress.", NULL, 0xffffff99 );
+						g_WndMng.PutString( "The 'Hmph! We are the invincible Solo Squad!' event is in progress.", NULL, 0xffccffcc );
 						break;
 					}
 			}
@@ -5904,13 +5904,13 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 			{
 				if( nState == 0 )
 				{
-					g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 종료되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 종료되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "The 'Drop Rate 100 Percent - Defend Dokdo' event has ended.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "The 'Drop Rate 100 Percent - Defend Dokdo' event has ended.", NULL, 0xffccffcc );
 				}
 				else
 				{
-					g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 시작되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'드롭률 100% 독도를 지켜라' 이벤트가 시작되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "The 'Drop Rate 100 Percent - Defend Dokdo' event has started.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Drop Rate 100% - Defend Dokdo' event has started.", NULL, 0xffccffcc );
 				}
 				break;
 			}
@@ -5918,13 +5918,13 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 			{
 				if( nState == 0 )
 				{
-					g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 종료되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 종료되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Happy Christmas~ Special Mission!! Find the Socks~!!' event has ended.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Happy Christmas~ Special Mission!! Find the Socks~!!' event has ended.", NULL, 0xffccffcc );
 				}
 				else
 				{
-					g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 시작되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'해피 크리스마스~ 특명!! 양말을 찾아라~!!' 이벤트가 시작되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Happy Christmas~ Special Mission!! Find the Socks~!!' event has started.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Happy Christmas~ Special Mission!! Find the Socks~!!' event has started.", NULL, 0xffccffcc );
 				}
 				break;
 			}
@@ -5932,13 +5932,13 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 			{
 				if( nState == 0 )
 				{
-					g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 종료되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 종료되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event has ended.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event has ended.", NULL, 0xffccffcc );
 				}
 				else
 				{
-					g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 시작되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'즐거운 설날. 떡국도 먹고 복 주머니도 타가세요' 이벤트가 시작되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event has started.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Happy Lunar New Year. Eat rice cake soup and win a lucky pouch' event has started.", NULL, 0xffccffcc );
 				}
 				break;
 			}
@@ -5946,13 +5946,13 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 			{
 				if( nState == 0 )
 				{
-					g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 종료되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 종료되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Hah! We are the invincible Solo Squad!' event has ended.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Hah! We are the invincible Solo Squad!' event has ended.", NULL, 0xffccffcc );
 				}
 				else
 				{
-					g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 시작되었습니다.", NULL, 0xffffff99 );
-					g_WndMng.PutString( "'훗! 우리는 무적의 솔로부대다!' 이벤트가 시작되었습니다.", NULL, 0xffccffcc );
+					g_WndMng.PutString( "'Hah! We are the invincible Solo Squad!' event has started.", NULL, 0xffffff99 );
+					g_WndMng.PutString( "'Hah! We are the invincible Solo Squad!' event has started.", NULL, 0xffccffcc );
 				}
 				break;
 			}
@@ -7332,7 +7332,7 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 	
 	if( pWorld == NULL || pWndWorld == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "World가 없다" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 		return;
 	}
 	
@@ -10255,7 +10255,7 @@ void CDPClient::OnReassemble_Result( CAr & ar )
 	CString strMessage;
 
 	PT_ITEM_SPEC ITem = g_xSpecManager->GetSpecItem(dwItemId);
-	strMessage.Format( "성공 %s %d", ITem->szName, nItemCount );
+	strMessage.Format( "Success %s %d", ITem->szName, nItemCount );
 	g_WndMng.PutString( strMessage, NULL, prj.GetTextColor(TID_ADMIN_ANNOUNCE), CHATSTY_GAME_CHAT );
 
 	if(pWndGame != NULL)
@@ -10707,7 +10707,7 @@ void CDPClient::OnSay( CAr & ar )
 			pWndMessage = g_WndMng.OpenMessage( strFrom );
 			if( pWndMessage == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "pWndMessage가 NULL %s %s %s" ), strFrom, strTo, lpString );
+				FLERROR_LOG( PROGRAM_NAME, _T( "pWndMessage is NULL %s %s %s" ), strFrom, strTo, lpString );
 			}
 				
 			pWndMessage->AddMessage( strTo, lpString );
@@ -10985,19 +10985,19 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			}
 			if( pPlayer->IsMode( OBSERVE_MODE ) )
 			{
-				str += "관전";
+				str += "Spectate";
 			}
 			if( pPlayer->IsMode( ITEM_MODE ) )
 			{
-				str += "아이템";
+				str += "Item";
 			}
 			if( pPlayer->IsMode( NO_ATTACK_MODE ) )
 			{
-				str += "공격";
+				str += "Attack";
 			}
 			if( pPlayer->IsMode( COMMUNITY_MODE ) )
 			{
-				str += "커뮤니티";
+				str += "Community";
 			}
 			if( pPlayer->m_dwMode & ONEKILL_MODE )
 			{
@@ -11006,15 +11006,15 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 
 			if( pPlayer->IsMode( SAYTALK_MODE ) )
 			{
-				str += "귓속말할수 없는";
+				str += "Cannot whisper";
 			}
 			if( pPlayer->IsMode( TALK_MODE ) )
 			{
-				str += "채팅할수 없는";
+				str += "Cannot chat";
 			}
 			if( pPlayer->IsMode( SHOUTTALK_MODE ) )
 			{
-				str += "외치기할수 없는";
+				str += "Cannot shout";
 			}
 			if( pPlayer->m_dwMode & DONMOVE_MODE )
 			{
@@ -13408,7 +13408,7 @@ void	CDPClient::OnCreateSkillEffect( OBJID objid, CAr & ar )
 	CMover *pAttacker = prj.GetMover( objid );		// Active skill activator.
 	if( IsValidObj( pAttacker ) ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "누가 이걸 불렀으....%d %d" ), dwSkill, dwLevel );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Who called this....%d %d" ), dwSkill, dwLevel );
 	}
 }
 
@@ -15195,7 +15195,7 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 	
 	if( pWndWorld == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "World가 없다" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 		return;
 	}
 	
@@ -15750,7 +15750,7 @@ void CDPClient::OnSecretRoomMngState( CAr & ar )
 
 	if( pWndWorld == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "World가 없다" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 		return;
 	}
 
@@ -15934,7 +15934,7 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 
 				if( pWndWorld == NULL )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "World가 없다" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 					return;
 				}
 				
@@ -19505,12 +19505,12 @@ void CDPClient::OnCommonItemExchangeAck( CAr& ar )
 
 	if( false == kPacket.bSuccess )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T("[패킷 통신] 범용 아이템 교환을 실패하였습니다.") );
+		FLERROR_LOG( PROGRAM_NAME, _T("[Packet Communication] Failed to exchange general item.") );
 		FLASSERT( NULL );
 	}
 
 	CWndCommonItemExchange* pWndCommonItemExchange( (CWndCommonItemExchange*)g_WndMng.GetWndBase( APP_DIALOG_EVENT ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndCommonItemExchange, _T("[패킷 통신] 범용 교환 창 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndCommonItemExchange, _T("[Packet Communication] General exchange window pointer is invalid.") );
 
 	pWndCommonItemExchange->SetReceivedPacket();	
 }

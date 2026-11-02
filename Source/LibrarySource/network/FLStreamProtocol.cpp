@@ -57,7 +57,7 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 				if( (*pBuffer) == NULL )
 				{
 					*pBuffer = pOld;
-					FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+					FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 					return false;
 				}
 
@@ -76,7 +76,7 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			// header mark check
 			if( pHeader->byMark != HEADERMARK )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "해더 마크 오류: Mark: %d, RecvMark: %d" ), HEADERMARK, pHeader->byMark );
+				FLERROR_LOG( GetNetworkLogName(), _T( "Header mark error: Mark: %d, RecvMark: %d" ), HEADERMARK, pHeader->byMark );
 				return false;
 			}
 
@@ -92,7 +92,7 @@ bool	FLNormalProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 					{
 						*pBuffer = pOld;
 
-						FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 Size: %d" ), uPacketSize );
+						FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed Size: %d" ), uPacketSize );
 						return false;
 					}
 
@@ -275,7 +275,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 				if( (*pBuffer) == NULL )
 				{
 					*pBuffer = pOld;
-					FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+					FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 					return false;
 				}
 
@@ -294,7 +294,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			// header mark check
 			if( pHeader->byMark != HEADERMARK )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "HeaderMark 실패 Mark: %d, RecvMark: %d" ), HEADERMARK, pHeader->byMark );
+				FLERROR_LOG( GetNetworkLogName(), _T( "HeaderMark failed Mark: %d, RecvMark: %d" ), HEADERMARK, pHeader->byMark );
 				return false;
 			}
 
@@ -305,7 +305,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 			crc.Final( digest );
 			if( ~( *(UNALIGNED LPDWORD)digest ^ m_dwProtocolId ) != pHeader->dwSizeCrc )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "SizeCrc 실패 m_dwProtocolId: %d" ), m_dwProtocolId );
+				FLERROR_LOG( GetNetworkLogName(), _T( "SizeCrc failed m_dwProtocolId: %d" ), m_dwProtocolId );
 				return false;
 			}
 
@@ -321,7 +321,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 					{
 						*pBuffer = pOld;
 
-						FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 Size: %d" ), uPacketSize );
+						FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed Size: %d" ), uPacketSize );
 						return false;
 					}
 
@@ -351,7 +351,7 @@ bool	FLXORProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 				crc.Final( digest );
 				if( ~( *(UNALIGNED LPDWORD)digest ^ m_dwProtocolId ) != pHeader->dwDataCrc )
 				{
-					FLERROR_LOG( GetNetworkLogName(), _T( "DataCrc 실패 m_dwProtocolId: %d" ), m_dwProtocolId );
+					FLERROR_LOG( GetNetworkLogName(), _T( "DataCrc failed m_dwProtocolId: %d" ), m_dwProtocolId );
 					return false;
 				}
 
@@ -414,7 +414,7 @@ bool	FLXORProtocol::SendStream( CBufferQueue* pQueue, LPBYTE lpData, u_long uDat
 			pBuffer	= CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
 			if( pBuffer == NULL )
 			{
-				FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+				FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 				return false;
 			}
 
@@ -426,7 +426,7 @@ bool	FLXORProtocol::SendStream( CBufferQueue* pQueue, LPBYTE lpData, u_long uDat
 		pBuffer	= CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
 		if( pBuffer == NULL )
 		{
-			FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+			FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 			return false;
 		}
 
@@ -471,7 +471,7 @@ bool	FLXORProtocol::SendStream( CBufferQueue* pQueue, LPBYTE lpData, u_long uDat
 		pBuffer	= CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
 		if( pBuffer == NULL )
 		{
-			FLERROR_LOG( GetNetworkLogName(), _T( "버퍼 할당 실패 DefaultSize" ) );
+			FLERROR_LOG( GetNetworkLogName(), _T( "Buffer allocation failed DefaultSize" ) );
 			return false;
 		}
 
@@ -501,7 +501,7 @@ bool	FLXORProtocol::StartProtocol( CBufferQueue* pQueue )
 
 		if( SendStream( pQueue, (LPBYTE)lpData, sizeof( lpData ) ) == false )
 		{
-			FLERROR_LOG( GetNetworkLogName(), _T( "SendStream() 실패" ) );
+			FLERROR_LOG( GetNetworkLogName(), _T( "SendStream() failed" ) );
 			return false;
 		}
 

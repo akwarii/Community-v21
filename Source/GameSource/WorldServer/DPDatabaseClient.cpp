@@ -3015,7 +3015,7 @@ void CDPDatabaseClient::OnEventLuaChanged( CAr & /*ar*/, DPID, DPID )
 	prj.m_EventLua.LoadScript();
 	if( prj.m_EventLua.m_bRun )
 	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "Event.lua 재실행 완료!!!" ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Event.lua reload complete!!!" ) );
 	}
 }
 
@@ -4042,7 +4042,7 @@ void CDPDatabaseClient::OnQuizEventChanged( CAr & /*ar*/, DPID, DPID )
 	CQuiz::GetInstance()->LoadScript();
 	if( !CQuiz::GetInstance()->IsRun() )
 	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "QuizEvent.lua 재실행 완료!!!" ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "QuizEvent.lua reload complete!!!" ) );
 	}
 }
 
@@ -4313,7 +4313,7 @@ void	CDPDatabaseClient::OnSerialNumberAck( CAr & ar, DPID, DPID )
 
 	if( CSerialNumber::GetInstance()->Add( tMsg.iStartNumber, tMsg.iEndNumber ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Serial Number 추가 실패 Start: %d, End: %d" ),
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to add Serial Number Start: %d, End: %d" ),
 			tMsg.iStartNumber, tMsg.iEndNumber );
 
 		return;

@@ -47,8 +47,8 @@ CWndElldinsJar::~CWndElldinsJar()
 //---------------------------------------------------------------------------------------------
 BOOL CWndElldinsJar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[엘딘의 항아리] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[엘딘의 항아리] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Eldin's Jar] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Eldin's Jar] Created window ID is invalid.") );
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 }
@@ -64,28 +64,28 @@ void CWndElldinsJar::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	m_pFillTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("ElldinImage01.tga") ), 0, TRUE );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pFillTexture, _T("[엘딘의 항아리] 항아리 채우는 텍스쳐 로딩 실패!!."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pFillTexture, _T("[Eldin's Jar] Failed to load jar filling texture!!."))
 
 	LPWNDCTRL pJarSlot( GetWndCtrl( WIDC_STATIC3 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pJarSlot, _T("[엘딘의 항아리] 항아리 슬롯 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( pJarSlot, _T("[Eldin's Jar] Jar slot control pointer is invalid."))
 
 	LPWNDCTRL pJarImage( GetWndCtrl( WIDC_CUSTOM1 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pJarImage, _T("[엘딘의 항아리] 항아리 슬롯 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( pJarImage, _T("[Eldin's Jar] Jar slot control pointer is invalid."))
 
 	LPWNDCTRL p1stPotionSlot( GetWndCtrl( WIDC_STATIC4 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( p1stPotionSlot, _T("[엘딘의 항아리] 포션 1 슬롯 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( p1stPotionSlot, _T("[Eldin's Jar] Potion 1 slot control pointer is invalid."))
 
 	LPWNDCTRL p2ndPotionSlot( GetWndCtrl( WIDC_STATIC5 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2ndPotionSlot, _T("[엘딘의 항아리] 포션 2 슬롯 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2ndPotionSlot, _T("[Eldin's Jar] Potion 2 slot control pointer is invalid."))
 
 	m_pWndButtonOK = static_cast<CWndButton*>( GetDlgItem( WIDC_BUTTON1 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonOK, _T("[엘딘의 항아리] OK 버튼 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonOK, _T("[Eldin's Jar] OK button control pointer is invalid."))
 
 	m_pWndCurrentSavedHP = static_cast<CWndStatic*>( GetDlgItem( WIDC_STATIC7 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndCurrentSavedHP, _T("[엘딘의 항아리] 현재 저장 된 체력 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndCurrentSavedHP, _T("[Eldin's Jar] Currently stored HP control pointer is invalid."))
 
 	m_pWndCanBeMaximumSaveHP = static_cast<CWndStatic*>( GetDlgItem( WIDC_STATIC8 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndCanBeMaximumSaveHP, _T("[엘딘의 항아리] 최대 저장 할 수 있는 체력 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndCanBeMaximumSaveHP, _T("[Eldin's Jar] Max storable HP control pointer is invalid."))
 
 	m_Rect[eSlot::eSlot_Jar]		= pJarSlot->rect;
 	m_Rect[eSlot::eSlot_JarImage]	= pJarImage->rect;
@@ -108,10 +108,10 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 
 	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[엘딘의 항아리] 아이템 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Item pointer is invalid.") );
 	
 	PT_ITEM_SPEC pItemSpec = pItemElem->GetProp();
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[엘딘의 항아리] 아이템 스펙 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item spec pointer is invalid.") );
 	
 	if( pItemSpec->dwItemKind2 != IK2_ELLDINPOTION ||
 		pItemSpec->dwItemKind3 != IK3_SAVEPOTION )
@@ -129,7 +129,7 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 	g_pPlayer->SetRegisterElldinsJarID( m_dwUnSealElldinsJarID );
 
 #ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
-	FLINFO_LOG( PROGRAM_NAME, _T("[엘딘의 항아리] 봉인 된 항아리 등록 : OBJECTID - [ %u ], 이름 - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Sealed jar registered : OBJECTID - [ %u ], name - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
 #endif
 
 	return true;
@@ -152,10 +152,10 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 
 	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[엘딘의 항아리] 아이템 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Item pointer is invalid.") );
 	
 	PT_ITEM_SPEC pItemSpec = pItemElem->GetProp();
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[엘딘의 항아리] 아이템 스펙 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item spec pointer is invalid.") );
 	
 	if( FALSE == pItemSpec->bCanSavePotion )
 		return false;
@@ -191,7 +191,7 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 	}
 
 #ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
-	FLINFO_LOG( PROGRAM_NAME, _T("[엘딘의 항아리] 물약 : OBJECTID - [ %u ], 이름 - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Potion : OBJECTID - [ %u ], name - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
 #endif
 
 	return true;
@@ -260,13 +260,13 @@ bool CWndElldinsJar::FindRegisterUnSealElldinsJar( OBJID dwItemID )
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 	
 	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[엘딘의 항아리] 등록되고 봉인이 해제 된 엘딘의 항아리를 찾을 수 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find a registered, unsealed Eldin's Jar.") );
 
 	m_pUnSealedElldinsJar	= pItemElem;
 	m_dwUnSealElldinsJarID	= pItemElem->m_dwObjId;
 
 #ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
-	FLINFO_LOG( PROGRAM_NAME, _T("[엘딘의 항아리] 등록 된 봉인이 해제 된 항아리 찾음 : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered unsealed jar : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
 }
@@ -281,13 +281,13 @@ bool CWndElldinsJar::FindRegister1stPostion( OBJID dwItemID )
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 	
 	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[엘딘의 항아리] 등록되고 첫번째 물약를 찾을 수 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find the registered first potion.") );
 
 	m_p1stPotion	= pItemElem;
 	m_dw1stPostionID	= pItemElem->m_dwObjId;
 
 #ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
-	FLINFO_LOG( PROGRAM_NAME, _T("[엘딘의 항아리] 등록 된 첫번째 물약 찾음 : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered first potion : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
 }
@@ -302,13 +302,13 @@ bool CWndElldinsJar::FindRegister2ndPostion( OBJID dwItemID )
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 	
 	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[엘딘의 항아리] 등록되고 두번째 물약를 찾을 수 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find the registered second potion.") );
 
 	m_p2ndPotion	= pItemElem;
 	m_dw2ndPostionID	= pItemElem->m_dwObjId;
 
 #ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
-	FLINFO_LOG( PROGRAM_NAME, _T("[엘딘의 항아리] 등록 된 두번째 물약 찾음 : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered second potion : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
 }
@@ -327,7 +327,7 @@ bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eS
 		return false;
 
 	CTexture* pTexture = pItem->GetTexture();
-	FLERROR_ASSERT_LOG_RETURN( pTexture, false, _T("[엘딘의 항아리] 아이템에 텍스쳐 정보가 없습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pTexture, false, _T("[Eldin's Jar] Item has no texture info.") );
 
 	pTexture->Render( p2DRender, m_Rect[eSlotIndex].TopLeft() );
 
@@ -338,7 +338,7 @@ bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eS
 
 		
 		CD3DFont* pFont = p2DRender->GetFont();
-		FLERROR_ASSERT_LOG_RETURN( pFont, false, _T("[엘딘의 항아리] 폰트를 얻어올 수 없음.") );
+		FLERROR_ASSERT_LOG_RETURN( pFont, false, _T("[Eldin's Jar] Cannot get font.") );
 		
 		SIZE StringSize;
 
@@ -389,8 +389,8 @@ bool CWndElldinsJar::DrawTooltip( C2DRender* p2DRender, FLItemElem* pItem, eSlot
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pWndCurrentSavedHP, false, _T("[엘딘의 항아리] 현재 저장 된 체력 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( m_pWndCanBeMaximumSaveHP, false, _T("[엘딘의 항아리] 최대 저장 할 수 있는 체력 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pWndCurrentSavedHP, false, _T("[Eldin's Jar] Currently stored HP window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pWndCanBeMaximumSaveHP, false, _T("[Eldin's Jar] Max storable HP window pointer is invalid.") );
 
 	if( NULL == m_pUnSealedElldinsJar )
 		return false;
@@ -401,7 +401,7 @@ bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 	m_pWndCurrentSavedHP->SetTitle( strCurrentHP );
 
 	PT_ITEM_SPEC pItemSpec = m_pUnSealedElldinsJar->GetProp();
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[엘딘의 항아리] 아이템 속성 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item property pointer is invalid.") );
 
 	CString strMaximumHP( _T("") );
 	strMaximumHP.Format( _T("%d"), pItemSpec->nAdjParamVal[0] );
@@ -419,7 +419,7 @@ bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pFillTexture, false, _T("[엘딘의 항아리] 현재 저장 된 체력 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pFillTexture, false, _T("[Eldin's Jar] Currently stored HP window pointer is invalid.") );
 	
 	//-------------------------------------------------------------------------------
 	// UV calculation formula
@@ -440,9 +440,9 @@ bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 		 return false;
 
 	PT_ITEM_SPEC pItemSpec = m_pUnSealedElldinsJar->GetProp();
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[엘딘의 항아리] 아이템 속성 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item property pointer is invalid.") );
 
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec->nAdjParamVal[0], false, _T("[엘딘의 항아리] 최대 저장량이 0 입니다. 데이터를 확인하세요.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec->nAdjParamVal[0], false, _T("[Eldin's Jar] Max storage is 0. Check the data.") );
 
  	float fCurrentSavedHPPercent = static_cast<float>( ( m_pUnSealedElldinsJar->m_nHitPoint * 100.0f ) / pItemSpec->nAdjParamVal[0] );
 
@@ -472,7 +472,7 @@ bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::CheckEnableOKButton()
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonOK, _T("[엘딘의 항아리] OK 버튼 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonOK, _T("[Eldin's Jar] OK button window pointer is invalid.") );
 
 	if( NULL == m_pUnSealedElldinsJar )
 	{
@@ -497,11 +497,11 @@ void CWndElldinsJar::CheckEnableOKButton()
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::ButtonOK_Process()
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pUnSealedElldinsJar, false, _T("[엘딘의 항아리] 정상적인 상황이 아닙니다 ( 항아리 없음 ).") );
+	FLERROR_ASSERT_LOG_RETURN( m_pUnSealedElldinsJar, false, _T("[Eldin's Jar] Abnormal situation ( no jar ).") );
 
 	if( NULL == m_p1stPotion &&
 		NULL == m_p2ndPotion )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[엘딘의 항아리] 정상적인 상황이 아닙니다 ( 물약이 둘 다 없음 ).") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Eldin's Jar] Abnormal situation ( neither potion present ).") );
 
 	if( m_p1stPotion )
 		g_DPlay.SendFillElldinsJarWithPotion( m_p1stPotion->m_dwObjId, m_pUnSealedElldinsJar->m_dwObjId );	
@@ -520,7 +520,7 @@ bool CWndElldinsJar::ButtonOK_Process()
 //---------------------------------------------------------------------------------------------
 void CWndElldinsJar::OnDraw(C2DRender* p2DRender)
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender, _T("[엘딘의 항아리] 렌더러 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender, _T("[Eldin's Jar] Renderer pointer is invalid.") );
 
 	CheckEnableOKButton();
 	
@@ -572,17 +572,17 @@ BOOL CWndElldinsJar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 //---------------------------------------------------------------------------------------------
 BOOL CWndElldinsJar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	FLERROR_ASSERT_LOG_RETURN( pShortcut, FALSE, _T("[엘딘의 항아리] 단축 아이콘의 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN( pShortcut, FALSE, _T("[Eldin's Jar] Shortcut icon pointer is invalid."))
 
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
-	FLERROR_ASSERT_LOG_RETURN( pWndFrame, FALSE, _T("[엘딘의 항아리] 윈도우 프레임의 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN( pWndFrame, FALSE, _T("[Eldin's Jar] Window frame pointer is invalid."))
 
 	if( pShortcut->m_dwShortcut != SHORTCUT_ITEM &&
 		pWndFrame->GetWndId() != APP_INVENTORY )
 		return FALSE;
 		
 	FLItemElem* pItemElem = static_cast<FLItemElem*>( g_pPlayer->GetItemId( pShortcut->m_dwId ) );
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[엘딘의 항아리] 단축 아이콘 아이템의 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[Eldin's Jar] Shortcut icon item pointer is invalid."))
 
 	bool bResult( true );
 

@@ -140,7 +140,7 @@ void CDPLoginSrvr::OnCreatePlayer( CAr & /*ar*/, DPID dpid, LPBYTE lpBuf, u_long
 	if( g_tSlotActionFlag.bNotCreate == true )
 	{
 		SendError( ERROR_SLOT_DONOT_CREATE, dpid );
-		FLINFO_LOG( PROGRAM_NAME, _T( "해당 서버에서는 캐릭터를 생성할 수 없습니다." ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Characters cannot be created on this server." ) );
 		return;
 	}
 
@@ -156,7 +156,7 @@ void CDPLoginSrvr::OnRemovePlayer( CAr & /*ar*/, DPID dpid, LPBYTE lpBuf, u_long
 	if( g_tSlotActionFlag.bNotDelete == true )
 	{
 		SendError( ERROR_SLOT_DONOT_DELETE, dpid );
-		FLINFO_LOG( PROGRAM_NAME, _T( "해당 서버에서는 캐릭터를 삭제할 수 없습니다." ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Characters cannot be deleted on this server." ) );
 		return;
 	}
 

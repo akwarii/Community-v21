@@ -107,7 +107,7 @@ bool	FLEventArenaStartPos::AddStartPos( const T_EVENT_ARENA_START_POSITION_SPEC*
 		break;
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 Kind 혹은 Team입니다. Kind: %d, Team: %d, WorldID: %d (%f, %f, %f)" ),
+	FLERROR_LOG( PROGRAM_NAME, _T( "Unknown Kind or Team. Kind: %d, Team: %d, WorldID: %d (%f, %f, %f)" ),
 		pStartPos->nStartKind, pStartPos->nTeam,
 		pStartPos->tPosition.dwWorldID, pStartPos->tPosition.tPos.x, pStartPos->tPosition.tPos.y, pStartPos->tPosition.tPos.z );
 
@@ -140,7 +140,7 @@ const T_WORLD_POSITION*	FLEventArenaStartPos::GetStart()	const
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "위치정보가 존재하지 않습니다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Position info does not exist." ) );
 	}
 
 	return pPos;
@@ -165,7 +165,7 @@ const T_WORLD_POSITION*	FLEventArenaStartPos::GetStandby( int nTeam )	const
 		}
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 팀입니다. Team: %d" ), nTeam );
+	FLERROR_LOG( PROGRAM_NAME, _T( "Unknown team. Team: %d" ), nTeam );
 	return NULL;
 }
 
@@ -188,7 +188,7 @@ const T_WORLD_POSITION*	FLEventArenaStartPos::GetFight( int nTeam )	const
 		}
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 팀입니다. Team: %d" ), nTeam );
+	FLERROR_LOG( PROGRAM_NAME, _T( "Unknown team. Team: %d" ), nTeam );
 	return NULL;
 }
 
@@ -230,7 +230,7 @@ const T_EVENT_ARENA_START_POSITION_SPEC*	FLEventArenaStartPos::GetRandPos( const
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "위치정보가 존재하지 않습니다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Position info does not exist." ) );
 	}
 
 	return pSpec;

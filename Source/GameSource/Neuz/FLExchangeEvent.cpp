@@ -81,7 +81,7 @@ bool	FLExchangeEvent::GetResultMsgTextID( DWORD dwMenuID, DWORD dwListNth, TextI
 bool	FLExchangeEvent::GetExchangeItemList( const DWORD dwMenuID, OUT ExchangeItemListMap& mapExchangeItemList )
 {
 	const T_EXCHANGE_DATA* pSetList = m_kExchange.Find( dwMenuID );
-	FLERROR_ASSERT_LOG_RETURN( pSetList, false, _T("[교환 이벤트] MMI에 해당하는 교환 정보를 찾을 수 없습니다. MMI ID - [%u]"), dwMenuID );
+	FLERROR_ASSERT_LOG_RETURN( pSetList, false, _T("[Exchange Event] Cannot find exchange info for MMI. MMI ID - [%u]"), dwMenuID );
 
 	mapExchangeItemList = pSetList->mapExchangeItemList;	
 

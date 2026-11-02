@@ -69,14 +69,14 @@ bool	FLEventArenaGlobal::Build()
 	FLEventArenaSpecLoader kSpecLoader;
 	if( kSpecLoader.Load( m_szConfigFile, &m_kSpec, &m_kTeamManager ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 설정 파일 로드 실패 File: %s" ), m_szConfigFile );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to load Event Arena config file File: %s" ), m_szConfigFile );
 		return false;
 	}
 
 	m_pEventArena = new FLEventArena( &m_kSpec, &m_kTeamManager );
 	if( m_pEventArena == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 생성 실패" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create Event Arena" ) );
 		return false;
 	}
 

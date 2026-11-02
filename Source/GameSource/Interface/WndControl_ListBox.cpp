@@ -528,7 +528,7 @@ int CWndListBox::SetCurSel(int nSelect)
 		return m_nCurSelect;
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "범위 넘어섬 %d" ), nSelect );
+	FLERROR_LOG( PROGRAM_NAME, _T( "Out of range %d" ), nSelect );
 
 	return 0;
 }
@@ -901,7 +901,7 @@ void CWndComboListBox::LoadBackgroundTexture()
 		strTexture.Format( _T("WndEditTile%02d.tga"), nIndex );
 		
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[윈도우 콤보박스] 배경 텍스쳐 생성 실패 - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture );	
 		strTexture = _T("");
 	}	
 }
@@ -960,7 +960,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[윈도우 콤보 리스트 박스] 배경 텍스쳐 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo List Box] Background texture pointer is invalid.") );	
 
 	CRect rtRect = GetWindowRect();
 	

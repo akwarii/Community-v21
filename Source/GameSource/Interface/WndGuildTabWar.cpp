@@ -69,12 +69,12 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 			dwEnemyLogo = pEnemyGuild->m_dwLogo;		// Read the enemy guild's logo.
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "적길드를 찾을수 없음." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Enemy guild not found." ) );
 			return;
 		}
 	} else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "적길드를 찾을수 없음." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Enemy guild not found." ) );
 		return;
 	}
 	

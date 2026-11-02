@@ -909,11 +909,11 @@ void CWndGuideTextMgr::OnInitialUpdate()
 	m_bVisible = FALSE;
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[윈도우 가이드 텍스트 메니져] 윈도우 텍스트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Window Guide Text Manager] Window text pointer is invalid.") );
 	m_Rect[0] = pWndText->GetWndRect();
 
 	CWndButton* pWndButtonBack = (CWndButton*)GetDlgItem( WIDC_BACK );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonBack, _T("[윈도우 가이드 텍스트 메니져] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonBack, _T("[Window Guide Text Manager] Window button pointer is invalid.") );
 	pWndButtonBack->SetVisible(FALSE);		
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -922,7 +922,7 @@ void CWndGuideTextMgr::OnInitialUpdate()
 	m_Rect[1] = pWndButtonBack->GetWndRect();
 
 	CWndButton* pWndButtonNext = (CWndButton*)GetDlgItem( WIDC_NEXT );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonNext, _T("[윈도우 가이드 텍스트 메니져] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonNext, _T("[Window Guide Text Manager] Window button pointer is invalid.") );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		pWndButtonNext->SetTitle( prj.GetText( TID_MMI_INFOPANGTIP_BUTTON01 ) );
@@ -931,7 +931,7 @@ void CWndGuideTextMgr::OnInitialUpdate()
 	m_Rect[3] = GetWndRect();
 
 	CWndButton* pWndButtonClose = ( CWndButton* )GetDlgItem( WIDC_CLOSE );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonClose, _T("[윈도우 가이드 텍스트 메니져] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonClose, _T("[Window Guide Text Manager] Window button pointer is invalid.") );
 
 	m_rectCloseButton = pWndButtonClose->GetWndRect();
 

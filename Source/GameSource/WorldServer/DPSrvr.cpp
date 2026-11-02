@@ -950,7 +950,7 @@ void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 		// Item drop prohibited in event arena
 		if( g_pEventArenaGlobal->IsArenaChannel() )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 아이템 드랍 금지 User: %s" ), pUser->GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Event Arena item drop prohibited User: %s" ), pUser->GetName() );
 			return;
 		}
 		//////////////////////////////////////////////////////////////////////////
@@ -1182,7 +1182,7 @@ void CDPSrvr::OnRevivalLodelight( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidU
 {
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 부활을 할 수 없습니다" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot resurrect in the Event Arena" ) );
 		return;
 	}
 }
@@ -1988,7 +1988,7 @@ void CDPSrvr::OnDuelRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( g_pEventArenaGlobal->IsArenaChannel() )	// Duel not allowed in event arena
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 듀얼이 불가능 합니다. User: %s" ), pUser->GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Duels are not allowed in the Event Arena. User: %s" ), pUser->GetName() );
 			return;
 		}
 
@@ -2049,7 +2049,7 @@ void CDPSrvr::OnDuelYes( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		if( g_pEventArenaGlobal->IsArenaChannel() )	// Duel not allowed in event arena
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 듀얼이 불가능 합니다. User: %s" ), pSrc->GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Duels are not allowed in the Event Arena. User: %s" ), pSrc->GetName() );
 			return;
 		}
 
@@ -2163,14 +2163,14 @@ void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, L
 			CParty* pSrcParty = g_PartyMng.GetParty( pSrc->m_idparty );		// Get the requester's party
 			if( pSrcParty == NULL || pSrcParty->IsLeader( pSrc->m_idPlayer ) == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "신청자 파티 읽기 실패 %d %s" ), pSrc->m_idparty, pSrc->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read applicant party %d %s" ), pSrc->m_idparty, pSrc->GetName() );
 				return;
 			}
 			CParty *pDstParty = g_PartyMng.GetParty( pDst->m_idparty );		// Get the challenged player's party.
 			//			if( pDstParty == NULL || pDstParty->IsMember( pDst->m_idPlayer ) == FALSE )
 			if( pDstParty == NULL || pDstParty->IsLeader( pDst->m_idPlayer ) == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "상대 파티 읽기 실패 %d %s" ), pDst->m_idparty, pDst->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read opponent party %d %s" ), pDst->m_idparty, pDst->GetName() );
 				return;
 			}
 
@@ -3591,7 +3591,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "길드 은행 아이템 시리얼넘버가 초기화 되어있지 않습니다" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
 				return;
 			}
 
@@ -4025,7 +4025,7 @@ void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "길드 은행 아이템 시리얼넘버가 초기화 되어있지 않습니다" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
 				return;
 			}
 
@@ -10497,7 +10497,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나에서는 길드초대를 할 수 없습니다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot invite to a guild in the Event Arena." ) );
 		return FALSE;
 	}
 
@@ -12336,7 +12336,7 @@ void CDPSrvr::OnTeleportToHeavenTower( CAr & ar, DPID dpidCache, DPID dpidUser, 
 		break;
 
 	default :
-		FLERROR_LOG( PROGRAM_NAME, _T( "잘못된 층 : %d, Name = %s" ), nFloor, pUser->GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Invalid floor : %d, Name = %s" ), nFloor, pUser->GetName() );
 		return;
 	}
 

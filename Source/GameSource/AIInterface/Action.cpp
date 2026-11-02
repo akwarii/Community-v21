@@ -154,7 +154,7 @@ void	CAction::ClearState( void )
 	
 	if( m_dwState )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "아직도 뭔가 클리어되지 않은 값이 있다. %08x, %08x" ), dwState, m_dwState );
+		FLERROR_LOG( PROGRAM_NAME, _T( "There is still a value that has not been cleared. %08x, %08x" ), dwState, m_dwState );
 		m_dwState = 0; 
 	}
 }

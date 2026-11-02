@@ -34,7 +34,7 @@ LPSKILL CMover::GetSkill( int /*nType*/, int nIdx )
 	// If nType == 1, license skill 
 	if( nIdx >= MAX_SKILL_JOB )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s nId = %d 범위를 벗어남" ), m_szName, nIdx );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s nId = %d out of range" ), m_szName, nIdx );
 		nIdx = 0;
 	}
 	return &m_aJobSkill[ nIdx ];
@@ -1784,11 +1784,11 @@ BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tm
 			return FALSE;		// Immune to poison.
 		SetDestParam( DST_CHRSTATE, CHS_POISON, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 독효과의 지속시간이 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s poison effect duration is not specified" ), GetName() );
 		if( tmUnit == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 독효과의 tick 시간이 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s poison effect tick time is not specified" ), GetName() );
 		if( wDamage == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 독효과의 틱당 데미지가 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s poison effect damage per tick is not specified" ), GetName() );
 		
 		m_wPoisonCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );			// 1/1000
 		m_wPoisonDamage = wDamage;
@@ -1820,7 +1820,7 @@ BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 		SetDestParam( DST_ADJ_HITRATE, nAdjHitRate, NULL_CHGPARAM );
 		m_wDarkCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );
 		if( nAdjHitRate == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 어둠효과의 명중률 수정치가 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s darkness effect hit rate modifier is not specified" ), GetName() );
 		m_wDarkVal = static_cast< short >( nAdjHitRate );
 	} else
 	{
@@ -1849,11 +1849,11 @@ BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD 
 		
 		SetDestParam( DST_CHRSTATE, CHS_BLEEDING, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 출혈효과의 지속시간이 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect duration is not specified" ), GetName() );
 		if( tmUnit == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 출혈효과의 tick 시간이 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect tick time is not specified" ), GetName() );
 		if( wDamage == -1 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 출혈효과의 틱당 데미지가 지정되지 않음" ), GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect damage per tick is not specified" ), GetName() );
 		
 		m_wBleedingCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );			// 1/1000
 		m_wBleedingDamage = wDamage;
@@ -2871,7 +2871,7 @@ int CMover::GetResistSpell( int nDestParam )
 {
 	MoverProp *pProp = GetProp();
 	if( pProp == NULL )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%d 프로퍼티 읽기 실패" ), GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property %d" ), GetName() );
 
 	int		nResist = 0;
 
@@ -2883,7 +2883,7 @@ int CMover::GetResistSpell( int nDestParam )
 	case DST_RESIST_EARTH:			nResist = pProp->nResistEarth;		break;
 	case DST_RESIST_WIND:			nResist = pProp->nResistWind;		break;
 	default:
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 파라메터 잘못됨 %d" ), GetName(), nDestParam );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s invalid parameter %d" ), GetName(), nDestParam );
 		break;
 	}
 	return GetParam( nDestParam, nResist );

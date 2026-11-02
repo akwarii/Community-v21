@@ -35,7 +35,7 @@ void CTextureMng::Invalidate()
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[텍스쳐 메니져] 텍스쳐 포인터가 유효하지 않습니다 : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
 
 		pTexture->Invalidate();
 	}
@@ -55,7 +55,7 @@ BOOL CTextureMng::DeleteDeviceObjects()
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[텍스쳐 메니져] 텍스쳐 포인터가 유효하지 않습니다 : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
 
 		SAFE_DELETE( pTexture );
 		(*i).second = NULL;
@@ -84,7 +84,7 @@ BOOL CTextureMng::LoadDefaultTexture()
 	strFullPath += _T("HyperlinkUserMark.bmp");
 
 	m_pDefaultTexture = new CTexture();
-	FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[텍스쳐 메니져] 기본 텍스쳐 할당 실패.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[Texture Manager] Failed to allocate default texture.") );
 
 	if( m_pDefaultTexture->LoadTexture( g_Neuz.m_pd3dDevice, strFullPath.c_str(), 0XFF000000, FALSE ) )
 	{
@@ -95,14 +95,14 @@ BOOL CTextureMng::LoadDefaultTexture()
 		else
 		{
 			SAFE_DELETE( m_pDefaultTexture );
-			FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[텍스쳐 메니져] 텍스쳐 삽입에 실패하였습니다 : [%s]"), strFullPath.c_str() );
+			FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[Texture Manager] Failed to insert texture : [%s]"), strFullPath.c_str() );
 		}
 	}
 	else
 	{
 		SAFE_DELETE( m_pDefaultTexture );
 		m_vecLoadFailedFileName.push_back( strFullPath );
-		FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[텍스쳐 메니져] 텍스쳐 볼러오기를 실패하였습니다 : [%s]"), strFullPath.c_str() );
+		FLERROR_ASSERT_LOG_RETURN( m_pDefaultTexture, FALSE, _T("[Texture Manager] Failed to load texture : [%s]"), strFullPath.c_str() );
 	}
 
 	return TRUE;
@@ -145,7 +145,7 @@ CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileNa
 	if( mapTexItor != m_mapTexture.end() )
 	{
 		pTexture = (*mapTexItor).second;
-		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[텍스쳐 메니져] 텍스쳐를 찾았으나 포인터가 유효하지 않습니다 : [%s]"), pFileName );
+		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Texture found but pointer is invalid : [%s]"), pFileName );
 		
 		return pTexture;
 	}
@@ -154,7 +154,7 @@ CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileNa
 		return NULL;
 
 	pTexture = new CTexture();
-	FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[텍스쳐 메니져] 텍스쳐 할당 실패.") );
+	FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Failed to allocate texture.") );
 
 	if( pTexture->LoadTexture( pd3dDevice, pFileName, d3dKeyColor, bMyLoader ) )
 	{
@@ -165,14 +165,14 @@ CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileNa
 		else
 		{
 			SAFE_DELETE( pTexture );
-			FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[텍스쳐 메니져] 텍스쳐 삽입에 실패하였습니다 : [%s]"), pFileName );
+			FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Failed to insert texture : [%s]"), pFileName );
 		}
 	}
 	else
 	{
 		SAFE_DELETE( pTexture );
 		m_vecLoadFailedFileName.push_back( pFileName );
-		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[텍스쳐 메니져] 텍스쳐 볼러오기를 실패하였습니다 : [%s]"), pFileName );
+		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Failed to load texture : [%s]"), pFileName );
 	}
 
 	return NULL;
@@ -228,7 +228,7 @@ BOOL CTextureMng::SetInvalidate(LPDIRECT3DDEVICE9 pd3dDevice)
 	for( MapTexItor i = m_mapTexture.begin(); i != m_mapTexture.end(); ++i )
 	{
 		CTexture* pTexture = ((*i).second);
-		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[텍스쳐 메니져] 텍스쳐 포인터가 유효하지 않습니다 : [%s]"), (*i).first );
+		FLERROR_ASSERT_LOG_DO( pTexture, continue, _T("[Texture Manager] Texture pointer is invalid : [%s]"), (*i).first );
 
 		pTexture->SetInvalidate(pd3dDevice);
 	}
@@ -249,7 +249,7 @@ CTexture* CTextureMng::GetAt( LPCTSTR pFileName )
 	if( mapTexItor != m_mapTexture.end() )
 	{
 		CTexture* pTexture = (*mapTexItor).second;
-		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[텍스쳐 메니져] 텍스쳐 얻기 실패하였습니다 : [%s]"), pFileName );
+		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Failed to get texture : [%s]"), pFileName );
 
 		return (*mapTexItor).second;
 	}

@@ -149,7 +149,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 				if( bFindEnd == FALSE )
 				{
-					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : /* 주석의 끝이 없습니다 ]", m_szPath, uBeginLine );	
+					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : End of /* comment not found ]", m_szPath, uBeginLine );	
 					DEBUG_BREAK;
 					return false;
 				}
@@ -167,7 +167,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 			{
 				if( m_pBuffer[ m_uCurser ] == '\n ')
 				{
-					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : 문자열 사이에는 개행 문자가 올 수 없습니다. ]", m_szPath, m_uLine );	
+					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Newline character not allowed within a string. ]", m_szPath, m_uLine );	
 					DEBUG_BREAK;
 					return false;
 				}
@@ -185,7 +185,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 				++m_uCurser;
 			}
 
-			FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : 문자열 종료 마크가 없습니다. ]", m_szPath, m_uLine );	
+			FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : String end mark not found. ]", m_szPath, m_uLine );	
 			DEBUG_BREAK;
 			return false;
 		}
@@ -230,7 +230,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 			if( ::isdigit( m_pBuffer[ m_uCurser ] ) == 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : HEX가 아닙니다]", m_szPath, m_uLine );	
+				FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Not a HEX value]", m_szPath, m_uLine );	
 				DEBUG_BREAK;
 				return false;
 			}
@@ -304,7 +304,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 			return true;
 		}
 
-		FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : 쓰일수 없는 문자 입니다(%c). ]", m_szPath, m_uLine, c );	
+		FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Unusable character (%c). ]", m_szPath, m_uLine, c );	
 		DEBUG_BREAK;
 		return false;
 		//++m_uCurser;

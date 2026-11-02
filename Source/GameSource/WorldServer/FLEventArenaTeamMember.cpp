@@ -121,7 +121,7 @@ bool	FLEventArenaTeamMember::CallDeathNPC( DWORD dwNPCID, const FLEventArenaSpec
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "NPC 생성 실패 NPC: %u, User: %s, World: %u (%f, %f, %f) Layer: %d" ),
+			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create NPC NPC: %u, User: %s, World: %u (%f, %f, %f) Layer: %d" ),
 				dwNPCID, m_pUser->GetName(), tPos.dwWorldID, tPos.tPos.x, tPos.tPos.y, tPos.tPos.z, m_pUser->GetLayer() );
 
 			return false;

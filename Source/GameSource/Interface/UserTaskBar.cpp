@@ -244,9 +244,9 @@ bool	CUserTaskBar::SetNextSkill( FLWSUser *pUser )
 			m_nActionPoint = nAP;
 			pUser->AddSetActionPoint( nAP );		// Update action points on the client.
 			OBJID idTarget = pUser->m_idSetTarget;
-			FLTRACE_LOG( PROGRAM_NAME, _T( "다음스킬사용 시도%d, " ), pShortcut->m_dwId );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "Next skill use attempt %d, " ), pShortcut->m_dwId );
 			if( pUser->CMD_SetUseSkill( idTarget, pShortcut->m_dwId, SUT_QUEUEING ) == 0 ) {		// Set the command to execute. A command combining move + skill use.
-				FLTRACE_LOG( PROGRAM_NAME, _T( "다음스킬사용 실패 %d, " ), pShortcut->m_dwId );
+				FLTRACE_LOG( PROGRAM_NAME, _T( "Next skill use failed %d, " ), pShortcut->m_dwId );
 				return SetNextSkill( pUser );	// If skill use failed, move on to use the next skill.
 			}
 			return true;

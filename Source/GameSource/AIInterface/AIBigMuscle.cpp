@@ -191,7 +191,7 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 		{
 			// Give up target
 #ifdef __INTERNALSERVER
-			FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "LastAtker(%s)가 너무 멀어서(%5.2f) 타겟포기함" ), pLastAttacker->GetName(), sqrt(fDistSq) );
+			FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "LastAtker(%s) is too far (%5.2f), giving up target" ), pLastAttacker->GetName(), sqrt(fDistSq) );
 #endif
 			
 			m_idLastAttacker = NULL_ID;
@@ -285,14 +285,14 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 				if( pTarget )
 					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), pTarget->GetName() );
 				else
-					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), _T( "없음" ) );
+					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), _T( "None" ) );
 			}
 			else
 			{
 				if( pTarget )
-					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "없음." ), pTarget->GetName() );
+					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "None." ), pTarget->GetName() );
 				else
-					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "없음." ), _T( "없음" ) );
+					FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "None." ), _T( "None" ) );
 			}
 
 		}
@@ -495,10 +495,10 @@ BOOL CAIBigMuscle::MoveProcessRage()
 				CString strType;
 				switch( m_nAttackType )
 				{
-				case CAT_NORMAL:		strType = "기본";	break;
-				case CAT_QUAKE_ONE:		strType = "두손내려침-광역";	break;
-				case CAT_QUAKEDOUBLE:		strType = "두손내려침";	break;
-				case CAT_NORMAL2:		strType = "한손 내려침";	break;
+				case CAT_NORMAL:		strType = "Basic";	break;
+				case CAT_QUAKE_ONE:		strType = "Two-hand slam - area";	break;
+				case CAT_QUAKEDOUBLE:		strType = "Two-hand slam";	break;
+				case CAT_NORMAL2:		strType = "One-hand slam";	break;
 				}
 				FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "AtkType:%s Dist:%5.2f" ), strType, sqrt(fDistSq) );
 			}

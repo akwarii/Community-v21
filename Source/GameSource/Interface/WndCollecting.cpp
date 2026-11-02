@@ -398,7 +398,7 @@ BOOL CCollectingWnd::Process()
 BOOL CCollectingWnd::SetButtonCaption(bool bIsStart)
 {
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
-	FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[윈도우 채집] 버튼 윈도우 포인터가 유효하지 않습니다.") );		
+	FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[Window Gathering] Button window pointer is invalid.") );		
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{

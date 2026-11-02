@@ -933,7 +933,7 @@ AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine, DWORD dwLevel )
 
 	if( nskillIndex < 0 || nskillIndex >= m_aPropAddSkill.GetSize() )	
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범. %d" ), nskillIndex );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access. %d" ), nskillIndex );
 		return 0;
 	}
 
@@ -1018,7 +1018,7 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 		script.GetToken();  
 		script.GetToken();  
 		if( strlen(script.m_mszToken) >= sizeof(MotionProp.szIconName) )
-			FLERROR_LOG( PROGRAM_NAME, _T( "메모리침범. %s 버퍼크기(%d), 스트링길이(%d)" ), script.m_mszToken, sizeof(MotionProp.szIconName), strlen(script.m_mszToken) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Memory overrun. %s buffer size (%d), string length (%d)" ), script.m_mszToken, sizeof(MotionProp.szIconName), strlen(script.m_mszToken) );
 
 		FLStrcpy( MotionProp.szIconName, _countof( MotionProp.szIconName ), script.m_mszToken );
 		script.GetToken();  
@@ -1545,7 +1545,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s가 존재하지 않음" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s does not exist" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
 					}
 					szLinkCharNum++;
 					script.GetToken(); // , or )
@@ -1582,7 +1582,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondNotItem 범위 초과(0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondNotItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
 					}
 					script.GetToken(); // ,
 					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nSex = static_cast< char >( nSex );
@@ -1669,7 +1669,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondItem 범위 초과(0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
 					}
 					script.GetToken(); // ,
 					aBeginCondItem[ nBeginCondItemNum ].m_nSex = static_cast< char >( nSex );
@@ -1711,7 +1711,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginSetAddItem Idx 값 범위 초과(0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginSetAddItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
 					}
 					script.GetToken(); // ,
 					propQuest.m_nBeginSetAddItemIdx[nIdx] = script.GetNumber();
@@ -1830,7 +1830,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondOneItem 범위 초과(0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondOneItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
 					}
 					script.GetToken(); // ,
 
@@ -1863,7 +1863,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondItem 범위 초과(0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
 					}
 					script.GetToken(); // ,
 
@@ -1901,7 +1901,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx >= MAX_QUEST_KILL_NPC_COUNT )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondKillNPC에서 Idx 값 범위 초과:[%d], MAX:[%d]" )
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) Idx value out of range in SetEndCondKillNPC:[%d], MAX:[%d]" )
 							, lpszFileName, script.GetLineNum(), nIdx, MAX_QUEST_KILL_NPC_COUNT ); 
 					}
 					script.GetToken(); // ,
@@ -2025,7 +2025,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						}
 						else
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s가 존재하지 않음" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s does not exist" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
 						}
 						szEndCondCharNum++;
 						script.GetToken(); // , or )
@@ -2076,7 +2076,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetParam Idx 값 범위 초과(0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetParam Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
 					}
 					script.GetToken(); // ,
 					propQuest.m_nParam[ nIdx ] = script.GetNumber();
@@ -2105,7 +2105,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDlgRewardItem Idx 값 범위 초과(0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDlgRewardItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
 					}
 					script.GetToken(); // ,
 					propQuest.m_nDlgRewardItemIdx[ nIdx ] = script.GetNumber();
@@ -2314,7 +2314,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 7 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndRemoveItem Idx 값 범위 초과(0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndRemoveItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
 					}
 					script.GetToken(); // ,
 					propQuest.m_dwEndRemoveItemIdx[ nIdx ] = static_cast< DWORD >( script.GetNumber() );
@@ -2394,7 +2394,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( string.GetLength() < 64 )
 						FLStrcpy( propQuest.m_szPatrolZoneName, _countof( propQuest.m_szPatrolZoneName ), string );
 					else
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName 스트링 64바이트 초과" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName string exceeds 64 bytes" ), lpszFileName, script.GetLineNum() ); 
 				}
 				else if( script.Token == "SetHeadQuest" )
 				{
@@ -2490,7 +2490,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 							if( string.GetLength() < 512 ) // 255 because of null
 								FLStrcpy( pQuestState->m_szDesc, _countof( pQuestState->m_szDesc ), string );
 							else
-								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) LoadPropQuest의 SetDesc 길이 초과" ), lpszFileName, script.GetLineNum() ); 
+								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDesc length exceeded in LoadPropQuest" ), lpszFileName, script.GetLineNum() ); 
 
 						}
 						else if( script.Token == "SetCond" )
@@ -2721,7 +2721,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		MoverProp* pProp = GetMoverProp( nVal );
 		if(pProp == NULL)
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "MoverAddProp에서 존재해야될 base Property %s가 없다. %s" ), script.Token );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "Base property %s that must exist in MoverAddProp is missing. %s" ), script.Token );
 			continue;
 		}
 
@@ -2758,7 +2758,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				BOOL bRet = LoadPropMoverEx_AI( szFileName, script, nVal );
 				if ( bRet == FALSE )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s : MoverID %s(%d)의 AI{} 블럭 읽기 실패" ), szFileName, pProp->szName, nVal );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s : failed to read AI{} block of MoverID %s(%d)" ), szFileName, pProp->szName, nVal );
 					return FALSE;
 				}
 			}
@@ -2813,7 +2813,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				pProp->m_nAttackFirstRange  = static_cast< short >( script.GetNumber() );
 
 				if( pProp->m_nAttackFirstRange > 100 || pProp->m_nAttackFirstRange <= 0 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "LoadPropMoverEx::m_nAttackFirstRange 이상:%d" ), pProp->m_nAttackFirstRange );
+					FLERROR_LOG( PROGRAM_NAME, _T( "LoadPropMoverEx::m_nAttackFirstRange exceeded:%d" ), pProp->m_nAttackFirstRange );
 			}
 			else if(script.Token == "SetEvasion")
 			{
@@ -2934,7 +2934,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				script.GetToken();	// (
 				di.dwIndex	= script.GetNumber();	// specific item index
 				if( di.dwIndex == 0 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s : %s가 defineItem.h에 정의되지 않았음" ), szFileName, script.token );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s : %s is not defined in defineItem.h" ), szFileName, script.token );
 				FLASSERT( di.dwIndex != 0 );
 				script.GetToken();	// ,
 				di.dwProbability	= script.GetNumber();	// probability
@@ -3066,7 +3066,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 #ifdef _DEBUG
 		if( m_mapCharacter.Lookup( strName, (void*&)lpCharacter ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s에서 동일한 %s 발견" ), szFileName, strName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Same %s found in %s" ), szFileName, strName );
 		}
 #endif
 		m_mapCharacter.SetAt( strName, lpCharacter);
@@ -3567,9 +3567,9 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 #else
 			if( j != 6 )
 #endif
-				FLERROR_LOG( PROGRAM_NAME, _T( "expUpitem 블럭의 데이타 열개수가 맞지 않다. %d" ), j );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Column count of expUpitem block data does not match. %d" ), j );
 			if( i != _MAX_ENCHANT_LEVEL + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "expUpitem 블럭의 데이타 행개수가 맞지 않다. %d" ), j );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Row count of expUpitem block data does not match. %d" ), j );
 
 
 		} // expUpitem
@@ -4532,7 +4532,7 @@ void CSetItemFinder::AddSetItem( CSetItem* pSetItem )
 	bool	bResult	= m_mapSetId.insert( std::map<int, CSetItem*>::value_type( pSetItem->m_nId, pSetItem ) ).second;
 	if( !bResult )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "[세트 아이템] 세트 아이템 등록 실패. 아이디 중복입니다 ID - [%u]" ), pSetItem->m_nId );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "[Set Item] Failed to register set item. Duplicate ID - [%u]" ), pSetItem->m_nId );
 		SAFE_DELETE( pSetItem );
 		return;
 	}
@@ -4540,7 +4540,7 @@ void CSetItemFinder::AddSetItem( CSetItem* pSetItem )
 	{
 		bResult	= m_mapItemId.insert( std::map<DWORD, CSetItem*>::value_type( pSetItem->m_adwItemId[i], pSetItem ) ).second;
 		if( !bResult )
-			FLTRACE_LOG( PROGRAM_NAME, _T( "[세트 아이템] 세트 아이템(파트) 등록 실패. 이미 등록되어 있는 아이템이 있습니다. ID - [%u], 세트이름 - [%s]" ), pSetItem->m_adwItemId[i], pSetItem->m_pszString );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "[Set Item] Failed to register set item (part). An item is already registered. ID - [%u], Set name - [%s]" ), pSetItem->m_adwItemId[i], pSetItem->m_pszString );
 	}
 }
 
@@ -4862,7 +4862,7 @@ JobProp* CProject::GetJobProp( int nIndex )
 {
 	if( nIndex < 0 || nIndex >= MAX_JOB )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범. %d" ), nIndex );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access. %d" ), nIndex );
 		return NULL;
 	}
 	return &m_aPropJob[nIndex];
@@ -4875,8 +4875,8 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
 #ifdef __CLIENT
-		MessageBox( g_Neuz.GetSafeHwnd(), "프로퍼티 읽기실패 : Enchant", "프리프", MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 읽기실패 : Enchant" ) );
+		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Enchant", "Flyff", MB_OK );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property : Enchant" ) );
 #endif //__CLIENT
 		return FALSE;
 	}
@@ -4937,8 +4937,8 @@ BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
 #ifdef __CLIENT
-		MessageBox( g_Neuz.GetSafeHwnd(), "프로퍼티 읽기실패 : Job", "프리프", MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 읽기실패 : Job" ) );
+		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Job", "Flyff", MB_OK );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property : Job" ) );
 #endif //__CLIENT
 		return FALSE;
 	}
@@ -4982,8 +4982,8 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
 #ifdef __CLIENT
-		MessageBox( g_Neuz.GetSafeHwnd(), "프로퍼티 읽기실패 : Ctrl", "프리프", MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 읽기실패 : Ctrl" ) );
+		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Ctrl", "Flyff", MB_OK );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property : Ctrl" ) );
 #endif //__CLIENT
 		return FALSE;
 	}
@@ -4998,7 +4998,7 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 	{
 		ctrlProp.dwID = i;    
 		if( i <= 0 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s 읽다가 ID가 %d이나왔다. 마지막으로 읽은것 %s" ), lpszFileName, i, szTemp );
+			FLERROR_LOG( PROGRAM_NAME, _T( "While reading %s, ID %d appeared. Last read: %s" ), lpszFileName, i, szTemp );
 		scanner.GetToken();
 		//FLTRACE_LOG( PROGRAM_NAME, _T( "PropCtrl = %d, %s" ), i, scanner.token );
 		FLStrcpy( ctrlProp.szName, _countof( ctrlProp.szName ), scanner.token );
@@ -5338,7 +5338,7 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 #endif
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "itemkind오류 %d, %d" ), pItemProp->dwItemKind3, nOption );
+	FLERROR_LOG( PROGRAM_NAME, _T( "itemkind error %d, %d" ), pItemProp->dwItemKind3, nOption );
 	return 0;
 }
 

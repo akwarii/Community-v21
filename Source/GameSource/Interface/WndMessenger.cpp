@@ -929,7 +929,7 @@ void CWndInstantMsg::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 	PLAYSND( SND_INF_MESSENGERRING );
 	
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[인스턴스 메시지] 텍스트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
 
 	m_strMessage = lpszMessage;
 
@@ -953,7 +953,7 @@ void CWndInstantMsg::AddMessageJoin( LPCTSTR lpszJoinName )
 	PLAYSND( SND_INF_MESSENGERRING );
 
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[인스턴스 메시지] 텍스트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
 	
 	CString strMessage( _T("") );
 	strMessage.Format( _T("%s%s\n"), lpszJoinName, prj.GetText(TID_GAME_LOGIN) );
@@ -975,7 +975,7 @@ void CWndInstantMsg::AddPostMessage( LPCTSTR lpszSendName )
 	PLAYSND( SND_INF_MESSENGERRING );
 	
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[인스턴스 메시지] 텍스트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
 
 	pWndText->AddString( lpszSendName, pFontColorWndInstatnMsg->m_stMessage.GetFontColor() );
 	m_timer.Reset();

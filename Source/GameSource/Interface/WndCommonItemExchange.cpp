@@ -56,7 +56,7 @@ CWndCommonItemExchange::~CWndCommonItemExchange()
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchange::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,	FALSE, _T("[범용 아이템 교환 창] 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,	FALSE, _T("[Generic Item Exchange Window] Window ID is invalid.") );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -71,10 +71,10 @@ void CWndCommonItemExchange::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	m_pWndDescription = ( static_cast<CWndText*>( GetDlgItem( WIDC_TEXT1 ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndDescription, _T("[범용 아이템 교환 창] 텍스트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndDescription, _T("[Generic Item Exchange Window] Text control pointer is invalid.") );
 
 	m_pWndExchangeList = ( static_cast<CWndListBox*>( GetDlgItem( WIDC_LISTBOX1 ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndExchangeList, _T("[범용 아이템 교환 창] 리스트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndExchangeList, _T("[Generic Item Exchange Window] List pointer is invalid.") );
 	
 	if( m_pWndExchangeList )
 	{
@@ -103,7 +103,7 @@ void CWndCommonItemExchange::OnInitialUpdate()
 bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 {
 	if( -1 == dwMMIDefineIndex )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창] MMI 인덱스 정보가 올바르지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] MMI index info is incorrect.") );
 	
 	m_dwMMIDefineIndex = dwMMIDefineIndex;
 
@@ -124,12 +124,12 @@ bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::SetDescriptionString()
 {
-	FLERROR_ASSERT_LOG_RETURN( g_pExchangeEvent, false, _T("[범용 아이템 교환 창] 교환 스크립트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( g_pExchangeEvent, false, _T("[Generic Item Exchange Window] Exchange script pointer is invalid.") );
 
 	TextIDVec vecDescTextID;
 
 	if( false == g_pExchangeEvent->GetDescriptionTextID( m_dwMMIDefineIndex, &vecDescTextID ) )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창] 교환 설명 리스트 얻기를 실패하였습니다.  MMI ID - [ %u ]"), m_dwMMIDefineIndex );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] Failed to get exchange description list.  MMI ID - [ %u ]"), m_dwMMIDefineIndex );
 
 	m_nTotalDescPageCount = vecDescTextID.size();
 	
@@ -145,7 +145,7 @@ bool CWndCommonItemExchange::SetDescriptionString()
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T("[범용 아이템 교환 창] 다음 설명 페이지 버튼 컨트롤 포인터가 유효하지 않습니다.") );		
+			FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );		
 			FLASSERT( NULL );
 		}
 	}
@@ -166,12 +166,12 @@ bool CWndCommonItemExchange::SetDescriptionString()
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CreateExchangeItemList()
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pWndExchangeList, false, _T("[범용 아이템 교환 창] 교환 아이템 리스트 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pWndExchangeList, false, _T("[Generic Item Exchange Window] Exchange item list window pointer is invalid.") );
 
 	m_mapExchangeItem.clear();
 
 	if( false == g_pExchangeEvent->GetExchangeItemList( m_dwMMIDefineIndex, m_mapExchangeItem ) )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창] 교환 아이템 리스트 정보를 얻어 올 수 없습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] Cannot get exchange item list info.") );
 
 	m_pWndExchangeList->ResetContent();
 	
@@ -181,10 +181,10 @@ bool CWndCommonItemExchange::CreateExchangeItemList()
 		T_EXCHANGE_ITEM_LIST stData( Iter->second );
 
 		if( stData.mapConditionItem.empty() )
-			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[범용 아이템 교환 창] 필요 아이템 목록 비어 있습니다!! ID - [%u]."), Iter->first );
+			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[Generic Item Exchange Window] Required item list is empty!! ID - [%u]."), Iter->first );
 			
 		if( stData.mapPaymentItem.empty() )
-			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[범용 아이템 교환 창] 보상 아이템 목록 비어 있습니다!! ID - [%u]."), Iter->first );
+			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[Generic Item Exchange Window] Reward item list is empty!! ID - [%u]."), Iter->first );
 
 		if( stData.mapConditionItem.size() > m_byConditionItemMaxCount )
 			m_byConditionItemMaxCount = stData.mapConditionItem.size();
@@ -365,7 +365,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 		const	T_EXCHANGE_ITEM stData( pos->second );
 
 		const PT_ITEM_SPEC pCondItemProp = g_xSpecManager->GetSpecItem( stData.dwItemID );
-		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[범용 아이템 교환 창] 교환 필요 아이템 속성을 얻어 올 수 없습니다. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwItemID );
+		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[Generic Item Exchange Window] Cannot get required exchange item attributes. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwItemID );
 
 		CTexture* pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pCondItemProp->szIcon ), WNDCOLOR_DEFAULT_KEY );
 		if( pTexture )
@@ -462,7 +462,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 		const T_EXCHANGE_ITEM	stData( pos->second );
 		const PT_ITEM_SPEC		pCondItemProp( g_xSpecManager->GetSpecItem( stData.dwItemID ) );
 
-		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[범용 아이템 교환 창] 교환 필요 아이템 속성을 얻어 올 수 없습니다. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwItemID );
+		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[Generic Item Exchange Window] Cannot get required exchange item attributes. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwItemID );
 
 		CTexture* pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pCondItemProp->szIcon ), WNDCOLOR_DEFAULT_KEY );
 		if( pTexture )
@@ -712,7 +712,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 				}
 				else
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T("[범용 아이템 교환 창] 다음 설명 페이지 버튼 컨트롤 포인터가 유효하지 않습니다.") );		
+					FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );		
 					FLASSERT( NULL );
 				}
 			}

@@ -55,7 +55,7 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			if( nTokenType != STRING )
 			{
 				CString string;
-				string.Format( "%s(%d) : CScriptDialog::InterpretScript에서 스트링 형태가 아닌 Key(%s)가 발견되었습니다.", smc.m_strFileName, smc.GetLineNum(), smc.token );
+				string.Format( "%s(%d) : CScriptDialog::InterpretScript found a Key(%s) that is not a string.", smc.m_strFileName, smc.GetLineNum(), smc.token );
 				FLERROR_LOG( PROGRAM_NAME, string );
 			}
 			_tcscpy( szSubKey, smc.token );

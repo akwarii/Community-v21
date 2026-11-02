@@ -562,11 +562,11 @@ void CWndPetStatus::DrawGauge( C2DRender* p2DRender )
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		FLERROR_ASSERT_LOG_RETURN_VOID( m_pPetElem, _T("[윈도우 펫 상태] 펫 아이템 포인터가 유효하지 않습니다.") );
-		FLERROR_ASSERT_LOG_RETURN_VOID( m_pPetElem->m_pPet, _T("[윈도우 펫 상태] 펫 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( m_pPetElem, _T("[Window Pet Status] Pet item pointer is invalid.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( m_pPetElem->m_pPet, _T("[Window Pet Status] Pet pointer is invalid.") );
 		
 		LPWNDCTRL	lpHP( GetWndCtrl( WIDC_CUSTOM2 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( lpHP, _T("[윈도우 펫 상태] 윈도우 컨트롤의 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( lpHP, _T("[Window Pet Status] Window control pointer is invalid.") );
 
 		CRect		rtRectHPGauge( lpHP->rect );
 		int			nWidthHPClient( lpHP->rect.Width() );
@@ -579,7 +579,7 @@ void CWndPetStatus::DrawGauge( C2DRender* p2DRender )
 		m_pTheme->RenderGauge( p2DRender, &rtRectHPGauge, WNDCOLOR_WHITE, m_pVBHPGauge, m_pGaugeHP );
 
 		LPWNDCTRL	lpExp( GetWndCtrl( WIDC_CUSTOM3 ) );
-		FLERROR_ASSERT_LOG_RETURN_VOID( lpExp, _T("[윈도우 펫 상태] 윈도우 컨트롤의 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( lpExp, _T("[Window Pet Status] Window control pointer is invalid.") );
 
 		CRect		rtRectExpGauge( lpExp->rect );
 		int			nWidthExpClient( lpExp->rect.Width() );

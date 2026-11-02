@@ -271,9 +271,9 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 
 #ifdef	_DEBUG
 	if( m_mUpdateBone && g_pSkiningVS == NULL )
-		FLERROR_LOG( PROGRAM_NAME, _T( "CMyD3DApplication::RestoreDeviceObjects()에 CreateSkiningVS()를 호출하시오. CMyD3DApplication::InvalidateDeviceObjects()에는 DeleteSkiningVS()를 호출하시오. 혹은 *.vsh파일을 읽지 못했다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Call CreateSkiningVS() in CMyD3DApplication::RestoreDeviceObjects(). Call DeleteSkiningVS() in CMyD3DApplication::InvalidateDeviceObjects(). Or the *.vsh file could not be read." ) );
 	if( m_nLoop == 0 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : CModelObject::m_nLoop가 지정되지 않았다." ), m_pMotion->m_szName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : CModelObject::m_nLoop is not specified." ), m_pMotion->m_szName );
 #endif
 
 	if( m_pMotion )		// If m_pMotion is null, m_mUpdateBone is also null.
@@ -525,7 +525,7 @@ void	CModelObject::TakeOffParts( int nParts )
 int		CModelObject::LoadBone( LPCTSTR szFileName )
 {
 	if( m_pBone )
-		FLERROR_LOG( PROGRAM_NAME, _T( "이미 본이 로딩되어 있다. 0x%08x" ), (int)m_pBone );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Bone is already loaded. 0x%08x" ), (int)m_pBone );
 
 	// Load the bone through the Bone manager and get its pointer.
 	m_pBone = g_BonesMng.LoadBone( szFileName );
@@ -533,14 +533,14 @@ int		CModelObject::LoadBone( LPCTSTR szFileName )
 	// Failed to read the bone.
 	if( m_pBone == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 찾을 수 없음" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), szFileName );
 		return FAIL;
 	}
 
 	m_bSkin = TRUE;		// Flag meaning this is a skinning object
 #ifdef _DEBUG
 	if( m_mUpdateBone )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 이미 읽었는데 또 읽은것 같다." ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s seems to have been read twice." ), szFileName );
 #endif
 
 	// Matrix array transformed in real time as the object's hierarchy is animated
@@ -567,7 +567,7 @@ int		CModelObject::LoadMotion( LPCTSTR szFileName )
 	// If the bone is not allocated yet, the animation cannot be read.
 	if( m_pBone == NULL )		
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 본을 로딩하지 않고 모션을 읽음" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : motion read without loading bone" ), szFileName );
 		return FAIL;
 	}
 	m_pMotionOld = m_pMotion;		// Keep the previous motion.
@@ -636,7 +636,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 	if( nParts < 0 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "nParts 에러 - nParts = %d, %s" ), nParts, szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "nParts error - nParts = %d, %s" ), nParts, szFileName );
 		return FAIL;
 	}
 
@@ -654,13 +654,13 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 	// Load the mesh through the Object3D manager and get its pointer.
 	if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// If the device is poor, report an error.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 디바이스실패 %08x" ), szFileName, (int)hr );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s device failure %08x" ), szFileName, (int)hr );
 	}
 #endif
 	pObject3D = g_Object3DMng.LoadObject3D( m_pd3dDevice, szFileName );
 	if( pObject3D == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 찾을 수 없음" ), MakePath( DIR_MODEL, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), MakePath( DIR_MODEL, szFileName ) );
 		return FAIL;
 	}
 
@@ -705,7 +705,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 	if( pObject3D->GetGMOBJECT() == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "튕김 : 읽은 파일명 %s" ), MakePath( DIR_MODEL, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Crashed : file name read %s" ), MakePath( DIR_MODEL, szFileName ) );
 		return FAIL;
 	}
 	
@@ -719,7 +719,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 		if( pObject3D->GetMaxFrame() )
 			if( m_nFrameMax != pObject3D->GetMaxFrame() )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 MaxFrame(%d)과 이전에 읽은 MaxFrame(%d)이 다르다." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s MaxFrame(%d) differs from previously read MaxFrame(%d)." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
 			}
 	}
 	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
@@ -824,7 +824,7 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 		if( pObject3D->GetMaxFrame() )
 			if( m_nFrameMax != pObject3D->GetMaxFrame() )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s의 MaxFrame(%d)과 이전에 읽은 MaxFrame(%d)이 다르다." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s MaxFrame(%d) differs from previously read MaxFrame(%d)." ), szFileName, pObject3D->GetMaxFrame(), m_nFrameMax );
 			}
 	}
 	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
@@ -998,9 +998,9 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 #ifdef	_DEBUG
 	if( m_mUpdateBone && g_pSkiningVS == NULL )
-		FLERROR_LOG( PROGRAM_NAME, _T( "CMyD3DApplication::RestoreDeviceObjects()에 CreateSkiningVS()를 호출하시오. CMyD3DApplication::InvalidateDeviceObjects()에는 DeleteSkiningVS()를 호출하시오. 혹은 *.vsh파일을 읽지 못했다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Call CreateSkiningVS() in CMyD3DApplication::RestoreDeviceObjects(). Call DeleteSkiningVS() in CMyD3DApplication::InvalidateDeviceObjects(). Or the *.vsh file could not be read." ) );
 	if( m_nLoop == 0 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s : CModelObject::m_nLoop가 지정되지 않았다." ), m_pMotion->m_szName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Warning: %s : CModelObject::m_nLoop is not specified." ), m_pMotion->m_szName );
 #endif
 
 	if( m_pMotion )		// If m_pMotion is null, m_mUpdateBone is also null.
@@ -1717,7 +1717,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	D3DXMATRIX		m1;
 	D3DXMatrixIdentity( &m1 );
 
-	FLERROR_ASSERT_LOG_RETURN_VOID( pElem->m_pObject3D, _T("[모델 오브젝트] 3D 오브젝트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pElem->m_pObject3D, _T("[Model Object] 3D object pointer is invalid.") );
 
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	
 		return;
@@ -1756,7 +1756,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	else if( pElem->m_nParentIdx == GetRArmIdx() )
 		pmLocal = &pElem->m_mLocalKnuckle;
 	else
-		FLERROR_ASSERT_LOG_RETURN_VOID( pmLocal, _T("[모델 오브젝트] 부모 인덱스를 찾을 수 없습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pmLocal, _T("[Model Object] Cannot find parent index.") );
 
 	while(1)
 	{
@@ -2699,7 +2699,7 @@ void	CSwordForce::Add( D3DXVECTOR3 v1, D3DXVECTOR3 v2 )
 {
 	if( m_nMaxVertex >= MAX_SF_SWDFORCE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "SWDForceAdd : 범위 초과 %d" ), m_nMaxVertex );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SWDForceAdd : range exceeded %d" ), m_nMaxVertex );
 		return;
 	}
 	FVF_SWDFORCE*	pList = &m_aList[ m_nMaxVertex ];
@@ -2736,7 +2736,7 @@ void	CSwordForce::MakeSpline( void )
 		{
 			if( m_nMaxSpline >= MAX_SF_SPLINE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "SWDForceAdd Spline : 범위 초과 %d" ), m_nMaxSpline );
+				FLERROR_LOG( PROGRAM_NAME, _T( "SWDForceAdd Spline : range exceeded %d" ), m_nMaxSpline );
 				break;
 			}
 			pKey = m_aList;

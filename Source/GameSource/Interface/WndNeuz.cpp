@@ -214,7 +214,7 @@ CPoint CWndNeuz::CalcTitleStringPosition()
 	CPoint ResSize( 0, 0 );
 
 	CD3DFont* pCurrentFont = CWndBase::m_Theme.m_pFontWndTitle;
-	FLERROR_ASSERT_LOG_RETURN( pCurrentFont, ResSize, _T("[윈도우 Neuz] 폰트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pCurrentFont, ResSize, _T("[Window Neuz] Font pointer is invalid.") );
 
 	CRect WndRect( GetClientRect( TRUE ) );
 	CSize TitleStringSize( pCurrentFont->GetTextExtent( m_strTitle ) );
@@ -236,7 +236,7 @@ CPoint CWndNeuz::CalcTitleStringPosition()
 //---------------------------------------------------------------------------------------------
 void CWndNeuz::PaintFrame( C2DRender* p2DRender )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender, _T("[윈도우 Neuz] 2D Render 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender, _T("[Window Neuz] 2D Render pointer is invalid.") );
 
 	if( IsFullMax() && m_nWinSize == WSIZE_MAX )
 		return;
@@ -250,10 +250,10 @@ void CWndNeuz::PaintFrame( C2DRender* p2DRender )
 		if( m_pTexture )
 		{
 			CD3DFont* pOldFont = p2DRender->GetFont();
-			FLERROR_ASSERT_LOG_RETURN_VOID( pOldFont, _T("[윈도우 Neuz] 이전 폰트 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN_VOID( pOldFont, _T("[Window Neuz] Previous font pointer is invalid.") );
 
 			CD3DFont* pNewFont = CWndBase::m_Theme.m_pFontWndTitle;
-			FLERROR_ASSERT_LOG_RETURN_VOID( pOldFont, _T("[윈도우 Neuz] 새 폰트 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN_VOID( pOldFont, _T("[Window Neuz] New font pointer is invalid.") );
 
 			p2DRender->SetFont( pNewFont );
 	
@@ -383,7 +383,7 @@ void CWndNeuz::AdditionalSkinTexture( LPWORD pDest, CSize size1, D3DFORMAT d3dFo
 			lpImage[i] = new IMAGE;
 			lpImage[i]->size.cx = 99;
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[i] ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 실패" ), strFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), strFileName );
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[i] );
 		}
@@ -649,8 +649,8 @@ void CWndNeuz::SetWndRect( CRect rectWnd, BOOL bOnSize )
 //---------------------------------------------------------------------------------------------
 CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl ) 
 {
-	FLERROR_ASSERT_LOG_RETURN( hWnd,		NULL, _T("[윈도우 Neuz] 윈도우 핸들이 유효하지 않습니다.") );	
-	FLERROR_ASSERT_LOG_RETURN( lpWndCtrl,	NULL, _T("[윈도우 Neuz] 윈도우 컨트롤 정보 포인터가 유효하지 않습니다") );	
+	FLERROR_ASSERT_LOG_RETURN( hWnd,		NULL, _T("[Window Neuz] Window handle is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( lpWndCtrl,	NULL, _T("[Window Neuz] Window control info pointer is invalid") );	
 
 	DWORD dwWndStyle( lpWndCtrl->dwWndStyle );
 
@@ -661,7 +661,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_BUTTON:
 		{
 			pWndBase = new CWndButton;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 버튼 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window button.") );	
 
 			CWndButton* pWndButton = static_cast<CWndButton*>( pWndBase );
 
@@ -684,7 +684,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 			if( FALSE == bResult )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[윈도우 Neuz] 윈도우 버튼 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[Window Neuz] Failed to create window button.") );	
 			}
 			
 			if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
@@ -698,7 +698,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_TEXT:
 		{
 			pWndBase = new CWndText;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 텍스트 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window text.") );	
 	
 			CWndText* pWndText = static_cast<CWndText*>( pWndBase );
 
@@ -720,7 +720,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 			if( FALSE == bResult )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[윈도우 Neuz] 윈도우 텍스트 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[Window Neuz] Failed to create window text.") );	
 			}
 			
 			pWndText->m_string.SetString( lpWndCtrl->strTitle, pWndText->GetFontColor() ); 
@@ -735,7 +735,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_STATIC:
 		{
 			pWndBase = new CWndStatic;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 스태틱 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window static.") );	
 
 			CWndStatic* pWndStatic = static_cast<CWndStatic*>( pWndBase );
 			
@@ -750,7 +750,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 											) )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[윈도우 Neuz] 윈도우 스태틱 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[Window Neuz] Failed to create window static.") );	
 			}
 
 			if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
@@ -762,7 +762,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_EDITCTRL:
 		{
 			pWndBase = new CWndEdit;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 에디트 컨트롤 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window edit control.") );	
 
 			CWndEdit* pWndEdit = static_cast<CWndEdit*>( pWndBase );
 			
@@ -785,7 +785,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 			if( FALSE == bResult )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[윈도우 Neuz] 윈도우 버튼 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[Window Neuz] Failed to create window button.") );	
 			}
 
 			if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
@@ -798,7 +798,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_COMBOBOX:
 		{
 			pWndBase = new CWndComboBox;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 에디트 컨트롤 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window edit control.") );	
 
 			CWndComboBox* pWndComboBox = static_cast<CWndComboBox*>( pWndBase );
 			
@@ -820,7 +820,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 			if( FALSE == bResult )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[윈도우 Neuz] 윈도우 버튼 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[Window Neuz] Failed to create window button.") );	
 			}
 			if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
 				pWndComboBox->m_strTexture = lpWndCtrl->strTexture;
@@ -832,7 +832,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_LISTBOX:
 		{
 			pWndBase = new CWndListBox;
-			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[윈도우 Neuz] 윈도우 에디트 컨트롤 할당 실패.") );	
+			FLERROR_ASSERT_LOG_RETURN( pWndBase, NULL, _T("[Window Neuz] Failed to allocate window edit control.") );	
 
 			CWndListBox* pWndListBox = static_cast<CWndListBox*>( pWndBase );
 			
@@ -854,7 +854,7 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 			if( FALSE == bResult )
 			{
 				SAFE_DELETE( pWndBase );
-				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[윈도우 Neuz] 윈도우 버튼 생성 실패.") );	
+				FLERROR_ASSERT_LOG_RETURN( bResult, NULL, _T("[Window Neuz] Failed to create window button.") );	
 			}
 			if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
 				pWndListBox->m_strTexture = lpWndCtrl->strTexture;

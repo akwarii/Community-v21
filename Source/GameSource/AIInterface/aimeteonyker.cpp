@@ -929,7 +929,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 					CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
 					if( NULL == pObj )	
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "소환 실패 %d" ), pProp->m_nSummID );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Summon failed %d" ), pProp->m_nSummID );
 						return;
 					}
 					vLocal.x = 1.5f - xRandomF( 13.0f );		// Create randomly around the boss.

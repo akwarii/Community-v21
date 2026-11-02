@@ -365,7 +365,7 @@ BOOL CProject::LoadDefOfWorld( LPCTSTR lpszFileName )
 	{
 		if( MAX_WORLD <= i )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "LoadDefOfWorld i = %d Max값보다 많음" ), i );
+			FLERROR_LOG( PROGRAM_NAME, _T( "LoadDefOfWorld i = %d exceeds Max" ), i );
 			return FALSE;
 		}
 

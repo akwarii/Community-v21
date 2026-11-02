@@ -1156,7 +1156,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 		{
 			if( dwCount >= m_dwNumber )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 				return FALSE;
 			}
 			int nCnt = 0;
@@ -1179,7 +1179,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 					{
 						if( dwCount >= m_dwNumber )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
 						
@@ -1297,7 +1297,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 		{
 			if( dwCount >= m_dwNumber )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 				return FALSE;
 			}
 			int nCnt = 0;
@@ -1320,7 +1320,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 					{
 						if( dwCount >= m_dwNumber )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
 						

@@ -2197,7 +2197,7 @@ void CWndSelectChar::Connected()
 
 	if( m_nSelectCharacter < 0 || m_nSelectCharacter >= 5 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "범위초과 %d" ), m_nSelectCharacter );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range %d" ), m_nSelectCharacter );
 		int *p = NULL;
 		*p = 1;
 	}
@@ -2298,7 +2298,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 						g_Option.m_pGuide = &(g_Option.m_nGuide3);
 						break;
 					default:
-						FLERROR_LOG( PROGRAM_NAME, _T( "선택한 캐릭터 번호가 이상함!! : %d" ), m_nSelectCharacter );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Selected character number is invalid!! : %d" ), m_nSelectCharacter );
 						return FALSE;
 				}
 				CWndButton* pWndAccept = (CWndButton*)GetDlgItem( WIDC_ACCEPT );

@@ -75,8 +75,8 @@ CWndFlyffPieceSystem::~CWndFlyffPieceSystem()
 //---------------------------------------------------------------------------------------------
 BOOL CWndFlyffPieceSystem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[프리프 조각 시스템] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[프리프 조각 시스템] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Flyff Piece System] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Flyff Piece System] Creation window ID is invalid.") );
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
 }
@@ -92,28 +92,28 @@ void CWndFlyffPieceSystem::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	m_pExchangeItemKindCtrl = GetWndCtrl( WIDC_TREECTRL1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemKindCtrl, _T("[프리프 조각 시스템] 교환 아이템 종류 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemKindCtrl, _T("[Flyff Piece System] Exchange item type control pointer is invalid.") );
 
 	m_pExchangeItemCtrl = GetWndCtrl( WIDC_LISTBOX2 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemCtrl, _T("[프리프 조각 시스템] 교환 아이템 리스트 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemCtrl, _T("[Flyff Piece System] Exchange item list control pointer is invalid."))
 
 	m_pButtonItem = GetWndCtrl( WIDC_BUTTON1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonItem, _T("[프리프 조각 시스템] 아이템 버튼 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonItem, _T("[Flyff Piece System] Item button control pointer is invalid."))
 
 	m_pButtonLevel = GetWndCtrl( WIDC_BUTTON2 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonLevel, _T("[프리프 조각 시스템] 레벨 버튼 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonLevel, _T("[Flyff Piece System] Level button control pointer is invalid."))
 
 	m_pButtonCoupon = GetWndCtrl( WIDC_BUTTON3 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonCoupon, _T("[프리프 조각 시스템] 쿠폰 버튼 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonCoupon, _T("[Flyff Piece System] Coupon button control pointer is invalid."))
 
 	m_pExchangeItemKindList	= (CWndTreeCtrl*)GetDlgItem( WIDC_TREECTRL1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemKindList, _T("[프리프 조각 시스템] 교환 아이템 종류 윈도우 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemKindList, _T("[Flyff Piece System] Exchange item type window pointer is invalid."))
 
 	m_pExchangeItemList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemList, _T("[프리프 조각 시스템] 교환 아이템 리스트 윈도우 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemList, _T("[Flyff Piece System] Exchange item list window pointer is invalid."))
 
 	m_pExchangeButton = (CWndButton*)GetDlgItem( WIDC_BUTTON6 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeButton, _T("[프리프 조각 시스템] 교환 아이템 리스트 윈도우 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeButton, _T("[Flyff Piece System] Exchange item list window pointer is invalid."))
 
 	m_pExchangeButton->EnableWindow( FALSE );
 
@@ -144,12 +144,12 @@ void CWndFlyffPieceSystem::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pExchangeItemKindList, false, _T("[프리프 조각 시스템] 트리 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pExchangeItemKindList, false, _T("[Flyff Piece System] Tree control pointer is invalid.") );
 
 	m_pExchangeItemKindList->DeleteAllItems( );
 
 	if( FALSE == ParsingScript( _T("propFlyffpiece.inc") ) )
-		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[프리프 조각 시스템] 스크립트 읽기 실패.") );
+		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script.") );
 
 	// Filter out only the top roots that have no parent
 	mapTreeDataContainer mapCopyTreeData = m_mapTreeData;	
@@ -157,7 +157,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 	for( mapTreeDataIter iter = mapCopyTreeData.begin(); iter != mapCopyTreeData.end();  /*none*/ )
 	{
 		TREEDATA* pData = iter->second;
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[프리프 조각 시스템] 트리 데이터 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Flyff Piece System] Tree data pointer is invalid.") );
 
 		if( NULL_ID == pData->_dwParentKey ) //Top root
 		{
@@ -177,7 +177,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 		for( mapTreeDataIter iter = mapCopyTreeData.begin(); iter != mapCopyTreeData.end();  /*none*/ )
 		{
 			TREEDATA* pData = iter->second;
-			FLERROR_ASSERT_LOG_DO( pData, continue, _T("[프리프 조각 시스템] 트리 데이터 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Flyff Piece System] Tree data pointer is invalid.") );
 
 			if( NULL_ID == pData->_dwParentKey ) //The root must already have been removed.
 			{
@@ -216,7 +216,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 {
 	CScript script;
 	if( FALSE == script.Load( _T( szFileName ) ) )
-		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[프리프 조각 시스템] 스크립트 파일 읽기 실패 - [ %s ]."), szFileName );
+		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script file - [ %s ]."), szFileName );
 
 	if( !m_mapTreeData.empty( ) )
 		AssDeleter< mapTreeDataContainer >()( m_mapTreeData );
@@ -227,10 +227,10 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 	while( script.tok != FINISHED )
 	{
 		TREEDATA* pData = new WndFlyffPieceSystem::TREEDATA;
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[프리프 조각 시스템] 트리 데이터 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Flyff Piece System] Tree data pointer is invalid.") );
 
 		pData->_dwKey = dwKey; 
-		FLERROR_ASSERT_LOG_DO( pData->_dwKey, continue, _T("[프리프 조각 시스템] 키 값이 0 입니다!!") );
+		FLERROR_ASSERT_LOG_DO( pData->_dwKey, continue, _T("[Flyff Piece System] Key value is 0!!") );
 	
 		int nBlock( 0 );
 	
@@ -278,16 +278,16 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 
 		if( pData->_dwType[0] && pData->_dwType[1] )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[프리프 조각 시스템] 스크립트에 트리 데이터에 하나 이상의 타입이 존재합니다.\n 타입은 한개만 존재할 수 있습니다." ) );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[프리프 조각 시스템] [%s] 스크립트를 확인하세요.\n Title - [%s]." ), szFileName, pData->_strTitle );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] The script tree data has more than one type.\n Only one type may exist." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle );
 			SAFE_DELETE( pData );
 			FLASSERT( 0 );
 		}
 
 		if( NULL == pData->_dwType[0] && NULL == pData->_dwType[1] )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[프리프 조각 시스템] 스크립트에 트리 데이터에 타입이 존재하지 않습니다." ) );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[프리프 조각 시스템] [%s] 스크립트를 확인하세요.\n Title - [%s]." ), szFileName, pData->_strTitle );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] The script tree data has no type." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[Flyff Piece System] Please check the [%s] script.\n Title - [%s]." ), szFileName, pData->_strTitle );
 			SAFE_DELETE( pData );
 			FLASSERT( 0 );
 		}
@@ -297,7 +297,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 			std::pair< mapTreeDataIter, bool > rst = m_mapTreeData.insert( mapTreeDataContainer::value_type( pData->_dwKey, pData ) );
 			if( false == rst.second )
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[프리프 조각 시스템] 아이디 중복입니다. 삽입 실패! ID - [%u], Title - [%s]", pData->_dwKey, pData->_strTitle );
+				FLERROR_LOG( PROGRAM_NAME, "[Flyff Piece System] Duplicate ID. Insert failed! ID - [%u], Title - [%s]", pData->_dwKey, pData->_strTitle );
 				FLASSERT( 0 );
 				SAFE_DELETE( pData );
 			}
@@ -343,13 +343,13 @@ CString CWndFlyffPieceSystem::GetExchangeItemMessageBoxText()
 		}
 	}
 		
-	FLERROR_ASSERT_LOG_RETURN( bIsFind, strMessage, _T("[프리프 조각 시스템] 아이템을 찾을 수 없습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( bIsFind, strMessage, _T("[Flyff Piece System] Item not found.") );
 
 	PT_ITEM_SPEC pPayItemProp = g_xSpecManager->GetSpecItem( stData.kPayItem.dwItemID );
-	FLERROR_ASSERT_LOG_RETURN( pPayItemProp, strMessage, _T("[프리프 조각 시스템] 아이템 속성을 얻어 올 수 없습니다. INDEX - [%u]"), stData.dwIndex );
+	FLERROR_ASSERT_LOG_RETURN( pPayItemProp, strMessage, _T("[Flyff Piece System] Cannot get item properties. INDEX - [%u]"), stData.dwIndex );
 
 	PT_ITEM_SPEC pCondItemProp = g_xSpecManager->GetSpecItem( stData.kCondItem.dwItemID );
-	FLERROR_ASSERT_LOG_RETURN( pCondItemProp, strMessage, _T("[프리프 조각 시스템] 교환 필요 아이템 속성을 얻어 올 수 없습니다. INDEX - [%u]"), stData.dwIndex );
+	FLERROR_ASSERT_LOG_RETURN( pCondItemProp, strMessage, _T("[Flyff Piece System] Cannot get required exchange item properties. INDEX - [%u]"), stData.dwIndex );
 
 	strMessage.Format( prj.GetText( TID_MMI_FLYFFPIECE_TEXT01 ), pPayItemProp->szName, pCondItemProp->szName, stData.kCondItem.nQuantity );
 
@@ -374,7 +374,7 @@ BOOL CWndFlyffPieceSystem::Process_ExchangeButtonClicked( UINT nID )
 
 		if( FALSE == g_WndMng.OpenMessageBox( strMessage, MB_OKCANCEL, this ) )
 		{
-			FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[윈도우 아이템 컨트롤] 아이템 교환 여부 확인 메시지 박스 생성 실패.") );
+			FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Window Item Control] Failed to create item exchange confirmation message box.") );
 		}
 		else
 		{
@@ -575,10 +575,10 @@ BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	{
 		if( message == WNM_CLICKED )
 		{
-			FLERROR_ASSERT_LOG_RETURN( pLResult, FALSE, _T("[프리프 조각 시스템] 결과 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pLResult, FALSE, _T("[Flyff Piece System] Result pointer is invalid.") );
 
 			tagScriptElem* pFocusElem = (tagScriptElem*)( pLResult );
-			FLERROR_ASSERT_LOG_RETURN( pFocusElem, FALSE, _T("[프리프 조각 시스템] 선택 된 트리 아이템 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pFocusElem, FALSE, _T("[Flyff Piece System] Selected tree item pointer is invalid.") );
 
 			SendPacket_ItemListReq( pFocusElem->m_dwData );
 		}
@@ -588,10 +588,10 @@ BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	{
 		if( message == WNM_SELCHANGE )
 		{
-			FLERROR_ASSERT_LOG_RETURN( pLResult, FALSE, _T("[프리프 조각 시스템] 결과 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pLResult, FALSE, _T("[Flyff Piece System] Result pointer is invalid.") );
 
 			m_pFocusItem = (CWndListBox::LPLISTITEM)( pLResult );
-			FLERROR_ASSERT_LOG_RETURN( m_pFocusItem, FALSE, _T("[프리프 조각 시스템] 선택 된 리스트 박스 아이템 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( m_pFocusItem, FALSE, _T("[Flyff Piece System] Selected list box item pointer is invalid.") );
 		}
 	}
 
@@ -610,7 +610,7 @@ bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 	if( Iter != m_mapTreeData.end() )
 	{
 		TREEDATA* pData = Iter->second;
-		FLERROR_ASSERT_LOG_RETURN( pData, false, _T("[프리프 조각 시스템] 트리 데이터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( pData, false, _T("[Flyff Piece System] Tree data is invalid.") );
 		
 		if( 0 != pData->_dwType[0] )		// A major category( Type1 ) was clicked.
 		{
@@ -636,7 +636,7 @@ bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 		}
 	}
 	else
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[프리프 조각 시스템] 트리에 데이터가 존재하지 않습니다. ID - [ %u ]"), dwTreeKey );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Flyff Piece System] No data exists in the tree. ID - [ %u ]"), dwTreeKey );
 
 	return true;
 }
@@ -674,7 +674,7 @@ void CWndFlyffPieceSystem::SetListData( const vecExchangeItem vecItemData )
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::CreateExchangeItemList()
 {
-	FLERROR_ASSERT_LOG_RETURN( m_pExchangeItemList, false, _T("[프리프 조각 시스템] 교환 아이템 리스트 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pExchangeItemList, false, _T("[Flyff Piece System] Exchange item list window pointer is invalid.") );
 
 	m_pExchangeItemList->ResetContent();
 	
@@ -882,10 +882,10 @@ void CWndFlyffPieceSystem::DrawExchangeItem( C2DRender* p2DRender )
 		CPoint	ptItem( rtItem.TopLeft() + m_pExchangeItemList->m_rectWindow.TopLeft() );
 
 		PT_ITEM_SPEC pPayItemProp = g_xSpecManager->GetSpecItem( stData.kPayItem.dwItemID );
-		FLERROR_ASSERT_LOG_DO( pPayItemProp, continue, _T("[프리프 조각 시스템] 교환 아이템 속성을 얻어 올 수 없습니다. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwIndex );
+		FLERROR_ASSERT_LOG_DO( pPayItemProp, continue, _T("[Flyff Piece System] Cannot get exchange item properties. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwIndex );
 
 		PT_ITEM_SPEC pCondItemProp = g_xSpecManager->GetSpecItem( stData.kCondItem.dwItemID );
-		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[프리프 조각 시스템] 교환 필요 아이템 속성을 얻어 올 수 없습니다. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwIndex );
+		FLERROR_ASSERT_LOG_DO( pCondItemProp, continue, _T("[Flyff Piece System] Cannot get required exchange item properties. COUNT - [%u], INDEX - [%u]"), nCount, stData.dwIndex );
 
 		DrawExchangeItem_Icon( p2DRender, pPayItemProp, ptItem, rtItem );
 		DrawExchangeItem_Name( p2DRender, pPayItemProp, ptItem, rtItem );
@@ -1257,8 +1257,8 @@ bool CWndFlyffPieceSystem::SortItemListByName_Ascending( const T_EXCHANGE_ITEM_D
 	PT_ITEM_SPEC pLeftItemProp	= g_xSpecManager->GetSpecItem( rLeft.kPayItem.dwItemID );
 	PT_ITEM_SPEC pRightItemProp = g_xSpecManager->GetSpecItem( rRight.kPayItem.dwItemID );
 
-	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (왼쪽)") );
-	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (오른쪽)") );
+	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[Flyff Piece System] Failed to get item properties (left)") );
+	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[Flyff Piece System] Failed to get item properties (right)") );
 
 	CString strLeft( pLeftItemProp->szName );
 	CString strRight( pRightItemProp->szName );
@@ -1280,8 +1280,8 @@ bool CWndFlyffPieceSystem::SortItemListByName_Descending( const T_EXCHANGE_ITEM_
 	PT_ITEM_SPEC pLeftItemProp	= g_xSpecManager->GetSpecItem( rLeft.kPayItem.dwItemID );
 	PT_ITEM_SPEC pRightItemProp = g_xSpecManager->GetSpecItem( rRight.kPayItem.dwItemID );
 
-	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (왼쪽)") );
-	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (오른쪽)") );
+	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[Flyff Piece System] Failed to get item properties (left)") );
+	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[Flyff Piece System] Failed to get item properties (right)") );
 
 	CString strLeft( pLeftItemProp->szName );
 	CString strRight( pRightItemProp->szName );
@@ -1303,8 +1303,8 @@ bool CWndFlyffPieceSystem::SortItemListByLevel_Ascending( const T_EXCHANGE_ITEM_
 	PT_ITEM_SPEC pLeftItemProp	= g_xSpecManager->GetSpecItem( rLeft.kPayItem.dwItemID );
 	PT_ITEM_SPEC pRightItemProp = g_xSpecManager->GetSpecItem( rRight.kPayItem.dwItemID );
 
-	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (왼쪽)") );
-	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (오른쪽)") );
+	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[Flyff Piece System] Failed to get item properties (left)") );
+	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[Flyff Piece System] Failed to get item properties (right)") );
 
 	if( pLeftItemProp->dwLimitLevel1 < pRightItemProp->dwLimitLevel1 )
 		return true;
@@ -1323,8 +1323,8 @@ bool CWndFlyffPieceSystem::SortItemListByLevel_Descending( const T_EXCHANGE_ITEM
 	PT_ITEM_SPEC pLeftItemProp	= g_xSpecManager->GetSpecItem( rLeft.kPayItem.dwItemID );
 	PT_ITEM_SPEC pRightItemProp = g_xSpecManager->GetSpecItem( rRight.kPayItem.dwItemID );
 
-	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (왼쪽)") );
-	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[프리프 조각 시스템] 아이템 속성 얻기 실패 (오른쪽)") );
+	FLERROR_ASSERT_LOG_RETURN( pLeftItemProp, false, _T("[Flyff Piece System] Failed to get item properties (left)") );
+	FLERROR_ASSERT_LOG_RETURN( pRightItemProp, false, _T("[Flyff Piece System] Failed to get item properties (right)") );
 
 	if( pLeftItemProp->dwLimitLevel1 > pRightItemProp->dwLimitLevel1 )
 		return true;

@@ -101,7 +101,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 {
 	CD3DFont* pNewFont( NULL );
 	pNewFont = new CD3DFont( strFontName, nFontSize, dwFlags );
-	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[테마] 폰트 생성 실패 [ %s ]."), strFontName );	
+	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[Theme] Failed to create font [ %s ]."), strFontName );	
 
 	pNewFont->m_nOutLine	= nOutLine;
 	pNewFont->m_dwColor		= dwColor;
@@ -126,7 +126,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 
 	m_mapFont.Lookup( strFontID, (void*&)pConnectFont );
 
-	FLINFO_LOG( PROGRAM_NAME, _T("[테마] 폰트생성 : 폰트이름 - [%s], 폰트크기 - [%u], 폰트 아이디 - [%s]"), strFontName, nFontSize, strFontID );
+	FLINFO_LOG( PROGRAM_NAME, _T("[Theme] Font created : font name - [%s], font size - [%u], font ID - [%s]"), strFontName, nFontSize, strFontID );
 	return true;
 }
 
@@ -139,7 +139,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 bool CTheme::InitFont( int nMainLanguage )
 {
 	LANG_DATA const * pLangData = CLangMan::GetInstance()->GetLangData( nMainLanguage );
-	FLERROR_ASSERT_LOG_RETURN( pLangData, false, _T("[테마] 폰트 정보 파일 읽어드리기 실패.") );	
+	FLERROR_ASSERT_LOG_RETURN( pLangData, false, _T("[Theme] Failed to read font info file.") );	
 
 	NEUZ_FONT NeuzFont = pLangData->stFont;
 
@@ -164,7 +164,7 @@ bool CTheme::InitFont( int nMainLanguage )
 		CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontChat,		_T("FontChat"),				NeuzFont.vecFontInfo[0].nOutLine, NeuzFont.vecFontInfo[0].dwColor, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );	
 	}
 
-	FLINFO_LOG( PROGRAM_NAME, "[테마] 폰트생성 완료" );
+	FLINFO_LOG( PROGRAM_NAME, "[Theme] Font creation complete" );
 	return true;
 }
 
@@ -176,8 +176,8 @@ bool CTheme::InitFont( int nMainLanguage )
 //---------------------------------------------------------------------------------------------
 BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 {
-	FLERROR_ASSERT_LOG_RETURN( pd3dDevice, FALSE, _T("[테마] D3D 장치 포인터가 유효하지 않음.") );	
-	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[테마] 파일 이름 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN( pd3dDevice, FALSE, _T("[Theme] D3D device pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Theme] File name pointer is invalid.") );	
 
 	m_pd3dDevice = pd3dDevice;
 
@@ -185,7 +185,7 @@ BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 	
 	CScanner scanner;
 	if( FALSE == scanner.Load( MakePath( DIR_THEME, nMainLanguage,lpszFileName ) ) )
-		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[테마] 테마 파일 읽어드리기 실패.") );	
+		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Theme] Failed to read theme file.") );	
 
 	scanner.GetToken(); // subject or FINISHED
 
@@ -224,7 +224,7 @@ BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 	ReadTitleWorld();
 #endif 
 
-	FLINFO_LOG( PROGRAM_NAME, "[테마] 테마 불러오기 완료" );
+	FLINFO_LOG( PROGRAM_NAME, "[Theme] Theme loading complete" );
 	return TRUE;
 }
 
@@ -770,9 +770,9 @@ void CTheme::GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t,
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor  )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[테마] 2D Render 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pRect,		_T("[테마] Rect 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( lpszTitle,	_T("[테마] Title 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Theme] 2D Render pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pRect,		_T("[Theme] Rect pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( lpszTitle,	_T("[Theme] Title pointer is invalid.") );
 
 	DWORD dwColor1 = D3DCOLOR_ARGB( 255, 255, 255, 255 );	
 	DWORD dwColor2 = D3DCOLOR_ARGB( 255, 150, 150, 150 );	
@@ -790,8 +790,8 @@ void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, 
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor  )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[테마] 2D Render 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( lpszTitle,	_T("[테마] Rect 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Theme] 2D Render pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( lpszTitle,	_T("[Theme] Rect pointer is invalid.") );
 
 	p2DRender->TextOut( nX, nY, lpszTitle, dwColor);
 }
@@ -1097,8 +1097,8 @@ POINT CTheme::GetButtonTextPos( C2DRender* p2DRender, CWndButton* pWndButton  )
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[테마] 2D Render 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton,	_T("[테마] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Theme] 2D Render pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton,	_T("[Theme] Window button pointer is invalid.") );
 
 	int   		nCheck( pWndButton->GetCheck() );
 	BOOL		bPush( pWndButton->IsPush() );
@@ -1385,8 +1385,8 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[테마] 렌더러 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton, _T("[테마] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Theme] Renderer pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton, _T("[Theme] Window button pointer is invalid.") );
 
 	int		nFontHeight = pWndButton->GetFontHeight();
 	DWORD	dwColor		= GetButtonFontColor( pWndButton );
@@ -1421,8 +1421,8 @@ void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton 
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButtonRadio( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[테마] 렌더러 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton, _T("[테마] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Theme] Renderer pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButton, _T("[Theme] Window button pointer is invalid.") );
 
 	BOOL  bHighLight  = pWndButton->IsHighLight();
 	BOOL  bEnable     = pWndButton->IsWindowEnabled();

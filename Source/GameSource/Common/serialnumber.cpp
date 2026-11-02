@@ -236,7 +236,7 @@ public:
 			std::map< SERIALNUMBER, u_long >::iterator pos = m_mapManagedSerialNumber.find( iSerialNumber );
 			if( pos != m_mapManagedSerialNumber.end() )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Item 중복: SerialNumber: %d, SrcID: %d, DestID: %d" ), iSerialNumber, pos->second, 0 );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Duplicate Item: SerialNumber: %d, SrcID: %d, DestID: %d" ), iSerialNumber, pos->second, 0 );
 			}
 			else
 			{
@@ -261,7 +261,7 @@ public:
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "존재하지 않는 Item 시리얼 넘버 삭제 요청: SerialNumber: %d" ), iSerialNumber );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Request to delete nonexistent Item serial number: SerialNumber: %d" ), iSerialNumber );
 		}
 	}
 

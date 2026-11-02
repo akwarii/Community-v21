@@ -804,9 +804,9 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 #ifdef _DEBUG
 	CString strTime;
 	if( g_GameTimer.m_nHour > 12 )
-		strTime.Format( "pm %d시, %d분, %d초\n", g_GameTimer.m_nHour - 12, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
+		strTime.Format( "pm %dh, %dm, %ds\n", g_GameTimer.m_nHour - 12, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
 	else
-		strTime.Format( "am %d시, %d분, %d초\n", g_GameTimer.m_nHour, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
+		strTime.Format( "am %dh, %dm, %ds\n", g_GameTimer.m_nHour, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
 	//p2DRender->TextOut( 0, 500, strTime );
 #endif	
 
@@ -3577,7 +3577,7 @@ void CWndWorld::OnInitialUpdate()
 		
 		if( !m_pTextureLogo[i].LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_ICON, str ), D3DCOLOR_XRGB(0,0,0), FALSE ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "길드 로고 텍스쳐 로딩 실패 : %s" ), str );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to load guild logo texture : %s" ), str );
 		}
 	}
 
@@ -9325,9 +9325,9 @@ DWORD CWndWorld::GetSystemPetTextureKey( IBuff* pBuff )
 //---------------------------------------------------------------------------------------------
 void CWndWorld::PutRemainPKPenaltyCount( PT_ITEM_SPEC pItemProp, IBuff* pBuff, CEditString* pEdit )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[윈도우 메니져] 아이템 속성 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pBuff, _T("[윈도우 메니져] 버프 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[윈도우 메니져] 문자열 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[Window Manager] Item property pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pBuff, _T("[Window Manager] Buff pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[Window Manager] String pointer is invalid.") );
 
 	CString strPKPenaltyCount( _T("") );
 	strPKPenaltyCount.Append( _T("\n") );
@@ -11137,7 +11137,7 @@ void CAdvMgr::AddAdvButton( DWORD dwid, BOOL bForced )
 
 	if( m_vecButton.size() >= MAX_ADVBUTTON )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "MAX_ADVBUTTON보다 큼 : %d" ), m_nIndex );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Greater than MAX_ADVBUTTON : %d" ), m_nIndex );
 		return;
 	}
 

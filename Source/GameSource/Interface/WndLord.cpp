@@ -783,7 +783,7 @@ void CWndLordSkill::OnInitialUpdate()
 			for(int i = 0; i < 8; ++i)
 			{
 				CLordSkillComponentExecutable* pComponent = pLordSkill->GetSkill(i);
-				FLERROR_ASSERT_LOG_DO( pComponent, continue, _T("[윈도우 군주 스킬] 군주 스킬 컴포넌트 포인터가 유효하지 않습니다.") );
+				FLERROR_ASSERT_LOG_DO( pComponent, continue, _T("[Window Lord Skill] Lord skill component pointer is invalid.") );
 
 				m_aTexSkill[i] = pComponent->GetTexture();
 			}
@@ -792,7 +792,7 @@ void CWndLordSkill::OnInitialUpdate()
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T("[윈도우 군주 스킬] 군주 포인터가 유효하지 않습니다.") );
+		FLERROR_LOG( PROGRAM_NAME, _T("[Window Lord Skill] Lord pointer is invalid.") );
 	}
 
 	// Part that moves the window to the center.
@@ -843,13 +843,13 @@ void CWndLordSkill::OnMouseMove(UINT nFlags, CPoint point)
 	if(m_nCurSelect)
 	{
 		CCLord* pLord = CCLord::Instance();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pLord, _T("[윈도우 군주 스킬] 군주 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pLord, _T("[Window Lord Skill] Lord pointer is invalid.") );
 
 		CLordSkill* pLordSkill = pLord->GetSkills();
-		FLERROR_ASSERT_LOG_RETURN_VOID( pLordSkill, _T("[윈도우 군주 스킬] 군주 스킬 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pLordSkill, _T("[Window Lord Skill] Lord skill pointer is invalid.") );
 
 		CLordSkillComponentExecutable* pComponent = pLordSkill->GetSkill(m_nCurSelect - 1);
-		FLERROR_ASSERT_LOG_RETURN_VOID( pComponent, _T("[윈도우 군주 스킬] 군주 스킬 컴포넌트 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pComponent, _T("[Window Lord Skill] Lord skill component pointer is invalid.") );
 
 		m_bDrag = FALSE;
 		m_GlobalShortcut.m_pFromWnd    = this;
@@ -872,13 +872,13 @@ void CWndLordSkill::OnMouseWndSurface( CPoint point )
 		if(m_aWndCtrl[i]->rect.PtInRect( point ) )
 		{
 			CCLord* pLord = CCLord::Instance();
-			FLERROR_ASSERT_LOG_DO( pLord, continue, _T("[윈도우 군주 스킬] 군주 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pLord, continue, _T("[Window Lord Skill] Lord pointer is invalid.") );
 
 			CLordSkill* pLordSkill = pLord->GetSkills();
-			FLERROR_ASSERT_LOG_DO( pLordSkill, continue, _T("[윈도우 군주 스킬] 군주 스킬 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pLordSkill, continue, _T("[Window Lord Skill] Lord skill pointer is invalid.") );
 
 			CLordSkillComponentExecutable* pComponent = pLordSkill->GetSkill(i);
-			FLERROR_ASSERT_LOG_DO( pComponent, continue, _T("[윈도우 군주 스킬] 군주 스킬 컴포넌트 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pComponent, continue, _T("[Window Lord Skill] Lord skill component pointer is invalid.") );
 
 			CRect rect = m_aWndCtrl[i]->rect;
 			CPoint point2 = point;

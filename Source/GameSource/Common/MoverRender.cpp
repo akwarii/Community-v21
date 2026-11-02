@@ -145,7 +145,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	MoverProp *pMoverProp = GetProp();
 	if( pMoverProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 못읽음 %s" ), GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Could not read property %s" ), GetName() );
 	}
 
 	if( !IsVisible() || IsCull() )

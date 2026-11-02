@@ -18,7 +18,7 @@ bool	FLConnecter::Connect( CSock* pSock, const char* lpAddr, WORD wPort )
 		int err = WSAGetLastError();
 		pSock->SetDebugInfo( err );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "CSock::CreateSocket 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
+		FLERROR_LOG( GetNetworkLogName(), _T( "CSock::CreateSocket failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
 		return false;
 	}
 
@@ -43,7 +43,7 @@ bool	FLConnecter::Connect( CSock* pSock, const char* lpAddr, WORD wPort )
 			WSASetLastError( WSAEINVAL );
 			CLOSE_SOCKET( hSocket );
 
-			FLERROR_LOG( GetNetworkLogName(), _T( "gethostbyname 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
+			FLERROR_LOG( GetNetworkLogName(), _T( "gethostbyname failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
 			return false;
 		}
 	}
@@ -57,7 +57,7 @@ bool	FLConnecter::Connect( CSock* pSock, const char* lpAddr, WORD wPort )
 		}
 
 		pSock->SetDebugInfo( err );
-		FLERROR_LOG( GetNetworkLogName(), _T( "connect 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
+		FLERROR_LOG( GetNetworkLogName(), _T( "connect failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
 
 		CLOSE_SOCKET( hSocket );
 		return false;

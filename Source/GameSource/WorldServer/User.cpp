@@ -3322,7 +3322,7 @@ FLWSUser* FLWSUserManager::AddUser( DPID dpidCache, DPID dpidUser, DPID dpidSock
 	else
 	{
 		FLASSERT( FALSE );
-		FLERROR_LOG( PROGRAM_NAME, _T( "이미 존재하는 유저입니다. Cache: %u, User: %u, Socket: %u" ), dpidCache, dpidUser, dpidSocket );
+		FLERROR_LOG( PROGRAM_NAME, _T( "User already exists. Cache: %u, User: %u, Socket: %u" ), dpidCache, dpidUser, dpidSocket );
 		pUser = NULL;
 	}
 
@@ -4916,7 +4916,7 @@ void FLWSUserManager::AddStateMode( FLWSUser* pUser, BYTE nFlag )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "나오면 안됨.. 시전" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Should not occur.. cast" ) );
 			return;
 		}
 	}

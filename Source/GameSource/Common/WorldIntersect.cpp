@@ -763,7 +763,7 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 					{
 						if( nNonCullNum >= 10000 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "범위를 넘어섬." ) );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Out of range." ) );
 							break;
 						}
 						if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.

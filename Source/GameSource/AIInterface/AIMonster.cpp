@@ -366,7 +366,7 @@ BOOL CAIMonster::MoveProcessIdle( const AIMSG & /*msg*/ )
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
 			if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange 이상:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange exceeded: %d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
 				return TRUE;
 			}
 
@@ -775,7 +775,7 @@ BOOL CAIMonster::MoveProcessStand( const AIMSG & /*msg*/ )
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
 			if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange 이상:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange exceeded: %d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
 				return TRUE;
 			}
 
@@ -882,7 +882,7 @@ BOOL CAIMonster::MoveProcessPatrol( const AIMSG & /*msg*/ )
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
 			if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange 이상:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange exceeded: %d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
 				return TRUE;
 			}
 
@@ -1098,7 +1098,7 @@ DWORD CAIMonster::GetAtkRange( DWORD dwAtkMethod )
 #ifdef _DEBUG
 	if( pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%d이 NULL이다. (%s)" ), dwAtkMethod, GetMover()->GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%d is NULL. (%s)" ), dwAtkMethod, GetMover()->GetName() );
 	}
 #endif
 	return pItemProp->dwAttackRange;
@@ -1145,7 +1145,7 @@ void CAIMonster::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 		int id = pMover->m_sfxHitArray.Add( 0, pTarget->GetId(), AF_GENERIC, 0 );	// This part seems like it should go inside DoAttackRange.
 		DWORD dwItemID = dwAtkItem;
 		if( dwItemID == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 dwAtk2가 지정되지 않았다" ), pMover->GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: dwAtk2 of %s is not specified" ), pMover->GetName() );
 
 		if( pMover->DoAttackRange( pTarget, dwItemID, id ) != 1 )
 			pMover->m_sfxHitArray.RemoveSfxHit( id, FALSE );	// Removed again what was added with sfxHitArray.Add.
@@ -1156,7 +1156,7 @@ void CAIMonster::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 		// The special attack routine may also perform a short-range attack internally.
 		DWORD dwItemID = dwAtkItem;
 		if( dwItemID == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 공격%d가 지정되지 않았다" ), pMover->GetName(), dwAtkMethod );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: %s attack %d is not specified" ), pMover->GetName(), dwAtkMethod );
 		if( dwAtkMethod == 3 )
 			pMover->DoAttackSP( pTarget, dwItemID );
 		else
@@ -1344,7 +1344,7 @@ void CAIMonster::SubSummonProcess( CMover * /*pTarget*/ )
 				CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
 				if( NULL == pObj )	
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "소환 실패 %d" ), pProp->m_nSummID );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Summon failed %d" ), pProp->m_nSummID );
 					return;
 				}
 				vLocal.x = 1.5f - xRandomF( 3.0f );		// Spawn randomly around the boss.
@@ -1502,7 +1502,7 @@ BOOL CAIMonster::MoveProcessRage( const AIMSG & msg )
 			if( nTargetJob < 0 )	nTargetJob = 0;		// Must check because it is initialized to -1 by default.
 			if( nTargetJob >= MAX_JOB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access %d" ), nTargetJob );
 				nTargetJob = 0;
 			}
 
@@ -1649,7 +1649,7 @@ BOOL CAIMonster::MoveProcessRagePatrol( const AIMSG & msg )
 			if( nTargetJob < 0 )	nTargetJob = 0;		// Must check because it is initialized to -1 by default.
 			if( nTargetJob >= MAX_JOB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access %d" ), nTargetJob );
 				nTargetJob = 0;
 			}
 

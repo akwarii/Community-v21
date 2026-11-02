@@ -1011,7 +1011,7 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 	if( !m_pWallObj )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find housing object %s" ), strHouseObjName.c_str() );
-		AfxMessageBox( "하우징 오브젝트가 없습니다, 중형길드하우스라면 obj_miniwall11.o3d가 없습니다" );
+		AfxMessageBox( "Housing object is missing; for a medium guild house, obj_miniwall11.o3d is missing" );
 		return FALSE;
 	}
 

@@ -22,13 +22,13 @@ bool	FLEventArenaTeamManager::AddTeamMember( const TCHAR* pszName, const T_EVENT
 
 	if( pTeam == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "팀 생성에 실패하였습니다. TeamName: %s, MemberName: %s" ), pszName, pMember->szCharName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create team. TeamName: %s, MemberName: %s" ), pszName, pMember->szCharName );
 		return false;
 	}
 
 	if( pTeam->AddMember( pMember ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "팀맴버 추가에 실패하였습니다. TeamName: %s, PartyID: %d, MemberName: %s" ), pszName, pMember->byPartyNumber, pMember->szCharName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to add team member. TeamName: %s, PartyID: %d, MemberName: %s" ), pszName, pMember->byPartyNumber, pMember->szCharName );
 		return false;
 	}
 
@@ -128,7 +128,7 @@ FLEventArenaTeam*	FLEventArenaTeamManager::FindTeam( DWORD dwTeamID )	const
 {
 	if( 0 >= dwTeamID || dwTeamID > m_vecTeams.size() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "팀 인덱스 범위를 넘어 섰습니다. TeamID: %d" ), dwTeamID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Team index out of range. TeamID: %d" ), dwTeamID );
 		return NULL;
 	}
 
@@ -196,7 +196,7 @@ FLEventArenaTeam*	FLEventArenaTeamManager::NewTeam( const TCHAR* pszName )
 	FLEventArenaTeam* pNewTeam = new FLEventArenaTeam( &tTeamInfo );
 	if( pNewTeam == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 팀 생성 실패 ID: %d, Name: %s" ), tTeamInfo.dwID, tTeamInfo.szName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create Event Arena team ID: %d, Name: %s" ), tTeamInfo.dwID, tTeamInfo.szName );
 		return NULL;
 	}
 

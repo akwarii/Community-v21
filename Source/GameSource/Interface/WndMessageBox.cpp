@@ -87,9 +87,9 @@ void CWndMessageBox::OnInitialUpdate()
 	{
 		case MB_ABORTRETRYIGNORE:
 			{
-				m_wndButton1.Create( "중단"  , 0, rect3_1, this, IDABORT );
-				m_wndButton2.Create( "재시도", 0, rect3_1, this, IDRETRY );
-				m_wndButton3.Create( "무시"  , 0, rect3_1, this, IDIGNORE);
+				m_wndButton1.Create( "Abort"  , 0, rect3_1, this, IDABORT );
+				m_wndButton2.Create( "Retry", 0, rect3_1, this, IDRETRY );
+				m_wndButton3.Create( "Ignore"  , 0, rect3_1, this, IDIGNORE);
 			}
 			break;
 		case MB_OK:
@@ -137,20 +137,20 @@ void CWndMessageBox::OnInitialUpdate()
 			break;
 		case MB_RETRYCANCEL:
 			{
-				m_wndButton1.Create("재시도", 0, rect2_1, this, IDRETRY );
+				m_wndButton1.Create("Retry", 0, rect2_1, this, IDRETRY );
 				m_wndButton2.Create("CANCEL", 0, rect2_2, this, IDCANCEL);
 			}
 			break;
 		case MB_YESNO:
 			{
-				m_wndButton1.Create("예"    ,0, rect2_1,this,IDYES);
-				m_wndButton2.Create("아니오",0, rect2_2,this,IDNO );
+				m_wndButton1.Create("Yes"    ,0, rect2_1,this,IDYES);
+				m_wndButton2.Create("No",0, rect2_2,this,IDNO );
 			}
 			break;
 		case MB_YESNOCANCEL:
 			{
-				m_wndButton1.Create("예"    ,0, rect3_1,this,IDYES);//   ,m_pSprPack,9);
-				m_wndButton2.Create("아니오",0, rect3_2,this,IDNO);//    ,m_pSprPack,9);
+				m_wndButton1.Create("Yes"    ,0, rect3_1,this,IDYES);//   ,m_pSprPack,9);
+				m_wndButton2.Create("No",0, rect3_2,this,IDNO);//    ,m_pSprPack,9);
 				m_wndButton3.Create("CANCEL",0, rect3_3,this,IDCANCEL);//,m_pSprPack,9);
 			}
 			break;
@@ -345,9 +345,9 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 	{
 		case MB_ABORTRETRYIGNORE:
 			{
-				m_wndButton1.Create( "중단"  , 0, rect3_1, this, IDABORT );
-				m_wndButton2.Create( "재시도", 0, rect3_1, this, IDRETRY );
-				m_wndButton3.Create( "무시"  , 0, rect3_1, this, IDIGNORE);
+				m_wndButton1.Create( "Abort"  , 0, rect3_1, this, IDABORT );
+				m_wndButton2.Create( "Retry", 0, rect3_1, this, IDRETRY );
+				m_wndButton3.Create( "Ignore"  , 0, rect3_1, this, IDIGNORE);
 			}
 			break;
 		case MB_OK:
@@ -395,20 +395,20 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 			break;
 		case MB_RETRYCANCEL:
 			{
-				m_wndButton1.Create("재시도", 0, rect2_1, this, IDRETRY );
+				m_wndButton1.Create("Retry", 0, rect2_1, this, IDRETRY );
 				m_wndButton2.Create("CANCEL", 0, rect2_2, this, IDCANCEL);
 			}
 			break;
 		case MB_YESNO:
 			{
-				m_wndButton1.Create("예"    ,0, rect2_1,this,IDYES);
-				m_wndButton2.Create("아니오",0, rect2_2,this,IDNO );
+				m_wndButton1.Create("Yes"    ,0, rect2_1,this,IDYES);
+				m_wndButton2.Create("No",0, rect2_2,this,IDNO );
 			}
 			break;
 		case MB_YESNOCANCEL:
 			{
-				m_wndButton1.Create("예"    ,0, rect3_1,this,IDYES);//   ,m_pSprPack,9);
-				m_wndButton2.Create("아니오",0, rect3_2,this,IDNO);//    ,m_pSprPack,9);
+				m_wndButton1.Create("Yes"    ,0, rect3_1,this,IDYES);//   ,m_pSprPack,9);
+				m_wndButton2.Create("No",0, rect3_2,this,IDNO);//    ,m_pSprPack,9);
 				m_wndButton3.Create("CANCEL",0, rect3_3,this,IDCANCEL);//,m_pSprPack,9);
 			}
 			break;

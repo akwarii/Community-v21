@@ -299,7 +299,7 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 		{
 			lpImage = new IMAGE;
 			if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), m_strTexture ), lpImage ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 실패" ), m_strTexture );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open1 failed" ), m_strTexture );
 			m_strWndTileMap.SetAt( m_strTexture, lpImage );
 		}
 		///////////////////////////////////////////////////////
@@ -324,7 +324,7 @@ void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT
 		{
 			lpImage[i] = new IMAGE;
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[i] ) == FALSE )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open2 실패" ), strFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s Open2 failed" ), strFileName );
 			m_strWndTileMap.SetAt( strFileName, lpImage[i] );
 		}
 	}
@@ -562,7 +562,7 @@ void CWndBase::RemoveWnd(CWndBase* pWndBase)
 			int nidx = m_wndArray.GetUpperBound();
 			if( nidx < 0 || nidx >= nSize )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "m_wndArray 범위침범 %d %d" ), nidx, nSize );
+				FLERROR_LOG( PROGRAM_NAME, _T( "m_wndArray out of bounds %d %d" ), nidx, nSize );
 			}
 		}
 		if(pWndBaseTemp) pWndBaseTemp->SetFocus();
@@ -1911,7 +1911,7 @@ CPoint CWndBase::GetStrCenter(C2DRender* p2DRender,LPCTSTR str)
 	CPoint	PtString( 0, 0 );
 
 	CD3DFont* pFont = p2DRender->m_pFont;
-	FLERROR_ASSERT_LOG_RETURN( pFont,	PtString, _T("[윈도우 베이스] 폰트 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pFont,	PtString, _T("[Window Base] Font pointer is invalid.") );
 	
 	pFont->GetTextExtent((TCHAR*)str,&sizeStr);
 

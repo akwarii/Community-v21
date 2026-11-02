@@ -145,7 +145,7 @@ void	FLEventArenaHelper::GiveItems( FLWSUser* pUser, const std::vector< T_EVENT_
 
 			if( pUser->CreateItem( &itemElem ) == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "아이템 지급 실패: User: %s, ItemID: %u, Num: %n" ),
+				FLERROR_LOG( PROGRAM_NAME, _T( "Failed to give item: User: %s, ItemID: %u, Num: %n" ),
 					pUser->GetName(), tGiveItem.dwItemIndex, tGiveItem.byCount );
 			}
 		}
@@ -159,7 +159,7 @@ void	FLEventArenaHelper::Move( FLWSUser* pUser, const T_WORLD_POSITION* pPositio
 		pUser->m_pActMover->SendActMsg( OBJMSG_STOP );
 		if( pUser->REPLACE( g_uIdofMulti, pPosition->dwWorldID, pPosition->tPos, REPLACE_NORMAL, nLayer ) == FALSE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Replace 실패 World(%u) (%f, %f, %f) Layer: %d" ),
+			FLERROR_LOG( PROGRAM_NAME, _T( "Replace failed World(%u) (%f, %f, %f) Layer: %d" ),
 				pPosition->dwWorldID, pPosition->tPos.x, pPosition->tPos.y, pPosition->tPos.z, nLayer );
 		}
 

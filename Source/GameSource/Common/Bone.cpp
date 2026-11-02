@@ -87,7 +87,7 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 	resFp.Read( &nVer, 4, 1 );		// version
 	if( nVer < VER_BONE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 버전은 %d.  최신버전은 %d" ), szFileName, nVer, VER_BONE );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Version of %s is %d.  Latest version is %d" ), szFileName, nVer, VER_BONE );
 		resFp.Close();
 		return FAIL;
 	}
@@ -368,7 +368,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 	BOOL bRet = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );
 	if( bRet == FALSE )	
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : 찾을 수 없음" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), szFileName );
 		resFp.Close();
 		return FAIL;
 	}
@@ -376,7 +376,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 	resFp.Read( &nVer, 4, 1 );		// version
 	if( nVer != VER_MOTION )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 버전은 %d.  최신버전은 %d" ), szFileName, nVer, VER_MOTION );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Version of %s is %d.  Latest version is %d" ), szFileName, nVer, VER_MOTION );
 		resFp.Close();
 		return FAIL;
 	}

@@ -140,12 +140,12 @@ void CDPSrvr::OnError( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 				CMover *pAttacker = prj.GetMover( idAttacker );
 				if( IsValidObj(pAttacker) )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER 피해자:%s(%f,%f,%f), 공격자:%s(%f,%f,%f)" ), pUser->GetName(), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z,
+					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER Victim:%s(%f,%f,%f), Attacker:%s(%f,%f,%f)" ), pUser->GetName(), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z,
 						pAttacker->GetName(), pAttacker->GetPos().x, pAttacker->GetPos().y, pAttacker->GetPos().z );
 					pUser->AddCorrReq( pAttacker );	// Send the invalid attacker back to the requesting client.
 				}
 				else
-					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER 피해자:%s(%f,%f,%f) 이런젠장 서버에서도 pAttacker는 Invalid다. 0x%08x" ),
+					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER Victim:%s(%f,%f,%f) Damn, pAttacker is Invalid on the server too. 0x%08x" ),
 					pUser->GetName(), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z,
 					nData );
 				
@@ -172,7 +172,7 @@ void CDPSrvr::OnShipActMsg( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 		if( IsInvalidObj( pUser->GetIAObjLink() ) )		return;
 		if( idShip != pUser->GetIAObjLink()->GetId() )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "클라에서 보내온 아이디(%d)와 서버에서의 아이디(%d)가 다르다" ), idShip, pUser->GetIAObjLink()->GetId() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "ID sent from client (%d) differs from ID on server (%d)" ), idShip, pUser->GetIAObjLink()->GetId() );
 			return;
 		}
 		

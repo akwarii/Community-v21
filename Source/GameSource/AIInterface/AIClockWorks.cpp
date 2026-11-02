@@ -175,7 +175,7 @@ BOOL	CAIClockWorks::SelectTarget( void )
 		{
 			// Give up target
 #ifdef __INTERNALSERVER
-			FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "LastAtker(%s)가 너무 멀어서(%5.2f) 타겟포기함" ), pLastAttacker->GetName(), sqrt(fDistSq) );
+			FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "LastAtker(%s) is too far (%5.2f), giving up target" ), pLastAttacker->GetName(), sqrt(fDistSq) );
 #endif
 			
 			m_idLastAttacker = NULL_ID;
@@ -263,14 +263,14 @@ BOOL	CAIClockWorks::SelectTarget( void )
 				if( pTarget )
 					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), pTarget->GetName() );
 				else
-					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), _T( "없음" ) );
+					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, pMover->GetName(), _T( "None" ) );
 			}
 			else
 			{
 				if( pTarget )
-					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "없음." ), pTarget->GetName() );
+					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "None." ), pTarget->GetName() );
 				else
-					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "없음." ), _T( "없음" ) );
+					FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "rand:%d LastAttacker:%s SelectTarget:%s" ), dwNum, _T( "None." ), _T( "None" ) );
 			}
 
 		}
@@ -422,10 +422,10 @@ BOOL CAIClockWorks::MoveProcessRage()
 				CString strType;
 				switch( m_nAttackType )
 				{
-				case CAT_SLASH:		strType = "베기";	break;
-				case CAT_SHOOT:		strType = "쏘기";	break;
-				case CAT_LASER:		strType = "레이저";	break;
-				case CAT_QUAKE:		strType = "밟기";	break;
+				case CAT_SLASH:		strType = "Slash";	break;
+				case CAT_SHOOT:		strType = "Shoot";	break;
+				case CAT_LASER:		strType = "Laser";	break;
+				case CAT_QUAKE:		strType = "Stomp";	break;
 				}
 				FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "AtkType:%s Dist:%5.2f" ), strType, sqrt(fDistSq) );
 			}

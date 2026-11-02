@@ -30,7 +30,7 @@ CWndCommonItemExchangeConfirm::~CWndCommonItemExchangeConfirm()
 //---------------------------------------------------------------------------------------------
 BOOL CWndCommonItemExchangeConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] 부모 윈도우 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Parent window pointer is invalid.") );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_GOLD, WBS_MODAL, 0, pWndParent );
 }
 
@@ -45,12 +45,12 @@ void CWndCommonItemExchangeConfirm::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	CWndButton* pWndButtonOk( static_cast<CWndButton*>( GetDlgItem( WIDC_OK ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] 에디트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Edit control pointer is invalid.") );
 
 	pWndButtonOk->SetDefault( TRUE );
 
 	m_pWndEditCount = ( static_cast<CWndEdit*>( GetDlgItem( WIDC_EDIT ) ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] 에디트 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Edit control pointer is invalid.") );
 
 	m_pWndEditCount->SetString( _T("0") );	
 	m_pWndEditCount->SetFocus();
@@ -67,13 +67,13 @@ void CWndCommonItemExchangeConfirm::OnInitialUpdate()
 bool CWndCommonItemExchangeConfirm::SetItemExchangeInfo(const DWORD dwMMIDefineIndex, const int nSelectedIndex, const int PossibleMaxExchangeCount)
 {
 	if( -1 == dwMMIDefineIndex )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] MMI 인덱스 정보가 올바르지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window (Exchange Quantity Input)] MMI index info is incorrect.") );
 
 	if( -1 == nSelectedIndex )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] 선택 인덱스 정보가 올바르지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Selection index info is incorrect.") );
 
 	if( 1 > PossibleMaxExchangeCount )
-		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[범용 아이템 교환 창(아이템 교환 개수 입력)] 교환 개수 정보가 올바르지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Exchange quantity info is incorrect.") );
 
 	m_dwMMIDefineIndex			= dwMMIDefineIndex;
 	m_nSelectedIndex			= nSelectedIndex;

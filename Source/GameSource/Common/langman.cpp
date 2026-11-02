@@ -19,7 +19,7 @@ CLangMan::~CLangMan()
 	for( ItorLanguageData Itor = m_mapLanguageData.begin(); Itor != m_mapLanguageData.end(); ++Itor )
 	{
 		PLANG_DATA pLangData = Itor->second;
-		FLERROR_ASSERT_LOG_DO( pLangData, continue, _T("[언어 매니져] 언어 정보 포인터가 유효하지 않습니다. 삭제 무시") );	
+		FLERROR_ASSERT_LOG_DO( pLangData, continue, _T("[Language Manager] Language info pointer is invalid. Delete ignored") );	
 		
 		SAFE_DELETE( pLangData );
 	}
@@ -35,18 +35,18 @@ CLangMan::~CLangMan()
 //---------------------------------------------------------------------------------------------
 BOOL CLangMan::Load( LPCTSTR lpszFileName )
 {
-	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[언어 매니져] 파일을 불러 올 수 없습니다.") );	
+	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Cannot load file.") );	
 
 	CScanner s;
 	if( FALSE == s.Load( lpszFileName, TRUE ) ) 
-		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[언어 매니져] 스캐너로 읽어오기 실패.") );	
+		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Failed to read with scanner.") );	
 
 	DWORD dwLang( s.GetNumber() );	// dwLang
 
 	while( s.tok != FINISHED )
 	{
 		PLANG_DATA	pData = new LANG_DATA(); 
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[언어 매니져] 언어 데이터 생성 실패 - 언어번호 : [%u]."), dwLang );	
+		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Language Manager] Failed to create language data - language number : [%u]."), dwLang );	
 		
 		s.GetToken();
 		s.GetToken();	// szPath
@@ -140,11 +140,11 @@ LANG_DATA const * CLangMan::GetLangData( DWORD dwLang )
 	ItorLanguageData Itor = m_mapLanguageData.find( dwLang );
 
 	if( Itor == m_mapLanguageData.end() )
-		FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[언어 매니져] 언어 정보를 찾을 수 없습니다 - [ %u ]."),  dwLang );	
+		FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[Language Manager] Cannot find language info - [ %u ]."),  dwLang );	
 		
 
 	PLANG_DATA pLangData = Itor->second;
-	FLERROR_ASSERT_LOG_RETURN( pLangData, NULL, _T("[언어 매니져] 언어 정보 포인터가 유효하지 않습니다 - [ %u ]."),  dwLang );	
+	FLERROR_ASSERT_LOG_RETURN( pLangData, NULL, _T("[Language Manager] Language info pointer is invalid - [ %u ]."),  dwLang );	
 
 	return pLangData;
 }

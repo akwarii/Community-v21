@@ -834,7 +834,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "빗자루정보 읽기 실패 %d" ), g_pPlayer->GetRideItemIdx() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read broom info %d" ), g_pPlayer->GetRideItemIdx() );
 		fTurnAngle = 0.6f;
 	}
 

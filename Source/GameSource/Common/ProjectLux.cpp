@@ -23,7 +23,7 @@ extern	CWorldMng	g_WorldMng;
 #undef max
 
 #define SYNTAX_ERROR		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d syntax error %s" ), szFileName, script.GetLineNum(), nVal, script.token );
-#define UNIDENTIFY_ERROR	FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d 지정되지 않은 디파인 error %s" ), szFileName, script.GetLineNum(), nVal, script.token );
+#define UNIDENTIFY_ERROR	FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d undefined define error %s" ), szFileName, script.GetLineNum(), nVal, script.token );
 #define CUSTOM_ERROR(A)		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d %s %s" ), szFileName, script.GetLineNum(), nVal, A, script.token );		
 
 enum AICMD {
@@ -51,7 +51,7 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 	script.GetToken();	// {
 	if( script.token[0] != '{' )	// Is the { missing after #SCAN.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d SCAN 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d SCAN sector block { is missing." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
 	}
 
@@ -112,7 +112,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 	script.GetToken();	// {
 	if( script.token[0] != '{' )	// Is the { missing after #BATTLE.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d BATTLE 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d BATTLE sector block { is missing." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
 	}
 
@@ -314,7 +314,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				pProp->m_nSummNum  = script.GetNumber();		// How many to summon at once.
 				if( pProp->m_nSummNum > MAX_SUMMON )
 				{
-					CUSTOM_ERROR( "소환할수 있는 개수가 너무 많다" );
+					CUSTOM_ERROR( "Too many summonable" );
 					pProp->m_nSummNum = MAX_SUMMON;		//sun: 12, monster summon rule change
 				}
 
@@ -323,7 +323,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 					UNIDENTIFY_ERROR;
 				pProp->m_nSummID = atoi( script.token );
 				if( GetMoverProp( pProp->m_nSummID ) == NULL )
-					CUSTOM_ERROR( "지정된 몬스터 아이디가 프로퍼티에 없음" );
+					CUSTOM_ERROR( "Specified monster ID is not in the property" );
 			} else
 			if( nCommand == AICMD_EVADE )	// The flee command appeared.
 			{
@@ -344,7 +344,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				if( pProp->m_fBerserkDmgMul <= 0 || pProp->m_fBerserkDmgMul >= 20.0f )
 				{
 					CString str;
-					str.Format( "Berserk명령의 데미지배수의 범위가 이상한거 같은디? %f", pProp->m_fBerserkDmgMul );
+					str.Format( "The damage multiplier range of the Berserk command seems wrong? %f", pProp->m_fBerserkDmgMul );
 					CUSTOM_ERROR( (LPCTSTR)str );
 				}
 			}
@@ -363,7 +363,7 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 	script.GetToken();	// {
 	if( script.token[0] != '{' )	// Is the { missing after #MOVE.
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d MOVE 섹터블럭 { 빠졌음." ), szFileName, script.GetLineNum(), nVal );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d MOVE sector block { missing." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
 	}
 	
@@ -421,7 +421,7 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 
 	if( script.token[0] != '{' )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d AI 다음에 { 없음." ), szFileName, script.GetLineNum(), nVal );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d { missing after AI." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
 	}
 
@@ -452,13 +452,13 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 					return FALSE;
 			} else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d 섹터블럭이름이 이상함(%s)" ), szFileName, script.GetLineNum(), nVal, script.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d sector block name is strange (%s)" ), szFileName, script.GetLineNum(), nVal, script.Token );
 				return FALSE;
 			}
 		} else
 		{
 			// No sector block.
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d 섹터블럭(<)이 없음." ), szFileName, script.GetLineNum(), nVal );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d sector block (<) missing." ), szFileName, script.GetLineNum(), nVal );
 			return FALSE;
 		}
 	}

@@ -243,7 +243,7 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 #endif	// __SKILL0517
 				if( pAddSkillProp == NULL )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s. add스킬(%d)의 프로퍼티가 없다." ), m_szName, nSkillIdx );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for add skill (%d)." ), m_szName, nSkillIdx );
 					return 0;	// property not found
 				}
 				

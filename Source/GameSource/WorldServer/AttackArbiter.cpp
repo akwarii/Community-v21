@@ -653,7 +653,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 						(DWORD)( random(100) ) < pAttackerHandItemProp->dwActiveSkillRate )	// Did it pass the activation probability?
 					{
 						g_cSkillSystem->DoActiveSkill( m_pAttacker, dwActiveSkill, dwActiveSkillLevel, m_pDefender, true );		// dwActiveSkill Lv1 is activated. Passing true means the probability was calculated here, so do not do it inside.
-						FLTRACE_LOG( PROGRAM_NAME, _T( "%sÀÇ ActiveSkill ¹ßµ¿, " ), m_pAttacker->GetName() );
+						FLTRACE_LOG( PROGRAM_NAME, _T( "%s's ActiveSkill triggered, " ), m_pAttacker->GetName() );
 					}
 				}
 			}

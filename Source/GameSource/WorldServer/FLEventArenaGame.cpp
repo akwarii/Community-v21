@@ -1326,7 +1326,7 @@ void	FLEventArenaGame::CallDeathNPC()
 			m_pBlueTeam->CallDeathNPC( dwDeathNPC, m_pSpec, m_vecDeathNPCs ) == false )
 		{
 			//DestroyDeathNPC();
-			FLERROR_LOG( PROGRAM_NAME, _T( "모든 사신이 소환되지 못했습니다." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not all Grim Reapers were summoned." ) );
 		}
 	}
 }

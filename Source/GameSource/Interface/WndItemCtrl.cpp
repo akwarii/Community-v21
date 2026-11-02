@@ -1222,7 +1222,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 //---------------------------------------------------------------------------------------------
 void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[윈도우 아이템 컨트롤] 플레이어 포인터가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Item Control] Player pointer is invalid") );
 	
 	if(_GetContentState(CT_NEW_INVENTORY) == CS_VER2)
 	{
@@ -1517,21 +1517,21 @@ bool CWndItemCtrl::OnLButtonDownEventProcess_UnSeal( int nParent )
 		return false;
 
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
-	FLERROR_ASSERT_LOG_RETURN( pWndInventory, false, _T("[윈도우 아이템 컨트롤] 윈도우 인벤토리 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndInventory, false, _T("[Window Item Control] Window inventory pointer is invalid.") );
 
 	const FLItemBase* pUnSealKeyItem = pWndInventory->GetUnSealKeyItem();
 	if( NULL == pUnSealKeyItem )
 		return false;
 
 	PT_ITEM_SPEC pItemSpec = m_pFocusItem->GetProp();
-	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[윈도우 아이템 컨트롤] 아이템 스펙을 얻어올 수 없습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Window Item Control] Cannot get item spec.") );
 	
 	if( pItemSpec->dwItemKind2 == IK2_ELLDINPOTION &&
 		pItemSpec->dwItemKind3 == IK3_SAVEPOTION )
 	{
 		if( FALSE == g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_ELLDINPOTION_TEXT11 ), MB_OKCANCEL, this ) )
 		{
-			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[윈도우 아이템 컨트롤] 아이템 사용 메시지 박스 생성 실패.") );
+			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Window Item Control] Failed to create item use message box.") );
 		}
 		else
 		{
@@ -1567,7 +1567,7 @@ BOOL CWndItemCtrl::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		if( pWndBase == g_WndMng.GetMessageBox() )
 		{
 			CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
-			FLERROR_ASSERT_LOG_RETURN( pWndInventory, FALSE, _T("[윈도우 아이템 컨트롤] 윈도우 인벤토리 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_RETURN( pWndInventory, FALSE, _T("[Window Item Control] Window inventory pointer is invalid.") );
 
 			if( IDOK == nID )
 				pWndInventory->DoUnSeal();
@@ -1719,7 +1719,7 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 			
 			if(pItemElem->GetProp() == NULL)
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "GetProp가 NULL ItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
+				FLERROR_LOG( PROGRAM_NAME, _T( "GetProp is NULL ItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
 			}
 			FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pItemElem->GetName() );
 		}
@@ -1738,7 +1738,7 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 		
 		if(pItemElem->GetProp() == NULL)
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "GetProp가 NULL\nItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
+			FLERROR_LOG( PROGRAM_NAME, _T( "GetProp is NULL\nItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
 		}
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pItemElem->GetName() );
 	}

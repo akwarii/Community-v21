@@ -97,21 +97,21 @@ int		CMover::GetQueueCastingTime()
 			SkillProp *pSkillProp = pSkill->GetProp();
 			if( !( pSkillProp ) )					// Get the property of the skill taken from the JobSkill list.
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 없다." ), m_szName, pSkill->dwSkill );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for skill (%d)." ), m_szName, pSkill->dwSkill );
 				return FALSE;	// property not found
 			}
 			
 			AddSkillProp* pAddSkillProp= prj.GetAddSkillProp( pSkillProp->dwSubDefine, pSkill->dwLevel );
 			if( !( pAddSkillProp ) )					// Get the property of the skill taken from the JobSkill list.
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s. 애드스킬(%d)의 프로퍼티가 없다." ), m_szName, pSkill->dwSkill );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for add skill (%d)." ), m_szName, pSkill->dwSkill );
 				return FALSE;	// property not found
 			}
 
 #ifdef _DEBUG
 		//sun: 9, added and applied AddSkillProp column for PvP
 			if( (int)pAddSkillProp->dwCastingTime <= 0 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "GetQueueCastingTime : %s의 addProp dwCastingTime이 %d" ), pSkillProp->szName, pAddSkillProp->dwCastingTime );
+				FLERROR_LOG( PROGRAM_NAME, _T( "GetQueueCastingTime : addProp dwCastingTime of %s is %d" ), pSkillProp->szName, pAddSkillProp->dwCastingTime );
 #endif
 
 			nTotalTime += (int)pAddSkillProp->dwCastingTime;	//sun: 9, added and applied AddSkillProp column for PvP
@@ -153,7 +153,7 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 		LPSKILL pSkill = GetSkill( nType, nIdx );
 		if( pSkill == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s는 nIdx에 스킬을 가지고 있지 않다. %d" ), m_szName, nIdx );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s does not have a skill at nIdx. %d" ), m_szName, nIdx );
 			return FSC_SKILLUSE_FAIL;
 		}
 
@@ -730,14 +730,14 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
 	if( pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 의 SkillProp이 NULL %d" ), m_szName, (int)dwItemID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SkillProp of %s is NULL %d" ), m_szName, (int)dwItemID );
 		return FALSE;
 	}
 
 	DWORD dwUseMotion = pItemProp->dwUseMotion;
 	if( dwUseMotion == NULL_ID )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s의 공격%d의 dwUseMotion이 지정되지 않았다" ), m_szName, pItemProp->dwID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "dwUseMotion of %s attack %d is not specified" ), m_szName, pItemProp->dwID );
 		dwUseMotion = MTI_ATK1;		// If no long-range attack motion is specified in the property, use the default motion.
 	}
 	
@@ -789,7 +789,7 @@ int		CMover::DoAttackMelee( CMover *pTarget, OBJMSG dwMsg, DWORD dwItemID )
 		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
 	if( pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 의 SkillProp이 NULL %d" ), GetName(), (int)dwItemID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SkillProp of %s is NULL %d" ), GetName(), (int)dwItemID );
 		return FALSE;
 	}
 
@@ -902,13 +902,13 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 		pProp = prj.GetSkillProp( nAttackID );		// Get the property of the skill used in UseSkill
 		if( pProp == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 업다." ), m_szName, nAttackID );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for skill (%d)." ), m_szName, nAttackID );
 			return;	// property not found
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s. 아이템(%d)의 프로퍼티가 업다." ), m_szName, nAttackID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for item (%d)." ), m_szName, nAttackID );
 		return;	// property not found
 	}
 	

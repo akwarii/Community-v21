@@ -71,7 +71,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 				MakeGemItem.dwItemID = CScript::GetDefineNum( s.Token );
 				if( MakeGemItem.dwItemID == (DWORD)-1 )		// cr
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "아이템이 없는것을 설정했음" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
 					return FALSE;
 				}
 				MakeGemItem.nMinLevel = s.GetNumber();
@@ -189,7 +189,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 	if( pItemElem->GetProp()->dwItemKind1 != IK1_WEAPON )
 	{
 #ifdef __INTERNALSERVER
-		pUser->AddText( "무기가 아님." );
+		pUser->AddText( "Not a weapon." );
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}
@@ -198,7 +198,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 		pItemElem->GetProp()->dwReferStat1 != WEAPON_UNIQUE )
 	{
 #ifdef __INTERNALSERVER
-	pUser->AddText( "dwReferStat1 값이 WEAPON_GENERAL, WEAPON_UNIQUE 가 아님." );
+	pUser->AddText( "dwReferStat1 value is not WEAPON_GENERAL or WEAPON_UNIQUE." );
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}
@@ -561,7 +561,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	if( pItemElemWeapon->GetProp()->dwItemKind1 != IK1_WEAPON )
 	{
 #ifdef __INTERNALSERVER
-		pUser->AddText( "무기가 아님." );
+		pUser->AddText( "Not a weapon." );
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}
@@ -570,7 +570,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	if( pItemElemWeapon->GetProp()->dwReferTarget1 == NULL_ID )
 	{
 #ifdef __INTERNALSERVER
-		pUser->AddText( "dwReferTarget1 에 변환될 아이템 ID가 없음." );
+		pUser->AddText( "No item ID to convert to in dwReferTarget1." );
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;	
 	}
@@ -580,7 +580,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		  pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_UNIQUE )
 	{
 #ifdef __INTERNALSERVER
-		pUser->AddText( "dwReferStat1 값이 WEAPON_GENERAL, WEAPON_UNIQUE 가 아님." );
+		pUser->AddText( "dwReferStat1 value is not WEAPON_GENERAL or WEAPON_UNIQUE." );
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}

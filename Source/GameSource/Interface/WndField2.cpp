@@ -2835,7 +2835,7 @@ void CWndEArenaGroup::SetPartyID( const BYTE byPartyID )
 	const char* pszFind	= ::strstr( pszName, "%d" );
 	if( NULL == pszFind )
 	{
-		FLERROR_LOG( PROGRAM_NAME, "이벤트아레나 그룹이름 문자열 오류 _%d", TID_MMI_EVENTARENA_PARTYNUMBER );
+		FLERROR_LOG( PROGRAM_NAME, "Event Arena group name string error _%d", TID_MMI_EVENTARENA_PARTYNUMBER );
 	}
 
 	CString strName;
@@ -6535,7 +6535,7 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 		//This feature is only supported if a search has been performed at least once
 		if( FALSE == m_bReceivedData )
 		{
-			g_WndMng.OpenMessageBox( "검색을 진행한후 이용할수있습니다 ID필요" );
+			g_WndMng.OpenMessageBox( "Available only after performing a search. ID needed" );
 			return FALSE;
 		}
 	}
@@ -9470,7 +9470,7 @@ void CWndCancel_ComposeWeapon::ReceivedPacket( const FLSnapshotItemUpgradeCombin
 {
 	if( false == kData.bCanInitialize )
 	{
-		g_WndMng.OpenMessageBox( "등록할수 없는아이템 확인요망 ID필요" );
+		g_WndMng.OpenMessageBox( "Item cannot be registered. Please check. ID needed" );
 		Reset( );
 		return;
 	}

@@ -140,7 +140,7 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	}
 	if( i >= MAX_MATERIAL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "텍스쳐 갯수를 넘어섰다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Texture count exceeded." ) );
 		return NULL;
 	}
 

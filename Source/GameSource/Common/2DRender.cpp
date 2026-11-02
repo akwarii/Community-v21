@@ -1199,7 +1199,7 @@ BOOL C2DRender::RenderTextureForMinimap( const CRect& kRect, CTexture* pTexture,
 
 BOOL C2DRender::RenderTextureUVEx( CPoint ptStart, CPoint ptOffset, CTexture* pTexture, float l, float t, float r, float b )
 {
-	FLERROR_ASSERT_LOG_RETURN( pTexture, FALSE, _T("[2D Render] 텍스쳐 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pTexture, FALSE, _T("[2D Render] Texture pointer is invalid.") );
 
 	ptStart += m_ptOrigin;
 	CPoint ptCenter = pTexture->m_ptCenter;
@@ -1593,7 +1593,7 @@ BOOL CTexture::CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice,
 //			exit(1);
 //		}
 #endif
-		FLERROR_LOG( PROGRAM_NAME, _T( "텍스춰 생성 못함. Error = %d, cx = %d, cy = %d" ), hr, nWidth, nHeight );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create texture. Error = %d, cx = %d, cy = %d" ), hr, nWidth, nHeight );
 		FLASSERT( 0 );
 		return FALSE;
 	}
@@ -1701,7 +1701,7 @@ BOOL CTexture::LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3D
 			else
 			{
 			#ifndef _DEBUG
-				FLERROR_LOG( PROGRAM_NAME, _T( "Lock 실패 : Error = %d" ), hr );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed : Error = %d" ), hr );
 				FLASSERT( 0 );
 			#endif
 			}
@@ -1759,7 +1759,7 @@ BOOL CTexture::LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3D
 			else
 			{
 			#ifndef _DEBUG
-				FLERROR_LOG( PROGRAM_NAME, _T( "Lock 실패 : Error = %d" ), hr );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed : Error = %d" ), hr );
 				FLASSERT( 0 );
 			#endif
 			}
@@ -2121,7 +2121,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 		{	
 			if( dwCount >= m_dwNumber )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), pszFileName, m_dwNumber, dwCount );
 				return FALSE;
 			}
 			int nCnt = 0;
@@ -2145,7 +2145,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 						
 						if( dwCount >= m_dwNumber )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), pszFileName, m_dwNumber, dwCount );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated :%d, actual count : %d" ), pszFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
 						

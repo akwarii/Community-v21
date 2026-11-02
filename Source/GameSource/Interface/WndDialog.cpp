@@ -498,7 +498,7 @@ void CWndDialog::ParsingString( LPCTSTR lpszString )
 				{
 					LPCHARACTER lpCharacter = pMover->GetCharacter();
 					CString string;
-					string.Format( "%s에서 [%s]와 [] 사이에 잡문자가 들어있거나 연결이 안된다.", lpCharacter->m_szDialog, strWord );
+					string.Format( "In %s, there are stray characters between [%s] and [] or they are not connected.", lpCharacter->m_szDialog, strWord );
 					AfxMessageBox( string );
 				}
 				strOriginal += editString[ i ];
@@ -820,7 +820,7 @@ void CWndDialog::MakeAnswerButton()
 		for( int i = 0; i < m_nWordButtonNum; i++ )
 		{
 			WORDBUTTON* pWordButton = &m_aWordButton[ i ];
-			FLERROR_ASSERT_LOG_DO( pWordButton, continue, _T("[윈도우 다이얼로그] 버튼 문자 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pWordButton, continue, _T("[Window Dialog] Button string pointer is invalid.") );
 
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 				rect = CRect( x, lpWndCtrl->rect.bottom - 20, x + 70, lpWndCtrl->rect.bottom + 10 );

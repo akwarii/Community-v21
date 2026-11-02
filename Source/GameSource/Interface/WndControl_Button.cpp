@@ -52,13 +52,13 @@ CWndButton::~CWndButton()
 //---------------------------------------------------------------------------------------------
 BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID, int nFontColorR, int nFontColorG, int nFontColorB )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[윈도우 버튼] 부모 윈도우 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Button] Parent window pointer is invalid.") );	
 
 	dwStyle |= WBS_HIGHLIGHT;
 
 	if( NULL == lpszCaption )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T("[윈도우 버튼] Caption 문자열 없음") );
+		FLERROR_LOG( PROGRAM_NAME, _T("[Window Button] No Caption string") );
 		FLASSERT( lpszCaption );
 	}	
 	
@@ -66,7 +66,7 @@ BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, C
 		m_strTitle = lpszCaption;
 	
 	BOOL bResult = CWndBase::Create( dwStyle | WBS_CHILD | WBS_NOFRAME, rect, pParentWnd, nID);
-	FLERROR_ASSERT_LOG_RETURN( bResult, FALSE, _T("[윈도우 버튼] 윈도우 버튼 생성 실패.") );			
+	FLERROR_ASSERT_LOG_RETURN( bResult, FALSE, _T("[Window Button] Failed to create window button.") );			
 
 	SetFontColor( nFontColorR, nFontColorG, nFontColorB );
 

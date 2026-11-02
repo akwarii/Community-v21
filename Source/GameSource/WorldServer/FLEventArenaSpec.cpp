@@ -40,7 +40,7 @@ bool	FLEventArenaSpec::AddTonement( const T_EVENT_ARENA_TONEMENT_SPEC* pTonement
 
 	if( pTonement->nNeedWinCount > MAX_EVENT_ARENA_WIN_COUNT )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "토너먼트 필요 승수가 너무 많습니다. Tonement: %s, NeedWinCount: %d" ), pTonement->szName, pTonement->nNeedWinCount );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Tournament required win count is too high. Tonement: %s, NeedWinCount: %d" ), pTonement->szName, pTonement->nNeedWinCount );
 	}
 
 	T_EVENT_ARENA_TONEMENT tTonement;
@@ -142,7 +142,7 @@ const T_EVENT_ARENA_TONEMENT*	FLEventArenaSpec::GetTonement( DWORD dwTonementID 
 {
 	if( 0 >= dwTonementID || dwTonementID > m_vecTonements.size() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "토너먼트 인덱스를 넘어섰습니다. TonementID: %d" ), dwTonementID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Tournament index exceeded. TonementID: %d" ), dwTonementID );
 		return NULL;
 	}
 

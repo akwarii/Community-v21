@@ -252,7 +252,7 @@ int CRespawner::Add( CRespawnInfo & ri, int nType )
 		{
 			 if( ( * i ).m_nGMIndex == ri.m_nGMIndex )
 			 {
-				FLERROR_LOG( PROGRAM_NAME, _T( "같은 ID 발견 : %d, %d, %f, %f, %d" ), ri.m_dwIndex, ri.m_dwType, ri.m_vPos.x, ri.m_vPos.z, nType );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Same ID found : %d, %d, %f, %f, %d" ), ri.m_dwIndex, ri.m_dwType, ri.m_vPos.x, ri.m_vPos.z, nType );
 				return -1;
 			 }
 		}
@@ -269,7 +269,7 @@ BOOL CRespawner::DoRemove( int nRespawnNo, int nType )
 	BOOL bResult = FALSE;
 	if( nType == RESPAWNTYPE_REGION )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "RESPAWN_REGION 타입은 삭제할 수 없음 : %d" ), nRespawnNo );
+		FLERROR_LOG( PROGRAM_NAME, _T( "RESPAWN_REGION type cannot be deleted : %d" ), nRespawnNo );
 		return FALSE;
 	}
 	else
@@ -299,7 +299,7 @@ BOOL CRespawner::Remove( int nRespawnNo, int nType )
 		return NULL;
 	if( nType == RESPAWNTYPE_REGION )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "RESPAWN_REGION 타입은 삭제할 수 없음 : %d" ), nRespawnNo );
+		FLERROR_LOG( PROGRAM_NAME, _T( "RESPAWN_REGION type cannot be deleted : %d" ), nRespawnNo );
 		return FALSE;
 	}
 	else

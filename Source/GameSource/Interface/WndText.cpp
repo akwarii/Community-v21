@@ -316,7 +316,7 @@ BOOL CWndTextLetter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 BOOL CWndTextQuest::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( "퀘스트를 진행하시겠습니까?", pWndParent, MB_OKCANCEL );
+	return CWndMessageBox::Initialize( "Do you want to proceed with the quest?", pWndParent, MB_OKCANCEL );
 }
 BOOL CWndTextQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {

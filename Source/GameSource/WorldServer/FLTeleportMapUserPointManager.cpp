@@ -113,7 +113,7 @@ bool	FLTeleportMapUserPointManager::CanUseTeleportMapItem( FLWSUser* pUser, DWOR
 {
 	if( _GetContentState( CT_TELEPORTER ) == CS_NOT_SUPPORTED )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도 아이템을 사용 할 수 없는 ContentSwitch 설정입니다. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ContentSwitch setting does not allow using teleport map items. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
 		return false;
 	}
 
@@ -212,7 +212,7 @@ bool	FLTeleportMapUserPointManager::OnDoUseTeleportMapItem( FLWSUser* pUser, DWO
 			std::vector< T_TELEPORTMAP_POINT > vecEmptyPoints;
 			if( Add( pUser->m_idPlayer, &vecEmptyPoints ) == false )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "유저 등록 지점 리스트를 생성할 수 없습니다. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Cannot create user registered point list. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
 				return false;
 			}
 
@@ -225,12 +225,12 @@ bool	FLTeleportMapUserPointManager::OnDoUseTeleportMapItem( FLWSUser* pUser, DWO
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "유저 등록 지점 리스트를 찾을 수 없습니다. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find user registered point list. User: %s(%d)" ), pUser->GetName(), pUser->m_idPlayer );
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 텔레포트 지도 아이템입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Unknown teleport map item. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 		return false;
 	}
 
@@ -279,7 +279,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 						PT_TELEPORTMAP_POINT pSpec = g_xSpecManager->GetSpecTeleportMapPoint( pMsg->dwTeleportID );
 						if( pSpec == NULL )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지점 스펙을 찾을 수 없습니다. TeleportID: %d" ), pMsg->dwTeleportID );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport point spec. TeleportID: %d" ), pMsg->dwTeleportID );
 							return;
 						}
 
@@ -287,7 +287,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "일반 텔레포트 아이템 패킷의 타입 정보가 잘못되었습니다. User: %s, Type: %d" ), pUser->GetName(), pMsg->byType );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Invalid type info in normal teleport item packet. User: %s, Type: %d" ), pUser->GetName(), pMsg->byType );
 						return;
 					}
 				}
@@ -299,7 +299,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 						PT_TELEPORTMAP_POINT pSpec = g_xSpecManager->GetSpecTeleportMapPoint( pMsg->dwTeleportID );
 						if( pSpec == NULL )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지점 스펙을 찾을 수 없습니다. TeleportID: %d" ), pMsg->dwTeleportID );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport point spec. TeleportID: %d" ), pMsg->dwTeleportID );
 							return;
 						}
 
@@ -310,14 +310,14 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 						FLTeleportMapUserPoints* pUserPoint = Find( pUser->m_idPlayer );
 						if( pUserPoint == NULL )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s" ), pUser->GetName() );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s" ), pUser->GetName() );
 							return;
 						}
 
 						const T_TELEPORTMAP_POINT* pPoint = pUserPoint->Find( pMsg->dwTeleportID );
 						if( pPoint == NULL )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s, TeleportID: %d" ), pUser->GetName(), pMsg->dwTeleportID );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s, TeleportID: %d" ), pUser->GetName(), pMsg->dwTeleportID );
 							return;
 						}
 
@@ -325,7 +325,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "유저 텔레포트 아이템 패킷의 타입 정보가 잘못되었습니다. User: %s, Type: %d" ), pUser->GetName(), pMsg->byType );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Invalid type info in user teleport item packet. User: %s, Type: %d" ), pUser->GetName(), pMsg->byType );
 						return;
 					}
 				}
@@ -333,7 +333,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 
 			default:
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 유형의 텔레포트 지도입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Unknown type of teleport map. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 					return;
 				}
 				break;
@@ -344,14 +344,14 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 				if( CanTeleport( pUser, tPosition.dwWorldID, tPosition.tPos ) == false )
 				{
 					pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT04 );
-					FLERROR_LOG( PROGRAM_NAME, _T( "이동할 수 없는 지점입니다. User: %s, WorldID: %d, (%f, %f, %f)" ), pUser->GetName(), tPosition.dwWorldID, tPosition.tPos.x, tPosition.tPos.y, tPosition.tPos.z );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Point is unreachable. User: %s, WorldID: %d, (%f, %f, %f)" ), pUser->GetName(), tPosition.dwWorldID, tPosition.tPos.x, tPosition.tPos.y, tPosition.tPos.z );
 					return;
 				}
 
 				if( pUser->REPLACE( g_uIdofMulti, tPosition.dwWorldID, tPosition.tPos, REPLACE_NORMAL, nDefaultLayer ) == FALSE )
 				{
 					pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT04 );
-					FLERROR_LOG( PROGRAM_NAME, _T( "Replace 실패 User: %s, WorldID: %d, Layer: %d, (%f, %f, %f)" ), pUser->GetName(), tPosition.dwWorldID, nDefaultLayer, tPosition.tPos.x, tPosition.tPos.y, tPosition.tPos.z );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Replace failed User: %s, WorldID: %d, Layer: %d, (%f, %f, %f)" ), pUser->GetName(), tPosition.dwWorldID, nDefaultLayer, tPosition.tPos.x, tPosition.tPos.y, tPosition.tPos.z );
 					return;
 				}
 
@@ -363,7 +363,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도가 아닙니다. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not a teleport map. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
 			return;
 		}
 		break;
@@ -423,7 +423,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 					FLTeleportMapUserPoints* pUserPoint = Find( pUser->m_idPlayer );
 					if( pUserPoint == NULL )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s" ), pUser->GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s" ), pUser->GetName() );
 						return;
 					}
 
@@ -437,7 +437,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 						if( tUserPoint.dwIndex == 0 )
 						{
 							pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT02 );
-							FLERROR_LOG( PROGRAM_NAME, _T( "더 이상 텔레포트 유저 등록 지점을 등록할 수 없습니다. User: %s" ), pUser->GetName() );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot register any more teleport user registered points. User: %s" ), pUser->GetName() );
 							return;
 						}
 
@@ -449,21 +449,21 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 						if( CanTeleport( pUser, tUserPoint.tPosition.dwWorldID, tUserPoint.tPosition.tPos ) == false )
 						{
 							pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT01 );
-							FLERROR_LOG( PROGRAM_NAME, _T( "이곳은 등록할 수 없습니다. User: %s World: %d, (%f, %f, %f)" ), pUser->GetName(), tUserPoint.tPosition.dwWorldID, tUserPoint.tPosition.tPos.x, tUserPoint.tPosition.tPos.y, tUserPoint.tPosition.tPos.z );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot register here. User: %s World: %d, (%f, %f, %f)" ), pUser->GetName(), tUserPoint.tPosition.dwWorldID, tUserPoint.tPosition.tPos.x, tUserPoint.tPosition.tPos.y, tUserPoint.tPosition.tPos.z );
 							return;
 						}
 
 						if( pUserPoint->IsNearPos( &tUserPoint.tPosition, NEAR_DISTANCE ) == true )
 						{
 							pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT05 );
-							FLERROR_LOG( PROGRAM_NAME, _T( "이전 등록지점과 너무 가깝습니다. User: %s World: %d, (%f, %f, %f)" ), pUser->GetName(), tUserPoint.tPosition.dwWorldID, tUserPoint.tPosition.tPos.x, tUserPoint.tPosition.tPos.y, tUserPoint.tPosition.tPos.z );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Too close to the previous registered point. User: %s World: %d, (%f, %f, %f)" ), pUser->GetName(), tUserPoint.tPosition.dwWorldID, tUserPoint.tPosition.tPos.x, tUserPoint.tPosition.tPos.y, tUserPoint.tPosition.tPos.z );
 							return;
 						}
 
 						if( pUserPoint->Add( &tUserPoint ) == false )
 						{
 							pUser->AddDefinedText( TID_MMI_TELEPORTERRORTEXT02 );
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점 등록 실패. User: %s" ), pUser->GetName() );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Failed to register teleport user registered point. User: %s" ), pUser->GetName() );
 							return;
 						}
 
@@ -481,7 +481,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 
 			default:
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 유형의 텔레포트 지도입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Unknown type of teleport map. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 					return;
 				}
 				break;
@@ -491,7 +491,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도가 아닙니다. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not a teleport map. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
 			return;
 		}
 		break;
@@ -534,7 +534,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapChgPointName( FLWSUser* pUs
 					FLTeleportMapUserPoints* pUserPoint = Find( pUser->m_idPlayer );
 					if( pUserPoint == NULL )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s" ), pUser->GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s" ), pUser->GetName() );
 						return;
 					}
 
@@ -554,19 +554,19 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapChgPointName( FLWSUser* pUs
 						}
 						else
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점의 이름을 변경할 수 없습니다. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot rename teleport user registered point. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
 						}
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "유효한 텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find valid teleport user registered point. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
 					}
 				}
 				break;
 
 			default:
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 유형의 텔레포트 지도입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Unknown type of teleport map. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 					return;
 				}
 				break;
@@ -576,7 +576,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapChgPointName( FLWSUser* pUs
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도가 아닙니다. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not a teleport map. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
 			return;
 		}
 		break;
@@ -619,7 +619,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelPoint( FLWSUser* pUser, 
 					FLTeleportMapUserPoints* pUserPoint = Find( pUser->m_idPlayer );
 					if( pUserPoint == NULL )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s" ), pUser->GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s" ), pUser->GetName() );
 						return;
 					}
 
@@ -642,19 +642,19 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelPoint( FLWSUser* pUser, 
 						}
 						else
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 삭제 할 수 없습니다. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Cannot delete teleport user registered point. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
 						}
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "유효한 텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find valid teleport user registered point. User: %s, PointID: %d" ), pUser->GetName(), pMsg->dwUserPointID );
 					}
 				}
 				break;
 
 			default:
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 유형의 텔레포트 지도입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Unknown type of teleport map. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 					return;
 				}
 				break;
@@ -664,7 +664,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelPoint( FLWSUser* pUser, 
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도가 아닙니다. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not a teleport map. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
 			return;
 		}
 		break;
@@ -707,7 +707,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelAllPoint( FLWSUser* pUse
 					FLTeleportMapUserPoints* pUserPoint = Find( pUser->m_idPlayer );
 					if( pUserPoint == NULL )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 지점을 찾을 수 없습니다. User: %s" ), pUser->GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find teleport user registered point. User: %s" ), pUser->GetName() );
 						return;
 					}
 
@@ -732,14 +732,14 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelAllPoint( FLWSUser* pUse
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 유저 등록 모든 지점을 삭제 할 수 없습니다. User: %s" ), pUser->GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Cannot delete all teleport user registered points. User: %s" ), pUser->GetName() );
 					}
 				}
 				break;
 
 			default:
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "알 수 없는 유형의 텔레포트 지도입니다. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Unknown type of teleport map. Item: %s, IK3: %d" ), pItemProp->szName, pItemProp->dwItemKind3 );
 					return;
 				}
 				break;
@@ -749,7 +749,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelAllPoint( FLWSUser* pUse
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "텔레포트 지도가 아닙니다. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not a teleport map. Item: %s, IK2: %d" ), pItemProp->szName, pItemProp->dwItemKind2 );
 			return;
 		}
 		break;

@@ -33,7 +33,7 @@ bool	FLEventArenaTeam::AddMember( const T_EVENT_ARENA_TEAM_MEMBER_SPEC* pMember 
 	FLEventArenaTeamMember* pNewMember = new FLEventArenaTeamMember( pMember );
 	if( pNewMember == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "맴버 생성 실패, TeamName: %s, PartyID: %d, MemberName: %s" ), m_tInfo.szName, pMember->byPartyNumber, pMember->szCharName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create member, TeamName: %s, PartyID: %d, MemberName: %s" ), m_tInfo.szName, pMember->byPartyNumber, pMember->szCharName );
 		return false;
 	}
 
@@ -56,7 +56,7 @@ bool	FLEventArenaTeam::Check()	const
 			BYTE byPartyNumber = pMember->GetInfo().byPartyNumber;
 			if( byPartyNumber <= 0 || byPartyNumber > MAX_PARTY )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "파티 인덱스 오류, TeamName: %s, PartyID: %d, MemberName: %s" ), m_tInfo.szName, byPartyNumber, pMember->GetInfo().szCharName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Party index error, TeamName: %s, PartyID: %d, MemberName: %s" ), m_tInfo.szName, byPartyNumber, pMember->GetInfo().szCharName );
 				return false;
 			}
 
@@ -73,7 +73,7 @@ bool	FLEventArenaTeam::Check()	const
 
 		if( nMemberCount[i] < MIN_MEMBER || nMemberCount[i] > MAX_MEMBER )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "파티 맴버수 오류, TeamName: %s, PartyID: %d" ), m_tInfo.szName, i+1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Party member count error, TeamName: %s, PartyID: %d" ), m_tInfo.szName, i+1 );
 			return false;
 		}
 	}

@@ -54,7 +54,7 @@ bool	CClientSock::Recv()
 		if( err != WSA_IO_PENDING )
 		{
 			SetDebugInfo( err );
-			FLERROR_LOG( GetNetworkLogName(), _T( "Recv 실패 Socket: %d, err: %d" ), GetHandle(), err );
+			FLERROR_LOG( GetNetworkLogName(), _T( "Recv failed Socket: %d, err: %d" ), GetHandle(), err );
 			return false;
 		}
 	}
@@ -85,7 +85,7 @@ bool CClientSock::PostSend()
 		if (err != WSA_IO_PENDING)
 		{
 			SetDebugInfo(err);
-			FLERROR_LOG(GetNetworkLogName(), _T("Send 실패 Socket: %d, err: %d"), GetHandle(), err);
+			FLERROR_LOG(GetNetworkLogName(), _T("Send failed Socket: %d, err: %d"), GetHandle(), err);
 			return false;
 		}
 	}

@@ -1447,7 +1447,7 @@ BOOL CLandscape::InsertObjLink( CObj* pObj )
 
 			if( pObj->m_pNext || pObj->m_pPrev )
 			{
-				FLTRACE_LOG( PROGRAM_NAME, _T( "헉 InsertObjWorld 새로 추가된 오브젝트가 Next와 Prev에 값이 있네?? Type = %d" ), pObj->GetType());
+				FLTRACE_LOG( PROGRAM_NAME, _T( "Oops, InsertObjWorld : newly added object already has values in Next and Prev?? Type = %d" ), pObj->GetType());
 			}
 			pBegObj->InsNextNode(pObj);
 		}
@@ -1456,13 +1456,13 @@ BOOL CLandscape::InsertObjLink( CObj* pObj )
 			aObjLinkMap[nPos] = pObj;
 			if( pObj->m_pNext || pObj->m_pPrev )
 			{
-				FLTRACE_LOG( PROGRAM_NAME, _T( "헉 InsertObjWorld 새로 추가된 오브젝트가 Next와 Prev에 값이 있네?? Type = %d" ), pObj->GetType());
+				FLTRACE_LOG( PROGRAM_NAME, _T( "Oops, InsertObjWorld : newly added object already has values in Next and Prev?? Type = %d" ), pObj->GetType());
 			}
 		}
 	}
 	else
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "헉 InsObjInFld에서 범위를 벗어난게 추가되려고 하네?" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "Oops, InsObjInFld : something out of range is about to be added?" ) );
 		return FALSE;
 	}
 	return TRUE;

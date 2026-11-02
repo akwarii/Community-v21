@@ -58,7 +58,7 @@ void CWndTabCtrl::LoadTabTexture()
 	{
 		strTexture.Format( _T("WndTabTile%02d.bmp"), nIndex );
 		BOOL bResult = m_TextureTab[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[윈도우 탭 컨트롤] 탭 텍스쳐 생성 실패 - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create tab texture - [ %s ]."), strTexture );	
 
 		strTexture = _T("");
 	}
@@ -76,7 +76,7 @@ void CWndTabCtrl::LoadTabTexture()
 	{
 		strTexture.Format( _T("WndTabTile%d.bmp"), nIndex + 10 );
 		BOOL bResult = m_TextureTabSelect[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[윈도우 탭 컨트롤] 선택 탭 텍스쳐 생성 실패 - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create selected tab texture - [ %s ]."), strTexture );	
 
 		strTexture = _T("");
 	}
@@ -107,7 +107,7 @@ void CWndTabCtrl::LoadInventoryTabTexture()
 void CWndTabCtrl::OnInitialUpdate()
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[윈도우 탭 컨트롤] 부모 윈도우 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
 
 	int nParent( pWndBase->GetWndId() );
 	
@@ -142,7 +142,7 @@ BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 		m_aTab.resize( nItem + 1 );
 
 	LPWTCITEM pItem = new WTCITEM;
-	FLERROR_ASSERT_LOG_RETURN( pItem, FALSE,	_T("[윈도우 탭 컨트롤] 윈도우 탭 컨트롤 아이템 생성 실패.") );	
+	FLERROR_ASSERT_LOG_RETURN( pItem, FALSE,	_T("[Window Tab Control] Failed to create window tab control item.") );	
 
 	memcpy( pItem, pTabCtrlItem, sizeof( WTCITEM ) );
 	m_aTab[ nItem ] = pItem;
@@ -198,7 +198,7 @@ CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
 void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[윈도우 탭 컨트롤] 부모 윈도우 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -367,7 +367,7 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[윈도우 탭 컨트롤] 부모 윈도우 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -378,7 +378,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 	CRect rtTabCtrlRect = GetWndTabCtrlWindowRect();
 
 	CTexture* pTexture = &m_TextureTabSelect[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[윈도우 탭 컨트롤] 탭 텍스쳐 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );	
 
 	int nWidth( rtTabCtrlRect.Width() / pTexture->m_size.cx );
 	int nHeight( rtTabCtrlRect.Height() / pTexture->m_size.cy );
@@ -487,7 +487,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[윈도우 탭 컨트롤] 부모 윈도우 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -498,7 +498,7 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 	CRect rtTabCtrlRect = GetWndTabCtrlWindowRect();
 
 	CTexture* pTexture = &m_TextureTab[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[윈도우 탭 컨트롤] 탭 텍스쳐 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );	
 
 	int nWidth( rtTabCtrlRect.Width() / pTexture->m_size.cx );
 	int nHeight( rtTabCtrlRect.Height() / pTexture->m_size.cy );
@@ -538,7 +538,7 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[윈도우 탭 컨트롤] 렌더러 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Window Tab Control] Renderer pointer is invalid.") );	
 
 	DrawTabInventory( p2DRender );
 	DrawTab( p2DRender );
@@ -553,7 +553,7 @@ void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[윈도우 탭 컨트롤] 대상 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );	
 
 	const UINT			nImageCount = 9;
 	LPIMAGE				lpImage[nImageCount] = { NULL, };
@@ -568,10 +568,10 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[윈도우 탭 컨트롤] 이미지 생성 실패 [ %s ]."), strFileName );	
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create image [ %s ]."), strFileName );	
 			
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[윈도우 탭 컨트롤] 이미지 불러오기 실패 [ %s ]."), strFileName );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load image [ %s ]."), strFileName );	
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
@@ -638,7 +638,7 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[윈도우 탭 컨트롤] 대상 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );	
 
 	const UINT			nTabButtonImageCount = 6;
 	LPIMAGE				lpImage[nTabButtonImageCount] = { NULL, };
@@ -653,10 +653,10 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[윈도우 탭 컨트롤] 탭 버튼 이미지 생성 실패 [ %s ]."), strFileName );	
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName );	
 			
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[윈도우 탭 컨트롤] 탭 버튼 이미지 불러오기 실패 [ %s ]."), strFileName );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName );	
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
@@ -768,7 +768,7 @@ int CWndTabCtrl::SetCurSel( int nItem )
 		
 		if( m_nCurSelect >= (int)( m_aTab.size() ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "nItem이 범위를 넘어섬 : nItem(%d) m_aTabSize(%d)" ), m_nCurSelect, m_aTab.size() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "nItem is out of range : nItem(%d) m_aTabSize(%d)" ), m_nCurSelect, m_aTab.size() );
 		}
 
 		pItem = m_aTab[ m_nCurSelect ];

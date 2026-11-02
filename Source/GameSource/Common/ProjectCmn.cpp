@@ -78,8 +78,8 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
 #ifdef __CLIENT
-		MessageBox( g_Neuz.GetSafeHwnd(), "프로퍼티 읽기실패 : Mover", "프리프", MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 읽기실패 : Mover" ) );
+		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Mover", "Flyff", MB_OK );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property : Mover" ) );
 #endif //__CLIENT
 		return FALSE;
 	}
@@ -108,7 +108,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 
 		if( !checker.insert( i ).second )	// ID duplicate check 
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Last read:%s, ID:%d is duplicated. 컬럼이 밀려도 이런에러가 난다. FILE:%s" ), szLastName, i, lpszFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Last read:%s, ID:%d is duplicated. This error also occurs if columns are shifted. FILE:%s" ), szLastName, i, lpszFileName );
 			return FALSE;
 		}
 
@@ -140,7 +140,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->bIfParts				= scanner.GetNumber();
 
 		if( pProperty->bIfParts == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "bIfParts엔 -1을 넣으면 안된다. %s 컬럼이 밀렸거나 워킹폴더를 잘못지정했을수도있음" ), pProperty->szName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "-1 must not be put in bIfParts. %s Columns may be shifted or the working folder may be wrong" ), pProperty->szName );
 
 		pProperty->nChaotic				= scanner.GetNumber();
 #ifdef __S1108_BACK_END_SYSTEM
@@ -500,7 +500,7 @@ BOOL CProject::LoadText( LPCTSTR lpszFileName )
 #ifdef _DEBUG
 			if( strArray.GetSize() > (int)( dwId ) )
 				if( strArray.GetAt( dwId ).IsEmpty() == FALSE )
-					FLERROR_LOG( PROGRAM_NAME, _T( "같은 아이디 존재 %d - %s" ), dwId, str );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Same ID exists %d - %s" ), dwId, str );
 #endif	// _DEBUG	
 			strArray.SetAtGrow( dwId, str );
 			colorArray.SetAtGrow( dwId, dwColor );

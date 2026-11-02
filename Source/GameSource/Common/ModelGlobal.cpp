@@ -187,19 +187,19 @@ BOOL CreateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat )
 	hr = D3DXCreateTexture( pd3dDevice, SHADOWMAP_WIDTH, SHADOWMAP_HEIGHT, 1, D3DUSAGE_RENDERTARGET, backBufferFormat,  D3DPOOL_DEFAULT, &g_pShadowTexture );
 	if( hr == E_OUTOFMEMORY )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "쉐도우 맵 생성중 메모리 부족 %d, %d" ), g_Option.m_nShadow, g_Option.m_nTextureQuality );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of memory while creating shadow map %d, %d" ), g_Option.m_nShadow, g_Option.m_nTextureQuality );
 		DeleteShadowMap( pd3dDevice );
 		return FALSE;
 	}
 	if ( hr == D3DERR_OUTOFVIDEOMEMORY )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "쉐도우 맵 생성중 비디오 메모리 부족 %d, %d" ), g_Option.m_nShadow, g_Option.m_nTextureQuality );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of video memory while creating shadow map %d, %d" ), g_Option.m_nShadow, g_Option.m_nTextureQuality );
 		DeleteShadowMap( pd3dDevice );
 		return FALSE;
 	}
 	if( FAILED( hr ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "쉐도우 맵 생성 에러 %s, %d, %d" ), DXGetErrorString9(hr), g_Option.m_nShadow, g_Option.m_nTextureQuality );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Shadow map creation error %s, %d, %d" ), DXGetErrorString9(hr), g_Option.m_nShadow, g_Option.m_nTextureQuality );
 		DeleteShadowMap( pd3dDevice );
 		return FALSE;
 	}
@@ -629,7 +629,7 @@ void CPartsFireDragon::Process( LPDIRECT3DDEVICE9 pd3dDevice )
 										 D3DPOOL_MANAGED, &m_pParticleVB, NULL );
 
 	if( FAILED(hr) )
-		FLERROR_LOG( PROGRAM_NAME, _T( "CreateShadowMask : 버텍스 버퍼 생성 실패" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "CreateShadowMask : failed to create vertex buffer" ) );
 
 	FIREVERTEX *pVertex;
 	hr = m_pParticleVB->Lock(0, MAX_PARTS_FIRE_DRAGON * 6 * sizeof(FIREVERTEX), (void **)&pVertex, 0);
@@ -768,7 +768,7 @@ HRESULT CPartsFireDragon::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( hr == E_FAIL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 읽기 실패" ), MakePath( DIR_SFXTEX, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), MakePath( DIR_SFXTEX, szFileName ) );
 	}
 	return S_OK;
 }
@@ -1373,7 +1373,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 											D3DPOOL_MANAGED, &m_pd3dVB, NULL );
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "버텍스 버퍼 생성 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create vertex buffer" ) );
 			return E_FAIL;
 		}
 		
@@ -1381,7 +1381,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "락 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
 			return E_FAIL;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1547,7 +1547,7 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "락 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1654,7 +1654,7 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "락 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1781,7 +1781,7 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "락 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1913,7 +1913,7 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "락 실패" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );

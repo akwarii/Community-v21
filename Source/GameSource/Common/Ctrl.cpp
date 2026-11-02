@@ -257,7 +257,7 @@ BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp
 	SkillProp* pSkillProp = prj.GetSkillProp( nSkill );	// Get the property of the skill used in UseSkill
 	if( pSkillProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. 스킬(%d)의 프로퍼티가 없다." ), szErr, GetIndex(), nSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. No property for skill (%d)." ), szErr, GetIndex(), nSkill );
 		return FALSE;
 	}
 	
@@ -265,12 +265,12 @@ BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp
 	AddSkillProp *pAddSkillProp	= prj.GetAddSkillProp( pSkillProp->dwSubDefine, dwLevel );
 	if( pAddSkillProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. Add스킬(%d) Lv%d의 프로퍼티가 없다." ), szErr, GetIndex(), nSkill, dwLevel );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. No property for Add skill (%d) Lv%d." ), szErr, GetIndex(), nSkill, dwLevel );
 		return FALSE;
 	}
 
 	if( pAddSkillProp->dwSkillPropID != pSkillProp->dwID )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. Add스킬(%d) AddSkill->dwName과 Skill->dwID가 다르다." ), szErr, GetIndex(), nSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. Add skill (%d) AddSkill->dwName differs from Skill->dwID." ), szErr, GetIndex(), nSkill );
 
 	*ppSkillProp = pSkillProp;
 	*ppAddSkillProp = pAddSkillProp;	

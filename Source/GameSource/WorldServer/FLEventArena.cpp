@@ -31,7 +31,7 @@ void	FLEventArena::OnJoinHook( FLWSUser* pUser, DWORD* pWorldID, int* pLayer )	c
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "이벤트 아레나 시작 지점이 없습니다." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Event Arena start point not found." ) );
 	}
 }
 

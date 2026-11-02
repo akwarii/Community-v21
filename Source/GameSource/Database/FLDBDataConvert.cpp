@@ -65,7 +65,7 @@ bool	FLDBDataConvert::ConvertGuildBank()
 			IndexItem = CDbManager::GetInstance().GetOneItem( &BufItemElem, szGuildBank, &CountStr );
 			if( IndexItem == -1 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "프로퍼티 없음. %d, %d" ), dwGuildId, BufItemElem.m_dwItemId );
+				FLERROR_LOG( PROGRAM_NAME, _T( "No property. %d, %d" ), dwGuildId, BufItemElem.m_dwItemId );
 			}
 			else
 			{

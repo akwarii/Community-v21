@@ -741,7 +741,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							}
 						}
 						else
-							FLTRACE_LOG( PROGRAM_NAME, _T( "한 화면에 출력 오브젝트가 %d를 넘었다. 위험!!!!" ), m_nObjCullSize);
+							FLTRACE_LOG( PROGRAM_NAME, _T( "Objects rendered on one screen exceeded %d. Danger!!!!" ), m_nObjCullSize);
 					}
 				}
 			}

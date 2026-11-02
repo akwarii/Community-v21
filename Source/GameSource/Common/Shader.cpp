@@ -43,14 +43,14 @@ HRESULT CShader::LoadEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 #ifdef _DEBUG
     if(FAILED(hr = D3DXCreateEffectFromFile( D3DDEVICE, szFileName, NULL, NULL, 0, NULL, &pEffect, NULL )))
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 积己 角菩" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create %s" ), szFileName );
         return hr;
 	}
 #else
 
 	if(FAILED(hr = D3DXCreateEffectFromResource( D3DDEVICE, NULL, MAKEINTRESOURCE(IDR_DATA2), NULL, NULL, 0, NULL, &pEffect, NULL )))
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 积己 角菩" ), szFileName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create %s" ), szFileName );
 		return hr;
 	}
 #endif

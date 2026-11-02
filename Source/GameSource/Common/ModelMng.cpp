@@ -205,7 +205,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nInde
 	LPMODELELEM lpModelElem = GetModelElem( nType, nIndex );
 	if( lpModelElem == NULL ) 
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "mdlObj/mdlDyna 에 objtype=%d index=%d bpart=%d 의 정보가 없군여." ), nType, nIndex, bParts );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No info in mdlObj/mdlDyna for objtype=%d index=%d bpart=%d." ), nType, nIndex, bParts );
 		return NULL;
 	}
 
@@ -269,7 +269,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 				hr = pModel->RestoreDeviceObjects();
 			#ifdef _DEBUG
 				if( ((CModelObject*)pModel)->GetObject3D()->m_nHavePhysique )
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s가 동적오브젝트인데 정적오브젝트로 설정되어 있다." ), lpszFileName );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s is a dynamic object but is set as a static object." ), lpszFileName );
 			#endif			
 				bool bResult = m_mapFileToMesh.insert( MapStrToPtrType( lpszFileName, pModel ) ).second;
 				if( bResult == true )
@@ -395,7 +395,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 			}
 		#ifdef _DEBUG
 			if( _countof(szObject) <= strlen(script.token) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
 		#endif
 
 			FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
@@ -409,7 +409,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				script.GetToken(); // object name or }
 			#ifdef _DEBUG
 				if( _countof(szObject) <= strlen(script.token) + 1 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
 			#endif
 
 				FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
@@ -421,21 +421,21 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 			if( iObject == 0 )
 			{
 				CString str;
-				str.Format( "CModelMng::LoadScript(%d) 0으로 지정된 모션 아이디 : %s, %s", script.GetLineNum(), szObject, script.token );
+				str.Format( "CModelMng::LoadScript(%d) Motion ID specified as 0 : %s, %s", script.GetLineNum(), szObject, script.token );
 				AfxMessageBox( str );
 			}
 			modelElem.m_dwType = iType;
 			modelElem.m_dwIndex = iObject;
 		#ifdef _DEBUG
 			if( maxFileNameLength <= strlen(szObject) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(szObject) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(szObject) );
 		#endif
 			modelElem.setName( szObject );
 			modelElem.m_dwModelType = script.GetNumber();
 			script.GetToken();
 		#ifdef _DEBUG
 			if( maxFileNameLength <= strlen(script.token) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
 		#endif
 			FLStrcpy( modelElem.m_szPart, _countof( modelElem.m_szPart ), script.Token );
 			modelElem.m_bFly = script.GetNumber();
@@ -459,7 +459,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				while( *script.token != '}' )
 				{
 					if( _countof(szMotion) <= strlen(script.token) + 1 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
 					FLStrcpy( szMotion, _countof( szMotion ), script.token );
 					iMotion = script.GetNumber();
 					if( (int)( iMotion ) > nMax )
@@ -477,14 +477,14 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				while( *script.token != '}' )
 				{
 					if( _countof(szMotion) <= strlen(script.token) + 1 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s 스트링의 길이가 너무길다. %d" ), lpszFileName, strlen(script.token) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
 					FLStrcpy( szMotion, _countof( szMotion ), script.token );
 					iMotion = script.GetNumber();
 					TCHAR* lpszMotion = modelElem.GetMotion( iMotion );
 					if( lpszMotion[0] )
 					{
 						CString str;
-						str.Format( "CModelMng::LoadScript(%d) %s모션 중복 아이디 : %s", script.GetLineNum(), lpszFileName, lpszMotion );
+						str.Format( "CModelMng::LoadScript(%d) %s duplicate motion ID : %s", script.GetLineNum(), lpszFileName, lpszMotion );
 						AfxMessageBox( str );
 					}
 					FLStrcpy( lpszMotion, 32, szMotion );
@@ -495,7 +495,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 			if( apModelElem->GetAt( iObject ) )
 			{
 				CString str;
-				str.Format( "CModelMng::LoadScript(%d) %s중복 아이디 : type = %d, idx = %d, name = %s", script.GetLineNum(), lpszFileName, iType, iObject, modelElem.getName() );
+				str.Format( "CModelMng::LoadScript(%d) %s duplicate ID : type = %d, idx = %d, name = %s", script.GetLineNum(), lpszFileName, iType, iObject, modelElem.getName() );
 				AfxMessageBox( str );
 			}
 

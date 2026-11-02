@@ -1707,7 +1707,7 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 				#ifdef __WORLDSERVER
 					// Failed to take off. Reasons such as the inventory being full, etc.
 					#ifndef _DEBUG
-						FLERROR_LOG( PROGRAM_NAME, _T( "아템 벗기는데 실패:%s" ), GetName() );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Failed to take off item:%s" ), GetName() );
 					#endif
 				#endif
 				}

@@ -73,7 +73,7 @@ void CShip::AddCtrl( OBJID idCtrl )
 	}
 
 	if( bSuccess == FALSE )
-		FLERROR_LOG( PROGRAM_NAME, _T( "Add½ÇÆÐ." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Add failed." ) );
 }
 
 // Find and delete idCtrl.

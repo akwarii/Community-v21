@@ -1151,7 +1151,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 	BOOL bRet = pUseMover->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, dwLevel, "FLSkillSystem::OnMagicSkill" );
 	if( bRet == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "스킬프롭읽기 실패함. 현재진행중인 Motion=%d %d" ), pUseMover->m_dwMotion, dwLevel );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read skill prop. Current Motion=%d %d" ), pUseMover->m_dwMotion, dwLevel );
 		return FALSE;
 	}
 
@@ -1460,7 +1460,7 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s dwSfxObj2가 지정되지 않음" ), pSkillProp->szName );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s dwSfxObj2 is not specified" ), pSkillProp->szName );
 	}
 }
 #else
@@ -1706,7 +1706,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 			bApply = FALSE;	// Initialize to FALSE for now
 
 			if( pObj->GetType() != OT_MOVER )
-				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "pObj is not a MOVER %d" ), pObj->GetType() );
 
 			if( pUseCtrl->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{
@@ -1931,7 +1931,7 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 			bApply = FALSE;	// Starts as FALSE
 
 			if( pObj->GetType() != OT_MOVER )
-				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "pObj is not a MOVER %d" ), pObj->GetType() );
 
 			if( pUseCtrl->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{
@@ -2068,13 +2068,13 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 	{
 		fRange = (float)pAddSkillProp->dwSkillRange;
 		if( pAddSkillProp->dwSkillRange == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "스킬 %d의 dwSkillRange가 지정되지 않음" ), pAddSkillProp->dwID );
+			FLERROR_LOG( PROGRAM_NAME, _T( "dwSkillRange of skill %d is not specified" ), pAddSkillProp->dwID );
 	}
 	else
 	{
 		fRange = (float)pSkillProp->dwSkillRange;			// Otherwise take it from the skill property.
 		if( pSkillProp->dwSkillRange == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "스킬 %d의 dwSkillRange가 지정되지 않음" ), pSkillProp->dwID );
+			FLERROR_LOG( PROGRAM_NAME, _T( "dwSkillRange of skill %d is not specified" ), pSkillProp->dwID );
 	}
 
 	if( fRange <= 4.0f )		nRange = 4;
@@ -2096,7 +2096,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 			bApply = FALSE;	// Initialize to FALSE for now
 
 			if( pObj->GetType() != OT_MOVER )
-				FLERROR_LOG( PROGRAM_NAME, _T( "pObj가 MOVER가 아니다 %d" ), pObj->GetType() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "pObj is not a MOVER %d" ), pObj->GetType() );
 
 			if( pSrc->GetType() == OT_MOVER )		// Is the attacker a mover.
 			{

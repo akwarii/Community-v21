@@ -53,7 +53,7 @@ BOOL FLContentData::RegisterUserContent( ContentType eType, ContentState eState 
 
 		if( 0 == ( dwBaseState & dwTargetState ) )
 		{
-			AfxMessageBox( "[FLContentSwitch]지원되지 않는 컨텐츠 상태를 등록하려합니다. 확인해주세요. 디폴트로 전환합니다." ); 
+			AfxMessageBox( "[FLContentSwitch] Attempting to register an unsupported content state. Please check. Switching to default." ); 
 			FLERROR_LOG( PROGRAM_NAME, _T( "eType:%d eState:%d" ), eType, eState );
 			
 			// set default value
@@ -62,7 +62,7 @@ BOOL FLContentData::RegisterUserContent( ContentType eType, ContentState eState 
 	}
 	else
 	{
-		AfxMessageBox( "[FLContentSwitch]알수 없는 컨텐츠를 등록하려 했습니다. 프로그램 종료" );
+		AfxMessageBox( "[FLContentSwitch] Attempted to register unknown content. Exiting program" );
 		FLERROR_LOG( PROGRAM_NAME, _T( "type:%d state:%d" ), eType, eState );
 		PostQuitMessage( 0 );
 		return FALSE;
@@ -235,7 +235,7 @@ void FLContentSwitch::SetupAllContent( )
 void FLContentSwitch::SetupUserContent_DEV()
 {
 	//This is where registration for the internal development version is done.
-#pragma message( "[컨텐츠설정] : 내부테스트(__INTERNALSERVER)용으로 설정되었습니다." )
+#pragma message( "[Content Setting] : Set for internal test (__INTERNALSERVER)." )
 	if( __VER == 17 )
 	{
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
@@ -410,7 +410,7 @@ void FLContentSwitch::SetupUserContent_DEV()
 
 	if( m_kContent.GetSize_UserContent( ) != m_kContent.GetSize_BaseContent( ) )
 	{
-		FLASSERT( 0 && "내부 개발버젼 컨텐츠가 전부 설정되지 않았다 확인바람, 무시하면 DEFAULT" );
+		FLASSERT( 0 && "Not all internal development version content is set, please check. If ignored, DEFAULT is used" );
 		m_kContent.InsertMissedUserContent();
 	}
 }
@@ -421,11 +421,11 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 {
 	//This is where registration for the release version is done.
 
-#pragma message( "[FLContentSwitch] : 정식서버(__MAINSERVER)용으로 설정되었습니다." )
+#pragma message( "[FLContentSwitch] : Set for live server (__MAINSERVER)." )
 
 	if( nUserVer == 17 )
 	{
-#pragma message( "[FLContentSwitch] : 17차 세팅입니다" )
+#pragma message( "[FLContentSwitch] : This is the 17th setting" )
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
 		m_kContent.RegisterUserContent( CT_SHOP_CART_17,			CS_VER2 );
 		m_kContent.RegisterUserContent( CT_CANCELLATION,			CS_VER1 );
@@ -460,7 +460,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 	}
 	else if( nUserVer == 18 )
 	{
-#pragma message( "[FLContentSwitch] : 18차 세팅입니다" )
+#pragma message( "[FLContentSwitch] : This is the 18th setting" )
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
 		m_kContent.RegisterUserContent( CT_SHOP_CART_17,			CS_VER2 );
 		m_kContent.RegisterUserContent( CT_CANCELLATION,			CS_VER1 );
@@ -495,7 +495,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 	}
 	else if( nUserVer == 19 )
 	{
-#pragma message( "[FLContentSwitch] : 19차 세팅입니다" )
+#pragma message( "[FLContentSwitch] : This is the 19th setting" )
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
 		m_kContent.RegisterUserContent( CT_SHOP_CART_17,			CS_VER2 );
 		m_kContent.RegisterUserContent( CT_CANCELLATION,			CS_VER1 );
@@ -530,7 +530,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 	}
 	else if( nUserVer == 20 )
 	{
-#pragma message( "[FLContentSwitch] : 20차 세팅입니다" )
+#pragma message( "[FLContentSwitch] : This is the 20th setting" )
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
 		m_kContent.RegisterUserContent( CT_SHOP_CART_17,			CS_VER2 );
 		m_kContent.RegisterUserContent( CT_CANCELLATION,			CS_VER1 );
@@ -566,7 +566,7 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 
 	else if( nUserVer == 21 )
 	{
-#pragma message( "[FLContentSwitch] : 21차 세팅입니다" )
+#pragma message( "[FLContentSwitch] : This is the 21st setting" )
 		m_kContent.RegisterUserContent( CT_OPTION_17,				CS_VER2 );
 		m_kContent.RegisterUserContent( CT_SHOP_CART_17,			CS_VER2 );
 		m_kContent.RegisterUserContent( CT_CANCELLATION,			CS_VER1 );

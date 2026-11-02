@@ -1013,7 +1013,7 @@ bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
 			if( Insert == true && InsertApplicationData( Day, ApplicationData ) == false )
 			{
 				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ 레인보우 레이스 시간 설정이 잘못되었습니다. (%s) ]" ), _pFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race time setting is invalid. (%s) ]" ), _pFileName );
 				return false;
 			}
 		}
@@ -1060,7 +1060,7 @@ bool	CRainbowRaceMng::LoadScript_NPC( const TCHAR* _pFileName )
 		if( InsertNPCData( NPCData ) == false )
 		{
 			FLASSERT( 0 );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ 레인보우 레이스 NPC 설정이 잘못되었습니다. (%s) ]" ), _pFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race NPC setting is invalid. (%s) ]" ), _pFileName );
 			return false;
 		}
 
@@ -1121,7 +1121,7 @@ bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
 			if( Insert == true && InsertPrizeData( Day, PrizeData ) == false )
 			{
 				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ 레인보우 레이스 순위에 따른 상품 설정이 잘못되었습니다. (%s) ]" ), _pFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race reward setting by rank is invalid. (%s) ]" ), _pFileName );
 				return false;
 			}
 		}
@@ -1181,7 +1181,7 @@ bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const TCHAR* _pFileName )
 			if( Insert == true && InsertMiniGamePrizeData( Day, MiniGameData ) == false )
 			{
 				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ 레인보우 레이스 미니게임 완료 회수에 따른 상품 설정이 잘못되었습니다. (%s) ]" ), _pFileName );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race reward setting by minigame completion count is invalid. (%s) ]" ), _pFileName );
 				return false;
 			}
 		}
@@ -1375,7 +1375,7 @@ void	CRainbowRaceMng::SetActivate( const bool _Activation )
 	
 	if( m_Activation == false )
 	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "Deactivated Content. 레인보우 레이스가 비활성화 되었습니다." ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Deactivated Content. Rainbow Race has been deactivated." ) );
 	}
 }
 

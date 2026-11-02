@@ -142,10 +142,10 @@ void CDPLoginClient::SendCreatePlayer(BYTE nSlot, LPCSTR lpszPlayer/*, LPDWORD a
 	ar << nSlot;
 
 	if( strlen( lpszPlayer ) > 16 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "이상 캐릭터 명 E: %s" ), lpszPlayer );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal character name E: %s" ), lpszPlayer );
 	ar.WriteString( lpszPlayer );
 	if( strlen( lpszPlayer ) > 16 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "이상 캐릭터 명 F: %s" ), lpszPlayer );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal character name F: %s" ), lpszPlayer );
 	
 	//	ar.Write( adwEquipment, sizeof(DWORD) * MAX_HUMAN_PARTS );
 
@@ -473,7 +473,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			ar >> dwItemId;
 			pItemProp	= g_xSpecManager->GetSpecItem( dwItemId );
 			if( pItemProp == NULL)
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d아이템 프로퍼티 없음" ), dwItemId );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%d item has no property" ), dwItemId );
 
 			nParts = (int)pItemProp->dwParts;
 			// If it is time to equip the right-hand weapon but something is already equipped in the right hand 
@@ -505,7 +505,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( kEquipInfo.dwItemID );
 			if( pItemProp == NULL)
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%d아이템 프로퍼티 없음" ), kEquipInfo.dwItemID );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%d item has no property" ), kEquipInfo.dwItemID );
 				continue;
 			}
 

@@ -861,7 +861,7 @@ void CWndMgr::OpenQuestQuickInfo()
 		SAFE_DELETE( m_pWndQuestQuickInfo );
 
 	m_pWndQuestQuickInfo = new CWndQuestQuickInfo;
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndQuestQuickInfo, _T("[윈도우 메니져] 퀘스트 빠른 정보 윈도우 생성 실패") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndQuestQuickInfo, _T("[Window Manager] Failed to create quest quick info window") );
 
 	m_pWndQuestQuickInfo->Initialize();
 	m_pWndQuestQuickInfo->SetVisible( FALSE );
@@ -1476,7 +1476,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			}
 			else if( CreateApplet( pShortcut->m_dwId ) == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T("[윈도우 메니져] 애플릿 생성을 실패하였습니다. ID - [ %u ]"), pShortcut->m_dwId );
+				FLERROR_LOG( PROGRAM_NAME, _T("[Window Manager] Failed to create applet. ID - [ %u ]"), pShortcut->m_dwId );
 			}
 		}
 	}
@@ -2506,11 +2506,11 @@ void CWndMgr::SetPlayer( CMover* pMover )
 
 		if( CMover::GetActiveMover() == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "ActiveMover 없음" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "No ActiveMover" ) );
 		}
 		if( CMover::GetActiveMover()->m_pActMover == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "ActionMover 없음" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "No ActionMover" ) );
 		}
 
 		/*
@@ -3135,7 +3135,7 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 	SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
 	if( pSkillProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "스킬(%d)의 프로퍼티가 업다." ), dwSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No property for skill (%d)." ), dwSkill );
 		return;	// property not found
 	}
 
@@ -3144,7 +3144,7 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 	AddSkillProp* pAddSkillProp		= prj.GetAddSkillProp( pSkillProp->dwSubDefine, dwSkillLevel );
 	if( pAddSkillProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "add스킬(%d)의 프로퍼티가 업다." ), dwSkill );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No property for add skill (%d)." ), dwSkill );
 		return;	// property not found
 	}
 
@@ -3767,8 +3767,8 @@ void CWndMgr::PutItemSpeed( FLItemElem* pItemElem, CEditString* pEdit )
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutBubbleTime( CEditString* pEdit )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[윈도우 메니져] 편집 문자열 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN_VOID( GuildHouse, _T("[윈도우 메니져] 길드 하우스 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[Window Manager] Edit string pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( GuildHouse, _T("[Window Manager] Guild house pointer is invalid.") );
 
 	CString strBubblePointPercent( _T("") );
 	strBubblePointPercent.Format( prj.GetText( TID_MMI_BUBBLEPOINTTOOLTIP ), GuildHouse->m_nExtraExp );
@@ -4727,7 +4727,7 @@ void CWndMgr::PutSealChar( FLItemElem* pItemElem, CEditString* pEdit )
 
 void CWndMgr::PutHitPoint( FLItemElem* pItemElem, CEditString* pEdit )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pItemElem, _T("[윈도우 메니져] 아이템 속성 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pItemElem, _T("[Window Manager] Item property pointer is invalid.") );
 
 	CString strHitPoint( _T("") );
 	strHitPoint.Append( _T("\n") );
@@ -5835,10 +5835,10 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutBind( FLItemElem* pItemElem, CEditString* pEdit )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[윈도우 메니져] 편집 문자열 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pEdit, _T("[Window Manager] Edit string pointer is invalid.") );
 
 	PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[윈도우 메니져] 아이템 속성 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[Window Manager] Item property pointer is invalid.") );
 
 	if( pItemElem->IsBindState() )
 	{
@@ -5866,7 +5866,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 		return;
 
 	PT_ITEM_SPEC pItemProp( pItemBase->GetProp() );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[윈도우 메니져] 아이템 속성을 찾을 수 없습니다. ID - [%u]"), pItemBase->m_dwItemId );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pItemProp, _T("[Window Manager] Item properties not found. ID - [%u]"), pItemBase->m_dwItemId );
 
 	if( NULL == g_pPlayer )
 		return;
@@ -6772,7 +6772,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 	CString strToolTip( _T("") );
 
 	PT_ITEM_SPEC pItemPropVis( pItemElem->GetProp() );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pItemPropVis, _T("[윈도우 메니져] 비스 아이템의 속성을 얻어 올 수 없습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pItemPropVis, _T("[Window Manager] Cannot get Vis item properties.") );
 
 	PT_VIS_CHECK_LIST pVisCheckList( g_xSpecManager->GetVisCheckList( pItemPropVis->dwID ) );
 	
@@ -6810,7 +6810,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 		}
 
 		PT_VIS_GROUP_LIST pVisGroupList( g_xSpecManager->GetVisGroupInfo( pVisCheckList->dwGroupID[nCount] ) );
-		FLERROR_ASSERT_LOG_DO( pVisGroupList, continue, _T("[윈도우 메니져] 비스 아이템의 그룹 리스트를 얻어 올 수 없습니다.") );
+		FLERROR_ASSERT_LOG_DO( pVisGroupList, continue, _T("[Window Manager] Cannot get Vis item group list.") );
 
 		strToolTip.Format( _T("\n%s: %s"), GETTEXT( TID_GAME_BUFFPET_REQUIRE ), prj.GetText( pVisGroupList->dwGroupName ) ); 
 
@@ -7755,7 +7755,7 @@ CWndCommonInputCount* CWndMgr::GetWndCommonInputCount( CWndBase* pParentWnd )
 	SAFE_DELETE( m_pWndCommonInputCount );
 
 	m_pWndCommonInputCount = new CWndCommonInputCount;
-	FLERROR_ASSERT_LOG_RETURN( m_pWndCommonInputCount, NULL , _T("[윈도우 메니져] 공용 개수 입력 창 생성을 실패하였습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( m_pWndCommonInputCount, NULL , _T("[Window Manager] Failed to create common quantity input window.") );
 
 	m_pWndCommonInputCount->Initialize( pParentWnd );
 

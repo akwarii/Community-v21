@@ -425,7 +425,7 @@ void FLAttackBehavior::SetMoveForRangeAttacking( CMover & Src, CMover & Target )
 	int nTargetJob		= std::max( Target.GetJob(), 0 );
 	if( nTargetJob >= MAX_JOB )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access %d" ), nTargetJob );
 		nTargetJob = 0;
 	}
 
@@ -488,7 +488,7 @@ BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRan
 
 	if( nTargetJob >= MAX_JOB )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "범위침범 %d" ), nTargetJob );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access %d" ), nTargetJob );
 		nTargetJob = 0;
 	}
 
@@ -550,7 +550,7 @@ BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAt
 		// The server creates idSfx and registers it to itself. Later, when the client reports a hit to the server, compare against it and apply damage.
 		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// This part seems like it should go inside DoAttackRange.
 		if( dwAtkItemID == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 dwAtk2가 지정되지 않았다" ), Src.GetName() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: dwAtk2 of %s is not specified" ), Src.GetName() );
 
 		if( Src.DoAttackRange( &Target, dwAtkItemID, idSfxHit ) != 1 )
 			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// Remove what was added to sfxHitArray.Add. 
@@ -560,7 +560,7 @@ BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAt
 		// A special (finishing) attack cannot get its info from properties, so it is decided by the attack method (dwAtkMethod).
 		// The special attack routine may also perform a short-range attack internally.
 		if( dwAtkItemID == NULL_ID )
-			FLERROR_LOG( PROGRAM_NAME, _T( "경고 : %s의 공격%d가 지정되지 않았다" ), Src.GetName(), dwAttackMethod );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: %s attack %d is not specified" ), Src.GetName(), dwAttackMethod );
 		if( dwAttackMethod == 3 )
 			Src.DoAttackSP( &Target, dwAtkItemID );
 		else
@@ -583,7 +583,7 @@ DWORD FLAttackBehavior::GetAtkRange( CMover & Src, const DWORD dwAtkMethod )
 #ifdef _DEBUG
 	if( pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%d이 NULL이다. (%s)" ), dwAtkMethod, Src.GetName() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%d is NULL. (%s)" ), dwAtkMethod, Src.GetName() );
 	}
 #endif
 	return pItemProp->dwAttackRange;
@@ -716,7 +716,7 @@ void FLSummonMonsterBehavior::TrySummonUpdate( CMover & Src )
 		CObj * pObj			= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
 		if( NULL == pObj )	
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "소환 실패 %d" ), pProp->m_nSummID );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Summon failed %d" ), pProp->m_nSummID );
 			return;
 		}
 

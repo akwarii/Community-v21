@@ -51,7 +51,7 @@ CWndText::~CWndText()
 //---------------------------------------------------------------------------------------------
 BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[윈도우 텍스트] 부모 윈도우 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );	
 
 	PFONTCOLOR_WNDTEXT pFontColorWndText = g_WndFontColorManager->GetWndText();
 
@@ -70,7 +70,7 @@ BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT 
 //---------------------------------------------------------------------------------------------
 BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID,  int nFontColorR, int nFontColorG, int nFontColorB )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[윈도우 텍스트] 부모 윈도우 포인터 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );	
 
 	SetFontColor( nFontColorR, nFontColorG, nFontColorB );
 	return CWndBase::Create( dwStyle | WBS_CHILD, rect, pParentWnd, nID );
@@ -152,7 +152,7 @@ void CWndText::UpdateScrollBar()
 //---------------------------------------------------------------------------------------------
 void CWndText::Insert( int nIndex, LPCTSTR pstr )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pstr, _T("[윈도우 텍스트] 문자열 포인트가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pstr, _T("[Window Text] String pointer is invalid") );
 
 	int nLine = m_string.GetLineCount() - 1;
 
@@ -188,7 +188,7 @@ void CWndText::Delete( int nIndex, int nLen )
 //---------------------------------------------------------------------------------------------
 void CWndText::SetString( LPCTSTR pszString )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[윈도우 텍스트] 문자열 포인트가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[Window Text] String pointer is invalid") );
 
 	m_string.Init( m_pFont, &GetClientRect() );
 	m_string.SetParsingString( pszString, m_dwColor );
@@ -212,7 +212,7 @@ void CWndText::SetString( LPCTSTR pszString )
 //---------------------------------------------------------------------------------------------
 void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[윈도우 텍스트] 문자열 포인트가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pszString, _T("[Window Text] String pointer is invalid") );
 
 	m_string.Init( m_pFont, &GetClientRect() );
 	m_string.SetParsingString( pszString, dwColor );

@@ -992,7 +992,7 @@ void CWndGuildCtrlEx::PaintFrame( C2DRender* p2DRender )
 
 void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender ) 
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[윈도우 길드 컨트롤(메신져)] 플레이어의 포인터가 유효하지 않습니다") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Guild Control (Messenger)] Player pointer is invalid") );
 
 	PFONTCOLOR_WNDGUILDCTRLEX	pFontColorWndGuildCtrlEx( g_WndFontColorManager->GetWndGuildCtrlEx() );
 	CPoint						pt( 3, 3 );
@@ -1002,10 +1002,10 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 	m_nDrawCount	= m_wndScrollBar.GetScrollPos();
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndWorld, _T("[윈도우 길드 컨트롤(메신져)] 월드 윈도우의 포인터가 유효하지 않습니다") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndWorld, _T("[Window Guild Control (Messenger)] World window pointer is invalid") );
 
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ 6 * 4 * nMax ];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pVertex, _T("[윈도우 길드 컨트롤(메신져)] 정점의 포인터가 유효하지 않습니다") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( pVertex, _T("[Window Guild Control (Messenger)] Vertex pointer is invalid") );
 
 	TEXTUREVERTEX2* pVertices( pVertex );
 

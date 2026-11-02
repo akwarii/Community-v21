@@ -75,7 +75,7 @@ BOOL CWndMenu::DeleteMenu(UINT nPosition, UINT nFlags)
 	for( int i = nPosition; i < m_awndMenuItem.GetSize(); i++)
 	{
 		CWndButton* pWndMenuItem( GetMenuItem( i ) );
-		FLERROR_ASSERT_LOG_DO( pWndMenuItem, continue, _T("[윈도우 메뉴] 윈도우 메뉴 포인터가 유효하지 않습니다."))
+		FLERROR_ASSERT_LOG_DO( pWndMenuItem, continue, _T("[Window Menu] Window menu pointer is invalid."))
 
 		CRect rtRect = pWndMenuItem->GetWindowRect( TRUE );
 		rtRect.OffsetRect( 0, -ICONIMAGE_SIZE);
@@ -156,10 +156,10 @@ void CWndMenu::SetVisibleAllMenu( BOOL bVisible )
 //---------------------------------------------------------------------------------------------
 CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewItem )
 {
-	FLERROR_ASSERT_LOG_RETURN( lpszNewItem, NULL, _T("[윈도우 메뉴] 아이템 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( lpszNewItem, NULL, _T("[Window Menu] Item pointer is invalid.") );
 
 	CWndButton* pWndButton = new CWndButton;
-	FLERROR_ASSERT_LOG_RETURN( pWndButton, NULL, _T("[윈도우 메뉴] 윈도우 버튼 생성 실패") );
+	FLERROR_ASSERT_LOG_RETURN( pWndButton, NULL, _T("[Window Menu] Failed to create window button") );
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
@@ -198,7 +198,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		for( int i = 0; i < m_awndMenuItem.GetSize(); i++ )
 		{
 			CWndButton* pWndButton = (CWndButton*)m_awndMenuItem.GetAt( i );
-			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[윈도우 메뉴] 메뉴 버튼 아이템 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
 
 			CRect rtRect = pWndButton->GetWindowRect( TRUE );
 			rtRect.right = rtRect.left + m_wButtonWidth; 
@@ -283,7 +283,7 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 		for( int i = 0; i < m_awndMenuItem.GetSize(); i++ )
 		{
 			CWndButton* pWndButton = (CWndButton*)m_awndMenuItem.GetAt( i );
-			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[윈도우 메뉴] 메뉴 버튼 아이템 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
 
 			CRect rtRect = pWndButton->GetWindowRect( TRUE );
 			rtRect.right = rtRect.left + m_wButtonWidth; 
@@ -291,10 +291,10 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 		}
 
 		CWndButton* pWndButton = new CWndButton;
-		FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[윈도우 메뉴] 윈도우 버튼 포인터가 유효하지 않습니다.") );
+		FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[Window Menu] Window button pointer is invalid.") );
 		
 		CWndButton* pWndMenuItem = GetMenuItem( nPosition );
-		FLERROR_ASSERT_LOG_RETURN( pWndMenuItem, FALSE, _T("[윈도우 메뉴] 찾는 메뉴 아이템이 존재하지 않습니다 - 위치 [ %u ]"), nPosition );
+		FLERROR_ASSERT_LOG_RETURN( pWndMenuItem, FALSE, _T("[Window Menu] Menu item not found - position [ %u ]"), nPosition );
 
 		pWndButton->Create(lpszNewItem, WBS_MENUITEM | WBS_HIGHLIGHT, pWndMenuItem->GetClientRect( TRUE ), this, nIDNewItem );
 		pWndButton->DelWndStyle( WBS_NODRAWFRAME );
@@ -304,7 +304,7 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 		for( int nIndex = nPosition + 1; nIndex < m_awndMenuItem.GetSize(); nIndex++ )
 		{
 			CWndButton* pWndMenuItem = GetMenuItem( nIndex );
-			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[윈도우 메뉴] 메뉴 버튼 아이템 포인터가 유효하지 않습니다.") );
+			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
 		
 			CRect rtRect = pWndMenuItem->GetWindowRect( TRUE );
 			rtRect.OffsetRect( 0, BUTTON_HEIGHT_SIZE + ( BUTTON_BETWEEN_SIZE * 2 ) );
@@ -365,7 +365,7 @@ void CWndMenu::LoadBackgroundTexture()
 	{
 		strTexture.Format( _T("WndTile%02d.tga"), nIndex );
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex],	continue, _T("[윈도우 콤보박스] 배경 텍스쳐 생성 실패 - [ %s ]."), strTexture );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex],	continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture );	
 
 		strTexture = _T("");
 	}	
@@ -412,7 +412,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[윈도우 콤보박스] 배경 텍스쳐 포인터가 유효하지 않음.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );	
 
 	CRect rtRect = GetWindowRect();
 	

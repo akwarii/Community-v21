@@ -742,7 +742,7 @@ BOOL CMiniGame::Load_Alphabet()
 			if( it != mapQuestion.end() )
 				Alpabet.strQuestion = it->second;
 			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "존재하지 않는 문제 ID -> %s" ), s.Token );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token );
 			
 			s.GetToken();	// {
 			s.GetToken();
@@ -752,7 +752,7 @@ BOOL CMiniGame::Load_Alphabet()
 				ItemGame.dwItemId = CScript::GetDefineNum( s.Token );
 				if( ItemGame.dwItemId == -1 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "아이템이 없는것을 설정했음" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
 					return FALSE;
 				}
 				ItemGame.nItemCount = s.GetNumber();
@@ -792,7 +792,7 @@ BOOL CMiniGame::Load_KawiBawiBo()
 			KawiBawiBo.dwItemId = CScript::GetDefineNum( s.Token );
 			if( KawiBawiBo.dwItemId == -1 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "아이템이 없는것을 설정했음" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
 				return FALSE;
 			}
 
@@ -874,7 +874,7 @@ BOOL CMiniGame::Load_Reassemble()
 				DWORD dwCard = CScript::GetDefineNum( s.Token );
 				if( dwCard == -1 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "\"CARD\" 아이템이 없는것을 설정했음" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Set a \"CARD\" item that does not exist" ) );
 					return FALSE;
 				}
 				// Make sure no more than 9 go in..
@@ -894,7 +894,7 @@ BOOL CMiniGame::Load_Reassemble()
 				ItemGame.dwItemId = CScript::GetDefineNum( s.Token );
 				if( ItemGame.dwItemId == -1 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "\"ITEM\" 아이템이 없는것을 설정했음" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Set an \"ITEM\" item that does not exist" ) );
 					return FALSE;
 				}
 				ItemGame.nItemCount = s.GetNumber();

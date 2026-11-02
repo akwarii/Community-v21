@@ -675,7 +675,7 @@ void CParty::DoDuelPartyCancel( CParty*
 			else
 				((FLWSUser *)pMember)->AddDuelPartyCancel( NULL );		// Notify each member that the duel was cancelled.
 			if( pMember->m_idDuelParty != m_idDuelParty )
-				FLERROR_LOG( PROGRAM_NAME, _T( "파티멤버 %s의 정보이상. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, m_idDuelParty );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Party member %s info error. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, m_idDuelParty );
 			pMember->ClearDuelParty();
 #endif // worldserver
 		}
@@ -1156,7 +1156,7 @@ BOOL CPartyMng::DeleteParty( u_long uPartyId )
 			} 
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "상대파티를 찾을 수 없음 %d" ), pParty->m_idDuelParty );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find opposing party %d" ), pParty->m_idDuelParty );
 			}
 
 	#ifdef __WORLDSERVER

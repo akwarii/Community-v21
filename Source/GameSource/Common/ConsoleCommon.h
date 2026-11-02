@@ -16,14 +16,14 @@ namespace con
 			~Singleton( void )
 			{  FLASSERT( ms_pSingleton);  ms_pSingleton = 0;  }
 			static T& GetSingleton( void )
-			{  FLASSERT( ms_pSingleton && "Singleton참조 Error");  return ( *ms_pSingleton );  }
+			{  FLASSERT( ms_pSingleton && "Singleton reference Error");  return ( *ms_pSingleton );  }
 			static T* GetSingletonPtr( void )
 			{  return ( ms_pSingleton );  }
 			
 		public:
 			Singleton()
 			{
-				FLASSERT(!ms_pSingleton && "Singleton 생성 Error" );
+				FLASSERT(!ms_pSingleton && "Singleton creation Error" );
 				int offset = (int)((T*)1) - (int)(Singleton <T>*)((T*)1);
 				ms_pSingleton = (T*)((int)this + offset);
 			}

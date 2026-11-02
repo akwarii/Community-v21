@@ -38,7 +38,7 @@ void	CServerSockE::OnAccept( SOCKET hSocket, DWORD dwAddr )
 	CClientSockE* pChild	= AddChild( hSocket );
 	if( pChild == NULL )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "AddChild 실패 Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
+		FLERROR_LOG( GetNetworkLogName(), _T( "AddChild failed Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
 		return;
 	}
 
@@ -49,7 +49,7 @@ void	CServerSockE::OnAccept( SOCKET hSocket, DWORD dwAddr )
 	{
 		CloseChild( hSocket );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "StartProtocol 실패 Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
+		FLERROR_LOG( GetNetworkLogName(), _T( "StartProtocol failed Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
 		return;
 	}
 
@@ -57,7 +57,7 @@ void	CServerSockE::OnAccept( SOCKET hSocket, DWORD dwAddr )
 	{
 		CloseChild( hSocket );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "Recv 실패 Socket: %d, dwAddr: %d, Err: %d" ), hSocket, dwAddr, WSAGetLastError() );
+		FLERROR_LOG( GetNetworkLogName(), _T( "Recv failed Socket: %d, dwAddr: %d, Err: %d" ), hSocket, dwAddr, WSAGetLastError() );
 		return;
 	}
 }

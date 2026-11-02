@@ -1884,8 +1884,8 @@ void CFLWndShop_Cart::ReceivedPacket(PT_PACKET_SHOPPING_BASKET  ptShop)
 //---------------------------------------------------------------------------------------------
 UINT CFLWndShop_Cart::GetCostofOneItem( FLItemElem* pItemElem )
 {
-	FLERROR_ASSERT_LOG_RETURN( g_pPlayer, NULL, _T("[윈도우 상점 (장바구니)] 전역 플레이어 포인터가 유효하지 않음") );
-	FLERROR_ASSERT_LOG_RETURN( pItemElem, NULL, _T("[윈도우 상점 (장바구니)] 아이템 포인터가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN( g_pPlayer, NULL, _T("[Window Shop (Cart)] Global player pointer is invalid") );
+	FLERROR_ASSERT_LOG_RETURN( pItemElem, NULL, _T("[Window Shop (Cart)] Item pointer is invalid") );
 
 	int nCost( pItemElem->GetCost() );
 
@@ -3978,8 +3978,8 @@ FLWndCart::~FLWndCart()
 //---------------------------------------------------------------------------------------------
 UINT FLWndCart::GetCostofOneItem()
 {
-	FLERROR_ASSERT_LOG_RETURN( g_pPlayer, NULL, _T("[윈도우 장바구니] 전역 플레이어 포인터가 유효하지 않음") );
-	FLERROR_ASSERT_LOG_RETURN( m_pItemElem, NULL, _T("[윈도우 장바구니] 아이템 포인터가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN( g_pPlayer, NULL, _T("[Window Cart] Global player pointer is invalid") );
+	FLERROR_ASSERT_LOG_RETURN( m_pItemElem, NULL, _T("[Window Cart] Item pointer is invalid") );
 
 	int nCost( m_pItemElem->GetCost() );
 
@@ -4062,7 +4062,7 @@ void FLWndCart::DeleteNumber_Init( void )
 //------------------------------------------------------------------------------
 void FLWndCart::DeleteNumber_Back( void )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEdit, _T("[윈도우 장바구니] 편집 창 포인터가 유효하지 않음") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEdit, _T("[Window Cart] Edit window pointer is invalid") );
 	
 	//Delete one character at a time from the end
 	CString strBack = m_pWndEdit->GetString();

@@ -67,7 +67,7 @@ void	FLFlyffPieceDailyPayment::Load()
 		Init();
 		SetActivate( false );
 
-		FLINFO_LOG( PROGRAM_NAME, _T( "[ CONTENT DEACTIVATED. 접속 시간에 따른 일일 지급 시스템이 비활성화 되었습니다. ]" ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "[ CONTENT DEACTIVATED. The daily reward system based on connection time has been deactivated. ]" ) );
 	}
 }
 

@@ -55,7 +55,7 @@ bool	CServerSock::OnNewChild( SOCKET hSocket, DWORD dwAddr )
 	CClientSock* pChild	= AddChild( hSocket );
 	if( pChild == NULL )
 	{
-		FLERROR_LOG( GetNetworkLogName(), _T( "AddChild ½ÇÆÐ Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
+		FLERROR_LOG( GetNetworkLogName(), _T( "AddChild failed Socket: %d, dwAddr: %d" ), hSocket, dwAddr );
 		return false;
 	}
 

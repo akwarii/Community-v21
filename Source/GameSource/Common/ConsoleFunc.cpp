@@ -437,12 +437,12 @@ void RandomMoving( DWORD dt )
 void ConsoleRegister( )
 {	
 	// Register command strings and functions here.
-	CONSOLE_REGISTER( string("help"), CON_DATA::VT_FUNCTION, _help_commend, string("도움말") );	
-	CONSOLE_REGISTER( string("?"), CON_DATA::VT_FUNCTION, _help_commend, string("도움말") );
-	CONSOLE_REGISTER( string("pos"), CON_DATA::VT_FUNCTION, _show_mypos, string("내좌표 출력") );
+	CONSOLE_REGISTER( string("help"), CON_DATA::VT_FUNCTION, _help_commend, string("Help") );	
+	CONSOLE_REGISTER( string("?"), CON_DATA::VT_FUNCTION, _help_commend, string("Help") );
+	CONSOLE_REGISTER( string("pos"), CON_DATA::VT_FUNCTION, _show_mypos, string("Show my coordinates") );
 	CONSOLE_REGISTER( string("fps"), CON_DATA::VT_FUNCTION, _show_fps, string("toggle show fps") );	
-	CONSOLE_REGISTER( string("speed"), CON_DATA::VT_FUNCTION, _set_speed, string("스피드 배율") );	
-	CONSOLE_REGISTER( string("ㄴ"), CON_DATA::VT_FUNCTION, _set_speed, string("스피드 배율") );	
+	CONSOLE_REGISTER( string("speed"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );	
+	CONSOLE_REGISTER( string("ㄴ"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );	
 	CONSOLE_REGISTER( string("mpu"), CON_DATA::VT_FUNCTION, _show_mpu, string("print MPU") );	
 	CONSOLE_REGISTER( string("vol"), CON_DATA::VT_FUNCTION, _volum, string("music volum ( 0 - 255 )") );	
 	CONSOLE_REGISTER( string("music_info"), CON_DATA::VT_FUNCTION, _show_music_info, string("music info") );	
@@ -450,13 +450,13 @@ void ConsoleRegister( )
 	CONSOLE_REGISTER( string("sound"), CON_DATA::VT_FUNCTION, _play_sound, string("play sound (number)") );
 	
 	CONSOLE_REGISTER( string("weather"), CON_DATA::VT_FUNCTION, _set_weather, string("change weather( 2rain, 3snow)") );
-	CONSOLE_REGISTER( string("change_model"), CON_DATA::VT_FUNCTION, _change_model, string( "모델바꿈" ) );
-	CONSOLE_REGISTER( string("sfx_pos"), CON_DATA::VT_FUNCTION, _sfx_pos, string( "주인공 앞에 play sfx" ) );
-	CONSOLE_REGISTER( string("sfx_link"), CON_DATA::VT_FUNCTION, _sfx_link, string( "쥬인공 link sfx" ) );
-	CONSOLE_REGISTER( string("world_height"), CON_DATA::VT_FUNCTION, _world_height, string( "월드 높이 설정" ) );
-	CONSOLE_REGISTER( string("wh"), CON_DATA::VT_FUNCTION, _world_height, string( "월드 높이 설정" ) );
+	CONSOLE_REGISTER( string("change_model"), CON_DATA::VT_FUNCTION, _change_model, string( "Change model" ) );
+	CONSOLE_REGISTER( string("sfx_pos"), CON_DATA::VT_FUNCTION, _sfx_pos, string( "Play sfx in front of main character" ) );
+	CONSOLE_REGISTER( string("sfx_link"), CON_DATA::VT_FUNCTION, _sfx_link, string( "Link sfx to main character" ) );
+	CONSOLE_REGISTER( string("world_height"), CON_DATA::VT_FUNCTION, _world_height, string( "Set world height" ) );
+	CONSOLE_REGISTER( string("wh"), CON_DATA::VT_FUNCTION, _world_height, string( "Set world height" ) );
 	CONSOLE_REGISTER( string("test" ), CON_DATA::VT_FUNCTION, _test_func, string( "test" ) );
-	CONSOLE_REGISTER( string("random_moving"), CON_DATA::VT_FUNCTION, _random_moving, string("무작위 이동") );
+	CONSOLE_REGISTER( string("random_moving"), CON_DATA::VT_FUNCTION, _random_moving, string("Random move") );
 
 	CONSOLE_REGISTER( string("ambient"), CON_DATA::VT_FUNCTION, _ambient, string("ambient value") );
 	CONSOLE_REGISTER( string("diffuse"), CON_DATA::VT_FUNCTION, _diffuse, string("diffuse value") );
@@ -683,13 +683,13 @@ void _update_console2( )
 			case CS_VER1:
 				{
 					GetCS()->SetContentState(CT_SHOP_CART_17,CS_VER2);
-					g_Console.Log( "장바구니 : New" );
+					g_Console.Log( "Shopping cart : New" );
 				}
 				break;
 			case CS_VER2:
 				{
 					GetCS()->SetContentState(CT_SHOP_CART_17,CS_VER1);
-					g_Console.Log( "장바구니 : Old" );
+					g_Console.Log( "Shopping cart : Old" );
 				}
 				break;
 			}
@@ -700,11 +700,11 @@ void _update_console2( )
 			{
 			case CS_VER1:
 				GetCS()->SetContentState(CT_CANCELLATION,CS_NOT_SUPPORTED );
-				g_Console.Log( "귀속해제 : NOT_SUPPORTED" );
+				g_Console.Log( "Binding release : NOT_SUPPORTED" );
 				break;
 			default:
 				GetCS()->SetContentState(CT_CANCELLATION,CS_VER1);
-				g_Console.Log( "귀속해제 : VER1" );
+				g_Console.Log( "Binding release : VER1" );
 				break;
 			}
 		}
@@ -714,11 +714,11 @@ void _update_console2( )
 			{
 			case CS_VER1:
 				GetCS()->SetContentState(CT_NEW_INVENTORY,CS_VER2);
-				g_Console.Log( "인벤확장 : VER_2" );
+				g_Console.Log( "Inventory expansion : VER_2" );
 				break;
 			case CS_VER2:
 				GetCS()->SetContentState(CT_NEW_INVENTORY,CS_VER1);
-				g_Console.Log( "인벤확장 : VER1" );
+				g_Console.Log( "Inventory expansion : VER1" );
 				break;
 			default:
 				FLASSERT(0);
@@ -732,11 +732,11 @@ void _update_console2( )
 			{
 			case CS_VER1:
 				GetCS()->SetContentState(CT_ITEM_CHARGE,CS_NOT_SUPPORTED);
-				g_Console.Log( "아이템 유료화 : NOT_SUPPORTED" );
+				g_Console.Log( "Item monetization : NOT_SUPPORTED" );
 				break;
 			default:
 				GetCS()->SetContentState(CT_ITEM_CHARGE,CS_VER1);
-				g_Console.Log( "아이템 유료화 : VER1" );
+				g_Console.Log( "Item monetization : VER1" );
 				break;
 			}
 		}
@@ -746,11 +746,11 @@ void _update_console2( )
 			{
 			case CS_VER1:
 				GetCS()->SetContentState(CT_BARUNA_PEARCING,CS_NOT_SUPPORTED);
-				g_Console.Log( "바루나 피어싱 : NOT_SUPPORTED" );
+				g_Console.Log( "Varuna piercing : NOT_SUPPORTED" );
 				break;
 			default:
 				GetCS()->SetContentState(CT_BARUNA_PEARCING,CS_VER1);
-				g_Console.Log( "바루나 피어싱 : VER1" );
+				g_Console.Log( "Varuna piercing : VER1" );
 				break;
 			}
 		}

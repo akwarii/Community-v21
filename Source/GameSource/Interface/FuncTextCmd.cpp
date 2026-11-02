@@ -2457,11 +2457,11 @@ BOOL	TextCmd_SetAdmin( CScanner& kScanner )		// Admin & normal mode toggle featu
 
 		if( pUser->m_dwAuthorization == AUTH_ADMINISTRATOR )
 		{
-			pUser->AddText( "관리자 모드로 변경 되었습니다" );
+			pUser->AddText( "Changed to administrator mode" );
 		}
 		else
 		{
-			pUser->AddText( "일반 모드로 변경 되었습니다" );
+			pUser->AddText( "Changed to normal mode" );
 		}
 	}
 #endif
@@ -2480,7 +2480,7 @@ BOOL	TextCmd_SetGeneralUser( CScanner& kScanner )
 		kPacket.dwAuthorization = pUser->m_dwAuthorization;
 		pUser->AddPacket( &kPacket );
 
-		pUser->AddText( "일반 유저로 변경 되었습니다." );
+		pUser->AddText( "Changed to normal user." );
 	}
 #endif
 	return TRUE;
@@ -4864,7 +4864,7 @@ BOOL TextCmd_RainbowRaceDay( CScanner & _scanner )
 
 	if( CRainbowRaceMng::GetInstance()->GetState() != CRainbowRaceMng::RR_CLOSED )
 	{
-		pUser->AddText( "[ 지금은 요일 설정을 할 수 없습니다. 레인보우 레이스가 진행중 입니다.]" );
+		pUser->AddText( "[ Day of week cannot be set now. Rainbow Race is in progress.]" );
 		return FALSE;
 	}
 
@@ -4878,7 +4878,7 @@ BOOL TextCmd_RainbowRaceDay( CScanner & _scanner )
 
 	if( CRainbowRaceMng::GetInstance()->SetCurrentDay( SetDay ) == false )
 	{
-		pUser->AddText( "[ 요일 설정이 잘못되었습니다. SUN ~ SAT 또는 1 ~ 7 사용. ]" );
+		pUser->AddText( "[ Invalid day of week setting. Use SUN ~ SAT or 1 ~ 7. ]" );
 	}
 #endif // __WORLDSERVER
 	return TRUE;
@@ -5758,246 +5758,246 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 
 BEGINE_TEXTCMDFUNC_MAP
 ////////////////////////////////////////////////// AUTH_GENERAL begin/////////////////////////////////////////////////////
-	ON_TEXTCMDFUNC( TextCmd_DisplayShutdownList,	"ShutdownruleList", "sdr", "셧다운룰리스트", "셧룰리",  TCM_SERVER, AUTH_GAMEMASTER, "협동 기부 버프 정보" )
-	ON_TEXTCMDFUNC( TextCmd_whisper,               "whisper",           "w",              "귓속말",         "귓",      TCM_SERVER, AUTH_GENERAL      , "귓속말 [/명령 아이디 내용]" )
-	ON_TEXTCMDFUNC( TextCmd_say,                   "say",               "say",            "말",             "말",      TCM_SERVER, AUTH_GENERAL      , "속삭임 [/명령 아이디 내용]" )
-	ON_TEXTCMDFUNC( TextCmd_Position,              "position",          "pos",            "좌표",           "좌표",    TCM_CLIENT, AUTH_GENERAL      , "현재 좌표를 출력해준다." )
-	ON_TEXTCMDFUNC( TextCmd_shout,                 "shout",             "s",              "외치기",         "외",      TCM_BOTH  , AUTH_GENERAL      , "외치기 [/명령 아이디 내용]" )
-	ON_TEXTCMDFUNC( TextCmd_PartyChat,             "partychat",         "p",              "극단말",         "극",      TCM_BOTH  , AUTH_GENERAL      , "파티 채팅 [/명령 내용]" )
-	ON_TEXTCMDFUNC( TextCmd_Time,                  "Time",              "ti",             "시간",           "시",      TCM_CLIENT, AUTH_GENERAL      , "시간 보기 [/시간]" )
+	ON_TEXTCMDFUNC( TextCmd_DisplayShutdownList,	"ShutdownruleList", "sdr", "셧다운룰리스트", "셧룰리",  TCM_SERVER, AUTH_GAMEMASTER, "Cooperative donation buff info" )
+	ON_TEXTCMDFUNC( TextCmd_whisper,               "whisper",           "w",              "귓속말",         "귓",      TCM_SERVER, AUTH_GENERAL      , "Whisper [/whisper ID message]" )
+	ON_TEXTCMDFUNC( TextCmd_say,                   "say",               "say",            "말",             "말",      TCM_SERVER, AUTH_GENERAL      , "Say [/say ID message]" )
+	ON_TEXTCMDFUNC( TextCmd_Position,              "position",          "pos",            "좌표",           "좌표",    TCM_CLIENT, AUTH_GENERAL      , "Prints the current coordinates." )
+	ON_TEXTCMDFUNC( TextCmd_shout,                 "shout",             "s",              "외치기",         "외",      TCM_BOTH  , AUTH_GENERAL      , "Shout [/shout ID message]" )
+	ON_TEXTCMDFUNC( TextCmd_PartyChat,             "partychat",         "p",              "극단말",         "극",      TCM_BOTH  , AUTH_GENERAL      , "Party chat [/partychat message]" )
+	ON_TEXTCMDFUNC( TextCmd_Time,                  "Time",              "ti",             "시간",           "시",      TCM_CLIENT, AUTH_GENERAL      , "View time [/Time]" )
 //	ON_TEXTCMDFUNC( TextCmd_ChangeFace,            "ChangeFace",        "cf",             "FaceChange",       "FaceChg",    TCM_BOTH  , AUTH_GENERAL      , "Face change" )
-	ON_TEXTCMDFUNC( TextCmd_GuildChat,             "GuildChat",         "g",              "길드말",         "길말",    TCM_BOTH, AUTH_GENERAL      , "길드말" )
-	ON_TEXTCMDFUNC( TextCmd_PartyInvite,           "PartyInvite",       "partyinvite",    "극단초청",       "극초",    TCM_SERVER, AUTH_GENERAL      , "극단 초청" )
-	ON_TEXTCMDFUNC( TextCmd_GuildInvite,           "GuildInvite",       "guildinvite",    "길드초청",       "길초",    TCM_SERVER, AUTH_GENERAL      , "길드 초청" )
-	ON_TEXTCMDFUNC( TextCmd_CampusInvite,          "CampusInvite",		"campusinvite",   "사제초청",		"사초",    TCM_SERVER, AUTH_GENERAL      , "사제 초청" )
+	ON_TEXTCMDFUNC( TextCmd_GuildChat,             "GuildChat",         "g",              "길드말",         "길말",    TCM_BOTH, AUTH_GENERAL      , "Guild chat" )
+	ON_TEXTCMDFUNC( TextCmd_PartyInvite,           "PartyInvite",       "partyinvite",    "극단초청",       "극초",    TCM_SERVER, AUTH_GENERAL      , "Party invite" )
+	ON_TEXTCMDFUNC( TextCmd_GuildInvite,           "GuildInvite",       "guildinvite",    "길드초청",       "길초",    TCM_SERVER, AUTH_GENERAL      , "Guild invite" )
+	ON_TEXTCMDFUNC( TextCmd_CampusInvite,          "CampusInvite",		"campusinvite",   "사제초청",		"사초",    TCM_SERVER, AUTH_GENERAL      , "Master-disciple invite" )
 #ifdef __CLIENT
-	ON_TEXTCMDFUNC( TextCmd_tradeagree,            "tradeagree",        "ta",             "거래승인",       "거승",    TCM_CLIENT, AUTH_GENERAL      , "거래 승인 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_traderefuse,           "traderefuse",       "tr",             "거래거절",       "거절",    TCM_CLIENT, AUTH_GENERAL      , "거래 거절 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_whisperagree,          "whisperagree",      "wa",             "귓속말승인",     "귓승",    TCM_CLIENT, AUTH_GENERAL      , "귓속말 승인 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_whisperrefuse,         "whisperrefuse",     "wr",             "귓속말거절",     "귓절",    TCM_CLIENT, AUTH_GENERAL      , "귓속말 거절 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_messengeragree,        "messengeragree",    "ma",             "메신저승인",     "메승",    TCM_CLIENT, AUTH_GENERAL      , "메신저 승인 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_messengerrefuse,       "messengerrefuse",   "mr",             "메신저거절",     "메절",    TCM_CLIENT, AUTH_GENERAL      , "메신저 거절 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_stageagree,            "stageagree",        "ga",             "극단승인",       "극승",    TCM_CLIENT, AUTH_GENERAL      , "극단 승인 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_stagerefuse,           "stagerefuse",       "gr",             "극단거절",       "극절",    TCM_CLIENT, AUTH_GENERAL      , "극단 거절 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_connectagree,          "connectagree",      "ca",             "접속알림",       "접알",    TCM_CLIENT, AUTH_GENERAL      , "접속알림 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_connectrefuse,         "connectrefuse",     "cr",             "접속알림해제",   "접해",    TCM_CLIENT, AUTH_GENERAL      , "접속알림 해제 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_shoutagree,            "shoutagree",        "ha",             "외치기승인",     "외승",    TCM_CLIENT, AUTH_GENERAL      , "외치기 승인 [/명령] " )
-	ON_TEXTCMDFUNC( TextCmd_shoutrefuse,           "shoutrefuse",       "hr",             "외치기해제",     "외해",    TCM_CLIENT, AUTH_GENERAL      , "외치기 거절 [/명령] " )
+	ON_TEXTCMDFUNC( TextCmd_tradeagree,            "tradeagree",        "ta",             "거래승인",       "거승",    TCM_CLIENT, AUTH_GENERAL      , "Accept trade [/tradeagree] " )
+	ON_TEXTCMDFUNC( TextCmd_traderefuse,           "traderefuse",       "tr",             "거래거절",       "거절",    TCM_CLIENT, AUTH_GENERAL      , "Refuse trade [/traderefuse] " )
+	ON_TEXTCMDFUNC( TextCmd_whisperagree,          "whisperagree",      "wa",             "귓속말승인",     "귓승",    TCM_CLIENT, AUTH_GENERAL      , "Accept whisper [/whisperagree] " )
+	ON_TEXTCMDFUNC( TextCmd_whisperrefuse,         "whisperrefuse",     "wr",             "귓속말거절",     "귓절",    TCM_CLIENT, AUTH_GENERAL      , "Refuse whisper [/whisperrefuse] " )
+	ON_TEXTCMDFUNC( TextCmd_messengeragree,        "messengeragree",    "ma",             "메신저승인",     "메승",    TCM_CLIENT, AUTH_GENERAL      , "Accept messenger [/messengeragree] " )
+	ON_TEXTCMDFUNC( TextCmd_messengerrefuse,       "messengerrefuse",   "mr",             "메신저거절",     "메절",    TCM_CLIENT, AUTH_GENERAL      , "Refuse messenger [/messengerrefuse] " )
+	ON_TEXTCMDFUNC( TextCmd_stageagree,            "stageagree",        "ga",             "극단승인",       "극승",    TCM_CLIENT, AUTH_GENERAL      , "Accept party [/stageagree] " )
+	ON_TEXTCMDFUNC( TextCmd_stagerefuse,           "stagerefuse",       "gr",             "극단거절",       "극절",    TCM_CLIENT, AUTH_GENERAL      , "Refuse party [/stagerefuse] " )
+	ON_TEXTCMDFUNC( TextCmd_connectagree,          "connectagree",      "ca",             "접속알림",       "접알",    TCM_CLIENT, AUTH_GENERAL      , "Login notification [/connectagree] " )
+	ON_TEXTCMDFUNC( TextCmd_connectrefuse,         "connectrefuse",     "cr",             "접속알림해제",   "접해",    TCM_CLIENT, AUTH_GENERAL      , "Disable login notification [/connectrefuse] " )
+	ON_TEXTCMDFUNC( TextCmd_shoutagree,            "shoutagree",        "ha",             "외치기승인",     "외승",    TCM_CLIENT, AUTH_GENERAL      , "Accept shout [/shoutagree] " )
+	ON_TEXTCMDFUNC( TextCmd_shoutrefuse,           "shoutrefuse",       "hr",             "외치기해제",     "외해",    TCM_CLIENT, AUTH_GENERAL      , "Refuse shout [/shoutrefuse] " )
 
-	ON_TEXTCMDFUNC( TextCmd_BlockUser,             "ignore",             "ig",             "채팅차단",       "채차",    TCM_CLIENT, AUTH_GENERAL      , "채팅차단 [/명령 아이디]" )
-	ON_TEXTCMDFUNC( TextCmd_CancelBlockedUser,     "unignore",           "uig",            "채팅차단해제",   "채차해",  TCM_CLIENT, AUTH_GENERAL      , "채팅차단해제 [/명령 아이디]" )
-	ON_TEXTCMDFUNC( TextCmd_IgnoreList,            "ignorelist",         "igl",            "채팅차단목록",   "채차목",  TCM_CLIENT, AUTH_GENERAL      , "채팅 차단 목록" )
+	ON_TEXTCMDFUNC( TextCmd_BlockUser,             "ignore",             "ig",             "채팅차단",       "채차",    TCM_CLIENT, AUTH_GENERAL      , "Block chat [/ignore ID]" )
+	ON_TEXTCMDFUNC( TextCmd_CancelBlockedUser,     "unignore",           "uig",            "채팅차단해제",   "채차해",  TCM_CLIENT, AUTH_GENERAL      , "Unblock chat [/unignore ID]" )
+	ON_TEXTCMDFUNC( TextCmd_IgnoreList,            "ignorelist",         "igl",            "채팅차단목록",   "채차목",  TCM_CLIENT, AUTH_GENERAL      , "Chat block list" )
 
 #endif //__CLIENT
 ////////////////////////////////////////////////// AUTH_GENERAL end/////////////////////////////////////////////////////
 #ifdef	__INTERNALSERVER
-	ON_TEXTCMDFUNC( TextCmd_SetAdmin,				"setadmin",			"admin",		"관리자",			"어드민",		TCM_SERVER, AUTH_GENERAL,	"관리자 되기" )
-	ON_TEXTCMDFUNC( TextCmd_SetGeneralUser,			"setuser",			"user",			"일반유저",		"유저",		TCM_SERVER, AUTH_GAMEMASTER,	"일반 유저 되기" )
+	ON_TEXTCMDFUNC( TextCmd_SetAdmin,				"setadmin",			"admin",		"관리자",			"어드민",		TCM_SERVER, AUTH_GENERAL,	"Become admin" )
+	ON_TEXTCMDFUNC( TextCmd_SetGeneralUser,			"setuser",			"user",			"일반유저",		"유저",		TCM_SERVER, AUTH_GAMEMASTER,	"Become normal user" )
 #endif
 	// GM_LEVEL_1
-	ON_TEXTCMDFUNC( TextCmd_Teleport,              "teleport",          "te",             "텔레포트",       "텔레",    TCM_SERVER, AUTH_GAMEMASTER   , "텔레포트" )
-	ON_TEXTCMDFUNC( TextCmd_Invisible,             "invisible",         "inv",            "투명",           "투명",    TCM_SERVER, AUTH_GAMEMASTER   , "투명화" )
-	ON_TEXTCMDFUNC( TextCmd_NoInvisible,           "noinvisible",       "noinv",          "투명해제",       "투해",    TCM_SERVER, AUTH_GAMEMASTER   , "투명화 해제" )
-	ON_TEXTCMDFUNC( TextCmd_Summon,                "summon",            "su",             "소환",           "소환",    TCM_SERVER, AUTH_GAMEMASTER   , "유저소환" )
-	ON_TEXTCMDFUNC( TextCmd_count,                 "count",             "cnt",            "접속자수",       "접속자수",TCM_SERVER, AUTH_GAMEMASTER   , "접속자 카운트" )
+	ON_TEXTCMDFUNC( TextCmd_Teleport,              "teleport",          "te",             "텔레포트",       "텔레",    TCM_SERVER, AUTH_GAMEMASTER   , "Teleport" )
+	ON_TEXTCMDFUNC( TextCmd_Invisible,             "invisible",         "inv",            "투명",           "투명",    TCM_SERVER, AUTH_GAMEMASTER   , "Invisible" )
+	ON_TEXTCMDFUNC( TextCmd_NoInvisible,           "noinvisible",       "noinv",          "투명해제",       "투해",    TCM_SERVER, AUTH_GAMEMASTER   , "Cancel invisibility" )
+	ON_TEXTCMDFUNC( TextCmd_Summon,                "summon",            "su",             "소환",           "소환",    TCM_SERVER, AUTH_GAMEMASTER   , "Summon user" )
+	ON_TEXTCMDFUNC( TextCmd_count,                 "count",             "cnt",            "접속자수",       "접속자수",TCM_SERVER, AUTH_GAMEMASTER   , "Connected user count" )
 	
 	// GM_LEVEL_2
-	ON_TEXTCMDFUNC( TextCmd_Out,                   "out",               "out",            "퇴출",           "퇴출",    TCM_SERVER, AUTH_GAMEMASTER2   , "퇴출" )
-	ON_TEXTCMDFUNC( TextCmd_Talk,                  "talk",              "nota",           "말해제",         "말해",    TCM_SERVER, AUTH_GAMEMASTER2   , "말하지 못하게 하기 해제" )
-	ON_TEXTCMDFUNC( TextCmd_NoTalk,                "notalk",            "ta",             "말정지",         "말정",    TCM_SERVER, AUTH_GAMEMASTER2   , "말하지 못하게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_ip,                    "ip",                "ip",             "아이피",         "아이피",  TCM_BOTH  , AUTH_GAMEMASTER2     , "상대 IP알기" )
+	ON_TEXTCMDFUNC( TextCmd_Out,                   "out",               "out",            "퇴출",           "퇴출",    TCM_SERVER, AUTH_GAMEMASTER2   , "Kick out" )
+	ON_TEXTCMDFUNC( TextCmd_Talk,                  "talk",              "nota",           "말해제",         "말해",    TCM_SERVER, AUTH_GAMEMASTER2   , "Allow talking again" )
+	ON_TEXTCMDFUNC( TextCmd_NoTalk,                "notalk",            "ta",             "말정지",         "말정",    TCM_SERVER, AUTH_GAMEMASTER2   , "Prevent talking" )
+	ON_TEXTCMDFUNC( TextCmd_ip,                    "ip",                "ip",             "아이피",         "아이피",  TCM_BOTH  , AUTH_GAMEMASTER2     , "Get target IP" )
 
-	ON_TEXTCMDFUNC( TextCmd_Mute,					"Mute",				"mute",          "조용히",     "조용히",    TCM_SERVER,  AUTH_GAMEMASTER2, "" )	
+	ON_TEXTCMDFUNC( TextCmd_Mute,					"Mute",				"mute",          "조용히",     "Quiet",    TCM_SERVER,  AUTH_GAMEMASTER2, "" )	
 
-	ON_TEXTCMDFUNC( TextCmd_GuildRanking,          "GuildRanking",       "ranking",        "길랭",           "길랭",    TCM_SERVER, AUTH_GAMEMASTER2   , "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildRanking,          "GuildRanking",       "ranking",        "길랭",           "Guild ranking",    TCM_SERVER, AUTH_GAMEMASTER2   , "" )
 
-	ON_TEXTCMDFUNC( TextCmd_FallEffect,              "FallEffect",           "fe",             "내려라",         "내려",    TCM_SERVER, AUTH_GAMEMASTER2   , "내리기 토글" )
-	ON_TEXTCMDFUNC( TextCmd_StopEffect,              "StopEffect",           "se",             "그만내려라",     "그만내려",    TCM_SERVER, AUTH_GAMEMASTER2   , "내리기 못하게 토글" )
+	ON_TEXTCMDFUNC( TextCmd_FallEffect,              "FallEffect",           "fe",             "내려라",         "내려",    TCM_SERVER, AUTH_GAMEMASTER2   , "Toggle fall effect" )
+	ON_TEXTCMDFUNC( TextCmd_StopEffect,              "StopEffect",           "se",             "그만내려라",     "그만내려",    TCM_SERVER, AUTH_GAMEMASTER2   , "Toggle prevent fall effect" )
 
-	ON_TEXTCMDFUNC( TextCmd_System,                "system",             "sys",            "알림",           "알",      TCM_SERVER, AUTH_GAMEMASTER2   , "시스템 메시지" )
+	ON_TEXTCMDFUNC( TextCmd_System,                "system",             "sys",            "알림",           "알",      TCM_SERVER, AUTH_GAMEMASTER2   , "System message" )
 
 	// GM_LEVEL_3
-	ON_TEXTCMDFUNC( TextCmd_PvpParam,              "PvpParam",           "p_Param",        "PVP설정",        "피설",    TCM_SERVER, AUTH_GAMEMASTER3, "PVP(카오)설정" )
+	ON_TEXTCMDFUNC( TextCmd_PvpParam,              "PvpParam",           "p_Param",        "PVP설정",        "피설",    TCM_SERVER, AUTH_GAMEMASTER3, "PVP (chaotic) setting" )
 //sun: 8, // __S8_PK
-	ON_TEXTCMDFUNC( TextCmd_PKParam,			   "PKParam",			 "pkparam",		   "PK설정",		 "pk설정",  TCM_SERVER, AUTH_GAMEMASTER3, "카오설정" )
+	ON_TEXTCMDFUNC( TextCmd_PKParam,			   "PKParam",			 "pkparam",		   "PK설정",		 "pk설정",  TCM_SERVER, AUTH_GAMEMASTER3, "Chaotic setting" )
 
-	ON_TEXTCMDFUNC( TextCmd_Undying,               "undying",            "ud",             "무적",           "무",      TCM_BOTH  , AUTH_GAMEMASTER3   , "무적" )
-	ON_TEXTCMDFUNC( TextCmd_Undying2,              "undying2",           "ud2",            "반무적",         "반무",    TCM_BOTH  , AUTH_GAMEMASTER3   , "반무적" )
-	ON_TEXTCMDFUNC( TextCmd_NoUndying,             "noundying",          "noud",           "무적해제",       "무해",    TCM_BOTH  , AUTH_GAMEMASTER3   , "무적 해제" )
-	ON_TEXTCMDFUNC( TextCmd_Onekill,               "onekill",            "ok",             "초필",           "초필",    TCM_BOTH  , AUTH_GAMEMASTER3   , "적을 한방에 죽이기" )
-	ON_TEXTCMDFUNC( TextCmd_NoOnekill,             "noonekill",          "nook",           "초필해제",       "초해",    TCM_BOTH  , AUTH_GAMEMASTER3   , "적을 한방에 죽이기 해제" )
-	ON_TEXTCMDFUNC( TextCmd_AroundKill,            "aroundkill",         "ak",             "원샷",           "원",      TCM_SERVER, AUTH_GAMEMASTER3   , "어라운드에 있는 몬스터 죽이기" )
-	ON_TEXTCMDFUNC( TextCmd_stat,                  "stat",               "stat",           "스탯",           "스탯",    TCM_SERVER, AUTH_GAMEMASTER3   , "스탯 설정 하기" )
-	ON_TEXTCMDFUNC( TextCmd_Level,                 "level",              "lv",             "레벨",           "렙",      TCM_SERVER, AUTH_GAMEMASTER3   , "레벨 설정 하기" )
-	ON_TEXTCMDFUNC( TextCmd_InitSkillExp,          "InitSkillExp",       "InitSE",         "스킬초기화",     "스초",    TCM_SERVER, AUTH_GAMEMASTER3, "스킬초기화" )
-	ON_TEXTCMDFUNC( TextCmd_SkillLevel,            "skilllevel",         "slv",            "스킬레벨",       "스렙",    TCM_BOTH  , AUTH_GAMEMASTER3   , "스킬레벨 설정 하기" )
-	ON_TEXTCMDFUNC( TextCmd_SkillLevelAll,         "skilllevelAll",      "slvAll",         "스킬레벨올",     "스렙올",  TCM_BOTH  , AUTH_GAMEMASTER3   , "스킬레벨 설정 하기" )
-	ON_TEXTCMDFUNC( TextCmd_BeginQuest,            "BeginQuest",         "bq",             "퀘스트시작",     "퀘시",    TCM_SERVER, AUTH_GAMEMASTER3, "퀘스트 시작 [ID]" )
-	ON_TEXTCMDFUNC( TextCmd_EndQuest,              "EndQuest",           "eq",             "퀘스트종료",     "퀘종",    TCM_SERVER, AUTH_GAMEMASTER3, "퀘스트 종료 [ID]" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveQuest,           "RemoveQuest",        "rq",             "퀘스트제거",     "퀘제",    TCM_SERVER, AUTH_GAMEMASTER3, "퀘스트 제거 [ID]" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveAllQuest,        "RemoveAllQuest",     "raq",            "퀘스트전체제거", "퀘전제",  TCM_SERVER, AUTH_GAMEMASTER3, "퀘스트 전체 제거" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveCompleteQuest,   "RemoveCompleteQuest","rcq",            "퀘스트완료제거", "퀘완제",  TCM_SERVER, AUTH_GAMEMASTER3, "퀘스트 완료 제거" )
-	ON_TEXTCMDFUNC( TextCmd_ChangeJob,             "changejob",			 "cjob",           "전직",           "전직",    TCM_SERVER, AUTH_GAMEMASTER3   , "전직 하기" )
-	ON_TEXTCMDFUNC( TextCmd_Freeze,                "freeze",             "fr",             "정지",           "정지",    TCM_SERVER, AUTH_GAMEMASTER3   , "움직이지 못하게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_NoFreeze,              "nofreeze",           "nofr",           "정지해제",       "정해",    TCM_SERVER, AUTH_GAMEMASTER3   , "움직이지 못하게 하기 해제" )
-	ON_TEXTCMDFUNC( TextCmd_PartyLevel,            "PartyLevel",         "plv",            "극단레벨",       "극레",    TCM_SERVER, AUTH_GAMEMASTER3   , "극단레벨 설정 하기" )
-	ON_TEXTCMDFUNC( TextCmd_GuildStat,             "GuildStat",          "gstat",          "길드스탯",       "길스탯",  TCM_SERVER, AUTH_GAMEMASTER3   , "길드 스탯변경" )
-	ON_TEXTCMDFUNC( TextCmd_CreateGuild,           "createguild",        "cg",             "길드생성",       "길생",    TCM_SERVER, AUTH_GAMEMASTER3   , "길드 생성" )
-	ON_TEXTCMDFUNC( TextCmd_DestroyGuild,          "destroyguild",       "dg",             "길드해체",       "길해",    TCM_CLIENT, AUTH_GAMEMASTER3   , "길드 해체" )
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatIn,         "GCIn",               "gcin",           "길드워입장",     "길워입",  TCM_BOTH  , AUTH_GAMEMASTER3, "길드대전 입장" )
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatOpen,       "GCOpen",             "gcopen",         "길드워오픈",     "길워오",  TCM_BOTH  , AUTH_GAMEMASTER3, "길드대전 오픈" )
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatClose,      "GCClose",            "gcclose",        "길드워닫기",     "길워닫",  TCM_BOTH  , AUTH_GAMEMASTER3, "길드대전 닫기" )
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatNext,       "GCNext",             "gcNext",         "길드워다음",     "길워다",  TCM_BOTH  , AUTH_GAMEMASTER3, "길드대전 다음" )	
-	ON_TEXTCMDFUNC( TextCmd_indirect,              "indirect",           "id",             "간접",           "간접",    TCM_BOTH  , AUTH_GAMEMASTER3   , "상대에게 간접으로 말하게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_CreateNPC,             "createnpc",          "cn",             "엔피씨생성",     "엔생",    TCM_SERVER, AUTH_GAMEMASTER3   , "npc생성" )
+	ON_TEXTCMDFUNC( TextCmd_Undying,               "undying",            "ud",             "무적",           "무",      TCM_BOTH  , AUTH_GAMEMASTER3   , "Invincible" )
+	ON_TEXTCMDFUNC( TextCmd_Undying2,              "undying2",           "ud2",            "반무적",         "반무",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Semi-invincible" )
+	ON_TEXTCMDFUNC( TextCmd_NoUndying,             "noundying",          "noud",           "무적해제",       "무해",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Cancel invincibility" )
+	ON_TEXTCMDFUNC( TextCmd_Onekill,               "onekill",            "ok",             "초필",           "초필",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Kill enemies in one hit" )
+	ON_TEXTCMDFUNC( TextCmd_NoOnekill,             "noonekill",          "nook",           "초필해제",       "초해",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Cancel kill enemies in one hit" )
+	ON_TEXTCMDFUNC( TextCmd_AroundKill,            "aroundkill",         "ak",             "원샷",           "원",      TCM_SERVER, AUTH_GAMEMASTER3   , "Kill monsters around" )
+	ON_TEXTCMDFUNC( TextCmd_stat,                  "stat",               "stat",           "스탯",           "스탯",    TCM_SERVER, AUTH_GAMEMASTER3   , "Set stats" )
+	ON_TEXTCMDFUNC( TextCmd_Level,                 "level",              "lv",             "레벨",           "렙",      TCM_SERVER, AUTH_GAMEMASTER3   , "Set level" )
+	ON_TEXTCMDFUNC( TextCmd_InitSkillExp,          "InitSkillExp",       "InitSE",         "스킬초기화",     "스초",    TCM_SERVER, AUTH_GAMEMASTER3, "Reset skills" )
+	ON_TEXTCMDFUNC( TextCmd_SkillLevel,            "skilllevel",         "slv",            "스킬레벨",       "스렙",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Set skill level" )
+	ON_TEXTCMDFUNC( TextCmd_SkillLevelAll,         "skilllevelAll",      "slvAll",         "스킬레벨올",     "스렙올",  TCM_BOTH  , AUTH_GAMEMASTER3   , "Set skill level (all)" )
+	ON_TEXTCMDFUNC( TextCmd_BeginQuest,            "BeginQuest",         "bq",             "퀘스트시작",     "퀘시",    TCM_SERVER, AUTH_GAMEMASTER3, "Begin quest [ID]" )
+	ON_TEXTCMDFUNC( TextCmd_EndQuest,              "EndQuest",           "eq",             "퀘스트종료",     "퀘종",    TCM_SERVER, AUTH_GAMEMASTER3, "End quest [ID]" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveQuest,           "RemoveQuest",        "rq",             "퀘스트제거",     "퀘제",    TCM_SERVER, AUTH_GAMEMASTER3, "Remove quest [ID]" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveAllQuest,        "RemoveAllQuest",     "raq",            "퀘스트전체제거", "퀘전제",  TCM_SERVER, AUTH_GAMEMASTER3, "Remove all quests" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveCompleteQuest,   "RemoveCompleteQuest","rcq",            "퀘스트완료제거", "퀘완제",  TCM_SERVER, AUTH_GAMEMASTER3, "Remove completed quests" )
+	ON_TEXTCMDFUNC( TextCmd_ChangeJob,             "changejob",			 "cjob",           "전직",           "전직",    TCM_SERVER, AUTH_GAMEMASTER3   , "Change job" )
+	ON_TEXTCMDFUNC( TextCmd_Freeze,                "freeze",             "fr",             "정지",           "정지",    TCM_SERVER, AUTH_GAMEMASTER3   , "Prevent movement" )
+	ON_TEXTCMDFUNC( TextCmd_NoFreeze,              "nofreeze",           "nofr",           "정지해제",       "정해",    TCM_SERVER, AUTH_GAMEMASTER3   , "Cancel prevent movement" )
+	ON_TEXTCMDFUNC( TextCmd_PartyLevel,            "PartyLevel",         "plv",            "극단레벨",       "극레",    TCM_SERVER, AUTH_GAMEMASTER3   , "Set party level" )
+	ON_TEXTCMDFUNC( TextCmd_GuildStat,             "GuildStat",          "gstat",          "길드스탯",       "길스탯",  TCM_SERVER, AUTH_GAMEMASTER3   , "Change guild stats" )
+	ON_TEXTCMDFUNC( TextCmd_CreateGuild,           "createguild",        "cg",             "길드생성",       "길생",    TCM_SERVER, AUTH_GAMEMASTER3   , "Create guild" )
+	ON_TEXTCMDFUNC( TextCmd_DestroyGuild,          "destroyguild",       "dg",             "길드해체",       "길해",    TCM_CLIENT, AUTH_GAMEMASTER3   , "Disband guild" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatIn,         "GCIn",               "gcin",           "길드워입장",     "길워입",  TCM_BOTH  , AUTH_GAMEMASTER3, "Enter guild battle" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatOpen,       "GCOpen",             "gcopen",         "길드워오픈",     "길워오",  TCM_BOTH  , AUTH_GAMEMASTER3, "Open guild battle" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatClose,      "GCClose",            "gcclose",        "길드워닫기",     "길워닫",  TCM_BOTH  , AUTH_GAMEMASTER3, "Close guild battle" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatNext,       "GCNext",             "gcNext",         "길드워다음",     "길워다",  TCM_BOTH  , AUTH_GAMEMASTER3, "Guild battle next" )	
+	ON_TEXTCMDFUNC( TextCmd_indirect,              "indirect",           "id",             "간접",           "간접",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Make target speak indirectly" )
+	ON_TEXTCMDFUNC( TextCmd_CreateNPC,             "createnpc",          "cn",             "엔피씨생성",     "엔생",    TCM_SERVER, AUTH_GAMEMASTER3   , "Create NPC" )
 //sun: 9, Event (Lua script applied)
-	ON_TEXTCMDFUNC( TextCmd_LuaEventList,     "EVENTLIST",         "eventlist",          "이벤트목록",     "이벤트목록",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
-	ON_TEXTCMDFUNC( TextCmd_LuaEventInfo,     "EVENTINFO",         "eventinfo",          "이벤트정보",     "이벤트정보",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )	
+	ON_TEXTCMDFUNC( TextCmd_LuaEventList,     "EVENTLIST",         "eventlist",          "이벤트목록",     "Event list",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
+	ON_TEXTCMDFUNC( TextCmd_LuaEventInfo,     "EVENTINFO",         "eventinfo",          "이벤트정보",     "Event info",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )	
 
-	ON_TEXTCMDFUNC( TextCmd_GameSetting,           "gamesetting",        "gs",             "게임설정",       "게설",    TCM_SERVER, AUTH_GAMEMASTER3   , "게임 설정 보기" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveNpc,             "rmvnpc",             "rn",             "삭제",           "삭",      TCM_SERVER, AUTH_GAMEMASTER3, "NPC삭제" )
+	ON_TEXTCMDFUNC( TextCmd_GameSetting,           "gamesetting",        "gs",             "게임설정",       "게설",    TCM_SERVER, AUTH_GAMEMASTER3   , "View game settings" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveNpc,             "rmvnpc",             "rn",             "삭제",           "삭",      TCM_SERVER, AUTH_GAMEMASTER3, "Delete NPC" )
 
 	// GM_LEVEL_4
-	ON_TEXTCMDFUNC( TextCmd_Disguise,				"disguise",           "dis",            "변신",           "변",      TCM_SERVER, AUTH_ADMINISTRATOR   , "변신" )
-	ON_TEXTCMDFUNC( TextCmd_NoDisguise,				"noDisguise",         "nodis",          "변신해제",       "변해",    TCM_SERVER, AUTH_ADMINISTRATOR   , "변신 해제" )
-	ON_TEXTCMDFUNC( TextCmd_ResistItem,				"ResistItem",         "ritem",          "속성아이템",     "속아",    TCM_BOTH  , AUTH_ADMINISTRATOR, "속성아이템" )
-	ON_TEXTCMDFUNC( TextCmd_JobName,				"jobname",            "jn",             "직업이름",       "직이",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "직업이름 보기" )
-	ON_TEXTCMDFUNC( TextCmd_GetGold,				"getgold",            "gg",             "돈줘",           "돈",      TCM_SERVER, AUTH_ADMINISTRATOR, "돈 얻기" )
-	ON_TEXTCMDFUNC( TextCmd_CreateItem,				"createitem",         "ci",             "아이템생성",     "아생",    TCM_BOTH  , AUTH_ADMINISTRATOR, "아이템생성" )
-	ON_TEXTCMDFUNC( TextCmd_CreateItem2,			"createitem2",        "ci2",            "아이템생성2",    "아생2",   TCM_SERVER, AUTH_ADMINISTRATOR, "아이템생성2" )
-	ON_TEXTCMDFUNC( TextCmd_QuestState,				"QuestState",         "qs",             "퀘스트상태",     "퀘상",    TCM_SERVER, AUTH_ADMINISTRATOR, "퀘스트 설정 [ID] [State]" )
-	ON_TEXTCMDFUNC( TextCmd_LoadScript,				"loadscript",         "loscr",          "로드스크립트",   "로스",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "스크립트 다시 읽기" )
-	ON_TEXTCMDFUNC( TextCmd_ReloadConstant,			"ReloadConstant",     "rec",            "리로드콘스탄트", "리콘",    TCM_SERVER, AUTH_ADMINISTRATOR, "리로드 콘스탄트파일" )
-	ON_TEXTCMDFUNC( TextCmd_CTD,					"ctd",				 "ctd",            "이벤트듀얼존",   "이듀",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "이벤트 듀얼존 설정" )
-	ON_TEXTCMDFUNC( TextCmd_Piercing,				"Piercing",           "pier",           "피어싱",         "피싱",    TCM_BOTH  , AUTH_ADMINISTRATOR, "피어싱(소켓)" )
+	ON_TEXTCMDFUNC( TextCmd_Disguise,				"disguise",           "dis",            "변신",           "변",      TCM_SERVER, AUTH_ADMINISTRATOR   , "Disguise" )
+	ON_TEXTCMDFUNC( TextCmd_NoDisguise,				"noDisguise",         "nodis",          "변신해제",       "변해",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Cancel disguise" )
+	ON_TEXTCMDFUNC( TextCmd_ResistItem,				"ResistItem",         "ritem",          "속성아이템",     "속아",    TCM_BOTH  , AUTH_ADMINISTRATOR, "Attribute item" )
+	ON_TEXTCMDFUNC( TextCmd_JobName,				"jobname",            "jn",             "직업이름",       "직이",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "View job name" )
+	ON_TEXTCMDFUNC( TextCmd_GetGold,				"getgold",            "gg",             "돈줘",           "돈",      TCM_SERVER, AUTH_ADMINISTRATOR, "Get gold" )
+	ON_TEXTCMDFUNC( TextCmd_CreateItem,				"createitem",         "ci",             "아이템생성",     "아생",    TCM_BOTH  , AUTH_ADMINISTRATOR, "Create item" )
+	ON_TEXTCMDFUNC( TextCmd_CreateItem2,			"createitem2",        "ci2",            "아이템생성2",    "아생2",   TCM_SERVER, AUTH_ADMINISTRATOR, "Create item 2" )
+	ON_TEXTCMDFUNC( TextCmd_QuestState,				"QuestState",         "qs",             "퀘스트상태",     "퀘상",    TCM_SERVER, AUTH_ADMINISTRATOR, "Set quest [ID] [State]" )
+	ON_TEXTCMDFUNC( TextCmd_LoadScript,				"loadscript",         "loscr",          "로드스크립트",   "로스",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "Reload scripts" )
+	ON_TEXTCMDFUNC( TextCmd_ReloadConstant,			"ReloadConstant",     "rec",            "리로드콘스탄트", "리콘",    TCM_SERVER, AUTH_ADMINISTRATOR, "Reload constant file" )
+	ON_TEXTCMDFUNC( TextCmd_CTD,					"ctd",				 "ctd",            "이벤트듀얼존",   "이듀",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "Set event duel zone" )
+	ON_TEXTCMDFUNC( TextCmd_Piercing,				"Piercing",           "pier",           "피어싱",         "피싱",    TCM_BOTH  , AUTH_ADMINISTRATOR, "Piercing (socket)" )
 //sun: 9, Round 9-10 Pet
-	ON_TEXTCMDFUNC( TextCmd_PetLevel,				"petlevel",         "pl",          "펫레벨",     "펫레",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_PetExp,					"petexp",         "pe",          "펫경험치",     "펫경",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_MakePetFeed,			"makepetfeed",         "mpf",          "먹이만들기",     "먹이",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_Pet,					"Pet",         "pet",          "펫",     "펫",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_PetLevel,				"petlevel",         "pl",          "펫레벨",     "Pet level",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_PetExp,					"petexp",         "pe",          "펫경험치",     "Pet exp",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_MakePetFeed,			"makepetfeed",         "mpf",          "먹이만들기",     "Feed",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_Pet,					"Pet",         "pet",          "펫",     "Pet",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 
 //sun: 9, Event (Lua script applied)
-	ON_TEXTCMDFUNC( TextCmd_Lua,					"Lua",         "lua",          "루아",     "루아",    TCM_SERVER,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_Lua,					"Lua",         "lua",          "루아",     "Lua",    TCM_SERVER,  AUTH_ADMINISTRATOR, "" )
 
 //sun: 11, One-on-one guild battle
-	ON_TEXTCMDFUNC( TextCmd_GC1to1Open,				"GC1TO1OPEN",		"gc1to1open",			"일대일대전오픈", "일오",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GC1to1Close,			"GC1TO1CLOSE",		"gc1to1close",			"일대일대전닫기", "일닫",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GC1to1Next,				"GC1TO1NEXT",		"gc1to1next",			"일대일대전다음", "일다",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RefineAccessory,		"RefineAccessory",	"ra",	"액세서리제련", "액제",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RefineCollector,		"RefineCollector",	"rc",	"채집기재련", "채제",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_InitializeRandomOption,	"InitializeRandomOption",	"iro",	"각성축복제거", "각축제거",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SetRandomOption,		"SetRandomOption",	"sro",	"각성축복지정", "각지",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GC1to1Open,				"GC1TO1OPEN",		"gc1to1open",			"일대일대전오픈", "1:1 open",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GC1to1Close,			"GC1TO1CLOSE",		"gc1to1close",			"일대일대전닫기", "1:1 close",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GC1to1Next,				"GC1TO1NEXT",		"gc1to1next",			"일대일대전다음", "1:1 next",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RefineAccessory,		"RefineAccessory",	"ra",	"액세서리제련", "Refine accessory",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RefineCollector,		"RefineCollector",	"rc",	"채집기재련", "Refine collector",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_InitializeRandomOption,	"InitializeRandomOption",	"iro",	"각성축복제거", "Remove random option",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SetRandomOption,		"SetRandomOption",	"sro",	"각성축복지정", "Set random option",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
 //sun: ?, __PET_1024
-	ON_TEXTCMDFUNC( TextCmd_SetPetName,             "SetPetName",           "setpetname",             "펫작명",       "펫작",    TCM_SERVER, AUTH_ADMINISTRATOR , "펫작명" )
-	ON_TEXTCMDFUNC( TextCmd_ClearPetName,           "ClearPetName",           "cpn",             "펫작명취소",       "펫작취",    TCM_CLIENT, AUTH_ADMINISTRATOR , "펫작명취소" )
+	ON_TEXTCMDFUNC( TextCmd_SetPetName,             "SetPetName",           "setpetname",             "펫작명",       "펫작",    TCM_SERVER, AUTH_ADMINISTRATOR , "Set pet name" )
+	ON_TEXTCMDFUNC( TextCmd_ClearPetName,           "ClearPetName",           "cpn",             "펫작명취소",       "펫작취",    TCM_CLIENT, AUTH_ADMINISTRATOR , "Cancel pet name" )
 
 //sun: 13, Couple system
-	ON_TEXTCMDFUNC( TextCmd_Propose,				"Propose",           "propose",             "프러포즈",       "프러포즈",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈" )
-	ON_TEXTCMDFUNC( TextCmd_Refuse,					"Refuse",           "refuse",             "프러포즈거절",       "프거",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈거절" )
-	ON_TEXTCMDFUNC( TextCmd_Couple,					"Couple",           "couple",             "커플",       "커플",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플" )
-	ON_TEXTCMDFUNC( TextCmd_Decouple,				"Decouple",           "decouple",             "커플해지",       "커해",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플해지" )
-	ON_TEXTCMDFUNC( TextCmd_ClearPropose,           "ClearPropose",           "clearpropose",             "프러포즈초기화",       "프초",    TCM_SERVER, AUTH_ADMINISTRATOR , "프러포즈초기화" )
+	ON_TEXTCMDFUNC( TextCmd_Propose,				"Propose",           "propose",             "프러포즈",       "프러포즈",    TCM_SERVER, AUTH_ADMINISTRATOR , "Propose" )
+	ON_TEXTCMDFUNC( TextCmd_Refuse,					"Refuse",           "refuse",             "프러포즈거절",       "프거",    TCM_SERVER, AUTH_ADMINISTRATOR , "Refuse proposal" )
+	ON_TEXTCMDFUNC( TextCmd_Couple,					"Couple",           "couple",             "커플",       "커플",    TCM_SERVER, AUTH_ADMINISTRATOR , "Couple" )
+	ON_TEXTCMDFUNC( TextCmd_Decouple,				"Decouple",           "decouple",             "커플해지",       "커해",    TCM_SERVER, AUTH_ADMINISTRATOR , "Break up couple" )
+	ON_TEXTCMDFUNC( TextCmd_ClearPropose,           "ClearPropose",           "clearpropose",             "프러포즈초기화",       "프초",    TCM_SERVER, AUTH_ADMINISTRATOR , "Reset proposal" )
 //	ON_TEXTCMDFUNC( TextCmd_CoupleState,            "CoupleState",           "couplestate",             "CoupleStatus",       "CplStat",    TCM_CLIENT, AUTH_ADMINISTRATOR , "CoupleStatus" )
 //sun: 13, Couple reward
-	ON_TEXTCMDFUNC( TextCmd_NextCoupleLevel,        "NextCoupleLevel",           "ncl",             "커플레벨업",       "커레",    TCM_SERVER, AUTH_ADMINISTRATOR , "커플레벨업" )
+	ON_TEXTCMDFUNC( TextCmd_NextCoupleLevel,        "NextCoupleLevel",           "ncl",             "커플레벨업",       "커레",    TCM_SERVER, AUTH_ADMINISTRATOR , "Couple level up" )
 
-	ON_TEXTCMDFUNC( TextCmd_RemoveAllBuff,			"RemoveBuff",		"rb",			"버프해제", "버해",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveAllBuff,			"RemoveBuff",		"rb",			"버프해제", "Remove buff",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 	//sun: 13, Master
-	ON_TEXTCMDFUNC( TextCmd_HonorTitleSet,			"HonorTitleSet", "hts", "달인세팅", "달세", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_HonorTitleSet,			"HonorTitleSet", "hts", "달인세팅", "Set Master title", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 
 	//	mulcom	BEGIN100819	GM command restrictions lifted at QA team request
-	ON_TEXTCMDFUNC( TextCmd_InvenClear,            "InvenClear",         "icr",            "인벤청소",       "인청",    TCM_SERVER, AUTH_ADMINISTRATOR, "인벤토리의 내용을 모두 삭제" )
-	ON_TEXTCMDFUNC( TextCmd_InvenRemove,            "InvenRemove",         "irm",       "인벤삭제",       "인삭",    TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_HousingGMRemoveAll,		"HousingGMRemoveAll",	"hgmra",	"가구삭제", "가삭",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_InvenClear,            "InvenClear",         "icr",            "인벤청소",       "인청",    TCM_SERVER, AUTH_ADMINISTRATOR, "Delete all inventory contents" )
+	ON_TEXTCMDFUNC( TextCmd_InvenRemove,            "InvenRemove",         "irm",       "인벤삭제",       "Inventory remove",    TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_HousingGMRemoveAll,		"HousingGMRemoveAll",	"hgmra",	"가구삭제", "Housing GM remove all",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_CallTheRoll,			"CallTheRoll",        "ctr",            "출석설정",       "출석",  TCM_BOTH,	AUTH_ADMINISTRATOR, "출석 조작 명령어" )
+	ON_TEXTCMDFUNC( TextCmd_CallTheRoll,			"CallTheRoll",        "ctr",            "출석설정",       "출석",  TCM_BOTH,	AUTH_ADMINISTRATOR, "Attendance control command" )
 
 	//sun: 12, Tutorial improvement
-	ON_TEXTCMDFUNC( TextCmd_SetTutorialState,		"SetTutorialState", "sts", "튜토리얼레벨", "튜레", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SetTutorialState,		"SetTutorialState", "sts", "튜토리얼레벨", "Set tutorial state", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderOpen,	"GuildHouseTenderOpen",	"gto",	"길드하우스입찰오픈",	"길입오", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderStart,	"GuildHouseTenderStart",	"gts",	"길드하우스입찰시작",	"길입시", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderClose,	"GuildHouseTenderClose", "gtc",	"길드하우스입찰종료",	"길입종", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GuildHouseExpired,	"GuildHouseExpired", "ghe",	"길드하우스유지기간종료",	"길유종", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderOpen,	"GuildHouseTenderOpen",	"gto",	"길드하우스입찰오픈",	"Guild house tender open", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderStart,	"GuildHouseTenderStart",	"gts",	"길드하우스입찰시작",	"Guild house tender start", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildHouseTenderClose,	"GuildHouseTenderClose", "gtc",	"길드하우스입찰종료",	"Guild house tender close", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildHouseExpired,	"GuildHouseExpired", "ghe",	"길드하우스유지기간종료",	"Guild house expired", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_EventArenaManageWindowOpen,	"arenaeventsetup",	"aesetup",	"아레나경기설정",	"경기설정", TCM_SERVER, AUTH_GAMEMASTER, "" )
+	ON_TEXTCMDFUNC( TextCmd_EventArenaManageWindowOpen,	"arenaeventsetup",	"aesetup",	"아레나경기설정",	"Match setup", TCM_SERVER, AUTH_GAMEMASTER, "" )
 #ifdef	__INTERNALSERVER
-	ON_TEXTCMDFUNC( TextCmd_EventArenaManageWindowClose,	"arenaeventclose",	"aeclose",	"아레나경기설정닫기",	"경기설정닫기", TCM_SERVER, AUTH_GAMEMASTER, "" )
-	ON_TEXTCMDFUNC( TextCmd_EventArenaManageGameForceEnd,	"arenaeventgameforceend",	"aeforceend",	"아레나게임강제종료",	"경기강제종료", TCM_SERVER, AUTH_GAMEMASTER, "" )
+	ON_TEXTCMDFUNC( TextCmd_EventArenaManageWindowClose,	"arenaeventclose",	"aeclose",	"아레나경기설정닫기",	"Close match setup", TCM_SERVER, AUTH_GAMEMASTER, "" )
+	ON_TEXTCMDFUNC( TextCmd_EventArenaManageGameForceEnd,	"arenaeventgameforceend",	"aeforceend",	"아레나게임강제종료",	"Force end match", TCM_SERVER, AUTH_GAMEMASTER, "" )
 #endif
 
-	ON_TEXTCMDFUNC( TextCmd_SetGiftPoint,			"SetGiftPoint", "setgp", "마드리갈선물포인트설정", "마포설정", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ViewGiftPoint,			"ViewGiftPoint", "viewgp", "마드리갈선물포인트보기", "마포보기", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SetGiftPoint,			"SetGiftPoint", "setgp", "마드리갈선물포인트설정", "Set Flyff Piece points", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ViewGiftPoint,			"ViewGiftPoint", "viewgp", "마드리갈선물포인트보기", "View Flyff Piece points", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 // 	ON_TEXTCMDFUNC( TextCmd_StartFlyffPieceBurningMode,			"StartFlyffPieceBurningMode", "bms", "StartFlyffPieceBurning", "StartBurning", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 // 	ON_TEXTCMDFUNC( TextCmd_EndFlyffPieceBurningMode,			"EndFlyffPieceBurningMode", "bme", "EndFlyffPieceBurning", "EndBurning", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 	//sun: 13, Rainbow Race
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDay,			"RRDay",	"rrday",	"레인보우요일", "레요",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceApp,			"RRApp",	"rrapp",	"레인보우신청", "레신",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceOpen,		"RROpen",	"rropen",	"레인보우오픈", "레오",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceNext,		"RRNext",	"rrnext",	"레인보우다음", "레다",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRacePass,		"RRPass",	"rrpass",	"레인보우패스", "레패",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDay,			"RRDay",	"rrday",	"레인보우요일", "Raid day",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceApp,			"RRApp",	"rrapp",	"레인보우신청", "Raid apply",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceOpen,		"RROpen",	"rropen",	"레인보우오픈", "Raid open",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceNext,		"RRNext",	"rrnext",	"레인보우다음", "Raid next",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRacePass,		"RRPass",	"rrpass",	"레인보우패스", "Raid pass",	TCM_SERVER,	AUTH_ADMINISTRATOR, "" )
 
 //	ON_TEXTCMDFUNC( TextCmd_RainbowRaceInfo,		"RRinfo",	"rrinfo",	"RainbowInfo", "RInfo",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 //	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRule,		"RRRule",	"rrrule",	"RainbowRule", "RRule",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 //	ON_TEXTCMDFUNC( TextCmd_RainbowRaceRanking,		"RRRanking","rrranking","RainbowRanking", "RRank",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 //	ON_TEXTCMDFUNC( TextCmd_RainbowRacePrize,		"RRPrize",	"rrprize",	"RainbowPrize", "RPrize",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceKawiBawiBo,	"RRKawiBawiBo",	"rrkawibawibo",	"레인보우가위바위보", "레가",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDice,		"RRDice",	"rrdice",	"레인보우주사위", "레주",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceArithmetic,	"RRArithmetic",	"rrarithmetic",	"레인보우수학", "레수",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )	
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceStopWatch,	"RRStopWatch",	"rrstopwatch",	"레인보우스톱워치", "레스",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceTyping,		"RRTyping",	"rrtyping",	"레인보우타자치기", "레타",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceCard,		"RRCard",	"rrcard",	"레인보우카드", "레카",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceLadder,		"RRLadder",	"rrladder",	"레인보우사다리", "레사",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RainbowRaceReqFininsh,	"RRFINISH",	"rrfinish",	"레인보우완주", "레완",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceKawiBawiBo,	"RRKawiBawiBo",	"rrkawibawibo",	"레인보우가위바위보", "Raid rock-paper-scissors",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceDice,		"RRDice",	"rrdice",	"레인보우주사위", "Raid dice",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceArithmetic,	"RRArithmetic",	"rrarithmetic",	"레인보우수학", "Raid arithmetic",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )	
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceStopWatch,	"RRStopWatch",	"rrstopwatch",	"레인보우스톱워치", "Raid stopwatch",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceTyping,		"RRTyping",	"rrtyping",	"레인보우타자치기", "Raid typing",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceCard,		"RRCard",	"rrcard",	"레인보우카드", "Raid card",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceLadder,		"RRLadder",	"rrladder",	"레인보우사다리", "Raid ladder",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RainbowRaceReqFininsh,	"RRFINISH",	"rrfinish",	"레인보우완주", "Raid finish",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_OpenTreasureChest,		"OpenTreasureChest", "oc", "보물상자오픈", "보물상자오픈", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_DeleteAllMail,			"DeleteAllMail", "dm", "우편모두삭제", "우편모두삭제", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_OpenTreasureChest,		"OpenTreasureChest", "oc", "보물상자오픈", "Open treasure chest", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_DeleteAllMail,			"DeleteAllMail", "dm", "우편모두삭제", "Delete all mail", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_DisplayAggro,		"DisplayAggro",			"aggro",		"어그로보기",	"어그로",	TCM_SERVER, AUTH_ADMINISTRATOR, "어그로보기" )
+	ON_TEXTCMDFUNC( TextCmd_DisplayAggro,		"DisplayAggro",			"aggro",		"어그로보기",	"어그로",	TCM_SERVER, AUTH_ADMINISTRATOR, "View aggro" )
 
 	//sun: 12, Secret room
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomOpen,			"SROPEN",		"sropen",			"비밀의방오픈", "비오",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomNext,			"SRNEXT",		"srnext",			"비밀의방다음", "비다",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomEntrance,		"SRENTRANCE",		"srentrance",			"비밀의방입장", "비입장",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomTender,		"SRTENDER",		"srtender",			"비밀의방입찰", "비입",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomLineUp,		"SRLINEUP",		"srlineup",			"비밀의방구성", "비구",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomClose,		"SRCLOSE",		"srclose",			"비밀의방닫기", "비닫",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomTenderView,	"SRVIEW",		"srview",			"비밀의방입찰현황", "비현",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_SecretRoomTenderCancelReturn, "SRCANCEL",		"srcancel",		"비밀의방입찰취소", "비취",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomOpen,			"SROPEN",		"sropen",			"비밀의방오픈", "Vis open",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomNext,			"SRNEXT",		"srnext",			"비밀의방다음", "Vis next",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomEntrance,		"SRENTRANCE",		"srentrance",			"비밀의방입장", "Vis entrance",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomTender,		"SRTENDER",		"srtender",			"비밀의방입찰", "Vis tender",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomLineUp,		"SRLINEUP",		"srlineup",			"비밀의방구성", "Vis lineup",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomClose,		"SRCLOSE",		"srclose",			"비밀의방닫기", "Vis close",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomTenderView,	"SRVIEW",		"srview",			"비밀의방입찰현황", "Vis view",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SecretRoomTenderCancelReturn, "SRCANCEL",		"srcancel",		"비밀의방입찰취소", "Vis cancel",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_ShowKeepTime,		"ShowKeepTime",			"st",		"접속시간보기",	"접속시간",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ShowKeepTime,		"ShowKeepTime",			"st",		"접속시간보기",	"Connection time",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 
 	//	mulcom	END100819	GM command restrictions lifted at QA team request
 
 
 // From here, domestic only 
-	ON_TEXTCMDFUNC( TextCmd_Open,                  "open",               "open",           "열기",           "열기",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
-	ON_TEXTCMDFUNC( TextCmd_Close,                 "close",              "close",          "닫기",           "닫기",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
-	ON_TEXTCMDFUNC( TextCmd_Music,                 "music",              "mu",             "음악",           "음악",    TCM_SERVER, AUTH_ADMINISTRATOR   , "배경음악" )
-	ON_TEXTCMDFUNC( TextCmd_Sound,                 "sound",              "so",             "소리",           "소리",    TCM_SERVER, AUTH_ADMINISTRATOR   , "사운드 효과" )
-	ON_TEXTCMDFUNC( TextCmd_LocalEvent,            "localevent",         "le",             "지역이벤트",     "지이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "지역이벤트" )
-	ON_TEXTCMDFUNC( TextCmd_CommercialElem,        "CommercialElem",     "CommercialElem", "속성강화창",     "속강",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "속성강화창 띄우기" )
-	ON_TEXTCMDFUNC( TextCmd_QuerySetPlayerName,    "SetPlayerName",      "spn",            "플레이어이름",   "플이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "플레이어 이름 변경" )
-	ON_TEXTCMDFUNC( TextCmd_QuerySetGuildName,     "SetGuildName",       "sgn",            "길드이름",       "길이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "길드 이름 변경" )
-	ON_TEXTCMDFUNC( TextCmd_DeclWar,               "DeclWar",            "declwar",        "길드전신청",     "길신",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "길드전 신청" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveGuildMember,     "rgm",                "rgm",            "길드추방",       "길추",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "길드 추방" )
-	ON_TEXTCMDFUNC( TextCmd_GuildRankingDBUpdate,  "GuildRankingUpdate", "rankingupdate",  "길업",           "길업",    TCM_SERVER, AUTH_ADMINISTRATOR   , "" )
-	ON_TEXTCMDFUNC( TextCmd_ItemMode,              "gmitem",             "gmitem",         "아이템모드",     "아모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "아이템 못집고 못떨어트리게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_ItemNotMode,           "gmnotitem",          "gmnotitem",      "아이템해제",     "아모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "아이템 모드 해제" )
-	ON_TEXTCMDFUNC( TextCmd_AttackMode,            "gmattck",            "gmattck",        "공격모드",       "공모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "공격 못하게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_AttackNotMode,         "gmnotattck",         "gmnotattck",     "공격해제",       "공모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "공격 모드 해제" )
-	ON_TEXTCMDFUNC( TextCmd_CommunityMode,         "gmcommunity",        "gmcommunity",    "커뮤니티모드",   "커모",    TCM_SERVER, AUTH_ADMINISTRATOR	, "길드, 파티, 친구, 거래, 상점 못하게 하기" )
-	ON_TEXTCMDFUNC( TextCmd_CommunityNotMode,      "gmnotcommunity",     "gmnotcommunity", "커뮤니티해제",   "커모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "커뮤니티 모드 해체" )
-	ON_TEXTCMDFUNC( TextCmd_ObserveMode,           "gmobserve",          "gmobserve",      "관전모드",       "관모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "아이템, 커뮤니티, 말못하게, 어텍 모드 합한것" )
-	ON_TEXTCMDFUNC( TextCmd_ObserveNotMode,        "gmnotobserve",       "gmnotobserve",   "관전해제",       "관모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "관전 모드 해제" )
-	ON_TEXTCMDFUNC( TextCmd_EscapeReset,           "EscapeReset",        "EscapeReset",    "탈출초기화",     "탈초",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "탈출(귀환석) 시간 초기화" )
+	ON_TEXTCMDFUNC( TextCmd_Open,                  "open",               "open",           "열기",           "Open",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
+	ON_TEXTCMDFUNC( TextCmd_Close,                 "close",              "close",          "닫기",           "Close",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "" )
+	ON_TEXTCMDFUNC( TextCmd_Music,                 "music",              "mu",             "음악",           "음악",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Background music" )
+	ON_TEXTCMDFUNC( TextCmd_Sound,                 "sound",              "so",             "소리",           "소리",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Sound effects" )
+	ON_TEXTCMDFUNC( TextCmd_LocalEvent,            "localevent",         "le",             "지역이벤트",     "지이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Local event" )
+	ON_TEXTCMDFUNC( TextCmd_CommercialElem,        "CommercialElem",     "CommercialElem", "속성강화창",     "속강",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Open attribute enhancement window" )
+	ON_TEXTCMDFUNC( TextCmd_QuerySetPlayerName,    "SetPlayerName",      "spn",            "플레이어이름",   "플이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Change player name" )
+	ON_TEXTCMDFUNC( TextCmd_QuerySetGuildName,     "SetGuildName",       "sgn",            "길드이름",       "길이",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Change guild name" )
+	ON_TEXTCMDFUNC( TextCmd_DeclWar,               "DeclWar",            "declwar",        "길드전신청",     "길신",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Request guild war" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveGuildMember,     "rgm",                "rgm",            "길드추방",       "길추",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Expel from guild" )
+	ON_TEXTCMDFUNC( TextCmd_GuildRankingDBUpdate,  "GuildRankingUpdate", "rankingupdate",  "길업",           "Guild ranking update",    TCM_SERVER, AUTH_ADMINISTRATOR   , "" )
+	ON_TEXTCMDFUNC( TextCmd_ItemMode,              "gmitem",             "gmitem",         "아이템모드",     "아모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Prevent picking up and dropping items" )
+	ON_TEXTCMDFUNC( TextCmd_ItemNotMode,           "gmnotitem",          "gmnotitem",      "아이템해제",     "아모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "Cancel item mode" )
+	ON_TEXTCMDFUNC( TextCmd_AttackMode,            "gmattck",            "gmattck",        "공격모드",       "공모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Prevent attacking" )
+	ON_TEXTCMDFUNC( TextCmd_AttackNotMode,         "gmnotattck",         "gmnotattck",     "공격해제",       "공모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "Cancel attack mode" )
+	ON_TEXTCMDFUNC( TextCmd_CommunityMode,         "gmcommunity",        "gmcommunity",    "커뮤니티모드",   "커모",    TCM_SERVER, AUTH_ADMINISTRATOR	, "Prevent guild, party, friend, trade and shop use" )
+	ON_TEXTCMDFUNC( TextCmd_CommunityNotMode,      "gmnotcommunity",     "gmnotcommunity", "커뮤니티해제",   "커모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "Cancel community mode" )
+	ON_TEXTCMDFUNC( TextCmd_ObserveMode,           "gmobserve",          "gmobserve",      "관전모드",       "관모",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Combination of item, community, no-talk and attack modes" )
+	ON_TEXTCMDFUNC( TextCmd_ObserveNotMode,        "gmnotobserve",       "gmnotobserve",   "관전해제",       "관모해",  TCM_SERVER, AUTH_ADMINISTRATOR   , "Cancel observe mode" )
+	ON_TEXTCMDFUNC( TextCmd_EscapeReset,           "EscapeReset",        "EscapeReset",    "탈출초기화",     "탈초",    TCM_BOTH  , AUTH_ADMINISTRATOR   , "Reset escape (return stone) time" )
 //	ON_TEXTCMDFUNC( TextCmd_userlist,              "userlist",           "ul",             "UserList",   "UserLi",TCM_SERVER, AUTH_ADMINISTRATOR, "User list" )
 //	ON_TEXTCMDFUNC( TextCmd_sbready,               "sbready",            "sbready",        "sbready",        "sbready", TCM_SERVER, AUTH_ADMINISTRATOR   , "sbready" )
 //	ON_TEXTCMDFUNC( TextCmd_sbstart,               "sbstart",            "sbstart",        "sbstart",        "sbstart", TCM_SERVER, AUTH_ADMINISTRATOR   , "sbstart" )
@@ -6006,56 +6006,56 @@ BEGINE_TEXTCMDFUNC_MAP
 //	ON_TEXTCMDFUNC( TextCmd_sbreport,              "sbreport",           "sbreport",       "sbreport",       "sbreport",TCM_SERVER, AUTH_ADMINISTRATOR   , "sbreport" )
 //	ON_TEXTCMDFUNC( TextCmd_OpenBattleServer,      "bsopen",             "bsopen",         "bsopen",         "bsopen",  TCM_SERVER, AUTH_ADMINISTRATOR   , "bsopen" )
 //	ON_TEXTCMDFUNC( TextCmd_CloseBattleServer,     "bsclose",            "bsclose",        "bsclose",        "bsclose", TCM_SERVER, AUTH_ADMINISTRATOR   , "bsclose" )
-	ON_TEXTCMDFUNC( TextCmd_SetGuildQuest,         "SetGuildQuest",      "sgq",            "길드퀘스트",     "길퀘",    TCM_SERVER, AUTH_ADMINISTRATOR   , "길드 퀘스트 상태 변경" )
-	ON_TEXTCMDFUNC( TextCmd_SetSnoop,              "Snoop",              "snoop",          "감청",           "감청",    TCM_SERVER, AUTH_ADMINISTRATOR   , "감청" )
-	ON_TEXTCMDFUNC( TextCmd_SetSnoopGuild,         "SnoopGuild",         "sg",             "길드대화저장",   "길저",    TCM_SERVER, AUTH_ADMINISTRATOR   , "길드 대화 저장" )
+	ON_TEXTCMDFUNC( TextCmd_SetGuildQuest,         "SetGuildQuest",      "sgq",            "길드퀘스트",     "길퀘",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Change guild quest state" )
+	ON_TEXTCMDFUNC( TextCmd_SetSnoop,              "Snoop",              "snoop",          "감청",           "감청",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Wiretap" )
+	ON_TEXTCMDFUNC( TextCmd_SetSnoopGuild,         "SnoopGuild",         "sg",             "길드대화저장",   "길저",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Save guild chat" )
 
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatRequest,    "GCRequest",          "gcrquest",       "길드워신청",     "길워신",  TCM_BOTH  , AUTH_ADMINISTRATOR, "길드대전 신청" )
-	ON_TEXTCMDFUNC( TextCmd_GuildCombatCancel,     "GCCancel",           "gccancel",       "길드워탈퇴",     "길워탈",  TCM_BOTH  , AUTH_ADMINISTRATOR, "길드대전 탈퇴" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatRequest,    "GCRequest",          "gcrquest",       "길드워신청",     "길워신",  TCM_BOTH  , AUTH_ADMINISTRATOR, "Request guild battle" )
+	ON_TEXTCMDFUNC( TextCmd_GuildCombatCancel,     "GCCancel",           "gccancel",       "길드워탈퇴",     "길워탈",  TCM_BOTH  , AUTH_ADMINISTRATOR, "Withdraw from guild battle" )
 //	ON_TEXTCMDFUNC( TextCmd_PostMail,              "PostMail",           "pm",             "SendMail",       "Send",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Send mail" )
 //	ON_TEXTCMDFUNC( TextCmd_RemoveMail,            "RemoveMail",         "rm",             "DeleteMail",       "DelM",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Delete mail" )
 //	ON_TEXTCMDFUNC( TextCmd_GetMailItem,           "GetMailItem",        "gm",             "ReceivePackage",       "Pkg",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Receive package" )
 //	ON_TEXTCMDFUNC( TextCmd_GetMailGold,           "GetMailgOLD",        "gmg",            "Collect",           "Collect",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "Collect" )
-	ON_TEXTCMDFUNC( TextCmd_ExpUpStop,             "ExpUpStop",          "es",             "경험치금지",     "경금",    TCM_SERVER, AUTH_ADMINISTRATOR, "사냥으로 오르는 경험치 상승을 금지" )
+	ON_TEXTCMDFUNC( TextCmd_ExpUpStop,             "ExpUpStop",          "es",             "경험치금지",     "경금",    TCM_SERVER, AUTH_ADMINISTRATOR, "Block exp gain from hunting" )
 
 #ifdef _DEBUG
-	ON_TEXTCMDFUNC( TextCmd_CreateChar,            "createchar",         "cc",             "캐릭터생성",     "캐생",    TCM_SERVER, AUTH_ADMINISTRATOR   , "캐릭터생성" )
-	ON_TEXTCMDFUNC( TextCmd_CreateCtrl,            "createctrl",         "ct",             "컨트롤생성",     "컨생",    TCM_SERVER, AUTH_ADMINISTRATOR   , "ctrl생성" )
-	ON_TEXTCMDFUNC( TextCmd_SetMonsterRespawn,     "setmonsterrespawn",  "smr",            "리스폰영역설정", "리영설",  TCM_SERVER, AUTH_ADMINISTRATOR, "리스폰 영역 설정" )
-	ON_TEXTCMDFUNC( TextCmd_TransyItemList,        "TransyItemList",     "til",            "트랜지리스트",   "트아리",  TCM_CLIENT, AUTH_ADMINISTRATOR, "트랜지아이템리스트" )
-	ON_TEXTCMDFUNC( TextCmd_LoadToolTipColor,      "LoadToolTip",        "ltt",            "로드툴팁",       "로툴팁",  TCM_CLIENT, AUTH_ADMINISTRATOR, "로드 툴팁 컬러" )
+	ON_TEXTCMDFUNC( TextCmd_CreateChar,            "createchar",         "cc",             "캐릭터생성",     "캐생",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Create character" )
+	ON_TEXTCMDFUNC( TextCmd_CreateCtrl,            "createctrl",         "ct",             "컨트롤생성",     "컨생",    TCM_SERVER, AUTH_ADMINISTRATOR   , "Create ctrl" )
+	ON_TEXTCMDFUNC( TextCmd_SetMonsterRespawn,     "setmonsterrespawn",  "smr",            "리스폰영역설정", "리영설",  TCM_SERVER, AUTH_ADMINISTRATOR, "Set respawn area" )
+	ON_TEXTCMDFUNC( TextCmd_TransyItemList,        "TransyItemList",     "til",            "트랜지리스트",   "트아리",  TCM_CLIENT, AUTH_ADMINISTRATOR, "Transy item list" )
+	ON_TEXTCMDFUNC( TextCmd_LoadToolTipColor,      "LoadToolTip",        "ltt",            "로드툴팁",       "로툴팁",  TCM_CLIENT, AUTH_ADMINISTRATOR, "Load tooltip color" )
 
 	//added by gmpbigsun( 20101228 )
-	ON_TEXTCMDFUNC( TextCmd_TestNewEnchantEffect,  "TestNewEnchant",     "tne",            "테스트인첸",     "테인",    TCM_CLIENT, AUTH_ADMINISTRATOR, "테스트 인첸효과" )
+	ON_TEXTCMDFUNC( TextCmd_TestNewEnchantEffect,  "TestNewEnchant",     "tne",            "테스트인첸",     "테인",    TCM_CLIENT, AUTH_ADMINISTRATOR, "Test new enchant effect" )
 #endif
 
 #ifdef __S1108_BACK_END_SYSTEM
-	ON_TEXTCMDFUNC( TextCmd_PropMonster,           "monstersetting",     "ms",             "몬스터설정",     "몬설",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "몬스터 설정 보기" )
+	ON_TEXTCMDFUNC( TextCmd_PropMonster,           "monstersetting",     "ms",             "몬스터설정",     "몬설",    TCM_CLIENT, AUTH_ADMINISTRATOR   , "View monster settings" )
 #else
-	ON_TEXTCMDFUNC( TextCmd_ChangeShopCost,	       "changeshopcost",	 "csc",	           "상점가격조정",   "상가조",  TCM_SERVER, AUTH_ADMINISTRATOR, "상점가격조정 Min(0.5) ~ Max(2.0)"  )
+	ON_TEXTCMDFUNC( TextCmd_ChangeShopCost,	       "changeshopcost",	 "csc",	           "상점가격조정",   "상가조",  TCM_SERVER, AUTH_ADMINISTRATOR, "Adjust shop prices Min(0.5) ~ Max(2.0)"  )
 #endif // __S1108_BACK_END_SYSTEM
 
 	
 	//sun: Round 8 Angel summon Neuz, World, Trans
-	ON_TEXTCMDFUNC( TextCmd_AngelExp,				"AExp",		"aexp",			"엔젤경험치", "엔경",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_AngelExp,				"AExp",		"aexp",			"엔젤경험치", "Add exp",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 	
 	//sun: 10, Attribute refining removal (changed to 10th)
-	ON_TEXTCMDFUNC( TextCmd_RemoveAttribute,		"RemAttr",		"remattr",			"속성제거", "속제",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveAttribute,		"RemAttr",		"remattr",			"속성제거", "Remove attribute",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 
 //sun: 11, Gathering system
-	ON_TEXTCMDFUNC( TextCmd_StartCollecting,		"StartCollecting",	"col1",	"채집시작", "채시",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_StopCollecting,			"StopCollecting",	"col2",	"채집끝", "채끝",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_DoUseItemBattery,		"Battery",	"battery",	"채집기충전", "채충",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_StartCollecting,		"StartCollecting",	"col1",	"채집시작", "Start collecting",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_StopCollecting,			"StopCollecting",	"col2",	"채집끝", "Stop collecting",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_DoUseItemBattery,		"Battery",	"battery",	"채집기충전", "Charge battery",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
 //sun: 11, Pouch
-	ON_TEXTCMDFUNC( TextCmd_AvailPocket,			"AvailPocket",	"ap",	"주머니사용", "주사",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_PocketView,				"PocketView",	"pv",	"주머니보기", "주보",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_MoveItem_Pocket,		"MoveItemPocket",	"mip",	"아이템이동", "아이",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_AvailPocket,			"AvailPocket",	"ap",	"주머니사용", "Available pockets",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_PocketView,				"PocketView",	"pv",	"주머니보기", "View pocket",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_MoveItem_Pocket,		"MoveItemPocket",	"mip",	"아이템이동", "Move item to pocket",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
 //sun: 11, Awakening, blessing
-	ON_TEXTCMDFUNC( TextCmd_ItemLevel,				"ItemLevel",	"il",	"하락", "하락",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ItemLevel,				"ItemLevel",	"il",	"하락", "Item level down",	TCM_BOTH,	AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_Coupon,					"COUPON",		"coupon",			"쿠폰설정", "쿠폰",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_Coupon,					"COUPON",		"coupon",			"쿠폰설정", "Coupon",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 //#ifdef __PERF_0226
 	ON_TEXTCMDFUNC( TextCmd_CreatePc,				"CreatePc",		"cp",			"cp", "cp",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )
@@ -6065,75 +6065,75 @@ BEGINE_TEXTCMDFUNC_MAP
 #endif	
 
 //sun: 12, Lord
-	ON_TEXTCMDFUNC( TextCmd_ElectionRequirement,	"ElectionRequirement", "er", "군주투표현황", "군투현", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionRequirement,	"ElectionRequirement", "er", "군주투표현황", "Lord election requirement", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 #ifdef __INTERNALSERVER
-	ON_TEXTCMDFUNC( TextCmd_ElectionAddDeposit,		"ElectionAddDeposit", "ead", "군주입찰", "군입", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionSetPledge,		"ElectionSetPledge", "esp", "군주공약설정", "군공", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionIncVote,		"ElectionIncVote", "eiv", "군주투표", "군투", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionProcess,		"ElectionProcess", "ep", "군주프로세스", "군프", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionBeginCandidacy,	"ElectionBeginCandidacy", "ebc", "군주입후보시작", "군입시", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionBeginVote,		"ElectionBeginVote", "ebv", "군주투표시작", "군투시", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionEndVote,		"ElectionEndVote", "eev", "군주투표종료", "군투종", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ElectionState,			"ElectionState", "estate", "군주투표상태", "군투상", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_LEventCreate,			"LEventCreate", "lecreate", "군주이벤트시작", "군이시", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_LEventInitialize,		"LEventInitialize", "leinitialize", "군주이벤트초기화", "군이초", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_LSkill,					"LSkill", "lskill", "군주스킬", "군스", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_RemoveTotalGold,		"RemoveTotalGold", "rtg", "돈삭제", "돈삭", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionAddDeposit,		"ElectionAddDeposit", "ead", "군주입찰", "Lord election add deposit", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionSetPledge,		"ElectionSetPledge", "esp", "군주공약설정", "Lord election set pledge", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionIncVote,		"ElectionIncVote", "eiv", "군주투표", "Lord election increase votes", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionProcess,		"ElectionProcess", "ep", "군주프로세스", "Lord election process", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionBeginCandidacy,	"ElectionBeginCandidacy", "ebc", "군주입후보시작", "Lord election begin candidacy", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionBeginVote,		"ElectionBeginVote", "ebv", "군주투표시작", "Lord election begin voting", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionEndVote,		"ElectionEndVote", "eev", "군주투표종료", "Lord election end voting", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ElectionState,			"ElectionState", "estate", "군주투표상태", "Lord election state", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_LEventCreate,			"LEventCreate", "lecreate", "군주이벤트시작", "Lord event create", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_LEventInitialize,		"LEventInitialize", "leinitialize", "군주이벤트초기화", "Lord event initialize", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_LSkill,					"LSkill", "lskill", "군주스킬", "Lord skill", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveTotalGold,		"RemoveTotalGold", "rtg", "돈삭제", "Remove total gold", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 #endif	// __INTERNALSERVER
 
 
 //sun: 12, Tax
-	ON_TEXTCMDFUNC( TextCmd_TaxApplyNow,			"TaxApplyNow", "tan", "세율적용", "세적", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_TaxApplyNow,			"TaxApplyNow", "tan", "세율적용", "Apply tax now", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 #ifdef __INTERNALSERVER
-	ON_TEXTCMDFUNC( TextCmd_TaxRateUpdate,			"TaxRateUpdate", "tru", "세율변경", "세변", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_ViewPartyEffect,		"ViewPartyEffect", "viewpe", "파티효과보기", "파보", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_Mirchang_Test,			"mirchangtest", "mir", "미르창", "미르창", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_TaxRateUpdate,			"TaxRateUpdate", "tru", "세율변경", "Update tax rate", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ViewPartyEffect,		"ViewPartyEffect", "viewpe", "파티효과보기", "View party effect", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_Mirchang_Test,			"mirchangtest", "mir", "미르창", "Mir window test", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 #endif // __INTERNALSERVER
 
 //sun: 12, Abyss Tower
-	ON_TEXTCMDFUNC( TextCmd_HeavenTower,			"HeavenTower", "HTower", "심연의탑", "심탑", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_HeavenTower,			"HeavenTower", "HTower", "심연의탑", "Heaven Tower", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 //sun: 12, Piercing removal window improvement and Ultimate jewel removal window added
-	ON_TEXTCMDFUNC( TextCmd_RemoveJewel,			"RemoveJewel", "RJewel", "보석제거", "보제", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveJewel,			"RemoveJewel", "RJewel", "보석제거", "Remove jewel", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
 //sun: 12, Pet egg conversion feature added
-	ON_TEXTCMDFUNC( TextCmd_TransEggs,				"TransEggs", "TEggs", "알변환", "알변", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_TransEggs,				"TransEggs", "TEggs", "알변환", "Transform eggs", TCM_BOTH, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_PickupPetAwakeningCancel,	"PickupPetAwakeningCancel",	"ppac",	"픽업펫각성취소", "픽소",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_PickupPetAwakeningCancel,	"PickupPetAwakeningCancel",	"ppac",	"픽업펫각성취소", "Pickup pet awakening cancel",	TCM_CLIENT,	AUTH_ADMINISTRATOR, "" )
 
 
-	ON_TEXTCMDFUNC( TextCmd_CreateLayer,            "CreateLayer",           "cl",             "레이어생성",       "레생",    TCM_SERVER, AUTH_ADMINISTRATOR , "레이어생성" )
-	ON_TEXTCMDFUNC( TextCmd_DeleteLayer,            "DeleteLayer",           "dl",             "레이어파괴",       "레파",    TCM_SERVER, AUTH_ADMINISTRATOR , "레이어파괴" )
-	ON_TEXTCMDFUNC( TextCmd_Layer,					"Layer",           "lay",             "레이어이동",       "레이",    TCM_SERVER, AUTH_ADMINISTRATOR , "레이어이동" )
+	ON_TEXTCMDFUNC( TextCmd_CreateLayer,            "CreateLayer",           "cl",             "레이어생성",       "레생",    TCM_SERVER, AUTH_ADMINISTRATOR , "Create layer" )
+	ON_TEXTCMDFUNC( TextCmd_DeleteLayer,            "DeleteLayer",           "dl",             "레이어파괴",       "레파",    TCM_SERVER, AUTH_ADMINISTRATOR , "Delete layer" )
+	ON_TEXTCMDFUNC( TextCmd_Layer,					"Layer",           "lay",             "레이어이동",       "레이",    TCM_SERVER, AUTH_ADMINISTRATOR , "Move layer" )
 
 
 //sun: 13, Housing system
-	ON_TEXTCMDFUNC( TextCmd_HousingVisitRoom,		"HousingVisit",	"hv",	"방문", "방문",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_HousingVisitRoom,		"HousingVisit",	"hv",	"방문", "Visit",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 /*
 	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyNormal,		"SmeltSafetyNormal",	"ssn",	"SafeRefineNormal", "SRN",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyAccessary,	"SmeltSafetyAccessary",	"ssa",	"SafeRefineAccessory", "SRA",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyPiercing,	"SmeltSafetyPiercing",	"ssp",	"SafeRefinePiercing", "SRP",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 */
 
-	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyElement,		"SmeltSafetyElement",	"sse",	"안전제련속성", "안제속",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_SmeltSafetyElement,		"SmeltSafetyElement",	"sse",	"안전제련속성", "Smelt safety element",	TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_QuizEventOpen,			"QuizEventOpen",		"qeo",		"퀴즈오픈", "퀴오", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_QuizEventEnterance,		"QuizEventEnterance",	"qee",		"퀴즈입장", "퀴입", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_QuizStateNext,			"QuizStateNext",		"qsn",		"퀴즈다음", "퀴다", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_QuizEventClose,			"QuizEventClose",		"qec",		"퀴즈종료", "퀴종", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_QuizEventOpen,			"QuizEventOpen",		"qeo",		"퀴즈오픈", "Quiz event open", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_QuizEventEnterance,		"QuizEventEnterance",	"qee",		"퀴즈입장", "Quiz event entrance", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_QuizStateNext,			"QuizStateNext",		"qsn",		"퀴즈다음", "Quiz next state", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_QuizEventClose,			"QuizEventClose",		"qec",		"퀴즈종료", "Quiz event close", TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_BuyGuildHouse,			"BuyGuildHouse",		"bgh",		"길드하우스구입",	"길하구", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_GuildHouseUpkeep,		"GuildHouseUpkeep",		"ghu",		"길드하우스유지비",	"길하유", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_BuyGuildHouse,			"BuyGuildHouse",		"bgh",		"길드하우스구입",	"Buy guild house", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_GuildHouseUpkeep,		"GuildHouseUpkeep",		"ghu",		"길드하우스유지비",	"Guild house upkeep", TCM_CLIENT, AUTH_ADMINISTRATOR, "" )
 
-	ON_TEXTCMDFUNC( TextCmd_RemoveCampusMember,		"RemoveCampusMember",	"rcm",		"사제해지",		"사해",		TCM_SERVER, AUTH_ADMINISTRATOR, "" )
-	ON_TEXTCMDFUNC( TextCmd_UpdateCampusPoint,		"UpdateCampusPoint",	"ucp",		"사제포인트업",	"사포업",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_RemoveCampusMember,		"RemoveCampusMember",	"rcm",		"사제해지",		"Remove campus member",		TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_UpdateCampusPoint,		"UpdateCampusPoint",	"ucp",		"사제포인트업",	"Update campus points",	TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 
 //	ON_TEXTCMDFUNC( TextCmd_TimerSpeedUp,		"TimerSpeedUp",			"tsu",		"TimerSpeedUp",	"TimerSpeed",	TCM_SERVER, AUTH_ADMINISTRATOR, "TimerSpeedUp" )
 
-	ON_TEXTCMDFUNC( TextCmd_DonationBuffInfo, "DonationBuffInfo", "dbi", "협동기부버프정보", "협버정", TCM_SERVER, AUTH_GAMEMASTER, "협동 기부 버프 정보" )
+	ON_TEXTCMDFUNC( TextCmd_DonationBuffInfo, "DonationBuffInfo", "dbi", "협동기부버프정보", "협버정", TCM_SERVER, AUTH_GAMEMASTER, "Cooperative donation buff info" )
 #ifdef COMMAND_NPC_OUTPUT
-	ON_TEXTCMDFUNC( TextCmd_NpcOutPut,		"NpcOutPut",	"nop",		"엔피씨출력",		"엔출",		TCM_SERVER, AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_NpcOutPut,		"NpcOutPut",	"nop",		"엔피씨출력",		"NPC output",		TCM_SERVER, AUTH_ADMINISTRATOR, "" )
 #endif
 END_TEXTCMDFUNC_MAP
 

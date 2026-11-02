@@ -49,7 +49,7 @@ void CWndGuildVote::OnInitialUpdate()
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( !pGuild )
 	{
-		g_WndMng.PutString( "소속된 길드가 없어서 길드투표창을 열 수 없습니다." );
+		g_WndMng.PutString( "You are not in a guild, so the guild vote window cannot be opened." );
 		Destroy();
 		return;
 	}
@@ -132,7 +132,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )
 				{
-					g_WndMng.OpenMessageBox( "길드마스터만 설정할수 있습니다.", MB_OK, this );
+					g_WndMng.OpenMessageBox( "Only the guild master can set this.", MB_OK, this );
 					break;
 				}
 
@@ -151,7 +151,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				if( pCombo->GetCurSel() == -1 )
 				{
-					g_WndMng.OpenMessageBox( "종류를 고르세요.", MB_OK, this );
+					g_WndMng.OpenMessageBox( "Please select a type.", MB_OK, this );
 					return FALSE;
 				}
 				
@@ -166,7 +166,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						{
 							if( (*it)->IsCompleted() )
 							{
-								g_WndMng.OpenMessageBox( "투표가 완료된 사항입니다.", MB_OK, this );
+								g_WndMng.OpenMessageBox( "This vote has already been completed.", MB_OK, this );
 								return FALSE;
 							}
 						}
@@ -368,12 +368,12 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 							{
 								if( (*it)->IsCompleted() )
 								{
-									g_WndMng.OpenMessageBox( "투표가 완료된 사항입니다.", MB_OK, this );
+									g_WndMng.OpenMessageBox( "This vote has already been completed.", MB_OK, this );
 									return FALSE;
 								}
 								else
 								{
-									g_WndMng.OpenMessageBox( "이미 진행중입니다.", MB_OK, this );
+									g_WndMng.OpenMessageBox( "Already in progress.", MB_OK, this );
 									return FALSE;
 								}
 								
@@ -389,7 +389,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 				if( strlen( pEdit1->GetString() ) <= 0 || strlen( pEdit2->GetString() ) <= 0 )
 				{
-					g_WndMng.OpenMessageBox( "투표제목과 내용은 필수 입력 사항입니다.", MB_OK, this );
+					g_WndMng.OpenMessageBox( "Vote title and content are required.", MB_OK, this );
 					break;
 				}
 
@@ -411,7 +411,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				{
 					if( nChk < 1 )
 					{
-						g_WndMng.OpenMessageBox( "투표 항목은 최소한 2개 이상이어야 합니다.", MB_OK, this );
+						g_WndMng.OpenMessageBox( "A vote must have at least 2 options.", MB_OK, this );
 						break;
 					}
 
@@ -419,7 +419,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 					{
 						if( strlen( pEdit[i]->GetString() ) <= 0 )
 						{
-							g_WndMng.OpenMessageBox( "중간에 빈 내용이 있습니다.", MB_OK, this );
+							g_WndMng.OpenMessageBox( "There is an empty entry in the middle.", MB_OK, this );
 							return FALSE;
 						}
 					}
@@ -427,7 +427,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				}
 				else
 				{
-					g_WndMng.OpenMessageBox( "투표 항목은 최소한 2개 이상이어야 합니다.", MB_OK, this );
+					g_WndMng.OpenMessageBox( "A vote must have at least 2 options.", MB_OK, this );
 					break;
 				}
 

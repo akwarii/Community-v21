@@ -2433,7 +2433,7 @@ BOOL AttackBySFX( CMover* pAttacker, SFXHIT_INFO & info )
 
 		} 
 		else
-			FLERROR_LOG( PROGRAM_NAME, _T( "OnSfxHit : skill=%d를 가지지 않음" ), info.dwSkill );
+			FLERROR_LOG( PROGRAM_NAME, _T( "OnSfxHit : does not have skill=%d" ), info.dwSkill );
 	} 
 	else
 		pTarget->m_pActMover->SendDamage( info.dwAtkFlags, pAttacker->GetId(), nParam );

@@ -362,7 +362,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	
 	if( FAILED( LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, "Env.dds" ), &m_pEnvTex ) ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Env.dds 텍스쳐 못읽음" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read Env.dds texture" ) );
 	}
 #endif //__YENV
 
@@ -440,7 +440,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	extern LPDIRECT3DTEXTURE9 g_pReflectMap;
 	if( FAILED( LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, "etc_reflect.tga" ), &g_pReflectMap ) ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "etc_Reflect.tga 텍스쳐 못읽음" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read etc_Reflect.tga texture" ) );
 	}
 
 	g_ModelGlobal.RestoreDeviceObjects( m_pd3dDevice );

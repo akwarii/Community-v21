@@ -492,7 +492,7 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 		IndexItem = GetOneItem( &BufItemElem, Inven, &CountStr );
 		if( IndexItem == -1 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Inventory : << 프로퍼티 없음. %s, %d" ), pMover->m_szName, BufItemElem.m_dwItemId );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Inventory : << no property. %s, %d" ), pMover->m_szName, BufItemElem.m_dwItemId );
 		}
 		else
 		{

@@ -745,7 +745,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 	else
 	{
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( g_Party.m_aMember[nMemberIndex].m_uPlayerId );
-		FLERROR_ASSERT_LOG_RETURN_VOID( pPlayerData, _T("[윈도우 파티 정보(극단)] 플레이어 정보를 찾을 수 없습니다 - ID : [ %u]"), g_Party.m_aMember[nMemberIndex].m_uPlayerId );
+		FLERROR_ASSERT_LOG_RETURN_VOID( pPlayerData, _T("[Window Party Info] Player info not found - ID : [ %u]"), g_Party.m_aMember[nMemberIndex].m_uPlayerId );
 
 		dwTextColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// Not nearby
 

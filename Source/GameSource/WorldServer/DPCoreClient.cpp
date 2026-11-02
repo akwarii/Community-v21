@@ -845,7 +845,7 @@ void CDPCoreClient::OnRemovePartyMember( CAr & ar, DPID, DPID, OBJID )
 					if( pDuelParty )
 						pDuelParty->DoDuelPartyCancel( pParty );
 					else
-						FLERROR_LOG( PROGRAM_NAME, _T( "파티멤버 %s의 정보이상. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, pParty->m_idDuelParty );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal info for party member %s. %d %d" ), pMember->GetName(), pMember->m_idDuelParty, pParty->m_idDuelParty );
 				}
 				g_PartyMng.DeleteParty( pParty->m_uPartyId );
 				pParty = NULL;

@@ -39,7 +39,7 @@ bool	FLAccepter::Create( CSock* pSock, const char* lpAddr, WORD wPort )
 		int err = WSAGetLastError();
 		pSock->SetDebugInfo( err );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "CSock::CreateSocket 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
+		FLERROR_LOG( GetNetworkLogName(), _T( "CSock::CreateSocket failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, WSAGetLastError() );
 		return false;
 	}
 
@@ -65,7 +65,7 @@ bool	FLAccepter::Create( CSock* pSock, const char* lpAddr, WORD wPort )
 
 		CLOSE_SOCKET( hSocket );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "bind 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
+		FLERROR_LOG( GetNetworkLogName(), _T( "bind failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
 		return false;
 	}
 
@@ -76,7 +76,7 @@ bool	FLAccepter::Create( CSock* pSock, const char* lpAddr, WORD wPort )
 
 		CLOSE_SOCKET( hSocket );
 
-		FLERROR_LOG( GetNetworkLogName(), _T( "listen 실패 IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
+		FLERROR_LOG( GetNetworkLogName(), _T( "listen failed IP: %s, Port: %d, Err: %d" ), lpAddr, wPort, err );
 		return false;
 	}
 
@@ -154,7 +154,7 @@ void	FLAccepter::DoAccept()
 				WSANETWORKEVENTS ne;
 				if( WSAEnumNetworkEvents( m_hListenSocket, m_hListen, &ne ) == SOCKET_ERROR )
 				{
-					FLERROR_LOG( GetNetworkLogName(), _T( "WSAEnumNetworkEvents 실패 ListenSocket: %d" ), m_hListenSocket );
+					FLERROR_LOG( GetNetworkLogName(), _T( "WSAEnumNetworkEvents failed ListenSocket: %d" ), m_hListenSocket );
 					break;
 				}
 
@@ -171,7 +171,7 @@ void	FLAccepter::DoAccept()
 				SOCKET hSocket = WSAAccept( m_hListenSocket, reinterpret_cast< SOCKADDR * >( &addr ), &nSize, nullptr, 0 ); 
 				if( hSocket  == INVALID_SOCKET )
 				{
-					FLERROR_LOG( GetNetworkLogName(), _T( "WSAAccept 실패 Err: %d" ), WSAGetLastError() );
+					FLERROR_LOG( GetNetworkLogName(), _T( "WSAAccept failed Err: %d" ), WSAGetLastError() );
 					break;
 				}
 

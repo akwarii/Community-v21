@@ -93,7 +93,7 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 		{
 			if( dwCount >= m_dwNumber )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), strFileName, m_dwNumber, dwCount );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated : %d, actual count : %d" ), strFileName, m_dwNumber, dwCount );
 				return FALSE;
 			}
 			int nCount = 0;
@@ -116,7 +116,7 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 					{
 						if( dwCount >= m_dwNumber )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s 에러, 할당 :%d, 실제갯수 : %d" ), strFileName, m_dwNumber, dwCount );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated : %d, actual count : %d" ), strFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
 

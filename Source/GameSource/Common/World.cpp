@@ -1847,13 +1847,13 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 		pProp = prj.GetSkillProp( nAttackID );		// Get the property of the skill used in UseSkill
 		if( pProp == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s. 스킬(%d)의 프로퍼티가 없다." ), pAttacker->GetName(), nAttackID );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s. Skill (%d) has no property." ), pAttacker->GetName(), nAttackID );
 			return;	// property not found
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s. 아이템(%d)의 프로퍼티가 없다." ), pAttacker->GetName(), nAttackID );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s. Item (%d) has no property." ), pAttacker->GetName(), nAttackID );
 		return;	// property not found
 	}
 	

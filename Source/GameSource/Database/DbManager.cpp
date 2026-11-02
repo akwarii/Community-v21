@@ -762,7 +762,7 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 				IndexItem = GetOneItem( &BufItemElem, Inven, &CountStr );
 				if( IndexItem == -1 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Inventory : << 프로퍼티 없음. %s, %d" ), mover.m_szName, BufItemElem.m_dwItemId );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Inventory : << no property. %s, %d" ), mover.m_szName, BufItemElem.m_dwItemId );
 				}
 				else
 				{
@@ -8816,7 +8816,7 @@ void	CDbManager::SelectSerialNumber( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 			{
 				if( CSerialNumber::GetInstance()->Add( tMsg.iStartNumber, tMsg.iEndNumber ) == false )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "SerialNumber 추가 실패 Start: %d, End: %d" ), tMsg.iStartNumber, tMsg.iEndNumber );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Failed to add SerialNumber Start: %d, End: %d" ), tMsg.iStartNumber, tMsg.iEndNumber );
 				}
 			}
 			else
@@ -8881,7 +8881,7 @@ void	CDbManager::TeleportMapAddPoint( CQuery* pQuery, CQuery* pLogQuery, LPDB_OV
 		}
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Insert() 실패 Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
+	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Insert() failed Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
 		szServerIndex, szPlayerId, kRecvPacket.tUserPoint.dwIndex, kRecvPacket.tUserPoint.tPosition.dwWorldID, x, y, z );
 }
 
@@ -8934,7 +8934,7 @@ void	CDbManager::TeleportMapChgPointName( CQuery* pQuery, CQuery* pLogQuery, LPD
 		}
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Update() 실패 Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
+	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Update() failed Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
 		szServerIndex, szPlayerId, kRecvPacket.tUserPoint.dwIndex, kRecvPacket.tUserPoint.tPosition.dwWorldID, x, y, z );
 }
 
@@ -8976,7 +8976,7 @@ void	CDbManager::TeleportMapDelPoint( CQuery* pQuery, CQuery* pLogQuery, LPDB_OV
 		}
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Delete() 실패 Sidx: %s, playerid: %s, pointidx: %d" ),
+	FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Delete() failed Sidx: %s, playerid: %s, pointidx: %d" ),
 		szServerIndex, szPlayerId, kRecvPacket.tUserPoint.dwIndex );
 }
 
@@ -9018,7 +9018,7 @@ void	CDbManager::LogTeleportMap( CQuery* pLogQuery, DWORD dwPlayerID, PT_TELEPOR
 
 	if( pLogQuery->Exec( szQuery ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Log() 실패 Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
+		FLERROR_LOG( PROGRAM_NAME, _T( "usp_Teleport_Log() failed Sidx: %s, playerid: %s, pointidx: %d, worldid: %d, x: %d, y: %d, z: %d" ),
 			szServerIndex, szPlayerId, pUserPoint->dwIndex, pUserPoint->tPosition.dwWorldID, x, y, z );
 
 		return;

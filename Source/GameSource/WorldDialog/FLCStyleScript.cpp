@@ -137,7 +137,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken o = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( o.s.c_str(), "{" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : IF문 뒤에 중괄호'{'가 없습니다. ]" ), o.l, o.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );	
 							DEBUG_BREAK;	
 							return NULL;
 						}
@@ -148,7 +148,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : IF문 뒤에 중괄호'}'가 없습니다. ]" ), c.l, c.s.c_str() );
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '}' after IF statement. ]" ), c.l, c.s.c_str() );
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -166,7 +166,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				{
 					if( bIfPasing == FALSE )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s): if문 없는 else문 입니다. ]" ), r.l, r.s.c_str() );	
+						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s): else statement without if statement. ]" ), r.l, r.s.c_str() );	
 						DEBUG_BREAK;
 						return NULL;
 					}
@@ -183,7 +183,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken o = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( o.s.c_str(), "{" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : IF문 뒤에 중괄호'{'가 없습니다. ]" ), o.l, o.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );	
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -194,7 +194,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : IF문 뒤에 중괄호'}'가 없습니다. ]" ), c.l, c.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '}' after IF statement. ]" ), c.l, c.s.c_str() );	
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -216,7 +216,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( c.s.c_str(), ";" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : 문장뒤에 ';'가 없습니다. ]" ), c.l, c.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing ';' after statement. ]" ), c.l, c.s.c_str() );	
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -235,7 +235,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				const FLCStyleReader::FLToken c = FLCStyleReader::GetToken( it, it_end );
 				if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) :중괄호'}'가 없습니다. ]" ), c.l, c.s.c_str() );	
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) :Missing brace '}'. ]" ), c.l, c.s.c_str() );	
 					DEBUG_BREAK;
 					return NULL;
 				}
@@ -248,7 +248,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 		case FLCStyleReader::STRING_VALUE:
 		default:
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : 지원하지 않는 문자 입니다. ]" ), r.l, r.s.c_str() );	
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Unsupported character. ]" ), r.l, r.s.c_str() );	
 				DEBUG_BREAK;
 				return NULL; 
 			}
@@ -297,7 +297,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	const FLCStyleReader::FLToken op		= FLCStyleReader::PopToken( it, it_end );
 	if( ::strcmp( op.s.c_str(), "if" ) != 0 )	//There is no if statement.
 	{
-		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문이 없습니다.", op.l, op.s.c_str() );
+		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : No if statement.", op.l, op.s.c_str() );
 		DEBUG_BREAK;
 		return NULL;
 	}
@@ -305,7 +305,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	const FLCStyleReader::FLToken start	= FLCStyleReader::PopToken( it, it_end );
 	if( ::strcmp( start.s.c_str(), "(" ) != 0 )		//There is no (  after if. line
 	{
-		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 '('가 없습니다.", start.l, start.s.c_str() );
+		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : Missing '(' in if statement.", start.l, start.s.c_str() );
 		DEBUG_BREAK;
 		return NULL;
 	}
@@ -314,7 +314,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	//IExecuter * pSentence = new_Sentence( it, it_end );
 	if( pSentence == NULL )							//There is no condition.
 	{
-		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 조건이 없거나 유효하지 않습니다.", op.l, op.s.c_str() );
+		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : If condition is missing or invalid.", op.l, op.s.c_str() );
 		DEBUG_BREAK;
 		return NULL;
 	}
@@ -322,7 +322,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	const FLCStyleReader::FLToken end	= FLCStyleReader::PopToken( it, it_end );
 	if( ::strcmp( end.s.c_str(), ")" ) != 0 )		//There is no (  after if. line
 	{
-		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : if문의 ')'가 없습니다.", end.l, end.s.c_str() );
+		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : Missing ')' in if statement.", end.l, end.s.c_str() );
 		DEBUG_BREAK;
 		return NULL;
 	}
@@ -525,7 +525,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 				const FLCStyleReader::FLToken num = FLCStyleReader::PopToken( it, it_end );
 				if( num.e != FLCStyleReader::NUMBERIC_VALUE )
 				{
-					FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 숫자가 아닌곳에 부호를 붙였습니다.", num.l, num.s.c_str() );
+					FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) Sign attached to a non-number.", num.l, num.s.c_str() );
 					DEBUG_BREAK;
 					return NULL;
 				}
@@ -538,7 +538,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 			// Parenthesis start
 			if( ::strcmp( arg.s.c_str(), "(" ) != 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 괄호 시작'('이 없습니다.", arg.l, arg.s.c_str() );
+				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) Missing opening parenthesis '('.", arg.l, arg.s.c_str() );
 				DEBUG_BREAK;
 				return NULL;
 			}
@@ -547,7 +547,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 			const FLCStyleReader::FLToken close = FLCStyleReader::PopToken( it, it_end );
 			if( ::strcmp( close.s.c_str(), ")" ) != 0 )					//There is no closing part.
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 괄호 끝')'이 없습니다.", close.l, close.s.c_str() );
+				FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) Missing closing parenthesis ')'.", close.l, close.s.c_str() );
 				DEBUG_BREAK;
 				return NULL;
 			}
@@ -557,7 +557,7 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 
 	default:
 		{
-			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) 유효한 문자가 아닙니다 ]", arg.l, arg.s.c_str() );
+			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) Not a valid character ]", arg.l, arg.s.c_str() );
 			DEBUG_BREAK;
 			return NULL;
 		}
@@ -591,7 +591,7 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 	const FLCStyleReader::FLToken s		= FLCStyleReader::PopToken( it, it_end );	
 	if( ::strcmp( s.s.c_str(), "(" ) != 0 )		// There is no function start.
 	{
-		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) 함수 시작'('이 없습니다.", s.l, name.c_str() );
+		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) Missing function start '('.", s.l, name.c_str() );
 		DEBUG_BREAK;
 		return NULL;
 	}
@@ -610,7 +610,7 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 		IExecuter * arg			= new_Sentence( it, it_end );
 		if( arg == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) 유효하지 않은 인자 입니다.", s.l, name.c_str() );
+			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) Invalid argument.", s.l, name.c_str() );
 			DEBUG_BREAK;
 			return NULL;
 		}
@@ -626,7 +626,7 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 
 		if( ::strcmp( (*it).s.c_str(), ")" ) != 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) 함수의 끝')'이 없습니다.", s.l, name.c_str() );
+			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) Missing function end ')'.", s.l, name.c_str() );
 			DEBUG_BREAK;
 			return NULL;
 		}
@@ -1154,7 +1154,7 @@ int FLExecuter_LogicCmp::execute( IExecuter & l, const std::string & op, IExecut
 		return l.Execute() && r.Execute();
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 비교 인자 입니다.]", l.GetLine(), op.c_str() );
+	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) Invalid comparison argument.]", l.GetLine(), op.c_str() );
 	DEBUG_BREAK;
 	return 0;
 }
@@ -1223,7 +1223,7 @@ int FLExecuter_ArithmeticCmp::execute( IExecuter & l, const std::string & op, IE
 		return l.Execute() == r.Execute();
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 비교 인자 입니다.]", l.GetLine(), op.c_str() );
+	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) Invalid comparison argument.]", l.GetLine(), op.c_str() );
 	DEBUG_BREAK;
 	return 0;
 }
@@ -1280,7 +1280,7 @@ int FLExecuter_CalcAddSub::execute( IExecuter & l, const std::string & op, IExec
 		return l.Execute() >= r.Execute();
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 비교 인자 입니다.]", l.GetLine(), op.c_str() );
+	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) Invalid comparison argument.]", l.GetLine(), op.c_str() );
 	DEBUG_BREAK;
 	return 0;
 }
@@ -1342,7 +1342,7 @@ int FLExecuter_CalcMulDiv::execute( IExecuter & l, const std::string & op, IExec
 		return l.Execute() < r.Execute();
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) 잘못된 비교 인자 입니다.]", l.GetLine(), op.c_str() );
+	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) Invalid comparison argument.]", l.GetLine(), op.c_str() );
 	DEBUG_BREAK;
 	return 0;
 }

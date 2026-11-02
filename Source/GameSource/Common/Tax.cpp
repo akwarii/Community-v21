@@ -81,7 +81,7 @@ __TAXINFO* CTax::GetTaxInfo( BYTE nContinent )	// Tax rate info of the continent
 		return m_mapTaxInfo.find( nContinent )->second;
 #ifndef __CLIENT
 	else
-		FLERROR_LOG( PROGRAM_NAME, _T( "잘못된 대륙정보 %x" ), nContinent );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Invalid continent info %x" ), nContinent );
 #endif // __CLIENT
 
 	return NULL;

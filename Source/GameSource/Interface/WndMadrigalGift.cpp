@@ -50,8 +50,8 @@ CWndMadrigalGift::~CWndMadrigalGift()
 //---------------------------------------------------------------------------------------------
 BOOL CWndMadrigalGift::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[마드리갈의 선물] 부모 윈도우 포인터가 유효하지 않습니다.") );
-	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[마드리갈의 선물] 생성 윈도우 아이디가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN( pWndParent,	FALSE, _T("[Madrigal's Gift] Parent window pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( dwWndId,		FALSE, _T("[Madrigal's Gift] Creation window ID is invalid.") );
 
 	AddWndStyle( WBS_NODRAWFRAME );
 	DelWndStyle( WBS_CAPTION );
@@ -73,28 +73,28 @@ void CWndMadrigalGift::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	m_pWndButtonGiftBox = static_cast<CWndButton*>( GetDlgItem( WIDC_BUTTON1 ) );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonGiftBox, _T("[마드리갈의 선물] 선물 박스 버튼 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonGiftBox, _T("[Madrigal's Gift] Gift box button pointer is invalid.") );
 
 	m_pGiftBox = GetWndCtrl( WIDC_BUTTON1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pGiftBox, _T("[마드리갈의 선물] 선물 박스 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pGiftBox, _T("[Madrigal's Gift] Gift box control pointer is invalid."))
 
 	m_rtGiftBox = m_pGiftBox->rect;
 
 	m_pRoundGauge = GetWndCtrl( WIDC_CUSTOM1 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundGauge, _T("[마드리갈의 선물] 원 게이지 컨트롤 포인터가 유효하지 않습니다."))
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundGauge, _T("[Madrigal's Gift] Circle gauge control pointer is invalid."))
 	
 	m_rtRoundGauge = m_pRoundGauge->rect;
 
 	m_pRoundArrow = GetWndCtrl( WIDC_CUSTOM2 );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundArrow, _T("[마드리갈의 선물] 화살표 배경 컨트롤 포인터가 유효하지 않습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundArrow, _T("[Madrigal's Gift] Arrow background control pointer is invalid.") );
 
 	m_rtRoundArrow = m_pRoundArrow->rect;
 
 	m_pTexRoundArrow = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("MadrigalGift_Bg.tga") ), 0, TRUE );
-	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundArrow, _T("[마드리갈의 선물] 화살표 배경 텍스쳐를 불러올 수 없습니다.") );
+	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundArrow, _T("[Madrigal's Gift] Cannot load arrow background texture.") );
 
 	if( m_rtRoundGauge.Width() != m_rtRoundGauge.Height() )
-		FLERROR_LOG( PROGRAM_NAME, _T("[마드리갈의 선물] 게이지 대상 영역이 정사각형이 아닙니다. 문제가 생길 수 있습니다. 데이지를 확인하세요") );
+		FLERROR_LOG( PROGRAM_NAME, _T("[Madrigal's Gift] Gauge target area is not square. Problems may occur. Please check the gauge") );
 
 	m_ptRoundGaugeCenter.x = m_rtRoundGauge.left + m_rtRoundGauge.Width() / 2;
 	m_ptRoundGaugeCenter.y = m_rtRoundGauge.top + m_rtRoundGauge.Height() / 2;
@@ -167,7 +167,7 @@ void CWndMadrigalGift::SetGiftBoxTexture()
 
 				m_pWndButtonGiftBox->EnableWindow( FALSE );
 
-				FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[마드리갈의 선물] 없는 선물 단계 입니다. 기본 텍스쳐로 대채합니다.") );	
+				FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Madrigal's Gift] Nonexistent gift stage. Replacing with the default texture.") );	
 			}
 			break;
 	}
@@ -195,12 +195,12 @@ DWORD CWndMadrigalGift::GetRoundGaugeColor()
 			return pColorWndMadrigalGift->m_stRoundGuage_Step3.GetColor();
 		default:
 			{
-				FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[마드리갈의 선물] 없는 선물 단계 입니다.") );	
+				FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Nonexistent gift stage.") );	
 			}
 			break;	
 	}
 
-	FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[마드리갈의 선물] 로직 에러발생 들어올 수 없는 구문입니다.") );	
+	FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Logic error: unreachable statement.") );	
 }
 
 
@@ -367,12 +367,12 @@ CEditString CWndMadrigalGift::GetToolTipText()
 			break;
 		default:
 			{
-				FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[마드리갈의 선물] 없는 선물 단계 입니다. 툴팁 문자열을 찾을 수 없습니다.") );	
+				FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Nonexistent gift stage. Tooltip string not found.") );	
 			}
 			break;	
 	}
 
-	FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[마드리갈의 선물] 로직 에러발생 들어올 수 없는 구문입니다.") );	
+	FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Logic error: unreachable statement.") );	
 }
 
 

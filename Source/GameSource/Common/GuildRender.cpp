@@ -72,7 +72,7 @@ LPDIRECT3DTEXTURE9 CGuildTexture::LoadGuildTexture( DWORD idGuild )
 		return pNode->lpCloakTexture;
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "²ËÂù°æ¿ì »ý±è" ) );
+	FLERROR_LOG( PROGRAM_NAME, _T( "Occurs when full" ) );
 	return NULL;
 }
 

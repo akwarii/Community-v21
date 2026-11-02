@@ -842,9 +842,9 @@ int CScanner::GetToken( BOOL bComma )
 			{
 				CString string;
 				if( ( pszCur - token ) >= MAX_TOKENSTR )
-					string.Format( "line(%d) 파일 %s에서 \"%s\" 스트링 길이가 %d바이트를 초과했음.", GetLineNum(), m_strFileName, token, MAX_TOKENSTR );
+					string.Format( "line(%d) in file %s : string \"%s\" exceeds %d bytes.", GetLineNum(), m_strFileName, token, MAX_TOKENSTR );
 				else
-					string.Format( "line(%d) 파일 %s에서 \"%s\" 스트링이 따옴표로 끝나지 않음.", GetLineNum(), m_strFileName, token );
+					string.Format( "line(%d) in file %s : string \"%s\" does not end with a quotation mark.", GetLineNum(), m_strFileName, token );
 
 				FLERROR_LOG( PROGRAM_NAME, string );
 			}

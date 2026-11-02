@@ -106,7 +106,7 @@ HRESULT CParticles::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szF
 									   D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, &m_pParticleTexture );
 	if( hr == E_FAIL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s 읽기 실패" ), MakePath( DIR_MODELTEX, szFileName ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), MakePath( DIR_MODELTEX, szFileName ) );
 		m_bActive = FALSE;
 	}
 

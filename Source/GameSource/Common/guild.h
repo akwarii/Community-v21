@@ -473,7 +473,7 @@ public:
 			FLSPrintf(p_strQuery, cchQuery, "dbo.RANKING_STR 'R%d','%02d'", i+1, g_appInfo.dwSys );
 			if( FALSE == pQuery->Exec( p_strQuery ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "(%s) 실패" ), p_strQuery );
+				FLERROR_LOG( PROGRAM_NAME, _T( "(%s) failed" ), p_strQuery );
 				m_Lock.Leave();
 				return FALSE;
 			}
@@ -511,7 +511,7 @@ public:
 		FLSPrintf(p_strQuery, cchQuery, "MAKE_RANKING_STR '%d'", g_appInfo.dwSys );
 		if( FALSE == pQuery->Exec( p_strQuery ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "(%s) 실패" ), p_strQuery );
+			FLERROR_LOG( PROGRAM_NAME, _T( "(%s) failed" ), p_strQuery );
 			m_Lock.Leave();
 			return FALSE;
 		}

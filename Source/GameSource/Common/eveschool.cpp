@@ -1269,7 +1269,7 @@ void CGuildCombat::GuildCombatResultRanking()
 					aLogItem.Gold2	= cbChip + itemElem.m_nItemNum;
 					aLogItem.Gold_1 = itemElem.m_nItemNum;
 					g_DPSrvr.OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
-					FLTRACE_LOG( PROGRAM_NAME, _T( "GC REDCHIP - %s, %d위, %s : %d개" ), pUsertmp->GetName(), i+1, itemElem.GetProp()->szName, itemElem.m_nItemNum );
+					FLTRACE_LOG( PROGRAM_NAME, _T( "GC REDCHIP - %s, rank %d, %s : %d" ), pUsertmp->GetName(), i+1, itemElem.GetProp()->szName, itemElem.m_nItemNum );
 				}
 			}
 		}
@@ -2302,7 +2302,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 			{
 				if( nAutoOpenCnt >= 7 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "자동 시작 설정 갯수가 넘음!!" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
 					return FALSE;
 				}
 
@@ -2347,7 +2347,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 			{
 				if( nAutoOpenCnt >= 7 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "자동 시작 설정 갯수가 넘음!!" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
 					return FALSE;
 				}
 				
@@ -2448,7 +2448,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 			DWORD dwItemId = CScript::GetDefineNum( s.Token );
 			if( dwItemId == -1 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "아이템이 없는것을 설정했음" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
 				return FALSE;
 			}
 			int nItemNum = s.GetNumber();
