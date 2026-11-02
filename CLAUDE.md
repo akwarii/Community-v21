@@ -35,6 +35,8 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   (keep line count and order) and its key lines must stay unique.
 - Stop all Neuz/server processes before scripted edits of `Data/Resource/*.h` (they hold them open).
 - LF migration is deferred by the user; keep CRLF in the working tree.
+- Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it
+  (`clang-format.exe` is in `C:\Program Files\Microsoft Visual Studio8\Community\VC\Tools\Llvmdin`); do not mass-reformat old code (tabs, Allman).
 - Say plainly when a mistake of mine caused a problem, fix it, and note the lesson in the plan.
 
 ## Working style
