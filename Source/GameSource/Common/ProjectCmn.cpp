@@ -471,57 +471,6 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 	return TRUE;
 }
 
-BOOL CProject::LoadText( LPCTSTR lpszFileName )
-{
-	tagColorText colorText, *pColorText;
-
-	CScript scanner;
-	if( scanner.Load( lpszFileName ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD. FileName:(%s) ]" ), lpszFileName );
-		return FALSE;
-	}
-
-	CStringArray strArray;
-	CDWordArray  colorArray;
-	DWORD dwId = scanner.GetNumber();
-
-	do {
-		DWORD dwColor = scanner.GetNumber(); // color
-		scanner.GetToken();
-		if( *scanner.token  == '{' )
-		{
-
-			scanner.GetToken();
-			CString str	= scanner.token;
-			str.Replace( "\"", "" );
-#ifdef _DEBUG
-			if( strArray.GetSize() > (int)( dwId ) )
-				if( strArray.GetAt( dwId ).IsEmpty() == FALSE )
-					FLERROR_LOG( PROGRAM_NAME, _T( "Same ID exists %d - %s" ), dwId, str );
-#endif	// _DEBUG
-			strArray.SetAtGrow( dwId, str );
-			colorArray.SetAtGrow( dwId, dwColor );
-			scanner.GetToken();	// }
-		}
-		dwId = scanner.GetNumber();	// next
-	} while( scanner.tok != FINISHED );
-
-	for( int i = 0; i < strArray.GetSize(); i++ )
-	{
-		if( strArray.GetAt( i ).IsEmpty() == FALSE )
-		{
-			m_colorText.SetAt( i, &colorText );
-
-			pColorText = m_colorText.GetAt( i );
-			pColorText->dwColor = colorArray.GetAt( i );
-			pColorText->lpszData = _strdup( strArray.GetAt( i ) ) ;
-		}
-	}
-	m_colorText.Optimize();
-	return TRUE;
-}
-
 CString CProject::GetLangScript( CScript& script )
 {
 	CString string;
@@ -535,7 +484,7 @@ CString CProject::GetLangScript( CScript& script )
 }
 
 // Test hook: with FLYFF_TEXT_DUMP=<file> the loaded string map is written sorted (key<TAB>text) for comparisons.
-static void DumpStringMap()
+static void DumpStringMap( CIndexArray< tagColorText >& rColorText )
 {
 	const char* szFile = getenv( "FLYFF_TEXT_DUMP" );
 	if( szFile == NULL || szFile[ 0 ] == '\0' )
@@ -550,6 +499,13 @@ static void DumpStringMap()
 
 	for( std::map<std::string, std::string>::const_iterator it = CScript::m_mapString.begin(); it != CScript::m_mapString.end(); ++it )
 		fprintf( fp, "%s\t%s\n", it->first.c_str(), it->second.c_str() );
+
+	for( int i = 0; i < rColorText.GetSize(); ++i )
+	{
+		const tagColorText* pText = rColorText.GetAt( i );
+		if( pText != NULL )
+			fprintf( fp, "TID#%d\t%08X\t%s\n", i, pText->dwColor, pText->lpszData );
+	}
 	fclose( fp );
 }
 
@@ -568,13 +524,33 @@ bool CProject::LoadStrings()
 		return false;
 	}
 
+	// TID_xxx keys are the numbered client texts with a colour (the numbers come from defineText.h); the others are IDS_xxx strings.
 	for( size_t i = 0; i < vecEntries.size(); ++i )
-		CScript::AddString( vecEntries[ i ].key, vecEntries[ i ].text );
+	{
+		const FLTextCatalog::Entry& rEntry = vecEntries[ i ];
+		if( rEntry.key.compare( 0, 4, "TID_" ) != 0 )
+		{
+			CScript::AddString( rEntry.key, rEntry.text );
+			continue;
+		}
 
-	const BOOL bRet = LoadText( "textClient.script" );
-	DumpStringMap();
+		const int nId = CScript::GetDefineNum( rEntry.key.c_str() );
+		if( nId < 0 || rEntry.text.empty() == true )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TEXT CATALOG: no text id for (%s) ]" ), rEntry.key.c_str() );
+			continue;
+		}
 
-	return ( bRet == TRUE ) ? true : false;
+		tagColorText colorText;
+		m_colorText.SetAt( nId, &colorText );
+		tagColorText* pColorText = m_colorText.GetAt( nId );
+		pColorText->dwColor = strtoul( rEntry.color.c_str(), NULL, 0 );
+		pColorText->lpszData = _strdup( rEntry.text.c_str() );
+	}
+	m_colorText.Optimize();
+	DumpStringMap( m_colorText );
+
+	return true;
 }
 
 bool	CProject::LoadDefines()

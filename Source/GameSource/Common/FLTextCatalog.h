@@ -5,7 +5,7 @@
 
 // Text catalog: every game text lives in Data/Resource/Text/<language>/<table>.csv (columns key,text; UTF-8) and the
 // file Text/<language>/index.csv (columns file,scope) lists the tables in load order. scope is COMMON (client and
-// servers), CLIENT or SERVER. The catalog replaces the *.strings tables listed in PreLoadText.txt.
+// servers), CLIENT or SERVER. The catalog replaces the *.strings tables listed in PreLoadText.txt and textClient.script.
 // If a text is missing in the selected language the English catalog is used (fallback).
 //
 // The texts are converted from UTF-8 to the ANSI code page of the configured language when they are loaded, exactly like
@@ -17,6 +17,7 @@ public:
 	{
 		std::string	key;
 		std::string	text;		// ANSI (code page of the language)
+		std::string	color;		// optional third column (textClient.csv: text colour of a TID_ key, e.g. 0xffff0000)
 	};
 
 	// Loads the tables of `szLanguage` (a folder below Text/) that this program uses, in index order.

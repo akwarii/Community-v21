@@ -2,7 +2,7 @@
 
 usage: py -3 -I scripts/data/text-check.py [language ...]       (default: every language folder)
 
-Checks per language: the index lists only existing tables, every table has the header `key,text`, no duplicate key (within a
+Checks per language: the index lists only existing tables, every table has the header `key,text` (`key,text,color` for textClient.csv: its TID_ keys exist in defineText.h and carry a colour), no duplicate key (within a
 language, across tables), no control characters, no leading/trailing white space (a no-break space counts), no tab. For a
 language other than English it also compares with English: missing keys, keys that English does not have, and different
 format specifiers (%s %d %u %x %f %c, %%) or `\\n` counts. Exit code 1 when something is wrong.
@@ -18,6 +18,7 @@ repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 root = os.path.join(repo, 'Data', 'Resource', 'Text')
 spec = re.compile(r'%%|%[-+ #0]*\d*(?:\.\d+)?[sdiuxXfcp]')
 problems = 0
+tids = set(re.findall(r'#define\s+(TID_\w+)\s', open(os.path.join(repo, 'Data', 'Resource', 'defineText.h'), encoding='latin1').read()))
 
 
 def report(lang, where, msg):
@@ -46,14 +47,21 @@ def load(lang):
         with open(path, encoding='utf-8', newline='') as fh:
             reader = csv.reader(fh)
             header = next(reader, None)
-            if header != ['key', 'text']:
-                report(lang, r['file'], 'header is %r, expected [key, text]' % header)
+            if header not in (['key', 'text'], ['key', 'text', 'color']):
+                report(lang, r['file'], 'header is %r, expected [key, text] or [key, text, color]' % header)
                 continue
             for n, row in enumerate(reader, 2):
-                if len(row) != 2:
-                    report(lang, '%s:%d' % (r['file'], n), 'expected 2 columns, got %d' % len(row))
+                if len(row) != len(header):
+                    report(lang, '%s:%d' % (r['file'], n), 'expected %d columns, got %d' % (len(header), len(row)))
                     continue
-                key, text = row
+                key, text = row[0], row[1]
+                if key.startswith('TID_'):
+                    if len(row) < 3 or not re.fullmatch(r'0x[0-9a-fA-F]{8}', row[2]):
+                        report(lang, '%s:%d' % (r['file'], n), 'TID row %s needs a colour 0xAARRGGBB' % key)
+                    if key not in tids:
+                        report(lang, '%s:%d' % (r['file'], n), '%s is not defined in defineText.h' % key)
+                elif len(row) > 2 and row[2]:
+                    report(lang, '%s:%d' % (r['file'], n), 'colour on a non TID key %s' % key)
                 if key in texts:
                     report(lang, '%s:%d' % (r['file'], n), 'duplicate key %s (first in %s)' % (key, texts[key][0]))
                     continue

@@ -16,7 +16,6 @@ localDef   "defineSkill.h"
 localDef   "defineText.h"
 localDef   "defineSound.h"
 
-textClient "textClient.script" 
 model      "mdlObj.script" 
 model      "mdlDyna.script" 
 world      "World.script"

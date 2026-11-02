@@ -80,7 +80,9 @@ namespace
 		return std::string( "Text/" ) + szLanguage + "/";
 	}
 
-	bool LoadCsv( const std::string& strPath, std::vector< std::pair< std::string, std::string > >& rRows )
+	typedef std::vector< FLTextCatalog::Entry >	RowVector;		// text still UTF-8 here
+
+	bool LoadCsv( const std::string& strPath, RowVector& rRows )
 	{
 		std::string strContent;
 		if( ReadWholeFile( strPath, strContent ) == false )
@@ -95,9 +97,13 @@ namespace
 			{
 				if( row.size() < 1 )
 					continue;
-				std::string strKey = row[ 0 ].get< std::string >();
-				std::string strText = ( row.size() > 1 ) ? row[ 1 ].get< std::string >() : std::string();
-				rRows.push_back( std::make_pair( strKey, strText ) );
+				FLTextCatalog::Entry entry;
+				entry.key = row[ 0 ].get< std::string >();
+				if( row.size() > 1 )
+					entry.text = row[ 1 ].get< std::string >();
+				if( row.size() > 2 )
+					entry.color = row[ 2 ].get< std::string >();
+				rRows.push_back( entry );
 			}
 		}
 		catch( const std::exception& e )
@@ -113,29 +119,27 @@ namespace
 	{
 		const std::string strRoot = TextRoot( szLanguage );
 
-		std::vector< std::pair< std::string, std::string > > vecIndex;		// file, scope
+		RowVector vecIndex;		// key = file, text = scope
 		if( LoadCsv( strRoot + "index.csv", vecIndex ) == false )
 			return false;
 
 		for( size_t i = 0; i < vecIndex.size(); ++i )
 		{
-			const std::string& strScope = vecIndex[ i ].second;
+			const std::string& strScope = vecIndex[ i ].text;
 			if( strScope != "COMMON" && strScope != ( bServer ? "SERVER" : "CLIENT" ) )
 				continue;
 
-			std::vector< std::pair< std::string, std::string > > vecRows;
-			if( LoadCsv( strRoot + vecIndex[ i ].first, vecRows ) == false )
+			RowVector vecRows;
+			if( LoadCsv( strRoot + vecIndex[ i ].key, vecRows ) == false )
 			{
-				FLWARNING_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT FILE. TextFileName:(%s) ]" ), ( strRoot + vecIndex[ i ].first ).c_str() );
+				FLWARNING_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD TEXT FILE. TextFileName:(%s) ]" ), ( strRoot + vecIndex[ i ].key ).c_str() );
 				continue;
 			}
 
 			for( size_t j = 0; j < vecRows.size(); ++j )
 			{
-				FLTextCatalog::Entry entry;
-				entry.key = vecRows[ j ].first;
-				entry.text = Utf8ToAnsi( vecRows[ j ].second, uCodePage );
-				rEntries.push_back( entry );
+				vecRows[ j ].text = Utf8ToAnsi( vecRows[ j ].text, uCodePage );
+				rEntries.push_back( vecRows[ j ] );
 			}
 		}
 		return true;
@@ -171,17 +175,19 @@ bool FLTextCatalog::Load( const char* szLanguage, bool bServer, std::vector< Ent
 		std::vector< Entry > vecLang;
 		if( LoadLanguage( szLanguage, bServer, uCodePage, vecLang ) == true )
 		{
-			std::unordered_map< std::string, std::string > mapLang;
+			std::unordered_map< std::string, Entry > mapLang;
 			for( size_t i = 0; i < vecLang.size(); ++i )
-				mapLang.insert( std::make_pair( vecLang[ i ].key, vecLang[ i ].text ) );		// the first definition wins
+				mapLang.insert( std::make_pair( vecLang[ i ].key, vecLang[ i ] ) );		// the first definition wins
 
 			std::unordered_map< std::string, bool > mapUsed;
 			for( size_t i = 0; i < vecBase.size(); ++i )
 			{
-				std::unordered_map< std::string, std::string >::const_iterator it = mapLang.find( vecBase[ i ].key );
+				std::unordered_map< std::string, Entry >::const_iterator it = mapLang.find( vecBase[ i ].key );
 				if( it != mapLang.end() )
 				{
-					vecBase[ i ].text = it->second;
+					vecBase[ i ].text = it->second.text;
+					if( it->second.color.empty() == false )
+						vecBase[ i ].color = it->second.color;
 					mapUsed[ vecBase[ i ].key ] = true;
 				}
 			}
