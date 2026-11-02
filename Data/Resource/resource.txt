@@ -3,7 +3,6 @@ encryptionKey 0x57
 
 resource 1 "..\ResClient\data.res"
 {
-	file	"Constant.script"
 	file	"ContinentDef.h"
 	file	"credit.txt"
 	file	"define.h"
@@ -29,7 +28,6 @@ resource 1 "..\ResClient\data.res"
 	file	"lang.h"
 	file	"Masquerade.prj"
 	file	"propCtrl.txt"
-	file	"propGuildQuest.script"
 	file	"propMover.txt"
 	file	"propObj.csv"
 	file	"propSkill.txt"
