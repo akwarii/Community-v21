@@ -6609,11 +6609,11 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 			if( dwDst1 == DST_ATTACKSPEED )
 				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), static_cast< int >( dwAdj1 ) / 2 / 10 );
 			else
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj, dwAdj1 );					
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );					
 		}
 		else
 		{
-			strTemp.Format( "\n%s%s%d", FindDstString(dwDst1), strSignAdj, dwAdj1 );								
+			strTemp.Format( "\n%s%s%d", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );								
 		}
 
 		str.AddString(strTemp, pFontColorWndMgr->m_stBuffSkillToolTipAbility.GetFontColor() );
@@ -6632,13 +6632,13 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 		if( IsDst_Rate(dwDst2) )
 		{
 			if( dwDst2 == DST_ATTACKSPEED )
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj, static_cast< int >( dwAdj2 ) / 2 / 10 );
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj.GetString(), static_cast< int >( dwAdj2 ) / 2 / 10 );
 			else
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj, dwAdj2 );					
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );					
 		}
 		else
 		{
-			strTemp.Format( "\n%s%s%d", FindDstString(dwDst2), strSignAdj, dwAdj2 );								
+			strTemp.Format( "\n%s%s%d", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );								
 		}
 
 		str.AddString(strTemp, pFontColorWndMgr->m_stBuffSkillToolTipAbility.GetFontColor() );

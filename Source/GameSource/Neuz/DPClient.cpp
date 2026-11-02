@@ -6933,18 +6933,18 @@ void CDPClient::OnGCLog( CAr & ar )
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildAttack )
 				{
 					strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s", 
-						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef, strGuild2, strDef );
+						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 				else
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildDefence )
 				{
 					strTemp.Format( "%s %s %s%s %s ¡æ #cff9c0000%s %s %s#nc", 
-						szTempGuild, strGuild1, strAtk, szTempPoint, szTempAttack, szTempGuildDef, strGuild2, strDef );
+						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 				else
 				{
 					strTemp.Format( "%s %s %s%s %s ¡æ %s %s %s", 
-						szTempGuild, strGuild1, strAtk, szTempPoint, szTempAttack, szTempGuildDef, strGuild2, strDef );
+						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 			}
 			strTemp += "\n";
