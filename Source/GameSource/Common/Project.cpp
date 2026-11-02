@@ -627,10 +627,10 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadPropPartyQuest( "propPartyQuest.script" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-		LoadDropEvent( "propDropEvent.script" );
+		LoadDropEvent( "DropItem/propDropEvent.script" );
 
-	LoadGiftbox( "propGiftbox.script" );
-	LoadPackItem( "propPackItem.script" );
+	LoadGiftbox( "ItemData/propGiftbox.script" );
+	LoadPackItem( "ItemData/propPackItem.script" );
 
 	LoadScriptDiePenalty( "DiePenalty.script" );	//sun: 8,
 
@@ -734,8 +734,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __WORLDSERVER
 	//sun: 12, // __RANGDA_0521
-	CRangdaController::Instance()->LoadScript( "randomeventmonster.script" );
-	CTransformItemProperty::Instance()->LoadScript( "transformitem.script" );
+	CRangdaController::Instance()->LoadScript( "Event/randomeventmonster.script" );
+	CTransformItemProperty::Instance()->LoadScript( "ItemData/transformitem.script" );
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
@@ -4291,7 +4291,7 @@ BOOL CProject::Load_GemAbility()
 {
 	CScanner s;
 
-	if( !s.Load( "Costume_GemAbility.txt" ) )
+	if( !s.Load( "ItemData/Costume_GemAbility.txt" ) )
 		return FALSE;
 
 	s.GetToken();

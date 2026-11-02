@@ -18,7 +18,7 @@ bool	FLItemMergeRandomOption::LoadScript()
 {
 	CScript s;
 
-	const TCHAR szFileName[]	= _T( "ItemMergeRandomOption.txt" );
+	const TCHAR szFileName[]	= _T( "ItemData/ItemMergeRandomOption.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

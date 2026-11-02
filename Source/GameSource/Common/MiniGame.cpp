@@ -644,7 +644,7 @@ int CMiniGame::GetKawibawiboYou( int nMy, int nResult )
 BOOL CMiniGame::Load_Alphabet()
 {
 	CScanner s;
-	if( !s.Load( "MiniGame_Alphabet.strings" ) )
+	if( !s.Load( "Minigame/MiniGame_Alphabet.strings" ) )
 		return FALSE;
 
 	std::map< int, CString > mapQuestion;
@@ -662,7 +662,7 @@ BOOL CMiniGame::Load_Alphabet()
 
 	s.Free();
 
-	if( !s.Load( "MiniGame_Alphabet.txt", 0 ) )
+	if( !s.Load( "Minigame/MiniGame_Alphabet.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();
@@ -716,7 +716,7 @@ BOOL CMiniGame::Load_KawiBawiBo()
 {
 	CScanner s;
 
-	if( !s.Load( "MiniGame_KawiBawiBo.txt", 0 ) )
+	if( !s.Load( "Minigame/MiniGame_KawiBawiBo.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();
@@ -758,7 +758,7 @@ BOOL CMiniGame::Load_FiveSystem()
 {
 	CScanner s;
 
-	if( !s.Load( "MiniGame_FiveSystem.txt", 0 ) )
+	if( !s.Load( "Minigame/MiniGame_FiveSystem.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();
@@ -800,7 +800,7 @@ BOOL CMiniGame::Load_Reassemble()
 {
 	CScanner s;
 
-	if( !s.Load( "MiniGame_Reassemble.txt", 0 ) )
+	if( !s.Load( "Minigame/MiniGame_Reassemble.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();

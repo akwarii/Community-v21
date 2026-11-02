@@ -103,7 +103,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
 	CScanner s;
 
-	const TCHAR szFileName[]	= _T( "Ultimate_UltimateWeapon.txt" );
+	const TCHAR szFileName[]	= _T( "ItemData/Ultimate_UltimateWeapon.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
@@ -581,7 +581,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		strTemp = "ULTIMATE_";
 	}
 	// The value in propItem.txt -> dwReferTarget2 (reference target 2) becomes the conversion probability.
-	// If there is no value, the value defined in Ultimate_UltimateWeapon.txt becomes the conversion probability.
+	// If there is no value, the value defined in ItemData/Ultimate_UltimateWeapon.txt becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
 

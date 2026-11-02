@@ -519,12 +519,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		LoadConstant( "Constant.script" );
 	#endif // __S1108_BACK_END_SYSTEM
 	LoadPropGuildQuest( _T( "propGuildQuest.script" ) );
-	LoadDropEvent( _T( "propDropEvent.script" ) );
-	LoadGiftbox( _T( "propGiftbox.script" ) );
+	LoadDropEvent( _T( "DropItem/propDropEvent.script" ) );
+	LoadGiftbox( _T( "ItemData/propGiftbox.script" ) );
 #endif	// __WORLDSERVER
 
 #ifdef __J0524
-	LoadPackItem( _T( "propPackItem.script" ) );
+	LoadPackItem( _T( "ItemData/propPackItem.script" ) );
 #endif	// __J0524
 
 #ifdef __PIERCING_SM_TIME
