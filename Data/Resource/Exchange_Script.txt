@@ -9573,26 +9573,6 @@ MMI_CHRISTMAS_BEARDOLL
 		TID_MMI_CHRISTMAS_BEARDOLL_DESCRIPTION	
 	}
 
-	SET	TID_MMI_CHRISTMAS_BEARDOLL_COND01
-	{
-		CONDITION
-		{
-			II_SYS_DYE_GREEN_PAINT		1
-			II_SYS_BLAKTEDDYBEAR		1
-			
-		}
-
-		REMOVE
-		{
-			II_SYS_DYE_GREEN_PAINT		1
-			II_SYS_BLAKTEDDYBEAR		1
-		}
-
-		PAY	1
-		{
-			II_SYS_BEARDOLL_GREEN	1	1000000
-		}
-	}
 
 }
 
@@ -10040,29 +10020,6 @@ MMI_CHRISTMAS_EVENT_02_2014
 	}				
 					
 					
-	SET	TID_MMI_CHRISTMAS_EVENT_02_2014_TEXT_01			
-					
-	{				
-					
-		CONDITION			
-					
-		{			
-					
-			II_SYS_DYE_GREEN_PAINT		1
-					
-			II_SYS_BLAKTEDDYBEAR		1
-					
-		}			
-					
-		PAY	1		
-					
-		{			
-					
-			II_SYS_BEARDOLL_GREEN	1	1000000
-					
-		}			
-					
-	}				
 					
 					
 					
@@ -16821,22 +16778,6 @@ MMI_TEDDYBEAR	// Christmas exchange
 		TID_MMI_TEDDYBEAR_01			
 	}				
 					
-	SET	TID_MMI_TEDDYBEAR_02			
-	{				
-		CONDITION			
-		{			
-			II_SYS_BLAKBEAR_HEAD	1	
-			II_SYS_BLAKBEAR_BODY	1	
-			II_SYS_BLAKBEAR_ARM	1	
-			II_SYS_BLAKBEAR_LEG	1	
-		}			
-		PAY	2		
-		{			
-			II_SYS_BLAKTEDDYBEAR	1	1000000
-			II_SYS_EVESNOW_RED	1	0
-
-		}			
-	}				
 }					
 
 MMI_CHRISTTREE					

@@ -778,7 +778,6 @@
 
 //Halloween zombie quest 
 #define	QUEST_ZOMBIES1	5152
-#define	QUEST_ZOMBIES2	5153
 #define	QUEST_ZOMBIES3	5154
 //Challenge Yourself quest 
 #define	QUEST_ATMAM	5155
@@ -942,7 +941,6 @@
 #define	QUEST_MUSICFESTIVALGUITAR	5261
 
 //Make a Christmas teddy bear
-#define	QUEST_CHRISTMAS_BEAR01	5262
 
 //Valentine's Day event quest
 #define QUEST_VALENTINE_JESSICA01 5263
@@ -1041,17 +1039,13 @@
 #define	QUEST_HUNTINGPH_03		5314
 
 // Warrior quest
-#define	QUEST_SAKURA		5315
 
 // Taiwan June quest -1
-#define	QUEST_DREAMLIGHT		5316
 
 // Taiwan 1st anniversary quest
 #define	QUEST_ANNIVERSARYTW_01		5317
 #define	QUEST_ANNIVERSARYTW_02		5318
 #define	QUEST_ANNIVERSARYTW_03		5319
-#define	QUEST_ANNIVERSARYTW_04		5320
-#define	QUEST_ANNIVERSARYTW_05		5321
 // Philippines Update 22 Daily Quest		
 #define	QUEST_PCOIN01	5322
 #define	QUEST_PCOIN02	5323
