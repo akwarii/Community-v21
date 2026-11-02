@@ -6,7 +6,7 @@
 
 #include <d3dx9.h>
 #include <dxerr9.h>
-#include "DXUtil.h"
+#include "dxutil.h"
 
 #ifdef __YCLOTH
 

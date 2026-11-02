@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndGuildTabInfo.h"
 #include "WndManager.h"
-#include "MsgHdr.h"
+#include "msghdr.h"
 #include "playerdata.h"	//sun: 11, character info integration
 #include "guild.h"
 extern	CGuildMng	g_GuildMng;

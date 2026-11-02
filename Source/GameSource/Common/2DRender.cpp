@@ -1,6 +1,6 @@
 // Neuz.cpp : Defines the entry point for the application.
 //
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "2DRender.h"
 #include "targa.h"
 

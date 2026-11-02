@@ -3,7 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "EventLua.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"

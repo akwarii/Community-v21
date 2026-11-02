@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "resData.h"
+#include "StdAfx.h"
+#include "ResData.h"
 #include "WndPetLootOption.h"
 
 #ifdef _DEBUG

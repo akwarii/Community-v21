@@ -2,8 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
-#include "Party.h"
+#include "StdAfx.h"
+#include "party.h"
 #include "WndPartyCtrl.h"
 #include "WndMessenger.h"
 extern CParty g_Party;

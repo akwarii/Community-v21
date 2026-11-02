@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "party.h"
 #include "../WorldServer/User.h"
 #include "guildquest.h"

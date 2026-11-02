@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 //sun: 12, Lord
 
@@ -6,7 +6,7 @@
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/slord.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #endif	// __WORLDSERVER
 
 CLordSkillComponent::CLordSkillComponent()

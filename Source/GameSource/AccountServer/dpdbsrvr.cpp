@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "dpsrvr.h"
 #include "dpadbill.h"
 #include "dpdbsrvr.h"
 #include "account.h"
-#include <misc.h>
+#include <Misc.h>
 
 #include "FLASDBManager.h"
 #include "../Common/FLServerDescription.h"
@@ -11,7 +11,7 @@
 
 #include "../CommonDefine/Packet/FLPacket_Certify.h"
 
-#include <..\Resource\Lang.h>
+#include <..\Resource\lang.h>
 
 #include "ConnectionIPCheck.h"
 

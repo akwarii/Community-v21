@@ -3,7 +3,7 @@
 
 #include <network/FLDPMng.h>
 #include "msghdr.h"
-#include "misc.h"
+#include "Misc.h"
 
 
 class CDPCertified : public CDPMng

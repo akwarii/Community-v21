@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "dpaccountclient.h"
 extern	CDPAccountClient	g_dpAccountClient;
-#include "dpcoresrvr.h"
+#include "DPCoreSrvr.h"
 
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;

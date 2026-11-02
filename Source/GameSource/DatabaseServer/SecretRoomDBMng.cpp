@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "secretroomdbmng.h"
+#include "StdAfx.h"
+#include "SecretRoomDBMng.h"
 #include "dptrans.h"
 extern AppInfo g_appInfo;
 ////////////////////////////////////////////////////////////////

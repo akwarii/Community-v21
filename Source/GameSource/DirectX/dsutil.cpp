@@ -7,14 +7,14 @@
 //
 // Copyright (c) 1999-2001 Microsoft Corp. All rights reserved.
 //-----------------------------------------------------------------------------
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include <windows.h>
 #include <mmsystem.h>
 #include <dxerr9.h>
 #include <dsound.h> 
-#include "DSUtil.h"
-#include "DXUtil.h"
+#include "dsutil.h"
+#include "dxutil.h"
 
 CSoundManager  g_SoundMng;
 

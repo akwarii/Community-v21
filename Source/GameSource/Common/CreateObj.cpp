@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "CommonCtrl.h"
 #include "Ship.h"
 #ifdef __CLIENT

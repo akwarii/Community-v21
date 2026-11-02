@@ -1,9 +1,9 @@
 #include "StdAfx.h"
 
-#include "dploginsrvr.h"
+#include "DPLoginSrvr.h"
 extern	CDPLoginSrvr	g_dpLoginSrvr;
 
-#include "dpcoresrvr.h"
+#include "DPCoreSrvr.h"
 extern	CDPCoreSrvr		g_dpCoreSrvr;
 
 extern	APP_INFO	g_appInfo;

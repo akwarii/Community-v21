@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigamepairgame.h"
+#include ".\MiniGamePairgame.h"
 
 CMiniGamePairgame::CMiniGamePairgame(void)
 : m_nCorrectCount( 0 )

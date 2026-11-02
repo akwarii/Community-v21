@@ -1,6 +1,6 @@
-#include "stdafx.h"
-#include "wndvendorctrl.h"
-#include "wndvendor.h"
+#include "StdAfx.h"
+#include "WndVendorCtrl.h"
+#include "WndVendor.h"
 #include "WndManager.h"
 
 CTextureMng	CWndVendorCtrl::m_textureMng;

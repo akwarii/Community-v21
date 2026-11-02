@@ -1,9 +1,9 @@
-#include "stdafx.h"
-#include "dpcoreclient.h"
-#include "dploginsrvr.h"
-#include "dpdatabaseclient.h"
+#include "StdAfx.h"
+#include "DPCoreClient.h"
+#include "DPLoginSrvr.h"
+#include "DPDatabaseClient.h"
 #include <logging/FLMyTrace.h>
-#include "user.h"
+#include "User.h"
 #include "LoginProtect.h"
 extern	CDPCoreClient	g_dpCoreClient;
 

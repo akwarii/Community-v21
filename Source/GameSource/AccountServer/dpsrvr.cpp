@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "dpdbsrvr.h"
 extern	CDPDBSrvr	g_dpDbSrvr;
 

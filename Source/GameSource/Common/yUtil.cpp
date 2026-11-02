@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "yUtil.h"
 
 #define MAX_ALPHA		230

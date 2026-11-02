@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "mover.h"
+#include "StdAfx.h"
+#include "Mover.h"
 
 BOOL CMover::HasBuff( WORD wType, WORD wId )
 {

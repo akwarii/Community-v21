@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #ifdef __WORLDSERVER
 #include "partyquest.h"
 #include "party.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "worldmng.h"
 
-#include "../worldserver/FLMapGrid.h"
+#include "../WorldServer/FLMapGrid.h"
 #include "../WorldServer/LinkMap.h"
 
 extern	CPartyMng	g_PartyMng;

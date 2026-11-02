@@ -1,10 +1,10 @@
-#include "stdafx.h"
-#include "dbmanager.h"
+#include "StdAfx.h"
+#include "DBManager.h"
 
-#include "dpcertifier.h"
+#include "DPCertifier.h"
 #include "dpaccountclient.h"
 #include "AccountMgr.h"
-#include <..\Resource\Lang.h>
+#include <..\Resource\lang.h>
 
 #include "FLIDNAuthClient.h"
 #include "FLAuthWait.h"

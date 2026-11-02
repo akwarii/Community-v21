@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 #include "WndText.h"
 #include "WndField2.h"

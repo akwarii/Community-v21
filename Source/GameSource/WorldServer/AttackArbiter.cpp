@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <ActionMover.h>
 #include "User.h"
 #include "AttackArbiter.h"

@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WebBox.h"
 #define WININC
 #include "resource.h"
-#include "dpcertified.h"
+#include "DPCertified.h"
 #include "tools.h"
 #include "..\Interface\WndWebBox.h"
 

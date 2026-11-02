@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "TimeLimit.h"
 
 static int g_nLimit = INT_MAX;		// Limit count 

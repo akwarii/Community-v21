@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndUpgradeBase.h"
 
 extern	CGuildMng	g_GuildMng;

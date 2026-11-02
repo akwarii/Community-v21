@@ -3,7 +3,7 @@
 #include "DPLoginSrvr.h"
 #include <logging/FLMyTrace.h>
 #include "..\Network\Objects\Obj.h"
-#include <misc.h>
+#include <Misc.h>
 #include <mmsystem.h>
 
 extern	FLMyTrace	g_MyTrace;

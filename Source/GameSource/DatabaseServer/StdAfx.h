@@ -70,27 +70,27 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "..\CommonDefine\FLReturnStateCode.h"
 
 #include <vutil.h>
-#include <DXUtil.h>
-#include <xutil.h>
+#include <dxutil.h>
+#include <xUtil.h>
 #include <path.h>
-#include <Define.h>
-#include <DefineNeuz.h>
-#include <DefineJob.h>
-#include <DefineAttribute.h>
-#include <DefineWorld.h>
-#include <resdata.h>
+#include <define.h>
+#include <defineNeuz.h>
+#include <definejob.h>
+#include <defineAttribute.h>
+#include <defineWorld.h>
+#include <ResData.h>
 
 
-#include <Data.h>
+#include <data.h>
 #include <defineitemkind.h>
-#include <defineItemGrade.h>
+#include <defineitemgrade.h>
 #include <defineItemType.h>
 #include <file.h>
 #include <authorization.h>
-#include <Scanner.h>
-#include <ScriptDialog.h>
-#include "Project.h"
-#include <Timer.h>
+#include <scanner.h>
+#include <scriptdialog.h>
+#include "project.h"
+#include <timer.h>
 #include <d3dfont.h>
 #include <Query.h>
 #include <lang.h>

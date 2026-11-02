@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ActionMover.h"
 #include "ErrorCode.h"
 #include "party.h"
@@ -7,7 +7,7 @@
 	#include "../Neuz/DPClient.h"
 #endif
 #ifdef	__WORLDSERVER
-	#include "../WorldServer/user.h"
+	#include "../WorldServer/User.h"
 	#include "..\AIInterface\AIInterface.h"
 	#include "../AIInterface/FLFSM.h"
 #endif	

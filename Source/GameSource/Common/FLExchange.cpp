@@ -3,7 +3,7 @@
 #include <defineNeuz.h>
 
 #ifdef __WORLDSERVER
-#include "../worldserver/FLItemUpgradeManager.h"
+#include "../WorldServer/FLItemUpgradeManager.h"
 #endif // __WORLDSERVER
 
 #define MAX_ITEMDRAWCOUNT		15

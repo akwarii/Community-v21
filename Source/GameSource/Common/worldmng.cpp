@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "WorldMng.h"
+#include "StdAfx.h"
+#include "worldmng.h"
 #include "World.h"
 #ifdef __CLIENT
 #include "Sfx.h"
@@ -13,7 +13,7 @@ extern CDPClient g_DPlay;
 #include <crypto/FLMD5.h>
 
 #ifdef __WORLDSERVER
-#include "ServerDesc.h"
+#include "serverdesc.h"
 #include "../WorldServer/User.h"
 
 CWorldMng	g_WorldMng;

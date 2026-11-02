@@ -41,7 +41,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #pragma warning( disable : 4819 )	
 #include <d3d9.h>
 #include <dxerr9.h>
-#include <dshow.h>
+#include <DShow.h>
 #pragma	warning( pop )
 
 
@@ -84,8 +84,8 @@ class	FLSpecManager;
 
 #include <DefineCommon.h>
 #include <CmnHdr.h>
-#include <Authorization.h>
-#include <File.h>
+#include <authorization.h>
+#include <file.h>
 #include <MoverMsg.h>
 
 #include "..\CommonDefine\FLFlyffConfig.h"
@@ -105,27 +105,27 @@ class	FLSpecManager;
 #include <dsutil.h>
 #pragma	warning( pop )
 
-#include <Define.h>
-#include <DefineAttribute.h>
-#include <DefineItemKind.h>
-#include <DefineJob.h>
-#include <DefineWorld.h>
+#include <define.h>
+#include <defineAttribute.h>
+#include <defineitemkind.h>
+#include <definejob.h>
+#include <defineWorld.h>
 #include <defineText.h>
 #include <defineSound.h>
-#include <defineItemGrade.h>
+#include <defineitemgrade.h>
 #include <defineItemType.h>
 
-#include <Data.h>
-#include <Timer.h>
+#include <data.h>
+#include <timer.h>
 #include <patch.h>
-#include <Path.h>
-#include <Scanner.h>
-#include <ScriptDialog.h>
+#include <path.h>
+#include <scanner.h>
+#include <scriptdialog.h>
 #include <Script.h>
 #include <Project.h>
 #include <landscape.h>
-#include <XUtil.h>
-#include <XUtil3d.h>
+#include <xUtil.h>
+#include <xUtil3D.h>
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -166,7 +166,7 @@ class	FLSpecManager;
 // Model
 #include <Model.h>
 #include <Bone.h>
-#include <Object3d.h>
+#include <Object3D.h>
 #include <ModelObject.h>
 #include <ModelGlobal.h>
 #include <ModelMng.h>

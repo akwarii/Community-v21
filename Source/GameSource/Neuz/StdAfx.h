@@ -68,15 +68,15 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "../CommonDefine/FLReturnStateCode.h"
 
 #include "DefineCommon.h"
-#include "Resource.h"    
+#include "resource.h"    
 #include "authorization.h" 
 
 #pragma	warning( push )
 #pragma warning( disable : 4819 )
 // DirectX or 3D Core
-#include <D3D9.h>
+#include <d3d9.h>
 #include <dsound.h>
-#include <dshow.h>
+#include <DShow.h>
 
 #include "dxutil.h"
 #include "d3denumeration.h" 
@@ -85,17 +85,17 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "vutil.h"
 #include "d3dfont.h"
 #include "d3dutil.h"
-#include "DSUtil.h"
+#include "dsutil.h"
 #include "d3dx9math.h"
 #pragma	warning( pop )
 
 // _Network
 #include "CmnHdr.h"
 #include "ErrorCode.h"
-#include "MsgHdr.h"
+#include "msghdr.h"
 #include "tools.h"
 
-#include "File.h"
+#include "file.h"
 
 #include "../Interface/AppDefine.h"
 #include "../Network/Misc/Include/Misc.h"
@@ -103,11 +103,11 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 // Resource
 #include <define.h>
 #include <defineAttribute.h>
-#include <defineItemkind.h>
+#include <defineitemkind.h>
 #include <defineEventArena.h>
 #include <defineItemType.h>
-#include <defineItemGrade.h>
-#include <defineJob.h>
+#include <defineitemgrade.h>
+#include <definejob.h>
 #include <defineWorld.h>
 #include <defineText.h>
 #include <defineSound.h>
@@ -132,9 +132,9 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 // MultiMedia
 #include <atlbase.h> 
 // Common
-#include "Data.h"
-#include "Timer.h"
-#include "Scanner.h"
+#include "data.h"
+#include "timer.h"
+#include "scanner.h"
 #include "Script.h"
 #include "2DRender.h"
 #include "TextureManager.h"
@@ -169,7 +169,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 // Model
 #include "Model.h"
-#include "Billboard.h"
+#include "billboard.h"
 #include "Material.h"
 #include "Bone.h"
 #include "Object3D.h"
@@ -188,18 +188,18 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "Camera.h"
 #include "Light.h"
 #include "World.h"
-#include "WorldMng.h"
+#include "worldmng.h"
 
 #include "CreateObj.h"
 #include "authorization.h"
 
 // Interface
 #include "EditString.h"      // CEditString extending CString
-#include "ToolTip.h"         // Tooltip 
+#include "tooltip.h"         // Tooltip 
 #include "ITheme.h"          // Class defining interface colors, skins, fonts, etc. 
 #include "WndBase.h"         // Base window class, and various other controls (buttons, scrollbars, etc.) 
 #include "WndControl.h"      // Various window controls (buttons, scrollbars, etc.)
-#include "wndEditCtrl.h"     // Edit control, IME, text input
+#include "WndEditCtrl.h"     // Edit control, IME, text input
 #include "WndItemCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
 #include "WndTradeCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
 #include "WndNeuz.h"         // Base class for Neuz-style window output 

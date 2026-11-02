@@ -2,27 +2,27 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "GuildHouse.h"
 #include "defineText.h"
 
 #ifdef __CLIENT
-#include "MsgHdr.h"
+#include "msghdr.h"
 #include "../Neuz/DPClient.h"
 #include "WndHousing.h"
 extern CDPClient g_DPlay;
 #endif // __CLIENT
 
 #ifdef __WORLDSERVER
-#include "WorldMng.h"
+#include "worldmng.h"
 extern CWorldMng g_WorldMng;
 #include "guild.h"
 extern CGuildMng g_GuildMng;
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "../WorldServer/npchecker.h"
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/LinkMap.h"
 #endif // __WORLDSERVER
 
 #ifdef __DBSERVER

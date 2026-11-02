@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "LinkMap.h"
 #include <World.h>
-#include "user.h"
+#include "User.h"
 
 
 // Landscape length = 512 meters

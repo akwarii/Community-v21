@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "user.h"
 #include <msghdr.h>
 #ifdef _DEBUG

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Network.h"
 
-#include "dpcertified.h"
-#include "dploginclient.h"
-#include "dpclient.h"
+#include "DPCertified.h"
+#include "DPLoginClient.h"
+#include "DPClient.h"
 
 extern	CDPCertified	g_dpCertified;
 extern	CDPLoginClient	g_dpLoginClient;

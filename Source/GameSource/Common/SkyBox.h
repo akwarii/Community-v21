@@ -1,7 +1,7 @@
 #ifndef __SKYBOX_H_2002_5_14
 #define __SKYBOX_H_2002_5_14
 
-#include <D3D9.h>
+#include <d3d9.h>
 #include <basetsd.h> 
 
 class CWorld;

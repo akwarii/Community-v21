@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 #include "WndNavigator.h"
 #include "WndRainbowRace.h"

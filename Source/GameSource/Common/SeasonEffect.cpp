@@ -3,7 +3,7 @@
 #include "SeasonEffect.h"
 
 #ifdef __CORESERVER
-#include "../coreserver/DPCoreSrvr.h"
+#include "../CoreServer/DPCoreSrvr.h"
 extern	CDPCoreSrvr g_dpCoreSrvr;
 #endif // __CORESERVER
 

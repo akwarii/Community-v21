@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Ship.h"
 #include "ModelObject.h"
 #include "CreateObj.h"
@@ -14,9 +14,9 @@
 #endif	// __CLIENT
 #ifdef	__WORLDSERVER
 	#include "../WorldServer/User.h"
-	#include "WorldMng.h"
+	#include "worldmng.h"
 	#include "..\AIInterface\AIInterface.h"
-	#include "Party.h"
+	#include "party.h"
 #endif	// __WORLDSERVER
 
 #ifdef __EVENT_MONSTER

@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "spevent.h"
-#include "script.h"
+#include "Script.h"
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #ifdef __EVENT_0117
-#include "respawn.h"
+#include "Respawn.h"
 #include "worldmng.h"
 extern	CWorldMng	g_WorldMng;
 #endif	// __EVENT_0117

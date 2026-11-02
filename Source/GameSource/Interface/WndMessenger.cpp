@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndMessenger.h"
 #include "WndFriendCtrl.h"
 #include "WndFriendConFirm.h"
-#include "../Neuz/dpcertified.h"
+#include "../Neuz/DPCertified.h"
 extern	CDPCertified	g_dpCertified;
 
 #include "WndManager.h"

@@ -4,7 +4,7 @@
 #pragma once
 
 #include <network/FLDPMng.h>
-#include <ServerDesc.h>
+#include <serverdesc.h>
 
 
 class CPlayer;

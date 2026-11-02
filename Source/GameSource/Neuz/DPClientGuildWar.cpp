@@ -1,13 +1,13 @@
 
-#include "stdafx.h"
-#include "dploginclient.h"
-#include "dpclient.h"
-#include "MsgHdr.h"
-#include "dialogmsg.h"
-#include "misc.h"
-#include "wndmessenger.h"
+#include "StdAfx.h"
+#include "DPLoginClient.h"
+#include "DPClient.h"
+#include "msghdr.h"
+#include "DialogMsg.h"
+#include "Misc.h"
+#include "WndMessenger.h"
 #include "WndQuest.h"
-#include "mover.h"
+#include "Mover.h"
 #include "Ship.h"
 
 

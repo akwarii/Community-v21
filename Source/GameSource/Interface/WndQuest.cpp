@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndQuest.h"
 #include "party.h"
 #include "../Neuz/WorldMap.h"

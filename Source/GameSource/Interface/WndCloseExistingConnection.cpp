@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndCloseExistingConnection.h"
 #include "WndManager.h"
 
-#include "../Neuz/dpcertified.h"
+#include "../Neuz/DPCertified.h"
 extern	CDPCertified	g_dpCertified;
 
 

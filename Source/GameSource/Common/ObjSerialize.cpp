@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #if defined(__DBSERVER)// || defined(__CORESERVER)
 #include "..\Network\Objects\Obj.h"

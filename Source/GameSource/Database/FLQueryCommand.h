@@ -2,7 +2,7 @@
 
 
 #include <network/FLNetworkCommon.h>
-#include "DBManager.h"
+#include "DbManager.h"
 	
 class CQuery;
 class FLDataBase;

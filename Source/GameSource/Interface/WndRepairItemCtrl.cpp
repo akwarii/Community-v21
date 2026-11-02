@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndRepairItemCtrl.h"
 #include "WndRepairItem.h"
 #include "WndManager.h"

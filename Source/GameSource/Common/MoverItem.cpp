@@ -1,8 +1,8 @@
-#include "stdafx.h"
-#include "mover.h"
+#include "StdAfx.h"
+#include "Mover.h"
 #include "defineText.h"
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #endif	// WORLDSERVER
 
 //_SUN_CHECKDATA_

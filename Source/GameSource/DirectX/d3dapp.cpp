@@ -7,18 +7,18 @@
 //-----------------------------------------------------------------------------
 //#define STRICT
 //#define INITGUID
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include <mmsystem.h>
 #include <stdio.h>
 #include <tchar.h>
-#include <D3D9.h>
-#include "DXUtil.h"
-#include "D3DUtil.h"
-#include "D3DEnumeration.h"
-#include "D3DSettings.h"
-#include "D3DApp.h"
-#include "D3DRes.h"
+#include <d3d9.h>
+#include "dxutil.h"
+#include "d3dutil.h"
+#include "d3denumeration.h"
+#include "d3dsettings.h"
+#include "d3dapp.h"
+#include "d3dres.h"
 #include "lang.h"
 
 #ifdef __Gameguard
@@ -1437,7 +1437,7 @@ int g_nCounter = 0;
 //-----------------------------------------------------------------------------
 #ifdef __CLIENT
 #include "../Neuz/DPLoginClient.h"
-#include "../Neuz/dpcertified.h"
+#include "../Neuz/DPCertified.h"
 extern	CDPLoginClient	g_dpLoginClient;
 extern	CDPCertified	g_dpCertified;
 #endif

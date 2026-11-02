@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "lang.h"
 #include "langman.h"
 
 #if !( defined(__DBSERVER) ) 
-	#include "project.h"
+	#include "Project.h"
 #endif	// __DBSERVER
 
 CString GetLangFileName( int nLang, int nType )

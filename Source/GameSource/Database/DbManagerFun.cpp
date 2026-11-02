@@ -1,10 +1,10 @@
 #include "StdAfx.h"
-#include "dbmanager.h"
-#include "../DatabaseServer/dploginsrvr.h"
-#include "../DatabaseServer/dpcoresrvr.h"
+#include "DbManager.h"
+#include "../DatabaseServer/DPLoginSrvr.h"
+#include "../DatabaseServer/DPCoreSrvr.h"
 #include "../DatabaseServer/dptrans.h"
 #include "..\Network\Objects\Obj.h"
-#include "misc.h"
+#include "Misc.h"
 #include <logging/FLMyTrace.h>
 
 #include "serialnumber.h"

@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FunnyCoin.h"
 
 const int FC_DBSUCCESS = 1;

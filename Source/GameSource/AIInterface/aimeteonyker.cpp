@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "aimeteonyker.h"
 
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "../WorldServer/FLMapGrid.h"
 #include "../WorldServer/LinkMap.h"
-#include "dialogmsg.h"
+#include "DialogMsg.h"
 
 #include "../Common/Obj.h"
 

@@ -3,7 +3,7 @@
 
 #ifdef __CORESERVER
 #include <network/FLAr.h>
-#include "projectcmn.h"
+#include "ProjectCmn.h"
 #endif // __CORESERVER
 
 //#ifdef __WORLDSERVER

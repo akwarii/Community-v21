@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "buff.h"
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "FLSkillSystem.h"
 #include "../CommonDefine/Packet/FLPacketWDB_ConsignmentSale.h"
 

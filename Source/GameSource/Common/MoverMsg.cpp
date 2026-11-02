@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "defineText.h"
 #ifdef __CLIENT
 #include "AppDefine.h"
@@ -12,12 +12,12 @@ extern	CDPClient	g_DPlay;
 #else	// __CLIENT
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
-#include "WorldMng.h"
+#include "worldmng.h"
 extern	CWorldMng	g_WorldMng;
 #endif	// __WORLDSERVER
 #endif	// __CLIENT
 
-#include "ship.h"
+#include "Ship.h"
 
 
 /*--------------------------------------------------------------------------------------------------------

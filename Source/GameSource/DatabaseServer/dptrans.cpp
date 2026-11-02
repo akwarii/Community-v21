@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include "dpcoresrvr.h"
+#include "DPCoreSrvr.h"
 extern	CDPCoreSrvr	g_dpCoreSrvr;
 #include "dpaccountclient.h"
 extern	CDPAccountClient	g_dpAccountClient;
 #include "dptrans.h"
 
-#include "..\Network\objects\Obj.h"
+#include "..\Network\Objects\Obj.h"
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;
 #include <guildwar.h>

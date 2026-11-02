@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <dxerr9.h>
 #include "path.h"
 #include "ModelGlobal.h"

@@ -2,7 +2,7 @@
 #include "DPCacheSrvr.h"
 #include "DPClient.h"
 #include "DPCoreClient.h"
-#include <ServerDesc.h>
+#include <serverdesc.h>
 #include <logging/FLMyTrace.h>
 #include "Player.h"
 

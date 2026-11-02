@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "AIGuard.h"
 #include "lang.h"
-#include "dialogMsg.h"
+#include "DialogMsg.h"
 #include "../WorldServer/User.h"
-#include "Party.h"
+#include "party.h"
 
 extern	CPartyMng		g_PartyMng;
 

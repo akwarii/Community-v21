@@ -1,6 +1,6 @@
-#include "stdafx.h"
-#include "..\Network\objects\Obj.h"
-#include "dbmanager.h"
+#include "StdAfx.h"
+#include "..\Network\Objects\Obj.h"
+#include "DbManager.h"
 #include "AccountCacheMgr.h"
 #include <algorithm>
 

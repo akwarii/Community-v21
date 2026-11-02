@@ -11,7 +11,7 @@
 
 #include <network/FLAr.h>
 #ifdef __WORLDSERVER
-#include "../worldserver/FLQuestInterface.h"
+#include "../WorldServer/FLQuestInterface.h"
 #endif // __WORLDSERVER
 
 

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include "user.h"
-#include "dpdatabaseclient.h"
-#include "dpcoreclient.h"
-#include "dploginsrvr.h"
+#include "User.h"
+#include "DPDatabaseClient.h"
+#include "DPCoreClient.h"
+#include "DPLoginSrvr.h"
 
 #include "../Common/FLXTrap_Server.h"
 

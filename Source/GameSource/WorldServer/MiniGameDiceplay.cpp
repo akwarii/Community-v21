@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigamediceplay.h"
+#include ".\MiniGameDiceplay.h"
 
 CMiniGameDiceplay::CMiniGameDiceplay(void)
 : m_nTargetNum( xRandom( 2, 13 ) )

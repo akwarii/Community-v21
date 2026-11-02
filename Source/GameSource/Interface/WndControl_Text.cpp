@@ -3,7 +3,7 @@
 #include "StdAfx.h"
 #include "WndControl_Text.h"
 
-#include "ClipBoard.h"
+#include "Clipboard.h"
 
 //---------------------------------------------------------------------------------------------
 // Constructor

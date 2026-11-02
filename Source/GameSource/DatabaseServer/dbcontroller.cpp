@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "dbcontroller.h"
 #include <post.h>
 #include "dptrans.h"

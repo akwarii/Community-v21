@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "..\Network\Objects\Obj.h"
 #include "../Common/FLCommonFunction.h"
 

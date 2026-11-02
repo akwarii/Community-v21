@@ -1,10 +1,10 @@
-#include "stdafx.H"
+#include "StdAfx.h"
 
 
 #include "couplehelper.h"
-#include "user.h"
-#include "dpdatabaseclient.h"
-#include "dpsrvr.h"
+#include "User.h"
+#include "DPDatabaseClient.h"
+#include "DPSrvr.h"
 #include <playerdata.h>
 #include <lord.h>
 

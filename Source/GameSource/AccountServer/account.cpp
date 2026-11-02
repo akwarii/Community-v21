@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "account.h"
 #include "dpsrvr.h"
 #include "dpdbsrvr.h"
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include "FLASDBManager.h"
 #include "../Common/FLServerDescription.h"
 

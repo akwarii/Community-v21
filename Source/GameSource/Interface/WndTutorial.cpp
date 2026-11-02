@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndTutorial.h"
 
 //sun: 12, Tutorial improvements

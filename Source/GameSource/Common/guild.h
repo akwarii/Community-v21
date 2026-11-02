@@ -5,10 +5,10 @@
 #include <map>
 #include <string>
 #include <network/FLAr.h>
-#include "script.h"
+#include "Script.h"
 #if defined(__DBSERVER)// || defined(__CORESERVER)
 #include "..\DatabaseServer\project.h"
-#include "..\Network\Objects\obj.h"
+#include "..\Network\Objects\Obj.h"
 #endif
 
 #include "../CommonDefine/FlyffCommonDefine.h"

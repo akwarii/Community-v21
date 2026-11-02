@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "tax.h"
+#include "StdAfx.h"
+#include "Tax.h"
 
 //sun: 12, Tax
 

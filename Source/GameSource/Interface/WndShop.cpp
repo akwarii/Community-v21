@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 #include "Tax.h"		//sun: 12, Tax
 

@@ -5,16 +5,16 @@
 
 
 #include "resource.h"
-#include "dpcoresrvr.h"
-#include "dpcachesrvr.h"
+#include "DPCoreSrvr.h"
+#include "DPCacheSrvr.h"
 #include "dploginsrvr.h"
 #include <msghdr.h>
 
 #include <logging/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
-#include <xutil.h>
-#include "dpdatabaseclient.h"
+#include <xUtil.h>
+#include "DPDatabaseClient.h"
 extern	CDPDatabaseClient g_dpDatabaseClient;
 
 #include <lang.h>
@@ -31,7 +31,7 @@ extern	CDPLoginSrvr	g_dpLoginSrvr;
 #include <party.h>
 extern	CPartyMng	g_PartyMng;
 
-#include "player.h"
+#include "Player.h"
 extern	CPlayerMng	g_PlayerMng;
 
 extern	BOOL	s_bTest;

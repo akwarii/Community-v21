@@ -2,10 +2,10 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "GuildHouseDBCtrl.h"
 
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include "dptrans.h"
 extern AppInfo g_appInfo;
 

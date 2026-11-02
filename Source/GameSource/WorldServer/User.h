@@ -3,12 +3,12 @@
 
 #pragma once
 
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include "Snapshot.h"
 #include <UserTaskBar.h>
-#include <Party.h>
+#include <party.h>
 #include <rtmessenger.h>
-#include <misc.h>
+#include <Misc.h>
 #include <guild.h>
 #include <eveschool.h>
 #include <Chatting.h>

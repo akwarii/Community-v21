@@ -1,8 +1,8 @@
-#include "stdafx.h"
-#include "dpcachesrvr.h"
+#include "StdAfx.h"
+#include "DPCacheSrvr.h"
 #include "dploginsrvr.h"
 #include <msghdr.h>
-#include "player.h"
+#include "Player.h"
 
 extern	CDPCacheSrvr	g_DPCacheSrvr;
 extern	CPlayerMng	g_PlayerMng;

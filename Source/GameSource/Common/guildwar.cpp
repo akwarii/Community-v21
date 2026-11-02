@@ -1,25 +1,25 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "guildwar.h"
 #include "guild.h"
 extern	CGuildMng	g_GuildMng;
 
 #ifdef __CORESERVER
-#include "../CoreServer/dpcoresrvr.h"
-#include "../CoreServer/dpcachesrvr.h"
-#include "../CoreServer/dpdatabaseclient.h"
-#include "../CoreServer/player.h"
+#include "../CoreServer/DPCoreSrvr.h"
+#include "../CoreServer/DPCacheSrvr.h"
+#include "../CoreServer/DPDatabaseClient.h"
+#include "../CoreServer/Player.h"
 extern	CPlayerMng	g_PlayerMng;
 extern	CDPCoreSrvr	g_dpCoreSrvr;
 extern	CDPCacheSrvr	g_DPCacheSrvr;
 extern	CDPDatabaseClient	g_dpDatabaseClient;
 #endif	// __CORESERVER
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #endif	// __WORLDSERVER
 
 #ifdef __CLIENT
-#include "definetext.h"
+#include "defineText.h"
 #endif	// __CLIENT
 
 CGuildWar::CGuildWar()

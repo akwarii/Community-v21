@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include "housing.h"	//sun: 13, Housing system
+#include "Housing.h"	//sun: 13, Housing system
 
 #include "GuildHouse.h"
 
 
 
 #ifdef __WORLDSERVER
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/LinkMap.h"
 
 #endif //__WORLDSERVER
 

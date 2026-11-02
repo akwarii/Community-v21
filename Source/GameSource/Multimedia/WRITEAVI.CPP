@@ -20,13 +20,13 @@
  *  interface and check for errors.
  *
  ***************************************************************************/
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <windowsx.h>
 #include <memory.h>
 #include <mmsystem.h>
 #include <vfw.h>
 
-#include "writeavi.h"
+#include "WriteAVI.h"
 
 #ifdef __WRITEAVI
 /////////////////////////////////////////////////////////////////////////////

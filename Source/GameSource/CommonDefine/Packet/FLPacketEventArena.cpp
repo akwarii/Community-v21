@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLPacketEventArena.h"
 
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 FLEventArenaTeamStream::FLEventArenaTeamStream()

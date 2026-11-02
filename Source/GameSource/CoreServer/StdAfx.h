@@ -56,17 +56,17 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <CmnHdr.h>
 
 
-#include <DXUtil.h>
-#include <Data.h>
+#include <dxutil.h>
+#include <data.h>
 #include <file.h>
 #include <vutil.h>
-#include <Scanner.h>
-#include <projectcmn.h>
-#include <Timer.h>
-#include <DefineJob.h>
-#include <DefineNeuz.h>
+#include <scanner.h>
+#include <ProjectCmn.h>
+#include <timer.h>
+#include <definejob.h>
+#include <defineNeuz.h>
 #include <authorization.h>
-#include <xutil.h>
+#include <xUtil.h>
 #include <common/FLTickCount.h>
 #include <buyinginfo.h>
 

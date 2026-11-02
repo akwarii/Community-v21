@@ -5,11 +5,11 @@
 //
 // Copyright (c) Microsoft Corporation. All rights reserved
 //-----------------------------------------------------------------------------
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <tchar.h>
 #include <stdio.h> 
 #include <stdarg.h>
-#include "DXUtil.h"
+#include "dxutil.h"
 
 
 #ifdef UNICODE

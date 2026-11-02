@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Chatting.h"
 
 MEMPOOLER_IMPLEMENT( CChatting, 512 );

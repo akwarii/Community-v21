@@ -215,7 +215,7 @@ public:
 
 #if	defined(__CLIENT)
 extern CSoundManager g_SoundMng;
-#include "..\Common\Path.h"
+#include "..\Common\path.h"
 inline BOOL PLAYSND( LPCTSTR pszFileName, const D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE ) 
 { 
 	return g_SoundMng.Play( MakePath( DIR_SOUND, pszFileName ), pvPosition, NULL, TRUE, bIsVoice ); 

@@ -1,10 +1,10 @@
-#include "stdafx.h"
-#include "resdata.h"
-#include "Party.h"
+#include "StdAfx.h"
+#include "ResData.h"
+#include "party.h"
 
 #ifdef __CLIENT			
 #include "defineSound.h"
-#include "Dialogmsg.h"
+#include "DialogMsg.h"
 #endif
 
 #include "eveschool.h"
@@ -12,7 +12,7 @@
 #include "FLSkillSystem.h"
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "../WorldServer/AttackArbiter.h"
 #include "eveschool.h"
 extern	CGuildCombat	g_GuildCombatMng;

@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WantedList.h"
 #include <algorithm>
-#include "dpdatabaseclient.h"
+#include "DPDatabaseClient.h"
 
 extern	CDPDatabaseClient	g_dpDatabaseClient;
 

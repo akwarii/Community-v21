@@ -3,10 +3,10 @@
 
 #include <ui/FLUIMessageLoop.h>
 
-#include "Resource.h"
+#include "resource.h"
 #include "GlobalTime.h"
 #include "User.h"
-#include <WorldMng.h>
+#include <worldmng.h>
 #include "WorldServer.h"
 #include "ThreadMng.h"
 #include <AIBear.h>
@@ -29,7 +29,7 @@
 #include "NetSerialNumberRequest.h"
 
 #include <couple.h>
-#include <housing.h>
+#include <Housing.h>
 
 #include "slord.h"
 
@@ -99,7 +99,7 @@ FLLogPubLoggingDialog	g_cLogPubDialog;
 
 
 
-#include "../CommonDefine/Util/FLCSVParser.h"
+#include "../CommonDefine/UTIL/FLCSVParser.h"
 
 
 int APIENTRY WinMain(HINSTANCE hInstance,

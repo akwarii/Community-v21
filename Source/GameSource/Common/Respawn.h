@@ -5,7 +5,7 @@
 #define RESPAWNTYPE_SCRIPT   1
 #define RESPAWNTYPE_BACKEND  2
 
-#include "commonCtrl.h"
+#include "CommonCtrl.h"
 
 #ifdef __RES0807
 #define	MAX_RESPOINT_PER_REGION		100

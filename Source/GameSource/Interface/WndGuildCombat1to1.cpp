@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 #include "WndGuildCombat1to1.h"
 #include "playerdata.h"		//sun: 11, character info integration

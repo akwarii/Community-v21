@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndPetRes.h"
 
 extern CDPClient g_DPlay;

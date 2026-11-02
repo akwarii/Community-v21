@@ -2,7 +2,7 @@
 #define __DPLOGINSRVR_H__
 
 #include <network/FLDPMng.h>
-#include <MsgHdr.h>
+#include <msghdr.h>
 
 
 typedef	struct	tagCACHESTRUCT

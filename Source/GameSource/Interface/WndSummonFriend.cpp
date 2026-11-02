@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndSummonFriend.h"
 #include "party.h"
 #include "playerdata.h"	//sun: 11, Character info integration

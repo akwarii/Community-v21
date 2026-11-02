@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndGuildBank.h"
 #include "WndManager.h"
 #include "eveschool.h"

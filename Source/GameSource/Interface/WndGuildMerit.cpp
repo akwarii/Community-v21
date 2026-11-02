@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 
-#include "Guild.h"
+#include "guild.h"
 
 #include "WndGuildMerit.h"
 

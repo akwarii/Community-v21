@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "dpaccountclient.h"
-#include "dpcertifier.h"
-#include "dbmanager.h"
-#include <..\Resource\Lang.h>
+#include "DPCertifier.h"
+#include "DBManager.h"
+#include <..\Resource\lang.h>
 
 #include "user.h"
 

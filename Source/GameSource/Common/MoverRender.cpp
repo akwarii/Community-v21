@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "guild.h"
 #include "authorization.h"
 #include "AppDefine.h"
-#include "sfx.h"
+#include "Sfx.h"
 #include "party.h"
 
 extern	CPartyMng	g_PartyMng;
 
 #include "eveschool.h"
-#include "commonctrl.h"
+#include "CommonCtrl.h"
 
 extern CGuildCombat g_GuildCombatMng;
 

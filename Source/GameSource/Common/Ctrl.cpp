@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ResData.h"
 #ifdef __WORLDSERVER
 #include "CtrlObjs.h"
@@ -16,14 +16,14 @@ extern	CDPClient	g_DPlay;
 
 #ifdef __WORLDSERVER
 
-#include "../WorldServer/user.h"
-#include "Party.h"
+#include "../WorldServer/User.h"
+#include "party.h"
 
 extern	CPartyMng			g_PartyMng;
 
 #endif // Worldserver
 
-#include "commonctrl.h"
+#include "CommonCtrl.h"
 
 #include "FLSkillSystem.h"
 

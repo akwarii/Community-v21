@@ -1,15 +1,15 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #if defined __WORLDSERVER && defined __AGGRO16
 
 #include "AIAggroNormal.h"
 
 #include "lang.h"
-#include "dialogMsg.h"
+#include "DialogMsg.h"
 #include "../WorldServer/User.h"
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/LinkMap.h"
-#include "Party.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/LinkMap.h"
+#include "party.h"
 #include "PathObj.h"
 
 

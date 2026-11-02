@@ -60,13 +60,13 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "..\CommonDefine\FLPacketStruct.h"
 #include "..\CommonDefine\FLReturnStateCode.h"
 
-#include <DXUtil.h>
-#include <Data.h>
+#include <dxutil.h>
+#include <data.h>
 #include <file.h>
-#include <Scanner.h>
-#include <Timer.h>
+#include <scanner.h>
+#include <timer.h>
 #include <vutil.h>
-#include <xutil.h>
+#include <xUtil.h>
 
 #include <common/FLTickCount.h>
 

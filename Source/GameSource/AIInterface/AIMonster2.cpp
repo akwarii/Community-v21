@@ -1,7 +1,7 @@
 // TODO: Make the flying-type check for the target consistent in other code too.
 // AIMSG_INIT_TARGETCLEAR
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "AIMonster2.h"
 #include "FSM.h"
 #include "FSMstate.h"

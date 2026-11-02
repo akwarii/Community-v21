@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include ".\itemupgrade.h"
+#include "StdAfx.h"
+#include ".\ItemUpgrade.h"
 #include <collecting.h>
 #include "User.h"
 #include <AIPet.h>

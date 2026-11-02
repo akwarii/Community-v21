@@ -1,11 +1,11 @@
-#include "stdafx.h"
-#include "region.h"
+#include "StdAfx.h"
+#include "Region.h"
 #include "defineWorld.h"
-#include "commonctrl.h"
+#include "CommonCtrl.h"
 
 //sun: 9, 9-10th pet
 #ifdef __CLIENT
-#include "resdata.h"
+#include "ResData.h"
 #endif	// __CLIENT
 
 #include "..\AIInterface\AIInterface.h"
@@ -13,7 +13,7 @@
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/LinkMap.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "worldmng.h"
 #include "guild.h"
 #include "eveschool.h"
@@ -24,7 +24,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 #endif	// __WORLDSERVER
 
 #ifdef __CLIENT
-#include "dialogmsg.h"
+#include "DialogMsg.h"
 #include "../Neuz/DPClient.h"
 extern	CDPClient	g_DPlay;
 

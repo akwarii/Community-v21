@@ -69,7 +69,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <file.h>
 #include <scanner.h>
 #include <timer.h>
-#include <xutil.h>
+#include <xUtil.h>
 #include <vutil.h>
 
 

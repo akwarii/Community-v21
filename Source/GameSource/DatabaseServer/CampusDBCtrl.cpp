@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "CampusDBCtrl.h"
 #include "dptrans.h"
 #include "DPCoreSrvr.h"

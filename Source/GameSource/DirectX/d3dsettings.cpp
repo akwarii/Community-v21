@@ -8,16 +8,16 @@
 //-----------------------------------------------------------------------------
 //#define STRICT
 //#include "stdafx.h"
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <windowsx.h>
 #include <tchar.h>
 #include <stdio.h>
-#include <D3D9.h>
-#include "DXUtil.h"
-#include "D3DUtil.h"
-#include "D3DEnumeration.h"
-#include "D3DSettings.h"
-#include "D3DRes.h"
+#include <d3d9.h>
+#include "dxutil.h"
+#include "d3dutil.h"
+#include "d3denumeration.h"
+#include "d3dsettings.h"
+#include "d3dres.h"
 
 CD3DSettingsDialog* s_pSettingsDialog = NULL;
 

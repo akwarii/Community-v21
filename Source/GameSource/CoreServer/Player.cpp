@@ -1,12 +1,12 @@
 #include "StdAfx.h"
 #include "Player.h"
 #include <msghdr.h>
-#include "dpcachesrvr.h"
+#include "DPCacheSrvr.h"
 #include "dploginsrvr.h"
 #include <party.h>
 #include <guild.h>
-#include "dpdatabaseclient.h"
-#include "dpcoresrvr.h"
+#include "DPDatabaseClient.h"
+#include "DPCoreSrvr.h"
 
 extern	CDPCacheSrvr		g_DPCacheSrvr;
 extern	CDPLoginSrvr		g_dpLoginSrvr;

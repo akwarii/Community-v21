@@ -5,11 +5,11 @@
 //
 // Copyright (c) Microsoft Corporation. All rights reserved.
 //-----------------------------------------------------------------------------
-#include "stdafx.h"
+#include "StdAfx.h"
 //#define STRICT
-#include <D3D9.h>
-#include "DXUtil.h"
-#include "D3DEnumeration.h"
+#include <d3d9.h>
+#include "dxutil.h"
+#include "d3denumeration.h"
 
 
 //-----------------------------------------------------------------------------

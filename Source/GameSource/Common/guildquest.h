@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "projectcmn.h"
+#include "ProjectCmn.h"
 
 #define	MAX_GUILD_QUEST_TITLE_LEN		32
 #define	MAX_GUILD_QUEST_STATE		16

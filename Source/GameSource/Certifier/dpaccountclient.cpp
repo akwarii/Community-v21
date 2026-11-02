@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "dpcertifier.h"
+#include "StdAfx.h"
+#include "DPCertifier.h"
 #include "dpaccountclient.h"
 #include <lang.h>
 

@@ -4,7 +4,7 @@
 #pragma once
 
 #include <network/FLDPMng.h>
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include <lord.h>
 #include <playerdata.h>
 #include <Housing.h>

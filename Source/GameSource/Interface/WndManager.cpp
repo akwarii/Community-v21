@@ -20,20 +20,20 @@
 #include "WndPartyConfirm.h"
 #include "WndHelperWebBox.h"
 #include "WndSelectVillage.h"
-#include "WndFriendConfirm.h"
+#include "WndFriendConFirm.h"
 #include "WndPartyChangeTroup.h"
 
 #include "../Neuz/DPCertified.h"
 #include "../Neuz/DPLoginClient.h"
-#include "../Neuz/CoupleHelper.h"		// 13th couple system
+#include "../Neuz/couplehelper.h"		// 13th couple system
 
 #include <Tax.h>					// Tax
-#include <Post.h>
-#include <Party.h>
-#include <YUtil.h>
-#include <Guild.h>
+#include <post.h>
+#include <party.h>
+#include <yUtil.h>
+#include <guild.h>
 #include <ClientMsg.h>
-#include <PlayerData.h>		
+#include <playerdata.h>		
 #include <SecretRoom.h>		
 #include <GuildHouse.h>
 

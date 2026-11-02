@@ -13,7 +13,7 @@ Copyright (c) 1997-2000 John Robbins -- All rights reserved.
 #endif  // _BUGSLAYERUTIL_H
 
 // Include the header that sets up CRTDBG.H.
-#include "MSJDBG.h"
+#include "msjdbg.h"
 
 #ifdef __cplusplus
 extern "C" {

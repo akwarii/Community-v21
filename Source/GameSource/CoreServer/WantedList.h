@@ -1,7 +1,7 @@
 #ifndef __WANTEDLIST__H
 #define __WANTEDLIST__H
 
-#include <misc.h>		// WANTED_ENTRY
+#include <Misc.h>		// WANTED_ENTRY
 #include <network/FLAr.h>
 
 typedef std::map<u_long, WANTED_ENTRY *>	WANTED_ENTRY_LIST;

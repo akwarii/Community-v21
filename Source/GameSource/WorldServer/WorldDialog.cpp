@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #if defined(__REMOVE_SCIRPT_060712)
 

@@ -1,8 +1,8 @@
 #include "StdAfx.h"
 #include "DPCoreClient.h"
 #include "User.h"
-#include <ServerDesc.h>
-#include <WorldMng.h>
+#include <serverdesc.h>
+#include <worldmng.h>
 
 #include <playerdata.h>
 
@@ -14,7 +14,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 
 extern	CWorldMng	g_WorldMng;
 
-#include <Party.h>
+#include <party.h>
 extern	CPartyMng	g_PartyMng;
 
 #include <guild.h>

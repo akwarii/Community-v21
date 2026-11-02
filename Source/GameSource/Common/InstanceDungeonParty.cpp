@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "InstanceDungeonParty.h"
 
 #ifdef __WORLDSERVER

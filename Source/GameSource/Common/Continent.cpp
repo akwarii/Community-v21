@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Continent.h"
 #include "defineText.h"
 #include "defineMapComboBoxData.h"

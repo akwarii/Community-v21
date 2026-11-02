@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndGuildName.h"
 #include "WndManager.h"
 

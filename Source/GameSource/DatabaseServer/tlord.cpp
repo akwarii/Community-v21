@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "tlord.h"
 #include "lordskillexecutable.h"
-#include <cmnhdr.h>
+#include <CmnHdr.h>
 #include "dptrans.h"
-#include <dbmanager.h>
-#include <definetext.h>
+#include <DbManager.h>
+#include <defineText.h>
 #include <playerdata.h>
 
 extern	AppInfo		g_appInfo;

@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include ".\rainbowracedbctrl.h"
+#include "StdAfx.h"
+#include ".\RainbowRaceDBCtrl.h"
 #include "dptrans.h"
 extern AppInfo g_appInfo;
 

@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Sfx.h"
-#include "light.h"
+#include "Light.h"
 #include "defineSound.h"
 #include "..\Common\ParticleMng.h"
 
-#include "../Neuz/dpclient.h"
+#include "../Neuz/DPClient.h"
 extern	CDPClient	g_DPlay;
 
 

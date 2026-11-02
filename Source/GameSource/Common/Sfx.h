@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include "light.h"
+#include "Light.h"
 class CSfxGenMoveMark;
 extern CSfxGenMoveMark* g_pMoveMark;
 

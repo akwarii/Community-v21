@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "xUtil3D.h"
 #include "..\DirectX\d3dutil.h"
 

@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndQuitRoom.h"
 
 //sun: 13, Housing system

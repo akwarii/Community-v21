@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLWndCharServerMovement.h"
-#include "../Neuz/dploginclient.h"
+#include "../Neuz/DPLoginClient.h"
 #include "../Common/FLServerDescription.h"
 extern	CDPLoginClient	g_dpLoginClient;
 

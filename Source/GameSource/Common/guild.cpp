@@ -1,18 +1,18 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 
 
 #include "guild.h"
 #ifdef __CORESERVER
-#include "../CoreServer/player.h"
+#include "../CoreServer/Player.h"
 extern	CPlayerMng	g_PlayerMng;
-#include "../CoreServer/dpcachesrvr.h"
+#include "../CoreServer/DPCacheSrvr.h"
 extern	CDPCacheSrvr	g_DPCacheSrvr;
 #include "../CoreServer/DPCoreSrvr.h"
 extern  CDPCoreSrvr		g_dpCoreSrvr;
 #endif	// __CORESERVER
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "worldmng.h"
 extern	CWorldMng	g_WorldMng;
 #endif // __WORLDSERVER

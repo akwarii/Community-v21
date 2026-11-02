@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigamegawibawibo.h"
+#include ".\MiniGameGawibawibo.h"
 
 CMiniGameGawibawibo::CMiniGameGawibawibo(void)
 : m_nWinProb( 33 ), m_nDrawProb( 34 ), m_nLostProb( 33 ), m_nWinCount( 0 )

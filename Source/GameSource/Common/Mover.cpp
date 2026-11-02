@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "..\AIInterface\ActionMover.h"
 #include "Mover.h"
 #include "ModelObject.h"
@@ -9,7 +9,7 @@
 #include "eveschool.h"
 
 extern	CGuildCombat	g_GuildCombatMng;
-#include "..\AIInterface\aipet.h"
+#include "..\AIInterface\AIPet.h"
 
 #include "pet.h"	//sun: 9, 9th-10th pet
 
@@ -28,7 +28,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 
 #ifdef __CLIENT
 	#include "..\Common\ParticleMng.h"
-	#include "Resdata.h"
+	#include "ResData.h"
 	#include "../Neuz/DPClient.h"
 	#include "DialogMsg.h"
 	extern	CDPClient	g_DPlay;
@@ -40,7 +40,7 @@ extern	CGuildCombat	g_GuildCombatMng;
 #ifdef	__WORLDSERVER
 	#include "../WorldServer/User.h"
 	#include "../WorldServer/UserMacro.h"
-	#include "WorldMng.h"
+	#include "worldmng.h"
 	#include "spevent.h"
 extern	CWorldMng	g_WorldMng;
 #endif

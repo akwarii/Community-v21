@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #	if defined(__WORLDSERVER) || defined(__CLIENT)
-#include "mover.h"
+#include "Mover.h"
 #	else	// __WORLDSERVER, __CLIENT
-#include "..\Network\objects\obj.h"
+#include "..\Network\Objects\Obj.h"
 #	endif	// __WORLDSERVER, __CLIENT
 
 #ifndef GETBLOCK

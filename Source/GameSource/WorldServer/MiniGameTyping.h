@@ -1,6 +1,6 @@
 #pragma once
 
-#include <minigamebase.h>
+#include <MiniGameBase.h>
 
 class CMiniGameTyping :	public CMiniGameBase
 {

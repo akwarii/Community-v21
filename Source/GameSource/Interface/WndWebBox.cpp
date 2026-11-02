@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "../Neuz/WebBox.h"
 #include "WndWebBox.h"
 #include "WndHelperWebBox.h"

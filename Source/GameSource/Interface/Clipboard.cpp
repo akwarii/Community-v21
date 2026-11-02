@@ -11,7 +11,7 @@
 // And as always, please give credit where credit is
 // due. Don't remove my name from the source.
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Clipboard.h"
 
 ////////////////////////////////////////////////////////////////////

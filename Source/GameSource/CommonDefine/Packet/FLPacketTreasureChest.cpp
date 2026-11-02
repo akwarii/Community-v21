@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLPacketTreasureChest.h"
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 //////////////////////////////////////////////////////////////////////////

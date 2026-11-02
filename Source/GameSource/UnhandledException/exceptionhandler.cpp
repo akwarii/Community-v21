@@ -1,18 +1,18 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #ifndef _DEBUG
 
 #include <dump/FLDumpInstaller.h>
 
 #include "pch.h"
-#include "BugslayerUtil.h"
+#include "bugslayerutil.h"
 #include "CrashHandler.h"
 #include "ExceptionHandler.h"
 #include "..\Common\HwOption.h"	// Must not be included in COLA.
 
-#include "../Neuz/dpcertified.h"
-#include "../Neuz/dploginclient.h"
-#include "../Neuz/dpclient.h"
+#include "../Neuz/DPCertified.h"
+#include "../Neuz/DPLoginClient.h"
+#include "../Neuz/DPClient.h"
 
 extern	CDPCertified	g_dpCertified;
 extern	CDPLoginClient	g_dpLoginClient;

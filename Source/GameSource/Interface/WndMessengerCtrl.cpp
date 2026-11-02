@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "party.h"
 #include "guild.h"
 #include "WndMessengerCtrl.h"

@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndMessengerSearch.h"
 
-#include "../Neuz/dpCertified.h"
+#include "../Neuz/DPCertified.h"
 extern	CDPCertified	g_dpCertified;
 
 #include "../Common/FLServerDescription.h"

@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigamearithmetic.h"
+#include ".\MiniGameArithmetic.h"
 
 CMiniGameArithmetic::CMiniGameArithmetic(void)
 {

@@ -1,7 +1,7 @@
 // CacheServer.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #ifdef IDC_STATIC
 #undef IDC_STATIC
 #endif
@@ -15,8 +15,8 @@
 #include <logging/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
-#include "player.h"
-#include <..\Resource\Lang.h>
+#include "Player.h"
+#include <..\Resource\lang.h>
 
 
 

@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 
 #include "AIBear.h"
 #include "../WorldServer/User.h"
-#include "Party.h"
+#include "party.h"
 
 #ifdef __INTERNALSERVER
 static const TCHAR LOG_BOSS_AI_BEAR[] = _T( "Boss(CAIBear)" );

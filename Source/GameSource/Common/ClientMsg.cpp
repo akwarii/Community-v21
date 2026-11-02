@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "clientMsg.h"
+#include "StdAfx.h"
+#include "ClientMsg.h"
 #include "timer.h"
 
 

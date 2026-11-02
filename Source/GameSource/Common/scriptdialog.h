@@ -1,7 +1,7 @@
 #ifndef __SCRIPTDIALOG_H
 #define __SCRIPTDIALOG_H
 
-#include "script.h"
+#include "Script.h"
 #include "timer.h"
 
 class CObj;

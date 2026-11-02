@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <d3d9.h>
 #include <d3dx9.h>
 #include <dxerr9.h>
 #include <stdio.h>
-#include "xUtil3d.h"
+#include "xUtil3D.h"
 #include "defineNeuz.h"
 #include "Material.h"
 #include "ModelGlobal.h"

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <stdio.h>
 
 #include <common/FLStdFile.h>
@@ -9,7 +9,7 @@
 #include "HwOption.h"
 
 //sun: Added Wide and high resolution
-#include <D3D9.h>
+#include <d3d9.h>
 #pragma comment	(lib, "d3d9.lib")
 
 COption		g_Option;

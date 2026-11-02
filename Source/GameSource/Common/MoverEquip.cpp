@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "defineText.h"
 #include "ModelObject.h"
 #include "authorization.h"
@@ -18,7 +18,7 @@
 
 #ifdef	__WORLDSERVER
 	#include "../WorldServer/User.h"
-	#include "WorldMng.h"
+	#include "worldmng.h"
 
 	extern	CWorldMng			g_WorldMng;
 #endif	// __WORLDSERVER

@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "UltimateWeapon.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"

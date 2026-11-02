@@ -1,16 +1,16 @@
-#include "stdafx.h"
-#include "region.h"
-#include "WorldMng.h"
+#include "StdAfx.h"
+#include "Region.h"
+#include "worldmng.h"
 #include "lang.h"
-#include "respawn.h"
+#include "Respawn.h"
 #include "PathObj.h"
 
 #ifdef __CLIENT
-#include "resdata.h"
+#include "ResData.h"
 #endif	// __CLIENT
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #endif	// __WORLDSERVER
 
 extern	CWorldMng	g_WorldMng;

@@ -1,20 +1,20 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include "dploginclient.h"
-#include "dpCertified.h"
-#include "dpclient.h"
-#include "MsgHdr.h"
-#include "dialogmsg.h"
-#include "misc.h"
-#include "wndmessenger.h"
+#include "DPLoginClient.h"
+#include "DPCertified.h"
+#include "DPClient.h"
+#include "msghdr.h"
+#include "DialogMsg.h"
+#include "Misc.h"
+#include "WndMessenger.h"
 #include "WndQuest.h" 
-#include "mover.h"
+#include "Mover.h"
 #include "Ship.h"
 #include "Sfx.h"
-#include "wndvendor.h"
-#include "wndchangeface.h"
-#include "webbox.h"
+#include "WndVendor.h"
+#include "WndChangeFace.h"
+#include "WebBox.h"
 
 #include "WndMiniGame.h"	//sun: 10, __EVE_MINIGAME
 
@@ -31,7 +31,7 @@ extern CFLASH g_Flash;
 
 #include "party.h"
 extern	CParty g_Party;
-#include "wndpartyconfirm.h"
+#include "WndPartyConfirm.h"
 #include "WndDuelConfirm.h"
 
 #include "clord.h"			//sun: 12, Lord
@@ -40,7 +40,7 @@ extern	CParty g_Party;
 
 #include "guild.h"
 #include "guildwar.h"
-#include "Wndguildvote.h"
+#include "WndGuildVote.h"
 extern	CGuildMng	g_GuildMng;
 extern	CGuildWarMng	g_GuildWarMng;
 
@@ -50,7 +50,7 @@ extern CGuildCombat g_GuildCombatMng;
 #include "Chatting.h"
 extern	CChatting g_Chatting;
 
-#include "WndFriendConfirm.h"
+#include "WndFriendConFirm.h"
 #include "WndPartyChangeTroup.h"
 #include "Network.h"
 #include "WndSelectVillage.h"

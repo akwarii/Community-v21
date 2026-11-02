@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FLASDBManager.h"
 #include "account.h"
 #include <afxdisp.h>

@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLPacketCharacterServerTransform.h"
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 //////////////////////////////////////////////////////////////////////////

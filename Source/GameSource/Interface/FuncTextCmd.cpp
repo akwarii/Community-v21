@@ -1,13 +1,13 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FuncTextCmd.h"
-#include "WorldMng.h"
+#include "worldmng.h"
 
 #ifdef __CLIENT
 #include "WndAdminCreateItem.h"
 #include "WndIndirectTalk.h"
 #include "WndChangeFace.h"
-#include "../Neuz/timeLimit.h"
+#include "../Neuz/TimeLimit.h"
 #endif // __CLIENT
 
 #ifdef __WORLDSERVER

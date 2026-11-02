@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndCollecting.h"
-#include "Collecting.h"
+#include "collecting.h"
 
 /****************************************************
   WndId : APP_COLLECTING - Applet

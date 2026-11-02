@@ -2,7 +2,7 @@
 #define __DPLOGINCLIENT_H__
 
 #include <network/FLDPMng.h>
-#include "MsgHdr.h"
+#include "msghdr.h"
 
 class CDPLoginClient : public CDPMng
 {

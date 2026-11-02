@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLPacketItemUpgrade.h"
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 //////////////////////////////////////////////////////////////////////////

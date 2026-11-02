@@ -5,10 +5,10 @@
 
 #ifdef __CORESERVER
 #include "..\..\Objects\Obj.h"
-#include "Data.h"
+#include "data.h"
 #else	// __CORESERVER
 #include "Ctrl.h"
-#include "Data.h"
+#include "data.h"
 #endif	// __CORESERVER
 
 

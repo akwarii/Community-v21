@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "AIBigMuscle.h"
 #include "../WorldServer/User.h"
-#include "Party.h"
+#include "party.h"
 
 #include "../Common/FLSkillSystem.h"
 

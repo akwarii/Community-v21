@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "lang.h"
 #include "Ship.h"
 #include "guild.h"
@@ -41,7 +41,7 @@
 #include "../WorldServer/rangda.h"		//sun: 12, // __RANGDA_0521
 #include "worldmng.h"
 #include "guildquest.h"
-#include "MsgHdr.h"
+#include "msghdr.h"
 #include "partyquest.h"
 #include "../WorldServer/slord.h"
 #include "RainbowRace.h"	//sun: 13, Rainbow Race

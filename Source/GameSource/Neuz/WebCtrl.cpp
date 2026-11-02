@@ -1,8 +1,8 @@
 // WebCtrl.cpp: implementation of the CWebCtrl class.
 //
 //////////////////////////////////////////////////////////////////////
-#include "stdafx.h"
-#include "CNTREVNT.H"
+#include "StdAfx.h"
+#include "CNTREVNT.h"
 #include "WebCtrl.h"
 
 #define WININC
@@ -12,7 +12,7 @@
 
 #include <Mshtml.h>
 
-#include "webbox.h"
+#include "WebBox.h"
 #include "HelperWebBox.h"
 
 

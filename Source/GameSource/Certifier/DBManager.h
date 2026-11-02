@@ -1,7 +1,7 @@
 #ifndef __DBMANAGER_H__
 #define	__DBMANAGER_H__
 
-#include <query.h>
+#include <Query.h>
 #include <network/FLAr.h>
 #include <map>
 #include <string>

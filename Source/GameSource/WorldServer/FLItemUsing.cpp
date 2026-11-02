@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FLItemUsing.h"
 
 #include "ItemUpgrade.h"
@@ -7,8 +7,8 @@
 #include "../Common/FunnyCoin.h"
 #include "../Common/FLSkillSystem.h"
 #include "../Common/ScriptHelper.h"
-#include "../Common/Party.h"
-#include "../Common/WorldMng.h"
+#include "../Common/party.h"
+#include "../Common/worldmng.h"
 #include "FLTeleportMapUserPointManager.h"
 #include "FLItemUsingActiveUI.h"
 

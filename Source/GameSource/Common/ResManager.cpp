@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ResManager.h"
 
 LPWNDCTRL WNDAPPLET::GetAt( DWORD dwWndId )

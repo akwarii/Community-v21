@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "party.h"
  
 #ifdef __CLIENT
@@ -12,7 +12,7 @@
 
 #ifdef	__WORLDSERVER
   #include "../WorldServer/User.h"
-  #include "WorldMng.h"
+  #include "worldmng.h"
   extern	CWorldMng	g_WorldMng;
 #endif	// __WORLDSERVER
 

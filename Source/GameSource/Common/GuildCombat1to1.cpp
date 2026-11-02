@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "GuildCombat1to1.h"
 
 //////////////////////////////////////////////////////////////////////
@@ -13,7 +13,7 @@
 #ifdef __WORLDSERVER
 	#include "worldmng.h"
 	#include "guild.h"
-	#include "../WorldServer/user.h"	
+	#include "../WorldServer/User.h"	
 	extern	CWorldMng	g_WorldMng;
 	extern	CGuildMng	g_GuildMng;
 	extern	CGuildCombat g_GuildCombatMng;
@@ -771,7 +771,7 @@ int		CGuildCombat1to1Mng::CheckOpenTIme()
 }
 #endif // __DBSERVER
 
-#include "defineitem.h"
+#include "defineItem.h"
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
 // Script loading (world, database)
 BOOL CGuildCombat1to1Mng::LoadScript()

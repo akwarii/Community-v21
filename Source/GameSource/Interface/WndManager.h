@@ -54,7 +54,7 @@
 #include "WndElldinsJar.h"				// 19th: Eldin's Jar
 #include "WndSecretRoom.h"				// 12th: Secret Room
 #include "WndRainbowRace.h"				// 13th: Rainbow Race
-#include "WndUpgradebase.h"
+#include "WndUpgradeBase.h"
 #include "WndSummonAngel.h"				// 8th: Angel summon
 #include "WndMadrigalGift.h"			// Madrigal's Gift
 #include "WndQuestQuickInfo.h"			// Quest quick info
@@ -78,8 +78,8 @@
 #include "../Neuz/WebBox.h"
 #include "../Neuz/WorldMap.h"
 
-#include <Guildwar.h>
-#include <EveSchool.h>
+#include <guildwar.h>
+#include <eveschool.h>
 
 #pragma endregion HeaderInclude
 

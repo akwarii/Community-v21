@@ -2,7 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "party.h"
 #include "WndFriendCtrl.h"
 #include "WndMessenger.h"

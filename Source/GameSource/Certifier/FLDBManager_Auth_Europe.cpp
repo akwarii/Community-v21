@@ -1,14 +1,14 @@
-#include "stdafx.h"
-#include "dbmanager.h"
+#include "StdAfx.h"
+#include "DBManager.h"
 
 #include <afxinet.h>
 
 #define	s_sUrl	"spe.gpotato.eu"
 
-#include "dpcertifier.h"
+#include "DPCertifier.h"
 #include "dpaccountclient.h"
 #include "AccountMgr.h"
-#include <..\Resource\Lang.h>
+#include <..\Resource\lang.h>
 
 extern	CDPCertifier		g_dpCertifier;
 extern	CDPAccountClient	g_dpAccountClient;

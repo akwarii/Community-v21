@@ -7,8 +7,8 @@
 //-----------------------------------------------------------------------------
 #ifndef D3DUTIL_H
 #define D3DUTIL_H
-#include <D3D9.h>
-#include <D3DX9Math.h>
+#include <d3d9.h>
+#include <d3dx9math.h>
 
 
 

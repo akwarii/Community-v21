@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "DialogMsg.h"
 #include "timer.h"
 

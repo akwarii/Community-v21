@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "linkmap.h"
+#include "StdAfx.h"
+#include "LinkMap.h"
 #include "layeredlinkmap.h"
 
 #ifdef __LAYER_1015

@@ -3,8 +3,8 @@
 
 #include <network/FLDPMng.h>
 #include <msghdr.h>
-#include <ServerDesc.h>
-#include <ObjMap.h>
+#include <serverdesc.h>
+#include <objmap.h>
 #include <guild.h>
 #include <InstanceDungeonBase.h>
 

@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "slord.h"
 #include "lordskillexecutable.h"
-#include "user.h"
+#include "User.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 CSLord::CSLord()

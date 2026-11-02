@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FLSkillSystem.h"
 
 //////////////////////////////////////////////////////////////////////////
@@ -11,8 +11,8 @@
 #include "party.h"
 #include "worldmng.h"
 #include "CtrlObjs.h"
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/LinkMap.h"
 #endif
 
 #ifdef	__CLIENT

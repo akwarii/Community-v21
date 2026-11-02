@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "tlord.h"
 #include "lordskillexecutable.h"
 #include "dptrans.h"
-#include <definetext.h>
+#include <defineText.h>
 
 CLordSkillComponentODBC::CLordSkillComponentODBC()
 {

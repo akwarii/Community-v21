@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "lordskillexecutable.h"
 #include <lord.h>
-#include "user.h"
+#include "User.h"
 #include "slord.h"
 
 void CLordSkillComponentItemBuf::Execute( u_long idPlayer, u_long idTarget, VOID* /*pParam*/ )

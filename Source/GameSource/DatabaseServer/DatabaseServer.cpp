@@ -1,7 +1,7 @@
 // DatabaseServer.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #ifdef IDC_STATIC
 #undef IDC_STATIC
 #endif
@@ -9,7 +9,7 @@
 
 
 #include "resource.h"
-#include "dploginsrvr.h"
+#include "DPLoginSrvr.h"
 #include "dptrans.h"
 #include "dpaccountclient.h"
 
@@ -17,7 +17,7 @@
 #include <ui/FLUIMessageLoop.h>
 
 #include "..\Network\Objects\Obj.h"
-#include <xutil.h>
+#include <xUtil.h>
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;
 
@@ -66,7 +66,7 @@ BOOL	m_bInventoryToItemSendTbl	= FALSE;
 BOOL	s_bItemRemove	= FALSE;
 BOOL	s_bRemoveInvalidItem	= FALSE;
 
-#include "DbController.h"
+#include "dbcontroller.h"
 
 #include <Tax.h>
 #include "QuizDBCtrl.h"

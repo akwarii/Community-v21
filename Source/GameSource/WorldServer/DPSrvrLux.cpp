@@ -1,8 +1,8 @@
-#include "stdafx.h"
-#include "dpsrvr.h"
-#include "user.h"
+#include "StdAfx.h"
+#include "DPSrvr.h"
+#include "User.h"
 #include <worldmng.h>
-#include <misc.h>
+#include <Misc.h>
 
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;
@@ -13,7 +13,7 @@ extern	CGuildMng	g_GuildMng;
 
 #include "..\AIInterface\AIPet.h"
 
-#include <Party.h>
+#include <party.h>
 extern	CPartyMng			g_PartyMng;
 extern	CWorldMng			g_WorldMng;
 

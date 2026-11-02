@@ -17,7 +17,7 @@
 #include <network/FLAr.h>
 #include <network/FLDPMng.h>
 #include <memory/FLMemPooler.h>
-#include <misc.h>
+#include <Misc.h>
 #include "..\Network\Objects\Obj.h"
 #include "AccountCacheMgr.h"
 #include "../CommonDefine/FLTm.h"

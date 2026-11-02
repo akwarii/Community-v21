@@ -4,7 +4,7 @@
 
 #include "FLAggroNormalFSM.h"
 
-#include "dialogmsg.h"
+#include "DialogMsg.h"
 
 #include "AIInterface.h"
 #include "FLBehaviorFunction.h"

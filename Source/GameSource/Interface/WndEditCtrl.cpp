@@ -1,8 +1,8 @@
 // ImeView.cpp : implementation file
 //
 
-#include "stdafx.h"
-#include "clipboard.h"
+#include "StdAfx.h"
+#include "Clipboard.h"
 #include <malloc.h>
 
 ///////////////////////////////////////////////////////////////////

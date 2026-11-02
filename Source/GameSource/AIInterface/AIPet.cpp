@@ -1,7 +1,7 @@
 // AIPet.cpp : 
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "AIPet.h"
 #include "lang.h"
 #include "../WorldServer/User.h"

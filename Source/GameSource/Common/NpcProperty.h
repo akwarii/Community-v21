@@ -2,7 +2,7 @@
 #define __NPC_PROPERTY__
 
 #include "Project.h"
-#include "ScriptDialog.h"
+#include "scriptdialog.h"
 
 class CNpcProperty
 {

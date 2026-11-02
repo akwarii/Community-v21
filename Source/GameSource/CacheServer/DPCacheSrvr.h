@@ -2,7 +2,7 @@
 #define __DPCACHESRVR_H__
 
 #include <network/FLDPMng.h>
-#include <MsgHdr.h>
+#include <msghdr.h>
 
 
 class CDPCacheSrvr : public CDPMng

@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "model.h" 
+#include "StdAfx.h"
+#include "Model.h" 
 #include "sfxbase.h"
 #include "..\Common\ParticleMng.h"
 

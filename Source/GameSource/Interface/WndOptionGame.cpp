@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndOptionGame.h"
 
 #define		MAX_SLIDER		10

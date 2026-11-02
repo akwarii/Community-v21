@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "User.h"
-#include <WorldMng.h>
+#include <worldmng.h>
 #include "..\Common\Ship.h"
 
 #include "..\AIInterface\AIPet.h"
@@ -27,7 +27,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include <Chatting.h>
 extern	CChattingMng	g_ChattingMng;
 
-#include <Party.h>
+#include <party.h>
 extern	CPartyMng			g_PartyMng;
 extern CGuildCombat g_GuildCombatMng;
 

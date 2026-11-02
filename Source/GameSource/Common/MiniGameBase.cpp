@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 //sun: 13, Rainbow Race
 
 #ifdef __WORLDSERVER
-#include ".\minigamebase.h"
+#include ".\MiniGameBase.h"
 #include "../WorldServer/User.h"
 
 CMiniGameBase::CMiniGameBase(void)

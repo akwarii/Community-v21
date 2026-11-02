@@ -1,8 +1,8 @@
-#include "stdafx.h"
-#include "player.h"
-#include "dpcachesrvr.h"
+#include "StdAfx.h"
+#include "Player.h"
+#include "DPCacheSrvr.h"
 #include "DPCoreSrvr.h"
-#include "dpdatabaseclient.h"
+#include "DPDatabaseClient.h"
 
 
 #include <party.h>

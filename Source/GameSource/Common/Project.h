@@ -9,7 +9,7 @@
 #include <defineNeuz.h>
 #include "ModelMng.h"
 #include "TerrainMng.h"
-#include <ObjMap.h>
+#include <objmap.h>
 #include "ProjectCmn.h"
 #include "Script.h" 
 #include "guildquest.h"

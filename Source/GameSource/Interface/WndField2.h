@@ -8,7 +8,7 @@
 #include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
 using namespace nsConsignmentSale;
 
-#include "../CommonDefine/packet/FLPacketItemUpgrade.h"
+#include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
 
 
 template < typename T >

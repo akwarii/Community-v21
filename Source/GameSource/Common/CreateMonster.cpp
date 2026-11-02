@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "CreateMonster.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 
 
 CCreateMonster::CCreateMonster()

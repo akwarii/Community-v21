@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "WndGuildTabWar.h"
 #include "WndGuildWarDecl.h"

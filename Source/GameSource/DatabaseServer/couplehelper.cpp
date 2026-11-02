@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "couplehelper.h"
 #include "dptrans.h"
-#include <definetext.h>
+#include <defineText.h>
 #include <post.h>
 
 extern	APP_INFO	g_appInfo;

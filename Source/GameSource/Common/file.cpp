@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <string.h>
 #include <stdio.h>
 #include "file.h"
-#include "xutil.h"
+#include "xUtil.h"
 #include "tools.h"
 
 #include <common/FLStdFile.h>

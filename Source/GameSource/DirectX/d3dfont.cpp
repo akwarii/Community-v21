@@ -3,11 +3,11 @@
 
 #include <stdio.h>
 #include <tchar.h> 
-#include <D3DX9.h>
+#include <d3dx9.h>
 
-#include "D3DFont.h"
-#include "D3DUtil.h"
-#include "DXUtil.h"
+#include "d3dfont.h"
+#include "d3dutil.h"
+#include "dxutil.h"
 
 #include "langman.h"
 

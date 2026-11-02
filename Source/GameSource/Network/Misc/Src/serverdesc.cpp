@@ -1,7 +1,7 @@
-#include "stdafx.h"
-#include "ServerDesc.h"
-#include "Data.h"
-#include "Landscape.h"
+#include "StdAfx.h"
+#include "serverdesc.h"
+#include "data.h"
+#include "landscape.h"
 
 CServerDesc::CServerDesc()
 {

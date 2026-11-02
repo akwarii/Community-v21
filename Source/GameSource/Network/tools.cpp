@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "tools.h"
 #include <crypto/FLMD5.h>
 

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 //      
 // #define absC(x) (((x)<0) ? -(x):(x))
 // #define signC(x) ((x)>0 ? 1: ((x)==0?0:(-1)))

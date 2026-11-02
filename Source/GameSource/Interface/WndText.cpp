@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndText.h"
 #ifdef __CLIENT
  #include "../Neuz/DPClient.h"

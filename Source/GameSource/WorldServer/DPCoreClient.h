@@ -2,9 +2,9 @@
 #define __DPCORECLIENT_H__
 
 #include <network/FLDPMng.h>
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include "WorldServer.h"
-#include <misc.h>
+#include <Misc.h>
 
 #include <guild.h>
 

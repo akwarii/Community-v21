@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #ifdef __WORLDSERVER
 #include "guildquest.h"
 #include "guild.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 extern	CGuildMng	g_GuildMng;
 
 CGuildQuestProcessor::CGuildQuestProcessor()

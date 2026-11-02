@@ -2,17 +2,17 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "DialogMsg.h"
 #include "WndField.h"
 #include "WndField2.h"
-#include "Party.h"
+#include "party.h"
 #include "WndManager.h"
 #include "defineNeuz.h"
 
-#include "MsgHdr.h"
-#include "wndvendor.h"
-#include "wndwebbox.h"
+#include "msghdr.h"
+#include "WndVendor.h"
+#include "WndWebBox.h"
 
 #include "WndBagEx.h"	//sun: 11, pouch
 #include "playerdata.h"	//sun: 11, character info integration
@@ -25,12 +25,12 @@ extern float g_fHairLight;
 #include "eveschool.h"
 extern CGuildCombat g_GuildCombatMng;
 
-#include "../Neuz/dpcertified.h"
+#include "../Neuz/DPCertified.h"
 extern	CDPCertified	g_dpCertified;
 
 #include "WndHelperWebBox.h"
 #include "WndMapEx.h"
-#include "resdata.h"
+#include "ResData.h"
 
 #include "../Common/FLServerDescription.h"
 

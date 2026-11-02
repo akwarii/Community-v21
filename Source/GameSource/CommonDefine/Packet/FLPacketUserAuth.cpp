@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLPacketUserAuth.h"
 
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 //////////////////////////////////////////////////////////////////////////
 FLSnapshotSetAuthorizationNoti::FLSnapshotSetAuthorizationNoti() :

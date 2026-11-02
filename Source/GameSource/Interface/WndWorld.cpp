@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "DialogMsg.h"  
 #include "ClientMsg.h"  
-#include "MsgHdr.h"
+#include "msghdr.h"
 #include "WndMessenger.h"
 #include "WndIndirectTalk.h"
 #include "guild.h"
 
 #include "../Neuz/WorldMap.h"
-#include "Commonctrl.h"
+#include "CommonCtrl.h"
 #include "SecretRoom.h"		//sun: 12, Secret Room
 
 extern	CGuildMng	g_GuildMng;
@@ -27,7 +27,7 @@ extern CFLASH g_Flash;
 
 #include "playerdata.h"		//sun: 11, Character info integration
 #include "honor.h"			//sun: 13, Master
-#include "wndchangeface.h"
+#include "WndChangeFace.h"
 #include "PCBang.h"
 #include "Quiz.h"
 #include "GuildHouse.h"

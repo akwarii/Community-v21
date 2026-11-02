@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "Player.h"
-#include "dpcachesrvr.h"
-#include "dpcoreclient.h"
+#include "DPCacheSrvr.h"
+#include "DPCoreClient.h"
 
 extern	CDPCoreClient	g_DPCoreClient;
 extern	CDPCacheSrvr	g_DPCacheSrvr;

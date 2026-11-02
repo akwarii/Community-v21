@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLPacketChargeZoneTicket.h"
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 //////////////////////////////////////////////////////////////////////////

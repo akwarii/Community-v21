@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigamestopwatch.h"
+#include ".\MiniGameStopwatch.h"
 
 CMiniGameStopwatch::CMiniGameStopwatch(void)
 : m_nTargetTime( 0 )

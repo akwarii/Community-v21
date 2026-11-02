@@ -1,8 +1,8 @@
-#include "stdafx.h"
-#include "resData.h"
+#include "StdAfx.h"
+#include "ResData.h"
 
 //sun: 13, Housing system
-#include ".\housing.h"
+#include ".\Housing.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"

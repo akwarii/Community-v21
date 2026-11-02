@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "User.h"
-#include <WorldMng.h>
+#include <worldmng.h>
 
 #include "UserMacro.h"
 

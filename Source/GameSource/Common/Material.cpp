@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <d3d9.h>
 #include <d3dx9.h>
 
 #include <stdio.h>
-#include "material.h"
+#include "Material.h"
 #include "..\DirectX\dxutil.h"
 #include "HwOption.h"
 #include "path.h"
 #include "vutil.h"
-#include "xutil.h"
+#include "xUtil.h"
 
 
 CTextureManager		g_TextureMng;

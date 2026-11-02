@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Region.h"
 #include "ModelGlobal.h"
 #include "..\Common\ParticleMng.h"
@@ -6,7 +6,7 @@
 
 #include "../Neuz/WorldMap.h"
 
-#include "housing.h"		//sun: 13, Housing system
+#include "Housing.h"		//sun: 13, Housing system
 
 
 //

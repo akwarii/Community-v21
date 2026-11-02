@@ -1,7 +1,7 @@
 // AccountServer.cpp : Defines the entry point for the application.
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #ifdef IDC_STATIC
 #undef IDC_STATIC
 #endif
@@ -16,7 +16,7 @@
 
 #include "account.h"
 #include "dpadbill.h"
-#include <..\Resource\Lang.h>
+#include <..\Resource\lang.h>
 
 
 #include "FLASDBManager.h"

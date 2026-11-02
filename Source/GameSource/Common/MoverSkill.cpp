@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "defineText.h"
 #include "ModelObject.h"
 #include "CreateObj.h"
@@ -12,7 +12,7 @@
 #ifdef	__WORLDSERVER
 	#include "..\AIInterface\AIPet.h"
 	#include "../WorldServer/User.h"
-	#include "WorldMng.h"
+	#include "worldmng.h"
 	#include "../WorldServer/ItemUpgrade.h"
 	#include "../WorldServer/FLItemUsing.h"
 	#include "../WorldServer/FLMapGrid.h"

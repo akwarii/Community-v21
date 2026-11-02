@@ -63,14 +63,14 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "..\CommonDefine\FLReturnStateCode.h"
 
 #include <vutil.h>
-#include <DXUtil.h>
-#include <Data.h>
-#include <File.h>
-#include <Scanner.h>
-#include <Timer.h>
+#include <dxutil.h>
+#include <data.h>
+#include <file.h>
+#include <scanner.h>
+#include <timer.h>
 
 
-#include <xutil.h>
+#include <xUtil.h>
 
 #include <buyinginfo.h>
 

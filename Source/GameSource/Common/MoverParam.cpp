@@ -1,15 +1,15 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "defineText.h"
-#include "resdata.h"
+#include "ResData.h"
 #include "Project.h"
 #include "ProjectCmn.h"
 
-#include "Party.h"
+#include "party.h"
 extern	CPartyMng	g_PartyMng;
 
 #ifdef __WORLDSERVER
 #include "DialogMsg.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "spevent.h"
 #include "../WorldServer/FLCC_Reward.h"
 #include "../WorldServer/slord.h"
@@ -22,7 +22,7 @@ extern	CPartyMng	g_PartyMng;
 #endif	// __WORLDSERVER
 
 #ifdef __CLIENT			
-#include "Dialogmsg.h"
+#include "DialogMsg.h"
 #include "defineSound.h"
 #endif
 

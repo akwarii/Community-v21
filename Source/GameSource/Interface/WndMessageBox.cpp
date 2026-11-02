@@ -2,8 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
-#include "../Neuz/dploginclient.h"
+#include "StdAfx.h"
+#include "../Neuz/DPLoginClient.h"
 
 extern	CDPLoginClient	g_dpLoginClient;
 

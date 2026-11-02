@@ -1,7 +1,7 @@
 // Billboard.cpp : implementation of the CBeastView class
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "billboard.h"
 
 

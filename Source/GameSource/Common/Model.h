@@ -2,8 +2,8 @@
 #define __MODEL_H
 
 #include "ModelMng.h"
-#include "bone.h"
-#include "xUtil3d.h"
+#include "Bone.h"
+#include "xUtil3D.h"
 #include "Obj.h"
 
 #define MODELTYPE_NONE               0

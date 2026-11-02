@@ -8,7 +8,7 @@
 //												               
 //*************************************************************
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 // Suppress warning caused by <strsafe.h>
 #pragma	warning( push )
@@ -17,7 +17,7 @@
 #pragma	warning( pop )
 
 #include "vutil.h"
-#include "xutil.h"
+#include "xUtil.h"
 
 
 #include "lang.h"

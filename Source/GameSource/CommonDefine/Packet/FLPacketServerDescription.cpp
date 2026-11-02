@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "FLPacketServerDescription.h"
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 FLPacketServerDescriptionNoti::FLPacketServerDescriptionNoti() :

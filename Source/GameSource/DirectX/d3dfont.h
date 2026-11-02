@@ -2,7 +2,7 @@
 #ifndef D3DFONT_H
 #define D3DFONT_H
 
-#include <D3D9.h>
+#include <d3d9.h>
 #include <tchar.h>
 #include <d3dx9core.h>
 

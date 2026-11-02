@@ -1,7 +1,7 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FLIDNAuthClient.h"
-#include "dpcertifier.h"
+#include "DPCertifier.h"
 #include "DBManager.h"
 
 #include "FLIDNAuthProtocol.h"

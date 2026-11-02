@@ -1,6 +1,6 @@
 
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndRoomList.h"
 #include "playerdata.h"
 

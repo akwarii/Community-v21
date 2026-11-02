@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "FLAdbillProtocol.h"
 #include "../Common/buyinginfo.h"

@@ -1,13 +1,13 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "eveschool.h"
 #ifdef __WORLDSERVER
 #include "guild.h"
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 extern	CGuildMng	g_GuildMng;
 
 
-#include "WorldMng.h"
+#include "worldmng.h"
 extern CWorldMng g_WorldMng;
 
 

@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <stdio.h>
-#include "model.h"
+#include "Model.h"
 #include "Bone.h"
 
 

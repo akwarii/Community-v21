@@ -1,9 +1,9 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include "targa.h"
-#include "xutil.h"
+#include "xUtil.h"
 
 CTarga::CTarga()
 {

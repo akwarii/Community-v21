@@ -1,15 +1,15 @@
 #include "StdAfx.h"
-#include "dpcoresrvr.h"
-#include "dpdatabaseclient.h"
+#include "DPCoreSrvr.h"
+#include "DPDatabaseClient.h"
 #include "dploginsrvr.h"
 extern	CDPLoginSrvr	g_dpLoginSrvr;
-#include "dpcachesrvr.h"
+#include "DPCacheSrvr.h"
 #include <msghdr.h>
 #include <logging/FLMyTrace.h>
-#include "player.h"
-#include <misc.h>
+#include "Player.h"
+#include <Misc.h>
 #include <party.h>
-#include <definetext.h>
+#include <defineText.h>
 
 extern	CPlayerMng	g_PlayerMng;
 extern	CDPCoreSrvr	g_dpCoreSrvr;

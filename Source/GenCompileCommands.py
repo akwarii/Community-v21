@@ -10,7 +10,7 @@ working directory) is recovered from the /Fo output path, which MSBuild writes r
 import json, os, re, shlex, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-DROP = re.compile(r'^/(Yc|Yu|Fp|Fo|Fd|Zi|ZI|Gm-|RTC1|analyze-|errorReport|JMC|diagnostics|FC|MP|Fe|Gy|GF|Oy-|external)', re.I)
+DROP = re.compile(r'^/(W0|Yc|Yu|Fp|Fo|Fd|Zi|ZI|Gm-|RTC1|analyze-|errorReport|JMC|diagnostics|FC|MP|Fe|Gy|GF|Oy-|external)', re.I)
 
 def project_dirs():
     out = {}

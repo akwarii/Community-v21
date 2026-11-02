@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include <misc.h>		// WANTED_ENTRY
+#include <Misc.h>		// WANTED_ENTRY
 
 typedef std::vector<WANTED_ENTRY>	WANTED_ENTRY_VECTOR;
 

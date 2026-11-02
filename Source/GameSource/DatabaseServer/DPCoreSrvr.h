@@ -4,7 +4,7 @@
 #pragma once
 
 #include <network/FLDPMng.h>
-#include <MsgHdr.h>
+#include <msghdr.h>
 #include <guild.h>
 #include <playerdata.h>
 

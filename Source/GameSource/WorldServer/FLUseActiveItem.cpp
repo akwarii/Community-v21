@@ -1,5 +1,5 @@
 #include "StdAfx.h"
-#include <Party.h>
+#include <party.h>
 extern	CPartyMng			g_PartyMng;
 
 

@@ -1,9 +1,9 @@
-#include "stdafx.h"
-#include "user.h"
+#include "StdAfx.h"
+#include "User.h"
 extern	CUserMng	g_UserMng;
-#include "dploginsrvr.h"
+#include "DPLoginSrvr.h"
 extern	CDPLoginSrvr	g_dpLoginSrvr;
-#include "dpcoreclient.h"
+#include "DPCoreClient.h"
 #include <msghdr.h>
 
 CDPCoreClient::CDPCoreClient()

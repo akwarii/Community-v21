@@ -2,8 +2,8 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
-#include "clipboard.h"
+#include "StdAfx.h"
+#include "Clipboard.h"
 // WARNING!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // This class is the basic window base control. Calling mainframe functions or
 // trying to access the applet level in order to modify this control is strictly forbidden!!! Some such cases have already occurred, so 

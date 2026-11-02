@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "misc.h"
+#include "StdAfx.h"
+#include "Misc.h"
 #include "CooltimeMgr.h"
 #include "ProjectCmn.h"
 

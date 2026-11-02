@@ -1,9 +1,9 @@
 #ifndef __WNDVENDOR__H
 #define __WNDVENDOR__H
 
-#include "wndvendorctrl.h"
-#include "wndregvend.h"
-#include "wndvendorbuy.h"
+#include "WndVendorCtrl.h"
+#include "WndRegVend.h"
+#include "WndVendorBuy.h"
 
 class CWndVendorMessage;
 

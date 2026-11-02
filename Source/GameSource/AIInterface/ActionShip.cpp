@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ActionShip.h"
 #include "..\Common\Ship.h"
 

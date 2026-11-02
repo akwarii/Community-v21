@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "FLFileEncryption.h"
 
 #include <common/FLStdFile.h>

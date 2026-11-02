@@ -3,7 +3,7 @@
 // date : 2009_09_09
 // author : gmpbigsun
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #ifdef __CLIENT
 

@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "CommonCtrl.h"
 #include "CreateObj.h"
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/User.h"
+#include "../WorldServer/LinkMap.h"
 #endif	// __WORLDSERVER
 
 #include "FLSkillSystem.h"

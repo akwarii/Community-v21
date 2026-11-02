@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ActionMover.h"
 
 #ifdef __CLIENT
@@ -7,7 +7,7 @@ extern	CDPClient	g_DPlay;
 #endif
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #include "..\AIInterface\AIInterface.h"
 
 #endif	// __WORLDSERVER

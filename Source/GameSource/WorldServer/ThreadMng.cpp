@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "ThreadMng.h"
-#include <WorldMng.h>
+#include <worldmng.h>
 #include "User.h"
 #include "WorldServer.h"
 #include "GlobalTime.h"

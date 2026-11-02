@@ -37,8 +37,8 @@ using namespace std;
 #include <defineEvent.h>
 //#include "defineFlyffEvent.h"
 #include <defineItem.h>
-#include <defineItemkind.h>
-#include <defineJob.h>
+#include <defineitemkind.h>
+#include <definejob.h>
 #include <defineNeuz.h>
 #include <defineObj.h>
 #include <definequest.h>

@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "party.h"
 
 #ifdef __CORESERVER
-#include "../CoreServer/dpcachesrvr.h"
+#include "../CoreServer/DPCacheSrvr.h"
 extern	CDPCacheSrvr	g_DPCacheSrvr;
 
-#include "../CoreServer/dpcoresrvr.h"
+#include "../CoreServer/DPCoreSrvr.h"
 extern	CDPCoreSrvr g_dpCoreSrvr;
 
-#include "../CoreServer/player.h"
+#include "../CoreServer/Player.h"
 extern	CPlayerMng	g_PlayerMng;
 #endif // __CORESERVER
 
@@ -18,9 +18,9 @@ extern	CPlayerMng	g_PlayerMng;
 extern CWorldMng   g_WorldMng;
 //sun: 12, Lord
 #include "../WorldServer/slord.h"
-#include "../worldserver/LinkMap.h"
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/FLEventArenaGlobal.h"
+#include "../WorldServer/LinkMap.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/FLEventArenaGlobal.h"
 #endif	// __WORLDSERVER
 
 #include "playerdata.h"	//sun: 11, Character info integration

@@ -4,7 +4,7 @@
 #ifndef __WNDGUIDESYSTEM__H
 #define __WNDGUIDESYSTEM__H
 
-#include "wndTutorial.h"
+#include "WndTutorial.h"
 
 typedef struct GUIDE_STRUCT
 {

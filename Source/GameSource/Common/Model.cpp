@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Model.h"
 #include "..\DirectX\dxutil.h"
 

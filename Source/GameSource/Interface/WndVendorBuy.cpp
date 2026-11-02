@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "wndvendor.h"
+#include "StdAfx.h"
+#include "WndVendor.h"
 #include "WndVendorBuy.h"
 
 /*

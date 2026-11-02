@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndPartyChangeTroup.h"
 #include "WndManager.h"
 #include "party.h"

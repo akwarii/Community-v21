@@ -4,7 +4,7 @@
 extern char	g_szVersion[];
 
 #include "DPCertified.h"
-#include "dpclient.h"
+#include "DPClient.h"
 #include "DPLoginClient.h"
 #include "Network.h"
 #include "Wnd2ndPassword.h"

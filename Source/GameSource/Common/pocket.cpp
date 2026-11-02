@@ -1,11 +1,11 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 //sun: 11, Pouch
 
 #include "pocket.h"
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 #endif	// __WORLDSERVER
 
 

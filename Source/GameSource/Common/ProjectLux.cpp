@@ -1,7 +1,7 @@
 // Project.cpp: implementation of the CProject class.
 //
 //////////////////////////////////////////////////////////////////////
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include <limits>
 

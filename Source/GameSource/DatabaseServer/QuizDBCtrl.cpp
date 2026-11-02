@@ -2,13 +2,13 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "QuizDBCtrl.h"
 
 #include "dptrans.h"
 #include <Quiz.h>
 #include <post.h>
-#include <definetext.h>
+#include <defineText.h>
 extern	APP_INFO	g_appInfo;
 
 //////////////////////////////////////////////////////////////////////

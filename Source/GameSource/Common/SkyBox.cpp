@@ -1,5 +1,5 @@
-#include "stdafx.h"
-#include "sfx.h"
+#include "StdAfx.h"
+#include "Sfx.h"
 #include "../Common/SeasonEffect.h"
 
 CSkyBox::CSkyBox()

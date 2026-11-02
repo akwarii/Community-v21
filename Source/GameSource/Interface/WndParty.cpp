@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndParty.h"
 #include "WndManager.h"
-#include "Party.h"
+#include "party.h"
 #include "playerdata.h"		//sun: 11, Character info integration
 
 /****************************************************

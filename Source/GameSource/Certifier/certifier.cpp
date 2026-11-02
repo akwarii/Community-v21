@@ -1,18 +1,18 @@
 // Certifiier.cpp : Defines the entry point for the application.
-#include "stdafx.h"
+#include "StdAfx.h"
 #ifdef IDC_STATIC
 #undef IDC_STATIC
 #endif
 
 
 #include "resource.h"
-#include "dpcertifier.h"
+#include "DPCertifier.h"
 #include "dpaccountclient.h"
 
 #include <logging/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
-#include "dbmanager.h"
+#include "DBManager.h"
 extern	CDbManager	g_DbManager;
 #include "user.h"
 

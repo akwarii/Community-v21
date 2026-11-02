@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "AIClockWorks.h"
 #include "../WorldServer/User.h"
-#include "Party.h"
+#include "party.h"
 
 extern	CPartyMng		g_PartyMng;
 

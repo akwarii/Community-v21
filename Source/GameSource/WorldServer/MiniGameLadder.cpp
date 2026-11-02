@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigameladder.h"
+#include ".\MiniGameLadder.h"
 
 CMiniGameLadder::CMiniGameLadder(void)
 {

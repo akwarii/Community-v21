@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "project.h"
 //#include "company.h"
 #include <lang.h>

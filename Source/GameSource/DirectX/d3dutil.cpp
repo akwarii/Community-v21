@@ -5,14 +5,14 @@
 //
 // Copyright (c) 1997-2001 Microsoft Corporation. All rights reserved
 //-----------------------------------------------------------------------------
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include <WindowsX.h>
 #include <tchar.h>
 #include <stdio.h>
-#include "D3DUtil.h"
-#include "DXUtil.h"
-#include <D3DX9.h>
+#include "d3dutil.h"
+#include "dxutil.h"
+#include <d3dx9.h>
 
 
 

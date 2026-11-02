@@ -1,14 +1,14 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include <wingdi.h>
 #include <tchar.h>
 #include <stdio.h>
-#include "File.h"
+#include "file.h"
 #include "vutil.h"
 #if !defined(__SERVER)
 	#include "targa.h"
 #endif
 #if !defined(__ACCOUNTSERVER) && !defined(__CACHESERVER) && !defined (__CERTIFIER) && !defined(__LOGINSERVER)
-#include <D3DX9.h>
+#include <d3dx9.h>
 #endif
 
 

@@ -4,7 +4,7 @@
 #pragma once
 
 #include <map>
-#include "dpclient.h"
+#include "DPClient.h"
 
 class CPlayer
 {

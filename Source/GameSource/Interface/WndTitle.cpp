@@ -2,12 +2,12 @@
 //
 //////////////////////////////////////////////////////////////////////
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "../Neuz/DPLoginClient.h"
-#include "../Neuz/dpCertified.h"
-#include "wndCredit.h"
-#include "../Neuz/webbox.h"
+#include "../Neuz/DPCertified.h"
+#include "WndCredit.h"
+#include "../Neuz/WebBox.h"
 
 #include "WndManager.h"
 #include "../Neuz/Network.h"

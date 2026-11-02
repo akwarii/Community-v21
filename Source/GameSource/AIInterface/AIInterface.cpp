@@ -1,10 +1,10 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "AIInterface.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
-#include "../worldserver/FLMapGrid.h"
-#include "../worldserver/LinkMap.h"
+#include "../WorldServer/FLMapGrid.h"
+#include "../WorldServer/LinkMap.h"
 #endif	// __CLIENT
 
 

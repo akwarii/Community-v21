@@ -5,7 +5,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include "XUtil3D.h"
+#include "xUtil3D.h"
 #include "../CommonDefine/FLTypes.h"
 
 

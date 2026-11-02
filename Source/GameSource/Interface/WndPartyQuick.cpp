@@ -2,10 +2,10 @@
 #include "StdAfx.h"
 
 #include "WndPartyQuick.h"
-#include "Party.h"
+#include "party.h"
 #include "WndParty.h"
 #include "WndManager.h"
-#include "PlayerData.h"		
+#include "playerdata.h"		
 
 int StaticID[MAX_PARTY_MEMBER] = {	WIDC_STATIC_MEM1,
 									WIDC_STATIC_MEM2,

@@ -1,7 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLItemElem.h"
-#include "definetext.h"
+#include "defineText.h"
 
 #ifndef __DBSERVER
 #include "CreateObj.h"

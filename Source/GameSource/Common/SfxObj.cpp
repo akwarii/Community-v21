@@ -1,8 +1,8 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "Sfx.h"
 
 #ifdef __CLIENT
-#include "../Neuz/dpclient.h"
+#include "../Neuz/DPClient.h"
 extern	CDPClient	g_DPlay;
 #endif	// __CLIENT
 

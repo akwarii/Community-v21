@@ -15,7 +15,7 @@
 		#pragma comment( lib, "lua53.lib" )
 #endif
 
-#include <lua/include/lua.hpp>
+#include <Lua/Include/lua.hpp>
 
 class CLuaBase  
 {

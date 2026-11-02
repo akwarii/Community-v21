@@ -1,5 +1,5 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndControl_Menu.h"
 #include "WndControl_Button.h"
 

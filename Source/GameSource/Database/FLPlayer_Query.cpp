@@ -7,7 +7,7 @@
 
 #include "FLExpLog_Query.h"
 
-#include "../DatabaseServer/dpcoresrvr.h"
+#include "../DatabaseServer/DPCoreSrvr.h"
 #include "../CommonDefine/Packet/FLPacket_Certify.h"
 
 

@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "WndManager.h"
 #include "WndMiniGame.h"
 #include "MiniGame.h"

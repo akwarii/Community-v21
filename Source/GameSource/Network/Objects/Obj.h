@@ -4,8 +4,8 @@
 #pragma once
 
 #include <d3dx9math.h>
-#include <Define.h>
-#include <Data.h>
+#include <define.h>
+#include <data.h>
 #include <network/FLAr.h>
 #include <string>
 #include <map>
@@ -17,9 +17,9 @@
 #include <buff.h>
 
 #ifdef __DBSERVER
-#include <dbmanager.h>
+#include <DbManager.h>
 #include <FLItemElem.h>
-#include "..\DatabaseServer\Project.h"
+#include "..\DatabaseServer\project.h"
 extern	CProject	prj;
 #include <pocket.h>
 #endif // __DBSERVER

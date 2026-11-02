@@ -8,8 +8,8 @@
 #ifndef VUTIL_H
 #define VUTIL_H
 #if !defined(__ACCOUNTSERVER) && !defined(__CACHESERVER) && !defined(__CERTIFIER) && !defined (__CORESERVER) && !defined(__DBSERVER) && !defined(__LOGINSERVER)
-#include <D3D9.h>
-#include <D3DX9Math.h>
+#include <d3d9.h>
+#include <d3dx9math.h>
 #endif
 
 #include "../CommonDefine\FlyffCommonDefine.h"

@@ -2,7 +2,7 @@
 #include "FLSpec.h"
 
 #include "../Common/file.h"
-#include <MsgHdr.h>
+#include <msghdr.h>
 
 #include "dptrans.h"
 

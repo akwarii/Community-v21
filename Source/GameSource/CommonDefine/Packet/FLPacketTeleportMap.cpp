@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 #include "FLPacketTeleportMap.h"
 
-#include "../../Network/MsgHdr.h"
+#include "../../Network/msghdr.h"
 
 
 //////////////////////////////////////////////////////////////////////////

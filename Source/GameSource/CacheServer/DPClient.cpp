@@ -1,11 +1,11 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
 #include "DPCoreClient.h"
 
 #include "DPCacheSrvr.h"
 #include "DPClient.h"
 #include "Player.h"
-#include <ServerDesc.h>
+#include <serverdesc.h>
 #include <logging/FLMyTrace.h>
 
 extern	CDPCoreClient	g_DPCoreClient;

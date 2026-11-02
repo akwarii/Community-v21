@@ -71,7 +71,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "../all/Dekane.hpp"
 
 #include <DefineCommon.h>
-#include <cmnhdr.h>
+#include <CmnHdr.h>
 
 
 #include "..\CommonDefine\FLCommonLength.h"
@@ -88,7 +88,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <file.h>
 #include <scanner.h>
 #include <timer.h>
-#include <xutil.h>
+#include <xUtil.h>
 
 
 

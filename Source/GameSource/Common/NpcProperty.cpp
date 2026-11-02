@@ -1,4 +1,4 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "NpcProperty.h"
 #if defined(__REMOVE_SCIRPT_060712)
 	#include "../WorldServer/WorldDialog.h"

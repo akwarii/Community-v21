@@ -1,9 +1,9 @@
 
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include "dpcertified.h"
-#include "wndbase.h"
-#include "wndcloseexistingconnection.h"
+#include "DPCertified.h"
+#include "WndBase.h"
+#include "WndCloseExistingConnection.h"
 #include "Network.h"
 
 #include "WndHelperWebBox.h"

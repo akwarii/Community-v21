@@ -1,12 +1,12 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "pet.h"
 
 #ifdef __WORLDSERVER
-#include "../WorldServer/user.h"
+#include "../WorldServer/User.h"
 //sun: 12, Pet awakening
 #endif	// __WORLDSERVER
 
-#include "xutil.h"
+#include "xUtil.h"
 
 //sun: 9, 9-10th pet
 

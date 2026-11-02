@@ -1,7 +1,7 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "CtrlObjs.h"
-#include "../WorldServer/user.h"
-#include "Party.h"
+#include "../WorldServer/User.h"
+#include "party.h"
 #include "FLSkillSystem.h"
  
 extern	CPartyMng	g_PartyMng;

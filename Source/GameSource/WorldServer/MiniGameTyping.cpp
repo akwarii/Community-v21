@@ -1,6 +1,6 @@
-#include "stdafx.h"
+#include "StdAfx.h"
 
-#include ".\minigametyping.h"
+#include ".\MiniGameTyping.h"
 
 CMiniGameTyping::CMiniGameTyping(void)
 {

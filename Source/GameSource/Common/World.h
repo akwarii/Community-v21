@@ -9,7 +9,7 @@
 
 #ifdef __WORLDSERVER
 	#include "Respawn.h"
-	#include "ServerDesc.h"
+	#include "serverdesc.h"
 	#ifdef __LAYER_1015
 		#include "..\WorldServer\layeredlinkmap.h"
 	#else	// __LAYER_1015

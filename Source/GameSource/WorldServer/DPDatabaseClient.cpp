@@ -3,8 +3,8 @@
 #include "../CommonDefine/FLPacketStruct.h"
 
 #include "User.h"
-#include <WorldMng.h>
-#include <misc.h>
+#include <worldmng.h>
+#include <Misc.h>
 
 #include <playerdata.h>
 
