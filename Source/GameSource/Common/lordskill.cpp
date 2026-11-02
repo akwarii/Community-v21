@@ -120,7 +120,7 @@ void CLordSkill::Reset( void )
 
 BOOL CLordSkill::Initialize( const char* szFile )
 {
-	CScript s;
+	CScript s( TRUE );
 	if( !s.Load( szFile, FALSE ) )
 		return FALSE;
 

@@ -46,7 +46,7 @@ void CTLord::CreateColleagues( void )
 
 		pElection->Initialize( szFullPath );
 		pEvent->Initialize( "lordevent.inc" );
-		pSkills->Initialize( "lordskill.txt" );
+		pSkills->Initialize( "lordskill.csv" );
 		// Setting
 		m_pElection		= pElection;
 		m_pEvent	= pEvent;

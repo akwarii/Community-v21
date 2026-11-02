@@ -909,6 +909,8 @@ EXIT:
 
 int CScanner::GetNumber( BOOL bComma )
 {
+	if( m_bComma )
+		bComma = TRUE;
 	m_dwDef = 1;
 	if( GetToken( bComma ) == HEX )
 	{
@@ -961,6 +963,8 @@ int CScanner::GetNumber( BOOL bComma )
 
 __int64 CScanner::GetInt64( BOOL bComma )
 {
+	if( m_bComma )
+		bComma = TRUE;
 	m_dwDef		= 1;
 	if( GetToken( bComma ) == HEX )
 	{
@@ -997,6 +1001,8 @@ __int64 CScanner::GetInt64( BOOL bComma )
 
 FLOAT CScanner::GetFloat( BOOL bComma )
 {
+	if( m_bComma )
+		bComma = TRUE;
 	m_dwDef = 1;
 	GetToken( bComma );
 	if( !Token.IsEmpty() )
@@ -1007,11 +1013,17 @@ FLOAT CScanner::GetFloat( BOOL bComma )
 				m_dwDef = 0;
 				return -1;
 			case '-': 
-				GetToken(bComma);	
+				if( bComma == FALSE )
+				{
+					GetToken(bComma);	
+					m_dwDef = 0;
+					return (FLOAT)-atof(Token);
+				}
 				m_dwDef = 0;
-				return (FLOAT)-atof(Token);
+				return (FLOAT)atof(Token);
 			case '+':	
-				GetToken(bComma);	
+				if( bComma == FALSE )
+					GetToken(bComma);
 		}
 		m_dwDef = 0;
 		return (FLOAT)atof(Token);
