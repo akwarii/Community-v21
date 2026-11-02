@@ -757,7 +757,7 @@ IDS_PROPQUEST_SCENARIO_INC_000755
 IDS_PROPQUEST_SCENARIO_INC_000756	Oh I just forgot. According to the document, it is not the place where you can't enter alone. It would be because of a group of Masquerpet and complicate area. Keep this in mind you should bring your group.
 IDS_PROPQUEST_SCENARIO_INC_000757	I will try to find out a clue investigating Book 3. You can expect. I will you later.
 IDS_PROPQUEST_SCENARIO_INC_000758	
-IDS_PROPQUEST_SCENARIO_INC_000759	// 15차 시나리오 퀘스트 미 완료 대사 빠진 부분 추가 //
+IDS_PROPQUEST_SCENARIO_INC_000759	// 15th scenario quest: added the missing part of the incomplete-quest dialog //
 IDS_PROPQUEST_SCENARIO_INC_000760	
 IDS_PROPQUEST_SCENARIO_INC_000761	Can't you find out how it goes? This is very urgent. Hurry.
 IDS_PROPQUEST_SCENARIO_INC_000762	You haven't found Gergantes yet? He is the last person with any information on Red Powder.  You will have to talk to him. 
@@ -772,7 +772,7 @@ IDS_PROPQUEST_SCENARIO_INC_000770
 IDS_PROPQUEST_SCENARIO_INC_000771	There is no way I can interpret the contents of this Journal.
 IDS_PROPQUEST_SCENARIO_INC_000772	Translating this is very difficult.  There is no time to waste!
 IDS_PROPQUEST_SCENARIO_INC_000773	
-IDS_PROPQUEST_SCENARIO_INC_000774	// 15차 시나리오 스승 퀘스트 관련 미 완료 대사 빠진 부분 추가 //
+IDS_PROPQUEST_SCENARIO_INC_000774	// 15th scenario master quest: added the missing part of the incomplete-quest dialog //
 IDS_PROPQUEST_SCENARIO_INC_000775	
 IDS_PROPQUEST_SCENARIO_INC_000776	Go to see Asis. You have to see her if you want to be a Mentor.
 IDS_PROPQUEST_SCENARIO_INC_000777	Is Zandark busy? I'm sorry, I cannot help you with that. Please try to talk to her again.
